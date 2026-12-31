@@ -2,7 +2,6 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": ["vite/client"],
-    "paths": { "@/*": ["./src/*"] },
     "incremental": true,
     "tsBuildInfoFile": "../../.cache/tsc/web.tsbuildinfo"
   },

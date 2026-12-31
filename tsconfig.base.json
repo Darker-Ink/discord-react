@@ -16,6 +16,12 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "types": []
+    "types": [],
+    "paths": {
+      "@/*": ["./apps/web/src/*"],
+      "@core/*": ["./packages/core/src/*"],
+      "@settings/*": ["./packages/settings/src/*"],
+      "@desktop/*": ["./apps/desktop/src/*"]
+    }
   }
 }
