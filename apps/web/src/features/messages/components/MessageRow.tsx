@@ -1,0 +1,119 @@
+import { isMentioned, type Message } from '@discord-react/core';
+import {
+  isSystemMessage,
+  Message as MessageView,
+  MessageListItem,
+  renderEmbedMarkdown,
+  renderMessageMarkdown,
+  type MessageActions,
+  type MessageProps,
+} from 'discord-mana';
+import { memo, useMemo, useState, type MouseEvent } from 'react';
+import { useStore } from 'zustand';
+import { composerStore, MessageEditor } from '@/features/composer';
+import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
+import { useRowResolvers } from '@/features/messages/hooks/useRowResolvers';
+import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
+import { getAbilities } from '@/features/messages/lib/getAbilities';
+import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
+import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { client } from '@/shared/lib/client';
+import { AddReactionButton } from './AddReactionButton';
+import { MessageMenu } from './MessageMenu';
+import styles from './MessageRow.module.css';
+import { MessageToolbar, UnsentToolbar } from './MessageToolbar';
+import { ReactorsTooltip } from './ReactorsTooltip';
+
+interface MessageRowProps {
+  message: Message;
+  isGroupStart: boolean;
+
+  /** Highlights it for a moment, every time this changes. */
+  flashKey?: number;
+}
+
+const renderToolbar = (message: Message) => {
+  if (message.sendState) {
+    return message.sendState === 'failed' ? <UnsentToolbar message={message} /> : undefined;
+  }
+
+  return <MessageToolbar message={message} />;
+};
+
+/** One message in the list, with everything that can be done with it. */
+export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowProps) => {
+  const { guildId, viewer, channelAbilities, jumpTo } = useMessageContext();
+  const { id, channel_id: channelId, sendState, message_reference: reference } = message;
+
+  const shown = useShownMessage(message, guildId);
+  const resolvers = useRowResolvers(message, guildId);
+  const abilities = getAbilities(message, channelAbilities, viewer.userId);
+
+  const isEditing = useStore(composerStore, ({ editing }) => {
+    return editing?.channelId === channelId && editing.messageId === id;
+  });
+
+  const isReplying = useStore(composerStore, ({ replies }) => replies[channelId]?.messageId === id);
+
+  const [menuTarget, setMenuTarget] = useState<MenuTarget>();
+
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
+    <MessageMenu message={message} target={menuTarget} onClose={onClose} />
+  ));
+
+  const onContextMenu = (event: MouseEvent<HTMLLIElement>) => {
+    // Clicks in popouts that were opened from the message arrive here too.
+    if (event.target instanceof Element && event.currentTarget.contains(event.target) && !isEditing) {
+      setMenuTarget(getMenuTarget(event.target));
+      openContextMenu(event);
+    }
+  };
+
+  const onInteraction: MessageProps['onInteraction'] = ({ data }) => {
+    return client.interactions.sendComponent(message, guildId ?? undefined, data);
+  };
+
+  const actions = useMemo(
+    (): Partial<MessageActions> => ({ onDismissMessage: () => client.messages.discard(message) }),
+    [message],
+  );
+
+  return (
+    <>
+      <MessageListItem message={message} onContextMenu={onContextMenu}>
+        <MessageView
+          message={shown}
+          resolvers={resolvers}
+          actions={actions}
+          renderMarkdown={renderMessageMarkdown}
+          renderEmbedMarkdown={renderEmbedMarkdown}
+          isGroupStart={isGroupStart}
+          mentioned={isMentioned(message, viewer)}
+          sendState={sendState}
+          selected={isEditing || contextMenu !== null}
+          replying={isReplying}
+          hoverBar={isEditing ? undefined : renderToolbar(message)}
+          onInteraction={onInteraction}
+          onReactionClick={(emoji) => toggleReaction(message, emoji)}
+          renderReactionTooltip={(reaction) => <ReactorsTooltip message={message} reaction={reaction} />}
+          addReactionButton={abilities.canReact ? <AddReactionButton message={message} /> : undefined}
+          onSuppressEmbeds={abilities.canSuppressEmbeds ? (event) => suppressEmbeds(message, event) : undefined}
+          onClickReply={
+            reference?.message_id && !isSystemMessage(message)
+              ? () => jumpTo(reference.message_id!, { returnId: id })
+              : undefined
+          }
+        >
+          {isEditing ? <MessageEditor message={message} /> : undefined}
+        </MessageView>
+
+        {flashKey !== undefined && <span key={flashKey} className={styles.flash} aria-hidden />}
+      </MessageListItem>
+
+      {contextMenu}
+    </>
+  );
+});
+
+MessageRow.displayName = 'MessageRow';

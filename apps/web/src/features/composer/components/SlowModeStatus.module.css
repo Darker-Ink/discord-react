@@ -1,0 +1,12 @@
+.status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.emphasized {
+  color: var(--text-feedback-critical);
+}

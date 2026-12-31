@@ -1,0 +1,46 @@
+.row {
+  position: absolute;
+  inset-block-start: -24px;
+  inset-inline: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding-inline: var(--space-24) var(--space-16);
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+}
+
+/* Hides the messages behind the row. */
+.filled::before {
+  position: absolute;
+  inset: -8px 0 -16px;
+  z-index: -1;
+  background: var(--background-gradient-chat, var(--background-base-lower));
+  content: '';
+  mask: linear-gradient(transparent, #000 8px);
+}
+
+.dots {
+  flex: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* In line with the text of the messages above it. */
+.dots + .text {
+  margin-inline-start: var(--space-24);
+}
+
+.text strong {
+  color: var(--text-default);
+  font-weight: var(--font-weight-semibold);
+}

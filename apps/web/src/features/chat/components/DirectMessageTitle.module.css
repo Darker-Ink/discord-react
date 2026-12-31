@@ -1,0 +1,4 @@
+.avatar {
+  flex: none;
+  margin-inline-end: var(--space-8);
+}

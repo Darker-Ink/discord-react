@@ -1,0 +1,48 @@
+.bar {
+  display: flex;
+  align-items: center;
+  padding-inline-end: var(--space-4);
+}
+
+.target {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--space-8);
+  padding-inline-start: var(--space-16);
+  color: inherit;
+  text-decoration: none;
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.mention {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mention[aria-checked='true'] {
+  color: var(--text-link);
+}
+
+.separator {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+}
+
+.close {
+  padding: var(--space-8) var(--space-12);
+  color: var(--interactive-text-default);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--interactive-text-hover);
+}

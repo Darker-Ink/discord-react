@@ -1,0 +1,17 @@
+.tooltip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  max-width: 256px;
+  padding: var(--space-4);
+}
+
+.emoji {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.text {
+  overflow-wrap: anywhere;
+}

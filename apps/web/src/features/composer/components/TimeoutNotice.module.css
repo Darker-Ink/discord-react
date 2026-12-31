@@ -1,0 +1,22 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin: 0 var(--space-16) var(--space-16);
+  padding: var(--space-12);
+  border-radius: var(--radius-xs);
+  background: var(--background-base-lowest);
+  box-shadow: 0 8px 16px var(--elevation-high);
+}
+
+.icon {
+  flex: none;
+  color: var(--icon-feedback-critical);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+}

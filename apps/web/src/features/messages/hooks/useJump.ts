@@ -1,0 +1,36 @@
+import { useCallback, useState } from 'react';
+
+export interface Jump {
+  /** Different for every jump, so the same message can be jumped to again. */
+  key: number;
+
+  messageId: string;
+
+  /** Highlights it, unless it goes to the first message after it. */
+  kind: 'exact' | 'after';
+
+  /** The message with the reply that was clicked, to go back to it. */
+  returnId?: string;
+}
+
+type JumpOptions = Partial<Pick<Jump, 'kind' | 'returnId'>>;
+
+/** `routeMessageId` is the message in the address. */
+export const useJump = (routeMessageId: string | null) => {
+  const [previousRouteId, setPreviousRouteId] = useState<string | null>(null);
+  const [jump, setJump] = useState<Jump | null>(null);
+
+  const jumpTo = useCallback((messageId: string, { kind = 'exact', returnId }: JumpOptions = {}) => {
+    setJump((previous) => ({ key: (previous?.key ?? 0) + 1, messageId, kind, returnId }));
+  }, []);
+
+  if (routeMessageId !== previousRouteId) {
+    setPreviousRouteId(routeMessageId);
+
+    if (routeMessageId) {
+      jumpTo(routeMessageId);
+    }
+  }
+
+  return { jump, jumpTo };
+};

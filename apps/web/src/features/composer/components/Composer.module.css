@@ -1,0 +1,7 @@
+/* Over the empty space at the end of the messages, the rest of it is for who's typing. */
+.composer {
+  position: relative;
+  flex: none;
+  margin-block-start: -16px;
+  padding-inline: var(--space-8);
+}

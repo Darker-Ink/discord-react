@@ -1,0 +1,29 @@
+/* The same height as a reaction. */
+.button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 1.625rem;
+  margin-bottom: 0.25rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.5rem;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.button:hover {
+  color: var(--interactive-text-hover);
+}
+
+/* The group of reactions. */
+[role='group']:hover > * > .button,
+[role='group']:focus-within > * > .button,
+.open {
+  opacity: 1;
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}

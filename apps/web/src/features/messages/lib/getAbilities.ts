@@ -1,0 +1,85 @@
+import type { Message } from '@discord-react/core';
+import { isSystemMessage, MessageFlags, MessageType, UndocumentedMessageType } from 'discord-mana';
+
+/** What the user can do in the channel. */
+export interface ChannelAbilities {
+  canSend: boolean;
+  canAddReactions: boolean;
+  canManageMessages: boolean;
+  canPin: boolean;
+}
+
+export interface MessageAbilities {
+  canReply: boolean;
+  canEdit: boolean;
+  canDelete: boolean;
+  canPin: boolean;
+  canReact: boolean;
+  canSuppressEmbeds: boolean;
+}
+
+const REPLYABLE = new Set<number>([
+  MessageType.Default,
+  MessageType.UserJoin,
+  MessageType.Reply,
+  MessageType.ChatInputCommand,
+  MessageType.ContextMenuCommand,
+  MessageType.AutoModerationAction,
+  MessageType.RoleSubscriptionPurchase,
+  MessageType.GuildApplicationPremiumSubscription,
+  MessageType.GuildIncidentAlertModeEnabled,
+  MessageType.GuildIncidentAlertModeDisabled,
+  MessageType.GuildIncidentReportRaid,
+  MessageType.GuildIncidentReportFalseAlarm,
+  MessageType.PollResult,
+]);
+
+/** Discord doesn't let anyone delete these. */
+const UNDELETABLE = new Set<number>([
+  MessageType.RecipientAdd,
+  MessageType.RecipientRemove,
+  MessageType.Call,
+  MessageType.ChannelNameChange,
+  MessageType.ChannelIconChange,
+  MessageType.ThreadStarterMessage,
+  UndocumentedMessageType.PremiumReferral,
+  UndocumentedMessageType.ChatWallpaperSet,
+  UndocumentedMessageType.ChatWallpaperRemoved,
+  UndocumentedMessageType.PremiumGroupInvite,
+]);
+
+const EDITABLE = new Set<number>([MessageType.Default, MessageType.Reply]);
+
+const isEditable = ({ type, flags = 0, poll, message_snapshots: forwarded = [] }: Message) => {
+  return EDITABLE.has(type) && !poll && forwarded.length === 0 && (flags & MessageFlags.IsVoiceMessage) === 0;
+};
+
+const NOTHING: MessageAbilities = {
+  canReply: false,
+  canEdit: false,
+  canDelete: false,
+  canPin: false,
+  canReact: false,
+  canSuppressEmbeds: false,
+};
+
+export const getAbilities = (message: Message, channel: ChannelAbilities, viewerId: string): MessageAbilities => {
+  const { type, author, embeds, flags = 0, sendState } = message;
+
+  // Only the user has these, Discord doesn't know them.
+  if (sendState || flags & MessageFlags.Ephemeral) {
+    return NOTHING;
+  }
+
+  const isOwn = author.id === viewerId;
+  const canModerate = channel.canManageMessages || (isOwn && type !== MessageType.AutoModerationAction);
+
+  return {
+    canReply: channel.canSend && REPLYABLE.has(type),
+    canEdit: channel.canSend && isOwn && isEditable(message),
+    canDelete: canModerate && !UNDELETABLE.has(type),
+    canPin: channel.canPin && !isSystemMessage(message),
+    canReact: channel.canAddReactions,
+    canSuppressEmbeds: canModerate && embeds.length > 0,
+  };
+};

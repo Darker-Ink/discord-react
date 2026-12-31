@@ -1,0 +1,14 @@
+.icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--background-mod-muted);
+  color: var(--icon-strong);
+  object-fit: cover;
+}
+
+.username {
+  margin-bottom: var(--space-20);
+}

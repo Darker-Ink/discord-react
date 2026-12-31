@@ -1,0 +1,5 @@
+.input {
+  box-sizing: border-box;
+  margin-block-end: var(--space-xs);
+  background: var(--background-gradient-highest, var(--chat-background-default));
+}

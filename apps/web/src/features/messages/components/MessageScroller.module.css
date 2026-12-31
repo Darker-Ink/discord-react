@@ -1,0 +1,43 @@
+.scroller {
+  position: absolute;
+  inset: 0;
+}
+
+/* Messages start at the bottom when there are only a few. */
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+
+  /* The scroll position is kept in createScrollKeeper. */
+  overflow-anchor: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Space for who's typing. */
+.content::after {
+  content: '';
+  flex: none;
+  height: 40px;
+}
+
+.fade {
+  position: absolute;
+  z-index: 1;
+  inset: auto 16px 0 0;
+  height: 16px;
+  background: linear-gradient(to bottom, transparent, var(--background-base-lower));
+  pointer-events: none;
+}

@@ -1,0 +1,17 @@
+/* Over a message that was just jumped to. */
+.flash {
+  position: absolute;
+  inset: 0;
+  border-inline-start: 2px solid var(--text-brand);
+  background: var(--message-highlight-background-default);
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 2.6s;
+}
+
+@keyframes flash {
+  8%,
+  77% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,24 @@
+import type { Message } from '@discord-react/core';
+import type { MessageResolvers } from 'discord-mana';
+import { useMemo } from 'react';
+import { createRowResolvers } from '@/features/messages/lib/createRowResolvers';
+import { getMentionedIds } from '@/features/messages/lib/getMentionedIds';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useGuild } from '@/shared/hooks/useEntities';
+import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
+
+/** Looks up people, roles and channels. It's only a new object when something in this message looks different. */
+export const useRowResolvers = (message: Message, guildId: string | null): MessageResolvers => {
+  const ids = useMemo(() => getMentionedIds(message), [message]);
+  const parts = useVisibleUserParts();
+  const roles = useGuild(guildId)?.roles;
+  const users = useClientStore('users', (state) => ids.users.map((id) => state.users[id]));
+  const members = useClientStore('members', (state) => ids.users.map((id) => state.members[guildId ?? '']?.[id]));
+  const channelNames = useClientStore('channels', ({ channels }) => ids.channels.map((id) => channels[id]?.name));
+
+  return useMemo(
+    () => createRowResolvers(guildId, parts),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.
+    [guildId, parts, roles, users, members, channelNames],
+  );
+};

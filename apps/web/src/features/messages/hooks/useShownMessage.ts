@@ -1,0 +1,28 @@
+import type { Message } from '@discord-react/core';
+import type { APIMessage } from 'discord-mana';
+import { useMemo } from 'react';
+import { getHiddenReason } from '@/features/messages/lib/getHiddenReason';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useMember } from '@/shared/hooks/useEntities';
+
+const HIDDEN_REPLY = { attachments: [], embeds: [], components: [], sticker_items: [], poll: undefined };
+
+/** The message as discord-mana draws it, with what the client knows by now about its author. */
+export const useShownMessage = (message: Message, guildId: string | null): APIMessage => {
+  const { author, referenced_message: replied } = message;
+  const member = useMember(guildId, message.webhook_id ? null : author.id);
+  const hiddenReason = useClientStore('relationships', (state) => (replied ? getHiddenReason(state, replied) : null));
+
+  return useMemo(() => {
+    const shown = { ...message, guild_id: guildId ?? undefined, member: member ?? message.member };
+
+    if (replied && hiddenReason) {
+      const content = hiddenReason === 'blocked' ? 'Blocked message' : 'Ignored message';
+
+      shown.referenced_message = { ...replied, ...HIDDEN_REPLY, content };
+    }
+
+    // Both have Discord's types, only not the same version of them.
+    return shown as APIMessage;
+  }, [message, guildId, member, replied, hiddenReason]);
+};

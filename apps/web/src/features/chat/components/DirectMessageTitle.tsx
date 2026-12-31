@@ -1,0 +1,40 @@
+import type { Channel, User } from '@discord-react/core';
+import { AvatarSizes, HeaderBar, HiddenVisually, Tooltip } from 'discord-mana';
+import { UserAvatar } from '@/shared/components/UserAvatar';
+import { useChannelName } from '@/shared/hooks/useChannelName';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useUser } from '@/shared/hooks/useEntities';
+import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import styles from './DirectMessageTitle.module.css';
+
+const RecipientAvatar = ({ user }: { user: User }) => {
+  const status = useClientStore('presences', ({ presences }) => presences[user.id]?.status);
+
+  return (
+    <UserAvatar
+      className={styles.avatar}
+      user={useVisibleUser(user)}
+      size={AvatarSizes.SIZE_20}
+      status={user.system ? undefined : (status ?? 'offline')}
+      hasStatusTooltip
+    />
+  );
+};
+
+export const DirectMessageTitle = ({ channel }: { channel: Channel }) => {
+  const user = useUser(channel.recipient_ids?.[0]);
+  const name = useChannelName(channel);
+
+  return (
+    <>
+      <HiddenVisually>Direct Message</HiddenVisually>
+      {user && <RecipientAvatar user={user} />}
+
+      <HeaderBar.Title>
+        <Tooltip text={user?.username} position="bottom">
+          <span>{name}</span>
+        </Tooltip>
+      </HeaderBar.Title>
+    </>
+  );
+};

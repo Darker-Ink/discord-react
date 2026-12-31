@@ -1,0 +1,8 @@
+.notice {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  text-align: center;
+}

@@ -1,0 +1,55 @@
+import { EMPTY_HISTORY, type History, type HistoryPosition } from '@discord-react/core';
+import { useMemo } from 'react';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { client } from '@/shared/lib/client';
+
+const getHistory = (channelId: string): History => {
+  return client.stores.messages.getState().histories[channelId] ?? EMPTY_HISTORY;
+};
+
+const createLoader = (channelId: string) => {
+  let last: { position: HistoryPosition; messageId?: string } = { position: 'latest' };
+
+  const load = (position: HistoryPosition, messageId?: string) => {
+    last = { position, messageId };
+    void client.messages.load(channelId, position, messageId);
+  };
+
+  const canContinue = ({ isLoaded, isLoading, hasFailed }: History) => isLoaded && !isLoading && !hasFailed;
+
+  return {
+    loadLatest: () => load('latest'),
+    loadAround: (messageId: string) => load('around', messageId),
+
+    /** Does nothing at the start of the channel, or after a failure until `retry` works. */
+    loadOlder: () => {
+      const history = getHistory(channelId);
+      const oldest = history.messages.at(0);
+
+      if (canContinue(history) && history.hasMoreBefore && oldest) {
+        load('before', oldest.id);
+      }
+    },
+
+    loadNewer: () => {
+      const history = getHistory(channelId);
+      const newest = history.messages.findLast(({ sendState }) => !sendState);
+
+      if (canContinue(history) && history.hasMoreAfter && newest) {
+        load('after', newest.id);
+      }
+    },
+
+    retry: () => load(last.position, last.messageId),
+  };
+};
+
+export type HistoryLoader = ReturnType<typeof createLoader>;
+
+/** The loaded messages of a channel, and ways to load more. */
+export const useHistory = (channelId: string) => {
+  const history = useClientStore('messages', ({ histories }) => histories[channelId] ?? EMPTY_HISTORY);
+  const loader = useMemo(() => createLoader(channelId), [channelId]);
+
+  return { history, loader };
+};
