@@ -5,7 +5,7 @@ const MANA_DIR = path.resolve(import.meta.dirname, '../../../packages/mana');
 /** `SettingControl.module.css` → `SettingControl`. */
 const moduleName = (file: string) => path.basename(file).replace(/\.module\.css$/, '');
 
-/** discord-mana has files with the same name in different folders, so its names include the folder when it differs. */
+/** Some discord-mana files share a name, so the folder is included when it's different. */
 const manaModuleName = (file: string) => {
   const name = moduleName(file);
   const folder = path.basename(path.dirname(file));
@@ -14,8 +14,8 @@ const manaModuleName = (file: string) => {
 };
 
 /**
- * CSS Modules class names that custom themes can rely on: `SettingControl_row` in the client and `mana-Button_button`
- * in discord-mana, the same in every build. Without a hash to tell them apart, file names have to be unique.
+ * Class names without a hash, like `StartScreen_content` and `mana-Button_button`, so custom themes don't break between
+ * builds. This means CSS file names have to be unique.
  */
 export const createClassNames = () => {
   const files = new Map<string, string>();
@@ -31,7 +31,7 @@ export const createClassNames = () => {
 
     files.set(name, file);
 
-    // discord-mana has classes like `body-md/normal`, which a theme would have to escape.
+    // Classes like `body-md/normal` would need escaping in a theme.
     return `${name}_${className.replaceAll('/', '-')}`;
   };
 };

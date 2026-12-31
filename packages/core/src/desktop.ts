@@ -1,4 +1,4 @@
-/** What the desktop shell exposes to the web app as `window.desktop`. */
+/** `window.desktop` in the Electron app. */
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
   versions: { electron: string; chrome: string };

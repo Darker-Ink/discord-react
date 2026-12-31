@@ -2,7 +2,6 @@ import type { APIUser } from 'discord-api-types/v10';
 import { createEventStore } from './createEventStore';
 
 export interface CurrentUserState {
-  /** The person who is logged in. */
   user: APIUser | null;
 }
 

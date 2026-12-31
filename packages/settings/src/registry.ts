@@ -8,7 +8,7 @@ interface RegistryState {
 
 const registry = createStore<RegistryState>(() => ({ groups: [] }));
 
-/** Adds a group, in place of an earlier one with the same id (a hot reload runs its declaration again). */
+/** Replaces a group with the same id, because hot reload registers it again. */
 export const registerGroup = (group: SettingsGroup) => {
   const { groups } = registry.getState();
   const index = groups.findIndex(({ id }) => id === group.id);
@@ -26,5 +26,4 @@ export const unregisterGroup = (group: SettingsGroup) => {
   });
 };
 
-/** Every registered group, for the settings screen. */
 export const useSettingsGroups = () => useStore(registry, ({ groups }) => groups);

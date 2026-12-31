@@ -3,7 +3,6 @@ import { createStore, type StoreApi } from 'zustand/vanilla';
 
 type EventName = keyof AppEvents;
 
-/** What each event changes. Returning the state as it was changes nothing. */
 export type EventHandlers<State> = {
   [Name in EventName]?: (state: State, payload: AppEvents[Name]) => State | Partial<State>;
 };
@@ -15,10 +14,7 @@ export interface EventStoreOptions<State> {
 
 export type CreateStore<State> = (dispatcher: AppDispatcher) => StoreApi<State>;
 
-/**
- * Describes a store whose state only changes in response to events. The result creates the store for one client, before
- * anything else subscribes to it, so listeners always see stores that are up to date.
- */
+/** A store that only changes through events. Create it before anything else subscribes, so listeners see the new state. */
 export const createEventStore = <State extends object>({
   initialState,
   handlers,

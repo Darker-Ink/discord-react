@@ -6,7 +6,7 @@ const config: Configuration = {
   productName: 'discord-react',
 
   extraMetadata: {
-    // The scoped workspace name would otherwise end up in the executable and the user data folder.
+    // Otherwise the executable and data folder get the scoped package name.
     name: 'discord-react',
     desktopName: `${APP_ID}.desktop`,
   },

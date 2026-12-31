@@ -16,5 +16,5 @@ const withoutEmpty = (endpoints: Partial<Endpoints>): Partial<Endpoints> => {
   return Object.fromEntries(filled);
 };
 
-/** A test server's addresses from `.env.local`, used in place of Discord's. Builds always use Discord. */
+/** From `.env.local`. Builds always use Discord. */
 export const testEndpoints = env.DEV ? withoutEmpty(configured) : {};

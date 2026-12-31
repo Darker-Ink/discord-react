@@ -1,5 +1,5 @@
-/** The app's name on the web. The app's pages load from this origin, but it's never contacted. */
+/** The origin of the app's pages. Nothing is requested from the real domain. */
 export const APP_HOST = 'client.discord-mana.dev';
 
-/** The same name the way operating systems want it: `dev.discord-mana.client`. */
+/** `dev.discord-mana.client` */
 export const APP_ID = APP_HOST.split('.').reverse().join('.');

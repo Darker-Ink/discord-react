@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { profiles } from '@discord-react/settings';
 import type { APIResolvedUser } from 'discord-mana';
 
-/** The user without the extras that are turned off in the settings. Use it wherever a user is shown. */
+/** Removes what's turned off in the settings. Use it wherever a user is shown. */
 export const useVisibleUser = <User extends APIResolvedUser>(user: User): User => {
   const clanTags = profiles.use('clanTags');
   const avatarDecorations = profiles.use('avatarDecorations');

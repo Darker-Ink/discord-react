@@ -1,6 +1,6 @@
 export * from './createClient';
 export * from './endpoints';
-// Has to stay `export *`: declaration merging into ClientEvents doesn't reach through named re-exports.
+// Keep this as `export *`, or declaration merging into ClientEvents stops working.
 export * from './events';
 export * from './stores';
 export type { DesktopBridge } from './desktop';

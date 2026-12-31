@@ -3,7 +3,7 @@ import { blankLinesBetweenMembers } from './blankLinesBetweenMembers.js';
 
 const VARIABLES = ['const', 'let'];
 
-/** Statements that always stand apart from what's around them. */
+/** These always get a blank line before and after. */
 const SEPARATE = [
   'block-like',
   'class',
@@ -19,7 +19,7 @@ const SEPARATE = [
   'type',
 ];
 
-/** Blank lines between groups of code. All of it is fixed by `pnpm lint --fix`. */
+/** `pnpm lint --fix` fixes all of these. */
 export const spacing = {
   plugins: {
     '@stylistic': stylistic,

@@ -7,7 +7,6 @@ interface SettingControlProps {
   setting: Setting;
 }
 
-/** The control for one setting, picked by the setting's type. */
 export const SettingControl = ({ group, name, setting }: SettingControlProps) => {
   const { label, description } = setting;
   const value = group.use(name);

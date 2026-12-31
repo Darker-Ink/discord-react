@@ -1,4 +1,4 @@
-/** Where the client finds Discord. Addresses have no trailing slash. */
+/** No trailing slashes. */
 export interface Endpoints {
   /** Without the version. */
   api: string;

@@ -42,7 +42,7 @@ export const select = <const Value extends string>(options: SelectOptions<Value>
 
 export const slider = (options: SliderOptions): SliderSetting => ({ type: 'slider', ...options });
 
-/** Whether a value still fits the declaration; saved ones may come from an older version. */
+/** Saved values can be from an older version, so check them. */
 export const isValidValue = <Definition extends Setting>(
   setting: Definition,
   value: unknown,

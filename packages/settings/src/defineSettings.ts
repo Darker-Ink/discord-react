@@ -4,7 +4,7 @@ import type { SettingDefinitions, SettingKey, SettingsDeclaration, SettingsGroup
 import { registerGroup, unregisterGroup } from './registry';
 import { forgetValue, saveValue, valuesStore, type SettingValues } from './valuesStore';
 
-/** Declares a group of settings, which also puts it on the settings screen. */
+/** Also adds the group to the settings screen. */
 export const defineSettings = <Settings extends SettingDefinitions>(
   declaration: SettingsDeclaration<Settings>,
 ): SettingsGroup<Settings> => {

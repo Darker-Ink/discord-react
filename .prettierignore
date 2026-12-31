@@ -2,6 +2,6 @@ pnpm-lock.yaml
 dist/
 release/
 .cache/
-# Vendored code inside discord-mana, kept in its upstream formatting.
+# Vendored
 packages/mana/slate/src/slate-react/
 packages/mana/components/src/focus-layers/

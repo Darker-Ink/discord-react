@@ -4,7 +4,7 @@ import styles from './StartScreen.module.css';
 
 const runtime = window.desktop ? `Electron ${window.desktop.versions.electron}` : 'the browser';
 
-/** Stands in for the login screen until there is one. */
+/** Placeholder until there's a login. */
 export const StartScreen = () => (
   <ScrollerAuto className={styles.screen}>
     <main className={styles.content}>

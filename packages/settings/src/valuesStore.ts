@@ -2,7 +2,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
 import type { SettingValue } from './definitions';
 
-/** By group id, then setting key. Holds only what differs from the default. */
+/** Group id, then setting key. Defaults aren't stored. */
 export type SettingValues = Record<string, Record<string, SettingValue>>;
 
 export const valuesStore = createStore<SettingValues>()(

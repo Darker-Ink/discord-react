@@ -7,12 +7,11 @@ const SCHEME = 'app';
 
 export const APP_URL = `${SCHEME}://${APP_HOST}/`;
 
-/** The built web app: next to the executable when packaged, in its own folder otherwise. */
 const webRoot = app.isPackaged ? join(process.resourcesPath, 'web') : join(import.meta.dirname, '../../web/dist');
 
 const notFound = () => new Response('Not found', { status: 404 });
 
-/** The file behind an app:// URL, or null when it points outside the web folder. */
+/** Null when the URL points outside the web folder. */
 const resolveFile = (url: URL): string | null => {
   const file = join(webRoot, decodeURIComponent(url.pathname));
 
@@ -36,7 +35,7 @@ const handleRequest = async (request: Request): Promise<Response> => {
   }
 };
 
-/** Has to run before the app is ready. */
+/** Call this before the app is ready. */
 export const registerAppScheme = () => {
   protocol.registerSchemesAsPrivileged([
     { scheme: SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },

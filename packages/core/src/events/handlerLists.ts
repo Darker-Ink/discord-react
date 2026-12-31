@@ -1,9 +1,6 @@
-/**
- * Keeps a list of handlers per event. Lists are replaced, never mutated, so a running dispatch isn't affected by
- * handlers that come or go during it.
- */
+/** Lists are replaced, not mutated, so handlers can be added and removed during a dispatch. */
 export const createHandlerLists = <Handlers extends object>() => {
-  // Wrapped, so that a handler added twice can be removed once.
+  // Wrapped so a handler added twice can be removed once.
   type Entries = { [Name in keyof Handlers]?: { handler: Handlers[Name] }[] };
 
   const entries: Entries = {};

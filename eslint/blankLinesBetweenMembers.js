@@ -1,6 +1,6 @@
 /**
- * Puts a blank line between the members of an interface, a type or an object when one of them is documented or takes up
- * several lines. In objects, only functions and calls count, so plain nested data stays together.
+ * Blank lines around interface, type and object members that are multiline or have a doc comment. In objects only
+ * functions and calls count, so nested data stays together.
  */
 
 const isMultiline = (node) => node.loc.start.line !== node.loc.end.line;

@@ -40,7 +40,7 @@ const startElectron = () => {
   });
 };
 
-// The next Electron starts once this one has exited and released the single instance lock.
+// Electron starts again on exit, once the single instance lock is free.
 const restartElectron = () => {
   restarting = true;
   electronProcess.kill();
