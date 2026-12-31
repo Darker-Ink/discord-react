@@ -1,0 +1,60 @@
+.row {
+  position: relative;
+  padding-block: 10px;
+  color: var(--text-muted);
+}
+
+.new {
+  animation: channel-override-highlight 1s ease-in-out;
+}
+
+.channel {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-width: 0;
+}
+
+.icon {
+  flex: none;
+}
+
+.names {
+  min-width: 0;
+}
+
+.disabled {
+  opacity: 0.3;
+}
+
+.removeCell {
+  position: absolute;
+  top: -10px;
+  inset-inline-end: -8px;
+}
+
+.remove {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-round);
+  background-color: var(--background-surface-high);
+  color: var(--interactive-text-default);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.row:hover .remove,
+.remove:focus-visible {
+  opacity: 1;
+}
+
+.remove:hover {
+  color: var(--text-feedback-critical);
+}
+
+@keyframes channel-override-highlight {
+  from {
+    background-color: var(--background-mod-strong);
+  }
+}

@@ -1,0 +1,23 @@
+.row {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  height: 48px;
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.names {
+  flex: 1;
+  min-width: 0;
+}

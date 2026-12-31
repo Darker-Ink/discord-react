@@ -1,0 +1,73 @@
+import { useRef, useState } from 'react';
+import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
+import { updateGroup } from '@/features/dms/lib/actions';
+import { discardChanges } from '@/features/dms/lib/confirms';
+import { getDefaultGroupName, getGroupIconUrl, type GroupSummary } from '@/features/dms/lib/groups';
+import { FormModal } from '@/features/modals';
+import { GroupIconEditor } from './GroupIconEditor';
+
+const ICON_SIZE = 240;
+
+interface EditGroupModalProps extends ModalRenderProps {
+  group: GroupSummary;
+}
+
+export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupModalProps) => {
+  const [name, setName] = useState(group.name ?? '');
+  const isSaved = useRef(false);
+
+  // Undefined until it's changed, null when it's removed.
+  const [newIcon, setNewIcon] = useState<string | null>();
+
+  const icon = newIcon === undefined ? getGroupIconUrl(group, ICON_SIZE) : newIcon;
+  const hasNewName = name !== (group.name ?? '');
+  const hasChanges = hasNewName || newIcon !== undefined;
+
+  const save = async () => {
+    await updateGroup(group.id, { ...(hasNewName && { name }), ...(newIcon !== undefined && { icon: newIcon }) });
+    isSaved.current = true;
+  };
+
+  const handleClose = () => {
+    if (hasChanges && !isSaved.current) {
+      void discardChanges.open({ onDiscard: onClose });
+    } else {
+      onClose();
+    }
+  };
+
+  return (
+    <FormModal
+      transitionState={transitionState}
+      onClose={handleClose}
+      title="Edit Group"
+      submitText="Save"
+      canSubmit={hasChanges}
+      onSubmit={save}
+    >
+      <Stack gap={24}>
+        <Stack gap={12} align="center">
+          <GroupIconEditor image={icon} onChange={setNewIcon} />
+
+          {icon && (
+            <TextButton
+              variant="critical"
+              textVariant="body-sm/medium"
+              text="Remove Icon"
+              onClick={() => setNewIcon(null)}
+            />
+          )}
+        </Stack>
+
+        <TextInput
+          aria-label="Group Name"
+          placeholder={getDefaultGroupName(group.recipients)}
+          maxLength={100}
+          value={name}
+          onChange={setName}
+          autoFocus
+        />
+      </Stack>
+    </FormModal>
+  );
+};

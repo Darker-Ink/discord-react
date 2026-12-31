@@ -1,0 +1,25 @@
+.row {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+  width: 100%;
+  margin-bottom: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-muted);
+  text-align: start;
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.row:active {
+  background-color: var(--interactive-background-active);
+}
+
+.label {
+  flex: 1;
+}

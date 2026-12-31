@@ -1,0 +1,136 @@
+/** Discord's MessageNotificationLevel. `Inherit` only exists for channels. */
+const MessageNotifications = { All: 0, OnlyMentions: 1, Nothing: 2, Inherit: 3 } as const;
+
+const GUILD_UNREAD_FLAGS = { all: 1 << 11, onlyMentions: 1 << 12 };
+const CHANNEL_UNREAD_FLAGS = { all: 1 << 10, onlyMentions: 1 << 9 };
+
+type UnreadFlags = typeof GUILD_UNREAD_FLAGS;
+
+export interface MuteConfig {
+  /** In seconds. -1 is until it's turned back on. */
+  selected_time_window: number;
+
+  end_time: string | null;
+}
+
+interface MuteSettings {
+  muted: boolean;
+  mute_config?: MuteConfig | null;
+  message_notifications: number;
+  flags?: number;
+}
+
+export type ChannelNotificationSettings = MuteSettings;
+
+/** A server's notification settings the way Discord sends them, but with the channels by their id. */
+export interface GuildNotificationSettings extends MuteSettings {
+  suppress_everyone: boolean;
+  suppress_roles: boolean;
+  mute_scheduled_events: boolean;
+  mobile_push: boolean;
+
+  /** 1 is off, 2 is on. */
+  notify_highlights: number;
+
+  channel_overrides: Record<string, ChannelNotificationSettings>;
+}
+
+export const HIGHLIGHTS_OFF = 1;
+export const HIGHLIGHTS_ON = 2;
+
+/** `mentionsAndUnreads` notifies like `mentions`, but still marks the channel as unread. */
+export type NotificationLevel = 'all' | 'mentionsAndUnreads' | 'mentions' | 'nothing';
+
+const MESSAGE_NOTIFICATIONS: Record<NotificationLevel, number> = {
+  all: MessageNotifications.All,
+  mentionsAndUnreads: MessageNotifications.OnlyMentions,
+  mentions: MessageNotifications.OnlyMentions,
+  nothing: MessageNotifications.Nothing,
+};
+
+const withUnreadFlag = (flags: number, options: UnreadFlags, flag: number) =>
+  (flags & ~(options.all | options.onlyMentions)) | flag;
+
+/** Accounts without separate unread settings leave the flags alone. */
+const createLevelChange = (
+  level: NotificationLevel,
+  flags: number,
+  options: UnreadFlags,
+  hasUnreadSettings: boolean,
+) => {
+  const showsUnreads = level === 'all' || level === 'mentionsAndUnreads';
+
+  return {
+    message_notifications: MESSAGE_NOTIFICATIONS[level],
+    ...(hasUnreadSettings && {
+      flags: withUnreadFlag(flags, options, showsUnreads ? options.all : options.onlyMentions),
+    }),
+  };
+};
+
+const readLevel = (
+  { message_notifications, flags = 0 }: MuteSettings,
+  options: UnreadFlags,
+  hasUnreadSettings: boolean,
+): NotificationLevel => {
+  switch (message_notifications) {
+    case MessageNotifications.All:
+      return 'all';
+
+    case MessageNotifications.OnlyMentions:
+      return hasUnreadSettings && (flags & options.all) !== 0 ? 'mentionsAndUnreads' : 'mentions';
+
+    default:
+      return 'nothing';
+  }
+};
+
+export const getGuildLevel = (settings: GuildNotificationSettings, hasUnreadSettings: boolean) => {
+  return readLevel(settings, GUILD_UNREAD_FLAGS, hasUnreadSettings);
+};
+
+export const createGuildLevelChange = (
+  level: NotificationLevel,
+  { flags = 0 }: GuildNotificationSettings,
+  hasUnreadSettings: boolean,
+) => createLevelChange(level, flags, GUILD_UNREAD_FLAGS, hasUnreadSettings);
+
+const NO_OVERRIDE: ChannelNotificationSettings = {
+  muted: false,
+  message_notifications: MessageNotifications.Inherit,
+};
+
+export const getChannelOverride = ({ channel_overrides }: GuildNotificationSettings, channelId: string) => {
+  return channel_overrides[channelId] ?? NO_OVERRIDE;
+};
+
+/** The channel's own level, or the server's when it has none. */
+export const getChannelLevel = (settings: GuildNotificationSettings, channelId: string, hasUnreadSettings: boolean) => {
+  const override = getChannelOverride(settings, channelId);
+
+  return override.message_notifications === MessageNotifications.Inherit
+    ? getGuildLevel(settings, hasUnreadSettings)
+    : readLevel(override, CHANNEL_UNREAD_FLAGS, hasUnreadSettings);
+};
+
+export const createChannelLevelChange = (
+  level: NotificationLevel,
+  { flags = 0 }: ChannelNotificationSettings,
+  hasUnreadSettings: boolean,
+) => createLevelChange(level, flags, CHANNEL_UNREAD_FLAGS, hasUnreadSettings);
+
+/** What to send to make a channel follow the server again. */
+export const createOverrideRemoval = ({ flags = 0 }: ChannelNotificationSettings) => ({
+  ...NO_OVERRIDE,
+  mute_config: null,
+  flags: withUnreadFlag(flags, CHANNEL_UNREAD_FLAGS, 0),
+});
+
+export const isMuted = ({ muted, mute_config }: MuteSettings) => {
+  return muted && (!mute_config?.end_time || new Date(mute_config.end_time) > new Date());
+};
+
+export const hasOverride = (override: ChannelNotificationSettings) =>
+  isMuted(override) ||
+  override.message_notifications !== MessageNotifications.Inherit ||
+  ((override.flags ?? 0) & (CHANNEL_UNREAD_FLAGS.all | CHANNEL_UNREAD_FLAGS.onlyMentions)) !== 0;

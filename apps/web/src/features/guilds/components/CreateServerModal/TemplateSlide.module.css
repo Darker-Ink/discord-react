@@ -1,0 +1,16 @@
+.templates {
+  height: 330px;
+  margin-top: var(--space-24);
+}
+
+.label {
+  margin-block: var(--space-16) var(--space-8);
+}
+
+.footer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  align-items: center;
+}

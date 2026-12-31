@@ -1,0 +1,21 @@
+.label {
+  margin-top: var(--space-16);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+}
+
+.example {
+  padding: var(--space-4);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-xs);
+  background-color: var(--background-mod-muted);
+  color: var(--text-strong);
+  font-size: 14px;
+  line-height: 18px;
+  cursor: pointer;
+}

@@ -1,0 +1,5 @@
+.rule {
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+}

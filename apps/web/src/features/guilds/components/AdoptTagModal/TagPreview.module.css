@@ -1,0 +1,23 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 288px;
+  padding: var(--space-12);
+}
+
+.message {
+  display: flex;
+  gap: var(--space-12);
+  opacity: 0.2;
+}
+
+.highlighted {
+  opacity: 1;
+}
+
+.author {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}

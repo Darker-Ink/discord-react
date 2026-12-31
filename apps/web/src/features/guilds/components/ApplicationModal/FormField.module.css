@@ -1,0 +1,11 @@
+.field {
+  margin-top: var(--space-32);
+
+  /* Room for the focus rings. */
+  padding: 1px;
+}
+
+.label {
+  margin-bottom: var(--space-12);
+  overflow-wrap: break-word;
+}

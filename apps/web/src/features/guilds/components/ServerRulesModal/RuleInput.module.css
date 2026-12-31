@@ -1,0 +1,33 @@
+.rule {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.dragged {
+  opacity: 0.6;
+}
+
+.handle {
+  display: flex;
+  flex: none;
+  padding-block: var(--space-12);
+  color: var(--icon-muted);
+  cursor: grab;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.clear {
+  flex: none;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.rule:hover .clear,
+.clear:focus-within {
+  opacity: 1;
+}

@@ -1,0 +1,59 @@
+.editor {
+  --pencil-size: 32px;
+
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-inline: auto;
+  border-radius: var(--radius-round);
+}
+
+.small {
+  --pencil-size: 24px;
+
+  width: 80px;
+  height: 80px;
+}
+
+/* Leaves a gap around the pencil. */
+.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  mask-image: radial-gradient(
+    circle at calc(100% - var(--pencil-size) / 2) calc(var(--pencil-size) / 2),
+    transparent calc(var(--pencil-size) / 2 + 4px),
+    black 0
+  );
+}
+
+.placeholder {
+  background-color: var(--background-mod-subtle);
+  color: var(--background-mod-strong);
+}
+
+.editor:hover .placeholder {
+  background-color: var(--background-mod-normal);
+}
+
+.pencil {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pencil-size);
+  height: var(--pencil-size);
+  border-radius: var(--radius-round);
+  background-color: var(--background-mod-normal);
+  color: var(--interactive-text-default);
+}
+
+.editor:hover .pencil {
+  color: var(--interactive-text-active);
+}

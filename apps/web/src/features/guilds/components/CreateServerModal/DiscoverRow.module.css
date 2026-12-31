@@ -1,0 +1,32 @@
+.row {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  padding: var(--space-12);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.row:active {
+  background-color: var(--interactive-background-active);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background-color: var(--green-360);
+}
+
+.text {
+  flex: 1;
+}

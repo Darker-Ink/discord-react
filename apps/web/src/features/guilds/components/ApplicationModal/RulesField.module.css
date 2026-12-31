@@ -1,0 +1,23 @@
+.rules {
+  margin: 0 0 var(--space-16);
+  padding: var(--space-4) var(--space-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+  list-style: none;
+}
+
+.rule {
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-4);
+}
+
+.rule:not(:last-child) {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}

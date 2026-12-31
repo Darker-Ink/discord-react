@@ -1,0 +1,20 @@
+.label {
+  margin-bottom: var(--space-8);
+}
+
+.group {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  width: 100%;
+  padding: var(--space-8);
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.group:hover {
+  background-color: var(--interactive-background-hover);
+}
