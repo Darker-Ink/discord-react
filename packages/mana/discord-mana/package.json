@@ -1,0 +1,23 @@
+{
+  "name": "discord-mana",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Discord's Mana design system for React: tokens, icons, components and message rendering in one package.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@discord-mana/components": "workspace:*",
+    "@discord-mana/emoji": "workspace:*",
+    "@discord-mana/icons": "workspace:*",
+    "@discord-mana/markdown": "workspace:*",
+    "@discord-mana/messages": "workspace:*",
+    "@discord-mana/slate": "workspace:*",
+    "@discord-mana/tokens": "workspace:*"
+  }
+}
