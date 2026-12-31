@@ -72,8 +72,9 @@
   --custom-user-profile-avatar-size: 120px;
 }
 :root .user-profile-sidebar {
-  --custom-user-profile-banner-height: 120px;
-  --custom-user-profile-footer-height: 44px;
+  --custom-user-profile-banner-height: 105px;
+  --custom-user-profile-footer-height: 72px;
+  --custom-user-profile-theme-padding: 2px;
 }
 :root .custom-user-profile-theme.user-profile-popout {
   --custom-user-profile-theme-padding: 2px;

@@ -4,18 +4,18 @@
   gap: var(--space-4);
 }
 .children {
-  display: flex;
-  gap: var(--space-12);
-  justify-content: space-between;
+  display: flow-root;
+  position: relative;
 }
-.textChildren {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  row-gap: var(--space-4);
+.textChildren > * + * {
+  margin-top: var(--space-4);
 }
-.textChildren.verticallyCenterAlign {
-  justify-content: center;
+.accessorySpace {
+  display: none;
+  margin-inline-start: var(--space-12);
+}
+.sizer {
+  display: none;
 }
 .accessory {
   align-items: flex-start;
@@ -24,4 +24,32 @@
 }
 .accessory.restrictWidth {
   max-width: calc(50% - var(--space-12));
+}
+/* The text goes on under the accessory. */
+.wrapAroundAccessory .accessorySpace {
+  display: block;
+  float: inline-end;
+}
+.wrapAroundAccessory.textBelowAccessory .accessorySpace {
+  margin-bottom: var(--space-4);
+}
+.wrapAroundAccessory .sizer {
+  display: block;
+  height: 0;
+  max-width: 100%;
+}
+.wrapAroundAccessory .accessory {
+  inset-inline-end: 0;
+  position: absolute;
+  top: 0;
+}
+/* Short text is centered next to a button. */
+.rowLayout {
+  align-items: center;
+  display: flex;
+  gap: var(--space-12);
+}
+.rowLayout .textChildren {
+  flex: 1;
+  min-width: 0;
 }

@@ -164,6 +164,8 @@ export interface ChannelTextAreaProps {
   onResize?: (height: number) => void;
   /** A bar attached to the top of the chat bar, like the one of a reply. */
   attachedBar?: ReactNode;
+  /** The files to send, above the text (`MessageUploads`). */
+  attachments?: ReactNode;
   /** Rendered at the end of the chat bar. */
   children?: ReactNode;
   'aria-describedby'?: string;
@@ -223,6 +225,7 @@ export const ChannelTextArea = ({
   onKeyDown,
   onResize,
   attachedBar,
+  attachments,
   children,
   'aria-describedby': ariaDescribedBy,
   'aria-labelledby': ariaLabelledBy,
@@ -231,6 +234,7 @@ export const ChannelTextArea = ({
   const editorRef = useRef<ChannelEditorHandle>(null);
   const autocompleteRef = useRef<AutocompleteHandle>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const pickerAnchorRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => editorRef.current!, []);
 
@@ -384,10 +388,10 @@ export const ChannelTextArea = ({
           section={activeCommandSection}
         />
       )
-    ) : disabled || !type.attachments ? null : renderAttachButton != null ? (
+    ) : !type.attachments ? null : renderAttachButton != null ? (
       renderAttachButton(styles.attachButton)
     ) : (
-      <AttachButton className={styles.attachButton} />
+      <AttachButton className={styles.attachButton} disabled={disabled} />
     );
   const { isVisible, showsUpsell } = getCharacterCountVisibility({
     type,
@@ -423,9 +427,11 @@ export const ChannelTextArea = ({
         disabled={disabled}
         isEmpty={textValue.trim().length === 0}
         onSubmit={() => editorRef.current?.submit()}
+        pickerAnchorRef={pickerAnchorRef}
         renderEmojiPicker={(closePopout) => (
           <EmojiPicker
             {...emojiPickerProps}
+            hasTabWrapper
             pickerIntention={EmojiIntention.CHAT}
             guildId={guildId}
             closePopout={() => {
@@ -462,6 +468,7 @@ export const ChannelTextArea = ({
             [styles.error]: error != null,
           })}
         >
+          <div ref={pickerAnchorRef} className={styles.pickerAnchor} />
           {hasFloatingBar ? (
             // The new member action bar's slot (empty for members).
             <div className={styles.floatingBars} />
@@ -479,6 +486,7 @@ export const ChannelTextArea = ({
               [styles.hasStackedBar]: hasStackedBars,
             })}
           >
+            {activeCommand == null ? attachments : null}
             {commandsEnabled && !type.hideAttachmentArea ? <ChannelAttachmentArea store={commandStore} /> : null}
             <div
               className={clsx(styles.inner, {

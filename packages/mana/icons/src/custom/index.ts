@@ -15,3 +15,4 @@ export { ServerTemplateIcon } from './ServerTemplateIcon';
 export { ShopPurchaseThankYouIllustration } from './ShopPurchaseThankYouIllustration';
 export { SpotifyLogoIcon } from './SpotifyLogoIcon';
 export { SWITCH_ICON_PATHS } from './switchIconPaths';
+export { loadHeadphonesAnimation, loadMicrophoneAnimation, loadSettingsAnimation } from '../lottie/loaders';

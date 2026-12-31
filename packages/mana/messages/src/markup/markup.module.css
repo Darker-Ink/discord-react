@@ -159,7 +159,7 @@
 .markup h6 {
   color: var(--custom-message-content-color, var(--text-strong));
   font-family: var(--font-primary);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.375em;
   margin: 16px 0 4px;
 }

@@ -387,3 +387,10 @@
   composes: scrollableContainer;
   max-height: calc(var(--custom-channel-textarea-text-area-max-height) + 80px);
 }
+.pickerAnchor {
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-end: 23px;
+  width: 0;
+  pointer-events: none;
+}

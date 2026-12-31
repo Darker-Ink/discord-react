@@ -25,6 +25,10 @@
   text-align: initial;
   width: auto;
 }
+.withoutCaret {
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+}
 .tooltipContent {
   overflow: hidden;
 }

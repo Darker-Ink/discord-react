@@ -21,7 +21,8 @@ export interface SlidesProps {
   width: number | string;
   // Called when a slide has finished moving in, e.g. to focus its first input.
   onSlideReady?: (id: string) => void;
-  children: ReactElement<SlideProps> | ReactElement<SlideProps>[];
+  // One `Slide` for each.
+  children: ReactNode;
 }
 
 // Shows one slide at a time and animates to its height. A later slide comes in from the right, an
@@ -55,7 +56,7 @@ export const Slides = ({ activeSlide, width, onSlideReady, children }: SlidesPro
   );
 
   return (
-    <animated.div className={styles.slides} style={{ width, height: size.height }}>
+    <animated.div className={styles.slides} style={{ width, height: size.height.to(Math.round) }}>
       {transitions(({ position }, id) => (
         <animated.div
           ref={id === activeSlide ? activeRef : null}

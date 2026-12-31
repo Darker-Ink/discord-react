@@ -35,6 +35,7 @@ import actionRowStyles from './ActionRow.module.css';
 import containerStyles from './Container.module.css';
 import fileStyles from './FileComponent.module.css';
 import sectionStyles from './Section.module.css';
+import { useAccessoryWrap } from './useAccessoryWrap';
 import separatorStyles from './Separator.module.css';
 import textStyles from './TextDisplay.module.css';
 import markdownStyles from './TextDisplayMarkdown.module.css';
@@ -276,18 +277,32 @@ export const Section = ({
   const context = useComponentContext();
   const [ref, outerWidth] = useMeasuredWidth();
   const restrictWidth = useIsWidthLimited(outerWidth);
-  const centered = accessory?.type === ComponentType.Button || accessory?.type === ComponentType.OverflowMenu;
+  const hasAccessory = accessory != null;
+  const { textRef, accessoryRef, spaceRef, sizerRef, textFits } = useAccessoryWrap(hasAccessory, components);
+  const isButton = accessory?.type === ComponentType.Button || accessory?.type === ComponentType.OverflowMenu;
+  const isRow = isButton && textFits;
   return (
     <div className={sectionStyles.section} ref={ref}>
-      <div className={sectionStyles.children}>
-        <div className={clsx(sectionStyles.textChildren, { [sectionStyles.verticallyCenterAlign]: centered })}>
+      <div
+        className={clsx(sectionStyles.children, {
+          [sectionStyles.wrapAroundAccessory]: hasAccessory && !isRow,
+          [sectionStyles.textBelowAccessory]: !textFits,
+          [sectionStyles.rowLayout]: isRow,
+        })}
+      >
+        {hasAccessory && <div className={sectionStyles.accessorySpace} ref={spaceRef} aria-hidden />}
+        <div className={sectionStyles.textChildren} ref={textRef}>
           {renderComponents(components)}
         </div>
-        {accessory != null ? (
-          <div className={clsx(sectionStyles.accessory, { [sectionStyles.restrictWidth]: restrictWidth })}>
+        {hasAccessory && (
+          <div
+            className={clsx(sectionStyles.accessory, { [sectionStyles.restrictWidth]: restrictWidth })}
+            ref={accessoryRef}
+          >
             {renderAccessory(accessory)}
           </div>
-        ) : null}
+        )}
+        {hasAccessory && <div className={sectionStyles.sizer} ref={sizerRef} aria-hidden />}
       </div>
       {context?.message != null ? <ComponentError component={component} /> : null}
     </div>

@@ -4,15 +4,22 @@ import styles from './MessageStickers.module.css';
 
 const SIZE = 160;
 
+const MEDIA_URL = CDN_URL.replace('cdn.discordapp.com', 'media.discordapp.net');
+
 /** Lottie stickers need a player, so they have no image. */
 export const getStickerURL = ({ id, format_type: format }: APIStickerItem, size: number = SIZE) => {
+  const scale = Math.min(2, Math.ceil(globalThis.devicePixelRatio ?? 1));
+  const query = `size=${size * scale}`;
+
   switch (format) {
     case StickerFormatType.Lottie:
       return null;
     case StickerFormatType.GIF:
-      return `${CDN_URL.replace('cdn.discordapp.com', 'media.discordapp.net')}/stickers/${id}.gif?size=${size * 2}`;
+      return `${MEDIA_URL}/stickers/${id}.gif?${query}`;
+    case StickerFormatType.APNG:
+      return `${MEDIA_URL}/stickers/${id}.png?${query}`;
     default:
-      return `${CDN_URL}/stickers/${id}.png?size=${size * 2}`;
+      return `${MEDIA_URL}/stickers/${id}.webp?${query}&quality=lossless`;
   }
 };
 

@@ -27,7 +27,7 @@ export type UserProfileThemeType = (typeof UserProfileThemeTypes)[keyof typeof U
 const THEME_TYPE_CLASS_NAMES: Record<UserProfileThemeType, string> = {
   POPOUT: 'user-profile-popout',
   MODAL_V2: 'user-profile-modal-v2',
-  SIDEBAR: 'user-profile-sidebar',
+  SIDEBAR: 'user-profile-sidebar user-profile-sidebar-redesign',
   VIDEO_TILE_BACKGROUND: 'user-profile-video-tile-background',
   EMBED: 'user-profile-embed',
 };
@@ -56,9 +56,9 @@ export const USER_PROFILE_SPECS: Partial<Record<UserProfileThemeType, UserProfil
     avatarSize: 80,
     avatarOffsetX: 10,
     avatarOffsetY: 8,
-    bannerWidth: 340,
-    bannerHeight: 120,
-    themePadding: 0,
+    bannerWidth: 300,
+    bannerHeight: 105,
+    themePadding: 2,
   },
   VIDEO_TILE_BACKGROUND: {
     avatarSize: 80,

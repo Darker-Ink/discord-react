@@ -1,0 +1,99 @@
+.answer {
+  --custom-poll-style-vote-percentage: var(--interactive-background-active);
+  --custom-poll-style-border: transparent;
+
+  display: flex;
+}
+.voted {
+  --custom-poll-style-vote-percentage: hsl(var(--brand-500-hsl) / 0.2);
+  --custom-poll-style-border: var(--control-brand-foreground);
+}
+.winner {
+  --custom-poll-style-vote-percentage: hsl(var(--green-360-hsl) / 0.2);
+  --custom-poll-style-border: var(--status-positive);
+}
+:global(.theme-light) .winner {
+  --custom-poll-style-vote-percentage: hsl(var(--green-400-hsl) / 0.2);
+}
+.enabled {
+  cursor: pointer;
+}
+.answerInner {
+  align-items: center;
+  background-color: var(--background-mod-muted);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  color: var(--text-default);
+  display: flex;
+  gap: 8px;
+  min-height: 50px;
+  outline: 1px solid var(--custom-poll-style-border);
+  overflow: hidden;
+  padding: 8px 16px;
+  position: relative;
+  transition:
+    background-color var(--custom-button-transition-duration) ease,
+    outline-color var(--custom-button-transition-duration) ease;
+  width: 100%;
+  word-break: break-word;
+  z-index: 1;
+}
+.answer:hover .currentlyVoting {
+  outline-color: var(--border-strong);
+}
+.answer .currentlyVoting.selected {
+  outline-color: var(--control-brand-foreground);
+}
+.emoji {
+  height: 24px;
+  margin-inline-end: 2px;
+  width: 24px;
+}
+.label {
+  margin-inline-end: auto;
+  min-width: 0;
+}
+.votesData {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+.votePercentageBar {
+  background-color: var(--custom-poll-style-vote-percentage);
+  bottom: 0;
+  inset-inline-start: 0;
+  position: absolute;
+  top: 0;
+  z-index: -1;
+}
+.growing {
+  animation: grow 1.2s ease-in-out;
+}
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+.selectionIcon {
+  color: var(--text-default);
+  flex-shrink: 0;
+}
+.selectedRadio {
+  color: var(--control-brand-foreground);
+}
+.checkbox {
+  align-items: center;
+  border: 2px solid var(--text-default);
+  border-radius: 3px;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  height: 20px;
+  justify-content: center;
+  width: 20px;
+}
+.checked {
+  background-color: var(--brand-500);
+  border: none;
+}

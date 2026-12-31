@@ -1,48 +1,33 @@
-import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import { useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import clsx from 'clsx';
-import { Button, Text } from '@discord-mana/components';
-import { Emoji } from '../Emoji/Emoji';
-import type { APIPoll, APIPollMedia } from '../Message/types';
+import { Button, Text, TextButton } from '@discord-mana/components';
+import type { APIPoll } from '../Message/types';
+import { PollAnswer, PollAnswerEmoji, type PollAnswerResult } from './PollAnswer';
 import styles from './MessagePoll.module.css';
 
 type Answer = APIPoll['answers'][number];
+
+const POLL_CLOSED = 'Poll closed';
 
 /** How the client counts a poll down: "3d left", "23h left", "5m left", or "Poll closed". */
 export const formatPollTimeLeft = (expiry: string | null, now: Date) => {
   if (expiry == null) return null;
   const left = Date.parse(expiry) - now.getTime();
   if (Number.isNaN(left)) return null;
-  if (left <= 0) return 'Poll closed';
+  if (left <= 0) return POLL_CLOSED;
   const hours = left / 3_600_000;
-  if (hours >= 24) return `${Math.round(hours / 24)}d left`;
-  if (hours >= 1) return `${Math.round(hours)}h left`;
-  return `${Math.max(1, Math.round(left / 60_000))}m left`;
+  if (hours >= 24) return `${Math.floor(hours / 24)}d left`;
+  if (hours >= 1) return `${Math.floor(hours)}h left`;
+  return `${Math.max(1, Math.floor(left / 60_000))}m left`;
 };
-
-const SelectionIcon = ({ multiple, className }: { multiple: boolean; className?: string }) => (
-  <svg className={clsx(styles.selectionIcon, className)} width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-    {multiple ? (
-      <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
-    ) : (
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-    )}
-  </svg>
-);
-
-export const PollSelectionIcon = SelectionIcon;
-
-/** An answer's emoji, at the client's size. */
-export const PollAnswerEmoji = ({ emoji }: { emoji: NonNullable<APIPollMedia['emoji']> }) => (
-  <span className={styles.emoji}>
-    <Emoji emojiId={emoji.id ?? undefined} emojiName={emoji.name ?? undefined} animated={emoji.animated === true} />
-  </span>
-);
 
 export interface MessagePollProps {
   poll: APIPoll;
   /** "Now", for the time left (defaults to the current time). */
   now?: Date;
   className?: string;
+  /** Votes for these answers; none takes the vote back. */
+  onVote?: (answerIds: number[]) => void | Promise<unknown>;
   /** Replaces the question's text (e.g. an inline editor). */
   renderQuestion?: (text: string) => ReactNode;
   /** Replaces an answer's text. */
@@ -59,14 +44,35 @@ export interface MessagePollProps {
   containerProps?: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement>; [key: `data-${string}`]: unknown };
 }
 
+const getResults = (poll: APIPoll, isExpired: boolean) => {
+  const counts = new Map((poll.results?.answer_counts ?? []).map((answer) => [answer.id, answer]));
+  const all = [...counts.values()];
+  const total = all.reduce((sum, { count }) => sum + count, 0);
+  const most = Math.max(0, ...all.map(({ count }) => count));
+  return {
+    total,
+    hasVoted: all.some((answer) => answer.me_voted),
+    getResult: (id: number): PollAnswerResult => {
+      const { count = 0, me_voted: voted = false } = counts.get(id) ?? {};
+      return {
+        count,
+        percentage: total === 0 ? 0 : Math.round((100 * count) / total),
+        voted,
+        isWinner: isExpired && count > 0 && count === most,
+      };
+    },
+  };
+};
+
 /**
- * A message's poll as the client shows it before voting: the question, "Select one answer" (or "one or more"),
- * the answers with their emoji, and the vote count, time left and Vote button.
+ * A message's poll: the question and its answers with radios or checkboxes, or how many voted for each once the viewer
+ * voted, asked for the results or the poll ended. Without `onVote` it can only be read.
  */
 export const MessagePoll = ({
   poll,
   now,
   className,
+  onVote,
   renderQuestion,
   renderAnswerText,
   renderAnswerStart,
@@ -75,51 +81,106 @@ export const MessagePoll = ({
   children,
   containerProps,
 }: MessagePollProps) => {
+  const [selected, setSelected] = useState<number[]>([]);
+  const [showsResults, setShowsResults] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const multiple = poll.allow_multiselect;
-  const votes = (poll.results?.answer_counts ?? []).reduce((sum, answer) => sum + answer.count, 0);
   const timeLeft = formatPollTimeLeft(poll.expiry, now ?? new Date());
+  const isExpired = timeLeft === POLL_CLOSED || poll.results?.is_finalized === true;
+  const { total, hasVoted, getResult } = getResults(poll, isExpired);
+  const hasResults = isExpired || hasVoted || showsResults;
+  const votes = total === 1 ? '1 vote' : `${total} votes`;
   const question = poll.question.text ?? '';
+  const pick = (id: number) => {
+    if (!multiple) setSelected([id]);
+    else setSelected(selected.includes(id) ? selected.filter((other) => other !== id) : [...selected, id]);
+  };
+  const vote = async (ids: number[]) => {
+    setSubmitting(true);
+    try {
+      await onVote?.(ids);
+      setSelected([]);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+  const action =
+    onVote == null || isExpired ? null : hasVoted ? (
+      <Button variant="secondary" size="sm" text="Remove Vote" disabled={submitting} onClick={() => void vote([])} />
+    ) : showsResults ? (
+      <Button variant="secondary" size="sm" text="Go back to vote" onClick={() => setShowsResults(false)} />
+    ) : (
+      <>
+        <TextButton
+          variant="secondary"
+          textVariant="body-sm/medium"
+          text="Show results"
+          onClick={() => setShowsResults(true)}
+        />
+        <Button
+          variant="primary"
+          size="sm"
+          text="Vote"
+          disabled={selected.length === 0 || submitting}
+          onClick={() => void vote(selected)}
+        />
+      </>
+    );
   return (
-    <div className={clsx(styles.pollContainer, className)}>
-      <div {...containerProps} className={clsx(styles.container, containerProps?.className)}>
-        <div className={styles.header}>
-          <Text variant="body-lg/semibold" color="text-strong" className={styles.question} selectable>
-            {renderQuestion != null ? renderQuestion(question) : question}
-          </Text>
-          <Text variant="body-sm/normal" color="text-muted" className={styles.prompt}>
+    <div {...containerProps} className={clsx(styles.container, className, containerProps?.className)}>
+      <div className={styles.header}>
+        <Text variant="body-md/medium" color="text-strong" className={styles.question} scaleFontToUserSetting>
+          {renderQuestion != null ? renderQuestion(question) : question}
+        </Text>
+        {onVote != null && !isExpired && (
+          <Text variant="body-sm/normal" color="text-muted" className={styles.prompt} scaleFontToUserSetting>
             {multiple ? 'Select one or more answers' : 'Select one answer'}
           </Text>
-        </div>
-        <div className={styles.answersContainer}>
-          {poll.answers.map((answer, index) => {
-            const emoji = answer.poll_media.emoji;
-            return (
-              <div key={answer.answer_id} className={styles.answer}>
-                <div className={styles.answerInner}>
-                  {renderAnswerStart != null ? (
-                    renderAnswerStart(answer, index)
-                  ) : emoji != null ? (
-                    <PollAnswerEmoji emoji={emoji} />
-                  ) : null}
-                  <Text variant="body-md/medium" color="text-default" className={styles.label} selectable>
-                    {renderAnswerText != null ? renderAnswerText(answer, index) : (answer.poll_media.text ?? '')}
-                  </Text>
-                  {renderAnswerEnd != null ? renderAnswerEnd(answer, index) : <SelectionIcon multiple={multiple} />}
-                </div>
-              </div>
-            );
-          })}
-          {afterAnswers}
-        </div>
-        <div className={styles.bottomBar}>
-          <Text variant="body-sm/normal" color="text-muted" className={styles.detailsText}>
-            <span>{votes === 1 ? '1 vote' : `${votes} votes`}</span>
-            {timeLeft != null ? <span>{timeLeft}</span> : null}
-          </Text>
-          <Button variant="primary" size="md" text="Vote" disabled />
-        </div>
-        {children}
+        )}
       </div>
+      <div className={styles.answersContainer} role={multiple || hasResults ? undefined : 'radiogroup'}>
+        {poll.answers.map((answer, index) => {
+          const { answer_id: id, poll_media: media } = answer;
+          const isSelected = selected.includes(id);
+          return (
+            <PollAnswer
+              key={id}
+              text={renderAnswerText != null ? renderAnswerText(answer, index) : (media.text ?? '')}
+              start={
+                renderAnswerStart != null
+                  ? renderAnswerStart(answer, index)
+                  : media.emoji != null && <PollAnswerEmoji emoji={media.emoji} />
+              }
+              end={renderAnswerEnd?.(answer, index)}
+              multiple={multiple}
+              isExpired={isExpired}
+              selected={isSelected}
+              focusable={multiple || isSelected || (selected.length === 0 && index === 0)}
+              result={hasResults ? getResult(id) : null}
+              onSelect={onVote != null ? () => pick(id) : undefined}
+            />
+          );
+        })}
+        {afterAnswers}
+      </div>
+      <div className={styles.bottomBar}>
+        <div className={clsx(styles.detailsText, styles.votes)}>
+          {onVote != null || isExpired ? (
+            <TextButton variant="secondary" textVariant="body-sm/medium" text={votes} />
+          ) : (
+            <Text variant="body-sm/normal" color="text-muted" scaleFontToUserSetting>
+              View original message to interact
+            </Text>
+          )}
+          {timeLeft != null && (onVote != null || isExpired) && (
+            <Text variant="body-sm/normal" color="text-muted" scaleFontToUserSetting>
+              {timeLeft}
+            </Text>
+          )}
+        </div>
+        {action}
+      </div>
+      {children}
     </div>
   );
 };

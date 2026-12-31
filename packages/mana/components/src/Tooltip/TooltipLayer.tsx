@@ -102,6 +102,8 @@ export interface TooltipLayerProps {
   align?: TooltipAlign;
   spacing?: number;
   caretConfig?: TooltipCaretConfig;
+  // Without it, it looks like the client's little popouts.
+  hasCaret?: boolean;
   animationStyle?: SpringValues<{ scale: number; opacity: number }>;
   // Re-positions automatically while set (e.g. when the content can change size).
   positionKey?: string;
@@ -122,6 +124,7 @@ export const TooltipLayer = ({
   align = 'center',
   spacing = 11,
   caretConfig,
+  hasCaret = true,
   animationStyle,
   positionKey,
 }: TooltipLayerProps) => {
@@ -160,12 +163,15 @@ export const TooltipLayer = ({
         const tooltip = (
           <div
             id={id}
-            className={clsx(styles.tooltip, { [styles.richTooltip]: isRichTooltip })}
+            className={clsx(styles.tooltip, {
+              [styles.richTooltip]: isRichTooltip,
+              [styles.withoutCaret]: !hasCaret,
+            })}
             role="tooltip"
             data-position={side}
             data-mana-component="tooltip"
           >
-            <TooltipCaret caretConfig={caret} />
+            {hasCaret && <TooltipCaret caretConfig={caret} />}
             <div className={styles.tooltipContent}>
               {typeof content === 'string' ? <Text variant="body-sm/medium">{content}</Text> : content}
             </div>

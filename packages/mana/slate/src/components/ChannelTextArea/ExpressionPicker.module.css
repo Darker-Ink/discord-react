@@ -1,0 +1,49 @@
+.picker {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 30px minmax(0, 1fr);
+  gap: 12px;
+  width: 498px;
+  height: 486px;
+  padding-top: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-surface-high);
+  box-shadow: var(--shadow-high);
+}
+
+.onlyEmojis {
+  grid-template-rows: minmax(0, 1fr);
+  height: 396px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding-inline: 16px;
+}
+
+.tab {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-default);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background-color: var(--control-secondary-background-hover);
+  color: var(--interactive-text-hover);
+}
+
+.selectedTab {
+  background-color: var(--background-mod-normal);
+  color: var(--text-strong);
+}
+
+.selectedTab:hover {
+  background-color: var(--background-mod-strong);
+  color: var(--interactive-text-active);
+}

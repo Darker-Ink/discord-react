@@ -1,6 +1,7 @@
 import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
 import type { SystemMessageActions } from '../SystemMessage/SystemMessageActions';
 import type { LinkEmbedActions } from '../CodedLinks/types';
+import type { APIMessage } from '../Message/types';
 import type { APIProfileUser } from '../UserProfile/types';
 import type { ComponentButtonSKU } from './ComponentButton';
 
@@ -16,6 +17,8 @@ export interface MessageActions extends SystemMessageActions, LinkEmbedActions {
   openSKU?: (skuId: string) => void;
   /** "Dismiss message" of an ephemeral message. */
   onDismissMessage?: () => void;
+  /** Votes in the message's poll; no answers take the vote back. Without it, polls can only be read. */
+  onPollVote?: (message: APIMessage, answerIds: number[]) => void | Promise<unknown>;
   /**
    * A clickable mention, emoji or channel link in rendered markdown was clicked (the client opens profile and
    * role popouts, emoji details or navigates there).

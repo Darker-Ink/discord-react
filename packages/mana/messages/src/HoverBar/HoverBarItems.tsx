@@ -28,8 +28,9 @@ export interface HoverBarEmoji {
 /** The client's fallback quick reactions, for users without frequently used emojis. */
 export const DEFAULT_QUICK_REACTIONS: readonly HoverBarEmoji[] = [
   { name: '100', surrogates: '💯' },
-  { name: 'laughing', surrogates: '😆' },
-  { name: 'sparkling_heart', surrogates: '💖' },
+  { name: 'thumbsup', surrogates: '👍' },
+  { name: 'thumbsdown', surrogates: '👎' },
+  { name: 'heart', surrogates: '❤️' },
 ];
 
 export type HoverBarReactionType = 'add' | 'remove';

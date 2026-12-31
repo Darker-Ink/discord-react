@@ -20,7 +20,6 @@ import {
 import { useDisplayNameStylesEnabled } from '../DisplayNameStyles/DisplayNameStylesContext';
 import { useDisplayNameStylesFont } from '../DisplayNameStyles/useDisplayNameStyles';
 import { UserNameWithEffects } from '../DisplayNameStyles/UserNameWithEffects';
-import { useMessageActions } from '../MessageComponents/MessageActions';
 import {
   createResolver,
   useMessageResolvers,
@@ -33,11 +32,11 @@ import { MessageGuildTagChip, UserGuildTag } from '../UserProfile/GuildTag';
 import { getAvatarDecoration } from '../UserProfile/profile';
 import { useProfileAssets } from '../UserProfile/resolvers';
 import { useDecorationAnimation } from '../UserProfile/UserProfileAvatar';
-import { UserPopoutContainer } from '../UserProfile/UserPopoutContainer';
 import { Emoji } from '../Emoji/Emoji';
 import { RoleIcon, useRoleIcon } from '../Roles/RoleIcon';
 import { BotTag, BotTagTypes } from './BotTag';
 import { useMessageI18n } from './messageI18n';
+import { MessageUserPopout, useHasUserPopout } from './MessageUserPopout';
 import { MessageTimestamp } from './MessageTimestamp';
 import { MessageFlags, USER_MESSAGE_TYPES, type APIMessage } from './types';
 import styles from './Message.module.css';
@@ -195,6 +194,8 @@ export interface MessageHeaderProps {
   hideTimestamp?: boolean;
   /** `aria-describedby` of the header (the reply context of a reply). */
   ariaDescribedBy?: string;
+  /** After the author's name and role icon. */
+  authorBadge?: ReactNode;
   onClickUsername?: MouseEventHandler<HTMLElement>;
   onClickAvatar?: MouseEventHandler<HTMLImageElement>;
   onContextMenu?: MouseEventHandler<HTMLElement>;
@@ -238,6 +239,7 @@ export const MessageHeader = memo(
     author,
     hideTimestamp,
     ariaDescribedBy,
+    authorBadge,
     onClickUsername,
     onClickAvatar,
     onContextMenu,
@@ -246,7 +248,6 @@ export const MessageHeader = memo(
     showTimestampOnHover = false,
   }: MessageHeaderProps) => {
     const resolvers = useMessageResolvers();
-    const { renderUserPopout } = useMessageActions();
     const resolver = createResolver(resolvers, message.resolved);
     const user = resolver.user(message.author.id) ?? message.author;
     const animateAvatar = useContext(MessageAnimationContext)?.animate === true;
@@ -282,8 +283,7 @@ export const MessageHeader = memo(
     const timestampId = getMessageTimestampId(message);
     const usernameRef = useRef<HTMLElement>(null);
     const avatarRef = useRef<HTMLImageElement>(null);
-    // The built-in user popout is opt-in: it needs the profile data (or a popout of the app's own).
-    const hasPopout = resolvers.getUserProfile != null || renderUserPopout != null;
+    const hasPopout = useHasUserPopout();
     // The client knows a message's server from its channel.
     const channel = resolver.channel(message.channel_id);
     const guildId = message.guild_id ?? channel?.guild_id ?? null;
@@ -295,21 +295,10 @@ export const MessageHeader = memo(
           : [],
       [message.flags],
     );
-    const popoutProps = {
-      user,
-      guildId,
-      channelId: message.channel_id,
-      position: 'right' as const,
-      clickTrap: true,
-      renderPopout:
-        renderUserPopout != null
-          ? ({ closePopout }: { closePopout: () => void }) =>
-              renderUserPopout({ user, guildId, channelId: message.channel_id, closePopout })
-          : undefined,
-    };
+    const popoutProps = { message, user, guildId };
     const avatar = compact ? null : (
       <>
-        <UserPopoutContainer {...popoutProps} targetElementRef={avatarRef}>
+        <MessageUserPopout {...popoutProps} targetElementRef={avatarRef}>
           {({ onClick: togglePopout, ...triggerProps }) => (
             <img
               ref={avatarRef}
@@ -331,7 +320,7 @@ export const MessageHeader = memo(
               alt=" "
             />
           )}
-        </UserPopoutContainer>
+        </MessageUserPopout>
         {decorationSrc != null && <img className={styles.avatarDecoration} src={decorationSrc} alt=" " aria-hidden />}
       </>
     );
@@ -359,7 +348,7 @@ export const MessageHeader = memo(
               [styles.hasBadges]: systemTag != null || badges.length > 0,
             })}
           >
-            <UserPopoutContainer {...popoutProps} targetElementRef={usernameRef}>
+            <MessageUserPopout {...popoutProps} targetElementRef={usernameRef}>
               {({ onClick: togglePopout, ...triggerProps }, { isShown }) => (
                 <MessageUsername
                   author={author}
@@ -390,7 +379,8 @@ export const MessageHeader = memo(
                   onContextMenu={onContextMenu}
                 />
               )}
-            </UserPopoutContainer>
+            </MessageUserPopout>
+            {authorBadge}
             {compact ? (
               <>
                 <i className={styles.separator}>:</i>{' '}

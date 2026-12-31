@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from 'react';
 import clsx from 'clsx';
 import type { AnimationItem, LottiePlayer } from 'lottie-web';
@@ -18,6 +19,7 @@ import { PlusLargeIcon, SendMessageIcon } from '@discord-mana/icons';
 import type { ChatInputType } from '../../chatInputTypes';
 import { ApplicationCommandOptionType } from '../../core/applicationCommands';
 import { useEditorContext } from '../../core/context';
+import { ExpressionPicker } from './ExpressionPicker';
 import attachStyles from './AttachButton.module.css';
 import buttonStyles from './ChannelTextAreaButton.module.css';
 import styles from './ChannelTextArea.module.css';
@@ -33,7 +35,7 @@ const noVersion = () => 0;
 /** The class the client's expression picker positions against. */
 const EXPRESSION_PICKER_BUTTON = 'expression-picker-chat-input-button';
 
-interface LottieMarker {
+export interface LottieMarker {
   name: string;
   start: number;
   duration: number;
@@ -67,18 +69,22 @@ export const LottieIcon = ({
   ref,
   animationData,
   markers,
+  initialMarker,
   size = 20,
   className,
 }: {
   ref?: Ref<LottieIconHandle>;
   animationData: LottieAnimationData;
   markers: Record<string, LottieMarker>;
+  /** Rests on this segment's first frame until something plays. Only read when it loads. */
+  initialMarker?: string;
   size?: number;
   className?: string;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<AnimationItem | null>(null);
   const currentRef = useRef<string | null>(null);
+  const [initialName] = useState(initialMarker);
   const reducedMotion = useContext(AccessibilityPreferencesContext).reducedMotion.enabled;
   useImperativeHandle(
     ref,
@@ -113,7 +119,7 @@ export const LottieIcon = ({
     const container = containerRef.current;
     if (container == null) return;
     const names = Object.values(markers);
-    const initial = names.length === 1 ? names[0] : undefined;
+    const initial = initialName != null ? markers[initialName] : names.length === 1 ? names[0] : undefined;
     let canceled = false;
     // Loaded on demand: lottie-web touches `document` as soon as it's imported, which breaks server rendering.
     const data = typeof animationData === 'function' ? animationData() : Promise.resolve(animationData);
@@ -133,7 +139,7 @@ export const LottieIcon = ({
       animationRef.current?.destroy();
       animationRef.current = null;
     };
-  }, [animationData, markers]);
+  }, [animationData, markers, initialName]);
   return (
     <div
       ref={containerRef}
@@ -347,40 +353,28 @@ EmojiButton.displayName = 'EmojiButton';
 export const AttachButton = ({
   className,
   onClick,
+  disabled,
+  ref,
   'aria-label': ariaLabel = 'More message options',
+  'aria-expanded': ariaExpanded = false,
 }: {
   className?: string;
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+  disabled?: boolean;
+  ref?: Ref<HTMLElement>;
   'aria-label'?: string;
+  'aria-expanded'?: boolean;
 }) => (
   <>
-    <div className={attachStyles.uploadInput}>
-      <input
-        className="file-input"
-        tabIndex={-1}
-        multiple
-        accept=""
-        aria-hidden
-        type="file"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          opacity: 0,
-          cursor: 'pointer',
-          fontSize: 0,
-        }}
-      />
-    </div>
     <div className={attachStyles.attachWrapper}>
       <ChannelTextAreaButton
         className={clsx(attachStyles.attachButton, className)}
         childClassName={attachStyles.attachButtonInner}
+        ref={ref}
         isActive={false}
+        disabled={disabled}
         aria-label={ariaLabel}
-        aria-expanded={false}
+        aria-expanded={ariaExpanded}
         aria-haspopup="menu"
         onClick={onClick}
       >
@@ -478,6 +472,8 @@ export interface ChannelTextAreaButtonsProps {
   onEmojiClick?: () => void;
   /** Without `onEmojiClick`, the emoji button opens this (an `EmojiPicker`) in a popout above it. */
   renderEmojiPicker?: (closePopout: () => void) => ReactNode;
+  /** What the emoji picker lines up with. */
+  pickerAnchorRef: RefObject<HTMLElement | null>;
   onGifClick?: () => void;
   onStickerClick?: () => void;
   onGiftClick?: () => void;
@@ -527,6 +523,7 @@ export const ChannelTextAreaButtons = memo(
     onSubmit,
     onEmojiClick,
     renderEmojiPicker,
+    pickerAnchorRef,
     onGifClick,
     onStickerClick,
     onGiftClick,
@@ -575,11 +572,15 @@ export const ChannelTextAreaButtons = memo(
             <Popout
               position="top"
               align="right"
-              spacing={16}
+              spacing={8}
               autoInvert
               nudgeAlignIntoViewport
-              targetElementRef={emojiButtonRef}
-              renderPopout={({ closePopout }) => renderEmojiPicker(closePopout)}
+              targetElementRef={pickerAnchorRef}
+              renderPopout={({ closePopout }) => (
+                <ExpressionPicker type={type} onGifClick={onGifClick} onStickerClick={onStickerClick}>
+                  {renderEmojiPicker(closePopout)}
+                </ExpressionPicker>
+              )}
             >
               {(props, { isShown }) => (
                 <EmojiButton
@@ -602,7 +603,7 @@ export const ChannelTextAreaButtons = memo(
           )}
         </div>,
       );
-    if (showAppLauncher && type.commands?.enabled && activeCommand == null)
+    if (showAppLauncher && type.commands?.enabled && !disabled && activeCommand == null)
       buttons.push(<AppLauncherButton key="appLauncher" onClick={onAppLauncherClick} />);
     if (type.submit?.button != null && (type.submit.ignorePreference || showSubmitButton))
       buttons.push(<SendButton key="submit" onClick={onSubmit} disabled={disabled || isEmpty} />);

@@ -19,7 +19,7 @@ import {
   Tooltip,
   useSpring,
 } from '@discord-mana/components';
-import { ArrowAngleLeftUpIcon, ChevronSmallDownIcon, ReactionIcon } from '@discord-mana/icons';
+import { ArrowAngleLeftUpIcon, ChevronSmallDownIcon, CirclePlusIcon, ReactionIcon } from '@discord-mana/icons';
 import { Emoji } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { UserProfileThemeTypes, type UserProfileThemeType } from './theme';
@@ -287,6 +287,44 @@ export const CustomStatusToolbar = ({
 };
 
 CustomStatusToolbar.displayName = 'CustomStatusToolbar';
+
+export interface AddCustomStatusBubbleProps {
+  /** An idea for a status, in place of it. */
+  prompt: string;
+  /** What the bubble does ("Add custom status"). */
+  label: string;
+  onClick?: () => void;
+}
+
+/** The bubble on the viewer's own profile while they have no custom status. */
+export const AddCustomStatusBubble = ({ prompt, label, onClick }: AddCustomStatusBubbleProps) => {
+  const content = (
+    <>
+      <CirclePlusIcon size="xs" className={styles.addStatusIcon} />
+      <Text variant="body-sm/normal" className={clsx(styles.addStatusPrompt, styles.italicPrompt)}>
+        {prompt}
+      </Text>
+    </>
+  );
+  return (
+    <>
+      <div className={styles.referenceContainer} aria-hidden>
+        <div className={styles.outer}>
+          <span className={styles.inner}>
+            <div className={styles.content}>{content}</div>
+          </span>
+        </div>
+      </div>
+      <div className={clsx(styles.container, styles.editable)}>
+        <Clickable className={styles.outer} aria-label={label} onClick={onClick}>
+          <span className={clsx(styles.inner, styles.clickable)}>{content}</span>
+        </Clickable>
+      </div>
+    </>
+  );
+};
+
+AddCustomStatusBubble.displayName = 'AddCustomStatusBubble';
 
 export interface UserProfileCustomStatusProps {
   user: APIProfileUser;

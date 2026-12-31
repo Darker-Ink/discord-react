@@ -24,7 +24,7 @@ import {
   Tooltip,
   useListItem,
 } from '@discord-mana/components';
-import { TrashIcon } from '@discord-mana/icons';
+import { EyeIcon, EyeSlashIcon, PencilIcon, TrashIcon } from '@discord-mana/icons';
 import { FILE_ICONS } from '@discord-mana/icons/artwork';
 import {
   ObscuredContent,
@@ -391,6 +391,10 @@ export interface ChannelAttachmentUploadProps {
   label?: ReactNode;
   size?: UploadItemSize;
   hideFileName?: boolean;
+  /** Shows the button that hides the file behind a spoiler. */
+  onToggleSpoiler?: () => void;
+  /** Shows the button that changes the file's name and description. */
+  onModify?: () => void;
   onRemove: () => void;
   onClearAll?: () => void;
 }
@@ -401,21 +405,33 @@ export const ChannelAttachmentUpload = ({
   label,
   size = UploadItemSizes.MEDIUM,
   hideFileName = false,
+  onToggleSpoiler,
+  onModify,
   onRemove,
   onClearAll,
 }: ChannelAttachmentUploadProps) => {
   const small = size === UploadItemSizes.SMALL;
+  const SpoilerIcon = upload.spoiler ? EyeSlashIcon : EyeIcon;
+  const actionClassName = clsx({ [styles.action]: small });
+  const iconClassName = clsx({ [styles.actionBarIcon]: small });
   return (
     <UploadItem
       actions={
-        <UploadActionButton
-          className={clsx({ [styles.action]: small })}
-          tooltip="Remove Attachment"
-          onClick={onRemove}
-          dangerous
-        >
-          <TrashIcon size="md" color="currentColor" className={clsx({ [styles.actionBarIcon]: small })} />
-        </UploadActionButton>
+        <>
+          {onToggleSpoiler != null ? (
+            <UploadActionButton className={actionClassName} tooltip="Spoiler Attachment" onClick={onToggleSpoiler}>
+              <SpoilerIcon size="md" color="currentColor" className={iconClassName} />
+            </UploadActionButton>
+          ) : null}
+          {onModify != null ? (
+            <UploadActionButton className={actionClassName} tooltip="Modify Attachment" onClick={onModify}>
+              <PencilIcon size="md" color="currentColor" className={iconClassName} />
+            </UploadActionButton>
+          ) : null}
+          <UploadActionButton className={actionClassName} tooltip="Remove Attachment" onClick={onRemove} dangerous>
+            <TrashIcon size="md" color="currentColor" className={iconClassName} />
+          </UploadActionButton>
+        </>
       }
       id={upload.id}
       onRemove={onRemove}

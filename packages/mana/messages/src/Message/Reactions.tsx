@@ -1,6 +1,6 @@
 import { memo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Clickable, Tooltip } from '@discord-mana/components';
+import { Clickable, RichTooltipProvider, Tooltip } from '@discord-mana/components';
 import { Emoji, type EmojiSize } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getMessageReactionsId } from './MessageHeader';
@@ -125,9 +125,18 @@ export const Reaction = memo(
     if (renderTooltip == null) return <div>{pill}</div>;
     return (
       // The content is only for sight, so it isn't rendered (and loaded) before it shows.
-      <Tooltip asContainer ariaHidden __unsupportedReactNodeAsText={renderTooltip(reaction)} delay={500}>
-        {pill}
-      </Tooltip>
+      <RichTooltipProvider isRichTooltip>
+        <Tooltip
+          asContainer
+          ariaHidden
+          __unsupportedReactNodeAsText={renderTooltip(reaction)}
+          delay={500}
+          spacing={8}
+          hasCaret={false}
+        >
+          {pill}
+        </Tooltip>
+      </RichTooltipProvider>
     );
   },
 );

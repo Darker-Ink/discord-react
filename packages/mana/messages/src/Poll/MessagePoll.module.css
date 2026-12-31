@@ -1,11 +1,4 @@
-/* The client's poll in a message (pollContainer in the accessories, then the poll card). */
-.pollContainer {
-  margin: 4px 0;
-}
 .container {
-  --custom-poll-style-vote-percentage: var(--interactive-background-active);
-  --custom-poll-style-label: var(--text-default);
-  --custom-poll-style-border: transparent;
   background-color: var(--background-surface-high);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -39,47 +32,6 @@
   grid-template-columns: 1fr;
   margin: 8px 0 16px;
 }
-.answer {
-  display: flex;
-}
-.answerInner {
-  align-items: center;
-  background-color: var(--background-mod-muted);
-  border-radius: var(--radius-sm);
-  box-sizing: border-box;
-  color: var(--text-default);
-  display: flex;
-  gap: 8px;
-  min-height: 50px;
-  outline: 1px solid var(--custom-poll-style-border);
-  overflow: hidden;
-  padding: 8px 16px;
-  position: relative;
-  width: 100%;
-  word-break: break-word;
-  z-index: 1;
-}
-.emoji {
-  align-items: center;
-  display: flex;
-  flex: none;
-  height: 24px;
-  justify-content: center;
-  margin-inline-end: 2px;
-  width: 24px;
-}
-.emoji img {
-  height: 24px;
-  width: 24px;
-}
-.label {
-  margin-inline-end: auto;
-  min-width: 0;
-}
-.selectionIcon {
-  color: var(--text-default);
-  flex-shrink: 0;
-}
 .detailsText {
   display: flex;
   white-space: nowrap;
@@ -94,6 +46,11 @@
   flex-direction: row;
   flex-wrap: wrap;
   gap: 16px;
-  justify-content: space-between;
   min-height: var(--custom-button-button-md-height, 38px);
+}
+/* The buttons go to the other side. */
+.votes {
+  align-items: center;
+  display: flex;
+  margin-inline-end: auto;
 }

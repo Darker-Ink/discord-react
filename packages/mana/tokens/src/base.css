@@ -173,3 +173,14 @@ img[alt] {
     --font-weight-semibold-1x-light-theme: 600;
   }
 }
+
+/* See-through shades that the client's stylesheets use without being design tokens. */
+:root {
+  --brand-05a: hsl(var(--brand-500-hsl) / 0.05);
+  --brand-10a: hsl(var(--brand-500-hsl) / 0.1);
+  --brand-15a: hsl(var(--brand-500-hsl) / 0.15);
+  --brand-50a: hsl(var(--brand-500-hsl) / 0.5);
+  --opacity-black-32: hsl(0 0% 0% / 0.32);
+  --opacity-black-72: hsl(0 0% 0% / 0.72);
+  --opacity-white-32: hsl(0 0% 100% / 0.32);
+}

@@ -89,9 +89,11 @@ export {
   type UserProfileSectionProps,
 } from './ProfileSections';
 export {
+  AddCustomStatusBubble,
   CustomStatusBubble,
   CustomStatusToolbar,
   UserProfileCustomStatus,
+  type AddCustomStatusBubbleProps,
   type CustomStatusBubbleProps,
   type UserProfileCustomStatusProps,
 } from './CustomStatusBubble';
@@ -191,3 +193,4 @@ export {
   type UserProfileStackedWidgetPreviewsProps,
   type UserProfileWidgetsTabProps,
 } from './ProfileWidgets/UserProfileWidgets';
+export { useHoverOrFocus } from './useHoverOrFocus';

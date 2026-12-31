@@ -51,6 +51,8 @@ export {
   type ChannelTextAreaButtonProps,
   type ChannelTextAreaButtonsProps,
   type LottieAnimationData,
+  type LottieIconHandle,
+  type LottieMarker,
 } from './components/ChannelTextArea/ChannelTextAreaButtons';
 export {
   CharacterCount as ChannelTextAreaCharacterCount,
@@ -88,4 +90,10 @@ export {
   type CommandOptionValues,
 } from './core/applicationCommands';
 export type { ApplicationCommandAutocompleteRequest } from './core/context';
-export { classifyFile, type CommandOptionUpload, type FileClassification } from './core/uploads';
+export { MessageUploads, type MessageUploadsProps } from './components/ChannelTextArea/MessageUploads';
+export {
+  classifyFile,
+  createCommandOptionUpload,
+  type CommandOptionUpload,
+  type FileClassification,
+} from './core/uploads';

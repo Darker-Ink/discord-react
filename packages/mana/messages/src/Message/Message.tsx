@@ -140,6 +140,8 @@ export interface MessageProps {
   renderReactionTooltip?: ReactionsProps['renderTooltip'];
   /** After the reactions: the button that adds another one. */
   addReactionButton?: ReactNode;
+  /** After the author's name and role icon. */
+  authorBadge?: ReactNode;
   /** The viewer's id: highlights the message when it mentions them. */
   currentUserId?: string;
   /** Whether the message pings the viewer. Without it, `currentUserId` is looked up in the mentions. */
@@ -262,7 +264,15 @@ const MessageAccessories = (props: AccessoriesProps) => {
         <MessageAttachments attachments={attachments} message={message} />
       ) : null}
       {(message.sticker_items?.length ?? 0) > 0 ? <MessageStickers stickers={message.sticker_items ?? []} /> : null}
-      {accessories === undefined && message.poll != null ? <MessagePoll poll={message.poll} now={now} /> : null}
+      {accessories === undefined && message.poll != null ? (
+        <div className={accessoriesStyles.pollContainer}>
+          <MessagePoll
+            poll={message.poll}
+            now={now}
+            onVote={actions.onPollVote && ((answerIds) => actions.onPollVote?.(message, answerIds))}
+          />
+        </div>
+      ) : null}
       {accessories !== undefined ? accessories : null}
       {accessories === undefined && embeds.length > 0 && renderEmbeds ? (
         <MessageEmbeds
@@ -318,6 +328,7 @@ const MessageBody = ({
   mentioned = isMentioned(message, currentUserId),
   sendState,
   onClickReply,
+  authorBadge,
   onReactionClick,
   renderReactionTooltip,
   addReactionButton,
@@ -444,6 +455,7 @@ const MessageBody = ({
             <MessageHeader
               message={message}
               author={author}
+              authorBadge={authorBadge}
               compact={compact}
               showTimestampOnHover={!isGroupStart && compact && !isReply}
               onClickUsername={onClickUsername}
@@ -498,20 +510,22 @@ const MessageBody = ({
         />
         {showHoverBar ? (
           <div className={styles.buttonContainer}>
-            <MessageHoverBarContext.Provider value={hoverBarContext}>
-              <MessageListHoverBar
-                isHeader={!compact && (isGroupStart || isReply) && !system}
-                isReply={!compact && isReply && message.message_reference != null}
-              >
-                {hoverBar}
-              </MessageListHoverBar>
-            </MessageHoverBarContext.Provider>
+            <MessageListHoverBar
+              isHeader={!compact && (isGroupStart || isReply) && !system}
+              isReply={!compact && isReply && message.message_reference != null}
+            >
+              {hoverBar}
+            </MessageListHoverBar>
           </div>
         ) : null}
       </div>
     </FocusRing>
   );
-  return <MessageAnimationContext value={animationContext}>{article}</MessageAnimationContext>;
+  return (
+    <MessageHoverBarContext.Provider value={hoverBarContext}>
+      <MessageAnimationContext value={animationContext}>{article}</MessageAnimationContext>
+    </MessageHoverBarContext.Provider>
+  );
 };
 
 MessageBody.displayName = 'MessageBody';

@@ -1,4 +1,4 @@
-import { useState, type MouseEventHandler, type ReactNode } from 'react';
+import { useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { BlockInteractions, Clickable } from '@discord-mana/components';
 import {
@@ -17,6 +17,7 @@ import { BotTag } from './BotTag';
 import { MessageContent } from './MessageContent';
 import { getBotTagType, getMessageAuthor, getMessageReplyContextId, hasFlag, MessageUsername } from './MessageHeader';
 import { useMessageI18n } from './messageI18n';
+import { MessageUserPopout, useHasUserPopout } from './MessageUserPopout';
 import { useCompactTimestampWidthClass } from './MessageTimestamp';
 import { MessageFlags, MessageType, type APIMessage, type APIUser } from './types';
 import markupStyles from '../markup/markup.module.css';
@@ -102,6 +103,9 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
   const renderMarkdown = useRenderMarkdown();
   const resolver = createResolver(useMessageResolvers(), message.resolved);
   const [hovered, setHovered] = useState(false);
+  const usernameRef = useRef<HTMLElement>(null);
+  const avatarRef = useRef<HTMLImageElement>(null);
+  const hasPopout = useHasUserPopout();
   const toggleHovered = () => setHovered((value) => !value);
   const state = referencedMessage != null ? 'loaded' : referencedMessage === null ? 'deleted' : 'not-loaded';
   const referenced = referencedMessage ?? undefined;
@@ -109,6 +113,9 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
   const repliedAuthor = repliedUser != null ? getMessageAuthor(repliedUser, resolver, referenced?.member) : null;
   const baseAuthor = getMessageAuthor(resolver.user(message.author.id) ?? message.author, resolver, message.member);
   const isContextCommand = message.type === MessageType.ContextMenuCommand;
+
+  const channel = resolver.channel(message.channel_id);
+  const guildId = message.guild_id ?? channel?.guild_id ?? null;
 
   let avatar: ReactNode;
   if (referenced == null || compact)
@@ -123,7 +130,17 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
     );
   else
     avatar = (
-      <img alt="" src={resolver.avatarURL(repliedUser as APIUser, 16) ?? undefined} className={styles.replyAvatar} />
+      <MessageUserPopout message={message} user={repliedUser as APIUser} guildId={guildId} targetElementRef={avatarRef}>
+        {(triggerProps) => (
+          <img
+            ref={avatarRef}
+            {...(hasPopout ? triggerProps : null)}
+            alt=""
+            src={resolver.avatarURL(repliedUser as APIUser, 16) ?? undefined}
+            className={clsx(styles.replyAvatar, { [styles.clickable]: hasPopout })}
+          />
+        )}
+      </MessageUserPopout>
     );
 
   let username: ReactNode = null;
@@ -131,16 +148,29 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
     const tagType = getBotTagType(referenced);
     const mentionsAuthor = (message.mentions ?? []).some((user) => user.id === referenced.author.id);
     username = (
-      <MessageUsername
-        compact
-        author={mentionsAuthor ? { ...repliedAuthor, nick: `@${repliedAuthor.nick}` } : repliedAuthor}
-        channel={resolver.channel(message.channel_id)}
-        systemTag={
-          tagType != null ? (
-            <BotTag className={clsx(styles.botTagCompact, styles.botTag)} type={tagType} useRemSizes />
-          ) : null
-        }
-      />
+      <MessageUserPopout
+        message={message}
+        user={repliedUser as APIUser}
+        guildId={guildId}
+        targetElementRef={usernameRef}
+      >
+        {({ onClick, ...triggerProps }, { isShown }) => (
+          <MessageUsername
+            compact
+            author={mentionsAuthor ? { ...repliedAuthor, nick: `@${repliedAuthor.nick}` } : repliedAuthor}
+            channel={channel}
+            usernameRef={usernameRef}
+            popoutProps={hasPopout ? triggerProps : undefined}
+            showPopout={isShown}
+            onClick={hasPopout ? onClick : undefined}
+            systemTag={
+              tagType != null ? (
+                <BotTag className={clsx(styles.botTagCompact, styles.botTag)} type={tagType} useRemSizes />
+              ) : null
+            }
+          />
+        )}
+      </MessageUserPopout>
     );
   }
 
@@ -248,6 +278,7 @@ export const ExecutedCommand = ({
         aria-expanded={false}
         className={clsx(styles.username, styles.clickable)}
         onClick={onClickUser}
+        style={author.colorString != null ? { color: author.colorString } : undefined}
         data-text={author.nick}
       >
         {author.nick}

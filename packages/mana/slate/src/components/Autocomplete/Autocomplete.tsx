@@ -527,11 +527,12 @@ export const Autocomplete = ({
 
     const mentionsQuery = (text: string): Query => {
       const users = permissions.users
-        ? (resolvers.searchUsers?.(text) ?? resolvers.getMentionableUsers?.() ?? [])
-            .filter((user) =>
+        ? (
+            resolvers.searchUsers?.(text) ??
+            (resolvers.getMentionableUsers?.() ?? []).filter((user) =>
               startsWith(text, user.username, user.global_name, resolvers.resolveMember?.(user.id)?.nick),
             )
-            .slice(0, MAX_RESULTS)
+          ).slice(0, MAX_RESULTS)
         : [];
       const globals =
         guildId != null && resolvers.canMentionEveryone?.() !== false
@@ -543,9 +544,10 @@ export const Autocomplete = ({
           : [];
       const roles =
         guildId != null && permissions.roles
-          ? (resolvers.searchRoles?.(text) ?? resolvers.getRoles?.() ?? [])
-              .filter((role) => startsWith(text, role.name))
-              .slice(0, MAX_RESULTS)
+          ? (
+              resolvers.searchRoles?.(text) ??
+              (resolvers.getRoles?.() ?? []).filter((role) => startsWith(text, role.name))
+            ).slice(0, MAX_RESULTS - users.length)
           : [];
       return {
         type: 'MENTIONS',
@@ -561,11 +563,13 @@ export const Autocomplete = ({
     const channelsQuery = (text: string): Query => ({
       type: 'CHANNELS',
       text,
-      channels: (resolvers.searchChannels?.(text) ?? resolvers.getChannels?.() ?? [])
+      channels: (
+        resolvers.searchChannels?.(text) ??
+        (resolvers.getChannels?.() ?? []).filter((channel) => startsWith(text, channel.name))
+      )
         .filter(
           (channel) =>
             channel.type !== 4 &&
-            startsWith(text, channel.name) &&
             (activeOption?.channelTypes == null || activeOption.channelTypes.includes(channel.type)),
         )
         .slice(0, MAX_RESULTS),

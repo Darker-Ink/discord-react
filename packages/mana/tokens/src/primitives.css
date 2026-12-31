@@ -625,12 +625,16 @@
   --opacity-green-8-hsl: 151.128 calc(var(--saturation-factor, 1) * 100%) 26.078%;
   --opacity-green-12-hsl: 151.128 calc(var(--saturation-factor, 1) * 100%) 26.078%;
   --opacity-green-20-hsl: 151.128 calc(var(--saturation-factor, 1) * 100%) 26.078%;
+  --opacity-green-28: hsl(var(--opacity-green-28-hsl)/0.2784313725490196);
+  --opacity-green-28-hsl: 151.128 calc(var(--saturation-factor, 1) * 100%) 26.078%;
   --opacity-green-52-hsl: 151.128 calc(var(--saturation-factor, 1) * 100%) 26.078%;
   --opacity-green-60-hsl: 151.128 calc(var(--saturation-factor, 1) * 100%) 26.078%;
   --opacity-red-4-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;
   --opacity-red-8-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;
   --opacity-red-12: hsl(var(--opacity-red-12-hsl)/0.12156862745098039);
   --opacity-red-12-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;
+  --opacity-red-24: hsl(var(--opacity-red-24-hsl)/0.23921568627450981);
+  --opacity-red-24-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;
   --opacity-red-16-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;
   --opacity-red-20-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;
   --opacity-red-32-hsl: 355.636 calc(var(--saturation-factor, 1) * 64.706%) 50%;

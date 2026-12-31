@@ -20,6 +20,7 @@ import { Clickable } from '../Clickable';
 import { MarqueeText } from '../MarqueeText';
 import { RadioIndicator } from '../RadioGroup';
 import { Spinner, SpinnerTypes } from '../Spinner';
+import { Status, type StatusType } from '../Status';
 import { Switch } from '../Switch';
 import { Text, textVariantClassNames } from '../Text';
 import { TextInput } from '../TextInput';
@@ -125,7 +126,11 @@ const LeadingAccessory = ({ accessory, isFocused }: { accessory: MenuLeadingAcce
     case 'avatar':
       return <img aria-hidden alt="" src={accessory.src} className={styles.avatarAccessory} />;
     case 'status':
-      return <div className={styles.statusAccessory} />;
+      return (
+        <div className={styles.statusAccessory}>
+          <Status status={accessory.status as StatusType} size={10} />
+        </div>
+      );
     case 'guildTag':
       return <div className={styles.guildTagAccessory}>{accessory.element}</div>;
     default:

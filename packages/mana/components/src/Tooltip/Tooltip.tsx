@@ -33,6 +33,7 @@ export interface TooltipProps extends TooltipVisibilityOptions {
   // Position against this element instead of the trigger.
   anchorRef?: RefObject<HTMLElement | null>;
   caretConfig?: TooltipCaretConfig;
+  hasCaret?: boolean;
   positionKey?: string;
   ariaHidden?: boolean;
 }
@@ -47,6 +48,7 @@ export const Tooltip = ({
   position = 'top',
   align = 'center',
   spacing,
+  hasCaret,
   targetElementRef,
   anchorRef,
   caretConfig,
@@ -123,6 +125,7 @@ export const Tooltip = ({
         align={align}
         spacing={spacing}
         caretConfig={caretConfig}
+        hasCaret={hasCaret}
         animationStyle={style}
         positionKey={layerPositionKey}
       />
