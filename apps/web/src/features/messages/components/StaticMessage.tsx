@@ -1,6 +1,6 @@
 import type { Message } from '@discord-react/core';
 import { Message as MessageView, renderEmbedMarkdown, renderMessageMarkdown } from 'discord-mana';
-import { useRowResolvers } from '@/features/messages/hooks/useRowResolvers';
+import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { useChannel } from '@/shared/hooks/useEntities';
 

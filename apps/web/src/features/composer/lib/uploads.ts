@@ -1,10 +1,16 @@
-import { getFileLimit, omit } from '@discord-react/core';
+import { getFileLimit, omit, type OutgoingFile } from '@discord-react/core';
+import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { createCommandOptionUpload, type CommandOptionUpload } from 'discord-mana';
 import { createStore } from 'zustand/vanilla';
-import { filesTooBig, tooManyFiles } from './uploadAlerts';
+import { messageModals } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
 
+const SPOILER_PREFIX = 'SPOILER_';
+
 const MAX_FILES = 10;
+
+const { RequestEntityTooLarge: FILE_TOO_LARGE, MaximumNumberOfAttachmentsInAMessageReached: TOO_MANY_FILES } =
+  RESTJSONErrorCodes;
 
 /** Channel id to the files that go with the next message. They're gone after a reload, unlike the text. */
 export const uploadStore = createStore<Record<string, CommandOptionUpload[]>>()(() => ({}));
@@ -27,13 +33,13 @@ export const addUploads = (channelId: string, files: File[]) => {
   const limit = getLimit(channelId);
 
   if (files.some(({ size }) => size > limit)) {
-    void filesTooBig.open({ limit });
+    void messageModals.uploadFailed.open({ code: FILE_TOO_LARGE, maxFileSize: limit });
 
     return;
   }
 
   if (current.length + files.length > MAX_FILES) {
-    void tooManyFiles.open({ limit: MAX_FILES });
+    void messageModals.uploadFailed.open({ code: TOO_MANY_FILES, maxFileSize: limit });
 
     return;
   }
@@ -41,18 +47,55 @@ export const addUploads = (channelId: string, files: File[]) => {
   setUploads(channelId, [...current, ...files.map((file) => createCommandOptionUpload(crypto.randomUUID(), file))]);
 };
 
-export const toggleSpoiler = (channelId: string, id: string) => {
+type UploadChange = (upload: CommandOptionUpload) => Partial<CommandOptionUpload>;
+
+const updateUpload = (channelId: string, id: string, change: UploadChange) => {
   const uploads = uploadStore.getState()[channelId] ?? [];
 
   setUploads(
     channelId,
-    uploads.map((upload) => (upload.id === id ? { ...upload, spoiler: !upload.spoiler } : upload)),
+    uploads.map((upload) => (upload.id === id ? { ...upload, ...change(upload) } : upload)),
   );
 };
 
+export const toggleSpoiler = (channelId: string, id: string) => {
+  updateUpload(channelId, id, ({ spoiler }) => ({ spoiler: !spoiler }));
+};
+
+/** Asks for the name, the description and whether it's a spoiler. */
+export const modifyUpload = (channelId: string, id: string) => {
+  const upload = uploadStore.getState()[channelId]?.find((candidate) => candidate.id === id);
+
+  if (!upload) {
+    return;
+  }
+
+  const { file, filename, description, isImage, isVideo, spoiler } = upload;
+
+  void messageModals.editAttachment.open({
+    attachment: {
+      file,
+      filename,
+      type: isImage ? 'image' : isVideo ? 'video' : 'file',
+      description: description ?? '',
+      isSpoiler: spoiler,
+    },
+
+    onSave: (details) => {
+      updateUpload(channelId, id, () => ({
+        filename: details.filename,
+        description: details.description || null,
+        spoiler: details.isSpoiler,
+      }));
+    },
+  });
+};
+
 /** Discord knows from its name that a file is a spoiler. */
-export const toFile = ({ file, spoiler }: CommandOptionUpload) => {
-  return spoiler ? new File([file], `SPOILER_${file.name}`, { type: file.type }) : file;
+export const toOutgoingFile = ({ file, filename, description, spoiler }: CommandOptionUpload): OutgoingFile => {
+  const name = spoiler && !filename.startsWith(SPOILER_PREFIX) ? `${SPOILER_PREFIX}${filename}` : filename;
+
+  return { file: name === file.name ? file : new File([file], name, { type: file.type }), description };
 };
 
 export const removeUpload = (channelId: string, id: string) => {

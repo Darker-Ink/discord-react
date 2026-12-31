@@ -2,6 +2,13 @@ import type { APIMessage, APIReaction } from 'discord-api-types/v10';
 import type { Member } from './guild';
 import type { User } from './user';
 
+export interface OutgoingFile {
+  file: File;
+
+  /** Alt text. */
+  description?: string | null;
+}
+
 export type Reaction = APIReaction;
 
 export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenced_message'> {
@@ -15,5 +22,5 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
   sendState?: 'sending' | 'failed';
 
   /** The files that go with it, and how much of them is uploaded, from 0 to 1. */
-  upload?: { files: File[]; progress: number };
+  upload?: { files: OutgoingFile[]; progress: number };
 }

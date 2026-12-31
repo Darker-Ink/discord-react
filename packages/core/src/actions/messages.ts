@@ -1,7 +1,7 @@
 import { AllowedMentionsTypes, MessageFlags, MessageType, ReactionType } from 'discord-api-types/v10';
 import type { HistoryPosition, ReactionEmoji } from '@core/events';
 import { createSnowflake } from '@core/lib';
-import type { Message, User } from '@core/types';
+import type { Message, OutgoingFile, User } from '@core/types';
 import type { ActionContext } from './context';
 import { uploadFiles, type UploadedFile } from './uploads';
 
@@ -17,7 +17,7 @@ export interface MessagePin {
 export interface OutgoingMessage {
   content: string;
   reply?: { message: Message; mention: boolean };
-  files?: File[];
+  files?: OutgoingFile[];
 }
 
 const toEmojiPath = ({ id, name }: ReactionEmoji) => encodeURIComponent(id ? `${name}:${id}` : (name ?? ''));

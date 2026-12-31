@@ -21,6 +21,7 @@ import {
 } from 'discord-mana';
 import { useContext } from 'react';
 import { startEditing } from '@/features/composer';
+import { openForward } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
 import { useShiftKey } from '@/features/messages/hooks/useShiftKey';
@@ -120,9 +121,8 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
       {canReply && !canEdit && <HoverBarReplyButton onClick={(event) => reply(message, event)} />}
       {canEdit && <HoverBarEditButton onClick={() => startEditing(message.channel_id, message.id)} />}
 
-      {/* Doesn't do anything yet. */}
       {canForward && !isExpanded && (
-        <HoverBarButton label="Forward" icon={ArrowAngleRightUpIcon} onClick={() => undefined} />
+        <HoverBarButton label="Forward" icon={ArrowAngleRightUpIcon} onClick={() => void openForward(message)} />
       )}
 
       {isExpanded && canDelete ? (

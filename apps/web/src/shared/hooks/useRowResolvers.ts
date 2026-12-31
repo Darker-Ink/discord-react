@@ -1,8 +1,8 @@
 import type { Message } from '@discord-react/core';
 import type { MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
-import { createRowResolvers } from '@/features/messages/lib/createRowResolvers';
-import { getMentionedIds } from '@/features/messages/lib/getMentionedIds';
+import { createRowResolvers } from '@/shared/lib/createRowResolvers';
+import { getMentionedIds } from '@/shared/lib/getMentionedIds';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';

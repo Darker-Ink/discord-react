@@ -1,9 +1,10 @@
-import type { Message } from '@discord-react/core';
+import type { Message, OutgoingFile } from '@discord-react/core';
 import { AttachmentFileIcon, Clickable, formatFileSize, ProgressBar, Text, XSmallIcon } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import styles from './UploadProgress.module.css';
 
-const getTitle = (files: File[]) => (files.length === 1 ? files[0].name : `Uploading ${files.length} files`);
+const getTitle = (files: OutgoingFile[]) =>
+  files.length === 1 ? files[0].file.name : `Uploading ${files.length} files`;
 
 /** In a message while its files are going up. */
 export const UploadProgress = ({ message }: { message: Message }) => {
@@ -14,11 +15,11 @@ export const UploadProgress = ({ message }: { message: Message }) => {
   }
 
   const { files, progress } = upload;
-  const size = files.reduce((sum, file) => sum + file.size, 0);
+  const size = files.reduce((sum, { file }) => sum + file.size, 0);
 
   return (
     <div className={styles.upload}>
-      <AttachmentFileIcon filename={files[0].name} />
+      <AttachmentFileIcon filename={files[0].file.name} />
 
       <div className={styles.details}>
         <div className={styles.name}>

@@ -1,9 +1,9 @@
 import type { Message, ReactionEmoji } from '@discord-react/core';
 import type { HoverBarEmoji } from 'discord-mana';
 import { startReply } from '@/features/composer';
+import { openDeleteMessage, openPinMessage, openRemoveEmbeds, openUnpinMessage } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
 import { recordEmoji } from '@/shared/lib/emojiUsage';
-import { confirmDelete, confirmPin, confirmSuppressEmbeds, confirmUnpin } from './confirmations';
 
 /** Holding shift skips the question, or does a different version of something. */
 type ShiftEvent = Pick<MouseEvent, 'shiftKey'>;
@@ -20,7 +20,7 @@ export const remove = (message: Message, { shiftKey }: ShiftEvent) => {
   } else if (shiftKey) {
     void client.messages.delete(message);
   } else {
-    confirmDelete(message);
+    void openDeleteMessage(message);
   }
 };
 
@@ -28,9 +28,9 @@ export const togglePin = (message: Message, { shiftKey }: ShiftEvent) => {
   if (shiftKey) {
     void (message.pinned ? client.messages.unpin(message) : client.messages.pin(message));
   } else if (message.pinned) {
-    confirmUnpin(message);
+    void openUnpinMessage(message);
   } else {
-    confirmPin(message);
+    void openPinMessage(message);
   }
 };
 
@@ -38,7 +38,7 @@ export const suppressEmbeds = (message: Message, { shiftKey }: ShiftEvent) => {
   if (shiftKey) {
     void client.messages.suppressEmbeds(message);
   } else {
-    confirmSuppressEmbeds(message);
+    void openRemoveEmbeds(message);
   }
 };
 

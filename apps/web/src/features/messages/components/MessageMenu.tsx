@@ -22,6 +22,7 @@ import {
   type MenuItemProps,
 } from 'discord-mana';
 import { startEditing } from '@/features/composer';
+import { openForward, openReportMessage } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
@@ -88,7 +89,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {sendState === 'failed' && renderItem('Retry', RetryIcon, () => client.messages.retry(message))}
         {abilities.canEdit && renderItem('Edit Message', PencilIcon, () => startEditing(channelId, id))}
         {abilities.canReply && renderItem('Reply', ArrowAngleLeftUpIcon, (event) => reply(message, event))}
-        {abilities.canForward && renderItem('Forward', ArrowAngleRightUpIcon)}
+        {abilities.canForward && renderItem('Forward', ArrowAngleRightUpIcon, () => void openForward(message))}
         {abilities.canForward && guildId && !isInThread && renderItem('Create Thread', ThreadIcon)}
       </MenuGroup>
 
@@ -112,7 +113,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
 
         {abilities.canForward &&
           message.author.id !== viewer.userId &&
-          renderItem('Report Message', FlagIcon, undefined, true)}
+          renderItem('Report Message', FlagIcon, () => void openReportMessage(message), true)}
       </MenuGroup>
 
       <MenuGroup>{isDeveloper && !sendState && renderItem('Copy Message ID', IdIcon, () => copy(id))}</MenuGroup>

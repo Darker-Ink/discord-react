@@ -16,8 +16,9 @@ import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import {
   addUploads,
   clearUploads,
+  modifyUpload,
   removeUpload,
-  toFile,
+  toOutgoingFile,
   toggleSpoiler,
   uploadStore,
 } from '@/features/composer/lib/uploads';
@@ -25,7 +26,6 @@ import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { AttachMenu } from './AttachMenu';
 import styles from './MessageInput.module.css';
 import { ReplyBar } from './ReplyBar';
@@ -80,7 +80,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
       return false;
     }
 
-    client.messages.send(id, { content, reply: reply ?? undefined, files: uploads.map(toFile) });
+    client.messages.send(id, { content, reply: reply ?? undefined, files: uploads.map(toOutgoingFile) });
     client.channels.stopTyping(id);
     recordSentEmojis(content);
     stopReply(id);
@@ -128,7 +128,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
         <MessageUploads
           uploads={uploads}
           onToggleSpoiler={(uploadId) => toggleSpoiler(id, uploadId)}
-          onModify={notBuiltYet}
+          onModify={(uploadId) => modifyUpload(id, uploadId)}
           onRemove={(uploadId) => removeUpload(id, uploadId)}
           onClear={() => clearUploads(id)}
         />

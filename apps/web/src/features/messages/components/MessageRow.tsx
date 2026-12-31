@@ -12,7 +12,7 @@ import { memo, useMemo, useState, type MouseEvent } from 'react';
 import { useStore } from 'zustand';
 import { composerStore, MessageEditor } from '@/features/composer';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
-import { useRowResolvers } from '@/features/messages/hooks/useRowResolvers';
+import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';

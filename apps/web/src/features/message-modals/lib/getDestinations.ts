@@ -1,0 +1,97 @@
+import {
+  ChannelType,
+  compareLastMessages,
+  getChannelPermissions,
+  isListedPrivateChannel,
+  isThread,
+  Permissions,
+  RelationshipType,
+  type Channel,
+  type User,
+} from '@discord-react/core';
+import { client } from '@/shared/lib/client';
+import type { Destination } from './destinations';
+
+const WRITABLE_TYPES = new Set<ChannelType>([
+  ChannelType.DM,
+  ChannelType.GroupDM,
+  ChannelType.GuildText,
+  ChannelType.GuildAnnouncement,
+  ChannelType.GuildVoice,
+  ChannelType.GuildStageVoice,
+  ChannelType.PublicThread,
+  ChannelType.PrivateThread,
+  ChannelType.AnnouncementThread,
+]);
+
+const { channels, currentUser, guilds, members, presences, relationships, users } = client.stores;
+
+const getUsers = (ids: string[] = []) => {
+  return ids.map((id) => users.getState().users[id]).filter((user): user is User => user !== undefined);
+};
+
+const toPrivateDestination = (channel: Channel): Destination | null => {
+  const recipients = getUsers(channel.recipient_ids);
+
+  if (channel.type === ChannelType.GroupDM) {
+    return { type: 'group', channel, recipients };
+  }
+
+  const [user] = recipients;
+
+  if (!user || user.system) {
+    return null;
+  }
+
+  return { type: 'user', user, channelId: channel.id, status: presences.getState().presences[user.id]?.status };
+};
+
+const toChannelDestination = (channel: Channel): Destination | null => {
+  const guild = guilds.getState().guilds[channel.guild_id ?? ''];
+  const parent = channels.getState().channels[channel.parent_id ?? ''];
+  const userId = currentUser.getState().user?.id ?? '';
+  const isInChannel = isThread(channel);
+  const source = isInChannel ? parent : channel;
+
+  if (!guild || !source) {
+    return null;
+  }
+
+  const permissions = getChannelPermissions(guild, source, members.getState().members[guild.id]?.[userId], userId);
+  const needed = Permissions.ViewChannel | (isInChannel ? Permissions.SendMessagesInThreads : Permissions.SendMessages);
+
+  if ((permissions & needed) !== needed) {
+    return null;
+  }
+
+  return { type: 'channel', channel, guild, permissions, parent: isInChannel ? parent : undefined };
+};
+
+const toDestination = (channel: Channel) => {
+  if (!WRITABLE_TYPES.has(channel.type)) {
+    return null;
+  }
+
+  if (channel.guild_id) {
+    return toChannelDestination(channel);
+  }
+
+  return isListedPrivateChannel(channel) ? toPrivateDestination(channel) : null;
+};
+
+/** Everywhere the user can write: channels and DMs with the newest message first, then friends without a DM. */
+export const getDestinations = (): Destination[] => {
+  const known = Object.values(channels.getState().channels).toSorted(compareLastMessages);
+  const destinations = known.flatMap((channel) => toDestination(channel) ?? []);
+  const withDirectMessage = new Set(destinations.map((entry) => (entry.type === 'user' ? entry.user.id : undefined)));
+
+  const friendIds = Object.values(relationships.getState().relationships)
+    .filter(({ id, type }) => type === RelationshipType.Friend && !withDirectMessage.has(id))
+    .map(({ id }) => id);
+
+  const friends = getUsers(friendIds).map((user): Destination => {
+    return { type: 'user', user, status: presences.getState().presences[user.id]?.status };
+  });
+
+  return [...destinations, ...friends];
+};

@@ -5,7 +5,7 @@ import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers
 import { useFocusOnType } from '@/features/composer/hooks/useFocusOnType';
 import { stopEditing } from '@/features/composer/lib/composerStore';
 import { EDIT_INPUT } from '@/features/composer/lib/inputType';
-import { confirmDelete } from '@/features/messages';
+import { openDeleteMessage } from '@/features/message-modals';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
@@ -46,7 +46,7 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
     }
 
     if (content === '' && !hasMoreThanText(message)) {
-      confirmDelete(message);
+      void openDeleteMessage(message, { showShiftTip: false });
 
       return false;
     }

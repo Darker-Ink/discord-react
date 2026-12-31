@@ -13,7 +13,9 @@ import {
   type MenuIconComponent,
 } from 'discord-mana';
 import { useRef } from 'react';
+import { messageModals } from '@/features/message-modals';
 import { getScheduleLabels } from '@/features/composer/lib/getScheduleLabels';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { addUploads } from '@/features/composer/lib/uploads';
 
@@ -36,10 +38,13 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
   const buttonRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { can } = usePermissions(channel.id);
+  const emojiPicker = useEmojiPicker(channel);
   const canHaveThreads = channel.guild_id !== undefined && !isThread(channel);
   const canUpload = !isDisabled && can(Permissions.AttachFiles);
   const canSendPolls = !isDisabled && can(Permissions.SendPolls);
   const canCreateThreads = canHaveThreads && can(Permissions.CreatePublicThreads);
+
+  const createPoll = () => void messageModals.createPoll.open({ channelId: channel.id, emojiPicker });
 
   return (
     <>
@@ -66,7 +71,7 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
           <Menu navId="channel-attach" aria-label="More message options" onClose={closePopout} onSelect={undefined}>
             {canUpload && renderItem('Upload a File', FileUpIcon, () => inputRef.current?.click())}
             {canCreateThreads && renderItem('Create Thread', ThreadPlusIcon)}
-            {canSendPolls && renderItem('Create Poll', PollsIcon)}
+            {canSendPolls && renderItem('Create Poll', PollsIcon, createPoll)}
             {!isDisabled && renderItem('Use Apps', AppsIcon)}
 
             {!isDisabled && (
