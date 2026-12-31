@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import { Redirect, Route, Switch } from 'wouter';
-import { LoginScreen } from '@/features/auth';
+import { CaptchaHost, LoginScreen } from '@/features/auth';
 import { SettingsScreen } from '@/features/settings';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -55,5 +55,6 @@ export const App = () => (
     </Switch>
 
     <ThemeEditor />
+    <CaptchaHost />
   </Providers>
 );
