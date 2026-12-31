@@ -1,3 +1,5 @@
+import { createHandlerLists } from './handlerLists';
+
 export type EventListener<Payload> = (payload: Payload) => void;
 
 /** Returns the payload to pass on, changed or not, or null to drop the event. */
@@ -7,50 +9,60 @@ export type EventInterceptor<Payload> = (payload: Payload) => Payload | null;
 export type EventArgs<Payload> = [Payload] extends [void] ? [] : [payload: Payload];
 
 export interface Dispatcher<Events extends object> {
-  dispatch: <Type extends keyof Events>(type: Type, ...args: EventArgs<Events[Type]>) => void;
-  subscribe: <Type extends keyof Events>(type: Type, listener: EventListener<Events[Type]>) => () => void;
-  intercept: <Type extends keyof Events>(type: Type, interceptor: EventInterceptor<Events[Type]>) => () => void;
+  /** Runs an event through its interceptors, then hands it to its listeners. */
+  dispatch: <Name extends keyof Events>(name: Name, ...args: EventArgs<Events[Name]>) => void;
+
+  /** Calls the listener each time the event happens. Returns a function that stops it. */
+  subscribe: <Name extends keyof Events>(name: Name, listener: EventListener<Events[Name]>) => () => void;
+
+  /** Lets the interceptor change or drop the event before anyone hears of it. Returns a function that stops it. */
+  intercept: <Name extends keyof Events>(name: Name, interceptor: EventInterceptor<Events[Name]>) => () => void;
 }
 
-// Lists are replaced, never mutated, so a running dispatch isn't affected by handlers that come or go during it.
-const createHandlerLists = <Handlers extends object>() => {
-  const lists: { [Type in keyof Handlers]?: { handler: Handlers[Type] }[] } = {};
-  return {
-    get: <Type extends keyof Handlers>(type: Type) => lists[type] ?? [],
-    add: <Type extends keyof Handlers>(type: Type, handler: Handlers[Type]) => {
-      const entry = { handler };
-      lists[type] = [...(lists[type] ?? []), entry];
-      return () => {
-        lists[type] = lists[type]?.filter((other) => other !== entry);
-      };
-    },
-  };
-};
-
 export const createDispatcher = <Events extends object>(): Dispatcher<Events> => {
-  const interceptors = createHandlerLists<{ [Type in keyof Events]: EventInterceptor<Events[Type]> }>();
-  const listeners = createHandlerLists<{ [Type in keyof Events]: EventListener<Events[Type]> }>();
+  const interceptors = createHandlerLists<{ [Name in keyof Events]: EventInterceptor<Events[Name]> }>();
+  const listeners = createHandlerLists<{ [Name in keyof Events]: EventListener<Events[Name]> }>();
+
+  /** The payload after every interceptor, or null when one of them dropped the event. */
+  const applyInterceptors = <Name extends keyof Events>(name: Name, original: Events[Name]) => {
+    let payload = original;
+
+    for (const interceptor of interceptors.get(name)) {
+      try {
+        const result = interceptor(payload);
+
+        if (result === null) {
+          return null;
+        }
+
+        payload = result;
+      } catch (error) {
+        console.error(`An interceptor for ${String(name)} failed`, error);
+      }
+    }
+
+    return { payload };
+  };
+
+  const notifyListeners = <Name extends keyof Events>(name: Name, payload: Events[Name]) => {
+    for (const listener of listeners.get(name)) {
+      try {
+        listener(payload);
+      } catch (error) {
+        console.error(`A listener for ${String(name)} failed`, error);
+      }
+    }
+  };
 
   return {
-    dispatch: (type, ...args) => {
-      let payload = args[0] as Events[typeof type];
-      for (const { handler } of interceptors.get(type)) {
-        try {
-          const result = handler(payload);
-          if (result === null) return;
-          payload = result;
-        } catch (error) {
-          console.error(`An interceptor for ${String(type)} failed`, error);
-        }
-      }
-      for (const { handler } of listeners.get(type)) {
-        try {
-          handler(payload);
-        } catch (error) {
-          console.error(`A listener for ${String(type)} failed`, error);
-        }
+    dispatch: (name, ...[payload]) => {
+      const result = applyInterceptors(name, payload as Events[typeof name]);
+
+      if (result) {
+        notifyListeners(name, result.payload);
       }
     },
+
     subscribe: listeners.add,
     intercept: interceptors.add,
   };

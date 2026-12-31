@@ -7,6 +7,7 @@ export const useVisibleUser = <User extends APIResolvedUser>(user: User): User =
   const clanTags = profiles.use('clanTags');
   const avatarDecorations = profiles.use('avatarDecorations');
   const nameplates = profiles.use('nameplates');
+
   return useMemo(
     () => ({
       ...user,
