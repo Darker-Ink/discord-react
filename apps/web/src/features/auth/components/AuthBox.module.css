@@ -1,0 +1,16 @@
+.box {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-sm);
+  background: var(--modal-background);
+  box-shadow: var(--legacy-elevation-high);
+}
+
+.padded {
+  padding: var(--custom-auth-box-auth-box-padding, 32px);
+}
+
+.header {
+  text-align: center;
+}
