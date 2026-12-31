@@ -1,10 +1,10 @@
 import { getErrorMessage, type MfaMethod } from '@discord-react/core';
-import { Button, ButtonGroup, TextInput } from 'discord-mana';
-import { useState } from 'react';
+import { Button, ButtonGroup, Text, TextInput } from 'discord-mana';
+import { useEffect, useRef, useState } from 'react';
 import { useRequest } from '@/features/auth/hooks/useRequest';
 import type { SmsCode } from '@/features/auth/hooks/useSmsCode';
 import { MFA_METHODS } from '@/features/auth/lib/mfaMethods';
-import styles from './MfaForm.module.css';
+import styles from './MfaCodeForm.module.css';
 
 interface MfaCodeFormProps {
   method: MfaMethod;
@@ -12,19 +12,29 @@ interface MfaCodeFormProps {
   /** Adds a button that sends the message again. */
   sms?: SmsCode;
 
+  /** It's done moving in. The focus would make it jump before that. */
+  isReady: boolean;
+
   onSubmit: (code: string) => Promise<void>;
 
   /** Missing when there's only one method. */
   onOpenList?: () => void;
 }
 
-export const MfaCodeForm = ({ method, sms, onSubmit, onOpenList }: MfaCodeFormProps) => {
-  const { label, placeholder, description, minLength, isNumeric, normalize } = MFA_METHODS[method];
+export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaCodeFormProps) => {
+  const { label, placeholder, minLength, isNumeric, normalize } = MFA_METHODS[method];
   const [text, setText] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
   const { run, isLoading, error } = useRequest(onSubmit);
 
   const code = normalize(text);
   const shownError = error ?? sms?.error;
+
+  useEffect(() => {
+    if (isReady) {
+      inputRef.current?.focus();
+    }
+  }, [isReady]);
 
   return (
     <form
@@ -34,28 +44,30 @@ export const MfaCodeForm = ({ method, sms, onSubmit, onOpenList }: MfaCodeFormPr
       }}
     >
       <div className={styles.content}>
-        <TextInput
-          label={label}
-          description={description}
-          placeholder={placeholder}
-          value={text}
-          error={shownError ? getErrorMessage(shownError) : undefined}
-          inputMode={isNumeric ? 'numeric' : undefined}
-          autoComplete="one-time-code"
-          autoCapitalize="none"
-          spellCheck={false}
-          autoFocus
-          onChange={setText}
-        />
+        <div className={styles.codeAndResend}>
+          <div className={styles.code}>
+            <TextInput
+              label={label}
+              placeholder={placeholder}
+              value={text}
+              inputRef={inputRef}
+              inputMode={isNumeric ? 'numeric' : undefined}
+              autoComplete="one-time-code"
+              autoCapitalize="none"
+              spellCheck={false}
+              onChange={setText}
+            />
+          </div>
 
-        {sms && (
-          <Button
-            variant="secondary"
-            size="sm"
-            text="Resend SMS"
-            loading={sms.isSending}
-            onClick={() => void sms.send()}
-          />
+          {sms && (
+            <Button variant="secondary" text="Resend SMS?" loading={sms.isSending} onClick={() => void sms.send()} />
+          )}
+        </div>
+
+        {shownError != null && (
+          <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
+            {getErrorMessage(shownError)}
+          </Text>
         )}
       </div>
 

@@ -1,32 +1,47 @@
 import type { Credentials } from '@discord-react/core';
-import { Anchor, Button, InlineNotice, Stack, Text, TextButton, TextInput } from 'discord-mana';
+import { Button, InlineNotice, Stack, TextInput } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'wouter';
+import { useStore } from 'zustand';
 import { usePasswordReset } from '@/features/auth/hooks/usePasswordReset';
 import { useRequest } from '@/features/auth/hooks/useRequest';
+import { countryStore } from '@/features/auth/lib/country';
 import { getLoginFormErrors } from '@/features/auth/lib/formErrors';
-import { hasCountryCode, isPhoneNumber, normalizeLogin } from '@/features/auth/lib/phoneNumber';
+import { loadLocationMetadata } from '@/features/auth/lib/locationMetadata';
+import { showPasskeyNotice } from '@/features/auth/lib/passkeyNotice';
+import { needsCountryCode, normalizeLogin } from '@/features/auth/lib/phoneNumber';
+import { getTypedEmail } from '@/features/auth/lib/typedEmail';
+import { REGISTER_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
+import { AuthHeader } from './AuthHeader';
+import { AuthLink } from './AuthLink';
 import styles from './CredentialsForm.module.css';
+import { LoginNameField } from './LoginNameField';
+import { QrLogin } from './QrLogin';
 import { SessionNotices } from './SessionNotices';
-
-const REGISTER_URL = 'https://discord.com/register';
 
 interface CredentialsFormProps {
   onSubmit: (credentials: Credentials) => Promise<void>;
 }
 
 export const CredentialsForm = ({ onSubmit }: CredentialsFormProps) => {
-  const [login, setLogin] = useState('');
+  const [name, setName] = useState(getTypedEmail);
   const [password, setPassword] = useState('');
-  const loginRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
+  const [, navigate] = useLocation();
+  const { callingCode } = useStore(countryStore);
   const submission = useRequest(onSubmit);
   const passwordReset = usePasswordReset();
 
+  const hasCountryCode = needsCountryCode(name);
+  const login = normalizeLogin(hasCountryCode ? `+${callingCode}${name}` : name);
+
   const error = submission.error ?? passwordReset.error;
   const errors = getLoginFormErrors(error);
-  const needsCountryCode = isPhoneNumber(login) && !hasCountryCode(login);
+
+  useEffect(loadLocationMetadata, []);
 
   useEffect(() => {
     const { login: loginError, password: passwordError } = getLoginFormErrors(error);
@@ -34,77 +49,74 @@ export const CredentialsForm = ({ onSubmit }: CredentialsFormProps) => {
     if (passwordError) {
       passwordRef.current?.focus();
     } else if (loginError) {
-      loginRef.current?.focus();
+      nameRef.current?.focus();
     }
   }, [error]);
 
   return (
-    <AuthBox title="Welcome back!" description="We're so excited to see you again!">
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          passwordReset.clearError();
-          void submission.run({ login: normalizeLogin(login), password });
-        }}
-      >
-        <Stack gap={20}>
+    <AuthBox isWide>
+      <div className={styles.columns}>
+        <form
+          className={styles.form}
+          onSubmit={(event) => {
+            event.preventDefault();
+            passwordReset.clearError();
+            void submission.run({ login, password });
+          }}
+        >
+          <AuthHeader title="Welcome back!" description="We're so excited to see you again!" />
           <SessionNotices />
           {errors.form && <InlineNotice type="critical" role="alert" message={errors.form} />}
 
-          <TextInput
-            label="Email or Phone Number"
-            name="email"
-            value={login}
+          <LoginNameField
+            value={name}
             error={errors.login}
-            helperText={needsCountryCode ? 'Start with the country code, like +1.' : undefined}
-            inputRef={loginRef}
-            autoComplete="username"
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            autoFocus
-            required
-            onChange={setLogin}
+            hasCountryCode={hasCountryCode}
+            inputRef={nameRef}
+            onChange={setName}
           />
 
-          <TextInput
-            label="Password"
-            name="password"
-            type="password"
-            value={password}
-            error={errors.password}
-            inputRef={passwordRef}
-            autoComplete="current-password"
-            revealable
-            required
-            onChange={setPassword}
-          />
+          <Stack gap={4}>
+            <TextInput
+              label="Password"
+              name="password"
+              type="password"
+              value={password}
+              error={errors.password}
+              inputRef={passwordRef}
+              autoComplete="current-password"
+              revealable
+              required
+              onChange={setPassword}
+            />
 
-          <div className={styles.forgot}>
-            <TextButton
+            <AuthLink
               text="Forgot your password?"
-              textVariant="body-sm/normal"
               disabled={passwordReset.isLoading}
               onClick={() => {
                 submission.clearError();
                 void passwordReset.run(login);
               }}
             />
-          </div>
+          </Stack>
 
-          <div className={styles.actions}>
+          <Stack gap={8}>
             <Button text="Log In" type="submit" fullWidth loading={submission.isLoading} />
 
-            <Text variant="body-sm/normal" color="text-muted" className={styles.register}>
-              <span>Need an account?</span>
+            <div className={styles.passkey}>
+              <AuthLink text="Or sign in with a passkey" onClick={showPasskeyNotice} />
+            </div>
 
-              <Anchor href={REGISTER_URL} className={styles.registerLink}>
-                Register
-              </Anchor>
-            </Text>
-          </div>
-        </Stack>
-      </form>
+            <AuthLink
+              question="Need an account?"
+              text="Register"
+              onClick={() => navigate(REGISTER_PATH, { state: { email: name } })}
+            />
+          </Stack>
+        </form>
+
+        <QrLogin />
+      </div>
     </AuthBox>
   );
 };

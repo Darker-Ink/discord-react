@@ -1,18 +1,23 @@
-import { Anchor, Button } from 'discord-mana';
+import { Anchor, Button, Stack } from 'discord-mana';
 import { AuthBox } from './AuthBox';
+import { AuthHeader } from './AuthHeader';
 
 const LOGIN_URL = 'https://discord.com/login';
 
 export const SuspendedAccount = ({ onCancel }: { onCancel: () => void }) => (
-  <AuthBox
-    title="Account Suspended"
-    description={
-      <>
-        Discord suspended this account. Log in on <Anchor href={LOGIN_URL}>discord.com</Anchor> to see why, and to ask
-        for a review.
-      </>
-    }
-  >
-    <Button text="Return to Login" fullWidth onClick={onCancel} />
+  <AuthBox>
+    <Stack gap={20}>
+      <AuthHeader
+        title="Account Suspended"
+        description={
+          <>
+            Discord suspended this account. Log in on <Anchor href={LOGIN_URL}>discord.com</Anchor> to see why, and to
+            ask for a review.
+          </>
+        }
+      />
+
+      <Button text="Return to Login" fullWidth onClick={onCancel} />
+    </Stack>
   </AuthBox>
 );

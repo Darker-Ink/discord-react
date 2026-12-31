@@ -1,7 +1,6 @@
-import { HeadingLevel } from 'discord-mana';
 import { useLogin } from '@/features/auth/hooks/useLogin';
+import { AuthScreen } from './AuthScreen';
 import { CredentialsForm } from './CredentialsForm';
-import styles from './LoginScreen.module.css';
 import { MfaForm } from './MfaForm';
 import { PhoneCodeForm } from './PhoneCodeForm';
 import { RestoreAccount } from './RestoreAccount';
@@ -35,9 +34,7 @@ const Step = () => {
 };
 
 export const LoginScreen = () => (
-  <main className={styles.screen}>
-    <HeadingLevel forceLevel={1}>
-      <Step />
-    </HeadingLevel>
-  </main>
+  <AuthScreen>
+    <Step />
+  </AuthScreen>
 );

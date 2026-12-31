@@ -1,16 +1,42 @@
 .box {
   box-sizing: border-box;
-  width: 100%;
-  max-width: 480px;
+  width: 480px;
+  padding: 32px;
   border-radius: var(--radius-sm);
   background: var(--modal-background);
   box-shadow: var(--legacy-elevation-high);
 }
 
-.padded {
-  padding: var(--custom-auth-box-auth-box-padding, 32px);
+.wide {
+  width: 784px;
 }
 
-.header {
-  text-align: center;
+.unpadded {
+  padding: 0;
+}
+
+.logo {
+  display: none;
+}
+
+/* Only one column is left. */
+@media (max-width: 830px) {
+  .wide {
+    width: 480px;
+  }
+}
+
+@media (max-width: 485px) {
+  .box {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 16px;
+    border-radius: 0;
+    background: linear-gradient(to left bottom, #3d4046, #1e1e23);
+  }
+
+  .logo {
+    display: block;
+    margin: 0 auto 16px;
+  }
 }

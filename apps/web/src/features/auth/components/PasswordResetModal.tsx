@@ -10,9 +10,14 @@ export const openPasswordResetModal = (method: PasswordResetMethod, email: strin
       onClose={onClose}
       title={hasLoginLink ? 'Check your email' : 'Instructions Sent'}
       subtitle={
-        hasLoginLink
-          ? `We sent a link to ${email}. It opens Discord's website, where you can set a new password.`
-          : `We sent instructions to change your password to ${email}.`
+        hasLoginLink ? (
+          `We sent a link to ${email}. It opens Discord's website, where you can set a new password.`
+        ) : (
+          <>
+            We sent instructions to change your password to <strong>{email}</strong>, please check both your inbox and
+            spam folder.
+          </>
+        )
       }
       actions={[{ text: 'Okay', variant: 'primary', onClick: () => void onClose() }]}
     />

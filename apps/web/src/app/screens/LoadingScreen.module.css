@@ -1,6 +1,59 @@
 .screen {
-  display: grid;
-  place-content: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   height: 100vh;
+  overflow: hidden;
   background: var(--background-base-lowest);
+}
+
+.logo {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 3px;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  position: relative;
+
+  /* The animation has space around it. */
+  top: -20px;
+  max-width: 300px;
+  text-align: center;
+}
+
+.title {
+  line-height: 1.33333;
+}
+
+.problems {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-bottom: var(--space-32);
+  transform: translateY(100%);
+  transition: transform 200ms ease-out;
+}
+
+.shown {
+  transform: none;
+}
+
+.status {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+}
+
+:global(.reduce-motion) .problems {
+  transition: none;
 }

@@ -1,10 +1,10 @@
 import { lazy } from 'react';
 import { Redirect, Route, Switch } from 'wouter';
-import { CaptchaHost, LoginScreen } from '@/features/auth';
+import { CaptchaHost, LoginScreen, RegisterScreen } from '@/features/auth';
 import { SettingsScreen } from '@/features/settings';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { CHANNEL_ROUTE, getChannelPath, LOGIN_PATH, SETTINGS_PATH } from '@/shared/lib/routes';
+import { CHANNEL_ROUTE, getChannelPath, LOGIN_PATH, REGISTER_PATH, SETTINGS_PATH } from '@/shared/lib/routes';
 import { MainLayout } from './layout/MainLayout';
 import { Providers } from './Providers';
 import { ChannelScreen } from './screens/ChannelScreen';
@@ -18,6 +18,7 @@ const Screens = () => {
     return (
       <Switch>
         <Route path={LOGIN_PATH} component={LoginScreen} />
+        <Route path={REGISTER_PATH} component={RegisterScreen} />
         <Redirect to={LOGIN_PATH} replace />
       </Switch>
     );

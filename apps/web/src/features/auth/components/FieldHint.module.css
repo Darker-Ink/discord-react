@@ -1,0 +1,24 @@
+.hint {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms ease-out,
+    margin-top 300ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.shown {
+  grid-template-rows: 1fr;
+  margin-top: var(--space-8);
+  opacity: 1;
+}
+
+.text {
+  min-height: 0;
+  overflow: hidden;
+}
+
+:global(.reduce-motion) .hint {
+  transition: none;
+}

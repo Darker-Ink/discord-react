@@ -9,7 +9,7 @@ export const useSmsCode = (challenge: MfaChallenge) => {
 
   const { run, isLoading, error } = useRequest(async () => setPhone(await client.auth.sendMfaSms(challenge)));
 
-  const sentStatus = phone && `We've sent a message to ${phone}`;
+  const sentStatus = phone && `We've sent a message to ${phone}. Please enter the code you received.`;
 
   return {
     phone,

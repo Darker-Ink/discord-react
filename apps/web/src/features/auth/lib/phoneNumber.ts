@@ -7,4 +7,7 @@ export const normalizeLogin = (login: string) => {
 
 export const isPhoneNumber = (login: string) => /^\+?[\d\s().-]+$/.test(login.trim());
 
-export const hasCountryCode = (phone: string) => phone.trim().startsWith('+');
+/** Numbers with a plus already have one. Waits for a few digits, since an email can start with some too. */
+export const needsCountryCode = (login: string) => {
+  return isPhoneNumber(login) && !login.trim().startsWith('+') && login.trim().length >= 3;
+};

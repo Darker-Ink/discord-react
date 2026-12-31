@@ -6,7 +6,6 @@ interface MfaMethodInfo {
 
   label: string;
   placeholder: string;
-  description?: string;
   minLength: number;
   isNumeric: boolean;
 
@@ -27,6 +26,15 @@ export const MFA_METHODS: Record<MfaMethod, MfaMethodInfo> = {
     normalize: keepDigits,
   },
 
+  backup: {
+    name: 'Use a backup code',
+    label: 'Enter Discord Backup Code',
+    placeholder: '8-digit backup code',
+    minLength: 8,
+    isNumeric: false,
+    normalize: (code) => code.replaceAll(/[\s-]/g, ''),
+  },
+
   sms: {
     name: 'Use a code sent to your phone',
     label: 'Enter Discord Auth Code',
@@ -34,15 +42,5 @@ export const MFA_METHODS: Record<MfaMethod, MfaMethodInfo> = {
     minLength: 6,
     isNumeric: true,
     normalize: keepDigits,
-  },
-
-  backup: {
-    name: 'Use a backup code',
-    label: 'Enter Discord Backup Code',
-    placeholder: '8-digit backup code',
-    description: 'Every backup code works only once.',
-    minLength: 8,
-    isNumeric: false,
-    normalize: (code) => code.replaceAll(/[\s-]/g, ''),
   },
 };

@@ -1,0 +1,15 @@
+.line {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--space-4);
+  height: 19px;
+  padding-top: 1px;
+}
+
+.question {
+  position: relative;
+  top: 1px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 18px;
+}

@@ -1,11 +1,13 @@
 import type { MfaChallenge, MfaMethod } from '@discord-react/core';
-import { CloseButton, Heading } from 'discord-mana';
+import { Slide, Slides } from 'discord-mana';
 import { useState } from 'react';
 import { useSmsCode } from '@/features/auth/hooks/useSmsCode';
-import boxStyles from './AuthBox.module.css';
+import { AuthBox } from './AuthBox';
 import { MfaCodeForm } from './MfaCodeForm';
-import styles from './MfaForm.module.css';
+import { MfaHeader } from './MfaHeader';
 import { MfaMethodList } from './MfaMethodList';
+
+const LIST = 'list';
 
 interface MfaFormProps {
   challenge: MfaChallenge;
@@ -21,6 +23,9 @@ export const MfaForm = ({ challenge, onSubmit, onCancel }: MfaFormProps) => {
   // Null while the list of methods is open.
   const [method, setMethod] = useState(() => getFirstMethod(challenge.methods));
 
+  // The last one that finished moving in.
+  const [readySlide, setReadySlide] = useState<string>(method ?? LIST);
+
   const sms = useSmsCode(challenge);
 
   const selectMethod = (next: MfaMethod) => {
@@ -31,33 +36,28 @@ export const MfaForm = ({ challenge, onSubmit, onCancel }: MfaFormProps) => {
     }
   };
 
-  const subtitle = method === 'sms' ? sms.status : method === null && "This extra step shows that it's really you.";
-
   return (
-    <section className={boxStyles.box}>
-      <header className={styles.header}>
-        <Heading variant="heading-xl/semibold" color="text-strong">
-          Multi-Factor Authentication
-        </Heading>
+    <AuthBox withoutPadding>
+      <Slides width={480} activeSlide={method ?? LIST} onSlideReady={setReadySlide}>
+        <Slide id={LIST}>
+          <MfaHeader subtitle="This extra step shows it's really you." onClose={onCancel} />
+          <MfaMethodList methods={challenge.methods} onSelect={selectMethod} />
+        </Slide>
 
-        {subtitle && <Heading variant="heading-lg/semibold">{subtitle}</Heading>}
+        {challenge.methods.map((id) => (
+          <Slide key={id} id={id}>
+            <MfaHeader subtitle={id === 'sms' ? sms.status : null} onClose={onCancel} />
 
-        <div className={styles.close}>
-          <CloseButton aria-label="Back to login" onClick={onCancel} />
-        </div>
-      </header>
-
-      {method === null ? (
-        <MfaMethodList methods={challenge.methods} onSelect={selectMethod} />
-      ) : (
-        <MfaCodeForm
-          key={method}
-          method={method}
-          sms={method === 'sms' ? sms : undefined}
-          onSubmit={(code) => onSubmit(method, code)}
-          onOpenList={challenge.methods.length > 1 ? () => setMethod(null) : undefined}
-        />
-      )}
-    </section>
+            <MfaCodeForm
+              method={id}
+              sms={id === 'sms' ? sms : undefined}
+              isReady={readySlide === id}
+              onSubmit={(code) => onSubmit(id, code)}
+              onOpenList={challenge.methods.length > 1 ? () => setMethod(null) : undefined}
+            />
+          </Slide>
+        ))}
+      </Slides>
+    </AuthBox>
   );
 };

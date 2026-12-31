@@ -1,19 +1,21 @@
 import { getErrorMessage, type LoginIssue } from '@discord-react/core';
-import { Button, InlineNotice, Stack } from 'discord-mana';
+import { Anchor, Button, InlineNotice, Stack } from 'discord-mana';
 import { useRequest } from '@/features/auth/hooks/useRequest';
 import { AuthBox } from './AuthBox';
+import { AuthHeader } from './AuthHeader';
+import styles from './RestoreAccount.module.css';
 
 type RestorableIssue = Extract<LoginIssue, 'disabled' | 'scheduled-for-deletion'>;
 
 const TEXTS: Record<RestorableIssue, { title: string; description: string }> = {
   disabled: {
     title: 'Account Disabled',
-    description: "You can't use it while it's disabled.",
+    description: "You cannot use it while it's disabled.",
   },
 
   'scheduled-for-deletion': {
     title: 'Account Scheduled for Deletion',
-    description: 'Discord will delete your account soon, unless you restore it.',
+    description: 'Your account is scheduled to self-destruct soon.',
   },
 };
 
@@ -24,15 +26,21 @@ interface RestoreAccountProps {
 }
 
 export const RestoreAccount = ({ issue, onRestore, onCancel }: RestoreAccountProps) => {
-  const { run, isLoading, error } = useRequest(onRestore);
+  const { run, error } = useRequest(onRestore);
 
   return (
-    <AuthBox {...TEXTS[issue]}>
-      {error !== null && <InlineNotice type="critical" role="alert" message={getErrorMessage(error)} />}
+    <AuthBox>
+      <Stack gap={20}>
+        <AuthHeader {...TEXTS[issue]} />
+        {error !== null && <InlineNotice type="critical" role="alert" message={getErrorMessage(error)} />}
 
-      <Stack gap={8}>
-        <Button text="Return to Login" fullWidth onClick={onCancel} />
-        <Button variant="secondary" text="Restore account" fullWidth loading={isLoading} onClick={() => void run()} />
+        <Stack gap={8}>
+          <Button text="Return to Login" fullWidth onClick={onCancel} />
+
+          <div className={styles.restore}>
+            Change your mind? <Anchor onClick={() => void run()}>Restore Account</Anchor>
+          </div>
+        </Stack>
       </Stack>
     </AuthBox>
   );

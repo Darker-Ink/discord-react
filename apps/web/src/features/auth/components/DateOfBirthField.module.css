@@ -1,0 +1,23 @@
+.parts {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.month {
+  width: 35%;
+}
+
+.day,
+.year {
+  width: 30%;
+}
+
+.day {
+  min-width: calc(2ch + 70px);
+}
+
+.year {
+  min-width: calc(4ch + 70px);
+}
