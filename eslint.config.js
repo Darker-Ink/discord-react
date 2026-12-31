@@ -19,7 +19,7 @@ export default tseslint.config(
   {
     files: ['apps/**/*.{ts,tsx,mjs}', 'packages/**/*.{ts,tsx}'],
     plugins: { react, 'react-hooks': reactHooks },
-    settings: { react: { version: 'detect' } },
+    settings: { react: { version: '19.3' } },
     rules: {
       ...reactHooks.configs.recommended.rules,
       'func-style': ['error', 'expression'],
