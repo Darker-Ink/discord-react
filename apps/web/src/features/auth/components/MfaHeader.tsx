@@ -15,7 +15,7 @@ export const MfaHeader = ({ subtitle, onClose }: MfaHeaderProps) => (
     {subtitle && <Heading variant="heading-lg/semibold">{subtitle}</Heading>}
 
     <div className={styles.close}>
-      <CloseButton aria-label="Back to login" onClick={onClose} />
+      <CloseButton onClick={onClose} />
     </div>
   </header>
 );

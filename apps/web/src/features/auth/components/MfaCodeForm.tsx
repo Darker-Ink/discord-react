@@ -23,7 +23,7 @@ interface MfaCodeFormProps {
 }
 
 export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaCodeFormProps) => {
-  const { label, placeholder, autoComplete, maxLength, clean, isComplete } = MFA_METHODS[method];
+  const { label, placeholder, autoComplete, minLength, maxLength, clean } = MFA_METHODS[method];
   const [code, setCode] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -52,6 +52,7 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
               placeholder={placeholder}
               value={code}
               inputRef={inputRef}
+              minLength={minLength}
               maxLength={maxLength}
               autoComplete={autoComplete}
               spellCheck={false}
@@ -79,7 +80,7 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
       <footer className={styles.footer}>
         <ButtonGroup fullWidth>
           {onOpenList && <Button variant="secondary" text="Verify with something else" onClick={onOpenList} />}
-          <Button type="submit" text="Confirm" disabled={!isComplete(code)} loading={form.isPending} />
+          <Button type="submit" text="Confirm" disabled={code.length < minLength} loading={form.isPending} />
         </ButtonGroup>
       </footer>
     </form>

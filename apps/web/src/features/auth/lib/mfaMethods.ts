@@ -7,12 +7,11 @@ interface MfaMethodInfo {
   label: string;
   placeholder: string;
   autoComplete?: string;
+  minLength: number;
   maxLength: number;
 
   /** What the field keeps of what's typed or pasted. */
   clean: (text: string) => string;
-
-  isComplete: (code: string) => boolean;
 }
 
 // Authenticator apps show codes with a space in the middle.
@@ -23,11 +22,12 @@ const SIX_DIGITS = {
   placeholder: '6-digit authentication code',
   autoComplete: 'one-time-code',
 
+  minLength: 6,
+
   // Leaves room for that space.
   maxLength: 7,
 
   clean: keepSixDigits,
-  isComplete: (code: string) => code.length === 6,
 };
 
 export const MFA_METHODS: Record<MfaMethod, MfaMethodInfo> = {
@@ -37,9 +37,9 @@ export const MFA_METHODS: Record<MfaMethod, MfaMethodInfo> = {
     name: 'Use a backup code',
     label: 'Enter Discord Backup Code',
     placeholder: '8-digit backup code',
+    minLength: 8,
     maxLength: 11,
     clean: (text) => text,
-    isComplete: (code) => code.length >= 8,
   },
 
   sms: { ...SIX_DIGITS, name: 'Use a code sent to your phone' },

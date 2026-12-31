@@ -19,7 +19,8 @@ export const BackupCodeWarning = ({ onContinue, onOpenList }: BackupCodeWarningP
     <>
       <div className={styles.content}>
         <Text variant="body-md/normal">
-          Backup codes can only be used one time each and are for emergency access to your account!
+          Backup codes can only be used one time each and are for emergency access to your account! If you have access
+          to any of your other methods, select “Verify with something else” to go back.
         </Text>
 
         <Text variant="body-md/normal">
