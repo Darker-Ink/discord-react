@@ -31,6 +31,8 @@ export interface DatePickerProps extends FieldOwnProps {
   /** The date the empty segments start from when edited. */
   placeholderValue?: DateValue | null;
   granularity?: DatePickerGranularity;
+  /** Fills the space it's in instead of being only as wide as a date needs. */
+  fullWidth?: boolean;
 }
 
 /** A date field with segments for each part and a calendar popover. */
@@ -42,6 +44,7 @@ export const DatePicker = ({
   isDateUnavailable,
   placeholderValue,
   granularity = 'day',
+  fullWidth = false,
   ...props
 }: DatePickerProps) => {
   const { i18n } = useManaContext();
@@ -63,7 +66,10 @@ export const DatePicker = ({
     <Field {...fieldProps}>
       {(field) => (
         <InputField
-          className={granularity === 'minute' ? clsx(styles.inputFieldMinute, styles.inputField) : styles.inputField}
+          className={clsx(styles.inputField, {
+            [styles.inputFieldMinute]: granularity === 'minute',
+            [styles.inputFieldFullWidth]: fullWidth,
+          })}
           validation={validation}
           ref={refs.setReference}
           {...getReferenceProps()}

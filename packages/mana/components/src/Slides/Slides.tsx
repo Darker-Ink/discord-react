@@ -18,7 +18,7 @@ Slide.displayName = 'Slide';
 
 export interface SlidesProps {
   activeSlide: string;
-  width: number;
+  width: number | string;
   // Called when a slide has finished moving in, e.g. to focus its first input.
   onSlideReady?: (id: string) => void;
   children: ReactElement<SlideProps> | ReactElement<SlideProps>[];

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { Checkbox as AriaCheckbox } from 'react-aria-components';
 import { CheckmarkSmallBoldIcon, type IconProps } from '@discord-mana/icons';
@@ -21,7 +21,7 @@ export interface CheckboxProps {
   disabled?: boolean;
   // Renders a non-interactive copy of the checkbox (no input, no focus ring).
   displayOnly?: boolean;
-  label?: string;
+  label?: ReactNode;
   labeledBy?: string;
   leadingIcon?: CheckboxLeadingIcon;
   value?: string | number;

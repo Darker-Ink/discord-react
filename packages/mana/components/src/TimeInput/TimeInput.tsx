@@ -136,12 +136,23 @@ export type TimeInputProps = Omit<
   onChange: (value: Moment) => void;
   hideValue?: boolean;
   disabled?: boolean;
+  /** Minutes between the times in the list. */
+  intervalInMinutes?: number;
 };
 
-/** Picks a time of day from a searchable list in 15-minute steps, or from what the user types. */
-export const TimeInput = ({ value, onChange, hideValue, disabled = false, ...props }: TimeInputProps) => {
-  const [timeOptions] = useState(() => new TimeOptions());
+/** Picks a time of day from a searchable list, or from what the user types. */
+export const TimeInput = ({
+  value,
+  onChange,
+  hideValue,
+  disabled = false,
+  intervalInMinutes = 15,
+  ...props
+}: TimeInputProps) => {
+  const [timeOptions] = useState(() => new TimeOptions({ intervalInMinutes }));
   const [query, setQuery] = useState('');
+  // A time between two steps gets an option of its own, so it shows.
+  if (value != null) timeOptions.selectValue(value);
   const select = (time: Moment | null | undefined) => {
     if (value != null && time != null) onChange(withTimeOf(value, timeOptions.selectValue(time)));
   };

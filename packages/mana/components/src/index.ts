@@ -81,6 +81,7 @@ export * from './GlobalBanner';
 export * from './AdvancedScroller';
 export * from './RangeCalendar';
 export * from './DatePicker';
+export * from './dateValues';
 export * from './DateRangePicker';
 export * from './Menu';
 export * from './Modal';

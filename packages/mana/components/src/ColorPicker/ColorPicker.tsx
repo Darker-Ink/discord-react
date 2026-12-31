@@ -60,7 +60,9 @@ export const ColorPickerSwatch = ({
   let light = false;
   if (isCustom && !isSelected) light = true;
   else if (isCustom || isSelected) light = getDarkness(swatchColor ?? DEFAULT_ROLE_COLOR) > 0.2;
-  const markColor = light ? tokens.colors.WHITE.css : tokens.colors.BLACK.css;
+  const contrastColor = light ? tokens.colors.WHITE.css : tokens.colors.BLACK.css;
+  // Without a color the swatch shows the page behind it, where white can't be seen in light themes.
+  const markColor = isCustom && swatchColor == null ? tokens.colors.ICON_STRONG.css : contrastColor;
 
   const renderCheckmark = () => {
     let width: number | string = 16;
