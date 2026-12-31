@@ -7,6 +7,7 @@ const desktopRoot = fileURLToPath(new URL('..', import.meta.url));
 const webRoot = fileURLToPath(new URL('../../web', import.meta.url));
 
 const server = await createServer({ root: webRoot });
+
 await server.listen();
 server.printUrls();
 
@@ -16,7 +17,9 @@ let restarting = false;
 
 const shutdown = async () => {
   electronProcess?.kill();
-  await Promise.all([server.close(), ...watchers.map((watcher) => watcher.close())]);
+
+  await Promise.all([server, ...watchers].map((running) => running.close()));
+
   process.exit();
 };
 
@@ -28,7 +31,10 @@ const startElectron = () => {
   });
 
   electronProcess.once('exit', () => {
-    if (!restarting) return shutdown();
+    if (!restarting) {
+      return shutdown();
+    }
+
     restarting = false;
     startElectron();
   });
@@ -48,13 +54,24 @@ const unbuilt = new Set(['main', 'preload']);
 
 for (const name of [...unbuilt]) {
   const watcher = await builder.build(builder.environments[name]);
+
   watchers.push(watcher);
 
   watcher.on('event', ({ code }) => {
-    if (code !== 'END') return;
+    if (code !== 'END') {
+      return;
+    }
+
     unbuilt.delete(name);
-    if (unbuilt.size > 0) return;
-    if (electronProcess) restartElectron();
-    else startElectron();
+
+    if (unbuilt.size > 0) {
+      return;
+    }
+
+    if (electronProcess) {
+      restartElectron();
+    } else {
+      startElectron();
+    }
   });
 }

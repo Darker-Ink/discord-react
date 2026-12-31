@@ -1,8 +1,12 @@
 import { DisplayNameEffects, DisplayNameFonts, type APIMessage } from 'discord-mana';
 
-const AVATAR = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#5b8def"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M6 40a14 14 0 0 1 28 0" fill="#fff"/></svg>',
-)}`;
+const AVATAR = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="#5b8def" />
+    <circle cx="20" cy="16" r="7" fill="#fff" />
+    <path d="M6 40a14 14 0 0 1 28 0" fill="#fff" />
+  </svg>
+`;
 
 export const PREVIEW_MESSAGE = {
   id: '1',
@@ -16,7 +20,7 @@ export const PREVIEW_MESSAGE = {
     username: 'preview',
     global_name: 'Preview',
     avatar: null,
-    avatar_url: AVATAR,
+    avatar_url: `data:image/svg+xml,${encodeURIComponent(AVATAR)}`,
     primary_guild: {
       identity_guild_id: '1',
       identity_enabled: true,

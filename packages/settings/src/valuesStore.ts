@@ -12,10 +12,16 @@ export const valuesStore = createStore<SettingValues>()(
   }),
 );
 
-/** Saves a value, or forgets it when it's undefined. */
-export const writeValue = (groupId: string, key: string, value: SettingValue | undefined) => {
-  const { [groupId]: group = {}, ...otherGroups } = valuesStore.getState();
-  const { [key]: _previous, ...otherValues } = group;
-  const values = value === undefined ? otherValues : { ...otherValues, [key]: value };
-  valuesStore.setState(Object.keys(values).length > 0 ? { ...otherGroups, [groupId]: values } : otherGroups, true);
+export const saveValue = (groupId: string, key: string, value: SettingValue) => {
+  valuesStore.setState((values) => ({
+    [groupId]: { ...values[groupId], [key]: value },
+  }));
+};
+
+export const forgetValue = (groupId: string, key: string) => {
+  valuesStore.setState((values) => {
+    const { [key]: _forgotten, ...rest } = values[groupId] ?? {};
+
+    return { [groupId]: rest };
+  });
 };

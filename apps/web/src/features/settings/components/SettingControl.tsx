@@ -11,6 +11,7 @@ interface SettingControlProps {
 export const SettingControl = ({ group, name, setting }: SettingControlProps) => {
   const { label, description } = setting;
   const value = group.use(name);
+
   switch (setting.type) {
     case 'toggle':
       return (
@@ -21,6 +22,7 @@ export const SettingControl = ({ group, name, setting }: SettingControlProps) =>
           onChange={(checked) => group.set(name, checked)}
         />
       );
+
     case 'select':
       return (
         <Select
@@ -31,10 +33,13 @@ export const SettingControl = ({ group, name, setting }: SettingControlProps) =>
           options={setting.options.map((option) => ({ id: option.value, ...option }))}
           value={String(value)}
           onSelectionChange={(next) => {
-            if (typeof next === 'string') group.set(name, next);
+            if (typeof next === 'string') {
+              group.set(name, next);
+            }
           }}
         />
       );
+
     case 'slider':
       return (
         <Slider

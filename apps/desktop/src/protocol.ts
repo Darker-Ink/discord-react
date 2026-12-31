@@ -7,6 +7,7 @@ const HOST = 'discord-react';
 
 export const APP_URL = `${SCHEME}://${HOST}/`;
 
+/** The built web app: next to the executable when packaged, in its own folder otherwise. */
 const webRoot = app.isPackaged ? join(process.resourcesPath, 'web') : join(import.meta.dirname, '../../web/dist');
 
 const notFound = () => new Response('Not found', { status: 404 });
@@ -14,7 +15,10 @@ const notFound = () => new Response('Not found', { status: 404 });
 /** The file behind an app:// URL, or null when it points outside the web folder. */
 const resolveFile = (url: URL): string | null => {
   const file = join(webRoot, decodeURIComponent(url.pathname));
-  if (file !== webRoot && !file.startsWith(webRoot + sep)) return null;
+
+  if (file !== webRoot && !file.startsWith(webRoot + sep)) {
+    return null;
+  }
 
   // Client-side routes have no extension.
   return extname(file) === '' ? join(webRoot, 'index.html') : file;
@@ -24,6 +28,7 @@ const handleRequest = async (request: Request): Promise<Response> => {
   try {
     const url = new URL(request.url);
     const file = url.host === HOST ? resolveFile(url) : null;
+
     return file ? await net.fetch(pathToFileURL(file).href) : notFound();
   } catch {
     // Malformed URLs and missing files both throw.

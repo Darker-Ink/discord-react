@@ -50,8 +50,10 @@ export const isValidValue = <Definition extends Setting>(
   switch (setting.type) {
     case 'toggle':
       return typeof value === 'boolean';
+
     case 'select':
       return setting.options.some((option) => option.value === value);
+
     case 'slider':
       return typeof value === 'number' && value >= setting.min && value <= setting.max;
   }

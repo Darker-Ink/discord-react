@@ -9,6 +9,7 @@ const moduleName = (file: string) => path.basename(file).replace(/\.module\.css$
 const manaModuleName = (file: string) => {
   const name = moduleName(file);
   const folder = path.basename(path.dirname(file));
+
   return `mana-${folder === name ? name : `${folder}-${name}`}`;
 };
 
@@ -18,14 +19,18 @@ const manaModuleName = (file: string) => {
  */
 export const createClassNames = () => {
   const files = new Map<string, string>();
+
   return (className: string, id: string) => {
     const file = id.split('?')[0];
     const name = path.relative(MANA_DIR, file).startsWith('..') ? moduleName(file) : manaModuleName(file);
     const other = files.get(name);
+
     if (other !== undefined && other !== file) {
       throw new Error(`${other} and ${file} would share class names. Rename one of them.`);
     }
+
     files.set(name, file);
+
     return `${name}_${className}`;
   };
 };
