@@ -31,6 +31,7 @@ export const createClassNames = () => {
 
     files.set(name, file);
 
-    return `${name}_${className}`;
+    // discord-mana has classes like `body-md/normal`, which a theme would have to escape.
+    return `${name}_${className.replaceAll('/', '-')}`;
   };
 };
