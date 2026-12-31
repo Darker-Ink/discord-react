@@ -1,6 +1,6 @@
 import type { Endpoints } from '@discord-react/core';
 
-const { env } = import.meta;
+const env = import.meta.env;
 
 const configured: Partial<Endpoints> = {
   api: env.VITE_API_ENDPOINT,
