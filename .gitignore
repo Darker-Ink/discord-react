@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+.cache/
+.vite/
+.DS_Store
+*.log
+.env*
+!.env.example

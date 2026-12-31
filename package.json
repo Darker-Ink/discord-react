@@ -1,0 +1,32 @@
+{
+  "name": "discord-react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @discord-react/web dev",
+    "desktop": "pnpm --filter @discord-react/desktop dev",
+    "build": "pnpm --filter @discord-react/web build",
+    "build:desktop": "pnpm build && pnpm --filter @discord-react/desktop build",
+    "package:desktop": "pnpm build:desktop && pnpm --filter @discord-react/desktop package",
+    "typecheck": "tsc -p packages && tsc -p apps/web && tsc -p apps/web/tsconfig.node.json && tsc -p apps/desktop",
+    "lint": "eslint . --cache --cache-location .cache/eslint/ --concurrency auto",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "catalog:",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}

@@ -1,0 +1,19 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/mana/*
+
+# Versions shared by more than one package.
+catalog:
+  '@types/node': ^26.6.12
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
+  clsx: ^2.1.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  vite: ^8.4.6
+  zustand: ^5.1.1
+
+# Only used for Squirrel installers, which this project doesn't build.
+ignoredBuiltDependencies:
+  - electron-winstaller
