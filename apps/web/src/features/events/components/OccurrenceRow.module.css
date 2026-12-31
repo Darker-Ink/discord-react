@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 2px var(--space-4);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--background-mod-subtle);
+}
+
+.selected,
+.selected:hover {
+  background-color: var(--background-mod-normal);
+}
+
+.canceled,
+.canceled:hover {
+  background-color: transparent;
+  cursor: auto;
+}
+
+.time {
+  flex: 1;
+}

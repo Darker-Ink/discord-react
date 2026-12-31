@@ -1,0 +1,19 @@
+.modal {
+  width: min(960px, calc(100vw - 80px));
+  height: min(672px, calc(100vh - 80px));
+  overflow: hidden;
+}
+
+.loading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--space-20);
+  inset-inline-start: var(--space-20);
+}

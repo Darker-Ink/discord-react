@@ -1,0 +1,4 @@
+.channel svg {
+  margin-inline-end: var(--space-4);
+  vertical-align: middle;
+}

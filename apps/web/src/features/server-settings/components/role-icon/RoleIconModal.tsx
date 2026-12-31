@@ -1,0 +1,86 @@
+import {
+  EmojiIntention,
+  EmojiPicker,
+  ModalRoot,
+  Tabs,
+  showToast,
+  type EmojiPickerGuild,
+  type EmojiPickerSelectedEmoji,
+  type ModalRenderProps,
+} from 'discord-mana';
+import { errorMessage } from '@/features/modals';
+import { readDataUri } from '@/shared/lib/readDataUri';
+import styles from './RoleIconModal.module.css';
+import { RoleIconUpload } from './RoleIconUpload';
+
+/** A role's icon is an image, as a data URI, or a standard emoji. */
+export type RoleIcon = { icon: string; unicode_emoji: null } | { icon: null; unicode_emoji: string };
+
+interface RoleIconModalProps extends ModalRenderProps {
+  guildId: string;
+  emojiGuilds?: EmojiPickerGuild[];
+  onSelect: (icon: RoleIcon) => void;
+}
+
+/** Custom emoji can't be used as is, so their image becomes the icon. */
+const toRoleIcon = async ({ id, name }: EmojiPickerSelectedEmoji): Promise<RoleIcon> => {
+  if (!id) {
+    return { icon: null, unicode_emoji: name };
+  }
+
+  const response = await fetch(`https://cdn.discordapp.com/emojis/${id}.png?size=48`);
+
+  return { icon: await readDataUri(await response.blob()), unicode_emoji: null };
+};
+
+/** Picks the icon next to the names of a role's members: an image or an emoji. */
+export const RoleIconModal = ({ guildId, emojiGuilds, onSelect, transitionState, onClose }: RoleIconModalProps) => {
+  const select = (icon: RoleIcon) => {
+    onSelect(icon);
+    onClose();
+  };
+
+  const selectEmoji = async (emoji: EmojiPickerSelectedEmoji) => {
+    try {
+      select(await toRoleIcon(emoji));
+    } catch (error) {
+      showToast({ text: errorMessage(error), variant: 'critical' });
+    }
+  };
+
+  return (
+    <ModalRoot transitionState={transitionState} size="dynamic" className={styles.modal} aria-label="Role icon">
+      <Tabs
+        aria-label="Role icon"
+        items={[
+          {
+            id: 'upload',
+            label: 'Upload Image',
+
+            panel: () => (
+              <div className={styles.panel}>
+                <RoleIconUpload onUpload={(icon) => select({ icon, unicode_emoji: null })} />
+              </div>
+            ),
+          },
+          {
+            id: 'emoji',
+            label: 'Emoji',
+
+            panel: () => (
+              <div className={styles.panel}>
+                <EmojiPicker
+                  hasTabWrapper
+                  pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
+                  guildId={guildId}
+                  guilds={emojiGuilds}
+                  onSelectEmoji={({ emoji }) => void selectEmoji(emoji)}
+                />
+              </div>
+            ),
+          },
+        ]}
+      />
+    </ModalRoot>
+  );
+};

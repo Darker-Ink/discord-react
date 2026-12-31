@@ -1,0 +1,60 @@
+import {
+  GuildDefaultMessageNotifications,
+  GuildExplicitContentFilter,
+  GuildVerificationLevel,
+  type APIGuild,
+  type APIRole,
+} from 'discord-api-types/v10';
+import { disableRiskyPermissions, updateGuild } from './actions';
+import { hasRiskyPermissions } from './riskyPermissions';
+
+export type CommunityGuild = Pick<
+  APIGuild,
+  | 'id'
+  | 'features'
+  | 'verification_level'
+  | 'explicit_content_filter'
+  | 'default_message_notifications'
+  | 'public_updates_channel_id'
+  | 'safety_alerts_channel_id'
+>;
+
+export type EveryoneRole = Pick<APIRole, 'id' | 'permissions'>;
+
+/** The id for a channel that Discord creates. */
+export const CREATE_CHANNEL = '1';
+
+export interface CommunityChannels {
+  rulesChannelId: string | null;
+  updatesChannelId: string | null;
+}
+
+/** What Discord requires of a community server and this one doesn't have yet. */
+export const getMissingSettings = (guild: CommunityGuild, everyoneRole: EveryoneRole) => ({
+  verification: guild.verification_level === GuildVerificationLevel.None,
+  contentFilter: guild.explicit_content_filter !== GuildExplicitContentFilter.AllMembers,
+  notifications: guild.default_message_notifications !== GuildDefaultMessageNotifications.OnlyMentions,
+  permissions: hasRiskyPermissions(everyoneRole.permissions),
+});
+
+export type MissingSettings = ReturnType<typeof getMissingSettings>;
+
+export const enableCommunity = async (
+  guild: CommunityGuild,
+  everyoneRole: EveryoneRole,
+  missing: MissingSettings,
+  { rulesChannelId, updatesChannelId }: CommunityChannels,
+) => {
+  if (missing.permissions) {
+    await disableRiskyPermissions(everyoneRole);
+  }
+
+  await updateGuild(guild.id, {
+    features: [...guild.features, 'COMMUNITY' as APIGuild['features'][number]],
+    rules_channel_id: rulesChannelId,
+    public_updates_channel_id: updatesChannelId,
+    ...(missing.verification && { verification_level: GuildVerificationLevel.Low }),
+    ...(missing.contentFilter && { explicit_content_filter: GuildExplicitContentFilter.AllMembers }),
+    ...(missing.notifications && { default_message_notifications: GuildDefaultMessageNotifications.OnlyMentions }),
+  });
+};

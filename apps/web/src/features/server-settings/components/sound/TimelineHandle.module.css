@@ -1,0 +1,79 @@
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  touch-action: none;
+}
+
+.handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: var(--radius-round);
+  background-color: var(--interactive-text-active);
+  opacity: 0.5;
+}
+
+.start {
+  z-index: 2;
+  cursor: e-resize;
+  transform: translateX(-100%);
+}
+
+.start::before {
+  right: 0;
+}
+
+.end {
+  z-index: 2;
+  cursor: w-resize;
+}
+
+.end::before {
+  left: 0;
+}
+
+.playhead {
+  z-index: 1;
+  width: 6px;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+
+.playhead::before {
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: 3px;
+  background-color: var(--brand-500);
+  opacity: 1;
+}
+
+.grip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6px;
+  height: 20px;
+  border-radius: var(--radius-round);
+  background-color: var(--interactive-text-active);
+  color: var(--background-base-lower);
+}
+
+.start .grip {
+  right: -2px;
+}
+
+.end .grip {
+  left: -2px;
+}
+
+.grip svg {
+  flex-shrink: 0;
+}

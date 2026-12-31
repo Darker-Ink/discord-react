@@ -1,0 +1,31 @@
+import clsx from 'clsx';
+import { Text } from 'discord-mana';
+import styles from './PermissionBox.module.css';
+
+interface PermissionBoxProps {
+  title: string;
+  permissions: string[];
+
+  /** Yellow dots, for permissions that are on. */
+  isWarning?: boolean;
+}
+
+export const PermissionBox = ({ title, permissions, isWarning = false }: PermissionBoxProps) => (
+  <div className={clsx(styles.box, { [styles.warning]: isWarning })}>
+    <Text variant="body-sm/medium" color="text-muted">
+      {title}
+    </Text>
+
+    <ul className={styles.permissions}>
+      {permissions.map((permission) => (
+        <li key={permission} className={styles.permission}>
+          <span className={styles.dot} />
+
+          <Text variant="body-sm/normal" color={isWarning ? 'text-default' : 'text-muted'}>
+            {permission}
+          </Text>
+        </li>
+      ))}
+    </ul>
+  </div>
+);

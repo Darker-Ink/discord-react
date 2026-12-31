@@ -1,0 +1,19 @@
+.tabs {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.tab {
+  flex: 1;
+}
+
+.bar {
+  height: 4px;
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-xs);
+  background-color: var(--text-muted);
+}
+
+.current .bar {
+  background-color: var(--text-brand);
+}

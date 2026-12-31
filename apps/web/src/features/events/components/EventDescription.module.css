@@ -1,0 +1,16 @@
+.description {
+  margin-top: var(--space-4);
+  color: var(--text-default);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.truncated {
+  display: -webkit-box;
+  overflow: hidden;
+  max-height: 72px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}

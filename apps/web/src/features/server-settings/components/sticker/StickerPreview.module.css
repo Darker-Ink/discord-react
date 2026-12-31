@@ -1,0 +1,30 @@
+.preview {
+  display: flex;
+  height: 214px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.dark,
+.light {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-400);
+}
+
+.dark {
+  background-color: var(--primary-600);
+}
+
+.light {
+  background-color: var(--white);
+}
+
+.sticker {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}

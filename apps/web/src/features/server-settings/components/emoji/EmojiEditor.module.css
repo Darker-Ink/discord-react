@@ -1,0 +1,59 @@
+.editor {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  --squares: repeating-conic-gradient(var(--background-mod-subtle) 0 25%, transparent 0 50%);
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background:
+    linear-gradient(var(--background-base-lower), transparent 80px),
+    linear-gradient(to top, var(--background-base-lower), transparent 88px),
+    var(--squares) 0 0 / 32px 32px,
+    var(--background-base-lower);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: var(--space-20) var(--space-20) 0;
+}
+
+.cropper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--space-40);
+}
+
+.hint {
+  text-align: center;
+}
+
+.details {
+  display: flex;
+  flex: 0 0 288px;
+  flex-direction: column;
+  gap: var(--space-24);
+  box-sizing: border-box;
+  padding: var(--space-24);
+  border-inline-start: 1px solid var(--border-muted);
+  background-color: var(--background-surface-high);
+  overflow: hidden auto;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: auto;
+}

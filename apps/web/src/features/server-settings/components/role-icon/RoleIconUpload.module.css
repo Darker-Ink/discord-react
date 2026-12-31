@@ -1,0 +1,21 @@
+.upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.icon {
+  display: flex;
+  margin-bottom: var(--space-12);
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lowest);
+  color: var(--interactive-text-default);
+}
+
+.error {
+  padding: 0 var(--space-32);
+  text-align: center;
+}

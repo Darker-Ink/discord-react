@@ -1,0 +1,50 @@
+.row {
+  display: flex;
+  align-items: center;
+  margin-inline-end: calc(-1 * var(--space-8));
+}
+
+.dragging {
+  opacity: 0.6;
+}
+
+.radio {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 10px;
+  border: 2px solid var(--interactive-text-default);
+  border-radius: var(--radius-round);
+}
+
+.input {
+  position: relative;
+  flex: 1;
+}
+
+.input input {
+  padding-inline-end: var(--space-40);
+}
+
+.removeButton {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--space-4);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 200ms ease-in-out;
+}
+
+.input:hover .removeButton,
+.removeButton:focus-within {
+  opacity: 1;
+}
+
+.handle {
+  display: flex;
+  justify-content: center;
+  width: 32px;
+  color: var(--interactive-text-default);
+  cursor: move;
+}

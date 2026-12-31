@@ -1,0 +1,44 @@
+.previews {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.preview {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+}
+
+.reaction {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+}
+
+.count {
+  color: var(--text-default);
+  font-weight: var(--font-weight-semibold);
+}
+
+.image {
+  position: relative;
+  overflow: hidden;
+}
+
+.image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+}

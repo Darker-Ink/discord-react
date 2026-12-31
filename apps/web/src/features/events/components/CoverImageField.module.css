@@ -1,0 +1,43 @@
+.preview {
+  position: relative;
+  height: 180px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.image {
+  height: 100%;
+}
+
+.change {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: var(--space-16);
+  cursor: pointer;
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--opacity-black-60);
+  opacity: 0;
+}
+
+.change:hover .hint,
+.change:focus-visible .hint {
+  opacity: 1;
+}
+
+.pencil {
+  position: relative;
+  display: flex;
+  padding: 5px;
+  border-radius: var(--radius-round);
+  background-color: var(--white);
+}

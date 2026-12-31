@@ -1,0 +1,31 @@
+.box {
+  padding: var(--space-16) var(--space-20);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-xs);
+  background-color: var(--background-base-lower);
+}
+
+.permissions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8) var(--space-32);
+  margin-top: var(--space-8);
+}
+
+.permission {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-round);
+  background-color: var(--background-mod-muted);
+}
+
+.warning .dot {
+  background-color: var(--status-warning);
+  box-shadow: 0 0 4px rgb(250 166 26 / 40%);
+}

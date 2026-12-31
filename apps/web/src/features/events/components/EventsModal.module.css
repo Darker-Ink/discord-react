@@ -1,0 +1,24 @@
+.header {
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.icon {
+  color: var(--icon-muted);
+}
+
+.divider {
+  margin-inline: var(--space-8);
+  color: var(--border-subtle);
+}
+
+.close {
+  margin-inline-start: auto;
+}
+
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-block: var(--space-8) var(--space-16);
+}

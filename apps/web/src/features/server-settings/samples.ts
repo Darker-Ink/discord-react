@@ -1,0 +1,152 @@
+import {
+  GuildDefaultMessageNotifications,
+  GuildExplicitContentFilter,
+  GuildVerificationLevel,
+  PermissionFlagsBits,
+  StickerFormatType,
+} from 'discord-api-types/v10';
+import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import type { OnboardingQuestion } from './lib/onboarding';
+import { serverSettingsModals } from './modals';
+
+const { KickMembers, ManageMessages, MentionEveryone } = PermissionFlagsBits;
+
+const channels = Object.values(sampleChannels);
+const everyoneRole = { id: sampleGuild.id, permissions: String(ManageMessages | MentionEveryone) };
+const sound = { sound_id: '701', name: 'airhorn', volume: 0.8, emoji_id: null, emoji_name: '📯' };
+
+const guild = {
+  ...sampleGuild,
+  features: [],
+  verification_level: GuildVerificationLevel.None,
+  explicit_content_filter: GuildExplicitContentFilter.Disabled,
+  default_message_notifications: GuildDefaultMessageNotifications.AllMessages,
+  public_updates_channel_id: null,
+  safety_alerts_channel_id: null,
+};
+
+const question: OnboardingQuestion = {
+  id: '801',
+  title: 'What brings you here?',
+  single_select: false,
+  options: [
+    {
+      id: '811',
+      title: 'Sharing art',
+      description: 'Post what you make',
+      channel_ids: [sampleChannels.artwork.id],
+      role_ids: ['302'],
+      emoji: { id: null, name: '🎨' },
+    },
+  ],
+};
+
+const onboarding = {
+  guildId: guild.id,
+  channels,
+  roles: sampleRoles.map((role) => (role.id === '302' ? { ...role, permissions: String(KickMembers) } : role)),
+  questions: [question],
+  question,
+  onSave: () => {},
+};
+
+const servers = [
+  { id: guild.id, name: guild.name, icon: null, freeSlots: 32, freeAnimatedSlots: 50 },
+  { id: '201', name: 'Pixel Club', icon: null, freeSlots: 0, freeAnimatedSlots: 3 },
+];
+
+const createImage = () => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+      <circle cx="160" cy="120" r="110" fill="#f0b232" />
+      <circle cx="120" cy="95" r="14" fill="#1e1f22" />
+      <circle cx="200" cy="95" r="14" fill="#1e1f22" />
+      <path d="M100 145a65 60 0 0 0 120 0z" fill="#1e1f22" />
+    </svg>
+  `;
+
+  return new File([svg], 'big grin.svg', { type: 'image/svg+xml' });
+};
+
+const openTransfer = (needsEmailCode: boolean) =>
+  serverSettingsModals.transferOwnership.open({
+    guild,
+    owner: sampleUsers.me,
+    newOwner: sampleUsers.nelly,
+    needsEmailCode,
+  });
+
+export const samples: ModalSamples = {
+  title: 'Server settings',
+  modals: {
+    'Delete server': () => serverSettingsModals.deleteServer.open({ guild }),
+    'Delete server, without MFA': () => serverSettingsModals.deleteServerByName.open({ guild }),
+    'Transfer ownership': () => openTransfer(false),
+    'Transfer ownership, without MFA': () => openTransfer(true),
+
+    'Upload emoji': () => serverSettingsModals.emoji.open({ image: createImage(), guildId: guild.id, servers }),
+    'Discard emoji': () => serverSettingsModals.discardEmoji.open({ onDiscard: () => {} }),
+    'Upload sticker': () => serverSettingsModals.sticker.open({ guild }),
+
+    'Edit sticker': () =>
+      serverSettingsModals.sticker.open({
+        guild,
+        sticker: {
+          id: '749054660769218631',
+          name: 'Wave',
+          description: 'Wumpus waves hello',
+          tags: '👋',
+          format_type: StickerFormatType.Lottie,
+        },
+      }),
+
+    'Upload sound': () => serverSettingsModals.sound.open({ guildId: guild.id }),
+    'Upload sound, any server': () => serverSettingsModals.sound.open({ servers }),
+    'Edit sound': () => serverSettingsModals.sound.open({ guildId: guild.id, sound }),
+    'Role icon': () => serverSettingsModals.roleIcon.open({ guildId: guild.id, onSelect: () => {} }),
+
+    'Welcome message': () =>
+      serverSettingsModals.welcomeMessage.open({ authors: [sampleUsers.me, sampleUsers.nelly], onSave: () => {} }),
+
+    'Enable Community': () => serverSettingsModals.enableCommunity.open({ guild, everyoneRole, channels }),
+    'Disable Community': () => serverSettingsModals.disableCommunity.open({ guild }),
+    'Risky permissions': () => serverSettingsModals.riskyPermissions.open({ guild, everyoneRole }),
+
+    'Onboarding answer, new': () => serverSettingsModals.onboardingAnswer.open(onboarding),
+
+    'Onboarding answer': () =>
+      serverSettingsModals.onboardingAnswer.open({ ...onboarding, answer: question.options[0], onRemove: () => {} }),
+
+    'Answers to dropdown': () => serverSettingsModals.answersToDropdown.open({ onConfirm: () => {} }),
+    'Advanced onboarding': () => serverSettingsModals.enableAdvancedOnboarding.open({ guildId: guild.id }),
+    'Leave advanced onboarding': () => serverSettingsModals.disableAdvancedOnboarding.open({ guildId: guild.id }),
+
+    'Server guide resource': () =>
+      serverSettingsModals.resource.open({
+        channels,
+        resource: { channel_id: sampleChannels.announcements.id, title: 'News', description: '', icon: null },
+        onSave: () => {},
+        onRemove: () => {},
+      }),
+
+    'Paragraph question': () => serverSettingsModals.textQuestion.open({ type: 'PARAGRAPH', onSave: () => {} }),
+    'Short answer question': () => serverSettingsModals.textQuestion.open({ type: 'TEXT_INPUT', onSave: () => {} }),
+
+    'Multiple choice question': () =>
+      serverSettingsModals.choiceQuestion.open({
+        question: {
+          field_type: 'MULTIPLE_CHOICE',
+          label: 'How did you find us?',
+          required: true,
+          choices: ['A friend', 'Server Discovery', 'Social media'],
+        },
+        onSave: () => {},
+      }),
+
+    'Delete template': () =>
+      serverSettingsModals.deleteServerTemplate.open({ guildId: guild.id, code: 'hgM48av5Q69A' }),
+
+    'Delete sound': () => serverSettingsModals.deleteSoundboardSound.open({ guildId: guild.id, sound }),
+    'Entire server exclusive': () => serverSettingsModals.entireServerExclusive.open({}),
+  },
+};

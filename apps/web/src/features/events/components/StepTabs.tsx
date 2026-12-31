@@ -1,0 +1,44 @@
+import clsx from 'clsx';
+import { Clickable, Text } from 'discord-mana';
+import styles from './StepTabs.module.css';
+
+interface StepTabsProps {
+  /** The names of the steps. */
+  steps: string[];
+
+  current: number;
+
+  /** The last step that can be opened. */
+  last: number;
+
+  onSelect: (index: number) => void;
+}
+
+/** A bar for each step of a form, to jump between them. */
+export const StepTabs = ({ steps, current, last, onSelect }: StepTabsProps) => (
+  <div className={styles.tabs} role="tablist">
+    {steps.map((step, index) => {
+      const isCurrent = index === current;
+      const isDisabled = index > last;
+
+      return (
+        <Clickable
+          key={step}
+          role="tab"
+          className={clsx(styles.tab, { [styles.current]: isCurrent })}
+          tabIndex={isDisabled ? -1 : 0}
+          aria-label={`Step ${index + 1} of ${steps.length}: ${step}`}
+          aria-selected={isCurrent}
+          aria-disabled={isDisabled}
+          onClick={isDisabled ? undefined : () => onSelect(index)}
+        >
+          <div className={styles.bar} />
+
+          <Text variant="body-xs/normal" color={isCurrent ? 'text-brand' : 'text-muted'}>
+            {step}
+          </Text>
+        </Clickable>
+      );
+    })}
+  </div>
+);

@@ -1,0 +1,28 @@
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.repeating {
+  align-items: flex-start;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.planned,
+.soon,
+.late,
+.over {
+  color: var(--text-brand);
+}
+
+.live {
+  color: var(--text-feedback-positive);
+}
+
+.canceled {
+  color: var(--text-feedback-critical);
+}

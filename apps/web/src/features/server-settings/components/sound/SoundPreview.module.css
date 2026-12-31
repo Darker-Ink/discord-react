@@ -1,0 +1,65 @@
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  height: 94px;
+  padding: var(--space-8);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+  user-select: none;
+}
+
+.play {
+  position: relative;
+  padding: 0 var(--space-4);
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+  background-color: var(--background-base-lowest);
+  color: var(--interactive-text-default);
+}
+
+.playButton:hover {
+  background-color: var(--background-mod-normal);
+  color: var(--interactive-text-hover);
+}
+
+.duration {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+.timeline {
+  position: relative;
+  flex: 1;
+  height: 72px;
+  margin: 0 var(--space-16);
+}
+
+.cutStart,
+.cutEnd {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--background-base-lower);
+  opacity: 0.7;
+}
+
+.cutStart {
+  left: 0;
+}
+
+.cutEnd {
+  right: 0;
+}

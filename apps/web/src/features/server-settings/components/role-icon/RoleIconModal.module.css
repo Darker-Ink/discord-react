@@ -1,0 +1,19 @@
+.modal {
+  width: 424px;
+  padding: var(--space-16) var(--space-16) 0;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 440px;
+  padding-top: var(--space-12);
+  margin-inline: calc(-1 * var(--space-16));
+}
+
+.panel > * {
+  flex: 1;
+  min-height: 0;
+}
