@@ -1,6 +1,7 @@
 import { app, net, protocol } from 'electron';
 import { extname, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { CONTENT_SECURITY_POLICY } from './contentSecurityPolicy';
 import { APP_HOST } from './identity';
 
 const SCHEME = 'app';
@@ -23,12 +24,21 @@ const resolveFile = (url: URL): string | null => {
   return extname(file) === '' ? join(webRoot, 'index.html') : file;
 };
 
+const createResponse = async (file: string) => {
+  const response = await net.fetch(pathToFileURL(file).href);
+  const headers = new Headers(response.headers);
+
+  headers.set('Content-Security-Policy', CONTENT_SECURITY_POLICY);
+
+  return new Response(response.body, { status: response.status, headers });
+};
+
 const handleRequest = async (request: Request): Promise<Response> => {
   try {
     const url = new URL(request.url);
     const file = url.host === APP_HOST ? resolveFile(url) : null;
 
-    return file ? await net.fetch(pathToFileURL(file).href) : notFound();
+    return file ? await createResponse(file) : notFound();
   } catch {
     // Malformed URLs and missing files both throw.
     return notFound();

@@ -1,10 +1,14 @@
 import { app, BrowserWindow } from 'electron';
 import { APP_ID } from './identity';
+import { limitPermissions } from './permissions';
 import { registerAppScheme, serveApp } from './protocol';
+import { serveTokenStore } from './tokenStore';
+import { setUserAgent } from './userAgent';
 import { createWindow, focusWindow } from './window';
 
 const start = async () => {
   registerAppScheme();
+  setUserAgent();
 
   // Windows shows notifications and groups windows under this id.
   app.setAppUserModelId(APP_ID);
@@ -19,6 +23,8 @@ const start = async () => {
 
   await app.whenReady();
 
+  limitPermissions();
+  serveTokenStore();
   serveApp();
   createWindow();
 

@@ -1,22 +1,7 @@
-import { app, BrowserWindow, shell } from 'electron';
+import { BrowserWindow } from 'electron';
 import { join } from 'node:path';
-import { APP_URL } from './protocol';
-
-const devUrl = app.isPackaged ? undefined : process.env.DISCORD_REACT_DEV_URL;
-const startUrl = new URL(devUrl ?? APP_URL);
-
-// Node gives custom schemes an opaque origin, so the parts are compared instead.
-const isAppUrl = (url: string) => {
-  const { protocol, host } = new URL(url);
-
-  return protocol === startUrl.protocol && host === startUrl.host;
-};
-
-const openInBrowser = (url: string) => {
-  if (/^https?:$/.test(new URL(url).protocol)) {
-    void shell.openExternal(url);
-  }
-};
+import { isAppUrl, START_URL } from './appUrl';
+import { openExternalLink } from './externalLinks';
 
 export const createWindow = () => {
   const window = new BrowserWindow({
@@ -38,7 +23,7 @@ export const createWindow = () => {
   window.once('ready-to-show', () => window.show());
 
   window.webContents.setWindowOpenHandler(({ url }) => {
-    openInBrowser(url);
+    openExternalLink(url);
 
     return { action: 'deny' };
   });
@@ -49,7 +34,7 @@ export const createWindow = () => {
     }
   });
 
-  void window.loadURL(startUrl.href);
+  void window.loadURL(START_URL.href);
 };
 
 export const focusWindow = () => {

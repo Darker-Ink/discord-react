@@ -1,5 +1,7 @@
 import { builtinModules } from 'node:module';
 import { defineConfig, type EnvironmentOptions } from 'vite';
+// eslint-disable-next-line no-restricted-imports -- Vite doesn't read the path aliases for its own config.
+import { clientProperties } from '../web/build/clientProperties/index.ts';
 
 const environment = (input: string, format: 'es' | 'cjs', entryFileNames: string): EnvironmentOptions => ({
   consumer: 'server',
@@ -19,6 +21,7 @@ const environment = (input: string, format: 'es' | 'cjs', entryFileNames: string
 });
 
 export default defineConfig({
+  plugins: [clientProperties()],
   resolve: { tsconfigPaths: true },
 
   environments: {
