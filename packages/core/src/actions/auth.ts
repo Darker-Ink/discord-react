@@ -48,7 +48,7 @@ const toChallenge = (response: LoginResponse): MfaChallenge => ({
   methods: MFA_METHODS.filter((method) => response[method]),
 });
 
-export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: ActionContext) => {
+export const createAuthActions = ({ endpoints, rest, gateway, dispatcher, stores }: ActionContext) => {
   const start = (token: string) => {
     dispatcher.dispatch('LOGIN', { token });
     gateway.connect(token);
@@ -81,6 +81,13 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
           return token;
         },
       });
+    },
+
+    /** For answers that come with a new token. The old one can stop working. */
+    replaceToken: (token: string) => {
+      if (stores.session.getState().token !== null) {
+        dispatcher.dispatch('LOGIN', { token });
+      }
     },
 
     /** Forgets the account, without telling Discord. */

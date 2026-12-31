@@ -2,6 +2,7 @@ import type { ReactionEmoji } from '@discord-react/core';
 import type { EmojiPickerEmojiReference } from 'discord-mana';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
+import { clearOnLogout } from './clearOnLogout';
 
 interface UsedEmoji extends EmojiPickerEmojiReference {
   animated?: boolean;
@@ -24,6 +25,8 @@ export const emojiUsageStore = createStore<Record<string, UsedEmoji>>()(
     storage: createJSONStorage(() => localStorage),
   }),
 );
+
+clearOnLogout(emojiUsageStore);
 
 /** Call it when the user sends or reacts with an emoji. */
 export const recordEmoji = ({ id, name, animated }: ReactionEmoji) => {

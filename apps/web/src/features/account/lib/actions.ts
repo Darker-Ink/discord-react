@@ -1,3 +1,4 @@
+import { client } from '@/shared/lib/client';
 import { request } from '@/shared/lib/request';
 
 interface AccountChanges {
@@ -12,7 +13,13 @@ interface AccountChanges {
   new_password?: string;
 }
 
-export const updateAccount = (changes: AccountChanges) => request('PATCH', '/users/@me', { body: changes });
+export const updateAccount = async (changes: AccountChanges) => {
+  const { token } = await request<{ token?: string }>('PATCH', '/users/@me', { body: changes });
+
+  if (token) {
+    client.auth.replaceToken(token);
+  }
+};
 
 export const checkUsername = (username: string) => {
   return request<{ taken: boolean }>('POST', '/users/@me/pomelo-attempt', { body: { username } });

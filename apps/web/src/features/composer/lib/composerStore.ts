@@ -1,5 +1,6 @@
 import { omit } from '@discord-react/core';
 import { createStore } from 'zustand/vanilla';
+import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 
 interface PendingReply {
   messageId: string;
@@ -17,6 +18,8 @@ interface ComposerState {
 
 /** What the inputs are busy with, shared with the message list. */
 export const composerStore = createStore<ComposerState>(() => ({ replies: {}, editing: null }));
+
+clearOnLogout(composerStore);
 
 export const startReply = (channelId: string, reply: PendingReply) => {
   composerStore.setState(({ replies }) => ({ replies: { ...replies, [channelId]: reply } }));

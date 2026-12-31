@@ -1,3 +1,5 @@
+import { client } from '@/shared/lib/client';
+
 export interface SavedPosition {
   messageId: string;
 
@@ -7,6 +9,8 @@ export interface SavedPosition {
 
 /** Where each channel was scrolled to when the user left it, unless it was at the end. */
 const positions = new Map<string, SavedPosition>();
+
+client.subscribe('LOGOUT', () => positions.clear());
 
 export const getSavedPosition = (channelId: string) => positions.get(channelId);
 

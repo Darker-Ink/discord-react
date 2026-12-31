@@ -1,5 +1,6 @@
 import { omit, type Channel, type Message } from '@discord-react/core';
 import { createStore } from 'zustand/vanilla';
+import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 import { client } from '@/shared/lib/client';
 
 /** Channel id to when the user sent something there, for slow mode. */
@@ -28,4 +29,4 @@ client.subscribe('MESSAGE_SEND_FAILED', ({ channelId }) => {
   lastSentStore.setState((times) => omit(times, channelId), true);
 });
 
-client.subscribe('LOGOUT', () => lastSentStore.setState({}, true));
+clearOnLogout(lastSentStore);

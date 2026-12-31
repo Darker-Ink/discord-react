@@ -1,6 +1,7 @@
 import { useStore } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
+import { clearOnLogout } from './clearOnLogout';
 import { DIRECT_MESSAGES } from './routes';
 
 /** Server id (or `DIRECT_MESSAGES`) to the channel that was open there last. */
@@ -10,6 +11,8 @@ const store = createStore<Record<string, string>>()(
     storage: createJSONStorage(() => localStorage),
   }),
 );
+
+clearOnLogout(store);
 
 export const getLastChannel = (guildId: string | null) => store.getState()[guildId ?? DIRECT_MESSAGES];
 

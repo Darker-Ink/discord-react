@@ -1,6 +1,7 @@
 import { useStore } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
+import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 
 /** Folder id to whether it's open. Discord doesn't sync this either. */
 const store = createStore<Record<string, boolean>>()(
@@ -9,6 +10,8 @@ const store = createStore<Record<string, boolean>>()(
     storage: createJSONStorage(() => localStorage),
   }),
 );
+
+clearOnLogout(store);
 
 export const useIsFolderOpen = (folderId: string) => useStore(store, (folders) => folders[folderId] ?? false);
 

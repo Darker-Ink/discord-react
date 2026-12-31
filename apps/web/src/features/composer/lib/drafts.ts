@@ -1,7 +1,7 @@
 import { omit } from '@discord-react/core';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
-import { client } from '@/shared/lib/client';
+import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 
 /** Channel id to what's in its input. */
 export const draftStore = createStore<Record<string, string>>()(
@@ -17,5 +17,4 @@ export const setDraft = (channelId: string, text: string) => {
   draftStore.setState(text === '' ? others : { ...others, [channelId]: text }, true);
 };
 
-// They're only for the account that wrote them.
-client.subscribe('LOGOUT', () => draftStore.setState({}, true));
+clearOnLogout(draftStore);

@@ -3,6 +3,7 @@ import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { createCommandOptionUpload, type CommandOptionUpload } from 'discord-mana';
 import { createStore } from 'zustand/vanilla';
 import { messageModals } from '@/features/message-modals';
+import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 import { client } from '@/shared/lib/client';
 
 const SPOILER_PREFIX = 'SPOILER_';
@@ -149,4 +150,4 @@ export const removeUpload = (channelId: string, id: string) => {
 
 export const clearUploads = (channelId: string) => setUploads(channelId, []);
 
-client.subscribe('LOGOUT', () => uploadStore.setState({}, true));
+clearOnLogout(uploadStore);

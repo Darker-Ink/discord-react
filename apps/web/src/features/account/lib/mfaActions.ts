@@ -1,3 +1,4 @@
+import { client } from '@/shared/lib/client';
 import { request } from '@/shared/lib/request';
 import type { BackupCode, MfaAnswer } from './mfa';
 
@@ -20,10 +21,16 @@ export const enableTotp = async (code: string, secret: string) => {
     body: { code, secret },
   });
 
+  client.auth.replaceToken(response.token);
+
   return response.backup_codes;
 };
 
-export const disableTotp = () => request('POST', '/users/@me/mfa/totp/disable');
+export const disableTotp = async () => {
+  const { token } = await request<{ token: string }>('POST', '/users/@me/mfa/totp/disable');
+
+  client.auth.replaceToken(token);
+};
 
 export const enableMfaSms = () => request('POST', '/users/@me/mfa/sms/enable');
 

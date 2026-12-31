@@ -1,5 +1,6 @@
 import type { APIUserProfile } from 'discord-mana';
 import { createStore } from 'zustand/vanilla';
+import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 import { client } from '@/shared/lib/client';
 
 const LOAD_OPTIONS = {
@@ -10,7 +11,7 @@ const LOAD_OPTIONS = {
 /** Profiles that were opened before, so they're there at once the next time. By `getProfileKey`. */
 export const profileStore = createStore<Record<string, APIUserProfile>>()(() => ({}));
 
-client.subscribe('LOGOUT', () => profileStore.setState({}, true));
+clearOnLogout(profileStore);
 
 export const getProfileKey = (userId: string, guildId: string | null) => `${userId}:${guildId ?? ''}`;
 
