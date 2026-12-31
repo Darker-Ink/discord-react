@@ -1,5 +1,5 @@
 import { isTextBased, type Channel } from '@discord-react/core';
-import { Composer } from '@/features/composer';
+import { Composer, useFileDrop } from '@/features/composer';
 import { MessageList } from '@/features/messages';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel } from '@/shared/hooks/useEntities';
@@ -20,20 +20,23 @@ interface ChatProps {
   messageId: string | null;
 }
 
+const Conversation = ({ channel, messageId }: ChatProps) => (
+  <div className={styles.conversation} {...useFileDrop(channel)}>
+    <div className={styles.messages}>
+      <MessageList channelId={channel.id} messageId={messageId} />
+    </div>
+
+    <Composer channelId={channel.id} />
+  </div>
+);
+
 const Chat = ({ channel, messageId }: ChatProps) => (
   <main className={styles.chat} aria-label={useChannelName(channel)}>
     <ChannelHeader channel={channel} />
 
     {isTextBased(channel) ? (
       <div className={styles.body}>
-        <div className={styles.conversation}>
-          <div className={styles.messages}>
-            <MessageList channelId={channel.id} messageId={messageId} />
-          </div>
-
-          <Composer channelId={channel.id} />
-        </div>
-
+        <Conversation channel={channel} messageId={messageId} />
         <SidePanel channel={channel} />
       </div>
     ) : (

@@ -14,6 +14,7 @@ import {
 } from 'discord-mana';
 import { useRef } from 'react';
 import { messageModals } from '@/features/message-modals';
+import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { getScheduleLabels } from '@/features/composer/lib/getScheduleLabels';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -40,7 +41,7 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
   const { can } = usePermissions(channel.id);
   const emojiPicker = useEmojiPicker(channel);
   const canHaveThreads = channel.guild_id !== undefined && !isThread(channel);
-  const canUpload = !isDisabled && can(Permissions.AttachFiles);
+  const canUpload = useCanUpload(channel);
   const canSendPolls = !isDisabled && can(Permissions.SendPolls);
   const canCreateThreads = canHaveThreads && can(Permissions.CreatePublicThreads);
 

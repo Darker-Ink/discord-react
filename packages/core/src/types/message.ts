@@ -7,6 +7,8 @@ export interface OutgoingFile {
 
   /** Alt text. */
   description?: string | null;
+
+  isSpoiler?: boolean;
 }
 
 export type Reaction = APIReaction;

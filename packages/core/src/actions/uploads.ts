@@ -12,6 +12,7 @@ export interface UploadedFile {
   filename: string;
   uploaded_filename: string;
   description?: string;
+  is_spoiler?: boolean;
 }
 
 const CONTENT_TYPE = 'application/octet-stream';
@@ -55,7 +56,7 @@ export const uploadFiles = async (
   });
 
   return Promise.all(
-    files.map(async ({ file, description }, index) => {
+    files.map(async ({ file, description, isSpoiler }, index) => {
       const target = attachments.find(({ id }) => String(id) === String(index));
 
       if (!target) {
@@ -72,6 +73,7 @@ export const uploadFiles = async (
         filename: file.name,
         uploaded_filename: target.upload_filename,
         ...(description && { description }),
+        ...(isSpoiler && { is_spoiler: true }),
       };
     }),
   );

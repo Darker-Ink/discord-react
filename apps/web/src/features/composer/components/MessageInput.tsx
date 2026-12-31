@@ -2,6 +2,7 @@ import { getMessageLimit, type Channel } from '@discord-react/core';
 import { ChannelTextArea, MessageUploads, type ChannelTextAreaHandle, type CommandOptionUpload } from 'discord-mana';
 import { useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
+import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useComposerFocus } from '@/features/composer/hooks/useComposerFocus';
 import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
@@ -47,6 +48,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
   const reply = usePendingReply(id);
   const uploads = useStore(uploadStore, (state) => state[id]) ?? NO_UPLOADS;
   const limit = getMessageLimit(useCurrentUser());
+  const canUpload = useCanUpload(channel);
   const isImmune = useIsSlowModeImmune(id);
   const emojiPicker = useEmojiPicker(channel);
   const resolvers = useEditorResolvers(channel, emojiPicker.guilds);
@@ -103,7 +105,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
   const onPaste = ({ clipboardData }: ClipboardEvent) => {
     const files = [...clipboardData.files];
 
-    if (files.length > 0) {
+    if (files.length > 0 && canUpload) {
       addUploads(id, files);
     }
 
