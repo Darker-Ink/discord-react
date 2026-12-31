@@ -1,180 +1,180 @@
-import { API_VERSION } from '@core/constants';
-import { encodeProperties, type ClientProperties } from '@core/clientProperties';
+import { API_VERSION, Routes, SECOND } from '@core/constants';
+import type { ClientProperties } from '@core/clientProperties';
 import type { Endpoints } from '@core/endpoints';
-import { getRetryDelay, wait } from '@core/lib';
+import { getRetryDelay, wait, waitUntilOnline } from '@core/lib';
 import { APIError, isInvalidToken, type APIErrorBody } from './apiError';
-import { getCaptchaChallenge, getCaptchaHeaders, type CaptchaHandler } from './captcha';
+import { createChallenges, type ChallengeHandlers } from './challenges';
+import { createFingerprint } from './fingerprint';
 import { createRateLimits } from './rateLimits';
+import { createHeaders, encodeBody, parseBody, toSearch, type Method, type RequestOptions } from './request';
 
-const MAX_ATTEMPTS = 5;
+/** Servers that are busy or down for a moment. The ones above 524 come from proxies. */
+const RETRIED_STATUSES: ReadonlySet<number> = new Set([502, 504, 507, 522, 523, 524, 598, 599]);
 
-const RETRY_DELAYS = { first: 500, longest: 5000 };
+const READ_RETRIES = 3;
+const RETRY_DELAYS = { first: SECOND / 2, longest: 5 * SECOND };
 
-/** From the proxies in front of Discord, when the API is down. */
-const UNREACHABLE_STATUSES = new Set([502, 504, 507, 522, 523, 524, 598, 599]);
-
-/** Waits longer than this fail instead, so the user sees what's going on. */
-const LONGEST_WAIT = 60;
-
-export type Query = Record<string, string | number | boolean | undefined>;
-
-export interface RequestOptions {
-  query?: Query;
-
-  /** Sent as JSON. */
-  body?: unknown;
-
-  headers?: Record<string, string>;
-
-  /** For requests before there's an account, like the login. */
-  withoutToken?: boolean;
-
-  /** Fails right away instead of trying again later, so a form can say so. */
-  failWhenRateLimited?: boolean;
-
-  /** How often it's sent again when Discord can't be reached. */
-  retries?: number;
-
-  signal?: AbortSignal;
-}
-
-export interface RestOptions {
+export interface RestOptions extends ChallengeHandlers {
   endpoints: Endpoints;
   getProperties: () => ClientProperties;
   getToken: () => string | null;
 
-  /** Without it, captchas fail the request. */
-  onCaptcha?: CaptchaHandler;
-
   /** Discord doesn't accept the token anymore. */
   onInvalidToken: () => void;
+
+  /** For every answer that isn't a success and isn't tried again. */
+  onError?: (error: APIError) => void;
 }
 
-type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-
-const toSearch = (query: Query) => {
-  const entries = Object.entries(query).filter(([, value]) => value !== undefined);
-
-  return entries.length > 0 ? `?${new URLSearchParams(entries.map(([name, value]) => [name, String(value)]))}` : '';
-};
-
-const parseBody = async (response: Response): Promise<unknown> => {
-  const text = await response.text();
-
-  try {
-    return text === '' ? undefined : JSON.parse(text);
-  } catch {
-    // Proxies in front of Discord answer with HTML.
-    return undefined;
-  }
-};
-
-export const createRest = ({ endpoints, getProperties, getToken, onCaptcha, onInvalidToken }: RestOptions) => {
+export const createRest = ({
+  endpoints,
+  getProperties,
+  getToken,
+  onInvalidToken,
+  onError,
+  ...handlers
+}: RestOptions) => {
   const rateLimits = createRateLimits();
+  const challenges = createChallenges(handlers);
 
-  const createHeaders = ({ body, headers }: RequestOptions, token: string | null) => {
-    const properties = getProperties();
+  const fingerprint = createFingerprint(() => {
+    return methods.get(Routes.experiments, {
+      query: { with_guild_experiments: true },
+      withoutToken: true,
+      retries: 0,
+      failWhenRateLimited: true,
+    });
+  });
 
-    return {
-      'X-Super-Properties': encodeProperties(properties),
-      'X-Discord-Locale': properties.system_locale,
-      'X-Discord-Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone,
-      ...(token && { Authorization: token }),
-      ...(body !== undefined && { 'Content-Type': 'application/json' }),
-      ...headers,
-    };
+  let tokenCheck: Promise<unknown> | null = null;
+
+  const handleInvalidToken = (path: string) => {
+    if (path === Routes.me.root) {
+      onInvalidToken();
+
+      return;
+    }
+
+    // Some routes answer 401 for other reasons, so only this one ends the session.
+    tokenCheck ??= methods
+      .get(Routes.me.root, { retries: 0 })
+      .catch(() => undefined)
+      .finally(() => {
+        tokenCheck = null;
+      });
   };
 
-  const send = async <Result>(
-    method: Method,
-    path: string,
-    options: RequestOptions,
-    attempt: number,
-  ): Promise<Result> => {
-    await rateLimits.wait(method, path);
+  const send = async <Result>(method: Method, path: string, options: RequestOptions): Promise<Result> => {
+    const { retries = method === 'GET' ? READ_RETRIES : 0, failWhenRateLimited = false, signal } = options;
+    const lane = rateLimits.enter(method, path, { isImpatient: failWhenRateLimited, canRetry: retries > 0, signal });
 
-    const token = options.withoutToken ? null : getToken();
+    const challenge = challenges.start();
 
-    const canRetry = attempt <= (options.retries ?? 0);
+    let failures = 0;
 
-    const retry = async () => {
-      await wait(getRetryDelay(attempt - 1, RETRY_DELAYS));
-
-      return send<Result>(method, path, options, attempt + 1);
+    const waitForRetry = async () => {
+      await wait(getRetryDelay(failures, RETRY_DELAYS), signal);
+      await waitUntilOnline(signal);
+      signal?.throwIfAborted();
+      failures += 1;
     };
 
-    const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query ?? {})}`, {
-      method,
-      headers: createHeaders(options, token),
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: options.signal,
-    }).catch((error: unknown) => {
-      if (canRetry && !options.signal?.aborted) {
-        return null;
+    const request = async () => {
+      const token = options.withoutToken ? null : getToken();
+      const print = options.withoutToken && path !== Routes.experiments ? await fingerprint.get() : undefined;
+
+      const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query)}`, {
+        method,
+        body: encodeBody(options.body),
+        signal,
+        headers: {
+          ...(token && { Authorization: token }),
+          ...(print && { 'X-Fingerprint': print }),
+          ...(failures > 0 && { 'X-Failed-Requests': String(failures) }),
+          ...createHeaders(getProperties(), options),
+          ...challenge.getHeaders(),
+        },
+      });
+
+      return { token, response, body: await parseBody(response) };
+    };
+
+    /** Does what's needed to send the request again. False when that doesn't help. */
+    const canRepeat = async (error: APIError, response: Response) => {
+      if (RETRIED_STATUSES.has(error.status) && failures < retries) {
+        await waitForRetry();
+
+        return true;
       }
 
-      throw error;
-    });
+      return lane.handle(error, response) || challenge.answer(error);
+    };
 
-    if (response === null || (canRetry && UNREACHABLE_STATUSES.has(response.status))) {
-      return retry();
-    }
+    try {
+      while (true) {
+        await lane.wait();
+        signal?.throwIfAborted();
 
-    const body = await parseBody(response);
+        const answer = await request().catch((error: unknown) => {
+          if (signal?.aborted || failures >= retries) {
+            throw error;
+          }
 
-    if (response.ok) {
-      return body as Result;
-    }
+          return null;
+        });
 
-    const error = new APIError(response.status, (body ?? {}) as APIErrorBody);
+        if (!answer) {
+          await waitForRetry();
+          continue;
+        }
 
-    // A new login may have replaced the token by now.
-    if (isInvalidToken(error) && token !== null && token === getToken()) {
-      onInvalidToken();
-    }
+        const { token, response, body } = answer;
 
-    if (attempt >= MAX_ATTEMPTS) {
-      throw error;
-    }
+        if (response.ok) {
+          return body as Result;
+        }
 
-    if (response.status === 429) {
-      const seconds = Number(error.body.retry_after ?? response.headers.get('Retry-After') ?? 1);
+        const error = new APIError(response.status, (body ?? {}) as APIErrorBody);
 
-      if (seconds > LONGEST_WAIT) {
-        throw error;
+        // A new login may have replaced the token by now.
+        if (isInvalidToken(error) && token !== null && token === getToken()) {
+          handleInvalidToken(path);
+        }
+
+        if (!(await canRepeat(error, response))) {
+          onError?.(error);
+
+          throw error;
+        }
       }
-
-      rateLimits.block(method, path, seconds, error.body.global === true);
-
-      if (options.failWhenRateLimited) {
-        throw error;
-      }
-
-      return send(method, path, options, attempt + 1);
+    } finally {
+      lane.leave();
     }
-
-    const challenge = getCaptchaChallenge(response.status, error.body);
-    const solution = challenge && (await onCaptcha?.(challenge));
-
-    if (challenge && solution) {
-      const headers = { ...options.headers, ...getCaptchaHeaders(challenge, solution) };
-
-      return send(method, path, { ...options, headers }, attempt + 1);
-    }
-
-    throw error;
   };
 
   const createMethod = (method: Method) => {
-    return <Result = void>(path: string, options: RequestOptions = {}) => send<Result>(method, path, options, 1);
+    return <Result = void>(path: string, options: RequestOptions = {}) => send<Result>(method, path, options);
   };
 
-  return {
+  const methods = {
     get: createMethod('GET'),
     post: createMethod('POST'),
     put: createMethod('PUT'),
     patch: createMethod('PATCH'),
     delete: createMethod('DELETE'),
+  };
+
+  return {
+    ...methods,
+
+    /** For the body of a registration. Other requests without a token send it by themselves. */
+    getFingerprint: fingerprint.get,
+
+    /** Call it when another account logs in. */
+    resetIdentity: () => {
+      fingerprint.clear();
+      challenges.forgetMfa();
+    },
   };
 };
 

@@ -44,6 +44,7 @@ export const createRegistrationActions = (rest: Rest, start: (token: string) => 
     const { token } = await rest.post<{ token: string }>('/auth/register', {
       body: {
         ...registration,
+        fingerprint: await rest.getFingerprint(),
         global_name: globalName,
         date_of_birth: dateOfBirth,
         promotional_email_opt_in: wantsEmails,

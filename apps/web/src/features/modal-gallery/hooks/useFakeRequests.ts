@@ -1,6 +1,8 @@
 import { useLayoutEffect } from 'react';
 import { client } from '@/shared/lib/client';
 
+const METHODS = ['get', 'post', 'put', 'patch', 'delete'] as const;
+
 const logRequest = async (...request: unknown[]) => {
   console.info('Not sent:', ...request);
 
@@ -13,7 +15,7 @@ export const useFakeRequests = () => {
     const { rest } = client;
     const original = { ...rest };
 
-    for (const method of Object.keys(original) as (keyof typeof original)[]) {
+    for (const method of METHODS) {
       rest[method] = (path, options) => logRequest(method.toUpperCase(), path, options?.body);
     }
 

@@ -1,22 +1,14 @@
+import type { MfaPromptType } from '@discord-react/core';
 import { UserError } from '@/features/modals';
 
-export type MfaMethodType = 'webauthn' | 'totp' | 'sms' | 'password' | 'backup';
-
-export interface MfaMethod {
-  type: MfaMethodType;
-
-  /** For `webauthn`, what the security key signs (JSON). */
-  challenge?: string;
-}
-
-/** What Discord answers when a request needs another check (error 60003). */
-export interface MfaChallenge {
-  ticket: string;
-  methods: MfaMethod[];
-}
+export type {
+  MfaPrompt as MfaChallenge,
+  MfaPromptMethod as MfaMethod,
+  MfaPromptType as MfaMethodType,
+} from '@discord-react/core';
 
 export interface MfaAnswer {
-  type: MfaMethodType;
+  type: MfaPromptType;
   data: string;
 }
 
@@ -25,7 +17,7 @@ export interface BackupCode {
   consumed: boolean;
 }
 
-export const MFA_METHOD_NAMES: Record<MfaMethodType, string> = {
+export const MFA_METHOD_NAMES: Record<MfaPromptType, string> = {
   webauthn: 'Use a passkey or security key',
   totp: 'Use your authenticator app',
   sms: 'Use a code sent to your phone',

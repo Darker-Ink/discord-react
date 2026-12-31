@@ -126,8 +126,8 @@ export const Routes = {
 
     /** The two-factor step of a login. */
     verifyMfa: (method: string) => route`/auth/mfa/${method}`,
-    
-sendMfaSms: '/auth/mfa/sms/send',
+
+    sendMfaSms: '/auth/mfa/sms/send',
 
     /** Two-factor checks when already logged in. */
     finishMfa: '/mfa/finish',
@@ -143,8 +143,8 @@ sendMfaSms: '/auth/mfa/sms/send',
 
     /** Undoes a change of the email or password with the link that was mailed about it. */
     revertAccount: '/auth/revert',
-    
-resendVerificationEmail: '/auth/verify/resend',
+
+    resendVerificationEmail: '/auth/verify/resend',
     backupCodesChallenge: '/auth/verify/view-backup-codes-challenge',
     verifyPhone: '/phone-verifications/verify',
     resendPhoneCode: '/phone-verifications/resend',
@@ -161,8 +161,8 @@ resendVerificationEmail: '/auth/verify/resend',
 
     /** The address and the code it's confirmed with. */
     email: '/users/@me/email',
-    
-verifyEmailCode: '/users/@me/email/verify-code',
+
+    verifyEmailCode: '/users/@me/email/verify-code',
     emailSettings: '/users/@me/email-settings',
 
     username: '/users/@me/pomelo',
@@ -311,8 +311,8 @@ verifyEmailCode: '/users/@me/email/verify-code',
     previews: '/channels/preload-messages',
 
     greet: (channelId: string) => route`/channels/${channelId}/greet`,
-    
-crosspost: (channelId: string, messageId: string) => {
+
+    crosspost: (channelId: string, messageId: string) => {
       return route`/channels/${channelId}/messages/${messageId}/crosspost`;
     },
 
@@ -369,8 +369,8 @@ crosspost: (channelId: string, messageId: string) => {
 
   threads: {
     all: (channelId: string) => route`/channels/${channelId}/threads`,
-    
-fromMessage: (channelId: string, messageId: string) => {
+
+    fromMessage: (channelId: string, messageId: string) => {
       return route`/channels/${channelId}/messages/${messageId}/threads`;
     },
 
@@ -398,8 +398,8 @@ fromMessage: (channelId: string, messageId: string) => {
 
     /** What people who aren't in it see. */
     profile: (guildId: string) => route`/guilds/${guildId}/profile`,
-    
-profileVisibility: (guildId: string) => route`/guilds/${guildId}/profile/visibility`,
+
+    profileVisibility: (guildId: string) => route`/guilds/${guildId}/profile/visibility`,
 
     /** The code that confirms a new owner. */
     ownershipCode: (guildId: string) => route`/guilds/${guildId}/pincode`,
@@ -477,8 +477,8 @@ profileVisibility: (guildId: string) => route`/guilds/${guildId}/profile/visibil
 
     /** For the members page of a server's settings. */
     search: (guildId: string) => route`/guilds/${guildId}/members-search`,
-    
-supplemental: (guildId: string) => route`/guilds/${guildId}/members/supplemental`,
+
+    supplemental: (guildId: string) => route`/guilds/${guildId}/members/supplemental`,
 
     kickBulk: (guildId: string) => route`/guilds/${guildId}/bulk/kick`,
     timeOutBulk: (guildId: string) => route`/guilds/${guildId}/bulk/timeout`,
@@ -487,8 +487,8 @@ supplemental: (guildId: string) => route`/guilds/${guildId}/members/supplemental
 
     /** Requests to join a server that has to approve its members. */
     joinRequests: (guildId: string) => route`/guilds/${guildId}/requests`,
-    
-joinRequest: (guildId: string, requestId: string) => route`/guilds/${guildId}/requests/${requestId}`,
+
+    joinRequest: (guildId: string, requestId: string) => route`/guilds/${guildId}/requests/${requestId}`,
     ackJoinRequest: (guildId: string, requestId: string) => route`/guilds/${guildId}/requests/${requestId}/ack`,
     userJoinRequests: (guildId: string, userId: string) => route`/guilds/${guildId}/requests/users/${userId}`,
     anyJoinRequest: (requestId: string) => route`/join-requests/${requestId}`,
@@ -550,8 +550,8 @@ joinRequest: (guildId: string, requestId: string) => route`/guilds/${guildId}/re
 
     /** Where it's from, for ones of servers the user isn't in. */
     emojiSource: (emojiId: string) => route`/emojis/${emojiId}/source`,
-    
-stickerGuild: (stickerId: string) => route`/stickers/${stickerId}/guild`,
+
+    stickerGuild: (stickerId: string) => route`/stickers/${stickerId}/guild`,
 
     stickers: (guildId: string) => route`/guilds/${guildId}/stickers`,
     guildSticker: (guildId: string, stickerId: string) => route`/guilds/${guildId}/stickers/${stickerId}`,
@@ -627,8 +627,8 @@ stickerGuild: (stickerId: string) => route`/stickers/${stickerId}/guild`,
 
     /** The apps the user gave access. */
     tokens: '/oauth2/tokens',
-    
-token: (tokenId: string) => route`/oauth2/tokens/${tokenId}`,
+
+    token: (tokenId: string) => route`/oauth2/tokens/${tokenId}`,
   },
 
   gifs: {
@@ -649,8 +649,8 @@ token: (tokenId: string) => route`/oauth2/tokens/${tokenId}`,
 
   /** What Discord did about the account. */
   safetyHub: '/safety-hub/@me',
-  
-requestReview: (classificationId: string) => route`/safety-hub/request-review/${classificationId}`,
+
+  requestReview: (classificationId: string) => route`/safety-hub/request-review/${classificationId}`,
 } as const;
 
 // API errors

@@ -4,20 +4,17 @@ import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
 import { createGateway } from '@core/gateway';
 import { createPermissionReader } from '@core/permissions';
-import { createRest, type CaptchaHandler } from '@core/rest';
+import { createRest, type ChallengeHandlers } from '@core/rest';
 import { createStores } from '@core/stores';
 
-export interface ClientOptions {
+export interface ClientOptions extends ChallengeHandlers {
   getProperties: () => ClientProperties;
-
-  /** Shows a captcha to the user when Discord asks for one. */
-  onCaptcha?: CaptchaHandler;
 
   /** Overrides for a test server. */
   endpoints?: Partial<Endpoints>;
 }
 
-export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }: ClientOptions) => {
+export const createClient = ({ getProperties, onCaptcha, onMfa, endpoints: overrides }: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
   const stores = createStores(dispatcher);
@@ -29,6 +26,7 @@ export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }:
     getProperties,
     getToken: () => stores.session.getState().token,
     onCaptcha,
+    onMfa,
     onInvalidToken,
   });
 
@@ -40,6 +38,8 @@ export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }:
   });
 
   const actions = createActions({ endpoints, rest, gateway, dispatcher, stores });
+
+  dispatcher.subscribe('LOGIN', rest.resetIdentity);
 
   dispatcher.subscribe('READY', ({ newToken: token }) => {
     if (token) {
