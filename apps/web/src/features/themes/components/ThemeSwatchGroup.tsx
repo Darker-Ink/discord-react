@@ -16,7 +16,6 @@ interface ThemeSwatchGroupProps {
 
 const stay = () => Promise.resolve();
 
-/** A titled row of swatches that the arrow keys move through. */
 export const ThemeSwatchGroup = ({ title, children }: ThemeSwatchGroupProps) => {
   const id = useId();
 

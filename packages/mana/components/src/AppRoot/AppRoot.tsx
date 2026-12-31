@@ -83,7 +83,7 @@ RootElement.displayName = 'RootElement';
 
 export interface AppRootProps {
   theme?: Theme;
-  /** A color theme or custom theme. It comes with a theme of its own, which is used in place of `theme`. */
+  /** A color or custom theme. Its own `theme` wins over `theme`. */
   clientTheme?: ClientTheme | null;
   /** Follow the OS ('auto') or force reduced motion on or off. */
   reducedMotion?: ReducedMotionSetting;

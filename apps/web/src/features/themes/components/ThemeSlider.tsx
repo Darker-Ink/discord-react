@@ -8,7 +8,6 @@ interface ThemeSliderProps {
   value: number;
   max: number;
 
-  /** Values the slider jumps to when it gets close. */
   snapTo?: readonly number[];
 
   onChange: (value: number) => void;
@@ -16,10 +15,9 @@ interface ThemeSliderProps {
 
 const SNAP_DISTANCE = 10;
 
-/** A slider with its value next to the label, where it can also be typed. */
 export const ThemeSlider = ({ label, unit, value, max, snapTo = [], onChange }: ThemeSliderProps) => {
   const labelId = useId();
-  // What's being typed, which may not be a number yet.
+  // Can be empty while typing.
   const [typed, setTyped] = useState<string | null>(null);
 
   const type = (text: string) => {
@@ -33,7 +31,7 @@ export const ThemeSlider = ({ label, unit, value, max, snapTo = [], onChange }: 
   };
 
   const slide = (next: number) => {
-    // The arrow keys move one at a time, and would never get away from a value that they snap to.
+    // Arrow keys move by one, so snapping would trap them.
     const isStep = Math.abs(next - value) === 1;
     const near = snapTo.find((target) => Math.abs(next - target) <= SNAP_DISTANCE);
 

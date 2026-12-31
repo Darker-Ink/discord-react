@@ -16,7 +16,6 @@ const BASE_THEME_COLORS = {
   midnight: RAW_COLORS.BLACK,
 };
 
-/** Discord's base themes and color themes, and the way to the custom theme editor. */
 export const ThemePicker = () => {
   const theme = appearance.use('theme');
   const { backgroundGradientPresetId, customUserThemeSettings } = appearance.use('clientTheme');

@@ -8,7 +8,7 @@ interface GradientBarProps {
   onSelect: (index: number) => void;
 }
 
-/** Where a color is on the bar, in percent. The first and last ones keep some distance from its ends. */
+/** In percent, with 10% of space at both ends. */
 const getPosition = (index: number, count: number) => 10 + (80 * index) / (count - 1);
 
 export const GradientBar = ({ colors, selected, onSelect }: GradientBarProps) => {

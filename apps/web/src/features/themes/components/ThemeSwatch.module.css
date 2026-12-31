@@ -19,7 +19,6 @@
   pointer-events: none;
 }
 
-/* The ring sits just outside the swatch and doesn't get in the way of clicks. */
 .selection {
   position: absolute;
   inset: -2px;

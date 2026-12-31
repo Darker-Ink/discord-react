@@ -1,7 +1,7 @@
 import chroma from 'chroma-js';
 import type { CustomTheme } from './clientTheme';
 
-// The colors, angles and intensities Discord picks from.
+// Same lists as Discord.
 const COLORS = [
   '#94E0CF',
   '#9AF0B1',
@@ -34,7 +34,6 @@ export const turnHue = (color: string, degrees: number) => {
         .hex();
 };
 
-/** Ways to find colors that go with another one. */
 const HARMONIES: ((color: string) => string[])[] = [
   // Analogous
   (color) => [turnHue(color, -30), color, turnHue(color, 30)],
@@ -52,7 +51,6 @@ const pickTwoColors = () => {
   return [first, pick(COLORS.filter((color) => color !== first))];
 };
 
-/** Colors for a custom theme that go well together. One in five is two unrelated colors. */
 export const createRandomTheme = () =>
   ({
     colors: Math.random() < 0.2 ? pickTwoColors() : pick(HARMONIES)(pick(COLORS)),

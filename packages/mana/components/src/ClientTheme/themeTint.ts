@@ -11,20 +11,19 @@ const channels = (color: Color) => {
 };
 
 export interface TintColors {
-  /** What backgrounds and borders are mixed with. */
+  /** Mixed into backgrounds and borders. */
   base: Color;
-  /** What text and icons are mixed with. */
+  /** Mixed into text and icons. */
   text: Color;
 }
 
-/** The base color of a dark theme is nearly black, the one of a light theme nearly white. */
 export const darkBase = (color: Color) => withLightness(color, 0.05);
 export const lightBase = (color: Color) => withLightness(color, 0.9);
 
 export const byLuminance = (colors: readonly Color[]) =>
   [...colors].sort((first, second) => first.luminance() - second.luminance());
 
-/** The CSS variables with the colors a theme mixes into the tokens (see tokens/src/themes/custom.css). */
+/** The variables that tokens/src/themes/custom.css uses. */
 export const getTintVariables = ({
   dark,
   light,
@@ -52,7 +51,7 @@ const isBlueOrPurple = (color: Color) => {
   return hue >= 200 && hue <= 300;
 };
 
-/** The tint of a pair of colors: the two of a themed profile, or the ends of a color theme's gradient. */
+/** For themed profiles, and for the first and last color of a color theme. */
 export const getColorPairTint = ({
   primaryColor,
   secondaryColor,
@@ -66,7 +65,7 @@ export const getColorPairTint = ({
 }) => {
   const [darkest, lightest] = byLuminance([chroma(primaryColor), chroma(secondaryColor)]);
   const darkestHue = darkest.get('hsl.h');
-  // Black and pure red both have no useful hue here.
+  // Black has no hue. Pure red gets the same treatment in Discord.
   const darker = darkestHue === 0 || Number.isNaN(darkestHue) ? lightest : darkest;
 
   return getTintVariables({

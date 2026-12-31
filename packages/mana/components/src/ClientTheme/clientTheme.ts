@@ -3,19 +3,18 @@ import { RAW_COLORS, ThemeTypes, type Theme } from '@discord-mana/tokens';
 import { getColorThemeGradient, type ColorTheme } from './colorThemes';
 import { byLuminance, darkBase, getColorPairTint, getTintVariables, lightBase } from './themeTint';
 
-/** A theme someone made themselves. */
 export interface CustomTheme {
   theme: Theme;
-  /** One to five hex colors, spread evenly over the gradient. */
+  /** One to five hex colors. */
   colors: readonly string[];
   gradientAngle: number;
-  /** The color intensity, from 0 to 100. */
+  /** Color intensity, 0 to 100. */
   baseMix: number;
 }
 
 export type ClientTheme = ColorTheme | CustomTheme;
 
-/** Discord rounds these, which is just enough to see in the colors that come out. */
+/** Rounded like Discord does it, so the colors are the same. */
 const round = (value: number) => Math.round(100 * value) / 100;
 
 const isCustom = (clientTheme: ClientTheme): clientTheme is CustomTheme => 'baseMix' in clientTheme;
@@ -31,10 +30,7 @@ export const getCustomThemeGradient = ({ colors, gradientAngle }: Pick<CustomThe
   return `linear-gradient(${gradientAngle}deg, ${stops.join(', ')})`;
 };
 
-/**
- * How much black (or white, in a light theme) covers the gradient behind each surface, so that text on it stays
- * readable.
- */
+/** How much black (or white in light themes) goes over the gradient, per surface. */
 const DARK_SHADES = {
   lowest: 0.9,
   lower: 0.85,
@@ -57,7 +53,7 @@ const LIGHT_SHADES: typeof DARK_SHADES = {
   'app-frame': 0.65,
 };
 
-/** A custom theme has lighter shades the more intense it is. These are the surfaces with a range of their own. */
+/** Custom themes get less shade with more intensity, down to `least`. The default is 0.6. */
 const CUSTOM_LIGHT_RANGES: Partial<Record<string, { most: number; least: number }>> = {
   higher: { most: 0.65, least: 0.5 },
   'app-frame': { most: 0.65, least: 0.5 },
@@ -116,7 +112,7 @@ const getColorThemeTint = ({ colors }: ColorTheme) =>
     secondaryColor: RAW_COLORS[colors[colors.length - 1].token],
   });
 
-/** The CSS variables that put a color theme or custom theme on the element with its class. */
+/** Goes together with `getClientThemeClassName`. */
 export const getClientThemeVariables = (clientTheme: ClientTheme): Record<string, string> => ({
   '--custom-theme-background': isCustom(clientTheme)
     ? getCustomThemeGradient(clientTheme)

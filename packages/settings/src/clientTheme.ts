@@ -1,27 +1,23 @@
-/** A custom theme the way Discord saves it (`CustomUserThemeSettings`). */
+/** Same shape as Discord's `CustomUserThemeSettings`. */
 export interface CustomThemeSettings {
   /** One to five hex colors. */
   colors: string[];
 
-  /** Always empty: Discord has it, but spreads the colors evenly. */
+  /** Discord never fills this in. */
   gradientColorStops: number[];
 
   gradientAngle: number;
 
-  /** The color intensity, from 0 to 100. */
+  /** Color intensity, 0 to 100. */
   baseMix: number;
 }
 
-/**
- * The color theme or custom theme in use, the way Discord saves it (`ClientThemeSettings`), so that the two can be
- * synced. Empty when it's just one of the base themes. As in Discord, a color theme also sets the base theme.
- */
+/** Same shape as Discord's `ClientThemeSettings`, so it can sync later. Empty for a base theme. */
 export interface ClientThemeSettings {
   backgroundGradientPresetId?: number;
   customUserThemeSettings?: CustomThemeSettings;
 }
 
-/** The custom theme someone made last, which stays around while they use another theme. */
 export interface SavedCustomTheme extends CustomThemeSettings {
   theme: 'light' | 'darker';
 }

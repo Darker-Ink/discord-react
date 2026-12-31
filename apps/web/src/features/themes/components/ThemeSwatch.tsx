@@ -14,7 +14,6 @@ interface ThemeSwatchProps {
   children?: ReactNode;
 }
 
-/** A square with a theme's colors to pick it with. */
 export const ThemeSwatch = ({
   id,
   name,

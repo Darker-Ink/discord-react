@@ -11,7 +11,6 @@ interface ColorThemeSwatchProps {
 }
 
 export const ColorThemeSwatch = ({ colorTheme, onSelect, ...props }: ColorThemeSwatchProps) => {
-  // A bit of the shade that the theme gets in the client.
   const shade = isThemeDark(colorTheme.theme) ? 'var(--opacity-black-20)' : 'var(--opacity-white-48)';
 
   return (

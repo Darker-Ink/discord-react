@@ -1,7 +1,4 @@
-/**
- * Which of a custom theme's colors each token takes on, from Discord build 701982. Tokens that aren't here, like the
- * ones of buttons and badges, keep their own color.
- */
+/** Which color of the theme each token is mixed with, from Discord build 701982. The rest keep their own color. */
 export const TINTED_TOKENS = {
   text: [
     'ansi-black',

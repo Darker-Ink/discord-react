@@ -3,7 +3,7 @@ import { createStore } from 'zustand/vanilla';
 import { applyCustomTheme, getEditableTheme } from './clientTheme';
 
 interface ThemeEditorState {
-  /** The theme being edited, which the whole client previews. Null while the editor is closed. */
+  /** Previewed in the whole client. Null while the editor is closed. */
   draft: SavedCustomTheme | null;
 }
 

@@ -1,4 +1,4 @@
-/* The picker is made for a popout, and here it's just a part of the editor. */
+/* Removes the popout look. */
 .picker {
   gap: var(--space-8);
   width: auto;

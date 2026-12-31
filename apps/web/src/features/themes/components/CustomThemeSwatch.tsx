@@ -9,7 +9,7 @@ interface CustomThemeSwatchProps {
   disabled: boolean;
 }
 
-/** Opens the editor. It has the colors of the custom theme in use, or else of the last one. */
+/** Opens the editor. */
 export const CustomThemeSwatch = ({ selected, disabled }: CustomThemeSwatchProps) => {
   const { theme } = useThemeContext();
   const current = appearance.use('clientTheme').customUserThemeSettings;

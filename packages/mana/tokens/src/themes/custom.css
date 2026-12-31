@@ -1,12 +1,6 @@
 /*
-  Discord's color themes and custom themes. AppRoot sets the class and these variables on the root, and themed
-  profiles set them on themselves:
-
-  --custom-theme-background            the gradient
-  --custom-theme-base-color-{theme}    what backgrounds and borders are mixed with, as a color and as -hsl channels
-  --custom-theme-text-color-{theme}    what text and icons are mixed with
-  --custom-theme-*-color-amount        how much of each
-  --background-gradient-{surface}      the gradient as the background of a surface, only there with a custom theme
+  Color themes and custom themes. AppRoot and themed profiles set the --custom-theme-* variables.
+  Surfaces use the gradient like this: var(--background-gradient-chat, var(--background-base-lower)).
 */
 
 :where(.custom-theme-background, .custom-theme-background *) {

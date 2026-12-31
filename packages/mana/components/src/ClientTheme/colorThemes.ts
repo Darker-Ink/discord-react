@@ -2,13 +2,12 @@ import { RAW_COLORS, ThemeTypes, type Theme } from '@discord-mana/tokens';
 
 export interface ColorThemeStop {
   token: keyof typeof RAW_COLORS;
-  /** Where in the gradient it is, in percent. */
+  /** In percent. */
   stop: number;
 }
 
-/** One of Discord's own color themes. */
 export interface ColorTheme {
-  /** What Discord saves in the user's settings (`BackgroundGradientPreset`). */
+  /** Discord's `BackgroundGradientPreset`. */
   id: number;
   name: string;
   theme: Theme;
@@ -16,7 +15,7 @@ export interface ColorTheme {
   colors: readonly ColorThemeStop[];
 }
 
-/** Discord's color themes in the order it shows them, except the Easter egg and the ones made for a campaign. */
+/** In Discord's order. Leaves out the limited-time Hexagon theme. */
 export const COLOR_THEMES: readonly ColorTheme[] = [
   {
     id: 0,
@@ -262,7 +261,6 @@ export const COLOR_THEMES: readonly ColorTheme[] = [
   },
 ];
 
-/** The theme that shows up after trying all the others. */
 export const EASTER_EGG_THEME: ColorTheme = {
   id: 16,
   name: 'Memory Lane',

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { COLOR_THEMES } from 'discord-mana';
 
-/** Discord has one more color theme, for whoever tries all the others from first to last. */
+/** Clicking every color theme in order unlocks one more. */
 export const useEasterEgg = () => {
   const [tried, setTried] = useState(0);
 

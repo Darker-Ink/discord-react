@@ -20,10 +20,9 @@ interface ThemeColorsProps {
 
 const MAX_COLORS = 5;
 
-/** The colors of the gradient: pick one on the bar and change it, add more or remove it. */
 export const ThemeColors = ({ colors, onChange }: ThemeColorsProps) => {
   const [picked, setPicked] = useState(0);
-  // A random theme can have fewer colors than the one before it.
+  // A random theme can have fewer colors.
   const index = Math.min(picked, colors.length - 1);
   const hasGradient = colors.length > 1;
 

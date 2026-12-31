@@ -4,10 +4,10 @@ import { getColorTheme, isThemeLight, type ClientTheme, type ColorTheme, type Th
 export const DEFAULT_COLOR = '#5865f2';
 export const DEFAULT_INTENSITY = 74;
 
-/** Custom themes only come in Light and Dark, so Ash and Onyx count as Dark. */
+/** Custom themes only have Light and Dark, so Ash and Onyx become Dark. */
 export const toCustomThemeBase = (theme: Theme) => (isThemeLight(theme) ? 'light' : 'darker');
 
-/** What the saved settings look like, or null when they're just one of the base themes. */
+/** Null for a base theme. */
 export const resolveClientTheme = (theme: Theme, settings: ClientThemeSettings): ClientTheme | null => {
   const { backgroundGradientPresetId, customUserThemeSettings } = settings;
 
@@ -36,7 +36,7 @@ export const applyCustomTheme = (customTheme: SavedCustomTheme) => {
   appearance.set('lastCustomTheme', customTheme);
 };
 
-/** The custom theme in use or else the last one, for the editor to start from. */
+/** What the editor starts with: the current custom theme, then the last one, then a default. */
 export const getEditableTheme = (): SavedCustomTheme => {
   const { customUserThemeSettings } = appearance.get('clientTheme');
   const theme = toCustomThemeBase(appearance.get('theme'));

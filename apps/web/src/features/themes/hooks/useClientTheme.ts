@@ -5,7 +5,7 @@ import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { resolveClientTheme } from '@/features/themes/lib/clientTheme';
 import { themeEditorStore } from '@/features/themes/lib/themeEditor';
 
-/** The color theme or custom theme to show, which is the one in the editor while that's open. */
+/** The color or custom theme to show. While the editor is open, that's its draft. */
 export const useClientTheme = () => {
   const allowed = useNitroFeature('clientThemes');
   const theme = appearance.use('theme');

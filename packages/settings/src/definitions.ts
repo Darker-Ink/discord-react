@@ -3,7 +3,7 @@ interface SettingOptions<Value> {
   description?: string;
   default: Value;
 
-  /** Leaves it off the settings screen, for a setting with a control of its own elsewhere. */
+  /** Not on the generated settings page. Use it when the setting has its own UI. */
   hidden?: boolean;
 }
 
@@ -36,7 +36,7 @@ export interface SliderSetting extends SliderOptions {
   type: 'slider';
 }
 
-/** A value with a shape of its own. No generated control fits it, so it's always hidden. */
+/** For values that need their own UI, like a custom theme. */
 export interface DataSetting<Value = unknown> extends DataOptions<Value> {
   type: 'data';
   hidden: true;
