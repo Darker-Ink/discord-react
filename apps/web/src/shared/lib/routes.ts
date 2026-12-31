@@ -3,6 +3,11 @@ export const DIRECT_MESSAGES = '@me';
 
 export const LOGIN_PATH = '/login';
 export const REGISTER_PATH = '/register';
+
+// Opened from emails, with a token.
+export const RESET_PASSWORD_PATH = '/reset';
+export const VERIFY_EMAIL_PATH = '/verify';
+export const AUTHORIZE_LOCATION_PATH = '/authorize-ip';
 export const SETTINGS_PATH = '/settings';
 
 export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';

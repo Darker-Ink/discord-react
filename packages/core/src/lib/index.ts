@@ -4,7 +4,6 @@ export * from './editable';
 export * from './nitro';
 export * from './isEqual';
 export * from './privateChannels';
-export * from './qrCode';
 export * from './records';
 export * from './retryDelay';
 export * from './snowflake';

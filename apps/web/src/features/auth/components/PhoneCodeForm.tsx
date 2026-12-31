@@ -1,42 +1,43 @@
-import { getErrorMessage } from '@discord-react/core';
 import { Anchor, Button, Text } from 'discord-mana';
-import { useRequest } from '@/features/auth/hooks/useRequest';
+import { useFormSubmit } from '@/features/modals';
+import { getGeneralError } from '@/features/auth/lib/getGeneralError';
+import { CodeField } from '@/shared/components/CodeField';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
-import { CodeInput } from './CodeInput';
 import styles from './PhoneCodeForm.module.css';
 
 interface PhoneCodeFormProps {
+  title: string;
+  description: string;
   onSubmit: (code: string) => Promise<void>;
   onResend: () => Promise<void>;
   onCancel: () => void;
 }
 
-/** Discord wants to know who it is when someone logs in from a new place with a phone number. */
-export const PhoneCodeForm = ({ onSubmit, onResend, onCancel }: PhoneCodeFormProps) => {
-  const submission = useRequest(onSubmit);
-  const resend = useRequest(onResend);
-  const error = submission.error ?? resend.error;
+/** Discord sent a text message to know who it is. */
+export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel }: PhoneCodeFormProps) => {
+  const submission = useFormSubmit(onSubmit);
+  const resend = useFormSubmit(onResend);
+  const error = getGeneralError(submission, []) ?? getGeneralError(resend, []);
 
   return (
     <AuthBox>
       <div className={styles.form}>
         <AuthHeader
-          title="Enter your confirmation code to verify it's you"
+          title={title}
           description={
             <>
-              We don’t recognize this location. We sent a confirmation code to the phone number connected to this
-              account. Didn&apos;t get a code? <Anchor onClick={() => void resend.run()}>Resend Code</Anchor>
+              {description} Didn&apos;t get a code? <Anchor onClick={() => void resend.submit()}>Resend Code</Anchor>
             </>
           }
         />
 
         <div>
-          <CodeInput aria-label="Confirmation code" onSubmit={(code) => void submission.run(code)} />
+          <CodeField aria-label="Confirmation code" onComplete={(code) => void submission.submit(code)} />
 
-          {error !== null && (
+          {error && (
             <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
-              {getErrorMessage(error)}
+              {error}
             </Text>
           )}
         </div>

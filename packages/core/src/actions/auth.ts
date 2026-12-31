@@ -38,6 +38,15 @@ interface LoginResponse {
 
 const MFA_METHODS: MfaMethod[] = ['totp', 'backup', 'sms'];
 
+/** Someone waits for the answer, and there's no account yet. */
+const FORM_REQUEST = { withoutToken: true, failWhenRateLimited: true };
+
+const toChallenge = (response: LoginResponse): MfaChallenge => ({
+  ticket: response.ticket ?? '',
+  loginInstanceId: response.login_instance_id,
+  methods: MFA_METHODS.filter((method) => response[method]),
+});
+
 export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: ActionContext) => {
   const start = (token: string) => {
     dispatcher.dispatch('LOGIN', { token });
@@ -65,7 +74,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
         exchangeTicket: async (ticket) => {
           const { encrypted_token: token } = await rest.post<{ encrypted_token: string }>(
             '/users/@me/remote-auth/login',
-            { body: { ticket }, withoutToken: true },
+            { body: { ticket }, ...FORM_REQUEST },
           );
 
           return token;
@@ -80,7 +89,8 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
     login: async (credentials: Credentials): Promise<MfaChallenge | null> => {
       const response = await rest.post<LoginResponse>('/auth/login', {
         body: { undelete: false, ...credentials, login_source: null, gift_code_sku_id: null },
-        withoutToken: true,
+        ...FORM_REQUEST,
+        retries: 2,
       });
 
       if (response.token) {
@@ -89,17 +99,14 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
         return null;
       }
 
-      return {
-        ticket: response.ticket ?? '',
-        loginInstanceId: response.login_instance_id,
-        methods: MFA_METHODS.filter((method) => response[method]),
-      };
+      return toChallenge(response);
     },
 
     verifyMfa: async (method: MfaMethod, code: string, { ticket, loginInstanceId }: MfaChallenge) => {
       const { token } = await rest.post<{ token: string }>(`/auth/mfa/${method}`, {
         body: { code, ticket, login_instance_id: loginInstanceId, login_source: null, gift_code_sku_id: null },
-        withoutToken: true,
+        ...FORM_REQUEST,
+        retries: 2,
       });
 
       start(token);
@@ -109,34 +116,76 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
     sendMfaSms: async ({ ticket }: MfaChallenge) => {
       const { phone } = await rest.post<{ phone: string }>('/auth/mfa/sms/send', {
         body: { ticket },
-        withoutToken: true,
+        ...FORM_REQUEST,
       });
 
       return phone;
     },
 
-    /** For logins from a new place. Discord sends the code when the login fails with `phone-verification`. */
-    authorizeLocation: async (phone: string, code: string) => {
+    /** Resolves with a token that stands for the phone number, for `authorizeLocation` or `resetPassword`. */
+    verifyPhone: async (phone: string, code: string) => {
       const { token } = await rest.post<{ token: string }>('/phone-verifications/verify', {
         body: { phone, code },
-        withoutToken: true,
+        ...FORM_REQUEST,
       });
 
-      await rest.post('/auth/authorize-ip', { body: { token }, withoutToken: true });
+      return token;
+    },
+
+    /** Lets the account log in from here. The token is from the email or a phone code. */
+    authorizeLocation: (token: string) => {
+      return rest.post('/auth/authorize-ip', { body: { token }, ...FORM_REQUEST });
     },
 
     resendPhoneCode: (phone: string) => {
-      return rest.post('/phone-verifications/resend', { body: { phone }, withoutToken: true });
+      return rest.post('/phone-verifications/resend', { body: { phone }, ...FORM_REQUEST });
     },
 
     /** Discord sends an email. */
     forgotPassword: async (email: string) => {
       const { method } = await rest.post<{ method: PasswordResetMethod }>('/auth/forgot', {
         body: { login: email },
-        withoutToken: true,
+        ...FORM_REQUEST,
       });
 
       return method;
+    },
+
+    /**
+     * The token is from the email. Accounts with two-factor authentication need a second try with a code. Resolves with
+     * what's left to do: answer the challenge, log in with the new password, or nothing when it logged in already.
+     */
+    resetPassword: async (
+      token: string,
+      password: string,
+      mfa?: { challenge: MfaChallenge; method: MfaMethod; code: string },
+    ): Promise<MfaChallenge | 'login' | null> => {
+      const response = await rest.post<LoginResponse | undefined>('/auth/reset', {
+        body: { token, password, ...(mfa && { method: mfa.method, code: mfa.code, ticket: mfa.challenge.ticket }) },
+        ...FORM_REQUEST,
+      });
+
+      if (response?.mfa) {
+        return toChallenge(response);
+      }
+
+      if (!response?.token) {
+        return 'login';
+      }
+
+      start(response.token);
+
+      return null;
+    },
+
+    /** The token is from the email. Logs in too. */
+    verifyEmail: async (emailToken: string) => {
+      const { token } = await rest.post<{ token: string }>('/auth/verify', {
+        body: { token: emailToken },
+        ...FORM_REQUEST,
+      });
+
+      start(token);
     },
 
     logout: async () => {

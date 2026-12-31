@@ -3,11 +3,20 @@ import { Slide, Slides } from 'discord-mana';
 import { useState } from 'react';
 import { useSmsCode } from '@/features/auth/hooks/useSmsCode';
 import { AuthBox } from './AuthBox';
+import { BackupCodeWarning } from './BackupCodeWarning';
 import { MfaCodeForm } from './MfaCodeForm';
 import { MfaHeader } from './MfaHeader';
 import { MfaMethodList } from './MfaMethodList';
 
 const LIST = 'list';
+const BACKUP_WARNING = 'backup-warning';
+
+type SlideId = MfaMethod | typeof LIST | typeof BACKUP_WARNING;
+
+/** Backup codes come with a warning first. */
+const getFirstSlide = (method: MfaMethod | undefined): SlideId => {
+  return method === 'backup' ? BACKUP_WARNING : (method ?? LIST);
+};
 
 interface MfaFormProps {
   challenge: MfaChallenge;
@@ -15,45 +24,39 @@ interface MfaFormProps {
   onCancel: () => void;
 }
 
-/** A text message is only sent when the user asks for one, so SMS never opens by itself. */
-const getFirstMethod = ([method]: MfaMethod[]): MfaMethod | null =>
-  method === undefined || method === 'sms' ? null : method;
-
 export const MfaForm = ({ challenge, onSubmit, onCancel }: MfaFormProps) => {
-  // Null while the list of methods is open.
-  const [method, setMethod] = useState(() => getFirstMethod(challenge.methods));
+  const { methods } = challenge;
+  const [slide, setSlide] = useState(() => getFirstSlide(methods[0]));
 
   // The last one that finished moving in.
-  const [readySlide, setReadySlide] = useState<string>(method ?? LIST);
+  const [readySlide, setReadySlide] = useState<string>(slide);
 
-  const sms = useSmsCode(challenge);
-
-  const selectMethod = (next: MfaMethod) => {
-    setMethod(next);
-
-    if (next === 'sms' && !sms.phone) {
-      void sms.send();
-    }
-  };
+  const sms = useSmsCode(challenge, slide === 'sms');
+  const openList = methods.length > 1 ? () => setSlide(LIST) : undefined;
 
   return (
     <AuthBox withoutPadding>
-      <Slides width={480} activeSlide={method ?? LIST} onSlideReady={setReadySlide}>
+      <Slides width={480} activeSlide={slide} onSlideReady={setReadySlide}>
         <Slide id={LIST}>
           <MfaHeader subtitle="This extra step shows it's really you." onClose={onCancel} />
-          <MfaMethodList methods={challenge.methods} onSelect={selectMethod} />
+          <MfaMethodList methods={methods} onSelect={(method) => setSlide(getFirstSlide(method))} />
         </Slide>
 
-        {challenge.methods.map((id) => (
-          <Slide key={id} id={id}>
-            <MfaHeader subtitle={id === 'sms' ? sms.status : null} onClose={onCancel} />
+        <Slide id={BACKUP_WARNING}>
+          <MfaHeader subtitle="Slow down! Are you sure?" onClose={onCancel} />
+          <BackupCodeWarning onContinue={() => setSlide('backup')} onOpenList={openList} />
+        </Slide>
+
+        {methods.map((method) => (
+          <Slide key={method} id={method}>
+            <MfaHeader subtitle={method === 'sms' ? sms.status : null} onClose={onCancel} />
 
             <MfaCodeForm
-              method={id}
-              sms={id === 'sms' ? sms : undefined}
-              isReady={readySlide === id}
-              onSubmit={(code) => onSubmit(id, code)}
-              onOpenList={challenge.methods.length > 1 ? () => setMethod(null) : undefined}
+              method={method}
+              sms={method === 'sms' ? sms : undefined}
+              isReady={readySlide === method}
+              onSubmit={(code) => onSubmit(method, code)}
+              onOpenList={openList}
             />
           </Slide>
         ))}

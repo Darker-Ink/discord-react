@@ -29,6 +29,16 @@
   animation: none;
 }
 
+/* The spinner takes as much space as the code. */
+.code {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 176px;
+  height: 176px;
+  margin-bottom: var(--space-32);
+}
+
 .title {
   margin-bottom: var(--space-8);
 }

@@ -1,16 +1,11 @@
-import type { Credentials } from '@discord-react/core';
 import { Button, InlineNotice, Stack, TextInput } from 'discord-mana';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
-import { useStore } from 'zustand';
-import { usePasswordReset } from '@/features/auth/hooks/usePasswordReset';
-import { useRequest } from '@/features/auth/hooks/useRequest';
-import { countryStore } from '@/features/auth/lib/country';
-import { getLoginFormErrors } from '@/features/auth/lib/formErrors';
+import type { Login } from '@/features/auth/hooks/useLogin';
+import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import { loadLocationMetadata } from '@/features/auth/lib/locationMetadata';
+import { needsCountryCode } from '@/features/auth/lib/loginName';
 import { showPasskeyNotice } from '@/features/auth/lib/passkeyNotice';
-import { needsCountryCode, normalizeLogin } from '@/features/auth/lib/phoneNumber';
-import { getTypedEmail } from '@/features/auth/lib/typedEmail';
 import { REGISTER_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -20,38 +15,31 @@ import { LoginNameField } from './LoginNameField';
 import { QrLogin } from './QrLogin';
 import { SessionNotices } from './SessionNotices';
 
-interface CredentialsFormProps {
-  onSubmit: (credentials: Credentials) => Promise<void>;
-}
+const wasPasswordReset = () => (history.state as { passwordReset?: boolean } | null)?.passwordReset === true;
 
-export const CredentialsForm = ({ onSubmit }: CredentialsFormProps) => {
-  const [name, setName] = useState(getTypedEmail);
-  const [password, setPassword] = useState('');
+export const CredentialsForm = ({ login }: { login: Login }) => {
   const nameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
-
   const [, navigate] = useLocation();
-  const { callingCode } = useStore(countryStore);
-  const submission = useRequest(onSubmit);
-  const passwordReset = usePasswordReset();
 
-  const hasCountryCode = needsCountryCode(name);
-  const login = normalizeLogin(hasCountryCode ? `+${callingCode}${name}` : name);
-
-  const error = submission.error ?? passwordReset.error;
-  const errors = getLoginFormErrors(error);
+  const { fieldErrors } = login;
+  const nameError = fieldErrors.login ?? fieldErrors.email;
+  const generalError = getGeneralError(login, ['login', 'email', 'password']);
 
   useEffect(loadLocationMetadata, []);
 
+  // Has to happen again for the same error.
   useEffect(() => {
-    const { login: loginError, password: passwordError } = getLoginFormErrors(error);
+    if (login.isLoggingIn) {
+      return;
+    }
 
-    if (passwordError) {
+    if (fieldErrors.password) {
       passwordRef.current?.focus();
-    } else if (loginError) {
+    } else if (nameError) {
       nameRef.current?.focus();
     }
-  }, [error]);
+  }, [login.isLoggingIn, fieldErrors.password, nameError]);
 
   return (
     <AuthBox isWide>
@@ -60,20 +48,27 @@ export const CredentialsForm = ({ onSubmit }: CredentialsFormProps) => {
           className={styles.form}
           onSubmit={(event) => {
             event.preventDefault();
-            passwordReset.clearError();
-            void submission.run({ login, password });
+            login.logIn();
           }}
         >
-          <AuthHeader title="Welcome back!" description="We're so excited to see you again!" />
+          <AuthHeader
+            title="Welcome back!"
+            description={
+              wasPasswordReset()
+                ? 'Your password has been reset. Log in with your new password.'
+                : "We're so excited to see you again!"
+            }
+          />
+
           <SessionNotices />
-          {errors.form && <InlineNotice type="critical" role="alert" message={errors.form} />}
+          {generalError && <InlineNotice type="critical" role="alert" message={generalError} />}
 
           <LoginNameField
-            value={name}
-            error={errors.login}
-            hasCountryCode={hasCountryCode}
+            value={login.name}
+            error={nameError}
+            hasCountryCode={needsCountryCode(login.name)}
             inputRef={nameRef}
-            onChange={setName}
+            onChange={login.setName}
           />
 
           <Stack gap={4}>
@@ -81,27 +76,26 @@ export const CredentialsForm = ({ onSubmit }: CredentialsFormProps) => {
               label="Password"
               name="password"
               type="password"
-              value={password}
-              error={errors.password}
+              value={login.password}
+              error={fieldErrors.password}
               inputRef={passwordRef}
               autoComplete="current-password"
               revealable
               required
-              onChange={setPassword}
+              onChange={login.setPassword}
             />
 
             <AuthLink
               text="Forgot your password?"
-              disabled={passwordReset.isLoading}
               onClick={() => {
-                submission.clearError();
-                void passwordReset.run(login);
+                nameRef.current?.focus();
+                login.requestPasswordReset();
               }}
             />
           </Stack>
 
           <Stack gap={8}>
-            <Button text="Log In" type="submit" fullWidth loading={submission.isLoading} />
+            <Button text="Log In" type="submit" fullWidth loading={login.isLoggingIn} />
 
             <div className={styles.passkey}>
               <AuthLink text="Or sign in with a passkey" onClick={showPasskeyNotice} />
@@ -110,7 +104,7 @@ export const CredentialsForm = ({ onSubmit }: CredentialsFormProps) => {
             <AuthLink
               question="Need an account?"
               text="Register"
-              onClick={() => navigate(REGISTER_PATH, { state: { email: name } })}
+              onClick={() => navigate(REGISTER_PATH, { state: { email: login.name } })}
             />
           </Stack>
         </form>

@@ -1,4 +1,4 @@
-import type { QrModules } from './types';
+import type { QrModules } from './encodeQrCode';
 
 /** Patterns that are laid over the content, so there are no big empty or full areas. */
 export const MASKS: ((row: number, column: number) => boolean)[] = [

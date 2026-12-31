@@ -21,7 +21,7 @@ const isObject = (value: unknown): value is FieldErrors => typeof value === 'obj
 const flattenErrors = (errors: FieldErrors, path: string[] = []): [field: string, message: string][] => {
   return Object.entries(errors).flatMap(([name, value]) => {
     if (name === '_errors' && Array.isArray(value)) {
-      return [[path.join('.'), value.map(({ message }) => message).join(' ')]];
+      return [[path.join('.'), value[0]?.message ?? '']];
     }
 
     return isObject(value) ? flattenErrors(value, [...path, name]) : [];
@@ -48,7 +48,7 @@ export class APIError extends Error {
   /** Discord's error code, like 50013. 0 when it has none. */
   readonly code: number;
 
-  /** Messages by field name, for forms. */
+  /** The first message of each field, for forms. */
   readonly fields: Record<string, string>;
 
   constructor(status: number, body: APIErrorBody) {
@@ -65,6 +65,9 @@ export class APIError extends Error {
 export const isInvalidToken = ({ status, code }: APIError) => {
   return status === 401 && (code === 0 || code === ErrorCode.Unauthorized);
 };
+
+/** The user closed the captcha, or it couldn't be shown. */
+export const isUnsolvedCaptcha = (error: unknown) => error instanceof APIError && 'captcha_key' in error.body;
 
 /** The best text to show for something that was thrown. */
 export const getErrorMessage = (error: unknown) => {

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { SearchableSelect, TextInput } from 'discord-mana';
-import { dialCodes, getDefaultDialCode, type DialCode } from '@/features/account/lib/dialCodes';
+import { dialCodes, getDefaultDialCode, type DialCode } from '@/shared/lib/dialCodes';
 import styles from './PhoneField.module.css';
 
 export interface PhoneNumber {

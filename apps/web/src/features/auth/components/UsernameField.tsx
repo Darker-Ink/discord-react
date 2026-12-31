@@ -44,10 +44,8 @@ export const UsernameField = ({ value, displayName, error, onChange }: UsernameF
         value={value}
         error={error}
         autoComplete="off"
-        autoCapitalize="none"
-        spellCheck={false}
         required
-        onChange={(username) => onChange(username.toLowerCase())}
+        onChange={(username) => onChange(username.toLocaleLowerCase())}
       />
 
       <FieldHint isShown={isFocused || status === 'taken'} color={color}>

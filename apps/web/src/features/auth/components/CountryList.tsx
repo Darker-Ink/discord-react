@@ -1,13 +1,13 @@
 import { AdvancedScrollerAuto, Clickable, Dialog, Divider, SearchBar } from 'discord-mana';
 import { useState } from 'react';
-import { COUNTRIES, type Country } from '@/features/auth/lib/country';
+import { dialCodes, type DialCode } from '@/shared/lib/dialCodes';
 import styles from './CountryList.module.css';
 
-export const CountryList = ({ onSelect }: { onSelect: (country: Country) => void }) => {
+export const CountryList = ({ onSelect }: { onSelect: (country: DialCode) => void }) => {
   const [query, setQuery] = useState('');
 
   const search = query.trim().toLowerCase();
-  const countries = COUNTRIES.filter(({ name }) => name.toLowerCase().includes(search));
+  const countries = dialCodes.filter(({ name }) => name.toLowerCase().includes(search));
 
   return (
     <Dialog className={styles.list} aria-label="Country">
@@ -28,13 +28,9 @@ export const CountryList = ({ onSelect }: { onSelect: (country: Country) => void
 
       <AdvancedScrollerAuto className={styles.scroller}>
         {countries.map((country) => (
-          <Clickable
-            className={styles.country}
-            key={`${country.id}-${country.callingCode}`}
-            onClick={() => onSelect(country)}
-          >
+          <Clickable className={styles.country} key={country.id} onClick={() => onSelect(country)}>
             <span className={styles.name}>{country.name}</span>
-            <span className={styles.code}>+{country.callingCode}</span>
+            <span className={styles.code}>{country.code}</span>
           </Clickable>
         ))}
       </AdvancedScrollerAuto>

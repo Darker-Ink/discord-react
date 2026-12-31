@@ -1,11 +1,17 @@
 import { API_VERSION } from '@core/constants';
 import { encodeProperties, type ClientProperties } from '@core/clientProperties';
 import type { Endpoints } from '@core/endpoints';
+import { getRetryDelay, wait } from '@core/lib';
 import { APIError, isInvalidToken, type APIErrorBody } from './apiError';
 import { getCaptchaChallenge, getCaptchaHeaders, type CaptchaHandler } from './captcha';
 import { createRateLimits } from './rateLimits';
 
 const MAX_ATTEMPTS = 5;
+
+const RETRY_DELAYS = { first: 500, longest: 5000 };
+
+/** From the proxies in front of Discord, when the API is down. */
+const UNREACHABLE_STATUSES = new Set([502, 504, 507, 522, 523, 524, 598, 599]);
 
 /** Waits longer than this fail instead, so the user sees what's going on. */
 const LONGEST_WAIT = 60;
@@ -22,6 +28,12 @@ export interface RequestOptions {
 
   /** For requests before there's an account, like the login. */
   withoutToken?: boolean;
+
+  /** Fails right away instead of trying again later, so a form can say so. */
+  failWhenRateLimited?: boolean;
+
+  /** How often it's sent again when Discord can't be reached. */
+  retries?: number;
 
   signal?: AbortSignal;
 }
@@ -83,12 +95,30 @@ export const createRest = ({ endpoints, getProperties, getToken, onCaptcha, onIn
 
     const token = options.withoutToken ? null : getToken();
 
+    const canRetry = attempt <= (options.retries ?? 0);
+
+    const retry = async () => {
+      await wait(getRetryDelay(attempt - 1, RETRY_DELAYS));
+
+      return send<Result>(method, path, options, attempt + 1);
+    };
+
     const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query ?? {})}`, {
       method,
       headers: createHeaders(options, token),
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal,
+    }).catch((error: unknown) => {
+      if (canRetry && !options.signal?.aborted) {
+        return null;
+      }
+
+      throw error;
     });
+
+    if (response === null || (canRetry && UNREACHABLE_STATUSES.has(response.status))) {
+      return retry();
+    }
 
     const body = await parseBody(response);
 
@@ -115,6 +145,10 @@ export const createRest = ({ endpoints, getProperties, getToken, onCaptcha, onIn
       }
 
       rateLimits.block(method, path, seconds, error.body.global === true);
+
+      if (options.failWhenRateLimited) {
+        throw error;
+      }
 
       return send(method, path, options, attempt + 1);
     }

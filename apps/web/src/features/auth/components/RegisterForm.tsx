@@ -2,6 +2,7 @@ import { Button, Text, TextInput, Tooltip } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { useRegistration } from '@/features/auth/hooks/useRegistration';
+import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import { LOGIN_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -12,6 +13,11 @@ import { FieldHint } from './FieldHint';
 import styles from './RegisterForm.module.css';
 import { UsernameField } from './UsernameField';
 
+const FIELDS = ['email', 'global_name', 'username', 'password', 'date_of_birth'];
+
+/** Which one to fix first. */
+const FOCUS_ORDER = ['email', 'username', 'global_name', 'password'];
+
 interface RegisterFormProps {
   onTooYoung: () => void;
 }
@@ -20,16 +26,18 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
   const [, navigate] = useLocation();
   const [isNaming, setIsNaming] = useState(false);
   const registration = useRegistration(onTooYoung);
-  const { location, values, errors, hasConsent, wantsEmails, rejection, setValue } = registration;
+  const { location, values, fieldErrors, rejectedFields, hasConsent, wantsEmails, setValue } = registration;
+  const generalError = getGeneralError({ error: registration.error, fieldErrors: rejectedFields }, FIELDS);
 
   const formRef = useRef<HTMLFormElement>(null);
 
-  // The first field to fix.
   useEffect(() => {
-    if (rejection) {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    const field = FOCUS_ORDER.find((name) => rejectedFields[name]);
+
+    if (field) {
+      formRef.current?.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
     }
-  }, [rejection]);
+  }, [rejectedFields]);
 
   const isWaitingForConsent = location?.consent_required === true && !hasConsent;
 
@@ -38,7 +46,6 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
       <form
         className={styles.form}
         ref={formRef}
-        noValidate
         onSubmit={(event) => {
           event.preventDefault();
           registration.submit();
@@ -51,7 +58,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
           name="email"
           type="email"
           value={values.email}
-          error={errors.email}
+          error={fieldErrors.email}
           autoComplete="username"
           autoFocus
           required
@@ -62,11 +69,11 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
           <TextInput
             label="Display Name"
             name="global_name"
-            value={values.displayName}
-            error={errors.displayName}
+            value={values.global_name}
+            error={fieldErrors.global_name}
             maxLength={32}
             autoComplete="off"
-            onChange={(displayName) => setValue('displayName', displayName)}
+            onChange={(globalName) => setValue('global_name', globalName)}
             onFocus={() => setIsNaming(true)}
             onBlur={() => setIsNaming(false)}
           />
@@ -78,8 +85,8 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
 
         <UsernameField
           value={values.username}
-          displayName={values.displayName}
-          error={errors.username}
+          displayName={values.global_name}
+          error={fieldErrors.username}
           onChange={(username) => setValue('username', username)}
         />
 
@@ -88,7 +95,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
           name="password"
           type="password"
           value={values.password}
-          error={errors.password}
+          error={fieldErrors.password}
           autoComplete="new-password"
           revealable
           required
@@ -96,9 +103,9 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
         />
 
         <DateOfBirthField
-          value={values.dateOfBirth}
-          error={errors.dateOfBirth}
-          onChange={(dateOfBirth) => setValue('dateOfBirth', dateOfBirth)}
+          value={values.date_of_birth}
+          error={fieldErrors.date_of_birth}
+          onChange={(dateOfBirth) => setValue('date_of_birth', dateOfBirth)}
         />
 
         <ConsentFields
@@ -118,14 +125,14 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
             text="Create Account"
             type="submit"
             fullWidth
-            loading={registration.isLoading}
-            disabled={location === null || !hasConsent}
+            loading={registration.isPending}
+            disabled={location === null || !hasConsent || registration.isCoolingDown}
           />
         </Tooltip>
 
-        {errors.form && (
+        {generalError && (
           <Text variant="body-xs/normal" color="text-feedback-critical" role="alert">
-            {errors.form}
+            {generalError}
           </Text>
         )}
 

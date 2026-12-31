@@ -1,21 +1,26 @@
 import type { MfaChallenge } from '@discord-react/core';
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
+import { useFormSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import { useRequest } from './useRequest';
 
-export const useSmsCode = (challenge: MfaChallenge) => {
+/** Sends a text message whenever `isOpen` turns true. */
+export const useSmsCode = (challenge: MfaChallenge, isOpen: boolean) => {
   /** Partly hidden. */
   const [phone, setPhone] = useState<string | null>(null);
 
-  const { run, isLoading, error } = useRequest(async () => setPhone(await client.auth.sendMfaSms(challenge)));
+  const { submit, isPending, error } = useFormSubmit(async () => setPhone(await client.auth.sendMfaSms(challenge)));
+  const send = useEffectEvent(() => void submit());
 
-  const sentStatus = phone && `We've sent a message to ${phone}. Please enter the code you received.`;
+  useEffect(() => {
+    if (isOpen) {
+      send();
+    }
+  }, [isOpen]);
 
   return {
-    phone,
-    status: isLoading ? 'Sending...' : sentStatus,
-    send: run,
-    isSending: isLoading,
+    status: phone ? `We've sent a message to ${phone}. Please enter the code you received.` : 'Sending...',
+    send: () => void submit(),
+    isSending: isPending,
     error,
   };
 };

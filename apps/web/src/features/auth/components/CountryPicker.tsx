@@ -30,7 +30,7 @@ export const CountryPicker = ({ isShown }: { isShown: boolean }) => {
         <div className={clsx(styles.picker, isShown && styles.shown)} ref={targetRef} inert={!isShown}>
           <div className={styles.content}>
             <Clickable {...popoutProps} className={styles.country}>
-              {country.id} +{country.callingCode}
+              {country.country} {country.code}
             </Clickable>
 
             <div className={styles.separator} />

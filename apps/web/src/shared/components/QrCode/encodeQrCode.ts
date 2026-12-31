@@ -1,3 +1,5 @@
+import { getPenalty, MASKS } from './masks';
+
 /**
  * A QR code encoder for text, with medium error correction (15% may be unreadable). The names follow the standard,
  * ISO/IEC 18004.
@@ -72,23 +74,24 @@ const getErrorBytes = (data: number[], divisor: number[]) => {
   return remainder;
 };
 
-type Matrix = boolean[][];
+/** Rows of modules, where true is dark. */
+export type QrModules = boolean[][];
 
 interface Canvas {
-  modules: Matrix;
+  modules: QrModules;
 
   /** Modules that belong to a pattern, so data can't go there. */
-  reserved: Matrix;
+  reserved: QrModules;
 }
 
-const createMatrix = (size: number): Matrix => range(size).map(() => Array(size).fill(false));
+const createModules = (size: number): QrModules => range(size).map(() => Array(size).fill(false));
 
 const isBitSet = (value: number, bit: number) => ((value >>> bit) & 1) === 1;
 
 const drawPatterns = (version: number): Canvas => {
   const size = getSize(version);
-  const modules = createMatrix(size);
-  const reserved = createMatrix(size);
+  const modules = createModules(size);
+  const reserved = createModules(size);
 
   const set = (x: number, y: number, isDark: boolean) => {
     if (modules[y]?.[x] !== undefined) {
@@ -171,7 +174,7 @@ const drawPatterns = (version: number): Canvas => {
   return { modules, reserved };
 };
 
-const drawFormat = (modules: Matrix, mask: number) => {
+const drawFormat = (modules: QrModules, mask: number) => {
   const size = modules.length;
   const format = (ERROR_LEVEL_BITS << 3) | mask;
   let remainder = format;
@@ -225,15 +228,15 @@ const drawData = ({ modules, reserved }: Canvas, bytes: number[]) => {
   }
 };
 
-/** Mask 0: every other module is flipped, like a chessboard, so there are no big empty areas. */
-const applyMask = ({ modules, reserved }: Canvas) => {
-  modules.forEach((row, y) =>
-    row.forEach((isDark, x) => {
-      if (!reserved[y][x] && (x + y) % 2 === 0) {
-        row[x] = !isDark;
-      }
-    }),
-  );
+/** The same content under one of the masks. */
+const applyMask = ({ modules, reserved }: Canvas, mask: number) => {
+  const isFlipped = MASKS[mask];
+
+  const masked = modules.map((row, y) => row.map((isDark, x) => isDark !== (!reserved[y][x] && isFlipped(y, x))));
+
+  drawFormat(masked, mask);
+
+  return masked;
 };
 
 const countDataBytes = (version: number) => {
@@ -291,8 +294,8 @@ const addErrorCorrection = (data: number[], version: number, total: number) => {
   return [...dataBytes, ...errorBytes];
 };
 
-/** Rows of modules, where true is dark. */
-export const encodeQrCode = (value: string): Matrix => {
+/** Uses the mask that's the easiest to scan. */
+export const encodeQrCode = (value: string): QrModules => {
   const text = new TextEncoder().encode(value);
 
   const version = range(BLOCKS.length)
@@ -307,8 +310,9 @@ export const encodeQrCode = (value: string): Matrix => {
   const canvas = drawPatterns(version);
 
   drawData(canvas, addErrorCorrection(packBits(text, version, data), version, total));
-  applyMask(canvas);
-  drawFormat(canvas.modules, 0);
 
-  return canvas.modules;
+  const options = MASKS.map((_, mask) => applyMask(canvas, mask));
+  const penalties = options.map(getPenalty);
+
+  return options[penalties.indexOf(Math.min(...penalties))];
 };

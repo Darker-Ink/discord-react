@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { errorMessage } from '@/features/modals/lib/errorMessage';
 
 /** Runs an action once at a time and keeps what went wrong. */
-export const useSubmit = (action: () => unknown, onSuccess?: () => void) => {
+export const useSubmit = <Args extends unknown[] = []>(action: (...args: Args) => unknown, onSuccess?: () => void) => {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string>();
 
-  const submit = async () => {
+  const submit = async (...args: Args) => {
     if (isPending) {
       return;
     }
@@ -15,7 +15,7 @@ export const useSubmit = (action: () => unknown, onSuccess?: () => void) => {
     setIsPending(true);
 
     try {
-      await action();
+      await action(...args);
       onSuccess?.();
     } catch (caught) {
       setError(errorMessage(caught));
@@ -24,5 +24,5 @@ export const useSubmit = (action: () => unknown, onSuccess?: () => void) => {
     }
   };
 
-  return { submit, isPending, error };
+  return { submit, isPending, error, clearError: () => setError(undefined) };
 };

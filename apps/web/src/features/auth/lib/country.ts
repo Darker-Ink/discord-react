@@ -1,31 +1,15 @@
 import { createStore } from 'zustand/vanilla';
-import { CALLING_CODES } from './callingCodes';
+import { dialCodes, type DialCode } from '@/shared/lib/dialCodes';
 
-export interface Country {
-  /** Like `US`. */
-  id: string;
-
-  name: string;
-
-  /** Without the plus. */
-  callingCode: string;
-}
-
-const names = new Intl.DisplayNames('en-US', { type: 'region' });
-
-export const COUNTRIES: Country[] = Object.entries(CALLING_CODES)
-  .flatMap(([id, codes]) => codes.map((callingCode) => ({ id, name: names.of(id) ?? id, callingCode })))
-  .sort((a, b) => a.name.localeCompare(b.name));
-
-const findCountry = (id: string) => COUNTRIES.find((country) => country.id === id);
+const findCountry = (country: string) => dialCodes.find((dialCode) => dialCode.country === country);
 
 /** Where the user's phone number is from. */
-export const countryStore = createStore<Country>(() => findCountry('US')!);
+export const countryStore = createStore<DialCode>(() => findCountry('US')!);
 
-export const selectCountry = (id: string) => {
-  const country = findCountry(id);
+export const selectCountry = (country: string) => {
+  const dialCode = findCountry(country);
 
-  if (country) {
-    countryStore.setState(country);
+  if (dialCode) {
+    countryStore.setState(dialCode);
   }
 };

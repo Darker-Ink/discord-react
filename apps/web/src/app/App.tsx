@@ -1,10 +1,26 @@
 import { lazy } from 'react';
 import { Redirect, Route, Switch } from 'wouter';
-import { CaptchaHost, LoginScreen, RegisterScreen } from '@/features/auth';
+import {
+  AuthorizeLocationScreen,
+  CaptchaHost,
+  LoginScreen,
+  RegisterScreen,
+  ResetPasswordScreen,
+  VerifyEmailScreen,
+} from '@/features/auth';
 import { SettingsScreen } from '@/features/settings';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { CHANNEL_ROUTE, getChannelPath, LOGIN_PATH, REGISTER_PATH, SETTINGS_PATH } from '@/shared/lib/routes';
+import {
+  AUTHORIZE_LOCATION_PATH,
+  CHANNEL_ROUTE,
+  getChannelPath,
+  LOGIN_PATH,
+  REGISTER_PATH,
+  RESET_PASSWORD_PATH,
+  SETTINGS_PATH,
+  VERIFY_EMAIL_PATH,
+} from '@/shared/lib/routes';
 import { MainLayout } from './layout/MainLayout';
 import { Providers } from './Providers';
 import { ChannelScreen } from './screens/ChannelScreen';
@@ -52,6 +68,9 @@ export const App = () => (
   <Providers>
     <Switch>
       {ModalGallery && <Route path="/dev/modals" component={ModalGallery} />}
+      <Route path={RESET_PASSWORD_PATH} component={ResetPasswordScreen} />
+      <Route path={VERIFY_EMAIL_PATH} component={VerifyEmailScreen} />
+      <Route path={AUTHORIZE_LOCATION_PATH} component={AuthorizeLocationScreen} />
       <Route component={Screens} />
     </Switch>
 

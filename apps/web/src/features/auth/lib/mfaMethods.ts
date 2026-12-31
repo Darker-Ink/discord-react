@@ -6,41 +6,41 @@ interface MfaMethodInfo {
 
   label: string;
   placeholder: string;
-  minLength: number;
-  isNumeric: boolean;
+  autoComplete?: string;
+  maxLength: number;
 
-  /** What's sent for the text in the field. */
-  normalize: (code: string) => string;
+  /** What the field keeps of what's typed or pasted. */
+  clean: (text: string) => string;
+
+  isComplete: (code: string) => boolean;
 }
 
 // Authenticator apps show codes with a space in the middle.
-const keepDigits = (code: string) => code.replaceAll(/\D/g, '');
+const keepSixDigits = (text: string) => text.replaceAll(/\s/g, '').slice(0, 6);
+
+const SIX_DIGITS = {
+  label: 'Enter Discord Auth Code',
+  placeholder: '6-digit authentication code',
+  autoComplete: 'one-time-code',
+
+  // Leaves room for that space.
+  maxLength: 7,
+
+  clean: keepSixDigits,
+  isComplete: (code: string) => code.length === 6,
+};
 
 export const MFA_METHODS: Record<MfaMethod, MfaMethodInfo> = {
-  totp: {
-    name: 'Use your authenticator app',
-    label: 'Enter Discord Auth Code',
-    placeholder: '6-digit authentication code',
-    minLength: 6,
-    isNumeric: true,
-    normalize: keepDigits,
-  },
+  totp: { ...SIX_DIGITS, name: 'Use your authenticator app' },
 
   backup: {
     name: 'Use a backup code',
     label: 'Enter Discord Backup Code',
     placeholder: '8-digit backup code',
-    minLength: 8,
-    isNumeric: false,
-    normalize: (code) => code.replaceAll(/[\s-]/g, ''),
+    maxLength: 11,
+    clean: (text) => text,
+    isComplete: (code) => code.length >= 8,
   },
 
-  sms: {
-    name: 'Use a code sent to your phone',
-    label: 'Enter Discord Auth Code',
-    placeholder: '6-digit authentication code',
-    minLength: 6,
-    isNumeric: true,
-    normalize: keepDigits,
-  },
+  sms: { ...SIX_DIGITS, name: 'Use a code sent to your phone' },
 };

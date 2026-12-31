@@ -1,11 +1,12 @@
 import type { RemoteAuthState } from '@discord-react/core';
+import qrCodeLogoUrl from '@/features/auth/assets/qr-code-logo.png?url';
 import { AvatarSizes, Heading, HeadingLevel, Spinner, StatusTypes, Text } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useRemoteAuth } from '@/features/auth/hooks/useRemoteAuth';
 import { showPasskeyNotice } from '@/features/auth/lib/passkeyNotice';
+import { QrCode } from '@/shared/components/QrCode';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { AuthLink } from './AuthLink';
-import { QrCode } from './QrCode';
 import styles from './QrLogin.module.css';
 
 const QrText = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -51,7 +52,18 @@ const Step = ({ state, onRestart }: { state: RemoteAuthState; onRestart: () => v
     default:
       return (
         <div className={styles.step}>
-          <QrCode text={state.step === 'ready' ? state.url : null} />
+          <div className={styles.code}>
+            {state.step === 'ready' ? (
+              <QrCode
+                value={state.url}
+                size={160}
+                logo={qrCodeLogoUrl}
+                aria-label="QR code to log in with the Discord mobile app"
+              />
+            ) : (
+              <Spinner aria-label="QR code login is loading" />
+            )}
+          </div>
 
           <QrText title="Log in with QR Code">
             Scan this with the <strong>Discord mobile app</strong> to log in instantly.

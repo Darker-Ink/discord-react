@@ -29,12 +29,15 @@ export interface LocationMetadata {
 
   consent_required: boolean;
 
+  /** How old people have to be there. */
+  minimum_age?: number;
+
   /** `required` is about asking, the user can still say no. */
   promotional_email_opt_in?: { required: boolean; pre_checked: boolean };
 }
 
 export const createRegistrationActions = (rest: Rest, start: (token: string) => void) => ({
-  getLocationMetadata: () => rest.get<LocationMetadata>('/auth/location-metadata', { withoutToken: true }),
+  getLocationMetadata: () => rest.get<LocationMetadata>('/auth/location-metadata', { withoutToken: true, retries: 2 }),
 
   /** Makes an account and logs in with it. */
   register: async ({ globalName, dateOfBirth, wantsEmails, invite, ...registration }: Registration) => {
@@ -48,6 +51,7 @@ export const createRegistrationActions = (rest: Rest, start: (token: string) => 
         gift_code_sku_id: null,
       },
       withoutToken: true,
+      failWhenRateLimited: true,
     });
 
     start(token);

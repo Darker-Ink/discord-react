@@ -1,7 +1,8 @@
-import { getErrorMessage, type MfaMethod } from '@discord-react/core';
+import type { MfaMethod } from '@discord-react/core';
 import { Button, ButtonGroup, Text, TextInput } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
-import { useRequest } from '@/features/auth/hooks/useRequest';
+import { useFormSubmit } from '@/features/modals';
+import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import type { SmsCode } from '@/features/auth/hooks/useSmsCode';
 import { MFA_METHODS } from '@/features/auth/lib/mfaMethods';
 import styles from './MfaCodeForm.module.css';
@@ -22,13 +23,13 @@ interface MfaCodeFormProps {
 }
 
 export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaCodeFormProps) => {
-  const { label, placeholder, minLength, isNumeric, normalize } = MFA_METHODS[method];
-  const [text, setText] = useState('');
+  const { label, placeholder, autoComplete, maxLength, clean, isComplete } = MFA_METHODS[method];
+  const [code, setCode] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const { run, isLoading, error } = useRequest(onSubmit);
 
-  const code = normalize(text);
-  const shownError = error ?? sms?.error;
+  // Backup codes have a dash that isn't part of them.
+  const form = useFormSubmit(() => onSubmit(code.replaceAll('-', '')));
+  const error = getGeneralError(form, []) ?? sms?.error;
 
   useEffect(() => {
     if (isReady) {
@@ -40,7 +41,7 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        void run(code);
+        void form.submit();
       }}
     >
       <div className={styles.content}>
@@ -49,24 +50,28 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
             <TextInput
               label={label}
               placeholder={placeholder}
-              value={text}
+              value={code}
               inputRef={inputRef}
-              inputMode={isNumeric ? 'numeric' : undefined}
-              autoComplete="one-time-code"
-              autoCapitalize="none"
+              maxLength={maxLength}
+              autoComplete={autoComplete}
               spellCheck={false}
-              onChange={setText}
+              disabled={form.isPending}
+              onChange={(text) => {
+                setCode(clean(text));
+
+                if (method === 'backup') {
+                  form.clearErrors();
+                }
+              }}
             />
           </div>
 
-          {sms && (
-            <Button variant="secondary" text="Resend SMS?" loading={sms.isSending} onClick={() => void sms.send()} />
-          )}
+          {sms && <Button variant="secondary" text="Resend SMS?" loading={sms.isSending} onClick={sms.send} />}
         </div>
 
-        {shownError != null && (
+        {error && (
           <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
-            {getErrorMessage(shownError)}
+            {error}
           </Text>
         )}
       </div>
@@ -74,7 +79,7 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
       <footer className={styles.footer}>
         <ButtonGroup fullWidth>
           {onOpenList && <Button variant="secondary" text="Verify with something else" onClick={onOpenList} />}
-          <Button type="submit" text="Confirm" disabled={code.length < minLength} loading={isLoading} />
+          <Button type="submit" text="Confirm" disabled={!isComplete(code)} loading={form.isPending} />
         </ButtonGroup>
       </footer>
     </form>
