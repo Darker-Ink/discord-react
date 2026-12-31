@@ -1,0 +1,21 @@
+.effect {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding-block: var(--space-16);
+}
+
+.effect + .effect {
+  border-top: 1px solid var(--border-muted);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--icon-subtle);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

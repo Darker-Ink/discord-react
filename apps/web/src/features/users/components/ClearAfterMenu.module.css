@@ -1,0 +1,14 @@
+.button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
+  border-radius: var(--radius-xs);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  color: var(--interactive-text-hover);
+}

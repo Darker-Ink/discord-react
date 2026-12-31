@@ -1,0 +1,21 @@
+.rows {
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding-block: var(--space-12);
+}
+
+.row + .row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--icon-default);
+}

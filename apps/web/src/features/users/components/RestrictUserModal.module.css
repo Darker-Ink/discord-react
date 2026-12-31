@@ -1,0 +1,49 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-block: 28px 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+  display: flex;
+}
+
+.icon {
+  position: absolute;
+  inset-inline-end: -8px;
+  bottom: -8px;
+  display: flex;
+  padding: var(--space-4);
+  border-radius: var(--radius-round);
+  background-color: var(--background-surface-high);
+}
+
+.alternative {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.alternativeRow {
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+}
+
+.guide {
+  text-align: center;
+}
+
+.cancel {
+  margin-inline-end: var(--space-12);
+}

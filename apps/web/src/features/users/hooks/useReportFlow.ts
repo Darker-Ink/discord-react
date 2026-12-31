@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { submitReport } from '@/features/users/lib/report/reportActions';
+import { getInitialAnswers, type ReportAnswers, type ReportStep } from '@/features/users/lib/report/reportAnswers';
+import { findElement, type ReportMenu } from '@/features/users/lib/report/reportMenu';
+import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
+
+const SUBMIT_ERROR = 'There was an error trying to submit this report. Please try again!';
+
+/** Walks through the steps of a report and keeps the answers, also when going back. */
+export const useReportFlow = (menu: ReportMenu, subject: ReportSubject) => {
+  const [nodeId, setNodeId] = useState(menu.root_node_id);
+  const [history, setHistory] = useState<ReportStep[]>([]);
+  const [answers, setAnswers] = useState<Record<number, ReportAnswers>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string>();
+
+  const getAnswers = (id: number) => answers[id] ?? getInitialAnswers(menu.nodes[id]);
+
+  const getStep = (choice?: string): ReportStep => ({ nodeId, choice, answers: getAnswers(nodeId) });
+
+  const goTo = (id: number, choice?: string) => {
+    const node = menu.nodes[id];
+
+    if (!node) {
+      return;
+    }
+
+    if (findElement(node, 'skip') && node.button?.type === 'next') {
+      goTo(node.button.target, choice);
+
+      return;
+    }
+
+    setError(undefined);
+    setHistory([...history, getStep(choice)]);
+    setNodeId(id);
+  };
+
+  const goBack = () => {
+    const previous = history.at(-1);
+
+    if (previous) {
+      setError(undefined);
+      setHistory(history.slice(0, -1));
+      setNodeId(previous.nodeId);
+    }
+  };
+
+  const submit = async () => {
+    if (isSubmitting) {
+      return;
+    }
+
+    setError(undefined);
+    setIsSubmitting(true);
+
+    try {
+      await submitReport(menu, subject, [...history, getStep()]);
+      goTo(menu.success_node_id);
+    } catch {
+      setError(SUBMIT_ERROR);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return {
+    nodeId,
+    history,
+    isSubmitting,
+    error,
+    getAnswers,
+    changeAnswers: (next: ReportAnswers) => setAnswers({ ...answers, [nodeId]: next }),
+    goTo,
+    goBack,
+    submit,
+  };
+};
+
+export type ReportFlow = ReturnType<typeof useReportFlow>;

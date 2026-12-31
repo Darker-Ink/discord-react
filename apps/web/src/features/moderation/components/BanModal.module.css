@@ -1,0 +1,11 @@
+.otherReason {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+.visible {
+  max-height: 150px;
+  visibility: visible;
+}

@@ -1,0 +1,18 @@
+.box {
+  padding: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.message {
+  max-height: 100px;
+  padding-block-end: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.guild {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}

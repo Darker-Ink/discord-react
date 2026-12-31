@@ -1,0 +1,54 @@
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+
+.close {
+  position: absolute;
+  inset-block-start: var(--space-8);
+  inset-inline-end: var(--space-8);
+  z-index: 1;
+}
+
+.header {
+  flex-shrink: 0;
+  padding: var(--space-24) var(--space-24) 0;
+}
+
+.title {
+  padding-inline-end: var(--space-24);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.subtitle {
+  margin-block-start: var(--space-8);
+}
+
+.success {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-24) var(--space-16);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+}
+
+.footer {
+  flex-shrink: 0;
+  padding: 0 var(--space-24) var(--space-24);
+}
+
+/* The scrollbar keeps 8px for itself. */
+:global(.has-webkit-scrollbar) .header,
+:global(.has-webkit-scrollbar) .body {
+  padding-inline-end: var(--space-16);
+}

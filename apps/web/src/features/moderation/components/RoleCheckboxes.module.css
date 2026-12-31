@@ -1,0 +1,9 @@
+.list {
+  max-height: 320px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

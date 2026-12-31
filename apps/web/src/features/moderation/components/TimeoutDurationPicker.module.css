@@ -1,0 +1,32 @@
+.options {
+  display: flex;
+}
+
+.option {
+  flex: 1 1 auto;
+  min-width: 36px;
+  padding: 6px 0;
+  border: 1px solid var(--border-subtle);
+  border-inline-start-width: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.option:first-child {
+  border-inline-start-width: 1px;
+  border-start-start-radius: var(--radius-sm);
+  border-end-start-radius: var(--radius-sm);
+}
+
+.option:last-child {
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+}
+
+.option:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.option[aria-pressed='true'] {
+  background-color: var(--brand-500);
+}

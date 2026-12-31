@@ -1,0 +1,18 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-inline: var(--space-16);
+  padding-block: var(--space-16);
+}
+
+.row + .row {
+  border-top: 1px solid var(--border-muted);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
