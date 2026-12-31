@@ -1,8 +1,6 @@
+import { DIRECT_MESSAGES } from '@core/constants';
 import type { GuildSettings } from '@core/types';
 import { createEventStore } from './createEventStore';
-
-/** The key of the settings for direct messages. */
-export const DIRECT_MESSAGES = '@me';
 
 export interface GuildSettingsState {
   /** Notification settings and mutes by server id. */

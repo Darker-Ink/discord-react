@@ -1,10 +1,14 @@
 import type {
+  ActivityInstance,
   Channel,
+  ConnectedAccount,
   GatewayReadState,
+  GuildJoinRequest,
   GuildSettings,
   Member,
   Presence,
   Relationship,
+  Session,
   User,
   VoiceState,
 } from '@core/types';
@@ -28,6 +32,27 @@ export interface ReadyPayload {
   relationships: Relationship[];
   sessionId: string;
 
+  /** Everywhere the account is online. */
+  sessions: Session[];
+
+  connectedAccounts: ConnectedAccount[];
+  friendSuggestionCount: number;
+
+  /** What the user has to do before they can go on, like verifying their email. */
+  requiredAction: string | null;
+
+  /** Where Discord thinks the user is, like `US`. */
+  countryCode: string | null;
+
+  /** The kinds of two-factor authentication that are set up. */
+  authenticatorTypes: number[];
+
+  notificationFlags: number;
+  guildJoinRequests: GuildJoinRequest[];
+
+  /** Pictures that were checked with an older version are checked again. */
+  contentScanVersion: number;
+
   /** Replaces the token that was used to connect. */
   newToken?: string;
 }
@@ -41,6 +66,12 @@ export interface ReadySupplementalPayload {
 
   /** By server id. */
   voiceStates: Record<string, VoiceState[]>;
+
+  /** By server id. */
+  activityInstances: Record<string, ActivityInstance[]>;
+
+  /** Servers that went down since `READY`. */
+  unavailableGuildIds: string[];
 }
 
 export const normalizeReady = (raw: RawReady): ReadyPayload => {
@@ -59,6 +90,15 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     userSettings: decodeUserSettings(raw.user_settings_proto ?? ''),
     relationships: raw.relationships,
     sessionId: raw.session_id,
+    sessions: raw.sessions ?? [],
+    connectedAccounts: raw.connected_accounts ?? [],
+    friendSuggestionCount: raw.friend_suggestion_count ?? 0,
+    requiredAction: raw.required_action ?? null,
+    countryCode: raw.country_code ?? null,
+    authenticatorTypes: raw.auth?.authenticator_types ?? [],
+    notificationFlags: raw.notification_settings?.flags ?? 0,
+    guildJoinRequests: raw.guild_join_requests ?? [],
+    contentScanVersion: raw.explicit_content_scan_version ?? 0,
     newToken: raw.auth_token,
   };
 };
@@ -77,5 +117,11 @@ export const normalizeReadySupplemental = (raw: RawReadySupplemental): ReadySupp
     privateChannels: privateChannels.map((channel) => toChannel(channel)),
     users: [...getUsers(privateChannels), ...getUsers(members.flat())],
     voiceStates: Object.fromEntries(raw.guilds.map(({ id, voice_states: states = [] }) => [id, states])),
+
+    activityInstances: Object.fromEntries(
+      raw.guilds.map(({ id, activity_instances: instances = [] }) => [id, instances]),
+    ),
+
+    unavailableGuildIds: raw.guilds.filter(({ unavailable }) => unavailable).map(({ id }) => id),
   };
 };

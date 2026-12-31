@@ -1,6 +1,7 @@
 export * from './actions';
 export * from './clientProperties';
 export * from './createClient';
+export * from './constants';
 export * from './endpoints';
 // Keep this as `export *`, or declaration merging into ClientEvents stops working.
 export * from './events';

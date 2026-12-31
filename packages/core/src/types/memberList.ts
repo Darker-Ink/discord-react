@@ -1,9 +1,3 @@
-/** People who are online or offline without a role that's shown separately. */
-export const MemberGroupId = {
-  Online: 'online',
-  Offline: 'offline',
-} as const;
-
 export interface MemberListGroup {
   /** A role's id or one of `MemberGroupId`. */
   id: string;

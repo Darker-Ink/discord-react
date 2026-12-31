@@ -9,9 +9,6 @@ export interface Endpoints {
   remoteAuth: string;
 }
 
-/** The API and gateway version the web client uses. */
-export const API_VERSION = 9;
-
 export const DISCORD_ENDPOINTS: Endpoints = {
   api: 'https://canary.discord.com/api',
   gateway: 'wss://gateway.discord.gg',

@@ -16,7 +16,8 @@ export interface ClientEvents {
 
   LOGOUT: { reason: LogoutReason };
 
-  CONNECTION_STATE_CHANGE: { state: ConnectionState };
+  /** `retryAt` is when the next try is, while there's a wait. */
+  CONNECTION_STATE_CHANGE: { state: ConnectionState; retryAt?: number };
 
   /** The user isn't in the thread anymore. */
   THREAD_LEAVE: { channelId: string };

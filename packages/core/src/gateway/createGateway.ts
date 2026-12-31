@@ -1,14 +1,24 @@
 import type { ClientProperties } from '@core/clientProperties';
+import { Capabilities, CloseCode, MINUTE, Opcode, SECOND } from '@core/constants';
 import type { Endpoints } from '@core/endpoints';
 import type { AppDispatcher } from '@core/events';
 import { getRetryDelay } from '@core/lib';
-import { ALL_CAPABILITIES } from './capabilities';
-import { AUTHENTICATION_FAILED, endsSession, isFatal } from './closeCodes';
-import { createConnection, type Connection } from './createConnection';
+import { createConnection, type Connection, type QosPayload } from './createConnection';
 import { normalizeEvent } from './normalize';
-import { Opcode, type GatewayPayload } from './opcodes';
+import type { GatewayPayload } from './types';
 
-const RETRY_DELAYS = { first: 1000, longest: 60_000 };
+const RETRY_DELAYS = { first: SECOND, longest: MINUTE };
+
+/** Then the session is thought to be the problem, and the next try starts a new one. */
+const MAX_RETRIES_WITH_SESSION = 4;
+
+/** Discord doesn't keep sessions for much longer without a heartbeat. */
+const SESSION_LIFETIME = 3 * MINUTE;
+
+/** The version of the web client's heartbeat. */
+const HEARTBEAT_VERSION = 32;
+
+const ALL_CAPABILITIES = Object.values(Capabilities).reduce((all, capability) => all | capability, 0);
 
 export type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
 
@@ -23,25 +33,40 @@ export interface GatewayOptions {
 
 interface Session {
   id: string;
-  resumeUrl: string;
+  resumeUrl: string | null;
 }
 
 export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidToken }: GatewayOptions) => {
   let token: string | null = null;
   let connection: Connection | null = null;
   let session: Session | null = null;
-  let sequence: number | null = null;
+  let sequence = 0;
+  let lastAcknowledged = 0;
+
+  /** Discord took the identify or resume, so other things can be sent. */
+  let isEstablished = false;
+
   let retries = 0;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const setState = (state: ConnectionState) => dispatcher.dispatch('CONNECTION_STATE_CHANGE', { state });
+  const setState = (state: ConnectionState, retryAt?: number) => {
+    dispatcher.dispatch('CONNECTION_STATE_CHANGE', { state, retryAt });
+  };
 
   const forgetSession = () => {
     session = null;
-    sequence = null;
+    sequence = 0;
+  };
+
+  const getQos = (): QosPayload => {
+    const active = getProperties().client_app_state === 'focused';
+
+    return { ver: HEARTBEAT_VERSION, active, reasons: active ? ['foregrounded'] : [] };
   };
 
   const identify = () => {
+    forgetSession();
+
     connection?.send(Opcode.Identify, {
       token,
       capabilities: ALL_CAPABILITIES,
@@ -52,17 +77,30 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     });
   };
 
-  const resume = ({ id }: Session) => {
-    connection?.send(Opcode.Resume, { token, session_id: id, seq: sequence });
+  const resumeOrIdentify = () => {
+    if (session && Date.now() - lastAcknowledged <= SESSION_LIFETIME) {
+      connection?.send(Opcode.Resume, { token, session_id: session.id, seq: sequence });
+    } else {
+      identify();
+    }
+
+    lastAcknowledged = Date.now();
   };
 
-  const handleDispatch = ({ t: name, s, d: data }: GatewayPayload) => {
-    sequence = s ?? sequence;
+  const establish = () => {
+    retries = 0;
+    isEstablished = true;
+  };
 
+  const handleDispatch = ({ t: name, d: data }: GatewayPayload) => {
     if (name === 'READY') {
       const { session_id: id, resume_gateway_url: resumeUrl } = data as Record<string, string>;
 
       session = { id, resumeUrl };
+    }
+
+    if (name === 'READY' || name === 'RESUMED') {
+      establish();
     }
 
     if (name) {
@@ -70,31 +108,38 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     }
 
     if (name === 'READY' || name === 'RESUMED') {
-      retries = 0;
       setState('connected');
     }
   };
 
-  const open = () => {
+  const drop = (code?: number) => {
+    isEstablished = false;
     clearTimeout(retryTimer);
-    connection?.close();
+    connection?.close(code);
+    connection = null;
+  };
+
+  const open = () => {
+    drop(CloseCode.ConnectionLost);
 
     connection = createConnection({
-      url: session?.resumeUrl.replace(/\/$/, '') ?? endpoints.gateway,
+      url: session?.resumeUrl?.replace(/\/$/, '') ?? endpoints.gateway,
       getSequence: () => sequence,
-      onHello: () => (session ? resume(session) : identify()),
+      getQos,
+      onHello: resumeOrIdentify,
+
+      onAcknowledge: () => {
+        lastAcknowledged = Date.now();
+      },
+
       onPayload: handlePayload,
       onClose: handleClose,
     });
   };
 
-  const reconnect = (delay: number) => {
-    setState('reconnecting');
-    clearTimeout(retryTimer);
-    retryTimer = setTimeout(open, delay);
-  };
-
   const handlePayload = (payload: GatewayPayload) => {
+    sequence = payload.s ?? sequence;
+
     switch (payload.op) {
       case Opcode.Dispatch:
         handleDispatch(payload);
@@ -102,52 +147,63 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
         break;
 
       case Opcode.Reconnect:
-        connection?.close(4000);
-        reconnect(0);
+        setState('reconnecting');
+        open();
 
         break;
 
       case Opcode.InvalidSession:
-        if (payload.d !== true) {
-          forgetSession();
+        if (payload.d === true) {
+          resumeOrIdentify();
+        } else {
+          identify();
         }
-
-        connection?.close(4000);
-
-        // Discord asks for a random wait of 1 to 5 seconds.
-        reconnect(1000 + Math.random() * 4000);
 
         break;
     }
   };
 
   const handleClose = (code: number) => {
-    connection = null;
+    drop();
 
-    if (code === AUTHENTICATION_FAILED) {
+    if (code === CloseCode.AuthenticationFailed) {
       onInvalidToken();
 
       return;
     }
 
-    if (isFatal(code)) {
-      setState('disconnected');
-
-      return;
+    // The server that kept the session may be what's down.
+    if (session) {
+      session.resumeUrl = null;
     }
 
-    if (endsSession(code)) {
+    if (retries >= MAX_RETRIES_WITH_SESSION) {
       forgetSession();
     }
 
-    reconnect(getRetryDelay(retries, RETRY_DELAYS));
+    const delay = getRetryDelay(retries, RETRY_DELAYS);
+
     retries += 1;
+    setState('reconnecting', Date.now() + delay);
+    retryTimer = setTimeout(open, delay);
   };
 
-  // Don't wait for the next try when the network comes back.
-  globalThis.addEventListener?.('online', () => {
-    if (token && !connection) {
+  /** Connects right away when it was waiting for the next try. */
+  const checkConnection = (timeout: number) => {
+    if (isEstablished) {
+      connection?.check(timeout);
+    } else if (token && !connection) {
+      retries = 0;
+      setState('reconnecting');
       open();
+    }
+  };
+
+  globalThis.addEventListener?.('online', () => checkConnection(5 * SECOND));
+
+  globalThis.addEventListener?.('offline', () => {
+    if (isEstablished) {
+      connection?.check(15 * SECOND);
     }
   });
 
@@ -162,15 +218,20 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
 
     disconnect: () => {
       token = null;
-      clearTimeout(retryTimer);
-      connection?.close();
-      connection = null;
+      drop();
       forgetSession();
       setState('disconnected');
     },
 
-    /** Dropped when there's no connection. */
-    send: (op: number, data: unknown) => connection?.send(op, data),
+    /** Like after the computer slept, when nobody told us that the network was gone. */
+    checkConnection,
+
+    /** Dropped while there's no session. What has to be sent again for a new one belongs in a `READY` listener. */
+    send: (op: number, data: unknown) => {
+      if (isEstablished) {
+        connection?.send(op, data);
+      }
+    },
   };
 };
 

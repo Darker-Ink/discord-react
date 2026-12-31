@@ -1,4 +1,4 @@
-import { ErrorCode } from './errorCodes';
+import { ErrorCode } from '@core/constants';
 
 /** A field's errors, or more fields. */
 interface FieldErrors {

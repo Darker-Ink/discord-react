@@ -1,12 +1,13 @@
 import { MessageType } from 'discord-api-types/v10';
+import { DIRECT_MESSAGES, ReadStateType } from '@core/constants';
 import type { AppDispatcher } from '@core/events';
 import { isNewer, isPrivateChannel } from '@core/lib';
-import { ReadStateType, type GatewayReadState, type Message } from '@core/types';
+import type { GatewayReadState, Message } from '@core/types';
 import { isChannelMuted, isMentioned } from '@core/unreads';
 import type { createChannelsStore } from './channels';
 import { createEventStore } from './createEventStore';
 import type { createCurrentUserStore } from './currentUser';
-import { DIRECT_MESSAGES, type createGuildSettingsStore } from './guildSettings';
+import type { createGuildSettingsStore } from './guildSettings';
 import type { createMembersStore } from './members';
 import { isBlockedOrIgnored, type createRelationshipsStore } from './relationships';
 

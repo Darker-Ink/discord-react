@@ -1,19 +1,18 @@
-import { ChannelType } from 'discord-api-types/v10';
+import {
+  ChannelType,
+  PRIVATE_CHANNEL_TYPES,
+  TEXT_CHANNEL_TYPES,
+  THREAD_TYPES,
+  VOCAL_CHANNEL_TYPES,
+} from '@core/constants';
 import type { Channel } from '@core/types';
 
-const THREADS = new Set([ChannelType.AnnouncementThread, ChannelType.PublicThread, ChannelType.PrivateThread]);
-const PRIVATE = new Set([ChannelType.DM, ChannelType.GroupDM]);
-const VOCAL = new Set([ChannelType.GuildVoice, ChannelType.GuildStageVoice]);
+export const isThread = ({ type }: Channel) => THREAD_TYPES.has(type);
 
-/** Channels that show messages when they're opened. */
-const TEXT = new Set([...THREADS, ...PRIVATE, ...VOCAL, ChannelType.GuildText, ChannelType.GuildAnnouncement]);
+export const isPrivateChannel = ({ type }: Channel) => PRIVATE_CHANNEL_TYPES.has(type);
 
-export const isThread = ({ type }: Channel) => THREADS.has(type);
+export const isVocal = ({ type }: Channel) => VOCAL_CHANNEL_TYPES.has(type);
 
-export const isPrivateChannel = ({ type }: Channel) => PRIVATE.has(type);
-
-export const isVocal = ({ type }: Channel) => VOCAL.has(type);
-
-export const isTextBased = ({ type }: Channel) => TEXT.has(type);
+export const isTextBased = ({ type }: Channel) => TEXT_CHANNEL_TYPES.has(type);
 
 export const isCategory = ({ type }: Channel) => type === ChannelType.GuildCategory;

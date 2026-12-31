@@ -1,12 +1,5 @@
+import { NitroType } from '@core/constants';
 import type { User } from '@core/types';
-
-/** `premium_type` of an account. Classic is what Nitro was at first, some people still have it. */
-export const NitroType = {
-  None: 0,
-  Classic: 1,
-  Nitro: 2,
-  Basic: 3,
-} as const;
 
 const ANY_NITRO: number[] = [NitroType.Classic, NitroType.Nitro, NitroType.Basic];
 const FULL_NITRO: number[] = [NitroType.Nitro];

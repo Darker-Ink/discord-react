@@ -1,5 +1,6 @@
+import { RelationshipType } from '@core/constants';
 import { keyById, omit, updateKey } from '@core/lib';
-import { RelationshipType, type Relationship } from '@core/types';
+import type { Relationship } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 export interface RelationshipsState {

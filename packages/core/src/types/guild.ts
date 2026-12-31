@@ -4,6 +4,7 @@ import type {
   APIGuildMember,
   APIGuildScheduledEvent,
   APIRole,
+  APIStageInstance,
   APISticker,
   APIVoiceState,
 } from 'discord-api-types/v10';
@@ -31,3 +32,26 @@ export type Role = APIRole;
 export type VoiceState = APIVoiceState;
 
 export type ScheduledEvent = APIGuildScheduledEvent;
+
+export type StageInstance = APIStageInstance;
+
+/** An app that people use together in a voice channel. */
+export interface ActivityInstance {
+  application_id: string;
+  instance_id: string;
+  launch_id: string;
+  location: { id: string; kind: string; channel_id?: string; guild_id?: string | null };
+  participants?: { user_id: string; session_id: string; nonce?: string }[];
+}
+
+/** The user's own request to join a server that asks for one. */
+export interface GuildJoinRequest {
+  guild_id: string;
+  user_id: string;
+  application_status: string;
+  created_at?: string | null;
+  last_seen?: string | null;
+  rejection_reason?: string | null;
+  join_request_id?: string;
+  id?: string;
+}

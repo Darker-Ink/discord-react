@@ -1,12 +1,3 @@
-export const ReadStateType = {
-  Channel: 0,
-  GuildEvent: 1,
-  NotificationCenter: 2,
-  GuildHome: 3,
-  GuildOnboardingQuestion: 4,
-  MessageRequests: 5,
-} as const;
-
 /** As the gateway sends it. */
 export interface GatewayReadState {
   id: string;

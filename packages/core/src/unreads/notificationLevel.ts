@@ -1,13 +1,6 @@
+import { ChannelOverrideFlags, GuildSettingsFlags, NotificationLevel } from '@core/constants';
 import { isPrivateChannel, isThread } from '@core/lib';
-import {
-  ChannelOverrideFlags,
-  GuildSettingsFlags,
-  NotificationLevel,
-  type Channel,
-  type ChannelOverride,
-  type Guild,
-  type GuildSettings,
-} from '@core/types';
+import type { Channel, ChannelOverride, Guild, GuildSettings } from '@core/types';
 import { getOverride } from './muted';
 
 const isSet = (level: number | undefined) => level !== undefined && level !== NotificationLevel.Inherit;

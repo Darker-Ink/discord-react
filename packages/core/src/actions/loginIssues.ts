@@ -1,4 +1,5 @@
-import { APIError, ErrorCode } from '@core/rest';
+import { ErrorCode } from '@core/constants';
+import { APIError } from '@core/rest';
 
 /** Things that stop a login with the right password. */
 export type LoginIssue = 'disabled' | 'scheduled-for-deletion' | 'phone-verification' | 'suspended';

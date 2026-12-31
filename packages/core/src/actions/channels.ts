@@ -1,8 +1,9 @@
+import { ChannelType } from '@core/constants';
 import { needsRead } from '@core/unreads';
 import { getDaysSinceEpoch, isNewer } from '@core/lib';
 import type { RawChannel } from '@core/gateway/normalize';
 import { createPingCheck } from '@core/stores/readStates';
-import { ChannelType, type Channel, type Message } from '@core/types';
+import type { Channel, Message } from '@core/types';
 import type { ActionContext } from './context';
 
 /** Others see someone type for 10 seconds, so this keeps it going. */

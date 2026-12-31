@@ -1,4 +1,4 @@
-import { Opcode } from '@core/gateway';
+import { Opcode } from '@core/constants';
 import type { ActionContext } from './context';
 
 /** The first and last row. */

@@ -1,13 +1,18 @@
 import type { APIEmoji, APIRole, APISticker } from 'discord-api-types/v10';
 import type {
+  ActivityInstance,
   Channel,
+  ConnectedAccount,
   GatewayReadState,
+  GuildJoinRequest,
   GuildProperties,
   GuildSettings,
   Member,
   Presence,
   Relationship,
   ScheduledEvent,
+  Session,
+  StageInstance,
   User,
   VoiceState,
 } from '@core/types';
@@ -40,6 +45,12 @@ export interface RawGuild {
   presences?: RawPresence[];
   voice_states?: VoiceState[];
   guild_scheduled_events?: ScheduledEvent[];
+  stage_instances?: StageInstance[];
+  activity_instances?: ActivityInstance[];
+  premium_subscription_count?: number;
+
+  /** False when some of the threads were left out, because the client isn't subscribed to them. */
+  has_threads_subscription?: boolean;
 }
 
 export interface RawReady {
@@ -54,10 +65,28 @@ export interface RawReady {
   relationships: Relationship[];
   session_id: string;
   auth_token?: string;
+  sessions?: Session[];
+  connected_accounts?: ConnectedAccount[];
+  friend_suggestion_count?: number;
+
+  /** What the user has to do before they can go on, like verifying their email. */
+  required_action?: string | null;
+
+  country_code?: string;
+  auth?: { authenticator_types?: number[] };
+  notification_settings?: { flags?: number };
+  guild_join_requests?: GuildJoinRequest[];
+  explicit_content_scan_version?: number;
 }
 
 export interface RawReadySupplemental {
-  guilds: { id: string; voice_states?: VoiceState[] }[];
+  guilds: {
+    id: string;
+    unavailable?: boolean;
+    voice_states?: VoiceState[];
+    activity_instances?: ActivityInstance[];
+  }[];
+
   merged_members?: RawMember[][];
   merged_presences?: { friends?: RawPresence[]; guilds?: RawPresence[][] };
   lazy_private_channels?: RawChannel[];

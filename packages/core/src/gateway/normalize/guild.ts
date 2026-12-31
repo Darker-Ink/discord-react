@@ -1,4 +1,14 @@
-import type { Channel, Guild, Member, Presence, ScheduledEvent, User, VoiceState } from '@core/types';
+import type {
+  ActivityInstance,
+  Channel,
+  Guild,
+  Member,
+  Presence,
+  ScheduledEvent,
+  StageInstance,
+  User,
+  VoiceState,
+} from '@core/types';
 import { keyById } from '@core/lib';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
 import type { RawGuild, RawMember } from './rawTypes';
@@ -15,6 +25,11 @@ export interface GuildBundle {
   users: User[];
   voiceStates: VoiceState[];
   scheduledEvents: ScheduledEvent[];
+  stageInstances: StageInstance[];
+  activityInstances: ActivityInstance[];
+
+  /** False when some of the threads are missing. They come after subscribing to the server. */
+  hasAllThreads: boolean;
 }
 
 export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): GuildBundle => {
@@ -25,6 +40,7 @@ export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): G
       ...raw.properties,
       joined_at: raw.joined_at,
       member_count: raw.member_count,
+      premium_subscription_count: raw.premium_subscription_count ?? raw.properties.premium_subscription_count,
       roles: keyById(raw.roles),
       emojis: raw.emojis,
       stickers: raw.stickers,
@@ -36,5 +52,8 @@ export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): G
     users: getUsers(members),
     voiceStates: raw.voice_states ?? [],
     scheduledEvents: raw.guild_scheduled_events ?? [],
+    stageInstances: raw.stage_instances ?? [],
+    activityInstances: raw.activity_instances ?? [],
+    hasAllThreads: raw.has_threads_subscription === true,
   };
 };

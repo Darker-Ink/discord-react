@@ -1,8 +1,7 @@
+import { LONGEST_TIMEOUT } from '@core/constants';
 import type { GuildSettings, Mutable } from '@core/types';
 import { isMuted } from '@core/unreads';
 import type { ActionContext } from './context';
-
-const LONGEST_TIMEOUT = 2 ** 31 - 1;
 
 const getEnd = ({ muted, mute_config: config }: Mutable) => {
   return muted && config?.end_time ? Date.parse(config.end_time) : Infinity;

@@ -1,5 +1,6 @@
+import { ScheduledEventStatus } from '@core/constants';
 import { keyById, omit } from '@core/lib';
-import { ScheduledEventStatus, type ScheduledEvent } from '@core/types';
+import type { ScheduledEvent } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 export interface ScheduledEventsState {

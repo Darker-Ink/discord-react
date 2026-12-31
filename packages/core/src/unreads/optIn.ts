@@ -1,5 +1,6 @@
+import { ChannelOverrideFlags, GuildSettingsFlags } from '@core/constants';
 import { isThread } from '@core/lib';
-import { ChannelOverrideFlags, GuildSettingsFlags, type Channel, type GuildSettings } from '@core/types';
+import type { Channel, GuildSettings } from '@core/types';
 import { getOverride } from './muted';
 
 /** Whether the user only sees the channels they picked. Communities can have it. */

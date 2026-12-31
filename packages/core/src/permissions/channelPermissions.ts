@@ -1,13 +1,12 @@
-import { OverwriteType, PermissionFlagsBits, type APIOverwrite } from 'discord-api-types/v10';
+import { OverwriteType, type APIOverwrite } from 'discord-api-types/v10';
+import { Permissions } from '@core/constants';
 import { isVocal } from '@core/lib';
 import type { Channel, Guild, Member } from '@core/types';
 
-export { PermissionFlagsBits as Permissions } from 'discord-api-types/v10';
-
-const ALL = Object.values(PermissionFlagsBits).reduce((all, bit) => all | bit, 0n);
+const ALL = Object.values(Permissions).reduce((all, bit) => all | bit, 0n);
 
 /** What's left while someone is timed out. */
-const TIMED_OUT = PermissionFlagsBits.ViewChannel | PermissionFlagsBits.ReadMessageHistory;
+const TIMED_OUT = Permissions.ViewChannel | Permissions.ReadMessageHistory;
 
 const isTimedOut = ({ communication_disabled_until: until }: Member) =>
   Boolean(until) && Date.parse(until!) > Date.now();
@@ -22,7 +21,7 @@ export const getGuildPermissions = (guild: Guild, member: Member | undefined, us
   const roleIds = [guild.id, ...(member?.roles ?? [])];
   const permissions = roleIds.reduce((all, id) => all | BigInt(guild.roles[id]?.permissions ?? 0), 0n);
 
-  return permissions & PermissionFlagsBits.Administrator ? ALL : permissions;
+  return permissions & Permissions.Administrator ? ALL : permissions;
 };
 
 interface Subject {
@@ -83,13 +82,13 @@ export const getChannelPermissions = (guild: Guild, channel: Channel, member: Me
 };
 
 export const canViewChannel = (guild: Guild, channel: Channel, member: Member | undefined, userId: string) => {
-  return Boolean(getChannelPermissions(guild, channel, member, userId) & PermissionFlagsBits.ViewChannel);
+  return Boolean(getChannelPermissions(guild, channel, member, userId) & Permissions.ViewChannel);
 };
 
 /** Channels that not everyone can see, or join, get a lock on their icon. */
 export const isRestricted = (guild: Guild, channel: Channel) => {
   const everyone = channel.permission_overwrites?.find(({ id }) => id === guild.id);
-  const needed = PermissionFlagsBits.ViewChannel | (isVocal(channel) ? PermissionFlagsBits.Connect : 0n);
+  const needed = Permissions.ViewChannel | (isVocal(channel) ? Permissions.Connect : 0n);
 
   return Boolean(BigInt(everyone?.deny ?? 0) & needed);
 };

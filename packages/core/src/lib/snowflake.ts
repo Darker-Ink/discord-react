@@ -1,5 +1,4 @@
-const DISCORD_EPOCH = 1_420_070_400_000;
-const DAY = 24 * 60 * 60 * 1000;
+import { DAY, DISCORD_EPOCH } from '@core/constants';
 
 let increment = 0n;
 

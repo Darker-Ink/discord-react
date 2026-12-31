@@ -31,15 +31,6 @@ export interface Activity {
   emoji?: { id?: string | null; name: string; animated?: boolean } | null;
 }
 
-export const RelationshipType = {
-  None: 0,
-  Friend: 1,
-  Blocked: 2,
-  IncomingRequest: 3,
-  OutgoingRequest: 4,
-  Implicit: 5,
-} as const;
-
 export interface Relationship {
   /** The other user's id. */
   id: string;

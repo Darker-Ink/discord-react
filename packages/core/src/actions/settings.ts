@@ -1,5 +1,5 @@
 import { PreloadedUserSettings_TextAndImagesSettings as TextAndImages } from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
-import { Opcode } from '@core/gateway';
+import { Opcode } from '@core/constants';
 import type { Status } from '@core/types';
 import {
   encodeUserSettings,

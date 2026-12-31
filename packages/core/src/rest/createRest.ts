@@ -1,5 +1,6 @@
+import { API_VERSION } from '@core/constants';
 import { encodeProperties, type ClientProperties } from '@core/clientProperties';
-import { API_VERSION, type Endpoints } from '@core/endpoints';
+import type { Endpoints } from '@core/endpoints';
 import { APIError, isInvalidToken, type APIErrorBody } from './apiError';
 import { getCaptchaChallenge, getCaptchaHeaders, type CaptchaHandler } from './captcha';
 import { createRateLimits } from './rateLimits';

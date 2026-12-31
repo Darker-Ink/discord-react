@@ -1,4 +1,4 @@
-import { RelationshipType } from '@core/types';
+import { RelationshipType } from '@core/constants';
 import type { ActionContext } from './context';
 
 export const createRelationshipActions = ({ rest }: ActionContext) => {

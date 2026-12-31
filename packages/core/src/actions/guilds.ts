@@ -1,6 +1,6 @@
-import { Opcode } from '@core/gateway';
+import { GuildSettingsFlags, NotificationLevel, Opcode } from '@core/constants';
 import { getOverride } from '@core/unreads';
-import { GuildSettingsFlags, NotificationLevel, type ChannelOverride, type GuildSettings } from '@core/types';
+import type { ChannelOverride, GuildSettings } from '@core/types';
 import type { ActionContext } from './context';
 import { createMute } from './createMute';
 

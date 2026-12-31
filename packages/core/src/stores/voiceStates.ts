@@ -1,14 +1,12 @@
+import { ME } from '@core/constants';
 import { omit } from '@core/lib';
 import type { VoiceState } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 export interface VoiceStatesState {
-  /** Server id, then user id. Someone who isn't in here isn't in a voice channel. */
+  /** Server id, or `ME` for calls in DMs, then user id. Someone who isn't in here isn't in a voice channel. */
   voiceStates: Record<string, Record<string, VoiceState>>;
 }
-
-/** Calls in DMs have no server. */
-const NO_GUILD = '@me';
 
 const keyByUser = (states: VoiceState[]) => Object.fromEntries(states.map((state) => [state.user_id, state]));
 
@@ -32,7 +30,7 @@ export const createVoiceStatesStore = createEventStore<VoiceStatesState>({
     },
 
     VOICE_STATE_UPDATE: ({ voiceStates }, update) => {
-      const guildId = update.guild_id ?? NO_GUILD;
+      const guildId = update.guild_id ?? ME;
       const states = voiceStates[guildId] ?? {};
 
       return {
