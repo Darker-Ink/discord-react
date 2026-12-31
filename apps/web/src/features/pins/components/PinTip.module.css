@@ -1,0 +1,9 @@
+.tip {
+  padding: 26px 16px;
+  background: var(--background-mod-subtle);
+  text-align: center;
+}
+
+.text {
+  line-height: 16px;
+}

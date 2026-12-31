@@ -1,0 +1,16 @@
+.avatar {
+  flex: none;
+  margin-inline-end: 8px;
+}
+
+.label {
+  margin-inline-end: 4px;
+}
+
+.name {
+  flex: none;
+  max-width: 150px;
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+}

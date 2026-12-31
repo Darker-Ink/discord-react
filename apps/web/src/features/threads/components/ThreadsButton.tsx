@@ -1,0 +1,37 @@
+import { HeaderBar, Popout, ThreadIcon } from 'discord-mana';
+import { useRef } from 'react';
+import { useChannel } from '@/shared/hooks/useEntities';
+import { ThreadBrowser } from './ThreadBrowser';
+
+const LABEL = 'Threads';
+
+/** The button in the channel header that shows the channel's threads. */
+export const ThreadsButton = ({ channelId }: { channelId: string }) => {
+  const buttonRef = useRef<HTMLElement>(null);
+  const channel = useChannel(channelId);
+
+  return (
+    <Popout
+      targetElementRef={buttonRef}
+      position="bottom"
+      align="right"
+      animation={Popout.Animation.NONE}
+      autoInvert={false}
+      clickTrap
+      renderPopout={({ closePopout }) => channel && <ThreadBrowser channel={channel} onClose={closePopout} />}
+    >
+      {(props, { isShown }) => (
+        <HeaderBar.Icon
+          {...props}
+          ref={buttonRef}
+          icon={ThreadIcon}
+          selected={isShown}
+          tooltip={isShown ? null : LABEL}
+          aria-label={LABEL}
+          aria-haspopup="dialog"
+          aria-expanded={isShown}
+        />
+      )}
+    </Popout>
+  );
+};

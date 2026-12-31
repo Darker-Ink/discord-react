@@ -1,0 +1,47 @@
+.popout {
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  min-height: 200px;
+  max-height: 80vh;
+  border-radius: var(--radius-sm);
+  background: var(--background-surface-high);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.icon {
+  color: var(--interactive-text-default);
+}
+
+.messages {
+  padding-block-start: 8px;
+  padding-inline-start: 8px;
+}
+
+.loading {
+  margin-block: 120px;
+}
+
+.loadingMore {
+  margin-block: var(--space-32);
+}
+
+.more {
+  margin-block-start: 8px;
+  padding-block-end: 16px;
+  padding-inline: 16px;
+}
+
+.failed {
+  padding: 32px 16px;
+  text-align: center;
+}

@@ -1,0 +1,42 @@
+import { HeaderBar, PinIcon, Popout } from 'discord-mana';
+import { useRef } from 'react';
+import { useHasUnreadPins } from '@/features/pins/hooks/useHasUnreadPins';
+import { useChannel } from '@/shared/hooks/useEntities';
+import { PinsPopout } from './PinsPopout';
+
+const LABEL = 'Pinned Messages';
+
+/** The button in the channel header that shows the pinned messages. */
+export const PinsButton = ({ channelId }: { channelId: string }) => {
+  const buttonRef = useRef<HTMLElement>(null);
+  const channel = useChannel(channelId);
+  const hasUnread = useHasUnreadPins(channelId);
+
+  return (
+    <Popout
+      targetElementRef={buttonRef}
+      position="bottom"
+      align="right"
+      animation={Popout.Animation.NONE}
+      autoInvert={false}
+      clickTrap
+      ignoreModalClicks
+      renderPopout={({ closePopout }) => channel && <PinsPopout channel={channel} onClose={closePopout} />}
+    >
+      {(props, { isShown }) => (
+        <HeaderBar.Icon
+          {...props}
+          ref={buttonRef}
+          icon={PinIcon}
+          iconSize={20}
+          selected={isShown}
+          badge={hasUnread ? { type: 'unread', position: 'bottom' } : null}
+          tooltip={isShown ? null : LABEL}
+          aria-label={LABEL}
+          aria-haspopup="dialog"
+          aria-expanded={isShown}
+        />
+      )}
+    </Popout>
+  );
+};

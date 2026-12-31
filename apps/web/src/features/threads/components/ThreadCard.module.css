@@ -1,0 +1,17 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 72px;
+  margin-block-end: 8px;
+  padding: 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--background-surface-higher);
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--border-normal);
+  background: var(--background-surface-highest);
+}

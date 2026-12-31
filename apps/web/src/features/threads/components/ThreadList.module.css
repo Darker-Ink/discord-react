@@ -1,0 +1,22 @@
+.list {
+  padding-inline: 16px;
+}
+
+.found {
+  padding-block: 16px 8px;
+  padding-inline: 16px;
+}
+
+.loading {
+  margin-block: 64px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin-block: 8px;
+  color: var(--text-default);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}

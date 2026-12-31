@@ -1,0 +1,23 @@
+.line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bullet {
+  padding-inline: 8px;
+  color: var(--background-mod-muted);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--background-base-lowest);
+}
