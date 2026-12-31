@@ -1,0 +1,72 @@
+import { useState } from 'react';
+import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import { useSubmit } from '@/features/modals';
+import type { ChannelSummary } from '@/shared/lib/channels';
+import { setVoiceStatus } from '@/features/channels/lib/actions';
+import styles from './VoiceStatusModal.module.css';
+
+const MAX_LENGTH = 500;
+const SHOW_COUNT_AFTER = 250;
+
+interface VoiceStatusModalProps extends ModalRenderProps {
+  channel: ChannelSummary;
+
+  /** The one it has now. */
+  status?: string;
+
+  /** Servers whose emoji can be used. */
+  emojiGuilds?: EmojiPickerGuild[];
+}
+
+/** Says what a voice channel is about, for as long as someone is in it. */
+export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, ...props }: VoiceStatusModalProps) => {
+  const [value, setValue] = useState(status);
+  const isTooLong = value.length > MAX_LENGTH;
+
+  const save = () => (value === status ? undefined : setVoiceStatus(channel.id, value));
+  const { submit, isPending, error } = useSubmit(save, onClose);
+
+  return (
+    <ExpressiveModal
+      {...props}
+      onClose={onClose}
+      title="What are we chatting about?"
+      subtitle="Let others know what you're up to in the voice channel!"
+      actions={[
+        { text: 'Cancel', variant: 'secondary', onClick: onClose },
+        {
+          text: 'Set Status',
+          variant: 'primary',
+          autoFocus: false,
+          loading: isPending,
+          disabled: isTooLong,
+          onClick: () => void submit(),
+        },
+      ]}
+    >
+      <Field label="Status" errorMessage={error}>
+        <ChannelTextArea
+          type="VOICE_CHANNEL_STATUS"
+          innerClassName={styles.input}
+          characterCountClassName={styles.characterCount}
+          guildId={channel.guild_id}
+          channelId={channel.id}
+          emojiPickerProps={{ guilds: emojiGuilds }}
+          placeholder={`Status for ${channel.name}`}
+          allowNewLines={false}
+          maxCharacterCount={MAX_LENGTH}
+          showRemainingCharsAfterCount={SHOW_COUNT_AFTER}
+          value={value}
+          onChange={setValue}
+          onSubmit={async () => {
+            if (!isTooLong) {
+              await submit();
+            }
+
+            return { shouldClear: false, shouldRefocus: true };
+          }}
+        />
+      </Field>
+    </ExpressiveModal>
+  );
+};

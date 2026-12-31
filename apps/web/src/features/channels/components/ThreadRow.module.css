@@ -1,0 +1,54 @@
+.row {
+  display: flex;
+  box-sizing: border-box;
+  height: 72px;
+  margin-bottom: var(--space-8);
+  padding: 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-surface-higher);
+  cursor: pointer;
+}
+
+.row:hover {
+  border-color: var(--border-normal);
+  background-color: var(--background-surface-highest);
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+
+.names,
+.activity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.parent {
+  flex-shrink: 0;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.author {
+  flex-shrink: 0;
+  max-width: 150px;
+}
+
+.message {
+  min-width: 0;
+}
+
+.time {
+  flex-shrink: 0;
+}
+
+.members {
+  flex-shrink: 0;
+  margin-inline-start: var(--space-16);
+}

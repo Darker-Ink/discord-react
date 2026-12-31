@@ -1,0 +1,8 @@
+.input {
+  max-height: 80px;
+  background: var(--input-background-default);
+}
+
+.characterCount {
+  bottom: 6px;
+}

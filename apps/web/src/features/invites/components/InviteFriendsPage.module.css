@@ -1,0 +1,20 @@
+.warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+.warningIcon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  color: var(--icon-feedback-warning);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}

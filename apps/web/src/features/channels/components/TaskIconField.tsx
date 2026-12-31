@@ -1,0 +1,148 @@
+import { useId, useRef, useState, type ChangeEvent } from 'react';
+import {
+  Emoji,
+  EmojiIntention,
+  Heading,
+  IconButton,
+  ImagePlusIcon,
+  Menu,
+  MenuItem,
+  PencilIcon,
+  Popout,
+  ReactionIcon,
+  Text,
+  TrashIcon,
+  UploadIcon,
+  type EmojiPickerGuild,
+} from 'discord-mana';
+import { EmojiPopout } from '@/shared/components/EmojiButton';
+import { readDataUri } from '@/shared/lib/readDataUri';
+import type { NewMemberTask } from '@/features/channels/lib/newMemberTasks';
+import styles from './TaskIconField.module.css';
+
+type TaskIcon = Pick<NewMemberTask, 'emoji' | 'icon'>;
+
+interface TaskIconFieldProps {
+  value: TaskIcon;
+  onChange: (value: TaskIcon) => void;
+  guildId: string;
+  emojiGuilds?: EmojiPickerGuild[];
+}
+
+/** The picture of a task: an emoji or an uploaded image. */
+export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIconFieldProps) => {
+  const titleId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [isPickingEmoji, setPickingEmoji] = useState(false);
+  const { emoji, icon } = value;
+  const hasIcon = Boolean(emoji || icon);
+
+  const upload = async ({ currentTarget: input }: ChangeEvent<HTMLInputElement>) => {
+    const file = input.files?.[0];
+
+    // Without this, picking the same file again does nothing.
+    input.value = '';
+
+    if (file) {
+      onChange({ icon: await readDataUri(file), emoji: null });
+    }
+  };
+
+  const clear = () => {
+    onChange({ icon: null, emoji: null });
+    buttonRef.current?.focus();
+  };
+
+  const renderMenu = (closePopout: () => void) => (
+    <Menu navId="task-icon" aria-label="Actions" onClose={closePopout}>
+      <MenuItem
+        id="emoji"
+        label="Choose Emoji"
+        leadingAccessory={{ type: 'icon', icon: ReactionIcon }}
+        action={() => setPickingEmoji(true)}
+      />
+
+      <MenuItem
+        id="upload"
+        label="Upload Icon"
+        leadingAccessory={{ type: 'icon', icon: UploadIcon }}
+        action={() => fileRef.current?.click()}
+      />
+
+      {hasIcon && (
+        <MenuItem
+          id="clear"
+          color="danger"
+          label="Remove Image"
+          leadingAccessory={{ type: 'icon', icon: TrashIcon }}
+          action={clear}
+        />
+      )}
+    </Menu>
+  );
+
+  return (
+    <div className={styles.field}>
+      <div>
+        <Heading id={titleId} variant="heading-sm/semibold" color="text-strong">
+          Upload a custom thumbnail
+        </Heading>
+
+        <Text variant="body-xs/medium" color="text-muted">
+          72x72 minimum. 1:1 aspect ratio. PNG, JPG
+        </Text>
+      </div>
+
+      <Popout
+        targetElementRef={buttonRef}
+        position="bottom"
+        renderPopout={({ closePopout }) => renderMenu(() => closePopout())}
+      >
+        {(trigger) => (
+          <div className={hasIcon ? styles.icon : undefined}>
+            {icon && <img className={styles.image} src={icon} alt="" />}
+
+            {emoji && (
+              <Emoji
+                className={styles.emoji}
+                emojiId={emoji.id}
+                emojiName={emoji.name}
+                animated={emoji.animated}
+                size="jumbo"
+              />
+            )}
+
+            <div className={hasIcon ? styles.editButton : undefined}>
+              <IconButton
+                {...trigger}
+                buttonRef={buttonRef}
+                type="button"
+                aria-label={hasIcon ? 'Edit' : 'Select'}
+                aria-describedby={titleId}
+                aria-haspopup="menu"
+                variant={hasIcon ? 'overlay-secondary' : 'secondary'}
+                size={hasIcon ? 'sm' : 'md'}
+                icon={hasIcon ? PencilIcon : ImagePlusIcon}
+              />
+            </div>
+          </div>
+        )}
+      </Popout>
+
+      <EmojiPopout
+        targetRef={buttonRef}
+        position="top"
+        align="right"
+        shouldShow={isPickingEmoji}
+        onRequestClose={() => setPickingEmoji(false)}
+        pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
+        guildId={guildId}
+        guilds={emojiGuilds}
+        onSelect={({ id, name, animated }) => onChange({ icon: null, emoji: { id, name, animated } })}
+      />
+
+      <input ref={fileRef} type="file" hidden accept=".jpg,.jpeg,.png" onChange={(event) => void upload(event)} />
+    </div>
+  );
+};

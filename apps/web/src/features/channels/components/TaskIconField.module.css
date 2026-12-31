@@ -1,0 +1,45 @@
+.field {
+  display: flex;
+  justify-content: space-between;
+}
+
+.icon {
+  position: relative;
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  background-color: var(--background-mod-subtle);
+  transition: background-color 0.2s ease-out;
+}
+
+.icon:hover,
+.icon:focus-within {
+  background-color: var(--background-mod-normal);
+}
+
+.image {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.emoji {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: var(--space-4);
+}
+
+.editButton {
+  position: absolute;
+  top: var(--space-8);
+  inset-inline-end: var(--space-8);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.icon:hover .editButton,
+.icon:focus-within .editButton {
+  opacity: 1;
+}

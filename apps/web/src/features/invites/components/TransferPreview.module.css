@@ -1,0 +1,34 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.arrow {
+  opacity: 0.6;
+  color: var(--interactive-text-default);
+}
+
+.people {
+  display: flex;
+  margin-bottom: var(--space-20);
+}
+
+.from {
+  margin-inline-end: -27px;
+  opacity: 0.3;
+}
+
+.to {
+  position: relative;
+}
+
+.question {
+  text-align: center;
+}
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+}

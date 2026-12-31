@@ -1,0 +1,17 @@
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+}
+
+.linkIcon {
+  flex-shrink: 0;
+}
+
+.separator {
+  margin: 0 var(--space-4);
+}

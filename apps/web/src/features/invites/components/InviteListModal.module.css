@@ -1,0 +1,47 @@
+.table {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-spacing: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-muted);
+}
+
+.table th,
+.table td {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table .inviter {
+  max-width: 140px;
+}
+
+.code {
+  font-family: var(--font-code);
+  opacity: 0.6;
+}
+
+.expiry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-family: var(--font-code);
+}
+
+.message {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-32) 0;
+}

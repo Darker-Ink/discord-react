@@ -1,0 +1,22 @@
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 24px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.belowRows {
+  padding-top: var(--space-12);
+}
+
+.arrow {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.1s linear;
+}
+
+.collapsed {
+  transform: rotate(-90deg);
+}

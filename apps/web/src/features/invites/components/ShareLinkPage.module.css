@@ -1,0 +1,9 @@
+.text {
+  margin-bottom: var(--space-12);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
