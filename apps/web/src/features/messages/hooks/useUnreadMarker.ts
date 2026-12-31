@@ -44,6 +44,13 @@ export const useUnreadMarker = (channelId: string, isReading: boolean) => {
         }
       }),
 
+      // It doesn't have to arrive for that.
+      client.subscribe('MESSAGE_SEND_START', ({ channel_id: id }) => {
+        if (id === channelId) {
+          setMarkerId(null);
+        }
+      }),
+
       client.subscribe('MESSAGE_ACK', ({ channel_id: id, message_id: messageId, manual }) => {
         if (id === channelId && manual) {
           setMarkerId(messageId);
