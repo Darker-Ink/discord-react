@@ -6,6 +6,13 @@
   border: 0;
   border-radius: var(--radius-lg);
   background: none;
+  font: inherit;
   text-align: start;
   cursor: pointer;
+}
+
+.dropTarget {
+  border-radius: var(--radius-md);
+  outline: 1px solid var(--status-positive);
+  background: var(--opacity-green-28);
 }

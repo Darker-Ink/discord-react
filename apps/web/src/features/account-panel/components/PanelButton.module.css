@@ -1,0 +1,16 @@
+.button {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--icon-subtle);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background: var(--control-secondary-background-hover);
+  color: var(--interactive-text-hover);
+}

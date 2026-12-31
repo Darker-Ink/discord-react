@@ -1,10 +1,7 @@
 import clsx from 'clsx';
-import { CircleErrorIcon, GuildIcon, FolderIcon as OpenFolderIcon } from 'discord-mana';
-import { useGuild } from '@/shared/hooks/useEntities';
+import { FolderIcon as OpenFolderIcon } from 'discord-mana';
 import styles from './FolderIcon.module.css';
-
-const SHOWN_SERVERS = 4;
-const ICON_SIZE = 40;
+import { FolderPreview } from './FolderPreview';
 
 interface FolderIconProps {
   guildIds: string[];
@@ -14,24 +11,6 @@ interface FolderIconProps {
   isAnimated: boolean;
 }
 
-const MiniIcon = ({ guildId, isAnimated }: { guildId: string; isAnimated: boolean }) => {
-  const guild = useGuild(guildId);
-
-  return guild ? (
-    <GuildIcon
-      guild={guild}
-      size={GuildIcon.Sizes.MINI}
-      iconSize={ICON_SIZE}
-      animate={isAnimated}
-      className={styles.server}
-    />
-  ) : (
-    <div className={clsx(styles.server, styles.unavailable)}>
-      <CircleErrorIcon size="custom" width="100%" height="100%" color="currentColor" />
-    </div>
-  );
-};
-
 /** A closed folder shows its first servers. The folder comes from above when it opens. */
 export const FolderIcon = ({ guildIds, isOpen, isAnimated }: FolderIconProps) => (
   <div className={styles.window}>
@@ -40,11 +19,7 @@ export const FolderIcon = ({ guildIds, isOpen, isAnimated }: FolderIconProps) =>
         <OpenFolderIcon size="sm" color="currentColor" />
       </div>
 
-      <div className={styles.servers}>
-        {guildIds.slice(0, SHOWN_SERVERS).map((id) => (
-          <MiniIcon key={id} guildId={id} isAnimated={isAnimated} />
-        ))}
-      </div>
+      <FolderPreview guildIds={guildIds} isAnimated={isAnimated} />
     </div>
   </div>
 );

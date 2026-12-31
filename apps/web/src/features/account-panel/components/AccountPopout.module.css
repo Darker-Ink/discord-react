@@ -1,0 +1,20 @@
+/* It lines up with the panel, not with the name that opens it. */
+.popout {
+  margin-inline-start: calc(-1 * var(--space-8));
+}
+
+.popout:hover {
+  --copy-button-opacity: 1;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-4) var(--space-16) var(--space-16);
+}
+
+/* With the room of the scrollbar. */
+:global(.has-webkit-scrollbar) .body {
+  padding-inline-end: var(--space-8);
+}

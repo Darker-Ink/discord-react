@@ -1,0 +1,28 @@
+import { BlobMask, NavItem, type IconProps } from 'discord-mana';
+import type { ComponentType } from 'react';
+import { useHover } from '@/features/guild-list/hooks/useHover';
+import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { ListItem } from './ListItem';
+
+interface ListButtonProps {
+  id: string;
+  icon: ComponentType<IconProps<'color'>>;
+  label: string;
+  onClick?: () => void;
+}
+
+/** A button under the servers. */
+export const ListButton = ({ id, icon: Icon, label, onClick }: ListButtonProps) => {
+  const [isHovered, hoverProps] = useHover();
+  const focusProps = useRovingFocus(id);
+
+  return (
+    <ListItem id={id} isHovered={isHovered} tooltip={label}>
+      <BlobMask>
+        <NavItem {...hoverProps} {...focusProps} aria-label={label} onClick={onClick}>
+          <Icon size="refresh_sm" color="currentColor" />
+        </NavItem>
+      </BlobMask>
+    </ListItem>
+  );
+};

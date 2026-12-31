@@ -17,14 +17,33 @@
   text-align: start;
 }
 
+@keyframes wobble {
+  25% {
+    transform: rotate(2deg);
+  }
+
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* The mark where something would drop: a line next to it, or a dot when it goes together with it. */
 .before::after,
-.after::after {
+.after::after,
+.inside::after {
   content: '';
   position: absolute;
-  inset-inline: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: 1;
+  background: var(--status-positive);
+  box-shadow: 0 0 3px var(--opacity-black-28);
+}
+
+.before::after,
+.after::after {
+  inset-inline-end: var(--space-4);
   height: 4px;
   border-radius: 2px;
-  background: var(--status-positive);
 }
 
 .before::after {
@@ -35,12 +54,27 @@
   inset-block-end: -6px;
 }
 
-.inside .content {
-  border-radius: var(--radius-md);
-  outline: 2px solid var(--status-positive);
-  outline-offset: 2px;
+.inside::after {
+  inset-block-start: 12px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+:global(.full-motion) .inside .content {
+  animation: wobble 0.2s infinite;
+  transform-origin: 50% 30%;
 }
 
 .dragged .content {
-  opacity: 0.4;
+  box-sizing: border-box;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--background-mod-normal);
+}
+
+/* It has to stay there, or the drag would end. */
+.dragged .content > * {
+  margin: -1px;
+  visibility: hidden;
 }

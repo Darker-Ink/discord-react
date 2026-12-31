@@ -5,29 +5,25 @@ import {
   DisplayNameEffectDisplayTypes,
   getNameplate,
   humanizeStatus,
-  IconButton,
   Nameplate,
   NameplatePlacements,
   Popout,
-  SettingsIcon,
   Text,
   UserNameWithEffects,
 } from 'discord-mana';
 import { useRef, useState } from 'react';
-import { useLocation } from 'wouter';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import { getDisplayName } from '@/shared/lib/names';
-import { SETTINGS_PATH } from '@/shared/lib/routes';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
-import { AccountMenu } from './AccountMenu';
 import styles from './AccountPanel.module.css';
+import { AccountPopout } from './AccountPopout';
+import { PanelButtons } from './PanelButtons';
 
 const Account = ({ user }: { user: User }) => {
   const buttonRef = useRef<HTMLElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [, navigate] = useLocation();
   const visibleUser = useVisibleUser(user);
   const { status, activities } = useOwnPresence();
   const name = getDisplayName(user);
@@ -50,9 +46,9 @@ const Account = ({ user }: { user: User }) => {
         targetElementRef={buttonRef}
         position="top"
         align="left"
-        spacing={16}
+        spacing={14}
         animation={Popout.Animation.FADE}
-        renderPopout={({ closePopout }) => <AccountMenu userId={user.id} status={status} onClose={closePopout} />}
+        renderPopout={({ closePopout }) => <AccountPopout user={visibleUser} onClose={closePopout} />}
       >
         {(popoutProps) => (
           <Clickable
@@ -64,7 +60,7 @@ const Account = ({ user }: { user: User }) => {
             <UserAvatar user={visibleUser} status={status} isAnimated={isHovered} />
 
             <div className={styles.names}>
-              <Text className={styles.name} variant="body-sm/medium" color="text-strong">
+              <Text className={styles.name} variant="body-md/medium" color="text-strong">
                 <UserNameWithEffects
                   userName={name}
                   displayNameStyles={user.display_name_styles}
@@ -91,15 +87,7 @@ const Account = ({ user }: { user: User }) => {
         )}
       </Popout>
 
-      <div className={styles.settings}>
-        <IconButton
-          icon={SettingsIcon}
-          variant="icon-only"
-          size="sm"
-          aria-label="Settings"
-          onClick={() => navigate(SETTINGS_PATH)}
-        />
-      </div>
+      <PanelButtons />
     </section>
   );
 };

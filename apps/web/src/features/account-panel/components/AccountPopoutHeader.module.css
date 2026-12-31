@@ -1,0 +1,11 @@
+.header {
+  position: relative;
+  flex: none;
+
+  /* The avatar goes past the banner. */
+  min-height: calc(var(--custom-user-profile-banner-height) + 35px);
+}
+
+:global(.custom-user-profile-theme) .header {
+  min-height: calc(var(--custom-user-profile-banner-height) + 33px);
+}

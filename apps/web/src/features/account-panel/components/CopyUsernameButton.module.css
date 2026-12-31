@@ -1,0 +1,27 @@
+.button {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 5px var(--space-4) 3px;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+
+  /* Only while the mouse is over the popout. */
+  opacity: var(--copy-button-opacity, 0);
+}
+
+:global(.full-motion) .button {
+  transition: opacity 0.2s ease;
+}
+
+.button:focus-visible {
+  opacity: 1;
+}
+
+.button:hover {
+  color: var(--interactive-text-hover);
+}
+
+.button:active {
+  color: var(--interactive-text-active);
+}

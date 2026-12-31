@@ -1,18 +1,49 @@
-import { GuildIcon, Text } from 'discord-mana';
+import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuild } from '@/shared/hooks/useEntities';
 import styles from './TitleBar.module.css';
+import { TitleBarButtons } from './TitleBarButtons';
+
+const PrivateTitle = ({ isChannel }: { isChannel: boolean }) => {
+  const Icon = isChannel ? ClydeIcon : FriendsIcon;
+
+  return (
+    <>
+      <Icon size="sm" className={styles.icon} />
+
+      <Text variant="body-sm/medium" lineClamp={1}>
+        {isChannel ? 'Direct Messages' : 'Friends'}
+      </Text>
+    </>
+  );
+};
+
+const GuildTitle = ({ guildId }: { guildId: string }) => {
+  const guild = useGuild(guildId);
+
+  return (
+    guild && (
+      <>
+        <GuildIcon guild={guild} size={GuildIcon.Sizes.SMOL} active className={styles.icon} aria-hidden />
+
+        <Text variant="body-sm/medium" lineClamp={1}>
+          {guild.name}
+        </Text>
+      </>
+    )
+  );
+};
 
 export const TitleBar = () => {
-  const guild = useGuild(useCurrentRoute().guildId);
+  const { guildId, channelId } = useCurrentRoute();
 
   return (
     <header className={styles.bar}>
-      {guild && <GuildIcon guild={guild} size={GuildIcon.Sizes.MINI} className={styles.icon} aria-hidden />}
+      <div className={styles.title}>
+        {guildId ? <GuildTitle guildId={guildId} /> : <PrivateTitle isChannel={channelId !== null} />}
+      </div>
 
-      <Text variant="body-sm/medium" color="text-default" lineClamp={1}>
-        {guild?.name ?? 'Direct Messages'}
-      </Text>
+      <TitleBarButtons />
     </header>
   );
 };

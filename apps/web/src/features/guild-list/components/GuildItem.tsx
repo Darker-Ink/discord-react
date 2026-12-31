@@ -4,6 +4,7 @@ import { Link } from 'wouter';
 import { useGuildsUnread } from '@/features/guild-list/hooks/useGuildsUnread';
 import { useHover } from '@/features/guild-list/hooks/useHover';
 import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useDropPlace } from '@/features/guild-list/lib/dragStore';
 import { getGuildLabel } from '@/features/guild-list/lib/labels';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';
 import { renderMoveItem } from '@/features/guild-list/lib/renderMoveItem';
@@ -12,6 +13,7 @@ import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { useLastChannel } from '@/shared/lib/lastChannels';
 import { getChannelPath } from '@/shared/lib/routes';
+import { FolderPreview } from './FolderPreview';
 import { GuildTooltip } from './GuildTooltip';
 import { ListItem } from './ListItem';
 
@@ -32,6 +34,7 @@ export const GuildItem = memo(({ guildId, isSelected, onLeave }: GuildItemProps)
   const unread = useGuildsUnread([guildId]);
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(guildId);
+  const isDropTarget = useDropPlace(guildId) === 'inside';
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <GuildMenu guildId={guildId} onClose={onClose}>
@@ -62,8 +65,11 @@ export const GuildItem = memo(({ guildId, isSelected, onLeave }: GuildItemProps)
         tooltip={<GuildTooltip guild={guild} />}
       >
         <BlobMask {...getMentionBadge(unread.mentionCount)}>
+          {isDropTarget && <FolderPreview guildIds={[guildId]} isSmall />}
+
           <NavItem
             {...hoverProps}
+            hidden={isDropTarget}
             {...focusProps}
             tag={Link}
             role="link"

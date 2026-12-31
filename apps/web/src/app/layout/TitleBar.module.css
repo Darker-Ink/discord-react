@@ -1,13 +1,30 @@
 .bar {
   grid-area: title;
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-8);
+  justify-content: flex-end;
   min-width: 0;
-  padding-inline: var(--space-16);
+  padding-inline-end: var(--space-12);
+}
+
+/* In the middle of the window, whatever is next to it. */
+.title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: center;
 }
 
 .icon {
   flex: none;
+}
+
+.buttons {
+  z-index: 1;
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
 }

@@ -36,8 +36,13 @@
 }
 
 .scroller > .items {
-  /* Room for the focus ring, and to scroll the last server above the fade. */
-  padding-block: var(--space-4) calc(var(--space-xs) + var(--fade-height));
+  /* To scroll the last button above the fade. */
+  padding-block-end: calc(var(--space-xs) + var(--fade-height));
+}
+
+/* Room for the focus ring. */
+:global(.keyboard-mode) .scroller > .items:has(> :first-child :focus-visible) {
+  padding-block-start: var(--space-8);
 }
 
 .separator {

@@ -1,0 +1,19 @@
+.button {
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--icon-muted);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--interactive-background-hover);
+  color: var(--interactive-icon-hover);
+}
+
+.button:active {
+  background: var(--interactive-background-active);
+  color: var(--interactive-icon-active);
+}

@@ -1,0 +1,47 @@
+.item:not(:last-child)::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: var(--space-8) var(--space-4);
+  background: var(--user-profile-border);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--user-profile-overlay-background-hover);
+  color: var(--interactive-text-hover);
+}
+
+.row:active {
+  color: var(--interactive-text-active);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.label {
+  flex: 1;
+}
+
+.title {
+  line-height: 16px;
+}
+
+/* The way to the menu is part of it, or it would close. */
+.menu {
+  padding-inline: var(--space-12);
+}

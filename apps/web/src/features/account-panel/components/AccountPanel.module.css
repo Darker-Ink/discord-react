@@ -5,8 +5,9 @@
   align-items: center;
   height: 100%;
   box-sizing: border-box;
-  padding-inline: 8px;
-  border-radius: inherit;
+  margin-inline-start: -1px;
+  padding-inline: var(--space-8) var(--space-12);
+  border-radius: 7px;
 }
 
 .account {
@@ -19,60 +20,61 @@
   padding: 5px var(--space-4);
   border-radius: var(--radius-xs);
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.account:hover,
-.account[aria-expanded='true'] {
+.account:hover {
   background: var(--background-mod-normal);
 }
 
 .names {
   flex: 1;
   min-width: 0;
+  margin-inline-end: var(--space-4);
 }
 
-.name,
+.name {
+  margin-block: -1px 2px;
+  overflow: hidden;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The username takes the place of the status. */
 .details {
+  position: relative;
+  height: 13px;
+  overflow: hidden;
+  color: var(--text-subtle);
+  line-height: 13px;
+}
+
+.status,
+.username {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* The status and the username are under each other, and only one of them fits. */
-.details {
-  height: 16px;
-  color: var(--text-muted);
-}
-
-.status,
-.username {
-  overflow: hidden;
-  height: 16px;
-  text-overflow: ellipsis;
-}
-
 :global(.full-motion) :is(.status, .username) {
-  transition:
-    transform 0.2s ease-out,
-    opacity 0.2s ease-out;
+  transition: 0.22s ease;
+  transition-property: transform, opacity;
 }
 
 .username {
   opacity: 0;
+  transform: translateY(107%);
 }
 
-.account:is(:hover, [aria-expanded='true']) :is(.status, .username) {
-  transform: translateY(-100%);
-}
-
-.account:is(:hover, [aria-expanded='true']) .status {
+.panel:is(:hover, :has([aria-expanded='true'])) .status {
   opacity: 0;
+  transform: translateY(-107%);
 }
 
-.account:is(:hover, [aria-expanded='true']) .username {
+.panel:is(:hover, :has([aria-expanded='true'])) .username {
   opacity: 1;
-}
-
-.settings {
-  z-index: 1;
+  transform: none;
 }

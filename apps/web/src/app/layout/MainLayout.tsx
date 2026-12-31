@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
@@ -20,7 +21,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
         <GuildList />
       </div>
 
-      <div className={styles.channels}>
+      <div className={clsx(styles.channels, guildId && styles.ofServer)}>
         {guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />}
         <SidebarResizer />
       </div>

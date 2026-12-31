@@ -10,6 +10,7 @@ import { GuildItem } from './GuildItem';
 import styles from './GuildList.module.css';
 import { HiddenMentions } from './HiddenMentions';
 import { HomeButton } from './HomeButton';
+import { ListButtons } from './ListButtons';
 import { UnavailableServers } from './UnavailableServers';
 import { UnreadPrivateChannels } from './UnreadPrivateChannels';
 
@@ -46,6 +47,7 @@ export const GuildList = () => {
             </ul>
 
             <UnavailableServers />
+            <ListButtons />
           </div>
         </ScrollerNone>
 

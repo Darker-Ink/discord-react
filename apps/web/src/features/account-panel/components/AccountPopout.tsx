@@ -1,0 +1,60 @@
+import type { User } from '@discord-react/core';
+import {
+  Dialog,
+  ScrollerThin,
+  UserProfileThemeContainer,
+  useProfileAssets,
+  useUserProfileData,
+  type APIPresence,
+} from 'discord-mana';
+import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
+import { ProfileContexts, openFullProfile, useProfileData } from '@/features/user-profile';
+import styles from './AccountPopout.module.css';
+import { AccountPopoutActions } from './AccountPopoutActions';
+import { AccountPopoutHeader } from './AccountPopoutHeader';
+import { AccountPopoutName } from './AccountPopoutName';
+
+const AVATAR_SIZE = 80;
+
+interface AccountPopoutProps {
+  user: User;
+  onClose: () => void;
+}
+
+const Profile = ({ user, onClose }: AccountPopoutProps) => {
+  const presence = useOwnPresence();
+  const profile = useProfileData(user, null);
+  const data = useUserProfileData(user, null, { ...profile, presence: presence as APIPresence });
+  const avatarSrc = useProfileAssets().profileAvatarURL({ user, canAnimate: false, size: AVATAR_SIZE });
+
+  const openProfile = () => {
+    onClose();
+    openFullProfile(user);
+  };
+
+  return (
+    <Dialog aria-label="Manage profile and status" className={styles.popout}>
+      <UserProfileThemeContainer
+        userId={user.id}
+        displayProfile={data.displayProfile}
+        avatarSrc={avatarSrc}
+        themeType="POPOUT"
+        profileFrame={data.profileFrame}
+      >
+        <AccountPopoutHeader data={data} avatarSrc={avatarSrc} onOpenProfile={openProfile} />
+
+        <ScrollerThin fade className={styles.body}>
+          <AccountPopoutName data={data} onOpenProfile={openProfile} />
+          <AccountPopoutActions user={user} status={presence.status} />
+        </ScrollerThin>
+      </UserProfileThemeContainer>
+    </Dialog>
+  );
+};
+
+/** Opens from the user's name in the panel. */
+export const AccountPopout = (props: AccountPopoutProps) => (
+  <ProfileContexts guildId={null}>
+    <Profile {...props} />
+  </ProfileContexts>
+);

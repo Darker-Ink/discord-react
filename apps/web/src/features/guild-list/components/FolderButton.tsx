@@ -1,8 +1,10 @@
+import clsx from 'clsx';
 import { BlobMask, FocusRing } from 'discord-mana';
 import type { KeyboardEvent, Ref } from 'react';
 import { useGuildsUnread } from '@/features/guild-list/hooks/useGuildsUnread';
 import { useHover } from '@/features/guild-list/hooks/useHover';
 import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useDropPlace } from '@/features/guild-list/lib/dragStore';
 import type { FolderEntry } from '@/features/guild-list/lib/entries';
 import { getFolderName } from '@/features/guild-list/lib/folderNames';
 import { getFolderLabel } from '@/features/guild-list/lib/labels';
@@ -31,6 +33,7 @@ export const FolderButton = ({ folder, isOpen, isSelected, serversId, buttonRef 
   const { isUnread, mentionCount } = useGuildsUnread(folder.guildIds);
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(folder.id);
+  const isDropTarget = useDropPlace(folder.id) === 'inside';
   const { openContextMenu, contextMenu } = useContextMenu((props) => <FolderMenu folder={folder} {...props} />);
 
   // An open folder's servers have their own badges.
@@ -62,7 +65,7 @@ export const FolderButton = ({ folder, isOpen, isSelected, serversId, buttonRef 
             ref={buttonRef}
             type="button"
             draggable
-            className={styles.button}
+            className={clsx(styles.button, isDropTarget && !isOpen && styles.dropTarget)}
             aria-label={getFolderLabel(name, mentionCount)}
             aria-expanded={isOpen}
             aria-controls={isOpen ? serversId : undefined}

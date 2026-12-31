@@ -35,6 +35,11 @@
   border-start-start-radius: var(--radius-md);
 }
 
+/* A server's channels go under the edge. */
+.ofServer > nav {
+  margin-inline-start: -1px;
+}
+
 .page {
   grid-area: page;
   display: flex;
@@ -46,6 +51,7 @@
 .panels {
   grid-row: 2;
   grid-column: 1 / 3;
+  position: relative;
   align-self: end;
   z-index: 10;
   height: var(--custom-app-panels-height);
@@ -54,4 +60,18 @@
   border: 1px solid var(--border-muted);
   border-radius: var(--radius-sm);
   background: var(--background-gradient-highest, var(--background-base-low));
+}
+
+/* The edge of the lists stops at the panel. */
+.panels::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 1px);
+  inset-inline: calc(-1px - var(--space-xs));
+  height: var(--space-xs);
+  background: var(--background-base-lowest);
+}
+
+:global(.custom-theme-background) .panels::after {
+  display: none;
 }

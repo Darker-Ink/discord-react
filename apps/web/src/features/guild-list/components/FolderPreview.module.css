@@ -1,0 +1,57 @@
+.servers {
+  --preview-padding: 4px;
+
+  /* Without a color it's invalid, so the fallback is used. */
+  --preview-background: color-mix(in srgb, var(--folder-color), transparent 60%);
+  --mini-icon-size: calc((var(--folder-size) - var(--preview-padding) * 2 - 2px) / 2);
+
+  display: grid;
+  grid-template-columns: repeat(2, var(--mini-icon-size));
+  grid-auto-rows: var(--mini-icon-size);
+  gap: 2px;
+  box-sizing: border-box;
+  height: var(--folder-size);
+  padding: var(--preview-padding);
+  border-radius: var(--radius-lg);
+  background: var(--preview-background, var(--background-mod-subtle));
+}
+
+:global(.custom-theme-background) .servers {
+  background: var(--preview-background, var(--background-mod-strong));
+}
+
+.servers .server {
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-xs);
+}
+
+.servers .server:nth-child(1) {
+  border-start-start-radius: 13px;
+}
+
+.servers .server:nth-child(2) {
+  border-start-end-radius: 13px;
+}
+
+.servers .server:nth-child(3) {
+  border-end-start-radius: 13px;
+}
+
+.servers .server:nth-child(4) {
+  border-end-end-radius: 13px;
+}
+
+.unavailable {
+  padding: 3px;
+  background: var(--background-feedback-mod-critical);
+  color: var(--text-feedback-critical);
+}
+
+/* In place of a server that would become a folder. */
+.small {
+  --folder-size: var(--guildbar-avatar-size);
+  --preview-padding: 3px;
+
+  border-radius: var(--radius-md);
+}

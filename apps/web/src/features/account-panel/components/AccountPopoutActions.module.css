@@ -1,0 +1,17 @@
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.card {
+  margin: 0;
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--user-profile-overlay-background);
+  list-style: none;
+}
+
+:global(.theme-light) .card {
+  border: 1px solid var(--border-muted);
+}

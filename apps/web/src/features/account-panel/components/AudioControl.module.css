@@ -1,0 +1,35 @@
+.control {
+  display: flex;
+  gap: 1px;
+}
+
+.control .toggle {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.control .options {
+  width: 16px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.control:hover > * {
+  background: var(--background-mod-muted);
+}
+
+.control:hover > :hover {
+  background: var(--interactive-background-selected);
+}
+
+.control.off > * {
+  background: var(--opacity-red-12);
+}
+
+.control.off:hover > :hover {
+  background: var(--opacity-red-24);
+}
+
+.off .icon {
+  color: var(--icon-voice-muted);
+}
