@@ -1,14 +1,62 @@
 import { ME } from '@core/constants';
-import { omit } from '@core/lib';
+import { toVoiceState, type RawVoiceState } from '@core/gateway/normalize';
+import { isEqual, omit } from '@core/lib';
 import type { VoiceState } from '@core/types';
 import { createEventStore } from './createEventStore';
 
+/** By user id. Someone is in one voice channel of a server at most, whatever device they're on. */
+export type VoiceStatesByUser = Record<string, VoiceState>;
+
 export interface VoiceStatesState {
   /** Server id, or `ME` for calls in DMs, then user id. Someone who isn't in here isn't in a voice channel. */
-  voiceStates: Record<string, Record<string, VoiceState>>;
+  voiceStates: Record<string, VoiceStatesByUser>;
 }
 
-const keyByUser = (states: VoiceState[]) => Object.fromEntries(states.map((state) => [state.user_id, state]));
+/** Applies changes that came together in one go. People who didn't change stay the same objects. */
+const applyChanges = (states: VoiceStatesByUser, changes: RawVoiceState[], guildId: string | null) => {
+  const next = { ...states };
+  let hasChanged = false;
+
+  for (const change of changes) {
+    const known = next[change.user_id];
+    const state = toVoiceState(change, guildId);
+
+    if (isEqual(known, state ?? undefined)) {
+      continue;
+    }
+
+    hasChanged = true;
+
+    if (state) {
+      next[change.user_id] = state;
+    } else {
+      delete next[change.user_id];
+    }
+  }
+
+  return hasChanged ? next : states;
+};
+
+const updateGuild = (
+  state: VoiceStatesState,
+  guildId: string | null,
+  update: (states: VoiceStatesByUser) => VoiceStatesByUser,
+) => {
+  const key = guildId ?? ME;
+  const known = state.voiceStates[key] ?? {};
+  const next = update(known);
+
+  return next === known ? state : { voiceStates: { ...state.voiceStates, [key]: next } };
+};
+
+/** For channels that are gone. Servers say so with an event for each person too, but calls don't. */
+const emptyChannel = (state: VoiceStatesState, guildId: string | null, channelId: string) => {
+  return updateGuild(state, guildId, (states) => {
+    const left = Object.entries(states).filter(([, { channel_id: id }]) => id === channelId);
+
+    return left.length > 0 ? omit(states, ...left.map(([userId]) => userId)) : states;
+  });
+};
 
 export const createVoiceStatesStore = createEventStore<VoiceStatesState>({
   initialState: { voiceStates: {} },
@@ -16,30 +64,43 @@ export const createVoiceStatesStore = createEventStore<VoiceStatesState>({
     READY: () => ({ voiceStates: {} }),
 
     READY_SUPPLEMENTAL: (_state, { voiceStates }) => ({
-      voiceStates: Object.fromEntries(Object.entries(voiceStates).map(([id, states]) => [id, keyByUser(states)])),
+      voiceStates: Object.fromEntries(
+        Object.entries(voiceStates).map(([guildId, states]) => [guildId, applyChanges({}, states, guildId)]),
+      ),
     }),
 
-    GUILD_CREATE: (state, { guild, voiceStates }) => ({
-      voiceStates: { ...state.voiceStates, [guild.id]: keyByUser(voiceStates) },
+    GUILD_CREATE: ({ voiceStates }, { guild, voiceStates: states }) => ({
+      voiceStates: { ...voiceStates, [guild.id]: applyChanges({}, states, guild.id) },
     }),
 
-    GUILD_DELETE: ({ voiceStates }, { id }) => {
-      const { [id]: _removed, ...others } = voiceStates;
+    GUILD_DELETE: ({ voiceStates }, { id }) => ({ voiceStates: omit(voiceStates, id) }),
 
-      return { voiceStates: others };
+    VOICE_STATE_UPDATE_BATCH: (state, { voice_states: changes }) => {
+      const byGuild = Map.groupBy(changes, ({ guild_id: guildId }) => guildId ?? null);
+
+      return [...byGuild].reduce(
+        (updated, [guildId, guildChanges]) =>
+          updateGuild(updated, guildId, (states) => applyChanges(states, guildChanges, guildId)),
+        state,
+      );
     },
 
-    VOICE_STATE_UPDATE: ({ voiceStates }, update) => {
-      const guildId = update.guild_id ?? ME;
-      const states = voiceStates[guildId] ?? {};
+    PASSIVE_UPDATE_V2: (state, update) => {
+      const { guild_id: guildId, updated_voice_states: changes = [], removed_voice_states: removed = [] } = update;
 
-      return {
-        voiceStates: {
-          ...voiceStates,
-          [guildId]: update.channel_id ? { ...states, [update.user_id]: update } : omit(states, update.user_id),
-        },
-      };
+      return updateGuild(state, guildId, (states) => {
+        const updated = applyChanges(states, changes, guildId);
+
+        return removed.some((userId) => userId in updated) ? omit(updated, ...removed) : updated;
+      });
     },
+
+    CALL_CREATE: (state, { voice_states: changes = [] }) => {
+      return updateGuild(state, null, (states) => applyChanges(states, changes, null));
+    },
+
+    CALL_DELETE: (state, { channel_id: channelId }) => emptyChannel(state, null, channelId),
+    CHANNEL_DELETE: (state, { id, guild_id: guildId = null }) => emptyChannel(state, guildId, id),
 
     LOGOUT: () => ({ voiceStates: {} }),
   },

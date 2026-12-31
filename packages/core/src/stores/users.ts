@@ -82,6 +82,20 @@ export const createUsersStore = createEventStore<UsersState>({
       );
     },
 
+    VOICE_STATE_UPDATE_BATCH: (state, { voice_states: voiceStates }) => {
+      return mergeUsers(
+        state,
+        voiceStates.map(({ member }) => member?.user),
+      );
+    },
+
+    PASSIVE_UPDATE_V2: (state, { updated_members: members = [] }) => {
+      return mergeUsers(
+        state,
+        members.map(({ user }) => user),
+      );
+    },
+
     LOGOUT: () => ({ users: {} }),
   },
 });

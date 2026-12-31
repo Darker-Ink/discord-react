@@ -1,6 +1,6 @@
 import { sortRecipients } from '@core/lib';
-import type { Channel, Member, Presence, User } from '@core/types';
-import type { RawChannel, RawMember, RawPresence } from './rawTypes';
+import type { Channel, Member, Presence, User, VoiceState } from '@core/types';
+import type { RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
 
 /** The people of a DM are kept as ids, their users go to the users store. */
 export const toChannel = ({ recipients, ...channel }: RawChannel, guildId?: string): Channel => {
@@ -25,4 +25,26 @@ export const toPresence = ({ user_id: userId, ...presence }: RawPresence): Prese
 
 export const getUsers = (items: { user?: User; recipients?: User[] }[]) => {
   return items.flatMap(({ user, recipients = [] }) => (user ? [user, ...recipients] : recipients));
+};
+
+/** Null for someone who left. */
+export const toVoiceState = (raw: RawVoiceState, guildId: string | null): VoiceState | null => {
+  const { member: _member, channel_id: channelId, ...state } = raw;
+
+  return channelId === null
+    ? null
+    : {
+        ...state,
+        channel_id: channelId,
+        guild_id: guildId ?? undefined,
+        session_id: state.session_id ?? '',
+        deaf: state.deaf ?? false,
+        mute: state.mute ?? false,
+        self_deaf: state.self_deaf ?? false,
+        self_mute: state.self_mute ?? false,
+        self_stream: state.self_stream ?? false,
+        self_video: state.self_video ?? false,
+        suppress: state.suppress ?? false,
+        request_to_speak_timestamp: state.request_to_speak_timestamp ?? null,
+      };
 };

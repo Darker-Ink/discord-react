@@ -1,5 +1,5 @@
-import type { GuildSettings, VoiceState } from '@core/types';
-import type { RawMember } from '@core/gateway/normalize';
+import type { GuildSettings } from '@core/types';
+import type { RawMember, RawVoiceState } from '@core/gateway/normalize';
 import type { ChannelUnread } from './channels';
 
 export interface MessageAck {
@@ -19,7 +19,7 @@ export interface UnreadEvents {
   PASSIVE_UPDATE_V2: {
     guild_id: string;
     updated_channels: ChannelUnread[];
-    updated_voice_states?: VoiceState[];
+    updated_voice_states?: RawVoiceState[];
     updated_members?: RawMember[];
 
     /** User ids. */

@@ -1,11 +1,11 @@
 import type { AppDispatcher, AppEvents } from '@core/events';
 import { toGuildBundle } from './guild';
-import type { RawGuild, RawReady, RawReadySupplemental } from './rawTypes';
+import type { RawGuild, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 import { normalizeReady, normalizeReadySupplemental } from './ready';
 
-export { toChannel, toMember } from './entities';
+export { toChannel, toMember, toVoiceState } from './entities';
 export type { GuildBundle } from './guild';
-export type { RawChannel, RawMember } from './rawTypes';
+export type { RawChannel, RawMember, RawVoiceState } from './rawTypes';
 export type { ReadyPayload, ReadySupplementalPayload } from './ready';
 
 /** Dispatches a gateway event in the shape the stores use. Most are used as they come. */
@@ -26,6 +26,11 @@ export const normalizeEvent = (dispatcher: AppDispatcher, name: string, data: un
       if (!(data as RawGuild).unavailable) {
         dispatcher.dispatch('GUILD_CREATE', toGuildBundle(data as RawGuild));
       }
+
+      break;
+
+    case 'VOICE_STATE_UPDATE':
+      dispatcher.dispatch('VOICE_STATE_UPDATE_BATCH', { voice_states: [data as RawVoiceState] });
 
       break;
 

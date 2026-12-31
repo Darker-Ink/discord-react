@@ -6,3 +6,4 @@ export * from './message';
 export * from './readState';
 export * from './session';
 export * from './user';
+export * from './voice';

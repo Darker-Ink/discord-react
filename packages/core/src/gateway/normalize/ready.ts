@@ -10,12 +10,11 @@ import type {
   Relationship,
   Session,
   User,
-  VoiceState,
 } from '@core/types';
 import { decodeUserSettings, type UserSettings } from '@core/userSettings';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
 import { toGuildBundle, type GuildBundle } from './guild';
-import type { RawReady, RawReadySupplemental } from './rawTypes';
+import type { RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 
 export interface ReadyPayload {
   user: User;
@@ -65,7 +64,7 @@ export interface ReadySupplementalPayload {
   users: User[];
 
   /** By server id. */
-  voiceStates: Record<string, VoiceState[]>;
+  voiceStates: Record<string, RawVoiceState[]>;
 
   /** By server id. */
   activityInstances: Record<string, ActivityInstance[]>;

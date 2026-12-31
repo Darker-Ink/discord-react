@@ -30,6 +30,10 @@ const addRaw = (state: MembersState, guildId: string, member: RawMember) => {
   return addMembers(state, guildId, [toMember({ ...state.members[guildId]?.[member.user?.id ?? ''], ...member })]);
 };
 
+const addAllRaw = (state: MembersState, guildId: string, added: RawMember[]) => {
+  return added.reduce((updated, member) => addRaw(updated, guildId, member), state);
+};
+
 /** The presence goes to its own store. */
 const toListMember = ({ presence: _presence, ...member }: ListMember) => toMember(member);
 
@@ -73,6 +77,16 @@ export const createMembersStore = createEventStore<MembersState>({
 
     MESSAGE_CREATE: (state, { guild_id: guildId, member, author, webhook_id: webhookId }) => {
       return guildId && member && !webhookId ? addMembers(state, guildId, [{ ...member, user_id: author.id }]) : state;
+    },
+
+    VOICE_STATE_UPDATE_BATCH: (state, { voice_states: voiceStates }) => {
+      return voiceStates.reduce((updated, { guild_id: guildId, member }) => {
+        return guildId && member ? addRaw(updated, guildId, member) : updated;
+      }, state);
+    },
+
+    PASSIVE_UPDATE_V2: (state, { guild_id: guildId, updated_members: members = [] }) => {
+      return addAllRaw(state, guildId, members);
     },
 
     LOGOUT: () => ({ members: {} }),

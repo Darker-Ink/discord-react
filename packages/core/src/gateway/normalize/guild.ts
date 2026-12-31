@@ -7,11 +7,10 @@ import type {
   ScheduledEvent,
   StageInstance,
   User,
-  VoiceState,
 } from '@core/types';
 import { keyById } from '@core/lib';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
-import type { RawGuild, RawMember } from './rawTypes';
+import type { RawGuild, RawMember, RawVoiceState } from './rawTypes';
 
 /** A server with everything that came with it. The stores each take their part. */
 export interface GuildBundle {
@@ -23,7 +22,7 @@ export interface GuildBundle {
   members: Member[];
   presences: Presence[];
   users: User[];
-  voiceStates: VoiceState[];
+  voiceStates: RawVoiceState[];
   scheduledEvents: ScheduledEvent[];
   stageInstances: StageInstance[];
   activityInstances: ActivityInstance[];

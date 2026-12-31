@@ -6,7 +6,6 @@ import type {
   APIRole,
   APIStageInstance,
   APISticker,
-  APIVoiceState,
 } from 'discord-api-types/v10';
 import type { DisplayNameStyles } from './user';
 
@@ -28,8 +27,6 @@ export interface Member extends Omit<APIGuildMember, 'user' | 'deaf' | 'mute' | 
 }
 
 export type Role = APIRole;
-
-export type VoiceState = APIVoiceState;
 
 export type ScheduledEvent = APIGuildScheduledEvent;
 

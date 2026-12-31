@@ -30,6 +30,13 @@ export type RawChannel = Channel & { recipients?: User[] };
 
 export type RawMember = Omit<Member, 'user_id'> & { user?: User; user_id?: string };
 
+/** Without a channel, the user left. Servers leave out what's false in `PASSIVE_UPDATE_V2`. */
+export type RawVoiceState = Partial<Omit<VoiceState, 'user_id' | 'channel_id'>> & {
+  user_id: string;
+  channel_id: string | null;
+  member?: RawMember;
+};
+
 export interface RawGuild {
   id: string;
   unavailable?: boolean;
@@ -43,7 +50,7 @@ export interface RawGuild {
   threads?: RawChannel[];
   members?: RawMember[];
   presences?: RawPresence[];
-  voice_states?: VoiceState[];
+  voice_states?: RawVoiceState[];
   guild_scheduled_events?: ScheduledEvent[];
   stage_instances?: StageInstance[];
   activity_instances?: ActivityInstance[];
@@ -83,7 +90,7 @@ export interface RawReadySupplemental {
   guilds: {
     id: string;
     unavailable?: boolean;
-    voice_states?: VoiceState[];
+    voice_states?: RawVoiceState[];
     activity_instances?: ActivityInstance[];
   }[];
 

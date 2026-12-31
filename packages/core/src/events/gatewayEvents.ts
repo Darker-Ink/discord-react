@@ -5,4 +5,7 @@ type BotEvents = {
   [Payload in GatewayDispatchPayload as `${Payload['t']}`]: Payload['d'];
 };
 
-export type GatewayEvents = Omit<BotEvents, keyof AccountEvents> & AccountEvents;
+/** Turned into another event before it's dispatched. */
+type ReplacedEvents = 'VOICE_STATE_UPDATE';
+
+export type GatewayEvents = Omit<BotEvents, keyof AccountEvents | ReplacedEvents> & AccountEvents;
