@@ -46,6 +46,10 @@ export const openUnpinMessage = (message: Message) => {
   return messageModals.unpinMessage.open({ message: toModalMessage(message) });
 };
 
+export const openEditPublished = (message: Message, content: string) => {
+  return messageModals.editPublishedMessage.open({ message: toModalMessage(message), content });
+};
+
 export const openRemoveEmbeds = (message: Message) => {
   return messageModals.removeEmbeds.open({ message: toModalMessage(message) });
 };

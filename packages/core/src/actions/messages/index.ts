@@ -1,12 +1,16 @@
 import { AllowedMentionsTypes, MessageFlags, MessageType, ReactionType } from 'discord-api-types/v10';
+import { ErrorCode } from '@core/constants';
 import type { ReactionEmoji } from '@core/events';
 import { createSnowflake } from '@core/lib';
-import type { Message, OutgoingFile, User } from '@core/types';
+import { APIError } from '@core/rest';
+import type { Message, OutgoingFile, SendError, User } from '@core/types';
 import type { ActionContext } from '@core/actions/context';
 import { uploadFiles, type UploadedFile } from '@core/actions/uploads';
 import { createLoadingActions } from './loading';
 
 const PINS_PER_PAGE = 50;
+
+const FORBIDDEN = 403;
 
 export interface MessagePin {
   pinned_at: string;
@@ -50,6 +54,15 @@ const createPendingMessage = (channelId: string, author: User, { content, reply,
   };
 };
 
+/** Without this, an edit would ping the author of a message that was replied to without a ping. */
+const getEditMentions = ({ type, referenced_message: replied, mentions }: Message) => {
+  if (type !== MessageType.Reply || !replied || mentions.some(({ id }) => id === replied.author.id)) {
+    return undefined;
+  }
+
+  return { parse: Object.values(AllowedMentionsTypes), replied_user: false };
+};
+
 const toBody = (
   { content, nonce, message_reference: reference, mentions }: Message,
   attachments: UploadedFile[] | undefined,
@@ -68,6 +81,25 @@ const toBody = (
   }),
 });
 
+/** Discord's own client doesn't let more messages wait. */
+const MAX_WAITING = 5;
+
+const AUTOMOD_CODES = new Set<number>([
+  ErrorCode.AutomodMessageBlocked,
+  ErrorCode.AutomodTitleBlocked,
+  ErrorCode.AutomodUnavailable,
+]);
+
+const toSendError = (error: unknown): SendError => {
+  return error instanceof APIError
+    ? { status: error.status, code: error.code, message: error.message }
+    : { code: 0, message: String(error) };
+};
+
+const isAutomodError = (error: unknown): error is APIError => {
+  return error instanceof APIError && AUTOMOD_CODES.has(error.code);
+};
+
 /** Runs what's added for a key one after the other, so messages arrive in the order they were sent. */
 const createQueues = () => {
   const queues = new Map<string, Promise<void>>();
@@ -84,6 +116,7 @@ const createQueues = () => {
 export const createMessageActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;
   const addToQueue = createQueues();
+  const waiting = new Map<string, Message>();
 
   const isPending = (channelId: string, nonce: string) => {
     return stores.messages.getState().histories[channelId]?.messages.some(({ id }) => id === nonce) ?? false;
@@ -112,8 +145,24 @@ export const createMessageActions = (context: ActionContext) => {
       if (isPending(channelId, nonce)) {
         dispatcher.dispatch('MESSAGE_CREATE', message);
       }
-    } catch {
-      dispatcher.dispatch('MESSAGE_SEND_FAILED', { channelId, nonce });
+    } catch (error) {
+      fail(pending, error);
+    }
+  };
+
+  /** The ones after it would arrive without what they follow, so they fail too. */
+  const fail = ({ channel_id: channelId, id: nonce }: Message, error: unknown) => {
+    if (isAutomodError(error)) {
+      const blocked = { reason: error.body.message, isEdit: false };
+
+      dispatcher.dispatch('MESSAGE_BLOCKED', { channelId, messageId: nonce, blocked });
+    }
+
+    dispatcher.dispatch('MESSAGE_SEND_FAILED', { channelId, nonce, error: toSendError(error) });
+
+    for (const other of [...waiting.values()].filter((message) => message.channel_id === channelId)) {
+      waiting.delete(other.id);
+      dispatcher.dispatch('MESSAGE_SEND_FAILED', { channelId, nonce: other.id });
     }
   };
 
@@ -127,11 +176,18 @@ export const createMessageActions = (context: ActionContext) => {
     const pending = createPendingMessage(channelId, author, outgoing);
 
     dispatcher.dispatch('MESSAGE_SEND_START', pending);
-    void addToQueue(channelId, () => deliver(pending));
+    waiting.set(pending.id, pending);
+
+    void addToQueue(channelId, async () => {
+      if (waiting.delete(pending.id)) {
+        await deliver(pending);
+      }
+    });
   };
 
   /** Removes a message that was never sent. */
   const discard = ({ channel_id: channelId, id }: Message) => {
+    waiting.delete(id);
     dispatcher.dispatch('MESSAGE_DELETE', { channel_id: channelId, id });
   };
 
@@ -148,10 +204,21 @@ export const createMessageActions = (context: ActionContext) => {
 
     dispatcher.dispatch(change, payload);
 
+    const save = () => (change === 'MESSAGE_REACTION_ADD' ? rest.put(path) : rest.delete(path));
+
     try {
-      await (change === 'MESSAGE_REACTION_ADD' ? rest.put(path) : rest.delete(path));
-    } catch {
+      await save().catch((error: unknown) => {
+        // Without the permission another try can't work.
+        if (error instanceof APIError && error.status === FORBIDDEN) {
+          throw error;
+        }
+
+        return save();
+      });
+    } catch (error) {
       dispatcher.dispatch(revert, payload);
+
+      throw error;
     }
   };
 
@@ -160,6 +227,17 @@ export const createMessageActions = (context: ActionContext) => {
 
     send,
     discard,
+
+    /** Too many messages are waiting for the ones before them. */
+    isQueueFull: () => waiting.size >= MAX_WAITING,
+
+    /** Shows a message that only the user has. */
+    addLocal: (message: Message) => dispatcher.dispatch('MESSAGE_CREATE_LOCAL', message),
+
+    /** Takes away what AutoMod said about an edit. */
+    dismissBlocked: ({ channel_id: channelId, id: messageId }: Message) => {
+      dispatcher.dispatch('MESSAGE_BLOCKED', { channelId, messageId, blocked: null });
+    },
 
     retry: (message: Message) => {
       discard(message);
@@ -173,8 +251,26 @@ export const createMessageActions = (context: ActionContext) => {
       });
     },
 
-    edit: ({ channel_id: channelId, id }: Message, content: string) => {
-      return rest.patch(`/channels/${channelId}/messages/${id}`, { body: { content } });
+    edit: async (message: Message, content: string) => {
+      const { channel_id: channelId, id: messageId } = message;
+
+      try {
+        await rest.patch(`/channels/${channelId}/messages/${messageId}`, {
+          body: { content, allowed_mentions: getEditMentions(message) },
+        });
+
+        if (message.blockedByAutomod) {
+          dispatcher.dispatch('MESSAGE_BLOCKED', { channelId, messageId, blocked: null });
+        }
+      } catch (error) {
+        if (isAutomodError(error)) {
+          const blocked = { reason: error.body.message, isEdit: true };
+
+          dispatcher.dispatch('MESSAGE_BLOCKED', { channelId, messageId, blocked });
+        }
+
+        throw error;
+      }
     },
 
     delete: ({ channel_id: channelId, id }: Message) => rest.delete(`/channels/${channelId}/messages/${id}`),

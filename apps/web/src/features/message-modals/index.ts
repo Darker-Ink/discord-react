@@ -1,6 +1,7 @@
 export {
   openDeleteMessage,
   openEndPoll,
+  openEditPublished,
   openForward,
   openPinMessage,
   openPollVotes,
@@ -10,4 +11,5 @@ export {
   openUnpinMessage,
 } from './lib/openMessageModals';
 
+export { pinOrExplain, unpinOrExplain } from './lib/pins';
 export { messageModals } from './modals';

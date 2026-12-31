@@ -1,0 +1,70 @@
+.popout {
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  min-height: 198px;
+  background-color: var(--background-surface-high);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-high);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 128px;
+  padding: 20px 20px 20px 40px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.title {
+  margin-bottom: 4px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-default);
+  letter-spacing: 0.6px;
+}
+
+.text {
+  user-select: text;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.action {
+  max-width: 130px;
+}
+
+.hint {
+  margin-top: 4px;
+  color: var(--primary-400);
+}
+
+.hint strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  min-height: 14px;
+  padding: 8px;
+  color: var(--primary-400);
+  background-color: hsl(var(--primary-700-hsl) / 0.4);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+:global(.theme-light) .footer {
+  background-color: var(--primary-100);
+}
+
+.icon {
+  margin-inline-end: 4px;
+}

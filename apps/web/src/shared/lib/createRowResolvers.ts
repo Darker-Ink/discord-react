@@ -6,6 +6,7 @@ import {
   getUnicodeEmojiBySurrogates,
   type MessageResolvers,
 } from 'discord-mana';
+import { CLYDE_AVATAR, CLYDE_ID } from '@/shared/lib/clyde';
 import { createResolvers } from '@/shared/lib/resolvers';
 import { getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
@@ -41,6 +42,10 @@ export const createRowResolvers = (
     },
 
     getAvatarURL: (user, size, animate = false) => {
+      if (user.id === CLYDE_ID) {
+        return CLYDE_AVATAR;
+      }
+
       const memberAvatar = getMember(user.id)?.avatar;
 
       if (guildId && memberAvatar) {

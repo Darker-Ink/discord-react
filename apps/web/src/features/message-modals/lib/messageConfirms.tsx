@@ -3,7 +3,8 @@ import { defineConfirm, defineModal } from '@/features/modals';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { editMessage, keepAttachments, pinMessage, removeEmbeds, unpinMessage } from './actions';
+import { editMessage, keepAttachments, removeEmbeds } from './actions';
+import { pinOrExplain, unpinOrExplain } from './pins';
 import { isDirectMessage } from './messages';
 
 interface MessageProps {
@@ -28,7 +29,7 @@ export const messageConfirms = {
       children: <MessagePreview message={message} />,
       confirmText: 'Oh yeah. Pin it',
       variant: 'primary',
-      onConfirm: () => pinMessage(message),
+      onConfirm: () => void pinOrExplain(message, channel),
     };
   }),
 
@@ -45,7 +46,7 @@ export const messageConfirms = {
       </Stack>
     ),
     confirmText: 'Remove it please!',
-    onConfirm: () => unpinMessage(message),
+    onConfirm: () => void unpinOrExplain(message),
   })),
 
   /** For messages that were published, before saving an edit. */

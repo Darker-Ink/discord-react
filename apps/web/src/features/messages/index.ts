@@ -1,4 +1,4 @@
 export { MessageList } from './components/MessageList';
 export { StaticMessage } from './components/StaticMessage';
 export { useRequestMembers } from './hooks/useRequestMembers';
-export { togglePin } from './lib/messageActions';
+export { react, togglePin } from './lib/messageActions';

@@ -1,11 +1,12 @@
-import { getErrorMessage, getMessageLimit, type Channel, type Message } from '@discord-react/core';
-import { ChannelTextArea, Text, type ChannelTextAreaHandle } from 'discord-mana';
+import { APIError, ErrorCode, getMessageLimit, MessageFlags, type Channel, type Message } from '@discord-react/core';
+import { AccessibilityAnnouncer, ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
 import { useFocusOnType } from '@/features/composer/hooks/useFocusOnType';
+import { explainTooLong } from '@/features/composer/lib/checkMessage';
 import { stopEditing } from '@/features/composer/lib/composerStore';
 import { EDIT_INPUT } from '@/features/composer/lib/inputType';
-import { openDeleteMessage } from '@/features/message-modals';
+import { openDeleteMessage, openEditPublished } from '@/features/message-modals';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
@@ -23,6 +24,8 @@ const Operation = ({ name, onClick }: { name: string; onClick: () => void }) => 
   </button>
 );
 
+const isBlocked = (error: unknown) => error instanceof APIError && error.code === ErrorCode.AutomodMessageBlocked;
+
 /** Whether something is left when the text is gone. */
 const hasMoreThanText = ({ attachments, sticker_items: stickers = [], components = [] }: Message) => {
   return attachments.length + stickers.length + components.length > 0;
@@ -31,7 +34,6 @@ const hasMoreThanText = ({ attachments, sticker_items: stickers = [], components
 export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps) => {
   const editorRef = useRef<ChannelTextAreaHandle>(null);
   const [text, setText] = useState(message.content);
-  const [error, setError] = useState<string>();
   const limit = getMessageLimit(useCurrentUser());
   const emojiPicker = useEmojiPicker(channel);
   const resolvers = useEditorResolvers(channel, emojiPicker.guilds);
@@ -42,6 +44,8 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
     const content = value.trim();
 
     if (content.length > limit) {
+      explainTooLong({ channelId: channel.id, content, maxLength: limit, onUploaded: () => undefined });
+
       return false;
     }
 
@@ -57,16 +61,24 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
       return true;
     }
 
-    try {
-      await client.messages.edit(message, content);
+    if (message.flags && message.flags & MessageFlags.Crossposted) {
+      void openEditPublished(message, content);
       stopEditing();
 
       return true;
-    } catch (reason) {
-      setError(getErrorMessage(reason));
-
-      return false;
     }
+
+    // The new text is lost when it fails. Discord does it like this, and only tells screen readers.
+    try {
+      await client.messages.edit(message, content);
+      AccessibilityAnnouncer.announce('message edited');
+    } catch (error) {
+      AccessibilityAnnouncer.announce(isBlocked(error) ? 'edit blocked by automod' : 'failed to update message');
+    }
+
+    stopEditing();
+
+    return true;
   };
 
   const submit = () => editorRef.current?.submit();
@@ -100,12 +112,6 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
         escape to <Operation name="cancel" onClick={stopEditing} /> • enter to{' '}
         <Operation name="save" onClick={submit} />
       </div>
-
-      {error && (
-        <Text role="alert" variant="body-sm/normal" color="text-feedback-critical">
-          {error}
-        </Text>
-      )}
     </div>
   );
 };

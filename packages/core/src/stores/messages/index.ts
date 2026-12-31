@@ -2,7 +2,7 @@ import { ChannelType, MESSAGE_TYPES_WITH_REFERENCE, MessageFlags } from '@core/c
 import type { AppDispatcher } from '@core/events';
 import { omit } from '@core/lib';
 import { canViewChannel } from '@core/permissions';
-import type { Message } from '@core/types';
+import type { BlockedByAutomod, Message } from '@core/types';
 import type { createChannelsStore } from '@core/stores/channels';
 import { createEventStore } from '@core/stores/createEventStore';
 import type { createCurrentUserStore } from '@core/stores/currentUser';
@@ -99,6 +99,14 @@ const makeStale = (history: History): History => ({
   arrived: [],
   isLoaded: false,
   isLoading: false,
+});
+
+const setBlocked = (message: Message, blocked: BlockedByAutomod | null): Message => ({
+  ...message,
+  blockedByAutomod: blocked ?? undefined,
+
+  // Nobody else gets to see a message that was blocked.
+  flags: blocked && !blocked.isEdit ? (message.flags ?? 0) | MessageFlags.Ephemeral : message.flags,
 });
 
 export const createMessagesStore = (
@@ -225,6 +233,12 @@ export const createMessagesStore = (
           sendState: 'failed',
           sendError: error,
         }));
+      },
+
+      MESSAGE_BLOCKED: (state, { channelId, messageId, blocked }) => {
+        return changeMessage(state, { channel_id: channelId, message_id: messageId }, (message) => {
+          return setBlocked(message, blocked);
+        });
       },
 
       MESSAGE_UPDATE: (state, update) => {

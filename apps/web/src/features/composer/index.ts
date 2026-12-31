@@ -1,3 +1,5 @@
+import './lib/sendErrors';
+
 export { Composer } from './components/Composer';
 export { DirectMessageInput } from './components/DirectMessageInput';
 export { MessageEditor } from './components/MessageEditor';

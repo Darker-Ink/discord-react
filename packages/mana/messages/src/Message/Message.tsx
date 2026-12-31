@@ -159,6 +159,8 @@ export interface MessageProps {
   children?: ReactNode;
   /** Replaces the embeds and components (e.g. editable ones); attachments, reactions and notices still render. */
   accessories?: ReactNode;
+  /** Under the content of a message that AutoMod blocked. It takes the place of the ephemeral notice. */
+  automodNotice?: ReactNode;
   onClickUsername?: MouseEventHandler<HTMLElement>;
   onClickAvatar?: MouseEventHandler<HTMLImageElement>;
   /**
@@ -208,7 +210,7 @@ type AccessoriesProps = Pick<
   | 'now'
   | 'threadMostRecentMessage'
   | 'currentUserId'
-> & { isMessageSnapshot?: boolean; thread?: APIThreadChannel | null; compact?: boolean };
+> & { isMessageSnapshot?: boolean; isBlocked?: boolean; thread?: APIThreadChannel | null; compact?: boolean };
 
 const MessageAccessories = (props: AccessoriesProps) => {
   const {
@@ -226,6 +228,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
     threadMostRecentMessage,
     compact = false,
     currentUserId,
+    isBlocked = false,
   } = props;
   const renderCodedLinks = useContext(CodedLinksEnabledContext);
   const actions = useMessageActions();
@@ -299,7 +302,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
           addButton={addReactionButton}
         />
       ) : null}
-      {isEphemeral ? <EphemeralMessageFooter onDismiss={actions.onDismissMessage} /> : null}
+      {isEphemeral && !isBlocked ? <EphemeralMessageFooter onDismiss={actions.onDismissMessage} /> : null}
       {thread != null ? (
         <ThreadMessageAccessory
           thread={thread}
@@ -338,6 +341,7 @@ const MessageBody = ({
   className,
   children,
   accessories,
+  automodNotice,
   onClickUsername,
   onClickAvatar,
   thread: threadProp,
@@ -412,6 +416,7 @@ const MessageBody = ({
           {
             [listItemStyles.mentioned]: mentioned,
             [listItemStyles.ephemeral]: hasFlag(message.flags, MessageFlags.Ephemeral),
+            [listItemStyles.automodMessage]: automodNotice != null,
             [listItemStyles.systemMessage]: system,
             [listItemStyles.groupStart]: isGroupStart || isReply,
             [listItemStyles.selected]: isSelected,
@@ -485,10 +490,10 @@ const MessageBody = ({
               compact={compact}
               className={clsx({
                 [styles.isSending]: sendState === 'sending',
-                [styles.isFailed]: sendState === 'failed',
+                [styles.isFailed]: sendState === 'failed' && automodNotice == null,
               })}
             >
-              {children}
+              {children ?? (automodNotice != null ? <>{content}{automodNotice}</> : undefined)}
             </MessageContent>
           )}
         </div>
@@ -503,6 +508,7 @@ const MessageBody = ({
           renderReactionTooltip={renderReactionTooltip}
           addReactionButton={addReactionButton}
           accessories={accessories}
+          isBlocked={automodNotice != null}
           thread={thread}
           threadMostRecentMessage={threadMostRecentMessage}
           compact={compact}

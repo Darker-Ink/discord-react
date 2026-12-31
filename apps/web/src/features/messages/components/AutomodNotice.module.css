@@ -1,0 +1,27 @@
+.reason {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.shield {
+  flex-shrink: 0;
+  align-self: flex-start;
+  color: var(--text-feedback-critical);
+}
+
+.details {
+  font-size: 12px;
+  font-weight: var(--font-weight-normal);
+  color: var(--text-muted);
+}
+
+.eye {
+  margin-inline-end: 4px;
+  vertical-align: text-bottom;
+}
+
+.help {
+  margin-inline-start: 3px;
+}

@@ -8,6 +8,9 @@ import { client } from '@/shared/lib/client';
 const SPOILER_PREFIX = 'SPOILER_';
 
 const MAX_FILES = 10;
+const MAX_TOTAL_SIZE = 500 * 1024 * 1024;
+
+const EMPTY_FILE = 40006;
 
 const { RequestEntityTooLarge: FILE_TOO_LARGE, MaximumNumberOfAttachmentsInAMessageReached: TOO_MANY_FILES } =
   RESTJSONErrorCodes;
@@ -28,19 +31,23 @@ const getLimit = (channelId: string) => {
   return getFileLimit(currentUser.getState().user, guilds.getState().guilds[guildId]?.premium_tier);
 };
 
-/** Says what's wrong when they can't go in one message. `others` is how many are in it already. */
-const checkFiles = (channelId: string, files: File[], others = 0) => {
+const showProblem = (channelId: string, code: number) => {
+  void messageModals.uploadFailed.open({ code, maxFileSize: getLimit(channelId) });
+};
+
+/** Says what's wrong with files that can't go in one message. Returns whether there was something. */
+const explainProblem = (channelId: string, files: File[], fileCount: number) => {
   const limit = getLimit(channelId);
 
-  if (files.some(({ size }) => size > limit)) {
-    void messageModals.uploadFailed.open({ code: FILE_TOO_LARGE, maxFileSize: limit });
-
-    return false;
-  }
-
-  if (others + files.length > MAX_FILES) {
-    void messageModals.uploadFailed.open({ code: TOO_MANY_FILES, maxFileSize: limit });
-
+  if (files.some(({ size }) => size === 0)) {
+    showProblem(channelId, EMPTY_FILE);
+  } else if (files.some(({ size }) => size > limit)) {
+    showProblem(channelId, FILE_TOO_LARGE);
+  } else if (files.reduce((sum, { size }) => sum + size, 0) > MAX_TOTAL_SIZE) {
+    void messageModals.uploadsTooLarge.open({ maxSize: MAX_TOTAL_SIZE });
+  } else if (fileCount > MAX_FILES) {
+    showProblem(channelId, TOO_MANY_FILES);
+  } else {
     return false;
   }
 
@@ -50,7 +57,7 @@ const checkFiles = (channelId: string, files: File[], others = 0) => {
 export const addUploads = (channelId: string, files: File[]) => {
   const current = uploadStore.getState()[channelId] ?? [];
 
-  if (!checkFiles(channelId, files, current.length)) {
+  if (files.length === 0 || explainProblem(channelId, files, current.length + files.length)) {
     return;
   }
 
@@ -59,9 +66,23 @@ export const addUploads = (channelId: string, files: File[]) => {
 
 /** Sends files as their own message. What's in the input stays there. */
 export const sendFiles = (channelId: string, files: File[]) => {
-  if (checkFiles(channelId, files)) {
+  if (!explainProblem(channelId, files, files.length)) {
     client.messages.send(channelId, { content: '', files: files.map((file) => ({ file })) });
   }
+};
+
+/** The server's boosts, and with them the limit, can be gone by the time the message is sent. */
+export const explainUploadProblem = (channelId: string, uploads: CommandOptionUpload[]) => {
+  return explainProblem(
+    channelId,
+    uploads.map(({ file }) => file),
+    uploads.length,
+  );
+};
+
+/** For text that's too long for a message. */
+export const uploadAsFile = (channelId: string, text: string) => {
+  addUploads(channelId, [new File([text], 'message.txt', { type: 'text/plain' })]);
 };
 
 type UploadChange = (upload: CommandOptionUpload) => Partial<CommandOptionUpload>;

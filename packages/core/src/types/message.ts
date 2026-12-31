@@ -15,10 +15,21 @@ export type Reaction = APIReaction;
 
 /** Why a message wasn't sent. */
 export interface SendError {
+  /** The answer's. Missing when Discord couldn't be reached. */
+  status?: number;
+
   /** Discord's error code, or 0 when it has none. */
   code: number;
 
   message: string;
+}
+
+export interface BlockedByAutomod {
+  /** Why, in the words of the server. */
+  reason?: string;
+
+  /** The message is there, only its edit isn't. */
+  isEdit: boolean;
 }
 
 export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenced_message'> {
@@ -37,4 +48,6 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
 
   /** The files that go with it, and how much of them is uploaded, from 0 to 1. */
   upload?: { files: OutgoingFile[]; progress: number };
+
+  blockedByAutomod?: BlockedByAutomod;
 }

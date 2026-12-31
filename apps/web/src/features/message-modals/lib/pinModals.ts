@@ -1,12 +1,11 @@
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { unpinMessage } from './actions';
-import { isDirectMessage, type MessageReference } from './messages';
+import { isDirectMessage } from './messages';
 
 const MAX_PINS = 250;
 
-const GENERIC_ERROR = { title: 'The Pin Broke', subtitle: 'An error occurred, please try again.' };
+const GENERIC_ERROR = { title: 'Error', subtitle: 'An error occurred, please try again.' };
 
 const ERRORS: Partial<Record<number, typeof GENERIC_ERROR>> = {
   [RESTJSONErrorCodes.MissingAccess]: {
@@ -40,11 +39,18 @@ interface PinFailedProps {
 
   /** The API's error code. */
   code?: number;
+
+  /** What the API said about it. */
+  message?: string;
 }
 
-const describePinError = ({ channel, code = 0 }: PinFailedProps) => {
+const describePinError = ({ channel, code, message }: PinFailedProps) => {
+  if (code === undefined) {
+    return GENERIC_ERROR;
+  }
+
   if (code !== RESTJSONErrorCodes.MaximumNumberOfPinsReachedForTheChannel) {
-    return ERRORS[code] ?? GENERIC_ERROR;
+    return ERRORS[code] ?? { title: 'The Pin Broke', subtitle: message ?? GENERIC_ERROR.subtitle };
   }
 
   const place = isDirectMessage(channel.type) ? 'this channel' : `channel #${channel.name}`;
@@ -58,11 +64,11 @@ const describePinError = ({ channel, code = 0 }: PinFailedProps) => {
 export const pinModals = {
   pinFailed: defineAlert(describePinError),
 
-  unpinFailed: defineConfirm(({ message }: { message: MessageReference }) => ({
+  unpinFailed: defineConfirm(({ onRetry }: { onRetry: () => void }) => ({
     title: 'The Pin Is Stuck!',
     subtitle: 'Discord failed to unpin that message for some reason. Sorry about that.',
     confirmText: 'Try Again',
     variant: 'primary',
-    onConfirm: () => unpinMessage(message),
+    onConfirm: onRetry,
   })),
 };

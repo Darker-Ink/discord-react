@@ -48,7 +48,7 @@ export const samples: ModalSamples = {
     'Remove embeds': () => messageModals.removeEmbeds.open({ message: sampleMessage }),
     'Remove attachment': () => messageModals.removeAttachment.open({ message: imageMessage, attachment: picture }),
     'Pin failed': () => messageModals.pinFailed.open({ channel: general, code: 30003 }),
-    'Unpin failed': () => messageModals.unpinFailed.open({ message: sampleMessage }),
+    'Unpin failed': () => messageModals.unpinFailed.open({ onRetry: log('retry') }),
 
     Reactions: () => {
       return messageModals.reactions.open({

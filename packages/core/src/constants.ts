@@ -669,13 +669,33 @@ export const Routes = {
 export const ErrorCode = {
   AccountScheduledForDeletion: 20011,
   AccountDisabled: 20013,
+  SlowmodeRateLimited: 20016,
+  TooManyReactions: 30010,
+  TotalUploadSizeTooLarge: 30053,
   Unauthorized: 40001,
+  VerificationRequired: 40002,
+  OpeningDirectMessagesTooFast: 40003,
+  SendMessagesTemporarilyDisabled: 40004,
+  CannotMessageUser: 50007,
+  MissingPermissions: 50013,
+  UploadNotFound: 50146,
+  CannotMessageGameFriend: 50251,
+  CannotMessageOfflineAccount: 50252,
+  NoMutualGuilds: 50278,
 
   /** An important request needs another two-factor check. */
   MfaRequired: 60003,
 
   InvalidUserSettings: 50105,
   PhoneVerificationRequired: 70007,
+  TooManyThreads: 160006,
+  TooManyAnnouncementThreads: 160007,
+  AutomodMessageBlocked: 200000,
+  AutomodTitleBlocked: 200001,
+  AutomodUnavailable: 200002,
+  HarmfulLinkMessageBlocked: 240000,
+  HarmfulLinkBlocked: 240001,
+  GuildTooBusy: 400005,
 } as const;
 
 // Channels

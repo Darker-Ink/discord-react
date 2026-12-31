@@ -43,6 +43,9 @@ export interface Channel {
   /** Threads only. */
   thread_metadata?: APIThreadMetadata;
 
+  /** How many people are in a thread. */
+  member_count?: number;
+
   /** Missing when the user didn't join it. */
   member?: ThreadMember;
 

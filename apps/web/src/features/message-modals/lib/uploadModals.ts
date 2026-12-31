@@ -1,8 +1,16 @@
+import { formatFileSize } from 'discord-mana';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { describeUploadError, type UploadErrorProps } from './uploadErrors';
 
 export const uploadModals = {
   uploadFailed: defineAlert((props: UploadErrorProps) => ({ ...describeUploadError(props), buttonText: 'Got It' })),
+
+  /** For files that fit on their own, but not together. */
+  uploadsTooLarge: defineAlert(({ maxSize }: { maxSize: number }) => ({
+    title: 'Your files are too powerful',
+    subtitle: `Total message size must be less than ${formatFileSize(maxSize).replace('.00', '')}`,
+    buttonText: 'Got It',
+  })),
 
   /** For several files that failed for different reasons, like emoji. */
   filesFailed: defineModal(() =>

@@ -16,7 +16,6 @@ import {
   MenuItem,
   PencilIcon,
   PinIcon,
-  RetryIcon,
   ThreadIcon,
   TrashIcon,
   type MenuIconComponent,
@@ -87,7 +86,6 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
       )}
 
       <MenuGroup>
-        {sendState === 'failed' && renderItem('Retry', RetryIcon, () => client.messages.retry(message))}
         {abilities.canEdit && renderItem('Edit Message', PencilIcon, () => startEditing(channelId, id))}
         {abilities.canReply && renderItem('Reply', ArrowAngleLeftUpIcon, (event) => reply(message, event))}
         {abilities.canForward && renderItem('Forward', ArrowAngleRightUpIcon, () => void openForward(message))}
@@ -103,6 +101,11 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {abilities.canForward && renderItem('Bookmark Message', BookmarkOutlineIcon)}
         {abilities.canForward && renderItem('Create Reminder', ChevronSmallRightIcon)}
         {abilities.canForward && renderItem('Apps', ChevronSmallRightIcon)}
+
+        {sendState === 'failed' && (
+          <MenuItem id="resend" label="Resend message" action={() => client.messages.retry(message)} />
+        )}
+
         {!sendState && renderItem('Mark Unread', ChatMarkUnreadIcon, () => void client.channels.markUnread(message))}
         {!sendState && renderItem('Copy Message Link', LinkIcon, () => copy(getChannelLink(guildId, channelId, id)))}
         {content && renderItem('Speak Message', ChatSpeakIcon, () => speak(content))}

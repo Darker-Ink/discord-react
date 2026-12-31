@@ -1,5 +1,5 @@
 import type { ConnectionState } from '@core/gateway';
-import type { Message, SendError } from '@core/types';
+import type { BlockedByAutomod, Message, SendError } from '@core/types';
 import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
@@ -62,6 +62,9 @@ export interface ClientEvents extends SettingsClientEvents {
 
   /** Without an error when it was stopped because one before it failed. */
   MESSAGE_SEND_FAILED: { channelId: string; nonce: string; error?: SendError };
+
+  /** AutoMod didn't like it. Null takes the notice away. */
+  MESSAGE_BLOCKED: { channelId: string; messageId: string; blocked: BlockedByAutomod | null };
 }
 
 export type AppEvents = GatewayEvents & ClientEvents;

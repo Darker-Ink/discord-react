@@ -1,7 +1,15 @@
-import type { Message, ReactionEmoji } from '@discord-react/core';
+import { APIError, ErrorCode, type Message, type ReactionEmoji } from '@discord-react/core';
 import type { HoverBarEmoji } from 'discord-mana';
 import { startReply } from '@/features/composer';
-import { openDeleteMessage, openPinMessage, openRemoveEmbeds, openUnpinMessage } from '@/features/message-modals';
+import {
+  messageModals,
+  openDeleteMessage,
+  openPinMessage,
+  openRemoveEmbeds,
+  openUnpinMessage,
+  pinOrExplain,
+  unpinOrExplain,
+} from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
 import { recordEmoji } from '@/shared/lib/emojiUsage';
 
@@ -24,9 +32,15 @@ export const remove = (message: Message, { shiftKey }: ShiftEvent) => {
   }
 };
 
+const pinWithoutAsking = (message: Message) => {
+  const channel = client.stores.channels.getState().channels[message.channel_id];
+
+  return channel && pinOrExplain(message, channel);
+};
+
 export const togglePin = (message: Message, { shiftKey }: ShiftEvent) => {
   if (shiftKey) {
-    void (message.pinned ? client.messages.unpin(message) : client.messages.pin(message));
+    void (message.pinned ? unpinOrExplain(message) : pinWithoutAsking(message));
   } else if (message.pinned) {
     void openUnpinMessage(message);
   } else {
@@ -52,18 +66,25 @@ export const toReactionEmoji = ({ id, name, surrogates, animated }: HoverBarEmoj
   animated,
 });
 
+/** Only too many of them get an explanation. The others disappear again. */
+const explainReactionError = (error: unknown) => {
+  if (error instanceof APIError && error.code === ErrorCode.TooManyReactions) {
+    void messageModals.tooManyReactions.open();
+  }
+};
+
 export const react = (message: Message, emoji: ReactionEmoji) => {
   recordEmoji(emoji);
 
   if (!isReacted(message, emoji)) {
-    void client.messages.addReaction(message, emoji);
+    client.messages.addReaction(message, emoji).catch(explainReactionError);
   }
 };
 
 /** For a click on a reaction that's already there. */
 export const toggleReaction = (message: Message, emoji: ReactionEmoji) => {
   if (isReacted(message, emoji)) {
-    void client.messages.removeReaction(message, emoji);
+    client.messages.removeReaction(message, emoji).catch(explainReactionError);
   } else {
     react(message, emoji);
   }
