@@ -1,35 +1,23 @@
 import { ChannelType, type APIRole } from 'discord-api-types/v10';
 import type { APIMessage, APIResolvedUser } from 'discord-mana';
 
-const createAvatar = (color: string) => {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-      <rect width="40" height="40" fill="${color}" />
-      <circle cx="20" cy="16" r="7" fill="#fff" />
-      <path d="M6 40a14 14 0 0 1 28 0" fill="#fff" />
-    </svg>
-  `;
-
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-};
-
-const createUser = (id: string, username: string, name: string, color: string) =>
+const createUser = (id: string, username: string, name: string, picture: number) =>
   ({
     id,
     username,
     global_name: name,
     discriminator: '0',
     avatar: null,
-    avatar_url: createAvatar(color),
+    avatar_url: `https://cdn.discordapp.com/embed/avatars/${picture}.png`,
   }) satisfies APIResolvedUser;
 
 export const sampleUsers = {
-  me: createUser('100', 'darkerink', 'DarkerInk', '#5b8def'),
-  nelly: createUser('101', 'nelly', 'Nelly', '#e667af'),
-  phibi: createUser('102', 'phibi.exe', 'Phibi', '#4dab6d'),
-  cap: createUser('103', 'cap_', 'Cap', '#d98c3f'),
-  graggle: createUser('104', 'graggle', 'Graggle', '#8b6fe8'),
-  locke: createUser('105', 'locke', 'Locke', '#d9534f'),
+  me: createUser('100', 'darkerink', 'DarkerInk', 0),
+  nelly: createUser('101', 'nelly', 'Nelly', 5),
+  phibi: createUser('102', 'phibi.exe', 'Phibi', 2),
+  cap: createUser('103', 'cap_', 'Cap', 3),
+  graggle: createUser('104', 'graggle', 'Graggle', 1),
+  locke: createUser('105', 'locke', 'Locke', 4),
 };
 
 export const sampleGuild = {

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { appearance } from '@discord-react/settings';
 import { Button, Heading, ScrollerAuto, Select, Text } from 'discord-mana';
+import { useFakeRequests } from '@/features/modal-gallery/hooks/useFakeRequests';
 import { useSampleGroups } from '@/features/modal-gallery/hooks/useSampleGroups';
 import styles from './ModalGallery.module.css';
 
@@ -22,6 +23,7 @@ export const ModalGallery = () => {
   const groups = useSampleGroups();
   const total = groups.reduce((count, { modals }) => count + Object.keys(modals).length, 0);
 
+  useFakeRequests();
   useEffect(applyThemeFromUrl, []);
 
   return (

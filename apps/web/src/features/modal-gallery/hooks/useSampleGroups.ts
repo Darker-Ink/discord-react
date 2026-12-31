@@ -13,10 +13,18 @@ export const useSampleGroups = () => {
   const [groups, setGroups] = useState<SampleGroup[]>([]);
 
   useEffect(() => {
+    let isActive = true;
+
     void loadSampleGroups().then((loaded) => {
-      setGroups(loaded);
-      openFromUrl(loaded);
+      if (isActive) {
+        setGroups(loaded);
+        openFromUrl(loaded);
+      }
     });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   return groups;
