@@ -5,7 +5,7 @@ import { kickMember, kickMembers } from '@/features/moderation/lib/actions';
 import { showBulkResult } from '@/features/moderation/lib/bulkToast';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { pluralize } from '@/shared/lib/pluralize';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 
 interface KickModalProps extends ModalRenderProps {
   guildId: string;

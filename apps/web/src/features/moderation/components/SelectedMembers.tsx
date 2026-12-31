@@ -1,5 +1,5 @@
 import { HiddenVisually, Stack, StackedAvatars, Text, getDefaultAvatarURL } from 'discord-mana';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './SelectedMembers.module.css';
 
 const MAX_AVATARS = 3;
@@ -14,7 +14,7 @@ const formatNames = (names: string[]) => {
 
 /** Who an edit is for, on one line. */
 export const SelectedMembers = ({ users }: { users: Person[] }) => {
-  const names = users.map(getDisplayName);
+  const names = users.map((user) => getDisplayName(user));
 
   return (
     <Stack direction="horizontal" gap={8} align="center">

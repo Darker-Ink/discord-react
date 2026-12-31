@@ -1,8 +1,7 @@
 import { ExpressiveModal, InlineNotice, StageIcon, type ModalRenderProps } from 'discord-mana';
-import { useCloseGuard } from '@/features/message-modals/hooks/useCloseGuard';
-import { useSubmit } from '@/features/modals';
+import { useCloseGuard, useSubmit } from '@/features/modals';
 import { answerSpeakInvite } from '@/features/stages/lib/actions';
-import { STAGE_ARTWORK } from '@/features/stages/lib/artwork';
+import { STAGE_ARTWORK } from '@/shared/lib/artwork';
 import { SPEAK_INVITE_KEY } from '@/features/stages/lib/speakInvite';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import styles from './SpeakInviteModal.module.css';

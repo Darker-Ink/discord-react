@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Card, CardTypes, Stack, Text, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { changeNickname } from '@/features/users/lib/actions';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './NicknameModal.module.css';
 
 const MAX_LENGTH = 32;

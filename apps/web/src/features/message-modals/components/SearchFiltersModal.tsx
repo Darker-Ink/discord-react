@@ -25,7 +25,7 @@ import {
 } from '@/features/message-modals/lib/searchFilters';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { DateFilterFields } from './DateFilterFields';
 
 interface MultiSelectProps<Value> extends Pick<SearchableSelectProps, 'label' | 'description' | 'placeholder'> {

@@ -8,6 +8,7 @@ import {
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
+import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { errorMessage } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';
 import styles from './RoleIconModal.module.css';
@@ -28,7 +29,7 @@ const toRoleIcon = async ({ id, name }: EmojiPickerSelectedEmoji): Promise<RoleI
     return { icon: null, unicode_emoji: name };
   }
 
-  const response = await fetch(`https://cdn.discordapp.com/emojis/${id}.png?size=48`);
+  const response = await fetch(getEmojiFileURL(id, 'png', 48));
 
   return { icon: await readDataUri(await response.blob()), unicode_emoji: null };
 };

@@ -8,7 +8,7 @@ import {
   type IconProps,
   type ModalRenderProps,
 } from 'discord-mana';
-import { STAGE_ARTWORK } from '@/features/stages/lib/artwork';
+import { STAGE_ARTWORK } from '@/shared/lib/artwork';
 import styles from './StageWelcomeModal.module.css';
 
 interface TipProps {

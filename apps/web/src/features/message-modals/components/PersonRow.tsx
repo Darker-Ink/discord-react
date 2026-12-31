@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Avatar, Clickable, Text, getDefaultAvatarURL, type APIUser } from 'discord-mana';
-import { getDisplayName, getUserTag } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import styles from './PersonRow.module.css';
 
 interface PersonRowProps {

@@ -14,7 +14,7 @@ import {
   getDefaultAvatarURL,
   type ListboxOptionAccessory,
 } from 'discord-mana';
-import { getDisplayName, getUserTag, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 import type { AuthorType, DateRelation, MediaKind } from './searchFilters';
 
 const createOptions = <Value extends string>(icons: Record<Value, ListboxOptionAccessory>) =>

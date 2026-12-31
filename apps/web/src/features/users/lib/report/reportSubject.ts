@@ -1,6 +1,6 @@
 import type { APIApplication, APIGuild } from 'discord-api-types/v10';
 import type { APIMessage } from 'discord-mana';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 type GuildSummary = Pick<APIGuild, 'id' | 'name' | 'icon'>;
 

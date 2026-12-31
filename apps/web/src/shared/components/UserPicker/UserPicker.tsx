@@ -1,7 +1,7 @@
 import { getDefaultAvatarURL } from 'discord-mana';
 import { SearchPicker, type PickerProps } from '@/shared/components/SearchPicker';
 import { UserRow } from '@/shared/components/UserRow';
-import { getDisplayName, getUserTag, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 
 export interface UserPickerProps extends PickerProps<Person> {
   people: Person[];

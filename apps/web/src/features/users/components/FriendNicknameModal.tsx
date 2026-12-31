@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { changeFriendNickname } from '@/features/users/lib/actions';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 
 const MAX_LENGTH = 32;
 

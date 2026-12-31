@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';
 import { getGroupName } from '@/features/dms/lib/groups';
 import { GroupPicture } from '@/shared/components/GroupAvatar';
-import { getDisplayName, getUserTag } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import type { InviteSuggestion, UserSuggestion } from '@/features/invites/lib/suggestions';
 import styles from './InviteRow.module.css';
 

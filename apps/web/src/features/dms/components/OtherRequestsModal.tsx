@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Modal, type ModalRenderProps } from 'discord-mana';
 import { acceptFriendRequest, clearOtherRequests, ignoreFriendRequest } from '@/features/dms/lib/actions';
 import { useSubmit } from '@/features/modals';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { OtherRequestRow } from './OtherRequestRow';
 
 export interface OtherRequest {

@@ -1,5 +1,5 @@
 import { OverwriteType, PermissionFlagsBits, type APIRole } from 'discord-api-types/v10';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 export type PickableRole = Pick<APIRole, 'id' | 'name' | 'color' | 'colors' | 'permissions'>;
 

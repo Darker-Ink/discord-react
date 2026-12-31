@@ -2,7 +2,7 @@ import type { APIBan } from 'discord-api-types/v10';
 import { Modal, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { revokeBan } from '@/features/moderation/lib/actions';
-import { getUserTag, type Person } from '@/shared/lib/userNames';
+import { getUserTag, type Person } from '@/shared/lib/names';
 import styles from './BanDetailsModal.module.css';
 
 interface BanDetailsModalProps extends ModalRenderProps {

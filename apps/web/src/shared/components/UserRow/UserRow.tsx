@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { Avatar, Text, getAvatarSize, getDefaultAvatarURL } from 'discord-mana';
-import { getDisplayName, getUserTag, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 import styles from './UserRow.module.css';
 
 const SIZES = {

@@ -1,7 +1,7 @@
 import { Anchor, InlineNotice, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { VerificationCode } from './VerificationCode';
 import styles from './VerifyDeviceModal.module.css';
 

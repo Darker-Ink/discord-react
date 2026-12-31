@@ -1,5 +1,6 @@
 import type { APIUser } from 'discord-api-types/v10';
 import { getDefaultConnectedAccountIconURL } from 'discord-mana';
+import { getImageURL } from '@/shared/lib/cdn';
 
 interface LinkedRoleRule {
   connection_type: string;
@@ -27,7 +28,7 @@ const getRuleIcon = (
 
   const bot = role.applications?.[application_id]?.bot;
 
-  return bot?.avatar ? `https://cdn.discordapp.com/avatars/${bot.id}/${bot.avatar}.webp?size=48` : null;
+  return bot?.avatar ? getImageURL(`avatars/${bot.id}`, bot.avatar, { size: 48 }) : null;
 };
 
 /** The logos of the accounts and apps that a role needs. */

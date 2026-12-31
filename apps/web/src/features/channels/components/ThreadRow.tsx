@@ -10,7 +10,7 @@ import {
   type APIMessage,
 } from 'discord-mana';
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { formatAgo } from '@/features/channels/lib/formatAgo';
 import styles from './ThreadRow.module.css';
 

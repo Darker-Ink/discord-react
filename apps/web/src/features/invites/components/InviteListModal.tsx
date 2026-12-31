@@ -2,7 +2,7 @@ import type { APIExtendedInvite } from 'discord-api-types/v10';
 import { IconButton, Modal, Spinner, Text, TrashIcon, type ModalRenderProps } from 'discord-mana';
 import { UserRow } from '@/shared/components/UserRow';
 import { useChannelInvites } from '@/features/invites/hooks/useChannelInvites';
-import { useNow } from '@/features/invites/hooks/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { formatTimeLeft } from '@/features/invites/lib/formatTimeLeft';
 import styles from './InviteListModal.module.css';
 

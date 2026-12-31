@@ -6,7 +6,7 @@ import {
   type Destination,
 } from '@/features/message-modals/lib/destinations';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
-import { getDisplayName, getUserTag } from '@/shared/lib/userNames';
+import { getDisplayNames, getUserTag } from '@/shared/lib/names';
 import styles from './DestinationDetails.module.css';
 
 const Muted = ({ children }: { children: ReactNode }) => (
@@ -32,7 +32,7 @@ const Place = ({ destination }: { destination: Destination }) => {
       return <Muted>{getUserTag(destination.user)}</Muted>;
 
     case 'group':
-      return destination.channel.name ? <Muted>{destination.recipients.map(getDisplayName).join(', ')}</Muted> : null;
+      return destination.channel.name ? <Muted>{getDisplayNames(destination.recipients)}</Muted> : null;
 
     case 'channel':
       return destination.parent ? (

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SearchableSelect, TextArea, getDefaultAvatarURL, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { RemoveButton } from './RemoveButton';
 import { SettingsSection } from './SettingsSection';
 

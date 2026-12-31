@@ -1,3 +1,4 @@
+import { getImageURL } from '@/shared/lib/cdn';
 import type { ScheduledEvent } from './types';
 
 /** Null when the event has no cover image. */
@@ -6,5 +7,5 @@ export const getEventImageUrl = ({ id, image }: Pick<ScheduledEvent, 'id' | 'ima
     return image ?? null;
   }
 
-  return `https://cdn.discordapp.com/guild-events/${id}/${image}?size=${size}`;
+  return getImageURL(`guild-events/${id}`, image, { size });
 };

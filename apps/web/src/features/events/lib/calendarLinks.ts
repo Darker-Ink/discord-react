@@ -1,4 +1,5 @@
 import { GuildScheduledEventRecurrenceRuleFrequency as Frequency } from 'discord-api-types/v10';
+import { saveFile } from '@/shared/lib/saveFile';
 import { getSchedule } from './occurrences';
 import type { RecurrenceRule } from './recurrence';
 import type { EventDetails } from './types';
@@ -115,8 +116,6 @@ export const openCalendarSite = (
 
 export const downloadCalendarFile = (details: EventDetails, occurrenceId: string | null) => {
   const text = createCalendarFile(details.event.id, getCalendarEntry(details, occurrenceId));
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
 
-  Object.assign(document.createElement('a'), { href: url, download: 'discord-event.ics' }).click();
-  URL.revokeObjectURL(url);
+  saveFile(new Blob([text], { type: 'text/calendar' }), 'discord-event.ics');
 };

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Slider, Stack, TextInput, showToast, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import { getSoundURL } from '@/shared/lib/cdn';
 import { FormModal } from '@/features/modals';
 import { FileDropField } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
@@ -64,7 +65,7 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
   const [isUploading, setIsUploading] = useState(false);
 
   const fileUrl = useObjectUrl(file ?? undefined);
-  const url = sound ? `https://cdn.discordapp.com/soundboard-sounds/${sound.sound_id}` : fileUrl;
+  const url = sound ? getSoundURL(sound.sound_id) : fileUrl;
   const { audio, error } = useAudioBuffer(url);
 
   const range = selection ?? { start: 0, end: audio?.duration ?? 0 };

@@ -11,8 +11,7 @@ import {
   TextArea,
   type ModalRenderProps,
 } from 'discord-mana';
-import { useSubmit } from '@/features/modals';
-import { useCloseGuard } from '@/features/message-modals/hooks/useCloseGuard';
+import { useSubmit, useCloseGuard } from '@/features/modals';
 import { usePollDraft } from '@/features/message-modals/hooks/usePollDraft';
 import { sendPoll } from '@/features/message-modals/lib/actions';
 import {

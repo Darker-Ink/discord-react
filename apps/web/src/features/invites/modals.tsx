@@ -1,5 +1,5 @@
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { TransferPreview } from './components/TransferPreview';
 import { transferGroup } from './lib/actions';
 

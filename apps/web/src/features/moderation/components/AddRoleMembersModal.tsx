@@ -5,7 +5,7 @@ import { FormModal } from '@/features/modals';
 import { addMembersToRole } from '@/features/moderation/lib/actions';
 import { MAX_NEW_MEMBERS } from '@/features/moderation/lib/roles';
 import { UserPicker } from '@/shared/components/UserPicker';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 interface AddRoleMembersModalProps extends ModalRenderProps {
   guildId: string;

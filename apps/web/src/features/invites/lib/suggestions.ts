@@ -1,6 +1,6 @@
 import type { StatusType } from 'discord-mana';
 import { getGroupName, type GroupSummary } from '@/features/dms/lib/groups';
-import { getDisplayName, getUserTag, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 
 export interface UserSuggestion {
   type: 'user';

@@ -4,7 +4,7 @@ import { editMemberRoles } from '@/features/moderation/lib/actions';
 import { showBulkResult } from '@/features/moderation/lib/bulkToast';
 import { MAX_ROLES, type RoleAction, type RoleSummary } from '@/features/moderation/lib/roles';
 import { pluralize } from '@/shared/lib/pluralize';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { RoleCheckboxes } from './RoleCheckboxes';
 import { SelectedMembers } from './SelectedMembers';
 

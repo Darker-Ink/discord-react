@@ -12,7 +12,7 @@ import {
 } from 'discord-mana';
 import { adoptTag } from '@/features/guilds/lib/actions';
 import { useSubmit } from '@/features/modals';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import styles from './AdoptTagModal.module.css';
 import { TagPreview } from './TagPreview';
 

@@ -3,7 +3,7 @@ import { ChannelType } from 'discord-api-types/v10';
 import { Modal, Stack, Text, type ModalProps } from 'discord-mana';
 import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';
 import { MemberRolePicker, getPickableMembersAndRoles, type PickableRole } from '@/shared/components/MemberRolePicker';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import type { NewChannelState } from '@/features/channels/hooks/useNewChannel';
 import type { GuildInfo } from '@/features/channels/lib/permissions';
 

@@ -8,7 +8,7 @@ import {
   getAvatarSize,
   getDefaultAvatarURL,
 } from 'discord-mana';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './OtherRequestRow.module.css';
 
 const AVATAR_SIZE = 'SIZE_32';

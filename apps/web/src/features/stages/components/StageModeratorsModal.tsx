@@ -9,7 +9,7 @@ import {
   type PickableRole,
 } from '@/shared/components/MemberRolePicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 interface StageModeratorsModalProps extends ModalRenderProps {
   guild: { id: string; owner_id: string };

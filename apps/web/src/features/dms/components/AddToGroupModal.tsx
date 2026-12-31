@@ -6,7 +6,7 @@ import { GROUP_LIMIT, findSameGroups, type GroupSummary } from '@/features/dms/l
 import { useSubmit } from '@/features/modals';
 import { UserPicker } from '@/shared/components/UserPicker';
 import { pluralize } from '@/shared/lib/pluralize';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { GroupInviteField } from './GroupInviteField';
 import { NewGroupFields, type NewGroupDetails } from './NewGroupFields';
 

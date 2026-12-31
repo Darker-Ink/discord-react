@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getInterestedUsers } from '@/features/events/lib/actions';
 import type { ScheduledEvent } from '@/features/events/lib/types';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 /** Loads the first 100. */
 export const useInterestedUsers = (event: ScheduledEvent, knownUsers: Person[] = []) => {

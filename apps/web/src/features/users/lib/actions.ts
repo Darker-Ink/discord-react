@@ -1,6 +1,6 @@
 import { RelationshipTypes, showToast } from 'discord-mana';
 import { request } from '@/shared/lib/request';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 
 export const changeNickname = (guildId: string, userId: string, nick: string) => {
   return request('PATCH', `/guilds/${guildId}/members/${userId}`, { body: { nick } });

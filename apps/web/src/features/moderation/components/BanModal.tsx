@@ -6,7 +6,7 @@ import { banMember, banMembers } from '@/features/moderation/lib/actions';
 import { DEFAULT_DELETE_MESSAGES, DELETE_MESSAGE_OPTIONS } from '@/features/moderation/lib/deleteMessageOptions';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { pluralize } from '@/shared/lib/pluralize';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './BanModal.module.css';
 
 const OTHER = 'Other';

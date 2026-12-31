@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { Avatar, ClickableContainer, GroupIcon, Heading, Text, Tooltip, getDefaultAvatarURL } from 'discord-mana';
 import { describeInterested } from '@/features/events/lib/describeInterested';
 import type { EventDetails } from '@/features/events/lib/types';
-import { getDisplayName } from '@/shared/lib/userNames';
+import { getDisplayName } from '@/shared/lib/names';
 import { EventDescription } from './EventDescription';
 import { EventImage } from './EventImage';
 import { EventLocation } from './EventLocation';

@@ -6,7 +6,7 @@ import { blockUser, ignoreUser } from '@/features/users/lib/actions';
 import { findElement, type PlainElement, type ReportNode } from '@/features/users/lib/report/reportMenu';
 import { getReportedUser, type ReportSubject } from '@/features/users/lib/report/reportSubject';
 import { deleteReportedMessage } from '@/features/users/lib/report/reportActions';
-import { getDisplayName } from '@/shared/lib/userNames';
+import { getDisplayName } from '@/shared/lib/names';
 import { OneTimeAction } from './OneTimeAction';
 import styles from './ReportNextSteps.module.css';
 

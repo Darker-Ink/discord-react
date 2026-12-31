@@ -15,7 +15,7 @@ import { useEventForm } from '@/features/events/hooks/useEventForm';
 import { getScheduleError, isLocationReady, toPreviewEvent } from '@/features/events/lib/eventDraft';
 import { isActive } from '@/features/events/lib/occurrences';
 import type { EventFormData, ScheduledEvent } from '@/features/events/lib/types';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { InfoStep } from './InfoStep';
 import { LocationStep } from './LocationStep';
 import { ReviewStep } from './ReviewStep';

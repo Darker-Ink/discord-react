@@ -7,7 +7,7 @@ import { DEFAULT_TIMEOUT, TIMEOUT_ARTICLE } from '@/features/moderation/lib/time
 import { ReasonField } from '@/shared/components/ReasonField';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { pluralize } from '@/shared/lib/pluralize';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { TimeoutDurationPicker } from './TimeoutDurationPicker';
 
 interface TimeoutModalProps extends ModalRenderProps {

@@ -1,7 +1,7 @@
 import { PermissionFlagsBits, type APIGuild } from 'discord-api-types/v10';
 import { MessageFlags, type APIMessage, type APIMessageSnapshot, type StatusType } from 'discord-mana';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { getDisplayName, getUserTag, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, getDisplayNames, getUserTag, type Person } from '@/shared/lib/names';
 
 export interface UserDestination {
   type: 'user';
@@ -44,7 +44,7 @@ export const getDestinationName = (destination: Destination) => {
       return getDisplayName(destination.user);
 
     case 'group':
-      return destination.channel.name || destination.recipients.map(getDisplayName).join(', ');
+      return destination.channel.name || getDisplayNames(destination.recipients);
 
     case 'channel':
       return destination.channel.name ?? '';
@@ -60,7 +60,7 @@ const getSearchText = (destination: Destination) => {
       return `${name} ${getUserTag(destination.user)}`;
 
     case 'group':
-      return `${name} ${destination.recipients.map(getDisplayName).join(' ')}`;
+      return `${name} ${getDisplayNames(destination.recipients)}`;
 
     case 'channel':
       return `${name} ${destination.guild?.name ?? ''} ${destination.parent?.name ?? ''}`;

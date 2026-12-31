@@ -16,7 +16,7 @@ import {
 import { useSubmit } from '@/features/modals';
 import { RESTRICTIONS, type Restriction } from '@/features/users/lib/restrictions';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { ActionRow } from './ActionRow';
 import styles from './RestrictUserModal.module.css';
 import { RestrictionEffects } from './RestrictionEffects';

@@ -9,7 +9,7 @@ import {
 } from 'discord-mana';
 import { SearchPicker, type PickerProps } from '@/shared/components/SearchPicker';
 import { UserRow } from '@/shared/components/UserRow';
-import { getDisplayName, getUserTag } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import type { MemberOrRole, PickableRole } from './memberRoles';
 import styles from './MemberRolePicker.module.css';
 

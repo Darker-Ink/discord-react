@@ -15,7 +15,7 @@ import { ExternalLink } from '@/shared/components/ExternalLink';
 import { accountModals } from '@/features/account/modals';
 import { FormModal } from '@/features/modals';
 import { sendOwnershipCode, transferOwnership } from '@/features/server-settings/lib/actions';
-import { getUserTag, type Person } from '@/shared/lib/userNames';
+import { getUserTag, type Person } from '@/shared/lib/names';
 import { OwnershipArrow } from './OwnershipArrow';
 import styles from './TransferOwnershipModal.module.css';
 

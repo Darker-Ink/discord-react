@@ -3,7 +3,7 @@ import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRend
 import { useEventActions } from '@/features/events/hooks/useEventActions';
 import { getNextOccurrenceId } from '@/features/events/lib/occurrences';
 import type { EventDetails } from '@/features/events/lib/types';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { EventImage } from './EventImage';
 import { EventInfoTab } from './EventInfoTab';
 import { EventMenuButton } from './EventMenuButton';

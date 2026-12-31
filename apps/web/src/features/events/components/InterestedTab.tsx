@@ -4,7 +4,7 @@ import { useInterestedUsers } from '@/features/events/hooks/useInterestedUsers';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { UserRow } from '@/shared/components/UserRow';
 import { pluralize } from '@/shared/lib/pluralize';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import styles from './InterestedTab.module.css';
 
 interface InterestedTabProps {

@@ -1,5 +1,5 @@
 import { CloseButton, ModalRoot, Spinner, Text, showToast, type ModalRenderProps } from 'discord-mana';
-import { useCloseGuard } from '@/features/message-modals/hooks/useCloseGuard';
+import { useCloseGuard } from '@/features/modals';
 import { useEmojiSource } from '@/features/server-settings/hooks/useEmojiSource';
 import { EMOJI_MODAL_KEY, discardEmoji } from '@/features/server-settings/lib/emojiModal';
 import type { ServerEmoji } from '@/features/server-settings/lib/emojiImage';

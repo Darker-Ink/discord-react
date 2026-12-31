@@ -1,6 +1,6 @@
 import type { APIGuild, APIGuildScheduledEvent, Snowflake } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 /** What's different about one event of a series. Null times are the ones the series has. */
 export interface EventException {

@@ -1,5 +1,5 @@
 import { defineConfirm, defineModal } from '@/features/modals';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { acceptStranger, removeFriend } from './lib/actions';
 
 export const userModals = {

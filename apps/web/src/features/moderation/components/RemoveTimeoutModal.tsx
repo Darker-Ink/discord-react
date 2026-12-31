@@ -3,7 +3,7 @@ import { FormModal } from '@/features/modals';
 import { removeTimeout } from '@/features/moderation/lib/actions';
 import { TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { TimeLeft } from './TimeLeft';
 
 interface RemoveTimeoutModalProps extends ModalRenderProps {

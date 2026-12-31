@@ -1,6 +1,6 @@
 import { TextInput } from 'discord-mana';
 import { getDefaultGroupName } from '@/features/dms/lib/groups';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 import { GroupIconEditor } from './GroupIconEditor';
 import styles from './NewGroupFields.module.css';
 

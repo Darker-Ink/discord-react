@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
+import { COMMUNITY_ARTWORK } from '@/shared/lib/artwork';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import {
   CREATE_CHANNEL,
@@ -21,9 +22,6 @@ interface EnableCommunityModalProps extends ModalRenderProps {
   channels: ChannelSummary[];
 }
 
-const ARTWORK_URL =
-  'https://cdn.discordapp.com/assets/content/3956ff6cb15230c8f21653fee2a8cea719aebeb9dceda42ac326d0e4bccff159.svg';
-
 /** Turns a server into a community server. Steps with nothing to change are left out. */
 export const EnableCommunityModal = ({ guild, everyoneRole, channels, ...props }: EnableCommunityModalProps) => {
   const [missing] = useState(() => getMissingSettings(guild, everyoneRole));
@@ -41,7 +39,7 @@ export const EnableCommunityModal = ({ guild, everyoneRole, channels, ...props }
       title: 'Enable Community',
       subtitle:
         'Community Servers are larger spaces built around shared interests. Enabling Community requires setting up safety settings, an Updates channel, and moderation settings.',
-      graphic: { type: 'image', src: ARTWORK_URL },
+      graphic: COMMUNITY_ARTWORK,
       gradientColor: 'green',
     },
     nextButtonProps: { text: 'Get Started' },

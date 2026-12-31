@@ -10,7 +10,7 @@ import {
 } from 'discord-mana';
 import { describeInterested } from '@/features/events/lib/describeInterested';
 import type { EventDetails } from '@/features/events/lib/types';
-import { getDisplayName } from '@/shared/lib/userNames';
+import { getDisplayName } from '@/shared/lib/names';
 import { EventDescription } from './EventDescription';
 import { EventLocation } from './EventLocation';
 import { EventStatus } from './EventStatus';

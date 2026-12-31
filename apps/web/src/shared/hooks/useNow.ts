@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const SECOND = 1000;
 
 /** The time, updated every second until `until`. */
-export const useNow = (until: number) => {
+export const useNow = (until = Infinity) => {
   const [now, setNow] = useState(Date.now);
 
   useEffect(() => {

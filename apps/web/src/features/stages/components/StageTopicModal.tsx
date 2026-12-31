@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Checkbox, Text, TextInput, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { useSubmit } from '@/features/modals';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import { startStage, updateStageTopic } from '@/features/stages/lib/actions';
-import { STAGE_ARTWORK } from '@/features/stages/lib/artwork';
+import { STAGE_ARTWORK } from '@/shared/lib/artwork';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import styles from './StageTopicModal.module.css';
@@ -60,7 +59,7 @@ export const StageTopicModal = ({
     : { title: 'Edit Stage', subtitle: 'Change the topic', submitText: 'Save Changes' };
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       {...texts}
       form={form}
@@ -89,6 +88,6 @@ export const StageTopicModal = ({
           Your Stage will be hosted in <strong>{channels[0].name}</strong>.
         </Text>
       )}
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

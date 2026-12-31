@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { Avatar, GuildTagChip, Text, getDefaultAvatarURL } from 'discord-mana';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import type { ServerTag } from './AdoptTagModal';
 import styles from './TagPreview.module.css';
 

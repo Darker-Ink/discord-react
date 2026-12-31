@@ -1,5 +1,5 @@
 import { Avatar, Text, getDefaultAvatarURL } from 'discord-mana';
-import { getDisplayName, type Person } from '@/shared/lib/userNames';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './TransferPreview.module.css';
 
 /** A dashed line from one avatar to the other. */

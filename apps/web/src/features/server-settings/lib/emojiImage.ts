@@ -1,3 +1,4 @@
+import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 import { isAnimated } from '@/shared/components/ImageCropper/gif/cropAnimation';
 
@@ -31,7 +32,7 @@ export const getFileEmojiName = (file: File) => {
 
 const downloadEmoji = async ({ id, name, animated }: ServerEmoji) => {
   const extension = animated ? 'gif' : 'png';
-  const response = await fetch(`https://cdn.discordapp.com/emojis/${id}.${extension}?size=${EMOJI_SIZE}`);
+  const response = await fetch(getEmojiFileURL(id, extension, EMOJI_SIZE));
 
   if (!response.ok) {
     throw new UserError('Please select a different image, this one is not valid.');

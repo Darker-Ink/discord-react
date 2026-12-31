@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
+import { getGroupIconURL } from '@/shared/lib/cdn';
 import { updateGroup } from '@/features/dms/lib/actions';
 import { discardChanges } from '@/features/dms/lib/confirms';
-import { getDefaultGroupName, getGroupIconUrl, type GroupSummary } from '@/features/dms/lib/groups';
+import { getDefaultGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 import { FormModal } from '@/features/modals';
 import { GroupIconEditor } from './GroupIconEditor';
 
@@ -19,7 +20,7 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
   // Undefined until it's changed, null when it's removed.
   const [newIcon, setNewIcon] = useState<string | null>();
 
-  const icon = newIcon === undefined ? getGroupIconUrl(group, ICON_SIZE) : newIcon;
+  const icon = newIcon === undefined ? getGroupIconURL(group, ICON_SIZE) : newIcon;
   const hasNewName = name !== (group.name ?? '');
   const hasChanges = hasNewName || newIcon !== undefined;
 
