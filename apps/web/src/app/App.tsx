@@ -40,22 +40,24 @@ const Screens = () => {
     );
   }
 
-  if (!isReady) {
-    return <LoadingScreen />;
-  }
-
   return (
-    <Switch>
-      <Route path={SETTINGS_PATH} component={SettingsScreen} />
+    <>
+      {isReady && (
+        <Switch>
+          <Route path={SETTINGS_PATH} component={SettingsScreen} />
 
-      <Route path={CHANNEL_ROUTE}>
-        <MainLayout>
-          <ChannelScreen />
-        </MainLayout>
-      </Route>
+          <Route path={CHANNEL_ROUTE}>
+            <MainLayout>
+              <ChannelScreen />
+            </MainLayout>
+          </Route>
 
-      <Redirect to={getChannelPath(null)} replace />
-    </Switch>
+          <Redirect to={getChannelPath(null)} replace />
+        </Switch>
+      )}
+
+      <LoadingScreen />
+    </>
   );
 };
 

@@ -1,12 +1,25 @@
-import { AccessibilityPreferencesContext, Anchor, isThemeLight, Text, useThemeContext } from 'discord-mana';
+import {
+  AccessibilityPreferencesContext,
+  Anchor,
+  isThemeLight,
+  Text,
+  useThemeContext,
+  XNeutralIcon,
+} from 'discord-mana';
 import clsx from 'clsx';
 import { useContext, useEffect, useState } from 'react';
 import darkLogoUrl from '@/app/assets/loading-dark.webm?url';
 import lightLogoUrl from '@/app/assets/loading-light.webm?url';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { getLoadingTip } from './loadingTips';
 import styles from './LoadingScreen.module.css';
+import { StatusPageIcon } from './StatusPageIcon';
+import { useLinger } from './useLinger';
 
+const SUPPORT_URL = 'https://twitter.com/discord_support';
 const STATUS_URL = 'https://discordstatus.com';
+
+const FADE_DURATION = 200;
 
 /** Long enough that something's probably wrong. */
 const PATIENCE = 10_000;
@@ -23,20 +36,19 @@ const useIsSlow = () => {
   return isSlow;
 };
 
-/** Until the server list and channels are there. */
-export const LoadingScreen = () => {
+const Content = ({ isLeaving }: { isLeaving: boolean }) => {
   const { theme } = useThemeContext();
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
   const [tip] = useState(getLoadingTip);
   const isSlow = useIsSlow();
 
   return (
-    <main className={styles.screen}>
+    <main className={styles.screen} data-is-leaving={isLeaving || undefined}>
       <video
         className={styles.logo}
         src={isThemeLight(theme) ? lightLogoUrl : darkLogoUrl}
         autoPlay={!reducedMotion.enabled}
-        loop
+        loop={!isLeaving}
         muted
         playsInline
         aria-label="Loading"
@@ -53,14 +65,30 @@ export const LoadingScreen = () => {
       </div>
 
       <footer className={clsx(styles.problems, isSlow && styles.shown)} inert={!isSlow}>
-        <Text variant="body-sm/normal" color="text-default">
-          Connection problems?
+        <Text className={styles.question} variant="body-sm/normal" color="text-default">
+          Connection problems? Let us know!
         </Text>
 
-        <Anchor className={styles.status} href={STATUS_URL}>
-          Server Status
-        </Anchor>
+        <div className={styles.links}>
+          <Anchor className={styles.link} href={SUPPORT_URL}>
+            <XNeutralIcon size="xs" color="currentColor" />
+            Tweet Us
+          </Anchor>
+
+          <Anchor className={styles.link} href={STATUS_URL}>
+            <StatusPageIcon />
+            Server Status
+          </Anchor>
+        </div>
       </footer>
     </main>
   );
+};
+
+/** On top of everything while there's no connection, at the start and whenever it's lost. */
+export const LoadingScreen = () => {
+  const isConnected = useClientStore('session', ({ connection }) => connection === 'connected');
+  const isShown = useLinger(!isConnected, FADE_DURATION);
+
+  return isShown && <Content isLeaving={isConnected} />;
 };
