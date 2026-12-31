@@ -6,6 +6,9 @@ import {
   type Channel,
 } from '@discord-react/core';
 import { Menu, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { channelModals } from '@/features/channels/modals';
+import { joinThread, reopenThread } from '@/features/threads/lib/threadActions';
+import { useCanSend } from '@/shared/hooks/useCanSend';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -29,21 +32,27 @@ const FLAGS = [
 
 /** What the user can do with a thread. Items without an action don't do anything yet. */
 export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
-  const { id, member, owner_id: ownerId, guild_id: guildId = '' } = thread;
+  const { id, member, owner_id: ownerId, guild_id: guildId = '', thread_metadata: metadata } = thread;
   const { can } = usePermissions(id);
   const isOwner = useCurrentUser()?.id === ownerId;
   const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
   const unreadIds = useUnreadIdsInside(guildId, id);
   const isDeveloper = useDeveloperMode();
+  const canSend = useCanSend(thread);
 
   const isModerator = can(Permissions.ManageThreads);
+  const isLocked = metadata?.locked ?? false;
   const canEdit = isModerator || isOwner;
+  const canClose = isModerator || (isOwner && !isLocked);
+  const canReopen = isModerator || (canSend && !isLocked);
   const inheritedLevel = guild ? getInheritedNotificationLevel(thread, settings, guild) : NotificationLevel.AllMessages;
   const flags = member?.flags ?? 0;
 
   return (
     <Menu navId="thread-menu" aria-label="Thread actions" onClose={onClose} onSelect={onClose}>
+      <MenuGroup>{!member && <MenuItem id="join" label="Join Thread" action={() => void joinThread(id)} />}</MenuGroup>
+
       <MenuGroup>
         <MenuItem
           id="mark-read"
@@ -58,8 +67,20 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {canEdit && <MenuItem id="close" label="Close Thread" />}
-        {isModerator && <MenuItem id="lock" label="Lock Thread" />}
+        {metadata?.archived
+          ? canReopen && <MenuItem id="reopen" label="Open Thread" action={() => void reopenThread(id)} />
+          : canClose && (
+              <MenuItem id="close" label="Close Thread" action={() => void client.threads.setArchived(id, true)} />
+            )}
+
+        {isModerator && (
+          <MenuItem
+            id="lock"
+            label={isLocked ? 'Unlock Thread' : 'Lock Thread'}
+            action={() => void client.threads.setLocked(id, !isLocked)}
+          />
+        )}
+
         {canEdit && <MenuItem id="edit" label="Edit Thread" />}
         {renderCopyItem('Copy Link', getChannelLink(guildId, id))}
       </MenuGroup>
@@ -87,7 +108,16 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         </MenuGroup>
       )}
 
-      <MenuGroup>{isModerator && <MenuItem id="delete" label="Delete Thread" color="danger" />}</MenuGroup>
+      <MenuGroup>
+        {isModerator && (
+          <MenuItem
+            id="delete"
+            label="Delete Thread"
+            color="danger"
+            action={() => void channelModals.deleteChannel.open({ channel: thread })}
+          />
+        )}
+      </MenuGroup>
 
       <MenuGroup>
         {member && <MenuItem id="leave" label="Leave Thread" action={() => void client.threads.leave(id)} />}

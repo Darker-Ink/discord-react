@@ -1,8 +1,6 @@
 import { isThread, type Channel } from '@discord-react/core';
-import { HeaderBar, MoreHorizontalIcon } from 'discord-mana';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { PinsButton } from '@/features/pins';
-import { ThreadsButton } from '@/features/threads';
+import { ThreadMoreButton, ThreadsButton } from '@/features/threads';
 import { MembersButton } from './MembersButton';
 import { NotificationsButton } from './NotificationsButton';
 
@@ -13,6 +11,6 @@ export const ServerToolbar = ({ channel }: { channel: Channel }) => (
     <NotificationsButton channel={channel} />
     <PinsButton channelId={channel.id} />
     <MembersButton />
-    {isThread(channel) && <HeaderBar.Icon icon={MoreHorizontalIcon} tooltip="More" onClick={notBuiltYet} />}
+    {isThread(channel) && <ThreadMoreButton thread={channel} />}
   </>
 );

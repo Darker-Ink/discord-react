@@ -69,10 +69,16 @@ export const createChannelsStore = createEventStore<ChannelsState>({
     THREAD_UPDATE: mergeRaw,
     THREAD_DELETE: ({ channels }, { id }) => ({ channels: omit(channels, id) }),
 
-    THREAD_LIST_SYNC: (state, { guild_id: guildId, threads }) => {
+    THREAD_LIST_SYNC: (state, { guild_id: guildId, threads, members = [] }) => {
+      const joined = new Map(members.map((member) => [member.id, member]));
+
       return addChannels(
         state,
-        threads.map((thread) => ({ ...state.channels[thread.id], ...toChannel(thread, guildId) })),
+        threads.map((thread) => {
+          const known = { ...state.channels[thread.id], ...toChannel(thread, guildId) };
+
+          return { ...known, member: joined.get(thread.id) ?? known.member };
+        }),
       );
     },
 

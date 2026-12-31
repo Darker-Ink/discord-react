@@ -55,18 +55,20 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
     return search(channelId, options, attempt + 1);
   };
 
+  /** The answer is applied right away, the event can take a while. */
+  const update = async (channelId: string, changes: { archived?: boolean; locked?: boolean }) => {
+    const thread = await rest.patch<RawChannel>(`/channels/${channelId}`, { body: changes });
+
+    dispatcher.dispatch('THREAD_UPDATE', thread);
+  };
+
   return {
     /** Finds threads of a channel and puts them in the store. */
     search: async (channelId: string, options: ThreadSearch) => {
-      const { threads = [], members = [], has_more: hasMore } = await search(channelId, options);
+      const { threads = [], members, has_more: hasMore } = await search(channelId, options);
       const guildId = stores.channels.getState().channels[channelId]?.guild_id ?? '';
 
-      const joined = threads.map((thread) => ({
-        ...thread,
-        member: thread.member ?? members.find(({ id }) => id === thread.id),
-      }));
-
-      dispatcher.dispatch('THREAD_LIST_SYNC', { guild_id: guildId, threads: joined });
+      dispatcher.dispatch('THREAD_LIST_SYNC', { guild_id: guildId, threads, members });
 
       return { threadIds: threads.map(({ id }) => id), hasMore: hasMore ?? false };
     },
@@ -80,6 +82,21 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
       return rest.patch(`/channels/${channelId}/thread-members/@me/settings`, { body: { flags: flag } });
     },
 
+    /** Closes a thread or opens it again. */
+    setArchived: (channelId: string, archived: boolean) => update(channelId, { archived }),
+
+    /** Only moderators can write in a locked thread. One that's closed has to be open for the change. */
+    setLocked: async (channelId: string, locked: boolean) => {
+      const isArchived = stores.channels.getState().channels[channelId]?.thread_metadata?.archived ?? false;
+
+      if (isArchived) {
+        await update(channelId, { archived: false });
+      }
+
+      await update(channelId, { locked, archived: isArchived });
+    },
+
+    join: (channelId: string) => rest.post(`/channels/${channelId}/thread-members/@me`),
     leave: (channelId: string) => rest.delete(`/channels/${channelId}/thread-members/@me`),
   };
 };
