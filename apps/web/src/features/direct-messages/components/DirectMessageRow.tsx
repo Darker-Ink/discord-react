@@ -1,9 +1,11 @@
-import { isBlockedOrIgnored, type Channel, type User } from '@discord-react/core';
+import { isBlocked, isBlockedOrIgnored, type Channel, type User } from '@discord-react/core';
 import {
   ActivityStatus,
   BotTag,
   BotTagTypes,
+  DenyIcon,
   DisplayNameEffectDisplayTypes,
+  EyeSlashIcon,
   getNameplate,
   getPresenceStatus,
   humanizeStatus,
@@ -21,6 +23,7 @@ import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useIsTyping } from '@/shared/hooks/useIsTyping';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import styles from './DirectMessageRow.module.css';
 import { PrivateChannelRow } from './PrivateChannelRow';
 
 interface DirectMessageRowProps {
@@ -37,6 +40,9 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
   const visibleUser = useVisibleUser(user);
   const isTyping = useIsTyping(channel.id);
   const isDimmed = useClientStore('relationships', (state) => isBlockedOrIgnored(state, user.id));
+
+  const isUserBlocked = useClientStore('relationships', (state) => isBlocked(state, user.id));
+  const DimmedIcon = isUserBlocked ? DenyIcon : EyeSlashIcon;
 
   const presence = useClientStore('presences', ({ presences }) => presences[user.id]) as APIPresence | undefined;
   const { status, isMobileOnline } = getPresenceStatus(presence);
@@ -61,6 +67,7 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
       height={height}
       label={user.system ? `${name}, official message` : `${name}, direct message, ${humanizeStatus(status)}`}
       isDimmed={isDimmed}
+      icon={isDimmed && <DimmedIcon size="xs" color="currentColor" />}
       contentRef={contentRef}
       onHoverChange={setIsHovered}
       avatar={
@@ -74,21 +81,19 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
         />
       }
       name={
-        <UserNameWithEffects
-          userName={name}
-          displayNameStyles={user.display_name_styles}
-          effectDisplayType={isActive ? DisplayNameEffectDisplayTypes.ANIMATED : DisplayNameEffectDisplayTypes.PLAIN}
-          loop={isHovered}
-          boldFontOpacity={0.9}
-        />
+        <>
+          <UserNameWithEffects
+            userName={name}
+            displayNameStyles={user.display_name_styles}
+            effectDisplayType={isActive ? DisplayNameEffectDisplayTypes.ANIMATED : DisplayNameEffectDisplayTypes.PLAIN}
+            loop={isHovered}
+            boldFontOpacity={0.9}
+          />
+
+          <UserGuildTag className={styles.tag} primaryGuild={visibleUser.primary_guild} disableGuildProfile inline />
+        </>
       }
-      tag={
-        user.system ? (
-          <BotTag type={BotTagTypes.SYSTEM_DM} verified />
-        ) : (
-          <UserGuildTag primaryGuild={visibleUser.primary_guild} disableGuildProfile inline />
-        )
-      }
+      badge={user.system && <BotTag type={BotTagTypes.SYSTEM_DM} verified />}
       subText={subText}
       background={
         <Nameplate

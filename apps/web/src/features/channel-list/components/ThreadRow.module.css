@@ -1,0 +1,8 @@
+/* Leaves room for the line to the channel. */
+.row {
+  padding-inline-start: calc(28px + var(--space-xs));
+}
+
+.badge {
+  margin-inline-end: var(--space-4);
+}

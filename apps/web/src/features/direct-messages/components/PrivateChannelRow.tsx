@@ -22,11 +22,14 @@ interface PrivateChannelRowProps {
   /** Looks muted, whatever the settings say. */
   isDimmed?: boolean;
 
+  /** Says why it's different, when the close button isn't there. */
+  icon?: ReactNode;
+
   avatar: ReactNode;
   name: ReactNode;
 
   /** After the name. */
-  tag?: ReactNode;
+  badge?: ReactNode;
 
   subText?: ReactNode;
   background?: ReactNode;
@@ -44,9 +47,10 @@ export const PrivateChannelRow = ({
   height,
   label,
   isDimmed = false,
+  icon,
   avatar,
   name,
-  tag,
+  badge,
   subText,
   background,
   contentRef,
@@ -66,24 +70,29 @@ export const PrivateChannelRow = ({
   return (
     <>
       <ListRow
-        className={clsx(styles.row, isMuted && !isActive && styles.muted)}
+        className={clsx(styles.row, isUnread && !isMuted && styles.unread, isMuted && !isActive && styles.muted)}
         href={getChannelPath(null, channel.id)}
         label={isUnread ? `unread, ${label}` : label}
         height={height}
         isSelected={isActive}
         isUnread={isUnread}
         isMuted={isMuted}
+        hasQuietUnread={isUnread && isMuted}
         onContextMenu={openContextMenu}
         onHoverChange={onHoverChange}
         background={background}
         trailing={
-          <Clickable
-            className={styles.close}
-            aria-label={channel.type === ChannelType.GroupDM ? 'Leave Group' : 'Close DM'}
-            onClick={close}
-          >
-            <XSmallIcon size="xs" color="currentColor" />
-          </Clickable>
+          <>
+            {icon && <div className={styles.icon}>{icon}</div>}
+
+            <Clickable
+              className={styles.close}
+              aria-label={channel.type === ChannelType.GroupDM ? 'Leave Group' : 'Close DM'}
+              onClick={close}
+            >
+              <XSmallIcon size="xs" color="currentColor" />
+            </Clickable>
+          </>
         }
       >
         <div ref={contentRef} className={styles.content}>
@@ -92,7 +101,7 @@ export const PrivateChannelRow = ({
           <div className={styles.text}>
             <div className={styles.nameLine}>
               <div className={clsx(styles.name, textVariantClassNames['body-md/medium'])}>{name}</div>
-              {tag && <div className={styles.tag}>{tag}</div>}
+              {badge}
             </div>
 
             {subText && <div className={styles.subText}>{subText}</div>}

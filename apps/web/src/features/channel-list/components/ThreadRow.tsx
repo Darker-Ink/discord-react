@@ -9,6 +9,8 @@ import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
 import { ChannelName } from './ChannelName';
 import styles from './ChannelRow.module.css';
 import { ThreadMenu } from './ThreadMenu';
+import rowStyles from './ThreadRow.module.css';
+import { ThreadSpine } from './ThreadSpine';
 
 interface ThreadRowProps extends ThreadItem {
   isSelected: boolean;
@@ -16,7 +18,17 @@ interface ThreadRowProps extends ThreadItem {
 }
 
 export const ThreadRow = memo(
-  ({ channel, isLast, isSelected, isUnread, isMuted, mentionCount, height }: ThreadRowProps) => {
+  ({
+    channel,
+    isFirst,
+    isLast,
+    isSelected,
+    isUnread,
+    isMuted,
+    hasQuietUnread,
+    mentionCount,
+    height,
+  }: ThreadRowProps) => {
     const name = channel.name ?? '';
 
     const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
@@ -26,16 +38,22 @@ export const ThreadRow = memo(
     return (
       <>
         <ListRow
-          className={clsx(styles.thread, isMuted && !isSelected && styles.muted)}
+          className={clsx(
+            rowStyles.row,
+            isSelected && styles.selected,
+            isUnread && !isMuted && styles.unread,
+            isMuted && !isSelected && styles.muted,
+          )}
           href={getChannelPath(channel.guild_id, channel.id)}
           label={getRowLabel({ name, kind: 'thread', isUnread, mentionCount })}
           height={height}
           isSelected={isSelected}
           isUnread={isUnread}
           isMuted={isMuted}
+          hasQuietUnread={hasQuietUnread && !isSelected}
           onContextMenu={openContextMenu}
-          leading={<span className={clsx(styles.spine, isLast && styles.lastSpine)} />}
-          trailing={mentionCount > 0 && <NumberBadge count={mentionCount} aria-hidden />}
+          leading={<ThreadSpine isFirst={isFirst} isLast={isLast} />}
+          trailing={mentionCount > 0 && <NumberBadge className={rowStyles.badge} count={mentionCount} aria-hidden />}
         >
           <ChannelName name={name} isThread />
         </ListRow>

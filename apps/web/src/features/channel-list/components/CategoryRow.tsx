@@ -1,7 +1,10 @@
+import { Permissions } from '@discord-react/core';
 import clsx from 'clsx';
-import { ChevronSmallDownIcon, Clickable, Text, Tooltip } from 'discord-mana';
+import { ChevronSmallDownIcon, Clickable, PlusMediumIcon, Text, Tooltip } from 'discord-mana';
 import { memo } from 'react';
+import { RowAction } from '@/shared/components/RowAction';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import type { CategoryItem } from '@/features/channel-list/lib/listItems';
 import { CategoryMenu } from './CategoryMenu';
@@ -17,6 +20,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
     <CategoryMenu category={channel} guildId={guildId} onClose={onClose} />
   ));
 
+  const { can } = usePermissions(channel.id);
   const toggle = () => void client.guilds.setCategoryCollapsed(guildId, channel.id, !isCollapsed);
 
   return (
@@ -40,6 +44,10 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
 
           <ChevronSmallDownIcon className={styles.icon} size="custom" color="currentColor" />
         </Clickable>
+
+        {can(Permissions.ManageChannels) && (
+          <RowAction className={styles.add} icon={PlusMediumIcon} label="Create Channel" />
+        )}
       </li>
 
       {contextMenu}

@@ -1,0 +1,99 @@
+.list {
+  padding-inline-start: calc(28px + var(--space-xs));
+}
+
+.user {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  height: 32px;
+  box-sizing: border-box;
+  padding-inline: var(--space-xs);
+  border-radius: var(--radius-sm);
+  color: var(--channels-default);
+  cursor: pointer;
+}
+
+.avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  background-position: center;
+  background-size: cover;
+}
+
+.user:hover {
+  background: var(--interactive-background-hover);
+}
+
+.user:hover .name {
+  color: var(--interactive-text-hover);
+}
+
+.user:active {
+  background: var(--interactive-background-active);
+}
+
+.user[aria-expanded='true'] {
+  background: var(--interactive-background-selected);
+}
+
+.user[aria-expanded='true'] .name {
+  color: var(--interactive-text-active);
+}
+
+.nameLine {
+  display: flex;
+  flex: 1;
+  gap: var(--space-4);
+  align-items: center;
+  min-width: 0;
+}
+
+.nameLine .tag {
+  margin-block-start: 1px;
+  background: var(--background-mod-subtle);
+}
+
+.user:hover .tag {
+  background: var(--interactive-background-hover);
+}
+
+:global(.theme-light) .user:hover .tag {
+  background: var(--background-mod-strong);
+}
+
+.icons {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.icon {
+  display: block;
+}
+
+.byServer {
+  color: var(--icon-feedback-critical);
+}
+
+.audience {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  height: 24px;
+  margin-block-start: var(--space-4);
+  padding-inline-start: var(--space-xs);
+}
+
+.audienceIcon {
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  background: var(--background-base-lowest);
+  color: var(--interactive-text-default);
+}

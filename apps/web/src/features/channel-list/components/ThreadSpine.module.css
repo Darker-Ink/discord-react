@@ -1,0 +1,29 @@
+.line {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(8px + var(--space-xs) * 2);
+  width: 2px;
+  background: var(--spine-default);
+}
+
+.first {
+  border-start-start-radius: 2px;
+  border-start-end-radius: 2px;
+}
+
+/* The curve goes on from here. */
+.last {
+  inset-block-end: calc(50% + 4px);
+}
+
+/* The middle of the picture is the middle of the row. */
+.curve {
+  position: absolute;
+  inset-block-start: calc(50% - 7px);
+  inset-inline-start: calc(8px + var(--space-xs) * 2);
+  color: var(--spine-default);
+}
+
+.curve:dir(rtl) {
+  transform: scaleX(-1);
+}

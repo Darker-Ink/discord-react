@@ -1,21 +1,47 @@
-import { getOverride, type Channel } from '@discord-react/core';
-import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import {
+  ChannelType,
+  getInheritedNotificationLevel,
+  getOverride,
+  isVocal,
+  Permissions,
+  type Channel,
+  type Guild,
+} from '@discord-react/core';
+import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
-import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';
+import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
+import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { renderChannelNotificationItems } from '@/shared/lib/renderChannelNotificationItems';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { getChannelLink } from '@/shared/lib/routes';
+import { useChannelSiblings } from '@/features/channel-list/hooks/useChannelSiblings';
+import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';
 
 interface ChannelMenuProps {
   channel: Channel;
-  guildId: string;
+  guild: Guild;
   onClose: () => void;
 }
 
-export const ChannelMenu = ({ channel, guildId, onClose }: ChannelMenuProps) => {
-  const override = getOverride(useGuildSettings(guildId), channel.id);
-  const unreadIds = useUnreadIdsInside(guildId, channel.id);
+/** What the user can do with a channel. Items without an action don't do anything yet. */
+export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
+  const { can } = usePermissions(channel.id);
+  const settings = useGuildSettings(guild.id);
+  const unreadIds = useUnreadIdsInside(guild.id, channel.id);
+  const isDeveloper = useDeveloperMode();
+  const { categories, isFirst, isLast } = useChannelSiblings(channel, guild.id);
+
+  const isVoice = isVocal(channel);
+  const canManage = can(Permissions.ManageChannels);
+  const canCreateSame = isVoice || channel.type === ChannelType.GuildText;
+
+  const notificationItems = renderChannelNotificationItems(
+    channel,
+    getOverride(settings, channel.id),
+    getInheritedNotificationLevel(channel, settings, guild),
+  );
 
   return (
     <Menu navId="channel-menu" aria-label="Channel actions" onClose={onClose} onSelect={onClose}>
@@ -28,12 +54,58 @@ export const ChannelMenu = ({ channel, guildId, onClose }: ChannelMenuProps) => 
         />
       </MenuGroup>
 
-      <MenuGroup>{renderChannelNotificationItems(channel, override)}</MenuGroup>
+      <MenuGroup>
+        <MenuItem id="favorite" label="Add to Favorites" iconLeft={StarIcon} />
+      </MenuGroup>
 
       <MenuGroup>
-        {renderCopyItem('Copy Link', getChannelLink(guildId, channel.id))}
-        {renderCopyItem('Copy Channel ID', channel.id)}
+        {can(Permissions.CreateInstantInvite) && (
+          <MenuItem id="invite" label={isVoice ? 'Invite to Voice' : 'Invite to Channel'} />
+        )}
+
+        <MenuItem id="pin" label="Pin Channel to Top" />
+        {renderCopyItem('Copy Link', getChannelLink(guild.id, channel.id))}
       </MenuGroup>
+
+      <MenuGroup>
+        {isVoice && <MenuItem id="open-chat" label="Open Chat" />}
+        {isVoice && <MenuCheckboxItem id="hide-names" label="Hide Names" checked={false} action={notBuiltYet} />}
+      </MenuGroup>
+
+      {/* Voice channels don't have messages that make a sound. */}
+      <MenuGroup>{isVoice ? notificationItems[0] : notificationItems}</MenuGroup>
+
+      <MenuGroup>
+        {canManage && (
+          <MenuItem id="move" label="Move to...">
+            <MenuGroup>
+              <MenuItem id="move-category" label="Category">
+                {categories.map(({ id, name }) => (
+                  <MenuItem key={id} id={`move-${id}`} label={name ?? ''} disabled={id === channel.parent_id} />
+                ))}
+              </MenuItem>
+            </MenuGroup>
+
+            <MenuGroup>
+              <MenuItem id="move-first" label="First in Category" disabled={isFirst} />
+              <MenuItem id="move-last" label="Last in Category" disabled={isLast} />
+            </MenuGroup>
+          </MenuItem>
+        )}
+      </MenuGroup>
+
+      <MenuGroup>
+        {canManage && <MenuItem id="edit" label="Edit Channel" />}
+        {canManage && <MenuItem id="duplicate" label="Duplicate Channel" />}
+
+        {canManage && canCreateSame && (
+          <MenuItem id="create" label={isVoice ? 'Create Voice Channel' : 'Create Text Channel'} />
+        )}
+
+        {canManage && <MenuItem id="delete" label="Delete Channel" color="danger" />}
+      </MenuGroup>
+
+      <MenuGroup>{isDeveloper && renderCopyItem('Copy Channel ID', channel.id)}</MenuGroup>
     </Menu>
   );
 };

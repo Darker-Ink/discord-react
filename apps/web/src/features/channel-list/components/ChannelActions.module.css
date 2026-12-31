@@ -1,0 +1,31 @@
+/* The buttons show while the mouse or the focus is in the row, and the info when they don't. */
+.actions,
+.onlyOnHover {
+  display: none;
+}
+
+.info {
+  margin-inline-start: var(--space-4);
+  padding-inline-end: var(--space-4);
+}
+
+li:is(:hover, :focus-within) .actions {
+  display: flex;
+}
+
+li:is(:hover, :focus-within) .onlyOnHover {
+  display: block;
+}
+
+li:is(:hover, :focus-within) .info {
+  display: none;
+}
+
+/* The selected channel always has them, if there's no info. */
+.pinned {
+  display: flex;
+}
+
+.selected .action.action {
+  color: var(--icon-strong);
+}

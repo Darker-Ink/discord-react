@@ -1,17 +1,26 @@
 .sidebar {
+  --list-row-color: var(--text-muted);
+  --list-row-selected-color: var(--text-default);
+  --list-row-active-background: var(--interactive-background-selected);
+
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
 }
 
-.scroller {
-  flex: 1;
+.search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 49px;
+  box-sizing: border-box;
+  padding-inline: var(--space-xs);
+  border-block-end: 1px solid var(--app-frame-border);
 }
 
-.title {
-  box-sizing: border-box;
-  height: 24px;
-  padding-inline: var(--space-md);
-  color: var(--channels-default);
+/* The end is behind the account panel. */
+.scroller {
+  flex: 1;
+  margin-block-end: -16px;
 }

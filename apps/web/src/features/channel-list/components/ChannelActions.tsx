@@ -1,0 +1,61 @@
+import { isVocal, Permissions, type Channel } from '@discord-react/core';
+import clsx from 'clsx';
+import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
+import type { ReactNode } from 'react';
+import { useLocation } from 'wouter';
+import { RowAction } from '@/shared/components/RowAction';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { getChannelPath } from '@/shared/lib/routes';
+import styles from './ChannelActions.module.css';
+
+/** Any of these is enough to have something to edit. */
+const EDITING = [Permissions.ManageChannels, Permissions.ManageRoles, Permissions.ManageWebhooks];
+
+interface ChannelActionsProps {
+  channel: Channel;
+  isSelected: boolean;
+
+  /** The user can't connect to it. */
+  isLocked: boolean;
+
+  /** Shown when the buttons aren't. */
+  info: ReactNode;
+}
+
+/** The buttons at the end of a channel. The ones for invites and for the settings don't do anything yet. */
+export const ChannelActions = ({ channel, isSelected, isLocked, info }: ChannelActionsProps) => {
+  const { can } = usePermissions(channel.id);
+  const [, navigate] = useLocation();
+  const isVoice = isVocal(channel);
+
+  if (isLocked) {
+    return info && <div className={styles.info}>{info}</div>;
+  }
+
+  return (
+    <>
+      <div className={clsx(styles.actions, isSelected && styles.selected, isSelected && !info && styles.pinned)}>
+        {isVoice && (
+          <RowAction
+            className={clsx(styles.action, styles.onlyOnHover)}
+            icon={ChatIcon}
+            label="Open Chat"
+            onClick={() => navigate(getChannelPath(channel.guild_id, channel.id))}
+          />
+        )}
+
+        {can(Permissions.CreateInstantInvite) && (
+          <RowAction
+            className={styles.action}
+            icon={UserPlusIcon}
+            label={isVoice ? 'Invite to Voice' : 'Invite to Channel'}
+          />
+        )}
+
+        {EDITING.some(can) && <RowAction className={styles.action} icon={SettingsIcon} label="Edit Channel" />}
+      </div>
+
+      {info && <div className={styles.info}>{info}</div>}
+    </>
+  );
+};

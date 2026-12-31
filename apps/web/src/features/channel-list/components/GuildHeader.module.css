@@ -1,91 +1,77 @@
 .header {
-  --guild-banner-height: 130px;
-
   position: relative;
   z-index: 3;
-  display: flex;
   flex: none;
-  align-items: center;
   height: var(--guild-header-height);
-  box-sizing: border-box;
-  padding: var(--space-xs);
-  border-block-end: 1px solid var(--app-frame-border);
 }
 
-.button {
+.content {
   position: relative;
   z-index: 1;
   display: flex;
-  flex: 1;
-  gap: var(--space-xs);
+  gap: var(--space-xxs);
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-xs);
+  border-block-end: 1px solid var(--app-frame-border);
+  color: var(--text-strong);
+}
+
+.button {
+  display: flex;
+  gap: 2px;
   align-items: center;
   min-width: 0;
   height: 32px;
   padding-inline: var(--space-xs);
   border-radius: var(--radius-sm);
-  color: var(--text-strong);
   cursor: pointer;
 }
 
-.button:hover,
-.button[aria-expanded='true'] {
-  background: var(--background-mod-subtle);
+.name {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  min-width: 0;
 }
 
-.name {
-  flex: 1;
+/* The badge has a pixel of room on both sides. */
+.badge {
+  flex: none;
+  margin-inline: 1px;
 }
 
 .arrow {
   flex: none;
+  margin-block-end: 3px;
 }
 
-/* The banner moves up with the list, until only the part behind the name is left. */
-.banner {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: var(--guild-banner-height);
-  overflow: hidden;
-  background: var(--background-base-low);
-  box-shadow: var(--shadow-low);
-  transform: translateY(calc(-1px * var(--banner-offset, 0)));
-  pointer-events: none;
+.invite {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
 }
 
-.banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--opacity-black-60), transparent 58px);
+.button:hover,
+.button[aria-expanded='true'],
+.invite:hover {
+  background: var(--background-mod-subtle);
 }
 
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.glass {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  backdrop-filter: blur(30px);
-}
-
+/* The banner goes under the edge around the lists. */
 .withBanner {
-  border-block-end-color: transparent;
+  margin-block-start: -1px;
 }
 
-.withBanner .button {
+.withBanner .content {
+  padding-block-start: calc(var(--space-xs) + 1px);
+  border-block-end: none;
   color: var(--white);
   filter: drop-shadow(0 1px 3px var(--opacity-black-60));
-}
-
-.scrolled .glass {
-  opacity: 1;
-}
-
-:global(.full-motion) .glass {
-  transition: opacity 0.15s ease-in-out;
 }

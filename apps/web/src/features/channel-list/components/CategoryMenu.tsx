@@ -1,7 +1,15 @@
-import { getOverride, NotificationLevel, type Channel } from '@discord-react/core';
+import {
+  getInheritedNotificationLevel,
+  getOverride,
+  NotificationLevel,
+  Permissions,
+  type Channel,
+} from '@discord-react/core';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
-import { useGuildSettings } from '@/shared/hooks/useEntities';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
+import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
+import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';
 import { client } from '@/shared/lib/client';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
@@ -14,8 +22,12 @@ interface CategoryMenuProps {
   onClose: () => void;
 }
 
+/** What the user can do with a category. Items without an action don't do anything yet. */
 export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) => {
+  const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
+  const isDeveloper = useDeveloperMode();
+  const canManage = usePermissions(category.id).can(Permissions.ManageChannels);
   const override = getOverride(settings, category.id);
   const unreadIds = useUnreadIdsInside(guildId, category.id);
 
@@ -59,11 +71,26 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
         {renderNotificationItem({
           level: override?.message_notifications ?? NotificationLevel.Inherit,
           inheritedLabel: 'Use Server Default',
+          inheritedLevel: guild && getInheritedNotificationLevel(category, settings, guild),
           onChange: (level) => void client.guilds.setChannelNotificationLevel(guildId, category.id, level),
         })}
       </MenuGroup>
 
-      <MenuGroup>{renderCopyItem('Copy Channel ID', category.id)}</MenuGroup>
+      <MenuGroup>
+        {canManage && (
+          <MenuItem id="move" label="Move to...">
+            <MenuItem id="move-first" label="First in List" disabled={categoryIds[0] === category.id} />
+            <MenuItem id="move-last" label="Last in List" disabled={categoryIds.at(-1) === category.id} />
+          </MenuItem>
+        )}
+      </MenuGroup>
+
+      <MenuGroup>
+        {canManage && <MenuItem id="edit" label="Edit Category" />}
+        {canManage && <MenuItem id="delete" label="Delete Category" color="danger" />}
+      </MenuGroup>
+
+      <MenuGroup>{isDeveloper && renderCopyItem('Copy Channel ID', category.id)}</MenuGroup>
     </Menu>
   );
 };

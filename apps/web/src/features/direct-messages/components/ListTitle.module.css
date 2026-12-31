@@ -1,0 +1,35 @@
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  box-sizing: border-box;
+  padding-block-end: var(--space-4);
+  padding-inline: var(--space-md) calc(var(--space-xs) - var(--space-4));
+  color: var(--channels-default);
+}
+
+.title:hover {
+  color: var(--interactive-text-hover);
+}
+
+.label {
+  color: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.action {
+  color: var(--text-muted);
+}
+
+.actions .more {
+  opacity: 0;
+}
+
+.title:is(:hover, :focus-within) .more {
+  opacity: 1;
+}

@@ -1,0 +1,20 @@
+.row {
+  padding-inline-start: 8px;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: var(--space-12);
+  color: var(--icon-muted);
+}
+
+.selected .icon,
+.row:active .icon {
+  color: var(--icon-strong);
+}
+
+.badge {
+  margin-inline-end: var(--space-4);
+}

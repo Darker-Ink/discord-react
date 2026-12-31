@@ -1,16 +1,32 @@
-const LINE_HEIGHTS = { compact: 20, default: 24, cozy: 28 };
+import type { ListItem } from './listItems';
 
-const CATEGORY_HEIGHT = 24;
+export type Density = 'compact' | 'default' | 'cozy';
 
-/** In pixels. The list only draws the rows that are visible, so it needs them. */
-export const getRowHeights = (density: keyof typeof LINE_HEIGHTS) => {
-  const isCompact = density === 'compact';
-
-  return {
-    /** Has 4px of padding and 1px to the next row on both sides. */
-    channel: LINE_HEIGHTS[density] + 10,
-
-    category: CATEGORY_HEIGHT + (isCompact ? 8 : 16),
-    listPadding: isCompact ? 16 : 24,
-  };
+/** In pixels, what the design tokens are at each density. The list only draws what's visible, so it needs them. */
+const SIZES = {
+  compact: { row: 30, category: 32, gap: 8, divider: 10, voiceUsersEnd: 6, voiceSummary: 34 },
+  default: { row: 34, category: 40, gap: 12, divider: 12, voiceUsersEnd: 8, voiceSummary: 34 },
+  cozy: { row: 38, category: 40, gap: 12, divider: 16, voiceUsersEnd: 10, voiceSummary: 42 },
 };
+
+const VOICE_USER_HEIGHT = 32;
+
+export const getItemHeight = (item: ListItem, density: Density) => {
+  const sizes = SIZES[density];
+
+  if (item.type === 'voiceUsers') {
+    const rowCount = item.states.length + (item.audienceCount > 0 ? 1 : 0);
+
+    return VOICE_USER_HEIGHT * rowCount + sizes.voiceUsersEnd;
+  }
+
+  if (item.type === 'channel' || item.type === 'thread' || item.type === 'shortcut') {
+    return sizes.row;
+  }
+
+  return sizes[item.type];
+};
+
+/** Who can add channels gets a free row at the end, so there's a place to right click. */
+export const getBottomPadding = (density: Density, canManageChannels: boolean) =>
+  SIZES[density].gap + (canManageChannels ? SIZES[density].row : 0);

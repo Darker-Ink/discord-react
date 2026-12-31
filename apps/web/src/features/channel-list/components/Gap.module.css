@@ -1,0 +1,11 @@
+.gap {
+  display: flex;
+  align-items: flex-end;
+  padding-inline: var(--space-md) 7px;
+}
+
+.line {
+  width: 100%;
+  height: 1px;
+  background: var(--app-frame-border);
+}

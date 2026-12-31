@@ -1,16 +1,26 @@
+.row {
+  --list-row-end-padding: 0;
+
+  padding-inline-start: 8px;
+}
+
+/* Long names fade out at the end. */
 .content {
   display: flex;
+  flex: 1;
   align-items: center;
+  height: 100%;
   min-width: 0;
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+}
+
+.content:dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
 }
 
 .avatar {
   flex: none;
   margin-inline-end: var(--space-12);
-}
-
-.muted .avatar {
-  opacity: 0.3;
 }
 
 .text {
@@ -31,7 +41,15 @@
   white-space: nowrap;
 }
 
-.muted .tag {
+.unread .name {
+  font-weight: var(--font-weight-semibold-1x-light-theme, 500);
+}
+
+.muted {
+  --private-channel-tag-opacity: 0.3;
+}
+
+.muted .avatar {
   opacity: 0.3;
 }
 
@@ -47,17 +65,26 @@
   place-content: center;
   width: 24px;
   height: 24px;
-  margin-inline-end: calc(-1 * var(--space-4));
+  margin-inline-start: var(--space-4);
   border-radius: var(--radius-round);
   color: inherit;
   cursor: pointer;
   opacity: 0.7;
 }
 
+.close:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
 .row:is(:hover, :focus-within) .close {
   display: grid;
 }
 
-.close:is(:hover, :focus-visible) {
-  opacity: 1;
+/* Makes room for the close button. */
+.row:is(:hover, :focus-within) .icon {
+  display: none;
+}
+
+.icon {
+  margin-inline-end: var(--space-4);
 }

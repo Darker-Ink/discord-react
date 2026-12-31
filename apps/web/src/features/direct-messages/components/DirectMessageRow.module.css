@@ -1,0 +1,4 @@
+.tag {
+  margin-inline-start: var(--space-4);
+  opacity: var(--private-channel-tag-opacity, 1);
+}

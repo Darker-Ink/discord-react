@@ -1,0 +1,5 @@
+.placeholder {
+  display: block;
+  padding: var(--space-16);
+  fill: var(--background-base-low);
+}

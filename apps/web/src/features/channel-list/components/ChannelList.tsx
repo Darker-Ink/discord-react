@@ -6,7 +6,7 @@ import { GuildHeader } from './GuildHeader';
 
 const GuildSidebar = ({ guildId }: { guildId: string }) => {
   const guild = useGuild(guildId);
-  const { headerRef, isScrolled, onScroll } = useBannerScroll();
+  const { headerRef, isScrolledAway, onScroll } = useBannerScroll();
 
   if (!guild) {
     return null;
@@ -14,7 +14,7 @@ const GuildSidebar = ({ guildId }: { guildId: string }) => {
 
   return (
     <nav className={styles.sidebar} aria-label={`${guild.name} (server)`}>
-      <GuildHeader ref={headerRef} guild={guild} isScrolled={isScrolled} />
+      <GuildHeader ref={headerRef} guild={guild} isBannerShown={!isScrolledAway} />
       <GuildChannels guild={guild} bannerHeight={guild.banner ? BANNER_HEIGHT : 0} onScroll={onScroll} />
     </nav>
   );

@@ -4,6 +4,10 @@
   min-height: 0;
 }
 
+/* The end is behind the account panel. */
 .scroller {
-  height: 100%;
+  --unread-pill-inset: 1px;
+
+  height: calc(100% + 12px);
+  margin-inline-end: 1px;
 }

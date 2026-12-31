@@ -1,74 +1,95 @@
 import type { Guild } from '@discord-react/core';
 import clsx from 'clsx';
-import { ChevronSmallDownIcon, Clickable, GuildBadge, Popout, Text } from 'discord-mana';
+import {
+  ChevronSmallDownIcon,
+  ChevronSmallUpIcon,
+  Clickable,
+  GroupPlusIcon,
+  GuildBadge,
+  Popout,
+  Text,
+  Tooltip,
+} from 'discord-mana';
 import { useRef, useState, type Ref } from 'react';
-import { GuildMenu } from '@/shared/components/GuildMenu';
 import { getGuildBannerURL } from '@/shared/lib/cdn';
+import { GuildBanner } from './GuildBanner';
 import styles from './GuildHeader.module.css';
+import { HeaderMenu } from './HeaderMenu';
 
 const BANNER_SIZE = 480;
+const MENU_SPACING = 4;
 
 interface GuildHeaderProps {
   guild: Guild;
-  isScrolled: boolean;
+
+  /** False when the channels scrolled over it. */
+  isBannerShown: boolean;
+
   ref: Ref<HTMLElement>;
 }
 
 /** The name of the server, over its banner if it has one. Clicking it opens the menu of the server. */
-export const GuildHeader = ({ guild, isScrolled, ref }: GuildHeaderProps) => {
-  const buttonRef = useRef<HTMLElement>(null);
+export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => {
+  const contentRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const banner = getGuildBannerURL(guild, BANNER_SIZE, isHovered);
+  const banner = isBannerShown && getGuildBannerURL(guild, BANNER_SIZE, isHovered);
+
+  const badge = (
+    <GuildBadge
+      className={styles.badge}
+      guild={{
+        id: guild.id,
+        features: guild.features,
+        premiumTier: guild.premium_tier,
+        premiumSubscriberCount: guild.premium_subscription_count ?? 0,
+      }}
+      tooltipColor="primary"
+      tooltipPosition="bottom"
+    />
+  );
 
   return (
     <header
       ref={ref}
-      className={clsx(styles.header, banner && styles.withBanner, isScrolled && styles.scrolled)}
+      className={clsx(styles.header, banner && styles.withBanner)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {banner && (
-        <>
-          <div className={styles.banner}>
-            <img className={styles.image} src={banner} alt="" />
-          </div>
+      <div ref={contentRef} className={styles.content}>
+        <Popout
+          targetElementRef={contentRef}
+          position="bottom"
+          align="center"
+          spacing={MENU_SPACING}
+          renderPopout={({ closePopout }) => <HeaderMenu guild={guild} onClose={closePopout} />}
+        >
+          {(popoutProps, { isShown }) => {
+            const Arrow = isShown ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
-          <div className={styles.glass} />
-        </>
-      )}
+            return (
+              <Clickable {...popoutProps} className={styles.button} aria-label={`${guild.name}, server actions`}>
+                <div className={styles.name}>
+                  {badge}
 
-      <Popout
-        targetElementRef={buttonRef}
-        position="bottom"
-        align="center"
-        renderPopout={({ closePopout }) => <GuildMenu guildId={guild.id} onClose={closePopout} />}
-      >
-        {(popoutProps) => (
-          <Clickable
-            {...popoutProps}
-            innerRef={buttonRef}
-            className={styles.button}
-            aria-label={`${guild.name}, server actions`}
-          >
-            <GuildBadge
-              guild={{
-                id: guild.id,
-                features: guild.features,
-                premiumTier: guild.premium_tier,
-                premiumSubscriberCount: guild.premium_subscription_count ?? 0,
-              }}
-              tooltipColor="primary"
-              tooltipPosition="bottom"
-            />
+                  <Text variant="body-md/semibold" color="none" lineClamp={1}>
+                    {guild.name}
+                  </Text>
+                </div>
 
-            <Text className={styles.name} variant="body-md/semibold" color="none" lineClamp={1}>
-              {guild.name}
-            </Text>
+                <Arrow className={styles.arrow} size="xs" color="currentColor" />
+              </Clickable>
+            );
+          }}
+        </Popout>
 
-            <ChevronSmallDownIcon className={styles.arrow} size="xs" color="currentColor" />
+        <Tooltip text="Invite to Server" position="bottom" ariaHidden>
+          <Clickable className={styles.invite} aria-label="Invite to Server">
+            <GroupPlusIcon size="refresh_sm" color="currentColor" />
           </Clickable>
-        )}
-      </Popout>
+        </Tooltip>
+      </div>
+
+      {banner && <GuildBanner src={banner} />}
     </header>
   );
 };

@@ -26,9 +26,9 @@ const isUnreadRow = ({ isUnread }: Row) => isUnread;
 const hasMention = ({ mentionCount }: Row) => mentionCount > 0;
 
 const toRow = (item: ListItem, row: number): Row => {
-  return item.type === 'category'
-    ? { row, isUnread: false, mentionCount: 0 }
-    : { row, isUnread: item.isUnread && !item.isMuted, mentionCount: item.mentionCount };
+  return item.type === 'channel' || item.type === 'thread'
+    ? { row, isUnread: item.isUnread && !item.isMuted, mentionCount: item.mentionCount }
+    : { row, isUnread: false, mentionCount: 0 };
 };
 
 /** Both lists start with the row that's closest to what's visible. */

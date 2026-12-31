@@ -1,4 +1,5 @@
 .icon {
+  display: block;
   flex: none;
   width: 20px;
   height: 20px;
@@ -12,6 +13,11 @@
   white-space: nowrap;
 }
 
+/* Only threads get bolder. */
+:is(.selected, .unread) .threadName {
+  font-weight: var(--font-weight-semibold-1x-light-theme, 500);
+}
+
 .selected .icon {
   color: var(--icon-strong);
 }
@@ -20,43 +26,10 @@
   color: var(--icon-subtle);
 }
 
-.muted:not(:hover) :is(.icon, .name) {
+.muted .icon {
+  color: var(--icon-muted);
+}
+
+.muted :is(.icon, .name) {
   opacity: 0.5;
-}
-
-/* Leaves room for the line to the channel. */
-.thread {
-  padding-inline-start: calc(28px + var(--space-xs));
-}
-
-.spine {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(8px + var(--space-xs) * 2);
-  width: 10px;
-}
-
-.spine::before,
-.spine::after {
-  content: '';
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  border-inline-start: 2px solid var(--spine-default);
-}
-
-.spine::before {
-  width: 100%;
-  height: calc(50% + 1px);
-  box-sizing: border-box;
-  border-block-end: 2px solid var(--spine-default);
-  border-end-start-radius: 5px;
-}
-
-.spine::after {
-  height: 100%;
-}
-
-.lastSpine::after {
-  content: none;
 }

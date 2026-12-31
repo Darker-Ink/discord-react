@@ -2,23 +2,24 @@
   display: flex;
   align-items: flex-end;
   box-sizing: border-box;
+  padding-inline-end: calc(var(--space-xs) - var(--space-4));
   list-style: none;
 }
 
 .button {
   display: flex;
+  flex: 1;
   gap: var(--space-4);
   align-items: center;
   min-width: 0;
   height: 24px;
-  margin-inline: var(--space-8) var(--space-xs);
-  padding-inline-start: calc(var(--space-md) - var(--space-8));
+  padding-inline-start: var(--space-md);
   color: var(--channels-default);
   cursor: pointer;
 }
 
-.button:hover {
-  color: var(--interactive-text-hover);
+.add {
+  color: var(--channels-default);
 }
 
 .name {
@@ -45,7 +46,14 @@
   transform: rotate(90deg);
 }
 
-.muted:not(:hover) .button {
-  color: var(--text-muted);
+.muted :is(.name, .icon) {
   opacity: 0.5;
+}
+
+.muted .button {
+  color: var(--text-muted);
+}
+
+.row:hover .button {
+  color: var(--interactive-text-hover);
 }

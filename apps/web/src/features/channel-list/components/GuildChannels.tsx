@@ -1,16 +1,21 @@
-import type { Guild } from '@discord-react/core';
+import { Permissions, type Guild } from '@discord-react/core';
 import { appearance } from '@discord-react/settings';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { UnreadBar } from '@/shared/components/UnreadBar';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
-import { getRowHeights } from '@/features/channel-list/lib/rowHeights';
+import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/rowHeights';
 import { CategoryRow } from './CategoryRow';
 import { ChannelRow } from './ChannelRow';
+import { Gap } from './Gap';
 import styles from './GuildChannels.module.css';
+import { ShortcutRow } from './ShortcutRow';
 import { ThreadRow } from './ThreadRow';
+import { VoiceSummary } from './VoiceSummary';
+import { VoiceUsers } from './VoiceUsers';
 
 /** Keeps the next row in view too when the list scrolls to one. */
 const SCROLL_PADDING = 40;
@@ -28,16 +33,15 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   const { channelId } = useCurrentRoute();
   const items = useListItems(guild.id, channelId);
   const density = appearance.use('density');
-  const heights = useMemo(() => getRowHeights(density), [density]);
-  const paddingTop = heights.listPadding + bannerHeight;
+  const { can } = useGuildPermissions(guild.id);
   const listRef = useRef<ListScrollerHandle>(null);
 
   const getHeight = useCallback(
-    (row: number) => (items[row]?.type === 'category' ? heights.category : heights.channel),
-    [items, heights],
+    (row: number) => (items[row] ? getItemHeight(items[row], density) : 0),
+    [items, density],
   );
 
-  const { hiddenUnread, update } = useHiddenUnread(listRef, items, getHeight, paddingTop);
+  const { hiddenUnread, update } = useHiddenUnread(listRef, items, getHeight, bannerHeight);
 
   const scrollToRow = (row: number, animate: boolean) => {
     listRef.current?.scrollToIndex({ section: 0, row, animate, padding: SCROLL_PADDING });
@@ -50,7 +54,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   };
 
   useEffect(() => {
-    const row = items.findIndex(({ type, channel }) => type !== 'category' && channel.id === channelId);
+    const row = items.findIndex(({ type, id }) => (type === 'channel' || type === 'thread') && id === channelId);
 
     if (row >= 0) {
       scrollToRow(row, false);
@@ -67,7 +71,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
       return null;
     }
 
-    const { id } = item.channel;
+    const { id } = item;
     const height = getHeight(row);
 
     switch (item.type) {
@@ -79,6 +83,18 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
       case 'thread':
         return <ThreadRow key={id} {...item} height={height} isSelected={id === channelId} />;
+
+      case 'shortcut':
+        return <ShortcutRow key={id} {...item} height={height} />;
+
+      case 'voiceUsers':
+        return <VoiceUsers key={id} {...item} height={height} guildId={guild.id} />;
+
+      case 'voiceSummary':
+        return <VoiceSummary key={id} {...item} height={height} />;
+
+      default:
+        return <Gap key={id} hasLine={item.type === 'divider'} height={height} />;
     }
   };
 
@@ -101,8 +117,8 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
         sectionHeight={0}
         rowHeight={(_section, row) => getHeight(row ?? 0)}
         renderRow={renderRow}
-        paddingTop={paddingTop}
-        paddingBottom={16}
+        paddingTop={bannerHeight}
+        paddingBottom={getBottomPadding(density, can(Permissions.ManageChannels))}
         onResize={update}
         onScroll={({ currentTarget }) => {
           update();

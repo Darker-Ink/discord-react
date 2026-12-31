@@ -1,0 +1,50 @@
+.container {
+  display: flex;
+  flex: none;
+  height: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-md);
+  background: var(--background-base-low);
+  font-variant-numeric: tabular-nums;
+}
+
+.count {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  width: 28px;
+  box-sizing: border-box;
+  padding-inline: var(--space-4);
+}
+
+.total {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 20px;
+  box-sizing: border-box;
+  padding-inline: 2px var(--space-4);
+  background: var(--background-mod-strong);
+}
+
+/* There's an icon in it. */
+.withIcon {
+  width: 48px;
+}
+
+/* Three digits. */
+.wide {
+  width: auto;
+}
+
+/* The slanted edge. */
+.total::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -6px;
+  border-inline-end: 6px solid var(--background-mod-strong);
+  border-block-start: 20px solid transparent;
+}

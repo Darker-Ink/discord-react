@@ -1,0 +1,38 @@
+.row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-inline-start: 14px;
+}
+
+.icon {
+  flex: none;
+  margin-inline-end: 6px;
+  color: var(--text-muted);
+}
+
+.avatar {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+}
+
+/* The next one covers a part of it. */
+.cutAvatar {
+  margin-inline-end: -6px;
+}
+
+.more {
+  display: grid;
+  place-content: center;
+  min-width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  padding-inline: var(--space-8);
+  border-radius: 12px;
+  background: var(--background-base-lowest);
+  color: var(--text-default);
+}
