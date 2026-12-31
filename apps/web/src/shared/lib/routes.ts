@@ -10,3 +10,8 @@ export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';
 export const getChannelPath = (guildId: string | null | undefined, channelId?: string | null, messageId?: string) => {
   return ['/channels', guildId ?? DIRECT_MESSAGES, channelId, messageId].filter(Boolean).join('/');
 };
+
+/** A link that works outside of this client too. */
+export const getChannelLink = (guildId: string | null | undefined, channelId: string, messageId?: string) => {
+  return `https://discord.com${getChannelPath(guildId, channelId, messageId)}`;
+};

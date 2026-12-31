@@ -1,3 +1,4 @@
+import { useStore } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
 import { DIRECT_MESSAGES } from './routes';
@@ -14,4 +15,8 @@ export const getLastChannel = (guildId: string | null) => store.getState()[guild
 
 export const setLastChannel = (guildId: string | null, channelId: string) => {
   store.setState({ [guildId ?? DIRECT_MESSAGES]: channelId });
+};
+
+export const useLastChannel = (guildId: string | null) => {
+  return useStore(store, (channels) => channels[guildId ?? DIRECT_MESSAGES]);
 };

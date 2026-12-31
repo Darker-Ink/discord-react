@@ -1,0 +1,49 @@
+import type { MessageActions } from 'discord-mana';
+import { useCallback, useMemo } from 'react';
+import { useLocation } from 'wouter';
+import { ProfilePopout } from '@/features/user-profile';
+import { client } from '@/shared/lib/client';
+import { getChannelPath } from '@/shared/lib/routes';
+
+/** Threads that ended, or that the user isn't in, aren't loaded with the server. */
+const loadThread = async (threadId: string) => {
+  if (!client.stores.channels.getState().channels[threadId]) {
+    client.dispatch('THREAD_UPDATE', await client.rest.get(`/channels/${threadId}`));
+  }
+};
+
+/** Goes to the channels, messages and threads that are clicked in messages. */
+export const useNavigation = (channelId: string, jumpTo: (messageId: string) => void): MessageActions => {
+  const [, navigate] = useLocation();
+
+  const open = useCallback(
+    (id: string | null | undefined, messageId?: string | null) => {
+      const channel = client.stores.channels.getState().channels[id ?? ''];
+
+      if (id === channelId && messageId) {
+        jumpTo(messageId);
+      } else if (channel) {
+        navigate(getChannelPath(channel.guild_id, channel.id, messageId ?? undefined));
+      }
+    },
+    [channelId, jumpTo, navigate],
+  );
+
+  return useMemo(
+    () => ({
+      openLink: (url) => window.open(url, '_blank', 'noopener,noreferrer'),
+      onJumpToMessage: (reference) => open(reference.channel_id, reference.message_id),
+      onOpenGuild: (guildId) => navigate(getChannelPath(guildId)),
+      onOpenThread: (threadId) => void loadThread(threadId).then(() => open(threadId)),
+
+      renderUserPopout: (target) => <ProfilePopout {...target} />,
+
+      onMarkdownInteraction: (interaction) => {
+        if (interaction.type === 'channel') {
+          open(interaction.channelId, interaction.messageId);
+        }
+      },
+    }),
+    [open, navigate],
+  );
+};

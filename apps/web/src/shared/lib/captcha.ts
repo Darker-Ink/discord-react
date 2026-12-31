@@ -11,10 +11,7 @@ export interface CaptchaRequest {
 /** The captcha that has to be shown to the user, if there is one. */
 export const captchaStore = createStore<{ request: CaptchaRequest | null }>(() => ({ request: null }));
 
-export const requestCaptcha: CaptchaHandler = (challenge) => {
-  // Only one fits on the screen.
-  captchaStore.getState().request?.resolve(null);
-
+const show: CaptchaHandler = (challenge) => {
   return new Promise((resolve) => {
     captchaStore.setState({
       request: {
@@ -27,4 +24,15 @@ export const requestCaptcha: CaptchaHandler = (challenge) => {
       },
     });
   });
+};
+
+let last: Promise<unknown> = Promise.resolve();
+
+/** Only one fits on the screen, so the others wait. */
+export const requestCaptcha: CaptchaHandler = (challenge) => {
+  const solution = last.then(() => show(challenge));
+
+  last = solution;
+
+  return solution;
 };

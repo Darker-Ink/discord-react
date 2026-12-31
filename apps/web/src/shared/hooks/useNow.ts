@@ -1,0 +1,28 @@
+import { useEffect, useState } from 'react';
+
+const SECOND = 1000;
+
+/** The time, updated every second until `until`. */
+export const useNow = (until: number) => {
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    const update = () => {
+      const time = Date.now();
+
+      setNow(time);
+
+      if (time >= until) {
+        clearInterval(timer);
+      }
+    };
+
+    const timer = setInterval(update, SECOND);
+
+    update();
+
+    return () => clearInterval(timer);
+  }, [until]);
+
+  return now;
+};

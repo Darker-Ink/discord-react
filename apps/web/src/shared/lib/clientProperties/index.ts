@@ -1,12 +1,6 @@
-import { createLaunchProperties, type ClientPlatform, type ClientProperties } from '@discord-react/core';
+import { createLaunchProperties, DESKTOP_PLATFORMS, type ClientProperties } from '@discord-react/core';
 import propertiesByPlatform from 'virtual:client-properties';
 import { getBrowserProperties } from './browserProperties';
-
-const DESKTOP_PLATFORMS = {
-  win32: 'windows',
-  darwin: 'mac',
-  linux: 'linux',
-} satisfies Record<string, ClientPlatform>;
 
 const getPlatformProperties = () => {
   if (window.desktop) {

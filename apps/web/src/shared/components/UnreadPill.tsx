@@ -1,0 +1,30 @@
+import clsx from 'clsx';
+import styles from './UnreadPill.module.css';
+
+interface UnreadPillProps {
+  isUnread?: boolean;
+  isHovered?: boolean;
+  isSelected?: boolean;
+
+  /** Small ones are for channels. */
+  size?: 'medium' | 'small';
+}
+
+/** The white pill on the left edge of a list. Its parent needs `position: relative`. */
+export const UnreadPill = ({
+  isUnread = false,
+  isHovered = false,
+  isSelected = false,
+  size = 'medium',
+}: UnreadPillProps) => (
+  <span className={clsx(styles.track, size === 'small' && styles.small)} aria-hidden>
+    <span
+      className={clsx(
+        styles.pill,
+        isUnread && styles.unread,
+        isHovered && styles.hovered,
+        isSelected && styles.selected,
+      )}
+    />
+  </span>
+);

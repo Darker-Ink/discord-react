@@ -1,0 +1,15 @@
+.icon {
+  display: grid;
+  place-content: center;
+  border-radius: var(--radius-round);
+  background: var(--background-brand);
+  color: var(--white);
+  object-fit: cover;
+}
+
+.front {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-radius: var(--radius-round);
+}
