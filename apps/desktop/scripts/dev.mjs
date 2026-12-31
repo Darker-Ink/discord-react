@@ -1,0 +1,60 @@
+import electron from 'electron';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { createBuilder, createServer } from 'vite';
+
+const desktopRoot = fileURLToPath(new URL('..', import.meta.url));
+const webRoot = fileURLToPath(new URL('../../web', import.meta.url));
+
+const server = await createServer({ root: webRoot });
+await server.listen();
+server.printUrls();
+
+const watchers = [];
+let electronProcess;
+let restarting = false;
+
+const shutdown = async () => {
+  electronProcess?.kill();
+  await Promise.all([server.close(), ...watchers.map((watcher) => watcher.close())]);
+  process.exit();
+};
+
+const startElectron = () => {
+  // Extra arguments go to Electron, e.g. `pnpm dev --remote-debugging-port=9222`.
+  electronProcess = spawn(electron, [...process.argv.slice(2), desktopRoot], {
+    stdio: 'inherit',
+    env: { ...process.env, DISCORD_REACT_DEV_URL: server.resolvedUrls.local[0] },
+  });
+
+  electronProcess.once('exit', () => {
+    if (!restarting) return shutdown();
+    restarting = false;
+    startElectron();
+  });
+};
+
+// The next Electron starts once this one has exited and released the single instance lock.
+const restartElectron = () => {
+  restarting = true;
+  electronProcess.kill();
+};
+
+process.once('SIGINT', shutdown);
+process.once('SIGTERM', shutdown);
+
+const builder = await createBuilder({ root: desktopRoot, build: { watch: {} } });
+const unbuilt = new Set(['main', 'preload']);
+
+for (const name of [...unbuilt]) {
+  const watcher = await builder.build(builder.environments[name]);
+  watchers.push(watcher);
+
+  watcher.on('event', ({ code }) => {
+    if (code !== 'END') return;
+    unbuilt.delete(name);
+    if (unbuilt.size > 0) return;
+    if (electronProcess) restartElectron();
+    else startElectron();
+  });
+}

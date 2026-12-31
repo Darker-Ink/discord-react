@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "incremental": true,
+    "tsBuildInfoFile": "../../.cache/tsc/desktop.tsbuildinfo"
+  },
+  "include": ["src", "vite.config.ts"]
+}
