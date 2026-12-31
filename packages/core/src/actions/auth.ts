@@ -24,6 +24,24 @@ export interface Credentials {
   undelete?: boolean;
 }
 
+export interface Registration {
+  email: string;
+  username: string;
+  password: string;
+
+  /** The display name. */
+  globalName: string | null;
+
+  /** Like `1990-01-31`. */
+  dateOfBirth: string;
+
+  /** Agrees to the terms and the privacy policy. */
+  consent: boolean;
+
+  /** The code of an invite to join right away. */
+  invite?: string;
+}
+
 interface LoginResponse {
   token?: string;
   mfa?: boolean;
@@ -72,6 +90,22 @@ export const createAuthActions = ({ rest, gateway, dispatcher }: ActionContext) 
         loginInstanceId: response.login_instance_id,
         methods: MFA_METHODS.filter((method) => response[method]),
       };
+    },
+
+    /** Makes an account and logs in with it. */
+    register: async ({ globalName, dateOfBirth, invite, ...registration }: Registration) => {
+      const { token } = await rest.post<{ token: string }>('/auth/register', {
+        body: {
+          ...registration,
+          global_name: globalName,
+          date_of_birth: dateOfBirth,
+          invite: invite ?? null,
+          gift_code_sku_id: null,
+        },
+        withoutToken: true,
+      });
+
+      start(token);
     },
 
     verifyMfa: async (method: MfaMethod, code: string, { ticket, loginInstanceId }: MfaChallenge) => {

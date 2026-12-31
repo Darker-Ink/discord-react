@@ -9,7 +9,7 @@ import { createSettingsActions } from './settings';
 import { createThreadActions } from './threads';
 import { watchMutes } from './watchMutes';
 
-export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
+export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod, Registration } from './auth';
 export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';
 export type { OutgoingMessage } from './messages';
