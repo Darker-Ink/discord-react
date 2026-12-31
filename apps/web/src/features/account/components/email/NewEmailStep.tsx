@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { PasswordField } from '@/features/account/components/form/PasswordField';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit, getFieldErrors } from '@/features/modals';
+import { PasswordField } from '@/features/account/components/PasswordField';
 import { updateAccount } from '@/features/account/lib/actions';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
-import { getFieldErrors } from '@/features/account/lib/FormError';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 
 interface NewEmailStepProps extends ModalRenderProps {
   emailToken?: string;
@@ -37,7 +35,7 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
   const form = useFormSubmit(save);
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={form}
       graphic={EMAIL_ARTWORK}
@@ -66,6 +64,6 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
           onChange={setPassword}
         />
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

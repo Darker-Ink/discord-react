@@ -7,10 +7,10 @@ import {
   type ModalAction,
   type ModalProps,
 } from 'discord-mana';
-import type { FormSubmit } from '@/features/account/hooks/useFormSubmit';
+import type { FormSubmit } from '@/features/modals/hooks/useFormSubmit';
 import { ModalForm } from './ModalForm';
 
-export interface AccountFormModalProps extends Omit<ModalProps, 'actions' | 'notice'> {
+export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notice'> {
   form: Pick<FormSubmit, 'submit' | 'isPending' | 'error'>;
 
   /** An illustration above the title. It also centers the title. */
@@ -27,8 +27,8 @@ export interface AccountFormModalProps extends Omit<ModalProps, 'actions' | 'not
   onCancel?: () => void;
 }
 
-/** A `FormModal` for the forms that show errors under their fields. */
-export const AccountFormModal = ({
+/** How a `FormModal` looks, for forms that run the action themselves, like those with errors under their fields. */
+export const FormModalFrame = ({
   form: { submit, isPending, error },
   graphic,
   submitText,
@@ -38,7 +38,7 @@ export const AccountFormModal = ({
   onCancel,
   children,
   ...props
-}: AccountFormModalProps) => {
+}: FormModalFrameProps) => {
   const cancelAction: ModalAction[] = cancelText
     ? [{ text: cancelText, variant: 'secondary', type: 'button', onClick: onCancel ?? props.onClose }]
     : [];
@@ -51,6 +51,8 @@ export const AccountFormModal = ({
       type: 'submit',
       disabled: !canSubmit,
       loading: isPending,
+
+      // Would take it from the input that has it.
       autoFocus: false,
     },
   ];

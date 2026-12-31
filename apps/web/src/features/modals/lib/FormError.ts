@@ -1,5 +1,5 @@
 import { APIError } from '@discord-react/core';
-import { UserError } from '@/features/modals';
+import { UserError } from './errorMessage';
 
 /** What's wrong with each field, by the name the request gives it. */
 export type FieldErrors = Record<string, string | undefined>;

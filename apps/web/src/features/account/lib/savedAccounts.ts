@@ -1,4 +1,4 @@
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 /** An account that's logged in on this device. */
 export interface SavedAccount {

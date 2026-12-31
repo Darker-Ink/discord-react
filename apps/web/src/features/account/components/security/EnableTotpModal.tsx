@@ -11,9 +11,8 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { ExternalLink } from '@/shared/components/ExternalLink';
-import { useSubmit } from '@/features/modals';
+import { useSubmit, ModalForm } from '@/features/modals';
 import { QrCode } from '@/shared/components/QrCode';
-import { ModalForm } from '@/features/account/components/form/ModalForm';
 import type { BackupCode } from '@/features/account/lib/mfa';
 import { enableTotp } from '@/features/account/lib/mfaActions';
 import { createTotpSecret, getTotpUrl, normalizeTotpSecret } from '@/features/account/lib/totp';

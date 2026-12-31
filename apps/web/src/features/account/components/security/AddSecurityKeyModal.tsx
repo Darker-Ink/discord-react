@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { KeyIcon, MultiStepModal, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
-import { UserError, useSubmit } from '@/features/modals';
+import { UserError, useSubmit, ModalForm } from '@/features/modals';
 import type { BackupCode } from '@/features/account/lib/mfa';
 import { addSecurityKey, type SecurityKeySetup } from '@/features/account/lib/securityKeys';
 import { createSecurityKey } from '@/features/account/lib/webauthn';
-import { ModalForm } from '@/features/account/components/form/ModalForm';
 import { IconTile } from './IconTile';
 import styles from './AddSecurityKeyModal.module.css';
 

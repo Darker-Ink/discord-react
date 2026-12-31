@@ -1,5 +1,5 @@
 import { isVocal } from '@/shared/lib/channels';
-import { getDisplayName } from '@/shared/lib/userNames';
+import { getDisplayName } from '@/shared/lib/names';
 import { scoreMatch } from './scoreMatch';
 import type { QuickSwitcherData, QuickSwitcherHeader, QuickSwitcherResult, QuickSwitcherRow } from './types';
 
@@ -42,7 +42,7 @@ const getNames = (result: QuickSwitcherResult) => {
       return [result.user.nick, result.user.global_name, result.user.username];
 
     case 'group':
-      return [result.group.name, ...result.recipients.map(getDisplayName)];
+      return [result.group.name, ...result.recipients.map((user) => getDisplayName(user))];
 
     case 'guild':
       return [result.guild.name];

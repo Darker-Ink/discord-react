@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Card, Stack, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { PasswordField } from '@/features/account/components/form/PasswordField';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
+import { PasswordField } from '@/features/account/components/PasswordField';
 import styles from './ConfirmPasswordModal.module.css';
 
 export interface ConfirmPasswordModalProps extends ModalRenderProps {
@@ -29,12 +28,7 @@ export const ConfirmPasswordModal = ({
   const form = useFormSubmit(() => onSubmit(password), props.onClose);
 
   return (
-    <AccountFormModal
-      {...props}
-      form={{ ...form, error: undefined }}
-      submitText={submitText}
-      canSubmit={password !== ''}
-    >
+    <FormModalFrame {...props} form={{ ...form, error: undefined }} submitText={submitText} canSubmit={password !== ''}>
       <Stack gap={20}>
         {warning && (
           <Card className={styles.warning} type={Card.Types.WARNING}>
@@ -52,6 +46,6 @@ export const ConfirmPasswordModal = ({
           onChange={setPassword}
         />
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

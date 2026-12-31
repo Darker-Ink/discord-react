@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
-import { UserError } from '@/features/modals';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { UserError, FormModalFrame, useFormSubmit } from '@/features/modals';
 import { authorizeConnection, handlePlatforms, type HandlePlatform } from '@/features/account/lib/connections';
 
 export interface ConnectHandleModalProps extends ModalRenderProps {
@@ -24,7 +22,7 @@ export const ConnectHandleModal = ({ platform, ...props }: ConnectHandleModalPro
   const form = useFormSubmit(connect, props.onClose);
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
       title={`Connect your ${name} Account`}
@@ -41,6 +39,6 @@ export const ConnectHandleModal = ({ platform, ...props }: ConnectHandleModalPro
         disabled={form.isPending}
         onChange={setHandle}
       />
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

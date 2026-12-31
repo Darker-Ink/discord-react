@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useSubmit } from '@/features/modals';
-import { getFieldErrors, type FieldErrors } from '@/features/account/lib/FormError';
+import { getFieldErrors, type FieldErrors } from '@/features/modals/lib/FormError';
+import { useSubmit } from './useSubmit';
 
 const NO_ERRORS: FieldErrors = {};
 

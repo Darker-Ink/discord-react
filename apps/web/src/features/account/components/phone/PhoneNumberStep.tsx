@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Stack, Text, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { PhoneField, createPhoneNumber, formatPhoneNumber } from './PhoneField';
 
 interface PhoneNumberStepProps extends ModalRenderProps {
@@ -13,7 +12,7 @@ export const PhoneNumberStep = ({ onSubmit, ...props }: PhoneNumberStepProps) =>
   const form = useFormSubmit(() => onSubmit(formatPhoneNumber(phone)));
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
       size="md"
@@ -36,6 +35,6 @@ export const PhoneNumberStep = ({ onSubmit, ...props }: PhoneNumberStepProps) =>
           verification and login.
         </Text>
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

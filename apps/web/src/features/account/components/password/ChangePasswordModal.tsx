@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { Stack, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { PasswordField } from '@/features/account/components/form/PasswordField';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit, FormError } from '@/features/modals';
+import { PasswordField } from '@/features/account/components/PasswordField';
 import { updateAccount } from '@/features/account/lib/actions';
-import { FormError } from '@/features/account/lib/FormError';
 
 export interface ChangePasswordModalProps extends ModalRenderProps {
   /** Discord asks for a new password because the old one is too weak. */
@@ -35,7 +33,7 @@ export const ChangePasswordModal = ({ isRequired = false, ...props }: ChangePass
   const form = useFormSubmit(save, props.onClose);
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={form}
       title="Update your password"
@@ -74,6 +72,6 @@ export const ChangePasswordModal = ({ isRequired = false, ...props }: ChangePass
           onChange={setRepeatedPassword}
         />
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

@@ -1,6 +1,6 @@
 import type { GuildIconGuild, StatusType } from 'discord-mana';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import type { Person } from '@/shared/lib/userNames';
+import type { Person } from '@/shared/lib/names';
 
 interface Unread {
   isUnread?: boolean;

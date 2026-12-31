@@ -1,8 +1,7 @@
-import { APIError } from '@discord-react/core';
 import { useState } from 'react';
+import { APIError } from '@discord-react/core';
 import { MultiStepModal, TextInput, type ModalRenderProps } from 'discord-mana';
-import { ModalForm } from '@/features/account/components/form/ModalForm';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { ModalForm, useFormSubmit } from '@/features/modals';
 import { connectDomain } from '@/features/account/lib/connections';
 import { DomainProof, type ProofMethod } from './DomainProof';
 

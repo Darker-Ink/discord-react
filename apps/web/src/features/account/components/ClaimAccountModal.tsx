@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { ExpressiveModal, TextInput, type ModalRenderProps } from 'discord-mana';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { updateAccount } from '@/features/account/lib/actions';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
-import { AccountFormModal } from './form/AccountFormModal';
-import { PasswordField } from './form/PasswordField';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { PasswordField } from './PasswordField';
 
 /** Gives an account that was made without an email a way to log in again. */
 export const ClaimAccountModal = (props: ModalRenderProps) => {
@@ -32,7 +31,7 @@ export const ClaimAccountModal = (props: ModalRenderProps) => {
   }
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={form}
       graphic={EMAIL_ARTWORK}
@@ -60,6 +59,6 @@ export const ClaimAccountModal = (props: ModalRenderProps) => {
         disabled={form.isPending}
         onChange={setPassword}
       />
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useUsernameCheck } from '@/features/account/hooks/useUsernameCheck';
 import { updateAccount } from '@/features/account/lib/actions';
 import type { AccountUser } from '@/features/account/lib/types';
 import { MAX_USERNAME_LENGTH, USERNAME_HINT } from '@/features/account/lib/username';
-import { AccountFormModal } from './form/AccountFormModal';
-import { PasswordField } from './form/PasswordField';
+import { PasswordField } from './PasswordField';
 
 export interface ChangeUsernameModalProps extends ModalRenderProps {
   user: AccountUser;
@@ -22,7 +21,7 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
   const canSubmit = username !== '' && password !== '' && status?.isAvailable !== false;
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={form}
       title="Change your username"
@@ -51,6 +50,6 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
           onChange={setPassword}
         />
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

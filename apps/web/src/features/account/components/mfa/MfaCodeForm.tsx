@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { TextInput, type TextInputProps } from 'discord-mana';
-import { useSubmit } from '@/features/modals';
-import { ModalForm } from '@/features/account/components/form/ModalForm';
+import { useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
 import type { MfaMethodType } from '@/features/account/lib/mfa';
 import { MfaStep } from './MfaStep';

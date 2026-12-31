@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useResend } from '@/features/account/hooks/useResend';
 import type { BackupCode } from '@/features/account/lib/mfa';
 import { getBackupCodes, sendBackupCodesKey } from '@/features/account/lib/mfaActions';
@@ -28,7 +27,7 @@ export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...p
   }, 'Verification email resent, please check your email.');
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
       title="Enter Verification Key"
@@ -49,6 +48,6 @@ export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...p
 
         <TextButton textVariant="body-sm/normal" text="Don't see an email? Resend it." onClick={() => void resend()} />
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

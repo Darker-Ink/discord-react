@@ -1,3 +1,4 @@
+import { getImageURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 import { request } from '@/shared/lib/request';
 
@@ -30,9 +31,7 @@ export const getRecentAvatarUrl = (
   { id, storage_hash: hash }: RecentAvatar,
   { size, isPlaying = false }: AvatarImageOptions,
 ) => {
-  const animated = isPlaying && hash.startsWith('a_') ? '&animated=true' : '';
-
-  return `https://cdn.discordapp.com/users/${userId}/avatars/${id}/${hash}.webp?size=${size}${animated}`;
+  return getImageURL(`users/${userId}/avatars/${id}`, hash, { size, isAnimated: isPlaying });
 };
 
 /** Downloads it, so it can be edited again. */

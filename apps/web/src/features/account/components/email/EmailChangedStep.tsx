@@ -1,5 +1,5 @@
 import { ExpressiveModal, Text, type ModalRenderProps } from 'discord-mana';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 import styles from './EmailText.module.css';
 
 interface EmailChangedStepProps extends ModalRenderProps {

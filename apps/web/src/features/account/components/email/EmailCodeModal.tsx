@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalAction, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useResend } from '@/features/account/hooks/useResend';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 
 export interface EmailCodeModalProps extends ModalRenderProps {
   title?: string;
@@ -34,7 +33,7 @@ export const EmailCodeModal = ({
   const { resend } = useResend(onResend, 'Verification code sent.');
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
       graphic={EMAIL_ARTWORK}
@@ -59,6 +58,6 @@ export const EmailCodeModal = ({
           onClick={() => void resend()}
         />
       </Stack>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

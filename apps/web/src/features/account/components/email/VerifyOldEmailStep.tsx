@@ -1,8 +1,7 @@
 import { Text, type ModalRenderProps } from 'discord-mana';
-import { AccountFormModal } from '@/features/account/components/form/AccountFormModal';
-import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { sendEmailCode } from '@/features/account/lib/actions';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 import styles from './EmailText.module.css';
 
 interface VerifyOldEmailStepProps extends ModalRenderProps {
@@ -14,7 +13,7 @@ export const VerifyOldEmailStep = ({ email, onNext, ...props }: VerifyOldEmailSt
   const form = useFormSubmit(sendEmailCode, onNext);
 
   return (
-    <AccountFormModal
+    <FormModalFrame
       {...props}
       form={form}
       graphic={EMAIL_ARTWORK}
@@ -28,6 +27,6 @@ export const VerifyOldEmailStep = ({ email, onNext, ...props }: VerifyOldEmailSt
 
         <span>Lost access to your email? Please contact your email provider to regain access.</span>
       </Text>
-    </AccountFormModal>
+    </FormModalFrame>
   );
 };

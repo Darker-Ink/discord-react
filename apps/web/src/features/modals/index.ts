@@ -1,7 +1,12 @@
 export { FormModal, type FormModalProps } from './components/FormModal';
+export { FormModalFrame, type FormModalFrameProps } from './components/FormModalFrame';
+export { ModalForm } from './components/ModalForm';
+export { useCloseGuard } from './hooks/useCloseGuard';
+export { useFormSubmit, type FormSubmit } from './hooks/useFormSubmit';
 export { useSubmit } from './hooks/useSubmit';
 export { defineAlert, type AlertContent } from './lib/defineAlert';
 export { defineConfirm, type ConfirmContent, type ConfirmationSetting } from './lib/defineConfirm';
 export { defineModal } from './lib/defineModal';
 export { UserError, errorMessage } from './lib/errorMessage';
+export { FormError, getFieldErrors, type FieldErrors } from './lib/FormError';
 export type { ModalOpener } from './lib/types';

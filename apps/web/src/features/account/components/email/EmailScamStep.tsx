@@ -1,6 +1,6 @@
 import { ExpressiveModal, Text, type ModalRenderProps } from 'discord-mana';
 import { ExternalLink } from '@/shared/components/ExternalLink';
-import { SCAM_ALERT_ARTWORK } from '@/features/account/lib/artwork';
+import { WARNING_ARTWORK } from '@/shared/lib/artwork';
 import { SCAMS_URL } from '@/features/account/lib/emailChange';
 import styles from './EmailText.module.css';
 
@@ -11,7 +11,7 @@ interface EmailScamStepProps extends ModalRenderProps {
 export const EmailScamStep = ({ onNext, ...props }: EmailScamStepProps) => (
   <ExpressiveModal
     {...props}
-    graphic={SCAM_ALERT_ARTWORK}
+    graphic={WARNING_ARTWORK}
     title="Potential scam alert!"
     actions={[
       { text: 'I know the risks, continue', variant: 'secondary', onClick: onNext },

@@ -1,5 +1,5 @@
 import { ExpressiveModal, RadioGroup, type ModalRenderProps } from 'discord-mana';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 import { EMAIL_CHANGE_REASONS, type EmailChangeReason } from '@/features/account/lib/emailChange';
 
 interface EmailReasonStepProps extends ModalRenderProps {

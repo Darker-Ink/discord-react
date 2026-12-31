@@ -1,6 +1,7 @@
 import { Avatar, GuildIcon, getDefaultAvatarURL } from 'discord-mana';
+import { getGroupIconURL } from '@/shared/lib/cdn';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
-import { getDisplayName, getUserTag } from '@/shared/lib/userNames';
+import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import type {
   GroupEntry,
   QuickSwitcherResult,
@@ -18,11 +19,7 @@ interface QuickSwitcherRowProps {
 }
 
 const getGroupIcon = ({ group, recipients }: GroupEntry) => {
-  if (group.icon) {
-    return `https://cdn.discordapp.com/channel-icons/${group.id}/${group.icon}.webp?size=40`;
-  }
-
-  return recipients[0] && getDefaultAvatarURL(recipients[0], 20);
+  return getGroupIconURL(group, 40) ?? (recipients[0] && getDefaultAvatarURL(recipients[0], 20));
 };
 
 const renderContent = (result: QuickSwitcherResult) => {

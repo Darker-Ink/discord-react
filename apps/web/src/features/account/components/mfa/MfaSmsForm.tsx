@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Field, TextInput, useStableCallback } from 'discord-mana';
-import { useSubmit } from '@/features/modals';
-import { ModalForm } from '@/features/account/components/form/ModalForm';
+import { useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
 import { sendMfaSms } from '@/features/account/lib/mfaActions';
 import styles from './MfaSmsForm.module.css';

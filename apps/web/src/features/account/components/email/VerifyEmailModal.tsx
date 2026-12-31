@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ExpressiveModal, InlineNotice, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { resendVerificationEmail } from '@/features/account/lib/actions';
-import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
+import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 
 export interface VerifyEmailModalProps extends ModalRenderProps {
   email?: string | null;

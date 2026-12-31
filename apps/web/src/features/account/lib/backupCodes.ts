@@ -1,3 +1,4 @@
+import { saveFile } from '@/shared/lib/saveFile';
 import type { BackupCode } from './mfa';
 
 const FILE_NAME = 'discord_backup_codes.txt';
@@ -13,12 +14,5 @@ const createFile = (codes: BackupCode[], email?: string | null) => {
 };
 
 export const downloadBackupCodes = (codes: BackupCode[], email?: string | null) => {
-  const url = URL.createObjectURL(createFile(codes, email));
-  const link = document.createElement('a');
-
-  link.href = url;
-  link.download = FILE_NAME;
-  link.click();
-
-  URL.revokeObjectURL(url);
+  saveFile(createFile(codes, email), FILE_NAME);
 };
