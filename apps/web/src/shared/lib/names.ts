@@ -1,14 +1,10 @@
-import type { Channel, Member, User } from '@discord-react/core';
+import { getDisplayName, type Channel, type NamedUser } from '@discord-react/core';
 import type { APIResolvedUser } from 'discord-mana';
+
+export { getDisplayName };
 
 /** A user, with the nickname to show them by if there is one. */
 export type Person = APIResolvedUser & { nick?: string | null };
-
-type NamedUser = Pick<User, 'username'> & Partial<Pick<User, 'global_name'>> & Pick<Person, 'nick'>;
-
-export const getDisplayName = (user: NamedUser | undefined, member?: Pick<Member, 'nick'>) => {
-  return member?.nick || user?.nick || user?.global_name || user?.username || 'Unknown User';
-};
 
 export const getDisplayNames = (users: (NamedUser | undefined)[]) => {
   return users.map((user) => getDisplayName(user)).join(', ');

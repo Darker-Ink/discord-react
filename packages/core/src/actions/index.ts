@@ -7,8 +7,10 @@ import { createInteractionActions } from './interactions';
 import { createMessageActions } from './messages';
 import { createRelationshipActions } from './relationships';
 import { createSettingsActions } from './settings';
+import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
+import { createVoiceActions } from './voice';
 import { watchMutes } from './watchMutes';
 
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
@@ -17,7 +19,9 @@ export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';
 export type { MessagePin, OutgoingMessage } from './messages';
 export type { NewCustomStatus, SettableStatus } from './settings';
+export type { StageOptions } from './stages';
 export type { ThreadSearch } from './threads';
+export type { OutgoingVoiceEffect } from './voice';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);
@@ -31,7 +35,9 @@ export const createActions = (context: ActionContext) => {
     interactions: createInteractionActions(context),
     relationships: createRelationshipActions(context),
     settings: createSettingsActions(context),
+    stages: createStageActions(context),
     subscriptions: createSubscriptionActions(context),
     threads: createThreadActions(context),
+    voice: createVoiceActions(context),
   };
 };

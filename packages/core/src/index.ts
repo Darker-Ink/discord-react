@@ -15,4 +15,5 @@ export * from './stores';
 export * from './types';
 export * from './unreads';
 export * from './userSettings';
+export * from './voice';
 export type { DesktopBridge, TokenStore } from './desktop';

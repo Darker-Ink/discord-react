@@ -1,3 +1,4 @@
+import type { APIEmoji } from 'discord-api-types/v10';
 import type { RawVoiceState } from '@core/gateway/normalize';
 
 export interface CallPayload {
@@ -12,6 +13,28 @@ export interface CallPayload {
   ongoing_rings?: string[];
 }
 
+/** An emoji or a sound that someone sent in a voice channel. */
+export interface VoiceEffect {
+  channel_id: string;
+  guild_id?: string;
+  user_id: string;
+  emoji?: Pick<APIEmoji, 'id' | 'name' | 'animated'> | null;
+
+  /** One of `VoiceEffectAnimation`. */
+  animation_type?: number | null;
+
+  animation_id?: number;
+  sound_id?: string | number;
+  sound_volume?: number;
+}
+
+/** Times are Unix times in seconds. Only what was asked for is there. */
+export interface VoiceChannelMetadata {
+  id: string;
+  status?: string | null;
+  voice_start_time?: number | null;
+}
+
 export interface VoiceEvents {
   /** One change or a few that came close together. `VOICE_STATE_UPDATE` comes as this too. */
   VOICE_STATE_UPDATE_BATCH: { voice_states: RawVoiceState[] };
@@ -21,4 +44,11 @@ export interface VoiceEvents {
 
   /** `unavailable` is when the call's server is down. */
   CALL_DELETE: { channel_id: string; unavailable?: boolean };
+
+  /** The answer to `Opcode.RequestChannelInfo`. */
+  CHANNEL_INFO: { guild_id: string; channels: VoiceChannelMetadata[] };
+
+  VOICE_CHANNEL_STATUS_UPDATE: { guild_id: string; id: string; status: string | null };
+  VOICE_CHANNEL_START_TIME_UPDATE: { guild_id: string; id: string; voice_start_time: number | null };
+  VOICE_CHANNEL_EFFECT_SEND: VoiceEffect;
 }

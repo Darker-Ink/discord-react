@@ -9,14 +9,19 @@ import { createMemberListsStore } from './memberLists';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
 import { createPresencesStore } from './presences';
+import { createOwnVoiceStore } from './ownVoice';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
 import { createSessionStore } from './session';
+import { createStageInstancesStore } from './stageInstances';
 import { createTypingStore } from './typing';
 import { createUsersStore } from './users';
 import { createUserSettingsStore } from './userSettings';
 import { createViewedRolesStore } from './viewedRoles';
+import { createVoiceChannelsStore } from './voiceChannels';
+import { createVoiceEffectsStore } from './voiceEffects';
+import { createVoiceParticipantsStore } from './voiceParticipants';
 import { createVoiceStatesStore } from './voiceStates';
 
 /** The order matters: stores that read others come after them, so they see an event's changes. */
@@ -36,6 +41,10 @@ export const createStores = (dispatcher: AppDispatcher) => {
     idle: createIdleStore(dispatcher),
     typing: createTypingStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
+    voiceChannels: createVoiceChannelsStore(dispatcher),
+    voiceEffects: createVoiceEffectsStore(dispatcher),
+    ownVoice: createOwnVoiceStore(dispatcher),
+    stageInstances: createStageInstancesStore(dispatcher),
     scheduledEvents: createScheduledEventsStore(dispatcher),
   };
 
@@ -54,6 +63,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
       guildSettings: independent.guildSettings,
       readStates,
     }),
+
+    voiceParticipants: createVoiceParticipantsStore(independent),
 
     // Last, so everything is there when it says the client is ready.
     session: createSessionStore(dispatcher),

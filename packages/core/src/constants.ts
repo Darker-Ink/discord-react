@@ -15,6 +15,7 @@ export {
   MessageFlags,
   MessageType,
   ReactionType,
+  StageInstancePrivacyLevel as StagePrivacyLevel,
 } from 'discord-api-types/v10';
 
 export {
@@ -726,6 +727,12 @@ export const TEXT_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([
   ChannelType.GuildText,
   ChannelType.GuildAnnouncement,
 ]);
+
+/** How an emoji flies over a voice channel. The first needs Nitro. */
+export const VoiceEffectAnimation = {
+  Premium: 0,
+  Basic: 1,
+} as const;
 
 /** What makes a sound in a thread. Without one of these it's what its channel does. */
 export const ThreadMemberFlags = {

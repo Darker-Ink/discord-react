@@ -81,7 +81,7 @@ export interface ListItemsOptions {
   threads: Map<string | null | undefined, Channel[]>;
 
   /** Channel id to who is in it, in order. */
-  voiceStates: Map<string | null, VoiceState[]>;
+  voiceStates: Map<string, VoiceState[]>;
 
   unreads: Map<string, RowUnread>;
   settings: GuildSettings | undefined;
