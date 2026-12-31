@@ -1,0 +1,49 @@
+import { defineSettings } from '../defineSettings';
+import { select, slider } from '../definitions';
+
+// The values are the ones discord-mana's AppRoot takes, except saturation, which it wants from 0 to 1.
+export const appearance = defineSettings({
+  id: 'appearance',
+  title: 'Appearance',
+  settings: {
+    theme: select({
+      label: 'Theme',
+      default: 'darker',
+      options: [
+        { value: 'light', label: 'Light' },
+        { value: 'dark', label: 'Ash' },
+        { value: 'darker', label: 'Dark' },
+        { value: 'midnight', label: 'Onyx' },
+      ],
+    }),
+    density: select({
+      label: 'Density',
+      description: 'How much space there is between things in lists and menus.',
+      default: 'default',
+      options: [
+        { value: 'compact', label: 'Compact' },
+        { value: 'default', label: 'Default' },
+        { value: 'cozy', label: 'Spacious' },
+      ],
+    }),
+    saturation: slider({
+      label: 'Saturation',
+      description: 'Turn it down for calmer colors.',
+      default: 100,
+      min: 0,
+      max: 100,
+      step: 1,
+      unit: '%',
+    }),
+    reducedMotion: select({
+      label: 'Reduced motion',
+      description: 'Show fewer and shorter animations.',
+      default: 'auto',
+      options: [
+        { value: 'auto', label: 'Same as my computer' },
+        { value: 'reduce', label: 'On' },
+        { value: 'no-preference', label: 'Off' },
+      ],
+    }),
+  },
+});

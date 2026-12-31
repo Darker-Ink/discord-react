@@ -1,0 +1,21 @@
+{
+  "name": "@discord-react/settings",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Every setting and toggle, declared once.",
+  "type": "module",
+  "sideEffects": [
+    "./src/index.ts",
+    "./src/groups/*.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "react": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:"
+  }
+}
