@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"] },
+    "incremental": true,
+    "tsBuildInfoFile": "../../.cache/tsc/web.tsbuildinfo"
+  },
+  "include": ["src", "../../packages/mana/types", "../../packages/mana/*/src/**/*.d.ts"]
+}

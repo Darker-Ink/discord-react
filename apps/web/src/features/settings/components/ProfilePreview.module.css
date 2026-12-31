@@ -1,0 +1,4 @@
+.preview {
+  padding-block: var(--space-16);
+  background-color: var(--background-base-lower);
+}
