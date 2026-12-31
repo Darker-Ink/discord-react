@@ -9,7 +9,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "start": "electron .",
-    "package": "electron-builder"
+    "package": "electron-builder --config electron-builder.config.ts"
   },
   "devDependencies": {
     "@discord-react/core": "workspace:*",

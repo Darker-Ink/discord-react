@@ -1,11 +1,11 @@
 import { app, net, protocol } from 'electron';
 import { extname, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { APP_HOST } from './identity';
 
 const SCHEME = 'app';
-const HOST = 'discord-react';
 
-export const APP_URL = `${SCHEME}://${HOST}/`;
+export const APP_URL = `${SCHEME}://${APP_HOST}/`;
 
 /** The built web app: next to the executable when packaged, in its own folder otherwise. */
 const webRoot = app.isPackaged ? join(process.resourcesPath, 'web') : join(import.meta.dirname, '../../web/dist');
@@ -27,7 +27,7 @@ const resolveFile = (url: URL): string | null => {
 const handleRequest = async (request: Request): Promise<Response> => {
   try {
     const url = new URL(request.url);
-    const file = url.host === HOST ? resolveFile(url) : null;
+    const file = url.host === APP_HOST ? resolveFile(url) : null;
 
     return file ? await net.fetch(pathToFileURL(file).href) : notFound();
   } catch {

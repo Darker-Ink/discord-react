@@ -1,9 +1,13 @@
 import { app, BrowserWindow } from 'electron';
+import { APP_ID } from './identity';
 import { registerAppScheme, serveApp } from './protocol';
 import { createWindow, focusWindow } from './window';
 
 const start = async () => {
   registerAppScheme();
+
+  // Windows shows notifications and groups windows under this id.
+  app.setAppUserModelId(APP_ID);
 
   app.on('second-instance', focusWindow);
 
