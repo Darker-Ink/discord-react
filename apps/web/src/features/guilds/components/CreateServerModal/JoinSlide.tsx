@@ -4,6 +4,7 @@ import { useFocusWhenReady } from '@/features/guilds/hooks/useFocusWhenReady';
 import { acceptInvite } from '@/features/guilds/lib/createServer';
 import { parseInviteCode } from '@/features/guilds/lib/inviteCode';
 import { UserError, useSubmit } from '@/features/modals';
+import { openServer } from '@/shared/lib/openServer';
 import { DiscoverRow } from './DiscoverRow';
 import styles from './JoinSlide.module.css';
 import { SlideLayout } from './SlideLayout';
@@ -28,7 +29,11 @@ export const JoinSlide = ({ isReady, onDiscover, onBack, onClose }: JoinSlidePro
       throw new UserError('Please enter a valid invite link or invite code.');
     }
 
-    await acceptInvite(code);
+    const accepted = await acceptInvite(code);
+
+    if (accepted?.guild) {
+      void openServer(accepted.guild.id, accepted.channel?.id);
+    }
   }, onClose);
 
   const discover = () => {

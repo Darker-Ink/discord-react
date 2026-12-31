@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ModalRoot, Slide, Slides, type ModalRenderProps } from 'discord-mana';
 import type { APIGuild } from 'discord-api-types/v10';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
+import { openServer } from '@/shared/lib/openServer';
 import { CustomizeSlide } from './CustomizeSlide';
 import { JoinSlide } from './JoinSlide';
 import { TemplateSlide } from './TemplateSlide';
@@ -15,7 +16,6 @@ interface CreateServerModalProps extends ModalRenderProps {
   username: string;
 
   initialSlide?: 'template' | 'join';
-  onCreated?: (guild: APIGuild) => void;
   onDiscover?: () => void;
 }
 
@@ -23,7 +23,6 @@ interface CreateServerModalProps extends ModalRenderProps {
 export const CreateServerModal = ({
   username,
   initialSlide = 'template',
-  onCreated,
   onDiscover,
   transitionState,
   onClose,
@@ -39,8 +38,11 @@ export const CreateServerModal = ({
 
   const goBack = () => setSlide('template');
 
-  const handleCreated = (guild: APIGuild) => {
-    onCreated?.(guild);
+  const handleCreated = (guild: APIGuild | undefined) => {
+    if (guild) {
+      void openServer(guild.id);
+    }
+
     onClose();
   };
 

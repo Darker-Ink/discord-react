@@ -17,7 +17,7 @@ interface CustomizeSlideProps {
   template: ServerTemplate;
   username: string;
   isReady: boolean;
-  onCreated: (guild: APIGuild) => void;
+  onCreated: (guild: APIGuild | undefined) => void;
   onBack: () => void;
   onClose: () => void;
 }

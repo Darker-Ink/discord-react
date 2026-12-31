@@ -13,7 +13,7 @@ interface NewServer {
 }
 
 export const createServer = ({ name, icon, template }: NewServer) => {
-  return request<APIGuild>('POST', '/guilds', {
+  return request<APIGuild | undefined>('POST', '/guilds', {
     body: {
       name,
       icon,
@@ -27,7 +27,7 @@ export const createServer = ({ name, icon, template }: NewServer) => {
 
 export const acceptInvite = async (code: string) => {
   try {
-    return await request<APIInvite>('POST', `/invites/${code}`, { body: {} });
+    return await request<APIInvite | undefined>('POST', `/invites/${code}`, { body: {} });
   } catch (error) {
     throw toInviteError(error);
   }
