@@ -1,0 +1,13 @@
+.tip {
+  line-height: 16px;
+}
+
+.inline .label,
+.inline .tip {
+  display: inline;
+  font-size: 12px;
+}
+
+.inline .label {
+  margin-inline-end: 3px;
+}

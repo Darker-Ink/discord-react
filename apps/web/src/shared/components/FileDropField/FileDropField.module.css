@@ -1,0 +1,29 @@
+.box {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-8);
+  min-height: var(--control-input-height-md);
+  padding-inline: var(--space-8) var(--space-4);
+}
+
+.dropping {
+  --custom-input-border-color: var(--input-border-active);
+
+  background-color: var(--background-mod-subtle);
+}
+
+.button {
+  pointer-events: none;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input::file-selector-button {
+  cursor: pointer;
+}

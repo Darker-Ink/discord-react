@@ -1,0 +1,24 @@
+.tools {
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-16);
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-inline: auto;
+
+  /* The rotate button is only on one side, so this keeps the slider in the middle. */
+  padding-inline-start: var(--space-32);
+}
+
+.zoomIcon {
+  width: 24px;
+  color: var(--interactive-text-default);
+}
+
+.slider {
+  width: 128px;
+}

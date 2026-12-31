@@ -1,0 +1,11 @@
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input::file-selector-button {
+  cursor: pointer;
+}

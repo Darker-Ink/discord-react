@@ -1,0 +1,16 @@
+.role {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.name {
+  flex: 1;
+}
+
+.count {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
+}

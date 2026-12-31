@@ -1,0 +1,14 @@
+.role {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.shield {
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.name {
+  flex: 1;
+}

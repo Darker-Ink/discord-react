@@ -1,0 +1,37 @@
+.image {
+  position: absolute;
+  max-width: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.image:active {
+  cursor: grabbing;
+}
+
+.disabled,
+.disabled:active {
+  cursor: not-allowed;
+}
+
+/* The shadow darkens everything around it. */
+.outline {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 9999px rgb(47 49 54 / 60%);
+  pointer-events: none;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.rounded {
+  border-radius: 25%;
+}
+
+.rectangle {
+  border-radius: 0;
+}

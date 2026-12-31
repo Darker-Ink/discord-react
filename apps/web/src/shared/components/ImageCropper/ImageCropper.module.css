@@ -1,0 +1,39 @@
+.editor {
+  border-radius: var(--radius-sm);
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 350px;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: #000;
+}
+
+@media (max-height: 800px) {
+  .frame {
+    height: 200px;
+  }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Only for people who got here with the keyboard. */
+.keyboardHint {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
+}
+
+.editor:has(:focus-visible) + .keyboardHint {
+  display: flex;
+}

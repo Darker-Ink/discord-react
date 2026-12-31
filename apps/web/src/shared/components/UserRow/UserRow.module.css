@@ -1,0 +1,39 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.md {
+  gap: var(--space-12);
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.md .names {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.name {
+  flex: 0 1 auto;
+}
+
+.username {
+  flex: 1 1 auto;
+}
+
+.trailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-8);
+}

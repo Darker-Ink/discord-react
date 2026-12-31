@@ -12,6 +12,8 @@ export const confirmations = defineSettings({
     hideOwnCamera: toggle({ label: 'Hiding my own camera', default: true }),
     hideOwnStream: toggle({ label: 'Hiding my own stream', default: true }),
     markAllAsRead: toggle({ label: 'Marking everything as read', default: true }),
+    openInBrowser: toggle({ label: 'Opening a link from another app in my browser', default: true }),
     markAsNotSpam: toggle({ label: 'Marking a message as not spam', default: true }),
+    resolveReport: toggle({ label: 'Resolving a flagged message', default: true }),
   },
 });

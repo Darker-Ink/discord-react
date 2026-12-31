@@ -1,0 +1,11 @@
+.code {
+  width: fit-content;
+  padding: var(--space-8);
+  border-radius: var(--radius-xs);
+  background-color: #fff;
+}
+
+.code svg {
+  display: block;
+  fill: #000;
+}
