@@ -6,3 +6,5 @@ export const fromBase64 = (text: string) => Uint8Array.from(atob(text), (charact
 export const toBase64Url = (bytes: Uint8Array) => {
   return toBase64(bytes).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 };
+
+export const toBase64Json = (value: unknown) => toBase64(new TextEncoder().encode(JSON.stringify(value)));

@@ -4,6 +4,7 @@
  * a delay, stay in that file.
  */
 import { ChannelType, MessageType, PermissionFlagsBits } from 'discord-api-types/v10';
+import { route, type Path } from '@core/lib/route';
 
 export {
   ChannelFlags,
@@ -105,6 +106,553 @@ export const CloseCode = {
   AuthenticationFailed: 4004,
 } as const;
 
+// API routes
+
+/**
+ * Every path of the API, without the version. Use them with `rest`. Where a user's id can go, `ME` often works too.
+ */
+export const Routes = {
+  experiments: '/experiments',
+
+  auth: {
+    login: '/auth/login',
+    logout: '/auth/logout',
+    register: '/auth/register',
+    registerPhone: '/auth/register/phone',
+    locationMetadata: '/auth/location-metadata',
+    checkPassword: '/auth/password/validate',
+    isUsernameTaken: '/unique-username/username-attempt-unauthed',
+    suggestUsername: '/unique-username/username-suggestions-unauthed',
+
+    /** The two-factor step of a login. */
+    verifyMfa: (method: string) => route`/auth/mfa/${method}`,
+    
+sendMfaSms: '/auth/mfa/sms/send',
+
+    /** Two-factor checks when already logged in. */
+    finishMfa: '/mfa/finish',
+
+    oneTimeLogin: '/auth/one-time-login',
+    startPasskeyLogin: '/auth/conditional/start',
+    finishPasskeyLogin: '/auth/conditional/finish',
+    remoteAuthLogin: '/users/@me/remote-auth/login',
+    forgotPassword: '/auth/forgot',
+    resetPassword: '/auth/reset',
+    authorizeLocation: '/auth/authorize-ip',
+    verifyEmail: '/auth/verify',
+
+    /** Undoes a change of the email or password with the link that was mailed about it. */
+    revertAccount: '/auth/revert',
+    
+resendVerificationEmail: '/auth/verify/resend',
+    backupCodesChallenge: '/auth/verify/view-backup-codes-challenge',
+    verifyPhone: '/phone-verifications/verify',
+    resendPhoneCode: '/phone-verifications/resend',
+    sessions: '/auth/sessions',
+    logoutSessions: '/auth/sessions/logout',
+  },
+
+  /** The user's own account. */
+  me: {
+    root: '/users/@me',
+    profile: '/users/@me/profile',
+    disable: '/users/@me/disable',
+    delete: '/users/@me/delete',
+
+    /** The address and the code it's confirmed with. */
+    email: '/users/@me/email',
+    
+verifyEmailCode: '/users/@me/email/verify-code',
+    emailSettings: '/users/@me/email-settings',
+
+    username: '/users/@me/pomelo',
+    isUsernameTaken: '/users/@me/pomelo-attempt',
+    suggestUsernames: '/users/@me/pomelo-suggestions',
+
+    phone: '/users/@me/phone',
+    verifyPhone: '/users/@me/phone/verify',
+    reverifyPhone: '/users/@me/phone/reverify',
+
+    enableTotp: '/users/@me/mfa/totp/enable',
+    disableTotp: '/users/@me/mfa/totp/disable',
+    enableMfaSms: '/users/@me/mfa/sms/enable',
+    disableMfaSms: '/users/@me/mfa/sms/disable',
+    backupCodes: '/users/@me/mfa/codes-verification',
+    securityKeys: '/users/@me/mfa/webauthn/credentials',
+    securityKey: (keyId: string) => route`/users/@me/mfa/webauthn/credentials/${keyId}`,
+
+    avatars: '/users/@me/avatars',
+    avatar: (avatarId: string) => route`/users/@me/avatars/${avatarId}`,
+    serverTag: '/users/@me/clan',
+    consent: '/users/@me/consent',
+    agreements: '/users/@me/agreements',
+
+    /** Copies of the user's data. */
+    dataRequests: '/users/@me/harvest',
+
+    settingsProto: (type: number) => route`/users/@me/settings-proto/${type}`,
+    notificationSettings: '/users/@me/notification-settings',
+    notificationSnapshots: '/users/@me/notification-settings/snapshots',
+    notificationSnapshot: (snapshotId: string) => route`/users/@me/notification-settings/snapshots/${snapshotId}`,
+
+    restoreNotificationSnapshot: (snapshotId: string) => {
+      return route`/users/@me/notification-settings/snapshots/${snapshotId}/restore-guilds`;
+    },
+
+    guild: (guildId: string) => route`/users/@me/guilds/${guildId}`,
+    guildSettings: (guildId: string) => route`/users/@me/guilds/${guildId}/settings`,
+    allGuildSettings: '/users/@me/guilds/settings',
+    joinRequestGuilds: '/users/@me/join-request-guilds',
+    applicationCommands: '/users/@me/application-command-index',
+
+    connections: '/users/@me/connections',
+    connection: (type: string, id: string) => route`/users/@me/connections/${type}/${id}`,
+    refreshConnection: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/refresh`,
+    connectionToken: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/access-token`,
+
+    notes: '/users/@me/notes',
+    note: (userId: string) => route`/users/@me/notes/${userId}`,
+
+    mentions: '/users/@me/mentions',
+    mention: (messageId: string) => route`/users/@me/mentions/${messageId}`,
+    savedMessages: '/users/@me/saved-messages',
+    bookmarks: '/users/@me/saved-messages/bookmarks',
+
+    savedMessage: (channelId: string, messageId: string) => {
+      return route`/users/@me/saved-messages/${channelId}/${messageId}`;
+    },
+
+    scheduledMessages: '/users/@me/scheduled-messages',
+    scheduledMessage: (id: string) => route`/users/@me/scheduled-messages/${id}`,
+    sendScheduledMessage: (id: string) => route`/users/@me/scheduled-messages/${id}/send`,
+    searchMessages: '/users/@me/messages/search/tabs',
+
+    scheduledEvents: '/users/@me/scheduled-events',
+    friendInvites: '/users/@me/invites',
+    userAffinities: '/users/@me/affinities/v2/users',
+    guildAffinities: '/users/@me/affinities/guilds',
+    channelAffinities: '/users/@me/affinities/v2/channels',
+
+    notificationCenter: '/users/@me/notification-center/items',
+    notificationCenterItem: (itemId: string) => route`/users/@me/notification-center/items/${itemId}`,
+    ackNotificationCenterItem: (itemId: string) => route`/users/@me/notification-center/items/${itemId}/ack`,
+    ackNotificationCenter: '/users/@me/notification-center/items/bulk-ack',
+
+    /** For read states that aren't a channel's. */
+    ackReadState: (type: number, entityId: string) => route`/users/@me/${type}/${entityId}/ack`,
+  },
+
+  users: {
+    root: (userId: string) => route`/users/${userId}`,
+    profile: (userId: string) => route`/users/${userId}/profile`,
+
+    activityMetadata: (userId: string, sessionId: string, activityId: string) => {
+      return route`/users/${userId}/sessions/${sessionId}/activities/${activityId}/metadata`;
+    },
+  },
+
+  relationships: {
+    all: '/users/@me/relationships',
+    bulk: '/users/@me/relationships/bulk',
+    root: (userId: string) => route`/users/@me/relationships/${userId}`,
+    ignore: (userId: string) => route`/users/@me/relationships/${userId}/ignore`,
+    of: (userId: string) => route`/users/${userId}/relationships`,
+    suggestions: '/friend-suggestions',
+    suggestion: (userId: string) => route`/friend-suggestions/${userId}`,
+  },
+
+  /** DMs and group DMs. What works in every channel is in `channels`. */
+  privateChannels: {
+    all: '/users/@me/channels',
+    leaveBulk: '/users/@me/channels/bulk-leave',
+    withUser: (userId: string) => route`/users/@me/dms/${userId}`,
+    recipients: (channelId: string) => route`/channels/${channelId}/recipients`,
+
+    /** With `ME` it's for message requests. */
+    recipient: (channelId: string, userId: string) => route`/channels/${channelId}/recipients/${userId}`,
+
+    rejectRequests: '/channels/recipients/@me/batch-reject',
+    requestData: '/users/@me/message-requests/supplemental-data',
+    call: (channelId: string) => route`/channels/${channelId}/call`,
+    ring: (channelId: string) => route`/channels/${channelId}/call/ring`,
+    stopRinging: (channelId: string) => route`/channels/${channelId}/call/stop-ringing`,
+    ackSafetyWarnings: (channelId: string) => route`/channels/${channelId}/safety-warnings/ack`,
+    ackBlockedUserWarning: (channelId: string) => route`/channels/${channelId}/blocked-user-warning-dismissal`,
+  },
+
+  channels: {
+    root: (channelId: string) => route`/channels/${channelId}`,
+    typing: (channelId: string) => route`/channels/${channelId}/typing`,
+
+    overwrite: (channelId: string, overwriteId: string) => {
+      return route`/channels/${channelId}/permissions/${overwriteId}`;
+    },
+
+    invites: (channelId: string) => route`/channels/${channelId}/invites`,
+    webhooks: (channelId: string) => route`/channels/${channelId}/webhooks`,
+    integration: (channelId: string, id: string) => route`/channels/${channelId}/integrations/${id}`,
+    followers: (channelId: string) => route`/channels/${channelId}/followers`,
+    followerStats: (channelId: string) => route`/channels/${channelId}/follower-stats`,
+    followerMessageStats: (channelId: string) => route`/channels/${channelId}/follower-message-stats`,
+    tags: (channelId: string) => route`/channels/${channelId}/tags`,
+    tag: (channelId: string, tagId: string) => route`/channels/${channelId}/tags/${tagId}`,
+    voiceEffects: (channelId: string) => route`/channels/${channelId}/voice-channel-effects`,
+    voiceStatus: (channelId: string) => route`/channels/${channelId}/voice-status`,
+    playSound: (channelId: string) => route`/channels/${channelId}/send-soundboard-sound`,
+    linkedLobby: (channelId: string) => route`/channels/${channelId}/linked-lobby`,
+    applicationCommands: (channelId: string) => route`/channels/${channelId}/application-command-index`,
+  },
+
+  messages: {
+    all: (channelId: string) => route`/channels/${channelId}/messages`,
+    root: (channelId: string, messageId: string) => route`/channels/${channelId}/messages/${messageId}`,
+
+    /** The last messages of many channels. */
+    previews: '/channels/preload-messages',
+
+    greet: (channelId: string) => route`/channels/${channelId}/greet`,
+    
+crosspost: (channelId: string, messageId: string) => {
+      return route`/channels/${channelId}/messages/${messageId}/crosspost`;
+    },
+
+    attachments: (channelId: string) => route`/channels/${channelId}/attachments`,
+    attachment: (uploadName: string) => route`/attachments/${uploadName}`,
+    refreshUrls: '/attachments/refresh-urls',
+
+    pins: (channelId: string) => route`/channels/${channelId}/messages/pins`,
+    pin: (channelId: string, messageId: string) => route`/channels/${channelId}/messages/pins/${messageId}`,
+
+    reactions: (channelId: string, messageId: string) => {
+      return route`/channels/${channelId}/messages/${messageId}/reactions`;
+    },
+
+    /** `emoji` is `name:id`, or the emoji itself. */
+    reaction: (channelId: string, messageId: string, emoji: string) => {
+      return route`/channels/${channelId}/messages/${messageId}/reactions/${emoji}`;
+    },
+
+    userReaction: (channelId: string, messageId: string, emoji: string, userId: string, type?: number) => {
+      const reaction = route`/channels/${channelId}/messages/${messageId}/reactions/${emoji}`;
+
+      return type === undefined ? (`${reaction}/${userId}` as Path) : (`${reaction}/${type}/${userId}` as Path);
+    },
+
+    vote: (channelId: string, messageId: string) => route`/channels/${channelId}/polls/${messageId}/answers/@me`,
+
+    voters: (channelId: string, messageId: string, answerId: number) => {
+      return route`/channels/${channelId}/polls/${messageId}/answers/${answerId}`;
+    },
+
+    endPoll: (channelId: string, messageId: string) => route`/channels/${channelId}/polls/${messageId}/expire`,
+
+    interactions: '/interactions',
+
+    interactionData: (channelId: string, messageId: string) => {
+      return route`/channels/${channelId}/messages/${messageId}/interaction-data`;
+    },
+
+    searchChannel: (channelId: string) => route`/channels/${channelId}/messages/search/tabs`,
+    searchGuild: (guildId: string) => route`/guilds/${guildId}/messages/search/tabs`,
+  },
+
+  readStates: {
+    message: (channelId: string, messageId: string) => route`/channels/${channelId}/messages/${messageId}/ack`,
+    channel: (channelId: string) => route`/channels/${channelId}/messages/ack`,
+    pins: (channelId: string) => route`/channels/${channelId}/pins/ack`,
+    bulk: '/read-states/ack-bulk',
+
+    guildFeature: (guildId: string, type: number, entityId: string) => {
+      return route`/guilds/${guildId}/ack/${type}/${entityId}`;
+    },
+  },
+
+  threads: {
+    all: (channelId: string) => route`/channels/${channelId}/threads`,
+    
+fromMessage: (channelId: string, messageId: string) => {
+      return route`/channels/${channelId}/messages/${messageId}/threads`;
+    },
+
+    search: (channelId: string) => route`/channels/${channelId}/threads/search`,
+
+    /** The first message of each post in a forum. */
+    postData: (channelId: string) => route`/channels/${channelId}/post-data`,
+
+    archived: (channelId: string, visibility: 'public' | 'private') => {
+      return route`/channels/${channelId}/threads/archived/${visibility}`;
+    },
+
+    ownArchived: (channelId: string) => route`/channels/${channelId}/users/@me/threads/archived/private`,
+    member: (threadId: string, userId: string) => route`/channels/${threadId}/thread-members/${userId}`,
+    ownSettings: (threadId: string) => route`/channels/${threadId}/thread-members/@me/settings`,
+  },
+
+  guilds: {
+    all: '/guilds',
+    root: (guildId: string) => route`/guilds/${guildId}`,
+    delete: (guildId: string) => route`/guilds/${guildId}/delete`,
+    basic: (guildId: string) => route`/guilds/${guildId}/basic`,
+    preview: (guildId: string) => route`/guilds/${guildId}/preview`,
+    channels: (guildId: string) => route`/guilds/${guildId}/channels`,
+
+    /** What people who aren't in it see. */
+    profile: (guildId: string) => route`/guilds/${guildId}/profile`,
+    
+profileVisibility: (guildId: string) => route`/guilds/${guildId}/profile/visibility`,
+
+    /** The code that confirms a new owner. */
+    ownershipCode: (guildId: string) => route`/guilds/${guildId}/pincode`,
+
+    /** Whether moderators need two-factor authentication. */
+    mfa: (guildId: string) => route`/guilds/${guildId}/mfa`,
+
+    vanityUrl: (guildId: string) => route`/guilds/${guildId}/vanity-url`,
+    widget: (guildId: string) => route`/guilds/${guildId}/widget`,
+    regions: (guildId: string) => route`/guilds/${guildId}/regions`,
+    invites: (guildId: string) => route`/guilds/${guildId}/invites`,
+    webhooks: (guildId: string) => route`/guilds/${guildId}/webhooks`,
+    integrations: (guildId: string) => route`/guilds/${guildId}/integrations`,
+    integration: (guildId: string, id: string) => route`/guilds/${guildId}/integrations/${id}`,
+    syncIntegration: (guildId: string, id: string) => route`/guilds/${guildId}/integrations/${id}/sync`,
+    auditLog: (guildId: string) => route`/guilds/${guildId}/audit-logs`,
+    welcomeScreen: (guildId: string) => route`/guilds/${guildId}/welcome-screen`,
+    newMemberWelcome: (guildId: string) => route`/guilds/${guildId}/new-member-welcome`,
+    memberVerification: (guildId: string) => route`/guilds/${guildId}/member-verification`,
+    onboarding: (guildId: string) => route`/guilds/${guildId}/onboarding`,
+    onboardingResponses: (guildId: string) => route`/guilds/${guildId}/onboarding-responses`,
+    newMemberActions: (guildId: string) => route`/guilds/${guildId}/new-member-actions`,
+
+    newMemberAction: (guildId: string, channelId: string) => {
+      return route`/guilds/${guildId}/new-member-actions/${channelId}`;
+    },
+
+    templates: (guildId: string) => route`/guilds/${guildId}/templates`,
+    template: (guildId: string, code: string) => route`/guilds/${guildId}/templates/${code}`,
+    applicationCommands: (guildId: string) => route`/guilds/${guildId}/application-command-index`,
+
+    commandPermissions: (guildId: string, applicationId: string, commandId: string) => {
+      return route`/applications/${applicationId}/guilds/${guildId}/commands/${commandId}/permissions`;
+    },
+
+    scheduledEvents: (guildId: string) => route`/guilds/${guildId}/scheduled-events`,
+    scheduledEvent: (guildId: string, eventId: string) => route`/guilds/${guildId}/scheduled-events/${eventId}`,
+
+    /** For all of an event, or only one time of an event that repeats. */
+    eventUsers: (guildId: string, eventId: string, exceptionId?: string) => {
+      return exceptionId
+        ? route`/guilds/${guildId}/scheduled-events/${eventId}/${exceptionId}/users`
+        : route`/guilds/${guildId}/scheduled-events/${eventId}/users`;
+    },
+
+    ownEventUser: (guildId: string, eventId: string, exceptionId?: string) => {
+      return exceptionId
+        ? route`/guilds/${guildId}/scheduled-events/${eventId}/${exceptionId}/users/@me`
+        : route`/guilds/${guildId}/scheduled-events/${eventId}/users/@me`;
+    },
+
+    eventUserCounts: (guildId: string, eventId: string) => {
+      return route`/guilds/${guildId}/scheduled-events/${eventId}/users/counts`;
+    },
+
+    eventExceptions: (guildId: string, eventId: string) => {
+      return route`/guilds/${guildId}/scheduled-events/${eventId}/exceptions`;
+    },
+
+    eventException: (guildId: string, eventId: string, exceptionId: string) => {
+      return route`/guilds/${guildId}/scheduled-events/${eventId}/exceptions/${exceptionId}`;
+    },
+
+    voiceState: (guildId: string, userId: string) => route`/guilds/${guildId}/voice-states/${userId}`,
+  },
+
+  members: {
+    all: (guildId: string) => route`/guilds/${guildId}/members`,
+
+    /** With `ME`, joining and the user's own nickname and avatar. */
+    root: (guildId: string, userId: string) => route`/guilds/${guildId}/members/${userId}`,
+
+    /** The user's banner, bio and pronouns in a server. */
+    profile: (guildId: string, userId: string) => route`/guilds/${guildId}/profile/${userId}`,
+
+    /** For the members page of a server's settings. */
+    search: (guildId: string) => route`/guilds/${guildId}/members-search`,
+    
+supplemental: (guildId: string) => route`/guilds/${guildId}/members/supplemental`,
+
+    kickBulk: (guildId: string) => route`/guilds/${guildId}/bulk/kick`,
+    timeOutBulk: (guildId: string) => route`/guilds/${guildId}/bulk/timeout`,
+    addRoleBulk: (guildId: string) => route`/guilds/${guildId}/bulk/role`,
+    prune: (guildId: string) => route`/guilds/${guildId}/prune`,
+
+    /** Requests to join a server that has to approve its members. */
+    joinRequests: (guildId: string) => route`/guilds/${guildId}/requests`,
+    
+joinRequest: (guildId: string, requestId: string) => route`/guilds/${guildId}/requests/${requestId}`,
+    ackJoinRequest: (guildId: string, requestId: string) => route`/guilds/${guildId}/requests/${requestId}/ack`,
+    userJoinRequests: (guildId: string, userId: string) => route`/guilds/${guildId}/requests/users/${userId}`,
+    anyJoinRequest: (requestId: string) => route`/join-requests/${requestId}`,
+
+    /** A group DM to talk about it. */
+    joinRequestChannel: (requestId: string) => route`/join-requests/${requestId}/interview`,
+  },
+
+  bans: {
+    all: (guildId: string) => route`/guilds/${guildId}/bans`,
+    root: (guildId: string, userId: string) => route`/guilds/${guildId}/bans/${userId}`,
+    search: (guildId: string) => route`/guilds/${guildId}/bans/search`,
+    bulk: (guildId: string) => route`/guilds/${guildId}/bulk-ban/v2`,
+  },
+
+  roles: {
+    all: (guildId: string) => route`/guilds/${guildId}/roles`,
+    root: (guildId: string, roleId: string) => route`/guilds/${guildId}/roles/${roleId}`,
+    members: (guildId: string, roleId: string) => route`/guilds/${guildId}/roles/${roleId}/members`,
+    memberIds: (guildId: string, roleId: string) => route`/guilds/${guildId}/roles/${roleId}/member-ids`,
+    memberCounts: (guildId: string) => route`/guilds/${guildId}/roles/member-counts`,
+
+    /** What someone has to have connected to get the role. */
+    connections: (guildId: string, roleId: string) => {
+      return route`/guilds/${guildId}/roles/${roleId}/connections/configuration`;
+    },
+
+    allConnections: (guildId: string) => route`/guilds/${guildId}/roles/connections-configurations`,
+
+    checkConnections: (guildId: string, roleId: string) => {
+      return route`/guilds/${guildId}/roles/${roleId}/connections/eligibility`;
+    },
+
+    getFromConnections: (guildId: string, roleId: string) => {
+      return route`/guilds/${guildId}/roles/${roleId}/connections/assign`;
+    },
+
+    removeFromConnections: (guildId: string, roleId: string) => {
+      return route`/guilds/${guildId}/roles/${roleId}/connections/unassign`;
+    },
+  },
+
+  autoMod: {
+    rules: (guildId: string) => route`/guilds/${guildId}/auto-moderation/rules`,
+    rule: (guildId: string, ruleId: string) => route`/guilds/${guildId}/auto-moderation/rules/${ruleId}`,
+    validateRule: (guildId: string) => route`/guilds/${guildId}/auto-moderation/rules/validate`,
+    alertAction: (guildId: string) => route`/guilds/${guildId}/auto-moderation/alert-action`,
+    clearMentionRaid: (guildId: string) => route`/guilds/${guildId}/auto-moderation/clear-mention-raid`,
+    reportRaid: (guildId: string) => route`/guilds/${guildId}/auto-moderation/report-raid`,
+    falseAlarm: (guildId: string) => route`/guilds/${guildId}/auto-moderation/false-alarm`,
+    incidentActions: (guildId: string) => route`/guilds/${guildId}/incident-actions`,
+  },
+
+  /** Emojis, stickers and sounds. */
+  expressions: {
+    emojis: (guildId: string) => route`/guilds/${guildId}/emojis`,
+    emoji: (guildId: string, emojiId: string) => route`/guilds/${guildId}/emojis/${emojiId}`,
+    topEmojis: (guildId: string) => route`/guilds/${guildId}/top-emojis`,
+
+    /** Where it's from, for ones of servers the user isn't in. */
+    emojiSource: (emojiId: string) => route`/emojis/${emojiId}/source`,
+    
+stickerGuild: (stickerId: string) => route`/stickers/${stickerId}/guild`,
+
+    stickers: (guildId: string) => route`/guilds/${guildId}/stickers`,
+    guildSticker: (guildId: string, stickerId: string) => route`/guilds/${guildId}/stickers/${stickerId}`,
+    sticker: (stickerId: string) => route`/stickers/${stickerId}`,
+    stickerPacks: '/sticker-packs',
+    stickerPack: (packId: string) => route`/sticker-packs/${packId}`,
+
+    sounds: (guildId: string) => route`/guilds/${guildId}/soundboard-sounds`,
+    sound: (guildId: string, soundId: string) => route`/guilds/${guildId}/soundboard-sounds/${soundId}`,
+    topSounds: (guildId: string) => route`/guilds/${guildId}/top-soundboard-sounds`,
+    defaultSounds: '/soundboard-default-sounds',
+
+    soundGuild: (soundId: string, channelId: string) => route`/soundboard-sounds/${soundId}/guild/${channelId}`,
+  },
+
+  invites: {
+    root: (code: string) => route`/invites/${code}`,
+  },
+
+  templates: {
+    root: (code: string) => route`/guilds/templates/${code}`,
+  },
+
+  webhooks: {
+    root: (webhookId: string) => route`/webhooks/${webhookId}`,
+  },
+
+  discovery: {
+    guilds: '/discoverable-guilds',
+    search: '/discoverable-guilds/search',
+    categories: '/discovery/categories',
+    metadata: (guildId: string) => route`/guilds/${guildId}/discovery-metadata`,
+    checklist: (guildId: string) => route`/guilds/${guildId}/discovery-checklist`,
+    requirements: (guildId: string) => route`/guilds/${guildId}/discovery-requirements`,
+
+    category: (guildId: string, categoryId: number) => {
+      return route`/guilds/${guildId}/discovery-categories/${categoryId}`;
+    },
+  },
+
+  stages: {
+    all: '/stage-instances',
+    root: (channelId: string) => route`/stage-instances/${channelId}`,
+  },
+
+  connections: {
+    authorize: (type: string) => route`/connections/${type}/authorize`,
+    callback: (type: string) => route`/connections/${type}/callback`,
+
+    /** Domains are connected with a record instead of a login. */
+    domain: (domain: string) => route`/users/@me/connections/domain/${domain}`,
+  },
+
+  applications: {
+    public: (applicationId: string) => route`/applications/${applicationId}/public`,
+    allPublic: '/applications/public',
+    rpc: (applicationId: string) => route`/oauth2/applications/${applicationId}/rpc`,
+    commands: (applicationId: string) => route`/applications/${applicationId}/application-command-index`,
+    disclosures: (applicationId: string) => route`/applications/${applicationId}/disclosures`,
+    directory: '/application-directory-static/search',
+    directoryCategories: '/application-directory-static/categories',
+    directoryCollections: '/application-directory-static/collections',
+    directoryEntry: (applicationId: string) => route`/application-directory-static/applications/${applicationId}`,
+
+    similar: (applicationId: string) => {
+      return route`/application-directory-static/applications/${applicationId}/similar`;
+    },
+  },
+
+  oauth2: {
+    authorize: '/oauth2/authorize',
+    webhookChannels: '/oauth2/authorize/webhook-channels',
+
+    /** The apps the user gave access. */
+    tokens: '/oauth2/tokens',
+    
+token: (tokenId: string) => route`/oauth2/tokens/${tokenId}`,
+  },
+
+  gifs: {
+    search: '/gifs/search',
+    suggest: '/gifs/suggest',
+    select: '/gifs/select',
+    trending: '/gifs/trending',
+    trendingGifs: '/gifs/trending-gifs',
+    trendingSearches: '/gifs/trending-search',
+  },
+
+  reports: {
+    menu: (name: string) => route`/reporting/menu/${name}`,
+    root: (name: string) => route`/reporting/${name}`,
+  },
+
+  unfurl: '/unfurler/embed-urls',
+
+  /** What Discord did about the account. */
+  safetyHub: '/safety-hub/@me',
+  
+requestReview: (classificationId: string) => route`/safety-hub/request-review/${classificationId}`,
+} as const;
+
 // API errors
 
 /** The ones that are handled in a special way. https://docs.discord.food/topics/errors#json-error-codes */
@@ -112,6 +660,10 @@ export const ErrorCode = {
   AccountScheduledForDeletion: 20011,
   AccountDisabled: 20013,
   Unauthorized: 40001,
+
+  /** An important request needs another two-factor check. */
+  MfaRequired: 60003,
+
   PhoneVerificationRequired: 70007,
 } as const;
 
