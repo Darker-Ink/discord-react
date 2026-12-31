@@ -1,5 +1,6 @@
 import { isMuted, type Mutable } from '@discord-react/core';
 import { MenuItem } from 'discord-mana';
+import type { ReactNode } from 'react';
 import { formatMuteEnd } from './formatMuteEnd';
 
 const MINUTE = 60;
@@ -17,13 +18,24 @@ const DURATIONS = [
 
 export interface MuteItemOptions {
   /** What gets muted, like "Server" or "Channel". */
-  name: string;
+  name: ReactNode;
 
   /** The current settings, if there are any. */
   settings: Mutable | undefined;
 
   onChange: (muted: boolean, duration?: number | null) => void;
 }
+
+/** One string when it can be, so the letters are spaced right. */
+const createLabel = (verb: string, name: ReactNode) => {
+  return typeof name === 'string' ? (
+    `${verb} ${name}`
+  ) : (
+    <>
+      {verb} {name}
+    </>
+  );
+};
 
 /** The menu item to mute or unmute something. Menus read their children, so this can't be a component. */
 export const renderMuteItem = ({ name, settings, onChange }: MuteItemOptions) => {
@@ -32,7 +44,7 @@ export const renderMuteItem = ({ name, settings, onChange }: MuteItemOptions) =>
       <MenuItem
         key="unmute"
         id="unmute"
-        label={`Unmute ${name}`}
+        label={createLabel('Unmute', name)}
         subtext={formatMuteEnd(settings)}
         action={() => onChange(false)}
       />
@@ -40,7 +52,7 @@ export const renderMuteItem = ({ name, settings, onChange }: MuteItemOptions) =>
   }
 
   return (
-    <MenuItem key="mute" id="mute" label={`Mute ${name}`} action={() => onChange(true)}>
+    <MenuItem key="mute" id="mute" label={createLabel('Mute', name)} action={() => onChange(true)}>
       {DURATIONS.map(({ label, duration }) => (
         <MenuItem key={label} id={`mute-${duration}`} label={label} action={() => onChange(true, duration)} />
       ))}

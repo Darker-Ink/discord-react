@@ -1,9 +1,21 @@
 import { NotificationLevel } from '@discord-react/core';
 import { MenuItem, MenuRadioItem } from 'discord-mana';
+import type { ReactNode } from 'react';
 
-const LEVELS = [
+interface NotificationOption {
+  level: number;
+  label: ReactNode;
+}
+
+const ONLY_MENTIONS = (
+  <>
+    Only <strong>@mentions</strong>
+  </>
+);
+
+const LEVELS: NotificationOption[] = [
   { level: NotificationLevel.AllMessages, label: 'All Messages' },
-  { level: NotificationLevel.OnlyMentions, label: 'Only @mentions' },
+  { level: NotificationLevel.OnlyMentions, label: ONLY_MENTIONS },
   { level: NotificationLevel.Nothing, label: 'Nothing' },
 ];
 
@@ -15,19 +27,34 @@ export interface NotificationItemOptions {
 
   /** What a channel does when it has no level of its own. Servers don't have one. */
   inheritedLabel?: string;
+
+  /** The level that is, to show it too. */
+  inheritedLevel?: number;
+
+  /** Whether the level is under the label, true by default. */
+  showsLevel?: boolean;
 }
 
 /** The menu item to choose what makes a sound. Menus read their children, so this can't be a component. */
-export const renderNotificationItem = ({ level, onChange, inheritedLabel }: NotificationItemOptions) => {
+export const renderNotificationItem = ({
+  level,
+  onChange,
+  inheritedLabel,
+  inheritedLevel,
+  showsLevel = true,
+}: NotificationItemOptions) => {
   const inherited = inheritedLabel ? [{ level: NotificationLevel.Inherit, label: inheritedLabel }] : [];
-  const options = [...inherited, ...LEVELS];
+  const options: NotificationOption[] = [...inherited, ...LEVELS];
+  const inheritedName = LEVELS.find((option) => option.level === inheritedLevel)?.label;
+  const isInherited = level === NotificationLevel.Inherit;
+  const name = (isInherited && inheritedName) || options.find((option) => option.level === level)?.label;
 
   return (
     <MenuItem
       key="notifications"
       id="notifications"
       label="Notification Settings"
-      subtext={options.find((option) => option.level === level)?.label}
+      subtext={showsLevel ? name : undefined}
     >
       {options.map((option) => (
         <MenuRadioItem
@@ -35,6 +62,7 @@ export const renderNotificationItem = ({ level, onChange, inheritedLabel }: Noti
           id={`notifications-${option.level}`}
           group="notifications"
           label={option.label}
+          subtext={option.level === NotificationLevel.Inherit ? inheritedName : undefined}
           checked={option.level === level}
           action={() => onChange(option.level)}
         />

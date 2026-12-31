@@ -2,6 +2,7 @@
 export const DIRECT_MESSAGES = '@me';
 
 export const LOGIN_PATH = '/login';
+export const REGISTER_PATH = '/register';
 export const SETTINGS_PATH = '/settings';
 
 export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';

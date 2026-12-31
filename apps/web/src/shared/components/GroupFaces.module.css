@@ -1,0 +1,20 @@
+.container {
+  position: relative;
+}
+
+.front {
+  position: absolute;
+  inset-block-start: 33.333%;
+  inset-inline-start: 33.333%;
+  border-radius: var(--radius-round);
+}
+
+.status {
+  position: absolute;
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

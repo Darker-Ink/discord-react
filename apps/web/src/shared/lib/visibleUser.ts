@@ -16,3 +16,19 @@ export const getVisibleUser = <User extends APIResolvedUser>(
   avatar_decoration_data: avatarDecorations ? user.avatar_decoration_data : null,
   collectibles: nameplates ? user.collectibles : { ...user.collectibles, nameplate: null },
 });
+
+/** What a server member has of their own, instead of what the user has. */
+interface MemberParts {
+  avatar_decoration_data?: unknown;
+  collectibles?: { nameplate?: unknown } | null;
+}
+
+/** Removes what's turned off in the settings. */
+export const getVisibleMember = <Member extends MemberParts>(
+  member: Member,
+  { avatarDecorations, nameplates }: VisibleUserParts,
+): Member => ({
+  ...member,
+  avatar_decoration_data: avatarDecorations ? member.avatar_decoration_data : null,
+  collectibles: nameplates ? member.collectibles : { ...member.collectibles, nameplate: null },
+});

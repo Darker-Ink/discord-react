@@ -21,6 +21,9 @@ export interface ListRowProps {
   isUnread?: boolean;
   isMuted?: boolean;
 
+  /** There's something new, but it isn't important enough to highlight the row. */
+  hasQuietUnread?: boolean;
+
   onContextMenu?: MouseEventHandler<HTMLElement>;
   onHoverChange?: (isHovered: boolean) => void;
   className?: string;
@@ -45,6 +48,7 @@ export const ListRow = ({
   isSelected = false,
   isUnread = false,
   isMuted = false,
+  hasQuietUnread = false,
   onContextMenu,
   onHoverChange,
   className,
@@ -70,7 +74,7 @@ export const ListRow = ({
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
     >
-      <UnreadPill size="small" isUnread={isHighlighted} />
+      <UnreadPill size="small" isUnread={isHighlighted || hasQuietUnread} isDimmed={isMuted} isQuiet={hasQuietUnread} />
       {leading}
 
       <div className={styles.content}>

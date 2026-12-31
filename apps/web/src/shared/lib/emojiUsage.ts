@@ -8,6 +8,15 @@ interface UsedEmoji extends EmojiPickerEmojiReference {
   count: number;
 }
 
+/** What's shown before the user picked any. */
+const toUnused = (emojis: string): UsedEmoji[] => {
+  return emojis.split(' ').map((name) => ({ id: null, name, count: 0 }));
+};
+
+export const DEFAULT_CHAT_EMOJIS = toUnused('💯 👍 👀 😆 🍉 🍴 😋 😩 😫 💩');
+
+export const DEFAULT_REACTIONS = toUnused('💯 👍 👎 ❤️ ☝️ 👀 😩 😆 ✅ ❌');
+
 /** By id, or the emoji itself when it's a normal one. */
 export const emojiUsageStore = createStore<Record<string, UsedEmoji>>()(
   persist(() => ({}), {

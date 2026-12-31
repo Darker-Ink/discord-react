@@ -5,6 +5,8 @@ interface UnreadPillProps {
   isUnread?: boolean;
   isHovered?: boolean;
   isSelected?: boolean;
+  isDimmed?: boolean;
+  isQuiet?: boolean;
 
   /** Small ones are for channels. */
   size?: 'medium' | 'small';
@@ -15,9 +17,14 @@ export const UnreadPill = ({
   isUnread = false,
   isHovered = false,
   isSelected = false,
+  isDimmed = false,
+  isQuiet = false,
   size = 'medium',
 }: UnreadPillProps) => (
-  <span className={clsx(styles.track, size === 'small' && styles.small)} aria-hidden>
+  <span
+    className={clsx(styles.track, size === 'small' && styles.small, isDimmed && styles.dimmed, isQuiet && styles.quiet)}
+    aria-hidden
+  >
     <span
       className={clsx(
         styles.pill,

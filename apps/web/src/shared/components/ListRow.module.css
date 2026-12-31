@@ -12,7 +12,7 @@
   align-items: stretch;
   height: 100%;
   border-radius: var(--radius-sm);
-  color: var(--channels-default);
+  color: var(--list-row-color, var(--channels-default));
 }
 
 .link {
@@ -21,7 +21,7 @@
   flex: 1;
   align-items: center;
   min-width: 0;
-  padding-inline: var(--space-xs);
+  padding-inline: var(--space-xs) var(--list-row-end-padding, var(--space-xs));
   border-radius: inherit;
   color: inherit;
   text-decoration: none;
@@ -40,7 +40,7 @@
   display: flex;
   flex: none;
   align-items: center;
-  padding-inline-end: var(--space-xs);
+  padding-inline-end: calc(var(--space-xs) - var(--space-4));
 }
 
 .trailing:empty {
@@ -56,15 +56,21 @@
   color: var(--interactive-text-hover);
 }
 
-.unread .content,
-.selected .content,
-.selected:hover .content {
+.unread .content {
   color: var(--text-strong);
 }
 
 .selected .content,
-.selected:hover .content,
+.selected:hover .content {
+  color: var(--list-row-selected-color, var(--text-strong));
+}
+
 .row:active .content {
+  background: var(--list-row-active-background, var(--interactive-background-active));
+}
+
+.selected .content,
+.selected:hover .content {
   background: var(--interactive-background-selected);
 }
 

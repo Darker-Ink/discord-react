@@ -4,7 +4,7 @@
 
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 0;
+  inset-inline-start: var(--unread-pill-inset, 0);
   display: flex;
   align-items: center;
   width: 4px;
@@ -17,6 +17,10 @@
   --pill-selected-height: 24px;
 }
 
+.dimmed {
+  opacity: 0.3;
+}
+
 .pill {
   width: 100%;
   height: 8px;
@@ -25,6 +29,11 @@
   background: var(--text-strong);
   opacity: 0;
   transform: translateX(-100%);
+}
+
+/* New messages that only matter when they mention the user. */
+.quiet .pill {
+  background: var(--channels-default);
 }
 
 .unread,

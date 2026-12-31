@@ -1,0 +1,25 @@
+.button {
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: var(--space-4);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--interactive-text-hover);
+}
+
+.button:active {
+  color: var(--interactive-text-active);
+}
+
+.icon {
+  display: block;
+}
+
+.button:active .icon {
+  transform: translateY(0.5px);
+}

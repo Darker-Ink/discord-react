@@ -36,6 +36,7 @@ export const useContextMenu = (renderMenu: (props: ContextMenuProps) => ReactNod
       open
       overrideTargetRect={point}
       placement="right-start"
+      crossAccessFlip={false}
       spacing={0}
       onOpenChange={onClose}
       renderLayer={() => renderMenu({ onClose })}

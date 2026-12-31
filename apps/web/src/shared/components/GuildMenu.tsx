@@ -1,10 +1,14 @@
-import { GuildFeature, isOptInEnabled, NotificationLevel } from '@discord-react/core';
+import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord-react/core';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import type { ReactNode } from 'react';
-import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
+import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
+import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { useUnreadChannelIds } from '@/shared/hooks/useUnreadChannelIds';
 import { client } from '@/shared/lib/client';
+import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
+import { renderGuildSettingsItem } from '@/shared/lib/renderGuildSettingsItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
 import { renderNotificationItem } from '@/shared/lib/renderNotificationItem';
 
@@ -16,11 +20,14 @@ interface GuildMenuProps {
   children?: ReactNode;
 }
 
-/** What the user can do with a server. */
+/** What the user can do with a server. Without an action, it doesn't exist yet. */
 export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
   const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
   const unreadIds = useUnreadChannelIds(guildId);
+  const { can, canAny } = useGuildPermissions(guildId);
+  const userId = useCurrentUser()?.id;
+  const isDeveloper = useDeveloperMode();
 
   if (!guild) {
     return null;
@@ -41,6 +48,8 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         />
       </MenuGroup>
 
+      <MenuGroup>{can(Permissions.CreateInstantInvite) && <MenuItem id="invite" label="Invite to Server" />}</MenuGroup>
+
       <MenuGroup>
         {renderMuteItem({
           name: 'Server',
@@ -51,6 +60,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         {renderNotificationItem({
           level: level === NotificationLevel.Inherit ? guild.default_message_notifications : level,
           onChange: (next) => void client.guilds.setNotificationLevel(guildId, next),
+          showsLevel: !isMuted(settings),
         })}
 
         <MenuCheckboxItem
@@ -70,8 +80,16 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         )}
       </MenuGroup>
 
+      <MenuGroup>
+        {canAny(...GUILD_SETTINGS_PERMISSIONS) && renderGuildSettingsItem()}
+        <MenuItem id="privacy" label="Privacy Settings" />
+        <MenuItem id="profile" label="Edit Per-server Profile" />
+      </MenuGroup>
+
+      <MenuGroup>{can(Permissions.CreateEvents) && <MenuItem id="create-event" label="Create Event" />}</MenuGroup>
       <MenuGroup>{children}</MenuGroup>
-      <MenuGroup>{renderCopyItem('Copy Server ID', guildId)}</MenuGroup>
+      <MenuGroup>{guild.owner_id !== userId && <MenuItem id="leave" label="Leave Server" color="danger" />}</MenuGroup>
+      <MenuGroup>{isDeveloper && renderCopyItem('Copy Server ID', guildId)}</MenuGroup>
     </Menu>
   );
 };

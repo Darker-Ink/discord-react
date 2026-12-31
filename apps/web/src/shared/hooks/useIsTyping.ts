@@ -15,3 +15,10 @@ export const useIsTyping = (channelId: string) => {
 
   return useNow(end) < end;
 };
+
+export const useIsUserTyping = (channelId: string, userId: string) => {
+  const start = useClientStore('typing', ({ typing }) => typing[channelId]?.[userId] ?? 0);
+  const end = start + TYPING_DURATION;
+
+  return useNow(end) < end;
+};

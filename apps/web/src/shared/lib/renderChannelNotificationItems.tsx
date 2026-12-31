@@ -7,6 +7,7 @@ import { renderNotificationItem } from './renderNotificationItem';
 export const renderChannelNotificationItems = (
   { id, guild_id: guildId = '', parent_id: parentId }: Channel,
   override: ChannelOverride | undefined,
+  inheritedLevel?: number,
 ) => [
   renderMuteItem({
     name: 'Channel',
@@ -17,6 +18,7 @@ export const renderChannelNotificationItems = (
   renderNotificationItem({
     level: override?.message_notifications ?? NotificationLevel.Inherit,
     inheritedLabel: parentId ? 'Use Category Default' : 'Use Server Default',
+    inheritedLevel,
     onChange: (level) => void client.guilds.setChannelNotificationLevel(guildId, id, level),
   }),
 ];

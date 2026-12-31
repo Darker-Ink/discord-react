@@ -1,11 +1,14 @@
 import { ChannelType, DIRECT_MESSAGES, getOverride, needsRead, type Channel } from '@discord-react/core';
-import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
+import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useClosePrivateChannel } from '@/shared/hooks/useClosePrivateChannel';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useChannel, useGuildSettings } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
+import { renderRelationshipItems } from '@/shared/lib/renderRelationshipItems';
 
 interface OpenMenuProps {
   channel: Channel;
@@ -14,11 +17,23 @@ interface OpenMenuProps {
 
 const OpenMenu = ({ channel, onClose }: OpenMenuProps) => {
   const { id, type, recipient_ids: recipientIds = [] } = channel;
+  const userId = type === ChannelType.DM ? recipientIds[0] : undefined;
+
   const settings = useGuildSettings(DIRECT_MESSAGES);
   const readState = useClientStore('readStates', ({ readStates }) => readStates[id]);
+  const relationship = useClientStore('relationships', ({ relationships }) => relationships[userId ?? '']);
+  const guilds = useClientStore('guilds', (state) => state.guilds);
+  const name = useChannelName(channel);
   const close = useClosePrivateChannel(channel);
+  const isDeveloper = useDeveloperMode();
 
-  const isGroup = type === ChannelType.GroupDM;
+  const relationshipItems = userId ? renderRelationshipItems(userId, relationship) : null;
+
+  const muteItem = renderMuteItem({
+    name: userId ? <strong>@{name}</strong> : 'Conversation',
+    settings: getOverride(settings, id),
+    onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
+  });
 
   return (
     <Menu navId="private-channel-menu" aria-label="Conversation actions" onClose={onClose} onSelect={onClose}>
@@ -32,25 +47,47 @@ const OpenMenu = ({ channel, onClose }: OpenMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {renderMuteItem({
-          name: 'Conversation',
-          settings: getOverride(settings, id),
-          onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
-        })}
+        <MenuItem id="pin" label="Pin" iconLeft={PinIcon} />
+        <MenuItem id="favorite" label="Add to Favorites" iconLeft={StarIcon} />
       </MenuGroup>
 
-      <MenuGroup>
-        <MenuItem
-          id="close"
-          label={isGroup ? 'Leave Group' : 'Close DM'}
-          color={isGroup ? 'danger' : 'default'}
-          action={close}
-        />
-      </MenuGroup>
+      {userId ? (
+        <MenuGroup>
+          <MenuItem id="profile" label="Profile" />
+          <MenuItem id="call" label="Start a Call" />
+          <MenuItem id="note" label="Add Note" subtext="Only visible to you" />
+          {relationshipItems?.nickname}
+          <MenuItem id="close" label="Close DM" action={close} />
+        </MenuGroup>
+      ) : (
+        <MenuGroup>
+          <MenuItem id="invites" label="Invites" />
+          <MenuItem id="edit" label="Edit Group" />
+        </MenuGroup>
+      )}
+
+      {userId && (
+        <MenuGroup>
+          <MenuItem id="apps" label="Apps">
+            <MenuItem id="no-apps" label="Not available yet" disabled />
+          </MenuItem>
+
+          <MenuItem id="invite" label="Invite to Server">
+            {Object.values(guilds).map((guild) => (
+              <MenuItem key={guild.id} id={`invite-${guild.id}`} label={guild.name} />
+            ))}
+          </MenuItem>
+
+          {relationshipItems?.actions}
+        </MenuGroup>
+      )}
+
+      <MenuGroup>{muteItem}</MenuGroup>
+      <MenuGroup>{!userId && <MenuItem id="leave" label="Leave Group" color="danger" action={close} />}</MenuGroup>
 
       <MenuGroup>
-        {!isGroup && recipientIds[0] && renderCopyItem('Copy User ID', recipientIds[0])}
-        {renderCopyItem('Copy Channel ID', id)}
+        {isDeveloper && userId && renderCopyItem('Copy User ID', userId)}
+        {isDeveloper && renderCopyItem('Copy Channel ID', id)}
       </MenuGroup>
     </Menu>
   );
@@ -61,7 +98,7 @@ interface PrivateChannelMenuProps {
   onClose: () => void;
 }
 
-/** What the user can do with a DM or group DM. */
+/** What the user can do with a DM or group DM. Items without an action don't do anything yet. */
 export const PrivateChannelMenu = ({ channelId, onClose }: PrivateChannelMenuProps) => {
   const channel = useChannel(channelId);
 
