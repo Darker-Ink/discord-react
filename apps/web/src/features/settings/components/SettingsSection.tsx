@@ -8,13 +8,14 @@ interface SettingsSectionProps {
 
 export const SettingsSection = ({ group }: SettingsSectionProps) => {
   const { title, description, settings } = group;
+  const shown = Object.entries(settings).filter(([, setting]) => !setting.hidden);
 
   return (
     <Stack as="section" gap={16}>
       <Heading variant="heading-lg/semibold">{title}</Heading>
       {description && <Text variant="body-sm/normal">{description}</Text>}
 
-      {Object.entries(settings).map(([name, setting]) => (
+      {shown.map(([name, setting]) => (
         <SettingControl key={name} group={group} name={name} setting={setting} />
       ))}
     </Stack>

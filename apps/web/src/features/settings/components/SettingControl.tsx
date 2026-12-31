@@ -52,5 +52,8 @@ export const SettingControl = ({ group, name, setting }: SettingControlProps) =>
           formatValue={(next) => `${next}${setting.unit ?? ''}`}
         />
       );
+
+    case 'data':
+      return null;
   }
 };

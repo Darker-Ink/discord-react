@@ -1,5 +1,6 @@
 import { Heading, ScrollerAuto, Text } from 'discord-mana';
 import { ProfilePreview, SettingsList } from '@/features/settings';
+import { ThemePicker } from '@/features/themes';
 import styles from './StartScreen.module.css';
 
 const runtime = window.desktop ? `Electron ${window.desktop.versions.electron}` : 'the browser';
@@ -17,6 +18,7 @@ export const StartScreen = () => (
       </header>
 
       <ProfilePreview />
+      <ThemePicker />
       <SettingsList />
     </main>
   </ScrollerAuto>

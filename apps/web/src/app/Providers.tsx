@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { appearance, profiles } from '@discord-react/settings';
 import { AppRoot, DisplayNameStylesContext, EmojiProvider } from 'discord-mana';
+import { useClientTheme } from '@/features/themes';
 
 interface ProvidersProps {
   children: ReactNode;
@@ -9,6 +10,7 @@ interface ProvidersProps {
 /** Everything the whole app needs around it, set up from the settings. */
 export const Providers = ({ children }: ProvidersProps) => {
   const theme = appearance.use('theme');
+  const clientTheme = useClientTheme();
   const density = appearance.use('density');
   const saturation = appearance.use('saturation');
   const reducedMotion = appearance.use('reducedMotion');
@@ -17,7 +19,13 @@ export const Providers = ({ children }: ProvidersProps) => {
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
 
   return (
-    <AppRoot theme={theme} density={density} saturation={saturation / 100} reducedMotion={reducedMotion}>
+    <AppRoot
+      theme={theme}
+      clientTheme={clientTheme}
+      density={density}
+      saturation={saturation / 100}
+      reducedMotion={reducedMotion}
+    >
       <EmojiProvider>
         <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
           {children}
