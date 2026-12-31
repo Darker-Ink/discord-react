@@ -72,6 +72,8 @@ export const openReactions = (message: Message, initialReaction?: Pick<MessageRe
   });
 };
 
+export const openEndPoll = (message: Message) => messageModals.endPoll.open({ message });
+
 export const openPollVotes = (message: APIMessage, initialAnswerId?: number) => {
   if (!message.poll) {
     return;

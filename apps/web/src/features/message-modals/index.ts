@@ -1,5 +1,6 @@
 export {
   openDeleteMessage,
+  openEndPoll,
   openForward,
   openPinMessage,
   openPollVotes,

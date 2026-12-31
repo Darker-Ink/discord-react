@@ -17,6 +17,7 @@ export interface MessageAbilities {
   canReact: boolean;
   canForward: boolean;
   canSuppressEmbeds: boolean;
+  canEndPoll: boolean;
 }
 
 const REPLYABLE = new Set<number>([
@@ -55,6 +56,10 @@ const isEditable = ({ type, flags = 0, poll, message_snapshots: forwarded = [] }
   return EDITABLE.has(type) && !poll && forwarded.length === 0 && (flags & MessageFlags.IsVoiceMessage) === 0;
 };
 
+const hasOpenPoll = ({ poll }: Message) => {
+  return Boolean(poll && !poll.results?.is_finalized && (!poll.expiry || Date.parse(poll.expiry) > Date.now()));
+};
+
 const NOTHING: MessageAbilities = {
   canReply: false,
   canEdit: false,
@@ -63,6 +68,7 @@ const NOTHING: MessageAbilities = {
   canReact: false,
   canForward: false,
   canSuppressEmbeds: false,
+  canEndPoll: false,
 };
 
 export const getAbilities = (message: Message, channel: ChannelAbilities, viewerId: string): MessageAbilities => {
@@ -84,5 +90,6 @@ export const getAbilities = (message: Message, channel: ChannelAbilities, viewer
     canReact: channel.canAddReactions,
     canForward: !isSystemMessage(message) && !message.poll,
     canSuppressEmbeds: canModerate && embeds.length > 0,
+    canEndPoll: isOwn && hasOpenPoll(message),
   };
 };

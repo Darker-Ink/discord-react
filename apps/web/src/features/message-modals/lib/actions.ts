@@ -91,6 +91,10 @@ export const removeReaction = (message: MessageReference, { emoji, type }: Messa
   return request('DELETE', `${messagePath(message)}/reactions/${toEmojiPath(emoji)}/${type}/${userId}`);
 };
 
+export const endPoll = ({ channel_id, id }: MessageReference) => {
+  return request('POST', `/channels/${channel_id}/polls/${id}/expire`);
+};
+
 export const loadPollVoters = async (
   { channel_id, id }: MessageReference,
   answerId: number,

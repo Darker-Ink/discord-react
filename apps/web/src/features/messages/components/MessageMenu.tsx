@@ -6,6 +6,7 @@ import {
   ChatMarkUnreadIcon,
   ChatSpeakIcon,
   ChevronSmallRightIcon,
+  ClockXIcon,
   CopyIcon,
   FlagIcon,
   IdIcon,
@@ -22,7 +23,7 @@ import {
   type MenuItemProps,
 } from 'discord-mana';
 import { startEditing } from '@/features/composer';
-import { openForward, openReportMessage } from '@/features/message-modals';
+import { openEndPoll, openForward, openReportMessage } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
@@ -105,6 +106,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {!sendState && renderItem('Mark Unread', ChatMarkUnreadIcon, () => void client.channels.markUnread(message))}
         {!sendState && renderItem('Copy Message Link', LinkIcon, () => copy(getChannelLink(guildId, channelId, id)))}
         {content && renderItem('Speak Message', ChatSpeakIcon, () => speak(content))}
+        {abilities.canEndPoll && renderItem('End Poll Now', ClockXIcon, () => void openEndPoll(message))}
       </MenuGroup>
 
       <MenuGroup>

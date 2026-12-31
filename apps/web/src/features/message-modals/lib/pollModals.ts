@@ -1,4 +1,6 @@
 import { defineConfirm, defineModal } from '@/features/modals';
+import { endPoll } from './actions';
+import type { MessageReference } from './messages';
 
 export const CREATE_POLL_KEY = 'create-poll';
 
@@ -14,6 +16,14 @@ export const pollModals = {
     confirmText: 'Exit',
     cancelText: 'Back to editing',
     onConfirm: onDiscard,
+  })),
+
+  endPoll: defineConfirm(({ message }: { message: MessageReference }) => ({
+    title: 'End Poll Now?',
+    subtitle: 'This will close the poll immediately and reveal the results.',
+    confirmText: 'Okay',
+    variant: 'primary',
+    onConfirm: () => endPoll(message),
   })),
 
   pollVotes: defineModal(() =>
