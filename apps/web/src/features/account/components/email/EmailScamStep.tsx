@@ -1,5 +1,5 @@
 import { ExpressiveModal, Text, type ModalRenderProps } from 'discord-mana';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { SCAM_ALERT_ARTWORK } from '@/features/account/lib/artwork';
 import { SCAMS_URL } from '@/features/account/lib/emailChange';
 import styles from './EmailText.module.css';
@@ -21,7 +21,7 @@ export const EmailScamStep = ({ onNext, ...props }: EmailScamStepProps) => (
     <Text className={styles.text} variant="body-md/normal">
       <span>
         This sounds very similar to common scams going around! Changing your email address can give someone else access
-        to your account - <HelpLink href={SCAMS_URL}>learn more about trending scams here</HelpLink>.
+        to your account - <ExternalLink href={SCAMS_URL}>learn more about trending scams here</ExternalLink>.
       </span>
 
       <span>Discord will never ask you to change your email - report anyone who asks you to do this.</span>

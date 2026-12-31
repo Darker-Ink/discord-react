@@ -1,16 +1,15 @@
 import type { ReactNode } from 'react';
-import { Anchor } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';
+import { ExternalLink } from './ExternalLink';
 
 interface HelpLinkProps {
-  /** The number of an article in Discord's help center. */
+  /** The number in the article's address. */
   article: string;
 
   children: ReactNode;
 }
 
+/** A link to Discord's help center. */
 export const HelpLink = ({ article, children }: HelpLinkProps) => (
-  <Anchor href={helpArticle(article)} target="_blank">
-    {children}
-  </Anchor>
+  <ExternalLink href={helpArticle(article)}>{children}</ExternalLink>
 );

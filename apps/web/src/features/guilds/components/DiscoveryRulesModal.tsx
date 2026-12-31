@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Anchor, Checkbox, Stack, type ModalRenderProps } from 'discord-mana';
+import { Checkbox, Stack, type ModalRenderProps } from 'discord-mana';
+import { HelpLink } from '@/shared/components/ExternalLink';
 import { FormModal } from '@/features/modals';
-import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './DiscoveryRulesModal.module.css';
 
 const RULES = [
@@ -36,15 +36,8 @@ export const DiscoveryRulesModal = ({ onConfirm, ...modalProps }: DiscoveryRules
       subtitle={
         <>
           Before you can list your server on Discovery, you must agree to rules to help keep Server Discovery safe for
-          everyone. See Discord's{' '}
-          <Anchor href={helpArticle('360035969312')} target="_blank">
-            Community Guidelines
-          </Anchor>{' '}
-          and{' '}
-          <Anchor href={helpArticle('4409308485271')} target="_blank">
-            Discovery Guidelines
-          </Anchor>{' '}
-          for more information.
+          everyone. See Discord's <HelpLink article="360035969312">Community Guidelines</HelpLink> and{' '}
+          <HelpLink article="4409308485271">Discovery Guidelines</HelpLink> for more information.
         </>
       }
       submitText="List on Discovery"

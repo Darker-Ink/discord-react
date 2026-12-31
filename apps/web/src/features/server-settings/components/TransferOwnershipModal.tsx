@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import {
-  Anchor,
   Avatar,
   Badge,
   Checkbox,
@@ -12,6 +11,7 @@ import {
   getDefaultAvatarURL,
   type ModalRenderProps,
 } from 'discord-mana';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { accountModals } from '@/features/account/modals';
 import { FormModal } from '@/features/modals';
 import { sendOwnershipCode, transferOwnership } from '@/features/server-settings/lib/actions';
@@ -46,6 +46,20 @@ export const TransferOwnershipModal = ({
   const isManagedByDiscord = hasAnyFeature(guild, ['VERIFIED', 'PARTNERED']);
   const isMonetized = hasAnyFeature(guild, ['CREATOR_MONETIZABLE', 'CREATOR_MONETIZABLE_PROVISIONAL']);
 
+  const serverName = (
+    <strong className={styles.server}>
+      <GuildIcon guild={guild} size="Smol" active aria-hidden />
+      {guild.name}
+    </strong>
+  );
+
+  const nickname = newOwner.nick && (
+    <span className={styles.nickname}>
+      <Badge type={{ text: 'AKA' }} variant="secondary" />
+      {newOwner.nick}
+    </span>
+  );
+
   const transfer = async () => {
     if (!needsEmailCode) {
       return transferOwnership(guild.id, newOwner.id);
@@ -73,22 +87,8 @@ export const TransferOwnershipModal = ({
       onSubmit={transfer}
     >
       <Text className={styles.text} variant="body-sm/normal">
-        This will transfer ownership of{' '}
-        <strong className={styles.server}>
-          <GuildIcon guild={guild} size="Smol" active aria-hidden />
-          {guild.name}
-        </strong>{' '}
-        to <strong>{getUserTag(newOwner)}</strong>
-        {newOwner.nick && (
-          <>
-            ,{' '}
-            <span className={styles.nickname}>
-              <Badge type={{ text: 'AKA' }} variant="secondary" />
-              {newOwner.nick}
-            </span>
-          </>
-        )}
-        . This cannot be undone!
+        This will transfer ownership of {serverName} to <strong>{getUserTag(newOwner)}</strong>
+        {nickname && <>, {nickname}</>}. This cannot be undone!
       </Text>
 
       <div className={styles.people}>
@@ -118,10 +118,7 @@ export const TransferOwnershipModal = ({
             message={
               <>
                 You are transferring a server with Server Monetization enabled. Please also read our{' '}
-                <Anchor href={MONETIZATION_URL} target="_blank">
-                  Support Article
-                </Anchor>
-                .
+                <ExternalLink href={MONETIZATION_URL}>Support Article</ExternalLink>.
               </>
             }
           />
@@ -136,11 +133,9 @@ export const TransferOwnershipModal = ({
             message={
               <>
                 Partnered or Verified servers must reach out to the{' '}
-                <Anchor href={COMMUNITY_TEAM_URL} target="_blank">
-                  Community team
-                </Anchor>{' '}
-                for ownership transfer requests. However, our Partner and Verified Server Programs are currently paused
-                and not able to handle any requests.
+                <ExternalLink href={COMMUNITY_TEAM_URL}>Community team</ExternalLink> for ownership transfer requests.
+                However, our Partner and Verified Server Programs are currently paused and not able to handle any
+                requests.
               </>
             }
           />

@@ -1,5 +1,5 @@
 import { Stack, Text } from 'discord-mana';
-import { HelpLink } from './HelpLink';
+import { HelpLink } from '@/shared/components/ExternalLink';
 
 const ANNOUNCEMENT_CHANNELS_ARTICLE = '360032008192';
 

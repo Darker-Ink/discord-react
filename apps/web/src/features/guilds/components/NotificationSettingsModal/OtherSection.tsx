@@ -1,7 +1,7 @@
-import { Anchor, Divider, Stack, Switch, Text } from 'discord-mana';
+import { Divider, Stack, Switch, Text } from 'discord-mana';
+import { HelpLink } from '@/shared/components/ExternalLink';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
 import { HIGHLIGHTS_OFF, HIGHLIGHTS_ON, isMuted } from '@/features/guilds/lib/notificationSettings';
-import { helpArticle } from '@/shared/lib/helpArticle';
 
 export const OtherSection = ({ settings, update }: NotificationSettingsState) => {
   const muted = isMuted(settings);
@@ -37,11 +37,11 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
           onChange={(checked) => update({ notify_highlights: checked ? HIGHLIGHTS_OFF : HIGHLIGHTS_ON })}
         />
 
-        <Anchor href={helpArticle('5304469213079')} target="_blank">
+        <HelpLink article="5304469213079">
           <Text variant="body-sm/normal" color="text-link">
             Learn more about Highlights
           </Text>
-        </Anchor>
+        </HelpLink>
       </Stack>
 
       <Divider />

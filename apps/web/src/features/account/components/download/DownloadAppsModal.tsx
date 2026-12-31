@@ -2,7 +2,7 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import { BaseModal, Heading, ModalBody, ModalFooter, ModalHeader, Text, type ModalRenderProps } from 'discord-mana';
 import { desktopPlatforms, getCurrentPlatform, mobilePlatforms, type Platform } from '@/features/account/lib/downloads';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import styles from './DownloadAppsModal.module.css';
 import { DownloadButton } from './DownloadButton';
 
@@ -54,7 +54,7 @@ export const DownloadAppsModal = (props: ModalRenderProps) => {
       <ModalFooter>
         <Text variant="body-sm/normal">
           Want some of that fresh off-the-vine Discord?{' '}
-          <HelpLink href={TEST_BUILD_URL}>Get the public test build</HelpLink>.
+          <ExternalLink href={TEST_BUILD_URL}>Get the public test build</ExternalLink>.
         </Text>
       </ModalFooter>
     </BaseModal>

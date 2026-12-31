@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Anchor, Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
+import { Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
+import { HelpLink } from '@/shared/components/ExternalLink';
 import {
   CREATE_CHANNEL,
   enableCommunity,
@@ -8,7 +9,6 @@ import {
   type EveryoneRole,
 } from '@/features/server-settings/lib/communitySetup';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { helpArticle } from '@/shared/lib/helpArticle';
 import { CommunityChannelsStep } from './CommunityChannelsStep';
 import { CommunityDefaultsStep } from './CommunityDefaultsStep';
 import { CommunitySafetyStep } from './CommunitySafetyStep';
@@ -89,14 +89,8 @@ export const EnableCommunityModal = ({ guild, everyoneRole, channels, ...props }
         description={
           <>
             By setting your server as a Community Server, you agree that your server complies with our{' '}
-            <Anchor href={helpArticle('360035969312')} target="_blank">
-              Community Server Guidelines
-            </Anchor>
-            . Learn more about{' '}
-            <Anchor href={helpArticle('14078261239831')} target="_blank">
-              Community Servers
-            </Anchor>
-            .
+            <HelpLink article="360035969312">Community Server Guidelines</HelpLink>. Learn more about{' '}
+            <HelpLink article="14078261239831">Community Servers</HelpLink>.
           </>
         }
       >

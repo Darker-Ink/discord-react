@@ -1,7 +1,7 @@
 import { Markdown, Modal, RefreshIcon, Text, markupStyles, type ModalRenderProps } from 'discord-mana';
 import { getChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { HelpLink } from './HelpLink';
+import { HelpLink } from '@/shared/components/ExternalLink';
 import styles from './ChannelTopicModal.module.css';
 
 const LINKED_CHANNELS_ARTICLE = '29216887858967';

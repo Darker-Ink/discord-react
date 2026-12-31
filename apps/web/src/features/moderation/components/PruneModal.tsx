@@ -8,6 +8,11 @@ import { pluralize } from '@/shared/lib/pluralize';
 
 const DAY_OPTIONS = [7, 30].map((days) => ({ name: `more than ${days} days ago`, value: days }));
 
+const WITH_ROLES =
+  "assigned to just the roles you've selected. Members who are not assigned to any roles are still included.";
+
+const WITHOUT_ROLES = 'not assigned to any roles.';
+
 interface PruneModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name'>;
 
@@ -19,6 +24,7 @@ export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
   const [days, setDays] = useState(DAY_OPTIONS[0].value);
   const [roleIds, setRoleIds] = useState<string[]>([]);
   const memberCount = usePruneEstimate(guild.id, days, roleIds);
+  const members = memberCount === undefined ? '[calculating...] members' : pluralize(memberCount, 'member');
 
   return (
     <FormModal
@@ -41,13 +47,9 @@ export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
         />
 
         <Text variant="body-sm/normal">
-          Pruning will kick{' '}
-          <strong>{memberCount === undefined ? '[calculating...] members' : pluralize(memberCount, 'member')}</strong>{' '}
-          who have not been seen on Discord in <strong>{pluralize(days, 'day')}</strong>{' '}
-          {roleIds.length > 0
-            ? "and are assigned to just the roles you've selected. Members who are not assigned to any roles are still included."
-            : 'and are not assigned to any roles.'}{' '}
-          They can rejoin the server using a new invite.
+          Pruning will kick <strong>{members}</strong> who have not been seen on Discord in{' '}
+          <strong>{pluralize(days, 'day')}</strong> and are {roleIds.length > 0 ? WITH_ROLES : WITHOUT_ROLES} They can
+          rejoin the server using a new invite.
         </Text>
       </Stack>
     </FormModal>

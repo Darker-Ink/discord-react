@@ -1,6 +1,8 @@
 import { Anchor, Heading, Text } from 'discord-mana';
 import styles from './NoEvents.module.css';
 
+const ROLES_LINK = <strong>Server Settings &gt; Roles</strong>;
+
 interface NoEventsProps {
   /** Opens the roles in the server settings. Leave it out when they can't manage roles. */
   onOpenRoles?: () => void;
@@ -16,11 +18,7 @@ export const NoEvents = ({ onOpenRoles }: NoEventsProps) => (
 
     {onOpenRoles && (
       <Text className={styles.tip} variant="body-sm/normal">
-        You can give other people permission to create events in{' '}
-        <strong>
-          <Anchor onClick={onOpenRoles}>Server Settings &gt; Roles</Anchor>
-        </strong>
-        .
+        You can give other people permission to create events in <Anchor onClick={onOpenRoles}>{ROLES_LINK}</Anchor>.
       </Text>
     )}
   </div>

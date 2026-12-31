@@ -22,21 +22,20 @@ export const SpeakInviteModal = ({ channel, onClose, ...props }: SpeakInviteModa
 
   useCloseGuard(SPEAK_INVITE_KEY, decline);
 
+  const channelName = (
+    <span className={styles.channel}>
+      <StageIcon size="custom" width={14} height={14} color="currentColor" />
+      {channel.name}
+    </span>
+  );
+
   return (
     <ExpressiveModal
       {...props}
       onClose={decline}
       graphic={STAGE_ARTWORK}
       title="You have been invited to speak."
-      subtitle={
-        <>
-          Join the speakers in{' '}
-          <span className={styles.channel}>
-            <StageIcon size="custom" width={14} height={14} color="currentColor" />
-            {channel.name}
-          </span>
-        </>
-      }
+      subtitle={<>Join the speakers in {channelName}</>}
       actions={[
         { text: 'Not Now', variant: 'secondary', onClick: decline },
         { text: 'Accept', variant: 'active', loading: accept.isPending, onClick: () => void accept.submit() },

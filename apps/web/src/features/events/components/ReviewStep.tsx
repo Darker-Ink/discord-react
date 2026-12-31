@@ -12,6 +12,13 @@ interface ReviewStepProps {
 export const ReviewStep = ({ details, error }: ReviewStepProps) => {
   const { channel } = details;
 
+  const channelName = channel && (
+    <strong className={styles.channel}>
+      <ChannelIcon className={styles.icon} channel={channel} size="custom" width={20} height={20} />
+      {channel.name}
+    </strong>
+  );
+
   return (
     <div>
       <EventCard details={details} occurrenceId={null} imageStyle="banner" />
@@ -22,15 +29,8 @@ export const ReviewStep = ({ details, error }: ReviewStepProps) => {
         </Heading>
 
         <Text variant="body-md/normal" color="text-subtle">
-          {channel ? (
-            <>
-              When it's time, visit{' '}
-              <strong className={styles.channel}>
-                <ChannelIcon className={styles.icon} channel={channel} size="custom" width={20} height={20} />
-                {channel.name}
-              </strong>{' '}
-              to start the event!
-            </>
+          {channelName ? (
+            <>When it's time, visit {channelName} to start the event!</>
           ) : (
             "This event will auto start when it's time."
           )}

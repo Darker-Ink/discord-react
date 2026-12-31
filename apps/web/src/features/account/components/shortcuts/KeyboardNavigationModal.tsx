@@ -8,7 +8,7 @@ import {
   Text,
   type ModalRenderProps,
 } from 'discord-mana';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { KEYBOARD_NAVIGATION_ARTICLE } from '@/features/account/lib/helpArticles';
 import styles from './KeyboardNavigationModal.module.css';
 
@@ -39,7 +39,7 @@ export const KeyboardNavigationModal = ({ transitionState, onClose }: ModalRende
       </ul>
 
       <Text variant="body-md/normal">
-        This <HelpLink href={KEYBOARD_NAVIGATION_ARTICLE}>help center article</HelpLink> has more info.
+        This <ExternalLink href={KEYBOARD_NAVIGATION_ARTICLE}>help center article</ExternalLink> has more info.
       </Text>
     </ModalContent>
 

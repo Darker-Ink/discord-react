@@ -10,7 +10,7 @@ import {
   TextInput,
   type ModalRenderProps,
 } from 'discord-mana';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSubmit } from '@/features/modals';
 import { QrCode } from '@/shared/components/QrCode';
 import { ModalForm } from '@/features/account/components/form/ModalForm';
@@ -50,8 +50,8 @@ export const EnableTotpModal = ({ user, onEnabled, ...props }: EnableTotpModalPr
     <Modal {...props} title="Enable Authenticator App" subtitle="Make your account safer in 3 easy steps:">
       <SetupStep image={<IconTile icon={MobilePhoneIcon} size="lg" />} title="Download an authenticator app">
         <Text variant="body-md/normal">
-          Download and install <HelpLink href={AUTHY_URL}>Authy</HelpLink> or{' '}
-          <HelpLink href={GOOGLE_AUTHENTICATOR_URL}>Google Authenticator</HelpLink> for your phone or tablet.
+          Download and install <ExternalLink href={AUTHY_URL}>Authy</ExternalLink> or{' '}
+          <ExternalLink href={GOOGLE_AUTHENTICATOR_URL}>Google Authenticator</ExternalLink> for your phone or tablet.
         </Text>
       </SetupStep>
 

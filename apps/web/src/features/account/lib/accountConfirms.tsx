@@ -1,4 +1,4 @@
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { deauthorizeApp, deleteAccount, logOut } from './actions';
 
@@ -31,7 +31,7 @@ export const ownsTeams = defineAlert(() => ({
   subtitle: (
     <>
       In order to delete or disable your account you must first transfer ownership of all developer teams that you own.
-      Manage your teams in the <HelpLink href={TEAMS_URL}>Developer Portal</HelpLink>.
+      Manage your teams in the <ExternalLink href={TEAMS_URL}>Developer Portal</ExternalLink>.
     </>
   ),
 }));

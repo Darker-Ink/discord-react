@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 import { Anchor } from 'discord-mana';
 
-interface HelpLinkProps {
+interface ExternalLinkProps {
   href: string;
   children: ReactNode;
 }
 
-/** A link in a sentence that opens in the browser. */
-export const HelpLink = ({ href, children }: HelpLinkProps) => (
+export const ExternalLink = ({ href, children }: ExternalLinkProps) => (
   <Anchor href={href} target="_blank">
     {children}
   </Anchor>

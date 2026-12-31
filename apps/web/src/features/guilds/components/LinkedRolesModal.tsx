@@ -1,7 +1,7 @@
 import type { APIRole } from 'discord-api-types/v10';
-import { Anchor, Modal, Stack, isThemeLight, useThemeContext, type ModalRenderProps } from 'discord-mana';
+import { Modal, Stack, isThemeLight, useThemeContext, type ModalRenderProps } from 'discord-mana';
+import { HelpLink } from '@/shared/components/ExternalLink';
 import { getRequirementIcons, type LinkedRoleRequirements } from '@/features/guilds/lib/linkedRoles';
-import { helpArticle } from '@/shared/lib/helpArticle';
 import { LinkedRoleRow } from './LinkedRoleRow';
 
 interface LinkedRolesModalProps extends ModalRenderProps {
@@ -35,10 +35,7 @@ export const LinkedRolesModal = ({
       subtitle={
         <>
           Connect your accounts or apps to get Linked Roles in this server.{' '}
-          <Anchor href={helpArticle('8063233404823')} target="_blank">
-            Learn more
-          </Anchor>
-          .
+          <HelpLink article="8063233404823">Learn more</HelpLink>.
         </>
       }
     >

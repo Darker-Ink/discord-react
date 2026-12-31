@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
-import { Anchor, Button, FlexJustify, Text, TextButton, TextInput } from 'discord-mana';
+import { Button, FlexJustify, Text, TextButton, TextInput } from 'discord-mana';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useFocusWhenReady } from '@/features/guilds/hooks/useFocusWhenReady';
 import { createServer } from '@/features/guilds/lib/createServer';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
@@ -10,6 +11,7 @@ import styles from './CustomizeSlide.module.css';
 import { SlideLayout } from './SlideLayout';
 
 const GUIDELINES_URL = 'https://discord.com/guidelines';
+const GUIDELINES = <strong>Community Guidelines</strong>;
 
 interface CustomizeSlideProps {
   template: ServerTemplate;
@@ -60,13 +62,7 @@ export const CustomizeSlide = ({ template, username, isReady, onCreated, onBack,
       />
 
       <Text variant="body-xs/normal" color="text-muted">
-        By creating a server, you agree to Discord's{' '}
-        <strong>
-          <Anchor href={GUIDELINES_URL} target="_blank">
-            Community Guidelines
-          </Anchor>
-        </strong>
-        .
+        By creating a server, you agree to Discord's <ExternalLink href={GUIDELINES_URL}>{GUIDELINES}</ExternalLink>.
       </Text>
     </SlideLayout>
   );

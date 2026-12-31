@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
-import { Anchor, Modal, Stack, Switch, Text, type ModalRenderProps } from 'discord-mana';
-import { helpArticle } from '@/shared/lib/helpArticle';
+import { Modal, Stack, Switch, Text, type ModalRenderProps } from 'discord-mana';
+import { ExternalLink, HelpLink } from '@/shared/components/ExternalLink';
 
 const POLICIES_URL = 'https://discord.com/safety/360043709612-our-policies';
 
@@ -57,9 +57,7 @@ export const PrivacySettingsModal = ({ guild, privacy, onChange, ...modalProps }
           description={
             <>
               Filter messages from server members you may not know.{' '}
-              <Anchor href={helpArticle('7924992471191')} target="_blank">
-                Learn more
-              </Anchor>
+              <HelpLink article="7924992471191">Learn more</HelpLink>
             </>
           }
         />
@@ -75,20 +73,14 @@ export const PrivacySettingsModal = ({ guild, privacy, onChange, ...modalProps }
           label="Activity joining"
           description={
             <>
-              Allow users to join your activity in this server.{' '}
-              <Anchor href={helpArticle('7931156448919')} target="_blank">
-                Learn more
-              </Anchor>
+              Allow users to join your activity in this server. <HelpLink article="7931156448919">Learn more</HelpLink>
             </>
           }
         />
 
         <Text variant="body-sm/normal" color="text-default">
           Learn about enhanced safety measures in Community Servers{' '}
-          <Anchor href={POLICIES_URL} target="_blank">
-            here
-          </Anchor>
-          .
+          <ExternalLink href={POLICIES_URL}>here</ExternalLink>.
         </Text>
       </Stack>
     </Modal>

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Button, Divider, Heading, Modal, Text, type ModalRenderProps } from 'discord-mana';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { downloadBackupCodes } from '@/features/account/lib/backupCodes';
 import { continueWithoutBackup } from '@/features/account/lib/securityConfirms';
 import { TWO_FACTOR_ARTICLE } from '@/features/account/lib/helpArticles';
@@ -87,7 +87,7 @@ export const SaveBackupCodesModal = ({ user, codes, method, onAddPasskey, ...pro
             </Text>
 
             <Text variant="body-md/normal" color="text-muted">
-              <HelpLink href={TWO_FACTOR_ARTICLE}>Learn more about Passkeys</HelpLink>
+              <ExternalLink href={TWO_FACTOR_ARTICLE}>Learn more about Passkeys</ExternalLink>
             </Text>
 
             <Button variant="active" size="sm" text="Add a Passkey" onClick={onAddPasskey} />
