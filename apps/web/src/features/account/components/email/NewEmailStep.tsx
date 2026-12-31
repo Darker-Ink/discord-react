@@ -5,7 +5,7 @@ import { PasswordField } from '@/features/account/components/form/PasswordField'
 import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
 import { updateAccount } from '@/features/account/lib/actions';
 import { EMAIL_ARTWORK } from '@/features/account/lib/artwork';
-import { FormError } from '@/features/account/lib/FormError';
+import { getFieldErrors } from '@/features/account/lib/FormError';
 
 interface NewEmailStepProps extends ModalRenderProps {
   emailToken?: string;
@@ -26,7 +26,7 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
       await updateAccount({ email, email_token: emailToken, password });
       onNext(email);
     } catch (error) {
-      if (error instanceof FormError && error.fields.email_token) {
+      if (getFieldErrors(error).email_token) {
         onTokenExpired();
       }
 

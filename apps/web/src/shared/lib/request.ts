@@ -1,20 +1,23 @@
-export interface RequestOptions {
-  body?: unknown;
-  query?: Record<string, string | number | boolean | undefined>;
+import type { RequestOptions } from '@discord-react/core';
+import { client } from './client';
 
+type RequestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+interface AuditedRequestOptions extends RequestOptions {
   /** Shown in the server's audit log. */
   reason?: string;
 }
 
-export type RequestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+const METHODS = { GET: 'get', POST: 'post', PUT: 'put', PATCH: 'patch', DELETE: 'delete' } as const;
 
-/** Only logs for now. packages/core gets the real one with the login. */
-export const request = async <Response = void>(
+/** For requests that packages/core has no action for. */
+export const request = <Response = void>(
   method: RequestMethod,
   path: `/${string}`,
-  options: RequestOptions = {},
+  { reason, ...options }: AuditedRequestOptions = {},
 ): Promise<Response> => {
-  console.info(method, path, options);
-
-  return undefined as Response;
+  return client.rest[METHODS[method]]<Response>(path, {
+    ...options,
+    headers: { ...options.headers, ...(reason && { 'X-Audit-Log-Reason': encodeURIComponent(reason) }) },
+  });
 };

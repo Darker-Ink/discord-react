@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSubmit } from '@/features/modals';
-import { FormError, type FieldErrors } from '@/features/account/lib/FormError';
+import { getFieldErrors, type FieldErrors } from '@/features/account/lib/FormError';
 
 const NO_ERRORS: FieldErrors = {};
 
@@ -14,9 +14,7 @@ export const useFormSubmit = (action: () => unknown, onSuccess?: () => void) => 
     try {
       await action();
     } catch (caught) {
-      if (caught instanceof FormError) {
-        setFieldErrors(caught.fields);
-      }
+      setFieldErrors(getFieldErrors(caught));
 
       throw caught;
     }

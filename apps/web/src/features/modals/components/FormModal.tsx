@@ -49,7 +49,17 @@ export const FormModal = ({
         notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
         actions={[
           ...cancelAction,
-          { text: submitText, variant: submitVariant, type: 'submit', disabled: !canSubmit, loading: isPending },
+
+          {
+            text: submitText,
+            variant: submitVariant,
+            type: 'submit',
+            disabled: !canSubmit,
+            loading: isPending,
+
+            // Would take it from the input that has it.
+            autoFocus: false,
+          },
         ]}
       />
     </form>

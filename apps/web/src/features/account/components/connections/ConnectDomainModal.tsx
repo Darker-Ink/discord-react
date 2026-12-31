@@ -1,9 +1,9 @@
+import { APIError } from '@discord-react/core';
 import { useState } from 'react';
 import { MultiStepModal, TextInput, type ModalRenderProps } from 'discord-mana';
 import { ModalForm } from '@/features/account/components/form/ModalForm';
 import { useFormSubmit } from '@/features/account/hooks/useFormSubmit';
 import { connectDomain } from '@/features/account/lib/connections';
-import { FormError } from '@/features/account/lib/FormError';
 import { DomainProof, type ProofMethod } from './DomainProof';
 
 const TITLE = 'Connect your Domain';
@@ -17,7 +17,7 @@ export interface ConnectDomainModalProps extends ModalRenderProps {
 
 /** The answer when the domain doesn't have the proof on it yet. */
 const getProof = (error: unknown) => {
-  return error instanceof FormError ? (error.data as { proof?: string } | undefined)?.proof : undefined;
+  return error instanceof APIError ? (error.body.proof as string | undefined) : undefined;
 };
 
 export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: ConnectDomainModalProps) => {
