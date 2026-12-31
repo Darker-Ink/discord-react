@@ -4,7 +4,7 @@ import type { MfaAnswer, MfaChallenge } from '@/features/account/lib/mfa';
 import styles from './MfaCheck.module.css';
 import { MfaBackupWarning } from './MfaBackupWarning';
 import { MfaCodeForm } from './MfaCodeForm';
-import { MfaMethodList } from './MfaMethodList';
+import { MfaMethodPicker } from './MfaMethodPicker';
 import { MfaSecurityKey } from './MfaSecurityKey';
 import { MfaSmsForm } from './MfaSmsForm';
 import type { MfaStepId, MfaStepProps } from './types';
@@ -36,7 +36,7 @@ export const MfaCheck = ({ challenge, onAnswer, onClose, isEmbedded = false }: M
     <>
       <Slides activeSlide={step} width="100%" onSlideReady={setReadyStep}>
         {[
-          createStep('list', (props) => <MfaMethodList {...props} />),
+          createStep('list', (props) => <MfaMethodPicker {...props} />),
           createStep('webauthn', (props) => <MfaSecurityKey {...props} />),
           createStep('totp', (props) => <MfaCodeForm {...props} method="totp" />),
           createStep('sms', (props) => <MfaSmsForm {...props} />),

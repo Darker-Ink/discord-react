@@ -1,11 +1,11 @@
 import { ChevronSmallRightIcon, Clickable, Text } from 'discord-mana';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
 import { MFA_METHOD_NAMES } from '@/features/account/lib/mfa';
-import styles from './MfaMethodList.module.css';
+import styles from './MfaMethodPicker.module.css';
 import { MfaStep } from './MfaStep';
 import type { MfaStepProps } from './types';
 
-export const MfaMethodList = ({ isReady, onAnswer: _onAnswer, ...step }: MfaStepProps) => {
+export const MfaMethodPicker = ({ isReady, onAnswer: _onAnswer, ...step }: MfaStepProps) => {
   const firstRef = useFocusWhen<HTMLElement>(isReady);
 
   return (
