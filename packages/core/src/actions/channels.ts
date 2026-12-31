@@ -8,6 +8,9 @@ import type { ActionContext } from './context';
 /** Others see someone type for 10 seconds, so this keeps it going. */
 const TYPING_INTERVAL = 8000;
 
+/** One of the answers to a message request. */
+const CONSENT_ACCEPTED = 2;
+
 export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext) => {
   const lastTyping = new Map<string, number>();
 
@@ -103,6 +106,13 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
 
       return channel.id;
     },
+
+    /** Moves a message request to the DMs. */
+    acceptMessageRequest: (channelId: string) => {
+      return rest.put(`/channels/${channelId}/recipients/@me`, { body: { consent_status: CONSENT_ACCEPTED } });
+    },
+
+    rejectMessageRequest: (channelId: string) => rest.delete(`/channels/${channelId}/recipients/@me`),
 
     /** Leaves a group DM or hides a DM. The others in a group aren't told when it's silent. */
     close: (channelId: string, { isSilent = false } = {}) => {
