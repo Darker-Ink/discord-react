@@ -3,6 +3,21 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { spacing } from './eslint/spacing.js';
+
+const CLIMBING_IMPORTS = {
+  group: ['../*'],
+  message: 'Use a path alias, like @/shared or @core.',
+};
+
+const UI_IMPORTS = {
+  group: ['react', 'react-dom', 'react/*', 'react-dom/*', 'discord-mana'],
+  message: 'The core runs without a UI.',
+};
+
+const restrictImports = (...patterns) => ({
+  'no-restricted-imports': ['error', { patterns }],
+});
 
 export default tseslint.config(
   {
@@ -14,8 +29,10 @@ export default tseslint.config(
       'packages/mana/components/src/focus-layers/**',
     ],
   },
+
   js.configs.recommended,
   ...tseslint.configs.recommended,
+
   {
     files: ['apps/**/*.{ts,tsx,mjs}', 'packages/**/*.{ts,tsx}'],
     plugins: { react, 'react-hooks': reactHooks },
@@ -31,22 +48,26 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
+
+  {
+    // discord-mana keeps the spacing and imports it came with.
+    ...spacing,
+    files: ['*.js', 'eslint/**/*.js', 'apps/**/*.{ts,tsx,mjs}', 'packages/{core,settings,plugin-api}/**/*.ts'],
+    rules: { ...spacing.rules, ...restrictImports(CLIMBING_IMPORTS) },
+  },
+
+  {
+    files: ['packages/core/**/*.ts'],
+    rules: restrictImports(CLIMBING_IMPORTS, UI_IMPORTS),
+  },
+
   {
     files: ['apps/web/src/**/*.{ts,tsx}', 'packages/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
   },
+
   {
-    files: ['apps/desktop/**/*.{ts,mjs}', 'apps/web/*.ts'],
+    files: ['apps/desktop/**/*.{ts,mjs}', 'apps/web/build/**/*.ts', 'apps/web/*.ts'],
     languageOptions: { globals: globals.node },
-  },
-  {
-    // The core runs without a UI, so nothing in it may depend on React.
-    files: ['packages/core/**/*.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        { patterns: ['react', 'react-dom', 'react/*', 'react-dom/*', 'discord-mana'] },
-      ],
-    },
   },
 );
