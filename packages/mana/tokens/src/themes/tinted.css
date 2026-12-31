@@ -17,13 +17,6 @@
   --channel-icon: color-mix(in oklab, var(--neutral-43) 100%, var(--custom-theme-tint-text));
   --channel-text-area-placeholder: color-mix(in oklab, var(--primary-400) 100%, var(--custom-theme-tint-text));
   --channels-default: color-mix(in oklab, var(--neutral-43) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-1: color-mix(in oklab, var(--neutral-67) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-2: color-mix(in oklab, var(--neutral-85) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-3: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-4: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-5: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-6: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-7: color-mix(in oklab, var(--neutral-12) 100%, var(--custom-theme-tint-text));
   --chat-text-muted: color-mix(in oklab, var(--neutral-40) 100%, var(--custom-theme-tint-text));
   --content-inventory-overlay-text-primary: color-mix(
     in oklab,
@@ -37,9 +30,6 @@
   );
   --control-brand-foreground: color-mix(in oklab, var(--brand-500) 100%, var(--custom-theme-tint-text));
   --control-brand-foreground-new: color-mix(in oklab, var(--brand-500) 100%, var(--custom-theme-tint-text));
-  --creator-revenue-icon-gradient-end: color-mix(in oklab, var(--teal-400) 100%, var(--custom-theme-tint-text));
-  --creator-revenue-icon-gradient-start: color-mix(in oklab, var(--teal-345) 100%, var(--custom-theme-tint-text));
-  --creator-revenue-locked-channel-icon: color-mix(in oklab, var(--teal-400) 100%, var(--custom-theme-tint-text));
   --global-banner-nitro-icon: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-tint-text));
   --icon-brand: color-mix(in oklab, var(--blurple-53) 100%, var(--custom-theme-tint-text));
   --icon-default: color-mix(in oklab, var(--neutral-72) 100%, var(--custom-theme-tint-text));
@@ -79,8 +69,6 @@
   --interactive-text-hover: color-mix(in oklab, var(--neutral-76) 100%, var(--custom-theme-tint-text));
   --logo-primary: color-mix(in oklab, var(--brand-500) 100%, var(--custom-theme-tint-text));
   --mention-foreground: color-mix(in oklab, var(--blurple-71) 100%, var(--custom-theme-tint-text));
-  --mobile-guildbar-icon-default: color-mix(in oklab, var(--neutral-47) 100%, var(--custom-theme-tint-text));
-  --mobile-text-heading-primary: color-mix(in oklab, var(--neutral-76) 100%, var(--custom-theme-tint-text));
   --navigator-header-tint: color-mix(in oklab, var(--primary-500) 100%, var(--custom-theme-tint-text));
   --premium-nitro-pink-text: color-mix(in oklab, var(--pink-61) 100%, var(--custom-theme-tint-text));
   --reaction-text-active: color-mix(in oklab, var(--neutral-76) 100%, var(--custom-theme-tint-text));
@@ -90,9 +78,6 @@
   --redesign-button-tertiary-pressed-text: color-mix(in oklab, var(--primary-500) 100%, var(--custom-theme-tint-text));
   --redesign-button-tertiary-text: color-mix(in oklab, var(--neutral-72) 100%, var(--custom-theme-tint-text));
   --spine-default: color-mix(in oklab, var(--neutral-16) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-mixed: color-mix(in oklab, var(--yellow-new-75) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-negative: color-mix(in oklab, var(--red-new-50) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-positive: color-mix(in oklab, var(--blue-new-53) 100%, var(--custom-theme-tint-text));
   --text-brand: color-mix(in oklab, var(--blurple-53) 100%, var(--custom-theme-tint-text));
   --text-code: color-mix(in oklab, var(--neutral-66) 100%, var(--custom-theme-tint-text));
   --text-code-addition: color-mix(in oklab, var(--green-new-65) 100%, var(--custom-theme-tint-text));
@@ -245,27 +230,6 @@
   --card-secondary-pressed-bg: color-mix(in oklab, var(--primary-160) 100%, var(--custom-theme-tint-base));
   --channel-background-default: color-mix(in oklab, var(--neutral-2) 100%, var(--custom-theme-tint-base));
   --channeltextarea-background: color-mix(in oklab, var(--primary-160) 100%, var(--custom-theme-tint-base));
-  --chart-brand: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-1: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-10: color-mix(in oklab, var(--yellow-new-70) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-2: color-mix(in oklab, var(--illo-orange-30) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-3: color-mix(in oklab, var(--illo-purple-40) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-4: color-mix(in oklab, var(--teal-new-31) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-5: color-mix(in oklab, var(--green-new-30) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-6: color-mix(in oklab, var(--pink-58) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-7: color-mix(in oklab, var(--yellow-new-32) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-8: color-mix(in oklab, var(--red-new-45) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-9: color-mix(in oklab, var(--blue-new-70) 100%, var(--custom-theme-tint-base));
-  --chart-mono-1: color-mix(in oklab, var(--blurple-1) 100%, var(--custom-theme-tint-base));
-  --chart-mono-2: color-mix(in oklab, var(--blurple-15) 100%, var(--custom-theme-tint-base));
-  --chart-mono-3: color-mix(in oklab, var(--blurple-30) 100%, var(--custom-theme-tint-base));
-  --chart-mono-4: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-mono-5: color-mix(in oklab, var(--blurple-60) 100%, var(--custom-theme-tint-base));
-  --chart-mono-6: color-mix(in oklab, var(--blurple-71) 100%, var(--custom-theme-tint-base));
-  --chart-mono-7: color-mix(in oklab, var(--blurple-83) 100%, var(--custom-theme-tint-base));
-  --chart-negative: color-mix(in oklab, var(--red-new-50) 100%, var(--custom-theme-tint-base));
-  --chart-neutral: color-mix(in oklab, var(--neutral-29) 100%, var(--custom-theme-tint-base));
-  --chart-positive: color-mix(in oklab, var(--green-new-30) 100%, var(--custom-theme-tint-base));
   --chat-background: color-mix(in oklab, var(--white) 100%, var(--custom-theme-tint-base));
   --chat-background-default: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-base));
   --content-inventory-media-seekbar-container: color-mix(
@@ -278,12 +242,6 @@
     hsl(var(--opacity-black-52-hsl) / 0.5215686274509804) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.5215686274509804) var(--custom-theme-tint-base-amount)
   );
-  --creator-revenue-info-box-background: color-mix(
-    in oklab,
-    hsl(var(--teal-430-hsl) / 0.1) 100%,
-    hsl(var(--custom-theme-base-color-hsl) / 0.1) var(--custom-theme-tint-base-amount)
-  );
-  --creator-revenue-progress-bar: color-mix(in oklab, var(--teal-345) 100%, var(--custom-theme-tint-base));
   --datepicker-range-background-default: color-mix(
     in oklab,
     hsl(var(--opacity-blurple-40-hsl) / 0.4) 100%,
@@ -527,13 +485,6 @@
     hsl(var(--opacity-yellow-12-hsl) / 0.12156862745098039) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.12156862745098039) var(--custom-theme-tint-base-amount)
   );
-  --mobile-background-scrim-opaque: color-mix(in oklab, var(--black) 100%, var(--custom-theme-tint-base));
-  --mobile-expression-picker-background-default: color-mix(
-    in oklab,
-    var(--neutral-1) 100%,
-    var(--custom-theme-tint-base)
-  );
-  --mobile-searchbar-gradient-background: color-mix(in oklab, var(--neutral-2) 100%, var(--custom-theme-tint-base));
   --modal-background: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-base));
   --modal-footer-background: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-base));
   --overlay-backdrop-lightbox: color-mix(
@@ -542,17 +493,6 @@
     hsl(var(--custom-theme-base-color-hsl) / 0.9215686274509803) var(--custom-theme-tint-base-amount)
   );
   --panel-bg: color-mix(in oklab, var(--neutral-2) 100%, var(--custom-theme-tint-base));
-  --polls-normal-image-background: color-mix(in oklab, var(--white) 100%, var(--custom-theme-tint-base));
-  --polls-victor-fill: color-mix(
-    in oklab,
-    hsl(var(--green-400-hsl) / 0.2) 100%,
-    hsl(var(--custom-theme-base-color-hsl) / 0.2) var(--custom-theme-tint-base-amount)
-  );
-  --polls-voted-fill: color-mix(
-    in oklab,
-    hsl(var(--brand-500-hsl) / 0.2) 100%,
-    hsl(var(--custom-theme-base-color-hsl) / 0.2) var(--custom-theme-tint-base-amount)
-  );
   --profile-gradient-note-background: color-mix(
     in oklab,
     hsl(var(--white-hsl) / 0.3) 100%,
@@ -748,7 +688,6 @@
     hsl(var(--opacity-20-hsl) / 0.2) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.2) var(--custom-theme-tint-border-amount)
   );
-  --creator-revenue-info-box-border: color-mix(in oklab, var(--teal-400) 100%, var(--custom-theme-tint-border));
   --inlinenotice-border-critical: color-mix(
     in oklab,
     hsl(var(--opacity-red-60-hsl) / 0.6) 100%,
@@ -844,13 +783,6 @@
   --channel-icon: color-mix(in oklab, var(--neutral-28) 100%, var(--custom-theme-tint-text));
   --channel-text-area-placeholder: color-mix(in oklab, var(--primary-430) 100%, var(--custom-theme-tint-text));
   --channels-default: color-mix(in oklab, var(--neutral-28) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-1: color-mix(in oklab, var(--neutral-85) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-2: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-3: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-4: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-5: color-mix(in oklab, var(--neutral-4) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-6: color-mix(in oklab, var(--neutral-13) 100%, var(--custom-theme-tint-text));
-  --chart-mono-text-7: color-mix(in oklab, var(--neutral-18) 100%, var(--custom-theme-tint-text));
   --chat-text-muted: color-mix(in oklab, var(--neutral-27) 100%, var(--custom-theme-tint-text));
   --content-inventory-overlay-text-primary: color-mix(
     in oklab,
@@ -864,9 +796,6 @@
   );
   --control-brand-foreground: color-mix(in oklab, var(--brand-360) 100%, var(--custom-theme-tint-text));
   --control-brand-foreground-new: color-mix(in oklab, var(--brand-360) 100%, var(--custom-theme-tint-text));
-  --creator-revenue-icon-gradient-end: color-mix(in oklab, var(--teal-430) 100%, var(--custom-theme-tint-text));
-  --creator-revenue-icon-gradient-start: color-mix(in oklab, var(--teal-360) 100%, var(--custom-theme-tint-text));
-  --creator-revenue-locked-channel-icon: color-mix(in oklab, var(--teal-345) 100%, var(--custom-theme-tint-text));
   --global-banner-nitro-icon: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
   --icon-brand: color-mix(in oklab, var(--blurple-26) 100%, var(--custom-theme-tint-text));
   --icon-default: color-mix(in oklab, var(--neutral-4) 100%, var(--custom-theme-tint-text));
@@ -906,8 +835,6 @@
   --interactive-text-hover: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
   --logo-primary: color-mix(in oklab, var(--white) 100%, var(--custom-theme-tint-text));
   --mention-foreground: color-mix(in oklab, var(--blurple-8) 100%, var(--custom-theme-tint-text));
-  --mobile-guildbar-icon-default: color-mix(in oklab, var(--neutral-16) 100%, var(--custom-theme-tint-text));
-  --mobile-text-heading-primary: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
   --navigator-header-tint: color-mix(in oklab, var(--white) 100%, var(--custom-theme-tint-text));
   --premium-nitro-pink-text: color-mix(in oklab, var(--pink-34) 100%, var(--custom-theme-tint-text));
   --reaction-text-active: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
@@ -917,9 +844,6 @@
   --redesign-button-tertiary-pressed-text: color-mix(in oklab, var(--primary-330) 100%, var(--custom-theme-tint-text));
   --redesign-button-tertiary-text: color-mix(in oklab, var(--neutral-4) 100%, var(--custom-theme-tint-text));
   --spine-default: color-mix(in oklab, var(--neutral-47) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-mixed: color-mix(in oklab, var(--yellow-new-29) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-negative: color-mix(in oklab, var(--red-new-24) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-positive: color-mix(in oklab, var(--blue-new-26) 100%, var(--custom-theme-tint-text));
   --text-brand: color-mix(in oklab, var(--blurple-26) 100%, var(--custom-theme-tint-text));
   --text-code: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-tint-text));
   --text-code-addition: color-mix(in oklab, var(--green-new-14) 100%, var(--custom-theme-tint-text));
@@ -1072,27 +996,6 @@
   --card-secondary-pressed-bg: color-mix(in oklab, var(--primary-645) 100%, var(--custom-theme-tint-base));
   --channel-background-default: color-mix(in oklab, var(--neutral-69) 100%, var(--custom-theme-tint-base));
   --channeltextarea-background: color-mix(in oklab, var(--primary-560) 100%, var(--custom-theme-tint-base));
-  --chart-brand: color-mix(in oklab, var(--blurple-45) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-1: color-mix(in oklab, var(--blurple-45) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-10: color-mix(in oklab, var(--yellow-new-70) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-2: color-mix(in oklab, var(--illo-orange-30) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-3: color-mix(in oklab, var(--illo-purple-40) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-4: color-mix(in oklab, var(--teal-new-31) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-5: color-mix(in oklab, var(--green-new-30) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-6: color-mix(in oklab, var(--pink-58) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-7: color-mix(in oklab, var(--yellow-new-32) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-8: color-mix(in oklab, var(--red-new-45) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-9: color-mix(in oklab, var(--blue-new-70) 100%, var(--custom-theme-tint-base));
-  --chart-mono-1: color-mix(in oklab, var(--blurple-15) 100%, var(--custom-theme-tint-base));
-  --chart-mono-2: color-mix(in oklab, var(--blurple-30) 100%, var(--custom-theme-tint-base));
-  --chart-mono-3: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-mono-4: color-mix(in oklab, var(--blurple-63) 100%, var(--custom-theme-tint-base));
-  --chart-mono-5: color-mix(in oklab, var(--blurple-75) 100%, var(--custom-theme-tint-base));
-  --chart-mono-6: color-mix(in oklab, var(--blurple-85) 100%, var(--custom-theme-tint-base));
-  --chart-mono-7: color-mix(in oklab, var(--blurple-95) 100%, var(--custom-theme-tint-base));
-  --chart-negative: color-mix(in oklab, var(--red-new-40) 100%, var(--custom-theme-tint-base));
-  --chart-neutral: color-mix(in oklab, var(--neutral-29) 100%, var(--custom-theme-tint-base));
-  --chart-positive: color-mix(in oklab, var(--green-new-30) 100%, var(--custom-theme-tint-base));
   --chat-background: color-mix(in oklab, var(--primary-600) 100%, var(--custom-theme-tint-base));
   --chat-background-default: color-mix(in oklab, var(--neutral-64) 100%, var(--custom-theme-tint-base));
   --content-inventory-media-seekbar-container: color-mix(
@@ -1105,12 +1008,6 @@
     hsl(var(--opacity-black-72-hsl) / 0.7215686274509804) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.7215686274509804) var(--custom-theme-tint-base-amount)
   );
-  --creator-revenue-info-box-background: color-mix(
-    in oklab,
-    hsl(var(--teal-430-hsl) / 0.1) 100%,
-    hsl(var(--custom-theme-base-color-hsl) / 0.1) var(--custom-theme-tint-base-amount)
-  );
-  --creator-revenue-progress-bar: color-mix(in oklab, var(--teal-400) 100%, var(--custom-theme-tint-base));
   --datepicker-range-background-default: color-mix(
     in oklab,
     hsl(var(--opacity-blurple-40-hsl) / 0.4) 100%,
@@ -1354,13 +1251,6 @@
     hsl(var(--opacity-yellow-4-hsl) / 0.0392156862745098) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.0392156862745098) var(--custom-theme-tint-base-amount)
   );
-  --mobile-background-scrim-opaque: color-mix(in oklab, var(--black) 100%, var(--custom-theme-tint-base));
-  --mobile-expression-picker-background-default: color-mix(
-    in oklab,
-    var(--neutral-64) 100%,
-    var(--custom-theme-tint-base)
-  );
-  --mobile-searchbar-gradient-background: color-mix(in oklab, var(--neutral-69) 100%, var(--custom-theme-tint-base));
   --modal-background: color-mix(in oklab, var(--neutral-64) 100%, var(--custom-theme-tint-base));
   --modal-footer-background: color-mix(in oklab, var(--neutral-64) 100%, var(--custom-theme-tint-base));
   --overlay-backdrop-lightbox: color-mix(
@@ -1369,17 +1259,6 @@
     hsl(var(--custom-theme-base-color-hsl) / 0.9215686274509803) var(--custom-theme-tint-base-amount)
   );
   --panel-bg: color-mix(in oklab, var(--neutral-69) 100%, var(--custom-theme-tint-base));
-  --polls-normal-image-background: color-mix(in oklab, var(--primary-660) 100%, var(--custom-theme-tint-base));
-  --polls-victor-fill: color-mix(
-    in oklab,
-    hsl(var(--green-360-hsl) / 0.2) 100%,
-    hsl(var(--custom-theme-base-color-hsl) / 0.2) var(--custom-theme-tint-base-amount)
-  );
-  --polls-voted-fill: color-mix(
-    in oklab,
-    hsl(var(--brand-500-hsl) / 0.2) 100%,
-    hsl(var(--custom-theme-base-color-hsl) / 0.2) var(--custom-theme-tint-base-amount)
-  );
   --profile-gradient-note-background: color-mix(
     in oklab,
     hsl(var(--black-hsl) / 0.3) 100%,
@@ -1579,7 +1458,6 @@
     hsl(var(--opacity-4-hsl) / 0.0392156862745098) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.0392156862745098) var(--custom-theme-tint-border-amount)
   );
-  --creator-revenue-info-box-border: color-mix(in oklab, var(--teal-400) 100%, var(--custom-theme-tint-border));
   --inlinenotice-border-critical: color-mix(
     in oklab,
     hsl(var(--opacity-red-52-hsl) / 0.5215686274509804) 100%,
@@ -1691,8 +1569,6 @@
   --interactive-text-default: color-mix(in oklab, var(--neutral-23) 100%, var(--custom-theme-tint-text));
   --interactive-text-hover: color-mix(in oklab, var(--neutral-2) 100%, var(--custom-theme-tint-text));
   --mention-foreground: color-mix(in oklab, var(--blurple-19) 100%, var(--custom-theme-tint-text));
-  --mobile-guildbar-icon-default: color-mix(in oklab, var(--neutral-23) 100%, var(--custom-theme-tint-text));
-  --mobile-text-heading-primary: color-mix(in oklab, var(--neutral-2) 100%, var(--custom-theme-tint-text));
   --premium-nitro-pink-text: color-mix(in oklab, var(--pink-51) 100%, var(--custom-theme-tint-text));
   --reaction-text-active: color-mix(in oklab, var(--neutral-2) 100%, var(--custom-theme-tint-text));
   --reaction-text-default: color-mix(in oklab, var(--neutral-23) 100%, var(--custom-theme-tint-text));
@@ -1701,9 +1577,6 @@
   --redesign-button-tertiary-pressed-text: color-mix(in oklab, var(--plum-5) 100%, var(--custom-theme-tint-text));
   --redesign-button-tertiary-text: color-mix(in oklab, var(--neutral-5) 100%, var(--custom-theme-tint-text));
   --spine-default: color-mix(in oklab, var(--neutral-55) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-mixed: color-mix(in oklab, var(--yellow-new-51) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-negative: color-mix(in oklab, var(--red-new-34) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-positive: color-mix(in oklab, var(--blue-new-37) 100%, var(--custom-theme-tint-text));
   --text-brand: color-mix(in oklab, var(--blurple-36) 100%, var(--custom-theme-tint-text));
   --text-code: color-mix(in oklab, var(--neutral-8) 100%, var(--custom-theme-tint-text));
   --text-code-addition: color-mix(in oklab, var(--green-new-23) 100%, var(--custom-theme-tint-text));
@@ -1781,9 +1654,6 @@
   --card-secondary-pressed-bg: color-mix(in oklab, var(--plum-21) 100%, var(--custom-theme-tint-base));
   --channel-background-default: color-mix(in oklab, var(--neutral-86) 100%, var(--custom-theme-tint-base));
   --channeltextarea-background: color-mix(in oklab, var(--plum-15) 100%, var(--custom-theme-tint-base));
-  --chart-brand: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-1: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-negative: color-mix(in oklab, var(--red-new-50) 100%, var(--custom-theme-tint-base));
   --chat-background: color-mix(in oklab, var(--plum-16) 100%, var(--custom-theme-tint-base));
   --chat-background-default: color-mix(in oklab, var(--neutral-80) 100%, var(--custom-theme-tint-base));
   --embed-background: color-mix(in oklab, var(--neutral-79) 100%, var(--custom-theme-tint-base));
@@ -1861,12 +1731,6 @@
     hsl(var(--red-345-hsl) / 0.08) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.08) var(--custom-theme-tint-base-amount)
   );
-  --mobile-expression-picker-background-default: color-mix(
-    in oklab,
-    var(--neutral-79) 100%,
-    var(--custom-theme-tint-base)
-  );
-  --mobile-searchbar-gradient-background: color-mix(in oklab, var(--neutral-86) 100%, var(--custom-theme-tint-base));
   --modal-background: color-mix(in oklab, var(--neutral-79) 100%, var(--custom-theme-tint-base));
   --modal-footer-background: color-mix(in oklab, var(--neutral-79) 100%, var(--custom-theme-tint-base));
   --panel-bg: color-mix(in oklab, var(--neutral-86) 100%, var(--custom-theme-tint-base));
@@ -1929,8 +1793,6 @@
   --interactive-text-default: color-mix(in oklab, var(--neutral-29) 100%, var(--custom-theme-tint-text));
   --interactive-text-hover: color-mix(in oklab, var(--neutral-10) 100%, var(--custom-theme-tint-text));
   --mention-foreground: color-mix(in oklab, var(--blurple-29) 100%, var(--custom-theme-tint-text));
-  --mobile-guildbar-icon-default: color-mix(in oklab, var(--neutral-29) 100%, var(--custom-theme-tint-text));
-  --mobile-text-heading-primary: color-mix(in oklab, var(--neutral-10) 100%, var(--custom-theme-tint-text));
   --premium-nitro-pink-text: color-mix(in oklab, var(--pink-57) 100%, var(--custom-theme-tint-text));
   --reaction-text-active: color-mix(in oklab, var(--neutral-10) 100%, var(--custom-theme-tint-text));
   --reaction-text-default: color-mix(in oklab, var(--neutral-29) 100%, var(--custom-theme-tint-text));
@@ -1939,9 +1801,6 @@
   --redesign-button-tertiary-pressed-text: color-mix(in oklab, var(--plum-6) 100%, var(--custom-theme-tint-text));
   --redesign-button-tertiary-text: color-mix(in oklab, var(--neutral-12) 100%, var(--custom-theme-tint-text));
   --spine-default: color-mix(in oklab, var(--neutral-65) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-mixed: color-mix(in oklab, var(--yellow-new-57) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-negative: color-mix(in oklab, var(--red-new-42) 100%, var(--custom-theme-tint-text));
-  --steam-review-text-positive: color-mix(in oklab, var(--blue-new-45) 100%, var(--custom-theme-tint-text));
   --text-brand: color-mix(in oklab, var(--blurple-45) 100%, var(--custom-theme-tint-text));
   --text-code: color-mix(in oklab, var(--neutral-15) 100%, var(--custom-theme-tint-text));
   --text-code-addition: color-mix(in oklab, var(--green-new-32) 100%, var(--custom-theme-tint-text));
@@ -2021,9 +1880,6 @@
   --card-secondary-pressed-bg: color-mix(in oklab, var(--plum-26) 100%, var(--custom-theme-tint-base));
   --channel-background-default: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-tint-base));
   --channeltextarea-background: color-mix(in oklab, var(--plum-23) 100%, var(--custom-theme-tint-base));
-  --chart-brand: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-categorical-1: color-mix(in oklab, var(--blurple-50) 100%, var(--custom-theme-tint-base));
-  --chart-negative: color-mix(in oklab, var(--red-new-50) 100%, var(--custom-theme-tint-base));
   --chat-background: color-mix(in oklab, var(--black) 100%, var(--custom-theme-tint-base));
   --chat-background-default: color-mix(in oklab, var(--neutral-93) 100%, var(--custom-theme-tint-base));
   --context-menu-backdrop-background: color-mix(
@@ -2125,13 +1981,6 @@
     hsl(var(--red-345-hsl) / 0.08) 100%,
     hsl(var(--custom-theme-base-color-hsl) / 0.08) var(--custom-theme-tint-base-amount)
   );
-  --mobile-background-scrim-opaque: color-mix(in oklab, var(--plum-19) 100%, var(--custom-theme-tint-base));
-  --mobile-expression-picker-background-default: color-mix(
-    in oklab,
-    var(--neutral-96) 100%,
-    var(--custom-theme-tint-base)
-  );
-  --mobile-searchbar-gradient-background: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-tint-base));
   --modal-background: color-mix(in oklab, var(--neutral-96) 100%, var(--custom-theme-tint-base));
   --modal-footer-background: color-mix(in oklab, var(--neutral-96) 100%, var(--custom-theme-tint-base));
   --panel-bg: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-tint-base));

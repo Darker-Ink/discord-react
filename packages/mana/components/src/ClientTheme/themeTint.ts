@@ -2,12 +2,7 @@ import chroma from 'chroma-js';
 
 type Color = chroma.Color;
 
-/** A gray has no hue to strengthen, so it stays gray. */
-const withLightness = (color: Color, lightness: number) => {
-  const hasHue = !Number.isNaN(color.get('hsl.h'));
-
-  return color.set('hsl.s', hasHue ? 1 : 0).set('hsl.l', lightness);
-};
+const withLightness = (color: Color, lightness: number) => color.set('hsl.s', 1).set('hsl.l', lightness);
 
 const channels = (color: Color) => {
   const [hue, saturation, lightness] = color.hsl();

@@ -15,6 +15,9 @@ export interface CustomTheme {
 
 export type ClientTheme = ColorTheme | CustomTheme;
 
+/** Discord rounds these, which is just enough to see in the colors that come out. */
+const round = (value: number) => Math.round(100 * value) / 100;
+
 const isCustom = (clientTheme: ClientTheme): clientTheme is CustomTheme => 'baseMix' in clientTheme;
 
 const isLight = ({ theme }: ClientTheme) => theme === ThemeTypes.LIGHT;
@@ -68,7 +71,7 @@ const getShade = (clientTheme: ClientTheme, surface: keyof typeof DARK_SHADES) =
   if (!isCustom(clientTheme)) return shade;
 
   const { most, least } = (isLight(clientTheme) && CUSTOM_LIGHT_RANGES[surface]) || { most: shade, least: 0.6 };
-  const calmness = (30 + 0.7 * (100 - clientTheme.baseMix)) / 100;
+  const calmness = round((30 + 0.7 * (100 - clientTheme.baseMix)) / 100);
 
   return most * (least + (1 - least) * calmness);
 };
@@ -79,7 +82,7 @@ const getSurfaceVariables = (clientTheme: ClientTheme) => {
 
   return Object.fromEntries(
     surfaces.map((surface) => {
-      const shade = `rgb(${shadeColor} / ${getShade(clientTheme, surface).toFixed(3)})`;
+      const shade = `rgb(${shadeColor} / ${getShade(clientTheme, surface).toFixed(4)})`;
 
       return [
         `--background-gradient-${surface}`,
@@ -98,8 +101,8 @@ const getCustomThemeTint = ({ theme, colors, baseMix }: CustomTheme) => {
 
   return {
     ...getTintVariables({
-      dark: { base: darkBase(darkest), text: darkest.set('hsl.l', 1 - calmness / 1000) },
-      light: { base: lightBase(lightest), text: lightest.set('hsl.l', calmness / 2000) },
+      dark: { base: darkBase(darkest), text: darkest.set('hsl.l', round(1 - calmness / 1000)) },
+      light: { base: lightBase(lightest), text: lightest.set('hsl.l', round(calmness / 2000)) },
       baseAmount: light ? 30 - 0.2 * baseMix : 60 + 0.4 * calmness,
       textAmount: light ? 40 : 30,
     }),
