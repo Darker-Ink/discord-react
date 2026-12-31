@@ -1,6 +1,10 @@
 import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord-react/core';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import type { ReactNode } from 'react';
+import { openCreateEvent } from '@/features/events';
+import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
+import { openInvite } from '@/features/invites';
+import { openNickname } from '@/features/users/lib/openNickname';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
@@ -48,7 +52,9 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         />
       </MenuGroup>
 
-      <MenuGroup>{can(Permissions.CreateInstantInvite) && <MenuItem id="invite" label="Invite to Server" />}</MenuGroup>
+      <MenuGroup>
+        <MenuItem id="invite" label="Invite to Server" action={() => openInvite(guildId)} />
+      </MenuGroup>
 
       <MenuGroup>
         {renderMuteItem({
@@ -61,6 +67,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
           level: level === NotificationLevel.Inherit ? guild.default_message_notifications : level,
           onChange: (next) => void client.guilds.setNotificationLevel(guildId, next),
           showsLevel: !isMuted(settings),
+          onOpenSettings: () => openNotificationSettings(guildId),
         })}
 
         <MenuCheckboxItem
@@ -82,13 +89,24 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
 
       <MenuGroup>
         {canAny(...GUILD_SETTINGS_PERMISSIONS) && renderGuildSettingsItem()}
-        <MenuItem id="privacy" label="Privacy Settings" />
-        <MenuItem id="profile" label="Edit Per-server Profile" />
+        <MenuItem id="privacy" label="Privacy Settings" action={() => openPrivacySettings(guildId)} />
+        <MenuItem id="profile" label="Edit Per-server Profile" action={() => openNickname(guildId, userId ?? '')} />
       </MenuGroup>
 
-      <MenuGroup>{can(Permissions.CreateEvents) && <MenuItem id="create-event" label="Create Event" />}</MenuGroup>
+      <MenuGroup>
+        {can(Permissions.CreateEvents) && (
+          <MenuItem id="create-event" label="Create Event" action={() => openCreateEvent(guildId)} />
+        )}
+      </MenuGroup>
+
       <MenuGroup>{children}</MenuGroup>
-      <MenuGroup>{guild.owner_id !== userId && <MenuItem id="leave" label="Leave Server" color="danger" />}</MenuGroup>
+
+      <MenuGroup>
+        {guild.owner_id !== userId && (
+          <MenuItem id="leave" label="Leave Server" color="danger" action={() => openLeaveServer(guildId)} />
+        )}
+      </MenuGroup>
+
       <MenuGroup>{isDeveloper && renderCopyItem('Copy Server ID', guildId)}</MenuGroup>
     </Menu>
   );

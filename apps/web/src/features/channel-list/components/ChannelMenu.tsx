@@ -8,6 +8,8 @@ import {
   type Guild,
 } from '@discord-react/core';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
+import { openInvite } from '@/features/invites';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -59,9 +61,11 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {can(Permissions.CreateInstantInvite) && (
-          <MenuItem id="invite" label={isVoice ? 'Invite to Voice' : 'Invite to Channel'} />
-        )}
+        <MenuItem
+          id="invite"
+          label={isVoice ? 'Invite to Voice' : 'Invite to Channel'}
+          action={() => openInvite(guild.id, channel.id)}
+        />
 
         <MenuItem id="pin" label="Pin Channel to Top" />
         {renderCopyItem('Copy Link', getChannelLink(guild.id, channel.id))}
@@ -81,14 +85,31 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
             <MenuGroup>
               <MenuItem id="move-category" label="Category">
                 {categories.map(({ id, name }) => (
-                  <MenuItem key={id} id={`move-${id}`} label={name ?? ''} disabled={id === channel.parent_id} />
+                  <MenuItem
+                    key={id}
+                    id={`move-${id}`}
+                    label={name ?? ''}
+                    disabled={id === channel.parent_id}
+                    action={() => moveChannel(channel, 'last', id)}
+                  />
                 ))}
               </MenuItem>
             </MenuGroup>
 
             <MenuGroup>
-              <MenuItem id="move-first" label="First in Category" disabled={isFirst} />
-              <MenuItem id="move-last" label="Last in Category" disabled={isLast} />
+              <MenuItem
+                id="move-first"
+                label="First in Category"
+                disabled={isFirst}
+                action={() => moveChannel(channel, 'first')}
+              />
+
+              <MenuItem
+                id="move-last"
+                label="Last in Category"
+                disabled={isLast}
+                action={() => moveChannel(channel, 'last')}
+              />
             </MenuGroup>
           </MenuItem>
         )}
@@ -96,13 +117,27 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
 
       <MenuGroup>
         {canManage && <MenuItem id="edit" label="Edit Channel" />}
-        {canManage && <MenuItem id="duplicate" label="Duplicate Channel" />}
 
-        {canManage && canCreateSame && (
-          <MenuItem id="create" label={isVoice ? 'Create Voice Channel' : 'Create Text Channel'} />
+        {canManage && (
+          <MenuItem id="duplicate" label="Duplicate Channel" action={() => openDuplicateChannel(channel)} />
         )}
 
-        {canManage && <MenuItem id="delete" label="Delete Channel" color="danger" />}
+        {canManage && canCreateSame && (
+          <MenuItem
+            id="create"
+            label={isVoice ? 'Create Voice Channel' : 'Create Text Channel'}
+            action={() =>
+              openCreateChannel(guild.id, {
+                type: isVoice ? ChannelType.GuildVoice : ChannelType.GuildText,
+                categoryId: channel.parent_id,
+              })
+            }
+          />
+        )}
+
+        {canManage && (
+          <MenuItem id="delete" label="Delete Channel" color="danger" action={() => openDeleteChannel(channel)} />
+        )}
       </MenuGroup>
 
       <MenuGroup>{isDeveloper && renderCopyItem('Copy Channel ID', channel.id)}</MenuGroup>

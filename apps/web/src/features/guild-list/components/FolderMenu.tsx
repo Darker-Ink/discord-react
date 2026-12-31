@@ -1,10 +1,11 @@
-import { Menu, MenuGroup, MenuItem, openModal } from 'discord-mana';
+import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { saveFolder } from '@/features/guild-list/lib/editEntries';
 import type { FolderEntry } from '@/features/guild-list/lib/entries';
 import { closeAllFolders, useHasOpenFolders } from '@/features/guild-list/lib/openFolders';
 import { renderMoveItem } from '@/features/guild-list/lib/renderMoveItem';
+import { guildModals } from '@/features/guilds';
 import { useUnreadChannelIds } from '@/shared/hooks/useUnreadChannelIds';
 import { client } from '@/shared/lib/client';
-import { FolderSettings } from './FolderSettings';
 
 interface FolderMenuProps {
   folder: FolderEntry;
@@ -32,7 +33,9 @@ export const FolderMenu = ({ folder, onClose }: FolderMenuProps) => {
         <MenuItem
           id="settings"
           label="Folder Settings"
-          action={() => openModal((props) => <FolderSettings folder={folder} {...props} />)}
+          action={() => {
+            void guildModals.folderSettings.open({ folder, onSave: (changes) => saveFolder(folder.id, changes) });
+          }}
         />
 
         {hasOpenFolders && <MenuItem id="close-all" label="Close All Folders" action={closeAllFolders} />}

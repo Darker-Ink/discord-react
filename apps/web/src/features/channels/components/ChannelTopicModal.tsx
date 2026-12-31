@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Markdown, Modal, RefreshIcon, Text, markupStyles, type ModalRenderProps } from 'discord-mana';
 import { getChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -12,17 +13,30 @@ interface ChannelTopicModalProps extends ModalRenderProps {
 
   /** The game whose chat the channel is linked to. */
   linkedApplication?: { name: string };
+
+  /** Without it, mentions show their ids. */
+  renderTopic?: (onClose: () => void) => ReactNode;
 }
 
 /** A channel's whole topic. */
-export const ChannelTopicModal = ({ channel, rulesChannelId, linkedApplication, ...props }: ChannelTopicModalProps) => (
+export const ChannelTopicModal = ({
+  channel,
+  rulesChannelId,
+  linkedApplication,
+  renderTopic,
+  ...props
+}: ChannelTopicModalProps) => (
   <Modal
     {...props}
     title="Channel Topic"
     subtitle={{ text: channel.name, leadingIcon: getChannelIcon(channel, rulesChannelId) }}
   >
     <Text className={markupStyles.markup} variant="body-md/normal" selectable>
-      <Markdown content={channel.topic ?? ''} preset="channelTopic" />
+      {renderTopic ? (
+        renderTopic(() => void props.onClose())
+      ) : (
+        <Markdown content={channel.topic ?? ''} preset="channelTopic" />
+      )}
     </Text>
 
     {linkedApplication && (

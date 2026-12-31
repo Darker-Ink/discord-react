@@ -35,6 +35,11 @@
   border-start-start-radius: var(--radius-md);
 }
 
+/* A banner goes up to the edge. */
+.channels:has([data-has-banner='true']) {
+  border-top: none;
+}
+
 /* A server's channels go under the edge. */
 .ofServer > nav {
   margin-inline-start: -1px;

@@ -28,3 +28,23 @@ export const toggleAnswer = (rsvp: EventRsvp, occurrenceId: string | null): Even
 
   return { ...rsvp, occurrences };
 };
+
+interface Answer {
+  eventId: string;
+  occurrenceId: string | null;
+  isInterested: boolean;
+}
+
+export const groupAnswers = (answers: Answer[]) => {
+  const byEvent: Record<string, EventRsvp> = {};
+
+  for (const { eventId, occurrenceId, isInterested: response } of answers) {
+    const { series, occurrences } = byEvent[eventId] ?? NO_ANSWER;
+
+    byEvent[eventId] = occurrenceId
+      ? { series, occurrences: { ...occurrences, [occurrenceId]: response } }
+      : { series: response, occurrences };
+  }
+
+  return byEvent;
+};

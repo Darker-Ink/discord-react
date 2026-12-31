@@ -7,6 +7,10 @@ const eventForm = defineModal(() => import('./components/EventFormModal').then((
 
 export const eventModals = {
   list: defineModal(() => import('./components/EventsModal').then((module) => module.EventsModal)),
+
+  /** The same for a server the user is in. Open it with `openEvents`. */
+  serverEvents: defineModal(() => import('./components/ServerEventsModal').then((module) => module.ServerEventsModal)),
+
   details: defineModal(() => import('./components/EventDetailsModal').then((module) => module.EventDetailsModal)),
   create: eventForm,
   edit: eventForm,

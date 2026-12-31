@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { showToast } from 'discord-mana';
 import { toggleRsvp } from '@/features/events/lib/actions';
 import { NO_ANSWER, hasOccurrenceAnswer, isInterested, toggleAnswer } from '@/features/events/lib/rsvp';
-import type { EventDetails } from '@/features/events/lib/types';
+import type { EventDetails, EventRsvp } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
 import { errorMessage } from '@/features/modals';
 
 /** The user's answer for an event, or for one event of a series. */
-export const useEventRsvp = ({ event, rsvp: initialRsvp = NO_ANSWER }: EventDetails, occurrenceId: string | null) => {
-  const [rsvp, setRsvp] = useState(initialRsvp);
+export const useEventRsvp = ({ event, rsvp: savedRsvp = NO_ANSWER }: EventDetails, occurrenceId: string | null) => {
+  // The saved one can still be loading when this shows up.
+  const [changedRsvp, setRsvp] = useState<EventRsvp>();
+  const rsvp = changedRsvp ?? savedRsvp;
 
   const toggle = async (id: string | null) => {
     setRsvp(toggleAnswer(rsvp, id));

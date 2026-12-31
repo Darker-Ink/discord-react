@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useLocation } from 'wouter';
+import { openInvite } from '@/features/invites';
 import { RowAction } from '@/shared/components/RowAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -22,7 +23,7 @@ interface ChannelActionsProps {
   info: ReactNode;
 }
 
-/** The buttons at the end of a channel. The ones for invites and for the settings don't do anything yet. */
+/** The buttons at the end of a channel. The one for the settings doesn't do anything yet. */
 export const ChannelActions = ({ channel, isSelected, isLocked, info }: ChannelActionsProps) => {
   const { can } = usePermissions(channel.id);
   const [, navigate] = useLocation();
@@ -49,6 +50,7 @@ export const ChannelActions = ({ channel, isSelected, isLocked, info }: ChannelA
             className={styles.action}
             icon={UserPlusIcon}
             label={isVoice ? 'Invite to Voice' : 'Invite to Channel'}
+            onClick={() => openInvite(channel.guild_id ?? '', channel.id)}
           />
         )}
 

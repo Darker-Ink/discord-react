@@ -7,6 +7,7 @@ import {
   type Guild,
   type GuildSettings,
 } from '@discord-react/core';
+import { openEvents } from '@/features/events';
 import {
   CalendarIcon,
   ChannelListMagnifyingGlassIcon,
@@ -24,6 +25,9 @@ export interface Shortcut {
   id: string;
   label: string;
   Icon: MenuIconComponent;
+
+  /** Without it, what it opens doesn't exist yet. */
+  onClick?: () => void;
 }
 
 /** Any of these lets someone look through the members. */
@@ -66,7 +70,7 @@ export const getShortcuts = ({ guild, settings, channels, eventCount, can }: Sho
   if (eventCount > 0 || can(Permissions.CreateEvents)) {
     const label = eventCount === 0 ? 'Events' : `${eventCount} ${eventCount === 1 ? 'Event' : 'Events'}`;
 
-    shortcuts.push({ id: 'events', label, Icon: CalendarIcon });
+    shortcuts.push({ id: 'events', label, Icon: CalendarIcon, onClick: () => openEvents(guild.id) });
   }
 
   if (isCommunity && (hasOnboarding || isOptInEnabled(settings))) {

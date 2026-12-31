@@ -13,6 +13,9 @@ export const channelModals = {
     import('./components/CreateChannelModal').then((module) => module.CreateChannelModal),
   ),
 
+  /** Open it with `openCreateChannel` or `openDuplicateChannel`. */
+  newChannel: defineModal(() => import('./components/NewChannelModal').then((module) => module.NewChannelModal)),
+
   createPrivateChannel: defineModal(() =>
     import('./components/CreatePrivateChannelModal').then((module) => module.CreatePrivateChannelModal),
   ),

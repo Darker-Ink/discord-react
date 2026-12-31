@@ -1,22 +1,12 @@
 import type { Channel } from '@discord-react/core';
-import { markupStyles, Modal, openModal, Text, type ModalRenderProps } from 'discord-mana';
+import { channelModals } from '@/features/channels';
 import { TopicMarkdown } from '@/features/chat/components/TopicMarkdown';
-import { useChannel } from '@/shared/hooks/useEntities';
+import { getGuild } from '@/shared/lib/guildData';
 
-const ChannelTopicModal = ({ channelId, ...props }: ModalRenderProps & { channelId: string }) => {
-  const channel = useChannel(channelId);
-
-  return (
-    <Modal {...props} title="Channel Topic" subtitle={channel?.name ? { text: channel.name } : undefined}>
-      <Text selectable variant="body-md/normal" className={markupStyles.markup}>
-        {channel?.topic && (
-          <TopicMarkdown channel={channel} topic={channel.topic} onNavigate={() => void props.onClose()} />
-        )}
-      </Text>
-    </Modal>
-  );
-};
-
-export const openChannelTopic = ({ id }: Channel) => {
-  openModal((props) => <ChannelTopicModal {...props} channelId={id} />);
+export const openChannelTopic = (channel: Channel) => {
+  void channelModals.topic.open({
+    channel,
+    rulesChannelId: getGuild(channel.guild_id)?.rules_channel_id,
+    renderTopic: (onClose) => <TopicMarkdown channel={channel} topic={channel.topic ?? ''} onNavigate={onClose} />,
+  });
 };

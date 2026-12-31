@@ -1,3 +1,5 @@
+import type { Guild, GuildSettings } from '@discord-react/core';
+
 /** Discord's MessageNotificationLevel. `Inherit` only exists for channels. */
 const MessageNotifications = { All: 0, OnlyMentions: 1, Nothing: 2, Inherit: 3 } as const;
 
@@ -35,8 +37,41 @@ export interface GuildNotificationSettings extends MuteSettings {
   channel_overrides: Record<string, ChannelNotificationSettings>;
 }
 
+const toMuteConfig = (config: GuildSettings['mute_config']): MuteConfig | null => {
+  return config ? { end_time: config.end_time, selected_time_window: config.selected_time_window ?? -1 } : null;
+};
+
 export const HIGHLIGHTS_OFF = 1;
 export const HIGHLIGHTS_ON = 2;
+
+/** Fills in the defaults for what the user never changed. */
+export const toNotificationSettings = (
+  settings: GuildSettings | undefined,
+  guild: Pick<Guild, 'default_message_notifications'>,
+): GuildNotificationSettings => {
+  const { channel_overrides: overrides = [], ...own }: Partial<GuildSettings> = settings ?? {};
+  const level = own.message_notifications ?? MessageNotifications.Inherit;
+
+  return {
+    muted: false,
+    suppress_everyone: false,
+    suppress_roles: false,
+    mute_scheduled_events: false,
+    mobile_push: true,
+    notify_highlights: 0,
+    ...own,
+    message_notifications: level === MessageNotifications.Inherit ? guild.default_message_notifications : level,
+
+    channel_overrides: Object.fromEntries(
+      overrides.map(({ mute_config: mute, ...override }) => [
+        override.channel_id,
+        { ...override, mute_config: toMuteConfig(mute) },
+      ]),
+    ),
+    
+mute_config: toMuteConfig(own.mute_config),
+  };
+};
 
 /** `mentionsAndUnreads` notifies like `mentions`, but still marks the channel as unread. */
 export type NotificationLevel = 'all' | 'mentionsAndUnreads' | 'mentions' | 'nothing';

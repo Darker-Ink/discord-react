@@ -8,7 +8,7 @@ import { startStage } from '@/features/stages/lib/actions';
 import { request } from '@/shared/lib/request';
 import { toEventBody, type EventDraft } from './eventDraft';
 import { findException, getPlannedSchedule, type Schedule } from './occurrences';
-import { hasOccurrenceAnswer } from './rsvp';
+import { groupAnswers, hasOccurrenceAnswer } from './rsvp';
 import { getDateFromId } from './snowflakes';
 import type { EventException, EventRsvp, ScheduledEvent } from './types';
 
@@ -131,4 +131,38 @@ export const getInterestedUsers = async (event: EventReference) => {
 
 export const createEventInvite = (channelId: string) => {
   return request<APIInvite>('POST', `/channels/${channelId}/invites`, { body: { max_age: SEVEN_DAYS, max_uses: 0 } });
+};
+
+interface EventAnswer {
+  guild_scheduled_event_id: string;
+
+  /** For one event of a series. */
+  guild_scheduled_event_exception_id?: string | null;
+
+  response?: number;
+}
+
+/** The user's own answers in a server, by the event. */
+export const fetchOwnRsvps = async (guildId: string) => {
+  const answers = await request<EventAnswer[] | undefined>('GET', '/users/@me/scheduled-events', {
+    query: { guild_ids: guildId },
+  });
+
+  return groupAnswers(
+    (answers ?? []).map((answer) => ({
+      eventId: answer.guild_scheduled_event_id,
+      occurrenceId: answer.guild_scheduled_event_exception_id ?? null,
+      isInterested: answer.response !== NOT_INTERESTED,
+    })),
+  );
+};
+
+/** How many people are interested. The gateway doesn't send it. */
+export const fetchInterestedCount = async (event: EventReference) => {
+  const counts = await request<{ guild_scheduled_event_count?: number } | undefined>(
+    'GET',
+    `${getPath(event)}/users/counts`,
+  );
+
+  return counts?.guild_scheduled_event_count ?? 0;
 };

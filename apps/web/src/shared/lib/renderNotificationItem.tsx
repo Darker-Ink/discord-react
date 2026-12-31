@@ -33,6 +33,9 @@ export interface NotificationItemOptions {
 
   /** Whether the level is under the label, true by default. */
   showsLevel?: boolean;
+
+  /** For a click on the item itself. */
+  onOpenSettings?: () => void;
 }
 
 /** The menu item to choose what makes a sound. Menus read their children, so this can't be a component. */
@@ -42,6 +45,7 @@ export const renderNotificationItem = ({
   inheritedLabel,
   inheritedLevel,
   showsLevel = true,
+  onOpenSettings,
 }: NotificationItemOptions) => {
   const inherited = inheritedLabel ? [{ level: NotificationLevel.Inherit, label: inheritedLabel }] : [];
   const options: NotificationOption[] = [...inherited, ...LEVELS];
@@ -55,6 +59,7 @@ export const renderNotificationItem = ({
       id="notifications"
       label="Notification Settings"
       subtext={showsLevel ? name : undefined}
+      action={onOpenSettings}
     >
       {options.map((option) => (
         <MenuRadioItem

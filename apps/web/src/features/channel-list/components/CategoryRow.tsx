@@ -2,6 +2,7 @@ import { Permissions } from '@discord-react/core';
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, PlusMediumIcon, Text, Tooltip } from 'discord-mana';
 import { memo } from 'react';
+import { openCreateChannel } from '@/features/channels';
 import { RowAction } from '@/shared/components/RowAction';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -46,7 +47,12 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
         </Clickable>
 
         {can(Permissions.ManageChannels) && (
-          <RowAction className={styles.add} icon={PlusMediumIcon} label="Create Channel" />
+          <RowAction
+            className={styles.add}
+            icon={PlusMediumIcon}
+            label="Create Channel"
+            onClick={() => openCreateChannel(guildId, { categoryId: channel.id })}
+          />
         )}
       </li>
 

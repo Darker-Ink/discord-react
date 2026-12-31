@@ -27,6 +27,7 @@ export interface Channel {
   last_pin_timestamp?: string | null;
   rate_limit_per_user?: number;
   user_limit?: number;
+  bitrate?: number;
 
   /** The other people in a DM or group DM. */
   recipient_ids?: string[];

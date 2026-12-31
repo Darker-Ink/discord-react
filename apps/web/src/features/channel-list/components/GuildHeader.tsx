@@ -11,6 +11,7 @@ import {
   Tooltip,
 } from 'discord-mana';
 import { useRef, useState, type Ref } from 'react';
+import { openInvite } from '@/features/invites';
 import { getGuildBannerURL } from '@/shared/lib/cdn';
 import { GuildBanner } from './GuildBanner';
 import styles from './GuildHeader.module.css';
@@ -52,6 +53,7 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
     <header
       ref={ref}
       className={clsx(styles.header, banner && styles.withBanner)}
+      data-has-banner={Boolean(banner)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -83,7 +85,7 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
         </Popout>
 
         <Tooltip text="Invite to Server" position="bottom" ariaHidden>
-          <Clickable className={styles.invite} aria-label="Invite to Server">
+          <Clickable className={styles.invite} aria-label="Invite to Server" onClick={() => openInvite(guild.id)}>
             <GroupPlusIcon size="refresh_sm" color="currentColor" />
           </Clickable>
         </Tooltip>

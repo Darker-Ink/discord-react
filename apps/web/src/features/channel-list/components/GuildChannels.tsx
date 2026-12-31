@@ -3,6 +3,7 @@ import { appearance } from '@discord-react/settings';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
 import { useCallback, useEffect, useRef } from 'react';
 import { UnreadBar } from '@/shared/components/UnreadBar';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
@@ -11,6 +12,7 @@ import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/row
 import { CategoryRow } from './CategoryRow';
 import { ChannelRow } from './ChannelRow';
 import { Gap } from './Gap';
+import { ListMenu } from './ListMenu';
 import styles from './GuildChannels.module.css';
 import { ShortcutRow } from './ShortcutRow';
 import { ThreadRow } from './ThreadRow';
@@ -40,6 +42,10 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
     (row: number) => (items[row] ? getItemHeight(items[row], density) : 0),
     [items, density],
   );
+
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
+    <ListMenu guildId={guild.id} onClose={onClose} />
+  ));
 
   const { hiddenUnread, update } = useHiddenUnread(listRef, items, getHeight, bannerHeight);
 
@@ -99,39 +105,43 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   };
 
   return (
-    <div className={styles.container}>
-      <UnreadBar
-        position="top"
-        isShown={hiddenUnread?.position === 'top'}
-        mentionCount={hiddenUnread?.mentionCount ?? 0}
-        onClick={showUnread}
-      />
+    <>
+      <div className={styles.container} onContextMenu={openContextMenu}>
+        <UnreadBar
+          position="top"
+          isShown={hiddenUnread?.position === 'top'}
+          mentionCount={hiddenUnread?.mentionCount ?? 0}
+          onClick={showUnread}
+        />
 
-      <ListThin
-        ref={listRef}
-        className={styles.scroller}
-        fade
-        innerTag="ul"
-        innerAriaLabel="Channels"
-        sections={[items.length]}
-        sectionHeight={0}
-        rowHeight={(_section, row) => getHeight(row ?? 0)}
-        renderRow={renderRow}
-        paddingTop={bannerHeight}
-        paddingBottom={getBottomPadding(density, can(Permissions.ManageChannels))}
-        onResize={update}
-        onScroll={({ currentTarget }) => {
-          update();
-          onScroll(currentTarget.scrollTop);
-        }}
-      />
+        <ListThin
+          ref={listRef}
+          className={styles.scroller}
+          fade
+          innerTag="ul"
+          innerAriaLabel="Channels"
+          sections={[items.length]}
+          sectionHeight={0}
+          rowHeight={(_section, row) => getHeight(row ?? 0)}
+          renderRow={renderRow}
+          paddingTop={bannerHeight}
+          paddingBottom={getBottomPadding(density, can(Permissions.ManageChannels))}
+          onResize={update}
+          onScroll={({ currentTarget }) => {
+            update();
+            onScroll(currentTarget.scrollTop);
+          }}
+        />
 
-      <UnreadBar
-        position="bottom"
-        isShown={hiddenUnread?.position === 'bottom'}
-        mentionCount={hiddenUnread?.mentionCount ?? 0}
-        onClick={showUnread}
-      />
-    </div>
+        <UnreadBar
+          position="bottom"
+          isShown={hiddenUnread?.position === 'bottom'}
+          mentionCount={hiddenUnread?.mentionCount ?? 0}
+          onClick={showUnread}
+        />
+      </div>
+
+      {contextMenu}
+    </>
   );
 };

@@ -6,6 +6,7 @@ import {
   type Channel,
 } from '@discord-react/core';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
+import { moveChannel, openDeleteChannel } from '@/features/channels';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
@@ -22,7 +23,7 @@ interface CategoryMenuProps {
   onClose: () => void;
 }
 
-/** What the user can do with a category. Items without an action don't do anything yet. */
+/** What the user can do with a category. There are no settings to edit yet. */
 export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) => {
   const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
@@ -79,15 +80,29 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
       <MenuGroup>
         {canManage && (
           <MenuItem id="move" label="Move to...">
-            <MenuItem id="move-first" label="First in List" disabled={categoryIds[0] === category.id} />
-            <MenuItem id="move-last" label="Last in List" disabled={categoryIds.at(-1) === category.id} />
+            <MenuItem
+              id="move-first"
+              label="First in List"
+              disabled={categoryIds[0] === category.id}
+              action={() => moveChannel(category, 'first')}
+            />
+
+            <MenuItem
+              id="move-last"
+              label="Last in List"
+              disabled={categoryIds.at(-1) === category.id}
+              action={() => moveChannel(category, 'last')}
+            />
           </MenuItem>
         )}
       </MenuGroup>
 
       <MenuGroup>
         {canManage && <MenuItem id="edit" label="Edit Category" />}
-        {canManage && <MenuItem id="delete" label="Delete Category" color="danger" />}
+
+        {canManage && (
+          <MenuItem id="delete" label="Delete Category" color="danger" action={() => openDeleteChannel(category)} />
+        )}
       </MenuGroup>
 
       <MenuGroup>{isDeveloper && renderCopyItem('Copy Channel ID', category.id)}</MenuGroup>
