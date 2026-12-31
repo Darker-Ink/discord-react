@@ -1,23 +1,24 @@
-import { Link } from 'wouter';
-import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
-import { getChannelPath } from '@/shared/lib/routes';
+import { useGuild } from '@/shared/hooks/useEntities';
+import { BANNER_HEIGHT, useBannerScroll } from '@/features/channel-list/hooks/useBannerScroll';
+import styles from './ChannelList.module.css';
+import { GuildChannels } from './GuildChannels';
+import { GuildHeader } from './GuildHeader';
 
-export const ChannelList = ({ guildId }: { guildId: string }) => {
-  const groups = useChannelGroups(guildId);
+const GuildSidebar = ({ guildId }: { guildId: string }) => {
+  const guild = useGuild(guildId);
+  const { headerRef, isScrolled, onScroll } = useBannerScroll();
+
+  if (!guild) {
+    return null;
+  }
 
   return (
-    <nav>
-      {groups.map(({ category, channels }) => (
-        <div key={category?.id ?? null}>
-          {category?.name}
-
-          {channels.map(({ id, name }) => (
-            <Link key={id} href={getChannelPath(guildId, id)}>
-              {name}
-            </Link>
-          ))}
-        </div>
-      ))}
+    <nav className={styles.sidebar} aria-label={`${guild.name} (server)`}>
+      <GuildHeader ref={headerRef} guild={guild} isScrolled={isScrolled} />
+      <GuildChannels guild={guild} bannerHeight={guild.banner ? BANNER_HEIGHT : 0} onScroll={onScroll} />
     </nav>
   );
 };
+
+/** The key starts at the top again in another server. */
+export const ChannelList = ({ guildId }: { guildId: string }) => <GuildSidebar key={guildId} guildId={guildId} />;

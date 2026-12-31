@@ -1,0 +1,17 @@
+.sidebar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.scroller {
+  flex: 1;
+}
+
+.title {
+  box-sizing: border-box;
+  height: 24px;
+  padding-inline: var(--space-md);
+  color: var(--channels-default);
+}

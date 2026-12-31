@@ -1,0 +1,9 @@
+.container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.scroller {
+  height: 100%;
+}

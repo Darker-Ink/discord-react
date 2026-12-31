@@ -1,0 +1,78 @@
+.panel {
+  position: relative;
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding-inline: 8px;
+  border-radius: inherit;
+}
+
+.account {
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  gap: var(--space-8);
+  align-items: center;
+  min-width: 0;
+  padding: 5px var(--space-4);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.account:hover,
+.account[aria-expanded='true'] {
+  background: var(--background-mod-normal);
+}
+
+.names {
+  flex: 1;
+  min-width: 0;
+}
+
+.name,
+.details {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The status and the username are under each other, and only one of them fits. */
+.details {
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.status,
+.username {
+  overflow: hidden;
+  height: 16px;
+  text-overflow: ellipsis;
+}
+
+:global(.full-motion) :is(.status, .username) {
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+
+.username {
+  opacity: 0;
+}
+
+.account:is(:hover, [aria-expanded='true']) :is(.status, .username) {
+  transform: translateY(-100%);
+}
+
+.account:is(:hover, [aria-expanded='true']) .status {
+  opacity: 0;
+}
+
+.account:is(:hover, [aria-expanded='true']) .username {
+  opacity: 1;
+}
+
+.settings {
+  z-index: 1;
+}

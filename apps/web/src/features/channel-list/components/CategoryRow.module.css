@@ -1,0 +1,51 @@
+.row {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  list-style: none;
+}
+
+.button {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  min-width: 0;
+  height: 24px;
+  margin-inline: var(--space-8) var(--space-xs);
+  padding-inline-start: calc(var(--space-md) - var(--space-8));
+  color: var(--channels-default);
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--interactive-text-hover);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+:global(.full-motion) .icon {
+  transition: transform 0.1s linear;
+}
+
+.collapsed .icon {
+  transform: rotate(-90deg);
+}
+
+.collapsed .icon:dir(rtl) {
+  transform: rotate(90deg);
+}
+
+.muted:not(:hover) .button {
+  color: var(--text-muted);
+  opacity: 0.5;
+}

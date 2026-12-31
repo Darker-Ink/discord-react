@@ -1,0 +1,17 @@
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 11;
+  width: 4px;
+  cursor: ew-resize;
+  touch-action: none;
+  transition: background-color 0.2s ease 0.1s;
+}
+
+.handle:hover,
+.handle:active,
+.handle:focus-visible {
+  background: var(--background-mod-strong);
+  outline: none;
+}

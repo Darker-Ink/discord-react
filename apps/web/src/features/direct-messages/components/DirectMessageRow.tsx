@@ -1,0 +1,104 @@
+import { isBlockedOrIgnored, type Channel, type User } from '@discord-react/core';
+import {
+  ActivityStatus,
+  BotTag,
+  BotTagTypes,
+  DisplayNameEffectDisplayTypes,
+  getNameplate,
+  getPresenceStatus,
+  humanizeStatus,
+  Nameplate,
+  NameplatePlacements,
+  StatusTypes,
+  Text,
+  UserGuildTag,
+  UserNameWithEffects,
+  type APIPresence,
+} from 'discord-mana';
+import { useRef, useState } from 'react';
+import { UserAvatar } from '@/shared/components/UserAvatar';
+import { useChannelName } from '@/shared/hooks/useChannelName';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useIsTyping } from '@/shared/hooks/useIsTyping';
+import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import { PrivateChannelRow } from './PrivateChannelRow';
+
+interface DirectMessageRowProps {
+  channel: Channel;
+  user: User;
+  isSelected: boolean;
+  height: number;
+}
+
+export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMessageRowProps) => {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const name = useChannelName(channel);
+  const visibleUser = useVisibleUser(user);
+  const isTyping = useIsTyping(channel.id);
+  const isDimmed = useClientStore('relationships', (state) => isBlockedOrIgnored(state, user.id));
+
+  const presence = useClientStore('presences', ({ presences }) => presences[user.id]) as APIPresence | undefined;
+  const { status, isMobileOnline } = getPresenceStatus(presence);
+
+  const isActive = isHovered || isSelected;
+  const nameplate = isActive ? getNameplate(visibleUser) : null;
+
+  const subText = user.system ? (
+    <Text variant="body-xs/medium" color="none" lineClamp={1}>
+      Official Discord Message
+    </Text>
+  ) : (
+    status !== StatusTypes.OFFLINE && (
+      <ActivityStatus user={user} activities={presence?.activities} animateEmoji={isHovered} />
+    )
+  );
+
+  return (
+    <PrivateChannelRow
+      channel={channel}
+      isSelected={isSelected}
+      height={height}
+      label={user.system ? `${name}, official message` : `${name}, direct message, ${humanizeStatus(status)}`}
+      isDimmed={isDimmed}
+      contentRef={contentRef}
+      onHoverChange={setIsHovered}
+      avatar={
+        <UserAvatar
+          user={visibleUser}
+          status={user.system ? undefined : status}
+          isMobile={isMobileOnline}
+          isTyping={isTyping}
+          isAnimated={isActive}
+          hasStatusTooltip
+        />
+      }
+      name={
+        <UserNameWithEffects
+          userName={name}
+          displayNameStyles={user.display_name_styles}
+          effectDisplayType={isActive ? DisplayNameEffectDisplayTypes.ANIMATED : DisplayNameEffectDisplayTypes.PLAIN}
+          loop={isHovered}
+          boldFontOpacity={0.9}
+        />
+      }
+      tag={
+        user.system ? (
+          <BotTag type={BotTagTypes.SYSTEM_DM} verified />
+        ) : (
+          <UserGuildTag primaryGuild={visibleUser.primary_guild} disableGuildProfile inline />
+        )
+      }
+      subText={subText}
+      background={
+        <Nameplate
+          nameplate={nameplate}
+          hovered={isHovered}
+          selected={isSelected}
+          content={contentRef}
+          placement={NameplatePlacements.CHANNEL}
+        />
+      }
+    />
+  );
+};
