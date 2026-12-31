@@ -21,8 +21,8 @@ export const createSubscriptionActions = ({ gateway, dispatcher }: ActionContext
     send(guildId, { channels: { [channelId]: ranges } });
   };
 
-  // A new session doesn't know what was asked for.
-  dispatcher.subscribe('READY', () => {
+  /** A new session doesn't know what was asked for, and Discord's own client also asks again when it resumes one. */
+  const askAgain = () => {
     if (!current) {
       return;
     }
@@ -32,7 +32,10 @@ export const createSubscriptionActions = ({ gateway, dispatcher }: ActionContext
     if (current.channelId) {
       sendRanges(current.guildId, current.channelId, current.ranges);
     }
-  });
+  };
+
+  dispatcher.subscribe('READY', askAgain);
+  dispatcher.subscribe('RESUMED', askAgain);
 
   dispatcher.subscribe('LOGOUT', () => {
     current = null;
@@ -46,7 +49,7 @@ export const createSubscriptionActions = ({ gateway, dispatcher }: ActionContext
   };
 
   return {
-    /** Big servers only send typing and all messages while they're open. */
+    /** Call it when a server is opened. Discord only sends typing, threads and activities of open servers. */
     openGuild,
 
     /** Loads rows of the channel's member list and keeps them up to date. They replace the ones from before. */

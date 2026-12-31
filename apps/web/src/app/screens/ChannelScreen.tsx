@@ -5,6 +5,7 @@ import { ChatView } from '@/features/chat';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel } from '@/shared/hooks/useEntities';
+import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
 import { getChannelPath } from '@/shared/lib/routes';
 
@@ -28,6 +29,10 @@ export const ChannelScreen = () => {
   useEffect(() => {
     if (isOpen && channelId) {
       setLastChannel(guildId, channelId);
+    }
+
+    if (isOpen && guildId) {
+      client.subscriptions.openGuild(guildId);
     }
   }, [isOpen, guildId, channelId]);
 
