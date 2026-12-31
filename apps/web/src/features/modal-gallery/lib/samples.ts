@@ -5,14 +5,23 @@ export interface ModalSamples {
   modals: Record<string, () => unknown>;
 }
 
-const files = import.meta.glob<ModalSamples>('/src/features/*/samples.{ts,tsx}', { eager: true, import: 'samples' });
+export interface SampleGroup extends ModalSamples {
+  /** The feature's folder. */
+  id: string;
+}
 
-export const sampleGroups = Object.values(files).toSorted((a, b) => a.title.localeCompare(b.title));
+const files = import.meta.glob<ModalSamples>('/src/features/*/samples.{ts,tsx}', { import: 'samples' });
 
-/** `Servers/Leave server` */
-export const openSample = (path: string) => {
-  const [title, name] = path.split('/');
-  const group = sampleGroups.find((other) => other.title === title);
+const loadGroup = async ([path, load]: [string, () => Promise<ModalSamples>]): Promise<SampleGroup> => ({
+  id: path.split('/').at(-2)!,
+  ...(await load()),
+});
 
-  group?.modals[name]?.();
+/** A group that fails to load is left out. */
+export const loadSampleGroups = async () => {
+  const results = await Promise.allSettled(Object.entries(files).map(loadGroup));
+
+  return results
+    .flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
+    .toSorted((a, b) => a.title.localeCompare(b.title));
 };

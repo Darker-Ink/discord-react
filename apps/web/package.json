@@ -13,6 +13,7 @@
     "@discord-react/core": "workspace:*",
     "@discord-react/settings": "workspace:*",
     "clsx": "catalog:",
+    "discord-api-types": "^0.38.65",
     "discord-mana": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",

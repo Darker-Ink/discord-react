@@ -1,12 +1,11 @@
+import type { APIGuild } from 'discord-api-types/v10';
 import { defineConfirm } from '@/features/modals';
+import { leaveGuild } from './lib/actions';
 
-interface Guild {
-  id: string;
-  name: string;
-}
+type GuildName = Pick<APIGuild, 'id' | 'name'>;
 
 export const guildModals = {
-  leaveGuild: defineConfirm(({ guild }: { guild: Guild }) => ({
+  leaveGuild: defineConfirm(({ guild }: { guild: GuildName }) => ({
     title: `Leave '${guild.name}'`,
     subtitle: (
       <>
@@ -15,6 +14,6 @@ export const guildModals = {
       </>
     ),
     confirmText: 'Leave Server',
-    onConfirm: () => {},
+    onConfirm: () => leaveGuild(guild.id),
   })),
 };

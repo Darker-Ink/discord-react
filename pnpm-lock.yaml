@@ -95,6 +95,9 @@ importers:
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
+      discord-api-types:
+        specifier: ^0.38.65
+        version: 0.38.65
       discord-mana:
         specifier: workspace:*
         version: link:../../packages/mana/discord-mana
