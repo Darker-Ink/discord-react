@@ -1,0 +1,16 @@
+{
+  "name": "@discord-react/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Events, stores and instances. No UI.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "discord-api-types": "^0.38.65",
+    "discord-protos": "^1.2.456",
+    "zustand": "catalog:"
+  }
+}
