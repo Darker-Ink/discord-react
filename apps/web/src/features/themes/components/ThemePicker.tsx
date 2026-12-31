@@ -1,5 +1,5 @@
 import { appearance } from '@discord-react/settings';
-import { COLOR_THEMES, EASTER_EGG_THEME, Stack, tokens } from 'discord-mana';
+import { COLOR_THEMES, EASTER_EGG_THEME, RAW_COLORS, Stack } from 'discord-mana';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { useEasterEgg } from '@/features/themes/hooks/useEasterEgg';
 import { applyBaseTheme } from '@/features/themes/lib/clientTheme';
@@ -9,13 +9,11 @@ import { ThemeSwatch } from './ThemeSwatch';
 import { ThemeSwatchGroup } from './ThemeSwatchGroup';
 import styles from './ThemePicker.module.css';
 
-const { WHITE, PRIMARY_600, PLUM_20, BLACK } = tokens.unsafe_rawColors;
-
 const BASE_THEME_COLORS = {
-  light: WHITE.css,
-  dark: PRIMARY_600.css,
-  darker: PLUM_20.css,
-  midnight: BLACK.css,
+  light: RAW_COLORS.WHITE,
+  dark: RAW_COLORS.NEUTRAL_69,
+  darker: RAW_COLORS.NEUTRAL_84,
+  midnight: RAW_COLORS.BLACK,
 };
 
 /** Discord's base themes and color themes, and the way to the custom theme editor. */

@@ -1,5 +1,5 @@
 import type { SavedCustomTheme } from '@discord-react/settings';
-import { Button, CloseButton, DiceRive, ScrollerThin, Stack, Text, createRandomTheme, tokens } from 'discord-mana';
+import { Button, CloseButton, DiceIcon, ScrollerThin, Stack, Text, createRandomTheme } from 'discord-mana';
 import { getEditableTheme } from '@/features/themes/lib/clientTheme';
 import { applyDraft, closeThemeEditor, editTheme } from '@/features/themes/lib/themeEditor';
 import { BaseThemeToggle } from './BaseThemeToggle';
@@ -13,12 +13,6 @@ interface ThemeEditorPanelProps {
 }
 
 const STRAIGHT_ANGLES = [90, 180, 270];
-
-const DICE = {
-  type: 'rive',
-  asset: DiceRive,
-  riveProps: { dataBinding: { fill: tokens.colors.ICON_STRONG } },
-} as const;
 
 export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
   const { theme, colors, gradientAngle, baseMix } = draft;
@@ -67,7 +61,7 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
             <Button
               variant="secondary"
               fullWidth
-              icon={DICE}
+              icon={DiceIcon}
               text="Surprise Me!"
               onClick={() => editTheme(createRandomTheme())}
             />
