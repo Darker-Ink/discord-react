@@ -4,6 +4,7 @@ import { useLocation } from 'wouter';
 import { ProfilePopout } from '@/features/user-profile';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
+import { openHeaderPopout } from './useHeaderPopout';
 
 /** Threads that ended, or that the user isn't in, aren't loaded with the server. */
 const loadThread = async (threadId: string) => {
@@ -34,6 +35,8 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       openLink: (url) => window.open(url, '_blank', 'noopener,noreferrer'),
       onJumpToMessage: (reference) => open(reference.channel_id, reference.message_id),
       onOpenGuild: (guildId) => navigate(getChannelPath(guildId)),
+      onOpenPins: () => openHeaderPopout('pins'),
+      onViewThreads: () => openHeaderPopout('threads'),
       onOpenThread: (threadId) => void loadThread(threadId).then(() => open(threadId)),
 
       renderUserPopout: (target) => <ProfilePopout {...target} />,

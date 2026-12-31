@@ -2,6 +2,7 @@ import { HeaderBar, PinIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { useHasUnreadPins } from '@/features/pins/hooks/useHasUnreadPins';
 import { useChannel } from '@/shared/hooks/useEntities';
+import { useHeaderPopout } from '@/shared/hooks/useHeaderPopout';
 import { PinsPopout } from './PinsPopout';
 
 const LABEL = 'Pinned Messages';
@@ -14,6 +15,7 @@ export const PinsButton = ({ channelId }: { channelId: string }) => {
 
   return (
     <Popout
+      {...useHeaderPopout('pins')}
       targetElementRef={buttonRef}
       position="bottom"
       align="right"

@@ -1,6 +1,7 @@
 import { HeaderBar, Popout, ThreadIcon } from 'discord-mana';
 import { useRef } from 'react';
 import { useChannel } from '@/shared/hooks/useEntities';
+import { useHeaderPopout } from '@/shared/hooks/useHeaderPopout';
 import { ThreadBrowser } from './ThreadBrowser';
 
 const LABEL = 'Threads';
@@ -12,6 +13,7 @@ export const ThreadsButton = ({ channelId }: { channelId: string }) => {
 
   return (
     <Popout
+      {...useHeaderPopout('threads')}
       targetElementRef={buttonRef}
       position="bottom"
       align="right"
