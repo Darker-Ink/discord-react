@@ -1,0 +1,7 @@
+.address {
+  max-height: 144px;
+  padding: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}

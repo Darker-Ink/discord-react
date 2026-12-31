@@ -1,0 +1,125 @@
+import { ChannelType } from 'discord-api-types/v10';
+import { MessageFlags, type APIAttachment, type APIMessage, type APIUser } from 'discord-mana';
+import { sampleChannels, sampleGuild, sampleMessage, sampleUsers } from '@/features/modal-gallery';
+import type { PeoplePage } from './lib/actions';
+import type { Destination } from './lib/destinations';
+
+const createPicture = (from: string, to: string) => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
+      <linearGradient id="sky" x2="1" y2="1">
+        <stop stop-color="${from}" />
+        <stop offset="1" stop-color="${to}" />
+      </linearGradient>
+      <rect width="640" height="360" fill="url(#sky)" />
+      <circle cx="480" cy="110" r="46" fill="#fff" fill-opacity="0.85" />
+      <path d="M0 360 190 170 330 300 450 210 640 360Z" fill="#000" fill-opacity="0.35" />
+    </svg>
+  `;
+
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
+
+const createImage = (id: string, filename: string, url: string): APIAttachment => ({
+  id,
+  filename,
+  size: 248_000,
+  url,
+  proxy_url: url,
+  width: 640,
+  height: 360,
+  content_type: 'image/png',
+});
+
+export const sampleImages = [
+  createImage('601', 'mountains.png', createPicture('#f2709c', '#ff9472')),
+  createImage('602', 'more_mountains.png', createPicture('#2193b0', '#6dd5ed')),
+  createImage('603', 'night.png', createPicture('#141e30', '#8b6fe8')),
+];
+
+export const imageMessage: APIMessage = {
+  ...sampleMessage,
+  id: '501',
+  content: 'Finally got the light right on these, what do you think?',
+  attachments: sampleImages,
+};
+
+export const publishedMessage: APIMessage = {
+  ...sampleMessage,
+  id: '502',
+  channel_id: sampleChannels.announcements.id,
+  content: 'The **winter event** starts on Friday!',
+  flags: MessageFlags.Crossposted,
+};
+
+export const reactedMessage: APIMessage = {
+  ...sampleMessage,
+  reactions: [
+    { emoji: { id: null, name: '🎉' }, count: 4, count_details: { normal: 4, burst: 0 }, me: true },
+    { emoji: { id: null, name: '🍲' }, count: 2, count_details: { normal: 2, burst: 0 }, me: false },
+    {
+      emoji: { id: null, name: '🔥' },
+      count: 1,
+      count_details: { normal: 0, burst: 1 },
+      me: false,
+      burst_colors: ['#f4900c', '#ffcc4d'],
+    },
+  ],
+};
+
+export const pollMessage = {
+  ...sampleMessage,
+  id: '503',
+  content: '',
+  poll: {
+    question: { text: 'What should we play on Saturday?' },
+    answers: [
+      { answer_id: 1, poll_media: { text: 'Minecraft', emoji: { id: null, name: '⛏️' } } },
+      { answer_id: 2, poll_media: { text: 'Something new that nobody has tried', emoji: { id: null, name: '✨' } } },
+      { answer_id: 3, poll_media: { text: 'Chess' } },
+    ],
+    expiry: '2027-01-02T18:00:00.000Z',
+    allow_multiselect: false,
+    layout_type: 1,
+    results: {
+      is_finalized: false,
+      answer_counts: [
+        { id: 1, count: 3, me_voted: true },
+        { id: 2, count: 2, me_voted: false },
+      ],
+    },
+  },
+} satisfies APIMessage;
+
+const everyone: APIUser[] = Object.values(sampleUsers);
+
+const wait = (duration: number) => new Promise((resolve) => setTimeout(resolve, duration));
+
+/** Takes as long as a request, so the spinner shows. */
+export const loadSamplePeople = async (count: number): Promise<PeoplePage> => {
+  await wait(300);
+
+  return { people: everyone.slice(0, count), hasMore: false };
+};
+
+export const sampleDestinations: Destination[] = [
+  { type: 'user', user: sampleUsers.nelly, status: 'online', channelId: '701' },
+  { type: 'channel', channel: sampleChannels.general, guild: sampleGuild },
+  {
+    type: 'group',
+    channel: { id: '702', name: 'Movie night' },
+    recipients: [sampleUsers.phibi, sampleUsers.cap, sampleUsers.locke],
+  },
+  { type: 'channel', channel: { ...sampleChannels.artwork, rate_limit_per_user: 60 }, guild: sampleGuild },
+  {
+    type: 'channel',
+    channel: { id: '703', type: ChannelType.PublicThread, name: 'Soup recipes', parent_id: sampleChannels.general.id },
+    parent: sampleChannels.general,
+    lastMessageAt: new Date('2026-12-30T12:00:00Z'),
+    guild: sampleGuild,
+  },
+  { type: 'channel', channel: sampleChannels.announcements, guild: sampleGuild, permissions: 0n },
+  { type: 'user', user: sampleUsers.graggle, status: 'idle', channelId: '704' },
+  { type: 'channel', channel: sampleChannels.voice, guild: sampleGuild },
+  { type: 'user', user: sampleUsers.cap, status: 'dnd', channelId: '705' },
+];

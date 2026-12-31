@@ -1,0 +1,48 @@
+.picture {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.picture > img,
+.picture > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video {
+  background-color: black;
+}
+
+.video > video {
+  opacity: 0.6;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.pile {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.others {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-strong);
+}

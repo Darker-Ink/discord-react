@@ -1,0 +1,4 @@
+.empty {
+  margin: var(--space-16) var(--space-24);
+  text-align: center;
+}

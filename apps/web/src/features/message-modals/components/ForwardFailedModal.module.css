@@ -1,0 +1,12 @@
+.destinations {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.destination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 48px;
+}

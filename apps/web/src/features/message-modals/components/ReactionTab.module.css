@@ -1,0 +1,48 @@
+.tab {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  margin-block-end: var(--space-8);
+  margin-inline-end: var(--space-16);
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.selected {
+  background-color: var(--background-mod-normal);
+}
+
+.selected:hover {
+  background-color: var(--background-mod-strong);
+}
+
+.super {
+  --super-color: var(--background-brand);
+
+  border: 1px solid color-mix(in srgb, var(--super-color) 10%, transparent);
+  background-color: color-mix(in srgb, var(--super-color) 5%, transparent);
+}
+
+.super.selected {
+  border-color: color-mix(in srgb, var(--super-color) 40%, transparent);
+  background-color: color-mix(in srgb, var(--super-color) 25%, transparent);
+}
+
+.super .count {
+  color: color-mix(in srgb, var(--super-color) 40%, var(--text-default));
+}
+
+.tab .emoji {
+  line-height: 24px;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: var(--space-8);
+  object-fit: contain;
+}

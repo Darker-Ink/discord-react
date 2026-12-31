@@ -1,0 +1,9 @@
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.add {
+  align-self: flex-end;
+}

@@ -1,0 +1,12 @@
+.preview {
+  margin-bottom: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-xs);
+  background-color: var(--background-base-lower);
+}
+
+.media {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-xs);
+}

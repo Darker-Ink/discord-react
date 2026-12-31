@@ -1,0 +1,7 @@
+.image {
+  align-self: flex-start;
+  max-width: calc(100% - var(--space-32));
+  max-height: 150px;
+  margin-inline-start: var(--space-16);
+  object-fit: contain;
+}

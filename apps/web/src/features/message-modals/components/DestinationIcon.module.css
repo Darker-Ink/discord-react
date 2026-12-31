@@ -1,0 +1,21 @@
+.channel {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.guild {
+  border-radius: var(--radius-sm);
+}
+
+/* In front of the server's icon, at the bottom right. */
+.type {
+  position: absolute;
+  inset-block-end: 3px;
+  inset-inline-end: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-round);
+  background-color: var(--background-mod-strong);
+  color: var(--text-subtle);
+  overflow: visible;
+}

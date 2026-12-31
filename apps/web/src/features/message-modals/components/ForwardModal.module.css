@@ -1,0 +1,8 @@
+.slowmode {
+  margin-top: var(--space-12);
+}
+
+.comment {
+  max-height: 88px;
+  padding-inline-start: var(--space-16);
+}

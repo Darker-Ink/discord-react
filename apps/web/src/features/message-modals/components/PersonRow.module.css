@@ -1,0 +1,26 @@
+.row {
+  display: flex;
+  align-items: center;
+  height: 52px;
+}
+
+.person {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.names {
+  min-width: 0;
+}
+
+.action {
+  opacity: 0;
+}
+
+.row:hover .action,
+.action:focus-within {
+  opacity: 1;
+}

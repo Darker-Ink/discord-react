@@ -1,0 +1,10 @@
+.label {
+  margin-bottom: var(--space-8);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 120px 1fr 40px;
+  align-items: center;
+  gap: var(--space-8);
+}

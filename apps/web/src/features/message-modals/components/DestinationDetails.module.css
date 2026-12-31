@@ -1,0 +1,14 @@
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-block: var(--space-4);
+}
+
+.parent {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-subtle);
+}
