@@ -2,6 +2,7 @@ import { createAuthActions } from './auth';
 import { createChannelActions } from './channels';
 import type { ActionContext } from './context';
 import { createGuildActions } from './guilds';
+import { createIdleActions } from './idle';
 import { createInteractionActions } from './interactions';
 import { createMessageActions } from './messages';
 import { createRelationshipActions } from './relationships';
@@ -15,7 +16,6 @@ export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';
 export type { MessagePin, OutgoingMessage } from './messages';
-export type { RowRange } from './subscriptions';
 export type { ThreadSearch } from './threads';
 
 export const createActions = (context: ActionContext) => {
@@ -26,6 +26,7 @@ export const createActions = (context: ActionContext) => {
     messages: createMessageActions(context),
     channels: createChannelActions(context),
     guilds: createGuildActions(context),
+    idle: createIdleActions(context),
     interactions: createInteractionActions(context),
     relationships: createRelationshipActions(context),
     settings: createSettingsActions(context),

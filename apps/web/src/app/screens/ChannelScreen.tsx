@@ -31,9 +31,7 @@ export const ChannelScreen = () => {
       setLastChannel(guildId, channelId);
     }
 
-    if (isOpen && guildId) {
-      client.subscriptions.openGuild(guildId);
-    }
+    client.subscriptions.openGuild(guildId, isOpen ? channelId : null);
   }, [isOpen, guildId, channelId]);
 
   if (isOpen) {

@@ -1,4 +1,4 @@
-import { getMemberListId, type Channel, type Guild } from '@discord-react/core';
+import { getMemberListId, getShownOwnerId, type Channel, type Guild } from '@discord-react/core';
 import { ListNavigatorProvider, ListThin, MembersGroup, MembersGroupIds, type ListScrollerHandle } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useMemberNavigator } from '@/features/member-list/hooks/useMemberNavigator';
@@ -18,6 +18,7 @@ interface GuildMembersProps {
 
 /** Everyone who can see the channel, by role. */
 export const GuildMembers = ({ guild, channel }: GuildMembersProps) => {
+  const ownerId = getShownOwnerId(guild);
   const listId = getMemberListId(guild, channel);
   const list = useClientStore('memberLists', ({ lists }) => lists[guild.id]?.[listId]);
   const { navigator, scrollerRef, scrollerProps } = useMemberNavigator<ListScrollerHandle>(channel.id, Boolean(list));
@@ -28,7 +29,7 @@ export const GuildMembers = ({ guild, channel }: GuildMembersProps) => {
     return list?.rows.map((id) => getRowHeight(presences[id ?? '']));
   });
 
-  const updateRanges = useVisibleRanges(guild.id, channel.id, scrollerRef, sections);
+  const updateRanges = useVisibleRanges(channel.id, scrollerRef, sections);
 
   useEffect(updateRanges, [updateRanges, sections]);
 
@@ -77,7 +78,7 @@ export const GuildMembers = ({ guild, channel }: GuildMembersProps) => {
               userId={userId}
               channelId={channel.id}
               guildId={guild.id}
-              isOwner={userId === guild.owner_id}
+              isOwner={userId === ownerId}
               index={rowIndex}
             />
           );

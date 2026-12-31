@@ -6,3 +6,4 @@ export * from './memberListId';
 export * from './permissionReader';
 export * from './roleHierarchy';
 export * from './threadPermissions';
+export * from './shownOwner';

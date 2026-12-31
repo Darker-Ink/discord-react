@@ -5,6 +5,7 @@ export * from './currentUser';
 export * from './guilds';
 export * from './guildSettings';
 export * from './guildUnreads';
+export * from './idle';
 export * from './memberLists';
 export * from './members';
 export * from './messages';

@@ -17,6 +17,10 @@ export interface Channel {
   position?: number;
   permission_overwrites?: APIOverwrite[];
   topic?: string | null;
+
+  /** Only when Discord wants another list than the one that follows from the overwrites. */
+  member_list_id?: string;
+
   nsfw?: boolean;
   flags?: number;
   last_message_id?: string | null;

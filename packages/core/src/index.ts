@@ -7,6 +7,7 @@ export * from './endpoints';
 export * from './events';
 export * from './gateway';
 export * from './lib';
+export * from './memberLists';
 export * from './permissions';
 export type { RemoteAuth, RemoteAuthState, RemoteAuthUser } from './remoteAuth';
 export * from './rest';

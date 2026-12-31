@@ -4,6 +4,7 @@ import { createCurrentUserStore } from './currentUser';
 import { createGuildsStore } from './guilds';
 import { createGuildSettingsStore } from './guildSettings';
 import { createGuildUnreadsStore } from './guildUnreads';
+import { createIdleStore } from './idle';
 import { createMemberListsStore } from './memberLists';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
@@ -32,6 +33,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     guildSettings: createGuildSettingsStore(dispatcher),
     viewedRoles: createViewedRolesStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
+    idle: createIdleStore(dispatcher),
     typing: createTypingStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
     scheduledEvents: createScheduledEventsStore(dispatcher),

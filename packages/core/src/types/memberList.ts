@@ -7,6 +7,7 @@ export interface MemberListGroup {
 
 /** A server's member list. Channels that the same people can see share one. */
 export interface MemberList {
+  /** Big servers don't have an offline group. */
   groups: MemberListGroup[];
 
   /**
@@ -14,4 +15,7 @@ export interface MemberList {
    * so is everything after the last one that was.
    */
   rows: (string | null | undefined)[];
+
+  /** How many rows there are with the headers, loaded or not. */
+  total: number;
 }

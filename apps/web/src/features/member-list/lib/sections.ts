@@ -1,10 +1,13 @@
-import { MemberGroupId, type Guild, type MemberListGroup } from '@discord-react/core';
+import {
+  getMemberListSections,
+  MemberGroupId,
+  type Guild,
+  type MemberListGroup,
+  type MemberListSection,
+} from '@discord-react/core';
 
-export interface MemberSection extends MemberListGroup {
+export interface MemberSection extends MemberListSection {
   title: string;
-
-  /** Where its first person is in the list's rows. */
-  firstRow: number;
 }
 
 const getTitle = (id: string, guild: Guild) => {
@@ -21,14 +24,5 @@ const getTitle = (id: string, guild: Guild) => {
 };
 
 export const getSections = (groups: MemberListGroup[], guild: Guild): MemberSection[] => {
-  // Every group has a row for its header.
-  let nextRow = 0;
-
-  return groups.map(({ id, count }) => {
-    const firstRow = nextRow + 1;
-
-    nextRow = firstRow + count;
-
-    return { id, count, firstRow, title: getTitle(id, guild) };
-  });
+  return getMemberListSections(groups).map((section) => ({ ...section, title: getTitle(section.id, guild) }));
 };

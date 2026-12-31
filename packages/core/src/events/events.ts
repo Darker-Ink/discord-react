@@ -22,6 +22,11 @@ export interface ClientEvents {
   /** Shows a server the way someone with only these roles sees it. Null goes back to the user's own. */
   VIEWED_ROLES_CHANGE: { guildId: string; roleIds: string[] | null };
 
+  /** When the user was last here. Null when they're back. */
+  IDLE_CHANGE: { idleSince: number | null };
+
+  AFK_CHANGE: { isAfk: boolean };
+
   /** The user isn't in the thread anymore. */
   THREAD_LEAVE: { channelId: string };
 
