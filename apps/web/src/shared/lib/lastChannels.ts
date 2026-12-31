@@ -1,0 +1,17 @@
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { createStore } from 'zustand/vanilla';
+import { DIRECT_MESSAGES } from './routes';
+
+/** Server id (or `DIRECT_MESSAGES`) to the channel that was open there last. */
+const store = createStore<Record<string, string>>()(
+  persist(() => ({}), {
+    name: 'discord-react:last-channels',
+    storage: createJSONStorage(() => localStorage),
+  }),
+);
+
+export const getLastChannel = (guildId: string | null) => store.getState()[guildId ?? DIRECT_MESSAGES];
+
+export const setLastChannel = (guildId: string | null, channelId: string) => {
+  store.setState({ [guildId ?? DIRECT_MESSAGES]: channelId });
+};

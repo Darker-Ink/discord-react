@@ -41,6 +41,7 @@ import type {
 } from './MenuItems';
 import type { MenuItemDomProps } from './useMenuNavigator';
 import styles from './Menu.module.css';
+import { CDN_URL } from '../utils/cdn';
 
 export const MENU_COLOR_CLASSES: Record<MenuItemColor, string> = {
   default: styles.colorDefault,
@@ -95,7 +96,7 @@ const EMOJI_IMAGE_SIZES = [16, 20, 22, 24, 28, 32, 40, 44, 48, 56, 60, 64, 80, 9
 const getEmojiURL = (id: string, animated: boolean, size: number) => {
   const wanted = size * (typeof window !== 'undefined' ? (window.devicePixelRatio ?? 1) : 1);
   const cdnSize = EMOJI_IMAGE_SIZES.find((value) => value >= wanted) ?? EMOJI_IMAGE_SIZES.at(-1);
-  return `https://cdn.discordapp.com/emojis/${id}.webp?size=${cdnSize}${animated ? '&animated=true' : ''}`;
+  return `${CDN_URL}/emojis/${id}.webp?size=${cdnSize}${animated ? '&animated=true' : ''}`;
 };
 
 const LeadingAccessory = ({ accessory, isFocused }: { accessory: MenuLeadingAccessory; isFocused: boolean }) => {

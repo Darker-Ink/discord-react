@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { StatusType } from '@discord-mana/components';
+import { CDN_URL, type StatusType } from '@discord-mana/components';
 import type { UserProfileResolvers } from '../UserProfile/resolvers';
 import type { GuildProfileResolvers } from '../GuildProfile/resolvers';
 import type { LinkEmbedResolvers } from '../CodedLinks/types';
@@ -175,7 +175,7 @@ MessageResolversContext.displayName = 'MessageResolversContext';
 
 export const useMessageResolvers = () => useContext(MessageResolversContext);
 
-export const CDN_URL = 'https://cdn.discordapp.com';
+export { CDN_URL };
 
 // The CDN serves these sizes; the client rounds requests (times the device pixel ratio) up to one of them.
 const IMAGE_SIZES = [

@@ -1,0 +1,137 @@
+import { encodeProperties, type ClientProperties } from '@core/clientProperties';
+import { API_VERSION, type Endpoints } from '@core/endpoints';
+import { APIError, type APIErrorBody } from './apiError';
+import { getCaptchaChallenge, getCaptchaHeaders, type CaptchaHandler } from './captcha';
+import { createRateLimits } from './rateLimits';
+
+const MAX_ATTEMPTS = 5;
+
+/** Waits longer than this fail instead, so the user sees what's going on. */
+const LONGEST_WAIT = 60;
+
+export type Query = Record<string, string | number | boolean | undefined>;
+
+export interface RequestOptions {
+  query?: Query;
+
+  /** Sent as JSON. */
+  body?: unknown;
+
+  headers?: Record<string, string>;
+
+  /** For requests before there's an account, like the login. */
+  withoutToken?: boolean;
+
+  signal?: AbortSignal;
+}
+
+export interface RestOptions {
+  endpoints: Endpoints;
+  getProperties: () => ClientProperties;
+  getToken: () => string | null;
+
+  /** Without it, captchas fail the request. */
+  onCaptcha?: CaptchaHandler;
+}
+
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+const toSearch = (query: Query) => {
+  const entries = Object.entries(query).filter(([, value]) => value !== undefined);
+
+  return entries.length > 0 ? `?${new URLSearchParams(entries.map(([name, value]) => [name, String(value)]))}` : '';
+};
+
+const parseBody = async (response: Response): Promise<unknown> => {
+  const text = await response.text();
+
+  try {
+    return text === '' ? undefined : JSON.parse(text);
+  } catch {
+    // Proxies in front of Discord answer with HTML.
+    return undefined;
+  }
+};
+
+export const createRest = ({ endpoints, getProperties, getToken, onCaptcha }: RestOptions) => {
+  const rateLimits = createRateLimits();
+
+  const createHeaders = ({ body, headers, withoutToken }: RequestOptions) => {
+    const properties = getProperties();
+    const token = withoutToken ? null : getToken();
+
+    return {
+      'X-Super-Properties': encodeProperties(properties),
+      'X-Discord-Locale': properties.system_locale,
+      'X-Discord-Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone,
+      ...(token && { Authorization: token }),
+      ...(body !== undefined && { 'Content-Type': 'application/json' }),
+      ...headers,
+    };
+  };
+
+  const send = async <Result>(
+    method: Method,
+    path: string,
+    options: RequestOptions,
+    attempt: number,
+  ): Promise<Result> => {
+    await rateLimits.wait(method, path);
+
+    const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query ?? {})}`, {
+      method,
+      headers: createHeaders(options),
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      signal: options.signal,
+    });
+
+    const body = await parseBody(response);
+
+    if (response.ok) {
+      return body as Result;
+    }
+
+    const error = new APIError(response.status, (body ?? {}) as APIErrorBody);
+
+    if (attempt >= MAX_ATTEMPTS) {
+      throw error;
+    }
+
+    if (response.status === 429) {
+      const seconds = Number(error.body.retry_after ?? response.headers.get('Retry-After') ?? 1);
+
+      if (seconds > LONGEST_WAIT) {
+        throw error;
+      }
+
+      rateLimits.block(method, path, seconds, error.body.global === true);
+
+      return send(method, path, options, attempt + 1);
+    }
+
+    const challenge = getCaptchaChallenge(response.status, error.body);
+    const solution = challenge && (await onCaptcha?.(challenge));
+
+    if (challenge && solution) {
+      const headers = { ...options.headers, ...getCaptchaHeaders(challenge, solution) };
+
+      return send(method, path, { ...options, headers }, attempt + 1);
+    }
+
+    throw error;
+  };
+
+  const createMethod = (method: Method) => {
+    return <Result = void>(path: string, options: RequestOptions = {}) => send<Result>(method, path, options, 1);
+  };
+
+  return {
+    get: createMethod('GET'),
+    post: createMethod('POST'),
+    put: createMethod('PUT'),
+    patch: createMethod('PATCH'),
+    delete: createMethod('DELETE'),
+  };
+};
+
+export type Rest = ReturnType<typeof createRest>;

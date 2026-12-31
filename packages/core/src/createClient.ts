@@ -1,27 +1,56 @@
+import { createActions } from '@core/actions';
 import type { ClientProperties } from '@core/clientProperties';
 import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
-import { createCurrentUserStore } from '@core/stores';
+import { createGateway } from '@core/gateway';
+import { createRest, type CaptchaHandler } from '@core/rest';
+import { createStores } from '@core/stores';
 
 export interface ClientOptions {
   getProperties: () => ClientProperties;
+
+  /** Shows a captcha to the user when Discord asks for one. */
+  onCaptcha?: CaptchaHandler;
 
   /** Overrides for a test server. */
   endpoints?: Partial<Endpoints>;
 }
 
-export const createClient = ({ getProperties, endpoints }: ClientOptions) => {
+export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }: ClientOptions) => {
+  const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
+  const stores = createStores(dispatcher);
 
-  const stores = {
-    currentUser: createCurrentUserStore(dispatcher),
-  };
+  const rest = createRest({
+    endpoints,
+    getProperties,
+    getToken: () => stores.session.getState().token,
+    onCaptcha,
+  });
+
+  const gateway = createGateway({
+    endpoints,
+    getProperties,
+    dispatcher,
+    onInvalidToken: () => actions.auth.end(),
+  });
+
+  const actions = createActions({ rest, gateway, dispatcher, stores });
+
+  dispatcher.subscribe('READY', ({ newToken: token }) => {
+    if (token) {
+      dispatcher.dispatch('LOGIN', { token });
+    }
+  });
 
   return {
     ...dispatcher,
+    ...actions,
     getProperties,
-    endpoints: { ...DISCORD_ENDPOINTS, ...endpoints },
+    endpoints,
     stores,
+    rest,
+    gateway,
   };
 };
 

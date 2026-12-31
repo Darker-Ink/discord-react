@@ -1,0 +1,186 @@
+import { AllowedMentionsTypes, MessageType } from 'discord-api-types/v10';
+import type { HistoryPosition, ReactionEmoji } from '@core/events';
+import { createSnowflake } from '@core/lib';
+import type { Message, User } from '@core/types';
+import type { ActionContext } from './context';
+
+const PAGE_SIZE = 50;
+
+export interface OutgoingMessage {
+  content: string;
+  reply?: { message: Message; mention: boolean };
+}
+
+const toEmojiPath = ({ id, name }: ReactionEmoji) => encodeURIComponent(id ? `${name}:${id}` : (name ?? ''));
+
+const createPendingMessage = (channelId: string, author: User, { content, reply }: OutgoingMessage): Message => {
+  const nonce = createSnowflake();
+
+  return {
+    id: nonce,
+    nonce,
+    channel_id: channelId,
+    author,
+    content,
+    type: reply ? MessageType.Reply : MessageType.Default,
+    timestamp: new Date().toISOString(),
+    edited_timestamp: null,
+    tts: false,
+    pinned: false,
+    mention_everyone: false,
+    mentions: reply?.mention ? [reply.message.author] : [],
+    mention_roles: [],
+    attachments: [],
+    embeds: [],
+    components: [],
+    sendState: 'sending',
+    ...(reply && {
+      message_reference: { type: 0, channel_id: channelId, message_id: reply.message.id },
+      referenced_message: reply.message,
+    }),
+  };
+};
+
+const toBody = ({ content, nonce, message_reference: reference, mentions }: Message) => ({
+  content,
+  nonce,
+  tts: false,
+  flags: 0,
+  ...(reference && {
+    message_reference: reference,
+    allowed_mentions: {
+      parse: Object.values(AllowedMentionsTypes),
+      replied_user: mentions.length > 0,
+    },
+  }),
+});
+
+/** Runs what's added for a key one after the other, so messages arrive in the order they were sent. */
+const createQueues = () => {
+  const queues = new Map<string, Promise<void>>();
+
+  return (key: string, run: () => Promise<void>) => {
+    const next = (queues.get(key) ?? Promise.resolve()).then(run);
+
+    queues.set(key, next);
+
+    return next;
+  };
+};
+
+export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext) => {
+  const addToQueue = createQueues();
+
+  const load = async (channelId: string, position: HistoryPosition, messageId?: string) => {
+    if (stores.messages.getState().histories[channelId]?.isLoading) {
+      return;
+    }
+
+    dispatcher.dispatch('MESSAGES_LOAD_START', { channelId });
+
+    try {
+      const messages = await rest.get<Message[]>(`/channels/${channelId}/messages`, {
+        query: { limit: PAGE_SIZE, ...(position !== 'latest' && { [position]: messageId }) },
+      });
+
+      dispatcher.dispatch('MESSAGES_LOADED', {
+        channelId,
+        messages: messages.toReversed(),
+        position,
+        isComplete: messages.length < PAGE_SIZE,
+      });
+    } catch {
+      dispatcher.dispatch('MESSAGES_LOAD_FAILED', { channelId });
+    }
+  };
+
+  const isPending = (channelId: string, nonce: string) => {
+    return stores.messages.getState().histories[channelId]?.messages.some(({ id }) => id === nonce) ?? false;
+  };
+
+  const deliver = async (pending: Message) => {
+    const { channel_id: channelId, id: nonce } = pending;
+
+    try {
+      const message = await rest.post<Message>(`/channels/${channelId}/messages`, { body: toBody(pending) });
+
+      // The gateway usually does this, unless it's reconnecting.
+      if (isPending(channelId, nonce)) {
+        dispatcher.dispatch('MESSAGE_CREATE', message);
+      }
+    } catch {
+      dispatcher.dispatch('MESSAGE_SEND_FAILED', { channelId, nonce });
+    }
+  };
+
+  const send = (channelId: string, outgoing: OutgoingMessage) => {
+    const author = stores.currentUser.getState().user;
+
+    if (!author) {
+      return;
+    }
+
+    const pending = createPendingMessage(channelId, author, outgoing);
+
+    dispatcher.dispatch('MESSAGE_SEND_START', pending);
+    void addToQueue(channelId, () => deliver(pending));
+  };
+
+  /** Removes a message that was never sent. */
+  const discard = ({ channel_id: channelId, id }: Message) => {
+    dispatcher.dispatch('MESSAGE_DELETE', { channel_id: channelId, id });
+  };
+
+  const changeReaction = async (
+    message: Message,
+    emoji: ReactionEmoji,
+    [change, revert]:
+      ['MESSAGE_REACTION_ADD', 'MESSAGE_REACTION_REMOVE'] | ['MESSAGE_REACTION_REMOVE', 'MESSAGE_REACTION_ADD'],
+  ) => {
+    const { channel_id: channelId, id: messageId } = message;
+    const userId = stores.currentUser.getState().user?.id ?? '';
+    const payload = { channel_id: channelId, message_id: messageId, user_id: userId, emoji };
+    const path = `/channels/${channelId}/messages/${messageId}/reactions/${toEmojiPath(emoji)}/@me`;
+
+    dispatcher.dispatch(change, payload);
+
+    try {
+      await (change === 'MESSAGE_REACTION_ADD' ? rest.put(path) : rest.delete(path));
+    } catch {
+      dispatcher.dispatch(revert, payload);
+    }
+  };
+
+  return {
+    /** `messageId` is where to continue from. It isn't used for the latest messages. */
+    load,
+
+    send,
+    discard,
+
+    retry: (message: Message) => {
+      discard(message);
+
+      send(message.channel_id, {
+        content: message.content,
+        reply: message.referenced_message
+          ? { message: message.referenced_message, mention: message.mentions.length > 0 }
+          : undefined,
+      });
+    },
+
+    edit: ({ channel_id: channelId, id }: Message, content: string) => {
+      return rest.patch(`/channels/${channelId}/messages/${id}`, { body: { content } });
+    },
+
+    delete: ({ channel_id: channelId, id }: Message) => rest.delete(`/channels/${channelId}/messages/${id}`),
+
+    addReaction: (message: Message, emoji: ReactionEmoji) => {
+      return changeReaction(message, emoji, ['MESSAGE_REACTION_ADD', 'MESSAGE_REACTION_REMOVE']);
+    },
+
+    removeReaction: (message: Message, emoji: ReactionEmoji) => {
+      return changeReaction(message, emoji, ['MESSAGE_REACTION_REMOVE', 'MESSAGE_REACTION_ADD']);
+    },
+  };
+};

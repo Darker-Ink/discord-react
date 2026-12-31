@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Clickable, Text, tokens, useManaContext } from '@discord-mana/components';
+import { CDN_URL, Clickable, Text, tokens, useManaContext } from '@discord-mana/components';
 import { ArrowAngleRightUpIcon, ChevronSmallRightIcon } from '@discord-mana/icons';
 import { formatRelativeDate } from '../formatTimestamp';
 import { useMessageActions } from '../MessageComponents/MessageActions';
@@ -72,7 +72,7 @@ const ForwardFooter = ({
       origin = {
         label: guild.name,
         iconUrl:
-          guild.icon != null ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.webp?size=16` : undefined,
+          guild.icon != null ? `${CDN_URL}/icons/${guild.id}/${guild.icon}.webp?size=16` : undefined,
       };
   }
   if (origin == null) return null;

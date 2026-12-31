@@ -11,6 +11,7 @@
   "dependencies": {
     "discord-api-types": "^0.38.65",
     "discord-protos": "^1.2.456",
+    "fflate": "^0.8.4",
     "zustand": "catalog:"
   }
 }

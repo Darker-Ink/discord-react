@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { Clickable } from '../Clickable';
 import { tokens } from '../tokens';
 import { Tooltip, type TooltipPosition } from '../Tooltip';
+import { CDN_URL } from '../utils/cdn';
 import styles from './GuildIcon.module.css';
 
 export const GuildIconSizes = {
@@ -56,8 +57,6 @@ export const getGuildAcronym = (name: string | null | undefined) =>
         .replace(/\s/g, '')
     : '';
 
-const CDN_ORIGIN = 'https://cdn.discordapp.com';
-
 /** The CDN URL of a guild's icon (animated icons only when `canAnimate`), or null without one. */
 export const getGuildIconURL = ({
   id,
@@ -72,7 +71,7 @@ export const getGuildIconURL = ({
 }) => {
   if (icon == null) return null;
   const format = canAnimate && icon.startsWith('a_') ? 'gif' : 'webp';
-  return `${CDN_ORIGIN}/icons/${id}/${icon}.${format}?size=${size}`;
+  return `${CDN_URL}/icons/${id}/${icon}.${format}?size=${size}`;
 };
 
 const toBackgroundImage = (url: string | null | undefined) => (url == null || url === '' ? 'none' : `url(${url})`);

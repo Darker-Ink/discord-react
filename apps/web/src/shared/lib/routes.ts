@@ -1,0 +1,12 @@
+/** Takes the place of the server id in the address of direct messages. */
+export const DIRECT_MESSAGES = '@me';
+
+export const LOGIN_PATH = '/login';
+export const SETTINGS_PATH = '/settings';
+
+export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';
+
+/** `guildId` can be `DIRECT_MESSAGES`. */
+export const getChannelPath = (guildId: string | null | undefined, channelId?: string | null, messageId?: string) => {
+  return ['/channels', guildId ?? DIRECT_MESSAGES, channelId, messageId].filter(Boolean).join('/');
+};

@@ -1,0 +1,33 @@
+const DISCORD_EPOCH = 1_420_070_400_000;
+const DAY = 24 * 60 * 60 * 1000;
+
+let increment = 0n;
+
+export const compareSnowflakes = (a: string, b: string) => {
+  // Longer ids are bigger, so this is faster than parsing them.
+  if (a.length !== b.length) {
+    return a.length - b.length;
+  }
+
+  if (a === b) {
+    return 0;
+  }
+
+  return a > b ? 1 : -1;
+};
+
+/** Missing ids count as the oldest. */
+export const isNewer = (id: string | null | undefined, than: string | null | undefined) => {
+  return compareSnowflakes(id ?? '0', than ?? '0') > 0;
+};
+
+export const getSnowflakeTime = (id: string) => Number(BigInt(id) >> 22n) + DISCORD_EPOCH;
+
+/** For nonces. Discord's client makes them the same way. */
+export const createSnowflake = (time = Date.now()) => {
+  increment = (increment + 1n) & 0xfffn;
+
+  return String((BigInt(time - DISCORD_EPOCH) << 22n) | increment);
+};
+
+export const getDaysSinceEpoch = (time = Date.now()) => Math.floor((time - DISCORD_EPOCH) / DAY);

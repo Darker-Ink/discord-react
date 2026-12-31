@@ -1,15 +1,15 @@
-import type { APIUser } from 'discord-api-types/v10';
+import type { User } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 export interface CurrentUserState {
-  user: APIUser | null;
+  user: User | null;
 }
 
 export const createCurrentUserStore = createEventStore<CurrentUserState>({
   initialState: { user: null },
   handlers: {
     READY: (_state, { user }) => ({ user }),
-    USER_UPDATE: (_state, user) => ({ user }),
+    USER_UPDATE: ({ user: known }, user) => ({ user: { ...known, ...user } }),
     LOGOUT: () => ({ user: null }),
   },
 });

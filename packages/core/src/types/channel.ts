@@ -1,0 +1,40 @@
+import type { APIOverwrite, APIThreadMember, APIThreadMetadata, ChannelType } from 'discord-api-types/v10';
+
+/** Every kind of channel in one flat type. */
+export interface Channel {
+  id: string;
+  type: ChannelType;
+
+  /** Missing for DMs and group DMs. */
+  guild_id?: string;
+
+  name?: string | null;
+  parent_id?: string | null;
+  position?: number;
+  permission_overwrites?: APIOverwrite[];
+  topic?: string | null;
+  nsfw?: boolean;
+  flags?: number;
+  last_message_id?: string | null;
+  last_pin_timestamp?: string | null;
+  rate_limit_per_user?: number;
+  user_limit?: number;
+
+  /** The other people in a DM or group DM. */
+  recipient_ids?: string[];
+
+  /** Group DMs only. */
+  icon?: string | null;
+
+  owner_id?: string;
+  nicks?: Record<string, string>;
+
+  is_message_request?: boolean;
+  is_spam?: boolean;
+
+  /** Threads only. */
+  thread_metadata?: APIThreadMetadata;
+
+  member?: APIThreadMember;
+  message_count?: number;
+}

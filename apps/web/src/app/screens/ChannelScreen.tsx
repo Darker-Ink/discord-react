@@ -1,0 +1,39 @@
+import { isTextBased, isVocal } from '@discord-react/core';
+import { useEffect } from 'react';
+import { Redirect } from 'wouter';
+import { ChatView } from '@/features/chat';
+import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
+import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { useChannel } from '@/shared/hooks/useEntities';
+import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
+import { getChannelPath } from '@/shared/lib/routes';
+
+/** The channel to open when the address only has the server. */
+const useFirstChannel = (guildId: string | null) => {
+  const channels = useChannelGroups(guildId).flatMap((group) => group.channels);
+  const lastId = getLastChannel(guildId);
+
+  return (
+    channels.find(({ id }) => id === lastId) ?? channels.find((channel) => isTextBased(channel) && !isVocal(channel))
+  );
+};
+
+/** What's next to the channel list. */
+export const ChannelScreen = () => {
+  const { guildId, channelId, messageId } = useCurrentRoute();
+  const channel = useChannel(channelId);
+  const first = useFirstChannel(guildId);
+  const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId;
+
+  useEffect(() => {
+    if (isOpen && channelId) {
+      setLastChannel(guildId, channelId);
+    }
+  }, [isOpen, guildId, channelId]);
+
+  if (isOpen) {
+    return <ChatView key={channel.id} channelId={channel.id} messageId={messageId} />;
+  }
+
+  return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;
+};

@@ -1,14 +1,31 @@
-import type { GatewayDispatchPayload } from 'discord-api-types/v10';
+import type { ConnectionState } from '@core/gateway';
+import type { Message } from '@core/types';
 import type { Dispatcher } from './dispatcher';
+import type { GatewayEvents } from './gatewayEvents';
+
+/** Which part of a channel's history was loaded. */
+export type HistoryPosition = 'latest' | 'before' | 'after' | 'around';
 
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
 export interface ClientEvents {
-  LOGOUT: void;
-}
+  /** The token is new or was read from storage. */
+  LOGIN: { token: string };
 
-export type GatewayEvents = {
-  [Payload in GatewayDispatchPayload as `${Payload['t']}`]: Payload['d'];
-};
+  LOGOUT: void;
+
+  CONNECTION_STATE_CHANGE: { state: ConnectionState };
+
+  MESSAGES_LOAD_START: { channelId: string };
+  MESSAGES_LOAD_FAILED: { channelId: string };
+
+  /** Newest message last. */
+  MESSAGES_LOADED: { channelId: string; messages: Message[]; position: HistoryPosition; isComplete: boolean };
+
+  /** The message is shown before Discord has it, with a nonce as its id. */
+  MESSAGE_SEND_START: Message;
+
+  MESSAGE_SEND_FAILED: { channelId: string; nonce: string };
+}
 
 export type AppEvents = GatewayEvents & ClientEvents;
 

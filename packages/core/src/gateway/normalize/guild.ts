@@ -1,0 +1,36 @@
+import type { Channel, Guild, Member, Presence, User } from '@core/types';
+import { keyById } from '@core/lib';
+import { getUsers, toChannel, toMember, toPresence } from './entities';
+import type { RawGuild, RawMember } from './rawTypes';
+
+/** A server with everything that came with it. The stores each take their part. */
+export interface GuildBundle {
+  guild: Guild;
+
+  /** Threads are in here too. */
+  channels: Channel[];
+
+  members: Member[];
+  presences: Presence[];
+  users: User[];
+}
+
+export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): GuildBundle => {
+  const members = [...(raw.members ?? []), ...mergedMembers];
+
+  return {
+    guild: {
+      ...raw.properties,
+      joined_at: raw.joined_at,
+      member_count: raw.member_count,
+      roles: keyById(raw.roles),
+      emojis: raw.emojis,
+      stickers: raw.stickers,
+    },
+
+    channels: [...raw.channels, ...(raw.threads ?? [])].map((channel) => toChannel(channel, raw.id)),
+    members: members.map(toMember),
+    presences: (raw.presences ?? []).map((presence) => ({ ...toPresence(presence), guild_id: raw.id })),
+    users: getUsers(members),
+  };
+};

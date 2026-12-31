@@ -1,3 +1,4 @@
+import { MEDIA_PROXY_URL } from '@discord-mana/components';
 import { CDN_URL, getImageSize } from '../MessageComponents/resolvers';
 import type { APIApplicationAsset, APIAvatarDecorationData, APIGameMedia } from './types';
 
@@ -89,8 +90,6 @@ export interface ActivityAssetURLOptions {
   /** Pixel width and height the client asks for (Twitch previews need both). */
   size: [number, number];
 }
-
-const MEDIA_PROXY_URL = 'https://media.discordapp.net';
 
 /**
  * An activity image like the client resolves it: `spotify:`, `twitch:` and `youtube:` ids, `mp:` media proxy

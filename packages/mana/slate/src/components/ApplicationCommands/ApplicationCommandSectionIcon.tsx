@@ -1,6 +1,6 @@
 import { useCallback, useState, type HTMLAttributes } from 'react';
 import clsx from 'clsx';
-import { Mask, MaskIDs } from '@discord-mana/components';
+import { CDN_URL, Mask, MaskIDs } from '@discord-mana/components';
 import { ClockIcon, SlashBoxIcon } from '@discord-mana/icons';
 import { getDefaultAvatarURL } from '@discord-mana/messages';
 import {
@@ -13,7 +13,6 @@ import { useEditorContext } from '../../core/context';
 import applicationIconStyles from './ApplicationIcon.module.css';
 import builtInStyles from './BuiltInSectionIcon.module.css';
 
-const CDN_URL = 'https://cdn.discordapp.com';
 
 /** An application's icon like the client picks it: its bot's avatar first, then the application's icon. */
 export const getApplicationCommandIconURL = (application: APIApplicationCommandApplication, size: number) => {

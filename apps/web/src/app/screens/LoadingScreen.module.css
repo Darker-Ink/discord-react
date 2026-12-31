@@ -1,0 +1,6 @@
+.screen {
+  display: grid;
+  place-content: center;
+  height: 100vh;
+  background: var(--background-base-lowest);
+}

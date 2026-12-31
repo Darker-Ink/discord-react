@@ -1,0 +1,69 @@
+import type { PartialUser, User } from '@core/types';
+import { createEventStore } from './createEventStore';
+
+export interface UsersState {
+  users: Record<string, User>;
+}
+
+const isUser = (user: PartialUser): user is User => user.username !== undefined;
+
+/** Keeps the fields that a partial user doesn't have. */
+const mergeUsers = ({ users }: UsersState, incoming: Iterable<PartialUser | undefined>): Partial<UsersState> => {
+  const merged = { ...users };
+
+  for (const user of incoming) {
+    if (!user) {
+      continue;
+    }
+
+    const known = merged[user.id];
+
+    if (known || isUser(user)) {
+      merged[user.id] = { ...known, ...user } as User;
+    }
+  }
+
+  return { users: merged };
+};
+
+/** Everyone the client has seen. */
+export const createUsersStore = createEventStore<UsersState>({
+  initialState: { users: {} },
+  handlers: {
+    READY: (_state, { users }) => mergeUsers({ users: {} }, users),
+    READY_SUPPLEMENTAL: (state, { users }) => mergeUsers(state, users),
+    USER_UPDATE: (state, user) => mergeUsers(state, [user]),
+    PRESENCE_UPDATE: (state, { user }) => mergeUsers(state, [user]),
+    RELATIONSHIP_ADD: (state, { user }) => mergeUsers(state, [user]),
+
+    GUILD_CREATE: (state, { users }) => mergeUsers(state, users),
+    GUILD_MEMBER_ADD: (state, { user }) => mergeUsers(state, [user]),
+    GUILD_MEMBER_UPDATE: (state, { user }) => mergeUsers(state, [user]),
+
+    GUILD_MEMBERS_CHUNK: (state, { members }) => {
+      return mergeUsers(
+        state,
+        members.map(({ user }) => user),
+      );
+    },
+
+    CHANNEL_CREATE: (state, { recipients = [] }) => mergeUsers(state, recipients),
+    CHANNEL_RECIPIENT_ADD: (state, { user }) => mergeUsers(state, [user]),
+    TYPING_START: (state, { member }) => mergeUsers(state, [member?.user]),
+
+    MESSAGE_CREATE: (state, { author, mentions, webhook_id: webhookId }) => {
+      return mergeUsers(state, webhookId ? mentions : [author, ...mentions]);
+    },
+
+    MESSAGES_LOADED: (state, { messages }) => {
+      return mergeUsers(
+        state,
+        messages.flatMap(({ author, mentions, webhook_id: webhookId }) =>
+          webhookId ? mentions : [author, ...mentions],
+        ),
+      );
+    },
+
+    LOGOUT: () => ({ users: {} }),
+  },
+});

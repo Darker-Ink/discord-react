@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import {
+  CDN_URL,
   Avatar,
   AvatarSizes,
   BaseModal,
@@ -188,7 +189,7 @@ export const InteractionModal = ({
   const iconURL =
     application.icon_url ??
     (application.icon != null
-      ? `https://cdn.discordapp.com/app-icons/${application.id}/${application.icon}.webp?size=${APP_ICON_SIZE * 2}`
+      ? `${CDN_URL}/app-icons/${application.id}/${application.icon}.webp?size=${APP_ICON_SIZE * 2}`
       : resolver.avatarURL(
           { id: application.id, username: application.name, discriminator: '0000', bot: true },
           APP_ICON_SIZE,

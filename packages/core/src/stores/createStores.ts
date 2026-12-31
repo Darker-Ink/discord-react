@@ -1,0 +1,53 @@
+import type { AppDispatcher } from '@core/events';
+import { createChannelsStore } from './channels';
+import { createCurrentUserStore } from './currentUser';
+import { createGuildsStore } from './guilds';
+import { createGuildSettingsStore } from './guildSettings';
+import { createGuildUnreadsStore } from './guildUnreads';
+import { createMembersStore } from './members';
+import { createMessagesStore } from './messages';
+import { createPresencesStore } from './presences';
+import { createReadStatesStore } from './readStates';
+import { createRelationshipsStore } from './relationships';
+import { createSessionStore } from './session';
+import { createTypingStore } from './typing';
+import { createUsersStore } from './users';
+import { createUserSettingsStore } from './userSettings';
+
+/** The order matters: stores that read others come after them, so they see an event's changes. */
+export const createStores = (dispatcher: AppDispatcher) => {
+  const independent = {
+    currentUser: createCurrentUserStore(dispatcher),
+    users: createUsersStore(dispatcher),
+    relationships: createRelationshipsStore(dispatcher),
+    presences: createPresencesStore(dispatcher),
+    guilds: createGuildsStore(dispatcher),
+    members: createMembersStore(dispatcher),
+    channels: createChannelsStore(dispatcher),
+    guildSettings: createGuildSettingsStore(dispatcher),
+    userSettings: createUserSettingsStore(dispatcher),
+    typing: createTypingStore(dispatcher),
+  };
+
+  const readStates = createReadStatesStore(dispatcher, independent);
+
+  return {
+    ...independent,
+    readStates,
+    messages: createMessagesStore(dispatcher, independent),
+
+    guildUnreads: createGuildUnreadsStore({
+      currentUser: independent.currentUser,
+      guilds: independent.guilds,
+      members: independent.members,
+      channels: independent.channels,
+      guildSettings: independent.guildSettings,
+      readStates,
+    }),
+
+    // Last, so everything is there when it says the client is ready.
+    session: createSessionStore(dispatcher),
+  };
+};
+
+export type Stores = ReturnType<typeof createStores>;
