@@ -1,19 +1,19 @@
-import { getGuildPermissions } from '@discord-react/core';
 import { useMemo } from 'react';
-import { useCurrentUser, useGuild, useMember } from './useEntities';
+import { client } from '@/shared/lib/client';
+import { useAccess } from './useAccess';
 
 /** Checks what the user can do in a server, before the channels change it. */
 export const useGuildPermissions = (guildId: string) => {
-  const guild = useGuild(guildId);
-  const userId = useCurrentUser()?.id ?? '';
-  const member = useMember(guildId, userId);
+  const access = useAccess(guildId);
 
   return useMemo(() => {
-    const permissions = guild ? getGuildPermissions(guild, member, userId) : 0n;
+    const permissions = client.permissions.getGuild(guildId);
 
     return {
       can: (permission: bigint) => (permissions & permission) === permission,
       canAny: (...options: bigint[]) => options.some((permission) => (permissions & permission) === permission),
     };
-  }, [guild, member, userId]);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the rest is only a reason to look it up again.
+  }, [guildId, access]);
 };

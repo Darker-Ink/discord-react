@@ -1,43 +1,23 @@
 import { OverwriteType, type APIOverwrite } from 'discord-api-types/v10';
-import { Permissions } from '@core/constants';
-import { isVocal } from '@core/lib';
+import { ChannelFlags, Permissions } from '@core/constants';
+import { hasChannelFlag, isVocal } from '@core/lib';
 import type { Channel, Guild, Member } from '@core/types';
-
-const ALL = Object.values(Permissions).reduce((all, bit) => all | bit, 0n);
-
-/** What's left while someone is timed out. */
-const TIMED_OUT = Permissions.ViewChannel | Permissions.ReadMessageHistory;
-
-const isTimedOut = ({ communication_disabled_until: until }: Member) =>
-  Boolean(until) && Date.parse(until!) > Date.now();
-
-/** The permissions someone has in a server, before channel overwrites. */
-export const getGuildPermissions = (guild: Guild, member: Member | undefined, userId: string) => {
-  if (guild.owner_id === userId) {
-    return ALL;
-  }
-
-  // The @everyone role has the server's id.
-  const roleIds = [guild.id, ...(member?.roles ?? [])];
-  const permissions = roleIds.reduce((all, id) => all | BigInt(guild.roles[id]?.permissions ?? 0), 0n);
-
-  return permissions & Permissions.Administrator ? ALL : permissions;
-};
+import { ALL_PERMISSIONS, getRolePermissions, limitPermissions, type PermissionOptions } from './guildPermissions';
 
 interface Subject {
   guild: Guild;
   member: Member | undefined;
   userId: string;
+  isViewingAsRoles?: boolean;
 }
 
-const calculate = (channel: Channel, { guild, member, userId }: Subject) => {
-  const base = getGuildPermissions(guild, member, userId);
+const calculate = (overwrites: APIOverwrite[], { guild, member, userId, ...options }: Subject) => {
+  const base = getRolePermissions(guild, member, userId, options);
 
-  if (base === ALL) {
-    return ALL;
+  if (base === ALL_PERMISSIONS) {
+    return base;
   }
 
-  const overwrites = channel.permission_overwrites ?? [];
   const everyone = overwrites.filter(({ id }) => id === guild.id);
   const roles = overwrites.filter(({ id, type }) => type === OverwriteType.Role && member?.roles.includes(id));
   const user = overwrites.filter(({ id, type }) => type === OverwriteType.Member && id === userId);
@@ -52,37 +32,60 @@ const calculate = (channel: Channel, { guild, member, userId }: Subject) => {
 };
 
 /**
- * Unreads check every channel for every message. The overwrites stay the same object while other parts of a channel
- * change, so they're the key.
+ * Unreads check every channel of a server. The overwrites stay the same object while other parts of a channel change, so
+ * they're the key.
  */
 const cache = new WeakMap<APIOverwrite[], Subject & { permissions: bigint }>();
 
-const calculateOnce = (channel: Channel, subject: Subject) => {
-  const { permission_overwrites: overwrites } = channel;
-  const cached = overwrites && cache.get(overwrites);
+const calculateOnce = (overwrites: APIOverwrite[] | undefined, subject: Subject) => {
+  if (!overwrites) {
+    return calculate([], subject);
+  }
 
-  if (cached?.guild === subject.guild && cached.member === subject.member && cached.userId === subject.userId) {
+  const cached = cache.get(overwrites);
+
+  if (
+    cached?.guild === subject.guild &&
+    cached.member === subject.member &&
+    cached.userId === subject.userId &&
+    cached.isViewingAsRoles === subject.isViewingAsRoles
+  ) {
     return cached.permissions;
   }
 
-  const permissions = calculate(channel, subject);
+  const permissions = calculate(overwrites, subject);
 
-  if (overwrites) {
-    cache.set(overwrites, { ...subject, permissions });
-  }
+  cache.set(overwrites, { ...subject, permissions });
 
   return permissions;
 };
 
-/** For threads, pass the channel they're in. */
-export const getChannelPermissions = (guild: Guild, channel: Channel, member: Member | undefined, userId: string) => {
-  const permissions = calculateOnce(channel, { guild, member, userId });
+/** For threads, use `getThreadPermissions` with what this gives for the channel they're in. */
+export const getChannelPermissions = (
+  guild: Guild,
+  channel: Channel,
+  member: Member | undefined,
+  userId: string,
+  options: PermissionOptions = {},
+) => {
+  if (hasChannelFlag(channel, ChannelFlags.IsScheduledForDeletion)) {
+    return 0n;
+  }
 
-  return member && permissions !== ALL && isTimedOut(member) ? permissions & TIMED_OUT : permissions;
+  const { isViewingAsRoles } = options;
+  const permissions = calculateOnce(channel.permission_overwrites, { guild, member, userId, isViewingAsRoles });
+
+  return limitPermissions(permissions, guild, member, userId, options);
 };
 
-export const canViewChannel = (guild: Guild, channel: Channel, member: Member | undefined, userId: string) => {
-  return Boolean(getChannelPermissions(guild, channel, member, userId) & Permissions.ViewChannel);
+export const canViewChannel = (
+  guild: Guild,
+  channel: Channel,
+  member: Member | undefined,
+  userId: string,
+  options?: PermissionOptions,
+) => {
+  return Boolean(getChannelPermissions(guild, channel, member, userId, options) & Permissions.ViewChannel);
 };
 
 /** Channels that not everyone can see, or join, get a lock on their icon. */

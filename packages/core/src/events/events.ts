@@ -19,6 +19,9 @@ export interface ClientEvents {
   /** `retryAt` is when the next try is, while there's a wait. */
   CONNECTION_STATE_CHANGE: { state: ConnectionState; retryAt?: number };
 
+  /** Shows a server the way someone with only these roles sees it. Null goes back to the user's own. */
+  VIEWED_ROLES_CHANGE: { guildId: string; roleIds: string[] | null };
+
   /** The user isn't in the thread anymore. */
   THREAD_LEAVE: { channelId: string };
 

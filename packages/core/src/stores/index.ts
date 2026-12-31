@@ -16,4 +16,5 @@ export * from './session';
 export * from './typing';
 export * from './users';
 export * from './userSettings';
+export * from './viewedRoles';
 export * from './voiceStates';

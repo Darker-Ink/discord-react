@@ -3,16 +3,16 @@
  * limits. What Discord documents comes from discord-api-types, the rest is here. Numbers that only one file needs, like
  * a delay, stay in that file.
  */
-import { ChannelType, MessageType } from 'discord-api-types/v10';
+import { ChannelType, MessageType, PermissionFlagsBits } from 'discord-api-types/v10';
 
 export {
   ChannelFlags,
   ChannelType,
   GuildFeature,
+  GuildMemberFlags as MemberFlags,
   GuildScheduledEventStatus as ScheduledEventStatus,
   MessageFlags,
   MessageType,
-  PermissionFlagsBits as Permissions,
   ReactionType,
 } from 'discord-api-types/v10';
 
@@ -88,7 +88,7 @@ export const Capabilities = {
   DebounceMessageReactions: 1 << 13,
   PassiveGuildUpdateV2: 1 << 14,
 
-  /** Channels the user can't see arrive without a name and with `HiddenChannelFlag`. */
+  /** Channels the user can't see arrive without a name and with the flag `ChannelObfuscated`. */
   ChannelObfuscation: 1 << 15,
 
   /** Not documented. The web client has it on. */
@@ -97,9 +97,6 @@ export const Capabilities = {
   DebouncePollVotes: 1 << 19,
   DebounceVoiceStates: 1 << 20,
 } as const;
-
-/** The flag of a channel that the user can't see. */
-export const HIDDEN_CHANNEL_FLAG = 1 << 17;
 
 export const CloseCode = {
   /** Our own, for when heartbeats aren't answered. Codes under 2000 would end the session. */
@@ -135,6 +132,9 @@ export const VOCAL_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([
   ChannelType.GuildStageVoice,
 ]);
 
+/** Channels that only have threads in them. */
+export const FORUM_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([ChannelType.GuildForum, ChannelType.GuildMedia]);
+
 /** Channels that show messages when they're opened. */
 export const TEXT_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([
   ...THREAD_TYPES,
@@ -165,6 +165,27 @@ export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([
   MessageType.ThreadStarterMessage,
   MessageType.ContextMenuCommand,
 ]);
+
+// Permissions
+
+export const Permissions = {
+  ...PermissionFlagsBits,
+
+  /** Not in discord-api-types yet. */
+  ManageOfficialMessages: 1n << 53n,
+} as const;
+
+/** In servers that ask moderators for two-factor authentication, these don't work without it. */
+export const ELEVATED_PERMISSIONS =
+  Permissions.KickMembers |
+  Permissions.BanMembers |
+  Permissions.Administrator |
+  Permissions.ManageChannels |
+  Permissions.ManageGuild |
+  Permissions.ManageRoles |
+  Permissions.ManageMessages |
+  Permissions.ManageThreads |
+  Permissions.ModerateMembers;
 
 // Users
 

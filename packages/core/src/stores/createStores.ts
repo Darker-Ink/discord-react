@@ -15,6 +15,7 @@ import { createSessionStore } from './session';
 import { createTypingStore } from './typing';
 import { createUsersStore } from './users';
 import { createUserSettingsStore } from './userSettings';
+import { createViewedRolesStore } from './viewedRoles';
 import { createVoiceStatesStore } from './voiceStates';
 
 /** The order matters: stores that read others come after them, so they see an event's changes. */
@@ -29,6 +30,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     memberLists: createMemberListsStore(dispatcher),
     channels: createChannelsStore(dispatcher),
     guildSettings: createGuildSettingsStore(dispatcher),
+    viewedRoles: createViewedRolesStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
     typing: createTypingStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),

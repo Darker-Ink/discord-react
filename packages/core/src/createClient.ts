@@ -3,6 +3,7 @@ import type { ClientProperties } from '@core/clientProperties';
 import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
 import { createGateway } from '@core/gateway';
+import { createPermissionReader } from '@core/permissions';
 import { createRest, type CaptchaHandler } from '@core/rest';
 import { createStores } from '@core/stores';
 
@@ -52,6 +53,7 @@ export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }:
     getProperties,
     endpoints,
     stores,
+    permissions: createPermissionReader(stores),
     rest,
     gateway,
   };
