@@ -16,6 +16,7 @@ export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';
 export type { MessagePin, OutgoingMessage } from './messages';
+export type { NewCustomStatus, SettableStatus } from './settings';
 export type { ThreadSearch } from './threads';
 
 export const createActions = (context: ActionContext) => {

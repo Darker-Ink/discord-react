@@ -11,7 +11,7 @@ import type {
   Session,
   User,
 } from '@core/types';
-import { decodeUserSettings, type UserSettings } from '@core/userSettings';
+import { decodeSettings, type UserSettings } from '@core/userSettings';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
 import { toGuildBundle, type GuildBundle } from './guild';
 import type { RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
@@ -86,7 +86,7 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     privateChannels: raw.private_channels.map((channel) => toChannel(channel)),
     readStates: raw.read_state?.entries ?? [],
     guildSettings: raw.user_guild_settings?.entries ?? [],
-    userSettings: decodeUserSettings(raw.user_settings_proto ?? ''),
+    userSettings: decodeSettings('settings', raw.user_settings_proto ?? ''),
     relationships: raw.relationships,
     sessionId: raw.session_id,
     sessions: raw.sessions ?? [],

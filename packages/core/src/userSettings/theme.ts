@@ -1,9 +1,5 @@
-import {
-  PreloadedUserSettings_AppearanceSettings as AppearanceSettings,
-  PreloadedUserSettings_ClientThemeSettings as ClientThemeProto,
-  PreloadedUserSettings_Theme as ThemeProto,
-} from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
-import type { UserSettings } from '.';
+import { PreloadedUserSettings_Theme as ThemeProto } from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
+import type { UserSettings } from './messages';
 
 const THEMES = {
   light: ThemeProto.LIGHT,
@@ -41,13 +37,15 @@ export const getAccountTheme = (settings: UserSettings | null): AccountTheme | n
   return { theme, presetId: preset?.value, custom };
 };
 
-/** The appearance section with another theme in it. */
-export const withAccountTheme = (settings: UserSettings | null, { theme, presetId, custom }: AccountTheme) => ({
-  ...(settings?.appearance ?? AppearanceSettings.create()),
-  theme: THEMES[theme],
+/** Puts another theme in the appearance section. */
+export const setAccountTheme = (
+  appearance: NonNullable<UserSettings['appearance']>,
+  { theme, presetId, custom }: AccountTheme,
+) => {
+  appearance.theme = THEMES[theme];
 
-  clientThemeSettings: ClientThemeProto.create({
+  appearance.clientThemeSettings = {
     backgroundGradientPresetId: presetId === undefined ? undefined : { value: presetId },
     customUserThemeSettings: custom,
-  }),
-});
+  };
+};

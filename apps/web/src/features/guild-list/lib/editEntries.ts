@@ -9,19 +9,23 @@ const getSaved = () => userSettings.getState().settings?.guildFolders;
 
 export const getEntries = () => createEntries(getSaved(), selectGuildIds(guilds.getState()));
 
-const save = (entries: ListEntry[]) => client.settings.update({ guildFolders: toSavedFolders(entries, getSaved()) });
+const save = (entries: ListEntry[]) => {
+  client.settings.edit('settings', 'guildFolders', (section) => {
+    Object.assign(section, toSavedFolders(entries, getSaved()));
+  });
+};
 
 export const saveMove = (id: string, target: DropTarget) => {
   const entries = getEntries();
   const moved = moveEntry(entries, id, target);
 
   if (moved !== entries) {
-    void save(moved);
+    save(moved);
   }
 };
 
 export const saveFolder = (folderId: string, changes: Pick<FolderEntry, 'name' | 'color'>) => {
-  void save(
+  save(
     getEntries().map((entry) => (entry.type === 'folder' && entry.id === folderId ? { ...entry, ...changes } : entry)),
   );
 };

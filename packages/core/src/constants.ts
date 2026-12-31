@@ -17,6 +17,16 @@ export {
   ReactionType,
 } from 'discord-api-types/v10';
 
+export {
+  PreloadedUserSettings_DmSpamFilterV2 as DmSpamFilter,
+  PreloadedUserSettings_ExplicitContentRedaction as ContentRedaction,
+  PreloadedUserSettings_GuildActivityStatusRestrictionDefaultV2 as ActivityRestriction,
+  PreloadedUserSettings_ProfileVisibility as ProfileVisibility,
+  PreloadedUserSettings_ReactionNotificationType as ReactionNotifications,
+  PreloadedUserSettings_TimestampHourCycle as HourCycle,
+  PreloadedUserSettings_UIDensity as UIDensity,
+} from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
+
 // Time, in milliseconds
 
 export const SECOND = 1000;
@@ -664,6 +674,7 @@ export const ErrorCode = {
   /** An important request needs another two-factor check. */
   MfaRequired: 60003,
 
+  InvalidUserSettings: 50105,
   PhoneVerificationRequired: 70007,
 } as const;
 
@@ -756,6 +767,67 @@ export const NitroType = {
   Classic: 1,
   Nitro: 2,
   Basic: 3,
+} as const;
+
+// Synced settings
+
+export const SettingsType = {
+  Preloaded: 1,
+  Frecency: 2,
+} as const;
+
+/**
+ * How long to wait before settings are saved, in milliseconds, so changes that come together are one request. Discord
+ * has strict limits for it.
+ */
+export const SaveDelay = {
+  /** For something the user does now and then, like a switch in the settings. */
+  Rare: 0,
+
+  /** For something they do a few times in a row, like moving a slider. */
+  Often: 10 * SECOND,
+
+  Slow: 20 * SECOND,
+
+  /** For what the client does by itself. */
+  Automatic: 30 * SECOND,
+
+  Daily: DAY,
+} as const;
+
+export const SpoilerRendering = {
+  OnClick: 'ON_CLICK',
+
+  /** Shown in channels where the user can delete messages. */
+  IfModerator: 'IF_MODERATOR',
+
+  Always: 'ALWAYS',
+} as const;
+
+export type SpoilerRendering = (typeof SpoilerRendering)[keyof typeof SpoilerRendering];
+
+export const StickerAnimation = {
+  Always: 0,
+  OnInteraction: 1,
+  Never: 2,
+} as const;
+
+export type StickerAnimation = (typeof StickerAnimation)[keyof typeof StickerAnimation];
+
+/** Whose pictures Discord checks. */
+export const ExplicitContentFilter = {
+  Nobody: 0,
+  NonFriends: 1,
+  Everyone: 2,
+} as const;
+
+export type ExplicitContentFilter = (typeof ExplicitContentFilter)[keyof typeof ExplicitContentFilter];
+
+/** Who can send the user a friend request. */
+export const FriendSourceFlags = {
+  MutualFriends: 1 << 1,
+  MutualGuilds: 1 << 2,
+  Everyone: 1 << 3,
 } as const;
 
 // Notifications and unreads

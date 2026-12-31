@@ -47,5 +47,5 @@ export const saveTheme = () => {
 
   const { backgroundGradientPresetId: presetId, customUserThemeSettings: custom } = appearance.get('clientTheme');
 
-  void client.settings.setTheme({ theme: appearance.get('theme'), presetId, custom });
+  client.settings.setTheme({ theme: appearance.get('theme'), presetId, custom });
 };

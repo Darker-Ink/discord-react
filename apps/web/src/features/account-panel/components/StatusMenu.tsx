@@ -29,7 +29,7 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
           label={humanizeStatus('online')}
           leadingAccessory={{ type: 'status', status: 'online' }}
           dontCloseOnAction
-          action={() => void client.settings.setStatus('online')}
+          action={() => client.settings.setStatus('online')}
         />
       </MenuGroup>
 
@@ -42,7 +42,7 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
             subtext={(status === currentStatus && end) || description}
             leadingAccessory={{ type: 'status', status }}
             dontCloseOnAction
-            action={() => void client.settings.setStatus(status)}
+            action={() => client.settings.setStatus(status)}
           >
             {STATUS_DURATIONS.map(({ label, duration }) => (
               <MenuItem
@@ -50,7 +50,7 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
                 id={`${status}-${duration ?? 'forever'}`}
                 label={label}
                 dontCloseOnAction
-                action={() => void client.settings.setStatus(status, duration)}
+                action={() => client.settings.setStatus(status, duration)}
               />
             ))}
           </MenuItem>

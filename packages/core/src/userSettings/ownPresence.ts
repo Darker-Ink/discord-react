@@ -1,5 +1,5 @@
 import type { Activity, Presence } from '@core/types';
-import type { UserSettings } from '.';
+import type { UserSettings } from './messages';
 
 const CUSTOM_STATUS = 4;
 

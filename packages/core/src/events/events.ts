@@ -1,5 +1,6 @@
 import type { ConnectionState } from '@core/gateway';
 import type { Message, SendError } from '@core/types';
+import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
 
@@ -10,7 +11,7 @@ export type HistoryPosition = 'latest' | 'before' | 'after' | 'around';
 export type LogoutReason = 'user' | 'invalid-token';
 
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
-export interface ClientEvents {
+export interface ClientEvents extends SettingsClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 

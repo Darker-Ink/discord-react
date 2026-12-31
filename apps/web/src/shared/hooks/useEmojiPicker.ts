@@ -27,6 +27,6 @@ export const useEmojiPicker = (channel: Channel, defaults = DEFAULT_CHAT_EMOJIS)
     frequentlyUsedEmojis,
     diversitySurrogate: skinTone ?? '',
     onAddEmoji: notBuiltYet,
-    onDiversitySurrogateChange: (modifier: string) => void client.settings.setSkinTone(modifier),
+    onDiversitySurrogateChange: (modifier: string) => client.settings.set('skinTone', modifier),
   };
 };
