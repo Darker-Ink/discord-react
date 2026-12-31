@@ -9,6 +9,19 @@
   background: var(--background-gradient-chat, var(--background-base-lower));
 }
 
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .messages {
   position: relative;
   display: flex;

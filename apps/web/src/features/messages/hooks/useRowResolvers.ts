@@ -8,7 +8,7 @@ import { useGuild } from '@/shared/hooks/useEntities';
 import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
 
 /** Looks up people, roles and channels. It's only a new object when something in this message looks different. */
-export const useRowResolvers = (message: Message, guildId: string | null): MessageResolvers => {
+export const useRowResolvers = (message: Message, guildId: string | null, canSend = false): MessageResolvers => {
   const ids = useMemo(() => getMentionedIds(message), [message]);
   const parts = useVisibleUserParts();
   const roles = useGuild(guildId)?.roles;
@@ -17,8 +17,8 @@ export const useRowResolvers = (message: Message, guildId: string | null): Messa
   const channelNames = useClientStore('channels', ({ channels }) => ids.channels.map((id) => channels[id]?.name));
 
   return useMemo(
-    () => createRowResolvers(guildId, parts),
+    () => createRowResolvers(guildId, parts, canSend),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.
-    [guildId, parts, roles, users, members, channelNames],
+    [guildId, parts, canSend, roles, users, members, channelNames],
   );
 };

@@ -1,7 +1,9 @@
-import { openMediaViewer, openModal, type UserProfileActions } from 'discord-mana';
+import { openMediaViewer, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
-import { FullProfile } from '@/features/user-profile/components/FullProfile';
+import { DirectMessageInput } from '@/features/composer';
+import { addFriend, confirmBlock, confirmRemoveFriend } from '@/features/user-profile/lib/friendActions';
+import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
 import { getChannelPath } from '@/shared/lib/routes';
 
 const AVATAR_SIZE = 1024;
@@ -22,10 +24,14 @@ export const useProfileActions = (): UserProfileActions => {
 
   return useMemo(
     () => ({
+      onAddFriend: addFriend,
+      onRemoveFriend: confirmRemoveFriend,
+      onBlock: confirmBlock,
       onCopyUserId: ({ id }) => void navigator.clipboard.writeText(id),
       onOpenAvatar: (_user, url) => openAvatar(url),
       onOpenMutualGuild: (guildId) => navigate(getChannelPath(guildId)),
-      onOpenMutualFriend: (user) => void openModal((props) => <FullProfile {...props} user={user} />),
+      renderMessageInput: (props) => <DirectMessageInput {...props} />,
+      onOpenMutualFriend: (user) => openFullProfile(user),
     }),
     [navigate],
   );

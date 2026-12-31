@@ -1,0 +1,66 @@
+import { isBlocked, RelationshipType, type User } from '@discord-react/core';
+import { Button, Clickable, GuildIconSizes, StackedGuildIcons, Text, useUserProfileData } from 'discord-mana';
+import {
+  confirmBlock,
+  confirmRemoveFriend,
+  openFullProfile,
+  ProfileContexts,
+  useProfileData,
+} from '@/features/user-profile';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { client } from '@/shared/lib/client';
+import styles from './RecipientActions.module.css';
+
+const MutualServers = ({ user }: { user: User }) => {
+  const { mutualGuilds } = useUserProfileData(user, null, useProfileData(user, null));
+
+  if (!mutualGuilds?.length) {
+    return null;
+  }
+
+  return (
+    <Clickable className={styles.servers} onClick={() => openFullProfile(user)}>
+      <StackedGuildIcons
+        maxGuilds={3}
+        guilds={mutualGuilds}
+        size={GuildIconSizes.SMALLER}
+        hideOverflowCount
+        disableGuildNameTooltip
+      />
+
+      <Text variant="body-sm/normal" color="none">
+        {mutualGuilds.length === 1 ? '1 Mutual Server' : `${mutualGuilds.length} Mutual Servers`}
+      </Text>
+    </Clickable>
+  );
+};
+
+/** What the user can do with the other person, at the start of a DM. */
+export const RecipientActions = ({ user }: { user: User }) => {
+  const { id } = user;
+  const relationship = useClientStore('relationships', ({ relationships }) => relationships[id]?.type);
+  const isRecipientBlocked = useClientStore('relationships', (state) => isBlocked(state, id));
+  const isFriend = relationship === RelationshipType.Friend;
+
+  return (
+    <div className={styles.actions}>
+      <ProfileContexts guildId={null}>
+        <MutualServers user={user} />
+      </ProfileContexts>
+
+      {isFriend && (
+        <Button size="sm" variant="secondary" text="Remove Friend" onClick={() => confirmRemoveFriend(user)} />
+      )}
+
+      {!relationship && !user.bot && (
+        <Button size="sm" text="Add Friend" onClick={() => void client.relationships.add(id)} />
+      )}
+
+      {isRecipientBlocked ? (
+        <Button size="sm" variant="secondary" text="Unblock" onClick={() => void client.relationships.remove(id)} />
+      ) : (
+        <Button size="sm" variant="secondary" text="Block" onClick={() => confirmBlock(user)} />
+      )}
+    </div>
+  );
+};

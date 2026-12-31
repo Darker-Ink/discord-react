@@ -1,10 +1,13 @@
 import type { Channel, History } from '@discord-react/core';
+import clsx from 'clsx';
 import { AdvancedScrollerAuto } from 'discord-mana';
 import type { ReactNode } from 'react';
 import type { AttachScrollElements } from '@/features/messages/lib/createScrollElements';
+import { BottomFade } from './BottomFade';
 import { ChannelStart } from './ChannelStart';
 import { HistoryPlaceholder } from './HistoryPlaceholder';
 import styles from './MessageScroller.module.css';
+import { WaveButton } from './WaveButton';
 
 interface MessageScrollerProps {
   channel: Channel;
@@ -13,6 +16,7 @@ interface MessageScrollerProps {
   /** For screen readers. */
   label: string;
 
+  isAtEnd: boolean;
   attach: AttachScrollElements;
   onScroll: () => void;
 
@@ -21,10 +25,19 @@ interface MessageScrollerProps {
 }
 
 /** The part that scrolls, with the start of the channel or placeholders around the messages. */
-export const MessageScroller = ({ channel, history, label, attach, onScroll, children }: MessageScrollerProps) => {
+export const MessageScroller = ({
+  channel,
+  history,
+  label,
+  isAtEnd,
+  attach,
+  onScroll,
+  children,
+}: MessageScrollerProps) => {
   const { isLoaded, hasMoreBefore, hasMoreAfter, messages } = history;
   const { scroller, content, list, topPlaceholder, bottomPlaceholder } = attach;
   const hasNothing = !isLoaded && messages.length === 0;
+  const isEmpty = isLoaded && messages.length === 0;
 
   return (
     <>
@@ -36,22 +49,25 @@ export const MessageScroller = ({ channel, history, label, attach, onScroll, chi
         tabIndex={-1}
         onScroll={onScroll}
       >
-        <div ref={content} className={styles.content}>
-          {hasMoreBefore || hasNothing ? (
-            <HistoryPlaceholder ref={topPlaceholder} />
-          ) : (
-            <ChannelStart channel={channel} />
-          )}
+        <div ref={content} className={clsx(styles.content, isEmpty && styles.empty)}>
+          <div className={styles.messages}>
+            {hasMoreBefore || hasNothing ? (
+              <HistoryPlaceholder ref={topPlaceholder} />
+            ) : (
+              <ChannelStart channel={channel} />
+            )}
 
-          <ol ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>
-            {children}
-          </ol>
+            <ol ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>
+              {children}
+            </ol>
 
-          {hasMoreAfter && <HistoryPlaceholder ref={bottomPlaceholder} />}
+            <WaveButton channel={channel} history={history} />
+            {hasMoreAfter && <HistoryPlaceholder ref={bottomPlaceholder} />}
+          </div>
         </div>
       </AdvancedScrollerAuto>
 
-      <div className={styles.fade} />
+      <BottomFade channel={channel} isAtEnd={isAtEnd} />
     </>
   );
 };

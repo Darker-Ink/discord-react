@@ -13,16 +13,6 @@
   line-height: 16px;
 }
 
-/* Hides the messages behind the row. */
-.filled::before {
-  position: absolute;
-  inset: -8px 0 -16px;
-  z-index: -1;
-  background: var(--background-gradient-chat, var(--background-base-lower));
-  content: '';
-  mask: linear-gradient(transparent, #000 8px);
-}
-
 .dots {
   flex: none;
 }

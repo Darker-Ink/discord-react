@@ -10,7 +10,11 @@ import { createResolvers } from '@/shared/lib/resolvers';
 import { getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
 /** `createResolvers` with what messages need on top of mentions. */
-export const createRowResolvers = (guildId: string | null, parts: VisibleUserParts): MessageResolvers => {
+export const createRowResolvers = (
+  guildId: string | null,
+  parts: VisibleUserParts,
+  canSend: boolean,
+): MessageResolvers => {
   const resolvers = createResolvers(guildId);
   const getMember = (userId: string) => resolvers.resolveMember?.(userId) as Member | undefined;
 
@@ -29,11 +33,11 @@ export const createRowResolvers = (guildId: string | null, parts: VisibleUserPar
       return member && !parts.avatarDecorations ? { ...member, avatar_decoration_data: null } : member;
     },
 
-    // Hides "Wave to say hi!", which needs sticker replies.
+    // "Wave to say hi!" is only for people who can write here.
     resolveChannel: (id) => {
       const channel = resolvers.resolveChannel?.(id);
 
-      return channel && { ...channel, can_send_messages: false };
+      return channel && { ...channel, can_send_messages: canSend };
     },
 
     getAvatarURL: (user, size, animate = false) => {

@@ -5,6 +5,7 @@ import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { ChannelHeader } from './ChannelHeader';
 import styles from './ChatView.module.css';
+import { SidePanel } from './SidePanel';
 import { UnsupportedChannel } from './UnsupportedChannel';
 
 interface ChatViewProps {
@@ -24,13 +25,17 @@ const Chat = ({ channel, messageId }: ChatProps) => (
     <ChannelHeader channel={channel} />
 
     {isTextBased(channel) ? (
-      <>
-        <div className={styles.messages}>
-          <MessageList channelId={channel.id} messageId={messageId} />
+      <div className={styles.body}>
+        <div className={styles.conversation}>
+          <div className={styles.messages}>
+            <MessageList channelId={channel.id} messageId={messageId} />
+          </div>
+
+          <Composer channelId={channel.id} />
         </div>
 
-        <Composer channelId={channel.id} />
-      </>
+        <SidePanel channel={channel} />
+      </div>
     ) : (
       <UnsupportedChannel />
     )}

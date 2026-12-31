@@ -3,6 +3,7 @@ import { EmojiIntention, EmojiPicker } from 'discord-mana';
 import { react } from '@/features/messages/lib/messageActions';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useChannel } from '@/shared/hooks/useEntities';
+import { DEFAULT_REACTIONS } from '@/shared/lib/emojiUsage';
 
 interface ReactionPickerProps {
   message: Message;
@@ -10,7 +11,7 @@ interface ReactionPickerProps {
 }
 
 const ChannelReactionPicker = ({ channel, message, onClose }: ReactionPickerProps & { channel: Channel }) => {
-  const emojiPicker = useEmojiPicker(channel);
+  const emojiPicker = useEmojiPicker(channel, DEFAULT_REACTIONS);
 
   return (
     <EmojiPicker

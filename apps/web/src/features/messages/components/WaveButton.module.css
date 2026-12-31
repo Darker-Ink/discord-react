@@ -1,0 +1,18 @@
+.button {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: 20px 16px 0;
+  padding: 12px;
+  border-radius: 32px;
+  background: var(--background-base-lowest);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--background-mod-normal);
+}
+
+.text {
+  margin-inline: 8px;
+}

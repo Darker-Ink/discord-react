@@ -1,14 +1,43 @@
-import { isPrivateChannel, isThread, type Channel } from '@discord-react/core';
+import { isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord-react/core';
 import { ChannelWelcome, Markdown, ThreadWelcome } from 'discord-mana';
-import { useMember, useUser } from '@/shared/hooks/useEntities';
-import { getDisplayName } from '@/shared/lib/names';
+import { useIsDefaultChannel } from '@/features/messages/hooks/useIsDefaultChannel';
+import { useGuild, useUser } from '@/shared/hooks/useEntities';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { PrivateChannelStart } from './PrivateChannelStart';
+import { ServerStart } from './ServerStart';
+import { ThreadOwner } from './ThreadOwner';
 
 const ThreadStart = ({ channel }: { channel: Channel }) => {
   const owner = useUser(channel.owner_id);
-  const member = useMember(channel.guild_id, channel.owner_id);
 
-  return <ThreadWelcome channel={channel} startedBy={owner && getDisplayName(owner, member)} />;
+  return (
+    <ThreadWelcome channel={channel} startedBy={owner && <ThreadOwner user={owner} guildId={channel.guild_id} />} />
+  );
+};
+
+const ServerChannelStart = ({ channel }: { channel: Channel }) => {
+  const guild = useGuild(channel.guild_id);
+  const isDefault = useIsDefaultChannel(channel);
+  const { can } = usePermissions(channel.id);
+
+  if (!guild) {
+    return null;
+  }
+
+  if (isDefault) {
+    return <ServerStart guild={guild} />;
+  }
+
+  return (
+    <ChannelWelcome
+      channel={channel}
+      isPrivate={can(Permissions.ManageRoles) && isRestricted(guild, channel)}
+      onEditChannel={can(Permissions.ManageChannels) ? notBuiltYet : undefined}
+      onAddMembers={notBuiltYet}
+      renderTopic={(topic) => <Markdown content={topic} preset="message" />}
+    />
+  );
 };
 
 /** Above the first message of a channel. */
@@ -21,5 +50,5 @@ export const ChannelStart = ({ channel }: { channel: Channel }) => {
     return <ThreadStart channel={channel} />;
   }
 
-  return <ChannelWelcome channel={channel} renderTopic={(topic) => <Markdown content={topic} preset="message" />} />;
+  return <ServerChannelStart channel={channel} />;
 };

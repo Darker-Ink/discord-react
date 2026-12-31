@@ -4,44 +4,19 @@ import {
   ChannelWelcomeContainer,
   ChannelWelcomeDescription,
   ChannelWelcomeHeader,
-  GroupIcon,
-  Text,
+  Heading,
 } from 'discord-mana';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useRecipients } from '@/shared/hooks/useRecipients';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
-import { getGroupIconURL } from '@/shared/lib/cdn';
+import { GroupStart } from './GroupStart';
 import styles from './PrivateChannelStart.module.css';
-
-const ICON_SIZE = 80;
+import { RecipientActions } from './RecipientActions';
 
 const RecipientAvatar = ({ user }: { user: User }) => (
   <UserAvatar user={useVisibleUser(user)} size={AvatarSizes.SIZE_80} />
 );
-
-const GroupStart = ({ channel }: { channel: Channel }) => {
-  const name = useChannelName(channel);
-  const icon = getGroupIconURL(channel, ICON_SIZE * 2);
-
-  return (
-    <ChannelWelcomeContainer channelId={channel.id}>
-      {icon ? (
-        <img className={styles.icon} src={icon} alt="" />
-      ) : (
-        <div className={styles.icon}>
-          <GroupIcon size="custom" width={40} height={40} color="currentColor" />
-        </div>
-      )}
-
-      <ChannelWelcomeHeader>{name}</ChannelWelcomeHeader>
-
-      <ChannelWelcomeDescription>
-        Welcome to the beginning of the <strong>{name}</strong> group.
-      </ChannelWelcomeDescription>
-    </ChannelWelcomeContainer>
-  );
-};
 
 /** Above the first message of a DM or group DM. */
 export const PrivateChannelStart = ({ channel }: { channel: Channel }) => {
@@ -58,14 +33,16 @@ export const PrivateChannelStart = ({ channel }: { channel: Channel }) => {
       <ChannelWelcomeHeader>{name}</ChannelWelcomeHeader>
 
       {recipient && (
-        <Text variant="heading-xl/medium" color="text-default" className={styles.username}>
+        <Heading variant="heading-xl/medium" className={styles.username}>
           {recipient.username}
-        </Text>
+        </Heading>
       )}
 
       <ChannelWelcomeDescription>
         This is the beginning of your direct message history with <strong>{name}</strong>.
       </ChannelWelcomeDescription>
+
+      {recipient && !recipient.system && <RecipientActions user={recipient} />}
     </ChannelWelcomeContainer>
   );
 };

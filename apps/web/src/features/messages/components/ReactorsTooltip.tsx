@@ -32,20 +32,22 @@ export const ReactorsTooltip = ({ message, reaction }: ReactorsTooltipProps) => 
 
   return (
     <div className={styles.tooltip}>
-      <Emoji
-        className={styles.emoji}
-        emojiId={emoji.id}
-        emojiName={emoji.name}
-        animated={emoji.animated}
-        size="jumbo"
-        shouldAnimate
-      />
+      <div className={styles.reactors}>
+        <Emoji
+          className={styles.emoji}
+          emojiId={emoji.id}
+          emojiName={emoji.name}
+          animated={emoji.animated}
+          size="jumbo"
+          shouldAnimate
+        />
 
-      <Text variant="body-sm/normal" color="currentColor" className={styles.text}>
-        {names
-          ? formatReactors(names, type === ReactionType.BURST ? burstCount : count, getEmojiName(emoji))
-          : getEmojiName(emoji)}
-      </Text>
+        <Text variant="body-sm/normal" className={styles.text}>
+          {names
+            ? formatReactors(names, type === ReactionType.BURST ? burstCount : count, getEmojiName(emoji))
+            : getEmojiName(emoji)}
+        </Text>
+      </div>
     </div>
   );
 };

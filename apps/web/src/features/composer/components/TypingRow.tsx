@@ -1,5 +1,4 @@
 import type { Channel } from '@discord-react/core';
-import clsx from 'clsx';
 import { LoadingDots } from 'discord-mana';
 import { Fragment } from 'react';
 import { useTypingNames } from '@/features/composer/hooks/useTypingNames';
@@ -49,10 +48,9 @@ interface TypingRowProps {
 /** Who's typing and the slow mode, above the input. */
 export const TypingRow = ({ channel, isSlowModeEmphasized }: TypingRowProps) => {
   const names = useTypingNames(channel);
-  const hasContent = names.length > 0 || Boolean(channel.rate_limit_per_user);
 
   return (
-    <div className={clsx(styles.row, hasContent && styles.filled)}>
+    <div className={styles.row}>
       {names.length > 0 && <LoadingDots className={styles.dots} dotRadius={3.5} themed />}
 
       <span className={styles.text} aria-live="polite" aria-atomic>

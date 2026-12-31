@@ -1,6 +1,7 @@
 import { getMessageLimit, type Channel } from '@discord-react/core';
-import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
-import { useRef, type KeyboardEvent } from 'react';
+import { ChannelTextArea, MessageUploads, type ChannelTextAreaHandle, type CommandOptionUpload } from 'discord-mana';
+import { useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useStore } from 'zustand';
 import { useComposerFocus } from '@/features/composer/hooks/useComposerFocus';
 import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
@@ -12,12 +13,24 @@ import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
 import { MESSAGE_INPUT } from '@/features/composer/lib/inputType';
 import { getCooldownEnd } from '@/features/composer/lib/lastSent';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
+import {
+  addUploads,
+  clearUploads,
+  removeUpload,
+  toFile,
+  toggleSpoiler,
+  uploadStore,
+} from '@/features/composer/lib/uploads';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
+import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { AttachMenu } from './AttachMenu';
 import styles from './MessageInput.module.css';
 import { ReplyBar } from './ReplyBar';
+
+const NO_UPLOADS: CommandOptionUpload[] = [];
 
 interface MessageInputProps {
   channel: Channel;
@@ -32,6 +45,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
   const editorRef = useRef<ChannelTextAreaHandle>(null);
   const [draft, setDraft] = useDraft(id);
   const reply = usePendingReply(id);
+  const uploads = useStore(uploadStore, (state) => state[id]) ?? NO_UPLOADS;
   const limit = getMessageLimit(useCurrentUser());
   const isImmune = useIsSlowModeImmune(id);
   const emojiPicker = useEmojiPicker(channel);
@@ -51,6 +65,10 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
   const onSubmit = (text: string) => {
     const content = text.trim();
 
+    if (content === '' && uploads.length === 0) {
+      return false;
+    }
+
     // The counter under the input says how much is too much.
     if (content.length > limit) {
       return false;
@@ -62,10 +80,11 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
       return false;
     }
 
-    client.messages.send(id, { content, reply: reply ?? undefined });
+    client.messages.send(id, { content, reply: reply ?? undefined, files: uploads.map(toFile) });
     client.channels.stopTyping(id);
     recordSentEmojis(content);
     stopReply(id);
+    clearUploads(id);
 
     return true;
   };
@@ -79,6 +98,16 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
     if (event.key === 'ArrowUp' && draft === '' && editLastMessage(id)) {
       event.preventDefault();
     }
+  };
+
+  const onPaste = ({ clipboardData }: ClipboardEvent) => {
+    const files = [...clipboardData.files];
+
+    if (files.length > 0) {
+      addUploads(id, files);
+    }
+
+    return files.length > 0;
   };
 
   return (
@@ -95,6 +124,17 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
       resolvers={resolvers}
       emojiPickerProps={emojiPicker}
       attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
+      attachments={
+        <MessageUploads
+          uploads={uploads}
+          onToggleSpoiler={(uploadId) => toggleSpoiler(id, uploadId)}
+          onModify={notBuiltYet}
+          onRemove={(uploadId) => removeUpload(id, uploadId)}
+          onClear={() => clearUploads(id)}
+        />
+      }
+      renderAttachButton={(className) => <AttachMenu channel={channel} isDisabled={isDisabled} className={className} />}
+      onPaste={onPaste}
       onChange={onChange}
       onSubmit={onSubmit}
       onKeyDown={onKeyDown}

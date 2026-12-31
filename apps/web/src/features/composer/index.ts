@@ -1,3 +1,5 @@
 export { Composer } from './components/Composer';
+export { DirectMessageInput } from './components/DirectMessageInput';
 export { MessageEditor } from './components/MessageEditor';
+export { useHasStatus } from './hooks/useHasStatus';
 export { composerStore, startEditing, startReply, stopEditing, stopReply } from './lib/composerStore';

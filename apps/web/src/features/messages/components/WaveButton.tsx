@@ -1,0 +1,33 @@
+import type { Channel, History } from '@discord-react/core';
+import { Clickable, Text, WELCOME_STICKERS, WelcomeSticker } from 'discord-mana';
+import { useCanWave } from '@/features/messages/hooks/useCanWave';
+import { useChannelName } from '@/shared/hooks/useChannelName';
+import { client } from '@/shared/lib/client';
+import styles from './WaveButton.module.css';
+
+const [WAVE] = WELCOME_STICKERS;
+
+interface WaveButtonProps {
+  channel: Channel;
+  history: History;
+}
+
+/** A quick answer to the first message from someone. */
+export const WaveButton = ({ channel, history }: WaveButtonProps) => {
+  const name = useChannelName(channel);
+  const label = `Wave to ${name}`;
+
+  if (!useCanWave(channel, history)) {
+    return null;
+  }
+
+  return (
+    <Clickable className={styles.button} aria-label={label} onClick={() => client.messages.greet(channel.id, WAVE.id)}>
+      <WelcomeSticker sticker={WAVE} size={24} isInteracting={false} />
+
+      <Text variant="body-md/medium" className={styles.text}>
+        {label}
+      </Text>
+    </Clickable>
+  );
+};

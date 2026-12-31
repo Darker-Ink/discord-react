@@ -22,7 +22,11 @@ export const useStream = ({ history, viewerId, markerId }: StreamHookOptions) =>
   return useMemo(() => {
     // Ones that are being sent go under the newest message, so they wait until that's loaded.
     const shown = hasMoreAfter ? messages.filter(({ sendState }) => !sendState) : messages;
-    const firstUnread = markerId ? shown.find(({ id, sendState }) => !sendState && isNewer(id, markerId)) : undefined;
+
+    // What the user wrote themselves isn't new to them.
+    const firstUnread = markerId
+      ? shown.find(({ id, author, sendState }) => !sendState && author.id !== viewerId && isNewer(id, markerId))
+      : undefined;
 
     return buildStream(shown, {
       viewerId,

@@ -1,4 +1,28 @@
+.button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin-inline-start: -8px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--background-mod-subtle);
+}
+
 .avatar {
-  flex: none;
-  margin-inline-end: var(--space-8);
+  margin-inline-end: 4px;
+}
+
+.pencil {
+  display: none;
+  color: var(--interactive-text-default);
+}
+
+.button:hover .pencil {
+  display: block;
 }

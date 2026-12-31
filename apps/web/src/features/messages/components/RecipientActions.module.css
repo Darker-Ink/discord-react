@@ -1,0 +1,38 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.servers {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+/* The icons are a bit above the middle of the text. */
+.servers > :first-child {
+  margin-block-end: 2px;
+}
+
+.servers:hover {
+  color: var(--interactive-text-hover);
+}
+
+.servers:active {
+  color: var(--interactive-text-active);
+}
+
+/* The dot between it and the buttons. */
+.servers::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin-inline: var(--space-4);
+  border-radius: 50%;
+  background: var(--border-strong);
+}

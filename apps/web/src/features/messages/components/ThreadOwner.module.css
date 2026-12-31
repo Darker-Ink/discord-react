@@ -1,0 +1,13 @@
+.owner {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-strong);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.owner:hover {
+  text-decoration: underline;
+}

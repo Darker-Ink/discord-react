@@ -1,11 +1,7 @@
-import {
-  MessageMarkdownRendererContext,
-  MessageResolversContext,
-  renderMessageMarkdown,
-  UserProfileActionsContext,
-} from 'discord-mana';
+import { MessageMarkdownRendererContext, renderMessageMarkdown, UserProfileActionsContext } from 'discord-mana';
 import { useMemo, type ReactNode } from 'react';
 import { useProfileActions } from '@/features/user-profile/hooks/useProfileActions';
+import { ResolversProvider } from '@/shared/components/ResolversProvider';
 import { createResolvers } from '@/shared/lib/resolvers';
 
 interface ProfileContextsProps {
@@ -19,10 +15,10 @@ export const ProfileContexts = ({ guildId, children }: ProfileContextsProps) => 
   const resolvers = useMemo(() => createResolvers(guildId), [guildId]);
 
   return (
-    <MessageResolversContext.Provider value={resolvers}>
+    <ResolversProvider resolvers={resolvers}>
       <MessageMarkdownRendererContext.Provider value={renderMessageMarkdown}>
         <UserProfileActionsContext.Provider value={actions}>{children}</UserProfileActionsContext.Provider>
       </MessageMarkdownRendererContext.Provider>
-    </MessageResolversContext.Provider>
+    </ResolversProvider>
   );
 };

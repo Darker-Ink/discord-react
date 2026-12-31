@@ -5,7 +5,7 @@ import { useRef } from 'react';
 import styles from './AddReactionButton.module.css';
 import { ReactionPicker } from './ReactionPicker';
 
-/** After the reactions of a message, while the mouse is on them. */
+/** After the reactions of a message. */
 export const AddReactionButton = ({ message }: { message: Message }) => {
   const ref = useRef<HTMLDivElement>(null);
 

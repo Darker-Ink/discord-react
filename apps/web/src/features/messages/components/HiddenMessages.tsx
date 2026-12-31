@@ -28,21 +28,23 @@ export const HiddenMessages = memo(({ item, jumpId, flashKey }: HiddenMessagesPr
         <SystemMessage
           iconNode={<Icon size="custom" width={16} height={16} color="currentColor" className={styles.icon} />}
         >
-          {summary}
+          <div className={styles.text}>
+            {summary}
 
-          <Clickable
-            tag="span"
-            className={styles.toggle}
-            aria-expanded={isOpen}
-            onClick={() => setIsOpenedByUser(!isOpen)}
-          >
-            {isOpen ? 'Hide' : 'Show'}
-          </Clickable>
+            <Clickable
+              tag="span"
+              className={styles.toggle}
+              aria-expanded={isOpen}
+              onClick={() => setIsOpenedByUser(!isOpen)}
+            >
+              {isOpen ? 'Hide' : 'Show'}
+            </Clickable>
+          </div>
         </SystemMessage>
       </div>
 
       {isOpen && (
-        <ol>
+        <ol className={styles.messages}>
           {messages.map(({ key, message, isGroupStart }) => (
             <MessageRow
               key={key}

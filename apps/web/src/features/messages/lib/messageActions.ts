@@ -1,4 +1,5 @@
 import type { Message, ReactionEmoji } from '@discord-react/core';
+import type { HoverBarEmoji } from 'discord-mana';
 import { startReply } from '@/features/composer';
 import { client } from '@/shared/lib/client';
 import { recordEmoji } from '@/shared/lib/emojiUsage';
@@ -44,6 +45,12 @@ export const suppressEmbeds = (message: Message, { shiftKey }: ShiftEvent) => {
 const isReacted = ({ reactions = [] }: Message, emoji: ReactionEmoji) => {
   return reactions.some(({ emoji: other, me }) => me && (emoji.id ? other.id === emoji.id : other.name === emoji.name));
 };
+
+export const toReactionEmoji = ({ id, name, surrogates, animated }: HoverBarEmoji): ReactionEmoji => ({
+  id: id ?? null,
+  name: surrogates ?? name,
+  animated,
+});
 
 export const react = (message: Message, emoji: ReactionEmoji) => {
   recordEmoji(emoji);

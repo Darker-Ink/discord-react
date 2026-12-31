@@ -5,18 +5,21 @@ import { ProfileContexts } from './ProfileContexts';
 
 interface FullProfileProps extends ModalRenderProps {
   user: APIProfileUser;
+
+  /** Adds what the server has of them, like their roles. */
+  guildId?: string | null;
 }
 
-/** A profile that isn't about a server. */
-export const FullProfile = ({ user, transitionState, onClose }: FullProfileProps) => {
-  const data = useProfileData(user, null);
+export const FullProfile = ({ user, guildId = null, transitionState, onClose }: FullProfileProps) => {
+  const data = useProfileData(user, guildId);
   const currentUser = useCurrentUser();
 
   return (
-    <ProfileContexts guildId={null}>
+    <ProfileContexts guildId={guildId}>
       <UserProfileModal
         {...data}
         user={user}
+        guildId={guildId}
         currentUser={currentUser}
         transitionState={transitionState}
         onClose={() => void onClose()}

@@ -1,0 +1,10 @@
+.badge {
+  position: relative;
+  top: 1px;
+  display: inline-block;
+  width: calc(1rem + 4px);
+  height: calc(1rem + 4px);
+  margin-inline-start: 0.25rem;
+  color: var(--text-feedback-positive);
+  vertical-align: top;
+}

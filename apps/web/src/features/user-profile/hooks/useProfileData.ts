@@ -1,30 +1,27 @@
-import { getOwnPresence } from '@discord-react/core';
+import type { Member } from '@discord-react/core';
 import { isNonUserBot, type APIProfileUser, type APIUserProfile, type UserProfileDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useStore } from 'zustand';
 import { getProfileKey, loadProfile, profileStore } from '@/features/user-profile/lib/profileStore';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useCurrentUser, useGuild } from '@/shared/hooks/useEntities';
+import { useGuild, useMember } from '@/shared/hooks/useEntities';
+import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
-import { getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
+import { getVisibleMember, getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
 /** Without what's turned off in the settings. */
-const getVisibleProfile = (profile: APIUserProfile, parts: VisibleUserParts): APIUserProfile => {
-  const { user, guild_member: member } = profile;
+const getVisibleProfile = (
+  { user, guild_member: profileMember, ...profile }: APIUserProfile,
+  knownMember: Member | undefined,
+  parts: VisibleUserParts,
+): APIUserProfile => {
+  const member = profileMember ?? (knownMember as APIUserProfile['guild_member']);
 
   return {
     ...profile,
     user: getVisibleUser(user, parts),
-    guild_member: member && !parts.avatarDecorations ? { ...member, avatar_decoration_data: null } : member,
+    guild_member: member && getVisibleMember(member, parts),
   };
-};
-
-const usePresence = (userId: string) => {
-  const isCurrentUser = useCurrentUser()?.id === userId;
-  const presence = useClientStore('presences', ({ presences }) => presences[userId]);
-  const settings = useClientStore('userSettings', (state) => (isCurrentUser ? state.settings : null));
-
-  return useMemo(() => (isCurrentUser ? getOwnPresence(settings) : presence), [isCurrentUser, settings, presence]);
 };
 
 /** What a profile shows of someone. It loads the rest of it, and is without that until then. */
@@ -33,6 +30,7 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   const isWebhook = isNonUserBot(user);
   const parts = useVisibleUserParts();
   const guild = useGuild(guildId);
+  const member = useMember(guildId, userId);
   const presence = usePresence(userId);
   const relationship = useClientStore('relationships', ({ relationships }) => relationships[userId]);
   const profile = useStore(profileStore, (profiles) => profiles[getProfileKey(userId, guildId)]);
@@ -46,11 +44,11 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   return useMemo(
     () =>
       ({
-        profile: profile ? getVisibleProfile(profile, parts) : null,
+        profile: profile ? getVisibleProfile(profile, member, parts) : null,
         presence: presence ?? { status: 'offline' },
         relationshipType: relationship?.type ?? null,
         guild: guild ? { ...guild, roles: Object.values(guild.roles) } : null,
       }) as UserProfileDataProps,
-    [profile, parts, presence, relationship, guild],
+    [profile, member, parts, presence, relationship, guild],
   );
 };

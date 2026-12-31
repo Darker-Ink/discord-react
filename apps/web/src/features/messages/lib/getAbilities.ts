@@ -15,6 +15,7 @@ export interface MessageAbilities {
   canDelete: boolean;
   canPin: boolean;
   canReact: boolean;
+  canForward: boolean;
   canSuppressEmbeds: boolean;
 }
 
@@ -60,6 +61,7 @@ const NOTHING: MessageAbilities = {
   canDelete: false,
   canPin: false,
   canReact: false,
+  canForward: false,
   canSuppressEmbeds: false,
 };
 
@@ -80,6 +82,7 @@ export const getAbilities = (message: Message, channel: ChannelAbilities, viewer
     canDelete: canModerate && !UNDELETABLE.has(type),
     canPin: channel.canPin && !isSystemMessage(message),
     canReact: channel.canAddReactions,
+    canForward: !isSystemMessage(message) && !message.poll,
     canSuppressEmbeds: canModerate && embeds.length > 0,
   };
 };

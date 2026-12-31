@@ -1,0 +1,22 @@
+import type { Message } from '@discord-react/core';
+import { Message as MessageView, renderEmbedMarkdown, renderMessageMarkdown } from 'discord-mana';
+import { useRowResolvers } from '@/features/messages/hooks/useRowResolvers';
+import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
+import { useChannel } from '@/shared/hooks/useEntities';
+
+/** A message outside of the chat, without anything to do with it. */
+export const StaticMessage = ({ message }: { message: Message }) => {
+  const guildId = useChannel(message.channel_id)?.guild_id ?? null;
+  const shown = useShownMessage(message, guildId);
+  const resolvers = useRowResolvers(message, guildId);
+
+  return (
+    <MessageView
+      message={{ ...shown, reactions: [] }}
+      resolvers={resolvers}
+      renderMarkdown={renderMessageMarkdown}
+      renderEmbedMarkdown={renderEmbedMarkdown}
+      shouldDisableInteractiveComponents
+    />
+  );
+};

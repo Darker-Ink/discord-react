@@ -106,6 +106,7 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
               channel={channel}
               history={history}
               label={`Messages in ${name}`}
+              isAtEnd={isAtEnd}
               attach={attach}
               onScroll={onScroll}
             >

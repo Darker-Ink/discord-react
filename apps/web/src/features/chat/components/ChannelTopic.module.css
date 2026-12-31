@@ -10,6 +10,10 @@
   cursor: pointer;
 }
 
+.topic strong {
+  font-weight: 700;
+}
+
 .topic a {
   color: var(--text-link);
 }

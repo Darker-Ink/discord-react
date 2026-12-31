@@ -1,17 +1,26 @@
 import type { Channel } from '@discord-react/core';
-import { HeaderBar, HiddenVisually } from 'discord-mana';
+import { Clickable, HiddenVisually, PencilIcon, Text, Tooltip } from 'discord-mana';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
+import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import styles from './GroupTitle.module.css';
 
 export const GroupTitle = ({ channel }: { channel: Channel }) => (
   <>
     <HiddenVisually>Group DM</HiddenVisually>
 
-    <div className={styles.avatar} aria-hidden>
-      <GroupAvatar channel={channel} size={24} />
-    </div>
+    <Tooltip text="Edit Group" position="bottom" ariaHidden>
+      <Clickable className={styles.button} aria-label="Edit Group" onClick={notBuiltYet}>
+        <div className={styles.avatar}>
+          <GroupAvatar channel={channel} size={24} />
+        </div>
 
-    <HeaderBar.Title>{useChannelName(channel)}</HeaderBar.Title>
+        <Text variant="body-md/medium" color="text-strong">
+          {useChannelName(channel)}
+        </Text>
+
+        <PencilIcon className={styles.pencil} size="xs" color="currentColor" />
+      </Clickable>
+    </Tooltip>
   </>
 );

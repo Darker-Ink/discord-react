@@ -1,6 +1,7 @@
 .bar {
   display: flex;
   align-items: center;
+  padding-block-start: 3px;
   padding-inline-end: var(--space-4);
 }
 

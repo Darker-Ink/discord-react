@@ -23,7 +23,9 @@ import { AddReactionButton } from './AddReactionButton';
 import { MessageMenu } from './MessageMenu';
 import styles from './MessageRow.module.css';
 import { MessageToolbar, UnsentToolbar } from './MessageToolbar';
+import { NewMemberBadge } from './NewMemberBadge';
 import { ReactorsTooltip } from './ReactorsTooltip';
+import { UploadProgress } from './UploadProgress';
 
 interface MessageRowProps {
   message: Message;
@@ -47,7 +49,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
   const { id, channel_id: channelId, sendState, message_reference: reference } = message;
 
   const shown = useShownMessage(message, guildId);
-  const resolvers = useRowResolvers(message, guildId);
+  const resolvers = useRowResolvers(message, guildId, channelAbilities.canSend);
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
 
   const isEditing = useStore(composerStore, ({ editing }) => {
@@ -75,8 +77,12 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
   };
 
   const actions = useMemo(
-    (): Partial<MessageActions> => ({ onDismissMessage: () => client.messages.discard(message) }),
-    [message],
+    (): Partial<MessageActions> => ({
+      onDismissMessage: () => client.messages.discard(message),
+      onWave: ({ id: stickerId }) => client.messages.greet(channelId, stickerId, message),
+      onPollVote: (_shown, answerIds) => client.messages.vote(message, answerIds),
+    }),
+    [channelId, message],
   );
 
   return (
@@ -91,6 +97,9 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           isGroupStart={isGroupStart}
           mentioned={isMentioned(message, viewer)}
           sendState={sendState}
+          accessories={message.upload && <UploadProgress message={message} />}
+          currentUserId={viewer.userId}
+          authorBadge={<NewMemberBadge user={message.author} guildId={guildId ?? null} />}
           selected={isEditing || contextMenu !== null}
           replying={isReplying}
           hoverBar={isEditing ? undefined : renderToolbar(message)}

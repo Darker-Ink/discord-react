@@ -1,7 +1,7 @@
-import { isPrivateChannel, isThread, Permissions, type Channel, type Role } from '@discord-react/core';
+import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord-react/core';
 import type { EditorCustomEmoji, EditorResolvers, EmojiPickerGuild } from 'discord-mana';
 import { useMemo } from 'react';
-import { getMentionableUsers, searchUsers } from '@/features/composer/lib/searchMentions';
+import { getMentionableUsers, searchChannels, searchRoles, searchUsers } from '@/features/composer/lib/searchMentions';
 import { requestMatchingMembers } from '@/features/composer/lib/requestMatchingMembers';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
@@ -9,8 +9,6 @@ import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useResolvers } from '@/shared/hooks/useResolvers';
 
 const normalize = (name: string) => name.toLowerCase().replaceAll('_', '');
-
-const byPosition = (a: Role, b: Role) => b.position - a.position;
 
 /** Everything the input suggests and turns into mentions and emojis. */
 export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGuild[]): EditorResolvers => {
@@ -26,9 +24,9 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
     const channels = groups.flatMap((group) => group.channels);
 
     // The @everyone role has the server's id, and its own row in the list.
-    const roles = Object.values(guild?.roles ?? {})
-      .filter(({ id, mentionable }) => id !== guild?.id && (mentionable || canMentionEveryone))
-      .sort(byPosition);
+    const roles = Object.values(guild?.roles ?? {}).filter(({ id, mentionable }) => {
+      return id !== guild?.id && (mentionable || canMentionEveryone);
+    });
 
     const emojis = emojiGuilds.flatMap((emojiGuild): EditorCustomEmoji[] => {
       return emojiGuild.emojis.map((emoji) => ({ ...emoji, guildName: emojiGuild.name }));
@@ -48,6 +46,9 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
 
         return searchUsers(query, { channel, source, guild });
       },
+
+      searchRoles: (query) => searchRoles(query, roles),
+      searchChannels: (query) => searchChannels(query, channels),
 
       searchEmojis: (query) => ({
         custom: emojis.filter(({ name }) => normalize(name).includes(normalize(query))),

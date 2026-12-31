@@ -1,0 +1,101 @@
+import { isThread, Permissions, type Channel } from '@discord-react/core';
+import {
+  AppsIcon,
+  AttachButton,
+  CalendarPlusIcon,
+  FileUpIcon,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  PollsIcon,
+  Popout,
+  ThreadPlusIcon,
+  type MenuIconComponent,
+} from 'discord-mana';
+import { useRef } from 'react';
+import { getScheduleLabels } from '@/features/composer/lib/getScheduleLabels';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { addUploads } from '@/features/composer/lib/uploads';
+
+interface AttachMenuProps {
+  channel: Channel;
+
+  /** The user can't write here. They might be allowed to start threads. */
+  isDisabled: boolean;
+
+  className: string;
+}
+
+/** Without an action it's something we don't have yet. */
+const renderItem = (label: string, icon: MenuIconComponent, action?: () => void) => (
+  <MenuItem id={label} label={label} leadingAccessory={{ type: 'icon', icon }} action={action} />
+);
+
+/** The + in front of the text. */
+export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) => {
+  const buttonRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { can } = usePermissions(channel.id);
+  const canHaveThreads = channel.guild_id !== undefined && !isThread(channel);
+  const canUpload = !isDisabled && can(Permissions.AttachFiles);
+  const canSendPolls = !isDisabled && can(Permissions.SendPolls);
+  const canCreateThreads = canHaveThreads && can(Permissions.CreatePublicThreads);
+
+  return (
+    <>
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        hidden
+        onChange={({ target }) => {
+          addUploads(channel.id, [...(target.files ?? [])]);
+
+          // So that the same file can be picked again.
+          target.value = '';
+        }}
+      />
+
+      <Popout
+        targetElementRef={buttonRef}
+        position="top"
+        align="left"
+        spacing={8}
+        animation={Popout.Animation.NONE}
+        renderPopout={({ closePopout }) => (
+          <Menu navId="channel-attach" aria-label="More message options" onClose={closePopout} onSelect={undefined}>
+            {canUpload && renderItem('Upload a File', FileUpIcon, () => inputRef.current?.click())}
+            {canCreateThreads && renderItem('Create Thread', ThreadPlusIcon)}
+            {canSendPolls && renderItem('Create Poll', PollsIcon)}
+            {!isDisabled && renderItem('Use Apps', AppsIcon)}
+
+            {!isDisabled && (
+              <MenuItem
+                id="schedule"
+                label="Schedule Message"
+                leadingAccessory={{ type: 'icon', icon: CalendarPlusIcon }}
+              >
+                {getScheduleLabels().map((label) => (
+                  <MenuItem key={label} id={label} label={label} />
+                ))}
+
+                <MenuSeparator />
+                <MenuItem id="custom-time" label="Custom..." />
+              </MenuItem>
+            )}
+          </Menu>
+        )}
+      >
+        {(props) => (
+          <AttachButton
+            ref={buttonRef}
+            disabled={isDisabled && !canCreateThreads}
+            className={className}
+            aria-expanded={props['aria-expanded']}
+            onClick={props.onClick}
+          />
+        )}
+      </Popout>
+    </>
+  );
+};

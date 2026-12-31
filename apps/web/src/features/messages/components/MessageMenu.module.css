@@ -1,0 +1,31 @@
+.quickReactions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px;
+}
+
+.reaction {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+  cursor: pointer;
+}
+
+.reaction:hover,
+.focused {
+  background: var(--background-mod-normal);
+}
+
+.reaction:active {
+  background: var(--background-mod-muted);
+}
+
+.emoji {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
