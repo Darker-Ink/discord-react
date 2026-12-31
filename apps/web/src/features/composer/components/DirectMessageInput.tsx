@@ -6,7 +6,7 @@ import { DIRECT_MESSAGE_INPUT } from '@/features/composer/lib/inputType';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
-import { useOpenDirectMessage } from '@/shared/hooks/useOpenDirectMessage';
+import { openConversation } from '@/features/dms';
 import { client } from '@/shared/lib/client';
 
 /** Stands in for the DM, which might not exist before something is sent. */
@@ -22,7 +22,6 @@ export const DirectMessageInput = (props: UserPopoutMessageInputProps) => {
   const emojiPicker = useEmojiPicker(channel);
   const resolvers = useEditorResolvers(channel, emojiPicker.guilds);
   const limit = getMessageLimit(useCurrentUser());
-  const openDirectMessage = useOpenDirectMessage();
 
   const send = async (value: string) => {
     const content = value.trim();
@@ -36,7 +35,7 @@ export const DirectMessageInput = (props: UserPopoutMessageInputProps) => {
     client.messages.send(channelId, { content });
     recordSentEmojis(content);
     onClose?.();
-    void openDirectMessage(user.id);
+    void openConversation(user.id);
 
     return true;
   };

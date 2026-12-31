@@ -1,6 +1,7 @@
 import { ChannelType, type Channel } from '@discord-react/core';
 import { GroupPlusIcon, HeaderBar, PhoneCallIcon, VideoIcon } from 'discord-mana';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { openAddPeople } from '@/features/dms';
 import { PinsButton } from '@/features/pins';
 import { MembersButton } from './MembersButton';
 import { ProfilePanelButton } from './ProfilePanelButton';
@@ -18,7 +19,7 @@ export const PrivateToolbar = ({ channel }: { channel: Channel }) => {
       <HeaderBar.Icon
         icon={GroupPlusIcon}
         tooltip={isGroup ? 'Invite to Group DM' : 'Add to DM'}
-        onClick={notBuiltYet}
+        onClick={() => void openAddPeople(channel)}
       />
 
       {isGroup ? <MembersButton /> : <ProfilePanelButton />}

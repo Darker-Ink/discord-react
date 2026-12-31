@@ -3,6 +3,9 @@ export interface MenuTarget {
   selection: string;
 
   link: string | null;
+
+  /** The person whose name, picture or mention was clicked. */
+  userId: string | null;
 }
 
 /** What the user right-clicked in a message. */
@@ -13,5 +16,6 @@ export const getMenuTarget = (target: Element): MenuTarget => {
   return {
     selection: isOnSelection ? (selection?.toString().trim() ?? '') : '',
     link: target.closest<HTMLAnchorElement>('a[href]')?.href ?? null,
+    userId: target.closest<HTMLElement>('[data-user-id]')?.dataset.userId ?? null,
   };
 };

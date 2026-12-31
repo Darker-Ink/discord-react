@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Checkbox, ConfirmModal, type ModalRenderProps } from 'discord-mana';
-import { leaveGroup } from '@/features/dms/lib/actions';
+import { closeConversation } from '@/features/dms/lib/closeConversation';
 import { getGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 
 interface LeaveGroupModalProps extends ModalRenderProps {
@@ -22,7 +22,7 @@ export const LeaveGroupModal = ({ group, ...modalProps }: LeaveGroupModalProps) 
         </>
       }
       confirmText="Leave Group"
-      onConfirm={() => leaveGroup(group.id, isSilent)}
+      onConfirm={() => closeConversation(group.id, { isSilent })}
     >
       <Checkbox
         checked={isSilent}

@@ -156,6 +156,7 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
       >
         {({ onClick, ...triggerProps }, { isShown }) => (
           <MessageUsername
+            userId={message.author.id}
             compact
             author={mentionsAuthor ? { ...repliedAuthor, nick: `@${repliedAuthor.nick}` } : repliedAuthor}
             channel={channel}

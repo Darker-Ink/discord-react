@@ -17,7 +17,6 @@ export const ProfilePopout = ({ user, guildId, channelId, closePopout }: UserPop
         guildId={guildId}
         channelId={channelId}
         closePopout={closePopout}
-        showNote={false}
       />
     </ProfileContexts>
   );

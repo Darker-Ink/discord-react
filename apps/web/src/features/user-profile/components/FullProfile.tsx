@@ -1,5 +1,6 @@
-import { UserProfileModal, type APIProfileUser, type ModalRenderProps } from 'discord-mana';
+import type { APIProfileUser, ModalRenderProps } from 'discord-mana';
 import { useProfileData } from '@/features/user-profile/hooks/useProfileData';
+import { ProfileModal } from '@/features/users/components/ProfileModal';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { ProfileContexts } from './ProfileContexts';
 
@@ -8,22 +9,24 @@ interface FullProfileProps extends ModalRenderProps {
 
   /** Adds what the server has of them, like their roles. */
   guildId?: string | null;
+
+  focusesNote?: boolean;
 }
 
-export const FullProfile = ({ user, guildId = null, transitionState, onClose }: FullProfileProps) => {
+/** The full profile with what the client knows of someone, which stays up to date while it's open. */
+export const FullProfile = ({ user, guildId = null, focusesNote, ...modalProps }: FullProfileProps) => {
   const data = useProfileData(user, guildId);
   const currentUser = useCurrentUser();
 
   return (
     <ProfileContexts guildId={guildId}>
-      <UserProfileModal
+      <ProfileModal
+        {...modalProps}
         {...data}
         user={user}
         guildId={guildId}
         currentUser={currentUser}
-        transitionState={transitionState}
-        onClose={() => void onClose()}
-        showNote={false}
+        startsWithNote={focusesNote}
       />
     </ProfileContexts>
   );

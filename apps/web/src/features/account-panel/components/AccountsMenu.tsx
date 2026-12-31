@@ -1,17 +1,8 @@
 import type { User } from '@discord-react/core';
-import { CircleCheckIcon, Menu, MenuGroup, MenuItem, openConfirmModal, Text } from 'discord-mana';
+import { CircleCheckIcon, Menu, MenuGroup, MenuItem, Text } from 'discord-mana';
+import { accountModals } from '@/features/account';
 import { UserAvatar } from '@/shared/components/UserAvatar';
-import { client } from '@/shared/lib/client';
 import styles from './AccountsMenu.module.css';
-
-const confirmLogout = () => {
-  openConfirmModal({
-    title: 'Log Out',
-    subtitle: 'Are you sure you want to log out?',
-    confirmText: 'Log Out',
-    onConfirm: client.auth.logout,
-  });
-};
 
 const AccountLabel = ({ user }: { user: User }) => (
   <div className={styles.account}>
@@ -46,7 +37,7 @@ export const AccountsMenu = ({ user, onClose }: AccountsMenuProps) => (
 
     <MenuGroup>
       <MenuItem id="manage-accounts" label="Manage Accounts" />
-      <MenuItem id="log-out" label="Log Out" color="danger" action={confirmLogout} />
+      <MenuItem id="log-out" label="Log Out" color="danger" action={() => void accountModals.logOut.open()} />
     </MenuGroup>
   </Menu>
 );

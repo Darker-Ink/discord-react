@@ -6,3 +6,4 @@ export { MessageEditor } from './components/MessageEditor';
 export { useFileDrop } from './hooks/useFileDrop';
 export { useHasStatus } from './hooks/useHasStatus';
 export { composerStore, startEditing, startReply, stopEditing, stopReply } from './lib/composerStore';
+export { canInsertInto, insertIntoEditor } from './lib/openEditors';

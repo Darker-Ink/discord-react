@@ -3,9 +3,9 @@ import clsx from 'clsx';
 import { Clickable, textVariantClassNames, XSmallIcon } from 'discord-mana';
 import type { ReactNode, Ref } from 'react';
 import { ListRow } from '@/shared/components/ListRow';
-import { PrivateChannelMenu } from '@/shared/components/PrivateChannelMenu';
+import { leaveConversation } from '@/features/dms';
+import { PrivateChannelMenu } from '@/features/user-menu';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useClosePrivateChannel } from '@/shared/hooks/useClosePrivateChannel';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -59,7 +59,6 @@ export const PrivateChannelRow = ({
   // Every message in a DM counts as a mention.
   const isUnread = useClientStore('readStates', ({ readStates }) => (readStates[channel.id]?.mentionCount ?? 0) > 0);
   const isMuted = isChannelMuted(channel, useGuildSettings(DIRECT_MESSAGES)) || isDimmed;
-  const close = useClosePrivateChannel(channel);
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <PrivateChannelMenu channelId={channel.id} onClose={onClose} />
@@ -88,7 +87,7 @@ export const PrivateChannelRow = ({
             <Clickable
               className={styles.close}
               aria-label={channel.type === ChannelType.GroupDM ? 'Leave Group' : 'Close DM'}
-              onClick={close}
+              onClick={() => void leaveConversation(channel)}
             >
               <XSmallIcon size="xs" color="currentColor" />
             </Clickable>

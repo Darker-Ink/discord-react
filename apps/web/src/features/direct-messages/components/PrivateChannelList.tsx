@@ -1,6 +1,7 @@
 import { appearance } from '@discord-react/settings';
 import { Button, ListThin, type ListScrollerHandle } from 'discord-mana';
 import { useEffect, useRef } from 'react';
+import { openQuickSwitcher } from '@/features/account';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { usePrivateChannels } from '@/features/direct-messages/hooks/usePrivateChannels';
 import { FriendsRow } from './FriendsRow';
@@ -78,7 +79,13 @@ export const PrivateChannelList = () => {
   return (
     <nav className={styles.sidebar} aria-label="Direct Messages">
       <div className={styles.search}>
-        <Button variant="secondary" size="sm" fullWidth text="Find or start a conversation" />
+        <Button
+          variant="secondary"
+          size="sm"
+          fullWidth
+          text="Find or start a conversation"
+          onClick={() => void openQuickSwitcher()}
+        />
       </div>
 
       <ListThin

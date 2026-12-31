@@ -115,6 +115,7 @@ export const MessageUsername = ({
   popoutProps,
   showPopout = false,
   usernameRef,
+  userId,
   onClick,
   onContextMenu,
   className,
@@ -132,6 +133,8 @@ export const MessageUsername = ({
   /** The user popout is open (animates the name's effect). */
   showPopout?: boolean;
   usernameRef?: Ref<HTMLElement>;
+  /** In the page as `data-user-id`, for menus that open from a message. */
+  userId?: string;
   onClick?: MouseEventHandler<HTMLElement>;
   onContextMenu?: MouseEventHandler<HTMLElement>;
   className?: string;
@@ -152,6 +155,7 @@ export const MessageUsername = ({
         onClick={onClick}
         onContextMenu={onContextMenu}
         data-text={author.nick}
+        data-user-id={userId}
       >
         {showEffects ? (
           <UserNameWithEffects
@@ -315,6 +319,7 @@ export const MessageHeader = memo(
               onMouseEnter={() => setAvatarHovered(true)}
               onMouseLeave={() => setAvatarHovered(false)}
               src={avatarSrc}
+              data-user-id={user.id}
               aria-hidden
               className={clsx(styles.avatar, { [styles.clickable]: hasPopout || onClickAvatar != null })}
               alt=" "
@@ -366,6 +371,7 @@ export const MessageHeader = memo(
                   }
                   badges={roleIcon != null ? [roleIcon] : undefined}
                   usernameRef={usernameRef}
+                  userId={user.id}
                   popoutProps={hasPopout ? triggerProps : undefined}
                   showPopout={isShown}
                   onClick={

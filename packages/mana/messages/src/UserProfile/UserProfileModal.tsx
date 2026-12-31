@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import clsx from 'clsx';
 import {
   Button,
@@ -187,10 +187,16 @@ const ModalButtons = ({
 
 ModalButtons.displayName = 'UserProfileModalButtons';
 
-const NoteSection = ({ data }: { data: UserProfileData }) => {
+const NoteSection = ({ data, startsEditing }: { data: UserProfileData; startsEditing: boolean }) => {
   const i18n = useUserProfileI18n();
   const actions = useUserProfileActions();
   const [edited, setEdited] = useState<string>();
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (startsEditing) noteRef.current?.focus();
+  }, [startsEditing]);
+
   const note = edited ?? data.note ?? '';
   // Without `onUpdateNote` the note can't be written, so an empty one isn't shown.
   if (actions.onUpdateNote == null && note === '') return null;
@@ -203,6 +209,7 @@ const NoteSection = ({ data }: { data: UserProfileData }) => {
     >
       <div className={clsx(noteStyles.container, styles.note)}>
         <EditableText
+          inputRef={noteRef}
           value={note}
           onCommit={(value) => {
             if (value === note) return;
@@ -242,6 +249,7 @@ const ProfileColumn = ({
   showStatus,
   onSendMessage,
   hasEntered,
+  startsWithNote,
   fadeInProfileFrame,
 }: {
   data: UserProfileData;
@@ -251,6 +259,7 @@ const ProfileColumn = ({
   guildId: string | null;
   onSendMessage?: () => void;
   hasEntered: boolean;
+  startsWithNote: boolean;
   fadeInProfileFrame: boolean;
 }) => {
   const i18n = useUserProfileI18n();
@@ -350,7 +359,7 @@ const ProfileColumn = ({
             <UserProfileConnections connectedAccounts={connections} className={styles.profileAppConnections} />
           </UserProfileSection>
         )}
-        {!isCurrentUser && showNote && <NoteSection data={data} />}
+        {!isCurrentUser && showNote && <NoteSection data={data} startsEditing={startsWithNote && hasEntered} />}
       </ScrollerThin>
       {data.profileEffect != null && (
         <ProfileEffects profileEffect={data.profileEffect} isHovering={isHoveringOrFocusing} />
@@ -593,6 +602,8 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   renderMessageInput?: (props: UserPopoutMessageInputProps) => ReactNode;
   /** Shows the Note section. Defaults to `true`. */
   showNote?: boolean;
+  /** Puts the focus in the note when the modal has opened. */
+  startsWithNote?: boolean;
   /** Shows the online status on the avatar. Defaults to `true`. */
   showStatus?: boolean;
 }
@@ -611,6 +622,7 @@ export const UserProfileModal = ({
   onClose,
   onSendMessage: onSendMessageProp,
   showNote = true,
+  startsWithNote = false,
   showStatus = true,
   ...props
 }: UserProfileModalProps) => {
@@ -696,6 +708,7 @@ export const UserProfileModal = ({
                   isCurrentUser={isCurrentUser}
                   guildId={guildId}
                   showNote={showNote}
+                  startsWithNote={startsWithNote}
                   showStatus={showStatus}
                   onSendMessage={onSendMessage}
                   hasEntered={transitionState == null || transitionState === ModalTransitionState.ENTERED}

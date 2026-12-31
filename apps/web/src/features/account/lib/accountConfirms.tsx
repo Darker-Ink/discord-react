@@ -1,6 +1,7 @@
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { defineAlert, defineConfirm } from '@/features/modals';
-import { deauthorizeApp, deleteAccount, logOut } from './actions';
+import { client } from '@/shared/lib/client';
+import { deauthorizeApp, deleteAccount } from './actions';
 
 const TEAMS_URL = 'https://discord.com/developers/teams';
 
@@ -8,7 +9,7 @@ export const logOutConfirm = defineConfirm(() => ({
   title: 'Log Out',
   subtitle: 'Are you sure you want to logout?',
   confirmText: 'Log Out',
-  onConfirm: logOut,
+  onConfirm: () => client.auth.logout(),
 }));
 
 /** An account without a password. Others go through `deleteAccount`, which asks for it. */

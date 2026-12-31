@@ -40,6 +40,9 @@ export interface UserProfileActions {
   onEditNote?: (user: APIProfileUser) => void;
   /** Saves the note edited in the full profile; without it the note is read-only. */
   onUpdateNote?: (user: APIProfileUser, note: string) => void | Promise<unknown>;
+  /** Edit and clear on the viewer's own custom status; it has no buttons without both. */
+  onEditCustomStatus?: () => void;
+  onClearCustomStatus?: () => void;
   /** Reacts to or replies to the user's custom status. */
   onReactToStatus?: (user: APIProfileUser, source: UserProfileInteractionSource) => void;
   onReplyToStatus?: (user: APIProfileUser, source: UserProfileInteractionSource) => void;

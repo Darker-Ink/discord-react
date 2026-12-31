@@ -7,7 +7,7 @@ import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUser, useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
 import { getVisibleMember } from '@/shared/lib/visibleUser';
 import type { User } from '@discord-react/core';
-import { MemberMenu } from './MemberMenu';
+import { UserMenu } from '@/features/user-menu';
 
 interface MemberRowProps {
   /** Missing while the row is loading. */
@@ -34,7 +34,7 @@ const LoadedRow = ({ user, channelId, guildId, isOwner, index }: Omit<MemberRowP
   const nickname = useClientStore('relationships', ({ relationships }) => relationships[user.id]?.nickname);
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
-    <MemberMenu {...props} user={user} guildId={guildId} />
+    <UserMenu {...props} userId={user.id} guildId={guildId} channelId={channelId} />
   ));
 
   return (

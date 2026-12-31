@@ -377,7 +377,7 @@ export const UserMention = ({
     );
   const name = getUserDisplayName(user, guildId != null ? resolvers.resolveMember?.(user.id)?.nick : null);
   const pill = (props?: object) => (
-    <Mention ref={ref} className={className} {...props}>
+    <Mention ref={ref} className={className} data-user-id={user.id} {...props}>
       {`@${name}`}
     </Mention>
   );

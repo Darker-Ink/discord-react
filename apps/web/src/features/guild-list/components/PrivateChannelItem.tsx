@@ -6,7 +6,7 @@ import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
 import { getPrivateChannelLabel } from '@/features/guild-list/lib/labels';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';
-import { PrivateChannelMenu } from '@/shared/components/PrivateChannelMenu';
+import { PrivateChannelMenu } from '@/features/user-menu';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useRecipients } from '@/shared/hooks/useRecipients';

@@ -13,9 +13,10 @@ interface AccountPopoutHeaderProps {
   data: UserProfileData;
   avatarSrc: string | null;
   onOpenProfile: () => void;
+  onEditStatus: () => void;
 }
 
-export const AccountPopoutHeader = ({ data, avatarSrc, onOpenProfile }: AccountPopoutHeaderProps) => {
+export const AccountPopoutHeader = ({ data, avatarSrc, onOpenProfile, onEditStatus }: AccountPopoutHeaderProps) => {
   const { user, displayProfile, customStatus } = data;
   const [prompt] = useState(getRandomPrompt);
 
@@ -42,7 +43,7 @@ export const AccountPopoutHeader = ({ data, avatarSrc, onOpenProfile }: AccountP
           themeType="POPOUT"
         />
       ) : (
-        <AddCustomStatusBubble prompt={prompt} label="Add custom status" />
+        <AddCustomStatusBubble prompt={prompt} label="Add custom status" onClick={onEditStatus} />
       )}
     </div>
   );

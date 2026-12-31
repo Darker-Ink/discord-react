@@ -1,6 +1,6 @@
 import { getMessageLimit, type Channel } from '@discord-react/core';
 import { ChannelTextArea, MessageUploads, type ChannelTextAreaHandle, type CommandOptionUpload } from 'discord-mana';
-import { useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
@@ -15,6 +15,7 @@ import { stopReply } from '@/features/composer/lib/composerStore';
 import { editLastMessage } from '@/features/composer/lib/editLastMessage';
 import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
 import { MESSAGE_INPUT } from '@/features/composer/lib/inputType';
+import { registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
 import {
@@ -66,6 +67,8 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
   const { askAboutWarning, warningPopout } = useContentWarning(containerRef);
 
   useComposerFocus(id, editorRef);
+
+  useEffect(() => (editorRef.current ? registerEditor(id, editorRef.current) : undefined), [id]);
 
   const onChange = (text: string) => {
     if (text !== '' && text !== draft) {

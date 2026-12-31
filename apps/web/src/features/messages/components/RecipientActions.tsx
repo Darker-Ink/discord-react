@@ -1,14 +1,8 @@
 import { isBlocked, RelationshipType, type User } from '@discord-react/core';
 import { Button, Clickable, GuildIconSizes, StackedGuildIcons, Text, useUserProfileData } from 'discord-mana';
-import {
-  confirmBlock,
-  confirmRemoveFriend,
-  openFullProfile,
-  ProfileContexts,
-  useProfileData,
-} from '@/features/user-profile';
+import { openFullProfile, ProfileContexts, useProfileData } from '@/features/user-profile';
+import { addFriend, unblockUser, userModals } from '@/features/users';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { client } from '@/shared/lib/client';
 import styles from './RecipientActions.module.css';
 
 const MutualServers = ({ user }: { user: User }) => {
@@ -49,17 +43,20 @@ export const RecipientActions = ({ user }: { user: User }) => {
       </ProfileContexts>
 
       {isFriend && (
-        <Button size="sm" variant="secondary" text="Remove Friend" onClick={() => confirmRemoveFriend(user)} />
+        <Button
+          size="sm"
+          variant="secondary"
+          text="Remove Friend"
+          onClick={() => void userModals.removeFriend.open({ user })}
+        />
       )}
 
-      {!relationship && !user.bot && (
-        <Button size="sm" text="Add Friend" onClick={() => void client.relationships.add(id)} />
-      )}
+      {!relationship && !user.bot && <Button size="sm" text="Add Friend" onClick={() => void addFriend(user)} />}
 
       {isRecipientBlocked ? (
-        <Button size="sm" variant="secondary" text="Unblock" onClick={() => void client.relationships.remove(id)} />
+        <Button size="sm" variant="secondary" text="Unblock" onClick={() => void unblockUser(user)} />
       ) : (
-        <Button size="sm" variant="secondary" text="Block" onClick={() => confirmBlock(user)} />
+        <Button size="sm" variant="secondary" text="Block" onClick={() => void userModals.block.open({ user })} />
       )}
     </div>
   );

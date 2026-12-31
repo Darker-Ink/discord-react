@@ -9,6 +9,7 @@ import {
 } from 'discord-mana';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
 import { ProfileContexts, openFullProfile, useProfileData } from '@/features/user-profile';
+import { openCustomStatus } from '@/features/users';
 import styles from './AccountPopout.module.css';
 import { AccountPopoutActions } from './AccountPopoutActions';
 import { AccountPopoutHeader } from './AccountPopoutHeader';
@@ -32,6 +33,11 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
     openFullProfile(user);
   };
 
+  const editStatus = () => {
+    onClose();
+    openCustomStatus();
+  };
+
   return (
     <Dialog aria-label="Manage profile and status" className={styles.popout}>
       <UserProfileThemeContainer
@@ -41,7 +47,7 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
         themeType="POPOUT"
         profileFrame={data.profileFrame}
       >
-        <AccountPopoutHeader data={data} avatarSrc={avatarSrc} onOpenProfile={openProfile} />
+        <AccountPopoutHeader data={data} avatarSrc={avatarSrc} onOpenProfile={openProfile} onEditStatus={editStatus} />
 
         <ScrollerThin fade className={styles.body}>
           <AccountPopoutName data={data} onOpenProfile={openProfile} />

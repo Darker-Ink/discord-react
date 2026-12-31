@@ -2,8 +2,11 @@ import { openMediaViewer, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { DirectMessageInput } from '@/features/composer';
-import { addFriend, confirmBlock, confirmRemoveFriend } from '@/features/user-profile/lib/friendActions';
+import { saveNote } from '@/features/user-profile/lib/noteStore';
+import { openConversation } from '@/features/dms';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
+import { addFriend, openCustomStatus, userModals } from '@/features/users';
+import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 
 const AVATAR_SIZE = 1024;
@@ -25,8 +28,14 @@ export const useProfileActions = (): UserProfileActions => {
   return useMemo(
     () => ({
       onAddFriend: addFriend,
-      onRemoveFriend: confirmRemoveFriend,
-      onBlock: confirmBlock,
+      onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
+      onIgnore: (user) => void userModals.ignore.open({ user }),
+      onBlock: (user) => void userModals.block.open({ user }),
+      onUpdateNote: ({ id }, note) => saveNote(id, note),
+      onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
+      onEditCustomStatus: openCustomStatus,
+      onClearCustomStatus: () => void client.settings.setCustomStatus(null),
+      onSendMessage: ({ id }) => void openConversation(id),
       onCopyUserId: ({ id }) => void navigator.clipboard.writeText(id),
       onOpenAvatar: (_user, url) => openAvatar(url),
       onOpenMutualGuild: (guildId) => navigate(getChannelPath(guildId)),

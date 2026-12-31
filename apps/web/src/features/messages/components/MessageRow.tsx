@@ -18,6 +18,7 @@ import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
+import { UserMenu } from '@/features/user-menu';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { client } from '@/shared/lib/client';
 import { AddReactionButton } from './AddReactionButton';
@@ -62,9 +63,13 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
 
   const [menuTarget, setMenuTarget] = useState<MenuTarget>();
 
-  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
-    <MessageMenu message={message} target={menuTarget} onClose={onClose} />
-  ));
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => {
+    return menuTarget?.userId ? (
+      <UserMenu userId={menuTarget.userId} guildId={guildId} channelId={channelId} onClose={onClose} />
+    ) : (
+      <MessageMenu message={message} target={menuTarget} onClose={onClose} />
+    );
+  });
 
   const onContextMenu = (event: MouseEvent<HTMLLIElement>) => {
     // Clicks in popouts that were opened from the message arrive here too.

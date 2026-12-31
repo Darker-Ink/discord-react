@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { useQuickSwitcherShortcut } from '@/features/account';
 import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
 import { PrivateChannelList } from '@/features/direct-messages';
@@ -12,6 +13,8 @@ import { TitleBar } from './TitleBar';
 
 export const MainLayout = ({ children }: { children: ReactNode }) => {
   const { guildId } = useCurrentRoute();
+
+  useQuickSwitcherShortcut();
 
   return (
     <LayoutGrid>

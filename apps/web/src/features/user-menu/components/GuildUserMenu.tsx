@@ -1,0 +1,57 @@
+import type { User } from '@discord-react/core';
+import { Menu, MenuGroup } from 'discord-mana';
+import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
+import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
+import { useModerationItems } from '@/features/user-menu/hooks/useModerationItems';
+import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
+import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
+import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
+import { renderCopyItem } from '@/shared/lib/renderCopyItem';
+
+interface GuildUserMenuProps {
+  user: User;
+  guildId: string;
+  onClose: () => void;
+}
+
+/** What the user can do with someone in a server. */
+export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) => {
+  const person = usePersonItems(user, guildId);
+  const relationship = useRelationshipItems(user);
+  const moderation = useModerationItems(user, guildId);
+  const mention = useMentionItem(user);
+  const invite = useInviteItem(user, guildId);
+
+  return (
+    <Menu navId="user-context" aria-label="User Settings Actions" onClose={onClose} onSelect={undefined}>
+      <MenuGroup>
+        {person.profile}
+        {mention}
+        {person.message}
+        {person.call}
+        {person.note}
+        {relationship.friendNickname}
+      </MenuGroup>
+
+      <MenuGroup>
+        {moderation.nickname}
+        {renderAppsItem()}
+        {invite}
+        {relationship.friend}
+        {relationship.ignore}
+        {relationship.block}
+      </MenuGroup>
+
+      <MenuGroup>{moderation.roles}</MenuGroup>
+
+      <MenuGroup>
+        {moderation.verify}
+        {moderation.timeout}
+        {moderation.kick}
+        {moderation.ban}
+      </MenuGroup>
+
+      <MenuGroup>{renderCopyItem('Copy User ID', user.id)}</MenuGroup>
+    </Menu>
+  );
+};

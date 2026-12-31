@@ -12,10 +12,6 @@ export const updateGroup = (channelId: string, changes: GroupChanges) => {
   return request('PATCH', `/channels/${channelId}`, { body: changes });
 };
 
-export const leaveGroup = (channelId: string, silent: boolean) => {
-  return request('DELETE', `/channels/${channelId}`, { query: { silent } });
-};
-
 /** Nobody is told about it. */
 export const leaveGroups = (channelIds: string[]) => {
   return request('POST', '/users/@me/channels/bulk-leave', { body: { channel_ids: channelIds } });

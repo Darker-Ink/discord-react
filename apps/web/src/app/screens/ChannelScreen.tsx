@@ -7,6 +7,7 @@ import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
+import { addRecentChannel } from '@/shared/lib/recentChannels';
 import { getChannelPath } from '@/shared/lib/routes';
 
 /** The channel to open when the address only has the server. */
@@ -29,6 +30,7 @@ export const ChannelScreen = () => {
   useEffect(() => {
     if (isOpen && channelId) {
       setLastChannel(guildId, channelId);
+      addRecentChannel(channelId);
     }
 
     client.subscriptions.openGuild(guildId, isOpen ? channelId : null);

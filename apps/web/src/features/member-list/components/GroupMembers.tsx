@@ -7,6 +7,7 @@ import {
   ListNavigatorProvider,
   type AdvancedScrollerHandle,
 } from 'discord-mana';
+import { openAddPeople } from '@/features/dms';
 import { useMemberNavigator } from '@/features/member-list/hooks/useMemberNavigator';
 import { useRecipients } from '@/shared/hooks/useRecipients';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
@@ -14,9 +15,6 @@ import styles from './MemberList.module.css';
 import { MemberRow } from './MemberRow';
 
 const MAX_PEOPLE = 10;
-
-/** Adding people to a group isn't built yet. */
-const invite = () => undefined;
 
 const isLoaded = (user: User | null | undefined): user is User => Boolean(user);
 
@@ -48,7 +46,13 @@ export const GroupMembers = ({ channel }: { channel: Channel }) => {
 
         {people.length < MAX_PEOPLE && (
           <div className={styles.invite}>
-            <Button variant="secondary" fullWidth icon={GroupPlusIcon} text="Invite to Group DM" onClick={invite} />
+            <Button
+              variant="secondary"
+              fullWidth
+              icon={GroupPlusIcon}
+              text="Invite to Group DM"
+              onClick={() => void openAddPeople(channel)}
+            />
           </div>
         )}
       </AdvancedScrollerThin>

@@ -29,12 +29,6 @@ export const disableAccount = (password: string) => request('POST', '/users/@me/
 
 export const deleteAccount = (password: string) => request('POST', '/users/@me/delete', { body: { password } });
 
-export const logOut = () => {
-  return request('POST', '/auth/logout', {
-    body: { provider: null, token: null, voip_provider: null, voip_token: null },
-  });
-};
-
 /** Sends a code to the current email, which is needed to change it. */
 export const sendEmailCode = () => request('PUT', '/users/@me/email');
 

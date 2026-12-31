@@ -19,7 +19,14 @@ import {
   Tooltip,
   useSpring,
 } from '@discord-mana/components';
-import { ArrowAngleLeftUpIcon, ChevronSmallDownIcon, CirclePlusIcon, ReactionIcon } from '@discord-mana/icons';
+import {
+  ArrowAngleLeftUpIcon,
+  ChevronSmallDownIcon,
+  CirclePlusIcon,
+  PencilIcon,
+  ReactionIcon,
+  TrashIcon,
+} from '@discord-mana/icons';
 import { Emoji } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { UserProfileThemeTypes, type UserProfileThemeType } from './theme';
@@ -288,6 +295,48 @@ export const CustomStatusToolbar = ({
 
 CustomStatusToolbar.displayName = 'CustomStatusToolbar';
 
+/** Edit and Clear buttons that float over the viewer's own status while it's hovered. */
+export const OwnStatusToolbar = ({ isVisible, isExpandable }: { isVisible: boolean; isExpandable: boolean }) => {
+  const i18n = useUserProfileI18n();
+  const { onEditCustomStatus, onClearCustomStatus } = useUserProfileActions();
+  const button = (label: string, tooltip: string, icon: ReactNode, onClick?: () => void, hasPopup = false) => (
+    <Tooltip asContainer text={tooltip} delay={isExpandable ? 300 : 0} ariaHidden>
+      <Clickable
+        className={clsx(toolbarStyles.button, miniToolbarStyles.button)}
+        aria-label={label}
+        aria-haspopup={hasPopup ? 'dialog' : undefined}
+        onClick={onClick}
+      >
+        {icon}
+      </Clickable>
+    </Tooltip>
+  );
+  return (
+    <div
+      className={clsx(toolbarStyles.popover, toolbarStyles.statusPopover, miniToolbarStyles.wrapper, {
+        [toolbarStyles.visible]: isVisible,
+        [toolbarStyles.expandable]: isExpandable,
+      })}
+    >
+      {button(
+        i18n.EDIT_CUSTOM_STATUS,
+        i18n.EDIT,
+        <PencilIcon size="xs" className={toolbarStyles.icon} />,
+        onEditCustomStatus,
+        true,
+      )}
+      {button(
+        i18n.CLEAR_CUSTOM_STATUS,
+        i18n.CLEAR,
+        <TrashIcon size="xs" className={toolbarStyles.icon} />,
+        onClearCustomStatus,
+      )}
+    </div>
+  );
+};
+
+OwnStatusToolbar.displayName = 'OwnStatusToolbar';
+
 export interface AddCustomStatusBubbleProps {
   /** An idea for a status, in place of it. */
   prompt: string;
@@ -357,11 +406,13 @@ export const UserProfileCustomStatus = ({
   hasEntered,
 }: UserProfileCustomStatusProps) => {
   const i18n = useUserProfileI18n();
+  const actions = useUserProfileActions();
   const [showToolbar, setShowToolbar] = useState(false);
   const text = state != null && state !== '' ? state : null;
   if (emoji == null && text == null) return null;
   const statusLabel = isCurrentUser ? i18n.YOUR_CUSTOM_STATUS : i18n.CUSTOM_STATUS_LABEL(displayName);
-  const withToolbar = !isCurrentUser && user.bot !== true && !disableToolbar;
+  const isEditable = isCurrentUser && actions.onEditCustomStatus != null && actions.onClearCustomStatus != null;
+  const withToolbar = isEditable || (!isCurrentUser && user.bot !== true && !disableToolbar);
   return (
     <CustomStatusBubble
       emoji={emoji ?? null}
@@ -375,7 +426,12 @@ export const UserProfileCustomStatus = ({
       onShowToolbar={withToolbar ? setShowToolbar : undefined}
       renderToolbar={
         withToolbar
-          ? (isExpandable) => <CustomStatusToolbar user={user} isVisible={showToolbar} isExpandable={isExpandable} />
+          ? (isExpandable) =>
+              isEditable ? (
+                <OwnStatusToolbar isVisible={showToolbar} isExpandable={isExpandable} />
+              ) : (
+                <CustomStatusToolbar user={user} isVisible={showToolbar} isExpandable={isExpandable} />
+              )
           : undefined
       }
     />
