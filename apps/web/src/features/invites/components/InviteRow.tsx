@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import clsx from 'clsx';
 import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';
 import { getGroupName } from '@/features/dms/lib/groups';
-import { GroupAvatar } from '@/shared/components/GroupAvatar';
+import { GroupPicture } from '@/shared/components/GroupAvatar';
 import { getDisplayName, getUserTag } from '@/shared/lib/userNames';
 import type { InviteSuggestion, UserSuggestion } from '@/features/invites/lib/suggestions';
 import styles from './InviteRow.module.css';
@@ -56,7 +56,7 @@ export const InviteRow = ({ suggestion, isMember, isSent, isDisabled, onInvite }
       : {
           name: getGroupName(suggestion.group),
           subtext: null,
-          avatar: <GroupAvatar group={suggestion.group} recipients={suggestion.group.recipients} />,
+          avatar: <GroupPicture group={suggestion.group} people={suggestion.group.recipients} />,
         };
 
   const invite = async () => {

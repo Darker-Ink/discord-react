@@ -1,7 +1,12 @@
 .preview {
+  max-height: 50vh;
   overflow: hidden;
   padding-block: 10px;
   border-radius: var(--radius-xs);
   background-color: var(--background-base-low);
   box-shadow: var(--legacy-elevation-border), var(--legacy-elevation-high);
+}
+
+.preview > * {
+  margin-top: 0;
 }

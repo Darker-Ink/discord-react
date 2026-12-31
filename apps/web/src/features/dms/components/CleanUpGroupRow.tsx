@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { getGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 import { pluralize } from '@/shared/lib/pluralize';
 import styles from './CleanUpGroupRow.module.css';
-import { GroupAvatar } from '@/shared/components/GroupAvatar';
+import { GroupPicture } from '@/shared/components/GroupAvatar';
 
 interface CleanUpGroupRowProps {
   group: GroupSummary;
@@ -20,7 +20,7 @@ export const CleanUpGroupRow = ({ group, isSelected, isDisabled, onToggle }: Cle
     className={clsx(styles.row, isDisabled && styles.disabled)}
     onClick={onToggle}
   >
-    <GroupAvatar group={group} recipients={group.recipients} />
+    <GroupPicture group={group} people={group.recipients} />
 
     <div className={styles.names}>
       <Text variant="body-md/medium" color="text-strong" lineClamp={1}>

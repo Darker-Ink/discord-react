@@ -2,7 +2,7 @@ import { ConfirmModal, Text, type ModalRenderProps } from 'discord-mana';
 import { getGroupName, getLastActivity, type GroupSummary } from '@/features/dms/lib/groups';
 import { timeAgo } from '@/shared/lib/timeAgo';
 import styles from './ConfirmNewGroupModal.module.css';
-import { GroupAvatar } from '@/shared/components/GroupAvatar';
+import { GroupPicture } from '@/shared/components/GroupAvatar';
 
 interface ConfirmNewGroupModalProps extends ModalRenderProps {
   /** The ones with the same people. */
@@ -35,7 +35,7 @@ export const ConfirmNewGroupModal = ({ groups, onConfirm, onOpenGroup, ...modalP
         .toSorted((a, b) => getLastActivity(b) - getLastActivity(a))
         .map((group) => (
           <button key={group.id} type="button" className={styles.group} onClick={() => openGroup(group.id)}>
-            <GroupAvatar group={group} recipients={group.recipients} />
+            <GroupPicture group={group} people={group.recipients} />
 
             <Text variant="body-sm/medium" color="text-strong" lineClamp={1}>
               {getGroupName(group)}

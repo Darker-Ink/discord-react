@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import { BaseModal, FocusRing, ScrollerAuto, Text, type ModalRenderProps } from 'discord-mana';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSelectedRow } from '@/features/account/hooks/useSelectedRow';
 import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';
 import type { QuickSwitcherResult, QuickSwitcherRow as Row } from '@/features/account/lib/quickSwitcher/types';
@@ -87,7 +87,7 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
             </Text>
 
             <Text variant="body-sm/medium">
-              <HelpLink href={QUICK_SWITCHER_ARTICLE}>Learn more about Quick Switcher</HelpLink>
+              <ExternalLink href={QUICK_SWITCHER_ARTICLE}>Learn more about Quick Switcher</ExternalLink>
             </Text>
           </div>
         ) : (

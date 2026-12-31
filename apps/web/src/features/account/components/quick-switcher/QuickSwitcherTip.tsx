@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Tooltip } from 'discord-mana';
 import { ProTip } from '@/shared/components/ProTip';
-import { HelpLink } from '@/features/account/components/HelpLink';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';
 import styles from './QuickSwitcherTip.module.css';
 
@@ -26,6 +26,7 @@ interface QuickSwitcherTipProps {
 
 export const QuickSwitcherTip = ({ hasBorder }: QuickSwitcherTipProps) => (
   <ProTip inline className={clsx(styles.tip, { [styles.border]: hasBorder })}>
-    Start searches with {prefixes} to narrow results. <HelpLink href={QUICK_SWITCHER_ARTICLE}>Learn more</HelpLink>
+    Start searches with {prefixes} to narrow results.{' '}
+    <ExternalLink href={QUICK_SWITCHER_ARTICLE}>Learn more</ExternalLink>
   </ProTip>
 );

@@ -1,5 +1,5 @@
 import type { Channel } from '@discord-react/core';
-import { getDefaultAvatarURL, GroupIcon, Mask } from 'discord-mana';
+import { getDefaultAvatarURL, GroupIcon, Mask, type APIResolvedUser } from 'discord-mana';
 import { useRecipients } from '@/shared/hooks/useRecipients';
 import { getGroupIconURL } from '@/shared/lib/cdn';
 import styles from './GroupAvatar.module.css';
@@ -9,18 +9,21 @@ const MASKS = {
   32: { both: Mask.Masks.DIAGONAL_FACEPILE_32, back: Mask.Masks.DIAGONAL_FACEPILE_BACK_32 },
 };
 
-interface GroupAvatarProps {
-  channel: Channel;
-  size?: keyof typeof MASKS;
+type GroupAvatarSize = keyof typeof MASKS;
+
+interface GroupPictureProps {
+  group: { id: string; icon?: string | null };
+  people: APIResolvedUser[];
+  size?: GroupAvatarSize;
 }
 
 /** The icon of a group DM, or two of the people in it. */
-export const GroupAvatar = ({ channel, size = 32 }: GroupAvatarProps) => {
+export const GroupPicture = ({ group, people, size = 32 }: GroupPictureProps) => {
   // Each of the two people, who overlap in the middle.
   const personSize = size / 1.5;
 
-  const [back, front] = useRecipients(channel).filter((user) => user !== undefined);
-  const icon = getGroupIconURL(channel, size * 2);
+  const [back, front] = people;
+  const icon = getGroupIconURL(group, size * 2);
 
   if (icon) {
     return <img className={styles.icon} src={icon} alt="" width={size} height={size} />;
@@ -49,4 +52,16 @@ export const GroupAvatar = ({ channel, size = 32 }: GroupAvatarProps) => {
       />
     </Mask>
   );
+};
+
+interface GroupAvatarProps {
+  channel: Channel;
+  size?: GroupAvatarSize;
+}
+
+/** `GroupPicture` with the people the client knows. */
+export const GroupAvatar = ({ channel, size }: GroupAvatarProps) => {
+  const people = useRecipients(channel).filter((user) => user !== undefined);
+
+  return <GroupPicture group={channel} people={people} size={size} />;
 };

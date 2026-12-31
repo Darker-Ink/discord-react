@@ -1,7 +1,7 @@
 import { Avatar, GuildIcon, MaskIDs, Mask, getDefaultAvatarURL } from 'discord-mana';
 import type { ChannelDestination, Destination } from '@/features/message-modals/lib/destinations';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
-import { GroupAvatar } from '@/shared/components/GroupAvatar';
+import { GroupPicture } from '@/shared/components/GroupAvatar';
 import styles from './DestinationIcon.module.css';
 
 const ChannelDestinationIcon = ({ channel, guild }: ChannelDestination) => (
@@ -29,7 +29,7 @@ export const DestinationIcon = ({ destination }: { destination: Destination }) =
       );
 
     case 'group':
-      return <GroupAvatar group={destination.channel} recipients={destination.recipients} />;
+      return <GroupPicture group={destination.channel} people={destination.recipients} />;
 
     case 'channel':
       return <ChannelDestinationIcon {...destination} />;
