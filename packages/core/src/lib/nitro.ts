@@ -8,7 +8,23 @@ export const NitroType = {
   Basic: 3,
 } as const;
 
-export const hasNitro = (user: User | null) => (user?.premium_type ?? NitroType.None) !== NitroType.None;
+const ANY_NITRO: number[] = [NitroType.Classic, NitroType.Nitro, NitroType.Basic];
+const FULL_NITRO: number[] = [NitroType.Nitro];
+
+/** Which kinds of Nitro have each feature. */
+const NITRO_FEATURES = {
+  /** Animated emojis, and emojis of other servers. */
+  customEmojis: ANY_NITRO,
+
+  longMessages: FULL_NITRO,
+  colorThemes: FULL_NITRO,
+};
+
+export type NitroFeature = keyof typeof NITRO_FEATURES;
+
+export const hasNitroFeature = (user: User | null, feature: NitroFeature) => {
+  return NITRO_FEATURES[feature].includes(user?.premium_type ?? NitroType.None);
+};
 
 /** The most characters a message can have. */
-export const getMessageLimit = (user: User | null) => (user?.premium_type === NitroType.Nitro ? 4000 : 2000);
+export const getMessageLimit = (user: User | null) => (hasNitroFeature(user, 'longMessages') ? 4000 : 2000);

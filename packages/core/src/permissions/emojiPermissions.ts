@@ -1,5 +1,5 @@
 import type { APIEmoji } from 'discord-api-types/v10';
-import { hasNitro } from '@core/lib';
+import { hasNitroFeature } from '@core/lib';
 import type { Member, User } from '@core/types';
 
 export interface EmojiPlace {
@@ -29,10 +29,10 @@ export const canUseEmoji = (
     return false;
   }
 
-  if (animated && !hasNitro(user)) {
+  if (animated && !hasNitroFeature(user, 'customEmojis')) {
     return false;
   }
 
   // Emojis from Twitch work everywhere without Nitro.
-  return emojiGuildId === guildId || (canUseExternal && (hasNitro(user) || managed === true));
+  return emojiGuildId === guildId || (canUseExternal && (hasNitroFeature(user, 'customEmojis') || managed === true));
 };

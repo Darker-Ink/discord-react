@@ -1,6 +1,7 @@
 import { PreloadedUserSettings } from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
 
 export * from './ownPresence';
+export * from './theme';
 
 /** The settings Discord syncs between a user's devices. */
 export type UserSettings = PreloadedUserSettings;

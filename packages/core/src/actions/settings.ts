@@ -1,7 +1,13 @@
 import { PreloadedUserSettings_TextAndImagesSettings as TextAndImages } from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
 import { Opcode } from '@core/gateway';
 import type { Status } from '@core/types';
-import { encodeUserSettings, getOwnPresence, type UserSettings } from '@core/userSettings';
+import {
+  encodeUserSettings,
+  getOwnPresence,
+  withAccountTheme,
+  type AccountTheme,
+  type UserSettings,
+} from '@core/userSettings';
 import type { ActionContext } from './context';
 
 export const createSettingsActions = ({ rest, gateway, dispatcher, stores }: ActionContext) => {
@@ -47,6 +53,10 @@ export const createSettingsActions = ({ rest, gateway, dispatcher, stores }: Act
 
   return {
     update,
+
+    setTheme: (theme: AccountTheme) => {
+      return update({ appearance: withAccountTheme(stores.userSettings.getState().settings, theme) });
+    },
 
     /** `modifier` is one of the skin tone emojis, or empty for yellow. */
     setSkinTone: (modifier: string) => {

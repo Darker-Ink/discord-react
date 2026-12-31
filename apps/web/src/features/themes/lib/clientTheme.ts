@@ -1,5 +1,6 @@
 import { appearance, type ClientThemeSettings, type SavedCustomTheme } from '@discord-react/settings';
 import { getColorTheme, isThemeLight, type ClientTheme, type ColorTheme, type Theme } from 'discord-mana';
+import { saveTheme } from './syncTheme';
 
 export const DEFAULT_COLOR = '#5865f2';
 export const DEFAULT_INTENSITY = 74;
@@ -21,11 +22,13 @@ export const resolveClientTheme = (theme: Theme, settings: ClientThemeSettings):
 export const applyBaseTheme = (theme: Theme) => {
   appearance.reset('clientTheme');
   appearance.set('theme', theme);
+  saveTheme();
 };
 
 export const applyColorTheme = ({ id, theme }: ColorTheme) => {
   appearance.set('clientTheme', { backgroundGradientPresetId: id });
   appearance.set('theme', theme);
+  saveTheme();
 };
 
 export const applyCustomTheme = (customTheme: SavedCustomTheme) => {
@@ -34,6 +37,7 @@ export const applyCustomTheme = (customTheme: SavedCustomTheme) => {
   appearance.set('clientTheme', { customUserThemeSettings });
   appearance.set('theme', theme);
   appearance.set('lastCustomTheme', customTheme);
+  saveTheme();
 };
 
 /** What the editor starts with: the current custom theme, then the last one, then a default. */

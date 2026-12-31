@@ -1,6 +1,6 @@
 import { appearance } from '@discord-react/settings';
 import { COLOR_THEMES, EASTER_EGG_THEME, RAW_COLORS, Stack } from 'discord-mana';
-import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
+import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { useEasterEgg } from '@/features/themes/hooks/useEasterEgg';
 import { applyBaseTheme } from '@/features/themes/lib/clientTheme';
 import { ColorThemeSwatch } from './ColorThemeSwatch';
@@ -20,7 +20,7 @@ export const ThemePicker = () => {
   const theme = appearance.use('theme');
   const { backgroundGradientPresetId, customUserThemeSettings } = appearance.use('clientTheme');
 
-  const locked = !useNitroFeature('clientThemes');
+  const locked = !useCanUseColorThemes();
   const easterEgg = useEasterEgg();
 
   const hasCustomTheme = !locked && customUserThemeSettings !== undefined;

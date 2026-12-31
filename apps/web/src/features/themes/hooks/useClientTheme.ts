@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 import { appearance } from '@discord-react/settings';
 import { useStore } from 'zustand';
-import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
+import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { resolveClientTheme } from '@/features/themes/lib/clientTheme';
 import { themeEditorStore } from '@/features/themes/lib/themeEditor';
 
 /** The color or custom theme to show. While the editor is open, that's its draft. */
 export const useClientTheme = () => {
-  const allowed = useNitroFeature('clientThemes');
+  const allowed = useCanUseColorThemes();
   const theme = appearance.use('theme');
   const settings = appearance.use('clientTheme');
   const draft = useStore(themeEditorStore, (state) => state.draft);

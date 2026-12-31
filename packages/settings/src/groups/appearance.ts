@@ -5,7 +5,7 @@ import {
   type SavedCustomTheme,
 } from '@settings/clientTheme';
 import { defineSettings } from '@settings/defineSettings';
-import { data, select, slider } from '@settings/definitions';
+import { data, select, slider, toggle } from '@settings/definitions';
 
 // The values are the ones discord-mana's AppRoot takes, except saturation, which it wants from 0 to 1.
 export const appearance = defineSettings({
@@ -34,6 +34,18 @@ export const appearance = defineSettings({
       label: 'Last custom theme',
       default: null,
       isValid: isSavedCustomTheme,
+    }),
+
+    syncTheme: toggle({
+      label: 'Sync theme',
+      description: 'Use the theme of your account, and save it there when you change it.',
+      default: true,
+    }),
+
+    localColorThemes: toggle({
+      label: 'Color themes without Nitro',
+      description: 'They stay on this device. With Nitro you have them everywhere, also with this off.',
+      default: false,
     }),
 
     density: select({
