@@ -1,7 +1,8 @@
 import type { LaunchProperties } from './types';
 
 /**
- * Discord sets these bits when it finds a client mod like Vencord or BetterDiscord on the page.
+ * The signature is a random UUID, except that Discord turns these bits on when it finds a client mod like Vencord. A
+ * random UUID has some of them on by accident, so they're turned off to match a client without mods.
  * https://docs.discord.food/reference#launch-signature
  */
 const CLIENT_MOD_BITS = [11n, 24n, 38n, 48n, 55n, 61n, 75n, 84n, 91n, 100n, 108n, 119n];
