@@ -1,14 +1,14 @@
 import type { ClientProperties } from '@core/clientProperties';
 import type { Endpoints } from '@core/endpoints';
 import type { AppDispatcher } from '@core/events';
+import { getRetryDelay } from '@core/lib';
 import { ALL_CAPABILITIES } from './capabilities';
 import { AUTHENTICATION_FAILED, endsSession, isFatal } from './closeCodes';
 import { createConnection, type Connection } from './createConnection';
 import { normalizeEvent } from './normalize';
 import { Opcode, type GatewayPayload } from './opcodes';
 
-const FIRST_RETRY = 1000;
-const LONGEST_RETRY = 60_000;
+const RETRY_DELAYS = { first: 1000, longest: 60_000 };
 
 export type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
 
@@ -140,10 +140,8 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
       forgetSession();
     }
 
-    const delay = Math.min(FIRST_RETRY * 2 ** retries, LONGEST_RETRY);
-
+    reconnect(getRetryDelay(retries, RETRY_DELAYS));
     retries += 1;
-    reconnect(delay * (0.5 + Math.random() / 2));
   };
 
   // Don't wait for the next try when the network comes back.

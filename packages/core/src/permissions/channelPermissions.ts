@@ -1,4 +1,5 @@
 import { OverwriteType, PermissionFlagsBits, type APIOverwrite } from 'discord-api-types/v10';
+import { isVocal } from '@core/lib';
 import type { Channel, Guild, Member } from '@core/types';
 
 export { PermissionFlagsBits as Permissions } from 'discord-api-types/v10';
@@ -85,9 +86,10 @@ export const canViewChannel = (guild: Guild, channel: Channel, member: Member | 
   return Boolean(getChannelPermissions(guild, channel, member, userId) & PermissionFlagsBits.ViewChannel);
 };
 
-/** Channels that not everyone can see get a lock on their icon. */
+/** Channels that not everyone can see, or join, get a lock on their icon. */
 export const isRestricted = (guild: Guild, channel: Channel) => {
   const everyone = channel.permission_overwrites?.find(({ id }) => id === guild.id);
+  const needed = PermissionFlagsBits.ViewChannel | (isVocal(channel) ? PermissionFlagsBits.Connect : 0n);
 
-  return Boolean(BigInt(everyone?.deny ?? 0) & PermissionFlagsBits.ViewChannel);
+  return Boolean(BigInt(everyone?.deny ?? 0) & needed);
 };

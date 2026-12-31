@@ -1,5 +1,6 @@
 import type { Presence } from '@core/types';
 import { createEventStore } from './createEventStore';
+import { getListMembers } from './listMembers';
 
 export interface PresencesState {
   /** By user id. People who aren't in here are offline, as far as we know. */
@@ -24,6 +25,14 @@ export const createPresencesStore = createEventStore<PresencesState>({
     READY_SUPPLEMENTAL: (state, { presences }) => addPresences(state, presences),
     GUILD_CREATE: (state, { presences }) => addPresences(state, presences),
     GUILD_MEMBERS_CHUNK: (state, { presences = [] }) => addPresences(state, presences),
+
+    GUILD_MEMBER_LIST_UPDATE: (state, { ops }) => {
+      return addPresences(
+        state,
+        getListMembers(ops).flatMap(({ presence }) => presence ?? []),
+      );
+    },
+
     PRESENCE_UPDATE: (state, presence) => addPresences(state, [presence]),
     LOGOUT: () => ({ presences: {} }),
   },

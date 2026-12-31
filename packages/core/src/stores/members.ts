@@ -2,6 +2,7 @@ import { toMember, type RawMember } from '@core/gateway/normalize';
 import { isEqual, omit, updateKey } from '@core/lib';
 import type { Member } from '@core/types';
 import { createEventStore } from './createEventStore';
+import { getListMembers, type ListMember } from './listMembers';
 
 export interface MembersState {
   /** Server id, then user id. Only the members the client needed so far. */
@@ -28,6 +29,9 @@ const addMembers = (state: MembersState, guildId: string, added: Member[]): Memb
 const addRaw = (state: MembersState, guildId: string, member: RawMember) => {
   return addMembers(state, guildId, [toMember({ ...state.members[guildId]?.[member.user?.id ?? ''], ...member })]);
 };
+
+/** The presence goes to its own store. */
+const toListMember = ({ presence: _presence, ...member }: ListMember) => toMember(member);
 
 export const createMembersStore = createEventStore<MembersState>({
   initialState: { members: {} },
@@ -57,6 +61,10 @@ export const createMembersStore = createEventStore<MembersState>({
 
     GUILD_MEMBERS_CHUNK: (state, { guild_id: guildId, members }) => {
       return addMembers(state, guildId, members.map(toMember));
+    },
+
+    GUILD_MEMBER_LIST_UPDATE: (state, { guild_id: guildId, ops }) => {
+      return addMembers(state, guildId, getListMembers(ops).map(toListMember));
     },
 
     TYPING_START: (state, { guild_id: guildId, member }) => {

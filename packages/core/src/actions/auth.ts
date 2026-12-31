@@ -1,4 +1,6 @@
 import type { LogoutReason } from '@core/events';
+import { createRemoteAuth, type RemoteAuthState } from '@core/remoteAuth';
+import { createRegistrationActions } from './authRegistration';
 import type { ActionContext } from './context';
 
 export type MfaMethod = 'totp' | 'sms' | 'backup';
@@ -24,24 +26,6 @@ export interface Credentials {
   undelete?: boolean;
 }
 
-export interface Registration {
-  email: string;
-  username: string;
-  password: string;
-
-  /** The display name. */
-  globalName: string | null;
-
-  /** Like `1990-01-31`. */
-  dateOfBirth: string;
-
-  /** Agrees to the terms and the privacy policy. */
-  consent: boolean;
-
-  /** The code of an invite to join right away. */
-  invite?: string;
-}
-
 interface LoginResponse {
   token?: string;
   mfa?: boolean;
@@ -52,9 +36,9 @@ interface LoginResponse {
   backup?: boolean;
 }
 
-const MFA_METHODS: MfaMethod[] = ['totp', 'sms', 'backup'];
+const MFA_METHODS: MfaMethod[] = ['totp', 'backup', 'sms'];
 
-export const createAuthActions = ({ rest, gateway, dispatcher }: ActionContext) => {
+export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: ActionContext) => {
   const start = (token: string) => {
     dispatcher.dispatch('LOGIN', { token });
     gateway.connect(token);
@@ -68,6 +52,26 @@ export const createAuthActions = ({ rest, gateway, dispatcher }: ActionContext) 
   return {
     /** Connects with a saved token. */
     start,
+
+    ...createRegistrationActions(rest, start),
+
+    /** Logs in with a QR code that's scanned by the mobile app. Close it when the code isn't on the screen anymore. */
+    connectRemoteAuth: (onChange: (state: RemoteAuthState) => void) => {
+      return createRemoteAuth({
+        endpoint: endpoints.remoteAuth,
+        onChange,
+        onToken: start,
+
+        exchangeTicket: async (ticket) => {
+          const { encrypted_token: token } = await rest.post<{ encrypted_token: string }>(
+            '/users/@me/remote-auth/login',
+            { body: { ticket }, withoutToken: true },
+          );
+
+          return token;
+        },
+      });
+    },
 
     /** Forgets the account, without telling Discord. */
     end,
@@ -90,22 +94,6 @@ export const createAuthActions = ({ rest, gateway, dispatcher }: ActionContext) 
         loginInstanceId: response.login_instance_id,
         methods: MFA_METHODS.filter((method) => response[method]),
       };
-    },
-
-    /** Makes an account and logs in with it. */
-    register: async ({ globalName, dateOfBirth, invite, ...registration }: Registration) => {
-      const { token } = await rest.post<{ token: string }>('/auth/register', {
-        body: {
-          ...registration,
-          global_name: globalName,
-          date_of_birth: dateOfBirth,
-          invite: invite ?? null,
-          gift_code_sku_id: null,
-        },
-        withoutToken: true,
-      });
-
-      start(token);
     },
 
     verifyMfa: async (method: MfaMethod, code: string, { ticket, loginInstanceId }: MfaChallenge) => {

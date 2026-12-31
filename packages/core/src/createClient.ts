@@ -38,7 +38,7 @@ export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }:
     onInvalidToken,
   });
 
-  const actions = createActions({ rest, gateway, dispatcher, stores });
+  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores });
 
   dispatcher.subscribe('READY', ({ newToken: token }) => {
     if (token) {

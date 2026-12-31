@@ -6,7 +6,16 @@ import type {
   ReadyPayload,
   ReadySupplementalPayload,
 } from '@core/gateway/normalize';
-import type { GuildProperties, GuildSettings, Message, Presence, Relationship, ThreadMember, User } from '@core/types';
+import type {
+  GuildProperties,
+  GuildSettings,
+  MemberListGroup,
+  Message,
+  Presence,
+  Relationship,
+  ThreadMember,
+  User,
+} from '@core/types';
 
 export type ReactionEmoji = Pick<APIEmoji, 'id' | 'name' | 'animated'>;
 
@@ -19,6 +28,14 @@ export interface ReactionPayload {
   type?: number;
   burst?: boolean;
   burst_colors?: string[];
+}
+
+export interface PollVotePayload {
+  user_id: string;
+  channel_id: string;
+  message_id: string;
+  guild_id?: string;
+  answer_id: number;
 }
 
 export interface ChannelUnread {
@@ -41,6 +58,18 @@ export interface InteractionResult {
   nonce?: string;
 }
 
+/** A row of a member list. Headers have no member. */
+export interface MemberListItem {
+  member?: RawMember & { presence?: Presence };
+}
+
+/** Ranges have the first and last row. */
+export type MemberListOperation =
+  | { op: 'SYNC'; range: [number, number]; items: MemberListItem[] }
+  | { op: 'INVALIDATE'; range: [number, number] }
+  | { op: 'INSERT' | 'UPDATE'; index: number; item: MemberListItem }
+  | { op: 'DELETE'; index: number };
+
 /** Events that accounts get differently from bots, and ones that bots never get. */
 export interface AccountEvents {
   READY: ReadyPayload;
@@ -53,7 +82,9 @@ export interface AccountEvents {
 
   GUILD_MEMBER_LIST_UPDATE: {
     guild_id: string;
-    ops: { op: string; item?: { member?: RawMember }; items?: { member?: RawMember }[] }[];
+    id: string;
+    groups: MemberListGroup[];
+    ops: MemberListOperation[];
   };
 
   CHANNEL_CREATE: RawChannel;
@@ -77,6 +108,7 @@ export interface AccountEvents {
   MESSAGE_UPDATE: Partial<Message> & Pick<Message, 'id' | 'channel_id'>;
 
   MESSAGE_ACK: MessageAck;
+  CHANNEL_PINS_ACK: { channel_id: string; timestamp: string };
   MESSAGE_REACTION_ADD: ReactionPayload;
   MESSAGE_REACTION_REMOVE: ReactionPayload;
 
@@ -85,6 +117,9 @@ export interface AccountEvents {
     message_id: string;
     reactions: { users: string[]; emoji: ReactionEmoji }[];
   };
+
+  MESSAGE_POLL_VOTE_ADD: PollVotePayload;
+  MESSAGE_POLL_VOTE_REMOVE: PollVotePayload;
 
   INTERACTION_SUCCESS: InteractionResult;
   INTERACTION_FAILURE: InteractionResult;

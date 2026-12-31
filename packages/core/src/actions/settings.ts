@@ -51,6 +51,37 @@ export const createSettingsActions = ({ rest, gateway, dispatcher, stores }: Act
 
   dispatcher.subscribe('USER_SETTINGS_PROTO_UPDATE', sendPresence);
 
+  /** Without a duration, in milliseconds, it stays until it's changed. */
+  const setStatus = (status: Exclude<Status, 'offline' | 'unknown'>, duration?: number) => {
+    const saved = stores.userSettings.getState().settings?.status;
+    const now = Date.now();
+
+    return update({
+      status: {
+        ...saved,
+        status: { value: status },
+        statusExpiresAtMs: duration === undefined ? 0n : BigInt(now + duration),
+        statusCreatedAtMs: { value: BigInt(now) },
+      },
+    });
+  };
+
+  let expiry: ReturnType<typeof setTimeout> | undefined;
+
+  /** Nothing else puts it back when its time is over. */
+  const watchStatusExpiry = () => {
+    const expiresAt = Number(stores.userSettings.getState().settings?.status?.statusExpiresAtMs ?? 0n);
+
+    clearTimeout(expiry);
+
+    if (expiresAt > 0) {
+      expiry = setTimeout(() => void setStatus('online'), Math.max(expiresAt - Date.now(), 0));
+    }
+  };
+
+  dispatcher.subscribe('READY', watchStatusExpiry);
+  dispatcher.subscribe('USER_SETTINGS_PROTO_UPDATE', watchStatusExpiry);
+
   return {
     update,
 
@@ -65,17 +96,6 @@ export const createSettingsActions = ({ rest, gateway, dispatcher, stores }: Act
       return update({ textAndImages: { ...saved, diversitySurrogate: { value: modifier } } });
     },
 
-    setStatus: (status: Exclude<Status, 'offline' | 'unknown'>) => {
-      const saved = stores.userSettings.getState().settings?.status;
-
-      return update({
-        status: {
-          ...saved,
-          status: { value: status },
-          statusExpiresAtMs: 0n,
-          statusCreatedAtMs: { value: BigInt(Date.now()) },
-        },
-      });
-    },
+    setStatus,
   };
 };

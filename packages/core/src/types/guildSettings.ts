@@ -11,6 +11,13 @@ export const ChannelOverrideFlags = {
   OptInEnabled: 1 << 12,
 } as const;
 
+/** What makes a sound in a thread. Without one of these it's what its channel does. */
+export const ThreadMemberFlags = {
+  AllMessages: 1 << 1,
+  OnlyMentions: 1 << 2,
+  Nothing: 1 << 3,
+} as const;
+
 export const GuildSettingsFlags = {
   UnreadsAllMessages: 1 << 11,
   UnreadsOnlyMentions: 1 << 12,

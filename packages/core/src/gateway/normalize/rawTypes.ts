@@ -7,7 +7,9 @@ import type {
   Member,
   Presence,
   Relationship,
+  ScheduledEvent,
   User,
+  VoiceState,
 } from '@core/types';
 
 /** What the gateway sends with the capabilities we ask for. Only the fields that are used. */
@@ -36,6 +38,8 @@ export interface RawGuild {
   threads?: RawChannel[];
   members?: RawMember[];
   presences?: RawPresence[];
+  voice_states?: VoiceState[];
+  guild_scheduled_events?: ScheduledEvent[];
 }
 
 export interface RawReady {
@@ -53,7 +57,7 @@ export interface RawReady {
 }
 
 export interface RawReadySupplemental {
-  guilds: { id: string }[];
+  guilds: { id: string; voice_states?: VoiceState[] }[];
   merged_members?: RawMember[][];
   merged_presences?: { friends?: RawPresence[]; guilds?: RawPresence[][] };
   lazy_private_channels?: RawChannel[];

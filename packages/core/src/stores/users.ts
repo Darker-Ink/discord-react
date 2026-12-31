@@ -1,6 +1,7 @@
 import { isEqual } from '@core/lib';
 import type { PartialUser, User } from '@core/types';
 import { createEventStore } from './createEventStore';
+import { getListMembers } from './listMembers';
 
 export interface UsersState {
   users: Record<string, User>;
@@ -54,6 +55,13 @@ export const createUsersStore = createEventStore<UsersState>({
       return mergeUsers(
         state,
         members.map(({ user }) => user),
+      );
+    },
+
+    GUILD_MEMBER_LIST_UPDATE: (state, { ops }) => {
+      return mergeUsers(
+        state,
+        getListMembers(ops).map(({ user }) => user),
       );
     },
 

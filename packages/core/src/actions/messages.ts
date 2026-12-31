@@ -3,17 +3,26 @@ import type { HistoryPosition, ReactionEmoji } from '@core/events';
 import { createSnowflake } from '@core/lib';
 import type { Message, User } from '@core/types';
 import type { ActionContext } from './context';
+import { uploadFiles, type UploadedFile } from './uploads';
 
 const PAGE_SIZE = 50;
+
+const PINS_PER_PAGE = 50;
+
+export interface MessagePin {
+  pinned_at: string;
+  message: Message;
+}
 
 export interface OutgoingMessage {
   content: string;
   reply?: { message: Message; mention: boolean };
+  files?: File[];
 }
 
 const toEmojiPath = ({ id, name }: ReactionEmoji) => encodeURIComponent(id ? `${name}:${id}` : (name ?? ''));
 
-const createPendingMessage = (channelId: string, author: User, { content, reply }: OutgoingMessage): Message => {
+const createPendingMessage = (channelId: string, author: User, { content, reply, files }: OutgoingMessage): Message => {
   const nonce = createSnowflake();
 
   return {
@@ -34,6 +43,7 @@ const createPendingMessage = (channelId: string, author: User, { content, reply 
     embeds: [],
     components: [],
     sendState: 'sending',
+    ...(files?.length && { upload: { files, progress: 0 } }),
     ...(reply && {
       message_reference: { type: 0, channel_id: channelId, message_id: reply.message.id },
       referenced_message: reply.message,
@@ -41,11 +51,15 @@ const createPendingMessage = (channelId: string, author: User, { content, reply 
   };
 };
 
-const toBody = ({ content, nonce, message_reference: reference, mentions }: Message) => ({
+const toBody = (
+  { content, nonce, message_reference: reference, mentions }: Message,
+  attachments: UploadedFile[] | undefined,
+) => ({
   content,
   nonce,
   tts: false,
   flags: 0,
+  attachments,
   ...(reference && {
     message_reference: reference,
     allowed_mentions: {
@@ -99,10 +113,23 @@ export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext
   };
 
   const deliver = async (pending: Message) => {
-    const { channel_id: channelId, id: nonce } = pending;
+    const { channel_id: channelId, id: nonce, upload } = pending;
+
+    const onProgress = (progress: number) => {
+      dispatcher.dispatch('MESSAGE_UPLOAD_PROGRESS', { channelId, nonce, progress });
+    };
 
     try {
-      const message = await rest.post<Message>(`/channels/${channelId}/messages`, { body: toBody(pending) });
+      const attachments = upload && (await uploadFiles(rest, channelId, upload.files, onProgress));
+
+      // It can be taken back while the files are still going up.
+      if (upload && !isPending(channelId, nonce)) {
+        return;
+      }
+
+      const message = await rest.post<Message>(`/channels/${channelId}/messages`, {
+        body: toBody(pending, attachments),
+      });
 
       // The gateway usually does this, unless it's reconnecting.
       if (isPending(channelId, nonce)) {
@@ -163,6 +190,7 @@ export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext
 
       send(message.channel_id, {
         content: message.content,
+        files: message.upload?.files,
         reply: message.referenced_message
           ? { message: message.referenced_message, mention: message.mentions.length > 0 }
           : undefined,
@@ -175,6 +203,13 @@ export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext
 
     delete: ({ channel_id: channelId, id }: Message) => rest.delete(`/channels/${channelId}/messages/${id}`),
 
+    /** Newest first. For more, `before` is the `pinned_at` of the last one. */
+    getPins: (channelId: string, before?: string) => {
+      return rest.get<{ items: MessagePin[]; has_more: boolean }>(`/channels/${channelId}/messages/pins`, {
+        query: { limit: PINS_PER_PAGE, before },
+      });
+    },
+
     pin: ({ channel_id: channelId, id }: Message) => rest.put(`/channels/${channelId}/messages/pins/${id}`),
     unpin: ({ channel_id: channelId, id }: Message) => rest.delete(`/channels/${channelId}/messages/pins/${id}`),
 
@@ -183,6 +218,21 @@ export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext
       return rest.patch(`/channels/${channelId}/messages/${id}`, {
         body: { flags: flags | MessageFlags.SuppressEmbeds },
       });
+    },
+
+    /** Waves at someone with one of Discord's stickers, as a reply when there's a message. */
+    greet: (channelId: string, stickerId: string, message?: Message) => {
+      return rest.post(`/channels/${channelId}/greet`, {
+        body: {
+          sticker_ids: [stickerId],
+          ...(message && { message_reference: { channel_id: channelId, message_id: message.id } }),
+        },
+      });
+    },
+
+    /** Takes the vote back when there are no answers. The gateway updates the counts. */
+    vote: ({ channel_id: channelId, id }: Message, answerIds: number[]) => {
+      return rest.put(`/channels/${channelId}/polls/${id}/answers/@me`, { body: { answer_ids: answerIds } });
     },
 
     /** Some of the people who reacted with an emoji. */

@@ -131,15 +131,6 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
       });
     },
 
-    /** Big servers only send typing and all messages while they're open. */
-    subscribe: (guildId: string, channelId: string) => {
-      gateway.send(Opcode.GuildSubscriptionsBulk, {
-        subscriptions: {
-          [guildId]: { typing: true, threads: true, activities: true, channels: { [channelId]: [[0, 99]] } },
-        },
-      });
-    },
-
     setMuted: (guildId: string, muted: boolean, duration: number | null = null) => {
       return updateSettings(guildId, createMute(muted, duration));
     },

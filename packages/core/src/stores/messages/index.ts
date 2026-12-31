@@ -11,6 +11,7 @@ import {
   updateReferences,
   type History,
 } from './history';
+import { applyVote, keepVotes } from './polls';
 import { applyReaction, removeEmoji } from './reactions';
 
 export { EMPTY_HISTORY, type History } from './history';
@@ -32,7 +33,7 @@ interface MessageIds {
   message_id: string;
 }
 
-const updateReactions = (
+const changeMessage = (
   state: MessagesState,
   { channel_id: channelId, message_id: messageId }: MessageIds,
   update: (message: Message) => Message,
@@ -77,6 +78,15 @@ export const createMessagesStore = (
         return updateHistory(state, message.channel_id, (history) => addNew(history, message));
       },
 
+      MESSAGE_UPLOAD_PROGRESS: (state, { channelId, nonce, progress }) => {
+        return updateHistory(state, channelId, (history) => {
+          return updateMessage(history, nonce, (message) => ({
+            ...message,
+            upload: message.upload && { ...message.upload, progress },
+          }));
+        });
+      },
+
       MESSAGE_SEND_FAILED: (state, { channelId, nonce }) => {
         return updateHistory(state, channelId, (history) => {
           return updateMessage(history, nonce, (message) => ({ ...message, sendState: 'failed' }));
@@ -85,7 +95,9 @@ export const createMessagesStore = (
 
       MESSAGE_UPDATE: (state, update) => {
         // Reactions in here don't say which ones are the user's.
-        const apply = (message: Message) => ({ ...message, ...update, reactions: message.reactions });
+        const apply = (message: Message) => {
+          return keepVotes({ ...message, ...update, reactions: message.reactions }, message);
+        };
 
         return updateHistory(state, update.channel_id, (history) => {
           return updateReferences(updateMessage(history, update.id, apply), update.id, apply);
@@ -101,27 +113,35 @@ export const createMessagesStore = (
       },
 
       MESSAGE_REACTION_ADD: (state, reaction) => {
-        return updateReactions(state, reaction, (message) => applyReaction(message, reaction, 1, getViewerId()));
+        return changeMessage(state, reaction, (message) => applyReaction(message, reaction, 1, getViewerId()));
       },
 
       MESSAGE_REACTION_REMOVE: (state, reaction) => {
-        return updateReactions(state, reaction, (message) => applyReaction(message, reaction, -1, getViewerId()));
+        return changeMessage(state, reaction, (message) => applyReaction(message, reaction, -1, getViewerId()));
       },
 
       MESSAGE_REACTION_ADD_MANY: (state, { reactions, ...ids }) => {
         const added = reactions.flatMap(({ emoji, users }) => users.map((userId) => ({ emoji, user_id: userId })));
 
-        return updateReactions(state, ids, (message) => {
+        return changeMessage(state, ids, (message) => {
           return added.reduce((updated, reaction) => applyReaction(updated, reaction, 1, getViewerId()), message);
         });
       },
 
       MESSAGE_REACTION_REMOVE_ALL: (state, ids) => {
-        return updateReactions(state, ids, (message) => ({ ...message, reactions: [] }));
+        return changeMessage(state, ids, (message) => ({ ...message, reactions: [] }));
       },
 
       MESSAGE_REACTION_REMOVE_EMOJI: (state, { emoji, ...ids }) => {
-        return updateReactions(state, ids, (message) => removeEmoji(message, emoji));
+        return changeMessage(state, ids, (message) => removeEmoji(message, emoji));
+      },
+
+      MESSAGE_POLL_VOTE_ADD: (state, vote) => {
+        return changeMessage(state, vote, (message) => applyVote(message, vote, 1, getViewerId()));
+      },
+
+      MESSAGE_POLL_VOTE_REMOVE: (state, vote) => {
+        return changeMessage(state, vote, (message) => applyVote(message, vote, -1, getViewerId()));
       },
 
       LOGOUT: () => ({ histories: {} }),

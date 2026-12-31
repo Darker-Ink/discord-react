@@ -13,6 +13,9 @@ import { isBlockedOrIgnored, type createRelationshipsStore } from './relationshi
 export interface ReadState {
   lastMessageId: string;
   mentionCount: number;
+
+  /** Pins after this one are new. */
+  lastPinTimestamp?: string | null;
 }
 
 export interface ReadStatesState {
@@ -35,6 +38,7 @@ const isForChannel = ({ read_state_type: type = ReadStateType.Channel }: Gateway
 const toReadState = (raw: GatewayReadState): ReadState => ({
   lastMessageId: String(raw.last_message_id ?? 0),
   mentionCount: raw.mention_count ?? 0,
+  lastPinTimestamp: raw.last_pin_timestamp,
 });
 
 export const createPingCheck = ({ currentUser, channels, members, guildSettings, relationships }: UsedStores) => {
@@ -78,7 +82,9 @@ export const createReadStatesStore = (dispatcher: AppDispatcher, stores: UsedSto
 
         // Sending a message reads the channel.
         if (message.author.id === stores.currentUser.getState().user?.id) {
-          return { readStates: { ...readStates, [channelId]: { lastMessageId: message.id, mentionCount: 0 } } };
+          return {
+            readStates: { ...readStates, [channelId]: { ...readState, lastMessageId: message.id, mentionCount: 0 } },
+          };
         }
 
         if (!isPing(message)) {
@@ -89,6 +95,7 @@ export const createReadStatesStore = (dispatcher: AppDispatcher, stores: UsedSto
           readStates: {
             ...readStates,
             [channelId]: {
+              ...readState,
               lastMessageId: readState?.lastMessageId ?? '0',
               mentionCount: (readState?.mentionCount ?? 0) + 1,
             },
@@ -107,9 +114,19 @@ export const createReadStatesStore = (dispatcher: AppDispatcher, stores: UsedSto
         return {
           readStates: {
             ...state.readStates,
-            [ack.channel_id]: { lastMessageId: ack.message_id, mentionCount: ack.mention_count ?? 0 },
+            [ack.channel_id]: {
+              ...state.readStates[ack.channel_id],
+              lastMessageId: ack.message_id,
+              mentionCount: ack.mention_count ?? 0,
+            },
           },
         };
+      },
+
+      CHANNEL_PINS_ACK: ({ readStates }, { channel_id: channelId, timestamp }) => {
+        const readState = readStates[channelId] ?? { lastMessageId: '0', mentionCount: 0 };
+
+        return { readStates: { ...readStates, [channelId]: { ...readState, lastPinTimestamp: timestamp } } };
       },
 
       LOGOUT: () => ({ readStates: {} }),

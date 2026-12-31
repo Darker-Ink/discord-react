@@ -28,3 +28,21 @@ export const hasNitroFeature = (user: User | null, feature: NitroFeature) => {
 
 /** The most characters a message can have. */
 export const getMessageLimit = (user: User | null) => (hasNitroFeature(user, 'longMessages') ? 4000 : 2000);
+
+const MEGABYTE = 1024 * 1024;
+
+const FILE_LIMITS: Record<number, number> = {
+  [NitroType.Classic]: 50,
+  [NitroType.Basic]: 50,
+  [NitroType.Nitro]: 500,
+};
+
+/** By the boost level of the server. */
+const GUILD_FILE_LIMITS = [10, 10, 50, 100];
+
+/** The most bytes a file can have. */
+export const getFileLimit = (user: User | null, premiumTier = 0) => {
+  return (
+    MEGABYTE * Math.max(FILE_LIMITS[user?.premium_type ?? NitroType.None] ?? 0, GUILD_FILE_LIMITS[premiumTier] ?? 0)
+  );
+};

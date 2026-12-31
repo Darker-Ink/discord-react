@@ -1,7 +1,8 @@
 import { needsRead } from '@core/unreads';
 import { getDaysSinceEpoch, isNewer } from '@core/lib';
+import type { RawChannel } from '@core/gateway/normalize';
 import { createPingCheck } from '@core/stores/readStates';
-import type { Channel, Message } from '@core/types';
+import { ChannelType, type Channel, type Message } from '@core/types';
 import type { ActionContext } from './context';
 
 /** Others see someone type for 10 seconds, so this keeps it going. */
@@ -40,6 +41,16 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
       }
     },
 
+    /** Call it when the user looks at the pins. */
+    markPinsRead: async (channelId: string) => {
+      const timestamp = stores.channels.getState().channels[channelId]?.last_pin_timestamp;
+
+      if (timestamp) {
+        dispatcher.dispatch('CHANNEL_PINS_ACK', { channel_id: channelId, timestamp });
+        await rest.post(`/channels/${channelId}/pins/ack`).catch(() => undefined);
+      }
+    },
+
     /** Makes this message and everything after it unread. */
     markUnread: async ({ channel_id: channelId, id }: Message) => {
       const userId = stores.currentUser.getState().user?.id;
@@ -75,6 +86,23 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
 
     /** Call it when a message is sent, so typing the next one shows again. */
     stopTyping: (channelId: string) => lastTyping.delete(channelId),
+
+    /** Returns the id of the DM with someone, and makes it when there's none. */
+    openDirectMessage: async (userId: string) => {
+      const known = Object.values(stores.channels.getState().channels).find(({ type, recipient_ids: ids = [] }) => {
+        return type === ChannelType.DM && ids.includes(userId);
+      });
+
+      if (known) {
+        return known.id;
+      }
+
+      const channel = await rest.post<RawChannel>('/users/@me/channels', { body: { recipients: [userId] } });
+
+      dispatcher.dispatch('CHANNEL_CREATE', channel);
+
+      return channel.id;
+    },
 
     /** Leaves a group DM or hides a DM. The others in a group aren't told when it's silent. */
     close: (channelId: string, { isSilent = false } = {}) => {

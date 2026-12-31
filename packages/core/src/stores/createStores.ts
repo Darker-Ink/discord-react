@@ -4,15 +4,18 @@ import { createCurrentUserStore } from './currentUser';
 import { createGuildsStore } from './guilds';
 import { createGuildSettingsStore } from './guildSettings';
 import { createGuildUnreadsStore } from './guildUnreads';
+import { createMemberListsStore } from './memberLists';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
 import { createPresencesStore } from './presences';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
+import { createScheduledEventsStore } from './scheduledEvents';
 import { createSessionStore } from './session';
 import { createTypingStore } from './typing';
 import { createUsersStore } from './users';
 import { createUserSettingsStore } from './userSettings';
+import { createVoiceStatesStore } from './voiceStates';
 
 /** The order matters: stores that read others come after them, so they see an event's changes. */
 export const createStores = (dispatcher: AppDispatcher) => {
@@ -23,10 +26,13 @@ export const createStores = (dispatcher: AppDispatcher) => {
     presences: createPresencesStore(dispatcher),
     guilds: createGuildsStore(dispatcher),
     members: createMembersStore(dispatcher),
+    memberLists: createMemberListsStore(dispatcher),
     channels: createChannelsStore(dispatcher),
     guildSettings: createGuildSettingsStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
     typing: createTypingStore(dispatcher),
+    voiceStates: createVoiceStatesStore(dispatcher),
+    scheduledEvents: createScheduledEventsStore(dispatcher),
   };
 
   const readStates = createReadStatesStore(dispatcher, independent);

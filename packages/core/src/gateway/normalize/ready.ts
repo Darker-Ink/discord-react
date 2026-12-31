@@ -1,4 +1,13 @@
-import type { Channel, GatewayReadState, GuildSettings, Member, Presence, Relationship, User } from '@core/types';
+import type {
+  Channel,
+  GatewayReadState,
+  GuildSettings,
+  Member,
+  Presence,
+  Relationship,
+  User,
+  VoiceState,
+} from '@core/types';
 import { decodeUserSettings, type UserSettings } from '@core/userSettings';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
 import { toGuildBundle, type GuildBundle } from './guild';
@@ -29,6 +38,9 @@ export interface ReadySupplementalPayload {
   presences: Presence[];
   privateChannels: Channel[];
   users: User[];
+
+  /** By server id. */
+  voiceStates: Record<string, VoiceState[]>;
 }
 
 export const normalizeReady = (raw: RawReady): ReadyPayload => {
@@ -64,5 +76,6 @@ export const normalizeReadySupplemental = (raw: RawReadySupplemental): ReadySupp
     presences: [...guildPresences, ...(raw.merged_presences?.friends ?? []).map(toPresence)],
     privateChannels: privateChannels.map((channel) => toChannel(channel)),
     users: [...getUsers(privateChannels), ...getUsers(members.flat())],
+    voiceStates: Object.fromEntries(raw.guilds.map(({ id, voice_states: states = [] }) => [id, states])),
   };
 };

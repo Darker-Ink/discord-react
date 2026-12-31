@@ -13,4 +13,7 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
 
   /** Only on messages this client is sending or failed to send. */
   sendState?: 'sending' | 'failed';
+
+  /** The files that go with it, and how much of them is uploaded, from 0 to 1. */
+  upload?: { files: File[]; progress: number };
 }

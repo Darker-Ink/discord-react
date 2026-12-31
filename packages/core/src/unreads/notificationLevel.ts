@@ -10,14 +10,23 @@ import {
 } from '@core/types';
 import { getOverride } from './muted';
 
-export const getNotificationLevel = (channel: Channel, settings: GuildSettings | undefined, guild: Guild) => {
-  const levels = [channel.id, channel.parent_id].map((id) => getOverride(settings, id)?.message_notifications);
-  const own = [...levels, settings?.message_notifications];
+const isSet = (level: number | undefined) => level !== undefined && level !== NotificationLevel.Inherit;
 
-  return (
-    own.find((level) => level !== undefined && level !== NotificationLevel.Inherit) ??
-    guild.default_message_notifications
-  );
+/** What a channel does when it has no level of its own. */
+export const getInheritedNotificationLevel = (
+  { parent_id: parentId }: Channel,
+  settings: GuildSettings | undefined,
+  guild: Guild,
+) => {
+  const levels = [getOverride(settings, parentId)?.message_notifications, settings?.message_notifications];
+
+  return levels.find(isSet) ?? guild.default_message_notifications;
+};
+
+export const getNotificationLevel = (channel: Channel, settings: GuildSettings | undefined, guild: Guild) => {
+  const own = getOverride(settings, channel.id)?.message_notifications;
+
+  return own !== undefined && isSet(own) ? own : getInheritedNotificationLevel(channel, settings, guild);
 };
 
 const readOverrideFlags = (override: ChannelOverride | undefined) => {

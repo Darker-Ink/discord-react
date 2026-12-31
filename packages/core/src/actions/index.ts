@@ -6,13 +6,17 @@ import { createInteractionActions } from './interactions';
 import { createMessageActions } from './messages';
 import { createRelationshipActions } from './relationships';
 import { createSettingsActions } from './settings';
+import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
 import { watchMutes } from './watchMutes';
 
-export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod, Registration } from './auth';
+export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
+export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';
-export type { OutgoingMessage } from './messages';
+export type { MessagePin, OutgoingMessage } from './messages';
+export type { RowRange } from './subscriptions';
+export type { ThreadSearch } from './threads';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);
@@ -25,6 +29,7 @@ export const createActions = (context: ActionContext) => {
     interactions: createInteractionActions(context),
     relationships: createRelationshipActions(context),
     settings: createSettingsActions(context),
+    subscriptions: createSubscriptionActions(context),
     threads: createThreadActions(context),
   };
 };

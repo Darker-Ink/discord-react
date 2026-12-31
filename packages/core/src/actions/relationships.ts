@@ -1,6 +1,17 @@
+import { RelationshipType } from '@core/types';
 import type { ActionContext } from './context';
 
-export const createRelationshipActions = ({ rest }: ActionContext) => ({
-  /** Removes a friend, unblocks someone, or turns down a friend request. The gateway updates the store. */
-  remove: (userId: string) => rest.delete(`/users/@me/relationships/${userId}`),
-});
+export const createRelationshipActions = ({ rest }: ActionContext) => {
+  // The gateway updates the store after each of these.
+  const getPath = (userId: string) => `/users/@me/relationships/${userId}`;
+
+  return {
+    /** Sends a friend request, or accepts theirs. */
+    add: (userId: string) => rest.put(getPath(userId), { body: {} }),
+
+    block: (userId: string) => rest.put(getPath(userId), { body: { type: RelationshipType.Blocked } }),
+
+    /** Removes a friend, unblocks someone, or turns down a friend request. */
+    remove: (userId: string) => rest.delete(getPath(userId)),
+  };
+};

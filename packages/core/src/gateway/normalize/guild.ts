@@ -1,4 +1,4 @@
-import type { Channel, Guild, Member, Presence, User } from '@core/types';
+import type { Channel, Guild, Member, Presence, ScheduledEvent, User, VoiceState } from '@core/types';
 import { keyById } from '@core/lib';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
 import type { RawGuild, RawMember } from './rawTypes';
@@ -13,6 +13,8 @@ export interface GuildBundle {
   members: Member[];
   presences: Presence[];
   users: User[];
+  voiceStates: VoiceState[];
+  scheduledEvents: ScheduledEvent[];
 }
 
 export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): GuildBundle => {
@@ -32,5 +34,7 @@ export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): G
     members: members.map(toMember),
     presences: (raw.presences ?? []).map((presence) => ({ ...toPresence(presence), guild_id: raw.id })),
     users: getUsers(members),
+    voiceStates: raw.voice_states ?? [],
+    scheduledEvents: raw.guild_scheduled_events ?? [],
   };
 };

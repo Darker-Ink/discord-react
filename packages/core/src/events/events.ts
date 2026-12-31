@@ -30,6 +30,9 @@ export interface ClientEvents {
   /** The message is shown before Discord has it, with a nonce as its id. */
   MESSAGE_SEND_START: Message;
 
+  /** `progress` goes from 0 to 1. */
+  MESSAGE_UPLOAD_PROGRESS: { channelId: string; nonce: string; progress: number };
+
   MESSAGE_SEND_FAILED: { channelId: string; nonce: string };
 }
 
