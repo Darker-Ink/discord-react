@@ -85,6 +85,7 @@ export * from './DateRangePicker';
 export * from './Menu';
 export * from './Modal';
 export * from './LayerModal';
+export * from './Slides';
 export * from './Rive';
 export * from './NumberBadge';
 export * from './BlobMask';

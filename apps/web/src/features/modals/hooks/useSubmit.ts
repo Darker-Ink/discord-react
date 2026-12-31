@@ -1,0 +1,28 @@
+import { useState } from 'react';
+import { errorMessage } from '@/features/modals/lib/errorMessage';
+
+/** Runs an action once at a time and keeps what went wrong. */
+export const useSubmit = (action: () => unknown, onSuccess?: () => void) => {
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string>();
+
+  const submit = async () => {
+    if (isPending) {
+      return;
+    }
+
+    setError(undefined);
+    setIsPending(true);
+
+    try {
+      await action();
+      onSuccess?.();
+    } catch (caught) {
+      setError(errorMessage(caught));
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  return { submit, isPending, error };
+};

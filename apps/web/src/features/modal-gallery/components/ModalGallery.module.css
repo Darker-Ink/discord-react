@@ -1,0 +1,34 @@
+.screen {
+  height: 100vh;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--space-48) var(--space-24);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.theme {
+  width: 200px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.modals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
