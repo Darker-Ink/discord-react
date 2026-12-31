@@ -19,18 +19,19 @@ export const Providers = ({ children }: ProvidersProps) => {
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
 
   return (
-    <AppRoot
-      theme={theme}
-      clientTheme={clientTheme}
-      density={density}
-      saturation={saturation / 100}
-      reducedMotion={reducedMotion}
-    >
-      <EmojiProvider>
-        <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
+    // Outside of AppRoot, which renders the modals.
+    <EmojiProvider>
+      <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
+        <AppRoot
+          theme={theme}
+          clientTheme={clientTheme}
+          density={density}
+          saturation={saturation / 100}
+          reducedMotion={reducedMotion}
+        >
           {children}
-        </DisplayNameStylesContext.Provider>
-      </EmojiProvider>
-    </AppRoot>
+        </AppRoot>
+      </DisplayNameStylesContext.Provider>
+    </EmojiProvider>
   );
 };
