@@ -53,8 +53,9 @@ const pickTwoColors = () => {
 };
 
 /** Colors for a custom theme that go well together. One in five is two unrelated colors. */
-export const createRandomTheme = (): Omit<CustomTheme, 'theme'> => ({
-  colors: Math.random() < 0.2 ? pickTwoColors() : pick(HARMONIES)(pick(COLORS)),
-  gradientAngle: pick(ANGLES),
-  baseMix: pick(INTENSITIES),
-});
+export const createRandomTheme = () =>
+  ({
+    colors: Math.random() < 0.2 ? pickTwoColors() : pick(HARMONIES)(pick(COLORS)),
+    gradientAngle: pick(ANGLES),
+    baseMix: pick(INTENSITIES),
+  }) satisfies Omit<CustomTheme, 'theme'>;

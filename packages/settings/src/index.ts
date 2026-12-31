@@ -1,9 +1,11 @@
 export { defineSettings } from './defineSettings';
 
 export {
+  data,
   select,
   slider,
   toggle,
+  type DataSetting,
   type SelectSetting,
   type Setting,
   type SettingValue,
@@ -12,5 +14,6 @@ export {
 } from './definitions';
 
 export type { SettingDefinitions, SettingsDeclaration, SettingsGroup } from './groupTypes';
+export type { ClientThemeSettings, CustomThemeSettings, SavedCustomTheme } from './clientTheme';
 export { appearance, profiles } from './groups';
 export { useSettingsGroups } from './registry';

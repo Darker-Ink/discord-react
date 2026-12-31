@@ -2,6 +2,9 @@ interface SettingOptions<Value> {
   label: string;
   description?: string;
   default: Value;
+
+  /** Leaves it off the settings screen, for a setting with a control of its own elsewhere. */
+  hidden?: boolean;
 }
 
 export type ToggleOptions = SettingOptions<boolean>;
@@ -17,6 +20,10 @@ export interface SliderOptions extends SettingOptions<number> {
   unit?: string;
 }
 
+export interface DataOptions<Value> extends Omit<SettingOptions<Value>, 'hidden'> {
+  isValid: (value: unknown) => value is Value;
+}
+
 export interface ToggleSetting extends ToggleOptions {
   type: 'toggle';
 }
@@ -29,7 +36,13 @@ export interface SliderSetting extends SliderOptions {
   type: 'slider';
 }
 
-export type Setting = ToggleSetting | SelectSetting | SliderSetting;
+/** A value with a shape of its own. No generated control fits it, so it's always hidden. */
+export interface DataSetting<Value = unknown> extends DataOptions<Value> {
+  type: 'data';
+  hidden: true;
+}
+
+export type Setting = ToggleSetting | SelectSetting | SliderSetting | DataSetting;
 
 export type SettingValue<Definition extends Setting = Setting> = Definition['default'];
 
@@ -41,6 +54,12 @@ export const select = <const Value extends string>(options: SelectOptions<Value>
 });
 
 export const slider = (options: SliderOptions): SliderSetting => ({ type: 'slider', ...options });
+
+export const data = <Value>(options: DataOptions<Value>): DataSetting<Value> => ({
+  type: 'data',
+  hidden: true,
+  ...options,
+});
 
 /** Saved values can be from an older version, so check them. */
 export const isValidValue = <Definition extends Setting>(
@@ -56,5 +75,8 @@ export const isValidValue = <Definition extends Setting>(
 
     case 'slider':
       return typeof value === 'number' && value >= setting.min && value <= setting.max;
+
+    case 'data':
+      return setting.isValid(value);
   }
 };

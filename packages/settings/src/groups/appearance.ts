@@ -1,5 +1,11 @@
+import {
+  isClientThemeSettings,
+  isSavedCustomTheme,
+  type ClientThemeSettings,
+  type SavedCustomTheme,
+} from '@settings/clientTheme';
 import { defineSettings } from '@settings/defineSettings';
-import { select, slider } from '@settings/definitions';
+import { data, select, slider } from '@settings/definitions';
 
 // The values are the ones discord-mana's AppRoot takes, except saturation, which it wants from 0 to 1.
 export const appearance = defineSettings({
@@ -8,6 +14,7 @@ export const appearance = defineSettings({
   settings: {
     theme: select({
       label: 'Theme',
+      hidden: true,
       default: 'darker',
       options: [
         { value: 'light', label: 'Light' },
@@ -15,6 +22,18 @@ export const appearance = defineSettings({
         { value: 'darker', label: 'Dark' },
         { value: 'midnight', label: 'Onyx' },
       ],
+    }),
+
+    clientTheme: data<ClientThemeSettings>({
+      label: 'Color theme',
+      default: {},
+      isValid: isClientThemeSettings,
+    }),
+
+    lastCustomTheme: data<SavedCustomTheme | null>({
+      label: 'Last custom theme',
+      default: null,
+      isValid: isSavedCustomTheme,
     }),
 
     density: select({
