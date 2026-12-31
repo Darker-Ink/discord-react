@@ -18,6 +18,8 @@ It connects to Discord. To use a test server instead, copy `apps/web/.env.exampl
 
 `pnpm package:desktop` makes an installer.
 
+The first run needs to reach cordapi.dolfi.es, which has the client properties of the official apps. After that they're cached.
+
 ## Contributing
 
 Pick something from [PROGRESS.md](PROGRESS.md). If a discord-mana component is missing something, change it in `packages/mana`, that's our own copy.
