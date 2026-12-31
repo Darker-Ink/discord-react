@@ -1,5 +1,12 @@
 # discord-react
 
+Everyone was slopping up rust client HERE rust client THERE rust client EVERYWHERE, even the Discord themselves decided to slop up a rust client, so fuck that, I am slopping up a react client using my discord-mana library. I'll probably get bored of this within a few days.
+
+> [!WARNING]
+> Do NOT actually use this, you'll likely get your account disabled. I just want to get it into a funny usable state, whenever I run out of duet credits I'm probably going to stop <3
+
+*Below is written by ai*
+
 A Discord client made with React and [discord-mana](https://github.com/Darker-Ink/discord-components). Runs in the browser or in Electron.
 
 **0% implemented.** There's no login yet, only a settings page. [PROGRESS.md](PROGRESS.md) lists what's done and what isn't.
