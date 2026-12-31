@@ -11,6 +11,10 @@ const changeVote = (message: Message, answerId: number, amount: 1 | -1, isMe: bo
   const counts = poll.results?.answer_counts ?? [];
   const current = counts.find(({ id }) => id === answerId) ?? { id: answerId, count: 0, me_voted: false };
 
+  if (isMe && current.me_voted === amount > 0) {
+    return message;
+  }
+
   const changed = {
     ...current,
     count: Math.max(0, current.count + amount),
@@ -32,7 +36,7 @@ const changeVote = (message: Message, answerId: number, amount: 1 | -1, isMe: bo
 /** `amount` is 1 for a new vote and -1 when it's taken back. */
 export const applyVote = (
   message: Message,
-  { answer_id: answerId, user_id: userId }: PollVotePayload,
+  { answer_id: answerId, user_id: userId }: Pick<PollVotePayload, 'answer_id' | 'user_id'>,
   amount: 1 | -1,
   viewerId: string | undefined,
 ) => changeVote(message, answerId, amount, userId === viewerId);

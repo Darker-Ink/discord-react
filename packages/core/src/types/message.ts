@@ -13,15 +13,27 @@ export interface OutgoingFile {
 
 export type Reaction = APIReaction;
 
+/** Why a message wasn't sent. */
+export interface SendError {
+  /** Discord's error code, or 0 when it has none. */
+  code: number;
+
+  message: string;
+}
+
 export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenced_message'> {
   author: User;
   guild_id?: string;
   member?: Omit<Member, 'user_id'>;
   nonce?: string | number;
+
+  /** The message a reply is for. Null when it was deleted, undefined when Discord didn't send it. */
   referenced_message?: Message | null;
 
   /** Only on messages this client is sending or failed to send. */
   sendState?: 'sending' | 'failed';
+
+  sendError?: SendError;
 
   /** The files that go with it, and how much of them is uploaded, from 0 to 1. */
   upload?: { files: OutgoingFile[]; progress: number };

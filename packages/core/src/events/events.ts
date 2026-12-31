@@ -1,5 +1,5 @@
 import type { ConnectionState } from '@core/gateway';
-import type { Message } from '@core/types';
+import type { Message, SendError } from '@core/types';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
 
@@ -26,7 +26,24 @@ export interface ClientEvents {
   MESSAGES_LOAD_FAILED: { channelId: string };
 
   /** Newest message last. */
-  MESSAGES_LOADED: { channelId: string; messages: Message[]; position: HistoryPosition; isComplete: boolean };
+  MESSAGES_LOADED: {
+    channelId: string;
+    messages: Message[];
+    position: HistoryPosition;
+    hasMoreBefore: boolean;
+    hasMoreAfter: boolean;
+  };
+
+  /** To show ones that were loaded before. */
+  MESSAGES_SHOW_LOADED: { channelId: string; position: HistoryPosition; messageId?: string };
+
+  /** They have to be loaded again. */
+  MESSAGES_CLEAR: { channelId: string };
+
+  MESSAGES_SCROLL: { channelId: string; isAtBottom: boolean };
+
+  /** Only this client has the message, like one from Clyde about something that failed. */
+  MESSAGE_CREATE_LOCAL: Message;
 
   /** The message is shown before Discord has it, with a nonce as its id. */
   MESSAGE_SEND_START: Message;
@@ -34,7 +51,8 @@ export interface ClientEvents {
   /** `progress` goes from 0 to 1. */
   MESSAGE_UPLOAD_PROGRESS: { channelId: string; nonce: string; progress: number };
 
-  MESSAGE_SEND_FAILED: { channelId: string; nonce: string };
+  /** Without an error when it was stopped because one before it failed. */
+  MESSAGE_SEND_FAILED: { channelId: string; nonce: string; error?: SendError };
 }
 
 export type AppEvents = GatewayEvents & ClientEvents;

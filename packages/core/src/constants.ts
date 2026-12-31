@@ -3,7 +3,7 @@
  * limits. What Discord documents comes from discord-api-types, the rest is here. Numbers that only one file needs, like
  * a delay, stay in that file.
  */
-import { ChannelType } from 'discord-api-types/v10';
+import { ChannelType, MessageType } from 'discord-api-types/v10';
 
 export {
   ChannelFlags,
@@ -13,6 +13,7 @@ export {
   MessageFlags,
   MessageType,
   PermissionFlagsBits as Permissions,
+  ReactionType,
 } from 'discord-api-types/v10';
 
 // Time, in milliseconds
@@ -155,6 +156,15 @@ export const MemberGroupId = {
   Online: 'online',
   Offline: 'offline',
 } as const;
+
+// Messages
+
+/** The ones that show another message above their own. */
+export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([
+  MessageType.Reply,
+  MessageType.ThreadStarterMessage,
+  MessageType.ContextMenuCommand,
+]);
 
 // Users
 

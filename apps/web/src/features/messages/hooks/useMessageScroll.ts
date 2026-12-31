@@ -177,6 +177,8 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a jump to something that isn't loaded is loaded above.
   }, [isLoaded, isLoading, hasFailed]);
 
+  useEffect(() => client.messages.setAtBottom(channelId, isAtEnd), [channelId, isAtEnd]);
+
   // Images, embeds and the window change the height without a render of the list.
   useLayoutEffect(() => {
     const observer = new ResizeObserver(() => {

@@ -1,11 +1,10 @@
 import { AllowedMentionsTypes, MessageFlags, MessageType, ReactionType } from 'discord-api-types/v10';
-import type { HistoryPosition, ReactionEmoji } from '@core/events';
+import type { ReactionEmoji } from '@core/events';
 import { createSnowflake } from '@core/lib';
 import type { Message, OutgoingFile, User } from '@core/types';
-import type { ActionContext } from './context';
-import { uploadFiles, type UploadedFile } from './uploads';
-
-const PAGE_SIZE = 50;
+import type { ActionContext } from '@core/actions/context';
+import { uploadFiles, type UploadedFile } from '@core/actions/uploads';
+import { createLoadingActions } from './loading';
 
 const PINS_PER_PAGE = 50;
 
@@ -82,31 +81,9 @@ const createQueues = () => {
   };
 };
 
-export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext) => {
+export const createMessageActions = (context: ActionContext) => {
+  const { rest, dispatcher, stores } = context;
   const addToQueue = createQueues();
-
-  const load = async (channelId: string, position: HistoryPosition, messageId?: string) => {
-    if (stores.messages.getState().histories[channelId]?.isLoading) {
-      return;
-    }
-
-    dispatcher.dispatch('MESSAGES_LOAD_START', { channelId });
-
-    try {
-      const messages = await rest.get<Message[]>(`/channels/${channelId}/messages`, {
-        query: { limit: PAGE_SIZE, ...(position !== 'latest' && { [position]: messageId }) },
-      });
-
-      dispatcher.dispatch('MESSAGES_LOADED', {
-        channelId,
-        messages: messages.toReversed(),
-        position,
-        isComplete: messages.length < PAGE_SIZE,
-      });
-    } catch {
-      dispatcher.dispatch('MESSAGES_LOAD_FAILED', { channelId });
-    }
-  };
 
   const isPending = (channelId: string, nonce: string) => {
     return stores.messages.getState().histories[channelId]?.messages.some(({ id }) => id === nonce) ?? false;
@@ -179,8 +156,7 @@ export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext
   };
 
   return {
-    /** `messageId` is where to continue from. It isn't used for the latest messages. */
-    load,
+    ...createLoadingActions(context),
 
     send,
     discard,

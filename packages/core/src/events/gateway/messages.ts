@@ -9,7 +9,10 @@ export interface ReactionPayload {
   message_id: string;
   guild_id?: string;
   emoji: ReactionEmoji;
+
+  /** A `ReactionType`. */
   type?: number;
+
   burst?: boolean;
   burst_colors?: string[];
 }
