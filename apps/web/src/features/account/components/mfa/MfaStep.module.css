@@ -1,0 +1,36 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-16) var(--space-24);
+}
+
+.embedded {
+  gap: var(--space-16);
+  padding: var(--space-20) 0 0;
+  text-align: start;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Closer to the corner than the rest of the content. */
+.close {
+  margin-block-start: calc(var(--space-12) * -1);
+  margin-inline-end: calc(var(--space-12) * -1);
+}

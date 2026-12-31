@@ -1,0 +1,66 @@
+.content {
+  display: flex;
+  align-items: baseline;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--interactive-text-default);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 34px;
+}
+
+.unread {
+  color: var(--text-strong);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  width: 20px;
+  margin-inline-end: 5px;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.name,
+.note,
+.username,
+.trailing {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  align-self: center;
+}
+
+.username {
+  font-weight: var(--font-weight-normal);
+  opacity: 0.6;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.trailing {
+  flex-shrink: 0;
+  align-self: center;
+  max-width: 140px;
+  margin-inline-start: var(--space-4);
+  color: var(--interactive-text-default);
+  font-size: 14px;
+  opacity: 0.6;
+}

@@ -1,0 +1,109 @@
+import type { SavedCustomTheme } from '@discord-react/settings';
+import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { sampleDestinations } from '@/features/message-modals/sampleMessages';
+import type { Changelog } from './lib/changelog';
+import { searchQuickSwitcher } from './lib/quickSwitcher/searchQuickSwitcher';
+import type { QuickSwitcherData } from './lib/quickSwitcher/types';
+import * as toolModals from './lib/toolModals';
+
+const noop = () => {};
+
+const guildName = sampleGuild.name;
+
+const quickSwitcherData: QuickSwitcherData = {
+  users: [
+    { user: sampleUsers.nelly, status: 'online', isFriend: true, guildIds: [sampleGuild.id] },
+    { user: sampleUsers.phibi, status: 'idle', isFriend: true, mentions: 3 },
+    { user: sampleUsers.cap, status: 'dnd', guildIds: [sampleGuild.id] },
+    { user: sampleUsers.graggle, status: 'offline', isFriend: true },
+    { user: sampleUsers.locke, guildIds: [sampleGuild.id] },
+  ],
+  groups: [{ group: { id: '702', name: 'Movie night' }, recipients: [sampleUsers.phibi, sampleUsers.cap] }],
+  channels: [
+    { channel: sampleChannels.general, categoryName: 'Text Channels', guildName, isUnread: true },
+    { channel: sampleChannels.artwork, categoryName: 'Text Channels', guildName, isUnread: true, mentions: 2 },
+    { channel: sampleChannels.announcements, categoryName: 'Text Channels', guildName },
+    { channel: sampleChannels.voice, categoryName: 'Text Channels', guildName },
+  ],
+  guilds: [{ guild: sampleGuild, isUnread: true }],
+  currentGuild: sampleGuild,
+  recentIds: [sampleUsers.nelly.id, sampleChannels.artwork.id, '702'],
+};
+
+const openQuickSwitcher = (initialQuery?: string) =>
+  toolModals.quickSwitcher.open({
+    initialQuery,
+    search: (query) => searchQuickSwitcher(query, quickSwitcherData),
+    onSelect: noop,
+  });
+
+const changelog: Changelog = {
+  date: '2026-12-31',
+  body: `A small update before the new year.
+
+New things {added}
+======
+
+* **Quick switcher.** Press \`Ctrl K\` and start typing.
+* **Custom themes.** Pick your own colors, or start from a preset.
+
+Better things {improved}
+======
+
+* The cropper can rotate pictures now.
+
+Fixed things {fixed}
+======
+
+* Codes can be pasted with spaces in them.
+
+Coming soon {progress}
+======
+
+* Plugins.`,
+};
+
+const theme: SavedCustomTheme = {
+  colors: ['#5b8def', '#e667af'],
+  gradientColorStops: [],
+  gradientAngle: 45,
+  baseMix: 60,
+  theme: 'darker',
+};
+
+const accounts = [
+  { user: sampleUsers.me },
+  { user: sampleUsers.nelly },
+  { user: sampleUsers.phibi, isLoggedOut: true },
+];
+
+const openAccountSwitcher = (count: number) =>
+  toolModals.accountSwitcher.open({
+    accounts: [...accounts, { user: sampleUsers.cap }, { user: sampleUsers.locke }].slice(0, count),
+    currentUserId: sampleUsers.me.id,
+    onSwitch: noop,
+    onLogIn: noop,
+    onLogOut: async () => {},
+  });
+
+export const toolSamples: ModalSamples['modals'] = {
+  'Quick switcher': () => openQuickSwitcher(),
+  'Quick switcher, people': () => openQuickSwitcher('@'),
+  'Quick switcher, channels': () => openQuickSwitcher('#a'),
+  'Quick switcher, search': () => openQuickSwitcher('ne'),
+  'Quick switcher, nothing': () => openQuickSwitcher('zzzz'),
+
+  'Keyboard shortcuts': () => toolModals.keyboardShortcuts.open(),
+  'Keyboard navigation': () => toolModals.keyboardNavigation.open(),
+  'Download apps': () => toolModals.downloadApps.open(),
+  "What's new": () => toolModals.whatsNew.open({ changelog }),
+  'Share custom theme': () => toolModals.shareTheme.open({ theme, destinations: sampleDestinations }),
+
+  'Connect Mastodon': () => toolModals.connectHandle.open({ platform: 'mastodon' }),
+  'Connect Bluesky': () => toolModals.connectHandle.open({ platform: 'bluesky' }),
+  'Connect domain': () => toolModals.connectDomain.open(),
+  'Connect domain, proof': () => toolModals.connectDomain.open({ initialStep: 'proof' }),
+
+  'Account switcher': () => openAccountSwitcher(3),
+  'Account switcher, full': () => openAccountSwitcher(5),
+};

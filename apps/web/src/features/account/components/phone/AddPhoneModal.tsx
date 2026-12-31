@@ -1,0 +1,58 @@
+import { useState } from 'react';
+import type { ModalRenderProps } from 'discord-mana';
+import { ConfirmPasswordModal } from '@/features/account/components/password/ConfirmPasswordModal';
+import { savePhone, sendPhoneCode, verifyPhone } from '@/features/account/lib/phoneActions';
+import { PhoneCodeStep } from './PhoneCodeStep';
+import { PhoneNumberStep } from './PhoneNumberStep';
+
+type Step = 'number' | 'code' | 'password';
+
+export interface AddPhoneModalProps extends ModalRenderProps {
+  onAdded?: () => void;
+  initialStep?: Step;
+}
+
+/** Asks for a number, then the code that was texted to it, then the password. */
+export const AddPhoneModal = ({ onAdded, initialStep = 'number', ...props }: AddPhoneModalProps) => {
+  const [step, setStep] = useState(initialStep);
+  const [phone, setPhone] = useState('');
+  const [token, setToken] = useState('');
+
+  switch (step) {
+    case 'number':
+      return (
+        <PhoneNumberStep
+          {...props}
+          onSubmit={async (number) => {
+            await sendPhoneCode(number);
+            setPhone(number);
+            setStep('code');
+          }}
+        />
+      );
+
+    case 'code':
+      return (
+        <PhoneCodeStep
+          {...props}
+          onResend={() => sendPhoneCode(phone)}
+          onSubmit={async (code) => {
+            setToken(await verifyPhone(phone, code));
+            setStep('password');
+          }}
+        />
+      );
+
+    case 'password':
+      return (
+        <ConfirmPasswordModal
+          {...props}
+          title="Enter your password to confirm changes"
+          onSubmit={async (password) => {
+            await savePhone(token, password);
+            onAdded?.();
+          }}
+        />
+      );
+  }
+};

@@ -1,0 +1,6 @@
+.field {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: start;
+  gap: var(--space-8);
+}

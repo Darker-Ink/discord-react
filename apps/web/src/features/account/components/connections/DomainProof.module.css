@@ -1,0 +1,18 @@
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-inline-start: 1em;
+  list-style: decimal outside;
+}
+
+.steps > li::marker {
+  color: var(--text-muted);
+}
+
+.record {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+}

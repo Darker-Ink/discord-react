@@ -1,0 +1,48 @@
+import { defineModal } from '@/features/modals';
+
+/** `search` is usually `searchQuickSwitcher`. */
+export const quickSwitcher = defineModal(
+  () =>
+    import('@/features/account/components/quick-switcher/QuickSwitcherModal').then(
+      (module) => module.QuickSwitcherModal,
+    ),
+  { modalKey: 'quick-switcher', instant: true },
+);
+
+export const keyboardShortcuts = defineModal(
+  () =>
+    import('@/features/account/components/shortcuts/KeyboardShortcutsModal').then(
+      (module) => module.KeyboardShortcutsModal,
+    ),
+  { modalKey: 'keyboard-shortcuts' },
+);
+
+export const keyboardNavigation = defineModal(() =>
+  import('@/features/account/components/shortcuts/KeyboardNavigationModal').then(
+    (module) => module.KeyboardNavigationModal,
+  ),
+);
+
+export const downloadApps = defineModal(() =>
+  import('@/features/account/components/download/DownloadAppsModal').then((module) => module.DownloadAppsModal),
+);
+
+export const whatsNew = defineModal(() =>
+  import('@/features/account/components/whats-new/WhatsNewModal').then((module) => module.WhatsNewModal),
+);
+
+export const connectHandle = defineModal(() =>
+  import('@/features/account/components/connections/ConnectHandleModal').then((module) => module.ConnectHandleModal),
+);
+
+export const connectDomain = defineModal(() =>
+  import('@/features/account/components/connections/ConnectDomainModal').then((module) => module.ConnectDomainModal),
+);
+
+export const shareTheme = defineModal(() =>
+  import('@/features/account/components/themes/ShareThemeModal').then((module) => module.ShareThemeModal),
+);
+
+export const accountSwitcher = defineModal(() =>
+  import('@/features/account/components/switcher/AccountSwitcherModal').then((module) => module.AccountSwitcherModal),
+);

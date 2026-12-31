@@ -1,0 +1,43 @@
+.media {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-xs);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-24);
+  color: var(--text-strong);
+  text-transform: uppercase;
+}
+
+/* A line for the rest of the width. */
+.title::after {
+  flex: 1;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.6;
+  content: '';
+}
+
+.added {
+  color: var(--text-feedback-positive);
+}
+
+.fixed {
+  color: var(--text-feedback-critical);
+}
+
+.improved {
+  color: var(--text-brand);
+}
+
+.progress {
+  color: var(--text-feedback-warning);
+}
+
+.text {
+  margin-top: var(--space-8);
+}

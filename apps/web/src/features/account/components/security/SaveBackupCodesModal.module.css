@@ -1,0 +1,14 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-20);
+}
+
+.section > :first-child {
+  margin-bottom: calc(var(--space-20) * -1);
+}
+
+.divider {
+  margin-block: var(--space-20);
+}

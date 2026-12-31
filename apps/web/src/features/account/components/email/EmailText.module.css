@@ -1,0 +1,16 @@
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.tip {
+  margin-top: var(--space-16);
+  padding: var(--space-12);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+  box-shadow: var(--elevation-low);
+  text-align: center;
+}

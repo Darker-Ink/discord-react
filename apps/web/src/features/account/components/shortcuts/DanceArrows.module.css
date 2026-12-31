@@ -1,0 +1,39 @@
+.arrows {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-8);
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-sm);
+  opacity: 0.5;
+}
+
+.pressed {
+  box-shadow: 0 0 12px currentColor;
+  opacity: 1;
+  scale: 1.08;
+}
+
+.left {
+  color: #e667af;
+}
+
+.down {
+  color: #5b8def;
+}
+
+.up {
+  color: #4dab6d;
+}
+
+.right {
+  color: #e74c3c;
+}

@@ -1,0 +1,89 @@
+import { defineModal } from '@/features/modals';
+import {
+  deauthorizeAppConfirm,
+  deleteUnclaimedAccount,
+  logOutConfirm,
+  ownsServers,
+  ownsTeams,
+} from './lib/accountConfirms';
+import * as imageModals from './lib/imageModals';
+import {
+  confirmPassword,
+  deleteAccountConfirm,
+  disableAccountConfirm,
+  removeMfaSmsConfirm,
+  removePhoneConfirm,
+  viewBackupCodes,
+} from './lib/passwordConfirms';
+import { mfaModal } from './lib/requestMfa';
+import { removeLastSecurityKey, removeTotp } from './lib/securityConfirms';
+import * as settingsConfirms from './lib/settingsConfirms';
+import * as toolModals from './lib/toolModals';
+
+export const accountModals = {
+  ...imageModals,
+  ...settingsConfirms,
+  ...toolModals,
+
+  logOut: logOutConfirm,
+  deauthorizeApp: deauthorizeAppConfirm,
+
+  claimAccount: defineModal(() => import('./components/ClaimAccountModal').then((module) => module.ClaimAccountModal)),
+
+  changeUsername: defineModal(() =>
+    import('./components/ChangeUsernameModal').then((module) => module.ChangeUsernameModal),
+  ),
+
+  changeEmail: defineModal(() =>
+    import('./components/email/ChangeEmailModal').then((module) => module.ChangeEmailModal),
+  ),
+
+  verifyEmail: defineModal(() =>
+    import('./components/email/VerifyEmailModal').then((module) => module.VerifyEmailModal),
+  ),
+
+  emailCode: defineModal(() => import('./components/email/EmailCodeModal').then((module) => module.EmailCodeModal)),
+
+  changePassword: defineModal(() =>
+    import('./components/password/ChangePasswordModal').then((module) => module.ChangePasswordModal),
+  ),
+
+  confirmPassword,
+
+  disableAccount: disableAccountConfirm,
+  deleteAccount: deleteAccountConfirm,
+  deleteUnclaimedAccount,
+  ownsServers,
+  ownsTeams,
+
+  /** To get a token from it, use `requestMfa`. */
+  mfa: mfaModal,
+
+  /** `setUpTotp` and `setUpSecurityKey` open these in the right order. */
+  enableTotp: defineModal(() =>
+    import('./components/security/EnableTotpModal').then((module) => module.EnableTotpModal),
+  ),
+
+  addSecurityKey: defineModal(() =>
+    import('./components/security/AddSecurityKeyModal').then((module) => module.AddSecurityKeyModal),
+  ),
+
+  // Escape would skip the question about closing it without the codes.
+  saveBackupCodes: defineModal(
+    () => import('./components/security/SaveBackupCodesModal').then((module) => module.SaveBackupCodesModal),
+    { onCloseRequest: () => {} },
+  ),
+
+  renameSecurityKey: defineModal(() =>
+    import('./components/security/RenameSecurityKeyModal').then((module) => module.RenameSecurityKeyModal),
+  ),
+
+  removeLastSecurityKey,
+  removeTotp,
+  removeMfaSms: removeMfaSmsConfirm,
+  viewBackupCodes,
+
+  addPhone: defineModal(() => import('./components/phone/AddPhoneModal').then((module) => module.AddPhoneModal)),
+  editPhone: defineModal(() => import('./components/phone/EditPhoneModal').then((module) => module.EditPhoneModal)),
+  removePhone: removePhoneConfirm,
+};

@@ -1,0 +1,46 @@
+.container {
+  position: relative;
+}
+
+.select {
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}
+
+.image {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: inherit;
+  background-color: var(--background-mod-normal);
+  object-fit: cover;
+}
+
+.select:hover .image {
+  filter: brightness(0.8);
+}
+
+.remove {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  background-color: var(--control-overlay-secondary-background-default);
+  color: var(--control-overlay-secondary-text-default);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.remove:hover {
+  background-color: var(--control-overlay-secondary-background-hover);
+}
+
+.container:hover .remove,
+.container:has(:focus-visible) .remove {
+  opacity: 1;
+}

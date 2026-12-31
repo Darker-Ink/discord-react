@@ -1,0 +1,31 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 52px;
+  padding-inline: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-low);
+  cursor: pointer;
+}
+
+.method:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.method:active {
+  background-color: var(--interactive-background-active);
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--interactive-text-default);
+}

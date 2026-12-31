@@ -1,0 +1,17 @@
+.step {
+  display: flex;
+  gap: var(--space-20);
+}
+
+.image {
+  display: flex;
+  flex: 0 0 156px;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

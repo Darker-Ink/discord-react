@@ -1,0 +1,18 @@
+.divider {
+  margin-block: var(--space-20);
+}
+
+.manual {
+  margin-top: var(--space-20);
+}
+
+.secret {
+  font-family: var(--font-code);
+}
+
+.form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}

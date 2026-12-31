@@ -1,0 +1,55 @@
+import { useEffect, useRef, useState } from 'react';
+import type { QuickSwitcherRow } from '@/features/account/lib/quickSwitcher/types';
+
+const canSelect = (row?: QuickSwitcherRow) => row !== undefined && row.type !== 'header';
+
+/** Which row Enter picks. It goes back to the first one when the search changes, and skips the headers. */
+export const useSelectedRow = (rows: QuickSwitcherRow[], query: string) => {
+  const [selected, setSelected] = useState({ query, index: rows.findIndex(canSelect) });
+  const listRef = useRef<HTMLDivElement>(null);
+
+  if (selected.query !== query) {
+    setSelected({ query, index: rows.findIndex(canSelect) });
+  }
+
+  const { index } = selected;
+
+  // Scrolling moves other rows under the mouse, which shouldn't select them until it really moves.
+  const isMouseIgnored = useRef(true);
+
+  useEffect(() => {
+    if (isMouseIgnored.current) {
+      listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [index, query]);
+
+  const move = (step: 1 | -1) => {
+    isMouseIgnored.current = true;
+
+    for (let distance = 1; distance <= rows.length; distance++) {
+      const next = (index + step * distance + rows.length * 2) % rows.length;
+
+      if (canSelect(rows[next])) {
+        setSelected({ query, index: next });
+
+        return;
+      }
+    }
+  };
+
+  return {
+    listRef,
+    selectedIndex: index,
+    move,
+
+    hover: (hoveredIndex: number) => {
+      if (!isMouseIgnored.current) {
+        setSelected({ query, index: hoveredIndex });
+      }
+    },
+
+    handleMouseMove: () => {
+      isMouseIgnored.current = false;
+    },
+  };
+};

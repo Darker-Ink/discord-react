@@ -1,0 +1,4 @@
+.message {
+  max-height: 88px;
+  padding-inline-start: var(--space-16);
+}
