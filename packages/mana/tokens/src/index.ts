@@ -4,6 +4,8 @@ import './themes/light.css';
 import './themes/ash.css';
 import './themes/dark.css';
 import './themes/onyx.css';
+import './themes/custom.css';
+import './themes/tinted.css';
 import './base.css';
 
 export { ThemeTypes, themeClassName, type Theme } from './theme-types';

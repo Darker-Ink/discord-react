@@ -11,7 +11,6 @@ import {
   useProfileThemeStyle,
   type UserProfileThemeType,
 } from './theme';
-import './userProfileTheme.css';
 import './userProfile.css';
 import styles from './UserProfileThemeContainer.module.css';
 

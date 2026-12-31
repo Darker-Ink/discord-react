@@ -9,6 +9,9 @@
     "**/*.css",
     "./src/index.ts"
   ],
+  "scripts": {
+    "generate:tints": "node scripts/generateTints.mjs"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./fonts.css": "./src/fonts.css",

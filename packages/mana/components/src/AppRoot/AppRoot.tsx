@@ -5,6 +5,7 @@ import {
   AccessibilityPreferencesProvider,
   type ReducedMotionSetting,
 } from '../AccessibilityPreferences';
+import type { ClientTheme } from '../ClientTheme';
 import { FocusRingManager, FocusRingScope } from '../FocusRing';
 import { appLayerContext } from '../Layer';
 import { DEFAULT_MANA_CONTEXT, ManaContextProvider, type ManaContextValue } from '../ManaContext';
@@ -50,25 +51,30 @@ const useKeyboardMode = () => {
 
 const RootElement = ({
   theme,
+  clientTheme,
   saturation,
   density,
   children,
 }: {
   theme: Theme;
+  clientTheme: ClientTheme | null;
   saturation: number;
   density: UIDensity;
   children: ReactNode;
 }) => {
   const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled } = useContext(AccessibilityPreferencesContext);
-  const { className, focused } = useRootClasses(theme, {
+  const { className, variables, focused } = useRootClasses(theme, {
     keyboardMode: keyboardModeEnabled,
     reducedMotion: reducedMotion.enabled,
     highContrastMode: highContrastModeEnabled,
     saturation,
     density,
+    clientTheme,
   });
   const lang = typeof document !== 'undefined' ? document.documentElement.lang : '';
-  const style = `--saturation-factor: ${saturation}`;
+  const style = Object.entries(variables)
+    .map(([name, value]) => `${name}: ${value}`)
+    .join('; ');
   const value = useMemo(() => ({ lang, style, className, focused }), [lang, style, className, focused]);
   return <RootElementContext.Provider value={value}>{children}</RootElementContext.Provider>;
 };
@@ -77,6 +83,8 @@ RootElement.displayName = 'RootElement';
 
 export interface AppRootProps {
   theme?: Theme;
+  /** A color theme or custom theme. It comes with a theme of its own, which is used in place of `theme`. */
+  clientTheme?: ClientTheme | null;
   /** Follow the OS ('auto') or force reduced motion on or off. */
   reducedMotion?: ReducedMotionSetting;
   highContrastMode?: boolean;
@@ -95,7 +103,8 @@ export interface AppRootProps {
 // a focus ring scope over the whole document and the layers overlays render in (with the modal
 // stack and the app's toasts). Wrap an app in it once, at the root.
 export const AppRoot = ({
-  theme = ThemeTypes.DARK,
+  theme: baseTheme = ThemeTypes.DARK,
+  clientTheme = null,
   reducedMotion = 'auto',
   highContrastMode = false,
   saturation = 1,
@@ -104,6 +113,7 @@ export const AppRoot = ({
   manaContext: manaContextOverrides,
   children,
 }: AppRootProps) => {
+  const theme = clientTheme?.theme ?? baseTheme;
   const keyboardMode = useKeyboardMode();
   // No document when rendering on a server.
   const bodyRef = useRef<Element | null>(typeof document !== 'undefined' ? document.body : null);
@@ -126,7 +136,7 @@ export const AppRoot = ({
     >
       <ManaContextProvider value={manaContext}>
         <ThemeContextProvider theme={theme}>
-          <RootElement theme={theme} saturation={saturation} density={density}>
+          <RootElement theme={theme} clientTheme={clientTheme} saturation={saturation} density={density}>
             <FocusRingScope containerRef={bodyRef}>
               <MaskLibrary />
               <ModalLayerRoot>{children}</ModalLayerRoot>

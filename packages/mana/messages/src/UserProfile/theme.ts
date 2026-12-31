@@ -1,9 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import clsx from 'clsx';
-import { getThemeClassName, isThemeDark, tokens, useThemeContext } from '@discord-mana/components';
+import { getColorPairTint, getThemeClassName, isThemeDark, tokens, useThemeContext } from '@discord-mana/components';
 import type { Theme } from '@discord-mana/tokens';
 import {
-  getCustomThemeVariables,
   getImagePalette,
   getProfileButtonColor,
   getProfileModalBackgroundColor,
@@ -174,7 +173,7 @@ export const useProfileThemeStyle = ({
       '--profile-gradient-modal-background-color': intToHsla(
         getProfileModalBackgroundColor(primaryColor, secondaryColor, forceUserTheme ? theme : undefined),
       ),
-      ...getCustomThemeVariables({ primaryColor, secondaryColor, textMixAmount: 25 }),
+      ...getColorPairTint({ primaryColor, secondaryColor, textMixAmount: 25 }),
     } as CSSProperties;
   }, [primaryColor, secondaryColor, overlay, forceUserTheme, theme]);
   const profileThemeClassName = clsx(getThemeClassName(theme), themeType != null && THEME_TYPE_CLASS_NAMES[themeType], {

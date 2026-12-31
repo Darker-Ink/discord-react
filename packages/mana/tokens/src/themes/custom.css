@@ -1,0 +1,38 @@
+/*
+  Discord's color themes and custom themes. AppRoot sets the class and these variables on the root, and themed
+  profiles set them on themselves:
+
+  --custom-theme-background            the gradient
+  --custom-theme-base-color-{theme}    what backgrounds and borders are mixed with, as a color and as -hsl channels
+  --custom-theme-text-color-{theme}    what text and icons are mixed with
+  --custom-theme-*-color-amount        how much of each
+  --background-gradient-{surface}      the gradient as the background of a surface, only there with a custom theme
+*/
+
+:where(.custom-theme-background, .custom-theme-background *) {
+  &.theme-light {
+    --custom-theme-base-color: var(--custom-theme-base-color-light);
+    --custom-theme-base-color-hsl: var(--custom-theme-base-color-light-hsl);
+    --custom-theme-text-color: var(--custom-theme-text-color-light);
+  }
+
+  &.theme-dark {
+    --custom-theme-base-color: var(--custom-theme-base-color-dark);
+    --custom-theme-base-color-hsl: var(--custom-theme-base-color-dark-hsl);
+    --custom-theme-text-color: var(--custom-theme-text-color-dark);
+  }
+
+  &:is(.theme-light, .theme-dark) {
+    --custom-theme-tint-text-amount: var(--custom-theme-text-color-amount);
+    --custom-theme-tint-base-amount: var(--custom-theme-base-color-amount);
+    --custom-theme-tint-border-amount: var(--custom-theme-border-color-amount, var(--custom-theme-base-color-amount));
+
+    --custom-theme-tint-text: var(--custom-theme-text-color) var(--custom-theme-tint-text-amount);
+    --custom-theme-tint-base: var(--custom-theme-base-color) var(--custom-theme-tint-base-amount);
+    --custom-theme-tint-border: var(--custom-theme-base-color) var(--custom-theme-tint-border-amount);
+  }
+}
+
+.custom-theme-background > body {
+  background: var(--background-gradient-app-frame);
+}

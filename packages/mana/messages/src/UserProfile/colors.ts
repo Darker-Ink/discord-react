@@ -109,53 +109,6 @@ export const getProfileModalBackgroundColor = (primary: number, secondary: numbe
   return value;
 };
 
-const hslTriplet = (color: chroma.Color) => {
-  const [h, s, l] = color.hsl();
-  return `${Number.isNaN(h) ? 0 : h} ${100 * s}% ${100 * l}%`;
-};
-
-const getThemeBaseAndText = (primary: number, secondary: number, isDarkTheme: boolean) => {
-  const a = chroma(primary);
-  const b = chroma(secondary);
-  const [lighter, darkerColor] = a.luminance() > b.luminance() ? [a, b] : [b, a];
-  let darker = darkerColor;
-  const hue = darker.get('hsl.h');
-  if (hue === 0 || Number.isNaN(hue)) darker = lighter;
-  let text = isDarkTheme ? lighter.set('hsl.s', 1) : darker.set('hsl.s', 1);
-  const textHue = text.get('hsl.h');
-  text = text.set('hsl.l', textHue >= 200 && textHue <= 300 ? (isDarkTheme ? 0.8 : 0.25) : isDarkTheme ? 0.95 : 0.15);
-  return {
-    base: isDarkTheme ? darker.set('hsl.s', 1).set('hsl.l', 0.05) : lighter.set('hsl.s', 1).set('hsl.l', 0.9),
-    text,
-  };
-};
-
-/** The client theme variables a themed profile sets (base and text colors for both themes). */
-export const getCustomThemeVariables = ({
-  primaryColor,
-  secondaryColor,
-  baseMixAmount = 50,
-  textMixAmount = 38,
-}: {
-  primaryColor: number;
-  secondaryColor: number;
-  baseMixAmount?: number;
-  textMixAmount?: number;
-}) => {
-  const dark = getThemeBaseAndText(primaryColor, secondaryColor, true);
-  const light = getThemeBaseAndText(primaryColor, secondaryColor, false);
-  return {
-    '--custom-theme-base-color-amount': `${baseMixAmount}%`,
-    '--custom-theme-text-color-amount': `${textMixAmount}%`,
-    '--custom-theme-base-color-light-hsl': hslTriplet(light.base),
-    '--custom-theme-base-color-light': light.base.css(),
-    '--custom-theme-text-color-light': light.text.css(),
-    '--custom-theme-base-color-dark-hsl': hslTriplet(dark.base),
-    '--custom-theme-base-color-dark': dark.base.css(),
-    '--custom-theme-text-color-dark': dark.text.css(),
-  };
-};
-
 type RGB = [number, number, number];
 
 const BLACK_PALETTE: RGB[] = [[0, 0, 0]];

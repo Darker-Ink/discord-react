@@ -1,5 +1,6 @@
-import { useLayoutEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { themeClassName, type Theme } from '@discord-mana/tokens';
+import { getClientThemeClassName, getClientThemeVariables, type ClientTheme } from '../ClientTheme';
 
 export type UIDensity = 'compact' | 'default' | 'cozy';
 
@@ -9,6 +10,7 @@ export interface RootClassOptions {
   highContrastMode?: boolean;
   saturation?: number;
   density?: UIDensity;
+  clientTheme?: ClientTheme | null;
 }
 
 const subscribeToWindowFocus = (onChange: () => void) => {
@@ -32,15 +34,29 @@ export const useWindowFocused = () =>
 // styles key off them (theme, density, motion, input mode, the visual refresh flag).
 export const useRootClasses = (
   theme: Theme,
-  { keyboardMode, reducedMotion, highContrastMode = false, saturation = 1, density = 'default' }: RootClassOptions,
+  {
+    keyboardMode,
+    reducedMotion,
+    highContrastMode = false,
+    saturation = 1,
+    density = 'default',
+    clientTheme = null,
+  }: RootClassOptions,
 ) => {
+  const variables = useMemo(
+    () => ({
+      '--saturation-factor': String(saturation),
+      ...(clientTheme != null && getClientThemeVariables(clientTheme)),
+    }),
+    [saturation, clientTheme],
+  );
   useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty('--saturation-factor', String(saturation));
+    const { style } = document.documentElement;
+    for (const [name, value] of Object.entries(variables)) style.setProperty(name, value);
     return () => {
-      root.style.removeProperty('--saturation-factor');
+      for (const name of Object.keys(variables)) style.removeProperty(name);
     };
-  }, [saturation]);
+  }, [variables]);
   const focused = useWindowFocused();
   const className = [
     themeClassName(theme),
@@ -54,11 +70,12 @@ export const useRootClasses = (
     ...(focused ? ['app-focused'] : []),
     ...(saturation <= 0.4 ? ['low-saturation'] : []),
     ...(highContrastMode ? ['high-contrast-mode'] : []),
+    ...(clientTheme != null ? [getClientThemeClassName(clientTheme)] : []),
   ].join(' ');
   useLayoutEffect(() => {
     const classes = className.split(' ');
     document.documentElement.classList.add(...classes);
     return () => document.documentElement.classList.remove(...classes);
   }, [className]);
-  return { className, focused };
+  return { className, variables, focused };
 };
