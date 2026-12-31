@@ -1,0 +1,35 @@
+.folder {
+  --folder-size: calc(var(--guildbar-avatar-size) + var(--space-8));
+
+  /* Without a color it's invalid, so the fallback is used. */
+  --folder-background: color-mix(in srgb, var(--folder-color), transparent 85%);
+
+  position: relative;
+}
+
+/* The block behind an open folder and its servers. */
+.folder::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc((100% - var(--folder-size)) / 2);
+  box-sizing: border-box;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  background: var(--folder-background, var(--background-mod-subtle));
+  opacity: 0;
+}
+
+.open::before {
+  opacity: 1;
+}
+
+.dropTarget::before {
+  border-color: var(--status-positive);
+  background: var(--opacity-green-28);
+}
+
+:global(.full-motion) .folder::before {
+  transition: 0.15s ease-out;
+  transition-property: opacity, background-color;
+}

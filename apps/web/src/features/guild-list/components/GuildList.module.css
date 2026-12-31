@@ -1,0 +1,50 @@
+.list {
+  --fade-height: 16px;
+
+  position: absolute;
+  inset: 0;
+
+  /* The user's panel is over the bottom of the list. */
+  bottom: calc(var(--custom-app-panels-height, 0px) + var(--space-xs) - var(--fade-height));
+  overflow: hidden;
+  outline: none;
+  mask-image: linear-gradient(to top, transparent, #000 var(--fade-height));
+  user-select: none;
+}
+
+.scroller {
+  height: 100%;
+  scroll-padding-block-end: var(--fade-height);
+}
+
+:global(.full-motion) .scroller {
+  scroll-behavior: smooth;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Servers that are down. */
+.items > :empty:not(.separator) {
+  display: none;
+}
+
+.scroller > .items {
+  /* Room for the focus ring, and to scroll the last server above the fade. */
+  padding-block: var(--space-4) calc(var(--space-xs) + var(--fade-height));
+}
+
+.separator {
+  width: 32px;
+  height: 1px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 1px;
+  background: var(--app-frame-border);
+}

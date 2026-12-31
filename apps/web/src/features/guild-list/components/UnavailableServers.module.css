@@ -1,0 +1,11 @@
+.icon {
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  width: var(--guildbar-avatar-size);
+  height: var(--guildbar-avatar-size);
+  border: 2px solid var(--background-feedback-mod-critical);
+  border-radius: var(--radius-md);
+  background: var(--background-base-low);
+  color: var(--interactive-text-active);
+}

@@ -1,19 +1,56 @@
-import { Link } from 'wouter';
-import { useClientStore } from '@/shared/hooks/useClientStore';
-import { getChannelPath } from '@/shared/lib/routes';
+import { ListNavigatorProvider, ScrollerNone } from 'discord-mana';
+import { useRef } from 'react';
+import { useEntries } from '@/features/guild-list/hooks/useEntries';
+import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
+import { useScrollToSelected } from '@/features/guild-list/hooks/useScrollToSelected';
+import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
+import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { FolderItem } from './FolderItem';
+import { GuildItem } from './GuildItem';
+import styles from './GuildList.module.css';
+import { HiddenMentions } from './HiddenMentions';
+import { HomeButton } from './HomeButton';
+import { UnavailableServers } from './UnavailableServers';
+import { UnreadPrivateChannels } from './UnreadPrivateChannels';
 
 export const GuildList = () => {
-  const guilds = useClientStore('guilds', (state) => Object.values(state.guilds));
+  const { guildId, channelId } = useCurrentRoute();
+  const entries = useEntries();
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const navigator = useListKeys(scrollerRef);
+
+  useScrollToSelected(scrollerRef, guildId);
 
   return (
-    <nav>
-      <Link href={getChannelPath(null)}>DM</Link>
+    <ListNavigatorProvider navigator={navigator}>
+      <nav aria-label="Servers sidebar" className={styles.list} {...navigator.containerProps}>
+        <ScrollerNone ref={scrollerRef} className={styles.scroller}>
+          <div className={styles.items} {...dragHandlers}>
+            <HomeButton isSelected={guildId === null} />
+            <UnreadPrivateChannels selectedId={channelId} />
+            <hr className={styles.separator} />
 
-      {guilds.map(({ id, name }) => (
-        <Link key={id} href={getChannelPath(id)}>
-          {name}
-        </Link>
-      ))}
-    </nav>
+            <ul className={styles.items} aria-label="Servers">
+              {entries.map((entry) => (
+                <li key={entry.id}>
+                  {entry.type === 'folder' ? (
+                    <FolderItem
+                      folder={entry}
+                      selectedGuildId={guildId && entry.guildIds.includes(guildId) ? guildId : null}
+                    />
+                  ) : (
+                    <GuildItem guildId={entry.id} isSelected={entry.id === guildId} />
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <UnavailableServers />
+          </div>
+        </ScrollerNone>
+
+        <HiddenMentions scrollerRef={scrollerRef} />
+      </nav>
+    </ListNavigatorProvider>
   );
 };

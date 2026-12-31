@@ -1,0 +1,15 @@
+@keyframes appear {
+  from {
+    height: 0;
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+.channel {
+  height: var(--guildbar-avatar-size);
+}
+
+:global(.full-motion) .channel {
+  animation: appear 0.15s ease-out;
+}

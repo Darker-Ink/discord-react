@@ -1,0 +1,11 @@
+.button {
+  display: block;
+  width: var(--folder-size);
+  height: var(--folder-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}

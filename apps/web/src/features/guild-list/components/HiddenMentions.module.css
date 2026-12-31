@@ -1,0 +1,13 @@
+.bars {
+  position: absolute;
+  inset: 0;
+  bottom: var(--fade-height);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bar {
+  justify-content: center;
+  width: 100%;
+}

@@ -1,0 +1,46 @@
+.item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  /* When the list scrolls to it, it isn't under the bars at the edges. */
+  scroll-margin-block: var(--space-40);
+}
+
+.content:active {
+  transform: translateY(1px);
+}
+
+.tooltip {
+  max-width: 196px;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+
+.before::after,
+.after::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--space-4);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--status-positive);
+}
+
+.before::after {
+  inset-block-start: -6px;
+}
+
+.after::after {
+  inset-block-end: -6px;
+}
+
+.inside .content {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--status-positive);
+  outline-offset: 2px;
+}
+
+.dragged .content {
+  opacity: 0.4;
+}
