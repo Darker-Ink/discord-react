@@ -1,4 +1,5 @@
 export { useMergeRefs } from './useMergeRefs';
+export { animated } from '@react-spring/web';
 export { useSpring, useTransition, type MotionPreference } from './useSpring';
 export {
   FloatingBoundaryContext,

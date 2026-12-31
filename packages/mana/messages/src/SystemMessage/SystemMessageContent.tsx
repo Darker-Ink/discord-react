@@ -219,7 +219,7 @@ const Call = (props: RendererProps) => {
   return (
     <SystemMessage icon={SYSTEM_MESSAGE_ICONS.CALL} timestamp={message.timestamp} compact={compact}>
       {callDuration != null ? i18n.CALL_STARTED_WITH_DURATION({ ...user, callDuration }) : i18n.CALL_STARTED(user)}
-      {isActive ? (
+      {isActive && actions.onJoinCall != null ? (
         <SystemMessage.Action onClick={() => actions.onJoinCall?.(message.channel_id)}>
           {i18n.JOIN_CALL}
         </SystemMessage.Action>
@@ -230,13 +230,14 @@ const Call = (props: RendererProps) => {
 
 Call.displayName = 'Call';
 
-const EditGroupLink = ({ message, actions, i18n }: RendererProps) => (
-  <Anchor key={`edit-group-${message.id}`} onClick={() => actions.onEditGroup?.(message.channel_id)}>
-    <Text tag="span" variant="body-md/medium" color="text-link">
-      {i18n.EDIT_GROUP}
-    </Text>
-  </Anchor>
-);
+const EditGroupLink = ({ message, actions, i18n }: RendererProps) =>
+  actions.onEditGroup == null ? null : (
+    <Anchor key={`edit-group-${message.id}`} onClick={() => actions.onEditGroup?.(message.channel_id)}>
+      <Text tag="span" variant="body-md/medium" color="text-link">
+        {i18n.EDIT_GROUP}
+      </Text>
+    </Anchor>
+  );
 
 EditGroupLink.displayName = 'EditGroupLink';
 

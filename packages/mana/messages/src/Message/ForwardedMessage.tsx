@@ -71,8 +71,7 @@ const ForwardFooter = ({
     if (guild != null)
       origin = {
         label: guild.name,
-        iconUrl:
-          guild.icon != null ? `${CDN_URL}/icons/${guild.id}/${guild.icon}.webp?size=16` : undefined,
+        iconUrl: guild.icon != null ? `${CDN_URL}/icons/${guild.id}/${guild.icon}.webp?size=16` : undefined,
       };
   }
   if (origin == null) return null;

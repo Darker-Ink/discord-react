@@ -12,4 +12,4 @@ export * from './stores';
 export * from './types';
 export * from './unreads';
 export * from './userSettings';
-export type { DesktopBridge } from './desktop';
+export type { DesktopBridge, TokenStore } from './desktop';

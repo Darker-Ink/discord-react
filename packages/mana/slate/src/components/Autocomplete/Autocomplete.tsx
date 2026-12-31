@@ -92,7 +92,8 @@ export interface AutocompleteHandle {
   onSpace: () => boolean;
   onMoveSelection: (delta: number) => boolean;
   onMaybeShowAutocomplete: () => void;
-  onHideAutocomplete: () => void;
+  /** Returns true when the list was open. */
+  onHideAutocomplete: () => boolean;
 }
 
 export interface AutocompleteProps {
@@ -533,7 +534,7 @@ export const Autocomplete = ({
             .slice(0, MAX_RESULTS)
         : [];
       const globals =
-        guildId != null
+        guildId != null && resolvers.canMentionEveryone?.() !== false
           ? GLOBALS.filter(
               (global) =>
                 (global.text === '@here' ? permissions.here : permissions.everyone) &&
@@ -792,7 +793,10 @@ export const Autocomplete = ({
         return true;
       },
       onMaybeShowAutocomplete: update,
-      onHideAutocomplete: () => setVisible(false),
+      onHideAutocomplete: () => {
+        setVisible(false);
+        return visible;
+      },
     }),
     [query, select, selectedIndex, update, visible],
   );

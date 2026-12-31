@@ -16,6 +16,7 @@ export {
   EphemeralMessageFooter,
   type MessageContentProps,
 } from './MessageContent';
+export { MessageStickers, getStickerURL } from './MessageStickers';
 export { RepliedMessage, ExecutedCommand, type RepliedMessageProps } from './RepliedMessage';
 export { ThreadMessageAccessory, type ThreadMessageAccessoryProps } from './ThreadMessageAccessory';
 export { MessageTimestamp, formatLongTimestamp, type MessageTimestampProps } from './MessageTimestamp';

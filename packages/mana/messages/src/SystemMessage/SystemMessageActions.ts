@@ -4,7 +4,7 @@ import type { APIMessage, APIMessageReference, APIStickerItem, APIUser } from '.
 /**
  * What clicking the links and buttons of system messages does (joins, pins, boosts, threads…). The client
  * navigates, opens popouts or sends messages; apps can hook in through `MessageActions`. Links still render
- * (and do nothing) without a handler, like the client's.
+ * (and do nothing) without a handler, like the client's, except "Join the call" and "Edit Group".
  */
 export interface SystemMessageActions {
   /** A user's name in a system message (the client opens their profile popout). */

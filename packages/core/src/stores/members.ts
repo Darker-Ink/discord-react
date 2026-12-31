@@ -1,5 +1,5 @@
 import { toMember, type RawMember } from '@core/gateway/normalize';
-import { omit, updateKey } from '@core/lib';
+import { isEqual, omit, updateKey } from '@core/lib';
 import type { Member } from '@core/types';
 import { createEventStore } from './createEventStore';
 
@@ -8,12 +8,22 @@ export interface MembersState {
   members: Record<string, Record<string, Member>>;
 }
 
-const addMembers = ({ members }: MembersState, guildId: string, added: Member[]) => ({
-  members: {
-    ...members,
-    [guildId]: { ...members[guildId], ...Object.fromEntries(added.map((member) => [member.user_id, member])) },
-  },
-});
+/** Members who didn't change stay the same objects, because they come with every message. */
+const addMembers = (state: MembersState, guildId: string, added: Member[]): MembersState => {
+  const known = state.members[guildId];
+  const changed = added.filter((member) => !isEqual(known?.[member.user_id], member));
+
+  if (known && changed.length === 0) {
+    return state;
+  }
+
+  return {
+    members: {
+      ...state.members,
+      [guildId]: { ...known, ...Object.fromEntries(changed.map((member) => [member.user_id, member])) },
+    },
+  };
+};
 
 const addRaw = (state: MembersState, guildId: string, member: RawMember) => {
   return addMembers(state, guildId, [toMember({ ...state.members[guildId]?.[member.user?.id ?? ''], ...member })]);
@@ -47,6 +57,10 @@ export const createMembersStore = createEventStore<MembersState>({
 
     GUILD_MEMBERS_CHUNK: (state, { guild_id: guildId, members }) => {
       return addMembers(state, guildId, members.map(toMember));
+    },
+
+    TYPING_START: (state, { guild_id: guildId, member }) => {
+      return guildId && member ? addRaw(state, guildId, member as RawMember) : state;
     },
 
     MESSAGE_CREATE: (state, { guild_id: guildId, member, author, webhook_id: webhookId }) => {

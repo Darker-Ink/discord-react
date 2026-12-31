@@ -84,3 +84,10 @@ export const getChannelPermissions = (guild: Guild, channel: Channel, member: Me
 export const canViewChannel = (guild: Guild, channel: Channel, member: Member | undefined, userId: string) => {
   return Boolean(getChannelPermissions(guild, channel, member, userId) & PermissionFlagsBits.ViewChannel);
 };
+
+/** Channels that not everyone can see get a lock on their icon. */
+export const isRestricted = (guild: Guild, channel: Channel) => {
+  const everyone = channel.permission_overwrites?.find(({ id }) => id === guild.id);
+
+  return Boolean(BigInt(everyone?.deny ?? 0) & PermissionFlagsBits.ViewChannel);
+};

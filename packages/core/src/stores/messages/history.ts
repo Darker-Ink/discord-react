@@ -49,7 +49,12 @@ export const addLoaded = (history: History, { messages, position, isComplete }: 
       };
 
     case 'around':
-      return { ...loaded, messages, hasMoreBefore: true, hasMoreAfter: true };
+      return {
+        ...loaded,
+        messages: [...messages, ...history.messages.filter(isUnsent)],
+        hasMoreBefore: true,
+        hasMoreAfter: true,
+      };
 
     case 'before':
       return { ...loaded, messages: merge(messages, history.messages), hasMoreBefore: !isComplete };
@@ -65,12 +70,13 @@ const isSentCopy = (sent: Message) => (message: Message) => {
 
 /** For a message that was just sent, by anyone. */
 export const addNew = (history: History, message: Message): History => {
+  const others = history.messages.filter((other) => other.id !== message.id && !isSentCopy(message)(other));
+
   // There's a gap, it loads with the rest when the user scrolls down.
-  if (!history.isLoaded || history.hasMoreAfter) {
-    return history;
+  if (!isUnsent(message) && (!history.isLoaded || history.hasMoreAfter)) {
+    return others.length === history.messages.length ? history : { ...history, messages: others };
   }
 
-  const others = history.messages.filter((other) => other.id !== message.id && !isSentCopy(message)(other));
   const firstUnsent = others.findIndex(isUnsent);
   const end = firstUnsent === -1 || isUnsent(message) ? others.length : firstUnsent;
 
@@ -85,6 +91,23 @@ export const updateMessage = (history: History, id: string, update: (message: Me
   }
 
   return { ...history, messages: history.messages.with(index, update(history.messages[index])) };
+};
+
+/** Replies show the message they're for, so they change with it. */
+export const updateReferences = (history: History, id: string, update: (message: Message) => Message): History => {
+  if (!history.messages.some((message) => message.referenced_message?.id === id)) {
+    return history;
+  }
+
+  return {
+    ...history,
+
+    messages: history.messages.map((message) => {
+      return message.referenced_message?.id === id
+        ? { ...message, referenced_message: update(message.referenced_message) }
+        : message;
+    }),
+  };
 };
 
 const markReferenceDeleted = (message: Message, ids: Set<string>): Message => {

@@ -2,7 +2,15 @@ import type { AppDispatcher } from '@core/events';
 import type { Message } from '@core/types';
 import { createEventStore } from '@core/stores/createEventStore';
 import type { createCurrentUserStore } from '@core/stores/currentUser';
-import { addLoaded, addNew, EMPTY_HISTORY, removeMessages, updateMessage, type History } from './history';
+import {
+  addLoaded,
+  addNew,
+  EMPTY_HISTORY,
+  removeMessages,
+  updateMessage,
+  updateReferences,
+  type History,
+} from './history';
 import { applyReaction, removeEmoji } from './reactions';
 
 export { EMPTY_HISTORY, type History } from './history';
@@ -76,13 +84,11 @@ export const createMessagesStore = (
       },
 
       MESSAGE_UPDATE: (state, update) => {
+        // Reactions in here don't say which ones are the user's.
+        const apply = (message: Message) => ({ ...message, ...update, reactions: message.reactions });
+
         return updateHistory(state, update.channel_id, (history) => {
-          // Reactions in here don't say which ones are the user's.
-          return updateMessage(history, update.id, (message) => ({
-            ...message,
-            ...update,
-            reactions: message.reactions,
-          }));
+          return updateReferences(updateMessage(history, update.id, apply), update.id, apply);
         });
       },
 

@@ -76,6 +76,14 @@ export const createChannelsStore = createEventStore<ChannelsState>({
       );
     },
 
+    THREAD_MEMBER_UPDATE: ({ channels }, { guild_id: _guildId, ...member }) => ({
+      channels: updateKey(channels, member.id ?? '', (thread) => ({ ...thread, member })),
+    }),
+
+    THREAD_LEAVE: ({ channels }, { channelId }) => ({
+      channels: updateKey(channels, channelId, (thread) => ({ ...thread, member: undefined })),
+    }),
+
     CHANNEL_UPDATE_PARTIAL: (state, unread) => applyUnreads(state, [unread]),
     CHANNEL_UNREAD_UPDATE: (state, { channel_unread_updates: unreads }) => applyUnreads(state, unreads),
     PASSIVE_UPDATE_V2: (state, { updated_channels: unreads }) => applyUnreads(state, unreads),

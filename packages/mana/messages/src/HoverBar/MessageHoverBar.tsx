@@ -11,11 +11,13 @@ export interface MessageHoverBarContextValue {
   message: APIMessage | null;
   /** Reports one of the bar's popouts opening or closing: the message stays highlighted while one is open. */
   setPopoutOpen: (key: string, open: boolean) => void;
+  hasOpenPopout: boolean;
 }
 
 export const MessageHoverBarContext = createContext<MessageHoverBarContextValue>({
   message: null,
   setPopoutOpen: () => {},
+  hasOpenPopout: false,
 });
 
 MessageHoverBarContext.displayName = 'MessageHoverBarContext';

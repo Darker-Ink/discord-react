@@ -6,14 +6,20 @@ import type { GatewayEvents } from './gatewayEvents';
 /** Which part of a channel's history was loaded. */
 export type HistoryPosition = 'latest' | 'before' | 'after' | 'around';
 
+/** `invalid-token` is when Discord ended the session, like after a password change. */
+export type LogoutReason = 'user' | 'invalid-token';
+
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
 export interface ClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 
-  LOGOUT: void;
+  LOGOUT: { reason: LogoutReason };
 
   CONNECTION_STATE_CHANGE: { state: ConnectionState };
+
+  /** The user isn't in the thread anymore. */
+  THREAD_LEAVE: { channelId: string };
 
   MESSAGES_LOAD_START: { channelId: string };
   MESSAGES_LOAD_FAILED: { channelId: string };

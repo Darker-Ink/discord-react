@@ -162,6 +162,8 @@ export interface ChannelTextAreaProps {
   onBlur?: (event: FocusEvent<HTMLDivElement>) => void;
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
   onResize?: (height: number) => void;
+  /** A bar attached to the top of the chat bar, like the one of a reply. */
+  attachedBar?: ReactNode;
   /** Rendered at the end of the chat bar. */
   children?: ReactNode;
   'aria-describedby'?: string;
@@ -220,6 +222,7 @@ export const ChannelTextArea = ({
   onBlur,
   onKeyDown,
   onResize,
+  attachedBar,
   children,
   'aria-describedby': ariaDescribedBy,
   'aria-labelledby': ariaLabelledBy,
@@ -409,6 +412,7 @@ export const ChannelTextArea = ({
         onClose={() => commandStore.setActiveCommand({ command: null })}
       />
     ) : null;
+  const hasStackedBars = (commandBar != null || attachedBar != null) && !inline && !flush;
   const hasFloatingBar = !(inline || flush || guildId == null || type !== ChatInputTypes.NORMAL);
   const buttons =
     renderButtons != null ? (
@@ -424,7 +428,11 @@ export const ChannelTextArea = ({
             {...emojiPickerProps}
             pickerIntention={EmojiIntention.CHAT}
             guildId={guildId}
-            closePopout={closePopout}
+            closePopout={() => {
+              closePopout();
+              // After the popout gave the focus back to the button.
+              setTimeout(() => editorRef.current?.focus(), 0);
+            }}
             onSelectEmoji={({ emoji }) =>
               editorRef.current?.insertEmoji({
                 emoji:
@@ -458,16 +466,17 @@ export const ChannelTextArea = ({
             // The new member action bar's slot (empty for members).
             <div className={styles.floatingBars} />
           ) : null}
-          {commandBar != null && !inline && !flush ? (
+          {hasStackedBars ? (
             <div className={styles.stackedBars}>
-              <div>{commandBar}</div>
+              {commandBar != null ? <div>{commandBar}</div> : null}
+              {attachedBar != null ? <div>{attachedBar}</div> : null}
             </div>
           ) : null}
           <div
             ref={scrollerRef}
             className={clsx(innerClassName, styles.scrollableContainer, {
               [styles.themedBackground]: !disableThemedBackground,
-              [styles.hasStackedBar]: commandBar != null && !inline && !flush,
+              [styles.hasStackedBar]: hasStackedBars,
             })}
           >
             {commandsEnabled && !type.hideAttachmentArea ? <ChannelAttachmentArea store={commandStore} /> : null}
@@ -543,7 +552,7 @@ export const ChannelTextArea = ({
                     (autocompleteRef.current?.onMoveSelection(delta) ?? false)
                   }
                   maybeShowAutocomplete={() => autocompleteRef.current?.onMaybeShowAutocomplete()}
-                  hideAutocomplete={() => autocompleteRef.current?.onHideAutocomplete()}
+                  hideAutocomplete={() => autocompleteRef.current?.onHideAutocomplete() ?? false}
                   aria-haspopup="listbox"
                   aria-expanded={popup.id !== null || undefined}
                   aria-activedescendant={popup.activeDescendant ?? undefined}

@@ -289,6 +289,18 @@ export const Editable = (props: EditableProps) => {
     const root = ReactEditor.findDocumentOrShadowRoot(editor)
     const domSelection = root.getSelection()
 
+    // PATCH: a blur right after a selection update is ignored (`isUpdatingSelection`), so the editor would still
+    // count as focused, and its next render would take the focus back from another input.
+    const { activeElement } = root
+
+    if (
+      activeElement &&
+      activeElement !== document.body &&
+      !ref.current?.contains(activeElement)
+    ) {
+      IS_FOCUSED.delete(editor)
+    }
+
     if (
       !domSelection ||
       !ReactEditor.isFocused(editor) ||

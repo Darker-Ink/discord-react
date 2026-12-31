@@ -127,7 +127,8 @@ export interface ChannelEditorProps {
   onSpace?: () => boolean;
   moveSelection?: (delta: number) => boolean;
   maybeShowAutocomplete?: () => void;
-  hideAutocomplete?: () => void;
+  /** Returns true when the list was open, so Escape does nothing else. */
+  hideAutocomplete?: () => boolean;
   /** The text, and the picked command with its option values when there is one. */
   onSubmit?: (value: string, command?: ApplicationCommand | null, commandOptionValues?: CommandOptionValues) => void;
   /** Sending was refused (a command option is missing or invalid). */
@@ -550,7 +551,11 @@ export const ChannelEditor = ({
           if (matchesModifiers(event, { ctrl: true }) && moveSelection?.(1)) return void event.preventDefault();
           break;
         case 'Escape':
-          hideAutocomplete?.();
+          if (hideAutocomplete?.()) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+          }
           break;
         case 'Tab':
           if (matchesModifiers(event, {}) && onTab?.()) {

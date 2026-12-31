@@ -34,6 +34,8 @@ import { getAvatarDecoration } from '../UserProfile/profile';
 import { useProfileAssets } from '../UserProfile/resolvers';
 import { useDecorationAnimation } from '../UserProfile/UserProfileAvatar';
 import { UserPopoutContainer } from '../UserProfile/UserPopoutContainer';
+import { Emoji } from '../Emoji/Emoji';
+import { RoleIcon, useRoleIcon } from '../Roles/RoleIcon';
 import { BotTag, BotTagTypes } from './BotTag';
 import { useMessageI18n } from './messageI18n';
 import { MessageTimestamp } from './MessageTimestamp';
@@ -203,6 +205,29 @@ export interface MessageHeaderProps {
   showTimestampOnHover?: boolean;
 }
 
+const ROLE_ICON_SIZE = 20;
+
+/** The icon of the author's highest role that has one. */
+const useMessageRoleIcon = (roleIds: readonly string[] | undefined, guildId: string | null) => {
+  const resolvers = useMessageResolvers();
+  const role = useMemo(
+    () =>
+      (roleIds ?? [])
+        .map((id) => resolvers.resolveRole?.(id))
+        .filter((candidate) => candidate?.icon != null || candidate?.unicode_emoji != null)
+        .sort((a, b) => (b?.position ?? 0) - (a?.position ?? 0))[0] ?? null,
+    [roleIds, resolvers],
+  );
+  const icon = useRoleIcon({ role, guildId, size: ROLE_ICON_SIZE });
+  if (role == null || icon == null) return null;
+  if (icon.src != null) return <RoleIcon {...icon} key="role-icon" unicodeEmoji={null} className={styles.roleIcon} />;
+  return (
+    <Tooltip key="role-icon" text={role.name} asContainer>
+      <Emoji emojiName={role.unicode_emoji} className={styles.roleIcon} />
+    </Tooltip>
+  );
+};
+
 const AVATAR_SIZE = 80;
 const DECORATION_TO_AVATAR_RATIO = 1.2;
 
@@ -224,7 +249,11 @@ export const MessageHeader = memo(
     const { renderUserPopout } = useMessageActions();
     const resolver = createResolver(resolvers, message.resolved);
     const user = resolver.user(message.author.id) ?? message.author;
-    const avatarSrc = useMemo(() => resolver.avatarURL(user, AVATAR_SIZE), [resolver, user]);
+    const animateAvatar = useContext(MessageAnimationContext)?.animate === true;
+    const avatarSrc = useMemo(
+      () => resolver.avatarURL(user, AVATAR_SIZE, animateAvatar),
+      [resolver, user, animateAvatar],
+    );
     const assets = useProfileAssets();
     const [avatarHovered, setAvatarHovered] = useState(false);
     const canAnimateDecoration = useDecorationAnimation(avatarHovered);
@@ -249,13 +278,6 @@ export const MessageHeader = memo(
           useRemSizes
         />
       ) : null;
-    const badges = useMemo(
-      () =>
-        hasFlag(message.flags, MessageFlags.SuppressNotifications)
-          ? [<SilentBadge key="suppress-notifications" />]
-          : [],
-      [message.flags],
-    );
     const usernameId = getMessageUsernameId(message);
     const timestampId = getMessageTimestampId(message);
     const usernameRef = useRef<HTMLElement>(null);
@@ -265,6 +287,14 @@ export const MessageHeader = memo(
     // The client knows a message's server from its channel.
     const channel = resolver.channel(message.channel_id);
     const guildId = message.guild_id ?? channel?.guild_id ?? null;
+    const roleIcon = useMessageRoleIcon((message.member ?? resolver.member(message.author.id))?.roles, guildId);
+    const badges = useMemo(
+      () =>
+        hasFlag(message.flags, MessageFlags.SuppressNotifications)
+          ? [<SilentBadge key="suppress-notifications" />]
+          : [],
+      [message.flags],
+    );
     const popoutProps = {
       user,
       guildId,
@@ -324,7 +354,10 @@ export const MessageHeader = memo(
           ) : null}
           <span
             id={usernameId}
-            className={clsx(styles.headerText, { [styles.hasBadges]: systemTag != null || badges.length > 0 })}
+            className={clsx(styles.headerText, {
+              [styles.hasRoleIcon]: roleIcon != null,
+              [styles.hasBadges]: systemTag != null || badges.length > 0,
+            })}
           >
             <UserPopoutContainer {...popoutProps} targetElementRef={usernameRef}>
               {({ onClick: togglePopout, ...triggerProps }, { isShown }) => (
@@ -342,6 +375,7 @@ export const MessageHeader = memo(
                       className={styles.clanTagChiplet}
                     />
                   }
+                  badges={roleIcon != null ? [roleIcon] : undefined}
                   usernameRef={usernameRef}
                   popoutProps={hasPopout ? triggerProps : undefined}
                   showPopout={isShown}

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { themeClassName, type Theme } from '@discord-mana/tokens';
 import { getClientThemeClassName, getClientThemeVariables, type ClientTheme } from '../ClientTheme';
 
@@ -72,10 +72,21 @@ export const useRootClasses = (
     ...(highContrastMode ? ['high-contrast-mode'] : []),
     ...(clientTheme != null ? [getClientThemeClassName(clientTheme)] : []),
   ].join(' ');
+  // Only the changed ones are touched: without a class for a moment, every animation that needs it starts again.
+  const appliedRef = useRef<string[]>([]);
   useLayoutEffect(() => {
+    const { classList } = document.documentElement;
     const classes = className.split(' ');
-    document.documentElement.classList.add(...classes);
-    return () => document.documentElement.classList.remove(...classes);
+    classList.remove(...appliedRef.current.filter((name) => !classes.includes(name)));
+    classList.add(...classes);
+    appliedRef.current = classes;
   }, [className]);
+  useLayoutEffect(
+    () => () => {
+      document.documentElement.classList.remove(...appliedRef.current);
+      appliedRef.current = [];
+    },
+    [],
+  );
   return { className, variables, focused };
 };

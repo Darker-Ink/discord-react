@@ -160,8 +160,11 @@ export interface MessageResolvers
    * the custom emoji's name or the unicode emoji itself.
    */
   getEmojiName?: (emoji: { id?: string | null; name?: string | null }) => string | null | undefined;
-  /** Avatar URL for a user at a CSS pixel size; defaults to the CDN (or the default avatar). */
-  getAvatarURL?: (user: APIResolvedUser, size: number) => string | null | undefined;
+  /**
+   * Avatar URL for a user at a CSS pixel size; defaults to the CDN (or the default avatar). `animate` is set while the
+   * user's message is hovered.
+   */
+  getAvatarURL?: (user: APIResolvedUser, size: number, animate?: boolean) => string | null | undefined;
   /**
    * The last message of a thread, for the thread card under the message that started it (the client keeps the
    * thread's most recent message from the gateway). `<Message threadMostRecentMessage>` wins over it.
@@ -216,8 +219,8 @@ export const createResolver = (resolvers: MessageResolvers, resolved: APIResolve
   channel: (id: string) => resolvers.resolveChannel?.(id) ?? resolved?.channels?.[id] ?? null,
   emojiURL: (emoji: EmojiURLOptions) =>
     resolvers.getEmojiURL != null ? resolvers.getEmojiURL(emoji) : getDefaultEmojiURL(emoji),
-  avatarURL: (user: APIResolvedUser, size: number) =>
-    resolvers.getAvatarURL?.(user, size) ?? getDefaultAvatarURL(user, size),
+  avatarURL: (user: APIResolvedUser, size: number, animate = false) =>
+    resolvers.getAvatarURL?.(user, size, animate) ?? getDefaultAvatarURL(user, size),
 });
 
 export type Resolver = ReturnType<typeof createResolver>;

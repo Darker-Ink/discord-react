@@ -1,3 +1,4 @@
+import { isEqual } from '@core/lib';
 import type { PartialUser, User } from '@core/types';
 import { createEventStore } from './createEventStore';
 
@@ -7,7 +8,10 @@ export interface UsersState {
 
 const isUser = (user: PartialUser): user is User => user.username !== undefined;
 
-/** Keeps the fields that a partial user doesn't have. */
+/**
+ * Keeps the fields that a partial user doesn't have. Someone who didn't change stays the same object: users come with
+ * every message, and what shows them would render again for each.
+ */
 const mergeUsers = ({ users }: UsersState, incoming: Iterable<PartialUser | undefined>): Partial<UsersState> => {
   const merged = { ...users };
 
@@ -18,8 +22,14 @@ const mergeUsers = ({ users }: UsersState, incoming: Iterable<PartialUser | unde
 
     const known = merged[user.id];
 
-    if (known || isUser(user)) {
-      merged[user.id] = { ...known, ...user } as User;
+    if (!known && !isUser(user)) {
+      continue;
+    }
+
+    const next = { ...known, ...user } as User;
+
+    if (!isEqual(known, next)) {
+      merged[user.id] = next;
     }
   }
 

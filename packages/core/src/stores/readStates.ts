@@ -37,7 +37,7 @@ const toReadState = (raw: GatewayReadState): ReadState => ({
   mentionCount: raw.mention_count ?? 0,
 });
 
-const createPingCheck = ({ currentUser, channels, members, guildSettings, relationships }: UsedStores) => {
+export const createPingCheck = ({ currentUser, channels, members, guildSettings, relationships }: UsedStores) => {
   /** Whether a message adds to the red number of its channel. */
   return (message: Message) => {
     const userId = currentUser.getState().user?.id;

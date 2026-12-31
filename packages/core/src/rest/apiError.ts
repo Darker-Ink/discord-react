@@ -1,3 +1,5 @@
+import { ErrorCode } from './errorCodes';
+
 /** A field's errors, or more fields. */
 interface FieldErrors {
   _errors?: { code: string; message: string }[];
@@ -26,6 +28,15 @@ const flattenErrors = (errors: FieldErrors, path: string[] = []): [field: string
   });
 };
 
+const getMessage = (status: number, body: APIErrorBody) => {
+  // Only seen when the captcha was closed or couldn't be shown.
+  if ('captcha_key' in body) {
+    return "Discord needs to know that you're human. Try again and complete the captcha.";
+  }
+
+  return body.message ?? `Discord answered ${status}`;
+};
+
 /** An answer from Discord that isn't a success. Failed connections throw what `fetch` throws. */
 export class APIError extends Error {
   override name = 'APIError';
@@ -41,7 +52,7 @@ export class APIError extends Error {
   readonly fields: Record<string, string>;
 
   constructor(status: number, body: APIErrorBody) {
-    super(body.message ?? `Discord answered ${status}`);
+    super(getMessage(status, body));
 
     this.status = status;
     this.body = body;
@@ -49,6 +60,11 @@ export class APIError extends Error {
     this.fields = isObject(body.errors) ? Object.fromEntries(flattenErrors(body.errors)) : {};
   }
 }
+
+/** A 401 can also ask for two-factor authentication, that one has its own code. */
+export const isInvalidToken = ({ status, code }: APIError) => {
+  return status === 401 && (code === 0 || code === ErrorCode.Unauthorized);
+};
 
 /** The best text to show for something that was thrown. */
 export const getErrorMessage = (error: unknown) => {

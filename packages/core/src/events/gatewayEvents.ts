@@ -6,7 +6,7 @@ import type {
   ReadyPayload,
   ReadySupplementalPayload,
 } from '@core/gateway/normalize';
-import type { GuildProperties, GuildSettings, Message, Presence, Relationship, User } from '@core/types';
+import type { GuildProperties, GuildSettings, Message, Presence, Relationship, ThreadMember, User } from '@core/types';
 
 export type ReactionEmoji = Pick<APIEmoji, 'id' | 'name' | 'animated'>;
 
@@ -33,6 +33,12 @@ export interface MessageAck {
   ack_type?: number;
   manual?: boolean;
   mention_count?: number;
+}
+
+/** For an interaction this client sent, found by its nonce. */
+export interface InteractionResult {
+  id: string;
+  nonce?: string;
 }
 
 /** Events that accounts get differently from bots, and ones that bots never get. */
@@ -63,6 +69,7 @@ export interface AccountEvents {
   THREAD_CREATE: RawChannel;
   THREAD_UPDATE: RawChannel;
   THREAD_LIST_SYNC: { guild_id: string; threads: RawChannel[] };
+  THREAD_MEMBER_UPDATE: ThreadMember & { guild_id: string };
 
   MESSAGE_CREATE: Message;
 
@@ -78,6 +85,9 @@ export interface AccountEvents {
     message_id: string;
     reactions: { users: string[]; emoji: ReactionEmoji }[];
   };
+
+  INTERACTION_SUCCESS: InteractionResult;
+  INTERACTION_FAILURE: InteractionResult;
 
   PRESENCE_UPDATE: Presence;
   RELATIONSHIP_ADD: Relationship & { user?: User };

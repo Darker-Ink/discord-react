@@ -3,6 +3,7 @@ import type { ReadState } from '@core/stores/readStates';
 import type { Channel, Guild, GuildSettings } from '@core/types';
 import { isChannelMuted, isMuted } from './muted';
 import { isUnreadOnEveryMessage } from './notificationLevel';
+import { isOptedIn } from './optIn';
 
 export interface ChannelUnreadState {
   isUnread: boolean;
@@ -13,7 +14,7 @@ export interface ChannelUnreadState {
 export type GuildUnreadState = Omit<ChannelUnreadState, 'isMuted'>;
 
 /** Channels that were never opened count as read up to when the user joined the server. */
-const getLastReadId = (readState: ReadState | undefined, guild: Guild) => {
+export const getLastReadId = (readState: ReadState | undefined, guild: Guild) => {
   return readState?.lastMessageId ?? createSnowflake(Date.parse(guild.joined_at));
 };
 
@@ -24,6 +25,11 @@ export const hasNewMessages = (channel: Channel, readState: ReadState | undefine
   }
 
   return isNewer(channel.last_message_id, getLastReadId(readState, guild));
+};
+
+/** Whether marking it as read would change something, also when it's muted. */
+export const needsRead = (channel: Channel, readState: ReadState | undefined, guild: Guild | undefined) => {
+  return (readState?.mentionCount ?? 0) > 0 || hasNewMessages(channel, readState, guild);
 };
 
 /** What the channel list shows for a server channel. */
@@ -50,7 +56,11 @@ export const getGuildUnread = (
   const states = channels.map((channel) => getChannelUnread(channel, readStates[channel.id], settings, guild));
 
   return {
-    isUnread: !isGuildMuted && states.some((state) => state.isUnread && !state.isMuted),
+    isUnread:
+      !isGuildMuted &&
+      states.some((state, index) => {
+        return state.isUnread && !state.isMuted && isOptedIn(channels[index], settings);
+      }),
     mentionCount: states.reduce((sum, { mentionCount }) => sum + mentionCount, 0),
   };
 };

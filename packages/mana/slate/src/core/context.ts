@@ -57,6 +57,8 @@ export interface EditorResolvers extends MessageResolvers {
   searchEmojis?: (query: string) => { custom: EditorCustomEmoji[]; unicode?: EditorUnicodeEmoji[] };
   /** Server roles by position, for turning a typed `@Role name` into a role mention. */
   getRoles?: () => APIResolvedRole[];
+  /** False leaves `@everyone` and `@here` out of the autocomplete. */
+  canMentionEveryone?: () => boolean;
   /** Members who can be mentioned here (server members or DM recipients) for typed `@username`. */
   getMentionableUsers?: () => APIResolvedUser[];
   /** Channels for typed `#channel-name` and the `#` autocomplete. */

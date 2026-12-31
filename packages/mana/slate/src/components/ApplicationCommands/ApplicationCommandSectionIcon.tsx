@@ -13,7 +13,6 @@ import { useEditorContext } from '../../core/context';
 import applicationIconStyles from './ApplicationIcon.module.css';
 import builtInStyles from './BuiltInSectionIcon.module.css';
 
-
 /** An application's icon like the client picks it: its bot's avatar first, then the application's icon. */
 export const getApplicationCommandIconURL = (application: APIApplicationCommandApplication, size: number) => {
   if (application.bot != null)

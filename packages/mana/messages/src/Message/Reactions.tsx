@@ -1,6 +1,6 @@
-import { memo, type MouseEvent } from 'react';
+import { memo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Clickable } from '@discord-mana/components';
+import { Clickable, Tooltip } from '@discord-mana/components';
 import { Emoji, type EmojiSize } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getMessageReactionsId } from './MessageHeader';
@@ -46,12 +46,17 @@ export interface ReactionsProps {
   onReactionClick?: (emoji: APIReactionEmoji, options: { me: boolean; burst: boolean }) => void;
   /** Makes the pills read-only (the client does without permission to react). */
   readOnly?: boolean;
+  /** Content for a reaction's tooltip, e.g. who reacted. */
+  renderTooltip?: (reaction: MessageReaction) => ReactNode;
+  /** After the pills: the button that adds another reaction. */
+  addButton?: ReactNode;
 }
 
 export interface ReactionProps {
   reaction: MessageReaction;
   readOnly?: boolean;
   onReactionClick?: ReactionsProps['onReactionClick'];
+  renderTooltip?: ReactionsProps['renderTooltip'];
   /** Hides the count (the forum's default reaction, which nobody used yet). */
   hideCount?: boolean;
   /** Sizes the pill with the chat's font scale (rem), like the message list; `false` uses pixels. */
@@ -67,6 +72,7 @@ export const Reaction = memo(
     reaction,
     readOnly = false,
     onReactionClick,
+    renderTooltip,
     hideCount = false,
     useChatFontScaling = true,
     emojiSize = 'reaction',
@@ -84,40 +90,44 @@ export const Reaction = memo(
       if (readOnly) return;
       onReactionClick?.(reaction.emoji, { me, burst: isBurst });
     };
-    return (
-      <div>
-        <div
-          className={clsx(classes.reaction, className, {
-            [classes.reactionMe]: me,
-            [classes.reactionReadOnly]: readOnly,
-          })}
+    const pill = (
+      <div
+        className={clsx(classes.reaction, className, {
+          [classes.reactionMe]: me,
+          [classes.reactionReadOnly]: readOnly,
+        })}
+      >
+        <Clickable
+          aria-expanded={false}
+          className={classes.reactionInner}
+          onClick={handleClick}
+          aria-disabled={readOnly}
+          aria-label={i18n.REACTION_LABEL(name, value, me, isBurst)}
+          aria-pressed={me}
         >
-          {/* The client's reactors popout hangs off this (it needs the reaction's user list). */}
-          <Clickable
-            aria-expanded={false}
-            className={classes.reactionInner}
-            onClick={handleClick}
-            aria-disabled={readOnly}
-            aria-label={i18n.REACTION_LABEL(name, value, me, isBurst)}
-            aria-pressed={me}
-          >
-            <div className={clsx({ [classes.burstGlow]: isBurst })} />
-            <div>
-              <Emoji
-                emojiId={reaction.emoji.id}
-                emojiName={reaction.emoji.name}
-                size={emojiSize}
-                animated={reaction.emoji.animated}
-              />
+          <div className={clsx({ [classes.burstGlow]: isBurst })} />
+          <div>
+            <Emoji
+              emojiId={reaction.emoji.id}
+              emojiName={reaction.emoji.name}
+              size={emojiSize}
+              animated={reaction.emoji.animated}
+            />
+          </div>
+          {hideCount ? null : (
+            <div className={classes.reactionCount} style={{ minWidth: getCountWidth(value) }}>
+              {value}
             </div>
-            {hideCount ? null : (
-              <div className={classes.reactionCount} style={{ minWidth: getCountWidth(value) }}>
-                {value}
-              </div>
-            )}
-          </Clickable>
-        </div>
+          )}
+        </Clickable>
       </div>
+    );
+    if (renderTooltip == null) return <div>{pill}</div>;
+    return (
+      // The content is only for sight, so it isn't rendered (and loaded) before it shows.
+      <Tooltip asContainer ariaHidden __unsupportedReactNodeAsText={renderTooltip(reaction)} delay={500}>
+        {pill}
+      </Tooltip>
     );
   },
 );
@@ -125,7 +135,7 @@ export const Reaction = memo(
 Reaction.displayName = 'Reaction';
 
 /** The reaction pills under a message (chat font scaling, like the message list). */
-export const Reactions = ({ message, onReactionClick, readOnly = false }: ReactionsProps) => {
+export const Reactions = ({ message, onReactionClick, readOnly = false, renderTooltip, addButton }: ReactionsProps) => {
   const reactions = getMessageReactions(message.reactions ?? []);
   if (reactions.length === 0) return null;
   return (
@@ -137,8 +147,10 @@ export const Reactions = ({ message, onReactionClick, readOnly = false }: Reacti
           reaction={reaction}
           readOnly={readOnly}
           onReactionClick={onReactionClick}
+          renderTooltip={renderTooltip}
         />
       ))}
+      {addButton}
     </div>
   );
 };

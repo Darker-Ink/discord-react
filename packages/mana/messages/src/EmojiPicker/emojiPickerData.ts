@@ -379,10 +379,9 @@ export const useEmojiGrid = ({
             if (current != null) addGuild(current);
             if (canUseExternalEmoji(intention)) for (const guild of guilds) if (guild !== current) addGuild(guild);
           } else if (category === EmojiCategories.RECENT) {
-            addSection(
-              frequentlyUsed.filter((emoji) => isUsable(emoji, intention, guildId)),
-              { categoryId: category, type: 'RECENT', sectionId: 'RECENT', isNitroLocked: false },
-            );
+            const emojis = frequentlyUsed.filter((emoji) => isUsable(emoji, intention, guildId));
+            if (emojis.length > 0)
+              addSection(emojis, { categoryId: category, type: 'RECENT', sectionId: 'RECENT', isNitroLocked: false });
           } else {
             addSection(getUnicodeEmojisByCategory(category as UnicodeEmojiCategory), {
               categoryId: category,

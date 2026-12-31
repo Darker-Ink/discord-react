@@ -5,6 +5,7 @@ import {
   useMemo,
   useState,
   type FocusEvent,
+  type HTMLAttributes,
   type MouseEventHandler,
   type ReactNode,
 } from 'react';
@@ -57,6 +58,7 @@ import { MessageTimestamp } from './MessageTimestamp';
 import { ExecutedCommand, RepliedMessage } from './RepliedMessage';
 import { ForwardedMessage, isForwardedMessage } from './ForwardedMessage';
 import { hasSystemMessageRenderer, SystemMessageContent } from '../SystemMessage/SystemMessageContent';
+import { MessageStickers } from './MessageStickers';
 import { Reactions, type ReactionsProps } from './Reactions';
 import { ThreadMessageAccessory } from './ThreadMessageAccessory';
 import { MessageHoverBarContext, MessageListHoverBar } from '../HoverBar/MessageHoverBar';
@@ -134,8 +136,16 @@ export interface MessageProps {
   onReactionClick?: ReactionsProps['onReactionClick'];
   /** Clicking the reply bar (the client jumps to the replied message). */
   onClickReply?: MouseEventHandler<HTMLElement>;
+  /** Content for the tooltip of a reaction, e.g. who reacted. */
+  renderReactionTooltip?: ReactionsProps['renderTooltip'];
+  /** After the reactions: the button that adds another one. */
+  addReactionButton?: ReactNode;
   /** The viewer's id: highlights the message when it mentions them. */
   currentUserId?: string;
+  /** Whether the message pings the viewer. Without it, `currentUserId` is looked up in the mentions. */
+  mentioned?: boolean;
+  /** Fades the text while the message is being sent, or makes it red when that failed. */
+  sendState?: 'sending' | 'failed';
   /** Starts a group (avatar and header); set false for follow-up messages from the same author. */
   isGroupStart?: boolean;
   /** Disables buttons and selects, as in message previews. */
@@ -190,6 +200,8 @@ type AccessoriesProps = Pick<
   | 'onSuppressEmbeds'
   | 'shouldDisableInteractiveComponents'
   | 'onReactionClick'
+  | 'renderReactionTooltip'
+  | 'addReactionButton'
   | 'accessories'
   | 'now'
   | 'threadMostRecentMessage'
@@ -204,6 +216,8 @@ const MessageAccessories = (props: AccessoriesProps) => {
     onSuppressEmbeds,
     shouldDisableInteractiveComponents,
     onReactionClick,
+    renderReactionTooltip,
+    addReactionButton,
     accessories,
     now,
     thread,
@@ -247,6 +261,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
       {attachments.length > 0 && message.poll == null && !isComponentsV2 ? (
         <MessageAttachments attachments={attachments} message={message} />
       ) : null}
+      {(message.sticker_items?.length ?? 0) > 0 ? <MessageStickers stickers={message.sticker_items ?? []} /> : null}
       {accessories === undefined && message.poll != null ? <MessagePoll poll={message.poll} now={now} /> : null}
       {accessories !== undefined ? accessories : null}
       {accessories === undefined && embeds.length > 0 && renderEmbeds ? (
@@ -266,7 +281,14 @@ const MessageAccessories = (props: AccessoriesProps) => {
         />
       ) : null}
       <MessageEditedTag message={message} compact={compact} location={EDITED_LOCATION.AFTER_ACCESSORIES} />
-      {(message.reactions?.length ?? 0) > 0 ? <Reactions message={message} onReactionClick={onReactionClick} /> : null}
+      {(message.reactions?.length ?? 0) > 0 ? (
+        <Reactions
+          message={message}
+          onReactionClick={onReactionClick}
+          renderTooltip={renderReactionTooltip}
+          addButton={addReactionButton}
+        />
+      ) : null}
       {isEphemeral ? <EphemeralMessageFooter onDismiss={actions.onDismissMessage} /> : null}
       {thread != null ? (
         <ThreadMessageAccessory
@@ -293,8 +315,12 @@ const MessageBody = ({
   onInteraction,
   onSuppressEmbeds,
   currentUserId,
+  mentioned = isMentioned(message, currentUserId),
+  sendState,
   onClickReply,
   onReactionClick,
+  renderReactionTooltip,
+  addReactionButton,
   isGroupStart = true,
   shouldDisableInteractiveComponents,
   now,
@@ -343,7 +369,11 @@ const MessageBody = ({
       }),
     [],
   );
-  const hoverBarContext = useMemo(() => ({ message, setPopoutOpen }), [message, setPopoutOpen]);
+  const hasOpenPopout = openPopouts.size > 0;
+  const hoverBarContext = useMemo(
+    () => ({ message, setPopoutOpen, hasOpenPopout }),
+    [message, setPopoutOpen, hasOpenPopout],
+  );
   const isSelected = selected || openPopouts.size > 0 || (keyboardModeEnabled && focused);
   const onFocus = (event: FocusEvent<HTMLDivElement>) => {
     const active = event.currentTarget.ownerDocument.activeElement;
@@ -369,7 +399,7 @@ const MessageBody = ({
           listItemStyles.message,
           { [listItemStyles.cozyMessage]: !compact },
           {
-            [listItemStyles.mentioned]: isMentioned(message, currentUserId),
+            [listItemStyles.mentioned]: mentioned,
             [listItemStyles.ephemeral]: hasFlag(message.flags, MessageFlags.Ephemeral),
             [listItemStyles.systemMessage]: system,
             [listItemStyles.groupStart]: isGroupStart || isReply,
@@ -382,7 +412,8 @@ const MessageBody = ({
             [styles.wrapper]: true,
             [styles.compact]: compact,
             [styles.cozy]: !compact,
-            [styles.zalgo]: true,
+            // An editor in place of the content has popups that would be cut off.
+            [styles.zalgo]: children == null,
             [styles.hasThread]: thread != null,
             [styles.hasReply]: isReply,
             [styles.isSystemMessage]: system,
@@ -436,7 +467,15 @@ const MessageBody = ({
               <SystemMessageContent message={message} currentUserId={currentUserId} compact={compact} />
             </MessageContent>
           ) : (
-            <MessageContent message={message} content={content} compact={compact}>
+            <MessageContent
+              message={message}
+              content={content}
+              compact={compact}
+              className={clsx({
+                [styles.isSending]: sendState === 'sending',
+                [styles.isFailed]: sendState === 'failed',
+              })}
+            >
               {children}
             </MessageContent>
           )}
@@ -449,6 +488,8 @@ const MessageBody = ({
           onSuppressEmbeds={onSuppressEmbeds}
           shouldDisableInteractiveComponents={shouldDisableInteractiveComponents}
           onReactionClick={onReactionClick}
+          renderReactionTooltip={renderReactionTooltip}
+          addReactionButton={addReactionButton}
           accessories={accessories}
           thread={thread}
           threadMostRecentMessage={threadMostRecentMessage}
@@ -513,12 +554,14 @@ Message.displayName = 'Message';
 export const MessageListItem = ({
   message,
   children,
-}: {
+  ...props
+}: HTMLAttributes<HTMLLIElement> & {
   message: Pick<APIMessage, 'id' | 'channel_id'>;
   children: ReactNode;
 }) => (
   <FocusRing offset={{ left: 4, right: 4 }}>
     <li
+      {...props}
       id={`chat-messages-${message.channel_id}-${message.id}`}
       className={listItemStyles.messageListItem}
       aria-setsize={-1}

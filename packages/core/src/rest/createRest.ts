@@ -1,6 +1,6 @@
 import { encodeProperties, type ClientProperties } from '@core/clientProperties';
 import { API_VERSION, type Endpoints } from '@core/endpoints';
-import { APIError, type APIErrorBody } from './apiError';
+import { APIError, isInvalidToken, type APIErrorBody } from './apiError';
 import { getCaptchaChallenge, getCaptchaHeaders, type CaptchaHandler } from './captcha';
 import { createRateLimits } from './rateLimits';
 
@@ -32,6 +32,9 @@ export interface RestOptions {
 
   /** Without it, captchas fail the request. */
   onCaptcha?: CaptchaHandler;
+
+  /** Discord doesn't accept the token anymore. */
+  onInvalidToken: () => void;
 }
 
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -53,12 +56,11 @@ const parseBody = async (response: Response): Promise<unknown> => {
   }
 };
 
-export const createRest = ({ endpoints, getProperties, getToken, onCaptcha }: RestOptions) => {
+export const createRest = ({ endpoints, getProperties, getToken, onCaptcha, onInvalidToken }: RestOptions) => {
   const rateLimits = createRateLimits();
 
-  const createHeaders = ({ body, headers, withoutToken }: RequestOptions) => {
+  const createHeaders = ({ body, headers }: RequestOptions, token: string | null) => {
     const properties = getProperties();
-    const token = withoutToken ? null : getToken();
 
     return {
       'X-Super-Properties': encodeProperties(properties),
@@ -78,9 +80,11 @@ export const createRest = ({ endpoints, getProperties, getToken, onCaptcha }: Re
   ): Promise<Result> => {
     await rateLimits.wait(method, path);
 
+    const token = options.withoutToken ? null : getToken();
+
     const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query ?? {})}`, {
       method,
-      headers: createHeaders(options),
+      headers: createHeaders(options, token),
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal,
     });
@@ -92,6 +96,11 @@ export const createRest = ({ endpoints, getProperties, getToken, onCaptcha }: Re
     }
 
     const error = new APIError(response.status, (body ?? {}) as APIErrorBody);
+
+    // A new login may have replaced the token by now.
+    if (isInvalidToken(error) && token !== null && token === getToken()) {
+      onInvalidToken();
+    }
 
     if (attempt >= MAX_ATTEMPTS) {
       throw error;

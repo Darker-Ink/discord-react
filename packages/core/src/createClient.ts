@@ -21,18 +21,21 @@ export const createClient = ({ getProperties, onCaptcha, endpoints: overrides }:
   const dispatcher = createDispatcher<AppEvents>();
   const stores = createStores(dispatcher);
 
+  const onInvalidToken = () => actions.auth.end('invalid-token');
+
   const rest = createRest({
     endpoints,
     getProperties,
     getToken: () => stores.session.getState().token,
     onCaptcha,
+    onInvalidToken,
   });
 
   const gateway = createGateway({
     endpoints,
     getProperties,
     dispatcher,
-    onInvalidToken: () => actions.auth.end(),
+    onInvalidToken,
   });
 
   const actions = createActions({ rest, gateway, dispatcher, stores });

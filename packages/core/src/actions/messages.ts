@@ -1,4 +1,4 @@
-import { AllowedMentionsTypes, MessageType } from 'discord-api-types/v10';
+import { AllowedMentionsTypes, MessageFlags, MessageType, ReactionType } from 'discord-api-types/v10';
 import type { HistoryPosition, ReactionEmoji } from '@core/events';
 import { createSnowflake } from '@core/lib';
 import type { Message, User } from '@core/types';
@@ -174,6 +174,23 @@ export const createMessageActions = ({ rest, dispatcher, stores }: ActionContext
     },
 
     delete: ({ channel_id: channelId, id }: Message) => rest.delete(`/channels/${channelId}/messages/${id}`),
+
+    pin: ({ channel_id: channelId, id }: Message) => rest.put(`/channels/${channelId}/messages/pins/${id}`),
+    unpin: ({ channel_id: channelId, id }: Message) => rest.delete(`/channels/${channelId}/messages/pins/${id}`),
+
+    /** Hides the embeds for everyone. */
+    suppressEmbeds: ({ channel_id: channelId, id, flags = 0 }: Message) => {
+      return rest.patch(`/channels/${channelId}/messages/${id}`, {
+        body: { flags: flags | MessageFlags.SuppressEmbeds },
+      });
+    },
+
+    /** Some of the people who reacted with an emoji. */
+    getReactors: ({ channel_id: channelId, id }: Message, emoji: ReactionEmoji, limit: number, isBurst = false) => {
+      return rest.get<User[]>(`/channels/${channelId}/messages/${id}/reactions/${toEmojiPath(emoji)}`, {
+        query: { limit, type: isBurst ? ReactionType.Super : ReactionType.Normal },
+      });
+    },
 
     addReaction: (message: Message, emoji: ReactionEmoji) => {
       return changeReaction(message, emoji, ['MESSAGE_REACTION_ADD', 'MESSAGE_REACTION_REMOVE']);

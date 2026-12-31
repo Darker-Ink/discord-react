@@ -1,10 +1,17 @@
 import { Opcode } from '@core/gateway';
 import { getOverride } from '@core/unreads';
-import { NotificationLevel, type ChannelOverride, type GuildSettings } from '@core/types';
+import { GuildSettingsFlags, NotificationLevel, type ChannelOverride, type GuildSettings } from '@core/types';
 import type { ActionContext } from './context';
+import { createMute } from './createMute';
 
 const MAX_REQUESTED_MEMBERS = 100;
 const REQUEST_DELAY = 50;
+const MAX_FOUND_MEMBERS = 10;
+const MAX_READ_STATES = 100;
+
+const keyByChannel = (overrides: ChannelOverride[]) => {
+  return Object.fromEntries(overrides.map((override) => [override.channel_id, override]));
+};
 
 const createDefaultSettings = (guildId: string): GuildSettings => ({
   guild_id: guildId,
@@ -57,30 +64,36 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
   const updateSettings = async (
     guildId: string,
     update: Partial<Omit<GuildSettings, 'channel_overrides'>>,
-    override?: ChannelOverride,
+    overrides: ChannelOverride[] = [],
   ) => {
     const previous = getSettings(guildId);
-    const others = previous.channel_overrides.filter(({ channel_id: id }) => id !== override?.channel_id);
+    const changedIds = new Set(overrides.map(({ channel_id: id }) => id));
+    const others = previous.channel_overrides.filter(({ channel_id: id }) => !changedIds.has(id));
 
     dispatcher.dispatch('USER_GUILD_SETTINGS_UPDATE', {
       ...previous,
       ...update,
-      channel_overrides: override ? [...others, override] : others,
+      channel_overrides: [...others, ...overrides],
     });
 
     try {
       await rest.patch(`/users/@me/guilds/${guildId}/settings`, {
-        body: { ...update, ...(override && { channel_overrides: { [override.channel_id]: override } }) },
+        body: { ...update, ...(overrides.length > 0 && { channel_overrides: keyByChannel(overrides) }) },
       });
     } catch {
       dispatcher.dispatch('USER_GUILD_SETTINGS_UPDATE', previous);
     }
   };
 
-  const updateChannel = (guildId: string, channelId: string, update: Partial<ChannelOverride>) => {
-    const override = getOverride(getSettings(guildId), channelId) ?? createDefaultOverride(channelId);
+  const updateChannels = (guildId: string, channelIds: string[], update: Partial<ChannelOverride>) => {
+    const settings = getSettings(guildId);
 
-    return updateSettings(guildId, {}, { ...override, ...update });
+    const overrides = channelIds.map((id) => ({
+      ...(getOverride(settings, id) ?? createDefaultOverride(id)),
+      ...update,
+    }));
+
+    return updateSettings(guildId, {}, overrides);
   };
 
   // A new session doesn't know what was asked for.
@@ -108,6 +121,16 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
       requestTimer = setTimeout(sendRequests, REQUEST_DELAY);
     },
 
+    /** Gets members with a name that starts with `query`. They arrive in the members store. */
+    searchMembers: (guildId: string, query: string) => {
+      gateway.send(Opcode.RequestGuildMembers, {
+        guild_id: [guildId],
+        query,
+        limit: MAX_FOUND_MEMBERS,
+        presences: true,
+      });
+    },
+
     /** Big servers only send typing and all messages while they're open. */
     subscribe: (guildId: string, channelId: string) => {
       gateway.send(Opcode.GuildSubscriptionsBulk, {
@@ -117,18 +140,46 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
       });
     },
 
-    setMuted: (guildId: string, muted: boolean) => updateSettings(guildId, { muted, mute_config: null }),
+    setMuted: (guildId: string, muted: boolean, duration: number | null = null) => {
+      return updateSettings(guildId, createMute(muted, duration));
+    },
 
-    setChannelMuted: (guildId: string, channelId: string, muted: boolean) => {
-      return updateChannel(guildId, channelId, { muted, mute_config: null });
+    /** Use `DIRECT_MESSAGES` as the server for DMs. */
+    setChannelMuted: (guildId: string, channelId: string, muted: boolean, duration: number | null = null) => {
+      return updateChannels(guildId, [channelId], createMute(muted, duration));
+    },
+
+    /** `level` is one of `NotificationLevel`. */
+    setNotificationLevel: (guildId: string, level: number) => {
+      return updateSettings(guildId, { message_notifications: level });
+    },
+
+    setChannelNotificationLevel: (guildId: string, channelId: string, level: number) => {
+      return updateChannels(guildId, [channelId], { message_notifications: level });
+    },
+
+    setMutedChannelsHidden: (guildId: string, hidden: boolean) => {
+      return updateSettings(guildId, { hide_muted_channels: hidden });
+    },
+
+    /** Shows every channel, or only the ones the user picked in "Channels & Roles". */
+    setAllChannelsShown: (guildId: string, shown: boolean) => {
+      const { OptInChannelsOff, OptInChannelsOn } = GuildSettingsFlags;
+      const flags = (getSettings(guildId).flags ?? 0) & ~(OptInChannelsOff | OptInChannelsOn);
+
+      return updateSettings(guildId, { flags: flags | (shown ? OptInChannelsOff : OptInChannelsOn) });
     },
 
     setCategoryCollapsed: (guildId: string, channelId: string, collapsed: boolean) => {
-      return updateChannel(guildId, channelId, { collapsed });
+      return updateChannels(guildId, [channelId], { collapsed });
+    },
+
+    setCategoriesCollapsed: (guildId: string, channelIds: string[], collapsed: boolean) => {
+      return updateChannels(guildId, channelIds, { collapsed });
     },
 
     /** Marks every channel as read. */
-    markRead: (channelIds: string[]) => {
+    markRead: async (channelIds: string[]) => {
       const { channels } = stores.channels.getState();
 
       const readStates = channelIds.flatMap((id) => {
@@ -141,7 +192,12 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
         dispatcher.dispatch('MESSAGE_ACK', { channel_id: channelId, message_id: messageId });
       }
 
-      return rest.post('/read-states/ack-bulk', { body: { read_states: readStates } });
+      for (let start = 0; start < readStates.length; start += MAX_READ_STATES) {
+        const chunk = readStates.slice(start, start + MAX_READ_STATES);
+
+        // If it fails, the next one that works covers it.
+        await rest.post('/read-states/ack-bulk', { body: { read_states: chunk } }).catch(() => undefined);
+      }
     },
   };
 };

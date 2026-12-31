@@ -1,4 +1,8 @@
 import type { APIOverwrite, APIThreadMember, APIThreadMetadata, ChannelType } from 'discord-api-types/v10';
+import type { Mutable } from './guildSettings';
+
+/** How the user follows a thread. */
+export type ThreadMember = APIThreadMember & Partial<Mutable>;
 
 /** Every kind of channel in one flat type. */
 export interface Channel {
@@ -35,6 +39,8 @@ export interface Channel {
   /** Threads only. */
   thread_metadata?: APIThreadMetadata;
 
-  member?: APIThreadMember;
+  /** Missing when the user didn't join it. */
+  member?: ThreadMember;
+
   message_count?: number;
 }
