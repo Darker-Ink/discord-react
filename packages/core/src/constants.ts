@@ -1976,6 +1976,8 @@ export const HelpArticle = {
   LinkedChannels: '29216887858967',
   LinkedRoles: '8063233404823',
   MessageNotDelivered: '360060145013',
+  MicrophoneInChrome: '205093487',
+  MicrophoneInFirefox: '204392448',
   PausedInvites: '8458903738647',
   QuickSwitcher: '115000070311',
   RaidReports: '10989121220631',

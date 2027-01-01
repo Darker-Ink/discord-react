@@ -4,6 +4,7 @@ import { MenuCheckboxItem, MenuItem } from 'discord-mana';
 import { renderVolumeItem } from '@/features/voice';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useChannel, useCurrentUser } from '@/shared/hooks/useEntities';
+import { useIsSelfMuted } from '@/shared/hooks/useIsSelfMuted';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { client } from '@/shared/lib/client';
@@ -21,6 +22,7 @@ export const useVoiceItems = (user: User, guildId: string | null, channelId: str
   const state = useClientStore('voiceStates', ({ voiceStates }) => voiceStates[guildId ?? ME]?.[userId]);
   const channel = useChannel(state?.channel_id);
   const own = useClientStore('ownVoice', (voice) => voice);
+  const isOwnMuted = useIsSelfMuted();
   const isSelf = useCurrentUser()?.id === userId;
   const { volume, isMuted, isSoundboardMuted } = useUserVolume(userId);
   const isVideoDisabled = useClientStore('callVideos', ({ disabledUserIds }) => disabledUserIds.has(userId));
@@ -40,7 +42,7 @@ export const useVoiceItems = (user: User, guildId: string | null, channelId: str
       key="mute"
       id="mute"
       label={intl.string(t.SOUND_MUTE)}
-      checked={own.selfMute}
+      checked={isOwnMuted}
       action={client.voice.toggleSelfMute}
     />,
 

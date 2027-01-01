@@ -5,7 +5,7 @@ export type { ShownVideo } from './connection/types';
 export type * from './e2ee/types';
 export { applyInputProfile } from './inputProfile';
 export * from './joining';
-export { canUseVoiceActivity } from './ownMute';
+export { canUseVoiceActivity, isSelfMuted } from './ownMute';
 export * from './participants';
 export * from './stage';
 export type { ScreenDevice } from './session/createScreen';

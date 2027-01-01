@@ -10,6 +10,9 @@ export interface VoiceSettingsState {
   /** Why they don't work. Null when they do, or weren't used yet. */
   errors: Record<'microphone' | 'camera', CaptureError | null>;
 
+  /** Whether the microphone was opened since the app started. Until then, browsers may still ask for it. */
+  isMicrophoneReady: boolean;
+
   /** The browser waits for a click before it plays sound. */
   isSoundBlocked: boolean;
 }
@@ -36,6 +39,7 @@ export const createVoiceSettingsStore = createEventStore<VoiceSettingsState>({
     settings: DEFAULT_VOICE_SETTINGS,
     devices: [],
     errors: { microphone: null, camera: null },
+    isMicrophoneReady: false,
     isSoundBlocked: false,
   },
 
@@ -44,7 +48,13 @@ export const createVoiceSettingsStore = createEventStore<VoiceSettingsState>({
     VOICE_DEVICES_CHANGE: (_state, { devices }) => ({ devices }),
 
     VOICE_CAPTURE_CHANGE: (state, { kind, error }) => {
-      return state.errors[kind] === error ? state : { errors: { ...state.errors, [kind]: error } };
+      const isMicrophoneReady = kind === 'microphone' ? error === null : state.isMicrophoneReady;
+
+      if (state.errors[kind] === error && state.isMicrophoneReady === isMicrophoneReady) {
+        return state;
+      }
+
+      return { isMicrophoneReady, errors: { ...state.errors, [kind]: error } };
     },
 
     VOICE_SOUND_BLOCKED: (_state, { isBlocked }) => ({ isSoundBlocked: isBlocked }),

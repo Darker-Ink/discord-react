@@ -19,3 +19,8 @@ export const client = createClient({
   endpoints: testEndpoints,
   storage: localStorage,
 });
+
+// Only browsers ask before they let the app use the microphone.
+if (window.desktop) {
+  client.dispatch('VOICE_CAPTURE_CHANGE', { kind: 'microphone', error: null });
+}

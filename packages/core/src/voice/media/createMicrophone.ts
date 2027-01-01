@@ -139,6 +139,15 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
       }
     },
 
+    /** Asks for it. Outside of a call it's closed again right away. */
+    request: async () => {
+      await capture.start();
+
+      if (!isActive) {
+        capture.stop();
+      }
+    },
+
     updateMode: startActivity,
     updateVolume: () => onTrack(applyVolume()),
 

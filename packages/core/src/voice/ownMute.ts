@@ -14,15 +14,20 @@ export const canUseVoiceActivity = (stores: Stores, permissions: PermissionReade
   return channel?.type !== ChannelType.GuildVoice || permissions.canInChannel(channelId, Permissions.UseVAD);
 };
 
+/** Whether the user isn't heard because of what they did themselves, or didn't do yet. */
+export const isSelfMuted = ({ ownVoice, voiceSettings }: Stores) => {
+  const { selfMute, selfDeaf } = ownVoice.getState();
+
+  return selfMute || selfDeaf || !voiceSettings.getState().isMicrophoneReady;
+};
+
 /** Whether nobody can hear the user, for what reason ever that this device knows. */
 export const isVoiceMuted = (stores: Stores, permissions: PermissionReader) => {
-  const { selfMute, selfDeaf, channelId } = stores.ownVoice.getState();
-  const { settings, errors } = stores.voiceSettings.getState();
+  const { channelId } = stores.ownVoice.getState();
+  const { settings } = stores.voiceSettings.getState();
 
   return (
-    selfMute ||
-    selfDeaf ||
-    errors.microphone !== null ||
+    isSelfMuted(stores) ||
     (channelId !== null &&
       applyInputProfile(settings).inputMode === 'voice-activity' &&
       !canUseVoiceActivity(stores, permissions, channelId))

@@ -23,3 +23,4 @@ export { openVoiceChat } from './lib/openVoiceChat';
 export { useVideoLimit } from './hooks/useVideoLimit';
 export { useCameraPreview } from './hooks/useCameraPreview';
 export { renderCameraPreviewItem } from './lib/renderCameraPreviewItem';
+export { startWatchingDeniedDevices } from './lib/watchDeniedDevices';

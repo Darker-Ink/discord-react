@@ -2,6 +2,7 @@ import { startCallSounds } from '@/features/call-sounds';
 import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { startPopoutWindows } from '@/features/popout-windows';
 import { startSoundboard } from '@/features/soundboard';
+import { startWatchingDeniedDevices } from '@/features/voice';
 import { client } from '@/shared/lib/client';
 import { startKeepingOnTop } from './keepOnTop';
 import { startLabelingTray } from './labelTray';
@@ -28,5 +29,6 @@ export const startBackground = () => {
   startPopoutWindows();
   startKeepingOnTop();
   startMutingNewServers();
+  startWatchingDeniedDevices();
   startZoom();
 };

@@ -1,11 +1,18 @@
-import type { Channel } from '@discord/core';
+import { HelpArticle, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
+import { helpArticle } from '@/shared/lib/helpArticle';
 
 interface SwitchChannelProps {
   channel: Channel;
   onConfirm: () => void;
 }
+
+const openDeviceHelp = () => {
+  const isFirefox = navigator.userAgent.includes('Firefox/');
+
+  window.open(helpArticle(isFirefox ? HelpArticle.MicrophoneInFirefox : HelpArticle.MicrophoneInChrome), '_blank');
+};
 
 export const voiceModals = {
   switchChannel: defineConfirm(({ channel, onConfirm }: SwitchChannelProps) => ({
@@ -28,6 +35,21 @@ export const voiceModals = {
   cameraUnavailable: defineAlert(() => ({
     title: intl.string(t.CAMERA_UNAVAILABLE),
     subtitle: intl.string(t.CAMERA_NO_DEVICE),
+  })),
+
+  microphoneDenied: defineAlert(() => ({
+    title: intl.string(t.NO_MICROPHONE_TITLE),
+    subtitle: intl.string(t.NO_MICROPHONE_BODY),
+    buttonText: intl.string(t.HELP_DESK),
+    onConfirm: openDeviceHelp,
+  })),
+
+  /** Discord has the same help for it as for the microphone. */
+  cameraDenied: defineAlert(() => ({
+    title: intl.string(t.NO_CAMERA_TITLE),
+    subtitle: intl.string(t.NO_CAMERA_BODY),
+    buttonText: intl.string(t.HELP_DESK),
+    onConfirm: openDeviceHelp,
   })),
 
   suppressed: defineAlert(() => ({

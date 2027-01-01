@@ -1,5 +1,6 @@
 import type { VoiceState } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useIsSelfMuted } from '@/shared/hooks/useIsSelfMuted';
 import { useOwnVoiceState } from './useOwnVoiceState';
 
 export interface OwnAudio {
@@ -15,11 +16,11 @@ export interface OwnAudio {
 /** Whether the user's microphone and sound are off. */
 export const useOwnAudio = (): OwnAudio => {
   const state = useOwnVoiceState();
-  const { selfMute, selfDeaf } = useClientStore('ownVoice', (voice) => voice);
-  const hasMicrophoneError = useClientStore('voiceSettings', ({ errors }) => errors.microphone !== null);
+  const isSelfMuted = useIsSelfMuted();
+  const selfDeaf = useClientStore('ownVoice', (voice) => voice.selfDeaf);
 
   return {
-    isMuted: selfMute || selfDeaf || hasMicrophoneError || Boolean(state?.mute || state?.suppress),
+    isMuted: isSelfMuted || Boolean(state?.mute || state?.suppress),
     isDeafened: selfDeaf || Boolean(state?.deaf),
     state,
   };
