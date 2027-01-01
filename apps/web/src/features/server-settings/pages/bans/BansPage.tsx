@@ -73,7 +73,9 @@ export const BansPage = () => {
         )}
       </div>
 
-      <Pagination page={page} count={pageCount} onChange={openPage} className={styles.pages} />
+      <div>
+        <Pagination page={page} count={pageCount} onChange={openPage} className={styles.pages} />
+      </div>
     </div>
   );
 };

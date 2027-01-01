@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-  padding: 0 var(--space-24) 36px;
+  padding: 0 var(--space-24) var(--space-24);
 }
 
 .description {
@@ -24,6 +24,7 @@
 }
 
 .pages {
+  padding-block: 6px;
   margin: 0;
   margin-inline-start: auto;
 }
