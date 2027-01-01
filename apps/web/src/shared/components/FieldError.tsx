@@ -1,10 +1,16 @@
+import { clsx } from 'clsx';
 import { CircleErrorIcon, Text } from 'discord-mana';
 import styles from './FieldError.module.css';
 
-export const FieldError = ({ error }: { error: string | null }) => {
+interface FieldErrorProps {
+  error: string | null;
+  className?: string;
+}
+
+export const FieldError = ({ error, className }: FieldErrorProps) => {
   return (
     error && (
-      <div className={styles.error} role="alert">
+      <div className={clsx(styles.error, className)} role="alert">
         <CircleErrorIcon size="xs" color="currentColor" />
 
         <Text variant="body-sm/medium" color="currentColor">

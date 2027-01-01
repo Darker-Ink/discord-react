@@ -21,3 +21,7 @@
   font-family: var(--font-code);
   font-size: 12px;
 }
+
+.error {
+  gap: 8px;
+}

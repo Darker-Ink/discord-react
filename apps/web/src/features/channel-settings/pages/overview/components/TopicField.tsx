@@ -41,7 +41,7 @@ export const TopicField = () => {
         onSubmit={keepText}
       />
 
-      <FieldError error={errors.topic ?? null} />
+      <FieldError className={styles.error} error={errors.topic ?? null} />
     </Field>
   );
 };
