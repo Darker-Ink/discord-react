@@ -1,8 +1,7 @@
 import type { Channel } from '@discord-react/core';
-import { Avatar, AvatarSizes, GroupIcon, StatusTypes, type APIResolvedUser } from 'discord-mana';
+import { Avatar, AvatarSizes, StatusTypes, type APIResolvedUser } from 'discord-mana';
 import { useRecipients } from '@/shared/hooks/useRecipients';
-import { getGroupIconURL } from '@/shared/lib/cdn';
-import styles from './GroupAvatar.module.css';
+import { getGroupPictureURL } from '@/shared/lib/groupIcons';
 import { GroupFaces } from './GroupFaces';
 
 const SIZES = { 24: AvatarSizes.SIZE_24, 32: AvatarSizes.SIZE_32, 80: AvatarSizes.SIZE_80 };
@@ -25,28 +24,19 @@ export interface GroupAvatarProps extends PictureOptions {
   channel: Channel;
 }
 
-/** The icon of a group DM, or two of the people in it. */
+/** The icon of a group DM, or two of the people in it. Smaller groups get one of Discord's pictures. */
 export const GroupPicture = ({ group, people, size = 32, isOnline = false, isTyping = false }: GroupPictureProps) => {
   const [back, front] = people;
-  const icon = getGroupIconURL(group, size * 2);
 
-  if (icon) {
+  if (group.icon || !front) {
     return (
       <Avatar
-        src={icon}
+        src={getGroupPictureURL(group, size)}
         size={SIZES[size]}
         status={isOnline || isTyping ? StatusTypes.ONLINE : undefined}
         isTyping={isTyping}
         aria-hidden
       />
-    );
-  }
-
-  if (!back || !front) {
-    return (
-      <div className={styles.icon} style={{ width: size, height: size }}>
-        <GroupIcon size="xs" color="currentColor" />
-      </div>
     );
   }
 

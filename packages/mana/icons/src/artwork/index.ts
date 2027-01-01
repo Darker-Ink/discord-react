@@ -1,5 +1,6 @@
 // Discord's artwork other than its icon set: images as URLs of files that ship with this package, the generated
 // server tag badges, and the URLs of artwork the client loads from its CDN.
+export { DEFAULT_AVATARS, PROVISIONAL_AVATARS } from './avatars';
 export { CONNECTED_ACCOUNT_ICONS, getDefaultConnectedAccountIconURL } from './connectionIcons';
 export { FILE_ICONS } from './fileIcons';
 export {

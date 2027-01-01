@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import { CDN_URL, type StatusType } from '@discord-mana/components';
+import { DEFAULT_AVATARS, PROVISIONAL_AVATARS } from '@discord-mana/icons/artwork';
 import type { UserProfileResolvers } from '../UserProfile/resolvers';
 import type { GuildProfileResolvers } from '../GuildProfile/resolvers';
 import type { LinkEmbedResolvers } from '../CodedLinks/types';
@@ -197,11 +198,17 @@ export const getImageSize = (size: number) => {
 export const getDefaultEmojiURL = ({ id, animated = false, size }: EmojiURLOptions) =>
   id != null ? `${CDN_URL}/emojis/${id}.webp?size=${getImageSize(size)}${animated ? '&animated=true' : ''}` : null;
 
-/** The default avatar index: the new username system uses the id, legacy accounts the discriminator. */
-export const getDefaultAvatarIndex = (user: Pick<APIResolvedUser, 'id' | 'discriminator'>) => {
-  const discriminator = Number(user.discriminator ?? 0);
-  if (discriminator > 0) return discriminator % 5;
-  return Number((BigInt(user.id) >> 22n) % 6n);
+const PROVISIONAL_ACCOUNT = 1 << 23;
+
+/** The picture of someone who has none. Accounts that still have a discriminator use that, all others their id. */
+const getPlaceholderAvatarURL = ({ id, bot, discriminator, public_flags: flags = 0 }: APIResolvedUser) => {
+  const tag = Number(discriminator ?? 0);
+
+  // That's how webhooks look.
+  if (bot && discriminator === '0000') return DEFAULT_AVATARS[0];
+
+  const avatars = flags & PROVISIONAL_ACCOUNT ? PROVISIONAL_AVATARS : DEFAULT_AVATARS;
+  return avatars[tag > 0 ? tag % 5 : Number((BigInt(id) >> 22n) % BigInt(avatars.length))];
 };
 
 export const getDefaultAvatarURL = (user: APIResolvedUser, size: number) => {
@@ -210,7 +217,7 @@ export const getDefaultAvatarURL = (user: APIResolvedUser, size: number) => {
     const animated = user.avatar.startsWith('a_');
     return `${CDN_URL}/avatars/${user.id}/${user.avatar}.${animated ? 'gif' : 'webp'}?size=${getImageSize(size)}`;
   }
-  return `${CDN_URL}/embed/avatars/${getDefaultAvatarIndex(user)}.png`;
+  return getPlaceholderAvatarURL(user);
 };
 
 /** Looks up resolved data first in the resolvers, then in the message's or modal's `resolved` object. */
