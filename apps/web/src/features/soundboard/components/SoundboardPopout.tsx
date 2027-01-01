@@ -32,6 +32,9 @@ interface SoundboardPopoutProps {
   targetRef: RefObject<HTMLElement | null>;
   children: (props: SoundboardButtonProps) => ReactNode;
 
+  /** Opens next to the button instead of above it. */
+  isBeside?: boolean;
+
   /** Goes around what opens. */
   wrap?: (content: ReactNode) => ReactNode;
 }
@@ -41,6 +44,7 @@ export const SoundboardPopout = ({
   channel,
   targetRef,
   children,
+  isBeside = false,
   wrap = (content) => content,
 }: SoundboardPopoutProps) => {
   const [view, setView] = useState<'quick' | 'full' | null>(null);
@@ -103,9 +107,9 @@ export const SoundboardPopout = ({
       <Popout
         targetElementRef={targetRef}
         shouldShow={isOpen}
-        position="top"
-        align="center"
-        spacing={16}
+        position={isBeside ? 'right' : 'top'}
+        align={isBeside ? 'bottom' : 'center'}
+        spacing={isBeside ? 8 : 16}
         animation={Popout.Animation.FADE}
         onRequestClose={() => open(null, false)}
         renderPopout={() =>

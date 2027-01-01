@@ -2,7 +2,9 @@
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
+  box-sizing: border-box;
   width: 320px;
+  padding-block-start: 1px;
   margin-inline-start: 8px;
   border-start-start-radius: 8px;
   border-end-start-radius: 8px;

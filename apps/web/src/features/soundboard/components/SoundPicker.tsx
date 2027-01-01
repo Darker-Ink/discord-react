@@ -95,6 +95,9 @@ export const SoundPicker = ({ channel, onSelect, onOpenVolume }: SoundPickerProp
     searchQuery === '' ? sections : [{ key: 'search', type: 'search', items: toItems(found) }];
 
   const rowsBySection = shown.map(({ key, items }) => (collapsedKeys.includes(key) ? [] : toRows(items)));
+
+  /** After a search it's the first one until the mouse is on another. */
+  const inspected = hovered && found.includes(hovered) ? hovered : found.at(0);
   const VolumeIcon = volume === 0 ? VoiceXIcon : VoiceNormalIcon;
 
   const handleScroll = useActiveCategoryOnScroll({
@@ -195,9 +198,9 @@ export const SoundPicker = ({ channel, onSelect, onOpenVolume }: SoundPickerProp
         )}
       </div>
 
-      {hovered && found.includes(hovered) && (
+      {inspected && (
         <div className={styles.inspector}>
-          <Inspector sound={hovered} isFavorite={favoriteIds.includes(hovered.sound_id)} />
+          <Inspector sound={inspected} isFavorite={favoriteIds.includes(inspected.sound_id)} />
         </div>
       )}
     </div>

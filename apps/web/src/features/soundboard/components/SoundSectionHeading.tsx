@@ -11,6 +11,7 @@ import {
   type MenuIconComponent,
 } from 'discord-mana';
 import type { SoundSection } from '@/features/soundboard/lib/soundSections';
+import styles from './SoundSectionHeading.module.css';
 
 export const SECTION_ICONS: Record<Exclude<SoundSection['type'], 'guild'>, MenuIconComponent> = {
   favorites: StarIcon,
@@ -59,6 +60,7 @@ export const SoundSectionHeading = ({ section, isCollapsed, onToggle }: SoundSec
 
   return (
     <ExpressionPickerListSectionHeading
+      className={styles.heading}
       icon={
         section.type === 'guild' ? (
           <SmallGuildIcon guild={section.guild} />

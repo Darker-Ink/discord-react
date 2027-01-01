@@ -1,0 +1,7 @@
+.heading {
+  background: var(--background-base-low);
+}
+
+.heading > :not(:hover) {
+  color: var(--text-subtle);
+}
