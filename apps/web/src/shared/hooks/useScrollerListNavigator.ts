@@ -5,27 +5,39 @@ import {
   useMergeRefs,
   type AdvancedScrollerHandle,
   type ListScrollerHandle,
+  type UseListNavigatorOptions,
 } from 'discord-mana';
 
 const FOCUSED_ITEM_PADDING = 80;
+
+interface Options extends Pick<UseListNavigatorOptions, 'preserveFocusPosition' | 'onNavigateNextAtEnd'> {
+  isEnabled?: boolean;
+
+  /** Kept between the item and the edge of the list, in pixels. */
+  padding?: number;
+}
 
 /** Lets the arrow keys, Home and End move through a long list, which scrolls along. Give `setList` to the list as its ref. */
 export const useScrollerListNavigator = <
   Handle extends ListScrollerHandle | AdvancedScrollerHandle = ListScrollerHandle,
 >(
   id: string,
+  { isEnabled = true, padding = FOCUSED_ITEM_PADDING, ...options }: Options = {},
 ) => {
   const listRef = useRef<Handle>(null);
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
 
-  const setFocus = useCallback((selector: string) => {
-    const node = listRef.current?.getScrollerNode()?.querySelector<HTMLElement>(selector);
+  const setFocus = useCallback(
+    (selector: string) => {
+      const node = listRef.current?.getScrollerNode()?.querySelector<HTMLElement>(selector);
 
-    if (node) {
-      node.focus();
-      listRef.current?.scrollIntoViewNode({ node, padding: FOCUSED_ITEM_PADDING });
-    }
-  }, []);
+      if (node) {
+        node.focus();
+        listRef.current?.scrollIntoViewNode({ node, padding });
+      }
+    },
+    [padding],
+  );
 
   const scrollTo = useCallback(
     (to: number) =>
@@ -42,7 +54,15 @@ export const useScrollerListNavigator = <
   const scrollToStart = useCallback(() => scrollTo(0), [scrollTo]);
   const scrollToEnd = useCallback(() => scrollTo(Number.MAX_SAFE_INTEGER), [scrollTo]);
 
-  const navigator = useListNavigator({ id, isEnabled: keyboardModeEnabled, setFocus, scrollToStart, scrollToEnd });
+  const navigator = useListNavigator({
+    ...options,
+    id,
+    isEnabled: isEnabled && keyboardModeEnabled,
+    setFocus,
+    scrollToStart,
+    scrollToEnd,
+  });
+
   const setContainer = useMergeRefs(navigator.containerProps.ref);
 
   const setList = useCallback(

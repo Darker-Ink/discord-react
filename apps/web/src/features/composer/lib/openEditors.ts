@@ -14,6 +14,8 @@ export const registerEditor = (channelId: string, editor: ChannelTextAreaHandle)
   };
 };
 
+export const focusEditor = (channelId: string) => editors.get(channelId)?.focus();
+
 export const canInsertInto = (channelId: string | null | undefined) => editors.has(channelId ?? '');
 
 /** `rawText` is what's sent, like `<@id>` for a mention. */

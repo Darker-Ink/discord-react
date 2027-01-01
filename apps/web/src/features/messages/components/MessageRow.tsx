@@ -5,6 +5,7 @@ import {
   MessageListItem,
   renderEmbedMarkdown,
   renderMessageMarkdown,
+  useListItem,
   type MessageActions,
   type MessageProps,
 } from 'discord-mana';
@@ -94,6 +95,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
     }
   };
 
+  const { role: _, ...itemProps } = useListItem(id);
   const onKeyDown = useMessageKeys(message);
 
   const onJoinCall = useJoinCall(message);
@@ -111,9 +113,10 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
 
   return (
     <>
-      <MessageListItem message={message} onContextMenu={onContextMenu} onKeyDown={onKeyDown}>
+      <MessageListItem message={message} onContextMenu={onContextMenu}>
         <MessageView
           message={shown}
+          focusProps={{ ...itemProps, onKeyDown }}
           resolvers={resolvers}
           actions={actions}
           renderMarkdown={renderMessageMarkdown}

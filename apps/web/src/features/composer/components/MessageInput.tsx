@@ -1,6 +1,6 @@
 import { getMessageLimit, type Channel, type Sticker } from '@discord/core';
-import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
-import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { AccessibilityPreferencesContext, ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
+import { useContext, useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
@@ -16,6 +16,7 @@ import { explainTooLong, findSendProblem, type SendProblem } from '@/features/co
 import { getContentWarning } from '@/features/composer/lib/contentWarnings';
 import { removeSticker, stopReply } from '@/features/composer/lib/composerStore';
 import { editLastMessage } from '@/features/composer/lib/editLastMessage';
+import { focusMessages } from '@/features/composer/lib/focusMessages';
 import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
 import { MESSAGE_INPUT, PANEL_INPUT } from '@/features/composer/lib/inputType';
 import { registerEditor } from '@/features/composer/lib/openEditors';
@@ -51,6 +52,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<ChannelTextAreaHandle>(null);
   const [draft, setDraft] = useDraft(id);
+  const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
   const reply = usePendingReply(id);
   const hasFiles = useHasUploads(id);
   const sticker = useAttachedSticker(id);
@@ -176,7 +178,17 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
       }
     }
 
-    if (event.key === 'ArrowUp' && draft === '' && editLastMessage(id)) {
+    const hasModifier = event.shiftKey || event.altKey || event.ctrlKey || event.metaKey;
+
+    if (event.key !== 'ArrowUp' || draft !== '' || hasModifier) {
+      return;
+    }
+
+    // With the keyboard the messages are a list to go through, and E edits one.
+    if (keyboardModeEnabled) {
+      event.preventDefault();
+      focusMessages(id);
+    } else if (editLastMessage(id)) {
       event.preventDefault();
     }
   };

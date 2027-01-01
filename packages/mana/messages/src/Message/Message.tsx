@@ -178,6 +178,8 @@ export interface MessageProps {
    * focused with the keyboard, selected, or one of the bar's popouts is open.
    */
   hoverBar?: ReactNode;
+  /** Makes the message itself focusable, with keys of its own (e.g. `useListItem`). */
+  focusProps?: Pick<HTMLAttributes<HTMLDivElement>, 'tabIndex' | 'onFocus' | 'onKeyDown'>;
   /** Highlights the message as hovered, e.g. while it's being edited or its context menu is open. */
   selected?: boolean;
   /** Marks the message the chat input is replying to. */
@@ -352,6 +354,7 @@ const MessageBody = ({
   thread: threadProp,
   threadMostRecentMessage,
   hoverBar,
+  focusProps,
   selected = false,
   replying = false,
   compact: compactProp,
@@ -397,6 +400,7 @@ const MessageBody = ({
   );
   const isSelected = selected || openPopouts.size > 0 || (keyboardModeEnabled && focused);
   const onFocus = (event: FocusEvent<HTMLDivElement>) => {
+    focusProps?.onFocus?.(event);
     const active = event.currentTarget.ownerDocument.activeElement;
     if (event.target === event.currentTarget || event.currentTarget.contains(active)) {
       setHasFocused(true);
@@ -415,6 +419,7 @@ const MessageBody = ({
   const article = (
     <FocusRing offset={{ left: 4, right: 4 }}>
       <div
+        {...focusProps}
         className={clsx(
           className,
           listItemStyles.message,

@@ -1,8 +1,9 @@
 import type { Channel, History } from '@discord/core';
 import clsx from 'clsx';
-import { AdvancedScrollerAuto } from 'discord-mana';
+import { AdvancedScrollerAuto, getListContainerProps, ListNavigatorProvider } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
+import { useMessageNavigator } from '@/features/messages/hooks/useMessageNavigator';
 import type { AttachScrollElements } from '@/features/messages/lib/createScrollElements';
 import { BottomFade } from './BottomFade';
 import { ChannelStart } from './ChannelStart';
@@ -37,14 +38,16 @@ export const MessageScroller = ({
 }: MessageScrollerProps) => {
   const { isLoaded, hasMoreBefore, hasMoreAfter, messages } = history;
   const { scroller, content, list, topPlaceholder, bottomPlaceholder } = attach;
+  const { navigator, setScroller } = useMessageNavigator({ channelId: channel.id, hasMoreAfter, scroller });
+  const { ref: _, ...listProps } = getListContainerProps(navigator);
   const groupSpacing = useMessageGroupSpacing();
   const hasNothing = !isLoaded && messages.length === 0;
   const isEmpty = isLoaded && messages.length === 0;
 
   return (
-    <>
+    <ListNavigatorProvider navigator={navigator}>
       <AdvancedScrollerAuto
-        ref={scroller}
+        ref={setScroller}
         className={clsx(styles.scroller, `group-spacing-${groupSpacing}`)}
         fade
         role="group"
@@ -59,7 +62,7 @@ export const MessageScroller = ({
               <ChannelStart channel={channel} />
             )}
 
-            <ol ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>
+            <ol {...listProps} ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>
               {children}
             </ol>
 
@@ -70,6 +73,6 @@ export const MessageScroller = ({
       </AdvancedScrollerAuto>
 
       <BottomFade channel={channel} isAtEnd={isAtEnd} />
-    </>
+    </ListNavigatorProvider>
   );
 };

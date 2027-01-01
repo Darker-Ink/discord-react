@@ -8,5 +8,6 @@ export { useFileDrop } from './hooks/useFileDrop';
 export { useUploads } from './hooks/useUploads';
 export { useHasStatus } from './hooks/useHasStatus';
 export { composerStore, startEditing, startReply, stopEditing, stopReply } from './lib/composerStore';
-export { canInsertInto, insertIntoEditor } from './lib/openEditors';
+export { registerMessageFocus } from './lib/focusMessages';
+export { canInsertInto, focusEditor, insertIntoEditor } from './lib/openEditors';
 export { getThreadUploadsId } from './lib/uploads';
