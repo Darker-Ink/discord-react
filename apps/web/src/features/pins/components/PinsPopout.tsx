@@ -28,6 +28,9 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
   const hasUnread = useHasUnreadPins(channelId);
   const title = intl.string(t.PINNED_MESSAGES);
 
+  // Discord also shows this when they couldn't be loaded.
+  const isEmpty = status !== 'loading' && pins.length === 0;
+
   const jumpTo = (messageId: string) => {
     onClose();
     navigate(getChannelPath(guildId, channelId, messageId));
@@ -78,16 +81,10 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
           </div>
         )}
 
-        {status === 'failed' && (
-          <Text variant="body-md/medium" className={styles.failed}>
-            {intl.string(t.PINS_NOT_LOADED)}
-          </Text>
-        )}
-
-        {status === 'loaded' && pins.length === 0 && <NoPins isPrivate={!guildId} />}
+        {isEmpty && <NoPins isPrivate={!guildId} />}
       </AdvancedScrollerThin>
 
-      {status === 'loaded' && pins.length === 0 && <PinTip isPrivate={!guildId} />}
+      {isEmpty && <PinTip isPrivate={!guildId} />}
     </Dialog>
   );
 };
