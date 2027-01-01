@@ -9,7 +9,7 @@ Everyone was slopping up rust client HERE rust client THERE rust client EVERYWHE
 
 A Discord client made with React and [discord-mana](https://github.com/Darker-Ink/discord-components). Runs in the browser or in Electron.
 
-**0% implemented.** There's no login yet, only a settings page. [PROGRESS.md](PROGRESS.md) lists what's done and what isn't.
+**10% implemented.** There's no login yet, only a settings page. [PROGRESS.md](PROGRESS.md) lists what's done and what isn't.
 
 ## Running it
 

@@ -10,10 +10,10 @@ Tick something once it works like it does in Discord. There are 20 items, so eac
 - [ ] Reactions, emoji and stickers
 - [ ] DMs and group DMs
 - [ ] Threads and forums
-- [ ] Member list
+- [x] Member list
 - [ ] Profiles and statuses
 - [ ] Friends
-- [ ] Unreads and notifications
+- [x] Unreads and notifications
 - [ ] Search
 - [ ] Bots and slash commands
 - [ ] User settings
