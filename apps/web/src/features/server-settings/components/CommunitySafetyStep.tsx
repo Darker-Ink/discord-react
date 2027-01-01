@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { MissingSettings } from '@/features/server-settings/lib/communitySetup';
 import { ChangeList } from './ChangeList';
 
@@ -6,15 +7,13 @@ export const CommunitySafetyStep = ({ missing }: { missing: MissingSettings }) =
     changes={[
       {
         isNeeded: missing.verification,
-        title: 'Verified email required',
-        description:
-          'To minimize spam, members of the server must have a verified email before they can send messages. This does not apply to members with roles.',
+        title: intl.string(t.ENABLE_COMMUNITY_MODAL_VERIFICATION_LEVEL_LABEL),
+        description: intl.string(t.ENABLE_COMMUNITY_MODAL_VERIFICATION_LEVEL_HELP),
       },
       {
         isNeeded: missing.contentFilter,
-        title: 'Explicit Media Content Filter',
-        description:
-          'Discord will automatically scan and delete media sent in this server that contain explicit content (excludes age-restricted channels).',
+        title: intl.string(t.FORM_LABEL_EXPLICIT_CONTENT_FILTER),
+        description: intl.string(t.ENABLE_PUBLIC_MODAL_CONTENT_FILTER_HELP),
       },
     ]}
   />

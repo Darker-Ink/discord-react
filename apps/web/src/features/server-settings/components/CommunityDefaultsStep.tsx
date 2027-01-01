@@ -1,4 +1,5 @@
 import { Stack } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import type { MissingSettings } from '@/features/server-settings/lib/communitySetup';
 import { splitRiskyPermissions } from '@/features/server-settings/lib/riskyPermissions';
 import { ChangeList } from './ChangeList';
@@ -10,7 +11,7 @@ interface CommunityDefaultsStepProps {
 }
 
 export const CommunityDefaultsStep = ({ missing, everyonePermissions }: CommunityDefaultsStepProps) => {
-  const { enabled, disabled } = splitRiskyPermissions(everyonePermissions);
+  const { enabled, disabled } = splitRiskyPermissions(everyonePermissions, true);
 
   return (
     <Stack gap={24}>
@@ -18,26 +19,30 @@ export const CommunityDefaultsStep = ({ missing, everyonePermissions }: Communit
         changes={[
           {
             isNeeded: missing.notifications,
-            title: 'Set default settings to Mentions Only',
-            description:
-              'Because Community Servers tend to have a lot of people talking at once, defaulting Server Notifications for members to Mentions Only can help reduce members leaving. Members can always override this option.',
+            title: intl.string(t.ENABLE_COMMUNITY_MODAL_DEFAULT_NOTIFICATION_SETTINGS_LABEL),
+            description: intl.string(t.ENABLE_COMMUNITY_MODAL_DEFAULT_NOTIFICATION_SETTINGS_DESCRIPTION),
           },
           {
             isNeeded: missing.permissions,
-            title: (
-              <>
-                Disable risky permissions for <strong>@everyone</strong>
-              </>
-            ),
-            description: `This will remove the following permissions from the @everyone role: ${enabled.join(', ')}.`,
+            title: intl.format(t.ENABLE_COMMUNITY_MODAL_EVERYONE_ROLE_PERMISSION_LABEL_MANA, {}),
+            description: intl.string(t.ENABLE_COMMUNITY_MODAL_EVERYONE_ROLE_PERMISSION_TOOLTIP),
           },
         ]}
       />
 
       {missing.permissions && (
         <Stack gap={8}>
-          <PermissionBox title="Disabling risky permissions..." permissions={enabled} isWarning />
-          {disabled.length > 0 && <PermissionBox title="Currently Disabled" permissions={disabled} />}
+          <PermissionBox
+            title={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_DISABLING_PERMISSIONS)}
+            permissions={enabled}
+            isWarning
+          />
+          {disabled.length > 0 && (
+            <PermissionBox
+              title={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_DISABLED_PERMISSIONS)}
+              permissions={disabled}
+            />
+          )}
         </Stack>
       )}
     </Stack>

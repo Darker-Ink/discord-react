@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { UserError } from '@/features/modals';
 
 export const SOUND_EXTENSIONS = ['mp3', 'wav', 'ogg', 'opus', 'mp4'];
@@ -26,7 +27,7 @@ export const decodeAudio = async (file: Blob) => {
   try {
     return await new OfflineAudioContext(1, 1, SAMPLE_RATE).decodeAudioData(await file.arrayBuffer());
   } catch {
-    throw new UserError('This audio file could not be read. It may be corrupt or use an unsupported codec.');
+    throw new UserError(intl.string(t.SOUNDBOARD_ERROR_UNPLAYABLE_FILE));
   }
 };
 

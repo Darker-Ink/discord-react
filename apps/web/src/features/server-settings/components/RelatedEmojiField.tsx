@@ -12,6 +12,7 @@ import {
   convertSurrogateToName,
   type EmojiPickerGuild,
 } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
 import styles from './RelatedEmojiField.module.css';
@@ -31,7 +32,7 @@ export const RelatedEmojiField = ({ value, onChange, isRequired, guildId, emojiG
   const boxRef = useRef<HTMLDivElement>(null);
 
   return (
-    <Field label="Related Emoji" required={isRequired}>
+    <Field label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)} required={isRequired}>
       <EmojiPopout
         targetRef={boxRef}
         position="top"
@@ -42,7 +43,11 @@ export const RelatedEmojiField = ({ value, onChange, isRequired, guildId, emojiG
       >
         {(trigger) => (
           <InputField ref={boxRef} className={styles.box}>
-            <Clickable {...trigger} className={styles.button} aria-label="Related Emoji">
+            <Clickable
+              {...trigger}
+              className={styles.button}
+              aria-label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)}
+            >
               {value ? (
                 <Emoji className={styles.emoji} emojiId={value.id} emojiName={value.name} animated={value.animated} />
               ) : (
@@ -50,7 +55,7 @@ export const RelatedEmojiField = ({ value, onChange, isRequired, guildId, emojiG
               )}
 
               <Text variant="body-md/normal" color={value ? 'text-default' : 'text-muted'} lineClamp={1}>
-                {value ? getShortcode(value) : 'Click to select'}
+                {value ? getShortcode(value) : intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_PLACEHOLDER)}
               </Text>
             </Clickable>
 
@@ -61,7 +66,7 @@ export const RelatedEmojiField = ({ value, onChange, isRequired, guildId, emojiG
                   icon={CircleXIcon}
                   size="sm"
                   variant="icon-only"
-                  aria-label="Clear"
+                  aria-label={intl.string(t.CLEAR)}
                   onClick={() => onChange(null)}
                 />
               </div>

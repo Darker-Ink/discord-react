@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { FormModal } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -42,41 +43,39 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
   return (
     <FormModal
       {...props}
-      title="Edit resource"
-      submitText="Save"
+      title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_MODAL_TITLE)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={!!channelId && title.trim() !== ''}
       onSubmit={save}
       actionBarInput={resource && onRemove && <RemoveButton onRemove={onRemove} onClose={props.onClose} />}
     >
-      <SettingsSection title="1. Choose a resource channel" isRequired>
+      <SettingsSection title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_CHANNEL)} isRequired>
         <ChannelPicker
-          label="Resource channel"
+          label={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_CHANNEL)}
           hideLabel
           channels={channels}
           value={channelId}
           onChange={setChannelId}
-          placeholder="Select..."
+          placeholder={intl.string(t.SELECT_PLACEHOLDER)}
         />
 
         <Text variant="body-xs/medium" color="text-muted">
-          You can only select channels that are readonly for @everyone.
+          {intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_CHANNEL_EXPLAINER)}
         </Text>
       </SettingsSection>
 
-      <SettingsSection title="2. Give this resource a name" isRequired>
+      <SettingsSection title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE)} isRequired>
         <TextInput
-          aria-label="Resource name"
-          placeholder="#rules might be Rules"
+          placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER)}
           maxLength={30}
           value={title}
           onChange={setTitle}
         />
       </SettingsSection>
 
-      <SettingsSection title="3. Give this resource a description">
+      <SettingsSection title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_DESCRIPTION)}>
         <TextArea
-          aria-label="Resource description"
-          placeholder="Ex: Rules for the server"
+          placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_DESCRIPTION_PLACEHOLDER)}
           maxLength={200}
           value={description}
           onChange={setDescription}
@@ -84,9 +83,15 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
       </SettingsSection>
 
       <SettingsSection
-        title="4. Upload a custom thumbnail"
-        description="72x72 minimum. 1:1 aspect ratio. PNG, JPG"
-        trailing={<ThumbnailButton aria-label="Upload a custom thumbnail" image={icon} onChange={setIcon} />}
+        title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD)}
+        description={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER)}
+        trailing={
+          <ThumbnailButton
+            aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD)}
+            image={icon}
+            onChange={setIcon}
+          />
+        }
       />
     </FormModal>
   );

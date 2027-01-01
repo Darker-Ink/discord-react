@@ -7,7 +7,7 @@ import { noHardcodedText } from './eslint/noHardcodedText.js';
 import { spacing } from './eslint/spacing.js';
 
 /** Folders that only have translated text. The rest is being moved over, and this becomes all of `apps/web`. */
-const TRANSLATED = ['features/pins/**', 'features/auth/**'];
+const TRANSLATED = ['features/pins/**', 'features/auth/**', 'features/server-settings/**'];
 
 const CLIMBING_IMPORTS = {
   group: ['../*'],

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 import { isAnimated } from '@/shared/components/ImageCropper/gif/cropAnimation';
@@ -35,7 +36,7 @@ const downloadEmoji = async ({ id, name, animated }: ServerEmoji) => {
   const response = await fetch(getEmojiFileURL(id, extension, EMOJI_SIZE));
 
   if (!response.ok) {
-    throw new UserError('Please select a different image, this one is not valid.');
+    throw new UserError(intl.string(t.EMOJI_STUDIO_ERROR_IMAGE_DATA));
   }
 
   return new File([await response.blob()], `${name}.${extension}`, { type: `image/${extension}` });
@@ -73,7 +74,7 @@ export const createEmojiImage = async (dataUri: string, isMoving: boolean) => {
   }
 
   if (blob.size > MAX_EMOJI_SIZE) {
-    throw new UserError('That emoji was too big! Emoji must be under 256 KB.');
+    throw new UserError(intl.formatToPlainString(t.EMOJI_TOO_BIG, { maxSize: MAX_EMOJI_SIZE / 1024 }));
   }
 
   return dataUri;

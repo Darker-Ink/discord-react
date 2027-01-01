@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { COMMUNITY_ARTWORK } from '@/shared/lib/artwork';
-import { HelpLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import {
   CREATE_CHANNEL,
   enableCommunity,
@@ -36,30 +37,29 @@ export const EnableCommunityModal = ({ guild, everyoneRole, channels, ...props }
   const intro: MultiStepModalStep = {
     stepKey: 'intro',
     modalProps: {
-      title: 'Enable Community',
-      subtitle:
-        'Community Servers are larger spaces built around shared interests. Enabling Community requires setting up safety settings, an Updates channel, and moderation settings.',
+      title: intl.string(t.GUILD_SETTINGS_COMMUNITY_ENABLE_COMMUNITY),
+      subtitle: intl.string(t.ENABLE_COMMUNITY_MODAL_INTRO_SUBTITLE),
       graphic: COMMUNITY_ARTWORK,
       gradientColor: 'green',
     },
-    nextButtonProps: { text: 'Get Started' },
+    nextButtonProps: { text: intl.string(t.GET_STARTED) },
   };
 
   const safety: MultiStepModalStep = {
     stepKey: 'safety',
     modalProps: {
-      title: 'Keep your community safe',
-      subtitle: 'To ensure user safety, Community Servers must have the following moderation settings enabled.',
+      title: intl.string(t.ENABLE_COMMUNITY_MODAL_STEP_1_HEADER),
+      subtitle: intl.string(t.ENABLE_COMMUNITY_MODAL_STEP_1_BODY),
     },
     body: <CommunitySafetyStep missing={missing} />,
-    nextButtonProps: { text: 'Enable' },
+    nextButtonProps: { text: intl.string(t.ENABLE) },
   };
 
   const basics: MultiStepModalStep = {
     stepKey: 'basics',
     modalProps: {
-      title: 'Set up the basics',
-      subtitle: 'Tell us which channel has your server rules and which channel we should send announcements to!',
+      title: intl.string(t.ENABLE_COMMUNITY_MODAL_STEP_2_HEADER),
+      subtitle: intl.string(t.ENABLE_COMMUNITY_MODAL_STEP_2_BODY),
     },
     body: (
       <CommunityChannelsStep
@@ -73,30 +73,27 @@ export const EnableCommunityModal = ({ guild, everyoneRole, channels, ...props }
 
   const defaults: MultiStepModalStep = {
     stepKey: 'defaults',
-    modalProps: { title: 'Update default settings' },
+    modalProps: { title: intl.string(t.ENABLE_COMMUNITY_MODAL_STEP_DEFAULT_SETTINGS_HEADER) },
     body: <CommunityDefaultsStep missing={missing} everyonePermissions={everyoneRole.permissions} />,
-    nextButtonProps: { text: 'Enable' },
+    nextButtonProps: { text: intl.string(t.ENABLE) },
   };
 
   const rules: MultiStepModalStep = {
     stepKey: 'rules',
-    modalProps: { title: 'One last step' },
+    modalProps: { title: intl.string(t.ENABLE_COMMUNITY_MODAL_STEP_3_HEADER) },
     body: (
       <Field
-        label="Follow the rules"
-        description={
-          <>
-            By setting your server as a Community Server, you agree that your server complies with our{' '}
-            <HelpLink article="360035969312">Community Server Guidelines</HelpLink>. Learn more about{' '}
-            <HelpLink article="14078261239831">Community Servers</HelpLink>.
-          </>
-        }
+        label={intl.string(t.PUBLIC_GUILD_POLICY_TITLE)}
+        description={intl.format(t.COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES, {
+          communityGuidelines: helpArticle('360035969312'),
+          typesOfGuilds: helpArticle('14078261239831'),
+        })}
       >
-        <Checkbox label="I agree and understand" checked={hasAgreed} onChange={setHasAgreed} />
+        <Checkbox label={intl.string(t.PUBLIC_GUILD_POLICY_ACCEPT)} checked={hasAgreed} onChange={setHasAgreed} />
       </Field>
     ),
     nextEnabled: hasAgreed,
-    nextButtonProps: { text: 'Finish Setup' },
+    nextButtonProps: { text: intl.string(t.ENABLE_COMMUNITY_BUTTON_TEXT) },
   };
 
   const steps = [

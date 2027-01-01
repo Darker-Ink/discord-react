@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { FormModal, UserError } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
@@ -14,7 +15,7 @@ export const DeleteServerModal = ({ guild, ...props }: DeleteServerModalProps) =
 
   const submit = () => {
     if (name.trim().toLowerCase() !== guild.name.trim().toLowerCase()) {
-      throw new UserError("You didn't enter the server name correctly");
+      throw new UserError(intl.string(t.DELETE_SERVER_INCORRECT_NAME));
     }
 
     return client.guilds.delete(guild.id);
@@ -23,17 +24,19 @@ export const DeleteServerModal = ({ guild, ...props }: DeleteServerModalProps) =
   return (
     <FormModal
       {...props}
-      title={`Delete '${guild.name}'`}
-      subtitle={
-        <>
-          Are you sure you want to delete <strong>{guild.name}</strong>? This action cannot be undone.
-        </>
-      }
-      submitText="Delete Server"
+      title={intl.formatToPlainString(t.DELETE_SERVER_TITLE, { name: guild.name })}
+      subtitle={intl.format(t.DELETE_SERVER_BODY, { name: guild.name })}
+      submitText={intl.string(t.DELETE_SERVER)}
       submitVariant="critical-primary"
       onSubmit={submit}
     >
-      <TextInput label="Enter server name" autoComplete="off" autoFocus value={name} onChange={setName} />
+      <TextInput
+        label={intl.string(t.DELETE_SERVER_ENTER_NAME)}
+        autoComplete="off"
+        autoFocus
+        value={name}
+        onChange={setName}
+      />
     </FormModal>
   );
 };

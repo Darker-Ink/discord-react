@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button, CloseButton, Heading, IconButton, Stack, Text, TextInput, Tooltip, UnsendIcon } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { useSubmit } from '@/features/modals';
 import { ServerSelect, type ServerOption } from '@/features/server-settings/components/ServerSelect';
 import {
@@ -99,12 +100,12 @@ export const EmojiEditor = ({
             {title}
           </Heading>
 
-          <Tooltip text="Reset all edits">
+          <Tooltip text={intl.string(t.EMOJI_STUDIO_RESET_ACTION_TITLE)}>
             <IconButton
               type="button"
               variant="icon-only"
               icon={UnsendIcon}
-              aria-label="Reset all edits"
+              aria-label={intl.string(t.EMOJI_STUDIO_RESET_ACTION_TITLE)}
               disabled={!crop.isEdited || isPending}
               onClick={crop.reset}
             />
@@ -112,10 +113,14 @@ export const EmojiEditor = ({
         </header>
 
         <div className={styles.cropper}>
-          <ImageCropper crop={crop} disabled={isPending} aria-label={`Image editor, ${source.file.name}`} />
+          <ImageCropper
+            crop={crop}
+            disabled={isPending}
+            aria-label={intl.formatToPlainString(t.IMAGE_CROP_CONTROLS_GROUP_LABEL, { filename: source.file.name })}
+          />
 
           <Text className={styles.hint} variant="body-sm/normal" color="text-muted">
-            Drag image to reposition
+            {intl.string(t.EMOJI_STUDIO_PAN_HINT)}
           </Text>
         </div>
       </div>
@@ -125,27 +130,43 @@ export const EmojiEditor = ({
           <EmojiPreview crop={crop} />
 
           <TextInput
-            label="Emoji name"
+            label={intl.string(t.EMOJI_STUDIO_EMOJI_NAME)}
             required
             autoFocus
             clearable
-            placeholder="emoji_name"
+            placeholder={intl.string(t.EMOJI_STUDIO_PLACEHOLDER)}
             maxLength={MAX_EMOJI_NAME_LENGTH}
             value={name}
             onChange={(value) => setName(cleanEmojiName(value))}
           />
 
-          {options && <ServerSelect label="Upload to" servers={options} value={guildId} onChange={setGuildId} />}
+          {options && (
+            <ServerSelect
+              label={intl.string(t.EMOJI_STUDIO_UPLOAD_TO)}
+              placeholder={intl.string(t.EMOJI_STUDIO_SELECT_SERVER)}
+              formatSlots={(count) => intl.formatToPlainString(t.EMOJI_STUDIO_OPEN_SLOTS, { count })}
+              servers={options}
+              value={guildId}
+              onChange={setGuildId}
+            />
+          )}
         </Stack>
 
         <div className={styles.footer}>
           {(error || isFull) && (
             <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
-              {error ?? 'This server does not have any open emoji slots!'}
+              {error ?? intl.string(t.EMOJI_STUDIO_TOO_MANY_EMOJI)}
             </Text>
           )}
 
-          <Button type="submit" variant="primary" text="Finish" fullWidth disabled={!canSubmit} loading={isPending} />
+          <Button
+            type="submit"
+            variant="primary"
+            text={intl.string(t.EMOJI_STUDIO_CONFIRM)}
+            fullWidth
+            disabled={!canSubmit}
+            loading={isPending}
+          />
         </div>
       </aside>
     </form>

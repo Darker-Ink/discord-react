@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { defineConfirm, defineModal } from '@/features/modals';
 
 export const EMOJI_MODAL_KEY = 'emoji-studio';
@@ -8,9 +9,9 @@ export const emojiModal = defineModal(
 );
 
 export const discardEmoji = defineConfirm(({ onDiscard }: { onDiscard: () => void }) => ({
-  title: 'Discard your emoji?',
-  subtitle: 'You haven’t uploaded this emoji yet. If you exit now, all changes you’ve made will be lost.',
-  confirmText: 'Discard',
-  cancelText: 'Keep Editing',
+  title: intl.string(t.EMOJI_STUDIO_DISCARD_CHANGES),
+  subtitle: intl.string(t.EMOJI_STUDIO_DISCARD_CHANGES_DESCRIPTION),
+  confirmText: intl.string(t.EMOJI_STUDIO_DISCARD_CHANGES_CONFIRM),
+  cancelText: intl.string(t.EMOJI_STUDIO_DISCARD_CHANGES_CANCEL),
   onConfirm: onDiscard,
 }));

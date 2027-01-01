@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import {
   Avatar,
@@ -11,7 +11,7 @@ import {
   getDefaultAvatarURL,
   type ModalRenderProps,
 } from 'discord-mana';
-import { ExternalLink } from '@/shared/components/ExternalLink';
+import { intl, t } from '@discord-react/intl';
 import { accountModals } from '@/features/account/modals';
 import { FormModal } from '@/features/modals';
 import { getUserTag, type Person } from '@/shared/lib/names';
@@ -55,10 +55,15 @@ export const TransferOwnershipModal = ({
 
   const nickname = newOwner.nick && (
     <span className={styles.nickname}>
-      <Badge type={{ text: 'AKA' }} variant="secondary" />
+      <Badge type={{ text: intl.string(t.AKA) }} variant="secondary" />
       {newOwner.nick}
     </span>
   );
+
+  const ownership = {
+    user: getUserTag(newOwner),
+    GuildHook: (_: ReactNode, key: string) => <Fragment key={key}>{serverName}</Fragment>,
+  };
 
   const transfer = async () => {
     if (!needsEmailCode) {
@@ -68,8 +73,8 @@ export const TransferOwnershipModal = ({
     await client.guilds.sendOwnershipCode(guild.id);
 
     void accountModals.emailCode.open({
-      title: 'Transfer Ownership',
-      submitText: 'Transfer Ownership',
+      title: intl.string(t.TRANSFER_OWNERSHIP),
+      submitText: intl.string(t.TRANSFER_OWNERSHIP),
       submitVariant: 'critical-primary',
       onSubmit: (code) => client.guilds.transferOwnership(guild.id, newOwner.id, code),
       onResend: () => client.guilds.sendOwnershipCode(guild.id),
@@ -80,15 +85,19 @@ export const TransferOwnershipModal = ({
   return (
     <FormModal
       {...props}
-      title="Transfer Ownership"
-      submitText="Transfer Ownership"
+      title={intl.string(t.TRANSFER_OWNERSHIP)}
+      submitText={intl.string(t.TRANSFER_OWNERSHIP)}
       submitVariant="critical-primary"
       canSubmit={hasAgreed}
       onSubmit={transfer}
     >
       <Text className={styles.text} variant="body-sm/normal">
-        This will transfer ownership of {serverName} to <strong>{getUserTag(newOwner)}</strong>
-        {nickname && <>, {nickname}</>}. This cannot be undone!
+        {nickname
+          ? intl.format(t.TRANSFER_OWNERSHIP_TO_USER_WITH_AKA_V2, {
+              ...ownership,
+              AKAHook: (_, key) => <Fragment key={key}>{nickname}</Fragment>,
+            })
+          : intl.format(t.TRANSFER_OWNERSHIP_TO_USER_V2, ownership)}
       </Text>
 
       <div className={styles.people}>
@@ -104,7 +113,7 @@ export const TransferOwnershipModal = ({
       </div>
 
       <Checkbox
-        label={`I acknowledge that by transferring ownership of this server to ${getUserTag(newOwner)}, it officially belongs to them.`}
+        label={intl.format(t.TRANSFER_OWNERSHIP_ACKNOWLEDGE, { username: getUserTag(newOwner) })}
         disabled={isManagedByDiscord}
         checked={hasAgreed}
         onChange={setHasAgreed}
@@ -115,12 +124,9 @@ export const TransferOwnershipModal = ({
           <InlineNotice
             type="info"
             role="none"
-            message={
-              <>
-                You are transferring a server with Server Monetization enabled. Please also read our{' '}
-                <ExternalLink href={MONETIZATION_URL}>Support Article</ExternalLink>.
-              </>
-            }
+            message={intl.format(t.TRANSFER_OWNERSHIP_SERVER_SUBSCRIPTION_GUILD, {
+              server_subscription_owner_transfer_article: MONETIZATION_URL,
+            })}
           />
         </div>
       )}
@@ -130,14 +136,7 @@ export const TransferOwnershipModal = ({
           <InlineNotice
             type="warning"
             role="none"
-            message={
-              <>
-                Partnered or Verified servers must reach out to the{' '}
-                <ExternalLink href={COMMUNITY_TEAM_URL}>Community team</ExternalLink> for ownership transfer requests.
-                However, our Partner and Verified Server Programs are currently paused and not able to handle any
-                requests.
-              </>
-            }
+            message={intl.format(t.TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED, { ticketUrl: COMMUNITY_TEAM_URL })}
           />
         </div>
       )}

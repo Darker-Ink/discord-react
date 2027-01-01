@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CirclePlusIcon, Clickable, Divider, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { FormModal, UserError } from '@/features/modals';
 import type { ChoiceField } from '@/features/guilds/lib/verificationForm';
 import {
@@ -48,18 +49,23 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
     const texts = choices.map(({ text }) => text.trim()).filter((text) => text !== '');
 
     if (texts.length < MIN_CHOICES) {
-      throw new UserError('You need at least two or more choices.');
+      throw new UserError(intl.string(t.MEMBER_VERIFICATION_CHOICES_REQUIRED_ERROR));
     }
 
     return onSave({ ...question, field_type: 'MULTIPLE_CHOICE', label: label.trim(), choices: texts, required: true });
   };
 
   return (
-    <FormModal {...props} title="Multiple Choice" submitText="Save" canSubmit={label.trim() !== ''} onSubmit={save}>
+    <FormModal
+      {...props}
+      title={intl.string(t.MEMBER_VERIFICATION_FORM_ITEM_MULTIPLE_CHOICE)}
+      submitText={intl.string(t.SAVE)}
+      canSubmit={label.trim() !== ''}
+      onSubmit={save}
+    >
       <TextInput
-        aria-label="Question"
         autoFocus
-        placeholder="Enter your question"
+        placeholder={intl.string(t.MEMBER_VERIFICATION_FIELD_QUESTION)}
         maxLength={MAX_QUESTION_LENGTH}
         value={label}
         onChange={(value) => setLabel(toSingleLine(value))}
@@ -95,7 +101,7 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
           <CirclePlusIcon size="custom" width={17} height={17} color="currentColor" />
 
           <Text variant="body-md/normal" color="currentColor">
-            Add an option
+            {intl.string(t.MEMBER_VERIFICATION_MULTIPLE_CHOICE_ADD)}
           </Text>
         </Clickable>
       )}

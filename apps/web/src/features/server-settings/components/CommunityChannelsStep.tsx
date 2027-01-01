@@ -1,5 +1,6 @@
 import { ChannelType } from 'discord-api-types/v10';
 import { SearchableSelect, Stack } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import {
   CREATE_CHANNEL,
   type CommunityChannels,
@@ -20,8 +21,8 @@ const toOption = (value: string, label: string) => ({ id: value, value, label })
 
 export const CommunityChannelsStep = ({ guild, channels, value, onChange }: CommunityChannelsStepProps) => {
   const options = [
-    toOption(NONE, 'None'),
-    toOption(CREATE_CHANNEL, 'Create one for me'),
+    toOption(NONE, intl.string(t.NONE)),
+    toOption(CREATE_CHANNEL, intl.string(t.ENABLE_PUBLIC_MODAL_CREATE_CHANNEL)),
     ...channels
       .filter(({ type }) => type === ChannelType.GuildText)
       .map((channel) => toOption(channel.id, `#${channel.name}`)),
@@ -33,8 +34,8 @@ export const CommunityChannelsStep = ({ guild, channels, value, onChange }: Comm
   return (
     <Stack gap={16}>
       <SearchableSelect
-        label="Rules or Guidelines Channel"
-        description="Optionally select a channel for your server rules or guidelines, or choose None."
+        label={intl.string(t.ENABLE_PUBLIC_MODAL_RULES_CHANNEL_TITLE)}
+        description={intl.string(t.ENABLE_PUBLIC_MODAL_RULES_CHANNEL_HELP)}
         selectionMode="single"
         options={options}
         value={value.rulesChannelId ?? NONE}
@@ -42,12 +43,12 @@ export const CommunityChannelsStep = ({ guild, channels, value, onChange }: Comm
       />
 
       <SearchableSelect
-        label="Community Updates Channel"
-        description="This is the channel where Discord will send relevant updates for Community admins and moderators. As some info might be sensitive, we recommend selecting a role-restricted channel."
+        label={intl.string(t.GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_TITLE)}
+        description={intl.string(t.GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_HELP)}
         helperText={
           willMissAlerts
-            ? "Optional. Without a moderator channel, raid alerts and lockdown notices won't be delivered."
-            : 'Optional'
+            ? `${intl.string(t.OPTIONAL)} ${intl.string(t.GUILD_SETTINGS_COMMUNITY_NO_MODERATOR_CHANNEL_NOTICE)}`
+            : intl.string(t.OPTIONAL)
         }
         selectionMode="single"
         options={options}

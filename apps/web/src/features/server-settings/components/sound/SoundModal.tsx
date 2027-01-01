@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Slider, Stack, TextInput, showToast, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { getSoundURL } from '@/shared/lib/cdn';
 import { FormModal } from '@/features/modals';
 import { FileDropField } from '@/shared/components/FileDropField';
@@ -94,22 +95,37 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
         setIsUploading(false);
       }
 
-      showToast({ text: 'Sound uploaded', variant: 'success' });
+      showToast({ text: intl.string(t.SOUNDBOARD_UPLOAD_SUCCESS), variant: 'success' });
     }
   };
 
   return (
     <FormModal
       {...props}
-      title={sound ? 'Edit Sound' : 'Upload a Sound'}
-      submitText={sound ? 'Save' : 'Upload'}
-      cancelText="Never mind"
+      title={
+        sound
+          ? intl.string(t.SOUNDBOARD_SOUND_UPDATE_MODAL_HEADER)
+          : intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_HEADER)
+      }
+      submitText={
+        sound ? intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SAVE) : intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_UPLOAD)
+      }
+      cancelText={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_CANCEL)}
       canSubmit={!!selectedGuildId && name.trim().length >= MIN_NAME_LENGTH && hasSound}
       onSubmit={save}
     >
       <Stack gap={16}>
         {servers && (
-          <ServerSelect label="Server" servers={servers} value={selectedGuildId} onChange={setSelectedGuildId} />
+          <ServerSelect
+            label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_GUILD_SELECT)}
+            placeholder={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_GUILD_SELECT_PLACEHOLDER)}
+            formatSlots={(slots) =>
+              intl.formatToPlainString(t.SOUNDBOARD_SOUND_UPLOAD_GUILD_SELECT_AVAILABLE_COUNT, { slots })
+            }
+            servers={servers}
+            value={selectedGuildId}
+            onChange={setSelectedGuildId}
+          />
         )}
 
         {url && !(file && error) && (
@@ -126,7 +142,9 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
 
         {!sound && (
           <FileDropField
-            label="File"
+            label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_FILE)}
+            placeholder={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_INPUT_PLACEHOLDER)}
+            buttonText={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_BROWSE)}
             required
             file={file}
             onChange={selectFile}
@@ -137,10 +155,10 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
 
         <div className={styles.row}>
           <TextInput
-            label="Sound Name"
+            label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_NAME)}
             required
             autoFocus
-            placeholder="Sound Name"
+            placeholder={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_NAME)}
             maxLength={MAX_NAME_LENGTH}
             value={name}
             onChange={setName}
@@ -155,8 +173,8 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
         </div>
 
         <Slider
-          label="Sound Volume"
-          helperText={isUploading ? 'Uploading Sound...' : undefined}
+          label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_VOLUME)}
+          helperText={isUploading ? intl.string(t.SOUNDBOARD_MODAL_AUDIO_STATE_UPLOADING) : undefined}
           minValue={0}
           maxValue={1}
           step={0.01}

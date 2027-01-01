@@ -1,6 +1,7 @@
 import type { KeyboardEvent, PointerEvent } from 'react';
 import clsx from 'clsx';
 import { ChevronSmallLeftIcon, ChevronSmallRightIcon, FocusRing } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import styles from './TimelineHandle.module.css';
 
 interface TimelineHandleProps {
@@ -21,7 +22,7 @@ interface TimelineHandleProps {
 
 const KEY_STEP = 0.05;
 
-const LABELS = { start: 'Start', end: 'End', playhead: 'Position' };
+const LABELS = { start: t.CLIPS_CROP_START, end: t.CLIPS_CROP_END, playhead: t.WIDGETS_CLIPS_GALLERY_SEEK };
 
 /** Something to drag over a sound's waveform. The arrow keys move it too. */
 export const TimelineHandle = ({ kind, value, min, max, duration, disabled, onChange }: TimelineHandleProps) => {
@@ -51,7 +52,7 @@ export const TimelineHandle = ({ kind, value, min, max, duration, disabled, onCh
       <div
         role="slider"
         tabIndex={disabled ? -1 : 0}
-        aria-label={LABELS[kind]}
+        aria-label={intl.string(LABELS[kind])}
         aria-disabled={disabled}
         aria-valuemin={min}
         aria-valuemax={max}

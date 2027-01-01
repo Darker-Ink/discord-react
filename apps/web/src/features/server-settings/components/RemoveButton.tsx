@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { TextButton } from 'discord-mana';
 
 interface RemoveButtonProps {
@@ -8,7 +9,7 @@ interface RemoveButtonProps {
 /** Goes next to a modal's buttons, for removing what it edits. */
 export const RemoveButton = ({ onRemove, onClose }: RemoveButtonProps) => (
   <TextButton
-    text="Remove"
+    text={intl.string(t.REMOVE)}
     variant="critical"
     onClick={() => {
       onRemove();

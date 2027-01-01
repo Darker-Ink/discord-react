@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button, ImagePlusIcon, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { readDataUri } from '@/shared/lib/readDataUri';
 import styles from './RoleIconUpload.module.css';
 
@@ -28,12 +29,16 @@ export const RoleIconUpload = ({ onUpload }: RoleIconUploadProps) => {
         <ImagePlusIcon size="custom" width={40} height={40} color="currentColor" />
       </div>
 
-      <Text variant="body-md/normal">Choose a PNG or JPG to upload</Text>
-      <Button variant="primary" text="Browse Files" onClick={() => inputRef.current?.click()} />
+      <Text variant="body-md/normal">{intl.string(t.ROLE_ICON_UPLOAD_FILES_INFO)}</Text>
+      <Button
+        variant="primary"
+        text={intl.string(t.ROLE_ICON_UPLOAD_BROWSE_FILES)}
+        onClick={() => inputRef.current?.click()}
+      />
 
       {isTooBig && (
         <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
-          Oh no! File is too big. Please select a .png or .jpg 256 KB or smaller.
+          {intl.string(t.ROLE_ICON_UPLOAD_FILE_TOO_BIG)}
         </Text>
       )}
 

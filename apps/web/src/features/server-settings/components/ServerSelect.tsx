@@ -1,5 +1,4 @@
 import { GuildIcon, SearchableSelect } from 'discord-mana';
-import { pluralize } from '@/shared/lib/pluralize';
 
 export interface ServerOption {
   id: string;
@@ -15,12 +14,17 @@ interface ServerSelectProps {
   servers: ServerOption[];
   value: string | null;
   onChange: (guildId: string) => void;
+  placeholder?: string;
+
+  /** How many slots are free. */
+  formatSlots: (count: number) => string;
 }
 
 /** Selects one of the servers to upload something to. Full ones can't be selected. */
-export const ServerSelect = ({ label, servers, value, onChange }: ServerSelectProps) => (
+export const ServerSelect = ({ label, servers, value, onChange, placeholder, formatSlots }: ServerSelectProps) => (
   <SearchableSelect
     label={label}
+    placeholder={placeholder}
     required
     selectionMode="single"
     value={value}
@@ -34,7 +38,7 @@ export const ServerSelect = ({ label, servers, value, onChange }: ServerSelectPr
       value: server.id,
       label: server.name,
       leading: <GuildIcon guild={server} size="Mini" />,
-      trailing: server.freeSlots === undefined ? undefined : pluralize(server.freeSlots, 'slot'),
+      trailing: server.freeSlots === undefined ? undefined : formatSlots(server.freeSlots),
       disabled: server.freeSlots === 0,
     }))}
   />

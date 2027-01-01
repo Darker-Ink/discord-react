@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { APIPartialEmoji } from 'discord-api-types/v10';
 
 export interface OnboardingAnswer {
@@ -23,7 +24,7 @@ export const getAnswerError = (
   allQuestions: OnboardingQuestion[],
 ) => {
   if (channel_ids.length === 0 && role_ids.length === 0) {
-    return 'At least one channel or role is required';
+    return intl.string(t.ONBOARDING_PROMPT_OPTION_ROLES_REQUIRED);
   }
 
   const otherRoleIds = allQuestions
@@ -31,6 +32,6 @@ export const getAnswerError = (
     .flatMap(({ options }) => options.flatMap((option) => option.role_ids));
 
   if (question.single_select && role_ids.some((id) => otherRoleIds.includes(id))) {
-    return 'Roles used in single-select questions cannot be granted by other questions';
+    return intl.string(t.ONBOARDING_PROMPT_SINGLE_SELECT_UNIQUE_ROLES);
   }
 };

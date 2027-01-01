@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Heading, HiddenVisually, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import styles from './SettingsSection.module.css';
 
 interface SettingsSectionProps {
@@ -35,7 +36,7 @@ export const SettingsSection = ({ title, isRequired, description, trailing, chil
                 *
               </Text>
 
-              <HiddenVisually>Required</HiddenVisually>
+              <HiddenVisually>{intl.string(t.REQUIRED)}</HiddenVisually>
             </>
           )}
         </Heading>

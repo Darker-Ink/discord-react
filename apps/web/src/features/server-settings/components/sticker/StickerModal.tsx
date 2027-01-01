@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Stack, TextArea, TextInput, showToast, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
 import { StickerFormatType, type APIGuild, type APISticker } from 'discord-api-types/v10';
+import { intl, t } from '@discord-react/intl';
 import { FormModal } from '@/features/modals';
 import { FileDropField, formatMaxSize } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
@@ -57,7 +58,6 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
   const fileUrl = useObjectUrl(file ?? undefined);
 
   const canUploadLottie = guild.features.some((feature) => feature === 'VERIFIED' || feature === 'PARTNERED');
-  const formats = canUploadLottie ? 'APNG, JPG, PNG, Lottie, or GIF' : 'APNG, JPG, PNG, or GIF';
 
   const hasDescription = description.trim().length !== 1;
   const canSubmit = !!emoji && name.trim().length >= MIN_LENGTH && hasDescription && (!!sticker || !!file);
@@ -69,17 +69,20 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
       await client.expressions.updateSticker(guild.id, sticker.id, details);
     } else if (file) {
       await client.expressions.createSticker(guild.id, file, details);
-      showToast({ text: 'Sticker uploaded', variant: 'success' });
+      showToast({ text: intl.string(t.STICKER_UPLOAD_SUCCESS), variant: 'success' });
     }
   };
 
   return (
     <FormModal
       {...props}
-      title="Upload a file"
-      subtitle={`File should be ${formats} (${formatMaxSize(MAX_STICKER_SIZE)} max)`}
-      submitText={sticker ? 'Update' : 'Upload'}
-      cancelText="Never Mind"
+      title={intl.string(t.GUILD_STICKER_UPLOAD_TITLE)}
+      subtitle={intl.formatToPlainString(
+        canUploadLottie ? t.GUILD_STICKER_UPLOAD_DESCRIPTION : t.GUILD_STICKER_UPLOAD_DESCRIPTION_NO_LOTTIE,
+        { fileSize: formatMaxSize(MAX_STICKER_SIZE) },
+      )}
+      submitText={sticker ? intl.string(t.GUILD_STICKERS_UPDATE) : intl.string(t.UPLOAD)}
+      cancelText={intl.string(t.NEVERMIND)}
       canSubmit={canSubmit}
       onSubmit={save}
     >
@@ -90,16 +93,20 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
         />
 
         {sticker ? (
-          <TextInput label="File (This cannot be edited)" disabled value={sticker.name} />
+          <TextInput label={intl.string(t.GUILD_STICKER_UPLOAD_FILE_TITLE_BLOCKED)} disabled value={sticker.name} />
         ) : (
           <FileDropField
-            label="File"
+            label={intl.string(t.GUILD_STICKER_UPLOAD_FILE_TITLE)}
+            placeholder={intl.string(t.GUILD_STICKER_UPLOAD_FILE_PLACEHOLDER)}
+            buttonText={intl.string(t.GUILD_STICKER_UPLOAD_FILE_BUTTON)}
             required
             file={file}
             onChange={setFile}
             extensions={canUploadLottie ? [...STICKER_EXTENSIONS, LOTTIE_EXTENSION] : STICKER_EXTENSIONS}
             maxSize={MAX_STICKER_SIZE}
-            tooBigText={`That sticker was too big! Stickers must be under ${formatMaxSize(MAX_STICKER_SIZE)}.`}
+            tooBigText={intl.formatToPlainString(t.GUILD_STICKER_FILE_TOO_BIG, {
+              maxSize: formatMaxSize(MAX_STICKER_SIZE),
+            })}
             prepare={prepareSticker}
           />
         )}
@@ -107,22 +114,22 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
         <RelatedEmojiField isRequired value={emoji} onChange={setEmoji} guildId={guild.id} emojiGuilds={emojiGuilds} />
 
         <TextInput
-          label="Sticker Name"
+          label={intl.string(t.GUILD_STICKER_UPLOAD_NAME_TITLE)}
           required
           autoFocus
-          placeholder="ex: cat hug"
+          placeholder={intl.string(t.GUILD_STICKER_UPLOAD_NAME_PLACEHOLDER)}
           maxLength={MAX_NAME_LENGTH}
           value={name}
           onChange={setName}
         />
 
         <TextArea
-          label="Description"
-          placeholder="See our Help Center for tips on writing sticker descriptions."
+          label={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_TITLE)}
+          placeholder={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_PLACEHOLDER)}
           maxLength={MAX_DESCRIPTION_LENGTH}
           value={description}
           onChange={setDescription}
-          helperText="You can add a description, sometimes called alt-text, to your stickers so they’re accessible to even more people, including those who are blind or visually impaired. Good descriptions are concise, but present what’s in your stickers accurately enough to understand their context. Descriptions are optional but must be more than 1 character."
+          helperText={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_TOOLTIP)}
         />
       </Stack>
     </FormModal>

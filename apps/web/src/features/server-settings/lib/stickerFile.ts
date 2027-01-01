@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { UserError } from '@/features/modals';
 
 /** 512 KB. */
@@ -23,7 +24,7 @@ const isAnimatedPng = async (file: File) => {
 /** Fits the whole image in a sticker, on a transparent background. */
 const resizeImage = async (file: File) => {
   const image = await createImageBitmap(file).catch(() => {
-    throw new UserError('Invalid sticker file');
+    throw new UserError(intl.string(t.GUILD_STICKER_INVALID_FILE));
   });
 
   const scale = STICKER_SIZE / Math.max(image.width, image.height);

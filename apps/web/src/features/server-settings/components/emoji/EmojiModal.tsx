@@ -1,4 +1,5 @@
 import { CloseButton, ModalRoot, Spinner, Text, showToast, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { useCloseGuard } from '@/features/modals';
 import { useEmojiSource } from '@/features/server-settings/hooks/useEmojiSource';
 import { EMOJI_MODAL_KEY, discardEmoji } from '@/features/server-settings/lib/emojiModal';
@@ -43,7 +44,16 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
 
     const server = servers.find(({ id }) => id === changed.guildId);
 
-    showToast({ text: `:${changed.name}: added to ${server?.name ?? 'the server'}`, variant: 'success' });
+    showToast({
+      text: intl.formatToPlainString(t.EMOJI_ADDED_TO_GUILD_TOAST, {
+        emojiName: changed.name,
+        emojiNameHook: (name) => name,
+        guildName: server?.name ?? '',
+        guildNameHook: (name) => name,
+      }),
+
+      variant: 'success',
+    });
   };
 
   return (
@@ -52,12 +62,12 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
       size="dynamic"
       fullscreenOnMobile={false}
       className={styles.modal}
-      aria-label={emoji ? 'Edit Emoji' : 'Add Emoji'}
+      aria-label={emoji ? intl.string(t.EDIT_EMOJI) : intl.string(t.ADD_EMOJI)}
     >
       {source ? (
         <EmojiEditor
           source={source}
-          title={emoji ? 'Edit Emoji' : 'Add Emoji'}
+          title={emoji ? intl.string(t.EDIT_EMOJI) : intl.string(t.ADD_EMOJI)}
           name={emoji?.name}
           guildId={guildId}
           servers={emoji ? undefined : servers}

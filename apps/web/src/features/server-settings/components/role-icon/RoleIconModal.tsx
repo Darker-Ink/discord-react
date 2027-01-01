@@ -8,6 +8,7 @@ import {
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { errorMessage } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';
@@ -50,13 +51,18 @@ export const RoleIconModal = ({ guildId, emojiGuilds, onSelect, transitionState,
   };
 
   return (
-    <ModalRoot transitionState={transitionState} size="dynamic" className={styles.modal} aria-label="Role icon">
+    <ModalRoot
+      transitionState={transitionState}
+      size="dynamic"
+      className={styles.modal}
+      aria-label={intl.string(t.EXPRESSION_PICKER)}
+    >
       <Tabs
-        aria-label="Role icon"
+        aria-label={intl.string(t.EXPRESSION_PICKER)}
         items={[
           {
             id: 'upload',
-            label: 'Upload Image',
+            label: intl.string(t.ROLE_ICON_TAB_UPLOAD_IMAGE),
 
             panel: () => (
               <div className={styles.panel}>
@@ -66,7 +72,7 @@ export const RoleIconModal = ({ guildId, emojiGuilds, onSelect, transitionState,
           },
           {
             id: 'emoji',
-            label: 'Emoji',
+            label: intl.string(t.ROLE_ICON_TAB_EMOJI),
 
             panel: () => (
               <div className={styles.panel}>

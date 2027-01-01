@@ -10,6 +10,7 @@ import {
   type EmojiPickerGuild,
   type ModalRenderProps,
 } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { FormModal } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import { EmojiButton } from '@/shared/components/EmojiButton';
@@ -77,52 +78,52 @@ export const OnboardingAnswerModal = ({
   return (
     <FormModal
       {...props}
-      title={`Question ${questions.findIndex(({ id }) => id === question.id) + 1}`}
-      subtitle={question.title || 'What do you want to do in this community?'}
-      submitText="Save"
+      title={intl.formatToPlainString(t.ONBOARDING_PROMPT_OPTION_QUESTION_NUMBER, {
+        index: questions.findIndex(({ id }) => id === question.id) + 1,
+      })}
+      subtitle={question.title || intl.string(t.ONBOARDING_PROMPT_DEFAULT_TITLE)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={title.trim() !== '' && !accessError}
       onSubmit={save}
       actionBarInput={answer && onRemove && <RemoveButton onRemove={onRemove} onClose={props.onClose} />}
     >
-      <SettingsSection title="1. Add an answer" isRequired>
+      <SettingsSection title={intl.string(t.ONBOARDING_PROMPT_OPTION_NAME_HEADER)} isRequired>
         <TextInput
-          aria-label="Answer"
           autoFocus
-          placeholder="Enter an answer..."
+          placeholder={intl.string(t.ONBOARDING_PROMPT_OPTION_TITLE_PLACEHOLDER)}
           maxLength={50}
           value={title}
           onChange={setTitle}
         />
 
         <TextInput
-          aria-label="Description"
-          placeholder="Enter a description... (optional)"
+          placeholder={intl.string(t.ONBOARDING_PROMPT_OPTION_DESCRIPTION_PLACEHOLDER)}
           maxLength={100}
           value={description}
           onChange={setDescription}
         />
       </SettingsSection>
 
-      <SettingsSection title="2. Assign channels and/or roles">
+      <SettingsSection title={intl.string(t.ONBOARDING_PROMPT_OPTION_ROLES_CHANNELS_HEADER)}>
         <ChannelPicker
           multiple
-          label="Channels"
+          label={intl.string(t.GUILD_AUTOMOD_EXEMPTION_SEARCH_CHANNEL_PLACEHOLDER)}
           hideLabel
           channels={channels}
           value={channelIds}
           onChange={setChannelIds}
-          placeholder="Enter channels..."
-          helperText="@everyone must have View permission for channels used in answers"
+          placeholder={intl.string(t.GUILD_AUTOMOD_EXEMPTION_SEARCH_CHANNEL_PLACEHOLDER)}
+          helperText={intl.string(t.ONBOARDING_PROMPT_NO_PRIVATE_CHANNELS)}
         />
 
         <RoleSelect
-          label="Roles"
+          label={intl.string(t.GUILD_AUTOMOD_EXEMPTION_SEARCH_ROLE_PLACEHOLDER)}
           hideLabel
           roles={roles.filter(({ id, managed }) => id !== guildId && !managed)}
           value={roleIds}
           onChange={setRoleIds}
-          placeholder="Enter roles..."
-          helperText="Members will receive all channels granted by these roles"
+          placeholder={intl.string(t.GUILD_AUTOMOD_EXEMPTION_SEARCH_ROLE_PLACEHOLDER)}
+          helperText={intl.string(t.ONBOARDING_PROMPT_NO_PRIVATE_CHANNELS_SUBTEXT)}
         />
 
         {hasAccess && accessError && (
@@ -134,17 +135,19 @@ export const OnboardingAnswerModal = ({
         {riskyRole && (
           <InlineNotice
             type="warning"
-            message={`This role has potentially dangerous permissions: ${splitRiskyPermissions(riskyRole.permissions).enabled.join(', ')}.`}
+            message={intl.formatToPlainString(t.ROLE_PROMPT_ROLE_IS_POWERFUL, {
+              permissions: splitRiskyPermissions(riskyRole.permissions).enabled.join(', '),
+            })}
           />
         )}
       </SettingsSection>
 
       <SettingsSection
-        title="3. Pick an emoji"
-        description="Optional, but why not add some fun?"
+        title={intl.string(t.ONBOARDING_PROMPT_OPTION_EMOJI_HEADER)}
+        description={intl.string(t.ONBOARDING_PROMPT_OPTION_EMOJI_SUBHEADER)}
         trailing={
           <Stack direction="horizontal" align="center" gap={8} fullWidth={false}>
-            {emoji && <TextButton text="Remove" variant="critical" onClick={() => setEmoji(null)} />}
+            {emoji && <TextButton text={intl.string(t.REMOVE)} variant="critical" onClick={() => setEmoji(null)} />}
 
             <EmojiButton
               emoji={emoji ? { id: emoji.id, name: emoji.name ?? '', animated: emoji.animated } : undefined}

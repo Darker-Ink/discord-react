@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SearchableSelect, TextArea, getDefaultAvatarURL, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { FormModal } from '@/features/modals';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { RemoveButton } from './RemoveButton';
@@ -22,8 +23,6 @@ interface WelcomeMessageModalProps extends ModalRenderProps {
 
 const MIN_LENGTH = 7;
 
-const PLACEHOLDER = `Hi [@username]! I made this server so that nerds like us could have a safe space to be ourselves. I've made a bunch of lifelong friends and hope you can find the same thing too. I've curated some things for you to get started with below:`;
-
 const getProblem = (message: string, hasAuthor: boolean) => {
   const isTooShort = message.length < MIN_LENGTH;
 
@@ -33,11 +32,11 @@ const getProblem = (message: string, hasAuthor: boolean) => {
 
   if (!hasAuthor) {
     return isTooShort
-      ? `Welcome messages require both an author and a message of at least ${MIN_LENGTH} characters.`
-      : 'Welcome messages require an author';
+      ? intl.formatToPlainString(t.WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE, { minLength: MIN_LENGTH })
+      : intl.string(t.WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR);
   }
 
-  return `Welcome messages require a message of at least ${MIN_LENGTH} characters.`;
+  return intl.formatToPlainString(t.WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE, { minLength: MIN_LENGTH });
 };
 
 /** The message new members see at the top of the server guide. */
@@ -49,19 +48,19 @@ export const WelcomeMessageModal = ({ authors, welcomeMessage, onSave, ...props 
   return (
     <FormModal
       {...props}
-      title="Set up welcome sign"
-      submitText="Save"
+      title={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_MODAL_TITLE)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={message.trim() !== '' && !problem}
       onSubmit={() => onSave({ author_ids: authorId ? [authorId] : [], message: message.trim() })}
       actionBarInput={<RemoveButton onRemove={() => onSave(null)} onClose={props.onClose} />}
     >
       <SettingsSection
-        title="Message Author"
+        title={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_AUTHOR_TITLE)}
         isRequired
-        description="Members with permissions to manage the guild and roles."
+        description={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_AUTHOR_EXPLAINER)}
       >
         <SearchableSelect
-          label="Message Author"
+          label={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_AUTHOR_TITLE)}
           hideLabel
           selectionMode="single"
           value={authorId}
@@ -76,16 +75,12 @@ export const WelcomeMessageModal = ({ authors, welcomeMessage, onSave, ...props 
       </SettingsSection>
 
       <SettingsSection
-        title="Welcome Message"
-        description={
-          <>
-            <strong>TIP:</strong> Use [@username] to mention the member by name.
-          </>
-        }
+        title={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_MESSAGE_INPUT_HEADER)}
+        description={intl.format(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_DESCRIPTION_TIP, {})}
       >
         <TextArea
-          aria-label="Welcome Message"
-          placeholder={PLACEHOLDER}
+          aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_MESSAGE_INPUT_HEADER)}
+          placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_PLACEHOLDER)}
           rows={5}
           maxLength={300}
           value={message}

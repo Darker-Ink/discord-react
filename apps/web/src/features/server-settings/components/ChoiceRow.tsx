@@ -1,6 +1,7 @@
 import { useState, type DragEvent, type KeyboardEvent } from 'react';
 import clsx from 'clsx';
 import { CircleXIcon, Clickable, DragIcon, IconButton, TextInput } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { MAX_CHOICE_LENGTH, toSingleLine } from '@/features/server-settings/lib/formQuestions';
 import styles from './ChoiceRow.module.css';
 
@@ -39,6 +40,8 @@ export const ChoiceRow = ({
   // Only the handle drags, so text in the input can still be selected.
   const [isHeld, setIsHeld] = useState(false);
 
+  const label = intl.formatToPlainString(t.MEMBER_VERIFICATION_MULTIPLE_CHOICE_PLACEHOLDER, { index: number });
+
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault();
@@ -68,9 +71,8 @@ export const ChoiceRow = ({
 
       <div className={styles.input}>
         <TextInput
-          aria-label={`Option ${number}`}
           autoFocus={autoFocus}
-          placeholder={`Option ${number}`}
+          placeholder={label}
           maxLength={MAX_CHOICE_LENGTH}
           value={text}
           onChange={(value) => onChange(toSingleLine(value))}
@@ -82,7 +84,7 @@ export const ChoiceRow = ({
             icon={CircleXIcon}
             size="sm"
             variant="icon-only"
-            aria-label="Clear"
+            aria-label={intl.string(t.CLEAR)}
             onClick={onRemove}
           />
         </div>
@@ -90,7 +92,7 @@ export const ChoiceRow = ({
 
       <Clickable
         className={styles.handle}
-        aria-label={`Move option ${number}`}
+        aria-label={intl.formatToPlainString(t.GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL, { widgetName: label })}
         onMouseDown={() => setIsHeld(true)}
         onMouseUp={() => setIsHeld(false)}
         onKeyDown={handleKeyDown}

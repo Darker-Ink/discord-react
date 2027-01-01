@@ -1,4 +1,5 @@
 import { Clickable, Field, PlayIcon, StopIcon, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import { useSoundPlayer } from '@/features/server-settings/hooks/useSoundPlayer';
 import { MAX_SOUND_LENGTH, type SoundSelection } from '@/features/server-settings/lib/audio';
 import styles from './SoundPreview.module.css';
@@ -36,14 +37,14 @@ export const SoundPreview = ({ url, audio, volume, disabled, selection, onSelect
   };
 
   return (
-    <Field label="Preview">
+    <Field label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_PREVIEW)}>
       <div className={styles.box}>
         <audio ref={audioRef} src={url} preload="auto" />
 
         <div className={styles.play}>
           <Clickable
             className={styles.playButton}
-            aria-label={isPlaying ? 'Stop' : 'Play'}
+            aria-label={isPlaying ? intl.string(t.STOP) : intl.string(t.PLAY)}
             onClick={audio && !disabled ? toggle : undefined}
           >
             <PlayPauseIcon size="xs" color="currentColor" />
