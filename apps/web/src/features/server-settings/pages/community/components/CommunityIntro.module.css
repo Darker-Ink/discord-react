@@ -1,0 +1,51 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.text {
+  margin-top: 8px;
+}
+
+.button {
+  margin-top: 16px;
+}
+
+.line {
+  width: 100%;
+  height: 1px;
+  margin: 32px 0;
+  background-color: var(--text-strong);
+  border: none;
+  opacity: 0.06;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.feature {
+  color: var(--text-strong);
+}
+
+.info {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.infoIcon {
+  color: var(--text-strong);
+  transform: translateY(3px);
+}

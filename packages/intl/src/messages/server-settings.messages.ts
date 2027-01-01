@@ -147,6 +147,8 @@ export default defineMessages({
   FORM_HELP_NSFW_SERVER:
     'Users will need to confirm they are over the legal age to view the content in this server [Learn more.]({helpArticleLink})',
   FORM_HELP_SERVER_BANNER: 'This image will display at the top of your channels list.',
+  FORM_HELP_SERVER_DESCRIPTION:
+    'Describe your community. This description will be displayed in external embeds of this server’s invite link.',
   FORM_HELP_SYSTEM_CHANNEL_GUILD_REMINDERS: 'Send helpful tips for server setup.',
   FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGES: 'Send a random welcome message when someone joins this server.',
   FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGE_REPLIES: 'Prompt members to reply to welcome messages with a sticker.',
@@ -162,6 +164,7 @@ export default defineMessages({
   FORM_LABEL_AFK_CHANNEL: 'Inactive Channel',
   FORM_LABEL_AFK_TIMEOUT: 'Inactive Timeout',
   FORM_LABEL_DEFAULT_NOTIFICATION_SETTINGS: 'Default Notification Settings',
+  FORM_LABEL_DISCOVERY_RULES_CHANNEL: 'Rules or guidelines channel',
   FORM_LABEL_EXPIRE_GRACE_PERIOD: 'Grace Period',
   FORM_LABEL_EXPLICIT_CONTENT_FILTER: 'Explicit Media Content Filter',
   FORM_LABEL_EXPLICIT_CONTENT_FILTER_CHANGE: 'Change Explicit Content Filter Level',
@@ -173,6 +176,7 @@ export default defineMessages({
   FORM_LABEL_ONLY_MENTIONS_PLAIN: 'Only @mentions',
   FORM_LABEL_PREMADE_WIDGET: 'Premade Widget',
   FORM_LABEL_SERVER_BANNER: 'Server Banner Background',
+  FORM_LABEL_SERVER_DESCRIPTION: 'Server Description',
   FORM_LABEL_SERVER_ID: 'Server ID',
   FORM_LABEL_SERVER_LANGUAGE: 'Server Primary Language',
   FORM_LABEL_SUB_EXPIRE_BEHAVIOR: 'Expired Sub Behavior',
@@ -186,6 +190,8 @@ export default defineMessages({
   GAME_PROFILE_PLATFORM_MOBILE: 'Mobile',
   GAME_PROFILE_PLATFORM_ROBLOX: 'Roblox',
   GET_STARTED: 'Get Started',
+  GUILD_ANTIRAID_SAFETY_CHANNEL_DESCRIPTION:
+    'This is the channel where Discord will send you important safety updates about your server. As some info might be sensitive, we recommend selecting a role-restricted channel.',
   GUILD_ANTIRAID_SAFETY_CHANNEL_TITLE: 'Safety Notifications Channel',
   GUILD_ANTIRAID_SAFETY_SETUP_ERROR: 'Something went wrong when enabling alerts. Please try again later.',
   GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_CUSTOM_MESSAGE_CTA: 'Edit Custom Message',
@@ -312,19 +318,46 @@ export default defineMessages({
     'After saving this change, only admins and server subscribers can view channels and send messages on your server.',
   GUILD_ROLE_SUBSCRIPTION_FORMAT_ALL_CHANNELS_DIALOG_TITLE: 'Make entire server exclusive',
   GUILD_ROLE_SUBSCRIPTION_SETUP_FLAIR_PREVIEW_MESSAGE_TEXT: 'wow this looks so cool',
+  GUILD_RULES_INVALID_CHANNEL: 'Invalid server rules channel',
   GUILD_SETTINGS_AUTOMOD_CONTENT_CATEGORY_TITLE: 'Content',
   GUILD_SETTINGS_AUTOMOD_MEMBER_CATEGORY_TITLE: 'Members',
   GUILD_SETTINGS_AUTOMOD_MESSAGE_FILTER_DESCRIPTION:
     'Give your mods a break while keeping your server safe! Set up filters to moderate content and automate a custom response when they’re found, and AutoMod will make it happen.',
   GUILD_SETTINGS_BANNER_RECOMMEND:
     'The recommended minimum size is 960x540 and recommended aspect ratio is 16:9. [Learn more]({articleURL}).',
+  GUILD_SETTINGS_COMMUNITY_ADMINISTRATOR_ONLY: 'Only server administrators are allowed to do this',
+  GUILD_SETTINGS_COMMUNITY_DISABLE_COMMUNITY: 'Disable Community',
+  GUILD_SETTINGS_COMMUNITY_DISABLE_COMMUNITY_DESCRIPTION:
+    'This will remove specific features for Community Servers, like Server Discovery and Server Insights.',
   GUILD_SETTINGS_COMMUNITY_DISABLE_PUBLIC_CONFIRM_DEFAULT_TITLE: 'Are you sure?',
   GUILD_SETTINGS_COMMUNITY_ENABLE_COMMUNITY: 'Enable Community',
+  GUILD_SETTINGS_COMMUNITY_INTRO_BODY_WITH_HELP_ARTICLE:
+    'Convert to a Community Server to access additional administrative tools that help you moderate and grow your server. [Learn more.]({helpdeskArticle})',
+  GUILD_SETTINGS_COMMUNITY_INTRO_DETAILS:
+    'Community Servers are larger spaces where people with shared interests can come together.',
+  GUILD_SETTINGS_COMMUNITY_INTRO_EXAMPLES_LABEL: 'Examples of existing Discord communities',
+  GUILD_SETTINGS_COMMUNITY_INTRO_HEADER: 'Are you building a Community?',
+  GUILD_SETTINGS_COMMUNITY_INTRO_LEARN_MORE:
+    'Enabling Community does not make your server visible on Server Discovery. [Learn more here.]({helpdeskArticle})',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_ANALYTICS_BODY:
+    'Access tools like **$[Server Insights](featureHook) $[info](infoHook)** that can better help you moderate and keep your server engaged.',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_ANALYTICS_HEADER: 'Keep members engaged',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_ANALYTICS_TOOLTIP: 'Only for servers above 500 members',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_DISCOVERY_BODY:
+    'Apply to be in **$[Server Discovery](featureHook)** so more people can find your server directly on Discord.',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_DISCOVERY_HEADER: 'Grow your community',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_STAY_INFORMED_BODY:
+    'Get direct updates about new features built for communities from Discord.',
+  GUILD_SETTINGS_COMMUNITY_INTRO_UPSELL_STAY_INFORMED_HEADER: 'Stay informed',
+  GUILD_SETTINGS_COMMUNITY_LOCALE_HELP: 'This helps Discord customize features for you and your members.',
   GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_HELP:
     'This is the channel where Discord will send relevant updates for Community admins and moderators. As some info might be sensitive, we recommend selecting a role-restricted channel.',
   GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_TITLE: 'Community Updates Channel',
   GUILD_SETTINGS_COMMUNITY_NO_MODERATOR_CHANNEL_NOTICE:
     "Without a moderator channel, raid alerts and lockdown notices won't be delivered.",
+  GUILD_SETTINGS_COMMUNITY_OVERVIEW: 'Community Overview',
+  GUILD_SETTINGS_COMMUNITY_RULES_CHANNEL_HELP:
+    'Please select the channel that hosts your rules. This channel will by default start from the top and will feature a special header.',
   GUILD_SETTINGS_DEFAULT_NOTIFICATIONS_LARGE_GUILD_NOTIFY_ALL:
     "Due to this server's size, members will not get mobile push notifications for non-@mention messages.",
   GUILD_SETTINGS_DEFAULT_NOTIFICATION_SETTINGS_INTRO:

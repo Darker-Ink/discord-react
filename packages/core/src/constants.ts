@@ -2334,6 +2334,7 @@ export const HelpArticle = {
   GuildBanner: '360028716472',
   InviteBackground: '4415841146391',
   Birthday: '360040724612',
+  Community: '360047132851',
   CommunityGuidelines: '360035969312',
   DiscoveryGuidelines: '4409308485271',
   CustomTypingIndicator: '42962943077271',

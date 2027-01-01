@@ -10,6 +10,9 @@ import { BansPage } from '@/features/server-settings/pages/bans/BansPage';
 import { boostPerksChanges } from '@/features/server-settings/pages/boost-perks/BoostPerksBar';
 import { BoostPerksPage } from '@/features/server-settings/pages/boost-perks/BoostPerksPage';
 import { boostPerksDraft, vanityUrlDraft } from '@/features/server-settings/pages/boost-perks/lib/boostPerksValues';
+import { communityChanges } from '@/features/server-settings/pages/community/CommunityBar';
+import { CommunityPage } from '@/features/server-settings/pages/community/CommunityPage';
+import { communityDraft } from '@/features/server-settings/pages/community/lib/communityValues';
 import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
 import { engagementChanges } from '@/features/server-settings/pages/engagement/EngagementBar';
@@ -55,6 +58,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   'audit-log': { Component: AuditLogPage, layout: 'custom' },
   bans: { Component: BansPage },
   automod: { Component: AutoModPage, unsavedChanges: autoModChanges },
+  community: { Component: CommunityPage, unsavedChanges: communityChanges },
   template: { Component: TemplatePage, unsavedChanges: templateChanges },
 };
 
@@ -66,6 +70,7 @@ export const resetDrafts = () => {
   widgetDraft.reset();
   templateDraft.reset();
   accessDraft.reset();
+  communityDraft.reset();
   tagDraft.reset();
   boostPerksDraft.reset();
   vanityUrlDraft.reset();

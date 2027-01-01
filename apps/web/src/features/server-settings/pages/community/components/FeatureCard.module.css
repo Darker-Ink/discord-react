@@ -1,0 +1,20 @@
+.card {
+  padding: 16px;
+  text-align: start;
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--background-base-lowest);
+  border-radius: 50%;
+}
+
+.title {
+  margin-block: 16px 8px;
+}

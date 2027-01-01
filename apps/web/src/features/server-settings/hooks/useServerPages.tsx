@@ -5,7 +5,7 @@ import { TrashIcon, WindowLaunchIcon } from 'discord-mana';
 import { hasMembersPage, openMembers } from '@/features/members/lib/membersPage';
 import { closeLayer, type LayerPage, type LayerPageGroup } from '@/features/settings';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
-import { canOpenPage, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
+import { canOpenPage, getPageLabel, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
 import { useGuildTemplate } from '@/features/server-settings/pages/template/hooks/useGuildTemplate';
 import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
@@ -52,7 +52,7 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
   const toPages = (keys: ServerPageKey[]): LayerPage[] => {
     return keys.flatMap((key) => {
       const content = PAGE_CONTENTS[key];
-      const { label, icon } = SERVER_PAGES[key];
+      const { icon } = SERVER_PAGES[key];
 
       if (!content || !canOpenPage(key, guild, canAny)) {
         return [];
@@ -60,7 +60,7 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
 
       return key === 'members' && hasMembersPage(guild)
         ? [membersLink]
-        : [{ key, label: intl.string(label), icon, ...content }];
+        : [{ key, label: getPageLabel(key, guild), icon, ...content }];
     });
   };
 

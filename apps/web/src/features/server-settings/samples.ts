@@ -171,6 +171,7 @@ export const samples: ModalSamples = {
     'Bans page': openPage('bans'),
     'Safety page': openPage('safety'),
     'AutoMod page': openPage('automod'),
+    'Community page': openPage('community'),
     'Server template page': openPage('template'),
     'Roles page': openPage('roles'),
 
@@ -212,7 +213,7 @@ export const samples: ModalSamples = {
       serverSettingsModals.welcomeMessage.open({ authors: [sampleUsers.me, sampleUsers.nelly], onSave: () => {} }),
 
     'Enable Community': () => serverSettingsModals.enableCommunity.open({ guild, everyoneRole, channels }),
-    'Disable Community': () => serverSettingsModals.disableCommunity.open({ guild }),
+    'Disable Community': () => serverSettingsModals.disableCommunity.open({ onConfirm: () => {} }),
     'Risky permissions': () => serverSettingsModals.riskyPermissions.open({ guild, everyoneRole }),
 
     'Onboarding answer, new': () => serverSettingsModals.onboardingAnswer.open(onboarding),

@@ -1,5 +1,5 @@
 import { GuildFeature, Permissions, type Guild } from '@discord/core';
-import { t, type PlainMessage } from '@discord/i18n';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import {
   BadgeIcon,
   BoostGemIcon,
@@ -25,6 +25,10 @@ import type { ComponentType } from 'react';
 
 export interface ServerPageInfo {
   label: PlainMessage;
+
+  /** Instead of `label`, in a community. */
+  communityLabel?: PlainMessage;
+
   icon: ComponentType<IconProps<'color'>>;
 
   /** Any of them shows it. Without this, everyone who can open the settings sees it. */
@@ -85,7 +89,13 @@ export const SERVER_PAGES = {
     isShown: (guild) => !isCommunity(guild),
   },
 
-  community: { label: t.GUILD_SETTINGS_COMMUNITY, icon: ServerIcon, needs: MANAGE },
+  community: {
+    label: t.GUILD_SETTINGS_COMMUNITY_ENABLE_COMMUNITY,
+    communityLabel: t.GUILD_SETTINGS_COMMUNITY_OVERVIEW,
+    icon: ServerIcon,
+    needs: MANAGE,
+  },
+
   template: { label: t.GUILD_TEMPLATES, icon: ServerGridIcon, needs: MANAGE },
 } satisfies Record<string, ServerPageInfo>;
 
@@ -97,6 +107,12 @@ export const canOpenPage = (key: ServerPageKey, guild: Guild, canAny: (...permis
   const { needs, isShown = () => true }: ServerPageInfo = SERVER_PAGES[key];
 
   return (!needs || canAny(...needs)) && isShown(guild);
+};
+
+export const getPageLabel = (key: ServerPageKey, guild: Guild) => {
+  const { label, communityLabel }: ServerPageInfo = SERVER_PAGES[key];
+
+  return intl.string((isCommunity(guild) && communityLabel) || label);
 };
 
 /** The others don't show yet. Their content is in `pages.ts`. */
@@ -117,6 +133,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'bans',
   'audit-log',
   'automod',
+  'community',
   'template',
 ]);
 

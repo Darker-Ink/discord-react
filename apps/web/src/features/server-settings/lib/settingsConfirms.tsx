@@ -12,14 +12,12 @@ export const deleteServer = defineConfirm(({ guild }: { guild: Pick<APIGuild, 'i
 }));
 
 /** Only asked when the server is in Server Discovery. */
-export const disableCommunity = defineConfirm(({ guild }: { guild: Pick<APIGuild, 'id' | 'features'> }) => ({
+export const disableCommunity = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
   title: intl.string(t.GUILD_SETTINGS_COMMUNITY_DISABLE_PUBLIC_CONFIRM_DEFAULT_TITLE),
   subtitle: intl.string(t.GUILD_SETTINGS_DISCOVERY_DISABLE_PUBLIC_CONFIRM_TEXT),
   confirmText: intl.string(t.CONFIRM),
   cancelText: intl.string(t.NEVERMIND),
-
-  onConfirm: () =>
-    client.guilds.update(guild.id, { features: guild.features.filter((feature) => String(feature) !== 'COMMUNITY') }),
+  onConfirm,
 }));
 
 export const deleteServerTemplate = defineConfirm(({ guildId, code }: { guildId: string; code: string }) => ({

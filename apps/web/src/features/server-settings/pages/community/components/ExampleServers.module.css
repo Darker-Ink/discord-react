@@ -1,0 +1,55 @@
+.banner {
+  --float-distance: -12px;
+
+  position: relative;
+  width: 100%;
+  height: 236px;
+  margin-bottom: 20px;
+}
+
+.server {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding-block: 4px;
+  padding-inline: 4px 8px;
+  background-color: var(--background-base-lowest);
+  border-radius: var(--radius-xs);
+}
+
+.faded {
+  opacity: 0.4;
+}
+
+.icon {
+  margin-inline-end: 8px;
+  border-radius: var(--radius-xs);
+}
+
+.icon,
+.house,
+.sparkles {
+  filter: saturate(var(--saturation-factor, 1));
+}
+
+.house,
+.sparkles {
+  z-index: 1;
+}
+
+.sparkles {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 100%;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(var(--float-distance));
+  }
+}
+
+:global(.full-motion) .house {
+  animation: float 3s ease-in-out infinite;
+}
