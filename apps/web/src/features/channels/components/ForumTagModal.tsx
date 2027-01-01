@@ -2,19 +2,12 @@ import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import type { APIGuildForumTag } from 'discord-api-types/v10';
-import {
-  Button,
-  Checkbox,
-  CircleXIcon,
-  EmojiIntention,
-  Stack,
-  TextInput,
-  type EmojiPickerGuild,
-  type ModalRenderProps,
-} from 'discord-mana';
+import { Button, Checkbox, CircleXIcon, EmojiIntention, Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { createTag, deleteTag, updateTag } from '@/features/channels/lib/tagActions';
 import { FormModal } from '@/features/modals';
 import { EmojiButton } from '@/shared/components/EmojiButton';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
+import { useChannel } from '@/shared/hooks/useEntities';
 import styles from './ForumTagModal.module.css';
 
 interface ForumTagModalProps extends ModalRenderProps {
@@ -22,9 +15,6 @@ interface ForumTagModalProps extends ModalRenderProps {
 
   /** The tag to change. Without one a new tag is made. */
   tag?: APIGuildForumTag;
-
-  /** The server and its emoji. */
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 interface TagEmoji {
@@ -38,7 +28,8 @@ const getTagEmoji = (tag?: APIGuildForumTag): TagEmoji | null => {
 };
 
 /** Makes or changes a tag that sorts the posts of a forum. */
-export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagModalProps) => {
+export const ForumTagModal = ({ channel, tag, ...props }: ForumTagModalProps) => {
+  const emojiPicker = useEmojiPicker(useChannel(channel.id));
   const [name, setName] = useState(tag?.name ?? '');
   const [emoji, setEmoji] = useState(() => getTagEmoji(tag));
   const [isModerated, setModerated] = useState(tag?.moderated ?? false);
@@ -103,7 +94,7 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
                 align="bottom"
                 pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
                 guildId={channel.guild_id}
-                guilds={emojiGuilds}
+                {...emojiPicker}
                 onSelect={setEmoji}
               />
             ),

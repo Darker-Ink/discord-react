@@ -1,10 +1,12 @@
 import { MaxLength, getErrorMessage } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import { ChannelTextArea, ExpressiveModal, Field, type ModalRenderProps } from 'discord-mana';
 import { UserError, useSubmit } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import artwork from '@/features/channels/assets/voice-status.svg';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
+import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import styles from './VoiceStatusModal.module.css';
 
@@ -15,13 +17,11 @@ interface VoiceStatusModalProps extends ModalRenderProps {
 
   /** The one it has now. */
   status?: string;
-
-  /** Servers whose emoji can be used. */
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 /** Says what a voice channel is about, for as long as someone is in it. */
-export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, ...props }: VoiceStatusModalProps) => {
+export const VoiceStatusModal = ({ channel, status = '', onClose, ...props }: VoiceStatusModalProps) => {
+  const emojiPicker = useEmojiPicker(useChannel(channel.id));
   const [value, setValue] = useState(status);
   const isTooLong = value.length > MaxLength.VoiceStatus;
 
@@ -65,7 +65,7 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
           characterCountClassName={styles.characterCount}
           guildId={channel.guild_id}
           channelId={channel.id}
-          emojiPickerProps={{ guilds: emojiGuilds }}
+          emojiPickerProps={emojiPicker}
           placeholder={intl.formatToPlainString(t.VOICE_CHANNEL_STATUS_MODAL_PREFILL_CHANNEL, {
             channelName: channel.name ?? '',
           })}

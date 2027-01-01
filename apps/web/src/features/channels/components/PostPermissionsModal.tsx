@@ -2,7 +2,6 @@ import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import {
   DEFAULT_ROLE_COLOR_STRING,
-  RoleCircle,
   SearchableSelect,
   Switch,
   getRoleColorString,
@@ -56,7 +55,12 @@ export const PostPermissionsModal = ({ guildId, channel, roles, ...props }: Post
             id: role.id,
             value: role.id,
             label: role.name,
-            leading: <RoleCircle color={getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING} />,
+            leading: (
+              <div
+                className={styles.dot}
+                style={{ background: getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING }}
+              />
+            ),
           }))}
         />
       </div>

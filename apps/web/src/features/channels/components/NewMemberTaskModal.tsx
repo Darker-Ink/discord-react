@@ -1,16 +1,7 @@
 import { MaxLength, MinLength, NewMemberActionType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState, type ReactNode } from 'react';
-import {
-  Heading,
-  HiddenVisually,
-  RadioGroup,
-  Text,
-  TextButton,
-  TextInput,
-  type EmojiPickerGuild,
-  type ModalRenderProps,
-} from 'discord-mana';
+import { Heading, HiddenVisually, RadioGroup, Text, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -37,7 +28,6 @@ interface NewMemberTaskModalProps extends ModalRenderProps {
   /** Channels that already have a task. There's one for each. */
   usedChannelIds?: string[];
 
-  emojiGuilds?: EmojiPickerGuild[];
   onSave: (task: NewMemberTask) => unknown;
   onDelete?: () => void;
 }
@@ -76,7 +66,6 @@ export const NewMemberTaskModal = ({
   channels,
   task,
   usedChannelIds = [],
-  emojiGuilds,
   onSave,
   onDelete,
   ...props
@@ -155,7 +144,7 @@ export const NewMemberTaskModal = ({
       </Section>
 
       <div className={styles.separator} />
-      <TaskIconField value={picture} onChange={setPicture} guildId={guildId} emojiGuilds={emojiGuilds} />
+      <TaskIconField value={picture} onChange={setPicture} guildId={guildId} channelId={channelId} />
       <div className={styles.separator} />
 
       <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TYPE)}>

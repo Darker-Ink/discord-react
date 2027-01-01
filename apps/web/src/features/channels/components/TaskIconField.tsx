@@ -16,9 +16,10 @@ import {
   Text,
   TrashIcon,
   UploadIcon,
-  type EmojiPickerGuild,
 } from 'discord-mana';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
+import { useChannel } from '@/shared/hooks/useEntities';
 import { readDataUri } from '@/shared/lib/readDataUri';
 import type { NewMemberTask } from '@/features/channels/lib/newMemberTasks';
 import styles from './TaskIconField.module.css';
@@ -29,11 +30,14 @@ interface TaskIconFieldProps {
   value: TaskIcon;
   onChange: (value: TaskIcon) => void;
   guildId: string;
-  emojiGuilds?: EmojiPickerGuild[];
+
+  /** The task's own. */
+  channelId: string | null;
 }
 
 /** The picture of a task: an emoji or an uploaded image. */
-export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIconFieldProps) => {
+export const TaskIconField = ({ value, onChange, guildId, channelId }: TaskIconFieldProps) => {
+  const emojiPicker = useEmojiPicker(useChannel(channelId));
   const titleId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -160,7 +164,7 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
         onRequestClose={() => setPickingEmoji(false)}
         pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
         guildId={guildId}
-        guilds={emojiGuilds}
+        {...emojiPicker}
         onSelect={({ id, name, animated }) => onChange({ icon: null, emoji: { id, name, animated } })}
       />
 

@@ -34,6 +34,5 @@ export { TrayButton } from './components/TrayButton';
 export { TraySection } from './components/TraySection';
 export { useCanInviteToVoice } from './hooks/useCanInviteToVoice';
 export { useGuestNames } from './hooks/useGuestNames';
-export { useIsUnwanted } from './hooks/useIsUnwanted';
 export { setCallChatOpen, useIsCallChatOpen } from './lib/callScreens';
 export { TILE_RATIO } from './lib/tileSize';

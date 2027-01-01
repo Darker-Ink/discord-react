@@ -6,3 +6,9 @@
 .row {
   margin-block: var(--space-16);
 }
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

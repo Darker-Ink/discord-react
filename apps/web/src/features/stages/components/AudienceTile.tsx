@@ -2,7 +2,7 @@ import { getStageState, type Channel, type VoiceParticipant } from '@discord/cor
 import clsx from 'clsx';
 import { BoostGemIcon, Clickable, DenyIcon, EyeSlashIcon, HandRequestSpeakIcon, Popout, Text } from 'discord-mana';
 import { useRef } from 'react';
-import { useIsUnwanted } from '@/features/call';
+import { useIsUnwanted } from '@/shared/hooks/useIsUnwanted';
 import { UserMenu } from '@/features/user-menu';
 import { ProfilePopout } from '@/features/user-profile';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';

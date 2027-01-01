@@ -5,27 +5,26 @@ import {
   Button,
   ButtonGroup,
   EmojiIntention,
-  type EmojiPickerGuild,
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import { client } from '@/shared/lib/client';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
+import { useChannel } from '@/shared/hooks/useEntities';
 import { ReactionPreview } from './ReactionPreview';
 import styles from './DefaultReactionModal.module.css';
 
 interface DefaultReactionModalProps extends ModalRenderProps {
   channel: { id: string; guild_id?: string; default_reaction_emoji?: APIGuildForumDefaultReactionEmoji | null };
-
-  /** The server and its emoji. */
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 /** The emoji under every post of a forum. */
-export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: DefaultReactionModalProps) => {
+export const DefaultReactionModal = ({ channel, ...props }: DefaultReactionModalProps) => {
   const saved = channel.default_reaction_emoji ?? null;
   const [emoji, setEmoji] = useState(saved);
+  const emojiPicker = useEmojiPicker(useChannel(channel.id));
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const select = ({ id, name }: EmojiPickerSelectedEmoji) => {
@@ -54,7 +53,7 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
           align="center"
           pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
           guildId={channel.guild_id}
-          guilds={emojiGuilds}
+          {...emojiPicker}
           onSelect={select}
         >
           {(trigger) => (
