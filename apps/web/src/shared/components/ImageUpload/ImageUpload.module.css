@@ -4,6 +4,7 @@
   height: 80px;
   border-radius: var(--radius-round);
   color: var(--interactive-text-default);
+  filter: saturate(var(--saturation-factor, 1));
 }
 
 .image {
@@ -19,5 +20,6 @@
   position: absolute;
   top: 44px;
   inset-inline: 0;
+  overflow-wrap: anywhere;
   text-align: center;
 }

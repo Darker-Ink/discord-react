@@ -7,7 +7,7 @@ export interface ImageUploadProps {
   /** A URL or data URI. Null shows the dashed circle. */
   image: string | null;
 
-  onChange: (dataUri: string) => void;
+  onChange: (dataUri: string, file: File) => void;
 
   /** Read out by screen readers, like "Upload a Server Icon". */
   'aria-label': string;
@@ -19,7 +19,7 @@ export const ImageUpload = ({ image, onChange, 'aria-label': label }: ImageUploa
     <FocusRing within>
       <div className={styles.container}>
         {image ? (
-          <img className={styles.image} src={image} alt="" />
+          <img className={styles.image} src={image} alt="Your icon" />
         ) : (
           <>
             <UploadPlaceholder />

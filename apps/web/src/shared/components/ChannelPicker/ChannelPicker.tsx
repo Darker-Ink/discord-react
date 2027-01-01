@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { createElement, useMemo } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
-import { SearchableSelect, type SearchableSelectProps } from 'discord-mana';
+import { SearchableSelect, type IconSize, type SearchableSelectProps } from 'discord-mana';
 import { getChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
 
@@ -14,6 +14,9 @@ interface CommonProps extends SelectProps {
   channels: ChannelSummary[];
 
   rulesChannelId?: string | null;
+
+  /** Of the icons in the list. */
+  iconSize?: IconSize;
 }
 
 interface SingleProps extends CommonProps {
@@ -30,7 +33,13 @@ interface MultipleProps extends CommonProps {
 
 export type ChannelPickerProps = SingleProps | MultipleProps;
 
-const createOptions = (channels: ChannelSummary[], rulesChannelId?: string | null) => {
+const getLeadingIcon = (channel: ChannelSummary, rulesChannelId?: string | null, size?: IconSize) => {
+  const Icon = getChannelIcon(channel, rulesChannelId);
+
+  return size ? createElement(Icon, { size, color: 'currentColor' }) : Icon;
+};
+
+const createOptions = (channels: ChannelSummary[], rulesChannelId?: string | null, iconSize?: IconSize) => {
   const categories = new Map(
     channels.filter(({ type }) => type === ChannelType.GuildCategory).map(({ id, name }) => [id, name ?? undefined]),
   );
@@ -41,7 +50,7 @@ const createOptions = (channels: ChannelSummary[], rulesChannelId?: string | nul
       id: channel.id,
       value: channel.id,
       label: channel.name ?? '',
-      leading: getChannelIcon(channel, rulesChannelId),
+      leading: getLeadingIcon(channel, rulesChannelId, iconSize),
       trailing: channel.parent_id ? categories.get(channel.parent_id) : undefined,
     }));
 };
@@ -50,13 +59,17 @@ const createOptions = (channels: ChannelSummary[], rulesChannelId?: string | nul
 export const ChannelPicker = ({
   channels,
   rulesChannelId,
+  iconSize,
   multiple,
   value,
   onChange,
   placeholder = 'Select a channel',
   ...props
 }: ChannelPickerProps) => {
-  const options = useMemo(() => createOptions(channels, rulesChannelId), [channels, rulesChannelId]);
+  const options = useMemo(
+    () => createOptions(channels, rulesChannelId, iconSize),
+    [channels, rulesChannelId, iconSize],
+  );
 
   return (
     <SearchableSelect

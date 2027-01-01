@@ -1,0 +1,15 @@
+.row {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-24);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--interactive-text-active);
+  cursor: pointer;
+}
+
+.row:hover {
+  border-color: var(--border-strong);
+}

@@ -50,7 +50,13 @@ export const EmojiButton = ({
               />
             </Clickable>
           ) : (
-            <EmojiFaceButton active={isShown} onClick={onClick} aria-label={label} aria-controls={controls} />
+            <EmojiFaceButton
+              active={isShown}
+              onClick={onClick}
+              aria-label={label}
+              aria-controls={controls}
+              focusProps={{}}
+            />
           )}
         </div>
       )}

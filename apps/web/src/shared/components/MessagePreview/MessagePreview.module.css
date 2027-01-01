@@ -1,12 +1,14 @@
 .preview {
-  max-height: 50vh;
   overflow: hidden;
   padding-block: 10px;
-  border-radius: var(--radius-xs);
+  border-radius: 3px;
   background-color: var(--background-base-low);
   box-shadow: var(--legacy-elevation-border), var(--legacy-elevation-high);
 }
 
-.preview > * {
+.preview > [role='article'] {
   margin-top: 0;
+
+  /* Messages keep more room on this side in a chat, also with !important. */
+  padding-inline-end: var(--space-16) !important;
 }

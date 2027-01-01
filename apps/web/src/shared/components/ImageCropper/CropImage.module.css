@@ -1,0 +1,15 @@
+.image {
+  position: absolute;
+  max-width: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.image:active {
+  cursor: grabbing;
+}
+
+.disabled,
+.disabled:active {
+  cursor: not-allowed;
+}

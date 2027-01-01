@@ -28,12 +28,20 @@
 /* Only for people who got here with the keyboard. */
 .keyboardHint {
   display: none;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-4);
+  column-gap: var(--space-4);
+  margin-bottom: calc(var(--space-4) * -1);
   padding-top: var(--space-8);
+  transition: opacity 50ms ease-in;
 }
 
-.editor:has(:focus-visible) + .keyboardHint {
+:global(.keyboard-mode) .keyboardHint {
   display: flex;
+}
+
+/* Faded until the keys do something. */
+.editor:not(:focus-within) + .movable {
+  opacity: 0.3;
 }

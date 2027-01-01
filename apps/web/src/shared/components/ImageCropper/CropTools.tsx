@@ -1,4 +1,5 @@
-import { AccessibilityAnnouncer, IconButton, ImageIcon, RotateIcon, Slider, Tooltip } from 'discord-mana';
+import clsx from 'clsx';
+import { AccessibilityAnnouncer, Clickable, ImageIcon, RotateIcon, Slider, Tooltip } from 'discord-mana';
 import styles from './CropTools.module.css';
 import { MAX_ZOOM, MIN_ZOOM } from './geometry';
 import type { ImageCrop } from './useImageCrop';
@@ -37,13 +38,14 @@ export const CropTools = ({ crop, disabled }: CropToolsProps) => {
       </div>
 
       <Tooltip text="Rotate">
-        <IconButton
-          icon={RotateIcon}
-          variant="icon-only"
+        <Clickable
+          className={clsx(styles.rotate, { [styles.disabled]: disabled })}
           aria-label="Rotate clockwise"
-          disabled={disabled}
-          onClick={rotate}
-        />
+          aria-disabled={disabled}
+          onClick={disabled ? undefined : rotate}
+        >
+          <RotateIcon size="md" color="currentColor" />
+        </Clickable>
       </Tooltip>
     </div>
   );

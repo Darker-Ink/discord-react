@@ -7,6 +7,9 @@ export interface CropShape {
 
   /** How the image is shown later, so people see what gets cut off. */
   outline: 'circle' | 'rounded' | 'rectangle';
+
+  /** The cut out is as big as possible, even when the image doesn't fill it. */
+  isFixed?: boolean;
 }
 
 const createWide = (width: number, height: number, aspectRatio = width / height): CropShape => ({
@@ -18,6 +21,7 @@ const createWide = (width: number, height: number, aspectRatio = width / height)
 export const cropShapes = {
   avatar: { aspectRatio: 1, maxWidth: 1024, outline: 'circle' },
   guildIcon: { aspectRatio: 1, maxWidth: 1024, outline: 'rounded' },
+  emoji: { aspectRatio: 1, maxWidth: 128, outline: 'rectangle', isFixed: true },
   banner: createWide(2400, 848, 17 / 6),
   guildBanner: createWide(2400, 1350),
   eventCover: createWide(2400, 960),

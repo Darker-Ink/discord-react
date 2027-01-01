@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import clsx from 'clsx';
 import { CircleErrorIcon, FocusRing, KeyCombo, Text } from 'discord-mana';
 import { CropPositionInputs } from './CropPositionInputs';
 import { CropPreview } from './CropPreview';
@@ -21,6 +22,7 @@ export const ImageCropper = ({ crop, disabled = false, 'aria-label': label }: Im
   const { layout, hasFailed, frameRef } = crop;
   const ringRef = useRef<HTMLDivElement>(null);
   const isDisabled = disabled || hasFailed;
+  const canMove = Boolean(layout && (layout.limit.x > 0 || layout.limit.y > 0));
 
   return (
     <div role="group" aria-label={label}>
@@ -42,9 +44,23 @@ export const ImageCropper = ({ crop, disabled = false, 'aria-label': label }: Im
         </FocusRing>
       </div>
 
-      <Text className={styles.keyboardHint} variant="body-xs/normal" color="text-muted" aria-hidden>
-        <KeyCombo shortcut="up+down+left+right" /> to reposition. Hold <KeyCombo shortcut="shift" /> to move faster.
-      </Text>
+      {!hasFailed && (
+        <Text
+          className={clsx(styles.keyboardHint, { [styles.movable]: canMove })}
+          variant="body-xs/normal"
+          color="text-muted"
+          aria-hidden
+        >
+          {canMove ? (
+            <>
+              <KeyCombo shortcut="up+down+left+right" /> to reposition. Hold <KeyCombo shortcut="shift" /> to move
+              faster.
+            </>
+          ) : (
+            'Zoom in to enable repositioning'
+          )}
+        </Text>
+      )}
 
       <CropTools crop={crop} disabled={isDisabled} />
     </div>

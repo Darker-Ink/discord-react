@@ -55,7 +55,7 @@ export const ColorField = ({
       {(triggerProps) => (
         <Tooltip text="Custom Color" position="bottom">
           <div {...triggerProps} ref={customButtonRef}>
-            <CustomColorButton {...props} aria-label="Custom Color" />
+            <CustomColorButton {...props} customColor={props.customColor ?? value} aria-label="Custom Color" />
           </div>
         </Tooltip>
       )}

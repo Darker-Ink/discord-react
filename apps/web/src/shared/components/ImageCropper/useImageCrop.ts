@@ -8,7 +8,9 @@ import { INITIAL_CROP, getLayout, moveTo, rotate, type CropState, type Point, ty
 import { cropAnimation, isAnimated } from './gif/cropAnimation';
 
 const isSameCrop = (a: CropState, b: CropState) => {
-  return a.zoom === b.zoom && a.rotation === b.rotation && a.offset.x === b.offset.x && a.offset.y === b.offset.y;
+  const isSameView = a.zoom === b.zoom && a.rotation === b.rotation && a.isFlipped === b.isFlipped;
+
+  return isSameView && a.offset.x === b.offset.x && a.offset.y === b.offset.y;
 };
 
 /** Everything about cropping one image: give it to `ImageCropper` to edit it, and call `exportImage` for the result. */
@@ -35,7 +37,7 @@ export const useImageCrop = (file: File, shapeName: CropShapeName) => {
       throw new Error('The image has not loaded yet');
     }
 
-    const drawing = createDrawing(natural, layout, state.rotation, shape);
+    const drawing = createDrawing(natural, layout, state, shape);
 
     if (!(await isAnimated(file))) {
       return cropStillImage(image, drawing);
@@ -56,6 +58,7 @@ export const useImageCrop = (file: File, shapeName: CropShapeName) => {
   return {
     shape,
     state,
+    natural,
     layout,
     source,
     hasFailed,
@@ -73,6 +76,7 @@ export const useImageCrop = (file: File, shapeName: CropShapeName) => {
 
     zoomTo: (zoom: number) => setState((previous) => ({ ...previous, zoom })),
     rotate: () => setState(rotate),
+    flip: () => setState((previous) => ({ ...previous, isFlipped: !previous.isFlipped })),
     reset: () => setState(INITIAL_CROP),
   };
 };

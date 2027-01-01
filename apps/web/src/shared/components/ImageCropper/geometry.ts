@@ -16,6 +16,9 @@ export interface CropState {
   zoom: number;
   rotation: Rotation;
 
+  /** Mirrored, before it's rotated. */
+  isFlipped: boolean;
+
   /** How far the image is moved from the middle, as a part of its own size. It stays right when the size changes. */
   offset: Point;
 }
@@ -34,7 +37,7 @@ export interface CropLayout {
   limit: Point;
 }
 
-export const INITIAL_CROP: CropState = { zoom: 1, rotation: 0, offset: { x: 0, y: 0 } };
+export const INITIAL_CROP: CropState = { zoom: 1, rotation: 0, isFlipped: false, offset: { x: 0, y: 0 } };
 
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 2;
@@ -50,20 +53,21 @@ const getVisibleSize = ({ image }: Pick<CropLayout, 'image'>, rotation: Rotation
   return isSideways(rotation) ? swap(image) : image;
 };
 
-/** Fits the image and the cut out in the frame. At the lowest zoom the image just covers the cut out. */
-export const getLayout = (natural: Size, frame: Size, { aspectRatio }: CropShape, state: CropState): CropLayout => {
+/** Fits the image and the cut out in the frame. At a zoom of 1 the image just covers the cut out. */
+export const getLayout = (natural: Size, frame: Size, shape: CropShape, state: CropState): CropLayout => {
+  const { aspectRatio, isFixed } = shape;
   const { zoom, rotation, offset } = state;
   const { width, height } = isSideways(rotation) ? swap(natural) : natural;
   const ratio = width / height;
 
-  const cropWidth = Math.min(frame.width, frame.height * Math.min(aspectRatio, ratio));
+  const cropWidth = Math.min(frame.width, frame.height * (isFixed ? aspectRatio : Math.min(aspectRatio, ratio)));
   const crop = { width: cropWidth, height: cropWidth / aspectRatio };
   const visibleWidth = Math.max(crop.width, crop.height * ratio) * zoom;
   const visible = { width: visibleWidth, height: visibleWidth / ratio };
 
   const limit = {
-    x: Math.max((visible.width - crop.width) / 2, 0),
-    y: Math.max((visible.height - crop.height) / 2, 0),
+    x: Math.abs(visible.width - crop.width) / 2,
+    y: Math.abs(visible.height - crop.height) / 2,
   };
 
   return {
@@ -84,8 +88,8 @@ export const moveTo = (state: CropState, layout: CropLayout, { x, y }: Point): C
 };
 
 /** A quarter turn to the right. */
-export const rotate = ({ zoom, rotation, offset }: CropState): CropState => ({
-  zoom,
+export const rotate = ({ rotation, offset, ...state }: CropState): CropState => ({
+  ...state,
   rotation: ((rotation + 90) % 360) as Rotation,
   offset: { x: -offset.y, y: offset.x },
 });

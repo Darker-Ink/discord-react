@@ -18,6 +18,13 @@ const toPercent = (position: number, limit: number) => (limit > 0 ? Math.round(5
 
 const fromPercent = (percent: number, limit: number) => ((percent - 50) / 50) * limit;
 
+/** How much of the image is hidden on both sides, like "20% from left, 0% from right". */
+const describePosition = (position: number, limit: number, size: number, [start, end]: [string, string]) => {
+  const toShare = (hidden: number) => Math.round((hidden / (2 * limit + size)) * 100);
+
+  return `${toShare(limit - position)}% from ${start}, ${toShare(limit + position)}% from ${end}`;
+};
+
 interface CropPositionInputsProps {
   crop: ImageCrop;
   layout: CropLayout;
@@ -27,6 +34,9 @@ interface CropPositionInputsProps {
 /** Two sliders that only the keyboard and screen readers get to see, to move the image without a mouse. */
 export const CropPositionInputs = ({ crop, layout, disabled }: CropPositionInputsProps) => {
   const { position, limit } = layout;
+
+  // Tab only stops at one of them, since the arrow keys move in all directions.
+  const isVertical = limit.x === 0 && limit.y > 0;
 
   const handleKeyDown = (event: KeyboardEvent) => {
     const direction = DIRECTIONS[event.key];
@@ -45,17 +55,21 @@ export const CropPositionInputs = ({ crop, layout, disabled }: CropPositionInput
     <HiddenVisually onKeyDown={handleKeyDown}>
       <input
         type="range"
+        tabIndex={isVertical ? -1 : 0}
         aria-label="Horizontal crop position"
-        disabled={disabled || limit.x === 0}
+        aria-valuetext={describePosition(position.x, limit.x, layout.crop.width, ['left', 'right'])}
+        disabled={disabled}
         value={toPercent(position.x, limit.x)}
         onChange={(event) => crop.moveTo({ x: fromPercent(event.target.valueAsNumber, limit.x), y: position.y })}
       />
 
       <input
         type="range"
+        tabIndex={isVertical ? 0 : -1}
         aria-label="Vertical crop position"
         aria-orientation="vertical"
-        disabled={disabled || limit.y === 0}
+        aria-valuetext={describePosition(position.y, limit.y, layout.crop.height, ['top', 'bottom'])}
+        disabled={disabled}
         value={toPercent(position.y, limit.y)}
         onChange={(event) => crop.moveTo({ x: position.x, y: fromPercent(event.target.valueAsNumber, limit.y) })}
       />

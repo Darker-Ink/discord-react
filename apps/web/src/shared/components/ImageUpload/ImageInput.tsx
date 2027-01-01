@@ -1,11 +1,11 @@
 import type { ChangeEvent } from 'react';
-import { readDataUri } from '@/shared/lib/readDataUri';
+import { readImage } from './readImage';
 import styles from './ImageInput.module.css';
 
 const IMAGE_TYPES = '.jpg,.jpeg,.png,.gif,.webp,.avif';
 
 export interface ImageInputProps {
-  onChange: (dataUri: string) => void;
+  onChange: (dataUri: string, file: File) => void;
   'aria-label': string;
 }
 
@@ -17,8 +17,10 @@ export const ImageInput = ({ onChange, 'aria-label': label }: ImageInputProps) =
     // Without this, picking the same file again does nothing.
     input.value = '';
 
-    if (file) {
-      onChange(await readDataUri(file));
+    const image = file && (await readImage(file));
+
+    if (image) {
+      onChange(image, file);
     }
   };
 

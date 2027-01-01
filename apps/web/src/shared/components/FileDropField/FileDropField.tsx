@@ -17,7 +17,7 @@ export interface FileDropFieldProps extends FieldOwnProps, FileRules {
   file: File | null;
   onChange: (file: File) => void;
 
-  /** Files that aren't allowed end up here. */
+  /** For errors that are shown somewhere else than under the field. */
   onError?: (message: string) => void;
 
   placeholder?: string;
@@ -32,6 +32,7 @@ export const FileDropField = ({
   placeholder = 'Choose a file',
   buttonText = 'Browse',
   extensions,
+  wrongTypeText,
   maxSize,
   tooBigText,
   prepare,
@@ -43,11 +44,10 @@ export const FileDropField = ({
   const [isDropping, setIsDropping] = useState(false);
 
   const selectFile = async (selected: File) => {
-    const result = await checkFile(selected, { extensions, maxSize, tooBigText, prepare });
+    const result = await checkFile(selected, { extensions, wrongTypeText, maxSize, tooBigText, prepare });
 
     if ('error' in result) {
-      setError(result.error);
-      onError?.(result.error);
+      (onError ?? setError)(result.error);
     } else {
       setError(undefined);
       onChange(result.file);

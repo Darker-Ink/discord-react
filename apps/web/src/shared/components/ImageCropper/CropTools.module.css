@@ -1,7 +1,10 @@
 .tools {
   display: flex;
   align-items: center;
-  padding-block: var(--space-16);
+  margin-inline: -6px;
+
+  /* The rotate button is only on one side, so this keeps the slider in the middle. */
+  padding: var(--space-16) 0 var(--space-16) 36px;
 }
 
 .zoom {
@@ -9,9 +12,6 @@
   align-items: center;
   gap: var(--space-8);
   margin-inline: auto;
-
-  /* The rotate button is only on one side, so this keeps the slider in the middle. */
-  padding-inline-start: var(--space-32);
 }
 
 .zoomIcon {
@@ -21,4 +21,21 @@
 
 .slider {
   width: 128px;
+}
+
+.rotate {
+  box-sizing: content-box;
+  width: 24px;
+  height: 24px;
+  padding: 6px;
+  color: var(--icon-subtle);
+  cursor: pointer;
+}
+
+.rotate:hover {
+  color: var(--icon-strong);
+}
+
+.rotate.disabled {
+  color: var(--icon-muted);
 }

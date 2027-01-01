@@ -1,4 +1,5 @@
-import { DatePicker, TimeInput, toDateValue, toMoment, withDateValue } from 'discord-mana';
+import { useMemo } from 'react';
+import { DateInput, TimeInput, toMoment } from 'discord-mana';
 import styles from './DateTimeFields.module.css';
 
 export interface DateTimeFieldsProps {
@@ -16,11 +17,19 @@ export interface DateTimeFieldsProps {
   /** Minutes between the times in the list. */
   intervalInMinutes?: number;
 
+  includeSeconds?: boolean;
+
+  /** Starts with the time focused. */
+  autoFocus?: boolean;
+
   /** Shown under the time. */
   error?: string;
 
   required?: boolean;
   disabled?: boolean;
+
+  /** Between the two, in pixels. */
+  gap?: 8 | 16;
 }
 
 /** A date and a time next to each other. */
@@ -32,35 +41,38 @@ export const DateTimeFields = ({
   dateLabel = 'Date',
   timeLabel = 'Time',
   intervalInMinutes,
+  includeSeconds,
+  autoFocus,
   error,
   required = true,
   disabled = false,
-}: DateTimeFieldsProps) => (
-  <div className={styles.fields}>
-    <DatePicker
-      fullWidth
-      label={dateLabel}
-      required={required}
-      disabled={disabled}
-      value={toDateValue(value)}
-      minValue={minDate && toDateValue(minDate)}
-      maxValue={maxDate && toDateValue(maxDate)}
-      onChange={(day) => {
-        // Half typed dates come as null.
-        if (day) {
-          onChange(withDateValue(value, day));
-        }
-      }}
-    />
+  gap = 16,
+}: DateTimeFieldsProps) => {
+  const moment = useMemo(() => toMoment(value), [value]);
 
-    <TimeInput
-      label={timeLabel}
-      required={required}
-      disabled={disabled}
-      value={toMoment(value)}
-      intervalInMinutes={intervalInMinutes}
-      errorMessage={error}
-      onChange={(time) => onChange(time.toDate())}
-    />
-  </div>
-);
+  return (
+    <div className={styles.fields} data-gap={gap}>
+      <DateInput
+        label={dateLabel}
+        required={required}
+        disabled={disabled}
+        value={moment}
+        minDate={minDate && toMoment(minDate)}
+        maxDate={maxDate && toMoment(maxDate)}
+        onChange={(day) => onChange(day.toDate())}
+      />
+
+      <TimeInput
+        label={timeLabel}
+        required={required}
+        disabled={disabled}
+        autoFocus={autoFocus}
+        value={moment}
+        intervalInMinutes={intervalInMinutes}
+        includeSeconds={includeSeconds}
+        errorMessage={error}
+        onChange={(time) => onChange(time.toDate())}
+      />
+    </div>
+  );
+};

@@ -5,6 +5,9 @@ export interface FileRules {
   /** Without a dot, like `png`. */
   extensions: string[];
 
+  /** What to say about any other file. */
+  wrongTypeText?: (file: File) => string;
+
   /** In bytes. */
   maxSize?: number;
 
@@ -25,7 +28,7 @@ export const checkFile = async (original: File, rules: FileRules): Promise<Check
   const extension = original.name.split('.').at(-1)?.toLowerCase() ?? '';
 
   if (!extensions.includes(extension)) {
-    return { error: 'Unsupported file format' };
+    return { error: rules.wrongTypeText?.(original) ?? 'Unsupported file format' };
   }
 
   try {
