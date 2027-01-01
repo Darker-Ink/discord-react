@@ -4,9 +4,12 @@ import { isThread } from '@core/lib';
 import { FIRST_ROWS, type RowRange } from '@core/memberLists';
 import { createGuildSubscriptions, type GuildSubscriptions } from './createGuildSubscriptions';
 import { sendSubscriptions } from './sendSubscriptions';
+import { watchLists } from './watchLists';
 
 /** What the gateway only sends for servers that ask for it. */
-export const createSubscriptionActions = ({ gateway, dispatcher, stores }: ActionContext) => {
+export const createSubscriptionActions = (context: ActionContext) => {
+  const { gateway, dispatcher, stores } = context;
+
   /** Null outside of servers. */
   let openGuildId: string | null = null;
 
@@ -23,6 +26,11 @@ export const createSubscriptionActions = ({ gateway, dispatcher, stores }: Actio
   };
 
   const subscriptions = createGuildSubscriptions(send);
+
+  watchLists(context, {
+    getRanges: (guildId) => subscriptions.describe(guildId).channels,
+    reload: subscriptions.repeatRanges,
+  });
 
   const describeAll = (guildIds: string[]) => {
     return Object.fromEntries(guildIds.map((id) => [id, subscriptions.describe(id)]));

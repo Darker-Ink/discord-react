@@ -122,6 +122,13 @@ export const createGuildSubscriptions = (send: (subscriptions: GuildSubscription
       }
     },
 
+    /** Sends the rows again, which makes the gateway answer with all of them. */
+    repeatRanges: (guildId: string) => {
+      const { channels } = getState(guildId);
+
+      enqueue(guildId, { channels: channels.toRecord() });
+    },
+
     addThreadList: (guildId: string, threadId: string) => {
       const { threads } = getState(guildId);
 
