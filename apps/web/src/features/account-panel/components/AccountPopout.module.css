@@ -7,6 +7,11 @@
   --copy-button-opacity: 1;
 }
 
+/* It ends over the panel, and scrolls when it gets higher than the window. */
+.profile {
+  max-height: calc(100vh - 124px);
+}
+
 .body {
   display: flex;
   flex-direction: column;

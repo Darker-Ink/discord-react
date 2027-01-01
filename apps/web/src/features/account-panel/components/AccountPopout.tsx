@@ -3,6 +3,8 @@ import { intl, t } from '@discord/i18n';
 import {
   Dialog,
   ScrollerThin,
+  UserProfileActivities,
+  UserProfileBioSection,
   UserProfileThemeContainer,
   useProfileAssets,
   useUserProfileData,
@@ -10,6 +12,7 @@ import {
 } from 'discord-mana';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
 import { ProfileContexts, openFullProfile, useProfileData } from '@/features/user-profile';
+import { useStreamerMode } from '@/shared/lib/streamerMode';
 import styles from './AccountPopout.module.css';
 import { AccountPopoutActions } from './AccountPopoutActions';
 import { AccountPopoutHeader } from './AccountPopoutHeader';
@@ -28,9 +31,16 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
   const data = useUserProfileData(user, null, { ...profile, presence: presence as APIPresence });
   const avatarSrc = useProfileAssets().profileAvatarURL({ user, canAnimate: false, size: AVATAR_SIZE });
 
+  const hidesPersonalInfo = useStreamerMode('hidesPersonalInfo');
+
   const openProfile = () => {
     onClose();
     openFullProfile(user);
+  };
+
+  const openActivity = () => {
+    onClose();
+    openFullProfile(user, null, { tab: 'ACTIVITY' });
   };
 
   return (
@@ -41,11 +51,21 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
         avatarSrc={avatarSrc}
         themeType="POPOUT"
         profileFrame={data.profileFrame}
+        innerClassName={styles.profile}
       >
         <AccountPopoutHeader data={data} avatarSrc={avatarSrc} onOpenProfile={openProfile} onClose={onClose} />
 
         <ScrollerThin fade className={styles.body}>
           <AccountPopoutName data={data} onOpenProfile={openProfile} />
+
+          {/* Discord is taking these two out. They stay here. */}
+          <UserProfileBioSection
+            userBio={data.displayProfile?.bio}
+            hidePersonalInformation={hidesPersonalInfo}
+            onOpenProfile={openProfile}
+          />
+
+          <UserProfileActivities user={user} presence={data.presence} isCurrentUser onViewAllActivity={openActivity} />
           <AccountPopoutActions user={user} status={presence.status} onClose={onClose} />
         </ScrollerThin>
       </UserProfileThemeContainer>
