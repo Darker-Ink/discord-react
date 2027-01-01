@@ -7,5 +7,7 @@
 }
 
 .highest {
-  box-shadow: var(--elevation-stroke);
+  box-shadow:
+    var(--elevation-stroke),
+    0 0 4px hsl(263deg 100% 79% / 50%);
 }
