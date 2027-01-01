@@ -7,7 +7,7 @@ const isStringList = (value: unknown): value is string[] => {
 
 export const linkSettings = defineSettings({
   id: 'links',
-  title: t.CLIENT_SETTINGS_LINKS,
+  title: t.APP_DIRECTORY_PROFILE_LINKS_HEADING,
   settings: {
     askBeforeLeaving: toggle({ label: t.CLIENT_SETTING_ASK_BEFORE_LEAVING, default: true }),
 

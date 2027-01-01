@@ -10,7 +10,6 @@ export default defineMessages({
 
   // Our own settings.
   CLIENT_SETTING_ASK_BEFORE_LEAVING: 'Ask before opening links to websites I don’t trust yet',
-  CLIENT_SETTING_AVATAR_DECORATIONS: 'Avatar decorations',
   CLIENT_SETTING_AVATAR_DECORATIONS_DESCRIPTION: "Show the decorations around people's avatars.",
   CLIENT_SETTING_COLOR_THEMES: 'Color themes without Nitro',
   CLIENT_SETTING_COLOR_THEMES_DESCRIPTION:
@@ -23,9 +22,7 @@ export default defineMessages({
   CLIENT_SETTING_CONFIRM_RESOLVE_REPORT: 'Resolving a flagged message',
   CLIENT_SETTING_CONFIRM_START_CALL: 'Starting a call',
   CLIENT_SETTING_CONFIRM_SWITCH_VOICE: 'Leaving a voice channel to join another',
-  CLIENT_SETTING_NAMEPLATES: 'Nameplates',
   CLIENT_SETTING_NAMEPLATES_DESCRIPTION: 'Show the backgrounds behind names in the member list and direct messages.',
-  CLIENT_SETTING_PROFILE_EFFECTS: 'Profile effects',
   CLIENT_SETTING_PROFILE_EFFECTS_DESCRIPTION: "Play the animated effects on people's profiles.",
   CLIENT_SETTING_SERVER_TAGS: 'Server tags',
   CLIENT_SETTING_SERVER_TAGS_DESCRIPTION: "Show the server tag next to people's names.",
@@ -33,6 +30,5 @@ export default defineMessages({
   CLIENT_SETTINGS_CONFIRMATIONS: 'Confirmations',
   CLIENT_SETTINGS_CONFIRMATIONS_DESCRIPTION: 'Ask before doing these.',
   CLIENT_SETTINGS_EXTRAS: 'Extras',
-  CLIENT_SETTINGS_LINKS: 'Links',
   CLIENT_SETTINGS_PROFILES: 'Profiles and names',
 });

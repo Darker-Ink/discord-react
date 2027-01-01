@@ -13,19 +13,19 @@ export const profiles = defineSettings({
     }),
 
     avatarDecorations: toggle({
-      label: t.CLIENT_SETTING_AVATAR_DECORATIONS,
+      label: t.COLLECTIBLES_AVATAR_DECORATIONS_INDEX_PAGE_HEADER,
       description: t.CLIENT_SETTING_AVATAR_DECORATIONS_DESCRIPTION,
       default: true,
     }),
 
     profileEffects: toggle({
-      label: t.CLIENT_SETTING_PROFILE_EFFECTS,
+      label: t.COLLECTIBLES_PROFILE_EFFECTS_INDEX_PAGE_HEADER,
       description: t.CLIENT_SETTING_PROFILE_EFFECTS_DESCRIPTION,
       default: true,
     }),
 
     nameplates: toggle({
-      label: t.CLIENT_SETTING_NAMEPLATES,
+      label: t.COLLECTIBLES_NAMEPLATES_INDEX_PAGE_HEADER,
       description: t.CLIENT_SETTING_NAMEPLATES_DESCRIPTION,
       default: true,
     }),

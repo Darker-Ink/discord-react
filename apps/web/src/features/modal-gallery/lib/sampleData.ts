@@ -77,4 +77,7 @@ export const sampleMessage = {
   edited_timestamp: null,
   content: 'Did anyone save the **soup recipe** from yesterday?',
   author: sampleUsers.nelly,
+  mentions: [],
+  embeds: [],
+  attachments: [],
 } satisfies APIMessage;
