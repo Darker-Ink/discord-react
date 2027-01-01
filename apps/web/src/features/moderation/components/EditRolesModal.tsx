@@ -1,9 +1,9 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { HiddenVisually, Modal, SearchBar, Stack, Tabs, Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { showBulkResult } from '@/features/moderation/lib/resultToasts';
 import { MAX_ROLES, type RoleAction, type RoleSummary } from '@/features/moderation/lib/roles';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
-import { pluralize } from '@/shared/lib/pluralize';
 import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
 import { RoleCheckboxes } from './RoleCheckboxes';
@@ -11,15 +11,15 @@ import { SelectedMembers } from './SelectedMembers';
 
 const TEXTS = {
   add: {
-    button: 'Add',
-    list: 'Roles to add',
-    empty: 'There are no roles you can add.',
+    button: t.MEMBER_SAFETY_BULK_ROLE_ADD_APPLY,
+    list: t.MEMBER_SAFETY_BULK_ROLE_ADD_LIST_LABEL,
+    empty: t.MEMBER_SAFETY_BULK_ROLE_ADD_EMPTY,
   },
 
   remove: {
-    button: 'Remove',
-    list: 'Roles to remove',
-    empty: 'None of the selected members have a role you can remove.',
+    button: t.MEMBER_SAFETY_BULK_ROLE_REMOVE_APPLY,
+    list: t.MEMBER_SAFETY_BULK_ROLE_REMOVE_LIST_LABEL,
+    empty: t.MEMBER_SAFETY_BULK_ROLE_REMOVE_EMPTY,
   },
 };
 
@@ -66,11 +66,12 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
   const save = () => {
     const userIds = members.map((member) => member.user.id);
 
-    showToast({ text: 'Updating roles…' });
+    showToast({ text: intl.string(t.MEMBER_SAFETY_BULK_ROLE_STARTED_TOAST) });
 
     void showBulkResult(client.moderation.editRoles(guildId, userIds, [...selectedIds], action), {
-      success: 'Roles updated for',
-      failed: 'Role update failed',
+      success: t.MEMBER_SAFETY_BULK_ROLE_SUCCESS_TOAST,
+      partial: t.MEMBER_SAFETY_BULK_ROLE_PARTIAL_TOAST,
+      failed: t.MEMBER_SAFETY_BULK_ROLE_FAILED_TOAST,
     });
 
     onClose();
@@ -82,41 +83,46 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
         <SearchBar
           autoFocus={!hasSwitched}
           query={query}
-          placeholder="Search Roles"
-          aria-label="Search Roles"
+          placeholder={intl.string(t.SEARCH_ROLES)}
+          aria-label={intl.string(t.SEARCH_ROLES)}
           onChange={setQuery}
           onClear={() => setQuery('')}
         />
       ) : (
         <Text variant="body-md/normal" color="text-subtle">
-          {text.empty}
+          {intl.string(text.empty)}
         </Text>
       )}
     </Stack>
   );
 
-  const renderCount = (role: RoleSummary) => {
-    const count = countHolders(role);
+  const renderLabelWithCount = (role: RoleSummary) =>
+    intl.format(t.MEMBER_SAFETY_BULK_ROLE_REMOVE_LABEL, {
+      roleName: role.name,
+      held: countHolders(role),
+      total: members.length,
 
-    return (
-      <>
-        <Text tag="span" variant="body-md/normal" color="text-subtle" aria-hidden>
-          {`(${count}/${members.length})`}
+      countHook: (count, key) => (
+        <Text key={key} tag="span" variant="body-md/normal" color="text-subtle" aria-hidden>
+          {count}
         </Text>
+      ),
 
-        <HiddenVisually>{`, ${count} of ${members.length} have it`}</HiddenVisually>
-      </>
-    );
-  };
+      accessibleCountHook: (count, key) => <HiddenVisually key={key}>{count}</HiddenVisually>,
+    });
 
   return (
     <Modal
       transitionState={transitionState}
       onClose={onClose}
-      title={`Edit roles for ${pluralize(members.length, 'member')}`}
+      title={intl.formatToPlainString(t.MEMBER_SAFETY_BULK_ROLE_EDIT_TITLE, { count: members.length })}
       notice={
         isFull
-          ? { type: 'info', role: 'status', message: `You can pick up to ${MAX_ROLES} roles at a time` }
+          ? {
+              type: 'info',
+              role: 'status',
+              message: intl.formatToPlainString(t.MEMBER_SAFETY_BULK_ROLE_TOO_MANY_ROLES, { max: MAX_ROLES }),
+            }
           : undefined
       }
       input={
@@ -124,35 +130,35 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
           <SelectedMembers guildId={guildId} users={members.map((member) => member.user)} />
 
           <Tabs
-            aria-label="Role action"
+            aria-label={intl.string(t.MEMBER_SAFETY_BULK_ROLE_ACTION_LABEL)}
             selectedId={action}
             onChange={switchTo}
             items={[
-              { id: 'add', label: 'Add', panel: renderSearch },
-              { id: 'remove', label: 'Remove', panel: renderSearch },
+              { id: 'add', label: intl.string(t.ADD), panel: renderSearch },
+              { id: 'remove', label: intl.string(t.REMOVE), panel: renderSearch },
             ]}
           />
         </Stack>
       }
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: onClose },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose },
         {
-          text: `${text.button} ${selectedIds.size > 0 ? pluralize(selectedIds.size, 'Role') : 'Roles'}`,
+          text: intl.formatToPlainString(text.button, { count: selectedIds.size }),
           variant: action === 'add' ? 'primary' : 'critical-primary',
           disabled: selectedIds.size === 0,
           onClick: save,
         },
       ]}
     >
-      {available.length > 0 && matches.length === 0 && 'No results found'}
+      {available.length > 0 && matches.length === 0 && intl.string(t.NO_RESULTS_FOUND)}
 
       {matches.length > 0 && (
         <RoleCheckboxes
-          label={text.list}
+          label={intl.string(text.list)}
           roles={matches}
           selectedIds={selectedIds}
           isFull={isFull}
-          renderCount={action === 'remove' ? renderCount : undefined}
+          renderLabel={action === 'remove' ? renderLabelWithCount : undefined}
           onToggle={toggle}
         />
       )}

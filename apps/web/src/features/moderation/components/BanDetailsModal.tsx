@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { APIBan } from 'discord-api-types/v10';
 import { Modal, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
@@ -18,7 +19,7 @@ export const BanDetailsModal = ({ guildId, user, reason, canRevoke, ...props }: 
   const { submit, isPending, error } = useSubmit(() => client.moderation.unban(guildId, user.id), onClose);
 
   const revokeAction: ModalAction = {
-    text: 'Revoke Ban',
+    text: intl.string(t.REVOKE_BAN),
     variant: 'critical-secondary',
     loading: isPending,
     onClick: () => void submit(),
@@ -28,12 +29,15 @@ export const BanDetailsModal = ({ guildId, user, reason, canRevoke, ...props }: 
     <Modal
       {...props}
       title={getUserTag(user)}
-      actions={[...(canRevoke ? [revokeAction] : []), { text: 'Done', autoFocus: false, onClick: onClose }]}
+      actions={[
+        ...(canRevoke ? [revokeAction] : []),
+        { text: intl.string(t.DONE), autoFocus: false, onClick: onClose },
+      ]}
     >
-      <Text variant="body-md/medium">Ban Reason</Text>
+      <Text variant="body-md/medium">{intl.string(t.BAN_REASON)}</Text>
 
       <Text className={styles.reason} variant="body-xs/medium" color="text-subtle">
-        {reason || 'No reason provided'}
+        {reason || intl.string(t.NO_BAN_REASON)}
       </Text>
 
       {error && (

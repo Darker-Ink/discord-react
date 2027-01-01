@@ -1,15 +1,17 @@
+import { intl, t } from '@discord/i18n';
+
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 /** In seconds. */
-export const TIMEOUT_DURATIONS = [
-  { value: MINUTE, label: '60 secs' },
-  { value: 5 * MINUTE, label: '5 mins' },
-  { value: 10 * MINUTE, label: '10 mins' },
-  { value: HOUR, label: '1 hour' },
-  { value: DAY, label: '1 day' },
-  { value: 7 * DAY, label: '1 week' },
+export const getTimeoutDurations = () => [
+  { value: MINUTE, label: intl.formatToPlainString(t.DURATION_SECS, { secs: 60 }) },
+  { value: 5 * MINUTE, label: intl.formatToPlainString(t.DURATION_MINS, { mins: 5 }) },
+  { value: 10 * MINUTE, label: intl.formatToPlainString(t.DURATION_MINS, { mins: 10 }) },
+  { value: HOUR, label: intl.formatToPlainString(t.DURATION_HOURS, { hours: 1 }) },
+  { value: DAY, label: intl.formatToPlainString(t.DURATION_DAYS, { days: 1 }) },
+  { value: 7 * DAY, label: intl.formatToPlainString(t.DURATION_WEEKS, { weeks: 1 }) },
 ];
 
 export const DEFAULT_TIMEOUT = MINUTE;

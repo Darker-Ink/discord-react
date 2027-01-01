@@ -36,9 +36,9 @@ export const AutomodAlertModal = ({ channels, initialChannelId, onSave, ...props
     <FormModalFrame
       {...props}
       form={form}
-      title="Send alert"
-      subtitle="Choose a channel to post the alert message to. The alert will contain the flagged message contents, author, and channel it was originally posted to."
-      submitText={initialChannelId ? 'Edit' : 'Save'}
+      title={intl.string(t.GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_NAME)}
+      subtitle={intl.string(t.GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_DESCRIPTION)}
+      submitText={intl.string(initialChannelId ? t.EDIT : t.SAVE)}
     >
       <Stack gap={8}>
         <SearchableSelect

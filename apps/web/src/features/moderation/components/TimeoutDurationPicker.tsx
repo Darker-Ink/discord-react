@@ -1,6 +1,7 @@
+import { intl, t } from '@discord/i18n';
 import { useId } from 'react';
 import { FocusRing, Heading, Stack, Text } from 'discord-mana';
-import { TIMEOUT_DURATIONS } from '@/features/moderation/lib/timeoutDurations';
+import { getTimeoutDurations } from '@/features/moderation/lib/timeoutDurations';
 import styles from './TimeoutDurationPicker.module.css';
 
 interface TimeoutDurationPickerProps {
@@ -16,11 +17,11 @@ export const TimeoutDurationPicker = ({ value, onChange }: TimeoutDurationPicker
   return (
     <Stack gap={8}>
       <Heading id={labelId} variant="heading-xs/semibold">
-        Duration
+        {intl.string(t.GUILD_COMMUNICATION_DISABLED_DURATION)}
       </Heading>
 
       <div role="group" aria-labelledby={labelId} className={styles.options}>
-        {TIMEOUT_DURATIONS.map((duration) => {
+        {getTimeoutDurations().map((duration) => {
           const isSelected = duration.value === value;
 
           return (

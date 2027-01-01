@@ -13,7 +13,6 @@ const UNTRANSLATED = [
   'features/dms/**',
   'features/invites/**',
   'features/message-modals/**',
-  'features/moderation/**',
   'features/users/**',
 ];
 

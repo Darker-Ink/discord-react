@@ -1,7 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { useRef } from 'react';
 import {
-  Anchor,
   HiddenVisually,
   Stack,
   StackedAvatarsWithList,
@@ -20,6 +19,34 @@ interface SelectedMembersProps {
   users: Person[];
 }
 
+interface NamesProps {
+  names: string[];
+  onOpenList: (target: HTMLElement) => void;
+}
+
+const Names = ({ names, onOpenList }: NamesProps) => {
+  const [first, second, third] = names;
+
+  switch (names.length) {
+    case 1:
+      return intl.formatToPlainString(t.USER_SUMMARY_ONE, { first });
+
+    case 2:
+      return intl.formatToPlainString(t.USER_SUMMARY_TWO, { first, second });
+
+    case 3:
+      return intl.formatToPlainString(t.USER_SUMMARY_THREE, { first, second, third });
+
+    default:
+      return intl.format(t.MEMBER_SAFETY_BULK_ROLE_SELECTED_MORE, {
+        first,
+        second,
+        count: names.length - 2,
+        onOpen: (event) => onOpenList(event.currentTarget as HTMLElement),
+      });
+  }
+};
+
 /** Who an edit is for, on one line. */
 export const SelectedMembers = ({ guildId, users }: SelectedMembersProps) => {
   const avatarsRef = useRef<StackedAvatarsHandle>(null);
@@ -32,7 +59,7 @@ export const SelectedMembers = ({ guildId, users }: SelectedMembersProps) => {
         users={users.map((user) => ({ ...user, getAvatarURL: (_guildId, size) => getDefaultAvatarURL(user, size) }))}
         maxUsers={MAX_AVATARS}
         size="SIZE_20"
-        aria-label="Selected members"
+        aria-label={intl.string(t.MEMBER_SAFETY_BULK_ROLE_SELECTED_LIST_LABEL)}
         renderUserPopout={({ id }, closePopout) => (
           <ProfilePopout
             user={users.find((user) => user.id === id)!}
@@ -50,19 +77,8 @@ export const SelectedMembers = ({ guildId, users }: SelectedMembersProps) => {
         lineClamp={1}
         title={names.slice(0, MAX_AVATARS).join(', ')}
       >
-        <HiddenVisually>Editing roles for: </HiddenVisually>
-
-        {names.length <= MAX_AVATARS ? (
-          names.join(', ')
-        ) : (
-          <>
-            {`${names[0]}, ${names[1]}, `}
-
-            <Anchor onClick={(event) => avatarsRef.current?.openUserList(event.currentTarget)}>
-              {intl.formatToPlainString(t.COUNT_REMAINING, { count: names.length - 2 })}
-            </Anchor>
-          </>
-        )}
+        <HiddenVisually>{`${intl.string(t.MEMBER_SAFETY_BULK_ROLE_SELECTED_PREFIX)} `}</HiddenVisually>
+        <Names names={names} onOpenList={(target) => avatarsRef.current?.openUserList(target)} />
       </Text>
     </Stack>
   );

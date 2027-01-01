@@ -1,6 +1,22 @@
 {
+  "DISABLE_GUILD_COMMUNICATION_BODY_HEADER": "Members who are in time-out are temporarily not allowed to chat or react in text channels. They are also not allowed to connect to voice or stage channels. [Learn more.]({helpdeskArticle})",
   "FORM_HELP_LAST_SEEN_1": "Pruning will kick **{members, plural, =-1 {[calculating...] members} one {# member} other\n{# members}}** who have not been seen on Discord in **{days, plural, one {# day} other {# days}}**\nand are not assigned to any roles. They can re-join the server using a new invite.",
   "FORM_HELP_LAST_SEEN_1_PROGRESS": "Pruning will kick **{members, plural, =-1 {[calculating...] members} one {[calculating...] # member} other\n{[calculating...] # members}}** who have not been seen on Discord in **{days, plural, one {# day} other {# days}}**\nand are not assigned to any roles. They can re-join the server using a new invite.",
   "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Pruning will kick **{members, plural, =-1 {[calculating...] members} one {# member} other\n{# members}}** who have not been seen on Discord in **{days, plural, one {# day} other {# days}}**\nand are assigned to just the roles you’ve selected. Members who are not assigned to any roles are still included. They can re-join the server using a new invite.",
-  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Pruning will kick **{members, plural, =-1 {[calculating...] members} one {[calculating...] # member} other\n{[calculating...] # members}}** who have not been seen on Discord in **{days, plural, one {# day} other {# days}}**\nand are assigned to just the roles you’ve selected. Members who are not assigned to any roles are still included. They can re-join the server using a new invite."
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Pruning will kick **{members, plural, =-1 {[calculating...] members} one {[calculating...] # member} other\n{[calculating...] # members}}** who have not been seen on Discord in **{days, plural, one {# day} other {# days}}**\nand are assigned to just the roles you’ve selected. Members who are not assigned to any roles are still included. They can re-join the server using a new invite.",
+  "GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_DESCRIPTION": "Your custom message will be shown when AutoMod blocks a member’s message. This is a chance to help members understand your server’s guidelines!",
+  "GUILD_AUTOMOD_ACTIONS_DISABLE_GUILD_COMMUNICATION_FOR_USER": "Time out member",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_DESCRIPTION": "Choose a channel to post the alert message to. The alert will contain the flagged message contents, author and channel it was originally posted to.",
+  "GUILD_AUTOMOD_DISABLE_GUILD_COMMUNICATION_MODAL_DESCRIPTION": "Choose how long you want to time out a member if they break this rule. Members in timeout are temporarily not allowed to chat, react in text channels or connect to voice or Stage channels.",
+  "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Are you sure you want to remove the ‘{ruleName}’ AutoMod rule?",
+  "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "You have unsaved changes to the ‘{ruleName}’ AutoMod rule. Are you sure you want to stop editing without saving?",
+  "GUILD_COMMUNICATION_DISABLED_SUCCESS": "{user} timed out",
+  "GUILD_ENABLE_COMMUNICATION_CTA": "Remove it now to let them post and react to messages, and join voice and stage channels. [Learn more]({link})",
+  "GUILD_ENABLE_COMMUNICATION_HEADER": "Remove time-out",
+  "GUILD_ENABLE_COMMUNICATION_SUCCESS": "Time-out removed",
+  "GUILD_ENABLE_COMMUNICATION_TIME_REMAINING": "{username} has $[](countdown) remaining in time-out.",
+  "KICK_USER_BODY": "Are you sure you want to kick {user} from the server? They will be able to re-join again with a new invite.",
+  "REMOVE_TIME_OUT": "Remove timeout",
+  "SETTINGS_ROLES_DELETE_VERIFICATION_ROLE_WARNING": "This role is set as the server’s verification role. Deleting it will remove the verification role requirement.",
+  "TIMEOUT_SUBMIT": "Time-out"
 }

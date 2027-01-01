@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineConfirm, defineModal } from '@/features/modals';
 
 interface RuleProps {
@@ -19,24 +20,23 @@ export const automodModals = {
   }),
 
   discardAutomodChanges: defineConfirm(({ ruleName, onConfirm }: RuleProps) => ({
-    title: 'Unsaved Changes',
-    subtitle: `You have unsaved changes to the "${ruleName}" AutoMod rule. Are you sure you want to stop editing without saving?`,
-    confirmText: 'Confirm',
+    title: intl.string(t.GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE),
+    subtitle: intl.formatToPlainString(t.GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION, { ruleName }),
+    confirmText: intl.string(t.CONFIRM),
     onConfirm,
   })),
 
   removeAutomodRule: defineConfirm(({ ruleName, onConfirm }: RuleProps) => ({
-    title: 'Remove Rule',
-    subtitle: `Are you sure you want to remove the "${ruleName}" AutoMod rule?`,
-    confirmText: 'Confirm',
+    title: intl.string(t.GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE),
+    subtitle: intl.formatToPlainString(t.GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION, { ruleName }),
+    confirmText: intl.string(t.CONFIRM),
     onConfirm,
   })),
 
   removeMentionRaidRestrictions: defineConfirm(({ onConfirm }: Pick<RuleProps, 'onConfirm'>) => ({
-    title: 'Remove Mention Raid Restrictions',
-    subtitle:
-      'Are you sure you want to remove all message restrictions that were placed on this server due to a suspected mention raid?',
-    confirmText: 'Confirm',
+    title: intl.string(t.GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE),
+    subtitle: intl.string(t.GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_BODY),
+    confirmText: intl.string(t.CONFIRM),
     onConfirm,
   })),
 };

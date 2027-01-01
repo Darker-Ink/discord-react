@@ -4,7 +4,6 @@ import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { showBulkResult } from '@/features/moderation/lib/resultToasts';
 import { ReasonField } from '@/shared/components/ReasonField';
-import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
 import styles from './KickModal.module.css';
@@ -17,15 +16,14 @@ interface KickModalProps extends ModalRenderProps {
 const getText = (users: Person[]) => {
   if (users.length > 1) {
     return {
-      title: `Kick ${pluralize(users.length, 'member')}?`,
-      subtitle:
-        'They can rejoin with a new invite. Each kick is recorded in the audit log, and members you can’t kick are skipped.',
+      title: intl.formatToPlainString(t.MEMBER_SAFETY_BULK_KICK_TITLE, { count: users.length }),
+      subtitle: intl.string(t.MEMBER_SAFETY_BULK_KICK_BODY),
     };
   }
 
   return {
-    title: `Kick ${users[0].username} from Server`,
-    subtitle: `Are you sure you want to kick @${getDisplayName(users[0])} from the server? They will be able to rejoin again with a new invite.`,
+    title: intl.formatToPlainString(t.KICK_USER_FROM_SERVER, { user: users[0].username }),
+    subtitle: intl.formatToPlainString(t.KICK_USER_BODY, { user: `@${getDisplayName(users[0])}` }),
   };
 };
 
@@ -42,8 +40,9 @@ export const KickModal = ({ guildId, users, ...props }: KickModalProps) => {
     const userIds = users.map((user) => user.id);
 
     return showBulkResult(client.moderation.kickMany(guildId, userIds, reason), {
-      success: 'Kicked',
-      failed: 'Kick failed',
+      success: t.MEMBER_SAFETY_BULK_KICK_SUCCESS_TOAST,
+      partial: t.MEMBER_SAFETY_BULK_KICK_PARTIAL_TOAST,
+      failed: t.MEMBER_SAFETY_BULK_KICK_FAILED_TOAST,
     });
   };
 
@@ -54,7 +53,7 @@ export const KickModal = ({ guildId, users, ...props }: KickModalProps) => {
       {...props}
       {...getText(users)}
       focusesSubmit
-      submitText="Kick"
+      submitText={intl.string(t.KICK)}
       submitVariant="critical-primary"
       onSubmit={kick}
       input={isBulk && reasonField}

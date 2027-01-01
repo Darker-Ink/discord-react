@@ -59,9 +59,9 @@ export const AddRoleMembersModal = ({ guildId, role, members, onSearch, ...props
           )
         }
         actions={[
-          { text: 'Cancel', variant: 'secondary', type: 'button', onClick: props.onClose },
+          { text: intl.string(t.CANCEL), variant: 'secondary', type: 'button', onClick: props.onClose },
           {
-            text: 'Add',
+            text: intl.string(t.ADD),
             variant: 'primary',
             type: 'submit',
             autoFocus: false,

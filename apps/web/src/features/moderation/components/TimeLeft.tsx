@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Fragment, useEffect, useState } from 'react';
 import styles from './TimeLeft.module.css';
 
@@ -15,7 +16,12 @@ const splitTimeLeft = (milliseconds: number) => {
 
   const pad = (value: number, unit: string) => `${String(value).padStart(2, '0')}${unit}`;
 
-  return [...(days > 0 ? [pad(days, 'd')] : []), pad(hours, 'h'), pad(minutes, 'm'), pad(seconds, 's')];
+  return [
+    ...(days > 0 ? [pad(days, intl.string(t.COUNTDOWN_UNITS_DAYS))] : []),
+    pad(hours, intl.string(t.COUNTDOWN_UNITS_HOURS)),
+    pad(minutes, intl.string(t.COUNTDOWN_UNITS_MINUTES)),
+    pad(seconds, intl.string(t.COUNTDOWN_UNITS_SECONDS)),
+  ];
 };
 
 interface TimeLeftProps {

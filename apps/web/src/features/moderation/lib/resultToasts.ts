@@ -1,13 +1,14 @@
 import type { BulkResult } from '@discord/core';
-import { intl, t } from '@discord/i18n';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { showToast } from 'discord-mana';
-import { pluralize } from '@/shared/lib/pluralize';
 
 interface BulkTexts {
-  /** Goes before "3 members". */
-  success: string;
+  success: typeof t.MEMBER_SAFETY_BULK_ROLE_SUCCESS_TOAST;
 
-  failed: string;
+  /** For when it didn't work for some of them. */
+  partial: typeof t.MEMBER_SAFETY_BULK_ROLE_PARTIAL_TOAST;
+
+  failed: PlainMessage;
 }
 
 export const showFailure = () => {
@@ -30,10 +31,10 @@ export const showBulkResult = async (pending: Promise<BulkResult>, texts: BulkTe
   const failed = result?.failed.length ?? 0;
 
   if (succeeded === 0) {
-    showToast({ text: texts.failed, variant: 'critical' });
+    showToast({ text: intl.string(texts.failed), variant: 'critical' });
   } else if (failed > 0) {
-    showToast({ text: `${texts.success} ${pluralize(succeeded, 'member')}, ${failed} failed` });
+    showToast({ text: intl.formatToPlainString(texts.partial, { succeeded, failed }) });
   } else {
-    showToast({ text: `${texts.success} ${pluralize(succeeded, 'member')}`, variant: 'success' });
+    showToast({ text: intl.formatToPlainString(texts.success, { count: succeeded }), variant: 'success' });
   }
 };

@@ -20,8 +20,8 @@ interface RoleCheckboxesProps {
   /** Only what's selected can be changed. */
   isFull: boolean;
 
-  /** Shown after the name. */
-  renderCount?: (role: RoleSummary) => ReactNode;
+  /** In place of just the name. */
+  renderLabel?: (role: RoleSummary) => ReactNode;
 
   onToggle: (roleId: string) => void;
 }
@@ -36,7 +36,7 @@ const createRoleIcon = (role: RoleSummary) => {
   return RoleIcon;
 };
 
-export const RoleCheckboxes = ({ label, roles, selectedIds, isFull, renderCount, onToggle }: RoleCheckboxesProps) => (
+export const RoleCheckboxes = ({ label, roles, selectedIds, isFull, renderLabel, onToggle }: RoleCheckboxesProps) => (
   <ScrollerThin className={styles.list}>
     <Stack gap={12} role="group" aria-label={label}>
       {roles.map((role) => {
@@ -48,11 +48,7 @@ export const RoleCheckboxes = ({ label, roles, selectedIds, isFull, renderCount,
             checked={isSelected}
             disabled={isFull && !isSelected}
             leadingIcon={createRoleIcon(role)}
-            label={
-              <>
-                {role.name} {renderCount?.(role)}
-              </>
-            }
+            label={renderLabel?.(role) ?? role.name}
             onChange={() => onToggle(role.id)}
           />
         );

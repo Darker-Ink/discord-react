@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { TextArea, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -16,15 +17,15 @@ export const AutomodMessageModal = ({ initialMessage = '', onSave, ...props }: A
   return (
     <FormModal
       {...props}
-      title="Edit Custom Message"
-      subtitle="Your custom message will be shown when AutoMod blocks a member's message. This is a chance to help members understand your server's guidelines!"
-      submitText="Edit"
+      title={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_TITLE)}
+      subtitle={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_DESCRIPTION)}
+      submitText={intl.string(t.EDIT)}
       onSubmit={() => onSave(message)}
     >
       <TextArea
         autoFocus
-        aria-label="Custom message"
-        placeholder="Enter your custom message"
+        aria-label={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_CUSTOM_MESSAGE_PLACEHOLDER)}
+        placeholder={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_CUSTOM_MESSAGE_PLACEHOLDER)}
         maxLength={MAX_LENGTH}
         value={message}
         onChange={setMessage}

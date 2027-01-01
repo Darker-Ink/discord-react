@@ -1,7 +1,7 @@
+import { intl, t } from '@discord/i18n';
 import type { APIRole } from 'discord-api-types/v10';
 import { InlineNotice } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
-import { pluralize } from '@/shared/lib/pluralize';
 import { client } from '@/shared/lib/client';
 import { automodModals } from './lib/automodModals';
 import { showBulkResult } from './lib/resultToasts';
@@ -34,13 +34,14 @@ export const moderationModals = {
   }),
 
   removeTimeouts: defineConfirm(({ guildId, userIds }: { guildId: string; userIds: string[] }) => ({
-    title: `Remove timeout from ${pluralize(userIds.length, 'member')}?`,
-    confirmText: 'Remove Timeout',
+    title: intl.formatToPlainString(t.MEMBER_SAFETY_BULK_REMOVE_TIMEOUT_TITLE, { count: userIds.length }),
+    confirmText: intl.string(t.REMOVE_TIME_OUT),
 
     onConfirm: () => {
       return showBulkResult(client.moderation.timeOutMany(guildId, userIds, null), {
-        success: 'Removed timeout for',
-        failed: 'Couldn’t remove timeouts',
+        success: t.MEMBER_SAFETY_BULK_REMOVE_TIMEOUT_SUCCESS_TOAST,
+        partial: t.MEMBER_SAFETY_BULK_REMOVE_TIMEOUT_PARTIAL_TOAST,
+        failed: t.MEMBER_SAFETY_BULK_REMOVE_TIMEOUT_FAILED_TOAST,
       });
     },
   })),
@@ -48,20 +49,16 @@ export const moderationModals = {
   deleteRole: defineConfirm(({ guildId, role, isVerificationRole }: DeleteRoleProps) => ({
     size: 'sm',
     variant: isVerificationRole ? 'primary' : 'critical',
-    title: 'Delete Role',
-    subtitle: (
-      <>
-        Are you sure you want to delete the <strong>{role.name}</strong> role? This action cannot be undone.
-      </>
-    ),
+    title: intl.string(t.SETTINGS_ROLES_DELETE_TITLE),
+    subtitle: intl.format(t.SETTINGS_ROLES_DELETE_BODY, { name: role.name }),
     children: isVerificationRole && (
       <InlineNotice
         type="warning"
         role="none"
-        message="This role is set as the server's verification role. Deleting it will remove the verification role requirement."
+        message={intl.string(t.SETTINGS_ROLES_DELETE_VERIFICATION_ROLE_WARNING)}
       />
     ),
-    confirmText: 'Delete',
+    confirmText: intl.string(t.DELETE),
 
     onConfirm: async () => {
       // Discord sends null for linked roles.
@@ -75,9 +72,9 @@ export const moderationModals = {
 
   resolveReport: defineConfirm(({ channelId }: { channelId: string }) => ({
     setting: 'resolveReport',
-    title: 'Resolve flag?',
-    subtitle: 'This will update the status of the flag to "Resolved". You can view and reopen them.',
-    confirmText: 'Resolve',
+    title: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_HEADER),
+    subtitle: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_DESCRIPTION),
+    confirmText: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_RESOLVE),
     variant: 'primary',
     onConfirm: () => client.reports.resolveFlag(channelId),
   })),

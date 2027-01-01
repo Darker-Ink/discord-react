@@ -5,14 +5,18 @@ import { InlineNotice, RadioGroup, Select, Stack, showToast, type ModalRenderPro
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import { DEFAULT_DELETE_MESSAGES, DELETE_MESSAGE_OPTIONS } from '@/features/moderation/lib/deleteMessageOptions';
 import { ReasonField } from '@/shared/components/ReasonField';
-import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
 import styles from './BanModal.module.css';
 
-const OTHER = 'Other';
+const OTHER = 'other';
 
-const REASONS = ['Suspicious or spam account', 'Compromised or hacked account', 'Breaking server rules', OTHER];
+/** What's picked is sent as its text, in the language of whoever bans. */
+const REASONS = [
+  t.BAN_REASON_OPTION_SPAM_ACCOUNT,
+  t.BAN_REASON_OPTION_HACKED_ACCOUNT,
+  t.BAN_REASON_OPTION_BREAKING_RULES,
+];
 
 interface BanModalProps extends ModalRenderProps {
   guildId: string;
@@ -26,6 +30,7 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
   const [deleteMessageSeconds, setDeleteMessageSeconds] = useState(DEFAULT_DELETE_MESSAGES);
   const otherReasonRef = useRef<HTMLTextAreaElement>(null);
 
+  const reasons = REASONS.map((message) => intl.string(message));
   const isBulk = users.length > 1;
   const isOther = reason === OTHER;
 
@@ -68,9 +73,13 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
     <FormModalFrame
       {...props}
       form={{ ...form, submit }}
-      title={isBulk ? `Ban ${pluralize(users.length, 'member')}?` : `Ban @${getDisplayName(users[0])}?`}
+      title={
+        isBulk
+          ? intl.formatToPlainString(t.BAN_MULTIPLE_CONFIRM_TITLE_V2, { count: users.length })
+          : intl.formatToPlainString(t.BAN_CONFIRM_TITLE_V2, { username: `@${getDisplayName(users[0])}` })
+      }
       focusesSubmit
-      submitText="Ban"
+      submitText={intl.string(t.BAN)}
       submitVariant="critical-primary"
     >
       <Stack gap={24}>
@@ -81,8 +90,8 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
 
           <RadioGroup
             required
-            label="Reason for Ban"
-            options={REASONS.map((name) => ({ name, value: name }))}
+            label={intl.string(t.FORM_LABEL_REASON_BAN)}
+            options={[...reasons.map((name) => ({ name, value: name })), { name: intl.string(t.OTHER), value: OTHER }]}
             value={reason || undefined}
             onChange={changeReason}
           />
@@ -91,7 +100,7 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
             <ReasonField
               inputRef={otherReasonRef}
               label={undefined}
-              aria-label="Reason for Ban"
+              aria-label={intl.string(t.FORM_LABEL_REASON_BAN)}
               rows={5}
               value={otherReason}
               onChange={setOtherReason}
@@ -101,9 +110,9 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
 
         <Select
           fullWidth
-          label="Delete Message History"
+          label={intl.string(t.FORM_LABEL_DELETE_MESSAGE_HISTORY)}
           selectionMode="single"
-          options={DELETE_MESSAGE_OPTIONS}
+          options={DELETE_MESSAGE_OPTIONS.map((option) => ({ ...option, label: intl.string(option.label) }))}
           value={deleteMessageSeconds}
           onSelectionChange={(seconds) => setDeleteMessageSeconds(seconds as number)}
         />

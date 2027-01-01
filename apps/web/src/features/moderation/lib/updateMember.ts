@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import type { MemberChanges } from '@discord/core';
@@ -7,6 +8,6 @@ export const updateMember = async (guildId: string, userId: string, changes: Mem
   try {
     await client.moderation.updateMember(guildId, userId, changes);
   } catch {
-    showToast({ text: 'An error occurred, please try again.', variant: 'critical' });
+    showToast({ text: intl.string(t.ERROR_OCCURRED_TRY_AGAIN), variant: 'critical' });
   }
 };

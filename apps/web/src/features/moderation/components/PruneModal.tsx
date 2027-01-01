@@ -7,7 +7,7 @@ import { usePruneEstimate } from '@/features/moderation/hooks/usePruneEstimate';
 import { client } from '@/shared/lib/client';
 import styles from './PruneModal.module.css';
 
-const DAY_OPTIONS = [7, 30].map((days) => ({ name: `more than ${days} days ago`, value: days }));
+const DAY_OPTIONS = [7, 30];
 
 const getDescription = (hasRoles: boolean, isCounting: boolean) => {
   if (hasRoles) {
@@ -25,19 +25,27 @@ interface PruneModalProps extends ModalRenderProps {
 }
 
 export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
-  const [days, setDays] = useState(DAY_OPTIONS[0].value);
+  const [days, setDays] = useState(DAY_OPTIONS[0]);
   const [roleIds, setRoleIds] = useState<string[]>([]);
   const { count, isCounting } = usePruneEstimate(guild.id, days, roleIds);
 
   return (
     <FormModal
       {...props}
-      title={`Prune Members\u2014${guild.name}`}
-      submitText="Prune"
+      title={`${intl.string(t.PRUNE_MEMBERS)}\u2014${guild.name}`}
+      submitText={intl.string(t.PRUNE)}
       onSubmit={() => client.moderation.prune(guild.id, { days, roleIds })}
     >
       <Stack gap={16}>
-        <RadioGroup label="Last Seen" options={DAY_OPTIONS} value={days} onChange={setDays} />
+        <RadioGroup
+          label={intl.string(t.FORM_LABEL_LAST_SEEN)}
+          options={DAY_OPTIONS.map((value) => ({
+            name: intl.formatToPlainString(t.LAST_SEEN, { days: value }),
+            value,
+          }))}
+          value={days}
+          onChange={setDays}
+        />
 
         <ScrollerThin className={styles.roles}>
           <SearchableSelect
