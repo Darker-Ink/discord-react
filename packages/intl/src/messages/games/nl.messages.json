@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Je deelt mogelijk {also, select, true {ook }other {}}activiteit van {count, plural, one {# game} other {# games}} die je speelt{nameCount, plural, =0 {} one {, waaronder **{game1}**} other {, waaronder **{game1}** en **{game2}**}}. Je kunt per game bepalen of je activiteit deelt.",
+  "REGISTERED_GAMES": "Geregistreerde games",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Bepaal wie activiteitsinformatie ziet van games en verbonden apps die ik gebruik.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Games toegevoegd",
+  "SETTINGS_GAMES_ADD_GAME": "Voeg het toe!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Huidige game",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Sommige informatie over games (zoals genre of coverillustratie) is beschikbaar gesteld door [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Laatst gespeeld **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Kun je je game niet zien?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Speelt nu!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Geen games toegevoegd",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Geen game gedetecteerd",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Detectie aan/uit",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Geverifieerd"
+}

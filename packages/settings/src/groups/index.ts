@@ -24,3 +24,4 @@ export { newServers } from './newServers';
 export { desktopWindow } from './desktopWindow';
 export { confirmations } from './confirmations';
 export { spelling } from './spelling';
+export { registeredGames, type RegisteredGame } from './games';

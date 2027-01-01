@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Możesz {also, select, true {też }other {}}udostępniać aktywność z {count, plural, one {# gry, w którą grasz} other {# gier, w które grasz}} {nameCount, plural, =0 {} one {, w tym **{game1}**} other {, w tym **{game1}** i **{game2}**}}. Ogranicz udostępnianie dla poszczególnych gier.",
+  "REGISTERED_GAMES": "Zarejestrowane gry",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Decyduj, kto widzi informacje o aktywności z gier i połączonych aplikacji, których używam.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Dodane gry",
+  "SETTINGS_GAMES_ADD_GAME": "Dodaj ją!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Bieżąca gra",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Niektóre informacje o grach (takie jak gatunek czy okładka) są dostarczane przez [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Ostatnia rozgrywka **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Nie widzisz swojej gry?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "W grze!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Nie dodano żadnych gier",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Nie wykryto żadnej gry",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Przełącz wykrywanie",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Zweryfikowana"
+}

@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Ενδέχεται {also, select, true {επίσης }other {}}να κοινοποιείς δραστηριότητα από {count, plural, one {# παιχνίδι} other {# παιχνίδια}} που παίζεις{nameCount, plural, =0 {} one {, συμπεριλαμβανομένου του **{game1}**} other {, συμπεριλαμβανομένων των **{game1}** και **{game2}**}}. Περιόρισε την κοινοποίηση ξεχωριστά για κάθε παιχνίδι.",
+  "REGISTERED_GAMES": "Καταχωρημένα παιχνίδια",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Έλεγξε ποιος μπορεί να βλέπει πληροφορίες δραστηριότητας από τα παιχνίδια και τις συνδεδεμένες εφαρμογές που χρησιμοποιώ.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Προστιθέμενα παιχνίδια",
+  "SETTINGS_GAMES_ADD_GAME": "Πρόσθεσέ το!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Τρέχον παιχνίδι",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Ορισμένες πληροφορίες σχετικά με τα παιχνίδια (όπως το είδος ή το εξώφυλλο) παρέχονται από την [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Παίχτηκε για τελευταία φορά **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Δεν βλέπεις το παιχνίδι σου;",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Τώρα παίζει!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Κανένα προστιθέμενο παιχνίδι",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Δεν εντοπίστηκε παιχνίδι",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Εναλλαγή εντοπισμού",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Επαληθευμένο"
+}

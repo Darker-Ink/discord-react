@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "{nameCount, plural, =0 {} one {**{game1}** dâhil olmak üzere} other {**{game1}** ve**{game2}** dâhil olmak üzere}} {also, select, true {de }other {}}oynadığın {count, plural, one {# oyundan} other {# oyunlardan}} etkinlik paylaşabilirsin. Paylaşımı oyun bazında kısıtlayabilirsin.",
+  "REGISTERED_GAMES": "Kayıtlı Oyunlar",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Kullandığım oyunlar ve bağlı uygulamalardan gelen etkinlik bilgilerini kimin görebileceğini kontrol et.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Eklenen Oyunlar",
+  "SETTINGS_GAMES_ADD_GAME": "Ekle!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Güncel Oyun",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Oyunlarla ilgili bazı bilgiler (tür ve kapak görseli gibi) [IGDB]({igdbLink}) tarafından sağlanmıştır.",
+  "SETTINGS_GAMES_LAST_PLAYED": "En son **{when}** oynandı",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Oyununu görmüyor musun?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Şimdi Oynuyor!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Hiç oyun eklenmedi",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Oyun tespit edilemedi",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Tespiti etkinleştir",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Doğrulandı"
+}

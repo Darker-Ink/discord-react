@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Вы {also, select, true {также }other {}}можете делиться активностью из {count, plural, one {# игры} other {# игр}}{nameCount, plural, =0 {} one {, включая **{game1}**} other {, включая **{game1}** и **{game2}**}}. Разрешение на публикацию настраивается отдельно для каждой игры.",
+  "REGISTERED_GAMES": "Зарегистрированные игры",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Выбирайте, кому видна информация об активности в играх и подключённых приложениях.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Добавленные игры",
+  "SETTINGS_GAMES_ADD_GAME": "Добавьте её!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Текущая игра",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Определённая информация об играх (например, жанр или оформление обложки) предоставляется [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Последний запуск **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Нет вашей игры?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Сейчас запущена!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Нет добавленных игр",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Игр не обнаружено",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Переключение обнаружения",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Подтверждена"
+}

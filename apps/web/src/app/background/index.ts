@@ -1,4 +1,5 @@
 import { startCallSounds } from '@/features/call-sounds';
+import { startGames } from '@/features/games';
 import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { startSpelling } from '@/features/page-menus';
 import { startOpeningOutsideLinks } from '@/features/links';
@@ -36,6 +37,7 @@ export const startBackground = () => {
   startSoundboard();
   startStageMusic();
   startTray();
+  startGames();
   startSpelling();
   startOpeningOutsideLinks();
   startWatchingStreaming();

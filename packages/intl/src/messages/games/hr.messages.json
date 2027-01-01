@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Možda {also, select, true {također }other {}}dijeliš aktivnost iz {count, plural, one {# igre} few {# igre} other {# igara}} koje igraš{nameCount, plural, =0 {} one {, uključujući **{game1}**} other {, uključujući **{game1}** i **{game2}**}}. Ograniči dijeljenje prema pojedinačnim igrama.",
+  "REGISTERED_GAMES": "Registrirane igre",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Odredi tko vidi aktivnosti iz igara i povezanih aplikacija koje koristim.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Dodane igre",
+  "SETTINGS_GAMES_ADD_GAME": "Dodaj je!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Trenutačna igra",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Neke informacije o igrama (kao što su žanr ili naslovna ilustracija) pruža [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Zadnji put igrano **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Ne vidiš svoju igru?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Trenutno igram!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Nema dodanih igara",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Nijedna igra nije otkrivena",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Uključi/isključi otkrivanje",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Potvrđeno"
+}

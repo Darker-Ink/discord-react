@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "{count, plural, one {# pelaamasi peli} other {# pelaamaasi peliä}}{nameCount, plural, =0 {} one {, kuten **{game1}**} other {, kuten **{game1}** ja **{game2}**}}, voivat {also, select, true {myös }other {}}jakaa toimintaasi pelissä tilatietonasi. Rajoita jakamista pelikohtaisesti.",
+  "REGISTERED_GAMES": "Rekisteröidyt pelit",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Määritä, ketkä näkevät käyttämiesi pelien ja yhdistämiesi sovellusten toimintatietosi.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Lisätyt pelit",
+  "SETTINGS_GAMES_ADD_GAME": "Lisää se!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Nykyinen peli",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Jotkin tiedot peleistä (kuten peligenre tai kansikuva) ovat peräisin [IGDB:stä]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Viimeksi pelattu **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Etkö näe peliäsi?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Pelissä nyt!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Ei lisättyjä pelejä",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Peliä ei havaittu",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Vaihda tunnistuksen tila",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Vahvistettu"
+}

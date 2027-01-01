@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Puede que {also, select, true {también }other {}}estés compartiendo actividad de {count, plural, one {# juego} other {# juegos}} que juegas{nameCount, plural, =0 {} one {, incluyendo **{game1}**} other {, incluyendo **{game1}** y **{game2}**}}. Restringe la actividad compartida por cada juego.",
+  "REGISTERED_GAMES": "Juegos registrados",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Controlar quién puede ver la información de actividades de juegos y aplicaciones conectadas que utilizo.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Juegos añadidos",
+  "SETTINGS_GAMES_ADD_GAME": "¡Agrégalo!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Juego actual",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Cierta información sobre los juegos (como el género o la portada) es proporcionada por [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Última vez que jugaste: **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "¿No ves tu juego?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "¡Jugando!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "No se añadieron juegos",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "No se detectó ningún juego",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Activar o desactivar detección",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Verificado"
+}

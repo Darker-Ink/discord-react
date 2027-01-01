@@ -16,14 +16,21 @@ const GET_MENU = `[...document.querySelectorAll('[role^="menuitem"]')].map((item
 export const trySpelling = async (send, evaluate) => {
   const mouse = { x: 15, y: 12, button: 'right', clickCount: 1 };
 
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await evaluate(ADD_FIELD);
-  await send('Input.insertText', { text: 'helllo wrold' });
   await wait(PATIENCE);
+
+  // Words are only checked while the user types them.
+  for (const text of 'helllo wrold ') {
+    await send('Input.dispatchKeyEvent', { type: 'char', text });
+  }
+
+  await wait(2000);
 
   await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...mouse });
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouse });
   await wait(1000);
-  console.log('spelling:', await evaluate(GET_MENU));
+  console.log('spelling:', await evaluate('window.field.value'), await evaluate(GET_MENU));
 
   // The pictures are of the login screen.
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });

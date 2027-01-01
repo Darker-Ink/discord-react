@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Du teilst möglicherweise {also, select, true {auch }other {}}Aktivitäten aus {count, plural, one {# Spiel, das} other {# Spielen, die}} du spielst{nameCount, plural, =0 {} one {, einschließlich **{game1}**} other {, einschließlich **{game1}** und **{game2}**}}. Du kannst entscheiden, welche Spiele geteilt werden sollen und welche nicht.",
+  "REGISTERED_GAMES": "Registrierte Spiele",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Festlegen, wer Aktivitätsinformationen aus meinen Spielen und verbundenen Apps sieht.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Hinzugefügte Spiele",
+  "SETTINGS_GAMES_ADD_GAME": "Füge es hinzu!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Aktuelles Spiel",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Einige Informationen über Spiele (wie das Genre oder das Cover-Artwork) werden von [IGDB]({igdbLink}) bereitgestellt.",
+  "SETTINGS_GAMES_LAST_PLAYED": "Zuletzt gespielt **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Siehst du dein Spiel nicht?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Spielt jetzt!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Keine Spiele hinzugefügt",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Kein Spiel erkannt",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Erkennung ein-/ausschalten",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Verifiziert"
+}

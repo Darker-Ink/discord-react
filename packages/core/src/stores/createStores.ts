@@ -81,6 +81,7 @@ import { createScheduledMessagesStore } from './scheduledMessages';
 import { createSearchStore } from './search';
 import { createSessionStore } from './session';
 import { createSoundsStore } from './sounds';
+import { createRunningGameStore } from './runningGame';
 import { createSpotifyStore } from './spotify';
 import { createStageInstancesStore } from './stageInstances';
 import { createSessionsStore } from './sessions';
@@ -157,6 +158,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     streams: createStreamsStore(dispatcher),
     streamSettings: createStreamSettingsStore(dispatcher),
     streamPreviews: createStreamPreviewsStore(dispatcher),
+    runningGame: createRunningGameStore(dispatcher),
     spotify: createSpotifyStore(dispatcher),
     stageInstances: createStageInstancesStore(dispatcher),
     stickerPacks: createStickerPacksStore(dispatcher),

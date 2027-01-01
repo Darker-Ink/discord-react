@@ -1,0 +1,124 @@
+.game {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 40px;
+  margin-bottom: 16px;
+}
+
+.game:last-child {
+  margin-bottom: 0;
+}
+
+.current {
+  width: 100%;
+  padding: 16px;
+  margin: 0;
+  background-color: var(--background-mod-subtle);
+  border-radius: 12px;
+}
+
+.about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.verified {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 22px;
+  color: var(--text-strong);
+  border: 1px solid transparent;
+}
+
+.current .name {
+  color: var(--interactive-text-active);
+}
+
+.badge {
+  position: relative;
+  display: flex;
+  margin-inline-start: 8px;
+}
+
+.check {
+  position: absolute;
+  inset: 0;
+}
+
+.input {
+  width: 240px;
+  padding: 0 4px;
+  margin-inline-start: -5px;
+  background-color: transparent;
+  border-radius: 3px;
+}
+
+.input:hover,
+.input:focus {
+  background-color: var(--background-mod-normal);
+  border-color: hsl(var(--primary-500-hsl) / 30%);
+}
+
+.current .input:hover,
+.current .input:focus {
+  background-color: hsl(var(--green-560-hsl) / 30%);
+  border-color: var(--green-560);
+}
+
+/* Where the program is rolls in from below. */
+.played {
+  position: relative;
+  contain: paint;
+}
+
+.time,
+.path {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.path {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(107%);
+}
+
+.played:hover .path {
+  opacity: 1;
+  transform: none;
+}
+
+.played:hover .time {
+  opacity: 0;
+  transform: translateY(-107%);
+}
+
+:global(.full-motion) .time,
+:global(.full-motion) .path {
+  transition: all 220ms ease;
+}
+
+.more {
+  opacity: 0;
+  transition: opacity 100ms ease-in;
+}
+
+.game:hover .more,
+.game:focus-within .more,
+.more.open {
+  opacity: 1;
+}

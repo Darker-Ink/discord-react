@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "{also, select, true {また、}other {}}{nameCount, plural, =0 {} other {**{game1}**や**{game2}**などの、}}プレイしている{count, number}本のゲームがアクティビティとして共有される設定になっているかもしれません。共有設定はゲームごとに管理できます。",
+  "REGISTERED_GAMES": "登録済みのゲーム",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "プレイ中のゲームや連携済みアプリに由来するアクティビティ情報を表示できるユーザーを管理します。",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "追加済みのゲーム",
+  "SETTINGS_GAMES_ADD_GAME": "追加する！",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "現在のゲーム",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "ゲームに関する一部の情報（ジャンルやカバーアートなど）は[IGDB]({igdbLink})によって提供されています。",
+  "SETTINGS_GAMES_LAST_PLAYED": "最後にプレイした日時：**{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "ゲームが見つかりませんか？",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "プレイ中！",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "ゲームが追加されていません",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "ゲームを検出できません",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "検出切り替え",
+  "SETTINGS_GAMES_VERIFIED_ICON": "認証済み"
+}

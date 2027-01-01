@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "คุณอาจ{also, select, true {กำลัง}other {}}แชร์กิจกรรมจากเกม {count, number} เกมที่คุณเล่น{nameCount, plural, =0 {} =1 { รวมถึง **{game1}** ด้วย} other { รวมถึง **{game1}** และ **{game2}** ด้วย}} คุณสามารถจำกัดการแชร์ได้เป็นรายเกม",
+  "REGISTERED_GAMES": "เกมที่ลงทะเบียน",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "ควบคุมว่าใครสามารถเห็นข้อมูลกิจกรรมจากเกมและแอปที่เชื่อมต่อที่ฉันใช้งาน",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "เพิ่มเกมเรียบร้อย",
+  "SETTINGS_GAMES_ADD_GAME": "เพิ่มเลย!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "เกมปัจจุบัน",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "ข้อมูลบางอย่างเกี่ยวกับเกม (เช่น ประเภทหรือภาพหน้าปก) จัดทำโดย [IGDB]({igdbLink})",
+  "SETTINGS_GAMES_LAST_PLAYED": "เล่นล่าสุด **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "ไม่พบเกมของคุณ?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "กำลังเล่น!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "ไม่พบเกมที่เพิ่ม",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "ไม่พบเกม",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "เปิด/ปิดการตรวจจับ",
+  "SETTINGS_GAMES_VERIFIED_ICON": "ยืนยันแล้ว"
+}

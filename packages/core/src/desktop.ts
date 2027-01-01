@@ -123,6 +123,59 @@ export interface DesktopFiles {
   save: (name: string, content: ArrayBuffer) => Promise<boolean>;
 }
 
+/** A game that the desktop app looks for. */
+export interface KnownGame {
+  /** Discord's. */
+  id: string;
+
+  name: string;
+
+  /** The names of its programs, like `game.exe` or `folder/game.exe`. */
+  executables: string[];
+
+  /** What the program has to be started with. */
+  cmdLine: string | null;
+
+  thirdPartySkus: { distributor: string; id?: string | null; sku?: string | null }[];
+}
+
+/** A program that's open, which may be a game. */
+export interface RunningProgram {
+  pid: number;
+
+  /** Discord's id of the game. Null for other programs. */
+  gameId: string | null;
+
+  name: string;
+  exePath: string;
+  cmdLine: string;
+
+  /** When it was last in front, in milliseconds. */
+  lastFocused: number | null;
+
+  isLauncher: boolean;
+
+  /** It's no game, as far as the module can tell. */
+  isHidden: boolean;
+
+  /** Where the game is from, when it wasn't found by its program. */
+  distributor: string | null;
+}
+
+/** A program that the user wants to be a game. */
+export type AddedProgram = Pick<RunningProgram, 'gameId' | 'name' | 'exePath' | 'cmdLine'>;
+
+/** Finds the games that the user plays. */
+export interface DesktopGames {
+  /** Looks for these every few seconds. In place of the ones from before. */
+  watch: (games: KnownGame[], onChange: (running: RunningProgram[]) => void) => void;
+
+  setAdded: (programs: AddedProgram[]) => void;
+
+  /** All other programs with a window. Null stops it. */
+  watchOthers: (onChange: ((programs: RunningProgram[]) => void) | null) => void;
+}
+
 /** For streamer mode. */
 export interface DesktopStreaming {
   /** Recordings don't show it. Does nothing on Linux. */
@@ -305,6 +358,7 @@ export interface DesktopPasskeys {
 
 export interface DesktopNative {
   voice: NativeVoice | null;
+  games: DesktopGames;
 }
 
 /** `window.desktop` in the Electron app. */

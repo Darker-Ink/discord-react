@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Bạn {also, select, true {cũng }other {}}có thể đang chia sẻ hoạt động từ {count, number} tựa game mà bạn chơi{nameCount, plural, =0 {} =1 {, bao gồm **{game1}**} other {, bao gồm **{game1}** và **{game2}**}}. Hạn chế chia sẻ theo từng trò chơi.",
+  "REGISTERED_GAMES": "Trò chơi đã đăng ký",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Kiểm soát ai sẽ thấy thông tin hoạt động từ các trò chơi và ứng dụng đã kết nối tôi sử dụng.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Trò chơi đã thêm",
+  "SETTINGS_GAMES_ADD_GAME": "Thêm vào!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Trò Chơi Hiện Tại",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Một số thông tin về trò chơi (như thể loại hoặc ảnh bìa) được [IGDB]({igdbLink}) cung cấp.",
+  "SETTINGS_GAMES_LAST_PLAYED": "Chơi lần cuối lúc **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Không thấy trò chơi của bạn?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Đang chơi!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Không có trò chơi nào được thêm",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Không tìm thấy trò chơi nào",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Bật/tắt phát hiện",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Đã được xác định"
+}

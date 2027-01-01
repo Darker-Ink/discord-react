@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Du kan {also, select, true {også }other {}}dele aktivitet fra {count, number} spil du spiller{nameCount, plural, =0 {} one {, herunder **{game1}**} other {, herunder **{game1}** og **{game2}**}}. Begræns deling på spil-for-spil-basis.",
+  "REGISTERED_GAMES": "Registrerede spil",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Kontrollér, hvem der ser aktivitetsinformation fra spil og tilsluttede apps, som jeg bruger.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Tilføjede spil",
+  "SETTINGS_GAMES_ADD_GAME": "Tilføj det!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Nuværende spil",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Nogle spiloplysninger (såsom genre eller omslagskunst) leveres af [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Senest spillet **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Kan du ikke se dit spil?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Spiller nu!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Ingen spil tilføjet",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Ingen spil fundet",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Slå registrering til/fra",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Bekræftet"
+}

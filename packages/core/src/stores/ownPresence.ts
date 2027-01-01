@@ -4,11 +4,12 @@ import { isEqual } from '@core/lib';
 import { getShownActivities } from '@core/presences';
 import { createSpotifyActivity } from '@core/spotify/createSpotifyActivity';
 import type { Activity, Status } from '@core/types';
-import { getCustomStatus } from '@core/userSettings';
+import { getCustomStatus, getUserSetting } from '@core/userSettings';
 import type { AccountState } from './account';
 import { createDerivedStore } from './createDerivedStore';
 import type { CurrentUserState } from './currentUser';
 import type { GuildsState } from './guilds';
+import type { RunningGameState } from './runningGame';
 import type { IdleState } from './idle';
 import { getRemoteActivities, type SessionsState } from './sessions';
 import { getSpotifyPlaying, type SpotifyState } from './spotify';
@@ -33,6 +34,7 @@ interface UsedStores {
   currentUser: StoreApi<CurrentUserState>;
   account: StoreApi<AccountState>;
   spotify: StoreApi<SpotifyState>;
+  runningGame: StoreApi<RunningGameState>;
   userSettings: StoreApi<UserSettingsState>;
   idle: StoreApi<IdleState>;
   sessions: StoreApi<SessionsState>;
@@ -56,6 +58,21 @@ const getMusic = ({ currentUser, account, spotify, idle }: UsedStores) => {
   return playing && connection?.show_activity && idle.getState().idleSince === null
     ? createSpotifyActivity(playing, currentUser.getState().user?.id ?? '', spotify.getState().host?.partyId)
     : null;
+};
+
+const getGame = ({ runningGame, userSettings }: UsedStores): Activity | null => {
+  const { game } = runningGame.getState();
+
+  if (!game || !getUserSetting(userSettings.getState().settings, 'showCurrentGame')) {
+    return null;
+  }
+
+  return {
+    type: ActivityType.Playing,
+    name: game.name,
+    application_id: game.applicationId ?? undefined,
+    timestamps: { start: game.startedAt },
+  };
 };
 
 const isHidden = (status: Status) => status === 'invisible' || status === 'unknown';
@@ -86,7 +103,8 @@ const calculate = (stores: UsedStores): OwnPresenceState => {
 
   const customStatus = isHidden(status) ? null : getCustomStatus(settings, findEmoji);
   const music = isHidden(status) ? null : getMusic(stores);
-  const localActivities = [customStatus, music].filter((activity) => activity !== null);
+  const game = isHidden(status) ? null : getGame(stores);
+  const localActivities = [customStatus, game, music].filter((activity) => activity !== null);
   const remoteActivities = getRemoteActivities(sessions).filter(({ type }) => type !== ActivityType.Custom);
 
   return {
@@ -108,7 +126,7 @@ const NOT_READY: OwnPresenceState = {
 
 export const createOwnPresenceStore = (stores: UsedStores) => {
   return createDerivedStore(
-    [stores.userSettings, stores.idle, stores.sessions, stores.account, stores.spotify],
+    [stores.userSettings, stores.idle, stores.sessions, stores.account, stores.spotify, stores.runningGame],
     NOT_READY,
     (previous) => {
       const next = calculate(stores);

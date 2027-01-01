@@ -18,6 +18,7 @@ import { serverBoostPage } from '@/features/settings/pages/server-boost/serverBo
 import { subscriptionsPage } from '@/features/settings/pages/subscriptions/subscriptionsPage';
 import { systemPage } from '@/features/settings/pages/system/systemPage';
 import { languageAndTimePage } from '@/features/settings/pages/language-and-time/languageAndTimePage';
+import { registeredGamesPage } from '@/features/settings/pages/registered-games/registeredGamesPage';
 import { activityPrivacyPage } from '@/features/settings/pages/activity-privacy/activityPrivacyPage';
 import { connectedAppsPage } from '@/features/settings/pages/connected-apps/connectedAppsPage';
 import { profilesPage } from '@/features/settings/pages/profiles/profilesPage';
@@ -62,7 +63,7 @@ export const createUserSettings = () =>
     section({
       key: 'games_and_apps_section',
       title: t.USER_SETTINGS_GAMES_AND_APPS_SECTION,
-      items: [activityPrivacyPage, connectedAppsPage],
+      items: [registeredGamesPage, activityPrivacyPage, connectedAppsPage],
     }),
 
     section({

@@ -77,3 +77,14 @@ export interface GameAnnouncements {
   channel_id?: string | null;
   messages: Message[];
 }
+
+/** A game that's open on this device. */
+export interface RunningGame {
+  /** Null for programs that Discord doesn't know. */
+  applicationId: string | null;
+
+  name: string;
+
+  /** In milliseconds. */
+  startedAt: number;
+}

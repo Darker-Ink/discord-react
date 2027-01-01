@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "您可能也分享了動態，上面顯示您遊玩了 {count, number} 款遊戲。可根據不同遊戲限制分享設定。",
+  "REGISTERED_GAMES": "已註冊遊戲",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "控制哪些使用者能查看我在遊戲和已連接應用程式中的活動資訊。",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "已加入的遊戲",
+  "SETTINGS_GAMES_ADD_GAME": "新增它！",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "目前的遊戲",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "部分遊戲相關資訊 (例如類型或封面) 由 [IGDB]({igdbLink}) 提供。",
+  "SETTINGS_GAMES_LAST_PLAYED": "最後遊玩 **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "沒有看到您的遊戲？",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "正在遊玩中！",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "沒有已加入的遊戲",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "沒有遊戲被偵測到",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "開關偵測功能",
+  "SETTINGS_GAMES_VERIFIED_ICON": "已驗證"
+}

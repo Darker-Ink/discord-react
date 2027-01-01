@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Lehetséges {also, select, true {továbbá, hogy }other {}}tevékenységeket osztasz meg {count, number} játékból, {nameCount, plural, =0 {} one {, többek között a(z) **{game1}**} other {, többek között a(z) **{game1}** és a(z) **{game2}**}} játékból. Játékonként korlátozhatod a megosztást.",
+  "REGISTERED_GAMES": "Regisztrált játékok",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Szabályozom, ki látja az általam használt játékokból és hozzákapcsolt alkalmazásokból származó tevékenységadatokat.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Hozzáadott játékok",
+  "SETTINGS_GAMES_ADD_GAME": "Add hozzá!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Jelenlegi játék",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Néhány, játékokkal kapcsolatos információt (például a műfajt vagy a borítóképet) az [IGDB]({igdbLink}) szolgáltat.",
+  "SETTINGS_GAMES_LAST_PLAYED": "Utoljára játszott: **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Nem látod itt a játékod?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Éppen fut!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Nincs hozzáadott játék",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Nincs észlelt játék",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Be-/kikapcsolás észlelése",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Hitelesítve"
+}

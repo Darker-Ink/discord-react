@@ -26,6 +26,14 @@ export const serveText = () => {
     });
   });
 
+  session.defaultSession.on('spellcheck-dictionary-download-success', (_event, language) => {
+    console.log(`Downloaded the dictionary for ${language}`);
+  });
+
+  session.defaultSession.on('spellcheck-dictionary-download-failure', (_event, language) => {
+    console.error(`Couldn't download the dictionary for ${language}`);
+  });
+
   listen(TEXT_CHANNELS.correct, (_event, word) => {
     if (typeof word === 'string') {
       getContents()?.replaceMisspelling(word);

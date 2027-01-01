@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "हो सकता है कि आप अपने खेले गए {count, plural, one {# गेम} other {# गेम्स}} की {also, select, true {भी }other {}} एक्टिविटी शेयर कर रहे होंगे {nameCount, plural, =0 {} one {, जिनमें **{game1}**} other {, **{game1}** और **{game2}**}} गेम शामिल हैं. हरेक गेम के हिसाब से शेयर करने को लिमिट करें.",
+  "REGISTERED_GAMES": "रज़िस्टर्ड गेम्स",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "कंट्रोल करें कि मेरे द्वारा इस्तेमाल किए जाने वाले गेम और कनेक्टेड ऐप्स की एक्टिविटी की जानकारी कौन देखता है.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "गेम ऐड किए गए",
+  "SETTINGS_GAMES_ADD_GAME": "इसे ऐड करें!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "मौजूदा गेम",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "गेम के बारे में कुछ जानकारी (जैसे जॉनर या कवर आर्ट) [IGDB]({igdbLink}) द्वारा दी जाती है.",
+  "SETTINGS_GAMES_LAST_PLAYED": "आखिरी बार **{when}** प्ले किया गया",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "आपके गेम नहीं देख रहे हैं?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "अब प्ले हो रहा है!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "कोई गेम ऐड नहीं किया गया",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "किसी गेम का पता नहीं लगा",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "डिटेक्ट करने के लिए टॉगल करें",
+  "SETTINGS_GAMES_VERIFIED_ICON": "वेरीफाई किया गया"
+}

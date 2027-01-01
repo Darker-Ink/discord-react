@@ -3,6 +3,8 @@ import { dirname, join } from 'node:path';
 import { readModulesArgument } from '@desktop/nativeModules/argument';
 import { loadModule } from '@desktop/nativeModules/loadModule';
 import { bridge } from './bridge';
+import { createGames } from './games/createGames';
+import type { GameFinder } from './games/module';
 import { createShortcuts, type InputListener } from './shortcuts/createShortcuts';
 import { createVoice } from './voice/createVoice';
 import type { ProcessFinder } from './voice/desktopSource';
@@ -11,12 +13,12 @@ import type { VoiceModule } from './voice/module';
 /** Where the voice module keeps its own files. It's next to the folder of the modules, which is cleaned up. */
 const getDataFolder = () => join(dirname(readModulesArgument().discord_voice ?? ''), '..', 'voice-data');
 
-type Utils = ProcessFinder & InputListener;
+type Utils = ProcessFinder & InputListener & GameFinder;
 
 let utils: Utils | null | undefined;
 
 /**
- * What finds the program behind a window, and hears keys in other apps. It isn't loaded before it's needed, as a Mac then
+ * What finds running programs, and hears keys in other apps. It isn't loaded before it's needed, as a Mac then
  * asks the user whether the app may hear them.
  */
 const getUtils = () => {
@@ -42,5 +44,5 @@ const createNativeVoice = () => {
 contextBridge.exposeInMainWorld('desktop', {
   ...bridge,
   shortcuts: createShortcuts(getUtils, bridge.shortcuts),
-  native: { voice: createNativeVoice() },
+  native: { voice: createNativeVoice(), games: createGames(getUtils) },
 });

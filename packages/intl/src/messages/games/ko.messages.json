@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "{also, select, true {또한 회원님이 플레이하는 }other {}}{count, number}개 게임의 활동을 공유할 수 있어요. {nameCount, plural, =0 {} other { 등의 게임, **{game1}** 및**{game2}**}} 등의 게임이 포함될 수 있어요. 게임별로 공유 범위를 제한할 수 있어요.",
+  "REGISTERED_GAMES": "등록된 게임",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "내가 사용하는 게임 및 연결된 앱의 활동 정보를 볼 수 있는 사람을 설정해요.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "추가된 게임",
+  "SETTINGS_GAMES_ADD_GAME": "직접 추가해 보세요!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "현재 게임",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "게임에 대한 일부 정보(예: 장르 또는 커버 아트)는 [IGDB]({igdbLink})에서 제공해요.",
+  "SETTINGS_GAMES_LAST_PLAYED": "마지막 플레이 시간: **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "게임을 찾을 수 없나요?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "플레이 중!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "추가한 게임 없음",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "감지된 게임 없음",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "감지 전환",
+  "SETTINGS_GAMES_VERIFIED_ICON": "인증됨"
+}

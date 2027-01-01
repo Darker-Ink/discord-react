@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Můžeš {also, select, true {také }other {}}sdílet aktivitu {count, plural, one {z # hry, kterou hraješ} few {ze # her, které hraješ} other {z # her, které hraješ}}{nameCount, plural, =0 {} one {, včetně **{game1}**} other {, včetně **{game1}** a **{game2}**}}. Pro jednotlivé hry můžeš nastavit různá omezení sdílení.",
+  "REGISTERED_GAMES": "Registrované hry",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Kontrolovat, kdo uvidí informace o aktivitě z her a propojených aplikací, které používám.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Přidané hry",
+  "SETTINGS_GAMES_ADD_GAME": "Přidej ji!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Aktuální hra",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Některé informace o hrách (jako například žánr nebo titulní obrázek) poskytuje [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Naposledy hráno **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Nevidíš svoji hru?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Právě hraje!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Žádné hry nebyly přidány",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Nebyla nalezena žádná hra",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Přepnout detekci",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Ověřeno"
+}

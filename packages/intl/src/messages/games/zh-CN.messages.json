@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "您可能{also, select, true {也}other {}}在分享您游玩的 {count, number} 款游戏的动态{nameCount, plural, =0 {} other {，包括《**{game1}**》和《**{game2}**》}}。按单个游戏分别管控信息分享权限。",
+  "REGISTERED_GAMES": "注册游戏",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "管控他人查看我玩过的游戏及关联 APP 的动态信息权限。",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "已添加的游戏",
+  "SETTINGS_GAMES_ADD_GAME": "添加一个！",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "当前游戏",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "部分游戏的信息（如类型或封面艺术等）是由 [IGDB]({igdbLink}) 提供的。",
+  "SETTINGS_GAMES_LAST_PLAYED": "上次游玩 **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "没有看到您的游戏?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "正在游戏中！",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "没有添加任何游戏",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "没有检测到任何游戏",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "切换 Discord 动态检测",
+  "SETTINGS_GAMES_VERIFIED_ICON": "已验证"
+}

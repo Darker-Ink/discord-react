@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Ви {also, select, true {також }other {}}можете ділитися активністю з {count, plural, one {# гри} other {# ігор}}, у які граєте{nameCount, plural, =0 {} one {, зокрема з **{game1}**} other {, включно з **{game1}** і **{game2}**}}. Обмежте поширення активності для кожної гри окремо.",
+  "REGISTERED_GAMES": "Зареєстровані ігри",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Керуйте тим, хто бачить інформацію про активність в іграх і під'єднаних програмах.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Додані ігри",
+  "SETTINGS_GAMES_ADD_GAME": "Додай її!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Поточна гра",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Певна інформація про ігри (наприклад, жанр або оформлення обкладинки) надається [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Востаннє грав **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Не бачиш свою гру?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Зараз грає!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Немає доданих ігор",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Жодної гри не виявлено",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Перемкнення виявлення",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Підтверджена"
+}

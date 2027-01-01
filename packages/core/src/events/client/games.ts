@@ -1,5 +1,5 @@
 import type { Loadable } from '@core/lib';
-import type { Game, GameAnnouncements, GameSearchResult, LibraryEntry } from '@core/types';
+import type { Game, GameAnnouncements, GameSearchResult, LibraryEntry, RunningGame } from '@core/types';
 
 export interface GameClientEvents {
   GAMES_LOADING: { gameIds: string[] };
@@ -13,6 +13,9 @@ export interface GameClientEvents {
   GAME_SEARCH_CHANGE: { query: string; results: Loadable<GameSearchResult[]> };
 
   GAME_ANNOUNCEMENTS_CHANGE: { gameId: string; announcements: Loadable<GameAnnouncements> };
+
+  /** What the user plays on this device now. */
+  RUNNING_GAME_CHANGE: { game: RunningGame | null };
 
   LIBRARY_CHANGE: { library: Loadable<LibraryEntry[]> };
 

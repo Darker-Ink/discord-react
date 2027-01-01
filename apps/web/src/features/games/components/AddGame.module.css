@@ -1,0 +1,26 @@
+.hint {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 300px;
+  padding: var(--space-8);
+  background-color: var(--background-surface-higher);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+  justify-content: flex-end;
+}

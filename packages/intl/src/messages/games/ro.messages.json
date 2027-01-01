@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Este posibil să partajezi activitatea {also, select, true {și }other {}}din {count, plural, one {# joc pe care-l joci} other {# jocuri pe care le joci}}{nameCount, plural, =0 {} one {, inclusiv **{game1}**} other {, inclusiv **{game1}** și **{game2}**}}. Restricționează partajarea în funcție de joc.",
+  "REGISTERED_GAMES": "Jocuri înregistrate",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Gestionează cine poate vedea informații despre activitatea mea din jocuri și aplicațiile conectate pe care le folosesc.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Jocuri adăugate",
+  "SETTINGS_GAMES_ADD_GAME": "Adaugă-l!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Jocul curent",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Unele informații despre jocuri (cum ar fi genul sau grafica) sunt furnizate de [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Jucat ultima dată **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Nu îți vezi jocul?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Joci acum!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Niciun joc adăugat",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Niciun joc detectat",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Comută detectarea",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Verificat"
+}

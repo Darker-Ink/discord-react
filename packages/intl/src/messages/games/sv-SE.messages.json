@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Du kan {also, select, true {också }other {}}dela aktivitet från {count, number} spel du spelar{nameCount, plural, =0 {} one {, inklusive **{game1}**} other {, inklusive **{game1}** och **{game2}**}}. Begränsa delning per spel.",
+  "REGISTERED_GAMES": "Registrerade spel",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Kontrollera vem som ser aktivitetsinformation från spel och anslutna appar jag använder.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Tillagda spel",
+  "SETTINGS_GAMES_ADD_GAME": "Lägg till det!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Nuvarande spel",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Viss information om spel (t.ex. genre eller omslagskonst) ges av [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Senast spelat **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Syns inte ditt spel?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Spelar nu!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Inga spel tillagda",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Inget spel hittat",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Växla identifiering",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Verifierat"
+}

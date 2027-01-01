@@ -1,7 +1,7 @@
 import { HOUR, Routes, SECOND } from '@core/constants';
 import { HIDDEN_GAME_IDS, isHopelessQuery, toGameQuery } from '@core/games';
-import { chunk } from '@core/lib';
-import type { Game, GameSearchResult } from '@core/types';
+import { chunk, isEqual } from '@core/lib';
+import type { Game, GameSearchResult, RunningGame } from '@core/types';
 import type { ActionContext } from './context';
 import { createLoader } from './createLoader';
 
@@ -82,6 +82,16 @@ export const createGameActions = (context: ActionContext) => {
       wanted.forEach((id) => batch?.ids.add(id));
 
       return batch.done;
+    },
+
+    /** Programs that aren't games, although they look like ones. The patterns are regular expressions. */
+    loadExclusions: () => rest.get<{ executables?: string[]; patterns?: string[] }>(Routes.games.exclusions),
+
+    /** What the user plays on this device. Others see it, if the user wants that. */
+    setRunning: (game: RunningGame | null) => {
+      if (!isEqual(game, stores.runningGame.getState().game)) {
+        dispatcher.dispatch('RUNNING_GAME_CHANGE', { game });
+      }
     },
 
     /** Finds games by name. Wait a moment after the last letter. It gives null when it failed. */

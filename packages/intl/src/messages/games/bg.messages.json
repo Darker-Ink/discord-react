@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "Може {also, select, true {също така }other {}}да споделяш дейности от {count, plural, one {# игра} other {# игри}}, която/които играеш{nameCount, plural, =0 {} one {, включително и **{game1}**} other {, включително и **{game1}** и **{game2}**}}. Ограничи споделянето само до конкретни игри.",
+  "REGISTERED_GAMES": "Регистрирани игри",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Определяй кой вижда информация за дейността от игри и свързани приложения, които използвам.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Добавени игри",
+  "SETTINGS_GAMES_ADD_GAME": "Добави я!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Текуща игра",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Малко информация за игрите (като жанр или обложка) е предоставена от [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Последно игра **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Не виждаш играта си?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Сега играеш!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Няма добавени игри",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Не е открита игра",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Превключване на отчитането",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Потвърдено"
+}

@@ -1,0 +1,16 @@
+{
+  "PRIVACY_TO_REGISTERED_GAMES_NAVIGATOR_SUBTITLE": "{also, select, true {Taip pat gali }other {Gali }}bendrinti veiklą iš {count, plural, one {# žaidimo} other {# žaidimų{nameCount, plural, =0 {} one {, įskaitant **{game1}**} other {, įskaitant **{game1}** ir **{game2}**}}}}. Apribok bendrinimą konkrečių žaidimų veikla.",
+  "REGISTERED_GAMES": "Registruoti žaidimai",
+  "REGISTERED_GAMES_TO_ACTIVITY_PRIVACY_NAVIGATOR_SUBTITLE": "Valdyti, kas mato mano žaidimų ir susietų programėlių veiklos informaciją.",
+  "SETTINGS_GAMES_ADDED_GAMES_LABEL": "Pridėti Žaidimai",
+  "SETTINGS_GAMES_ADD_GAME": "Pridėti!",
+  "SETTINGS_GAMES_CURRENT_GAME_LABEL": "Dabartinis žaidimas",
+  "SETTINGS_GAMES_IGDB_ATTRIBUTION": "Tam tikrą informaciją apie žaidimus (pvz., žanrą ar viršelį) teikia [IGDB]({igdbLink}).",
+  "SETTINGS_GAMES_LAST_PLAYED": "Paskutinį kartą žaista **{when}**",
+  "SETTINGS_GAMES_NOT_SEEING_GAME": "Nematote savo žaidimo?",
+  "SETTINGS_GAMES_NOW_PLAYING_STATE": "Dabar žaidžiama!",
+  "SETTINGS_GAMES_NO_GAMES_HEADER": "Nėra pridėtų žaidimų",
+  "SETTINGS_GAMES_NO_GAME_DETECTED": "Neaptiktas joks žaidimas",
+  "SETTINGS_GAMES_TOGGLE_DETECTION": "Įjungti aptikimą",
+  "SETTINGS_GAMES_VERIFIED_ICON": "Patvirtinta"
+}

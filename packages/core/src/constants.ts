@@ -852,6 +852,9 @@ export const Routes = {
     all: '/games',
     autocomplete: '/games/autocomplete',
 
+    /** Programs that aren't games. */
+    exclusions: '/games/detectable/exclusions',
+
     /** Messages from the announcement channel of its own server. */
     announcements: (gameId: string) => route`/games/${gameId}/announcements`,
   },
