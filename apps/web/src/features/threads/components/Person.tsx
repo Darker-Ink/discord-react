@@ -21,7 +21,7 @@ export const Person = ({ user, guildId, label }: PersonProps) => {
   const resolver = createResolver(useResolvers(guildId), null);
   const { nick, colorString } = getMessageAuthor(user, resolver, useMember(guildId, user.id));
 
-  useEffect(() => client.guilds.requestMembers(guildId, [user.id]), [guildId, user.id]);
+  useEffect(() => client.members.request(guildId, [user.id]), [guildId, user.id]);
 
   return (
     <>

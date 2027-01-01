@@ -6,6 +6,7 @@ import { createGuildListActions } from './guildList';
 import { createGuildActions } from './guilds';
 import { createIdleActions } from './idle';
 import { createInteractionActions } from './interactions';
+import { createMemberActions } from './members';
 import { createMessageActions } from './messages';
 import { createRelationshipActions } from './relationships';
 import { createSettingsActions } from './settings';
@@ -43,6 +44,7 @@ export const createActions = (context: ActionContext) => {
   return {
     account: createAccountActions(context),
     auth: createAuthActions(context),
+    members: createMemberActions(context),
     messages: createMessageActions(context, uploader),
     uploads: createUploadActions(context, uploader),
     channels: createChannelActions(context),

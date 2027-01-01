@@ -2,10 +2,13 @@ import { isEqual } from '@core/lib';
 import type { PartialUser, User } from '@core/types';
 import { createEventStore } from './createEventStore';
 import { getListMembers } from './listMembers';
+import { getMessageUsers } from './messagePeople';
 
 export interface UsersState {
   users: Record<string, User>;
 }
+
+const getMemberUsers = (members: { user?: User }[]) => members.map(({ user }) => user);
 
 const isUser = (user: PartialUser): user is User => user.username !== undefined;
 
@@ -57,17 +60,21 @@ export const createUsersStore = createEventStore<UsersState>({
     GUILD_MEMBER_ADD: (state, { user }) => mergeUsers(state, [user]),
     GUILD_MEMBER_UPDATE: (state, { user }) => mergeUsers(state, [user]),
 
-    GUILD_MEMBERS_CHUNK: (state, { members }) => {
+    GUILD_MEMBERS_CHUNK: (state, { members }) => mergeUsers(state, getMemberUsers(members)),
+    MEMBERS_LOADED: (state, { members }) => mergeUsers(state, getMemberUsers(members)),
+    GUILD_MEMBER_LIST_UPDATE: (state, { ops }) => mergeUsers(state, getMemberUsers(getListMembers(ops))),
+
+    THREAD_MEMBER_LIST_UPDATE: (state, { members }) => {
       return mergeUsers(
         state,
-        members.map(({ user }) => user),
+        members.map(({ member }) => member?.user),
       );
     },
 
-    GUILD_MEMBER_LIST_UPDATE: (state, { ops }) => {
+    THREAD_MEMBERS_UPDATE: (state, { added_members: added = [] }) => {
       return mergeUsers(
         state,
-        getListMembers(ops).map(({ user }) => user),
+        added.map(({ member }) => member?.user),
       );
     },
 
@@ -75,20 +82,9 @@ export const createUsersStore = createEventStore<UsersState>({
     CHANNEL_RECIPIENT_ADD: (state, { user }) => mergeUsers(state, [user]),
     TYPING_START: (state, { member }) => mergeUsers(state, [member?.user]),
 
-    MESSAGE_CREATE: (state, { author, mentions, webhook_id: webhookId }) => {
-      return mergeUsers(state, webhookId ? mentions : [author, ...mentions]);
-    },
-
+    MESSAGE_CREATE: (state, message) => mergeUsers(state, getMessageUsers(message)),
+    MESSAGES_LOADED: (state, { messages }) => mergeUsers(state, messages.flatMap(getMessageUsers)),
     REACTORS_LOADED: (state, { users }) => mergeUsers(state, users),
-
-    MESSAGES_LOADED: (state, { messages }) => {
-      return mergeUsers(
-        state,
-        messages.flatMap(({ author, mentions, webhook_id: webhookId }) =>
-          webhookId ? mentions : [author, ...mentions],
-        ),
-      );
-    },
 
     VOICE_STATE_UPDATE_BATCH: (state, { voice_states: voiceStates }) => {
       return mergeUsers(
@@ -97,12 +93,7 @@ export const createUsersStore = createEventStore<UsersState>({
       );
     },
 
-    PASSIVE_UPDATE_V2: (state, { updated_members: members = [] }) => {
-      return mergeUsers(
-        state,
-        members.map(({ user }) => user),
-      );
-    },
+    PASSIVE_UPDATE_V2: (state, { updated_members: members = [] }) => mergeUsers(state, getMemberUsers(members)),
 
     LOGOUT: () => ({ users: {} }),
   },

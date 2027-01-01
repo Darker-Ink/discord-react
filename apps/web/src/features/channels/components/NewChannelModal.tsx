@@ -23,7 +23,7 @@ export const NewChannelModal = ({ guild, ...props }: NewChannelModalProps) => {
       guild={guild}
       roles={roles}
       members={members}
-      onSearchMembers={(query) => client.guilds.searchMembers(guild.id, query)}
+      onSearchMembers={(query) => client.members.find([guild.id], query)}
       onCreated={({ id, type }) => {
         if (isTextLike(type)) {
           void openNewChannel(guild.id, id);

@@ -1,5 +1,6 @@
 import type { ConnectionState } from '@core/gateway';
 import type { Profile, ProfileMetadata } from '@core/types';
+import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
 import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
@@ -9,7 +10,7 @@ import type { GatewayEvents } from './gatewayEvents';
 export type LogoutReason = 'user' | 'invalid-token';
 
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
-export interface ClientEvents extends SettingsClientEvents, MessageClientEvents {
+export interface ClientEvents extends MemberClientEvents, MessageClientEvents, SettingsClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 
@@ -20,11 +21,6 @@ export interface ClientEvents extends SettingsClientEvents, MessageClientEvents 
 
   /** Shows a server the way someone with only these roles sees it. Null goes back to the user's own. */
   VIEWED_ROLES_CHANGE: { guildId: string; roleIds: string[] | null };
-
-  /** When the user was last here. Null when they're back. */
-  IDLE_CHANGE: { idleSince: number | null };
-
-  AFK_CHANGE: { isAfk: boolean };
 
   /** Without a server when it wasn't opened in one. */
   PROFILE_LOADED: { userId: string; guildId: string | null; profile: Profile };

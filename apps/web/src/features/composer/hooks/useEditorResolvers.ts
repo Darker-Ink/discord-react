@@ -2,11 +2,11 @@ import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord-
 import type { EditorCustomEmoji, EditorResolvers, EmojiPickerGuild } from 'discord-mana';
 import { useMemo } from 'react';
 import { getMentionableUsers, searchChannels, searchRoles, searchUsers } from '@/features/composer/lib/searchMentions';
-import { requestMatchingMembers } from '@/features/composer/lib/requestMatchingMembers';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useResolvers } from '@/shared/hooks/useResolvers';
+import { client } from '@/shared/lib/client';
 
 const normalize = (name: string) => name.toLowerCase().replaceAll('_', '');
 
@@ -40,8 +40,8 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
       canMentionEveryone: () => canMentionEveryone,
 
       searchUsers: (query) => {
-        if (guild) {
-          requestMatchingMembers(guild, query);
+        if (guild && query) {
+          client.members.find([guild.id], query);
         }
 
         return searchUsers(query, { channel, source, guild });

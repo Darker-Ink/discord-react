@@ -1,9 +1,10 @@
-import { createStore, type StoreApi } from 'zustand/vanilla';
+import type { StoreApi } from 'zustand/vanilla';
 import { ActivityType } from '@core/constants';
 import { isEqual } from '@core/lib';
 import { getShownActivities } from '@core/presences';
 import type { Activity, Status } from '@core/types';
 import { getCustomStatus } from '@core/userSettings';
+import { createDerivedStore } from './createDerivedStore';
 import type { GuildsState } from './guilds';
 import type { IdleState } from './idle';
 import { getRemoteActivities, type SessionsState } from './sessions';
@@ -76,26 +77,18 @@ const calculate = (stores: UsedStores): OwnPresenceState => {
   };
 };
 
-/** Follows the other stores. It changes together with them, so there's nothing in between to send. */
-export const createOwnPresenceStore = (stores: UsedStores): StoreApi<OwnPresenceState> => {
-  const store = createStore(() => calculate(stores));
+const NOT_READY: OwnPresenceState = {
+  status: 'unknown',
+  activities: [],
+  localActivities: [],
+  idleSince: null,
+  isAfk: false,
+};
 
-  const update = () => {
+export const createOwnPresenceStore = (stores: UsedStores) => {
+  return createDerivedStore([stores.userSettings, stores.idle, stores.sessions], NOT_READY, (previous) => {
     const next = calculate(stores);
 
-    if (!isEqual(next, store.getState())) {
-      store.setState(next);
-    }
-  };
-
-  stores.userSettings.subscribe(({ settings }, { settings: previous }) => {
-    if (settings?.status !== previous?.status) {
-      update();
-    }
+    return isEqual(next, previous) ? previous : next;
   });
-
-  stores.idle.subscribe(update);
-  stores.sessions.subscribe(update);
-
-  return store;
 };

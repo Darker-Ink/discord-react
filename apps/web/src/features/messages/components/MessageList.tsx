@@ -10,7 +10,6 @@ import { MessageContext, type MessageContextValue } from '@/features/messages/ho
 import { useMessageScroll } from '@/features/messages/hooks/useMessageScroll';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { useReading } from '@/features/messages/hooks/useReading';
-import { useRequestMembers } from '@/features/messages/hooks/useRequestMembers';
 import { useStream } from '@/features/messages/hooks/useStream';
 import { useUnreadCount } from '@/features/messages/hooks/useUnreadCount';
 import { useUnreadMarker } from '@/features/messages/hooks/useUnreadMarker';
@@ -46,8 +45,6 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
   const unread = useUnreadCount(channel, history, userId);
   const items = useStream({ history, viewerId: userId, markerId });
   const actions = useNavigation(channelId, jumpTo);
-
-  useRequestMembers(guildId, history.messages);
 
   /** The address can have a message in it, which isn't what the user is looking at anymore. */
   const goToPresent = useCallback(() => {

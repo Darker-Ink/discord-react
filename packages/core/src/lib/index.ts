@@ -1,5 +1,6 @@
 export * from './base64';
 export * from './channelTypes';
+export * from './chunk';
 export * from './editable';
 export * from './names';
 export * from './limitCalls';

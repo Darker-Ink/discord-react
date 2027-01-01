@@ -1,12 +1,10 @@
-import { GuildSettingsFlags, NotificationLevel, Opcode, Routes } from '@core/constants';
+import { GuildSettingsFlags, NotificationLevel, Routes } from '@core/constants';
+import { chunk } from '@core/lib';
 import { getOverride } from '@core/unreads';
 import type { ChannelOverride, GuildSettings } from '@core/types';
 import type { ActionContext } from './context';
 import { createMute } from './createMute';
 
-const MAX_REQUESTED_MEMBERS = 100;
-const REQUEST_DELAY = 50;
-const MAX_FOUND_MEMBERS = 10;
 const MAX_READ_STATES = 100;
 
 const keyByChannel = (overrides: ChannelOverride[]) => {
@@ -32,31 +30,7 @@ const createDefaultOverride = (channelId: string): ChannelOverride => ({
   mute_config: null,
 });
 
-export const createGuildActions = ({ rest, gateway, dispatcher, stores }: ActionContext) => {
-  /** User ids by server, until the next request goes out. */
-  const wantedMembers = new Map<string, Set<string>>();
-
-  /** Asked for before. Some of them left the server, so they never arrive. */
-  const requestedMembers = new Set<string>();
-
-  let requestTimer: ReturnType<typeof setTimeout> | undefined;
-
-  const sendRequests = () => {
-    for (const [guildId, userIds] of wantedMembers) {
-      const ids = [...userIds];
-
-      for (let start = 0; start < ids.length; start += MAX_REQUESTED_MEMBERS) {
-        gateway.send(Opcode.RequestGuildMembers, {
-          guild_id: [guildId],
-          user_ids: ids.slice(start, start + MAX_REQUESTED_MEMBERS),
-          presences: false,
-        });
-      }
-    }
-
-    wantedMembers.clear();
-  };
-
+export const createGuildActions = ({ rest, dispatcher, stores }: ActionContext) => {
   const getSettings = (guildId: string) => {
     return stores.guildSettings.getState().settings[guildId] ?? createDefaultSettings(guildId);
   };
@@ -96,41 +70,7 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
     return updateSettings(guildId, {}, overrides);
   };
 
-  // A new session doesn't know what was asked for.
-  dispatcher.subscribe('READY', () => requestedMembers.clear());
-
   return {
-    /** Gets members the client doesn't have, for their names and colors. Calls close together become one request. */
-    requestMembers: (guildId: string, userIds: string[]) => {
-      const known = stores.members.getState().members[guildId] ?? {};
-      const missing = userIds.filter((id) => !(id in known) && !requestedMembers.has(`${guildId}:${id}`));
-
-      if (missing.length === 0) {
-        return;
-      }
-
-      const wanted = wantedMembers.get(guildId) ?? new Set();
-
-      for (const id of missing) {
-        wanted.add(id);
-        requestedMembers.add(`${guildId}:${id}`);
-      }
-
-      wantedMembers.set(guildId, wanted);
-      clearTimeout(requestTimer);
-      requestTimer = setTimeout(sendRequests, REQUEST_DELAY);
-    },
-
-    /** Gets members with a name that starts with `query`. They arrive in the members store. */
-    searchMembers: (guildId: string, query: string) => {
-      gateway.send(Opcode.RequestGuildMembers, {
-        guild_id: [guildId],
-        query,
-        limit: MAX_FOUND_MEMBERS,
-        presences: true,
-      });
-    },
-
     setMuted: (guildId: string, muted: boolean, duration: number | null = null) => {
       return updateSettings(guildId, createMute(muted, duration));
     },
@@ -183,11 +123,9 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
         dispatcher.dispatch('MESSAGE_ACK', { channel_id: channelId, message_id: messageId });
       }
 
-      for (let start = 0; start < readStates.length; start += MAX_READ_STATES) {
-        const chunk = readStates.slice(start, start + MAX_READ_STATES);
-
+      for (const part of chunk(readStates, MAX_READ_STATES)) {
         // If it fails, the next one that works covers it.
-        await rest.post(Routes.readStates.bulk, { body: { read_states: chunk } }).catch(() => undefined);
+        await rest.post(Routes.readStates.bulk, { body: { read_states: part } }).catch(() => undefined);
       }
     },
   };

@@ -25,6 +25,14 @@ export interface MemberEvents {
     nonce?: string;
   };
 
+  /** How many people can see the channel, and how many of them are online. */
+  CHANNEL_MEMBER_COUNT_UPDATE: {
+    guild_id: string;
+    channel_id: string;
+    member_count: number | null;
+    presence_count: number | null;
+  };
+
   GUILD_MEMBER_LIST_UPDATE: {
     guild_id: string;
     id: string;
