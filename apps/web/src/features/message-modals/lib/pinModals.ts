@@ -39,25 +39,21 @@ interface PinFailedProps {
   /** The API's error code. */
   code?: number;
 
-  /** What the API said about it. */
-  message?: string;
+  /** What to say about codes without a text of their own. */
+  message: string;
 }
 
 const describePinError = ({ channel, code, message }: PinFailedProps) => {
-  const genericError = intl.string(t.ERROR_OCCURRED_TRY_AGAIN);
+  const known = code === undefined ? undefined : ERRORS[code];
 
-  if (code === undefined) {
-    return { title: intl.string(t.ERROR), subtitle: genericError };
+  if (known) {
+    return { title: intl.string(known.title), subtitle: intl.string(known.subtitle) };
   }
 
   const title = intl.string(t.PIN_MESSAGE_TOO_MANY_TITLE);
 
   if (code !== RESTJSONErrorCodes.MaximumNumberOfPinsReachedForTheChannel) {
-    const error = ERRORS[code];
-
-    return error
-      ? { title: intl.string(error.title), subtitle: intl.string(error.subtitle) }
-      : { title, subtitle: message ?? genericError };
+    return { title, subtitle: message };
   }
 
   return {
