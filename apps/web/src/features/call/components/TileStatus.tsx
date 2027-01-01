@@ -1,6 +1,7 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { CircleErrorIcon, Tooltip } from 'discord-mana';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useHasTrouble } from '@/shared/hooks/useHasTrouble';
 import type { TileParticipant } from '@/features/call/lib/types';
 import { useIsIdle } from '@/features/call/lib/idle';
@@ -30,12 +31,14 @@ const ConnectionWarning = ({ channelId, userId }: { channelId: string; userId: s
 /** The upper corner of a tile. A large stream says it in the header instead. */
 export const TileStatus = ({ participant, channel, width, isFocused }: TileStatusProps) => {
   const isIdle = useIsIdle();
+  const state = useClientStore('streams', ({ streams }) => streams[participant.id]?.state);
+  const isLive = state !== 'failed' && state !== 'ended';
 
   return (
     <div className={styles.status}>
       {participant.kind === 'user' && <ConnectionWarning channelId={channel.id} userId={participant.userId} />}
 
-      {participant.kind === 'stream' && participant.isOpen && !isFocused && (
+      {participant.kind === 'stream' && participant.isOpen && isLive && !isFocused && (
         <LiveBadge stream={participant} hasQuality={width > TILE_WIDTHS.compact && !isIdle} />
       )}
     </div>

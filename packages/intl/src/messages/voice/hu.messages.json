@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Ajaj, nem észlelünk kamerát.",
   "CAMERA_OFF": "Kamera kikapcsolása",
   "CAMERA_ON": "Kamera bekapcsolása",
+  "CAMERA_PREVIEW_MENU_ITEM": "Kamera előnézete",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Készen állsz a videocsevegésre?",
   "CAMERA_UNAVAILABLE": "A kamera nem elérhető",
   "CONNECTED_ON_ANOTHER_CLIENT": "Csatlakozás másik klienshez",
   "CONNECTION_STATUS_AUTHENTICATING": "Hitelesítés",

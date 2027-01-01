@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Упс, ми не знайшли жодної камери.",
   "CAMERA_OFF": "Вимкнути камеру",
   "CAMERA_ON": "Увімкнути камеру",
+  "CAMERA_PREVIEW_MENU_ITEM": "Попередній перегляд камери",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Готовий до відеочату?",
   "CAMERA_UNAVAILABLE": "Камера недоступна",
   "CONNECTED_ON_ANOTHER_CLIENT": "Підключено до іншого клієнта",
   "CONNECTION_STATUS_AUTHENTICATING": "Аутентифікація",

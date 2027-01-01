@@ -23,6 +23,7 @@ export const AudioMenu = ({ onClose }: { onClose: () => void }) => {
     >
       <MenuGroup>
         {input.devices}
+        {input.profile}
         {output.devices}
       </MenuGroup>
 

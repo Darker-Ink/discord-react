@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Hoppla, wir können keine Kamera finden.",
   "CAMERA_OFF": "Kamera ausschalten",
   "CAMERA_ON": "Kamera anschalten",
+  "CAMERA_PREVIEW_MENU_ITEM": "Kameravorschau",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Bereit für den Videochat?",
   "CAMERA_UNAVAILABLE": "Kamera nicht verfügbar",
   "CONNECTED_ON_ANOTHER_CLIENT": "Auf einem anderen Client verbunden",
   "CONNECTION_STATUS_AUTHENTICATING": "Authentifiziere",

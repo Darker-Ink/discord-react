@@ -50,6 +50,8 @@ export const useCamera = (channel: Channel, canShare: boolean) => {
     toggle: () => {
       if (isUnavailable) {
         void voiceModals.cameraUnavailable.open();
+      } else if (!isOn && client.settings.get('alwaysPreviewVideo')) {
+        void voiceModals.cameraPreview.open();
       } else {
         client.voice.setSelfVideo(!isOn);
       }

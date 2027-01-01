@@ -1,5 +1,5 @@
 import { Spinner } from 'discord-mana';
-import { useCameraPreview } from '@/features/direct-calls/hooks/useCameraPreview';
+import { useCameraPreview } from '@/features/voice';
 import styles from './CameraPreview.module.css';
 
 /** What others would see, behind everything else in the window. */

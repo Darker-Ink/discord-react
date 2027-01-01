@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} ja {n, plural, one {# muu} other {# muuta}} ovat parhaillaan puhekanavalla",
   "CURRENTLY_IN_VOICE_EMPTY": "Kukaan ei ole parhaillaan puhekanavalla",
   "FOCUS_PARTICIPANT": "Keskity tähän henkilöön",
+  "GO_LIVE_TILE_SCREEN": "Käyttäjän {username} ruutu",
   "GRID_VIEW": "Ruudukkonäkymä",
   "GUEST_NAME_SUFFIX": "(vieras)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Jos Näytä oma ruudunjako -valinta poistetaan, striimi ei pääty vaan se ainoastaan piilotetaan omasta näkymästäsi. Muut tällä puhekanavalla näkevät edelleen striimisi. Jos haluat tehdä näin, vahvista valinta alta.",

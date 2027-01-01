@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "माफ़ करें, हम किसी कैमरे का पता नहीं लगा सकते है.",
   "CAMERA_OFF": "कैमरा को ऑफ करें",
   "CAMERA_ON": "कैमरा को ऑन करें",
+  "CAMERA_PREVIEW_MENU_ITEM": "कैमरे का प्रीव्यू देखें",
+  "CAMERA_PREVIEW_MODAL_HEADER": "वीडियो चैट के लिए तैयार हैं?",
   "CAMERA_UNAVAILABLE": "कैमरा उपलब्ध नहीं है",
   "CONNECTED_ON_ANOTHER_CLIENT": "दूसरे क्लाइंट पर कनेक्ट किया गया है",
   "CONNECTION_STATUS_AUTHENTICATING": "ऑथेंटिकेट हो रहा है",

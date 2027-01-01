@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { category, custom, split } from '@/features/settings/lib/nodes/define';
-import { MicrophoneSelect, SpeakerSelect } from '@/features/settings/pages/voice-and-video/components/DeviceSelects';
+import { MicrophoneSelect, SpeakerSelect } from '@/features/voice/components/DeviceSelects';
 import { MicrophoneTest } from '@/features/settings/pages/voice-and-video/components/MicrophoneTest';
 import { voiceSetting } from './voiceSetting';
 import { volumeSlider } from './volumeSlider';

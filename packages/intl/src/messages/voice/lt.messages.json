@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Oi, mes negalime aptikti jokios kameros.",
   "CAMERA_OFF": "Išjungti Kamerą",
   "CAMERA_ON": "Įjungti kamerą",
+  "CAMERA_PREVIEW_MENU_ITEM": "Peržiūrėti kamerą",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Pasiruošęs (-usi) vaizdo pokalbiui?",
   "CAMERA_UNAVAILABLE": "Kamera Negalima",
   "CONNECTED_ON_ANOTHER_CLIENT": "Prisijungta prie kito kliento",
   "CONNECTION_STATUS_AUTHENTICATING": "Patvirtinama",

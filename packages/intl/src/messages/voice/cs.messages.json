@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Ajaj, nemůžeme najít žádnou kameru.",
   "CAMERA_OFF": "Vypnout kameru",
   "CAMERA_ON": "Zapnout kameru",
+  "CAMERA_PREVIEW_MENU_ITEM": "Náhled kamery",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Připraven/a na video chat?",
   "CAMERA_UNAVAILABLE": "Kamera není k dispozici",
   "CONNECTED_ON_ANOTHER_CLIENT": "Připojeno přes jiného klienta",
   "CONNECTION_STATUS_AUTHENTICATING": "Ověřování",

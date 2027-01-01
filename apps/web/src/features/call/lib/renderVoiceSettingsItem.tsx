@@ -7,7 +7,7 @@ export const renderVoiceSettingsItem = () => (
   <MenuItem
     id="voice-video-settings"
     label={intl.string(t.VOICE_AND_VIDEO_SETTINGS)}
-    leadingAccessory={{ type: 'icon', icon: SettingsIcon }}
+    icon={SettingsIcon}
     action={() => openSettings('voice_and_video_panel')}
   />
 );

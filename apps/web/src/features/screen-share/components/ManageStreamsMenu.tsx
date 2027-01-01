@@ -47,7 +47,7 @@ export const ManageStreamsMenu = ({ channelId, isForOthers = false, onClose }: M
             key={stream.ownerId}
             id={stream.ownerId}
             label={intl.formatToPlainString(t.STOP_WATCHING_USER, { username: getName(stream) })}
-            leadingAccessory={{ type: 'icon', icon: ScreenXIcon }}
+            icon={ScreenXIcon}
             action={() => client.streams.stop(getStreamKey(stream))}
           />
         ))}

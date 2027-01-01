@@ -14,6 +14,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b}, et {n, plural, one {# autre} other {# autres}} sont actuellement dans un salon vocal.",
   "CURRENTLY_IN_VOICE_EMPTY": "Personne n'est actuellement dans un salon vocal.",
   "FOCUS_PARTICIPANT": "Mettre cette personne à l'avant-plan",
+  "GO_LIVE_TILE_SCREEN": "Écran de {username}",
   "GRID_VIEW": "Affichage en grille",
   "GUEST_NAME_SUFFIX": "(Invité)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Décocher « Afficher mon partage d'écran » n’arrête pas ton stream, il sera juste masqué pour toi. Les autres personnes dans ce salon vocal verront toujours ton stream. Si c’est ce que tu souhaitais, confirme ci-dessous.",

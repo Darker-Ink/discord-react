@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} i još {n, plural, few {# osobe} other {# osoba}} su trenutno u glasovnom",
   "CURRENTLY_IN_VOICE_EMPTY": "Sada nema nikoga u glasovnom",
   "FOCUS_PARTICIPANT": "Fokusiraj tu osobu",
+  "GO_LIVE_TILE_SCREEN": "Zaslon korisnika {username}",
   "GRID_VIEW": "Prikaz u obliku rešetke",
   "GUEST_NAME_SUFFIX": "(Gost)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Ako ukineš \"Pokaži moje dijeljenje zaslona\", tvoj stream će nastaviti neometano, jedino što će se maknuti s tvojeg vlastitog prikaza. Ostali u tom glasovnom kanalu i dalje će moći gledati tvoj stream. Ako je to ono što želiš, potvrdi to ovdje dolje.",

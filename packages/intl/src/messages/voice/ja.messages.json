@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "あれ？カメラが見つかりません。",
   "CAMERA_OFF": "カメラをオフ",
   "CAMERA_ON": "カメラをオン",
+  "CAMERA_PREVIEW_MENU_ITEM": "カメラのプレビュー",
+  "CAMERA_PREVIEW_MODAL_HEADER": "ビデオチャットの準備はよろしいですか？",
   "CAMERA_UNAVAILABLE": "カメラを利用できません",
   "CONNECTED_ON_ANOTHER_CLIENT": "別のクライアントに接続済み",
   "CONNECTION_STATUS_AUTHENTICATING": "認証中",

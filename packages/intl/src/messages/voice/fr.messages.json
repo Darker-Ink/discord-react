@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Oh oh, nous ne détectons aucune caméra.",
   "CAMERA_OFF": "Éteindre la caméra",
   "CAMERA_ON": "Allumer la caméra",
+  "CAMERA_PREVIEW_MENU_ITEM": "Aperçu de la caméra",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Prêt à discuter par vidéo ?",
   "CAMERA_UNAVAILABLE": "Caméra non disponible",
   "CONNECTED_ON_ANOTHER_CLIENT": "Connecté(e) à un autre client",
   "CONNECTION_STATUS_AUTHENTICATING": "Authentification en cours",

@@ -21,6 +21,7 @@ export default defineMessages({
   CURRENTLY_IN_VOICE_2_N: '{a}, {b}, and {n, plural, one {# other} other {# others}} are currently in voice',
   CURRENTLY_IN_VOICE_EMPTY: 'No one is currently in voice',
   FOCUS_PARTICIPANT: 'Focus This Person',
+  GO_LIVE_TILE_SCREEN: '{username}’s Screen',
   GRID_VIEW: 'Grid View',
   GUEST_NAME_SUFFIX: '(Guest)',
   HIDE_SELF_STREAM_CONFIRMATION_BODY:

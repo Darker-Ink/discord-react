@@ -37,7 +37,7 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
         <MenuItem
           id="watch"
           label={intl.string(t.STOP_WATCHING)}
-          leadingAccessory={{ type: 'icon', icon: ScreenXIcon }}
+          icon={ScreenXIcon}
           action={() => client.streams.stop(id)}
         />
       )

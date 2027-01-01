@@ -2,6 +2,7 @@
   "CALL_PARTICIPANTS_MULTIPLE": "{users, plural,\n    =1 {{user1}}\n    =2 {{user1} and {user2}}\n    other {{commaSeparatedUsers} and {lastUser}}}",
   "CHANNEL_CALL_MEMBERS_POPOUT_HEADER": "Participants – {count}",
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} and {n, plural, one {# other} other {# others}} are currently in voice",
+  "GO_LIVE_TILE_SCREEN": "{username}'s Screen",
   "GRID_VIEW": "Grid view",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Unchecking ‘Show My Screen Share’ doesn’t end your stream, it just hides it from your own personal view. Others in this voice channel will still see your stream. If that’s what you wanted, confirm below.",
   "HIDE_SELF_VIDEO_CONFIRMATION_BODY": "Unchecking ‘Show My Own Camera’ doesn’t end your video, it just hides it from your own personal view. Others in this voice channel will still see your camera. If that’s what you wanted, confirm below.",

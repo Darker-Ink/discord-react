@@ -21,3 +21,4 @@ export { SILENCE } from './lib/silence';
 export { renderVolumeItem } from './lib/renderVolumeItem';
 export { openVoiceChat } from './lib/openVoiceChat';
 export { useVideoLimit } from './hooks/useVideoLimit';
+export { useCameraPreview } from './hooks/useCameraPreview';

@@ -21,6 +21,10 @@ export const voiceModals = {
     import('./components/BlockedPeopleModal').then((module) => module.BlockedPeopleModal),
   ),
 
+  cameraPreview: defineModal(() =>
+    import('./components/CameraPreviewModal').then((module) => module.CameraPreviewModal),
+  ),
+
   cameraUnavailable: defineAlert(() => ({
     title: intl.string(t.CAMERA_UNAVAILABLE),
     subtitle: intl.string(t.CAMERA_NO_DEVICE),

@@ -15,6 +15,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} og {n, plural, one {# anden} other {# andre}} er i talekanalen nu",
   "CURRENTLY_IN_VOICE_EMPTY": "Der er ingen i talekanalen nu",
   "FOCUS_PARTICIPANT": "Sæt denne person i fokus",
+  "GO_LIVE_TILE_SCREEN": "{username}s skærm",
   "GRID_VIEW": "Gittervisning",
   "GUEST_NAME_SUFFIX": "(Gæst)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Hvis du fjerner markeringen af \"Vis min skærmdeling\", stopper du ikke din stream, men skjuler den blot fra din egen personlige visning. Andre i denne talekanal vil stadig kunne se din stream. Hvis det er det, du ønsker, skal du bekræfte det nedenfor.",

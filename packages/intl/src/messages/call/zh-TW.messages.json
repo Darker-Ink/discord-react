@@ -15,6 +15,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}、{b}與{n, plural, =1 {另 1 個人} other {其他 # 人}}目前正在說話",
   "CURRENTLY_IN_VOICE_EMPTY": "目前沒有人正在說話",
   "FOCUS_PARTICIPANT": "對焦到這位成員",
+  "GO_LIVE_TILE_SCREEN": "{username} 的畫面",
   "GRID_VIEW": "網格檢視",
   "GUEST_NAME_SUFFIX": "(訪客)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "取消勾選「顯示我的畫面分享」並不會結束您的直播，這動作只會在您自己的個人檢視中將畫面分享隱藏。在此語音頻道的其他人依然會看到您的直播。如果這是您想要的效果，請在下方確認。",

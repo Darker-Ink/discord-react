@@ -1,8 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { Button, Tooltip } from 'discord-mana';
 import { useState } from 'react';
-import { useCameraPreview } from '@/features/direct-calls';
-import { useDevices } from '@/features/voice';
+
+import { useCameraPreview, useDevices } from '@/features/voice';
 import styles from './CameraTest.module.css';
 
 const CameraPicture = () => {

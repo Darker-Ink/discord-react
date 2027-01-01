@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Hầy, chúng tôi không tìm thấy máy ảnh nào cả.",
   "CAMERA_OFF": "Tắt Máy Ảnh",
   "CAMERA_ON": "Bật Máy Ảnh",
+  "CAMERA_PREVIEW_MENU_ITEM": "Xem Trước Camera",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Bạn đã sẵn sàng để trò chuyện video chưa?",
   "CAMERA_UNAVAILABLE": "Máy Ảnh Không Khả Dụng",
   "CONNECTED_ON_ANOTHER_CLIENT": "Đã kết nối trên một thiết bị khác",
   "CONNECTION_STATUS_AUTHENTICATING": "Đang xác nhận",

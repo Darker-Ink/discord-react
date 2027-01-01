@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} och {n, plural, one {en annan} other {# andra}} är för närvarande i röstkanal",
   "CURRENTLY_IN_VOICE_EMPTY": "Ingen är för närvarande i röstkanal",
   "FOCUS_PARTICIPANT": "Fokusera på denna person",
+  "GO_LIVE_TILE_SCREEN": "{username}s skärm",
   "GRID_VIEW": "Rutnätsvy",
   "GUEST_NAME_SUFFIX": "(Gäst)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Du slutar inte streama bara för att du avmarkerar \"Visa Min skärmdelning\", du ser den bara inte längre själv. De andra i den här röstkanalen kan fortfarande se din stream. Bekräfta nedan om det är detta du vill.",

@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "Na kanale głosowym są teraz {a}, {b} i {n, plural, one {# inna osoba} few {# inne osoby} other {# innych osób}}",
   "CURRENTLY_IN_VOICE_EMPTY": "Na kanale głosowym nie ma teraz nikogo",
   "FOCUS_PARTICIPANT": "Przybliż tę osobę",
+  "GO_LIVE_TILE_SCREEN": "Ekran użytkownika {username}",
   "GRID_VIEW": "Widok siatki",
   "GUEST_NAME_SUFFIX": "(gość)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Odznaczenie pola „Pokaż współdzielony przeze mnie ekran” nie kończy streamu, tylko ukrywa go dla Ciebie. Inni na tym kanale głosowym wciąż będą widzieć Twój stream. Jeśli tego właśnie chcesz, potwierdź poniżej.",

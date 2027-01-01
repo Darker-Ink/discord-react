@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Ωχ, δεν μπορούμε να ανιχνεύσουμε κάποια κάμερα.",
   "CAMERA_OFF": "Απενεργοποίηση κάμερας",
   "CAMERA_ON": "Ενεργοποίηση κάμερας",
+  "CAMERA_PREVIEW_MENU_ITEM": "Προεπισκόπηση κάμερας",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Όλα έτοιμα για συνομιλία με βίντεο;",
   "CAMERA_UNAVAILABLE": "Η κάμερα δεν είναι διαθέσιμη",
   "CONNECTED_ON_ANOTHER_CLIENT": "Σύνδεση σε άλλο πρόγραμμα-πελάτη",
   "CONNECTION_STATUS_AUTHENTICATING": "Έλεγχος ταυτότητας",

@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { CameraIcon, Field, Text, type TextColor } from 'discord-mana';
-import { useDevices, type DeviceKind, type DeviceOption } from '@/features/voice';
+import { useDevices, type DeviceKind, type DeviceOption } from '@/features/voice/hooks/useDevices';
 import { InlineSelect } from '@/shared/components/InlineSelect';
 import styles from './DeviceSelects.module.css';
 
@@ -23,14 +23,17 @@ const Device = ({ device: { name, detail }, hasIcon, color }: DeviceProps) => (
 interface DeviceSelectProps {
   kind: DeviceKind;
   label: string;
+
+  /** For screen readers only. */
+  isLabelHidden?: boolean;
 }
 
-const DeviceSelect = ({ kind, label }: DeviceSelectProps) => {
+const DeviceSelect = ({ kind, label, isLabelHidden = false }: DeviceSelectProps) => {
   const { options, selected, select } = useDevices(kind);
   const isCamera = kind === 'camera';
 
   return (
-    <Field label={label}>
+    <Field label={label} hideLabel={isLabelHidden}>
       <InlineSelect
         aria-label={label}
         isFilled
@@ -51,4 +54,6 @@ export const MicrophoneSelect = () => <DeviceSelect kind="input" label={intl.str
 
 export const SpeakerSelect = () => <DeviceSelect kind="output" label={intl.string(t.FORM_LABEL_SPEAKER)} />;
 
-export const CameraSelect = () => <DeviceSelect kind="camera" label={intl.string(t.CAMERA_PREVIEW_CAMERA)} />;
+export const CameraSelect = ({ isLabelHidden }: Pick<DeviceSelectProps, 'isLabelHidden'>) => (
+  <DeviceSelect kind="camera" label={intl.string(t.CAMERA_PREVIEW_CAMERA)} isLabelHidden={isLabelHidden} />
+);

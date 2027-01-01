@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Ups. No detectamos ninguna cámara.",
   "CAMERA_OFF": "Apagar la cámara",
   "CAMERA_ON": "Encender la cámara",
+  "CAMERA_PREVIEW_MENU_ITEM": "Vista previa de la cámara",
+  "CAMERA_PREVIEW_MODAL_HEADER": "¿Todo listo para el chat de video?",
   "CAMERA_UNAVAILABLE": "Cámara no disponible",
   "CONNECTED_ON_ANOTHER_CLIENT": "Conectado a otro cliente",
   "CONNECTION_STATUS_AUTHENTICATING": "Autenticando",

@@ -41,7 +41,7 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
         <MenuItem
           id="user-profile"
           label={intl.string(t.VIEW_PROFILE)}
-          leadingAccessory={{ type: 'icon', icon: UserIcon }}
+          icon={UserIcon}
           action={() => openFullProfile(user, guildId)}
         />
 
@@ -49,7 +49,7 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
           <MenuItem
             id="message-user"
             label={intl.string(t.USER_POPOUT_MESSAGE)}
-            leadingAccessory={{ type: 'icon', icon: ChatIcon }}
+            icon={ChatIcon}
             action={() => void openConversation(user.id)}
           />
         )}

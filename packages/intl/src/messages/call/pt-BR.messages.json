@@ -15,6 +15,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} e {n, plural, one {# outra pessoa} other {# outras pessoas}} estão em voz",
   "CURRENTLY_IN_VOICE_EMPTY": "Ninguém está em voz",
   "FOCUS_PARTICIPANT": "Focar Nesta Pessoa",
+  "GO_LIVE_TILE_SCREEN": "Tela de {username}",
   "GRID_VIEW": "Exibição em grade",
   "GUEST_NAME_SUFFIX": "(Convidado)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Desmarcar o “compartilhar tela de jogo” não encerra sua transmissão, você só não vai mais vê-la. Outros neste canal de voz ainda poderão ver sua transmissão. Se era isso que você queria, confirme abaixo.",

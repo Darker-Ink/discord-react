@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Hetkinen, emme havaitse kameraa.",
   "CAMERA_OFF": "Kytke kamera pois päältä",
   "CAMERA_ON": "Kytke kamera päälle",
+  "CAMERA_PREVIEW_MENU_ITEM": "Kameran esikatselu",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Oletko valmis videokeskusteluun?",
   "CAMERA_UNAVAILABLE": "Kamera ei saatavilla",
   "CONNECTED_ON_ANOTHER_CLIENT": "Yhdistetty toiseen asiakasohjelmaan",
   "CONNECTION_STATUS_AUTHENTICATING": "Todennetaan",

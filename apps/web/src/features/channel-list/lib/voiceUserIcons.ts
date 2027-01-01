@@ -2,7 +2,6 @@ import type { VoiceState } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   CircleErrorIcon,
-  EyeIcon,
   HeadphonesDenyIcon,
   HeadphonesSlashIcon,
   MicrophoneDenyIcon,
@@ -64,7 +63,6 @@ export const getVoiceIcons = (state: VoiceState, local: LocalVoiceUser): VoiceIc
       Icon: CircleErrorIcon,
       tone: 'warning' as const,
     },
-    local.isWatched && { label: intl.string(t.WATCH_STREAM_WATCHING), Icon: EyeIcon },
   ].filter((icon) => icon !== null && icon !== false);
 };
 
@@ -73,9 +71,7 @@ export const getVoiceUserLabel = (name: string, state: VoiceState, local: LocalV
   const reason =
     getHeadphones(state, local) ??
     getMicrophone(state, local) ??
-    getVoiceIcons(state, { ...local, hasTrouble: false, isWatched: false }).find(
-      ({ Icon }) => Icon === SoundboardDenyIcon,
-    );
+    getVoiceIcons(state, { ...local, hasTrouble: false }).find(({ Icon }) => Icon === SoundboardDenyIcon);
 
   return reason ? intl.formatToPlainString(t.VOICE_PANEL_USER_TOOLTIP, { userName: name, status: reason.label }) : name;
 };

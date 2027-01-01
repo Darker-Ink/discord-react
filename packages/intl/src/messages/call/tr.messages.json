@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} ve {n, number} kişi daha şu an sesli sohbette",
   "CURRENTLY_IN_VOICE_EMPTY": "Şu an sesli sohbette kimse yok",
   "FOCUS_PARTICIPANT": "Bu Kişiye Odaklan",
+  "GO_LIVE_TILE_SCREEN": "{username} Kullanıcısının Ekranı",
   "GRID_VIEW": "Kare Görünümü",
   "GUEST_NAME_SUFFIX": "(Misafir)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "\"Ekran Paylaşımımı Göster\" seçeneği kapatılınca yayının kapanmaz, sadece senden gizlenir. Ses kanalındaki kişiler yayınını görmeye devam eder. İstediğin buysa aşağıdan onayla.",

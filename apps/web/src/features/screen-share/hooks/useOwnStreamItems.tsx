@@ -21,7 +21,7 @@ export const useOwnStreamItems = () => {
       <MenuItem
         id="share-your-screen"
         label={intl.string(t.SHARE_YOUR_SCREEN)}
-        leadingAccessory={{ type: 'icon', icon: ScreenArrowIcon }}
+        icon={ScreenArrowIcon}
         action={shareScreen}
       />
     );
@@ -33,7 +33,7 @@ export const useOwnStreamItems = () => {
         id="stop-streaming"
         label={intl.string(t.STOP_STREAMING)}
         color="danger"
-        leadingAccessory={{ type: 'icon', icon: ScreenXIcon }}
+        icon={ScreenXIcon}
         action={stopSharing}
       />
 
@@ -41,7 +41,7 @@ export const useOwnStreamItems = () => {
         <MenuItem
           id="change-windows"
           label={intl.string(t.SCREENSHARE_CHANGE_STREAM)}
-          leadingAccessory={{ type: 'icon', icon: ScreenArrowIcon }}
+          icon={ScreenArrowIcon}
           action={shareScreen}
         />
       )}

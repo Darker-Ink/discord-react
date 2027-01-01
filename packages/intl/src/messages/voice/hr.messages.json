@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Oh, ne možemo pronaći nikakvu kameru.",
   "CAMERA_OFF": "Isključi kameru",
   "CAMERA_ON": "Uključi kameru",
+  "CAMERA_PREVIEW_MENU_ITEM": "Pretpregled kamere",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Spreman/na za video chat?",
   "CAMERA_UNAVAILABLE": "Kamera nije dostupna",
   "CONNECTED_ON_ANOTHER_CLIENT": "Spojen na drugom klijentu",
   "CONNECTION_STATUS_AUTHENTICATING": "Provjera autentičnosti",

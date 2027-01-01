@@ -32,7 +32,7 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
           <MenuItem
             id="invite-friends"
             label={intl.string(t.INVITE_TO_VOICE)}
-            leadingAccessory={{ type: 'icon', icon: UserPlusIcon }}
+            icon={UserPlusIcon}
             action={() => openInvite(guildId, id)}
           />
         )}

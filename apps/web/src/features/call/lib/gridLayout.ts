@@ -23,8 +23,8 @@ const countTiles = (tileWidth: number, width: number, height: number, round: (va
   return countColumns(tileWidth, width) * rows;
 };
 
-/** The last number in a row that fits, where everything before it fits too. */
-const findLargest = (min: number, max: number, fits: (value: number) => boolean) => {
+/** The first number that doesn't fit, where everything before it does. */
+const findTooLarge = (min: number, max: number, fits: (value: number) => boolean) => {
   let low = min;
   let high = max;
 
@@ -38,7 +38,7 @@ const findLargest = (min: number, max: number, fits: (value: number) => boolean)
     }
   }
 
-  return low - 1;
+  return low;
 };
 
 /** The largest tiles of which all fit in a space, or with many people, the ones of which enough do. */
@@ -49,7 +49,10 @@ export const getGridLayout = (count: number, width: number, height: number): Gri
       : countTiles(tileWidth, width, height, Math.floor) >= count;
   };
 
-  const tileWidth = Math.max(0, findLargest(Math.floor(width / MAX_VISIBLE), width, fits));
+  const tooLarge = findTooLarge(Math.floor(width / MAX_VISIBLE), width, fits);
+
+  // A list that scrolls can be a pixel larger.
+  const tileWidth = count > MAX_VISIBLE ? tooLarge : Math.max(0, tooLarge - 1);
   const columns = countColumns(tileWidth, width);
 
   return { tileWidth, columns, rows: Math.ceil(count / columns) };

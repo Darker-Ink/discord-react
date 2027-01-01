@@ -17,6 +17,7 @@ export const useViewItems = (channel: Channel) => {
   const poppedOutIds = usePoppedOutIds(channelId);
   const { participants, focusedId } = useCall(channelId);
   const ownId = useClientStore('ownVoice', ({ userId }) => userId) ?? '';
+  const isCameraOn = useClientStore('ownVoice', ({ selfVideo }) => selfVideo);
   const isVideoOnly = useIsVideoOnly(channelId);
   const areToastsMuted = useAreToastsMuted(channelId);
   const isCameraHidden = useClientStore('callVideos', ({ disabledUserIds }) => disabledUserIds.has(ownId));
@@ -43,7 +44,7 @@ export const useViewItems = (channel: Channel) => {
           <MenuItem
             id="call-tile-popout"
             label={intl.string(label)}
-            leadingAccessory={{ type: 'icon', icon: WindowLaunchIcon }}
+            icon={WindowLaunchIcon}
             action={() => openTilePopout(channel, participant)}
           />
         )
@@ -59,7 +60,7 @@ export const useViewItems = (channel: Channel) => {
       />
     ),
 
-    ownCamera: (
+    ownCamera: isCameraOn && (
       <MenuCheckboxItem
         id="self-video-hide"
         label={intl.string(t.SHOW_SELF_VIDEO)}

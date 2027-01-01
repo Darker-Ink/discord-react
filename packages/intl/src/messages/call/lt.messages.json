@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "Šiuo metu balso kanale yra {a}, {b} ir dar {n, plural, one {# kitas žmogus} few {# kiti} other {# kitų}}",
   "CURRENTLY_IN_VOICE_EMPTY": "Šiuo metu balso kanale nieko nėra",
   "FOCUS_PARTICIPANT": "Fokusuoti Šį Asmenį",
+  "GO_LIVE_TILE_SCREEN": "Naudotojo {username} ekranas",
   "GRID_VIEW": "Tinklelio rodinys",
   "GUEST_NAME_SUFFIX": "(Svečias)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Panaikinus žymėjimą nuo „Rodyti mano ekrano bendrinimą“ tavo transliacija nesibaigs – ji tik bus neberodama tavo ekrane. Kiti šiame balso kanale esantys žmonės ir toliau matys tavo transliaciją. Jei to ir norėjai, patvirtink toliau.",

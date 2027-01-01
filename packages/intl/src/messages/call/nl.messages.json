@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} en {n, plural, one {nog iemand} other {# anderen}} zitten op dit moment in een spraakkanaal",
   "CURRENTLY_IN_VOICE_EMPTY": "Niemand zit op dit moment in een spraakkanaal",
   "FOCUS_PARTICIPANT": "Focus deze persoon",
+  "GO_LIVE_TILE_SCREEN": "Scherm van {username}",
   "GRID_VIEW": "Roosterweergave",
   "GUEST_NAME_SUFFIX": "(Gast)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Met het verwijderen van het vinkje bij 'Mijn gedeeld scherm tonen' beëindig je de stream niet. Je verbergt hem alleen voor jezelf. Anderen op dit spraakkanaal kunnen je stream nog steeds zien. Als dat de bedoeling is, bevestig dat dan hieronder.",

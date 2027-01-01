@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} và {n, number} người khác hiện đang trong kênh thoại",
   "CURRENTLY_IN_VOICE_EMPTY": "Hiện tại không có ai trong kênh thoại",
   "FOCUS_PARTICIPANT": "Tập Trung Vào Người Này",
+  "GO_LIVE_TILE_SCREEN": "Màn hình của {username}",
   "GRID_VIEW": "Chế độ xem Dạng Lưới",
   "GUEST_NAME_SUFFIX": "(Khách)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Việc bỏ chọn \"Hiển thị chia sẻ màn hình của tôi\" không kết thúc stream của bạn mà chỉ ẩn stream khỏi chế độ xem cá nhân của bạn. Những người khác trong kênh thoại vẫn sẽ thấy stream của bạn. Nếu đó là điều bạn muốn, hãy xác nhận bên dưới.",

@@ -15,6 +15,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} y {n, number} más están en el chat de voz",
   "CURRENTLY_IN_VOICE_EMPTY": "No hay nadie en el chat de voz en este momento",
   "FOCUS_PARTICIPANT": "Centrarse en esta persona",
+  "GO_LIVE_TILE_SCREEN": "Pantalla de {username}",
   "GRID_VIEW": "Vista de cuadrícula",
   "GUEST_NAME_SUFFIX": "(Visitante)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Desmarcar la opción \"Mostrar mi pantalla compartida\" no termina tu transmisión, solo la oculta de tu vista personal. Los demás usuarios en este canal de voz podrán seguir viéndola. Si eso es lo que quieres, confirma a continuación.",

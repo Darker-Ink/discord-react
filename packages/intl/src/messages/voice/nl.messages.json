@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "O, jee. We detecteren geen camera.",
   "CAMERA_OFF": "Camera uitzetten",
   "CAMERA_ON": "Camera aanzetten",
+  "CAMERA_PREVIEW_MENU_ITEM": "Voorproefje camera",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Klaar om te videochatten?",
   "CAMERA_UNAVAILABLE": "Camera niet beschikbaar",
   "CONNECTED_ON_ANOTHER_CLIENT": "Verbonden met andere client",
   "CONNECTION_STATUS_AUTHENTICATING": "Autoriseren",

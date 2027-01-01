@@ -2,7 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { category, custom, toggle } from '@/features/settings/lib/nodes/define';
 import { accountSetting } from '@/features/settings/lib/values';
 import { CameraTest } from '@/features/settings/pages/voice-and-video/components/CameraTest';
-import { CameraSelect } from '@/features/settings/pages/voice-and-video/components/DeviceSelects';
+import { CameraSelect } from '@/features/voice/components/DeviceSelects';
 
 export const cameraCategory = category({
   key: 'camera_category',

@@ -24,7 +24,7 @@ export const LeaveStageButton = ({ channel, stage }: LeaveStageButtonProps) => {
         id="end-stage"
         label={intl.string(t.END_GUILD_EVENT_FOR_EVERYONE)}
         color="danger"
-        leadingAccessory={{ type: 'icon', icon: CircleXIcon }}
+        icon={CircleXIcon}
         action={() => void stageModals.endStageForEveryone.open({ channelId: channel.id })}
       />
     </Menu>

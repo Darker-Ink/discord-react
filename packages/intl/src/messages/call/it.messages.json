@@ -15,6 +15,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} e {n, plural, one {# altro} other {altri #}} sono nel canale vocale in questo momento",
   "CURRENTLY_IN_VOICE_EMPTY": "Non c'è nessuno nel canale vocale in questo momento",
   "FOCUS_PARTICIPANT": "Metti in primo piano questa persona",
+  "GO_LIVE_TILE_SCREEN": "Schermo di {username}",
   "GRID_VIEW": "Visualizzazione come griglia",
   "GUEST_NAME_SUFFIX": "(Ospite)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Rimuovere il segno di spunta da \"Mostra la mia condivisione schermo\" non farà terminare il tuo streaming, ma lo nasconderà dalla tua visuale. Chi si trova in questo canale vocale continuerà a vedere il tuo streaming. Se è questo ciò che vuoi, conferma qui sotto.",

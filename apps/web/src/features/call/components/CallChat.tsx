@@ -5,6 +5,7 @@ import { setCallChatOpen } from '@/features/call/lib/callScreens';
 import { Conversation } from '@/features/chat';
 import { ThreadPanelFrame } from '@/features/threads';
 import { useChannelName } from '@/shared/hooks/useChannelName';
+import styles from './CallChat.module.css';
 
 interface CallChatProps {
   channel: Channel;
@@ -30,6 +31,8 @@ export const CallChat = ({ channel, messageId }: CallChatProps) => (
       <HeaderBar.Title>{useChannelName(channel)}</HeaderBar.Title>
     </HeaderBar>
 
-    <Conversation channel={channel} messageId={messageId} isInPanel />
+    <div className={styles.chat}>
+      <Conversation channel={channel} messageId={messageId} isInPanel />
+    </div>
   </ThreadPanelFrame>
 );

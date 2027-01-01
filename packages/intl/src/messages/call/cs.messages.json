@@ -16,6 +16,7 @@
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} a {n, plural, one {# další} few {# další} other {# dalších}} jsou právě v hlasovém kanálu",
   "CURRENTLY_IN_VOICE_EMPTY": "V hlasovém kanálu teď nikdo není",
   "FOCUS_PARTICIPANT": "Zvýraznit tuto osobu",
+  "GO_LIVE_TILE_SCREEN": "Obrazovka uživatele {username}",
   "GRID_VIEW": "Zobrazení mřížky",
   "GUEST_NAME_SUFFIX": "(Host)",
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Když zrušíš zaškrtnutí u položky „Zobrazit moji sdílenou obrazovku“, tvůj stream se neukončí, ale obrazovka se skryje jen z tvého soukromého zobrazení. Ostatní uživatelé v tomto hlasovém kanálu pořád uvidí tvůj stream. Pokud to tak chceš, potvrď to níže.",

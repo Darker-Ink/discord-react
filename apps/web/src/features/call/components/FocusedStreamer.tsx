@@ -1,4 +1,5 @@
 import type { CallStream, Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Avatar, AvatarSizes, HeaderBar, Text } from 'discord-mana';
 import { useUser } from '@/shared/hooks/useEntities';
 import { getAvatarURL } from '@/shared/lib/avatars';
@@ -28,7 +29,7 @@ export const FocusedStreamer = ({ stream, channel }: FocusedStreamerProps) => {
       )}
 
       <Text variant="body-md/medium" color="text-strong" lineClamp={1}>
-        {stream.name}
+        {intl.formatToPlainString(t.GO_LIVE_TILE_SCREEN, { username: stream.name })}
       </Text>
     </div>
   );

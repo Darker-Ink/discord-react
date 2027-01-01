@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Tüh, herhangi bir kamera algılayamıyoruz.",
   "CAMERA_OFF": "Kamerayı Kapat",
   "CAMERA_ON": "Kamerayı Aç",
+  "CAMERA_PREVIEW_MENU_ITEM": "Kamera Önizlemesi",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Görüntülü sohbete hazır mısın?",
   "CAMERA_UNAVAILABLE": "Kamera Mevcut Değil",
   "CONNECTED_ON_ANOTHER_CLIENT": "Başka bir istemciye bağlı",
   "CONNECTION_STATUS_AUTHENTICATING": "Kimlik Doğrulanıyor",

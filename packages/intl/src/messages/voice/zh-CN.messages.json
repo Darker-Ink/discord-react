@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "哎呀，未检测到任何摄像头。",
   "CAMERA_OFF": "关闭相机",
   "CAMERA_ON": "打开相机",
+  "CAMERA_PREVIEW_MENU_ITEM": "预览相机",
+  "CAMERA_PREVIEW_MODAL_HEADER": "准备好进行视频聊天了吗？",
   "CAMERA_UNAVAILABLE": "相机不可用",
   "CONNECTED_ON_ANOTHER_CLIENT": "已在另一客户端上连接",
   "CONNECTION_STATUS_AUTHENTICATING": "认证中",

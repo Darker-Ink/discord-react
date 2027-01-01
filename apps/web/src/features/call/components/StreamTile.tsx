@@ -76,6 +76,11 @@ export const StreamTile = ({ participant, width, fit, isSelected, isPaused, onRe
     );
   }
 
+  // It only waits for the server, so there's nothing to load yet.
+  if (isOpen && !isSelected && state === 'connecting' && video === null) {
+    return <div className={styles.content} />;
+  }
+
   if (isOpen && !isSelected) {
     const notice = state && getStreamNotice(state, { name, isOwn, isOwnPaused });
 

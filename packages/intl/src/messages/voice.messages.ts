@@ -18,6 +18,8 @@ export default defineMessages({
   CAMERA_NO_DEVICE: "Uh oh, we can't detect any camera.",
   CAMERA_OFF: 'Turn Off Camera',
   CAMERA_ON: 'Turn On Camera',
+  CAMERA_PREVIEW_MENU_ITEM: 'Preview Camera',
+  CAMERA_PREVIEW_MODAL_HEADER: 'Ready to video chat?',
   CAMERA_UNAVAILABLE: 'Camera Unavailable',
   CONNECTED_ON_ANOTHER_CLIENT: 'Connected on another client',
   CONNECTION_STATUS_AUTHENTICATING: 'Authenticating',

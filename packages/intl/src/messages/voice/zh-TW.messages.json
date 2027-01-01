@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "喔，不，我們無法偵測到任何相機。",
   "CAMERA_OFF": "關閉相機",
   "CAMERA_ON": "開啟相機",
+  "CAMERA_PREVIEW_MENU_ITEM": "預覽相機",
+  "CAMERA_PREVIEW_MODAL_HEADER": "準備好視訊通話了嗎？",
   "CAMERA_UNAVAILABLE": "相機無法使用",
   "CONNECTED_ON_ANOTHER_CLIENT": "已經與另一個用戶端建立連線",
   "CONNECTION_STATUS_AUTHENTICATING": "驗證中",

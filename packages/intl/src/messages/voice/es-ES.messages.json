@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Oh, oh, no detectamos ninguna cámara.",
   "CAMERA_OFF": "Desactivar cámara",
   "CAMERA_ON": "Activar cámara",
+  "CAMERA_PREVIEW_MENU_ITEM": "Vista previa de cámara",
+  "CAMERA_PREVIEW_MODAL_HEADER": "¿Listo para un chat de vídeo?",
   "CAMERA_UNAVAILABLE": "Cámara no disponible",
   "CONNECTED_ON_ANOTHER_CLIENT": "Conectado a otro cliente",
   "CONNECTION_STATUS_AUTHENTICATING": "Autenticando",

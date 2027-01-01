@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Ops! Nessuna webcam rilevata.",
   "CAMERA_OFF": "Disattiva la webcam",
   "CAMERA_ON": "Attiva la webcam",
+  "CAMERA_PREVIEW_MENU_ITEM": "Anteprima webcam",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Pronto a video chattare?",
   "CAMERA_UNAVAILABLE": "Webcam non disponibile",
   "CONNECTED_ON_ANOTHER_CLIENT": "Connesso su un altro client",
   "CONNECTION_STATUS_AUTHENTICATING": "Autenticazione in corso",

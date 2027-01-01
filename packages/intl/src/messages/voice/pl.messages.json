@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "O nie, nie udało się wykryć żadnej kamerki.",
   "CAMERA_OFF": "Wyłącz kamerę",
   "CAMERA_ON": "Włącz kamerę",
+  "CAMERA_PREVIEW_MENU_ITEM": "Podgląd kamery",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Gotów na czat wideo?",
   "CAMERA_UNAVAILABLE": "Kamera jest niedostępna",
   "CONNECTED_ON_ANOTHER_CLIENT": "Połączono na innym kliencie",
   "CONNECTION_STATUS_AUTHENTICATING": "Uwierzytelnianie",

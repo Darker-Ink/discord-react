@@ -12,6 +12,8 @@
   "CAMERA_NO_DEVICE": "Hold da op, vi kan ikke registrere noget kamera.",
   "CAMERA_OFF": "Sluk kameraet",
   "CAMERA_ON": "Tænd kameraet",
+  "CAMERA_PREVIEW_MENU_ITEM": "Forhåndsvis kamera",
+  "CAMERA_PREVIEW_MODAL_HEADER": "Er du oppe i gear til en video-chat?",
   "CAMERA_UNAVAILABLE": "Kamera utilgængeligt",
   "CONNECTED_ON_ANOTHER_CLIENT": "Tilsluttet på en anden klient",
   "CONNECTION_STATUS_AUTHENTICATING": "Godkender",
