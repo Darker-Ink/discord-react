@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { SpaceGateScreen, useSpaceGate } from '@/features/age-checks';
 import { useIsElsewhere } from '@/features/call/hooks/useIsElsewhere';
-import { isCallPoppedOut, useIsInPopout } from '@/features/call/lib/callWindows';
+import { useIsInPopout } from '@/features/call/lib/callWindows';
 import { setCallChatOpen, useAreToastsMuted, useIsCallChatOpen } from '@/features/call/lib/callScreens';
 import { useChannelName, useFormattedChannelName } from '@/shared/hooks/useChannelName';
 import { useGuild } from '@/shared/hooks/useEntities';
@@ -50,16 +50,6 @@ export const CallShell = ({ channel, messageId, renderCall, sidebar }: CallShell
       setCallChatOpen(id, true);
     }
   }, [id, messageId]);
-
-  // Its own window goes on with it.
-  useEffect(
-    () => () => {
-      if (isInPopout || !isCallPoppedOut()) {
-        setCallChatOpen(id, false);
-      }
-    },
-    [id, isInPopout],
-  );
 
   const toasts = !isChatOpen && !isElsewhere && !areToastsMuted && (
     <ChatToasts

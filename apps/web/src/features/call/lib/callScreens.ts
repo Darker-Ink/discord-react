@@ -1,6 +1,7 @@
 import { useStore } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
+import { client } from '@/shared/lib/client';
 
 interface CallScreensState {
   /** Only people with a camera or a shared screen are shown. */
@@ -41,3 +42,10 @@ export const { use: useIsVideoOnly, set: setVideoOnly } = createFlag('videoOnly'
 export const { use: useIsRowHidden, set: setRowHidden } = createFlag('hiddenRows');
 export const { use: useIsCallChatOpen, get: isCallChatOpen, set: setCallChatOpen } = createFlag('openChats');
 export const { use: useAreToastsMuted, set: setToastsMuted } = createFlag('mutedToasts');
+
+// The chat stays open while the user looks at other channels, until they leave the call.
+client.stores.ownVoice.subscribe(({ channelId }, { channelId: previousId }) => {
+  if (previousId && !channelId) {
+    setCallChatOpen(previousId, false);
+  }
+});
