@@ -28,6 +28,7 @@ const Row = ({ user, guildId, isOwner }: Omit<FriendInServerRowProps, 'userId'> 
         user={useVisibleUser(user)}
         member={member ? (getVisibleMember(member, parts) as APIMemberListMember) : null}
         presence={null}
+        status={null}
         guildId={guildId}
         isOwner={isOwner}
         onContextMenu={openContextMenu}

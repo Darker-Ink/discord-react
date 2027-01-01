@@ -252,7 +252,7 @@ const MemberSubtext = memo(
     hideSubtext: boolean;
     hideTooltip: boolean;
     activities: APIActivity[] | null | undefined;
-    status: StatusType;
+    status: StatusType | null;
     applicationStream: ApplicationStream | null | undefined;
     voiceChannel: APIResolvedChannel | null | undefined;
     user: APIProfileUser;
@@ -307,7 +307,7 @@ export interface MemberListItemProps {
   colorRoleName?: string;
   /** How role colors show (the client's accessibility setting). */
   roleStyle?: RoleStyle;
-  /** Defaults to the presence's status (offline without one). */
+  /** Defaults to the presence's status (offline without one). Null shows none, without dimming the row. */
   status?: StatusType | null;
   /** Defaults to the presence's activities. */
   activities?: APIActivity[] | null;
@@ -443,7 +443,7 @@ const MemberListItemInner = ({
 }: Omit<MemberListItemProps, 'user' | 'member' | 'presence'> & {
   user: APIProfileUser;
   member: APIMemberListMember | null;
-  status: StatusType;
+  status: StatusType | null;
 }) => {
   const assets = useProfileAssets();
   const [hovered, setHovered] = useState(false);
@@ -465,11 +465,12 @@ const MemberListItemInner = ({
       ? assets.avatarDecorationURL({ decoration, canAnimate: canAnimateDecoration, size: AVATAR_SIZE * 1.2 })
       : null;
   const isOffline = status === StatusTypes.OFFLINE;
-  const avatarStatus = isOffline
-    ? undefined
-    : (activities ?? []).some(isStreamingActivity)
-      ? StatusTypes.STREAMING
-      : status;
+  const avatarStatus =
+    status === null || isOffline
+      ? undefined
+      : (activities ?? []).some(isStreamingActivity)
+        ? StatusTypes.STREAMING
+        : status;
   const AvatarComponent = shouldAnimateStatus ? AnimatedAvatar : Avatar;
   const name = nick ?? user.global_name ?? user.username;
   const displayNameStyles = useDisplayNameStyles(user, member, displayNameStylesProp);
@@ -588,7 +589,7 @@ export const MemberListItem = ({ ref: refProp, ...props }: MemberListItemProps) 
     colorString: props.colorString !== undefined ? props.colorString : data.colorString,
     colorStrings: props.colorStrings !== undefined ? props.colorStrings : data.colorStrings,
     colorRoleName: props.colorRoleName ?? data.colorRoleName,
-    status: (props.status ?? data.status) as StatusType,
+    status: props.status === undefined ? data.status : props.status,
     activities: props.activities !== undefined ? props.activities : data.activities,
     isMobile: props.isMobile ?? data.isMobile,
     isVR: props.isVR ?? data.isVR,
