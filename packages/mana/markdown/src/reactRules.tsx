@@ -444,13 +444,11 @@ const MarkdownLink = ({
       title={title}
       href={node.target}
       trusted={trusted}
+      shouldConfirm={options.mustConfirmExternalLink}
       messageId={state.messageId}
       channelId={state.channelId}
       onClick={(event) => {
-        if (options.mustConfirmExternalLink) {
-          event?.stopPropagation();
-          event?.preventDefault();
-        }
+        if (options.mustConfirmExternalLink) event.stopPropagation();
         actions.onMarkdownInteraction?.({ type: 'link', href: node.target, event });
       }}
     >

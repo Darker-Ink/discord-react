@@ -1,5 +1,4 @@
 import { MaskedLink } from 'discord-mana';
-import { openMarkdownLink } from '@/features/text-files/lib/markdown/openMarkdownLink';
 import type { MarkdownNode } from '@/features/text-files/lib/markdown/types';
 import { Code } from './Code';
 import { MarkdownElement } from './MarkdownElement';
@@ -20,12 +19,7 @@ const renderNode = (node: MarkdownNode, key: number) => {
 
     case 'link':
       return (
-        <MaskedLink
-          key={key}
-          href={node.href}
-          title={node.title}
-          onClick={(event) => openMarkdownLink(event, node.href, node.title)}
-        >
+        <MaskedLink key={key} href={node.href} title={node.title} trusted={node.href === node.title}>
           <MarkdownNodes nodes={node.children} />
         </MaskedLink>
       );

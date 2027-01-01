@@ -5,6 +5,7 @@ import { App } from '@/app/App';
 import { startBackground } from '@/app/background';
 import { startSession } from '@/features/auth';
 import { startLocaleSync } from '@/features/language';
+import { startLinks } from '@/features/links';
 import { startNotifications } from '@/features/notifications';
 import { startPlugins } from '@/features/plugins';
 import { startThemeSync } from '@/features/themes';
@@ -14,6 +15,7 @@ import '@/shared/lib/cdn';
 startThemeSync();
 startFocusReports();
 startBackground();
+startLinks();
 startNotifications();
 void startPlugins();
 

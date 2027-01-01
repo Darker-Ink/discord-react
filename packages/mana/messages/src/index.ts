@@ -1,6 +1,13 @@
 export {};
 export * from './Embed';
-export { MaskedLink, sanitizeUrl, type MaskedLinkProps } from './MaskedLink';
+export {
+  configureMaskedLink,
+  MaskedLink,
+  sanitizeUrl,
+  type LinkClick,
+  type MaskedLinkConfig,
+  type MaskedLinkProps,
+} from './MaskedLink';
 export { default as markupStyles } from './markup/markup.module.css';
 export { default as obscuredContentStyles } from './media/ObscuredContent/ObscuredContent.module.css';
 export * from './media';

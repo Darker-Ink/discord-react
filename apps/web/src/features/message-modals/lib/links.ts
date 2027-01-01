@@ -64,8 +64,14 @@ const getTrustKey = (link: string) => {
   return isApp ? protocol : hostname;
 };
 
+/** Discord's own websites, and those that it knows. */
+const KNOWN_HOST =
+  /(^|\.)(discord|discordapp|discordmerch)\.com$|^(discord\.(gg|gift|new)|media\.discordapp\.net|(open|www)\.spotify\.com)$/;
+
+const isKnown = (key: string) => KNOWN_HOST.test(key) || linkSettings.get('trusted').includes(key);
+
 export const isTrustedLink = (link: string) => {
-  return !linkSettings.get('askBeforeLeaving') || linkSettings.get('trusted').includes(getTrustKey(link));
+  return !linkSettings.get('askBeforeLeaving') || isKnown(getTrustKey(link));
 };
 
 export const trustLink = (link: string) => {

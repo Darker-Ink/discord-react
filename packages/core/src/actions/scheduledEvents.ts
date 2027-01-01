@@ -159,6 +159,15 @@ export const createScheduledEventActions = (
       return events;
     },
 
+    /** Gets an event from a link. It can be over, or of a server that the user isn't in. */
+    load: async (guildId: string, eventId: string) => {
+      const event = await rest.get<ScheduledEvent>(Routes.guilds.scheduledEvent(guildId, eventId));
+
+      dispatcher.dispatch('GUILD_SCHEDULED_EVENT_UPDATE', event);
+
+      return event;
+    },
+
     /** Gets the user's own answers to a server's events. */
     loadOwnRsvps: async (guildId: string) => {
       const answers = await rest.get<EventUser[]>(Routes.me.scheduledEvents, { query: { guild_ids: [guildId] } });

@@ -15,13 +15,34 @@ export const sanitizeUrl = (url: string | undefined) => {
   return url;
 };
 
+/** A click on a link from a message, a profile or an embed. */
+export interface LinkClick {
+  href: string;
+  /** The reader can see where it goes, as its text is the address. */
+  trusted: boolean;
+  /** The browser doesn't follow it by itself. */
+  shouldConfirm: boolean;
+}
+
+export interface MaskedLinkConfig {
+  /** The client opens its own links in-app and untrusted ones behind a confirmation; apps can hook in here. */
+  onLinkClick?: (event: MouseEvent<HTMLElement>, click: LinkClick) => void;
+}
+
+const maskedLinkConfig: MaskedLinkConfig = {};
+
+export const configureMaskedLink = (config: MaskedLinkConfig) => {
+  Object.assign(maskedLinkConfig, config);
+};
+
 export interface MaskedLinkProps extends Omit<AnchorProps, 'onClick' | 'children'> {
   href?: string;
   title?: string;
   children?: ReactNode;
-  /** The client opens untrusted links behind a confirmation; apps can hook in here. */
+  /** Runs before the app's own handling, which is skipped when this prevents the default. */
   onClick?: MouseEventHandler<HTMLElement>;
   trusted?: boolean;
+  shouldConfirm?: boolean;
   messageId?: string;
   channelId?: string;
 }
@@ -30,7 +51,8 @@ export interface MaskedLinkProps extends Omit<AnchorProps, 'onClick' | 'children
 export const MaskedLink = memo(
   ({
     onClick,
-    trusted: _trusted,
+    trusted = false,
+    shouldConfirm = false,
     title,
     href,
     children,
@@ -38,7 +60,16 @@ export const MaskedLink = memo(
     channelId: _channelId,
     ...props
   }: MaskedLinkProps) => {
-    const handleClick = useCallback((event: MouseEvent<HTMLElement>) => onClick?.(event), [onClick]);
+    const safeHref = sanitizeUrl(href) ?? undefined;
+    const handleClick = useCallback(
+      (event: MouseEvent<HTMLElement>) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (shouldConfirm) event.preventDefault();
+        if (safeHref != null) maskedLinkConfig.onLinkClick?.(event, { href: safeHref, trusted, shouldConfirm });
+      },
+      [onClick, safeHref, trusted, shouldConfirm],
+    );
     const handleAuxClick = useCallback(
       (event: MouseEvent<HTMLElement>) => {
         if (event.button === 1) handleClick(event);
@@ -51,7 +82,7 @@ export const MaskedLink = memo(
         title={title}
         target="_blank"
         rel="noreferrer noopener"
-        href={sanitizeUrl(href) ?? undefined}
+        href={safeHref}
         onClick={handleClick}
         onAuxClick={handleAuxClick}
       >

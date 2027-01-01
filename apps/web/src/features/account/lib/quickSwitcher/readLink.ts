@@ -1,8 +1,8 @@
+import { isDiscordAddress } from '@/features/apps/lib/appLink';
 import { client } from '@/shared/lib/client';
 import { getChannel } from '@/shared/lib/guildData';
 import type { LinkEntry } from './types';
 
-const DISCORD_HOST = /^((canary|ptb)\.)?(discord|discordapp)\.com$/;
 const INVITE_LINK = /^(discord\.gg|((canary|ptb)\.)?(discord|discordapp)\.com\/invite)\/[\w-]+\/?$/;
 const MESSAGE_PATH = /^\/channels\/(?:\d+|@me)\/(\d+)\/(?:threads\/(\d+)\/)?\d+\/?$/;
 
@@ -29,9 +29,7 @@ export const readLink = (text: string): LinkEntry | undefined => {
     return { kind: 'invite', url: address.href };
   }
 
-  const isDiscord = address !== null && (DISCORD_HOST.test(address.hostname) || address.host === location.host);
-
-  if (!isDiscord || !APP_PATH.test(address.pathname)) {
+  if (!address || !isDiscordAddress(address) || !APP_PATH.test(address.pathname)) {
     return undefined;
   }
 

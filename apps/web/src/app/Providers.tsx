@@ -7,11 +7,13 @@ import {
   DisplayNameStylesContext,
   EmojiProvider,
   MediaContextProvider,
+  MessageActionsContext,
   MessageTimestampContext,
 } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ManaLanguage, useManaLanguage } from '@/features/language';
 import { renderGifFavoriteButton } from '@/features/gifs';
+import { LINK_ACTIONS } from '@/features/links';
 import { renderMessageSticker } from '@/features/stickers';
 import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
@@ -63,18 +65,20 @@ export const Providers = ({ children }: ProvidersProps) => {
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
             <DecorationsContext value={decorations}>
               <MessageTimestampContext value={timestampDisplay}>
-                <AppRoot
-                  key={intlRevision}
-                  theme={theme}
-                  clientTheme={clientTheme}
-                  density={density}
-                  platform={PLATFORM}
-                  isFirstTabMoving={FORM_PATHS.has(path)}
-                  {...accessibilityProps}
-                  manaContext={manaLanguage}
-                >
-                  {children}
-                </AppRoot>
+                <MessageActionsContext value={LINK_ACTIONS}>
+                  <AppRoot
+                    key={intlRevision}
+                    theme={theme}
+                    clientTheme={clientTheme}
+                    density={density}
+                    platform={PLATFORM}
+                    isFirstTabMoving={FORM_PATHS.has(path)}
+                    {...accessibilityProps}
+                    manaContext={manaLanguage}
+                  >
+                    {children}
+                  </AppRoot>
+                </MessageActionsContext>
               </MessageTimestampContext>
             </DecorationsContext>
           </DisplayNameStylesContext.Provider>

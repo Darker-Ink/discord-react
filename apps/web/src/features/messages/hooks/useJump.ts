@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useHistoryState } from 'wouter/use-browser-location';
 
 export interface Jump {
   /** Different for every jump, so the same message can be jumped to again. */
@@ -17,15 +18,19 @@ type JumpOptions = Partial<Pick<Jump, 'kind' | 'returnId'>>;
 
 /** `routeMessageId` is the message in the address. */
 export const useJump = (routeMessageId: string | null) => {
-  const [previousRouteId, setPreviousRouteId] = useState<string | null>(null);
+  const state = useHistoryState<{ jumpedAt?: number } | null>();
+  const [previousRouteKey, setPreviousRouteKey] = useState<string | null>(null);
   const [jump, setJump] = useState<Jump | null>(null);
 
   const jumpTo = useCallback((messageId: string, { kind = 'exact', returnId }: JumpOptions = {}) => {
     setJump((previous) => ({ key: (previous?.key ?? 0) + 1, messageId, kind, returnId }));
   }, []);
 
-  if (routeMessageId !== previousRouteId) {
-    setPreviousRouteId(routeMessageId);
+  // A link to the message that's in the address already goes there again.
+  const routeKey = routeMessageId && `${routeMessageId}:${state?.jumpedAt ?? ''}`;
+
+  if (routeKey !== previousRouteKey) {
+    setPreviousRouteKey(routeKey);
 
     if (routeMessageId) {
       jumpTo(routeMessageId);
