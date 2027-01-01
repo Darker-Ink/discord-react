@@ -1,0 +1,6 @@
+{
+  "FORUM_CHANNEL_SORT_AND_VIEW": "Sort & view",
+  "FORUM_CHANNEL_SORT_BY_DATE_POSTED": "Date posted",
+  "FORUM_CHANNEL_SORT_BY_RECENTLY_ACTIVE": "Recently active",
+  "FORUM_SEARCH_MATCHING_POSTS_ALT": "{numPosts, plural, one {# post} other {# posts}} with ‘{query}’"
+}
