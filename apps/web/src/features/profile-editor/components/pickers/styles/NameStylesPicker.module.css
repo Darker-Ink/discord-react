@@ -15,8 +15,6 @@
   display: grid;
   grid-template-columns: 424px 1fr;
   padding: 0;
-  overflow: hidden auto;
-  scrollbar-gutter: auto;
   background-color: var(--background-surface-high);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }

@@ -85,6 +85,7 @@ export const BioField = ({ form }: { form: ProfileForm }) => {
           aria-describedby={message && messageId}
           className={clsx(styles.field, error && styles.invalid)}
           innerClassName={styles.text}
+          editorClassName={styles.editor}
           value={text}
           placeholder={placeholder}
           emojiPickerProps={emojiPicker}

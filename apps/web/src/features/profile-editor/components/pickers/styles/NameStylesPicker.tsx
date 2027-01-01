@@ -42,7 +42,7 @@ export const NameStylesPicker = ({ guildId, transitionState, onClose }: PickerPr
     <ModalRoot transitionState={transitionState} size={ModalSize.LARGE} className={styles.modal}>
       <LegacyModalCloseButton className={styles.close} onClick={() => void onClose()} />
 
-      <ModalContent className={styles.content} scrollbarGutter={false}>
+      <ModalContent className={styles.content} scrollbarGutter={false} style={{ overflow: 'hidden auto' }}>
         <div className={styles.options}>
           <LegacyModalHeader separator={false} className={styles.header}>
             <Heading variant="heading-lg/semibold">{intl.string(t.DISPLAY_NAME_STYLES_MODAL_TITLE)}</Heading>

@@ -58,6 +58,8 @@
 }
 
 .field {
+  --custom-channel-textarea-text-area-height: 26px;
+  --chat-markup-line-height: 18px;
   --channel-text-area-placeholder: var(--input-placeholder-text-default);
 
   background: var(--input-background-default);
@@ -73,8 +75,14 @@
   outline-color: var(--input-border-error-default);
 }
 
-.text {
+.field .text {
+  padding-inline-start: 6px;
   background: transparent;
+}
+
+.field .editor {
+  font-size: 0.875rem;
+  line-height: 18px;
 }
 
 .message {

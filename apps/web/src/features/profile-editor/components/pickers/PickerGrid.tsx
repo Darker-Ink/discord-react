@@ -34,7 +34,7 @@ export const PickerGrid = ({ title, picker, isTall = false, tileClassName, rende
   ];
 
   return (
-    <ScrollerThin fade scrollbarGutter={false} className={clsx(styles.list, isTall && styles.tall)}>
+    <ScrollerThin fade className={clsx(styles.list, isTall && styles.tall)}>
       {sections
         .filter((section) => section.hasNone || section.items.length > 0)
         .map((section) => (

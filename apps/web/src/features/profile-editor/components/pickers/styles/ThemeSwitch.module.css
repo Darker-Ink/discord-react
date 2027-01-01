@@ -24,7 +24,6 @@
 }
 
 .selected {
-  color: var(--interactive-text-active);
   background-color: var(--background-surface-high);
   border: 1px solid var(--border-muted);
 }
