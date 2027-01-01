@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { intl, t } from '@discord-react/intl';
+import { useId, useState } from 'react';
 import {
-  AdvancedScrollerThin,
+  AdvancedScrollerNone,
   BaseModal,
   Button,
   CloseButton,
@@ -19,7 +20,7 @@ import {
   type VerificationField,
   type VerificationForm,
 } from '@/features/guilds/lib/verificationForm';
-import { useSubmit } from '@/features/modals';
+import { UserError, getFieldErrors, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import styles from './ApplicationModal.module.css';
 import { ContactRequirement, type ContactMethod } from './ContactRequirement';
@@ -38,6 +39,10 @@ interface ApplicationModalProps extends ModalRenderProps {
   isPreview?: boolean;
 }
 
+const isFormOutdated = (error: unknown) => {
+  return Object.keys(getFieldErrors(error)).some((field) => /^(version|form_fields)\b/.test(field));
+};
+
 /** Agreeing to a server's rules, or applying to join it. */
 export const ApplicationModal = ({
   guild,
@@ -50,10 +55,15 @@ export const ApplicationModal = ({
 }: ApplicationModalProps) => {
   const [fields, setFields] = useState(form.form_fields);
 
-  const { submit, isPending, error } = useSubmit(
-    () => client.joining.submitVerificationForm(guild.id, form, fields),
-    onClose,
-  );
+  const headerId = useId();
+
+  const { submit, isPending, error } = useSubmit(async () => {
+    try {
+      await client.joining.submitVerificationForm(guild.id, form, fields);
+    } catch (caught) {
+      throw isFormOutdated(caught) ? new UserError(intl.string(t.MEMBER_VERIFICATION_VERSION_MISMATCH_ERROR)) : caught;
+    }
+  }, onClose);
 
   const isApplication = hasQuestions(form);
   const contact = isApplication ? undefined : missingContact;
@@ -71,18 +81,25 @@ export const ApplicationModal = ({
     }
   };
 
+  const glow = guild.brand_color_primary ?? 'var(--background-base-lowest)';
+
   const missingText = agreesToRules
     ? 'All required fields must be filled.'
     : 'All required fields must be filled, including agreeing to the rules.';
 
   return (
-    <BaseModal transitionState={transitionState} onClose={handleClose} size="xxl" aria-label="Apply to join">
+    <BaseModal transitionState={transitionState} onClose={handleClose} size="xxl" aria-labelledby={headerId}>
       <div className={styles.close}>
         <CloseButton onClick={handleClose} />
       </div>
 
       <div className={styles.columns}>
         <aside className={styles.sidebar}>
+          <div
+            className={styles.glow}
+            style={{ background: `linear-gradient(-45deg, var(--border-subtle), ${glow})` }}
+          />
+
           <GuildProfile
             className={styles.profile}
             profile={getGuildProfileRecord(guild)}
@@ -92,34 +109,32 @@ export const ApplicationModal = ({
         </aside>
 
         <div className={styles.main}>
-          <AdvancedScrollerThin className={styles.scroller}>
-            <Heading variant="heading-xxl/medium">
-              {isApplication ? (
-                <>
-                  Answer a few questions to join <strong>{guild.name}</strong>
-                </>
-              ) : (
-                'Before you can talk here...'
-              )}
-            </Heading>
+          <AdvancedScrollerNone className={styles.scroller} fade>
+            <div className={styles.content}>
+              <Heading id={headerId} className={styles.title} variant="heading-xxl/medium">
+                {isApplication
+                  ? intl.format(t.MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE, { guildName: guild.name })
+                  : intl.string(t.MEMBER_VERIFICATION_MODAL_TITLE)}
+              </Heading>
 
-            <Text variant="body-sm/normal" color="text-default">
-              {isApplication
-                ? 'The server admin will get back to you shortly after you submit.'
-                : 'You’ll need to complete the required steps below.'}
-            </Text>
+              <Text variant="body-sm/normal" color="text-default">
+                {isApplication
+                  ? intl.string(t.MEMBER_VERIFICATION_APPLICATION_REFRESH_SUBTITLE)
+                  : intl.string(t.MEMBER_VERIFICATION_MODAL_SUBTITLE)}
+              </Text>
 
-            {contact && <ContactRequirement method={contact} isPreview={isPreview} onVerifyPhone={onVerifyPhone} />}
+              {contact && <ContactRequirement method={contact} isPreview={isPreview} onVerifyPhone={onVerifyPhone} />}
 
-            {fields.map((field, index) => (
-              <FormField
-                key={index}
-                field={field}
-                autoFocus={index === 0}
-                onChange={(next) => updateField(index, next)}
-              />
-            ))}
-          </AdvancedScrollerThin>
+              {fields.map((field, index) => (
+                <FormField
+                  key={index}
+                  field={field}
+                  autoFocus={index === 0}
+                  onChange={(next) => updateField(index, next)}
+                />
+              ))}
+            </div>
+          </AdvancedScrollerNone>
 
           <footer className={styles.footer}>
             <div className={styles.note}>

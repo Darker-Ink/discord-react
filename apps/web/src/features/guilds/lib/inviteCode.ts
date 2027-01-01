@@ -1,9 +1,7 @@
-const INVITE_LINK = /^(?:https?:\/\/)?(?:www\.)?(?:discord\.gg|discord(?:app)?\.com\/invite)\/([\w-]+)\/?(?:[?#].*)?$/i;
-const CODE = /^[\w-]+$/;
+/** The code at the end of an invite link, or the text itself when it's only a code. */
+export const parseInvite = (text: string) => {
+  const [address, query] = text.trim().split('?');
+  const code = address.split('/').filter(Boolean).at(-1) ?? '';
 
-/** The code in an invite link, or of an invite that's only a code. Null when it's neither. */
-export const parseInviteCode = (text: string) => {
-  const trimmed = text.trim();
-
-  return CODE.test(trimmed) ? trimmed : (INVITE_LINK.exec(trimmed)?.[1] ?? null);
+  return { code, eventId: new URLSearchParams(query).get('event') ?? undefined };
 };

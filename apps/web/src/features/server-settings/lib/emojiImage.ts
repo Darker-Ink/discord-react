@@ -1,3 +1,4 @@
+import { APIError } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
@@ -22,13 +23,50 @@ export interface EmojiSource {
   isAnimated: boolean;
 }
 
-/** Only letters, digits and underscores are allowed. */
-export const cleanEmojiName = (name: string) => name.replaceAll(/\s/g, '_').replaceAll(/\W/g, '');
+/** Only letters, digits and underscores are allowed. Names that are too short get underscores. */
+const fixEmojiName = (name: string) => {
+  return name.replaceAll(/\W/g, '').slice(0, MAX_EMOJI_NAME_LENGTH).padEnd(MIN_EMOJI_NAME_LENGTH, '_');
+};
 
-export const getFileEmojiName = (file: File) => {
-  const name = cleanEmojiName(file.name.replace(/\.\w+$/, '')).slice(0, MAX_EMOJI_NAME_LENGTH);
+/** For while someone types. The first letter is left alone, so that it doesn't get an underscore. */
+export const cleanEmojiName = (name: string) => {
+  const withoutSpaces = name.replaceAll(/\s/g, '_');
 
-  return name.length < MIN_EMOJI_NAME_LENGTH ? 'emoji' : name;
+  return withoutSpaces.length < MIN_EMOJI_NAME_LENGTH ? withoutSpaces : fixEmojiName(withoutSpaces);
+};
+
+export const getFileEmojiName = (file: File) => fixEmojiName(file.name.replace(/\.[^.]*$/, ''));
+
+/** Discord's error codes for an upload. */
+const NO_SLOTS_CODES = [30008, 30018];
+const TOO_BIG_CODES = [50035, 50045];
+const RESIZE_ANIMATED_CODE = 50138;
+
+const describeTooBig = () => intl.formatToPlainString(t.EMOJI_TOO_BIG, { maxSize: MAX_EMOJI_SIZE / 1024 });
+
+/** What to say about an error while uploading. */
+export const describeEmojiError = (error: unknown) => {
+  if (error instanceof UserError) {
+    return error.message;
+  }
+
+  if (!(error instanceof APIError)) {
+    return intl.string(t.GENERIC_ERROR_TITLE);
+  }
+
+  if (error.status === 429) {
+    return intl.string(t.UPLOAD_ERROR_RATE_LIMIT);
+  }
+
+  if (NO_SLOTS_CODES.includes(error.code)) {
+    return intl.string(t.EMOJI_STUDIO_TOO_MANY_EMOJI);
+  }
+
+  if (TOO_BIG_CODES.includes(error.code)) {
+    return describeTooBig();
+  }
+
+  return intl.string(error.code === RESIZE_ANIMATED_CODE ? t.UPLOAD_ERROR_RESIZE_ANIMATED : t.GENERIC_ERROR_TITLE);
 };
 
 const downloadEmoji = async ({ id, name, animated }: ServerEmoji) => {
@@ -74,7 +112,7 @@ export const createEmojiImage = async (dataUri: string, isMoving: boolean) => {
   }
 
   if (blob.size > MAX_EMOJI_SIZE) {
-    throw new UserError(intl.formatToPlainString(t.EMOJI_TOO_BIG, { maxSize: MAX_EMOJI_SIZE / 1024 }));
+    throw new UserError(describeTooBig());
   }
 
   return dataUri;

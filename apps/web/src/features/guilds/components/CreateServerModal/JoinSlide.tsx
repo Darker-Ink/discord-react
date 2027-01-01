@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { Button, FlexJustify, Text, TextButton, TextInput } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { useState, type ReactNode } from 'react';
+import type { AcceptedInvite } from '@discord-react/core';
+import { Button, Clickable, Text, TextButton, TextInput } from 'discord-mana';
 import { useFocusWhenReady } from '@/features/guilds/hooks/useFocusWhenReady';
-import { acceptInvite } from '@/features/guilds/lib/createServer';
-import { parseInviteCode } from '@/features/guilds/lib/inviteCode';
-import { UserError, useSubmit } from '@/features/modals';
-import { openServer } from '@/shared/lib/openServer';
+import { joinServer } from '@/features/guilds/lib/createServer';
+import { useSubmit } from '@/features/modals';
+import { describeInviteError } from './describeInviteError';
 import { DiscoverRow } from './DiscoverRow';
 import styles from './JoinSlide.module.css';
 import { SlideLayout } from './SlideLayout';
@@ -13,28 +14,25 @@ const EXAMPLES = ['hTKzmak', 'https://discord.gg/hTKzmak', 'https://discord.gg/w
 
 interface JoinSlideProps {
   isReady: boolean;
+  onJoined: (invite: AcceptedInvite) => void;
   onDiscover?: () => void;
   onBack: () => void;
   onClose: () => void;
 }
 
-export const JoinSlide = ({ isReady, onDiscover, onBack, onClose }: JoinSlideProps) => {
+export const JoinSlide = ({ isReady, onJoined, onDiscover, onBack, onClose }: JoinSlideProps) => {
   const [invite, setInvite] = useState('');
+  const [error, setError] = useState<ReactNode>();
   const inviteRef = useFocusWhenReady<HTMLInputElement>(isReady);
 
-  const { submit, isPending, error } = useSubmit(async () => {
-    const code = parseInviteCode(invite);
-
-    if (!code) {
-      throw new UserError('Please enter a valid invite link or invite code.');
-    }
-
-    const accepted = await acceptInvite(code);
-
-    if (accepted?.guild) {
-      void openServer(accepted.guild.id, accepted.channel?.id);
-    }
-  }, onClose);
+  const { submit, isPending } = useSubmit(
+    async () => {
+      setError(undefined);
+      onJoined(await joinServer(invite.trim()));
+    },
+    undefined,
+    (caught) => setError(describeInviteError(caught)),
+  );
 
   const discover = () => {
     onClose();
@@ -45,35 +43,44 @@ export const JoinSlide = ({ isReady, onDiscover, onBack, onClose }: JoinSlidePro
     <SlideLayout
       title="Join a Server"
       subtitle="Enter an invite below to join an existing server"
+      subtitleVariant="body-sm/normal"
       onClose={onClose}
       onSubmit={() => void submit()}
-      footerJustify={FlexJustify.BETWEEN}
       footer={
         <>
-          <Button variant="primary" type="submit" text="Join Server" loading={isPending} />
-          <TextButton variant="secondary" textVariant="body-sm/medium" text="Back" onClick={onBack} />
+          {/* Not a submit button, or the browser would complain about an empty field before we do. */}
+          <Button
+            variant="primary"
+            text={intl.string(t.NUF_JOIN_SERVER_BUTTON)}
+            loading={isPending}
+            onClick={() => void submit()}
+          />
+
+          <TextButton variant="primary" textVariant="body-sm/medium" text="Back" onClick={onBack} />
         </>
       }
     >
-      <TextInput
-        label="Invite link"
-        required
-        placeholder={EXAMPLES[1]}
-        value={invite}
-        onChange={setInvite}
-        error={error}
-        inputRef={inviteRef}
-      />
+      <div className={styles.field}>
+        <TextInput
+          label={intl.string(t.FORM_LABEL_INVITE_LINK)}
+          required
+          placeholder={EXAMPLES[1]}
+          value={invite}
+          onChange={setInvite}
+          error={error}
+          inputRef={inviteRef}
+        />
+      </div>
 
-      <Text className={styles.label} variant="body-sm/medium" color="text-subtle">
-        Invites should look like
+      <Text variant="body-sm/medium" color="text-subtle">
+        {intl.string(t.JOIN_SERVER_INVITE_EXAMPLES_HEADER)}
       </Text>
 
       <div className={styles.examples}>
         {EXAMPLES.map((example) => (
-          <button key={example} type="button" className={styles.example} onClick={() => setInvite(example)}>
+          <Clickable key={example} className={styles.example} onClick={() => setInvite(example)}>
             {example}
-          </button>
+          </Clickable>
         ))}
       </div>
 

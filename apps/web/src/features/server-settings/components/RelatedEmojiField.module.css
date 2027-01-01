@@ -1,32 +1,31 @@
 .box {
-  position: relative;
-  height: 40px;
-}
-
-.button {
-  display: flex;
-  flex: 1;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   gap: var(--space-8);
-  min-width: 0;
-  height: 100%;
+  min-width: 16ch;
+  min-height: var(--control-input-height-md);
   padding: 0 var(--space-12);
-  color: var(--interactive-text-default);
+  cursor: pointer;
 }
 
-.emoji {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+.chosen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.clearButton {
-  position: absolute;
-  inset-inline-end: var(--space-4);
-  opacity: 0;
+.clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-subtle);
+  transition: color 0.2s ease;
 }
 
-.box:hover .clearButton,
-.clearButton:focus-within {
-  opacity: 1;
+.clear:hover {
+  color: var(--icon-strong);
+}
+
+.box:not(:hover, :focus-within) .clear {
+  display: none;
 }

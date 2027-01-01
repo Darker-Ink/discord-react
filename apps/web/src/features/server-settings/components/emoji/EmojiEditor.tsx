@@ -1,19 +1,23 @@
 import { useState } from 'react';
-import { Button, CloseButton, Heading, IconButton, Stack, Text, TextInput, Tooltip, UnsendIcon } from 'discord-mana';
+import { Button, CloseButton, Heading, Stack, Text, TextInput } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
-import { useSubmit } from '@/features/modals';
-import { ServerSelect, type ServerOption } from '@/features/server-settings/components/ServerSelect';
+import { useCloseGuard, useSubmit } from '@/features/modals';
+import type { ServerOption } from '@/features/server-settings/components/ServerSelect';
 import {
-  MAX_EMOJI_NAME_LENGTH,
   MIN_EMOJI_NAME_LENGTH,
   cleanEmojiName,
   createEmojiImage,
+  describeEmojiError,
   getFileEmojiName,
   type EmojiSource,
 } from '@/features/server-settings/lib/emojiImage';
-import { ImageCropper, useImageCrop, type CropShape } from '@/shared/components/ImageCropper';
+import { EMOJI_MODAL_KEY, discardEmoji } from '@/features/server-settings/lib/emojiModal';
+import { useImageCrop } from '@/shared/components/ImageCropper';
+import { EmojiCropper } from './EmojiCropper';
 import styles from './EmojiEditor.module.css';
 import { EmojiPreview } from './EmojiPreview';
+import { EmojiServerSelect } from './EmojiServerSelect';
+import { ResetEditsButton } from './ResetEditsButton';
 
 export interface EmojiServer extends ServerOption {
   freeAnimatedSlots?: number;
@@ -41,13 +45,8 @@ interface EmojiEditorProps {
 
   onSubmit: (emoji: NewEmoji) => unknown;
   onSuccess: () => void;
-
-  /** They want to close it. */
   onClose: () => void;
 }
-
-/** Emoji are square, and none of the corners are cut off. */
-const EMOJI_SHAPE: CropShape = { aspectRatio: 1, maxWidth: 128, outline: 'rectangle' };
 
 export const EmojiEditor = ({
   source,
@@ -59,26 +58,53 @@ export const EmojiEditor = ({
   onSuccess,
   onClose,
 }: EmojiEditorProps) => {
-  const crop = { ...useImageCrop(source.file, 'guildIcon'), shape: EMOJI_SHAPE };
+  const crop = useImageCrop(source.file, 'emoji');
   const [name, setName] = useState(savedName ?? getFileEmojiName(source.file));
   const [guildId, setGuildId] = useState(initialGuildId);
+
+  const requestClose = () => {
+    if (crop.isEdited) {
+      void discardEmoji.open({ onDiscard: onClose });
+    } else {
+      onClose();
+    }
+  };
+
+  useCloseGuard(EMOJI_MODAL_KEY, requestClose);
 
   const options = servers?.map(({ freeAnimatedSlots, ...server }) => ({
     ...server,
     freeSlots: source.isAnimated ? freeAnimatedSlots : server.freeSlots,
   }));
 
-  const isFull = options?.find(({ id }) => id === guildId)?.freeSlots === 0;
-
-  const { submit, isPending, error } = useSubmit(async () => {
-    if (guildId) {
-      const image = await createEmojiImage(await crop.exportImage(), source.isAnimated);
-
-      await onSubmit({ guildId, name, image });
+  const getServerError = () => {
+    if (options?.length === 0) {
+      return intl.string(t.EMOJI_STUDIO_NO_PERMISSIONS);
     }
-  }, onSuccess);
 
-  const canSubmit = !!crop.layout && !!guildId && !isFull && name.length >= MIN_EMOJI_NAME_LENGTH;
+    return options?.find(({ id }) => id === guildId)?.freeSlots === 0
+      ? intl.string(t.EMOJI_STUDIO_TOO_MANY_EMOJI)
+      : undefined;
+  };
+
+  const serverError = getServerError();
+  const [error, setError] = useState<string>();
+
+  const { submit, isPending } = useSubmit(
+    async () => {
+      setError(undefined);
+
+      if (guildId) {
+        const image = await createEmojiImage(await crop.exportImage(), source.isAnimated);
+
+        await onSubmit({ guildId, name, image });
+      }
+    },
+    onSuccess,
+    (caught) => setError(describeEmojiError(caught)),
+  );
+
+  const canSubmit = !!crop.layout && !!guildId && !serverError && name.length >= MIN_EMOJI_NAME_LENGTH;
 
   return (
     <form
@@ -93,36 +119,19 @@ export const EmojiEditor = ({
       }}
     >
       <div className={styles.canvas}>
-        <header className={styles.header}>
-          <CloseButton size="md" onClick={onClose} />
+        <EmojiCropper crop={crop} disabled={isPending} />
 
-          <Heading variant="heading-lg/medium" color="text-strong">
+        <header className={styles.header}>
+          <CloseButton size="md" onClick={requestClose} />
+
+          <Heading className={styles.title} variant="heading-lg/medium" color="text-strong">
             {title}
           </Heading>
 
-          <Tooltip text={intl.string(t.EMOJI_STUDIO_RESET_ACTION_TITLE)}>
-            <IconButton
-              type="button"
-              variant="icon-only"
-              icon={UnsendIcon}
-              aria-label={intl.string(t.EMOJI_STUDIO_RESET_ACTION_TITLE)}
-              disabled={!crop.isEdited || isPending}
-              onClick={crop.reset}
-            />
-          </Tooltip>
+          <div className={styles.reset}>
+            <ResetEditsButton onReset={crop.reset} />
+          </div>
         </header>
-
-        <div className={styles.cropper}>
-          <ImageCropper
-            crop={crop}
-            disabled={isPending}
-            aria-label={intl.formatToPlainString(t.IMAGE_CROP_CONTROLS_GROUP_LABEL, { filename: source.file.name })}
-          />
-
-          <Text className={styles.hint} variant="body-sm/normal" color="text-muted">
-            {intl.string(t.EMOJI_STUDIO_PAN_HINT)}
-          </Text>
-        </div>
       </div>
 
       <aside className={styles.details}>
@@ -132,30 +141,27 @@ export const EmojiEditor = ({
           <TextInput
             label={intl.string(t.EMOJI_STUDIO_EMOJI_NAME)}
             required
-            autoFocus
             clearable
             placeholder={intl.string(t.EMOJI_STUDIO_PLACEHOLDER)}
-            maxLength={MAX_EMOJI_NAME_LENGTH}
             value={name}
             onChange={(value) => setName(cleanEmojiName(value))}
           />
 
           {options && (
-            <ServerSelect
-              label={intl.string(t.EMOJI_STUDIO_UPLOAD_TO)}
-              placeholder={intl.string(t.EMOJI_STUDIO_SELECT_SERVER)}
-              formatSlots={(count) => intl.formatToPlainString(t.EMOJI_STUDIO_OPEN_SLOTS, { count })}
-              servers={options}
-              value={guildId}
-              onChange={setGuildId}
-            />
+            <EmojiServerSelect servers={options} value={guildId} onChange={setGuildId} errorMessage={serverError} />
           )}
         </Stack>
 
         <div className={styles.footer}>
-          {(error || isFull) && (
+          {crop.hasFailed && (
             <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
-              {error ?? intl.string(t.EMOJI_STUDIO_TOO_MANY_EMOJI)}
+              {intl.format(t.EMOJI_STUDIO_LOAD_IMAGE_ERROR, {})}
+            </Text>
+          )}
+
+          {error && (
+            <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
+              {error}
             </Text>
           )}
 

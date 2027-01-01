@@ -5,14 +5,24 @@
   box-sizing: border-box;
   height: 94px;
   padding: var(--space-8);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--background-base-lowest);
+  border-radius: var(--radius-xs);
   background-color: var(--background-base-lower);
   user-select: none;
 }
 
+.box:has(.play) {
+  gap: 0;
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
 .play {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0 var(--space-4);
 }
 
@@ -23,43 +33,32 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-round);
+  background-color: var(--background-surface-high);
+  color: var(--text-default);
+}
+
+.trimmerButton {
   background-color: var(--background-base-lowest);
   color: var(--interactive-text-default);
 }
 
-.playButton:hover {
+.trimmerButton:hover {
   background-color: var(--background-mod-normal);
   color: var(--interactive-text-hover);
 }
 
-.duration {
-  position: absolute;
-  top: 100%;
-  inset-inline: 0;
+/* Without a height of its own, it only moves the button up a little. */
+.length {
+  height: 0;
   margin-top: var(--space-4);
-  text-align: center;
 }
 
-.timeline {
-  position: relative;
+.waveform {
   flex: 1;
-  height: 72px;
-  margin: 0 var(--space-16);
+  height: 100%;
 }
 
-.cutStart,
-.cutEnd {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background-color: var(--background-base-lower);
-  opacity: 0.7;
-}
-
-.cutStart {
-  left: 0;
-}
-
-.cutEnd {
-  right: 0;
+.spinner {
+  flex: 1;
+  opacity: 0.6;
 }

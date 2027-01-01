@@ -1,10 +1,9 @@
 .row {
   display: flex;
-  gap: var(--space-16);
   align-items: center;
   width: 100%;
   margin-bottom: var(--space-8);
-  padding: var(--space-16);
+  padding: 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background-color: var(--background-mod-muted);
@@ -16,10 +15,24 @@
   background-color: var(--interactive-background-hover);
 }
 
+:global(.keyboard-mode) .row:focus {
+  background-color: var(--interactive-background-selected);
+}
+
 .row:active {
   background-color: var(--interactive-background-active);
 }
 
+.icon {
+  margin: var(--space-16);
+  filter: saturate(var(--saturation-factor, 1));
+}
+
 .label {
-  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arrow {
+  margin-inline: auto var(--space-16);
 }

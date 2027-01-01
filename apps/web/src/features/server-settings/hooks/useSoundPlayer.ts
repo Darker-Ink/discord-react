@@ -66,5 +66,5 @@ export const useSoundPlayer = ({ start, end }: SoundSelection, volume: number) =
     return () => cancelAnimationFrame(frame);
   }, [isPlaying, start, end]);
 
-  return { audioRef, isPlaying, position, seek, toggle: isPlaying ? stop : play };
+  return { audioRef, isPlaying, position, stop, seek, toggle: isPlaying ? stop : play };
 };

@@ -14,7 +14,7 @@ export const DeleteServerModal = ({ guild, ...props }: DeleteServerModalProps) =
   const [name, setName] = useState('');
 
   const submit = () => {
-    if (name.trim().toLowerCase() !== guild.name.trim().toLowerCase()) {
+    if (name.toLowerCase() !== guild.name.toLowerCase()) {
       throw new UserError(intl.string(t.DELETE_SERVER_INCORRECT_NAME));
     }
 
@@ -28,6 +28,7 @@ export const DeleteServerModal = ({ guild, ...props }: DeleteServerModalProps) =
       subtitle={intl.format(t.DELETE_SERVER_BODY, { name: guild.name })}
       submitText={intl.string(t.DELETE_SERVER)}
       submitVariant="critical-primary"
+      showsErrorAsText
       onSubmit={submit}
     >
       <TextInput

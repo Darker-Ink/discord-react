@@ -11,7 +11,6 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
-import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
 import styles from './AdoptTagModal.module.css';
 import { TagPreview } from './TagPreview';
@@ -26,10 +25,6 @@ export interface ServerTag {
 interface AdoptTagModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name' | 'icon'>;
   tag: ServerTag;
-
-  /** The current user, for the preview. */
-  user: Person;
-
   isAdopted?: boolean;
   onEditProfile?: () => void;
 }
@@ -37,7 +32,6 @@ interface AdoptTagModalProps extends ModalRenderProps {
 export const AdoptTagModal = ({
   guild,
   tag,
-  user,
   isAdopted = false,
   onEditProfile,
   transitionState,
@@ -99,7 +93,7 @@ export const AdoptTagModal = ({
         </div>
 
         <div className={styles.preview}>
-          <TagPreview guildId={guild.id} tag={tag} user={user} />
+          <TagPreview guildId={guild.id} tag={tag} />
         </div>
       </div>
 

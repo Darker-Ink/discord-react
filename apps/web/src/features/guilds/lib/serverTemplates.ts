@@ -1,24 +1,22 @@
-import type { ComponentType } from 'react';
 import { ChannelType, PermissionFlagsBits, type APIRole } from 'discord-api-types/v10';
-import {
-  BookIcon,
-  EducationIcon,
-  FriendsIcon,
-  GameControllerIcon,
-  LocationIcon,
-  PaintPaletteIcon,
-  GlobeEarthIcon,
-  type IconProps,
-} from 'discord-mana';
 import type { NewGuildChannel } from '@discord-react/core';
+import createIcon from '@/features/guilds/assets/templates/create.svg';
+import creatorsIcon from '@/features/guilds/assets/templates/creators.svg';
+import friendsIcon from '@/features/guilds/assets/templates/friends.svg';
+import gamingIcon from '@/features/guilds/assets/templates/gaming.svg';
+import localCommunityIcon from '@/features/guilds/assets/templates/local-community.svg';
+import schoolClubIcon from '@/features/guilds/assets/templates/school-club.svg';
+import studyGroupIcon from '@/features/guilds/assets/templates/study-group.svg';
 
 type TemplateRole = Pick<APIRole, 'id' | 'name' | 'permissions'> & Partial<APIRole>;
 
 export interface ServerTemplate {
   code: string;
   label: string;
-  icon: ComponentType<IconProps>;
-  iconColor: string;
+
+  /** An image's URL. */
+  icon: string;
+
   channels: NewGuildChannel[];
   roles?: TemplateRole[];
   systemChannelId: string | null;
@@ -111,8 +109,7 @@ const SCHOOL_CLUB_ROLES: TemplateRole[] = [
 export const EMPTY_SERVER = createTemplate({
   code: '2TffvPucqHkN',
   label: 'Create My Own',
-  icon: GlobeEarthIcon,
-  iconColor: '#28d270',
+  icon: createIcon,
   categories: {},
 });
 
@@ -120,8 +117,7 @@ export const SERVER_TEMPLATES = [
   createTemplate({
     code: 'hvtBQMfw6uSJ',
     label: 'Gaming',
-    icon: GameControllerIcon,
-    iconColor: '#5865f2',
+    icon: gamingIcon,
     categories: {
       'Text Channels': [text('general'), text('clips-and-highlights')],
       'Voice Channels': [voice('Lobby'), voice('Gaming')],
@@ -130,8 +126,7 @@ export const SERVER_TEMPLATES = [
   createTemplate({
     code: 'hgM48av5Q69A',
     label: 'Friends',
-    icon: FriendsIcon,
-    iconColor: '#ff4cd2',
+    icon: friendsIcon,
     categories: {
       'Text Channels': [text('general'), text('games'), text('music')],
       'Voice Channels': [voice('Lounge'), voice('Stream Room')],
@@ -140,8 +135,7 @@ export const SERVER_TEMPLATES = [
   createTemplate({
     code: 'FbwUwRp4j8Es',
     label: 'Study Group',
-    icon: BookIcon,
-    iconColor: '#fe6e0d',
+    icon: studyGroupIcon,
     categories: {
       Information: [text('welcome-and-rules'), text('notes-resources')],
       'Text Channels': [text('general'), text('homework-help'), text('session-planning'), text('off-topic')],
@@ -151,8 +145,7 @@ export const SERVER_TEMPLATES = [
   createTemplate({
     code: 'Ctg7PUHcQmZu',
     label: 'School Club',
-    icon: EducationIcon,
-    iconColor: '#949cf7',
+    icon: schoolClubIcon,
     categories: {
       Information: [text('welcome-and-rules'), text('announcements'), text('resources')],
       'Text Channels': [text('general'), text('meeting-plans'), text('off-topic')],
@@ -163,8 +156,7 @@ export const SERVER_TEMPLATES = [
   createTemplate({
     code: '64UDvRNCC52Y',
     label: 'Local Community',
-    icon: LocationIcon,
-    iconColor: '#35ed7e',
+    icon: localCommunityIcon,
     categories: {
       Information: [text('welcome-and-rules'), text('announcements'), text('resources')],
       'Text Channels': [text('general'), text('meeting-plans'), text('off-topic')],
@@ -174,8 +166,7 @@ export const SERVER_TEMPLATES = [
   createTemplate({
     code: '6exdzMgjZgah',
     label: 'Artists & Creators',
-    icon: PaintPaletteIcon,
-    iconColor: '#fe9242',
+    icon: creatorsIcon,
     categories: {
       Information: [text('welcome-and-rules'), text('announcements')],
       'Text Channels': [text('general'), text('events'), text('ideas-and-feedback')],

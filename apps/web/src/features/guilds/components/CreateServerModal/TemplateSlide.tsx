@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, Heading, Text } from 'discord-mana';
 import { EMPTY_SERVER, SERVER_TEMPLATES, type ServerTemplate } from '@/features/guilds/lib/serverTemplates';
 import { OptionRow } from './OptionRow';
@@ -15,7 +16,6 @@ export const TemplateSlide = ({ onChoose, onJoin, onClose }: TemplateSlideProps)
     <OptionRow
       key={template.code}
       icon={template.icon}
-      iconColor={template.iconColor}
       label={template.label}
       onClick={() => onChoose(template)}
       autoFocus={template === EMPTY_SERVER}
@@ -25,8 +25,10 @@ export const TemplateSlide = ({ onChoose, onJoin, onClose }: TemplateSlideProps)
   return (
     <SlideLayout
       title="Create Your Server"
-      subtitle={'Your server is where you and your friends hang out.\nMake yours and start talking.'}
+      subtitle={intl.string(t.NUF_DESKTOP_TEMPLATES_SUBTITLE)}
+      className={styles.slide}
       contentClassName={styles.templates}
+      hasScrollbarGutter={false}
       onClose={onClose}
       footer={
         <div className={styles.footer}>
@@ -37,8 +39,8 @@ export const TemplateSlide = ({ onChoose, onJoin, onClose }: TemplateSlideProps)
     >
       {renderTemplate(EMPTY_SERVER)}
 
-      <Text className={styles.label} variant="body-sm/medium" color="text-default">
-        Start from a template
+      <Text className={styles.label} variant="body-xs/semibold" color="text-default">
+        {intl.string(t.GUILD_TEMPLATE_SELECTOR_OPTION_HEADER)}
       </Text>
 
       {SERVER_TEMPLATES.map(renderTemplate)}

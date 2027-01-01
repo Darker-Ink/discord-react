@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
-import { FormModal } from '@/features/modals';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import type { TextField } from '@/features/guilds/lib/verificationForm';
-import { MAX_QUESTION_LENGTH, toSingleLine } from '@/features/server-settings/lib/formQuestions';
+import { MAX_QUESTION_LENGTH, readQuestion, toSingleLine } from '@/features/server-settings/lib/formQuestions';
 
 interface TextQuestionModalProps extends ModalRenderProps {
   type: TextField['field_type'];
@@ -29,22 +29,29 @@ const TEXTS = {
 export const TextQuestionModal = ({ type, question, onSave, ...props }: TextQuestionModalProps) => {
   const [label, setLabel] = useState(question?.label ?? '');
 
+  const { clearError, ...form } = useSubmit(() => {
+    return onSave({ ...question, field_type: type, label: readQuestion(label), required: true });
+  }, props.onClose);
+
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={form}
       title={intl.string(TEXTS[type].title)}
       subtitle={intl.string(TEXTS[type].subtitle)}
       submitText={intl.string(t.SAVE)}
-      canSubmit={label.trim() !== ''}
-      onSubmit={() => onSave({ ...question, field_type: type, label: label.trim(), required: true })}
+      showsErrorAsText
     >
       <TextInput
         autoFocus
         placeholder={intl.string(t.MEMBER_VERIFICATION_FIELD_QUESTION)}
         maxLength={MAX_QUESTION_LENGTH}
         value={label}
-        onChange={(value) => setLabel(toSingleLine(value))}
+        onChange={(value) => {
+          setLabel(toSingleLine(value));
+          clearError();
+        }}
       />
-    </FormModal>
+    </FormModalFrame>
   );
 };

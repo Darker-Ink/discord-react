@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useMemo, useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { SearchableSelect, Stack, Text } from 'discord-mana';
@@ -61,11 +62,11 @@ export const ChannelOverrides = ({ channels, hasUnreadSettings, ...state }: Chan
 
   const remove = (channelId: string) => {
     setAddedIds(addedIds.filter((id) => id !== channelId));
-    updateChannel(channelId, createOverrideRemoval(getChannelOverride(settings, channelId)));
+    updateChannel(channelId, createOverrideRemoval(getChannelOverride(settings, channelId), hasUnreadSettings));
   };
 
   return (
-    <Stack gap={24}>
+    <Stack gap={30}>
       <SearchableSelect
         label={PLACEHOLDER}
         description={HINT}
@@ -76,7 +77,7 @@ export const ChannelOverrides = ({ channels, hasUnreadSettings, ...state }: Chan
         onSelectionChange={(id: unknown) => typeof id === 'string' && setAddedIds([...addedIds, id])}
       />
 
-      <div className={styles.table} role="table" aria-label="Notification Overrides">
+      <div role="table" aria-label={intl.string(t.NOTIFICATION_OVERRIDES)}>
         <OverrideTableHeader levels={levels} />
 
         {overridden.map((channel) => (
@@ -94,7 +95,7 @@ export const ChannelOverrides = ({ channels, hasUnreadSettings, ...state }: Chan
 
         {overridden.length === 0 && (
           <div className={styles.empty} role="row">
-            <Text role="cell" variant="body-sm/semibold" color="text-muted">
+            <Text className={styles.hint} role="cell" variant="body-sm/semibold">
               {HINT}
             </Text>
           </div>

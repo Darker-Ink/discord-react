@@ -1,0 +1,11 @@
+.section {
+  margin-block: var(--space-8) 30px;
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.divider {
+  margin-bottom: 20px;
+}

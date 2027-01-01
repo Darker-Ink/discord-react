@@ -1,6 +1,7 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
-import { useState, type DragEvent } from 'react';
-import { CircleXIcon, DragIcon, IconButton, TextArea } from 'discord-mana';
+import { useEffect, useRef, useState, type DragEvent } from 'react';
+import { CircleXIcon, DragIcon, IconButton } from 'discord-mana';
 import styles from './RuleInput.module.css';
 
 const RULE_LENGTH = 300;
@@ -10,6 +11,10 @@ interface RuleInputProps {
   onChange: (value: string) => void;
   onClear: () => void;
   canMove: boolean;
+
+  /** For a rule that was just added. */
+  isNew: boolean;
+
   isDragged: boolean;
   onDragStart: () => void;
   onDragEnd: () => void;
@@ -23,12 +28,20 @@ export const RuleInput = ({
   onChange,
   onClear,
   canMove,
+  isNew,
   isDragged,
   onDragStart,
   onDragEnd,
   onDragOver,
 }: RuleInputProps) => {
   const [isHandleHeld, setIsHandleHeld] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (isNew) {
+      inputRef.current?.focus();
+    }
+  }, [isNew]);
 
   const handleDragOver = (event: DragEvent) => {
     event.preventDefault();
@@ -58,17 +71,15 @@ export const RuleInput = ({
         </span>
       )}
 
-      <div className={styles.input}>
-        <TextArea
-          aria-label="Rule"
-          placeholder="Enter a rule"
-          maxLength={RULE_LENGTH}
-          rows={1}
-          autosize
-          value={value}
-          onChange={onChange}
-        />
-      </div>
+      <textarea
+        ref={inputRef}
+        className={styles.input}
+        aria-label={intl.string(t.MEMBER_VERIFICATION_RULE_PLACEHOLDER)}
+        placeholder={intl.string(t.MEMBER_VERIFICATION_RULE_PLACEHOLDER)}
+        maxLength={RULE_LENGTH}
+        value={value}
+        onChange={({ currentTarget }) => onChange(currentTarget.value)}
+      />
 
       <div className={styles.clear}>
         <IconButton size="sm" variant="icon-only" icon={CircleXIcon} aria-label="Clear" onClick={onClear} />

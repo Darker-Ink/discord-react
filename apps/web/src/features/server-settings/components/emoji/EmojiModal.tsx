@@ -1,8 +1,8 @@
-import { CloseButton, ModalRoot, Spinner, Text, showToast, type ModalRenderProps } from 'discord-mana';
+import { CloseButton, Heading, ModalRoot, Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
-import { useCloseGuard } from '@/features/modals';
+import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { useEmojiSource } from '@/features/server-settings/hooks/useEmojiSource';
-import { EMOJI_MODAL_KEY, discardEmoji } from '@/features/server-settings/lib/emojiModal';
+import { replaceEmoji } from '@/features/server-settings/lib/replaceEmoji';
 import type { ServerEmoji } from '@/features/server-settings/lib/emojiImage';
 import { client } from '@/shared/lib/client';
 import { EmojiEditor, type EmojiServer, type NewEmoji } from './EmojiEditor';
@@ -23,23 +23,14 @@ interface EmojiModalProps extends ModalRenderProps {
 export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }: EmojiModalProps) => {
   const { source, error } = useEmojiSource(image);
   const emoji = image instanceof File ? undefined : image;
-
-  const requestClose = () => {
-    if (source) {
-      void discardEmoji.open({ onDiscard: onClose });
-    } else {
-      onClose();
-    }
-  };
-
-  useCloseGuard(EMOJI_MODAL_KEY, requestClose);
+  const title = emoji ? intl.string(t.EDIT_EMOJI) : intl.string(t.ADD_EMOJI);
 
   const save = async (changed: NewEmoji) => {
     const uploaded = await client.expressions.createEmoji(changed.guildId, changed);
 
     // An emoji's image can't be changed, so a new one takes its place.
-    if (emoji) {
-      await client.expressions.deleteEmoji(changed.guildId, emoji.id, uploaded?.id ?? undefined);
+    if (emoji && uploaded?.id) {
+      await replaceEmoji(changed.guildId, emoji.id, uploaded.id);
     }
 
     const server = servers.find(({ id }) => id === changed.guildId);
@@ -52,7 +43,11 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
         guildNameHook: (name) => name,
       }),
 
-      variant: 'success',
+      icon: uploaded && {
+        type: 'emoji',
+        src: getEmojiFileURL(uploaded.id!, uploaded.animated ? 'gif' : 'png', 48),
+        alt: changed.name,
+      },
     });
   };
 
@@ -62,18 +57,18 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
       size="dynamic"
       fullscreenOnMobile={false}
       className={styles.modal}
-      aria-label={emoji ? intl.string(t.EDIT_EMOJI) : intl.string(t.ADD_EMOJI)}
+      aria-label={title}
     >
       {source ? (
         <EmojiEditor
           source={source}
-          title={emoji ? intl.string(t.EDIT_EMOJI) : intl.string(t.ADD_EMOJI)}
+          title={title}
           name={emoji?.name}
           guildId={guildId}
           servers={emoji ? undefined : servers}
           onSubmit={save}
           onSuccess={onClose}
-          onClose={requestClose}
+          onClose={onClose}
         />
       ) : (
         <div className={styles.loading}>
@@ -81,12 +76,14 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
             <CloseButton size="md" onClick={onClose} />
           </div>
 
-          {error ? (
-            <Text variant="body-md/normal" color="text-feedback-critical" role="alert">
+          <Heading variant="heading-lg/medium" color="text-strong">
+            {title}
+          </Heading>
+
+          {error && (
+            <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
               {error}
             </Text>
-          ) : (
-            <Spinner />
           )}
         </div>
       )}

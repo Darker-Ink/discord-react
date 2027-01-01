@@ -1,7 +1,5 @@
 .rule {
-  display: flex;
-  gap: var(--space-4);
-  align-items: center;
+  position: relative;
 }
 
 .dragged {
@@ -9,20 +7,19 @@
 }
 
 .handle {
-  display: flex;
-  flex: none;
-  padding-block: var(--space-12);
+  position: absolute;
+  top: 20px;
+  inset-inline-start: var(--space-4);
+  z-index: 1;
   color: var(--icon-muted);
-  cursor: grab;
-}
-
-.input {
-  flex: 1;
-  min-width: 0;
+  cursor: move;
 }
 
 .clear {
-  flex: none;
+  position: absolute;
+  top: 14px;
+  inset-inline-end: var(--space-8);
+  z-index: 2;
   opacity: 0;
   transition: opacity 0.2s ease-in-out;
 }
@@ -30,4 +27,30 @@
 .rule:hover .clear,
 .clear:focus-within {
   opacity: 1;
+}
+
+.input {
+  display: block;
+  box-sizing: border-box;
+  field-sizing: content;
+  width: 100%;
+  min-height: 58px;
+  padding: 17px var(--space-16) 17px 27px;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-background-default);
+  color: var(--text-default);
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  outline: none;
+  resize: none;
+}
+
+.input:focus {
+  border-color: var(--border-subtle);
+}
+
+.input::placeholder {
+  color: var(--input-placeholder-text-default);
 }

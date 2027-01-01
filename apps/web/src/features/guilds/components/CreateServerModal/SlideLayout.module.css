@@ -5,23 +5,21 @@
 }
 
 .header {
-  position: relative;
-  flex: none;
-  padding: var(--space-24) var(--space-24) 0;
+  padding: var(--space-24) var(--header-inset, var(--space-16)) 0;
   text-align: center;
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
 }
 
 .subtitle {
   margin-top: var(--space-8);
-  white-space: pre-line;
 }
 
 .close {
   position: absolute;
-  top: var(--space-12);
-  inset-inline-end: var(--space-12);
-}
-
-.content {
-  margin-top: var(--space-16);
+  top: 12px;
+  inset-inline-end: var(--close-inset, 12px);
+  z-index: 1;
 }

@@ -1,4 +1,4 @@
-import { Select, Stack, Switch } from 'discord-mana';
+import { Divider, Select, Stack, Switch } from 'discord-mana';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
 import { MUTE_DURATIONS, createMuteConfig, getMuteDuration } from '@/features/guilds/lib/muteDurations';
 import { isMuted } from '@/features/guilds/lib/notificationSettings';
@@ -13,14 +13,10 @@ export const MuteSection = ({ guildName, settings, update }: MuteSectionProps) =
   return (
     <Stack gap={20}>
       <Switch
-        label={
-          <>
-            Mute <strong>{guildName}</strong>
-          </>
-        }
+        label={`Mute ${guildName}`}
         description="Muting a server prevents unread indicators and notifications from appearing unless you are mentioned."
         checked={muted}
-        onChange={(checked) => update({ muted: checked, mute_config: null })}
+        onChange={(checked) => update({ muted: checked })}
       />
 
       {muted && (
@@ -33,6 +29,8 @@ export const MuteSection = ({ guildName, settings, update }: MuteSectionProps) =
           onSelectionChange={(seconds) => update({ muted: true, mute_config: createMuteConfig(Number(seconds)) })}
         />
       )}
+
+      <Divider />
     </Stack>
   );
 };

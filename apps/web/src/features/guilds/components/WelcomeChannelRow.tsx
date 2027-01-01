@@ -1,5 +1,5 @@
 import type { APIGuildWelcomeScreenChannel } from 'discord-api-types/v10';
-import { ChevronLargeRightIcon, Clickable, Emoji, Text } from 'discord-mana';
+import { ChevronSmallRightIcon, Clickable, Emoji, Text, tokens } from 'discord-mana';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import styles from './WelcomeChannelRow.module.css';
@@ -18,21 +18,21 @@ export const WelcomeChannelRow = ({ channel, welcomeChannel, onClick }: WelcomeC
       {emojiName ? (
         <Emoji className={styles.icon} emojiId={emojiId} emojiName={emojiName} autoplay />
       ) : (
-        <ChannelIcon channel={channel} className={styles.icon} />
+        <ChannelIcon channel={channel} className={styles.icon} color={tokens.colors.INTERACTIVE_ICON_DEFAULT} />
       )}
 
       <div className={styles.text}>
-        <Text variant="body-md/normal" color="text-strong">
+        <Text variant="body-md/normal" color="interactive-text-active">
           {description}
         </Text>
 
-        <Text className={styles.name} variant="body-xs/normal" color="text-default">
-          <ChannelIcon channel={channel} size="xxs" />
-          {channel.name}
+        <Text variant="body-xs/normal" color="text-default">
+          <ChannelIcon channel={channel} className={styles.channelIcon} size="xxs" />
+          <span>{channel.name}</span>
         </Text>
       </div>
 
-      <ChevronLargeRightIcon size="xs" color="var(--text-default)" />
+      <ChevronSmallRightIcon size="md" color="var(--text-default)" />
     </Clickable>
   );
 };

@@ -1,0 +1,37 @@
+.box {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--background-base-lowest);
+  border-radius: var(--radius-xs);
+  background-color: var(--background-mod-normal);
+}
+
+.emoji {
+  display: block;
+}
+
+.remove {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--icon-subtle);
+}
+
+.remove:hover {
+  color: var(--icon-strong);
+}
+
+.box:not(:hover, :focus-within) .remove {
+  display: none;
+}

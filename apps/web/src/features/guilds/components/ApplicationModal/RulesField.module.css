@@ -1,6 +1,6 @@
 .rules {
   margin: 0 0 var(--space-16);
-  padding: var(--space-4) var(--space-16);
+  padding: 10px 17px;
   border-radius: var(--radius-sm);
   background-color: var(--background-mod-subtle);
   list-style: none;
@@ -9,7 +9,15 @@
 .rule {
   display: flex;
   gap: var(--space-12);
-  padding: var(--space-12) var(--space-4);
+  padding: var(--space-16) var(--space-4);
+}
+
+.rule:first-child {
+  padding-top: var(--space-8);
+}
+
+.rule:last-child {
+  padding-bottom: var(--space-8);
 }
 
 .rule:not(:last-child) {

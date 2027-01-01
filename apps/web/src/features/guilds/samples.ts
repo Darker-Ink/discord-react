@@ -76,7 +76,7 @@ export const samples: ModalSamples = {
     'Privacy settings': () =>
       guildModals.privacySettings.open({
         guild: sampleGuild,
-        privacy: { directMessages: true, messageRequests: true, shareActivity: true, activityJoining: false },
+        privacy: { directMessages: true, messageRequests: true, shareActivity: true, activityJoining: true },
         onChange: log,
       }),
 
@@ -89,11 +89,22 @@ export const samples: ModalSamples = {
         raidAlerts: { inApp: true, push: true },
       }),
 
-    'Notification settings (muted)': () =>
+    'Notification settings (no overrides)': () =>
       guildModals.notificationSettings.open({
         guild: sampleGuild,
+        memberCount: 3000,
         channels,
-        settings: { ...notificationSettings, muted: true },
+        raidAlerts: { inApp: true, push: true },
+        settings: { ...notificationSettings, channel_overrides: {} },
+      }),
+
+    'Notification settings (without unread settings)': () =>
+      guildModals.notificationSettings.open({
+        guild: sampleGuild,
+        memberCount: 3000,
+        channels,
+        raidAlerts: { inApp: true, push: true },
+        settings: notificationSettings,
         hasUnreadSettings: false,
       }),
 
@@ -103,7 +114,7 @@ export const samples: ModalSamples = {
 
     'Welcome screen': () =>
       guildModals.welcomeScreen.open({
-        guild,
+        guild: { ...guild, features: [GuildFeature.Community, GuildFeature.Verified] },
         channels,
         welcomeScreen: {
           description: 'A place for people who like soup.',
@@ -136,11 +147,11 @@ export const samples: ModalSamples = {
     'Report a raid': () => guildModals.reportRaid.open({ guildId: guild.id }),
     'Resolve a raid': () => guildModals.resolveRaid.open({ guildId: guild.id, messageId: '500' }),
 
-    'Adopt server tag': () =>
-      guildModals.adoptTag.open({ guild, tag: { tag: 'SOUP', badge: null }, user: sampleUsers.me }),
+    'Adopt server tag': () => guildModals.adoptTag.open({ guild, tag: { tag: 'SOUP', badge: null } }),
 
     'Linked roles': () =>
       guildModals.linkedRoles.open({
+        guildId: guild.id,
         roles: linkedRoles,
         memberRoleIds: [linkedRoles[1].id],
         requirements: [

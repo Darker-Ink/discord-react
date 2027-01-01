@@ -1,7 +1,10 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
-import { Button, PlusMediumIcon, Text, type ModalRenderProps } from 'discord-mana';
+import clsx from 'clsx';
+import { Clickable, Heading, Text, Tooltip, type ModalRenderProps } from 'discord-mana';
 import { UserError, FormModal } from '@/features/modals';
 import { createRulesField, type TermsField } from '@/features/guilds/lib/verificationForm';
+import { AddRow } from '@/shared/components/AddRow';
 import { EXAMPLE_RULES } from './exampleRules';
 import { RuleInput } from './RuleInput';
 import styles from './ServerRulesModal.module.css';
@@ -24,8 +27,12 @@ interface ServerRulesModalProps extends ModalRenderProps {
 
 /** The rules that new members agree to. */
 export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesModalProps) => {
-  const [rules, setRules] = useState(() => (field?.values.length ? field.values : ['']).map(createRule));
+  const [rules, setRules] = useState(() =>
+    (field?.values.length ? field.values : ['']).map((text) => createRule(text)),
+  );
+
   const [draggedId, setDraggedId] = useState<string>();
+  const [newId, setNewId] = useState<string>();
   const isFull = rules.length >= RULE_LIMIT;
 
   const addRule = (text?: string) => {
@@ -33,8 +40,12 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
 
     if (text && last?.text === '') {
       setRules([...rules.slice(0, -1), { ...last, text }]);
+      setNewId(last.id);
     } else {
-      setRules([...rules, createRule(text)]);
+      const rule = createRule(text);
+
+      setRules([...rules, rule]);
+      setNewId(rule.id);
     }
   };
 
@@ -63,7 +74,14 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
   };
 
   return (
-    <FormModal {...modalProps} title="Server Rules" submitText="Save" onSubmit={save}>
+    <FormModal
+      {...modalProps}
+      title={intl.string(t.MEMBER_VERIFICATION_FORM_ITEM_RULES)}
+      submitText={intl.string(t.SAVE)}
+      showsErrorAsText
+      focusesSubmit
+      onSubmit={save}
+    >
       <div className={styles.rules}>
         {rules.map((rule, index) => (
           <RuleInput
@@ -72,6 +90,7 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
             onChange={(text) => setRules(rules.with(index, { ...rule, text }))}
             onClear={() => removeRule(index)}
             canMove={rules.length > 1}
+            isNew={rule.id === newId}
             isDragged={rule.id === draggedId}
             onDragStart={() => setDraggedId(rule.id)}
             onDragEnd={() => setDraggedId(undefined)}
@@ -80,26 +99,24 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
         ))}
       </div>
 
-      {!isFull && (
-        <Button size="sm" variant="secondary" icon={PlusMediumIcon} text="Add a rule" onClick={() => addRule()} />
-      )}
+      {!isFull && <AddRow text={intl.string(t.MEMBER_VERIFICATION_ADD_RULE)} onClick={() => addRule()} />}
 
-      <Text className={styles.examplesLabel} variant="body-sm/medium" color="text-muted">
-        Example rules
-      </Text>
+      <Heading className={styles.examplesTitle} variant="body-xs/semibold" color="text-muted">
+        {intl.string(t.MEMBER_VERIFICATION_EXAMPLE_RULES_SUBTITLE)}
+      </Heading>
 
       <div className={styles.examples}>
         {EXAMPLE_RULES.map(({ name, text }) => (
-          <Button
-            key={name}
-            size="sm"
-            variant="secondary"
-            icon={PlusMediumIcon}
-            text={name}
-            disabled={isFull}
-            title={isFull ? `You can only add up to ${RULE_LIMIT} rules` : undefined}
-            onClick={() => addRule(text)}
-          />
+          <Tooltip key={name} text={isFull ? `You can only add up to ${RULE_LIMIT} rules` : null}>
+            <Clickable
+              className={clsx(styles.example, isFull && styles.disabled)}
+              onClick={isFull ? undefined : () => addRule(text)}
+            >
+              <Text tag="span" variant="body-sm/medium" color="interactive-text-default">
+                {name}
+              </Text>
+            </Clickable>
+          </Tooltip>
         ))}
       </div>
     </FormModal>

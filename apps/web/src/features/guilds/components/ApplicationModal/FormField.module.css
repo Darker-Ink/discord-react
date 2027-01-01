@@ -1,5 +1,5 @@
 .field {
-  margin-top: var(--space-32);
+  margin-top: var(--space-40);
 
   /* Room for the focus rings. */
   padding: 1px;

@@ -1,0 +1,15 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
+  padding: var(--space-8);
+  border: 1px solid var(--status-warning-background);
+  border-radius: var(--radius-xs);
+  background-color: hsl(var(--yellow-300-hsl) / 10%);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--status-warning-background);
+}

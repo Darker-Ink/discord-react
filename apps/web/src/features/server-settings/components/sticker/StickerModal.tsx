@@ -1,8 +1,16 @@
 import { useState } from 'react';
-import { Stack, TextArea, TextInput, showToast, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import {
+  Stack,
+  Text,
+  TextArea,
+  TextInput,
+  showToast,
+  type EmojiPickerGuild,
+  type ModalRenderProps,
+} from 'discord-mana';
 import { StickerFormatType, type APIGuild, type APISticker } from 'discord-api-types/v10';
 import { intl, t } from '@discord-react/intl';
-import { FormModal } from '@/features/modals';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import { FileDropField, formatMaxSize } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { RelatedEmojiField } from '@/features/server-settings/components/RelatedEmojiField';
@@ -30,12 +38,22 @@ const MIN_LENGTH = 2;
 const MAX_NAME_LENGTH = 30;
 const MAX_DESCRIPTION_LENGTH = 100;
 
-const getStickerUrl = ({ id, format_type }: Pick<APISticker, 'id' | 'format_type'>) => {
+type StickerFile = Pick<APISticker, 'id' | 'format_type'>;
+
+const getExtension = ({ format_type }: StickerFile) => {
   if (format_type === StickerFormatType.Lottie) {
-    return `https://discord.com/stickers/${id}.json`;
+    return LOTTIE_EXTENSION;
   }
 
-  return `https://media.discordapp.net/stickers/${id}.${format_type === StickerFormatType.GIF ? 'gif' : 'png'}?size=320`;
+  return format_type === StickerFormatType.GIF ? 'gif' : 'png';
+};
+
+const getStickerUrl = (sticker: StickerFile) => {
+  if (sticker.format_type === StickerFormatType.Lottie) {
+    return `https://discord.com/stickers/${sticker.id}.json`;
+  }
+
+  return `https://media.discordapp.net/stickers/${sticker.id}.${getExtension(sticker)}?size=320`;
 };
 
 /** A sticker's tag is the id of a custom emoji, or a standard emoji. */
@@ -55,15 +73,16 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
   const [name, setName] = useState(sticker?.name ?? '');
   const [description, setDescription] = useState(sticker?.description ?? '');
   const [emoji, setEmoji] = useState(() => getEmoji(sticker?.tags ?? '', emojiGuilds));
+  const [fileError, setFileError] = useState<string>();
   const fileUrl = useObjectUrl(file ?? undefined);
 
   const canUploadLottie = guild.features.some((feature) => feature === 'VERIFIED' || feature === 'PARTNERED');
 
-  const hasDescription = description.trim().length !== 1;
-  const canSubmit = !!emoji && name.trim().length >= MIN_LENGTH && hasDescription && (!!sticker || !!file);
+  const hasDescription = !description || description.length >= MIN_LENGTH;
+  const canSubmit = !!emoji && name.length >= MIN_LENGTH && hasDescription && (!!sticker || (!!file && !fileError));
 
   const save = async () => {
-    const details = { name: name.trim(), description: description.trim(), tags: emoji?.id ?? emoji?.name ?? '' };
+    const details = { name, description, tags: emoji?.id ?? emoji?.name ?? '' };
 
     if (sticker) {
       await client.expressions.updateSticker(guild.id, sticker.id, details);
@@ -73,9 +92,20 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
     }
   };
 
+  const { error: submitError, clearError, ...form } = useSubmit(save, props.onClose);
+  const error = fileError ?? submitError;
+
+  const selectFile = (next: File) => {
+    setFile(next);
+    setFileError(undefined);
+    clearError();
+  };
+
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={{ ...form, error: undefined }}
+      disablesWhilePending
       title={intl.string(t.GUILD_STICKER_UPLOAD_TITLE)}
       subtitle={intl.formatToPlainString(
         canUploadLottie ? t.GUILD_STICKER_UPLOAD_DESCRIPTION : t.GUILD_STICKER_UPLOAD_DESCRIPTION_NO_LOTTIE,
@@ -84,7 +114,6 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
       submitText={sticker ? intl.string(t.GUILD_STICKERS_UPDATE) : intl.string(t.UPLOAD)}
       cancelText={intl.string(t.NEVERMIND)}
       canSubmit={canSubmit}
-      onSubmit={save}
     >
       <Stack gap={16}>
         <StickerPreview
@@ -93,7 +122,12 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
         />
 
         {sticker ? (
-          <TextInput label={intl.string(t.GUILD_STICKER_UPLOAD_FILE_TITLE_BLOCKED)} disabled value={sticker.name} />
+          <TextInput
+            label={intl.string(t.GUILD_STICKER_UPLOAD_FILE_TITLE_BLOCKED)}
+            required
+            disabled
+            value={`${sticker.name}.${getExtension(sticker)}`}
+          />
         ) : (
           <FileDropField
             label={intl.string(t.GUILD_STICKER_UPLOAD_FILE_TITLE)}
@@ -101,7 +135,8 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
             buttonText={intl.string(t.GUILD_STICKER_UPLOAD_FILE_BUTTON)}
             required
             file={file}
-            onChange={setFile}
+            onChange={selectFile}
+            onError={setFileError}
             extensions={canUploadLottie ? [...STICKER_EXTENSIONS, LOTTIE_EXTENSION] : STICKER_EXTENSIONS}
             maxSize={MAX_STICKER_SIZE}
             tooBigText={intl.formatToPlainString(t.GUILD_STICKER_FILE_TOO_BIG, {
@@ -116,7 +151,6 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
         <TextInput
           label={intl.string(t.GUILD_STICKER_UPLOAD_NAME_TITLE)}
           required
-          autoFocus
           placeholder={intl.string(t.GUILD_STICKER_UPLOAD_NAME_PLACEHOLDER)}
           maxLength={MAX_NAME_LENGTH}
           value={name}
@@ -131,7 +165,13 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
           onChange={setDescription}
           helperText={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_TOOLTIP)}
         />
+
+        {error && (
+          <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
+            {error}
+          </Text>
+        )}
       </Stack>
-    </FormModal>
+    </FormModalFrame>
   );
 };

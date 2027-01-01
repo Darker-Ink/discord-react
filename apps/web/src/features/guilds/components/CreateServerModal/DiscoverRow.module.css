@@ -1,10 +1,11 @@
 .row {
   display: flex;
-  gap: var(--space-12);
   align-items: center;
+  margin-bottom: var(--space-16);
   padding: var(--space-12);
   border-radius: var(--radius-sm);
   background-color: var(--background-base-lower);
+  text-align: start;
   cursor: pointer;
 }
 
@@ -12,21 +13,23 @@
   background-color: var(--interactive-background-hover);
 }
 
+:global(.keyboard-mode) .row:focus {
+  background-color: var(--interactive-background-selected);
+}
+
 .row:active {
   background-color: var(--interactive-background-active);
 }
 
 .icon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-round);
-  background-color: var(--green-360);
+  margin-inline-end: var(--space-12);
 }
 
 .text {
-  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arrow {
+  margin-inline: auto var(--space-16);
 }

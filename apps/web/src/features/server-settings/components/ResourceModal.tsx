@@ -36,7 +36,7 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
 
   const save = () => {
     if (channelId) {
-      return onSave({ channel_id: channelId, title: title.trim(), description: description.trim(), icon });
+      return onSave({ channel_id: channelId, title, description, icon });
     }
   };
 
@@ -45,7 +45,7 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
       {...props}
       title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_MODAL_TITLE)}
       submitText={intl.string(t.SAVE)}
-      canSubmit={!!channelId && title.trim() !== ''}
+      canSubmit={!!channelId && title !== ''}
       onSubmit={save}
       actionBarInput={resource && onRemove && <RemoveButton onRemove={onRemove} onClose={props.onClose} />}
     >

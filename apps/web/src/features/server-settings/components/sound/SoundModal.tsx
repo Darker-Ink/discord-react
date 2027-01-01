@@ -1,8 +1,16 @@
-import { useState } from 'react';
-import { Slider, Stack, TextInput, showToast, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import { useMemo, useState } from 'react';
+import {
+  InlineNotice,
+  Slider,
+  Stack,
+  TextInput,
+  showToast,
+  type EmojiPickerGuild,
+  type ModalRenderProps,
+} from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
 import { getSoundURL } from '@/shared/lib/cdn';
-import { FormModal } from '@/features/modals';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { FileDropField } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { readDataUri } from '@/shared/lib/readDataUri';
@@ -13,6 +21,7 @@ import {
   MAX_SOUND_LENGTH,
   SOUND_EXTENSIONS,
   cutSound,
+  getMaxVolume,
   type SoundSelection,
 } from '@/features/server-settings/lib/audio';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
@@ -42,6 +51,7 @@ interface SoundModalProps extends ModalRenderProps {
 
 const MIN_NAME_LENGTH = 2;
 const MAX_NAME_LENGTH = 32;
+const SHOWN_FIELDS = ['sound', 'name', 'emoji', 'volume'];
 
 const getEmoji = ({ emoji_id, emoji_name }: ServerSound, guilds: EmojiPickerGuild[]): RelatedEmoji | null => {
   if (!emoji_id) {
@@ -59,30 +69,29 @@ const isRightLength = ({ start, end }: SoundSelection) => end > start && end - s
 export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props }: SoundModalProps) => {
   const [selectedGuildId, setSelectedGuildId] = useState(guildId ?? null);
   const [name, setName] = useState(sound?.name ?? '');
-  const [volume, setVolume] = useState(sound?.volume ?? 1);
+  const [chosenVolume, setChosenVolume] = useState(sound?.volume ?? 1);
   const [emoji, setEmoji] = useState(() => (sound ? getEmoji(sound, emojiGuilds) : null));
   const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string>();
   const [selection, setSelection] = useState<SoundSelection>();
   const [isUploading, setIsUploading] = useState(false);
 
   const fileUrl = useObjectUrl(file ?? undefined);
   const url = sound ? getSoundURL(sound.sound_id) : fileUrl;
-  const { audio, error } = useAudioBuffer(url);
+  const { audio, error: audioError } = useAudioBuffer(url);
+
+  const maxVolume = useMemo(() => (audio ? getMaxVolume(audio) : 1), [audio]);
+  const volume = Math.min(chosenVolume, maxVolume);
 
   const range = selection ?? { start: 0, end: audio?.duration ?? 0 };
   const hasSound = !!sound || (!!audio && isRightLength(range));
-
-  const selectFile = (next: File) => {
-    setFile(next);
-    setSelection(undefined);
-  };
 
   const save = async () => {
     if (!selectedGuildId) {
       return;
     }
 
-    const details = { name: name.trim(), volume, emojiId: emoji?.id ?? null, emojiName: emoji?.name ?? null };
+    const details = { name, volume, emojiId: emoji?.id ?? null, emojiName: emoji?.name ?? null };
 
     if (sound) {
       await client.expressions.updateSound(selectedGuildId, sound.sound_id, details);
@@ -99,9 +108,21 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
     }
   };
 
+  const { error: submitError, fieldErrors, clearErrors, ...form } = useFormSubmit(save, props.onClose, SHOWN_FIELDS);
+  const error = fileError ?? audioError ?? submitError;
+
+  const selectFile = (next: File) => {
+    setFile(next);
+    setFileError(undefined);
+    setSelection(undefined);
+    clearErrors();
+  };
+
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={{ ...form, error: undefined }}
+      disablesCancelWhilePending
       title={
         sound
           ? intl.string(t.SOUNDBOARD_SOUND_UPDATE_MODAL_HEADER)
@@ -111,10 +132,11 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
         sound ? intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SAVE) : intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_UPLOAD)
       }
       cancelText={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_CANCEL)}
-      canSubmit={!!selectedGuildId && name.trim().length >= MIN_NAME_LENGTH && hasSound}
-      onSubmit={save}
+      canSubmit={!!selectedGuildId && name.length >= MIN_NAME_LENGTH && hasSound}
     >
       <Stack gap={16}>
+        {error && <InlineNotice type="critical" role="alert" message={error} />}
+
         {servers && (
           <ServerSelect
             label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_GUILD_SELECT)}
@@ -128,7 +150,7 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
           />
         )}
 
-        {url && !(file && error) && (
+        {url && !audioError && (
           <SoundPreview
             key={url}
             url={url}
@@ -148,8 +170,12 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
             required
             file={file}
             onChange={selectFile}
+            onError={setFileError}
             extensions={SOUND_EXTENSIONS}
-            errorMessage={error}
+            wrongTypeText={({ type }) =>
+              intl.formatToPlainString(t.SOUNDBOARD_ERROR_INVALID_FILE_TYPE, { fileType: type })
+            }
+            errorMessage={fieldErrors.sound}
           />
         )}
 
@@ -157,16 +183,17 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
           <TextInput
             label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_NAME)}
             required
-            autoFocus
             placeholder={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_NAME)}
             maxLength={MAX_NAME_LENGTH}
             value={name}
             onChange={setName}
+            errorMessage={fieldErrors.name}
           />
 
           <RelatedEmojiField
             value={emoji}
             onChange={setEmoji}
+            errorMessage={fieldErrors.emoji}
             guildId={selectedGuildId ?? undefined}
             emojiGuilds={emojiGuilds}
           />
@@ -175,14 +202,15 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
         <Slider
           label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_VOLUME)}
           helperText={isUploading ? intl.string(t.SOUNDBOARD_MODAL_AUDIO_STATE_UPLOADING) : undefined}
+          errorMessage={fieldErrors.volume}
           minValue={0}
-          maxValue={1}
+          maxValue={maxVolume}
           step={0.01}
           value={volume}
-          onChange={setVolume}
-          formatValue={(value) => `${Math.round(value * 100)}%`}
+          onChange={setChosenVolume}
+          formatValue={(value) => `${((value / maxVolume) * 100).toFixed(0)}%`}
         />
       </Stack>
-    </FormModal>
+    </FormModalFrame>
   );
 };

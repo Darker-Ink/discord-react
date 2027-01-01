@@ -1,0 +1,50 @@
+import { defineMessages } from '@discord/intl';
+
+export const meta = { translationsPath: './guilds' };
+
+export default defineMessages({
+  CHANNEL_NOTIFICATION_OVERRIDE_MUTE_LABEL: 'Mute {channelName}',
+  CHANNEL_OR_CATEGORY: 'Channel or Category',
+  CONNECTIONS_ROLES_CHANNEL_LEAVE_VERIFIED_ROLE: 'Leave Linked Role',
+  CREATE_SERVER_GUIDELINES: "By creating a server, you agree to Discord's **[Community Guidelines]({guidelinesURL})**.",
+  DISCOVERY_UPSELL_DESCRIPTION: 'Check out Discoverable communities in Server Discovery.',
+  DISCOVERY_UPSELL_HEADER: "Don't have an invite?",
+  FORM_LABEL_INVITE_LINK: 'Invite link',
+  FORM_LABEL_ONLY_MENTIONS: 'Only **@mentions**',
+  FORM_LABEL_SERVER_NAME: 'Server Name',
+  GUILD_CREATE_UPLOAD_ICON_BUTTON_TEXT: 'Upload a Server Icon',
+  GUILD_PARTNERED: 'Discord Partner',
+  GUILD_TEMPLATE_SELECTOR_OPTION_HEADER: 'Start from a template',
+  GUILD_VERIFIED: 'Verified',
+  GUILD_VERIFIED_AND_PARTNERED: 'Verified & Partnered',
+  INSTANT_INVITE_EXPIRED: 'The invite is invalid or has expired.',
+  INVALID_CANNOT_FRIEND_SELF: 'You cannot friend yourself',
+  INVALID_COUNTRY_CODE: 'This server is not available in your location.',
+  INVALID_INVITE_LINK_ERROR: 'Please enter a valid invite link or invite code.',
+  INVITES_DISABLED_MODAL_DESCRIPTION:
+    'Invites are currently paused for this server. Please try again later. [Learn More]({articleLink})',
+  INVITE_ACCEPT_AGE_GROUP_UNVERIFIED_DESCRIPTION: 'Confirm your age to join this server.',
+  INVITE_ACCEPT_UNDER_MINIMUM_AGE_DESCRIPTION: "You can't join this server because of your age group.",
+  INVITE_MODAL_ERROR_DEFAULT: 'Unable to accept invite',
+  JOIN_SERVER_INVITE_EXAMPLES_HEADER: 'Invites should look like',
+  MAX_GUILD_MEMBERS_REACHED_ERROR: 'This server is currently full. Please try again later.',
+  MEMBER_VERIFICATION_ADD_RULE: 'Add a rule',
+  MEMBER_VERIFICATION_APPLICATION_REFRESH_SUBTITLE: 'The server admin will get back to you shortly after you submit.',
+  MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE: 'Answer a few questions to join **{guildName}**',
+  MEMBER_VERIFICATION_EXAMPLE_RULES_SUBTITLE: 'Example rules',
+  MEMBER_VERIFICATION_FORM_ITEM_RULES: 'Server Rules',
+  MEMBER_VERIFICATION_MODAL_SUBTITLE: 'You’ll need to complete the required steps below.',
+  MEMBER_VERIFICATION_MODAL_TITLE: 'Before you can talk here...',
+  MEMBER_VERIFICATION_RULE_PLACEHOLDER: 'Enter a rule',
+  MEMBER_VERIFICATION_VERSION_MISMATCH_ERROR:
+    "This server's requirements have changed. Please close this and try again.",
+  NOTIFICATION_OVERRIDES: 'Notification Overrides',
+  NOTIFICATION_SETTINGS: 'Notification Settings',
+  NUF_DESKTOP_TEMPLATES_SUBTITLE:
+    'Your server is where you and your friends hang out.\n  Make yours and start talking.',
+  NUF_JOIN_SERVER_BUTTON: 'Join Server',
+  PRIVACY_SETTINGS: 'Privacy Settings',
+  TOO_MANY_USER_GUILDS_DESCRIPTION: 'You must leave a server first to join.',
+  WELCOME_SCREEN_CHOICE_HEADER: 'Top things to do here',
+  WELCOME_SCREEN_TITLE: 'Welcome to $[{guildName}](guildNameHook)',
+});

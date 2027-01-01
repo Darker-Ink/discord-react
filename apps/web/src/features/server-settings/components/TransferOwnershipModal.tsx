@@ -4,11 +4,11 @@ import {
   Avatar,
   Badge,
   Checkbox,
-  GuildIcon,
   InlineNotice,
   Text,
   closeAllModals,
   getDefaultAvatarURL,
+  getGuildIconURL,
   type ModalRenderProps,
 } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
@@ -16,7 +16,6 @@ import { accountModals } from '@/features/account/modals';
 import { FormModal } from '@/features/modals';
 import { getUserTag, type Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
-import { OwnershipArrow } from './OwnershipArrow';
 import styles from './TransferOwnershipModal.module.css';
 
 interface TransferOwnershipModalProps extends ModalRenderProps {
@@ -47,16 +46,31 @@ export const TransferOwnershipModal = ({
   const isMonetized = hasAnyFeature(guild, ['CREATOR_MONETIZABLE', 'CREATOR_MONETIZABLE_PROVISIONAL']);
 
   const serverName = (
-    <strong className={styles.server}>
-      <GuildIcon guild={guild} size="Smol" active aria-hidden />
-      {guild.name}
-    </strong>
+    <span className={styles.server}>
+      {guild.icon && (
+        <Avatar
+          className={styles.serverIcon}
+          src={getGuildIconURL({ id: guild.id, icon: guild.icon, size: 16 })}
+          size="SIZE_16"
+          aria-hidden
+        />
+      )}
+
+      <Text className={styles.name} variant="body-sm/semibold">
+        {guild.name}
+      </Text>
+    </span>
   );
 
   const nickname = newOwner.nick && (
     <span className={styles.nickname}>
-      <Badge type={{ text: intl.string(t.AKA) }} variant="secondary" />
-      {newOwner.nick}
+      <span className={styles.badge}>
+        <Badge type={{ text: intl.string(t.AKA) }} variant="secondary" />
+      </span>
+
+      <Text className={styles.name} variant="body-sm/normal">
+        {newOwner.nick}
+      </Text>
     </span>
   );
 
@@ -101,8 +115,6 @@ export const TransferOwnershipModal = ({
       </Text>
 
       <div className={styles.people}>
-        <OwnershipArrow className={styles.arrow} />
-
         <div className={styles.from}>
           <Avatar src={getDefaultAvatarURL(owner, 80)} size="SIZE_80" aria-label={getUserTag(owner)} />
         </div>
@@ -111,13 +123,6 @@ export const TransferOwnershipModal = ({
           <Avatar src={getDefaultAvatarURL(newOwner, 80)} size="SIZE_80" aria-label={getUserTag(newOwner)} />
         </div>
       </div>
-
-      <Checkbox
-        label={intl.format(t.TRANSFER_OWNERSHIP_ACKNOWLEDGE, { username: getUserTag(newOwner) })}
-        disabled={isManagedByDiscord}
-        checked={hasAgreed}
-        onChange={setHasAgreed}
-      />
 
       {isMonetized && (
         <div className={styles.notice}>
@@ -131,14 +136,19 @@ export const TransferOwnershipModal = ({
         </div>
       )}
 
+      <Checkbox
+        label={intl.format(t.TRANSFER_OWNERSHIP_ACKNOWLEDGE, { username: getUserTag(newOwner) })}
+        disabled={isManagedByDiscord}
+        checked={hasAgreed}
+        onChange={setHasAgreed}
+      />
+
       {isManagedByDiscord && (
-        <div className={styles.notice}>
-          <InlineNotice
-            type="warning"
-            role="none"
-            message={intl.format(t.TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED, { ticketUrl: COMMUNITY_TEAM_URL })}
-          />
-        </div>
+        <InlineNotice
+          type="warning"
+          role="none"
+          message={intl.format(t.TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED, { ticketUrl: COMMUNITY_TEAM_URL })}
+        />
       )}
     </FormModal>
   );

@@ -7,6 +7,7 @@ export default defineMessages({
   ADMINISTRATOR: 'Administrator',
   AKA: 'AKA',
   BAN_MEMBERS: 'Ban Members',
+  CHAT_INPUT_BUTTON_INSERT_EMOJI: 'Add Emoji',
   CLIPS_CROP_END: 'Crop End',
   CLIPS_CROP_START: 'Crop Start',
   COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES:
@@ -32,6 +33,10 @@ export default defineMessages({
     'You haven’t uploaded this emoji yet. If you exit now, all changes you’ve made will be lost.',
   EMOJI_STUDIO_EMOJI_NAME: 'Emoji name',
   EMOJI_STUDIO_ERROR_IMAGE_DATA: 'Please select a different image, this one is not valid.',
+  EMOJI_STUDIO_FLIP_IMAGE: 'Flip',
+  EMOJI_STUDIO_LOAD_IMAGE_ERROR:
+    'The selected file failed to load.\n\nSupported file types include .jpg, .png, .gif, .webp, and others.',
+  EMOJI_STUDIO_NO_PERMISSIONS: "You currently don't have emoji upload permissions in any of your servers.",
   EMOJI_STUDIO_OPEN_SLOTS: '{count, plural, one {# slot} other {# slots}}',
   EMOJI_STUDIO_PAN_HINT: 'Drag image to reposition',
   EMOJI_STUDIO_PLACEHOLDER: 'emoji_name',
@@ -39,9 +44,14 @@ export default defineMessages({
   EMOJI_STUDIO_PREVIEW_JUMBO: 'Emoji preview when rendered large',
   EMOJI_STUDIO_PREVIEW_REACTION: 'Emoji Preview when used as a reaction',
   EMOJI_STUDIO_RESET_ACTION_TITLE: 'Reset all edits',
+  EMOJI_STUDIO_RESET_MENU_TRIGGER: 'Open reset options menu',
+  EMOJI_STUDIO_ROTATE: 'Rotate',
   EMOJI_STUDIO_SELECT_SERVER: 'Select Server',
   EMOJI_STUDIO_TOO_MANY_EMOJI: 'This server does not have any open emoji slots!',
   EMOJI_STUDIO_UPLOAD_TO: 'Upload to',
+  EMOJI_STUDIO_ZOOM_IN: 'Zoom in',
+  EMOJI_STUDIO_ZOOM_OUT: 'Zoom out',
+  EMOJI_STUDIO_ZOOM_RATIO: 'Zoom ratio',
   EMOJI_TOO_BIG: 'That emoji was too big! Emoji must be under {maxSize} KB.',
   ENABLE_COMMUNITY_BUTTON_TEXT: 'Finish Setup',
   ENABLE_COMMUNITY_MODAL_DEFAULT_NOTIFICATION_SETTINGS_DESCRIPTION:
@@ -139,6 +149,7 @@ export default defineMessages({
     'Are you sure you want to delete your template? This will prevent anyone with the link from using it.',
   GUILD_TEMPLATES_DELETE_TEMPLATE: 'Delete Template',
   IMAGE_CROP_CONTROLS_GROUP_LABEL: 'Image editor, {filename}',
+  IMAGE_UPLOAD_SCALE_VALUE_A11Y_LABEL: '{percent} percent',
   KICK_MEMBERS: 'Kick Members',
   MANAGE_CHANNELS: 'Manage Channels',
   MANAGE_EVENTS: 'Manage Events',
@@ -148,6 +159,7 @@ export default defineMessages({
   MANAGE_SERVER: 'Manage Server',
   MEMBER_VERIFICATION_CHOICES_REQUIRED_ERROR: 'You need at least two or more choices.',
   MEMBER_VERIFICATION_FIELD_QUESTION: 'Enter your question',
+  MEMBER_VERIFICATION_FIELD_QUESTION_REQUIRED_ERROR: 'You must enter a question.',
   MEMBER_VERIFICATION_FORM_ITEM_MULTIPLE_CHOICE: 'Multiple Choice',
   MEMBER_VERIFICATION_FORM_ITEM_PARAGRAPH: 'Paragraph',
   MEMBER_VERIFICATION_FORM_ITEM_TEXT_INPUT: 'Short Answer',
@@ -155,6 +167,7 @@ export default defineMessages({
   MEMBER_VERIFICATION_MULTIPLE_CHOICE_PLACEHOLDER: 'Option {index, number}',
   MODERATE_MEMBERS_PERMISSION_INTERNAL: 'Moderate Members',
   NEVERMIND: 'Never Mind',
+  NOT_AVAILABLE: 'N/A',
   ONBOARDING_ADVANCED_MODE_DESCRIPTION:
     'Have an advanced server setup? Enable this mode to meet requirements via Default Channels and Questions combined.',
   ONBOARDING_ADVANCED_MODE_ENABLE: 'Enable',
@@ -173,6 +186,7 @@ export default defineMessages({
   ONBOARDING_PROMPT_OPTION_ROLES_CHANNELS_HEADER: '2. Assign channels and/or roles',
   ONBOARDING_PROMPT_OPTION_ROLES_REQUIRED: 'At least one channel or role is required',
   ONBOARDING_PROMPT_OPTION_TITLE_PLACEHOLDER: 'Enter an answer...',
+  ONBOARDING_PROMPT_OPTION_TITLE_REQUIRED: 'Title is required',
   ONBOARDING_PROMPT_SINGLE_SELECT_UNIQUE_ROLES:
     'Roles used in single-select questions cannot be granted by other questions',
   ONBOARDING_PROMPT_THRESHOLD_ALERT_DESCRIPTION:
@@ -190,6 +204,7 @@ export default defineMessages({
   SAFETY_REMOVE_RISKY_PERMS_MODAL_SUBTITLE:
     'With one easy click you can disable risky permissions for the @everyone role',
   SAFETY_REMOVE_RISKY_PERMS_MODAL_TITLE: 'Remove risky permissions',
+  SOUNDBOARD_ERROR_INVALID_FILE_TYPE: 'Invalid audio file type. {fileType} is not supported.',
   SOUNDBOARD_ERROR_UNPLAYABLE_FILE: 'This audio file could not be read. It may be corrupt or use an unsupported codec.',
   SOUNDBOARD_MODAL_AUDIO_STATE_UPLOADING: 'Uploading Sound...',
   SOUNDBOARD_SOUND_UPDATE_MODAL_HEADER: 'Edit Sound',
@@ -220,6 +235,8 @@ export default defineMessages({
   TRANSFER_OWNERSHIP_TO_USER_WITH_AKA_V2:
     'This will transfer ownership of $[](GuildHook) to **{user}**, $[](AKAHook). This cannot be undone!',
   UPDATE_COMMUNICATION_NOTIFICATIONS_CONFIRMATION: 'Yes, change the default',
+  UPLOAD_ERROR_RATE_LIMIT: 'Rate Limited',
+  UPLOAD_ERROR_RESIZE_ANIMATED: 'Cannot resize animated image',
   WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR: 'Welcome messages require an author',
   WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE:
     'Welcome messages require both an author and a message of at least {minLength} characters.',

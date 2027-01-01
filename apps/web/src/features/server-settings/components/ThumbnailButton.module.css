@@ -6,7 +6,7 @@
   justify-content: center;
   width: 72px;
   height: 72px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--background-base-lowest);
   border-radius: var(--radius-xs);
   background-color: var(--background-mod-normal);
   color: var(--interactive-text-default);
@@ -14,7 +14,7 @@
 }
 
 .button:hover {
-  background-color: var(--background-mod-strong);
+  background-color: var(--background-surface-high);
 }
 
 .image {

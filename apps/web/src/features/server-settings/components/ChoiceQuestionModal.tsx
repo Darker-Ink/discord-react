@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CirclePlusIcon, Clickable, Divider, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
-import { FormModal, UserError } from '@/features/modals';
+import { FormModalFrame, UserError, useSubmit } from '@/features/modals';
 import type { ChoiceField } from '@/features/guilds/lib/verificationForm';
 import {
   MAX_CHOICES,
@@ -9,7 +9,9 @@ import {
   MIN_CHOICES,
   createChoice,
   moveChoice,
+  readQuestion,
   toSingleLine,
+  type ChoiceDraft,
 } from '@/features/server-settings/lib/formQuestions';
 import styles from './ChoiceQuestionModal.module.css';
 import { ChoiceRow } from './ChoiceRow';
@@ -24,9 +26,27 @@ interface ChoiceQuestionModalProps extends ModalRenderProps {
 /** A question with a list of answers to pick one from. */
 export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuestionModalProps) => {
   const [label, setLabel] = useState(question?.label ?? '');
-  const [choices, setChoices] = useState(() => (question?.choices ?? ['']).map((text) => createChoice(text)));
+  const [choices, setAllChoices] = useState(() => (question?.choices ?? ['']).map((text) => createChoice(text)));
   const [addedId, setAddedId] = useState<string>();
   const [draggedId, setDraggedId] = useState<string>();
+
+  const save = () => {
+    const readLabel = readQuestion(label);
+    const texts = choices.map(({ text }) => text.trim()).filter((text) => text !== '');
+
+    if (texts.length < MIN_CHOICES) {
+      throw new UserError(intl.string(t.MEMBER_VERIFICATION_CHOICES_REQUIRED_ERROR));
+    }
+
+    return onSave({ ...question, field_type: 'MULTIPLE_CHOICE', label: readLabel, choices: texts, required: true });
+  };
+
+  const { clearError, ...form } = useSubmit(save, props.onClose);
+
+  const setChoices = (next: ChoiceDraft[]) => {
+    setAllChoices(next);
+    clearError();
+  };
 
   const addChoice = () => {
     const choice = createChoice();
@@ -45,30 +65,23 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
     }
   };
 
-  const save = () => {
-    const texts = choices.map(({ text }) => text.trim()).filter((text) => text !== '');
-
-    if (texts.length < MIN_CHOICES) {
-      throw new UserError(intl.string(t.MEMBER_VERIFICATION_CHOICES_REQUIRED_ERROR));
-    }
-
-    return onSave({ ...question, field_type: 'MULTIPLE_CHOICE', label: label.trim(), choices: texts, required: true });
-  };
-
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={form}
       title={intl.string(t.MEMBER_VERIFICATION_FORM_ITEM_MULTIPLE_CHOICE)}
       submitText={intl.string(t.SAVE)}
-      canSubmit={label.trim() !== ''}
-      onSubmit={save}
+      showsErrorAsText
     >
       <TextInput
         autoFocus
         placeholder={intl.string(t.MEMBER_VERIFICATION_FIELD_QUESTION)}
         maxLength={MAX_QUESTION_LENGTH}
         value={label}
-        onChange={(value) => setLabel(toSingleLine(value))}
+        onChange={(value) => {
+          setLabel(toSingleLine(value));
+          clearError();
+        }}
       />
 
       <Divider className={styles.divider} />
@@ -105,6 +118,6 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
           </Text>
         </Clickable>
       )}
-    </FormModal>
+    </FormModalFrame>
   );
 };

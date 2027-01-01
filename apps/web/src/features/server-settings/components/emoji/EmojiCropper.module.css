@@ -1,0 +1,78 @@
+.cropper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 288px;
+  height: 288px;
+}
+
+.size {
+  position: absolute;
+  inset: 0;
+}
+
+/* The shadow darkens everything around it. */
+.outline {
+  position: absolute;
+  inset: -2px;
+  display: flex;
+  justify-content: center;
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--background-base-lowest) 70%, transparent);
+  pointer-events: none;
+  transition: box-shadow var(--custom-button-transition-duration) ease-out;
+}
+
+.hint {
+  position: absolute;
+  top: 288px;
+  margin-top: var(--space-24);
+  opacity: 0.4;
+  transition: opacity var(--custom-button-transition-duration) ease-out;
+}
+
+.frame:has(img:active) .outline {
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--background-base-lowest) 40%, transparent);
+}
+
+.frame:has(img:active) .hint {
+  opacity: 0;
+}
+
+.tools {
+  position: absolute;
+  bottom: var(--space-24);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid var(--border-muted);
+  border-radius: 12px;
+  background-color: var(--background-surface-high);
+}
+
+.group,
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-xxs);
+}
+
+.zoom {
+  flex-grow: 1;
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+.slider {
+  flex-grow: 1;
+}

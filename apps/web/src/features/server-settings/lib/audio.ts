@@ -31,20 +31,36 @@ export const decodeAudio = async (file: Blob) => {
   }
 };
 
-/** The loudest point of every bar of a waveform, compared to the loudest of all. */
-export const getPeaks = (audio: AudioBuffer, bars: number) => {
-  const samples = audio.getChannelData(0);
-  const samplesPerBar = samples.length / bars;
+/** How loud every bar of a waveform is on average. */
+const getLoudness = (audio: AudioBuffer, bars: number, { start, end }: SoundSelection) => {
+  const samples = audio.getChannelData(0).subarray(start * audio.sampleRate, end * audio.sampleRate);
+  const samplesPerBar = Math.floor(samples.length / bars);
 
-  const peaks = Array.from({ length: bars }, (_, bar) => {
-    const part = samples.subarray(Math.floor(bar * samplesPerBar), Math.floor((bar + 1) * samplesPerBar));
+  return Array.from({ length: bars }, (_, bar) => {
+    const part = samples.subarray(bar * samplesPerBar, (bar + 1) * samplesPerBar);
 
-    return part.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);
+    return part.reduce((sum, sample) => sum + Math.abs(sample), 0) / samplesPerBar;
   });
+};
 
-  const loudest = Math.max(...peaks) || 1;
+/** The height of every bar of a waveform, compared to the highest. */
+export const getWaveform = (audio: AudioBuffer, bars: number, part: SoundSelection) => {
+  const loudness = getLoudness(audio, bars, part);
+  const loudest = Math.max(...loudness) || 1;
 
-  return peaks.map((peak) => peak / loudest);
+  return loudness.map((bar) => bar / loudest);
+};
+
+const LOUDNESS_LIMIT = 0.3;
+
+const LOUDNESS_BARS = 150;
+
+/** Loud sounds can't be set to their full volume. */
+export const getMaxVolume = (audio: AudioBuffer) => {
+  const loudness = getLoudness(audio, LOUDNESS_BARS, { start: 0, end: audio.duration });
+  const nearLoudest = loudness.sort((first, second) => first - second)[Math.floor(0.95 * loudness.length)];
+
+  return nearLoudest ? Math.min(LOUDNESS_LIMIT / nearLoudest, 1) : 1;
 };
 
 const mixChannels = (audio: AudioBuffer, first: number, last: number) => {

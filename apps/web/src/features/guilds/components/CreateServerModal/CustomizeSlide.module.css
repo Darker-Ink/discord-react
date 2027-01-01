@@ -1,10 +1,21 @@
+.slide {
+  --header-inset: var(--space-24);
+  --close-inset: 14px;
+}
+
 .content {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
+  margin-block: var(--space-16);
 }
 
 .icon {
   display: flex;
   justify-content: center;
+  padding-top: var(--space-4);
+}
+
+.guidelines {
+  padding-bottom: var(--space-4);
 }

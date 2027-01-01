@@ -1,6 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { intl, t } from '@discord-react/intl';
+import { useEffect, useRef, useState } from 'react';
+import { ChannelType } from 'discord-api-types/v10';
 import clsx from 'clsx';
-import { Card, Checkbox, HiddenVisually, Text, XSmallIcon } from 'discord-mana';
+import { Card, CircleXIcon, Clickable, Text, tokens } from 'discord-mana';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
 import {
   createChannelLevelChange,
@@ -12,7 +14,17 @@ import {
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import styles from './ChannelOverrideRow.module.css';
-import rowStyles from './OverrideRow.module.css';
+import { LabeledCheckbox } from './LabeledCheckbox';
+
+/** The channels that can show as unread without notifying. */
+const TYPES_WITH_UNREADS: ChannelType[] = [
+  ChannelType.GuildText,
+  ChannelType.GuildCategory,
+  ChannelType.GuildForum,
+  ChannelType.GuildAnnouncement,
+];
+
+const HIGHLIGHT_TIME = 1000;
 
 const LEVEL_LABELS: Record<NotificationLevel, string> = {
   all: 'All messages',
@@ -47,68 +59,74 @@ export const ChannelOverrideRow = ({
   updateChannel,
 }: ChannelOverrideRowProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const [isHighlighted, setIsHighlighted] = useState(isNew);
   const override = getChannelOverride(settings, channel.id);
   const isGuildMuted = isMuted(settings);
   const channelLevel = getChannelLevel(settings, channel.id, hasUnreadSettings);
 
   useEffect(() => {
-    if (isNew) {
-      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!isNew) {
+      return;
     }
+
+    ref.current?.scrollIntoView({ behavior: 'smooth' });
+
+    const timeout = setTimeout(() => setIsHighlighted(false), HIGHLIGHT_TIME);
+
+    return () => clearTimeout(timeout);
   }, [isNew]);
 
   return (
-    <Card ref={ref} outline role="row" className={clsx(rowStyles.row, styles.row, isNew && styles.new)}>
+    <Card ref={ref} outline role="row" className={clsx(styles.row, isHighlighted && styles.new)}>
       <div className={styles.channel} role="cell">
-        <ChannelIcon channel={channel} className={styles.icon} size="refresh_sm" />
+        <ChannelIcon channel={channel} className={styles.icon} color={tokens.colors.INTERACTIVE_ICON_DEFAULT} />
 
         <div className={styles.names}>
           <Text variant="body-md/semibold" color="text-strong" lineClamp={1}>
             {channel.name}
           </Text>
 
-          <Text variant="body-xs/normal" color="text-muted" lineClamp={1}>
+          <Text className={styles.details} variant="body-xs/normal" lineClamp={1}>
             {details}
           </Text>
         </div>
       </div>
 
-      {levels.map((level) => {
-        const labelId = `${channel.id}-${level}`;
-
-        return (
-          <div key={level} role="cell" className={clsx(rowStyles.option, isGuildMuted && styles.disabled)}>
-            <HiddenVisually id={labelId}>{`${LEVEL_LABELS[level]} for ${channel.name}`}</HiddenVisually>
-
-            <Checkbox
-              labeledBy={labelId}
-              checked={!isGuildMuted && channelLevel === level}
-              disabled={isGuildMuted}
-              onChange={() => updateChannel(channel.id, createChannelLevelChange(level, override, hasUnreadSettings))}
-            />
+      <div className={styles.options} role="presentation">
+        {levels.map((level) => (
+          <div key={level} role="cell" className={clsx(styles.option, isGuildMuted && styles.disabled)}>
+            {(level !== 'mentionsAndUnreads' || TYPES_WITH_UNREADS.includes(channel.type)) && (
+              <LabeledCheckbox
+                label={`${LEVEL_LABELS[level]} for ${channel.name}`}
+                checked={!isGuildMuted && channelLevel === level}
+                disabled={isGuildMuted}
+                onChange={() => updateChannel(channel.id, createChannelLevelChange(level, override, hasUnreadSettings))}
+              />
+            )}
           </div>
-        );
-      })}
+        ))}
 
-      <div role="cell" className={rowStyles.option}>
-        <HiddenVisually id={`${channel.id}-mute`}>{`Mute ${channel.name}`}</HiddenVisually>
-
-        <Checkbox
-          labeledBy={`${channel.id}-mute`}
-          checked={isMuted(override)}
-          onChange={(muted) => updateChannel(channel.id, { muted, mute_config: null })}
-        />
+        <div role="cell" className={styles.mute}>
+          <LabeledCheckbox
+            label={intl.formatToPlainString(t.CHANNEL_NOTIFICATION_OVERRIDE_MUTE_LABEL, {
+              channelName: channel.name ?? '',
+            })}
+            checked={isMuted(override)}
+            onChange={(muted) =>
+              updateChannel(channel.id, { muted, message_notifications: override.message_notifications })
+            }
+          />
+        </div>
       </div>
 
-      <div role="cell" className={styles.removeCell}>
-        <button
-          type="button"
+      <div role="cell">
+        <Clickable
           className={styles.remove}
           aria-label={`Remove notification override for ${channel.name}`}
           onClick={onRemove}
         >
-          <XSmallIcon size="xs" color="currentColor" />
-        </button>
+          <CircleXIcon size="xs" color="currentColor" />
+        </Clickable>
       </div>
     </Card>
   );

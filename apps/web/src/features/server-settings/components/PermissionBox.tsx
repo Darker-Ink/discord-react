@@ -12,7 +12,7 @@ interface PermissionBoxProps {
 
 export const PermissionBox = ({ title, permissions, isWarning = false }: PermissionBoxProps) => (
   <div className={clsx(styles.box, { [styles.warning]: isWarning })}>
-    <Text variant="body-sm/medium" color="text-muted">
+    <Text className={styles.title} variant="body-xs/semibold" color="text-muted">
       {title}
     </Text>
 

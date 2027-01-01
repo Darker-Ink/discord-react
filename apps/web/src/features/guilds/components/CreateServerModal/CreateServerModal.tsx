@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ModalRoot, Slide, Slides, type ModalRenderProps } from 'discord-mana';
+import type { AcceptedInvite } from '@discord-react/core';
 import type { APIGuild } from 'discord-api-types/v10';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
 import { openServer } from '@/shared/lib/openServer';
@@ -46,8 +47,16 @@ export const CreateServerModal = ({
     onClose();
   };
 
+  const handleJoined = ({ guild, channel }: AcceptedInvite) => {
+    onClose();
+
+    if (guild) {
+      void openServer(guild.id, channel?.id);
+    }
+  };
+
   return (
-    <ModalRoot transitionState={transitionState} aria-label="Create or join a server" fullscreenOnMobile={false}>
+    <ModalRoot transitionState={transitionState} fullscreenOnMobile={false}>
       <Slides activeSlide={slide} width={MODAL_WIDTH} onSlideReady={setReadySlide}>
         <Slide id="template">
           <TemplateSlide onChoose={chooseTemplate} onJoin={() => setSlide('join')} onClose={onClose} />
@@ -67,7 +76,13 @@ export const CreateServerModal = ({
         </Slide>
 
         <Slide id="join">
-          <JoinSlide isReady={readySlide === 'join'} onDiscover={onDiscover} onBack={goBack} onClose={onClose} />
+          <JoinSlide
+            isReady={readySlide === 'join'}
+            onJoined={handleJoined}
+            onDiscover={onDiscover}
+            onBack={goBack}
+            onClose={onClose}
+          />
         </Slide>
       </Slides>
     </ModalRoot>

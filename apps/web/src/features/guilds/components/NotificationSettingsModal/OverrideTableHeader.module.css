@@ -1,0 +1,19 @@
+.header {
+  display: flex;
+}
+
+.name {
+  flex: 1;
+  margin-inline-start: var(--space-8);
+}
+
+.option {
+  flex: none;
+  width: 75px;
+  text-align: center;
+  cursor: default;
+}
+
+.title {
+  margin-bottom: var(--space-8);
+}

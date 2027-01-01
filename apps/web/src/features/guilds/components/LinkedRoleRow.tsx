@@ -1,6 +1,8 @@
+import { intl, t } from '@discord-react/intl';
 import type { APIRole } from 'discord-api-types/v10';
 import clsx from 'clsx';
-import { CheckmarkSmallIcon, Clickable, LinkedRoleIcon, Text, int2hex } from 'discord-mana';
+import { CheckmarkSmallIcon, Clickable, LinkedRoleIcon, Menu, MenuGroup, MenuItem, Text, int2hex } from 'discord-mana';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import styles from './LinkedRoleRow.module.css';
 
 interface LinkedRoleRowProps {
@@ -11,26 +13,61 @@ interface LinkedRoleRowProps {
   icons: string[];
 
   onConnect: () => void;
+  onLeave: () => void;
 }
 
-export const LinkedRoleRow = ({ role, hasRole, icons, onConnect }: LinkedRoleRowProps) => (
-  <Clickable className={clsx(styles.role, hasRole && styles.owned)} onClick={hasRole ? undefined : onConnect}>
-    {hasRole && (
-      <span className={styles.checkmark}>
-        <CheckmarkSmallIcon size="xs" color="currentColor" />
-      </span>
-    )}
+const MAX_ICONS = 3;
 
-    <LinkedRoleIcon color={role.color ? int2hex(role.color) : undefined} size={24} />
+export const LinkedRoleRow = ({ role, hasRole, icons, onConnect, onLeave }: LinkedRoleRowProps) => {
+  const shownIcons = icons.slice(0, icons.length > MAX_ICONS ? MAX_ICONS - 1 : MAX_ICONS);
 
-    <Text className={styles.name} variant="body-md/medium" color="text-strong" lineClamp={1}>
-      {role.name}
-    </Text>
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
+    <Menu
+      navId="linked-role"
+      aria-label={intl.string(t.CONNECTIONS_ROLES_CHANNEL_LEAVE_VERIFIED_ROLE)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
+      <MenuGroup>
+        <MenuItem
+          id="leave"
+          label={intl.string(t.CONNECTIONS_ROLES_CHANNEL_LEAVE_VERIFIED_ROLE)}
+          color="danger"
+          action={onLeave}
+        />
+      </MenuGroup>
+    </Menu>
+  ));
 
-    <div className={styles.icons}>
-      {icons.map((icon) => (
-        <img key={icon} className={styles.icon} src={icon} alt="" />
-      ))}
-    </div>
-  </Clickable>
-);
+  return (
+    <>
+      <Clickable
+        className={clsx(styles.role, { [styles.owned]: hasRole })}
+        onClick={hasRole ? undefined : onConnect}
+        onContextMenu={hasRole ? openContextMenu : undefined}
+      >
+        {hasRole && (
+          <span className={styles.checkmark}>
+            <CheckmarkSmallIcon size="xs" color="currentColor" />
+          </span>
+        )}
+
+        <LinkedRoleIcon color={role.color ? int2hex(role.color) : undefined} size={24} />
+
+        <Text className={styles.name} variant="body-md/medium" color="text-strong" lineClamp={1}>
+          {role.name}
+        </Text>
+
+        <div className={styles.icons}>
+          {shownIcons.map((icon) => (
+            <img key={icon} className={styles.icon} src={icon} alt="" />
+          ))}
+
+          {icons.length > shownIcons.length && <span className={styles.more}>+{icons.length - shownIcons.length}</span>}
+        </div>
+      </Clickable>
+
+      {contextMenu}
+    </>
+  );
+};

@@ -2,14 +2,15 @@ import { useRef, useState } from 'react';
 import { Button, ImagePlusIcon, Text } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
 import { readDataUri } from '@/shared/lib/readDataUri';
+import sparkles from '@/features/server-settings/assets/role-icon-sparkles.svg';
 import styles from './RoleIconUpload.module.css';
 
 interface RoleIconUploadProps {
   onUpload: (dataUri: string) => void;
 }
 
-/** 256 KB. */
-const MAX_SIZE = 256 * 1024;
+/** 256 KB, with a thousand bytes each. */
+const MAX_SIZE = 256_000;
 
 export const RoleIconUpload = ({ onUpload }: RoleIconUploadProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,11 +26,17 @@ export const RoleIconUpload = ({ onUpload }: RoleIconUploadProps) => {
 
   return (
     <div className={styles.upload}>
-      <div className={styles.icon}>
-        <ImagePlusIcon size="custom" width={40} height={40} color="currentColor" />
+      <div className={styles.artwork}>
+        <img src={sparkles} alt="" />
+
+        <div className={styles.icon}>
+          <ImagePlusIcon size="custom" width={40} height={40} color="currentColor" />
+        </div>
       </div>
 
-      <Text variant="body-md/normal">{intl.string(t.ROLE_ICON_UPLOAD_FILES_INFO)}</Text>
+      <Text className={styles.hint} variant="body-md/normal" color="text-default">
+        {intl.string(t.ROLE_ICON_UPLOAD_FILES_INFO)}
+      </Text>
 
       <Button
         variant="primary"

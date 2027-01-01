@@ -1,15 +1,18 @@
-.table {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
 .empty {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 56px;
-  border: 1px dashed var(--border-normal);
-  border-radius: var(--radius-xs);
+  margin-bottom: var(--space-8);
+  border: 1px dashed var(--primary-800);
+  border-radius: 3px;
   text-align: center;
+}
+
+:global(.theme-light) .empty {
+  border-color: var(--primary-300);
+}
+
+.hint {
+  opacity: 0.6;
 }

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { SearchableSelect, TextArea, getDefaultAvatarURL, type ModalRenderProps } from 'discord-mana';
+import { Avatar, SearchableSelect, Text, TextArea, getDefaultAvatarURL, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
 import { FormModal } from '@/features/modals';
-import { getDisplayName, type Person } from '@/shared/lib/names';
+import type { Person } from '@/shared/lib/names';
 import { RemoveButton } from './RemoveButton';
 import { SettingsSection } from './SettingsSection';
 
@@ -43,15 +43,15 @@ const getProblem = (message: string, hasAuthor: boolean) => {
 export const WelcomeMessageModal = ({ authors, welcomeMessage, onSave, ...props }: WelcomeMessageModalProps) => {
   const [authorId, setAuthorId] = useState(welcomeMessage?.author_ids[0]);
   const [message, setMessage] = useState(welcomeMessage?.message ?? '');
-  const problem = getProblem(message.trim(), !!authorId);
+  const problem = getProblem(message, !!authorId);
 
   return (
     <FormModal
       {...props}
       title={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_MODAL_TITLE)}
       submitText={intl.string(t.SAVE)}
-      canSubmit={message.trim() !== '' && !problem}
-      onSubmit={() => onSave({ author_ids: authorId ? [authorId] : [], message: message.trim() })}
+      canSubmit={message !== '' && !problem}
+      onSubmit={() => onSave({ author_ids: authorId ? [authorId] : [], message })}
       actionBarInput={<RemoveButton onRemove={() => onSave(null)} onClose={props.onClose} />}
     >
       <SettingsSection
@@ -67,8 +67,8 @@ export const WelcomeMessageModal = ({ authors, welcomeMessage, onSave, ...props 
           options={authors.map((author) => ({
             id: author.id,
             value: author.id,
-            label: getDisplayName(author),
-            leading: { type: 'avatar', src: getDefaultAvatarURL(author, 20) },
+            label: author.nick ?? author.username,
+            leading: <Avatar size="SIZE_20" src={getDefaultAvatarURL(author, 20)} aria-hidden />,
           }))}
           onSelectionChange={(id: unknown) => setAuthorId(id as string | undefined)}
         />
@@ -81,12 +81,16 @@ export const WelcomeMessageModal = ({ authors, welcomeMessage, onSave, ...props 
         <TextArea
           aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_MESSAGE_INPUT_HEADER)}
           placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_PLACEHOLDER)}
-          rows={5}
           maxLength={300}
           value={message}
           onChange={setMessage}
-          errorMessage={problem}
         />
+
+        {problem && (
+          <Text variant="body-xs/normal" color="text-feedback-critical" role="alert">
+            {problem}
+          </Text>
+        )}
       </SettingsSection>
     </FormModal>
   );

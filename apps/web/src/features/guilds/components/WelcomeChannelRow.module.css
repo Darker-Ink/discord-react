@@ -1,31 +1,29 @@
 .row {
   display: flex;
-  gap: var(--space-12);
   align-items: center;
+  margin-top: var(--space-8);
   padding: var(--space-12);
   border-radius: var(--radius-sm);
   background-color: var(--background-base-lower);
-  cursor: pointer;
 }
 
 .row:hover {
   background-color: var(--background-mod-normal);
+  cursor: pointer;
 }
 
 .icon {
-  flex: none;
   width: 24px;
   height: 24px;
-  color: var(--channel-icon);
 }
 
 .text {
   flex: 1;
-  min-width: 0;
+  margin-inline: var(--space-12) var(--space-16);
 }
 
-.name {
-  display: flex;
-  gap: 2px;
-  align-items: center;
+.channelIcon {
+  margin-inline-end: 2px;
+  color: var(--text-default);
+  vertical-align: middle;
 }

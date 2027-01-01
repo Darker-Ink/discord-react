@@ -50,6 +50,8 @@ export const VerificationLevelModal = ({ guild, isCommunity, ...modalProps }: Ve
         </>
       }
       submitText="Save"
+      showsErrorAsText
+      focusesSubmit
       onSubmit={() => client.guilds.update(guild.id, { verification_level: Number(level) })}
     >
       <RadioGroup

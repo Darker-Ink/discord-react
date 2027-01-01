@@ -1,16 +1,16 @@
-import { useRef } from 'react';
+import { useRef, type MouseEvent } from 'react';
 import {
   CircleXIcon,
   Clickable,
   Emoji,
+  EmojiButton,
   EmojiIntention,
   Field,
-  IconButton,
   InputField,
-  ReactionIcon,
   Text,
   convertSurrogateToName,
   type EmojiPickerGuild,
+  type PopoutTriggerProps,
 } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
@@ -21,18 +21,36 @@ interface RelatedEmojiFieldProps {
   value: RelatedEmoji | null;
   onChange: (emoji: RelatedEmoji | null) => void;
   isRequired?: boolean;
+  errorMessage?: string;
   guildId?: string;
   emojiGuilds?: EmojiPickerGuild[];
 }
 
 const getShortcode = ({ id, name }: RelatedEmoji) => (id ? `:${name}:` : convertSurrogateToName(name));
 
+/** The box around the button opens the picker too, and would close it again. */
+const openOnce = (event: MouseEvent<HTMLElement>, open: PopoutTriggerProps['onClick']) => {
+  event.stopPropagation();
+  open(event);
+};
+
 /** The emoji that a sticker or sound is found by. */
-export const RelatedEmojiField = ({ value, onChange, isRequired, guildId, emojiGuilds }: RelatedEmojiFieldProps) => {
+export const RelatedEmojiField = ({
+  value,
+  onChange,
+  isRequired,
+  errorMessage,
+  guildId,
+  emojiGuilds,
+}: RelatedEmojiFieldProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
 
   return (
-    <Field label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)} required={isRequired}>
+    <Field
+      label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)}
+      required={isRequired}
+      errorMessage={errorMessage}
+    >
       <EmojiPopout
         targetRef={boxRef}
         position="top"
@@ -41,35 +59,43 @@ export const RelatedEmojiField = ({ value, onChange, isRequired, guildId, emojiG
         guilds={emojiGuilds}
         onSelect={({ id, name, animated }) => onChange({ id, name, animated })}
       >
-        {(trigger) => (
-          <InputField ref={boxRef} className={styles.box}>
-            <Clickable
-              {...trigger}
-              className={styles.button}
-              aria-label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)}
-            >
-              {value ? (
-                <Emoji className={styles.emoji} emojiId={value.id} emojiName={value.name} animated={value.animated} />
-              ) : (
-                <ReactionIcon size="sm" color="currentColor" />
-              )}
+        {({ onClick, 'aria-controls': controls }, { isShown }) => (
+          <InputField ref={boxRef} className={styles.box} onClick={onClick}>
+            {value ? (
+              <Clickable
+                className={styles.chosen}
+                aria-label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)}
+                aria-expanded={isShown}
+                aria-controls={controls}
+                onClick={(event) => openOnce(event, onClick)}
+              >
+                <Emoji emojiId={value.id} emojiName={value.name} animated={value.animated} alt="" />
+              </Clickable>
+            ) : (
+              <EmojiButton
+                active={isShown}
+                aria-label={intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_TITLE)}
+                aria-controls={controls}
+                focusProps={{}}
+                onClick={(event) => openOnce(event, onClick)}
+              />
+            )}
 
-              <Text variant="body-md/normal" color={value ? 'text-default' : 'text-muted'} lineClamp={1}>
-                {value ? getShortcode(value) : intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_PLACEHOLDER)}
-              </Text>
-            </Clickable>
+            <Text variant="body-md/normal" color={value ? 'text-default' : 'text-muted'} lineClamp={1}>
+              {value ? getShortcode(value) : intl.string(t.GUILD_STICKER_UPLOAD_RELATED_EMOJI_PLACEHOLDER)}
+            </Text>
 
-            {value && !isRequired && (
-              <div className={styles.clearButton}>
-                <IconButton
-                  type="button"
-                  icon={CircleXIcon}
-                  size="sm"
-                  variant="icon-only"
-                  aria-label={intl.string(t.CLEAR)}
-                  onClick={() => onChange(null)}
-                />
-              </div>
+            {value && (
+              <Clickable
+                className={styles.clear}
+                aria-label={intl.string(t.REMOVE)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onChange(null);
+                }}
+              >
+                <CircleXIcon size="xs" color="currentColor" />
+              </Clickable>
             )}
           </InputField>
         )}

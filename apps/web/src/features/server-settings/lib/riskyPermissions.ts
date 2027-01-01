@@ -10,6 +10,9 @@ interface RiskyPermission {
   bit: bigint;
 }
 
+/** discord-api-types doesn't have this one yet. */
+const MANAGE_OFFICIAL_MESSAGES = 1n << 53n;
+
 /** What members of a public server shouldn't all be able to do, in the order it's listed. */
 const RISKY_PERMISSIONS: RiskyPermission[] = [
   { name: t.ADMINISTRATOR, bit: PermissionFlagsBits.Administrator },
@@ -32,6 +35,7 @@ const RISKY_PERMISSIONS: RiskyPermission[] = [
   { name: t.MANAGE_EVENTS, bit: PermissionFlagsBits.ManageEvents },
   { name: t.CREATE_EVENTS, bit: PermissionFlagsBits.CreateEvents },
   { name: t.MODERATE_MEMBERS_PERMISSION_INTERNAL, bit: PermissionFlagsBits.ModerateMembers },
+  { name: t.ROLE_PERMISSIONS_MANAGE_OFFICIAL_MESSAGES, bit: MANAGE_OFFICIAL_MESSAGES },
   {
     name: t.ENABLE_COMMUNITY_MODAL_EVERYONE_ROLE_PERMISSION_MENTION_EVERYONE,
     bit: PermissionFlagsBits.MentionEveryone,

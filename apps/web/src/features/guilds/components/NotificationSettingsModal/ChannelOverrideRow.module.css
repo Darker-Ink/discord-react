@@ -1,60 +1,114 @@
 .row {
+  --line-color: color-mix(in srgb, var(--primary-700) 60%, transparent);
+
   position: relative;
+  display: flex;
+  margin-bottom: var(--space-8);
   padding-block: 10px;
+  padding-inline: 10px 0;
   color: var(--text-muted);
+  transition: background-color 0.1s ease-in-out;
 }
 
-.new {
-  animation: channel-override-highlight 1s ease-in-out;
+:global(.theme-light) .row {
+  --line-color: color-mix(in srgb, var(--primary-200) 60%, transparent);
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.row:hover {
+  background-color: color-mix(in srgb, var(--primary-700) 10%, transparent);
+}
+
+:global(.theme-light) .row:hover {
+  background-color: color-mix(in srgb, var(--primary-100) 10%, transparent);
+}
+
+.row.new {
+  background-color: color-mix(in srgb, var(--primary-700) 30%, transparent);
+}
+
+:global(.theme-light) .row.new {
+  background-color: color-mix(in srgb, var(--primary-100) 30%, transparent);
 }
 
 .channel {
   display: flex;
-  gap: var(--space-8);
-  align-items: center;
+  flex: 1;
   min-width: 0;
 }
 
 .icon {
   flex: none;
+  align-self: center;
+  height: 20px;
+  opacity: 0.6;
 }
 
 .names {
-  min-width: 0;
+  overflow: hidden;
+  padding-inline: 10px;
 }
 
-.disabled {
+.details {
+  opacity: 0.6;
+}
+
+.options {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-around;
+  width: 300px;
+}
+
+.option {
+  position: relative;
+}
+
+.option::before,
+.mute::before {
+  position: absolute;
+  content: '';
+}
+
+.option::before {
+  inset-block: 0;
+  inset-inline-start: -26px;
+  width: 1px;
+  background-color: var(--line-color);
+}
+
+.option.disabled {
   opacity: 0.3;
 }
 
-.removeCell {
-  position: absolute;
-  top: -10px;
-  inset-inline-end: -8px;
+.mute {
+  position: relative;
+}
+
+.mute::before {
+  inset: -16px -26px;
+  background-color: var(--opacity-black-8);
 }
 
 .remove {
-  display: flex;
-  padding: 2px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-round);
-  background-color: var(--background-surface-high);
-  color: var(--interactive-text-default);
-  opacity: 0;
+  position: absolute;
+  top: -12px;
+  inset-inline-end: -8px;
+  color: var(--icon-subtle);
   cursor: pointer;
+  opacity: 0;
+  transition: color 0.2s ease;
 }
 
 .row:hover .remove,
-.remove:focus-visible {
+.row:focus-within .remove {
   opacity: 1;
 }
 
 .remove:hover {
-  color: var(--text-feedback-critical);
-}
-
-@keyframes channel-override-highlight {
-  from {
-    background-color: var(--background-mod-strong);
-  }
+  color: var(--icon-strong);
 }

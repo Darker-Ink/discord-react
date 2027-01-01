@@ -1,6 +1,6 @@
 .previews {
   display: flex;
-  gap: var(--space-12);
+  gap: var(--space-sm);
 }
 
 .preview {
@@ -18,17 +18,28 @@
 .reaction {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
   box-sizing: border-box;
   height: 30px;
-  padding: 0 var(--space-8);
+  padding: 2px 8px;
   border-radius: var(--radius-sm);
   background-color: var(--background-mod-subtle);
 }
 
 .count {
+  min-width: 12px;
+  margin-inline-start: 8px;
   color: var(--text-default);
   font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.placeholder {
+  background: url('../../assets/emoji-placeholder.svg') no-repeat center / contain;
+  opacity: 0.16;
+}
+
+:global(.theme-light) .placeholder {
+  opacity: 0.5;
 }
 
 .image {

@@ -1,9 +1,10 @@
-import { Clickable, Field, PlayIcon, StopIcon, Text } from 'discord-mana';
+import clsx from 'clsx';
+import { Clickable, Field, PlayIcon, Spinner, StopIcon, Text } from 'discord-mana';
 import { intl, t } from '@discord-react/intl';
 import { useSoundPlayer } from '@/features/server-settings/hooks/useSoundPlayer';
 import { MAX_SOUND_LENGTH, type SoundSelection } from '@/features/server-settings/lib/audio';
 import styles from './SoundPreview.module.css';
-import { TimelineHandle } from './TimelineHandle';
+import { SoundTimeline } from './SoundTimeline';
 import { Waveform } from './Waveform';
 
 interface SoundPreviewProps {
@@ -21,14 +22,13 @@ interface SoundPreviewProps {
   onSelect?: (selection: SoundSelection) => void;
 }
 
-const formatPercent = (part: number) => `${part * 100}%`;
+const BARS = 164;
 
 /** Plays a sound, and shows its waveform. */
 export const SoundPreview = ({ url, audio, volume, disabled, selection, onSelect }: SoundPreviewProps) => {
-  const duration = audio?.duration ?? 0;
-  const { start, end } = selection ?? { start: 0, end: duration };
-  const { audioRef, isPlaying, position, seek, toggle } = useSoundPlayer({ start, end }, volume);
-  const playhead = Math.min(Math.max(position, start), end);
+  const range = selection ?? { start: 0, end: audio?.duration ?? 0 };
+  const length = range.end - range.start;
+  const { audioRef, isPlaying, position, stop, seek, toggle } = useSoundPlayer(range, volume);
   const PlayPauseIcon = isPlaying ? StopIcon : PlayIcon;
 
   const select = (next: SoundSelection, seconds: number) => {
@@ -38,12 +38,12 @@ export const SoundPreview = ({ url, audio, volume, disabled, selection, onSelect
 
   return (
     <Field label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_PREVIEW)}>
-      <div className={styles.box}>
+      <div className={clsx(styles.box, { [styles.disabled]: onSelect && (!audio || disabled) })}>
         <audio ref={audioRef} src={url} preload="auto" />
 
-        <div className={styles.play}>
+        <div className={clsx({ [styles.play]: onSelect })}>
           <Clickable
-            className={styles.playButton}
+            className={clsx(styles.playButton, { [styles.trimmerButton]: onSelect })}
             aria-label={isPlaying ? intl.string(t.STOP) : intl.string(t.PLAY)}
             onClick={audio && !disabled ? toggle : undefined}
           >
@@ -51,60 +51,37 @@ export const SoundPreview = ({ url, audio, volume, disabled, selection, onSelect
           </Clickable>
 
           {onSelect && (
-            <Text
-              className={styles.duration}
-              variant="body-xs/normal"
-              color={end - start > MAX_SOUND_LENGTH ? 'text-feedback-warning' : 'text-feedback-positive'}
-            >
-              {(end - start).toFixed(2)}s
-            </Text>
+            <div className={styles.length}>
+              <Text
+                variant="body-xs/normal"
+                color={length > MAX_SOUND_LENGTH ? 'text-feedback-warning' : 'text-feedback-positive'}
+              >
+                {length.toFixed(2)}s
+              </Text>
+            </div>
           )}
         </div>
 
-        <div className={styles.timeline}>
-          {audio && (
-            <>
-              <Waveform audio={audio} />
+        {!audio && <Spinner className={styles.spinner} type={Spinner.Type.SPINNING_CIRCLE} />}
 
-              {onSelect && (
-                <>
-                  <div className={styles.cutStart} style={{ width: formatPercent(start / duration) }} />
-                  <div className={styles.cutEnd} style={{ width: formatPercent(1 - end / duration) }} />
+        {audio && !onSelect && (
+          <div className={styles.waveform}>
+            <Waveform audio={audio} bars={BARS} part={range} />
+          </div>
+        )}
 
-                  <TimelineHandle
-                    kind="start"
-                    value={start}
-                    min={0}
-                    max={end}
-                    duration={duration}
-                    disabled={disabled}
-                    onChange={(seconds) => select({ start: seconds, end }, seconds)}
-                  />
-
-                  <TimelineHandle
-                    kind="playhead"
-                    value={playhead}
-                    min={start}
-                    max={end}
-                    duration={duration}
-                    disabled={disabled}
-                    onChange={seek}
-                  />
-
-                  <TimelineHandle
-                    kind="end"
-                    value={end}
-                    min={start}
-                    max={duration}
-                    duration={duration}
-                    disabled={disabled}
-                    onChange={(seconds) => select({ start, end: seconds }, start)}
-                  />
-                </>
-              )}
-            </>
-          )}
-        </div>
+        {audio && onSelect && (
+          <SoundTimeline
+            audio={audio}
+            selection={range}
+            position={Math.min(Math.max(position, range.start), range.end)}
+            isPlaying={isPlaying}
+            disabled={disabled}
+            onSelect={select}
+            onSeek={seek}
+            onStop={stop}
+          />
+        )}
       </div>
     </Field>
   );

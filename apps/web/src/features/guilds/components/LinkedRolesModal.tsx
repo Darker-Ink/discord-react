@@ -1,10 +1,13 @@
 import type { APIRole } from 'discord-api-types/v10';
 import { Modal, Stack, isThemeLight, useThemeContext, type ModalRenderProps } from 'discord-mana';
 import { HelpLink } from '@/shared/components/ExternalLink';
+import { client } from '@/shared/lib/client';
 import { getRequirementIcons, type LinkedRoleRequirements } from '@/features/guilds/lib/linkedRoles';
 import { LinkedRoleRow } from './LinkedRoleRow';
 
 interface LinkedRolesModalProps extends ModalRenderProps {
+  guildId: string;
+
   /** The server's roles, from the highest to the lowest. */
   roles: APIRole[];
 
@@ -16,6 +19,7 @@ interface LinkedRolesModalProps extends ModalRenderProps {
 }
 
 export const LinkedRolesModal = ({
+  guildId,
   roles,
   memberRoleIds,
   requirements,
@@ -50,6 +54,7 @@ export const LinkedRolesModal = ({
               logoVariant,
             )}
             onConnect={() => onConnect?.(role.id)}
+            onLeave={() => void client.roles.unclaim(guildId, role.id)}
           />
         ))}
       </Stack>

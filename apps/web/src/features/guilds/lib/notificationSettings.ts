@@ -152,13 +152,15 @@ export const createChannelLevelChange = (
   level: NotificationLevel,
   { flags = 0 }: ChannelNotificationSettings,
   hasUnreadSettings: boolean,
-) => createLevelChange(level, flags, CHANNEL_UNREAD_FLAGS, hasUnreadSettings);
+) => ({ muted: false, ...createLevelChange(level, flags, CHANNEL_UNREAD_FLAGS, hasUnreadSettings) });
 
 /** What to send to make a channel follow the server again. */
-export const createOverrideRemoval = ({ flags = 0 }: ChannelNotificationSettings) => ({
+export const createOverrideRemoval = (
+  { flags = 0 }: ChannelNotificationSettings,
+  hasUnreadSettings: boolean,
+): ChannelNotificationSettings => ({
   ...NO_OVERRIDE,
-  mute_config: null,
-  flags: withUnreadFlag(flags, CHANNEL_UNREAD_FLAGS, 0),
+  ...(hasUnreadSettings && { flags: withUnreadFlag(flags, CHANNEL_UNREAD_FLAGS, 0) }),
 });
 
 export const isMuted = ({ muted, mute_config }: MuteSettings) => {

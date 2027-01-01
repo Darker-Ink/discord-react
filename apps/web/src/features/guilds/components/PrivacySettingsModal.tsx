@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import { Modal, Stack, Switch, Text, type ModalRenderProps } from 'discord-mana';
@@ -39,7 +40,7 @@ export const PrivacySettingsModal = ({ guild, privacy, onChange, ...modalProps }
     <Modal
       {...modalProps}
       size="sm"
-      title={`Privacy Settings — ${guild.name}`}
+      title={`${intl.string(t.PRIVACY_SETTINGS)}—${guild.name}`}
       actions={[{ text: 'Done', variant: 'primary', onClick: modalProps.onClose }]}
     >
       <Stack gap={16}>

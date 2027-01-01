@@ -1,25 +1,26 @@
-import type { ComponentType } from 'react';
-import { ChevronLargeRightIcon, FocusRing, Text, tokens, type IconProps } from 'discord-mana';
+import { FocusRing, Text } from 'discord-mana';
+import arrow from '@/features/guilds/assets/arrow-right.svg';
 import styles from './OptionRow.module.css';
 
 interface OptionRowProps {
-  icon: ComponentType<IconProps>;
-  iconColor: string;
+  /** An image's URL. */
+  icon: string;
+
   label: string;
   onClick: () => void;
   autoFocus?: boolean;
 }
 
-export const OptionRow = ({ icon: Icon, iconColor, label, onClick, autoFocus }: OptionRowProps) => (
+export const OptionRow = ({ icon, label, onClick, autoFocus }: OptionRowProps) => (
   <FocusRing>
     <button type="button" className={styles.row} onClick={onClick} autoFocus={autoFocus}>
-      <Icon size="refresh_sm" color={iconColor} />
+      <img className={styles.icon} src={icon} alt="" />
 
-      <Text className={styles.label} variant="body-md/normal" lineClamp={1}>
+      <Text className={styles.label} variant="body-md/normal">
         {label}
       </Text>
 
-      <ChevronLargeRightIcon size="refresh_sm" color={tokens.colors.INTERACTIVE_ICON_DEFAULT} />
+      <img className={styles.arrow} src={arrow} alt="" />
     </button>
   </FocusRing>
 );

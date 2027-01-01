@@ -1,6 +1,5 @@
 .box {
   padding: var(--space-16) var(--space-20);
-  border: 1px solid var(--border-muted);
   border-radius: var(--radius-xs);
   background-color: var(--background-base-lower);
 }
@@ -28,4 +27,9 @@
 .warning .dot {
   background-color: var(--status-warning);
   box-shadow: 0 0 4px rgb(250 166 26 / 40%);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
 }

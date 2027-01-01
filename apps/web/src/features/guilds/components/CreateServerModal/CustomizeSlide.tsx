@@ -1,17 +1,17 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
-import { Button, FlexJustify, Text, TextButton, TextInput } from 'discord-mana';
-import { ExternalLink } from '@/shared/components/ExternalLink';
+import { Button, Stack, Text, TextButton, TextInput } from 'discord-mana';
+import { accountModals } from '@/features/account/modals';
 import { useFocusWhenReady } from '@/features/guilds/hooks/useFocusWhenReady';
 import { createServer } from '@/features/guilds/lib/createServer';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
-import { useSubmit } from '@/features/modals';
+import { useFormSubmit } from '@/features/modals';
 import { ImageUpload } from '@/shared/components/ImageUpload';
 import styles from './CustomizeSlide.module.css';
 import { SlideLayout } from './SlideLayout';
 
 const GUIDELINES_URL = 'https://discord.com/guidelines';
-const GUIDELINES = <strong>Community Guidelines</strong>;
 
 interface CustomizeSlideProps {
   template: ServerTemplate;
@@ -26,44 +26,62 @@ export const CustomizeSlide = ({ template, username, isReady, onCreated, onBack,
   const [name, setName] = useState(`${username}'s server`);
   const [icon, setIcon] = useState<string | null>(null);
   const nameRef = useFocusWhenReady<HTMLInputElement>(isReady);
-  const canSubmit = name.trim() !== '';
+  const canSubmit = name !== '';
 
-  const { submit, isPending, error } = useSubmit(async () => {
-    onCreated(await createServer({ name: name.trim(), icon, template }));
+  const { submit, isPending, fieldErrors, error } = useFormSubmit(async () => {
+    onCreated(await createServer({ name, icon, template }));
   });
+
+  const formError = error ?? fieldErrors.icon;
+
+  const cropIcon = (_image: string, file: File) => {
+    void accountModals.cropImage.open({ file, shape: 'guildIcon', onCrop: setIcon });
+  };
 
   return (
     <SlideLayout
       title="Customize Your Server"
       subtitle="Give your new server a personality with a name and an icon. You can always change it later."
+      className={styles.slide}
       contentClassName={styles.content}
       onClose={onClose}
       onSubmit={() => canSubmit && void submit()}
-      footerJustify={FlexJustify.BETWEEN}
       footer={
-        <>
+        <Stack direction="horizontal" align="center" justify="space-between" fullWidth>
+          <TextButton variant="secondary" text="Back" onClick={onBack} />
           <Button variant="primary" type="submit" text="Create" disabled={!canSubmit} loading={isPending} />
-          <TextButton variant="secondary" textVariant="body-sm/medium" text="Back" onClick={onBack} />
-        </>
+        </Stack>
       }
     >
       <div className={styles.icon}>
-        <ImageUpload image={icon} onChange={setIcon} aria-label="Upload a Server Icon" />
+        <ImageUpload
+          image={icon}
+          onChange={cropIcon}
+          aria-label={intl.string(t.GUILD_CREATE_UPLOAD_ICON_BUTTON_TEXT)}
+        />
       </div>
 
-      <TextInput
-        label="Server Name"
-        required
-        maxLength={100}
-        value={name}
-        onChange={setName}
-        error={error}
-        inputRef={nameRef}
-      />
+      <Stack gap={16}>
+        <TextInput
+          label={intl.string(t.FORM_LABEL_SERVER_NAME)}
+          required
+          maxLength={100}
+          value={name}
+          onChange={setName}
+          error={fieldErrors.name}
+          inputRef={nameRef}
+        />
 
-      <Text variant="body-xs/normal" color="text-muted">
-        By creating a server, you agree to Discord's <ExternalLink href={GUIDELINES_URL}>{GUIDELINES}</ExternalLink>.
-      </Text>
+        <Text className={styles.guidelines} variant="body-xs/normal" color="text-muted">
+          {intl.format(t.CREATE_SERVER_GUIDELINES, { guidelinesURL: GUIDELINES_URL })}
+        </Text>
+      </Stack>
+
+      {formError && (
+        <Text variant="body-xs/normal" color="text-feedback-critical">
+          {formError}
+        </Text>
+      )}
     </SlideLayout>
   );
 };

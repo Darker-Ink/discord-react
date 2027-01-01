@@ -1,11 +1,13 @@
+import { intl, t } from '@discord-react/intl';
 import type { APIGuild } from 'discord-api-types/v10';
-import { Divider, Modal, Stack, type ModalRenderProps } from 'discord-mana';
+import { Divider, Modal, type ModalRenderProps } from 'discord-mana';
 import { useNotificationSettings } from '@/features/guilds/hooks/useNotificationSettings';
 import type { GuildNotificationSettings } from '@/features/guilds/lib/notificationSettings';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { ChannelOverrides } from './ChannelOverrides';
 import { LevelSection } from './LevelSection';
 import { MuteSection } from './MuteSection';
+import styles from './NotificationSettingsModal.module.css';
 import { OtherSection } from './OtherSection';
 import { RaidAlertSection, type RaidAlertSettings } from './RaidAlertSection';
 
@@ -42,25 +44,34 @@ export const NotificationSettingsModal = ({
   return (
     <Modal
       {...modalProps}
-      title="Notification Settings"
-      actions={[{ text: 'Done', variant: 'primary', onClick: modalProps.onClose }]}
+      title={intl.string(t.NOTIFICATION_SETTINGS)}
+      actions={[{ text: intl.string(t.DONE), onClick: modalProps.onClose }]}
     >
-      <Stack gap={20}>
+      <div className={styles.section}>
         <MuteSection {...state} guildName={guild.name} />
-        <Divider />
+      </div>
+
+      <div className={styles.section}>
         <LevelSection {...state} memberCount={memberCount} hasUnreadSettings={hasUnreadSettings} />
-        <Divider />
+      </div>
 
-        {raidAlerts && (
-          <>
+      <Divider className={styles.divider} />
+
+      {raidAlerts && (
+        <>
+          <div className={styles.section}>
             <RaidAlertSection settings={raidAlerts} onChange={onRaidAlertsChange} />
-            <Divider />
-          </>
-        )}
+          </div>
 
+          <Divider className={styles.divider} />
+        </>
+      )}
+
+      <div className={styles.section}>
         <OtherSection {...state} />
-        <ChannelOverrides {...state} channels={channels} hasUnreadSettings={hasUnreadSettings} />
-      </Stack>
+      </div>
+
+      <ChannelOverrides {...state} channels={channels} hasUnreadSettings={hasUnreadSettings} />
     </Modal>
   );
 };

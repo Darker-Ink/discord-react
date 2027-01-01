@@ -5,38 +5,51 @@
 }
 
 .canvas {
-  --squares: repeating-conic-gradient(var(--background-mod-subtle) 0 25%, transparent 0 50%);
-
   position: relative;
-  display: flex;
   flex: 1;
-  flex-direction: column;
   min-width: 0;
+  background: url('../../assets/checkerboard-dark.svg');
+  overflow: hidden;
+}
+
+:global(.theme-light) .canvas {
+  background-image: url('../../assets/checkerboard-light.svg');
+}
+
+/* Keeps the title and the tools readable on top of the image. */
+.canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   background:
     linear-gradient(var(--background-base-lower), transparent 80px),
-    linear-gradient(to top, var(--background-base-lower), transparent 88px),
-    var(--squares) 0 0 / 32px 32px,
-    var(--background-base-lower);
+    linear-gradient(to top, var(--background-base-lower), transparent 88px);
+  pointer-events: none;
 }
 
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: absolute;
+  top: var(--space-20);
+  inset-inline: var(--space-20);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: start;
   height: 40px;
-  padding: var(--space-20) var(--space-20) 0;
+  pointer-events: none;
 }
 
-.cropper {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 var(--space-40);
+.header > * {
+  pointer-events: auto;
 }
 
-.hint {
-  text-align: center;
+.title {
+  align-self: center;
+}
+
+.reset {
+  justify-self: end;
 }
 
 .details {

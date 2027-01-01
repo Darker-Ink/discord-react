@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { RadioGroup, type RadioGroupOption } from 'discord-mana';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
 import {
@@ -20,7 +21,7 @@ const createOptions = (memberCount: number, hasUnreadSettings: boolean): RadioGr
         : undefined,
   },
   ...(hasUnreadSettings ? [{ name: '@mentions + Unreads', value: 'mentionsAndUnreads' } as const] : []),
-  { name: 'Only @mentions', value: 'mentions' },
+  { name: intl.format(t.FORM_LABEL_ONLY_MENTIONS, {}), value: 'mentions' },
   { name: 'Nothing', value: 'nothing' },
 ];
 

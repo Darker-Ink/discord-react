@@ -1,5 +1,7 @@
 {
   "EMOJI_STUDIO_ERROR_IMAGE_DATA": "Please select a different image. This one is not valid.",
+  "EMOJI_STUDIO_LOAD_IMAGE_ERROR": "The selected file failed to load.\n\nSupported file types include .jpg, .png, .gif, .webp and others.",
+  "EMOJI_STUDIO_NO_PERMISSIONS": "You currently don’t have emoji upload permissions in any of your servers.",
   "EMOJI_TOO_BIG": "That emoji was too big! Emojis must be under {maxSize} KB.",
   "ENABLE_COMMUNITY_MODAL_EVERYONE_ROLE_PERMISSION_TOOLTIP": "This will remove the following permissions from the @everyone role: Administrator, Manage Server, Manage Channels, Manage Roles, Kick Members, Ban Members, Manage Messages, and Mention @everyone, @here and All Roles.",
   "ENABLE_COMMUNITY_MODAL_INTRO_SUBTITLE": "Community Servers are larger spaces built around shared interests. Enabling Community requires setting up safety settings, an Updates channel and moderation settings.",

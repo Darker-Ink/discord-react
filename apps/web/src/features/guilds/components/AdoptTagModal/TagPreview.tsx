@@ -1,52 +1,49 @@
 import clsx from 'clsx';
-import { Avatar, GuildTagChip, Text, getDefaultAvatarURL } from 'discord-mana';
-import { getDisplayName, type Person } from '@/shared/lib/names';
+import { GuildTagChip, Text } from 'discord-mana';
+import hongoAvatar from '@/features/guilds/assets/people/hongo.png';
+import lilyAvatar from '@/features/guilds/assets/people/lily.png';
+import rokaAvatar from '@/features/guilds/assets/people/roka.png';
+import sharonAvatar from '@/features/guilds/assets/people/sharon.png';
 import type { ServerTag } from './AdoptTagModal';
 import styles from './TagPreview.module.css';
 
-const PEOPLE = {
-  roka: { name: 'Roka', color: 'var(--brand-400)', avatar: 'https://cdn.discordapp.com/embed/avatars/0.png' },
-  hongo: { name: 'hongo', color: 'var(--green-230)', avatar: 'https://cdn.discordapp.com/embed/avatars/2.png' },
-};
+const roka = { name: 'Roka', color: 'var(--brand-400)', avatar: rokaAvatar };
+const hongo = { name: 'hongo', color: 'var(--green-230)', avatar: hongoAvatar };
+const lily = { name: 'Lily', color: 'var(--orange-300)', avatar: lilyAvatar };
+const sharon = { name: 'sharon', color: 'var(--brand-400)', avatar: sharonAvatar };
+
+const MESSAGES = [
+  { author: roka, content: 'anyone down for aram' },
+  { author: hongo, content: 'count me in' },
+  { author: lily, content: 'check out my tag!', showsTag: true },
+  { author: sharon, content: 'woah how did you get that' },
+  { author: lily, content: 'anyone here can get it!' },
+];
 
 interface TagPreviewProps {
   guildId: string;
   tag: ServerTag;
-  user: Person;
 }
 
-/** A conversation where the user shows off the tag. */
-export const TagPreview = ({ guildId, tag, user }: TagPreviewProps) => {
-  const { roka, hongo } = PEOPLE;
-  const me = { name: getDisplayName(user), color: 'var(--orange-330)', avatar: getDefaultAvatarURL(user, 40) };
+/** A conversation where someone shows off the tag. */
+export const TagPreview = ({ guildId, tag }: TagPreviewProps) => (
+  <div className={styles.chat} aria-hidden>
+    {MESSAGES.map(({ author, content, showsTag }) => (
+      <div key={content} className={clsx(styles.message, { [styles.highlighted]: showsTag })}>
+        <img className={styles.avatar} src={author.avatar} alt="" />
 
-  const messages = [
-    { author: roka, content: 'anyone down for aram' },
-    { author: hongo, content: 'count me in' },
-    { author: me, content: 'check out my tag!', isHighlighted: true },
-    { author: roka, content: 'woah how did you get that' },
-    { author: me, content: 'anyone here can get it!' },
-  ];
+        <div>
+          <div className={styles.author}>
+            <Text variant="body-md/semibold" style={{ color: author.color }}>
+              {author.name}
+            </Text>
 
-  return (
-    <div className={styles.chat} aria-hidden>
-      {messages.map(({ author, content, isHighlighted }) => (
-        <div key={content} className={clsx(styles.message, isHighlighted && styles.highlighted)}>
-          <Avatar src={author.avatar} size="SIZE_40" aria-label={author.name} />
-
-          <div>
-            <div className={styles.author}>
-              <Text variant="body-md/semibold" color="currentColor" style={{ color: author.color }}>
-                {author.name}
-              </Text>
-
-              {isHighlighted && <GuildTagChip guildId={guildId} guildTag={tag.tag} guildBadge={tag.badge} />}
-            </div>
-
-            <Text variant="body-md/medium">{content}</Text>
+            {showsTag && <GuildTagChip guildId={guildId} guildTag={tag.tag} guildBadge={tag.badge} />}
           </div>
+
+          <Text variant="body-md/medium">{content}</Text>
         </div>
-      ))}
-    </div>
-  );
-};
+      </div>
+    ))}
+  </div>
+);

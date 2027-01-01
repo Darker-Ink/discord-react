@@ -1,17 +1,23 @@
-import { ChevronLargeRightIcon, Clickable, CompassIcon, Heading, Text, tokens } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { Clickable, Heading, Text } from 'discord-mana';
+import arrow from '@/features/guilds/assets/arrow-right.svg';
+import discover from '@/features/guilds/assets/discover.svg';
 import styles from './DiscoverRow.module.css';
 
 export const DiscoverRow = ({ onClick }: { onClick: () => void }) => (
   <Clickable className={styles.row} onClick={onClick}>
-    <span className={styles.icon}>
-      <CompassIcon color={tokens.colors.WHITE} />
-    </span>
+    <img className={styles.icon} width={40} height={40} src={discover} alt="" />
 
-    <div className={styles.text}>
-      <Heading variant="heading-sm/semibold">Don't have an invite?</Heading>
-      <Text variant="body-xs/normal">Check out Discoverable communities in Server Discovery.</Text>
+    <div>
+      <Heading className={styles.text} variant="heading-sm/semibold">
+        {intl.string(t.DISCOVERY_UPSELL_HEADER)}
+      </Heading>
+
+      <Text className={styles.text} variant="body-xs/normal">
+        {intl.string(t.DISCOVERY_UPSELL_DESCRIPTION)}
+      </Text>
     </div>
 
-    <ChevronLargeRightIcon size="refresh_sm" color={tokens.colors.INTERACTIVE_ICON_DEFAULT} />
+    <img className={styles.arrow} src={arrow} alt="" />
   </Clickable>
 );

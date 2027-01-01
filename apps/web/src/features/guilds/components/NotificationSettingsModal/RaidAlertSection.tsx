@@ -26,7 +26,7 @@ export const RaidAlertSection = ({ settings, onChange }: RaidAlertSectionProps) 
       label="Community Activity Alerts"
       description="Receive notifications for DM or join activity that exceeds usual numbers for your server."
     >
-      <Stack gap={16}>
+      <Stack gap={4}>
         <Switch
           label="In-app alerts"
           description="A global bar that appears across the top of Discord when you are using it, regardless of what channel or server you're in at the time."
