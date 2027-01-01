@@ -45,6 +45,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Du kan inte skicka meddelanden till en användare du har blockerat.",
   "EDIT_MESSAGE": "Redigera meddelande",
   "EDIT_TEXTAREA_HELP": "escape [avbryter](onCancel) • enter [sparar](onSave)",
+  "EMOJI_MATCHING": "Emoji som matchar **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Genom att använda **{role}**, tänker du nämna {count}+ personer. Är du säker?",
   "EVERYONE_POPOUT_BODY_THREAD": "Genom att använda **{role}**, är du på väg att nämna {count}+ personer i den här tråden. Är du säker?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** för att skicka",

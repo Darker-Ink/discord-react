@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "Редагувати повідомлення",
   "EDIT_TEXTAREA_HELP": "escape для [скасування](onCancel) • enter для [збереження](onSave)",
   "EMOJI": "Емодзі",
+  "EMOJI_MATCHING": "Емодзі, назви яких містять **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Використовуючи **{role}**, ти збираєшся згадати {count}+ людей. Ти впевнений у цьому?",
   "EVERYONE_POPOUT_BODY_THREAD": "Використовуючи **{role}**, ти збираєшся згадати {count}+ людей у цій гілці. Підтверджуєш дію?",
   "EVERYONE_POPOUT_ENTER": "**ENTER**, щоб надіслати",

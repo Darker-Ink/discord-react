@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#правилата може да са Правила",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Качи персонализирано мини изображение",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "72x72 минимум. 1:1 аспектно съотношение. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Наистина ли искаш да изтриеш **{soundName}**? Това действие не може да бъде отменено.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Изтрий „{soundName}“",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Преподреждане на {widgetName}",
   "GUILD_STICKERS_UPDATE": "Актуализирай",

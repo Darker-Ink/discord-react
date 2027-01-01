@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "编辑信息",
   "EDIT_TEXTAREA_HELP": "ESC键[取消](onCancel) • 回车键[保存](onSave)",
   "EMOJI": "表情符号",
+  "EMOJI_MATCHING": "符合**{prefix}**的表情符号",
   "EVERYONE_POPOUT_BODY": "使用 **{role}**，您将提及 {count}+ 人。确定吗？",
   "EVERYONE_POPOUT_BODY_THREAD": "使用 **{role}**，您将在这一子区中提及 {count}+ 人。确定吗？",
   "EVERYONE_POPOUT_ENTER": "**ENTER** 进行发送",

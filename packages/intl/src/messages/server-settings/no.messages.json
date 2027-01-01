@@ -94,6 +94,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#regler kan være Regler",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Last opp et egenvalgt miniatyrbilde",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minst 72x72. Sideforhold 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Er du sikker på at du vil slette **{soundName}**? Denne handlingen kan ikke angres.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Slett «{soundName}»",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Flytt {widgetName}",
   "GUILD_STICKERS_UPDATE": "Oppdater",

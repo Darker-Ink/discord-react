@@ -47,6 +47,7 @@
   "EDIT_MESSAGE": "Modifier le message",
   "EDIT_TEXTAREA_HELP": "échap pour [annuler](onCancel) • entrée pour [enregistrer](onSave)",
   "EMOJI": "Émoji",
+  "EMOJI_MATCHING": "Émoji(s) correspondant à **{prefix}**",
   "EVERYONE_POPOUT_BODY": "En utilisant **{role}**, tu t'apprêtes à mentionner plus de {count} personnes. Tu es sûr(e) de toi ?",
   "EVERYONE_POPOUT_BODY_THREAD": "En utilisant **{role}**, tu t'apprêtes à mentionner plus de {count} personnes dans ce fil. Tu es sûr(e) de toi ?",
   "EVERYONE_POPOUT_ENTER": "Appuie sur **ENTRÉE** pour envoyer",

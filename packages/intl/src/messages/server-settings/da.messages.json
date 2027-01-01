@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#regler kan være regler",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Upload et brugertilpasset miniaturebillede",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimum 72x72. 1:1 billedformat. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Er du sikker på, du vil slette **{soundName}**? Denne handling kan ikke fortrydes.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Slet '{soundName}'",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Omarranger {widgetName}",
   "GUILD_STICKERS_UPDATE": "Opdater",

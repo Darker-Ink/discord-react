@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "Редактировать",
   "EDIT_TEXTAREA_HELP": "esc для [отмены](onCancel) • enter чтобы [сохранить](onSave)",
   "EMOJI": "Эмодзи",
+  "EMOJI_MATCHING": "Эмодзи, названия которых содержат **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Используя **{role}**, вы собираетесь упомянуть {count}+ человек. Вы уверены?",
   "EVERYONE_POPOUT_BODY_THREAD": "Используя **{role}**, вы собираетесь упомянуть {count}+ человек в этой ветке. Вы уверены?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** для отправки",

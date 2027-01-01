@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Nel multiverso delle amicizie c'è sempre spazio per un crossover! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "I vostri amici non si conoscono... per ora! È tempo di un crossover leggendario! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Non avete amici in comune",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Amici in comune",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, vedi profilo",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, vedi profilo",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, =0 {# Server in comune} one {# Server in comune} other {# server in comune}}",

@@ -25,6 +25,7 @@
   "KEY_ANY": "ปุ่มใดก็ได้",
   "KEY_DELETE_A11Y_LABEL": "ลบ",
   "KEY_DOWN_A11Y_LABEL": "ลูกศรลง",
+  "KEY_ESCAPE": "ESC",
   "KEY_LEFT_A11Y_LABEL": "ลูกศรซ้าย",
   "KEY_RIGHT_A11Y_LABEL": "ลูกศรขวา",
   "KEY_UP_A11Y_LABEL": "ลูกศรขึ้น",

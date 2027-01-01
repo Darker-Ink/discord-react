@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#regler kan vara namnet på din regelkanal",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Ladda upp en anpassad miniatyrbild",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minst 72x72. Bildförhållande 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Är du säker på att du vill ta bort **{soundName}**? Detta går inte att ångra.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Ta bort ”{soundName}”",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Ändra ordning på {widgetName}",
   "GUILD_STICKERS_UPDATE": "Uppdatera",

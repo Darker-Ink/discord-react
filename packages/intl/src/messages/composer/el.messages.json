@@ -48,6 +48,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Δεν μπορείς να στείλεις μηνύματα σε έναν χρήστη που έχεις αποκλείσει.",
   "EDIT_MESSAGE": "Επεξεργασία μηνύματος",
   "EDIT_TEXTAREA_HELP": "Esc για [ακύρωση](onCancel) • Enter για [αποθήκευση](onSave)",
+  "EMOJI_MATCHING": "Emoji που αντιστοιχεί σε **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Χρησιμοποιώντας τα **{role}**, πρόκειται να αναφέρεις {count}+ άτομα. Είσαι σίγουρος;",
   "EVERYONE_POPOUT_BODY_THREAD": "Χρησιμοποιώντας **{role}**, πρόκειται να αναφέρεις {count}+ άτομα σε αυτό το νήμα. Είσαι σίγουρος;",
   "EVERYONE_POPOUT_ENTER": "**ENTER** για αποστολή",

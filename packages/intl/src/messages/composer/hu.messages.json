@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "Üzenet szerkesztése",
   "EDIT_TEXTAREA_HELP": "[mégse](onCancel) a kilépéshez • [enter](onSave) a mentéshez",
   "EMOJI": "Emotikon",
+  "EMOJI_MATCHING": "Emotikonok, amelyek egyeznek ezzel: **{prefix}**",
   "EVERYONE_POPOUT_BODY": "A **{role}** használatával {count}+ felhasználót fogsz megemlíteni. Biztos vagy ebben?",
   "EVERYONE_POPOUT_BODY_THREAD": "A(z) **{role}** használatával {count}+ személyt fogsz ebben a gondolatmenetben megemlíteni. Jól meggondoltad?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** a küldéshez",

@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#regels zijn regels",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Upload een persoonlijke miniatuurafbeelding",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimaal 72x72. Beeldverhouding 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Weet je zeker dat je **{soundName}** wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "'{soundName}' verwijderen",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} herschikken",
   "GUILD_STICKERS_UPDATE": "Updaten",

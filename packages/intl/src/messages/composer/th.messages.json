@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "แก้ไขข้อความ",
   "EDIT_TEXTAREA_HELP": "escape เพื่อ [ยกเลิก](onCancel) • enter เพื่อ [บันทึก](onSave)",
   "EMOJI": "อีโมจิ",
+  "EMOJI_MATCHING": "อิโมจิที่ตรงกับ **{prefix}**",
   "EVERYONE_POPOUT_BODY": "การใช้ **{role}** คือการที่คุณกล่าวถึงคน {count}+ คน คุณแน่ใจแล้วหรือ",
   "EVERYONE_POPOUT_BODY_THREAD": "เมื่อใช้ **{role}** คุณจะกล่าวถึงผู้คน {count}+ คนในเธรดนี้ คุณแน่ใจหรือไม่",
   "EVERYONE_POPOUT_ENTER": "**ENTER** เพื่อส่ง",

@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Barátság-multiverzum észlelve – eljött a közös epizód ideje! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "A barátaid még nem ismerkedtek meg a barátaival – ideje vegyíteni a társaságokat! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nincsenek közös barátaitok",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Közös barátok",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, profil megtekintése",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, profil megtekintése",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} közös szerver",

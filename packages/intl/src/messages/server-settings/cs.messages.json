@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "Kanál #pravidla by mohl být vyhrazen pro pravidla",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Nahraj vlastní miniaturu",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimálně 72 × 72 px. Poměr stran 1 : 1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Opravdu chceš odstranit zvuk **{soundName}**? Tuto akci nelze vrátit zpět.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Odstranit zvuk „{soundName}“",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Změnit pořadí {widgetName}",
   "GUILD_STICKERS_UPDATE": "Aktualizovat",

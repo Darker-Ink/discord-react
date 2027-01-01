@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "फ़्रेंडशिप मल्टीवर्स का पता चला - एक क्रॉसओवर एपिसोड का समय आ गया है! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "आपके फ़्रेंड्स अभी तक उनके फ़्रेंड्स से नहीं मिले हैं - अब एक महान क्रॉसओवर का समय है! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "आपके कोई समान फ़्रेंड्स नहीं हैं",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "म्युचुअल फ्रेंड्स",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, प्रोफ़ाइल देखें",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, प्रोफ़ाइल देखें",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} म्युचुअल सर्वर",

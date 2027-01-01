@@ -94,6 +94,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#rules mogu biti Pravila",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Prenesi prilagođenu minijaturu",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimalna veličina: 72 x 72. Format 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Jesi li siguran/na da želiš izbrisati **{soundName}**? Ova se radnja ne može poništiti.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Izbriši „{soundName}“",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Promijeni redoslijed uloge {widgetName}",
   "GUILD_STICKERS_UPDATE": "Ažuriraj",

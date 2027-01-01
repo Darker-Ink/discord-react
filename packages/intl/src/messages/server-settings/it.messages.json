@@ -96,6 +96,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#regole potrebbe essere il nome per le regole",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Carica una miniatura personalizzata",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Dimensione minima: 72x72. Proporzione: 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Sei sicuro di voler eliminare **{soundName}**? Questa azione non può essere annullata.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Elimina «{soundName}»",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Riordina {widgetName}",
   "GUILD_STICKERS_UPDATE": "Aggiorna",

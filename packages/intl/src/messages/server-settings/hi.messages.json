@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#नियम पेज का नाम नियम हो सकता है",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. एक कस्टम थंबनेल अपलोड करें",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "कम से कम 72x72. अस्पेक्ट रेश्यो 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "क्या आप वाकई **{soundName}**को डिलीट करना चाहते हैं? इस एक्शन को पहले जैसा नहीं किया जा सकता.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "'{soundName}' डिलीट करें",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} को रीऑर्डर करें",
   "GUILD_STICKERS_UPDATE": "अपडेट करें",

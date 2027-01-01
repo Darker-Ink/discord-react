@@ -96,6 +96,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#κανόνες μπορεί να είναι το όνομα για το κανάλι Κανόνων σου",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Μεταφόρτωσε ένα προσαρμοσμένο thumbnail",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Τουλάχιστον 72x72. Λόγος διαστάσεων 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Σίγουρα θέλεις να διαγράψεις το **{soundName}**; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Διαγραφή του '{soundName}'",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Αναδιάταξη {widgetName}",
   "GUILD_STICKERS_UPDATE": "Ενημέρωση",

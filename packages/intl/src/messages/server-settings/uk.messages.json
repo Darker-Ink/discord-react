@@ -97,6 +97,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#правила — канал з правилами",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Завантажити користувацьку мініатюру",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Мінімальний розмір — 72x72. Рекомендоване співвідношення сторін — 1:1. Тип файлу — PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Ви впевнені, що бажаєте видалити звук «**{soundName}**»? Цю дію не можна скасувати.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Видалити звук «{soundName}»",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Перемістити віджет «{widgetName}»",
   "GUILD_STICKERS_UPDATE": "Оновити",

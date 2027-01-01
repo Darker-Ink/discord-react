@@ -44,6 +44,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Ne možeš slati poruke korisniku kojeg si blokirao/la.",
   "EDIT_MESSAGE": "Uredi poruku",
   "EDIT_TEXTAREA_HELP": "esc za [odustati](onCancel) • enter za [prihvatiti](onSave)",
+  "EMOJI_MATCHING": "Emoji koji odgovara **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Koristeći ulogu **{role}**, spomenut ćeš {count}+ osoba. Jesi li siguran/na u to?",
   "EVERYONE_POPOUT_BODY_THREAD": "Koristeći ulogu **{role}**, spomenut ćeš {count}+ osoba u ovom threadu. Jesi li siguran/na u to?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** za slanje",

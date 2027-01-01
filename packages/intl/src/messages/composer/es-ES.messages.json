@@ -46,6 +46,7 @@
   "EDIT_MESSAGE": "Editar mensaje",
   "EDIT_TEXTAREA_HELP": "escape para [cancelar](onCancel) • enter para [guardar](onSave)",
   "EMOJI": "Emojis",
+  "EMOJI_MATCHING": "Emojis que coinciden con **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Al usar **{role}**, estás a punto de mencionar a más de {count} usuarios. ¿Estás seguro?",
   "EVERYONE_POPOUT_BODY_THREAD": "Al usar **{role}**, estás a punto de mencionar a más de {count} usuarios en este hilo. ¿Estás seguro?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** para enviar",

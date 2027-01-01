@@ -45,6 +45,7 @@
   "EDIT_MESSAGE": "Upravit zprávu",
   "EDIT_TEXTAREA_HELP": "Esc pro [zrušení](onCancel) • Enter pro [uložení](onSave)",
   "EMOJI": "Smajlíci",
+  "EMOJI_MATCHING": "Smajlíci odpovídající **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Použitím **{role}** se chystáš zmínit {count}+ lidí. Opravdu to chceš udělat?",
   "EVERYONE_POPOUT_BODY_THREAD": "Pokud použiješ roli **{role}**, zmíníš v tomto vláknu více než {count} lidí. Opravdu to chceš udělat?",
   "EVERYONE_POPOUT_ENTER": "Uprav stiskem **ENTER**",

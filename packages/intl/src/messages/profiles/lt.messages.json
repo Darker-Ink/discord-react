@@ -124,6 +124,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Rasta draugysčių multivisata – laikas bendrai serijai! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tavo draugai dar nerado savo draugų – laikas legendiniam susibūrimui! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Bendrų draugų neturite",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Bendri draugai",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, peržiūrėti profilį",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, peržiūrėti profilį",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# bendras serveris} few {# bendri serveriai} other {# bendrų serverių}}",

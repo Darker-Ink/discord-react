@@ -96,6 +96,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "Unter #regeln gibt es wahrscheinlich Regeln",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Lade einen angepassten Thumbnail hoch",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimum 72x72. Seitenverhältnis 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Bist du sicher, dass Du **{soundName}** löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "„{soundName}“ löschen",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} neu anordnen",
   "GUILD_STICKERS_UPDATE": "Aktualisieren",

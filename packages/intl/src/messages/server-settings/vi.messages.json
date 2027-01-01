@@ -96,6 +96,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "Có thể đặt kênh #quy-tắc là Quy Tắc",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Tải lên một hình thu nhỏ tùy chọn",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Tối thiểu 72x72. Tỷ lệ 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Bạn có chắc bạn muốn xoá **{soundName}**? Hành động này không thể hoàn tác.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Xóa '{soundName}'",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Sắp xếp lại {widgetName}",
   "GUILD_STICKERS_UPDATE": "Cập nhật",

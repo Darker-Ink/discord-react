@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Arkadaşlık çoklu evreni tespit edildi. Bir araya gelme zamanı! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Arkadaşların henüz onun arkadaşlarıyla tanışmadı. Efsanevi bir buluşmanın zamanı geldi! ⚡",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Hiç ortak arkadaşın yok",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Ortak Arkadaşlar",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, profili görüntüle",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, profili görüntüle",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} Ortak Sunucu",

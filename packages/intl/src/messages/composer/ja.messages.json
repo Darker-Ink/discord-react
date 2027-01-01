@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "メッセージを編集",
   "EDIT_TEXTAREA_HELP": "Escキーで[キャンセル](onCancel) • Enterキーで [保存](onSave)",
   "EMOJI": "絵文字",
+  "EMOJI_MATCHING": "**{prefix}**に一致する絵文字",
   "EVERYONE_POPOUT_BODY": "**{role}**を使うことで、{count}人以上の人にメンションすることになります。実行しますか？",
   "EVERYONE_POPOUT_BODY_THREAD": "**{role}**を使うことで、このスレッド内の {count} 人以上の人々にメンションすることになります。本当によろしいですか？",
   "EVERYONE_POPOUT_ENTER": "**ENTER**で送信",

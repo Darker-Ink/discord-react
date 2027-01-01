@@ -46,6 +46,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Nu poți trimite mesaje unui utilizator pe care l-ai blocat.",
   "EDIT_MESSAGE": "Editează mesajul",
   "EDIT_TEXTAREA_HELP": "tasta escape pentru [anulare](onCancel) • tasta enter pentru [salvare](onSave)",
+  "EMOJI_MATCHING": "Emoji-uri care corespund cu **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Utilizând **{role}**, ești pe cale să menționezi peste {count} persoane. Ești sigur?",
   "EVERYONE_POPOUT_BODY_THREAD": "Dacă folosești **{role}**, vei menționa peste {count} persoane din acest fir. Sigur vrei să faci asta?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** pentru a trimite",

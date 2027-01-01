@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Vriendschapsmultiversum gedetecteerd: tijd voor een cross-overaflevering! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Jullie vrienden hebben elkaar nog niet ontmoet. Tijd voor een legendarische cross-over! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Jullie hebben geen gemeenschappelijke vrienden",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Gemeenschappelijke vrienden",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, profiel bekijken",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, profiel bekijken",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# gemeenschappelijke server} other {# gemeenschappelijke servers}}",

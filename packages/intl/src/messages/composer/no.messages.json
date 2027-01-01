@@ -44,6 +44,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Du kan ikke sende meldinger til en bruker du har blokkert.",
   "EDIT_MESSAGE": "Rediger melding",
   "EDIT_TEXTAREA_HELP": "escape for å [avbryte](onCancel) • enter for å [lagre](onSave)",
+  "EMOJI_MATCHING": "Emoji samsvarer **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Ved å bruke **{role}** er du i ferd med å nevne {count}+ personer. Er du sikker?",
   "EVERYONE_POPOUT_BODY_THREAD": "Ved å bruke **{role}**, vil du gi en omtale til {count}+ folk i denne tråden. Er du sikker?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** for å sende",

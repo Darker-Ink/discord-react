@@ -48,6 +48,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Bạn không thể gửi tin nhắn cho người dùng đã chặn.",
   "EDIT_MESSAGE": "Chỉnh Sửa Tin Nhắn",
   "EDIT_TEXTAREA_HELP": "nhấn escape để [hủy](onCancel) • nhấn enter để [lưu](onSave)",
+  "EMOJI_MATCHING": "Tìm thấy Emoji **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Khi sử dụng **{role}**, bạn sẽ đề cập {count}+ người. Bạn có chắc không?",
   "EVERYONE_POPOUT_BODY_THREAD": "Khi sử dụng **{role}**, bạn sẽ đề cập {count}+ người trong chủ đề này. Bạn có chắc không?",
   "EVERYONE_POPOUT_ENTER": "**Nhấn ENTER** để gửi",

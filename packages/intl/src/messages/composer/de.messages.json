@@ -48,6 +48,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Du kannst einem von dir geblockten Nutzer keine Nachrichten senden.",
   "EDIT_MESSAGE": "Nachricht bearbeiten",
   "EDIT_TEXTAREA_HELP": "Esc zum [Abbrechen](onCancel) • Enter zum [Speichern](onSave)",
+  "EMOJI_MATCHING": "Emojis mit **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Wenn du **{role}** benutzt, erwähnst du {count}+ Leute. Bist du sicher, dass du das möchtest?",
   "EVERYONE_POPOUT_BODY_THREAD": "Wenn du **{role}** benutzt, erwähnst du mehr als {count} Leute in diesem Thread. Bist du sicher?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** zum Senden",

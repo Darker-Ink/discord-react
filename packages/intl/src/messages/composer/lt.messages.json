@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "Redaguoti žinutę",
   "EDIT_TEXTAREA_HELP": "mygtukas escape [atšaukti](onCancel) • mygtukas enter [išsaugoti](onSave)",
   "EMOJI": "Jaustukas",
+  "EMOJI_MATCHING": "Jaustukų atitikmenys **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Naudodamas **{role}**, tu netrukus paminėsi {count}+ žmones. Ar esi užtikrintas?",
   "EVERYONE_POPOUT_BODY_THREAD": "Naudodamas (-a) **{role}**, tu netrukus paminėsi tiek šioje gijoje esančių žmonių: {count}+. Esi tikras (-a)?",
   "EVERYONE_POPOUT_ENTER": "**ENTER**, kad išsiųsk",

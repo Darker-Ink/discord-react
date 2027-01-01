@@ -96,6 +96,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#kurallar, Kurallar olabilir",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Özel bir küçük resim yükle",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "En az 72x72, 1:1 çerçeve oranında, PNG ve JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "**{soundName}** sesini silmek istediğine emin misin? Bu işlem geri alınamaz.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "'{soundName}' Sesini Sil",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} Yeniden Düzenle",
   "GUILD_STICKERS_UPDATE": "Güncelle",

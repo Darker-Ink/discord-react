@@ -18,6 +18,7 @@
   "SYSTEM_MESSAGE_GUILD_DISCOVERY_DISQUALIFIED": "[{guildName}]({onClickGuild}) has been removed from Server Discovery because it no longer passes all the requirements. Check [Server Settings]({onClick}) for more details.",
   "SYSTEM_MESSAGE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING": "[{guildName}]({onClickGuild}) has failed Discovery activity requirements for 3 weeks in a row. If it fails for 1 more week, it will be removed from Discovery.",
   "SYSTEM_MESSAGE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING": "[{guildName}]({onClickGuild}) has failed Discovery activity requirements for 1 week. If it fails for 4 weeks in a row, it will be automatically removed from Discovery.",
+  "SYSTEM_MESSAGE_GUILD_MEMBER_JOIN_003_HOOK": "Welcome, $[{username}](usernameHook). We hope you've brought pizza.",
   "SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_ACHIEVED_TIER_HOOK": "$[{username}](usernameHook) just Boosted the server! {guildName} has achieved **{newTierName}!**",
   "SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_HOOK": "$[{username}](usernameHook) just Boosted the server!",
   "SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_MANY_ACHIEVED_TIER_HOOK": "$[{username}](usernameHook) just Boosted the server **{numSubscriptions}** times! {guildName} has achieved **{newTierName}!**",

@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Kaveriverkkojen multiversumi havaittu – on crossover-jakson aika! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Kaverisi eivät ole tavanneet vielä hänen kavereitaan – on legendaarisen crossover-tarinan aika! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Teillä ei ole yhtään yhteistä kaveria",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Yhteiset kaverit",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, näytä profiili",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, näytä profiili",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# yhteinen palvelin} other {# yhteistä palvelinta}}",

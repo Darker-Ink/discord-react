@@ -22,6 +22,7 @@
   "GLOBAL_BANNER_COUNTDOWN_TIME_LEFT": "{time} còn lại",
   "INLINE_NOTICE_GENERIC_ERROR": "Đã có lỗi. Vui lòng thử lại sau.",
   "KEY_ANY": "Phím Bất Kỳ",
+  "KEY_BACKSPACE": "Phím xóa lùi",
   "KEY_BACKSPACE_A11Y_LABEL": "Phím xóa lùi",
   "KEY_DELETE_A11Y_LABEL": "Xóa",
   "KEY_DOWN_A11Y_LABEL": "Mũi tên xuống",

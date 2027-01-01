@@ -94,6 +94,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "A #szabályok szabályok lehetnek",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Tölts fel egyedi miniatűrt",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimum 72x72. 1:1 oldalarány. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Biztos vagy benne, hogy törölni szeretnéd ezt: **{soundName}**? Ez a művelet nem vonható vissza.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "„{soundName}” törlése",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "A(z) {widgetName} átrendezése",
   "GUILD_STICKERS_UPDATE": "Frissítés",

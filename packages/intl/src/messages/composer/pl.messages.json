@@ -46,6 +46,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Nie możesz wysyłać wiadomości do zablokowanych użytkowników.",
   "EDIT_MESSAGE": "Edytuj wiadomość",
   "EDIT_TEXTAREA_HELP": "klawisz esc, aby [anulować](onCancel) • klawisz enter, aby [zapisać](onSave)",
+  "EMOJI_MATCHING": "Emoji pasujące do **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Używając roli **{role}**, wspomnisz {count}+ osób. Na pewno chcesz to zrobić?",
   "EVERYONE_POPOUT_BODY_THREAD": "Używając roli **{role}**, wspomnisz osoby w tym wątku ({count}+). Na pewno chcesz to zrobić?",
   "EVERYONE_POPOUT_ENTER": "Wciśnij **ENTER**, aby wysłać",

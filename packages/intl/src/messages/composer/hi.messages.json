@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "मैसेज को एडिट करें",
   "EDIT_TEXTAREA_HELP": "[कैंसल करने](onCancel) के लिए एस्केप दबाएं • [सेव करने](onSave) के लिए एंटर को दबाएं",
   "EMOJI": "इमोजी",
+  "EMOJI_MATCHING": "इमोजी मैच करता है **{prefix}**",
   "EVERYONE_POPOUT_BODY": "**{role}** को इस्तेमाल करके, आप {count}+ लोगों को मेंशन करने वाले हैं. क्या आपको यकीन है?",
   "EVERYONE_POPOUT_BODY_THREAD": "**{role}** को इस्तेमाल करके, आप इस थ्रेड में {count}+ लोगों को मेंशन करने वाले हैं. क्या आपको यकीन है?",
   "EVERYONE_POPOUT_ENTER": "भेजने के लिए **ENTER** करें",

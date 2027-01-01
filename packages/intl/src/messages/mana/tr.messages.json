@@ -22,6 +22,7 @@
   "GLOBAL_BANNER_COUNTDOWN_TIME_LEFT": "{time} kaldı",
   "INLINE_NOTICE_GENERIC_ERROR": "Bir şeyler ters gitti. Lütfen daha sonra tekrar dene.",
   "KEY_ANY": "Herhangi Bir Tuş",
+  "KEY_BACKSPACE": "Geri al tuşu",
   "KEY_BACKSPACE_A11Y_LABEL": "Geri al tuşu",
   "KEY_CMD_A11Y_LABEL": "Komut",
   "KEY_CTRL_A11Y_LABEL": "Kontrol",

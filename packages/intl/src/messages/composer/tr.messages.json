@@ -48,6 +48,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Engellediğin bir kullanıcıya mesaj gönderemezsin.",
   "EDIT_MESSAGE": "Mesajı Düzenle",
   "EDIT_TEXTAREA_HELP": "[çıkmak](onCancel) için esc • [kaydetmek](onSave) için enter",
+  "EMOJI_MATCHING": "**{prefix}** ile eşleşen emoji",
   "EVERYONE_POPOUT_BODY": "**{role}** rolünü kullanarak {count}+ kişiden bahsetmek üzeresin. Bunu yapmak istediğinden emin misin?",
   "EVERYONE_POPOUT_BODY_THREAD": "**{role}** rolünü kullanarak bu alt başlıktaki {count}+ kişiden bahsetmek üzeresin. Bunu yapmak istediğinden emin misin?",
   "EVERYONE_POPOUT_ENTER": "Göndermek için **ENTER**",

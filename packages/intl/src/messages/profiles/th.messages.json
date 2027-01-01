@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "ตรวจพบจักรวาลมิตรภาพ - ถึงเวลาสำหรับตอนครอสโอเวอร์แล้ว! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "เพื่อนของคุณยังไม่ได้พบกับเพื่อนของพวกเขาเลย - ถึงเวลาสำหรับครอสโอเวอร์ในตำนานแล้ว! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "คุณไม่มีเพื่อนร่วมกันเลย",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "เพื่อนร่วมกัน",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name} ดูโปรไฟล์",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence} ดูโปรไฟล์",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} เซิร์ฟเวอร์ร่วมกัน",

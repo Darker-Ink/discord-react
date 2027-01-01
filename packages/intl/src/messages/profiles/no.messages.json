@@ -122,6 +122,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Vennskaps-multivers oppdaget – på tide med en crossover-episode! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Vennene deres har ikke møttes ennå – på tide med en legendarisk crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Dere har ingen felles venner",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Felles venner",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, vis profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, vis profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# felles server} other {# felles servere}}",

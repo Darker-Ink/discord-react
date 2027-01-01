@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "Редактиране на съобщение",
   "EDIT_TEXTAREA_HELP": "escape за [отказ](onCancel) • enter за [запазване](onSave)",
   "EMOJI": "Емотикони",
+  "EMOJI_MATCHING": "Съвпадение на емотикони **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Използвайки **{role}**, ще споменеш {count}+ човека. Сигурен ли си?",
   "EVERYONE_POPOUT_BODY_THREAD": "Като използваш **{role}**, ще споменеш {count}+ души в темата. Сигурен ли си?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** за изпращане",

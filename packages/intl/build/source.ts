@@ -56,6 +56,24 @@ export const readSource = (file: string) => {
   return source;
 };
 
+/** Real names of messages that came without one. They aren't kept anywhere, since the short name is made from them. */
+export const restoreRealNames = (source: Source, usedNames: Iterable<string>) => {
+  const nameless = new Map(
+    Object.keys(source)
+      .filter(isNameless)
+      .map((name) => [getShortName(source[name]!), name]),
+  );
+
+  for (const usedName of usedNames) {
+    const name = usedName in source ? undefined : nameless.get(hashMessageKey(usedName));
+
+    if (name) {
+      source[usedName] = source[name]!;
+      delete source[name];
+    }
+  }
+};
+
 /** Gives a message a name for good, so that its text can be updated later. */
 export const nameMessage = (source: Source, name: string, ownName: string) => {
   const isRealName = hashMessageKey(ownName) === getShortName(source[name]!);

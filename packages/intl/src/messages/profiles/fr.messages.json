@@ -124,6 +124,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Multivers d'amitié détecté : c'est l'heure d'un épisode crossover ! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tes amis n'ont pas encore rencontré ses amis : c'est l'heure du crossover légendaire ! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Vous n'avez aucun ami en commun",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Amis en commun",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, voir le profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, voir le profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, =0 {# serveur en commun} one {# serveur en commun} other {# serveurs en commun}}",

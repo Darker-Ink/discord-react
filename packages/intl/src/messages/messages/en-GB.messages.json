@@ -1,5 +1,7 @@
 {
+  "BURST_REACTION_TOOLTIP_2_N": "{emojiName} Super reacted by {a}, {b} and {n, plural, one {# other} other {# others}}",
   "BURST_REACTION_TOOLTIP_3": "{emojiName} Super reacted by {a}, {b} and {c}",
+  "BURST_REACTION_TOOLTIP_3_N": "{emojiName} Super reacted by {a}, {b}, {c} and {n, plural, one {# other} other {# others}}",
   "GDM_INVITE_EMBED_INVALID_HEADER_TEXT": "You’ve been invited, but",
   "GDM_INVITE_EMBED_INVITED_HEADER_TEXT": "You’ve been invited to",
   "GUILD_AUTOMOD_BLOCKED_MESSAGE_SEND_NOTICE": "This message can’t be posted because it contains content blocked by this community. The message may also be viewed by the community owners.",
@@ -15,6 +17,8 @@
   "MARK_AS_READ": "Mark as Read",
   "MESSAGES_FAILED_TO_LOAD": "Messages Failed to Load",
   "OPEN_ORIGIANL_IMAGE_BUTTON_A11Y_DESCRIPTION": "click to open image dialogue",
+  "REACTION_TOOLTIP_2_N": "{emojiName} reacted by {a}, {b} and {n, plural, one {# other} other {# others}}",
   "REACTION_TOOLTIP_3": "{emojiName} reacted by {a}, {b} and {c}",
+  "REACTION_TOOLTIP_3_N": "{emojiName} reacted by {a}, {b}, {c} and {n, plural, one {# other} other {# others}}",
   "YOURE_VIEWING_OLDER_MESSAGES": "You’re Viewing Older Messages"
 }

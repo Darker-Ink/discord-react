@@ -24,6 +24,7 @@
   "INLINE_NOTICE_GENERIC_ERROR": "Нещо се обърка! Опитай отново по-късно.",
   "KEY_ALT_A11Y_LABEL": "Алтернативен текст",
   "KEY_ANY": "Който и да е клавиш",
+  "KEY_BACKSPACE": "Клавиш назад",
   "KEY_BACKSPACE_A11Y_LABEL": "Клавиш назад",
   "KEY_DELETE_A11Y_LABEL": "Изтриване",
   "KEY_DOWN_A11Y_LABEL": "Стрелка надолу",

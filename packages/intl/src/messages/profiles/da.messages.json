@@ -123,6 +123,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Venskabsmultivers opdaget – det er tid til at krydse over! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Dine venner har endnu ikke mødt deres venner – det er tid til et legendarisk møde! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "I har ingen fælles venner",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Fælles venner",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, se profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, se profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# Gensidige server} other {# Gensidige servere}}",

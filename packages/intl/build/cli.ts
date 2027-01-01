@@ -2,8 +2,8 @@ import { add } from './commands/add.ts';
 import { find } from './commands/find.ts';
 import { prune } from './commands/prune.ts';
 import { sync } from './commands/sync.ts';
-import { readMessages } from './database.ts';
-import { readSource } from './source.ts';
+import { getAllMessageNames, readMessages } from './database.ts';
+import { readSource, restoreRealNames } from './source.ts';
 import { writeTypes } from './writeTypes.ts';
 import { LOCALES } from '../src/locales.ts';
 
@@ -33,6 +33,9 @@ const run = async () => {
   }
 
   const source = readSource(file);
+
+  readMessages();
+  restoreRealNames(source, getAllMessageNames());
 
   switch (command) {
     case 'find':

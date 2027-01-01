@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "編輯訊息",
   "EDIT_TEXTAREA_HELP": "ESC 鍵 [取消](onCancel) • Enter 鍵 [儲存](onSave)",
   "EMOJI": "表情符號",
+  "EMOJI_MATCHING": "表情符號符合 **{prefix}**",
   "EVERYONE_POPOUT_BODY": "如果使用 **{role}**，您會提及 {count} 個人。您確定要這樣做嗎？",
   "EVERYONE_POPOUT_BODY_THREAD": "如果在此討論串使用 **{role}**，您將提及超過 {count} 個人。您確定要這樣做嗎？",
   "EVERYONE_POPOUT_ENTER": "按下 **ENTER** 發送",

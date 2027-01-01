@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#กฎ อาจหมายถึงหน้ากฎ",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. อัปโหลดภาพขนาดย่อที่กำหนดเอง",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "ขั้นต่ำ 72x72 ด้วยอัตราส่วนภาพ 1:1 ในรูปแบบ PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "คุณแน่ใจหรือไม่ว่าจะลบ **{soundName}** การลบนี้จะยกเลิกไม่ได้",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "ลบ '{soundName}'",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "จัดลำดับ {widgetName} ใหม่",
   "GUILD_STICKERS_UPDATE": "อัปเดต",

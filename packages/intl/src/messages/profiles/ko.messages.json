@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "우정 멀티버스가 감지되었습니다 - 크로스오버 에피소드를 즐길 시간이에요! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "여러분의 친구들이 아직 그들의 친구들을 만난 적이 없어요. 레전드급 친구 콜라보를 시작해 볼까요? ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "함께 알고 계신 친구가 없어요",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "같이 아는 친구",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name} 님, 프로필 보기",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name} 님, {presence}, 프로필 보기",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, =0 {같이 있는 서버 0개} =1 {같이 있는 서버 1개} other {같이 있는 서버 #개}}",

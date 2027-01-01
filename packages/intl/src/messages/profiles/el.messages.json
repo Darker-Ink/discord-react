@@ -126,6 +126,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Εντοπίστηκε πολυσύμπαν φιλίας - ώρα για ένα crossover επεισόδιο! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Οι φίλοι σου δεν έχουν συναντήσει ακόμα τους φίλους του - ώρα για ένα θρυλικό crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Δεν έχετε κοινούς φίλους",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Κοινοί φίλοι",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, προβολή προφίλ",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, προβολή προφίλ",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# Κοινός Διακομιστής} other {# Κοινοί Διακομιστές}}",

@@ -44,6 +44,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Você não pode enviar mensagens a um usuário que bloqueou.",
   "EDIT_MESSAGE": "Editar mensagem",
   "EDIT_TEXTAREA_HELP": "esc para [cancelar](onCancel) • enter para [salvar](onSave)",
+  "EMOJI_MATCHING": "Resultados de emojis para **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Ao usar **{role}**, você estará prestes a mencionar mais de {count} pessoas. Tem certeza?",
   "EVERYONE_POPOUT_BODY_THREAD": "Ao usar **{role}**, você estará prestes a mencionar mais de {count} pessoas neste tópico. Deseja mesmo fazer isso?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** para enviar",

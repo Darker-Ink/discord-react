@@ -122,6 +122,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Otkriven je multisvemir prijateljstva - vrijeme je za crossover epizodu! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tvoji prijatelji još nisu upoznali prijatelje tog drugog korisnika. Vrijeme je za legendarni crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nemate zajedničkih prijatelja",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Zajednički prijatelji",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, prikaži profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, prikaži profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# zajednički server} few {# zajednička servera} other {# zajedničkih servera}}",

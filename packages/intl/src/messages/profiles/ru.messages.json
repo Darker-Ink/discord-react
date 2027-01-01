@@ -126,6 +126,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Обнаружена мультивселенная дружбы — пришло время для кроссовера! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Ваши друзья ещё не знакомы — время для эпичного кроссовера! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "У вас нет общих друзей",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Общие друзья",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, посмотреть профиль",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, посмотреть профиль",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# общий сервер} few {# общих сервера} other {# общих серверов}}",

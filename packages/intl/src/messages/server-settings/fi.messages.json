@@ -96,6 +96,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "Säännöiksi voi määrittää esimerkiksi #säännöt-kanavan",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Lataa mukautettu pikkukuva järjestelmään",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Vähimmäiskoko 72 x 72. Kuvasuhde 1. PNG tai JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Haluatko varmasti, että **{soundName}** poistetaan? Tätä toimintoa ei voida kumota.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Poista ”{soundName}”",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Järjestä {widgetName} uudelleen",
   "GUILD_STICKERS_UPDATE": "Päivitä",

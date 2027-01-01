@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Vänskapsmultiversum upptäckt – dags för ett crossover-avsnitt! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Dina vänner har inte träffat sina vänner än – dags för en legendarisk crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Ni har inga gemensamma vänner",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Gemensamma vänner",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, visa profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, visa profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# gemensam server} other {# gemensamma servrar}}",

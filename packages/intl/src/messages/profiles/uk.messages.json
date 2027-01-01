@@ -126,6 +126,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Виявлено мультивсесвіт дружби — як щодо серії з кросовером? 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Ваші друзі ще не знайомі — саме час для легендарного кросовера! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "У вас немає спільних друзів",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Спільні друзі",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, переглянути профіль",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, переглянути профіль",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# спільний сервер} few {# спільні сервери} other {# спільних серверів}}",

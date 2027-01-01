@@ -45,6 +45,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Non puoi inviare messaggi a qualcuno che hai bloccato.",
   "EDIT_MESSAGE": "Modifica il messaggio",
   "EDIT_TEXTAREA_HELP": "ESC per [annullare](onCancel) • Invio per [salvare](onSave)",
+  "EMOJI_MATCHING": "Emoji trovati per **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Se includi **{role}** nel messaggio, citerai più di {count} persone. Sei sicuro?",
   "EVERYONE_POPOUT_BODY_THREAD": "Se includi **{role}** nel thread, citerai più di {count} persone. Vuoi includerlo?",
   "EVERYONE_POPOUT_ENTER": "**INVIO** per mandare il messaggio",

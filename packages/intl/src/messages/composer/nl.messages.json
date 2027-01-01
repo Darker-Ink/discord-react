@@ -45,6 +45,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Je kunt geen berichten verzenden naar een gebruiker die je hebt geblokkeerd.",
   "EDIT_MESSAGE": "Bericht bewerken",
   "EDIT_TEXTAREA_HELP": "esc om te [annuleren](onCancel) • enter om [op te slaan](onSave)",
+  "EMOJI_MATCHING": "Emoji's die overeenkomen met **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Door **{role}** te gebruiken, sta je op het punt om {count}+ mensen te vermelden. Weet je het zeker?",
   "EVERYONE_POPOUT_BODY_THREAD": "Door **{role}** te gebruiken, sta je op het punt om {count}+ mensen te vermelden in deze thread. Weet je het zeker?",
   "EVERYONE_POPOUT_ENTER": "**ENTER** om te sturen",

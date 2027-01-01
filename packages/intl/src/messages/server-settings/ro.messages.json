@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#regulament ar putea fi denumit Regulament",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Încarcă o imagine în miniatură personalizată",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimum 72x72. Proporția 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Ești sigur că vrei să ștergi **{soundName}**? Această acțiune este ireversibilă.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Șterge '{soundName}'",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Reordonează {widgetName}",
   "GUILD_STICKERS_UPDATE": "Actualizează",

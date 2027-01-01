@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "S-a detectat un multivers al prieteniei – urmează episodul în care lumile voastre se contopesc! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Prietenii voștri încă nu s-au cunoscut – e momentul să le pregătești o întâlnire legendară! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nu aveți prieteni comuni",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Prieteni comuni",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, vezi profilul",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, vezi profilul",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# server comun} other {# servere comune}}",

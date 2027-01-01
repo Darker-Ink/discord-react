@@ -21,6 +21,7 @@
   "GLOBAL_BANNER_COUNTDOWN_TIME_LEFT": "{time} igjen",
   "INLINE_NOTICE_GENERIC_ERROR": "Det oppsto en feil. Prøv senere.",
   "KEY_ANY": "Hvilken som helst tast",
+  "KEY_BACKSPACE": "Tilbake-tasten",
   "KEY_BACKSPACE_A11Y_LABEL": "Tilbake-tasten",
   "KEY_DELETE_A11Y_LABEL": "Slett",
   "KEY_DOWN_A11Y_LABEL": "Pil ned",

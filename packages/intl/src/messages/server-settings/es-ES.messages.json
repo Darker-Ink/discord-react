@@ -97,6 +97,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#reglas puede ser Reglas",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Sube una miniatura personalizada",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Mínimo: 72x72. Relación de aspecto 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "¿Seguro que quieres eliminar **{soundName}**? Esta acción es irreversible.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Eliminar «{soundName}»",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Reordenar {widgetName}",
   "GUILD_STICKERS_UPDATE": "Actualizar",

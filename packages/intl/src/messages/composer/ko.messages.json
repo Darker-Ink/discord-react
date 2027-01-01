@@ -49,6 +49,7 @@
   "EDIT_MESSAGE": "메시지 수정하기",
   "EDIT_TEXTAREA_HELP": "ESC 키로 [취소](onCancel) • Enter 키로 [저장](onSave)",
   "EMOJI": "이모지",
+  "EMOJI_MATCHING": "이모지 검색 결과 **{prefix}**",
   "EVERYONE_POPOUT_BODY": "**{role}**(을)를 사용하여 {count}명에게 멘션하시겠어요?",
   "EVERYONE_POPOUT_BODY_THREAD": "**{role}**(을)를 사용하여 이 스레드에서 {count}명에게 멘션하시겠어요?",
   "EVERYONE_POPOUT_ENTER": "**ENTER**로 보내기",

@@ -124,6 +124,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "友情のマルチバースを検出。並行世界を融合させて、夢のクロスオーバー！🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "フレンド同士はまだ出会っていません。伝説のクロスオーバーを実現しましょう！⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "共通のフレンドがいません",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "共通のフレンド",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}、プロフィールを表示",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}、{presence}、プロフィールを表示",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} 個の共通サーバー",

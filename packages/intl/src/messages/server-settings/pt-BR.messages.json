@@ -97,6 +97,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "As regras podem ficar em #regras",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Envie uma thumbnail personalizada",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Mínimo de 72x72. Proporção 1:1. PNG, JPG.",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Deseja mesmo excluir **{soundName}**? Esta ação é irreversível.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Excluir \"{soundName}\"",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Reorganizar {widgetName}",
   "GUILD_STICKERS_UPDATE": "Atualizar",

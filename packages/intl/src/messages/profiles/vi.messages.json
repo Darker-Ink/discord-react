@@ -124,6 +124,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Đã phát hiện đa vũ trụ bạn bè - đã đến lúc xem một tập phim đặc biệt rồi! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Bạn bè của bạn vẫn chưa gặp bạn bè của họ - đã đến lúc tạo nên một cuộc gặp gỡ huyền thoại rồi! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Các bạn không có bạn chung nào",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Bạn Chung",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, xem hồ sơ",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, xem hồ sơ",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} Máy Chủ Chung",

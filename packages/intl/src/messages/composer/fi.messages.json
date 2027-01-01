@@ -46,6 +46,7 @@
   "DM_VERIFICATION_TEXT_BLOCKED": "Et voi lähettää viestejä käyttäjälle, jonka olet estänyt.",
   "EDIT_MESSAGE": "Muokkaa viestiä",
   "EDIT_TEXTAREA_HELP": "[peruuta](onCancel) painamalla Esc • [tallenna](onSave) painamalla Enter",
+  "EMOJI_MATCHING": "Emojit, joita vastaa **{prefix}**",
   "EVERYONE_POPOUT_BODY": "Jos **{role}** on käytössä, mainitset yli {count} ihmistä. Oletko varma?",
   "EVERYONE_POPOUT_BODY_THREAD": "Jos **{role}** on käytössä, mainitset yli {count} ihmistä tässä ketjussa. Oletko varma?",
   "EVERYONE_POPOUT_ENTER": "Lähetä: **ENTER**",

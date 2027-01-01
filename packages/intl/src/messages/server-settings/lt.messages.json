@@ -95,6 +95,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "#taisyklės gali būti Taisyklės",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Įkelk tinkintą miniatiūrą",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Bent 72x72. Kadro formato santykis – 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Ar tikrai nori pašalinti **{soundName}**? Šis veiksmas negali būti atšauktas.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Pašalinti „{soundName}“",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Keisti {widgetName} eiliškumą",
   "GUILD_STICKERS_UPDATE": "Atnaujinti",

@@ -21,6 +21,7 @@
   "GLOBAL_BANNER_COUNTDOWN_TIME_LEFT": "{time} restante",
   "INLINE_NOTICE_GENERIC_ERROR": "Algo salió mal. Inténtalo de nuevo más tarde.",
   "KEY_ANY": "Cualquier tecla",
+  "KEY_BACKSPACE": "Retroceso",
   "KEY_BACKSPACE_A11Y_LABEL": "Retroceso",
   "KEY_CMD_A11Y_LABEL": "Comando",
   "KEY_DELETE_A11Y_LABEL": "Eliminar",

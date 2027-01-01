@@ -94,6 +94,7 @@
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER": "Stronie utworzonej z kanału #zasady można nadać nazwę „Zasady”",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD": "4. Prześlij własną miniaturę",
   "GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER": "Minimum 72x72. Współczynnik proporcji 1:1. PNG, JPG",
+  "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY": "Czy na pewno chcesz usunąć **{soundName}**? Tej akcji nie można cofnąć.",
   "GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE": "Usuń „{soundName}”",
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Zmień kolejność: {widgetName}",
   "GUILD_STICKERS_UPDATE": "Aktualizuj",

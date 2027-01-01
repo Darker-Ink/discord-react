@@ -125,6 +125,7 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Открита е мултивселена на приятелството – време за кръстосан епизод! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Твоите приятели още не са срещнали техните приятели – време е за легендарен кросоувър! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Нямате общи приятели",
+  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Общи приятели",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, преглед на профил",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, преглед на профил",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# общ сървър} other {# общи сървъри}}",
