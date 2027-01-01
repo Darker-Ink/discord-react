@@ -41,7 +41,7 @@ export const RemoveAvatarModal = ({ userId, avatar, onRemove, onClosed, ...props
     >
       <img
         className={styles.avatar}
-        src={getRecentAvatarUrl(userId, avatar, { size: 120, isPlaying })}
+        src={getRecentAvatarUrl(userId, avatar, { size: 128, isPlaying })}
         alt={avatar.description ?? ''}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}

@@ -28,5 +28,8 @@ export const downloadRecentAvatar = async (userId: string, avatar: RecentAvatar)
 
   const blob = await response.blob();
 
-  return new File([blob], avatar.description ?? intl.string(t.USER_SETTINGS_AVATAR), { type: blob.type });
+  // The description is a name and the day it was added, like "cat, added January 1".
+  const [name] = (avatar.description ?? intl.string(t.USER_SETTINGS_AVATAR)).split(',');
+
+  return new File([blob], `${name}.webp`, { type: blob.type });
 };
