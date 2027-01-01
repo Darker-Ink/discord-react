@@ -29,7 +29,7 @@ export {
   type ReactionProps,
   type ReactionsProps,
 } from './Reactions';
-export { getSuperReactionColors, type SuperReactionColors } from './superReactionColors';
+export { getReadableColor, getSuperReactionColors, type SuperReactionColors } from './superReactionColors';
 export { BotTag, BotTagTypes, type BotTagProps, type BotTagType } from './BotTag';
 export { DEFAULT_MESSAGE_I18N, MessageI18nContext, useMessageI18n, type MessageI18n } from './messageI18n';
 export { MessageTimestampContext, type MessageTimestampDisplay } from './timestampDisplay';

@@ -1,7 +1,7 @@
 import type { Application } from '@discord/core';
 import { hasSocialLayer } from './scopes';
 
-type AppFlags = Partial<Pick<Application, 'flags' | 'flags_new'>>;
+type AppFlags = Partial<Pick<Application, 'flags_new'>> & { flags?: number | string };
 
 const SOCIAL_LAYER_FLAGS = [1n << 10n, 1n << 27n];
 const PARTNER_FLAG = 1n << 30n;
@@ -20,7 +20,7 @@ const hasFlag = ({ flags, flags_new: allFlags }: AppFlags, flag: bigint) => {
   return (BigInt(allFlags ?? flags ?? 0) & flag) === flag;
 };
 
-export const isPartnerApp = (application: Application) => hasFlag(application, PARTNER_FLAG);
+export const isPartnerApp = (application: AppFlags) => hasFlag(application, PARTNER_FLAG);
 
 /** A company that connects several of its games at once. */
 export const isParentApp = (application: Application) => hasFlag(application, PARENT_FLAG);

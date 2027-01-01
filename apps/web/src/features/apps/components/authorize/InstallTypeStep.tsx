@@ -36,7 +36,9 @@ export const InstallTypeStep = ({ application, types, onPick }: InstallTypeStepP
         )}
       </div>
 
-      {application.description && <AppDescription description={application.description} />}
+      {application.description && (
+        <AppDescription className={styles.description} description={application.description} />
+      )}
     </header>
 
     <ul className={styles.types}>

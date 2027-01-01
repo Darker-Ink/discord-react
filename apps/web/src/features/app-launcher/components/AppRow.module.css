@@ -1,0 +1,55 @@
+.row {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--background-surface-high);
+  cursor: pointer;
+}
+
+.row:hover,
+:global(.keyboard-mode) .row:focus {
+  background-color: var(--interactive-background-hover);
+}
+
+.row:active {
+  background-color: var(--interactive-background-active);
+}
+
+.row:first-child {
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+}
+
+.row:last-child {
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+.row:last-child .line {
+  display: none;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--space-12);
+}
+
+.texts {
+  flex-shrink: 1;
+  overflow: hidden;
+  margin-inline: var(--space-12) auto;
+}
+
+.appName {
+  margin-inline-start: var(--space-8);
+  white-space: nowrap;
+}
+
+.line {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 1px;
+  background-color: var(--background-mod-subtle);
+}

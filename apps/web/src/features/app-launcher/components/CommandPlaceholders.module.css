@@ -1,0 +1,53 @@
+.command {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-8) var(--space-12);
+  background-color: var(--background-base-low);
+}
+
+.command:not(:last-child) {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.command::after {
+  position: absolute;
+  inset: 0;
+  transform: skewX(-20deg) translateX(-100%);
+  background: linear-gradient(-45deg, transparent, #fff, transparent);
+  opacity: 0.05;
+  content: '';
+}
+
+:global(.theme-light) .command::after {
+  opacity: 0.5;
+}
+
+:global(.full-motion) .command::after {
+  animation: shimmer 1s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: skewX(-20deg) translateX(100%);
+  }
+}
+
+.texts {
+  width: 350px;
+  padding: 2px 0;
+}
+
+.name,
+.description {
+  border-radius: var(--radius-round);
+  background-color: var(--background-mod-subtle);
+}
+
+.name {
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.description {
+  height: 12px;
+}

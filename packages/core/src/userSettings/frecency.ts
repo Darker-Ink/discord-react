@@ -131,7 +131,15 @@ export interface RankedUse {
 
   /** Also counts how often it was used in total. Lists of what's used the most are sorted by it. */
   frecency: number;
+
+  /** In milliseconds since 1970. */
+  lastUse: number;
 }
+
+/** How much something counts that was used once. */
+export const scoreUse = (kind: UseKind, time: number, now = Date.now()) => {
+  return computeScores({ recentUses: [BigInt(time)], totalUses: 1, frecency: 0, score: 0 }, kind, now).score;
+};
 
 /** What the user picks the most, first. Keep the result: it goes through everything they ever picked. */
 export const rankUses = (settings: FrecencySettings | null, kind: UseKind, now = Date.now()): RankedUse[] => {
@@ -139,7 +147,7 @@ export const rankUses = (settings: FrecencySettings | null, kind: UseKind, now =
   const items = (settings?.[section] as Record<string, Items> | undefined)?.[field] ?? {};
 
   return Object.entries(items)
-    .map(([key, item]) => ({ key, ...computeScores(item, kind, now) }))
+    .map(([key, item]) => ({ key, ...computeScores(item, kind, now), lastUse: getLastUse(item) }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.frecency - a.frecency);
 };

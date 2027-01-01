@@ -7,6 +7,7 @@ import {
   type SubmitCommand,
 } from 'discord-mana';
 import { useContext, useEffect, useMemo, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { AppLauncher } from '@/features/app-launcher';
 import { createCommandResolvers, runCommand, useCommands } from '@/features/commands';
 import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
@@ -260,6 +261,16 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         emojiPickerProps={emojiPicker}
         {...pickers}
         {...commands}
+        renderAppLauncher={({ close }) => (
+          <AppLauncher
+            channel={channel}
+            close={close}
+            pick={(command, section) => {
+              editorRef.current?.setCommand(command, section);
+              editorRef.current?.focus();
+            }}
+          />
+        )}
         shownButtons={shownButtons}
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
         attachments={

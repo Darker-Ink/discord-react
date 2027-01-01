@@ -86,6 +86,7 @@ export {
   ApplicationCommandOptionType,
   ApplicationCommandSectionType,
   ApplicationCommandType,
+  BUILT_IN_SECTION,
   BuiltInSectionId,
   CommandScoreMethod,
   buildApplicationCommands,

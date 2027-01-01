@@ -93,3 +93,7 @@
 .arrow {
   color: var(--interactive-text-default);
 }
+
+.description {
+  padding: var(--space-12);
+}

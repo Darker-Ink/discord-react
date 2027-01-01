@@ -11,23 +11,31 @@ interface UsableCommands {
   isLoading: boolean;
 }
 
+interface UsableCommandsOptions {
+  type?: ApplicationCommandType;
+
+  /** Also gives the commands of this app when the user doesn't have it. */
+  applicationId?: string;
+
+  isNeeded?: boolean;
+}
+
 const NONE: UsableCommands = { commands: [], applications: [], isLoading: false };
 
 /** The commands of apps that the user can use in a channel. Something else has to load them. */
 export const useUsableCommands = (
   channel: Channel | undefined,
-  type: ApplicationCommandType = ApplicationCommandType.CHAT,
-  isNeeded = true,
+  { type = ApplicationCommandType.CHAT, applicationId, isNeeded = true }: UsableCommandsOptions = {},
 ): UsableCommands => {
   const commands = useClientStore('commands', (state) => state.commands);
   const settings = useClientStore('userSettings', (state) => state.settings);
   const permissions = usePermissions(channel?.id);
 
   return useMemo(
-    () => (isNeeded && channel ? client.commands.getUsable(channel.id, type as number) : NONE),
+    () => (isNeeded && channel ? client.commands.getUsable(channel.id, type as number, applicationId) : NONE),
 
     // The stores are what the answer is made from.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isNeeded, channel, type, commands, settings, permissions],
+    [isNeeded, channel, type, applicationId, commands, settings, permissions],
   );
 };

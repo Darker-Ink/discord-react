@@ -8,17 +8,18 @@ import {
   markupStyles,
   tokens,
 } from 'discord-mana';
+import { clsx } from 'clsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import styles from './AppDescription.module.css';
 
 interface AppDescriptionProps {
   description: string;
+  maxLines?: number;
+  className?: string;
 }
 
-const MAX_LINES = 3;
-
-/** Shows three lines until the user wants the rest. */
-export const AppDescription = ({ description }: AppDescriptionProps) => {
+/** Shows the first lines until the user wants the rest. */
+export const AppDescription = ({ description, maxLines = 3, className }: AppDescriptionProps) => {
   const textRef = useRef<HTMLDivElement>(null);
   const [isLong, setIsLong] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -28,18 +29,18 @@ export const AppDescription = ({ description }: AppDescriptionProps) => {
     const element = textRef.current!;
     const lineHeight = parseInt(getComputedStyle(element).lineHeight, 10);
 
-    setIsLong(element.scrollHeight > lineHeight * MAX_LINES);
-  }, [description]);
+    setIsLong(element.scrollHeight > lineHeight * maxLines);
+  }, [description, maxLines]);
 
   const Chevron = isExpanded ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
   return (
-    <div className={styles.description}>
+    <div className={clsx(styles.description, className)}>
       <Text
         ref={textRef}
         className={markupStyles.markup}
         variant="body-sm/medium"
-        lineClamp={isLong && !isExpanded ? MAX_LINES : undefined}
+        lineClamp={isLong && !isExpanded ? maxLines : undefined}
       >
         <Markdown content={description} preset="profileBio" />
       </Text>

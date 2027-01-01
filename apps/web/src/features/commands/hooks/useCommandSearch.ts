@@ -17,7 +17,7 @@ import { useUsableCommands } from './useUsableCommands';
 /** Loads the commands of apps for something in a channel, and sorts them by app. */
 export const useCommandSearch = (channel: Channel | undefined, type: ApplicationCommandType, query: string) => {
   const channelId = channel?.id;
-  const { commands, applications, isLoading } = useUsableCommands(channel, type);
+  const { commands, applications, isLoading } = useUsableCommands(channel, { type });
   const getUseScore = useCommandUseScore();
 
   useEffect(() => {

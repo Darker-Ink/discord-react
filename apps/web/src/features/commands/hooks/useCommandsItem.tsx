@@ -13,7 +13,7 @@ import {
 } from 'discord-mana';
 import { useMemo, useState } from 'react';
 import { createAppIcons } from '@/features/commands/lib/createAppIcons';
-import { runTargetCommand } from '@/features/commands/lib/runTargetCommand';
+import { sendCommand } from '@/features/commands/lib/sendCommand';
 import { useUser } from '@/shared/hooks/useEntities';
 import { useCommandSearch } from './useCommandSearch';
 import { useManageAppItems } from './useManageAppItems';
@@ -38,7 +38,7 @@ export const useCommandsItem = ({ type, targetId, channel, guildId = channel?.gu
   const { commands, sections, frequent, isLoading } = useCommandSearch(channel, type, query);
   const icons = useMemo(() => createAppIcons(sections, guildId), [sections, guildId]);
   const user = useUser(type === ApplicationCommandType.USER ? targetId : undefined);
-  const manageItems = useManageAppItems(user, guildId);
+  const manageItems = useManageAppItems(user?.bot ? { bot: user, name: user.username } : undefined, guildId);
 
   if (!channel || (!isTextBased(channel) && manageItems.length === 0)) {
     return null;
@@ -51,7 +51,7 @@ export const useCommandsItem = ({ type, targetId, channel, guildId = channel?.gu
       label={command.displayName}
       iconLeft={hasAppIcon && command.section ? icons[command.section.id] : undefined}
       icon={SendMessageIcon}
-      action={() => runTargetCommand(channel, command, targetId)}
+      action={() => void sendCommand(channel, command, { targetId })}
     />
   );
 

@@ -65,3 +65,10 @@ export const getSuperReactionColors = (colors: string[], theme: 'light' | 'dark'
     opacity: color.get('hsl.s') < GRAY_SATURATION ? grayOpacity : opacity,
   };
 };
+
+/** A color that text on it, or under it, can be read with: as far from the surface as needed. */
+export const getReadableColor = (color: string, surface: string, contrast: number, saturation = 1) => {
+  const base = chroma(color);
+
+  return withContrast(base.set('hsl.s', base.get('hsl.s') * saturation), surface, contrast).hex();
+};

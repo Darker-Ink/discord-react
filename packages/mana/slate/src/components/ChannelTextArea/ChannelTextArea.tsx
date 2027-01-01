@@ -70,7 +70,14 @@ import { CharacterCount, getCharacterCountVisibility, NON_PREMIUM_MAX_MESSAGE_LE
 import styles from './ChannelTextArea.module.css';
 import './chatInputVariables.css';
 
-export type ChannelTextAreaHandle = ChannelEditorHandle;
+export interface ChannelTextAreaHandle extends ChannelEditorHandle {
+  /** Picks a command in place of what's written. Its options can have values already. */
+  setCommand: (
+    command: ApplicationCommand,
+    section: ApplicationCommandSection | null,
+    initialValues?: Record<string, { value: string | number | boolean }>,
+  ) => void;
+}
 
 /** What `onSubmit` may return: `false` (or `{ shouldClear: false }`) keeps the text in the input. */
 export type SubmitResult = void | boolean | { shouldClear?: boolean; shouldRefocus?: boolean };
@@ -159,6 +166,8 @@ export interface ChannelTextAreaProps {
   >;
   /** What the GIF button opens, and the picker's tab. Neither shows without it. */
   renderGifPicker?: RenderPicker;
+  /** What the Apps button opens, over the input. */
+  renderAppLauncher?: (props: { close: () => void }) => ReactNode;
   renderStickerPicker?: RenderPicker;
   /** Opens the picker from outside. */
   pickerRef?: Ref<ExpressionPickerHandle>;
@@ -244,6 +253,7 @@ export const ChannelTextArea = ({
   applicationCommandsLoading = false,
   emojiPickerProps,
   renderGifPicker,
+  renderAppLauncher,
   renderStickerPicker,
   pickerRef,
   pickerWidth,
@@ -290,6 +300,7 @@ export const ChannelTextArea = ({
   const autocompleteRef = useRef<AutocompleteHandle>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const pickerAnchorRef = useRef<HTMLDivElement>(null);
+  const appLauncherAnchorRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [showAllButtons, setShowAllButtons] = useState(true);
 
@@ -298,8 +309,6 @@ export const ChannelTextArea = ({
   }, []);
 
   useResizeObserver(containerRef, updateButtons, [], { fireOnMount: true });
-
-  useImperativeHandle(ref, () => editorRef.current!, []);
 
   // Like `Message`, the given resolvers add to the ones of the surrounding tree (e.g. emoji artwork for the app).
   const parentResolvers = useMessageResolvers();
@@ -310,6 +319,19 @@ export const ChannelTextArea = ({
   // Like the client's command index: every command (subcommands as their own) and a section per application.
   const commandStore = useState(createApplicationCommandStore)[0];
   const { LOCALE } = useCommandsI18n();
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      ...editorRef.current!,
+
+      setCommand: (command, section, initialValues) => {
+        commandStore.setActiveCommand({ command, section, initialValues });
+      },
+    }),
+    [commandStore],
+  );
+
   const { getApplicationCommands, getApplications } = mergedResolvers;
   const apiCommands = useMemo(
     () => (applicationCommandsProp !== undefined ? applicationCommandsProp : getApplicationCommands?.()),
@@ -521,6 +543,8 @@ export const ChannelTextArea = ({
         pickerWidth={pickerWidth}
         onPickerWidthChange={onPickerWidthChange}
         renderGifPicker={renderGifPicker}
+        renderAppLauncher={renderAppLauncher}
+        appLauncherAnchorRef={appLauncherAnchorRef}
         renderStickerPicker={renderStickerPicker}
         renderEmojiPicker={({ closePicker, width }) => (
           <EmojiPicker
@@ -686,7 +710,7 @@ export const ChannelTextArea = ({
                 />
               </FocusRing>
               {buttons}
-              <div className={styles.hiddenAppLauncherAnchor} />
+              <div ref={appLauncherAnchorRef} className={styles.hiddenAppLauncherAnchor} />
             </div>
           </div>
           {showDiscovery ? (

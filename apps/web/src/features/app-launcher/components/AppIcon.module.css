@@ -1,0 +1,6 @@
+.icon {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}

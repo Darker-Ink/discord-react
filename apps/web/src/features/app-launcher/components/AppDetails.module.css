@@ -1,0 +1,109 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--background-base-lower);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  height: 0;
+}
+
+/* From the color of the app to one that the name can be read on. */
+.header {
+  height: 66px;
+  background-color: color-mix(
+    in oklab,
+    var(--app-color) calc((1 - var(--header-progress)) * 100%),
+    var(--app-header-color)
+  );
+  filter: brightness(calc(1 + (var(--app-header-brightness) - 1) * var(--header-progress)));
+}
+
+.headerName {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 66px;
+  align-content: center;
+  transform: translateY(calc((1 - var(--header-progress)) * 16.5px));
+  opacity: var(--header-progress);
+  text-align: center;
+}
+
+.back,
+.actions {
+  position: absolute;
+  top: var(--space-16);
+  z-index: 1;
+}
+
+.back {
+  inset-inline-start: var(--space-16);
+  background-color: color-mix(in oklab, var(--background-surface-highest) 50%, transparent);
+}
+
+.back:hover,
+:global(.keyboard-mode) .back:focus {
+  background-color: color-mix(
+    in oklab,
+    var(--background-mod-muted) 40%,
+    color-mix(in oklab, var(--background-surface-highest) 50%, transparent)
+  );
+}
+
+.back:active {
+  background-color: color-mix(
+    in oklab,
+    var(--background-mod-muted) 60%,
+    color-mix(in oklab, var(--background-surface-highest) 50%, transparent)
+  );
+}
+
+.actions {
+  inset-inline-end: var(--space-16);
+  opacity: calc(1 - var(--header-progress));
+}
+
+.banner {
+  flex-shrink: 0;
+  height: 106px;
+  background-color: var(--app-color);
+}
+
+.icon {
+  position: absolute;
+  top: 66px;
+  inset-inline-start: var(--space-12);
+  border: var(--space-4) solid var(--background-base-lower);
+  border-radius: var(--radius-xl);
+  background-color: var(--background-base-lower);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  margin: 54px var(--space-16) 0;
+  padding: var(--space-12);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-low);
+  gap: var(--space-8);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.partner {
+  padding: 2px var(--space-8);
+  border-radius: var(--radius-lg);
+  background-color: var(--interactive-background-active);
+}

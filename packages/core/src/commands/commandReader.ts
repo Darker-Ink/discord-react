@@ -1,4 +1,4 @@
-import { ApplicationCommandType, InteractionContextType } from 'discord-api-types/v10';
+import { ApplicationCommandType, ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { hasAgeGroup, isAgeGated } from '@core/account';
 import { AgeGatedFeature, ChannelType, Permissions } from '@core/constants';
 import { isThread, keyById } from '@core/lib';
@@ -88,9 +88,35 @@ export const createCommandReader = (stores: UsedStores, permissions: PermissionR
     bot: application.bot ?? users.getState().users[application.bot_id ?? ''],
   });
 
+  /** Every app that has commands in a channel, in Discord's order. Not all of them can be used. */
+  const getApplications = (channelId: string) => {
+    const channel = channels.getState().channels[channelId];
+    const source = channel && getChannelSource(channel, users);
+
+    return {
+      installed: ((source && getCommands(source)?.index?.applications) ?? []).map(withBot),
+      own: (getCommands({ type: 'user' })?.index?.applications ?? []).map(withBot),
+    };
+  };
+
   return {
-    /** Commands in a channel that the user can use, with their apps. Load them first. */
-    getUsable: (channelId: string, type = ApplicationCommandType.ChatInput) => {
+    getApplications,
+
+    /** Whether the user has to add an app before they can use its commands. */
+    isMissing: (channelId: string, { application_id: applicationId, integration_types: types }: Command) => {
+      const { installed, own } = getApplications(channelId);
+
+      return (
+        types?.includes(ApplicationIntegrationType.UserInstall) !== false &&
+        ![...installed, ...own].some(({ id }) => id === applicationId)
+      );
+    },
+
+    /**
+     * Commands in a channel that the user can use, with their apps. Load them first. With an app's id also the ones of that
+     * app, which the user can add when they use it.
+     */
+    getUsable: (channelId: string, type = ApplicationCommandType.ChatInput, applicationId?: string) => {
       const channel = channels.getState().channels[channelId];
       const source = channel && getChannelSource(channel, users);
 
@@ -100,12 +126,18 @@ export const createCommandReader = (stores: UsedStores, permissions: PermissionR
 
       const own = getCommands({ type: 'user' });
       const installed = source && getCommands(source);
+      const extra = applicationId ? getCommands({ type: 'application', id: applicationId }) : undefined;
       const place = getPlace(channel);
       const guildIds = new Set(installed?.index?.applications.map(({ id }) => id));
       const userIds = new Set(own?.index?.applications.map(({ id }) => id));
+      const isInstalled = applicationId !== undefined && (guildIds.has(applicationId) || userIds.has(applicationId));
+
+      if (applicationId && !isInstalled) {
+        userIds.add(applicationId);
+      }
 
       // The user's own ones come last, so they win.
-      const indexes = [installed?.index, own?.index];
+      const indexes = [isInstalled ? undefined : extra?.index, installed?.index, own?.index];
       const all = Object.values(keyById(indexes.flatMap((index) => index?.commands ?? [])));
       const applications = keyById(indexes.flatMap((index) => index?.applications ?? []).map(withBot));
 
@@ -129,7 +161,7 @@ export const createCommandReader = (stores: UsedStores, permissions: PermissionR
       return {
         commands: usable,
         applications: Object.values(applications).filter(({ id }) => usedIds.has(id)),
-        isLoading: [own, installed].some((loaded) => loaded?.status === 'loading'),
+        isLoading: [own, installed, isInstalled ? undefined : extra].some((loaded) => loaded?.status === 'loading'),
       };
     },
   };

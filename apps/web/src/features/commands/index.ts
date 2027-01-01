@@ -2,3 +2,8 @@ export { useCommands } from './hooks/useCommands';
 export { createCommandResolvers } from './lib/createCommandResolvers';
 export { runCommand } from './lib/runCommand';
 export { useCommandsItem } from './hooks/useCommandsItem';
+export { useCommandUseScore } from './hooks/useCommandUseScore';
+export { useManageAppItems } from './hooks/useManageAppItems';
+export { useUsableCommands } from './hooks/useUsableCommands';
+export { createBuiltInCommand } from './lib/createBuiltInCommand';
+export { sendCommand } from './lib/sendCommand';

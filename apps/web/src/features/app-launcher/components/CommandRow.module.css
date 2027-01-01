@@ -1,0 +1,30 @@
+.command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-12);
+  background-color: var(--background-base-low);
+  cursor: pointer;
+}
+
+.command:not(:last-child) {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.command:hover,
+:global(.keyboard-mode) .command:focus {
+  background-color: var(--interactive-background-hover);
+}
+
+.command:active {
+  background-color: var(--interactive-background-active);
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline-end: var(--space-8);
+  gap: var(--space-4);
+}

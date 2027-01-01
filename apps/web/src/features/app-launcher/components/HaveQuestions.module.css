@@ -1,0 +1,12 @@
+.card {
+  display: flex;
+  align-items: center;
+  padding: var(--space-16);
+  border-radius: var(--radius-lg);
+  background-color: var(--background-mod-muted);
+}
+
+.texts {
+  flex: 1;
+  margin-inline-end: var(--space-32);
+}

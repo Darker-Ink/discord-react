@@ -1,0 +1,6 @@
+.menu {
+  width: 180px;
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-low);
+  box-shadow: var(--elevation-medium);
+}

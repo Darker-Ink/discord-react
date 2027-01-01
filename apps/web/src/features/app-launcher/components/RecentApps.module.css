@@ -1,0 +1,23 @@
+.apps {
+  display: flex;
+  margin: var(--space-12) 0 var(--space-32);
+  gap: var(--space-12);
+}
+
+.app {
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--background-surface-high);
+  cursor: pointer;
+}
+
+.app:hover,
+:global(.keyboard-mode) .app:focus {
+  background-color: var(--interactive-background-hover);
+}
+
+.app:active {
+  background-color: var(--interactive-background-active);
+}

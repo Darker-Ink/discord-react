@@ -1,7 +1,6 @@
 .description {
   display: flex;
   flex-direction: column;
-  padding: var(--space-12);
   gap: var(--space-4);
 }
 

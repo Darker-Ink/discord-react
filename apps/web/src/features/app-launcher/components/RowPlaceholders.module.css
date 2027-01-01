@@ -1,0 +1,75 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--space-12);
+  background-color: var(--background-surface-high);
+  gap: var(--space-12);
+}
+
+.row:first-child {
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+}
+
+.row:last-child {
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+/* A line under each one but the last, from where the texts start. */
+.row:not(:last-child)::before {
+  position: absolute;
+  bottom: 0;
+  inset-inline: calc(40px + 2 * var(--space-12)) 0;
+  height: 1px;
+  background-color: var(--background-mod-subtle);
+  content: '';
+}
+
+.row::after {
+  position: absolute;
+  inset: 0;
+  transform: skewX(-20deg) translateX(-100%);
+  background: linear-gradient(-45deg, transparent, #fff, transparent);
+  opacity: 0.05;
+  content: '';
+}
+
+:global(.theme-light) .row::after {
+  opacity: 0.5;
+}
+
+:global(.full-motion) .row::after {
+  animation: shimmer 1s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: skewX(-20deg) translateX(100%);
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 25%;
+  background-color: var(--background-mod-subtle);
+}
+
+.texts {
+  flex: 1;
+}
+
+.name,
+.description {
+  height: 16px;
+  border-radius: var(--radius-round);
+  background-color: var(--background-mod-subtle);
+}
+
+.name {
+  margin-bottom: 4px;
+}

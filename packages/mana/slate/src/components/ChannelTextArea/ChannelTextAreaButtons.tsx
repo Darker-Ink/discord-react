@@ -43,6 +43,7 @@ const noVersion = () => 0;
 
 /** The class the client's expression picker positions against. */
 const EXPRESSION_PICKER_BUTTON = 'expression-picker-chat-input-button';
+const APP_LAUNCHER_ENTRYPOINT = 'app-launcher-entrypoint';
 
 export interface LottieMarker {
   name: string;
@@ -528,31 +529,70 @@ export interface ChannelTextAreaButtonsProps {
   showAllButtons?: boolean;
   /** The Apps button (app commands and activities) for inputs with commands. */
   showAppLauncher?: boolean;
-  onAppLauncherClick?: () => void;
+  /** What the Apps button opens. */
+  renderAppLauncher?: (props: { close: () => void }) => ReactNode;
+  /** The launcher is over the input, at the end of this. */
+  appLauncherAnchorRef?: { current: Element | null };
 }
 
-/** The Apps button: opens the app launcher. */
-export const AppLauncherButton = ({ onClick }: { onClick?: () => void }) => {
+interface AppLauncherButtonProps {
+  renderLauncher: ChannelTextAreaButtonsProps['renderAppLauncher'];
+  onClosed?: () => void;
+  anchorRef: ChannelTextAreaButtonsProps['appLauncherAnchorRef'];
+}
+
+/** The Apps button: opens the app launcher over the input. */
+export const AppLauncherButton = ({ renderLauncher, onClosed, anchorRef }: AppLauncherButtonProps) => {
   const text = useChatInputI18n();
+  const [isOpen, setIsOpen] = useState(false);
   const { Component, events, play } = useLottieButton(appsAnimation, APP_LAUNCHER_MARKERS);
+
+  const close = () => {
+    setIsOpen(false);
+    // The popout gives the focus back to the button in the next frame, this comes after it.
+    if (onClosed != null) requestAnimationFrame(() => requestAnimationFrame(onClosed));
+  };
+
   return (
-    <div className={clsx(appLauncherStyles.buttonContainer, 'app-launcher-entrypoint')}>
-      <Clickable
-        tabIndex={0}
-        className={appLauncherStyles.button}
-        onClick={() => {
-          onClick?.();
-          play();
-        }}
-        aria-label={text.APPS}
-        aria-expanded={false}
-        aria-haspopup="dialog"
-        focusProps={{ offset: { top: 4, bottom: 4, left: -4, right: -4 } }}
-        {...events}
-      >
-        <Component />
-      </Clickable>
-    </div>
+    <Popout
+      position="top"
+      align="right"
+      spacing={24}
+      autoInvert
+      clickTrap
+      nudgeAlignIntoViewport
+      animation={Popout.Animation.NONE}
+      targetElementRef={anchorRef}
+      shouldShow={isOpen}
+      onRequestClose={(event) => {
+        // The button closes it itself.
+        const isOnButton = event?.target instanceof Element && event.target.closest(`.${APP_LAUNCHER_ENTRYPOINT}`);
+
+        if (!isOnButton) close();
+      }}
+      renderPopout={() => renderLauncher?.({ close }) ?? null}
+    >
+      {() => (
+        <div className={clsx(appLauncherStyles.buttonContainer, APP_LAUNCHER_ENTRYPOINT)}>
+          <Clickable
+            tabIndex={0}
+            className={clsx(appLauncherStyles.button, isOpen && appLauncherStyles.buttonActive)}
+            onClick={() => {
+              if (isOpen) close();
+              else setIsOpen(true);
+              play();
+            }}
+            aria-label={text.APPS}
+            aria-expanded={isOpen}
+            aria-haspopup="dialog"
+            focusProps={{ offset: { top: 4, bottom: 4, left: -4, right: -4 } }}
+            {...events}
+          >
+            <Component />
+          </Clickable>
+        </div>
+      )}
+    </Popout>
   );
 };
 
@@ -581,7 +621,8 @@ export const ChannelTextAreaButtons = memo(
     showSubmitButton = false,
     showAllButtons = true,
     showAppLauncher = true,
-    onAppLauncherClick,
+    renderAppLauncher,
+    appLauncherAnchorRef,
   }: ChannelTextAreaButtonsProps) => {
     const text = useChatInputI18n();
     const emojiPickerId = usePickerId();
@@ -667,7 +708,14 @@ export const ChannelTextAreaButtons = memo(
         </div>,
       );
     if (showAppLauncher && type.commands?.enabled && !disabled && activeCommand == null)
-      buttons.push(<AppLauncherButton key="appLauncher" onClick={onAppLauncherClick} />);
+      buttons.push(
+        <AppLauncherButton
+          key="appLauncher"
+          renderLauncher={renderAppLauncher}
+          onClosed={onPicked}
+          anchorRef={appLauncherAnchorRef}
+        />,
+      );
     if (type.submit?.button != null && (type.submit.ignorePreference || showSubmitButton))
       buttons.push(<SendButton key="submit" onClick={onSubmit} disabled={disabled || isEmpty} />);
     return (

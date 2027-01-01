@@ -1,4 +1,4 @@
-import type { APIApplication, APITeam, ApplicationIntegrationType } from 'discord-api-types/v10';
+import { ApplicationIntegrationType, type APIApplication, type APITeam } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import { chunk } from '@core/lib';
 import type { Channel, Game, User } from '@core/types';
@@ -86,6 +86,17 @@ export interface AppDisclosures {
 /** What Discord gets instead of a channel when none is open. */
 const NO_LOCATION = { guild_id: '10000', channel_id: '10000', channel_type: 10000 };
 
+/** What's looking, for Discord: the list of apps in the message input. */
+const DIRECTORY_SOURCE = 1;
+
+/** A service to connect, not an app with commands. */
+const CONNECTION_RESULT = 3;
+
+interface RawDirectorySearch {
+  results: { type: number; data: Application }[];
+  num_pages: number;
+}
+
 /** How many apps one request can have. */
 const MAX_APPLICATIONS = 50;
 
@@ -101,6 +112,8 @@ const toAuthorizeQuery = (request: AuthorizeRequest) => ({
 });
 
 export const createApplicationActions = ({ rest, dispatcher, stores }: ActionContext) => {
+  const getLocale = () => stores.userSettings.getState().settings?.localization?.locale?.value || 'en-US';
+
   /** Leaves out the ones that don't exist. */
   const getMany = async (applicationIds: string[]) => {
     const pages = chunk(applicationIds, MAX_APPLICATIONS).map((page) => {
@@ -153,6 +166,26 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
 
     /** The apps the user gave access. */
     getAuthorizations: () => rest.get<AppAuthorization[]>(Routes.oauth2.tokens),
+
+    /** Looks for apps that the user can add, for their commands. Starts at page 1. */
+    search: async (query: string, { guildId, page = 1 }: { guildId?: string; page?: number } = {}) => {
+      const { results, num_pages: pages } = await rest.get<RawDirectorySearch>(Routes.applications.directory, {
+        query: {
+          query,
+          guild_id: guildId,
+          page,
+          locale: getLocale(),
+          integration_type: ApplicationIntegrationType.UserInstall,
+          min_user_install_command_count: 1,
+          exclude_apps_with_custom_install_url: true,
+          exclude_non_embedded_apps: false,
+          exclude_embedded_apps_without_primary_entry_point_app_command: true,
+          source: DIRECTORY_SOURCE,
+        },
+      });
+
+      return { applications: results.flatMap(({ type, data }) => (type === CONNECTION_RESULT ? [] : [data])), pages };
+    },
 
     /** Takes the access away. */
     deauthorize: (authorizationId: string) => rest.delete(Routes.oauth2.token(authorizationId)),

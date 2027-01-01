@@ -1,0 +1,11 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: -4px;
+  padding-top: 4px;
+}
+
+.toggle {
+  cursor: pointer;
+}

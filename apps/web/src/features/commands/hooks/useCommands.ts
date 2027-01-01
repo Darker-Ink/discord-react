@@ -18,7 +18,7 @@ const NONE: CommandProps = {};
 export const useCommands = (channel: Channel, text: string): CommandProps => {
   const { id } = channel;
   const isOpen = text.startsWith('/');
-  const usable = useUsableCommands(channel, undefined, isOpen);
+  const usable = useUsableCommands(channel, { isNeeded: isOpen });
   const messageLimit = getMessageLimit(useCurrentUser());
 
   // It only asks when they aren't there yet or changed, and not right after it failed.
