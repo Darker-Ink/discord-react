@@ -94,7 +94,7 @@ export const AdoptTagModal = ({
         </div>
 
         <div className={styles.preview}>
-          <TagPreview guildId={guild.id} tag={tag} />
+          <TagPreview guildId={guild.id} tag={{ guildTag: tag.tag, guildBadge: tag.badge }} />
         </div>
       </div>
 

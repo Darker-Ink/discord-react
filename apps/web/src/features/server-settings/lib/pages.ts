@@ -19,6 +19,9 @@ import { rolesChanges } from '@/features/server-settings/pages/roles/RolesBar';
 import { RolesPage } from '@/features/server-settings/pages/roles/RolesPage';
 import { SoundboardPage } from '@/features/server-settings/pages/soundboard/SoundboardPage';
 import { StickersPage } from '@/features/server-settings/pages/stickers/StickersPage';
+import { tagDraft } from '@/features/server-settings/pages/tag/lib/tagValues';
+import { tagChanges } from '@/features/server-settings/pages/tag/TagBar';
+import { TagPage } from '@/features/server-settings/pages/tag/TagPage';
 import { templateDraft } from '@/features/server-settings/pages/template/lib/templateDraft';
 import { templateChanges } from '@/features/server-settings/pages/template/TemplateBar';
 import { TemplatePage } from '@/features/server-settings/pages/template/TemplatePage';
@@ -29,6 +32,7 @@ type PageContent = Pick<LayerPage, 'Component' | 'layout' | 'unsavedChanges'>;
 /** The ones that exist so far. The others don't show. */
 export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   profile: { Component: ProfilePage, layout: 'full', unsavedChanges: profileChanges },
+  tag: { Component: TagPage, unsavedChanges: tagChanges },
   engagement: { Component: EngagementPage, unsavedChanges: engagementChanges },
   emoji: { Component: EmojiPage },
   stickers: { Component: StickersPage },
@@ -50,5 +54,6 @@ export const resetDrafts = () => {
   widgetDraft.reset();
   templateDraft.reset();
   accessDraft.reset();
+  tagDraft.reset();
   resetIntegrations();
 };

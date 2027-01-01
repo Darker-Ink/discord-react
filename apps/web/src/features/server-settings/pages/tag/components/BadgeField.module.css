@@ -1,0 +1,76 @@
+.locked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.badge {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--background-mod-muted);
+}
+
+.badge img {
+  opacity: 0.2;
+}
+
+.badge:hover img {
+  opacity: 0.08;
+}
+
+.lock {
+  position: absolute;
+  opacity: 0;
+}
+
+.badge:hover .lock {
+  opacity: 1;
+}
+
+.peek {
+  position: relative;
+  overflow: hidden;
+}
+
+.peek .badge {
+  pointer-events: none;
+}
+
+.peek .badge img {
+  opacity: 0.08;
+}
+
+.peek::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to bottom, transparent 10%, var(--background-base-low) 90%);
+  content: '';
+  pointer-events: none;
+}
+
+.toggle {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.peek .toggle {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 24px;
+  z-index: 1;
+  margin-top: 0;
+}

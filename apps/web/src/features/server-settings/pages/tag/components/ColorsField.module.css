@@ -1,0 +1,11 @@
+.reset {
+  position: absolute;
+  inset-inline-end: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-default);
+}

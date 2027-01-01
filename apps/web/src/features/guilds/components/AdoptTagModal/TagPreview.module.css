@@ -10,11 +10,10 @@
 .message {
   display: flex;
   gap: var(--space-12);
-  opacity: 0.2;
 }
 
-.highlighted {
-  opacity: 1;
+.faded {
+  opacity: 0.2;
 }
 
 .avatar {

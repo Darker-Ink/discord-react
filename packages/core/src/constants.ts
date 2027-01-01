@@ -1215,6 +1215,9 @@ export const ClientGuildFeature = {
   /** Shows the "Server Guide". */
   GuildServerGuide: 'GUILD_SERVER_GUIDE',
 
+  /** It can have a tag that members show next to their name. */
+  ServerTag: 'GUILD_TAGS',
+
   /** People have to apply, and someone decides about them. */
   ManualApproval: 'MEMBER_VERIFICATION_MANUAL_APPROVAL',
 
@@ -1418,6 +1421,7 @@ export const MaxLength = {
   FormQuestion: 300,
   GuildDescription: 300,
   DiscoveryTag: 30,
+  ServerTag: 4,
   FormChoice: 150,
   FormShortAnswer: 150,
   FormLongAnswer: 1000,
@@ -2004,6 +2008,7 @@ export const HelpArticle = {
   ReducedMotion: '360040613412',
   RestrictedUsers: '28084948873623',
   ServerPrivacy: '7924992471191',
+  ServerTags: '31444248479639',
   ServerTypes: '14078261239831',
   StreamFailed: '360040816151',
   Timeouts: '4413305239191',
