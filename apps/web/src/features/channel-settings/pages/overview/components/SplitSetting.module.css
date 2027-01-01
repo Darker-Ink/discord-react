@@ -18,6 +18,10 @@
   max-width: 312px;
 }
 
+.preview {
+  flex: 1;
+}
+
 .picture {
   color: var(--interactive-text-default);
 }

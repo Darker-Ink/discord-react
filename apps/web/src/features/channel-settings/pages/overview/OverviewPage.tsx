@@ -30,7 +30,7 @@ export const OverviewPage = () => {
         <NameField />
         {TOPIC_TYPES.has(channel.type) && <TopicField />}
         {isForum(channel) && <ForumFields />}
-        {SLOWMODE_TYPES.has(channel.type) && <SlowmodeFields />}
+        {SLOWMODE_TYPES.has(values.type) && <SlowmodeFields />}
         {isThread(channel) && <ThreadFields />}
         {isForum(channel) && <ForumDefaultFields />}
         {(hasThreads || isVocal(channel)) && <VisibilityField />}

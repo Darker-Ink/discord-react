@@ -42,7 +42,9 @@ export const ReactionField = () => {
           </ButtonGroup>
         </div>
 
-        <ReactionPreview emoji={values.reaction} />
+        <div className={styles.preview}>
+          <ReactionPreview emoji={values.reaction} />
+        </div>
       </div>
     </Field>
   );
