@@ -25,9 +25,11 @@ import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
+import { loadChannel } from '@/shared/lib/loadChannel';
 import { addRecentChannel } from '@/shared/lib/recentChannels';
 import { getChannelPath } from '@/shared/lib/routes';
 import { NoChannelsScreen } from './NoChannelsScreen';
+import { useLoadedChannel } from './useLoadedChannel';
 import { useLeaveRemovedGuild } from './useLeaveRemovedGuild';
 
 /** The channel to open when the address only has the server. */
@@ -51,6 +53,7 @@ export const ChannelScreen = () => {
   const canSeeMembers = useGuildPermissions(guildId ?? '').canAny(...MEMBERS_PERMISSIONS);
 
   const isBlocked = useIsBlocked(guildId);
+  const isLoading = useLoadedChannel(channelId, channel !== undefined);
 
   useLeaveRemovedGuild(guildId);
   useResumeOnboarding(guildId, channelId);
@@ -78,6 +81,7 @@ export const ChannelScreen = () => {
   useEffect(() => {
     if (channelId && threadId) {
       showThreadPanel(channelId, { type: 'thread', threadId });
+      void loadChannel(threadId);
     }
   }, [channelId, threadId]);
 
@@ -107,6 +111,10 @@ export const ChannelScreen = () => {
 
   if (isOpen) {
     return <ChatView key={channel.id} channelId={channel.id} messageId={threadId ? null : messageId} />;
+  }
+
+  if (isLoading) {
+    return null;
   }
 
   if (!guildId) {

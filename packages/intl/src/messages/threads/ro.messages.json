@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Fire",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "S-a creat firul",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Antetul firului",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Acest fir este blocat. Numai moderatorii pot trimite mesaje.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Acest fir a fost închis și blocat. Numai moderatorii îl pot redeschide.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Oricine poate invita",
   "THREAD_NAME": "Nume fir",
   "THREAD_NAME_OPTIONAL": "Nume fir (opțional)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Acest server a atins numărul maxim de fire active pentru anunțuri. Eliberează spațiu arhivând un fir.",
   "TOO_MANY_MEMBERS_MESSAGE": "Acest fir a atins numărul maxim posibil de membri.",
-  "TOO_MANY_THREADS_MESSAGE": "Acest server a atins numărul maxim de fire active. Eliberează spațiu arhivând un fir."
+  "TOO_MANY_THREADS_MESSAGE": "Acest server a atins numărul maxim de fire active. Eliberează spațiu arhivând un fir.",
+  "UNARCHIVE": "Deschide",
+  "UNLOCK": "Deblochează"
 }

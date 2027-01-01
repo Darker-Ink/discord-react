@@ -1,7 +1,8 @@
-import type { Channel } from '@discord/core';
+import { isThread, type Channel } from '@discord/core';
 import { Composer, useFileDrop } from '@/features/composer';
 import { MessageList } from '@/features/messages';
 import styles from './Conversation.module.css';
+import { ThreadNotice } from './ThreadNotice';
 
 interface ConversationProps {
   channel: Channel;
@@ -18,6 +19,8 @@ interface ConversationProps {
 /** The messages of a channel and its input. */
 export const Conversation = ({ channel, messageId, isInPanel, isPage = false }: ConversationProps) => (
   <div className={styles.conversation} {...useFileDrop(channel)}>
+    {isThread(channel) && <ThreadNotice thread={channel} />}
+
     <div className={styles.messages}>
       <MessageList channelId={channel.id} messageId={messageId} isPage={isPage} />
     </div>

@@ -1,7 +1,7 @@
 import { getIgnoredMentions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MediaViewerProvider, MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useChannelAbilities } from '@/features/messages/hooks/useChannelAbilities';
 import { useEscapeKey } from '@/features/messages/hooks/useEscapeKey';
@@ -10,12 +10,14 @@ import { useJump } from '@/features/messages/hooks/useJump';
 import { MessageContext, type MessageContextValue } from '@/features/messages/hooks/useMessageContext';
 import { useMessageScroll } from '@/features/messages/hooks/useMessageScroll';
 import { useViewerOptions } from '@/features/page-menus';
+import { handleJumpToTop } from '@/features/messages/lib/jumpRequests';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { useReading } from '@/features/messages/hooks/useReading';
 import { useStream } from '@/features/messages/hooks/useStream';
 import { useUnread } from '@/features/messages/hooks/useUnread';
 import { useChannelName } from '@/shared/hooks/useChannelName';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannel, useCurrentUser, useGuildSettings, useMember } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -49,15 +51,37 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   const messageGroupSpacing = useMessageGroupSpacing();
   const [, navigate] = useLocation();
 
+  const isPost = useIsPost(channel);
+
   const { history, loader } = useHistory(channelId);
   const { jump, jumpTo } = useJump(messageId);
   const { markerId, firstUnreadId, bar } = useUnread(channel, history, userId);
-  const hasUnread = firstUnreadId !== null;
-  const { isAtEnd, goToEnd, onScroll, attach } = useMessageScroll({ channelId, history, loader, jump, hasUnread });
-  const items = useStream({ history, viewerId: userId, isLinked: Boolean(channel.linked_lobby), firstUnreadId });
+
+  const { isAtEnd, goToEnd, onScroll, attach } = useMessageScroll({
+    channelId,
+    isPost,
+    history,
+    loader,
+    jump,
+    firstUnreadId,
+  });
+
+  const items = useStream({
+    history,
+    viewerId: userId,
+    postId: isPost ? channelId : null,
+    isLinked: Boolean(channel.linked_lobby),
+    firstUnreadId,
+  });
+
   const actions = useNavigation(channelId, jumpTo);
 
   useReading(channelId);
+
+  // Threads start with the message that they were made from, or the one with the closest id.
+  useEffect(() => {
+    return handleJumpToTop(channelId, () => jumpTo(channelId, { isInstant: true, isQuiet: true }));
+  }, [channelId, jumpTo]);
 
   /** The address can have a message in it, which isn't what the user is looking at anymore. */
   const goToPresent = useCallback(() => {
@@ -81,11 +105,12 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
     (): MessageContextValue => ({
       guildId,
       viewer: { userId, member, ...getIgnoredMentions(settings) },
+      posterId: isPost ? (channel.owner_id ?? null) : null,
       channelAbilities,
       isPage,
       jumpTo,
     }),
-    [guildId, userId, member, settings, channelAbilities, isPage, jumpTo],
+    [guildId, userId, member, settings, isPost, channel.owner_id, channelAbilities, isPage, jumpTo],
   );
 
   return (
@@ -119,10 +144,12 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
               label={intl.formatToPlainString(t.CHANNEL_MESSAGES_A11Y_LABEL, { channelName: name })}
               isAtEnd={isAtEnd}
               isPage={isPage}
+              isPost={isPost}
+              hasPostActions={items.some(({ type }) => type === 'post-actions')}
               attach={attach}
               onScroll={onScroll}
             >
-              <MessageStream items={items} jump={jump} unreadDividerRef={attach.unreadDivider} />
+              <MessageStream channel={channel} items={items} jump={jump} unreadDividerRef={attach.unreadDivider} />
             </MessageScroller>
           </MessagesWrapper>
         </MediaViewerProvider>

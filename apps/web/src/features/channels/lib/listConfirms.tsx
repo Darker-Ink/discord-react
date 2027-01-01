@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { ChannelType } from 'discord-api-types/v10';
 import { Text } from 'discord-mana';
-import { defineConfirm } from '@/features/modals';
+import { defineAlert, defineConfirm } from '@/features/modals';
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
 
 interface RemovedChannel {
@@ -29,6 +29,13 @@ export const listConfirms = {
     title: intl.string(t.DELETE_FAVORITES_CHANNEL_TITLE),
     ...getFavoriteText(channel),
     onConfirm: onRemove,
+  })),
+
+  /** A forum has only one. */
+  replacePinnedPost: defineAlert(({ onConfirm }: { onConfirm: () => void }) => ({
+    title: intl.string(t.FORUM_PIN_CONFIRM_TITLE),
+    subtitle: intl.string(t.FORUM_PIN_CONFIRM_BODY),
+    onConfirm,
   })),
 
   removeRecommendedChannel: defineConfirm(

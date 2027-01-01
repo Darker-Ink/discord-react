@@ -16,3 +16,11 @@ export const reopenThread = async (threadId: string) => {
     void threadAlerts.reopenFailed.open({ error });
   }
 };
+
+export const unlockThread = async (threadId: string) => {
+  try {
+    await client.threads.setLocked(threadId, false);
+  } catch (error) {
+    void threadAlerts.reopenFailed.open({ error });
+  }
+};

@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Thread",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Thread creato",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Intestazione thread",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Questo thread è stato bloccato. Solo i moderatori possono inviare messaggi.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Questo thread è stato chiuso e bloccato. Solo i moderatori possono riaprirlo.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Chiunque può invitare",
   "THREAD_NAME": "Nome thread",
   "THREAD_NAME_OPTIONAL": "Nome thread (facoltativo)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Questo server ha raggiunto il numero massimo di thread di annuncio attivi. Libera spazio archiviandone uno.",
   "TOO_MANY_MEMBERS_MESSAGE": "Questo thread ha raggiunto il numero massimo di membri.",
-  "TOO_MANY_THREADS_MESSAGE": "Questo server ha raggiunto il numero massimo di thread attivi. Libera spazio archiviandone uno."
+  "TOO_MANY_THREADS_MESSAGE": "Questo server ha raggiunto il numero massimo di thread attivi. Libera spazio archiviandone uno.",
+  "UNARCHIVE": "Apri",
+  "UNLOCK": "Sblocca"
 }

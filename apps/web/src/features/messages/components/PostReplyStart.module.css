@@ -1,0 +1,38 @@
+.line {
+  width: 100%;
+  height: 8px;
+  margin-bottom: 16px;
+  background-color: var(--border-subtle);
+}
+
+.invitation {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  max-width: 448px;
+  margin: var(--space-16);
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--background-mod-normal);
+}
+
+/* Points to the input. */
+.invitation::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  inset-inline-start: 100px;
+  border-top: 10px solid var(--background-mod-normal);
+  border-inline: 10px solid transparent;
+}
+
+.wave {
+  width: 40px;
+  height: 40px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: 16px;
+}

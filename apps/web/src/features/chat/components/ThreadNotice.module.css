@@ -1,0 +1,12 @@
+.notice {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background-color: var(--background-mod-normal);
+}
+
+.text {
+  flex: 1;
+}

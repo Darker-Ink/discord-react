@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Tråde",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Tråd oprettet",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Trådoverskrift",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Denne tråd er blevet låst. Kun moderatorer kan sende beskeder.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Denne tråd er blevet lukket og låst. Kun moderatorer kan genåbne den.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Alle kan invitere",
   "THREAD_NAME": "Trådnavn",
   "THREAD_NAME_OPTIONAL": "Trådnavn (valgfrit)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Denne server har nået det maksimale antal aktive meddelelsestråde. Frigør plads ved at arkivere en tråd.",
   "TOO_MANY_MEMBERS_MESSAGE": "Denne tråd har nået det maksimalt mulige antal medlemmer.",
-  "TOO_MANY_THREADS_MESSAGE": "Denne server har nået det maksimale antal aktive tråde. Frigør plads ved at arkivere en tråd."
+  "TOO_MANY_THREADS_MESSAGE": "Denne server har nået det maksimale antal aktive tråde. Frigør plads ved at arkivere en tråd.",
+  "UNARCHIVE": "Åbn",
+  "UNLOCK": "Oplås"
 }

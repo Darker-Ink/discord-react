@@ -15,6 +15,7 @@ import type { AttachScrollElements } from '@/features/messages/lib/createScrollE
 import { ChannelStart } from './ChannelStart';
 import { HistoryPlaceholder } from './HistoryPlaceholder';
 import styles from './MessageScroller.module.css';
+import { PostActions } from './PostActions';
 import { WaveButton } from './WaveButton';
 
 interface MessageScrollerProps {
@@ -26,6 +27,13 @@ interface MessageScrollerProps {
 
   isAtEnd: boolean;
   isPage: boolean;
+
+  /** A post in a forum. */
+  isPost: boolean;
+
+  /** Its reactions and buttons are between the messages. They're at the top without this. */
+  hasPostActions: boolean;
+
   attach: AttachScrollElements;
   onScroll: () => void;
 
@@ -40,6 +48,8 @@ export const MessageScroller = ({
   label,
   isAtEnd,
   isPage,
+  isPost,
+  hasPostActions,
   attach,
   onScroll,
   children,
@@ -52,6 +62,7 @@ export const MessageScroller = ({
   const hasNothing = !isLoaded && messages.length === 0;
   const fade = getBottomFade({ hasStatus: useHasStatus(channel), isAtEnd });
   const isEmpty = isLoaded && messages.length === 0;
+  const isOnlyPost = isPost && messages.length === 1 && messages[0].id === channel.id;
 
   return (
     <ListNavigatorProvider navigator={navigator}>
@@ -64,7 +75,9 @@ export const MessageScroller = ({
         onScroll={onScroll}
       >
         <MessageDisplayCompactContext.Provider value={isCompact}>
-          <div ref={content} className={clsx(styles.content, isEmpty && styles.empty)}>
+          <div ref={content} className={clsx(styles.content, isEmpty && styles.empty, isOnlyPost && styles.onlyPost)}>
+            {isPost && !hasPostActions && <PostActions post={channel} isDetached />}
+
             <div className={styles.messages}>
               {hasMoreBefore || hasNothing ? (
                 <HistoryPlaceholder ref={topPlaceholder} />

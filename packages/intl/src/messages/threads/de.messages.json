@@ -28,10 +28,14 @@
   "THREAD_BROWSER_STARTED_BY": "Begonnen von $[](authorHook)",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Thread erstellt",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Threadüberschrift",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Dieser Thread wurde gesperrt. Nur Moderatoren können Nachrichten versenden.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Dieser Thread wurde geschlossen und gesperrt. Nur Moderatoren können ihn wieder öffnen.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Alle dürfen einladen",
   "THREAD_NAME": "Threadname",
   "THREAD_NAME_OPTIONAL": "Thread-Name (Optional)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Dieser Server hat die maximale Anzahl an aktiven Ankündigungs-Threads erreicht. Schaffe Platz, indem du einen Thread archivierst.",
   "TOO_MANY_MEMBERS_MESSAGE": "Dieser Thread hat die maximale Anzahl an Mitgliedern erreicht.",
-  "TOO_MANY_THREADS_MESSAGE": "Dieser Server hat die maximale Anzahl an aktiven Threads erreicht. Schaffe Platz, indem du einen Thread archivierst."
+  "TOO_MANY_THREADS_MESSAGE": "Dieser Server hat die maximale Anzahl an aktiven Threads erreicht. Schaffe Platz, indem du einen Thread archivierst.",
+  "UNARCHIVE": "Öffnen",
+  "UNLOCK": "Freischalten"
 }

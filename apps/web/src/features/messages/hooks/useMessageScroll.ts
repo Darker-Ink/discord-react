@@ -7,6 +7,7 @@ import { createScrollKeeper } from '@/features/messages/lib/createScrollKeeper';
 import { findJumpTarget, findNearestMessage } from '@/features/messages/lib/findJumpTarget';
 import { findKeptMessages } from '@/features/messages/lib/findKeptMessages';
 import { getMessageElement, getMessageId } from '@/features/messages/lib/messageElements';
+import { getThreadStart, type ThreadStart } from '@/features/messages/lib/getThreadStart';
 import { getSavedPosition, savePosition, type SavedPosition } from '@/features/messages/lib/savedPositions';
 import { client } from '@/shared/lib/client';
 import type { HistoryLoader } from './useHistory';
@@ -19,22 +20,30 @@ const MAX_SHOWN = 150;
 /** The bar with the number of new messages covers most of this. */
 const NEW_MESSAGES_BAR = 48;
 
+/** In posts, their reactions and buttons are there too. */
+const NEW_MESSAGES_BAR_IN_POST = 80;
+
 /** Above a message that's jumped to and doesn't fit in the middle. */
 const JUMP_PADDING = 16;
 
 interface MessageScrollOptions {
   channelId: string;
+
+  /** Whether it's a post in a forum. */
+  isPost: boolean;
+
   history: History;
   loader: HistoryLoader;
   jump: Jump | null;
 
-  /** Whether there's a line above the first new message. */
-  hasUnread: boolean;
+  /** There's a line above this one. */
+  firstUnreadId: string | null;
 }
 
 /** Decides where the messages are scrolled to, and loads more of them when that's close to an end. */
-export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }: MessageScrollOptions) => {
+export const useMessageScroll = ({ channelId, isPost, history, loader, jump, firstUnreadId }: MessageScrollOptions) => {
   const view = useRenderWindow();
+  const barHeight = isPost ? NEW_MESSAGES_BAR_IN_POST : NEW_MESSAGES_BAR;
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
 
   // Not until the messages are there, since the channel is marked as read when it's true.
@@ -50,6 +59,9 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
 
   /** Requested is when the newest messages weren't loaded. */
   const goingToEnd = useRef<'no' | 'yes' | 'requested'>('no');
+
+  /** Only for threads that don't open at the end. */
+  const threadStart = useRef<ThreadStart | null>(null);
 
   /** What was shown after the last render. */
   const shown = useRef<History>(history);
@@ -135,7 +147,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
 
     if (element) {
       const isExact = current.kind === 'exact';
-      const isAnimated = isPositioned.current && !reducedMotion.enabled;
+      const isAnimated = isPositioned.current && !current.isInstant && !reducedMotion.enabled;
 
       // Other messages took the place of what was in view, so it comes from the side where that was.
       if (isAnimated && wasRequested) {
@@ -145,7 +157,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
       keeper.scrollToElement({
         element,
         align: isExact ? 'middle' : 'top',
-        padding: isExact ? JUMP_PADDING : NEW_MESSAGES_BAR,
+        padding: isExact ? JUMP_PADDING : barHeight,
         isAnimated,
       });
     }
@@ -156,9 +168,14 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
   const goToStart = () => {
     const saved = getSavedPosition(channelId);
     const element = saved && getMessageElement(view.document, channelId, saved.messageId);
+    const firstUnread = firstUnreadId && getMessageElement(view.document, channelId, firstUnreadId);
 
-    if (elements.unreadDivider) {
-      keeper.scrollToElement({ element: elements.unreadDivider, align: 'top', padding: NEW_MESSAGES_BAR });
+    if (threadStart.current?.place === 'top') {
+      keeper.scrollToStart();
+    } else if (threadStart.current && firstUnread) {
+      keeper.scrollToElement({ element: firstUnread, align: 'middle', padding: barHeight });
+    } else if (elements.unreadDivider) {
+      keeper.scrollToElement({ element: elements.unreadDivider, align: 'top', padding: barHeight });
     } else if (saved && element) {
       keeper.scrollToElement({ element, align: 'top', padding: saved.offset });
     } else {
@@ -168,6 +185,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
 
   const loadStart = () => {
     const position = getPosition();
+    const start = isPositioned.current || getSavedPosition(channelId) ? null : getThreadStart(channelId);
 
     if (jump && jump.key !== handledJump.current) {
       requestedJump.current = jump.key;
@@ -175,6 +193,9 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
     } else if (position) {
       // After a reconnect, there can be a gap between what's in view and the newest messages.
       loader.loadAround(position.messageId);
+    } else if (start) {
+      threadStart.current = start;
+      loader.loadStart(start.messageId);
     } else {
       loader.loadLatest();
     }
@@ -235,7 +256,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
       handleNewPage();
     }
 
-    pages.handleRender(history, hasUnread);
+    pages.handleRender(history, firstUnreadId !== null);
     shown.current = history;
 
     trim();

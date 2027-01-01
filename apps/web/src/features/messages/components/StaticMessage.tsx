@@ -10,6 +10,7 @@ import { toggleReaction } from '@/features/messages/lib/messageActions';
 import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { AddReactionButton } from './AddReactionButton';
@@ -45,7 +46,9 @@ export const StaticMessage = ({
   renderMarkdown = renderMessageMarkdown,
   children,
 }: StaticMessageProps) => {
-  const guildId = useChannel(message.channel_id)?.guild_id ?? null;
+  const channel = useChannel(message.channel_id);
+  const isPost = useIsPost(channel);
+  const guildId = channel?.guild_id ?? null;
   const shown = useShownMessage(message, guildId);
   const resolvers = useRowResolvers(message, guildId);
 
@@ -55,6 +58,7 @@ export const StaticMessage = ({
     <MessageView
       message={hasReactions ? shown : { ...shown, reactions: [] }}
       resolvers={resolvers}
+      isOriginalPoster={isPost && channel?.owner_id === message.author.id}
       thread={hasThread ? undefined : null}
       renderMarkdown={renderMarkdown}
       renderEmbedMarkdown={renderEmbedMarkdown}

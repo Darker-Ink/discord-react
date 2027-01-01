@@ -21,6 +21,8 @@ import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
 import { getChannelLink } from '@/shared/lib/routes';
 
+import { usePostItems } from './usePostItems';
+
 const { AllMessages, OnlyMentions, Nothing } = ThreadMemberFlags;
 
 const FLAGS = [
@@ -72,6 +74,7 @@ export const useThreadItems = (thread: Channel) => {
   const { id, type, member, owner_id: ownerId, guild_id: guildId = '', thread_metadata: metadata } = thread;
   const { can } = usePermissions(id);
   const isPost = useIsPost(thread);
+  const postItems = usePostItems(thread);
   const labels = isPost ? POST_LABELS : THREAD_LABELS;
   const isOwner = useCurrentUser()?.id === ownerId;
   const isDeveloper = useDeveloperMode();
@@ -97,6 +100,7 @@ export const useThreadItems = (thread: Channel) => {
   ));
 
   return {
+    ...postItems,
     notificationOptions,
 
     join: !member && <MenuItem id="join" label={intl.string(labels.join)} action={() => void joinThread(id)} />,

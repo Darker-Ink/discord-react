@@ -146,6 +146,8 @@ export interface MessageProps {
   addReactionButton?: ReactNode;
   /** After the author's name and role icon. */
   authorBadge?: ReactNode;
+  /** The author started the forum post that the message is in. */
+  isOriginalPoster?: boolean;
   /** The viewer's id: highlights the message when it mentions them. */
   currentUserId?: string;
   /** Whether the message pings the viewer. Without it, `currentUserId` is looked up in the mentions. */
@@ -350,6 +352,7 @@ const MessageBody = ({
   interactionError,
   onClickReply,
   authorBadge,
+  isOriginalPoster,
   onReactionClick,
   renderReaction,
   areReactionsReadOnly,
@@ -488,6 +491,7 @@ const MessageBody = ({
               message={message}
               author={author}
               authorBadge={authorBadge}
+              isOriginalPoster={isOriginalPoster}
               compact={compact}
               hideTimestamp={hideTimestamp}
               showTimestampOnHover={!isGroupStart && compact && !isReply}

@@ -1,0 +1,36 @@
+.typing {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Over the edge of the last avatar. */
+.dots {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 16px;
+  margin-inline-start: 4px;
+  border: 3px solid var(--background-base-low);
+  border-radius: var(--radius-md);
+  background-color: var(--background-base-lowest);
+}
+
+.text {
+  min-width: 0;
+  margin-inline-start: 4px;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text strong {
+  color: var(--text-default);
+  font-weight: var(--font-weight-semibold);
+}

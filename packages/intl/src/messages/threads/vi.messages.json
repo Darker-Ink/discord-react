@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Chủ Đề",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Đã tạo chủ đề",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Tiêu đề của chủ đề",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Chủ đề đã bị khóa. Chỉ điều phối viên mới có thể gửi tin nhắn.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Chủ đề này đã bị khóa và đóng lại. Chỉ điều phối viên mới có thể mở lại.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Mọi người đều có thể mời",
   "THREAD_NAME": "Tên Chủ Đề",
   "THREAD_NAME_OPTIONAL": "Tên Chủ Đề (Không Bắt Buộc)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Máy chủ này đã đạt số lượng chủ đề thông báo đang hoạt động tối đa. Giải phóng dung lượng bằng cách lưu trữ một chủ đề.",
   "TOO_MANY_MEMBERS_MESSAGE": "Chủ đề này đã đạt số lượng thành viên tối đa có thể.",
-  "TOO_MANY_THREADS_MESSAGE": "Máy chủ này đã đạt số lượng chủ đề đang hoạt động tối đa. Giải phóng dung lượng bằng cách lưu trữ một chủ đề."
+  "TOO_MANY_THREADS_MESSAGE": "Máy chủ này đã đạt số lượng chủ đề đang hoạt động tối đa. Giải phóng dung lượng bằng cách lưu trữ một chủ đề.",
+  "UNARCHIVE": "Mở",
+  "UNLOCK": "Mở khóa"
 }

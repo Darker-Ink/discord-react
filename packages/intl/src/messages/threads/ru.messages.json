@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Ветки",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Ветка создана",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Заголовок ветки",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Эта ветка закрыта. Здесь могут оставлять сообщения только модераторы.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Эта ветка закрыта. Открыть её заново могут только модераторы.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Пригласить может кто угодно",
   "THREAD_NAME": "Название ветки",
   "THREAD_NAME_OPTIONAL": "Название ветки (необязательно)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "На сервере достигнуто максимальное количество веток с объявлениями. Заархивируйте часть из них.",
   "TOO_MANY_MEMBERS_MESSAGE": "Достигнуто максимальное количество участников ветки.",
-  "TOO_MANY_THREADS_MESSAGE": "На сервере достигнуто максимальное количество активных веток. Заархивируйте часть из них."
+  "TOO_MANY_THREADS_MESSAGE": "На сервере достигнуто максимальное количество активных веток. Заархивируйте часть из них.",
+  "UNARCHIVE": "Открыть",
+  "UNLOCK": "Открыть"
 }

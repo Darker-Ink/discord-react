@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Trådar",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Tråd skapad",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Trådrubrik",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Den här tråden är låst. Endast moderatorer kan skicka meddelanden.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Den här tråden är stängd och låst. Endast moderatorer kan öppna den igen.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Vem som helst kan bjuda in",
   "THREAD_NAME": "Trådnamn",
   "THREAD_NAME_OPTIONAL": "Trådnamn (valfritt)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Denna server har maximalt antal aktiva meddelandetrådar. Frigör utrymme genom att arkivera trådar.",
   "TOO_MANY_MEMBERS_MESSAGE": "Denna tråd har maximalt antal medlemmar.",
-  "TOO_MANY_THREADS_MESSAGE": "Denna server har maximalt antal aktiva trådar. Frigör utrymme genom att arkivera trådar."
+  "TOO_MANY_THREADS_MESSAGE": "Denna server har maximalt antal aktiva trådar. Frigör utrymme genom att arkivera trådar.",
+  "UNARCHIVE": "Öppna",
+  "UNLOCK": "Lås upp"
 }

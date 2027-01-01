@@ -7,8 +7,13 @@ const SYMBOLS: Partial<Record<ChannelType, string>> = {
   [ChannelType.GuildAnnouncement]: '#',
 };
 
-export const getPlaceholder = (channel: Channel, name: string) => {
+export const getPlaceholder = (channel: Channel, name: string, isPost: boolean) => {
   const target = isThread(channel) ? `"${name}"` : `${SYMBOLS[channel.type] ?? ''}${name}`;
+
+  if (isPost) {
+    return intl.formatToPlainString(t.FORUM_POST_TEXTAREA_PLACEHOLDER, { channel: target });
+  }
+
   const text = channel.type === ChannelType.DM ? t.DM_TEXTAREA_PLACEHOLDER : t.TEXTAREA_PLACEHOLDER;
 
   return intl.formatToPlainString(text, { channel: target });

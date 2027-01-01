@@ -172,6 +172,8 @@ export interface ForumPostProps extends ForumPostDataProps {
   onClick?: (event: MouseEvent<HTMLElement>, thread: APIThreadChannel) => void;
   onContextMenu?: (event: MouseEvent<HTMLElement>, thread: APIThreadChannel) => void;
   /** Reacting to the first message from the card; the forum's default reaction only shows with it. */
+  /** Who is writing in the post, in place of the time of its last activity. */
+  typing?: ReactNode;
   onReactionClick?: ReactionsProps['onReactionClick'];
   /** The first message's author is blocked or ignored by the viewer. */
   isBlocked?: boolean;
@@ -198,6 +200,7 @@ export const ForumPost = memo(
     containerWidth,
     onClick,
     onContextMenu,
+    typing,
     onReactionClick,
     isBlocked = false,
     isIgnored = false,
@@ -299,7 +302,7 @@ export const ForumPost = memo(
               )}
               <ForumPostMessageCount thread={thread} iconSize={14} unreadCount={unreadCount} />
               <span className={styles.bullet}>•</span>
-              <ForumPostActivity thread={thread} sortOrder={order} now={now} />
+              {typing ?? <ForumPostActivity thread={thread} sortOrder={order} now={now} />}
             </div>
           </FocusBlock>
         </div>

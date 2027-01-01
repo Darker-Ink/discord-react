@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Fils",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Fil créé",
   "THREAD_HEADER_BAR_A11Y_LABEL": "En-tête du fil",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Ce fil a été verrouillé. Seuls les modérateurs peuvent y envoyer des messages.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Ce fil a été fermé et verrouillé. Seuls les modérateurs peuvent le rouvrir.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Tout le monde peut inviter",
   "THREAD_NAME": "Nom du fil",
   "THREAD_NAME_OPTIONAL": "Nom du fil (facultatif)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Ce serveur a atteint le nombre maximum de fils d'annonces actifs. Fais de la place en archivant un fil.",
   "TOO_MANY_MEMBERS_MESSAGE": "Ce fil a atteint le nombre maximal de membres possibles.",
-  "TOO_MANY_THREADS_MESSAGE": "Ce serveur a atteint le nombre maximum de fils actifs. Fais de la place en archivant un fil."
+  "TOO_MANY_THREADS_MESSAGE": "Ce serveur a atteint le nombre maximum de fils actifs. Fais de la place en archivant un fil.",
+  "UNARCHIVE": "Ouvrir",
+  "UNLOCK": "Déverrouiller"
 }

@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "스레드",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "스레드 만들기",
   "THREAD_HEADER_BAR_A11Y_LABEL": "스레드 헤더",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "이 스레드는 잠긴 상태예요. 운영자만 메시지를 보낼 수 있어요.",
+  "THREAD_HEADER_NOTICE_LOCKED": "이 스레드는 잠긴 상태예요. 운영자만 다시 열 수 있어요.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "누구나 초대할 수 있어요",
   "THREAD_NAME": "스레드 이름",
   "THREAD_NAME_OPTIONAL": "스레드 이름(선택 사항)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "서버가 최대 활성 공지 스레드 수에 도달했어요. 스레드를 보관하면 여유 공간을 확보할 수 있어요.",
   "TOO_MANY_MEMBERS_MESSAGE": "스레드가 최대 멤버 수에 도달했어요.",
-  "TOO_MANY_THREADS_MESSAGE": "서버가 최대 활성 스레드 수에 도달했어요. 스레드를 보관하면 여유 공간을 확보할 수 있어요."
+  "TOO_MANY_THREADS_MESSAGE": "서버가 최대 활성 스레드 수에 도달했어요. 스레드를 보관하면 여유 공간을 확보할 수 있어요.",
+  "UNARCHIVE": "열기",
+  "UNLOCK": "잠금 해제"
 }

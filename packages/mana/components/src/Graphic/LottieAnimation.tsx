@@ -9,7 +9,8 @@ export interface LottieAnimationProps {
   // Loads the animation: its JSON, or a module whose string default export is a URL to it.
   importData: () => Promise<unknown>;
   className?: string;
-  loop?: boolean;
+  // `true` goes on forever, a number is how often it repeats.
+  loop?: boolean | number;
   autoplay?: boolean;
   // Start playing after this many ms instead of right away.
   delay?: number;

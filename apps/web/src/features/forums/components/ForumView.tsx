@@ -17,7 +17,7 @@ import { useForumPosts } from '@/features/forums/hooks/useForumPosts';
 import { usePostForm } from '@/features/forums/hooks/usePostForm';
 import { usePostSearch } from '@/features/forums/hooks/usePostSearch';
 import { useVisiblePosts } from '@/features/forums/hooks/useVisiblePosts';
-import { useWidth } from '@/features/forums/hooks/useWidth';
+import { useWidth } from '@/shared/hooks/useWidth';
 import { useReading } from '@/features/messages/hooks/useReading';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';

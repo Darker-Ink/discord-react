@@ -29,10 +29,24 @@ export interface HiddenItem {
   messages: MessageItem[];
 }
 
-export type StreamItem = MessageItem | DividerItem | HiddenItem;
+/** The reactions and buttons of a post, below its first message. */
+export interface PostActionsItem {
+  type: 'post-actions';
+  key: string;
+}
+
+export type StreamItem = MessageItem | DividerItem | HiddenItem | PostActionsItem;
+
+const POST_ACTIONS: PostActionsItem = { type: 'post-actions', key: 'post-actions' };
 
 interface StreamOptions {
   viewerId: string;
+
+  /** The post in a forum that the messages are in. */
+  postId: string | null;
+
+  /** All messages before these are loaded too. */
+  isComplete: boolean;
 
   /** The channel is connected to a game. */
   isLinked: boolean;
@@ -64,7 +78,7 @@ const addMessage = (items: StreamItem[], item: MessageItem, reason: HiddenReason
 /** Everything between the start and the end of the loaded messages, oldest first. */
 export const buildStream = (
   messages: Message[],
-  { viewerId, isLinked, firstUnreadId, formatDay, getHiddenReason }: StreamOptions,
+  { viewerId, postId, isComplete, isLinked, firstUnreadId, formatDay, getHiddenReason }: StreamOptions,
 ): StreamItem[] => {
   const items: StreamItem[] = [];
 
@@ -74,11 +88,17 @@ export const buildStream = (
   let previousDay: string | null = null;
   let previousReason: HiddenReason | null = null;
 
+  // Its first message was deleted.
+  if (postId && isComplete && messages.at(0)?.id !== postId) {
+    items.push(POST_ACTIONS);
+  }
+
   for (const message of messages) {
     const day = formatDay(message.timestamp);
     const reason = getHiddenReason(message);
     const isNewDay = day !== previousDay;
-    const isUnread = message.id === firstUnreadId;
+    const isPost = message.id === postId;
+    const isUnread = message.id === firstUnreadId && !isPost;
     const hasDivider = isNewDay || isUnread;
     const isAfterHidden = reason !== previousReason;
 
@@ -99,6 +119,11 @@ export const buildStream = (
 
     if (isGroupStart) {
       groupStart = message;
+    }
+
+    if (isPost) {
+      items.push(POST_ACTIONS);
+      groupStart = null;
     }
 
     previousDay = day;

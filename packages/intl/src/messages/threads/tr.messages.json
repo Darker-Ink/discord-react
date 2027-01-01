@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Alt Başlıklar",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Alt başlık oluşturuldu",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Alt başlık üstbilgisi",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Bu alt başlık kilitlendi. Yalnızca moderatörler mesaj gönderebilir.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Bu alt başlık kapatıldı ve kilitlendi. Yalnızca moderatörler tekrar açabilir.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Herkes davet edebilir",
   "THREAD_NAME": "Alt Başlık Adı",
   "THREAD_NAME_OPTIONAL": "Alt Başlık Adı (İsteğe Bağlı)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Bu sunucu maksimum aktif duyuru alt başlığı sayısına ulaştı. Bir alt başlığı arşivleyerek yer aç.",
   "TOO_MANY_MEMBERS_MESSAGE": "Bu alt başlık, mümkün olan maksimum üye sayısına ulaştı.",
-  "TOO_MANY_THREADS_MESSAGE": "Bu sunucu maksimum aktif alt başlık sayısına ulaştı. Bir alt başlığı arşivleyerek yer aç."
+  "TOO_MANY_THREADS_MESSAGE": "Bu sunucu maksimum aktif alt başlık sayısına ulaştı. Bir alt başlığı arşivleyerek yer aç.",
+  "UNARCHIVE": "Açık",
+  "UNLOCK": "Aç"
 }

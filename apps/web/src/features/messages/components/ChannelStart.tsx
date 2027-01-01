@@ -4,7 +4,9 @@ import { channelModals } from '@/features/channels';
 import { openChannelSettings } from '@/features/channel-settings';
 import { useIsDefaultChannel } from '@/features/messages/hooks/useIsDefaultChannel';
 import { useGuild, useUser } from '@/shared/hooks/useEntities';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { usePermissions } from '@/shared/hooks/usePermissions';
+import { PostStart } from './PostStart';
 import { PrivateChannelStart } from './PrivateChannelStart';
 import { ServerStart } from './ServerStart';
 import { ThreadOwner } from './ThreadOwner';
@@ -43,8 +45,14 @@ const ServerChannelStart = ({ channel }: { channel: Channel }) => {
 
 /** Above the first message of a channel. */
 export const ChannelStart = ({ channel }: { channel: Channel }) => {
+  const isPost = useIsPost(channel);
+
   if (isPrivateChannel(channel)) {
     return <PrivateChannelStart channel={channel} />;
+  }
+
+  if (isPost) {
+    return <PostStart post={channel} />;
   }
 
   if (isThread(channel)) {

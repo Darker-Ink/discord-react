@@ -1,6 +1,7 @@
 import type { Channel } from '@discord/core';
 import { HeaderBar } from 'discord-mana';
 import { useLocation } from 'wouter';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { getChannelPath } from '@/shared/lib/routes';
 import { ChannelTypeIcon } from './ChannelTypeIcon';
@@ -8,6 +9,7 @@ import { ChannelTypeIcon } from './ChannelTypeIcon';
 /** The channel that the thread is in goes first. */
 export const ThreadTitle = ({ channel: thread }: { channel: Channel }) => {
   const parent = useChannel(thread.parent_id);
+  const isPost = useIsPost(thread);
   const [, navigate] = useLocation();
 
   return (
@@ -24,7 +26,7 @@ export const ThreadTitle = ({ channel: thread }: { channel: Channel }) => {
         </>
       )}
 
-      <ChannelTypeIcon channel={thread} />
+      {!isPost && <ChannelTypeIcon channel={thread} />}
       <HeaderBar.Title>{thread.name}</HeaderBar.Title>
     </>
   );

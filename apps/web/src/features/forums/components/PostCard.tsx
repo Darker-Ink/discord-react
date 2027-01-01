@@ -9,6 +9,7 @@ import {
 } from 'discord-mana';
 import { memo, type MouseEvent, type Ref } from 'react';
 import { ThreadMenu } from '@/features/channel-list';
+import { useTypists } from '@/features/composer';
 import { useThreadPanel } from '@/features/threads';
 import { useForumOptions } from '@/features/forums/hooks/useForumOptions';
 import { usePostReadState } from '@/features/forums/hooks/usePostReadState';
@@ -25,6 +26,7 @@ import { useChannel } from '@/shared/hooks/useEntities';
 import { useResolvers } from '@/shared/hooks/useResolvers';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import styles from './PostCard.module.css';
+import { PostTyping } from './PostTyping';
 import { PostTitle } from './PostTitle';
 
 interface PostCardProps {
@@ -59,6 +61,7 @@ const Card = ({ forum, post, message, hiddenReason, width, query = '', onReactio
   const readState = usePostReadState(post);
   const thread = useThreadDetails(post);
   const panel = useThreadPanel(forum.id);
+  const typists = useTypists(post);
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <ThreadMenu thread={post} onClose={onClose} />
@@ -84,7 +87,12 @@ const Card = ({ forum, post, message, hiddenReason, width, query = '', onReactio
       {layout === ForumLayout.GRID ? (
         <ForumPostGridCard {...shared} width={width} />
       ) : (
-        <ForumPost {...shared} sortOrder={sortOrder} containerWidth={width} />
+        <ForumPost
+          {...shared}
+          sortOrder={sortOrder}
+          containerWidth={width}
+          typing={typists.length > 0 ? <PostTyping typists={typists} /> : undefined}
+        />
       )}
 
       {contextMenu}

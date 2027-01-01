@@ -222,6 +222,8 @@ export interface MessageHeaderProps {
   ariaDescribedBy?: string;
   /** After the author's name and role icon. */
   authorBadge?: ReactNode;
+  /** The author started the forum post that the message is in. */
+  isOriginalPoster?: boolean;
   onClickUsername?: MouseEventHandler<HTMLElement>;
   onClickAvatar?: MouseEventHandler<HTMLImageElement>;
   onContextMenu?: MouseEventHandler<HTMLElement>;
@@ -266,6 +268,7 @@ export const MessageHeader = memo(
     hideTimestamp,
     ariaDescribedBy,
     authorBadge,
+    isOriginalPoster = false,
     onClickUsername,
     onClickAvatar,
     onContextMenu,
@@ -296,7 +299,7 @@ export const MessageHeader = memo(
             size: AVATAR_SIZE * DECORATION_TO_AVATAR_RATIO,
           })
         : null;
-    const tagType = getBotTagType(message);
+    const tagType = getBotTagType(message) ?? (isOriginalPoster ? BotTagTypes.ORIGINAL_POSTER : null);
     const systemTag =
       tagType != null ? (
         <BotTag

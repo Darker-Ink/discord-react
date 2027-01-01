@@ -35,3 +35,7 @@
 .empty::after {
   height: 36px;
 }
+
+.onlyPost::after {
+  height: 32px;
+}

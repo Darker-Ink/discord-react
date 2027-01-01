@@ -1,0 +1,66 @@
+.reactions {
+  display: flex;
+  align-items: center;
+  margin-inline-end: 20px;
+}
+
+/* Both have space for a next row under them. */
+.suggested,
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: -8px;
+  padding-top: 1px;
+  padding-bottom: 6px;
+}
+
+.suggested {
+  flex: 1 0 auto;
+}
+
+.list {
+  flex: 0 1 auto;
+}
+
+/* Looks like a secondary button. */
+.add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  min-width: 32px;
+  height: 24px;
+  margin: 0 2px;
+  padding: 2px 0;
+  border: 1px solid var(--control-secondary-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--control-secondary-background-default);
+  color: var(--control-secondary-text-default);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.withText {
+  padding: 2px 8px;
+}
+
+.add:hover {
+  border-color: var(--control-secondary-border-hover);
+  background: var(--control-secondary-background-hover);
+  color: var(--control-secondary-text-hover);
+}
+
+.add:active {
+  border-color: var(--control-secondary-border-active);
+  background: var(--control-secondary-background-active);
+  color: var(--control-secondary-text-active);
+}
+
+.add svg {
+  width: 18px;
+  height: 18px;
+}

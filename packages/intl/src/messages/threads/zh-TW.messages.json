@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "討論串",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "已建立討論串",
   "THREAD_HEADER_BAR_A11Y_LABEL": "討論串表頭",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "此討論串已鎖定，僅有版主可以傳送訊息。",
+  "THREAD_HEADER_NOTICE_LOCKED": "此討論串已關閉且鎖定，只有版主可以重新公開。",
   "THREAD_INVITABLE_TOGGLE_LABEL": "任何人皆可邀請",
   "THREAD_NAME": "討論串名稱",
   "THREAD_NAME_OPTIONAL": "討論串名稱 (選填)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "此伺服器進行中的公告討論串已達到數量上限。請存檔討論串以釋放空間。",
   "TOO_MANY_MEMBERS_MESSAGE": "此討論串的成員數已達到上限。",
-  "TOO_MANY_THREADS_MESSAGE": "此伺服器進行中的討論串已達到數量上限。請存檔討論串以釋放空間。"
+  "TOO_MANY_THREADS_MESSAGE": "此伺服器進行中的討論串已達到數量上限。請存檔討論串以釋放空間。",
+  "UNARCHIVE": "開啟",
+  "UNLOCK": "解除鎖定"
 }

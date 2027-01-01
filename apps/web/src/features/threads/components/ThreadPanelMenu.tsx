@@ -43,7 +43,11 @@ export const ThreadPanelMenu = ({ thread, onClose }: ThreadPanelMenuProps) => {
         {items.notifications}
       </MenuGroup>
 
-      <MenuGroup>{items.edit}</MenuGroup>
+      <MenuGroup>
+        {items.edit}
+        {items.pin}
+        {items.tags}
+      </MenuGroup>
 
       <MenuGroup>
         <MenuItem id="search" label={intl.string(t.SEARCH)} icon={WindowLaunchIcon} action={openSearch} />

@@ -17,6 +17,7 @@ import {
   useCommandFinds,
   useCommands,
 } from '@/features/commands';
+import { useCanCreateThreads } from '@/features/threads/hooks/useThreadPrivacy';
 import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
@@ -41,6 +42,7 @@ import { runTextCommand } from '@/features/composer/lib/textCommands';
 import { addUploads, explainUploadProblem, getOutgoingFiles } from '@/features/composer/lib/uploads';
 import { TaskBar } from '@/features/server-guide/components/tasks/TaskBar';
 import { messageModals } from '@/features/message-modals';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
@@ -86,7 +88,12 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
 
   const commands = useCommands(channel, { text: draft, isReplying: !!reply });
   const shownButtons = useShownButtons(channel);
-  const placeholder = getPlaceholder(channel, useChannelName(channel));
+  const canCreateThreads = useCanCreateThreads(channel);
+
+  // There's nothing else in it for people who can't write.
+  const hasAttachMenu = !isDisabled || canCreateThreads;
+
+  const placeholder = getPlaceholder(channel, useChannelName(channel), useIsPost(channel));
 
   const { askAboutWarning, warningPopout } = useContentWarning(containerRef);
 
@@ -307,9 +314,9 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
             <AttachedSticker listId={id} />
           </>
         }
-        renderAttachButton={(className) => (
-          <AttachMenu channel={channel} isDisabled={isDisabled} className={className} />
-        )}
+        renderAttachButton={(className) =>
+          hasAttachMenu && <AttachMenu channel={channel} isDisabled={isDisabled} className={className} />
+        }
         onPaste={onPaste}
         onChange={onChange}
         onSubmit={onSubmit}

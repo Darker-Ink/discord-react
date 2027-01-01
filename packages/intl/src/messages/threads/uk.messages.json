@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Гілки",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Гілку створено",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Заголовок гілки",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Ця гілка закрита. Тут можуть залишати повідомлення лише модератори.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Ця гілка закрита. Відкрити її знову можуть тільки модератори.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Усі можуть запрошувати",
   "THREAD_NAME": "Назва гілки",
   "THREAD_NAME_OPTIONAL": "Назва гілки (необов'язково)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "На цьому сервері максимальна кількість активних гілок з оголошеннями. Заархівуй гілку, щоби звільнити місце.",
   "TOO_MANY_MEMBERS_MESSAGE": "У цій гілці максимальна кількість учасників.",
-  "TOO_MANY_THREADS_MESSAGE": "На цьому сервері максимальна кількість активних гілок. Заархівуй гілку, щоби звільнити місце."
+  "TOO_MANY_THREADS_MESSAGE": "На цьому сервері максимальна кількість активних гілок. Заархівуй гілку, щоби звільнити місце.",
+  "UNARCHIVE": "Відкрити",
+  "UNLOCK": "Отримати"
 }

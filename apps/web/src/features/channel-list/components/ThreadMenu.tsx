@@ -42,6 +42,7 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         {items.archive}
         {items.lock}
         {items.edit}
+        {items.tags}
         {items.copyLink}
       </MenuGroup>
 
@@ -50,7 +51,11 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         {items.notifications}
       </MenuGroup>
 
-      <MenuGroup>{items.remove}</MenuGroup>
+      <MenuGroup>
+        {items.pin}
+        {items.remove}
+      </MenuGroup>
+
       <MenuGroup>{items.leave}</MenuGroup>
       <MenuGroup>{items.copyId}</MenuGroup>
     </Menu>

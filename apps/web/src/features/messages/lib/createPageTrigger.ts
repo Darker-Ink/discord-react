@@ -5,7 +5,7 @@ import type { ScrollElements } from './createScrollElements';
 /** More messages start loading this far before the user gets to where they end. */
 export const LOAD_DISTANCE = 500;
 
-/** While there's a line for new messages, older ones wait until their placeholder is in view: they'd move the line up. */
+/** A channel with new messages opens at their line. Older ones would move it up, so they wait for the user to scroll. */
 const UNREAD_LOAD_DISTANCE = -18;
 
 /** A page that's less high than this has nothing to see, like when all of it is hidden. */
@@ -17,6 +17,7 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
   let shown: History | null = null;
 
   let hasUnread = false;
+  let hasScrolled = false;
 
   /** Of everything that scrolls, when a page was requested. */
   let heightBefore: number | null = null;
@@ -38,7 +39,7 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
     const fromStart = scrollTop - (elements.topPlaceholder?.offsetHeight ?? 0);
     const fromEnd = scrollHeight - offsetHeight - scrollTop - (elements.bottomPlaceholder?.offsetHeight ?? 0);
 
-    const startDistance = hasUnread ? UNREAD_LOAD_DISTANCE : LOAD_DISTANCE;
+    const startDistance = hasUnread && !hasScrolled ? UNREAD_LOAD_DISTANCE : LOAD_DISTANCE;
 
     const isLoading =
       (fromStart < startDistance && loader.loadOlder()) || (fromEnd < LOAD_DISTANCE && loader.loadNewer());
@@ -69,6 +70,7 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
     },
 
     handleUserScroll: () => {
+      hasScrolled = true;
       waitsForUser = false;
     },
 

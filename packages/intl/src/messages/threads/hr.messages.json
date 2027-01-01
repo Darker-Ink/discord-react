@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Niti",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Nit je izrađena",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Zaglavlje niti",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Ova je nit zaključana. Samo moderatori mogu slati poruke.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Ova je nit zatvorena i zaključana. Samo je moderatori mogu ponovno otvoriti.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Svatko može pozvati",
   "THREAD_NAME": "Naziv niti",
   "THREAD_NAME_OPTIONAL": "Naziv niti (neobavezno)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Ovaj je server dosegao maksimalan broj aktivnih niti za najave. Oslobodi prostor arhiviranjem niti.",
   "TOO_MANY_MEMBERS_MESSAGE": "Ova je nit dosegla najveći mogući broj članova.",
-  "TOO_MANY_THREADS_MESSAGE": "Ovaj je server dosegao maksimalan broj aktivnih niti. Oslobodi prostor arhiviranjem niti."
+  "TOO_MANY_THREADS_MESSAGE": "Ovaj je server dosegao maksimalan broj aktivnih niti. Oslobodi prostor arhiviranjem niti.",
+  "UNARCHIVE": "Otvori",
+  "UNLOCK": "Otključaj"
 }

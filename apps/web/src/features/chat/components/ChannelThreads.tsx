@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { isForum, type Channel } from '@discord/core';
 import { NewThread, ThreadPanelFrame, useThreadPanel } from '@/features/threads';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { ThreadPanel } from './ThreadPanel';
@@ -18,7 +18,7 @@ export const ChannelThreads = ({ channel }: { channel: Channel }) => {
 
   return (
     thread && (
-      <ThreadPanelFrame>
+      <ThreadPanelFrame kind={isForum(channel) ? 'post' : 'thread'}>
         <ThreadPanel key={thread.id} thread={thread} />
       </ThreadPanelFrame>
     )

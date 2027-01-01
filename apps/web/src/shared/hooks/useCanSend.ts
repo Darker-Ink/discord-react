@@ -9,7 +9,5 @@ export const useCanSend = (channel: Channel) => {
     return can(Permissions.SendMessages);
   }
 
-  const isLocked = channel.thread_metadata?.locked && channel.thread_metadata.archived;
-
-  return can(Permissions.SendMessagesInThreads) && (!isLocked || can(Permissions.ManageThreads));
+  return can(Permissions.SendMessagesInThreads) && (!channel.thread_metadata?.locked || can(Permissions.ManageThreads));
 };

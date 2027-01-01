@@ -6,15 +6,32 @@ import { useRef } from 'react';
 import styles from './AddReactionButton.module.css';
 import { ReactionPicker } from './ReactionPicker';
 
+interface AddReactionButtonProps {
+  message: Message;
+
+  /** Where the picker opens. */
+  position?: 'left' | 'right';
+
+  className?: string;
+
+  /** After the icon. */
+  text?: string;
+}
+
 /** After the reactions of a message. */
-export const AddReactionButton = ({ message }: { message: Message }) => {
+export const AddReactionButton = ({
+  message,
+  position = 'left',
+  className = styles.button,
+  text,
+}: AddReactionButtonProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
   return (
     <Popout
       targetElementRef={ref}
-      position="left"
-      align="bottom"
+      position={position}
+      align={position === 'left' ? 'bottom' : 'top'}
       animation={Popout.Animation.FADE}
       clickTrap
       renderPopout={({ closePopout }) => <ReactionPicker message={message} onClose={closePopout} />}
@@ -25,9 +42,10 @@ export const AddReactionButton = ({ message }: { message: Message }) => {
             {...props}
             innerRef={ref}
             aria-label={intl.string(t.ADD_REACTION)}
-            className={clsx(styles.button, isShown && styles.open)}
+            className={clsx(className, isShown && styles.open)}
           >
             <ReactionIcon className={styles.icon} color="currentColor" />
+            {text}
           </Clickable>
         </Tooltip>
       )}

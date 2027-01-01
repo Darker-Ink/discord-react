@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Hilos",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Hilo creado",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Encabezado del hilo",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "El hilo está bloqueado. Solo los moderadores pueden enviar mensajes.",
+  "THREAD_HEADER_NOTICE_LOCKED": "El hilo está cerrado y bloqueado. Solo los moderadores pueden volver a abrirlo.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Todo el mundo puede invitar",
   "THREAD_NAME": "Nombre del hilo",
   "THREAD_NAME_OPTIONAL": "Nombre del hilo (opcional)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Este servidor ha alcanzado el número máximo de hilos de anuncios activos. Libera algo de espacio archivando un hilo.",
   "TOO_MANY_MEMBERS_MESSAGE": "Este hilo ha alcanzado el número máximo de miembros posible.",
-  "TOO_MANY_THREADS_MESSAGE": "Este servidor ha alcanzado el número máximo de hilos activos. Libera algo de espacio archivando un hilo."
+  "TOO_MANY_THREADS_MESSAGE": "Este servidor ha alcanzado el número máximo de hilos activos. Libera algo de espacio archivando un hilo.",
+  "UNARCHIVE": "Abrir",
+  "UNLOCK": "Desbloquear"
 }

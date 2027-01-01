@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Wątki",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Utworzono wątek",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Nagłówek wątku",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Ten wątek został zablokowany. Tylko moderatorzy mogą wysyłać wiadomości.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Ten wątek został zamknięty i zablokowany. Tylko moderatorzy mogą otworzyć go ponownie.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Każdy może zapraszać",
   "THREAD_NAME": "Nazwa wątku",
   "THREAD_NAME_OPTIONAL": "Nazwa wątku (opcjonalnie)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Osiągnięto maksymalną liczbę aktywnych wątków z ogłoszeniem na serwerze. Zwolnij miejsce, archiwizując wątek.",
   "TOO_MANY_MEMBERS_MESSAGE": "Osiągnięto maksymalną liczbę uczestników wątku.",
-  "TOO_MANY_THREADS_MESSAGE": "Osiągnięto maksymalną liczbę aktywnych wątków na serwerze. Zwolnij miejsce, archiwizując wątek."
+  "TOO_MANY_THREADS_MESSAGE": "Osiągnięto maksymalną liczbę aktywnych wątków na serwerze. Zwolnij miejsce, archiwizując wątek.",
+  "UNARCHIVE": "Otwórz",
+  "UNLOCK": "Odblokuj"
 }

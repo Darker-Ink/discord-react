@@ -1,0 +1,34 @@
+.start {
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-top: 16px;
+  border-radius: 50%;
+  background-color: var(--background-base-lower);
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  color: var(--text-strong);
+}
+
+.start .title {
+  font-weight: var(--font-weight-medium);
+  user-select: text;
+}
+
+.tags {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}

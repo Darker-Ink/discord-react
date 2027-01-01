@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Tópicos",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Tópico criado",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Cabeçalho do tópico",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Este tópico foi bloqueado. Apenas moderadores podem enviar mensagens.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Este tópico foi fechado e bloqueado. Apenas moderadores podem reabri-lo.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Qualquer um pode convidar",
   "THREAD_NAME": "Nome do tópico",
   "THREAD_NAME_OPTIONAL": "Nome do tópico (Opcional)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Este servidor atingiu o máximo de tópicos de anúncio ativos. Arquive alguns para liberar espaço.",
   "TOO_MANY_MEMBERS_MESSAGE": "Este tópico atingiu o número máximo de membros.",
-  "TOO_MANY_THREADS_MESSAGE": "Este servidor atingiu o máximo de tópicos ativos. Arquive alguns para liberar espaço."
+  "TOO_MANY_THREADS_MESSAGE": "Este servidor atingiu o máximo de tópicos ativos. Arquive alguns para liberar espaço.",
+  "UNARCHIVE": "Abrir",
+  "UNLOCK": "Desbloquear"
 }

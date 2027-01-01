@@ -1,6 +1,6 @@
 import { memo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Clickable, isThemeDark, useDecorations, useThemeContext } from '@discord-mana/components';
+import { Clickable, isThemeDark, Text, useDecorations, useThemeContext } from '@discord-mana/components';
 import { Emoji, type EmojiSize } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getMessageReactionsId } from './MessageHeader';
@@ -60,6 +60,12 @@ export interface ReactionsProps {
   renderReaction?: (reaction: MessageReaction, pill: ReactNode) => ReactNode;
   /** After the pills: the button that adds another reaction. */
   addButton?: ReactNode;
+  /** The most pills that fit. The rest is a number, which calls `onShowAll`. */
+  max?: number;
+  onShowAll?: () => void;
+  /** Sizes the pills with the chat's font scale (rem); `false` uses pixels, for toolbars. */
+  useChatFontScaling?: boolean;
+  className?: string;
 }
 
 export interface ReactionProps {
@@ -161,21 +167,43 @@ export const Reactions = ({
   readOnly = false,
   renderReaction,
   addButton,
+  max = Infinity,
+  onShowAll,
+  useChatFontScaling = true,
+  className,
 }: ReactionsProps) => {
+  const i18n = useMessageI18n();
+  const classes = useChatFontScaling ? chatStyles : fixedStyles;
   const reactions = getMessageReactions(message.reactions ?? []);
   if (reactions.length === 0) return null;
+  const hiddenCount = Math.max(0, reactions.length - Math.max(0, max));
   return (
-    <div className={chatStyles.reactions} role="group" id={getMessageReactionsId(message)}>
+    <div className={clsx(classes.reactions, className)} role="group" id={getMessageReactionsId(message)}>
       <div />
-      {reactions.map((reaction) => (
+      {reactions.slice(0, reactions.length - hiddenCount).map((reaction) => (
         <Reaction
           key={`${reaction.type === ReactionType.BURST ? 'burst:' : ''}${reaction.emoji.id ?? 0}:${reaction.emoji.name}`}
           reaction={reaction}
           readOnly={readOnly}
           onReactionClick={onReactionClick}
           renderReaction={renderReaction}
+          useChatFontScaling={useChatFontScaling}
         />
       ))}
+      {hiddenCount > 0 ? (
+        <Clickable
+          className={clsx(classes.reaction, classes.remainingReactions)}
+          aria-label={i18n.ADD_REACTION}
+          onClick={(event) => {
+            event.stopPropagation();
+            onShowAll?.();
+          }}
+        >
+          <Text className={classes.reactionInner} variant="body-sm/normal">
+            +{hiddenCount}
+          </Text>
+        </Clickable>
+      ) : null}
       {addButton}
     </div>
   );

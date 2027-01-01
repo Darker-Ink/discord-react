@@ -258,6 +258,7 @@ export const createScrollKeeper = ({ elements, isMessage, onEndChange, onArrive 
       }, isAnimated);
     },
 
+    scrollToStart: () => scrollTo(() => 0, false),
     scrollToEnd: (isAnimated = false) => scrollTo(() => Number.MAX_SAFE_INTEGER, isAnimated),
 
     /** Goes to one of the ends without an animation, to come from there. */

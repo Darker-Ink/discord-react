@@ -30,10 +30,14 @@
   "THREAD_BROWSER_TITLE": "Gondolatmenetek",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Gondolatmenet létrehozva",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Gondolatmenet fejléce",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Ezt a gondolatmenetet lezárták. Csak moderátorok küldhetnek üzeneteket.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Ezt a gondolatmenetet lezárták és zárolták. Csak moderátorok tudják ismét megnyitni.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Bárki küldhet meghívót",
   "THREAD_NAME": "Gondolatmenet neve",
   "THREAD_NAME_OPTIONAL": "Gondolatmenet neve (Nem kötelező)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "A szerver elérte a lehetséges aktív közlemény gondolatmenetek számának maximumát. Szabadíts fel helyet gondolatmenetek archiválásával.",
   "TOO_MANY_MEMBERS_MESSAGE": "A gondolatmenet elérte a lehetséges felhasználók számának maximumát.",
-  "TOO_MANY_THREADS_MESSAGE": "A szerver elérte a lehetséges aktív gondolatmenetek számának maximumát. Szabadíts fel helyet gondolatmenetek archiválásával."
+  "TOO_MANY_THREADS_MESSAGE": "A szerver elérte a lehetséges aktív gondolatmenetek számának maximumát. Szabadíts fel helyet gondolatmenetek archiválásával.",
+  "UNARCHIVE": "Megnyitás",
+  "UNLOCK": "Feloldás"
 }

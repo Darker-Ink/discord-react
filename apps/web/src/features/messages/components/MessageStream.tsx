@@ -1,23 +1,26 @@
-import { MessageType } from '@discord/core';
+import { MessageType, type Channel } from '@discord/core';
 import { MessageDivider } from 'discord-mana';
-import { memo, type Ref } from 'react';
+import { Fragment, memo, type Ref } from 'react';
 import type { Jump } from '@/features/messages/hooks/useJump';
 import type { StreamItem } from '@/features/messages/lib/buildStream';
 import { HiddenMessages } from './HiddenMessages';
 import { MessageRow } from './MessageRow';
+import { PostActions } from './PostActions';
+import { PostReplyStart } from './PostReplyStart';
 import { ThreadStarter } from './ThreadStarter';
 
 interface MessageStreamProps {
+  channel: Channel;
   items: StreamItem[];
   jump: Jump | null;
   unreadDividerRef: Ref<HTMLDivElement>;
 }
 
 /** The loaded messages with the lines between them. */
-export const MessageStream = memo(({ items, jump, unreadDividerRef }: MessageStreamProps) => {
-  const flashId = jump?.kind === 'exact' ? jump.messageId : null;
+export const MessageStream = memo(({ channel, items, jump, unreadDividerRef }: MessageStreamProps) => {
+  const flashId = jump?.kind === 'exact' && !jump.isQuiet ? jump.messageId : null;
 
-  return items.map((item) => {
+  return items.map((item, index) => {
     switch (item.type) {
       case 'divider':
         return (
@@ -29,6 +32,14 @@ export const MessageStream = memo(({ items, jump, unreadDividerRef }: MessageStr
           >
             {item.day}
           </MessageDivider>
+        );
+
+      case 'post-actions':
+        return (
+          <Fragment key={item.key}>
+            <PostActions post={channel} />
+            <PostReplyStart post={channel} isLast={index === items.length - 1} />
+          </Fragment>
         );
 
       case 'hidden':

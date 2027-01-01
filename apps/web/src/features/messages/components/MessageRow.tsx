@@ -83,8 +83,11 @@ const renderBody = (message: Message, isEditing: boolean) => {
 
 /** One message in the list, with everything that can be done with it. */
 export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowProps) => {
-  const { guildId, viewer, channelAbilities, isPage, jumpTo } = useMessageContext();
+  const { guildId, viewer, posterId, channelAbilities, isPage, jumpTo } = useMessageContext();
   const { id, channel_id: channelId, sendState, message_reference: reference } = message;
+
+  // Its reactions are below it, next to what can be done with the post.
+  const isPost = posterId !== null && id === channelId;
 
   const shown = useShownMessage(message, guildId);
   const resolvers = useRowResolvers(message, guildId, channelAbilities.canSend);
@@ -151,7 +154,8 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
     <>
       <MessageListItem message={message} onClick={onClick} onContextMenu={onContextMenu}>
         <MessageView
-          message={shown}
+          message={isPost ? { ...shown, reactions: [] } : shown}
+          isOriginalPoster={posterId === message.author.id}
           focusProps={{ ...itemProps, onKeyDown }}
           resolvers={resolvers}
           actions={actions}

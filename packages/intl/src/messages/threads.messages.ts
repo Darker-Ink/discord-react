@@ -35,6 +35,8 @@ export default defineMessages({
   THREAD_BROWSER_TITLE: 'Threads',
   THREAD_CREATED_A11Y_ANNOUNCEMENT: 'Thread created',
   THREAD_HEADER_BAR_A11Y_LABEL: 'Thread header',
+  THREAD_HEADER_NOTICE_ACTIVE_LOCKED: 'This thread has been locked. Only moderators can send messages.',
+  THREAD_HEADER_NOTICE_LOCKED: 'This thread has been closed and locked. Only moderators can reopen it.',
   THREAD_INVITABLE_TOGGLE_LABEL: 'Anyone can invite',
   THREAD_NAME: 'Thread Name',
   THREAD_NAME_OPTIONAL: 'Thread Name (Optional)',
@@ -43,4 +45,6 @@ export default defineMessages({
   TOO_MANY_MEMBERS_MESSAGE: 'This thread has reached the maximum possible number of members.',
   TOO_MANY_THREADS_MESSAGE:
     'This server has reached the maximum number of active threads. Free up space by archiving a thread.',
+  UNARCHIVE: 'Open',
+  UNLOCK: 'Unlock',
 });

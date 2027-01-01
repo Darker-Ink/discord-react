@@ -14,18 +14,22 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
   const canSend = useCanSend(channel);
   const isLocked = isThread(channel) && channel.thread_metadata?.locked === true && !can(Permissions.ManageThreads);
 
+  const isClosed = isLocked && channel.thread_metadata?.archived === true;
+
   const isTimedOut = useTimeoutEnd(channel) !== null;
   const isVisitor = isLurking(useGuild(channel.guild_id), useMember(channel.guild_id, useCurrentUser()?.id));
 
-  const canAddReactions = !isLocked && can(Permissions.AddReactions | Permissions.ReadMessageHistory);
-  const canUseReactions = !(isLocked && channel.thread_metadata?.archived) && !isTimedOut && !isVisitor;
+  const canJoinThreads = !isVisitor;
+
+  const canAddReactions = !isClosed && can(Permissions.AddReactions | Permissions.ReadMessageHistory);
+  const canUseReactions = !isClosed && !isTimedOut && !isVisitor;
   const canManageMessages = !isPrivate && !isLocked && can(Permissions.ManageMessages);
   const canPin = isPrivate || (!isLocked && can(Permissions.PinMessages));
 
   const { canBePublic: canStartThreads } = useThreadPrivacy(channel);
 
   return useMemo(
-    () => ({ canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads }),
-    [canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads],
+    () => ({ canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads, canJoinThreads }),
+    [canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads, canJoinThreads],
   );
 };

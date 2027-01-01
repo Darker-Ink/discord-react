@@ -9,6 +9,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 interface StreamHookOptions {
   history: History;
   viewerId: string;
+  postId: string | null;
   isLinked: boolean;
 
   /** The line for new messages goes above this one. */
@@ -16,10 +17,11 @@ interface StreamHookOptions {
 }
 
 /** Groups the messages and adds the lines between them. */
-export const useStream = ({ history, viewerId, isLinked, firstUnreadId }: StreamHookOptions) => {
+export const useStream = ({ history, viewerId, postId, isLinked, firstUnreadId }: StreamHookOptions) => {
   const relationships = useClientStore('relationships', (state) => state);
   const hidesBlocked = messageSettings.use('hidesBlocked');
-  const { messages, hasMoreAfter } = history;
+  const { messages, hasMoreAfter, hasMoreBefore, isLoaded } = history;
+  const isComplete = isLoaded && !hasMoreBefore;
 
   return useMemo(() => {
     // Ones that are being sent go under the newest message, so they wait until that's loaded.
@@ -31,10 +33,12 @@ export const useStream = ({ history, viewerId, isLinked, firstUnreadId }: Stream
 
     return buildStream(shown, {
       viewerId,
+      postId,
+      isComplete,
       isLinked,
       firstUnreadId: firstShownUnread ? firstShownUnread.id : null,
       formatDay: (timestamp) => formatDate(new Date(timestamp), 'LL'),
       getHiddenReason: (message) => getHiddenReason(relationships, message),
     });
-  }, [messages, hasMoreAfter, viewerId, isLinked, firstUnreadId, relationships, hidesBlocked]);
+  }, [messages, hasMoreAfter, viewerId, postId, isComplete, isLinked, firstUnreadId, relationships, hidesBlocked]);
 };

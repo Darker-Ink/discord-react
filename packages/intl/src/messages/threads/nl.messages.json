@@ -28,10 +28,13 @@
   "THREAD_BROWSER_STARTED_BY": "Begonnen door $[](authorHook)",
   "THREAD_CREATED_A11Y_ANNOUNCEMENT": "Thread gemaakt",
   "THREAD_HEADER_BAR_A11Y_LABEL": "Threadheader",
+  "THREAD_HEADER_NOTICE_ACTIVE_LOCKED": "Deze thread is gesloten. Alleen moderators kunnen berichten versturen.",
+  "THREAD_HEADER_NOTICE_LOCKED": "Deze thread is gesloten en vergrendeld. Alleen moderators kunnen hem weer heropenen.",
   "THREAD_INVITABLE_TOGGLE_LABEL": "Iedereen kan een uitnodiging versturen",
   "THREAD_NAME": "Threadnaam",
   "THREAD_NAME_OPTIONAL": "Thread-naam (optioneel)",
   "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Deze server heeft het maximale aantal actieve aankondigingsthreads bereikt. Maak ruimte vrij door een thread te archiveren.",
   "TOO_MANY_MEMBERS_MESSAGE": "Deze thread heeft het maximale aantal leden bereikt.",
-  "TOO_MANY_THREADS_MESSAGE": "Deze server heeft het maximale aantal actieve threads bereikt. Maak ruimte vrij door een thread te archiveren."
+  "TOO_MANY_THREADS_MESSAGE": "Deze server heeft het maximale aantal actieve threads bereikt. Maak ruimte vrij door een thread te archiveren.",
+  "UNLOCK": "Ontgrendelen"
 }
