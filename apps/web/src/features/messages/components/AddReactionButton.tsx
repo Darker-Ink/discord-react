@@ -1,4 +1,5 @@
 import type { Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Clickable, Popout, ReactionIcon, Tooltip } from 'discord-mana';
 import { useRef } from 'react';
@@ -19,11 +20,11 @@ export const AddReactionButton = ({ message }: { message: Message }) => {
       renderPopout={({ closePopout }) => <ReactionPicker message={message} onClose={closePopout} />}
     >
       {(props, { isShown }) => (
-        <Tooltip text="Add Reaction" asContainer>
+        <Tooltip text={intl.string(t.ADD_REACTION)} asContainer>
           <Clickable
             {...props}
             innerRef={ref}
-            aria-label="Add Reaction"
+            aria-label={intl.string(t.ADD_REACTION)}
             className={clsx(styles.button, isShown && styles.open)}
           >
             <ReactionIcon className={styles.icon} color="currentColor" />

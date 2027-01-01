@@ -1,4 +1,5 @@
 import type { Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   AccessibilityPreferencesContext,
   ArrowAngleLeftUpIcon,
@@ -44,8 +45,8 @@ const QUICK_REACTIONS = 3;
 /** For messages that couldn't be sent. */
 export const UnsentToolbar = ({ message }: { message: Message }) => (
   <>
-    <HoverBarButton label="Retry" icon={RetryIcon} onClick={() => client.messages.retry(message)} />
-    <HoverBarButton label="Delete" icon={TrashIcon} onClick={(event) => remove(message, event)} />
+    <HoverBarButton label={intl.string(t.RETRY)} icon={RetryIcon} onClick={() => client.messages.retry(message)} />
+    <HoverBarButton label={intl.string(t.DELETE)} icon={TrashIcon} onClick={(event) => remove(message, event)} />
   </>
 );
 
@@ -57,23 +58,23 @@ const ExtraButtons = ({ message }: { message: Message }) => {
 
   return (
     <>
-      <HoverBarButton label="Copy Message ID" icon={IdIcon} onClick={() => copy(id)} />
+      <HoverBarButton label={intl.string(t.COPY_ID_MESSAGE)} icon={IdIcon} onClick={() => copy(id)} />
 
       <HoverBarButton
-        label="Copy Message Link"
+        label={intl.string(t.COPY_LINK)}
         icon={LinkIcon}
         onClick={() => copy(getChannelLink(guildId, channelId, id))}
       />
 
       <HoverBarButton
-        label="Mark Unread"
+        label={intl.string(t.MARK_UNREAD)}
         icon={ChatMarkUnreadIcon}
         onClick={() => void client.readStates.markUnread(message)}
       />
 
       {canPin && (
         <HoverBarButton
-          label={pinned ? 'Unpin Message' : 'Pin Message'}
+          label={intl.string(pinned ? t.UNPIN_MESSAGE : t.PIN_MESSAGE)}
           icon={PinIcon}
           onClick={(event) => togglePin(message, event)}
         />
@@ -81,7 +82,11 @@ const ExtraButtons = ({ message }: { message: Message }) => {
 
       {/* Otherwise there's only room for Edit. */}
       {canReply && canEdit && (
-        <HoverBarButton label="Reply" icon={ArrowAngleLeftUpIcon} onClick={(event) => reply(message, event)} />
+        <HoverBarButton
+          label={intl.string(t.MESSAGE_ACTION_REPLY)}
+          icon={ArrowAngleLeftUpIcon}
+          onClick={(event) => reply(message, event)}
+        />
       )}
     </>
   );
@@ -122,7 +127,11 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
       {canEdit && <HoverBarEditButton onClick={() => startEditing(message.channel_id, message.id)} />}
 
       {canForward && !isExpanded && (
-        <HoverBarButton label="Forward" icon={ArrowAngleRightUpIcon} onClick={() => void openForward(message)} />
+        <HoverBarButton
+          label={intl.string(t.MESSAGE_ACTION_FORWARD)}
+          icon={ArrowAngleRightUpIcon}
+          onClick={() => void openForward(message)}
+        />
       )}
 
       {isExpanded && canDelete ? (

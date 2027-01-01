@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Clickable, DenyIcon, EyeSlashIcon, SystemMessage } from 'discord-mana';
 import clsx from 'clsx';
 import { memo, useState } from 'react';
@@ -19,7 +20,7 @@ export const HiddenMessages = memo(({ item, jumpId, flashKey }: HiddenMessagesPr
   const { messages, reason } = item;
   const [isOpenedByUser, setIsOpenedByUser] = useState<boolean>();
   const isOpen = isOpenedByUser ?? messages.some(({ message }) => message.id === jumpId);
-  const summary = `${messages.length} ${reason} ${messages.length === 1 ? 'message' : 'messages'} — `;
+  const summary = reason === 'blocked' ? t.BLOCKED_MESSAGE_COUNT : t.IGNORED_MESSAGE_COUNT;
   const Icon = reason === 'blocked' ? DenyIcon : EyeSlashIcon;
 
   return (
@@ -29,7 +30,8 @@ export const HiddenMessages = memo(({ item, jumpId, flashKey }: HiddenMessagesPr
           iconNode={<Icon size="custom" width={16} height={16} color="currentColor" className={styles.icon} />}
         >
           <div className={styles.text}>
-            {summary}
+            {intl.format(summary, { count: messages.length })}
+            {' — '}
 
             <Clickable
               tag="span"
@@ -37,7 +39,7 @@ export const HiddenMessages = memo(({ item, jumpId, flashKey }: HiddenMessagesPr
               aria-expanded={isOpen}
               onClick={() => setIsOpenedByUser(!isOpen)}
             >
-              {isOpen ? 'Hide' : 'Show'}
+              {intl.string(isOpen ? t.HIDE : t.SHOW)}
             </Clickable>
           </div>
         </SystemMessage>

@@ -1,4 +1,5 @@
 import type { User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { NewUserIcon, Tooltip } from 'discord-mana';
 import { isNewMember } from '@/features/messages/lib/isNewMember';
 import { useMember } from '@/shared/hooks/useEntities';
@@ -18,7 +19,7 @@ export const NewMemberBadge = ({ user, guildId }: NewMemberBadgeProps) => {
   }
 
   return (
-    <Tooltip text="I'm new here, say hi!">
+    <Tooltip text={intl.string(t.NEW_MEMBER_BADGE_TOOLTIP_TEXT)}>
       <div className={styles.badge}>
         <NewUserIcon size="custom" color="currentColor" width={20} height={20} />
       </div>

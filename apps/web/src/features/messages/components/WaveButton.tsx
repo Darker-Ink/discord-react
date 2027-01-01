@@ -1,4 +1,5 @@
 import type { Channel, History } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Clickable, Text, WELCOME_STICKERS, WelcomeSticker } from 'discord-mana';
 import { useCanWave } from '@/features/messages/hooks/useCanWave';
 import { useChannelName } from '@/shared/hooks/useChannelName';
@@ -15,7 +16,7 @@ interface WaveButtonProps {
 /** A quick answer to the first message from someone. */
 export const WaveButton = ({ channel, history }: WaveButtonProps) => {
   const name = useChannelName(channel);
-  const label = `Wave to ${name}`;
+  const label = intl.formatToPlainString(t.WAVE_TO, { username: name });
 
   if (!useCanWave(channel, history)) {
     return null;

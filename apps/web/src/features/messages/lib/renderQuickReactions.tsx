@@ -1,4 +1,5 @@
 import type { Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Emoji, MenuGroup, MenuItem, type HoverBarEmoji } from 'discord-mana';
 import styles from '@/features/messages/components/MessageMenu.module.css';
@@ -16,7 +17,10 @@ export const renderQuickReactions = (message: Message, emojis: HoverBarEmoji[]) 
           id={`quick-${reaction.id ?? reaction.name}`}
           keepItemStyles={false}
           render={({ isFocused }) => (
-            <div className={clsx(styles.reaction, isFocused && styles.focused)} aria-label={`:${emoji.name}:`}>
+            <div
+              className={clsx(styles.reaction, isFocused && styles.focused)}
+              aria-label={intl.formatToPlainString(t.ADD_REACTION_NAMED, { emojiName: emoji.name })}
+            >
               <Emoji
                 className={styles.emoji}
                 emojiId={reaction.id}

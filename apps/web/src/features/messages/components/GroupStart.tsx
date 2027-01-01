@@ -1,4 +1,5 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   Button,
   ChannelWelcomeContainer,
@@ -19,15 +20,12 @@ export const GroupStart = ({ channel }: { channel: Channel }) => {
     <ChannelWelcomeContainer channelId={channel.id}>
       <GroupAvatar channel={channel} size={80} />
       <ChannelWelcomeHeader>{name}</ChannelWelcomeHeader>
-
-      <ChannelWelcomeDescription>
-        Welcome to the beginning of the <strong>{name}</strong> group.
-      </ChannelWelcomeDescription>
+      <ChannelWelcomeDescription>{intl.format(t.BEGINNING_GROUP_DM, { name })}</ChannelWelcomeDescription>
 
       {/* They don't do anything yet. */}
       <div className={styles.buttons}>
-        <Button text="Invite to Group DM" icon={GroupPlusIcon} />
-        <Button text="Edit Group" icon={PencilIcon} variant="secondary" />
+        <Button text={intl.string(t.INVITE_TO_GROUP_DM)} icon={GroupPlusIcon} />
+        <Button text={intl.string(t.EDIT_GDM)} icon={PencilIcon} variant="secondary" />
       </div>
     </ChannelWelcomeContainer>
   );

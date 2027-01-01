@@ -1,10 +1,11 @@
 import type { Message, OutgoingFile } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { AttachmentFileIcon, Clickable, formatFileSize, ProgressBar, Text, XSmallIcon } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import styles from './UploadProgress.module.css';
 
 const getTitle = (files: OutgoingFile[]) =>
-  files.length === 1 ? files[0].file.name : `Uploading ${files.length} files`;
+  files.length === 1 ? files[0].file.name : intl.formatToPlainString(t.UPLOADING_FILES, { count: files.length });
 
 /** In a message while its files are going up. */
 export const UploadProgress = ({ message }: { message: Message }) => {
@@ -32,10 +33,14 @@ export const UploadProgress = ({ message }: { message: Message }) => {
           </Text>
         </div>
 
-        {sendState === 'sending' && <ProgressBar value={progress * 100} aria-label="Upload progress" />}
+        {sendState === 'sending' && <ProgressBar value={progress * 100} aria-label={getTitle(files)} />}
       </div>
 
-      <Clickable className={styles.cancel} aria-label="Cancel upload" onClick={() => client.messages.discard(message)}>
+      <Clickable
+        className={styles.cancel}
+        aria-label={intl.string(t.CANCEL)}
+        onClick={() => client.messages.discard(message)}
+      >
         <XSmallIcon size="sm" color="currentColor" />
       </Clickable>
     </div>

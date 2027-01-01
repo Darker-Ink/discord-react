@@ -25,6 +25,7 @@ export const ReactorsTooltip = ({ message, reaction }: ReactorsTooltipProps) => 
   const relationships = useClientStore('relationships', (state) => state);
 
   const { emoji, type, count, burstCount } = reaction;
+  const isBurst = type === ReactionType.BURST;
 
   const names = reactors
     ?.filter(({ id }) => !isBlockedOrIgnored(relationships, id))
@@ -42,11 +43,11 @@ export const ReactorsTooltip = ({ message, reaction }: ReactorsTooltipProps) => 
           shouldAnimate
         />
 
-        <Text variant="body-sm/normal" className={styles.text}>
-          {names
-            ? formatReactors(names, type === ReactionType.BURST ? burstCount : count, getEmojiName(emoji))
-            : getEmojiName(emoji)}
-        </Text>
+        {names && names.length > 0 && (
+          <Text variant="body-sm/normal" className={styles.text}>
+            {formatReactors(names, { count: isBurst ? burstCount : count, emojiName: getEmojiName(emoji), isBurst })}
+          </Text>
+        )}
       </div>
     </div>
   );

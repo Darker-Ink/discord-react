@@ -1,4 +1,5 @@
 import { ChannelType, type Channel, type User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   AvatarSizes,
   ChannelWelcomeContainer,
@@ -32,14 +33,14 @@ export const PrivateChannelStart = ({ channel }: { channel: Channel }) => {
       {recipient && <RecipientAvatar user={recipient} />}
       <ChannelWelcomeHeader>{name}</ChannelWelcomeHeader>
 
-      {recipient && (
+      {recipient && !recipient.system && (
         <Heading variant="heading-xl/medium" className={styles.username}>
           {recipient.username}
         </Heading>
       )}
 
       <ChannelWelcomeDescription>
-        This is the beginning of your direct message history with <strong>{name}</strong>.
+        {recipient?.system ? intl.string(t.SYSTEM_DM_EMPTY_MESSAGE) : intl.format(t.BEGINNING_DM, { username: name })}
       </ChannelWelcomeDescription>
 
       {recipient && !recipient.system && <RecipientActions user={recipient} />}
