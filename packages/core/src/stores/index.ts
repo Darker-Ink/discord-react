@@ -1,3 +1,4 @@
+export type { AccountState } from './account';
 export type { Call, CallsState } from './calls';
 export * from './channels';
 export * from './createEventStore';

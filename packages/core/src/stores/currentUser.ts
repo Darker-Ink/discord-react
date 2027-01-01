@@ -1,3 +1,4 @@
+import { isEqual } from '@core/lib';
 import type { User } from '@core/types';
 import { createEventStore } from './createEventStore';
 
@@ -9,7 +10,13 @@ export const createCurrentUserStore = createEventStore<CurrentUserState>({
   initialState: { user: null },
   handlers: {
     READY: (_state, { user }) => ({ user }),
-    USER_UPDATE: ({ user: known }, user) => ({ user: { ...known, ...user } }),
+
+    USER_UPDATE: (state, update) => {
+      const user = { ...state.user, ...update };
+
+      return isEqual(state.user, user) ? state : { user };
+    },
+
     LOGOUT: () => ({ user: null }),
   },
 });

@@ -959,6 +959,26 @@ export const RelationshipType = {
   Implicit: 5,
 } as const;
 
+/** Kinds of two-factor authentication. */
+export const AuthenticatorType = {
+  SecurityKey: 1,
+  App: 2,
+  Sms: 3,
+} as const;
+
+/** What Discord wants from the user before they can go on. With `Or` they can choose. */
+export const RequiredAction = {
+  AcceptAgreements: 'AGREEMENTS',
+  VerifyEmail: 'REQUIRE_VERIFIED_EMAIL',
+  ReverifyEmail: 'REQUIRE_REVERIFIED_EMAIL',
+  VerifyPhone: 'REQUIRE_VERIFIED_PHONE',
+  ReverifyPhone: 'REQUIRE_REVERIFIED_PHONE',
+  VerifyEmailOrPhone: 'REQUIRE_VERIFIED_EMAIL_OR_VERIFIED_PHONE',
+  ReverifyEmailOrVerifyPhone: 'REQUIRE_REVERIFIED_EMAIL_OR_VERIFIED_PHONE',
+  VerifyEmailOrReverifyPhone: 'REQUIRE_VERIFIED_EMAIL_OR_REVERIFIED_PHONE',
+  ReverifyEmailOrPhone: 'REQUIRE_REVERIFIED_EMAIL_OR_REVERIFIED_PHONE',
+} as const;
+
 /** `premium_type` of an account. Classic is what Nitro was at first, some people still have it. */
 export const NitroType = {
   None: 0,

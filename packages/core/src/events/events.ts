@@ -3,6 +3,7 @@ import type { ExpressionClientEvents } from './client/expressions';
 import type { GuildClientEvents } from './client/guilds';
 import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
+import type { AccountClientEvents } from './client/account';
 import type { PrivateChannelClientEvents } from './client/privateChannels';
 import type { ProfileClientEvents } from './client/profiles';
 import type { RelationshipClientEvents } from './client/relationships';
@@ -13,8 +14,11 @@ import type { UnreadClientEvents } from './client/unreads';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
 
-/** `invalid-token` is when Discord ended the session, like after a password change. */
-export type LogoutReason = 'user' | 'invalid-token';
+/**
+ * `invalid-token` is when Discord ended the session, like after a password change. `switch` is for another account on this
+ * device, and the old one stays logged in.
+ */
+export type LogoutReason = 'user' | 'invalid-token' | 'switch';
 
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
 export interface ClientEvents
@@ -23,6 +27,7 @@ export interface ClientEvents
     GuildClientEvents,
     MemberClientEvents,
     MessageClientEvents,
+    AccountClientEvents,
     PrivateChannelClientEvents,
     RelationshipClientEvents,
     SearchClientEvents,

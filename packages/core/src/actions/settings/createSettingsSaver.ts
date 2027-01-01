@@ -222,6 +222,9 @@ export const createSettingsSaver = (kind: SettingsKind, { rest, dispatcher, stor
       schedule(delay >= SaveDelay.Automatic ? delay + Math.random() * SaveDelay.Automatic : delay);
     },
 
+    /** Saves now what waits for its delay. */
+    flush: () => (isLoaded && getEdits().length > 0 ? run() : Promise.resolve()),
+
     /** Does nothing when it's loaded. */
     load: () => {
       isWanted = true;

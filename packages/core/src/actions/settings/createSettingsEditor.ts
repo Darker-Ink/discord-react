@@ -39,6 +39,11 @@ export const createSettingsEditor = (context: ActionContext) => {
   return {
     edit,
 
+    /** Saves everything now. Call it before the app closes or the account changes. */
+    flush: async () => {
+      await Promise.all([savers.settings.flush(), savers.frecency.flush()]);
+    },
+
     /** Loads the favorites and what's used often. Call it where they're shown. It does nothing when they're there. */
     loadFrecency: savers.frecency.load,
   };

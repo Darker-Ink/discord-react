@@ -8,6 +8,9 @@ export interface DisplayNameStyles {
 }
 
 export interface User extends APIUser {
+  /** Only the user's own. The kinds of two-factor authentication that are set up, as `AuthenticatorType`. */
+  authenticator_types?: number[];
+
   /** Only of the own user. */
   phone?: string | null;
 

@@ -1,4 +1,5 @@
 import type { AppDispatcher } from '@core/events';
+import { createAccountStore } from './account';
 import { createCallsStore } from './calls';
 import { createChannelsStore } from './channels';
 import { createCurrentUserStore } from './currentUser';
@@ -67,6 +68,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     users: createUsersStore(dispatcher),
     profiles: createProfilesStore(dispatcher),
     notes: createNotesStore(dispatcher),
+    account: createAccountStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),
     calls: createCallsStore(dispatcher),
     friendSuggestions: createFriendSuggestionsStore(dispatcher),

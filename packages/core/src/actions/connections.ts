@@ -13,38 +13,70 @@ export interface ConnectionChanges {
   show_activity?: boolean;
 }
 
+/** What a platform's page sends back. */
+interface ConnectionAnswer {
+  code: string;
+  state: string;
+
+  /** For Steam. */
+  openid_params?: unknown;
+}
+
+/** Discord finds the user's friends there right away. */
+const FRIEND_SYNC_TYPES: ReadonlySet<string> = new Set(['facebook', 'contacts']);
+
 /** The type is the platform, like `github`. */
-export const createConnectionActions = ({ rest }: ActionContext) => ({
-  getAll: () => rest.get<ConnectedAccount[]>(Routes.me.connections),
+export const createConnectionActions = ({ rest, dispatcher }: ActionContext) => {
+  /** Puts all of them in the `account` store too. */
+  const getAll = async () => {
+    const connections = await rest.get<ConnectedAccount[]>(Routes.me.connections);
 
-  /** Resolves with the page where the user allows it. Some platforms need their `handle` first. */
-  authorize: async (type: string, handle?: string) => {
-    const { url } = await rest.get<{ url: string }>(Routes.connections.authorize(type), { query: { handle } });
+    dispatcher.dispatch('CONNECTIONS_LOADED', { connections });
 
-    return url;
-  },
+    return connections;
+  };
 
   /** With what the platform's page sent back. */
-  finish: (type: string, answer: { code: string; state: string }, friendSync = false) => {
+  const finish = (type: string, answer: ConnectionAnswer, friendSync = FRIEND_SYNC_TYPES.has(type)) => {
     return rest.post<ConnectedAccount>(Routes.connections.callback(type), {
       body: { ...answer, insecure: false, friend_sync: friendSync },
     });
-  },
+  };
 
-  /** Fails with the proof that has to be on the domain when it isn't there yet. */
-  connectDomain: (domain: string) => rest.post(Routes.connections.domain(domain), { body: {} }),
+  // The old ones stay when it fails.
+  dispatcher.subscribe('USER_CONNECTIONS_UPDATE', () => void getAll().catch(() => undefined));
 
-  update: (type: string, id: string, changes: ConnectionChanges) => {
-    return rest.patch<ConnectedAccount>(Routes.me.connection(type, id), { body: changes });
-  },
+  dispatcher.subscribe('USER_CONNECTIONS_CALLBACK', ({ provider, ...answer }) => {
+    void finish(provider, answer).catch((error: unknown) => console.warn(`${provider} couldn't be connected`, error));
+  });
 
-  refresh: (type: string, id: string) => rest.post(Routes.me.refreshConnection(type, id)),
-  remove: (type: string, id: string) => rest.delete(Routes.me.connection(type, id)),
+  return {
+    getAll,
 
-  /** For talking to the platform as the user, like for listening along. */
-  getToken: async (type: string, id: string) => {
-    const { access_token: token } = await rest.get<{ access_token: string }>(Routes.me.connectionToken(type, id));
+    /** Resolves with the page where the user allows it. Some platforms need their `handle` first. */
+    authorize: async (type: string, handle?: string) => {
+      const { url } = await rest.get<{ url: string }>(Routes.connections.authorize(type), { query: { handle } });
 
-    return token;
-  },
-});
+      return url;
+    },
+
+    finish,
+
+    /** Fails with the proof that has to be on the domain when it isn't there yet. */
+    connectDomain: (domain: string) => rest.post(Routes.connections.domain(domain), { body: {} }),
+
+    update: (type: string, id: string, changes: ConnectionChanges) => {
+      return rest.patch<ConnectedAccount>(Routes.me.connection(type, id), { body: changes });
+    },
+
+    refresh: (type: string, id: string) => rest.post(Routes.me.refreshConnection(type, id)),
+    remove: (type: string, id: string) => rest.delete(Routes.me.connection(type, id)),
+
+    /** For talking to the platform as the user, like for listening along. */
+    getToken: async (type: string, id: string) => {
+      const { access_token: token } = await rest.get<{ access_token: string }>(Routes.me.connectionToken(type, id));
+
+      return token;
+    },
+  };
+};

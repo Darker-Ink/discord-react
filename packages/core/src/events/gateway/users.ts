@@ -3,6 +3,14 @@ import type { FriendSuggestion, Presence, Relationship, Session, User } from '@c
 
 export interface UserEvents {
   USER_UPDATE: User;
+  USER_REQUIRED_ACTION_UPDATE: { required_action: string | null };
+
+  /** Something about the accounts on other services changed. It doesn't say what. */
+  USER_CONNECTIONS_UPDATE: unknown;
+
+  /** The user allowed a connection on the other service's page. */
+  USER_CONNECTIONS_CALLBACK: { provider: string; code: string; state: string; openid_params?: unknown };
+
   PRESENCE_UPDATE: Presence;
 
   /** All friends who are online. */
