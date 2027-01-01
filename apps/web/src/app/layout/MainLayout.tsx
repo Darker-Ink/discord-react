@@ -7,6 +7,7 @@ import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
 import { VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { CustomizePanels } from './CustomizePanels';
 import { LayoutGrid } from './LayoutGrid';
 import styles from './MainLayout.module.css';
 import { SidebarResizer } from './SidebarResizer';
@@ -39,6 +40,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
       </div>
 
       <div className={styles.page}>{children}</div>
+      <CustomizePanels className={styles.customize} />
     </LayoutGrid>
   );
 };

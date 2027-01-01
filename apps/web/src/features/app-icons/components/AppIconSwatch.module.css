@@ -1,0 +1,27 @@
+.container {
+  position: relative;
+  width: var(--custom-swatch-size);
+  height: var(--custom-swatch-size);
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 2px var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.selected {
+  cursor: default;
+}
+
+.disabled {
+  pointer-events: none;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+}

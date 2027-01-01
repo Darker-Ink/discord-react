@@ -1,5 +1,11 @@
+export { BaseThemePicker } from './components/BaseThemePicker';
+export { ColorThemePicker } from './components/ColorThemePicker';
+export { ColorThemesPanel } from './components/ColorThemesPanel';
+export { DeviceThemePicker } from './components/DeviceThemePicker';
 export { ThemeEditor } from './components/ThemeEditor';
-export { ThemePicker } from './components/ThemePicker';
 export { useClientTheme } from './hooks/useClientTheme';
+export { useShownThemes } from './hooks/useShownThemes';
 export { useSidebarTheme } from './hooks/useSidebarTheme';
-export { startThemeSync } from './lib/syncTheme';
+export { setFollowsWithOwnThemes, useHasOwnDeviceThemes } from './lib/deviceTheme';
+export { setThemeSync, startThemeSync } from './lib/syncTheme';
+export { openColorThemesPanel } from './lib/themePreview';

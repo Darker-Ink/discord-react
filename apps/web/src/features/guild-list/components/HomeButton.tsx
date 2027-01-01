@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import { BlobMask, ClydeIcon, NavItem } from 'discord-mana';
+import { BlobMask, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
+import { HomeIcon } from '@/features/app-icons';
 import { useHover } from '@/features/guild-list/hooks/useHover';
 import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -36,7 +37,7 @@ export const HomeButton = ({ isSelected }: { isSelected: boolean }) => {
           selected={isSelected}
           ignoreKeyPress
         >
-          <ClydeIcon size="md" color="currentColor" />
+          <HomeIcon />
         </NavItem>
       </BlobMask>
     </ListItem>

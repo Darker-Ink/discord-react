@@ -1,0 +1,6 @@
+.locked {
+  padding: var(--space-24);
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-md);
+  background: var(--background-base-lower);
+}

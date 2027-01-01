@@ -1,4 +1,4 @@
-import { isModalOpen } from 'discord-mana';
+import { closeModal, isModalOpen } from 'discord-mana';
 import { defineModal } from '@/features/modals';
 import { navigate, requestClose } from './navigation/navigate';
 import { resetWindow } from './navigation/windowStore';
@@ -16,6 +16,8 @@ const settingsModal = defineModal(
     onCloseCallback: resetWindow,
   },
 );
+
+export const closeSettings = () => closeModal(MODAL_KEY);
 
 /** Opens the user settings at any setting. The keys are in the files of the pages. */
 export const openSettings = (key?: string) => {

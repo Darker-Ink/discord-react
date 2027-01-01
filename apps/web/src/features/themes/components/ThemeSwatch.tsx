@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
 import clsx from 'clsx';
-import { CircleCheckIcon, Clickable, Tooltip, tokens, useListItem } from 'discord-mana';
+import { Clickable, Tooltip, useListItem } from 'discord-mana';
+import type { CSSProperties, ReactNode } from 'react';
+import { SwatchSelection } from '@/shared/components/Swatches';
 import styles from './ThemeSwatch.module.css';
 
 interface ThemeSwatchProps {
@@ -10,6 +11,11 @@ interface ThemeSwatchProps {
   selected: boolean;
   disabled?: boolean;
   className?: string;
+  describedBy?: string;
+
+  /** Also when it's selected. */
+  isAlwaysClickable?: boolean;
+
   onSelect: () => void;
   children?: ReactNode;
 }
@@ -21,10 +27,13 @@ export const ThemeSwatch = ({
   selected,
   disabled = false,
   className,
+  describedBy,
+  isAlwaysClickable = false,
   onSelect,
   children,
 }: ThemeSwatchProps) => {
   const listItemProps = useListItem(id);
+  const isClickable = isAlwaysClickable || !(disabled || selected);
 
   return (
     <Tooltip text={name}>
@@ -35,22 +44,15 @@ export const ThemeSwatch = ({
           aria-label={name}
           aria-checked={selected}
           aria-disabled={disabled}
-          className={clsx(styles.swatch, className, disabled && styles.disabled)}
+          aria-describedby={describedBy}
+          className={clsx(styles.swatch, className, !isClickable && styles.selected, disabled && styles.disabled)}
           style={{ background }}
-          onClick={disabled ? undefined : onSelect}
+          onClick={isClickable ? onSelect : undefined}
         >
           {children}
         </Clickable>
 
-        {selected && (
-          <div className={styles.selection}>
-            <CircleCheckIcon
-              className={styles.check}
-              color={tokens.unsafe_rawColors.BRAND_500.css}
-              secondaryColor={tokens.unsafe_rawColors.WHITE.css}
-            />
-          </div>
-        )}
+        {selected && <SwatchSelection />}
       </div>
     </Tooltip>
   );

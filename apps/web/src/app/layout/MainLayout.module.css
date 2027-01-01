@@ -4,8 +4,8 @@
 
   display: grid;
   grid-template:
-    'title title title' var(--custom-app-top-bar-height)
-    'guilds channels page' minmax(0, 1fr) / min-content min-content minmax(0, 1fr);
+    'title title title customize' var(--custom-app-top-bar-height)
+    'guilds channels page customize' minmax(0, 1fr) / min-content min-content minmax(0, 1fr) min-content;
   height: 100vh;
   overflow: hidden;
   background: var(--background-base-lowest);
@@ -47,6 +47,11 @@
 /* A server's channels go under the edge. */
 .ofServer > nav {
   margin-inline-start: -1px;
+}
+
+.customize {
+  grid-area: customize;
+  min-height: 0;
 }
 
 .page {

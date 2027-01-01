@@ -12,7 +12,6 @@ import { RequiredActionHost } from '@/features/account';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { LayerHost } from '@/features/settings';
-import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import {
   AUTHORIZE_LOCATION_PATH,
@@ -94,7 +93,6 @@ export const App = () => (
       </Switch>
     </LayerHost>
 
-    <ThemeEditor />
     <CaptchaHost />
     {window.desktop && <SystemBar />}
   </Providers>

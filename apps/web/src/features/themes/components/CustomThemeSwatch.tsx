@@ -1,17 +1,17 @@
 import { intl, t } from '@discord/i18n';
 import { appearance } from '@discord/settings';
 import { PaintPaletteIcon, getCustomThemeGradient, isThemeLight, useThemeContext } from 'discord-mana';
-import { openThemeEditor } from '@/features/themes/lib/themeEditor';
 import { ThemeSwatch } from './ThemeSwatch';
 import styles from './CustomThemeSwatch.module.css';
 
 interface CustomThemeSwatchProps {
   selected: boolean;
-  disabled: boolean;
+  describedBy?: string;
+  onSelect: () => void;
 }
 
 /** Opens the editor. */
-export const CustomThemeSwatch = ({ selected, disabled }: CustomThemeSwatchProps) => {
+export const CustomThemeSwatch = ({ selected, describedBy, onSelect }: CustomThemeSwatchProps) => {
   const { theme } = useThemeContext();
   const current = appearance.use('clientTheme').customUserThemeSettings;
   const last = appearance.use('lastCustomTheme');
@@ -29,9 +29,10 @@ export const CustomThemeSwatch = ({ selected, disabled }: CustomThemeSwatchProps
       name={intl.string(t.CUSTOM_THEME_OPTION_TOOLTIP)}
       background={background}
       selected={selected}
-      disabled={disabled}
+      describedBy={describedBy}
+      isAlwaysClickable
       className={styles.swatch}
-      onSelect={openThemeEditor}
+      onSelect={onSelect}
     >
       <PaintPaletteIcon className={styles.icon} color={customTheme ? 'white' : undefined} />
     </ThemeSwatch>

@@ -1,6 +1,7 @@
 import { getAccountTheme, hasNitroFeature } from '@discord/core';
 import { appearance, themes } from '@discord/settings';
 import { client } from '@/shared/lib/client';
+import { startDeviceTheme } from './deviceTheme';
 
 const canSaveColorThemes = () => hasNitroFeature(client.stores.currentUser.getState().user, 'colorThemes');
 
@@ -16,7 +17,7 @@ const hasLocalTheme = () => themes.get('localColorThemes') && hasColorTheme() &&
 const applyAccountTheme = () => {
   const accountTheme = getAccountTheme(client.stores.userSettings.getState().settings);
 
-  if (!accountTheme || !appearance.get('syncTheme') || hasLocalTheme()) {
+  if (!accountTheme || !appearance.get('syncTheme') || appearance.get('followedDevice') || hasLocalTheme()) {
     return;
   }
 
@@ -34,7 +35,7 @@ export const startThemeSync = () => {
     }
   });
 
-  appearance.subscribe('syncTheme', applyAccountTheme);
+  startDeviceTheme();
 };
 
 /** Saves the picked theme to the account. */
@@ -48,4 +49,10 @@ export const saveTheme = () => {
   const { backgroundGradientPresetId: presetId, customUserThemeSettings: custom } = appearance.get('clientTheme');
 
   client.settings.setTheme({ theme: appearance.get('theme'), presetId, custom });
+};
+
+/** Turning it on gives the other devices the theme of this one. */
+export const setThemeSync = (isSynced: boolean) => {
+  appearance.set('syncTheme', isSynced);
+  saveTheme();
 };

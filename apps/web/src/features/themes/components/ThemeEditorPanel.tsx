@@ -1,8 +1,9 @@
 import { intl, t } from '@discord/i18n';
 import type { SavedCustomTheme } from '@discord/settings';
 import { Button, CloseButton, DiceIcon, ScrollerThin, Stack, Text, createRandomTheme } from 'discord-mana';
+import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { getEditableTheme } from '@/features/themes/lib/clientTheme';
-import { applyDraft, closeThemeEditor, editTheme } from '@/features/themes/lib/themeEditor';
+import { applyDraft, closeThemePanel, editTheme, leaveThemeEditor } from '@/features/themes/lib/themePreview';
 import { BaseThemeToggle } from './BaseThemeToggle';
 import { EditorSection } from './EditorSection';
 import { ThemeColors } from './ThemeColors';
@@ -17,6 +18,7 @@ const STRAIGHT_ANGLES = [90, 180, 270];
 
 export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
   const { theme, colors, gradientAngle, baseMix } = draft;
+  const isLocked = !useCanUseColorThemes();
   const saved = getEditableTheme();
   const isChanged = JSON.stringify(draft) !== JSON.stringify(saved);
 
@@ -26,7 +28,7 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
         <div className={styles.content}>
           <header className={styles.header}>
             <Text variant="body-md/semibold">{intl.string(t.CUSTOM_THEME_EDITOR_HEADER)}</Text>
-            <CloseButton size="sm" onClick={closeThemeEditor} />
+            <CloseButton size="sm" onClick={closeThemePanel} />
           </header>
 
           <EditorSection title={intl.string(t.CUSTOM_THEME_APPEARANCE_SECTION)}>
@@ -79,8 +81,8 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
       </ScrollerThin>
 
       <footer className={styles.footer}>
-        <Button variant="secondary" fullWidth text={intl.string(t.BACK)} onClick={closeThemeEditor} />
-        <Button fullWidth text={intl.string(t.APPLY)} onClick={applyDraft} />
+        <Button variant="secondary" fullWidth text={intl.string(t.BACK)} onClick={leaveThemeEditor} />
+        {!isLocked && <Button fullWidth text={intl.string(t.APPLY)} onClick={applyDraft} />}
       </footer>
     </aside>
   );

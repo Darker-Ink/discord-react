@@ -1,7 +1,3 @@
-.baseTheme {
-  box-shadow: inset 0 0 0 1px var(--interactive-text-default);
-}
-
 :global(.full-motion) .easterEgg {
   animation: pop-in 0.5s;
 }
