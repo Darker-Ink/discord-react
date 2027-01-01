@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Lisää sanastoon",
+  "COPY_EMAIL_ADDRESS": "Kopioi sähköpostiosoite",
+  "COPY_IMAGE_LINK": "Kopioi kuvalinkki",
+  "COPY_PHONE_NUMBER": "Kopioi puhelinnumero",
+  "CUT": "Leikkaa",
+  "ERROR_SAVING_IMAGE": "Kuvaa ei voida tallentaa",
+  "IMAGE_ACTIONS_MENU_LABEL": "Kuvatoiminnot",
+  "LANGUAGES": "Kielet",
+  "OPEN_IMAGE_LINK": "Avaa kuvalinkki",
+  "OPEN_MEDIA_LINK": "Avaa medialinkki",
+  "PASTE": "Liitä",
+  "REMOVE_FROM_DICTIONARY": "Poista sanastosta",
+  "SAVE_IMAGE_MENU_ITEM": "Tallenna kuva",
+  "SEARCH_WITH_GOOGLE": "Hae Googlesta",
+  "SPELLCHECK": "Oikoluku",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Tekstialuetoiminnot",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Lähetä viesti -painike",
+  "TEXT_ACTIONS_MENU_LABEL": "Tekstitoiminnot",
+  "TOAST_IMAGE_SAVED": "Kuva tallennettu"
+}

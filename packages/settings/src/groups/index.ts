@@ -23,3 +23,4 @@ export { callExtras } from './callExtras';
 export { newServers } from './newServers';
 export { desktopWindow } from './desktopWindow';
 export { confirmations } from './confirmations';
+export { spelling } from './spelling';

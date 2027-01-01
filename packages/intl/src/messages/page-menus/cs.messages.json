@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Přidat do slovníku",
+  "COPY_EMAIL_ADDRESS": "Kopírovat e-mailovou adresu",
+  "COPY_IMAGE_LINK": "Kopírovat odkaz na obrázek",
+  "COPY_PHONE_NUMBER": "Kopírovat telefonní číslo",
+  "CUT": "Vyjmout",
+  "ERROR_SAVING_IMAGE": "Obrázek se nepodařilo uložit",
+  "IMAGE_ACTIONS_MENU_LABEL": "Akce obrázku",
+  "LANGUAGES": "Jazyky",
+  "OPEN_IMAGE_LINK": "Otevřít odkaz na obrázek",
+  "OPEN_MEDIA_LINK": "Otevřít odkaz na média",
+  "PASTE": "Vložit",
+  "REMOVE_FROM_DICTIONARY": "Odebrat z adresáře",
+  "SAVE_IMAGE_MENU_ITEM": "Uložit obrázek",
+  "SEARCH_WITH_GOOGLE": "Hledat na Google",
+  "SPELLCHECK": "Kontrola pravopisu",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Akce textové oblasti",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Tlačítko Odeslat zprávu",
+  "TEXT_ACTIONS_MENU_LABEL": "Akce textu",
+  "TOAST_IMAGE_SAVED": "Obrázek uložen"
+}

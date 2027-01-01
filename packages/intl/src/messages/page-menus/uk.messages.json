@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Додати до словника",
+  "COPY_EMAIL_ADDRESS": "Копіювати адресу електронної пошти",
+  "COPY_IMAGE_LINK": "Копіювати посилання на зображення",
+  "COPY_PHONE_NUMBER": "Копіювати номер телефону",
+  "CUT": "Вирізати",
+  "ERROR_SAVING_IMAGE": "Не вдалося зберегти зображення",
+  "IMAGE_ACTIONS_MENU_LABEL": "Дії з зображеннями",
+  "LANGUAGES": "Мови",
+  "OPEN_IMAGE_LINK": "Відкрити посилання на зображення",
+  "OPEN_MEDIA_LINK": "Відкрити посилання на медіаконтент",
+  "PASTE": "Вставити",
+  "REMOVE_FROM_DICTIONARY": "Видалити зі словника",
+  "SAVE_IMAGE_MENU_ITEM": "Зберегти зображення",
+  "SEARCH_WITH_GOOGLE": "Пошук у Google",
+  "SPELLCHECK": "Перевірка правопису",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Дії з текстовою зоною",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Кнопка надсилання повідомлень",
+  "TEXT_ACTIONS_MENU_LABEL": "Дії з текстом",
+  "TOAST_IMAGE_SAVED": "Зображення збережено"
+}

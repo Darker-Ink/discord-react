@@ -85,6 +85,38 @@ export interface DesktopShortcuts {
   onChange: (listener: (id: string, isPressed: boolean) => void) => void;
 }
 
+/** What the spell checker says about the word that was right-clicked. */
+export interface SpellingResult {
+  /** Empty when nothing is wrong with it. */
+  word: string;
+
+  corrections: string[];
+}
+
+export type TextEdit = 'cut' | 'copy' | 'paste';
+
+export interface DesktopText {
+  /** After each right click. In place of the one from before. */
+  onSpelling: (listener: (result: SpellingResult) => void) => void;
+
+  /** Puts another word in place of the one that was right-clicked. */
+  correct: (word: string) => void;
+
+  /** Like pressing the keys for it, so the text field needs the focus. */
+  edit: (edit: TextEdit) => void;
+
+  /** Like `en-GB`. Does nothing on a Mac, which finds the language by itself. */
+  setLanguages: (locales: string[]) => void;
+
+  /** What the user added to the dictionary. */
+  setLearnedWords: (words: string[]) => void;
+}
+
+export interface DesktopFiles {
+  /** Asks the user where. False when they cancel. */
+  save: (name: string, content: ArrayBuffer) => Promise<boolean>;
+}
+
 /** For streamer mode. */
 export interface DesktopStreaming {
   /** Recordings don't show it. Does nothing on Linux. */
@@ -282,6 +314,8 @@ export interface DesktopBridge {
   taskbar: DesktopTaskbar;
   screens: DesktopScreens;
   streaming: DesktopStreaming;
+  text: DesktopText;
+  files: DesktopFiles;
   plugins: DesktopPlugins;
   spotify: DesktopSpotify;
   passkeys: DesktopPasskeys;

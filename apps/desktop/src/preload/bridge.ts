@@ -1,5 +1,13 @@
-import type { DesktopBridge, PowerState, UpdateState, TaskbarButtonName, TrayAction } from '@discord/core';
+import type {
+  DesktopBridge,
+  PowerState,
+  SpellingResult,
+  UpdateState,
+  TaskbarButtonName,
+  TrayAction,
+} from '@discord/core';
 import { ipcRenderer, webFrame } from 'electron';
+import { FILE_CHANNELS } from '@desktop/files/channels';
 import { PASSKEY_CHANNELS } from '@desktop/passkeys/channels';
 import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
 import { POWER_CHANNELS } from '@desktop/power/channels';
@@ -8,6 +16,7 @@ import { SPOTIFY_CHANNELS } from '@desktop/spotify/channels';
 import { STREAMING_CHANNELS } from '@desktop/streaming/channels';
 import { SYSTEM_CHANNELS } from '@desktop/system/channels';
 import { TASKBAR_CHANNELS } from '@desktop/taskbar/channels';
+import { TEXT_CHANNELS } from '@desktop/text/channels';
 import { TRAY_CHANNELS } from '@desktop/tray/channels';
 import { SCREEN_CHANNELS } from '@desktop/screens/channels';
 import { hasSystemPicker } from '@desktop/screens/hasSystemPicker';
@@ -45,6 +54,22 @@ export const bridge: DesktopBridge = {
         void listener().finally(() => ipcRenderer.send(WINDOW_CHANNELS.readyToClose));
       });
     },
+  },
+
+  text: {
+    correct: (word) => ipcRenderer.send(TEXT_CHANNELS.correct, word),
+    edit: (edit) => ipcRenderer.send(TEXT_CHANNELS.edit, edit),
+    setLanguages: (locales) => ipcRenderer.send(TEXT_CHANNELS.setLanguages, locales),
+    setLearnedWords: (words) => ipcRenderer.send(TEXT_CHANNELS.setLearnedWords, words),
+
+    onSpelling: (listener) => {
+      ipcRenderer.removeAllListeners(TEXT_CHANNELS.spelling);
+      ipcRenderer.on(TEXT_CHANNELS.spelling, (_event, result: SpellingResult) => listener(result));
+    },
+  },
+
+  files: {
+    save: (name, content) => ipcRenderer.invoke(FILE_CHANNELS.save, { name, content }),
   },
 
   power: {

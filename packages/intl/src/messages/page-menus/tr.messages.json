@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Sözlüğe Ekle",
+  "COPY_EMAIL_ADDRESS": "E-posta Adresini Kopyala",
+  "COPY_IMAGE_LINK": "Görsel Bağlantısını Kopyala",
+  "COPY_PHONE_NUMBER": "Telefon Numarasını Kopyala",
+  "CUT": "Kes",
+  "ERROR_SAVING_IMAGE": "Resim kaydedilemiyor",
+  "IMAGE_ACTIONS_MENU_LABEL": "Görsel Eylemleri",
+  "LANGUAGES": "Diller",
+  "OPEN_IMAGE_LINK": "Görsel Bağlantısını Aç",
+  "OPEN_MEDIA_LINK": "Medya Bağlantısını Aç",
+  "PASTE": "Yapıştır",
+  "REMOVE_FROM_DICTIONARY": "Sözlükten Kaldır",
+  "SAVE_IMAGE_MENU_ITEM": "Görseli Kaydet",
+  "SEARCH_WITH_GOOGLE": "Google ile Ara",
+  "SPELLCHECK": "Yazım Denetimi",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Metin Alanı Eylemleri",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Mesaj Gönder Butonu",
+  "TEXT_ACTIONS_MENU_LABEL": "Metin Eylemleri",
+  "TOAST_IMAGE_SAVED": "Görsel Kaydedildi"
+}

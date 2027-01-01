@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "เพิ่มไปในพจนานุกรม",
+  "COPY_EMAIL_ADDRESS": "คัดลอกที่อยู่อีเมล",
+  "COPY_IMAGE_LINK": "คัดลอกลิงก์รูปภาพ",
+  "COPY_PHONE_NUMBER": "คัดลอกหมายเลขโทรศัพท์",
+  "CUT": "ตัด",
+  "ERROR_SAVING_IMAGE": "ไม่สามารถบันทึกรูปภาพได้",
+  "IMAGE_ACTIONS_MENU_LABEL": "การดำเนินการสำหรับภาพ",
+  "LANGUAGES": "ภาษา",
+  "OPEN_IMAGE_LINK": "เปิดลิงก์รูปภาพ",
+  "OPEN_MEDIA_LINK": "เปิดลิงก์สื่อ",
+  "PASTE": "วาง",
+  "REMOVE_FROM_DICTIONARY": "ลบออกจากพจนานุกรม",
+  "SAVE_IMAGE_MENU_ITEM": "บันทึกรูปภาพ",
+  "SEARCH_WITH_GOOGLE": "ค้นหาด้วยกูเกิล",
+  "SPELLCHECK": "ตรวจตัวสะกด",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "การดำเนินการสำหรับพื้นที่ข้อความ",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "ปุ่มส่งข้อความ",
+  "TEXT_ACTIONS_MENU_LABEL": "การดำเนินการสำหรับข้อความ",
+  "TOAST_IMAGE_SAVED": "บันทึกรูปแล้ว"
+}

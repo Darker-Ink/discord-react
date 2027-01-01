@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Adicionar ao dicionário",
+  "COPY_EMAIL_ADDRESS": "Copiar endereço de e-mail",
+  "COPY_IMAGE_LINK": "Copiar link da imagem",
+  "COPY_PHONE_NUMBER": "Copiar número de telefone",
+  "CUT": "Recortar",
+  "ERROR_SAVING_IMAGE": "Não foi possível salvar a imagem",
+  "IMAGE_ACTIONS_MENU_LABEL": "Ações de imagem",
+  "LANGUAGES": "Idiomas",
+  "OPEN_IMAGE_LINK": "Abrir link de imagem",
+  "OPEN_MEDIA_LINK": "Abrir link de mídia",
+  "PASTE": "Colar",
+  "REMOVE_FROM_DICTIONARY": "Remover do Dicionário",
+  "SAVE_IMAGE_MENU_ITEM": "Salvar imagem",
+  "SEARCH_WITH_GOOGLE": "Pesquisar no Google",
+  "SPELLCHECK": "Corretor ortográfico",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Ações de área de texto",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Botão Enviar mensagem",
+  "TEXT_ACTIONS_MENU_LABEL": "Ações de texto",
+  "TOAST_IMAGE_SAVED": "Imagem salva"
+}

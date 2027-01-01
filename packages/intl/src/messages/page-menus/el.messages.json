@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Προσθήκη στο λεξικό",
+  "COPY_EMAIL_ADDRESS": "Αντιγραφή διεύθυνσης email",
+  "COPY_IMAGE_LINK": "Αντιγραφή συνδέσμου εικόνας",
+  "COPY_PHONE_NUMBER": "Αντιγραφή αριθμού τηλεφώνου",
+  "CUT": "Αποκοπή",
+  "ERROR_SAVING_IMAGE": "Δεν ήταν δυνατή η αποθήκευση της εικόνας",
+  "IMAGE_ACTIONS_MENU_LABEL": "Ενέργειες εικόνας",
+  "LANGUAGES": "Γλώσσες",
+  "OPEN_IMAGE_LINK": "Άνοιγμα συνδέσμου εικόνας",
+  "OPEN_MEDIA_LINK": "Άνοιγμα συνδέσμου πολυμέσων",
+  "PASTE": "Επικόλληση",
+  "REMOVE_FROM_DICTIONARY": "Αφαίρεση από το λεξικό",
+  "SAVE_IMAGE_MENU_ITEM": "Αποθήκευση εικόνας",
+  "SEARCH_WITH_GOOGLE": "Αναζήτηση με το Google",
+  "SPELLCHECK": "Ορθογραφικός έλεγχος",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Ενέργειες περιοχής κειμένου",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Κουμπί αποστολής μηνύματος",
+  "TEXT_ACTIONS_MENU_LABEL": "Ενέργειες κειμένου",
+  "TOAST_IMAGE_SAVED": "Η εικόνα αποθηκεύτηκε"
+}

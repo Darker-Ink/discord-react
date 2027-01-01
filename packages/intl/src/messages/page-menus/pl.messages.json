@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Dodaj do słownika",
+  "COPY_EMAIL_ADDRESS": "Kopiuj adres e-mail",
+  "COPY_IMAGE_LINK": "Kopiuj link do obrazu",
+  "COPY_PHONE_NUMBER": "Kopiuj numer telefonu",
+  "CUT": "Wytnij",
+  "ERROR_SAVING_IMAGE": "Nie można zapisać obrazu",
+  "IMAGE_ACTIONS_MENU_LABEL": "Działania dotyczące obrazów",
+  "LANGUAGES": "Języki",
+  "OPEN_IMAGE_LINK": "Otwórz link do obrazu",
+  "OPEN_MEDIA_LINK": "Otwórz link do multimediów",
+  "PASTE": "Wklej",
+  "REMOVE_FROM_DICTIONARY": "Usuń ze słownika",
+  "SAVE_IMAGE_MENU_ITEM": "Zapisz obraz",
+  "SEARCH_WITH_GOOGLE": "Wyszukaj w Google",
+  "SPELLCHECK": "Sprawdzanie pisowni",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Działania dotyczące pól tekstowych",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Przycisk Wyślij wiadomość",
+  "TEXT_ACTIONS_MENU_LABEL": "Działania dotyczące tekstu",
+  "TOAST_IMAGE_SAVED": "Zapisano obraz"
+}

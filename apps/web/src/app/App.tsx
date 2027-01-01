@@ -12,6 +12,7 @@ import { RequiredActionHost } from '@/features/account';
 import { FloatingCall, SoundGate } from '@/features/call';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
+import { PageMenuHost } from '@/features/page-menus';
 import { PopoutWindowHost } from '@/features/popout-windows';
 import { LayerHost } from '@/features/settings';
 import { StageHost } from '@/features/stages';
@@ -107,6 +108,7 @@ export const App = () => {
 
       <CaptchaHost />
       <PopoutWindowHost />
+      <PageMenuHost />
       {window.desktop && <SystemBar />}
     </Providers>
   );

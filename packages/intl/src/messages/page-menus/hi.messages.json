@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "डिक्शनरी में जोड़ें",
+  "COPY_EMAIL_ADDRESS": "ईमेल एड्रेस कॉपी करें",
+  "COPY_IMAGE_LINK": "इमेज लिंक कॉपी करें",
+  "COPY_PHONE_NUMBER": "फ़ोन नंबर कॉपी करें",
+  "CUT": "कट करें",
+  "ERROR_SAVING_IMAGE": "इमेज सेव नहीं कर सके",
+  "IMAGE_ACTIONS_MENU_LABEL": "इमेज एक्शन",
+  "LANGUAGES": "भाषाएं",
+  "OPEN_IMAGE_LINK": "इमेज लिंक खोलें",
+  "OPEN_MEDIA_LINK": "मीडिया लिंक खोलें",
+  "PASTE": "पेस्ट करें",
+  "REMOVE_FROM_DICTIONARY": "डिक्शनरी से हटाएं",
+  "SAVE_IMAGE_MENU_ITEM": "इमेज को सेव करें",
+  "SEARCH_WITH_GOOGLE": "Google से सर्च करें",
+  "SPELLCHECK": "स्पेलचेक",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "टैक्स्ट एरिया एक्शन",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "मैसेज भेजें बटन",
+  "TEXT_ACTIONS_MENU_LABEL": "टैक्स्ट एक्शन",
+  "TOAST_IMAGE_SAVED": "इमेज सेव हो गई है"
+}

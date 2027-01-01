@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Thêm Vào Từ Điển",
+  "COPY_EMAIL_ADDRESS": "Sao Chép Địa Chỉ Email",
+  "COPY_IMAGE_LINK": "Sao Chép Liên Kết Hình Ảnh",
+  "COPY_PHONE_NUMBER": "Sao Chép Số Điện Thoại",
+  "CUT": "Cắt",
+  "ERROR_SAVING_IMAGE": "Không thể lưu hình ảnh",
+  "IMAGE_ACTIONS_MENU_LABEL": "Tác Vụ Hình Ảnh",
+  "LANGUAGES": "Ngôn ngữ",
+  "OPEN_IMAGE_LINK": "Mở Liên Kết Hình Ảnh",
+  "OPEN_MEDIA_LINK": "Mở Liên Kết Đa Phương Tiện",
+  "PASTE": "Dán",
+  "REMOVE_FROM_DICTIONARY": "Xóa khỏi Từ Điển",
+  "SAVE_IMAGE_MENU_ITEM": "Lưu Hình Ảnh",
+  "SEARCH_WITH_GOOGLE": "Tìm kiếm với Google",
+  "SPELLCHECK": "Kiểm tra chính tả",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Tác Vụ khu vực chứa Văn Bản",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Nút Gửi tin nhắn",
+  "TEXT_ACTIONS_MENU_LABEL": "Tác Vụ Văn Bản",
+  "TOAST_IMAGE_SAVED": "Đã Lưu Ảnh"
+}

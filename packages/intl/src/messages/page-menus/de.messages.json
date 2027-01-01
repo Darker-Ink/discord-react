@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Zum Wörterbuch hinzufügen",
+  "COPY_EMAIL_ADDRESS": "E-Mail-Adresse kopieren",
+  "COPY_IMAGE_LINK": "Bildlink kopieren",
+  "COPY_PHONE_NUMBER": "Telefonnummer kopieren",
+  "CUT": "Ausschneiden",
+  "ERROR_SAVING_IMAGE": "Bild kann nicht gespeichert werden",
+  "IMAGE_ACTIONS_MENU_LABEL": "Bildaktionen",
+  "LANGUAGES": "Sprachen",
+  "OPEN_IMAGE_LINK": "Bildlink öffnen",
+  "OPEN_MEDIA_LINK": "Medienlink aufrufen",
+  "PASTE": "Einfügen",
+  "REMOVE_FROM_DICTIONARY": "Aus dem Wörterbuch entfernen",
+  "SAVE_IMAGE_MENU_ITEM": "Bild speichern",
+  "SEARCH_WITH_GOOGLE": "Mit Google suchen",
+  "SPELLCHECK": "Rechtschreibprüfung",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Textbereichsaktionen",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Schaltfläche „Nachrichten senden“",
+  "TEXT_ACTIONS_MENU_LABEL": "Textaktionen",
+  "TOAST_IMAGE_SAVED": "Bild gespeichert"
+}

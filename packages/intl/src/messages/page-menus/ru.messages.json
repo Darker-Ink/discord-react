@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Добавить в словарь",
+  "COPY_EMAIL_ADDRESS": "Копировать адрес электронной почты",
+  "COPY_IMAGE_LINK": "Копировать ссылку на изображение",
+  "COPY_PHONE_NUMBER": "Копировать номер телефона",
+  "CUT": "Вырезать",
+  "ERROR_SAVING_IMAGE": "Не удалось сохранить изображение",
+  "IMAGE_ACTIONS_MENU_LABEL": "Действия с изображением",
+  "LANGUAGES": "Языки",
+  "OPEN_IMAGE_LINK": "Открыть ссылку на изображение",
+  "OPEN_MEDIA_LINK": "Открыть ссылку на медиафайл",
+  "PASTE": "Вставить",
+  "REMOVE_FROM_DICTIONARY": "Удалить из словаря",
+  "SAVE_IMAGE_MENU_ITEM": "Сохранить изображение",
+  "SEARCH_WITH_GOOGLE": "Искать в Google",
+  "SPELLCHECK": "Проверка правописания",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Действия с текстовым полем",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Кнопка отправки сообщений",
+  "TEXT_ACTIONS_MENU_LABEL": "Действия с текстом",
+  "TOAST_IMAGE_SAVED": "Изображение сохранено"
+}

@@ -276,7 +276,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   };
 
   return (
-    <div ref={containerRef}>
+    <div ref={containerRef} data-composer>
       <ChannelTextArea
         ref={editorRef}
         className={styles.input}

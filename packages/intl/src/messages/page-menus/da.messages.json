@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Føj til biblioteket",
+  "COPY_EMAIL_ADDRESS": "Kopiér e-mailadresse",
+  "COPY_IMAGE_LINK": "Kopiér billedlink",
+  "COPY_PHONE_NUMBER": "Kopiér telefonnummer",
+  "CUT": "Klip",
+  "ERROR_SAVING_IMAGE": "Kunne ikke gemme billede",
+  "IMAGE_ACTIONS_MENU_LABEL": "Handlinger for billeder",
+  "LANGUAGES": "Sprog",
+  "OPEN_IMAGE_LINK": "Åbn billedlink",
+  "OPEN_MEDIA_LINK": "Åbn medierlink",
+  "PASTE": "Indsæt",
+  "REMOVE_FROM_DICTIONARY": "Fjern fra ordbog",
+  "SAVE_IMAGE_MENU_ITEM": "Gem billede",
+  "SEARCH_WITH_GOOGLE": "Søg med Google",
+  "SPELLCHECK": "Stavekontrol",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Handlinger for tekstområde",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Send besked-knap",
+  "TEXT_ACTIONS_MENU_LABEL": "Teksthandlinger",
+  "TOAST_IMAGE_SAVED": "Billede blev gemt"
+}

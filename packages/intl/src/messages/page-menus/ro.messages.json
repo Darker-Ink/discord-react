@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Adaugă în dicționar",
+  "COPY_EMAIL_ADDRESS": "Copiază adresa de e-mail",
+  "COPY_IMAGE_LINK": "Copiază linkul imaginii",
+  "COPY_PHONE_NUMBER": "Copiază numărul de telefon",
+  "CUT": "Taie",
+  "ERROR_SAVING_IMAGE": "Nu s-a putut salva imaginea",
+  "IMAGE_ACTIONS_MENU_LABEL": "Acțiuni pentru imagine",
+  "LANGUAGES": "Limbi",
+  "OPEN_IMAGE_LINK": "Deschide linkul imaginii",
+  "OPEN_MEDIA_LINK": "Deschide linkul media",
+  "PASTE": "Lipește",
+  "REMOVE_FROM_DICTIONARY": "Elimină din dicționar",
+  "SAVE_IMAGE_MENU_ITEM": "Salvează imaginea",
+  "SEARCH_WITH_GOOGLE": "Caută pe Google",
+  "SPELLCHECK": "Corector ortografic",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Acțiuni pentru zona de text",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Butonul Trimite mesaj",
+  "TEXT_ACTIONS_MENU_LABEL": "Acțiuni pentru text",
+  "TOAST_IMAGE_SAVED": "Imagine salvată"
+}

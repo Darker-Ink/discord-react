@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Toevoegen aan bibliotheek",
+  "COPY_EMAIL_ADDRESS": "E-mailadres kopiëren",
+  "COPY_IMAGE_LINK": "Afbeeldingslink kopiëren",
+  "COPY_PHONE_NUMBER": "Telefoonnummer kopiëren",
+  "CUT": "Knippen",
+  "ERROR_SAVING_IMAGE": "Afbeelding opslaan mislukt",
+  "IMAGE_ACTIONS_MENU_LABEL": "Afbeeldingacties",
+  "LANGUAGES": "Talen",
+  "OPEN_IMAGE_LINK": "Afbeeldingslink openen",
+  "OPEN_MEDIA_LINK": "Link naar beeldmateriaal openen",
+  "PASTE": "Plakken",
+  "REMOVE_FROM_DICTIONARY": "Verwijderen uit woordenboek",
+  "SAVE_IMAGE_MENU_ITEM": "Afbeelding opslaan",
+  "SEARCH_WITH_GOOGLE": "Zoeken met Google",
+  "SPELLCHECK": "Spellingscontrole",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Tekstgebiedacties",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Knop 'Berichten verzenden'",
+  "TEXT_ACTIONS_MENU_LABEL": "Tekstacties",
+  "TOAST_IMAGE_SAVED": "Afbeelding opgeslagen"
+}

@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Hozzáadás a szótárhoz",
+  "COPY_EMAIL_ADDRESS": "E-mail-cím másolása",
+  "COPY_IMAGE_LINK": "Képhivatkozás másolása",
+  "COPY_PHONE_NUMBER": "Telefonszám másolása",
+  "CUT": "Kivágás",
+  "ERROR_SAVING_IMAGE": "A kép mentése sikertelen",
+  "IMAGE_ACTIONS_MENU_LABEL": "Képműveletek",
+  "LANGUAGES": "Nyelvek",
+  "OPEN_IMAGE_LINK": "Képhivatkozás megnyitása",
+  "OPEN_MEDIA_LINK": "Médiahivatkozás megnyitása",
+  "PASTE": "Beillesztés",
+  "REMOVE_FROM_DICTIONARY": "Eltávolítás a szótárból",
+  "SAVE_IMAGE_MENU_ITEM": "Kép mentése",
+  "SEARCH_WITH_GOOGLE": "Google-keresés",
+  "SPELLCHECK": "Helyesírás-ellenőrzés",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Szövegterületi műveletek",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Üzenet küldése gomb",
+  "TEXT_ACTIONS_MENU_LABEL": "Szövegműveletek",
+  "TOAST_IMAGE_SAVED": "Kép mentésre került"
+}

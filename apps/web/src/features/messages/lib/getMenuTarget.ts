@@ -4,6 +4,9 @@ export interface MenuTarget {
 
   link: string | null;
 
+  /** The address of a picture. */
+  image: string | null;
+
   /** The person whose name, picture or mention was clicked. */
   userId: string | null;
 }
@@ -16,6 +19,7 @@ export const getMenuTarget = (target: Element): MenuTarget => {
   return {
     selection: isOnSelection ? (selection?.toString().trim() ?? '') : '',
     link: target.closest('[href]')?.getAttribute('href') ?? null,
+    image: target.closest<HTMLImageElement>('img')?.src ?? null,
     userId: target.closest<HTMLElement>('[data-user-id]')?.dataset.userId ?? null,
   };
 };

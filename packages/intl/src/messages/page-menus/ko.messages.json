@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "사전에 추가하기",
+  "COPY_EMAIL_ADDRESS": "이메일 주소 복사",
+  "COPY_IMAGE_LINK": "이미지 링크 복사",
+  "COPY_PHONE_NUMBER": "전화번호 복사",
+  "CUT": "잘라내기",
+  "ERROR_SAVING_IMAGE": "이미지를 저장하지 못했어요",
+  "IMAGE_ACTIONS_MENU_LABEL": "이미지 동작",
+  "LANGUAGES": "언어",
+  "OPEN_IMAGE_LINK": "이미지 링크 열기",
+  "OPEN_MEDIA_LINK": "미디어 링크 열기",
+  "PASTE": "붙여넣기",
+  "REMOVE_FROM_DICTIONARY": "사전에서 삭제하기",
+  "SAVE_IMAGE_MENU_ITEM": "이미지 저장",
+  "SEARCH_WITH_GOOGLE": "구글에 검색하기",
+  "SPELLCHECK": "맞춤법 검사",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "텍스트 영역 동작",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "메시지 보내기 버튼",
+  "TEXT_ACTIONS_MENU_LABEL": "텍스트 동작",
+  "TOAST_IMAGE_SAVED": "이미지 저장 완료"
+}

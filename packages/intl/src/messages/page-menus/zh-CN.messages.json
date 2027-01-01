@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "添加到词典",
+  "COPY_EMAIL_ADDRESS": "复制电子邮箱地址",
+  "COPY_IMAGE_LINK": "复制图片链接",
+  "COPY_PHONE_NUMBER": "复制电话号码",
+  "CUT": "剪切",
+  "ERROR_SAVING_IMAGE": "无法保存图片",
+  "IMAGE_ACTIONS_MENU_LABEL": "图片操作",
+  "LANGUAGES": "语言",
+  "OPEN_IMAGE_LINK": "打开图片链接",
+  "OPEN_MEDIA_LINK": "打开媒体链接",
+  "PASTE": "粘贴",
+  "REMOVE_FROM_DICTIONARY": "从目录中移除",
+  "SAVE_IMAGE_MENU_ITEM": "保存图片",
+  "SEARCH_WITH_GOOGLE": "用谷歌搜索",
+  "SPELLCHECK": "错别字检查",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "文字区域操作",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "发送消息按钮",
+  "TEXT_ACTIONS_MENU_LABEL": "文字信息操作",
+  "TOAST_IMAGE_SAVED": "保存图片"
+}

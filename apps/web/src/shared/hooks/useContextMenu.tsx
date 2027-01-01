@@ -37,6 +37,9 @@ export const useContextMenu = (
     setPoint(getMenuPoint(event));
   }, []);
 
+  /** For a click that React doesn't know about. */
+  const openContextMenuAt = useCallback((x: number, y: number) => setPoint(new DOMRect(x, y)), []);
+
   const onClose = useCallback(() => setPoint(null), []);
 
   const contextMenu = point && (
@@ -54,5 +57,5 @@ export const useContextMenu = (
     </FloatingLayer>
   );
 
-  return { openContextMenu, contextMenu };
+  return { openContextMenu, openContextMenuAt, contextMenu };
 };

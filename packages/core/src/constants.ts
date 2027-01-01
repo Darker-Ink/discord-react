@@ -2363,6 +2363,7 @@ export const HelpArticle = {
   RestrictedUsers: '28084948873623',
   SensitiveContent: '115000068672',
   ServerBoosts: '360028038352',
+  SpellCheck: '360000877191',
   ServerPrivacy: '7924992471191',
   ServerTags: '31444248479639',
   ServerTypes: '14078261239831',

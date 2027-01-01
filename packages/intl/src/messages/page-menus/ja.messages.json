@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "辞書に追加",
+  "COPY_EMAIL_ADDRESS": "メールアドレスをコピー",
+  "COPY_IMAGE_LINK": "画像リンクをコピー",
+  "COPY_PHONE_NUMBER": "電話番号をコピー",
+  "CUT": "切り取り",
+  "ERROR_SAVING_IMAGE": "画像を保存できません",
+  "IMAGE_ACTIONS_MENU_LABEL": "画像関連の操作",
+  "LANGUAGES": "言語",
+  "OPEN_IMAGE_LINK": "画像リンクを開く",
+  "OPEN_MEDIA_LINK": "メディアリンクを開く",
+  "PASTE": "貼り付け",
+  "REMOVE_FROM_DICTIONARY": "ディクショナリから削除",
+  "SAVE_IMAGE_MENU_ITEM": "画像を保存",
+  "SEARCH_WITH_GOOGLE": "Googleで検索",
+  "SPELLCHECK": "スペルチェック",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "テキストエリア操作",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "メッセージを送るボタン",
+  "TEXT_ACTIONS_MENU_LABEL": "テキスト関連の操作",
+  "TOAST_IMAGE_SAVED": "イメージを保存しました"
+}

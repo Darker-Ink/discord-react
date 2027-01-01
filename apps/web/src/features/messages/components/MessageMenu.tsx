@@ -28,6 +28,7 @@ import {
 import { useCommandsItem } from '@/features/commands';
 import { startEditing } from '@/features/composer';
 import { messageModals, openEndPoll, openForward, openReactions, openReportMessage } from '@/features/message-modals';
+import { renderImageItems, renderLinkItems, renderSearchItem } from '@/features/page-menus';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
@@ -79,10 +80,14 @@ const renderItem = (
 };
 
 const renderTargetItems = ({ selection, link }: MenuTarget) => (
-  <MenuGroup>
-    {selection && renderItem(t.COPY, CopyIcon, () => copy(selection))}
-    {link && renderItem(t.COPY_LINK, LinkIcon, () => void copyLink(link))}
-  </MenuGroup>
+  <>
+    <MenuGroup>
+      {selection && renderItem(t.COPY, CopyIcon, () => copy(selection))}
+      {!window.desktop && link && renderItem(t.COPY_LINK, LinkIcon, () => void copyLink(link))}
+    </MenuGroup>
+
+    <MenuGroup>{renderSearchItem(selection)}</MenuGroup>
+  </>
 );
 
 export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
@@ -167,6 +172,13 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>{isDeveloper && !sendState && renderItem(t.COPY_ID_MESSAGE, IdIcon, () => copy(id))}</MenuGroup>
+
+      {target && (
+        <>
+          <MenuGroup>{renderImageItems(target.image)}</MenuGroup>
+          <MenuGroup>{renderLinkItems(target.link ?? target.image, { isDeveloper })}</MenuGroup>
+        </>
+      )}
     </Menu>
   );
 };

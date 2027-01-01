@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "加入字典",
+  "COPY_EMAIL_ADDRESS": "複製電子郵件地址",
+  "COPY_IMAGE_LINK": "複製圖片連結",
+  "COPY_PHONE_NUMBER": "複製電話號碼",
+  "CUT": "剪下",
+  "ERROR_SAVING_IMAGE": "無法儲存圖片",
+  "IMAGE_ACTIONS_MENU_LABEL": "圖片操作",
+  "LANGUAGES": "語言",
+  "OPEN_IMAGE_LINK": "開啟圖片連結",
+  "OPEN_MEDIA_LINK": "開啟媒體連結",
+  "PASTE": "貼上",
+  "REMOVE_FROM_DICTIONARY": "從字典移除",
+  "SAVE_IMAGE_MENU_ITEM": "儲存圖片",
+  "SEARCH_WITH_GOOGLE": "以 Google 搜尋",
+  "SPELLCHECK": "檢查拼寫",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "文字區域操作",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "傳送訊息按鈕",
+  "TEXT_ACTIONS_MENU_LABEL": "文字操作",
+  "TOAST_IMAGE_SAVED": "已儲存圖片"
+}

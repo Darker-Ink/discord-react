@@ -9,6 +9,7 @@ import { useHistory } from '@/features/messages/hooks/useHistory';
 import { useJump } from '@/features/messages/hooks/useJump';
 import { MessageContext, type MessageContextValue } from '@/features/messages/hooks/useMessageContext';
 import { useMessageScroll } from '@/features/messages/hooks/useMessageScroll';
+import { useViewerOptions } from '@/features/page-menus';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { useReading } from '@/features/messages/hooks/useReading';
@@ -43,6 +44,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   const member = useMember(guildId, userId);
   const settings = useGuildSettings(guildId);
   const name = useChannelName(channel);
+  const viewerOptions = useViewerOptions();
   const channelAbilities = useChannelAbilities(channel);
   const messageGroupSpacing = useMessageGroupSpacing();
   const [, navigate] = useLocation();
@@ -89,7 +91,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   return (
     <MessageContext.Provider value={context}>
       <MessageActionsContext.Provider value={actions}>
-        <MediaViewerProvider>
+        <MediaViewerProvider moreMenuOptions={viewerOptions}>
           <MessagesWrapper
             messageGroupSpacing={messageGroupSpacing}
             newMessagesBar={

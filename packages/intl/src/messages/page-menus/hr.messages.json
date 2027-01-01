@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Dodaj u rječnik",
+  "COPY_EMAIL_ADDRESS": "Kopiraj adresu e-pošte",
+  "COPY_IMAGE_LINK": "Kopiraj link slike",
+  "COPY_PHONE_NUMBER": "Kopiraj broj telefona",
+  "CUT": "Izreži",
+  "ERROR_SAVING_IMAGE": "Nije moguće spremiti sliku",
+  "IMAGE_ACTIONS_MENU_LABEL": "Radnje vezane uz slike",
+  "LANGUAGES": "Jezici",
+  "OPEN_IMAGE_LINK": "Otvori link slike",
+  "OPEN_MEDIA_LINK": "Otvori medijski link",
+  "PASTE": "Zalijepi",
+  "REMOVE_FROM_DICTIONARY": "Ukloni iz rječnika",
+  "SAVE_IMAGE_MENU_ITEM": "Spremi sliku",
+  "SEARCH_WITH_GOOGLE": "Google pretraga",
+  "SPELLCHECK": "Provjera pravopisa",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Radnje vezane uz prostor za tekst",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Gumb za slanje poruka",
+  "TEXT_ACTIONS_MENU_LABEL": "Radnje vezane uz tekst",
+  "TOAST_IMAGE_SAVED": "Slika je spremljena"
+}

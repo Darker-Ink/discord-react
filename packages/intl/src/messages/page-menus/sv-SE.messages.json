@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Lägg till i ordlista",
+  "COPY_EMAIL_ADDRESS": "Kopiera e-postadress",
+  "COPY_IMAGE_LINK": "Kopiera bildlänk",
+  "COPY_PHONE_NUMBER": "Kopiera telefonnummer",
+  "CUT": "Klipp ut",
+  "ERROR_SAVING_IMAGE": "Kunde inte spara bild",
+  "IMAGE_ACTIONS_MENU_LABEL": "Bildåtgärder",
+  "LANGUAGES": "Språk",
+  "OPEN_IMAGE_LINK": "Öppna bildlänk",
+  "OPEN_MEDIA_LINK": "Öppna medialänk",
+  "PASTE": "Klistra in",
+  "REMOVE_FROM_DICTIONARY": "Ta bort från ordbok",
+  "SAVE_IMAGE_MENU_ITEM": "Spara bild",
+  "SEARCH_WITH_GOOGLE": "Sök med Google",
+  "SPELLCHECK": "Stavningskontroll",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Textområdesåtgärder",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Skicka meddelanden-knapp",
+  "TEXT_ACTIONS_MENU_LABEL": "Textåtgärder",
+  "TOAST_IMAGE_SAVED": "Bild sparad"
+}

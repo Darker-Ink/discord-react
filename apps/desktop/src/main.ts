@@ -2,6 +2,7 @@ import { app } from 'electron';
 import { APP_ID, WINDOWS_ID } from './identity';
 import { answerInstaller } from './installer';
 import { moveOldData } from './moveOldData';
+import { serveFiles } from './files';
 import { limitPermissions } from './permissions';
 import { presentAsDiscord } from './network';
 import { servePasskeys } from './passkeys';
@@ -14,6 +15,7 @@ import { serveStreaming } from './streaming';
 import { applySystemSettings, serveSystem } from './system';
 import { serveScreens } from './screens';
 import { serveTokenStore } from './tokenStore';
+import { serveText } from './text';
 import { setUserAgent } from './userAgent';
 import { prepareApp } from './splash/prepareApp';
 import { serveTaskbar } from './taskbar';
@@ -50,6 +52,8 @@ const start = async () => {
   serveShortcuts();
   serveStreaming();
   serveSystem();
+  serveFiles();
+  serveText();
   serveTaskbar();
 
   serveTray({

@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Legg til i ordbok",
+  "COPY_EMAIL_ADDRESS": "Kopier e-postadresse",
+  "COPY_IMAGE_LINK": "Kopier bildelenke",
+  "COPY_PHONE_NUMBER": "Kopier telefonnummer",
+  "CUT": "Klipp ut",
+  "ERROR_SAVING_IMAGE": "Bildet kan ikke lagres",
+  "IMAGE_ACTIONS_MENU_LABEL": "Bildehandlinger",
+  "LANGUAGES": "Språk",
+  "OPEN_IMAGE_LINK": "Åpne bildelenke",
+  "OPEN_MEDIA_LINK": "Åpne medielenke",
+  "PASTE": "Lim inn",
+  "REMOVE_FROM_DICTIONARY": "Fjern fra ordlisten",
+  "SAVE_IMAGE_MENU_ITEM": "Lagre bilde",
+  "SEARCH_WITH_GOOGLE": "Søk med Google",
+  "SPELLCHECK": "Stavekontroll",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Tekstområdehandlinger",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Send melding-knapp",
+  "TEXT_ACTIONS_MENU_LABEL": "Teksthandlinger",
+  "TOAST_IMAGE_SAVED": "Bildet ble lagret"
+}

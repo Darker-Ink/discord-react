@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Добави към речника",
+  "COPY_EMAIL_ADDRESS": "Копиране на имейл адрес",
+  "COPY_IMAGE_LINK": "Копиране на връзка към изображението",
+  "COPY_PHONE_NUMBER": "Копиране на телефонен номер",
+  "CUT": "Изрязване",
+  "ERROR_SAVING_IMAGE": "Изображението не може да се запази",
+  "IMAGE_ACTIONS_MENU_LABEL": "Действия с изображения",
+  "LANGUAGES": "Езици",
+  "OPEN_IMAGE_LINK": "Отваряне на връзката към изображението",
+  "OPEN_MEDIA_LINK": "Отваряне на връзка с мултимедийно съдържание",
+  "PASTE": "Поставяне",
+  "REMOVE_FROM_DICTIONARY": "Премахни от речника",
+  "SAVE_IMAGE_MENU_ITEM": "Запази изображението",
+  "SEARCH_WITH_GOOGLE": "Търсене с Google",
+  "SPELLCHECK": "Проверка на правописа",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Действия с текстова област",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Бутон за изпращане на съобщение",
+  "TEXT_ACTIONS_MENU_LABEL": "Действия с текст",
+  "TOAST_IMAGE_SAVED": "Изображението е запаметено"
+}

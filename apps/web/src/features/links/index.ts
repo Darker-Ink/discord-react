@@ -1,3 +1,4 @@
+export { followLink } from './lib/followLink';
 export { findAppAction } from './lib/openInApp';
 export { goToChannel } from './lib/goToChannel';
 export { LINK_ACTIONS } from './lib/linkActions';

@@ -1,0 +1,21 @@
+{
+  "ADD_TO_DICTIONARY": "Įtraukti į žodyną",
+  "COPY_EMAIL_ADDRESS": "Kopijuoti el. pašto adresą",
+  "COPY_IMAGE_LINK": "Kopijuoti vaizdo nuorodą",
+  "COPY_PHONE_NUMBER": "Kopijuoti telefono numerį",
+  "CUT": "Iškirpti",
+  "ERROR_SAVING_IMAGE": "Nepavyko išsaugoti vaizdo",
+  "IMAGE_ACTIONS_MENU_LABEL": "Veiksmai su vaizdais",
+  "LANGUAGES": "Kalbos",
+  "OPEN_IMAGE_LINK": "Atidaryti vaizdo nuorodą",
+  "OPEN_MEDIA_LINK": "Atidaryti medijos nuorodą",
+  "PASTE": "Įklijuoti",
+  "REMOVE_FROM_DICTIONARY": "Pašalinti iš žodyno",
+  "SAVE_IMAGE_MENU_ITEM": "Išsaugoti vaizdą",
+  "SEARCH_WITH_GOOGLE": "Ieškoti su Google",
+  "SPELLCHECK": "Rašybos tikrinimas",
+  "TEXTAREA_ACTIONS_MENU_LABEL": "Veiksmai teksto laukelyje",
+  "TEXTAREA_ACTIONS_SUBMIT_BUTTON": "Pranešimo siuntimo mygtukas",
+  "TEXT_ACTIONS_MENU_LABEL": "Veiksmai su tekstu",
+  "TOAST_IMAGE_SAVED": "Paveikslėlis išsaugotas"
+}
