@@ -2,7 +2,7 @@ import type { CallStream, Channel, VoiceParticipant } from '@discord/core';
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, GroupIcon, MicrophoneIcon, Text } from 'discord-mana';
 import { LiveBadge } from '@/features/call';
-import { SpeakerFaces } from './SpeakerFaces';
+import { SpeakerFaces } from '@/shared/components/SpeakerFaces';
 import styles from './SectionHeader.module.css';
 
 interface SectionHeaderProps {

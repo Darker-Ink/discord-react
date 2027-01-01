@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "출력 음량",
   "FORM_LABEL_VIDEO_DEVICE": "카메라",
   "GENERIC_ACTIONS_MENU_LABEL": "활동",
+  "GO_LIVE_SHARE_SCREEN": "화면",
   "GUILD_VERIFICATION_GET_ROLE": "역할 받기",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "계정 생성 후 최소 {min}분이 지나야 이 서버에서 말할 수 있어요.",
   "GUILD_VERIFICATION_VOICE_HEADER": "음성 채널에는 아직 접속할 수 없어요!",

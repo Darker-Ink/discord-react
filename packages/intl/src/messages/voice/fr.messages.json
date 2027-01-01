@@ -39,6 +39,7 @@
   "FORM_LABEL_INPUT_VOLUME": "Volume d'entrée",
   "FORM_LABEL_OUTPUT_VOLUME": "Volume de sortie",
   "FORM_LABEL_VIDEO_DEVICE": "Caméra",
+  "GO_LIVE_SHARE_SCREEN": "Écran",
   "GUILD_VERIFICATION_GET_ROLE": "Obtenir un rôle",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Ton compte doit être âgé d'au moins {min} minutes afin de pouvoir parler sur ce serveur.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Tu ne peux pas encore rejoindre les salons vocaux !",

@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "Volumen de salida",
   "FORM_LABEL_VIDEO_DEVICE": "Cámara",
   "GENERIC_ACTIONS_MENU_LABEL": "Acciones",
+  "GO_LIVE_SHARE_SCREEN": "Pantalla",
   "GUILD_VERIFICATION_GET_ROLE": "Obtener rol",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Tu cuenta debe tener al menos {min} minutos de antigüedad para poder hablar en este servidor.",
   "GUILD_VERIFICATION_VOICE_HEADER": "¡Todavía no puedes unirte a los canales de voz!",

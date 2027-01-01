@@ -1,9 +1,10 @@
 .header {
-  padding-inline-end: var(--space-md);
+  padding-block-end: 9px;
+  padding-inline-end: 20px;
 }
 
 .header .toolbar {
-  gap: var(--space-md);
+  gap: 24px;
 }
 
 .header .icon {
@@ -38,6 +39,7 @@
 .requests {
   position: relative;
   display: flex;
+  width: 28px;
 }
 
 .badge {

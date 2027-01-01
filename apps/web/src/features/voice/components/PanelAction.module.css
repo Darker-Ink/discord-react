@@ -1,6 +1,8 @@
 .button {
-  display: grid;
-  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   box-sizing: border-box;
   height: 32px;
   border: 1px solid var(--border-muted);

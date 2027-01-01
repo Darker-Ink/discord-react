@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { CallUser, Channel } from '@discord/core';
 import { Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
@@ -25,6 +26,7 @@ interface CallLobbyProps {
   descriptionVariant: TextProps['variant'];
   nameVariant: 'heading-xxl/semibold' | 'heading-xxl/medium';
   joinText: string;
+  className?: string;
 
   /** Next to the button to join. */
   buttons?: ReactNode;
@@ -38,6 +40,7 @@ export const CallLobby = ({
   descriptionVariant,
   nameVariant,
   joinText,
+  className,
   buttons,
 }: CallLobbyProps) => {
   const canConnect = usePermissions(channel.id).can(Permissions.Connect);
@@ -45,7 +48,7 @@ export const CallLobby = ({
   const columns = people.length === 4 ? 2 : 3;
 
   return (
-    <div className={styles.screen}>
+    <div className={clsx(styles.screen, className)}>
       <CallLights />
 
       <div className={styles.tiles} style={{ maxWidth: TILE_WIDTH * columns }}>

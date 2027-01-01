@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "Гучність пристрою виведення",
   "FORM_LABEL_VIDEO_DEVICE": "Камера",
   "GENERIC_ACTIONS_MENU_LABEL": "Дії",
+  "GO_LIVE_SHARE_SCREEN": "Екран",
   "GUILD_VERIFICATION_GET_ROLE": "Отримати роль",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Твій обліковий запис повинен бути створений щонайменше {min} хв. тому, щоби надсилати повідомлення на цьому сервері.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Ти поки не можеш приєднатися до голосового каналу!",

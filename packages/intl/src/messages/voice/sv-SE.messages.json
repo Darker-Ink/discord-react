@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "Utgångsvolym",
   "FORM_LABEL_VIDEO_DEVICE": "Kamera",
   "GENERIC_ACTIONS_MENU_LABEL": "Åtgärder",
+  "GO_LIVE_SHARE_SCREEN": "Skärm",
   "GUILD_VERIFICATION_GET_ROLE": "Skaffa roll",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Ditt konto måste vara minst {min} minuter gammalt för att du ska kunna prata på den här servern.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Du kan inte gå med i röstkanaler än!",

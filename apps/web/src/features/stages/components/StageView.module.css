@@ -1,5 +1,7 @@
 .view {
   flex: 1;
+  box-sizing: border-box;
+  padding-block-start: 1px;
   min-width: 0;
   overflow: hidden;
   background: var(--black);

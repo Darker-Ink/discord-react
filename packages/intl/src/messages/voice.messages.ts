@@ -48,6 +48,7 @@ export default defineMessages({
   FORM_LABEL_OUTPUT_VOLUME: 'Output Volume',
   FORM_LABEL_VIDEO_DEVICE: 'Camera',
   GENERIC_ACTIONS_MENU_LABEL: 'Actions',
+  GO_LIVE_SHARE_SCREEN: 'Screen',
   GUILD_VERIFICATION_GET_ROLE: 'Get Role',
   GUILD_VERIFICATION_VOICE_ACCOUNT_AGE: 'Your account must be at least {min} minutes old to speak in this server.',
   GUILD_VERIFICATION_VOICE_HEADER: "You can't join voice channels yet!",

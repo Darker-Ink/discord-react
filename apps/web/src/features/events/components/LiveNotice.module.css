@@ -1,0 +1,54 @@
+.notice {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-xs) var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 4px;
+  border-radius: 50%;
+  background: var(--green-360);
+}
+
+.close {
+  display: flex;
+  justify-content: center;
+  width: 20px;
+  margin-inline-start: auto;
+  color: var(--icon-muted);
+}
+
+.icon {
+  flex: none;
+  margin-inline-end: 4px;
+}
+
+.place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.separator {
+  margin-inline: 4px;
+}
+
+/* The pictures come with a wider gap of their own. */
+.names {
+  overflow: hidden;
+  margin-inline-start: -4px;
+  text-overflow: ellipsis;
+}

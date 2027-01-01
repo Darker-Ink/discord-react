@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "आउटपुट वॉल्यूम",
   "FORM_LABEL_VIDEO_DEVICE": "कैमरा",
   "GENERIC_ACTIONS_MENU_LABEL": "एक्शन",
+  "GO_LIVE_SHARE_SCREEN": "स्क्रीन",
   "GUILD_VERIFICATION_GET_ROLE": "रोल पाएं",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "इस सर्वर में बोलने के लिए आपका अकाउंट कम से कम {min} मिनट पुराना होना चाहिए.",
   "GUILD_VERIFICATION_VOICE_HEADER": "आप अभी भी वॉइस चैनल में शामिल नहीं हो सकते!",

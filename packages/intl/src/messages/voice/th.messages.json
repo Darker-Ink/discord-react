@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "ระดับเสียงส่งออก",
   "FORM_LABEL_VIDEO_DEVICE": "กล้อง",
   "GENERIC_ACTIONS_MENU_LABEL": "การกระทำ",
+  "GO_LIVE_SHARE_SCREEN": "หน้าจอ",
   "GUILD_VERIFICATION_GET_ROLE": "รับยศ",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "บัญชีของคุณต้องมีอายุอย่างน้อย {min} นาทีจึงจะสามารถพูดคุยในเซิร์ฟเวอร์นี้ได้",
   "GUILD_VERIFICATION_VOICE_HEADER": "คุณยังไม่สามารถเข้าร่วมช่องสำหรับพูดได้!",

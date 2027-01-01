@@ -1,4 +1,5 @@
 import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { useLocation } from 'wouter';
@@ -14,10 +15,13 @@ interface CameraButtonProps {
 
   /** Whether others could see the user here. */
   canShare: boolean;
+
+  /** Writes what it is next to the icon. */
+  hasText?: boolean;
 }
 
 /** Turns the user's camera on and off. A right click chooses which one. */
-export const CameraButton = ({ channel, canShare }: CameraButtonProps) => {
+export const CameraButton = ({ channel, canShare, hasText }: CameraButtonProps) => {
   const buttonRef = useRef<HTMLElement>(null);
   const [, navigate] = useLocation();
   const { isOn, isUnavailable, isDisabled, label, toggle } = useCamera(channel, canShare);
@@ -43,6 +47,7 @@ export const CameraButton = ({ channel, canShare }: CameraButtonProps) => {
         <PanelAction
           innerRef={buttonRef}
           label={label}
+          text={hasText ? intl.string(t.VIDEO) : undefined}
           isActive={isOn}
           isUnavailable={isUnavailable}
           isDisabled={isDisabled}

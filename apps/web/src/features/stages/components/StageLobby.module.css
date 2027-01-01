@@ -1,0 +1,5 @@
+/* The header lies over the page, so what's in the middle starts below it. */
+.lobby {
+  box-sizing: border-box;
+  padding-block-start: 49px;
+}

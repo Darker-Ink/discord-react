@@ -39,6 +39,7 @@
   "FORM_LABEL_INPUT_VOLUME": "Âm Lượng Đầu Vào",
   "FORM_LABEL_OUTPUT_VOLUME": "Âm Lượng Đầu Ra",
   "GENERIC_ACTIONS_MENU_LABEL": "Hành động",
+  "GO_LIVE_SHARE_SCREEN": "Màn hình",
   "GUILD_VERIFICATION_GET_ROLE": "Nhận Vai Trò",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Tài khoản của bạn phải có thời gian hoạt động ít nhất là {min} phút để có thể nói trong máy chủ này.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Bạn chưa thể tham gia kênh thoại!",

@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "Сила на изходния звук",
   "FORM_LABEL_VIDEO_DEVICE": "Камера",
   "GENERIC_ACTIONS_MENU_LABEL": "Действия",
+  "GO_LIVE_SHARE_SCREEN": "Екран",
   "GUILD_VERIFICATION_GET_ROLE": "Вземи роля",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Акаунтът ти трябва да бъде поне на {min} минути, за да можеш да говориш в този сървър.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Все още не можеш да се присъединяваш към гласови канали!",

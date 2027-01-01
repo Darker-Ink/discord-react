@@ -1,5 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { layout } from '@discord/settings';
+import { LiveNotice } from '@/features/events';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { BANNER_HEIGHT, useBannerScroll } from '@/features/channel-list/hooks/useBannerScroll';
 import styles from './ChannelList.module.css';
@@ -21,6 +22,7 @@ const GuildSidebar = ({ guildId }: { guildId: string }) => {
       aria-label={intl.formatToPlainString(t.GUILD_SIDEBAR_A11Y_LABEL, { guildName: guild.name })}
     >
       <GuildHeader ref={headerRef} guild={guild} isBannerShown={hasBanner && !isScrolledAway} />
+      <LiveNotice guild={guild} />
       <GuildChannels guild={guild} bannerHeight={hasBanner && guild.banner ? BANNER_HEIGHT : 0} onScroll={onScroll} />
     </nav>
   );

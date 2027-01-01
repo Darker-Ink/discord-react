@@ -38,6 +38,7 @@
   "FORM_LABEL_INPUT_VOLUME": "Invoervolume",
   "FORM_LABEL_OUTPUT_VOLUME": "Uitvoervolume",
   "GENERIC_ACTIONS_MENU_LABEL": "Acties",
+  "GO_LIVE_SHARE_SCREEN": "Scherm",
   "GUILD_VERIFICATION_GET_ROLE": "Rol verkrijgen",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Je account moet minstens {min} minuten oud zijn als je wilt kunnen spreken in deze server.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Je kunt nog niet deelnemen aan spraakkanalen!",

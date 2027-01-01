@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "出力音量",
   "FORM_LABEL_VIDEO_DEVICE": "カメラ",
   "GENERIC_ACTIONS_MENU_LABEL": "アクション",
+  "GO_LIVE_SHARE_SCREEN": "画面",
   "GUILD_VERIFICATION_GET_ROLE": "ロールを取得",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "このサーバーでは {min} 分以上前に作成されたアカウントのみ話すことができます。",
   "GUILD_VERIFICATION_VOICE_HEADER": "まだボイスチャンネルには参加できません！",

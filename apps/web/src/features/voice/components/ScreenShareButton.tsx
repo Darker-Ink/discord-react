@@ -12,10 +12,13 @@ interface ScreenShareButtonProps {
 
   /** Whether others could see the user's screen here. */
   canShare: boolean;
+
+  /** Writes what it is next to the icon. */
+  hasText?: boolean;
 }
 
 /** Shares the user's screen. While there's something to stop, it opens a menu instead. */
-export const ScreenShareButton = ({ channel, canShare }: ScreenShareButtonProps) => {
+export const ScreenShareButton = ({ channel, canShare, hasText }: ScreenShareButtonProps) => {
   const buttonRef = useRef<HTMLElement>(null);
   const isSharing = useOwnStream() !== undefined;
   const watched = useWatchedStreams(channel.id);
@@ -33,6 +36,7 @@ export const ScreenShareButton = ({ channel, canShare }: ScreenShareButtonProps)
         <PanelAction
           innerRef={buttonRef}
           label={intl.string(canShare ? t.SHARE_YOUR_SCREEN : t.ACTIVITY_PANEL_GO_LIVE_TOOLTIP_NO_PERMISSION_IN_VOICE)}
+          text={hasText ? intl.string(t.GO_LIVE_SHARE_SCREEN) : undefined}
           isActive={isSharing}
           isDisabled={!canShare}
           aria-pressed={isSharing}

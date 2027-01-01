@@ -1,14 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import {
-  CalendarIcon,
-  ChevronSmallRightIcon,
-  Clickable,
-  Heading,
-  MicrophoneIcon,
-  StageIcon,
-  Text,
-} from 'discord-mana';
+import { CalendarIcon, ChevronSmallRightIcon, Clickable, Heading, MicrophoneIcon, StageIcon, Text } from 'discord-mana';
 import styles from './PromptCard.module.css';
 
 const CARDS = {
@@ -47,7 +39,7 @@ export const PromptCard = ({ kind, isHighlighted = false, onClick, className }: 
           {intl.string(title)}
         </Heading>
 
-        <Text variant="body-sm/normal" color="text-strong">
+        <Text variant="body-xs/normal" color="text-strong">
           {intl.string(description)}
         </Text>
       </div>

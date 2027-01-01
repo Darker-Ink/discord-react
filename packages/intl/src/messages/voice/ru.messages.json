@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "Громкость звука",
   "FORM_LABEL_VIDEO_DEVICE": "Камера",
   "GENERIC_ACTIONS_MENU_LABEL": "Действия",
+  "GO_LIVE_SHARE_SCREEN": "Экран",
   "GUILD_VERIFICATION_GET_ROLE": "Получить роль",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "После создания вашей учётной записи должно пройти {min} минут, чтобы вы смогли отправлять сообщения на этом сервере.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Вы пока что не можете присоединиться к голосовым каналам!",

@@ -40,6 +40,7 @@
   "FORM_LABEL_OUTPUT_VOLUME": "Ulostulon äänenvoimakkuus",
   "FORM_LABEL_VIDEO_DEVICE": "Kamera",
   "GENERIC_ACTIONS_MENU_LABEL": "Toiminnot",
+  "GO_LIVE_SHARE_SCREEN": "Ruutu",
   "GUILD_VERIFICATION_GET_ROLE": "Hanki rooli",
   "GUILD_VERIFICATION_VOICE_ACCOUNT_AGE": "Käyttäjätilisi on oltava vähintään {min} minuuttia vanha, jotta voit puhua tällä palvelimella.",
   "GUILD_VERIFICATION_VOICE_HEADER": "Et voi liittyä vielä puhekanaville!",

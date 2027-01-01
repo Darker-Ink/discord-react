@@ -5,6 +5,7 @@ import { CallLobby, useCanInviteToVoice, useGuestNames } from '@/features/call';
 import { openInvite } from '@/features/invites';
 import { useSpeakerTiles } from '@/features/stages/hooks/useSpeakerTiles';
 import { describeSpeakers } from '@/features/stages/lib/describeSpeakers';
+import styles from './StageLobby.module.css';
 
 /** A stage channel before the user joins it. */
 export const StageLobby = ({ channel }: { channel: Channel }) => {
@@ -15,6 +16,7 @@ export const StageLobby = ({ channel }: { channel: Channel }) => {
 
   return (
     <CallLobby
+      className={styles.lobby}
       channel={channel}
       people={people}
       description={describeSpeakers(people.map(({ userId, name }) => getGuestName(userId, name)))}

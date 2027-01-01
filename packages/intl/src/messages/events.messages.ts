@@ -134,6 +134,7 @@ export default defineMessages({
   REPORT_MODAL_REPORT_EVENT_MENU_ITEM: 'Report Event',
   RESTORE_EVENT: 'Restore Event',
   SAVE_EVENT: 'Save Event',
+  SEE_DETAIL: 'Event Details',
   SHARE: 'Share',
   SHARE_LINK: 'Share Link',
   STAGE_CHANNEL_HAPPENING_NOW: 'Happening Now',
@@ -148,4 +149,5 @@ export default defineMessages({
   START_EVENT_CONFIRMATION: 'You are about to start this $[**{privacyLevel}**](privacyLevelHook) event',
   START_STAGE_MODAL_SET_TOPIC_SELECT_LABEL: 'Stage channel',
   USER_ACTIONS_MENU_LABEL: 'User Settings Actions',
+  USER_SUMMARY_WITH_OTHERS: '{name} and {count, plural, one {# other} other {# others}}',
 });

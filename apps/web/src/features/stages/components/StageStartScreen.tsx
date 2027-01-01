@@ -8,7 +8,7 @@ import { describeWaiting } from '@/features/stages/lib/describeSpeakers';
 import { openTopic } from '@/features/stages/lib/stageActions';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { PromptCard } from './PromptCard';
-import { SpeakerFaces } from './SpeakerFaces';
+import { SpeakerFaces } from '@/shared/components/SpeakerFaces';
 import styles from './StageStartScreen.module.css';
 
 interface StageStartScreenProps {

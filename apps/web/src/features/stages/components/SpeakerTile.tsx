@@ -26,7 +26,7 @@ const ModeratorBadge = () => (
   <div className={styles.badge}>
     <Tooltip text={intl.string(t.STAGE_MODERATOR_TOOLTIP)}>
       <div className={styles.circle}>
-        <StageModeratorIcon size="custom" width={32} height={32} color="var(--white)" />
+        <StageModeratorIcon size="custom" width={20} height={20} color="currentColor" />
       </div>
     </Tooltip>
   </div>

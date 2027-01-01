@@ -1,7 +1,7 @@
 import { getJoinProblem, parseStreamKey, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { ScrollerThin } from 'discord-mana';
+import { ScrollerAuto } from 'discord-mana';
 import { useState } from 'react';
 import { useCall, type ClickTile, type OpenTileMenu } from '@/features/call';
 import { useSpeakerTiles } from '@/features/stages/hooks/useSpeakerTiles';
@@ -59,9 +59,8 @@ export const StagePeople = ({ channel, stage, width, onMenu, onScrolledChange }:
   };
 
   return (
-    <ScrollerThin
+    <ScrollerAuto
       className={clsx(styles.scroller, !focused && styles.belowHeader)}
-      fade
       onScroll={(event) => onScrolledChange(event.currentTarget.scrollTop > 0)}
     >
       {focused && (
@@ -126,6 +125,6 @@ export const StagePeople = ({ channel, stage, width, onMenu, onScrolledChange }:
           )}
         </>
       )}
-    </ScrollerThin>
+    </ScrollerAuto>
   );
 };

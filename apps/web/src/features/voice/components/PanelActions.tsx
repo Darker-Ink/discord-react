@@ -19,8 +19,8 @@ export const PanelActions = ({ channel }: { channel: Channel }) => {
 
   return (
     <div className={styles.actions}>
-      <CameraButton channel={channel} canShare={canShare} />
-      <ScreenShareButton channel={channel} canShare={canShare} />
+      <CameraButton channel={channel} canShare={canShare} hasText={isStage} />
+      <ScreenShareButton channel={channel} canShare={canShare} hasText={isStage} />
       {canUseSoundboard(channel) && <SoundboardButton channel={channel} />}
     </div>
   );

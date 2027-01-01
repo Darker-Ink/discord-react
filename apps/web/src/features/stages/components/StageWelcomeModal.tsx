@@ -21,7 +21,7 @@ interface TipProps {
 const Tip = ({ icon: Icon, color = 'currentColor', children }: TipProps) => (
   <li className={styles.tip}>
     <span className={styles.icon}>
-      <Icon size="md" color={color} />
+      <Icon size="xs" color={color} />
     </span>
 
     <Text variant="body-md/normal">{children}</Text>

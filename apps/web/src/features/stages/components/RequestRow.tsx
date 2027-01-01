@@ -3,8 +3,11 @@ import { intl, t } from '@discord/i18n';
 import {
   AvatarSizes,
   Clickable,
+  createResolver,
+  getMessageAuthor,
   IconButton,
   MicrophoneArrowRightIcon,
+  NameWithRole,
   Popout,
   Text,
   Tooltip,
@@ -19,6 +22,7 @@ import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
+import { useResolvers } from '@/shared/hooks/useResolvers';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import { client } from '@/shared/lib/client';
 import styles from './RequestRow.module.css';
@@ -75,6 +79,8 @@ const KnownRow = ({ person, channel, user }: RequestRowProps & { user: User }) =
   const guild = useGuild(channel.guild_id);
   const visibleUser = useVisibleUser(user);
   const presence = usePresence(user.id, channel.guild_id);
+  const resolver = createResolver(useResolvers(channel.guild_id), null);
+  const { nick, colorString } = getMessageAuthor(user, resolver, person.member);
   const place = { guildId: channel.guild_id ?? null, channelId: channel.id };
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
@@ -100,7 +106,7 @@ const KnownRow = ({ person, channel, user }: RequestRowProps & { user: User }) =
 
             <div className={styles.text}>
               <Text className={styles.name} variant="body-md/medium" color="text-strong">
-                {person.name}
+                <NameWithRole name={nick} colorString={colorString} />
               </Text>
 
               <Text variant="body-xs/normal" color="text-default">

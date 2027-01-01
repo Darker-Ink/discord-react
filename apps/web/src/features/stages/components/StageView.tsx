@@ -79,7 +79,7 @@ export const StageView = ({ channel, onOpenRequests, overlay }: StageViewProps) 
   };
 
   return (
-    <ThemeProvider theme={ThemeTypes.DARK}>
+    <ThemeProvider theme={ThemeTypes.ONYX}>
       {(themeClass) => (
         <div ref={ref} className={`${themeClass} ${styles.view}`}>
           <CallFrame
