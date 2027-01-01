@@ -1,4 +1,5 @@
 import { createContext, createElement, Fragment, useContext, type ReactNode } from 'react';
+import { Anchor } from '@discord-mana/components';
 
 const formatNumber = (value: number) => value.toLocaleString('en-US');
 
@@ -33,15 +34,20 @@ export const DEFAULT_LINK_EMBED_I18N = {
   JOINED: 'Joined',
   JOIN_VOICE: 'Join Voice',
   JOIN_STAGE: 'Join Stage',
-  HUB_JOIN_DIFFERENT_SCHOOL: 'Go to a different school?',
-  HUB_JOIN_HERE: 'Join here',
+  HUB_JOIN_DIFFERENT_SCHOOL: (onJoin: () => void): ReactNode =>
+    createElement(
+      Fragment,
+      null,
+      'Go to a different school? ',
+      createElement(Anchor, { onClick: onJoin }, 'Join here'),
+    ),
   MEMBERS_ONLINE: (count: number) => `${formatNumber(count)} Online`,
   MEMBERS: (count: number) => `${formatNumber(count)} ${count === 1 ? 'Member' : 'Members'}`,
   EXPAND: 'Expand',
   HIDE_DETAILS: 'Hide Details',
   ROLES_GRANTED: 'Roles Granted',
   REMOVE_ROLE: (roleName: string) => `Remove role ${roleName}`,
-  ROLES_LABEL: (count: number) => (count === 0 ? 'No Roles' : count === 1 ? 'Role' : 'Roles'),
+  ROLES_LABEL: (count: number): string => (count === 0 ? 'No Roles' : count === 1 ? 'Role' : 'Roles'),
   GROUP_DM_INVITE_HEADER: "You've been invited to",
   GROUP_DM_INVITE_HEADER_OWN: 'You sent an invite to',
   JOIN_GROUP_DM: 'Join Group DM',

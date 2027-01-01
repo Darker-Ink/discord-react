@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Anchor, AvatarSizes, Button, Clickable, StackedAvatars, Text, Tooltip } from '@discord-mana/components';
+import { AvatarSizes, Button, Clickable, StackedAvatars, Text, Tooltip } from '@discord-mana/components';
 import { CircleInformationIcon } from '@discord-mana/icons';
 import { getDefaultAvatarURL, useMessageResolvers, type APIResolvedUser } from '../MessageComponents/resolvers';
 import { RelationshipTypes } from '../UserProfile/types';
@@ -360,13 +360,7 @@ export const GuildInvite = ({
         <>
           <div className={styles.separator} />
           <Text variant="body-sm/normal" color="text-default">
-            {i18n.HUB_JOIN_DIFFERENT_SCHOOL}
-            {onJoinHub != null && (
-              <>
-                {' '}
-                <Anchor onClick={onJoinHub}>{i18n.HUB_JOIN_HERE}</Anchor>
-              </>
-            )}
+            {i18n.HUB_JOIN_DIFFERENT_SCHOOL(() => onJoinHub?.())}
           </Text>
         </>
       )}
