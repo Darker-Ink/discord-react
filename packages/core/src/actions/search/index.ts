@@ -186,7 +186,7 @@ export const createSearchActions = ({ rest, dispatcher, stores }: ActionContext)
       const { search, cursor } = getResults(key) ?? {};
 
       if (search) {
-        await run(search, cursor);
+        await run(search, search.tab ? cursor : null);
       }
     },
 
