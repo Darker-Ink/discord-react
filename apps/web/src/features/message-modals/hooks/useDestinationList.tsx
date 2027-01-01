@@ -10,8 +10,8 @@ const EMPTY_HEIGHT = 72;
 interface DestinationListOptions {
   destinations: Destination[];
 
-  /** Shown when there are none. */
-  emptyText: string;
+  /** Shown when there are none. The list stays empty without it. */
+  emptyText?: string;
 
   renderDestination: (destination: Destination, position: { index: number; count: number }) => ReactElement;
 }
@@ -19,7 +19,7 @@ interface DestinationListOptions {
 /** The `listProps` for a modal with destinations to pick from. Put the `navigator` around the modal. */
 export const useDestinationList = ({ destinations, emptyText, renderDestination }: DestinationListOptions) => {
   const { navigator, setList } = useScrollerListNavigator(useId());
-  const isEmpty = destinations.length === 0;
+  const isEmpty = emptyText !== undefined && destinations.length === 0;
 
   const listProps: ModalBodyListProps = {
     ...getListContainerProps(navigator),

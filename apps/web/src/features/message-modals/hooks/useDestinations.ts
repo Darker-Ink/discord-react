@@ -21,6 +21,9 @@ interface UseDestinationsOptions {
 
   /** How many can be picked. */
   limit: number;
+
+  /** Picking somewhere starts a new search. On unless it's turned off. */
+  clearsSearch?: boolean;
 }
 
 type PickedMessage = typeof t.A11Y_FORWARD_RECIPIENT_ADDED | typeof t.A11Y_FORWARD_RECIPIENT_REMOVED;
@@ -37,7 +40,13 @@ const isIn = (destination: Destination, channelId: string) => {
 };
 
 /** Searching and picking destinations. What was picked comes first once the search is empty again. */
-export const useDestinations = ({ destinations, initial = [], originId, limit }: UseDestinationsOptions) => {
+export const useDestinations = ({
+  destinations,
+  initial = [],
+  originId,
+  limit,
+  clearsSearch = true,
+}: UseDestinationsOptions) => {
   const searchRef = useRef<HTMLInputElement>(null);
   const [known] = useState(() => destinations ?? getDestinations());
   const frequentPlaces = useFrequentKeys('place');
@@ -110,7 +119,7 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
     setSelected(next);
     announce(t.A11Y_FORWARD_RECIPIENT_ADDED, destination, next.length);
 
-    if (query !== '') {
+    if (clearsSearch && query !== '') {
       search('', next);
     }
   };

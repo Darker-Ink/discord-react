@@ -8,7 +8,6 @@ import type { ChannelSummary } from '@/shared/lib/channels';
 import { client } from '@/shared/lib/client';
 import { isDirectMessage } from './messages';
 import { pinOrExplain, unpinOrExplain } from './pins';
-import { runInBackground } from './runInBackground';
 
 interface MessageProps {
   message: APIMessage;
@@ -65,7 +64,7 @@ export const messageConfirms = {
     subtitle: intl.string(t.EDIT_FOLLOWED_NEWS_BODY),
     confirmText: intl.string(t.CONFIRM),
     variant: 'primary',
-    onConfirm: () => runInBackground(() => client.messages.edit(message, content)),
+    onConfirm: () => void client.messages.edit(message, content),
   })),
 
   publishMessage: defineModal(() =>
@@ -84,7 +83,7 @@ export const messageConfirms = {
     children: intl.string(t.SUPPRESS_EMBED_TIP),
     size: 'sm',
     confirmText: intl.string(t.SUPPRESS_EMBED_CONFIRM),
-    onConfirm: () => runInBackground(() => client.messages.suppressEmbeds(message)),
+    onConfirm: () => void client.messages.suppressEmbeds(message),
   })),
 
   removeAttachment: defineConfirm(({ message, attachment }: MessageProps & { attachment: APIAttachment }) => ({
@@ -95,7 +94,7 @@ export const messageConfirms = {
     onConfirm: () => {
       const remaining = (message.attachments ?? []).map(({ id }) => id).filter((id) => id !== attachment.id);
 
-      runInBackground(() => client.messages.setAttachments(message, remaining));
+      void client.messages.setAttachments(message, remaining);
     },
   })),
 };

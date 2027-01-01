@@ -1,17 +1,24 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { SavedCustomTheme } from '@discord/settings';
 import { intl, t } from '@discord/i18n';
-import { ChannelTextArea, ListNavigatorProvider, Modal, SearchBar, type ModalRenderProps } from 'discord-mana';
+import {
+  ChannelTextArea,
+  ListNavigatorProvider,
+  ListThin,
+  Modal,
+  SearchBar,
+  type ModalRenderProps,
+} from 'discord-mana';
 import { DestinationRow } from '@/features/message-modals/components/DestinationRow';
 import { useDestinationList } from '@/features/message-modals/hooks/useDestinationList';
 import { useDestinations } from '@/features/message-modals/hooks/useDestinations';
 import { getDestinationId, type Destination } from '@/features/message-modals/lib/destinations';
-import { useSubmit } from '@/features/modals';
 import { shareTheme } from '@/features/account/lib/shareTheme';
 import styles from './ShareThemeModal.module.css';
 
 const MAX_DESTINATIONS = 5;
 const MAX_LENGTH = 2000;
+const LIST_PADDING = 16;
 
 export interface ShareThemeModalProps extends ModalRenderProps {
   theme: SavedCustomTheme;
@@ -22,23 +29,34 @@ export interface ShareThemeModalProps extends ModalRenderProps {
 
 export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeModalProps) => {
   const [message, setMessage] = useState('');
+  const isSending = useRef(false);
 
   const { searchProps, matches, selected, isSelected, isFull, toggle } = useDestinations({
     destinations,
     limit: MAX_DESTINATIONS,
+    clearsSearch: false,
   });
 
-  const { submit, isPending, error } = useSubmit(() => shareTheme(theme, selected, message.trim()), props.onClose);
   const canSend = selected.length > 0 && message.length <= MAX_LENGTH;
+
+  const send = async () => {
+    if (!canSend || isSending.current) {
+      return;
+    }
+
+    isSending.current = true;
+    await shareTheme(theme, selected, message.trim());
+    void props.onClose();
+  };
 
   const { navigator, listProps } = useDestinationList({
     destinations: matches,
-    emptyText: intl.string(t.SEARCH_NO_RESULTS),
 
-    renderDestination: (destination) => (
+    renderDestination: (destination, position) => (
       <DestinationRow
         key={getDestinationId(destination)}
         destination={destination}
+        position={position}
         isSelected={isSelected(destination)}
         isDisabled={isFull && !isSelected(destination)}
         onToggle={() => toggle(destination)}
@@ -51,10 +69,7 @@ export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeMod
       <Modal
         {...props}
         title={intl.string(t.CUSTOM_THEME_SHARE_TO_HEADING)}
-        notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
         input={<SearchBar {...searchProps} />}
-        listProps={listProps}
-        actionBarInputLayout="chat-input"
         actionBarInput={
           <ChannelTextArea
             disableThemedBackground
@@ -65,24 +80,16 @@ export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeMod
             value={message}
             onChange={setMessage}
             onSubmit={() => {
-              if (canSend) {
-                void submit();
-              }
+              void send();
 
               return { shouldClear: false };
             }}
           />
         }
-        actions={[
-          {
-            text: intl.string(t.SEND),
-            variant: 'primary',
-            disabled: !canSend,
-            loading: isPending,
-            onClick: () => void submit(),
-          },
-        ]}
-      />
+        actions={[{ text: intl.string(t.SEND), variant: 'primary', disabled: !canSend, onClick: () => void send() }]}
+      >
+        <ListThin {...listProps} disableFocusRingScope paddingTop={LIST_PADDING} paddingBottom={LIST_PADDING} />
+      </Modal>
     </ListNavigatorProvider>
   );
 };

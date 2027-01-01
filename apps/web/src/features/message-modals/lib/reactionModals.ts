@@ -2,7 +2,6 @@ import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import type { MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
-import { runInBackground } from './runInBackground';
 
 export const reactionModals = {
   reactions: defineModal(() =>
@@ -15,7 +14,7 @@ export const reactionModals = {
     size: 'sm',
     confirmText: intl.string(t.YES_TEXT),
     cancelText: intl.string(t.NO_TEXT),
-    onConfirm: () => runInBackground(() => client.messages.removeAllReactions(message)),
+    onConfirm: () => void client.messages.removeAllReactions(message),
   })),
 
   tooManyReactions: defineAlert(() => ({

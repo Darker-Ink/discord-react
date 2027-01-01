@@ -275,6 +275,7 @@
 .bodyList {
   --custom-list-scrollbar-top-padding: 12px;
   height: 100vh;
+  min-height: 64px;
   padding: var(--custom-list-scrollbar-top-padding) var(--custom-modal-padding);
 }
 :global(.has-webkit-scrollbar) .bodyList {

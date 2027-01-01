@@ -2,7 +2,6 @@ import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Modal, Stack, type APIMessage, type ModalRenderProps } from 'discord-mana';
 import { isPublished } from '@/features/message-modals/lib/messages';
-import { runInBackground } from '@/features/message-modals/lib/runInBackground';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
 import { client } from '@/shared/lib/client';
@@ -22,7 +21,7 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
   const wasPublished = isPublished(message);
 
   const confirm = () => {
-    const deleteNow = () => runInBackground(() => client.messages.delete(message));
+    const deleteNow = () => void client.messages.delete(message);
 
     if (shouldReport && onReport) {
       onReport(deleteNow);

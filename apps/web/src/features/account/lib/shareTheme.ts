@@ -13,22 +13,13 @@ const toSharedTheme = ({ colors, gradientAngle, baseMix, theme }: SavedCustomThe
   base_theme: BASE_THEMES[theme],
 });
 
-/** Sends the theme as a message that others can try it from. Fails when it didn't arrive anywhere. */
+/** Sends the theme as a message that others can try it from. Says nothing about the places where it didn't arrive. */
 export const shareTheme = async (theme: SavedCustomTheme, destinations: Destination[], content: string) => {
-  const results = await Promise.allSettled(
+  await Promise.allSettled(
     destinations.map(async (destination) => {
       const channelId = await getDestinationChannelId(destination);
-      const { error } = await client.messages.send(channelId, { content, sharedTheme: toSharedTheme(theme) });
 
-      if (error) {
-        throw error.cause;
-      }
+      await client.messages.send(channelId, { content, sharedTheme: toSharedTheme(theme) });
     }),
   );
-
-  const failures = results.filter((result) => result.status === 'rejected');
-
-  if (failures.length === results.length) {
-    throw failures[0].reason;
-  }
 };
