@@ -1,5 +1,5 @@
 import type { Loadable } from '@core/lib';
-import type { Game, GameAnnouncements, GameSearchResult, LibraryEntry, RunningGame } from '@core/types';
+import type { AppActivity, Game, GameAnnouncements, GameSearchResult, LibraryEntry, RunningGame } from '@core/types';
 
 export interface GameClientEvents {
   GAMES_LOADING: { gameIds: string[] };
@@ -16,6 +16,9 @@ export interface GameClientEvents {
 
   /** What the user plays on this device now. */
   RUNNING_GAME_CHANGE: { game: RunningGame | null };
+
+  /** A program that's connected to the client shows something else, or nothing anymore. */
+  APP_ACTIVITY_CHANGE: { connectionId: string; activity: AppActivity | null };
 
   LIBRARY_CHANGE: { library: Loadable<LibraryEntry[]> };
 

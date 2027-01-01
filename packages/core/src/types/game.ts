@@ -1,4 +1,5 @@
 import type { Message } from './message';
+import type { Activity } from './user';
 
 /** A picture of a game. The value is the hash of one on Discord's CDN, or a whole address. */
 export interface GameMedia {
@@ -87,4 +88,12 @@ export interface RunningGame {
 
   /** In milliseconds. */
   startedAt: number;
+}
+
+/** What another program says about itself, for the user's status. */
+export interface AppActivity {
+  activity: Activity;
+
+  /** Others can join the party without asking, as far as the user's privacy settings let them. */
+  isPublicParty: boolean;
 }

@@ -804,6 +804,13 @@ export const Routes = {
     public: (applicationId: string) => route`/applications/${applicationId}/public`,
     allPublic: '/applications/public',
     rpc: (applicationId: string) => route`/oauth2/applications/${applicationId}/rpc`,
+
+    /** The pictures that it can show in someone's status. */
+    assets: (applicationId: string) => route`/oauth2/applications/${applicationId}/assets`,
+
+    /** Makes Discord's copies of pictures on other websites. */
+    externalAssets: (applicationId: string) => route`/applications/${applicationId}/external-assets`,
+
     commands: (applicationId: string) => route`/applications/${applicationId}/application-command-index`,
 
     /** Who can use its commands in a server. */

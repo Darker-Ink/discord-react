@@ -118,6 +118,32 @@ export interface DesktopLinks {
   onOpen: (listener: (link: string) => void) => void;
 }
 
+/** A program on this computer that's connected to the client, like a game or an editor. */
+export interface ConnectedProgram {
+  /** Of the connection. */
+  id: string;
+
+  /** The id of its app on Discord. */
+  applicationId: string;
+
+  version: number;
+}
+
+export interface ProgramListeners {
+  onConnect: (program: ConnectedProgram) => void;
+  onDisconnect: (id: string) => void;
+  onRequest: (id: string, request: unknown) => void;
+}
+
+/** What Discord calls RPC: programs that talk to the client, for example to show what the user does in them. */
+export interface DesktopPrograms {
+  /** Lets programs connect. Those that were connected have to do it again. */
+  listen: (listeners: ProgramListeners) => void;
+
+  send: (id: string, message: unknown) => void;
+  disconnect: (id: string, code: number, reason: string) => void;
+}
+
 export interface DesktopFiles {
   /** Asks the user where. False when they cancel. */
   save: (name: string, content: ArrayBuffer) => Promise<boolean>;
@@ -377,6 +403,7 @@ export interface DesktopBridge {
   text: DesktopText;
   files: DesktopFiles;
   links: DesktopLinks;
+  programs: DesktopPrograms;
   plugins: DesktopPlugins;
   spotify: DesktopSpotify;
   passkeys: DesktopPasskeys;

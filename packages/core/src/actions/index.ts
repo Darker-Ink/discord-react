@@ -1,5 +1,6 @@
 import { createAccountActions } from './account';
 import { createAgeCheckActions } from './ageChecks';
+import { createAppActivityActions } from './appActivities';
 import { createApplicationActions } from './applications';
 import { createAuditLogActions } from './auditLog';
 import { createAuthActions } from './auth';
@@ -142,6 +143,7 @@ export const createActions = (context: ActionContext) => {
   return {
     account: createAccountActions(context),
     ageChecks: createAgeCheckActions(context),
+    appActivities: createAppActivityActions(context),
     applications,
     auditLog: createAuditLogActions(context),
     auth: createAuthActions(context),

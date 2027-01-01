@@ -1,11 +1,12 @@
 import type { StoreApi } from 'zustand/vanilla';
-import { ActivityType } from '@core/constants';
+import { ActivityFlags, ActivityType } from '@core/constants';
 import { isEqual } from '@core/lib';
 import { getShownActivities } from '@core/presences';
 import { createSpotifyActivity } from '@core/spotify/createSpotifyActivity';
 import type { Activity, Status } from '@core/types';
 import { getCustomStatus, getUserSetting } from '@core/userSettings';
 import type { AccountState } from './account';
+import type { AppActivitiesState } from './appActivities';
 import { createDerivedStore } from './createDerivedStore';
 import type { CurrentUserState } from './currentUser';
 import type { GuildsState } from './guilds';
@@ -35,6 +36,7 @@ interface UsedStores {
   account: StoreApi<AccountState>;
   spotify: StoreApi<SpotifyState>;
   runningGame: StoreApi<RunningGameState>;
+  appActivities: StoreApi<AppActivitiesState>;
   userSettings: StoreApi<UserSettingsState>;
   idle: StoreApi<IdleState>;
   sessions: StoreApi<SessionsState>;
@@ -60,10 +62,46 @@ const getMusic = ({ currentUser, account, spotify, idle }: UsedStores) => {
     : null;
 };
 
-const getGame = ({ runningGame, userSettings }: UsedStores): Activity | null => {
-  const { game } = runningGame.getState();
+const canShowGames = ({ userSettings }: UsedStores) => {
+  return getUserSetting(userSettings.getState().settings, 'showCurrentGame');
+};
 
-  if (!game || !getUserSetting(userSettings.getState().settings, 'showCurrentGame')) {
+/** Who can join the party without asking. */
+const getPartyFlags = ({ userSettings }: UsedStores) => {
+  const { settings } = userSettings.getState();
+
+  return (
+    (getUserSetting(settings, 'allowActivityJoinFriends') ? ActivityFlags.PartyPrivacyFriends : 0) |
+    (getUserSetting(settings, 'allowActivityJoinVoiceChannel') ? ActivityFlags.PartyPrivacyVoiceChannel : 0)
+  );
+};
+
+/** What programs say about themselves. */
+const getAppActivities = (stores: UsedStores): Activity[] => {
+  if (!canShowGames(stores)) {
+    return [];
+  }
+
+  return Object.values(stores.appActivities.getState().activities).map(({ activity, isPublicParty }) => {
+    const flags = (activity.flags ?? 0) | (isPublicParty ? getPartyFlags(stores) : 0);
+
+    return flags === 0 ? activity : { ...activity, flags };
+  });
+};
+
+/** `known` is what's already shown. A game that tells about itself isn't shown twice. */
+const getGame = (stores: UsedStores, known: Activity[]): Activity | null => {
+  const { game } = stores.runningGame.getState();
+
+  if (!game || !canShowGames(stores)) {
+    return null;
+  }
+
+  const isKnown = known.some(({ name, application_id: applicationId }) => {
+    return name === game.name || (applicationId !== undefined && applicationId === game.applicationId);
+  });
+
+  if (isKnown) {
     return null;
   }
 
@@ -103,15 +141,17 @@ const calculate = (stores: UsedStores): OwnPresenceState => {
 
   const customStatus = isHidden(status) ? null : getCustomStatus(settings, findEmoji);
   const music = isHidden(status) ? null : getMusic(stores);
-  const game = isHidden(status) ? null : getGame(stores);
-  const localActivities = [customStatus, game, music].filter((activity) => activity !== null);
   const remoteActivities = getRemoteActivities(sessions).filter(({ type }) => type !== ActivityType.Custom);
+  const appActivities = isHidden(status) ? [] : getAppActivities(stores);
+  const game = isHidden(status) ? null : getGame(stores, [...appActivities, ...remoteActivities]);
+
+  const localActivities = [customStatus, ...appActivities, game, music].filter((activity) => activity !== null);
 
   return {
     status,
     idleSince,
     isAfk,
-    localActivities,
+    localActivities: getShownActivities(localActivities),
     activities: getShownActivities(removeDuplicates([...localActivities, ...remoteActivities])),
   };
 };
@@ -126,7 +166,15 @@ const NOT_READY: OwnPresenceState = {
 
 export const createOwnPresenceStore = (stores: UsedStores) => {
   return createDerivedStore(
-    [stores.userSettings, stores.idle, stores.sessions, stores.account, stores.spotify, stores.runningGame],
+    [
+      stores.userSettings,
+      stores.idle,
+      stores.sessions,
+      stores.account,
+      stores.spotify,
+      stores.runningGame,
+      stores.appActivities,
+    ],
     NOT_READY,
     (previous) => {
       const next = calculate(stores);

@@ -7,6 +7,7 @@ import { serveLinks, watchLinks } from './links';
 import { limitPermissions } from './permissions';
 import { presentAsDiscord } from './network';
 import { servePasskeys } from './passkeys';
+import { servePrograms } from './programs';
 import { servePlugins } from './plugins';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
@@ -56,6 +57,7 @@ const start = async () => {
   serveSystem();
   serveFiles();
   serveLinks();
+  servePrograms();
   serveText();
   serveTaskbar();
 

@@ -1,4 +1,5 @@
 import type {
+  ConnectedProgram,
   DesktopBridge,
   PowerState,
   SpellingResult,
@@ -11,6 +12,7 @@ import { FILE_CHANNELS } from '@desktop/files/channels';
 import { LINK_CHANNELS } from '@desktop/links/channels';
 import { PASSKEY_CHANNELS } from '@desktop/passkeys/channels';
 import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
+import { PROGRAM_CHANNELS } from '@desktop/programs/channels';
 import { POWER_CHANNELS } from '@desktop/power/channels';
 import { SHORTCUT_CHANNELS } from '@desktop/shortcuts/channels';
 import { SPOTIFY_CHANNELS } from '@desktop/spotify/channels';
@@ -71,6 +73,18 @@ export const bridge: DesktopBridge = {
 
   files: {
     save: (name, content) => ipcRenderer.invoke(FILE_CHANNELS.save, { name, content }),
+  },
+
+  programs: {
+    listen: ({ onConnect, onDisconnect, onRequest }) => {
+      ipcRenderer.on(PROGRAM_CHANNELS.connected, (_event, program: ConnectedProgram) => onConnect(program));
+      ipcRenderer.on(PROGRAM_CHANNELS.disconnected, (_event, id: string) => onDisconnect(id));
+      ipcRenderer.on(PROGRAM_CHANNELS.request, (_event, id: string, request: unknown) => onRequest(id, request));
+      ipcRenderer.send(PROGRAM_CHANNELS.listen);
+    },
+
+    send: (id, message) => ipcRenderer.send(PROGRAM_CHANNELS.send, { id, message }),
+    disconnect: (id, code, reason) => ipcRenderer.send(PROGRAM_CHANNELS.disconnect, { id, code, reason }),
   },
 
   links: {
