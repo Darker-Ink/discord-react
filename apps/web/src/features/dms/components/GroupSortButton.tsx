@@ -1,18 +1,18 @@
 import { useRef } from 'react';
 import { ArrowsUpDownIcon, Clickable, Menu, MenuGroup, MenuRadioItem, Popout, Text } from 'discord-mana';
-import styles from './SortButton.module.css';
+import styles from './GroupSortButton.module.css';
 
 export type SortOrder = 'newest' | 'oldest';
 
 const LABELS: Record<SortOrder, string> = { newest: 'Newest', oldest: 'Oldest' };
 const ORDERS: SortOrder[] = ['newest', 'oldest'];
 
-interface SortButtonProps {
+interface GroupSortButtonProps {
   order: SortOrder;
   onChange: (order: SortOrder) => void;
 }
 
-export const SortButton = ({ order, onChange }: SortButtonProps) => {
+export const GroupSortButton = ({ order, onChange }: GroupSortButtonProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
   return (

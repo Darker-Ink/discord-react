@@ -17,7 +17,7 @@ import { useScrollerListNavigator } from '@/shared/hooks/useScrollerListNavigato
 import { CleanUpGroupRow } from './CleanUpGroupRow';
 import styles from './CleanUpGroupsModal.module.css';
 import { NoGroupsToCleanUp } from './NoGroupsToCleanUp';
-import { SortButton, type SortOrder } from './SortButton';
+import { GroupSortButton, type SortOrder } from './GroupSortButton';
 
 const INACTIVE_AFTER = 180 * 24 * 60 * 60 * 1000;
 
@@ -133,7 +133,7 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
         {...getTexts()}
         input={
           <div className={styles.controls}>
-            <SortButton order={sortOrder} onChange={setSortOrder} />
+            <GroupSortButton order={sortOrder} onChange={setSortOrder} />
 
             <TextButton
               variant="primary"
