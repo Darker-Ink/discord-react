@@ -240,18 +240,21 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
   /** The user's own stream goes by the settings, and follows them. */
   let usesSettings = false;
 
-  const getScreenSettings = () => {
-    const { settings } = stores.streamSettings.getState();
-
+  const getOwnQuality = () => {
     const streamer = {
       user: stores.currentUser.getState().user,
       guild: stores.guilds.getState().guilds[stores.ownVoice.getState().guildId ?? ''],
     };
 
     return usesSettings
-      ? { format: toVideoFormat(getStreamQuality(settings, streamer)), hasSound: settings.hasSound }
-      : { format: toVideoFormat(getBrowserStreamQuality(streamer)), hasSound: true };
+      ? getStreamQuality(stores.streamSettings.getState().settings, streamer)
+      : getBrowserStreamQuality(streamer);
   };
+
+  const getScreenSettings = () => ({
+    format: toVideoFormat(getOwnQuality()),
+    hasSound: !usesSettings || stores.streamSettings.getState().settings.hasSound,
+  });
 
   const loadSettings = () => {
     try {
@@ -358,6 +361,9 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
         return getCaptureError(error);
       }
     },
+
+    /** What the user's own screen is shared in. */
+    getOwnQuality,
 
     /** For this device. A stream that's going on changes too, apart from its sound. */
     setSettings: (change: Partial<StreamSettings>) => dispatcher.dispatch('STREAM_SETTINGS_CHANGE', change),

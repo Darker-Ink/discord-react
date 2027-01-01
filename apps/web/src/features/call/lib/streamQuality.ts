@@ -1,5 +1,6 @@
-import { getStreamFormat, type Guild, type User, type VideoQualityInfo } from '@discord/core';
+import { SOURCE_HEIGHT, type VideoQualityInfo } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { client } from '@/shared/lib/client';
 
 /** What everyone can share in. More needs Nitro. */
 const FREE = { height: 720, frameRate: 30 };
@@ -28,8 +29,8 @@ export const getStreamQuality = (quality: VideoQualityInfo | null | undefined) =
 };
 
 /** The quality of the user's own screen. */
-export const getOwnStreamQuality = (user: User | null, guild: Guild | undefined) => {
-  const { height, frameRate, isSource } = getStreamFormat(user, guild);
+export const getOwnStreamQuality = () => {
+  const { height, frameRate } = client.streams.getOwnQuality();
 
-  return describe(isSource ? null : height, frameRate);
+  return describe(height === SOURCE_HEIGHT ? null : height, frameRate);
 };

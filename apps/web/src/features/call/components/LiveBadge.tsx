@@ -1,11 +1,10 @@
 import type { CallStream } from '@discord/core';
-import { parseStreamKey } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { NitroWheelIcon, Text, Tooltip } from 'discord-mana';
 import { getOwnStreamQuality, getStreamQuality } from '@/features/call/lib/streamQuality';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useCurrentUser, useGuild } from '@/shared/hooks/useEntities';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
 import styles from './LiveBadge.module.css';
 
 interface LiveBadgeProps {
@@ -17,9 +16,8 @@ interface LiveBadgeProps {
 /** Says that a screen is live, and how good it is. */
 export const LiveBadge = ({ stream, size = 'small', hasQuality }: LiveBadgeProps) => {
   const user = useCurrentUser();
-  const guild = useGuild(parseStreamKey(stream.id).guildId);
   const received = useClientStore('callVideos', ({ screens }) => screens[stream.id]?.quality);
-  const quality = stream.userId === user?.id ? getOwnStreamQuality(user, guild) : getStreamQuality(received);
+  const quality = stream.userId === user?.id ? getOwnStreamQuality() : getStreamQuality(received);
   const isShown = hasQuality && quality !== null;
 
   return (
