@@ -1,15 +1,11 @@
 import { ME, Routes } from '@core/constants';
 import type { RawChannel } from '@core/gateway/normalize';
-import { wait } from '@core/lib';
 import type { ThreadMember } from '@core/types';
 import type { ActionContext } from './context';
 import { createMute } from './createMute';
+import { searchIndexed } from './searchIndexed';
 
 const THREADS_PER_PAGE = 25;
-const MAX_SEARCHES = 3;
-
-/** In seconds. */
-const INDEXING_WAIT = 2;
 
 export interface ThreadSearch {
   /** Without it, it finds both. */
@@ -25,7 +21,6 @@ interface ThreadPage {
   threads?: RawChannel[];
   members?: ThreadMember[];
   has_more?: boolean;
-  retry_after?: number;
 }
 
 export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext) => {
@@ -35,25 +30,16 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
     }
   });
 
-  /** Discord answers without threads while it's still indexing them. */
-  const search = async (channelId: string, options: ThreadSearch, attempt = 1): Promise<ThreadPage> => {
-    const { isArchived, name, offset = 0 } = options;
+  const search = (channelId: string, { isArchived, name, offset = 0 }: ThreadSearch) => {
+    return searchIndexed<ThreadPage>({
+      hasResults: ({ threads }) => threads !== undefined,
 
-    const page = await rest.get<ThreadPage>(Routes.threads.search(channelId), {
-      query: { archived: isArchived, name, offset, limit: THREADS_PER_PAGE, sort_by: 'last_message_time' },
+      search: () => {
+        return rest.get(Routes.threads.search(channelId), {
+          query: { archived: isArchived, name, offset, limit: THREADS_PER_PAGE, sort_by: 'last_message_time' },
+        });
+      },
     });
-
-    if (page.threads) {
-      return page;
-    }
-
-    if (attempt === MAX_SEARCHES) {
-      throw new Error('The threads are not indexed yet');
-    }
-
-    await wait((page.retry_after || INDEXING_WAIT) * 1000);
-
-    return search(channelId, options, attempt + 1);
   };
 
   /** The answer is applied right away, the event can take a while. */

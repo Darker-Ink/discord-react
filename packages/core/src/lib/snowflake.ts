@@ -22,6 +22,9 @@ export const isNewer = (id: string | null | undefined, than: string | null | und
 
 export const getSnowflakeTime = (id: string) => Number(BigInt(id) >> 22n) + DISCORD_EPOCH;
 
+/** The first id of a moment, for filters. */
+export const getSnowflakeAt = (time: number) => String(BigInt(Math.max(time - DISCORD_EPOCH, 0)) << 22n);
+
 /** For nonces. Discord's client makes them the same way. */
 export const createSnowflake = (time = Date.now()) => {
   increment = (increment + 1n) & 0xfffn;

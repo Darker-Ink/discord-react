@@ -17,6 +17,7 @@ import { createJoiningActions } from './joining';
 import { createOnboardingActions } from './onboarding';
 import { createServerListActions } from './serverLists';
 import { createInteractionActions } from './interactions';
+import { createMemberSearchActions } from './memberSearch';
 import { createMemberActions } from './members';
 import { createMessageActions } from './messages';
 import { createRelationshipActions } from './relationships';
@@ -65,6 +66,7 @@ export const createActions = (context: ActionContext) => {
     applications: createApplicationActions(context),
     auth: createAuthActions(context),
     members: createMemberActions(context),
+    memberSearch: createMemberSearchActions(context),
     messages: createMessageActions(context, uploader),
     uploads: createUploadActions(context, uploader),
     drafts: createDraftActions(context),

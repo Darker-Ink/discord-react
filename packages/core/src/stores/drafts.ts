@@ -10,6 +10,7 @@ export type DraftsState = SavedDrafts;
 /** Undefined when nothing is left, so the channel can go too. */
 const changeDraft = (drafts: Partial<Record<DraftKind, Draft>> = {}, kind: DraftKind, text: string) => {
   const { [kind]: _old, ...others } = drafts;
+
   const next =
     text.trim() === '' ? others : { ...others, [kind]: { text: text.slice(0, MAX_LENGTH), timestamp: Date.now() } };
 

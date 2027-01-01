@@ -19,6 +19,7 @@ import { createGuildUnreadsStore } from './guildUnreads';
 import { createIdleStore } from './idle';
 import { createMemberCountsStore } from './memberCounts';
 import { createMemberListsStore } from './memberLists';
+import { createMemberSearchesStore } from './memberSearches';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
 import { createNotesStore } from './notes';
@@ -64,6 +65,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     memberLists: createMemberListsStore(dispatcher),
     threadMembers: createThreadMembersStore(dispatcher),
     memberCounts: createMemberCountsStore(dispatcher),
+    memberSearches: createMemberSearchesStore(dispatcher),
     channels: createChannelsStore(dispatcher),
     guildSettings: createGuildSettingsStore(dispatcher),
     viewedRoles: createViewedRolesStore(dispatcher),

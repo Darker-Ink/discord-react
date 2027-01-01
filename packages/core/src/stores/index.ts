@@ -13,6 +13,7 @@ export * from './idle';
 export * from './memberCounts';
 export * from './memberLists';
 export * from './members';
+export * from './memberSearches';
 export * from './messages';
 export * from './ownPresence';
 export * from './pins';

@@ -5,6 +5,7 @@ export * from './guildEntry';
 export * from './guildSettings';
 export * from './invite';
 export * from './memberList';
+export * from './memberSearch';
 export * from './message';
 export * from './profile';
 export * from './readState';

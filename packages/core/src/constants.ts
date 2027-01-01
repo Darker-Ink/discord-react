@@ -778,6 +778,27 @@ export const ThreadMemberFlags = {
   Nothing: 1 << 3,
 } as const;
 
+/** How the members page of a server's settings can be sorted. */
+export const MemberSort = {
+  NewestInGuild: 1,
+  OldestInGuild: 2,
+  NewestOnDiscord: 3,
+  OldestOnDiscord: 4,
+} as const;
+
+/** How someone came to a server. */
+export const JoinSource = {
+  Unknown: 0,
+  Bot: 1,
+  Integration: 2,
+  Discovery: 3,
+  Hub: 4,
+  Invite: 5,
+  VanityUrl: 6,
+  ManualVerification: 7,
+  LinkedChannel: 8,
+} as const;
+
 /** The groups of a member list for people without a role that's shown separately. */
 export const MemberGroupId = {
   Online: 'online',
