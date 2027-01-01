@@ -158,6 +158,30 @@ export const renderAttachmentFile = (props: MediaMosaicRenderProps<APIAttachment
   );
 };
 
+const TextFile = (props: MediaMosaicRenderProps<APIAttachment, APIMessageAttachmentContext>) => {
+  const { renderTextFile } = useMediaContext();
+  const attachment = props.item.originalItem;
+  const card = renderAttachmentFile(props);
+
+  if (renderTextFile == null) return card;
+
+  return renderTextFile({
+    url: attachment.url,
+    fileName: getAttachmentFileName(attachment),
+    fileSize: attachment.size,
+    contentType: attachment.content_type,
+    className: props.className,
+    fallback: card,
+  });
+};
+
+TextFile.displayName = 'TextFile';
+
+/** Renders a text file with what the media context has for it, or as a file card. */
+export const renderAttachmentTextFile = (props: MediaMosaicRenderProps<APIAttachment, APIMessageAttachmentContext>) => (
+  <TextFile {...props} />
+);
+
 const preloadViewerItem = (item: MediaViewerItem, hasMultiple: boolean) => {
   if (item.type !== 'IMAGE') return;
   if (!hasDimensions(item)) {
@@ -177,7 +201,7 @@ export interface MessageAttachmentsRenderers {
   renderImageComponent: (props: MediaMosaicImageRenderProps<APIAttachment, APIMessageAttachmentContext>) => ReactNode;
   renderVideoComponent: (props: MediaMosaicVideoRenderProps<APIAttachment, APIMessageAttachmentContext>) => ReactNode;
   renderAudioComponent: (props: MediaMosaicAudioRenderProps<APIAttachment, APIMessageAttachmentContext>) => ReactNode;
-  /** Text files the client previews inline; rendered as file cards unless overridden. */
+  /** Text files the client previews inline, with the media context's `renderTextFile` unless overridden. */
   renderPlaintextFilePreview: (props: MediaMosaicRenderProps<APIAttachment, APIMessageAttachmentContext>) => ReactNode;
   renderGenericFileComponent: (props: MediaMosaicRenderProps<APIAttachment, APIMessageAttachmentContext>) => ReactNode;
 }
@@ -186,7 +210,7 @@ export const DEFAULT_ATTACHMENT_RENDERERS: MessageAttachmentsRenderers = {
   renderImageComponent: renderAttachmentImage,
   renderVideoComponent: renderAttachmentVideo,
   renderAudioComponent: renderAttachmentAudio,
-  renderPlaintextFilePreview: renderAttachmentFile,
+  renderPlaintextFilePreview: renderAttachmentTextFile,
   renderGenericFileComponent: renderAttachmentFile,
 };
 
@@ -228,7 +252,7 @@ export const MessageAttachments = ({
   renderImageComponent = renderAttachmentImage,
   renderVideoComponent = renderAttachmentVideo,
   renderAudioComponent = renderAttachmentAudio,
-  renderPlaintextFilePreview = renderAttachmentFile,
+  renderPlaintextFilePreview = renderAttachmentTextFile,
   renderGenericFileComponent = renderAttachmentFile,
 }: MessageAttachmentsProps) => {
   const { gifAutoPlay, inlineAttachmentMedia, openMediaViewer } = useMediaContext();

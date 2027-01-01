@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "(Liko: {formattedBytes})",
+  "PREVIEW_CHANGE_LANGUAGE": "Keisti kalbą",
+  "PREVIEW_CONTROLS_LABEL": "Paprastojo teksto failo peržiūros valdikliai",
+  "PREVIEW_LINES_LEFT": "(Liko: {lines, plural, one {# eilutė} few {# eilutės} other {# eilučių}})",
+  "PREVIEW_MODAL_LABEL": "Paprastojo teksto failo peržiūros",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# eilutė} other {# eilutės (-čių)}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Daugiau nei {lines, plural, one {# eilutė} other {# eilutės (-čių)}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Ieškoti kalbų",
+  "PREVIEW_WHOLE_FILE": "Peržiūrėti visą failą",
+  "PREVIEW_WRAP": "Skaidyti tekstą"
+}

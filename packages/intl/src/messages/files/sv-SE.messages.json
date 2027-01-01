@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} kvar)",
+  "PREVIEW_CHANGE_LANGUAGE": "Byt språk",
+  "PREVIEW_CONTROLS_LABEL": "Kontroller för förhandsgranskning av textfiler",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# rad} other {# rader}} kvar)",
+  "PREVIEW_MODAL_LABEL": "Förhandsgranskningar som oformaterad text",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# rad} other {# rader}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Fler än {lines, plural, one {# rad} other {# rader}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Sök språk",
+  "PREVIEW_WHOLE_FILE": "Visa hela filen",
+  "PREVIEW_WRAP": "Radbryt text"
+}

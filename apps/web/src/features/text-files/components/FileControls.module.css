@@ -1,0 +1,17 @@
+.bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--text-default);
+  font-size: 0.875rem;
+}
+
+.buttons {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-16);
+  margin-inline-start: auto;
+  padding-inline: var(--space-16) var(--space-4);
+}

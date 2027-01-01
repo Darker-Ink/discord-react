@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "（{formattedBytes} 剩餘）",
+  "PREVIEW_CHANGE_LANGUAGE": "變更語言",
+  "PREVIEW_CONTROLS_LABEL": "純文字檔案預覽控制項",
+  "PREVIEW_LINES_LEFT": "(還剩 {lines, number} 行)",
+  "PREVIEW_MODAL_LABEL": "純文本檔案預覽",
+  "PREVIEW_NUM_LINES": "{lines, plural, =1 {# 行 } other {# 行}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "超過 {lines, number} 行",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "搜尋語言",
+  "PREVIEW_WHOLE_FILE": "檢視完整檔案",
+  "PREVIEW_WRAP": "文字換行"
+}

@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} 남음)",
+  "PREVIEW_CHANGE_LANGUAGE": "언어 변경",
+  "PREVIEW_CONTROLS_LABEL": "일반 텍스트 파일 미리 보기 컨트롤",
+  "PREVIEW_LINES_LEFT": "({lines, number}줄 남음)",
+  "PREVIEW_MODAL_LABEL": "일반 텍스트 파일 미리 보기",
+  "PREVIEW_NUM_LINES": "{lines, number}줄",
+  "PREVIEW_NUM_LINES_AT_LEAST": "{lines, number}줄 초과",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "언어 검색",
+  "PREVIEW_WHOLE_FILE": "파일 전체 보기",
+  "PREVIEW_WRAP": "문자 줄바꿈"
+}

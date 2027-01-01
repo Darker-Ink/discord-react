@@ -1,8 +1,9 @@
 import { useMemo, type ReactNode } from 'react';
 import { useIntlRevision } from '@discord-react/intl';
 import { appearance, profiles } from '@discord-react/settings';
-import { AppRoot, DisplayNameStylesContext, EmojiProvider } from 'discord-mana';
+import { AppRoot, DisplayNameStylesContext, EmojiProvider, MediaContextProvider } from 'discord-mana';
 import { ManaLanguage, useManaLanguage } from '@/features/language';
+import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
 
 interface ProvidersProps {
@@ -25,21 +26,23 @@ export const Providers = ({ children }: ProvidersProps) => {
   return (
     // Outside of AppRoot, which renders the modals.
     <ManaLanguage>
-      <EmojiProvider>
-        <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
-          <AppRoot
-            key={intlRevision}
-            theme={theme}
-            clientTheme={clientTheme}
-            density={density}
-            saturation={saturation / 100}
-            reducedMotion={reducedMotion}
-            manaContext={manaLanguage}
-          >
-            {children}
-          </AppRoot>
-        </DisplayNameStylesContext.Provider>
-      </EmojiProvider>
+      <MediaContextProvider renderTextFile={renderTextFile}>
+        <EmojiProvider>
+          <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
+            <AppRoot
+              key={intlRevision}
+              theme={theme}
+              clientTheme={clientTheme}
+              density={density}
+              saturation={saturation / 100}
+              reducedMotion={reducedMotion}
+              manaContext={manaLanguage}
+            >
+              {children}
+            </AppRoot>
+          </DisplayNameStylesContext.Provider>
+        </EmojiProvider>
+      </MediaContextProvider>
     </ManaLanguage>
   );
 };

@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} rimanenti)",
+  "PREVIEW_CHANGE_LANGUAGE": "Cambia lingua",
+  "PREVIEW_CONTROLS_LABEL": "Controlli di anteprima dei file di testo semplice",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# riga} other {# righe}} a disposizione)",
+  "PREVIEW_MODAL_LABEL": "Anteprime dei file in testo puro",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# riga} other {# righe}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Più di {lines, plural, one {# riga} other {# righe}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Cerca tra le lingue",
+  "PREVIEW_WHOLE_FILE": "Visualizza il file completo",
+  "PREVIEW_WRAP": "Ritorno a capo automatico"
+}

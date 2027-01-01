@@ -1,0 +1,9 @@
+.picker {
+  overflow: hidden;
+  max-width: 176px;
+  margin-top: 4px;
+  padding: 8px 8px 4px;
+  border-radius: 4px;
+  background-color: var(--background-surface-high);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+}

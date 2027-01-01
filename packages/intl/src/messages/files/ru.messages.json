@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "(осталось: {formattedBytes})",
+  "PREVIEW_CHANGE_LANGUAGE": "Сменить язык",
+  "PREVIEW_CONTROLS_LABEL": "Настройки предпросмотра текстовых файлов",
+  "PREVIEW_LINES_LEFT": "(осталось: {lines, plural, one {# строка } few {# строки} other {# строк}})",
+  "PREVIEW_MODAL_LABEL": "Предпросмотр текстовых файлов",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# строка} few {# строки} other {# строк}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Больше {lines, plural, one {# строки} other {# строк}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Поиск языка",
+  "PREVIEW_WHOLE_FILE": "Посмотреть весь файл",
+  "PREVIEW_WRAP": "Перенос текста"
+}

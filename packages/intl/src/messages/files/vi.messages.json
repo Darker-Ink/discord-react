@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "(Còn {formattedBytes})",
+  "PREVIEW_CHANGE_LANGUAGE": "Thay đổi ngôn ngữ",
+  "PREVIEW_CONTROLS_LABEL": "Điều khiển xem trước tệp văn bản thuần túy",
+  "PREVIEW_LINES_LEFT": "(Còn{lines, number} dòng dòng)",
+  "PREVIEW_MODAL_LABEL": "Xem trước tệp văn bản gốc",
+  "PREVIEW_NUM_LINES": "{lines, number} dòng",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Nhiều hơn {lines, number} dòng",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Ngôn ngữ Tìm kiếm",
+  "PREVIEW_WHOLE_FILE": "Xem toàn bộ tệp",
+  "PREVIEW_WRAP": "Xuống Dòng Văn Bản"
+}

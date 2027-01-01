@@ -56,6 +56,16 @@ export const DEFAULT_MEDIA_I18N = {
 
 export type MediaI18n = typeof DEFAULT_MEDIA_I18N;
 
+export interface TextFileRenderProps {
+  url: string;
+  fileName: string;
+  fileSize: number;
+  contentType?: string;
+  className?: string;
+  /** The card, for when the file doesn't load. */
+  fallback: ReactNode;
+}
+
 export interface MediaContextValue {
   i18n: MediaI18n;
   /** The "Show image descriptions" accessibility setting: renders the ALT badge / alt text under media. */
@@ -73,6 +83,8 @@ export interface MediaContextValue {
    * `MediaViewerProvider` is mounted; set it to route clicks elsewhere.
    */
   openMediaViewer?: (options: MediaViewerOpenOptions) => void;
+  /** Shows a text file in the message. Without it, text files are cards like other files. */
+  renderTextFile?: (props: TextFileRenderProps) => ReactNode;
 }
 
 export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
@@ -83,6 +95,7 @@ export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
   inlineEmbedMedia: true,
   isWindowFocused: undefined,
   openMediaViewer: undefined,
+  renderTextFile: undefined,
 };
 
 export const MediaContext = createContext<MediaContextValue>(DEFAULT_MEDIA_CONTEXT);
@@ -106,6 +119,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
     inlineEmbedMedia,
     isWindowFocused,
     openMediaViewer,
+    renderTextFile,
   } = overrides;
   const overridesViewer = 'openMediaViewer' in overrides;
   const value = useMemo<MediaContextValue>(
@@ -117,6 +131,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       inlineEmbedMedia: inlineEmbedMedia ?? parent.inlineEmbedMedia,
       isWindowFocused: isWindowFocused ?? parent.isWindowFocused,
       openMediaViewer: overridesViewer ? openMediaViewer : parent.openMediaViewer,
+      renderTextFile: renderTextFile ?? parent.renderTextFile,
     }),
     [
       parent,
@@ -128,6 +143,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       isWindowFocused,
       openMediaViewer,
       overridesViewer,
+      renderTextFile,
     ],
   );
   return <MediaContext.Provider value={value}>{children}</MediaContext.Provider>;

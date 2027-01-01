@@ -1,0 +1,11 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} verbleibend)",
+  "PREVIEW_CHANGE_LANGUAGE": "Sprache ändern",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# Zeile} other {# Zeilen}} verbleibend)",
+  "PREVIEW_MODAL_LABEL": "Textdatei-Vorschau",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# Zeile} other {# Zeilen}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Mehr als {lines, plural, one {# Zeile} other {# Zeilen}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Sprachen durchsuchen",
+  "PREVIEW_WHOLE_FILE": "Ganze Datei anzeigen",
+  "PREVIEW_WRAP": "Text umbrechen"
+}

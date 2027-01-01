@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} rămași)",
+  "PREVIEW_CHANGE_LANGUAGE": "Schimbă limba",
+  "PREVIEW_CONTROLS_LABEL": "Comenzi previzualizare fișier text simplu",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# rând rămas} other {# rânduri rămase}})",
+  "PREVIEW_MODAL_LABEL": "Previzualizări fișier text simplu",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# rând} other {# rânduri}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Peste {lines, plural, one {# rând} other {# rânduri}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Caută limbi",
+  "PREVIEW_WHOLE_FILE": "Vizualizează întregul fișier",
+  "PREVIEW_WRAP": "Încadrează textul"
+}

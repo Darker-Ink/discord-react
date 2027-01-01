@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "(остават: {formattedBytes})",
+  "PREVIEW_CHANGE_LANGUAGE": "Промяна на езика",
+  "PREVIEW_CONTROLS_LABEL": "Контроли за визуализация на обикновен текстов файл",
+  "PREVIEW_LINES_LEFT": "(остава(т) {lines, plural, one {# ред} other {# реда}})",
+  "PREVIEW_MODAL_LABEL": "Предварителен преглед на файловете като неформатиран текст",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# ред} other {# реда}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Повече от {lines, plural, one {# ред} other {# реда}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Езици за търсене",
+  "PREVIEW_WHOLE_FILE": "Преглед на целия файл",
+  "PREVIEW_WRAP": "Обтичане на текста"
+}

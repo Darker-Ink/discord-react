@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} kaldı)",
+  "PREVIEW_CHANGE_LANGUAGE": "Dili değiştir",
+  "PREVIEW_CONTROLS_LABEL": "Düz metin dosyası ön izleme kontrolleri",
+  "PREVIEW_LINES_LEFT": "({lines, number} satır kaldı)",
+  "PREVIEW_MODAL_LABEL": "Düz metin dosyası ön izlemeleri",
+  "PREVIEW_NUM_LINES": "{lines, number} satır",
+  "PREVIEW_NUM_LINES_AT_LEAST": "{lines, number} satırdan daha fazla",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Dilleri ara",
+  "PREVIEW_WHOLE_FILE": "Dosyanın tamamını gör",
+  "PREVIEW_WRAP": "Metni Tamamla"
+}

@@ -6,10 +6,12 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/languages.ts"
   ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./languages": "./src/languages.ts"
   },
   "dependencies": {
     "@discord-mana/components": "workspace:*",

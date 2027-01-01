@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} restants)",
+  "PREVIEW_CHANGE_LANGUAGE": "Changer la langue",
+  "PREVIEW_CONTROLS_LABEL": "Commandes de prévisualisation de fichier de texte brut",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# ligne restante} other {# lignes restantes}})",
+  "PREVIEW_MODAL_LABEL": "Prévisualisation de fichier de texte brut",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# ligne} other {# lignes}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Plus de {lines, plural, one {# ligne} other {# lignes}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Langages de recherche",
+  "PREVIEW_WHOLE_FILE": "Voir le fichier entier",
+  "PREVIEW_WRAP": "Retour à la ligne automatique"
+}

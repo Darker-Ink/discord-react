@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} बचे हैं)",
+  "PREVIEW_CHANGE_LANGUAGE": "लैंग्वेज बदलें",
+  "PREVIEW_CONTROLS_LABEL": "प्लेनटैक्स्ट फ़ाइल प्रीव्यू कंट्रोल्स",
+  "PREVIEW_LINES_LEFT": "(बची हुई{lines, plural, one {# लाइन} other {# लाइन्स}})",
+  "PREVIEW_MODAL_LABEL": "प्लेनटैक्स्ट फ़ाइल प्रिव्यू",
+  "PREVIEW_NUM_LINES": "{lines, number} लाइन",
+  "PREVIEW_NUM_LINES_AT_LEAST": "{lines, number} लाइन से ज़्यादा",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "लैंग्वेज सर्च करें",
+  "PREVIEW_WHOLE_FILE": "पूरी फ़ाइल देखें",
+  "PREVIEW_WRAP": "रैप टेक्स्ट"
+}

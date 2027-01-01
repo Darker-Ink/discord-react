@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} tilbage)",
+  "PREVIEW_CHANGE_LANGUAGE": "Skift sprog",
+  "PREVIEW_CONTROLS_LABEL": "Styring af forhåndsvisning af plaintext-fil",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# linje} other {# linjer}} linjer tilbage)",
+  "PREVIEW_MODAL_LABEL": "Eksempler på almindelig tekstfil",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# linje} other {# linjer}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Mere end {lines, plural, one {# linje} other {# linjer}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Søg på sprog",
+  "PREVIEW_WHOLE_FILE": "Se hele filen",
+  "PREVIEW_WRAP": "Ombryd tekst"
+}

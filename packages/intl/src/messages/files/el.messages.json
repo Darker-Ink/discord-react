@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} ακόμα)",
+  "PREVIEW_CHANGE_LANGUAGE": "Αλλαγή γλώσσας",
+  "PREVIEW_CONTROLS_LABEL": "Στοιχεία ελέγχου προεπισκόπησης αρχείων plaintext",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# γραμμή} other {# γραμμές}} ακόμα)",
+  "PREVIEW_MODAL_LABEL": "Προεπισκοπήσεις αρχείου απλού κειμένου",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# γραμμή} other {# γραμμές}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Πάνω από {lines, plural, one {# γραμμή} other {# γραμμές}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Αναζήτηση γλωσσών",
+  "PREVIEW_WHOLE_FILE": "Προβολή ολόκληρου του αρχείου",
+  "PREVIEW_WRAP": "Αναδίπλωση κειμένου"
+}

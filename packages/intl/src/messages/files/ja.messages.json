@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "（残り{formattedBytes}）",
+  "PREVIEW_CHANGE_LANGUAGE": "言語を変更",
+  "PREVIEW_CONTROLS_LABEL": "プレーンテキストファイルのプレビューコントロール",
+  "PREVIEW_LINES_LEFT": "（残り {lines, number} 行）",
+  "PREVIEW_MODAL_LABEL": "プレーンテキストファイルのプレビュー",
+  "PREVIEW_NUM_LINES": "{lines, number} 行",
+  "PREVIEW_NUM_LINES_AT_LEAST": "{lines, number} 行以上",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "言語を検索",
+  "PREVIEW_WHOLE_FILE": "ファイル全体を表示",
+  "PREVIEW_WRAP": "テキストを折り返す"
+}

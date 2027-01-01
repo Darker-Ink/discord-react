@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "(залишилося: {formattedBytes})",
+  "PREVIEW_CHANGE_LANGUAGE": "Змінити мову",
+  "PREVIEW_CONTROLS_LABEL": "Елементи керування попереднім переглядом файлу зі звичайним текстом",
+  "PREVIEW_LINES_LEFT": "(залишилося {lines, plural, one {# рядок} other {# рядків}})",
+  "PREVIEW_MODAL_LABEL": "Попередній перегляд файлів зі звичайним текстом",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# рядок} other {# рядків}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Більше, ніж {lines, plural, one {# рядок} other {# рядків}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Пошук мов",
+  "PREVIEW_WHOLE_FILE": "Переглянути весь файл",
+  "PREVIEW_WRAP": "Перенесення тексту"
+}

@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} preostalo)",
+  "PREVIEW_CHANGE_LANGUAGE": "Promijeni jezik",
+  "PREVIEW_CONTROLS_LABEL": "Kontrole pretpregleda obične tekstualne datoteke",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# redak ostao}few{# retka ostala} other {# redaka ostalo}})",
+  "PREVIEW_MODAL_LABEL": "Pretpregled datoteke u tekstnom obliku",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# redak}few{# retka} other {# redaka}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Više od {lines, plural, one {# retka}few{# retka} other {# redaka}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Pretraži jezike",
+  "PREVIEW_WHOLE_FILE": "Prikaži cijelu datoteku",
+  "PREVIEW_WRAP": "Prijelom teksta"
+}

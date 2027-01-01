@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} maradt)",
+  "PREVIEW_CHANGE_LANGUAGE": "Nyelvváltás",
+  "PREVIEW_CONTROLS_LABEL": "Egyszerű szövegfájl előnézeti beállításai",
+  "PREVIEW_LINES_LEFT": "({lines, number} sor maradt)",
+  "PREVIEW_MODAL_LABEL": "Egyszerű szövegfájl előnézetek",
+  "PREVIEW_NUM_LINES": "{lines, number} sor",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Több mint {lines, number} sor",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Nyelvek keresése",
+  "PREVIEW_WHOLE_FILE": "Teljes fájl megtekintése",
+  "PREVIEW_WRAP": "Szöveg körbefuttatása"
+}

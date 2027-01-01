@@ -1,0 +1,21 @@
+.block {
+  box-sizing: border-box;
+  border-radius: 4px 4px 0 0;
+}
+
+.code {
+  min-height: 100px;
+  font-size: 0.875rem;
+  line-height: 1rem;
+  tab-size: 4;
+  background-color: transparent;
+}
+
+.code::-webkit-scrollbar-track {
+  margin: 0 0.5em;
+}
+
+.wrapped {
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}

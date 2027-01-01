@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} over)",
+  "PREVIEW_CHANGE_LANGUAGE": "Taal aanpassen",
+  "PREVIEW_CONTROLS_LABEL": "Bediening voorproefje bestand met platte tekst",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# regel} other {# regels}} over)",
+  "PREVIEW_MODAL_LABEL": "Voorbeelden bestanden met tekst zonder opmaak",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# regel} other {# regels}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Meer dan {lines, plural, one {# regel} other {# regels}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Talen zoeken",
+  "PREVIEW_WHOLE_FILE": "Hele bestand bekijken",
+  "PREVIEW_WRAP": "Tekstterugloop"
+}

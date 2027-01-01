@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "({formattedBytes} gjenstår)",
+  "PREVIEW_CHANGE_LANGUAGE": "Bytt språk",
+  "PREVIEW_CONTROLS_LABEL": "Kontroller for forhåndsvisning av fil i ren tekst",
+  "PREVIEW_LINES_LEFT": "({lines, plural, one {# linje} other {# linjer}} igjen)",
+  "PREVIEW_MODAL_LABEL": "Forhåndsvisning av fil i ren tekst",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# linje} other {# linjer}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Mer enn {lines, plural, one {# linje} other {# linjer}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Søk etter språk",
+  "PREVIEW_WHOLE_FILE": "Vis hele filen",
+  "PREVIEW_WRAP": "Bryt tekst"
+}

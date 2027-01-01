@@ -1,0 +1,12 @@
+{
+  "PREVIEW_BYTES_LEFT": "(Pozostało: {formattedBytes})",
+  "PREVIEW_CHANGE_LANGUAGE": "Zmień język",
+  "PREVIEW_CONTROLS_LABEL": "Opcje podglądu pliku tekstowego",
+  "PREVIEW_LINES_LEFT": "(Pozostałe wiersze: {lines, number})",
+  "PREVIEW_MODAL_LABEL": "Podgląd plików tekstowych",
+  "PREVIEW_NUM_LINES": "{lines, plural, one {# linijka} few {# linijki} other {# linijek}}",
+  "PREVIEW_NUM_LINES_AT_LEAST": "Ponad {lines, plural, one {# linijka} few {# linijki} other {# linijek}}",
+  "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Wyszukaj język",
+  "PREVIEW_WHOLE_FILE": "Zobacz cały plik",
+  "PREVIEW_WRAP": "Zawijaj tekst"
+}
