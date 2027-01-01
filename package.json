@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "pnpm --filter @discord/web dev",
     "desktop": "pnpm --filter @discord/desktop dev",
+    "start:desktop": "pnpm --filter @discord/desktop start",
     "build": "pnpm --filter @discord/web build",
     "build:site": "pnpm --filter @discord/web build:site",
     "build:desktop": "pnpm build && pnpm --filter @discord/desktop build",

@@ -17,6 +17,6 @@ export const takePicture = (path) => {
     execFileSync('powershell', ['-NoProfile', '-Command', WINDOWS_SCRIPT], { env: { ...process.env, PICTURE: path } });
   } else if (process.platform === 'darwin') {
     execFileSync('screencapture', ['-x', '-t', 'jpg', path]);
-    execFileSync('sips', ['-Z', '1000', '-s', 'formatOptions', '40', path]);
+    execFileSync('sips', ['-Z', '900', '-s', 'formatOptions', '30', path]);
   }
 };
