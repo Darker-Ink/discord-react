@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useLocation } from 'wouter';
 import emailVerifiedUrl from '@/features/auth/assets/email-verified.svg?url';
 import { useLinkRequest } from '@/features/auth/hooks/useLinkRequest';
@@ -14,23 +15,27 @@ export const VerifyEmailScreen = () => {
   return (
     <AuthScreen>
       {status === 'pending' && (
-        <AuthMessage title="Verifying your email" description="This may take a moment." isLoading />
+        <AuthMessage
+          title={intl.string(t.VERIFICATION_VERIFYING)}
+          description={intl.string(t.ACTION_MAY_TAKE_A_MOMENT)}
+          isLoading
+        />
       )}
 
       {status === 'succeeded' && (
         <AuthMessage
           image={emailVerifiedUrl}
-          title="Email Verified!"
-          buttonText="Continue to Discord"
+          title={intl.string(t.VERIFICATION_VERIFIED)}
+          buttonText={intl.string(t.VERIFICATION_OPEN_DISCORD)}
           onClick={() => navigate(getChannelPath(null))}
         />
       )}
 
       {status === 'failed' && (
         <AuthMessage
-          title="Email verification link has expired."
-          description="Please log in and resend the link."
-          buttonText="Log In"
+          title={intl.string(t.VERFICATION_EXPIRED)}
+          description={intl.string(t._AUTH_VERFICATION_EXPIRED_SUGGESTION)}
+          buttonText={intl.string(t._LOGIN)}
           onClick={() => navigate(LOGIN_PATH)}
         />
       )}

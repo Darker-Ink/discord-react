@@ -11,15 +11,11 @@ export interface HCaptchaHookOptions {
   onCancel: () => void;
 }
 
-/** `failed` is for when it can't be loaded or shown. */
-export type HCaptchaStatus = 'loading' | 'shown' | 'puzzle' | 'failed';
+export type HCaptchaStatus = 'loading' | 'shown' | 'puzzle';
 
 /** Put the ref on an empty element. */
 export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHookOptions) => {
   const [status, setStatus] = useState<HCaptchaStatus>('loading');
-
-  // Counts the tries. A new one starts over.
-  const [attempt, setAttempt] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onSolve, onCancel });
@@ -53,7 +49,7 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
         'open-callback': () => setStatus('puzzle'),
         'close-callback': () => (invisible ? callbacks.current.onCancel() : setStatus('shown')),
         'expired-callback': execute,
-        'error-callback': () => setStatus('failed'),
+        'error-callback': execute,
       });
 
       remove = () => hCaptcha.remove(id);
@@ -71,22 +67,13 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
           start(hCaptcha, containerRef.current);
         }
       })
-      .catch(() => {
-        if (!isGone) {
-          setStatus('failed');
-        }
-      });
+      .catch(() => undefined);
 
     return () => {
       isGone = true;
       remove?.();
     };
-  }, [challenge, theme, attempt]);
+  }, [challenge, theme]);
 
-  const retry = () => {
-    setStatus('loading');
-    setAttempt(attempt + 1);
-  };
-
-  return { containerRef, status, retry };
+  return { containerRef, status };
 };

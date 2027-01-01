@@ -11,13 +11,13 @@ import { useContext, useEffect, useState } from 'react';
 import darkLogoUrl from '@/app/assets/loading-dark.webm?url';
 import lightLogoUrl from '@/app/assets/loading-light.webm?url';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { STATUS_URL } from '@/shared/lib/statusPage';
 import { getLoadingTip } from './loadingTips';
 import styles from './LoadingScreen.module.css';
 import { StatusPageIcon } from './StatusPageIcon';
 import { useLinger } from './useLinger';
 
 const SUPPORT_URL = 'https://twitter.com/discord_support';
-const STATUS_URL = 'https://discordstatus.com';
 
 const FADE_DURATION = 200;
 

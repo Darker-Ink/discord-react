@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ExpressiveModal, InlineNotice, type ModalRenderProps } from 'discord-mana';
 import captchaUrl from '@/features/auth/assets/captcha.svg?url';
 import type { CaptchaRequest } from '@/shared/lib/captcha';
@@ -19,8 +20,8 @@ export const CaptchaModal = ({ request, transitionState, dismissable }: CaptchaM
       size="sm"
       gradientColor="blue"
       graphic={{ type: 'image', src: captchaUrl }}
-      title="Wait! Are you human?"
-      subtitle="Please confirm you’re not a robot."
+      title={intl.string(t.GENERIC_CAPTCHA_HEADER)}
+      subtitle={intl.string(t.GENERIC_CAPTCHA_DESCRIPTION)}
     >
       {challenge.service === 'hcaptcha' ? (
         <HCaptchaWidget challenge={challenge} onSolve={resolve} onCancel={cancel} />

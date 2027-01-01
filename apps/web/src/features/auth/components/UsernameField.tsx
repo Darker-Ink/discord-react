@@ -1,20 +1,15 @@
-import { Anchor, TextInput, type TextColor } from 'discord-mana';
+import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { TextInput, type TextColor } from 'discord-mana';
 import { useState } from 'react';
 import { useUsernameStatus } from '@/features/auth/hooks/useUsernameStatus';
 import { useUsernameSuggestion } from '@/features/auth/hooks/useUsernameSuggestion';
 import type { UsernameStatus } from '@/features/auth/lib/usernameStatus';
 import { FieldHint } from './FieldHint';
 
-const RULES = 'Please only use numbers, letters, underscores _ , or periods.';
-
-const HINTS: Record<UsernameStatus, { text: string; color: TextColor }> = {
-  unknown: { text: RULES, color: 'text-default' },
-  available: { text: 'Username is available. Nice!', color: 'text-feedback-positive' },
-
-  taken: {
-    text: 'Username is unavailable. Try adding numbers, letters, underscores _ , or periods.',
-    color: 'text-feedback-critical',
-  },
+const HINTS: Record<UsernameStatus, { text: PlainMessage; color: TextColor }> = {
+  unknown: { text: t.POMELO_EXISTING_FLOW_ERROR_INVALID, color: 'text-default' },
+  available: { text: t.POMELO_EXISTING_FLOW_AVAILABLE, color: 'text-feedback-positive' },
+  taken: { text: t.POMELO_EXISTING_FLOW_ERROR_UNAVAILABLE, color: 'text-feedback-critical' },
 };
 
 interface UsernameFieldProps {
@@ -39,7 +34,7 @@ export const UsernameField = ({ value, displayName, error, onChange }: UsernameF
       onBlur={({ currentTarget, relatedTarget }) => setIsFocused(currentTarget.contains(relatedTarget))}
     >
       <TextInput
-        label="Username"
+        label={intl.string(t.FORM_LABEL_USERNAME)}
         name="username"
         value={value}
         error={error}
@@ -49,13 +44,9 @@ export const UsernameField = ({ value, displayName, error, onChange }: UsernameF
       />
 
       <FieldHint isShown={isFocused || status === 'taken'} color={color}>
-        {value === '' && suggestion ? (
-          <>
-            Here is a suggestion: <Anchor onClick={() => onChange(suggestion)}>{suggestion}</Anchor>
-          </>
-        ) : (
-          text
-        )}
+        {value === '' && suggestion
+          ? intl.format(t.UU_REGISTER_SUGGESTION, { suggestion, nameOnClick: () => onChange(suggestion) })
+          : intl.string(text)}
       </FieldHint>
     </div>
   );

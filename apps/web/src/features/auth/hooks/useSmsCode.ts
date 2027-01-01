@@ -1,4 +1,5 @@
 import type { MfaChallenge } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { useFormSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -21,7 +22,9 @@ export const useSmsCode = (challenge: MfaChallenge, isOpen: boolean) => {
   }, [isOpen]);
 
   return {
-    status: phone ? `We've sent a message to ${phone}. Please enter the code you received.` : 'Sending...',
+    status: phone
+      ? intl.formatToPlainString(t.TWO_FA_ENTER_SMS_TOKEN_SENT, { phoneNumber: phone })
+      : intl.string(t.TWO_FA_ENTER_SMS_TOKEN_SENDING),
     send: () => void submit(),
     isSending: isPending,
     error,

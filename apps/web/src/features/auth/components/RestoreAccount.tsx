@@ -1,20 +1,21 @@
 import type { LoginIssue } from '@discord-react/core';
-import { Anchor, Button, Stack } from 'discord-mana';
+import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { Button, Stack } from 'discord-mana';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
 import styles from './RestoreAccount.module.css';
 
 type RestorableIssue = Extract<LoginIssue, 'disabled' | 'scheduled-for-deletion'>;
 
-const TEXTS: Record<RestorableIssue, { title: string; description: string }> = {
+const TEXTS: Record<RestorableIssue, { title: PlainMessage; description: PlainMessage }> = {
   disabled: {
-    title: 'Account Disabled',
-    description: "You cannot use it while it's disabled.",
+    title: t.ACCOUNT_DISABLED_TITLE,
+    description: t.ACCOUNT_DISABLED_DESCRIPTION,
   },
 
   'scheduled-for-deletion': {
-    title: 'Account Scheduled for Deletion',
-    description: 'Your account is scheduled to self-destruct soon.',
+    title: t.ACCOUNT_SCHEDULED_FOR_DELETION_TITLE,
+    description: t.ACCOUNT_SCHEDULED_FOR_DELETION_DESCRIPTION,
   },
 };
 
@@ -27,13 +28,13 @@ interface RestoreAccountProps {
 export const RestoreAccount = ({ issue, onRestore, onCancel }: RestoreAccountProps) => (
   <AuthBox>
     <Stack gap={20}>
-      <AuthHeader {...TEXTS[issue]} />
+      <AuthHeader title={intl.string(TEXTS[issue].title)} description={intl.string(TEXTS[issue].description)} />
 
       <Stack gap={8}>
-        <Button text="Return to Login" fullWidth onClick={onCancel} />
+        <Button text={intl.string(t._RETURN_TO_LOGIN)} fullWidth onClick={onCancel} />
 
         <div className={styles.restore}>
-          Change your mind? <Anchor onClick={onRestore}>Restore Account</Anchor>
+          {intl.format(t.ACCOUNT_SCHEDULED_FOR_DELETION_CANCEL, { onClick: onRestore })}
         </div>
       </Stack>
     </Stack>

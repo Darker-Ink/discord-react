@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { SearchableSelect, TextInput } from 'discord-mana';
+import { useCountries } from '@/shared/hooks/useCountries';
 import { dialCodes, getDefaultDialCode, type DialCode } from '@/shared/lib/dialCodes';
 import styles from './PhoneField.module.css';
 
@@ -15,8 +16,6 @@ export const formatPhoneNumber = ({ dialCode, number }: PhoneNumber) => {
   return `${dialCode.code}${number}`.replace(/[^\d+]/g, '');
 };
 
-const OPTIONS = dialCodes.map(({ id, name, flag }) => ({ id, value: id, label: name, leading: flag }));
-
 interface PhoneFieldProps {
   value: PhoneNumber;
   onChange: (value: PhoneNumber) => void;
@@ -27,6 +26,7 @@ interface PhoneFieldProps {
 /** A country next to the rest of the number. */
 export const PhoneField = ({ value, onChange, error, disabled }: PhoneFieldProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const options = useCountries().map(({ id, name, flag }) => ({ id, value: id, label: name, leading: flag }));
 
   const selectCountry = (id: unknown) => {
     const dialCode = dialCodes.find((other) => other.id === id);
@@ -42,7 +42,7 @@ export const PhoneField = ({ value, onChange, error, disabled }: PhoneFieldProps
       <SearchableSelect
         label="Country Code"
         selectionMode="single"
-        options={OPTIONS}
+        options={options}
         value={value.dialCode.id}
         disabled={disabled}
         onSelectionChange={selectCountry}

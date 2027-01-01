@@ -1,4 +1,5 @@
 import { APIError, isUnsolvedCaptcha } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { getFieldErrors, useFormSubmit, UserError, type FieldErrors } from '@/features/modals';
@@ -7,6 +8,7 @@ import { EMPTY_DATE, formatDate, type DateOfBirth } from '@/features/auth/lib/da
 import { loadLocationMetadata, locationStore } from '@/features/auth/lib/locationMetadata';
 import { getTypedEmail } from '@/features/auth/lib/typedEmail';
 import { client } from '@/shared/lib/client';
+import { STATUS_URL } from '@/shared/lib/statusPage';
 
 /** By the names that Discord gives them. */
 interface RegistrationValues {
@@ -16,9 +18,6 @@ interface RegistrationValues {
   password: string;
   date_of_birth: DateOfBirth;
 }
-
-const UNREACHABLE =
-  "Oops! You've caught an ultra rare error. This is probably our fault, so please try again or check our status page.";
 
 const TEXT_FIELDS = ['email', 'username', 'password'] as const;
 
@@ -90,7 +89,7 @@ export const useRegistration = (onTooYoung: () => void) => {
       }
 
       if (!(reason instanceof APIError)) {
-        throw new UserError(UNREACHABLE);
+        throw new UserError(intl.formatToPlainString(t.FORM_ERROR_GENERIC, { statusPageURL: STATUS_URL }));
       }
 
       if (typeof reason.body.retry_after === 'number') {
@@ -129,14 +128,17 @@ export const useRegistration = (onTooYoung: () => void) => {
       const { [field as string]: _previous, ...others } = missing;
 
       setValues(next);
-      setMissing(isMissing(next, field) && field !== 'date_of_birth' ? { ...others, [field]: 'Required' } : others);
+
+      setMissing(
+        isMissing(next, field) && field !== 'date_of_birth' ? { ...others, [field]: intl.string(t.REQUIRED) } : others,
+      );
     },
 
     submit: () => {
       const fields = [...TEXT_FIELDS, 'date_of_birth'].filter((field) => isMissing(values, field));
 
       if (fields.length > 0) {
-        setMissing(Object.fromEntries(fields.map((field) => [field, 'Required'])));
+        setMissing(Object.fromEntries(fields.map((field) => [field, intl.string(t.REQUIRED)])));
       } else {
         void submit();
       }

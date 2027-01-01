@@ -27,7 +27,9 @@ export interface DialCode {
   /** Like "+44" or "+1 684". */
   code: string;
 
-  name: string;
+  /** Can be searched for in every language. */
+  englishName: string;
+
   flag: string;
 }
 
@@ -50,11 +52,10 @@ export const dialCodes: DialCode[] = DIAL_CODES.trim()
       id,
       country,
       code: `+${id.slice(2).replace('-', ' ')}`,
-      name: countryNames.of(country) ?? country,
+      englishName: countryNames.of(country) ?? country,
       flag: getFlag(country),
     };
-  })
-  .toSorted((a, b) => a.name.localeCompare(b.name));
+  });
 
 /** The one for the language of the browser, or the United States. */
 export const getDefaultDialCode = () => {

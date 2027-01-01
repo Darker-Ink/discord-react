@@ -1,9 +1,11 @@
+import { intl, t } from '@discord-react/intl';
 import { Field, Select } from 'discord-mana';
 import { useState } from 'react';
-import { DATE_OPTIONS, DATE_ORDER, formatDate, isComplete, type DateOfBirth } from '@/features/auth/lib/dateOfBirth';
+import { useDateParts } from '@/features/auth/hooks/useDateParts';
+import { formatDate, isComplete, type DateOfBirth } from '@/features/auth/lib/dateOfBirth';
 import styles from './DateOfBirthField.module.css';
 
-const LABELS = { year: 'Year', month: 'Month', day: 'Day' };
+const LABELS = { year: t.AGE_GATE_DOB_YEAR, month: t.AGE_GATE_DOB_MONTH, day: t.AGE_GATE_DOB_DAY };
 
 interface DateOfBirthFieldProps {
   value: DateOfBirth;
@@ -12,6 +14,8 @@ interface DateOfBirthFieldProps {
 }
 
 export const DateOfBirthField = ({ value, error, onChange }: DateOfBirthFieldProps) => {
+  const { order, options } = useDateParts();
+
   // Moves on to the next part after every choice.
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
 
@@ -19,20 +23,20 @@ export const DateOfBirthField = ({ value, error, onChange }: DateOfBirthFieldPro
 
   return (
     <Field
-      label="Date of Birth"
+      label={intl.string(t.AGE_GATE_DATE_OF_BIRTH)}
       role="group"
-      errorMessage={isInvalid ? 'Please enter a valid date of birth' : error}
+      errorMessage={isInvalid ? intl.string(t.AGE_GATE_INVALID_BIRTHDAY) : error}
       required
     >
       <div className={styles.parts}>
-        {DATE_ORDER.map((part, index) => (
+        {order.map((part, index) => (
           <div className={styles[part]} key={part}>
             <Select
               selectionMode="single"
-              label={LABELS[part]}
+              label={intl.string(LABELS[part])}
               hideLabel
-              placeholder={LABELS[part]}
-              options={DATE_OPTIONS[part]}
+              placeholder={intl.string(LABELS[part])}
+              options={options[part]}
               maxOptionsVisible={6}
               autoFocus={index === focusedIndex}
               value={value[part]}

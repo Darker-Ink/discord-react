@@ -1,4 +1,5 @@
 import type { PasswordResetMethod } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Modal, openModal, Text } from 'discord-mana';
 
 export const openPasswordResetModal = (method: PasswordResetMethod, email: string) => {
@@ -7,23 +8,18 @@ export const openPasswordResetModal = (method: PasswordResetMethod, email: strin
       <Modal
         {...props}
         onClose={onClose}
-        title="Check your email for a login link"
-        actions={[{ text: 'Okay', variant: 'primary', fullWidth: true, onClick: () => void onClose() }]}
+        title={intl.string(t.ONE_TIME_LOGIN_INSTRUCTIONS_HEADER)}
+        actions={[{ text: intl.string(t.OKAY), variant: 'primary', fullWidth: true, onClick: () => void onClose() }]}
       >
-        <Text variant="body-md/normal">Tap the link in your email to sign in instantly — no password needed.</Text>
+        <Text variant="body-md/normal">{intl.string(t.ONE_TIME_LOGIN_INSTRUCTIONS_BODY)}</Text>
       </Modal>
     ) : (
       <Modal
         {...props}
         onClose={onClose}
-        title="Instructions Sent"
-        subtitle={
-          <>
-            We sent instructions to change your password to <strong>{email}</strong>, please check both your inbox and
-            spam folder.
-          </>
-        }
-        actions={[{ text: 'Okay', onClick: () => void onClose() }]}
+        title={intl.string(t.EMAIL_VERIFICATION_INSTRUCTIONS_HEADER)}
+        subtitle={intl.format(t.EMAIL_VERIFICATION_INSTRUCTIONS_BODY, { email })}
+        actions={[{ text: intl.string(t.OKAY), onClick: () => void onClose() }]}
       />
     ),
   );

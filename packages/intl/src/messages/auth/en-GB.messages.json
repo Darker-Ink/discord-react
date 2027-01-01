@@ -1,0 +1,19 @@
+{
+  "ACCOUNT_SCHEDULED_FOR_DELETION_CANCEL": "Changed your mind? [Restore account](onClick)",
+  "AUTHORIZATION_EXPIRED": "IP authorisation link has expired.",
+  "AUTHORIZING": "Authorising",
+  "EMAIL_VERIFICATION_INSTRUCTIONS_BODY": "We sent instructions to change your password to **{email}**. Please check both your inbox and spam folder.",
+  "IP_AUTHORIZATION_SUCCEEDED": "IP Address Authorised",
+  "MFA_V2_BACKUP_ACK_CONFIRM": "I’m sure, use a backup code",
+  "MFA_V2_BACKUP_ACK_CONTENT": "Backup codes can only be used one time each and are for emergency access to your account!\n\n\n\nIf you have access to any of your other methods, select ‘Verify with something else’ to go back.",
+  "MFA_V2_SELECT_HEADER": "This extra step shows that it’s really you.",
+  "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tap the link in your email to sign in instantly – no password needed.",
+  "PHONE_IP_AUTHORIZATION_SUBTITLE_RESEND": "We don't recognise this location. We sent a confirmation code to the phone number connected to this account. Didn't get a code? [Resend Code](onResendClick)",
+  "POMELO_EXISTING_FLOW_ERROR_INVALID": "Please only use numbers, letters, underscores _ or full stops.",
+  "POMELO_EXISTING_FLOW_ERROR_UNAVAILABLE": "Username is unavailable. Try adding numbers, letters, underscores _ or full stops.",
+  "PROMOTIONAL_EMAIL_OPT_IN_CONSENT": "(Optional) It’s okay to send me emails with Discord updates, tips and special offers. You can opt out at any time.",
+  "TERMS_PRIVACY_EXPERIMENT": "By clicking ‘Create Account’, you agree to Discord’s [Terms of Service]({termsURL}) and have read the [Privacy Policy]({privacyURL})",
+  "TERMS_PRIVACY_OPT_IN_TOOLTIP": "You need to agree to our Terms of Service to continue",
+  "TWO_FA_ENTER_SMS_TOKEN_SENT": "We've sent a message to {phoneNumber}. Please enter the code you received.",
+  "UU_REGISTER_DISPLAY_NAME_HINT_2": "This is how others see you. You can use special characters and emojis."
+}

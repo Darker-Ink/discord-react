@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, ButtonGroup, InlineNotice, TextInput } from 'discord-mana';
 import { useLocation } from 'wouter';
 import errorUrl from '@/features/auth/assets/reset-password-error.svg?url';
@@ -23,7 +24,7 @@ export const NewPasswordForm = ({ password, onChange, onSubmit }: NewPasswordFor
 
   const form = useFormSubmit(() => {
     if (password === '') {
-      throw new FormError('', { password: 'Password is required.' });
+      throw new FormError('', { password: intl.string(t.PASSWORD_REQUIRED) });
     }
 
     return onSubmit();
@@ -42,11 +43,11 @@ export const NewPasswordForm = ({ password, onChange, onSubmit }: NewPasswordFor
         }}
       >
         <img className={styles.image} src={passwordError || generalError ? errorUrl : imageUrl} alt="" />
-        <AuthHeader title="Change Your Password" />
+        <AuthHeader title={intl.string(t.RESET_PASSWORD_TITLE)} />
         {generalError && <InlineNotice type="critical" role="alert" message={generalError} />}
 
         <TextInput
-          label="New Password"
+          label={intl.string(t.FORM_LABEL_NEW_PASSWORD)}
           name="password"
           type="password"
           value={password}
@@ -58,10 +59,15 @@ export const NewPasswordForm = ({ password, onChange, onSubmit }: NewPasswordFor
         />
 
         <ButtonGroup direction="vertical" fullWidth>
-          <Button text="Change Password" type="submit" loading={form.isPending} />
+          <Button text={intl.string(t.CHANGE_PASSWORD)} type="submit" loading={form.isPending} />
 
           {canCancel() && (
-            <Button variant="secondary" text="Cancel" loading={form.isPending} onClick={() => navigate(LOGIN_PATH)} />
+            <Button
+              variant="secondary"
+              text={intl.string(t.CANCEL)}
+              loading={form.isPending}
+              onClick={() => navigate(LOGIN_PATH)}
+            />
           )}
         </ButtonGroup>
       </form>

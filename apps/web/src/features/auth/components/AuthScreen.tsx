@@ -8,7 +8,7 @@ import styles from './AuthScreen.module.css';
 export const AuthScreen = ({ children }: { children: ReactNode }) => (
   <main className={styles.screen}>
     <img className={styles.background} src={backgroundUrl} alt="" />
-    <img className={styles.logo} src={logoUrl} alt="Discord" />
+    <img className={styles.logo} src={logoUrl} alt="" />
 
     <div className={styles.center}>
       <div className={styles.content}>

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, Heading, LinkExternalSmallIcon, Text } from 'discord-mana';
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
@@ -10,23 +11,25 @@ const HELP_URL = 'https://support.discord.com/hc/articles/360040724612';
 export const AgeGate = () => {
   const minimumAge = useStore(locationStore, ({ metadata }) => metadata?.minimum_age);
 
+  const underageMessage =
+    minimumAge === undefined
+      ? intl.string(t.AGE_GATE_UNDERAGE_BODY_UNKNOWN_MIN_AGE_REG_MESSAGE)
+      : intl.formatToPlainString(t.AGE_GATE_UNDERAGE_BODY_MIN_AGE_REG_MESSAGE, { minAge: minimumAge });
+
   useEffect(loadLocationMetadata, []);
 
   return (
     <AuthBox>
       <Heading className={styles.title} variant="heading-xl/semibold" color="text-strong">
-        Unable to register
+        {intl.string(t.AGE_GATE_UNDERAGE_HEADER)}
       </Heading>
 
       <Text className={styles.description} variant="body-md/normal" color="text-default">
-        {minimumAge === undefined
-          ? 'You must meet the minimum age requirement in your country to use Discord.'
-          : `You must be at least ${minimumAge} years old to use Discord.`}{' '}
-        View our help article to learn more.
+        {intl.format(t.AGE_GATE_UNDERAGE_BODY_NO_LINK, { underageMessage })}
       </Text>
 
       <Button
-        text="Learn More"
+        text={intl.string(t.LEARN_MORE)}
         icon={LinkExternalSmallIcon}
         iconPosition="end"
         onClick={() => window.open(HELP_URL, '_blank', 'noopener')}

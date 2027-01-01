@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, InlineNotice, Stack, TextInput } from 'discord-mana';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
@@ -13,7 +14,7 @@ import { AuthLink } from './AuthLink';
 import styles from './CredentialsForm.module.css';
 import { LoginNameField } from './LoginNameField';
 import { QrLogin } from './QrLogin';
-import { SessionNotices } from './SessionNotices';
+import { TokenNotice } from './TokenNotice';
 
 const wasPasswordReset = () => (history.state as { passwordReset?: boolean } | null)?.passwordReset === true;
 
@@ -52,15 +53,11 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
           }}
         >
           <AuthHeader
-            title="Welcome back!"
-            description={
-              wasPasswordReset()
-                ? 'Your password has been reset. Log in with your new password.'
-                : "We're so excited to see you again!"
-            }
+            title={intl.string(t.LOGIN_TITLE)}
+            description={intl.string(wasPasswordReset() ? t.AUTH_LOGIN_BODY_PASSWORD_RESET : t.AUTH_LOGIN_BODY)}
           />
 
-          <SessionNotices />
+          <TokenNotice />
           {generalError && <InlineNotice type="critical" role="alert" message={generalError} />}
 
           <LoginNameField
@@ -73,7 +70,7 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
 
           <Stack gap={4}>
             <TextInput
-              label="Password"
+              label={intl.string(t.FORM_LABEL_PASSWORD)}
               name="password"
               type="password"
               value={login.password}
@@ -86,7 +83,7 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
             />
 
             <AuthLink
-              text="Forgot your password?"
+              text={intl.string(t.FORGOT_PASSWORD)}
               onClick={() => {
                 nameRef.current?.focus();
                 login.requestPasswordReset();
@@ -95,15 +92,15 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
           </Stack>
 
           <Stack gap={8}>
-            <Button text="Log In" type="submit" fullWidth loading={login.isLoggingIn} />
+            <Button text={intl.string(t._LOGIN)} type="submit" fullWidth loading={login.isLoggingIn} />
 
             <div className={styles.passkey}>
-              <AuthLink text="Or sign in with a passkey" onClick={showPasskeyNotice} />
+              <AuthLink text={intl.string(t.SIGN_IN_WITH_PASSKEY)} onClick={showPasskeyNotice} />
             </div>
 
             <AuthLink
-              question="Need an account?"
-              text="Register"
+              question={intl.string(t.NEED_ACCOUNT)}
+              text={intl.string(t.REGISTER)}
               onClick={() => navigate(REGISTER_PATH, { state: { email: login.name } })}
             />
           </Stack>

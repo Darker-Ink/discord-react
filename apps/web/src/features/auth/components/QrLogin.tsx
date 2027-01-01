@@ -1,4 +1,5 @@
 import type { RemoteAuthState } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import qrCodeLogoUrl from '@/features/auth/assets/qr-code-logo.png?url';
 import { AvatarSizes, Heading, HeadingLevel, Spinner, StatusTypes, Text } from 'discord-mana';
 import type { ReactNode } from 'react';
@@ -34,10 +35,12 @@ const Step = ({ state, onRestart }: { state: RemoteAuthState; onRestart: () => v
             isMobile
           />
 
-          <QrText title="Check your phone!">Logging in as {state.user.username}</QrText>
+          <QrText title={intl.string(t.CONFIRM_QR_CHECK_YOUR_PHONE)}>
+            {intl.format(t.LOGIN_AS, { username: state.user.username })}
+          </QrText>
 
           <div className={styles.startOver}>
-            <AuthLink text="Not me, start over" onClick={onRestart} />
+            <AuthLink text={intl.string(t.QR_CODE_LOGIN_START_OVER)} onClick={onRestart} />
           </div>
         </div>
       );
@@ -58,19 +61,17 @@ const Step = ({ state, onRestart }: { state: RemoteAuthState; onRestart: () => v
                 value={state.url}
                 size={160}
                 logo={qrCodeLogoUrl}
-                aria-label="QR code to log in with the Discord mobile app"
+                aria-label={intl.string(t.LOGIN_WITH_QR_CODE_ALT)}
               />
             ) : (
-              <Spinner aria-label="QR code login is loading" />
+              <Spinner aria-label={intl.string(t.LOGIN_WITH_QR_LOADING_LABEL)} />
             )}
           </div>
 
-          <QrText title="Log in with QR Code">
-            Scan this with the <strong>Discord mobile app</strong> to log in instantly.
-          </QrText>
+          <QrText title={intl.string(t.LOGIN_WITH_QR)}>{intl.format(t.LOGIN_WITH_QR_DESCRIPTION, {})}</QrText>
 
           <div className={styles.passkey}>
-            <AuthLink text="Or sign in with a passkey" onClick={showPasskeyNotice} />
+            <AuthLink text={intl.string(t.SIGN_IN_WITH_PASSKEY)} onClick={showPasskeyNotice} />
           </div>
         </div>
       );

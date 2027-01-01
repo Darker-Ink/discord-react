@@ -1,4 +1,5 @@
-import { Anchor, Button, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { Button, Text } from 'discord-mana';
 import { useFormSubmit } from '@/features/modals';
 import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import { CodeField } from '@/shared/components/CodeField';
@@ -8,7 +9,10 @@ import styles from './PhoneCodeForm.module.css';
 
 interface PhoneCodeFormProps {
   title: string;
-  description: string;
+
+  /** With a link to send the code again. */
+  description: typeof t.PHONE_IP_AUTHORIZATION_SUBTITLE_RESEND;
+
   onSubmit: (code: string) => Promise<void>;
   onResend: () => Promise<void>;
   onCancel: () => void;
@@ -25,15 +29,11 @@ export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel
       <div className={styles.form}>
         <AuthHeader
           title={title}
-          description={
-            <>
-              {description} Didn&apos;t get a code? <Anchor onClick={() => void resend.submit()}>Resend Code</Anchor>
-            </>
-          }
+          description={intl.format(description, { onResendClick: () => void resend.submit() })}
         />
 
         <div>
-          <CodeField aria-label="Confirmation code" onComplete={(code) => void submission.submit(code)} />
+          <CodeField onComplete={(code) => void submission.submit(code)} />
 
           {error && (
             <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
@@ -42,7 +42,7 @@ export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel
           )}
         </div>
 
-        <Button variant="secondary" text="Cancel" fullWidth onClick={onCancel} />
+        <Button variant="secondary" text={intl.string(t.CANCEL)} fullWidth onClick={onCancel} />
       </div>
     </AuthBox>
   );

@@ -19,7 +19,7 @@ export const AuthBox = ({ isWide, withoutPadding, children }: AuthBoxProps) => (
   <ThemeProvider theme={ThemeTypes.DARK} disableAdaptiveTheme>
     {(themeClassName) => (
       <section className={clsx(themeClassName, styles.box, isWide && styles.wide, withoutPadding && styles.unpadded)}>
-        <img className={styles.logo} src={narrowLogoUrl} alt="Discord" />
+        <img className={styles.logo} src={narrowLogoUrl} alt="" />
         {children}
       </section>
     )}

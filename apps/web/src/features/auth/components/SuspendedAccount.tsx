@@ -1,3 +1,5 @@
+/* eslint-disable text/no-hardcoded-text -- Discord does not have this state. Whether it stays is still open. */
+import { intl, t } from '@discord-react/intl';
 import { Anchor, Button, Stack } from 'discord-mana';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -17,7 +19,7 @@ export const SuspendedAccount = ({ onCancel }: { onCancel: () => void }) => (
         }
       />
 
-      <Button text="Return to Login" fullWidth onClick={onCancel} />
+      <Button text={intl.string(t._RETURN_TO_LOGIN)} fullWidth onClick={onCancel} />
     </Stack>
   </AuthBox>
 );

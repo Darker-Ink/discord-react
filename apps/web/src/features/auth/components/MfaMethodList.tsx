@@ -1,4 +1,6 @@
+/* eslint-disable text/no-hardcoded-text -- Discord does not have this state. Whether it stays is still open. */
 import type { MfaMethod } from '@discord-react/core';
+import { intl } from '@discord-react/intl';
 import { ChevronSmallRightIcon, Clickable, Text } from 'discord-mana';
 import { MFA_METHODS } from '@/features/auth/lib/mfaMethods';
 import styles from './MfaMethodList.module.css';
@@ -23,7 +25,7 @@ export const MfaMethodList = ({ methods, onSelect }: MfaMethodListProps) => {
       {methods.map((method) => (
         <li key={method}>
           <Clickable className={styles.method} onClick={() => onSelect(method)}>
-            <Text variant="body-md/semibold">{MFA_METHODS[method].name}</Text>
+            <Text variant="body-md/semibold">{intl.string(MFA_METHODS[method].name)}</Text>
             <ChevronSmallRightIcon size="refresh_sm" color="currentColor" aria-hidden />
           </Clickable>
         </li>

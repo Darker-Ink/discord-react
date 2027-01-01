@@ -1,4 +1,5 @@
 import type { MfaChallenge, MfaMethod } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Slide, Slides } from 'discord-mana';
 import { useState } from 'react';
 import { useSmsCode } from '@/features/auth/hooks/useSmsCode';
@@ -38,12 +39,12 @@ export const MfaForm = ({ challenge, onSubmit, onCancel }: MfaFormProps) => {
     <AuthBox withoutPadding>
       <Slides width={480} activeSlide={slide} onSlideReady={setReadySlide}>
         <Slide id={LIST}>
-          <MfaHeader subtitle="This extra step shows it's really you." onClose={onCancel} />
+          <MfaHeader subtitle={intl.string(t.MFA_V2_SELECT_HEADER)} onClose={onCancel} />
           <MfaMethodList methods={methods} onSelect={(method) => setSlide(getFirstSlide(method))} />
         </Slide>
 
         <Slide id={BACKUP_WARNING}>
-          <MfaHeader subtitle="Slow down! Are you sure?" onClose={onCancel} />
+          <MfaHeader subtitle={intl.string(t.MFA_V2_BACKUP_ACK_SUBHEADER)} onClose={onCancel} />
           <BackupCodeWarning onContinue={() => setSlide('backup')} onOpenList={openList} />
         </Slide>
 

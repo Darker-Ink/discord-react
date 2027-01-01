@@ -1,11 +1,12 @@
 import type { MfaMethod } from '@discord-react/core';
+import { t, type PlainMessage } from '@discord-react/intl';
 
 interface MfaMethodInfo {
   /** In the list of methods. */
-  name: string;
+  name: PlainMessage;
 
-  label: string;
-  placeholder: string;
+  label: PlainMessage;
+  placeholder: PlainMessage;
   autoComplete?: string;
   minLength: number;
   maxLength: number;
@@ -18,8 +19,8 @@ interface MfaMethodInfo {
 const keepSixDigits = (text: string) => text.replaceAll(/\s/g, '').slice(0, 6);
 
 const SIX_DIGITS = {
-  label: 'Enter Discord Auth Code',
-  placeholder: '6-digit authentication code',
+  label: t.TWO_FA_ENTER_TOKEN_NO_BACKUP_LABEL,
+  placeholder: t.TWO_FA_AUTH_CODE_NO_BACKUP,
   autoComplete: 'one-time-code',
 
   minLength: 6,
@@ -31,16 +32,16 @@ const SIX_DIGITS = {
 };
 
 export const MFA_METHODS: Record<MfaMethod, MfaMethodInfo> = {
-  totp: { ...SIX_DIGITS, name: 'Use your authenticator app' },
+  totp: { ...SIX_DIGITS, name: t.MFA_V2_TOTP_NAME },
 
   backup: {
-    name: 'Use a backup code',
-    label: 'Enter Discord Backup Code',
-    placeholder: '8-digit backup code',
+    name: t.MFA_V2_BACKUP_NAME,
+    label: t.TWO_FA_ENTER_BACKUP_LABEL,
+    placeholder: t.TWO_FA_BACKUP_CODE,
     minLength: 8,
     maxLength: 11,
     clean: (text) => text,
   },
 
-  sms: { ...SIX_DIGITS, name: 'Use a code sent to your phone' },
+  sms: { ...SIX_DIGITS, name: t.MFA_V2_SMS_NAME },
 };

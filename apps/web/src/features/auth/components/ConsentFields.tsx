@@ -1,11 +1,8 @@
 import type { LocationMetadata } from '@discord-react/core';
-import { Anchor, Checkbox, Stack, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { Checkbox, Stack, Text } from 'discord-mana';
 
-const TERMS_URL = 'https://discord.com/terms';
-const PRIVACY_URL = 'https://discord.com/privacy';
-
-const termsLink = <Anchor href={TERMS_URL}>Terms of Service</Anchor>;
-const privacyLink = <Anchor href={PRIVACY_URL}>Privacy Policy</Anchor>;
+const LINKS = { termsURL: 'https://discord.com/terms', privacyURL: 'https://discord.com/privacy' };
 
 interface ConsentFieldsProps {
   location: LocationMetadata | null;
@@ -26,7 +23,7 @@ export const ConsentFields = ({
   <Stack gap={8}>
     {location?.promotional_email_opt_in?.required && (
       <Checkbox
-        label="(Optional) It’s okay to send me emails with Discord updates, tips, and special offers. You can opt out at any time."
+        label={intl.string(t.PROMOTIONAL_EMAIL_OPT_IN_CONSENT)}
         labelType="secondary"
         checked={wantsEmails}
         onChange={onEmailsChange}
@@ -35,18 +32,14 @@ export const ConsentFields = ({
 
     {location?.consent_required ? (
       <Checkbox
-        label={
-          <>
-            I have read and agree to Discord&apos;s {termsLink} and {privacyLink}.
-          </>
-        }
+        label={intl.format(t.TERMS_PRIVACY_OPT_IN, LINKS)}
         labelType="secondary"
         checked={hasConsent}
         onChange={onConsentChange}
       />
     ) : (
       <Text variant="body-sm/normal" color="text-subtle">
-        By clicking “Create Account,” you agree to Discord&apos;s {termsLink} and have read the {privacyLink}
+        {intl.format(t.TERMS_PRIVACY_EXPERIMENT, LINKS)}
       </Text>
     )}
   </Stack>

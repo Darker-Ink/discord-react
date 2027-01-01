@@ -1,4 +1,5 @@
 import type { MfaMethod } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Button, ButtonGroup, Text, TextInput } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useFormSubmit } from '@/features/modals';
@@ -48,8 +49,8 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
         <div className={styles.codeAndResend}>
           <div className={styles.code}>
             <TextInput
-              label={label}
-              placeholder={placeholder}
+              label={intl.string(label)}
+              placeholder={intl.string(placeholder)}
               value={code}
               inputRef={inputRef}
               minLength={minLength}
@@ -67,7 +68,14 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
             />
           </div>
 
-          {sms && <Button variant="secondary" text="Resend SMS?" loading={sms.isSending} onClick={sms.send} />}
+          {sms && (
+            <Button
+              variant="secondary"
+              text={intl.string(t.MFA_SMS_RESEND)}
+              loading={sms.isSending}
+              onClick={sms.send}
+            />
+          )}
         </div>
 
         {error && (
@@ -79,8 +87,14 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
 
       <footer className={styles.footer}>
         <ButtonGroup fullWidth>
-          {onOpenList && <Button variant="secondary" text="Verify with something else" onClick={onOpenList} />}
-          <Button type="submit" text="Confirm" disabled={code.length < minLength} loading={form.isPending} />
+          {onOpenList && <Button variant="secondary" text={intl.string(t.MFA_V2_GO_TO_SELECT)} onClick={onOpenList} />}
+
+          <Button
+            type="submit"
+            text={intl.string(t.CONFIRM)}
+            disabled={code.length < minLength}
+            loading={form.isPending}
+          />
         </ButtonGroup>
       </footer>
     </form>

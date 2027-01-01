@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, Text, TextInput, Tooltip } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
@@ -51,10 +52,10 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
           registration.submit();
         }}
       >
-        <AuthHeader title="Create an account" />
+        <AuthHeader title={intl.string(t.REGISTER_TITLE)} />
 
         <TextInput
-          label="Email"
+          label={intl.string(t.FORM_LABEL_EMAIL)}
           name="email"
           type="email"
           value={values.email}
@@ -67,7 +68,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
 
         <div>
           <TextInput
-            label="Display Name"
+            label={intl.string(t.DISPLAY_NAME)}
             name="global_name"
             value={values.global_name}
             error={fieldErrors.global_name}
@@ -78,9 +79,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
             onBlur={() => setIsNaming(false)}
           />
 
-          <FieldHint isShown={isNaming}>
-            This is how others see you. You can use special characters and emoji.
-          </FieldHint>
+          <FieldHint isShown={isNaming}>{intl.string(t.UU_REGISTER_DISPLAY_NAME_HINT_2)}</FieldHint>
         </div>
 
         <UsernameField
@@ -91,7 +90,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
         />
 
         <TextInput
-          label="Password"
+          label={intl.string(t.FORM_LABEL_PASSWORD)}
           name="password"
           type="password"
           value={values.password}
@@ -116,13 +115,9 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
           onEmailsChange={registration.setWantsEmails}
         />
 
-        <Tooltip
-          text={isWaitingForConsent ? 'You need to agree to our terms of service to continue' : null}
-          asContainer
-          tag="div"
-        >
+        <Tooltip text={isWaitingForConsent ? intl.string(t.TERMS_PRIVACY_OPT_IN_TOOLTIP) : null} asContainer tag="div">
           <Button
-            text="Create Account"
+            text={intl.string(t.CREATE_ACCOUNT)}
             type="submit"
             fullWidth
             loading={registration.isPending}
@@ -137,7 +132,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
         )}
 
         <AuthLink
-          text="Already have an account? Log in"
+          text={intl.string(t.ALREADY_HAVE_ACCOUNT_LOGIN)}
           onClick={() => navigate(LOGIN_PATH, { state: { email: values.email } })}
         />
       </form>

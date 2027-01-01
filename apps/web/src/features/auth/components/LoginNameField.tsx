@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Field } from 'discord-mana';
 import { useId, useState, type Ref } from 'react';
@@ -20,7 +21,7 @@ export const LoginNameField = ({ value, error, hasCountryCode, inputRef, onChang
   const [isFocused, setIsFocused] = useState(false);
 
   return (
-    <Field label="Email or Phone Number" id={id} errorMessage={error} required>
+    <Field label={intl.string(t.FORM_LABEL_EMAIL_OR_PHONE_NUMBER)} id={id} errorMessage={error} required>
       <div className={clsx(styles.field, isFocused && styles.focused, error && styles.invalid)}>
         <CountryPicker isShown={hasCountryCode} />
 
