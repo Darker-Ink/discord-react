@@ -3,9 +3,10 @@ import clsx from 'clsx';
 import { AdvancedScrollerAuto, getListContainerProps, ListNavigatorProvider } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
+import { useHasStatus } from '@/features/composer';
 import { useMessageNavigator } from '@/features/messages/hooks/useMessageNavigator';
+import { getBottomFade } from '@/features/messages/lib/bottomFade';
 import type { AttachScrollElements } from '@/features/messages/lib/createScrollElements';
-import { BottomFade } from './BottomFade';
 import { ChannelStart } from './ChannelStart';
 import { HistoryPlaceholder } from './HistoryPlaceholder';
 import styles from './MessageScroller.module.css';
@@ -42,13 +43,14 @@ export const MessageScroller = ({
   const { ref: _, ...listProps } = getListContainerProps(navigator);
   const groupSpacing = useMessageGroupSpacing();
   const hasNothing = !isLoaded && messages.length === 0;
+  const fade = getBottomFade({ hasStatus: useHasStatus(channel), isAtEnd });
   const isEmpty = isLoaded && messages.length === 0;
 
   return (
     <ListNavigatorProvider navigator={navigator}>
       <AdvancedScrollerAuto
         ref={setScroller}
-        className={clsx(styles.scroller, `group-spacing-${groupSpacing}`)}
+        className={clsx(styles.scroller, fade.scroller, `group-spacing-${groupSpacing}`)}
         fade
         role="group"
         tabIndex={-1}
@@ -72,7 +74,7 @@ export const MessageScroller = ({
         </div>
       </AdvancedScrollerAuto>
 
-      <BottomFade channel={channel} isAtEnd={isAtEnd} />
+      <div className={fade.overlay} />
     </ListNavigatorProvider>
   );
 };
