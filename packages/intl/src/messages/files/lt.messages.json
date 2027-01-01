@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Paprastojo teksto failo peržiūros",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# eilutė} other {# eilutės (-čių)}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Daugiau nei {lines, plural, one {# eilutė} other {# eilutės (-čių)}}",
+  "PREVIEW_RENDER_MARKDOWN": "Atvaizduoti Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Ieškoti kalbų",
   "PREVIEW_WHOLE_FILE": "Peržiūrėti visą failą",
   "PREVIEW_WRAP": "Skaidyti tekstą"

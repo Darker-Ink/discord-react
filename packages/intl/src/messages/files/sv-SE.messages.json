@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Förhandsgranskningar som oformaterad text",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# rad} other {# rader}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Fler än {lines, plural, one {# rad} other {# rader}}",
+  "PREVIEW_RENDER_MARKDOWN": "Rendera markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Sök språk",
   "PREVIEW_WHOLE_FILE": "Visa hela filen",
   "PREVIEW_WRAP": "Radbryt text"

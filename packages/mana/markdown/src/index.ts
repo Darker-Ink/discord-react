@@ -38,6 +38,7 @@ export {
   HIGHLIGHT_LANGUAGE_ALIASES,
   arboriumHighlighter,
   getRegisteredCodeLanguages,
+  isHighlightable,
   normalizeCodeLanguage,
   registerCodeHighlighterHost,
   registerCodeLanguage,
@@ -74,5 +75,6 @@ export {
   type MarkupEmojiProps,
 } from './components/MarkupEmoji';
 export { MarkupTimestamp, useTimestampText, type MarkupTimestampProps } from './components/MarkupTimestamp';
+export { containsDiscordLinks, sanitizeLinkText, validateLinkTarget } from './links';
 export { astToString, walkAST } from './ast';
 export type { AST, ASTNode } from './simpleMarkdown';

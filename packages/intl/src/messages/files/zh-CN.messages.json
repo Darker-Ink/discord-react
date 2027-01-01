@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "纯文本文件预览",
   "PREVIEW_NUM_LINES": "{lines, number}行",
   "PREVIEW_NUM_LINES_AT_LEAST": "超过{lines, number}行",
+  "PREVIEW_RENDER_MARKDOWN": "渲染 Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "搜索语言",
   "PREVIEW_WHOLE_FILE": "查看完整文件",
   "PREVIEW_WRAP": "自动换行文字信息"

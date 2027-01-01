@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Tiedostojen esikatselut tekstimuodossa",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# rivi} other {# riviä}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Yli {lines, plural, one {# rivi} other {# riviä}}",
+  "PREVIEW_RENDER_MARKDOWN": "Näytä markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Etsi kieliä",
   "PREVIEW_WHOLE_FILE": "Näytä koko tiedosto",
   "PREVIEW_WRAP": "Rivitä teksti"

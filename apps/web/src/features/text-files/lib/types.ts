@@ -2,4 +2,7 @@
 export interface TextFileView {
   language: string;
   isWrapped: boolean;
+
+  /** For markdown: with its formatting instead of as code. */
+  isFormatted: boolean;
 }

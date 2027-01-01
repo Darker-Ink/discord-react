@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Vista previa de archivos de texto sin formato",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# línea} other {# líneas}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Más de {lines, plural, one {# línea} other {# líneas}}",
+  "PREVIEW_RENDER_MARKDOWN": "Renderizar Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Buscar idiomas",
   "PREVIEW_WHOLE_FILE": "Ver todo el archivo",
   "PREVIEW_WRAP": "Ajustar texto"

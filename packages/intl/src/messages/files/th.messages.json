@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "ตัวอย่างไฟล์ข้อความธรรมดา",
   "PREVIEW_NUM_LINES": "{lines, number} บรรทัด",
   "PREVIEW_NUM_LINES_AT_LEAST": "มากกว่า {lines, number} บรรทัด",
+  "PREVIEW_RENDER_MARKDOWN": "เรนเดอร์ Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "ค้นหาภาษา",
   "PREVIEW_WRAP": "ตัดบรรทัดข้อความ"
 }

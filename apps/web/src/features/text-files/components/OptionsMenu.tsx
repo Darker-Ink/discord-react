@@ -1,17 +1,19 @@
 import { intl, t } from '@discord-react/intl';
 import { DownloadIcon, Menu, MenuCheckboxItem, MenuGroup, MenuItem, MoreHorizontalIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
+import { isMarkdown } from '@/features/text-files/lib/describe';
 import { downloadTextFile } from '@/features/text-files/lib/downloadTextFile';
+import type { TextFileView } from '@/features/text-files/lib/types';
 import { ControlButton } from './ControlButton';
 
 interface OptionsMenuProps {
   url: string;
   fileName: string;
-  isWrapped: boolean;
-  onWrappedChange: (isWrapped: boolean) => void;
+  view: TextFileView;
+  onViewChange: (changes: Partial<TextFileView>) => void;
 }
 
-export const OptionsMenu = ({ url, fileName, isWrapped, onWrappedChange }: OptionsMenuProps) => {
+export const OptionsMenu = ({ url, fileName, view, onViewChange }: OptionsMenuProps) => {
   const ref = useRef<SVGSVGElement>(null);
 
   return (
@@ -35,9 +37,18 @@ export const OptionsMenu = ({ url, fileName, isWrapped, onWrappedChange }: Optio
             <MenuCheckboxItem
               id="wrap"
               label={intl.string(t.PREVIEW_WRAP)}
-              checked={isWrapped}
-              action={() => onWrappedChange(!isWrapped)}
+              checked={view.isWrapped}
+              action={() => onViewChange({ isWrapped: !view.isWrapped })}
             />
+
+            {isMarkdown(view.language) && (
+              <MenuCheckboxItem
+                id="formatted"
+                label={intl.string(t.PREVIEW_RENDER_MARKDOWN)}
+                checked={view.isFormatted}
+                action={() => onViewChange({ isFormatted: !view.isFormatted })}
+              />
+            )}
           </MenuGroup>
         </Menu>
       )}

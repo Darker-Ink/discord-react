@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Egyszerű szövegfájl előnézetek",
   "PREVIEW_NUM_LINES": "{lines, number} sor",
   "PREVIEW_NUM_LINES_AT_LEAST": "Több mint {lines, number} sor",
+  "PREVIEW_RENDER_MARKDOWN": "Markdown megjelenítése",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Nyelvek keresése",
   "PREVIEW_WHOLE_FILE": "Teljes fájl megtekintése",
   "PREVIEW_WRAP": "Szöveg körbefuttatása"

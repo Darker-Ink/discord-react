@@ -5,8 +5,8 @@ import { describeBytesLeft } from '@/features/text-files/lib/describe';
 import type { TextFile } from '@/features/text-files/lib/loadTextFile';
 import { selectAllOnShortcut } from '@/features/text-files/lib/selectAllOnShortcut';
 import type { TextFileView } from '@/features/text-files/lib/types';
-import { CodeView } from './CodeView';
 import { FileControls } from './FileControls';
+import { FileText } from './FileText';
 import styles from './TextFileModal.module.css';
 
 interface TextFileModalProps extends ModalRenderProps {
@@ -43,7 +43,7 @@ export const TextFileModal = ({
       <div className={styles.content}>
         <ScrollerThin className={styles.text}>
           <div ref={textRef}>
-            <CodeView {...view} text={file.text + rest} className={styles.code} />
+            <FileText view={view} text={file.text} rest={rest} codeClassName={styles.code} />
           </div>
         </ScrollerThin>
 

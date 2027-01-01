@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Pretpregled datoteke u tekstnom obliku",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# redak}few{# retka} other {# redaka}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Više od {lines, plural, one {# retka}few{# retka} other {# redaka}}",
+  "PREVIEW_RENDER_MARKDOWN": "Renderiraj Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Pretraži jezike",
   "PREVIEW_WHOLE_FILE": "Prikaži cijelu datoteku",
   "PREVIEW_WRAP": "Prijelom teksta"

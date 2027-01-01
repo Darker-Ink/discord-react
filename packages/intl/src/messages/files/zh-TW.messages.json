@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "純文本檔案預覽",
   "PREVIEW_NUM_LINES": "{lines, plural, =1 {# 行 } other {# 行}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "超過 {lines, number} 行",
+  "PREVIEW_RENDER_MARKDOWN": "渲染 Markdown 語法",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "搜尋語言",
   "PREVIEW_WHOLE_FILE": "檢視完整檔案",
   "PREVIEW_WRAP": "文字換行"

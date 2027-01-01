@@ -1,0 +1,83 @@
+/* Twice, so that it wins over the formatting of messages. */
+.markdown.markdown {
+  padding: var(--space-8) var(--space-16);
+  overflow-wrap: break-word;
+  white-space: normal;
+
+  p {
+    margin: 0 0 var(--space-8);
+  }
+
+  .list {
+    margin-block: 0 var(--space-8);
+  }
+
+  .list > li {
+    margin-bottom: 0;
+  }
+
+  .loose > li:not(:last-child) {
+    margin-bottom: var(--space-8);
+  }
+
+  .loose > li > :last-child {
+    margin-bottom: 0;
+  }
+
+  li > .list {
+    margin-block: 0;
+  }
+
+  blockquote,
+  pre {
+    max-width: 100%;
+  }
+
+  .quote,
+  hr,
+  pre,
+  table {
+    margin-block: 0 var(--space-8);
+  }
+
+  .quote > blockquote {
+    padding-block: var(--space-4);
+  }
+
+  .quote > blockquote > :last-child {
+    margin-block-end: 0;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-block-start: 0;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+  }
+
+  td,
+  th {
+    padding: var(--space-4) var(--space-8);
+    border: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  th {
+    background-color: var(--background-surface-high);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.rest {
+  display: block;
+  padding: 0 var(--space-16) var(--space-8);
+}

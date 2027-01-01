@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Попередній перегляд файлів зі звичайним текстом",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# рядок} other {# рядків}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Більше, ніж {lines, plural, one {# рядок} other {# рядків}}",
+  "PREVIEW_RENDER_MARKDOWN": "Відтворити Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Пошук мов",
   "PREVIEW_WHOLE_FILE": "Переглянути весь файл",
   "PREVIEW_WRAP": "Перенесення тексту"

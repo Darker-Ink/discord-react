@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "प्लेनटैक्स्ट फ़ाइल प्रिव्यू",
   "PREVIEW_NUM_LINES": "{lines, number} लाइन",
   "PREVIEW_NUM_LINES_AT_LEAST": "{lines, number} लाइन से ज़्यादा",
+  "PREVIEW_RENDER_MARKDOWN": "मार्कडाउन रेंडर करें",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "लैंग्वेज सर्च करें",
   "PREVIEW_WHOLE_FILE": "पूरी फ़ाइल देखें",
   "PREVIEW_WRAP": "रैप टेक्स्ट"

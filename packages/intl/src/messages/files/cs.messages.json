@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Náhledy souborů TXT",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# řádek} few {# řádky} other {# řádků}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Více než {lines, plural, one {# řádek} few {# řádky} other {# řádků}}",
+  "PREVIEW_RENDER_MARKDOWN": "Vykreslit Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Vyhledat jazyk",
   "PREVIEW_WHOLE_FILE": "Zobrazit celý soubor",
   "PREVIEW_WRAP": "Zalomit text"

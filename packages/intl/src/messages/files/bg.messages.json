@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Предварителен преглед на файловете като неформатиран текст",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# ред} other {# реда}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Повече от {lines, plural, one {# ред} other {# реда}}",
+  "PREVIEW_RENDER_MARKDOWN": "Рендериране на Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Езици за търсене",
   "PREVIEW_WHOLE_FILE": "Преглед на целия файл",
   "PREVIEW_WRAP": "Обтичане на текста"

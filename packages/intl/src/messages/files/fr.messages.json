@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Prévisualisation de fichier de texte brut",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# ligne} other {# lignes}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Plus de {lines, plural, one {# ligne} other {# lignes}}",
+  "PREVIEW_RENDER_MARKDOWN": "Afficher la syntaxe Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Langages de recherche",
   "PREVIEW_WHOLE_FILE": "Voir le fichier entier",
   "PREVIEW_WRAP": "Retour à la ligne automatique"

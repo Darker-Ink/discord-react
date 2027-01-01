@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Forhåndsvisning av fil i ren tekst",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# linje} other {# linjer}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Mer enn {lines, plural, one {# linje} other {# linjer}}",
+  "PREVIEW_RENDER_MARKDOWN": "Gjengi markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Søk etter språk",
   "PREVIEW_WHOLE_FILE": "Vis hele filen",
   "PREVIEW_WRAP": "Bryt tekst"

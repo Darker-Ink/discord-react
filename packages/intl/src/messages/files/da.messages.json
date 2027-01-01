@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Eksempler på almindelig tekstfil",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# linje} other {# linjer}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Mere end {lines, plural, one {# linje} other {# linjer}}",
+  "PREVIEW_RENDER_MARKDOWN": "Gengiv optegnelse",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Søg på sprog",
   "PREVIEW_WHOLE_FILE": "Se hele filen",
   "PREVIEW_WRAP": "Ombryd tekst"

@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Previzualizări fișier text simplu",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# rând} other {# rânduri}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Peste {lines, plural, one {# rând} other {# rânduri}}",
+  "PREVIEW_RENDER_MARKDOWN": "Randează sintaxa markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Caută limbi",
   "PREVIEW_WHOLE_FILE": "Vizualizează întregul fișier",
   "PREVIEW_WRAP": "Încadrează textul"

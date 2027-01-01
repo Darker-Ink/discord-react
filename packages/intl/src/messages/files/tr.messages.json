@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Düz metin dosyası ön izlemeleri",
   "PREVIEW_NUM_LINES": "{lines, number} satır",
   "PREVIEW_NUM_LINES_AT_LEAST": "{lines, number} satırdan daha fazla",
+  "PREVIEW_RENDER_MARKDOWN": "Markdown'u İşle",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Dilleri ara",
   "PREVIEW_WHOLE_FILE": "Dosyanın tamamını gör",
   "PREVIEW_WRAP": "Metni Tamamla"

@@ -3,6 +3,9 @@ dist/
 release/
 .cache/
 packages/intl/src/generated/
+# Has to keep its odd formatting
+apps/web/src/features/text-files/assets/sample.md
+
 # Vendored
 packages/mana/slate/src/slate-react/
 packages/mana/components/src/focus-layers/

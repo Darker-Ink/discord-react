@@ -42,13 +42,7 @@ export const FileControls = ({
     <div className={styles.buttons}>
       <LanguagePicker value={view.language} align={pickerAlign} onChange={(language) => onViewChange({ language })} />
       {extraButton}
-
-      <OptionsMenu
-        url={url}
-        fileName={fileName}
-        isWrapped={view.isWrapped}
-        onWrappedChange={(isWrapped) => onViewChange({ isWrapped })}
-      />
+      <OptionsMenu url={url} fileName={fileName} view={view} onViewChange={onViewChange} />
     </div>
   </div>
 );

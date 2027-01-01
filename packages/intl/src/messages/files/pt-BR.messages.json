@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Prévias de arquivos de texto simples",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# linha} other {# linhas}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Mais que {lines, plural, one {# linha} other {# linhas}}",
+  "PREVIEW_RENDER_MARKDOWN": "Renderizar markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Procurar linguagens",
   "PREVIEW_WHOLE_FILE": "Visualize o arquivo inteiro",
   "PREVIEW_WRAP": "Texto de quebra"

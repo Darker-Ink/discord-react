@@ -3,14 +3,14 @@ import clsx from 'clsx';
 import { MaximizeIcon, ScrollerThin, Spinner, type TextFileRenderProps } from 'discord-mana';
 import { useState } from 'react';
 import { useTextFile } from '@/features/text-files/hooks/useTextFile';
-import { describeBytesLeft, getExtension } from '@/features/text-files/lib/describe';
+import { describeBytesLeft, getExtension, isMarkdown } from '@/features/text-files/lib/describe';
 import type { TextFile } from '@/features/text-files/lib/loadTextFile';
 import type { TextFileView } from '@/features/text-files/lib/types';
 import { textFileModals } from '@/features/text-files/modals';
-import { CodeView } from './CodeView';
 import { ControlButton } from './ControlButton';
 import { ExpandButton } from './ExpandButton';
 import { FileControls } from './FileControls';
+import { FileText } from './FileText';
 import styles from './TextFilePreview.module.css';
 
 const COLLAPSED_LINES = 6;
@@ -31,20 +31,31 @@ const getRest = ({ bytesLeft }: TextFile, lineCount: number, isExpanded: boolean
 export const TextFilePreview = ({ url, fileName, fileSize, contentType, className, fallback }: TextFileRenderProps) => {
   const { file, hasFailed } = useTextFile(url, contentType);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [view, setView] = useState<TextFileView>({ language: getExtension(fileName), isWrapped: true });
+
+  const [view, setView] = useState<TextFileView>({
+    language: getExtension(fileName),
+    isWrapped: true,
+    isFormatted: true,
+  });
 
   if (hasFailed) {
     return fallback;
   }
 
+  const isFormatted = view.isFormatted && isMarkdown(view.language);
   const lines = file?.text.split('\n') ?? [];
   const shownText = lines.slice(0, isExpanded ? EXPANDED_LINES : COLLAPSED_LINES).join('\n');
 
   return (
     <div className={clsx(styles.preview, className)}>
-      <ScrollerThin className={clsx(styles.text, !isExpanded && styles.collapsed)}>
+      <ScrollerThin className={clsx(styles.text, !isExpanded && !isFormatted && styles.collapsed)}>
         {file ? (
-          <CodeView {...view} text={shownText + getRest(file, lines.length, isExpanded)} className={styles.code} />
+          <FileText
+            view={view}
+            text={shownText}
+            rest={getRest(file, lines.length, isExpanded)}
+            codeClassName={styles.code}
+          />
         ) : (
           <Spinner className={styles.spinner} />
         )}

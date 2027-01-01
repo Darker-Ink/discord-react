@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Podgląd plików tekstowych",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# linijka} few {# linijki} other {# linijek}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Ponad {lines, plural, one {# linijka} few {# linijki} other {# linijek}}",
+  "PREVIEW_RENDER_MARKDOWN": "Renderuj Markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Wyszukaj język",
   "PREVIEW_WHOLE_FILE": "Zobacz cały plik",
   "PREVIEW_WRAP": "Zawijaj tekst"

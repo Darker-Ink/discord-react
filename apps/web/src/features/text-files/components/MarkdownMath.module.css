@@ -1,0 +1,16 @@
+.math {
+  display: inline-block;
+  max-width: 100%;
+  max-height: 20em;
+  vertical-align: middle;
+  contain: paint;
+}
+
+.block,
+.content {
+  display: block;
+}
+
+.content {
+  min-width: max-content;
+}

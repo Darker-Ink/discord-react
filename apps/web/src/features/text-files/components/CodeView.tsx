@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { HighlightedCodeBlock, scrollbarStyles } from 'discord-mana';
+import { Code } from './Code';
 import styles from './CodeView.module.css';
 
 interface CodeViewProps {
@@ -13,17 +13,5 @@ interface CodeViewProps {
 }
 
 export const CodeView = ({ text, language, isWrapped, className }: CodeViewProps) => (
-  <pre className={styles.block}>
-    <HighlightedCodeBlock
-      code={text}
-      lang={language}
-      className={clsx(
-        scrollbarStyles.scrollbarGhostHairline,
-        'hljs',
-        styles.code,
-        isWrapped && styles.wrapped,
-        className,
-      )}
-    />
-  </pre>
+  <Code text={text} language={language} className={clsx(styles.code, isWrapped && styles.wrapped, className)} />
 );

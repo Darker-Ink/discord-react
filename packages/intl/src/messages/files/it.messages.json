@@ -6,6 +6,7 @@
   "PREVIEW_MODAL_LABEL": "Anteprime dei file in testo puro",
   "PREVIEW_NUM_LINES": "{lines, plural, one {# riga} other {# righe}}",
   "PREVIEW_NUM_LINES_AT_LEAST": "Più di {lines, plural, one {# riga} other {# righe}}",
+  "PREVIEW_RENDER_MARKDOWN": "Renderizza markdown",
   "PREVIEW_SEARCH_LANGUAGE_PLACEHOLDER": "Cerca tra le lingue",
   "PREVIEW_WHOLE_FILE": "Visualizza il file completo",
   "PREVIEW_WRAP": "Ritorno a capo automatico"
