@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { ChannelType, type APIChannel, type APIOverwrite } from 'discord-api-types/v10';
+import { ChannelType, type APIOverwrite } from 'discord-api-types/v10';
 import type { MemberOrRole } from '@/shared/components/MemberRolePicker';
 import { formatChannelName, type ChannelSummary } from '@/shared/lib/channels';
-import { createChannel } from '@/features/channels/lib/actions';
 import type { CreatableChannelType } from '@/features/channels/lib/channelTypes';
 import {
   createPrivateOverwrites,
@@ -13,6 +12,8 @@ import {
   type GuildInfo,
   type OwnMember,
 } from '@/features/channels/lib/permissions';
+import { client } from '@/shared/lib/client';
+import type { Channel } from '@discord-react/core';
 
 const DEFAULT_BITRATE = 64_000;
 
@@ -31,7 +32,7 @@ export interface NewChannelOptions {
   initialType?: CreatableChannelType | ChannelType.GuildCategory;
   category?: Pick<ChannelSummary, 'id' | 'name'> | null;
   duplicateOf?: ChannelToDuplicate;
-  onCreated?: (channel: APIChannel) => void;
+  onCreated?: (channel: Channel) => void;
 }
 
 /** What's filled in for a channel that's being created, and what follows from it. */
@@ -81,7 +82,7 @@ export const useNewChannel = ({
   };
 
   const create = async () => {
-    const channel = await createChannel(guild.id, {
+    const channel = await client.channels.create(guild.id, {
       name,
       type,
       parent_id: type === ChannelType.GuildCategory ? undefined : category?.id,

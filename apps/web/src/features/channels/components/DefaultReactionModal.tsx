@@ -10,7 +10,7 @@ import {
 } from 'discord-mana';
 import { FormModal, UserError } from '@/features/modals';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
-import { setDefaultReaction } from '@/features/channels/lib/actions';
+import { client } from '@/shared/lib/client';
 import { ReactionPreview } from './ReactionPreview';
 import styles from './DefaultReactionModal.module.css';
 
@@ -33,7 +33,7 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
 
   const save = async () => {
     try {
-      await setDefaultReaction(channel.id, emoji);
+      await client.channels.update(channel.id, { default_reaction_emoji: emoji });
     } catch {
       throw new UserError('Failed to save default reaction');
     }

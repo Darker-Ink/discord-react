@@ -1,7 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import type { Uploader } from '@core/actions/uploads';
 import { MessageFlags, Routes } from '@core/constants';
-import type { Message } from '@core/types';
+import type { Message, MessageReference } from '@core/types';
 import type { SendQueue } from './createSendQueue';
 import { createLoadingActions } from './loading';
 import { createPinActions } from './pins';
@@ -28,17 +28,20 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
     addLocal: (message: Message) => dispatcher.dispatch('MESSAGE_CREATE_LOCAL', message),
 
     /** Takes away what AutoMod said about an edit. */
-    dismissBlocked: ({ channel_id: channelId, id: messageId }: Message) => {
+    dismissBlocked: ({ channel_id: channelId, id: messageId }: MessageReference) => {
       dispatcher.dispatch('MESSAGE_BLOCKED', { channelId, messageId, blocked: null });
     },
 
-    delete: async ({ channel_id: channelId, id }: Message) => {
+    delete: async ({ channel_id: channelId, id }: MessageReference) => {
       await unarchive(channelId);
       await rest.delete(Routes.messages.root(channelId, id));
     },
 
     /** Hides the embeds for everyone, or shows them again. */
-    suppressEmbeds: async ({ channel_id: channelId, id, flags = 0 }: Message, isSuppressed = true) => {
+    suppressEmbeds: async (
+      { channel_id: channelId, id, flags = 0 }: MessageReference & Pick<Message, 'flags'>,
+      isSuppressed = true,
+    ) => {
       await unarchive(channelId);
 
       await rest.patch(Routes.messages.root(channelId, id), {
@@ -47,7 +50,7 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
     },
 
     /** Keeps only these attachments of the user's own message. */
-    setAttachments: async ({ channel_id: channelId, id }: Message, attachmentIds: string[]) => {
+    setAttachments: async ({ channel_id: channelId, id }: MessageReference, attachmentIds: string[]) => {
       await unarchive(channelId);
 
       await rest.patch(Routes.messages.root(channelId, id), {
@@ -56,7 +59,7 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
     },
 
     /** Sends a message of an announcement channel to the servers that follow it. */
-    publish: ({ channel_id: channelId, id }: Message) => {
+    publish: ({ channel_id: channelId, id }: MessageReference) => {
       return rest.post(Routes.messages.crosspost(channelId, id), { failWhenRateLimited: true });
     },
 

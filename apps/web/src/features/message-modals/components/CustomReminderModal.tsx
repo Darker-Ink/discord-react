@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { createReminder } from '@/features/message-modals/lib/actions';
-import type { MessageReference } from '@/features/message-modals/lib/messages';
 import { getSuggestedSchedule } from '@/features/message-modals/lib/schedule';
 import { DateTimeFields } from '@/shared/components/DateTimeFields';
+import type { MessageReference } from '@discord-react/core';
 
 interface CustomReminderModalProps extends ModalRenderProps {
   message: MessageReference;

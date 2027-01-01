@@ -1,7 +1,7 @@
 import { showToast, type APIAttachment, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { reportNotSensitive } from '@/features/message-modals/lib/actions';
-import type { MessageReference } from '@/features/message-modals/lib/messages';
+import type { MessageReference } from '@discord-react/core';
 import styles from './MarkAsNotSensitiveModal.module.css';
 
 type HiddenMedia = Pick<APIAttachment, 'id' | 'filename' | 'url' | 'description' | 'content_type'>;

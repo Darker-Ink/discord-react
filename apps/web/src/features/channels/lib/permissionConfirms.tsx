@@ -1,7 +1,7 @@
 import type { APIOverwrite } from 'discord-api-types/v10';
 import { defineConfirm } from '@/features/modals';
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
-import { syncPermissions } from './actions';
+import { client } from '@/shared/lib/client';
 
 interface SyncedChannel {
   channel: ChannelSummary;
@@ -25,7 +25,9 @@ export const permissionConfirms = {
     ),
     confirmText: 'Sync Permissions',
     cancelText: 'Keep Current Permissions',
-    onConfirm: onSync ?? (() => syncPermissions(channel.id, category.permission_overwrites ?? [])),
+    onConfirm:
+      onSync ??
+      (() => client.channels.update(channel.id, { permission_overwrites: category.permission_overwrites ?? [] })),
     onCancel: onKeep,
   })),
 };

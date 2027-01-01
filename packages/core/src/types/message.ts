@@ -120,3 +120,6 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
 
   blockedByAutomod?: BlockedByAutomod;
 }
+
+/** Enough to say which message it is. */
+export type MessageReference = Pick<Message, 'id' | 'channel_id'>;

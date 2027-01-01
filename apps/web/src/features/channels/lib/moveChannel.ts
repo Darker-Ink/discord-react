@@ -1,15 +1,15 @@
-import { Permissions, type Channel } from '@discord-react/core';
+import { Permissions, type Channel, type ChannelMove } from '@discord-react/core';
 import { showToast } from 'discord-mana';
 import type { APIOverwrite } from 'discord-api-types/v10';
 import { channelModals } from '@/features/channels/modals';
 import { canInGuild, getChannel, getGuild, getGuildChannelGroups } from '@/shared/lib/guildData';
-import { request } from '@/shared/lib/request';
+import { client } from '@/shared/lib/client';
 import { errorMessage } from '@/features/modals';
-import { createMoves, type ChannelMove, type MovePlace } from './channelMoves';
+import { createMoves, type MovePlace } from './channelMoves';
 
 const saveMoves = async (guildId: string, moves: ChannelMove[]) => {
   try {
-    await request('PATCH', `/guilds/${guildId}/channels`, { body: moves });
+    await client.channels.move(guildId, moves);
   } catch (error) {
     showToast({ text: errorMessage(error), variant: 'critical' });
   }

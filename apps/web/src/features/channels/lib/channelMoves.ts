@@ -1,16 +1,6 @@
-import { isCategory, isVocal, type Channel, type ChannelGroup } from '@discord-react/core';
+import { isCategory, isVocal, type Channel, type ChannelGroup, type ChannelMove } from '@discord-react/core';
 
 export type MovePlace = 'first' | 'last';
-
-/** What changes for one channel. */
-export interface ChannelMove {
-  id: string;
-  position?: number;
-  parent_id?: string | null;
-
-  /** Takes over the permissions of the category it's moved to. */
-  lock_permissions?: boolean;
-}
 
 const insert = <Item>(items: Item[], item: Item, place: MovePlace) => {
   return place === 'first' ? [item, ...items] : [...items, item];

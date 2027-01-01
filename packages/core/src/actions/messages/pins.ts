@@ -1,6 +1,6 @@
 import type { ActionContext } from '@core/actions/context';
 import { Routes } from '@core/constants';
-import type { Message, MessagePin } from '@core/types';
+import type { MessagePin, MessageReference } from '@core/types';
 import { createUnarchiver } from './unarchive';
 
 const PAGE_SIZE = 50;
@@ -40,12 +40,12 @@ export const createPinActions = (context: ActionContext) => {
       }
     },
 
-    pin: async ({ channel_id: channelId, id }: Message) => {
+    pin: async ({ channel_id: channelId, id }: MessageReference) => {
       await unarchive(channelId);
       await rest.put(Routes.messages.pin(channelId, id));
     },
 
-    unpin: async ({ channel_id: channelId, id }: Message) => {
+    unpin: async ({ channel_id: channelId, id }: MessageReference) => {
       await unarchive(channelId);
       await rest.delete(Routes.messages.pin(channelId, id));
     },

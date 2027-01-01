@@ -12,7 +12,7 @@ import {
 } from 'discord-mana';
 import { FormModal, useSubmit } from '@/features/modals';
 import { EmojiButton } from '@/shared/components/EmojiButton';
-import { createForumTag, deleteForumTag, updateForumTag } from '@/features/channels/lib/actions';
+import { client } from '@/shared/lib/client';
 import styles from './ForumTagModal.module.css';
 
 const MAX_LENGTH = 20;
@@ -44,7 +44,7 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
   const [emoji, setEmoji] = useState(() => getTagEmoji(tag));
   const [isModerated, setModerated] = useState(tag?.moderated ?? false);
 
-  const removal = useSubmit(() => tag && deleteForumTag(channel.id, tag.id), props.onClose);
+  const removal = useSubmit(() => tag && client.channels.deleteTag(channel.id, tag.id), props.onClose);
 
   const hasChanged =
     name !== tag?.name ||
@@ -60,7 +60,7 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
       moderated: isModerated,
     };
 
-    return tag ? updateForumTag(channel.id, tag.id, draft) : createForumTag(channel.id, draft);
+    return tag ? client.channels.updateTag(channel.id, tag.id, draft) : client.channels.createTag(channel.id, draft);
   };
 
   const clear = () => {

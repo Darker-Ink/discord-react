@@ -1,6 +1,6 @@
 import { OverwriteType, PermissionFlagsBits, type APIRole } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { deletePermissionOverwrite, setPermissionOverwrite } from './actions';
+import { client } from '@/shared/lib/client';
 import { applyOverwrite, findOverwrite, getEveryonePermissions } from './permissions';
 
 export type PostingRole = Pick<APIRole, 'id' | 'name' | 'color' | 'colors' | 'permissions'>;
@@ -43,7 +43,7 @@ export const savePostPermissions = async ({ guildId, channel, roles, roleIds, is
   const setPosting = (roleId: string, canPost: boolean) => {
     const { allow = '0', deny = '0' } = findOverwrite(channel, roleId) ?? {};
 
-    return setPermissionOverwrite(channel.id, {
+    return client.channels.setOverwrite(channel.id, {
       id: roleId,
       type: OverwriteType.Role,
       allow: String(canPost ? BigInt(allow) | CREATE_POSTS : BigInt(allow) & ~CREATE_POSTS),
@@ -57,7 +57,7 @@ export const savePostPermissions = async ({ guildId, channel, roles, roleIds, is
     if (roleIds.includes(id)) {
       await setPosting(id, true);
     } else if (findOverwrite(channel, id)) {
-      await deletePermissionOverwrite(channel.id, id);
+      await client.channels.deleteOverwrite(channel.id, id);
     }
   }
 };

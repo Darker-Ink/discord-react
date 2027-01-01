@@ -19,7 +19,7 @@ import { UserError, useSubmit } from '@/features/modals';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { followChannel } from '@/features/channels/lib/actions';
+import { client } from '@/shared/lib/client';
 import styles from './FollowChannelModal.module.css';
 
 type GuildName = Pick<APIGuild, 'id' | 'name' | 'icon'>;
@@ -82,7 +82,7 @@ export const FollowChannelModal = ({
     }
 
     try {
-      await followChannel(channel.id, channelId);
+      await client.channels.follow(channel.id, channelId);
     } catch (error) {
       throw toFollowError(error);
     }

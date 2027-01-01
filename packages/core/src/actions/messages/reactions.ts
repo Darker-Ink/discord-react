@@ -1,7 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { ME, ReactionType, Routes } from '@core/constants';
 import type { ReactionEmoji } from '@core/events';
-import type { Message, User } from '@core/types';
+import type { Message, MessageReference, User } from '@core/types';
 import { createUnarchiver } from './unarchive';
 
 /** It doesn't matter when one of these arrives twice. */
@@ -80,7 +80,7 @@ export const createReactionActions = (context: ActionContext) => {
       });
     },
 
-    removeAllReactions: async ({ channel_id: channelId, id }: Message) => {
+    removeAllReactions: async ({ channel_id: channelId, id }: MessageReference) => {
       await unarchive(channelId);
       await rest.delete(Routes.messages.reactions(channelId, id));
     },

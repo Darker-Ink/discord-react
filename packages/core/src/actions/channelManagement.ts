@@ -1,13 +1,18 @@
-import type {
-  APIGuildForumTag,
-  APIOverwrite,
-  RESTPatchAPIChannelJSONBody,
-  RESTPostAPIGuildChannelJSONBody,
-} from 'discord-api-types/v10';
+import type { APIGuildForumTag, APIOverwrite, ChannelType, RESTPatchAPIChannelJSONBody } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import type { RawChannel } from '@core/gateway/normalize';
 import type { Channel } from '@core/types';
 import type { ActionContext } from './context';
+
+export interface NewChannel extends Pick<
+  Channel,
+  'topic' | 'nsfw' | 'position' | 'bitrate' | 'user_limit' | 'rate_limit_per_user'
+> {
+  name: string;
+  type: ChannelType;
+  parent_id?: string | null;
+  permission_overwrites?: APIOverwrite[];
+}
 
 export type NewForumTag = Omit<APIGuildForumTag, 'id'>;
 
@@ -33,8 +38,8 @@ export const createChannelManagementActions = ({ rest, dispatcher }: ActionConte
   /** For ones the client doesn't have, like old threads. */
   fetch: (channelId: string) => rest.get<Channel>(Routes.channels.root(channelId)),
 
-  create: async (guildId: string, channel: RESTPostAPIGuildChannelJSONBody) => {
-    const created = await rest.post<RawChannel>(Routes.guilds.channels(guildId), { body: channel });
+  create: async (guildId: string, channel: NewChannel) => {
+    const created = await rest.post<Channel>(Routes.guilds.channels(guildId), { body: channel });
 
     // So that it can be opened right away.
     dispatcher.dispatch('CHANNEL_CREATE', { ...created, guild_id: guildId });

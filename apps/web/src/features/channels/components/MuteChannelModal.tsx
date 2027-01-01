@@ -1,6 +1,7 @@
 import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { setChannelMuted } from '@/features/channels/lib/actions';
+import { client } from '@/shared/lib/client';
+import { DIRECT_MESSAGES } from '@discord-react/core';
 
 interface MuteChannelModalProps extends ModalRenderProps {
   /** The app's conversation. */
@@ -22,6 +23,6 @@ export const MuteChannelModal = ({ channelId, isMuted, ...props }: MuteChannelMo
     submitText={isMuted ? 'Unmute' : 'Mute'}
     submitVariant={isMuted ? 'primary' : 'critical-primary'}
     cancelText={null}
-    onSubmit={() => setChannelMuted(channelId, !isMuted)}
+    onSubmit={() => client.guilds.setChannelMuted(DIRECT_MESSAGES, channelId, !isMuted)}
   />
 );

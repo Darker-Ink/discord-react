@@ -4,7 +4,7 @@ import { FormModal } from '@/features/modals';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { pluralize } from '@/shared/lib/pluralize';
-import { makeChannelPublic } from '@/features/channels/lib/actions';
+import { makeChannelPublic } from '@/features/channels/lib/makeChannelPublic';
 import styles from './MakePublicStep.module.css';
 
 interface MakePublicStepProps extends ModalRenderProps {

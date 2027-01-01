@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { setVoiceStatus } from '@/features/channels/lib/actions';
+import { client } from '@/shared/lib/client';
 import styles from './VoiceStatusModal.module.css';
 
 const MAX_LENGTH = 500;
@@ -23,7 +23,7 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
   const [value, setValue] = useState(status);
   const isTooLong = value.length > MAX_LENGTH;
 
-  const save = () => (value === status ? undefined : setVoiceStatus(channel.id, value));
+  const save = () => (value === status ? undefined : client.channels.setVoiceStatus(channel.id, value));
   const { submit, isPending, error } = useSubmit(save, onClose);
 
   return (

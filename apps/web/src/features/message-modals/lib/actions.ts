@@ -7,8 +7,8 @@ import {
   type MessageReaction,
 } from 'discord-mana';
 import { request } from '@/shared/lib/request';
+import type { MessageReference } from '@discord-react/core';
 import type { ForwardReference } from './forward';
-import type { MessageReference } from './messages';
 import type { PollRequest } from './pollDraft';
 
 const messagePath = ({ channel_id, id }: MessageReference) => `/channels/${channel_id}/messages/${id}` as const;

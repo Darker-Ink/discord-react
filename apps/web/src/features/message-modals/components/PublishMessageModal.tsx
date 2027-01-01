@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ConfirmModal, Spinner, Stack, Text, TextButton, type ModalRenderProps } from 'discord-mana';
 import { loadFollowerCount, publishMessage } from '@/features/message-modals/lib/actions';
-import type { MessageReference } from '@/features/message-modals/lib/messages';
 import { pluralize } from '@/shared/lib/pluralize';
+import type { MessageReference } from '@discord-react/core';
 
 interface PublishMessageModalProps extends ModalRenderProps {
   message: MessageReference;

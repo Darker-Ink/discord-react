@@ -1,6 +1,6 @@
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
+import type { MessageReference } from '@discord-react/core';
 import { removeAllReactions } from './actions';
-import type { MessageReference } from './messages';
 
 export const reactionModals = {
   reactions: defineModal(() =>

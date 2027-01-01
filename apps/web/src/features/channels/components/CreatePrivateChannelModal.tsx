@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ChannelType, type APIChannel } from 'discord-api-types/v10';
+import { ChannelType } from 'discord-api-types/v10';
 import { RadioGroup, Select, Stack, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { formatChannelName, type ChannelSummary } from '@/shared/lib/channels';
-import { createChannel } from '@/features/channels/lib/actions';
 import { canCreateType, createTypeOptions, type CreatableChannelType } from '@/features/channels/lib/channelTypes';
 import { createPrivateOverwrites, type GuildInfo, type OwnMember } from '@/features/channels/lib/permissions';
+import { client } from '@/shared/lib/client';
+import type { Channel } from '@discord-react/core';
 import { ChannelNameField } from './ChannelNameField';
 
 const TYPES: CreatableChannelType[] = [
@@ -20,7 +21,7 @@ interface CreatePrivateChannelModalProps extends ModalRenderProps {
   guild: GuildInfo;
   member: OwnMember;
   categories: Pick<ChannelSummary, 'id' | 'name'>[];
-  onCreated: (channel: APIChannel) => void;
+  onCreated: (channel: Channel) => void;
 }
 
 /** Makes a channel from the server's settings that only gets shown to the roles picked there. */
@@ -41,7 +42,7 @@ export const CreatePrivateChannelModal = ({
   };
 
   const create = async () => {
-    const channel = await createChannel(guild.id, {
+    const channel = await client.channels.create(guild.id, {
       type,
       name,
       parent_id: categoryId ?? undefined,

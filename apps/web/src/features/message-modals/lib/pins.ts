@@ -1,7 +1,7 @@
 import { APIError } from '@discord-react/core';
 import type { ChannelSummary } from '@/shared/lib/channels';
+import type { MessageReference } from '@discord-react/core';
 import { pinMessage, unpinMessage } from './actions';
-import type { MessageReference } from './messages';
 import { pinModals } from './pinModals';
 
 /** Pins it, and says what went wrong if it doesn't work. */

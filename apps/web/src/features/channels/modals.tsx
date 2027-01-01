@@ -1,5 +1,5 @@
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
-import { unlinkLobby } from './lib/actions';
+import { client } from '@/shared/lib/client';
 import { deleteConfirms } from './lib/deleteConfirms';
 import { listConfirms } from './lib/listConfirms';
 import { permissionConfirms } from './lib/permissionConfirms';
@@ -101,7 +101,7 @@ export const channelModals = {
 
       onConfirm: async (setError) => {
         try {
-          await unlinkLobby(channel.id);
+          await client.channels.unlinkLobby(channel.id);
         } catch (error) {
           setError('Oops! Something went wrong while trying to unlink this channel. Please try again later.');
 

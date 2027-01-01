@@ -1,6 +1,6 @@
 import { defineConfirm, defineModal } from '@/features/modals';
+import type { MessageReference } from '@discord-react/core';
 import { endPoll } from './actions';
-import type { MessageReference } from './messages';
 
 export const CREATE_POLL_KEY = 'create-poll';
 

@@ -4,7 +4,7 @@ import { Anchor, Text } from 'discord-mana';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { getChannelLabel, isThread, type ChannelSummary } from '@/shared/lib/channels';
 import { pluralize } from '@/shared/lib/pluralize';
-import { deleteChannel, deletePostMessage } from './actions';
+import { client } from '@/shared/lib/client';
 
 interface DeletedChannel {
   channel: ChannelSummary;
@@ -105,7 +105,7 @@ export const deleteConfirms = {
       ),
       children: eventCount > 0 && <EventNote count={eventCount} />,
       confirmText: title,
-      onConfirm: () => deleteChannel(channel.id),
+      onConfirm: () => client.channels.delete(channel.id),
     };
   }),
 
@@ -117,7 +117,8 @@ export const deleteConfirms = {
       title,
       subtitle: describePost(props),
       confirmText: title,
-      onConfirm: () => (canDeletePost ? deleteChannel(post.id) : deletePostMessage(post.id)),
+      onConfirm: () =>
+        canDeletePost ? client.channels.delete(post.id) : client.messages.delete({ channel_id: post.id, id: post.id }),
     };
   }),
 
