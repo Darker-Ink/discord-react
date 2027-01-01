@@ -36,6 +36,10 @@ export const SuggestedGames = ({ type, onAdded, onDismiss }: SuggestedGamesProps
   const headingId = useId();
   const { gameIds } = useSuggestedGames(type, COUNT);
 
+  if (gameIds.length === 0) {
+    return null;
+  }
+
   return (
     <aside className={styles.suggestions} aria-labelledby={headingId}>
       <div className={styles.header}>
