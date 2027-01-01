@@ -1,7 +1,6 @@
-import type { APIGuild } from 'discord-api-types/v10';
+import { GuildOnboardingMode, type APIGuild } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
-import { deleteGuild, deleteTemplate, updateGuild, updateOnboardingMode } from './actions';
-import { deleteSound } from './expressionActions';
+import { client } from '@/shared/lib/client';
 
 /** For accounts with multi-factor authentication. The others have to type the name. */
 export const deleteServer = defineConfirm(({ guild }: { guild: Pick<APIGuild, 'id' | 'name'> }) => ({
@@ -12,7 +11,7 @@ export const deleteServer = defineConfirm(({ guild }: { guild: Pick<APIGuild, 'i
     </>
   ),
   confirmText: 'Delete Server',
-  onConfirm: () => deleteGuild(guild.id),
+  onConfirm: () => client.guilds.delete(guild.id),
 }));
 
 /** Only asked when the server is in Server Discovery. */
@@ -23,14 +22,14 @@ export const disableCommunity = defineConfirm(({ guild }: { guild: Pick<APIGuild
   cancelText: 'Never Mind',
 
   onConfirm: () =>
-    updateGuild(guild.id, { features: guild.features.filter((feature) => String(feature) !== 'COMMUNITY') }),
+    client.guilds.update(guild.id, { features: guild.features.filter((feature) => String(feature) !== 'COMMUNITY') }),
 }));
 
 export const deleteServerTemplate = defineConfirm(({ guildId, code }: { guildId: string; code: string }) => ({
   title: 'Delete Template',
   subtitle: 'Are you sure you want to delete your template? This will prevent anyone with the link from using it.',
   confirmText: 'Delete Template',
-  onConfirm: () => deleteTemplate(guildId, code),
+  onConfirm: () => client.guildTemplates.delete(guildId, code),
 }));
 
 export const deleteSoundboardSound = defineConfirm(
@@ -42,7 +41,7 @@ export const deleteSoundboardSound = defineConfirm(
       </>
     ),
     confirmText: 'Delete',
-    onConfirm: () => deleteSound(guildId, sound.sound_id),
+    onConfirm: () => client.expressions.deleteSound(guildId, sound.sound_id),
   }),
 );
 
@@ -52,7 +51,7 @@ export const enableAdvancedOnboarding = defineConfirm(({ guildId }: { guildId: s
     'Have an advanced server setup? Enable this mode to meet requirements via Default Channels and Questions combined.',
   confirmText: 'Enable',
   variant: 'primary',
-  onConfirm: () => updateOnboardingMode(guildId, true),
+  onConfirm: () => client.community.updateOnboarding(guildId, { mode: GuildOnboardingMode.OnboardingAdvanced }),
 }));
 
 export const disableAdvancedOnboarding = defineConfirm(({ guildId }: { guildId: string }) => ({
@@ -60,7 +59,7 @@ export const disableAdvancedOnboarding = defineConfirm(({ guildId }: { guildId: 
   subtitle: 'Return to the regular requirements where at least one Default Channel must be chattable.',
   confirmText: 'Disable',
   variant: 'primary',
-  onConfirm: () => updateOnboardingMode(guildId, false),
+  onConfirm: () => client.community.updateOnboarding(guildId, { mode: GuildOnboardingMode.OnboardingDefault }),
 }));
 
 /** Questions with this many answers are shown as a dropdown. */

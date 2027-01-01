@@ -5,7 +5,6 @@ import { FormModal } from '@/features/modals';
 import { FileDropField, formatMaxSize } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { RelatedEmojiField } from '@/features/server-settings/components/RelatedEmojiField';
-import { updateSticker, uploadSticker } from '@/features/server-settings/lib/expressionActions';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
 import {
   LOTTIE_EXTENSION,
@@ -14,6 +13,7 @@ import {
   isLottieFile,
   prepareSticker,
 } from '@/features/server-settings/lib/stickerFile';
+import { client } from '@/shared/lib/client';
 import { StickerPreview } from './StickerPreview';
 
 interface StickerModalProps extends ModalRenderProps {
@@ -66,9 +66,9 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
     const details = { name: name.trim(), description: description.trim(), tags: emoji?.id ?? emoji?.name ?? '' };
 
     if (sticker) {
-      await updateSticker(guild.id, sticker.id, details);
+      await client.expressions.updateSticker(guild.id, sticker.id, details);
     } else if (file) {
-      await uploadSticker(guild.id, details, file);
+      await client.expressions.createSticker(guild.id, file, details);
       showToast({ text: 'Sticker uploaded', variant: 'success' });
     }
   };

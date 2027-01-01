@@ -14,8 +14,8 @@ import {
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { accountModals } from '@/features/account/modals';
 import { FormModal } from '@/features/modals';
-import { sendOwnershipCode, transferOwnership } from '@/features/server-settings/lib/actions';
 import { getUserTag, type Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import { OwnershipArrow } from './OwnershipArrow';
 import styles from './TransferOwnershipModal.module.css';
 
@@ -62,17 +62,17 @@ export const TransferOwnershipModal = ({
 
   const transfer = async () => {
     if (!needsEmailCode) {
-      return transferOwnership(guild.id, newOwner.id);
+      return client.guilds.transferOwnership(guild.id, newOwner.id);
     }
 
-    await sendOwnershipCode(guild.id);
+    await client.guilds.sendOwnershipCode(guild.id);
 
     void accountModals.emailCode.open({
       title: 'Transfer Ownership',
       submitText: 'Transfer Ownership',
       submitVariant: 'critical-primary',
-      onSubmit: (code) => transferOwnership(guild.id, newOwner.id, code),
-      onResend: () => sendOwnershipCode(guild.id),
+      onSubmit: (code) => client.guilds.transferOwnership(guild.id, newOwner.id, code),
+      onResend: () => client.guilds.sendOwnershipCode(guild.id),
       onSuccess: closeAllModals,
     });
   };

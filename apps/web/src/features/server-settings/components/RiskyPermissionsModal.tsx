@@ -11,7 +11,7 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
-import { disableRiskyPermissions } from '@/features/server-settings/lib/actions';
+import { disableRiskyPermissions } from '@/features/server-settings/lib/communitySetup';
 import { splitRiskyPermissions } from '@/features/server-settings/lib/riskyPermissions';
 import { PermissionBox } from './PermissionBox';
 import styles from './RiskyPermissionsModal.module.css';

@@ -5,8 +5,8 @@ import {
   type APIGuild,
   type APIRole,
 } from 'discord-api-types/v10';
-import { disableRiskyPermissions, updateGuild } from './actions';
-import { hasRiskyPermissions } from './riskyPermissions';
+import { client } from '@/shared/lib/client';
+import { hasRiskyPermissions, removeRiskyPermissions } from './riskyPermissions';
 
 export type CommunityGuild = Pick<
   APIGuild,
@@ -39,6 +39,11 @@ export const getMissingSettings = (guild: CommunityGuild, everyoneRole: Everyone
 
 export type MissingSettings = ReturnType<typeof getMissingSettings>;
 
+/** The @everyone role has the id of its server. */
+export const disableRiskyPermissions = ({ id, permissions }: EveryoneRole) => {
+  return client.roles.update(id, id, { permissions: removeRiskyPermissions(permissions) });
+};
+
 export const enableCommunity = async (
   guild: CommunityGuild,
   everyoneRole: EveryoneRole,
@@ -49,7 +54,7 @@ export const enableCommunity = async (
     await disableRiskyPermissions(everyoneRole);
   }
 
-  await updateGuild(guild.id, {
+  await client.guilds.update(guild.id, {
     features: [...guild.features, 'COMMUNITY' as APIGuild['features'][number]],
     rules_channel_id: rulesChannelId,
     public_updates_channel_id: updatesChannelId,

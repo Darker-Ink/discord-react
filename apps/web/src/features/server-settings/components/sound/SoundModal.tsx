@@ -14,8 +14,8 @@ import {
   cutSound,
   type SoundSelection,
 } from '@/features/server-settings/lib/audio';
-import { updateSound, uploadSound } from '@/features/server-settings/lib/expressionActions';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
+import { client } from '@/shared/lib/client';
 import styles from './SoundModal.module.css';
 import { SoundPreview } from './SoundPreview';
 
@@ -81,15 +81,15 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
       return;
     }
 
-    const details = { name: name.trim(), volume, emoji };
+    const details = { name: name.trim(), volume, emojiId: emoji?.id ?? null, emojiName: emoji?.name ?? null };
 
     if (sound) {
-      await updateSound(selectedGuildId, sound.sound_id, details);
+      await client.expressions.updateSound(selectedGuildId, sound.sound_id, details);
     } else if (file && audio) {
       setIsUploading(true);
 
       try {
-        await uploadSound(selectedGuildId, details, await readDataUri(cutSound(file, audio, range)));
+        await client.expressions.createSound(selectedGuildId, await readDataUri(cutSound(file, audio, range)), details);
       } finally {
         setIsUploading(false);
       }

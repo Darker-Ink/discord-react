@@ -53,7 +53,7 @@ const toSoundBody = ({ name, volume, emojiId, emojiName }: Partial<SoundDetails>
   name,
   volume,
   emoji_id: emojiId,
-  emoji_name: emojiName,
+  emoji_name: emojiId ? null : emojiName,
 });
 
 /** A single key, for what there's only one of. */
@@ -228,7 +228,12 @@ export const createExpressionActions = (context: ActionContext) => {
       return rest.patch<APIEmoji>(Routes.expressions.emoji(guildId, emojiId), { body: { name, roles: roleIds } });
     },
 
-    deleteEmoji: (guildId: string, emojiId: string) => rest.delete(Routes.expressions.emoji(guildId, emojiId)),
+    /** With a replacement, messages show the new emoji where the old one was. */
+    deleteEmoji: (guildId: string, emojiId: string, replacementId?: string) => {
+      return rest.delete(Routes.expressions.emoji(guildId, emojiId), {
+        body: replacementId ? { replaced_by: replacementId } : undefined,
+      });
+    },
 
     createSticker: (guildId: string, file: File, { name, description, tags }: StickerDetails) => {
       const form = new FormData();

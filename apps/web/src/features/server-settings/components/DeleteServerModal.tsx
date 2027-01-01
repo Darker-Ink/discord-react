@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal, UserError } from '@/features/modals';
-import { deleteGuild } from '@/features/server-settings/lib/actions';
+import { client } from '@/shared/lib/client';
 
 interface DeleteServerModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name'>;
@@ -17,7 +17,7 @@ export const DeleteServerModal = ({ guild, ...props }: DeleteServerModalProps) =
       throw new UserError("You didn't enter the server name correctly");
     }
 
-    return deleteGuild(guild.id);
+    return client.guilds.delete(guild.id);
   };
 
   return (

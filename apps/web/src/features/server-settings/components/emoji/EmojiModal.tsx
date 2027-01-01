@@ -3,7 +3,7 @@ import { useCloseGuard } from '@/features/modals';
 import { useEmojiSource } from '@/features/server-settings/hooks/useEmojiSource';
 import { EMOJI_MODAL_KEY, discardEmoji } from '@/features/server-settings/lib/emojiModal';
 import type { ServerEmoji } from '@/features/server-settings/lib/emojiImage';
-import { deleteEmoji, uploadEmoji } from '@/features/server-settings/lib/expressionActions';
+import { client } from '@/shared/lib/client';
 import { EmojiEditor, type EmojiServer, type NewEmoji } from './EmojiEditor';
 import styles from './EmojiModal.module.css';
 
@@ -34,11 +34,11 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
   useCloseGuard(EMOJI_MODAL_KEY, requestClose);
 
   const save = async (changed: NewEmoji) => {
-    const uploaded = await uploadEmoji(changed.guildId, changed.name, changed.image);
+    const uploaded = await client.expressions.createEmoji(changed.guildId, changed);
 
     // An emoji's image can't be changed, so a new one takes its place.
     if (emoji) {
-      await deleteEmoji(changed.guildId, emoji.id, uploaded?.id ?? undefined);
+      await client.expressions.deleteEmoji(changed.guildId, emoji.id, uploaded?.id ?? undefined);
     }
 
     const server = servers.find(({ id }) => id === changed.guildId);
