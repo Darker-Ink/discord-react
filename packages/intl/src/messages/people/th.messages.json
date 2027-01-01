@@ -1,6 +1,7 @@
 {
   "ACCEPT": "ยืนยัน",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, สมาชิก {count, number} คน",
+  "ERROR_GENERIC_TITLE": "ขออภัย เกิดข้อผิดพลาด...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "ไม่มีใครในโพสต์นี้",
   "GUILD_OWNER": "เจ้าของเซิร์ฟเวอร์",
   "GUILD_PARTNERED": "Discord พาร์ทเนอร์",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "ผู้คนที่คุณเชิญและผู้ดูแลเท่านั้นที่จะเห็นเธรดนี้",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "การบูสต์เซิร์ฟเวอร์ตั้งแต่ {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "ไม่มีระดับ",
+  "RATE_LIMITED_TRY_AGAIN": "เร็วไป ๆ รอแป็ปเดียวแล้วลองอีกครั้ง",
   "ROLE_EVERYONE_DESCRIPTION": "มีผลกับสมาชิกทุกคนในเซิร์ฟเวอร์",
   "ROLE_EVERYONE_LABEL": "การอนุญาตตั้งต้น",
   "ROLE_ICON_ALT_TEXT": "ไอคอนตำแหน่ง {name}",

@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Принять",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# участник} few {# участника} other {# участников}}",
+  "ERROR_GENERIC_TITLE": "Ой, что-то пошло не так...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "В этой публикации никого нет.",
   "GUILD_OWNER": "Владелец сервера",
   "GUILD_PARTNERED": "Партнёр Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Эту ветку видят только приглашённые пользователи и модераторы.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Буст сервера с {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Нет уровня",
+  "RATE_LIMITED_TRY_AGAIN": "Слишком быстро! Подождите немного и попробуйте ещё раз.",
   "ROLE_EVERYONE_DESCRIPTION": "распространяется на всех участников сервера",
   "ROLE_EVERYONE_LABEL": "Права по умолчанию",
   "ROLE_ICON_ALT_TEXT": "Значок роли, {name}",

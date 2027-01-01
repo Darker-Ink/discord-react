@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Godkänn",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmar}}",
+  "ERROR_GENERIC_TITLE": "Oj då, något gick snett ...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Det finns ingen i den här posten.",
   "GUILD_OWNER": "Serverägare",
   "GUILD_PARTNERED": "Discord-partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Bara moderatorer och de du bjuder in kan se denna tråd.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serverboostar sedan {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Ingen nivå",
+  "RATE_LIMITED_TRY_AGAIN": "Vänta en stund och försök igen!",
   "ROLE_EVERYONE_DESCRIPTION": "gäller för alla servermedlemmar",
   "ROLE_EVERYONE_LABEL": "Standardbehörigheter",
   "ROLE_ICON_ALT_TEXT": "Rollikon, {name}",

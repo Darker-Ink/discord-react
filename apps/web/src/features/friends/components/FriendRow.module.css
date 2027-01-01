@@ -1,0 +1,8 @@
+.ignored {
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}

@@ -1,10 +1,12 @@
+import type { FriendRequestOptions } from '@discord-react/core';
 import { userModals } from '@/features/users/modals';
-import type { Person } from '@/shared/lib/names';
+import { getUserTag, type Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
 import * as actions from './actions';
 import { describeBlockError, describeFriendRequestError, needsConfirmation } from './relationshipErrors';
 
-const explainFailure = (error: unknown, { username }: Person) => {
+/** Says in a modal why a friend request didn't work. */
+export const explainFriendRequestError = (error: unknown, username: string) => {
   const alert = describeFriendRequestError(error, username);
 
   if (alert) {
@@ -12,34 +14,46 @@ const explainFailure = (error: unknown, { username }: Person) => {
   }
 };
 
-export const sendFriendRequest = async (user: Person) => {
+const request = async (user: Person, options: FriendRequestOptions) => {
   try {
-    await client.relationships.add(user.id);
+    await client.relationships.add(user.id, options);
+
+    return true;
   } catch (error) {
-    explainFailure(error, user);
+    if (needsConfirmation(error)) {
+      askAboutStranger(user, options);
+    } else {
+      explainFriendRequestError(error, getUserTag(user));
+    }
+
+    return false;
   }
 };
 
 /** After they said that they're sure. */
-export const acceptStranger = async (user: Person) => {
-  try {
-    await client.relationships.add(user.id, { confirmStranger: true });
-  } catch (error) {
-    explainFailure(error, user);
-  }
+export const acceptStranger = (user: Person, options: FriendRequestOptions = {}) => {
+  return request(user, { ...options, confirmStranger: true });
 };
 
-/** Asks first when Discord doesn't know how they could know each other. */
-export const acceptFriendRequest = async (user: Person) => {
-  try {
-    await client.relationships.add(user.id, { confirmStranger: false });
-  } catch (error) {
-    if (needsConfirmation(error)) {
-      void userModals.acceptStranger.open({ onConfirm: () => void acceptStranger(user) });
-    } else {
-      explainFailure(error, user);
-    }
+const askAboutStranger = (user: Person, options: FriendRequestOptions) => {
+  void userModals.acceptStranger.open({ onConfirm: () => void acceptStranger(user, options) });
+};
+
+/**
+ * Sends a friend request, or accepts theirs. It asks first when Discord doesn't know how they could know each other.
+ * Gives back whether it worked, after showing what went wrong.
+ */
+export const addFriend = async (user: Person, options: FriendRequestOptions = {}) => {
+  const isStranger = client.stores.relationships.getState().relationships[user.id]?.stranger_request;
+
+  if (isStranger) {
+    askAboutStranger(user, options);
+
+    return false;
   }
+
+  // Discord only asks about strangers itself while it isn't known that they're one.
+  return request(user, isStranger === false ? { ...options, confirmStranger: true } : options);
 };
 
 export const blockUser = async (user: Person) => {

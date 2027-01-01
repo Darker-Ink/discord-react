@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accepter",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membre} other {# membres}}",
+  "ERROR_GENERIC_TITLE": "Oups, une erreur s'est produite...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Il n'y a personne dans ce post.",
   "GUILD_OWNER": "Propriétaire du serveur",
   "GUILD_PARTNERED": "Partenaire de Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Seules les personnes que tu as invitées ainsi que les modérateurs peuvent voir ce fil.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Booster de serveurs depuis le {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Pas de niveau",
+  "RATE_LIMITED_TRY_AGAIN": "Tu vas trop vite ! Attends quelques instants et réessaie.",
   "ROLE_EVERYONE_DESCRIPTION": "s'applique à tous les membres du serveur",
   "ROLE_EVERYONE_LABEL": "Permissions par défaut",
   "ROLE_ICON_ALT_TEXT": "Icône de rôle, {name}",

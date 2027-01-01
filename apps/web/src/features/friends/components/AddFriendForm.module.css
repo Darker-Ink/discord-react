@@ -1,0 +1,100 @@
+.header {
+  flex-shrink: 0;
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+  margin-bottom: var(--space-8);
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-inline-end: var(--space-128);
+}
+
+.wumpus {
+  position: absolute;
+  bottom: calc(var(--space-16) * -1);
+  inset-inline-end: var(--space-16);
+}
+
+.fields {
+  position: relative;
+  margin-top: 16px;
+  padding: 0 12px;
+  border: 1px solid var(--input-border-default);
+  border-radius: 16px;
+  background-color: var(--input-background-default);
+}
+
+.fields:focus-within {
+  border-color: var(--text-link);
+}
+
+.success,
+.success:focus-within {
+  border-color: var(--green-360);
+}
+
+.error,
+.error:focus-within {
+  border-color: var(--input-border-error-default);
+  background-color: var(--input-background-error-default);
+}
+
+.ring {
+  border-radius: 8px;
+}
+
+.usernameRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.username,
+.hint {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  white-space: pre;
+}
+
+.username {
+  z-index: 1;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  height: 44px;
+  margin-inline-end: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-default);
+}
+
+.username::placeholder {
+  color: var(--input-placeholder-text-default);
+  user-select: none;
+}
+
+.hint {
+  position: absolute;
+  top: 50%;
+  color: var(--text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.hiddenText {
+  visibility: hidden;
+}
+
+.message {
+  margin-top: 8px;
+}

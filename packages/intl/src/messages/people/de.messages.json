@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Annehmen",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# Mitglied} other {# Mitglieder}}",
+  "ERROR_GENERIC_TITLE": "Ups, da ist etwas schiefgelaufen …",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "In diesem Post ist niemand.",
   "GUILD_OWNER": "Servereigentümer",
   "GUILD_PARTNERED": "Discord-Partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Nur eingeladene Personen und Moderatoren können diesen Thread sehen.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Boostet Server seit {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Kein Level",
+  "RATE_LIMITED_TRY_AGAIN": "Zu schnell! Bitte warte ein wenig und versuch’s dann nochmal.",
   "ROLE_EVERYONE_DESCRIPTION": "gelten für alle Servermitglieder",
   "ROLE_EVERYONE_LABEL": "Standardberechtigungen",
   "ROLE_ICON_ALT_TEXT": "Rollenicon, {name}",

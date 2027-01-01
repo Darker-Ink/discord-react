@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accepteren",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# lid} other {# leden}}",
+  "ERROR_GENERIC_TITLE": "Oeps, er ging iets fout...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Er bevindt zich niemand in deze post.",
   "GUILD_OWNER": "Eigenaar server",
   "GUILD_PARTNERED": "Discord-partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Alleen mensen die je uitnodigt en moderators kunnen deze thread zien.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serverboosts sinds {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Geen niveau",
+  "RATE_LIMITED_TRY_AGAIN": "Te snel! Wacht even en probeer het opnieuw.",
   "ROLE_EVERYONE_DESCRIPTION": "van toepassing op alle serverleden",
   "ROLE_EVERYONE_LABEL": "Standaardrechten",
   "ROLE_ICON_ALT_TEXT": "Rolpictogram, {name}",

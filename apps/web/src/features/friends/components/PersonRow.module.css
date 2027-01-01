@@ -1,0 +1,61 @@
+.divider {
+  height: 1px;
+  margin-inline: 30px 20px;
+  background-color: var(--border-subtle);
+}
+
+.hiddenDivider,
+.row:hover + .divider,
+.active + .divider {
+  background-color: transparent;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  height: 61px;
+  margin-inline: 14px 10px;
+  padding: 16px 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.row:hover {
+  background-color: var(--background-mod-subtle);
+}
+
+.active,
+.active:hover {
+  background-color: var(--background-mod-normal);
+}
+
+.button {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.content a,
+.content [role='button'] {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}

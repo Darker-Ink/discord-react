@@ -14,6 +14,7 @@ const TRANSLATED = [
   'features/auth/**',
   'features/chat/**',
   'features/language/**',
+  'features/friends/**',
   'features/pins/**',
   'features/search/**',
   'features/server-settings/**',

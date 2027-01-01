@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accetta",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membro} other {# membri}}",
+  "ERROR_GENERIC_TITLE": "Ops, qualcosa è andato storto...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Non c'è nessuno in questo post.",
   "GUILD_OWNER": "Proprietario del server",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adotta tag",
@@ -22,6 +23,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Solo le persone che inviti e i moderatori possono visualizzare questo thread.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Potenziando il server dal {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Nessun livello",
+  "RATE_LIMITED_TRY_AGAIN": "Troppo veloce! Aspetta un po' e riprova.",
   "ROLE_EVERYONE_DESCRIPTION": "vale per tutti i membri del server",
   "ROLE_EVERYONE_LABEL": "Permessi predefiniti",
   "ROLE_ICON_ALT_TEXT": "Icona di ruolo, {name}",

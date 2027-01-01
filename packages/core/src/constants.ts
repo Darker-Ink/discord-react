@@ -813,6 +813,7 @@ export const ErrorCode = {
   AutomodUnavailable: 200002,
   HarmfulLinkMessageBlocked: 240000,
   HarmfulLinkBlocked: 240001,
+  FriendRequestsLimited: 340007,
   GuildTooBusy: 400005,
 } as const;
 

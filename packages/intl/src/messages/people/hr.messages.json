@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Prihvati",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# član} few {# člana} other {# članova}}",
+  "ERROR_GENERIC_TITLE": "Ups, nešto je pošlo po zlu...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Nema nikoga u ovom postu.",
   "GUILD_OWNER": "Vlasnik servera",
   "GUILD_PARTNERED": "Discord partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Samo ljudi koje pozoveš i moderatori mogu vidjeti ovu nit.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server boosting od {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Nema nijedne razine",
+  "RATE_LIMITED_TRY_AGAIN": "Prebrzo! Pričekaj malo i pokušaj ponovo.",
   "ROLE_EVERYONE_DESCRIPTION": "vrijedi za sve članove servera",
   "ROLE_EVERYONE_LABEL": "Dozvole koje su početno zadane",
   "ROLE_ICON_ALT_TEXT": "Ikona uloge, {name}",

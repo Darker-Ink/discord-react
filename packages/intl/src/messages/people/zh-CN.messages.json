@@ -1,6 +1,7 @@
 {
   "ACCEPT": "接受",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}，{count, number} 位成员",
+  "ERROR_GENERIC_TITLE": "哎呀，哪里出错了...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "该帖子中没有任何用户。",
   "GUILD_OWNER": "服务器所有者",
   "GUILD_PARTNERED": "Discord 合作伙伴",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "只有被您邀请的人员和管理员可以看到该子区。",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "服务器助力始于{date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "无等级",
+  "RATE_LIMITED_TRY_AGAIN": "太快了！稍等一会儿，然后重试。",
   "ROLE_EVERYONE_DESCRIPTION": "适用于所有服务器成员",
   "ROLE_EVERYONE_LABEL": "默认权限",
   "ROLE_ICON_ALT_TEXT": "身份组图标，{name}",

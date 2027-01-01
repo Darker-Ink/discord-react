@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Chấp nhận",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} thành viên",
+  "ERROR_GENERIC_TITLE": "Chà, có gì đó không ổn…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Không có ai trong bài đăng này.",
   "GUILD_OWNER": "Người Sở Hữu Máy Chủ",
   "GUILD_PARTNERED": "Đối tác Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Chỉ những người bạn mời và điều phối viên mới có thể xem chủ đề này.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Máy chủ được nâng cấp từ ngày {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Không Có Cấp",
+  "RATE_LIMITED_TRY_AGAIN": "Quá nhanh! Vui lòng chờ một chút và thử lại sau nhé.",
   "ROLE_EVERYONE_DESCRIPTION": "áp dụng cho tất cả thành viên máy chủ",
   "ROLE_EVERYONE_LABEL": "Quyền mặc định",
   "ROLE_ICON_ALT_TEXT": "Biểu tượng vai trò, {name}",

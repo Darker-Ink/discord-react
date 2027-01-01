@@ -1,0 +1,37 @@
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background-color: var(--background-base-lower);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.highlighted {
+  background-color: var(--background-base-lowest);
+}
+
+.action:hover {
+  color: var(--interactive-text-hover);
+}
+
+.accept:hover {
+  color: var(--icon-feedback-positive);
+}
+
+.deny:hover {
+  color: var(--icon-feedback-critical);
+}
+
+.action:active {
+  background-color: var(--interactive-background-active);
+  color: var(--interactive-text-active);
+}
+
+.loading {
+  opacity: 0.3;
+  pointer-events: none;
+}

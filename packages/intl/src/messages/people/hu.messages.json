@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Elfogadás",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} tag",
+  "ERROR_GENERIC_TITLE": "Hoppá, valami hiba történt...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Senki sincs ebben a bejegyzésben.",
   "GUILD_OWNER": "Szervertulajdonos",
   "GUILD_PARTNERED": "Discord partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Ezt a gondolatmenetet csak az általad meghívottak és a moderátorok láthatják.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Szervergyorsítás {date, date, medium} óta",
   "PREMIUM_GUILD_TIER_0": "Nincs szint",
+  "RATE_LIMITED_TRY_AGAIN": "Túl gyors! Várj egy kicsit, és próbáld újra.",
   "ROLE_EVERYONE_DESCRIPTION": "a szerver minden tagjára érvényes",
   "ROLE_EVERYONE_LABEL": "Alapértelmezett jogosultságok",
   "ROLE_ICON_ALT_TEXT": "Rangikon, {name}",

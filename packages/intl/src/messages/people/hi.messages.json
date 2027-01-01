@@ -1,6 +1,7 @@
 {
   "ACCEPT": "एक्सेप्ट करें",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} मेम्बर",
+  "ERROR_GENERIC_TITLE": "ओह, कुछ गड़बड़ी हो गई...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "इस पोस्ट में कोई नहीं है.",
   "GUILD_OWNER": "सर्वर ओनर",
   "GUILD_PARTNERED": "Discord पार्टनर",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "सिर्फ वे लोग जिन्हें आप इनवाइट करते हैं और मॉडरेटर्स इस थ्रेड को देख सकते हैं.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "{date, date, medium} से सर्वर बूस्ट कर रहा है",
   "PREMIUM_GUILD_TIER_0": "कोई लेवल नहीं",
+  "RATE_LIMITED_TRY_AGAIN": "बहुत तेज़ है! थोड़ा इंतजार करने के बाद फिर से कोशिश करें.",
   "ROLE_EVERYONE_DESCRIPTION": "सभी सर्वर मेम्बर्स पर लागू होती हैं",
   "ROLE_EVERYONE_LABEL": "डिफ़ॉल्ट परमिशन्श",
   "ROLE_ICON_ALT_TEXT": "रोल आइकन, {name}",

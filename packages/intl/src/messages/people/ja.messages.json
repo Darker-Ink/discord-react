@@ -1,6 +1,7 @@
 {
   "ACCEPT": "追加する",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} 人のメンバー",
+  "ERROR_GENERIC_TITLE": "おっと、問題が起きたようです…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "この投稿には誰もいません。",
   "GUILD_OWNER": "サーバー管理人",
   "GUILD_PARTNERED": "Discordパートナー",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "このスレッドを閲覧できるのは、招待された人とモデレーターのみです。",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "{date, date, medium}よりサーバーブースト",
   "PREMIUM_GUILD_TIER_0": "レベルなし",
+  "RATE_LIMITED_TRY_AGAIN": "速すぎます。少しお待ちになって、再度お試しください！",
   "ROLE_EVERYONE_DESCRIPTION": "はサーバーのすべてのメンバーに与えられます",
   "ROLE_EVERYONE_LABEL": "デフォルトの権限",
   "ROLE_ICON_ALT_TEXT": "ロールアイコン、{name}",

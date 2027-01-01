@@ -1,0 +1,67 @@
+.tabs {
+  display: flex;
+}
+
+.tab {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 32px;
+  margin: 0 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  -webkit-app-region: no-drag;
+}
+
+.label {
+  display: contents;
+  line-height: inherit;
+}
+
+.tab:hover {
+  background-color: var(--background-mod-subtle);
+  color: var(--text-strong);
+}
+
+.tab:active,
+.selected,
+.selected:hover {
+  background-color: var(--background-mod-strong);
+  color: var(--text-strong);
+}
+
+.badge {
+  margin-inline-start: 8px;
+}
+
+.add {
+  background-color: var(--control-primary-background-default);
+  color: var(--white);
+}
+
+.add:hover {
+  background-color: var(--control-primary-background-hover);
+  color: var(--status-positive-text);
+}
+
+.add.selected {
+  background-color: var(--opacity-blurple-16);
+  color: var(--text-brand);
+}
+
+.add:active {
+  background-color: var(--control-primary-background-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

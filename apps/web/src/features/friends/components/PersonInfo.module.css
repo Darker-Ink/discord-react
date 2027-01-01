@@ -1,0 +1,51 @@
+.info {
+  display: flex;
+  min-width: 0;
+}
+
+.avatar {
+  flex-shrink: 0;
+  margin-inline-end: 12px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.names {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  overflow: hidden;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  margin-inline-start: 4px;
+}
+
+.username {
+  margin-inline-start: 4px;
+  color: var(--text-default);
+  font-size: 14px;
+  line-height: 16px;
+  visibility: hidden;
+}
+
+.highlighted .username {
+  visibility: visible;
+}
+
+.details {
+  color: var(--text-muted);
+  font-size: 12px;
+}

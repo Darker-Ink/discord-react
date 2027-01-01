@@ -1,5 +1,6 @@
+import type { RelationshipOptions } from '@discord-react/core';
 import type { APIInvite } from 'discord-api-types/v10';
-import { showToast } from 'discord-mana';
+import { AccessibilityAnnouncer, showToast } from 'discord-mana';
 import { sendInviteToUser } from '@/features/invites/lib/actions';
 import { client } from '@/shared/lib/client';
 import { getDisplayName, type Person } from '@/shared/lib/names';
@@ -23,7 +24,16 @@ export const changeFriendNickname = (userId: string, nickname: string | null) =>
 /** Nobody waits for it, so what goes wrong is told in a toast. */
 export const removeFriend = (userId: string) => client.relationships.remove(userId).catch(showFailure);
 
-export const declineRequest = removeFriend;
+/** Turns down a friend request, or takes back the user's own. */
+export const declineRequest = async (userId: string, options?: RelationshipOptions) => {
+  try {
+    await client.relationships.remove(userId, options);
+    AccessibilityAnnouncer.announce(intl.string(t.A11Y_ANNOUNCEMENT_FRIEND_CANCEL_REQUEST));
+  } catch {
+    AccessibilityAnnouncer.announce(intl.string(t.A11Y_ANNOUNCEMENT_GENERIC_FAIL));
+    showFailure();
+  }
+};
 
 /** Throws when it doesn't work, so that the caller can explain why. */
 export const blockUser = async (user: Person) => {

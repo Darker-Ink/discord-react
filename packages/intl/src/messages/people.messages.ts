@@ -5,6 +5,7 @@ export const meta = { translationsPath: './people' };
 export default defineMessages({
   ACCEPT: 'Accept',
   CHANNEL_MEMBERS_A11Y_LABEL: '{title}, {count, plural, one {# member} other {# members}}',
+  ERROR_GENERIC_TITLE: 'Oops, something went wrong...',
   FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER: 'There’s no one in this post.',
   GUILD_OWNER: 'Server Owner',
   GUILD_PARTNERED: 'Discord Partner',
@@ -28,6 +29,7 @@ export default defineMessages({
   MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS: 'Only people you invite and moderators can see this thread.',
   PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP: 'Server boosting since {date, date, medium}',
   PREMIUM_GUILD_TIER_0: 'No Level',
+  RATE_LIMITED_TRY_AGAIN: 'Too fast! Wait a bit and try again.',
   ROLE_EVERYONE_DESCRIPTION: 'applies to all server members',
   ROLE_EVERYONE_LABEL: 'Default Permissions',
   ROLE_ICON_ALT_TEXT: 'Role icon, {name}',

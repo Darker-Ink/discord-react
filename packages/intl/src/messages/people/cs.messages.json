@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Přijmout",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# člen} few {# členové} other {# členů}}",
+  "ERROR_GENERIC_TITLE": "Jej, něco se pokazilo…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "V tomto příspěvku nikdo není.",
   "GUILD_OWNER": "Majitel serveru",
   "GUILD_PARTNERED": "Partner Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Toto vlákno uvidí pouze moderátoři a pozvaní uživatelé.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Vylepšení serveru od {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Žádná úroveň",
+  "RATE_LIMITED_TRY_AGAIN": "Moc rychlé! Počkej chvilku a zkus to znovu.",
   "ROLE_EVERYONE_DESCRIPTION": "vztahuje se na všechny členy serveru",
   "ROLE_EVERYONE_LABEL": "Výchozí oprávnění",
   "ROLE_ICON_ALT_TEXT": "Ikona role, {name}",

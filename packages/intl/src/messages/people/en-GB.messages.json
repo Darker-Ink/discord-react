@@ -1,5 +1,6 @@
 {
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server Boosting since {date, date, medium}",
+  "RATE_LIMITED_TRY_AGAIN": "Too fast! Wait a mo’ and try again.",
   "ROLE_EVERYONE_LABEL": "Default permissions",
   "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "There's no one in this thread."
 }

@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Kabul et",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} üye",
+  "ERROR_GENERIC_TITLE": "Tüh, bir şey yanlış gitti...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Bu gönderide kimse yok.",
   "GUILD_OWNER": "Sunucu Sahibi",
   "GUILD_PARTNERED": "Discord Ortağı",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Bu alt başlığı yalnızca davet ettiğin kişiler ve moderatörler görebilir.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "{date, date, medium} tarihinden beri sunucu takviyesi yapıyor",
   "PREMIUM_GUILD_TIER_0": "Seviye yok",
+  "RATE_LIMITED_TRY_AGAIN": "Çok hızlı! Biraz bekle ve tekrar dene.",
   "ROLE_EVERYONE_DESCRIPTION": "tüm sunucu üyeleri için geçerlidir",
   "ROLE_EVERYONE_LABEL": "Varsayılan İzinler",
   "ROLE_ICON_ALT_TEXT": "Rol simgesi, {name}",

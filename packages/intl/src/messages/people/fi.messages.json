@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Hyväksy",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# jäsen} other {# jäsentä}}",
+  "ERROR_GENERIC_TITLE": "Hups, jokin meni pieleen...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Tässä viestissä ei ole ketään.",
   "GUILD_OWNER": "Palvelimen omistaja",
   "GUILD_PARTNERED": "Discord-kumppani",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Vain kutsumasi ihmiset ja valvojat näkevät tämän ketjun.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Palvelimen nostattaja {date, date, medium} alkaen",
   "PREMIUM_GUILD_TIER_0": "Ei tasoa",
+  "RATE_LIMITED_TRY_AGAIN": "Liian nopeaa toimintaa! Odota hetki, ja yritä sitten uudelleen.",
   "ROLE_EVERYONE_DESCRIPTION": "koskevat kaikkia palvelimen jäseniä",
   "ROLE_EVERYONE_LABEL": "Oletusoikeudet",
   "ROLE_ICON_ALT_TEXT": "Roolikuvake, {name}",

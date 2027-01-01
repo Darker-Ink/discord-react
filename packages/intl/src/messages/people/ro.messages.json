@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Acceptă",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membru} other {# membri}}",
+  "ERROR_GENERIC_TITLE": "Ups, ceva nu a mers bine...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Nu există nimeni în această postare.",
   "GUILD_OWNER": "Proprietarul server-ului",
   "GUILD_PARTNERED": "Partener Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Numai moderatorii și invitații pot vedea acest fir.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Stimulează serverul de pe {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Niciun nivel",
+  "RATE_LIMITED_TRY_AGAIN": "Prea repede! Așteaptă puțin și încearcă din nou.",
   "ROLE_EVERYONE_DESCRIPTION": "valabil pentru toți membrii serverului",
   "ROLE_EVERYONE_LABEL": "Permisiuni implicite",
   "ROLE_ICON_ALT_TEXT": "Pictogramă rol, {name}",

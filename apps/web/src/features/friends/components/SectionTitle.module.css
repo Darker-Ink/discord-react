@@ -1,0 +1,15 @@
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin-block: 16px;
+  margin-inline: var(--space-24) 20px;
+  color: var(--text-default);
+}
+
+.clear {
+  margin-inline-end: var(--space-24);
+}

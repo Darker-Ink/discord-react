@@ -1,0 +1,16 @@
+.hidden,
+.note {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  line-height: 1.25;
+}
+
+.hidden:hover > * {
+  text-decoration: underline;
+}
+
+.note {
+  align-items: flex-start;
+  font-style: italic;
+}

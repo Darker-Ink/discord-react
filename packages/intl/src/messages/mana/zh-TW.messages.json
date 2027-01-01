@@ -39,7 +39,6 @@
   "KEY_RIGHT_A11Y_LABEL": "向右鍵",
   "KEY_SHIFT_A11Y_LABEL": "移位鍵",
   "KEY_UP_A11Y_LABEL": "向上鍵",
-  "LABEL_WITH_ONLINE_STATUS": "{label}，{status}",
   "LISTBOX_EMPTY_STATE": "沒有可顯示的項目",
   "LISTBOX_EMPTY_STATE_WITH_QUERY": "找不到有關「{query}」的結果",
   "MAXIMUM_LENGTH_ERROR": "長度不可超過 {maxLength} 個字元。",

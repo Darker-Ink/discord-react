@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Aceitar",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membro} other {# membros}}",
+  "ERROR_GENERIC_TITLE": "Ops, algo deu errado...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Não tem ninguém nessa postagem.",
   "GUILD_OWNER": "Dono(a) do servidor",
   "GUILD_PARTNERED": "Parceiro(a) do Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Apenas moderadores e usuários convidados podem ver este tópico.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Impulsionando o servidor desde {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Nenhum nível",
+  "RATE_LIMITED_TRY_AGAIN": "Pisa no freio, Zé! Espera um pouco e tenta de novo.",
   "ROLE_EVERYONE_DESCRIPTION": "vale para todos os membros do servidor",
   "ROLE_EVERYONE_LABEL": "Permissões padrão",
   "ROLE_ICON_ALT_TEXT": "Ícone de cargo, {name}",

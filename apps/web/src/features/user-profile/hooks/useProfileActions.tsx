@@ -26,8 +26,8 @@ export const useProfileActions = (): UserProfileActions => {
 
   return useMemo(
     () => ({
-      onAddFriend: addFriend,
-      onAcceptRequest: addFriend,
+      onAddFriend: (user) => addFriend(user),
+      onAcceptRequest: (user) => addFriend(user),
       onIgnoreRequest: ({ id }) => void declineRequest(id),
       onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
       onIgnore: (user) => void userModals.ignore.open({ user }),

@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Αποδοχή",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# μέλος} other {# μέλη}}",
+  "ERROR_GENERIC_TITLE": "Ωχ! Κάτι πήγε στραβά...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Δεν υπάρχει κανείς σε αυτή τη δημοσίευση.",
   "GUILD_OWNER": "Ιδιοκτήτης διακομιστή",
   "GUILD_PARTNERED": "Συνεργάτης Discord",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Μόνο άτομα που προσκαλείς και συντονιστές μπορούν να δουν αυτό το νήμα.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Ενίσχυση/Ενισχύσεις διακομιστή από {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Κανένα Επίπεδο",
+  "RATE_LIMITED_TRY_AGAIN": "Πολύ βιάζεσαι! Περίμενε λίγο και προσπάθησε ξανά.",
   "ROLE_EVERYONE_DESCRIPTION": "ισχύει για όλα τα μέλη του διακομιστή",
   "ROLE_EVERYONE_LABEL": "Προεπιλεγμένες άδειες",
   "ROLE_ICON_ALT_TEXT": "Εικονίδιο ρόλου, {name}",

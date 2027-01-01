@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Прийняти",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# учасник} few {# учасники} other {# учасників}}",
+  "ERROR_GENERIC_TITLE": "Ой, щось пішло не так...",
   "GUILD_OWNER": "Власник сервера",
   "GUILD_PARTNERED": "Партнер Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Використовувати тег",
@@ -22,6 +23,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Тільки запрошені тобою люди та модератори можуть бачити цю гілку.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Сервер має бусти з {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Немає рівня",
+  "RATE_LIMITED_TRY_AGAIN": "Занадто швидко! Зачекайте трохи й спробуйте ще раз.",
   "ROLE_EVERYONE_DESCRIPTION": "застосовується до всіх учасників",
   "ROLE_EVERYONE_LABEL": "Дозволи за умовчанням",
   "ROLE_ICON_ALT_TEXT": "Піктограма ролі, {name}",

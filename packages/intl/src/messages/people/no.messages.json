@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Godta",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmer}}",
+  "ERROR_GENERIC_TITLE": "Oops, noe gikk galt …",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Det er ingen i dette innlegget.",
   "GUILD_OWNER": "Servereier",
   "GUILD_PARTNERED": "Discord-partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Bare folk du inviterer og moderatorer kan se denne tråden.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server Boosting siden {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Ingen nivå",
+  "RATE_LIMITED_TRY_AGAIN": "For fort! Vent litt og prøv igjen.",
   "ROLE_EVERYONE_DESCRIPTION": "gjelder alle servermedlemmer",
   "ROLE_EVERYONE_LABEL": "Standardtillatelser",
   "ROLE_ICON_ALT_TEXT": "Rolleikon, {name}",

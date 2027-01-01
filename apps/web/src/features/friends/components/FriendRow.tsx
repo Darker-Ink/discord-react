@@ -1,0 +1,77 @@
+import { intl, t } from '@discord-react/intl';
+import { ChatIcon, getPresenceStatus, MoreVerticalIcon } from 'discord-mana';
+import { openConversation } from '@/features/dms';
+import type { Person } from '@/features/friends/lib/people';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { usePresence } from '@/shared/hooks/usePresence';
+import { getDisplayName } from '@/shared/lib/names';
+import { FriendMenu } from './FriendMenu';
+import styles from './FriendRow.module.css';
+import { PersonAction } from './PersonAction';
+import { PersonInfo } from './PersonInfo';
+import { PersonRow } from './PersonRow';
+import { PersonStatus } from './PersonStatus';
+
+/** A friend, with what they're doing. */
+export const FriendRow = ({ user, relationship }: Person) => {
+  const presence = usePresence(user.id);
+  const { status, isMobileOnline } = getPresenceStatus(presence);
+  const name = relationship?.nickname ?? getDisplayName(user);
+
+  const message = intl.string(t.SEND_DM);
+  const more = intl.string(t.MORE);
+  const openDM = () => void openConversation(user.id);
+
+  const { openContextMenu: openMenu, contextMenu: menu } = useContextMenu((props) => (
+    <FriendMenu {...props} user={user} />
+  ));
+
+  return (
+    <>
+      <PersonRow
+        user={user}
+        label={intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_OPEN_DM, { name })}
+        isActive={menu !== null}
+        onClick={openDM}
+      >
+        {(isHighlighted) => (
+          <>
+            <PersonInfo user={user} status={status} isMobile={isMobileOnline} isHighlighted={isHighlighted}>
+              {relationship?.user_ignored ? (
+                <div className={styles.ignored}>{intl.string(t.IGNORED)}</div>
+              ) : (
+                <PersonStatus user={user} isHighlighted={isHighlighted} />
+              )}
+            </PersonInfo>
+
+            <div className={styles.actions}>
+              <PersonAction
+                icon={ChatIcon}
+                tooltip={message}
+                label={intl.formatToPlainString(t.FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_SEND_MESSAGE, {
+                  action: message,
+                  name,
+                })}
+                isHighlighted={isHighlighted}
+                onClick={openDM}
+              />
+
+              <PersonAction
+                icon={MoreVerticalIcon}
+                tooltip={more}
+                label={intl.formatToPlainString(t.FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_MORE_OPTIONS, {
+                  action: more,
+                  name,
+                })}
+                isHighlighted={isHighlighted}
+                onClick={openMenu}
+              />
+            </div>
+          </>
+        )}
+      </PersonRow>
+
+      {menu}
+    </>
+  );
+};

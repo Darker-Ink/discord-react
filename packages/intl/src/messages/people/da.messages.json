@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accepter",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmer}}",
+  "ERROR_GENERIC_TITLE": "Hovsa, noget gik galt…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Der er ikke nogen i dette opslag.",
   "GUILD_OWNER": "Ejer af server",
   "GUILD_PARTNERED": "Discord-partner",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Det er kun personer du inviterer og moderatorer, der kan se denne tråd.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serverboosting siden {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Ingen niveau",
+  "RATE_LIMITED_TRY_AGAIN": "For hurtigt! Vent lidt, og prøv igen.",
   "ROLE_EVERYONE_DESCRIPTION": "gælder for alle servermedlemmer",
   "ROLE_EVERYONE_LABEL": "Standard tilladelser",
   "ROLE_ICON_ALT_TEXT": "Rolleikon, {name}",

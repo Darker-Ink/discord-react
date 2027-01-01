@@ -1,6 +1,7 @@
 {
   "ACCEPT": "수락",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number}명",
+  "ERROR_GENERIC_TITLE": "이런, 무언가가 잘못되었어요...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "이 포스트에 아무도 없어요.",
   "GUILD_OWNER": "서버 주인",
   "GUILD_PARTNERED": "Discord 파트너",
@@ -22,6 +23,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "이 스레드는 내가 초대한 사람들과 운영자만 볼 수 있어요.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "서버 부스트 시작 날짜: {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "레벨 없음",
+  "RATE_LIMITED_TRY_AGAIN": "너무 빨라요! 잠시만 기다렸다가 다시 시도해 주세요.",
   "ROLE_EVERYONE_DESCRIPTION": "모든 서버 멤버에 적용",
   "ROLE_EVERYONE_LABEL": "기본 권한",
   "ROLE_ICON_ALT_TEXT": "역할 아이콘, {name}",

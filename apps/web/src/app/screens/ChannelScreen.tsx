@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { ChatView } from '@/features/chat';
 import { showThreadPanel } from '@/features/threads';
+import { FriendsScreen } from '@/features/friends';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel } from '@/shared/hooks/useEntities';
@@ -58,6 +59,10 @@ export const ChannelScreen = () => {
 
   if (isOpen) {
     return <ChatView key={channel.id} channelId={channel.id} messageId={threadId ? null : messageId} />;
+  }
+
+  if (!guildId) {
+    return <FriendsScreen />;
   }
 
   return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;

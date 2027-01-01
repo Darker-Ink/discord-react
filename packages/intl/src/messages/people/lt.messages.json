@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Priimti",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# narys} few {# nariai} other {# narių}}",
+  "ERROR_GENERIC_TITLE": "Oi, kažkas negerai...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Šiame įraše nieko nėra.",
   "GUILD_OWNER": "Serverio Savininkas",
   "GUILD_PARTNERED": "Discord partneris",
@@ -23,6 +24,7 @@
   "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Tik tavo pakviesti žmonės ir moderatoriai gali matyti šią giją.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serveris stiprinamas nuo {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Lygio nėra",
+  "RATE_LIMITED_TRY_AGAIN": "Per greitai! Šiek tiek luktelėk ir bandyk dar kartą.",
   "ROLE_EVERYONE_DESCRIPTION": "taikoma visiems serverio nariams",
   "ROLE_EVERYONE_LABEL": "Numatytieji leidimai",
   "ROLE_ICON_ALT_TEXT": "Vaidmens piktograma, {name}",
