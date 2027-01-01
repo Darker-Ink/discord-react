@@ -6,10 +6,20 @@
 
 .box {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  height: 112px;
-  transform: translateX(-50%);
+  bottom: 18px;
+  inset-inline-start: 33px;
+  width: 174px;
+}
+
+.firstWrapping {
+  background: linear-gradient(102.85deg, #26569e 2.16%, #3584d5 46.11%, #5dbace 99.42%) 50% 50%;
+}
+
+.firstBox {
+  position: absolute;
+  inset-inline-end: -8px;
+  bottom: -18px;
+  height: 110%;
 }
 
 .listing {
@@ -51,8 +61,13 @@
   }
 
   .box {
-    bottom: 12px;
-    height: 140px;
+    bottom: 24px;
+    inset-inline-start: 36px;
+    width: 234px;
+  }
+
+  .firstBox {
+    bottom: -24px;
   }
 
   .listing {

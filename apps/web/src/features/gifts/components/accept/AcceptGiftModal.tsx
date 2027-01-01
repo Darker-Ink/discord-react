@@ -11,7 +11,7 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { useId } from 'react';
-import giftBox from '@/features/gifts/assets/gift-box.svg';
+import { GiftBox } from '@/features/gifts/components/box/GiftBox';
 import { useAcceptGift } from '@/features/gifts/hooks/useAcceptGift';
 import { getAcceptButton, getAcceptHeader, getAcceptText, isWrapped } from '@/features/gifts/lib/acceptText';
 import { getGiftErrorText } from '@/features/gifts/lib/giftErrors';
@@ -74,7 +74,7 @@ export const AcceptGiftModal = ({ gift, channelId, message, transitionState, onC
         </Heading>
 
         {isBoxShown ? (
-          <img className={styles.box} src={giftBox} alt="" />
+          <GiftBox style={gift.gift_style!} state="action" next="loop" className={styles.box} />
         ) : (
           <Text variant="body-sm/normal" className={styles.text}>
             {step === 'error' ? getGiftErrorText(error) : getAcceptText(step, gift)}

@@ -2,7 +2,7 @@ import { getGiftGroupKey, getGiftPlan, isGiftClaimed, PlanInterval, type GiftGro
 import { intl, t } from '@discord/i18n';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, Spinner } from 'discord-mana';
 import { useId, useState } from 'react';
-import giftBox from '@/features/gifts/assets/gift-box.svg';
+import { GiftBox } from '@/features/gifts/components/box/GiftBox';
 import { GiftIcon } from '@/features/gifts/components/accept/GiftIcon';
 import { getGiftableName } from '@/features/gifts/lib/giftNames';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -30,6 +30,7 @@ export const GiftCard = ({ group }: { group: GiftGroup }) => {
   const { skuId, planId, style, gifts } = group;
   const bodyId = useId();
   const [isOpen, setOpen] = useState(false);
+  const [isHovered, setHovered] = useState(false);
   const [shownAt] = useState(() => Date.now());
 
   const loadable = useClientStore('gifts', (state) => state.links[getGiftGroupKey(skuId, planId)]);
@@ -52,11 +53,13 @@ export const GiftCard = ({ group }: { group: GiftGroup }) => {
         aria-expanded={isOpen}
         aria-controls={isOpen ? bodyId : undefined}
         onClick={toggle}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
       >
         {style === null ? (
           <GiftIcon gift={{ sku_id: skuId }} size="medium" />
         ) : (
-          <img className={styles.box} src={giftBox} alt="" />
+          <GiftBox style={style} isPlaying={isHovered} className={styles.box} />
         )}
 
         <div className={styles.names}>

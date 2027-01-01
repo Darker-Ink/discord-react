@@ -2,10 +2,13 @@ import { NitroType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { getUploadSize } from './uploadSize';
 
-const pictures = import.meta.glob<string>('@/features/nitro/assets/perks/*.svg', { eager: true, import: 'default' });
+const pictures = import.meta.glob<string>('@/features/nitro/assets/perks/*.{svg,webp}', {
+  eager: true,
+  import: 'default',
+});
 
 const byName = Object.fromEntries(
-  Object.entries(pictures).map(([path, url]) => [path.split('/').at(-1)!.replace('.svg', ''), url]),
+  Object.entries(pictures).map(([path, url]) => [path.split('/').at(-1)!.split('.')[0]!, url]),
 );
 
 /** Some look different in the light theme. */

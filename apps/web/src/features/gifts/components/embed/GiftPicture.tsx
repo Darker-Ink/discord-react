@@ -1,5 +1,7 @@
 import type { GiftCode } from '@discord/core';
-import giftBox from '@/features/gifts/assets/gift-box.svg';
+import { clsx } from 'clsx';
+import { GiftBox } from '@/features/gifts/components/box/GiftBox';
+import { isFirstGiftBox } from '@/features/gifts/lib/giftBoxes';
 import { getGiftName } from '@/features/gifts/lib/giftNames';
 import { getStoreImageURL } from '@/shared/lib/cdn';
 import styles from './GiftPicture.module.css';
@@ -9,9 +11,15 @@ export const GiftPicture = ({ gift }: { gift: GiftCode }) => {
   const { gift_style: style, store_listing: listing } = gift;
 
   if (typeof style === 'number') {
+    const isFirst = isFirstGiftBox(style);
+
     return (
-      <div className={styles.wrapping}>
-        <img className={styles.box} src={giftBox} alt="" />
+      <div className={clsx(styles.wrapping, isFirst && styles.firstWrapping)}>
+        <GiftBox
+          style={style}
+          state={gift.redeemed ? 'loop' : 'idle'}
+          className={isFirst ? styles.firstBox : styles.box}
+        />
       </div>
     );
   }

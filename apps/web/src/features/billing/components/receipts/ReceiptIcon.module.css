@@ -11,11 +11,7 @@
 }
 
 .nitro {
-  background: linear-gradient(
-    90deg,
-    var(--premium-tier-2-purple-for-gradients),
-    var(--premium-tier-2-pink-for-gradients)
-  );
+  background: url('../../assets/nitro-tile.svg') center / cover;
 }
 
 .basic {
