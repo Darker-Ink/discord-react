@@ -66,10 +66,11 @@ import {
   type ApplicationCommandSection,
   type CommandOptionValues,
 } from '../../core/applicationCommands';
-import type { ApplicationCommandStore } from '../../core/applicationCommandStore';
+import { createMentionResolver } from '../../core/plugins/withApplicationCommands';
 import {
   useEditorContext,
   type EditorCustomEmoji,
+  type ApplicationCommandContext,
   type EditorResolvers,
   type EditorUnicodeEmoji,
 } from '../../core/context';
@@ -414,53 +415,73 @@ const mentionPermissions = (option: ApplicationCommandOption | null) => {
 const toChoices = (choices: { name: string; name_localized?: string; value: string | number }[]) =>
   choices.map((choice) => ({ ...choice, displayName: choice.name_localized ?? choice.name }));
 
-// Asks the resolver for an autocomplete option's choices (the client's autocomplete interaction), at most every
-// half second while typing.
-const useAutocompleteRequests = (resolvers: EditorResolvers, store: ApplicationCommandStore | null) => {
+/** How long the user has to stop typing before the app is asked again. The first time it's asked right away. */
+const SUGGESTION_DELAY = 500;
+
+interface SuggestionQuestion {
+  command: ApplicationCommand;
+  option: ApplicationCommandOption;
+  query: string;
+  values: CommandOptionValues;
+}
+
+// Asks the app of a command for choices, like the client: with the first text, and then once the user pauses.
+const useAutocompleteRequests = (resolvers: EditorResolvers, context: ApplicationCommandContext | null) => {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pending = useRef<(() => void) | null>(null);
+  const waiting = useRef<SuggestionQuestion | null>(null);
+  const { guildId } = useEditorContext();
+
+  const ask = ({ command, option, query, values }: SuggestionQuestion) => {
+    const resolve = resolvers.getApplicationCommandAutocomplete;
+    const store = context?.store;
+    if (store == null) return;
+    const valueContext = {
+      getAutocompleteChoices: store.getLatestAutocompleteChoices,
+      resolveMention: createMentionResolver(resolvers),
+      guildId,
+      locale: context?.locale,
+    };
+    const options = toInteractionOptions(command, values, valueContext, { name: option.name, query });
+    let leaf = options;
+    while (leaf.length === 1 && leaf[0].options != null) leaf = leaf[0].options;
+    const others = leaf.filter(({ focused }) => !focused).map(({ name, value }) => `${name}=${value}`);
+    const requestId = store.requestAutocomplete(option.name, query, others.join('\0'));
+    if (requestId == null) return;
+    if (resolve == null || command.rootCommand == null) {
+      store.answerAutocomplete(requestId, []);
+      return;
+    }
+    const { rootCommand } = command;
+    Promise.resolve()
+      .then(() => resolve({ command: rootCommand, option, query, options }))
+      .then(
+        (choices) => store.answerAutocomplete(requestId, toChoices(choices ?? [])),
+        () => store.failAutocomplete(requestId),
+      );
+  };
+  const askRef = useRef(ask);
+  useEffect(() => {
+    askRef.current = ask;
+  });
+
   useEffect(
     () => () => {
       if (timer.current != null) clearTimeout(timer.current);
     },
     [],
   );
-  return useCallback(
-    (command: ApplicationCommand, option: ApplicationCommandOption, query: string, values: CommandOptionValues) => {
-      if (store == null) return;
-      const request = () => {
-        const resolve = resolvers.getApplicationCommandAutocomplete;
-        if (resolve == null || command.rootCommand == null) {
-          store.setAutocompleteChoices(option.name, query, []);
-          return;
-        }
-        const others = (command.options ?? []).filter((entry) => entry.name !== option.name);
-        const options = toInteractionOptions({ ...command, options: others }, values);
-        let leaf = options;
-        while (leaf.length === 1 && leaf[0].options != null) leaf = leaf[0].options;
-        leaf.push({ name: option.name, type: option.type, value: query, focused: true });
-        Promise.resolve()
-          .then(() => resolve({ command: command.rootCommand!, option, query, options }))
-          .then(
-            (choices) => store.setAutocompleteChoices(option.name, query, toChoices(choices ?? [])),
-            () => store.setAutocompleteFailed(),
-          );
-      };
-      if (timer.current == null) {
-        request();
-        timer.current = setTimeout(function flush() {
-          timer.current = null;
-          const next = pending.current;
-          pending.current = null;
-          if (next != null) {
-            next();
-            timer.current = setTimeout(flush, 500);
-          }
-        }, 500);
-      } else pending.current = request;
-    },
-    [resolvers, store],
-  );
+  return useCallback((question: SuggestionQuestion) => {
+    if (timer.current == null) askRef.current(question);
+    else {
+      clearTimeout(timer.current);
+      waiting.current = question;
+    }
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      if (waiting.current != null) askRef.current(waiting.current);
+      waiting.current = null;
+    }, SUGGESTION_DELAY);
+  }, []);
 };
 
 const NO_STORE = { subscribe: () => () => {}, getVersion: () => 0 };
@@ -488,7 +509,8 @@ export const Autocomplete = ({
   const scrollerRef = useRef<AdvancedScrollerHandle>(null);
   // The client's ids look like `uid_42`.
   const id = `uid_${useId().replace(/[^a-z0-9]/gi, '')}`;
-  const requestAutocomplete = useAutocompleteRequests(resolvers, store);
+  const requestAutocomplete = useAutocompleteRequests(resolvers, applicationCommands ?? null);
+  const askedKeyRef = useRef<string | null>(null);
 
   const runQuery = useCallback((): Query | null => {
     const editor = editorRef.current;
@@ -514,13 +536,20 @@ export const Autocomplete = ({
         activeOption.name,
       ).toLocaleLowerCase();
       if (activeOption.autocomplete) {
-        if (commands.store.getLastErrored())
+        const key = `${activeCommand.id}\0${activeOption.name}\0${optionText}`;
+        if (askedKeyRef.current !== key) {
+          askedKeyRef.current = key;
+          requestAutocomplete({
+            command: activeCommand,
+            option: activeOption,
+            query: optionText,
+            values: editor.getCommandOptionValues(),
+          });
+        }
+        if (commands.store.hasAutocompleteFailed())
           return { type: 'CHOICES', text: optionText, choices: [], isLoading: false, isError: true };
         const choices = commands.store.getAutocompleteChoices(activeOption.name, optionText);
-        if (choices == null) {
-          requestAutocomplete(activeCommand, activeOption, optionText, editor.getCommandOptionValues());
-          return { type: 'CHOICES', text: optionText, choices: [], isLoading: true, isError: false };
-        }
+        if (choices == null) return { type: 'CHOICES', text: optionText, choices: [], isLoading: true, isError: false };
         return { type: 'CHOICES', text: optionText, choices, isLoading: false, isError: false };
       }
       return {
@@ -691,6 +720,7 @@ export const Autocomplete = ({
 
   const update = useCallback(() => {
     const next = runQuery();
+    if (next?.type !== 'CHOICES') askedKeyRef.current = null;
     const shown = next != null && (resultCount(next) > 0 || isLoading(next) || showsEmpty(next));
     setQuery(next);
     setVisible(shown);

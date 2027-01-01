@@ -5,6 +5,7 @@ import type {
   ApplicationCommandSection,
   CommandOptionValidationResult,
 } from './applicationCommands';
+import { createCommandSuggestions } from './applicationCommandAutocomplete';
 import { createCommandOptionUpload, type CommandOptionUpload } from './uploads';
 
 // The client keeps the chosen command per channel in its ApplicationCommandStore, the autocomplete choices bots
@@ -29,8 +30,6 @@ export interface ApplicationCommandState {
 
 export type ApplicationCommandOptionStateChange = Partial<ApplicationCommandOptionState>;
 
-const autocompleteKey = (optionName: string, query: string) => `${optionName}\0${query}`;
-
 const initialState = (): ApplicationCommandState => ({
   activeCommand: null,
   activeCommandSection: null,
@@ -42,8 +41,7 @@ const initialState = (): ApplicationCommandState => ({
 
 export const createApplicationCommandStore = () => {
   let state = initialState();
-  let autocompleteChoices = new Map<string, ApplicationCommandOptionChoice[]>();
-  let lastErrored = false;
+  const suggestions = createCommandSuggestions();
   let uploads = new Map<string, CommandOptionUpload>();
   let version = 0;
   const listeners = new Set<() => void>();
@@ -74,8 +72,7 @@ export const createApplicationCommandStore = () => {
       initialValues: initialValues ?? {},
       optionStates,
     };
-    autocompleteChoices = new Map();
-    lastErrored = false;
+    suggestions.clear();
     uploads = new Map();
     emit();
   };
@@ -115,6 +112,7 @@ export const createApplicationCommandStore = () => {
         } else if (name === activeOptionName) activeOptionName = null;
       }
     }
+    if (activeOptionName !== state.activeOptionName) suggestions.clearFailure();
     state = { ...state, optionStates, activeOptionName };
     emit();
   };
@@ -140,18 +138,20 @@ export const createApplicationCommandStore = () => {
     setActiveCommand,
     setPreferredCommand,
     updateOptions,
-    getAutocompleteChoices: (optionName: string, query: string) =>
-      autocompleteChoices.get(autocompleteKey(optionName, query)),
-    setAutocompleteChoices: (optionName: string, query: string, choices: ApplicationCommandOptionChoice[]) => {
-      autocompleteChoices.set(autocompleteKey(optionName, query), choices);
-      lastErrored = false;
+    getAutocompleteChoices: suggestions.get,
+    getLatestAutocompleteChoices: suggestions.getLatest,
+    requestAutocomplete: (optionName: string, query: string, context: string) => {
+      const requestId = suggestions.request(optionName, query, context);
       emit();
+      return requestId;
     },
-    setAutocompleteFailed: () => {
-      lastErrored = true;
-      emit();
+    answerAutocomplete: (requestId: number, choices: ApplicationCommandOptionChoice[]) => {
+      if (suggestions.answer(requestId, choices)) emit();
     },
-    getLastErrored: () => lastErrored,
+    failAutocomplete: (requestId: number) => {
+      if (suggestions.fail(requestId)) emit();
+    },
+    hasAutocompleteFailed: suggestions.hasFailed,
     getUpload: (optionName: string): CommandOptionUpload | undefined => uploads.get(optionName),
     /** Puts a file in the option (in place of one it had). */
     setUpload: (optionName: string, file: File) => {
@@ -172,7 +172,7 @@ export const createApplicationCommandStore = () => {
     getUploads: () => uploads,
     reset: () => {
       state = initialState();
-      autocompleteChoices = new Map();
+      suggestions.clear();
       uploads = new Map();
       emit();
     },

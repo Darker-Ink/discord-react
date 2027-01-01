@@ -65,9 +65,9 @@ export const getOptionValidationContext = (
   editor: Editor,
   store: ApplicationCommandStore,
   optionName: string,
-  text: string,
 ): CommandOptionValidationContext => ({
-  autocompleteChoices: store.getAutocompleteChoices(optionName, text.trim().toLocaleLowerCase()) ?? null,
+  autocompleteChoices: store.getLatestAutocompleteChoices(optionName) ?? null,
+  locale: editor.context.applicationCommands?.locale,
   getUpload: () => store.getUpload(optionName),
   resolveMention: createMentionResolver(editor.context.resolvers),
 });
@@ -159,12 +159,7 @@ export const validateCommandOptions = ({
             option,
             content,
             allowEmptyValues: allowEmpty,
-            context: getOptionValidationContext(
-              editor,
-              store,
-              option.name,
-              content?.map((part) => ('text' in part ? part.text : '')).join('') ?? '',
-            ),
+            context: getOptionValidationContext(editor, store, option.name),
           })
         : (state?.lastValidationResult ?? null),
     };
@@ -198,12 +193,7 @@ export const validateAllCommandOptions = (
           option,
           content,
           allowEmptyValues,
-          context: getOptionValidationContext(
-            editor,
-            store,
-            option.name,
-            content?.map((part) => ('text' in part ? part.text : '')).join('') ?? '',
-          ),
+          context: getOptionValidationContext(editor, store, option.name),
         }),
       ];
     }),

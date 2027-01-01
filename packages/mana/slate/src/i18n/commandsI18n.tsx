@@ -3,6 +3,8 @@ import { createContext, useContext, type ReactNode } from 'react';
 // Strings that picking and filling in a command renders, in the client's en-US wording. Apps can provide translations
 // through CommandsI18nContext.
 export const DEFAULT_COMMANDS_I18N = {
+  /** How numbers are written and read. */
+  LOCALE: 'en-US',
   CLOSE: 'Close',
   OKAY: 'Okay',
   COMMAND_SECTION_BUILT_IN_NAME: 'Built-In',

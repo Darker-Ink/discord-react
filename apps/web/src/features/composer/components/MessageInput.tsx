@@ -2,6 +2,7 @@ import { getMessageLimit, type Channel, type Sticker } from '@discord/core';
 import {
   AccessibilityPreferencesContext,
   ChannelTextArea,
+  SetKeyboardModeContext,
   type ChannelTextAreaHandle,
   type SubmitCommand,
 } from 'discord-mana';
@@ -33,6 +34,7 @@ import { messageModals } from '@/features/message-modals';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { useShakeApp } from '@/shared/hooks/useShakeApp';
 import { client } from '@/shared/lib/client';
 import { startTyping } from '@/shared/lib/startTyping';
 import { AttachedSticker } from './AttachedSticker';
@@ -62,6 +64,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const editorRef = useRef<ChannelTextAreaHandle>(null);
   const [draft, setDraft] = useDraft(id);
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
+  const setKeyboardMode = useContext(SetKeyboardModeContext);
   const reply = usePendingReply(id);
   const hasFiles = useHasUploads(id);
   const sticker = useAttachedSticker(id);
@@ -84,11 +87,18 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
 
   useComposerFocus(id, editorRef);
 
+  const shakeApp = useShakeApp();
+
   useEffect(() => (editorRef.current ? registerEditor(id, editorRef.current) : undefined), [id]);
 
   const onChange = (text: string) => {
     if (text !== '' && text !== draft && !IS_COMMAND.test(text)) {
       startTyping(id);
+    }
+
+    // The focus ring is only for moving around.
+    if (text !== '' && keyboardModeEnabled) {
+      setKeyboardMode(false);
     }
 
     setDraft(text);
@@ -102,6 +112,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         return false;
 
       case 'slow-mode':
+        shakeApp();
         onTooEarly();
 
         return KEEP_TYPING;
@@ -191,6 +202,15 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
+    const hasModifier = event.shiftKey || event.altKey || event.ctrlKey || event.metaKey;
+
+    if (event.key === 'Escape' && keyboardModeEnabled && !hasModifier) {
+      event.preventDefault();
+      setKeyboardMode(false);
+
+      return;
+    }
+
     if (event.key === 'Escape' && (reply || sticker)) {
       event.preventDefault();
 
@@ -200,8 +220,6 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         removeSticker(id);
       }
     }
-
-    const hasModifier = event.shiftKey || event.altKey || event.ctrlKey || event.metaKey;
 
     if (event.key !== 'ArrowUp' || draft !== '' || hasModifier) {
       return;
@@ -256,6 +274,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         onPaste={onPaste}
         onChange={onChange}
         onSubmit={onSubmit}
+        onSubmitFailure={shakeApp}
         onKeyDown={onKeyDown}
       />
 

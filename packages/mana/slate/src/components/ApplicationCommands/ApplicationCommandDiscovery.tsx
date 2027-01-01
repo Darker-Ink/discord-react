@@ -229,7 +229,9 @@ export const ApplicationCommandDiscovery = ({
   }, [commandList, filteredSectionId]);
   // With every app back, the rail follows the list again, which is at its top and may not have scrolled.
   const followRef = useRef(handleActiveCategoryScroll);
-  followRef.current = handleActiveCategoryScroll;
+  useEffect(() => {
+    followRef.current = handleActiveCategoryScroll;
+  }, [handleActiveCategoryScroll]);
   useEffect(() => {
     if (filteredSectionId == null) followRef.current(0);
   }, [filteredSectionId]);

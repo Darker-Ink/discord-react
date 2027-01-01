@@ -355,12 +355,7 @@ export const ChannelEditor = ({
             option,
             content,
             allowEmptyValues: false,
-            context: getOptionValidationContext(
-              editor,
-              commandStore,
-              optionName,
-              content.map((part) => ('text' in part ? part.text : '')).join(''),
-            ),
+            context: getOptionValidationContext(editor, commandStore, optionName),
           }),
         },
       });

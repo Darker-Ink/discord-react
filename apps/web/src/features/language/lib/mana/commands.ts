@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import type { CommandsI18n } from 'discord-mana';
 
 export const createCommandsText = (): CommandsI18n => ({
+  LOCALE: intl.currentLocale,
   CLOSE: intl.string(t.CLOSE),
   OKAY: intl.string(t.OKAY),
   COMMAND_SECTION_BUILT_IN_NAME: intl.string(t.COMMAND_SECTION_BUILT_IN_NAME),

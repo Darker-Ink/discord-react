@@ -94,6 +94,8 @@ export interface ApplicationCommandContext {
   sections: ApplicationCommandSection[];
   loading: boolean;
   getUseScore: CommandUseScore;
+  /** How the user writes numbers. */
+  locale: string;
 }
 
 export interface EditorContextValue {

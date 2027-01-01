@@ -56,6 +56,7 @@ import type { CodeHighlightSpan, RichValue } from '../../core/types';
 import { Autocomplete, type AutocompleteHandle } from '../Autocomplete/Autocomplete';
 import { ChannelEditor, type ChannelEditorHandle } from './ChannelEditor';
 import { useChatInputI18n } from '../../i18n/chatInputI18n';
+import { useCommandsI18n } from '../../i18n/commandsI18n';
 import {
   AttachButton,
   ChannelTextAreaButtons,
@@ -123,6 +124,8 @@ export interface ChannelTextAreaProps {
    * its options as `command`.
    */
   onSubmit?: (value: string, command: SubmitCommand | null) => SubmitResult | Promise<SubmitResult>;
+  /** A command isn't filled in right. The input already shows what's wrong. */
+  onSubmitFailure?: () => void;
   /** Which of the client's inputs this is (`NORMAL` is the chat bar, `EDIT` the edit-message input…). */
   type?: ChatInputType | ChatInputTypeName;
   guildId?: string | null;
@@ -229,6 +232,7 @@ export const ChannelTextArea = ({
   defaultValue = '',
   onChange,
   onSubmit,
+  onSubmitFailure,
   type: typeProp,
   guildId = null,
   channelId = null,
@@ -305,6 +309,7 @@ export const ChannelTextArea = ({
   );
   // Like the client's command index: every command (subcommands as their own) and a section per application.
   const commandStore = useState(createApplicationCommandStore)[0];
+  const { LOCALE } = useCommandsI18n();
   const { getApplicationCommands, getApplications } = mergedResolvers;
   const apiCommands = useMemo(
     () => (applicationCommandsProp !== undefined ? applicationCommandsProp : getApplicationCommands?.()),
@@ -327,9 +332,11 @@ export const ChannelTextArea = ({
             ],
             loading: applicationCommandsLoading,
             getUseScore: getCommandUseScore,
+            locale: LOCALE,
           }
         : null,
     [
+      LOCALE,
       apiApplications,
       apiCommands,
       applicationCommandsLoading,
@@ -412,17 +419,13 @@ export const ChannelTextArea = ({
             command,
             section: commandStore.getActiveCommandSection(),
             commandOptionValues: values ?? {},
-            options: toInteractionOptions(
-              command,
-              values ?? {},
-              (name) => {
-                const text = values?.[name]?.map((part) => ('text' in part ? part.text : '')).join('') ?? '';
-                return commandStore.getAutocompleteChoices(name, text.trim().toLocaleLowerCase());
-              },
-              Object.fromEntries(attachments.map((attachment) => [attachment.optionName, attachment.id])),
-              (name) => createMentionResolver(mergedResolvers)(name),
+            options: toInteractionOptions(command, values ?? {}, {
+              getAutocompleteChoices: commandStore.getLatestAutocompleteChoices,
+              attachmentIds: Object.fromEntries(attachments.map(({ optionName, id }) => [optionName, id])),
+              resolveMention: createMentionResolver(mergedResolvers),
               guildId,
-            ),
+              locale: LOCALE,
+            }),
             attachments,
           };
         }
@@ -434,7 +437,7 @@ export const ChannelTextArea = ({
         setSubmitting(false);
       }
     },
-    [clear, commandStore, guildId, mergedResolvers, onSubmit, submitting, type.submit],
+    [LOCALE, clear, commandStore, guildId, mergedResolvers, onSubmit, submitting, type.submit],
   );
 
   const handleResize = useCallback(
@@ -644,7 +647,10 @@ export const ChannelTextArea = ({
                   onSubmit={handleSubmit}
                   onPaste={onPaste}
                   onResize={handleResize}
-                  onSubmitFailure={() => editorRef.current?.focus()}
+                  onSubmitFailure={() => {
+                    editorRef.current?.focus();
+                    onSubmitFailure?.();
+                  }}
                   onFocus={(event) => {
                     setFocused(true);
                     onFocus?.(event);

@@ -570,12 +570,25 @@ export interface CommandOptionValidationContext {
   autocompleteChoices?: ApplicationCommandOptionChoice[] | null;
   /** Typed text as a mention: the user, role or channel it names, if any. */
   resolveMention?: (text: string) => CommandOptionValuePart | null;
+  /** How the user writes numbers. */
+  locale?: string;
   /** The file attached to the option, if any. */
   getUpload?: () => { filename: string } | null | undefined;
 }
 
 const SNOWFLAKE_RE = /^\d{17,19}$/;
-const formatNumber = (value: number) => value.toLocaleString('en-US', { useGrouping: false });
+const formatNumber = (value: number, { LOCALE }: CommandsI18n) => value.toLocaleString(LOCALE, { useGrouping: false });
+
+/** Languages that write 1234.5 as 1.234,5 and as 1 234,5. */
+const DOT_GROUPED = new Set(['da', 'de', 'el', 'es-ES', 'es-419', 'hr', 'it', 'nl', 'pt-BR', 'ro', 'tr', 'vi']);
+const SPACE_GROUPED = new Set(['bg', 'cs', 'fi', 'fr', 'hu', 'lt', 'no', 'pl', 'ru', 'sv-SE', 'uk']);
+
+/** A number as it's written in the user's language. NaN when it isn't one. */
+const parseNumber = (text: string, locale = 'en-US') => {
+  if (DOT_GROUPED.has(locale)) return Number(text.replace(/\./g, '').replace(/,/g, '.'));
+  if (SPACE_GROUPED.has(locale)) return Number(text.replace(/\s/g, '').replace(/,/g, '.'));
+  return Number(text.replace(/,/g, ''));
+};
 
 const checkRange = (value: number, option: ApplicationCommandOption): CommandOptionValidationResult => {
   const { minValue, maxValue } = option;
@@ -583,21 +596,32 @@ const checkRange = (value: number, option: ApplicationCommandOption): CommandOpt
     if (maxValue != null && minValue != null)
       return {
         success: false,
-        error: (text) => text.COMMAND_VALIDATION_NUMBER_RANGE_ERROR(formatNumber(minValue), formatNumber(maxValue)),
+        error: (text) =>
+          text.COMMAND_VALIDATION_NUMBER_RANGE_ERROR(formatNumber(minValue, text), formatNumber(maxValue, text)),
       };
     if (minValue != null)
-      return { success: false, error: (text) => text.COMMAND_VALIDATION_NUMBER_MINIMUM_ERROR(formatNumber(minValue)) };
+      return {
+        success: false,
+        error: (text) => text.COMMAND_VALIDATION_NUMBER_MINIMUM_ERROR(formatNumber(minValue, text)),
+      };
     if (maxValue != null)
-      return { success: false, error: (text) => text.COMMAND_VALIDATION_NUMBER_MAXIMUM_ERROR(formatNumber(maxValue)) };
+      return {
+        success: false,
+        error: (text) => text.COMMAND_VALIDATION_NUMBER_MAXIMUM_ERROR(formatNumber(maxValue, text)),
+      };
   }
   return { success: true };
 };
 
-const findChoiceByName = (choices: ApplicationCommandOptionChoice[], text: string) =>
-  choices.find((choice) => choice.displayName === text || choice.name === text);
-
-const findNumericChoice = (choices: ApplicationCommandOptionChoice[], text: string) =>
-  choices.find((choice) => choice.displayName === text || String(choice.value) === text);
+/** The value of the choice with this name, when it fits the option. */
+const findChoice = (
+  choices: ApplicationCommandOptionChoice[] | null | undefined,
+  text: string,
+  type: 'string' | 'number',
+) => {
+  const value = choices?.find((choice) => choice.displayName === text)?.value;
+  return typeof value === type ? value : undefined;
+};
 
 const isRoleLike = (part: CommandOptionValuePart) =>
   part.type === 'roleMention' || (part.type === 'textMention' && part.text === '@everyone');
@@ -622,31 +646,33 @@ const VALIDATORS: Record<
     if (part.type === 'emoji') text = part.surrogate;
     else if (part.type === 'text') text = part.text.trim();
     else return { success: false };
-    if (option.choices != null) return { success: findChoiceByName(option.choices, text) != null };
-    if (option.autocomplete && context.autocompleteChoices?.some((choice) => choice.displayName === text))
+    if (option.choices != null) return { success: findChoice(option.choices, text, 'string') != null };
+    if (option.autocomplete && findChoice(context.autocompleteChoices, text, 'string') != null)
       return { success: true };
     const { minLength, maxLength } = option;
-    if ((minLength !== undefined && text.length < minLength) || (maxLength !== undefined && text.length > maxLength)) {
+    // An emoji counts once.
+    const { length } = [...text];
+    if ((minLength !== undefined && length < minLength) || (maxLength !== undefined && length > maxLength)) {
       if (maxLength !== undefined && minLength !== undefined && minLength === maxLength)
         return {
           success: false,
-          error: ({ COMMAND_VALIDATION_STRING_EXACT_RANGE_ERROR: getError }) => getError(formatNumber(minLength)),
+          error: (i18n) => i18n.COMMAND_VALIDATION_STRING_EXACT_RANGE_ERROR(formatNumber(minLength, i18n)),
         };
       if (maxLength !== undefined && minLength !== undefined)
         return {
           success: false,
-          error: ({ COMMAND_VALIDATION_STRING_RANGE_ERROR: getError }) =>
-            getError(formatNumber(minLength), formatNumber(maxLength)),
+          error: (i18n) =>
+            i18n.COMMAND_VALIDATION_STRING_RANGE_ERROR(formatNumber(minLength, i18n), formatNumber(maxLength, i18n)),
         };
       if (minLength !== undefined)
         return {
           success: false,
-          error: ({ COMMAND_VALIDATION_STRING_MINIMUM_ERROR: getError }) => getError(formatNumber(minLength)),
+          error: (i18n) => i18n.COMMAND_VALIDATION_STRING_MINIMUM_ERROR(formatNumber(minLength, i18n)),
         };
       if (maxLength !== undefined)
         return {
           success: false,
-          error: ({ COMMAND_VALIDATION_STRING_MAXIMUM_ERROR: getError }) => getError(formatNumber(maxLength)),
+          error: (i18n) => i18n.COMMAND_VALIDATION_STRING_MAXIMUM_ERROR(formatNumber(maxLength, i18n)),
         };
     }
     return { success: true };
@@ -654,10 +680,10 @@ const VALIDATORS: Record<
   [ApplicationCommandOptionType.INTEGER]: (part, option, context) => {
     const text = part.type === 'text' ? part.text.trim() : null;
     if (text == null || text.length === 0) return { success: false };
-    if (option.choices != null) return { success: findNumericChoice(option.choices, text) != null };
-    if (option.autocomplete && context.autocompleteChoices?.some((choice) => choice.displayName === text))
+    if (option.choices != null) return { success: findChoice(option.choices, text, 'number') != null };
+    if (option.autocomplete && findChoice(context.autocompleteChoices, text, 'number') != null)
       return { success: true };
-    const value = Number(text.replace(/,/g, ''));
+    const value = parseNumber(text, context.locale);
     return isNaN(value) || !Number.isInteger(value) || !Number.isSafeInteger(value)
       ? { success: false }
       : checkRange(value, option);
@@ -665,10 +691,10 @@ const VALIDATORS: Record<
   [ApplicationCommandOptionType.NUMBER]: (part, option, context) => {
     const text = part.type === 'text' ? part.text.trim() : null;
     if (text == null || text.length === 0) return { success: false };
-    if (option.choices != null) return { success: findNumericChoice(option.choices, text) != null };
-    if (option.autocomplete && context.autocompleteChoices?.some((choice) => choice.displayName === text))
+    if (option.choices != null) return { success: findChoice(option.choices, text, 'number') != null };
+    if (option.autocomplete && findChoice(context.autocompleteChoices, text, 'number') != null)
       return { success: true };
-    const value = Number(text.replace(/,/g, ''));
+    const value = parseNumber(text, context.locale);
     return isNaN(value) || value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER
       ? { success: false }
       : checkRange(value, option);
@@ -776,21 +802,24 @@ const mentionId = (part: CommandOptionValuePart | undefined) =>
         ? part.channelId
         : null;
 
+export interface CommandInteractionContext extends Pick<CommandOptionValidationContext, 'resolveMention' | 'locale'> {
+  /** What the app suggested for an option last. */
+  getAutocompleteChoices?: (optionName: string) => ApplicationCommandOptionChoice[] | null | undefined;
+  attachmentIds?: Record<string, number>;
+  guildId?: string | null;
+}
+
 const toInteractionValue = (
   option: ApplicationCommandOption,
   content: CommandOptionValuePart[],
-  autocompleteChoices?: ApplicationCommandOptionChoice[] | null,
-  resolveMention?: CommandOptionValidationContext['resolveMention'],
-  guildId?: string | null,
+  { getAutocompleteChoices, resolveMention, guildId, locale }: CommandInteractionContext,
 ): string | number | boolean => {
   const text = getCommandOptionText({ content }, 'content').trim();
-  const choices = option.choices ?? (option.autocomplete ? autocompleteChoices : null);
-  const choice = choices?.find((entry) => entry.displayName === text || String(entry.value) === text);
-  if (choice != null) return choice.value;
+  const choices = option.choices ?? (option.autocomplete ? getAutocompleteChoices?.(option.name) : null);
   switch (option.type) {
     case ApplicationCommandOptionType.INTEGER:
     case ApplicationCommandOptionType.NUMBER:
-      return Number(text.replace(/,/g, ''));
+      return findChoice(choices, text, 'number') ?? parseNumber(text, locale);
     case ApplicationCommandOptionType.BOOLEAN:
       return text.toLowerCase() === 'true';
     case ApplicationCommandOptionType.USER:
@@ -803,7 +832,7 @@ const toInteractionValue = (
       return mentionId(pill ?? undefined) ?? (text === '@everyone' ? guildId : null) ?? text;
     }
     default:
-      return text;
+      return findChoice(choices, text, 'string') ?? text;
   }
 };
 
@@ -815,15 +844,18 @@ const toInteractionValue = (
 export const toInteractionOptions = (
   command: ApplicationCommand,
   values: CommandOptionValues,
-  getAutocompleteChoices?: (optionName: string) => ApplicationCommandOptionChoice[] | null | undefined,
-  attachmentIds?: Record<string, number>,
-  resolveMention?: CommandOptionValidationContext['resolveMention'],
-  guildId?: string | null,
+  context: CommandInteractionContext = {},
+  /** The option that the app is asked about, with the text so far. */
+  focused?: { name: string; query: string },
 ): APIApplicationCommandInteractionDataOption[] => {
   let options: APIApplicationCommandInteractionDataOption[] = [];
   for (const option of command.options ?? []) {
+    if (focused?.name === option.name) {
+      options.push({ name: option.name, type: option.type, value: focused.query, focused: true });
+      continue;
+    }
     if (option.type === ApplicationCommandOptionType.ATTACHMENT) {
-      const id = attachmentIds?.[option.name];
+      const id = context.attachmentIds?.[option.name];
       if (id != null && option.name in values) options.push({ name: option.name, type: option.type, value: id });
       continue;
     }
@@ -832,7 +864,7 @@ export const toInteractionOptions = (
     options.push({
       name: option.name,
       type: option.type,
-      value: toInteractionValue(option, content, getAutocompleteChoices?.(option.name), resolveMention, guildId),
+      value: toInteractionValue(option, content, context),
     });
   }
   for (const part of [...(command.subCommandPath ?? [])].reverse())
