@@ -98,7 +98,7 @@ export const deleteConfirms = {
       ),
 
       confirmText: title,
-      onConfirm: () => client.channels.delete(channel.id),
+      onConfirm: () => void client.channels.delete(channel.id).catch(() => {}),
     };
   }),
 
@@ -112,8 +112,13 @@ export const deleteConfirms = {
       subtitle: describePost(props),
       confirmText: title,
 
-      onConfirm: () =>
-        canDeletePost ? client.channels.delete(post.id) : client.messages.delete({ channel_id: post.id, id: post.id }),
+      onConfirm: () => {
+        const deletion = canDeletePost
+          ? client.channels.delete(post.id)
+          : client.messages.delete({ channel_id: post.id, id: post.id });
+
+        void deletion.catch(() => {});
+      },
     };
   }),
 
