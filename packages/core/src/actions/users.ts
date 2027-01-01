@@ -6,6 +6,9 @@ import type { ActionContext } from './context';
 /** Profiles that were loaded in this time are good enough. The same goes for errors that won't go away. */
 const PROFILE_LIFETIME = MINUTE;
 
+/** Where a profile opens, for Discord's server. */
+export type ProfileRequestType = 'popout' | 'account_popout';
+
 const LASTING_ERRORS: ReadonlySet<number | undefined> = new Set([404, 429]);
 
 export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) => {
@@ -22,7 +25,7 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
     return loaded.errorStatus !== undefined && !LASTING_ERRORS.has(loaded.errorStatus);
   };
 
-  const fetchProfile = async (userId: string, guildId: string | null, type?: 'popout') => {
+  const fetchProfile = async (userId: string, guildId: string | null, type?: ProfileRequestType) => {
     const isOwn = stores.currentUser.getState().user?.id === userId;
     const isBot = stores.users.getState().users[userId]?.bot ?? false;
 
@@ -52,7 +55,7 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
 
   return {
     /** Loads someone's profile into the store, if it isn't there or something changed. It never rejects. */
-    loadProfile: (userId: string, guildId: string | null = null, type?: 'popout') => {
+    loadProfile: (userId: string, guildId: string | null = null, type?: ProfileRequestType) => {
       const key = `${userId}:${guildId}`;
       const current = loading.get(key);
 

@@ -10,6 +10,7 @@ import {
   NameplatePlacements,
   Popout,
   Text,
+  UserPopoutContainer,
   UserNameWithEffects,
   type APIResolvedChannel,
 } from 'discord-mana';
@@ -19,6 +20,7 @@ import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import { useVoicePresence } from '@/shared/hooks/useVoicePresence';
 import { getDisplayName } from '@/shared/lib/names';
+import { preloadProfile } from '@/features/user-profile';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
 import styles from './AccountPanel.module.css';
 import { AccountPopout } from './AccountPopout';
@@ -47,12 +49,16 @@ const Account = ({ user }: { user: User }) => {
         placement={NameplatePlacements.ACCOUNT}
       />
 
-      <Popout
+      <UserPopoutContainer
+        user={user}
+        preload={() => preloadProfile(user, null, 'account_popout')}
         targetElementRef={buttonRef}
         position="top"
         align="left"
         spacing={14}
         animation={Popout.Animation.FADE}
+        fixed
+        clickTrap
         renderPopout={({ closePopout }) => <AccountPopout user={visibleUser} onClose={closePopout} />}
       >
         {(popoutProps) => (
@@ -96,7 +102,7 @@ const Account = ({ user }: { user: User }) => {
             </div>
           </Clickable>
         )}
-      </Popout>
+      </UserPopoutContainer>
 
       <PanelButtons />
     </section>

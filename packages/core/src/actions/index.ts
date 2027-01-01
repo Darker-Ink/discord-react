@@ -91,6 +91,7 @@ export type { IncidentActions, RaidOutcome } from './incidents';
 export { hasInsights } from './insights';
 export type * from './integrations';
 export type { GuildCommand, GuildCommandPermissions } from './commands';
+export type { ProfileRequestType } from './users';
 export { InteractionError, type ComponentInteraction, type UsedCommand } from './interactions';
 export type { InviteOptions } from './invites';
 export * from './loginIssues';
