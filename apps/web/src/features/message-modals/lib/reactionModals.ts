@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import type { MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
@@ -9,26 +10,25 @@ export const reactionModals = {
   ),
 
   removeAllReactions: defineConfirm(({ message }: { message: MessageReference }) => ({
-    title: 'Remove All Reactions',
-    subtitle: 'Are you sure you want to remove all reactions from this message?',
+    title: intl.string(t.REMOVE_ALL_REACTIONS_CONFIRM_TITLE),
+    subtitle: intl.string(t.REMOVE_ALL_REACTIONS_CONFIRM_BODY),
     size: 'sm',
-    confirmText: 'Yes',
-    cancelText: 'No',
+    confirmText: intl.string(t.YES_TEXT),
+    cancelText: intl.string(t.NO_TEXT),
     onConfirm: () => runInBackground(() => client.messages.removeAllReactions(message)),
   })),
 
   tooManyReactions: defineAlert(() => ({
-    title: 'We appreciate the enthusiasm, but...',
-    subtitle: 'Your reaction was not added because there are too many reactions on this message.',
+    title: intl.string(t.TOO_MANY_REACTIONS_ALERT_HEADER),
+    subtitle: intl.string(t.TOO_MANY_REACTIONS_ALERT_BODY),
     size: 'sm',
   })),
 
   /** For adding a super reaction with an emoji they already reacted with, or the other way around. */
   alreadyReacted: defineAlert(() => ({
-    title: 'Oops!',
-    subtitle:
-      'You can’t react and super react with the same emoji. There’s a lot of emoji to choose from, so maybe try another one.',
+    title: intl.string(t.EMOJI_PICKER_DOUBLE_REACTION_SUPER_ERROR_TITLE),
+    subtitle: intl.string(t.EMOJI_PICKER_DOUBLE_REACTION_SUPER_ERROR_BODY),
     size: 'sm',
-    buttonText: 'Got It',
+    buttonText: intl.string(t.GOT_IT),
   })),
 };

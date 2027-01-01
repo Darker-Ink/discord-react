@@ -4,6 +4,7 @@ export const meta = { translationsPath: './message-modals' };
 
 export default defineMessages({
   A11Y_FORWARD_SEND_BUTTON: 'Send to {names}',
+  BURST_REACTION_REACTORS_A11Y: '{name} {n, plural, one {# super reaction} other {# super reactions}}',
   CREATE_POLL_ADD_ANSWER_BUTTON: 'Add another answer',
   CREATE_POLL_ADD_EMOJI_ARIA: 'Add emoji, answer {answerNumber}',
   CREATE_POLL_ANSWERS_FIELDSET_LABEL: 'Answers',
@@ -32,6 +33,9 @@ export default defineMessages({
   CREATE_POLL_REMOVE_EMOJI: 'Remove Emoji',
   CREATE_POLL_REPLACE_EMOJI: 'Replace Emoji',
   CREATE_POLL_UPDATE_EMOJI_MENU_ARIA: 'Update emoji',
+  EMOJI_PICKER_DOUBLE_REACTION_SUPER_ERROR_BODY:
+    'You can’t react and super react with the same emoji. There’s a lot of emoji to choose from, so maybe try another one.',
+  EMOJI_PICKER_DOUBLE_REACTION_SUPER_ERROR_TITLE: 'Oops!',
   FAVORITES_GUILD_ADD_MODAL_ADD: 'Add to Favorites',
   FAVORITES_GUILD_ADD_MODAL_ADD_SEPARATELY: 'Add to Favorites ({count, number})',
   FAVORITES_GUILD_ADD_MODAL_NO_RESULTS:
@@ -79,8 +83,14 @@ export default defineMessages({
     "You've reached your 10 published messages per-hour limit. But we love the enthusiasm, so please try again in {retryAfter, plural, one {# minute} other {# minutes}}.",
   PUBLISH_FOLLOWED_NEWS_FAIL_TITLE: 'Uh-oh, a pop up box.',
   PUBLISH_FOLLOWED_NEWS_GENERIC_BODY: 'Sorry, something went wrong.',
+  REACTION_REACTORS_A11Y: '{name} {n, plural, one {# reaction} other {# reactions}}',
+  REMOVE_ALL_REACTIONS_CONFIRM_BODY: 'Are you sure you want to remove all reactions from this message?',
+  REMOVE_ALL_REACTIONS_CONFIRM_TITLE: 'Remove All Reactions',
+  REMOVE_REACTION: 'Remove Reaction',
   SCHEDULED_MESSAGES_SCHEDULE_POLL: 'Schedule Poll',
   SCHEDULED_MESSAGES_TIMESTAMP_SHORT: 'Scheduling for {timestamp, date, ::MMMMd} at {timestamp, time, short}',
+  TOO_MANY_REACTIONS_ALERT_BODY: 'Your reaction was not added because there are too many reactions on this message.',
+  TOO_MANY_REACTIONS_ALERT_HEADER: 'We appreciate the enthusiasm, but...',
   TRY_AGAIN: 'Try Again',
   UNPIN_MESSAGE_FAILED_BODY: 'Discord failed to unpin that message for some reason. Sorry about that.',
   UNPIN_MESSAGE_FAILED_TITLE: 'The Pin Is Stuck!',

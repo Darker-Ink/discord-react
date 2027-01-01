@@ -24,7 +24,6 @@ export const AddToFavoritesModal = ({ destinations, onAdd, ...props }: AddToFavo
 
   const { navigator, listProps } = useDestinationList({
     destinations: matches,
-
     emptyText: intl.string(t.FAVORITES_GUILD_ADD_MODAL_NO_RESULTS),
 
     renderDestination: (destination) => (

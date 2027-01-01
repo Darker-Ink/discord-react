@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useEffect, useEffectEvent, useState } from 'react';
 import {
   BaseModal,
@@ -76,7 +77,7 @@ export const ReactionsModal = ({
               size="sm"
               variant="icon-only"
               icon={XSmallIcon}
-              aria-label="Remove Reaction"
+              aria-label={intl.string(t.REMOVE_REACTION)}
               onClick={removeTheirs}
             />
           )
@@ -86,8 +87,8 @@ export const ReactionsModal = ({
   };
 
   return (
-    <BaseModal {...props} size="md" aria-label="Reactions">
-      <ModalHeader title="Reactions" />
+    <BaseModal {...props} size="md" aria-label={intl.string(t.REACTIONS)}>
+      <ModalHeader title={intl.string(t.REACTIONS)} />
 
       <SplitBody
         className={styles.body}

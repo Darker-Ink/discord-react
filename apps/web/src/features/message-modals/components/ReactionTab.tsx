@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { CSSProperties } from 'react';
 import clsx from 'clsx';
 import {
@@ -12,7 +13,6 @@ import {
   type MessageReaction,
 } from 'discord-mana';
 import { getEmojiLabel, getReactionCount } from '@/features/message-modals/lib/reactions';
-import { pluralize } from '@/shared/lib/pluralize';
 import styles from './ReactionTab.module.css';
 
 interface ReactionTabProps {
@@ -33,7 +33,10 @@ export const ReactionTab = ({ reaction, emojiColors = [], isSelected, onSelect }
   const isSuper = type === ReactionType.BURST;
   const colors = isSuper ? getSuperReactionColors(emojiColors, theme === ThemeTypes.LIGHT ? 'light' : 'dark') : null;
 
-  const description = isSuper ? pluralize(count, 'super reaction') : pluralize(count, 'reaction');
+  const description = intl.formatToPlainString(isSuper ? t.BURST_REACTION_REACTORS_A11Y : t.REACTION_REACTORS_A11Y, {
+    name: label,
+    n: count,
+  });
 
   const colorStyle = colors && {
     '--super-background': colors.background,
@@ -44,7 +47,7 @@ export const ReactionTab = ({ reaction, emojiColors = [], isSelected, onSelect }
   return (
     <Tooltip asContainer position="left" text={label}>
       <Clickable
-        aria-label={`${label} ${description}`}
+        aria-label={description}
         aria-pressed={isSelected}
         className={clsx(styles.tab, { [styles.selected]: isSelected, [styles.super]: colors })}
         style={(colorStyle ?? undefined) as CSSProperties | undefined}
