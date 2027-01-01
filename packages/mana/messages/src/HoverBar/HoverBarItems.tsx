@@ -95,16 +95,24 @@ export interface HoverBarAddReactionButtonProps {
   /** The emoji picker, opened to the bar's left. Without it the button only calls `onClick`. */
   renderEmojiPicker?: (props: PopoutRenderProps) => ReactNode;
   onClick?: () => void;
+  /** Whether the picker is open, when the app opens it from somewhere else too. */
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
 }
 
 /** "Add Reaction": opens the emoji picker. */
-export const HoverBarAddReactionButton = ({ renderEmojiPicker, onClick }: HoverBarAddReactionButtonProps) => {
+export const HoverBarAddReactionButton = ({
+  renderEmojiPicker,
+  onClick,
+  isOpen,
+  onOpenChange,
+}: HoverBarAddReactionButtonProps) => {
   const i18n = useMessageI18n();
   const ref = useRef<HTMLElement>(null);
-  const [open, setOpen] = useHoverBarPopout();
+  const [open, setOpen] = useHoverBarPopout(isOpen, onOpenChange);
   const toggle = () => {
     onClick?.();
-    if (renderEmojiPicker != null) setOpen((value) => !value);
+    if (renderEmojiPicker != null) setOpen(!open);
   };
   return (
     <Popout
@@ -137,7 +145,7 @@ export const HoverBarMoreButton = ({ renderPopout, onClick }: HoverBarMoreButton
   const [open, setOpen] = useHoverBarPopout();
   const toggle = () => {
     onClick?.();
-    if (renderPopout != null) setOpen((value) => !value);
+    if (renderPopout != null) setOpen(!open);
   };
   return (
     <Popout

@@ -31,14 +31,20 @@ import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { copy, copyLink, remove, reply, retry, togglePin } from '@/features/messages/lib/messageActions';
-import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
-import { renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
+import { useMenuReactions } from '@/features/messages/hooks/useMenuReactions';
+import { openReactionPicker } from '@/features/messages/lib/reactionPickerStore';
+import { renderMoreReactions, renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
 import { speak } from '@/shared/lib/speak';
+import { useChannel } from '@/shared/hooks/useEntities';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { client } from '@/shared/lib/client';
 import { getChannelLink } from '@/shared/lib/routes';
 
 const QUICK_REACTIONS = 4;
+const MORE_REACTIONS = 12;
+
+/** Discord leaves these out of the row at the top. */
+const NOT_QUICK = ['slight_smile', 'frowning', 'smile', 'stuck_out_tongue', 'wink'];
 
 interface MessageMenuProps {
   message: Message;
@@ -80,7 +86,8 @@ const renderTargetItems = ({ selection, link }: MenuTarget) => (
 export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
   const { guildId, viewer, channelAbilities } = useMessageContext();
   const { id, channel_id: channelId, content, pinned, sendState } = message;
-  const quickReactions = useQuickReactions(QUICK_REACTIONS);
+  const reactions = useMenuReactions(useChannel(channelId));
+  const quickReactions = reactions.filter(({ name }) => !NOT_QUICK.includes(name)).slice(0, QUICK_REACTIONS);
   const isDeveloper = useDeveloperMode();
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
   const hasReactions = (message.reactions?.length ?? 0) > 0;
@@ -91,7 +98,13 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
 
       <MenuGroup>
         {abilities.canReact && renderQuickReactions(message, quickReactions)}
-        {abilities.canReact && renderItem(t.ADD_REACTION, ChevronSmallRightIcon)}
+
+        {abilities.canReact && (
+          <MenuItem id="add-reaction" label={intl.string(t.ADD_REACTION)} action={() => openReactionPicker(id)}>
+            {renderMoreReactions(message, reactions.slice(0, MORE_REACTIONS))}
+          </MenuItem>
+        )}
+
         {hasReactions && renderItem(t.VIEW_REACTIONS, ViewReactionIcon, () => void openReactions(message))}
       </MenuGroup>
 

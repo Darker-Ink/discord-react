@@ -4,6 +4,7 @@ import { startEditing } from '@/features/composer';
 import { openDeleteMessage, openForward } from '@/features/message-modals';
 import { getAbilities, type MessageAbilities } from '@/features/messages/lib/getAbilities';
 import { copy, reply, togglePin } from '@/features/messages/lib/messageActions';
+import { openReactionPicker } from '@/features/messages/lib/reactionPickerStore';
 import { speak } from '@/shared/lib/speak';
 import { client } from '@/shared/lib/client';
 import { useMessageContext } from './useMessageContext';
@@ -21,6 +22,9 @@ const handleKey = (event: KeyboardEvent, message: Message, abilities: MessageAbi
   const isPlainOrShift = isPlain || isShift;
 
   switch (event.key.toLowerCase()) {
+    case '+':
+      return isPlainOrShift && abilities.canReact && (openReactionPicker(message.id), true);
+
     case 'backspace':
       return isPlain && abilities.canDelete && (void openDeleteMessage(message, { showShiftTip: false }), true);
 

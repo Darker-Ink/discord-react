@@ -25,15 +25,16 @@ MessageHoverBarContext.displayName = 'MessageHoverBarContext';
 export const useMessageHoverBar = () => useContext(MessageHoverBarContext);
 
 /** Open state for a popout of the hover bar, reported to the message so it keeps its highlight. */
-export const useHoverBarPopout = () => {
+export const useHoverBarPopout = (isOpen?: boolean, onOpenChange?: (isOpen: boolean) => void) => {
   const key = useId();
   const { setPopoutOpen } = useMessageHoverBar();
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = isOpen ?? ownOpen;
   useEffect(() => {
     setPopoutOpen(key, open);
     return () => setPopoutOpen(key, false);
   }, [key, open, setPopoutOpen]);
-  return [open, setOpen] as const;
+  return [open, onOpenChange ?? setOwnOpen] as const;
 };
 
 const stopPropagation = (event: MouseEvent) => event.stopPropagation();

@@ -24,6 +24,7 @@ import {
   useMessageHoverBar,
 } from 'discord-mana';
 import { useContext } from 'react';
+import { useStore } from 'zustand';
 import { startEditing } from '@/features/composer';
 import { openForward } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
@@ -41,6 +42,11 @@ import {
   toReactionEmoji,
 } from '@/features/messages/lib/messageActions';
 import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
+import {
+  closeReactionPicker,
+  openReactionPicker,
+  reactionPickerStore,
+} from '@/features/messages/lib/reactionPickerStore';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { client } from '@/shared/lib/client';
 import { getChannelLink } from '@/shared/lib/routes';
@@ -122,6 +128,7 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
   const isShiftPressed = useShiftKey();
   const hasQuickReactions = messages.use('quickReactions');
   const quickReactions = useQuickReactions(QUICK_REACTIONS);
+  const isPickerOpen = useStore(reactionPickerStore, ({ messageId }) => messageId === message.id);
   const thread = useMessageThread(message);
   const { onOpenThread } = useMessageActions();
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
@@ -145,6 +152,8 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
 
       {canReact && (
         <HoverBarAddReactionButton
+          isOpen={isPickerOpen}
+          onOpenChange={(isOpen) => (isOpen ? openReactionPicker(message.id) : closeReactionPicker())}
           renderEmojiPicker={({ closePopout }) => <ReactionPicker message={message} onClose={closePopout} />}
         />
       )}
