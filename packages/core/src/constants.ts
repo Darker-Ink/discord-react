@@ -832,6 +832,9 @@ export const Routes = {
 
   unfurl: '/unfurler/embed-urls',
 
+  /** Developers who own apps together. */
+  teams: '/teams',
+
   /** What Discord did about the account. */
   safetyHub: '/safety-hub/@me',
 
@@ -1568,6 +1571,22 @@ export const AuthenticatorType = {
   SecurityKey: 1,
   App: 2,
   Sms: 3,
+} as const;
+
+/** How far Discord is with looking at a decision again. */
+export const ReviewStatus = {
+  Pending: 1,
+  Upheld: 2,
+  Invalidated: 3,
+} as const;
+
+/** What Discord thinks of an account. */
+export const StandingState = {
+  AllGood: 100,
+  Limited: 200,
+  VeryLimited: 300,
+  AtRisk: 400,
+  Suspended: 500,
 } as const;
 
 /** What Discord wants from the user before they can go on. With `Or` they can choose. */

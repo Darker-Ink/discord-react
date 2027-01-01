@@ -3,18 +3,7 @@ import { createLoader } from '@core/actions/createLoader';
 import { createSession } from '@core/actions/session';
 import { ME, Routes, type DataRequestPart } from '@core/constants';
 import { toLoaded } from '@core/lib';
-import type { Consents, DataRequest, EmailSettings } from '@core/types';
-
-export interface AccountStanding {
-  account_standing: { state: number };
-
-  /** Each time the user broke the rules. */
-  classifications: { id: string; description: string; max_expiration_time: string; [name: string]: unknown }[];
-
-  guild_classifications?: unknown[];
-  is_appeal_eligible?: boolean;
-  username?: string;
-}
+import type { AccountStanding, Consents, DataRequest, EmailSettings } from '@core/types';
 
 export const createPrivacyActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;
@@ -33,6 +22,12 @@ export const createPrivacyActions = (context: ActionContext) => {
   const setConsents = (consents: Consents) => dispatcher.dispatch('CONSENTS_CHANGE', { consents });
 
   const setEmailSettings = (settings: EmailSettings) => dispatcher.dispatch('EMAIL_SETTINGS_CHANGE', { settings });
+  const loadStanding = createLoader<AccountStanding>(context, {
+    get: () => stores.account.getState().standing,
+    set: (_key, standing) => dispatcher.dispatch('ACCOUNT_STANDING_CHANGE', { standing }),
+    request: () => rest.get<AccountStanding>(Routes.safetyHub),
+    maxAge: 0,
+  });
 
   const leave = async (path: string, password: string) => {
     await rest.post(path, { body: { password } });
@@ -71,12 +66,13 @@ export const createPrivacyActions = (context: ActionContext) => {
       dispatcher.dispatch('DATA_REQUEST_CHANGE', { request: toLoaded(request) });
     },
 
-    /** What Discord did about the account, and about its servers. */
-    getStanding: () => rest.get<AccountStanding>(Routes.safetyHub),
+    /** What Discord did about the account, and about its servers, into `stores.account`. */
+    loadStanding: () => loadStanding(ME),
 
     /** Asks Discord to look at a decision again. */
-    requestReview: (classificationId: string, reason: number, text: string) => {
-      return rest.put(Routes.requestReview(classificationId), { body: { signal: reason, user_input: text } });
+    requestReview: async (classificationId: string, reason: number, text: string) => {
+      await rest.put(Routes.requestReview(classificationId), { body: { signal: reason, user_input: text } });
+      dispatcher.dispatch('REVIEW_REQUESTED', { classificationId });
     },
 
     acceptAgreements: () => rest.patch(Routes.me.agreements, { body: { terms: true, privacy: true } }),

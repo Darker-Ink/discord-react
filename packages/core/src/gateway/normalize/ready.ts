@@ -72,6 +72,9 @@ export interface ReadyPayload {
   /** The kinds of two-factor authentication that are set up. */
   authenticatorTypes: number[];
 
+  /** Which of the devices that are logged in this one is. */
+  authSessionId: string | null;
+
   notificationFlags: number;
   guildJoinRequests: GuildJoinRequest[];
 
@@ -157,6 +160,7 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     consents: raw.consents ?? {},
     adDataLocks: toAdDataLocks(raw),
     authenticatorTypes: raw.auth?.authenticator_types ?? [],
+    authSessionId: raw.auth_session_id_hash ?? null,
     notificationFlags: raw.notification_settings?.flags ?? 0,
     guildJoinRequests: raw.guild_join_requests ?? [],
     contentScanVersion: raw.explicit_content_scan_version ?? 0,

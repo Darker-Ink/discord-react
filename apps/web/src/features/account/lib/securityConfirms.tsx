@@ -34,5 +34,5 @@ export const removeLastSecurityKey = defineConfirm(({ securityKey }: { securityK
   title: intl.string(t.PASSKEY_REMOVE_LAST_FACTOR_TITLE),
   subtitle: intl.string(t.PASSKEY_REMOVE_LAST_FACTOR_BODY),
   confirmText: intl.string(t.TWO_FA_WEBAUTHN_DELETE_CREDENTIAL),
-  onConfirm: () => client.account.removeSecurityKey(securityKey.id),
+  onConfirm: () => client.account.removeSecurityKey(securityKey),
 }));

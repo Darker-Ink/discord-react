@@ -1,6 +1,15 @@
 import type { Loadable } from '@core/lib';
 import type { APIError } from '@core/rest';
-import type { AgeCheckOptions, ConnectedAccount, Consents, DataRequest, EmailSettings } from '@core/types';
+import type {
+  AccountStanding,
+  AgeCheckOptions,
+  AuthSession,
+  ConnectedAccount,
+  Consents,
+  DataRequest,
+  EmailSettings,
+  SecurityKey,
+} from '@core/types';
 
 export interface AccountClientEvents {
   /** All of the user's accounts on other services. */
@@ -13,6 +22,14 @@ export interface AccountClientEvents {
   CONSENTS_CHANGE: { consents: Consents };
 
   EMAIL_SETTINGS_CHANGE: { settings: EmailSettings };
+
+  AUTH_SESSIONS_CHANGE: { sessions: Loadable<AuthSession[]> };
+  AUTH_SESSIONS_LOGGED_OUT: { sessionIds: string[] };
+  SECURITY_KEYS_CHANGE: { keys: Loadable<SecurityKey[]> };
+  ACCOUNT_STANDING_CHANGE: { standing: Loadable<AccountStanding> };
+
+  /** The user asked Discord to look at a decision again. */
+  REVIEW_REQUESTED: { classificationId: string };
 
   AGE_CHECK_OPTIONS_CHANGE: { options: Loadable<AgeCheckOptions> };
 

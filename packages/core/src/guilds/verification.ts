@@ -1,6 +1,6 @@
 import { GuildVerificationLevel, UserFlags } from 'discord-api-types/v10';
 import { ClientGuildFeature, MemberFlags, MINUTE } from '@core/constants';
-import { getSnowflakeTime } from '@core/lib';
+import { getSnowflakeTime, hasFlag } from '@core/lib';
 import type { Guild, Member, User } from '@core/types';
 import { hasGuildFeature } from './features';
 
@@ -26,8 +26,6 @@ export interface VerificationGate {
   /** A role that has to be given first. */
   missingRoleId: string | null;
 }
-
-const hasFlag = (flags: number | undefined, flag: number) => ((flags ?? 0) & flag) !== 0;
 
 const isExcusedByRoles = (guild: Guild, member: Member | undefined) => {
   const hasRole = member?.roles.some((id) => guild.roles[id] && !guild.roles[id].managed) ?? false;

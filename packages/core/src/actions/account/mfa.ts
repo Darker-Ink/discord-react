@@ -1,7 +1,9 @@
 import type { ActionContext } from '@core/actions/context';
+import { createLoader } from '@core/actions/createLoader';
 import { createSession } from '@core/actions/session';
-import { Routes } from '@core/constants';
+import { AuthenticatorType, ME, Routes } from '@core/constants';
 import type { MfaPromptType } from '@core/rest';
+import type { SecurityKey } from '@core/types';
 
 /** The answer to a prompt of `onMfa`. */
 export interface MfaAnswer {
@@ -22,14 +24,6 @@ export interface BackupCodeNonces {
   regenerate_nonce: string;
 }
 
-export interface SecurityKey {
-  id: string;
-  name: string;
-
-  /** When it was used last. */
-  last_used?: string | null;
-}
-
 export interface SecurityKeySetup {
   ticket: string;
 
@@ -43,8 +37,21 @@ interface WithBackupCodes {
 
 /** Setting up two-factor authentication. Most of it makes Discord ask for a check first, see `onMfa`. */
 export const createMfaActions = (context: ActionContext) => {
-  const { rest } = context;
+  const { rest, dispatcher, stores } = context;
   const session = createSession(context);
+
+  const loadSecurityKeys = createLoader<SecurityKey[]>(context, {
+    get: () => stores.account.getState().securityKeys,
+    set: (_key, keys) => dispatcher.dispatch('SECURITY_KEYS_CHANGE', { keys }),
+    request: () => rest.get<SecurityKey[]>(Routes.me.securityKeys),
+  });
+
+  const toEvent = ({ id, name, last_used: lastUsed }: SecurityKey) => ({
+    id,
+    name,
+    last_used: lastUsed,
+    type: AuthenticatorType.SecurityKey,
+  });
 
   return {
     /** Resolves with the token that `onMfa` has to give. */
@@ -89,7 +96,9 @@ export const createMfaActions = (context: ActionContext) => {
       return response.backup_codes;
     },
 
-    getSecurityKeys: () => rest.get<SecurityKey[]>(Routes.me.securityKeys),
+    /** Into `stores.account`. Later changes come by themselves. */
+    loadSecurityKeys: (options?: { force?: boolean }) => loadSecurityKeys(ME, options),
+
     startSecurityKeySetup: () => rest.post<SecurityKeySetup>(Routes.me.securityKeys, { body: {} }),
 
     /** `credential` is the answer of the key to the challenge (JSON). */
@@ -98,13 +107,20 @@ export const createMfaActions = (context: ActionContext) => {
         body: { name, ticket, credential },
       });
 
+      dispatcher.dispatch('AUTHENTICATOR_CREATE', toEvent(response));
+
       return response.backup_codes;
     },
 
-    renameSecurityKey: (keyId: string, name: string) => {
-      return rest.patch<SecurityKey>(Routes.me.securityKey(keyId), { body: { name } });
+    renameSecurityKey: async (keyId: string, name: string) => {
+      const key = await rest.patch<SecurityKey>(Routes.me.securityKey(keyId), { body: { name } });
+
+      dispatcher.dispatch('AUTHENTICATOR_UPDATE', toEvent(key));
     },
 
-    removeSecurityKey: (keyId: string) => rest.delete(Routes.me.securityKey(keyId)),
+    removeSecurityKey: async (key: SecurityKey) => {
+      await rest.delete(Routes.me.securityKey(key.id));
+      dispatcher.dispatch('AUTHENTICATOR_DELETE', toEvent(key));
+    },
   };
 };

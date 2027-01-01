@@ -122,6 +122,7 @@ export interface RawReady {
 
   country_code?: string;
   auth?: { authenticator_types?: number[] };
+  auth_session_id_hash?: string;
   notification_settings?: { flags?: number };
   guild_join_requests?: GuildJoinRequest[];
   explicit_content_scan_version?: number;

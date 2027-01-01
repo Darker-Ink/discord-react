@@ -5,10 +5,8 @@ import { createMfaActions } from './mfa';
 import { createPrivacyActions } from './privacy';
 import { createProfileActions } from './profile';
 
-export type { AuthSession } from './authSessions';
 export type { PhoneChangeReason } from './contact';
-export type { BackupCode, BackupCodeNonces, MfaAnswer, SecurityKey, SecurityKeySetup } from './mfa';
-export type { AccountStanding } from './privacy';
+export type { BackupCode, BackupCodeNonces, MfaAnswer, SecurityKeySetup } from './mfa';
 export type { AccountChanges, MemberIdentityChanges, ProfileChanges, RecentAvatar } from './profile';
 
 export const createAccountActions = (context: ActionContext) => ({

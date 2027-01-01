@@ -1,23 +1,33 @@
 import type { ActionContext } from '@core/actions/context';
-import { Routes } from '@core/constants';
+import { createLoader } from '@core/actions/createLoader';
+import { ME, Routes } from '@core/constants';
+import type { AuthSession } from '@core/types';
 
-/** A device that's logged in. */
-export interface AuthSession {
-  id_hash: string;
-  approx_last_used_time: string;
-  client_info: { os?: string | null; platform?: string | null; location?: string | null };
-}
+export const createAuthSessionActions = (context: ActionContext) => {
+  const { rest, dispatcher, stores } = context;
 
-export const createAuthSessionActions = ({ rest }: ActionContext) => ({
-  getSessions: async () => {
-    const { user_sessions: sessions } = await rest.get<{ user_sessions: AuthSession[] }>(Routes.auth.sessions);
+  const loadSessions = createLoader<AuthSession[]>(context, {
+    get: () => stores.account.getState().authSessions,
+    set: (_key, sessions) => dispatcher.dispatch('AUTH_SESSIONS_CHANGE', { sessions }),
 
-    return sessions;
-  },
+    request: async () => {
+      const { user_sessions: sessions } = await rest.get<{ user_sessions: AuthSession[] }>(Routes.auth.sessions);
 
-  logOutSessions: async (sessionIds: string[]) => {
-    if (sessionIds.length > 0) {
-      await rest.post(Routes.auth.logoutSessions, { body: { session_id_hashes: sessionIds } });
-    }
-  },
-});
+      return sessions;
+    },
+
+    maxAge: 0,
+  });
+
+  return {
+    /** The devices that are logged in, into `stores.account`. */
+    loadSessions: () => loadSessions(ME),
+
+    logOutSessions: async (sessionIds: string[]) => {
+      if (sessionIds.length > 0) {
+        await rest.post(Routes.auth.logoutSessions, { body: { session_id_hashes: sessionIds } });
+        dispatcher.dispatch('AUTH_SESSIONS_LOGGED_OUT', { sessionIds });
+      }
+    },
+  };
+};

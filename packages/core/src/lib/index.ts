@@ -5,6 +5,7 @@ export * from './chunk';
 export * from './clientError';
 export * from './editable';
 export * from './escapeRegExp';
+export * from './hasFlag';
 export * from './loadable';
 export * from './moveItem';
 export * from './names';

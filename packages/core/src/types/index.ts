@@ -1,3 +1,4 @@
+export * from './account';
 export * from './activityInstance';
 export * from './ageCheck';
 export * from './channel';

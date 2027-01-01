@@ -7,12 +7,21 @@ import type {
   LibraryEntry,
   Presence,
   Relationship,
+  SecurityKey,
   Session,
   User,
 } from '@core/types';
 
 export interface UserEvents {
   USER_UPDATE: User;
+
+  /** This login has another id now. */
+  AUTH_SESSION_CHANGE: { auth_session_id_hash?: string | null };
+
+  AUTHENTICATOR_CREATE: SecurityKey & { type: number };
+  AUTHENTICATOR_UPDATE: SecurityKey & { type: number };
+  AUTHENTICATOR_DELETE: SecurityKey & { type: number };
+
   USER_REQUIRED_ACTION_UPDATE: { required_action: string | null };
 
   /** Something about the accounts on other services changed. It doesn't say what. */

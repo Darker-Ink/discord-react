@@ -12,3 +12,5 @@ export { switchAccount } from './lib/accounts';
 export { AccountList } from './components/switcher/AccountList';
 export { useSavedAccounts } from './hooks/useSavedAccounts';
 export { connectService } from './lib/connectService';
+export { editPhone } from './lib/editPhone';
+export { resendVerificationEmail } from './lib/resendVerificationEmail';

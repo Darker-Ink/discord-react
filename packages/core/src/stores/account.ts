@@ -1,6 +1,15 @@
+import { AuthenticatorType, ReviewStatus } from '@core/constants';
 import type { Loadable } from '@core/lib';
 import type { AdDataLocks } from '@core/gateway/normalize/ready';
-import type { ConnectedAccount, Consents, DataRequest, EmailSettings } from '@core/types';
+import type {
+  AccountStanding,
+  AuthSession,
+  ConnectedAccount,
+  Consents,
+  DataRequest,
+  EmailSettings,
+  SecurityKey,
+} from '@core/types';
 import { createEventStore } from './createEventStore';
 
 /** About the user's own account. Their user is in `currentUser` and their settings are in `userSettings`. */
@@ -37,6 +46,18 @@ export interface AccountState {
 
   /** Which mails they want. Load it with `account.loadEmailSettings`. */
   emailSettings: EmailSettings | null;
+
+  /** The devices that are logged in. Load them with `account.loadSessions`. */
+  authSessions: Loadable<AuthSession[]>;
+
+  /** Which of them this one is. */
+  authSessionId: string | null;
+
+  /** Load them with `account.loadSecurityKeys`. */
+  securityKeys: Loadable<SecurityKey[]>;
+
+  /** Load it with `account.loadStanding`. */
+  standing: Loadable<AccountStanding>;
 }
 
 const NO_LOCKS: AdDataLocks = { activity: false, thirdParty: false };
@@ -55,6 +76,10 @@ const EMPTY: AccountState = {
   hasAllConsents: false,
   adDataLocks: NO_LOCKS,
   emailSettings: null,
+  authSessions: NOT_LOADED,
+  authSessionId: null,
+  securityKeys: NOT_LOADED,
+  standing: NOT_LOADED,
 };
 
 /** The address book of the user's phone. It's no account that can be shown. */
@@ -62,6 +87,18 @@ const CONTACTS = 'contacts';
 
 const withoutContacts = (connections: ConnectedAccount[]) =>
   connections.filter(({ type }) => (type as string) !== CONTACTS);
+
+const updateValue = <Value>(loadable: Loadable<Value>, update: (value: Value) => Value): Loadable<Value> => {
+  return loadable.value === undefined ? loadable : { ...loadable, value: update(loadable.value) };
+};
+
+const updateKeys = (
+  state: AccountState,
+  { type }: { type: number },
+  update: (keys: SecurityKey[]) => SecurityKey[],
+): Partial<AccountState> => {
+  return type === AuthenticatorType.SecurityKey ? { securityKeys: updateValue(state.securityKeys, update) } : {};
+};
 
 export const createAccountStore = createEventStore<AccountState>({
   initialState: EMPTY,
@@ -78,12 +115,51 @@ export const createAccountStore = createEventStore<AccountState>({
       hasAllConsents: false,
       adDataLocks: ready.adDataLocks,
       emailSettings: null,
+      authSessionId: ready.authSessionId,
     }),
 
     USER_REQUIRED_ACTION_UPDATE: (_state, { required_action: requiredAction }) => ({ requiredAction }),
     DATA_REQUEST_CHANGE: (_state, { request: dataRequest }) => ({ dataRequest }),
     CONSENTS_CHANGE: (_state, { consents }) => ({ consents, hasAllConsents: true }),
     EMAIL_SETTINGS_CHANGE: (_state, { settings: emailSettings }) => ({ emailSettings }),
+
+    AUTH_SESSIONS_CHANGE: (_state, { sessions: authSessions }) => ({ authSessions }),
+    AUTH_SESSION_CHANGE: (state, { auth_session_id_hash: id }) => ({ authSessionId: id ?? state.authSessionId }),
+
+    AUTH_SESSIONS_LOGGED_OUT: ({ authSessions }, { sessionIds }) => ({
+      authSessions: updateValue(authSessions, (sessions) =>
+        sessions.filter(({ id_hash: id }) => !sessionIds.includes(id)),
+      ),
+    }),
+
+    SECURITY_KEYS_CHANGE: (_state, { keys: securityKeys }) => ({ securityKeys }),
+
+    AUTHENTICATOR_CREATE: (state, added) => {
+      return updateKeys(state, added, (keys) => (keys.some(({ id }) => id === added.id) ? keys : [...keys, added]));
+    },
+
+    AUTHENTICATOR_UPDATE: (state, changed) => {
+      return updateKeys(state, changed, (keys) => keys.map((key) => (key.id === changed.id ? changed : key)));
+    },
+
+    AUTHENTICATOR_DELETE: (state, removed) => {
+      return updateKeys(state, removed, (keys) => keys.filter(({ id }) => id !== removed.id));
+    },
+
+    ACCOUNT_STANDING_CHANGE: (_state, { standing }) => ({ standing }),
+
+    REVIEW_REQUESTED: ({ standing }, { classificationId }) => ({
+      standing: updateValue(standing, (value) => ({
+        ...value,
+
+        classifications: value.classifications.map((classification) => {
+          return classification.id === classificationId
+            ? { ...classification, appeal_status: { status: ReviewStatus.Pending } }
+            : classification;
+        }),
+      })),
+    }),
+
     CONNECTIONS_LOADED: (_state, { connections }) => ({ connections: withoutContacts(connections) }),
 
     USER_UPDATE: (state, { authenticator_types: authenticatorTypes }) => {
