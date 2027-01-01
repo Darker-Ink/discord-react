@@ -1,4 +1,5 @@
 import { getGuildPermissions, MemberFlags, Permissions, type User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuItem } from 'discord-mana';
 import { moderationModals, updateMember } from '@/features/moderation';
 import { userModals } from '@/features/users';
@@ -61,14 +62,14 @@ export const useModerationItems = (user: User, guildId: string) => {
     member && isTimedOut(member) ? (
       <MenuItem
         id="remove-timeout"
-        label={`Remove Timeout From ${username}`}
+        label={intl.formatToPlainString(t.ENABLE_GUILD_COMMUNICATION_FOR_USER, { user: username })}
         color="danger"
         action={() => void moderationModals.removeTimeout.open({ guildId, user, until: until! })}
       />
     ) : (
       <MenuItem
         id="timeout"
-        label={`Timeout ${username}`}
+        label={intl.formatToPlainString(t.DISABLE_GUILD_COMMUNICATION_FOR_USER, { user: username })}
         color="danger"
         action={() => void moderationModals.timeout.open({ guildId, users: [{ ...user, nick: member?.nick }] })}
       />
@@ -77,12 +78,12 @@ export const useModerationItems = (user: User, guildId: string) => {
   return {
     // Changing how the user looks in a server is in the settings, which don't have it yet.
     nickname: isSelf ? (
-      <MenuItem id="change-nickname" label="Edit Per-server Profile" />
+      <MenuItem id="change-nickname" label={intl.string(t.CHANGE_IDENTITY)} />
     ) : (
       canChangeNickname && (
         <MenuItem
           id="change-nickname"
-          label="Change Nickname"
+          label={intl.string(t.CHANGE_NICKNAME)}
           action={() => {
             const target = { ...user, nick: member?.nick };
 
@@ -95,12 +96,12 @@ export const useModerationItems = (user: User, guildId: string) => {
     roles: member && renderRolesItem(guild, member),
 
     // The mod view doesn't exist yet.
-    modView: canOpenModView && <MenuItem id="mod-view" label="Open in Mod View" />,
+    modView: canOpenModView && <MenuItem id="mod-view" label={intl.string(t.GUILD_MEMBER_MOD_VIEW_TITLE)} />,
 
     verify: canVerify && (
       <MenuItem
         id="verify"
-        label={isVerified ? 'Unverify Member' : 'Verify Member'}
+        label={intl.string(isVerified ? t.MANUALLY_UNVERIFY_MEMBER : t.MANUALLY_VERIFY_MEMBER)}
         action={() => void updateMember(guildId, targetId, { flags: flags ^ MemberFlags.BypassesVerification })}
       />
     ),
@@ -110,7 +111,7 @@ export const useModerationItems = (user: User, guildId: string) => {
     kick: !isSelf && canManage(Permissions.KickMembers) && (
       <MenuItem
         id="kick"
-        label={`Kick ${username}`}
+        label={intl.formatToPlainString(t.KICK_USER, { user: username })}
         color="danger"
         action={() => void moderationModals.kick.open({ guildId, users: [user] })}
       />
@@ -119,7 +120,7 @@ export const useModerationItems = (user: User, guildId: string) => {
     ban: !isSelf && !user.bot && canManage(Permissions.BanMembers) && (
       <MenuItem
         id="ban"
-        label={`Ban ${username}`}
+        label={intl.formatToPlainString(t.BAN_USER, { user: username })}
         color="danger"
         action={() => void moderationModals.ban.open({ guildId, users: [user] })}
       />

@@ -1,4 +1,5 @@
 import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
@@ -33,15 +34,15 @@ const useConversationItems = (channel: Channel) => {
       <MenuGroup key="read">
         <MenuItem
           id="mark-read"
-          label="Mark As Read"
+          label={intl.string(t.MARK_AS_READ)}
           disabled={!isUnread}
           action={() => void client.readStates.markRead(id)}
         />
       </MenuGroup>,
 
       <MenuGroup key="lists">
-        <MenuItem id="pin" label="Pin" iconLeft={PinIcon} />
-        <MenuItem id="favorite" label="Add to Favorites" iconLeft={StarIcon} />
+        <MenuItem id="pin" label={intl.string(t.PIN)} iconLeft={PinIcon} />
+        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
       </MenuGroup>,
     ],
 
@@ -51,7 +52,7 @@ const useConversationItems = (channel: Channel) => {
       onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
     }),
 
-    copyId: useCopyIdItem('Copy Channel ID', id),
+    copyId: useCopyIdItem(intl.string(t.COPY_ID_CHANNEL), id),
   };
 };
 
@@ -60,10 +61,15 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
-  const copyUserId = useCopyIdItem('Copy User ID', user.id);
+  const copyUserId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
 
   return (
-    <Menu navId="user-context" aria-label="User Settings Actions" onClose={onClose} onSelect={undefined}>
+    <Menu
+      navId="user-context"
+      aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={undefined}
+    >
       {top}
 
       <MenuGroup>
@@ -71,7 +77,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
         {person.call}
         {person.note}
         {relationship.friendNickname}
-        <MenuItem id="close-dm" label="Close DM" action={() => void leaveConversation(channel)} />
+        <MenuItem id="close-dm" label={intl.string(t.CLOSE_DM)} action={() => void leaveConversation(channel)} />
       </MenuGroup>
 
       <MenuGroup>
@@ -97,12 +103,23 @@ const GroupMenu = ({ channel, onClose }: MenuProps) => {
   const isOwner = useCurrentUser()?.id === channel.owner_id;
 
   return (
-    <Menu navId="gdm-context" aria-label="Channel Actions" onClose={onClose} onSelect={undefined}>
+    <Menu
+      navId="gdm-context"
+      aria-label={intl.string(t.CHANNEL_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={undefined}
+    >
       {top}
 
       <MenuGroup>
-        {isOwner && <MenuItem id="instant-invites" label="Invites" action={() => void openInviteList(channel)} />}
-        <MenuItem id="edit-gdm" label="Edit Group" action={() => void openEditGroup(channel)} />
+        {isOwner && (
+          <MenuItem
+            id="instant-invites"
+            label={intl.string(t.INSTANT_INVITES)}
+            action={() => void openInviteList(channel)}
+          />
+        )}
+        <MenuItem id="edit-gdm" label={intl.string(t.EDIT_GDM)} action={() => void openEditGroup(channel)} />
       </MenuGroup>
 
       <MenuGroup>{mute}</MenuGroup>
@@ -110,7 +127,7 @@ const GroupMenu = ({ channel, onClose }: MenuProps) => {
       <MenuGroup>
         <MenuItem
           id="leave-channel"
-          label="Leave Group"
+          label={intl.string(t.LEAVE_GROUP_DM)}
           color="danger"
           action={() => void leaveConversation(channel)}
         />

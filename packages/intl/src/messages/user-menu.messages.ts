@@ -1,0 +1,36 @@
+import { defineMessages } from '@discord/intl';
+
+export const meta = { translationsPath: './user-menu' };
+
+export default defineMessages({
+  ADD_FRIEND_BUTTON_AFTER: 'Friend Request Sent',
+  ADD_FRIEND_NICKNAME: 'Add Friend Nickname',
+  ADD_NOTE: 'Add Note',
+  APPLICATION_COMMAND_NO_COMMANDS: 'No Commands Available',
+  APPS: 'Apps',
+  BAN_USER: 'Ban {user}',
+  CHANGE_DM_OWNER: 'Make Group Owner',
+  CHANGE_FRIEND_NICKNAME: 'Change Friend Nickname',
+  CHANGE_IDENTITY: 'Edit Per-server Profile',
+  CLOSE_DM: 'Close DM',
+  COPY_ID_CHANNEL: 'Copy Channel ID',
+  DISABLE_GUILD_COMMUNICATION_FOR_USER: 'Timeout {user}',
+  EDIT_NOTE: 'Edit Note',
+  ENABLE_GUILD_COMMUNICATION_FOR_USER: 'Remove Timeout From {user}',
+  FAVORITES_GUILD_ADD_TO_FAVORITES: 'Add to Favorites',
+  GUILD_MEMBER_MOD_VIEW_TITLE: 'Open in Mod View',
+  INSTANT_INVITES: 'Invites',
+  KICK_USER: 'Kick {user}',
+  LEAVE_GROUP_DM: 'Leave Group',
+  LOADING_NOTE: 'Loading Note',
+  MANUALLY_UNVERIFY_MEMBER: 'Unverify Member',
+  MANUALLY_VERIFY_MEMBER: 'Verify Member',
+  MENTION: 'Mention',
+  NOTE_PRIVATE_DISCLAIMER: 'Only visible to you',
+  PIN: 'Pin',
+  PROFILE: 'Profile',
+  REMOVE_FROM_GROUP: 'Remove From Group',
+  START_A_CALL: 'Start a Call',
+  USER_ACTIONS_MENU_LABEL: 'User Settings Actions',
+  USER_POPOUT_MESSAGE: 'Message',
+});

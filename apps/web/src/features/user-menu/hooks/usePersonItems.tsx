@@ -1,4 +1,5 @@
 import { ChannelType, isBlocked, type User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuItem } from 'discord-mana';
 import { useNote, openFullProfile } from '@/features/user-profile';
 import { openConversation } from '@/features/dms';
@@ -7,10 +8,10 @@ import { useCurrentUser } from '@/shared/hooks/useEntities';
 
 const getNoteLabel = (note: string | undefined) => {
   if (note === undefined) {
-    return 'Loading Note';
+    return t.LOADING_NOTE;
   }
 
-  return note ? 'Edit Note' : 'Add Note';
+  return note ? t.EDIT_NOTE : t.ADD_NOTE;
 };
 
 /** What can be done with someone everywhere. Menus read their children, so these can't be components. */
@@ -26,20 +27,28 @@ export const usePersonItems = (user: User, guildId: string | null) => {
   });
 
   return {
-    profile: <MenuItem id="user-profile" label="Profile" action={() => openFullProfile(user, guildId)} />,
+    profile: (
+      <MenuItem id="user-profile" label={intl.string(t.PROFILE)} action={() => openFullProfile(user, guildId)} />
+    ),
 
-    message: !isSelf && <MenuItem id="message-user" label="Message" action={() => void openConversation(user.id)} />,
+    message: !isSelf && (
+      <MenuItem
+        id="message-user"
+        label={intl.string(t.USER_POPOUT_MESSAGE)}
+        action={() => void openConversation(user.id)}
+      />
+    ),
 
     // Calls don't exist yet. Discord only offers them where there's a DM already.
     call: !isSelf && !user.bot && hasConversation && (
-      <MenuItem id="call" label="Start a Call" disabled={isUserBlocked} />
+      <MenuItem id="call" label={intl.string(t.START_A_CALL)} disabled={isUserBlocked} />
     ),
 
     note: !isSelf && (
       <MenuItem
         id="note"
-        label={getNoteLabel(note)}
-        subtext="Only visible to you"
+        label={intl.string(getNoteLabel(note))}
+        subtext={intl.string(t.NOTE_PRIVATE_DISCLAIMER)}
         action={() => openFullProfile(user, guildId, { focusesNote: true })}
       />
     ),

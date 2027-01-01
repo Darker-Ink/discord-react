@@ -1,4 +1,5 @@
 import { getSortedRoles, Permissions, type Guild, type Member, type Role } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuCheckboxItem, MenuItem } from 'discord-mana';
 import { updateMember } from '@/features/moderation';
 import { client } from '@/shared/lib/client';
@@ -43,7 +44,7 @@ export const renderRolesItem = (guild: Guild, member: Member) => {
 
   return (
     items.length > 0 && (
-      <MenuItem id="roles" label={items.length === 1 ? 'Role' : 'Roles'}>
+      <MenuItem id="roles" label={intl.formatToPlainString(t.ROLES_LIST, { numRoles: items.length })}>
         {items}
       </MenuItem>
     )

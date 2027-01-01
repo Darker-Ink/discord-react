@@ -1,4 +1,5 @@
 import type { User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuItem } from 'discord-mana';
 import { canInsertInto, insertIntoEditor } from '@/features/composer';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
@@ -15,7 +16,7 @@ export const useMentionItem = (user: User) => {
   return (
     <MenuItem
       id="mention"
-      label="Mention"
+      label={intl.string(t.MENTION)}
       action={() => insertIntoEditor(channelId, `@${getUserTag(user)}`, `<@${user.id}>`)}
     />
   );

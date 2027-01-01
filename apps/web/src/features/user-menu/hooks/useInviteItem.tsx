@@ -1,4 +1,5 @@
 import { isBlockedOrIgnored, Permissions, type Guild, type User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuItem } from 'discord-mana';
 import { useState } from 'react';
 import { useOrderedGuilds } from '@/features/guild-list';
@@ -30,10 +31,10 @@ export const useInviteItem = (user: User, guildId: string | null) => {
   };
 
   return (
-    <MenuItem id="invite-to-server" label="Invite to Server">
+    <MenuItem id="invite-to-server" label={intl.string(t.INVITE_TO_SERVER)}>
       {options.map((guild) =>
         sentIds.includes(guild.id) ? (
-          <MenuItem key={guild.id} id={guild.id} label="Invite Sent" disabled />
+          <MenuItem key={guild.id} id={guild.id} label={intl.string(t.INVITE_SENT)} disabled />
         ) : (
           <MenuItem key={guild.id} id={guild.id} label={guild.name} action={() => invite(guild)} />
         ),

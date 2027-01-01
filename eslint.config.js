@@ -8,9 +8,9 @@ import { spacing } from './eslint/spacing.js';
 
 /** Folders that only have translated text. The rest is being moved over, and this becomes all of `apps/web`. */
 const TRANSLATED = [
-  'features/account-panel/**',
   'app/layout/**',
   'app/screens/**',
+  'features/account-panel/**',
   'features/auth/**',
   'features/chat/**',
   'features/language/**',
@@ -20,6 +20,7 @@ const TRANSLATED = [
   'features/settings/**',
   'features/themes/**',
   'features/threads/**',
+  'features/user-menu/**',
 ];
 
 const CLIMBING_IMPORTS = {
