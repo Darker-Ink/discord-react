@@ -45,6 +45,13 @@ export const canBePrivate = (type: ChannelType) => {
   return type !== ChannelType.GuildAnnouncement && type !== ChannelType.GuildStageVoice;
 };
 
+/** Next to the name of a new channel. Discord only shows the lock for text and voice channels there. */
+export const getNewChannelIcon = (type: ChannelType, isPrivate = false) => {
+  const hasLock = type === ChannelType.GuildText || type === ChannelType.GuildVoice;
+
+  return getChannelTypeIcon(type, { isPrivate: isPrivate && hasLock });
+};
+
 /** Not every server can have every type. */
 export const canCreateType = (type: CreatableChannelType, guild: GuildInfo, member: OwnMember) => {
   switch (type) {

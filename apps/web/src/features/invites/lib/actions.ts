@@ -21,13 +21,13 @@ interface NewInvite {
   settings: InviteSettings;
   target?: InviteTarget;
 
-  /** Discord gives this one back when it still works. */
+  /** Discord gives this one back when it still works. Null when there is none yet, and left out for a link that has to be new. */
   code?: string | null;
 }
 
 export const createInvite = ({ channelId, settings, target, code }: NewInvite) => {
   return client.invites.create(channelId, {
-    code: code ?? null,
+    code,
     maxAge: settings.maxAge,
     maxUses: settings.maxUses,
     isTemporary: settings.isTemporary,

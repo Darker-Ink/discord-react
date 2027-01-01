@@ -2,7 +2,7 @@ import { intl, t } from '@discord-react/intl';
 import { useMemo } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { Text, type ModalRenderProps } from 'discord-mana';
-import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';
+import { getNewChannelIcon } from '@/features/channels/lib/channelTypes';
 import { AudienceModal, createAudience, type PickableRole } from '@/shared/components/AudienceModal';
 import type { Person } from '@/shared/lib/names';
 import type { NewChannelState } from '@/features/channels/hooks/useNewChannel';
@@ -57,7 +57,7 @@ export const ChannelMembersStep = ({
     <AudienceModal
       {...props}
       title={intl.string(isStage ? t.CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE : t.CHANNEL_PERMISSIONS_ADD_MEMBERS_TITLE)}
-      subtitle={{ text: name, leadingIcon: isCategory ? undefined : getChannelTypeIcon(type, { isPrivate }) }}
+      subtitle={{ text: name, leadingIcon: isCategory ? undefined : getNewChannelIcon(type, isPrivate) }}
       audience={pickable}
       selected={audience}
       onChange={setAudience}

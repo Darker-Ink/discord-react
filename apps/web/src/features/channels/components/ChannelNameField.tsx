@@ -2,7 +2,7 @@ import { intl, t } from '@discord-react/intl';
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { EmojiIntention, TextInput } from 'discord-mana';
-import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';
+import { getNewChannelIcon } from '@/features/channels/lib/channelTypes';
 import { EmojiButton } from '@/shared/components/EmojiButton';
 import { formatChannelName } from '@/shared/lib/channels';
 import styles from './ChannelNameField.module.css';
@@ -91,7 +91,7 @@ export const ChannelNameField = ({
       maxLength={MAX_CHANNEL_NAME_LENGTH}
       value={value}
       onChange={(typed) => change(typed, inputRef.current?.selectionStart ?? typed.length)}
-      leading={isCategory ? undefined : getChannelTypeIcon(type, { isPrivate })}
+      leading={isCategory ? undefined : getNewChannelIcon(type, isPrivate)}
       trailing={
         hideEmojiButton
           ? undefined
