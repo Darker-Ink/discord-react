@@ -1,5 +1,5 @@
 import { ChannelOverrideFlags, GuildFeature, GuildSettingsFlags } from '@core/constants';
-import { isThread } from '@core/lib';
+import { isThread, sortChannels } from '@core/lib';
 import type { Channel, Guild, GuildSettings } from '@core/types';
 import { getOverride } from './muted';
 
@@ -24,6 +24,16 @@ export const isOptedIn = (channel: Channel, settings: GuildSettings | undefined)
   });
 };
 
+/** Pinned to the top of the channel list, or of the DMs. */
 export const isFavorited = (channelId: string, settings: GuildSettings | undefined) => {
   return Boolean((getOverride(settings, channelId)?.flags ?? 0) & ChannelOverrideFlags.Favorited);
 };
+
+/**
+ * Takes the channels that the user pinned out of the others. Discord shows them above the first category, and not in
+ * their own one.
+ */
+export const splitPinnedChannels = (channels: Channel[], settings: GuildSettings | undefined) => ({
+  pinned: sortChannels(channels.filter(({ id }) => isFavorited(id, settings))),
+  others: channels.filter(({ id }) => !isFavorited(id, settings)),
+});

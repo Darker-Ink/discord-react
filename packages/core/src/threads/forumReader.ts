@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { ForumSortOrder, ForumTagMatch } from '@core/constants';
-import { compareSnowflakes, isActiveThread, isPinnedPost, isThread } from '@core/lib';
+import { compareSnowflakes, getAutoArchiveTime, isActiveThread, isPinnedPost, isThread } from '@core/lib';
 import type { ArchivedThreadsState } from '@core/stores/archivedThreads';
 import type { ChannelsState } from '@core/stores/channels';
 import type { ForumPostsState } from '@core/stores/forumPosts';
@@ -69,6 +69,32 @@ export const createForumReader = (
       });
 
       return sortPosts(archived, filter.sortOrder, getLatestId);
+    },
+
+    /**
+     * Whether a thread that the user joined is in the channel list. It goes when nothing happened in it for as long as
+     * it takes to close it, which Discord only does later.
+     */
+    isRelevantThread: (thread: Channel) => {
+      const readState = getReadState(thread.id);
+
+      return (
+        thread.member !== undefined &&
+        isActiveThread(thread) &&
+        (isPinnedPost(thread) ||
+          (readState?.mentionCount ?? 0) > 0 ||
+          unreads.hasNewMessages(thread, readState) ||
+          getAutoArchiveTime(thread, readState?.latestId) > Date.now())
+      );
+    },
+
+    /** How many posts of a forum the user didn't open yet, for the channel list. */
+    countNewPosts: (forumId: string) => {
+      const seenId = getReadState(forumId)?.lastReadId;
+
+      return getThreads(forumId).filter(
+        (post) => !post.member && unreads.isNewPost(post, getReadState(post.id), seenId),
+      ).length;
     },
 
     /** Whether a post was made since the user last looked at the forum, and they didn't open it yet. */

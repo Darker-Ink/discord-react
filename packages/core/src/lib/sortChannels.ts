@@ -18,11 +18,16 @@ const compareChannels = (a: Channel, b: Channel) => {
   return Number(isVocal(a)) - Number(isVocal(b)) || comparePositions(a, b);
 };
 
+/** In the order of the channel list, without categories and threads. */
+export const sortChannels = (channels: Channel[]) => {
+  return channels.filter((channel) => !isCategory(channel) && !isThread(channel)).sort(compareChannels);
+};
+
 /** The channels of a server in the order of the channel list. Empty categories are in it too. */
 export const groupChannels = (channels: Channel[]): ChannelGroup[] => {
   const categories = channels.filter(isCategory).sort(comparePositions);
   const categoryIds = new Set(categories.map(({ id }) => id));
-  const others = channels.filter((channel) => !isCategory(channel) && !isThread(channel)).sort(compareChannels);
+  const others = sortChannels(channels);
 
   const byCategory = Map.groupBy(others, ({ parent_id: id }) => (id && categoryIds.has(id) ? id : null));
 
