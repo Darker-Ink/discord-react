@@ -1,5 +1,6 @@
 import type { Message } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { messages } from '@discord/settings';
 import {
   AccessibilityPreferencesContext,
   ArrowAngleLeftUpIcon,
@@ -118,6 +119,7 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
   const { hasOpenPopout } = useMessageHoverBar();
   const isShiftPressed = useShiftKey();
+  const hasQuickReactions = messages.use('quickReactions');
   const quickReactions = useQuickReactions(QUICK_REACTIONS);
   const thread = useMessageThread(message);
   const { onOpenThread } = useMessageActions();
@@ -129,7 +131,7 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
     <>
       {isExpanded && <ExtraButtons message={message} />}
 
-      {canReact && !isExpanded && (
+      {canReact && !isExpanded && hasQuickReactions && (
         <>
           <HoverBarQuickReactions
             emojis={quickReactions}

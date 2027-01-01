@@ -1,5 +1,6 @@
 import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { messages } from '@discord/settings';
 import { NewUserIcon, Tooltip } from 'discord-mana';
 import { isNewMember } from '@/features/messages/lib/isNewMember';
 import { useMember } from '@/shared/hooks/useEntities';
@@ -12,9 +13,10 @@ interface NewMemberBadgeProps {
 
 /** After the name of someone who joined this week. */
 export const NewMemberBadge = ({ user, guildId }: NewMemberBadgeProps) => {
+  const isShown = messages.use('newMemberBadges');
   const member = useMember(guildId, user.id);
 
-  if (!guildId || !member || user.bot || !isNewMember(guildId, member)) {
+  if (!isShown || !guildId || !member || user.bot || !isNewMember(guildId, member)) {
     return null;
   }
 
