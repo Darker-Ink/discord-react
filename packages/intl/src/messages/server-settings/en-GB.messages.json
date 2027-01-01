@@ -1,6 +1,7 @@
 {
   "BANS_NO_USERS_BANNED": "You haven’t banned anybody...\nbut if and when you must, do not hesitate!",
   "BANS_SEARCH_PLACEHOLDER_NEW": "Search Bans by User ID or Username",
+  "CHANGE_VANITY_URL_ERROR": "Custom Invite Link could not be changed because it contains invalid characters, was too short or is already taken.\nCustom Invite Links can only contain letters, numbers or dashes.",
   "DISABLE_INTEGRATION_TWITCH_BODY": "Disabling sync will perform the selected expired sub behaviour as if all subs have expired.",
   "DISABLE_INTEGRATION_TWITCH_BODY_BLOCKED_BY_KICK_PERMISSIONS": "Disabling sync will perform the kick expired sub behaviour as if all subs have expired, but you do not have kick permissions in this server.",
   "DISABLE_INTEGRATION_YOUTUBE_BODY": "Disabling sync will perform the selected expired membership behaviour as if all members have expired.",
@@ -57,6 +58,7 @@
   "GUILD_SETTINGS_SAFETY_MFA_BODY": "Moderators must have two-factor authentication enabled to ban, kick or time-out members and delete messages.",
   "GUILD_SETTINGS_SAFETY_SPAM_DM_NON_FRIENDS_DESCRIPTION": "Filter DMs from unknown users to the Message Requests Inbox. Members must approve the request before they are able to respond.",
   "GUILD_SETTINGS_SAFETY_SPAM_SUSPICIOUS_DMS_DESCRIPTION": "Send suspicious DMs to a separate Spam Inbox. Members can send a scam report or move it back to their Inbox.",
+  "GUILD_SETTINGS_SPLASH_DESCRIPTION": "This image will display in server invite embeds, invite in browser and invite confirmation modal.",
   "GUILD_SETTINGS_TAGS_CHANGE_CLEAR_WARNING": "Updating your Server Tag will require all your members to manually reapply the tag to their profile. We do this to prevent abuse. [Learn more]({articleUrl})",
   "GUILD_SETTINGS_TAGS_CHOOSE_BADGE_DESCRIPTION": "Changing just the badge won’t remove the Server Tag from members.",
   "GUILD_SETTINGS_TAGS_CHOOSE_COLOR_TITLE": "Choose Colour",
@@ -106,9 +108,11 @@
   "SERVER_DISCOVERY_SUGGESTED_TAG_FOOTBALL": "american-football",
   "SERVER_DISCOVERY_SUGGESTED_TAG_SOCCER": "football",
   "SERVER_DISCOVERY_TAGS_INPUT_SUBLABEL": "In Server Discovery, you can search by name, description and tags. You can add up to 10.",
+  "SET_VANITY_URL_ERROR_MESSAGE_REQUIREMENTS_NOT_MET": "Custom invite link requires Server boosting level 3, or being a partnered, verified, HypeSquad event server",
   "TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED": "Partnered or Verified servers must reach out to the [Community team]({ticketUrl}) for ownership transfer requests. However, our Partner and Verified Server Programmes are currently paused and not able to handle any requests.",
   "TRANSFER_OWNERSHIP_SERVER_SUBSCRIPTION_GUILD": "You are transferring a server with Server Monetisation enabled. Please also read our [Support Article]({server_subscription_owner_transfer_article}).",
   "USER_SETTINGS_PROFILE_CUSTOM_COLORS": "Custom Colours",
+  "VANITY_URL_SETTING_DESCRIPTION": "Bring others to your server easily with your own customised invite link. Heads up, though: anyone with the link can join and you’ll need at least one text channel that is open to all server members. [Learn more.]({helpCenterArticle})",
   "VIEW_AS_ROLE": "View Server as Role",
   "WEBHOOK_ERROR_CREATING_WEBHOOK_RATE_LIMIT": "You’re creating webhooks too quickly! Slow down.",
   "WEBHOOK_ERROR_DELETING_WEBHOOK_RATE_LIMIT": "You’re deleting webhooks too quickly! Slow down."

@@ -5,6 +5,7 @@ import { changeTrigger } from '@/features/server-settings/pages/automod/lib/rule
 import { isCommunity, type AutoModRule } from '@/features/server-settings/pages/automod/lib/ruleTypes';
 import { MAX_MENTIONS } from '@/features/server-settings/pages/automod/lib/validateRule';
 import { NumberStepper } from '@/shared/components/NumberStepper';
+import styles from './MentionLimits.module.css';
 import { CheckboxRow, RuleOption } from './RuleOption';
 
 export const MentionLimits = ({ rule: { trigger_metadata: metadata } }: { rule: AutoModRule }) => {
@@ -19,6 +20,7 @@ export const MentionLimits = ({ rule: { trigger_metadata: metadata } }: { rule: 
         isSpacedOut
         control={
           <NumberStepper
+            className={styles.limit}
             value={metadata.mention_total_limit ?? 1}
             min={1}
             max={MAX_MENTIONS}

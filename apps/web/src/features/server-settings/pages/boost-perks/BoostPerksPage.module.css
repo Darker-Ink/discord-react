@@ -1,0 +1,12 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.divider {
+  align-self: stretch;
+  height: 1px;
+  background-color: var(--border-strong);
+}

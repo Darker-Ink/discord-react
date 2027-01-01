@@ -7,6 +7,9 @@ import { autoModChanges, autoModInSafetyChanges } from '@/features/server-settin
 import { AutoModPage } from '@/features/server-settings/pages/automod/AutoModPage';
 import { closeRule } from '@/features/server-settings/pages/automod/lib/ruleEditor';
 import { BansPage } from '@/features/server-settings/pages/bans/BansPage';
+import { boostPerksChanges } from '@/features/server-settings/pages/boost-perks/BoostPerksBar';
+import { BoostPerksPage } from '@/features/server-settings/pages/boost-perks/BoostPerksPage';
+import { boostPerksDraft, vanityUrlDraft } from '@/features/server-settings/pages/boost-perks/lib/boostPerksValues';
 import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
 import { engagementChanges } from '@/features/server-settings/pages/engagement/EngagementBar';
@@ -38,6 +41,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   profile: { Component: ProfilePage, layout: 'full', unsavedChanges: profileChanges },
   tag: { Component: TagPage, unsavedChanges: tagChanges },
   engagement: { Component: EngagementPage, unsavedChanges: engagementChanges },
+  'boost-perks': { Component: BoostPerksPage, unsavedChanges: boostPerksChanges },
   emoji: { Component: EmojiPage },
   stickers: { Component: StickersPage },
   soundboard: { Component: SoundboardPage },
@@ -61,6 +65,8 @@ export const resetDrafts = () => {
   templateDraft.reset();
   accessDraft.reset();
   tagDraft.reset();
+  boostPerksDraft.reset();
+  vanityUrlDraft.reset();
   resetIntegrations();
   closeRule();
 };

@@ -14,8 +14,12 @@ export default defineMessages({
   BAN_MEMBERS: 'Ban Members',
   CHANGE: 'Change',
   CHANGE_AVATAR: 'Change\nAvatar',
+  CHANGE_SPLASH: 'Change Background',
+  CHANGE_VANITY_URL_ERROR:
+    'Custom Invite Link could not be changed because it contains invalid characters, was too short, or is already taken.\nCustom Invite Links can only contain letters, numbers, or dashes.',
   CHANNEL: 'Channel',
   CHANNEL_SELECT: 'Select a Channel',
+  CLICK_TO_LEARN_MORE: 'Click to learn more',
   CLIPS_CROP_END: 'Crop End',
   CLIPS_CROP_START: 'Crop Start',
   COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES:
@@ -139,6 +143,7 @@ export default defineMessages({
     'If a channel is selected then an invite link will be generated with the widget,\notherwise only online members and voice channels will be provided.',
   FORM_HELP_NSFW_SERVER:
     'Users will need to confirm they are over the legal age to view the content in this server [Learn more.]({helpArticleLink})',
+  FORM_HELP_SERVER_BANNER: 'This image will display at the top of your channels list.',
   FORM_HELP_SYSTEM_CHANNEL_GUILD_REMINDERS: 'Send helpful tips for server setup.',
   FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGES: 'Send a random welcome message when someone joins this server.',
   FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGE_REPLIES: 'Prompt members to reply to welcome messages with a sticker.',
@@ -164,6 +169,7 @@ export default defineMessages({
   FORM_LABEL_NSFW_SERVER: 'Age-Restricted Server',
   FORM_LABEL_ONLY_MENTIONS_PLAIN: 'Only @mentions',
   FORM_LABEL_PREMADE_WIDGET: 'Premade Widget',
+  FORM_LABEL_SERVER_BANNER: 'Server Banner Background',
   FORM_LABEL_SERVER_ID: 'Server ID',
   FORM_LABEL_SERVER_LANGUAGE: 'Server Primary Language',
   FORM_LABEL_SUB_EXPIRE_BEHAVIOR: 'Expired Sub Behavior',
@@ -307,6 +313,8 @@ export default defineMessages({
   GUILD_SETTINGS_AUTOMOD_MEMBER_CATEGORY_TITLE: 'Members',
   GUILD_SETTINGS_AUTOMOD_MESSAGE_FILTER_DESCRIPTION:
     'Give your mods a break while keeping your server safe! Set up filters to moderate content and automate a custom response when they’re found, and AutoMod will make it happen.',
+  GUILD_SETTINGS_BANNER_RECOMMEND:
+    'The recommended minimum size is 960x540 and recommended aspect ratio is 16:9. [Learn more]({articleURL}).',
   GUILD_SETTINGS_COMMUNITY_DISABLE_PUBLIC_CONFIRM_DEFAULT_TITLE: 'Are you sure?',
   GUILD_SETTINGS_COMMUNITY_ENABLE_COMMUNITY: 'Enable Community',
   GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_HELP:
@@ -417,6 +425,10 @@ export default defineMessages({
   GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER: '#rules might be Rules',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD: '4. Upload a custom thumbnail',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER: '72x72 minimum. 1:1 aspect ratio. PNG, JPG',
+  GUILD_SETTINGS_PREMIUM_PROGRESS_BAR_DESCRIPTION_V2:
+    'Servers with the Boost progress bar enabled get more Boosts. This progress bar will display in your channel list, attached to your server name (or server banner if you have one set).',
+  GUILD_SETTINGS_PREMIUM_PROGRESS_BAR_IMG_ALT: 'Boost progress bar example',
+  GUILD_SETTINGS_PREMIUM_PROGRESS_BAR_TITLE: 'Show Boost progress bar',
   GUILD_SETTINGS_PROFILE_DESCRIPTION:
     'Customize how your server appears in invite links and, if enabled, in Server Discovery and Announcement Channel messages',
   GUILD_SETTINGS_REQ_MFA_BODY:
@@ -470,9 +482,14 @@ export default defineMessages({
   GUILD_SETTINGS_SECTION_TITLE_APPS: 'Apps',
   GUILD_SETTINGS_SECTION_TITLE_EXPRESSION: 'Expression',
   GUILD_SETTINGS_SECTION_TITLE_PEOPLE: 'People',
+  GUILD_SETTINGS_SERVER_INVITE_BACKGROUND: 'Server Invite Background',
   GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY:
     'Are you sure you want to delete **{soundName}**? This action cannot be undone.',
   GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE: "Delete '{soundName}'",
+  GUILD_SETTINGS_SPLASH_DESCRIPTION:
+    'This image will display when your server invite is viewed in a browser, as well as in invite confirmation screens and Server Onboarding.',
+  GUILD_SETTINGS_SPLASH_RECOMMEND:
+    'The recommended minimum size is 1920x1080 and recommended aspect ratio is 16:9. [Learn more]({articleURL})',
   GUILD_SETTINGS_TAGS_BADGE_BEE_LABEL: 'Bee badge',
   GUILD_SETTINGS_TAGS_BADGE_BLOSSOM_LABEL: 'Blossom badge',
   GUILD_SETTINGS_TAGS_BADGE_BUNNY_LABEL: 'Bunny badge',
@@ -740,6 +757,7 @@ export default defineMessages({
   INTEGRATION_CREATED_USER_DATE: 'Created on {timestamp, date, medium} by {user}',
   INTEGRATION_MISSING_KICK_PERMISSIONS: 'You do not have permission to kick members from this server.',
   INTEGRATION_MISSING_KICK_PERMISSIONS_SHORT: 'Missing kick permissions!',
+  INVITE_URL: 'Invite URL',
   JOIN_RULES_APPLICATION_BODY:
     "Add questions to your application. People don't join your server until you approve their application. You'll have the option to DM applicants before approving or denying them.",
   JOIN_RULES_APPLICATION_EXAMPLES: 'Example questions',
@@ -840,10 +858,14 @@ export default defineMessages({
     'When adding {thresholdCount, number} or more answers to a question, we show them to members as dropdown options without descriptions.',
   ONBOARDING_PROMPT_THRESHOLD_ALERT_TITLE: 'Changing answers to a dropdown',
   OPTIONAL: 'Optional',
+  PREMIUM_GUILD_INCLUDED: 'Included in Boosting',
+  PREMIUM_GUILD_TIER_1_SHORT: 'LVL 1',
+  PREMIUM_GUILD_TIER_3_SHORT: 'LVL 3',
   PREMIUM_GUILD_UNLOCK_WTH_BOOSTING_CTA: 'Unlock with Boosting',
   PUBLIC_GUILD_POLICY_ACCEPT: 'I agree and understand',
   PUBLIC_GUILD_POLICY_TITLE: 'Follow the rules',
   REMOVE_SYNCED_ROLE: 'Remove Role',
+  REMOVE_VANITY_URL: 'Remove Custom Invite Link',
   ROLE_EDIT_CONNECTIONS_CONTROLS_ADD_CONNECTION: 'Add requirement',
   ROLE_EDIT_CONNECTIONS_CONTROLS_AGE_COUNT:
     'Account must be at least {count, plural, one {**#** day} other {**#** days}} old',
@@ -1029,6 +1051,14 @@ export default defineMessages({
   SERVER_DISCOVERY_TAGS_INPUT_SUBLABEL:
     'In Server Discovery, you can search by name, description, and tags. You can add up to 10.',
   SERVER_LANGUAGE_ENGLISH: 'English',
+  SET_VANITY_URL_ERROR_MESSAGE_INVALID_ACCESS: 'Your server does not have access to this feature.',
+  SET_VANITY_URL_ERROR_MESSAGE_INVALID_PERMISSIONS: 'You do not have access to this feature.',
+  SET_VANITY_URL_ERROR_MESSAGE_REQUIRED_FOR_PUBLISHED_GUILDS:
+    'You cannot clear your custom invite URL while your server web page is published.',
+  SET_VANITY_URL_ERROR_MESSAGE_REQUIREMENTS_NOT_MET:
+    'Custom Invite Link requires Server Boosting Level 3, or being a partnered, verified, HypeSquad event server',
+  SET_VANITY_URL_ERROR_MESSAGE_UNKNOWN_CHANNEL:
+    'You need to set a text channel that is accessible to all members before setting a Custom Invite Link.',
   SOUNDBOARD_ERROR_INVALID_FILE_TYPE: 'Invalid audio file type. {fileType} is not supported.',
   SOUNDBOARD_ERROR_UNPLAYABLE_FILE: 'This audio file could not be read. It may be corrupt or use an unsupported codec.',
   SOUNDBOARD_MODAL_AUDIO_STATE_UPLOADING: 'Uploading Sound...',
@@ -1063,9 +1093,15 @@ export default defineMessages({
   TRANSFER_OWNERSHIP_TO_USER_WITH_AKA_V2:
     'This will transfer ownership of $[](GuildHook) to **{user}**, $[](AKAHook). This cannot be undone!',
   UPDATE_COMMUNICATION_NOTIFICATIONS_CONFIRMATION: 'Yes, change the default',
+  UPLOAD_BACKGROUND: 'Upload Background',
   UPLOAD_ERROR_RATE_LIMIT: 'Rate Limited',
   UPLOAD_ERROR_RESIZE_ANIMATED: 'Cannot resize animated image',
   USER_SETTINGS_PROFILE_CUSTOM_COLORS: 'Custom Colors',
+  VANITY_URL_EMPLOYEE_ONLY_GUILD_DISABLED: "Can't set vanity url for an internal employee only server",
+  VANITY_URL_HELP_EXTENDED_LINK: 'This server is now accessible to everyone at [{urlText}]({urlValue})',
+  VANITY_URL_SETTING_DESCRIPTION:
+    "Bring others to your server easily with your own customized invite link.  Heads up though, anyone with the link can join and you'll need at least one text channel that is open to all server members. [Learn more.]({helpCenterArticle})",
+  VANITY_URL_USES: '{uses, plural, one {# use} other {# uses}}',
   VIEWING_AS_ROLES: 'You are viewing this server as {numRoles, plural, =0 {@everyone} one {# role} other {# roles}}.',
   VIEWING_AS_ROLES_BACK: 'Back to Roles Settings',
   VIEW_AS_ROLE: 'View Server As Role',

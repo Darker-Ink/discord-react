@@ -47,6 +47,17 @@ export interface GuildWidget {
   channel_id: string | null;
 }
 
+/** A server's own invite link. */
+export interface GuildVanityUrl {
+  /** Null or empty when it has none. */
+  code: string | null;
+
+  uses: number;
+
+  /** Why it can't have one. */
+  error?: { code: number };
+}
+
 /** Making servers, changing them as a whole, and getting rid of them. The changes arrive with a `GUILD_UPDATE`. */
 export const createGuildManagementActions = ({ rest, dispatcher }: ActionContext) => ({
   /** It arrives with a `GUILD_CREATE` event. */
@@ -100,11 +111,11 @@ export const createGuildManagementActions = ({ rest, dispatcher }: ActionContext
   },
 
   getVanityUrl: (guildId: string) => {
-    return rest.get<{ code: string | null; uses: number }>(Routes.guilds.vanityUrl(guildId));
+    return rest.get<GuildVanityUrl>(Routes.guilds.vanityUrl(guildId));
   },
 
   /** An empty code removes it. */
   setVanityUrl: (guildId: string, code: string) => {
-    return rest.patch<{ code: string | null; uses: number }>(Routes.guilds.vanityUrl(guildId), { body: { code } });
+    return rest.patch<GuildVanityUrl>(Routes.guilds.vanityUrl(guildId), { body: { code } });
   },
 });

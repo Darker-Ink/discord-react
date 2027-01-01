@@ -27,15 +27,22 @@ export const createDraft = <Values extends object>() => {
 
     reset: () => store.setState(empty),
 
-    /** The changes are gone once `request` is through, so it has to wait until they're in the stores. */
+    /**
+     * The changes are gone once `request` is through, so it has to wait until they're in the stores.
+     * Tells whether that worked.
+     */
     save: async (request: () => Promise<unknown>) => {
       store.setState({ isSaving: true, error: undefined });
 
       try {
         await request();
         store.setState(empty);
+
+        return true;
       } catch (error) {
         store.setState({ isSaving: false, error });
+
+        return false;
       }
     },
 

@@ -104,6 +104,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'profile',
   'tag',
   'engagement',
+  'boost-perks',
   'emoji',
   'stickers',
   'soundboard',

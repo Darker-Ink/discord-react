@@ -887,6 +887,7 @@ export const HttpStatus = {
 
 /** The ones that are handled in a special way. https://docs.discord.food/topics/errors#json-error-codes */
 export const ErrorCode = {
+  UnknownChannel: 10003,
   UnknownIntegration: 10005,
   UnknownMessage: 10008,
   ExplicitContent: 20009,
@@ -895,6 +896,9 @@ export const ErrorCode = {
   SlowmodeRateLimited: 20016,
   AnnouncementEditedTooOften: 20022,
   UnderMinimumAge: 20024,
+  VanityUrlNeededForServerPage: 20040,
+  VanityUrlForEmployeesOnly: 20044,
+  VanityUrlRequirementsNotMet: 20045,
 
   /** Discord doesn't know how old the user is, and this needs an age check. */
   AgeNotConfirmed: 20086,
@@ -2101,6 +2105,8 @@ export const HelpArticle = {
   AnnouncementChannels: '360032008192',
   AutoMod: '4421269296535',
   AutoModPatterns: '10069840290711',
+  GuildBanner: '360028716472',
+  InviteBackground: '4415841146391',
   Birthday: '360040724612',
   CommunityGuidelines: '360035969312',
   DiscoveryGuidelines: '4409308485271',

@@ -1,5 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { IconButton, MinusIcon, PlusSmallIcon, TextInput } from 'discord-mana';
+import { clsx } from 'clsx';
 import { useState } from 'react';
 import styles from './NumberStepper.module.css';
 
@@ -8,10 +9,11 @@ interface NumberStepperProps {
   min: number;
   max: number;
   onChange: (value: number) => void;
+  className?: string;
 }
 
 /** A number with a button to each side. */
-export const NumberStepper = ({ value, min, max, onChange }: NumberStepperProps) => {
+export const NumberStepper = ({ value, min, max, onChange, className }: NumberStepperProps) => {
   const [isEmpty, setIsEmpty] = useState(false);
   const isLowest = isEmpty || value <= min;
   const isHighest = isEmpty || value >= max;
@@ -33,7 +35,7 @@ export const NumberStepper = ({ value, min, max, onChange }: NumberStepperProps)
   };
 
   return (
-    <div className={styles.stepper}>
+    <div className={clsx(styles.stepper, className)}>
       <IconButton
         variant="icon-only"
         size="sm"
