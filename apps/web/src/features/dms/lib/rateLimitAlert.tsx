@@ -5,7 +5,7 @@ import { Countdown } from '@/shared/components/Countdown';
 
 const rateLimited = defineAlert(({ end }: { end: number }) => ({
   title: intl.string(t.RATE_LIMITED),
-  subtitle: intl.format(t.RATE_LIMITED_TRY_AGAIN_IN, { duration: <Countdown end={end} /> }),
+  subtitle: intl.format(t.RATE_LIMITED_TRY_AGAIN_IN, { duration: <Countdown key="duration" end={end} /> }),
 }));
 
 /** Renaming a group or changing its icon too often. Other errors aren't shown. */
