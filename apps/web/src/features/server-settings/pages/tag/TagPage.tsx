@@ -79,7 +79,13 @@ const TagEditor = ({ profile }: { profile: GuildProfile }) => {
           )}
 
           <div className={clsx(styles.fields, isOff && styles.off)} inert={isOff}>
-            <TagNameField key={String(isOff)} values={values} isChanged={values.tag !== saved.tag} isDisabled={isOff} />
+            <TagNameField
+              key={String(isOff)}
+              values={values}
+              isChanged={(values.tag ?? '') !== saved.tag}
+              isDisabled={isOff}
+            />
+
             <BadgeField selected={values.badge} features={features} />
             <ColorsField values={values} />
           </div>
@@ -89,7 +95,7 @@ const TagEditor = ({ profile }: { profile: GuildProfile }) => {
           <div className={styles.preview}>
             <TagPreview
               guildId={profile.id}
-              tag={{ guildTag: values.tag || SAMPLE_TAG, guildBadge: toBadgeValue(values) }}
+              tag={{ guildTag: values.tag || SAMPLE_TAG, guildBadge: toBadgeValue(values), badgeSize: 12 }}
             />
           </div>
 

@@ -1,3 +1,7 @@
+.field {
+  width: 352px;
+}
+
 .reset {
   position: absolute;
   inset-inline-end: 4px;

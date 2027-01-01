@@ -69,7 +69,7 @@ export const BadgeField = ({ selected, features }: BadgeFieldProps) => {
 
   return (
     <Field label={label} description={intl.string(t.GUILD_SETTINGS_TAGS_CHOOSE_BADGE_DESCRIPTION)}>
-      <div>
+      <div className={styles.field}>
         <SwatchGroup label={label}>
           {[...GUILD_TAG_BADGE_ORDER, ...unlocked].map((badge) => (
             <PickerItem

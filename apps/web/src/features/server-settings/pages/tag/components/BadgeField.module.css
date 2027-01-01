@@ -1,3 +1,7 @@
+.field {
+  width: 352px;
+}
+
 .locked {
   display: flex;
   flex-wrap: wrap;

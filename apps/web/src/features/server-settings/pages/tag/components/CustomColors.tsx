@@ -8,6 +8,7 @@ import {
   int2hex,
   Popout,
   Text,
+  useFocusLock,
 } from 'discord-mana';
 import { useRef } from 'react';
 import { tagDraft, type TagValues } from '@/features/server-settings/pages/tag/lib/tagValues';
@@ -41,14 +42,20 @@ const ColorColumn = ({ label, color, onChange }: ColorColumnProps) => (
 
 const [FIRST] = GUILD_TAG_BADGE_COLOR_PRESETS;
 
-/** Opens a picker for colors that aren't among the presets. */
-export const CustomColors = ({ values, isSelected }: { values: TagValues; isSelected: boolean }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const primary = values.badge_color_primary ?? FIRST!.primary;
-  const secondary = values.badge_color_secondary ?? FIRST!.secondary;
+interface ColorsPopoutProps {
+  primary: string;
 
-  const renderPopout = () => (
-    <div className={styles.popout}>
+  /** Missing for badges with one color. */
+  secondary?: string;
+}
+
+const ColorsPopout = ({ primary, secondary }: ColorsPopoutProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useFocusLock(ref);
+
+  return (
+    <div ref={ref} className={styles.popout}>
       <Text className={styles.title} variant="body-xs/semibold" color="text-default">
         {intl.string(t.USER_SETTINGS_PROFILE_CUSTOM_COLORS)}
       </Text>
@@ -60,7 +67,7 @@ export const CustomColors = ({ values, isSelected }: { values: TagValues; isSele
           onChange={(color) => tagDraft.change({ badge_color_primary: color })}
         />
 
-        {GUILD_TAG_BADGES[values.badge].colors > 1 && (
+        {secondary !== undefined && (
           <ColorColumn
             label={t.USER_SETTINGS_PROFILE_THEME_ACCENT}
             color={secondary}
@@ -70,9 +77,22 @@ export const CustomColors = ({ values, isSelected }: { values: TagValues; isSele
       </div>
     </div>
   );
+};
+
+/** Opens a picker for colors that aren't among the presets. */
+export const CustomColors = ({ values, isSelected }: { values: TagValues; isSelected: boolean }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const primary = values.badge_color_primary ?? FIRST!.primary;
+  const secondary = values.badge_color_secondary ?? FIRST!.secondary;
 
   return (
-    <Popout targetElementRef={ref} position="top" renderPopout={renderPopout}>
+    <Popout
+      targetElementRef={ref}
+      position="top"
+      renderPopout={() => (
+        <ColorsPopout primary={primary} secondary={GUILD_TAG_BADGES[values.badge].colors > 1 ? secondary : undefined} />
+      )}
+    >
       {({ onClick, ...popoutProps }) => (
         <PickerItem
           {...popoutProps}

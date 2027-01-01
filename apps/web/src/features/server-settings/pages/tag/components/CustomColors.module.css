@@ -10,6 +10,7 @@
 
 .title {
   font-size: 14px;
+  font-weight: var(--font-weight-medium);
 }
 
 .columns {
