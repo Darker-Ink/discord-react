@@ -2,9 +2,11 @@ import { defineModal } from '@/features/modals';
 import {
   deauthorizeAppConfirm,
   deleteUnclaimedAccount,
+  limitedAccess,
   logOutConfirm,
   ownsServers,
   ownsTeams,
+  phoneVerified,
 } from './lib/accountConfirms';
 import * as imageModals from './lib/imageModals';
 import {
@@ -70,6 +72,14 @@ export const accountModals = {
   deleteUnclaimedAccount,
   ownsServers,
   ownsTeams,
+  limitedAccess,
+  phoneVerified,
+
+  // Closing it is up to Discord.
+  agreements: defineModal(
+    () => import('./components/required/AgreementsModal').then((module) => module.AgreementsModal),
+    { dismissable: false, onCloseRequest: () => {} },
+  ),
 
   /** To get a token from it, use `requestMfa`. */
   mfa: mfaModal,

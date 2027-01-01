@@ -3,6 +3,7 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './account' };
 
 export default defineMessages({
+  AGREE: 'Agree',
   AVATAR_UPLOAD_APPLY: 'Apply',
   AVATAR_UPLOAD_CANCEL: 'Cancel',
   AVATAR_UPLOAD_EDIT_MEDIA: 'Edit Image',
@@ -14,6 +15,7 @@ export default defineMessages({
   CLAIM_ACCOUNT_GET_APP: 'Get the Desktop App',
   CLAIM_ACCOUNT_PROMOTE_APP_2021_04:
     'Now that you have an account, download the Discord desktop app for better performance and more features!',
+  COMMUNITY_GUIDELINES: '[Community Guidelines]({url})',
   COUNTRY_CODE: 'Country Code',
   CUSTOM_THEME_SHARE_TO_HEADING: 'Share custom theme',
   DEAUTHORIZE: 'Deauthorize',
@@ -136,6 +138,8 @@ export default defineMessages({
     'You can navigate Discord with your tab and arrow keys just fine, but there are some other helpful things we’ve added.',
   KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_TITLE: 'Hey there $[](tab) friend',
   KEYBOARD_SHORTCUTS_EXPLAINER_QUICKSWITCHER_SHORTCUT: 'Open the Quick Switcher—it’s the fastest way to move around!',
+  LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_V2:
+    'Discord has limited your access to some features. Please check for system messages from Discord with more information.',
   MEDIA_CHANNEL: 'Media Channel',
   MESSAGE_FORWARD_MESSAGE_PLACEHOLDER: 'Add an optional message...',
   MESSAGE_REQUESTS_SETTING_GENERAL_MODAL_DESCRIPTION:
@@ -146,8 +150,12 @@ export default defineMessages({
   MORE_OPTIONS: 'More Options',
   MULTI_ACCOUNT_LOGGED_OUT: '{username} logged out',
   MULTI_ACCOUNT_MAX_ACCOUNTS_ERROR: 'Sorry, you can only add {maxNumAccounts, number} accounts.',
+  NEW_TERMS_DESCRIPTION:
+    'We announced updates to our policies last month, which are now in effect. Check out our [article here]({url}) for a summary of these changes, and read the full policies below.',
+  NEW_TERMS_TITLE: 'Terms of Service and Policy Updates',
   NO_TEXT: 'No',
   OPTIONS: 'Options',
+  PAID_SERVICES_TERMS: '[Paid Services Terms]({url})',
   PASSKEY_MODAL_ONBOARDING_UPSELL_LEARN_MORE_LINK: '[Learn more about Passkeys]({learnMoreLink})',
   PASSKEY_MODAL_ONBOARDING_UPSELL_REGISTER_TEXT: 'Add a Passkey',
   PASSKEY_REMOVE_LAST_FACTOR_BODY:
@@ -157,6 +165,9 @@ export default defineMessages({
     'Skip passwords entirely. Sign in with your face, fingerprint, device PIN, or password manager for the ultimate convenience and security.',
   PASSKEY_SETUP_CTA_TITLE: 'Add a Passkey',
   PASSWORD_REQUIREMENTS_EMPTY: 'Your new password cannot be empty.',
+  PHONE_THEN_EMAIL_INTERSTITIAL_BODY: "Great! Next, we'll verify your email.",
+  PHONE_THEN_EMAIL_INTERSTITIAL_CONFIRM: 'Continue',
+  PHONE_THEN_EMAIL_INTERSTITIAL_TITLE: 'Phone verified!',
   PHONE_VERIFICATION_ADD_TITLE: 'Enter a phone number',
   PHONE_VERIFICATION_EDIT_TITLE: 'Edit your phone number',
   PHONE_VERIFICATION_PHONE_LABEL: 'Phone Number',
@@ -170,6 +181,7 @@ export default defineMessages({
   PLATFORM_WINDOWS: 'Windows',
   POMELO_EXISTING_FLOW_ERROR_DOT_DOT: 'Username cannot contain repeating dots.',
   POMELO_EXISTING_FLOW_ERROR_LIMIT: 'This must be {minNum}-{maxNum} characters.',
+  PRIVACY_POLICY: '[Privacy Policy]({url})',
   PRIVATE_THREAD: 'Private Thread',
   PTT_LIMITED_BODY:
     'Push to Talk (Limited) will only work when this browser tab has focus. Download the desktop application\nto get system-wide Push to Talk.',
@@ -231,6 +243,9 @@ export default defineMessages({
   SET_DEBUG_LOGGING: 'Change Debug Logging',
   SET_DEBUG_LOGGING_BODY: 'Changing debug logging will quit and re-launch Discord.\nAre you sure you want to do this?',
   STAGE_CHANNEL: 'Stage Channel',
+  START_EMAIL_REVERIFICATION_BUTTON: 'Re-verify by Email',
+  START_PHONE_REVERIFICATION_BUTTON: 'Re-verify by Phone',
+  START_PHONE_VERIFICATION_BUTTON: 'Verify by Phone',
   SWITCH_ACCOUNTS_ACTION_LOG_IN: 'Log in',
   SWITCH_ACCOUNTS_ACTION_SWITCH: 'Switch',
   SWITCH_ACCOUNTS_ACTIVE_ACCOUNT: 'Active account',
@@ -246,6 +261,9 @@ export default defineMessages({
     'Disabling hardware acceleration setting will degrade system performance.\n\nAre you sure you want to do this?\n\n',
   SWITCH_HARDWARE_ACCELERATION_CONFIRM: 'Change & Restart',
   TAR_GZ: 'Tar',
+  TERMS_OF_SERVICE: '[Terms of Service]({url})',
+  TERMS_OF_SERVICE_AGREEMENT_DESCRIPTION:
+    'By clicking Agree, you agree to Discord’s Terms of Service and acknowledge that you have read our Privacy Policy.',
   TEXT_CHANNEL: 'Text Channel',
   TWITTER: 'Twitter',
   TWO_FA_ACTIVATE: 'Activate',
@@ -342,8 +360,14 @@ export default defineMessages({
   USER_SETTINGS_VOICE_SYSTEM_PICKER_RESTART_REQUIRED_BODY:
     'Changing the screen capture source to use the operating system menus will quit and re-launch Discord. Are you sure you want to do this?',
   USER_SETTINGS_VOICE_SYSTEM_PICKER_RESTART_REQUIRED_HEADER: 'Restart Required',
+  VERIFICATION_BODY_WITH_HELP_LINK_V2:
+    'We need to confirm your identity to ensure your account stays secure. Please verify your account to continue using Discord. [Learn more.]({helpCenterURL})',
+  VERIFICATION_FOOTER: "Think you're seeing this by mistake?",
+  VERIFICATION_FOOTER_LOGOUT: '[Log Out](logoutOnClick)',
+  VERIFICATION_FOOTER_SUPPORT: '[Support]({supportURL})',
   VERIFICATION_PHONE_DESCRIPTION: 'Enter the 6 digit code we sent to your phone.',
   VERIFICATION_PHONE_TITLE: 'Verify Your Number',
+  VERIFICATION_TITLE: 'Verification Required',
   VERIFY_ACCOUNT: 'Verify Account',
   VERIFY_BY_EMAIL: 'Verify by Email',
   VERIFY_EMAIL_BODY:

@@ -22,16 +22,16 @@ export const createContactActions = ({ rest }: ActionContext) => ({
   resendVerificationEmail: () => rest.post(Routes.auth.resendVerificationEmail),
 
   /** Texts a code to a new number. */
-  sendPhoneCode: (phone: string, reason = SETTINGS) => {
+  sendPhoneCode: (phone: string, reason: PhoneChangeReason = SETTINGS) => {
     return rest.post(Routes.me.phone, { body: { phone, change_phone_reason: reason } });
   },
 
   /** The token is from `auth.verifyPhone`. */
-  savePhone: (token: string, password: string, reason = SETTINGS) => {
+  savePhone: (token: string, password: string, reason: PhoneChangeReason = SETTINGS) => {
     return rest.post(Routes.me.phone, { body: { phone_token: token, password, change_phone_reason: reason } });
   },
 
-  removePhone: (password: string, reason = SETTINGS) => {
+  removePhone: (password: string, reason: PhoneChangeReason = SETTINGS) => {
     return rest.delete(Routes.me.phone, { body: { password, change_phone_reason: reason } });
   },
 

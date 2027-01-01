@@ -13,6 +13,7 @@
   "KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_TITLE": "Hey there, $[](tab) friend",
   "KEYBOARD_SHORTCUTS_EXPLAINER_QUICKSWITCHER_SHORTCUT": "Open the Quick Switcher – it's the fastest way to move around!",
   "MESSAGE_REQUESTS_SETTING_GENERAL_MODAL_DESCRIPTION": "Do you want to also apply this change to all your existing servers? You can also disable messages requests on individual servers by visiting that servers setting’s page.",
+  "NEW_TERMS_DESCRIPTION": "We announced updates to our policies last month, which are now in effect. Check out our [article here]({url}) for a summary of these changes and read the full policies below.",
   "PASSKEY_REMOVE_LAST_FACTOR_BODY": "Heads up: removing your Passkey means that your account will no longer require Multi-Factor Authentication to sign in. If you have not contacted Discord support for help with removing your Passkey and someone contacted you instead, back out and report them. Discord support will never contact you first in a direct message.",
   "PASSKEY_SETUP_CTA_DESCRIPTION": "Skip passwords entirely. Sign in with your face, fingerprint, device PIN or password manager for the ultimate convenience and security.",
   "PLATFORM_MACOS": "macOS",

@@ -8,6 +8,7 @@ import {
   ResetPasswordScreen,
   VerifyEmailScreen,
 } from '@/features/auth';
+import { RequiredActionHost } from '@/features/account';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -53,6 +54,7 @@ const LoggedInScreens = () => {
         </Switch>
       )}
 
+      {isReady && <RequiredActionHost />}
       <LoadingScreen />
     </>
   );

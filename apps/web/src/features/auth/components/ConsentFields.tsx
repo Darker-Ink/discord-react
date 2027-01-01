@@ -1,8 +1,9 @@
 import type { LocationMetadata } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Checkbox, Stack, Text } from 'discord-mana';
+import { PRIVACY_URL, TERMS_URL } from '@/shared/lib/policies';
 
-const LINKS = { termsURL: 'https://discord.com/terms', privacyURL: 'https://discord.com/privacy' };
+const LINKS = { termsURL: TERMS_URL, privacyURL: PRIVACY_URL };
 
 interface ConsentFieldsProps {
   location: LocationMetadata | null;

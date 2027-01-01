@@ -4,6 +4,8 @@ import { ExpressiveModal, showToast, Stack, TextInput, type ModalRenderProps } f
 import { errorMessage, FormModalFrame, getFieldErrors, useFormSubmit } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { isEmailReverification } from '@/features/account/lib/requiredActions';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 
 /** How long the message that it was sent again stays. */
@@ -21,6 +23,7 @@ export const VerifyEmailModal = ({ email: initialEmail, ...props }: VerifyEmailM
   const [isResent, setIsResent] = useState(false);
   const [newEmail, setNewEmail] = useState('');
   const [password, setPassword] = useState('');
+  const isReverification = useClientStore('account', ({ requiredAction }) => isEmailReverification(requiredAction));
   const closeTimer = useRef<number>(undefined);
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
@@ -105,7 +108,10 @@ export const VerifyEmailModal = ({ email: initialEmail, ...props }: VerifyEmailM
       }
       actions={[
         { text: intl.string(t.RESEND_EMAIL_SHORT), variant: 'secondary', onClick: () => void resend() },
-        { text: intl.string(t.CHANGE_EMAIL_SHORT), variant: 'primary', onClick: startChanging },
+
+        ...(isReverification
+          ? []
+          : [{ text: intl.string(t.CHANGE_EMAIL_SHORT), variant: 'primary' as const, onClick: startChanging }]),
       ]}
     />
   );

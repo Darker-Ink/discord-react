@@ -103,6 +103,9 @@ export const samples: ModalSamples = {
     'Remove last security key': () => accountModals.removeLastSecurityKey.open({ securityKey }),
 
     'Add phone number': () => accountModals.addPhone.open(),
+    'Phone verified, email next': () => accountModals.phoneVerified.open(),
+    'New terms': () => accountModals.agreements.open({}, { dismissable: true, onCloseRequest: undefined }),
+    'Limited access': () => accountModals.limitedAccess.open(),
     'Add phone number, code': () => accountModals.addPhone.open({ initialStep: 'code' }),
     'Edit phone number': () => accountModals.editPhone.open({ user, onEdit: noop, onRemove: noop }),
     'Remove phone number': () => accountModals.removePhone.open({ hasMfaSms: true }),

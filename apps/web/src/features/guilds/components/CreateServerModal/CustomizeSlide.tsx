@@ -8,10 +8,9 @@ import { createServer } from '@/features/guilds/lib/createServer';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
 import { useFormSubmit } from '@/features/modals';
 import { ImageUpload } from '@/shared/components/ImageUpload';
+import { GUIDELINES_URL } from '@/shared/lib/policies';
 import styles from './CustomizeSlide.module.css';
 import { SlideLayout } from './SlideLayout';
-
-const GUIDELINES_URL = 'https://discord.com/guidelines';
 
 interface CustomizeSlideProps {
   template: ServerTemplate;

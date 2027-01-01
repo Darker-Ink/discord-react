@@ -31,6 +31,18 @@ export const ownsTeams = defineAlert(() => ({
   subtitle: intl.format(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_BODY, { devPortalLink: TEAMS_URL }),
 }));
 
+export const limitedAccess = defineAlert(() => ({
+  title: intl.string(t.LIMITED_ACCESS_INFO_MODAL_HEADING),
+  subtitle: intl.string(t.LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_V2),
+}));
+
+/** Between the two when both the phone and the email have to be verified. */
+export const phoneVerified = defineAlert(() => ({
+  title: intl.string(t.PHONE_THEN_EMAIL_INTERSTITIAL_TITLE),
+  subtitle: intl.string(t.PHONE_THEN_EMAIL_INTERSTITIAL_BODY),
+  buttonText: intl.string(t.PHONE_THEN_EMAIL_INTERSTITIAL_CONFIRM),
+}));
+
 interface DeauthorizeProps {
   /** Of the authorization, not the app. */
   tokenId: string;

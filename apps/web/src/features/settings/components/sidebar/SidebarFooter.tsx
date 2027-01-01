@@ -2,11 +2,10 @@ import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import { Anchor, Menu, MenuGroup, MenuItem, Popout, Text } from 'discord-mana';
 import { useRef } from 'react';
+import { PRIVACY_URL, TERMS_URL } from '@/shared/lib/policies';
 import { VersionInfo } from './VersionInfo';
 import styles from './SidebarFooter.module.css';
 
-const PRIVACY_URL = 'https://discord.com/privacy';
-const TERMS_URL = 'https://discord.com/terms';
 const ACKNOWLEDGEMENTS_URL = 'https://discord.com/acknowledgements';
 const SUPPORT_URL = 'https://support.discord.com';
 
