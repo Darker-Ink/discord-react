@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { ClydeIcon, Text } from 'discord-mana';
 import { useState } from 'react';
+import { INVITE_HOST } from '@/features/boosts/lib/inviteHost';
 import { VanityUrlField } from '@/features/boosts/components/VanityUrlField';
 import styles from './LinkPreview.module.css';
 
@@ -24,7 +25,7 @@ export const LinkPreview = () => {
 
             <div className={styles.link}>
               <Text className={styles.base} variant="body-sm/medium" color="text-muted">
-                discord.gg/
+                {INVITE_HOST}
               </Text>
 
               <Text className={styles.code} variant="body-sm/medium" color="text-link">

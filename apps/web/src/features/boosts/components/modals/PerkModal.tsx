@@ -1,6 +1,14 @@
 import { getPowerupLevelSku, HelpArticle, PowerupSku, type PerkPowerup } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { CircleInformationIcon, CloseButton, Heading, ModalRoot, Text, type ModalRenderProps } from 'discord-mana';
+import {
+  CircleInformationIcon,
+  LegacyModalCloseButton,
+  GradientWrapper,
+  Heading,
+  ModalRoot,
+  Text,
+  type ModalRenderProps,
+} from 'discord-mana';
 import { useState } from 'react';
 import { PowerupImage } from '@/features/boosts/components/cards/PowerupImage';
 import { LinkPreview } from '@/features/boosts/components/preview/LinkPreview';
@@ -35,9 +43,9 @@ export const PerkModal = ({ guildId, powerup, onClose, transitionState }: PerkMo
     <ModalRoot className={styles.modal} size="dynamic" transitionState={transitionState} aria-label={title}>
       <div className={styles.columns}>
         <div className={styles.sidebar}>
-          <div className={styles.picture}>
+          <GradientWrapper className={styles.picture}>
             <PowerupImage className={styles.image} powerup={powerup} />
-          </div>
+          </GradientWrapper>
 
           <div className={styles.details}>
             <Heading variant="heading-xl/semibold">{title}</Heading>
@@ -85,9 +93,7 @@ export const PerkModal = ({ guildId, powerup, onClose, transitionState }: PerkMo
         {preview && <div className={styles.preview}>{preview}</div>}
       </div>
 
-      <div className={styles.close}>
-        <CloseButton size="sm" onClick={() => void onClose()} />
-      </div>
+      <LegacyModalCloseButton className={styles.close} onClick={() => void onClose()} />
     </ModalRoot>
   );
 };

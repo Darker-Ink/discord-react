@@ -30,29 +30,31 @@ export const TagBadgePreview = ({ guildId }: { guildId: string }) => {
         <GuildTagChip
           guildId={guildId}
           guildTag="GGEZ"
-          guildBadge={badge}
+          guildBadge={{ preset: badge }}
           badgeSize={12}
           badgeClassName={styles.badge}
         />
       }
     >
-      <SwatchGroup label={intl.string(t.GUILD_SETTINGS_TAGS_CHOOSE_BADGE_TITLE)}>
-        {SHOWN_BADGES.map((preset) => (
-          <PickerItem
-            key={preset}
-            id={String(preset)}
-            label={intl.string(BADGE_NAMES[preset])}
-            isSelected={preset === badge}
-            onSelect={() => setBadge(preset)}
-          >
-            <img
-              src={getGuildTagBadgePresetURL({ badge: preset, size: BADGE_SIZE }) ?? undefined}
-              alt=""
-              draggable={false}
-            />
-          </PickerItem>
-        ))}
-      </SwatchGroup>
+      <div className={styles.badges}>
+        <SwatchGroup label={intl.string(t.GUILD_SETTINGS_TAGS_CHOOSE_BADGE_TITLE)}>
+          {SHOWN_BADGES.map((preset) => (
+            <PickerItem
+              key={preset}
+              id={String(preset)}
+              label={intl.string(BADGE_NAMES[preset])}
+              isSelected={preset === badge}
+              onSelect={() => setBadge(preset)}
+            >
+              <img
+                src={getGuildTagBadgePresetURL({ badge: preset, size: BADGE_SIZE }) ?? undefined}
+                alt=""
+                draggable={false}
+              />
+            </PickerItem>
+          ))}
+        </SwatchGroup>
+      </div>
     </SampleBox>
   );
 };

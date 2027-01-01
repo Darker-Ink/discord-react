@@ -33,6 +33,16 @@
   );
 }
 
+/* The scrollbar is right below the cards. */
+.frame:is(.before, .after) .levels {
+  margin-bottom: 0;
+  padding-bottom: var(--space-8);
+}
+
+.levels::-webkit-scrollbar-track {
+  margin-inline: var(--space-24);
+}
+
 .level {
   position: relative;
   display: flex;

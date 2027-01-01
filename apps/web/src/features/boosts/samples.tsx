@@ -92,7 +92,11 @@ const guildId = sampleGuild.id;
 
 /** Opens something about a perk or level. */
 const withPowerup = async (skuId: string, open: (powerup: Parameters<typeof openPowerup>[1]) => unknown) => {
-  const [catalog] = await Promise.all([client.boosts.loadCatalog(guildId), client.boosts.loadEntitlements(guildId)]);
+  const [catalog] = await Promise.all([
+    client.boosts.loadCatalog(guildId),
+    client.boosts.loadEntitlements(guildId, { force: true }),
+  ]);
+
   const powerup = catalog?.find((other) => other.skuId === skuId);
 
   return powerup && open(powerup);
@@ -140,7 +144,7 @@ export const samples: ModalSamples = {
     'Disable a perk': disable(PowerupSku.RoleStyles),
 
     'Use boosts': async () => {
-      await client.boosts.loadSlots();
+      await client.boosts.loadSlots({ force: true });
       void boostModals.applyBoosts.open({ guild: getGuild() });
     },
 

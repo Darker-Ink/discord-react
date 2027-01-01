@@ -63,7 +63,7 @@ export const LevelCard = ({ guildId, powerup, index, next }: LevelCardProps) => 
       actions={isFree ? undefined : <CardActions guildId={guildId} powerup={powerup} />}
       onClick={() => openPowerup(guildId, powerup)}
     >
-      <div className={styles.perks}>
+      <div className={clsx(styles.perks, !isFree && styles.aboveCost)}>
         {getLevelCardPerks(index).map(({ Icon, text }) => (
           <div key={text} className={styles.perk}>
             <Icon size="sm" color={`var(--${color})`} />
