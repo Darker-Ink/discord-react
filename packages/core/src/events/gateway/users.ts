@@ -1,5 +1,14 @@
 import type { RawPresence } from '@core/gateway/normalize';
-import type { ApplicationIdentity, FriendSuggestion, Presence, Relationship, Session, User } from '@core/types';
+import type {
+  ApplicationIdentity,
+  FriendSuggestion,
+  GameRelationship,
+  LibraryEntry,
+  Presence,
+  Relationship,
+  Session,
+  User,
+} from '@core/types';
 
 export interface UserEvents {
   USER_UPDATE: User;
@@ -27,8 +36,18 @@ export interface UserEvents {
 
   RELATIONSHIP_UPDATE: Partial<Relationship> & Pick<Relationship, 'id'>;
   RELATIONSHIP_REMOVE: Partial<Relationship> & Pick<Relationship, 'id'>;
+
+  /** A new friend from a game, or a request. Also when a request was accepted. */
+  GAME_RELATIONSHIP_ADD: GameRelationship & { user?: User };
+
+  GAME_RELATIONSHIP_REMOVE: Pick<GameRelationship, 'id' | 'application_id'>;
+
   FRIEND_SUGGESTION_CREATE: FriendSuggestion;
   FRIEND_SUGGESTION_DELETE: { suggested_user_id: string };
+
+  /** A game was added to the library, or its flags changed. */
+  LIBRARY_APPLICATION_UPDATE: LibraryEntry;
+
   USER_NOTE_UPDATE: { id: string; note: string };
   USER_SETTINGS_PROTO_UPDATE: { settings: { type: number; proto: string }; partial?: boolean };
 }

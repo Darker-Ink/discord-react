@@ -1,5 +1,6 @@
 import type { AppDispatcher } from '@core/events';
 import { createAccountStore } from './account';
+import { createAgeChecksStore } from './ageChecks';
 import { createCallsStore } from './calls';
 import { createArchivedThreadsStore } from './archivedThreads';
 import { createChannelsStore } from './channels';
@@ -9,6 +10,9 @@ import { createForumPostsStore } from './forumPosts';
 import { createFriendsStore } from './friends';
 import { createFriendSuggestionsStore } from './friendSuggestions';
 import { createGamesStore } from './games';
+import { createGameAnnouncementsStore } from './gameAnnouncements';
+import { createGameFriendsStore } from './gameFriends';
+import { createGameRelationshipsStore } from './gameRelationships';
 import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
 import { createFeatureReadStatesStore } from './featureReadStates';
@@ -21,6 +25,7 @@ import { createGuildTemplatesStore } from './guildTemplates';
 import { createInteractionsStore } from './interactions';
 import { createInvitesStore } from './invites';
 import { createJoinRequestsStore } from './joinRequests';
+import { createLibraryStore } from './library';
 import { createMemberVerificationStore } from './memberVerification';
 import { createOnboardingStore } from './onboarding';
 import { createServerHubsStore } from './serverHubs';
@@ -89,7 +94,11 @@ export const createStores = (dispatcher: AppDispatcher) => {
     applicationIdentities: createApplicationIdentitiesStore(dispatcher),
     notes: createNotesStore(dispatcher),
     account: createAccountStore(dispatcher),
+    ageChecks: createAgeChecksStore(dispatcher),
+    library: createLibraryStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),
+    gameRelationships: createGameRelationshipsStore(dispatcher),
+    gameAnnouncements: createGameAnnouncementsStore(dispatcher),
     calls: createCallsStore(dispatcher),
     friendSuggestions: createFriendSuggestionsStore(dispatcher),
     presences: createPresencesStore(dispatcher, { currentUser }),
@@ -163,6 +172,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     commands: createCommandsStore(dispatcher, independent),
 
     friends: createFriendsStore(independent),
+    gameFriends: createGameFriendsStore(independent),
     featureReadStates,
     forumPosts,
     privateChannels: createPrivateChannelsStore({ ...independent, readStates }),

@@ -1,9 +1,18 @@
+import type { Loadable } from '@core/lib';
 import type { APIError } from '@core/rest';
-import type { ConnectedAccount } from '@core/types';
+import type { AgeCheckOptions, ConnectedAccount, DataRequest } from '@core/types';
 
 export interface AccountClientEvents {
   /** All of the user's accounts on other services. */
   CONNECTIONS_LOADED: { connections: ConnectedAccount[] };
+
+  /** The last time the user asked for a copy of their data. Null when they never did. */
+  DATA_REQUEST_CHANGE: { request: Loadable<DataRequest | null> };
+
+  AGE_CHECK_OPTIONS_CHANGE: { options: Loadable<AgeCheckOptions> };
+
+  /** The ways to do it can be others the next time. */
+  AGE_CHECK_STARTED: void;
 
   /** Something was refused because the account can't do everything for now. */
   ACCOUNT_LIMITED: { error: APIError };

@@ -1,18 +1,12 @@
 import type { ActionContext } from '@core/actions/context';
+import { createLoader } from '@core/actions/createLoader';
 import { createSession } from '@core/actions/session';
-import { Routes } from '@core/constants';
+import { ME, Routes, type DataRequestPart } from '@core/constants';
+import { toLoaded } from '@core/lib';
+import type { DataRequest } from '@core/types';
 
 /** What the user lets Discord do with their data, by name. */
 export type Consents = Record<string, { consented: boolean }>;
-
-/** A copy of the user's data that they asked for. */
-export interface DataRequest {
-  harvest_id: string;
-  user_id: string;
-  status: number;
-  created_at: string;
-  completed_at: string | null;
-}
 
 export interface EmailSettings {
   initialized: boolean;
@@ -33,8 +27,18 @@ export interface AccountStanding {
 }
 
 export const createPrivacyActions = (context: ActionContext) => {
-  const { rest } = context;
+  const { rest, dispatcher, stores } = context;
   const session = createSession(context);
+
+  const loadDataRequest = createLoader<DataRequest | null>(context, {
+    get: () => stores.account.getState().dataRequest,
+    set: (_key, request) => dispatcher.dispatch('DATA_REQUEST_CHANGE', { request }),
+
+    // There's no body when they never asked.
+    request: async () => (await rest.get<DataRequest | undefined>(Routes.me.dataRequests)) ?? null,
+
+    maxAge: 0,
+  });
 
   const leave = async (path: string, password: string) => {
     await rest.post(path, { body: { password } });
@@ -54,11 +58,18 @@ export const createPrivacyActions = (context: ActionContext) => {
       return rest.post<Consents>(Routes.me.consent, { body: { grant, revoke } });
     },
 
-    /** The last one. Undefined when there's none. */
-    getDataRequest: () => rest.get<DataRequest | undefined>(Routes.me.dataRequests),
+    /** The last time they asked for a copy of their data, into `stores.account`. */
+    loadDataRequest: () => loadDataRequest(ME),
 
-    /** `parts` is which data to get, like `messages`. Everything without it. */
-    requestData: (parts?: string[]) => rest.post<DataRequest>(Routes.me.dataRequests, { body: { backends: parts } }),
+    /**
+     * Asks for a copy of the user's data, with at least one part. Discord mails it, which can take a month. See
+     * `getDataRequestBlock` for when they can.
+     */
+    requestData: async (parts: DataRequestPart[]) => {
+      const request = await rest.post<DataRequest>(Routes.me.dataRequests, { body: { backends: parts } });
+
+      dispatcher.dispatch('DATA_REQUEST_CHANGE', { request: toLoaded(request) });
+    },
 
     /** What Discord did about the account, and about its servers. */
     getStanding: () => rest.get<AccountStanding>(Routes.safetyHub),

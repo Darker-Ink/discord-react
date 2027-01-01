@@ -1,3 +1,5 @@
+import type { Message } from './message';
+
 /** A picture of a game. The value is the hash of one on Discord's CDN, or a whole address. */
 export interface GameMedia {
   type: 'hash' | 'url';
@@ -49,4 +51,29 @@ export interface GameSearchResult {
   name: string;
   icon?: GameMedia | null;
   platform_availability?: string[];
+}
+
+/** A friend from a game, or a request to become one. They can be friends on Discord as well, or not. */
+export interface GameRelationship {
+  /** The other user's id. */
+  id: string;
+
+  application_id: string;
+
+  /** A friend or a request, one of `RelationshipType`. */
+  type: number;
+
+  /** When they became friends, or the request was sent. */
+  since?: string | null;
+
+  dm_access_type?: number;
+}
+
+/** What a game's own server announced. */
+export interface GameAnnouncements {
+  /** Missing when the game has no server. */
+  guild_id?: string | null;
+
+  channel_id?: string | null;
+  messages: Message[];
 }

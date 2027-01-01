@@ -1,6 +1,8 @@
 export * from './activityInstance';
+export * from './ageCheck';
 export * from './channel';
 export * from './command';
+export * from './dataRequest';
 export * from './draft';
 export * from './expressions';
 export * from './forum';
@@ -12,6 +14,7 @@ export * from './guildEntry';
 export * from './guildSettings';
 export * from './insights';
 export * from './invite';
+export * from './library';
 export * from './memberList';
 export * from './memberSearch';
 export * from './message';

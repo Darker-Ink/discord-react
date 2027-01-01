@@ -18,6 +18,9 @@ export interface User extends APIUser {
 
   /** For the user's own account. Null when they never said how old they are. */
   nsfw_allowed?: boolean | null;
+
+  /** One of `AgeStatus`. Only the user's own. */
+  age_verification_status?: number;
 }
 
 export type PartialUser = Pick<User, 'id'> & Partial<User>;

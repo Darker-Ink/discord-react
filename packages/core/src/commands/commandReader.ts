@@ -1,5 +1,6 @@
 import { ApplicationCommandType, InteractionContextType } from 'discord-api-types/v10';
-import { ChannelType, Permissions } from '@core/constants';
+import { hasAgeGroup, isAgeGated } from '@core/account';
+import { AgeGatedFeature, ChannelType, Permissions } from '@core/constants';
 import { isThread, keyById } from '@core/lib';
 import type { PermissionReader } from '@core/permissions';
 import { getCommandSourceKey, type Stores } from '@core/stores';
@@ -8,7 +9,10 @@ import { isNsfwChannel } from '@core/unreads';
 import { getUserSetting } from '@core/userSettings';
 import { canUseCommand, type CommandPlace } from './canUseCommand';
 
-type UsedStores = Pick<Stores, 'channels' | 'commands' | 'currentUser' | 'guilds' | 'userSettings' | 'users'>;
+type UsedStores = Pick<
+  Stores,
+  'account' | 'channels' | 'commands' | 'currentUser' | 'guilds' | 'userSettings' | 'users'
+>;
 
 /** Where the commands of a channel come from, besides the user's own apps. DMs with people have none. */
 export const getChannelSource = (
@@ -26,7 +30,7 @@ export const getChannelSource = (
 
 /** Answers which commands the user can use, from what's in the stores when it's asked. */
 export const createCommandReader = (stores: UsedStores, permissions: PermissionReader) => {
-  const { channels, commands, currentUser, guilds, userSettings, users } = stores;
+  const { account, channels, commands, currentUser, guilds, userSettings, users } = stores;
 
   const getCommands = (source: CommandSource) => commands.getState().commands[getCommandSourceKey(source)];
 
@@ -41,13 +45,19 @@ export const createCommandReader = (stores: UsedStores, permissions: PermissionR
   };
 
   const allowsNsfw = (channel: Channel, parent: Channel | undefined) => {
-    if (!currentUser.getState().user?.nsfw_allowed) {
+    const { user } = currentUser.getState();
+
+    if (!user?.nsfw_allowed) {
       return false;
     }
 
-    return channel.guild_id
-      ? isNsfwChannel(channel, parent, guilds.getState().guilds[channel.guild_id])
-      : getUserSetting(userSettings.getState().settings, 'viewNsfwCommands');
+    if (channel.guild_id) {
+      return isNsfwChannel(channel, parent, guilds.getState().guilds[channel.guild_id]);
+    }
+
+    const needsAgeCheck = isAgeGated(account.getState(), AgeGatedFeature.NsfwCommands) && !hasAgeGroup(user);
+
+    return !needsAgeCheck && getUserSetting(userSettings.getState().settings, 'viewNsfwCommands');
   };
 
   const getPlace = (channel: Channel): Omit<CommandPlace, 'context'> => {

@@ -2,6 +2,7 @@ import type { RestrictedGuild } from '@core/events';
 import type {
   ActivityInstance,
   ConnectedAccount,
+  GameRelationship,
   GatewayReadState,
   GuildJoinRequest,
   GuildSettings,
@@ -35,6 +36,7 @@ export interface ReadyPayload {
   guildSettings: GuildSettings[];
   userSettings: UserSettings;
   relationships: Relationship[];
+  gameRelationships: GameRelationship[];
   sessionId: string;
 
   /** Everywhere the account is online. */
@@ -48,6 +50,12 @@ export interface ReadyPayload {
 
   /** Where Discord thinks the user is, like `US`. */
   countryCode: string | null;
+
+  /** What needs an age check where the user is, as `AgeGatedFeature`. */
+  ageGatedFeatures: number;
+
+  /** Settings that start with what teens get, as `TeenDefault`. */
+  teenDefaults: number;
 
   /** The kinds of two-factor authentication that are set up. */
   authenticatorTypes: number[];
@@ -80,13 +88,23 @@ export interface ReadySupplementalPayload {
 }
 
 export const normalizeReady = (raw: RawReady): ReadyPayload => {
+  const gameRelationships = raw.game_relationships ?? [];
+
   const guilds = raw.guilds.flatMap((guild, index) => {
     return isUnavailable(guild) ? [] : [toGuildBundle(guild, raw.merged_members?.[index])];
   });
 
   return {
     user: raw.user,
-    users: [raw.user, ...(raw.users ?? []), ...getUsers(raw.private_channels), ...guilds.flatMap(({ users }) => users)],
+
+    users: [
+      raw.user,
+      ...(raw.users ?? []),
+      ...getUsers(raw.private_channels),
+      ...getUsers(gameRelationships),
+      ...guilds.flatMap(({ users }) => users),
+    ],
+
     guilds,
 
     unavailableGuildIds: raw.guilds
@@ -102,12 +120,15 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     guildSettings: (raw.user_guild_settings?.entries ?? []).map(toGuildSettings),
     userSettings: decodeSettings('settings', raw.user_settings_proto ?? ''),
     relationships: raw.relationships,
+    gameRelationships: gameRelationships.map(({ user: _user, ...relationship }) => relationship),
     sessionId: raw.session_id,
     sessions: raw.sessions ?? [],
     connectedAccounts: raw.connected_accounts ?? [],
     friendSuggestionCount: raw.friend_suggestion_count ?? 0,
     requiredAction: raw.required_action ?? null,
     countryCode: raw.country_code ?? null,
+    ageGatedFeatures: raw.regional_feature_config?.age_gated_features ?? 0,
+    teenDefaults: raw.regional_feature_config?.teen_by_default_settings ?? 0,
     authenticatorTypes: raw.auth?.authenticator_types ?? [],
     notificationFlags: raw.notification_settings?.flags ?? 0,
     guildJoinRequests: raw.guild_join_requests ?? [],

@@ -19,6 +19,9 @@ const NITRO_FEATURES = {
   longMessages: FULL_NITRO,
   scheduledMessages: FULL_NITRO,
   colorThemes: FULL_NITRO,
+
+  /** Games that came with Nitro, until 2019. */
+  nitroGames: FULL_NITRO,
 };
 
 export type NitroFeature = keyof typeof NITRO_FEATURES;

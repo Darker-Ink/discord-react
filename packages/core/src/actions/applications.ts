@@ -70,7 +70,7 @@ const toAuthorizeQuery = (request: AuthorizeRequest) => ({
   code_challenge_method: request.codeChallengeMethod,
 });
 
-export const createApplicationActions = ({ rest }: ActionContext) => ({
+export const createApplicationActions = ({ rest, dispatcher }: ActionContext) => ({
   get: (applicationId: string, { withGuild = false } = {}) => {
     return rest.get<APIApplication>(Routes.applications.public(applicationId), { query: { with_guild: withGuild } });
   },
@@ -81,7 +81,15 @@ export const createApplicationActions = ({ rest }: ActionContext) => ({
       return rest.get<APIApplication[]>(Routes.applications.allPublic, { query: { application_ids: page } });
     });
 
-    return (await Promise.all(pages)).flat();
+    const applications = (await Promise.all(pages)).flat();
+    const foundIds = new Set(applications.map(({ id }) => id));
+    const missingIds = applicationIds.filter((id) => !foundIds.has(id));
+
+    if (missingIds.length > 0) {
+      dispatcher.dispatch('APPLICATIONS_NOT_FOUND', { applicationIds: missingIds });
+    }
+
+    return applications;
   },
 
   /** The apps the user gave access. */

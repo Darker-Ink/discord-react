@@ -1,5 +1,5 @@
 import type { Loadable } from '@core/lib';
-import type { Game, GameSearchResult } from '@core/types';
+import type { Game, GameAnnouncements, GameSearchResult, LibraryEntry } from '@core/types';
 
 export interface GameClientEvents {
   GAMES_LOADING: { gameIds: string[] };
@@ -11,4 +11,11 @@ export interface GameClientEvents {
 
   /** `query` is the way that `toGameQuery` writes it. */
   GAME_SEARCH_CHANGE: { query: string; results: Loadable<GameSearchResult[]> };
+
+  GAME_ANNOUNCEMENTS_CHANGE: { gameId: string; announcements: Loadable<GameAnnouncements> };
+
+  LIBRARY_CHANGE: { library: Loadable<LibraryEntry[]> };
+
+  /** Apps that were asked for, but that Discord doesn't have anymore. */
+  APPLICATIONS_NOT_FOUND: { applicationIds: string[] };
 }

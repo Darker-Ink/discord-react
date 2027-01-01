@@ -232,6 +232,11 @@ export const Routes = {
     joinRequestGuilds: '/users/@me/join-request-guilds',
     applicationCommands: '/users/@me/application-command-index',
 
+    /** Games that were bought on Discord, or that it gave away. */
+    library: '/users/@me/library',
+
+    libraryEntry: (applicationId: string, branchId: string) => route`/users/@me/library/${applicationId}/${branchId}`,
+
     connections: '/users/@me/connections',
     connection: (type: string, id: string) => route`/users/@me/connections/${type}/${id}`,
     refreshConnection: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/refresh`,
@@ -289,6 +294,10 @@ export const Routes = {
     root: (userId: string) => route`/users/@me/relationships/${userId}`,
     ignore: (userId: string) => route`/users/@me/relationships/${userId}/ignore`,
     of: (userId: string) => route`/users/${userId}/relationships`,
+
+    /** Friends that were made in a game. */
+    inGame: (userId: string, applicationId: string) => route`/users/@me/game-relationships/${userId}/${applicationId}`,
+
     suggestions: '/friend-suggestions',
     suggestion: (userId: string) => route`/friend-suggestions/${userId}`,
   },
@@ -725,6 +734,9 @@ export const Routes = {
   games: {
     all: '/games',
     autocomplete: '/games/autocomplete',
+
+    /** Messages from the announcement channel of its own server. */
+    announcements: (gameId: string) => route`/games/${gameId}/announcements`,
   },
 
   gifs: {
@@ -741,6 +753,19 @@ export const Routes = {
     root: (name: string) => route`/reporting/${name}`,
     closeFlag: (channelId: string) => route`/mod-report/${channelId}/close`,
     reopenFlag: (channelId: string) => route`/mod-report/${channelId}/reopen`,
+  },
+
+  ageCheck: {
+    methods: '/age-verification/methods/v2',
+    start: '/age-verification/verify/v2',
+
+    /** For accounts that are suspended because of their age. These take the token from the failed login. */
+    suspended: {
+      methods: '/age-verification/suspended/methods/v2',
+      start: '/safety-hub/suspended/request-verification/v2',
+      result: '/safety-hub/suspended/check-verification/v2',
+      manualReview: '/age-verification/suspended/manual-review',
+    },
   },
 
   unfurl: '/unfurler/embed-urls',
@@ -763,6 +788,10 @@ export const ErrorCode = {
   SlowmodeRateLimited: 20016,
   AnnouncementEditedTooOften: 20022,
   UnderMinimumAge: 20024,
+
+  /** Discord doesn't know how old the user is, and this needs an age check. */
+  AgeNotConfirmed: 20086,
+
   TooManyPins: 30003,
   TooManyFriends: 30002,
   TooManyReactions: 30010,
@@ -791,6 +820,7 @@ export const ErrorCode = {
   CannotMessageGameFriend: 50251,
   CannotMessageOfflineAccount: 50252,
   NoMutualGuilds: 50278,
+  AgeCheckMethodUnavailable: 50603,
 
   /** An important request needs another two-factor check. */
   MfaRequired: 60003,
@@ -815,6 +845,9 @@ export const ErrorCode = {
   HarmfulLinkBlocked: 240001,
   FriendRequestsLimited: 340007,
   GuildTooBusy: 400005,
+
+  /** Joining a big server that's only for adults. */
+  LargeGuildAgeRestricted: 700000,
 } as const;
 
 /** Codes for what an account or a server isn't allowed to do for now, because it broke the rules. */
@@ -1108,6 +1141,82 @@ export const RelationshipType = {
   IncomingRequest: 3,
   OutgoingRequest: 4,
   Implicit: 5,
+} as const;
+
+/** What Discord knows about the user's age. Inferred is its own guess, without a check. */
+export const AgeStatus = {
+  Unconfirmed: 1,
+  ConfirmedTeen: 2,
+  ConfirmedAdult: 3,
+  InferredAdult: 4,
+  InferredTeen: 5,
+} as const;
+
+/** What needs an age check where the user lives. */
+export const AgeGatedFeature = {
+  NsfwSpaces: 1 << 0,
+  SensitiveContentSettings: 1 << 1,
+  DirectMessageSettings: 1 << 2,
+  MessageRequestSettings: 1 << 3,
+  LargeGuilds: 1 << 4,
+  NsfwCommands: 1 << 5,
+  StageSpeaking: 1 << 7,
+
+  /** Shows a notice that an age check is needed for some things. */
+  Notice: 1 << 9,
+} as const;
+
+/** Settings that start with what teens get, where the user lives. Adults can change them. */
+export const TeenDefault = {
+  SensitiveContent: 1 << 0,
+  StrangerRequests: 1 << 1,
+  MessageRequests: 1 << 2,
+  GuildActivity: 1 << 3,
+  SpamFilter: 1 << 4,
+  FriendsOnlyMessages: 1 << 5,
+  FriendsOnlyProfile: 1 << 6,
+} as const;
+
+/** How someone can show their age. Discord can send others, those come with an icon. */
+export const AgeCheckMethod = {
+  Id: 1,
+  VideoSelfie: 3,
+  CreditCard: 5,
+  GoogleWallet: 9,
+  AgeKey: 10,
+} as const;
+
+/** What came out of the age check of a suspended account. */
+export const SuspendedAgeResult = {
+  Pending: 1,
+  Unsuspended: 2,
+  OtherViolationsRemain: 3,
+  Underage: 4,
+
+  /** Underage, but the user can ask for a person to look at it. */
+  UnderageWithReview: 5,
+} as const;
+
+/** What a copy of the user's data can have in it. */
+export const DATA_REQUEST_PARTS = [
+  'Account',
+  'Analytics',
+  'Activities',
+  'Ads',
+  'Messages',
+  'Servers',
+  'Zendesk',
+] as const;
+
+export type DataRequestPart = (typeof DATA_REQUEST_PARTS)[number];
+
+export const LibraryFlags = {
+  Hidden: 1 << 0,
+
+  /** Doesn't show others that the user plays it. */
+  Private: 1 << 1,
+
+  OverlayDisabled: 1 << 2,
 } as const;
 
 /** Kinds of two-factor authentication. */

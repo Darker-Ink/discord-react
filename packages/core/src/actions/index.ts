@@ -1,4 +1,5 @@
 import { createAccountActions } from './account';
+import { createAgeCheckActions } from './ageChecks';
 import { createApplicationActions } from './applications';
 import { createAuditLogActions } from './auditLog';
 import { createAuthActions } from './auth';
@@ -15,6 +16,8 @@ import { createExpressionActions } from './expressions';
 import { createGameActions } from './games';
 import { createGameOrganizationActions } from './gameOrganizations';
 import { createGameServerActions } from './gameServers';
+import { createGameAnnouncementActions } from './gameAnnouncements';
+import { createGameFriendActions } from './gameFriends';
 import { createGifActions } from './gifs';
 import { createGuildListActions } from './guildList';
 import { createGuildManagementActions } from './guildManagement';
@@ -28,6 +31,7 @@ import { createInteractionActions, createInteractionSender } from './interaction
 import { createInboxActions } from './inbox';
 import { createInviteActions } from './invites';
 import { createJoiningActions } from './joining';
+import { createLibraryActions } from './library';
 import { createMemberActions } from './members';
 import { createMemberSearchActions } from './memberSearch';
 import { createMessageActions } from './messages';
@@ -120,6 +124,7 @@ export const createActions = (context: ActionContext) => {
 
   return {
     account: createAccountActions(context),
+    ageChecks: createAgeCheckActions(context),
     applications,
     auditLog: createAuditLogActions(context),
     auth: createAuthActions(context),
@@ -141,9 +146,10 @@ export const createActions = (context: ActionContext) => {
     discovery: createDiscoveryActions(context),
     drafts: createDraftActions(context),
     expressions: createExpressionActions(context),
-    games,
+    games: { ...games, ...createGameAnnouncementActions(context) },
     gameOrganizations: createGameOrganizationActions(context),
     gameServers: createGameServerActions(context),
+    gameFriends: createGameFriendActions(context),
     gifs: createGifActions(context),
     guildList: createGuildListActions(context, settings),
     guilds: { ...createGuildSettingsActions(context), ...createGuildManagementActions(context) },
@@ -156,6 +162,7 @@ export const createActions = (context: ActionContext) => {
     inbox: createInboxActions(context, settings),
     invites: createInviteActions(context),
     joining: createJoiningActions(context),
+    library: createLibraryActions(context),
     members,
     memberSearch: createMemberSearchActions(context),
     messages,

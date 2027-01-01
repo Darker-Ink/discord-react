@@ -58,6 +58,7 @@ export const createUsersStore = createEventStore<UsersState>({
     USER_UPDATE: (state, user) => mergeUsers(state, [user]),
     PRESENCE_UPDATE: (state, { user }) => mergeUsers(state, [user]),
     RELATIONSHIP_ADD: (state, { user }) => mergeUsers(state, [user]),
+    GAME_RELATIONSHIP_ADD: (state, { user }) => mergeUsers(state, [user]),
     FRIEND_SUGGESTION_CREATE: (state, { suggested_user: user }) => mergeUsers(state, [user]),
 
     FRIEND_SUGGESTIONS_LOADED: (state, { suggestions }) => {
