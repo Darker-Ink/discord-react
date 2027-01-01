@@ -17,6 +17,10 @@ const SITE = 'site';
 
 const commit = getCommit();
 
+const MANA_BASE = /packages[\\/]mana[\\/](components|icons|tokens)[\\/]/;
+
+const MANA_MESSAGES = /packages[\\/]mana[\\/]messages[\\/]/;
+
 const LANGUAGE = '\0virtual:intl/';
 
 export default defineConfig(({ mode }) => ({
@@ -38,10 +42,13 @@ export default defineConfig(({ mode }) => ({
           return `assets/${facadeModuleId?.startsWith(LANGUAGE) ? 'languages/' : ''}[name]-[hash].js`;
         },
 
-        // Hundreds of small files that the start needs become a few large ones.
+        // Hundreds of small files that the start needs become a few large ones. What others build on has its own, so that
+        // its styles come before theirs.
         codeSplitting: {
           groups: [
             { name: 'libraries', test: /node_modules/, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },
+            { name: 'mana', test: MANA_BASE, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },
+            { name: 'messages', test: MANA_MESSAGES, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },
             { name: 'start', tags: ['$initial'], maxSize: MAX_CHUNK_SIZE },
           ],
         },

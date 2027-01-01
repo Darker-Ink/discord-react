@@ -1,6 +1,15 @@
 import type { Guild, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Combobox, ComboboxInput, ComboboxListbox, Dialog, SelectOption } from 'discord-mana';
+import clsx from 'clsx';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxListbox,
+  Dialog,
+  SelectOption,
+  ThemeProvider,
+  useManaContext,
+} from 'discord-mana';
 import { RoleColor } from '@/shared/components/RoleColor';
 import styles from './RoleMenu.module.css';
 
@@ -17,9 +26,8 @@ const findRoles = <Option extends { label: string }>(options: Option[], query: s
   return text.trim() ? options.filter(({ label }) => label.toLowerCase().includes(text)) : options;
 };
 
-/** Picks one of the roles that the user can give out. */
-export const RoleMenu = ({ guild, roles, onSelect, onClose }: RoleMenuProps) => (
-  <Dialog className={styles.picker} aria-label={intl.string(t.ADD_ROLE_A11Y_LABEL)}>
+const Picker = ({ guild, roles, onSelect, onClose, className }: RoleMenuProps & { className: string }) => (
+  <Dialog className={clsx(styles.picker, className)} aria-label={intl.string(t.ADD_ROLE_A11Y_LABEL)}>
     <Combobox
       selectionMode="single"
       value={null}
@@ -52,3 +60,10 @@ export const RoleMenu = ({ guild, roles, onSelect, onClose }: RoleMenuProps) => 
     </Combobox>
   </Dialog>
 );
+
+/** Picks one of the roles that the user can give out. It has the theme of the app, whatever the profile looks like. */
+export const RoleMenu = (props: RoleMenuProps) => {
+  const { theme } = useManaContext();
+
+  return <ThemeProvider theme={theme}>{(themeClass) => <Picker {...props} className={themeClass} />}</ThemeProvider>;
+};

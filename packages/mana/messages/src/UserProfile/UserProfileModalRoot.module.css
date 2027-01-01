@@ -1,4 +1,5 @@
-.root {
+/* Twice, so that it wins over the size of other modals in whatever order the two files load. */
+.root.root {
   --custom-modal-v2-width: 100vw;
   --custom-modal-v2-max-width: none;
   --custom-modal-v2-height: 100vh;
@@ -20,23 +21,23 @@
   position: relative;
   width: 100%;
 }
-:global(.enable-forced-colors) .root {
+:global(.enable-forced-colors) .root.root {
   border: none !important;
 }
 @media (min-width: 929px) {
-  .root {
+  .root.root {
     --custom-modal-v2-width: 962px;
     --custom-modal-v2-max-width: calc(100vw - var(--space-48) * 2);
     --custom-modal-v2-profile-width: min(max(300px, calc(45.5vw - var(--space-48) * 0.91)), 400px);
   }
 }
 @media (min-width: 1169px) {
-  .root {
+  .root.root {
     --custom-modal-v2-editing-panel-width: calc(var(--custom-modal-v2-editing-panel-inner-width) + 2px);
   }
 }
 @media (min-height: 785px) {
-  .root {
+  .root.root {
     --custom-modal-v2-height: min(800px, calc(100vh - var(--space-48) * 2));
     margin-block: 0;
   }
@@ -44,18 +45,18 @@
 .root.hasPrivateBanner {
   --custom-modal-v2-private-banner-height: var(--space-48);
 }
-:global(.platform-linux) .root,
-:global(.platform-osx) .root,
-:global(.platform-win) .root {
+:global(.platform-linux) .root.root,
+:global(.platform-osx) .root.root,
+:global(.platform-win) .root.root {
   --custom-modal-v2-system-bar-padding: var(--custom-app-top-bar-height);
   --custom-modal-v2-header-button-top: calc(
     var(--space-8) + max(var(--custom-modal-v2-system-bar-padding), var(--custom-modal-v2-private-banner-height))
   );
 }
 @media (min-height: 785px) {
-  :global(.platform-linux) .root,
-  :global(.platform-osx) .root,
-  :global(.platform-win) .root {
+  :global(.platform-linux) .root.root,
+  :global(.platform-osx) .root.root,
+  :global(.platform-win) .root.root {
     --custom-modal-v2-system-bar-padding: 0px;
     --custom-modal-v2-header-button-top: var(--space-8);
   }
