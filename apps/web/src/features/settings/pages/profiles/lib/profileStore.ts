@@ -2,6 +2,7 @@ import { ME } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 import { client } from '@/shared/lib/client';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';
+import { windowStore } from '@/features/settings/lib/navigation/windowStore';
 import { getRealChanges, getSavedFields, type ProfileDraft } from './profileFields';
 
 export type ProfileTab = 'main' | 'servers';
@@ -23,16 +24,22 @@ interface ProfileState {
   isSaving: boolean;
 }
 
-const NO_CHANGES = { drafts: {}, errors: {} };
+const NO_CHANGES = { drafts: {}, errors: {}, isSaving: false };
 
 export const profileStore = createStore<ProfileState>(() => ({
   tab: 'main',
   guildId: null,
-  isSaving: false,
   ...NO_CHANGES,
 }));
 
 clearOnLogout(profileStore);
+
+// The next time the settings open, it's the main profile again.
+windowStore.subscribe(({ page }, { page: pageBefore }) => {
+  if (pageBefore !== undefined && page === undefined) {
+    profileStore.setState({ tab: 'main' });
+  }
+});
 
 /** A mistake in one of these goes away as soon as it's changed. */
 const ERROR_FIELDS: Partial<Record<keyof ProfileDraft, string[]>> = {
