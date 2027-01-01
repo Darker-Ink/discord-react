@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "您的最愛項目已達上限。",
+  "GIF_PICKER_RELATED_SEARCH": "你的完美 GIF 就藏在另一座城堡裡。試試我們在底下建議的關鍵字！",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "熱門 GIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "新增至最愛項目",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "從最愛項目移除",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "噢，快把它們加入最愛項目吧...拜託",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "你還在這裡幹嘛？",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "不如...把一些 GIF 加入最愛項目吧？",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "按一下 gif 角落的星號，將該 gif 加入最愛項目",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "沒有最愛 GIF 符合您的搜尋。",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "最愛項目會在這裡顯示！",
+  "NO_GIF_SEARCH_RESULTS": "沒有 GIF 符合您的搜尋。",
+  "SEARCH_FAVORITE_GIFS": "搜尋最愛項目",
+  "SEARCH_KLIPY": "搜尋 Klipy"
+}

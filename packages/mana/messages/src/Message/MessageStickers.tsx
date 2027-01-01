@@ -1,4 +1,6 @@
+import { Fragment } from 'react';
 import { CDN_URL } from '@discord-mana/components';
+import { useMediaContext } from '../media/MediaContext';
 import { useMessageI18n } from './messageI18n';
 import { getStickerLabel } from './stickerLabel';
 import { StickerFormatType, type APIStickerItem } from './types';
@@ -9,7 +11,11 @@ const SIZE = 160;
 const MEDIA_URL = CDN_URL.replace('cdn.discordapp.com', 'media.discordapp.net');
 
 /** Lottie stickers need a player, so they have no image. */
-export const getStickerURL = ({ id, format_type: format }: APIStickerItem, size: number = SIZE) => {
+export const getStickerURL = (
+  { id, format_type: format }: APIStickerItem,
+  size: number = SIZE,
+  { isStill = false }: { isStill?: boolean } = {},
+) => {
   const scale = Math.min(2, Math.ceil(globalThis.devicePixelRatio ?? 1));
   const query = `size=${size * scale}`;
 
@@ -17,20 +23,22 @@ export const getStickerURL = ({ id, format_type: format }: APIStickerItem, size:
     case StickerFormatType.Lottie:
       return null;
     case StickerFormatType.GIF:
-      return `${MEDIA_URL}/stickers/${id}.gif?${query}`;
+      return `${MEDIA_URL}/stickers/${id}.${isStill ? 'png' : 'gif'}?${query}`;
     case StickerFormatType.APNG:
-      return `${MEDIA_URL}/stickers/${id}.png?${query}`;
+      return `${MEDIA_URL}/stickers/${id}.png?${query}${isStill ? '&passthrough=false' : ''}`;
     default:
       return `${MEDIA_URL}/stickers/${id}.webp?${query}&quality=lossless`;
   }
 };
 
-/** A message's stickers, at the client's size. Lottie ones show their name. */
+/** A message's stickers, at the client's size. Lottie ones show their name, unless the app can draw them. */
 export const MessageStickers = ({ stickers }: { stickers: readonly APIStickerItem[] }) => {
   const i18n = useMessageI18n();
+  const { renderSticker } = useMediaContext();
   return (
     <div className={styles.stickers}>
       {stickers.map((sticker) => {
+        if (renderSticker != null) return <Fragment key={sticker.id}>{renderSticker(sticker, SIZE)}</Fragment>;
         const url = getStickerURL(sticker);
         return url != null ? (
           <img

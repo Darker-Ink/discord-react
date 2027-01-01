@@ -1,0 +1,15 @@
+.tile {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 1px;
+  border-radius: 8px;
+  background-color: var(--background-base-low);
+  cursor: pointer;
+}
+
+.inspected {
+  background-color: var(--background-mod-normal);
+}

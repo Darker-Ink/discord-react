@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Çıkartma ID'sini kopyala",
+  "COPY_STICKER_IMAGE_LINK": "Çıkartma Görsel Bağlantısını Kopyala",
+  "FAVORITE_STICKER": "Çıkartmayı Favorilere Ekle",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Mesaja eklenen {name} çıkartmasını kaldır",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Başka bir terim aramayı veya aşağıdan seçmeyi dene",
+  "SEARCH_FOR_STICKER": "Mükemmel çıkartmayı bul",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategori, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Sık Kullanılan",
+  "STICKER_FROM_SOURCE": "**{source}** paketinden",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Sık kullanılan",
+  "STICKER_PICKER_CREATE_STICKER": "Çıkartma Ekle",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Bu sunucuya bir çıkartma yükle",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Çıkartmaları Yönet",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Sunucun birkaç çıkartma yüklemeni bekliyor!",
+  "UNFAVORITE_STICKER": "Çıkartmayı Favorilerden Kaldır"
+}

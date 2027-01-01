@@ -5,6 +5,7 @@ import { MediaInteractionContext } from '../media/MediaInteractionContext';
 import { getAttachmentSrc } from '../media/mediaUrl';
 import type { MediaViewerItem } from '../media/mediaViewerTypes';
 import { preloadZoomedImage } from '../media/preload';
+import { toFavoritableGif, useGifFavoriteButton } from '../media/useGifFavoriteButton';
 import { MediaMosaic } from '../MediaMosaic/MediaMosaic';
 import type { MediaMosaicItemProps } from '../MediaMosaic/types';
 import type { EmbedSourceMetadata, RenderImageComponent } from './renderProps';
@@ -50,6 +51,7 @@ export const EmbedGallery = ({
 }: EmbedGalleryProps) => {
   const { disableAnimations } = useContext(MediaInteractionContext);
   const { openMediaViewer } = useContext(MediaContext);
+  const renderFavoriteButton = useGifFavoriteButton();
   const { srcToOnClickOverride, srcToHandlePreloadImage } = useMemo(
     () =>
       createMediaViewerHandlers(
@@ -114,7 +116,12 @@ export const EmbedGallery = ({
           renderAudioComponent: noop,
           renderPlaintextFilePreview: noop,
           renderGenericFileComponent: noop,
-          gifFavoriteButton: renderGifFavoriteButton?.(image),
+          gifFavoriteButton:
+            renderGifFavoriteButton?.(image) ??
+            (() =>
+              renderFavoriteButton(
+                toFavoritableGif({ ...image, proxyUrl: image.proxyURL, isAnimated: image.srcIsAnimated }),
+              )),
           canRemoveItem: false,
           canEditItem: false,
           onRemoveItem: noop,
@@ -134,6 +141,7 @@ export const EmbedGallery = ({
       renderImageComponent,
       defaultAlt,
       renderGifFavoriteButton,
+      renderFavoriteButton,
     ],
   );
   return (

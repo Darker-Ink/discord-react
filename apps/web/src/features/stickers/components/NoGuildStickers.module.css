@@ -1,0 +1,22 @@
+.notice {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  height: 54px;
+  margin-inline: 4px;
+  padding-block: 8px;
+  padding-inline: 8px 12px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--background-base-lowest);
+}
+
+.icon {
+  width: 24px;
+  margin-inline-end: 8px;
+  color: var(--interactive-text-default);
+}
+
+.text {
+  flex: 1;
+}

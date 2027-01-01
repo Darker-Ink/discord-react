@@ -1,0 +1,49 @@
+.label {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background-color: var(--background-scrim);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 16px;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 60%);
+  transition: backdrop-filter 0.15s ease-out;
+}
+
+.favorites {
+  background-color: color-mix(in srgb, var(--background-brand), transparent 20%);
+}
+
+.label:hover,
+.focused {
+  border-color: var(--border-strong);
+  backdrop-filter: brightness(60%) blur(4px);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 4px;
+}
+
+.loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+  overflow: hidden;
+  opacity: 0.1;
+}
+
+.placeholder {
+  height: 110px;
+  border-radius: 5px;
+  background-color: var(--black);
+}

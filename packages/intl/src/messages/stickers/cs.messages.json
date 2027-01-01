@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopírovat ID samolepky",
+  "COPY_STICKER_IMAGE_LINK": "Kopírovat odkaz na obrázek samolepky",
+  "FAVORITE_STICKER": "Přidat samolepku do oblíbených",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Odebrat ze zprávy připojenou samolepku {name}",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Zkus hledat jiný výraz nebo nějaký vyber níže",
+  "SEARCH_FOR_STICKER": "Najdi perfektní samolepku",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategorie, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Často používané",
+  "STICKER_FROM_SOURCE": "z **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Často používané",
+  "STICKER_PICKER_CREATE_STICKER": "Přidat samolepku",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Nahrát samolepku na tento server",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Spravovat samolepky",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Tvůj server už se těší, až nahraješ samolepky!",
+  "UNFAVORITE_STICKER": "Odebrat samolepku z oblíbených"
+}

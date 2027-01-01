@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "スタンプIDをコピー",
+  "COPY_STICKER_IMAGE_LINK": "スタンプ画像リンクをコピー",
+  "FAVORITE_STICKER": "スタンプをお気に入りに追加",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "メッセージから添付された{name}スタンプを削除",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "別の検索語を使うか、次から選択してください",
+  "SEARCH_FOR_STICKER": "完璧なスタンプを見つけよう",
+  "STICKER_CATEGORY_A11Y_LABEL": "カテゴリー、{categoryName}",
+  "STICKER_CATEGORY_RECENT": "よく使うスタンプ",
+  "STICKER_FROM_SOURCE": "スタンプ提供元：**{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "よく使うスタンプ",
+  "STICKER_PICKER_CREATE_STICKER": "スタンプを追加",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "このサーバーにスタンプをアップロードする",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "スタンプの管理",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "サーバーのみんながスタンプのアップロードを待っていますよ！",
+  "UNFAVORITE_STICKER": "スタンプをお気に入りから削除"
+}

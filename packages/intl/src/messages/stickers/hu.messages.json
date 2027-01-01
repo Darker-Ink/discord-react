@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Matricaazonosító másolása",
+  "COPY_STICKER_IMAGE_LINK": "Matrica-képhivatkozás másolása",
+  "FAVORITE_STICKER": "Matrica hozzáadása a Kedvencekhez",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "A mellékelt {name} matrica eltávolítása az üzenetből",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Próbálj más kifejezésre keresni vagy válassz az alábbiak közül",
+  "SEARCH_FOR_STICKER": "Találd meg a tökéletes matricát!",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategória, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Gyakran használt",
+  "STICKER_FROM_SOURCE": "innen: **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Gyakran használt",
+  "STICKER_PICKER_CREATE_STICKER": "Matrica hozzáadása",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Matrica feltöltése erre a szerverre",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Matricák kezelése",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "A szervered arra vár, hogy feltölts néhány matricát.",
+  "UNFAVORITE_STICKER": "Matrica eltávolítása a Kedvencek közül"
+}

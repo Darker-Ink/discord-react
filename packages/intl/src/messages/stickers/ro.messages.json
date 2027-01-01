@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Copiază ID-ul stickerului",
+  "COPY_STICKER_IMAGE_LINK": "Copiază linkul imaginii stickerului",
+  "FAVORITE_STICKER": "Adaugă stickerul la favorite",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Elimină stickerul {name} atașat la mesaj",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Caută alt termen sau selectează unul de mai jos",
+  "SEARCH_FOR_STICKER": "Găsește stickerul perfect",
+  "STICKER_CATEGORY_A11Y_LABEL": "Categorie, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Folosite frecvent",
+  "STICKER_FROM_SOURCE": "din **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Folosite frecvent",
+  "STICKER_PICKER_CREATE_STICKER": "Adaugă un sticker",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Încarcă un sticker pe acest server",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Gestionează stickerele",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Serverul tău așteaptă să încarci niște stickere!",
+  "UNFAVORITE_STICKER": "Scoate stickerul de la favorite"
+}

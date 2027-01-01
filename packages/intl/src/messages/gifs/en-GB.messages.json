@@ -1,0 +1,12 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "You cannot have more favourites.",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Add to Favourites",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Remove from Favourites",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Erm, go and favourite them… please",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Why, er, are you still here?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "So erm… maybe go favourite some GIFs?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Click the star in the corner of a GIF to favourite it",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "No favourite GIFs match your search.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Favourites will show up here!",
+  "SEARCH_FAVORITE_GIFS": "Search Favourites"
+}

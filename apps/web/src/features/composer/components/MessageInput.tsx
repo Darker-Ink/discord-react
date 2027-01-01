@@ -1,18 +1,20 @@
-import { getMessageLimit, type Channel } from '@discord/core';
+import { getMessageLimit, type Channel, type Sticker } from '@discord/core';
 import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
 import { useComposerFocus } from '@/features/composer/hooks/useComposerFocus';
 import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
+import { useExpressionPickers } from '@/features/composer/hooks/useExpressionPickers';
 import { usePendingReply } from '@/features/composer/hooks/usePendingReply';
 import { useShownButtons } from '@/features/composer/hooks/useShownButtons';
 import { useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
 import { useHasUploads } from '@/features/composer/hooks/useUploads';
 import { explainTooLong, findSendProblem, type SendProblem } from '@/features/composer/lib/checkMessage';
 import { getContentWarning } from '@/features/composer/lib/contentWarnings';
-import { stopReply } from '@/features/composer/lib/composerStore';
+import { removeSticker, stopReply } from '@/features/composer/lib/composerStore';
 import { editLastMessage } from '@/features/composer/lib/editLastMessage';
 import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
 import { MESSAGE_INPUT, PANEL_INPUT } from '@/features/composer/lib/inputType';
@@ -26,6 +28,7 @@ import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { startTyping } from '@/shared/lib/startTyping';
+import { AttachedSticker } from './AttachedSticker';
 import { AttachMenu } from './AttachMenu';
 import styles from './MessageInput.module.css';
 import { ReplyBar } from './ReplyBar';
@@ -50,6 +53,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const [draft, setDraft] = useDraft(id);
   const reply = usePendingReply(id);
   const hasFiles = useHasUploads(id);
+  const sticker = useAttachedSticker(id);
   const limit = getMessageLimit(useCurrentUser());
   const canUpload = useCanUpload(channel);
   const isImmune = useIsSlowModeImmune(id);
@@ -94,10 +98,37 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
     }
   };
 
+  /** A GIF or a sticker, without what's in the input. */
+  const sendAlone = ({ content, sticker: only }: { content: string; sticker?: Sticker }) => {
+    const problem = findSendProblem(channel, { content, hasFiles: !!only, maxLength: limit, isImmune });
+
+    if (problem) {
+      explainProblem(problem, content);
+
+      return;
+    }
+
+    client.messages.send(id, { content, reply: reply ?? undefined, stickers: only && [only] });
+    stopReply(id);
+  };
+
+  const pickers = useExpressionPickers({
+    channel,
+    editorRef,
+    listId: id,
+    hasContent: draft.trim() !== '' || hasFiles || sticker !== undefined,
+    onSend: sendAlone,
+  });
+
   const onSubmit = async (text: string) => {
     const content = text.trim();
 
-    const problem = findSendProblem(channel, { content, hasFiles, maxLength: limit, isImmune });
+    const problem = findSendProblem(channel, {
+      content,
+      hasFiles: hasFiles || sticker !== undefined,
+      maxLength: limit,
+      isImmune,
+    });
 
     if (problem) {
       return explainProblem(problem, content);
@@ -113,14 +144,21 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
       return false;
     }
 
-    if (!hasFiles && runTextCommand(id, content, resolvers.resolveCustomEmoji)) {
+    if (!hasFiles && !sticker && runTextCommand(id, content, resolvers.resolveCustomEmoji)) {
       return true;
     }
 
-    client.messages.send(id, { content, reply: reply ?? undefined, files: getOutgoingFiles(id) });
+    client.messages.send(id, {
+      content,
+      reply: reply ?? undefined,
+      files: getOutgoingFiles(id),
+      stickers: sticker && [sticker],
+    });
+
     client.channels.stopTyping(id);
     recordSentEmojis(content);
     stopReply(id);
+    removeSticker(id);
     client.uploads.take(id);
 
     return true;
@@ -161,9 +199,15 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         maxCharacterCount={limit}
         resolvers={resolvers}
         emojiPickerProps={emojiPicker}
+        {...pickers}
         shownButtons={shownButtons}
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
-        attachments={<Uploads channelId={id} />}
+        attachments={
+          <>
+            <Uploads channelId={id} />
+            <AttachedSticker listId={id} />
+          </>
+        }
         renderAttachButton={(className) => (
           <AttachMenu channel={channel} isDisabled={isDisabled} className={className} />
         )}

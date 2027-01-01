@@ -31,5 +31,12 @@ export {
   type CategoryPillProps,
   type ExpressionGuildIconProps,
 } from './EmojiPickerCategoryList';
-export { createExpressionPickerStore, type ExpressionPickerStore } from './emojiPickerStore';
+export {
+  clearPersistedSearch,
+  createExpressionPickerStore,
+  InspectedExpressionChangeSource,
+  type ExpressionPickerStore,
+} from './emojiPickerStore';
+export { NITRO_DIVIDER_HEIGHT, NITRO_END_HEIGHT, NitroDivider, NitroEnd } from './NitroDivider';
+export { getGridItemId, GridActionType, useGridNavigator, type GridItemProps } from './useGridNavigator';
 export { useActiveCategoryOnScroll } from './EmojiPickerList';

@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Δεν μπορείς να έχεις περισσότερα αγαπημένα.",
+  "GIF_PICKER_RELATED_SEARCH": "Το τέλειο GIF σου βρίσκεται αλλού. Δοκίμασε τις λέξεις-κλειδιά που σου προτείνουμε παρακάτω!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Τάσεις στα GIFs",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Προσθήκη στα αγαπημένα",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Αφαίρεση από τα αγαπημένα",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Εε, πηγαίνετε και βάλτε τα στα αγαπημένα...σας παρακαλώ",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Γιατί είστε ακόμα εδώ;",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Οπότε...μήπως να βάζατε στα αγαπημένα μερικά GIFs;",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Κάντε κλικ στο αστέρι στην άκρη ενός gif για να το βάλετε στα αγαπημένα",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Κανένα αγαπημένο GIF δεν ταιριάζει με την αναζήτησή σου.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Τα αγαπημένα θα εμφανίζονται εδώ!",
+  "NO_GIF_SEARCH_RESULTS": "Δεν υπάρχουν GIFs που να ταιριάζουν στην αναζήτησή σας.",
+  "SEARCH_FAVORITE_GIFS": "Αναζήτηση Αγαπημένων",
+  "SEARCH_KLIPY": "Αναζήτηση Klipy"
+}

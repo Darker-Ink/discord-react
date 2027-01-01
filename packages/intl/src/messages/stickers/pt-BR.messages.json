@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Copiar ID de Figurinha",
+  "COPY_STICKER_IMAGE_LINK": "Copiar link de imagem da figurinha",
+  "FAVORITE_STICKER": "Favoritar Figurinha",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Remover figurinha {name} anexada na mensagem",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Tente buscar outro termo ou selecione um abaixo",
+  "SEARCH_FOR_STICKER": "Encontre a figurinha perfeita",
+  "STICKER_CATEGORY_A11Y_LABEL": "Categoria, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Utilizados com frequência",
+  "STICKER_FROM_SOURCE": "de **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Utilizadas com frequência",
+  "STICKER_PICKER_CREATE_STICKER": "Adicionar figurinha",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Enviar uma figurinha para este servidor",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Gerenciar figurinhas",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Seu servidor está esperando as figurinhas que você vai enviar!",
+  "UNFAVORITE_STICKER": "Desfavoritar Figurinha"
+}

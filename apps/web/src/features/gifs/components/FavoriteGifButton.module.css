@@ -1,0 +1,70 @@
+.button {
+  position: relative;
+  padding: 6px;
+  border-radius: 5px;
+  background-color: var(--background-base-low);
+  color: var(--icon-strong);
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus,
+.favorite {
+  color: var(--yellow-300);
+}
+
+/* The ring that spreads when it becomes a favorite. */
+.button::after {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  border: 2px solid var(--yellow-300);
+  border-radius: 50%;
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.icon {
+  display: block;
+}
+
+.favorite.pulsing::after {
+  animation: favorite-gif-ring 0.45s ease;
+}
+
+.favorite.pulsing .icon {
+  animation: favorite-gif-bounce 0.4s linear;
+}
+
+@keyframes favorite-gif-ring {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+
+  90% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes favorite-gif-bounce {
+  25% {
+    transform: scale(0.6);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "คุณไม่สามารถมีรายการโปรดมากกว่านี้ได้",
+  "GIF_PICKER_RELATED_SEARCH": "GIF ที่ใช่สำหรับคุณอยู่ในปราสาทอื่น ลองคำที่แนะนำข้างล่างดูสิ!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "GIFs ที่ได้รับความนิยม",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "เพิ่มในรายการโปรด",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "ลบออกจากรายการโปรด",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "อ่า เลือกที่ชอบ... ได้โปรด",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "ทำไม เอ่อ คุณยังอยู่ @here?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "แล้วก็ อ่า...อาจจะเลือก GIFs ที่ชอบมาสักหน่อย?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "คลิกที่รูปดาวที่มุมของ gif เพื่อแสดงรายการโปรด",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "ไม่พบ GIF ที่ชื่นชอบที่ตรงกับการค้นหาของคุณ",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "สิ่งที่ชอบที่สุดจะแสดง @here!",
+  "NO_GIF_SEARCH_RESULTS": "ไม่พบ GIFs ที่ตรงกับคำค้นหา",
+  "SEARCH_FAVORITE_GIFS": "ค้นหารายการโปรด",
+  "SEARCH_KLIPY": "ค้นหา Klipy"
+}

@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Ne možeš imati više favorita.",
+  "GIF_PICKER_RELATED_SEARCH": "Tvoj savršeni GIF nalazi se u nekom drugom dvorcu. Pokušaj ključne riječi predložene u nastavku!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Sve popularniji GIF-ovi",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Dodaj u favorite",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Ukloni iz favorita",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Ajde, odi i stavi ih u favorite... molimo te",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Hm, a zašto si još tu?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "A kako bi bilo da... malo odeš i prebaciš neki GIF u favorite?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Klikni na zvjezdicu u kutu gifa da bi on ušao u omiljene",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Nijedan omiljeni GIF ne odgovara tvojoj pretrazi.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Omiljeni će se pojaviti ovdje!",
+  "NO_GIF_SEARCH_RESULTS": "Niti jedan GIF ne odgovara tvojoj pretrazi.",
+  "SEARCH_FAVORITE_GIFS": "Traži omiljene",
+  "SEARCH_KLIPY": "Pretraži Klipy"
+}

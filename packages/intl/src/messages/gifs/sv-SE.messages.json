@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Du kan inte ha fler favoriter.",
+  "GIF_PICKER_RELATED_SEARCH": "Du får leta efter din perfekta GIF någon annanstans. Pröva med några av de rekommenderade nyckelorden nedan!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Populära GIF:ar",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Lägg till i Favoriter",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Ta bort från Favoriter",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Öh, gör dem till favoriter ... snälla",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Varför är du fortfarande kvar här?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Sååå ... ska vi göra några GIF:ar till favoriter?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Klicka på stjärnan i kanten av en GIF för att göra den till favorit",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Inga favoritmarkerade GIF-filer matchar din sökning.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Favoriterna visas här uppe!",
+  "NO_GIF_SEARCH_RESULTS": "Ingen GIF:are matchar din sökning.",
+  "SEARCH_FAVORITE_GIFS": "Sök favoriter",
+  "SEARCH_KLIPY": "Sök i Klipy"
+}

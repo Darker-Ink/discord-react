@@ -1,0 +1,17 @@
+/* Covers the space in front of the stickers too. */
+.heading {
+  position: sticky;
+  inset-block-start: 0;
+  margin-inline-start: -8px;
+  padding-inline-start: 8px;
+}
+
+/* The color of its section shows through, until stickers are under it. */
+.heading.locked {
+  margin-block-end: var(--space-16);
+  background-color: transparent;
+}
+
+.heading.active {
+  background-color: var(--background-surface-high);
+}

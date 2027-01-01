@@ -1,0 +1,34 @@
+.sticker {
+  position: relative;
+  user-select: none;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.failed,
+.loading {
+  width: 100%;
+  height: 100%;
+  background: var(--interactive-background-active);
+}
+
+.failed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.failed,
+.loading,
+.masked {
+  mask: url('./sticker-mask.svg') 0 0 / 100% 100%;
+}

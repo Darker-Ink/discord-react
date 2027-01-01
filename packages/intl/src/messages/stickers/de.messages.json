@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Sticker-ID kopieren",
+  "COPY_STICKER_IMAGE_LINK": "Sticker–Bildlink kopieren",
+  "FAVORITE_STICKER": "Sticker zu Favoriten hinzufügen",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Angehängten {name}-Sticker von Nachricht entfernen.",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Suche nach einem anderen Begriff oder wähle einen von unten aus",
+  "SEARCH_FOR_STICKER": "Finde den perfekten Sticker",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategorie, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Häufig verwendet",
+  "STICKER_FROM_SOURCE": "von **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Häufig verwendet",
+  "STICKER_PICKER_CREATE_STICKER": "Sticker hinzufügen",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Sticker auf diesen Server hochladen",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Sticker verwalten",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Dein Server wartet darauf, dass du ein paar Sticker hochlädst!",
+  "UNFAVORITE_STICKER": "Sticker aus Favoriten entfernen"
+}

@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopier klistremerke-ID",
+  "COPY_STICKER_IMAGE_LINK": "Kopier lenke til klistremerke-bilde",
+  "FAVORITE_STICKER": "Sett klistremerke som favoritt",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Fjern det festede {name}-klistremerket fra meldingen",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Prøv å søke etter noe annet, eller velg noe nedenfor",
+  "SEARCH_FOR_STICKER": "Finn et perfekt klistremerke",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategori, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Ofte brukt",
+  "STICKER_FROM_SOURCE": "fra **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Ofte brukt",
+  "STICKER_PICKER_CREATE_STICKER": "Legg til klistremerke",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Last opp et klistremerke til serveren",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Administrer klistremerker",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Serveren din venter på at du skal laste opp klistremerker!",
+  "UNFAVORITE_STICKER": "Fjern klistremerke som favoritt"
+}

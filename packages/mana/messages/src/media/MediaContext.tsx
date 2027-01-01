@@ -1,5 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import type { APIStickerItem } from '../Message/types';
 import type { MediaViewerOpenOptions } from './mediaViewerTypes';
+import type { FavoritableGif } from './useGifFavoriteButton';
 
 // English strings the media components render. Discord's client fills these from its translations.
 export const DEFAULT_MEDIA_I18N = {
@@ -89,6 +91,10 @@ export interface MediaContextValue {
   openMediaViewer?: (options: MediaViewerOpenOptions) => void;
   /** Shows a text file in the message. Without it, text files are cards like other files. */
   renderTextFile?: (props: TextFileRenderProps) => ReactNode;
+  /** Draws a message's sticker, at a size in pixels. Without it, Lottie stickers only show their name. */
+  renderSticker?: (sticker: APIStickerItem, size: number) => ReactNode;
+  /** The star over GIFs in messages. Without it there's none. */
+  renderGifFavoriteButton?: (gif: FavoritableGif) => ReactNode;
 }
 
 export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
@@ -101,6 +107,8 @@ export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
   isWindowFocused: undefined,
   openMediaViewer: undefined,
   renderTextFile: undefined,
+  renderSticker: undefined,
+  renderGifFavoriteButton: undefined,
 };
 
 export const MediaContext = createContext<MediaContextValue>(DEFAULT_MEDIA_CONTEXT);
@@ -126,6 +134,8 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
     isWindowFocused,
     openMediaViewer,
     renderTextFile,
+    renderSticker,
+    renderGifFavoriteButton,
   } = overrides;
   const overridesViewer = 'openMediaViewer' in overrides;
   const value = useMemo<MediaContextValue>(
@@ -139,6 +149,8 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       isWindowFocused: isWindowFocused ?? parent.isWindowFocused,
       openMediaViewer: overridesViewer ? openMediaViewer : parent.openMediaViewer,
       renderTextFile: renderTextFile ?? parent.renderTextFile,
+      renderSticker: renderSticker ?? parent.renderSticker,
+      renderGifFavoriteButton: renderGifFavoriteButton ?? parent.renderGifFavoriteButton,
     }),
     [
       parent,
@@ -152,6 +164,8 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       openMediaViewer,
       overridesViewer,
       renderTextFile,
+      renderSticker,
+      renderGifFavoriteButton,
     ],
   );
   return <MediaContext.Provider value={value}>{children}</MediaContext.Provider>;

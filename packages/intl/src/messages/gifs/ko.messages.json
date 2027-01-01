@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "즐겨찾기를 더는 추가할 수 없어요.",
+  "GIF_PICKER_RELATED_SEARCH": "찾으시는 완벽한 GIF는 다른 성에 있어요. 아래의 제안 검색어를 사용해보세요!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "인기 GIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "즐겨찾기에 추가하기",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "즐겨찾기에서 제거하기",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "제발 즐겨찾기에 추가해 보세요.",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "왜 아직도 여기 계신 거죠?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "그러니까... GIF를 즐겨찾기에 추가해 보실래요?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "gif 구석에 있는 별을 클릭하면 즐겨찾기에 추가할 수 있어요",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "검색어와 일치하는 즐겨찾기 GIF가 없어요.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "즐겨찾기한 항목은 여기 나타나요!",
+  "NO_GIF_SEARCH_RESULTS": "검색과 일치하는 GIF가 없어요.",
+  "SEARCH_FAVORITE_GIFS": "즐겨찾기 검색하기",
+  "SEARCH_KLIPY": "Klipy 검색"
+}

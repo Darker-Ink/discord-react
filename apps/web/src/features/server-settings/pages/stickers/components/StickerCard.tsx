@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import { Clickable, PencilIcon, Spinner, Text, Tooltip, useProfileAssets, XSmallIcon } from 'discord-mana';
 import { useEffect, useState } from 'react';
-import { StickerImage } from '@/features/server-settings/components/sticker/StickerImage';
+import { StickerImage } from '@/shared/components/StickerImage/StickerImage';
 import { useExpressionAccess } from '@/features/server-settings/hooks/useExpressionAccess';
 import { serverSettingsModals } from '@/features/server-settings/modals';
 import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';

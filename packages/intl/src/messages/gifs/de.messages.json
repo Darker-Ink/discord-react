@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Du kannst nicht noch mehr Favoriten haben.",
+  "GIF_PICKER_RELATED_SEARCH": "Dein perfektes GIF ist in einem anderen Schloss. Versuch es mit einem der unten vorgeschlagenen Suchbegriffe!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Angesagte GIFs",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Zu Favoriten hinzufügen",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Aus Favoriten entfernen",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Äh, füg ein paar Favoriten hinzu … bitte",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Ähm, warum bist du immer noch hier?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Also, ähm … Vielleicht solltest du dir ein paar Lieblings-GIFs suchen?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Klick auf den Stern in der Ecke eines GIFs, um es als Favorit zu speichern",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Keine Lieblings-GIFs entsprechen deiner Suche.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Hier werden deine Favoriten angezeigt!",
+  "NO_GIF_SEARCH_RESULTS": "Kein GIF entspricht deinem Suchbegriff.",
+  "SEARCH_FAVORITE_GIFS": "Favoriten durchsuchen",
+  "SEARCH_KLIPY": "Klipy durchsuchen"
+}

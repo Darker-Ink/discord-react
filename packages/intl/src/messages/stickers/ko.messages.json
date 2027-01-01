@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "스티커 ID 복사하기",
+  "COPY_STICKER_IMAGE_LINK": "스티커 이미지 링크 복사",
+  "FAVORITE_STICKER": "즐겨찾기에 스티커 추가",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "메시지에 첨부된 {name} 스티커 제거",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "다른 단어로 검색하거나 아래 단어 중 하나를 선택하세요",
+  "SEARCH_FOR_STICKER": "딱 맞는 스티커 찾기",
+  "STICKER_CATEGORY_A11Y_LABEL": "{categoryName} 카테고리",
+  "STICKER_CATEGORY_RECENT": "자주 사용하는 항목",
+  "STICKER_FROM_SOURCE": "출처: **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "자주 사용하는 항목",
+  "STICKER_PICKER_CREATE_STICKER": "스티커 추가하기",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "이 서버에 스티커 올리기",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "스티커 관리하기",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "서버에 스티커를 업로드해보세요!",
+  "UNFAVORITE_STICKER": "즐겨찾기에서 스티커 제거"
+}

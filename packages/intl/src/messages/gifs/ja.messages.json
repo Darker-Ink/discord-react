@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "これ以上お気に入り登録はできません。",
+  "GIF_PICKER_RELATED_SEARCH": "あなたの求めるGIF姫は別の城に連れ去られました。関連キーワードで検索してみてください！",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "トレンドのGIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "お気に入りに追加",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "お気に入りから削除",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "あ、これをお気に入りにしてください…お願いします",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "どうしてまだここにいるんですか？",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "それなら…いくつかGIFをお気に入りにしますか？",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "GIFの隅にある星をクリックすると、お気に入りに追加されます",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "検索に一致するお気に入りのGIFがありません。",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "お気に入りはここに表示されます！",
+  "NO_GIF_SEARCH_RESULTS": "検索に一致するGIFがありません",
+  "SEARCH_FAVORITE_GIFS": "お気に入りを検索",
+  "SEARCH_KLIPY": "Klipyを検索"
+}

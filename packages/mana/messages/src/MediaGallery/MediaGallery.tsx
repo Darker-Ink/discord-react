@@ -19,6 +19,7 @@ import { getAttachmentSrc, isImageLoaded, loadImage, toURLSafe } from '../media/
 import { hasDimensions } from '../media/sizing';
 import { preloadZoomedImage } from '../media/preload';
 import type { MediaViewerItem } from '../media/mediaViewerTypes';
+import { toFavoritableGif, useGifFavoriteButton } from '../media/useGifFavoriteButton';
 import { createMediaViewerHandlers, isImageContentType, isVideoContentType } from '../attachments/attachmentMedia';
 import styles from './MediaGalleryPlaceholder.module.css';
 
@@ -301,6 +302,7 @@ export const MediaGallery = <M,>({
   renderGifFavoriteButton,
 }: MediaGalleryProps<M>) => {
   const { gifAutoPlay, openMediaViewer } = useMediaContext();
+  const renderFavoriteButton = useGifFavoriteButton();
   const items = useMemo(() => {
     const galleryItems: MediaGalleryItem[] = apiItems.map((item) => ({
       media: createUnfurledMediaItem(item.media),
@@ -355,7 +357,10 @@ export const MediaGallery = <M,>({
         renderAudioComponent: renderNothing,
         renderPlaintextFilePreview: renderNothing,
         renderGenericFileComponent: renderNothing,
-        gifFavoriteButton: renderGifFavoriteButton != null ? () => renderGifFavoriteButton(media) : undefined,
+        gifFavoriteButton: () =>
+          renderGifFavoriteButton != null
+            ? renderGifFavoriteButton(media)
+            : renderFavoriteButton(toFavoritableGif({ ...media, isAnimated: isAnimated(media) })),
         onPlay: () => {},
         canRemoveItem: false,
         canEditItem: false,
@@ -374,6 +379,7 @@ export const MediaGallery = <M,>({
   }, [
     apiItems,
     message,
+    renderFavoriteButton,
     shouldHideMediaOptions,
     openMediaViewer,
     gifAutoPlay,

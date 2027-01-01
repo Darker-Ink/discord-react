@@ -1,4 +1,4 @@
-import { type Channel, getFavorites, getUserSetting } from '@discord/core';
+import { getUserSetting, type Channel } from '@discord/core';
 import type { EmojiPickerProps } from 'discord-mana';
 import { useMemo } from 'react';
 import { EmojiMenu } from '@/shared/components/EmojiButton/EmojiMenu';
@@ -6,6 +6,7 @@ import { client } from '@/shared/lib/client';
 import { DEFAULT_CHAT_EMOJIS, DEFAULT_REACTIONS, toEmojiReference, toggleFavoriteEmoji } from '@/shared/lib/emojiUsage';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { useClientStore } from './useClientStore';
+import { useFavoriteKeys } from './useFavoriteKeys';
 import { useFrequentKeys } from './useFrequentKeys';
 import { useEmojiGuilds } from './useEmojiGuilds';
 
@@ -25,8 +26,8 @@ export const useEmojiPicker = (channel?: Channel, kind: 'emoji' | 'reaction' = '
     return getUserSetting(settings, 'emojiPickerCollapsedSections');
   });
 
-  const frecency = useClientStore('userSettings', (state) => state.frecency);
-  const favoriteEmojis = useMemo(() => getFavorites(frecency, 'emoji').map(toEmojiReference), [frecency]);
+  const favoriteKeys = useFavoriteKeys('emoji');
+  const favoriteEmojis = useMemo(() => favoriteKeys.map(toEmojiReference), [favoriteKeys]);
 
   const frequentKeys = useFrequentKeys(kind);
 

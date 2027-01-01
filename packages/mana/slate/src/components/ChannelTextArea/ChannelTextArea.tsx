@@ -47,7 +47,13 @@ import type { CodeHighlightSpan, RichValue } from '../../core/types';
 import { Autocomplete, type AutocompleteHandle } from '../Autocomplete/Autocomplete';
 import { ChannelEditor, type ChannelEditorHandle } from './ChannelEditor';
 import { useChatInputI18n } from '../../i18n/chatInputI18n';
-import { AttachButton, ChannelTextAreaButtons, type ChannelTextAreaButtonsProps } from './ChannelTextAreaButtons';
+import {
+  AttachButton,
+  ChannelTextAreaButtons,
+  type ChannelTextAreaButtonsProps,
+  type ExpressionPickerHandle,
+  type RenderPicker,
+} from './ChannelTextAreaButtons';
 import { ChannelAttachmentArea } from './ChannelAttachmentArea';
 import { CharacterCount, getCharacterCountVisibility, NON_PREMIUM_MAX_MESSAGE_LENGTH } from './CharacterCount';
 import styles from './ChannelTextArea.module.css';
@@ -87,6 +93,9 @@ export interface SubmitCommand {
 
 /** Narrower than this, the GIF and sticker buttons are left out. */
 const ALL_BUTTONS_MIN_WIDTH = 450;
+
+/** The picker's width that large emojis need. */
+const LARGE_EMOJI_MIN_WIDTH = 538;
 
 export type ShownButtons = Pick<
   ChannelTextAreaButtonsProps,
@@ -131,6 +140,14 @@ export interface ChannelTextAreaProps {
     | 'defaultDiversitySurrogate'
     | 'onDiversitySurrogateChange'
   >;
+  /** What the GIF button opens, and the picker's tab. Neither shows without it. */
+  renderGifPicker?: RenderPicker;
+  renderStickerPicker?: RenderPicker;
+  /** Opens the picker from outside. */
+  pickerRef?: Ref<ExpressionPickerHandle>;
+  /** How wide the user made the picker, in pixels. */
+  pickerWidth?: number;
+  onPickerWidthChange?: (width: number) => void;
   /** Markdown rules used for styling and pills; defaults to the chat's. */
   rules?: MarkdownRules;
   highlightCode?: (code: string, lang: string) => CodeHighlightSpan[][] | null;
@@ -204,6 +221,11 @@ export const ChannelTextArea = ({
   applications: applicationsProp,
   applicationCommandsLoading = false,
   emojiPickerProps,
+  renderGifPicker,
+  renderStickerPicker,
+  pickerRef,
+  pickerWidth,
+  onPickerWidthChange,
   rules,
   highlightCode,
   placeholder,
@@ -450,20 +472,24 @@ export const ChannelTextArea = ({
         showAllButtons={showAllButtons}
         onSubmit={() => editorRef.current?.submit()}
         pickerAnchorRef={pickerAnchorRef}
-        renderEmojiPicker={(closePopout) => (
+        onPicked={() => editorRef.current?.focus()}
+        pickerRef={pickerRef}
+        pickerWidth={pickerWidth}
+        onPickerWidthChange={onPickerWidthChange}
+        renderGifPicker={renderGifPicker}
+        renderStickerPicker={renderStickerPicker}
+        renderEmojiPicker={({ closePicker, width }) => (
           <EmojiPicker
             {...emojiPickerProps}
             hasTabWrapper
+            persistSearch
+            containerWidth={width}
+            emojiSize={width < LARGE_EMOJI_MIN_WIDTH ? 40 : 48}
             pickerIntention={EmojiIntention.CHAT}
             guildId={guildId}
             // DMs have no server to add one to.
             showAddEmojiButton={guildId != null}
-            closePopout={() => {
-              closePopout();
-
-              // The popout gives the focus back to the button in the next frame, this comes after it.
-              requestAnimationFrame(() => requestAnimationFrame(() => editorRef.current?.focus()));
-            }}
+            closePopout={closePicker}
             onSelectEmoji={({ emoji }) =>
               editorRef.current?.insertEmoji({
                 emoji:
@@ -526,7 +552,10 @@ export const ChannelTextArea = ({
                   type === ChatInputTypes.CREATE_FORUM_POST || type === ChatInputTypes.FORWARD_MESSAGE_INPUT,
                 [styles.sansAttachButtonUserProfileReply]: type === ChatInputTypes.USER_PROFILE_REPLY,
               })}
-              onMouseDown={() => editorRef.current?.focus()}
+              onMouseDown={({ currentTarget, target }) => {
+                // React sends the clicks in the picker here too.
+                if (currentTarget.contains(target as Node)) editorRef.current?.focus();
+              }}
             >
               {attachButton}
               <FocusRing ringTarget={containerRef} ringClassName={styles.focusRing}>

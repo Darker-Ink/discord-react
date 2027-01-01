@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Bạn không thể có thêm mục yêu thích.",
+  "GIF_PICKER_RELATED_SEARCH": "Ảnh GIF bạn muốn tìm nằm ở chỗ khác cơ. Hãy thử các từ khóa gợi ý dưới đây!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Các ảnh GIF đang là xu hướng",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Thêm vào Ưa thích",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Xóa khỏi Ưa thích",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Đúng rồi, làm ơn… thích cái cho vui đi mà",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Còn chần chừ gì nữa?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "À ừm… thêm vài ảnh GIF vào ưa thích nhỉ?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Nhấn vào ngôi sao ở góc của ảnh gif để cho vào danh mục ưa thích",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Không có ảnh GIF nào khớp với tìm kiếm của bạn.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Các mục ưa thích sẽ hiển thị ở đây!",
+  "NO_GIF_SEARCH_RESULTS": "Không có ảnh GIF nào phù hợp với tìm kiếm của bạn.",
+  "SEARCH_FAVORITE_GIFS": "Tìm kiếm Ưa thích",
+  "SEARCH_KLIPY": "Tìm kiếm Klipy"
+}

@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Копіювати ID стікера",
+  "COPY_STICKER_IMAGE_LINK": "Копіювати посилання на зображення стікера",
+  "FAVORITE_STICKER": "Додати стікер до обраного",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Прибрати стікер {name}, прикріплений до повідомлення",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Спробуй пошукати за іншим словом або вибери з варіантів нижче",
+  "SEARCH_FOR_STICKER": "Знайди ідеальний стікер",
+  "STICKER_CATEGORY_A11Y_LABEL": "Категорія, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Часто вживані",
+  "STICKER_FROM_SOURCE": "від **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Часто вживані",
+  "STICKER_PICKER_CREATE_STICKER": "Додати стікер",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Завантажити стікер на цей сервер",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Керувати стікерами",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Ваш сервер чекає, щоби ви завантажили стікери!",
+  "UNFAVORITE_STICKER": "Видалити стікер з обраного"
+}

@@ -64,10 +64,13 @@ export {
   LottieIcon,
   type ChannelTextAreaButtonProps,
   type ChannelTextAreaButtonsProps,
+  type ExpressionPickerHandle,
+  type RenderPicker,
   type LottieAnimationData,
   type LottieIconHandle,
   type LottieMarker,
 } from './components/ChannelTextArea/ChannelTextAreaButtons';
+export { MIN_EXPRESSION_PICKER_WIDTH, type ExpressionPickerView } from './components/ChannelTextArea/ExpressionPicker';
 export {
   CharacterCount as ChannelTextAreaCharacterCount,
   type CharacterCountProps as ChannelTextAreaCharacterCountProps,

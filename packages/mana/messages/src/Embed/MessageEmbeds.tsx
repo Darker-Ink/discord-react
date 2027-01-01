@@ -2,6 +2,9 @@ import { useMemo, type MouseEventHandler, type ReactNode } from 'react';
 import { MaskedLink } from '../MaskedLink';
 import type { ObscureReason } from '../media/constants';
 import { useMediaContext } from '../media/MediaContext';
+import { getAttachmentSrc } from '../media/mediaUrl';
+import { useGifFavoriteButton, type FavoritableGif } from '../media/useGifFavoriteButton';
+import { GifFavoriteButtonContext } from '../MediaMosaic/MediaMosaicItem';
 import { MediaImage, MediaVideoWithAltText, type MediaImageProps } from '../media/MediaRenderers/MediaRenderers';
 import { ObscuredContent, ObscuredContentTypes } from '../media/ObscuredContent/ObscuredContent';
 import { ComponentEmbed } from './ComponentEmbed';
@@ -103,6 +106,19 @@ export const renderEmbedVideo = (props: EmbedVideoComponentProps) => (
   />
 );
 
+const getEmbedGif = ({ type, url, image, video, thumbnail, provider }: MessageEmbed): FavoritableGif | null => {
+  const media = image ?? video;
+  if (media == null) return null;
+  return {
+    url: (type === EmbedType.GIFV ? url : null) ?? media.url,
+    src: getAttachmentSrc(media),
+    isVideo: video != null,
+    imageSrc: provider?.name === 'Klipy' && thumbnail != null ? getAttachmentSrc(thumbnail) : undefined,
+    width: media.width,
+    height: media.height,
+  };
+};
+
 /** A message's embeds, converted, merged and filtered exactly like the client's message accessories. */
 export const MessageEmbeds = ({
   embeds: apiEmbeds,
@@ -119,6 +135,7 @@ export const MessageEmbeds = ({
   ...rest
 }: MessageEmbedsProps) => {
   const media = useMediaContext();
+  const renderFavoriteButton = useGifFavoriteButton();
   const embeds = useMemo(
     () => createEmbeds(apiEmbeds, message?.channel_id, message?.id),
     [apiEmbeds, message?.channel_id, message?.id],
@@ -165,22 +182,23 @@ export const MessageEmbeds = ({
       );
     }
     return (
-      <Embed
-        key={embed.id}
-        embed={embed}
-        obscureReason={obscureReason ?? undefined}
-        autoPlayGif={autoPlayGif ?? media.gifAutoPlay}
-        hideMedia={!(inlineEmbedMedia ?? media.inlineEmbedMedia)}
-        onSuppressEmbed={onSuppressEmbeds}
-        renderTitle={renderTitle}
-        renderDescription={renderDescription}
-        message={message}
-        embedIndex={index}
-        renderLinkComponent={renderLinkComponent}
-        renderImageComponent={renderImageComponent}
-        renderVideoComponent={renderVideoComponent}
-        {...rest}
-      />
+      <GifFavoriteButtonContext.Provider key={embed.id} value={() => renderFavoriteButton(getEmbedGif(embed))}>
+        <Embed
+          embed={embed}
+          obscureReason={obscureReason ?? undefined}
+          autoPlayGif={autoPlayGif ?? media.gifAutoPlay}
+          hideMedia={!(inlineEmbedMedia ?? media.inlineEmbedMedia)}
+          onSuppressEmbed={onSuppressEmbeds}
+          renderTitle={renderTitle}
+          renderDescription={renderDescription}
+          message={message}
+          embedIndex={index}
+          renderLinkComponent={renderLinkComponent}
+          renderImageComponent={renderImageComponent}
+          renderVideoComponent={renderVideoComponent}
+          {...rest}
+        />
+      </GifFavoriteButtonContext.Provider>
     );
   });
 };

@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopiraj ID naljepnice",
+  "COPY_STICKER_IMAGE_LINK": "Kopiraj link slike naljepnice",
+  "FAVORITE_STICKER": "Dodaj naljepnicu u omiljene",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Ukloni priloženu {name} naljepnicu iz poruke",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Pokušaj pretraživanje po nekom drugom izrazu ili odaberi jednu od ovih dolje",
+  "SEARCH_FOR_STICKER": "Pronađi savršenu naljepnicu",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategorija, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Često korišteno",
+  "STICKER_FROM_SOURCE": "iz **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Često korišteno",
+  "STICKER_PICKER_CREATE_STICKER": "Dodaj naljepnicu",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Prenesi naljepnicu na ovaj server",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Upravljanje naljepnicama",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Tvoj server čeka da mu se prenese koja naljepnica!",
+  "UNFAVORITE_STICKER": "Ukloni naljepnicu iz omiljenih"
+}

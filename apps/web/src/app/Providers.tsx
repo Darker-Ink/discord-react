@@ -10,6 +10,8 @@ import {
 } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ManaLanguage, useManaLanguage } from '@/features/language';
+import { renderGifFavoriteButton } from '@/features/gifs';
+import { renderMessageSticker } from '@/features/stickers';
 import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
 import { useDensity } from '@/shared/hooks/useDensity';
@@ -47,7 +49,12 @@ export const Providers = ({ children }: ProvidersProps) => {
   return (
     // Outside of AppRoot, which renders the modals.
     <ManaLanguage>
-      <MediaContextProvider renderTextFile={renderTextFile} {...mediaSettings}>
+      <MediaContextProvider
+        renderTextFile={renderTextFile}
+        renderSticker={renderMessageSticker}
+        renderGifFavoriteButton={renderGifFavoriteButton}
+        {...mediaSettings}
+      >
         <EmojiProvider getImage={getEmojiImage} getSprite={getEmojiSprite}>
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
             <MessageTimestampContext value={timestampDisplay}>

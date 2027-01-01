@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Ви не можете додати більше до обраних.",
+  "GIF_PICKER_RELATED_SEARCH": "Твій ідеальний GIF знаходиться в іншому замку. Спробуй використати запропоновані нижче ключові слова!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Популярні GIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Додати в обране",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Видалити з обраного",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Ну додай уже іх в обрані... будь ласка!",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "То чому ти все ще тут?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "То ж... Може, додаси кілька GIF в обране?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Натисни на зірку в куті GIF, щоб додати до обраного",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Не знайдено улюблених GIF, які б відповідали пошуковому запиту",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Обране відображається тут!",
+  "NO_GIF_SEARCH_RESULTS": "Не знайдено GIF за твоїми критеріями.",
+  "SEARCH_FAVORITE_GIFS": "Пошук в обраному",
+  "SEARCH_KLIPY": "Пошук Klipy"
+}

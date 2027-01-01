@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopijuoti lipduko ID",
+  "COPY_STICKER_IMAGE_LINK": "Kopijuoti lipduko vaizdo nuorodą",
+  "FAVORITE_STICKER": "Pažymėti lipduką kaip mėgstamiausią",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Pašalinti pridėtą {name} lipduką iš šios žinutės",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Ieškok pagal kitą terminą arba rinkis iš toliau pateiktų variantų",
+  "SEARCH_FOR_STICKER": "Rask tinkamiausią lipduką",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategorija, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Dažniausiai naudojamas",
+  "STICKER_FROM_SOURCE": "nuo **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Dažniausiai naudojami",
+  "STICKER_PICKER_CREATE_STICKER": "Pridėti lipduką",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Įkelti lipduką šiam serveriui",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Tvarkyti lipdukus",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Tavo serveris nesulaukia, kol įkelsi lipdukų!",
+  "UNFAVORITE_STICKER": "Panaikinti lipduko žymėjimą kaip mėgstamiausio"
+}

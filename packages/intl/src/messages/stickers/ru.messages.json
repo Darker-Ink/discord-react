@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Копировать ID стикера",
+  "COPY_STICKER_IMAGE_LINK": "Копировать ссылку на изображение стикера",
+  "FAVORITE_STICKER": "Добавить стикер в избранное",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Убрать стикер {name}, прикреплённый к сообщению",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Попробуйте поискать другой термин или выберите один из предложенных ниже",
+  "SEARCH_FOR_STICKER": "Найдите идеальный стикер",
+  "STICKER_CATEGORY_A11Y_LABEL": "Категория, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Часто используемые",
+  "STICKER_FROM_SOURCE": "из **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Часто используемые",
+  "STICKER_PICKER_CREATE_STICKER": "Добавить стикер",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Загрузить стикер на этот сервер",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Управлять стикерами",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Ваш сервер ждёт, когда вы загрузите стикеры!",
+  "UNFAVORITE_STICKER": "Убрать стикер из избранного"
+}

@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Sticker-ID kopiëren",
+  "COPY_STICKER_IMAGE_LINK": "Link sticker-afbeelding kopiëren",
+  "FAVORITE_STICKER": "Sticker toevoegen aan favorieten",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Verwijder de bijgevoegde {name}-sticker uit het bericht",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Probeer een andere zoekterm of kies een van de onderstaande zoektermen",
+  "SEARCH_FOR_STICKER": "Vind de perfecte sticker",
+  "STICKER_CATEGORY_A11Y_LABEL": "Categorie, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Vaak gebruikt",
+  "STICKER_FROM_SOURCE": "van **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Vaak gebruikt",
+  "STICKER_PICKER_CREATE_STICKER": "Sticker toevoegen",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Een sticker uploaden naar deze server",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Stickers beheren",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Je server kan niet wachten tot je stickers uploadt!",
+  "UNFAVORITE_STICKER": "Sticker verwijderen uit favorieten"
+}

@@ -1,0 +1,69 @@
+.categories {
+  inset-block-start: 53px;
+}
+
+.category {
+  position: relative;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin-block-end: 8px;
+  border-radius: var(--radius-xs);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.generic {
+  margin-block-end: 2px;
+  padding: 4px;
+}
+
+.lastGeneric {
+  margin-block-end: 8px;
+}
+
+.filled:hover {
+  background-color: var(--interactive-background-hover);
+  color: var(--interactive-text-hover);
+}
+
+.generic:hover,
+.filled.selected {
+  background-color: var(--background-base-low);
+}
+
+.selected .icon {
+  color: var(--interactive-text-active);
+}
+
+.pill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--space-8) * -1);
+  pointer-events: none;
+}
+
+.separator {
+  margin: 12px 0;
+  border: none;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.shortcut {
+  position: absolute;
+  inset-block-end: 0;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  border-block-start: 1px solid var(--border-normal);
+  background: inherit;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.shortcut:hover {
+  color: var(--interactive-text-hover);
+}

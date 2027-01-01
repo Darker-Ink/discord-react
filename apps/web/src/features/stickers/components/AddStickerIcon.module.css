@@ -1,0 +1,8 @@
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-image: linear-gradient(90deg, #3e70dd, #b377f3);
+  color: var(--white);
+}

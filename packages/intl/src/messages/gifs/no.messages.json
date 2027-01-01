@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Du kan ikke ha flere favoritter.",
+  "GIF_PICKER_RELATED_SEARCH": "Evig eies kun den perfekte, uhåndgripelige GIF-en. Prøv de anbefalte nøkkelordene under!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Populære GIF-er",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Legg til i favoritter",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Fjern fra favoritter",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Eh, gjør dem til favoritter … vær så snill",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Hvorfor er du fremdeles her?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Så ehh … kanskje du kan gjøre noen GIF-er til favoritter?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Klikk på stjernen i hjørnet av en GIF for å gjøre den til favoritt",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Fant ingen slike GIF-favoritter.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Favorittene vises her!",
+  "NO_GIF_SEARCH_RESULTS": "Ingen GIF-er samsvarer søket ditt.",
+  "SEARCH_FAVORITE_GIFS": "Søk i favoritter",
+  "SEARCH_KLIPY": "Søk i Klipy"
+}

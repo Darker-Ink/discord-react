@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "आप और ज़्यादा फेवरिट नहीं रख सकते.",
+  "GIF_PICKER_RELATED_SEARCH": "आपका परफेक्ट GIF किसी दूसरी जगह है. नीचे सुझाए गए कीवर्ड ट्राई करके देखें!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "ट्रेंडिंग GIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "पसंदीदा में ऐड करें",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "पसंदीदा में से रिमूव करें",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "ओह, पसंदीदा वालों पर जाएं;... प्लीज़",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "आप अभी भी यहां पर क्यों हो?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "ओह...शायद किसी पसंदीदा GIF पर जाए?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "अपना पसंदीदा बनाने के लिए gif के कोने में स्टार पर क्लिक करें",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "आपकी सर्च से मेल खाने वाला कोई पसंदीदा GIF नहीं मिला.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "पसंदीदा यहां पर दिखाया जाएंगे!",
+  "NO_GIF_SEARCH_RESULTS": "कोई भी GIF आपके सर्च से मैच नहीं करती है.",
+  "SEARCH_FAVORITE_GIFS": "पसंदीदा को सर्च करें",
+  "SEARCH_KLIPY": "Klipy सर्च करें"
+}

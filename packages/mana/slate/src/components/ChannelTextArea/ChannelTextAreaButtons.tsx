@@ -15,13 +15,20 @@ import {
 import clsx from 'clsx';
 import type { AnimationItem, LottiePlayer } from 'lottie-web';
 import { animated, useSpring } from '@react-spring/web';
-import { AccessibilityPreferencesContext, Clickable, Popout, Tooltip, useTransition } from '@discord-mana/components';
+import {
+  AccessibilityPreferencesContext,
+  Clickable,
+  Popout,
+  Tooltip,
+  useRenderWindow,
+  useTransition,
+} from '@discord-mana/components';
 import { PlusLargeIcon, SendMessageIcon } from '@discord-mana/icons';
 import type { ChatInputType } from '../../chatInputTypes';
 import { ApplicationCommandOptionType } from '../../core/applicationCommands';
 import { useEditorContext } from '../../core/context';
 import { useChatInputI18n } from '../../i18n/chatInputI18n';
-import { ExpressionPicker } from './ExpressionPicker';
+import { ExpressionPicker, MIN_EXPRESSION_PICKER_WIDTH, type ExpressionPickerView } from './ExpressionPicker';
 import attachStyles from './AttachButton.module.css';
 import buttonStyles from './ChannelTextAreaButton.module.css';
 import styles from './ChannelTextArea.module.css';
@@ -406,6 +413,7 @@ const LottieButton = ({
   label,
   tooltip,
   className,
+  isActive,
   onClick,
 }: {
   animationData: LottieAnimationData;
@@ -413,7 +421,9 @@ const LottieButton = ({
   /** The GIF button carries a tooltip that only shows after a GIF is favorited. */
   tooltip?: string;
   className?: string;
-  onClick?: () => void;
+  /** Its picker is open. */
+  isActive: boolean;
+  onClick: () => void;
 }) => {
   const { Component, events, play } = useLottieButton(animationData);
   const pickerId = usePickerId();
@@ -423,12 +433,12 @@ const LottieButton = ({
         className={clsx(styles.button, className)}
         {...events}
         onClick={() => {
-          onClick?.();
+          onClick();
           play();
         }}
-        isActive={false}
+        isActive={isActive}
         aria-label={label}
-        aria-expanded={false}
+        aria-expanded={isActive}
         aria-haspopup="dialog"
         aria-controls={pickerId}
       >
@@ -479,19 +489,33 @@ const GiftButton = ({ onClick }: { onClick?: () => void }) => {
 
 GiftButton.displayName = 'GiftButton';
 
+/** What's inside the expression picker. `width` is in pixels. */
+export type RenderPicker = (picker: { closePicker: () => void; width: number }) => ReactNode;
+
+export interface ExpressionPickerHandle {
+  /** Opens the picker, goes to another tab of it, or closes it when the tab is open. */
+  toggle: (view: ExpressionPickerView) => void;
+}
+
 export interface ChannelTextAreaButtonsProps {
   type: ChatInputType;
   disabled?: boolean;
   /** The text is empty (the send button is disabled then). */
   isEmpty?: boolean;
   onSubmit?: () => void;
-  onEmojiClick?: () => void;
-  /** Without `onEmojiClick`, the emoji button opens this (an `EmojiPicker`) in a popout above it. */
-  renderEmojiPicker?: (closePopout: () => void) => ReactNode;
-  /** What the emoji picker lines up with. */
+  renderEmojiPicker: RenderPicker;
+  /** Left out, there's no button and no tab for it. */
+  renderGifPicker?: RenderPicker;
+  renderStickerPicker?: RenderPicker;
+  /** The picker closed because something was picked. */
+  onPicked?: () => void;
+  /** Opens the picker from outside. */
+  pickerRef?: Ref<ExpressionPickerHandle>;
+  /** How wide the user made the picker, in pixels. It never gets wider than the input. */
+  pickerWidth?: number;
+  onPickerWidthChange?: (width: number) => void;
+  /** What the picker lines up with, inside of the input. */
   pickerAnchorRef: RefObject<HTMLElement | null>;
-  onGifClick?: () => void;
-  onStickerClick?: () => void;
   onGiftClick?: () => void;
   /** The gift button shows for chats with users who can receive Nitro (the client checks the recipient). */
   showGiftButton?: boolean;
@@ -541,11 +565,14 @@ export const ChannelTextAreaButtons = memo(
     disabled = false,
     isEmpty = true,
     onSubmit,
-    onEmojiClick,
     renderEmojiPicker,
+    renderGifPicker,
+    renderStickerPicker,
+    onPicked,
+    pickerRef,
+    pickerWidth = MIN_EXPRESSION_PICKER_WIDTH,
+    onPickerWidthChange,
     pickerAnchorRef,
-    onGifClick,
-    onStickerClick,
     onGiftClick,
     showGiftButton = true,
     showGifButton = true,
@@ -558,7 +585,30 @@ export const ChannelTextAreaButtons = memo(
   }: ChannelTextAreaButtonsProps) => {
     const text = useChatInputI18n();
     const emojiPickerId = usePickerId();
-    const emojiButtonRef = useRef<HTMLElement>(null);
+    const [openView, setOpenView] = useState<ExpressionPickerView | null>(null);
+    const [inputWidth, setInputWidth] = useState(Infinity);
+    const view = useRenderWindow();
+    const pickers = {
+      gif: type.gifs?.allowSending ? renderGifPicker : undefined,
+      sticker: type.stickers?.allowSending ? renderStickerPicker : undefined,
+      emoji: renderEmojiPicker,
+    };
+    const shownView = disabled || openView == null || pickers[openView] == null ? null : openView;
+    const closePicker = () => {
+      setOpenView(null);
+      // The popout gives the focus back to the button in the next frame, this comes after it.
+      if (onPicked != null) requestAnimationFrame(() => requestAnimationFrame(onPicked));
+    };
+    const toggle = (next: ExpressionPickerView) => setOpenView((current) => (current === next ? null : next));
+    useImperativeHandle(pickerRef, () => ({ toggle }), []);
+    useEffect(() => {
+      if (shownView == null) return;
+      const measure = () => setInputWidth(pickerAnchorRef.current?.offsetParent?.clientWidth ?? Infinity);
+      measure();
+      view.addEventListener('resize', measure);
+      return () => view.removeEventListener('resize', measure);
+    }, [shownView, pickerAnchorRef, view]);
+    const width = Math.max(Math.min(pickerWidth, inputWidth), MIN_EXPRESSION_PICKER_WIDTH);
     // While a command is picked only the emoji button stays, and only while an option that takes text is active.
     const commandStore = useEditorContext().applicationCommands?.store;
     useSyncExternalStore(commandStore?.subscribe ?? noSubscribe, commandStore?.getVersion ?? noVersion);
@@ -569,70 +619,92 @@ export const ChannelTextAreaButtons = memo(
     const buttons: ReactNode[] = [];
     if (type.gifts?.button != null && showGiftButton && !disabled && activeCommand == null)
       buttons.push(<GiftButton key="gift" onClick={onGiftClick} />);
-    if (type.gifs?.button != null && showGifButton && showAllButtons && !disabled && activeCommand == null)
+    if (
+      pickers.gif != null &&
+      type.gifs?.button != null &&
+      showGifButton &&
+      showAllButtons &&
+      !disabled &&
+      activeCommand == null
+    )
       buttons.push(
         <LottieButton
           key="gif"
           animationData={gifAnimation}
           label={text.GIF_BUTTON_LABEL}
           tooltip={text.CHAT_INPUT_BUTTON_INSERT_GIF}
-          onClick={onGifClick}
+          isActive={shownView === 'gif'}
+          onClick={() => toggle('gif')}
         />,
       );
-    if (type.stickers?.button != null && showStickerButton && showAllButtons && !disabled && activeCommand == null)
+    if (
+      pickers.sticker != null &&
+      type.stickers?.button != null &&
+      showStickerButton &&
+      showAllButtons &&
+      !disabled &&
+      activeCommand == null
+    )
       buttons.push(
         <LottieButton
           key="sticker"
           animationData={stickerAnimation}
           label={text.STICKER_BUTTON_LABEL}
           className={styles.stickerButton}
-          onClick={onStickerClick}
+          isActive={shownView === 'sticker'}
+          onClick={() => toggle('sticker')}
         />,
       );
     if (type.emojis?.button != null && showEmojiButton && !disabled && commandAllowsEmoji)
       buttons.push(
         <div key="emoji" className={clsx(EXPRESSION_PICKER_BUTTON, styles.buttonContainer)}>
-          {onEmojiClick == null && renderEmojiPicker != null ? (
-            <Popout
-              position="top"
-              align="right"
-              spacing={8}
-              autoInvert
-              clickTrap
-              nudgeAlignIntoViewport
-              targetElementRef={pickerAnchorRef}
-              renderPopout={({ closePopout }) => (
-                <ExpressionPicker type={type} onGifClick={onGifClick} onStickerClick={onStickerClick}>
-                  {renderEmojiPicker(closePopout)}
-                </ExpressionPicker>
-              )}
-            >
-              {(props, { isShown }) => (
-                <EmojiButton
-                  ref={emojiButtonRef}
-                  className={styles.emojiButton}
-                  onClick={props.onClick}
-                  onMouseDown={props.onMouseDown}
-                  active={isShown}
-                  aria-controls={emojiPickerId}
-                />
-              )}
-            </Popout>
-          ) : (
-            <EmojiButton
-              className={styles.emojiButton}
-              onClick={onEmojiClick}
-              active={false}
-              aria-controls={emojiPickerId}
-            />
-          )}
+          <EmojiButton
+            className={styles.emojiButton}
+            onClick={() => toggle('emoji')}
+            active={shownView === 'emoji'}
+            aria-controls={emojiPickerId}
+          />
         </div>,
       );
     if (showAppLauncher && type.commands?.enabled && !disabled && activeCommand == null)
       buttons.push(<AppLauncherButton key="appLauncher" onClick={onAppLauncherClick} />);
     if (type.submit?.button != null && (type.submit.ignorePreference || showSubmitButton))
       buttons.push(<SendButton key="submit" onClick={onSubmit} disabled={disabled || isEmpty} />);
-    return buttons.length === 0 ? null : <div className={styles.buttons}>{buttons}</div>;
+    return (
+      <Popout
+        position="top"
+        align="right"
+        spacing={8}
+        autoInvert
+        clickTrap
+        nudgeAlignIntoViewport
+        targetElementRef={pickerAnchorRef}
+        positionKey={String(width)}
+        shouldShow={shownView != null}
+        onRequestClose={(event) => {
+          // These close it or go to their tab.
+          const isOnButton = event?.target instanceof Element && event.target.closest(`.${EXPRESSION_PICKER_BUTTON}`);
+          if (!isOnButton) setOpenView(null);
+        }}
+        renderPopout={() =>
+          shownView != null && (
+            <ExpressionPicker
+              type={type}
+              view={shownView}
+              onViewChange={setOpenView}
+              hasGifs={pickers.gif != null}
+              hasStickers={pickers.sticker != null}
+              width={width}
+              onWidthChange={onPickerWidthChange}
+            >
+              {pickers[shownView]?.({ closePicker, width })}
+            </ExpressionPicker>
+          )
+        }
+      >
+        {() => (buttons.length === 0 ? null : <div className={styles.buttons}>{buttons}</div>)}
+      </Popout>
+    );
   },
 );
 

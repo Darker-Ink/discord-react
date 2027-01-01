@@ -5,6 +5,7 @@ export * from './preload';
 export * from './thumbhash';
 export * from './mediaViewerTypes';
 export * from './MediaContext';
+export type { FavoritableGif } from './useGifFavoriteButton';
 export { MediaInteractionContext } from './MediaInteractionContext';
 export { Image, getMediaStyle, type ImageProps, type ImageRenderProps } from './Image/Image';
 export { ImageLoadingOverlay, type ImageLoadingOverlayProps } from './Image/ImageLoadingOverlay';

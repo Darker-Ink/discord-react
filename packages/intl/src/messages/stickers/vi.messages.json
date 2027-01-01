@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Sao chép ID Sticker",
+  "COPY_STICKER_IMAGE_LINK": "Sao Chép Link Hình Ảnh Sticker",
+  "FAVORITE_STICKER": "Ưa thích Sticker",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Gỡ bỏ sticker {name} được đính kèm khỏi tin nhắn",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Hãy thử tìm một thuật ngữ khác hoặc chọn một thuật ngữ bên dưới",
+  "SEARCH_FOR_STICKER": "Tìm sticker phù hợp nhất",
+  "STICKER_CATEGORY_A11Y_LABEL": "Danh Mục, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Thường được sử dụng",
+  "STICKER_FROM_SOURCE": "từ **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Thường được sử dụng",
+  "STICKER_PICKER_CREATE_STICKER": "Thêm Sticker",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Tải lên sticker cho máy chủ này",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Quản lý sticker",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Máy chủ của bạn đang chờ bạn tải lên sticker đấy!",
+  "UNFAVORITE_STICKER": "Bỏ ưa thích Sticker"
+}

@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Копиране на ID на стикер",
+  "COPY_STICKER_IMAGE_LINK": "Копиране на връзка за стикер",
+  "FAVORITE_STICKER": "Любим стикер",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Премахни прикачения стикер {name} към съобщението",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Опитай да потърсиш друг термин или избери един от тези по-долу",
+  "SEARCH_FOR_STICKER": "Намери перфектния стикер",
+  "STICKER_CATEGORY_A11Y_LABEL": "Категория, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Често използвани",
+  "STICKER_FROM_SOURCE": "от **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Често използвани",
+  "STICKER_PICKER_CREATE_STICKER": "Добави стикер",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Качи стикер на този сървър",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Управлявай стикери",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Сървърът ти те чака да качиш стикери!",
+  "UNFAVORITE_STICKER": "Нелюбим стикер"
+}

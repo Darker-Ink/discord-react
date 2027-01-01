@@ -34,6 +34,11 @@ const INITIAL_STATE: ExpressionPickerState = Object.freeze({
 // The last search, for pickers that keep it between openings (`persistSearch`).
 let persistedSearchQuery = '';
 
+/** The next picker starts without a search. */
+export const clearPersistedSearch = () => {
+  persistedSearchQuery = '';
+};
+
 /** The picker's state (the client keeps it in a store shared by the picker's parts). */
 export const createExpressionPickerStore = (persistSearch = false) => {
   let state: ExpressionPickerState = {

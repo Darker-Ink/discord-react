@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "स्टिकर ID कॉपी करें",
+  "COPY_STICKER_IMAGE_LINK": "स्टीकर इमेज लिंक कॉपी करें",
+  "FAVORITE_STICKER": "पसंदीदा स्टीकर",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "मैसेज में से अटैच {name} स्टीकर को हटाएं",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "किसी दूसरे टर्म से सर्च करने की कोशिश करें या नीचे दिए गए में से किसी एक को सलेक्ट करें",
+  "SEARCH_FOR_STICKER": "परफेक्ट स्टीकर ढूंढें",
+  "STICKER_CATEGORY_A11Y_LABEL": "कैटेगरी, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "अक्सर इस्तेमाल किए गए",
+  "STICKER_FROM_SOURCE": "**{source}** से",
+  "STICKER_PICKER_CATEGORIES_RECENT": "अक्सर इस्तेमाल किए गए",
+  "STICKER_PICKER_CREATE_STICKER": "स्टिकर ऐड करें",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "इस सर्वर पर स्टिकर अपलोड करें",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "स्टीकर्स को मैनेज करें",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "आपका सर्वर कुछ स्टीकर अपलोड करने के लिए आपका इंतज़ार कर रहा है!",
+  "UNFAVORITE_STICKER": "नापसंद स्टीकर"
+}

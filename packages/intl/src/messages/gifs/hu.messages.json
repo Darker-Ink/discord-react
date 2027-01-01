@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Nem lehet több kedvenced.",
+  "GIF_PICKER_RELATED_SEARCH": "A tökéletes GIF-ed sajnos nem találtuk. Próbáld meg a javasolt kulcsszavakkal!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Felkapott GIF-ek",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Hozzáadás a kedvencekhez",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Eltávolítás a kedvencekből",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Oh, jelöld meg őket… légyszi",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Miért vagy még itt?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Szóval… megjelölsz néhány GIF-et kedvencként?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Kattints egy ajándék sarkában lévő csillagra kedvencként való megjelöléshez",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Nem található a keresésnek megfelelő, kedvencként megjelölt GIF.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "A kedvencek itt lesznek megjelenítve!",
+  "NO_GIF_SEARCH_RESULTS": "Nincs a keresésnek megfelelő GIF.",
+  "SEARCH_FAVORITE_GIFS": "Keresés a Kedvencek között",
+  "SEARCH_KLIPY": "Keresés a Klipy felületén"
+}

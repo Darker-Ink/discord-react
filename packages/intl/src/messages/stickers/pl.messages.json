@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopiuj ID naklejki",
+  "COPY_STICKER_IMAGE_LINK": "Kopiuj link do obrazu naklejki",
+  "FAVORITE_STICKER": "Dodaj naklejkę do ulubionych",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Usuń załączoną naklejkę {name} z wiadomości",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Spróbuj wyszukać inną frazę lub wybierz jedną z poniższych",
+  "SEARCH_FOR_STICKER": "Znajdź idealną naklejkę",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategoria, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Często używane",
+  "STICKER_FROM_SOURCE": "z: **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Często używane",
+  "STICKER_PICKER_CREATE_STICKER": "Dodaj naklejkę",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Prześlij naklejkę na ten serwer",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Zarządzaj naklejkami",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Twój serwer czeka, aż prześlesz naklejki!",
+  "UNFAVORITE_STICKER": "Usuń naklejkę z ulubionych"
+}

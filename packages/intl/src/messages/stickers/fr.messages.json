@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Copier l'identifiant de l'autocollant",
+  "COPY_STICKER_IMAGE_LINK": "Copier le lien de l'image de l'autocollant",
+  "FAVORITE_STICKER": "Ajouter l'autocollant aux favoris",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Supprimer l'autocollant {name} inclus dans le message",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Essaie de rechercher un autre mot ou sélectionnes-en un ci-dessous",
+  "SEARCH_FOR_STICKER": "Trouver l'autocollant parfait",
+  "STICKER_CATEGORY_A11Y_LABEL": "Catégorie, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Fréquemment utilisés",
+  "STICKER_FROM_SOURCE": "de **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Fréquemment utilisés",
+  "STICKER_PICKER_CREATE_STICKER": "Ajouter un autocollant",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Uploader un autocollant pour ce serveur",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Gérer les autocollants",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Ton serveur attend que tu viennes uploader des autocollants !",
+  "UNFAVORITE_STICKER": "Enlever l'autocollant des favoris"
+}

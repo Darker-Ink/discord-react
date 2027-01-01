@@ -1,4 +1,4 @@
-import { omit } from '@discord/core';
+import { omit, type Sticker } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 
@@ -13,11 +13,14 @@ interface ComposerState {
   /** By channel, so that a reply survives switching channels. */
   replies: Record<string, PendingReply>;
 
+  /** The sticker that goes with the next message. By channel, or by the id of a new thread's uploads. */
+  stickers: Record<string, Sticker>;
+
   editing: { channelId: string; messageId: string } | null;
 }
 
 /** What the inputs are busy with, shared with the message list. */
-export const composerStore = createStore<ComposerState>(() => ({ replies: {}, editing: null }));
+export const composerStore = createStore<ComposerState>(() => ({ replies: {}, stickers: {}, editing: null }));
 
 clearOnLogout(composerStore);
 
@@ -34,3 +37,11 @@ export const startEditing = (channelId: string, messageId: string) => {
 };
 
 export const stopEditing = () => composerStore.setState({ editing: null });
+
+export const attachSticker = (listId: string, sticker: Sticker) => {
+  composerStore.setState(({ stickers }) => ({ stickers: { ...stickers, [listId]: sticker } }));
+};
+
+export const removeSticker = (listId: string) => {
+  composerStore.setState(({ stickers }) => ({ stickers: omit(stickers, listId) }));
+};

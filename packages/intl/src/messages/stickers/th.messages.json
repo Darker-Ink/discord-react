@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "คัดลอก ID สติกเกอร์",
+  "COPY_STICKER_IMAGE_LINK": "คัดลอกลิงก์รูปภาพสติกเกอร์",
+  "FAVORITE_STICKER": "ตั้งเป็นสติกเกอร์รายการโปรด",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "ลบสติกเกอร์ {name} ที่แนบมาออกจากข้อความ",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "ลองค้นหาโดยใช้คำอื่นหรือเลือกหนึ่งรายการจากด้านล่าง",
+  "SEARCH_FOR_STICKER": "ค้นหาสติกเกอร์ที่เหมาะกับคุณ",
+  "STICKER_CATEGORY_A11Y_LABEL": "หมวดหมู่ {categoryName}",
+  "STICKER_CATEGORY_RECENT": "ใช้บ่อย",
+  "STICKER_FROM_SOURCE": "จาก **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "ใช้บ่อย",
+  "STICKER_PICKER_CREATE_STICKER": "เพิ่มสติกเกอร์",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "อัปโหลดสติกเกอร์ลงเซิร์ฟเวอร์นี้",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "จัดการสติกเกอร์",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "เซิร์ฟเวอร์ของคุณกำลังรอให้คุณอัปโหลดสติกเกอร์!",
+  "UNFAVORITE_STICKER": "นำออกจากสติกเกอร์รายการโปรด"
+}

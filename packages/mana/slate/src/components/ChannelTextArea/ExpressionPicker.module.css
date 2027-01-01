@@ -1,9 +1,19 @@
+/* Over the edge, so that it's easy to hit. */
+.resizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -2px;
+  z-index: 2;
+  width: 4px;
+  cursor: ew-resize;
+}
+
 .picker {
+  position: relative;
   box-sizing: border-box;
   display: grid;
   grid-template-rows: 30px minmax(0, 1fr);
   gap: 12px;
-  width: 498px;
   height: 486px;
   padding-top: 16px;
   border: 1px solid var(--border-subtle);

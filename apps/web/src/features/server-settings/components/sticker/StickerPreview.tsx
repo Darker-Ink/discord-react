@@ -1,6 +1,6 @@
 import { Field, ImagePlusIcon, LottieAnimation } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
-import { StickerImage, type StickerImageProps } from './StickerImage';
+import { StickerImage, type StickerImageProps } from '@/shared/components/StickerImage/StickerImage';
 import styles from './StickerPreview.module.css';
 
 interface StickerPreviewProps {

@@ -1,0 +1,12 @@
+.placeholder {
+  border-radius: 5px;
+  background: var(--background-mod-muted);
+  animation: gif-placeholder 0.6s cubic-bezier(0.17, 0.67, 0.16, 0.99) both;
+}
+
+@keyframes gif-placeholder {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

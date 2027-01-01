@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopiera dekal-ID",
+  "COPY_STICKER_IMAGE_LINK": "Kopiera dekal-bildlänk",
+  "FAVORITE_STICKER": "Favoritmarkera dekal",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Ta bort bifogad {name}-dekal från meddelande",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Pröva något annat sökord eller välj ett nedan",
+  "SEARCH_FOR_STICKER": "Hitta den perfekta dekalen",
+  "STICKER_CATEGORY_A11Y_LABEL": "Kategori, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Ofta använda",
+  "STICKER_FROM_SOURCE": "från **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Ofta använda",
+  "STICKER_PICKER_CREATE_STICKER": "Lägg till dekal",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Ladda upp en dekal på denna server",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Hantera dekaler",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Din server väntar på att du ska ladda upp dekaler!",
+  "UNFAVORITE_STICKER": "Ta bort favoritmarkering för dekal"
+}

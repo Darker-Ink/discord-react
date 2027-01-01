@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Daha fazla favorin olamaz.",
+  "GIF_PICKER_RELATED_SEARCH": "Aradığın mükemmel GIF başka bir kalede. Aşağıda önerilen anahtar kelimeleri dene!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Popüler GIF'ler",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Favorilerine ekle",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Favorilerden çıkar",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Ah, onları favorile... lütfen",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Neden hala buradasın?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Ee şey... Bazı GIF'leri mi favorilesen acaba?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Favorilerine eklemek için bir gif'in köşesindeki yıldıza tıkla",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Aramanla eşleşen favori GIF yok.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Favoriler burada görünecek!",
+  "NO_GIF_SEARCH_RESULTS": "Aramanla eşleşen GIF yok.",
+  "SEARCH_FAVORITE_GIFS": "Favorileri ara",
+  "SEARCH_KLIPY": "Klipy ara"
+}

@@ -1,0 +1,26 @@
+.container {
+  padding-block: 10px;
+  padding-inline-start: 16px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sticker {
+  position: relative;
+  width: 52px;
+}
+
+.remove {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--channeltextarea-background);
+  color: var(--interactive-text-default);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--interactive-text-hover);
+}

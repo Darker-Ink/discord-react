@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Достигнут предел избранного.",
+  "GIF_PICKER_RELATED_SEARCH": "Ваш идеальный GIF в другом замке. Попробуйте рекомендуемые ключевые слова!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Популярные GIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Добавить в избранное",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Удалить из избранного",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Эм, добавьте что-нибудь в избранное... пожалуйста.",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Слушайте, а почему вы ещё здесь?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "И это... как насчёт добавить сюда пару гифонек?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Щёлкните по звезде в углу GIF, чтобы добавить его в избранное.",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Любимые GIF по запросу не найдены.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Здесь можно найти избранные GIF!",
+  "NO_GIF_SEARCH_RESULTS": "GIF по вашему запросу не найдены.",
+  "SEARCH_FAVORITE_GIFS": "Поиск в избранных",
+  "SEARCH_KLIPY": "Поиск в Klipy"
+}

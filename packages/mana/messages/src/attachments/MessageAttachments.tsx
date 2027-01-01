@@ -17,6 +17,7 @@ import { MediaPlayer } from '../media/MediaPlayer/MediaPlayer';
 import { formatFileSize, getAttachmentFileName } from '../media/utils/filesize';
 import type { ObscureReason } from '../media/constants';
 import type { MediaViewerItem } from '../media/mediaViewerTypes';
+import { toFavoritableGif, useGifFavoriteButton } from '../media/useGifFavoriteButton';
 import { FileAttachment } from './FileAttachment';
 import {
   attachmentToMediaViewerItem,
@@ -256,6 +257,7 @@ export const MessageAttachments = ({
   renderGenericFileComponent = renderAttachmentFile,
 }: MessageAttachmentsProps) => {
   const { gifAutoPlay, inlineAttachmentMedia, openMediaViewer } = useMediaContext();
+  const renderFavoriteButton = useGifFavoriteButton();
 
   const items = useMemo(() => {
     const visible = attachments.filter((attachment) => !hasFlag(attachment.flags, AttachmentFlags.IsThumbnail));
@@ -299,7 +301,18 @@ export const MessageAttachments = ({
         renderPlaintextFilePreview,
         renderGenericFileComponent,
         onPlay: (autoPlayed, currentTimeMs, durationMs) => onPlay?.(attachment, autoPlayed, currentTimeMs, durationMs),
-        gifFavoriteButton: renderGifFavoriteButton != null ? () => renderGifFavoriteButton(attachment) : undefined,
+        gifFavoriteButton: () =>
+          renderGifFavoriteButton != null
+            ? renderGifFavoriteButton(attachment)
+            : renderFavoriteButton(
+                toFavoritableGif({
+                  url: attachment.url,
+                  proxyUrl: attachment.proxy_url,
+                  isAnimated: hasFlag(attachment.flags, AttachmentFlags.IsAnimated),
+                  width: attachment.width,
+                  height: attachment.height,
+                }),
+              ),
         allowFullScreen,
         shouldHideMediaOptions,
       };
@@ -315,6 +328,7 @@ export const MessageAttachments = ({
   }, [
     attachments,
     message,
+    renderFavoriteButton,
     shouldHideMediaOptions,
     openMediaViewer,
     inlineAttachmentMedia,

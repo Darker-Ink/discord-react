@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Kopioi tarran tunniste",
+  "COPY_STICKER_IMAGE_LINK": "Kopioi tarran kuvalinkki",
+  "FAVORITE_STICKER": "Lisää tarra suosikkeihin",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Poista liitetty tarra {name} viestistä",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Kokeile toisella hakuehdolla tai valitse jokin alla olevista",
+  "SEARCH_FOR_STICKER": "Löydä täydellinen tarra",
+  "STICKER_CATEGORY_A11Y_LABEL": "Luokka, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Usein käytetyt",
+  "STICKER_FROM_SOURCE": "kohteesta **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Usein käytetyt",
+  "STICKER_PICKER_CREATE_STICKER": "Lisää tarra",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Lataa tarra tälle palvelimelle",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Tarrojen hallinta",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Palvelimesi odottaa, että lataat sinne tarroja!",
+  "UNFAVORITE_STICKER": "Poista tarra suosikeista"
+}

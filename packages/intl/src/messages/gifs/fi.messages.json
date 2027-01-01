@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Sinulle ei mahdu enempää suosikkeja.",
+  "GIF_PICKER_RELATED_SEARCH": "Täydellinen GIFisi on toisessa linnassa. Kokeile jotain seuraavista avainsanaehdotuksista!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Trendaavat GIFit",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Lisää suosikkeihin",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Poista suosikeista",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Viitsisitkö lisätä suosikkeja...",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Miksi olet vielä täällä?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Et viitsisi valita muutamaa GIFiä suosikiksi?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Lisää GIF suosikiksesi klikkaamalla sen kulmassa olevaa tähteä",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Mikään suosikki-GIF ei vastaa hakuasi.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Suosikkisi näkyvät tässä!",
+  "NO_GIF_SEARCH_RESULTS": "Mikään GIF ei vastaa hakuasi.",
+  "SEARCH_FAVORITE_GIFS": "Hae suosikkeja",
+  "SEARCH_KLIPY": "Etsi Klipystä"
+}

@@ -1,0 +1,40 @@
+.tile {
+  border-radius: 5px;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease-out;
+}
+
+.tile::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: 7px;
+  transition: background 0.15s ease-out;
+  content: '';
+  pointer-events: none;
+}
+
+.tile:hover {
+  box-shadow: var(--shadow-border), var(--shadow-low);
+}
+
+.focused,
+.focused:hover {
+  box-shadow: 0 0 0 2px var(--border-focus);
+}
+
+.tile:hover::after,
+.focused::after {
+  background: linear-gradient(to bottom, var(--background-mod-strong), var(--background-mod-subtle));
+}
+
+.gif {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.hidden {
+  visibility: hidden;
+}

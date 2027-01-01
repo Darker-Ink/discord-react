@@ -1,0 +1,28 @@
+.row {
+  display: grid;
+  margin-block-end: 12px;
+}
+
+/* Over the space in front of the stickers too. */
+.locked {
+  display: flow-root;
+  margin-inline-start: -8px;
+  padding-inline-start: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--expressive-gradient-nitro-pink-start) 0,
+    var(--expressive-gradient-nitro-pink-end) 100%
+  );
+}
+
+:global(.theme-light) .locked {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--expressive-gradient-nitro-pink-start) 40%, transparent),
+    color-mix(in srgb, var(--expressive-gradient-nitro-pink-end) 40%, transparent)
+  );
+}
+
+.lastLocked {
+  margin-block-end: var(--space-16);
+}

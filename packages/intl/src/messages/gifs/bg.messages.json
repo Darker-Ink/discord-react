@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Не можеш да имаш повече любими.",
+  "GIF_PICKER_RELATED_SEARCH": "Твоят идеален GIF е в друг замък. Опитай предложените ключови думи по-долу!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Популярни GIF-ове",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Добави към любими",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Премахни от любими",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Ами, направили си любими… моля",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Защо си още тук?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Ами… защо не си добавиш няколко любими GIF-а?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Кликни върху звездата в ъгъла на gif, за да го добавиш в любими",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Няма GIF-ове, отбелязани като любими, които да съответстват на търсенето ти.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Любимите ти ще се появят тук!",
+  "NO_GIF_SEARCH_RESULTS": "Няма съвпадение на търсен GIF.",
+  "SEARCH_FAVORITE_GIFS": "Търсене в „Любими“",
+  "SEARCH_KLIPY": "Търсене в Klipy"
+}

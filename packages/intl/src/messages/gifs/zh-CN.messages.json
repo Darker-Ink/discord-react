@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "您的收藏已满。",
+  "GIF_PICKER_RELATED_SEARCH": "您的完美 GIF 在另一座城堡里。试试下方提议的关键词吧！",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "热门 GIF",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "添加到收藏",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "从收藏中移除",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "呃，去把他们加入您的收藏吧...拜托啦",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "呃，您怎么还在这儿？",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "那么，呃...去添加些 GIF 到您的收藏中吧，怎么样？",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "点击 GIF 边角处的星形图标，将其添加入收藏",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "搜索不到符合的已收藏 GIF。",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "您的收藏将显示在这里！",
+  "NO_GIF_SEARCH_RESULTS": "搜索不到符合的 GIF。",
+  "SEARCH_FAVORITE_GIFS": "搜索收藏",
+  "SEARCH_KLIPY": "搜索 Klipy"
+}

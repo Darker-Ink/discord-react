@@ -1,0 +1,27 @@
+/* Slides in when the mouse is on the GIF. */
+.favorite {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    transform 0.2s ease,
+    opacity 0.1s ease;
+}
+
+:hover > .favorite,
+.favorite:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.end {
+  padding: 32px 12px;
+  text-align: center;
+}
+
+.endText {
+  margin-block-end: 8px;
+}

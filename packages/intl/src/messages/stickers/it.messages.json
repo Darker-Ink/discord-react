@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Copia l'ID adesivo",
+  "COPY_STICKER_IMAGE_LINK": "Copia link immagine adesivo",
+  "FAVORITE_STICKER": "Adesivo preferito: sì",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Rimuovi dal messaggio l'adesivo {name} allegato",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Prova a cercare un altro termine o seleziona uno dei seguenti",
+  "SEARCH_FOR_STICKER": "Trova l'adesivo perfetto",
+  "STICKER_CATEGORY_A11Y_LABEL": "Categoria, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Utilizzate di frequente",
+  "STICKER_FROM_SOURCE": "da **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Utilizzati di frequente",
+  "STICKER_PICKER_CREATE_STICKER": "Aggiungi adesivo",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Carica un adesivo su questo server",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Gestisci adesivi",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Il server non vede l'ora che ci carichi degli adesivi!",
+  "UNFAVORITE_STICKER": "Adesivo preferito: no"
+}

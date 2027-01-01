@@ -1,0 +1,16 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Nemůžeš jich mít víc.",
+  "GIF_PICKER_RELATED_SEARCH": "Tvůj perfektní GIF se schovává jinde. Zkus hledat klíčová slova níže!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Populární GIFy",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Přidat do oblíbených",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Odebrat z oblíbených",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "No tak, přidej si je do oblíbených… prosím",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "U všech všudy, proč jsi pořád tady?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Takže… co takhle přidat si nějaký GIF do oblíbených?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Kliknutím na hvězdičku v rohu GIFu ho přidáš do oblíbených.",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Žádné GIFy v oblíbených neodpovídají tvému hledání.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Oblíbené položky se zobrazí tady!",
+  "NO_GIF_SEARCH_RESULTS": "Hledání neodpovídají žádné GIFy.",
+  "SEARCH_FAVORITE_GIFS": "Hledat v oblíbených",
+  "SEARCH_KLIPY": "Hledat v Klipy"
+}

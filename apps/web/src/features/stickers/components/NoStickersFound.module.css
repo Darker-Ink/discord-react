@@ -1,0 +1,13 @@
+.suggestions {
+  max-width: 250px;
+  padding-block-start: 16px;
+}
+
+.suggestion {
+  display: inline-block;
+  margin: 0 4px 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--background-surface-high);
+  cursor: pointer;
+}

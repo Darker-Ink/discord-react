@@ -1,0 +1,12 @@
+.container,
+.scroller {
+  height: 100%;
+}
+
+.items {
+  position: relative;
+}
+
+.items > * {
+  position: absolute;
+}

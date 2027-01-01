@@ -1,0 +1,17 @@
+{
+  "FAVORITE_GIFS_LIMIT_REACHED_BODY": "Je kunt niet meer favorieten hebben.",
+  "GIF_FALLBACK_A11Y_LABEL": "Gifje {index}",
+  "GIF_PICKER_RELATED_SEARCH": "Je perfecte gifje is in een ander kasteel. Probeer de hieronder voorgestelde sleuteltermen!",
+  "GIF_PICKER_RESULT_TYPE_TRENDING_GIFS": "Trending GIF's",
+  "GIF_TOOLTIP_ADD_TO_FAVORITES": "Toevoegen aan favorieten",
+  "GIF_TOOLTIP_REMOVE_FROM_FAVORITES": "Verwijderen uit favorieten",
+  "NO_GIF_FAVORITES_FLAVOR_FAVORITE_PLEASE": "Uhm, maak er alsjeblieft een paar favoriet",
+  "NO_GIF_FAVORITES_FLAVOR_STILL_HERE": "Zeg, waarom ben je er nog?",
+  "NO_GIF_FAVORITES_GO_FAVORITE": "Dus... misschien wil je wat GIF's favoriet maken?",
+  "NO_GIF_FAVORITES_HOW_TO_FAVORITE": "Klik op de ster in de hoek van een GIF om deze favoriet te maken",
+  "NO_GIF_FAVORITES_SEARCH_RESULTS": "Er komen geen favoriete gifjes overeen met je zoekopdracht.",
+  "NO_GIF_FAVORITES_WHERE_TO_FAVORITE": "Favorieten worden hier getoond!",
+  "NO_GIF_SEARCH_RESULTS": "Er komen geen GIF's overeen met je zoekopdracht.",
+  "SEARCH_FAVORITE_GIFS": "Favorieten zoeken",
+  "SEARCH_KLIPY": "Zoeken in Klipy"
+}

@@ -1,0 +1,17 @@
+{
+  "COPY_ID_STICKER": "Αντιγραφή αναγνωριστικού αυτοκόλλητου",
+  "COPY_STICKER_IMAGE_LINK": "Αντιγραφή συνδέσμου εικόνας αυτοκόλλητου",
+  "FAVORITE_STICKER": "Προσθήκη αυτοκόλλητου στα αγαπημένα",
+  "GUILD_STICKER_A11Y_REMOVE_STICKER": "Αφαίρεση του επισυναπτόμενου αυτοκόλλητου {name} από το μήνυμα",
+  "NO_STICKER_SEARCH_RESULTS_WITH_SUGGESTIONS": "Αναζήτησε άλλη λέξη ή επίλεξε μία από τις παρακάτω",
+  "SEARCH_FOR_STICKER": "Βρες το τέλειο αυτοκόλλητο",
+  "STICKER_CATEGORY_A11Y_LABEL": "Κατηγορία, {categoryName}",
+  "STICKER_CATEGORY_RECENT": "Χρησιμοποιούνται συχνά",
+  "STICKER_FROM_SOURCE": "από **{source}**",
+  "STICKER_PICKER_CATEGORIES_RECENT": "Χρησιμοποιούνται συχνά",
+  "STICKER_PICKER_CREATE_STICKER": "Προσθήκη αυτοκόλλητου",
+  "STICKER_PICKER_CREATE_STICKER_TITLE": "Μεταφόρτωσε ένα αυτοκόλλητο σε αυτόν τον διακομιστή",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_CTA": "Διαχείριση αυτοκόλλητων",
+  "STICKER_PICKER_EMPTY_GUILD_UPSELL_NO_STICKERS_DESCRIPTION": "Ο διακομιστής σου σε περιμένει να μεταφορτώσεις μερικά αυτοκόλλητα!",
+  "UNFAVORITE_STICKER": "Κατάργηση αυτοκόλλητου από τα αγαπημένα"
+}
