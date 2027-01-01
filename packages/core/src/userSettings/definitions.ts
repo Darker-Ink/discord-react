@@ -170,6 +170,9 @@ export const settingDefinitions = {
   /** Whether others see what the user is playing. */
   showCurrentGame: toggle('status', 'showCurrentGame', true),
 
+  /** Like `de` or `en-US`. Empty until the user picks one. */
+  locale: wrapped('localization', 'locale', '' as string),
+
   /** Like `getTimezoneOffset`. The client keeps it right by itself. */
   timezoneOffset: wrapped('localization', 'timezoneOffset', 0 as number),
 
