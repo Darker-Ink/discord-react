@@ -127,6 +127,12 @@ export const samples: ModalSamples = {
 
     Application: () => guildModals.application.open({ guild: guildProfile, form: applicationForm }),
 
+    'Application, server with a color': () =>
+      guildModals.application.open({
+        guild: { ...guildProfile, brand_color_primary: '#e91e63' },
+        form: applicationForm,
+      }),
+
     'Agree to the rules': () =>
       guildModals.application.open({ guild: guildProfile, form: rulesForm, missingContact: 'email' }),
 

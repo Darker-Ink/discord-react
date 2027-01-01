@@ -29,6 +29,7 @@ export const FolderSettingsModal = ({ folder, onSave, ...modalProps }: FolderSet
       title={intl.string(t.SERVER_FOLDER_SETTINGS)}
       submitText={intl.string(t.DONE)}
       cancelText={null}
+      focusesSubmit
       onSubmit={() => onSave({ name, color })}
     >
       <Stack gap={16}>
@@ -38,7 +39,6 @@ export const FolderSettingsModal = ({ folder, onSave, ...modalProps }: FolderSet
           maxLength={MaxLength.FolderName}
           value={name}
           onChange={setName}
-          autoFocus
         />
 
         <ColorField

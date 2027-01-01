@@ -42,7 +42,7 @@ export const LinkedRolesModal = ({
         helpdeskArticleUrl: helpArticle(HelpArticle.LinkedRoles),
       })}
     >
-      <Stack gap={16} padding={{ top: 8 }}>
+      <Stack padding={{ top: 8 }}>
         {linkedRoles.map((role) => (
           <LinkedRoleRow
             key={role.id}

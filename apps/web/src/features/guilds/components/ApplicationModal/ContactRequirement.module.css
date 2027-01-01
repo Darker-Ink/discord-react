@@ -1,13 +1,12 @@
 .requirement {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-12);
   margin-top: var(--space-40);
 }
 
 .box {
   display: flex;
-  gap: var(--space-8);
   align-items: center;
   padding: var(--space-12);
   border: 1px solid var(--border-subtle);
@@ -17,4 +16,14 @@
 
 .text {
   flex: 1;
+}
+
+.sent {
+  box-sizing: border-box;
+  height: 32px;
+  padding: var(--space-8);
+}
+
+.icon {
+  margin-inline-end: var(--space-8);
 }

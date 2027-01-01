@@ -31,13 +31,19 @@ export const ResolveRaidModal = ({ guildId, messageId, ...modalProps }: ResolveR
     showToast({ text: intl.string(t.SAFETY_FEEDBACK_SUCCESS), variant: 'success' });
   };
 
+  const showFailure = () => {
+    showToast({ text: intl.string(t.SELF_REMEDIATION_ERROR_GENERIC_TOAST), variant: 'critical' });
+  };
+
   return (
     <FormModal
       {...modalProps}
       title={title}
       subtitle={intl.string(t.GUILD_ANTIRAID_RESOLVE_DESCRIPTION)}
       submitText={intl.string(t.GUILD_AUTOMOD_NOTIFICATION_MARK_AS_RESOLVED)}
+      disablesWhilePending
       onSubmit={resolve}
+      onError={showFailure}
     >
       <CheckboxGroup
         aria-label={title}

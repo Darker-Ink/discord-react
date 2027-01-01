@@ -1,6 +1,7 @@
 import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Modal, Text, TextButton, type ModalAction, type ModalRenderProps } from 'discord-mana';
+import { Clickable, Modal, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
+import styles from './PendingApplicationsModal.module.css';
 
 interface PendingApplicationsModalProps extends ModalRenderProps {
   count: number;
@@ -48,16 +49,11 @@ export const PendingApplicationsModal = ({
         ...(canAcceptAll ? [acceptAction] : []),
       ]}
     >
-      <TextButton
-        variant="primary"
-        textVariant="body-md/normal"
-        text={
-          <Text variant="body-md/normal" color="text-link">
-            {intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_APPLICATIONS_TITLE)}
-          </Text>
-        }
-        onClick={closeAnd(onReview)}
-      />
+      <Clickable className={styles.review} onClick={closeAnd(onReview)}>
+        <Text variant="body-md/normal" color="text-link">
+          {intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_APPLICATIONS_TITLE)}
+        </Text>
+      </Clickable>
     </Modal>
   );
 };

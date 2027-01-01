@@ -34,8 +34,20 @@
   color: var(--white);
 }
 
-.name {
+.nameContainer {
   flex: 1;
+  overflow: hidden;
+}
+
+.name,
+.description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Takes its margin also when there is none, like in Discord. */
+.description {
+  margin-top: var(--space-4);
 }
 
 .icons {
@@ -49,10 +61,8 @@
   border-radius: var(--radius-round);
 }
 
-/* They overlap a little, with a gap around the one in front. */
-.icon:not(:last-child) {
+.overlappedIcon {
   margin-inline-end: -6px;
-  mask: radial-gradient(circle 14px at 30px 50%, transparent 97%, #000);
 }
 
 .more {

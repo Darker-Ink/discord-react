@@ -2,10 +2,10 @@ import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import {
   Button,
-  CloseButton,
-  GuildIcon,
+  ClanGuildIcon,
   GuildTagChip,
   Heading,
+  LegacyModalCloseButton,
   ModalRoot,
   Text,
   Tooltip,
@@ -38,7 +38,7 @@ export const AdoptTagModal = ({
   transitionState,
   onClose,
 }: AdoptTagModalProps) => {
-  const { submit, isPending, error } = useSubmit(() => client.account.setServerTag(guild.id), onClose);
+  const { submit, isPending } = useSubmit(() => client.account.setServerTag(guild.id), onClose, onClose);
 
   const editProfile = () => {
     onClose();
@@ -46,11 +46,7 @@ export const AdoptTagModal = ({
   };
 
   return (
-    <ModalRoot
-      transitionState={transitionState}
-      aria-label={intl.string(t.GUILD_SETTINGS_TAGS_ADOPT_MODAL_HEADER)}
-      size="dynamic"
-    >
+    <ModalRoot transitionState={transitionState} size="dynamic">
       <div className={styles.columns}>
         <div className={styles.details}>
           <div>
@@ -59,7 +55,7 @@ export const AdoptTagModal = ({
           </div>
 
           <div className={styles.guild}>
-            <GuildIcon guild={guild} iconSize={32} size="Small" />
+            <ClanGuildIcon guildId={guild.id} guildName={guild.name} guildIcon={guild.icon} iconSize={32} />
 
             <Text className={styles.guildName} variant="body-md/semibold" color="text-strong" lineClamp={1}>
               {guild.name}
@@ -67,19 +63,15 @@ export const AdoptTagModal = ({
 
             <GuildTagChip
               className={styles.tag}
+              badgeClassName={styles.badge}
               guildId={guild.id}
               guildTag={tag.tag}
               guildBadge={tag.badge}
               badgeSize={16}
+              textColor="interactive-text-default"
               textVariant="body-sm/semibold"
             />
           </div>
-
-          {error && (
-            <Text role="alert" variant="body-sm/normal" color="text-feedback-critical">
-              {error}
-            </Text>
-          )}
 
           <div className={styles.buttons}>
             <Tooltip
@@ -106,9 +98,7 @@ export const AdoptTagModal = ({
         </div>
       </div>
 
-      <div className={styles.close}>
-        <CloseButton onClick={onClose} />
-      </div>
+      <LegacyModalCloseButton className={styles.close} onClick={onClose} />
     </ModalRoot>
   );
 };

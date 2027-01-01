@@ -7,6 +7,7 @@ import {
   usePermissionsI18n,
   type ModalRenderProps,
 } from 'discord-mana';
+import { PERMISSION_ORDER } from '@/features/guilds/lib/permissionOrder';
 import styles from './RequiredPermissionsModal.module.css';
 
 interface RequiredPermissionsModalProps extends ModalRenderProps {
@@ -17,7 +18,10 @@ interface RequiredPermissionsModalProps extends ModalRenderProps {
 /** What a member needs to use a command when nothing else is set for it. */
 export const RequiredPermissionsModal = ({ permissions, ...modalProps }: RequiredPermissionsModalProps) => {
   const text = usePermissionsI18n();
-  const required = getDiscordPermissions(text).filter(({ flag }) => (BigInt(permissions) & flag) !== 0n);
+
+  const required = getDiscordPermissions(text)
+    .filter(({ flag }) => (BigInt(permissions) & flag) !== 0n)
+    .sort((a, b) => PERMISSION_ORDER.indexOf(a.id) - PERMISSION_ORDER.indexOf(b.id));
 
   return (
     <Modal

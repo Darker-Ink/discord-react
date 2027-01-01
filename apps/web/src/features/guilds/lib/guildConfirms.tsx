@@ -27,6 +27,8 @@ export const guildConfirms = {
   })),
 
   limitedFeatures: defineAlert(({ guildName }: { guildName?: string }) => ({
+    role: 'dialog',
+    isButtonFocused: false,
     title: intl.string(t.GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING),
     subtitle: guildName
       ? intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION, {

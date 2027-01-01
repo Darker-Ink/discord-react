@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { useId, useState } from 'react';
 import {
-  AdvancedScrollerNone,
+  AdvancedScrollerThin,
   BaseModal,
   Button,
   CloseButton,
@@ -24,6 +24,7 @@ import { UserError, getFieldErrors, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import styles from './ApplicationModal.module.css';
 import { ContactRequirement, type ContactMethod } from './ContactRequirement';
+import { FadingScroller } from './FadingScroller';
 import { FormField } from './FormField';
 
 interface ApplicationModalProps extends ModalRenderProps {
@@ -81,8 +82,6 @@ export const ApplicationModal = ({
     }
   };
 
-  const glow = guild.brand_color_primary ?? 'var(--background-base-lowest)';
-
   const missingText = agreesToRules
     ? intl.string(t.MEMBER_VERIFICATION_MISSING_ANSWER)
     : intl.string(t.MEMBER_VERIFICATION_MISSING_ANSWER_WITH_TERMS);
@@ -93,12 +92,14 @@ export const ApplicationModal = ({
         <CloseButton onClick={handleClose} />
       </div>
 
-      <div className={styles.columns}>
+      <AdvancedScrollerThin className={styles.columns}>
         <aside className={styles.sidebar}>
-          <div
-            className={styles.glow}
-            style={{ background: `linear-gradient(-45deg, var(--border-subtle), ${glow})` }}
-          />
+          {guild.brand_color_primary && (
+            <div
+              className={styles.glow}
+              style={{ background: `linear-gradient(-45deg, var(--border-subtle), ${guild.brand_color_primary})` }}
+            />
+          )}
 
           <GuildProfile
             className={styles.profile}
@@ -109,7 +110,7 @@ export const ApplicationModal = ({
         </aside>
 
         <div className={styles.main}>
-          <AdvancedScrollerNone className={styles.scroller} fade>
+          <FadingScroller className={styles.centered}>
             <div className={styles.content}>
               <Heading id={headerId} className={styles.title} variant="heading-xxl/medium">
                 {isApplication
@@ -134,9 +135,21 @@ export const ApplicationModal = ({
                 />
               ))}
             </div>
-          </AdvancedScrollerNone>
+          </FadingScroller>
 
           <footer className={styles.footer}>
+            <Tooltip text={isApplication && !isComplete ? missingText : null} asContainer tag="div">
+              <div className={styles.submit}>
+                <Button
+                  variant="active"
+                  text={intl.string(t.SUBMIT)}
+                  disabled={isPreview || !isComplete || contact !== undefined}
+                  loading={isPending}
+                  onClick={() => void submit()}
+                />
+              </div>
+            </Tooltip>
+
             <div className={styles.note}>
               {error && (
                 <Text role="alert" variant="body-xs/normal" color="text-feedback-critical">
@@ -156,19 +169,9 @@ export const ApplicationModal = ({
                 </>
               )}
             </div>
-
-            <Tooltip text={isApplication && !isComplete ? missingText : null} asContainer tag="div">
-              <Button
-                variant="active"
-                text={intl.string(t.SUBMIT)}
-                disabled={isPreview || !isComplete || contact !== undefined}
-                loading={isPending}
-                onClick={() => void submit()}
-              />
-            </Tooltip>
           </footer>
         </div>
-      </div>
+      </AdvancedScrollerThin>
     </BaseModal>
   );
 };

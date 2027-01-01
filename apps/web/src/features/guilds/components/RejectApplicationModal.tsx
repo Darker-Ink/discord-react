@@ -1,34 +1,37 @@
 import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { TextArea, type ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { ConfirmModal, TextArea, type ModalRenderProps } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 
 interface RejectApplicationModalProps extends ModalRenderProps {
   guildId: string;
   requestId: string;
+
+  /** It closes either way. */
+  onError?: () => void;
 }
 
-export const RejectApplicationModal = ({ guildId, requestId, ...modalProps }: RejectApplicationModalProps) => {
-  const [reason, setReason] = useState('');
+export const RejectApplicationModal = ({ guildId, requestId, onError, ...modalProps }: RejectApplicationModalProps) => {
+  const [reason, setReason] = useState<string>();
   const title = intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_MODAL_TITLE);
 
+  const reject = async () => {
+    try {
+      await client.community.answerJoinRequest(guildId, requestId, 'REJECTED', reason);
+    } catch {
+      onError?.();
+    }
+  };
+
   return (
-    <FormModal
+    <ConfirmModal
       {...modalProps}
       title={title}
-      submitText={intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_APPLICATION)}
-      submitVariant="critical-primary"
-      onSubmit={() => client.community.answerJoinRequest(guildId, requestId, 'REJECTED', reason.trim() || undefined)}
+      confirmText={intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_APPLICATION)}
+      onConfirm={reject}
     >
-      <TextArea
-        aria-label={title}
-        maxLength={MaxLength.RejectionReason}
-        value={reason}
-        onChange={setReason}
-        autoFocus
-      />
-    </FormModal>
+      <TextArea aria-label={title} maxLength={MaxLength.RejectionReason} value={reason} onChange={setReason} />
+    </ConfirmModal>
   );
 };

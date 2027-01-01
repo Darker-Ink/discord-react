@@ -1,9 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { Select, Stack, Switch, Tooltip, type ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { Modal, Select, Stack, type ModalRenderProps } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import styles from './SecurityActionsModal.module.css';
+import { PauseSwitch } from './PauseSwitch';
 
 const DEFAULT_HOURS = 2;
 
@@ -53,23 +52,25 @@ export const SecurityActionsModal = ({
     current.pausesInvites !== saved.pausesInvites ||
     current.pausesDms !== saved.pausesDms;
 
-  const invitesSwitch = (
-    <Switch
-      label={intl.string(t.DISABLE_INVITES)}
-      description={intl.string(t.GUILD_INVITE_DISABLE_ACTION_SHEET_DESCRIPTION)}
-      checked={current.pausesInvites}
-      disabled={areInvitesDisabled}
-      onChange={(pausesInvites) => setCurrent({ ...current, pausesInvites })}
-    />
-  );
+  const save = () => {
+    // Discord closes it right away and says nothing when it fails.
+    void client.incidents.setPaused(guildId, current).catch(() => {});
+    modalProps.onClose();
+  };
 
   return (
-    <FormModal
+    <Modal
       {...modalProps}
       title={intl.string(t.GUILD_SERVER_LOCKDOWN_TITLE)}
-      submitText={intl.string(t.GUILD_SERVER_LOCKDOWN_MODAL_CTA)}
-      canSubmit={hasChanges}
-      onSubmit={() => client.incidents.setPaused(guildId, current)}
+      actions={[
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: modalProps.onClose },
+        {
+          text: intl.string(t.GUILD_SERVER_LOCKDOWN_MODAL_CTA),
+          variant: 'primary',
+          disabled: !hasChanges,
+          onClick: save,
+        },
+      ]}
     >
       <Stack gap={16}>
         <Select
@@ -87,25 +88,21 @@ export const SecurityActionsModal = ({
           onSelectionChange={(hours) => setCurrent({ ...current, hours: Number(hours) })}
         />
 
-        <div className={styles.action}>
-          {areInvitesDisabled ? (
-            <Tooltip text={intl.string(t.INVITES_PERMANENTLY_DISABLED_TIP)} asContainer tag="div">
-              {invitesSwitch}
-            </Tooltip>
-          ) : (
-            invitesSwitch
-          )}
-        </div>
+        <PauseSwitch
+          title={intl.string(t.DISABLE_INVITES)}
+          description={intl.string(t.GUILD_INVITE_DISABLE_ACTION_SHEET_DESCRIPTION)}
+          isPaused={current.pausesInvites}
+          onChange={(pausesInvites) => setCurrent({ ...current, pausesInvites })}
+          disabledText={areInvitesDisabled ? intl.string(t.INVITES_PERMANENTLY_DISABLED_TIP) : undefined}
+        />
 
-        <div className={styles.action}>
-          <Switch
-            label={intl.string(t.DISABLE_DMS)}
-            description={intl.string(t.GUILD_DMS_DISABLE_ACTION_SHEET_DESCRIPTION)}
-            checked={current.pausesDms}
-            onChange={(pausesDms) => setCurrent({ ...current, pausesDms })}
-          />
-        </div>
+        <PauseSwitch
+          title={intl.string(t.DISABLE_DMS)}
+          description={intl.string(t.GUILD_DMS_DISABLE_ACTION_SHEET_DESCRIPTION)}
+          isPaused={current.pausesDms}
+          onChange={(pausesDms) => setCurrent({ ...current, pausesDms })}
+        />
       </Stack>
-    </FormModal>
+    </Modal>
   );
 };

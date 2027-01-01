@@ -1,0 +1,4 @@
+.review {
+  margin-top: var(--space-8);
+  cursor: pointer;
+}

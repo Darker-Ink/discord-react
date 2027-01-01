@@ -7,10 +7,13 @@
 
 .columns {
   display: flex;
+  flex: 1;
   box-sizing: border-box;
-  height: 100%;
   min-height: 400px;
   max-height: 95vh;
+
+  /* Up to the modal's edges, over its own padding. */
+  margin-block: calc(-1 * var(--space-8)) calc(-1 * var(--space-16));
 }
 
 .sidebar {
@@ -49,27 +52,29 @@
   padding: 60px var(--space-24) 36px;
 }
 
-.scroller {
+/* In the middle, unless there is more than fits. */
+.centered {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
 }
 
-/* In the middle, unless there is more than fits. */
 .content {
   width: 100%;
   max-width: 640px;
-  margin: auto;
-  padding-bottom: var(--space-20);
+  margin-bottom: var(--space-20);
 }
 
 .title {
   margin: var(--space-8) 0;
 }
 
+/* The button comes first for the keyboard. */
 .footer {
   display: flex;
+  flex-direction: row-reverse;
   gap: var(--space-16);
   align-items: center;
   padding: var(--space-8) 0;
@@ -80,6 +85,10 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.submit {
+  margin-inline-start: var(--space-12);
 }
 
 @media (width <= 880px) {

@@ -10,7 +10,7 @@ import styles from './TagPreview.module.css';
 
 const roka = { name: 'Roka', color: 'var(--brand-400)', avatar: rokaAvatar };
 const hongo = { name: 'hongo', color: 'var(--green-230)', avatar: hongoAvatar };
-const lily = { name: 'Lily', color: 'var(--orange-300)', avatar: lilyAvatar };
+const lily = { name: 'Lily', color: 'hsl(22 calc(var(--saturation-factor, 1) * 81%) 71%)', avatar: lilyAvatar };
 const sharon = { name: 'sharon', color: 'var(--brand-400)', avatar: sharonAvatar };
 
 const MESSAGES = [
@@ -39,7 +39,9 @@ export const TagPreview = ({ guildId, tag }: TagPreviewProps) => (
               {author.name}
             </Text>
 
-            {showsTag && <GuildTagChip guildId={guildId} guildTag={tag.tag} guildBadge={tag.badge} />}
+            {showsTag && (
+              <GuildTagChip guildId={guildId} guildTag={tag.tag} guildBadge={tag.badge} badgeClassName={styles.badge} />
+            )}
           </div>
 
           <Text variant="body-md/medium">{intl.string(content)}</Text>

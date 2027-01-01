@@ -23,8 +23,9 @@ interface ReportRaidModalProps extends ModalRenderProps {
 export const ReportRaidModal = ({ guildId, ...modalProps }: ReportRaidModalProps) => {
   const [selected, setSelected] = useState<string[]>([]);
 
-  const report = async () => {
-    await client.incidents.reportRaid(guildId);
+  const report = () => {
+    // Discord closes it right away and says nothing when it fails.
+    void client.incidents.reportRaid(guildId).catch(() => {});
     AccessibilityAnnouncer.announce(intl.string(t.A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED));
   };
 

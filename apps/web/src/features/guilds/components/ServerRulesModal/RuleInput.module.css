@@ -33,9 +33,9 @@
   display: block;
   box-sizing: border-box;
   field-sizing: content;
-  width: 100%;
+  width: calc(100% + 2px);
   min-height: 58px;
-  padding: 17px var(--space-16) 17px 27px;
+  padding: 17px 28px 17px 27px;
   border: 1px solid var(--border-muted);
   border-radius: var(--radius-sm);
   background-color: var(--input-background-default);
@@ -45,6 +45,9 @@
   line-height: 22px;
   outline: none;
   resize: none;
+
+  /* Like in Discord, a space at the end of a line takes its room too. */
+  white-space: break-spaces;
 }
 
 .input:focus {
@@ -52,5 +55,5 @@
 }
 
 .input::placeholder {
-  color: var(--input-placeholder-text-default);
+  color: var(--channel-text-area-placeholder);
 }

@@ -14,7 +14,7 @@ export const MuteSection = ({ guildName, settings, update }: MuteSectionProps) =
   return (
     <Stack gap={20}>
       <Switch
-        label={intl.format(t.FORM_LABEL_MUTE_SERVER, { name: guildName })}
+        label={intl.formatToPlainString(t.FORM_LABEL_MUTE_SERVER, { name: guildName })}
         description={intl.string(t.FORM_LABEL_MUTE_SERVER_DESCRIPTION)}
         checked={muted}
         onChange={(checked) => update({ muted: checked })}

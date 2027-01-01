@@ -1,5 +1,6 @@
 import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { useId } from 'react';
 import { RadioGroup, Text, TextArea, TextInput } from 'discord-mana';
 import type { VerificationField } from '@/features/guilds/lib/verificationForm';
 import styles from './FormField.module.css';
@@ -11,7 +12,7 @@ interface FormFieldProps {
   autoFocus?: boolean;
 }
 
-const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
+const FieldControl = ({ field, onChange, autoFocus, labelId }: FormFieldProps & { labelId: string }) => {
   switch (field.field_type) {
     case 'TERMS':
       return <RulesField field={field} onChange={onChange} />;
@@ -35,8 +36,6 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
           placeholder={intl.string(t.MEMBER_VERIFICATION_ANSWER_PLACEHOLDER)}
           maxLength={MaxLength.FormLongAnswer}
           autosize
-          showCharacterCount
-          showRemainingCharacterCount
           value={field.response ?? ''}
           onChange={(response) => onChange({ ...field, response })}
           autoFocus={autoFocus}
@@ -46,8 +45,7 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
     case 'MULTIPLE_CHOICE':
       return (
         <RadioGroup
-          label={field.label}
-          hideLabel
+          aria-labelledby={labelId}
           options={field.choices.map((name, value) => ({ name, value: String(value) }))}
           value={field.response === undefined ? undefined : String(field.response)}
           onChange={(value) => onChange({ ...field, response: Number(value) })}
@@ -57,12 +55,16 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
 };
 
 /** One question, or the rules to agree to. */
-export const FormField = (props: FormFieldProps) => (
-  <div className={styles.field}>
-    <Text className={styles.label} variant="body-md/normal" color="text-strong">
-      {props.field.field_type === 'TERMS' ? intl.string(t.SERVER_DISCOVERY_AGREE_TO_RULES) : props.field.label}
-    </Text>
+export const FormField = (props: FormFieldProps) => {
+  const labelId = useId();
 
-    <FieldControl {...props} />
-  </div>
-);
+  return (
+    <div className={styles.field}>
+      <Text id={labelId} className={styles.label} variant="body-md/normal" color="text-strong">
+        {props.field.field_type === 'TERMS' ? intl.string(t.SERVER_DISCOVERY_AGREE_TO_RULES) : props.field.label}
+      </Text>
+
+      <FieldControl {...props} labelId={labelId} />
+    </div>
+  );
+};

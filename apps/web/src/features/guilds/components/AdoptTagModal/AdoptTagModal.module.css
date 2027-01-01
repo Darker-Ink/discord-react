@@ -6,10 +6,11 @@
 
 .details {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-24);
   justify-content: center;
-  width: 320px;
+  max-width: 320px;
   padding: var(--space-24);
 }
 
@@ -42,7 +43,9 @@
 
 .preview {
   display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   padding: var(--space-24) 0 var(--space-24) var(--space-24);
   background-color: var(--background-base-lower);
 }
@@ -51,6 +54,11 @@
   position: absolute;
   top: var(--space-16);
   inset-inline-end: var(--space-16);
+}
+
+/* Also keeps its place while the picture loads. */
+.badge {
+  margin-inline-end: 2px;
 }
 
 @media (width <= 720px) {
