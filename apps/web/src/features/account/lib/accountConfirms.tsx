@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -5,9 +6,9 @@ import { client } from '@/shared/lib/client';
 const TEAMS_URL = 'https://discord.com/developers/teams';
 
 export const logOutConfirm = defineConfirm(() => ({
-  title: 'Log Out',
-  subtitle: 'Are you sure you want to logout?',
-  confirmText: 'Log Out',
+  title: intl.string(t.LOGOUT),
+  subtitle: intl.string(t.USER_SETTINGS_CONFIRM_LOGOUT),
+  confirmText: intl.string(t.LOGOUT),
   onConfirm: () => client.auth.logout(),
 }));
 

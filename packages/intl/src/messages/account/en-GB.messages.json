@@ -4,9 +4,11 @@
   "KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_TITLE": "Hey there, $[](tab) friend",
   "MESSAGE_REQUESTS_SETTING_GENERAL_MODAL_DESCRIPTION": "Do you want to also apply this change to all your existing servers? You can also disable messages requests on individual servers by visiting that servers setting’s page.",
   "PASSKEY_SETUP_CTA_DESCRIPTION": "Skip passwords entirely. Sign in with your face, fingerprint, device PIN or password manager for the ultimate convenience and security.",
+  "POMELO_EXISTING_FLOW_ERROR_LIMIT": "This must be {minNum}–{maxNum} characters.",
   "QUICKSWITCHER_EMPTY_TEXT": "Can't seem to find what you're looking for?",
   "TWO_FA_CONFIRM_VIEW_BACKUP_CODES_BODY": "As an added security measure, please enter the key we’ve just sent to your email address. You should see it in a minute or two.",
   "TWO_FA_CONFIRM_WEBAUTHN_BODY": "Are you sure you don’t want to download your backup codes? Without them, you are at risk of losing your account permanently if you lose access to your security key!",
   "UPLOAD_AREA_TOO_LARGE_HELP": "Max file size is {maxSize}, please.",
-  "USER_DM_SETTINGS_DESCRIPTION": "Do you want to also apply this change to all your existing servers? You can also disable direct messages on individual servers by visiting that server’s settings page."
+  "USER_DM_SETTINGS_DESCRIPTION": "Do you want to also apply this change to all your existing servers? You can also disable direct messages on individual servers by visiting that server’s settings page.",
+  "USER_SETTINGS_CONFIRM_LOGOUT": "Are you sure you want to log out?"
 }

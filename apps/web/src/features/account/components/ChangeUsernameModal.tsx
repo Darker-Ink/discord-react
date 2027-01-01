@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useUsernameCheck } from '@/features/account/hooks/useUsernameCheck';
 import type { AccountUser } from '@/features/account/lib/types';
-import { MAX_USERNAME_LENGTH, USERNAME_HINT } from '@/features/account/lib/username';
+import { MAX_USERNAME_LENGTH } from '@/features/account/lib/username';
 import { client } from '@/shared/lib/client';
 import { PasswordField } from './PasswordField';
 
@@ -16,34 +17,38 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
   const [password, setPassword] = useState('');
 
   const status = useUsernameCheck(username, user.username);
-  const form = useFormSubmit(() => client.account.updateAccount({ username, password }), props.onClose);
+
+  const { submit, isPending, fieldErrors } = useFormSubmit(
+    () => client.account.updateAccount({ username, password }),
+    props.onClose,
+  );
 
   return (
     <FormModalFrame
       {...props}
-      form={form}
-      title="Change your username"
-      subtitle="Enter a new username and your existing password."
-      submitText="Done"
+      form={{ submit, isPending }}
+      title={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_USERNAME_TITLE_DESKTOP)}
+      subtitle={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_USERNAME_PROMPT_DESKTOP)}
+      submitText={intl.string(t.DONE)}
     >
       <Stack gap={16}>
         <TextInput
-          label="Username"
+          label={intl.string(t.FORM_LABEL_USERNAME)}
           name="username"
           autoComplete="username"
           autoFocus
           maxLength={MAX_USERNAME_LENGTH}
           value={username}
-          helperText={USERNAME_HINT}
+          helperText={intl.string(t.POMELO_EXISTING_FLOW_ERROR_INVALID)}
           successMessage={status?.isAvailable ? status.message : undefined}
-          error={status?.isAvailable === false ? status.message : form.fieldErrors.username}
+          error={status?.isAvailable === false ? status.message : fieldErrors.username}
           onChange={setUsername}
         />
 
         <PasswordField
-          label="Current Password"
+          label={intl.string(t.USER_SETTINGS_LABEL_CURRENT_PASSWORD)}
           value={password}
-          error={form.fieldErrors.password}
+          error={fieldErrors.password}
           onChange={setPassword}
         />
       </Stack>

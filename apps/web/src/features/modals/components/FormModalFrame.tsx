@@ -9,12 +9,14 @@ import {
   type ModalAction,
   type ModalProps,
 } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
 import type { FormSubmit } from '@/features/modals/hooks/useFormSubmit';
 import styles from './FormModalFrame.module.css';
 import { ModalForm } from './ModalForm';
 
 export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notice'> {
-  form: Pick<FormSubmit, 'submit' | 'isPending' | 'error'>;
+  /** Without the error when Discord doesn't show it. */
+  form: Omit<FormSubmit, 'error' | 'fieldErrors' | 'clearErrors'> & Partial<Pick<FormSubmit, 'error'>>;
 
   /** An illustration above the title. It also centers the title. */
   graphic?: GraphicProps;

@@ -1,4 +1,4 @@
-export const USERNAME_HINT = 'Please only use numbers, letters, underscores _ , or periods.';
+import { intl, t } from '@discord-react/intl';
 
 const MIN_LENGTH = 2;
 
@@ -7,15 +7,18 @@ export const MAX_USERNAME_LENGTH = 32;
 /** Why a username can't be used, or undefined when it looks fine. */
 export const getUsernameProblem = (username: string) => {
   if (!/^[A-Za-z0-9_.]*$/.test(username)) {
-    return USERNAME_HINT;
+    return intl.string(t.POMELO_EXISTING_FLOW_ERROR_INVALID);
   }
 
   if (username.includes('..')) {
-    return 'Username cannot contain repeating dots.';
+    return intl.string(t.POMELO_EXISTING_FLOW_ERROR_DOT_DOT);
   }
 
   if (username.length < MIN_LENGTH || username.length > MAX_USERNAME_LENGTH) {
-    return `This must be ${MIN_LENGTH}-${MAX_USERNAME_LENGTH} characters.`;
+    return intl.formatToPlainString(t.POMELO_EXISTING_FLOW_ERROR_LIMIT, {
+      minNum: MIN_LENGTH,
+      maxNum: MAX_USERNAME_LENGTH,
+    });
   }
 
   return undefined;

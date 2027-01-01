@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
+import { intl, t } from '@discord-react/intl';
+import { APIError } from '@discord-react/core';
 import { Card, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
-import { FormModalFrame, useFormSubmit } from '@/features/modals';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
 import styles from './ConfirmPasswordModal.module.css';
 
@@ -13,24 +15,35 @@ export interface ConfirmPasswordModalProps extends ModalRenderProps {
   submitText?: string;
   submitVariant?: ModalAction['variant'];
 
-  /** The modal closes when it's done, and shows the error when it fails. */
+  /** The modal closes when it's done, and shows what the server says when it fails. */
   onSubmit: (password: string) => unknown;
 }
 
 /** Asks for the password before something important. */
 export const ConfirmPasswordModal = ({
   warning,
-  submitText = 'Confirm',
+  submitText = intl.string(t.CONFIRM),
   onSubmit,
   ...props
 }: ConfirmPasswordModalProps) => {
   const [password, setPassword] = useState('');
-  const form = useFormSubmit(() => onSubmit(password), props.onClose);
+  const [error, setError] = useState<string>();
 
-  const error = form.fieldErrors.password ?? form.error;
+  // The last error stays until there's another one.
+  const { submit, isPending } = useSubmit(
+    () => onSubmit(password),
+    props.onClose,
+    (caught) => caught instanceof APIError && setError(caught.fields.password || caught.body.message || error),
+  );
 
   return (
-    <FormModalFrame {...props} form={{ ...form, error: undefined }} submitText={submitText} canSubmit={password !== ''}>
+    <FormModalFrame
+      {...props}
+      form={{ submit, isPending }}
+      submitText={submitText}
+      canSubmit={password !== ''}
+      disablesWhilePending
+    >
       {warning && (
         <Card className={styles.warning} type={Card.Types.WARNING}>
           <Text variant="body-md/normal" color="currentColor">

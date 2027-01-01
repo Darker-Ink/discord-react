@@ -30,45 +30,43 @@ export const ChangePasswordModal = ({ isRequired = false, ...props }: ChangePass
     return client.account.updateAccount({ password, new_password: newPassword });
   };
 
-  const form = useFormSubmit(save, props.onClose);
+  const { submit, isPending, fieldErrors } = useFormSubmit(save, props.onClose);
 
   return (
     <FormModalFrame
       {...props}
-      form={form}
-      title="Update your password"
-      subtitle={
-        isRequired
-          ? 'Discord has new password requirements. Please update your password now.'
-          : 'Enter your current password and a new password.'
-      }
-      submitText="Done"
+      form={{ submit, isPending }}
+      title={intl.string(t.UPDATE_PASSWORD)}
+      subtitle={intl.string(
+        isRequired ? t.FORCE_PASSWORD_UPDATE_DESCRIPTION : t.USER_SETTINGS_ACCOUNT_CHANGE_PASSWORD_PROMPT_DESKTOP,
+      )}
+      submitText={intl.string(t.DONE)}
     >
       <Stack gap={20}>
         <PasswordField
-          label="Current Password"
+          label={intl.string(t.FORM_LABEL_CURRENT_PASSWORD)}
           required
           autoFocus
           value={password}
-          error={form.fieldErrors.password}
+          error={fieldErrors.password}
           onChange={setPassword}
         />
 
         <PasswordField
-          label="New Password"
+          label={intl.string(t.FORM_LABEL_NEW_PASSWORD)}
           required
           autoComplete="new-password"
           value={newPassword}
-          error={form.fieldErrors.new_password}
+          error={fieldErrors.new_password}
           onChange={setNewPassword}
         />
 
         <PasswordField
-          label="Confirm New Password"
+          label={intl.string(t.FORM_LABEL_CONFIRM_NEW_PASSWORD)}
           required
           autoComplete="new-password"
           value={repeatedPassword}
-          error={form.fieldErrors.repeated_password}
+          error={fieldErrors.repeated_password}
           onChange={setRepeatedPassword}
         />
       </Stack>
