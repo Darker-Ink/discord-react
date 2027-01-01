@@ -183,6 +183,9 @@
   height: 9px;
   width: 5px;
 }
+.roleDot {
+  margin-inline-end: 0.25rem;
+}
 .executedCommand .applicationName,
 .executedCommand .clanTagChiplet,
 .executedCommand .commandName,

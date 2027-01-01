@@ -1,6 +1,6 @@
-import { useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
+import { useContext, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { BlockInteractions, Clickable } from '@discord-mana/components';
+import { AccessibilityPreferencesContext, BlockInteractions, Clickable } from '@discord-mana/components';
 import {
   AppsIcon,
   ChatIcon,
@@ -254,6 +254,7 @@ export const ExecutedCommand = ({
   /** The compact message display: a slash in place of the avatar, lined up with the timestamps. */
   compact?: boolean;
 }) => {
+  const { roleStyle } = useContext(AccessibilityPreferencesContext);
   const i18n = useMessageI18n();
   const widthClass = useCompactTimestampWidthClass(compact);
   const resolver = createResolver(useMessageResolvers(), message.resolved);
@@ -280,7 +281,7 @@ export const ExecutedCommand = ({
           aria-expanded={false}
           className={clsx(styles.username, styles.clickable)}
           onClick={onClickUser}
-          style={author.colorString != null ? { color: author.colorString } : undefined}
+          style={roleStyle === 'username' && author.colorString != null ? { color: author.colorString } : undefined}
           data-text={author.nick}
         >
           {author.nick}

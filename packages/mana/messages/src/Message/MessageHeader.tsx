@@ -10,7 +10,13 @@ import {
   type Ref,
 } from 'react';
 import clsx from 'clsx';
-import { Clickable, H, Tooltip, type PopoutTriggerProps } from '@discord-mana/components';
+import {
+  AccessibilityPreferencesContext,
+  Clickable,
+  H,
+  Tooltip,
+  type PopoutTriggerProps,
+} from '@discord-mana/components';
 import { BellZIcon } from '@discord-mana/icons';
 import {
   DisplayNameEffectDisplayTypes,
@@ -19,6 +25,7 @@ import {
 } from '../DisplayNameStyles/displayNameStyles';
 import { useDisplayNameStylesEnabled } from '../DisplayNameStyles/DisplayNameStylesContext';
 import { useDisplayNameStylesFont } from '../DisplayNameStyles/useDisplayNameStyles';
+import { RoleDot } from '../Roles/RoleDot';
 import { UserNameWithEffects } from '../DisplayNameStyles/UserNameWithEffects';
 import {
   createResolver,
@@ -60,6 +67,8 @@ export const isSystemMessage = (message: Pick<APIMessage, 'type'>) => !USER_MESS
 export interface MessageAuthor {
   nick: string;
   colorString: string | null;
+  /** The role that the color is from, for the dot next to the name. */
+  colorRoleName?: string;
   /** The member's display name styles, else the user's. */
   displayNameStyles?: DisplayNameStyles | null;
   /** The server, when the author is one of its members. */
@@ -96,6 +105,7 @@ export const getMessageAuthor = (
   return {
     nick: guildMember.nick ?? name,
     colorString: colored.length > 0 ? toHex(colored[0]!.color) : null,
+    colorRoleName: colored[0]?.name,
     displayNameStyles,
     ...(guildId != null ? { guildId } : null),
   };
@@ -145,16 +155,25 @@ export const MessageUsername = ({
   const displayNameStyles = useDisplayNameStylesEnabled() ? author.displayNameStyles : null;
   const displayNameStylesFont = useDisplayNameStylesFont({ displayNameStyles });
   const animate = useContext(MessageAnimationContext)?.animate === true || showPopout;
+  const { roleStyle } = useContext(AccessibilityPreferencesContext);
   const showEffects = isPrivateChannel(channel) && displayNameStyles != null;
   return (
     <>
       {systemTag != null && compact ? <> {systemTag} </> : null}
+      {roleStyle === 'dot' ? (
+        <RoleDot
+          color={author.colorString}
+          name={author.colorRoleName}
+          className={styles.roleDot}
+          hoverOverride={animate}
+        />
+      ) : null}
       <Clickable
         tag={popoutProps != null ? 'span' : undefined}
         innerRef={usernameRef}
         {...popoutProps}
         className={clsx(styles.username, displayNameStylesFont, { [styles.clickable]: popoutProps != null }, className)}
-        style={author.colorString != null ? { color: author.colorString } : undefined}
+        style={roleStyle === 'username' && author.colorString != null ? { color: author.colorString } : undefined}
         onClick={onClick}
         onContextMenu={onContextMenu}
         data-text={author.nick}
