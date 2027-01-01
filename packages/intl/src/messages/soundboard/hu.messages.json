@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Kedvencek",
+  "FAVORITES_LIMIT_REACHED_BODY": "Nem lehet több mint {count} kedvenced.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Jaj, ne!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Keresési eredmények",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Legnépszerűbb hangok itt: {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "{emojiName} {soundName} lejátszása",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Hozzáadva a Kedvencekhez",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Javasolt hangok",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Összes megjelenítése",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Nem található a keresésnek megfelelő hang",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Találd meg a tökéletes hangot",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Hang hozzáadása",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "{emojiName} {soundName} hozzáadása a kedvencekhez",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "{emojiName} {soundName} előnézetének megtekintése",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord-hangok",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "{emojiName} {soundName} eltávolítása a Kedvencek közül",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Nem rendelkezel megfelelő jogosultságokkal ahhoz, hogy hangokat tölts fel erre a szerverre.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Soundboard bejövő hangereje"
+}

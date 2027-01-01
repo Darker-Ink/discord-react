@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoritos",
+  "FAVORITES_LIMIT_REACHED_BODY": "Você não pode ter mais de {count} favoritos.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Ih, rapaz!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Resultados de busca",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Sons mais populares em {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Tocar {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Favoritado",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Sons sugeridos",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Ver todos",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Nenhum som corresponde à busca",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Encontre o som perfeito",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Adicionar som",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Favoritar {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Prévia {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Sons do Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Desfavoritar {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Você não tem permissão para enviar sons para este servidor.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Volume dos efeitos sonoros recebido"
+}

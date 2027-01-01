@@ -1,7 +1,7 @@
 import { Permissions, type Channel, type User, type VoiceState } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Clickable, Popout, Text, Tooltip, UserGuildTag } from 'discord-mana';
+import { Clickable, Popout, SpeakingStates, Text, Tooltip, UserGuildTag } from 'discord-mana';
 import { useRef } from 'react';
 import { useSmallAvatar } from '@/features/channel-list/hooks/useSmallAvatar';
 import { useVoiceUser } from '@/features/channel-list/hooks/useVoiceUser';
@@ -13,6 +13,7 @@ import { watchStream } from '@/features/voice';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useMember, useUser } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
+import { useVoiceStatus } from '@/features/soundboard';
 import { useSpeaking } from '@/shared/hooks/useSpeaking';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import { getDisplayName } from '@/shared/lib/names';
@@ -32,6 +33,7 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
   const name = getDisplayName(user, useMember(guildId, user.id));
   const local = useVoiceUser(state, guildId);
   const isSpeaking = useSpeaking(user.id);
+  const voiceStatus = useVoiceStatus(user.id);
   const isHeard = isSpeaking && !local.isMutedByUser && !local.selfMute && !state.mute;
   const canDrag = usePermissions(channel.id).can(Permissions.MoveMembers);
 
@@ -71,7 +73,11 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
               onContextMenu={openContextMenu}
             >
               <div
-                className={clsx(styles.avatar, isSpeaking && styles.speaking)}
+                className={clsx(
+                  styles.avatar,
+                  voiceStatus && styles.speaking,
+                  voiceStatus === SpeakingStates.PLAYING_SOUNDBOARD && styles.playingSound,
+                )}
                 style={{ backgroundImage: `url(${avatar})` }}
               />
 

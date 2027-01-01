@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "お気に入り",
+  "FAVORITES_LIMIT_REACHED_BODY": "お気に入り登録は {count} 件までです。",
+  "FAVORITES_LIMIT_REACHED_TITLE": "申し訳ありません。",
+  "SEARCH_RESULTS_SECTION_LABEL": "検索結果",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "{guildName}の人気サウンド",
+  "SOUNDBOARD_PLAY_SOUND": "{emojiName} {soundName}をプレイする",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "お気に入り",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "おすすめのサウンド",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "すべて見る",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "検索に一致するサウンドがありません",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "完璧な音を見つけよう",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "サウンドを追加",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "{emojiName} {soundName} をお気に入りに追加",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "プレビュー{emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discordサウンド",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "{emojiName} {soundName} をお気に入りから削除",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "このサーバーにサウンドをアップロードする権限がありません。",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "受信サウンドボード音量"
+}

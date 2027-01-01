@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoritter",
+  "FAVORITES_LIMIT_REACHED_BODY": "Du kan ikke have flere end {count} favoritter.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Åh nej!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Søgeresultater",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Top lyde i {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Spil {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Føjet til favoritter",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Foreslåede lyde",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Se alle",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Ingen lyde passer til din søgning",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Find den perfekte lyd",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Tilføj lyd",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Gør {emojiName} {soundName} til favorit",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Forhåndsvisning {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord-lyde",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Fjern {emojiName} {soundName} som favorit",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Du har ikke tilladelse til at uploade lyde til denne server.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Indgående lydstyrke for Soundboard"
+}

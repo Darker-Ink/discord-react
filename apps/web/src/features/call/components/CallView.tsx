@@ -108,6 +108,7 @@ export const CallView = ({
       {(themeClass) => (
         <div ref={ref} className={`${themeClass} ${styles.view}`}>
           <CallFrame
+            channelId={channel.id}
             idle={idle}
             isAlwaysShown={!isInCall}
             hasShade={isInCall}

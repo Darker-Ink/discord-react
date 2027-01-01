@@ -1,10 +1,12 @@
 import { isMac } from 'discord-mana';
+import { toggleSoundboard } from '@/features/soundboard';
 import { client } from '@/shared/lib/client';
 
 /** The ones that work everywhere, also while the user types. Every one of them has Ctrl, or Command on a Mac. */
 const SHORTCUTS: Record<string, () => void> = {
   'shift+m': () => client.voice.toggleSelfMute(),
   'shift+d': () => client.voice.toggleSelfDeaf(),
+  'shift+b': toggleSoundboard,
 };
 
 const getShortcut = ({ altKey, shiftKey, code }: KeyboardEvent) =>

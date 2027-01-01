@@ -5,6 +5,7 @@ import { canUseSoundboard } from '@/features/voice/lib/canUseSoundboard';
 import { CameraButton } from './CameraButton';
 import styles from './PanelActions.module.css';
 import { ScreenShareButton } from './ScreenShareButton';
+import { SoundboardButton } from './SoundboardButton';
 
 /** What the user can show or play to the others. Only speakers have it in a stage. */
 export const PanelActions = ({ channel }: { channel: Channel }) => {
@@ -20,7 +21,7 @@ export const PanelActions = ({ channel }: { channel: Channel }) => {
     <div className={styles.actions}>
       <CameraButton channel={channel} canShare={canShare} />
       <ScreenShareButton channel={channel} canShare={canShare} />
-      {canUseSoundboard(channel) && null}
+      {canUseSoundboard(channel) && <SoundboardButton channel={channel} />}
     </div>
   );
 };

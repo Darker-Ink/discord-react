@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoris",
+  "FAVORITES_LIMIT_REACHED_BODY": "Tu ne peux pas avoir plus de {count} favoris.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Oh non !",
+  "SEARCH_RESULTS_SECTION_LABEL": "Résultats de la recherche",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Meilleurs sons dans {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Jouer {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Favori",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Sons suggérés",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Voir tout",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Aucun son ne correspond à ta recherche",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Trouve le son parfait",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Ajouter un son",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Ajouter {emojiName} {soundName} en favori",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Aperçu de {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Les sons Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Enlever des favoris {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Tu n'as pas la permission d'uploader des sons sur ce serveur.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Volume d'entrée du Soundboard"
+}

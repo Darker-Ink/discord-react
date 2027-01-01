@@ -26,6 +26,7 @@ export const VoiceCall = ({ channel, people, header, joinButtons }: VoiceCallPro
       {(themeClass) => (
         <div ref={ref} className={clsx(themeClass, styles.content, styles.voice)}>
           <CallFrame
+            channelId={channel.id}
             idle={idle}
             isAlwaysShown
             hasShade={false}

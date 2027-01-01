@@ -1,0 +1,35 @@
+.categories {
+  top: 65px;
+}
+
+.category {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-block-end: var(--space-xs);
+  cursor: pointer;
+}
+
+.plain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  color: var(--interactive-text-default);
+  transition: background-color 0.2s ease;
+}
+
+.plain.selected {
+  background: var(--background-base-low);
+}
+
+.plain:hover {
+  background: var(--interactive-background-hover);
+}
+
+.pill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--space-xs) * -1);
+  pointer-events: none;
+}

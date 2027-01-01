@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Ulubione",
+  "FAVORITES_LIMIT_REACHED_BODY": "Nie możesz mieć więcej ulubionych niż {count}.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "O, nie!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Wyniki wyszukiwania",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Najpopularniejsze dźwięki na {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Odtwórz {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Dodano do ulubionych",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Sugerowane dźwięki",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Zobacz wszystko",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Brak dźwięków spełniających kryteria wyszukiwania",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Znajdź idealny dźwięk",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Dodaj dźwięk",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Dodaj {emojiName} {soundName} do ulubionych",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Podgląd {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Dźwięki na Discordzie",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Usuń z ulubionych {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Nie masz uprawnień do przesyłania dźwięków na ten serwer.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Głośność przychodzących dźwięków z panelu"
+}

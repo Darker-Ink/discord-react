@@ -1,0 +1,21 @@
+.button {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 148px;
+  height: 40px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.button:not(.disabled):hover {
+  border-color: var(--border-normal);
+  color: var(--text-default);
+}
+
+.disabled {
+  cursor: not-allowed;
+}

@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Ưa thích",
+  "FAVORITES_LIMIT_REACHED_BODY": "Bạn không thể có nhiều hơn {count} mục yêu thích.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Ôi không!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Kết Quả Tìm Kiếm",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Âm thanh hàng đầu trong {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Phát {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Đã ưa thích",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Âm thanh được đề xuất",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Xem Tất Cả",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Không có âm thanh nào khớp với tìm kiếm của bạn",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Tìm kiếm âm thanh hoàn hảo",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Thêm âm thanh",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Đặt {emojiName} {soundName} làm mục yêu thích",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Xem trước {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Âm thanh Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Bỏ khỏi Mục yêu thích {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Bạn không có quyền tải lên âm thanh đối với máy chủ này.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Âm lượng Biểu Cảm Tiếng nhận được"
+}

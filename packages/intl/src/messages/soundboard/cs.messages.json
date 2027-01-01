@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Oblíbené",
+  "FAVORITES_LIMIT_REACHED_BODY": "Maximální počet oblíbených je {count}.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Ale ne!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Výsledky hledání",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Nejlepší zvuky na serveru {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Přehrát {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Přidáno do oblíbených",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Navrhované zvuky",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Zobrazit vše",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Hledání neodpovídají žádné zvuky",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Najdi perfektní zvuk",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Přidat zvuk",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Oblíbené {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Ukázka {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Zvuky na Discordu",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Odebrat {emojiName} {soundName} z oblíbených",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Nemáš oprávnění nahrávat zvuky na tento server.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Hlasitost Soundboardu pro příchozí"
+}

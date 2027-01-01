@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "สิ่งที่ชอบ",
+  "FAVORITES_LIMIT_REACHED_BODY": "คุณมีรายการโปรดได้ไม่เกิน {count} รายการ",
+  "FAVORITES_LIMIT_REACHED_TITLE": "โอ้ไม่นะ!",
+  "SEARCH_RESULTS_SECTION_LABEL": "ผลการค้นหา",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "เสียงยอดนิยมใน {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "เล่น {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "เพิ่มเป็นรายการโปรดแล้ว",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "เสียงที่แนะนำ",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "ดูทั้งหมด",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "ไม่พบเสียงที่ตรงกับคำค้นหา",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "ค้นหาเสียงที่เหมาะที่สุด",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "เพิ่มเสียง",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "ตั้ง {emojiName} {soundName} เป็นรายการโปรด",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "แสดงตัวอย่าง {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "เสียงของ Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "นำ {emojiName} {soundName} ออกจากรายการโปรด",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "คุณไม่มีสิทธิ์ในการอัปโหลดเสียงไปยังเซิร์ฟเวอร์นี้",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "ระดับเสียงซาวด์บอร์ดที่ได้รับ"
+}

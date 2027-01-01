@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, Popout, Tooltip } from 'discord-mana';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { intl, t } from '@discord/i18n';
 import { HeldPopout } from './HeldPopout';
 import styles from './TrayButton.module.css';
@@ -37,6 +37,10 @@ interface TrayButtonProps {
   /** Opens from an arrow next to the button, and on right click. */
   menu?: TrayMenu;
 
+  /** Something else than `menu` that belongs to it is open. */
+  isOpen?: boolean;
+
+  onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
@@ -50,6 +54,8 @@ export const TrayButton = ({
   isUnavailable = false,
   onClick,
   menu,
+  isOpen = false,
+  onContextMenu,
   onMouseEnter,
   onMouseLeave,
 }: TrayButtonProps) => {
@@ -66,8 +72,8 @@ export const TrayButton = ({
       renderPopout={({ closePopout }) => <HeldPopout>{menu?.render({ onClose: closePopout })}</HeldPopout>}
     >
       {({ onClick: openMenu }, { isShown }) => (
-        <div ref={ref} className={clsx(styles.group, color && styles[color], isShown && styles.open)}>
-          <Tooltip text={label} ariaHidden shouldShow={!isShown}>
+        <div ref={ref} className={clsx(styles.group, color && styles[color], (isShown || isOpen) && styles.open)}>
+          <Tooltip text={label} ariaHidden shouldShow={!isShown && !isOpen}>
             <Clickable
               className={clsx(
                 styles.button,
@@ -79,7 +85,7 @@ export const TrayButton = ({
               aria-disabled={isDisabled || undefined}
               aria-haspopup={hasArrow || !menu ? undefined : 'menu'}
               onClick={isDisabled ? undefined : (onClick ?? openMenu)}
-              onContextMenu={menu && openMenu}
+              onContextMenu={menu ? openMenu : onContextMenu}
               onMouseEnter={onMouseEnter}
               onMouseLeave={onMouseLeave}
             >

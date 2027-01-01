@@ -1,0 +1,111 @@
+.wrapper {
+  position: relative;
+  border-radius: var(--radius-sm);
+  background: var(--background-base-lower);
+}
+
+.sound {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 148px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-subtle);
+  text-align: center;
+}
+
+.sound:hover {
+  border-color: var(--border-subtle);
+}
+
+.usable {
+  cursor: pointer;
+}
+
+.usable.playing {
+  border-color: var(--brand-500);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  overflow: hidden;
+}
+
+.emoji {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  word-break: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hasEmoji .name {
+  text-align: start;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-xs);
+  background: color-mix(in srgb, var(--background-surface-highest) 80%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.sound:hover .overlay,
+.sound:focus-within .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.icon {
+  flex: 1;
+  width: 16px;
+  height: 16px;
+  color: var(--interactive-text-active);
+  pointer-events: none;
+}
+
+.actionArea {
+  width: 16px;
+  height: 16px;
+}
+
+.action {
+  display: flex;
+  color: var(--interactive-text-default);
+}
+
+.action:hover,
+.action:focus {
+  color: var(--interactive-text-hover);
+}
+
+.reason {
+  display: block;
+  color: var(--interactive-text-default);
+}
+
+.favorite {
+  color: var(--text-feedback-warning);
+}

@@ -6,11 +6,11 @@ import {
   PhoneIcon,
   ScreenIcon,
   SpeakingSpreadDirections,
-  SpeakingStates,
   useSpeakingStyles,
   VideoIcon,
 } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
+import { useVoiceStatus } from '@/features/soundboard';
 import { useSpeaking } from '@/shared/hooks/useSpeaking';
 import { useIsUnwanted } from '@/features/call/hooks/useIsUnwanted';
 import type { ClickTile, OpenTileMenu, TileParticipant } from '@/features/call/lib/types';
@@ -90,9 +90,10 @@ export const ParticipantTile = ({
   const [isHovered, setHovered] = useState(false);
   const { isBlocked, isIgnored } = useIsUnwanted(userId);
   const isSpeaking = useSpeaking(userId) && !isStream;
+  const voiceStatus = useVoiceStatus(userId);
 
   const speakingStyles = useSpeakingStyles({
-    voiceStatus: isSpeaking ? SpeakingStates.SPEAKING : null,
+    voiceStatus: isStream ? null : voiceStatus,
     voiceDb: -Infinity,
     spreadDirection: SpeakingSpreadDirections.INSET_ONLY,
   });

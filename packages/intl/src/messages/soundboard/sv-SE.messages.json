@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoriter",
+  "FAVORITES_LIMIT_REACHED_BODY": "Du kan inte ha fler än {count} favoriter.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Åh nej!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Sökresultat",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Populäraste ljuden i {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Spela {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Favoritmarkerat",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Föreslagna ljud",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Se alla",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Inga ljud matchar din sökning",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Hitta det perfekta ljudet",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Lägg till ljud",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Favoritmarkera {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Förhandsgranska {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discordljud",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Ta bort favoritmarkering för {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Du har inte behörighet att ladda upp ljud till den här servern.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Inkommande ljudskärmsvolym"
+}

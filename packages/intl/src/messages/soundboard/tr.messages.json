@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoriler",
+  "FAVORITES_LIMIT_REACHED_BODY": "En fazla {count} favorin olabilir.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Olamaz!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Arama Sonuçları",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "{guildName} loncasındaki En İyi Sesler",
+  "SOUNDBOARD_PLAY_SOUND": "{emojiName} {soundName} Oynat",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Favorilere eklendi",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Önerilen Sesler",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Tümünü Göster",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Aramanla eşleşen ses bulunamadı",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Mükemmel sesi bul",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Ses Ekle",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "{emojiName} {soundName} Favorilere Ekle",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "{emojiName} {soundName} Önizleme Yap",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord Sesleri",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Favorilerden kaldır: {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Bu sunucuya ses eklemeye iznin yok.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Gelen Ses Paneli Ses Seviyesi"
+}

@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Omiljeni",
+  "FAVORITES_LIMIT_REACHED_BODY": "Ne možeš imati više od {count} favorita.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Ajoj!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Rezultati pretraživanja",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Najbolji zvukovi u {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Reproduciraj {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Dodano u omiljene",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Predloženi zvukovi",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Vidi sve",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Niti jedan zvuk ne odgovara tvojoj pretrazi",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Pronađi savršeni zvuk",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Dodaj zvuk",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Dodaj u favorite {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Pretpregledaj {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Zvukovi Discorda",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Ukloni {emojiName} {soundName} iz omiljenih",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Nemaš dozvole za prijenos zvukova na ovaj server.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Dolazna glasnoća zvučne ploče"
+}

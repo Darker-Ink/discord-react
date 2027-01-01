@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Избранное",
+  "FAVORITES_LIMIT_REACHED_BODY": "В избранное нельзя добавить больше {count} позиций.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "О нет!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Результаты поиска",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Лучшие звуки сервера «{guildName}»",
+  "SOUNDBOARD_PLAY_SOUND": "Воспроизвести: {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Любимый",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Рекомендуемые звуки",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Показать все",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Звуки по вашему запросу не найдены",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Найдите идеальный звук",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Добавить звук",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Добавить в избранное: {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Предпросмотр: {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Звуки Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Убрать {emojiName} {soundName} из избранного",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "У вас нет права загружать звуки на этот сервер.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Громкость звуковой панели других пользователей"
+}

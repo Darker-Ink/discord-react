@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Suosikit",
+  "FAVORITES_LIMIT_REACHED_BODY": "Suosikkeja voi olla enintään {count}.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Oi ei!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Hakutulokset",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Palvelimen {guildName} suosituimmat äänet",
+  "SOUNDBOARD_PLAY_SOUND": "Toista {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Lisätty suosikkeihin",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Ehdotetut äänet",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Näytä kaikki",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Mikään äänitallenne ei vastaa hakuasi",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Löydä täydellinen ääni",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Lisää ääni",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Lisää {emojiName} {soundName} suosikkeihin",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Esikatsele {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord-äänet",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Poista suosikeista {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Sinulla ei ole oikeutta ladata ääniä tälle palvelimelle.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Äänipankin äänenvoimakkuus saavuttaessa"
+}

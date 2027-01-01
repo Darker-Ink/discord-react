@@ -1,13 +1,14 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MoreHorizontalIcon } from 'discord-mana';
-import { useCanShareVideo } from '@/features/voice';
+import { canUseSoundboard, useCanShareVideo } from '@/features/voice';
 import { CameraButton } from './CameraButton';
 import styles from './CallControls.module.css';
 import { LeaveButton } from './LeaveButton';
 import { MicrophoneButton } from './MicrophoneButton';
 import { MoreMenu } from './MoreMenu';
 import { ShareButton } from './ShareButton';
+import { SoundboardButton } from './SoundboardButton';
 import { TrayButton } from './TrayButton';
 
 interface CallControlsProps {
@@ -28,10 +29,10 @@ export const CallControls = ({ channel, isSmall = false }: CallControlsProps) =>
         <CameraButton channel={channel} canShare={canShare} />
       </div>
 
-      {/* The soundboard goes between these two, once there's one. */}
       {!isSmall && (
         <div className={styles.section}>
           <ShareButton channel={channel} canShare={canShare} />
+          {canUseSoundboard(channel) && <SoundboardButton channel={channel} />}
 
           <TrayButton
             label={intl.string(t.MORE_OPTIONS)}

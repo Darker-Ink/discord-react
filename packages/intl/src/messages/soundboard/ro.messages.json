@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favorite",
+  "FAVORITES_LIMIT_REACHED_BODY": "Poți avea maximum {count} favorite.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "O, nu!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Rezultatele căutării",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Cele mai folosite sunete din {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Redă {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Adăugat la favorite",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Sunete sugerate",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Vezi tot",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Niciun sunet nu corespunde căutării tale",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Găsește sunetul perfect",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Adaugă sunet",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Adaugă {emojiName} {soundName} la favorite",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Previzualizează {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Sunete Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Scoate de la favorite {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Nu ai permisiunea de a încărca sunete pe acest server.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Volum de intrare Soundboard"
+}

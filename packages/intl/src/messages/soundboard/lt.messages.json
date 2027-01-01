@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Mėgstamiausi",
+  "FAVORITES_LIMIT_REACHED_BODY": "Didžiausias leidžiamas mėgstamiausiųjų skaičius: {count}.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "O ne!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Paieškos rezultatai",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Populiariausi garsai serveryje {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Groti {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Įtraukta į mėgstamiausius",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Siūlomi garsai",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Rodyti viską",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Pagal tavo paiešką nerasta jokio garso",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Rask tobulą garsą",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Pridėti garsą",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Pažymėk {emojiName} {soundName} kaip mėgstamiausią",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Paklausyti {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord garsai",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Panaikinti {emojiName} {soundName} žymėjimą kaip mėgstamiausio",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Neturi leidimų įkelti garsų į šį serverį.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Gaunamas garsų grotuvo garsumas"
+}

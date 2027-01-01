@@ -27,7 +27,7 @@ export const PanelAction = ({
   className,
   ...props
 }: PanelActionProps) => (
-  <Tooltip text={label} ariaHidden>
+  <Tooltip text={label} ariaHidden shouldShow={!isOpen}>
     <Clickable
       {...props}
       className={clsx(

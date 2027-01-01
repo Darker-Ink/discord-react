@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoritter",
+  "FAVORITES_LIMIT_REACHED_BODY": "Du kan ikke ha mer enn {count} favoritter.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Å nei!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Søkeresultater",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Populære lyder i {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Spill {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Lagt til som favoritt",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Foreslåtte lyder",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Se alle",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Fant ingen lyder",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Finn en perfekt lyd",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Legg til lyd",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Favorittmarker {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Forhåndsvis {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord-lyder",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Fjern {emojiName} {soundName} som favoritt",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Du har ikke tillatelse til å laste opp lyder til denne serveren.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Innlyd for lydkatalog"
+}

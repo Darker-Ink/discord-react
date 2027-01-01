@@ -1,0 +1,148 @@
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import { Popout } from 'discord-mana';
+import { useEffect, useEffectEvent, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { registerToggle } from '@/features/soundboard/lib/toggle';
+import { useOwnAudio } from '@/features/voice/hooks/useOwnAudio';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { useHoverIcon } from '@/shared/hooks/useAnimatedIcon';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { SOUNDBOARD } from '@/shared/lib/iconAnimations';
+import { QuickSounds } from './QuickSounds';
+import { SoundboardMenu } from './SoundboardMenu';
+import { SoundPicker } from './SoundPicker';
+
+/** In milliseconds. The mouse gets time to move over to what opened. */
+const OPEN_DELAY = 200;
+const CLOSE_DELAY = 300;
+
+interface SoundboardButtonProps {
+  label: string;
+  icon: ReactNode;
+  isOpen: boolean;
+  isDisabled: boolean;
+  onClick: () => void;
+  onContextMenu: (event: MouseEvent<HTMLElement>) => void;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+}
+
+interface SoundboardPopoutProps {
+  channel: Channel;
+  targetRef: RefObject<HTMLElement | null>;
+  children: (props: SoundboardButtonProps) => ReactNode;
+
+  /** Goes around what opens. */
+  wrap?: (content: ReactNode) => ReactNode;
+}
+
+/** The soundboard of a button: a few sounds while the mouse is on it, and all of them after a click. */
+export const SoundboardPopout = ({
+  channel,
+  targetRef,
+  children,
+  wrap = (content) => content,
+}: SoundboardPopoutProps) => {
+  const [view, setView] = useState<'quick' | 'full' | null>(null);
+
+  /** It stays when the mouse leaves. */
+  const [isPinned, setPinned] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const isSelfDeaf = useClientStore('ownVoice', ({ selfDeaf }) => selfDeaf);
+  const { state } = useOwnAudio();
+  const { icon, hoverProps } = useHoverIcon(SOUNDBOARD);
+  const isDisabled = Boolean(state?.mute || state?.suppress || state?.deaf || isSelfDeaf);
+  const isOpen = view !== null && !isDisabled;
+
+  const { openContextMenu, contextMenu } = useContextMenu((props) => (
+    <SoundboardMenu {...props} guildId={channel.guild_id} />
+  ));
+
+  const open = (next: 'quick' | 'full' | null, isStaying: boolean) => {
+    clearTimeout(timerRef.current);
+    setView(next);
+    setPinned(isStaying);
+  };
+
+  const wait = (action: () => void, delay: number) => {
+    clearTimeout(timerRef.current);
+
+    if (!isPinned) {
+      timerRef.current = setTimeout(action, delay);
+    }
+  };
+
+  const enter = () => wait(() => setView((current) => current ?? 'quick'), OPEN_DELAY);
+  const leave = () => wait(() => open(null, false), CLOSE_DELAY);
+
+  const toggle = () => {
+    if (!isDisabled) {
+      open(isOpen && isPinned ? null : 'full', !(isOpen && isPinned));
+    }
+  };
+
+  const handleToggle = useEffectEvent(toggle);
+
+  useEffect(() => registerToggle(() => handleToggle()), []);
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  const getLabel = () => {
+    if (state?.mute) {
+      return t.SOUNDBOARD_OPEN_SOUNDBOARD_ERROR_GUILD_MUTE;
+    }
+
+    if (state?.suppress) {
+      return t.SOUNDBOARD_OPEN_SOUNDBOARD_ERROR_SUPPRESSED;
+    }
+
+    return isDisabled ? t.SOUNDBOARD_OPEN_SOUNBOARRD_ERROR_DEAFENED : t.SOUNDBOARD_OPEN_SOUNDBOARD;
+  };
+
+  return (
+    <>
+      <Popout
+        targetElementRef={targetRef}
+        shouldShow={isOpen}
+        position="top"
+        align="center"
+        spacing={16}
+        animation={Popout.Animation.FADE}
+        onRequestClose={() => open(null, false)}
+        renderPopout={() =>
+          wrap(
+            <div onMouseEnter={enter} onMouseLeave={leave} onMouseDown={() => setPinned(true)}>
+              {view === 'full' ? (
+                <SoundPicker channel={channel} onOpenVolume={openContextMenu} />
+              ) : (
+                <QuickSounds channel={channel} onSeeAll={() => open('full', true)} />
+              )}
+            </div>,
+          )
+        }
+      >
+        {() =>
+          children({
+            label: intl.string(getLabel()),
+            icon,
+            isOpen,
+            isDisabled,
+            onClick: toggle,
+            onContextMenu: openContextMenu,
+
+            onMouseEnter: () => {
+              hoverProps.onMouseEnter();
+              enter();
+            },
+
+            onMouseLeave: () => {
+              hoverProps.onMouseLeave();
+              leave();
+            },
+          })
+        }
+      </Popout>
+
+      {contextMenu}
+    </>
+  );
+};

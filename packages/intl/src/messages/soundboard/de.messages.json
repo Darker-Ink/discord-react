@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoriten",
+  "FAVORITES_LIMIT_REACHED_BODY": "Du kannst nicht mehr als {count} Favoriten haben.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "Oh nein!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Suchergebnisse",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Beliebteste Töne in {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "{emojiName} {soundName} spielen",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Zu Favoriten hinzugefügt",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Vorgeschlagene Töne",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Alle anzeigen",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Kein Sound entspricht deiner Suche",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Finde den perfekten Sound",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Sound hinzufügen",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "{emojiName} {soundName} zu Favoriten hinzufügen",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "{emojiName} {soundName} anzeigen",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord-Sounds",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "{emojiName} {soundName} aus Favoriten entfernen",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Du bist nicht berechtigt, Töne auf diesen Server hochzuladen.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Eingehende Soundboard-Lautstärke"
+}

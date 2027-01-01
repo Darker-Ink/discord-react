@@ -2,9 +2,11 @@ import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import type { Idle } from '@/features/call/hooks/useIdle';
 import { HoldContext, IdleContext } from '@/features/call/lib/idle';
+import { CallEffects } from '@/features/soundboard';
 import styles from './CallFrame.module.css';
 
 interface CallFrameProps {
+  channelId: string;
   idle: Idle;
 
   /** Nothing disappears, like before the user joined. */
@@ -25,6 +27,7 @@ interface CallFrameProps {
 
 /** The black screen of a call. The header and the buttons disappear while the mouse doesn't move. */
 export const CallFrame = ({
+  channelId,
   idle,
   isAlwaysShown = false,
   hasShade = true,
@@ -65,6 +68,7 @@ export const CallFrame = ({
 
           {children}
           {overlay}
+          <CallEffects channelId={channelId} />
         </div>
       </IdleContext.Provider>
     </HoldContext.Provider>

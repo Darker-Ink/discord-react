@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Обране",
+  "FAVORITES_LIMIT_REACHED_BODY": "Не можна мати більше {count} в обраних.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "О ні!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Результати пошуку",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Найпопулярніші звуки на сервері {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Грати {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Додано до обраного",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Рекомендовані звуки",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Показати всі",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Немає звуків, які б відповідали пошуковому запиту",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Знайдіть ідеальний звук",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Додати Звук",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Додати до обраного {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Попередній перегляд {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Звуки Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Видалити з обраного {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "У вас немає дозволу завантажувати звуки на цей сервер.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Гучність вхідних звуків звукової панелі"
+}

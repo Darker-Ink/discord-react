@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "पसंदीदा",
+  "FAVORITES_LIMIT_REACHED_BODY": "आप {count} से ज़्यादा फेवरिट नहीं रख सकते.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "अरे नहीं!",
+  "SEARCH_RESULTS_SECTION_LABEL": "नतीजे सर्च करें",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "{guildName} में टॉप साउंड",
+  "SOUNDBOARD_PLAY_SOUND": "{emojiName} {soundName} प्ले करें",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "पसंदीदा",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "सुझाई गई साउंड",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "सभी को देखें",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "कोई भी साउंड आपकी सर्च से मैच नहीं करता",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "परफ़ेक्ट साउंड ढूंढें",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "साउंड जोड़ें",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "मेरी पसंदीदा {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "प्रीव्यू {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord साउंड",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "नापसंद {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "आपको इस सर्वर में साउंड अपलोड करने की परमिशन नहीं है.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "इनकमिंग साउंडबोर्ड वॉल्यूम"
+}

@@ -1,0 +1,8 @@
+{
+  "FAVORITES": "Favourites",
+  "FAVORITES_LIMIT_REACHED_BODY": "You cannot have more than {count} favourites.",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Favourited",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Favourite {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Unfavourite {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "You don’t have permissions to upload sounds to this server."
+}

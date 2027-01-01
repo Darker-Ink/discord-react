@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Любими",
+  "FAVORITES_LIMIT_REACHED_BODY": "Не можеш да имаш повече от {count} любими.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "О, не!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Резултати от търсенето",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Най-добрите звуци в {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Играй {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Любими",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Предложени звуци",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Виж всички",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Няма звуци, които да отговарят на търсенето",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Намери перфектния звук",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Добавяне на звук",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Избери любимо {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Визуализация {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Звуци в Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Отмяна на {emojiName} {soundName} като любимо",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Нямаш разрешения да качваш звуци на този сървър.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Входяща сила на звука на звуковото табло"
+}

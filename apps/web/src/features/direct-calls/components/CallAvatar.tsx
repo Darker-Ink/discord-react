@@ -9,12 +9,14 @@ import {
   Mask,
   MicrophoneDenyIcon,
   MicrophoneSlashIcon,
+  SoundboardDenyIcon,
   useProfileAssets,
+  useSpeakingStyles,
 } from 'discord-mana';
 import type { MouseEvent } from 'react';
 import { useIsWindowFocused } from '@/shared/hooks/useIsWindowFocused';
 import { useUser } from '@/shared/hooks/useEntities';
-import { useSpeaking } from '@/shared/hooks/useSpeaking';
+import { useVoiceStatus } from '@/features/soundboard';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import styles from './CallAvatar.module.css';
@@ -41,7 +43,7 @@ const SIZES = {
 } as const;
 
 const useStatus = ({ userId, participant }: CallUser) => {
-  const { isMuted } = useUserVolume(userId);
+  const { isMuted, isSoundboardMuted } = useUserVolume(userId);
   const state = participant?.state;
 
   if (isMuted) {
@@ -52,18 +54,27 @@ const useStatus = ({ userId, participant }: CallUser) => {
     return { label: t.VOICE_CHANNEL_DEAFENED, Icon: HeadphonesSlashIcon };
   }
 
-  return state?.self_mute || state?.mute ? { label: t.VOICE_CHANNEL_MUTED, Icon: MicrophoneSlashIcon } : null;
+  if (state?.self_mute || state?.mute) {
+    return { label: t.VOICE_CHANNEL_MUTED, Icon: MicrophoneSlashIcon };
+  }
+
+  return isSoundboardMuted ? { label: t.VOICE_CHANNEL_SOUNDBOARD_MUTED, Icon: SoundboardDenyIcon } : null;
 };
 
 const KnownCallAvatar = ({ participant, isSmall, onMenu, user }: CallAvatarProps & { user: User }) => {
   const { isRinging, userId } = participant;
   const { size, status: iconSize, offset, masks } = SIZES[isSmall ? 'small' : 'large'];
   const visibleUser = useVisibleUser(user);
-  const isSpeaking = useSpeaking(userId);
+  const voiceStatus = useVoiceStatus(userId);
+  const ring = useSpeakingStyles({ voiceStatus, voiceDb: -Infinity });
   const isFocused = useIsWindowFocused();
   const status = useStatus(participant);
 
-  const src = useProfileAssets().profileAvatarURL({ user: visibleUser, canAnimate: isSpeaking && isFocused, size });
+  const src = useProfileAssets().profileAvatarURL({
+    user: visibleUser,
+    canAnimate: voiceStatus !== null && isFocused,
+    size,
+  });
 
   return (
     <Clickable
@@ -83,7 +94,7 @@ const KnownCallAvatar = ({ participant, isSmall, onMenu, user }: CallAvatarProps
           <img className={clsx(styles.image, isRinging && styles.ringing)} src={src} alt="" draggable={false} />
         </Mask>
 
-        {isSpeaking && !status && <div className={styles.speaking} />}
+        {!status && <div className={styles.ring} style={ring} />}
 
         {status && (
           <div className={styles.status} style={{ width: iconSize + 2 * offset, height: iconSize + 2 * offset }}>

@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favorieten",
+  "FAVORITES_LIMIT_REACHED_BODY": "Je kunt maximaal {count} favorieten hebben.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "O nee!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Zoekresultaten",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Populairste geluiden in {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Speel {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Toegevoegd aan Favorieten",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Voorgestelde geluiden",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Alles tonen",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "Geen geluiden gevonden",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Vind het perfecte geluid",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Geluid toevoegen",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "{emojiName} {soundName} aan favorieten toevoegen",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Voorbeeld {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Discord-geluiden",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "{emojiName} {soundName} verwijderen uit favorieten",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "Je hebt geen toestemming om geluiden te uploaden naar deze server.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Volume voor binnenkomende Soundboard-geluiden"
+}

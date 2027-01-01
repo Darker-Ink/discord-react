@@ -1,0 +1,121 @@
+.effects {
+  position: absolute;
+  bottom: 50px;
+  inset-inline-start: 52%;
+  pointer-events: none;
+}
+
+.emoji {
+  position: absolute;
+  opacity: 0;
+  animation: 1.4s cubic-bezier(0.25, 0.25, 0.75, 0.75);
+}
+
+.first {
+  animation-name: fly-first;
+}
+
+.second {
+  animation-name: fly-second;
+}
+
+.third {
+  animation-name: fly-third;
+}
+
+.fourth {
+  animation-name: fly-fourth;
+}
+
+@keyframes fly-first {
+  0% {
+    opacity: 0.6;
+    transform: none;
+  }
+
+  33% {
+    opacity: 0.8;
+    transform: translate(-10px, -100px) scale(1.75);
+  }
+
+  66% {
+    opacity: 0.8;
+    transform: translate(-20px, -200px) scale(1.75);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-20px, -300px) scale(1.25);
+  }
+}
+
+@keyframes fly-second {
+  0% {
+    opacity: 0;
+    transform: translate(0, -25px) scale(1.4);
+  }
+
+  25% {
+    opacity: 0.6;
+    transform: translate(15px, -100px) scale(2);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translate(10px, -175px) scale(1.75);
+  }
+
+  75% {
+    opacity: 0.8;
+    transform: translate(15px, -250px) scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(20px, -325px);
+  }
+}
+
+@keyframes fly-third {
+  0% {
+    opacity: 0;
+    transform: translate(0, 20px);
+  }
+
+  33% {
+    opacity: 0.8;
+    transform: translate(5px, -80px) scale(1.6);
+  }
+
+  66% {
+    opacity: 0.8;
+    transform: translate(10px, -190px) scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(15px, -290px);
+  }
+}
+
+@keyframes fly-fourth {
+  0% {
+    opacity: 0.4;
+    transform: translate(0, -60px);
+  }
+
+  33% {
+    opacity: 0.8;
+    transform: translate(-5px, -160px) scale(1.75);
+  }
+
+  66% {
+    opacity: 0.8;
+    transform: translate(-10px, -260px) scale(1.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-15px, -360px);
+  }
+}

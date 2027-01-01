@@ -1,0 +1,20 @@
+{
+  "FAVORITES": "Favoritos",
+  "FAVORITES_LIMIT_REACHED_BODY": "No puedes tener más de {count} favoritos.",
+  "FAVORITES_LIMIT_REACHED_TITLE": "¡Oh, no!",
+  "SEARCH_RESULTS_SECTION_LABEL": "Resultados de la búsqueda",
+  "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Sonidos más usados en {guildName}",
+  "SOUNDBOARD_PLAY_SOUND": "Reproducir {emojiName} {soundName}",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_FAVORITE_TOOLTIP": "Marcado como favorito",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_HEADER": "Sonidos sugeridos",
+  "SOUNDBOARD_QUICK_ACCESS_PICKER_OPEN_FULL_PICKER": "Ver todo",
+  "SOUNDBOARD_SEARCH_EMPTY_STATE_BODY": "No hay ningún sonido que coincida con tu búsqueda",
+  "SOUNDBOARD_SEARCH_PLACEHOLDER": "Encuentra el sonido perfecto",
+  "SOUNDBOARD_SOUND_ADD_SOUND": "Añadir sonido",
+  "SOUNDBOARD_SOUND_FAVORITE_SOUND": "Marcar como favorito {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_PREVIEW_SOUND": "Escucha previa {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_SECTION_DEFAULTS": "Sonidos de Discord",
+  "SOUNDBOARD_SOUND_UNFAVORITE_SOUND": "Desmarcar como favorito {emojiName} {soundName}",
+  "SOUNDBOARD_SOUND_UPLOAD_BUTTON_DISABLED": "No tienes permiso para subir sonidos a este servidor.",
+  "USER_SETTINGS_INCOMING_SOUNDBOARD_VOLUME": "Volumen entrante del panel de sonidos"
+}

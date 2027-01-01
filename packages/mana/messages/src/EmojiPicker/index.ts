@@ -24,5 +24,12 @@ export {
   ExpressionPickerListSectionHeading,
   type ExpressionPickerListSectionHeadingProps,
 } from './ExpressionPickerListSectionHeading';
+export { ExpressionPickerInspector, type ExpressionPickerInspectorProps } from './ExpressionPickerInspector';
+export {
+  CategoryPill,
+  ExpressionGuildIcon,
+  type CategoryPillProps,
+  type ExpressionGuildIconProps,
+} from './EmojiPickerCategoryList';
 export { createExpressionPickerStore, type ExpressionPickerStore } from './emojiPickerStore';
 export { useActiveCategoryOnScroll } from './EmojiPickerList';
