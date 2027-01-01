@@ -1,12 +1,14 @@
 import { intl, t } from '@discord/i18n';
+import { layout } from '@discord/settings';
 import { useUnreadPrivateChannels } from '@/features/guild-list/hooks/useUnreadPrivateChannels';
 import { PrivateChannelItem } from './PrivateChannelItem';
 import styles from './GuildList.module.css';
 
 export const UnreadPrivateChannels = ({ selectedId }: { selectedId: string | null }) => {
   const channels = useUnreadPrivateChannels();
+  const areShown = layout.use('unreadDirectMessages');
 
-  if (channels.length === 0) {
+  if (!areShown || channels.length === 0) {
     return null;
   }
 

@@ -128,6 +128,10 @@ export interface ListItemsOptions {
 
   unreads: Map<string, RowUnread>;
   settings: GuildSettings | undefined;
+
+  /** Muted channels aren't in the list. */
+  hidesMuted: boolean;
+
   selectedId: string | null;
 
   /** The voice channel that the user is in on this device. */

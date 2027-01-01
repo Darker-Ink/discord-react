@@ -42,6 +42,7 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     voiceStates,
     unreads,
     settings,
+    hidesMuted,
     selectedId,
     connectedId,
     subtitles,
@@ -66,7 +67,7 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     // Threads that are unread stay when only their channel is muted.
     const isQuiet = isThread(channel) ? getUnread(channel).isMuted : isChannelMuted(channel, settings);
 
-    return isImportant(channel) || !(settings?.hide_muted_channels && isQuiet);
+    return isImportant(channel) || !(hidesMuted && isQuiet);
   };
 
   const staysWhenCollapsed = (channel: Channel) => {

@@ -1,5 +1,6 @@
 import { RelationshipType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { layout } from '@discord/settings';
 import { useEffect, useId } from 'react';
 import { setFriendsTab, useFriendsTab } from '@/features/friends/lib/friendsTab';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -17,6 +18,7 @@ export const FriendsScreen = () => {
   const titleId = useId();
   const panelId = useId();
   const tab = useFriendsTab();
+  const hasActiveNow = layout.use('activeNow');
 
   const hasGamePeople = useClientStore('gameFriends', (state) => GAME_LISTS.some((list) => state[list].length > 0));
 
@@ -42,7 +44,7 @@ export const FriendsScreen = () => {
           {tab === 'add' ? <AddFriend /> : <PeopleList key={tab} tab={tab} />}
         </div>
 
-        <ActiveNow />
+        {hasActiveNow && <ActiveNow />}
       </div>
     </main>
   );

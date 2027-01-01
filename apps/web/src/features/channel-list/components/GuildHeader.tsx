@@ -12,6 +12,7 @@ import {
   Tooltip,
 } from 'discord-mana';
 import { useRef, useState, type Ref } from 'react';
+import { useShownMemberCount } from '@/features/channel-list/hooks/useShownMemberCount';
 import { openInvite } from '@/features/invites';
 import { getBadgeGuild } from '@/shared/lib/getBadgeGuild';
 import { getGuildBannerURL } from '@/shared/lib/cdn';
@@ -35,6 +36,7 @@ interface GuildHeaderProps {
 export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const memberCount = useShownMemberCount(guild.id);
   const banner = isBannerShown && getGuildBannerURL(guild, BANNER_SIZE, isHovered);
 
   const badge = (
@@ -63,15 +65,23 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
             return (
               <Clickable
                 {...popoutProps}
-                className={styles.button}
+                className={clsx(styles.button, memberCount !== undefined && styles.withCount)}
                 aria-label={intl.formatToPlainString(t.GUILD_SIDEBAR_ACTIONS_BUTTON, { guildName: guild.name })}
               >
                 <div className={styles.name}>
                   {badge}
 
-                  <Text variant="body-md/semibold" color="none" lineClamp={1}>
-                    {guild.name}
-                  </Text>
+                  <div>
+                    <Text variant="body-md/semibold" color="none" lineClamp={1}>
+                      {guild.name}
+                    </Text>
+
+                    {memberCount !== undefined && (
+                      <Text variant="body-xs/normal" color="none" className={styles.count}>
+                        {intl.format(t.INSTANT_INVITE_GUILD_MEMBERS_TOTAL, { count: memberCount })}
+                      </Text>
+                    )}
+                  </div>
                 </div>
 
                 <Arrow className={styles.arrow} size="xs" color="currentColor" />
