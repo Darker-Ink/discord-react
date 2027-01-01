@@ -46,6 +46,11 @@ export const serverSettingsModals = {
     import('./pages/integrations/components/app/AddOverridesModal').then((module) => module.AddOverridesModal),
   ),
 
+  /** Why a server can't be in Server Discovery yet. */
+  serverActivity: defineModal(() =>
+    import('./pages/access/components/discovery/ActivityModal').then((module) => module.ActivityModal),
+  ),
+
   resource: defineModal(() => import('./components/ResourceModal').then((module) => module.ResourceModal)),
 
   onboardingAnswer: defineModal(() =>

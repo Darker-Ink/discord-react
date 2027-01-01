@@ -44,6 +44,18 @@ export interface DiscoveryMetadata {
   about: string | null;
 }
 
+/** How active a server was in the last weeks, on average. */
+export interface ActivityScore {
+  /** People who looked around, each week. */
+  avg_nonnew_participators?: number | string | null;
+
+  /** People who talked, each week. */
+  avg_nonnew_communicators?: number | string | null;
+
+  /** From 0 to 1: how many new members are still there after a week. */
+  perc_ret_w1_intentful?: number | string | null;
+}
+
 /** What a server needs to be in discovery. Those that Discord didn't check are missing. */
 export interface DiscoveryRequirements {
   /** All of them are met. */
@@ -60,6 +72,7 @@ export interface DiscoveryRequirements {
   minimum_size?: number | null;
   age?: boolean;
   minimum_age?: number | null;
+  health_score?: ActivityScore | null;
   protected?: boolean;
   valid_rules_channel?: boolean;
 

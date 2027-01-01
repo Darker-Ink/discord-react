@@ -56,3 +56,7 @@
   color: var(--text-muted);
   font-size: 10px;
 }
+
+.size strong {
+  font-weight: var(--font-weight-bold);
+}

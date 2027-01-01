@@ -233,6 +233,10 @@ export default defineMessages({
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE_FAILING: 'Server Too Young',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_ASSET_FAILING:
     'One or more of your server assets are not appropriate for Discovery!',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_COMMUNICATOR_FAILING_ACTION: 'Increase number of weekly communicators',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_COMMUNICATOR_FAILING_ACTION_DETAILS:
+    'A communicator is someone who has talked (voice or text) in the server. Hosting community events and seeding discussion topics are great ways to encourage more people to talk.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_COMMUNICATOR_PROGRESS_LABEL: 'avg weekly communicators in your server',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_DOES_NOT_PASS:
     'Your server currently **$[does not](doesNotHook)** meet the requirements for Server Discovery',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_ENGAGEMENT_FAILING: 'Your server needs more members who visit and talk weekly.',
@@ -247,21 +251,35 @@ export default defineMessages({
     "We're unable to calculate your server's activity metrics until your server has at least {minMembers} members. Servers in Discovery must meet certain activity requirements.",
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_FAILING: 'Failed Server Activity Requirements',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_PENDING: 'Waiting on Server Activity Metrics',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTH_DEFINITIONS_INTRO:
+    "To ensure we're only recommending active servers to Discord users, servers in Discovery are required to have a minimum activity level.",
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTH_VIEW_DETAILS: 'Click here for more details',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_NSFW_DESCRIPTION_V2: 'Your server assets look appropriate for Discovery!',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_NSFW_FAILING_V2: 'Bad Content Found',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_NSFW_V2: 'No Bad Content',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_PROGRESS_REQUIREMENT_LABEL: 'min required',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_RETENTION_FAILING:
     'Your retention is too low. Try improving your new member onboarding experience.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_RETENTION_FAILING_ACTION: 'Improve new member experience',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_RETENTION_FAILING_ACTION_DETAILS_UPDATED:
+    'Servers that gain more than 10 new members per week are required to have a new member retention of 10%. At least 1 out of 10 new people that join should stick around for a week+.\n\nTake a look at your server through the eyes of a new member. Are there areas where they might get confused and lost?',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_RETENTION_PROGRESS_LABEL: 'avg new member retention in your server',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE: 'Safe Environment',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE_DESCRIPTION:
     'Thanks for abiding by our Community Guidelines and keeping your server safe!',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE_DESCRIPTION_FAILING_GUIDELINES:
     'Your server was in violation of our [Terms of Service]({termsURL}) or [Community Server Guidelines]({guidelinesURL}).',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE_FAILING: 'Flagged By Trust & Safety',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SCORE_EXPLAIN:
+    'Calculated as a rolling avg over the past 8 weeks, so changes may take a few weeks to show. Only users who have been on Discord for 8 weeks+ are counted as visitors or communicators.',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SIZE: '{minMembers}+ Members',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SIZE_DESCRIPTION_FAIL:
     'Your server must have at least {minMembers} members to be eligible.',
   GUILD_SETTINGS_DISCOVERY_CHECKLIST_SIZE_FAIL: 'Fewer Than {minMembers} Members',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_VISITOR_FAILING_ACTION: 'Increase number of weekly visitors',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_VISITOR_FAILING_ACTION_DETAILS:
+    'A visitor is someone who has clicked into the server and has viewed at least 1 channel. Try to provide more reasons for members to drop by, like hosting regular community events.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_VISITOR_PROGRESS_LABEL: 'avg weekly visitors in your server',
   GUILD_SETTINGS_DISCOVERY_DISABLE_PUBLIC_CONFIRM_TEXT:
     'Disabling Community will also remove your server from Server Discovery.',
   GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_DESCRIPTION:
@@ -643,6 +661,7 @@ export default defineMessages({
   NO_BANS: 'No Bans',
   NO_INSTANT_INVITE: 'No Invite',
   NO_SYSTEM_CHANNEL: 'No System Messages',
+  NUMBERS_ONLY: '{count, number}',
   NUM_MEMBERS: '{subscribers, plural, =0 {**0** members} one {**1** member} other {**#** members}}',
   NUM_SUBSCRIBERS: '{subscribers, plural, =0 {**0** subscribers} one {**1** subscriber} other {**#** subscribers}}',
   N_DAYS: '{days, plural, one {# day} other {# days}}',

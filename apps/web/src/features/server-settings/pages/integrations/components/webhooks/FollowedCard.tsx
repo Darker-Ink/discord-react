@@ -80,6 +80,7 @@ export const FollowedCard = (props: WebhookCardProps) => {
     <IntegrationCard
       id={webhook.id}
       isOpen={isOpen}
+      isSpacious
       name={webhook.name ?? ''}
       image={getWebhookPicture(webhook, webhook.avatar)}
       details={getSource(webhook)}

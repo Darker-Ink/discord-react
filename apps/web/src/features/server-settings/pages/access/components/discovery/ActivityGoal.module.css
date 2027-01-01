@@ -1,0 +1,40 @@
+.goal {
+  margin-bottom: 24px;
+}
+
+.title {
+  margin-bottom: 8px;
+}
+
+.track {
+  height: 8px;
+  margin: 16px 0 8px;
+  border-radius: 4px;
+  background-color: var(--background-base-lower);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--yellow-300);
+  animation: fill 0.8s ease;
+}
+
+.low .bar {
+  background-color: var(--red-400);
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+
+.numbers {
+  display: flex;
+  justify-content: space-between;
+}
+
+.needed {
+  text-align: end;
+}

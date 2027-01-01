@@ -1,4 +1,7 @@
 .item {
-  margin-inline-end: 8px;
-  padding-block: 6px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding-inline: 4px 8px;
 }

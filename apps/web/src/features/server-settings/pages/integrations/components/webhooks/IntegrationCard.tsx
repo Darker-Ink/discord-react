@@ -14,12 +14,22 @@ interface IntegrationCardProps extends Omit<IntegrationInfoProps, 'children'> {
   isOpen: boolean;
   isNew?: boolean;
 
+  /** More space over what can be changed. */
+  isSpacious?: boolean;
+
   /** What can be changed, while it's open. */
   children: ReactNode;
 }
 
 /** A webhook or a followed channel, which opens to be changed. */
-export const IntegrationCard = ({ id, isOpen, isNew = false, children, ...info }: IntegrationCardProps) => {
+export const IntegrationCard = ({
+  id,
+  isOpen,
+  isNew = false,
+  isSpacious = false,
+  children,
+  ...info
+}: IntegrationCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const { tryToLeave } = use(UnsavedChangesContext);
   const Arrow = isOpen ? ChevronSmallDownIcon : ChevronSmallRightIcon;
@@ -44,7 +54,7 @@ export const IntegrationCard = ({ id, isOpen, isNew = false, children, ...info }
       </Clickable>
 
       {isOpen && (
-        <div className={styles.body}>
+        <div className={clsx(styles.body, isSpacious && styles.spacious)}>
           <Divider className={styles.divider} />
           {children}
         </div>
