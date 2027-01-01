@@ -1,6 +1,6 @@
 import { intl, t } from '@discord-react/intl';
 import { useState, type ReactNode } from 'react';
-import { Checkbox, IconButton, Modal, SettingsIcon, Text, Tooltip, type ModalRenderProps } from 'discord-mana';
+import { Checkbox, Clickable, Modal, SettingsIcon, Text, Tooltip, type ModalRenderProps } from 'discord-mana';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { DEFAULT_MAX_AGE, NEVER_EXPIRES, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 import type { InvitingGuild } from '@/features/invites/lib/inviteText';
@@ -14,7 +14,7 @@ interface ShareLinkPageProps extends ModalRenderProps {
   text: string;
   linkField: ReactNode;
 
-  /** Left out when the user can't make another link. */
+  /** Left out when the user can't make a link, or Discord wouldn't. */
   settings?: InviteSettings;
 
   onChange: (settings: InviteSettings) => void;
@@ -53,13 +53,9 @@ export const ShareLinkPage = ({
             />
 
             <Tooltip text={intl.string(t.LINK_SETTINGS)}>
-              <IconButton
-                aria-label={intl.string(t.LINK_SETTINGS)}
-                variant="icon-only"
-                size="sm"
-                icon={SettingsIcon}
-                onClick={onEdit}
-              />
+              <Clickable aria-label={intl.string(t.LINK_SETTINGS)} onClick={onEdit}>
+                <SettingsIcon className={styles.settingsIcon} size="sm" color="currentColor" />
+              </Clickable>
             </Tooltip>
           </div>
         )

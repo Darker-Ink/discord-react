@@ -140,7 +140,7 @@ export const InvitePeopleModal = ({
       {...pageProps}
       text={text.shareText}
       linkField={linkField}
-      settings={canCreate ? settings : undefined}
+      settings={canCreate && (linkCode || error === undefined) ? settings : undefined}
       onChange={changeSettings}
       onEdit={() => setEditing(true)}
     />

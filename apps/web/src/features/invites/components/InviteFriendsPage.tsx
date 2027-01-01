@@ -142,7 +142,6 @@ export const InviteFriendsPage = ({
           {isPrivate && !isHub(guild) && (
             <div className={styles.warning}>
               <CircleErrorIcon className={styles.warningIcon} size="custom" color="currentColor" />
-
               <Text variant="body-xs/normal">{intl.string(t.INVITE_PRIVATE_CHANNEL_WARNING)}</Text>
             </div>
           )}
