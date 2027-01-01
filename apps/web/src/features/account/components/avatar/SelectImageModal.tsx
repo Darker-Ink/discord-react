@@ -3,7 +3,6 @@ import { ImagePlusIcon, Modal, Text, type ModalRenderProps } from 'discord-mana'
 import type { CropShapeName } from '@/shared/components/ImageCropper';
 import { readImage } from '@/shared/components/ImageUpload/readImage';
 import { cropImage, fileTooBig } from '@/features/account/lib/imageModals';
-import type { RecentAvatar } from '@discord/core';
 import { GifTile } from './GifTile';
 import { ImageSourceTile } from './ImageSourceTile';
 import { RecentAvatars } from './RecentAvatars';
@@ -28,9 +27,6 @@ export interface SelectImageModalProps extends ModalRenderProps {
 
   /** In bytes. */
   maxSize?: number;
-
-  /** Shows the avatars this person had before. */
-  recentAvatars?: { userId: string; avatars: RecentAvatar[] };
 }
 
 /** Upload an image, pick a GIF or go back to an old avatar. Then it can be cropped. */
@@ -42,7 +38,6 @@ export const SelectImageModal = ({
   uploadText = intl.string(t.UPLOAD_IMAGE),
   hint,
   maxSize,
-  recentAvatars,
   ...props
 }: SelectImageModalProps) => {
   const crop = (file: File) => {
@@ -59,7 +54,7 @@ export const SelectImageModal = ({
 
   const checkUpload = async (upload: File) => {
     if (maxSize && upload.size > maxSize) {
-      await fileTooBig.open({ maxSize });
+      void fileTooBig.open({ maxSize });
     } else if (await readImage(upload)) {
       crop(upload);
     }
@@ -73,20 +68,30 @@ export const SelectImageModal = ({
     }
   };
 
+  /** Without it Discord only shows the first image of a GIF. */
+  const needsNitro = shape === 'avatar' || shape === 'banner';
+
   return (
     <Modal {...props} size="md" title={title}>
       <div className={styles.content}>
         <div className={styles.sources}>
-          <div className={styles.tiles}>
-            <ImageSourceTile
-              icon={ImagePlusIcon}
-              label={uploadText}
-              accept={IMAGE_TYPES}
-              onFile={(file) => void checkUpload(file)}
-            />
+          <ul className={styles.tiles} aria-label={intl.string(t.SELECT_IMAGE_MODAL_OPTIONS_ARIA_LABEL)}>
+            <li>
+              <ImageSourceTile
+                icon={ImagePlusIcon}
+                label={uploadText}
+                accept={IMAGE_TYPES}
+                needsNitro={shape === 'banner'}
+                onFile={(file) => void checkUpload(file)}
+              />
+            </li>
 
-            {pickGif && <GifTile onClick={() => void chooseGif()} />}
-          </div>
+            {pickGif && (
+              <li>
+                <GifTile needsNitro={needsNitro} onClick={() => void chooseGif()} />
+              </li>
+            )}
+          </ul>
 
           {hint && (
             <Text className={styles.hint} variant="body-sm/normal" color="text-muted">
@@ -95,7 +100,7 @@ export const SelectImageModal = ({
           )}
         </div>
 
-        {recentAvatars && <RecentAvatars {...recentAvatars} onSelect={crop} />}
+        {shape === 'avatar' && <RecentAvatars onSelect={crop} />}
       </div>
     </Modal>
   );

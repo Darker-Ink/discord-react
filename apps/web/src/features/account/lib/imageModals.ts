@@ -18,6 +18,8 @@ export const removeAvatar = defineModal(() =>
 export const fileTooBig = defineAlert(({ maxSize }: { maxSize: number }) => ({
   title: intl.string(t.UPLOAD_AREA_TOO_LARGE_TITLE),
   subtitle: intl.formatToPlainString(t.UPLOAD_AREA_TOO_LARGE_HELP, { maxSize: formatMaxSize(maxSize) }),
+  buttonText: intl.string(t.GOT_IT),
+  role: 'dialog',
 }));
 
 export const avatarNotRemoved = defineAlert(() => ({

@@ -183,6 +183,7 @@ export default defineMessages({
   POMELO_EXISTING_FLOW_ERROR_LIMIT: 'This must be {minNum}-{maxNum} characters.',
   PRIVACY_POLICY: '[Privacy Policy]({url})',
   PRIVATE_THREAD: 'Private Thread',
+  PROFILE_CUSTOMIZATION_NITRO_ICON_TOOLTIP: 'Exclusive to Nitro',
   PTT_LIMITED_BODY:
     'Push to Talk (Limited) will only work when this browser tab has focus. Download the desktop application\nto get system-wide Push to Talk.',
   PTT_LIMITED_TITLE: 'Hey, just a quick heads up',
@@ -238,6 +239,7 @@ export default defineMessages({
   RESEND_EMAIL_SHORT: 'Resend Email',
   SEARCH_NO_RESULTS: 'We searched far and wide. Unfortunately, no results were found.',
   SELECT_IMAGE_MODAL_CHOOSE_GIF: 'Choose GIF',
+  SELECT_IMAGE_MODAL_OPTIONS_ARIA_LABEL: 'Image selection options',
   SELECT_IMAGE_MODAL_TITLE: 'Select an Image',
   SERVER: 'Server',
   SET_DEBUG_LOGGING: 'Change Debug Logging',

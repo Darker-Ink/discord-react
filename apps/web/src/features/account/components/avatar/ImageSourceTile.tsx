@@ -1,6 +1,7 @@
 import { useRef, type ChangeEvent, type ComponentType, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Clickable, Text, type IconProps } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { Clickable, HiddenVisually, NitroWheelIcon, Text, type IconProps } from 'discord-mana';
 import styles from './ImageSourceTile.module.css';
 
 interface TileProps {
@@ -9,6 +10,9 @@ interface TileProps {
 
   /** Behind the icon and the label. */
   background?: ReactNode;
+
+  /** Shows that only people with Nitro can use the image. */
+  needsNitro?: boolean;
 
   onHoverChange?: (isHovered: boolean) => void;
 }
@@ -32,6 +36,7 @@ export const ImageSourceTile = ({
   icon: Icon,
   label,
   background,
+  needsNitro = false,
   onHoverChange,
   onClick,
   accept,
@@ -59,11 +64,23 @@ export const ImageSourceTile = ({
         onClick={onClick ?? (() => inputRef.current?.click())}
       >
         {background && <div className={styles.background}>{background}</div>}
-        <Icon size="md" color="currentColor" />
 
-        <Text variant="body-sm/semibold" color="text-strong">
-          {label}
-        </Text>
+        <div className={styles.content}>
+          <Icon size="md" color="currentColor" />
+
+          <Text
+            className={clsx(styles.label, { [styles.withIcon]: needsNitro })}
+            variant="body-sm/semibold"
+            color="text-strong"
+          >
+            {needsNitro && <NitroWheelIcon className={styles.nitroIcon} size="xs" color="currentColor" />}
+            {label}
+          </Text>
+
+          {needsNitro && (
+            <HiddenVisually>{`, ${intl.string(t.PROFILE_CUSTOMIZATION_NITRO_ICON_TOOLTIP)}`}</HiddenVisually>
+          )}
+        </div>
       </Clickable>
 
       {onFile && <input ref={inputRef} type="file" hidden accept={accept} onChange={handleChange} />}

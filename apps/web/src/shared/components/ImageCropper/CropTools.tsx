@@ -43,7 +43,7 @@ export const CropTools = ({ crop, disabled }: CropToolsProps) => {
         <ImageIcon className={styles.zoomIcon} size="md" color="currentColor" />
       </div>
 
-      <Tooltip text={intl.string(t.AVATAR_UPLOAD_ROTATE)}>
+      <Tooltip text={intl.string(t.AVATAR_UPLOAD_ROTATE)} ariaHidden>
         <Clickable
           className={clsx(styles.rotate, { [styles.disabled]: disabled })}
           aria-label={intl.string(t.AVATAR_UPLOAD_ROTATE_ARIA_LABEL)}

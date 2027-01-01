@@ -42,6 +42,6 @@
 }
 
 /* Faded until the keys do something. */
-.editor:not(:focus-within) + .movable {
+.editor:not(:focus-within) ~ .movable {
   opacity: 0.3;
 }

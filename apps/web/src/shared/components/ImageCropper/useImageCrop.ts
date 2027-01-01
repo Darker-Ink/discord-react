@@ -4,13 +4,13 @@ import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { readDataUri } from '@/shared/lib/readDataUri';
 import { cropShapes, type CropShapeName } from './cropShapes';
 import { createDrawing, cropStillImage } from './drawCrop';
-import { INITIAL_CROP, getLayout, moveTo, rotate, type CropState, type Point, type Size } from './geometry';
+import { INITIAL_CROP, getLayout, rotate, type CropState, type Point, type Size } from './geometry';
 import { cropAnimation, isAnimated } from './gif/cropAnimation';
 
 const isSameCrop = (a: CropState, b: CropState) => {
   const isSameView = a.zoom === b.zoom && a.rotation === b.rotation && a.isFlipped === b.isFlipped;
 
-  return isSameView && a.offset.x === b.offset.x && a.offset.y === b.offset.y;
+  return isSameView && a.position.x === b.position.x && a.position.y === b.position.y;
 };
 
 /** Everything about cropping one image: give it to `ImageCropper` to edit it, and call `exportImage` for the result. */
@@ -30,6 +30,13 @@ export const useImageCrop = (file: File, shapeName: CropShapeName) => {
   const natural: Size | undefined = image && { width: image.naturalWidth, height: image.naturalHeight };
   const layout = natural && width > 0 ? getLayout(natural, { width, height }, shape, state) : undefined;
   const isEdited = !isSameCrop(state, INITIAL_CROP);
+
+  /** Keeps the position inside what the new size allows. */
+  const change = (next: CropState) => {
+    setState(
+      natural && width > 0 ? { ...next, position: getLayout(natural, { width, height }, shape, next).position } : next,
+    );
+  };
 
   /** A data URI. Animated images become a GIF. */
   const exportImage = async () => {
@@ -52,7 +59,11 @@ export const useImageCrop = (file: File, shapeName: CropShapeName) => {
 
     abortController.current = new AbortController();
 
-    return cropAnimation(file, drawing, abortController.current.signal);
+    try {
+      return await cropAnimation(file, drawing, abortController.current.signal);
+    } finally {
+      abortController.current = null;
+    }
   };
 
   return {
@@ -66,17 +77,27 @@ export const useImageCrop = (file: File, shapeName: CropShapeName) => {
     frameRef,
     exportImage,
 
+    /** Stops an export that still runs, and says whether there was one. */
+    cancelExport: () => {
+      const wasExporting = abortController.current !== null;
+
+      abortController.current?.abort();
+      abortController.current = null;
+
+      return wasExporting;
+    },
+
     /** For the image that shows `source`. */
     handleLoad: (event: SyntheticEvent<HTMLImageElement>) => setImage(event.currentTarget),
 
     handleError: () => setHasFailed(true),
 
     /** In pixels on the screen, from the middle. */
-    moveTo: (position: Point) => layout && setState(moveTo(state, layout, position)),
+    moveTo: (position: Point) => change({ ...state, position }),
 
-    zoomTo: (zoom: number) => setState((previous) => ({ ...previous, zoom })),
-    rotate: () => setState(rotate),
-    flip: () => setState((previous) => ({ ...previous, isFlipped: !previous.isFlipped })),
+    zoomTo: (zoom: number) => change({ ...state, zoom }),
+    rotate: () => change(rotate(state)),
+    flip: () => change({ ...state, isFlipped: !state.isFlipped }),
     reset: () => setState(INITIAL_CROP),
   };
 };

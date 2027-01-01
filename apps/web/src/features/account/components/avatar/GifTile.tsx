@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { intl, t } from '@discord/i18n';
 import { GifIcon } from 'discord-mana';
+import { usePlaysGifs } from '@/shared/hooks/usePlaysGifs';
 import styles from './GifTile.module.css';
 import { ImageSourceTile } from './ImageSourceTile';
 
@@ -9,11 +10,13 @@ const moving = import.meta.glob<string>('@/features/account/assets/gifs/*.webp',
 
 interface GifTileProps {
   onClick: () => void;
+  needsNitro: boolean;
 }
 
-/** Four GIFs that play while the mouse is on them. */
-export const GifTile = ({ onClick }: GifTileProps) => {
-  const [isPlaying, setIsPlaying] = useState(false);
+/** Opens the GIF picker, in front of four GIFs. */
+export const GifTile = ({ onClick, needsNitro }: GifTileProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const isPlaying = usePlaysGifs(isHovered);
 
   return (
     <ImageSourceTile
@@ -22,11 +25,12 @@ export const GifTile = ({ onClick }: GifTileProps) => {
       background={
         <div className={styles.gifs}>
           {Object.values(isPlaying ? moving : stills).map((source, index) => (
-            <img key={index} className={styles.gif} src={source} alt="" />
+            <div key={index} className={styles.gif} style={{ backgroundImage: `url(${source})` }} />
           ))}
         </div>
       }
-      onHoverChange={setIsPlaying}
+      needsNitro={needsNitro}
+      onHoverChange={setIsHovered}
       onClick={onClick}
     />
   );

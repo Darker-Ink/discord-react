@@ -1,11 +1,8 @@
 .tile {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-8);
+  display: grid;
+  place-content: center;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-sm);
@@ -13,6 +10,27 @@
   color: var(--text-default);
   cursor: pointer;
   transition: background-color 50ms ease-in;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+
+.withIcon {
+  margin-inline-end: 2px;
+}
+
+.nitroIcon {
+  margin-top: 3px;
 }
 
 .background,

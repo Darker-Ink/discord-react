@@ -3,6 +3,7 @@
   max-width: none;
   cursor: grab;
   touch-action: none;
+  will-change: transform;
 }
 
 .image:active {

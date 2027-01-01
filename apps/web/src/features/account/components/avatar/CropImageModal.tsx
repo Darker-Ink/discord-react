@@ -14,23 +14,27 @@ export interface CropImageModalProps extends ModalRenderProps {
 
 export const CropImageModal = ({ file, shape, onCrop, ...props }: CropImageModalProps) => {
   const crop = useImageCrop(file, shape);
-  const { submit, isPending, error } = useSubmit(async () => onCrop(await crop.exportImage()), props.onClose);
+  const { submit, isPending } = useSubmit(async () => onCrop(await crop.exportImage()), props.onClose);
+
+  /** A moving image takes a while. Cancel only stops that the first time. */
+  const cancel = () => {
+    if (!crop.cancelExport()) {
+      props.onClose();
+    }
+  };
 
   return (
     <Modal
       {...props}
       size="md"
       title={intl.string(t.AVATAR_UPLOAD_EDIT_MEDIA)}
-      notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
-      actionBarInput={
-        <TextButton text={intl.string(t.RESET)} disabled={!crop.isEdited || isPending} onClick={crop.reset} />
-      }
+      actionBarInput={<TextButton text={intl.string(t.RESET)} disabled={!crop.isEdited} onClick={crop.reset} />}
       actions={[
-        { text: intl.string(t.AVATAR_UPLOAD_CANCEL), variant: 'secondary', onClick: props.onClose },
+        { text: intl.string(t.AVATAR_UPLOAD_CANCEL), variant: 'secondary', onClick: cancel },
         {
           text: intl.string(t.AVATAR_UPLOAD_APPLY),
           variant: 'primary',
-          disabled: !crop.layout,
+          disabled: crop.hasFailed || isPending,
           loading: isPending,
           onClick: () => void submit(),
         },

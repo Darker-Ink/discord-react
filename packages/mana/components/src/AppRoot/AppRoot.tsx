@@ -52,12 +52,13 @@ const useKeyboardMode = (isFirstTabMoving: boolean) => {
 
     const onMouseDown = () => setEnabled(false);
 
-    if (enabled) window.addEventListener('mousedown', onMouseDown, true);
-    else window.addEventListener('keydown', onKeyDown, true);
+    // Not while capturing: keys that a slider or a menu keeps for itself don't count.
+    if (enabled) window.addEventListener('mousedown', onMouseDown);
+    else window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', onKeyDown, true);
-      window.removeEventListener('mousedown', onMouseDown, true);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onMouseDown);
     };
   }, [enabled, isFirstTabMoving]);
 

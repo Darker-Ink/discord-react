@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import clsx from 'clsx';
-import { CircleErrorIcon, FocusRing, KeyCombo, Text } from 'discord-mana';
+import { CircleErrorIcon, FocusRing, HiddenVisually, KeyCombo, Text } from 'discord-mana';
 import { CropPositionInputs } from './CropPositionInputs';
 import { CropPreview } from './CropPreview';
 import { CropTools } from './CropTools';
@@ -22,6 +22,7 @@ export interface ImageCropperProps {
 export const ImageCropper = ({ crop, disabled = false, 'aria-label': label }: ImageCropperProps) => {
   const { layout, hasFailed, frameRef } = crop;
   const ringRef = useRef<HTMLDivElement>(null);
+  const helpId = useId();
   const isDisabled = disabled || hasFailed;
   const canMove = Boolean(layout && (layout.limit.x > 0 || layout.limit.y > 0));
 
@@ -31,19 +32,31 @@ export const ImageCropper = ({ crop, disabled = false, 'aria-label': label }: Im
         <FocusRing within ringTarget={ringRef}>
           <div ref={frameRef} className={styles.frame}>
             {hasFailed ? (
-              <Text className={styles.error} variant="body-md/normal" color="text-feedback-critical" role="alert">
+              <Text className={styles.error} variant="body-md/normal" color="text-feedback-critical">
                 <CircleErrorIcon size="sm" color="currentColor" />
                 {intl.string(t.LOAD_IMAGE_ERROR)}
               </Text>
             ) : (
               <>
-                {layout && <CropPositionInputs crop={crop} layout={layout} disabled={isDisabled} />}
+                {layout && (
+                  <CropPositionInputs
+                    crop={crop}
+                    layout={layout}
+                    disabled={isDisabled}
+                    aria-describedby={canMove ? undefined : helpId}
+                  />
+                )}
+
                 <CropPreview crop={crop} disabled={isDisabled} />
               </>
             )}
           </div>
         </FocusRing>
       </div>
+
+      <HiddenVisually id={helpId}>
+        {layout && !canMove ? intl.string(t.IMAGE_CROP_KEYBOARD_CANNOT_REPOSITION) : null}
+      </HiddenVisually>
 
       {!hasFailed && (
         <Text

@@ -1,0 +1,14 @@
+.slots,
+.avatars {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.slots {
+  margin-top: var(--space-4);
+}
+
+.empty {
+  display: flex;
+  gap: var(--space-12);
+}

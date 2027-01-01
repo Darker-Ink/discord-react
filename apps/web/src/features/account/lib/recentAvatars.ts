@@ -15,7 +15,7 @@ export const getRecentAvatarUrl = (
   { id, storage_hash: hash }: RecentAvatar,
   { size, isPlaying = false }: AvatarImageOptions,
 ) => {
-  return getImageURL(`users/${userId}/avatars/${id}`, hash, { size, isAnimated: isPlaying });
+  return getImageURL(`avatars/${userId}/archived/${id}`, hash, { size, isAnimated: isPlaying });
 };
 
 /** Downloads it, so it can be edited again. */

@@ -10,27 +10,8 @@
   gap: var(--space-4);
 }
 
-.slots,
-.avatars {
-  display: flex;
-  gap: var(--space-8);
-}
-
-.slots {
-  margin-top: var(--space-4);
-}
-
-.emptySlots {
-  display: flex;
-  gap: var(--space-12);
-}
-
-.empty {
-  width: 56px;
+.spinner {
   height: 56px;
-  border-radius: var(--radius-round);
-  background-color: var(--background-mod-normal);
-  mask: url('../../assets/empty-avatar.svg');
 }
 
 .error {

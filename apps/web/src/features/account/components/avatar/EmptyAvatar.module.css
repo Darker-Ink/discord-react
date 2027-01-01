@@ -1,0 +1,7 @@
+.avatar {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-round);
+  fill: var(--background-mod-normal);
+}

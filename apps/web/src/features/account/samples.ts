@@ -4,6 +4,7 @@ import { client } from '@/shared/lib/client';
 import type { MfaChallenge, MfaMethodType } from './lib/mfa';
 import { requestMfa } from './lib/requestMfa';
 import { accountModals } from './modals';
+import { recentAvatarsStore } from './lib/recentAvatarsStore';
 import { toolSamples } from './toolSamples';
 
 const user = { ...sampleUsers.me, email: 'someone@example.com', phone: '+15551234567', verified: true };
@@ -40,11 +41,17 @@ const createSampleImage = async () => {
   return new File([blob!], 'squares.png', { type: 'image/png' });
 };
 
-const cropSample = async (shape: CropShapeName) => {
-  return accountModals.cropImage.open({ file: await createSampleImage(), shape, onCrop: noop });
+const cropSample = async (shape: CropShapeName, onCrop: () => unknown = noop) => {
+  return accountModals.cropImage.open({ file: await createSampleImage(), shape, onCrop });
 };
 
 const recentAvatars = ['1', '2', '3'].map((id) => ({ id, storage_hash: id, description: `cat ${id}.png` }));
+
+const openSelectAvatar = (loadedAt: number) => {
+  recentAvatarsStore.setState({ avatars: loadedAt ? recentAvatars : [], loadedAt, error: undefined, isLoading: false });
+
+  return accountModals.selectImage.open({ shape: 'avatar', onSelect: noop, pickGif: async () => null });
+};
 
 export const samples: ModalSamples = {
   title: 'Account',
@@ -110,17 +117,14 @@ export const samples: ModalSamples = {
     'Edit phone number': () => accountModals.editPhone.open({ user, onEdit: noop, onRemove: noop }),
     'Remove phone number': () => accountModals.removePhone.open({ hasMfaSms: true }),
 
-    'Select avatar': () =>
-      accountModals.selectImage.open({
-        shape: 'avatar',
-        onSelect: noop,
-        pickGif: async () => null,
-        recentAvatars: { userId: user.id, avatars: recentAvatars },
-      }),
+    'Select avatar': () => openSelectAvatar(Date.now()),
+    'Select avatar, avatars not loaded yet': () => openSelectAvatar(0),
 
     'Select server icon': () =>
       accountModals.selectImage.open({
         shape: 'guildIcon',
+        pickGif: async () => null,
+        maxSize: 50_000,
         hint: 'We recommend an image of at least 512x512.',
         onSelect: noop,
       }),
@@ -129,6 +133,7 @@ export const samples: ModalSamples = {
       accountModals.removeAvatar.open({ userId: user.id, avatar: recentAvatars[0], onRemove: async () => {} }),
 
     'Crop avatar': () => cropSample('avatar'),
+    'Crop avatar, applying': () => cropSample('avatar', () => new Promise(noop)),
     'Crop server icon': () => cropSample('guildIcon'),
     'Crop banner': () => cropSample('banner'),
 

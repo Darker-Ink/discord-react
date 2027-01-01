@@ -42,14 +42,18 @@ export const findByShortName = (source: Source, shortName: string) => {
 
 export const readSource = (file: string) => {
   const source: Source = JSON.parse(readFileSync(file, 'utf8'));
-  const named = new Map(Object.entries(source).map(([name, message]) => [getShortName(message), name]));
+  const named = new Map(Object.entries(source).map(([name, message]) => [getShortName(message), { name, message }]));
 
   for (const [ownName, shortName] of Object.entries(readOwnNames())) {
-    const name = named.get(shortName);
+    const original = named.get(shortName);
 
-    if (name) {
-      source[ownName] = source[name]!;
-      delete source[name];
+    // The same message can have several names: made up by different features, or the real one that came later.
+    if (original) {
+      source[ownName] = original.message;
+
+      if (isNameless(original.name)) {
+        delete source[original.name];
+      }
     }
   }
 
