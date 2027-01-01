@@ -15,6 +15,11 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
   /** Profiles on their way. */
   const loading = new Map<string, Promise<void>>();
 
+  /** How often someone's profile was changed here. */
+  const changes = new Map<string, number>();
+
+  dispatcher.subscribe('PROFILE_UPDATED', ({ userId }) => changes.set(userId, (changes.get(userId) ?? 0) + 1));
+
   const needsProfile = (userId: string, guildId: string | null) => {
     const loaded = stores.profiles.getState().profiles[userId]?.[guildId ?? ME];
 
@@ -25,7 +30,8 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
     return loaded.errorStatus !== undefined && !LASTING_ERRORS.has(loaded.errorStatus);
   };
 
-  const fetchProfile = async (userId: string, guildId: string | null, type?: ProfileRequestType) => {
+  const fetchProfile = async (userId: string, guildId: string | null, type?: ProfileRequestType): Promise<void> => {
+    const changesBefore = changes.get(userId);
     const isOwn = stores.currentUser.getState().user?.id === userId;
     const isBot = stores.users.getState().users[userId]?.bot ?? false;
 
@@ -39,6 +45,11 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
           guild_id: guildId,
         },
       });
+
+      // The answer can be from before the change.
+      if (changes.get(userId) !== changesBefore) {
+        return await fetchProfile(userId, guildId, type);
+      }
 
       dispatcher.dispatch('PROFILE_LOADED', { userId, guildId, profile });
     } catch (error) {
