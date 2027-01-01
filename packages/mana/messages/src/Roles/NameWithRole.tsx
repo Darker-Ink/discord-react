@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { useContext, useState, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Text, type TextVariant } from '@discord-mana/components';
+import { AccessibilityPreferencesContext, Text, type RoleStyle, type TextVariant } from '@discord-mana/components';
 import { RoleDot } from './RoleDot';
-import { useGradientNameParts, useRoleGradient, type RoleColorStrings, type RoleStyle } from './roleColors';
+import { useGradientNameParts, useRoleGradient, type RoleColorStrings } from './roleColors';
 import styles from './NameWithRole.module.css';
 
 export interface NameWithRoleProps {
@@ -13,7 +13,7 @@ export interface NameWithRoleProps {
   colorStrings?: RoleColorStrings | null;
   /** That role's name, for the dot's tooltip. */
   roleName?: string;
-  /** How role colors show: in the name (default), as a dot next to it, or not at all. */
+  /** How role colors show: in the name, as a dot next to it, or not at all. The user's setting when left out. */
   roleStyle?: RoleStyle;
   dotAlignment?: 'left' | 'right';
   className?: string;
@@ -28,7 +28,7 @@ export interface NameWithRoleProps {
 
 /** A name in its role color: the color or gradient on the text, or a role dot next to it. */
 export const NameWithRole = ({
-  roleStyle = 'username',
+  roleStyle: givenRoleStyle,
   name,
   colorString,
   roleName,
@@ -42,6 +42,8 @@ export const NameWithRole = ({
   displayInline = false,
 }: NameWithRoleProps) => {
   const [hovered, setHovered] = useState(false);
+  const { roleStyle: preferredRoleStyle } = useContext(AccessibilityPreferencesContext);
+  const roleStyle = givenRoleStyle ?? preferredRoleStyle;
   const isUsername = roleStyle === 'username';
   const hasGradient = colorStrings?.primaryColor != null && colorStrings.secondaryColor != null;
   const gradient = isUsername && hasGradient;

@@ -1,5 +1,19 @@
 {
+  "ACCESSIBILITY_COLOR_AND_CONTRAST": "Colour & Contrast",
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_2": "here’s a link {link}",
+  "ACCESSIBILITY_HIGH_CONTRAST_MODE_DESCRIPTION": "Enhance visibility with bold colours and sharp contrast.",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_SUBTITLE": "Reduce the amount and intensity of animations, hover effects and other moving effects. [Learn more]({helpdeskArticle}).",
+  "ACCESSIBILITY_SETTINGS_DESATURATE_CUSTOM_COLORS_DESCRIPTION": "Apply the above setting to custom colour choices, like role colours.",
+  "ACCESSIBILITY_SETTINGS_DESATURATE_CUSTOM_COLORS_TITLE": "Apply saturation setting to custom colours",
+  "ACCESSIBILITY_SETTINGS_OFFICIAL_MESSAGE_STYLE_NO_GRADIENT_LABEL": "No background colour",
+  "ACCESSIBILITY_SETTINGS_OFFICIAL_MESSAGE_STYLE_NO_TEXT_COLOR_LABEL": "No text colour",
+  "ACCESSIBILITY_SETTINGS_ROLE_STYLE_HIDDEN_LABEL": "Don't show role colours",
+  "ACCESSIBILITY_SETTINGS_ROLE_STYLE_SUBTITLE": "Choose how you would like role colours to be displayed.",
+  "ACCESSIBILITY_SETTINGS_ROLE_STYLE_TITLE": "Role Colours",
   "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reduce the saturation of colours within the app, for those with colour sensitivities. This does not affect the saturation of images, videos, role colours or other user content.",
+  "ACCESSIBILITY_SETTINGS_TTS_RATE_LABEL": "Text-to-speech rate",
+  "ANIMATE_EMOJI": "Play animated emojis",
+  "DISPLAY_NAME_STYLES_SETTING_SUBTITLE": "Enable [display name styles]({onClickOpenModal}) – including font, effect and colour – across Discord.",
   "SETTINGS_NOTICE_MESSAGE": "Careful – you have unsaved changes!",
   "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Adjust the space between server, channel and member lists."
 }

@@ -1,5 +1,6 @@
 import { t } from '@discord-react/intl';
 import { root, section } from '@/features/settings/lib/nodes/define';
+import { accessibilityPage } from '@/features/settings/pages/accessibility/accessibilityPage';
 import { appearancePage } from '@/features/settings/pages/appearance/appearancePage';
 import { createExtrasPage } from '@/features/settings/pages/client/createExtrasPage';
 import { developerPage } from '@/features/settings/pages/developer/developerPage';
@@ -11,7 +12,7 @@ export const createUserSettings = () =>
     section({
       key: 'app_section',
       title: t.USER_SETTINGS_EXPERIENCE_SECTION,
-      items: [appearancePage],
+      items: [appearancePage, accessibilityPage],
     }),
 
     section({

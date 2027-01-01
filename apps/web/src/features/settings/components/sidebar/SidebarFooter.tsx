@@ -2,7 +2,6 @@ import { intl, t } from '@discord-react/intl';
 import { clsx } from 'clsx';
 import { Anchor, Menu, MenuGroup, MenuItem, Popout, Text } from 'discord-mana';
 import { useRef } from 'react';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { VersionInfo } from './VersionInfo';
 import styles from './SidebarFooter.module.css';
 
@@ -24,8 +23,6 @@ const MoreMenu = ({ onClose }: MoreMenuProps) => (
     onClose={onClose}
   >
     <MenuGroup>
-      <MenuItem id="changelog" label={intl.string(t.WHATS_NEW)} action={notBuiltYet} />
-
       <MenuItem
         id="acknowledgements"
         label={intl.string(t.ACKNOWLEDGEMENTS)}

@@ -16,7 +16,14 @@ export interface RootClassOptions {
   density?: UIDensity;
   platform?: Platform;
   clientTheme?: ClientTheme | null;
+  /** In pixels. */
+  fontSize?: number;
+  alwaysShowLinkDecorations?: boolean;
+  /** Also uses the saturation for colors people picked, like those of roles. */
+  desaturateUserColors?: boolean;
 }
+
+const DEFAULT_FONT_SIZE = 16;
 
 const subscribeToWindowFocus = (onChange: () => void) => {
   window.addEventListener('focus', onChange);
@@ -48,14 +55,18 @@ export const useRootClasses = (
     density = 'default',
     platform = 'web',
     clientTheme = null,
+    fontSize = DEFAULT_FONT_SIZE,
+    alwaysShowLinkDecorations = false,
+    desaturateUserColors = false,
   }: RootClassOptions,
 ) => {
   const variables = useMemo(
     () => ({
+      'font-size': `${(fontSize / DEFAULT_FONT_SIZE) * 100}%`,
       '--saturation-factor': String(saturation),
       ...(clientTheme != null && getClientThemeVariables(clientTheme)),
     }),
-    [saturation, clientTheme],
+    [saturation, clientTheme, fontSize],
   );
   useLayoutEffect(() => {
     const { style } = document.documentElement;
@@ -69,13 +80,17 @@ export const useRootClasses = (
     themeClassName(theme),
     `platform-${platform}`,
     `density-${density}`,
-    'font-size-16',
+    `font-size-${fontSize}`,
+    ...(fontSize > DEFAULT_FONT_SIZE ? ['a11y-font-scaled-up'] : []),
+    ...(fontSize < DEFAULT_FONT_SIZE ? ['a11y-font-scaled-down'] : []),
     'visual-refresh',
     reducedMotion ? 'reduce-motion' : 'full-motion',
     ...(keyboardMode ? ['keyboard-mode'] : []),
     ...(mouseMode ? ['mouse-mode'] : []),
     'has-webkit-scrollbar',
     ...(focused ? ['app-focused'] : []),
+    ...(alwaysShowLinkDecorations ? ['decorate-links'] : []),
+    ...(desaturateUserColors ? ['desaturate-user-colors'] : []),
     ...(saturation <= 0.4 ? ['low-saturation'] : []),
     ...(highContrastMode ? ['high-contrast-mode'] : []),
     ...(clientTheme != null ? [getClientThemeClassName(clientTheme)] : []),

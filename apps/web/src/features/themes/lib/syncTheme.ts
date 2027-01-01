@@ -1,5 +1,5 @@
 import { getAccountTheme, hasNitroFeature } from '@discord-react/core';
-import { appearance } from '@discord-react/settings';
+import { appearance, themes } from '@discord-react/settings';
 import { client } from '@/shared/lib/client';
 
 const canSaveColorThemes = () => hasNitroFeature(client.stores.currentUser.getState().user, 'colorThemes');
@@ -11,7 +11,7 @@ const hasColorTheme = () => {
 };
 
 /** A color theme that the account can't have, only this device. */
-const hasLocalTheme = () => appearance.get('localColorThemes') && hasColorTheme() && !canSaveColorThemes();
+const hasLocalTheme = () => themes.get('localColorThemes') && hasColorTheme() && !canSaveColorThemes();
 
 const applyAccountTheme = () => {
   const accountTheme = getAccountTheme(client.stores.userSettings.getState().settings);

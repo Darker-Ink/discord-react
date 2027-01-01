@@ -15,5 +15,5 @@ export {
 
 export type { SettingDefinitions, SettingsDeclaration, SettingsGroup } from './groupTypes';
 export type { ClientThemeSettings, CustomThemeSettings, SavedCustomTheme } from './clientTheme';
-export { appearance, confirmations, notifications, profiles, sounds } from './groups';
+export * from './groups';
 export { getSettingsGroups, useSettingsGroups } from './registry';

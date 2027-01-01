@@ -2,6 +2,7 @@ import type { Channel, History } from '@discord-react/core';
 import clsx from 'clsx';
 import { AdvancedScrollerAuto } from 'discord-mana';
 import type { ReactNode } from 'react';
+import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import type { AttachScrollElements } from '@/features/messages/lib/createScrollElements';
 import { BottomFade } from './BottomFade';
 import { ChannelStart } from './ChannelStart';
@@ -36,6 +37,7 @@ export const MessageScroller = ({
 }: MessageScrollerProps) => {
   const { isLoaded, hasMoreBefore, hasMoreAfter, messages } = history;
   const { scroller, content, list, topPlaceholder, bottomPlaceholder } = attach;
+  const groupSpacing = useMessageGroupSpacing();
   const hasNothing = !isLoaded && messages.length === 0;
   const isEmpty = isLoaded && messages.length === 0;
 
@@ -43,7 +45,7 @@ export const MessageScroller = ({
     <>
       <AdvancedScrollerAuto
         ref={scroller}
-        className={styles.scroller}
+        className={clsx(styles.scroller, `group-spacing-${groupSpacing}`)}
         fade
         role="group"
         tabIndex={-1}

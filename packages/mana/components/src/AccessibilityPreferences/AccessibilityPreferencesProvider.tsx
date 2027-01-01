@@ -2,6 +2,7 @@ import { useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import {
   AccessibilityPreferencesContext,
   type AccessibilityPreferences,
+  type RoleStyle,
   type ReducedMotionSetting,
 } from './AccessibilityPreferencesContext';
 
@@ -26,6 +27,7 @@ export interface AccessibilityPreferencesProviderProps {
   keyboardModeEnabled?: boolean;
   switchIconsEnabled?: boolean;
   minToastDurationMs?: number;
+  roleStyle?: RoleStyle;
   children?: ReactNode;
 }
 
@@ -37,6 +39,7 @@ export const AccessibilityPreferencesProvider = ({
   keyboardModeEnabled = false,
   switchIconsEnabled = false,
   minToastDurationMs = 3000,
+  roleStyle = 'username',
   children,
 }: AccessibilityPreferencesProviderProps) => {
   const systemReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -56,6 +59,7 @@ export const AccessibilityPreferencesProvider = ({
       keyboardModeEnabled,
       switchIconsEnabled,
       minToastDurationMs,
+      roleStyle,
     }),
     [
       reducedMotionEnabled,
@@ -67,6 +71,7 @@ export const AccessibilityPreferencesProvider = ({
       keyboardModeEnabled,
       switchIconsEnabled,
       minToastDurationMs,
+      roleStyle,
     ],
   );
 

@@ -21,6 +21,7 @@ import {
   tokens,
   useMergeRefs,
   type StatusType,
+  type RoleStyle,
 } from '@discord-mana/components';
 import { BoostGemIcon, CrownIcon } from '@discord-mana/icons';
 import { DisplayNameEffectDisplayTypes, type DisplayNameStyles } from '../DisplayNameStyles/displayNameStyles';
@@ -45,7 +46,6 @@ import {
   getRoleColorString,
   getRoleColorStrings,
   type RoleColorStrings,
-  type RoleStyle,
 } from '../Roles/roleColors';
 import { ActivityStatus, type ApplicationStream } from '../UserProfile/ActivityStatus';
 import { getActivityStreamURL } from '../UserProfile/activities';
@@ -186,7 +186,7 @@ const MemberName = memo(
     guildId: string | null | undefined;
     displayNameStyles: DisplayNameStyles | null;
     isHovering: boolean;
-    roleStyle: RoleStyle;
+    roleStyle?: RoleStyle;
   }) => {
     const displayNameStylesFont = useDisplayNameStylesFont({ displayNameStyles });
     // Outside servers (DMs, group DMs) the whole style shows; in servers only the font, with the role color.
@@ -403,7 +403,7 @@ const MemberListItemInner = ({
   colorString,
   colorStrings,
   colorRoleName,
-  roleStyle = 'username',
+  roleStyle,
   isOwner,
   ownerTooltipText,
   lostPermissionTooltipText,

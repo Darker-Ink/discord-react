@@ -3,6 +3,7 @@ import { ThemeTypes, type Theme } from '@discord-mana/tokens';
 import {
   AccessibilityPreferencesContext,
   AccessibilityPreferencesProvider,
+  type RoleStyle,
   type ReducedMotionSetting,
 } from '../AccessibilityPreferences';
 import type { ClientTheme } from '../ClientTheme';
@@ -100,6 +101,8 @@ const RootElement = ({
   saturation,
   density,
   platform,
+  fontSize,
+  desaturateUserColors,
   children,
 }: {
   theme: Theme;
@@ -107,9 +110,13 @@ const RootElement = ({
   saturation: number;
   density: UIDensity;
   platform: Platform;
+  fontSize: number;
+  desaturateUserColors: boolean;
   children: ReactNode;
 }) => {
-  const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled } = useContext(AccessibilityPreferencesContext);
+  const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled, alwaysShowLinkDecorations } = useContext(
+    AccessibilityPreferencesContext,
+  );
   const { className, variables, focused } = useRootClasses(theme, {
     keyboardMode: keyboardModeEnabled,
     mouseMode: useMouseMode(),
@@ -119,6 +126,9 @@ const RootElement = ({
     density,
     platform,
     clientTheme,
+    fontSize,
+    alwaysShowLinkDecorations,
+    desaturateUserColors,
   });
   const lang = typeof document !== 'undefined' ? document.documentElement.lang : '';
   const style = Object.entries(variables)
@@ -145,6 +155,15 @@ export interface AppRootProps {
   isFirstTabMoving?: boolean;
   /** On/off indicators in switches. */
   switchIconsEnabled?: boolean;
+  /** Follow the contrast theme of the OS. */
+  syncForcedColors?: boolean;
+  alwaysShowLinkDecorations?: boolean;
+  minToastDurationMs?: number;
+  /** Of text that can be resized, in pixels. */
+  fontSize?: number;
+  desaturateUserColors?: boolean;
+  /** How role colors show where a component isn't told. */
+  roleStyle?: RoleStyle;
   /** Merged over the Mana context AppRoot provides (strings, locale, dynamic graphic components…). */
   manaContext?: Partial<ManaContextValue>;
   children?: ReactNode;
@@ -164,6 +183,12 @@ export const AppRoot = ({
   platform = 'web',
   isFirstTabMoving = false,
   switchIconsEnabled = false,
+  syncForcedColors,
+  alwaysShowLinkDecorations,
+  minToastDurationMs,
+  fontSize = 16,
+  desaturateUserColors = false,
+  roleStyle,
   manaContext: manaContextOverrides,
   children,
 }: AppRootProps) => {
@@ -187,6 +212,10 @@ export const AppRoot = ({
       prefersReducedMotion={reducedMotion}
       highContrastModeEnabled={highContrastMode}
       switchIconsEnabled={switchIconsEnabled}
+      syncForcedColors={syncForcedColors}
+      alwaysShowLinkDecorations={alwaysShowLinkDecorations}
+      minToastDurationMs={minToastDurationMs}
+      roleStyle={roleStyle}
     >
       <ManaContextProvider value={manaContext}>
         <ThemeContextProvider theme={theme}>
@@ -196,6 +225,8 @@ export const AppRoot = ({
             saturation={saturation}
             density={density}
             platform={platform}
+            fontSize={fontSize}
+            desaturateUserColors={desaturateUserColors}
           >
             <FocusRingScope containerRef={bodyRef}>
               <MaskLibrary />

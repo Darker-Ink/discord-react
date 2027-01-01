@@ -7,6 +7,7 @@ import { desktopPlatform } from '@settings/desktopPlatform';
 export const notifications = defineSettings({
   id: 'notifications',
   title: t.NOTIFICATIONS,
+  hasOwnPage: true,
   settings: {
     // Browsers only show them once the user allowed it.
     isEnabled: toggle({

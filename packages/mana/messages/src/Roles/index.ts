@@ -26,7 +26,6 @@ export {
   getRoleColorString,
   getRoleColorStrings,
   useRoleGradient,
-  type RoleStyle,
 } from './roleColors';
 export { DEFAULT_ROLES_I18N, RolesI18nContext, useRolesI18n, type RolesI18n } from './rolesI18n';
 export type { APIRole, APIRoleGuild, APIRoleTags, RoleResolvers } from './types';

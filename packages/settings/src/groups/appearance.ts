@@ -6,12 +6,13 @@ import {
   type SavedCustomTheme,
 } from '@settings/clientTheme';
 import { defineSettings } from '@settings/defineSettings';
-import { data, select, slider, toggle } from '@settings/definitions';
+import { data, select, toggle } from '@settings/definitions';
 
-// The values are the ones discord-mana's AppRoot takes, except saturation, which it wants from 0 to 1.
+// The values are the ones discord-mana's AppRoot takes.
 export const appearance = defineSettings({
   id: 'appearance',
   title: t.APPEARANCE,
+  hasOwnPage: true,
   settings: {
     theme: select({
       label: t.THEME,
@@ -43,43 +44,6 @@ export const appearance = defineSettings({
     syncTheme: toggle({
       label: t.USER_SETTINGS_DISPLAY_SYNC_THEME,
       default: true,
-    }),
-
-    localColorThemes: toggle({
-      label: t.CLIENT_SETTING_COLOR_THEMES,
-      description: t.CLIENT_SETTING_COLOR_THEMES_DESCRIPTION,
-      default: false,
-    }),
-
-    density: select({
-      label: t.USER_SETTINGS_APPEARANCE_SPACING_TITLE,
-      description: t.USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION,
-      default: 'default',
-      options: [
-        { value: 'compact', label: t.USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT },
-        { value: 'default', label: t.DEFAULT },
-        { value: 'cozy', label: t.USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS },
-      ],
-    }),
-
-    saturation: slider({
-      label: t.ACCESSIBILITY_SETTINGS_SATURATION_TITLE,
-      description: t.ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE,
-      default: 100,
-      min: 0,
-      max: 100,
-      step: 1,
-      unit: '%',
-    }),
-
-    reducedMotion: select({
-      label: t.ACCESSIBILITY_PREFERS_REDUCED_MOTION,
-      default: 'auto',
-      options: [
-        { value: 'auto', label: t.ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL },
-        { value: 'reduce', label: t.CONJURE_SETTINGS_SUMMARY_ON },
-        { value: 'no-preference', label: t.CONJURE_SETTINGS_SUMMARY_OFF },
-      ],
     }),
   },
 });

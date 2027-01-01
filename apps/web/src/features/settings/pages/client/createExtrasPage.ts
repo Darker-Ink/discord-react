@@ -12,6 +12,7 @@ export const createExtrasPage = () =>
     icon: MagicWandIcon,
 
     items: getSettingsGroups()
+      .filter(({ hasOwnPage }) => !hasOwnPage)
       .map(createGroupCategory)
       .filter(({ items }) => items.length > 0),
   });

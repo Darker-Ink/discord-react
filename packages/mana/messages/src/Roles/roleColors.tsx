@@ -1,6 +1,6 @@
 import { useContext, useMemo } from 'react';
 import clsx from 'clsx';
-import { AccessibilityPreferencesContext, tokens } from '@discord-mana/components';
+import { AccessibilityPreferencesContext, tokens, type RoleStyle } from '@discord-mana/components';
 import type { APIResolvedRole } from '../MessageComponents/resolvers';
 import gradientStyles from '../UserProfile/RoleGradient.module.css';
 
@@ -10,9 +10,6 @@ export interface RoleColorStrings {
   secondaryColor?: string | null;
   tertiaryColor?: string | null;
 }
-
-/** How the client shows role colors (Settings > Accessibility > Role Colors): in names, as a dot, or not at all. */
-export type RoleStyle = 'username' | 'dot' | 'hidden';
 
 export const ENHANCED_ROLE_COLORS = 'ENHANCED_ROLE_COLORS';
 

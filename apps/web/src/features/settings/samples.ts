@@ -6,6 +6,7 @@ export const samples: ModalSamples = {
   modals: {
     'User settings': () => openSettings(),
     Appearance: () => openSettings('appearance_panel'),
+    Accessibility: () => openSettings('accessibility_panel'),
     Extras: () => openSettings('client_extras_panel'),
     Developer: () => openSettings('developer_panel'),
   },

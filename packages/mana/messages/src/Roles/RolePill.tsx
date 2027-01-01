@@ -1,17 +1,18 @@
-import type { CSSProperties, ReactNode, Ref } from 'react';
+import { useContext, type CSSProperties, type ReactNode, type Ref } from 'react';
 import clsx from 'clsx';
-import { Text, Tooltip, type TextColor, type TextVariant } from '@discord-mana/components';
+import {
+  AccessibilityPreferencesContext,
+  Text,
+  Tooltip,
+  type RoleStyle,
+  type TextColor,
+  type TextVariant,
+} from '@discord-mana/components';
 import { LinkIcon } from '@discord-mana/icons';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { RoleCircle, RoleDot } from './RoleDot';
 import { RoleIcon, useRoleIcon } from './RoleIcon';
-import {
-  getEnhancedColorStrings,
-  getRoleColorString,
-  getRoleColorStrings,
-  PRIMARY_300,
-  type RoleStyle,
-} from './roleColors';
+import { getEnhancedColorStrings, getRoleColorString, getRoleColorStrings, PRIMARY_300 } from './roleColors';
 import type { APIRole, APIRoleGuild } from './types';
 import styles from './RoleList.module.css';
 
@@ -39,7 +40,7 @@ export const RolePill = ({
   role,
   guild: guildProp,
   guildId = guildProp?.id,
-  roleStyle = 'username',
+  roleStyle: givenRoleStyle,
   trailing,
   itemRef,
   labelId,
@@ -49,6 +50,8 @@ export const RolePill = ({
   textColor = 'text-default',
 }: RolePillProps) => {
   const resolvers = useMessageResolvers();
+  const { roleStyle: preferredRoleStyle } = useContext(AccessibilityPreferencesContext);
+  const roleStyle = givenRoleStyle ?? preferredRoleStyle;
   const guild = guildProp !== undefined ? guildProp : guildId != null ? resolvers.resolveGuild?.(guildId) : null;
   const icon = useRoleIcon({ role, guild: guild ?? null, size: 12 });
   const colors = getEnhancedColorStrings(guild?.features, getRoleColorStrings(role));

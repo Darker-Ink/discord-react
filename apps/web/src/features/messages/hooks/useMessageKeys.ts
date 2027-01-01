@@ -4,7 +4,7 @@ import { startEditing } from '@/features/composer';
 import { openDeleteMessage, openForward } from '@/features/message-modals';
 import { getAbilities, type MessageAbilities } from '@/features/messages/lib/getAbilities';
 import { copy, reply, togglePin } from '@/features/messages/lib/messageActions';
-import { speak } from '@/features/messages/lib/speak';
+import { speak } from '@/shared/lib/speak';
 import { client } from '@/shared/lib/client';
 import { useMessageContext } from './useMessageContext';
 

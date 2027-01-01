@@ -31,7 +31,7 @@ import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { copy, remove, reply, togglePin } from '@/features/messages/lib/messageActions';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
 import { renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
-import { speak } from '@/features/messages/lib/speak';
+import { speak } from '@/shared/lib/speak';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { client } from '@/shared/lib/client';
 import { getChannelLink } from '@/shared/lib/routes';

@@ -3,6 +3,7 @@ export {
   type AccessibilityPreferences,
   type ForcedColorsValue,
   type ReducedMotionSetting,
+  type RoleStyle,
 } from './AccessibilityPreferencesContext';
 export {
   AccessibilityPreferencesProvider,

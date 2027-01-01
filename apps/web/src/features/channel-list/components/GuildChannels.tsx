@@ -1,8 +1,8 @@
 import { Permissions, type Guild } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
-import { appearance } from '@discord-react/settings';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
 import { useCallback, useEffect, useRef } from 'react';
+import { useDensity } from '@/shared/hooks/useDensity';
 import { UnreadBar } from '@/shared/components/UnreadBar';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
@@ -35,7 +35,7 @@ interface GuildChannelsProps {
 export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsProps) => {
   const { channelId } = useCurrentRoute();
   const items = useListItems(guild.id, channelId);
-  const density = appearance.use('density');
+  const density = useDensity();
   const { can } = useGuildPermissions(guild.id);
   const listRef = useRef<ListScrollerHandle>(null);
 

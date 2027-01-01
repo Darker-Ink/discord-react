@@ -29,11 +29,5 @@ export const profiles = defineSettings({
       description: t.CLIENT_SETTING_NAMEPLATES_DESCRIPTION,
       default: true,
     }),
-
-    displayNameStyles: toggle({
-      label: t.DISPLAY_NAME_STYLES_SETTING_TITLE,
-      description: t.CLIENT_SETTING_DISPLAY_NAME_STYLES_DESCRIPTION,
-      default: true,
-    }),
   },
 });

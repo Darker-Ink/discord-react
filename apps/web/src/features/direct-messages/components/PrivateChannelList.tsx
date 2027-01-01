@@ -1,8 +1,8 @@
 import { intl, t } from '@discord-react/intl';
-import { appearance } from '@discord-react/settings';
 import { Button, ListThin, type ListScrollerHandle } from 'discord-mana';
 import { Fragment, useEffect, useRef } from 'react';
 import { useRoute } from 'wouter';
+import { useDensity } from '@/shared/hooks/useDensity';
 import { openQuickSwitcher } from '@/features/account';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
@@ -32,7 +32,7 @@ export const PrivateChannelList = () => {
   const { channelId } = useCurrentRoute();
   const channels = usePrivateChannels();
   const isEmpty = channels.length === 0;
-  const rowHeight = ROW_HEIGHTS[appearance.use('density')];
+  const rowHeight = ROW_HEIGHTS[useDensity()];
   const [isRequestsOpen] = useRoute(MESSAGE_REQUESTS_PATH);
 
   // The page is only in the list while there's something in it.

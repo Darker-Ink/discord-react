@@ -5,6 +5,7 @@ import { toggle } from '@settings/definitions';
 export const sounds = defineSettings({
   id: 'sounds',
   title: t.NOTIFICATION_SOUNDS,
+  hasOwnPage: true,
   settings: {
     message: toggle({ label: t.NEW_MESSAGE, default: true }),
     messageInView: toggle({ label: t.USER_SETTINGS_CURRENT_CHANNEL_NOTIFICATION_SETTING, default: false }),

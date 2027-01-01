@@ -1,12 +1,14 @@
 import { useMemo, type ReactNode } from 'react';
 import { useIntlRevision } from '@discord-react/intl';
-import { appearance, profiles } from '@discord-react/settings';
+import { accessibility, appearance } from '@discord-react/settings';
 import { AppRoot, DisplayNameStylesContext, EmojiProvider, MediaContextProvider } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ManaLanguage, useManaLanguage } from '@/features/language';
 import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
+import { useDensity } from '@/shared/hooks/useDensity';
 import { LOGIN_PATH, REGISTER_PATH } from '@/shared/lib/routes';
+import { useAccessibilityProps } from './useAccessibilityProps';
 import { PLATFORM } from './window/platform';
 
 /** People come here to fill in a form. */
@@ -21,13 +23,12 @@ export const Providers = ({ children }: ProvidersProps) => {
   const [path] = useLocation();
   const theme = appearance.use('theme');
   const clientTheme = useClientTheme();
-  const density = appearance.use('density');
-  const saturation = appearance.use('saturation');
-  const reducedMotion = appearance.use('reducedMotion');
+  const density = useDensity();
+  const accessibilityProps = useAccessibilityProps();
   const intlRevision = useIntlRevision();
   const manaLanguage = useManaLanguage();
 
-  const displayNameStyles = profiles.use('displayNameStyles');
+  const displayNameStyles = accessibility.use('displayNameStyles');
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
 
   return (
@@ -43,8 +44,7 @@ export const Providers = ({ children }: ProvidersProps) => {
               density={density}
               platform={PLATFORM}
               isFirstTabMoving={FORM_PATHS.has(path)}
-              saturation={saturation / 100}
-              reducedMotion={reducedMotion}
+              {...accessibilityProps}
               manaContext={manaLanguage}
             >
               {children}

@@ -4,6 +4,9 @@ import { createContext } from 'react';
 export type ReducedMotionSetting = 'auto' | 'reduce' | 'no-preference';
 export type ForcedColorsValue = 'active' | 'none';
 
+/** Role colors in names, as a dot next to them, or not at all. */
+export type RoleStyle = 'username' | 'dot' | 'hidden';
+
 export interface AccessibilityPreferences {
   reducedMotion: { enabled: boolean; rawValue: ReducedMotionSetting };
   prefersCrossfades: boolean;
@@ -13,6 +16,7 @@ export interface AccessibilityPreferences {
   keyboardModeEnabled: boolean;
   switchIconsEnabled: boolean;
   minToastDurationMs: number;
+  roleStyle: RoleStyle;
 }
 
 export const AccessibilityPreferencesContext = createContext<AccessibilityPreferences>({
@@ -24,6 +28,7 @@ export const AccessibilityPreferencesContext = createContext<AccessibilityPrefer
   keyboardModeEnabled: true,
   switchIconsEnabled: false,
   minToastDurationMs: 0,
+  roleStyle: 'username',
 });
 
 AccessibilityPreferencesContext.displayName = 'AccessibilityPreferencesContext';

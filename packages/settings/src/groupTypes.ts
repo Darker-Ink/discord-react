@@ -9,6 +9,10 @@ export interface SettingsDeclaration<Settings extends SettingDefinitions = Setti
   id: string;
   title: TextSource;
   description?: TextSource;
+
+  /** Somewhere else in the settings, so it isn't on the page with everything that only this client has. */
+  hasOwnPage?: boolean;
+
   settings: Settings;
 }
 

@@ -64,6 +64,17 @@ export const data = <Value>(options: DataOptions<Value>): DataSetting<Value> => 
   ...options,
 });
 
+/** On or off, for a page that's made by hand. */
+export const flag = (defaultValue: boolean) =>
+  data<boolean>({ default: defaultValue, isValid: (value) => typeof value === 'boolean' });
+
+/** One of some values, for a page that's made by hand. */
+export const choice = <const Value extends string | number>(
+  values: readonly Value[],
+  defaultValue: NoInfer<Value>,
+): DataSetting<Value> =>
+  data<Value>({ default: defaultValue, isValid: (value): value is Value => values.some((other) => other === value) });
+
 /** Saved values can be from an older version, so check them. */
 export const isValidValue = <Definition extends Setting>(
   setting: Definition,
