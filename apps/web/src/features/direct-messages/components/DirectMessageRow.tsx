@@ -16,17 +16,15 @@ import {
   Text,
   UserGuildTag,
   UserNameWithEffects,
-  type APIPresence,
-  type APIResolvedChannel,
 } from 'discord-mana';
 import { useRef, useState } from 'react';
 import { getDirectMessageLabel } from '@/features/direct-messages/lib/rowLabels';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useListedActivity } from '@/shared/hooks/useListedActivity';
 import { useIsTyping } from '@/shared/hooks/useIsTyping';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
-import { useVoicePresence } from '@/shared/hooks/useVoicePresence';
 import styles from './DirectMessageRow.module.css';
 import { PrivateChannelRow } from './PrivateChannelRow';
 
@@ -49,10 +47,8 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
   const isUserBlocked = useClientStore('relationships', (state) => isBlocked(state, user.id));
   const DimmedIcon = isUserBlocked ? DenyIcon : EyeSlashIcon;
 
-  const presence = useClientStore('presences', ({ presences }) => presences[user.id]) as APIPresence | undefined;
+  const { presence, voiceChannel, applicationStream } = useListedActivity(user.id);
   const { status, isMobileOnline } = getPresenceStatus(presence);
-
-  const { voiceChannel, applicationStream } = useVoicePresence(user.id);
 
   const isActive = isHovered || isSelected;
   const nameplate = isActive ? getNameplate(visibleUser) : null;
@@ -67,7 +63,7 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
         user={user}
         activities={presence?.activities}
         applicationStream={applicationStream}
-        voiceChannel={voiceChannel as APIResolvedChannel | undefined}
+        voiceChannel={voiceChannel}
         animateEmoji={isHovered}
       />
     )

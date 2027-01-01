@@ -1,4 +1,5 @@
 import { isBlockedOrIgnored, isChannelMuted, isEventActive, isMuted, ChannelType, Permissions } from '@discord/core';
+import { lists } from '@discord/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import type { CallBadgeKind, CallBadgeState } from '@/features/guild-list/lib/callBadge';
@@ -67,7 +68,9 @@ const getOtherKinds = (guildId: string): CallBadgeKind[] => {
     if (!isStage(channelId)) {
       kinds.add('voice');
 
-      if (state.self_video) {kinds.add('video');}
+      if (state.self_video) {
+        kinds.add('video');
+      }
     }
 
     if (state.self_stream) {
@@ -106,7 +109,8 @@ const describe = (guildIds: string[]) => {
 
 /** Who talks in a server, or in those of a folder. Null when nobody does. */
 export const useVoiceBadge = (guildIds: string[]): CallBadgeState | null => {
-  const read = () => describe(guildIds);
+  const isShown = lists.use('callIcons');
+  const read = () => (isShown ? describe(guildIds) : '');
 
   useClientStore('ownVoice', read);
   useClientStore('guildSettings', read);

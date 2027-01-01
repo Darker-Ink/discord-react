@@ -2,7 +2,7 @@ import { useContext, useState, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { AccessibilityPreferencesContext, Text, type RoleStyle, type TextVariant } from '@discord-mana/components';
 import { RoleDot } from './RoleDot';
-import { useGradientNameParts, useRoleGradient, type RoleColorStrings } from './roleColors';
+import { useGradientNameParts, useRoleGradient, useShownGradient, type RoleColorStrings } from './roleColors';
 import styles from './NameWithRole.module.css';
 
 export interface NameWithRoleProps {
@@ -32,7 +32,7 @@ export const NameWithRole = ({
   name,
   colorString,
   roleName,
-  colorStrings,
+  colorStrings: givenColorStrings,
   dotAlignment = 'left',
   className,
   nameTextClassName,
@@ -44,6 +44,7 @@ export const NameWithRole = ({
   const [hovered, setHovered] = useState(false);
   const { roleStyle: preferredRoleStyle } = useContext(AccessibilityPreferencesContext);
   const roleStyle = givenRoleStyle ?? preferredRoleStyle;
+  const colorStrings = useShownGradient(givenColorStrings);
   const isUsername = roleStyle === 'username';
   const hasGradient = colorStrings?.primaryColor != null && colorStrings.secondaryColor != null;
   const gradient = isUsername && hasGradient;

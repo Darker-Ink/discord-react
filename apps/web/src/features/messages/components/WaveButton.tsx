@@ -1,5 +1,6 @@
 import type { Channel, History } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { messages } from '@discord/settings';
 import { Clickable, Text, WELCOME_STICKERS, WelcomeSticker } from 'discord-mana';
 import { useCanWave } from '@/features/messages/hooks/useCanWave';
 import { useChannelName } from '@/shared/hooks/useChannelName';
@@ -18,7 +19,10 @@ export const WaveButton = ({ channel, history }: WaveButtonProps) => {
   const name = useChannelName(channel);
   const label = intl.formatToPlainString(t.WAVE_TO, { username: name });
 
-  if (!useCanWave(channel, history)) {
+  const isShown = messages.use('waveButtons');
+  const canWave = useCanWave(channel, history);
+
+  if (!isShown || !canWave) {
     return null;
   }
 

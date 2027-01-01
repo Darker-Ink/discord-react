@@ -1,4 +1,5 @@
 import type { Message } from '@discord/core';
+import { messages } from '@discord/settings';
 import type { APIMessage, MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
 import { createRowResolvers } from '@/shared/lib/createRowResolvers';
@@ -12,6 +13,7 @@ import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
 export const useRowResolvers = (message: Message, guildId: string | null, canSend = false): MessageResolvers => {
   const ids = useMemo(() => getMentionedIds(message), [message]);
   const parts = useVisibleUserParts();
+  const canWave = messages.use('waveButtons') && canSend;
   const roles = useGuild(guildId)?.roles;
   const users = useClientStore('users', (state) => ids.users.map((id) => state.users[id]));
   const members = useClientStore('members', (state) => ids.users.map((id) => state.members[guildId ?? '']?.[id]));
@@ -22,11 +24,11 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
 
   return useMemo(
     () => ({
-      ...createRowResolvers(guildId, parts, canSend),
+      ...createRowResolvers(guildId, parts, canWave),
       ...inviteResolvers,
       getThreadMostRecentMessage: () => latest as APIMessage | null | undefined,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.
-    [guildId, parts, canSend, roles, users, members, channelNames, inviteResolvers, latest],
+    [guildId, parts, canWave, roles, users, members, channelNames, inviteResolvers, latest],
   );
 };

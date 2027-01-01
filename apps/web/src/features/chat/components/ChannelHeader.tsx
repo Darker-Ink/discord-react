@@ -1,5 +1,6 @@
 import { isForum, isThread, type CallStream, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { layout } from '@discord/settings';
 import { HeaderBar } from 'discord-mana';
 import { ChannelTitle } from './ChannelTitle';
 import { ChannelToolbar } from './ChannelToolbar';
@@ -16,17 +17,18 @@ interface ChannelHeaderProps {
 }
 
 /** The bar above the messages. */
-export const ChannelHeader = ({ channel, isInCall = false, stream = null }: ChannelHeaderProps) => (
-  <HeaderBar
-    aria-label={intl.string(t.CHANNEL_HEADER_BAR_A11Y_LABEL)}
-    keepToastsBelow
-    transparent={isInCall}
-    toolbar={<ChannelToolbar channel={channel} isInCall={isInCall} stream={stream} />}
-  >
-    <ChannelTitle channel={channel} />
+export const ChannelHeader = ({ channel, isInCall = false, stream = null }: ChannelHeaderProps) => {
+  const hasTopic = layout.use('channelTopics') && !isThread(channel) && !isForum(channel);
 
-    {channel.topic && !isThread(channel) && !isForum(channel) && (
-      <ChannelTopic channel={channel} topic={channel.topic} />
-    )}
-  </HeaderBar>
-);
+  return (
+    <HeaderBar
+      aria-label={intl.string(t.CHANNEL_HEADER_BAR_A11Y_LABEL)}
+      keepToastsBelow
+      transparent={isInCall}
+      toolbar={<ChannelToolbar channel={channel} isInCall={isInCall} stream={stream} />}
+    >
+      <ChannelTitle channel={channel} />
+      {hasTopic && channel.topic && <ChannelTopic channel={channel} topic={channel.topic} />}
+    </HeaderBar>
+  );
+};

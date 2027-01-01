@@ -3,6 +3,7 @@ import { useIntlRevision } from '@discord/i18n';
 import { accessibility, appearance } from '@discord/settings';
 import {
   AppRoot,
+  DecorationsContext,
   DisplayNameStylesContext,
   EmojiProvider,
   MediaContextProvider,
@@ -20,6 +21,7 @@ import { getEmojiSprite } from '@/shared/lib/emojiSheets';
 import { LOGIN_PATH, REGISTER_PATH } from '@/shared/lib/routes';
 import { useAccessibilityProps } from './useAccessibilityProps';
 import { useMediaSettings } from './useMediaSettings';
+import { useShownDecorations } from './useShownDecorations';
 import { useTimestampDisplay } from './useTimestampDisplay';
 import { PLATFORM } from './window/platform';
 
@@ -43,6 +45,7 @@ export const Providers = ({ children }: ProvidersProps) => {
 
   const timestampDisplay = useTimestampDisplay();
 
+  const decorations = useShownDecorations();
   const displayNameStyles = accessibility.use('displayNameStyles');
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
 
@@ -57,20 +60,22 @@ export const Providers = ({ children }: ProvidersProps) => {
       >
         <EmojiProvider getImage={getEmojiImage} getSprite={getEmojiSprite}>
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
-            <MessageTimestampContext value={timestampDisplay}>
-              <AppRoot
-                key={intlRevision}
-                theme={theme}
-                clientTheme={clientTheme}
-                density={density}
-                platform={PLATFORM}
-                isFirstTabMoving={FORM_PATHS.has(path)}
-                {...accessibilityProps}
-                manaContext={manaLanguage}
-              >
-                {children}
-              </AppRoot>
-            </MessageTimestampContext>
+            <DecorationsContext value={decorations}>
+              <MessageTimestampContext value={timestampDisplay}>
+                <AppRoot
+                  key={intlRevision}
+                  theme={theme}
+                  clientTheme={clientTheme}
+                  density={density}
+                  platform={PLATFORM}
+                  isFirstTabMoving={FORM_PATHS.has(path)}
+                  {...accessibilityProps}
+                  manaContext={manaLanguage}
+                >
+                  {children}
+                </AppRoot>
+              </MessageTimestampContext>
+            </DecorationsContext>
           </DisplayNameStylesContext.Provider>
         </EmojiProvider>
       </MediaContextProvider>

@@ -25,6 +25,24 @@ export const messages = defineSettings({
       default: true,
     }),
 
+    superReactions: toggle({
+      label: t.CLIENT_SETTING_SUPER_REACTIONS,
+      description: t.CLIENT_SETTING_SUPER_REACTIONS_DESCRIPTION,
+      default: true,
+    }),
+
+    jumboEmoji: toggle({
+      label: t.CLIENT_SETTING_JUMBO_EMOJI,
+      description: t.CLIENT_SETTING_JUMBO_EMOJI_DESCRIPTION,
+      default: true,
+    }),
+
+    waveButtons: toggle({
+      label: t.CLIENT_SETTING_WAVE_BUTTONS,
+      description: t.CLIENT_SETTING_WAVE_BUTTONS_DESCRIPTION,
+      default: true,
+    }),
+
     newMemberBadges: toggle({
       label: t.CLIENT_SETTING_NEW_MEMBER_BADGES,
       description: t.CLIENT_SETTING_NEW_MEMBER_BADGES_DESCRIPTION,

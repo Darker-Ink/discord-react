@@ -1,3 +1,4 @@
+import { callExtras } from '@discord/settings';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import type { Idle } from '@/features/call/hooks/useIdle';
@@ -42,6 +43,7 @@ export const CallFrame = ({
   children,
   overlay,
 }: CallFrameProps) => {
+  const hasFlyingEmojis = callExtras.use('flyingEmojis');
   const isIdle = idle.isIdle && !isAlwaysShown;
 
   return (
@@ -67,7 +69,7 @@ export const CallFrame = ({
 
           {children}
           {overlay}
-          <CallEffects channelId={channelId} />
+          {hasFlyingEmojis && <CallEffects channelId={channelId} />}
         </div>
       </IdleContext.Provider>
     </HoldContext.Provider>

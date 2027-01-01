@@ -1,16 +1,14 @@
 import { ActivityType, type User } from '@discord/core';
-import { ActivityStatus, getPresenceStatus, StatusTypes, Clickable, Text, type APIResolvedChannel } from 'discord-mana';
+import { ActivityStatus, getPresenceStatus, StatusTypes, Clickable, Text } from 'discord-mana';
 import { useLocation } from 'wouter';
-import { usePresence } from '@/shared/hooks/usePresence';
-import { useVoicePresence } from '@/shared/hooks/useVoicePresence';
+import { useListedActivity } from '@/shared/hooks/useListedActivity';
 import { getChannelPath } from '@/shared/lib/routes';
 import styles from './DirectMessageStatus.module.css';
 
 /** What the other one in a DM is doing, next to their name. A click on their voice channel goes there. */
 export const DirectMessageStatus = ({ user }: { user: User }) => {
   const [, navigate] = useLocation();
-  const presence = usePresence(user.id);
-  const { voiceChannel } = useVoicePresence(user.id);
+  const { presence, voiceChannel } = useListedActivity(user.id);
   const activities = presence?.activities ?? [];
   const customStatuses = activities.filter(({ type }) => type === ActivityType.Custom);
 
@@ -35,7 +33,7 @@ export const DirectMessageStatus = ({ user }: { user: User }) => {
         <ActivityStatus
           user={user}
           activities={activities.filter(({ type }) => type !== ActivityType.Custom)}
-          voiceChannel={voiceChannel as APIResolvedChannel}
+          voiceChannel={voiceChannel}
           textSize="sm"
         />
       </Clickable>

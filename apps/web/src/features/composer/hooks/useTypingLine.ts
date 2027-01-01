@@ -1,4 +1,5 @@
 import type { Channel } from '@discord/core';
+import { typing } from '@discord/settings';
 import { useStore } from 'zustand';
 import { pinnedTypistStore, useCustomStyle, type CustomTypist } from '@/features/typing-indicator';
 import { useTypists } from './useTypists';
@@ -14,13 +15,14 @@ interface TypingLine {
 export const useTypingLine = (channel: Channel): TypingLine => {
   const typists = useTypists(channel);
   const [first] = typists;
-  const isAlone = typists.length === 1;
-  const style = useCustomStyle(channel, isAlone ? first.userId : undefined);
+  const hasCustomStyles = typing.use('customIndicators');
+  const isStyled = hasCustomStyles && typists.length === 1;
+  const style = useCustomStyle(channel, isStyled ? first.userId : undefined);
   const pinned = useStore(pinnedTypistStore, (state) => state.pinned);
 
   if (pinned?.channelId === channel.id) {
     return { names: [pinned.typist.name], customTypist: pinned.typist };
   }
 
-  return { names: typists.map(({ name }) => name), customTypist: isAlone && style ? { ...first, style } : null };
+  return { names: typists.map(({ name }) => name), customTypist: isStyled && style ? { ...first, style } : null };
 };

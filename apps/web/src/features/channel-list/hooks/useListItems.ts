@@ -1,5 +1,5 @@
 import { getOverride, isMuted, isOptInActive, isThread, type Channel } from '@discord/core';
-import { layout } from '@discord/settings';
+import { lists } from '@discord/settings';
 import { useMemo } from 'react';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useListedThreads } from '@/features/channel-list/hooks/useListedThreads';
@@ -57,7 +57,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   const groups = useChannelGroups(guildId);
   const { threads, parentIds } = useListedThreads(guildId, selectedId);
   const settings = useGuildSettings(guildId);
-  const hidesMutedEverywhere = layout.use('hidesMutedChannels');
+  const hidesMutedEverywhere = lists.use('hidesMutedChannels');
   const hidesMuted = hidesMutedEverywhere || (settings?.hide_muted_channels ?? false);
   const shortcuts = useShortcuts(guildId, groups);
   const voiceStates = useVoiceStates(guildId);

@@ -1,6 +1,6 @@
 import { useMemo, type MouseEventHandler, type Ref } from 'react';
 import clsx from 'clsx';
-import { Clickable, FocusRing, Tooltip } from '@discord-mana/components';
+import { Clickable, FocusRing, Tooltip, useDecorations } from '@discord-mana/components';
 import { Emoji } from '../Emoji/Emoji';
 import { CDN_URL, getImageSize, useMessageResolvers, type APIResolvedRole } from '../MessageComponents/resolvers';
 import { useRolesI18n } from './rolesI18n';
@@ -49,8 +49,9 @@ export const useRoleIcon = ({
   size?: number;
 }): RoleIconData | null => {
   const resolvers = useMessageResolvers();
+  const { roleIcons } = useDecorations();
   return useMemo(() => {
-    if (role == null) return null;
+    if (role == null || !roleIcons) return null;
     const guild = guildProp !== undefined ? guildProp : guildId != null ? resolvers.resolveGuild?.(guildId) : null;
     if (!canRoleHaveIcon(guild, role)) return null;
     const src =
@@ -66,7 +67,7 @@ export const useRoleIcon = ({
         : null;
     if (src == null && unicodeEmoji == null) return null;
     return { src, unicodeEmoji, name: role.name, size };
-  }, [role, guildId, guildProp, resolvers, size]);
+  }, [role, guildId, guildProp, resolvers, size, roleIcons]);
 };
 
 export interface RoleIconProps {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import { Tooltip } from '@discord-mana/components';
-import { useRoleGradient, useRoleGradientStops, type RoleColorStrings } from './roleColors';
+import { useRoleGradient, useRoleGradientStops, useShownGradient, type RoleColorStrings } from './roleColors';
 import styles from './RoleDot.module.css';
 
 export interface RoleDotProps {
@@ -20,8 +20,9 @@ export interface RoleDotProps {
   hoverOverride?: boolean;
 }
 
-const RoleDotSvg = ({ color, colors, className, background = true, hoverOverride }: RoleDotProps) => {
+const RoleDotSvg = ({ color, colors: givenColors, className, background = true, hoverOverride }: RoleDotProps) => {
   const [hovered, setHovered] = useState(false);
+  const colors = useShownGradient(givenColors);
   const primary = colors?.primaryColor ?? color;
   const { hasGradient, stops, gradientId, animatedGradientId } = useRoleGradientStops(
     primary,
@@ -99,7 +100,8 @@ export interface RoleCircleProps {
 }
 
 /** A small filled circle in a role's color or gradient (role pills). */
-export const RoleCircle = ({ color, colors, className }: RoleCircleProps) => {
+export const RoleCircle = ({ color, colors: givenColors, className }: RoleCircleProps) => {
+  const colors = useShownGradient(givenColors);
   const { gradientStyle, gradientClassName } = useRoleGradient({ colorStrings: colors, roleStyle: 'dot' });
   if (color == null && colors == null) return null;
   const gradient = colors?.primaryColor != null && colors.secondaryColor != null;

@@ -21,6 +21,7 @@ import {
   getRoleColorString,
   getRoleColorStrings,
   useRoleGradientStops,
+  useShownGradient,
 } from './roleColors';
 import { useRolesI18n } from './rolesI18n';
 import type { APIRole, APIRoleGuild } from './types';
@@ -47,7 +48,7 @@ export const RoleShieldIcon = ({
   className,
   defaultIconClassName,
 }: RoleShieldIconProps) => {
-  const colorStrings = getEnhancedColorStrings(guild?.features, getRoleColorStrings(role));
+  const colorStrings = useShownGradient(getEnhancedColorStrings(guild?.features, getRoleColorStrings(role)));
   const { hasGradient, stops, gradientId } = useRoleGradientStops(
     colorStrings?.primaryColor,
     colorStrings?.secondaryColor,

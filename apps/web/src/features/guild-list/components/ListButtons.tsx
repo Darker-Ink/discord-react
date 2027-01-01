@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { layout } from '@discord/settings';
+import { lists } from '@discord/settings';
 import { CirclePlusIcon, CompassIcon } from 'discord-mana';
 import { openCreateServer } from '@/features/guilds';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
@@ -8,7 +8,7 @@ import { ListButton } from './ListButton';
 
 /** There's no place to discover servers yet. */
 export const ListButtons = () => {
-  const hasDiscoverButton = layout.use('discoverButton');
+  const hasDiscoverButton = lists.use('discoverButton');
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => <AddServerMenu {...props} />);
 

@@ -9,7 +9,14 @@ import {
 } from 'react';
 import chroma from 'chroma-js';
 import clsx from 'clsx';
-import { AccessibilityPreferencesContext, Text, tokens, useToken, type TextVariant } from '@discord-mana/components';
+import {
+  AccessibilityPreferencesContext,
+  Text,
+  tokens,
+  useDecorations,
+  useToken,
+  type TextVariant,
+} from '@discord-mana/components';
 import { createEmojiRegex, useGradientNameParts } from '../Roles/roleColors';
 import {
   DISPLAY_NAME_EFFECT_DEFAULT_COLORS,
@@ -242,6 +249,7 @@ export const UserNameWithEffects = memo(
     const fontClassName = useDisplayNameStylesFont({ displayNameStyles });
     const { reducedMotion } = useContext(AccessibilityPreferencesContext);
     const enabled = useDisplayNameStylesEnabled();
+    const { nameFonts, nameEffects } = useDecorations();
     const backgroundColor = useToken(tokens.colors.BACKGROUND_BASE_LOW).hex();
     const effectId = displayNameStyles?.effectId ?? DisplayNameEffects.SOLID;
     const name = getNodeText(userName);
@@ -273,10 +281,10 @@ export const UserNameWithEffects = memo(
       );
     const style = getEffectStyle(effectId, colors, {
       shouldWrap,
-      fontOpacity: BOLD_FONTS.includes(displayNameStyles.fontId) ? boldFontOpacity : 1,
+      fontOpacity: nameFonts && BOLD_FONTS.includes(displayNameStyles.fontId) ? boldFontOpacity : 1,
       nameLength: name?.length ?? 0,
     });
-    const showEffect = effectDisplayType !== DisplayNameEffectDisplayTypes.PLAIN;
+    const showEffect = nameEffects && effectDisplayType !== DisplayNameEffectDisplayTypes.PLAIN;
     const animated = effectDisplayType === DisplayNameEffectDisplayTypes.ANIMATED && !reducedMotion.enabled;
     const container = (
       <div

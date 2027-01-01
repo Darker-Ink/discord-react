@@ -1,3 +1,4 @@
+import { lists } from '@discord/settings';
 import clsx from 'clsx';
 import styles from './UnreadPill.module.css';
 
@@ -20,18 +21,27 @@ export const UnreadPill = ({
   isDimmed = false,
   isQuiet = false,
   size = 'medium',
-}: UnreadPillProps) => (
-  <span
-    className={clsx(styles.track, size === 'small' && styles.small, isDimmed && styles.dimmed, isQuiet && styles.quiet)}
-    aria-hidden
-  >
+}: UnreadPillProps) => {
+  const hasDots = lists.use('unreadDots');
+
+  return (
     <span
       className={clsx(
-        styles.pill,
-        isUnread && styles.unread,
-        isHovered && styles.hovered,
-        isSelected && styles.selected,
+        styles.track,
+        size === 'small' && styles.small,
+        isDimmed && styles.dimmed,
+        isQuiet && styles.quiet,
       )}
-    />
-  </span>
-);
+      aria-hidden
+    >
+      <span
+        className={clsx(
+          styles.pill,
+          hasDots && isUnread && styles.unread,
+          isHovered && styles.hovered,
+          isSelected && styles.selected,
+        )}
+      />
+    </span>
+  );
+};

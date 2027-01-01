@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo } from 'react';
+import { useDecorations } from '@discord-mana/components';
 import {
   useMessageResolvers,
   type MessageMarkdownContext,
@@ -30,13 +31,14 @@ export const Markdown = ({
   resolvers,
   strings,
   inline,
-  allowJumboEmoji,
+  allowJumboEmoji = true,
   transform,
 }: MarkdownProps) => {
   const contextResolvers = useMessageResolvers();
   const contextStrings = useContext(MarkdownStringsContext);
   const activeResolvers = resolvers ?? contextResolvers;
   const activeStrings = strings ?? contextStrings;
+  const hasJumboEmoji = useDecorations().jumboEmoji && allowJumboEmoji;
   return useMemo(
     () =>
       toReact(content, {
@@ -46,10 +48,10 @@ export const Markdown = ({
         resolvers: activeResolvers,
         strings: activeStrings,
         inline,
-        allowJumboEmoji,
+        allowJumboEmoji: hasJumboEmoji,
         transform,
       }),
-    [content, preset, rules, context, activeResolvers, activeStrings, inline, allowJumboEmoji, transform],
+    [content, preset, rules, context, activeResolvers, activeStrings, inline, hasJumboEmoji, transform],
   );
 };
 

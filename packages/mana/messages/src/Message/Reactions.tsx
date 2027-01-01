@@ -1,6 +1,13 @@
 import { memo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Clickable, isThemeDark, RichTooltipProvider, Tooltip, useThemeContext } from '@discord-mana/components';
+import {
+  Clickable,
+  isThemeDark,
+  RichTooltipProvider,
+  Tooltip,
+  useDecorations,
+  useThemeContext,
+} from '@discord-mana/components';
 import { Emoji, type EmojiSize } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getMessageReactionsId } from './MessageHeader';
@@ -94,7 +101,8 @@ export const Reaction = memo(
     const isBurst = reaction.type === ReactionType.BURST;
     const me = isBurst ? reaction.meBurst : reaction.me;
     const { theme } = useThemeContext();
-    const colors = isBurst
+    const isColored = useDecorations().superReactions && isBurst;
+    const colors = isColored
       ? getSuperReactionColors(reaction.burstColors ?? [], isThemeDark(theme) ? 'dark' : 'light')
       : null;
     const value = isBurst ? reaction.burstCount : reaction.count;
@@ -128,7 +136,7 @@ export const Reaction = memo(
           aria-pressed={me}
         >
           <div
-            className={clsx({ [classes.burstGlow]: isBurst })}
+            className={clsx({ [classes.burstGlow]: isColored })}
             style={colors != null ? { boxShadow: `0 0 16px ${colors.text}` } : undefined}
           />
           <div>

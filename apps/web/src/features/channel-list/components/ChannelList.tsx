@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { layout } from '@discord/settings';
+import { lists } from '@discord/settings';
 import { LiveNotice } from '@/features/events';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { BANNER_HEIGHT, useBannerScroll } from '@/features/channel-list/hooks/useBannerScroll';
@@ -9,7 +9,7 @@ import { GuildHeader } from './GuildHeader';
 
 const GuildSidebar = ({ guildId }: { guildId: string }) => {
   const guild = useGuild(guildId);
-  const hasBanner = layout.use('serverBanners');
+  const hasBanner = lists.use('serverBanners');
   const { headerRef, isScrolledAway, onScroll } = useBannerScroll();
 
   if (!guild) {

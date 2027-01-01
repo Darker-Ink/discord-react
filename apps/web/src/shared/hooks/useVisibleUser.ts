@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { profiles } from '@discord/settings';
+import { names, profiles } from '@discord/settings';
 import type { APIResolvedUser } from 'discord-mana';
 import { getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
 /** What the settings say to show of people. For looking up many of them, use `getVisibleUser` with it. */
 export const useVisibleUserParts = (): VisibleUserParts => {
-  const clanTags = profiles.use('clanTags');
+  const clanTags = names.use('clanTags');
   const avatarDecorations = profiles.use('avatarDecorations');
   const nameplates = profiles.use('nameplates');
 

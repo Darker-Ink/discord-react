@@ -2,39 +2,15 @@ import { t } from '@discord/i18n';
 import { defineSettings } from '@settings/defineSettings';
 import { toggle } from '@settings/definitions';
 
-/** What's around the chat. */
+/** What's around the chat, apart from the lists on the left. */
 export const layout = defineSettings({
   id: 'layout',
   title: t.CLIENT_SETTINGS_LAYOUT,
   settings: {
-    discoverButton: toggle({
-      label: t.CLIENT_SETTING_DISCOVER_BUTTON,
-      description: t.CLIENT_SETTING_DISCOVER_BUTTON_DESCRIPTION,
+    channelTopics: toggle({
+      label: t.CLIENT_SETTING_CHANNEL_TOPICS,
+      description: t.CLIENT_SETTING_CHANNEL_TOPICS_DESCRIPTION,
       default: true,
-    }),
-
-    unreadDirectMessages: toggle({
-      label: t.CLIENT_SETTING_UNREAD_DMS,
-      description: t.CLIENT_SETTING_UNREAD_DMS_DESCRIPTION,
-      default: true,
-    }),
-
-    serverBanners: toggle({
-      label: t.CLIENT_SETTING_SERVER_BANNERS,
-      description: t.CLIENT_SETTING_SERVER_BANNERS_DESCRIPTION,
-      default: true,
-    }),
-
-    memberCount: toggle({
-      label: t.CLIENT_SETTING_MEMBER_COUNT,
-      description: t.CLIENT_SETTING_MEMBER_COUNT_DESCRIPTION,
-      default: false,
-    }),
-
-    hidesMutedChannels: toggle({
-      label: t.HIDE_MUTED_CHANNELS,
-      description: t.CLIENT_SETTING_HIDE_MUTED_CHANNELS_DESCRIPTION,
-      default: false,
     }),
 
     activeNow: toggle({

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import clsx from 'clsx';
+import { useDecorations } from '@discord-mana/components';
 import {
   DisplayNameFonts,
   getDisplayNameStyles,
@@ -69,7 +70,8 @@ export const useDisplayNameStylesFont = ({
   compensateForSafari?: boolean;
 }) => {
   const enabled = useDisplayNameStylesEnabled();
-  if (!enabled || displayNameStyles == null) return '';
+  const { nameFonts } = useDecorations();
+  if (!enabled || !nameFonts || displayNameStyles == null) return '';
   const className = FONT_CLASS_NAMES[displayNameStyles.fontId] ?? '';
   if (className === '') return '';
   return clsx(styles.dnsFont, className, { [styles.safari!]: compensateForSafari && isSafari() });

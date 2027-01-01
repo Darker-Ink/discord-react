@@ -1,6 +1,6 @@
 import { useContext, useMemo } from 'react';
 import clsx from 'clsx';
-import { AccessibilityPreferencesContext, tokens, type RoleStyle } from '@discord-mana/components';
+import { AccessibilityPreferencesContext, tokens, useDecorations, type RoleStyle } from '@discord-mana/components';
 import type { APIResolvedRole } from '../MessageComponents/resolvers';
 import gradientStyles from '../UserProfile/RoleGradient.module.css';
 
@@ -45,6 +45,12 @@ export const getEnhancedColorStrings = (
   colorStrings.secondaryColor != null
     ? colorStrings
     : null;
+
+/** A role's gradient, unless gradients are left out. */
+export const useShownGradient = (colorStrings: RoleColorStrings | null | undefined) => {
+  const { roleGradients } = useDecorations();
+  return roleGradients ? colorStrings : null;
+};
 
 /** The `<stop>`s of a gradient between two or three colors, and the ids of its static and animated SVG gradients. */
 export const useRoleGradientStops = (

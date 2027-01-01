@@ -1,4 +1,5 @@
 import { isBlockedOrIgnored, TYPING_DURATION, type Channel } from '@discord/core';
+import { typing as typingSettings } from '@discord/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useNow } from '@/shared/hooks/useNow';
@@ -15,9 +16,14 @@ export interface Typist {
 export const useTypists = ({ id, guild_id: guildId }: Channel): Typist[] => {
   const starts = useClientStore('typing', ({ typing }) => typing[id] ?? NOBODY);
   const currentUserId = useCurrentUser()?.id;
+  const areShown = typingSettings.use('showsOthers');
   const now = useNow(Math.max(0, ...Object.values(starts)) + TYPING_DURATION);
 
   const userIds = useClientStore('relationships', (state) => {
+    if (!areShown) {
+      return [];
+    }
+
     return Object.keys(starts).filter((userId) => {
       const isActive = now - starts[userId] < TYPING_DURATION;
 
