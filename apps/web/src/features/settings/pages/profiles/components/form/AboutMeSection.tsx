@@ -43,6 +43,7 @@ export const AboutMeSection = ({ form, error, isNitro, isDisabled, placeholder }
         value={draft.bio ?? saved.bio}
         placeholder={placeholder}
         maxCharacterCount={MaxLength.AboutMe}
+        showRemainingCharsAfterCount={MaxLength.AboutMe}
         emojiPickerProps={emojiPicker}
         resolvers={resolvers}
         onChange={(bio) => change({ bio })}

@@ -709,6 +709,7 @@ export default defineMessages({
   USER_SETTINGS_ACCOUNT_REVEAL_PHONE_A11Y_LABEL: 'Reveal phone number',
   USER_SETTINGS_ADD_EMAIL_CLAIM: 'Add an email to claim your account.',
   USER_SETTINGS_ADD_PROFILE_WIDGETS: 'Add Widgets',
+  USER_SETTINGS_ADD_STATUS: 'Add Status',
   USER_SETTINGS_AGE_CONFIRMATION_NOTICE:
     'We must confirm you are an adult to change some settings. $[Learn more](hook)',
   USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT: 'Compact',

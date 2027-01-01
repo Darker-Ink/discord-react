@@ -13,6 +13,7 @@ import { useMemo } from 'react';
 import { ProfileContexts } from '@/features/user-profile';
 import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
 import { getShownAvatarURL, type ShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
+import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { PreviewAvatar } from './PreviewAvatar';
 import { PreviewBanner } from './PreviewBanner';
 import { PreviewStatus } from './PreviewStatus';
@@ -27,6 +28,7 @@ interface ProfilePreviewProps {
 
 /** The small profile as it would be after saving. Its banner and avatar can be changed right on it. */
 export const ProfilePreview = ({ form, shown: { user, member, displayProfile } }: ProfilePreviewProps) => {
+  const hasNitro = useNitroFeature('profileCustomization');
   const avatarSrc = getShownAvatarURL(form, AVATAR_SIZE);
 
   return (
@@ -37,6 +39,7 @@ export const ProfilePreview = ({ form, shown: { user, member, displayProfile } }
           displayProfile={displayProfile}
           avatarSrc={avatarSrc}
           themeType="POPOUT"
+          forceShowPremium={hasNitro}
           className={styles.profile}
         >
           <div className={styles.header}>

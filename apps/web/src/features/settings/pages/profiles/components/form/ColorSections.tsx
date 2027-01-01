@@ -35,7 +35,7 @@ export const ThemeSection = ({ form, isDisabled, inheritedColors }: ThemeSection
   const { draft, saved, guildId, change } = form;
   const suggested = useAvatarColors(form);
   const own = draft.themeColors === undefined ? saved.themeColors : draft.themeColors;
-  const [primary, accent] = own ?? inheritedColors ?? [hex2int(suggested[0]), hex2int(suggested[1] ?? suggested[0])];
+  const [primary, accent] = own ?? inheritedColors ?? [hex2int(suggested[0]), hex2int(suggested[1])];
 
   return (
     <ProfileSection title={intl.string(t.USER_SETTINGS_PROFILE_THEME)} isNitro isDisabled={isDisabled}>

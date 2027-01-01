@@ -24,7 +24,8 @@ export const PreviewStatus = ({ user }: { user: APIProfileUser }) => {
     />
   ) : (
     <AddCustomStatusBubble
-      prompt={intl.string(t.CUSTOM_STATUS_PROMPT_ADD_STATUS)}
+      isPlain
+      prompt={intl.string(t.USER_SETTINGS_ADD_STATUS)}
       label={intl.string(t.CUSTOM_STATUS_ADD_CUSTOM_STATUS_A11Y_LABEL)}
       onClick={() => openCustomStatus()}
     />

@@ -354,15 +354,17 @@ export interface AddCustomStatusBubbleProps {
   prompt: string;
   /** What the bubble does ("Add custom status"). */
   label: string;
+  /** The prompt only says what the bubble does, so it isn't slanted. */
+  isPlain?: boolean;
   onClick?: () => void;
 }
 
 /** The bubble on the viewer's own profile while they have no custom status. */
-export const AddCustomStatusBubble = ({ prompt, label, onClick }: AddCustomStatusBubbleProps) => {
+export const AddCustomStatusBubble = ({ prompt, label, isPlain = false, onClick }: AddCustomStatusBubbleProps) => {
   const content = (
     <>
       <CirclePlusIcon size="xs" className={styles.addStatusIcon} />
-      <Text variant="body-sm/normal" className={clsx(styles.addStatusPrompt, styles.italicPrompt)}>
+      <Text variant="body-sm/normal" className={clsx(styles.addStatusPrompt, !isPlain && styles.italicPrompt)}>
         {prompt}
       </Text>
     </>

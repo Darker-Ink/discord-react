@@ -23,7 +23,6 @@
 }
 
 .header {
-  position: relative;
   z-index: 2;
   flex-shrink: 0;
   min-height: calc(var(--custom-user-profile-banner-height) + 45px);
