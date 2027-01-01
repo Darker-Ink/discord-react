@@ -347,7 +347,7 @@ const LINUX: KeyCodes = {
 };
 
 const MOUSE: Record<string, KeyCodes> = {
-  win32: { mouse2: 3, mouse4: 4, mouse5: 5 },
+  win32: { mouse2: 2, mouse4: 3, mouse5: 4 },
   darwin: { mouse2: 3, mouse4: 4, mouse5: 5 },
   linux: { mouse2: 2, mouse4: 8, mouse5: 9 },
 };

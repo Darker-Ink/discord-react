@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { setTimeout as wait } from 'node:timers/promises';
 
 /** V, the middle button and the two at the side of a mouse, each down and up. */
 const WINDOWS_SCRIPT = `
@@ -16,7 +17,7 @@ const WINDOWS_SCRIPT = `
 `;
 
 /** What the page needs to hear them. */
-export const LISTEN = `
+const LISTEN = `
   window.heard = [];
   window.desktop.shortcuts.onChange((id, isPressed) => window.heard.push(id + (isPressed ? ' down' : ' up')));
   window.desktop.shortcuts.set(
@@ -24,9 +25,14 @@ export const LISTEN = `
   );
 `;
 
-/** Presses them like a user does. Only on Windows. */
-export const pressKeys = () => {
-  if (process.platform === 'win32') {
-    execFileSync('powershell', ['-NoProfile', '-Command', WINDOWS_SCRIPT], { stdio: 'inherit' });
+/** Presses them like a user does, and says what the page heard. Only on Windows. */
+export const pressKeys = async (evaluate) => {
+  if (process.platform !== 'win32') {
+    return;
   }
+
+  await evaluate(LISTEN);
+  execFileSync('powershell', ['-NoProfile', '-Command', WINDOWS_SCRIPT], { stdio: 'inherit' });
+  await wait(1000);
+  console.log('heard:', await evaluate('window.heard.join()'));
 };
