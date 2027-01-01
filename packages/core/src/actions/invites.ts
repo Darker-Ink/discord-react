@@ -140,6 +140,9 @@ export const createInviteActions = (context: ActionContext) => {
     /** All of a channel, for people who manage it. */
     getForChannel: (channelId: string) => rest.get<ManagedInvite[]>(Routes.channels.invites(channelId)),
 
+    /** All of a server, for people who manage it. */
+    getForGuild: (guildId: string) => rest.get<ManagedInvite[]>(Routes.guilds.invites(guildId)),
+
     revoke: async (code: string, guildId?: string) => {
       await rest.delete(Routes.invites.root(code));
       dispatcher.dispatch('INVITE_REVOKED', { code, guildId });

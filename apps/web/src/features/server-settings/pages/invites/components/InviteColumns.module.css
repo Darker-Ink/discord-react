@@ -1,0 +1,16 @@
+.inviter {
+  flex: 4 1 0;
+}
+
+.code {
+  flex: 3 1 0;
+}
+
+.uses {
+  flex: 1 1 0;
+}
+
+.expires,
+.roles {
+  flex: 2 1 0;
+}

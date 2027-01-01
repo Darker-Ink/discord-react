@@ -1,0 +1,19 @@
+/* Its background is wider than the row, so that what's in it stays in line with the header. */
+.row {
+  position: relative;
+}
+
+.row::before {
+  position: absolute;
+  content: '';
+  background: var(--interactive-background-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  inset: 0 -20px -1px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.row:is(:hover, :focus-within)::before {
+  opacity: 1;
+}

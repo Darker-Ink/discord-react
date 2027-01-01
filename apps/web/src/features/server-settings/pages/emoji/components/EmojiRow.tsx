@@ -5,6 +5,7 @@ import { clsx } from 'clsx';
 import { EditableText, IconButton, PencilIcon, Tooltip, TrashIcon } from 'discord-mana';
 import { useState } from 'react';
 import { AuthorCell } from '@/features/server-settings/components/expressions/AuthorCell';
+import hoverStyles from '@/features/server-settings/components/HoverRow.module.css';
 import { deleteEmoji } from '@/features/server-settings/lib/deleteEmoji';
 import { fixEmojiName } from '@/features/server-settings/lib/emojiImage';
 import { getEmojiServers } from '@/features/server-settings/lib/emojiServers';
@@ -98,7 +99,7 @@ export const EmojiRow = ({ guildId, emoji, canManage, isNew }: EmojiRowProps) =>
   };
 
   return (
-    <div className={styles.row} role="row">
+    <div className={clsx(hoverStyles.row, styles.row)} role="row">
       <div className={styles.imageColumn}>
         <Tooltip text={available ? null : intl.string(t.EMOJI_DISABLED_PREMIUM_TIER_LOST)}>
           <animated.div style={{ scale, opacity }}>

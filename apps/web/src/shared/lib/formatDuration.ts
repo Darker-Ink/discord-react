@@ -33,3 +33,10 @@ export const getCountdownParts = (total: number) => {
 
   return parts.map(({ value, unit }) => ({ value: pad(value), unit: intl.string(unit) }));
 };
+
+/** Like `23:59:04`, or `06:23:59:04` with days in front. */
+export const formatCountdown = (total: number) => {
+  return getCountdownParts(total)
+    .map(({ value }) => value)
+    .join(':');
+};

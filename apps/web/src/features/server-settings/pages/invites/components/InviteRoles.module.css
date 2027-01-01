@@ -1,0 +1,21 @@
+.roles {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.first {
+  height: 24px;
+  margin: 0;
+}
+
+.others {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--background-base-lower);
+  border-radius: var(--radius-xs);
+}

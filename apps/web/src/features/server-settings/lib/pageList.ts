@@ -97,6 +97,13 @@ export const canOpenPage = (key: ServerPageKey, guild: Guild, canAny: (...permis
 };
 
 /** The others don't show yet. Their content is in `pages.ts`. */
-const BUILT: ReadonlySet<ServerPageKey> = new Set(['profile', 'engagement', 'emoji', 'stickers', 'soundboard']);
+const BUILT: ReadonlySet<ServerPageKey> = new Set([
+  'profile',
+  'engagement',
+  'emoji',
+  'stickers',
+  'soundboard',
+  'invites',
+]);
 
 export const isPageBuilt = (key: ServerPageKey) => BUILT.has(key);
