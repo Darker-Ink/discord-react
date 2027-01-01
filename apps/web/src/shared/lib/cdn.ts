@@ -26,11 +26,6 @@ export const getImageURL = (path: string, hash: string, options: ImageOptions) =
   return `${cdn}/${path}/${hash}.webp?size=${size}${animated}${ratio}`;
 };
 
-/** One of Discord's own illustrations. */
-export const getArtworkURL = (hash: string, extension: 'svg' | 'png' = 'svg') => {
-  return `${cdn}/assets/content/${hash}.${extension}`;
-};
-
 export const getSoundURL = (id: string) => `${cdn}/soundboard-sounds/${id}`;
 
 export const getEmojiURL = ({ id, animated }: { id: string | null; animated: boolean }) => {

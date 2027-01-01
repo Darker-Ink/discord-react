@@ -38,7 +38,7 @@ import {
   UserMinusIcon,
   VoiceNormalIcon,
 } from '@discord-mana/icons';
-import { AUTOMOD_AVATAR, LEADERBOARD_CROWN_URLS, SYSTEM_MESSAGE_ICONS } from '@discord-mana/icons/artwork';
+import { AUTOMOD_AVATAR, LEADERBOARD_TROPHIES, SYSTEM_MESSAGE_ICONS } from '@discord-mana/icons/artwork';
 import { useMessageActions } from '../MessageComponents/MessageActions';
 import {
   createResolver,
@@ -1224,7 +1224,7 @@ const LeaderboardStats = { HOURS_PLAYED: 1, DAYS_PLAYED: 2, UNIQUE_GAMES_PLAYED:
 const MusicEvents = { TOP_SONG_CHANGED: 1, TOP_ARTIST_CHANGED: 2, TOP_LISTENER_CHANGED: 3 } as const;
 
 // The crown after the winner of a finished competition.
-const CROWN_SRC_SET = `${LEADERBOARD_CROWN_URLS[1]} 1x, ${LEADERBOARD_CROWN_URLS[2]} 2x, ${LEADERBOARD_CROWN_URLS[3]} 3x`;
+const CROWN_SRC_SET = `${LEADERBOARD_TROPHIES[1]} 1x, ${LEADERBOARD_TROPHIES[2]} 2x, ${LEADERBOARD_TROPHIES[3]} 3x`;
 
 const LEADERBOARD_MESSAGES = {
   [LeaderboardEvents.COMPETITION_ENDED]: {
@@ -1286,7 +1286,7 @@ const GuildSpaceLeaderboard = (props: RendererProps) => {
             <span className={headerStyles.roleIcon}>
               <img
                 style={{ width: 16, height: 16 }}
-                src={LEADERBOARD_CROWN_URLS[1]}
+                src={LEADERBOARD_TROPHIES[1]}
                 srcSet={CROWN_SRC_SET}
                 className={illustrationStyles.contain}
                 alt=""

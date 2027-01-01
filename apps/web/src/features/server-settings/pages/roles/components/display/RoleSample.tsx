@@ -2,12 +2,10 @@ import type { Guild, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { getDefaultRoleIconURL, Message, type APIMessage, type MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
+import wumpusAvatar from '@/shared/assets/wumpus-avatar.png';
 import darkIcon from '@/features/server-settings/assets/role-icon-sample-dark.svg';
 import lightIcon from '@/features/server-settings/assets/role-icon-sample-light.svg';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
-import { getArtworkURL } from '@/shared/lib/cdn';
-
-const AVATAR = getArtworkURL('2532e8cd0600ccfbc61ff81c21959bde90a6645d0e71644a92f6cde5bfc48439', 'png');
 
 /** Stands for the icon of a role without one. */
 const NO_ICON = 'sample';
@@ -53,7 +51,7 @@ export const RoleSample = ({ guild, role, isLight, hasGradient }: RoleSampleProp
       ...base,
       resolveRole: () => shown,
       resolveGuild: () => ({ id: guild.id, name: guild.name, features, roles: [shown] }),
-      getAvatarURL: () => AVATAR,
+      getAvatarURL: () => wumpusAvatar,
 
       getRoleIconURL: (icon, size) => {
         return icon.icon === NO_ICON ? (isLight ? lightIcon : darkIcon) : getDefaultRoleIconURL(icon, size);

@@ -1,12 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import { Message, renderMessageMarkdown, type APIMessage } from 'discord-mana';
 import { Fragment, type ReactNode } from 'react';
-import { getArtworkURL } from '@/shared/lib/cdn';
+import wumpusAvatar from '@/shared/assets/wumpus-avatar.png';
 import styles from './DemoMessages.module.css';
 
-const WUMPUS_AVATAR = getArtworkURL('2532e8cd0600ccfbc61ff81c21959bde90a6645d0e71644a92f6cde5bfc48439', 'png');
-
-const RESOLVERS = { getAvatarURL: () => WUMPUS_AVATAR };
+const RESOLVERS = { getAvatarURL: () => wumpusAvatar };
 
 const createMessage = (id: string, content: string) =>
   ({

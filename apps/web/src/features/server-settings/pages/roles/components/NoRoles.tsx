@@ -1,10 +1,8 @@
 import type { Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, Divider, EveryoneRoleRow, Heading, Text } from 'discord-mana';
-import { getArtworkURL } from '@/shared/lib/cdn';
+import roleCards from '@/features/server-settings/assets/role-cards.svg';
 import styles from './NoRoles.module.css';
-
-const ILLUSTRATION = getArtworkURL('b79820f6ba221c996b84565cae31b15b94dc23c5449e50f978369d2d82ac6355');
 
 interface NoRolesProps {
   guild: Guild;
@@ -19,7 +17,7 @@ export const NoRoles = ({ guild, onOpenEveryone, isCreating, onCreate }: NoRoles
     <Heading variant="heading-lg/semibold">{intl.string(t.ROLES)}</Heading>
 
     <div className={styles.intro}>
-      <img src={ILLUSTRATION} alt="" width={288} height={192} className={styles.illustration} />
+      <img src={roleCards} alt="" width={288} height={192} className={styles.illustration} />
       <Heading variant="heading-xl/semibold">{intl.string(t.ROLE_OVERVIEW_EMPTY_SUBHEADER)}</Heading>
 
       <Text variant="body-md/normal" color="text-default" className={styles.description}>

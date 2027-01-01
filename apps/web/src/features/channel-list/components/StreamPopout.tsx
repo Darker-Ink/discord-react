@@ -10,6 +10,7 @@ import {
   Text,
   UserNameWithEffects,
 } from 'discord-mana';
+import previewMissing from '@/features/channel-list/assets/stream-preview-missing.svg';
 import { useStreamPreview } from '@/features/call';
 import { useWatchAction } from '@/features/channel-list/hooks/useWatchAction';
 import { watchStream } from '@/features/voice';
@@ -17,11 +18,8 @@ import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useMember } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
-import { getArtworkURL } from '@/shared/lib/cdn';
 import { getDisplayName } from '@/shared/lib/names';
 import styles from './StreamPopout.module.css';
-
-const NO_PREVIEW_ARTWORK = 'aae89003d59a1869c482689e003df70cfe75daa25051f38cd884b9c93d44ac63';
 
 export interface StreamPopoutProps {
   channel: Channel;
@@ -73,7 +71,7 @@ export const StreamPopout = ({ channel, guildId, user, onHoverChange, onClose }:
             <img className={styles.picture} src={picture} alt="" draggable={false} />
           ) : (
             <div className={styles.noPicture}>
-              <img src={getArtworkURL(NO_PREVIEW_ARTWORK)} alt="" draggable={false} />
+              <img src={previewMissing} alt="" draggable={false} />
               <Text variant="body-sm/normal">{intl.string(t.STREAM_NO_PREVIEW)}</Text>
             </div>
           )}

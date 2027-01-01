@@ -9,7 +9,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import { Clickable, FocusRing, Text } from '@discord-mana/components';
-import { IMAGE_ERROR_ILLUSTRATION_URL } from '@discord-mana/icons/artwork';
+import { IMAGE_ERROR_ILLUSTRATION } from '@discord-mana/icons/artwork';
 import { ImageReadyState, MediaLayoutType } from '../constants';
 import { useMediaContext } from '../MediaContext';
 import { fit, type Dimensions } from '../sizing';
@@ -110,7 +110,7 @@ const getWrapperStyle = (
 const ImageErrorIllustration = ({ alt }: { alt: string }) => (
   <img
     style={{ width: 'auto', height: 'auto', aspectRatio: '288 / 162' }}
-    src={IMAGE_ERROR_ILLUSTRATION_URL}
+    src={IMAGE_ERROR_ILLUSTRATION}
     className={illustrationStyles.contain}
     alt={alt}
     role="img"

@@ -16,20 +16,20 @@ import {
 } from 'discord-mana';
 import { useState } from 'react';
 import { UserFlags } from 'discord-api-types/v10';
+import magnifyingGlass from '@/features/server-settings/assets/magnifying-glass.svg';
 import noMatchDark from '@/features/server-settings/pages/integrations/assets/no-match-dark.svg';
 import noMatchLight from '@/features/server-settings/pages/integrations/assets/no-match-light.svg';
 import { useAppsWithCommands } from '@/features/server-settings/pages/integrations/hooks/useAppsWithCommands';
 import { hasBot, hasCommandsScope } from '@/features/server-settings/pages/integrations/lib/groupIntegrations';
 import type { AppIntegration } from '@/features/server-settings/pages/integrations/lib/groupIntegrations';
 import { openSection } from '@/features/server-settings/pages/integrations/lib/integrationsView';
-import { getArtworkURL, getAppIconURL } from '@/shared/lib/cdn';
+import { getAppIconURL } from '@/shared/lib/cdn';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { getUserTag } from '@/shared/lib/names';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { IntegrationRow } from './IntegrationRow';
 import styles from './Overview.module.css';
 
-const NO_APPS_PICTURE = '21f7110f79ffef19fffd9358370afbf23891b43abf872f3c8e77ccc59807b058';
 const MIN_APPS_TO_SEARCH = 5;
 
 const matches = ({ app }: AppIntegration, query: string) => {
@@ -69,7 +69,7 @@ const Features = ({ app, hasCommands }: { app: AppIntegration; hasCommands: bool
 const NoApps = () => (
   <Card className={styles.empty}>
     <div className={styles.noApps}>
-      <img src={getArtworkURL(NO_APPS_PICTURE)} alt="" height={140} aria-hidden className={styles.noAppsPicture} />
+      <img src={magnifyingGlass} alt="" height={140} aria-hidden className={styles.noAppsPicture} />
 
       <Heading variant="heading-xl/semibold" color="text-default">
         {intl.string(t.INTEGRATIONS_OVERVIEW_NO_APPLICATIONS)}

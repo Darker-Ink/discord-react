@@ -1,5 +1,5 @@
-// Discord's artwork other than its icon set: images as URLs of files that ship with this package, the generated
-// server tag badges, and the URLs of artwork the client loads from its CDN.
+// Discord's artwork other than its icon set: URLs of files that ship with this package, and the generated server
+// tag badges.
 export { DEFAULT_AVATARS, PROVISIONAL_AVATARS } from './avatars';
 export { CONNECTED_ACCOUNT_ICONS, getDefaultConnectedAccountIconURL } from './connectionIcons';
 export { FILE_ICONS } from './fileIcons';
@@ -10,6 +10,8 @@ export {
   EXPRESSION_PICKER_IMAGE_LOADING,
   GIF_TAG,
   GUILD_OFFICIAL_MESSAGE_DITHER,
+  IMAGE_ERROR_ILLUSTRATION,
+  LEADERBOARD_TROPHIES,
   SEARCH_EMPTY_STATE,
 } from './images';
 export { AUTOMOD_AVATAR, SYSTEM_MESSAGE_ICONS, WELCOME_CARD_BACKGROUND } from './systemMessage';
@@ -25,4 +27,4 @@ export {
   type GuildTagBadgeTintSlot,
 } from './guildTagBadges';
 export { DISPLAY_NAME_FONTS } from './displayNameFonts';
-export { IMAGE_ERROR_ILLUSTRATION_URL, LEADERBOARD_CROWN_URLS, RIVE_ANIMATION_URLS } from './cdn';
+export { RIVE_ANIMATION_URLS } from './animations';

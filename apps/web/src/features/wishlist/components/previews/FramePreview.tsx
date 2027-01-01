@@ -1,10 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { getProfileFrameStyle, ProfileFrame, type APIProfileFrame, type APIProfileFrameLayer } from 'discord-mana';
-import { getArtworkURL } from '@/shared/lib/cdn';
+import profileSample from '@/features/wishlist/assets/profile-sample-small.png';
 import styles from './FramePreview.module.css';
-
-const SAMPLE_PROFILE = 'a859611882903f1102a796c08c68278917821af3e87eb9191df74bf78426971d';
 
 const isBehind = ({ order, responsive }: APIProfileFrameLayer) => order === 'back' && !responsive;
 const isInFront = ({ order, responsive }: APIProfileFrameLayer) => order === 'front' && !responsive;
@@ -28,7 +26,7 @@ export const FramePreview = ({ frame }: { frame: APIProfileFrame }) => {
         </div>
 
         <div className={styles.profile}>
-          <img className={styles.sample} src={getArtworkURL(SAMPLE_PROFILE, 'png')} alt="" draggable={false} />
+          <img className={styles.sample} src={profileSample} alt="" draggable={false} />
           <ProfileFrame frame={frame} filterLayer={isInFront} isPreview />
         </div>
       </div>

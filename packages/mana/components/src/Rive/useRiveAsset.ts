@@ -12,16 +12,6 @@ export type RiveAssetState =
 
 const LOADING: RiveAssetState = { status: RiveAssetStatus.Loading, buffer: null };
 
-let resolveAssetUrl = (url: string) => url;
-
-/**
- * Rive files load from the URLs Discord uses (cdn.discordapp.com). Apps that host their own copies
- * (that CDN only allows CORS from discord.com) can map each URL to theirs. Call it before rendering.
- */
-export const setRiveAssetUrlResolver = (resolver: (url: string) => string) => {
-  resolveAssetUrl = resolver;
-};
-
 const assetCache = new Map<string, RiveAssetState>();
 let overrideCache: Record<string, ArrayBuffer> = {};
 const listeners = new Set<() => void>();
@@ -103,7 +93,7 @@ export const useRiveAsset = (src: string | ArrayBuffer | null | undefined): Rive
 
   useEffect(() => {
     if (key == null || override != null || isBuffer || assetCache.has(key)) return;
-    const file = new RiveFile({ src: resolveAssetUrl(key) });
+    const file = new RiveFile({ src: key });
     runWhenIdle(() => {
       // A failed download is reported through LoadError below.
       file.init().catch(() => {});

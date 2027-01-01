@@ -30,7 +30,6 @@ export {
 export {
   RiveAssetStatus,
   setRiveAssetOverride,
-  setRiveAssetUrlResolver,
   useHasRiveAssetOverride,
   useRiveAsset,
   useRiveAssetOverride,

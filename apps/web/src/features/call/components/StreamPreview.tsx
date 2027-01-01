@@ -1,10 +1,8 @@
 import type { CallStream } from '@discord/core';
 import clsx from 'clsx';
+import previewLoading from '@/features/call/assets/stream-preview-loading.svg';
 import { useStreamPreview } from '@/features/call/hooks/useStreamPreview';
-import { getArtworkURL } from '@/shared/lib/cdn';
 import styles from './StreamPreview.module.css';
-
-const FALLBACK_ARTWORK = '7f91e02f291cb7fc2672f07bee633c6d72c06a898cd751e57448b3609e91fa8c';
 
 interface StreamPreviewProps {
   stream: CallStream;
@@ -27,7 +25,7 @@ export const StreamPreview = ({ stream: { id }, isFaint = false, hasFallback = t
   return (
     <img
       className={clsx(styles.preview, !url && styles.fallback, url && isFaint && styles.faint)}
-      src={url ?? getArtworkURL(FALLBACK_ARTWORK)}
+      src={url ?? previewLoading}
       alt=""
       draggable={false}
     />

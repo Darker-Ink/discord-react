@@ -25,3 +25,13 @@ export const SEARCH_EMPTY_STATE = {
   light: new URL('../assets/empty-state/no-results-light.svg', import.meta.url).href,
   dark: new URL('../assets/empty-state/no-results-dark.svg', import.meta.url).href,
 };
+
+/** In place of an image that failed to load. */
+export const IMAGE_ERROR_ILLUSTRATION = new URL('../assets/media/broken-boxes.svg', import.meta.url).href;
+
+/** After the winner of a finished leaderboard competition, at 1x, 2x and 3x. */
+export const LEADERBOARD_TROPHIES = {
+  1: new URL('../assets/system-message/trophy.png', import.meta.url).href,
+  2: new URL('../assets/system-message/trophy@2x.png', import.meta.url).href,
+  3: new URL('../assets/system-message/trophy@3x.png', import.meta.url).href,
+};
