@@ -1,3 +1,4 @@
+import type { History } from '@discord/core';
 import type { HistoryLoader } from '@/features/messages/hooks/useHistory';
 import type { ScrollElements } from './createScrollElements';
 
@@ -9,6 +10,9 @@ const MIN_PAGE_HEIGHT = 100;
 
 /** Loads more messages when the end of the loaded ones comes close. */
 export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoader) => {
+  /** What's on the screen. When something newer comes, it's too early to tell what's missing. */
+  let shown: History | null = null;
+
   /** Of everything that scrolls, when a page was requested. */
   let heightBefore: number | null = null;
 
@@ -21,7 +25,7 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
   const loadIfNeeded = () => {
     const state = elements.scroller?.getScrollerState();
 
-    if (!state || waitsForUser || isDragging) {
+    if (!state || waitsForUser || isDragging || shown !== loader.getHistory()) {
       return;
     }
 
@@ -40,8 +44,14 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
   return {
     loadIfNeeded,
 
-    /** Call it when a page is on the screen. */
-    handlePage: () => {
+    /** Call it when the messages are on the screen. */
+    handleRender: (history: History) => {
+      shown = history;
+
+      if (history.isLoading) {
+        return;
+      }
+
       const height = elements.scroller?.getScrollerState().scrollHeight ?? 0;
 
       if (heightBefore !== null) {

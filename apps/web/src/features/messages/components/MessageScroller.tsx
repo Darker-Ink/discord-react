@@ -1,7 +1,13 @@
 import type { Channel, History } from '@discord/core';
 import clsx from 'clsx';
-import { AdvancedScrollerAuto, getListContainerProps, ListNavigatorProvider } from 'discord-mana';
+import {
+  AdvancedScrollerAuto,
+  getListContainerProps,
+  ListNavigatorProvider,
+  MessageDisplayCompactContext,
+} from 'discord-mana';
 import type { ReactNode } from 'react';
+import { useIsMessageDisplayCompact } from '@/shared/hooks/useIsMessageDisplayCompact';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import { useHasStatus } from '@/features/composer';
 import { useMessageNavigator } from '@/features/messages/hooks/useMessageNavigator';
@@ -42,6 +48,7 @@ export const MessageScroller = ({
   const { navigator, setScroller } = useMessageNavigator({ channelId: channel.id, hasMoreAfter, scroller });
   const { ref: _, ...listProps } = getListContainerProps(navigator);
   const groupSpacing = useMessageGroupSpacing();
+  const isCompact = useIsMessageDisplayCompact();
   const hasNothing = !isLoaded && messages.length === 0;
   const fade = getBottomFade({ hasStatus: useHasStatus(channel), isAtEnd });
   const isEmpty = isLoaded && messages.length === 0;
@@ -56,22 +63,24 @@ export const MessageScroller = ({
         tabIndex={-1}
         onScroll={onScroll}
       >
-        <div ref={content} className={clsx(styles.content, isEmpty && styles.empty)}>
-          <div className={styles.messages}>
-            {hasMoreBefore || hasNothing ? (
-              <HistoryPlaceholder ref={topPlaceholder} />
-            ) : (
-              <ChannelStart channel={channel} />
-            )}
+        <MessageDisplayCompactContext.Provider value={isCompact}>
+          <div ref={content} className={clsx(styles.content, isEmpty && styles.empty)}>
+            <div className={styles.messages}>
+              {hasMoreBefore || hasNothing ? (
+                <HistoryPlaceholder ref={topPlaceholder} />
+              ) : (
+                <ChannelStart channel={channel} />
+              )}
 
-            <ol {...listProps} ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>
-              {children}
-            </ol>
+              <ol {...listProps} ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>
+                {children}
+              </ol>
 
-            <WaveButton channel={channel} history={history} />
-            {hasMoreAfter && <HistoryPlaceholder ref={bottomPlaceholder} />}
+              <WaveButton channel={channel} history={history} />
+              {hasMoreAfter && <HistoryPlaceholder ref={bottomPlaceholder} />}
+            </div>
           </div>
-        </div>
+        </MessageDisplayCompactContext.Provider>
       </AdvancedScrollerAuto>
 
       <div className={fade.overlay} />

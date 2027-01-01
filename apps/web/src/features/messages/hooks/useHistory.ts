@@ -18,6 +18,9 @@ const createLoader = (channelId: string) => {
   const canContinue = ({ isLoaded, isLoading, hasFailed }: History) => isLoaded && !isLoading && !hasFailed;
 
   return {
+    /** As it is now, which can be newer than what was rendered. */
+    getHistory: () => getHistory(channelId),
+
     loadLatest: () => load('latest'),
     loadAround: (messageId: string) => load('around', messageId),
 

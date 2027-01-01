@@ -105,8 +105,10 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   /** Keeps the list short. Nothing close to what's in view is taken out, so nothing moves. */
   const trim = () => {
     const current = keeper.getView();
+    const isRendered = loader.getHistory() === history;
+    const hasTooMany = history.messages.length > MAX_SHOWN;
 
-    if (!current || history.isLoading || history.messages.length <= MAX_SHOWN || keeper.isAnimating()) {
+    if (!current || !isRendered || !hasTooMany || history.isLoading || keeper.isAnimating()) {
       return;
     }
 
@@ -214,10 +216,6 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
     const isSameStart = history.messages.at(0)?.id === previous.messages.at(0)?.id;
     const isSameEnd = !previous.hasMoreAfter || history.messages.at(-1)?.id === previous.messages.at(-1)?.id;
 
-    if (!history.isLoading) {
-      pages.handlePage();
-    }
-
     restore(!isSameStart || !isSameEnd);
   };
 
@@ -242,6 +240,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
       handleNewPage();
     }
 
+    pages.handleRender(history);
     shown.current = history;
 
     trim();
@@ -288,14 +287,14 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   /** To the newest message, also when it isn't loaded. */
   const goToEnd = useCallback(
     (isAnimated: boolean) => {
-      if (client.stores.messages.getState().histories[channelId]?.hasMoreAfter) {
+      if (loader.getHistory().hasMoreAfter) {
         goingToEnd.current = 'requested';
         loader.loadLatest();
       } else {
         keeper.scrollToEnd(isAnimated && !reducedMotion.enabled);
       }
     },
-    [keeper, loader, channelId, reducedMotion.enabled],
+    [keeper, loader, reducedMotion.enabled],
   );
 
   // What the user sends is always in view.
