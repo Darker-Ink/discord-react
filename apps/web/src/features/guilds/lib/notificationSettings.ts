@@ -68,8 +68,8 @@ export const toNotificationSettings = (
         { ...override, mute_config: toMuteConfig(mute) },
       ]),
     ),
-    
-mute_config: toMuteConfig(own.mute_config),
+
+    mute_config: toMuteConfig(own.mute_config),
   };
 };
 
