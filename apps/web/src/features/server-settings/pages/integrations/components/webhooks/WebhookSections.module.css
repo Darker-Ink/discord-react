@@ -1,0 +1,20 @@
+.divider {
+  margin: 32px 0;
+}
+
+.create {
+  margin-bottom: 24px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.picture {
+  width: 272px;
+  height: 145px;
+  margin-block: 32px 12px;
+}

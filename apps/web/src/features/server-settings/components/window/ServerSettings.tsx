@@ -6,6 +6,7 @@ import { closeLayer, SettingsLayer } from '@/features/settings';
 import { OpenGuildContext } from '@/features/server-settings/hooks/useOpenGuild';
 import { ViewedRolesBar } from '@/features/server-settings/components/viewed-roles/ViewedRolesBar';
 import { useServerPages } from '@/features/server-settings/hooks/useServerPages';
+import { goToPage } from '@/features/server-settings/lib/goToPage';
 import type { ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { resetDrafts } from '@/features/server-settings/lib/pages';
 import { serverSettingsStore } from '@/features/server-settings/lib/serverSettingsStore';
@@ -40,7 +41,7 @@ const ServerSettingsWindow = ({ guild }: { guild: Guild }) => {
         title={guild.name || intl.string(t.SERVER_SETTINGS)}
         groups={groups}
         page={page}
-        onPageChange={(key) => serverSettingsStore.setState({ page: key as ServerPageKey })}
+        onPageChange={(key) => goToPage(key as ServerPageKey)}
         onClose={closeLayer}
       />
 

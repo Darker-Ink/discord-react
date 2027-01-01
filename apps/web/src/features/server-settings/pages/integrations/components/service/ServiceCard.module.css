@@ -1,0 +1,24 @@
+.card {
+  margin-bottom: 16px;
+  padding: 0;
+  border-color: var(--border-subtle);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20px 16px;
+}
+
+.header a {
+  color: var(--text-default);
+}
+
+.isLink {
+  cursor: pointer;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--interactive-text-default);
+}

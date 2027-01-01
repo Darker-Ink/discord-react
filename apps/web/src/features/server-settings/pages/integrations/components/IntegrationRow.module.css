@@ -1,0 +1,16 @@
+.row {
+  margin-bottom: 16px;
+  padding: 20px 16px;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--card-background-default);
+}
+
+.isLink {
+  cursor: pointer;
+}
+
+.arrow {
+  margin-inline-start: 8px;
+  color: var(--interactive-text-default);
+}

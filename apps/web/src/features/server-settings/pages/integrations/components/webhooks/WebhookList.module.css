@@ -1,0 +1,7 @@
+.title {
+  margin-block: 24px 16px;
+}
+
+.channel {
+  color: var(--text-strong);
+}

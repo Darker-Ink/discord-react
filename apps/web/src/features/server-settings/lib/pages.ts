@@ -5,6 +5,8 @@ import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
 import { engagementChanges } from '@/features/server-settings/pages/engagement/EngagementBar';
 import { engagementDraft, widgetDraft } from '@/features/server-settings/pages/engagement/lib/engagementValues';
+import { integrationsChanges, IntegrationsPage } from '@/features/server-settings/pages/integrations/IntegrationsPage';
+import { resetIntegrations } from '@/features/server-settings/pages/integrations/lib/integrationsView';
 import { InvitesPage } from '@/features/server-settings/pages/invites/InvitesPage';
 import { ProfilePage } from '@/features/server-settings/pages/profile/ProfilePage';
 import { profileChanges } from '@/features/server-settings/pages/profile/ProfileBar';
@@ -30,6 +32,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   soundboard: { Component: SoundboardPage },
   roles: { Component: RolesPage, layout: 'custom', unsavedChanges: rolesChanges },
   invites: { Component: InvitesPage },
+  integrations: { Component: IntegrationsPage, unsavedChanges: integrationsChanges },
   'audit-log': { Component: AuditLogPage, layout: 'custom' },
   bans: { Component: BansPage },
   template: { Component: TemplatePage, unsavedChanges: templateChanges },
@@ -42,4 +45,5 @@ export const resetDrafts = () => {
   engagementDraft.reset();
   widgetDraft.reset();
   templateDraft.reset();
+  resetIntegrations();
 };

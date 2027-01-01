@@ -23,16 +23,27 @@ export interface IntegrationChanges {
 }
 
 /** Webhooks, and the apps and channels of other sites in a server. `serverLists` has all of them. */
-export const createIntegrationActions = ({ rest }: ActionContext) => ({
-  createWebhook: (channelId: string, name: string) => {
-    return rest.post<APIWebhook>(Routes.channels.webhooks(channelId), { body: { name } });
+export const createIntegrationActions = ({ rest, dispatcher }: ActionContext) => ({
+  createWebhook: async (guildId: string, channelId: string, name: string) => {
+    const webhook = await rest.post<APIWebhook>(Routes.channels.webhooks(channelId), { body: { name } });
+
+    dispatcher.dispatch('WEBHOOK_SAVED', { guildId, webhook });
+
+    return webhook;
   },
 
-  updateWebhook: (webhookId: string, changes: WebhookChanges) => {
-    return rest.patch<APIWebhook>(Routes.webhooks.root(webhookId), { body: changes });
+  updateWebhook: async (guildId: string, webhookId: string, changes: WebhookChanges) => {
+    const webhook = await rest.patch<APIWebhook>(Routes.webhooks.root(webhookId), { body: changes });
+
+    dispatcher.dispatch('WEBHOOK_SAVED', { guildId, webhook });
+
+    return webhook;
   },
 
-  deleteWebhook: (webhookId: string) => rest.delete(Routes.webhooks.root(webhookId)),
+  deleteWebhook: async (guildId: string, webhookId: string) => {
+    await rest.delete(Routes.webhooks.root(webhookId));
+    dispatcher.dispatch('WEBHOOK_DELETED', { guildId, webhookId });
+  },
 
   /** Turns on one that the user's connections offer. */
   enable: (guildId: string, type: string, id: string) => {

@@ -1,4 +1,4 @@
-import type { APIGuildWelcomeScreen, APITemplate } from 'discord-api-types/v10';
+import type { APIGuildWelcomeScreen, APITemplate, APIWebhook } from 'discord-api-types/v10';
 import type { Loadable } from '@core/lib';
 import type { OnboardingStep, ServerLists } from '@core/stores';
 import type {
@@ -58,6 +58,11 @@ export interface GuildClientEvents {
   INVITE_CREATED: { channelId: string; invite: ManagedInvite };
 
   INVITE_REVOKED: { code: string; guildId?: string };
+
+  /** By the user. */
+  WEBHOOK_SAVED: { guildId: string; webhook: APIWebhook };
+
+  WEBHOOK_DELETED: { guildId: string; webhookId: string };
 
   FRIEND_INVITES_CHANGE: { invites: Loadable<ManagedInvite[]> };
 

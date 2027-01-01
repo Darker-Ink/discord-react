@@ -1,0 +1,35 @@
+.card {
+  margin-bottom: 16px;
+  padding: 0;
+  border-color: var(--border-subtle);
+}
+
+.isNew {
+  border-width: 1px;
+  border-color: transparent;
+  animation: light-up 0.8s alternate;
+}
+
+@keyframes light-up {
+  50% {
+    border-color: var(--border-focus);
+  }
+}
+
+.header {
+  padding: 20px 16px;
+  cursor: pointer;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--interactive-text-default);
+}
+
+.body {
+  padding: 0 16px 24px;
+}
+
+.divider {
+  margin-bottom: 24px;
+}

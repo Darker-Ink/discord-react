@@ -1,0 +1,57 @@
+.avatar {
+  font-size: 12px;
+  text-align: center;
+}
+
+.frame {
+  position: relative;
+  display: inline-block;
+}
+
+.picture {
+  position: relative;
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  background-position: center;
+  background-size: cover;
+}
+
+.frame:is(:hover, :focus-within) .picture {
+  box-shadow: inset 0 0 120px var(--opacity-black-76);
+}
+
+.icon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 18px;
+  height: 18px;
+  padding: 5px;
+  border-radius: 50%;
+  background-color: var(--background-surface-high);
+  box-shadow: var(--shadow-border), var(--shadow-low);
+  pointer-events: none;
+}
+
+.remove {
+  display: block;
+  margin-top: 10px;
+  color: var(--interactive-text-default);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--interactive-text-hover);
+}
+
+.size {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 10px;
+}

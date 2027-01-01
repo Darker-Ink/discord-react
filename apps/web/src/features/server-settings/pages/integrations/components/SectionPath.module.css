@@ -1,0 +1,25 @@
+.path {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.link {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.overview {
+  color: var(--text-default);
+}
+
+.overview:hover {
+  color: var(--text-strong);
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}

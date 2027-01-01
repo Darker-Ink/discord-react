@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { AdvancedScrollerAuto, showToast } from 'discord-mana';
 import { useState } from 'react';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
+import { serverSettingsStore } from '@/features/server-settings/lib/serverSettingsStore';
 import { NoRoles } from './components/NoRoles';
 import { RoleEditor } from './components/RoleEditor';
 import { RoleList } from './components/RoleList';
@@ -14,7 +15,11 @@ export const RolesPage = () => {
   const guild = useOpenGuild();
   const roles = useEditedRoles(guild);
   const ownRoles = roles.filter(({ id }) => id !== guild.id);
-  const [view, setView] = useState<RoleView>(LIST);
+
+  const [view, setView] = useState<RoleView>(() => {
+    return { ...LIST, roleId: serverSettingsStore.getState().roleId ?? null };
+  });
+
   const [isCreating, setIsCreating] = useState(false);
 
   // The list stays when its last role is deleted.

@@ -2,6 +2,7 @@ import type { APIUser } from 'discord-api-types/v10';
 import { intl, t } from '@discord/i18n';
 import { CONNECTED_ACCOUNT_PLATFORMS, Text } from 'discord-mana';
 import type { MouseEventHandler, ReactNode } from 'react';
+import { CopyIdMenu } from '@/features/server-settings/components/CopyIdMenu';
 import { AUDIT_ACTIONS } from '@/features/server-settings/pages/audit-log/lib/auditActions';
 import { findChannel, findUser, type AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
 import { getSubtarget } from '@/features/server-settings/pages/audit-log/lib/getSubtarget';
@@ -12,7 +13,6 @@ import { getChannelLabel } from '@/shared/lib/channels';
 import { hasDiscriminator } from '@/shared/lib/names';
 import { AuditChannelMenu } from './AuditChannelMenu';
 import { AuditUserMenu } from './AuditUserMenu';
-import { CopyIdMenu } from './CopyIdMenu';
 import styles from './AuditTitle.module.css';
 
 const UserName = ({ user, onContextMenu }: { user: APIUser; onContextMenu: MouseEventHandler<HTMLElement> }) => (
@@ -58,7 +58,7 @@ export const AuditTitle = ({ entry, data }: { entry: AuditEntry; data: AuditData
     return targetChannel ? (
       <AuditChannelMenu {...props} channel={targetChannel} guild={data.guild} />
     ) : (
-      <CopyIdMenu {...props} id={targetId ?? ''} />
+      <CopyIdMenu {...props} label={intl.string(t.COPY_ID_UNKNOWN)} id={targetId ?? ''} />
     );
   });
 

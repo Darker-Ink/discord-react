@@ -58,6 +58,18 @@ export const createServerListsStore = createEventStore<ServerListsState>({
       integrations: updateLoaded(integrations, guildId, (list) => list.filter((integration) => integration.id !== id)),
     }),
 
+    WEBHOOK_SAVED: ({ webhooks }, { guildId, webhook }) => ({
+      webhooks: updateLoaded(webhooks, guildId, (list) => {
+        return list.some(({ id }) => id === webhook.id)
+          ? list.map((other) => (other.id === webhook.id ? { ...other, ...webhook } : other))
+          : [...list, webhook];
+      }),
+    }),
+
+    WEBHOOK_DELETED: ({ webhooks }, { guildId, webhookId }) => ({
+      webhooks: updateLoaded(webhooks, guildId, (list) => list.filter(({ id }) => id !== webhookId)),
+    }),
+
     INVITE_REVOKED: ({ invites }, { code, guildId }) => ({
       invites: guildId
         ? updateLoaded(invites, guildId, (list) => list.filter((invite) => invite.code !== code))

@@ -7,7 +7,7 @@ import { serverSettingsStore } from './serverSettingsStore';
 export const openServerSettings = (guildId: string, page: ServerPageKey = 'profile') => {
   const isOpen = hasLayer() && serverSettingsStore.getState().guildId === guildId;
 
-  serverSettingsStore.setState({ guildId, page });
+  serverSettingsStore.setState({ guildId, page, roleId: undefined });
   focusApp();
 
   if (!isOpen) {

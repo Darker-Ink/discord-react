@@ -105,6 +105,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'soundboard',
   'roles',
   'invites',
+  'integrations',
   'bans',
   'audit-log',
   'template',

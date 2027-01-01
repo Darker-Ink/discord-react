@@ -1,0 +1,36 @@
+.card {
+  margin-bottom: 16px;
+  padding: 20px 16px;
+  border-color: var(--border-subtle);
+}
+
+.bot {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background-color: var(--background-surface-high);
+}
+
+.tag {
+  margin-inline-start: 4px;
+}
+
+.divider {
+  margin: 16px 0;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.field {
+  margin-bottom: 20px;
+}

@@ -1,0 +1,42 @@
+.toggle {
+  display: grid;
+  grid-auto-flow: column;
+  box-sizing: border-box;
+  width: 64px;
+  height: 24px;
+  border: 1px solid var(--background-base-lowest);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.isDisabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 0 0 4px;
+  background-color: var(--background-base-low);
+  color: var(--text-feedback-critical);
+}
+
+.toggle:not(.isDisabled) .option:not(.isSelected):hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.option.isSelected {
+  background-color: var(--background-feedback-mod-critical);
+}
+
+.allow {
+  border-radius: 0 4px 4px 0;
+  color: var(--text-feedback-positive);
+}
+
+.allow.isSelected {
+  background-color: var(--status-positive-background);
+  color: var(--status-positive-text);
+}

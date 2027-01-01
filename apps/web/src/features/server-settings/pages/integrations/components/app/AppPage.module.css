@@ -1,0 +1,28 @@
+.header,
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remove button {
+  flex-shrink: 0;
+}
+
+.description {
+  margin-top: 16px;
+}
+
+.divider {
+  margin: 32px 0;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.empty {
+  padding: 36px 16px;
+  border-width: 0;
+  text-align: center;
+}

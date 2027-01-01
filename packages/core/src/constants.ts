@@ -519,6 +519,11 @@ export const Routes = {
     template: (guildId: string, code: string) => route`/guilds/${guildId}/templates/${code}`,
     applicationCommands: (guildId: string) => route`/guilds/${guildId}/application-command-index`,
 
+    /** The commands of one app, with who can use them. */
+    applicationCommand: (guildId: string, applicationId: string) => {
+      return route`/guilds/${guildId}/application-commands/${applicationId}`;
+    },
+
     commandPermissions: (guildId: string, applicationId: string, commandId: string) => {
       return route`/applications/${applicationId}/guilds/${guildId}/commands/${commandId}/permissions`;
     },

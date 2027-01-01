@@ -36,6 +36,16 @@ export const serverSettingsModals = {
     import('./pages/roles/components/links/AddRoleLinkModal').then((module) => module.AddRoleLinkModal),
   ),
 
+  commandPermissions: defineModal(() =>
+    import('./pages/integrations/components/app/CommandPermissionsModal').then(
+      (module) => module.CommandPermissionsModal,
+    ),
+  ),
+
+  addOverrides: defineModal(() =>
+    import('./pages/integrations/components/app/AddOverridesModal').then((module) => module.AddOverridesModal),
+  ),
+
   resource: defineModal(() => import('./components/ResourceModal').then((module) => module.ResourceModal)),
 
   onboardingAnswer: defineModal(() =>

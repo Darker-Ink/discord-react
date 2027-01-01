@@ -1,0 +1,33 @@
+.list {
+  padding: 0 16px;
+}
+
+.isInModal {
+  padding: 0;
+}
+
+.empty {
+  padding-block: 4px;
+  text-align: center;
+}
+
+.needed {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-normal);
+  color: var(--interactive-text-default);
+  text-align: start;
+}
+
+.neededIcon {
+  flex: none;
+  align-self: flex-start;
+  color: var(--icon-feedback-info);
+}
+
+.neededText {
+  margin: 0 16px;
+}

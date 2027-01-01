@@ -1,0 +1,9 @@
+.overrides {
+  margin-top: 32px;
+}
+
+.empty {
+  padding: 36px 16px;
+  border-width: 0;
+  text-align: center;
+}

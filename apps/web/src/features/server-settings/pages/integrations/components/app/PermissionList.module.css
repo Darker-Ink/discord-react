@@ -1,0 +1,25 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.permissions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.permission {
+  display: flex;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+  color: var(--icon-feedback-critical);
+}
+
+.isGranted {
+  color: var(--status-positive);
+}

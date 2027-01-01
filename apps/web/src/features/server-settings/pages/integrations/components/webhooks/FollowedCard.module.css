@@ -1,0 +1,17 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 8px;
+  color: var(--text-muted);
+}
+
+.server {
+  margin-inline: 4px 8px;
+  color: var(--text-default);
+}

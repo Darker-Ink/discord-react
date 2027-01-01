@@ -1,0 +1,31 @@
+.row {
+  display: flex;
+  margin: 8px 0;
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.remove {
+  display: flex;
+  min-width: 16px;
+  margin-inline: 16px;
+}
+
+.trash {
+  color: var(--interactive-text-default);
+  opacity: 0;
+}
+
+.row:is(:hover, :focus-within) .trash {
+  opacity: 1;
+}

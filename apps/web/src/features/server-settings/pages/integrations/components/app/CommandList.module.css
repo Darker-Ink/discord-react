@@ -1,0 +1,32 @@
+.empty {
+  padding: 36px 16px;
+  border-width: 0;
+  text-align: center;
+}
+
+.command {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.command:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.name,
+.status {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  margin-inline-end: 8px;
+  color: var(--text-default);
+}
+
+.statusIcon {
+  margin-inline-start: 5px;
+  color: var(--text-link);
+}

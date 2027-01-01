@@ -1,13 +1,14 @@
 import type { Guild, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
-import { Clickable, Heading, InlineNotice, MoreHorizontalIcon } from 'discord-mana';
+import { Clickable, Heading, MoreHorizontalIcon } from 'discord-mana';
 import type { RoleActions } from '@/features/server-settings/pages/roles/hooks/useRoleActions';
 import { useRoleMenu } from '@/features/server-settings/pages/roles/hooks/useRoleMenu';
-import { getManagedText } from '@/features/server-settings/pages/roles/lib/managedText';
 import type { RoleTab } from '@/features/server-settings/pages/roles/lib/roleView';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { moveTabFocus } from '@/shared/lib/moveTabFocus';
+import { LegacyLinkNotices } from './LegacyLinkNotices';
+import { ManagedNotice } from './ManagedNotice';
 import styles from './RoleHeader.module.css';
 
 export interface RoleHeaderProps {
@@ -31,7 +32,6 @@ export const RoleHeader = ({ guild, role, tab, actions, onChangeTab }: RoleHeade
   const isEveryone = role.id === guild.id;
   const memberCount = useClientStore('memberCounts', (state) => state.roles[guild.id]?.[role.id] ?? 0);
   const { hasMenu, openContextMenu, contextMenu } = useRoleMenu(role, actions);
-  const managedText = getManagedText(role);
 
   const tabs: { id: RoleTab; label: string }[] = [
     { id: 'display', label: intl.string(t.ROLE_EDIT_TAB_DISPLAY) },
@@ -61,7 +61,10 @@ export const RoleHeader = ({ guild, role, tab, actions, onChangeTab }: RoleHeade
         {contextMenu}
       </div>
 
-      {managedText && <InlineNotice type="info" role="none" message={managedText} />}
+      <div className={styles.notices}>
+        {role.managed && <ManagedNotice guild={guild} role={role} />}
+        <LegacyLinkNotices role={role} />
+      </div>
 
       <div
         role="tablist"

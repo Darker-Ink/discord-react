@@ -1,4 +1,4 @@
-import type { APIApplicationCommandPermission } from 'discord-api-types/v10';
+import type { APIApplicationCommand, APIApplicationCommandPermission } from 'discord-api-types/v10';
 import type { ActionContext } from '@core/actions/context';
 import type { InteractionSender } from '@core/actions/interactions';
 import type { SendQueue } from '@core/actions/messages/createSendQueue';
@@ -18,6 +18,9 @@ export interface GuildCommandPermissions {
   guild_id: string;
   permissions: APIApplicationCommandPermission[];
 }
+
+/** A command as the settings of a server get it. */
+export type GuildCommand = APIApplicationCommand & { name_localized?: string; description_localized?: string };
 
 interface CommandTools {
   sender: InteractionSender;
@@ -61,6 +64,20 @@ export const createCommandActions = (
 
     getPermissions: (applicationId: string, guildId: string) => {
       return rest.get<GuildCommandPermissions[]>(Routes.applications.commandPermissions(applicationId, guildId));
+    },
+
+    /** All commands of an app in a server, with what the server set for them. */
+    getForGuild: (guildId: string, applicationId: string) => {
+      return rest.get<{ application_commands: GuildCommand[]; permissions: GuildCommandPermissions[] }>(
+        Routes.guilds.applicationCommand(guildId, applicationId),
+      );
+    },
+
+    /** Discord doesn't know it when nothing was set. `commandId` is as for `setPermissions`. */
+    getCommandPermissions: (applicationId: string, guildId: string, commandId: string) => {
+      return rest.get<GuildCommandPermissions>(
+        Routes.applications.ownCommandPermissions(applicationId, guildId, commandId),
+      );
     },
 
     /** `commandId` is the app's id for all commands that don't have their own. */

@@ -21,8 +21,12 @@ const CLOSED: ReadonlySet<string> = new Set([
   'twitter_legacy',
 ]);
 
-/** Their apps do it now. */
-const LEGACY: ReadonlySet<string> = new Set(['battlenet', 'leagueoflegends', 'riotgames']);
+/** Their apps do it now. From these dates on, roles can't ask for the old connections anymore. */
+const LEGACY_DATES: ReadonlyMap<string, Date> = new Map([
+  ['battlenet', new Date('2026-09-22T00:00:00-07:00')],
+  ['leagueoflegends', new Date('2026-07-10T00:00:00-07:00')],
+  ['riotgames', new Date('2026-07-10T00:00:00-07:00')],
+]);
 
 const WITH_DETAILS: ReadonlySet<string> = new Set([
   'bluesky',
@@ -53,6 +57,9 @@ export interface Platform {
   canBeAdded: boolean;
   isLegacy: boolean;
 
+  /** For legacy ones, when roles stop working with them. */
+  rolesEndAt?: Date;
+
   /** Like how old an account is. */
   hasDetails: boolean;
 
@@ -72,7 +79,8 @@ const platforms = new Map(
       lightIcon: iconsByName.get(type) ?? iconsByName.get(`${type}-light`),
       darkIcon: iconsByName.get(type) ?? iconsByName.get(`${type}-dark`),
       canBeAdded: !CLOSED.has(type),
-      isLegacy: LEGACY.has(type),
+      isLegacy: LEGACY_DATES.has(type),
+      rolesEndAt: LEGACY_DATES.get(type),
       hasDetails: WITH_DETAILS.has(type),
       hasActivity: WITH_ACTIVITY.has(type),
       hasFriends: WITH_FRIENDS.has(type),

@@ -1,0 +1,36 @@
+.name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.picture {
+  flex-shrink: 0;
+  min-width: 24px;
+  margin-inline-end: 8px;
+}
+
+.channel {
+  color: var(--text-default);
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  composes: text;
+  flex-shrink: 0;
+  margin-inline-start: 6px;
+  color: var(--text-muted);
+  cursor: text;
+  user-select: text;
+}
+
+.lock {
+  display: flex;
+  margin-inline-start: 3px;
+  color: var(--text-muted);
+}
