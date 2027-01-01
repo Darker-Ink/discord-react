@@ -1,0 +1,42 @@
+.area {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  background: var(--background-gradient-app-frame, var(--background-base-lowest));
+}
+
+.area.voice {
+  height: 240px;
+}
+
+.area.video {
+  height: 50%;
+}
+
+.area.covering {
+  height: 100%;
+}
+
+/* Over the lists too. */
+.area.fullScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.content {
+  flex: auto;
+  overflow: hidden;
+}
+
+/* As dark as the lists, and not black. */
+.voice.content > * {
+  background: none;
+}
+
+.joinButtons {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}

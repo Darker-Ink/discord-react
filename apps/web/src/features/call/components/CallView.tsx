@@ -31,6 +31,9 @@ interface CallViewProps {
   /** In the lower left corner, next to the button to invite people. */
   startButtons?: ReactNode;
 
+  /** To join the call, for when there's nothing else for it. */
+  joinButtons?: ReactNode;
+
   /** In a DM with its messages under it there's only the large tile. */
   canShowRow?: boolean;
 
@@ -42,7 +45,15 @@ interface CallViewProps {
 }
 
 /** Everyone in a call, with the header and the buttons over them. */
-export const CallView = ({ channel, renderHeader, startButtons, canShowRow, placeholder, overlay }: CallViewProps) => {
+export const CallView = ({
+  channel,
+  renderHeader,
+  startButtons,
+  joinButtons,
+  canShowRow,
+  placeholder,
+  overlay,
+}: CallViewProps) => {
   const { ref, width } = useElementSize();
   const call = useCall(channel.id);
   const isInCall = useIsInCall(channel.id);
@@ -109,7 +120,7 @@ export const CallView = ({ channel, renderHeader, startButtons, canShowRow, plac
                 </>
               )
             }
-            bottomCenter={isInCall && <CallControls channel={channel} isSmall={!hasMoreButtons} />}
+            bottomCenter={isInCall ? <CallControls channel={channel} isSmall={!hasMoreButtons} /> : joinButtons}
             bottomEnd={
               isInCall && (
                 <>

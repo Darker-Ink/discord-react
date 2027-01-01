@@ -1,0 +1,34 @@
+.person {
+  cursor: default;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.ringing {
+  opacity: 0.3;
+}
+
+.speaking {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px var(--status-speaking),
+    inset 0 0 0 3px var(--background-base-lower);
+}
+
+.status {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red-400);
+}

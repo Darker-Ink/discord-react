@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { isForum, type Channel } from '@discord/core';
 import { SpaceGateScreen, useSpaceGate } from '@/features/age-checks';
+import { DirectCall, useHasCallArea } from '@/features/direct-calls';
 import { ForumView } from '@/features/forums';
 import { useThreadPanel } from '@/features/threads';
 import { useChannelName, useFormattedChannelName } from '@/shared/hooks/useChannelName';
@@ -33,6 +34,8 @@ const Chat = ({ channel, messageId }: ChatProps) => {
   const gate = useSpaceGate(channel);
   const hasPanel = useThreadPanel(channel.id) !== undefined && !gate;
 
+  const hasCall = useHasCallArea(channel);
+
   const content = isForum(channel) ? (
     <ForumView forum={channel} />
   ) : (
@@ -42,11 +45,18 @@ const Chat = ({ channel, messageId }: ChatProps) => {
   return (
     <>
       <main className={clsx(styles.chat, hasPanel && styles.hasPanel)} aria-label={useChannelName(channel)}>
-        <ChannelHeader channel={channel} />
+        {hasCall ? (
+          <DirectCall
+            channel={channel}
+            renderHeader={(stream) => <ChannelHeader channel={channel} isInCall stream={stream} />}
+          />
+        ) : (
+          <ChannelHeader channel={channel} />
+        )}
 
         <div className={styles.body}>
           {gate ? <SpaceGateScreen channel={channel} gate={gate} /> : content}
-          <SidePanel channel={channel} />
+          <SidePanel channel={channel} isInCall={hasCall} />
         </div>
       </main>
 

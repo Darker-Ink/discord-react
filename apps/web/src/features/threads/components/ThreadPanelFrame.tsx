@@ -2,7 +2,7 @@ import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { MIN_PANEL_WIDTH, setPanelWidth, usePanelWidth, type PanelKind } from '@/features/threads/lib/panelWidth';
-import { useWindowWidth } from '@/shared/hooks/useWindowWidth';
+import { useWindowWidth } from '@/shared/hooks/useWindowSize';
 import styles from './ThreadPanelFrame.module.css';
 
 /** What the lists and the page keep, in pixels. */

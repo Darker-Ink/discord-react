@@ -1,18 +1,28 @@
-import { ChannelType, type Channel } from '@discord/core';
+import { ChannelType, type CallStream, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { GroupPlusIcon, HeaderBar } from 'discord-mana';
+import { LiveBadge } from '@/features/call';
 import { CallButtons } from '@/features/direct-calls';
 import { openAddPeople } from '@/features/dms';
 import { PinsButton } from '@/features/pins';
 import { MembersButton } from './MembersButton';
 import { ProfilePanelButton } from './ProfilePanelButton';
 
+interface PrivateToolbarProps {
+  channel: Channel;
+  isInCall: boolean;
+
+  /** The large screen of its call. */
+  stream: CallStream | null;
+}
+
 /** The buttons for a DM or group. */
-export const PrivateToolbar = ({ channel }: { channel: Channel }) => {
+export const PrivateToolbar = ({ channel, isInCall, stream }: PrivateToolbarProps) => {
   const isGroup = channel.type === ChannelType.GroupDM;
 
   return (
     <>
+      {stream && <LiveBadge stream={stream} size="large" hasQuality />}
       <CallButtons channel={channel} />
       <PinsButton channelId={channel.id} />
 
@@ -22,7 +32,7 @@ export const PrivateToolbar = ({ channel }: { channel: Channel }) => {
         onClick={() => void openAddPeople(channel)}
       />
 
-      {isGroup ? <MembersButton /> : <ProfilePanelButton />}
+      {isGroup ? <MembersButton /> : <ProfilePanelButton isUnavailable={isInCall} />}
     </>
   );
 };

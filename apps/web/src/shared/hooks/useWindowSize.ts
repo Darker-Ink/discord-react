@@ -6,7 +6,7 @@ const subscribe = (onChange: () => void) => {
   return () => window.removeEventListener('resize', onChange);
 };
 
-const getWidth = () => window.innerWidth;
-
 /** In pixels. */
-export const useWindowWidth = () => useSyncExternalStore(subscribe, getWidth);
+export const useWindowWidth = () => useSyncExternalStore(subscribe, () => window.innerWidth);
+
+export const useWindowHeight = () => useSyncExternalStore(subscribe, () => window.innerHeight);
