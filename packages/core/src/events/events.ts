@@ -1,12 +1,12 @@
 import type { ConnectionState } from '@core/gateway';
 import type { Profile, ProfileMetadata } from '@core/types';
+import type { GuildEntryEvents } from './client/guildEntry';
 import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
 import type { RelationshipClientEvents } from './client/relationships';
 import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
-import type { GuildEntryEvents } from './guildEntry';
 
 /** `invalid-token` is when Discord ended the session, like after a password change. */
 export type LogoutReason = 'user' | 'invalid-token';
@@ -16,6 +16,7 @@ export interface ClientEvents
   extends MemberClientEvents, MessageClientEvents, RelationshipClientEvents, SettingsClientEvents {
 export interface ClientEvents extends MemberClientEvents, MessageClientEvents, SettingsClientEvents {
 export interface ClientEvents extends SettingsClientEvents, GuildEntryEvents {
+export interface ClientEvents extends GuildEntryEvents, MemberClientEvents, MessageClientEvents, SettingsClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 

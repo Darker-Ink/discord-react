@@ -17,9 +17,11 @@ interface UsedStores {
 
 /** Also the ones that are down, so they keep their place. The server that was joined last is first. */
 export const getGuildIdsByJoinTime = ({ guilds, unavailableIds }: GuildsState) => {
-  const newest = Object.values(guilds).sort((a, b) => Date.parse(b.joined_at) - Date.parse(a.joined_at));
+  const newest = Object.values(guilds).sort(
+    (a, b) => Number(new Date(b.joined_at ?? 0)) - Number(new Date(a.joined_at ?? 0)),
+  );
 
-  return [...newest.map(({ id }) => id), ...unavailableIds];
+  return [...newest.map(({ id }) => id), ...unavailableIds.filter((id) => !(id in guilds))];
 };
 
 export const createGuildListStore = ({ guilds, userSettings }: UsedStores): StoreApi<GuildListState> => {

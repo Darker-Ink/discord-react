@@ -45,7 +45,9 @@ export const LONGEST_TIMEOUT = 2 ** 31 - 1;
 
 // Sizes, in bytes
 
-export // Addresses
+export const MEGABYTE = 1024 * 1024;
+
+// Addresses
 
 /** The API and gateway version the web client uses. */
 export const API_VERSION = 9;
