@@ -1,3 +1,4 @@
+import type { GuildFolder } from '@discord-react/core';
 import clsx from 'clsx';
 import { BlobMask, FocusRing } from 'discord-mana';
 import type { KeyboardEvent, Ref } from 'react';
@@ -5,7 +6,6 @@ import { useGuildsUnread } from '@/features/guild-list/hooks/useGuildsUnread';
 import { useHover } from '@/features/guild-list/hooks/useHover';
 import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
 import { useDropPlace } from '@/features/guild-list/lib/dragStore';
-import type { FolderEntry } from '@/features/guild-list/lib/entries';
 import { getFolderName } from '@/features/guild-list/lib/folderNames';
 import { getFolderLabel } from '@/features/guild-list/lib/labels';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';
@@ -18,7 +18,7 @@ import { FolderMenu } from './FolderMenu';
 import { ListItem } from './ListItem';
 
 interface FolderButtonProps {
-  folder: FolderEntry;
+  folder: GuildFolder;
   isOpen: boolean;
   isSelected: boolean;
 

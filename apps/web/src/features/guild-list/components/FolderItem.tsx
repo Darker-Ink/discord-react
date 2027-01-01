@@ -1,15 +1,15 @@
+import type { GuildFolder } from '@discord-react/core';
 import clsx from 'clsx';
 import { int2hex } from 'discord-mana';
 import { memo, useCallback, useId, useRef, type CSSProperties } from 'react';
 import { useDropPlace } from '@/features/guild-list/lib/dragStore';
-import type { FolderEntry } from '@/features/guild-list/lib/entries';
 import { useIsFolderOpen } from '@/features/guild-list/lib/openFolders';
 import { FolderButton } from './FolderButton';
 import styles from './FolderItem.module.css';
 import { FolderServers } from './FolderServers';
 
 interface FolderItemProps {
-  folder: FolderEntry;
+  folder: GuildFolder;
 
   /** The open server, when it's in this folder. */
   selectedGuildId: string | null;

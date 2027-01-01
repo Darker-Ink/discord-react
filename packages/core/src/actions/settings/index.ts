@@ -56,3 +56,5 @@ export const createSettingsActions = (context: ActionContext) => {
     },
   };
 };
+
+export type SettingsActions = ReturnType<typeof createSettingsActions>;

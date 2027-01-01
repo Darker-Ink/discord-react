@@ -1,6 +1,7 @@
 import type { AppDispatcher } from '@core/events';
 import { createChannelsStore } from './channels';
 import { createCurrentUserStore } from './currentUser';
+import { createGuildListStore } from './guildList';
 import { createGuildsStore } from './guilds';
 import { createGuildSettingsStore } from './guildSettings';
 import { createGuildUnreadsStore } from './guildUnreads';
@@ -70,6 +71,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
       readStates,
     }),
 
+    guildList: createGuildListStore(independent),
     voiceParticipants: createVoiceParticipantsStore(independent),
 
     // Last, so everything is there when it says the client is ready.

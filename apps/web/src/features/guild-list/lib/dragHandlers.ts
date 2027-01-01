@@ -1,7 +1,7 @@
+import { canMoveTo, type GuildListPlace } from '@discord-react/core';
 import type { DragEvent } from 'react';
 import { endDrag, getDrag, setDropTarget, startDrag } from '@/features/guild-list/lib/dragStore';
-import { getEntries, saveMove } from '@/features/guild-list/lib/editEntries';
-import { canMoveTo, type DropPlace } from '@/features/guild-list/lib/moveEntry';
+import { client } from '@/shared/lib/client';
 
 /** The part of a row at its top and at its bottom that drops next to it instead of on it. */
 const EDGE = 0.25;
@@ -9,7 +9,7 @@ const EDGE = 0.25;
 const findRow = ({ target }: DragEvent) => (target as Element).closest<HTMLElement>('[data-entry-id]');
 
 /** The first one that's possible is used. */
-const getPlaces = (row: HTMLElement, pointerY: number): DropPlace[] => {
+const getPlaces = (row: HTMLElement, pointerY: number): GuildListPlace[] => {
   const { top, height } = row.getBoundingClientRect();
   const position = (pointerY - top) / height;
   const edge = position < 0.5 ? 'before' : 'after';
@@ -21,7 +21,7 @@ const getPlaces = (row: HTMLElement, pointerY: number): DropPlace[] => {
 };
 
 const findTarget = (row: HTMLElement, pointerY: number, draggedId: string) => {
-  const entries = getEntries();
+  const entries = client.stores.guildList.getState().entries;
   const targets = getPlaces(row, pointerY).map((place) => ({ id: row.dataset.entryId!, place }));
 
   return targets.find((target) => canMoveTo(entries, draggedId, target)) ?? null;
@@ -69,7 +69,7 @@ export const dragHandlers = {
     endDrag();
 
     if (draggedId && target) {
-      saveMove(draggedId, target);
+      client.guildList.move(draggedId, target);
     }
   },
 

@@ -1,6 +1,7 @@
 import { createAuthActions } from './auth';
 import { createChannelActions } from './channels';
 import type { ActionContext } from './context';
+import { createGuildListActions } from './guildList';
 import { createGuildActions } from './guilds';
 import { createIdleActions } from './idle';
 import { createInteractionActions } from './interactions';
@@ -29,15 +30,18 @@ export const createActions = (context: ActionContext) => {
   watchMutes(context);
   watchOwnPresence(context);
 
+  const settings = createSettingsActions(context);
+
   return {
     auth: createAuthActions(context),
     messages: createMessageActions(context),
     channels: createChannelActions(context),
     guilds: createGuildActions(context),
+    guildList: createGuildListActions(context, settings),
     idle: createIdleActions(context),
     interactions: createInteractionActions(context),
     relationships: createRelationshipActions(context),
-    settings: createSettingsActions(context),
+    settings,
     stages: createStageActions(context),
     subscriptions: createSubscriptionActions(context),
     threads: createThreadActions(context),

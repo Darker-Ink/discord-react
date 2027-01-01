@@ -1,5 +1,5 @@
+import type { GuildFolder } from '@discord-react/core';
 import { animated, useTransition } from 'discord-mana';
-import type { FolderEntry } from '@/features/guild-list/lib/entries';
 import styles from './FolderServers.module.css';
 import { GuildItem } from './GuildItem';
 
@@ -11,7 +11,7 @@ const DURATION = 150;
 
 interface FolderServersProps {
   id: string;
-  folder: FolderEntry;
+  folder: GuildFolder;
   isOpen: boolean;
   selectedGuildId: string | null;
 

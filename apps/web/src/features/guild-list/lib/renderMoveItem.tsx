@@ -1,10 +1,9 @@
+import type { GuildFolder } from '@discord-react/core';
 import { MenuGroup, MenuItem } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { getEntries, saveMove } from './editEntries';
-import type { FolderEntry } from './entries';
 import { getFolderName } from './folderNames';
 
-const renderFolders = (id: string, folders: FolderEntry[], current: FolderEntry | undefined) => {
+const renderFolders = (id: string, folders: GuildFolder[], current: GuildFolder | undefined) => {
   const { guilds } = client.stores.guilds.getState();
 
   return (
@@ -14,7 +13,7 @@ const renderFolders = (id: string, folders: FolderEntry[], current: FolderEntry 
           id="no-folder"
           label="No Folder"
           disabled={!current}
-          action={() => current && saveMove(id, { id: current.id, place: 'after' })}
+          action={() => current && client.guildList.move(id, { id: current.id, place: 'after' })}
         />
       </MenuGroup>
 
@@ -25,7 +24,7 @@ const renderFolders = (id: string, folders: FolderEntry[], current: FolderEntry 
             id={`folder-${folder.id}`}
             label={getFolderName(folder, guilds)}
             disabled={folder === current}
-            action={() => saveMove(id, { id: folder.id, place: 'inside' })}
+            action={() => client.guildList.move(id, { id: folder.id, place: 'inside' })}
           />
         ))}
       </MenuGroup>
@@ -35,7 +34,7 @@ const renderFolders = (id: string, folders: FolderEntry[], current: FolderEntry 
 
 /** The menu item to move a server or folder without dragging it. Menus read their children, so it's no component. */
 export const renderMoveItem = (id: string) => {
-  const entries = getEntries();
+  const entries = client.stores.guildList.getState().entries;
   const folders = entries.filter((entry) => entry.type === 'folder');
   const current = folders.find(({ guildIds }) => guildIds.includes(id));
   const ids = current?.guildIds ?? entries.map((entry) => entry.id);
@@ -55,14 +54,14 @@ export const renderMoveItem = (id: string) => {
           id="move-to-first"
           label={`First ${place}`}
           disabled={id === first}
-          action={() => saveMove(id, { id: first, place: 'before' })}
+          action={() => client.guildList.move(id, { id: first, place: 'before' })}
         />
 
         <MenuItem
           id="move-to-last"
           label={`Last ${place}`}
           disabled={id === last}
-          action={() => saveMove(id, { id: last, place: 'after' })}
+          action={() => client.guildList.move(id, { id: last, place: 'after' })}
         />
       </MenuGroup>
     </MenuItem>

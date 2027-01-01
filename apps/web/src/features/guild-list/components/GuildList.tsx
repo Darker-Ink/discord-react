@@ -1,9 +1,9 @@
 import { ListNavigatorProvider, ScrollerNone } from 'discord-mana';
 import { useRef } from 'react';
-import { useEntries } from '@/features/guild-list/hooks/useEntries';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
 import { useScrollToSelected } from '@/features/guild-list/hooks/useScrollToSelected';
 import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { FolderItem } from './FolderItem';
@@ -18,7 +18,7 @@ import { UnreadPrivateChannels } from './UnreadPrivateChannels';
 
 export const GuildList = () => {
   const { guildId, channelId } = useCurrentRoute();
-  const entries = useEntries();
+  const entries = useClientStore('guildList', (state) => state.entries);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const navigator = useListKeys(scrollerRef);
 

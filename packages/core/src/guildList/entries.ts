@@ -1,11 +1,11 @@
-import type { UserSettings } from '@discord-react/core';
+import type { UserSettings } from '@core/userSettings';
 
-export interface GuildEntry {
+export interface GuildListGuild {
   type: 'guild';
   id: string;
 }
 
-export interface FolderEntry {
+export interface GuildFolder {
   type: 'folder';
   id: string;
 
@@ -18,18 +18,18 @@ export interface FolderEntry {
   guildIds: string[];
 }
 
-export type ListEntry = GuildEntry | FolderEntry;
+export type GuildListEntry = GuildListGuild | GuildFolder;
 
 type SavedFolders = UserSettings['guildFolders'];
 
 type SavedFolder = NonNullable<SavedFolders>['folders'][number];
 
-export const createGuildEntry = (id: string): GuildEntry => ({ type: 'guild', id });
+export const createGuildEntry = (id: string): GuildListGuild => ({ type: 'guild', id });
 
-export const getEntryGuildIds = (entry: ListEntry) => (entry.type === 'folder' ? entry.guildIds : [entry.id]);
+export const getEntryGuildIds = (entry: GuildListEntry) => (entry.type === 'folder' ? entry.guildIds : [entry.id]);
 
 /** Servers outside of a folder are saved as a folder without an id. */
-const toEntries = ({ id, name, color, guildIds }: SavedFolder): ListEntry[] => {
+const toEntries = ({ id, name, color, guildIds }: SavedFolder): GuildListEntry[] => {
   const ids = guildIds.map(String);
 
   if (!id) {
@@ -47,7 +47,7 @@ const toEntries = ({ id, name, color, guildIds }: SavedFolder): ListEntry[] => {
   ];
 };
 
-const readSaved = (saved: SavedFolders): ListEntry[] => {
+const readSaved = (saved: SavedFolders): GuildListEntry[] => {
   // Accounts that never had a folder can have only the positions.
   if (!saved?.folders.length) {
     return saved?.guildPositions.map((id) => createGuildEntry(String(id))) ?? [];
@@ -57,12 +57,12 @@ const readSaved = (saved: SavedFolders): ListEntry[] => {
 };
 
 /** The server list in the user's order. `guildIds` are the servers they're in, newest first. */
-export const createEntries = (saved: SavedFolders, guildIds: string[]): ListEntry[] => {
+export const createEntries = (saved: SavedFolders, guildIds: string[]): GuildListEntry[] => {
   // Each server is only shown once, and not at all after leaving it.
   const missing = new Set(guildIds);
   const take = (id: string) => missing.delete(id);
 
-  const known = readSaved(saved).flatMap((entry): ListEntry[] => {
+  const known = readSaved(saved).flatMap((entry): GuildListEntry[] => {
     if (entry.type === 'guild') {
       return take(entry.id) ? [entry] : [];
     }
@@ -75,10 +75,9 @@ export const createEntries = (saved: SavedFolders, guildIds: string[]): ListEntr
   return [...Array.from(missing, createGuildEntry), ...known];
 };
 
-export const toSavedFolders = (entries: ListEntry[], previous: SavedFolders): NonNullable<SavedFolders> => ({
-  guildPositions: previous?.guildPositions ?? [],
-
-  folders: entries.map((entry) => {
+/** What's saved for a list. */
+export const toSavedFolders = (entries: GuildListEntry[]): SavedFolder[] => {
+  return entries.map((entry) => {
     const guildIds = getEntryGuildIds(entry).map(BigInt);
 
     if (entry.type === 'guild') {
@@ -91,5 +90,5 @@ export const toSavedFolders = (entries: ListEntry[], previous: SavedFolders): No
       name: entry.name ? { value: entry.name } : undefined,
       color: entry.color === null ? undefined : { value: BigInt(entry.color) },
     };
-  }),
-});
+  });
+};

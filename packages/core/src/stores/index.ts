@@ -2,6 +2,7 @@ export * from './channels';
 export * from './createEventStore';
 export * from './createStores';
 export * from './currentUser';
+export type { GuildListState } from './guildList';
 export * from './guilds';
 export * from './guildSettings';
 export * from './guildUnreads';

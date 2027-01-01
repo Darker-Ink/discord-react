@@ -1,12 +1,12 @@
 import type { Guild } from '@discord-react/core';
-import type { FolderEntry } from './entries';
+import type { GuildFolder } from '@discord-react/core';
 
 const MAX_LENGTH = 64;
 
 export const DEFAULT_FOLDER_NAME = 'Server Folder';
 
 /** The folder's own name, or as many of its servers as fit. */
-export const getFolderName = ({ name, guildIds }: FolderEntry, guilds: Record<string, Guild>) => {
+export const getFolderName = ({ name, guildIds }: GuildFolder, guilds: Record<string, Guild>) => {
   if (name) {
     return name;
   }
