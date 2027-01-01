@@ -1,7 +1,8 @@
-import { ErrorCode, HOUR, MEGABYTE, type Channel, type Message } from '@discord/core';
-import { ComponentType, getDefaultAvatarURL, ReactionType, type APIMessage } from 'discord-mana';
+import { ErrorCode, HOUR, MEGABYTE, type Channel, type InteractionForm, type Message } from '@discord/core';
+import { ReactionType, type APIMessage, type APIModalInteractionResponseCallbackData } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { client } from '@/shared/lib/client';
+import { removeFormDraft } from './lib/formDrafts';
 import { messageModals } from './modals';
 import {
   imageMessage,
@@ -12,6 +13,7 @@ import {
   reactedMessage,
   sampleAppModal,
   sampleAppModalWithPickers,
+  sampleOldAppModal,
   sampleDestinations,
   sampleImages,
   samplePeople,
@@ -53,6 +55,19 @@ const inHours = (hours: number) => new Date(Math.ceil(Date.now() / HOUR + hours)
 
 const [picture] = sampleImages;
 const { general } = sampleChannels;
+
+/** As if the app had just answered with it. */
+const openAppForm = (modal: APIModalInteractionResponseCallbackData) => {
+  const form = {
+    ...modal,
+    id: '900',
+    channel_id: general.id,
+    application: { id: '800', name: 'Soup Bot', icon: null },
+  } as InteractionForm;
+
+  removeFormDraft(modal.custom_id);
+  client.dispatch('INTERACTION_MODAL_CREATE', form);
+};
 
 export const samples: ModalSamples = {
   title: 'Messages',
@@ -204,12 +219,16 @@ export const samples: ModalSamples = {
       return messageModals.messageTooLong.open({ maxLength: 2000, onUploadAsFile: log('upload as file') });
     },
 
+    'Message too long with Nitro': () => messageModals.messageTooLongForNitro.open({ length: 4012, maxLength: 4000 }),
+
     'Sending too fast': () => messageModals.sendingTooFast.open(),
     'Command failed': () => messageModals.commandFailed.open({ onRetry: log('retry') }),
     'Scheduled message limit': () => messageModals.scheduledMessageLimit.open({ max: 25, onManage: log('manage') }),
     'Reminder limit': () => messageModals.reminderLimit.open({ max: 50, onManage: log('manage') }),
     'Bookmark limit': () => messageModals.bookmarkLimit.open({ max: 500, onManage: log('manage') }),
     'Not spam': () => messageModals.notSpam.open({ onConfirm: log('not spam') }),
+
+    'AutoMod mistake': () => messageModals.automodMistake.open({ guildId: sampleGuild.id, alert: sampleMessage }),
 
     'Create poll': () => messageModals.createPoll.open({ channel: general }),
 
@@ -293,44 +312,9 @@ export const samples: ModalSamples = {
       });
     },
 
-    'App modal': () => {
-      return messageModals.interaction.open({
-        application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
-        modal: {
-          custom_id: 'recipe',
-          title: 'Share a recipe',
-          components: [
-            {
-              type: ComponentType.ActionRow,
-              components: [
-                { type: ComponentType.TextInput, custom_id: 'name', label: 'Name', style: 1, required: true },
-              ],
-            },
-            {
-              type: ComponentType.ActionRow,
-              components: [{ type: ComponentType.TextInput, custom_id: 'steps', label: 'Steps', style: 2 }],
-            },
-          ],
-        },
-        onSubmit: log(sampleGuild.name),
-      });
-    },
-
-    'App modal with everything': () => {
-      return messageModals.interaction.open({
-        application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
-        modal: sampleAppModal,
-        onSubmit: () => new Promise((_, reject) => setTimeout(reject, 300)),
-      });
-    },
-
-    'App modal with pickers': () => {
-      return messageModals.interaction.open({
-        application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
-        modal: sampleAppModalWithPickers,
-        onSubmit: () => new Promise((_, reject) => setTimeout(reject, 300)),
-      });
-    },
+    'App modal with rows': () => openAppForm(sampleOldAppModal),
+    'App modal with everything': () => openAppForm(sampleAppModal),
+    'App modal with pickers': () => openAppForm(sampleAppModalWithPickers),
 
     'Media viewer': () => {
       return messageModals.mediaViewer.open({

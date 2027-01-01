@@ -1,6 +1,7 @@
 import { canViewChannel, getPresence, isThread, type Channel } from '@discord/core';
 import type { APIResolvedChannel, MessageResolvers } from 'discord-mana';
 import { client } from './client';
+import { filterUsers, getMentionableUsers, searchChannels, searchRoles } from './searchMentions';
 
 const { channels, currentUser, guilds, members, ownPresence, presences, users } = client.stores;
 
@@ -20,8 +21,42 @@ const toResolvedChannel = (channel: Channel): APIResolvedChannel => ({
   recipients: channel.recipient_ids?.flatMap((id) => users.getState().users[id] ?? []),
 });
 
+/** What the menus of apps offer. They can pick from the whole server, whatever the channel or the role allows. */
+const createSearch = (guildId: string): Pick<MessageResolvers, 'searchUsers' | 'searchRoles' | 'searchChannels'> => ({
+  searchUsers: (query) => {
+    const users = getMentionableUsers({ guild_id: guildId });
+
+    if (query === '') {
+      return users;
+    }
+
+    client.members.find([guildId], query);
+
+    return filterUsers(query, users, guildId);
+  },
+
+  searchRoles: (query) => {
+    const roles = Object.values(guilds.getState().guilds[guildId]?.roles ?? {});
+
+    return searchRoles(
+      query,
+      roles.filter(({ id }) => id !== guildId),
+    );
+  },
+
+  searchChannels: (query, types = []) => {
+    const found = Object.values(channels.getState().channels).filter((channel) => {
+      return channel.guild_id === guildId && (types.length === 0 || types.includes(channel.type)) && canView(channel);
+    });
+
+    return searchChannels(query, found).map(toResolvedChannel);
+  },
+});
+
 /** Looks up what mentions in markdown point to. It reads the stores when it's called, so it doesn't follow them. */
 export const createResolvers = (guildId: string | null): MessageResolvers => ({
+  ...(guildId && createSearch(guildId)),
+
   resolveUser: (id) => users.getState().users[id],
   resolveMember: (id) => members.getState().members[guildId ?? '']?.[id],
   resolveRole: (id) => guilds.getState().guilds[guildId ?? '']?.roles[id],

@@ -1,6 +1,14 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { CheckboxGroup, Modal, showToast, type APIAttachment, type ModalRenderProps } from 'discord-mana';
+import {
+  CheckboxGroup,
+  Modal,
+  ShieldIcon,
+  showToast,
+  tokens,
+  type APIAttachment,
+  type ModalRenderProps,
+} from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import type { MessageReference } from '@discord/core';
 import styles from './MarkAsNotSensitiveModal.module.css';
@@ -50,7 +58,12 @@ export const MarkAsNotSensitiveModal = ({
         ? client.reports.reportOwnNotSensitive(message, reported)
         : client.reports.reportNotSensitive(message, reported));
 
-      showToast({ text: intl.string(t.OBSCURED_CONTENT_MARK_FALSE_POSITIVE_SUCCESS), variant: 'success' });
+      showToast({
+        text: intl.string(t.OBSCURED_CONTENT_MARK_FALSE_POSITIVE_SUCCESS),
+        icon: ShieldIcon,
+        iconColor: tokens.colors.ICON_BRAND,
+      });
+
       props.onClose();
     } catch {
       showToast({ text: intl.string(t.ERROR_GENERIC_TITLE), variant: 'critical' });

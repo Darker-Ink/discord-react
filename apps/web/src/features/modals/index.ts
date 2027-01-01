@@ -1,5 +1,6 @@
 export { FormModal, type FormModalProps } from './components/FormModal';
 export { FormModalFrame, type FormModalFrameProps } from './components/FormModalFrame';
+export { LegacyConfirmModal } from './components/LegacyConfirmModal';
 export { ModalForm } from './components/ModalForm';
 export { useCloseGuard } from './hooks/useCloseGuard';
 export { useFormSubmit, type FormSubmit } from './hooks/useFormSubmit';

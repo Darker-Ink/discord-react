@@ -165,10 +165,27 @@ const withIds = (modal: APIModalInteractionResponseCallbackData): APIModalIntera
     ...component,
     id: ++id,
     ...('component' in component && { component: number(component.component as object) }),
+    ...('components' in component && { components: (component.components as object[]).map(number) }),
   });
 
   return { ...modal, components: modal.components.map(number) };
 };
+
+/** How forms were made before there were labels. */
+export const sampleOldAppModal = withIds({
+  custom_id: 'recipe',
+  title: 'Share a recipe',
+  components: [
+    {
+      type: ComponentType.ActionRow,
+      components: [{ type: ComponentType.TextInput, custom_id: 'name', label: 'Name', style: 1, required: true }],
+    },
+    {
+      type: ComponentType.ActionRow,
+      components: [{ type: ComponentType.TextInput, custom_id: 'steps', label: 'Steps', style: 2, required: false }],
+    },
+  ],
+});
 
 /** One of everything that a form from an app can have. */
 export const sampleAppModal = withIds({
@@ -180,7 +197,14 @@ export const sampleAppModal = withIds({
       type: ComponentType.Label,
       label: 'Name',
       description: 'What people call it',
-      component: { type: ComponentType.TextInput, custom_id: 'name', style: 1, min_length: 3, max_length: 20 },
+      component: {
+        type: ComponentType.TextInput,
+        custom_id: 'name',
+        style: 1,
+        min_length: 3,
+        max_length: 20,
+        required: true,
+      },
     },
     {
       type: ComponentType.Label,
@@ -200,7 +224,9 @@ export const sampleAppModal = withIds({
         type: ComponentType.StringSelect,
         custom_id: 'taste',
         placeholder: 'How does it taste?',
+        min_values: 1,
         max_values: 2,
+        required: true,
         options: [
           { label: 'Sweet', value: 'sweet', description: 'Like carrots' },
           { label: 'Salty', value: 'salty' },
@@ -214,6 +240,7 @@ export const sampleAppModal = withIds({
       component: {
         type: ComponentType.RadioGroup,
         custom_id: 'served',
+        required: true,
         options: [
           { label: 'Hot', value: 'hot' },
           { label: 'Cold', value: 'cold', description: 'For the summer' },
@@ -227,6 +254,8 @@ export const sampleAppModal = withIds({
         type: ComponentType.CheckboxGroup,
         custom_id: 'diets',
         min_values: 1,
+        max_values: 2,
+        required: true,
         options: [
           { label: 'Vegetarians', value: 'vegetarian' },
           { label: 'Vegans', value: 'vegan' },
@@ -249,29 +278,48 @@ export const sampleAppModalWithPickers = withIds({
     {
       type: ComponentType.Label,
       label: 'Cook',
-      component: { type: ComponentType.UserSelect, custom_id: 'cook' },
+      component: { type: ComponentType.UserSelect, custom_id: 'cook', min_values: 1, max_values: 1, required: true },
     },
     {
       type: ComponentType.Label,
       label: 'Invited roles',
       description: 'They get a ping',
-      component: { type: ComponentType.RoleSelect, custom_id: 'roles', max_values: 3, placeholder: 'Who may come?' },
+      component: {
+        type: ComponentType.RoleSelect,
+        custom_id: 'roles',
+        min_values: 1,
+        max_values: 3,
+        required: true,
+        placeholder: 'Who may come?',
+      },
     },
     {
       type: ComponentType.Label,
       label: 'Helpers',
-      component: { type: ComponentType.MentionableSelect, custom_id: 'helpers', max_values: 5, required: false },
+      component: {
+        type: ComponentType.MentionableSelect,
+        custom_id: 'helpers',
+        min_values: 0,
+        max_values: 5,
+        required: false,
+      },
     },
     {
       type: ComponentType.Label,
       label: 'Where to talk about it',
-      component: { type: ComponentType.ChannelSelect, custom_id: 'place' },
+      component: {
+        type: ComponentType.ChannelSelect,
+        custom_id: 'place',
+        min_values: 1,
+        max_values: 1,
+        required: true,
+      },
     },
     {
       type: ComponentType.Label,
       label: 'Menu',
       description: 'A picture or a document',
-      component: { type: ComponentType.FileUpload, custom_id: 'menu', max_values: 2 },
+      component: { type: ComponentType.FileUpload, custom_id: 'menu', min_values: 1, max_values: 2, required: true },
     },
   ],
 });

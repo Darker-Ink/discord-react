@@ -64,6 +64,9 @@ export default defineMessages({
   FOR_LATER_TOO_MANY_REMINDERS_BODY:
     "You've reached the limit for reminders ({max, number} total). To add more, please delete a few reminders.",
   FOR_LATER_TOO_MANY_TITLE: 'Oops! Limit reached.',
+  GUILD_AUTOMOD_REPORT_FEEDBACK_MODAL_SUBTITLE:
+    'Let us know if this message shouldn’t have been caught so we can improve AutoMod for the future. By doing this, you are also sending the flagged message to Discord.',
+  GUILD_AUTOMOD_REPORT_FEEDBACK_MODAL_TITLE: 'Did we get it wrong?',
   IMAGE_INPUT_ERROR_MODAL_TITLE: 'Failed to upload files',
   INACCESSIBLE_CHANNEL_LINK_SUBTITLE: "This link is to a server or channel you don't have access to.",
   INACCESSIBLE_CHANNEL_LINK_TITLE: "You don't have access to this link.",
@@ -89,6 +92,9 @@ export default defineMessages({
   MESSAGE_REQUESTS_SPAM_HAM_MODAL_SUBHEADER: "Are you sure this message isn't spam?",
   MESSAGE_REQUESTS_SPAM_HAM_OPT_OUT: "Don't show this again",
   MESSAGE_REQUESTS_SPAM_HAM_TOGGLE: 'Help improve our spam filter by forwarding this message to Discord',
+  MESSAGE_TOO_LONG_BODY_TEXT:
+    "Please make your message of {currentLength} characters shorter. We've set the limit at {maxLength} characters to be courteous to others.",
+  MESSAGE_TOO_LONG_HEADER: 'Your message is too long.',
   MODIFY_FOLLOWED_NEWS_HEADER: 'Are you sure?',
   NEVER_MIND: 'Never mind',
   OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_ADULT_V3:

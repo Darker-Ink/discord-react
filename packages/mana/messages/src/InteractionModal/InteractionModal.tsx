@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   CDN_URL,
   Avatar,
@@ -138,6 +138,12 @@ const buildSubmission = (
     }
   });
 
+/** What's filled in so far. */
+export interface InteractionModalDraft {
+  states: Record<string, ComponentState | undefined>;
+  uploads: Record<string, File>;
+}
+
 export interface InteractionModalProps {
   /** The modal, as the app sends it. */
   modal: APIModalInteractionResponseCallbackData;
@@ -154,6 +160,9 @@ export interface InteractionModalProps {
   resolved?: APIResolvedData;
   resolvers?: MessageResolvers;
   renderMarkdown?: RenderMessageMarkdown;
+  /** What was filled in when the same form was closed before. */
+  draft?: InteractionModalDraft;
+  onDraftChange?: (draft: InteractionModalDraft) => void;
   /** Largest file a FileUpload accepts, in bytes (defaults to Discord's 10 MB). */
   maxUploadSize?: number;
 }
@@ -171,6 +180,8 @@ export const InteractionModal = ({
   resolvers,
   renderMarkdown,
   maxUploadSize,
+  draft,
+  onDraftChange,
 }: InteractionModalProps) => {
   const i18n = useMessageI18n();
   const parentResolvers = useMessageResolvers();
@@ -180,13 +191,15 @@ export const InteractionModal = ({
   );
   const resolver = createResolver(mergedResolvers, resolved);
   const components = useMemo(() => createComponents(modal.components), [modal.components]);
-  const [states, setStates] = useState<Record<string, ComponentState | undefined>>({});
-  const [uploads, setUploads] = useState<Record<string, File>>({});
+  const [states, setStates] = useState<Record<string, ComponentState | undefined>>(draft?.states ?? {});
+  const [uploads, setUploads] = useState<Record<string, File>>(draft?.uploads ?? {});
   const [validationErrors, setValidationErrors] = useState<Record<string, string | null>>({});
   const [validators] = useState(() => new Set<() => boolean>());
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const modalContext = useMemo(() => ({ customId: modal.custom_id }), [modal.custom_id]);
+  useEffect(() => onDraftChange?.({ states, uploads }), [states, uploads, onDraftChange]);
+
   const iconURL =
     application.icon_url ??
     (application.icon != null

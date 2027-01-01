@@ -12,6 +12,7 @@
   "INACCESSIBLE_USER_LINK_SUBTITLE": "This link is to a user you don’t have access to.",
   "MASKED_LINK_ALERT_V2_CONFIRM_WEBSITE": "Visit site",
   "MESSAGE_RATE_LIMITED_HEADER": "WHOA THERE. WAY TOO SPICY!",
+  "MESSAGE_TOO_LONG_BODY_TEXT": "Please make your message of {currentLength} characters shorter. We’ve set the limit at {maxLength} characters to be courteous to others.",
   "OVERLAY_LINK_ALERT_TITLE": "Wait!",
   "PIN_MESSAGE_BODY": "Hey, just double-checking that you want to pin this message to #{channelName} for posterity and greatness?",
   "PIN_MESSAGE_BODY_PRIVATE_CHANNEL": "Hey, just double-checking that you want to pin this message to the current channel for posterity and greatness?",

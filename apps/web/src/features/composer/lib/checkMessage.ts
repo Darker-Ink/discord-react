@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { getMessageLimit, type Channel } from '@discord/core';
 import { messageModals } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
 import { getCooldownEnd } from './lastSent';
@@ -41,8 +41,14 @@ interface TooLongOptions {
   onUploaded: () => void;
 }
 
-/** Offers to send it as a file. */
+/** Offers to send it as a file, except with Nitro. */
 export const explainTooLong = ({ channelId, content, maxLength, onUploaded }: TooLongOptions) => {
+  if (maxLength > getMessageLimit(null)) {
+    void messageModals.messageTooLongForNitro.open({ length: content.length, maxLength });
+
+    return;
+  }
+
   void messageModals.messageTooLong.open({
     maxLength,
 

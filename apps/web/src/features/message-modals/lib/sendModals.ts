@@ -79,6 +79,13 @@ export const sendModals = {
     onConfirm: onUploadAsFile,
   })),
 
+  /** With Nitro, where there's no longer limit to have. */
+  messageTooLongForNitro: defineAlert(({ length, maxLength }: { length: number; maxLength: number }) => ({
+    title: intl.string(t.MESSAGE_TOO_LONG_HEADER),
+    subtitle: intl.formatToPlainString(t.MESSAGE_TOO_LONG_BODY_TEXT, { currentLength: length, maxLength }),
+    size: 'sm',
+  })),
+
   sendingTooFast: defineAlert(() => ({
     title: intl.string(t.MESSAGE_RATE_LIMITED_HEADER),
     subtitle: intl.string(t.MESSAGE_RATE_LIMITED_BODY),

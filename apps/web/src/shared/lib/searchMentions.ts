@@ -1,11 +1,14 @@
 import { canViewChannel, type Channel, type Guild, type Role, type User } from '@discord/core';
-import { client } from '@/shared/lib/client';
-import { getMatchScore, isGoodMatch } from '@/shared/lib/matchScore';
+import { client } from './client';
+import { getMatchScore, isGoodMatch } from './matchScore';
 
 const getMembers = (guildId: string | undefined) => client.stores.members.getState().members[guildId ?? ''];
 
 /** Everyone the client knows in the server or the DM. */
-export const getMentionableUsers = ({ guild_id: guildId, recipient_ids: recipientIds = [] }: Channel): User[] => {
+export const getMentionableUsers = ({
+  guild_id: guildId,
+  recipient_ids: recipientIds = [],
+}: Pick<Channel, 'guild_id' | 'recipient_ids'>): User[] => {
   const { users } = client.stores.users.getState();
   const ownId = client.stores.currentUser.getState().user?.id ?? '';
   const ids = guildId ? Object.keys(getMembers(guildId) ?? {}) : [...recipientIds, ownId];
@@ -37,6 +40,19 @@ interface MentionScope {
   guild: Guild | undefined;
 }
 
+/** The ones that fit best first. */
+export const filterUsers = (query: string, users: User[], guildId: string | undefined) => {
+  const getScore = (user: User) => {
+    return Math.max(...getNames(user, guildId).map((name) => getMatchScore(name, query)));
+  };
+
+  return users
+    .map((user) => ({ user, score: getScore(user), name: user.global_name ?? user.username }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => Number(isGoodMatch(b.score)) - Number(isGoodMatch(a.score)) || a.name.localeCompare(b.name))
+    .map(({ user }) => user);
+};
+
 /** People who can read the channel. Without a query that's the last ones to write, if there are any. */
 export const searchUsers = (query: string, { channel, source, guild }: MentionScope) => {
   const users = getMentionableUsers(channel);
@@ -50,16 +66,11 @@ export const searchUsers = (query: string, { channel, source, guild }: MentionSc
     }
   }
 
-  const getScore = (user: User) => {
-    return Math.max(...getNames(user, guild?.id).map((name) => getMatchScore(name, query)));
-  };
+  const readers = users.filter(({ id }) => {
+    return !guild || canViewChannel(guild, source, getMembers(guild.id)?.[id], id);
+  });
 
-  return users
-    .map((user) => ({ user, score: getScore(user), name: user.global_name ?? user.username }))
-    .filter(({ score }) => score > 0)
-    .filter(({ user: { id } }) => !guild || canViewChannel(guild, source, getMembers(guild.id)?.[id], id))
-    .sort((a, b) => Number(isGoodMatch(b.score)) - Number(isGoodMatch(a.score)) || a.name.localeCompare(b.name))
-    .map(({ user }) => user);
+  return filterUsers(query, readers, guild?.id);
 };
 
 /** The ones that fit best first. */

@@ -1,20 +1,17 @@
-import {
-  openInteractionModal,
-  openMediaViewer,
-  renderMessageMarkdown,
-  type OpenInteractionModalOptions,
-  type OpenMediaViewerOptions,
-} from 'discord-mana';
-import type { ModalOpener } from '@/features/modals';
-
-/** A form from an app. */
-const interaction: ModalOpener<OpenInteractionModalOptions> = {
-  open: async (props) => openInteractionModal({ renderMarkdown: renderMessageMarkdown, ...props }),
-};
+import { openMediaViewer, type OpenMediaViewerOptions } from 'discord-mana';
+import { defineModal, type ModalOpener } from '@/features/modals';
 
 const mediaViewer: ModalOpener<OpenMediaViewerOptions> = {
   open: async (props) => openMediaViewer(props),
 };
 
-/** These come from discord-mana, so they only need the same way to open them. */
-export const manaModals = { interaction, mediaViewer };
+/** What they look like comes from discord-mana. */
+export const manaModals = {
+  mediaViewer,
+
+  /** On top of what's open, like the form that this one is the answer to. */
+  appForm: defineModal(
+    () => import('@/features/message-modals/components/AppFormModal').then((module) => module.AppFormModal),
+    { stackNextByDefault: true },
+  ),
+};

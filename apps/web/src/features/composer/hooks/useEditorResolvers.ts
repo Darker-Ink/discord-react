@@ -1,7 +1,7 @@
 import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
 import type { EditorCustomEmoji, EditorResolvers, EmojiPickerGuild } from 'discord-mana';
 import { useMemo } from 'react';
-import { getMentionableUsers, searchChannels, searchRoles, searchUsers } from '@/features/composer/lib/searchMentions';
+import { getMentionableUsers, searchChannels, searchRoles, searchUsers } from '@/shared/lib/searchMentions';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';

@@ -1,6 +1,6 @@
 import { HttpStatus, APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Stack, type APIAttachment, type APIMessage } from 'discord-mana';
+import { Stack, type APIMessage } from 'discord-mana';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
@@ -77,24 +77,15 @@ export const messageConfirms = {
     size: 'sm',
   })),
 
-  removeEmbeds: defineConfirm(({ message }: MessageProps) => ({
-    title: intl.string(t.SUPPRESS_EMBED_TITLE),
-    subtitle: intl.string(t.SUPPRESS_EMBED_BODY),
-    children: intl.string(t.SUPPRESS_EMBED_TIP),
-    size: 'sm',
-    confirmText: intl.string(t.SUPPRESS_EMBED_CONFIRM),
-    onConfirm: () => void client.messages.suppressEmbeds(message),
-  })),
+  automodMistake: defineModal(() =>
+    import('@/features/message-modals/components/AutomodMistakeModal').then((module) => module.AutomodMistakeModal),
+  ),
 
-  removeAttachment: defineConfirm(({ message, attachment }: MessageProps & { attachment: APIAttachment }) => ({
-    title: intl.string(t.REMOVE_ATTACHMENT_TITLE),
-    subtitle: intl.string(t.REMOVE_ATTACHMENT_BODY),
-    confirmText: intl.string(t.REMOVE_ATTACHMENT_CONFIRM),
+  removeEmbeds: defineModal(() =>
+    import('@/features/message-modals/components/RemoveEmbedsModal').then((module) => module.RemoveEmbedsModal),
+  ),
 
-    onConfirm: () => {
-      const remaining = (message.attachments ?? []).map(({ id }) => id).filter((id) => id !== attachment.id);
-
-      void client.messages.setAttachments(message, remaining);
-    },
-  })),
+  removeAttachment: defineModal(() =>
+    import('@/features/message-modals/components/RemoveAttachmentModal').then((module) => module.RemoveAttachmentModal),
+  ),
 };

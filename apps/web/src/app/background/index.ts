@@ -8,6 +8,7 @@ import { client } from '@/shared/lib/client';
 import { startKeepingOnTop } from './keepOnTop';
 import { startLabelingTray } from './labelTray';
 import { startMutingNewServers } from './muteNewServers';
+import { startOpeningAppForms } from './openAppForms';
 import { startAwayReports } from './reportAway';
 import { startSavingBeforeClose } from './saveBeforeClose';
 import { startWatchingStreaming } from './watchStreaming';
@@ -33,4 +34,5 @@ export const startBackground = () => {
   startMutingNewServers();
   startWatchingDeniedDevices();
   startZoom();
+  startOpeningAppForms();
 };
