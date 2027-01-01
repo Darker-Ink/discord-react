@@ -19,7 +19,6 @@ export const ListButtons = () => {
       />
 
       {contextMenu}
-
       <ListButton id="discover" icon={CompassIcon} label="Discover" />
     </>
   );
