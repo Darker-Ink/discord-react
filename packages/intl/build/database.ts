@@ -11,8 +11,11 @@ import { DEFAULT_LOCALE, findAreas, findLocales, getEnglishPath, getTranslationP
 
 type Compiled = Record<string, unknown>;
 
-/** Forgets messages that aren't in a file anymore. */
-const REPLACE: IntlDatabaseInsertStrategy = 2;
+/**
+ * Forgets messages that aren't in a file anymore. The same message in two areas is fine, that happens when two people add
+ * it at the same time.
+ */
+const REPLACE: IntlDatabaseInsertStrategy = 3;
 
 /** The library only takes definitions from files that end in `.js`. */
 const toDefinitionsId = (area: string) => getEnglishPath(area).replace(/\.ts$/, '.js');

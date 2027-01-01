@@ -22,17 +22,17 @@ const findUsedNames = async () => {
   return used;
 };
 
-/** Removes messages that no code uses. */
-export const prune = async (source: Source, locales: string[]) => {
+/** Removes messages that no code uses, and ones that another area has too. */
+export const prune = async (source: Source, locales: string[], only: string[]) => {
   const used = await findUsedNames();
 
   readMessages();
 
   for (const area of findAreas()) {
     const messages = Object.entries(getEnglishText(area));
-    const unused = messages.filter(([name]) => !used.has(name)).map(([name]) => name);
+    const unused = messages.filter(([name]) => !used.delete(name)).map(([name]) => name);
 
-    if (unused.length === 0) {
+    if (unused.length === 0 || (only.length > 0 && !only.includes(area))) {
       continue;
     }
 
@@ -40,7 +40,7 @@ export const prune = async (source: Source, locales: string[]) => {
 
     // Our own text is written by hand, so it's also removed by hand.
     if (messages.some(([name]) => name in source)) {
-      await writeArea(area, Object.fromEntries(messages.filter(([name]) => used.has(name))), source, locales);
+      await writeArea(area, Object.fromEntries(messages.filter(([name]) => !unused.includes(name))), source, locales);
     }
   }
 

@@ -11,7 +11,7 @@ const HELP = `
 pnpm messages find <all.json> <text or name>...      looks for messages
 pnpm messages add <all.json> <area> <name>...        adds messages in every language
 pnpm messages sync <all.json>                        writes every language again
-pnpm messages prune <all.json>                       removes messages that aren't used
+pnpm messages prune <all.json> [area]...             removes messages that aren't used
 pnpm messages types                                  makes the types of t
 `;
 
@@ -45,7 +45,7 @@ const run = async () => {
       return sync(source, locales);
 
     case 'prune':
-      return prune(source, locales);
+      return prune(source, locales, rest);
   }
 };
 
