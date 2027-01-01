@@ -1,5 +1,7 @@
 import { HelpArticle, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { Text } from 'discord-mana';
+import { downloadApps } from '@/features/account/lib/toolModals';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
 
@@ -7,6 +9,11 @@ interface SwitchChannelProps {
   channel: Channel;
   onConfirm: () => void;
 }
+
+/** What Discord calls this problem, for its support. */
+const STREAM_FULL_CODE = 2010;
+
+const openDownloads = () => void downloadApps.open();
 
 const openDeviceHelp = () => {
   const isFirefox = navigator.userAgent.includes('Firefox/');
@@ -51,6 +58,33 @@ export const voiceModals = {
     buttonText: intl.string(t.HELP_DESK),
     onConfirm: openDeviceHelp,
   })),
+
+  voiceUnsupported: defineConfirm(() => ({
+    title: intl.string(t.UNSUPPORTED_BROWSER),
+    subtitle: intl.string(t.UNSUPPORTED_BROWSER_DETAILS),
+    confirmText: intl.string(t.DOWNLOAD_APP),
+    variant: 'primary',
+    onConfirm: openDownloads,
+  })),
+
+  streamFull: defineAlert(() => ({
+    title: intl.string(t.STREAM_FULL_MODAL_HEADER),
+    subtitle: intl.string(t.STREAM_FULL_MODAL_BODY),
+
+    children: (
+      <Text variant="body-md/medium" color="text-muted" selectable>
+        {intl.formatToPlainString(t.AV_ERROR_CODE, { errorCode: STREAM_FULL_CODE })}
+      </Text>
+    ),
+  })),
+
+  streamPrivacyCode: defineModal(() =>
+    import('./components/StreamPrivacyCodeModal').then((module) => module.StreamPrivacyCodeModal),
+  ),
+
+  newDevice: defineModal(() => import('./components/NewDeviceModal').then((module) => module.NewDeviceModal), {
+    modalKey: 'new-device',
+  }),
 
   suppressed: defineAlert(() => ({
     title: intl.string(t.SUPPRESSED),

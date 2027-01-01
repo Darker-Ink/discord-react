@@ -24,4 +24,6 @@ export { useHasVideo } from './hooks/useHasVideo';
 export { useVideoLimit } from './hooks/useVideoLimit';
 export { useCameraPreview } from './hooks/useCameraPreview';
 export { renderCameraPreviewItem } from './lib/renderCameraPreviewItem';
+export { startSuggestingDevices } from './lib/suggestDevices';
+export { startWatchingFullStreams } from './lib/watchFullStreams';
 export { startWatchingDeniedDevices } from './lib/watchDeniedDevices';

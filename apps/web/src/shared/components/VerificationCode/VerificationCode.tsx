@@ -4,13 +4,16 @@ import { Badge, CircleCheckIcon, Clickable, CopyIcon, Heading, Spinner, Text, To
 import styles from './VerificationCode.module.css';
 
 interface VerificationCodeProps {
+  title: string;
+
   /** In groups of five digits. Null while it's being worked out. */
   code: string[] | null;
 
-  isVerified: boolean;
+  /** Left out for codes that aren't marked as verified. */
+  isVerified?: boolean;
 }
 
-export const VerificationCode = ({ code, isVerified }: VerificationCodeProps) => {
+export const VerificationCode = ({ title, code, isVerified }: VerificationCodeProps) => {
   const [isCopied, setIsCopied] = useState(false);
 
   const copy = async (text: string) => {
@@ -22,7 +25,7 @@ export const VerificationCode = ({ code, isVerified }: VerificationCodeProps) =>
     <div>
       <div className={styles.header}>
         <Heading variant="body-sm/semibold" color="text-strong">
-          {intl.string(t.E2EE_VERIFICATION_CODE)}
+          {title}
         </Heading>
 
         {code && (
@@ -41,29 +44,29 @@ export const VerificationCode = ({ code, isVerified }: VerificationCodeProps) =>
           </Tooltip>
         )}
 
-        <div className={styles.state}>
-          {code && (
+        {code && isVerified !== undefined && (
+          <div className={styles.state}>
             <Badge
               type={{ text: intl.string(isVerified ? t.E2EE_VERIFIED : t.NEW) }}
               variant={isVerified ? 'primary' : 'critical'}
             />
-          )}
-        </div>
-      </div>
-
-      <div className={styles.code}>
-        {code ? (
-          code.map((part, index) => (
-            <Text key={index} className={styles.part} variant="mono-md/bold" color="text-default">
-              {part}
-            </Text>
-          ))
-        ) : (
-          <div className={styles.loading}>
-            <Spinner />
           </div>
         )}
       </div>
+
+      {code ? (
+        <div className={styles.code}>
+          {code.map((part, index) => (
+            <Text key={index} className={styles.part} variant="mono-md/bold" color="text-default">
+              {part}
+            </Text>
+          ))}
+        </div>
+      ) : (
+        <div className={styles.loading}>
+          <Spinner />
+        </div>
+      )}
     </div>
   );
 };

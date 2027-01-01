@@ -3,8 +3,8 @@ import { intl, t } from '@discord/i18n';
 import { InlineNotice, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
+import { VerificationCode } from '@/shared/components/VerificationCode';
 import { getDisplayName, type Person } from '@/shared/lib/names';
-import { VerificationCode } from './VerificationCode';
 import styles from './VerifyDeviceModal.module.css';
 
 interface VerifyDeviceModalProps extends ModalRenderProps {
@@ -79,7 +79,7 @@ export const VerifyDeviceModal = ({
         />
       )}
 
-      <VerificationCode code={code} isVerified={isVerified} />
+      <VerificationCode title={intl.string(t.E2EE_VERIFICATION_CODE)} code={code} isVerified={isVerified} />
 
       <Text variant="body-sm/normal" color="text-muted" className={styles.explanation}>
         {getExplanation({ user, isMyKeyPersistent, isTheirKeyPersistent })}

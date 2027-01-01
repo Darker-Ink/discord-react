@@ -3,7 +3,8 @@ import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, ScreenXIcon } from 'discord-mana';
 import { useViewItems } from '@/features/call/hooks/useViewItems';
 import { useOwnStreamItems } from '@/features/screen-share';
-import { renderVolumeItem, watchStream } from '@/features/voice';
+import { renderVolumeItem, voiceModals, watchStream } from '@/features/voice';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { client } from '@/shared/lib/client';
@@ -22,6 +23,10 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
   const ownItems = useOwnStreamItems();
   const view = useViewItems(channel);
   const { volume, isMuted } = useUserVolume(userId, 'stream');
+
+  const isEncrypted = useClientStore('rtcConnections', ({ streams }) => {
+    return Boolean(streams[id]?.encryption?.epochAuthenticator);
+  });
 
   /** On a stage everyone watches. */
   const canStop = channel.type !== ChannelType.GuildStageVoice;
@@ -45,6 +50,14 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
     );
   };
 
+  const privacyItem = isEncrypted && (
+    <MenuItem
+      id="privacy-code"
+      label={intl.string(t.E2EE_VIEW_STREAM_PRIVACY_CODE)}
+      action={() => void voiceModals.streamPrivacyCode.open({ streamKey: id })}
+    />
+  );
+
   return (
     <Menu
       navId="stream-context"
@@ -53,7 +66,10 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
       onClose={onClose}
       onSelect={undefined}
     >
-      <MenuGroup>{isOwn ? ownItems : renderWatchItem()}</MenuGroup>
+      <MenuGroup>
+        {isOwn ? ownItems : renderWatchItem()}
+        {!isOwn && privacyItem}
+      </MenuGroup>
 
       {!isOwn && isOpen && (
         <MenuGroup>
@@ -80,6 +96,7 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
           <MenuItem id="more-options" label={intl.string(t.MORE_OPTIONS)}>
             {view.ownStream}
             {view.pausedPreview}
+            {privacyItem}
           </MenuItem>
         </MenuGroup>
       )}

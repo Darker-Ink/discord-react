@@ -5,7 +5,7 @@ import { startSoundboard } from '@/features/soundboard';
 import { startFollowingTasks } from '@/features/server-guide/lib/followTasks';
 import { startStageMusic } from '@/features/stages';
 import { startUpdates } from '@/features/updates';
-import { startWatchingDeniedDevices } from '@/features/voice';
+import { startSuggestingDevices, startWatchingDeniedDevices, startWatchingFullStreams } from '@/features/voice';
 import { client } from '@/shared/lib/client';
 import { startKeepingOnTop } from './keepOnTop';
 import { startLabelingTray } from './labelTray';
@@ -38,6 +38,8 @@ export const startBackground = () => {
   startKeepingOnTop();
   startMutingNewServers();
   startWatchingDeniedDevices();
+  startWatchingFullStreams();
+  startSuggestingDevices();
   startZoom();
   startOpeningAppForms();
   startFollowingTasks();

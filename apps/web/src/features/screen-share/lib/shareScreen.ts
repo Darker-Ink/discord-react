@@ -1,5 +1,6 @@
 import type { ScreenChoice, ScreenDevice } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { downloadApps } from '@/features/account/lib/toolModals';
 import { defineAlert, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
@@ -10,6 +11,13 @@ const goLiveModal = defineModal(() =>
 const noPermission = defineAlert(() => ({
   title: intl.string(t.WARNING_SCREEN_RECORDING_PERMISSION_TITLE),
   subtitle: intl.string(t.WARNING_SCREEN_RECORDING_PERMISSION_BODY),
+}));
+
+const screenShareUnavailable = defineAlert(() => ({
+  title: intl.string(t.SCREENSHARE_UNAVAILABLE),
+  subtitle: intl.string(t.SCREENSHARE_UNAVAILABLE_DOWNLOAD_APP),
+  buttonText: intl.string(t.DOWNLOAD_APP),
+  onConfirm: () => void downloadApps.open(),
 }));
 
 const isSharing = () => {
@@ -43,6 +51,8 @@ export const shareChoice = async (choice: ScreenChoice) => {
 export const shareScreen = () => {
   if (window.desktop) {
     void goLiveModal.open();
+  } else if (!client.voice.canShareScreen) {
+    void screenShareUnavailable.open();
   } else {
     void share();
   }

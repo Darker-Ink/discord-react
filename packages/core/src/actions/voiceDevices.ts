@@ -95,6 +95,12 @@ export const createVoiceDeviceActions = (
   };
 
   return {
+    /** Old browsers can't do calls. */
+    isSupported: session !== null,
+
+    /** Browsers on phones can't share a screen. */
+    canShareScreen: session?.browser.canShareScreen ?? false,
+
     /** On this device only. */
     setSettings: (change: Partial<VoiceSettings>) => dispatcher.dispatch('VOICE_SETTINGS_CHANGE', change),
 

@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { defineConfirm } from '@/features/modals';
 import { openConversation } from '@/features/dms';
 import { addFriend } from '@/features/users';
+import { voiceModals } from '@/features/voice/modals';
 import { client } from '@/shared/lib/client';
 import type { Person } from '@/shared/lib/names';
 
@@ -31,8 +32,15 @@ const callConfirm = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => 
   onConfirm,
 }));
 
+/** Returns whether the browser can do calls. If it can't, it says so. */
 export const joinCall = (channelId: string, options?: { video?: boolean }) => {
-  client.voice.join(null, channelId, options);
+  if (client.voice.isSupported) {
+    client.voice.join(null, channelId, options);
+  } else {
+    void voiceModals.voiceUnsupported.open();
+  }
+
+  return client.voice.isSupported;
 };
 
 /** Joins the call of a DM or group, and calls everyone in it. */
@@ -60,9 +68,9 @@ export const startCall = async (channel: Channel, { video, isQuiet = false }: Ca
     }
   }
 
-  joinCall(channel.id, { video });
+  const isJoined = joinCall(channel.id, { video });
 
-  if (isRingable && !isQuiet) {
+  if (isJoined && isRingable && !isQuiet) {
     // The call goes on without it.
     await client.calls.ring(channel.id).catch(() => undefined);
   }

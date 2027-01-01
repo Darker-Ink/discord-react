@@ -95,6 +95,12 @@ export const joinVoice = async (channel: Channel) => {
     return true;
   }
 
+  if (!client.voice.isSupported) {
+    void voiceModals.voiceUnsupported.open();
+
+    return false;
+  }
+
   return (await askAboutUnwanted(channel)) && (await askAboutSwitch(channel)) && connect(channel);
 };
 
