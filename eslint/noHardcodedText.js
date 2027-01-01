@@ -49,8 +49,9 @@ const NOT_SHOWN = new Set([
   'style',
 ]);
 
-/** Calls where text is a selector, or for developers. */
-const TECHNICAL_CALL = /^(?:console|cn|clsx|matches|closest|matchMedia|createContext|querySelector(?:All)?)$/;
+/** Calls where text is a selector or a date's format, or for developers. */
+const TECHNICAL_CALL =
+  /^(?:console|cn|clsx|matches|closest|matchMedia|createContext|formatDate|querySelector(?:All)?)$/;
 
 /** The same in every language, or only for Discord's server. */
 const FIXED = new Set(['Mac OS', 'Mac OS X', 'Add Friend', 'Custom Status', 'Join Guild']);

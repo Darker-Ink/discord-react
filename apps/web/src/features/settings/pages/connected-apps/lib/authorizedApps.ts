@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { category, custom } from '@/features/settings/lib/nodes/define';
 import { AuthorizedApps } from '@/features/settings/pages/connected-apps/components/AuthorizedApps';
-import { loadAuthorizations } from './authorizations';
+import { loadAuthorizations } from '@/features/settings/lib/authorizations';
 
 const appList = custom({
   key: 'authorized_apps_list_setting',

@@ -7,6 +7,10 @@
   background-color: var(--background-mod-subtle);
 }
 
+.clickable {
+  cursor: pointer;
+}
+
 .info {
   flex: 1;
   min-width: 0;
@@ -28,4 +32,11 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.trailing {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
 }

@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { Mask, MaskIDs, Stack, Switch } from 'discord-mana';
 import type { Ref } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { ServerPicture } from './ServerPicture';
+import { ServerPicture } from '@/features/settings/components/common/ServerPicture';
 import styles from './ServerRow.module.css';
 
 const ICON_SIZE = 48;

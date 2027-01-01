@@ -1,8 +1,8 @@
 import type { Application } from '@discord/core';
 import { messageModals } from '@/features/message-modals';
-import { useAuthorizations } from '@/features/settings/pages/connected-apps/lib/authorizations';
+import { useAuthorizations } from '@/features/settings/lib/authorizations';
 import { getConnectPage } from '@/features/settings/pages/connected-apps/lib/connectableApps';
-import { getApplicationIconURL } from '@/shared/lib/applications';
+import { getAppIconURL } from '@/shared/lib/cdn';
 import { ConnectButton } from './ConnectButton';
 
 interface AppButtonProps {
@@ -17,7 +17,7 @@ export const AppButton = ({ app }: AppButtonProps) => {
   return (
     <ConnectButton
       name={app.name}
-      icon={getApplicationIconURL(app)}
+      icon={getAppIconURL(app, 128)}
       isRound
       isDisabled={!isLoaded || !url}
       onClick={() => url && void messageModals.leaveDiscord.open({ url })}

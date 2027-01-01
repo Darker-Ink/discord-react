@@ -2,7 +2,7 @@ import type { Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, IconButton, Stack, Text } from 'discord-mana';
 import { StackedIcons } from '@/features/settings/components/common/StackedIcons';
-import { ServerPicture } from './ServerPicture';
+import { ServerPicture } from '@/features/settings/components/common/ServerPicture';
 import styles from './MoreServersRow.module.css';
 
 const ICON_SIZE = 48;

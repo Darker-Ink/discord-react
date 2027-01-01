@@ -1,6 +1,5 @@
 import { ActivityRestriction, getEntryGuildIds, type Guild } from '@discord/core';
 import { client } from '@/shared/lib/client';
-import { sortByJoinTime } from './sortServers';
 
 const LARGE_SERVER_SIZE = 200;
 
@@ -19,6 +18,15 @@ export interface AffectedServers {
 }
 
 const LARGE_OR_NOT = [true, false];
+
+const getJoinTime = ({ joined_at: joinedAt }: Guild) => new Date(joinedAt ?? 0).getTime();
+
+export const sortByJoinTime = (servers: Guild[]) => servers.toSorted((a, b) => getJoinTime(b) - getJoinTime(a));
+
+/** Whether fewer servers see it. */
+export const isStricter = (setting: ActivityRestriction, other: ActivityRestriction) => {
+  return LARGE_OR_NOT.some((isLarge) => !isShared(setting, isLarge) && isShared(other, isLarge));
+};
 
 /** The servers that aren't yet the way a new default says. New servers follow it by themselves. */
 export const getAffectedServers = (before: ActivityRestriction, after: ActivityRestriction): AffectedServers | null => {

@@ -4,7 +4,7 @@ import { category, custom, link, radio, related } from '@/features/settings/lib/
 import { accountSetting } from '@/features/settings/lib/values';
 import { SharedServers } from '@/features/settings/pages/activity-privacy/components/SharedServers';
 import { client } from '@/shared/lib/client';
-import { getAffectedServers } from './affectedServers';
+import { getAffectedServers } from '@/features/settings/lib/affectedServers';
 import { confirmServerUpdate } from './confirmServerUpdate';
 
 const defaultRestriction = accountSetting('defaultGuildsActivityRestricted');

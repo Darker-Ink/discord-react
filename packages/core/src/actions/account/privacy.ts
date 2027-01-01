@@ -22,6 +22,7 @@ export const createPrivacyActions = (context: ActionContext) => {
   const setConsents = (consents: Consents) => dispatcher.dispatch('CONSENTS_CHANGE', { consents });
 
   const setEmailSettings = (settings: EmailSettings) => dispatcher.dispatch('EMAIL_SETTINGS_CHANGE', { settings });
+
   const loadStanding = createLoader<AccountStanding>(context, {
     get: () => stores.account.getState().standing,
     set: (_key, standing) => dispatcher.dispatch('ACCOUNT_STANDING_CHANGE', { standing }),

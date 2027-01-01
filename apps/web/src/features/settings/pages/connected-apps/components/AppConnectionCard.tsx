@@ -2,8 +2,8 @@ import type { AppAuthorization, ApplicationIdentity } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Switch } from 'discord-mana';
 import { accountModals } from '@/features/account';
-import { deauthorize } from '@/features/settings/pages/connected-apps/lib/authorizations';
-import { getApplicationIconURL } from '@/shared/lib/applications';
+import { deauthorize } from '@/features/settings/lib/authorizations';
+import { getAppIconURL } from '@/shared/lib/cdn';
 import { client } from '@/shared/lib/client';
 import { ConnectionHeader } from './ConnectionHeader';
 import styles from './ConnectionFrame.module.css';
@@ -30,7 +30,7 @@ export const AppConnectionCard = ({ identity, authorization }: AppConnectionCard
     <div className={styles.connection}>
       <ConnectionHeader
         name={profile?.username ?? ''}
-        icon={getApplicationIconURL(application)}
+        icon={getAppIconURL(application, 128)}
         hasRoundIcon
         service={application.name}
         serviceColor="text-strong"

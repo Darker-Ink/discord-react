@@ -1,11 +1,4 @@
-import {
-  AgeGatedFeature,
-  hasAgeGroup,
-  isAgeGated,
-  isBlockedByAge,
-  isKnownAdult,
-  isKnownTeen,
-} from '@discord/core';
+import { AgeGatedFeature, hasAgeGroup, isAgeGated, isBlockedByAge, isKnownAdult, isKnownTeen } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { openAgeCheck, useAgeNotice } from '@/features/settings/lib/ageNotices';
 import { category, custom, link, related, toggle } from '@/features/settings/lib/nodes/define';

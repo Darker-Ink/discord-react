@@ -9,7 +9,7 @@ import {
 import { intl, t } from '@discord/i18n';
 import { useOrderedGuilds } from '@/features/guild-list';
 import { GuildStack } from '@/features/settings/components/common/GuildStack';
-import { getSharingChange, isStricter } from '@/features/settings/lib/activitySharing';
+import { getAffectedServers, isStricter } from '@/features/settings/lib/affectedServers';
 import { createTeenNotice, createUnconfirmedNotice } from '@/features/settings/lib/ageNotices';
 import { category, link, radio, related, toggle } from '@/features/settings/lib/nodes/define';
 import { accountSetting } from '@/features/settings/lib/values';
@@ -56,10 +56,10 @@ const suggestActivityChange = (from: ProfileVisibility, to: ProfileVisibility) =
     return;
   }
 
-  const change = getSharingChange(current, restriction);
+  const affected = getAffectedServers(current, restriction);
 
-  if (change) {
-    void shareActivityToo.open({ change, restriction, name: intl.string(name).toLowerCase() });
+  if (affected) {
+    void shareActivityToo.open({ affected, restriction, name: intl.string(name).toLowerCase() });
   }
 };
 

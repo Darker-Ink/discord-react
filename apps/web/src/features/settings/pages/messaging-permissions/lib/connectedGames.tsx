@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { StackedIcons } from '@/features/settings/components/common/StackedIcons';
-import { loadAuthorizedApps } from '@/features/settings/lib/authorizedApps';
+import { loadAuthorizations } from '@/features/settings/lib/authorizations';
 import { category, custom, link, radio, related, toggle } from '@/features/settings/lib/nodes/define';
 import { accountSetting } from '@/features/settings/lib/values';
 import { GameIcon } from '@/features/settings/pages/messaging-permissions/components/GameIcon';
@@ -93,7 +93,7 @@ export const connectedGamesCategory = category({
     );
   },
 
-  onShow: () => void loadAuthorizedApps(),
+  onShow: () => void loadAuthorizations(),
 
   items: [
     gameFriendMessages,

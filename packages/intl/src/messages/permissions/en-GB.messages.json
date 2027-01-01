@@ -65,5 +65,11 @@
   "ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_CATEGORY_EVERYONE": "Allows members to view these channels by default. Disabling this for @everyone will make text channels private. Disabling this and the 'Connect' permission for @everyone will make voice channels private.",
   "ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_VOICE_EVERYONE": "Allows members to view this channel by default. Disabling this and the 'Connect' permission for @everyone will make this channel private.",
   "ROLE_PERMISSIONS_VIEW_CREATOR_MONETIZATION_ANALYTICS_DESCRIPTION": "Allows members to view Server Subscription Insights, which shows data on revenue, subscribers and free trials.",
-  "ROLE_PERMISSIONS_VIEW_GUILD_ANALYTICS_DESCRIPTION": "Allows members to view Server Insights, which shows data on community growth, engagement and more. This will allow them to see certain data about channel activity, even for channels they cannot access."
+  "ROLE_PERMISSIONS_VIEW_GUILD_ANALYTICS_DESCRIPTION": "Allows members to view Server Insights, which shows data on community growth, engagement and more. This will allow them to see certain data about channel activity, even for channels they cannot access.",
+  "SCOPE_ACTIVITIES_READ": "Access your 'Active Now' activities",
+  "SCOPE_APPLICATIONS_STORE_UPDATE": "Manage store SKUs, listings and assets",
+  "SCOPE_GUILDS_MEMBERS_READ": "Read your member info (nickname, avatar, roles etc.) for servers you belong to",
+  "SCOPE_IDENTIFY": "Access your username, avatar and banner",
+  "SCOPE_RELATIONSHIPS_READ": "See your friends, pending friend requests and blocked users",
+  "SCOPE_VOICE_GUILDS_MEMBERS_READ": "Read member info (nickname, avatar, roles etc.) for servers you belong to"
 }

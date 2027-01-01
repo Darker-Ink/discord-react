@@ -1,11 +1,16 @@
 import { intl, t } from '@discord/i18n';
-import { Heading, StackedGuildIcons, Text } from 'discord-mana';
-import type { AffectedServers } from '@/features/settings/pages/activity-privacy/lib/affectedServers';
+import clsx from 'clsx';
+import { ChevronLargeRightIcon, Clickable, Heading, StackedGuildIcons, Text, tokens } from 'discord-mana';
+import type { AffectedServers } from '@/features/settings/lib/affectedServers';
 import { useFrequentKeys } from '@/shared/hooks/useFrequentKeys';
 import styles from './AffectedServersCard.module.css';
 
+interface AffectedServersCardProps extends AffectedServers {
+  onClick?: () => void;
+}
+
 /** How many servers a change is about, and the ones the user opens the most. */
-export const AffectedServersCard = ({ isRestricting, servers }: AffectedServers) => {
+export const AffectedServersCard = ({ isRestricting, servers, onClick }: AffectedServersCardProps) => {
   const places = useFrequentKeys('place');
 
   const getRank = (id: string) => {
@@ -17,8 +22,8 @@ export const AffectedServersCard = ({ isRestricting, servers }: AffectedServers)
   const sorted = servers.toSorted((a, b) => getRank(a.id) - getRank(b.id));
   const guildName = sorted[0]?.name ?? '';
 
-  return (
-    <div className={styles.card}>
+  const content = (
+    <>
       <div className={styles.info}>
         <Heading variant="body-md/semibold">
           {intl.format(t.ACTIVITY_PRIVACY_UPSELL_SERVER_COUNT, { count: sorted.length })}
@@ -46,7 +51,18 @@ export const AffectedServersCard = ({ isRestricting, servers }: AffectedServers)
         </div>
       </div>
 
-      <StackedGuildIcons guilds={sorted} maxGuilds={3} size="Smaller" disableGuildNameTooltip />
-    </div>
+      <div className={styles.trailing}>
+        <StackedGuildIcons guilds={sorted} maxGuilds={3} size="Smaller" disableGuildNameTooltip />
+        {onClick && <ChevronLargeRightIcon size="xs" color={tokens.colors.TEXT_SUBTLE} />}
+      </div>
+    </>
+  );
+
+  return onClick ? (
+    <Clickable className={clsx(styles.card, styles.clickable)} onClick={onClick}>
+      {content}
+    </Clickable>
+  ) : (
+    <div className={styles.card}>{content}</div>
   );
 };

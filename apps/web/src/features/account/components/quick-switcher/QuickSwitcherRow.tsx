@@ -11,7 +11,7 @@ interface QuickSwitcherRowProps {
   hasSmallServerName?: boolean;
   onHover: () => void;
   onClick: () => void;
-  onContextMenu: (event: MouseEvent<HTMLElement>) => void;
+  onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
 }
 
 export const QuickSwitcherRow = ({

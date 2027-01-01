@@ -3,7 +3,6 @@ export * from './activityInstance';
 export * from './ageCheck';
 export * from './channel';
 export * from './command';
-export * from './consents';
 export * from './dataRequest';
 export * from './draft';
 export * from './expressions';

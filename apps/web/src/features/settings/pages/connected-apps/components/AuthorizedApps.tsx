@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { SearchBar, Spinner } from 'discord-mana';
 import { useState } from 'react';
-import { useAuthorizations } from '@/features/settings/pages/connected-apps/lib/authorizations';
+import { useAuthorizations } from '@/features/settings/lib/authorizations';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { AuthorizedApp } from './AuthorizedApp';
 import { NothingConnected } from './NothingConnected';

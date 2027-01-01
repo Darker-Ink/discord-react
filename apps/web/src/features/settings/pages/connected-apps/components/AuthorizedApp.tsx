@@ -2,9 +2,9 @@ import type { AppAuthorization } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, CircleInformationIcon, Heading, HeadingLevel, Markdown, Text, markupStyles } from 'discord-mana';
 import { accountModals } from '@/features/account';
-import { deauthorize } from '@/features/settings/pages/connected-apps/lib/authorizations';
+import { deauthorize } from '@/features/settings/lib/authorizations';
 import { getAppNote } from '@/features/settings/pages/connected-apps/lib/getAppNote';
-import { getApplicationIconURL } from '@/shared/lib/applications';
+import { getAppIconURL } from '@/shared/lib/cdn';
 import { AppLinks } from './AppLinks';
 import { AppMenu } from './AppMenu';
 import { AppPermissions } from './AppPermissions';
@@ -28,7 +28,7 @@ export const AuthorizedApp = ({ authorization }: AuthorizedAppProps) => {
   return (
     <div className={styles.app}>
       <div className={styles.header}>
-        <img className={styles.icon} src={getApplicationIconURL(application)} alt="" draggable={false} />
+        <img className={styles.icon} src={getAppIconURL(application, 128)} alt="" draggable={false} />
 
         <div className={styles.names}>
           <Heading variant="heading-sm/semibold" className={styles.name}>

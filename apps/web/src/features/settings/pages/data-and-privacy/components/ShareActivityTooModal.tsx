@@ -1,12 +1,13 @@
 import type { ActivityRestriction } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ConfirmModal, showToast, type ModalRenderProps } from 'discord-mana';
-import { SharingChangeCard } from '@/features/settings/components/common/SharingChangeCard';
-import { applySharingChange, type SharingChange } from '@/features/settings/lib/activitySharing';
+import { AffectedServersCard } from '@/features/settings/components/common/AffectedServersCard';
+import { updateServers, type AffectedServers } from '@/features/settings/lib/affectedServers';
 import { openSettings } from '@/features/settings/lib/openSettings';
+import { client } from '@/shared/lib/client';
 
 interface ShareActivityTooModalProps extends ModalRenderProps {
-  change: SharingChange;
+  affected: AffectedServers;
   restriction: ActivityRestriction;
 
   /** What the user picked for their profile. */
@@ -28,8 +29,8 @@ const EXPANDING = {
 };
 
 /** Offers to share activity with the same people as the profile. */
-export const ShareActivityTooModal = ({ change, restriction, name, ...props }: ShareActivityTooModalProps) => {
-  const texts = change.isRestricting ? RESTRICTING : EXPANDING;
+export const ShareActivityTooModal = ({ affected, restriction, name, ...props }: ShareActivityTooModalProps) => {
+  const texts = affected.isRestricting ? RESTRICTING : EXPANDING;
 
   return (
     <ConfirmModal
@@ -40,12 +41,13 @@ export const ShareActivityTooModal = ({ change, restriction, name, ...props }: S
       cancelText={intl.string(t.ACTIVITY_PRIVACY_UPSELL_NOT_NOW)}
       variant="primary"
       onConfirm={() => {
-        applySharingChange(restriction, change);
+        client.settings.set('defaultGuildsActivityRestricted', restriction);
+        updateServers(affected);
         showToast({ text: intl.string(texts.toast), variant: 'success' });
       }}
     >
-      <SharingChangeCard
-        change={change}
+      <AffectedServersCard
+        {...affected}
         onClick={() => {
           props.onClose();
           openSettings('activity_privacy_panel');

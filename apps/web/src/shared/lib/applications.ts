@@ -1,6 +1,4 @@
 import type { Application } from '@discord/core';
-import defaultIcon from '@/shared/assets/default-app.png';
-import { getImageURL } from './cdn';
 import { hasSocialLayer } from './scopes';
 
 type AppFlags = Partial<Pick<Application, 'flags' | 'flags_new'>>;
@@ -27,8 +25,4 @@ export const isParentApp = (application: Application) => hasFlag(application, PA
 /** Whether it has the user's friends and messages in a game. */
 export const usesSocialLayer = (application: AppFlags, scopes: string[]) => {
   return hasSocialLayer(scopes) && SOCIAL_LAYER_FLAGS.some((flag) => hasFlag(application, flag));
-};
-
-export const getApplicationIconURL = ({ id, icon }: Pick<Application, 'id' | 'icon'>) => {
-  return icon ? getImageURL(`app-icons/${id}`, icon, { size: 128 }) : defaultIcon;
 };

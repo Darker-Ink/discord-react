@@ -138,8 +138,6 @@ export interface RawReady {
   ad_personalization_third_party_locked?: boolean | null;
 
   /** What laws change where the user is. Missing when it's nothing. */
-  consents?: Consents;
-
   regional_feature_config?: { age_gated_features?: number; teen_by_default_settings?: number };
 }
 

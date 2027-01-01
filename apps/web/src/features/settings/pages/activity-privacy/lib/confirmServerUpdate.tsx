@@ -2,8 +2,8 @@ import { ActivityRestriction } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { defineConfirm } from '@/features/modals';
-import { AffectedServersCard } from '@/features/settings/pages/activity-privacy/components/AffectedServersCard';
-import { updateServers, type AffectedServers } from './affectedServers';
+import { AffectedServersCard } from '@/features/settings/components/common/AffectedServersCard';
+import { updateServers, type AffectedServers } from '@/features/settings/lib/affectedServers';
 
 const SETTING_NAMES = {
   [ActivityRestriction.ACTIVITY_STATUS_UNSET]: t.ACTIVITY_PRIVACY_FRIENDS_AND_ALL_SERVERS,

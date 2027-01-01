@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Heading, Spinner } from 'discord-mana';
 import { useEffect } from 'react';
-import { useAuthorizations } from '@/features/settings/pages/connected-apps/lib/authorizations';
+import { useAuthorizations } from '@/features/settings/lib/authorizations';
 import { isConnectableApp } from '@/features/settings/pages/connected-apps/lib/connectableApps';
 import { getPlatform } from '@/features/settings/pages/connected-apps/lib/platforms';
 import { useClientStore } from '@/shared/hooks/useClientStore';

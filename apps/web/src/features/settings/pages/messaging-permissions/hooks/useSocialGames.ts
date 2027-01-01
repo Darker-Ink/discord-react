@@ -1,30 +1,19 @@
-import { ApplicationFlags } from '@discord/core';
 import { useMemo } from 'react';
-import { useAuthorizedApps } from '@/features/settings/lib/authorizedApps';
-
-const SOCIAL_LAYER = ApplicationFlags.SocialLayer | ApplicationFlags.SocialLayerLimited;
-const SOCIAL_SCOPES = ['sdk.social_layer', 'sdk.social_layer_presence'];
+import { useAuthorizations } from '@/features/settings/lib/authorizations';
+import { usesSocialLayer } from '@/shared/lib/applications';
 
 /** Games that the user connected, and that show their friends and messages. The newest come first. */
 export const useSocialGames = () => {
-  const { apps, isLoaded } = useAuthorizedApps();
+  const { authorizations, isLoaded } = useAuthorizations();
 
   const games = useMemo(
     () =>
-      apps
-        .filter(({ application, scopes }) => {
-          const isPartOfAnother = 'parent_id' in application && Boolean(application.parent_id);
-
-          return (
-            !isPartOfAnother &&
-            (application.flags & SOCIAL_LAYER) !== 0 &&
-            scopes.some((scope) => SOCIAL_SCOPES.includes(scope))
-          );
-        })
+      authorizations
+        .filter(({ application, scopes }) => usesSocialLayer(application, scopes))
         .map(({ application }) => application)
         .sort((a, b) => Number(BigInt(b.id) - BigInt(a.id))),
-    [apps],
+    [authorizations],
   );
 
-  return { games, isLoading: !isLoaded && apps.length === 0 };
+  return { games, isLoading: !isLoaded && authorizations.length === 0 };
 };
