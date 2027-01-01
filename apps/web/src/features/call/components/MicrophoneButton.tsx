@@ -9,7 +9,7 @@ import { TrayButton } from './TrayButton';
 export const MicrophoneButton = () => {
   const { isMuted, state } = useOwnAudio();
   const isLocked = Boolean(state?.mute || state?.suppress);
-  const { icon, hoverProps } = useToggleIcon(MICROPHONE, isMuted);
+  const { icon, hoverProps } = useToggleIcon(MICROPHONE, !isMuted);
 
   const getLabel = () => {
     if (state?.suppress) {
