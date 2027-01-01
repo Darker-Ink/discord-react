@@ -100,16 +100,14 @@ export const createScheduledEventActions = (
     get: (key) => stores.eventRsvps.getState().users[key],
     set: (key, users) => dispatcher.dispatch('EVENT_USERS_CHANGE', { key, users }),
 
-    request: async (key) => {
+    request: (key) => {
       const [eventId = '', occurrenceId] = key.split('/');
       const guildId = stores.scheduledEvents.getState().scheduledEvents[eventId]?.guild_id ?? '';
 
-      const answer = await rest.get<EventUser[] | { users: EventUser[] }>(
-        Routes.guilds.eventUsers(guildId, eventId, occurrenceId),
-        { query: { limit: USERS_LIMIT, with_member: true } },
-      );
-
-      return Array.isArray(answer) ? answer : answer.users;
+      return rest.get(Routes.guilds.eventUsers(guildId, eventId, occurrenceId), {
+        // Without the last one it's a list of users, and not of their answers.
+        query: { limit: USERS_LIMIT, with_member: true, upgrade_response_type: true },
+      });
     },
   });
 
