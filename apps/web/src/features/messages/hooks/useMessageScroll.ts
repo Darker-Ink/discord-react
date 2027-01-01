@@ -1,9 +1,10 @@
-import { isNewer, type History, type Message } from '@discord/core';
+import { isNewer, type History } from '@discord/core';
 import { AccessibilityPreferencesContext, useRenderWindow } from 'discord-mana';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPageTrigger, LOAD_DISTANCE } from '@/features/messages/lib/createPageTrigger';
 import { createScrollElements } from '@/features/messages/lib/createScrollElements';
 import { createScrollKeeper } from '@/features/messages/lib/createScrollKeeper';
+import { findJumpTarget, findNearestMessage } from '@/features/messages/lib/findJumpTarget';
 import { findKeptMessages } from '@/features/messages/lib/findKeptMessages';
 import { getMessageElement, getMessageId } from '@/features/messages/lib/messageElements';
 import { getSavedPosition, savePosition, type SavedPosition } from '@/features/messages/lib/savedPositions';
@@ -27,22 +28,6 @@ interface MessageScrollOptions {
   loader: HistoryLoader;
   jump: Jump | null;
 }
-
-/** The message to go to. Undefined when it isn't loaded. */
-const findTarget = ({ messages, hasMoreBefore }: History, { messageId, kind }: Jump): Message | undefined => {
-  if (kind === 'exact') {
-    return messages.find(({ id }) => id === messageId);
-  }
-
-  const isInLoadedPart = !hasMoreBefore || isNewer(messageId, messages.at(0)?.id);
-
-  return isInLoadedPart ? messages.find(({ id }) => isNewer(id, messageId)) : undefined;
-};
-
-/** What's the closest when a message was deleted. */
-const findNearest = ({ messages }: History, messageId: string) => {
-  return messages.find(({ id }) => isNewer(id, messageId)) ?? messages.at(-1);
-};
 
 /** Decides where the messages are scrolled to, and loads more of them when that's close to an end. */
 export const useMessageScroll = ({ channelId, history, loader, jump }: MessageScrollOptions) => {
@@ -124,7 +109,10 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   /** Returns false when it has to wait until the message is loaded. */
   const goToJump = (current: Jump) => {
     const wasRequested = requestedJump.current === current.key;
-    const target = findTarget(history, current) ?? (wasRequested ? findNearest(history, current.messageId) : undefined);
+
+    const target =
+      findJumpTarget(history, current) ?? (wasRequested ? findNearestMessage(history, current.messageId) : undefined);
+
     const element = target && getMessageElement(view.document, channelId, target.id);
 
     if (!history.isLoaded || history.isLoading || history.hasFailed) {
@@ -274,7 +262,14 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
     return () => observer.disconnect();
   }, [view, elements, restore, loadIfNeeded]);
 
-  useLayoutEffect(() => () => savePosition(channelId, getPosition()), [getPosition, channelId]);
+  useLayoutEffect(
+    () => () => {
+      if (isPositioned.current) {
+        savePosition(channelId, getPosition());
+      }
+    },
+    [getPosition, channelId],
+  );
 
   const onScroll = useCallback(() => {
     if (isPositioned.current && keeper.handleScroll()) {
