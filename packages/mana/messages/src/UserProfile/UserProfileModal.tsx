@@ -332,7 +332,7 @@ const ProfileColumn = ({
           </UserProfileSection>
         )}
         <UserProfileSection
-          heading={i18n.MEMBER_SINCE}
+          heading={user.bot === true && data.member == null ? i18n.CREATED_ON : i18n.MEMBER_SINCE}
           headingVariant="body-xs/medium"
           headingColor="text-subtle"
           className={styles.section}

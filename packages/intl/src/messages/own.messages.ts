@@ -16,6 +16,7 @@ export default defineMessages({
   KEY_ESCAPE: 'Esc',
   KEY_SHIFT: 'Shift',
   OPEN_THREAD_BUTTON: 'Open Thread Button',
+  USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER: 'Mutual Friends',
 
   // Discord's own client has this only in English too.
   RESIZE_SIDEBAR: 'Resize Sidebar',

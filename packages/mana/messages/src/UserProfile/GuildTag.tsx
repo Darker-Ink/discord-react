@@ -163,25 +163,22 @@ GuildTagChip.displayName = 'GuildTagChip';
  * message header's sizes.
  */
 export const MessageGuildTagChip = memo(
-  ({ guildTag, className, textClassName, badgeClassName, ...props }: GuildTagChipProps) => {
-    const i18n = useUserProfileI18n();
-    return (
-      <>
-        <span className={styles.copyOnlyText} aria-hidden="true">
-          {' '}
-          {i18n.SERVER_TAG_COPY_TEXT(guildTag)}
-          {', '}
-        </span>
-        <GuildTagChip
-          guildTag={guildTag}
-          className={clsx(className, styles.messageChipletContainerInner)}
-          textClassName={clsx(textClassName, styles.messageText)}
-          badgeClassName={clsx(badgeClassName, styles.messageBadge)}
-          {...props}
-        />
-      </>
-    );
-  },
+  ({ guildTag, className, textClassName, badgeClassName, ...props }: GuildTagChipProps) => (
+    <>
+      <span className={styles.copyOnlyText} aria-hidden="true">
+        {' '}
+        {`[${guildTag}]`}
+        {', '}
+      </span>
+      <GuildTagChip
+        guildTag={guildTag}
+        className={clsx(className, styles.messageChipletContainerInner)}
+        textClassName={clsx(textClassName, styles.messageText)}
+        badgeClassName={clsx(badgeClassName, styles.messageBadge)}
+        {...props}
+      />
+    </>
+  ),
 );
 
 MessageGuildTagChip.displayName = 'MessageGuildTagChip';
