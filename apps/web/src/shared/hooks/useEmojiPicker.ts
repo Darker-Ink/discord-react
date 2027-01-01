@@ -1,26 +1,28 @@
 import type { Channel } from '@discord-react/core';
 import { useMemo } from 'react';
-import { useStore } from 'zustand';
 import { client } from '@/shared/lib/client';
-import { DEFAULT_CHAT_EMOJIS, emojiUsageStore, getFrequentEmojis } from '@/shared/lib/emojiUsage';
+import { DEFAULT_CHAT_EMOJIS, DEFAULT_REACTIONS, toEmojiReference } from '@/shared/lib/emojiUsage';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { useClientStore } from './useClientStore';
+import { useFrequentKeys } from './useFrequentKeys';
 import { useUsableEmojis } from './useUsableEmojis';
 
 const MAX_FREQUENT = 42;
 
 /** Give it to an `EmojiPicker`, or to a `ChannelTextArea` as `emojiPickerProps`. */
-export const useEmojiPicker = (channel: Channel, defaults = DEFAULT_CHAT_EMOJIS) => {
+export const useEmojiPicker = (channel: Channel, kind: 'emoji' | 'reaction' = 'emoji') => {
   const guilds = useUsableEmojis(channel);
   const skinTone = useClientStore('userSettings', ({ settings }) => settings?.textAndImages?.diversitySurrogate?.value);
 
-  const usage = useStore(emojiUsageStore);
+  const frequentKeys = useFrequentKeys(kind);
 
   const frequentlyUsedEmojis = useMemo(() => {
-    const frequent = getFrequentEmojis(usage).slice(0, MAX_FREQUENT);
+    if (frequentKeys.length === 0) {
+      return kind === 'emoji' ? DEFAULT_CHAT_EMOJIS : DEFAULT_REACTIONS;
+    }
 
-    return frequent.length > 0 ? frequent : defaults;
-  }, [usage, defaults]);
+    return frequentKeys.slice(0, MAX_FREQUENT).map(toEmojiReference);
+  }, [frequentKeys, kind]);
 
   return {
     guilds,

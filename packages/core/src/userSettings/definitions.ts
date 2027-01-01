@@ -52,7 +52,7 @@ export const settingDefinitions = {
   isCrossDmSearchEnabled: toggle('textAndImages', 'isCrossDmSearchEnabled', false),
 
   /** One of the skin tone emojis, or empty for yellow. */
-  skinTone: wrapped('textAndImages', 'diversitySurrogate', '' as string),
+  skinTone: wrapped('textAndImages', 'diversitySurrogate', '' as string, SaveDelay.Often),
 
   emojiPickerCollapsedSections: plain('textAndImages', 'emojiPickerCollapsedSections', NO_SECTIONS),
   stickerPickerCollapsedSections: plain('textAndImages', 'stickerPickerCollapsedSections', NO_SECTIONS),

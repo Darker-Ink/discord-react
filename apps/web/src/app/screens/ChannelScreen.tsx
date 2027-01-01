@@ -36,6 +36,18 @@ export const ChannelScreen = () => {
     client.subscriptions.openGuild(guildId, isOpen ? channelId : null);
   }, [isOpen, guildId, channelId]);
 
+  useEffect(() => {
+    if (guildId) {
+      client.settings.recordUse('place', guildId);
+    }
+  }, [guildId]);
+
+  useEffect(() => {
+    if (channelId) {
+      client.settings.recordUse('place', channelId);
+    }
+  }, [channelId]);
+
   if (isOpen) {
     return <ChatView key={channel.id} channelId={channel.id} messageId={messageId} />;
   }

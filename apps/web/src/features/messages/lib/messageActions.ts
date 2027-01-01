@@ -11,7 +11,7 @@ import {
   unpinOrExplain,
 } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
-import { recordEmoji } from '@/shared/lib/emojiUsage';
+import { recordEmojis } from '@/shared/lib/emojiUsage';
 
 /** Holding shift skips the question, or does a different version of something. */
 type ShiftEvent = Pick<MouseEvent, 'shiftKey'>;
@@ -74,9 +74,8 @@ const explainReactionError = (error: unknown) => {
 };
 
 export const react = (message: Message, emoji: ReactionEmoji) => {
-  recordEmoji(emoji);
-
   if (!isReacted(message, emoji)) {
+    recordEmojis('reaction', [emoji]);
     client.messages.addReaction(message, emoji).catch(explainReactionError);
   }
 };

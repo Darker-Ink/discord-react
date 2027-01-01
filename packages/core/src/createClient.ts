@@ -1,4 +1,4 @@
-import { createActions } from '@core/actions';
+import { createActions, type ClientStorage } from '@core/actions';
 import type { ClientProperties } from '@core/clientProperties';
 import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
@@ -12,9 +12,12 @@ export interface ClientOptions extends ChallengeHandlers {
 
   /** Overrides for a test server. */
   endpoints?: Partial<Endpoints>;
+
+  /** Keeps what isn't saved yet for the next time the app opens. */
+  storage?: ClientStorage;
 }
 
-export const createClient = ({ getProperties, onCaptcha, onMfa, endpoints: overrides }: ClientOptions) => {
+export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoints: overrides }: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
   const stores = createStores(dispatcher);
@@ -37,7 +40,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, endpoints: overr
     onInvalidToken,
   });
 
-  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores });
+  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores, storage });
 
   dispatcher.subscribe('LOGIN', rest.clearFingerprint);
   dispatcher.subscribe('LOGOUT', rest.forgetMfa);

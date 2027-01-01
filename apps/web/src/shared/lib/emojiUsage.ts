@@ -1,47 +1,28 @@
-import type { ReactionEmoji } from '@discord-react/core';
-import type { EmojiPickerEmojiReference } from 'discord-mana';
-import { createJSONStorage, persist } from 'zustand/middleware';
-import { createStore } from 'zustand/vanilla';
-import { clearOnLogout } from './clearOnLogout';
+import type { ReactionEmoji, UseKind } from '@discord-react/core';
+import { getUnicodeEmojiBySurrogates, type EmojiPickerEmojiReference } from 'discord-mana';
+import { client } from './client';
 
-interface UsedEmoji extends EmojiPickerEmojiReference {
-  animated?: boolean;
-  count: number;
-}
+const CUSTOM_EMOJI_ID = /^\d{16,}$/;
+
+const toReferences = (emojis: string): EmojiPickerEmojiReference[] => {
+  return emojis.split(' ').map((name) => ({ id: null, name }));
+};
 
 /** What's shown before the user picked any. */
-const toUnused = (emojis: string): UsedEmoji[] => {
-  return emojis.split(' ').map((name) => ({ id: null, name, count: 0 }));
+export const DEFAULT_CHAT_EMOJIS = toReferences('💯 👍 👀 😆 🍉 🍴 😋 😩 😫 💩');
+
+export const DEFAULT_REACTIONS = toReferences('💯 👍 👎 ❤️ ☝️ 👀 😩 😆 ✅ ❌');
+
+/** Discord counts custom emojis by id, and others by name. */
+const getKey = ({ id, name }: ReactionEmoji) => id ?? getUnicodeEmojiBySurrogates(name ?? '')?.names[0];
+
+export const isCustomEmojiKey = (key: string) => CUSTOM_EMOJI_ID.test(key);
+
+export const toEmojiReference = (key: string): EmojiPickerEmojiReference => {
+  return isCustomEmojiKey(key) ? { id: key, name: '' } : { id: null, name: key };
 };
 
-export const DEFAULT_CHAT_EMOJIS = toUnused('💯 👍 👀 😆 🍉 🍴 😋 😩 😫 💩');
-
-export const DEFAULT_REACTIONS = toUnused('💯 👍 👎 ❤️ ☝️ 👀 😩 😆 ✅ ❌');
-
-/** By id, or the emoji itself when it's a normal one. */
-export const emojiUsageStore = createStore<Record<string, UsedEmoji>>()(
-  persist(() => ({}), {
-    name: 'discord-react:emoji-usage',
-    storage: createJSONStorage(() => localStorage),
-  }),
-);
-
-clearOnLogout(emojiUsageStore);
-
-/** Call it when the user sends or reacts with an emoji. */
-export const recordEmoji = ({ id, name, animated }: ReactionEmoji) => {
-  if (!name) {
-    return;
-  }
-
-  const key = id ?? name;
-
-  emojiUsageStore.setState((used) => ({
-    [key]: { id, name, animated: animated ?? false, count: (used[key]?.count ?? 0) + 1 },
-  }));
-};
-
-/** The most used first. */
-export const getFrequentEmojis = (used: Record<string, UsedEmoji>): UsedEmoji[] => {
-  return Object.values(used).sort((a, b) => b.count - a.count);
+/** Call it when the user sends or reacts with emojis. */
+export const recordEmojis = (kind: Extract<UseKind, 'emoji' | 'reaction'>, emojis: ReactionEmoji[]) => {
+  client.settings.recordUse(kind, ...emojis.flatMap((emoji) => getKey(emoji) ?? []));
 };

@@ -4,6 +4,9 @@ import type { Gateway } from '@core/gateway';
 import type { Rest } from '@core/rest';
 import type { Stores } from '@core/stores';
 
+/** Like `localStorage`. Nothing secret goes in it. */
+export type ClientStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
 /** What actions are made from. */
 export interface ActionContext {
   endpoints: Endpoints;
@@ -11,4 +14,5 @@ export interface ActionContext {
   gateway: Gateway;
   dispatcher: AppDispatcher;
   stores: Stores;
+  storage?: ClientStorage;
 }

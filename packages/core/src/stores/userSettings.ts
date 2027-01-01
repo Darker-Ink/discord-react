@@ -9,6 +9,9 @@ export interface SettingsEdit {
   kind: SettingsKind;
   section: string;
 
+  /** The id of an older edit that this one has in it. */
+  replaces?: number;
+
   /**
    * Changes a copy of the section, or returns false when there's nothing to do. It runs again when the settings change
    * somewhere else before it's saved, so it has to set a value, not turn it around.
@@ -104,7 +107,7 @@ export const createUserSettingsStore = createEventStore<UserSettingsState>({
 
       return {
         [edit.kind]: settings && applyEdit(settings, edit.kind, edit),
-        edits: [...state.edits, edit],
+        edits: [...state.edits.filter(({ id }) => id !== edit.replaces), edit],
       };
     },
 

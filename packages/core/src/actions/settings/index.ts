@@ -11,6 +11,8 @@ import {
 } from '@core/userSettings';
 import type { ActionContext } from '@core/actions/context';
 import { createSettingsEditor } from './createSettingsEditor';
+import { createUseRecorder } from './createUseRecorder';
+import { createFavoriteActions } from './favorites';
 import { createStatusActions } from './status';
 
 export type { NewCustomStatus, SettableStatus } from './status';
@@ -41,12 +43,9 @@ export const createSettingsActions = (context: ActionContext) => {
   const set = <Name extends UserSettingName>(name: Name, value: UserSettingValue<Name>, delay?: number) => {
     const definition = settingDefinitions[name] as unknown as SettingDefinition<UserSettingValue<Name>>;
 
-    editor.edit(
-      'settings',
-      definition.section,
-      (section) => definition.set(section as never, value),
-      delay ?? definition.delay,
-    );
+    editor.edit('settings', definition.section, (section) => definition.set(section as never, value), {
+      delay: delay ?? definition.delay,
+    });
   };
 
   dispatcher.subscribe('READY', ({ userSettings: settings }) => {
@@ -70,6 +69,8 @@ export const createSettingsActions = (context: ActionContext) => {
   return {
     ...editor,
     ...createStatusActions(context, editor),
+    ...createFavoriteActions(context, editor),
+    recordUse: createUseRecorder(context, editor),
     get,
     set,
 

@@ -14,6 +14,7 @@ import { createVoiceActions } from './voice';
 import { watchMutes } from './watchMutes';
 
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
+export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';

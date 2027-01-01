@@ -15,4 +15,5 @@ export const client = createClient({
   },
 
   endpoints: testEndpoints,
+  storage: localStorage,
 });
