@@ -32,6 +32,8 @@ const bridge: DesktopBridge = {
     flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
     setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
 
+    setOnTop: (isOnTop) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, isOnTop),
+
     onClose: (listener) => {
       ipcRenderer.on(WINDOW_CHANNELS.closing, () => {
         void listener().finally(() => ipcRenderer.send(WINDOW_CHANNELS.readyToClose));

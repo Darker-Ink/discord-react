@@ -3,7 +3,9 @@ import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/feature
 import { startPopoutWindows } from '@/features/popout-windows';
 import { startSoundboard } from '@/features/soundboard';
 import { client } from '@/shared/lib/client';
+import { startKeepingOnTop } from './keepOnTop';
 import { startLabelingTray } from './labelTray';
+import { startMutingNewServers } from './muteNewServers';
 import { startAwayReports } from './reportAway';
 import { startSavingBeforeClose } from './saveBeforeClose';
 import { startWatchingStreaming } from './watchStreaming';
@@ -23,4 +25,6 @@ export const startBackground = () => {
   startLabelingTray();
   startWatchingStreaming();
   startPopoutWindows();
+  startKeepingOnTop();
+  startMutingNewServers();
 };

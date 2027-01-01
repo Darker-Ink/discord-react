@@ -18,6 +18,10 @@ export const serveWindow = () => {
   listen(WINDOW_CHANNELS.minimize, ({ sender }, name) => findWindow(sender, name)?.minimize());
   listen(WINDOW_CHANNELS.close, ({ sender }, name) => findWindow(sender, name)?.close());
 
+  listen(WINDOW_CHANNELS.setOnTop, ({ sender }, isOnTop) => {
+    BrowserWindow.fromWebContents(sender)?.setAlwaysOnTop(Boolean(isOnTop));
+  });
+
   listen(WINDOW_CHANNELS.maximize, ({ sender }, name) => {
     const window = findWindow(sender, name);
 

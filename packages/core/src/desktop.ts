@@ -40,6 +40,9 @@ export interface DesktopWindow {
 
   setBadge: (badge: DesktopBadge) => void;
 
+  /** In front of the windows of other apps. */
+  setOnTop: (isOnTop: boolean) => void;
+
   /** The window stays open until the listener is done, or a moment at most. */
   onClose: (listener: () => Promise<void>) => void;
 }
