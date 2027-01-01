@@ -3,10 +3,14 @@ import type { ScrollElements } from './createScrollElements';
 /** A position this close to the end counts as the end, since browsers round it. */
 const END_TOLERANCE = 2;
 
-/** Something that was in view, and how far it was from the top of the view. */
-export interface Anchor {
+/** What's moved less than this isn't moved back. */
+const MOVE_TOLERANCE = 0.5;
+
+/** A message that was in view. The places are in everything that scrolls, so scrolling doesn't change them. */
+interface Anchor {
   element: Element;
-  offset: number;
+  top: number;
+  bottom: number;
 }
 
 interface ScrollTarget {
@@ -17,6 +21,23 @@ interface ScrollTarget {
   padding?: number;
 
   isAnimated?: boolean;
+}
+
+interface RestoreOptions {
+  /** Whether messages were added before or after the others, in place of the placeholders. */
+  isNewPage?: boolean;
+}
+
+interface ScrollKeeperOptions {
+  elements: ScrollElements;
+
+  /** The lines between messages don't count. They go elsewhere when messages are added above them. */
+  isMessage: (element: Element) => boolean;
+
+  onEndChange: (isAtEnd: boolean) => void;
+
+  /** After something was scrolled to. */
+  onArrive: () => void;
 }
 
 const getTop = (element: Element) => element.getBoundingClientRect().top;
@@ -43,11 +64,19 @@ const findFirstBelow = (children: HTMLCollection, viewTop: number) => {
  * Keeps what's in view where it is while messages get added, removed or change their height. At the end it stays at the
  * end. Browsers can do some of this, but not Safari, and none of them do at the very top.
  */
-export const createScrollKeeper = (elements: ScrollElements, onEndChange: (isAtEnd: boolean) => void) => {
+export const createScrollKeeper = ({ elements, isMessage, onEndChange, onArrive }: ScrollKeeperOptions) => {
   let anchors: Anchor[] = [];
   let isAtEnd = false;
   let hasMoreAfter = false;
   let last = { scrollTop: 0, scrollHeight: 0, offsetHeight: 0 };
+
+  /** Browsers round the position. This is what's missing, so that it doesn't add up. */
+  let remainder = 0;
+
+  /** Where an animation is going. The height can change on the way. */
+  let getDestination: (() => number) | null = null;
+
+  const getNode = () => elements.scroller?.getScrollerNode() ?? null;
 
   const setAtEnd = (value: boolean) => {
     if (value !== isAtEnd) {
@@ -56,28 +85,41 @@ export const createScrollKeeper = (elements: ScrollElements, onEndChange: (isAtE
     }
   };
 
-  const findAnchors = (): Anchor[] => {
-    const node = elements.scroller?.getScrollerNode();
-    const list = elements.list;
+  const measure = (element: Element, node: Element): Anchor => {
+    const { top, bottom } = element.getBoundingClientRect();
+    const start = getTop(node) - node.scrollTop;
 
-    if (!node || !list) {
+    return { element, top: top - start, bottom: bottom - start };
+  };
+
+  /** The messages in view, or the closest one. */
+  const findAnchors = (node: HTMLElement): Anchor[] => {
+    const children = elements.list?.children;
+
+    if (!children) {
       return [];
     }
 
-    const viewTop = getTop(node);
-    const viewBottom = viewTop + node.offsetHeight;
-    const first = findFirstBelow(list.children, viewTop);
+    const viewBottom = node.scrollTop + node.offsetHeight;
+    const first = findFirstBelow(children, getTop(node));
     const found: Anchor[] = [];
 
-    for (let index = first; index < list.children.length; index += 1) {
-      const element = list.children[index];
-      const top = getTop(element);
+    for (let index = first; index < children.length; index += 1) {
+      if (isMessage(children[index])) {
+        const anchor = measure(children[index], node);
 
-      if (top > viewBottom && found.length > 0) {
-        break;
+        if (anchor.top > viewBottom && found.length > 0) {
+          break;
+        }
+
+        found.push(anchor);
       }
+    }
 
-      found.push({ element, offset: top - viewTop });
+    for (let index = first - 1; index >= 0 && found.length === 0; index -= 1) {
+      if (isMessage(children[index])) {
+        found.push(measure(children[index], node));
+      }
     }
 
     return found;
@@ -86,105 +128,152 @@ export const createScrollKeeper = (elements: ScrollElements, onEndChange: (isAtE
   /** Call it when nothing changed since the last time except the position. */
   const remember = () => {
     const state = elements.scroller?.getScrollerState();
+    const node = getNode();
 
-    if (!state) {
+    if (!state || !node) {
       return;
     }
 
     const { scrollTop, scrollHeight, offsetHeight } = state;
+    const isAtBottom = scrollTop + offsetHeight >= scrollHeight - END_TOLERANCE;
+
+    if (scrollTop !== last.scrollTop) {
+      remainder = 0;
+    }
 
     last = { scrollTop, scrollHeight, offsetHeight };
-    setAtEnd(!hasMoreAfter && scrollTop + offsetHeight >= scrollHeight - END_TOLERANCE);
-    anchors = isAtEnd ? [] : findAnchors();
+    setAtEnd(!hasMoreAfter && !getDestination && isAtBottom);
+    anchors = findAnchors(node);
   };
 
-  /** Goes back to what was in view. `scrolled` is how far the user scrolled since then. */
-  const restore = (scrolled = 0) => {
+  /** When the start of a message is in view, it's what people read. What's cut off at the top can change unseen. */
+  const findAnchor = () => {
+    const connected = anchors.filter(({ element }) => element.isConnected);
+
+    return connected.find(({ top }) => top >= last.scrollTop) ?? connected.at(0);
+  };
+
+  /** Where to scroll to, so that what was in view still is. */
+  const getKeptPosition = (node: HTMLElement, { isNewPage = false }: RestoreOptions) => {
+    const { scrollTop, scrollHeight, offsetHeight } = node;
+    const end = scrollHeight - offsetHeight;
+
+    // When it gets shorter, browsers scroll up to the new end.
+    const isCutOff = last.scrollTop > end && scrollTop >= end - END_TOLERANCE;
+    const position = isCutOff ? last.scrollTop : scrollTop + (scrollTop === last.scrollTop ? remainder : 0);
+    const anchor = findAnchor();
+
+    if (!anchor) {
+      return position;
+    }
+
+    const { top, bottom } = measure(anchor.element, node);
+
+    if (!isNewPage) {
+      return position + top - anchor.top;
+    }
+
+    // The first message loses its name and avatar when the one above it has them, so its text is what stays.
+    const kept = position + bottom - anchor.bottom;
+
+    // From between the placeholders it goes to the closest messages that took their place.
+    return Math.min(Math.max(kept, top - offsetHeight), bottom);
+  };
+
+  /** Call it when the height could have changed. The user can have scrolled too. */
+  const restore = (options: RestoreOptions = {}) => {
     const scroller = elements.scroller;
-    const node = scroller?.getScrollerNode();
+    const node = getNode();
 
     if (!scroller || !node) {
       return;
     }
 
-    if (isAtEnd && !hasMoreAfter) {
-      scroller.scrollTo({ to: Number.MAX_SAFE_INTEGER });
-    } else {
-      const anchor = anchors.find(({ element }) => element.isConnected);
-      const moved = anchor ? getTop(anchor.element) - getTop(node) - anchor.offset + scrolled : 0;
+    const end = node.scrollHeight - node.offsetHeight;
+    const hasLeftEnd = node.scrollTop < last.scrollTop - 1 && node.scrollTop < end - END_TOLERANCE;
 
-      if (Math.abs(moved) >= 1) {
-        scroller.mergeTo({ to: node.scrollTop + moved });
+    if (isAtEnd && !hasMoreAfter && !hasLeftEnd) {
+      if (node.scrollTop < end) {
+        scroller.scrollTo({ to: Number.MAX_SAFE_INTEGER });
       }
+    } else {
+      const position = getKeptPosition(node, options);
+
+      if (Math.abs(position - node.scrollTop) >= MOVE_TOLERANCE) {
+        scroller.mergeTo({ to: position });
+      }
+
+      if (getDestination) {
+        scroller.scrollTo({ to: getDestination(), animate: true });
+      }
+
+      remember();
+      remainder = Math.abs(position - last.scrollTop) < 1 ? position - last.scrollTop : 0;
+
+      return;
     }
 
     remember();
   };
 
-  const scrollToElement = (target: ScrollTarget) => {
-    const { element, align, padding = 0, isAnimated = false } = target;
-    const scroller = elements.scroller;
-    const node = scroller?.getScrollerNode();
-
-    if (!scroller || !node) {
-      return;
-    }
-
-    const getPosition = () => {
-      const { top, height } = element.getBoundingClientRect();
-      const position = top - getTop(node) + node.scrollTop;
-
-      // The start of something tall is more useful than its middle.
-      return align === 'middle'
-        ? Math.min(position - (node.offsetHeight - height) / 2, position - padding)
-        : position - padding;
-    };
-
+  const scrollTo = (getPosition: () => number, isAnimated: boolean) => {
+    getDestination = isAnimated ? getPosition : null;
     setAtEnd(false);
 
-    scroller.scrollTo({
+    elements.scroller?.scrollTo({
       to: getPosition(),
       animate: isAnimated,
 
-      // Images that loaded on the way can have moved it.
-      callback: isAnimated
-        ? () => requestAnimationFrame(() => scrollToElement({ ...target, isAnimated: false }))
-        : remember,
-    });
-  };
-
-  const scrollToEnd = (isAnimated = false) => {
-    setAtEnd(!isAnimated && !hasMoreAfter);
-
-    elements.scroller?.scrollTo({
-      to: Number.MAX_SAFE_INTEGER,
-      animate: isAnimated,
-      callback: isAnimated ? () => requestAnimationFrame(() => scrollToEnd()) : remember,
+      callback: () => {
+        getDestination = null;
+        remember();
+        onArrive();
+      },
     });
   };
 
   return {
     remember,
-    restore: () => restore(),
-    scrollToElement,
-    scrollToEnd,
+    restore,
 
+    scrollToElement: ({ element, align, padding = 0, isAnimated = false }: ScrollTarget) => {
+      scrollTo(() => {
+        const node = getNode();
+
+        if (!node || !element.isConnected) {
+          return last.scrollTop;
+        }
+
+        const { top, bottom } = measure(element, node);
+
+        // The start of something tall is more useful than its middle.
+        return align === 'middle'
+          ? Math.min(top - (node.offsetHeight - (bottom - top)) / 2, top - padding)
+          : top - padding;
+      }, isAnimated);
+    },
+
+    scrollToEnd: (isAnimated = false) => scrollTo(() => Number.MAX_SAFE_INTEGER, isAnimated),
+
+    /** Goes to one of the ends without an animation, to come from there. */
+    startFrom: (side: 'top' | 'bottom') => {
+      elements.scroller?.scrollTo({ to: side === 'top' ? 0 : Number.MAX_SAFE_INTEGER });
+    },
+
+    /** Returns whether it was scrolled by the user or an animation, and not to keep the messages where they are. */
     handleScroll: () => {
       const state = elements.scroller?.getScrollerState();
+      const isResized = state?.scrollHeight !== last.scrollHeight || state.offsetHeight !== last.offsetHeight;
+      const isMoved = state?.scrollTop !== last.scrollTop;
 
-      if (!state) {
-        return;
-      }
-
-      const scrolled = state.scrollTop - last.scrollTop;
-      const isResized = state.scrollHeight !== last.scrollHeight || state.offsetHeight !== last.offsetHeight;
-
-      // Both can happen in one frame. Scrolling up leaves the end, so then the new position is what counts.
-      if (isResized && !(isAtEnd && scrolled < 0)) {
-        restore(scrolled);
+      // Both can happen in one frame.
+      if (isResized) {
+        restore();
       } else {
         remember();
       }
+
+      return isMoved && !isResized;
     },
 
     /** While there's a gap to the newest messages, the end isn't really the end. */
@@ -196,8 +285,22 @@ export const createScrollKeeper = (elements: ScrollElements, onEndChange: (isAtE
       }
     },
 
-    /** What's in view, from top to bottom. Nothing at the end, since that's a place of its own. */
-    getAnchors: () => anchors,
+    isAnimating: () => getDestination !== null,
+
+    /** The messages in view, from top to bottom, and how far the first one is from the top of the view. */
+    getView: () => {
+      const anchor = anchors.find(({ top }) => top >= last.scrollTop) ?? anchors.at(0);
+
+      return anchor
+        ? {
+            elements: anchors.map(({ element }) => element),
+            anchor: anchor.element,
+            offset: anchor.top - last.scrollTop,
+          }
+        : null;
+    },
+
+    isAtEnd: () => isAtEnd,
   };
 };
 

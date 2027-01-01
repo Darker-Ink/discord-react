@@ -21,23 +21,31 @@ const createLoader = (channelId: string) => {
     loadLatest: () => load('latest'),
     loadAround: (messageId: string) => load('around', messageId),
 
-    /** Does nothing at the start of the channel, or after a failure until `retry` works. */
+    /** Does nothing and returns false at the start of the channel, or after a failure until `retry` works. */
     loadOlder: () => {
       const history = getHistory(channelId);
       const oldest = history.messages.at(0);
 
-      if (canContinue(history) && history.hasMoreBefore && oldest) {
-        load('before', oldest.id);
+      if (!canContinue(history) || !history.hasMoreBefore || !oldest) {
+        return false;
       }
+
+      load('before', oldest.id);
+
+      return true;
     },
 
     loadNewer: () => {
       const history = getHistory(channelId);
       const newest = history.messages.findLast(({ sendState }) => !sendState);
 
-      if (canContinue(history) && history.hasMoreAfter && newest) {
-        load('after', newest.id);
+      if (!canContinue(history) || !history.hasMoreAfter || !newest) {
+        return false;
       }
+
+      load('after', newest.id);
+
+      return true;
     },
 
     retry: () => load(last.position, last.messageId),

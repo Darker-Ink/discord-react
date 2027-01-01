@@ -43,6 +43,9 @@ export interface MessageClientEvents {
   /** To show ones that were loaded before. */
   MESSAGES_SHOW_LOADED: { channelId: string; position: HistoryPosition; messageId?: string };
 
+  /** Takes out the ones before and after these, to keep the list short. */
+  MESSAGES_TRIM: { channelId: string; firstId?: string; lastId?: string };
+
   /** They have to be loaded again. */
   MESSAGES_CLEAR: { channelId: string };
 

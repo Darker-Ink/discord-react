@@ -1,16 +1,19 @@
 import { isNewer, type History, type Message } from '@discord/core';
 import { AccessibilityPreferencesContext, useRenderWindow } from 'discord-mana';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPageTrigger, LOAD_DISTANCE } from '@/features/messages/lib/createPageTrigger';
 import { createScrollElements } from '@/features/messages/lib/createScrollElements';
 import { createScrollKeeper } from '@/features/messages/lib/createScrollKeeper';
-import { getMessageElement, getViewedMessage } from '@/features/messages/lib/messageElements';
-import { getSavedPosition, savePosition } from '@/features/messages/lib/savedPositions';
+import { findKeptMessages } from '@/features/messages/lib/findKeptMessages';
+import { getMessageElement, getMessageId } from '@/features/messages/lib/messageElements';
+import { getSavedPosition, savePosition, type SavedPosition } from '@/features/messages/lib/savedPositions';
 import { client } from '@/shared/lib/client';
 import type { HistoryLoader } from './useHistory';
 import type { Jump } from './useJump';
+import { useScrollbarDrag } from './useScrollbarDrag';
 
-/** More messages start loading this far before the user gets to where they end. */
-const LOAD_DISTANCE = 500;
+/** With more messages than this, the ones that are far from the view are taken out. */
+const MAX_SHOWN = 150;
 
 /** The bar with the number of new messages covers most of this. */
 const NEW_MESSAGES_BAR = 48;
@@ -52,38 +55,69 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   const isPositioned = useRef(false);
   const handledJump = useRef(0);
   const requestedJump = useRef(0);
-  const isGoingToEnd = useRef(false);
+
+  /** Requested is when the newest messages weren't loaded. */
+  const goingToEnd = useRef<'no' | 'yes' | 'requested'>('no');
+
+  /** What was shown after the last render. */
+  const shown = useRef<History>(history);
 
   const [{ elements, attach }] = useState(createScrollElements);
-  const [keeper] = useState(() => createScrollKeeper(elements, setIsAtEnd));
+
+  const [pages] = useState(() => createPageTrigger(elements, loader));
+
+  const [keeper] = useState(() => {
+    return createScrollKeeper({
+      elements,
+      isMessage: (element) => getMessageId(channelId, element) !== undefined,
+      onEndChange: setIsAtEnd,
+      onArrive: pages.loadIfNeeded,
+    });
+  });
+
+  useScrollbarDrag(elements, pages.setDragging);
 
   const loadIfNeeded = useCallback(() => {
-    const state = elements.scroller?.getScrollerState();
+    if (isPositioned.current && !keeper.isAnimating()) {
+      pages.loadIfNeeded();
+    }
+  }, [keeper, pages]);
 
-    if (!state || !isPositioned.current) {
+  const restore = useCallback(
+    (isNewPage = false) => {
+      if (isPositioned.current) {
+        keeper.restore({ isNewPage });
+      } else {
+        elements.scroller?.scrollTo({ to: Number.MAX_SAFE_INTEGER });
+      }
+    },
+    [keeper, elements],
+  );
+
+  /** The place of the user. Null at the end, since that's a place of its own. */
+  const getPosition = useCallback((): SavedPosition | null => {
+    const current = keeper.isAtEnd() ? null : keeper.getView();
+    const messageId = current && getMessageId(channelId, current.anchor);
+
+    return messageId ? { messageId, offset: current.offset } : null;
+  }, [keeper, channelId]);
+
+  /** Keeps the list short. Nothing close to what's in view is taken out, so nothing moves. */
+  const trim = () => {
+    const current = keeper.getView();
+
+    if (!current || history.isLoading || history.messages.length <= MAX_SHOWN || keeper.isAnimating()) {
       return;
     }
 
-    const { scrollTop, scrollHeight, offsetHeight } = state;
-    const fromStart = scrollTop - (elements.topPlaceholder?.offsetHeight ?? 0);
-    const fromEnd = scrollHeight - offsetHeight - scrollTop - (elements.bottomPlaceholder?.offsetHeight ?? 0);
+    const { firstId, lastId } = findKeptMessages({
+      channelId,
+      elements: current.elements,
+      minDistance: LOAD_DISTANCE * 2,
+    });
 
-    if (fromStart < LOAD_DISTANCE) {
-      loader.loadOlder();
-    }
-
-    if (fromEnd < LOAD_DISTANCE) {
-      loader.loadNewer();
-    }
-  }, [elements, loader]);
-
-  const restore = useCallback(() => {
-    if (isPositioned.current) {
-      keeper.restore();
-    } else {
-      elements.scroller?.scrollTo({ to: Number.MAX_SAFE_INTEGER });
-    }
-  }, [keeper, elements]);
+    client.messages.trim(channelId, { firstId, lastId });
+  };
 
   /** Returns false when it has to wait until the message is loaded. */
   const goToJump = (current: Jump) => {
@@ -104,12 +138,18 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
 
     if (element) {
       const isExact = current.kind === 'exact';
+      const isAnimated = isPositioned.current && !reducedMotion.enabled;
+
+      // Other messages took the place of what was in view, so it comes from the side where that was.
+      if (isAnimated && wasRequested) {
+        keeper.startFrom(isNewer(target.id, shown.current.messages.at(0)?.id) ? 'top' : 'bottom');
+      }
 
       keeper.scrollToElement({
         element,
         align: isExact ? 'middle' : 'top',
         padding: isExact ? JUMP_PADDING : NEW_MESSAGES_BAR,
-        isAnimated: isPositioned.current && !wasRequested && !reducedMotion.enabled,
+        isAnimated,
       });
     }
 
@@ -130,42 +170,81 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   };
 
   const loadStart = () => {
-    const viewed = getViewedMessage(channelId, keeper.getAnchors());
+    const position = getPosition();
 
     if (jump && jump.key !== handledJump.current) {
       requestedJump.current = jump.key;
       loader.loadAround(jump.messageId);
-    } else if (viewed) {
+    } else if (position) {
       // After a reconnect, there can be a gap between what's in view and the newest messages.
-      loader.loadAround(viewed.messageId);
+      loader.loadAround(position.messageId);
     } else {
       loader.loadLatest();
     }
   };
 
+  /** Returns false when the newest messages have to load first, or can't. */
+  const arriveAtEnd = () => {
+    const wasRequested = goingToEnd.current === 'requested';
+
+    if (!history.hasMoreAfter) {
+      goingToEnd.current = 'no';
+
+      if (wasRequested && !reducedMotion.enabled) {
+        keeper.startFrom('top');
+      }
+
+      keeper.scrollToEnd(wasRequested && !reducedMotion.enabled);
+
+      return true;
+    }
+
+    if (wasRequested) {
+      goingToEnd.current = 'no';
+    } else {
+      goingToEnd.current = 'requested';
+      loader.loadLatest();
+    }
+
+    return false;
+  };
+
+  const handleNewPage = () => {
+    const previous = shown.current;
+    const isSameStart = history.messages.at(0)?.id === previous.messages.at(0)?.id;
+    const isSameEnd = !previous.hasMoreAfter || history.messages.at(-1)?.id === previous.messages.at(-1)?.id;
+
+    if (!history.isLoading) {
+      pages.handlePage();
+    }
+
+    restore(!isSameStart || !isSameEnd);
+  };
+
   // After every render, since each one can change the height.
   useLayoutEffect(() => {
-    const { isLoaded, isLoading, hasFailed, hasMoreAfter } = history;
+    const { isLoaded, isLoading, hasMoreAfter } = history;
 
     keeper.setHasMoreAfter(hasMoreAfter);
 
-    if (isGoingToEnd.current && isLoaded && !isLoading) {
-      if (!hasMoreAfter) {
-        isGoingToEnd.current = false;
-        keeper.scrollToEnd();
-      } else if (!hasFailed) {
-        loader.loadLatest();
-      }
-    } else if (jump && jump.key !== handledJump.current && goToJump(jump)) {
+    const isJumping = jump !== null && jump.key !== handledJump.current;
+    const canGoToEnd = goingToEnd.current !== 'no' && isLoaded && !isLoading;
+
+    if (canGoToEnd && arriveAtEnd()) {
+      isPositioned.current = true;
+    } else if (isJumping && goToJump(jump)) {
       handledJump.current = jump.key;
       isPositioned.current = true;
-    } else if (!isPositioned.current && isLoaded && !(jump && jump.key !== handledJump.current)) {
+    } else if (!isPositioned.current && isLoaded && !isJumping) {
       isPositioned.current = true;
       goToStart();
     } else {
-      restore();
+      handleNewPage();
     }
 
+    shown.current = history;
+
+    trim();
     loadIfNeeded();
   });
 
@@ -196,24 +275,21 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
     return () => observer.disconnect();
   }, [view, elements, restore, loadIfNeeded]);
 
-  useLayoutEffect(
-    () => () => savePosition(channelId, getViewedMessage(channelId, keeper.getAnchors())),
-    [keeper, channelId],
-  );
+  useLayoutEffect(() => () => savePosition(channelId, getPosition()), [getPosition, channelId]);
 
   const onScroll = useCallback(() => {
-    if (isPositioned.current) {
-      keeper.handleScroll();
+    if (isPositioned.current && keeper.handleScroll()) {
+      pages.handleUserScroll();
     }
 
     loadIfNeeded();
-  }, [keeper, loadIfNeeded]);
+  }, [keeper, pages, loadIfNeeded]);
 
   /** To the newest message, also when it isn't loaded. */
   const goToEnd = useCallback(
     (isAnimated: boolean) => {
       if (client.stores.messages.getState().histories[channelId]?.hasMoreAfter) {
-        isGoingToEnd.current = true;
+        goingToEnd.current = 'requested';
         loader.loadLatest();
       } else {
         keeper.scrollToEnd(isAnimated && !reducedMotion.enabled);
@@ -226,7 +302,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   useEffect(() => {
     return client.subscribe('MESSAGE_SEND_START', ({ channel_id: id }) => {
       if (id === channelId) {
-        isGoingToEnd.current = true;
+        goingToEnd.current = 'yes';
       }
     });
   }, [channelId]);

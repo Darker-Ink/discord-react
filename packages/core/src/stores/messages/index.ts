@@ -14,6 +14,7 @@ import {
   findMessage,
   removeMessages,
   showLoaded,
+  trim,
   updateMessage,
   updateReferences,
   type History,
@@ -157,6 +158,10 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
           ...(showLoaded(history, position, messageId) ?? history),
           isLoading: false,
         }));
+      },
+
+      MESSAGES_TRIM: (state, { channelId, firstId, lastId }) => {
+        return updateKnown(state, channelId, (history) => trim(history, firstId, lastId));
       },
 
       MESSAGES_CLEAR: (state, { channelId }) => {

@@ -135,6 +135,11 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
       }
     },
 
+    /** Takes out the messages before `firstId` and after `lastId`. They don't have to be requested to show them again. */
+    trim: (channelId: string, range: { firstId?: string; lastId?: string }) => {
+      dispatcher.dispatch('MESSAGES_TRIM', { channelId, ...range });
+    },
+
     /** Call it when the user scrolls to the newest messages or away from them. New ones push out old ones there. */
     setAtBottom: (channelId: string, isAtBottom: boolean) => {
       dispatcher.dispatch('MESSAGES_SCROLL', { channelId, isAtBottom });

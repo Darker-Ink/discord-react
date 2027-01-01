@@ -2,10 +2,10 @@ import type { ClientEvents, HistoryPosition } from '@core/events';
 import { compareSnowflakes, isNewer } from '@core/lib';
 import type { Message } from '@core/types';
 
-/** The most messages that are shown before some at the far end are taken out. */
+/** The most messages that new ones are added to. */
 const MAX_SHOWN = 150;
 
-/** What's left of them after that. It's more than a screen, so nothing in view disappears. */
+/** What's left of them when the user is at the newest ones. It's more than a screen, so nothing in view disappears. */
 const SHOWN_AFTER_TRIM = 100;
 
 /** The most that are kept on each side of what's shown. */
@@ -87,40 +87,36 @@ const arrange = (history: History, sent: Message[]): History => ({
   hasMoreAfter: history.newer.length > 0 || !history.isEndLoaded,
 });
 
-/** Takes out the oldest that are shown. */
-const trimStart = (history: History, sent: Message[]): History => {
-  if (sent.length <= MAX_SHOWN) {
-    return arrange(history, sent);
-  }
-
-  const older = [...history.older, ...sent.slice(0, -SHOWN_AFTER_TRIM)];
+/** Keeps a part of what's shown, and puts the rest where it's easy to get back from. */
+const keepPart = (history: History, sent: Message[], start: number, end = sent.length): History => {
+  const older = [...history.older, ...sent.slice(0, start)];
+  const newer = [...sent.slice(end), ...history.newer];
 
   return arrange(
     {
       ...history,
       older: older.slice(-MAX_CACHED),
+      newer: newer.slice(0, MAX_CACHED),
       isStartLoaded: history.isStartLoaded && older.length <= MAX_CACHED,
+      isEndLoaded: history.isEndLoaded && newer.length <= MAX_CACHED,
     },
-    sent.slice(-SHOWN_AFTER_TRIM),
+    sent.slice(start, end),
   );
 };
 
-/** Takes out the newest that are shown. */
-const trimEnd = (history: History, sent: Message[]): History => {
-  if (sent.length <= MAX_SHOWN) {
-    return arrange(history, sent);
-  }
+/** Takes out the ones before `firstId` and after `lastId`. */
+export const trim = (history: History, firstId?: string, lastId?: string): History => {
+  const sent = history.messages.filter(isSent);
 
-  const newer = [...sent.slice(SHOWN_AFTER_TRIM), ...history.newer];
-
-  return arrange(
-    {
-      ...history,
-      newer: newer.slice(0, MAX_CACHED),
-      isEndLoaded: history.isEndLoaded && newer.length <= MAX_CACHED,
-    },
-    sent.slice(0, SHOWN_AFTER_TRIM),
+  const start = Math.max(
+    0,
+    sent.findIndex(({ id }) => id === firstId),
   );
+
+  const last = sent.findIndex(({ id }) => id === lastId);
+  const end = last === -1 ? sent.length : last + 1;
+
+  return start === 0 && end === sent.length ? history : keepPart(history, sent, start, end);
 };
 
 const isInRange = (history: History, sent: Message[], { id }: Message) => {
@@ -148,13 +144,13 @@ const addPage = (history: History, { messages, position, hasMoreBefore, hasMoreA
   if (position === 'before') {
     const extended = { ...history, older: [], isStartLoaded: !hasMoreBefore };
 
-    return trimEnd(extended, withLocal(extended, merge(messages, sent)));
+    return arrange(extended, withLocal(extended, merge(messages, sent)));
   }
 
   if (position === 'after') {
     const extended = { ...history, newer: [], isEndLoaded: !hasMoreAfter };
 
-    return trimStart(extended, withLocal(extended, merge(sent, messages)));
+    return arrange(extended, withLocal(extended, merge(sent, messages)));
   }
 
   const replaced = { ...history, older: [], newer: [], isStartLoaded: !hasMoreBefore, isEndLoaded: !hasMoreAfter };
@@ -199,12 +195,12 @@ export const showLoaded = (history: History, position: HistoryPosition, messageI
 
     case 'before':
       return older.length > 0 && messageId === sent.at(0)?.id
-        ? trimEnd({ ...history, older: older.slice(0, -PAGE_SIZE) }, [...older.slice(-PAGE_SIZE), ...sent])
+        ? arrange({ ...history, older: older.slice(0, -PAGE_SIZE) }, [...older.slice(-PAGE_SIZE), ...sent])
         : undefined;
 
     case 'after':
       return newer.length > 0 && messageId === sent.at(-1)?.id
-        ? trimStart({ ...history, newer: newer.slice(PAGE_SIZE) }, [...sent, ...newer.slice(0, PAGE_SIZE)])
+        ? arrange({ ...history, newer: newer.slice(PAGE_SIZE) }, [...sent, ...newer.slice(0, PAGE_SIZE)])
         : undefined;
 
     case 'around': {
@@ -258,13 +254,18 @@ export const addEphemeral = (history: History, message: Message): History => ({
 export const addNew = (history: History, message: Message): History => {
   const isCopy = isSentCopy(message);
 
-  const others = history.messages.some(isCopy)
+  const withoutCopy = history.messages.some(isCopy)
     ? { ...history, messages: history.messages.filter((other) => !isCopy(other)) }
     : history;
 
+  // It can be too new for the answer that's on its way.
+  const others = withoutCopy.isLoading
+    ? { ...withoutCopy, arrived: insertById(withoutCopy.arrived, message) }
+    : withoutCopy;
+
+  // It loads with the rest when the user scrolls down.
   if (!others.isLoaded || !others.isEndLoaded) {
-    // It loads with the rest when the user scrolls down, unless it's just too new for the answer that's on its way.
-    return others.isLoading ? { ...others, arrived: insertById(others.arrived, message) } : others;
+    return others;
   }
 
   const sent = others.messages.filter(isSent);
@@ -282,7 +283,14 @@ export const addNew = (history: History, message: Message): History => {
 
   const next = insertById(sent, message);
 
-  return others.isAtBottom ? trimStart(others, next) : trimEnd(others, next);
+  if (next.length <= MAX_SHOWN) {
+    return arrange(others, next);
+  }
+
+  // Further up, the new one waits, so that nothing in view has to make place for it.
+  return others.isAtBottom
+    ? keepPart(others, next, next.length - SHOWN_AFTER_TRIM)
+    : keepPart(others, next, 0, Math.max(MAX_SHOWN, sent.length));
 };
 
 const LISTS = ['messages', 'older', 'newer', 'ephemeral', 'arrived'] as const;
