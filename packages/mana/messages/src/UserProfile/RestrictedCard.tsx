@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { Heading, Text } from '@discord-mana/components';
 import { RestrictedAvatar, RestrictedButtons } from './RestrictionParts';
 import { RelationshipTypes } from './types';
@@ -22,7 +23,7 @@ export const RestrictedCard = ({ data, layout, onShow }: RestrictedCardProps) =>
   const { displayName, relationshipType } = data;
 
   return (
-    <div className={styles.card}>
+    <div className={clsx(styles.card, styles[layout])}>
       <img alt="" src={PICTURES[layout]} className={styles.picture} aria-hidden />
 
       <div className={styles.content}>

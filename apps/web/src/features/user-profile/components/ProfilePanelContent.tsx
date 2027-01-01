@@ -1,9 +1,11 @@
 import {
   ProfileEffects,
   ProfileFrame,
+  RestrictedCard,
   ScrollerNone,
   UserBanner,
   useHoverOrFocus,
+  useIsRestricted,
   useProfileAssets,
   UserProfileAvatar,
   UserProfileCustomStatus,
@@ -16,7 +18,7 @@ import {
   type APIProfileUser,
   type UserProfileDataProps,
 } from 'discord-mana';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import styles from './ProfilePanel.module.css';
 import { ProfilePanelSections } from './ProfilePanelSections';
 
@@ -39,7 +41,18 @@ export const ProfilePanelContent = ({ user, dataProps, onOpenProfile, footer }: 
   const { isHovering, isHoveringOrFocusing, handlers } = useHoverOrFocus();
   const avatarSrc = assets.profileAvatarURL({ user: data.user, canAnimate: false, size: AVATAR_SIZE });
 
+  const isRestricted = useIsRestricted(data);
+  const [isShown, setIsShown] = useState(false);
+
   const themeProps = { displayProfile, avatarSrc, userId: user.id, themeType: THEME_TYPE };
+
+  if (isRestricted && !isShown) {
+    return (
+      <UserProfileThemeContainer {...themeProps} className={styles.card}>
+        <RestrictedCard data={data} layout="panel" onShow={() => setIsShown(true)} />
+      </UserProfileThemeContainer>
+    );
+  }
 
   return (
     <div className={styles.hoverArea} {...handlers}>
@@ -47,7 +60,14 @@ export const ProfilePanelContent = ({ user, dataProps, onOpenProfile, footer }: 
         <ScrollerNone className={styles.scroller}>
           <UserProfileHeaderButtons>
             <UserProfileRelationshipButton user={user} isCurrentUser={false} relationshipType={relationshipType} />
-            <UserProfileOverflowMenuButton user={user} isCurrentUser={false} onViewProfile={onOpenProfile} />
+
+            <UserProfileOverflowMenuButton
+              user={user}
+              isCurrentUser={false}
+              relationshipType={relationshipType}
+              isIgnored={data.isIgnored}
+              displayProfile={displayProfile}
+            />
           </UserProfileHeaderButtons>
 
           <div className={styles.header}>
@@ -73,7 +93,7 @@ export const ProfilePanelContent = ({ user, dataProps, onOpenProfile, footer }: 
             />
           </div>
 
-          <ProfilePanelSections data={data} onOpenProfile={onOpenProfile} />
+          <ProfilePanelSections data={data} isHovering={isHoveringOrFocusing} onOpenProfile={onOpenProfile} />
         </ScrollerNone>
 
         {footer && <div className={styles.footer}>{footer}</div>}

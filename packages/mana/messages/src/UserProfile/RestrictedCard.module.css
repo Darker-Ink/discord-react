@@ -1,12 +1,26 @@
 .card {
   position: relative;
+}
+
+.popout {
   padding-bottom: 3px;
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
 }
 
 .picture {
   display: block;
   opacity: 0.3;
   object-fit: contain;
+}
+
+.panel .picture {
+  filter: blur(5px);
+  height: 100%;
+  width: 100%;
 }
 
 .content {

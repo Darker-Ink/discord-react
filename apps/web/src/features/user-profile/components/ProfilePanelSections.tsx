@@ -1,13 +1,16 @@
 import { intl, t } from '@discord/i18n';
 import {
+  ProfileOverlays,
   Text,
   UserProfileActivities,
   UserProfileBadges,
   UserProfileBioSection,
   UserProfileMutuals,
+  UserProfileNoteButton,
   UserProfileSection,
   UserProfileThemeTypes,
   UserProfileUsernameSection,
+  useUserProfileActions,
   useUserProfileI18n,
   type UserProfileData,
 } from 'discord-mana';
@@ -15,13 +18,18 @@ import styles from './ProfilePanel.module.css';
 
 interface ProfilePanelSectionsProps {
   data: UserProfileData;
+
+  /** Shows the button for the note. */
+  isHovering: boolean;
+
   onOpenProfile: () => void;
 }
 
 /** Everything under the banner. */
-export const ProfilePanelSections = ({ data, onOpenProfile }: ProfilePanelSectionsProps) => {
+export const ProfilePanelSections = ({ data, isHovering, onOpenProfile }: ProfilePanelSectionsProps) => {
   const { user, displayProfile, presence, memberSince } = data;
   const i18n = useUserProfileI18n();
+  const { onEditNote } = useUserProfileActions();
 
   return (
     <div className={styles.sections}>
@@ -30,6 +38,9 @@ export const ProfilePanelSections = ({ data, onOpenProfile }: ProfilePanelSectio
           user={user}
           displayName={data.displayName}
           onClickName={onOpenProfile}
+          displayNameTrailing={
+            <UserProfileNoteButton note={data.note} isVisible={isHovering} onClick={() => onEditNote?.(user)} />
+          }
           pronouns={displayProfile?.pronouns}
           trailing={
             <UserProfileBadges
@@ -47,6 +58,7 @@ export const ProfilePanelSections = ({ data, onOpenProfile }: ProfilePanelSectio
         />
       </div>
 
+      <ProfileOverlays data={data} isPopout />
       <UserProfileBioSection userBio={displayProfile?.bio} onOpenProfile={onOpenProfile} />
 
       <UserProfileSection
