@@ -16,3 +16,7 @@
 .missing {
   gap: var(--space-8);
 }
+
+.missing > :first-child {
+  border-radius: var(--radius-sm);
+}

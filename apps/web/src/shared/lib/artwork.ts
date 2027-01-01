@@ -1,4 +1,4 @@
-import type { GraphicProps } from 'discord-mana';
+import type { ImageGraphic } from 'discord-mana';
 import campfire from '@/shared/assets/artwork/campfire.svg';
 import discordShield from '@/shared/assets/artwork/discord-shield.svg';
 import microphone from '@/shared/assets/artwork/microphone.svg';
@@ -10,7 +10,7 @@ import sealedEnvelope from '@/shared/assets/artwork/sealed-envelope.svg';
 import trafficCone from '@/shared/assets/artwork/traffic-cone.svg';
 import watch from '@/shared/assets/artwork/watch.svg';
 
-const artwork = (src: string): GraphicProps => ({ type: 'image', src });
+const artwork = (src: string): ImageGraphic => ({ type: 'image', src });
 
 export const EMAIL_ARTWORK = artwork(sealedEnvelope);
 export const WARNING_ARTWORK = artwork(trafficCone);

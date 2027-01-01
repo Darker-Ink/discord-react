@@ -1,9 +1,9 @@
-import { Graphic, Heading, Text, type GraphicProps } from 'discord-mana';
+import { Heading, Text, type ImageGraphic } from 'discord-mana';
 import type { ReactNode } from 'react';
 import styles from './IntroPage.module.css';
 
 interface IntroPageProps {
-  artwork: GraphicProps;
+  artwork: ImageGraphic;
   title: string;
   body: ReactNode;
 
@@ -14,9 +14,7 @@ interface IntroPageProps {
 /** Explains a tab while there's nothing in it. */
 export const IntroPage = ({ artwork, title, body, children }: IntroPageProps) => (
   <div className={styles.page}>
-    <div className={styles.picture}>
-      <Graphic {...artwork} />
-    </div>
+    <img className={styles.picture} src={artwork.src} alt="" />
 
     <Heading className={styles.title} variant="heading-xl/semibold" color="text-default">
       {title}

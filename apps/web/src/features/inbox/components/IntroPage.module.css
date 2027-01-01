@@ -14,10 +14,6 @@
   margin-block-end: var(--space-24);
 }
 
-.picture img {
-  width: 100%;
-}
-
 .title {
   margin-block-end: var(--space-8);
 }
