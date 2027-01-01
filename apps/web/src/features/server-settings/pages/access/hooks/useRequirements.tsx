@@ -142,7 +142,7 @@ const getProtection = ({ protected: isProtected }: DiscoveryRequirements): Requi
         title: intl.string(t.GUILD_SETTINGS_DISCOVERY_CHECKLIST_2FA_FAILING),
 
         description: intl.format(t.GUILD_SETTINGS_DISCOVERY_CHECKLIST_2FA_DESCRIPTION_FAILING, {
-          onClick: () => goToPage('safety'),
+          onClick: () => goToPage('safety', 'permissions'),
         }),
       };
 };

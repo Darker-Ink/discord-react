@@ -48,7 +48,7 @@ export const BansPage = () => {
         <Heading variant="heading-lg/semibold">{intl.string(t.BANS_HEADER_NEW)}</Heading>
 
         <Text variant="body-sm/normal" className={styles.description}>
-          {intl.format(t.BANS_HINT, { onModerationClick: () => goToPage('safety') })}
+          {intl.format(t.BANS_HINT, { onModerationClick: () => goToPage('safety', 'spam') })}
         </Text>
 
         <BanSearch onChangeQuery={changeQuery} onSearch={search} />

@@ -20,7 +20,6 @@ import { profileDraft } from '@/features/server-settings/pages/profile/lib/profi
 import { resetRoles } from '@/features/server-settings/pages/roles/lib/rolesDraft';
 import { rolesChanges } from '@/features/server-settings/pages/roles/RolesBar';
 import { RolesPage } from '@/features/server-settings/pages/roles/RolesPage';
-import { openSafetySection } from '@/features/server-settings/pages/safety/lib/safetyView';
 import { SafetyPage } from '@/features/server-settings/pages/safety/SafetyPage';
 import { SoundboardPage } from '@/features/server-settings/pages/soundboard/SoundboardPage';
 import { StickersPage } from '@/features/server-settings/pages/stickers/StickersPage';
@@ -64,5 +63,4 @@ export const resetDrafts = () => {
   tagDraft.reset();
   resetIntegrations();
   closeRule();
-  openSafetySection('overview');
 };

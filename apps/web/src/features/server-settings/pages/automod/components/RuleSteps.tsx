@@ -40,6 +40,7 @@ const AllowedWords = ({ rule, limit }: RuleProps & { limit: number }) => {
       <KeywordField
         words={words}
         limit={limit}
+        isInset
         hint={intl.string(t.GUILD_AUTOMOD_ALLOW_LIST_SUBTITLE)}
         onChange={(next) => changeTrigger({ allow_list: next })}
       />

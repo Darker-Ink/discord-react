@@ -1,13 +1,11 @@
+import type { SafetySection } from '@/features/server-settings/pages/safety/lib/safetyView';
 import { isPageBuilt, type ServerPageKey } from './pageList';
-import { openSection } from '@/features/server-settings/pages/integrations/lib/integrationsView';
-import { openSafetySection } from '@/features/server-settings/pages/safety/lib/safetyView';
 import { serverSettingsStore } from './serverSettingsStore';
+import { showPage } from './showPage';
 
 /** For links between the pages. The ones that don't exist yet lead nowhere. */
-export const goToPage = (page: ServerPageKey) => {
+export const goToPage = (page: ServerPageKey, section?: SafetySection) => {
   if (isPageBuilt(page)) {
-    serverSettingsStore.setState({ page, roleId: undefined });
-    openSection('overview');
-    openSafetySection('overview');
+    showPage(serverSettingsStore.getState().guildId, page, section);
   }
 };

@@ -17,6 +17,10 @@
   border-radius: 4px;
 }
 
+.inset {
+  background-color: var(--background-base-lowest);
+}
+
 .count {
   position: absolute;
   inset-inline-end: 12px;

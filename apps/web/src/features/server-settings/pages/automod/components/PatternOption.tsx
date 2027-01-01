@@ -25,15 +25,17 @@ export const PatternOption = ({ rule }: { rule: AutoModRule }) => {
     <FoldedOption title={intl.string(t.GUILD_AUTOMOD_REGEX_TEXTAREA_TITLE)} startsOpen={patterns.length > 0}>
       <PatternField patterns={patterns} errors={errors} limit={MAX_PATTERNS} onChange={change} onType={checkTyped} />
 
-      <Text
-        className={styles.note}
-        variant="body-xs/medium"
-        color={hasErrors ? 'text-feedback-critical' : 'text-muted'}
-      >
-        {hasErrors
-          ? (message ?? intl.format(t.GUILD_AUTOMOD_REGEX_ERROR_HELP, { helpArticle: article }))
-          : intl.format(t.GUILD_AUTOMOD_REGEX_SUBTEXT, { helpArticle: article })}
-      </Text>
+      <div className={styles.note}>
+        {hasErrors ? (
+          <Text tag="span" variant="body-xs/medium" color="text-feedback-critical">
+            {message ?? intl.format(t.GUILD_AUTOMOD_REGEX_ERROR_HELP, { helpArticle: article })}
+          </Text>
+        ) : (
+          <Text variant="body-xs/medium" color="text-muted">
+            {intl.format(t.GUILD_AUTOMOD_REGEX_SUBTEXT, { helpArticle: article })}
+          </Text>
+        )}
+      </div>
     </FoldedOption>
   );
 };

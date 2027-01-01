@@ -1,4 +1,5 @@
 import { intl, t } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { FocusRing, Text } from 'discord-mana';
 import { useState, type ChangeEvent, type ReactNode } from 'react';
 import { readKeywords, writeKeywords } from '@/features/server-settings/pages/automod/lib/keywords';
@@ -14,12 +15,15 @@ interface KeywordFieldProps {
 
   /** In place of how to write the words. */
   hint?: ReactNode;
+
+  /** Darker, for one that's in a folded part. */
+  isInset?: boolean;
 }
 
 const isPaste = ({ nativeEvent }: ChangeEvent) => (nativeEvent as InputEvent).inputType === 'insertFromPaste';
 
 /** Words with commas or lines between them. */
-export const KeywordField = ({ words = [], onChange, limit, hint }: KeywordFieldProps) => {
+export const KeywordField = ({ words = [], onChange, limit, hint, isInset }: KeywordFieldProps) => {
   const [text, setText] = useState(() => writeKeywords(words));
   const [error, setError] = useState<string | null>(null);
 
@@ -37,7 +41,7 @@ export const KeywordField = ({ words = [], onChange, limit, hint }: KeywordField
       <div className={styles.field}>
         <FocusRing>
           <textarea
-            className={styles.input}
+            className={clsx(styles.input, isInset && styles.inset)}
             placeholder={intl.string(t.GUILD_AUTOMOD_KEYWORDS_PLACEHOLDER)}
             value={text}
             onChange={change}

@@ -22,7 +22,6 @@ export const AutomodMessageModal = ({ initialMessage = '', onSave, ...props }: A
       onSubmit={() => onSave(message)}
     >
       <TextArea
-        autoFocus
         aria-label={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_CUSTOM_MESSAGE_PLACEHOLDER)}
         placeholder={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_CUSTOM_MESSAGE_PLACEHOLDER)}
         maxLength={MaxLength.AutoModMessage}
