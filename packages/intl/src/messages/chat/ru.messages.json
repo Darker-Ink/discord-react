@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Действия с каналом",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Заголовок канала",
+  "DIRECT_MESSAGE": "Личное сообщение",
+  "GROUP_DM": "Групповой чат",
+  "HIDE_USER_PROFILE": "Скрыть профиль пользователя",
+  "MEMBER_LIST_HIDDEN": "Показать список участников",
+  "MEMBER_LIST_SHOWN": "Скрыть список участников",
+  "NEWS_CHANNEL": "Канал с объявлениями",
+  "OPEN_CHANNEL_TOPIC": "Открыть тему канала",
+  "SHOW_USER_PROFILE": "Показать профиль пользователя",
+  "START_VIDEO_CALL": "Начать видеозвонок",
+  "START_VOICE_CALL": "Начать голосовой звонок",
+  "THREAD_ACTIONS_MENU_LABEL": "Действия в ветке"
+}

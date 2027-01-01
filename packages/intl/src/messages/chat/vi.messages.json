@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Tác Vụ Kênh",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Tiêu đề kênh",
+  "DIRECT_MESSAGE": "Tin nhắn trực tiếp",
+  "GROUP_DM": "DM Nhóm",
+  "HIDE_USER_PROFILE": "Ẩn Hồ Sơ Người Dùng",
+  "MEMBER_LIST_HIDDEN": "Hiện Danh sách thành viên",
+  "MEMBER_LIST_SHOWN": "Ẩn Danh sách thành viên",
+  "NEWS_CHANNEL": "Kênh Thông Báo",
+  "OPEN_CHANNEL_TOPIC": "Mở chủ đề kênh",
+  "SHOW_USER_PROFILE": "Hiện Hồ Sơ Người Dùng",
+  "START_VIDEO_CALL": "Bắt Đầu Cuộc Gọi Video",
+  "START_VOICE_CALL": "Bắt Đầu Cuộc Gọi Thoại",
+  "THREAD_ACTIONS_MENU_LABEL": "Hành Động Chủ Đề"
+}

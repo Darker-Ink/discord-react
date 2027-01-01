@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Kanal Eylemleri",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Kanal başlığı",
+  "DIRECT_MESSAGE": "Direkt Mesaj",
+  "GROUP_DM": "Grup DM'si",
+  "HIDE_USER_PROFILE": "Kullanıcı Profilini Gizle",
+  "MEMBER_LIST_HIDDEN": "Üye Listesini Göster",
+  "MEMBER_LIST_SHOWN": "Üye Listesini Gizle",
+  "NEWS_CHANNEL": "Duyuru Kanalı",
+  "OPEN_CHANNEL_TOPIC": "Açık Kanal Başlığı",
+  "SHOW_USER_PROFILE": "Kullanıcı Profilini Göster",
+  "START_VIDEO_CALL": "Görüntülü Arama Başlat",
+  "START_VOICE_CALL": "Sesli Arama Başlat",
+  "THREAD_ACTIONS_MENU_LABEL": "Alt Başlık Eylemleri"
+}

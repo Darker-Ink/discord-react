@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Działania dotyczące kanału",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Nagłówek kanału",
+  "DIRECT_MESSAGE": "Prywatna wiadomość",
+  "GROUP_DM": "Prywatna rozmowa grupowa",
+  "HIDE_USER_PROFILE": "Ukryj profil użytkownika",
+  "MEMBER_LIST_HIDDEN": "Pokaż listę członków",
+  "MEMBER_LIST_SHOWN": "Ukryj listę członków",
+  "NEWS_CHANNEL": "Kanał ogłoszeniowy",
+  "OPEN_CHANNEL_TOPIC": "Utwórz temat kanału",
+  "SHOW_USER_PROFILE": "Pokaż profil użytkownika",
+  "START_VIDEO_CALL": "Rozpocznij rozmowę wideo",
+  "START_VOICE_CALL": "Rozpocznij połączenie głosowe",
+  "THREAD_ACTIONS_MENU_LABEL": "Działania dotyczące wątku"
+}

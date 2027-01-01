@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "頻道操作",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "頻道表頭",
+  "DIRECT_MESSAGE": "私人訊息",
+  "GROUP_DM": "群組訊息",
+  "HIDE_USER_PROFILE": "隱藏使用者個人資料",
+  "MEMBER_LIST_HIDDEN": "顯示成員名單",
+  "MEMBER_LIST_SHOWN": "隱藏成員名單",
+  "NEWS_CHANNEL": "公告頻道",
+  "OPEN_CHANNEL_TOPIC": "開啟頻道主題",
+  "SHOW_USER_PROFILE": "顯示使用者個人資料",
+  "START_VIDEO_CALL": "開始視訊通話",
+  "START_VOICE_CALL": "開始語音通話",
+  "THREAD_ACTIONS_MENU_LABEL": "討論串操作"
+}

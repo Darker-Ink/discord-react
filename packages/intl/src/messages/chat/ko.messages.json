@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "채널 동작",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "채널 헤더",
+  "DIRECT_MESSAGE": "다이렉트 메시지",
+  "GROUP_DM": "그룹 메시지",
+  "HIDE_USER_PROFILE": "사용자 프로필 숨기기",
+  "MEMBER_LIST_HIDDEN": "멤버 목록 표시하기",
+  "MEMBER_LIST_SHOWN": "멤버 목록 숨기기",
+  "NEWS_CHANNEL": "공지 채널",
+  "OPEN_CHANNEL_TOPIC": "채널 주제 열기",
+  "SHOW_USER_PROFILE": "사용자 프로필 보기",
+  "START_VIDEO_CALL": "영상 통화 시작하기",
+  "START_VOICE_CALL": "음성 통화 시작하기",
+  "THREAD_ACTIONS_MENU_LABEL": "스레드 작업"
+}

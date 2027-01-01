@@ -8,6 +8,10 @@ export default defineMessages({
   BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
   RESIZE_SIDEBAR: 'Resize Sidebar',
 
+  // Until forums and the like are built.
+  UNSUPPORTED_CHANNEL: 'Not supported yet',
+  UNSUPPORTED_CHANNEL_DESCRIPTION: "This kind of channel can't be shown here so far.",
+
   // Our own settings.
   CLIENT_SETTING_ASK_BEFORE_LEAVING: 'Ask before opening links to websites I don’t trust yet',
   CLIENT_SETTING_AVATAR_DECORATIONS: 'Avatar decorations',

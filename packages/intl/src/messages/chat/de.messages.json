@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Kanalaktionen",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Kanalüberschrift",
+  "DIRECT_MESSAGE": "Direktnachricht",
+  "GROUP_DM": "Gruppenchat",
+  "HIDE_USER_PROFILE": "Nutzerprofil verbergen",
+  "MEMBER_LIST_HIDDEN": "Mitgliederliste anzeigen",
+  "MEMBER_LIST_SHOWN": "Mitgliederliste ausblenden",
+  "NEWS_CHANNEL": "Ankündigungskanal",
+  "OPEN_CHANNEL_TOPIC": "Kanalthema öffnen",
+  "SHOW_USER_PROFILE": "Nutzerprofil anzeigen",
+  "START_VIDEO_CALL": "Videoanruf starten",
+  "START_VOICE_CALL": "Sprachanruf starten",
+  "THREAD_ACTIONS_MENU_LABEL": "Thread-Aktionen"
+}

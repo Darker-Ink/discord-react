@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Kanalhandlinger",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Kanaloverskrift",
+  "DIRECT_MESSAGE": "Direktemelding",
+  "GROUP_DM": "Gruppe-DM",
+  "HIDE_USER_PROFILE": "Skjul brukerprofil",
+  "MEMBER_LIST_HIDDEN": "Vis medlemsliste",
+  "MEMBER_LIST_SHOWN": "Skjul medlemsliste",
+  "NEWS_CHANNEL": "Kunngjøringskanal",
+  "OPEN_CHANNEL_TOPIC": "Åpne kanalemne",
+  "SHOW_USER_PROFILE": "Vis brukerprofil",
+  "START_VIDEO_CALL": "Start en videosamtale",
+  "START_VOICE_CALL": "Start et taleanrop",
+  "THREAD_ACTIONS_MENU_LABEL": "Trådhandlinger"
+}

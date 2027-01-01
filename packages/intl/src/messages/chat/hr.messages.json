@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Radnje vezane uz kanal",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Zaglavlje kanala",
+  "DIRECT_MESSAGE": "Izravna poruka",
+  "GROUP_DM": "Grupni DM",
+  "HIDE_USER_PROFILE": "Sakrij korisnički profil",
+  "MEMBER_LIST_HIDDEN": "Prikaži popis članova",
+  "MEMBER_LIST_SHOWN": "Sakrij popis članova",
+  "NEWS_CHANNEL": "Kanal za najave",
+  "OPEN_CHANNEL_TOPIC": "Otvori temu kanala",
+  "SHOW_USER_PROFILE": "Prikaži korisnički profil",
+  "START_VIDEO_CALL": "Započni video poziv",
+  "START_VOICE_CALL": "Započni glasovni poziv",
+  "THREAD_ACTIONS_MENU_LABEL": "Radnje upravljanja temama"
+}

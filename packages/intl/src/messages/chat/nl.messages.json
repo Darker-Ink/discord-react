@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Kanaalacties",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Kanaalheader",
+  "DIRECT_MESSAGE": "Privébericht",
+  "GROUP_DM": "Groeps-pb",
+  "HIDE_USER_PROFILE": "Gebruikersprofiel verbergen",
+  "MEMBER_LIST_HIDDEN": "Ledenlijst tonen",
+  "MEMBER_LIST_SHOWN": "Ledenlijst verbergen",
+  "NEWS_CHANNEL": "Aankondigingskanaal",
+  "OPEN_CHANNEL_TOPIC": "Kanaalonderwerp openen",
+  "SHOW_USER_PROFILE": "Gebruikersprofiel tonen",
+  "START_VIDEO_CALL": "Videogesprek starten",
+  "START_VOICE_CALL": "Spraakoproep starten",
+  "THREAD_ACTIONS_MENU_LABEL": "Threadacties"
+}

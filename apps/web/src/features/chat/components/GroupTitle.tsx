@@ -1,4 +1,5 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Clickable, HiddenVisually, PencilIcon, Text, Tooltip } from 'discord-mana';
 import { openEditGroup } from '@/features/dms';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';
@@ -7,10 +8,14 @@ import styles from './GroupTitle.module.css';
 
 export const GroupTitle = ({ channel }: { channel: Channel }) => (
   <>
-    <HiddenVisually>Group DM</HiddenVisually>
+    <HiddenVisually>{intl.string(t.GROUP_DM)}</HiddenVisually>
 
-    <Tooltip text="Edit Group" position="bottom" ariaHidden>
-      <Clickable className={styles.button} aria-label="Edit Group" onClick={() => void openEditGroup(channel)}>
+    <Tooltip text={intl.string(t.EDIT_GDM)} position="bottom" ariaHidden>
+      <Clickable
+        className={styles.button}
+        aria-label={intl.string(t.EDIT_GDM)}
+        onClick={() => void openEditGroup(channel)}
+      >
         <div className={styles.avatar}>
           <GroupAvatar channel={channel} size={24} />
         </div>

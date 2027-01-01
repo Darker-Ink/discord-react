@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Acțiuni pentru canal",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Antetul canalului",
+  "DIRECT_MESSAGE": "Mesaj direct",
+  "GROUP_DM": "DM de grup",
+  "HIDE_USER_PROFILE": "Ascunde profilul utilizatorului",
+  "MEMBER_LIST_HIDDEN": "Arată lista membrilor",
+  "MEMBER_LIST_SHOWN": "Ascunde lista membrilor",
+  "NEWS_CHANNEL": "Canal pentru anunţuri",
+  "OPEN_CHANNEL_TOPIC": "Deschide subiectul canalului",
+  "SHOW_USER_PROFILE": "Arată profilul utilizatorului",
+  "START_VIDEO_CALL": "Începe un apel video",
+  "START_VOICE_CALL": "Începe un apel vocal",
+  "THREAD_ACTIONS_MENU_LABEL": "Acțiuni pentru fir"
+}

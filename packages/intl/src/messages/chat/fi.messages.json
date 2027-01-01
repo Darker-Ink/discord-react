@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Kanavatoiminnot",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Kanavan otsikko",
+  "DIRECT_MESSAGE": "Yksityisviesti",
+  "GROUP_DM": "Ryhmäkeskustelu",
+  "HIDE_USER_PROFILE": "Piilota käyttäjäprofiili",
+  "MEMBER_LIST_HIDDEN": "Näytä jäsenluettelo",
+  "MEMBER_LIST_SHOWN": "Piilota jäsenluettelo",
+  "NEWS_CHANNEL": "Tiedotekanava",
+  "OPEN_CHANNEL_TOPIC": "Avoimen kanavan aihe",
+  "SHOW_USER_PROFILE": "Näytä käyttäjäprofiili",
+  "START_VIDEO_CALL": "Aloita videopuhelu",
+  "START_VOICE_CALL": "Aloita äänipuhelu",
+  "THREAD_ACTIONS_MENU_LABEL": "Ketjutoiminnot"
+}

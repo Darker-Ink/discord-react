@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Kanalåtgärder",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Kanalrubrik",
+  "DIRECT_MESSAGE": "Direktmeddelande",
+  "GROUP_DM": "Grupp-DM",
+  "HIDE_USER_PROFILE": "Dölj användarprofil",
+  "MEMBER_LIST_HIDDEN": "Visa medlemslista",
+  "MEMBER_LIST_SHOWN": "Dölj medlemslista",
+  "NEWS_CHANNEL": "Meddelandekanal",
+  "OPEN_CHANNEL_TOPIC": "Öppet kanalämne",
+  "SHOW_USER_PROFILE": "Visa användarprofil",
+  "START_VIDEO_CALL": "Påbörja videosamtal",
+  "START_VOICE_CALL": "Påbörja röstsamtal",
+  "THREAD_ACTIONS_MENU_LABEL": "Trådåtgärder"
+}

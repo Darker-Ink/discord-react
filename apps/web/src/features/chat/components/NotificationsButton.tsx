@@ -1,4 +1,5 @@
 import { getOverride, isChannelMuted, isThread, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { BellIcon, BellSlashIcon, HeaderBar, Menu, MenuGroup, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
@@ -23,7 +24,12 @@ const NotificationsMenu = ({ channel, onClose }: NotificationsButtonProps & { on
     : renderChannelNotificationItems(channel, getOverride(settings, channel.id));
 
   return (
-    <Menu navId="channel-notifications" aria-label="Notification Settings" onClose={onClose} onSelect={onClose}>
+    <Menu
+      navId="channel-notifications"
+      aria-label={intl.string(isThread(channel) ? t.THREAD_ACTIONS_MENU_LABEL : t.CHANNEL_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
       <MenuGroup>{items}</MenuGroup>
     </Menu>
   );
@@ -52,8 +58,8 @@ export const NotificationsButton = ({ channel }: NotificationsButtonProps) => {
           ref={buttonRef}
           icon={isMuted ? BellSlashIcon : BellIcon}
           selected={isShown}
-          tooltip={isShown ? null : 'Notification Settings'}
-          aria-label="Notification Settings"
+          tooltip={isShown ? null : intl.string(t.NOTIFICATION_SETTINGS)}
+          aria-label={intl.string(t.NOTIFICATION_SETTINGS)}
           aria-haspopup="menu"
           aria-expanded={isShown}
         />

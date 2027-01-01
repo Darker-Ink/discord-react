@@ -1,6 +1,7 @@
 import { ChannelType, isThread, type Channel } from '@discord-react/core';
 import { HeaderBar, HiddenVisually, ThreadIcon, ThreadLockIcon, type HeaderBarIconProps } from 'discord-mana';
 import { getChannelIcon } from '@/shared/lib/channelIcon';
+import { getChannelTypeName } from '@/features/chat/lib/getChannelTypeName';
 import { useGuild } from '@/shared/hooks/useEntities';
 
 /** The icon in front of a channel's name, with its meaning for screen readers. */
@@ -13,7 +14,7 @@ export const ChannelTypeIcon = ({ channel }: { channel: Channel }) => {
     return (
       <>
         <HeaderBar.ChannelIcon icon={isPrivate ? ThreadLockIcon : ThreadIcon} aria-hidden />
-        <HiddenVisually>Thread</HiddenVisually>
+        <HiddenVisually>{getChannelTypeName(channel.type)}</HiddenVisually>
       </>
     );
   }
@@ -22,12 +23,12 @@ export const ChannelTypeIcon = ({ channel }: { channel: Channel }) => {
     return null;
   }
 
-  const { Icon, label } = getChannelIcon(channel, guild, false);
+  const { Icon } = getChannelIcon(channel, guild, false);
 
   return (
     <>
       <HeaderBar.ChannelIcon icon={Icon as HeaderBarIconProps['icon']} aria-hidden />
-      <HiddenVisually>{label} channel</HiddenVisually>
+      <HiddenVisually>{getChannelTypeName(channel.type)}</HiddenVisually>
     </>
   );
 };

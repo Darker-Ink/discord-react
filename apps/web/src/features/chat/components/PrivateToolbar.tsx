@@ -1,4 +1,5 @@
 import { ChannelType, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { GroupPlusIcon, HeaderBar, PhoneCallIcon, VideoIcon } from 'discord-mana';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { openAddPeople } from '@/features/dms';
@@ -12,13 +13,13 @@ export const PrivateToolbar = ({ channel }: { channel: Channel }) => {
 
   return (
     <>
-      <HeaderBar.Icon icon={PhoneCallIcon} tooltip="Start Voice Call" onClick={notBuiltYet} />
-      <HeaderBar.Icon icon={VideoIcon} tooltip="Start Video Call" onClick={notBuiltYet} />
+      <HeaderBar.Icon icon={PhoneCallIcon} tooltip={intl.string(t.START_VOICE_CALL)} onClick={notBuiltYet} />
+      <HeaderBar.Icon icon={VideoIcon} tooltip={intl.string(t.START_VIDEO_CALL)} onClick={notBuiltYet} />
       <PinsButton channelId={channel.id} />
 
       <HeaderBar.Icon
         icon={GroupPlusIcon}
-        tooltip={isGroup ? 'Invite to Group DM' : 'Add to DM'}
+        tooltip={intl.string(isGroup ? t.INVITE_TO_GROUP_DM : t.ADD_TO_DM)}
         onClick={() => void openAddPeople(channel)}
       />
 

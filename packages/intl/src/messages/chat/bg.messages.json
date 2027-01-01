@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Действия с канали",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Заглавие на канал",
+  "DIRECT_MESSAGE": "Директно съобщение",
+  "GROUP_DM": "Съобщения към група",
+  "HIDE_USER_PROFILE": "Скриване на потребителски профил",
+  "MEMBER_LIST_HIDDEN": "Показване на списъка с членове",
+  "MEMBER_LIST_SHOWN": "Скриване на списъка с членове",
+  "NEWS_CHANNEL": "Канал за обяви",
+  "OPEN_CHANNEL_TOPIC": "Отваряне на тема на канал",
+  "SHOW_USER_PROFILE": "Показване на потребителски профил",
+  "START_VIDEO_CALL": "Започни видео обаждане",
+  "START_VOICE_CALL": "Започни гласово обаждане",
+  "THREAD_ACTIONS_MENU_LABEL": "Действия с теми"
+}

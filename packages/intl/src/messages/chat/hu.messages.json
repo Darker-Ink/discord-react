@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Csatornaműveletek",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Csatornafejléc",
+  "DIRECT_MESSAGE": "Közvetlen üzenet",
+  "GROUP_DM": "Csoportos DM",
+  "HIDE_USER_PROFILE": "Felhasználói profil elrejtése",
+  "MEMBER_LIST_HIDDEN": "Taglista megjelenítése",
+  "MEMBER_LIST_SHOWN": "Taglista elrejtése",
+  "NEWS_CHANNEL": "Bejelentés csatorna",
+  "OPEN_CHANNEL_TOPIC": "Csatorna témájának megnyitása",
+  "SHOW_USER_PROFILE": "Felhasználói profil megjelenítése",
+  "START_VIDEO_CALL": "Videohívás indítása",
+  "START_VOICE_CALL": "Hanghívás indítása",
+  "THREAD_ACTIONS_MENU_LABEL": "Beszélgetésműveletek"
+}

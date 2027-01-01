@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Ενέργειες καναλιού",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Τίτλος καναλιού",
+  "DIRECT_MESSAGE": "Άμεσο μήνυμα",
+  "GROUP_DM": "Ομαδικό ΑΜ",
+  "HIDE_USER_PROFILE": "Απόκρυψη προφίλ χρήστη",
+  "MEMBER_LIST_HIDDEN": "Εμφάνιση λίστας μελών",
+  "MEMBER_LIST_SHOWN": "Απόκρυψη λίστας μελών",
+  "NEWS_CHANNEL": "Κανάλι Ανακοινώσεων",
+  "OPEN_CHANNEL_TOPIC": "Άνοιγμα θέματος καναλιού",
+  "SHOW_USER_PROFILE": "Εμφάνιση προφίλ χρήστη",
+  "START_VIDEO_CALL": "Έναρξη βιντεοκλήσης",
+  "START_VOICE_CALL": "Έναρξη φωνητικής κλήσης",
+  "THREAD_ACTIONS_MENU_LABEL": "Ενέργειες νήματος"
+}

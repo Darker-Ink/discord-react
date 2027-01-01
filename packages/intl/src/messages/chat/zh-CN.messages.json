@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "频道操作",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "频道标题",
+  "DIRECT_MESSAGE": "私信",
+  "GROUP_DM": "群组私信",
+  "HIDE_USER_PROFILE": "隐藏用户个人资料",
+  "MEMBER_LIST_HIDDEN": "显示成员名单",
+  "MEMBER_LIST_SHOWN": "隐藏成员名单",
+  "NEWS_CHANNEL": "公告频道",
+  "OPEN_CHANNEL_TOPIC": "打开频道主题",
+  "SHOW_USER_PROFILE": "显示用户个人资料",
+  "START_VIDEO_CALL": "开始视频通话",
+  "START_VOICE_CALL": "开始语音通话",
+  "THREAD_ACTIONS_MENU_LABEL": "子区操作"
+}

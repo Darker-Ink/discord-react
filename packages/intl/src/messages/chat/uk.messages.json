@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Дії з каналами",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Заголовок каналу",
+  "DIRECT_MESSAGE": "Приватне повідомлення",
+  "GROUP_DM": "Групове ПП",
+  "HIDE_USER_PROFILE": "Приховати профіль користувача",
+  "MEMBER_LIST_HIDDEN": "Показати список учасників",
+  "MEMBER_LIST_SHOWN": "Сховати список учасників",
+  "NEWS_CHANNEL": "Канал оголошень",
+  "OPEN_CHANNEL_TOPIC": "Відкрити тему каналу",
+  "SHOW_USER_PROFILE": "Показати профіль користувача",
+  "START_VIDEO_CALL": "Розпочати відеовиклик",
+  "START_VOICE_CALL": "Почати голосовий виклик",
+  "THREAD_ACTIONS_MENU_LABEL": "Дії з гілками"
+}

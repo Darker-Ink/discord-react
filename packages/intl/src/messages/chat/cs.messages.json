@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "Akce kanálu",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "Hlavička kanálu",
+  "DIRECT_MESSAGE": "Přímá zpráva",
+  "GROUP_DM": "Skupinová PZ",
+  "HIDE_USER_PROFILE": "Skrýt uživatelský profil",
+  "MEMBER_LIST_HIDDEN": "Zobrazit seznam členů",
+  "MEMBER_LIST_SHOWN": "Skrýt seznam členů",
+  "NEWS_CHANNEL": "Kanál oznámení",
+  "OPEN_CHANNEL_TOPIC": "Otevřít téma kanálu",
+  "SHOW_USER_PROFILE": "Zobrazit uživatelský profil",
+  "START_VIDEO_CALL": "Zahájit videohovor",
+  "START_VOICE_CALL": "Zahájit hlasový hovor",
+  "THREAD_ACTIONS_MENU_LABEL": "Akce vlákna"
+}

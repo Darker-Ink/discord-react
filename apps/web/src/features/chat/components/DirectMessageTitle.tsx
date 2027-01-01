@@ -1,4 +1,5 @@
 import type { Channel, User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { AvatarSizes, HeaderBar, HiddenVisually, Tooltip } from 'discord-mana';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
@@ -27,7 +28,7 @@ export const DirectMessageTitle = ({ channel }: { channel: Channel }) => {
 
   return (
     <>
-      <HiddenVisually>Direct Message</HiddenVisually>
+      <HiddenVisually>{intl.string(t.DIRECT_MESSAGE)}</HiddenVisually>
       {user && <RecipientAvatar user={user} />}
 
       <HeaderBar.Title>

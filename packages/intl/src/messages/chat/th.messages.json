@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "การดำเนินการสำหรับช่อง",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "ส่วนหัวของช่อง",
+  "DIRECT_MESSAGE": "ข้อความส่วนตัว",
+  "GROUP_DM": "DM กลุ่ม",
+  "HIDE_USER_PROFILE": "ซ่อนโปรไฟล์ผู้ใช้",
+  "MEMBER_LIST_HIDDEN": "แสดงรายชื่อสมาชิก",
+  "MEMBER_LIST_SHOWN": "ซ่อนรายชื่อสมาชิก",
+  "NEWS_CHANNEL": "ช่องประกาศ",
+  "OPEN_CHANNEL_TOPIC": "เปิดหัวข้อของช่อง",
+  "SHOW_USER_PROFILE": "แสดงโปรไฟล์ผู้ใช้",
+  "START_VIDEO_CALL": "เริ่มวิดีโอคอล",
+  "START_VOICE_CALL": "เริ่มการโทรด้วยเสียง",
+  "THREAD_ACTIONS_MENU_LABEL": "การดำเนินการในเธรด"
+}

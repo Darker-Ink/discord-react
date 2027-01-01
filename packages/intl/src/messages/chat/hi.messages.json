@@ -1,0 +1,15 @@
+{
+  "CHANNEL_ACTIONS_MENU_LABEL": "चैनल एक्शन",
+  "CHANNEL_HEADER_BAR_A11Y_LABEL": "चैनल हैडर",
+  "DIRECT_MESSAGE": "डायरेक्ट मैसेज",
+  "GROUP_DM": "ग्रुप DM",
+  "HIDE_USER_PROFILE": "यूज़र प्रोफ़ाइल छिपाएं",
+  "MEMBER_LIST_HIDDEN": "मेम्बर लिस्ट को दिखाएं",
+  "MEMBER_LIST_SHOWN": "मेम्बर लिस्ट को छिपाएं",
+  "NEWS_CHANNEL": "अनाउंसमेंट चैनल",
+  "OPEN_CHANNEL_TOPIC": "चैनल का टॉपिक ओपन करें",
+  "SHOW_USER_PROFILE": "यूज़र प्रोफ़ाइल दिखाएं",
+  "START_VIDEO_CALL": "वीडियो कॉल स्टार्ट करें",
+  "START_VOICE_CALL": "वॉयस कॉल को स्टार्ट करें",
+  "THREAD_ACTIONS_MENU_LABEL": "थ्रेड एक्शन"
+}
