@@ -2,7 +2,13 @@
 abi <abi/4.0>,
 include <tunables/global>
 
-profile inkcord "{/opt/Inkcord,@{HOME}/.config/inkcord/updates/hosts/app-*}/inkcord" flags=(unconfined) {
+profile inkcord /opt/Inkcord/inkcord flags=(unconfined) {
+  userns,
+
+  include if exists <local/inkcord>
+}
+
+profile inkcord-updated @{HOME}/.config/inkcord/updates/hosts/app-*/inkcord flags=(unconfined) {
   userns,
 
   include if exists <local/inkcord>

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { copyFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { createWindowsInstaller } from 'electron-winstaller';
@@ -18,6 +19,9 @@ const select7Zip = () => {
  */
 export const makeWindowsInstaller = async ({ root, folder, output, name, version }) => {
   select7Zip();
+
+  // It wants one with this name.
+  copyFileSync(join(root, '../../LICENSE'), join(folder, 'LICENSE'));
 
   await createWindowsInstaller({
     appDirectory: folder,

@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { addFfmpeg } from './addFfmpeg.mjs';
+import { LISTEN, pressKeys } from './pressKeys.mjs';
 import { takePicture } from './takePicture.mjs';
 
 const PORT = 9333;
@@ -111,6 +112,14 @@ try {
   });
 
   console.log(JSON.stringify(result.value ?? result, null, 2));
+
+  await send('Runtime.evaluate', { expression: LISTEN });
+  pressKeys();
+  await wait(SECOND);
+
+  const { result: heard } = await send('Runtime.evaluate', { expression: 'window.heard.join()' });
+
+  console.log('heard:', heard.value);
 
   if (picture) {
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
