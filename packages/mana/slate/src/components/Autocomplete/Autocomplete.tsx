@@ -188,6 +188,8 @@ const focusMode = (query: Query) => (query.type === 'COMMAND_OPTIONS' ? FocusMod
 
 const isLoading = (query: Query) => query.type === 'CHOICES' && query.isLoading;
 
+const getQueryKey = (query: Query) => `${query.type}\0${query.text}\0${isLoading(query)}`;
+
 const showsEmpty = (query: Query) => query.type === 'CHOICES';
 
 export const rowId = (index: number | null) => (index != null ? `autocomplete-${index}` : null);
@@ -482,6 +484,7 @@ export const Autocomplete = ({
   const [query, setQuery] = useState<Query | null>(null);
   const [visible, setVisible] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const shownKeyRef = useRef<string | null>(null);
   const scrollerRef = useRef<AdvancedScrollerHandle>(null);
   // The client's ids look like `uid_42`.
   const id = `uid_${useId().replace(/[^a-z0-9]/gi, '')}`;
@@ -691,7 +694,12 @@ export const Autocomplete = ({
     const shown = next != null && (resultCount(next) > 0 || isLoading(next) || showsEmpty(next));
     setQuery(next);
     setVisible(shown);
+    const key = shown && next != null ? getQueryKey(next) : null;
+    const isSame = key === shownKeyRef.current;
+    shownKeyRef.current = key;
     if (!shown || next == null || isLoading(next)) setSelectedIndex(null);
+    // New results for the same text keep the selection.
+    else if (isSame) setSelectedIndex((current) => (current == null ? null : Math.min(current, resultCount(next) - 1)));
     else if (focusMode(next) !== FocusMode.AUTO_WHEN_FILTERED || next.text.length !== 0) setSelectedIndex(0);
     else setSelectedIndex(null);
   }, [runQuery]);
@@ -704,7 +712,11 @@ export const Autocomplete = ({
 
   // The list navigator follows the selection (and each new query) so the selected row is the one that can be tabbed
   // to.
-  const queryKey = query == null ? null : `${query.type}\0${query.text}\0${isLoading(query)}`;
+  const queryKey = query == null ? null : getQueryKey(query);
+  useEffect(() => {
+    const node = scrollerRef.current?.getScrollerNode();
+    if (node != null) node.scrollTop = 0;
+  }, [queryKey, visible]);
   useEffect(() => {
     if (visible) setFocus(selectedIndex != null ? `${selectedIndex}` : null);
     if (selectedIndex != null)
@@ -809,14 +821,17 @@ export const Autocomplete = ({
       onMoveSelection: (delta) => {
         if (!visible || query == null) return false;
         const count = resultCount(query);
-        if (count > 0)
-          setSelectedIndex((current) =>
-            current == null ? (delta > 0 ? 0 : count - 1) : (current + delta + count) % count,
-          );
+        if (count === 0) return true;
+        const next = selectedIndex == null ? (delta > 0 ? 0 : -1) : selectedIndex + delta;
+        const node = scrollerRef.current?.getScrollerNode();
+        // Around the end, the title and the space below the rows come into view too.
+        if (node != null && (next < 0 || next >= count)) node.scrollTop = next < 0 ? node.scrollHeight : 0;
+        setSelectedIndex((next + count) % count);
         return true;
       },
       onMaybeShowAutocomplete: update,
       onHideAutocomplete: () => {
+        shownKeyRef.current = null;
         setVisible(false);
         return visible;
       },

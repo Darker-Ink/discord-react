@@ -49,12 +49,17 @@ export const createCommandLoader = (
     return request(source, attempt + 1);
   };
 
-  /** Apps are shown with the name of their bot, which doesn't come with the commands. */
+  /** Apps are shown with the name of their bot, which doesn't always come with the commands. */
   const requestBots = (guildId: string, { applications }: RawCommandIndex) => {
-    requestMembers(
-      guildId,
-      applications.flatMap(({ bot_id: botId }) => botId ?? []),
-    );
+    const { users } = stores.users.getState();
+
+    const missing = applications.flatMap(({ bot, bot_id: botId }) => {
+      return bot || !botId || users[botId] ? [] : botId;
+    });
+
+    if (missing.length > 0) {
+      requestMembers(guildId, missing);
+    }
   };
 
   return async (source: CommandSource) => {

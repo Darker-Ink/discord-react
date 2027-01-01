@@ -129,7 +129,7 @@ export const createCommandReader = (stores: UsedStores, permissions: PermissionR
       return {
         commands: usable,
         applications: Object.values(applications).filter(({ id }) => usedIds.has(id)),
-        isLoading: [own, installed].some((loaded) => loaded?.status === 'loading' && !loaded.index),
+        isLoading: [own, installed].some((loaded) => loaded?.status === 'loading'),
       };
     },
   };
