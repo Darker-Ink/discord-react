@@ -1,22 +1,9 @@
 import { getSortedRoles, Permissions, type Guild, type Member, type Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import {
-  DEFAULT_ROLE_COLOR_STRING,
-  getRoleColorString,
-  getRoleColorStrings,
-  MenuCheckboxItem,
-  MenuItem,
-  RoleCircle,
-} from 'discord-mana';
+import { MenuCheckboxItem, MenuItem } from 'discord-mana';
 import { updateMember } from '@/features/moderation';
 import { client } from '@/shared/lib/client';
-
-const getDot = (role: Role) => ({
-  type: 'roleDot' as const,
-  element: (
-    <RoleCircle color={getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING} colors={getRoleColorStrings(role)} />
-  ),
-});
+import { getRoleDot } from '@/shared/lib/getRoleDot';
 
 /** The item with someone's roles, to change them when the user can. Menus read their children, so it's a function. */
 export const renderRolesItem = (guild: Guild, member: Member) => {
@@ -40,7 +27,7 @@ export const renderRolesItem = (guild: Guild, member: Member) => {
             key={role.id}
             id={role.id}
             label={role.name}
-            leadingAccessory={getDot(role)}
+            leadingAccessory={getRoleDot(role)}
             checked={hasRole(role)}
             disabled={!canGive(role)}
             action={() => toggle(role)}
@@ -48,7 +35,7 @@ export const renderRolesItem = (guild: Guild, member: Member) => {
         ))
     : roles
         .filter(hasRole)
-        .map((role) => <MenuItem key={role.id} id={role.id} label={role.name} leadingAccessory={getDot(role)} />);
+        .map((role) => <MenuItem key={role.id} id={role.id} label={role.name} leadingAccessory={getRoleDot(role)} />);
 
   return (
     items.length > 0 && (

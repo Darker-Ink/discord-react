@@ -3,15 +3,17 @@ import { intl, t } from '@discord/i18n';
 import {
   Clickable,
   getRoleColorString,
-  getRoleColorStrings,
   Menu,
   MenuGroup,
   MenuItem,
+  RoleCircle,
+  RoleDot,
   RolePill,
   Text,
   Tooltip,
 } from 'discord-mana';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { getRoleDot } from '@/shared/lib/getRoleDot';
 import { accessibility } from '@discord/settings';
 import styles from './InviteRoles.module.css';
 
@@ -26,12 +28,7 @@ const RolesMenu = ({ roles, onClose }: { roles: Role[]; onClose: () => void }) =
             key={role.id}
             id={role.id}
             label={role.name}
-            leadingAccessory={{
-              type: 'roleDot',
-              variant: roleStyle === 'dot' ? 'dot' : 'circle',
-              color: getRoleColorString(role) ?? undefined,
-              colors: getRoleColorStrings(role),
-            }}
+            leadingAccessory={getRoleDot(role, roleStyle === 'dot' ? RoleDot : RoleCircle)}
           />
         ))}
       </MenuGroup>
