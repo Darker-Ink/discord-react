@@ -15,6 +15,7 @@ interface ContactRequirementProps {
 /** Asks for a verified email or phone number. */
 export const ContactRequirement = ({ method, isPreview, onVerifyPhone }: ContactRequirementProps) => {
   const [isSent, setIsSent] = useState(false);
+
   const {
     submit: sendEmail,
     isPending,
