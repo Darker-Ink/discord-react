@@ -8,6 +8,9 @@ export interface OfferSection {
   mid: string;
   direction: RTCRtpTransceiverDirection;
 
+  /** It isn't used anymore. */
+  isStopped: boolean;
+
   /** The ones that this side sends with, when it does. The second is for what's sent again. */
   ssrcs: number[];
 }
@@ -71,6 +74,7 @@ const readSection = (lines: string[]): OfferSection => {
     mid: lines.find((line) => line.startsWith('a=mid:'))?.slice('a=mid:'.length) ?? '',
     direction: (lines.find((line) => /^a=(sendrecv|sendonly|recvonly|inactive)$/.test(line))?.slice(2) ??
       'sendrecv') as RTCRtpTransceiverDirection,
+    isStopped: /^m=\w+ 0 /.test(lines[0]) && !lines.includes('a=bundle-only'),
     ssrcs: [...new Set(ssrcs)],
   };
 };

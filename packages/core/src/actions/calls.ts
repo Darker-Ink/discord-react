@@ -72,6 +72,11 @@ export const createCallActions = ({ rest, gateway, dispatcher, stores }: ActionC
       waitingRings.set(channelId, userIds && waiting !== null ? [...new Set([...(waiting ?? []), ...userIds])] : null);
     },
 
+    /** Moves the call to voice servers somewhere else. */
+    setRegion: (channelId: string, region: string) => {
+      return rest.patch(Routes.privateChannels.call(channelId), { body: { region } });
+    },
+
     /** Without ids it's the user's own client. */
     stopRinging: (channelId: string, userIds?: string[]) => {
       return rest.post(Routes.privateChannels.stopRinging(channelId), { body: { recipients: userIds } });

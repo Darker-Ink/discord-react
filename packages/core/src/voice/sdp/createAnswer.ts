@@ -91,6 +91,13 @@ const getExtensions = (kind: MediaKind, isFirefox: boolean) => {
   return kind === 'video' ? VIDEO_EXTENSIONS : isFirefox ? FIREFOX_AUDIO_EXTENSIONS : AUDIO_EXTENSIONS;
 };
 
+const createStoppedSection = ({ kind, mid }: OfferSection, { codecs }: AnswerOptions) => [
+  `m=${kind} 0 UDP/TLS/RTP/SAVPF ${codecs[kind].payload_type}`,
+  'c=IN IP4 0.0.0.0',
+  `a=mid:${mid}`,
+  'a=inactive',
+];
+
 const createSection = (section: OfferSection, options: AnswerOptions, server: string[]) => {
   const { kind, mid } = section;
   const codec = options.codecs[kind];
@@ -120,6 +127,7 @@ const createSection = (section: OfferSection, options: AnswerOptions, server: st
  */
 export const createAnswer = (options: AnswerOptions) => {
   const server = readLines(options.serverSdp);
+  const active = options.sections.filter(({ isStopped }) => !isStopped);
 
   const lines = [
     'v=0',
@@ -127,8 +135,10 @@ export const createAnswer = (options: AnswerOptions) => {
     's=-',
     't=0 0',
     'a=msid-semantic: WMS *',
-    `a=group:BUNDLE ${options.sections.map(({ mid }) => mid).join(' ')}`,
-    ...options.sections.flatMap((section) => createSection(section, options, server)),
+    `a=group:BUNDLE ${active.map(({ mid }) => mid).join(' ')}`,
+    ...options.sections.flatMap((section) => {
+      return section.isStopped ? createStoppedSection(section, options) : createSection(section, options, server);
+    }),
   ];
 
   return `${lines.join('\r\n')}\r\n`;

@@ -2,6 +2,7 @@ import { ChannelType } from 'discord-api-types/v10';
 import { Opcode, Routes, SECOND, VoiceFlags } from '@core/constants';
 import { isEqual } from '@core/lib';
 import type { OwnVoice } from '@core/stores';
+import type { VoiceRegion } from '@core/types';
 import { getUserSetting } from '@core/userSettings';
 import { isVoiceMuted } from '@core/voice/ownMute';
 import type { VoiceSession } from '@core/voice/session';
@@ -176,6 +177,11 @@ export const createVoiceActions = (
     /** Null or an empty text removes it. */
     setChannelStatus: (channelId: string, status: string | null) => {
       return rest.put(Routes.channels.voiceStatus(channelId), { body: { status } });
+    },
+
+    /** The places that a voice channel or a call can be moved to. Some servers have more. */
+    getRegions: (guildId: string | null) => {
+      return rest.get<VoiceRegion[]>(guildId === null ? Routes.voiceRegions : Routes.guilds.regions(guildId));
     },
 
     setServerMuted: (guildId: string, userId: string, mute: boolean) => updateMember(guildId, userId, { mute }),

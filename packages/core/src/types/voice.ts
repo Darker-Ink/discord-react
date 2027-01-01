@@ -1,4 +1,6 @@
-import type { APIVoiceState } from 'discord-api-types/v10';
+import type { APIVoiceRegion, APIVoiceState } from 'discord-api-types/v10';
+
+export type VoiceRegion = APIVoiceRegion;
 
 /** Someone in a voice channel. Their member is in the members store. */
 export interface VoiceState extends Omit<APIVoiceState, 'member' | 'channel_id'> {

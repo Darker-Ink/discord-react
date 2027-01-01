@@ -4,6 +4,7 @@ import { createLocalMedia } from './createLocalMedia';
 import { createStreamController } from './createStreamController';
 import { createVideoView } from './createVideoView';
 import { createVoiceController } from './createVoiceController';
+import { restoreVoice } from './restoreVoice';
 
 /** How long a voice server has to answer after the computer went online or offline. */
 const CHECK_TIMEOUTS = { online: 5 * SECOND, offline: 15 * SECOND };
@@ -26,6 +27,8 @@ export const createVoiceSession = (context: ActionContext) => {
   const view = createVideoView(context, browser, () => update());
   const voice = createVoiceController(context, browser, localMedia, view);
   const streams = createStreamController(context, browser, view);
+
+  restoreVoice(context, browser);
 
   const check = (timeout: number) => {
     voice.check(timeout);

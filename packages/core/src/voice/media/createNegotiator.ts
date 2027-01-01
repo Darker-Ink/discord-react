@@ -73,9 +73,13 @@ export const createNegotiator = ({
   const addSpare = () => {
     for (const kind of KINDS) {
       const wanted = [...users.values()].filter((user) => user[kind] > 0).length;
-      const existing = peer.getTransceivers().filter(({ receiver }) => receiver.track.kind === kind).length - 1;
 
-      for (let count = existing; count < wanted + SPARE; count += 1) {
+      const existing = peer.getTransceivers().filter(({ receiver, direction }) => {
+        return receiver.track.kind === kind && direction !== 'stopped';
+      });
+
+      // One is the user's own.
+      for (let count = existing.length - 1; count < wanted + SPARE; count += 1) {
         add(kind);
       }
     }
@@ -83,18 +87,27 @@ export const createNegotiator = ({
 
   const isWanted = ({ userId, kind, ssrc }: RemoteStream & { kind: MediaKind }) => users.get(userId)?.[kind] === ssrc;
 
-  /** Browsers only tell about a track when its section was empty before, so a section isn't used again right away. */
-  const assignStreams = ({ sections }: Offer) => {
-    const free = sections.filter(({ mid }) => {
-      return !streams.has(mid) && mid !== own.audio.mid && mid !== own.video.mid;
-    });
-
+  /**
+   * Ends the sections of people who left. Someone else can't have them, because Chromium doesn't let Web Audio hear a
+   * track for a second time. The browser makes a new one in the same place later.
+   */
+  const release = () => {
     for (const [mid, stream] of streams) {
       if (!isWanted(stream)) {
         streams.delete(mid);
+        peer
+          .getTransceivers()
+          .find((transceiver) => transceiver.mid === mid)
+          ?.stop();
         onTrackEnd(stream.userId, stream.kind);
       }
     }
+  };
+
+  const assignStreams = ({ sections }: Offer) => {
+    const free = sections.filter(({ mid, isStopped }) => {
+      return !isStopped && !streams.has(mid) && mid !== own.audio.mid && mid !== own.video.mid;
+    });
 
     const assigned = new Set([...streams.values()].map(({ ssrc }) => ssrc));
 
@@ -163,6 +176,7 @@ export const createNegotiator = ({
 
     isBusy = true;
     isNeeded = false;
+    release();
     addSpare();
 
     const description = await peer.createOffer();

@@ -804,6 +804,9 @@ export const Routes = {
     },
   },
 
+  /** Where voice servers are, for calls. */
+  voiceRegions: '/voice/regions',
+
   streams: {
     /** Only to change the region. */
     root: (streamKey: string) => route`/streams/${streamKey}/stream`,
