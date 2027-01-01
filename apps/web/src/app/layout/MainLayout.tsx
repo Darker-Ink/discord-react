@@ -5,7 +5,7 @@ import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
 import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
-import { VoicePanel } from '@/features/voice';
+import { TakenOverNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { CustomizePanels } from './CustomizePanels';
 import { LayoutGrid } from './LayoutGrid';
@@ -27,6 +27,10 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
 
       <div className={styles.guilds}>
         <GuildList />
+      </div>
+
+      <div className={styles.notices}>
+        <TakenOverNotice />
       </div>
 
       <div className={clsx(styles.channels, guildId && styles.ofServer)}>

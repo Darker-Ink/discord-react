@@ -60,11 +60,13 @@ export default defineMessages({
   LOCAL_VIDEO_DISABLED: 'Video disabled by you',
   MOVE_TO: 'Move to',
   MUTE_SOUNDBOARD: 'Mute Soundboard',
+  NOTICE_CONNECTION_CONFLICT: 'Your voice has been disconnected because you connected at another location.',
   NOTICE_USER_DISCONNECTED: 'User may be having trouble connecting to the call.',
   NO_INPUT_DEVICES: 'No Input Devices',
   NO_OUTPUT_DEVICES: 'No Output Devices',
   NO_VIDEO_DEVICES: 'No Video Devices',
   OUTPUT_DEVICE: 'Output Device',
+  RECONNECT: 'Reconnect',
   RESTRICTED_MANY_USERS_JOIN_WARNING:
     '$[](usernameHook1) and $[](usernameHook2) and {numberOfOtherUsers} other people are here',
   RESTRICTED_THREE_USERS_JOIN_WARNING: '$[](usernameHook1) and $[](usernameHook2) and 1 other person is here',

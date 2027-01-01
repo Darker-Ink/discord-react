@@ -2,6 +2,7 @@ export { AudioMenu } from './components/AudioMenu';
 export { CameraMenu } from './components/CameraMenu';
 export { InputMenu } from './components/InputMenu';
 export { OutputMenu } from './components/OutputMenu';
+export { TakenOverNotice } from './components/TakenOverNotice';
 export { VoicePanel } from './components/VoicePanel';
 export { useCamera } from './hooks/useCamera';
 export { useCanShareVideo } from './hooks/useCanShareVideo';

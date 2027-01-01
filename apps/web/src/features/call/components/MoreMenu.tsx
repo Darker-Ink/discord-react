@@ -1,7 +1,8 @@
-import { ChannelType, type Channel } from '@discord/core';
+import { ChannelType, isPrivateChannel, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, UserPlusIcon } from 'discord-mana';
 import { useCanInviteToVoice } from '@/features/call/hooks/useCanInviteToVoice';
+import { useRegionItem } from '@/features/call/hooks/useRegionItem';
 import { useViewItems } from '@/features/call/hooks/useViewItems';
 import { renderVoiceSettingsItem } from '@/features/call/lib/renderVoiceSettingsItem';
 import { openInvite } from '@/features/invites';
@@ -16,6 +17,7 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
   const { id, guild_id: guildId } = channel;
   const canInvite = useCanInviteToVoice(channel);
   const view = useViewItems(id);
+  const region = useRegionItem(channel);
 
   return (
     <Menu navId="more-settings-context" aria-label={intl.string(t.MORE_SETTINGS)} onClose={onClose}>
@@ -37,7 +39,10 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
         {channel.type === ChannelType.GuildVoice && view.toasts}
       </MenuGroup>
 
-      <MenuGroup>{renderVoiceSettingsItem()}</MenuGroup>
+      <MenuGroup>
+        {renderVoiceSettingsItem()}
+        {isPrivateChannel(channel) && !channel.managed && region}
+      </MenuGroup>
     </Menu>
   );
 };
