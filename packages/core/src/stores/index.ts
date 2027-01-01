@@ -1,5 +1,6 @@
 export * from './activityInstances';
 export type { AccountState } from './account';
+export type { ApplicationIdentitiesState } from './applicationIdentities';
 export type { Call, CallsState } from './calls';
 export * from './archivedThreads';
 export * from './channels';
@@ -58,6 +59,9 @@ export * from './views';
 export * from './voiceStates';
 export * from './ownVoice';
 export * from './guildProfiles';
+export type { LoadedProfile, ProfilesState } from './profiles';
+export type { ProfileWidgetsState, SuggestedGames } from './profileWidgets';
+export type { WidgetConfigsState } from './widgetConfigs';
 export * from './guildTemplates';
 export * from './invites';
 export * from './joinRequests';

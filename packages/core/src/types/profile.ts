@@ -1,3 +1,4 @@
+import type { ProfileWidget } from './profileWidget';
 import type { User } from './user';
 
 export interface ProfileMetadata {
@@ -36,6 +37,9 @@ export interface Profile {
   guild_member_profile?: ProfileMetadata | null;
 
   guild_badges?: ProfileBadge[];
+
+  /** In the order they chose. Read them with `readWidgets`, because there can be ones this client doesn't know. */
+  widgets?: ProfileWidget[] | null;
 
   [name: string]: unknown;
 }

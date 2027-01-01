@@ -1,5 +1,5 @@
 import type { RawPresence } from '@core/gateway/normalize';
-import type { FriendSuggestion, Presence, Relationship, Session, User } from '@core/types';
+import type { ApplicationIdentity, FriendSuggestion, Presence, Relationship, Session, User } from '@core/types';
 
 export interface UserEvents {
   USER_UPDATE: User;
@@ -11,6 +11,10 @@ export interface UserEvents {
   /** The user allowed a connection on the other service's page. */
   USER_CONNECTIONS_CALLBACK: { provider: string; code: string; state: string; openid_params?: unknown };
 
+  /** What an app or a game knows of someone changed. It doesn't have all of it. */
+  USER_APPLICATION_IDENTITY_UPDATE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
+
+  USER_APPLICATION_IDENTITY_REMOVE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
   PRESENCE_UPDATE: Presence;
 
   /** All friends who are online. */

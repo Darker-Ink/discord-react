@@ -214,6 +214,9 @@ export const Routes = {
     /** Copies of the user's data. */
     dataRequests: '/users/@me/harvest',
 
+    widgets: '/users/@me/widgets',
+    suggestedGames: '/users/@me/widgets/suggested-games',
+
     settingsProto: (type: number) => route`/users/@me/settings-proto/${type}`,
     notificationSettings: '/users/@me/notification-settings',
     notificationSnapshots: '/users/@me/notification-settings/snapshots',
@@ -269,6 +272,9 @@ export const Routes = {
   users: {
     root: (userId: string) => route`/users/${userId}`,
     profile: (userId: string) => route`/users/${userId}/profile`,
+
+    /** Their accounts in apps and games. */
+    applicationIdentities: (userId: string) => route`/users/${userId}/application-identities`,
 
     subscribeToActivities: '/users/@me/activities/subscribe',
 
@@ -662,6 +668,10 @@ export const Routes = {
       return route`/applications/${applicationId}/guilds/${guildId}/commands/${commandId}/permissions`;
     },
 
+    /** How its widget on profiles looks. */
+    widgetConfigs: (applicationId: string) => route`/applications/${applicationId}/widget-configs`,
+
+    featuredWidgetConfigs: '/widget-configs/featured',
     disclosures: (applicationId: string) => route`/applications/${applicationId}/disclosures`,
     directory: '/application-directory-static/search',
     directoryCategories: '/application-directory-static/categories',
@@ -1032,6 +1042,51 @@ export const NitroType = {
   Classic: 1,
   Nitro: 2,
   Basic: 3,
+} as const;
+
+// Profiles
+
+/** The cards on the board of a profile. */
+export const ProfileWidgetType = {
+  FavoriteGames: 'favorite_games',
+  PlayedGames: 'played_games',
+  CurrentGames: 'current_games',
+  WantToPlayGames: 'want_to_play_games',
+
+  /** What the user does in an app or a game. */
+  Application: 'application',
+
+  Clips: 'clips_gallery',
+} as const;
+
+/** The widgets with games in them that the user picks. */
+export type GameWidgetType =
+  | typeof ProfileWidgetType.FavoriteGames
+  | typeof ProfileWidgetType.PlayedGames
+  | typeof ProfileWidgetType.CurrentGames
+  | typeof ProfileWidgetType.WantToPlayGames;
+
+/** How many games each widget can have. It's also the order they're offered in. */
+export const MAX_WIDGET_GAMES: Record<GameWidgetType, number> = {
+  favorite_games: 1,
+  played_games: 20,
+  current_games: 5,
+  want_to_play_games: 20,
+};
+
+export const MAX_PROFILE_WIDGETS = 10;
+
+/** What the user can write about their favorite game, in characters. */
+export const MAX_WIDGET_COMMENT_LENGTH = 200;
+
+/** On one game. */
+export const MAX_GAME_TAGS = 20;
+
+/** What the user can say about a game on their profile, in the groups of the menu. It can only have one skill level. */
+export const GAME_TAGS = {
+  skillLevel: ['casual', 'intermediate', 'expert', 'better_than_you'],
+  rating: ['obsessed', 'love_it', 'kind_of_love_it', 'kind_of_hate_it', 'rage_quitting'],
+  lookingFor: ['looking_for_group', 'open_to_play', 'looking_for_tips', 'open_to_teach', 'looking_to_discuss'],
 } as const;
 
 // Synced settings

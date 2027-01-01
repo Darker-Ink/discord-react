@@ -1,4 +1,13 @@
-import type { Profile, ProfileMetadata } from '@core/types';
+import type { Loadable } from '@core/lib';
+import type { SuggestedGames } from '@core/stores';
+import type {
+  ApplicationIdentity,
+  ApplicationWidgetConfig,
+  Profile,
+  ProfileMetadata,
+  ProfileWidget,
+} from '@core/types';
+import type { APIApplication } from 'discord-api-types/v10';
 
 /** They're without a server when the profile wasn't opened in one. */
 export interface ProfileClientEvents {
@@ -9,4 +18,28 @@ export interface ProfileClientEvents {
 
   /** The user changed their own profile, or how it is in one server. */
   PROFILE_UPDATED: { userId: string; guildId: string | null; metadata: ProfileMetadata };
+
+  /** Parts of a profile that are the same in every server. */
+  PROFILE_FIELDS_CHANGE: { userId: string; fields: Partial<Profile> };
+
+  /** Something about it changed that Discord doesn't tell. It's loaded again the next time it's needed. */
+  PROFILE_OUTDATED: { userId: string };
+
+  /** `saved` is what the widgets were before. Without a draft, nothing is being edited. */
+  WIDGET_DRAFT_CHANGE: { draft: ProfileWidget[] | null; saved?: ProfileWidget[] };
+
+  WIDGET_SAVING_CHANGE: { isSaving: boolean };
+  SUGGESTED_GAMES_CHANGE: { suggestions: Loadable<SuggestedGames> };
+  WIDGET_CONFIGS_CHANGE: { applicationId: string; configs: Loadable<ApplicationWidgetConfig[]> };
+
+  /** The apps whose widgets Discord offers to everyone. `configs` has how those look, by app. */
+  FEATURED_WIDGETS_CHANGE: {
+    featured: Loadable<string[]>;
+    configs?: Record<string, ApplicationWidgetConfig[]>;
+  };
+
+  /** Apps that have a widget, for their names and icons. */
+  WIDGET_APPLICATIONS_LOADED: { applications: APIApplication[] };
+
+  APPLICATION_IDENTITIES_CHANGE: { userId: string; identities: Loadable<ApplicationIdentity[]> };
 }

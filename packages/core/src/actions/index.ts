@@ -31,6 +31,7 @@ import { createMessageActions } from './messages';
 import { createSendQueue } from './messages/createSendQueue';
 import { createModerationActions } from './moderation';
 import { createOnboardingActions } from './onboarding';
+import { createProfileWidgetActions } from './profileWidgets';
 import { createPrivateChannelActions } from './privateChannels';
 import { createReadStateActions } from './readStates';
 import { createPresenceActions } from './presences';
@@ -109,10 +110,12 @@ export const createActions = (context: ActionContext) => {
   const messages = createMessageActions(context, uploader, queue);
   const moderation = createModerationActions(context);
   const privateChannels = createPrivateChannelActions(context);
+  const applications = createApplicationActions(context);
+  const games = createGameActions(context);
 
   return {
     account: createAccountActions(context),
-    applications: createApplicationActions(context),
+    applications,
     auditLog: createAuditLogActions(context),
     auth: createAuthActions(context),
     autoMod: createAutoModActions(context),
@@ -133,7 +136,7 @@ export const createActions = (context: ActionContext) => {
     discovery: createDiscoveryActions(context),
     drafts: createDraftActions(context),
     expressions: createExpressionActions(context),
-    games: createGameActions(context),
+    games,
     gifs: createGifActions(context),
     guildList: createGuildListActions(context, settings),
     guilds: { ...createGuildSettingsActions(context), ...createGuildManagementActions(context) },
@@ -151,6 +154,7 @@ export const createActions = (context: ActionContext) => {
     moderation,
     onboarding: createOnboardingActions(context),
     privateChannels,
+    profileWidgets: createProfileWidgetActions(context, { applications, games }),
     readStates: createReadStateActions(context, threads),
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),

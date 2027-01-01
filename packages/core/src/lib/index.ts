@@ -5,6 +5,7 @@ export * from './clientError';
 export * from './editable';
 export * from './escapeRegExp';
 export * from './loadable';
+export * from './moveItem';
 export * from './names';
 export * from './limitCalls';
 export * from './nitro';

@@ -36,6 +36,9 @@ import { createNotesStore } from './notes';
 import { createOwnPresenceStore } from './ownPresence';
 import { createOwnVoiceStore } from './ownVoice';
 import { createPresencesStore } from './presences';
+import { createApplicationIdentitiesStore } from './applicationIdentities';
+import { createProfileWidgetsStore } from './profileWidgets';
+import { createWidgetConfigsStore } from './widgetConfigs';
 import { createProfilesStore } from './profiles';
 import { createPinsStore } from './pins';
 import { createReactorsStore } from './reactors';
@@ -78,6 +81,9 @@ export const createStores = (dispatcher: AppDispatcher) => {
     currentUser,
     users: createUsersStore(dispatcher),
     profiles: createProfilesStore(dispatcher),
+    profileWidgets: createProfileWidgetsStore(dispatcher),
+    widgetConfigs: createWidgetConfigsStore(dispatcher),
+    applicationIdentities: createApplicationIdentitiesStore(dispatcher),
     notes: createNotesStore(dispatcher),
     account: createAccountStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),

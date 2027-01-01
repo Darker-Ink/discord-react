@@ -14,6 +14,7 @@ export * from './memberSearch';
 export * from './message';
 export * from './notification';
 export * from './profile';
+export * from './profileWidget';
 export * from './readState';
 export * from './scheduledMessage';
 export * from './search';

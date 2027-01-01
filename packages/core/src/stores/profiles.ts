@@ -70,6 +70,16 @@ export const createProfilesStore = createEventStore<ProfilesState>({
       }),
     }),
 
+    PROFILE_FIELDS_CHANGE: ({ profiles }, { userId, fields }) => ({
+      profiles: updateKey(profiles, userId, (loaded) => {
+        return mapProfiles(loaded, ({ profile, ...entry }) => ({
+          ...entry,
+          profile: profile && { ...profile, ...fields },
+        }));
+      }),
+    }),
+
+    PROFILE_OUTDATED: (state, { userId }) => markUserOld(state, userId),
     USER_UPDATE: (state, { id }) => markUserOld(state, id),
     GUILD_MEMBER_ADD: (state, { user }) => markUserOld(state, user.id),
     GUILD_MEMBER_UPDATE: (state, { user }) => markUserOld(state, user.id),

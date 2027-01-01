@@ -20,6 +20,8 @@ export * from './members';
 export * from './notifications';
 export * from './permissions';
 export * from './presences';
+export * from './profiles';
+export * from './profileWidgets';
 export type { RemoteAuth, RemoteAuthState, RemoteAuthUser } from './remoteAuth';
 export * from './rest';
 export * from './search';
