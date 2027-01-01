@@ -2,7 +2,7 @@ import { intl, t } from '@discord-react/intl';
 import type { ReactNode } from 'react';
 import { APIError } from '@discord-react/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
-import { Anchor, Text } from 'discord-mana';
+import { Clickable, Text } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import styles from './InviteError.module.css';
@@ -20,6 +20,12 @@ const isTooMany = (error: unknown) => {
   return error instanceof APIError && error.code === RESTJSONErrorCodes.MaximumNumberOfInvitesReached;
 };
 
+const LinkText = ({ children }: { children: ReactNode }) => (
+  <Text tag="span" variant="body-xs/normal" color="text-link">
+    {children}
+  </Text>
+);
+
 /** Why there's no link. */
 export const InviteError = ({ error, onViewInvites }: InviteErrorProps) => {
   let message: ReactNode = errorMessage(error);
@@ -29,14 +35,14 @@ export const InviteError = ({ error, onViewInvites }: InviteErrorProps) => {
       <>
         {intl.format(t.TOO_MANY_INVITES_ERROR, {
           inviteListHook: (text, key) => (
-            <Anchor key={key} className={styles.link} onClick={onViewInvites}>
-              {text}
-            </Anchor>
+            <Clickable key={key} className={styles.link} onClick={onViewInvites}>
+              <LinkText>{text}</LinkText>
+            </Clickable>
           ),
 
           inviteHelpHook: (text, key) => (
             <HelpLink key={key} article={INVITES_ARTICLE}>
-              {text}
+              <LinkText>{text}</LinkText>
             </HelpLink>
           ),
         })}
@@ -47,7 +53,7 @@ export const InviteError = ({ error, onViewInvites }: InviteErrorProps) => {
   }
 
   return (
-    <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical" role="alert">
+    <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical">
       {message}
     </Text>
   );

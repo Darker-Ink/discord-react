@@ -83,7 +83,7 @@ export const InvitePeopleModal = ({
 
   const vanityCode = !canCreate && !(channel && isVocal(channel.type)) ? guild.vanity_url_code : null;
   const linkCode = vanityCode ?? code;
-  const url = linkCode ? getInviteUrl(linkCode, target) : '';
+  const url = getInviteUrl(linkCode ?? '', target);
 
   const { sentIds, send } = useSentInvites(url);
   const text = getInviteText({ guild, channel, target, isOwner });
@@ -113,6 +113,7 @@ export const InvitePeopleModal = ({
     <InviteLinkField
       label={hasSuggestions ? text.linkLabel : undefined}
       url={url}
+      hasCode={Boolean(linkCode)}
       autoFocus={hasSuggestions}
       settings={settings}
       isVanityUrl={Boolean(vanityCode)}
@@ -128,10 +129,9 @@ export const InvitePeopleModal = ({
     <InviteFriendsPage
       {...pageProps}
       suggestions={suggestions}
-      canSend={Boolean(url)}
+      canSend={Boolean(linkCode)}
       sentIds={sentIds}
       onSend={send}
-      isLoading={!url && canCreate && error === undefined}
       isPrivate={channel !== undefined && isPrivateChannel(channel)}
       linkField={linkField}
     />

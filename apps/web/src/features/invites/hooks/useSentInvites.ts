@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { showToast } from 'discord-mana';
 import { sendInvite, sendInviteToUser } from '@/features/invites/lib/actions';
 import { getSuggestionId, type InviteSuggestion } from '@/features/invites/lib/suggestions';
 
@@ -14,7 +13,7 @@ export const useSentInvites = (url: string) => {
       await (suggestion.type === 'user' ? sendInviteToUser(id, url) : sendInvite(id, url));
       setSentIds((current) => new Set([...current, id]));
     } catch {
-      showToast({ text: "The invite couldn't be sent.", variant: 'critical' });
+      // Discord says nothing either, the button can just be pressed again.
     }
   };
 

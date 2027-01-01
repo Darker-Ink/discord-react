@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ChannelType, GuildFeature, type APIGuild } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
 
@@ -17,51 +18,51 @@ export const isHub = ({ features }: InvitingGuild) => features.includes(GuildFea
 const getTitle = (guild: InvitingGuild, channel?: ChannelSummary, target?: InviteTarget) => {
   switch (target?.type) {
     case 'stream':
-      return 'Invite to Stream';
+      return intl.string(t.INVITE_STREAM_HEADER);
 
     case 'activity':
-      return `Invite friends to ${target.application.name}`;
+      return intl.formatToPlainString(t.EMBEDDED_ACTIVITIES_INVITE_FRIENDS_TO_ACTIVITY_NAME, {
+        applicationName: target.application.name,
+      });
 
     case 'event':
-      return 'Invite friends to event';
+      return intl.string(t.GUILD_EVENT_INVITE_MODAL_TITLE);
 
     default:
       return channel?.type === ChannelType.GuildStageVoice
-        ? 'Invite friends to Stage'
-        : `Invite friends to ${guild.name}`;
+        ? intl.string(t.STAGE_CHANNEL_INVITE_TO_STAGE_MODAL_HEADER)
+        : intl.formatToPlainString(t.INSTANT_INVITE_MODAL_TITLE, { name: guild.name });
   }
 };
 
 const getLinkLabel = (channel?: ChannelSummary, target?: InviteTarget) => {
   switch (target?.type) {
     case 'stream':
-      return 'Or, send a stream invite link to a friend';
+      return intl.string(t.INVITE_STREAM_FOOTER_LINK_HEADER);
 
     case 'activity':
-      return 'Send an activity invite link to a friend';
+      return intl.string(t.EMBEDDED_ACTIVITIES_INVITE_ACTIVITY_FOOTER_LINK_HEADER);
 
     case 'event':
-      return 'Or, send an event invite link to a friend';
+      return intl.string(t.GUILD_EVENT_INVITE_MODAL_FOOTER);
 
     default:
       return channel?.type === ChannelType.GuildStageVoice
-        ? 'Or, send a Stage invite link to a friend'
-        : 'Or, send a server invite link to a friend';
+        ? intl.string(t.STAGE_CHANNEL_INVITE_TO_STAGE_MODAL_FOOTER)
+        : intl.string(t.INVITE_FOOTER_LINK_HEADER);
   }
 };
 
 const getShareText = (isOwner: boolean, target?: InviteTarget) => {
   switch (target?.type) {
     case 'stream':
-      return 'Share this link with others to grant access to this server and watch the stream';
+      return intl.string(t.INVITE_SHARE_LINK_TO_STREAM);
 
     case 'activity':
-      return 'Share this link with others to grant access to this server and join the activity';
+      return intl.string(t.EMBEDDED_ACTIVITIES_SHARE_LINK_TO_ACTIVITY);
 
     default:
-      return isOwner
-        ? 'Share this link with others to grant access to your server!'
-        : 'Share this link with others to grant access to this server';
+      return isOwner ? intl.string(t.INVITE_SHARE_LINK_OWN_SERVER) : intl.string(t.SHARE_INVITE_LINK_FOR_ACCESS);
   }
 };
 
@@ -73,7 +74,7 @@ interface InviteTextOptions {
 }
 
 export const getInviteText = ({ guild, channel, target, isOwner }: InviteTextOptions) => ({
-  title: isHub(guild) ? 'Invite friends to the Student Hub for your school' : getTitle(guild, channel, target),
+  title: isHub(guild) ? intl.string(t.HUB_INVITE_HEADER) : getTitle(guild, channel, target),
 
   /** Above the link, under the list of friends. */
   linkLabel: getLinkLabel(channel, target),

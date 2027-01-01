@@ -20,14 +20,11 @@ interface InviteFriendsPageProps extends ModalRenderProps {
   title: string;
   suggestions: InviteSuggestion[];
 
-  /** There's a link to send. */
+  /** There's a link to send. Nobody is listed without one. */
   canSend: boolean;
 
   sentIds: ReadonlySet<string>;
   onSend: (suggestion: InviteSuggestion) => Promise<void>;
-
-  /** The link is still being made. */
-  isLoading: boolean;
 
   isPrivate: boolean;
   linkField: ReactNode;
@@ -42,7 +39,6 @@ export const InviteFriendsPage = ({
   canSend,
   sentIds,
   onSend,
-  isLoading,
   isPrivate,
   linkField,
   ...props
@@ -74,14 +70,13 @@ export const InviteFriendsPage = ({
     renderRow: () => (
       <div key="message" className={styles.empty}>
         <Heading variant="heading-lg/semibold" color="text-muted">
-          {isEmpty ? intl.string(t.INVITE_FRIEND_MODAL_NO_RESULTS) : 'Fetching your friends list...'}
+          {isEmpty ? intl.string(t.INVITE_FRIEND_MODAL_NO_RESULTS) : intl.string(t.INVITE_FRIEND_MODAL_LOADING)}
         </Heading>
       </div>
     ),
   };
 
   const list: ModalProps['listProps'] = {
-    innerRole: 'list',
     sections: sections.map((section) => section.suggestions.length),
 
     sectionHeight: (index) => {
@@ -124,7 +119,6 @@ export const InviteFriendsPage = ({
           suggestion={suggestion}
           isMember={!isVoiceChannel && suggestion.type === 'user' && suggestion.isMember === true}
           isSent={sentIds.has(id)}
-          isDisabled={!canSend}
           onInvite={() => onSend(suggestion)}
         />
       );
@@ -149,14 +143,12 @@ export const InviteFriendsPage = ({
             <div className={styles.warning}>
               <CircleErrorIcon className={styles.warningIcon} size="custom" color="currentColor" />
 
-              <Text variant="body-xs/normal">
-                This channel is private, only select members and roles can view this channel.
-              </Text>
+              <Text variant="body-xs/normal">{intl.string(t.INVITE_PRIVATE_CHANNEL_WARNING)}</Text>
             </div>
           )}
         </>
       }
-      listProps={isLoading || isEmpty ? message : list}
+      listProps={!canSend || isEmpty ? message : list}
       preview={linkField}
     />
   );

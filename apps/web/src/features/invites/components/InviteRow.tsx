@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useId, useState } from 'react';
 import clsx from 'clsx';
 import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';
@@ -25,7 +26,7 @@ const describeUser = ({ user, status = 'offline', activity }: UserSuggestion) =>
       size="SIZE_32"
       src={getDefaultAvatarURL(user, 32)}
       status={status === 'offline' ? undefined : status}
-      aria-hidden
+      aria-label={getDisplayName(user)}
     />
   ),
 });
@@ -38,14 +39,11 @@ interface InviteRowProps {
 
   isSent: boolean;
 
-  /** There's no link to send yet. */
-  isDisabled: boolean;
-
   onInvite: () => Promise<void>;
 }
 
 /** Someone, or a group, with a button that sends them the invite. */
-export const InviteRow = ({ suggestion, isMember, isSent, isDisabled, onInvite }: InviteRowProps) => {
+export const InviteRow = ({ suggestion, isMember, isSent, onInvite }: InviteRowProps) => {
   const nameId = useId();
   const buttonId = useId();
   const [isPending, setPending] = useState(false);
@@ -56,7 +54,13 @@ export const InviteRow = ({ suggestion, isMember, isSent, isDisabled, onInvite }
       : {
           name: getGroupName(suggestion.group),
           subtext: null,
-          avatar: <Avatar size="SIZE_32" src={getGroupPictureURL(suggestion.group, 32)} aria-hidden />,
+          avatar: (
+            <Avatar
+              size="SIZE_32"
+              src={getGroupPictureURL(suggestion.group, 32)}
+              aria-label={getGroupName(suggestion.group)}
+            />
+          ),
         };
 
   const invite = async () => {
@@ -67,19 +71,21 @@ export const InviteRow = ({ suggestion, isMember, isSent, isDisabled, onInvite }
 
   return (
     <div className={clsx(styles.row, { [styles.member]: isMember })}>
-      {avatar}
+      <div className={styles.info}>
+        {avatar}
 
-      <div className={styles.names}>
-        <Text id={nameId} variant="body-md/semibold" lineClamp={1}>
-          {name}
-        </Text>
+        <div className={styles.names}>
+          <Text id={nameId} tag="strong" variant="body-md/semibold" lineClamp={1}>
+            {name}
+          </Text>
 
-        {subtext}
+          {subtext && <div className={styles.details}>{subtext}</div>}
+        </div>
       </div>
 
       {isMember ? (
         <Text variant="body-sm/medium" color="text-muted">
-          Member
+          {intl.string(t.INVITE_FRIEND_MODAL_MEMBER)}
         </Text>
       ) : (
         <Button
@@ -87,9 +93,9 @@ export const InviteRow = ({ suggestion, isMember, isSent, isDisabled, onInvite }
           aria-labelledby={`${buttonId} ${nameId}`}
           size="sm"
           variant="secondary"
-          text={isSent ? 'Sent' : 'Invite'}
+          text={intl.string(isSent ? t.INVITE_FRIEND_MODAL_SENT : t.INVITE_FRIEND_MODAL_INVITE)}
           loading={isPending}
-          disabled={isSent || isDisabled}
+          disabled={isSent}
           onClick={() => void invite()}
         />
       )}

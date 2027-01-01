@@ -73,6 +73,11 @@ export const samples: ModalSamples = {
 
     'Invite link settings': () => inviteModals.invitePeople.open({ ...options, startsWithSettings: true }),
     'Making the invite': () => inviteModals.invitePeople.open({ ...options, invite: undefined }),
+
+    'Making the invite without friends': () => {
+      return inviteModals.invitePeople.open({ ...options, suggestions: [], invite: undefined });
+    },
+
     'Invite permission required': () => inviteModals.permissionRequired.open(),
 
     'Group invites': () => {

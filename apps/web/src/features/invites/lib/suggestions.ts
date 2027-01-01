@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { StatusType } from 'discord-mana';
 import { getGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
@@ -60,7 +61,7 @@ export const getSections = (
   }
 
   return [
-    { title: 'Server Members', suggestions: matches.filter(isMember) },
-    { title: 'Invite to Server', suggestions: matches.filter((suggestion) => !isMember(suggestion)) },
+    { title: intl.string(t.GUILD_MEMBERS), suggestions: matches.filter(isMember) },
+    { title: intl.string(t.INVITE_TO_SERVER), suggestions: matches.filter((suggestion) => !isMember(suggestion)) },
   ].filter((section) => section.suggestions.length > 0);
 };

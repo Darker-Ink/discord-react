@@ -1,4 +1,4 @@
-import { pluralize } from '@/shared/lib/pluralize';
+import { intl, t } from '@discord-react/intl';
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
@@ -28,32 +28,56 @@ export const DEFAULT_MAX_AGE = 7 * DAY;
 
 /** "7 days" */
 const describeAge = (maxAge: number) => {
-  if (maxAge < HOUR) {
-    return pluralize(maxAge / MINUTE, 'minute');
+  if (maxAge === NEVER_EXPIRES) {
+    return intl.string(t.MAX_AGE_NEVER);
   }
 
-  return maxAge < DAY ? pluralize(maxAge / HOUR, 'hour') : pluralize(maxAge / DAY, 'day');
+  if (maxAge < HOUR) {
+    return intl.formatToPlainString(t.DURATION_MINUTES, { minutes: maxAge / MINUTE });
+  }
+
+  return maxAge < DAY
+    ? intl.formatToPlainString(t.DURATION_HOURS, { hours: maxAge / HOUR })
+    : intl.formatToPlainString(t.DURATION_DAYS, { days: maxAge / DAY });
 };
 
 const createOption = (value: number, label: string) => ({ id: String(value), value, label });
 
-export const MAX_AGE_OPTIONS = [
-  ...[30 * MINUTE, HOUR, 6 * HOUR, 12 * HOUR, DAY, 7 * DAY].map((age) => createOption(age, describeAge(age))),
-  createOption(NEVER_EXPIRES, 'Never'),
-];
+const MAX_AGES = [30 * MINUTE, HOUR, 6 * HOUR, 12 * HOUR, DAY, 7 * DAY, NEVER_EXPIRES];
+const MAX_USES = [0, 1, 5, 10, 25, 50, 100];
 
-export const MAX_USES_OPTIONS = [
-  createOption(0, 'No limit'),
-  ...[1, 5, 10, 25, 50, 100].map((uses) => createOption(uses, pluralize(uses, 'use'))),
-];
+export const getMaxAgeOptions = () => MAX_AGES.map((age) => createOption(age, describeAge(age)));
+
+export const getMaxUsesOptions = () => {
+  return MAX_USES.map((uses) => createOption(uses, intl.formatToPlainString(t.MAX_USES, { maxUses: uses })));
+};
 
 /** How long a link works, as a sentence. */
-export const describeExpiry = ({ maxAge, maxUses }: Pick<InviteSettings, 'maxAge' | 'maxUses'>) => {
-  const uses = pluralize(maxUses, 'use');
-
+export const describeExpiry = ({ maxAge, maxUses: numUses }: Pick<InviteSettings, 'maxAge' | 'maxUses'>) => {
   if (maxAge === NEVER_EXPIRES) {
-    return maxUses === 0 ? 'Your invite link will never expire.' : `Your invite link expires after ${uses}.`;
+    return numUses === 0
+      ? intl.string(t.INVITE_EXPIRES_NEVER)
+      : intl.formatToPlainString(t.INVITE_EXPIRES_USES, { numUses });
   }
 
-  return `Your invite link expires in ${describeAge(maxAge)}${maxUses === 0 ? '' : `, or after ${uses}`}.`;
+  // Half an hour is the only age under an hour.
+  if (maxAge < HOUR) {
+    return numUses === 0
+      ? intl.string(t.INVITE_EXPIRES_MINUTES)
+      : intl.formatToPlainString(t.INVITE_EXPIRES_MINUTES_OR_USES, { numUses });
+  }
+
+  if (maxAge < DAY) {
+    const numHours = maxAge / HOUR;
+
+    return numUses === 0
+      ? intl.formatToPlainString(t.INVITE_EXPIRES_HOURS, { numHours })
+      : intl.formatToPlainString(t.INVITE_EXPIRES_HOURS_OR_USES, { numHours, numUses });
+  }
+
+  const numDays = maxAge / DAY;
+
+  return numUses === 0
+    ? intl.formatToPlainString(t.INVITE_EXPIRES_DAYS_PLURAL, { numDays })
+    : intl.formatToPlainString(t.INVITE_EXPIRES_DAYS_OR_USES, { numDays, numUses });
 };

@@ -1,7 +1,7 @@
 .row {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  justify-content: space-between;
   box-sizing: border-box;
   height: 48px;
   margin: 0 calc(var(--space-8) * -1);
@@ -18,8 +18,26 @@
   background-color: transparent;
 }
 
+.info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: var(--space-4);
+  overflow: hidden;
+}
+
+.member .info {
+  color: var(--text-muted);
+}
+
 .names {
-  flex: 1;
-  min-width: 0;
-  margin-inline-start: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  padding-inline-end: var(--space-4);
 }

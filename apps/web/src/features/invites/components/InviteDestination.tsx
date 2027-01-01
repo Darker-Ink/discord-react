@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { isHub, type InvitingGuild } from '@/features/invites/lib/inviteText';
@@ -11,14 +12,22 @@ interface InviteDestinationProps {
 /** Where people end up, under the modal's title. */
 export const InviteDestination = ({ guild, channel }: InviteDestinationProps) => {
   if (isHub(guild)) {
-    return 'A student email address is required to join.';
+    return intl.string(t.HUB_INVITE_SUBHEADER);
   }
 
   return (
     channel && (
       <>
-        Recipients will land in <ChannelIcon className={styles.icon} channel={channel} size="xs" />
-        {channel.name ?? 'No Access'}
+        {intl.format(t.INVITE_DESTINATION_CHANNEL, {
+          channelName: channel.name ?? intl.string(t.NO_ACCESS),
+
+          channelNameHook: (name, key) => (
+            <span key={key}>
+              <ChannelIcon className={styles.icon} channel={channel} size="xs" />
+              {name}
+            </span>
+          ),
+        })}
       </>
     )
   );

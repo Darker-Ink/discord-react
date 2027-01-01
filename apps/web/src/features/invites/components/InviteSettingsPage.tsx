@@ -12,7 +12,7 @@ import {
   getRoleColorStrings,
   type ModalRenderProps,
 } from 'discord-mana';
-import { MAX_AGE_OPTIONS, MAX_USES_OPTIONS, type InviteSettings } from '@/features/invites/lib/inviteSettings';
+import { getMaxAgeOptions, getMaxUsesOptions, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 
 export type AssignableRole = Pick<APIRole, 'id' | 'name' | 'color' | 'colors'>;
 
@@ -48,33 +48,33 @@ export const InviteSettingsPage = ({
   return (
     <Modal
       {...props}
-      title="Server invite link settings"
+      title={intl.string(t.INVITE_SETTINGS_TITLE)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: onBack },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onBack },
         { text: intl.string(t.GENERATE_A_NEW_LINK), variant: 'primary', onClick: generate },
       ]}
     >
       <Stack gap={20}>
         <SearchableSelect
-          label="Expire After"
+          label={intl.string(t.EXPIRE_AFTER)}
           selectionMode="single"
-          options={MAX_AGE_OPTIONS}
+          options={getMaxAgeOptions()}
           value={draft.maxAge}
           onSelectionChange={(maxAge: unknown) => update({ maxAge: Number(maxAge) })}
         />
 
         <SearchableSelect
-          label="Max Number of Uses"
+          label={intl.string(t.MAX_NUMBER_OF_USES)}
           selectionMode="single"
-          options={MAX_USES_OPTIONS}
+          options={getMaxUsesOptions()}
           value={draft.maxUses}
           onSelectionChange={(maxUses: unknown) => update({ maxUses: Number(maxUses) })}
         />
 
         {roles.length > 0 && (
           <SearchableSelect
-            label="Roles (Optional)"
-            placeholder="Select Roles"
+            label={intl.string(t.OPTIONAL_ROLES)}
+            placeholder={intl.string(t.VIEWING_AS_ROLES_SELECT)}
             selectionMode="multiple"
             closeOnSelect={false}
             disabled={draft.isTemporary}
@@ -99,8 +99,8 @@ export const InviteSettingsPage = ({
 
         {canBeTemporary && (
           <Switch
-            label="Grant temporary membership"
-            description="Temporary members are automatically kicked when they disconnect unless a role has been assigned"
+            label={intl.string(t.GRANT_TEMPORARY_MEMBERSHIP)}
+            description={intl.string(t.TEMPORARY_MEMBERSHIP_EXPLANATION)}
             disabled={draft.roleIds.length > 0}
             checked={draft.isTemporary}
             onChange={(isTemporary) => update({ isTemporary })}

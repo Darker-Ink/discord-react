@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState, type ReactNode } from 'react';
 import { Checkbox, IconButton, Modal, SettingsIcon, Text, Tooltip, type ModalRenderProps } from 'discord-mana';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -46,14 +47,14 @@ export const ShareLinkPage = ({
         settings && (
           <div className={styles.footer}>
             <Checkbox
-              label="Set this link to never expire"
+              label={intl.string(t.SET_INVITE_LINK_NEVER_EXPIRE)}
               checked={neverExpires}
               onChange={(checked) => onChange({ ...settings, maxAge: checked ? NEVER_EXPIRES : limitedAge })}
             />
 
-            <Tooltip text="Link Settings">
+            <Tooltip text={intl.string(t.LINK_SETTINGS)}>
               <IconButton
-                aria-label="Link Settings"
+                aria-label={intl.string(t.LINK_SETTINGS)}
                 variant="icon-only"
                 size="sm"
                 icon={SettingsIcon}
