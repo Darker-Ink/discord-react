@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { EmojiSprite, MessageResolvers } from '../MessageComponents/resolvers';
 
-export type UnicodeEmojiImage =
-  { type: 'url'; url: string } | { type: 'sprite'; sprite: EmojiSprite } | null;
+export type UnicodeEmojiImage = { type: 'url'; url: string } | { type: 'sprite'; sprite: EmojiSprite } | null;
 
 /** A sprite tile drawn at a known size, in pixels like the client's grid. */
 export const getSpriteTileStyle = ({ url, column, row, columns, rows }: EmojiSprite, size: number): CSSProperties => ({

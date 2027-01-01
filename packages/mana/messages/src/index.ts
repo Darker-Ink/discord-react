@@ -28,12 +28,7 @@ export * from './CodedLinks';
 export * from './InviteEmbed';
 export * from './GuildTemplateEmbed';
 export * from './BuildOverrideEmbed';
-export {
-  Emoji,
-  EMOJI_SIZES,
-  type EmojiProps,
-  type EmojiSize,
-} from './Emoji/Emoji';
+export { Emoji, EMOJI_SIZES, type EmojiProps, type EmojiSize } from './Emoji/Emoji';
 export { EmojiSpriteImage, type EmojiSpriteImageProps } from './Emoji/EmojiSprite';
 export { loadSpriteTile } from './Emoji/spriteTiles';
 export * from './Emoji/unicodeEmoji';

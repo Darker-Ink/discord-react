@@ -4,7 +4,7 @@ import { getImagePalette, loadEmojiResolvers, loadSpriteTile, rgbToHex } from 'd
 import { getEmojiURL } from '@/shared/lib/cdn';
 import { getMissingEmojiImage } from '@/shared/lib/emojiImages';
 
-/** Like the image that Discord reads the colors from. */
+/** In px. The tiles of the sheets have this size. */
 const TILE_SIZE = 80;
 
 const getUnicodeEmojiURL = async (name: string) => {

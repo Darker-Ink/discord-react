@@ -15,3 +15,5 @@ Everything from Discord that we didn't write ourselves belongs to Discord Inc. a
 ## Other third-party work
 
 Packages, fonts and code from others stay under their own licenses. Where code was copied in, its license file is next to it.
+
+The emoji come from [emoji-sprites](https://www.npmjs.com/package/emoji-sprites): [Twemoji](https://github.com/jdecked/twemoji) by Twitter, Inc. and other contributors (CC-BY 4.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google LLC (SIL Open Font License 1.1) and [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft Corporation (MIT).

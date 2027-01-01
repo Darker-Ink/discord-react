@@ -3,7 +3,7 @@ import type { EmojiSprite } from '../MessageComponents/resolvers';
 // A tile of a big sheet that's drawn at another size isn't exactly on the pixels: it gets soft and shows the edge of
 // the tile next to it. So the tile is cut out and scaled to the pixels it covers.
 
-const RELEASE_AFTER = 10_000;
+const RELEASE_AFTER = 60_000;
 
 interface Sheet {
   bitmap: Promise<ImageBitmap>;
@@ -19,7 +19,7 @@ const openSheet = async (url: string) => {
   return createImageBitmap(await response.blob());
 };
 
-/** A decoded sheet takes 40 MB, so it's only kept for a moment. */
+/** A decoded sheet takes 40 MB, so it isn't kept when no new emoji show up for a while. */
 const getSheet = (url: string) => {
   let sheet = sheets.get(url);
 

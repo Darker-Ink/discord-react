@@ -39,7 +39,7 @@ const getObserver = () => {
   return observer;
 };
 
-const setRef = (ref: Ref<HTMLElement> | undefined, element: HTMLElement | null) => {
+const setRef = <T extends HTMLElement>(ref: Ref<T> | undefined, element: T | null) => {
   if (typeof ref === 'function') return ref(element);
   if (ref != null) ref.current = element;
 };
@@ -61,9 +61,9 @@ const stopObserving = (element: HTMLElement) => {
 };
 
 /** A ref for the element that has the styles of `getEmojiSpriteStyle`. `outerRef` gets the element too. */
-export const useSpriteTile = (sprite: EmojiSprite | null | undefined, outerRef?: Ref<any>) => {
+export const useSpriteTile = <T extends HTMLElement>(sprite: EmojiSprite | null | undefined, outerRef?: Ref<T>) => {
   return useCallback(
-    (element: HTMLElement | null) => {
+    (element: T | null) => {
       const cleanUp = setRef(outerRef, element);
       const releaseRef = () => (cleanUp != null ? cleanUp() : void setRef(outerRef, null));
 

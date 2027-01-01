@@ -87,7 +87,7 @@ export default defineMessages({
   CLIENT_SETTING_DISCOVER_BUTTON_DESCRIPTION: 'Show it at the bottom of the server list.',
   CLIENT_SETTING_EMOJI_BUTTON: 'Emoji button',
   CLIENT_SETTING_EMOJI_SET: 'Emoji style',
-  CLIENT_SETTING_EMOJI_SET_DESCRIPTION: 'How emoji look to you everywhere, except in names that are plain text.',
+  CLIENT_SETTING_EMOJI_SET_DESCRIPTION: "How emoji look to you. Names use your system's emoji, like on Discord.",
   CLIENT_SETTING_EMOJI_SET_FLUENT: 'Fluent',
   CLIENT_SETTING_EMOJI_SET_NOTO: 'Noto',
   CLIENT_SETTING_EMOJI_SET_TWEMOJI: 'Twemoji',
