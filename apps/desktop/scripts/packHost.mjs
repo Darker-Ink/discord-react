@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 /** Where electron-builder puts the app before it makes an installer, and what of it is installed. */
 const findApp = (output) => {
@@ -21,6 +21,9 @@ const findApp = (output) => {
 export const packHost = ({ output, folder, version }) => {
   const app = findApp(output);
 
-  execFileSync('tar', ['--format', 'ustar', '-cf', join(folder, 'host.tar'), '-C', app.folder, ...app.content]);
+  // Git's tar on Windows takes the C: of a whole path for another computer.
+  const source = relative(folder, app.folder).replaceAll('\\', '/');
+
+  execFileSync('tar', ['--format', 'ustar', '-cf', 'host.tar', '-C', source, ...app.content], { cwd: folder });
   writeFileSync(join(folder, 'host.json'), JSON.stringify({ version }));
 };
