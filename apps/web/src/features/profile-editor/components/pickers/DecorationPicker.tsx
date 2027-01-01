@@ -6,6 +6,7 @@ import type { OwnedCollectible } from '@/features/profile-editor/hooks/useOwnedC
 import { usePicker } from '@/features/profile-editor/hooks/usePicker';
 import { PreviewPicture } from '@/features/profile-form/components/PreviewPicture';
 import { getShownProfile } from '@/features/profile-form/lib/shownProfile';
+import { PickedDetails } from './PickedDetails';
 import { PickerGrid } from './PickerGrid';
 import { PickerModal, type PickerProps } from './PickerModal';
 import styles from './DecorationPicker.module.css';
@@ -46,15 +47,19 @@ export const DecorationPicker = ({ guildId, ...modal }: PickerProps) => {
       />
 
       <div className={styles.preview}>
-        <div className={styles.big}>
-          <PreviewPicture shown={shown} size={AvatarSizes.SIZE_120} hasStatus={false} />
+        <div className={styles.sizes}>
+          <div className={styles.big}>
+            <PreviewPicture shown={shown} size={AvatarSizes.SIZE_120} hasStatus={false} />
+          </div>
+
+          <div className={styles.column} aria-hidden>
+            {SMALL_ONES.map(({ size, hasStatus }) => (
+              <PreviewPicture key={`${size}-${hasStatus}`} shown={shown} size={size} hasStatus={hasStatus} />
+            ))}
+          </div>
         </div>
 
-        <div className={styles.column} aria-hidden>
-          {SMALL_ONES.map(({ size, hasStatus }) => (
-            <PreviewPicture key={`${size}-${hasStatus}`} shown={shown} size={size} hasStatus={hasStatus} />
-          ))}
-        </div>
+        <PickedDetails picker={picker} />
       </div>
     </PickerModal>
   );

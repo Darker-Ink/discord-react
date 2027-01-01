@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "{date} tarihinde elde edildi",
+  "COLLECTIBLES_DAYS_LEFT": "son {days} gün",
+  "COLLECTIBLES_EXPIRE_DATE": "Bitiş: {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro'ya özel",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Aktif bir Nitro aboneliğiyle kullanılabilir.",
   "CUSTOM_COLOR_ARIA_LABEL": "Özel renk, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Özel Gradyan Rengi {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Gradyan",

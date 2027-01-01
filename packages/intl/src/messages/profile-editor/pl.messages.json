@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Pozyskano w dniu {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Pozostało {days} dni",
+  "COLLECTIBLES_EXPIRE_DATE": "Wygasa {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Tylko w Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Dostępne z aktywną subskrypcją Nitro.",
   "CUSTOM_COLOR_ARIA_LABEL": "Własny kolor, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Niestandardowy kolor gradientu {number}",
   "DISPLAY_NAME_EFFECT_GUMMY": "Żelki",

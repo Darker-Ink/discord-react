@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Verkregen op {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Nog {days} dagen",
+  "COLLECTIBLES_EXPIRE_DATE": "Vervalt op {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Exclusief voor Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Voor gebruik met een actief Nitro-abonnement.",
   "CUSTOM_COLOR_ARIA_LABEL": "Persoonlijke kleur, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Aangepaste verloopkleur {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Kleurverloop",

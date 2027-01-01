@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Adquirida el {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Quedan {days} días",
+  "COLLECTIBLES_EXPIRE_DATE": "Caduca el {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Exclusivo de Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Puede usarse con una suscripción Nitro activa.",
   "CUSTOM_COLOR_ARIA_LABEL": "Color personalizado, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Color de degradado personalizado {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Degradado",

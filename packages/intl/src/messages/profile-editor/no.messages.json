@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Anskaffet {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} dager igjen",
+  "COLLECTIBLES_EXPIRE_DATE": "Utløper {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Bare for Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Tilgjengelig for alle med Nitro-abonnement.",
   "CUSTOM_COLOR_ARIA_LABEL": "Egendefinert farge: {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Egendefinert sjatteringsfarge {number}",
   "DISPLAY_NAME_EFFECT_GUMMY": "Gummi",

@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "{date}に獲得",
+  "COLLECTIBLES_DAYS_LEFT": "残り{days}日",
+  "COLLECTIBLES_EXPIRE_DATE": "有効期限：{date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro限定",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "有効なNitroサブスクリプションのご登録がある方のみご利用可。",
   "CUSTOM_COLOR_ARIA_LABEL": "カスタムカラー、{color}",
   "CUSTOM_GRADIENT_NUMBERED": "カスタムグラデーションカラー{number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "グラデーション",

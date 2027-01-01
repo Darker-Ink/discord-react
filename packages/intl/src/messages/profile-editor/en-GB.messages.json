@@ -1,4 +1,5 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Acquired on {date}",
   "CUSTOM_COLOR_ARIA_LABEL": "Custom colour, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Custom Gradient Colour {number}",
   "DISPLAY_NAME_STYLES_COLOR_PRESET_A11Y_LABEL": "Colour option {number}: {hexList}",

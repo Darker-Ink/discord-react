@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "{date} को हासिल हुई",
+  "COLLECTIBLES_DAYS_LEFT": "{days} दिन बचे हैं",
+  "COLLECTIBLES_EXPIRE_DATE": "{date} को एक्स्पायर होगी",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro एक्सक्लूसिव",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "एक्टिव Nitro सब्सक्रिप्शन के साथ इस्तेमाल करने के लिए उपलब्ध है.",
   "CUSTOM_COLOR_ARIA_LABEL": "कस्टम कलर, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "कस्टम ग्रेडिएंट कलर {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "ग्रेडिएंट",

@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Hankittu {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} päivää jäljellä",
+  "COLLECTIBLES_EXPIRE_DATE": "Päättyy {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Vain Nitrolla",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Käytettävissä aktiivisella Nitro-tilauksella.",
   "CUSTOM_COLOR_ARIA_LABEL": "Mukautettu väri, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Mukautettu liukuväri {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Liukuväritys",

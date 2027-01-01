@@ -55,14 +55,20 @@
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
-  align-items: center;
+  gap: var(--space-12);
   width: 276px;
+  height: fit-content;
+  border: 2px solid transparent;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   height: 190px;
   overflow: hidden;
   background-color: var(--background-base-lower);
-  border: 2px solid transparent;
   border-radius: var(--radius-sm);
-  background-clip: padding-box;
 }
 
 .rows {

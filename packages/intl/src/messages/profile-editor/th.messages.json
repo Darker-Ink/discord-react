@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "ได้รับเมื่อ {date}",
+  "COLLECTIBLES_DAYS_LEFT": "เหลืออีก {days} วัน",
+  "COLLECTIBLES_EXPIRE_DATE": "หมดอายุวันที่ {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "พิเศษสำหรับ Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "ใช้งานได้ในการสมัครสมาชิก Nitro ที่เปิดใช้งานอยู่เท่านั้น",
   "CUSTOM_COLOR_ARIA_LABEL": "สีที่กำหนดเอง {color}",
   "CUSTOM_GRADIENT_NUMBERED": "สีไล่ระดับแบบกำหนดเอง {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "การไล่สี",

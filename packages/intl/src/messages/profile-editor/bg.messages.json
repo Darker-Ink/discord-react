@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Придобито на {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Остават {days} дни",
+  "COLLECTIBLES_EXPIRE_DATE": "Изтича {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Ексклузивно с Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Достъпно за използване при наличен абонамент за Nitro.",
   "CUSTOM_COLOR_ARIA_LABEL": "Персонализиран цвят, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Персонализиран градиентен цвят {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Градиент",

@@ -8,6 +8,8 @@ export interface OwnedCollectible {
   sku_id: string;
   name: string;
   isNitro: boolean;
+  purchasedAt?: string | null;
+  expiresAt?: string | null;
   [name: string]: unknown;
 }
 
@@ -30,6 +32,8 @@ export const useOwnedCollectibles = (type: number) => {
           ...item,
           name: item.label ?? purchase.name,
           isNitro,
+          purchasedAt: purchase.purchased_at,
+          expiresAt: purchase.expires_at,
           expires_at: purchase.expires_at,
         });
       }

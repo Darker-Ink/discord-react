@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "{date}에 획득",
+  "COLLECTIBLES_DAYS_LEFT": "{days}일 남음",
+  "COLLECTIBLES_EXPIRE_DATE": "만료까지 {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro 전용",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Nitro를 구독 중이라면 사용 가능해요.",
   "CUSTOM_COLOR_ARIA_LABEL": "사용자 지정 색상, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "사용자 지정 그레이디언트 색상 {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "그라데이션",

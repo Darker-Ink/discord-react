@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Erhalten am {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Noch {days} Tage",
+  "COLLECTIBLES_EXPIRE_DATE": "Läuft ab: {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro-exklusiv",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Mit einem aktiven Nitro-Abonnement verfügbar.",
   "CUSTOM_COLOR_ARIA_LABEL": "Benutzerdefinierte Farbe, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Benutzerdefinierte Farbverlauf-Farbe {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Farbverlauf",

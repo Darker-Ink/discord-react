@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Decorațiune achiziționată pe {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} zile rămase",
+  "COLLECTIBLES_EXPIRE_DATE": "Expiră pe {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Caracteristică exclusivă Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Articol disponibil cu un abonament Nitro activ.",
   "CUSTOM_COLOR_ARIA_LABEL": "Culoare personalizată, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Culoare gradient personalizat {number}",
   "DISPLAY_NAME_EFFECT_GUMMY": "Jeleu",

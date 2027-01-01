@@ -5,6 +5,7 @@ import { usePicker } from '@/features/profile-editor/hooks/usePicker';
 import { ProfilePreview } from '@/features/profile-form/components/preview/ProfilePreview';
 import { getShownProfile } from '@/features/profile-form/lib/shownProfile';
 import profileSample from '@/features/wishlist/assets/profile-sample-small.png';
+import { PickedDetails } from './PickedDetails';
 import { PickerGrid } from './PickerGrid';
 import { PickerModal, type PickerProps } from './PickerModal';
 import styles from './EffectPicker.module.css';
@@ -33,7 +34,10 @@ export const EffectPicker = ({ guildId, ...modal }: PickerProps) => {
         renderItem={(item) => <EffectPicture effect={item as unknown as ProfileEffectConfig} />}
       />
 
-      <ProfilePreview isStatic form={picker.form} shown={getShownProfile(picker.form)} className={styles.preview} />
+      <div className={styles.preview}>
+        <ProfilePreview isStatic form={picker.form} shown={getShownProfile(picker.form)} />
+        <PickedDetails picker={picker} />
+      </div>
     </PickerModal>
   );
 };

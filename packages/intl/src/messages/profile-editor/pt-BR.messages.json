@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Adquirido em {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} dias restantes",
+  "COLLECTIBLES_EXPIRE_DATE": "Expira em {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Exclusivo para Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Disponível para uso com uma assinatura Nitro ativa.",
   "CUSTOM_COLOR_ARIA_LABEL": "Cor personalizada, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Cor de gradiente personalizada {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Gradiente",

@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Pasiimta {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Liko {days} d.",
+  "COLLECTIBLES_EXPIRE_DATE": "Baigiasi {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Tik su Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Galima naudoti su aktyvia Nitro prenumerata.",
   "CUSTOM_COLOR_ARIA_LABEL": "Pasirinkta spalva: {color}",
   "CUSTOM_GRADIENT_NUMBERED": "{number} tinkinta pereinanti spalva",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Pereinančios spalvos",

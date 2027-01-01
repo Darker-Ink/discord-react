@@ -1,0 +1,16 @@
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--interactive-background-active);
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-12);
+  background: var(--background-base-lower) padding-box;
+  border-radius: 2px;
+}

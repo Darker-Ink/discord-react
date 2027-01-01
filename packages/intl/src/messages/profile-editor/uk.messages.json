@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Отримано {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Лишилося днів: {days}",
+  "COLLECTIBLES_EXPIRE_DATE": "Дійсна до: {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Тільки з Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Доступно з активною передплатою Nitro.",
   "CUSTOM_COLOR_ARIA_LABEL": "Користувацький колір, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Колір користувацького градієнта: {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Суцільний",

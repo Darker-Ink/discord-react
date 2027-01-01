@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Anskaffet {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} dage tilbage",
+  "COLLECTIBLES_EXPIRE_DATE": "Udløber den {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro eksklusiv",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Kan bruges med et aktivt Nitro-abonnement.",
   "CUSTOM_COLOR_ARIA_LABEL": "Brugerdefineret farve: {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Brugerdefineret gradientfarve {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Graduering",

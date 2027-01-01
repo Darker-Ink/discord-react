@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Megszerzés dátuma: {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} nap van hátra",
+  "COLLECTIBLES_EXPIRE_DATE": "Lejár ekkor: {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Exkluzív Nitro-tartalom",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Aktív Nitro-előfizetéssel használható.",
   "CUSTOM_COLOR_ARIA_LABEL": "Egyéni szín, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Egyedi színárnyalat {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Színátmenet",

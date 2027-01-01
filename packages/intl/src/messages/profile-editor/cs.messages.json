@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Získáno {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Zbývá už jen pár dní – přesně {days}",
+  "COLLECTIBLES_EXPIRE_DATE": "Konec platnosti {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Exkluzivně s Nitrem",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Připraveno k použití v rámci aktivního předplatného Nitra.",
   "CUSTOM_COLOR_ARIA_LABEL": "Vlastní barva, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Vlastní barevný přechod {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Barevný přechod",

@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Förvärvad {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} dagar kvar",
+  "COLLECTIBLES_EXPIRE_DATE": "Upphör {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Bara i Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Går att använda om du har en aktiv Nitro-prenumeration.",
   "CUSTOM_COLOR_ARIA_LABEL": "Personlig färg, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Anpassad färgövergång {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Toning",

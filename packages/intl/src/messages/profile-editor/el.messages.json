@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Αποκτήθηκε {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} μέρες ακόμη",
+  "COLLECTIBLES_EXPIRE_DATE": "Λήγει {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Αποκλειστικό Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Διαθέσιμο για χρήση με μία ενεργή συνδρομή Nitro.",
   "CUSTOM_COLOR_ARIA_LABEL": "Προσαρμοσμένο χρώμα, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Προσαρμοσμένο χρώμα διαβάθμισης {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Διαβάθμιση",

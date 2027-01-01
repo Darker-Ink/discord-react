@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Đã nhận vào {date}",
+  "COLLECTIBLES_DAYS_LEFT": "{days} ngày còn lại",
+  "COLLECTIBLES_EXPIRE_DATE": "Hết hạn ngày {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Chỉ dành cho Nitro",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Có thể sử dụng sau khi đã kích hoạt đăng ký Nitro.",
   "CUSTOM_COLOR_ARIA_LABEL": "Tùy chỉnh màu, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Tùy chỉnh màu chuyển sắc {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Chuyển Màu",

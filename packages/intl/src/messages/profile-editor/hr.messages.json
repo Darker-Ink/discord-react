@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "Stečeno na dan {date}",
+  "COLLECTIBLES_DAYS_LEFT": "Preostali broj dana: {days}",
+  "COLLECTIBLES_EXPIRE_DATE": "Istječe {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro ekskluziva",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Raspoloživo uz aktivnu pretplatu na Nitro.",
   "CUSTOM_COLOR_ARIA_LABEL": "Prilagođena boja, {color}",
   "CUSTOM_GRADIENT_NUMBERED": "Prilagođena boja gradijenta {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "Gradijent",

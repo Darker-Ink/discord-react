@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "於 {date} 獲得",
+  "COLLECTIBLES_DAYS_LEFT": "剩下 {days} 天",
+  "COLLECTIBLES_EXPIRE_DATE": "到期日 {date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro 訂閱專屬內容",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "Nitro 訂閱生效即可使用。",
   "CUSTOM_COLOR_ARIA_LABEL": "自訂顏色 {color}",
   "CUSTOM_GRADIENT_NUMBERED": "自訂漸層顏色 {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "漸層",

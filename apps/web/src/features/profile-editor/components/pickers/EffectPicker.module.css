@@ -8,9 +8,10 @@
 }
 
 .preview {
+  display: flex;
   flex-direction: column;
+  gap: var(--space-12);
   align-items: center;
-  justify-content: flex-start;
   width: min-content;
   min-height: 560px;
   margin: 6.5px 3px 0 2px;

@@ -1,5 +1,9 @@
 {
+  "COLLECTIBLES_ACQUIRED_DATE": "已获取 {date}",
+  "COLLECTIBLES_DAYS_LEFT": "最后 {days} 天",
+  "COLLECTIBLES_EXPIRE_DATE": "到期时间：{date}",
   "COLLECTIBLES_NITRO_EXCLUSIVE": "Nitro 专属",
+  "COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION": "拥有已激活的 Nitro 订阅即可使用。",
   "CUSTOM_COLOR_ARIA_LABEL": "自定义颜色，{color}",
   "CUSTOM_GRADIENT_NUMBERED": "自定义渐变颜色 {number}",
   "DISPLAY_NAME_EFFECT_GRADIENT": "渐变",

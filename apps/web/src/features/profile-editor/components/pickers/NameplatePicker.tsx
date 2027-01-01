@@ -8,6 +8,7 @@ import { usePicker, type Picker } from '@/features/profile-editor/hooks/usePicke
 import { NameplateRow } from '@/features/profile-form/components/NameplateRow';
 import { getShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { NitroLock } from './NitroLock';
+import { PickedDetails } from './PickedDetails';
 import { PickerModal, type PickerProps } from './PickerModal';
 import { NoneTile } from './PickerTile';
 import styles from './NameplatePicker.module.css';
@@ -92,13 +93,17 @@ export const NameplatePicker = ({ guildId, ...modal }: PickerProps) => {
       </ScrollerNone>
 
       <div className={styles.preview}>
-        <div className={styles.rows}>
-          <EmptyRow />
-          <EmptyRow />
-          <NameplateRow shown={getShownProfile(form)} />
-          <EmptyRow />
-          <EmptyRow />
+        <div className={styles.box}>
+          <div className={styles.rows}>
+            <EmptyRow />
+            <EmptyRow />
+            <NameplateRow shown={getShownProfile(form)} />
+            <EmptyRow />
+            <EmptyRow />
+          </div>
         </div>
+
+        <PickedDetails picker={picker} />
       </div>
     </PickerModal>
   );

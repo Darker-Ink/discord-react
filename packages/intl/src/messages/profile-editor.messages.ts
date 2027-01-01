@@ -3,7 +3,11 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './profile-editor' };
 
 export default defineMessages({
+  COLLECTIBLES_ACQUIRED_DATE: 'Acquired {date}',
+  COLLECTIBLES_DAYS_LEFT: '{days} days left',
+  COLLECTIBLES_EXPIRE_DATE: 'Expires {date}',
   COLLECTIBLES_NITRO_EXCLUSIVE: 'Nitro exclusive',
+  COLLECTIBLES_NITRO_EXCLUSIVE_DESCRIPTION: 'Available to use with an active Nitro subscription.',
   CUSTOM_COLOR_ARIA_LABEL: 'Custom color, {color}',
   CUSTOM_GRADIENT_NUMBERED: 'Custom Gradient Color {number}',
   DISPLAY_NAME_EFFECT_GRADIENT: 'Gradient',
