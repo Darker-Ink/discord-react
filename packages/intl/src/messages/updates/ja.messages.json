@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "アップデートをダウンロードしています",
+  "UPDATE_DOWNLOADED": "アップデートの準備完了!",
+  "UPDATE_DURING_CALL_BODY": "ボイスチャンネルにてDiscordをアップデートすると、一時的に退出します。いずれにせよアップデートをするつもりかと思いますが、一応ご注意ください。",
+  "UPDATE_DURING_CALL_CONTINUE": "とにかくアップデートする！",
+  "UPDATE_DURING_CALL_TITLE": "ボイスから一時的に退出しますか？"
+}

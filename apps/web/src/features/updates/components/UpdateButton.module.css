@@ -1,0 +1,19 @@
+.ready,
+.downloading {
+  color: var(--green-360);
+}
+
+.downloading {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: none;
+  }
+}

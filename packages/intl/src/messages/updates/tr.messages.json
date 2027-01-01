@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Güncellemeler İndiriliyor",
+  "UPDATE_DOWNLOADED": "Güncelleme Hazır!",
+  "UPDATE_DURING_CALL_BODY": "Bir ses kanalındayken Discord'u güncelleştirmek, kısa bir süreliğine ayrılmana sebep olur. Yine de güncelleştirirsin muhtemelen ama işte, biz uyaralım.",
+  "UPDATE_DURING_CALL_CONTINUE": "Yine de güncelleştir!",
+  "UPDATE_DURING_CALL_TITLE": "Sesten kısa bir süreliğine ayrılmak istiyor musun?"
+}

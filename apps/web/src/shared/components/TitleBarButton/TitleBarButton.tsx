@@ -16,6 +16,11 @@ interface TitleBarButtonProps {
 
   /** A red dot, for something the user should look at. */
   hasBadge?: boolean;
+
+  isDisabled?: boolean;
+
+  /** For the icon, which goes with the button's state otherwise. */
+  iconClassName?: string;
 }
 
 const Badged = ({ children }: { children: ReactNode }) => (
@@ -35,16 +40,19 @@ export const TitleBarButton = ({
   ref,
   isSelected = false,
   hasBadge = false,
+  isDisabled = false,
+  iconClassName,
 }: TitleBarButtonProps) => {
-  const icon = <Icon size="sm" color="currentColor" />;
+  const icon = <Icon size="sm" color="currentColor" className={iconClassName} />;
 
   return (
     <Tooltip text={label} position="bottom" ariaHidden>
       <Clickable
         innerRef={ref}
-        className={clsx(styles.button, isSelected && styles.selected)}
+        className={clsx(styles.button, isSelected && styles.selected, isDisabled && styles.disabled)}
         aria-label={label}
-        onClick={onClick}
+        aria-disabled={isDisabled}
+        onClick={isDisabled ? undefined : onClick}
       >
         {hasBadge ? <Badged>{icon}</Badged> : icon}
       </Clickable>

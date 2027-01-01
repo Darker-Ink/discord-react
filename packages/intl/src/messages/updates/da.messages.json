@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Downloader opdatering",
+  "UPDATE_DOWNLOADED": "Opdatering er klar.",
+  "UPDATE_DURING_CALL_BODY": "Opdatering af Discord mens du sidder i en talekanal, vil vippe dig ud for en kort periode. Vi ved da godt, at du er bedøvende ligeglad og sandsynligvis opdaterer alligevel, men vi ville da lige være flinke og advare dig.",
+  "UPDATE_DURING_CALL_CONTINUE": "Opdater alligevel!",
+  "UPDATE_DURING_CALL_TITLE": "Forlad talekanalen for en kort stund?"
+}

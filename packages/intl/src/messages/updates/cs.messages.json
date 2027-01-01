@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Stahování aktualizace",
+  "UPDATE_DOWNLOADED": "Aktualizace je připravena!",
+  "UPDATE_DURING_CALL_BODY": "Jen jsme ti chtěli připomenout, že pokud jsi právě v hlasovém kanálu a rozhodneš se aktualizovat Discord, tak kanál na chvíli opustíš. Opravdu chceš provést aktualizaci?",
+  "UPDATE_DURING_CALL_CONTINUE": "Chci aktualizovat!",
+  "UPDATE_DURING_CALL_TITLE": "Chceš na chvíli opustit hlasový kanál?"
+}

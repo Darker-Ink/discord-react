@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "अपडेट डाउनलोड हो रहा है",
+  "UPDATE_DOWNLOADED": "अपडेट तैयार है!",
+  "UPDATE_DURING_CALL_BODY": "वॉइस चैनल में रहते हुए Discord को अपडेट करने से आपको जल्दी से बाहर कर देगा. आप अपडेट तो करेंगे ही, पर फिर भी बस आपको वॉर्निंग दे रहे हैं.",
+  "UPDATE_DURING_CALL_CONTINUE": "फिर भी अपडेट करें!",
+  "UPDATE_DURING_CALL_TITLE": "जल्दी से अपनी वॉइस छोड़ दें?"
+}

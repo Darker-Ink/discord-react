@@ -7,6 +7,7 @@ import { getCommit } from './build/commit.ts';
 import { clientProperties } from './build/clientProperties/index.ts';
 import { fastConnect } from './build/fastConnect.ts';
 import { siteHeaders } from './build/siteHeaders.ts';
+import { version } from './build/version.ts';
 
 /** Before it's minified, in bytes. */
 const MAX_CHUNK_SIZE = 1_500_000;
@@ -14,11 +15,13 @@ const MAX_CHUNK_SIZE = 1_500_000;
 /** `vite build --mode site`, for client.discord-mana.dev. */
 const SITE = 'site';
 
+const commit = getCommit();
+
 const LANGUAGE = '\0virtual:intl/';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [intl(), react(), clientProperties(), fastConnect(), mode === SITE && siteHeaders()],
-  define: { 'import.meta.env.COMMIT': JSON.stringify(getCommit()) },
+  plugins: [intl(), react(), clientProperties(), fastConnect(), mode === SITE && [siteHeaders(), version(commit)]],
+  define: { 'import.meta.env.COMMIT': JSON.stringify(commit) },
   resolve: { tsconfigPaths: true },
   css: { modules: { generateScopedName: createClassNames() } },
 

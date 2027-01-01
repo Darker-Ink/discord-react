@@ -19,6 +19,8 @@ const getHeaders = (scriptHashes: string[]): Record<string, Record<string, strin
 
   // Their names change with what's in them. Cloudflare has browsers check everything else each time.
   '/assets/*': { 'Cache-Control': `public, max-age=${YEAR}, immutable` },
+
+  '/version.json': { 'Cache-Control': 'no-store' },
 });
 
 const hash = (script: string) => `sha256-${createHash('sha256').update(script).digest('base64')}`;

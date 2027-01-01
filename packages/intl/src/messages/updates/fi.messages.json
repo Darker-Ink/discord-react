@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Ladataan päivitystä",
+  "UPDATE_DOWNLOADED": "Päivitys valmiina",
+  "UPDATE_DURING_CALL_BODY": "Jos päivität Discordin samaan aikaan, kun olet puhekanavalla, sinut poistetaan hetkeksi kanavalta. Tämä on vain varoitus, sillä haluat todennäköisesti tehdä päivityksen heti.",
+  "UPDATE_DURING_CALL_CONTINUE": "Päivitä silti.",
+  "UPDATE_DURING_CALL_TITLE": "Poistutaanko puhekeskustelusta hetkeksi?"
+}

@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Update wird heruntergeladen",
+  "UPDATE_DOWNLOADED": "Update heruntergeladen!",
+  "UPDATE_DURING_CALL_BODY": "Wenn du Discord aktualisierst, während du in einem Sprachkanal bist, wird die Verbindung kurzzeitig getrennt. Discord wird höchstwahrscheinlich trotzdem aktualisiert, aber wir wollten dich kurz vorwarnen.",
+  "UPDATE_DURING_CALL_CONTINUE": "Trotzdem aktualisieren!",
+  "UPDATE_DURING_CALL_TITLE": "Sprachkanal kurzzeitig verlassen?"
+}

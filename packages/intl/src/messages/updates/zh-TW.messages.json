@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "正在下載更新",
+  "UPDATE_DOWNLOADED": "已準備更新！",
+  "UPDATE_DURING_CALL_BODY": "當您在語音頻道中時更新 Discord 會導致您暫時退出。無論如何您可能都需要更新，只是事先通知您一下。",
+  "UPDATE_DURING_CALL_CONTINUE": "開始更新！",
+  "UPDATE_DURING_CALL_TITLE": "暫時退出語音？"
+}

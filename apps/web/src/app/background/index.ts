@@ -3,6 +3,7 @@ import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/feature
 import { startPopoutWindows } from '@/features/popout-windows';
 import { startSoundboard } from '@/features/soundboard';
 import { startStageMusic } from '@/features/stages';
+import { startUpdates } from '@/features/updates';
 import { startWatchingDeniedDevices } from '@/features/voice';
 import { client } from '@/shared/lib/client';
 import { startKeepingOnTop } from './keepOnTop';
@@ -20,6 +21,7 @@ export const startBackground = () => {
   // Reminders only fire once they're known, and menus show what's bookmarked.
   client.subscribe('READY', () => void client.inbox.loadSaved());
 
+  startUpdates();
   startReloadingAfterUpdates();
   startSavingBeforeClose();
   startAwayReports();

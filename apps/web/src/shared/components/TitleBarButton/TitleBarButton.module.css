@@ -8,18 +8,23 @@
   cursor: pointer;
 }
 
-.button:hover {
+.button:not(.disabled):hover {
   background: var(--interactive-background-hover);
   color: var(--interactive-icon-hover);
 }
 
 .button.selected,
-.button:active {
+.button:not(.disabled):active {
   color: var(--interactive-icon-active);
 }
 
-.button:active {
+.button:not(.disabled):active {
   background: var(--interactive-background-active);
+}
+
+.button.disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .badged {

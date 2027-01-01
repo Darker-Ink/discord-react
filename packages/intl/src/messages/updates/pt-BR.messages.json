@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Baixando atualização",
+  "UPDATE_DOWNLOADED": "Atualização pronta!",
+  "UPDATE_DURING_CALL_BODY": "Ao atualizar o Discord enquanto está em um canal de voz, você sairá dele brevemente. Você provavelmente vai atualizar mesmo assim, mas estamos avisando só para você saber.",
+  "UPDATE_DURING_CALL_CONTINUE": "Atualizar mesmo assim!",
+  "UPDATE_DURING_CALL_TITLE": "Sair temporariamente do canal de voz?"
+}

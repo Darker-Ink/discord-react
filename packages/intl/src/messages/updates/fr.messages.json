@@ -1,0 +1,7 @@
+{
+  "UPDATE_AVAILABLE": "Téléchargement de la mise à jour",
+  "UPDATE_DOWNLOADED": "Mise à jour prête !",
+  "UPDATE_DURING_CALL_BODY": "Mettre à jour Discord pendant que tu es dans un salon vocal actuel te le fera quitter brièvement. Tu vas probablement quand même faire la mise à jour, mais bon, on te prévient au cas où.",
+  "UPDATE_DURING_CALL_CONTINUE": "Mettre à jour quand même !",
+  "UPDATE_DURING_CALL_TITLE": "Quitter le salon vocal brièvement ?"
+}
