@@ -1,0 +1,17 @@
+.wrapper {
+  position: relative;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: calc(var(--space-md) - var(--space-xs) + 4px);
+  padding-block-start: calc(var(--space-md) - var(--space-xs) - 2px);
+  border-block-end: 1px solid var(--border-muted);
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+}

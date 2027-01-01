@@ -11,6 +11,16 @@ export default defineMessages({
   // Discord's own, which the translations don't have.
   CALL_UNAVAILABLE: 'Call Unavailable',
   INCOMING_CALL_ELLIPSIS: 'Incoming Call...',
+  CONNECTION_STATUS_CHECKING_ROUTE: 'Checking Route',
+  CONNECTION_STATUS_DTLS_CONNECTING: 'DTLS Connecting',
+  CONNECTION_STATUS_NO_ROUTE_FOUND: 'No Route',
+  DEFAULT_DEVICE_SYSTEM: 'System Default',
+  DEFAULT_DEVICE_WINDOWS: 'Windows Default',
+  PUSH_TO_TALK_ACTIVE: 'Push-to-Talk ({keybind}) Active',
+  RTC_CONNECTION_STATE_CHECKING_ROUTE:
+    'Shields Up! Discord has established a secure connection to your real-time communication server and is attempting to send data.\nIf your browser connection is stuck in this step, check out [this swanky article]({url}) to help resolve the problem.',
+  RTC_CONNECTION_STATE_SENDING:
+    'Locked and loaded! Discord has established a secure connection to your real-time communication server and is\nattempting to send data.',
 
   // Our own settings.
   CLIENT_SETTING_ASK_BEFORE_LEAVING: 'Ask before opening links to websites I don’t trust yet',

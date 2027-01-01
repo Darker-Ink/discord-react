@@ -96,6 +96,9 @@ export interface VoiceSettings {
   /** In decibels, from -100 to 0. What's louder is sent. */
   threshold: number;
 
+  /** All of them have to be held, like `['ControlLeft', 'KeyV']`. They're codes of keyboard events. Empty without any. */
+  pushToTalkKeys: string[];
+
   /** How long the user is still heard after they let go of the key, in milliseconds. */
   releaseDelay: number;
 
@@ -108,6 +111,9 @@ export interface VoiceSettings {
 
   outputDeviceId: string | null;
   cameraDeviceId: string | null;
+
+  /** In percent, 100 at most. How loud others hear the user. */
+  inputVolume: number;
 
   /** In percent. Browsers can't play louder than 100. */
   outputVolume: number;

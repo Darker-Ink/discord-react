@@ -1,4 +1,4 @@
-import type { SoundMeter, SoundPlayer } from './types';
+import type { SoundGain, SoundMeter, SoundPlayer } from './types';
 
 /** Of the frequencies that a meter looks at. Small is quick enough to follow someone who speaks. */
 const METER_SIZE = 512;
@@ -43,6 +43,27 @@ export const createSound = () => {
         },
 
         destroy: () => source.disconnect(),
+      };
+    },
+
+    createGain: (track: MediaStreamTrack): SoundGain => {
+      const source = getContext().createMediaStreamSource(new MediaStream([track]));
+      const gain = getContext().createGain();
+      const output = getContext().createMediaStreamDestination();
+
+      source.connect(gain).connect(output);
+
+      return {
+        track: output.stream.getAudioTracks()[0],
+
+        setVolume: (volume) => {
+          gain.gain.value = volume;
+        },
+
+        destroy: () => {
+          source.disconnect();
+          gain.disconnect();
+        },
       };
     },
 

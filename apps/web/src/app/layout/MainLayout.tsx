@@ -5,14 +5,18 @@ import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
 import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
+import { VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { LayoutGrid } from './LayoutGrid';
 import styles from './MainLayout.module.css';
 import { SidebarResizer } from './SidebarResizer';
 import { TitleBar } from './TitleBar';
+import { usePanelsHeight } from './usePanelsHeight';
 
 export const MainLayout = ({ children }: { children: ReactNode }) => {
   const { guildId } = useCurrentRoute();
+
+  const panelsRef = usePanelsHeight();
 
   useQuickSwitcherShortcut();
 
@@ -29,7 +33,8 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
         <SidebarResizer />
       </div>
 
-      <div className={styles.panels}>
+      <div ref={panelsRef} className={styles.panels}>
+        <VoicePanel />
         <AccountPanel />
       </div>
 

@@ -17,6 +17,7 @@ export interface VoiceSettingsState {
 export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
   inputMode: 'voice-activity',
   threshold: -60,
+  pushToTalkKeys: [],
   releaseDelay: 20,
   echoCancellation: true,
   noiseSuppression: true,
@@ -24,6 +25,7 @@ export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
   inputDeviceId: null,
   outputDeviceId: null,
   cameraDeviceId: null,
+  inputVolume: 100,
   outputVolume: 100,
 };
 

@@ -103,6 +103,11 @@ export const createVoiceDeviceActions = (
     /** While the user holds or lets go of their key. */
     setPushToTalkActive: (isActive: boolean) => session?.microphone.setKeyHeld(isActive),
 
+    /**
+     * Says how loud the user's microphone is in a call, in decibels from -100 to 0. Returns a function that stops it.
+     */
+    watchMicrophone: (onLevel: (level: number) => void) => session?.microphone.watchLevel(onLevel) ?? (() => undefined),
+
     /** Opens the microphone outside of a call, and plays it back. `onLevel` gets decibels from -100 to 0. */
     testMicrophone: async (onLevel: (level: number) => void): Promise<MicrophoneTest | null> => {
       if (!session) {

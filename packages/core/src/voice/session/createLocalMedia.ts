@@ -94,6 +94,10 @@ export const createLocalMedia = ({ dispatcher, stores, permissions }: ActionCont
       microphone.updateMode();
     }
 
+    if (settings.inputVolume !== old.inputVolume) {
+      microphone.updateVolume();
+    }
+
     if (settings.cameraDeviceId !== old.cameraDeviceId && isCameraActive) {
       void camera.start();
     }

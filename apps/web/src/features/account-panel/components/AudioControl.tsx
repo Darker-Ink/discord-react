@@ -1,53 +1,93 @@
 import clsx from 'clsx';
-import { ChevronSmallDownIcon, LottieIcon, type LottieIconHandle } from 'discord-mana';
-import { useEffect, useRef } from 'react';
-import type { MICROPHONE } from '@/features/account-panel/lib/audioAnimations';
+import { ChevronSmallDownIcon, ChevronSmallUpIcon, Popout, type MenuIconComponent } from 'discord-mana';
+import { useRef, type ComponentProps, type ReactNode } from 'react';
+import { PanelButton } from '@/shared/components/PanelButton';
+import { useToggleIcon } from '@/shared/hooks/useAnimatedIcon';
+import type { ToggleAnimation } from '@/shared/lib/iconAnimations';
 import styles from './AudioControl.module.css';
-import { PanelButton } from './PanelButton';
+
+type ButtonTooltip = ComponentProps<typeof PanelButton>['tooltip'];
 
 interface AudioControlProps {
-  animation: typeof MICROPHONE;
+  animation: ToggleAnimation;
   isOff: boolean;
   label: string;
+  tooltip: ButtonTooltip;
+
+  /** In place of the animated icon, when someone else turned it off. */
+  lockedIcon?: MenuIconComponent;
+
   optionsLabel: string;
+  optionsTooltip?: ButtonTooltip;
   onToggle: () => void;
+  renderOptions: (props: { onClose: () => void }) => ReactNode;
+
+  /** Over the corner of the icon. */
+  children?: ReactNode;
 }
 
-/** Turns the microphone or the sound off. The arrow next to it doesn't do anything yet. */
-export const AudioControl = ({ animation, isOff, label, optionsLabel, onToggle }: AudioControlProps) => {
-  const iconRef = useRef<LottieIconHandle>(null);
-  const wasOffRef = useRef(isOff);
-  const hoverMarker = isOff ? 'hoverOff' : 'hoverOn';
-
-  useEffect(() => {
-    if (wasOffRef.current !== isOff) {
-      wasOffRef.current = isOff;
-      iconRef.current?.play(isOff ? 'turnOff' : 'turnOn');
-    }
-  }, [isOff]);
+/** Turns the microphone or the sound off. The arrow next to it, or a right click, opens its options. */
+export const AudioControl = ({
+  animation,
+  isOff,
+  label,
+  tooltip,
+  lockedIcon: LockedIcon,
+  optionsLabel,
+  optionsTooltip,
+  onToggle,
+  renderOptions,
+  children,
+}: AudioControlProps) => {
+  const controlRef = useRef<HTMLDivElement>(null);
+  const { icon, hoverProps } = useToggleIcon(animation, !isOff, { className: styles.icon });
 
   return (
-    <div className={clsx(styles.control, isOff && styles.off)}>
-      <PanelButton
-        className={styles.toggle}
-        label={label}
-        aria-pressed={isOff}
-        onClick={onToggle}
-        onMouseEnter={() => iconRef.current?.play(hoverMarker)}
-        onMouseLeave={() => iconRef.current?.stopIfPlaying(hoverMarker)}
-      >
-        <LottieIcon
-          ref={iconRef}
-          animationData={animation.load}
-          markers={animation.markers}
-          initialMarker={isOff ? 'turnOn' : 'turnOff'}
-          className={styles.icon}
-        />
-      </PanelButton>
+    <Popout
+      targetElementRef={controlRef}
+      position="top"
+      align="left"
+      spacing={4}
+      animation={Popout.Animation.FADE}
+      renderPopout={({ closePopout }) => renderOptions({ onClose: closePopout })}
+    >
+      {({ onClick: openOptions, ...popoutProps }, { isShown }) => {
+        const Chevron = isShown ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
-      <PanelButton className={styles.options} label={optionsLabel}>
-        <ChevronSmallDownIcon size="xs" color="currentColor" className={styles.icon} />
-      </PanelButton>
-    </div>
+        return (
+          <div ref={controlRef} className={clsx(styles.control, isOff && styles.off, isShown && styles.open)}>
+            <PanelButton
+              className={styles.toggle}
+              label={label}
+              tooltip={tooltip}
+              role="switch"
+              aria-checked={isOff}
+              onClick={onToggle}
+              onContextMenu={openOptions}
+              {...hoverProps}
+            >
+              {LockedIcon ? (
+                <LockedIcon className={styles.icon} size="custom" width={20} height={20} color="currentColor" />
+              ) : (
+                icon
+              )}
+
+              {children}
+            </PanelButton>
+
+            <PanelButton
+              {...popoutProps}
+              className={styles.options}
+              label={optionsLabel}
+              tooltip={{ shouldShow: !isShown, ...optionsTooltip }}
+              onClick={openOptions}
+              onContextMenu={openOptions}
+            >
+              <Chevron size="xs" color="currentColor" className={styles.icon} />
+            </PanelButton>
+          </div>
+        );
+      }}
+    </Popout>
   );
 };

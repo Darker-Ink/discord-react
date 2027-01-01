@@ -1,0 +1,23 @@
+.graph {
+  margin-block-end: var(--space-16);
+  padding-block-end: 2px;
+  background: var(--background-base-lower);
+}
+
+.graph svg {
+  display: block;
+}
+
+.grid {
+  stroke: var(--border-subtle);
+}
+
+.label {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.line {
+  fill: none;
+  stroke: var(--brand-500);
+}

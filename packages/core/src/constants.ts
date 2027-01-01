@@ -1976,6 +1976,8 @@ export const HelpArticle = {
   Timeouts: '4413305239191',
   TwoFactor: '219576828',
   Verification: '6181726888215',
+  VoiceConnection: '115001310031',
+  VoiceTroubleshooting: '360045138471',
   Wishlists: '4403147417623#h_01K6DY1CJBBQHBFPETCDTJH',
 } as const;
 

@@ -25,6 +25,16 @@ export interface SoundMeter {
   destroy: () => void;
 }
 
+/** A quieter copy of a sound. */
+export interface SoundGain {
+  track: MediaStreamTrack;
+
+  /** From 0 to 1. */
+  setVolume: (volume: number) => void;
+
+  destroy: () => void;
+}
+
 export type VoiceDeviceKind = 'input' | 'output' | 'camera';
 
 export interface VoiceDevice {
@@ -74,6 +84,7 @@ export interface VoiceBrowser {
   createPlayer: (track: MediaStreamTrack, onBlocked: () => void) => SoundPlayer;
 
   createMeter: (track: MediaStreamTrack) => SoundMeter;
+  createGain: (track: MediaStreamTrack) => SoundGain;
 
   /** Call it in a click when the browser didn't allow sound before. */
   allowSound: () => Promise<void>;

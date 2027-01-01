@@ -4,6 +4,7 @@
 }
 
 .control .toggle {
+  position: relative;
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
@@ -28,6 +29,16 @@
 
 .control.off:hover > :hover {
   background: var(--opacity-red-24);
+}
+
+/* The menu is open. */
+.control.open > * {
+  background: var(--background-mod-muted);
+}
+
+.control.open > :is(:hover, .options) {
+  background: var(--interactive-background-selected);
+  color: var(--interactive-text-hover);
 }
 
 .off .icon {

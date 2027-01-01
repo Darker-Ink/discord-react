@@ -1,0 +1,104 @@
+.info {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.quality {
+  flex: none;
+  margin-block-start: 6px;
+  margin-inline-end: var(--space-8);
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--background-mod-muted);
+  box-shadow: inset 0 0 0 1px var(--border-muted);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.quality > svg {
+  display: block;
+}
+
+.quality.fine {
+  background: var(--background-feedback-mod-positive);
+}
+
+.quality.average {
+  background: var(--background-feedback-mod-warning);
+}
+
+.quality.bad {
+  background: var(--background-feedback-mod-critical);
+}
+
+.lines {
+  flex: 1;
+  min-width: 0;
+  margin-block-start: -1px;
+  padding-block-end: 1px;
+  overflow: hidden;
+}
+
+/* The second text takes the place of the first one under the mouse. */
+.status {
+  position: relative;
+  height: 24px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.statusText,
+.hoverText {
+  padding-block-start: var(--space-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hoverText {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(107%);
+}
+
+:global(.full-motion) :is(.statusText, .hoverText) {
+  transition: 0.22s ease;
+  transition-property: transform, opacity;
+}
+
+.status:hover .statusText {
+  opacity: 0;
+  transform: translateY(-107%);
+}
+
+.status:hover .hoverText {
+  opacity: 1;
+  transform: none;
+}
+
+.good {
+  color: var(--text-feedback-positive);
+}
+
+.busy {
+  color: var(--text-feedback-warning);
+}
+
+.status.bad {
+  color: var(--text-feedback-critical);
+}
+
+.place {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--text-subtle);
+  text-decoration: none;
+}
+
+.place:hover {
+  text-decoration: underline;
+}

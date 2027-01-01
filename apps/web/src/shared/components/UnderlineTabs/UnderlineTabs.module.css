@@ -44,3 +44,15 @@
   background: var(--interactive-text-active);
   content: '';
 }
+
+.panels {
+  display: grid;
+}
+
+.panels > * {
+  grid-area: 1 / 1;
+}
+
+.hidden {
+  visibility: hidden;
+}

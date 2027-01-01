@@ -1,7 +1,16 @@
 import type { CaptureError, VoiceSettings } from '@core/types';
-import type { VoiceBrowser } from '@core/voice/browser';
+import type { SoundGain, SoundMeter, VoiceBrowser } from '@core/voice/browser';
 import { createCapture } from './createCapture';
 import { createVoiceActivity } from './createVoiceActivity';
+
+/** In percent. */
+const MAX_VOLUME = 100;
+
+/** In decibels. */
+const SILENCE = -100;
+
+/** How often someone who watches the microphone hears from it, in milliseconds. */
+const LEVEL_INTERVAL = 50;
 
 interface MicrophoneOptions {
   browser: VoiceBrowser;
@@ -29,6 +38,10 @@ export const getMicrophoneConstraints = async (browser: VoiceBrowser, settings: 
 export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, onError }: MicrophoneOptions) => {
   let track: MediaStreamTrack | null = null;
   let activity: ReturnType<typeof createVoiceActivity> | null = null;
+
+  /** Only there when the user doesn't want to be as loud as their microphone is. */
+  let gain: SoundGain | null = null;
+
   let isActive = false;
   let isMuted = false;
   let isHeard = false;
@@ -72,14 +85,33 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
     update();
   };
 
+  /** Returns the sound that others hear. */
+  const applyVolume = () => {
+    const volume = getSettings().inputVolume / MAX_VOLUME;
+
+    if (!track || volume === 1) {
+      gain?.destroy();
+      gain = null;
+
+      return track;
+    }
+
+    gain ??= browser.createGain(track);
+    gain.setVolume(volume);
+
+    return gain.track;
+  };
+
   const capture = createCapture({
     open: async () => browser.openMicrophone(await getMicrophoneConstraints(browser, getSettings())),
     onError,
 
     onTrack: (next) => {
       track = next;
+      gain?.destroy();
+      gain = null;
       startActivity();
-      onTrack(next);
+      onTrack(applyVolume());
     },
   });
 
@@ -107,6 +139,28 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
     },
 
     updateMode: startActivity,
+    updateVolume: () => onTrack(applyVolume()),
+
+    /** Says how loud the microphone is while it's open, in decibels from -100 to 0. */
+    watchLevel: (onLevel: (level: number) => void) => {
+      let meter: SoundMeter | null = null;
+      let measured: MediaStreamTrack | null = null;
+
+      const timer = setInterval(() => {
+        if (measured !== track) {
+          measured = track;
+          meter?.destroy();
+          meter = track && browser.createMeter(track);
+        }
+
+        onLevel(Math.max(meter?.getPeak() ?? SILENCE, SILENCE));
+      }, LEVEL_INTERVAL);
+
+      return () => {
+        clearInterval(timer);
+        meter?.destroy();
+      };
+    },
 
     setMuted: (next: boolean) => {
       isMuted = next;
