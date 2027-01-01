@@ -16,6 +16,7 @@ import { parseArgs, promisify } from 'node:util';
 import { brotliCompress, constants } from 'node:zlib';
 import { listFiles } from './listFiles.ts';
 import { runParallel } from './runParallel.ts';
+import { loadSigningKey } from './signingKey.ts';
 import { createFolderStore, r2Store } from './stores.ts';
 
 const compress = promisify(brotliCompress);
@@ -65,11 +66,7 @@ const historyKey = `updates/${channel}/history.json`;
 
 const loadKey = async () => {
   if (!local) {
-    return createPrivateKey({
-      key: Buffer.from(process.env.UPDATE_SIGNING_KEY ?? '', 'base64'),
-      type: 'pkcs8',
-      format: 'der',
-    });
+    return loadSigningKey();
   }
 
   const file = path.join(local, 'test-key.txt');

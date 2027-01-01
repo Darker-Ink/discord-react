@@ -1,0 +1,38 @@
+# Checks that the key for the desktop app's updates fits the public one in the app. It releases nothing.
+name: Signing key
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - packages/updates/src/publicKey.ts
+      - apps/worker/scripts/signingKey.ts
+      - .github/workflows/signing-key.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Not from other branches, and not in forks.
+    if: github.repository == 'Darker-Ink/inkcord' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Sign and check something
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: node apps/worker/scripts/checkKey.ts
