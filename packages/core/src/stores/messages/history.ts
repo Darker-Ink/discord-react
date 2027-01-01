@@ -62,7 +62,7 @@ export const EMPTY_HISTORY: History = {
   isLoaded: false,
   ephemeral: [],
   arrived: [],
-  isAtBottom: true,
+  isAtBottom: false,
 };
 
 const isUnsent = ({ sendState }: Message) => sendState !== undefined;

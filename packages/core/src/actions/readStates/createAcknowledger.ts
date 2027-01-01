@@ -156,7 +156,9 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
   const readIfSeen = (channelId: string) => {
     const channel = getChannel(channelId);
 
-    if (!channel || !unreads.isBeingRead(channelId, stores.messages.getState().histories[channelId])) {
+    const history = stores.messages.getState().histories[channelId];
+
+    if (!channel || !unreads.isBeingRead(channelId, history, getReadState(channelId))) {
       return;
     }
 
@@ -202,6 +204,7 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
   });
 
   dispatcher.subscribe('WINDOW_FOCUS_CHANGE', readOpen);
+  dispatcher.subscribe('CHANNEL_COVER_CHANGE', ({ channelId }) => readIfSeen(channelId));
   dispatcher.subscribe('MESSAGES_LOADED', ({ channelId }) => readIfSeen(channelId));
   dispatcher.subscribe('MESSAGES_SCROLL', ({ channelId }) => readIfSeen(channelId));
   dispatcher.subscribe('THREAD_LIST_SYNC', readOpen);

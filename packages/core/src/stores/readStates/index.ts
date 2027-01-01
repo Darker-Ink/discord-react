@@ -144,7 +144,7 @@ export const createReadStatesStore = (
       return;
     }
 
-    if (unreads.isBeingRead(channelId, getHistory(channelId))) {
+    if (unreads.isBeingRead(channelId, getHistory(channelId), known)) {
       markRead(channelId, id, { keepsMarker: true });
 
       return;

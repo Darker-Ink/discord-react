@@ -10,11 +10,14 @@ export interface ViewsState {
 
   /** Open channels that the user marked as unread. They stay unread until the user leaves or reads them on purpose. */
   keptUnreadIds: string[];
+
+  /** Open channels with something over their messages, like a call in full size. */
+  coveredIds: string[];
 }
 
 const without = (ids: string[], id: string) => (ids.includes(id) ? ids.filter((other) => other !== id) : ids);
 
-const NOTHING_OPEN: Pick<ViewsState, 'openIds' | 'keptUnreadIds'> = { openIds: [], keptUnreadIds: [] };
+const NOTHING_OPEN: Omit<ViewsState, 'isFocused'> = { openIds: [], keptUnreadIds: [], coveredIds: [] };
 
 export const createViewsStore = createEventStore<ViewsState>({
   initialState: { isFocused: false, ...NOTHING_OPEN },
@@ -26,6 +29,10 @@ export const createViewsStore = createEventStore<ViewsState>({
     CHANNEL_CLOSE: ({ openIds, keptUnreadIds }, { channelId }) => ({
       openIds: without(openIds, channelId),
       keptUnreadIds: without(keptUnreadIds, channelId),
+    }),
+
+    CHANNEL_COVER_CHANGE: ({ coveredIds }, { channelId, isCovered }) => ({
+      coveredIds: isCovered ? [...without(coveredIds, channelId), channelId] : without(coveredIds, channelId),
     }),
 
     MESSAGE_ACK: (state, { channel_id: channelId, manual }) => {

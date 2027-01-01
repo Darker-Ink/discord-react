@@ -55,6 +55,9 @@ export interface UnreadClientEvents {
 
   CHANNEL_CLOSE: { channelId: string };
 
+  /** Something lies over the messages of an open channel, like a call in full size. */
+  CHANNEL_COVER_CHANGE: { channelId: string; isCovered: boolean };
+
   /** Read up to these messages, in this client. For other clients it's `MESSAGE_ACK`. */
   CHANNELS_READ: { reads: ChannelRead[] };
 

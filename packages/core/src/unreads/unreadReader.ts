@@ -18,6 +18,7 @@ import type { ChannelsState } from '@core/stores/channels';
 import type { CurrentUserState } from '@core/stores/currentUser';
 import type { GuildsState } from '@core/stores/guilds';
 import type { GuildSettingsState } from '@core/stores/guildSettings';
+import type { IdleState } from '@core/stores/idle';
 import type { History } from '@core/stores/messages';
 import type { UserSettingsState } from '@core/stores/userSettings';
 import type { ViewsState } from '@core/stores/views';
@@ -47,6 +48,7 @@ interface UsedStores {
   guildSettings: StoreApi<GuildSettingsState>;
   userSettings: StoreApi<UserSettingsState>;
   views: StoreApi<ViewsState>;
+  idle: StoreApi<IdleState>;
 }
 
 export type UnreadReader = ReturnType<typeof createUnreadReader>;
@@ -61,7 +63,7 @@ const NOTHING_UNREAD: ChannelUnread = {
 
 /** Knows the rules for what's unread. It answers from what's in the stores when it's asked. */
 export const createUnreadReader = (
-  { currentUser, guilds, channels, guildSettings, userSettings, views }: UsedStores,
+  { currentUser, guilds, channels, guildSettings, userSettings, views, idle }: UsedStores,
   permissions: PermissionReader,
 ) => {
   const getGuild = ({ guild_id: guildId }: Channel) => guilds.getState().guilds[guildId ?? ''];
@@ -183,18 +185,38 @@ export const createUnreadReader = (
     canTrack,
 
     /** Whether the user is looking at the newest message, so that it's read as soon as it's there. */
-    isBeingRead: (channelId: string, history: History | undefined) => {
-      const { isFocused, openIds, keptUnreadIds } = views.getState();
+    isBeingRead: (channelId: string, history: History | undefined, readState?: ReadState) => {
+      const { isFocused, openIds, keptUnreadIds, coveredIds } = views.getState();
       const channel = channels.getState().channels[channelId];
+
+      // Nobody is there to read it, even with the window in front.
+      if (idle.getState().idleSince !== null) {
+        return false;
+      }
 
       if (!channel || !isFocused || !openIds.includes(channelId) || keptUnreadIds.includes(channelId)) {
         return false;
       }
 
-      const isAtEnd = history?.isLoaded && !history.isLoading && history.isAtBottom && !history.hasMoreAfter;
+      if (!canTrack(channel)) {
+        return false;
+      }
 
       // There's nothing to scroll to in a forum.
-      return canTrack(channel) && (isForum(channel) || isAtEnd === true);
+      if (isForum(channel)) {
+        return true;
+      }
+
+      if (!history?.isLoaded || history.isLoading || coveredIds.includes(channelId)) {
+        return false;
+      }
+
+      // Opening a post is enough, until the user follows it.
+      const parent = getParent(channel);
+      const isPost = parent !== undefined && isForum(parent);
+      const isSeenOnOpen = isPost && (!channel.member || readState?.isSaved === false);
+
+      return isSeenOnOpen || (history.isAtBottom && !history.hasMoreAfter);
     },
 
     /** A post that the user didn't open yet. `seenId` is the newest post from the last time they looked at the forum. */

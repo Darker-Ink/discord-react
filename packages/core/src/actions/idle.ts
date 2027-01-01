@@ -72,6 +72,9 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
 
   dispatcher.subscribe('LOGOUT', stop);
 
+  // Not every key for going to another channel counts as one.
+  dispatcher.subscribe('CHANNEL_OPEN', reportActivity);
+
   return {
     /** The client notices clicks, keys and scrolling in its window by itself. Call it for anything else, like talking. */
     reportActivity,

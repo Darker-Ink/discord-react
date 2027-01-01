@@ -12,6 +12,7 @@ import {
 } from '@/features/direct-calls/lib/callArea';
 import { useWindowHeight } from '@/shared/hooks/useWindowSize';
 import { useFullScreen } from '@/shared/hooks/useFullScreen';
+import { client } from '@/shared/lib/client';
 import { CallResizer } from './CallResizer';
 import { ChatToggle } from './ChatToggle';
 import styles from './DirectCall.module.css';
@@ -46,6 +47,13 @@ export const DirectCall = ({ channel, renderHeader }: DirectCallProps) => {
       setChatHidden(id, false);
     }
   }, [id, isVideo]);
+
+  // What's written under it isn't read.
+  useEffect(() => {
+    client.views.setCovered(id, isCovering);
+
+    return () => client.views.setCovered(id, false);
+  }, [id, isCovering]);
 
   const joinButtons = isInCall ? undefined : (
     <div className={styles.joinButtons}>
