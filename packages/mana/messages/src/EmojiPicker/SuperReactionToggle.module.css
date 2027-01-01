@@ -1,0 +1,25 @@
+.toggle {
+  position: relative;
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--background-base-lowest);
+  color: var(--text-default);
+  cursor: pointer;
+  transition: background 0.25s ease-out;
+}
+
+.toggle:focus-visible {
+  box-shadow: 0 0 8px var(--brand-500);
+}
+
+.on {
+  background: var(--brand-500);
+}
+
+.icon {
+  position: absolute;
+}

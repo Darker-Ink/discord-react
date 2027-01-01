@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { Emoji, MenuGroup, MenuItem, type HoverBarEmoji } from 'discord-mana';
 import styles from '@/features/messages/components/MessageMenu.module.css';
 import { toggleReaction, toReactionEmoji } from './messageActions';
+import { ReactionLocation } from './reactionLocations';
 
 /** The row of emojis at the top of a message's menu. */
 export const renderQuickReactions = (message: Message, emojis: HoverBarEmoji[]) => (
@@ -30,7 +31,7 @@ export const renderQuickReactions = (message: Message, emojis: HoverBarEmoji[]) 
               />
             </div>
           )}
-          action={() => toggleReaction(message, reaction)}
+          action={() => toggleReaction(message, reaction, { location: ReactionLocation.Menu })}
         />
       );
     })}

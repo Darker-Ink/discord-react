@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Hledat smajlíky",
   "SEARCH_FOR_EMOJI": "Najít perfektní smajlík",
   "SEARCH_FOR_REACTION": "Najít perfektní reakci",
+  "SEARCH_FOR_SUPER_REACTION": "Najít perfektní super reakci",
   "SEARCH_RESULTS_UPDATED": "Výsledky byly aktualizovány.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Povolit super reakce",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Super reakce povoleny",
   "UNFAVORITE_EMOJI": "Odebrat smajlíka z oblíbených"
 }

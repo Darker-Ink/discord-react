@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Пошук емодзі",
   "SEARCH_FOR_EMOJI": "Знайди ідеальний емодзі",
   "SEARCH_FOR_REACTION": "Знайди ідеальну реакцію",
+  "SEARCH_FOR_SUPER_REACTION": "Знайди ідеальну суперреакцію",
   "SEARCH_RESULTS_UPDATED": "Результати оновлено.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Увімкнути суперреакції",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Суперреакції ввімкнено",
   "UNFAVORITE_EMOJI": "Видалити емодзі з обраного"
 }

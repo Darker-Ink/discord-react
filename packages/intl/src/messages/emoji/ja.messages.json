@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "絵文字を検索",
   "SEARCH_FOR_EMOJI": "絵文字を検索する",
   "SEARCH_FOR_REACTION": "完璧なリアクションを見つけよう",
+  "SEARCH_FOR_SUPER_REACTION": "完璧なスーパーリアクションを見つけよう",
   "SEARCH_RESULTS_UPDATED": "結果を更新しました。",
+  "SUPER_REACTION_TOGGLE_DISABLED": "スーパーリアクションを有効化",
+  "SUPER_REACTION_TOGGLE_ENABLED": "スーパーリアクションが有効化されています",
   "UNFAVORITE_EMOJI": "絵文字をお気に入りから削除"
 }

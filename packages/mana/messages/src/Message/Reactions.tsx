@@ -1,10 +1,11 @@
 import { memo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Clickable, RichTooltipProvider, Tooltip } from '@discord-mana/components';
+import { Clickable, isThemeDark, RichTooltipProvider, Tooltip, useThemeContext } from '@discord-mana/components';
 import { Emoji, type EmojiSize } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getMessageReactionsId } from './MessageHeader';
 import { useMessageI18n } from './messageI18n';
+import { getSuperReactionColors } from './superReactionColors';
 import type { APIMessage, APIReaction, APIReactionEmoji } from './types';
 import chatStyles from './Reactions.module.css';
 import fixedStyles from './ReactionsNoChatFontScaling.module.css';
@@ -20,6 +21,8 @@ export interface MessageReaction {
   burstCount: number;
   me: boolean;
   meBurst: boolean;
+  /** The colors of the emoji, for a super reaction. */
+  burstColors?: string[];
   type: ReactionType;
 }
 
@@ -30,7 +33,14 @@ export const getMessageReactions = (reactions: readonly APIReaction[]): MessageR
     .flatMap((reaction) => {
       const count = Math.max(0, reaction.count_details?.normal ?? reaction.count);
       const burstCount = Math.max(0, reaction.count_details?.burst ?? 0);
-      const base = { emoji: reaction.emoji, count, burstCount, me: reaction.me, meBurst: reaction.me_burst ?? false };
+      const base = {
+        emoji: reaction.emoji,
+        count,
+        burstCount,
+        me: reaction.me,
+        meBurst: reaction.me_burst ?? false,
+        burstColors: reaction.burst_colors,
+      };
       const pills: MessageReaction[] = [];
       if (burstCount > 0) pills.push({ ...base, type: ReactionType.BURST });
       if (count > 0) pills.push({ ...base, type: ReactionType.NORMAL });
@@ -83,6 +93,10 @@ export const Reaction = memo(
     const classes = useChatFontScaling ? chatStyles : fixedStyles;
     const isBurst = reaction.type === ReactionType.BURST;
     const me = isBurst ? reaction.meBurst : reaction.me;
+    const { theme } = useThemeContext();
+    const colors = isBurst
+      ? getSuperReactionColors(reaction.burstColors ?? [], isThemeDark(theme) ? 'dark' : 'light')
+      : null;
     const value = isBurst ? reaction.burstCount : reaction.count;
     const name = (resolvers.getEmojiName?.(reaction.emoji) ?? reaction.emoji.name ?? '').replace(/[:_]/g, ' ').trim();
     const handleClick = (event: MouseEvent<HTMLElement>) => {
@@ -96,6 +110,14 @@ export const Reaction = memo(
           [classes.reactionMe]: me,
           [classes.reactionReadOnly]: readOnly,
         })}
+        style={
+          colors != null
+            ? {
+                background: `color-mix(in srgb, ${colors.background} ${colors.opacity * 100}%, transparent)`,
+                borderColor: me ? colors.background : undefined,
+              }
+            : undefined
+        }
       >
         <Clickable
           aria-expanded={false}
@@ -105,7 +127,10 @@ export const Reaction = memo(
           aria-label={i18n.REACTION_LABEL(name, value, me, isBurst)}
           aria-pressed={me}
         >
-          <div className={clsx({ [classes.burstGlow]: isBurst })} />
+          <div
+            className={clsx({ [classes.burstGlow]: isBurst })}
+            style={colors != null ? { boxShadow: `0 0 16px ${colors.text}` } : undefined}
+          />
           <div>
             <Emoji
               emojiId={reaction.emoji.id}
@@ -115,7 +140,7 @@ export const Reaction = memo(
             />
           </div>
           {hideCount ? null : (
-            <div className={classes.reactionCount} style={{ minWidth: getCountWidth(value) }}>
+            <div className={classes.reactionCount} style={{ minWidth: getCountWidth(value), color: colors?.text }}>
               {value}
             </div>
           )}

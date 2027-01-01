@@ -1,4 +1,12 @@
-import { APIError, ErrorCode, MessageType, type Message, type ReactionEmoji } from '@discord/core';
+import {
+  APIError,
+  ErrorCode,
+  hasNitroFeature,
+  MessageType,
+  type Message,
+  type ReactionEmoji,
+  type ReactionOptions,
+} from '@discord/core';
 import type { HoverBarEmoji } from 'discord-mana';
 import { startReply } from '@/features/composer';
 import {
@@ -12,6 +20,7 @@ import {
 } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
 import { recordEmojis } from '@/shared/lib/emojiUsage';
+import { getEmojiColors } from './getEmojiColors';
 
 /** Holding shift skips the question, or does a different version of something. */
 type ShiftEvent = Pick<MouseEvent, 'shiftKey'>;
@@ -65,8 +74,12 @@ export const suppressEmbeds = (message: Message, { shiftKey }: ShiftEvent) => {
   }
 };
 
-const isReacted = ({ reactions = [] }: Message, emoji: ReactionEmoji) => {
-  return reactions.some(({ emoji: other, me }) => me && (emoji.id ? other.id === emoji.id : other.name === emoji.name));
+const isReacted = ({ reactions = [] }: Message, emoji: ReactionEmoji, isBurst = false) => {
+  const reaction = reactions.find(({ emoji: other }) => {
+    return emoji.id ? other.id === emoji.id : !other.id && other.name === emoji.name;
+  });
+
+  return Boolean(isBurst ? reaction?.me_burst : reaction?.me);
 };
 
 export const toReactionEmoji = ({ id, name, surrogates, animated }: HoverBarEmoji): ReactionEmoji => ({
@@ -82,19 +95,29 @@ const explainReactionError = (error: unknown) => {
   }
 };
 
-export const react = (message: Message, emoji: ReactionEmoji) => {
-  if (!isReacted(message, emoji)) {
-    recordEmojis('reaction', [emoji]);
-    client.messages.addReaction(message, emoji).catch(explainReactionError);
+export const react = async (message: Message, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
+  if (isReacted(message, emoji, options.isBurst)) {
+    return;
   }
+
+  recordEmojis('reaction', [emoji]);
+
+  const colors = options.isBurst ? await getEmojiColors(emoji) : undefined;
+
+  client.messages.addReaction(message, emoji, { ...options, colors }).catch(explainReactionError);
 };
 
 /** For a click on a reaction that's already there. */
-export const toggleReaction = (message: Message, emoji: ReactionEmoji) => {
-  if (isReacted(message, emoji)) {
-    client.messages.removeReaction(message, emoji).catch(explainReactionError);
+export const toggleReaction = (message: Message, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
+  // Without Nitro, other people's super reactions can only be looked at.
+  if (options.isBurst && !hasNitroFeature(client.stores.currentUser.getState().user, 'superReactions')) {
+    return;
+  }
+
+  if (isReacted(message, emoji, options.isBurst)) {
+    client.messages.removeReaction(message, emoji, options).catch(explainReactionError);
   } else {
-    react(message, emoji);
+    void react(message, emoji, options);
   }
 };
 

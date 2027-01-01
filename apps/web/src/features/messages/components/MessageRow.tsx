@@ -21,6 +21,7 @@ import { describeCommandError, describeInteractionError } from '@/features/messa
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
+import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { UserMenu } from '@/features/user-menu';
 import { useJoinCall } from '@/features/direct-calls';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
@@ -129,7 +130,9 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           replying={isReplying}
           hoverBar={isEditing ? undefined : renderToolbar(message)}
           onInteraction={onInteraction}
-          onReactionClick={(emoji) => toggleReaction(message, emoji)}
+          onReactionClick={(emoji, { burst }) => {
+            toggleReaction(message, emoji, { isBurst: burst, location: ReactionLocation.Inline });
+          }}
           renderReactionTooltip={(reaction) => <ReactorsTooltip message={message} reaction={reaction} />}
           addReactionButton={abilities.canReact ? <AddReactionButton message={message} /> : undefined}
           onSuppressEmbeds={abilities.canSuppressEmbeds ? (event) => suppressEmbeds(message, event) : undefined}

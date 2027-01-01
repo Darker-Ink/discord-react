@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Ieškoti jaustukų",
   "SEARCH_FOR_EMOJI": "Rasti tinkama jaustuką",
   "SEARCH_FOR_REACTION": "Rasti tobulą reakciją",
+  "SEARCH_FOR_SUPER_REACTION": "Rasti tobulą super reakciją",
   "SEARCH_RESULTS_UPDATED": "Rezultatai atnaujinti.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Įjungti super reakcijas",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Super reakcijos įjungtos",
   "UNFAVORITE_EMOJI": "Panaikinti jaustuko žymėjimą kaip mėgstamiausio"
 }

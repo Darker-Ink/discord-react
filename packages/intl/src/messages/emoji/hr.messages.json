@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Traži emoji",
   "SEARCH_FOR_EMOJI": "Pronađi savršen emoji",
   "SEARCH_FOR_REACTION": "Pronađi savršenu reakciju",
+  "SEARCH_FOR_SUPER_REACTION": "Pronađi savršenu Super reakciju",
   "SEARCH_RESULTS_UPDATED": "Rezultati su ažurirani.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Omogući Super reakcije",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Super reakcije omogućene",
   "UNFAVORITE_EMOJI": "Ukloni emoji iz omiljenih"
 }

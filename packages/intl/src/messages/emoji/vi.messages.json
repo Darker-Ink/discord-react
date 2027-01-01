@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Tìm kiếm emoji",
   "SEARCH_FOR_EMOJI": "Tìm emoji hợp lý nhất",
   "SEARCH_FOR_REACTION": "Tìm biểu cảm phù hợp nhất",
+  "SEARCH_FOR_SUPER_REACTION": "Tìm Biểu Cảm Siêu Cấp phù hợp nhất",
   "SEARCH_RESULTS_UPDATED": "Kết quả đã cập nhật.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Bật Biểu Cảm Siêu Cấp",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Đã bật Biểu Cảm Siêu Cấp",
   "UNFAVORITE_EMOJI": "Bỏ ưa thích Emoji"
 }

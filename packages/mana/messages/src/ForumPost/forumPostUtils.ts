@@ -208,6 +208,7 @@ export const getTopReaction = (message: APIMessage | null | undefined): MessageR
       burstCount,
       me: reaction.me,
       meBurst: reaction.me_burst ?? false,
+      burstColors: reaction.burst_colors,
       type: burstCount > 0 ? ReactionType.BURST : ReactionType.NORMAL,
     };
   });

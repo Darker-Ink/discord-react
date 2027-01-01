@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "ค้นหาอีโมจิ",
   "SEARCH_FOR_EMOJI": "ค้นหาอีโมจิที่เหมาะกับคุณ",
   "SEARCH_FOR_REACTION": "ค้นหารีแอ็กชันที่สมบูรณ์แบบ",
+  "SEARCH_FOR_SUPER_REACTION": "ค้นหาซูเปอร์รีแอ็กชันที่สมบูรณ์แบบ",
   "SEARCH_RESULTS_UPDATED": "อัปเดตผลลัพธ์แล้ว",
+  "SUPER_REACTION_TOGGLE_DISABLED": "เปิดใช้งานการตอบสนองแบบซูเปอร์",
+  "SUPER_REACTION_TOGGLE_ENABLED": "เปิดใช้งานการตอบสนองแบบซูเปอร์แล้ว",
   "UNFAVORITE_EMOJI": "นำออกจากอีโมจิรายการโปรด"
 }

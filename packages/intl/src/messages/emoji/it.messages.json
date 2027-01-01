@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Cerca emoji",
   "SEARCH_FOR_EMOJI": "Trova l'emoji perfetta",
   "SEARCH_FOR_REACTION": "Trova la reazione perfetta",
+  "SEARCH_FOR_SUPER_REACTION": "Trova la super reazione perfetta",
   "SEARCH_RESULTS_UPDATED": "Risultati aggiornati.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Attiva le super reazioni",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Super reazioni attivate",
   "UNFAVORITE_EMOJI": "Emoji preferita: no"
 }

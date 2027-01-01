@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Emoji ara",
   "SEARCH_FOR_EMOJI": "Mükemmel emojiyi bul",
   "SEARCH_FOR_REACTION": "Mükemmel tepkiyi bul",
+  "SEARCH_FOR_SUPER_REACTION": "Mükemmel Süper Tepki'yi bul",
   "SEARCH_RESULTS_UPDATED": "Sonuçlar güncellendi.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Süper Tepkileri Etkinleştir",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Süper Tepkiler etkin",
   "UNFAVORITE_EMOJI": "Emojiyi Favorilerden Kaldır"
 }

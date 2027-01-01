@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Търсене на емотикони",
   "SEARCH_FOR_EMOJI": "Намери перфектния емотикон",
   "SEARCH_FOR_REACTION": "Намери перфектната реакция",
+  "SEARCH_FOR_SUPER_REACTION": "Намери перфектната супер реакция",
   "SEARCH_RESULTS_UPDATED": "Резултатите са актуализирани.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Активиране на супер реакции",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Супер реакциите са активирани",
   "UNFAVORITE_EMOJI": "Отмяна на емоджито като любимо"
 }

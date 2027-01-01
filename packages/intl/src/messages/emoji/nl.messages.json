@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Emoji's zoeken",
   "SEARCH_FOR_EMOJI": "Zoek de perfecte emoji",
   "SEARCH_FOR_REACTION": "Zoek de perfecte reactie",
+  "SEARCH_FOR_SUPER_REACTION": "Zoek de perfecte superreactie",
   "SEARCH_RESULTS_UPDATED": "Resultaten bijgewerkt.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Superreacties inschakelen",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Superreacties ingeschakeld",
   "UNFAVORITE_EMOJI": "Emoji verwijderen uit favorieten"
 }

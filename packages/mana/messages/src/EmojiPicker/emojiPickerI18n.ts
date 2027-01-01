@@ -5,6 +5,9 @@ import { createContext, createElement, Fragment, useContext, type ReactNode } fr
 export const DEFAULT_EMOJI_PICKER_I18N = {
   SEARCH_PLACEHOLDER: 'Find the perfect emoji',
   SEARCH_REACTION_PLACEHOLDER: 'Find the perfect reaction',
+  SEARCH_SUPER_REACTION_PLACEHOLDER: 'Find the perfect Super Reaction',
+  SUPER_REACTIONS_OFF: 'Enable Super Reactions',
+  SUPER_REACTIONS_ON: 'Super Reactions enabled',
   SEARCH_EMOJI: 'Search emoji',
   ADD_EMOJI: 'Add Emoji',
   FREQUENTLY_USED: 'Frequently Used',

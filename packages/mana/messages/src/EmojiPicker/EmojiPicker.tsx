@@ -42,6 +42,7 @@ import {
 } from './emojiPickerData';
 import { getUnicodeEmojiImage } from './emojiImage';
 import { useEmojiPickerI18n } from './emojiPickerI18n';
+import { SuperReactionToggle } from './SuperReactionToggle';
 import {
   ExpressionPickerStoreContext,
   InspectedExpressionChangeSource,
@@ -76,6 +77,8 @@ export interface EmojiPickerSelection {
   emoji: EmojiPickerSelectedEmoji;
   /** False when Shift is held, which picks several emoji in a row. */
   willClose: boolean;
+  /** Super reactions were switched on. */
+  isBurst: boolean;
 }
 
 export interface EmojiPickerSearchProps {
@@ -109,6 +112,8 @@ export interface EmojiPickerProps {
   defaultDiversitySurrogate?: string;
   onDiversitySurrogateChange?: (diversitySurrogate: string) => void;
   onSelectEmoji: (selection: EmojiPickerSelection) => void;
+  /** Shows the switch for super reactions. */
+  canBurst?: boolean;
   /** Closes the picker's popout; called after a selection that closes it. */
   closePopout?: () => void;
   emojiSize?: EmojiSize;
@@ -266,6 +271,9 @@ interface EmojiPickerHeaderProps {
   autoFocus: boolean;
   searchBarRef: { current: EmojiPickerSearchBarHandle | null };
   accessory?: ReactNode;
+  canBurst: boolean;
+  isBurst: boolean;
+  onBurstToggle: () => void;
   diversitySurrogate: string;
   onDiversitySurrogateChange: (surrogate: string) => void;
   renderHeader?: (header: ReactNode) => ReactNode;
@@ -282,6 +290,9 @@ const EmojiPickerHeader = ({
   autoFocus,
   searchBarRef,
   accessory,
+  canBurst,
+  isBurst,
+  onBurstToggle,
   diversitySurrogate,
   onDiversitySurrogateChange,
   renderHeader,
@@ -289,6 +300,7 @@ const EmojiPickerHeader = ({
   onAddEmoji,
 }: EmojiPickerHeaderProps) => {
   const i18n = useEmojiPickerI18n();
+  const reactionPlaceholder = isBurst ? i18n.SEARCH_SUPER_REACTION_PLACEHOLDER : i18n.SEARCH_REACTION_PLACEHOLDER;
   const content = (
     <>
       <EmojiPickerSearchBar
@@ -299,9 +311,10 @@ const EmojiPickerHeader = ({
         onFocus={onFocus}
         autoFocus={autoFocus}
         defaultSearchPlaceholder={
-          pickerIntention === EmojiIntention.REACTION ? i18n.SEARCH_REACTION_PLACEHOLDER : i18n.SEARCH_PLACEHOLDER
+          pickerIntention === EmojiIntention.REACTION ? reactionPlaceholder : i18n.SEARCH_PLACEHOLDER
         }
       />
+      {canBurst ? <SuperReactionToggle isOn={isBurst} onToggle={onBurstToggle} /> : null}
       {accessory ?? (
         <EmojiPickerDiversitySelector
           searchBarRef={searchBarRef}
@@ -339,6 +352,7 @@ const EmojiPickerContent = ({
   defaultDiversitySurrogate = '',
   onDiversitySurrogateChange,
   onSelectEmoji,
+  canBurst = false,
   closePopout,
   emojiSize = EmojiSize.MEDIUM,
   hasTabWrapper = false,
@@ -392,6 +406,7 @@ const EmojiPickerContent = ({
     [onCollapsedSectionsChange],
   );
   const [expandedGuilds, setExpandedGuilds] = useState<ReadonlySet<string>>(lastExpandedGuilds);
+  const [isBurst, setIsBurst] = useState(false);
   const gridWidth = useGridWidth(gridWrapperRef, containerWidth, EMOJI_LIST_PADDING_LEFT, LIST_SCROLLBAR_WIDTH);
   const { rowCountBySection, sectionDescriptors, emojiGrid, columnCounts } = useEmojiGrid({
     gridWidth,
@@ -421,10 +436,10 @@ const EmojiPickerContent = ({
   });
   const selectEmoji = useCallback(
     (emoji: EmojiPickerEmoji, willClose: boolean) => {
-      onSelectEmoji({ emoji: toSelectedEmoji(emoji, diversitySurrogate), willClose });
+      onSelectEmoji({ emoji: toSelectedEmoji(emoji, diversitySurrogate), willClose, isBurst });
       if (willClose) closePopout?.();
     },
-    [onSelectEmoji, closePopout, diversitySurrogate],
+    [onSelectEmoji, closePopout, diversitySurrogate, isBurst],
   );
   const hasUsedMenuRef = useRef(false);
   const toggleFavoriteEmoji = useCallback(
@@ -596,6 +611,12 @@ const EmojiPickerContent = ({
       onFocus={onFocus}
       autoFocus={autoFocus}
       accessory={accessory}
+      canBurst={canBurst}
+      isBurst={isBurst}
+      onBurstToggle={() => {
+        setIsBurst(!isBurst);
+        searchBarRef.current?.focus();
+      }}
       headerClassName={headerClassName}
       diversitySurrogate={diversitySurrogate}
       onDiversitySurrogateChange={setDiversitySurrogate}
@@ -669,7 +690,10 @@ const EmojiPickerContent = ({
       id={EMOJI_PICKER_TAB_PANEL_ID}
       aria-labelledby={hasTabWrapper ? EMOJI_PICKER_TAB_ID : undefined}
       role={hasTabWrapper ? 'tabpanel' : undefined}
-      className={clsx(styles.wrapper, { [styles.emojiPickerHasTabWrapper]: hasTabWrapper })}
+      className={clsx(styles.wrapper, {
+        [styles.emojiPickerHasTabWrapper]: hasTabWrapper,
+        [styles.isBurstReactionPicker]: isBurst,
+      })}
     >
       {hasTabWrapper ? null : header}
       <div className={clsx(styles.emojiPicker, className)} onScroll={stopPropagation}>

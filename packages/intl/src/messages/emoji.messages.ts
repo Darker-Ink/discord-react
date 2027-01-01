@@ -37,6 +37,9 @@ export default defineMessages({
   SEARCH_EMOJIS: 'Search emoji',
   SEARCH_FOR_EMOJI: 'Find the perfect emoji',
   SEARCH_FOR_REACTION: 'Find the perfect reaction',
+  SEARCH_FOR_SUPER_REACTION: 'Find the perfect Super Reaction',
   SEARCH_RESULTS_UPDATED: 'Results updated.',
+  SUPER_REACTION_TOGGLE_DISABLED: 'Enable Super Reactions',
+  SUPER_REACTION_TOGGLE_ENABLED: 'Super Reactions enabled',
   UNFAVORITE_EMOJI: 'Unfavorite Emoji',
 });

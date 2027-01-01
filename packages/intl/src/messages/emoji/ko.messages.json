@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "이모지 검색",
   "SEARCH_FOR_EMOJI": "딱 맞는 이모지 찾기",
   "SEARCH_FOR_REACTION": "딱 맞는 반응 찾기",
+  "SEARCH_FOR_SUPER_REACTION": "딱 맞는 슈퍼 반응 찾기",
   "SEARCH_RESULTS_UPDATED": "결과가 업데이트되었어요.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "슈퍼 반응 활성화",
+  "SUPER_REACTION_TOGGLE_ENABLED": "슈퍼 반응 활성화됨",
   "UNFAVORITE_EMOJI": "즐겨찾기에서 이모지 제거"
 }

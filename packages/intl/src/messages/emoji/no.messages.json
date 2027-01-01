@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Søk etter emoji",
   "SEARCH_FOR_EMOJI": "Finn den perfekte emojien",
   "SEARCH_FOR_REACTION": "Finn den perfekte reaksjonen",
+  "SEARCH_FOR_SUPER_REACTION": "Finn den perfekte superreaksjonen",
   "SEARCH_RESULTS_UPDATED": "Resultatene ble oppdatert.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Slå på superreaksjoner",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Superreaksjoner aktivert",
   "UNFAVORITE_EMOJI": "Fjern emoji som favoritt"
 }

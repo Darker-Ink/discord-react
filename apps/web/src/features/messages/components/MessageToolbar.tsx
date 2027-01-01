@@ -40,6 +40,7 @@ import {
   toggleReaction,
   toReactionEmoji,
 } from '@/features/messages/lib/messageActions';
+import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { client } from '@/shared/lib/client';
 import { getChannelLink } from '@/shared/lib/routes';
@@ -135,7 +136,7 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
         <>
           <HoverBarQuickReactions
             emojis={quickReactions}
-            onReact={(emoji) => toggleReaction(message, toReactionEmoji(emoji))}
+            onReact={(emoji) => toggleReaction(message, toReactionEmoji(emoji), { location: ReactionLocation.Toolbar })}
           />
 
           <HoverBarSeparator />

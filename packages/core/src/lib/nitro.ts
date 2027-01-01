@@ -11,6 +11,8 @@ const NITRO_FEATURES = {
   /** Animated emojis, and emojis of other servers. */
   customEmojis: ANY_NITRO,
 
+  superReactions: ANY_NITRO,
+
   /** Stickers of other servers. Classic came before there were any. */
   customStickers: NITRO_WITHOUT_CLASSIC,
 

@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Αναζήτηση emoji",
   "SEARCH_FOR_EMOJI": "Βρες το τέλειο emoji",
   "SEARCH_FOR_REACTION": "Βρες την τέλεια αντίδραση",
+  "SEARCH_FOR_SUPER_REACTION": "Βρες την τέλεια Σούπερ αντίδραση",
   "SEARCH_RESULTS_UPDATED": "Τα αποτελέσματα ενημερώθηκαν.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Ενεργοποίηση Σούπερ αντιδράσεων",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Οι Σούπερ αντιδράσεις ενεργοποιήθηκαν",
   "UNFAVORITE_EMOJI": "Κατάργηση emoji από τα αγαπημένα"
 }

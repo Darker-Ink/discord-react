@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "搜尋表情符號",
   "SEARCH_FOR_EMOJI": "尋找完美的表情符號",
   "SEARCH_FOR_REACTION": "尋找完美的反應",
+  "SEARCH_FOR_SUPER_REACTION": "尋找完美的超級反應",
   "SEARCH_RESULTS_UPDATED": "結果已更新。",
+  "SUPER_REACTION_TOGGLE_DISABLED": "啟用超級反應",
+  "SUPER_REACTION_TOGGLE_ENABLED": "已啟用超級反應",
   "UNFAVORITE_EMOJI": "移除最愛表情符號"
 }

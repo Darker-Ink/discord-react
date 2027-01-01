@@ -116,7 +116,8 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
     channel,
     editorRef,
     listId: id,
-    hasContent: draft.trim() !== '' || hasFiles || sticker !== undefined,
+    text: draft,
+    hasAttachments: hasFiles || sticker !== undefined,
     onSend: sendAlone,
   });
 

@@ -17,6 +17,7 @@ import { openPost } from '@/features/forums/lib/openPost';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { getHiddenReason } from '@/features/messages/lib/getHiddenReason';
 import { toggleReaction } from '@/features/messages/lib/messageActions';
+import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { ResolversProvider } from '@/shared/components/ResolversProvider';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
@@ -103,7 +104,9 @@ const LoadedCard = ({ message, ...props }: Omit<CardProps, 'message'> & { messag
         {...props}
         message={shown}
         hiddenReason={hiddenReason}
-        onReactionClick={({ id, name, animated }) => toggleReaction(message, { id, name, animated })}
+        onReactionClick={({ id, name, animated }) =>
+          toggleReaction(message, { id, name, animated }, { location: ReactionLocation.Forum })
+        }
       />
     </ResolversProvider>
   );

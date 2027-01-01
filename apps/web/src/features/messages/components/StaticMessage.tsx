@@ -6,6 +6,7 @@ import {
   type RenderMessageMarkdown,
 } from 'discord-mana';
 import { toggleReaction } from '@/features/messages/lib/messageActions';
+import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { useChannel } from '@/shared/hooks/useEntities';
@@ -35,7 +36,11 @@ export const StaticMessage = ({
       resolvers={resolvers}
       renderMarkdown={renderMarkdown}
       renderEmbedMarkdown={renderEmbedMarkdown}
-      onReactionClick={hasReactions ? (emoji) => toggleReaction(message, emoji) : undefined}
+      onReactionClick={
+        hasReactions
+          ? (emoji, { burst }) => toggleReaction(message, emoji, { isBurst: burst, location: ReactionLocation.Inline })
+          : undefined
+      }
       shouldDisableInteractiveComponents
     />
   );

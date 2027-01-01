@@ -33,6 +33,9 @@
   "SEARCH_EMOJIS": "Caută emojiuri",
   "SEARCH_FOR_EMOJI": "Găsește emoji-ul perfect",
   "SEARCH_FOR_REACTION": "Găsește reacția perfectă",
+  "SEARCH_FOR_SUPER_REACTION": "Găsește super-reacția perfectă",
   "SEARCH_RESULTS_UPDATED": "Rezultate actualizate.",
+  "SUPER_REACTION_TOGGLE_DISABLED": "Activează super-reacțiile",
+  "SUPER_REACTION_TOGGLE_ENABLED": "Super-reacții activate",
   "UNFAVORITE_EMOJI": "Scoate emojiul de la favorite"
 }

@@ -4,6 +4,9 @@ import type { EmojiPickerI18n } from 'discord-mana';
 export const createEmojiPickerText = (): EmojiPickerI18n => ({
   SEARCH_PLACEHOLDER: intl.string(t.SEARCH_FOR_EMOJI),
   SEARCH_REACTION_PLACEHOLDER: intl.string(t.SEARCH_FOR_REACTION),
+  SEARCH_SUPER_REACTION_PLACEHOLDER: intl.string(t.SEARCH_FOR_SUPER_REACTION),
+  SUPER_REACTIONS_OFF: intl.string(t.SUPER_REACTION_TOGGLE_DISABLED),
+  SUPER_REACTIONS_ON: intl.string(t.SUPER_REACTION_TOGGLE_ENABLED),
   SEARCH_EMOJI: intl.string(t.SEARCH_EMOJIS),
   ADD_EMOJI: intl.string(t.ADD_EMOJI),
   FREQUENTLY_USED: intl.string(t.EMOJI_CATEGORY_RECENT),

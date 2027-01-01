@@ -7,12 +7,14 @@ import { createUnarchiver } from './unarchive';
 /** It doesn't matter when one of these arrives twice. */
 const RETRIES = 1;
 
-/** Where in the app it was. */
-const LOCATION = 'Message';
+const DEFAULT_LOCATION = 'Message';
 
 export interface ReactionOptions {
   /** A super reaction. */
   isBurst?: boolean;
+
+  /** Where in the app the user reacted, in Discord's words. On a reaction itself it's `Message`. */
+  location?: string;
 
   /** The colors of the emoji, for the effect until Discord sends its own. */
   colors?: string[];
@@ -63,7 +65,7 @@ export const createReactionActions = (context: ActionContext) => {
     addReaction: (message: MessageReference, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
       return change('MESSAGE_REACTION_ADD', message, emoji, options, () => {
         return rest.put(Routes.messages.userReaction(message.channel_id, message.id, toName(emoji), ME), {
-          query: { location: LOCATION, type: getType(options) },
+          query: { location: options.location ?? DEFAULT_LOCATION, type: getType(options) },
           retries: RETRIES,
           waitsForRateLimits: true,
         });
@@ -76,13 +78,13 @@ export const createReactionActions = (context: ActionContext) => {
       emoji: ReactionEmoji,
       options: ReactionOptions & { userId?: string } = {},
     ) => {
-      const { userId = ME, isBurst = false } = options;
+      const { userId = ME, isBurst = false, location = DEFAULT_LOCATION } = options;
 
       return change('MESSAGE_REACTION_REMOVE', message, emoji, options, () => {
         return rest.delete(
           Routes.messages.userReaction(message.channel_id, message.id, toName(emoji), userId, getType(options)),
           {
-            query: { location: LOCATION, burst: isBurst },
+            query: { location, burst: isBurst },
             retries: RETRIES,
             waitsForRateLimits: true,
           },
