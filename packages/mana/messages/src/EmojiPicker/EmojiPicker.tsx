@@ -445,9 +445,12 @@ const EmojiPickerContent = ({
       if (!next.delete(toggledId)) next.add(toggledId);
       lastExpandedGuilds = next;
       setExpandedGuilds(next);
+      // The button that was clicked is somewhere else now.
+      searchBarRef.current?.focus();
       if (next.has(toggledId)) return;
       emojiListRef.current?.scrollToSectionTop(
         sectionDescriptors.findIndex((section) => section.type === 'GUILD' && section.guild?.id === toggledId),
+        { animate: true },
       );
     },
     [expandedGuilds, sectionDescriptors],
