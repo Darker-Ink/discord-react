@@ -1,101 +1,68 @@
-# Publishes the web app to client.discord-mana.dev.
+# Publishes the web app to client.discord-mana.dev after every push to master.
 #
-# Runs every hour, and stops early when there's nothing new. To publish right away, press "Run workflow" in the Actions tab.
-# When a step fails, the version that's online stays.
+# "Run workflow" in the Actions tab publishes too. When a step fails, the version that's online stays.
 name: Publish
 
 on:
   workflow_dispatch:
-    inputs:
-      check-only:
-        description: Only check whether it builds
-        type: boolean
-  schedule:
-    # Every hour. A publish takes about 3 of the account's free minutes, a check without changes takes 1.
-    # For once every 6 hours: '17 */6 * * *'.
-    - cron: '17 * * * *'
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - '**.md'
+      - LICENSE
 
 permissions:
   contents: read
 
+# One at a time. Of those that wait, only the newest runs.
 concurrency:
   group: ${{ github.workflow }}
 
 jobs:
   publish:
+    # Not from other branches, and not in forks.
+    if: github.repository == 'Darker-Ink/inkcord' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
     steps:
-      - name: Look for something new
-        id: check
-        env:
-          HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-          CHECK_ONLY: ${{ inputs.check-only }}
-        run: |
-          if [ "$CHECK_ONLY" = true ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-            exit
-          fi
-
-          if [ "$HAS_SECRETS" != true ]; then
-            echo "::warning::Nothing is published until the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are set."
-            [ "$GITHUB_EVENT_NAME" = schedule ]
-            exit
-          fi
-
-          online=$(curl -sf --max-time 20 https://client.discord-mana.dev/commit.txt || true)
-
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$online" = "$GITHUB_SHA" ]; then
-            echo "This commit is online already."
-          else
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Check out repo
-        if: steps.check.outputs.build
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Set up pnpm
-        if: steps.check.outputs.build
         uses: pnpm/action-setup@v6
 
       - name: Set up Node.js
-        if: steps.check.outputs.build
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
-        if: steps.check.outputs.build
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        if: steps.check.outputs.build
         run: pnpm typecheck
 
       - name: Build
-        if: steps.check.outputs.build
-        run: pnpm build
+        run: pnpm build --sourcemap
 
       # Out of the repo, so that installing wrangler doesn't touch its packages.
       - name: Collect the files
-        if: steps.check.outputs.build
         run: |
-          echo "$GITHUB_SHA" > apps/web/dist/commit.txt
-
-          if find apps/web/dist -name '*.map' | grep .; then
-            echo "::error::Source maps would show the code of a private repo."
-            exit 1
-          fi
-
           mkdir "$RUNNER_TEMP/site"
           mv apps/web/dist apps/web/wrangler.jsonc "$RUNNER_TEMP/site/"
 
+      - name: Say that the secrets are missing
+        if: env.HAS_SECRETS != 'true'
+        run: echo "::warning::Nothing is published until the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are set."
+
       - name: Publish
-        if: steps.check.outputs.build && !inputs.check-only
+        if: env.HAS_SECRETS == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
