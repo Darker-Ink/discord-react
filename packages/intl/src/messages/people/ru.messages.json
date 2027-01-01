@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# участник} few {# участника} other {# участников}}",
   "ERROR_GENERIC_TITLE": "Ой, что-то пошло не так...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "В этой публикации никого нет.",
+  "GROUP_OWNER": "Владелец группы",
   "GUILD_OWNER": "Владелец сервера",
   "GUILD_PARTNERED": "Партнёр Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Использовать тег",

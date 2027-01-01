@@ -51,7 +51,7 @@ const LoadedRow = ({ user, channelId, guildId, isOwner, index }: Omit<MemberRowP
         channelId={channelId}
         currentUser={currentUser}
         isOwner={isOwner}
-        ownerTooltipText={guildId ? undefined : 'Group Owner'}
+        ownerTooltipText={guildId ? undefined : intl.string(t.GROUP_OWNER)}
         lostPermissionTooltipText={hasLostAccess ? intl.string(t.THREAD_MEMBER_WITHOUT_ACCESS) : undefined}
         isTyping={isTyping}
         shouldAnimateStatus

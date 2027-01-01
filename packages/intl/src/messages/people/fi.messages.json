@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# jäsen} other {# jäsentä}}",
   "ERROR_GENERIC_TITLE": "Hups, jokin meni pieleen...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Tässä viestissä ei ole ketään.",
+  "GROUP_OWNER": "Ryhmän omistaja",
   "GUILD_OWNER": "Palvelimen omistaja",
   "GUILD_PARTNERED": "Discord-kumppani",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Ota tunniste käyttöön",

@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membru} other {# membri}}",
   "ERROR_GENERIC_TITLE": "Ups, ceva nu a mers bine...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Nu există nimeni în această postare.",
+  "GROUP_OWNER": "Proprietarul grupului",
   "GUILD_OWNER": "Proprietarul server-ului",
   "GUILD_PARTNERED": "Partener Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adoptă tagul",

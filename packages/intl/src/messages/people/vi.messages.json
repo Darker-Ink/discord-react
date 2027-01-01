@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} thành viên",
   "ERROR_GENERIC_TITLE": "Chà, có gì đó không ổn…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Không có ai trong bài đăng này.",
+  "GROUP_OWNER": "Chủ Nhóm",
   "GUILD_OWNER": "Người Sở Hữu Máy Chủ",
   "GUILD_PARTNERED": "Đối tác Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Sử dụng tag",

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { ListThin, Text, TextInput, type TagGraphic } from 'discord-mana';
 import { PickerRow } from './PickerRow';
@@ -46,8 +47,8 @@ export const SearchPicker = <Item extends { id: string }>({
   selected,
   onChange,
   limit = Infinity,
-  placeholder = 'Search',
-  emptyText = 'No results found',
+  placeholder = intl.string(t.SEARCH),
+  emptyText = intl.string(t.NO_RESULTS_FOUND),
   onSearch,
   notice,
   getTag,
@@ -120,7 +121,7 @@ export const SearchPicker = <Item extends { id: string }>({
           selected.length > 0
             ? {
                 type: 'tags',
-                label: 'Selected',
+                label: intl.string(t.SELECTED_TAGS_HEADING),
                 items: selected.map((item) => ({ id: item.id, ...getTag(item) })),
                 onRemove: removeIds,
               }

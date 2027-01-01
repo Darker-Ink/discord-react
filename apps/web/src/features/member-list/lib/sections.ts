@@ -5,6 +5,7 @@ import {
   type MemberListGroup,
   type MemberListSection,
 } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 
 export interface MemberSection extends MemberListSection {
   title: string;
@@ -13,10 +14,10 @@ export interface MemberSection extends MemberListSection {
 const getTitle = (id: string, guild: Guild) => {
   switch (id) {
     case MemberGroupId.Online:
-      return 'Online';
+      return intl.string(t.STATUS_ONLINE);
 
     case MemberGroupId.Offline:
-      return 'Offline';
+      return intl.string(t.STATUS_OFFLINE);
 
     default:
       return guild.roles[id]?.name ?? '';

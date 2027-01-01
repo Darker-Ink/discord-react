@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# narys} few {# nariai} other {# narių}}",
   "ERROR_GENERIC_TITLE": "Oi, kažkas negerai...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Šiame įraše nieko nėra.",
+  "GROUP_OWNER": "Grupės Savininkas",
   "GUILD_OWNER": "Serverio Savininkas",
   "GUILD_PARTNERED": "Discord partneris",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Užsidėti žymę",

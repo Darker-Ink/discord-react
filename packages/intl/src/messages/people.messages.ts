@@ -7,6 +7,7 @@ export default defineMessages({
   CHANNEL_MEMBERS_A11Y_LABEL: '{title}, {count, plural, one {# member} other {# members}}',
   ERROR_GENERIC_TITLE: 'Oops, something went wrong...',
   FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER: 'There’s no one in this post.',
+  GROUP_OWNER: 'Group Owner',
   GUILD_OWNER: 'Server Owner',
   GUILD_PARTNERED: 'Discord Partner',
   GUILD_PROFILE_CTA_ADOPT_TAG: 'Adopt Tag',

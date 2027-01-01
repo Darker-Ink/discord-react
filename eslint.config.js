@@ -20,6 +20,7 @@ const TRANSLATED = [
   'features/guild-list/**',
   'features/guilds/**',
   'features/language/**',
+  'features/member-list/**',
   'features/pins/**',
   'features/search/**',
   'features/server-settings/**',
@@ -28,6 +29,8 @@ const TRANSLATED = [
   'features/themes/**',
   'features/threads/**',
   'features/user-menu/**',
+  'features/user-profile/**',
+  'shared/**',
 ];
 
 const CLIMBING_IMPORTS = {

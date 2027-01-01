@@ -1,4 +1,5 @@
 import { NotificationLevel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuGroup, MenuItem, MenuRadioItem } from 'discord-mana';
 import type { ReactNode } from 'react';
 
@@ -7,16 +8,10 @@ interface NotificationOption {
   label: ReactNode;
 }
 
-const ONLY_MENTIONS = (
-  <>
-    Only <strong>@mentions</strong>
-  </>
-);
-
-const LEVELS: NotificationOption[] = [
-  { level: NotificationLevel.AllMessages, label: 'All Messages' },
-  { level: NotificationLevel.OnlyMentions, label: ONLY_MENTIONS },
-  { level: NotificationLevel.Nothing, label: 'Nothing' },
+const getLevels = (): NotificationOption[] => [
+  { level: NotificationLevel.AllMessages, label: intl.string(t.FORM_LABEL_ALL_MESSAGES) },
+  { level: NotificationLevel.OnlyMentions, label: intl.format(t.FORM_LABEL_ONLY_MENTIONS, {}) },
+  { level: NotificationLevel.Nothing, label: intl.string(t.FORM_LABEL_NOTHING) },
 ];
 
 export interface NotificationItemOptions {
@@ -51,9 +46,10 @@ export const renderNotificationItem = ({
   switches,
   onOpenSettings,
 }: NotificationItemOptions) => {
+  const levels = getLevels();
   const inherited = inheritedLabel ? [{ level: NotificationLevel.Inherit, label: inheritedLabel }] : [];
-  const options: NotificationOption[] = [...inherited, ...LEVELS];
-  const inheritedName = LEVELS.find((option) => option.level === inheritedLevel)?.label;
+  const options: NotificationOption[] = [...inherited, ...levels];
+  const inheritedName = levels.find((option) => option.level === inheritedLevel)?.label;
   const isInherited = level === NotificationLevel.Inherit;
   const name = (isInherited && inheritedName) || options.find((option) => option.level === level)?.label;
 
@@ -61,7 +57,7 @@ export const renderNotificationItem = ({
     <MenuItem
       key="notifications"
       id="notifications"
-      label="Notification Settings"
+      label={intl.string(t.NOTIFICATION_SETTINGS)}
       subtext={showsLevel ? name : undefined}
       action={onOpenSettings}
     >

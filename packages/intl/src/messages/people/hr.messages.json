@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# član} few {# člana} other {# članova}}",
   "ERROR_GENERIC_TITLE": "Ups, nešto je pošlo po zlu...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Nema nikoga u ovom postu.",
+  "GROUP_OWNER": "Vlasnik grupe",
   "GUILD_OWNER": "Vlasnik servera",
   "GUILD_PARTNERED": "Discord partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Usvoji tag",

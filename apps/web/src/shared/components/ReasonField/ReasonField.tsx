@@ -10,5 +10,5 @@ export interface ReasonFieldProps extends Omit<TextAreaProps, 'value' | 'onChang
 
 /** The reason for a moderation action, which ends up in the server's audit log. */
 export const ReasonField = ({ onChange, ...props }: ReasonFieldProps) => (
-  <TextArea label="Reason" rows={2} {...props} maxLength={MAX_LENGTH} onChange={(value) => onChange(value)} />
+  <TextArea rows={2} {...props} maxLength={MAX_LENGTH} onChange={(value) => onChange(value)} />
 );

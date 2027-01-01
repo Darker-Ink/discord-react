@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef } from 'react';
 import {
   Clickable,
@@ -24,7 +25,7 @@ export const EmojiButton = ({
   className,
   position = 'bottom',
   align = 'right',
-  'aria-label': label = 'Add Emoji',
+  'aria-label': label = intl.string(t.CHAT_INPUT_BUTTON_INSERT_EMOJI),
   ...props
 }: EmojiButtonProps) => {
   const ref = useRef<HTMLDivElement>(null);

@@ -1,4 +1,5 @@
 import { NotificationLevel, type Channel, type ChannelOverride } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { client } from './client';
 import { renderMuteItem } from './renderMuteItem';
 import { renderNotificationItem } from './renderNotificationItem';
@@ -17,7 +18,7 @@ export const renderChannelNotificationItems = (
 
   renderNotificationItem({
     level: override?.message_notifications ?? NotificationLevel.Inherit,
-    inheritedLabel: parentId ? 'Use Category Default' : 'Use Server Default',
+    inheritedLabel: intl.string(parentId ? t.FORM_LABEL_DEFAULT_CATEGORY : t.FORM_LABEL_DEFAULT),
     inheritedLevel,
     onChange: (level) => void client.guilds.setChannelNotificationLevel(guildId, id, level),
   }),

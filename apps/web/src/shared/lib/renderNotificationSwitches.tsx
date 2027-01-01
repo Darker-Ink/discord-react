@@ -1,4 +1,5 @@
 import { HighlightLevel, type GuildSettings } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuCheckboxItem, MenuGroup } from 'discord-mana';
 import { client } from './client';
 
@@ -12,32 +13,28 @@ export const renderNotificationSwitches = (guildId: string, settings: GuildSetti
     <MenuGroup key="suppress">
       <MenuCheckboxItem
         id="suppress-everyone"
-        label={
-          <>
-            Suppress <strong>@everyone</strong> and <strong>@here</strong>
-          </>
-        }
+        label={intl.format(t.FORM_LABEL_SUPPRESS_EVERYONE, {})}
         checked={settings?.suppress_everyone ?? false}
         action={() => update({ suppress_everyone: !settings?.suppress_everyone })}
       />
 
       <MenuCheckboxItem
         id="suppress-roles"
-        label="Suppress All Role @mentions"
+        label={intl.string(t.FORM_LABEL_SUPPRESS_ROLES)}
         checked={settings?.suppress_roles ?? false}
         action={() => update({ suppress_roles: !settings?.suppress_roles })}
       />
 
       <MenuCheckboxItem
         id="suppress-highlights"
-        label="Suppress Highlights"
+        label={intl.string(t.FORM_LABEL_SUPPRESS_HIGHLIGHTS)}
         checked={areHighlightsOff}
         action={() => update({ notify_highlights: areHighlightsOff ? HighlightLevel.On : HighlightLevel.Off })}
       />
 
       <MenuCheckboxItem
         id="mute-events"
-        label="Mute New Events"
+        label={intl.string(t.FORM_LABEL_MUTE_SCHEDULED_EVENTS)}
         checked={settings?.mute_scheduled_events ?? false}
         action={() => update({ mute_scheduled_events: !settings?.mute_scheduled_events })}
       />
@@ -46,7 +43,7 @@ export const renderNotificationSwitches = (guildId: string, settings: GuildSetti
     <MenuGroup key="mobile">
       <MenuCheckboxItem
         id="mobile-push"
-        label="Mobile Push Notifications"
+        label={intl.string(t.FORM_LABEL_MOBILE_PUSH_NOTIFICATIONS)}
         checked={hasMobilePush}
         action={() => update({ mobile_push: !hasMobilePush })}
       />

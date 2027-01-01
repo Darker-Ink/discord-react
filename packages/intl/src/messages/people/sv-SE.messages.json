@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmar}}",
   "ERROR_GENERIC_TITLE": "Oj då, något gick snett ...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Det finns ingen i den här posten.",
+  "GROUP_OWNER": "Gruppägare",
   "GUILD_OWNER": "Serverägare",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Använd tagg",

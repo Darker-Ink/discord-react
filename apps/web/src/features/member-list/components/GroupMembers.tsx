@@ -1,4 +1,5 @@
 import type { Channel, User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   AdvancedScrollerThin,
   Button,
@@ -28,9 +29,9 @@ export const GroupMembers = ({ channel }: { channel: Channel }) => {
 
   return (
     <ListNavigatorProvider navigator={navigator}>
-      <AdvancedScrollerThin {...scrollerProps} aria-label="Members" className={styles.scroller} fade>
+      <AdvancedScrollerThin {...scrollerProps} aria-label={intl.string(t.MEMBERS)} className={styles.scroller} fade>
         <Heading variant="body-sm/medium" color="channels-default" className={styles.header}>
-          Members—{people.length}
+          {intl.string(t.MEMBERS)}—{people.length}
         </Heading>
 
         {people.map(({ id }, index) => (
@@ -50,7 +51,7 @@ export const GroupMembers = ({ channel }: { channel: Channel }) => {
               variant="secondary"
               fullWidth
               icon={GroupPlusIcon}
-              text="Invite to Group DM"
+              text={intl.string(t.INVITE_TO_GROUP_DM)}
               onClick={() => void openAddPeople(channel)}
             />
           </div>

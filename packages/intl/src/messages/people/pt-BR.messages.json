@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membro} other {# membros}}",
   "ERROR_GENERIC_TITLE": "Ops, algo deu errado...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Não tem ninguém nessa postagem.",
+  "GROUP_OWNER": "Dono(a) do grupo",
   "GUILD_OWNER": "Dono(a) do servidor",
   "GUILD_PARTNERED": "Parceiro(a) do Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adotar tag",

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { AccessibilityAnnouncer, Clickable, ImageIcon, RotateIcon, Slider, Tooltip } from 'discord-mana';
 import styles from './CropTools.module.css';
@@ -12,7 +13,10 @@ interface CropToolsProps {
 export const CropTools = ({ crop, disabled }: CropToolsProps) => {
   const rotate = () => {
     crop.rotate();
-    AccessibilityAnnouncer.announce(`Rotated to ${(crop.state.rotation + 90) % 360} degrees`);
+
+    AccessibilityAnnouncer.announce(
+      intl.formatToPlainString(t.AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT, { degrees: (crop.state.rotation + 90) % 360 }),
+    );
   };
 
   return (
@@ -22,14 +26,16 @@ export const CropTools = ({ crop, disabled }: CropToolsProps) => {
 
         <div className={styles.slider}>
           <Slider
-            aria-label="Image scale"
+            aria-label={intl.string(t.IMAGE_UPLOAD_SCALE_A11Y_LABEL)}
             minValue={MIN_ZOOM}
             maxValue={MAX_ZOOM}
             step={0.025}
             hideTooltip
             disabled={disabled}
             value={crop.state.zoom}
-            formatValue={(zoom) => `${Math.round(zoom * 100)} percent`}
+            formatValue={(zoom) =>
+              intl.formatToPlainString(t.IMAGE_UPLOAD_SCALE_VALUE_A11Y_LABEL, { percent: Math.round(zoom * 100) })
+            }
             onChange={crop.zoomTo}
           />
         </div>
@@ -37,10 +43,10 @@ export const CropTools = ({ crop, disabled }: CropToolsProps) => {
         <ImageIcon className={styles.zoomIcon} size="md" color="currentColor" />
       </div>
 
-      <Tooltip text="Rotate">
+      <Tooltip text={intl.string(t.AVATAR_UPLOAD_ROTATE)}>
         <Clickable
           className={clsx(styles.rotate, { [styles.disabled]: disabled })}
-          aria-label="Rotate clockwise"
+          aria-label={intl.string(t.AVATAR_UPLOAD_ROTATE_ARIA_LABEL)}
           aria-disabled={disabled}
           onClick={disabled ? undefined : rotate}
         >

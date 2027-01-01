@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { OverwriteType } from 'discord-api-types/v10';
 import {
@@ -18,8 +19,8 @@ import styles from './AudienceRow.module.css';
 import { searchAudience, type Audience, type MemberOrRole } from './audience';
 
 const SECTIONS = [
-  { title: 'Roles', key: 'roles' },
-  { title: 'Members', key: 'members' },
+  { title: t.ROLES, key: 'roles' },
+  { title: t.MEMBERS, key: 'members' },
 ] as const;
 
 export interface AudienceModalProps extends Omit<ModalProps, 'input' | 'listProps' | 'children' | 'size'> {
@@ -183,7 +184,7 @@ export const AudienceModal = ({
 
           renderSection: ({ section }) => (
             <Heading key={SECTIONS[section].key} className={styles.heading} variant="heading-xs/semibold">
-              {SECTIONS[section].title}
+              {intl.string(SECTIONS[section].title)}
             </Heading>
           ),
 

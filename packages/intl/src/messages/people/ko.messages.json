@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number}명",
   "ERROR_GENERIC_TITLE": "이런, 무언가가 잘못되었어요...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "이 포스트에 아무도 없어요.",
+  "GROUP_OWNER": "그룹 주인",
   "GUILD_OWNER": "서버 주인",
   "GUILD_PARTNERED": "Discord 파트너",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "태그 적용",

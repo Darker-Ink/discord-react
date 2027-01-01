@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useMemo } from 'react';
 import { DateInput, TimeInput, toMoment } from 'discord-mana';
 import styles from './DateTimeFields.module.css';
@@ -38,8 +39,8 @@ export const DateTimeFields = ({
   onChange,
   minDate,
   maxDate,
-  dateLabel = 'Date',
-  timeLabel = 'Time',
+  dateLabel = intl.string(t.DATE),
+  timeLabel = intl.string(t.TIME),
   intervalInMinutes,
   includeSeconds,
   autoFocus,

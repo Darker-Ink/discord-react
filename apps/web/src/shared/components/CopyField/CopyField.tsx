@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useEffect, useState } from 'react';
 import { ButtonColors, CopyInput, type CopyInputProps } from 'discord-mana';
 
@@ -27,7 +28,7 @@ export const CopyField = (props: CopyFieldProps) => {
   return (
     <CopyInput
       {...props}
-      text={isCopied ? 'Copied' : 'Copy'}
+      text={intl.string(isCopied ? t.COPIED : t.COPY)}
       mode={isCopied ? 'success' : 'default'}
       buttonColor={ButtonColors.BRAND}
       onCopy={(text) => void copy(text)}

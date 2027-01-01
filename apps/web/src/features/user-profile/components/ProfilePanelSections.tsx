@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   Text,
   UserProfileActivities,
@@ -48,7 +49,10 @@ export const ProfilePanelSections = ({ data, onOpenProfile }: ProfilePanelSectio
 
       <UserProfileBioSection userBio={displayProfile?.bio} onOpenProfile={onOpenProfile} />
 
-      <UserProfileSection heading={user.bot ? 'Created On' : i18n.MEMBER_SINCE} headingColor="text-strong">
+      <UserProfileSection
+        heading={user.bot ? intl.string(t.BOT_PROFILE_CREATED_ON) : i18n.MEMBER_SINCE}
+        headingColor="text-strong"
+      >
         <Text variant="body-sm/normal">{i18n.DATE_FORMAT(memberSince)}</Text>
       </UserProfileSection>
 

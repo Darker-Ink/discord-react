@@ -63,7 +63,6 @@ export const ChannelPicker = ({
   multiple,
   value,
   onChange,
-  placeholder = 'Select a channel',
   ...props
 }: ChannelPickerProps) => {
   const options = useMemo(
@@ -87,7 +86,6 @@ export const ChannelPicker = ({
             },
           })}
       options={options}
-      placeholder={placeholder}
     />
   );
 };

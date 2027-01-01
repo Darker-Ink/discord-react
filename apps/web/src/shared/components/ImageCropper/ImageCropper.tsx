@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef } from 'react';
 import clsx from 'clsx';
 import { CircleErrorIcon, FocusRing, KeyCombo, Text } from 'discord-mana';
@@ -32,7 +33,7 @@ export const ImageCropper = ({ crop, disabled = false, 'aria-label': label }: Im
             {hasFailed ? (
               <Text className={styles.error} variant="body-md/normal" color="text-feedback-critical" role="alert">
                 <CircleErrorIcon size="sm" color="currentColor" />
-                Failed to load the image. Please try again.
+                {intl.string(t.LOAD_IMAGE_ERROR)}
               </Text>
             ) : (
               <>
@@ -51,14 +52,14 @@ export const ImageCropper = ({ crop, disabled = false, 'aria-label': label }: Im
           color="text-muted"
           aria-hidden
         >
-          {canMove ? (
-            <>
-              <KeyCombo shortcut="up+down+left+right" /> to reposition. Hold <KeyCombo shortcut="shift" /> to move
-              faster.
-            </>
-          ) : (
-            'Zoom in to enable repositioning'
-          )}
+          {canMove
+            ? intl.format(t.IMAGE_CROP_KEYBOARD_HINT, {
+                arrowKeys: '',
+                arrowKeysHook: (_, key) => <KeyCombo key={key} shortcut="up+down+left+right" />,
+                shiftKey: '',
+                shiftKeyHook: (_, key) => <KeyCombo key={key} shortcut="shift" />,
+              })
+            : intl.string(t.IMAGE_CROP_KEYBOARD_CANNOT_REPOSITION)}
         </Text>
       )}
 

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { OverwriteType } from 'discord-api-types/v10';
 import clsx from 'clsx';
 import {
@@ -80,7 +81,7 @@ export const AudienceRow = ({ item, id, isActive, isSelected, isDisabled, onHove
 
       {isRole && (
         <Text variant="body-xs/normal" color="text-muted">
-          Role
+          {intl.string(t.PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE)}
         </Text>
       )}
     </Clickable>

@@ -1,11 +1,12 @@
+import { intl, t } from '@discord-react/intl';
 import { defineAlert } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';
 
 const imageFailed = defineAlert(() => ({
-  title: 'Oops, something went wrong...',
-  subtitle: 'Unable to process image',
+  title: intl.string(t.PREMIUM_ALERT_ERROR_TITLE),
+  subtitle: intl.string(t.UNABLE_TO_PROCESS_IMAGE),
   role: 'dialog',
-  buttonText: 'Got It',
+  buttonText: intl.string(t.GOT_IT),
 }));
 
 /** The file as a data URI. When the browser can't show it as an image it tells them, and gives null. */

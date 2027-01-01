@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmer}}",
   "ERROR_GENERIC_TITLE": "Hovsa, noget gik galt…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Der er ikke nogen i dette opslag.",
+  "GROUP_OWNER": "Gruppeejer",
   "GUILD_OWNER": "Ejer af server",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Brug tag",

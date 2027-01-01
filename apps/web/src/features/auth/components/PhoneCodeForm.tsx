@@ -28,7 +28,7 @@ export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel
         <AuthHeader title={title} description={intl.format(description, { onResendClick: onResend })} />
 
         <div>
-          <CodeField onComplete={(code) => void submit(code)} />
+          <CodeField aria-label={title} onComplete={(code) => void submit(code)} />
 
           {error && (
             <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">

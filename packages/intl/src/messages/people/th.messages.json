@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, สมาชิก {count, number} คน",
   "ERROR_GENERIC_TITLE": "ขออภัย เกิดข้อผิดพลาด...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "ไม่มีใครในโพสต์นี้",
+  "GROUP_OWNER": "เจ้าของกลุ่ม",
   "GUILD_OWNER": "เจ้าของเซิร์ฟเวอร์",
   "GUILD_PARTNERED": "Discord พาร์ทเนอร์",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "นำแท็กไปใช้",

@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# Mitglied} other {# Mitglieder}}",
   "ERROR_GENERIC_TITLE": "Ups, da ist etwas schiefgelaufen …",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "In diesem Post ist niemand.",
+  "GROUP_OWNER": "Gruppenbesitzer",
   "GUILD_OWNER": "Servereigentümer",
   "GUILD_PARTNERED": "Discord-Partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Tag übernehmen",

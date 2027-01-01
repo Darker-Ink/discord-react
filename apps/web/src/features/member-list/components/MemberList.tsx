@@ -1,4 +1,5 @@
 import { ChannelType, isThread, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MessageActionsContext, type MessageActions } from 'discord-mana';
 import { ProfilePopout } from '@/features/user-profile';
 import { ResolversProvider } from '@/shared/components/ResolversProvider';
@@ -40,7 +41,10 @@ const OpenMemberList = ({ channel }: { channel: Channel }) => {
   const resolvers = useResolvers(channel.guild_id);
 
   return (
-    <aside className={styles.container} aria-label={`Members list for ${name}`}>
+    <aside
+      className={styles.container}
+      aria-label={channel.guild_id && intl.formatToPlainString(t.MEMBERS_LIST_LANDMARK_LABEL, { channel: name })}
+    >
       <ResolversProvider resolvers={resolvers}>
         <MessageActionsContext.Provider value={ACTIONS}>
           <Members channel={channel} />

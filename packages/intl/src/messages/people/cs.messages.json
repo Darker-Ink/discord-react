@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# člen} few {# členové} other {# členů}}",
   "ERROR_GENERIC_TITLE": "Jej, něco se pokazilo…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "V tomto příspěvku nikdo není.",
+  "GROUP_OWNER": "Majitel skupiny",
   "GUILD_OWNER": "Majitel serveru",
   "GUILD_PARTNERED": "Partner Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Použít štítek",

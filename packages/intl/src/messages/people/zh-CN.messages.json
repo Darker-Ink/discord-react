@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}，{count, number} 位成员",
   "ERROR_GENERIC_TITLE": "哎呀，哪里出错了...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "该帖子中没有任何用户。",
+  "GROUP_OWNER": "群组所有者",
   "GUILD_OWNER": "服务器所有者",
   "GUILD_PARTNERED": "Discord 合作伙伴",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "采用标签",

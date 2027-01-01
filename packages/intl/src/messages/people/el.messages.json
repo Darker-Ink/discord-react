@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# μέλος} other {# μέλη}}",
   "ERROR_GENERIC_TITLE": "Ωχ! Κάτι πήγε στραβά...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Δεν υπάρχει κανείς σε αυτή τη δημοσίευση.",
+  "GROUP_OWNER": "Ιδιοκτήτης ομάδας",
   "GUILD_OWNER": "Ιδιοκτήτης διακομιστή",
   "GUILD_PARTNERED": "Συνεργάτης Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Χρήση tag",

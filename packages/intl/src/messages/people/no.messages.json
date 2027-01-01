@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmer}}",
   "ERROR_GENERIC_TITLE": "Oops, noe gikk galt …",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Det er ingen i dette innlegget.",
+  "GROUP_OWNER": "Gruppeeier",
   "GUILD_OWNER": "Servereier",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Ta i bruk tagg",

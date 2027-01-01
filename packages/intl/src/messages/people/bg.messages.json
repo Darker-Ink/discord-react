@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# член} other {# членове}}",
   "ERROR_GENERIC_TITLE": "Опа, нещо се обърка...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "В тази публикация няма никой.",
+  "GROUP_OWNER": "Собственик на групата",
   "GUILD_OWNER": "Собственик на сървъра",
   "GUILD_PARTNERED": "Партньор на Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Вземи таг",

@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# lid} other {# leden}}",
   "ERROR_GENERIC_TITLE": "Oeps, er ging iets fout...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Er bevindt zich niemand in deze post.",
+  "GROUP_OWNER": "Groepseigenaar",
   "GUILD_OWNER": "Eigenaar server",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Tag gebruiken",

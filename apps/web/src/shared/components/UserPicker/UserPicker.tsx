@@ -7,11 +7,11 @@ export interface UserPickerProps extends PickerProps<Person> {
   people: Person[];
 
   /** Names the list for screen readers. */
-  label?: string;
+  label: string;
 }
 
 /** Picks people. Put it in a modal's body. */
-export const UserPicker = ({ people, label = 'People', ...props }: UserPickerProps) => (
+export const UserPicker = ({ people, label, ...props }: UserPickerProps) => (
   <SearchPicker
     {...props}
     items={people}

@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} tag",
   "ERROR_GENERIC_TITLE": "Hoppá, valami hiba történt...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Senki sincs ebben a bejegyzésben.",
+  "GROUP_OWNER": "Csoport tulajdonosa",
   "GUILD_OWNER": "Szervertulajdonos",
   "GUILD_PARTNERED": "Discord partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Címke elhelyezése",

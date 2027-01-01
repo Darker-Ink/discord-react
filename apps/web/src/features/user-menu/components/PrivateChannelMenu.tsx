@@ -119,6 +119,7 @@ const GroupMenu = ({ channel, onClose }: MenuProps) => {
             action={() => void openInviteList(channel)}
           />
         )}
+
         <MenuItem id="edit-gdm" label={intl.string(t.EDIT_GDM)} action={() => void openEditGroup(channel)} />
       </MenuGroup>
 

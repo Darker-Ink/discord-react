@@ -1,4 +1,5 @@
 import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { renderCreateChannelItems } from '@/features/channels';
@@ -44,18 +45,18 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
   const level = settings?.message_notifications ?? NotificationLevel.Inherit;
 
   return (
-    <Menu navId="guild-menu" aria-label={`${guild.name} actions`} onClose={onClose} onSelect={onClose}>
+    <Menu navId="guild-menu" aria-label={intl.string(t.GUILD_ACTIONS_MENU_LABEL)} onClose={onClose} onSelect={onClose}>
       <MenuGroup>
         <MenuItem
           id="mark-read"
-          label="Mark As Read"
+          label={intl.string(t.MARK_AS_READ)}
           disabled={!hasUnreads}
           action={() => void client.readStates.markGuildsRead([guildId])}
         />
       </MenuGroup>
 
       <MenuGroup>
-        <MenuItem id="invite" label="Invite to Server" action={() => openInvite(guildId)} />
+        <MenuItem id="invite" label={intl.string(t.INVITE_TO_SERVER)} action={() => openInvite(guildId)} />
       </MenuGroup>
 
       <MenuGroup>
@@ -75,7 +76,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
 
         <MenuCheckboxItem
           id="hide-muted"
-          label="Hide Muted Channels"
+          label={intl.string(t.HIDE_MUTED_CHANNELS)}
           checked={areMutedHidden}
           action={() => void client.guilds.setMutedChannelsHidden(guildId, !areMutedHidden)}
         />
@@ -83,7 +84,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         {guild.features.includes(GuildFeature.Community) && (
           <MenuCheckboxItem
             id="show-all"
-            label="Show All Channels"
+            label={intl.string(t.GUILD_CHANNEL_OPT_IN)}
             checked={areAllShown}
             action={() => void client.guilds.setAllChannelsShown(guildId, !areAllShown)}
           />
@@ -92,15 +93,20 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
 
       <MenuGroup>
         {canAny(...GUILD_SETTINGS_PERMISSIONS) && renderGuildSettingsItem(guild, canAny)}
-        <MenuItem id="privacy" label="Privacy Settings" action={() => openPrivacySettings(guildId)} />
-        <MenuItem id="profile" label="Edit Per-server Profile" action={() => openNickname(guildId, userId ?? '')} />
+        <MenuItem id="privacy" label={intl.string(t.PRIVACY_SETTINGS)} action={() => openPrivacySettings(guildId)} />
+
+        <MenuItem
+          id="profile"
+          label={intl.string(t.CHANGE_IDENTITY)}
+          action={() => openNickname(guildId, userId ?? '')}
+        />
       </MenuGroup>
 
       <MenuGroup>
         {renderCreateChannelItems(guildId, can)}
 
         {can(Permissions.CreateEvents) && (
-          <MenuItem id="create-event" label="Create Event" action={() => openCreateEvent(guildId)} />
+          <MenuItem id="create-event" label={intl.string(t.SCHEDULE_EVENT)} action={() => openCreateEvent(guildId)} />
         )}
       </MenuGroup>
 
@@ -108,11 +114,16 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
 
       <MenuGroup>
         {guild.owner_id !== userId && (
-          <MenuItem id="leave" label="Leave Server" color="danger" action={() => openLeaveServer(guildId)} />
+          <MenuItem
+            id="leave"
+            label={intl.string(t.LEAVE_SERVER)}
+            color="danger"
+            action={() => openLeaveServer(guildId)}
+          />
         )}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && renderCopyItem('Copy Server ID', guildId)}</MenuGroup>
+      <MenuGroup>{isDeveloper && renderCopyItem(intl.string(t.COPY_ID_GUILD), guildId)}</MenuGroup>
     </Menu>
   );
 };

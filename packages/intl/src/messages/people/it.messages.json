@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membro} other {# membri}}",
   "ERROR_GENERIC_TITLE": "Ops, qualcosa è andato storto...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Non c'è nessuno in questo post.",
+  "GROUP_OWNER": "Proprietario del gruppo",
   "GUILD_OWNER": "Proprietario del server",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adotta tag",
   "GUILD_PROFILE_CTA_APPLY_TO_JOIN": "Candidati per unirti",

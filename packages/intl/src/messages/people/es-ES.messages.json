@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# miembro} other {# miembros}}",
   "ERROR_GENERIC_TITLE": "Ups, algo ha fallado...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "No hay nadie en esta publicación.",
+  "GROUP_OWNER": "Propietario del grupo",
   "GUILD_OWNER": "Propietario del servidor",
   "GUILD_PARTNERED": "Socio de Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adoptar etiqueta",

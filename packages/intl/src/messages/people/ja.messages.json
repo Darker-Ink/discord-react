@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} 人のメンバー",
   "ERROR_GENERIC_TITLE": "おっと、問題が起きたようです…",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "この投稿には誰もいません。",
+  "GROUP_OWNER": "グループの所有者",
   "GUILD_OWNER": "サーバー管理人",
   "GUILD_PARTNERED": "Discordパートナー",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "タグを導入",

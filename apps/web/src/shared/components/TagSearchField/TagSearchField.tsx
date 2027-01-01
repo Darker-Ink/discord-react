@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef, type InputHTMLAttributes, type Ref } from 'react';
 import clsx from 'clsx';
 import { Anchor, Avatar, FocusRing, ScrollerThin, XSmallIcon, useMergeRefs } from 'discord-mana';
@@ -46,7 +47,7 @@ export const TagSearchField = ({
               {avatar && <Avatar src={avatar} size="SIZE_16" aria-hidden />}
               {color && <span className={styles.color} style={{ backgroundColor: color }} />}
               <span className={styles.label}>{label}</span>
-              <XSmallIcon className={styles.remove} size="md" color="currentColor" aria-label="Remove" />
+              <XSmallIcon className={styles.remove} size="md" color="currentColor" aria-label={intl.string(t.REMOVE)} />
             </Anchor>
           ))}
 

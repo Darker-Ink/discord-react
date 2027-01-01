@@ -138,10 +138,14 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
             onChange={selectFile}
             onError={setFileError}
             extensions={canUploadLottie ? [...STICKER_EXTENSIONS, LOTTIE_EXTENSION] : STICKER_EXTENSIONS}
-            maxSize={MAX_STICKER_SIZE}
-            tooBigText={intl.formatToPlainString(t.GUILD_STICKER_FILE_TOO_BIG, {
-              maxSize: formatMaxSize(MAX_STICKER_SIZE),
-            })}
+            wrongTypeText={() => intl.string(t.GUILD_STICKER_UNKNOWN_MIME_TYPE)}
+            sizeLimit={{
+              maxSize: MAX_STICKER_SIZE,
+
+              tooBigText: intl.formatToPlainString(t.GUILD_STICKER_FILE_TOO_BIG, {
+                maxSize: formatMaxSize(MAX_STICKER_SIZE),
+              }),
+            }}
             prepare={prepareSticker}
           />
         )}

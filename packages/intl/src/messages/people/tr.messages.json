@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} üye",
   "ERROR_GENERIC_TITLE": "Tüh, bir şey yanlış gitti...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Bu gönderide kimse yok.",
+  "GROUP_OWNER": "Grup Sahibi",
   "GUILD_OWNER": "Sunucu Sahibi",
   "GUILD_PARTNERED": "Discord Ortağı",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Etiketi Kullan",

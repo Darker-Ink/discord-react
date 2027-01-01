@@ -11,18 +11,13 @@ export interface CodeFieldProps {
   onComplete: (code: string) => void;
 
   /** Read out by screen readers. */
-  'aria-label'?: string;
+  'aria-label': string;
 }
 
 const ARROW_STEPS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
 
 /** A box for each digit of a code. */
-export const CodeField = ({
-  length = 6,
-  disabled = false,
-  onComplete,
-  'aria-label': label = 'Code',
-}: CodeFieldProps) => {
+export const CodeField = ({ length = 6, disabled = false, onComplete, 'aria-label': label }: CodeFieldProps) => {
   const [digits, setDigits] = useState<string[]>(() => Array(length).fill(''));
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -86,7 +81,7 @@ export const CodeField = ({
               inputs.current[index] = input;
             }}
             className={clsx(styles.digit, { [styles.half]: index === length / 2 })}
-            aria-label={`Digit ${index + 1} of ${length}`}
+            aria-label={label}
             inputMode="numeric"
             autoComplete={index === 0 ? 'one-time-code' : 'off'}
             autoFocus={index === 0}

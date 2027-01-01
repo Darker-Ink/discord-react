@@ -20,8 +20,8 @@ export interface FileDropFieldProps extends FieldOwnProps, FileRules {
   /** For errors that are shown somewhere else than under the field. */
   onError?: (message: string) => void;
 
-  placeholder?: string;
-  buttonText?: string;
+  placeholder: string;
+  buttonText: string;
 }
 
 /** Click it or drop a file on it. Files of the wrong type or that are too big show an error instead. */
@@ -29,12 +29,11 @@ export const FileDropField = ({
   file,
   onChange,
   onError,
-  placeholder = 'Choose a file',
-  buttonText = 'Browse',
+  placeholder,
+  buttonText,
   extensions,
   wrongTypeText,
-  maxSize,
-  tooBigText,
+  sizeLimit,
   prepare,
   ...props
 }: FileDropFieldProps) => {
@@ -44,7 +43,7 @@ export const FileDropField = ({
   const [isDropping, setIsDropping] = useState(false);
 
   const selectFile = async (selected: File) => {
-    const result = await checkFile(selected, { extensions, wrongTypeText, maxSize, tooBigText, prepare });
+    const result = await checkFile(selected, { extensions, wrongTypeText, sizeLimit, prepare });
 
     if ('error' in result) {
       (onError ?? setError)(result.error);

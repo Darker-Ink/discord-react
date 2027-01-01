@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { Text } from 'discord-mana';
@@ -16,7 +17,7 @@ export interface ProTipProps {
 export const ProTip = ({ children, inline = false, className }: ProTipProps) => (
   <div className={clsx({ [styles.inline]: inline }, className)}>
     <Text className={styles.label} tag="div" variant="body-sm/semibold" color="text-feedback-positive">
-      Protip:
+      {intl.string(t.FORM_LABEL_ROLES_PRO_TIP)}:
     </Text>
 
     <Text className={styles.tip} variant="body-sm/normal" color="text-subtle">

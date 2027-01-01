@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} मेम्बर",
   "ERROR_GENERIC_TITLE": "ओह, कुछ गड़बड़ी हो गई...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "इस पोस्ट में कोई नहीं है.",
+  "GROUP_OWNER": "ग्रुप ओनर",
   "GUILD_OWNER": "सर्वर ओनर",
   "GUILD_PARTNERED": "Discord पार्टनर",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "टैग इस्तेमाल करें",

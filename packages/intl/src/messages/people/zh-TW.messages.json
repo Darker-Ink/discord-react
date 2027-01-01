@@ -3,6 +3,7 @@
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}，{count, number} 位成員",
   "ERROR_GENERIC_TITLE": "喔歐，出問題了...",
   "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "貼文中沒有人。",
+  "GROUP_OWNER": "群組擁有者",
   "GUILD_OWNER": "伺服器擁有者",
   "GUILD_PARTNERED": "Discord 合作夥伴",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "採用標籤",

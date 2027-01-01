@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { APIRole } from 'discord-api-types/v10';
 import {
   DEFAULT_ROLE_COLOR_STRING,
@@ -34,15 +35,20 @@ const RoleItem = ({ role }: { role: RoleOption }) => (
 
     {role.memberCount !== undefined && (
       <Text className={styles.count} variant="body-xs/normal" color="text-muted">
-        {role.memberCount.toLocaleString()}
-        <UserIcon size="xs" color="currentColor" aria-label="members" />
+        {intl.data.formatNumber(role.memberCount)}
+        <UserIcon size="xs" color="currentColor" aria-label={intl.string(t.MEMBERS)} />
       </Text>
     )}
   </div>
 );
 
 /** Picks roles. Put it in a modal's body. */
-export const RolePicker = ({ roles, label = 'Roles', placeholder = 'Search Roles', ...props }: RolePickerProps) => (
+export const RolePicker = ({
+  roles,
+  label = intl.string(t.ROLES),
+  placeholder = intl.string(t.SEARCH_ROLES),
+  ...props
+}: RolePickerProps) => (
   <SearchPicker
     {...props}
     items={roles}

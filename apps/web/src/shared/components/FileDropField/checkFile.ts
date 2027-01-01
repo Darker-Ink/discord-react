@@ -6,13 +6,10 @@ export interface FileRules {
   extensions: string[];
 
   /** What to say about any other file. */
-  wrongTypeText?: (file: File) => string;
+  wrongTypeText: (file: File) => string;
 
-  /** In bytes. */
-  maxSize?: number;
-
-  /** What to say about a file that's too big. */
-  tooBigText?: string;
+  /** In bytes, and what to say about a file that's bigger. */
+  sizeLimit?: { maxSize: number; tooBigText: string };
 
   /** Changes the file before its size is checked, like making an image smaller. Throw a `UserError` to refuse it. */
   prepare?: (file: File) => File | Promise<File>;
@@ -24,18 +21,18 @@ export const formatMaxSize = (bytes: number) => formatFileSize(bytes).replace('.
 type CheckedFile = { file: File } | { error: string };
 
 export const checkFile = async (original: File, rules: FileRules): Promise<CheckedFile> => {
-  const { extensions, maxSize = Infinity, prepare } = rules;
+  const { extensions, sizeLimit, prepare } = rules;
   const extension = original.name.split('.').at(-1)?.toLowerCase() ?? '';
 
   if (!extensions.includes(extension)) {
-    return { error: rules.wrongTypeText?.(original) ?? 'Unsupported file format' };
+    return { error: rules.wrongTypeText(original) };
   }
 
   try {
     const file = prepare ? await prepare(original) : original;
 
-    if (file.size > maxSize) {
-      return { error: rules.tooBigText ?? `That file was too big! Files must be under ${formatMaxSize(maxSize)}.` };
+    if (sizeLimit && file.size > sizeLimit.maxSize) {
+      return { error: sizeLimit.tooBigText };
     }
 
     return { file };
