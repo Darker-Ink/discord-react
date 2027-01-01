@@ -11,16 +11,19 @@ import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
 import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
 import { openInvite } from '@/features/invites';
+import { openVoiceChat } from '@/features/voice';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { renderChannelNotificationItems } from '@/shared/lib/renderChannelNotificationItems';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { getChannelLink } from '@/shared/lib/routes';
 import { useChannelSiblings } from '@/features/channel-list/hooks/useChannelSiblings';
 import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
+import { setNamesHidden, useHiddenNames } from '@/features/channel-list/lib/hiddenNames';
+import { renderStatusItem } from '@/features/channel-list/lib/renderStatusItem';
 
 interface ChannelMenuProps {
   channel: Channel;
@@ -35,6 +38,10 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const isUnread = useIsUnread(channel);
   const isDeveloper = useDeveloperMode();
   const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
+
+  const hasHiddenNames = useHiddenNames()[channel.id] ?? false;
+  const status = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[channel.id]?.status) ?? undefined;
+  const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId === channel.id);
 
   const isVoice = isVocal(channel);
   const canManage = can(Permissions.ManageChannels);
@@ -78,14 +85,15 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {isVoice && <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} />}
+        {isVoice && <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} action={() => openVoiceChat(channel)} />}
+        {renderStatusItem(channel, { status, isConnected, canManage })}
 
         {isVoice && (
           <MenuCheckboxItem
             id="hide-names"
             label={intl.string(t.VOICE_CHANNEL_HIDE_NAMES)}
-            checked={false}
-            action={notBuiltYet}
+            checked={hasHiddenNames}
+            action={() => setNamesHidden(channel.id, !hasHiddenNames)}
           />
         )}
       </MenuGroup>

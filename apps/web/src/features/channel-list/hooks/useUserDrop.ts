@@ -38,7 +38,14 @@ export const useUserDrop = (channel: Channel) => {
         }
       },
 
-      onDragLeave: () => dragOver(null),
+      onDragLeave: ({ currentTarget, relatedTarget }: DragEvent) => {
+        const isStillInside = relatedTarget instanceof Node && currentTarget.contains(relatedTarget);
+
+        // The mouse may be over another channel by now.
+        if (!isStillInside && getDragged()?.overChannelId === channel.id) {
+          dragOver(null);
+        }
+      },
 
       onDrop: (event: DragEvent) => {
         const dragged = getDragged();

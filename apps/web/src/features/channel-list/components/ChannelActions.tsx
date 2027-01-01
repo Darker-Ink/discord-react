@@ -3,11 +3,10 @@ import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
 import type { ReactNode } from 'react';
-import { useLocation } from 'wouter';
 import { openInvite } from '@/features/invites';
+import { openVoiceChat } from '@/features/voice';
 import { RowAction } from '@/shared/components/RowAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { getChannelPath } from '@/shared/lib/routes';
 import styles from './ChannelActions.module.css';
 
 /** Any of these is enough to have something to edit. */
@@ -27,7 +26,6 @@ interface ChannelActionsProps {
 /** The buttons at the end of a channel. The one for the settings doesn't do anything yet. */
 export const ChannelActions = ({ channel, isSelected, isLocked = false, info }: ChannelActionsProps) => {
   const { can } = usePermissions(channel.id);
-  const [, navigate] = useLocation();
   const isVoice = isVocal(channel);
 
   if (isLocked) {
@@ -42,7 +40,7 @@ export const ChannelActions = ({ channel, isSelected, isLocked = false, info }: 
             className={clsx(styles.action, styles.onlyOnHover)}
             icon={ChatIcon}
             label={intl.string(t.OPEN_CHAT)}
-            onClick={() => navigate(getChannelPath(channel.guild_id, channel.id))}
+            onClick={() => openVoiceChat(channel)}
           />
         )}
 

@@ -38,7 +38,7 @@ export const UserMenu = ({ userId, guildId, channelId, onClose }: UserMenuProps)
   }
 
   return guildId ? (
-    <GuildUserMenu user={user} guildId={guildId} onClose={onClose} />
+    <GuildUserMenu user={user} guildId={guildId} channelId={channelId} onClose={onClose} />
   ) : (
     <GroupUserMenu user={user} channel={channel} onClose={onClose} />
   );

@@ -6,6 +6,7 @@ import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
+import { useVoiceItems } from '@/features/user-menu/hooks/useVoiceItems';
 import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
@@ -28,6 +29,7 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
   const copyId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
   const invite = useInviteItem(user, null);
   const currentUser = useCurrentUser();
+  const voice = useVoiceItems(user, null, channel?.id);
 
   const isManaging =
     channel && currentUser?.id === channel.owner_id && channel.recipient_ids?.includes(user.id) === true;
@@ -68,7 +70,10 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
         </MenuGroup>
       )}
 
+      <MenuGroup>{voice.volume}</MenuGroup>
+
       <MenuGroup>
+        {voice.sound}
         {renderAppsItem()}
         {invite}
         {relationship.friend}

@@ -13,3 +13,5 @@ export { voiceModals } from './modals';
 export { VerificationPopout } from './components/VerificationPopout';
 export { useVerificationGate } from './hooks/useVerificationGate';
 export { clickVoiceChannel, joinVoice, watchStream } from './lib/joinVoice';
+export { renderVolumeItem } from './lib/renderVolumeItem';
+export { openVoiceChat } from './lib/openVoiceChat';

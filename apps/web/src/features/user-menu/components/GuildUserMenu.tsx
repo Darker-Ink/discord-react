@@ -6,23 +6,26 @@ import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
 import { useModerationItems } from '@/features/user-menu/hooks/useModerationItems';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
+import { useVoiceItems } from '@/features/user-menu/hooks/useVoiceItems';
 import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 
 interface GuildUserMenuProps {
   user: User;
   guildId: string;
+  channelId?: string | null;
   onClose: () => void;
 }
 
 /** What the user can do with someone in a server. */
-export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) => {
+export const GuildUserMenu = ({ user, guildId, channelId, onClose }: GuildUserMenuProps) => {
   const person = usePersonItems(user, guildId);
   const relationship = useRelationshipItems(user);
   const moderation = useModerationItems(user, guildId);
   const mention = useMentionItem(user);
   const copyId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
   const invite = useInviteItem(user, guildId);
+  const voice = useVoiceItems(user, guildId, channelId);
 
   return (
     <Menu
@@ -31,6 +34,8 @@ export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) =>
       onClose={onClose}
       onSelect={undefined}
     >
+      <MenuGroup>{voice.speaker}</MenuGroup>
+
       <MenuGroup>
         {person.profile}
         {mention}
@@ -40,7 +45,10 @@ export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) =>
         {relationship.friendNickname}
       </MenuGroup>
 
+      <MenuGroup>{voice.volume}</MenuGroup>
+
       <MenuGroup>
+        {voice.sound}
         {moderation.nickname}
         {renderAppsItem()}
         {invite}
@@ -49,10 +57,17 @@ export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) =>
         {relationship.block}
       </MenuGroup>
 
-      <MenuGroup>{moderation.roles}</MenuGroup>
+      <MenuGroup>
+        {moderation.roles}
+        {voice.move}
+      </MenuGroup>
 
       <MenuGroup>
         {moderation.modView}
+        {voice.audience}
+        {voice.serverMute}
+        {voice.serverDeafen}
+        {voice.disconnect}
         {moderation.verify}
         {moderation.timeout}
         {moderation.kick}
