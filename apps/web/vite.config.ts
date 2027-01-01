@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => ({
 
     rolldownOptions: {
       output: {
-        // `site/keepOldFiles.ts` leaves these out.
+        // The worker's `keepOldFiles.ts` leaves these out.
         chunkFileNames: ({ facadeModuleId }) => {
           return `assets/${facadeModuleId?.startsWith(LANGUAGE) ? 'languages/' : ''}[name]-[hash].js`;
         },

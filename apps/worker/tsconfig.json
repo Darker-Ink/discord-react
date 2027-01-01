@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "incremental": true,
+    "tsBuildInfoFile": "../../.cache/tsc/worker.tsbuildinfo"
+  },
+  "include": ["src", "scripts"]
+}

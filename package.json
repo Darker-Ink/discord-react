@@ -18,7 +18,7 @@
     "messages": "node --experimental-strip-types --disable-warning=ExperimentalWarning packages/intl/build/cli.ts",
     "prepare": "pnpm --silent messages types",
     "check:styles": "node --experimental-strip-types --disable-warning=ExperimentalWarning apps/web/build/checkStyles.ts",
-    "typecheck": "pnpm --silent check:styles && pnpm --silent messages types && tsc -p packages && tsc -p apps/web && tsc -p apps/web/tsconfig.node.json && tsc -p apps/desktop",
+    "typecheck": "pnpm --silent check:styles && pnpm --silent messages types && tsc -p packages && tsc -p apps/web && tsc -p apps/web/tsconfig.node.json && tsc -p apps/desktop && tsc -p apps/worker",
     "lint": "eslint . --cache --cache-location .cache/eslint/",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

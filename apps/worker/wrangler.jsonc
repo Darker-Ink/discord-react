@@ -1,0 +1,25 @@
+{
+  "name": "inkcord",
+  "compatibility_date": "2026-11-20",
+
+  "main": "./src/index.ts",
+
+  // The web app, where `_headers` comes from `build/siteHeaders.ts`.
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+
+    // What isn't a file goes to the Worker.
+    "not_found_handling": "none",
+  },
+
+  // `scripts/keepOldFiles.ts` and `scripts/release.ts` fill it.
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "inkcord-assets" }],
+
+  // `wrangler deploy` makes its DNS record and certificate.
+  "routes": [{ "pattern": "client.discord-mana.dev", "custom_domain": true }],
+
+  // Only on that address.
+  "workers_dev": false,
+  "preview_urls": false,
+}

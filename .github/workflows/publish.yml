@@ -57,8 +57,10 @@ jobs:
       # Out of the repo, so that installing wrangler doesn't touch its packages.
       - name: Collect the files
         run: |
-          mkdir "$RUNNER_TEMP/site"
-          cp -r apps/web/dist apps/web/site apps/web/wrangler.jsonc "$RUNNER_TEMP/site/"
+          mkdir -p "$RUNNER_TEMP/site/web"
+          mv apps/web/dist "$RUNNER_TEMP/site/web/"
+          cp -r apps/worker "$RUNNER_TEMP/site/"
+          rm -rf "$RUNNER_TEMP/site/worker/node_modules" "$RUNNER_TEMP/site/worker/package.json"
 
       - name: Say that the secrets are missing
         if: env.HAS_SECRETS != 'true'
@@ -72,7 +74,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node apps/web/site/keepOldFiles.ts "$RUNNER_TEMP/site"
+        run: node apps/worker/scripts/keepOldFiles.ts "$RUNNER_TEMP/site/web/dist" "$RUNNER_TEMP/site/worker/wrangler.jsonc"
 
       - name: Publish
         if: env.HAS_SECRETS == 'true'
@@ -80,7 +82,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: ${{ runner.temp }}/site
+          workingDirectory: ${{ runner.temp }}/site/worker
           packageManager: npm
           wranglerVersion: 4.177.0
           command: deploy

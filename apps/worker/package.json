@@ -1,0 +1,15 @@
+{
+  "name": "@discord/worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What answers at client.discord-mana.dev when a file isn't enough.",
+  "type": "module",
+  "scripts": {
+    "create:key": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/createKey.ts"
+  },
+  "devDependencies": {
+    "@discord/updates": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "~6.0.3"
+  }
+}
