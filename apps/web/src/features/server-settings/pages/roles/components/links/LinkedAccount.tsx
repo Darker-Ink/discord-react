@@ -68,8 +68,8 @@ export const LinkedAccount = ({ links, integrations, isLocked, onRemove, onChang
             <tr>
               <th scope="col" />
 
-              {[t.ROLE_LINK_RULES_SUMMARY, t.ROLE_LINK_RULES_VALUE, t.ROLE_LINK_RULES_ENABLED].map((label) => (
-                <th key={label.toString()} scope="col">
+              {[t.ROLE_LINK_RULES_SUMMARY, t.ROLE_LINK_RULES_VALUE, t.ROLE_LINK_RULES_ENABLED].map((label, index) => (
+                <th key={index} scope="col">
                   <HiddenVisually>{intl.string(label)}</HiddenVisually>
                 </th>
               ))}

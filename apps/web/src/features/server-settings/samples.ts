@@ -12,6 +12,7 @@ import { closeLayer, openLayer } from '@/features/settings';
 import { openServerSettings } from './lib/openServerSettings';
 import type { ServerPageKey } from './lib/pageList';
 import type { OnboardingQuestion } from './lib/onboarding';
+import { serverSettingsStore } from './lib/serverSettingsStore';
 import { changeViewedRoles, stopViewing } from './lib/viewAsRole';
 import { serverSettingsModals } from './modals';
 
@@ -103,7 +104,10 @@ export const samples: ModalSamples = {
     'Server template page': openPage('template'),
     'Roles page': openPage('roles'),
 
+    // The settings aren't open then, so "Back" has to open them.
     'Viewing as a role': () => {
+      closeLayer();
+      serverSettingsStore.setState({ guildId: '' });
       changeViewedRoles(guild.id, ['302']);
       void openLayer(() => Promise.resolve(() => createElement(ViewedRolesBar, { guildId: guild.id })));
     },
