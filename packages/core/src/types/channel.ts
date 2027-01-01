@@ -15,6 +15,13 @@ export type ThreadMember = APIThreadMember & Partial<Mutable>;
 /** Slow mode counts these separately. */
 export type SlowmodeKind = 'message' | 'thread';
 
+export interface SafetyWarning {
+  id: string;
+  type: number;
+  expiry: string;
+  dismiss_timestamp?: string | null;
+}
+
 /** Every kind of channel in one flat type. */
 export interface Channel {
   id: string;
@@ -50,6 +57,12 @@ export interface Channel {
   is_message_request?: boolean;
   is_message_request_timestamp?: string | null;
   is_spam?: boolean;
+
+  /** About the other person in a DM. */
+  safety_warnings?: SafetyWarning[];
+
+  /** The user knows that someone they blocked is in the group. */
+  blocked_user_warning_dismissed?: boolean;
 
   /** Threads only. */
   thread_metadata?: APIThreadMetadata;

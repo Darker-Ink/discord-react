@@ -3,6 +3,7 @@ import type { Profile, ProfileMetadata } from '@core/types';
 import type { GuildClientEvents } from './client/guilds';
 import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
+import type { PrivateChannelClientEvents } from './client/privateChannels';
 import type { RelationshipClientEvents } from './client/relationships';
 import type { SettingsClientEvents } from './client/settings';
 import type { VoiceClientEvents } from './client/voice';
@@ -19,6 +20,7 @@ export interface ClientEvents
     GuildClientEvents,
     MemberClientEvents,
     MessageClientEvents,
+    PrivateChannelClientEvents,
     RelationshipClientEvents,
     SettingsClientEvents,
     UnreadClientEvents,

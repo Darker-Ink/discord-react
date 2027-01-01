@@ -4,7 +4,7 @@ import { createAuthActions } from './auth';
 import { createConnectionActions } from './connections';
 import { createGifActions } from './gifs';
 import { createReportActions } from './reports';
-import { createChannelActions } from './channels';
+import { createCallActions } from './calls';
 import type { ActionContext } from './context';
 import { createGuildListActions } from './guildList';
 import { createDraftActions } from './drafts';
@@ -21,11 +21,13 @@ import { createMemberSearchActions } from './memberSearch';
 import { createMemberActions } from './members';
 import { createMessageActions } from './messages';
 import { createReadStateActions } from './readStates';
+import { createPrivateChannelActions } from './privateChannels';
 import { createRelationshipActions } from './relationships';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
+import { createTypingActions } from './typing';
 import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
 import { createUserActions } from './users';
@@ -49,6 +51,8 @@ export type { IncidentActions } from './incidents';
 export type { InviteOptions } from './invites';
 export type { ComponentInteraction } from './interactions';
 export type { NewCustomStatus, SettableStatus } from './settings';
+export type { GroupChanges } from './privateChannels';
+export type { FriendRequestOptions, RelationshipOptions } from './relationships';
 export type { StageOptions } from './stages';
 export type { ForwardOptions, ReactionOptions } from './messages';
 export { UploadError } from './uploads';
@@ -74,7 +78,8 @@ export const createActions = (context: ActionContext) => {
     messages: createMessageActions(context, uploader),
     uploads: createUploadActions(context, uploader),
     drafts: createDraftActions(context),
-    channels: createChannelActions(context),
+    calls: createCallActions(context),
+    channels: createTypingActions(context),
     connections: createConnectionActions(context),
     gifs: createGifActions(context),
     guildList: createGuildListActions(context, settings),
@@ -89,6 +94,7 @@ export const createActions = (context: ActionContext) => {
     serverLists: createServerListActions(context),
     reports: createReportActions(context),
     readStates: createReadStateActions(context, threads.open),
+    privateChannels: createPrivateChannelActions(context),
     relationships: createRelationshipActions(context),
     settings,
     stages: createStageActions(context),

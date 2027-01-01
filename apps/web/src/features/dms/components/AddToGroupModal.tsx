@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Modal, Stack, type ModalAction, type ModalRenderProps } from 'discord-mana';
-import { addToConversation, createConversation } from '@/features/dms/lib/actions';
+import { client } from '@/shared/lib/client';
 import { confirmNewGroup } from '@/features/dms/lib/confirmNewGroup';
 import { GROUP_LIMIT, findSameGroups, type GroupSummary } from '@/features/dms/lib/groups';
 import { useSubmit } from '@/features/modals';
@@ -51,8 +51,8 @@ export const AddToGroupModal = ({
 
   const { submit, isPending, error } = useSubmit(async () => {
     const channelId = conversation
-      ? await addToConversation(conversation.id, selectedIds)
-      : (await createConversation(selectedIds, isGroup ? details : {}))?.id;
+      ? await client.privateChannels.addRecipients(conversation.id, selectedIds)
+      : await client.privateChannels.createGroup(selectedIds, isGroup ? details : {});
 
     onOpenConversation?.(channelId);
   }, onClose);

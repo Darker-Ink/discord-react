@@ -1,3 +1,4 @@
+export type { Call, CallsState } from './calls';
 export * from './channels';
 export * from './createEventStore';
 export * from './createReaders';
@@ -21,6 +22,7 @@ export * from './ownPresence';
 export * from './pins';
 export * from './notes';
 export * from './presences';
+export type { PrivateChannelsState } from './privateChannels';
 export * from './reactors';
 export * from './privateChannels';
 export * from './readStates';

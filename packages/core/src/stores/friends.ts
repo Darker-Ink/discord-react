@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { RelationshipType } from '@core/constants';
-import { isEqual } from '@core/lib';
+import { keepEqual } from '@core/lib';
 import type { Relationship, User } from '@core/types';
 import { createDerivedStore } from './createDerivedStore';
 import type { PresencesState } from './presences';
@@ -115,11 +115,7 @@ const calculate = ({ relationships, users, presences }: UsedStores, previous: Fr
     ignored: getIds('ignored'),
   };
 
-  const names = Object.keys(next) as (keyof FriendsState)[];
-
-  return Object.fromEntries(
-    names.map((name) => [name, isEqual(previous[name], next[name]) ? previous[name] : next[name]]),
-  ) as unknown as FriendsState;
+  return keepEqual(previous, next);
 };
 
 export const createFriendsStore = (stores: UsedStores): StoreApi<FriendsState> => {

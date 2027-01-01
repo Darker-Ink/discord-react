@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Modal, TextButton, showToast, type ModalRenderProps } from 'discord-mana';
-import { leaveGroups } from '@/features/dms/lib/actions';
+import { client } from '@/shared/lib/client';
 import { getLastActivity, type GroupSummary } from '@/features/dms/lib/groups';
 import { useSubmit } from '@/features/modals';
 import { pluralize } from '@/shared/lib/pluralize';
@@ -51,7 +51,7 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
   );
 
   const { submit, isPending, error } = useSubmit(async () => {
-    await leaveGroups([...selectedIds]);
+    await client.privateChannels.leaveGroups([...selectedIds]);
     showToast({ text: `Left ${pluralize(selectedIds.size, 'Group DM')}`, variant: 'success' });
   }, onClose);
 

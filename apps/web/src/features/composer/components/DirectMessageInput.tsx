@@ -30,7 +30,7 @@ export const DirectMessageInput = (props: UserPopoutMessageInputProps) => {
       return false;
     }
 
-    const channelId = await client.channels.openDirectMessage(user.id);
+    const channelId = await client.privateChannels.open(user.id);
 
     client.messages.send(channelId, { content });
     recordSentEmojis(content);

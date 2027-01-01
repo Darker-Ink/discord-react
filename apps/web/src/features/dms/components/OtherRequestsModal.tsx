@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Modal, type ModalRenderProps } from 'discord-mana';
-import { acceptFriendRequest, clearOtherRequests, ignoreFriendRequest } from '@/features/dms/lib/actions';
+import { client } from '@/shared/lib/client';
 import { useSubmit } from '@/features/modals';
 import type { Person } from '@/shared/lib/names';
 import { OtherRequestRow } from './OtherRequestRow';
@@ -20,7 +20,12 @@ interface OtherRequestsModalProps extends ModalRenderProps {
 export const OtherRequestsModal = ({ requests, onOpenProfile, ...modalProps }: OtherRequestsModalProps) => {
   const { onClose } = modalProps;
   const [remaining, setRemaining] = useState(requests);
-  const { submit: clear, isPending, error } = useSubmit(clearOtherRequests, onClose);
+
+  const {
+    submit: clear,
+    isPending,
+    error,
+  } = useSubmit(() => client.relationships.clearRequests({ onlyHidden: true }), onClose);
 
   const answer = async (userId: string, action: (userId: string) => Promise<unknown>) => {
     await action(userId);
@@ -53,8 +58,8 @@ export const OtherRequestsModal = ({ requests, onOpenProfile, ...modalProps }: O
             key={user.id}
             user={user}
             details={isIgnored ? 'Ignored' : 'Potential spam'}
-            onAccept={() => void answer(user.id, acceptFriendRequest)}
-            onIgnore={() => void answer(user.id, ignoreFriendRequest)}
+            onAccept={() => void answer(user.id, client.relationships.add)}
+            onIgnore={() => void answer(user.id, client.relationships.remove)}
             onOpenProfile={() => onOpenProfile?.(user.id)}
           />
         ))}

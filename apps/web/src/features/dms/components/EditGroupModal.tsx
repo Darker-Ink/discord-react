@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { getGroupIconURL } from '@/shared/lib/cdn';
-import { updateGroup } from '@/features/dms/lib/actions';
+import { client } from '@/shared/lib/client';
 import { discardChanges } from '@/features/dms/lib/confirms';
 import { getDefaultGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 import { FormModal } from '@/features/modals';
@@ -25,7 +25,11 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
   const hasChanges = hasNewName || newIcon !== undefined;
 
   const save = async () => {
-    await updateGroup(group.id, { ...(hasNewName && { name }), ...(newIcon !== undefined && { icon: newIcon }) });
+    await client.privateChannels.edit(group.id, {
+      ...(hasNewName && { name }),
+      ...(newIcon !== undefined && { icon: newIcon }),
+    });
+
     isSaved.current = true;
   };
 

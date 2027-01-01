@@ -34,6 +34,7 @@ export const ChannelScreen = () => {
     }
 
     client.subscriptions.openGuild(guildId, isOpen ? channelId : null);
+    client.calls.openChannel(isOpen && !guildId ? channelId : null);
   }, [isOpen, guildId, channelId]);
 
   useEffect(() => {

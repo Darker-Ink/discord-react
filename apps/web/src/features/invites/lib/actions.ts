@@ -1,5 +1,5 @@
 import { InviteTargetType, RESTJSONErrorCodes, type APIExtendedInvite, type APIMessage } from 'discord-api-types/v10';
-import { createConversation } from '@/features/dms/lib/actions';
+import { client } from '@/shared/lib/client';
 import { UserError } from '@/features/modals';
 import { request } from '@/shared/lib/request';
 import type { InviteTarget } from './inviteText';
@@ -61,9 +61,7 @@ export const sendInvite = (channelId: string, url: string) => {
 };
 
 export const sendInviteToUser = async (userId: string, url: string) => {
-  const conversation = await createConversation([userId]);
-
-  await sendInvite(conversation?.id, url);
+  await sendInvite(await client.privateChannels.open(userId), url);
 };
 
 export const fetchInvites = async (channelId: string) => {

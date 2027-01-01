@@ -747,6 +747,9 @@ export const THREAD_TYPES: ReadonlySet<ChannelType> = new Set([
   ChannelType.PrivateThread,
 ]);
 
+/** The flag of a private channel that's not in the list, like the ones of games. */
+export const UNLISTED_CHANNEL_FLAG = 1 << 26;
+
 /** DMs and group DMs. */
 export const PRIVATE_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([ChannelType.DM, ChannelType.GroupDM]);
 

@@ -1,5 +1,6 @@
 import { ArrowAngleRightUpIcon, MessageFlags, showToast, tokens, type APIMessage } from 'discord-mana';
-import { openDirectMessage, sendMessage } from './actions';
+import { client } from '@/shared/lib/client';
+import { sendMessage } from './actions';
 import { hasSlowmode, type Destination } from './destinations';
 import { forwardModals } from './forwardModals';
 
@@ -43,7 +44,7 @@ export const getDestinationChannelId = async (destination: Destination) => {
     return destination.channel.id;
   }
 
-  return destination.channelId ?? openDirectMessage(destination.user.id);
+  return destination.channelId ?? client.privateChannels.open(destination.user.id);
 };
 
 interface ForwardOptions {

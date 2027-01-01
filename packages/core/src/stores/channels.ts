@@ -3,7 +3,7 @@ import { DIRECT_MESSAGES } from '@core/constants';
 import type { AppDispatcher } from '@core/events';
 import type { ThreadPerson } from '@core/events/gateway/threads';
 import { toChannel, type ArrivedChannel, type GuildBundle, type RawChannel } from '@core/gateway/normalize';
-import { isActiveThread, isThread, omit } from '@core/lib';
+import { isActiveThread, isThread, omit, sortRecipients } from '@core/lib';
 import type { Channel, ThreadMember } from '@core/types';
 import { createEventStore } from './createEventStore';
 import type { CurrentUserState } from './currentUser';
@@ -202,8 +202,10 @@ export const createChannelsStore = (
         });
       },
 
+      PRIVATE_CHANNEL_CHANGE: (state, { channelId, changes }) => update(state, channelId, changes),
+
       CHANNEL_RECIPIENT_ADD: (state, { channel_id: id, user, nick }) => {
-        const added = updateRecipients(state, id, (ids) => [...new Set([...ids, user.id])]);
+        const added = updateRecipients(state, id, (ids) => sortRecipients([...new Set([...ids, user.id])], id));
 
         return nick ? update(added, id, { nicks: { ...added.channels[id]?.nicks, [user.id]: nick } }) : added;
       },

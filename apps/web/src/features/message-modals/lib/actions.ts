@@ -131,13 +131,6 @@ export const sendPoll = (channelId: string, poll: PollRequest, scheduledFor?: Da
   return sendMessage(channelId, { poll }, scheduledFor);
 };
 
-/** Gives the DM channel with a user, and creates it if there isn't one. */
-export const openDirectMessage = async (userId: string) => {
-  const channel = await request<{ id: string }>('POST', '/users/@me/channels', { body: { recipients: [userId] } });
-
-  return channel.id;
-};
-
 /** Tells Discord that its filter was wrong. This sends them the media. */
 export const reportNotSensitive = (
   message: MessageReference,

@@ -1,9 +1,9 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
-import { DIRECT_MESSAGES } from '@core/constants';
+import { ChannelType, DIRECT_MESSAGES } from '@core/constants';
 import {
   compareSnowflakes,
   createScheduler,
-  isEqual,
+  keepEqual,
   isListedPrivateChannel,
   isPrivateChannel,
   getSnowflakeAt,
@@ -26,7 +26,30 @@ export interface PrivateChannelsState {
 
   /** Of all of them together. */
   mentionCount: number;
+
+  requestIds: string[];
+  spamIds: string[];
+
+  /** The channel of the DM with someone, by their user id. Requests are in it too. */
+  directMessageIds: Record<string, string>;
 }
+
+const EMPTY: PrivateChannelsState = {
+  ids: [],
+  unreadIds: [],
+  mentionCount: 0,
+  requestIds: [],
+  spamIds: [],
+  directMessageIds: {},
+};
+
+const getDirectMessageIds = (channels: Channel[]) => {
+  return Object.fromEntries(
+    channels.flatMap(({ id, type, recipient_ids: [userId] = [] }) => {
+      return type === ChannelType.DM && userId ? [[userId, id]] : [];
+    }),
+  );
+};
 
 interface UsedStores {
   channels: StoreApi<ChannelsState>;
@@ -40,7 +63,7 @@ export const createPrivateChannelsStore = ({
   guildSettings,
   readStates,
 }: UsedStores): StoreApi<PrivateChannelsState> => {
-  const store = createStore<PrivateChannelsState>(() => ({ ids: [], unreadIds: [], mentionCount: 0 }));
+  const store = createStore<PrivateChannelsState>(() => EMPTY);
 
   /** An answered message request goes to the top, even when its last message is old. */
   const getActivity = ({ id, is_message_request_timestamp: requestedAt }: Channel) => {
@@ -54,7 +77,9 @@ export const createPrivateChannelsStore = ({
     const previous = store.getState();
     const settings = guildSettings.getState().settings[DIRECT_MESSAGES];
 
-    const listed = Object.values(channels.getState().byGuild[DIRECT_MESSAGES] ?? {})
+    const all = Object.values(channels.getState().byGuild[DIRECT_MESSAGES] ?? {});
+
+    const listed = all
       .filter(isListedPrivateChannel)
       .map((channel) => ({
         id: channel.id,
@@ -67,15 +92,23 @@ export const createPrivateChannelsStore = ({
     const ids = listed.map(({ id }) => id);
     const unreadIds = listed.flatMap(({ id, mentionCount }) => (mentionCount > 0 ? [id] : [])).slice(0, MAX_UNREAD);
 
-    const next = {
-      ids: isEqual(previous.ids, ids) ? previous.ids : ids,
-      unreadIds: isEqual(previous.unreadIds, unreadIds) ? previous.unreadIds : unreadIds,
-      mentionCount: listed.reduce((sum, { mentionCount }) => sum + mentionCount, 0),
+    const getNewest = (isIncluded: (channel: Channel) => boolean | undefined) => {
+      return all
+        .filter(isIncluded)
+        .sort((a, b) => compareSnowflakes(getActivity(b), getActivity(a)))
+        .map(({ id }) => id);
     };
 
-    if (!isEqual(previous, next)) {
-      store.setState(next);
-    }
+    const next: PrivateChannelsState = {
+      ids,
+      unreadIds,
+      mentionCount: listed.reduce((sum, { mentionCount }) => sum + mentionCount, 0),
+      requestIds: getNewest((channel) => channel.is_message_request && !channel.is_spam),
+      spamIds: getNewest((channel) => channel.is_spam),
+      directMessageIds: getDirectMessageIds(all),
+    };
+
+    store.setState(keepEqual(previous, next));
   };
 
   const schedule = createScheduler(update);
