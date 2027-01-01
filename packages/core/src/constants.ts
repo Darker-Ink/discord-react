@@ -685,15 +685,19 @@ export const ErrorCode = {
   SlowmodeRateLimited: 20016,
   AnnouncementEditedTooOften: 20022,
   TooManyPins: 30003,
+  TooManyFriends: 30002,
   TooManyReactions: 30010,
   TooManyAttachments: 30015,
   TotalUploadSizeTooLarge: 30053,
+  TooManyBlockedUsers: 30059,
+  TooManyFriendRequests: 30078,
   Unauthorized: 40001,
   VerificationRequired: 40002,
   OpeningDirectMessagesTooFast: 40003,
   SendMessagesTemporarilyDisabled: 40004,
   FileTooLarge: 40005,
   EmptyFile: 40006,
+  LimitedAccess: 40068,
   CannotMessageUser: 50007,
   MissingPermissions: 50013,
   InvalidFile: 50046,
@@ -710,6 +714,12 @@ export const ErrorCode = {
 
   /** The author of the message blocked the user. */
   ReactionBlocked: 90001,
+  
+FriendRequestsDisabled: 80000,
+  AlreadyFriends: 80007,
+
+  /** Accepting a request from someone with nothing in common needs another yes. */
+  StrangerNotConfirmed: 80013,
 
   TooManyThreads: 160006,
   TooManyAnnouncementThreads: 160007,

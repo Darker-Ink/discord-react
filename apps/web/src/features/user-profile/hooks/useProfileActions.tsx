@@ -2,7 +2,6 @@ import { openMediaViewer, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { DirectMessageInput } from '@/features/composer';
-import { saveNote } from '@/features/user-profile/lib/noteStore';
 import { openConversation } from '@/features/dms';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
 import { addFriend, openCustomStatus, userModals } from '@/features/users';
@@ -31,7 +30,7 @@ export const useProfileActions = (): UserProfileActions => {
       onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
       onIgnore: (user) => void userModals.ignore.open({ user }),
       onBlock: (user) => void userModals.block.open({ user }),
-      onUpdateNote: ({ id }, note) => saveNote(id, note),
+      onUpdateNote: ({ id }, note) => client.users.setNote(id, note).catch(() => undefined),
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
       onEditCustomStatus: openCustomStatus,
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),

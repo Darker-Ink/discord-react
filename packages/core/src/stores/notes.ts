@@ -9,6 +9,9 @@ export interface NotesState {
 export const createNotesStore = createEventStore<NotesState>({
   initialState: { notes: {} },
   handlers: {
+    // They may have changed while the client was away.
+    READY: () => ({ notes: {} }),
+
     USER_NOTE_UPDATE: ({ notes }, { id, note }) => ({ notes: { ...notes, [id]: note } }),
     LOGOUT: () => ({ notes: {} }),
   },

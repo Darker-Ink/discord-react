@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { useStore } from 'zustand';
-import { loadNote, noteStore } from '@/features/user-profile/lib/noteStore';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { client } from '@/shared/lib/client';
 
 /** What the user wrote about someone. Undefined while it loads. */
 export const useNote = (userId: string) => {
-  useEffect(() => void loadNote(userId), [userId]);
+  useEffect(() => void client.users.loadNote(userId).catch(() => undefined), [userId]);
 
-  return useStore(noteStore, (notes) => notes[userId]);
+  return useClientStore('notes', ({ notes }) => notes[userId]);
 };

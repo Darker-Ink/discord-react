@@ -1,15 +1,7 @@
-import { APIError } from '@discord-react/core';
+import { APIError, ErrorCode } from '@discord-react/core';
 import type { ReactNode } from 'react';
 import { defineAlert } from '@/features/modals';
 import type { AlertContent } from '@/features/modals';
-
-const TOO_MANY_FRIENDS = 30002;
-const TOO_MANY_PENDING = 30078;
-const NOT_VERIFIED = 40002;
-const QUARANTINED = 40068;
-const REQUESTS_DISABLED = 80000;
-const ALREADY_FRIENDS = 80007;
-const NEEDS_CONFIRMATION = 80013;
 
 const WRONG_USERNAME = 'Hm, didn’t work. Double check that the username is correct.';
 
@@ -26,23 +18,23 @@ export const validateUsername = (username: string) => {
 
 export const getRequestError = (code: number, username: string): ReactNode => {
   switch (code) {
-    case REQUESTS_DISABLED:
+    case ErrorCode.FriendRequestsDisabled:
       return (
         <>
           <strong>{username}</strong> is not accepting friend requests. They’ll have to add you to become friends.
         </>
       );
 
-    case TOO_MANY_FRIENDS:
+    case ErrorCode.TooManyFriends:
       return "You've maxed out your friend list. Welcome to the elite 1,000 friends club!";
 
-    case ALREADY_FRIENDS:
+    case ErrorCode.AlreadyFriends:
       return "You're already friends with that user!";
 
-    case QUARANTINED:
+    case ErrorCode.LimitedAccess:
       return 'Your account has limited access';
 
-    case TOO_MANY_PENDING:
+    case ErrorCode.TooManyFriendRequests:
       return "You've maxed out your pending outgoing friend requests.";
 
     default:
@@ -65,7 +57,7 @@ const getAlert = (error: unknown, username: string): AlertContent => {
     };
   }
 
-  if (error.code === NOT_VERIFIED) {
+  if (error.code === ErrorCode.VerificationRequired) {
     return {
       title: 'HOLD UP JUST A SEC.',
       subtitle:
@@ -85,6 +77,7 @@ const getAlert = (error: unknown, username: string): AlertContent => {
 };
 
 /** Whether Discord wants the user to confirm that they know the other person. */
-export const needsConfirmation = (error: unknown) => error instanceof APIError && error.code === NEEDS_CONFIRMATION;
+export const needsConfirmation = (error: unknown) =>
+  error instanceof APIError && error.code === ErrorCode.StrangerNotConfirmed;
 
 export const showRequestError = (error: unknown, username: string) => failed.open(getAlert(error, username));

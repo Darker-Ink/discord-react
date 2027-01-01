@@ -1,6 +1,8 @@
 import type { AppDispatcher } from '@core/events';
 import { createChannelsStore } from './channels';
 import { createCurrentUserStore } from './currentUser';
+import { createFriendsStore } from './friends';
+import { createFriendSuggestionsStore } from './friendSuggestions';
 import { createGuildListStore } from './guildList';
 import { createGuildsStore } from './guilds';
 import { createGuildSettingsStore } from './guildSettings';
@@ -10,9 +12,9 @@ import { createMemberCountsStore } from './memberCounts';
 import { createMemberListsStore } from './memberLists';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
+import { createNotesStore } from './notes';
 import { createOwnPresenceStore } from './ownPresence';
 import { createOwnVoiceStore } from './ownVoice';
-import { createNotesStore } from './notes';
 import { createPresencesStore } from './presences';
 import { createProfilesStore } from './profiles';
 import { createPinsStore } from './pins';
@@ -44,6 +46,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     profiles: createProfilesStore(dispatcher),
     notes: createNotesStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),
+    friendSuggestions: createFriendSuggestionsStore(dispatcher),
     presences: createPresencesStore(dispatcher, { currentUser }),
     guilds: createGuildsStore(dispatcher),
     members: createMembersStore(dispatcher),
@@ -85,6 +88,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
       readStates,
     }),
 
+    friends: createFriendsStore(independent),
     guildList: createGuildListStore(independent),
     voiceParticipants: createVoiceParticipantsStore(independent),
 

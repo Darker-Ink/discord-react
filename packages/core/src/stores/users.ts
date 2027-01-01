@@ -55,6 +55,14 @@ export const createUsersStore = createEventStore<UsersState>({
     USER_UPDATE: (state, user) => mergeUsers(state, [user]),
     PRESENCE_UPDATE: (state, { user }) => mergeUsers(state, [user]),
     RELATIONSHIP_ADD: (state, { user }) => mergeUsers(state, [user]),
+    FRIEND_SUGGESTION_CREATE: (state, { suggested_user: user }) => mergeUsers(state, [user]),
+
+    FRIEND_SUGGESTIONS_LOADED: (state, { suggestions }) => {
+      return mergeUsers(
+        state,
+        suggestions.map(({ suggested_user: user }) => user),
+      );
+    },
 
     GUILD_CREATE: (state, { users }) => mergeUsers(state, users),
     GUILD_MEMBER_ADD: (state, { user }) => mergeUsers(state, [user]),

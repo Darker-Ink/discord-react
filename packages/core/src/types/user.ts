@@ -49,4 +49,29 @@ export interface Relationship {
   type: number;
   nickname?: string | null;
   user_ignored?: boolean;
+
+  /** When they became friends, or the request was sent. */
+  since?: string;
+
+  /** What was written with the request. */
+  note?: string | null;
+
+  is_spam_request?: boolean;
+
+  /** From someone without a friend or a small server in common. */
+  stranger_request?: boolean;
+
+  /** The game that the request was sent in. */
+  origin_application_id?: string | null;
+}
+
+/** Someone the user may know, from their contacts or a connected account. */
+export interface FriendSuggestion {
+  suggested_user: User;
+  reasons: { type: number; platform_type: string; name: string }[];
+  from_suggested_user_contacts?: boolean;
+  mutual_friends_count?: number;
+
+  /** What they're called in the contacts. */
+  contact_names?: string[];
 }

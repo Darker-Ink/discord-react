@@ -1,4 +1,5 @@
-import { RelationshipTypes, showToast } from 'discord-mana';
+import { showToast } from 'discord-mana';
+import { client } from '@/shared/lib/client';
 import { request } from '@/shared/lib/request';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 
@@ -11,29 +12,29 @@ export const changeNickname = (guildId: string, userId: string, nick: string) =>
 };
 
 export const changeFriendNickname = (userId: string, nickname: string | null) => {
-  return request('PATCH', `/users/@me/relationships/${userId}`, { body: { nickname } });
+  return client.relationships.setNickname(userId, nickname);
 };
 
-export const removeFriend = (userId: string) => request('DELETE', `/users/@me/relationships/${userId}`);
+export const removeFriend = (userId: string) => client.relationships.remove(userId);
 
 /** Accepts a request from someone who has nothing in common with you, which Discord wants confirmed. */
 export const acceptStranger = (userId: string) => {
-  return request('PUT', `/users/@me/relationships/${userId}`, { body: { confirm_stranger_request: true } });
+  return client.relationships.add(userId, { confirmStranger: true });
 };
 
 export const blockUser = async (user: Person) => {
-  await request('PUT', `/users/@me/relationships/${user.id}`, { body: { type: RelationshipTypes.BLOCKED } });
+  await client.relationships.block(user.id);
   showToast({ text: `${getDisplayName(user)} blocked`, variant: 'success' });
 };
 
 export const ignoreUser = async (user: Person) => {
-  await request('PUT', `/users/@me/relationships/${user.id}/ignore`);
+  await client.relationships.ignore(user.id);
   showToast({ text: `${getDisplayName(user)} ignored`, variant: 'success' });
 };
 
 export const unblockUser = async (user: Person) => {
   try {
-    await request('DELETE', `/users/@me/relationships/${user.id}`);
+    await client.relationships.remove(user.id);
     showToast({ text: `${getDisplayName(user)} unblocked`, variant: 'success' });
   } catch {
     showFailure();
@@ -42,7 +43,7 @@ export const unblockUser = async (user: Person) => {
 
 export const unignoreUser = async (user: Person) => {
   try {
-    await request('DELETE', `/users/@me/relationships/${user.id}/ignore`);
+    await client.relationships.unignore(user.id);
     showToast({ text: `${getDisplayName(user)} unignored`, variant: 'success' });
   } catch {
     showFailure();
