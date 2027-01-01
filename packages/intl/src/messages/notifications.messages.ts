@@ -26,7 +26,6 @@ export default defineMessages({
   NOTIFICATION_MESSAGE_CREATE_GUILD_ACTIVITY_JOIN: '{user} invited the channel to play {game}',
   NOTIFICATION_MESSAGE_CREATE_GUILD_ACTIVITY_LISTEN: '{user} invited the channel to listen on Spotify',
   NOTIFICATION_SOUNDS: 'Sounds',
-  NOTIFICATION_TITLE_DISCORD: 'Discord',
   POLL_RESULTS_NOTIFICATION: 'The poll {question} has closed',
   POLL_SENT_NOTIFICATION: '[poll] {question}',
   SOUND_DISABLE_ALL: 'Disable All Notification Sounds',

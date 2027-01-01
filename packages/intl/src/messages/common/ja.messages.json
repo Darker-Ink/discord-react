@@ -63,6 +63,7 @@
   "SOMETHING_WENT_WRONG": "おっと、エラーが発生したようです。しばらく待ってから再度お試しください。",
   "SUBMIT": "送信",
   "TITLE_BAR_CLOSE_WINDOW": "閉じる",
+  "TITLE_BAR_MAXIMIZE_WINDOW": "最大化",
   "TITLE_BAR_MINIMIZE_WINDOW": "最小化",
   "UNMUTE_CATEGORY": "カテゴリーを通知オン",
   "UNMUTE_CHANNEL_GENERIC": "チャンネルを通知オン",

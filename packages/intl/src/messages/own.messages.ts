@@ -4,8 +4,6 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translate: false };
 
 export default defineMessages({
-  TITLE_BAR_MAXIMIZE_WINDOW: 'Maximize',
-
   // Discord's own client has this only in English too.
   BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
   RESIZE_SIDEBAR: 'Resize Sidebar',
@@ -28,7 +26,6 @@ export default defineMessages({
   CLIENT_SETTING_CONFIRM_RESOLVE_REPORT: 'Resolving a flagged message',
   CLIENT_SETTING_CONFIRM_START_CALL: 'Starting a call',
   CLIENT_SETTING_CONFIRM_SWITCH_VOICE: 'Leaving a voice channel to join another',
-  CLIENT_SETTING_DISPLAY_NAME_STYLES_DESCRIPTION: 'Show names in the fonts, colors and effects people picked.',
   CLIENT_SETTING_NAMEPLATES: 'Nameplates',
   CLIENT_SETTING_NAMEPLATES_DESCRIPTION: 'Show the backgrounds behind names in the member list and direct messages.',
   CLIENT_SETTING_PROFILE_EFFECTS: 'Profile effects',

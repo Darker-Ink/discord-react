@@ -39,7 +39,7 @@ export const prune = async (source: Source, locales: string[], only: string[]) =
     console.log(`${area}: ${unused.join(', ')}`);
 
     // Our own text is written by hand, so it's also removed by hand.
-    if (messages.some(([name]) => name in source)) {
+    if (area !== 'own') {
       await writeArea(area, Object.fromEntries(messages.filter(([name]) => !unused.includes(name))), source, locales);
     }
   }

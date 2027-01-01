@@ -70,6 +70,7 @@ export default defineMessages({
   SOMETHING_WENT_WRONG: 'Uh oh, something went wrong. Please try again later.',
   SUBMIT: 'Submit',
   TITLE_BAR_CLOSE_WINDOW: 'Close',
+  TITLE_BAR_MAXIMIZE_WINDOW: 'Maximize',
   TITLE_BAR_MINIMIZE_WINDOW: 'Minimize',
   UNMUTE_CATEGORY: 'Unmute Category',
   UNMUTE_CHANNEL_GENERIC: 'Unmute Channel',
