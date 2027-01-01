@@ -50,7 +50,6 @@ export default defineMessages({
   LOADING_TIP_18: 'Link your favorite social media accounts in the connections settings.',
   LOADING_TIP_19: 'You can create channel categories to group and organize your channels.',
   LOADING_TIP_2: 'You can type /tableflip and /unflip to spice up your messages.',
-  LOADING_TIP_20: 'You can join up to 100 servers, and up to 200 with Nitro!',
   LOADING_TIP_21: 'You can drag and drop files onto Discord to upload them.',
   LOADING_TIP_22: "Change each participant's volume by right-clicking them in a call.",
   LOADING_TIP_23: 'Right click to pin messages in a channel or DM to save them for later.',
