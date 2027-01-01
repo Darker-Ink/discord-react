@@ -1,0 +1,54 @@
+# Downloads the newest release of the desktop app from the website, installs it on every system, and starts it.
+#
+# It runs after each release. "Run workflow" in the Actions tab works too. The pictures end up next to the commit.
+name: Try the release
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+  # For the pictures of the screen.
+  checks: write
+
+jobs:
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Download the installer
+        run: node apps/desktop/scripts/downloadRelease.mjs
+
+      - name: Install what the voice module needs
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libpulse0 libasound2t64
+
+      - name: Try it
+        if: runner.os != 'Linux'
+        working-directory: apps/desktop
+        run: node scripts/tryInstaller.mjs
+
+      - name: Try it
+        if: runner.os == 'Linux'
+        working-directory: apps/desktop
+        run: xvfb-run -a node scripts/tryInstaller.mjs
+
+      - name: Show the pictures of the screen
+        if: always() && runner.os != 'Linux'
+        uses: ./.github/actions/show-pictures

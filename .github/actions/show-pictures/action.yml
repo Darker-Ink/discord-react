@@ -1,0 +1,22 @@
+# Shows pictures of the screen next to the commit, where they can be seen without downloading anything.
+name: Show pictures
+description: Needs the permission to write checks.
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: apps/desktop/pictures
+      env:
+        GH_TOKEN: ${{ github.token }}
+        SYSTEM: ${{ runner.os }}
+      run: |
+        for picture in *.jpg; do
+          base64 < "$picture" | tr -d '\r\n' > picture.txt
+          wc -c picture.txt
+
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent \
+            -f name="$SYSTEM: ${picture%.jpg}" -f head_sha="$GITHUB_SHA" -f status=completed -f conclusion=neutral \
+            -f 'output[title]=The screen' -f 'output[summary]=A JPEG as Base64.' -F 'output[text]=@picture.txt' ||
+            echo "$picture can't be shown"
+        done

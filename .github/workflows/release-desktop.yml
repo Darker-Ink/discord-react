@@ -61,3 +61,10 @@ jobs:
     needs: build
     uses: ./.github/workflows/release.yml
     secrets: inherit
+
+  try:
+    needs: release
+    permissions:
+      contents: read
+      checks: write
+    uses: ./.github/workflows/try-release.yml

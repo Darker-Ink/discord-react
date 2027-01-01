@@ -1,6 +1,6 @@
 /**
- * Installs what `pnpm package` made, looks at what's there, and starts it the way a user does. It takes pictures on the
- * way. Only for GitHub's computers: `node scripts/tryInstaller.mjs`.
+ * Installs what `pnpm package` or `downloadRelease.mjs` put in `release`, looks at what's there, and starts it the way a
+ * user does. It takes pictures on the way. Only for GitHub's computers: `node scripts/tryInstaller.mjs`.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { takePicture } from './takePicture.mjs';
 
 const SECOND = 1000;
 
-/** The first start downloads the native modules. */
+/** The first start downloads the native modules, and the page too when it's a release. */
 const LONGEST_WAIT = 90 * SECOND;
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -60,7 +60,7 @@ const tryWindows = async () => {
   show('installing');
 
   await waitFor('the app', () => countWindows() > 0);
-  await wait(20 * SECOND);
+  await wait(35 * SECOND);
   console.log(readdirSync(folder));
 
   show('installed', join(folder, 'Inkcord.exe'), join(homedir(), 'Desktop/Inkcord.lnk'));
@@ -97,7 +97,7 @@ const tryMac = async () => {
   run('hdiutil', 'detach', '/Volumes/Inkcord');
   run('codesign', '--verify', '--deep', '--verbose=2', '/Applications/Inkcord.app');
   run('open', '/Applications/Inkcord.app');
-  await wait(25 * SECOND);
+  await wait(40 * SECOND);
   show('installed');
   run('pkill', '-x', 'Inkcord');
 };
@@ -108,7 +108,7 @@ const tryLinux = async () => {
 
   const app = spawn('inkcord', { stdio: 'inherit' });
 
-  await wait(20 * SECOND);
+  await wait(35 * SECOND);
 
   // What opens links.
   for (const protocol of ['inkcord', 'discord']) {
