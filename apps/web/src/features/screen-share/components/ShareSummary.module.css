@@ -1,0 +1,40 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.details > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  color: var(--background-mod-subtle);
+}
+
+.muted {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mutedIcon {
+  flex-shrink: 0;
+  color: var(--red-400);
+}

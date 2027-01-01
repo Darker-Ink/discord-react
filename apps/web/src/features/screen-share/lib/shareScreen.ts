@@ -1,0 +1,52 @@
+import type { ScreenChoice, ScreenDevice } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import { defineAlert, defineModal } from '@/features/modals';
+import { client } from '@/shared/lib/client';
+
+const goLiveModal = defineModal(() =>
+  import('@/features/screen-share/components/GoLiveModal').then((module) => module.GoLiveModal),
+);
+
+const noPermission = defineAlert(() => ({
+  title: intl.string(t.WARNING_SCREEN_RECORDING_PERMISSION_TITLE),
+  subtitle: intl.string(t.WARNING_SCREEN_RECORDING_PERMISSION_BODY),
+}));
+
+const isSharing = () => {
+  const { userId } = client.stores.ownVoice.getState();
+
+  return Object.values(client.stores.streams.getState().streams).some(({ ownerId }) => ownerId === userId);
+};
+
+/** Starts to share something, or shares it instead of what's shared now. Call it in a click. */
+export const share = (device?: ScreenDevice) => {
+  const usesSettings = window.desktop !== undefined;
+
+  return isSharing() ? client.streams.change(device) : client.streams.start({ usesSettings, device });
+};
+
+/** For the desktop app, which chose what to share before it asks. Returns whether it worked. */
+export const shareChoice = async (choice: ScreenChoice) => {
+  await window.desktop?.screens.choose(choice);
+
+  const problem = await share();
+
+  // The system's own window can be closed, and that's fine.
+  if (problem === 'denied' && 'id' in choice) {
+    void noPermission.open();
+  }
+
+  return problem === null;
+};
+
+/** Lets the user choose what to share in their call or voice channel. Call it in a click. */
+export const shareScreen = () => {
+  if (window.desktop) {
+    void goLiveModal.open();
+  } else {
+    void share();
+  }
+};
+
+/** Stops the user's own stream. */
+export const stopSharing = () => client.streams.stopOwn();

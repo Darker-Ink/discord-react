@@ -7,6 +7,7 @@ export * from './joining';
 export { canUseVoiceActivity } from './ownMute';
 export * from './participants';
 export * from './stage';
+export type { ScreenDevice } from './session/createScreen';
 export { canStreamIn, getStreamQuality, type Streamer } from './streamFormat';
 export * from './streamKey';
 export { getUserVolume, type UserVolume } from './volumes';

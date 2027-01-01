@@ -4,7 +4,7 @@ import type { APIError } from '@core/rest';
 import type { CaptureError, StreamSettings } from '@core/types';
 import { getUserSetting } from '@core/userSettings';
 import { getCaptureError } from '@core/voice/media/captureError';
-import { openScreen } from '@core/voice/session/createScreen';
+import { openScreen, type ScreenDevice } from '@core/voice/session/createScreen';
 import type { VoiceSession } from '@core/voice/session';
 import { getBrowserStreamQuality, getStreamQuality, isAutoWatched, toVideoFormat } from '@core/voice/streamFormat';
 import { getStreamKey, parseStreamKey, type StreamTarget } from '@core/voice/streamKey';
@@ -56,6 +56,9 @@ const createTimers = () => {
 export interface ShareOptions {
   /** Shares in what `stores.streamSettings` says, where the user can choose it. Otherwise it's what browsers get. */
   usesSettings?: boolean;
+
+  /** Shares this instead of a screen, so the user isn't asked. */
+  device?: ScreenDevice;
 }
 
 /** Shared screens. */
@@ -277,7 +280,7 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
     storage?.setItem(STORAGE_KEY, JSON.stringify(stores.streamSettings.getState().settings));
 
     if (usesSettings) {
-      void screen?.setFormat(getScreenSettings().format);
+      void screen?.update(getScreenSettings());
     }
   });
 
@@ -313,7 +316,9 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
       const streamKey = getStreamKey({ guildId, channelId, ownerId: userId });
 
       try {
-        const screen = await openScreen(session.browser, getScreenSettings(), () => stop(streamKey));
+        const screen = await openScreen(session.browser, { ...getScreenSettings(), device: options.device }, () => {
+          stop(streamKey);
+        });
 
         // They left while they chose.
         if (stores.ownVoice.getState().channelId !== channelId) {
@@ -343,8 +348,8 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
       return null;
     },
 
-    /** Asks the user for something else to share. Call it in a click. Returns what `start` does. */
-    change: async (): Promise<CaptureError | null> => {
+    /** Shares something else. Call it in a click. Returns what `start` does. */
+    change: async (device?: ScreenDevice): Promise<CaptureError | null> => {
       const streamKey = getOwnStreamKey();
       const screen = streamKey === undefined ? null : session?.getScreen(streamKey);
 
@@ -353,7 +358,7 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
       }
 
       try {
-        await screen.change(getScreenSettings());
+        await screen.change({ ...getScreenSettings(), device });
         session.refreshScreen(streamKey);
 
         return null;
@@ -365,8 +370,15 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
     /** What the user's own screen is shared in. */
     getOwnQuality,
 
-    /** For this device. A stream that's going on changes too, apart from its sound. */
+    /** For this device. A stream that's going on changes too. */
     setSettings: (change: Partial<StreamSettings>) => dispatcher.dispatch('STREAM_SETTINGS_CHANGE', change),
+
+    /** Whether what the user shares has any sound, also when it's off. */
+    hasOwnSound: () => {
+      const streamKey = getOwnStreamKey();
+
+      return streamKey !== undefined && session?.getScreen(streamKey)?.canHaveSound() === true;
+    },
 
     /** Stops the user's own, if there's one. */
     stopOwn: () => {

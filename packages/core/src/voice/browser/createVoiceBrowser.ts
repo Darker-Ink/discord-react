@@ -8,7 +8,7 @@ const DEVICE_KINDS: Record<MediaDeviceKind, VoiceDeviceKind> = {
   videoinput: 'camera',
 };
 
-const getScreenConstraints = ({ width, height, frameRate }: Omit<ScreenOptions, 'hasSound'>) => ({
+const getScreenConstraints = ({ width, height, frameRate }: ScreenOptions) => ({
   width: { max: width },
   height: { max: height },
   frameRate: { max: frameRate },
@@ -40,9 +40,9 @@ export const createVoiceBrowser = (): VoiceBrowser | null => {
     openMicrophone: async (audio) => (await mediaDevices.getUserMedia({ audio })).getAudioTracks()[0],
     openCamera: async (video) => (await mediaDevices.getUserMedia({ video })).getVideoTracks()[0],
 
-    openScreen: async ({ hasSound, ...size }) => {
+    openScreen: async (size) => {
       const stream = await mediaDevices.getDisplayMedia({
-        audio: hasSound && { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
         video: getScreenConstraints(size),
       });
 

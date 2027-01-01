@@ -1,0 +1,35 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 80px);
+  max-height: 720px;
+  overflow: hidden;
+}
+
+.small {
+  height: min(570px, calc(100vh - 90px));
+}
+
+.header {
+  padding: var(--space-16) var(--space-24);
+}
+
+.content {
+  position: relative;
+  padding: var(--space-8) var(--space-24) 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-32);
+  padding: var(--space-16) var(--space-24) 0;
+  background-color: var(--background-surface-high);
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}

@@ -1,0 +1,8 @@
+.icon,
+.body {
+  margin-block-end: var(--space-16);
+}
+
+.title {
+  margin-block-end: var(--space-8);
+}
