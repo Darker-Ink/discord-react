@@ -35,6 +35,7 @@
   "EMOJI_STUDIO_PREVIEW_JUMBO": "Визуализация на емоджи при рендериране на голям размер",
   "EMOJI_STUDIO_PREVIEW_REACTION": "Визуализация на емоджи, когато се използва като реакция",
   "EMOJI_STUDIO_RESET_ACTION_TITLE": "Нулиране на всички редакции",
+  "EMOJI_STUDIO_RESET_MENU": "Опции за нулиране на редакциите към оригиналното изображение",
   "EMOJI_STUDIO_RESET_MENU_TRIGGER": "Отваряне на менюто с опции за нулиране",
   "EMOJI_STUDIO_ROTATE": "Завъртане",
   "EMOJI_STUDIO_SELECT_SERVER": "Избор на сървър",

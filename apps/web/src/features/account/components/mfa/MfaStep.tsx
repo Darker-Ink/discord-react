@@ -33,7 +33,7 @@ export const MfaStep = ({
     <>
       {!isEmbedded && (
         <header className={styles.header}>
-          <Heading variant="heading-xl/semibold" color="text-strong">
+          <Heading className={styles.title} variant="heading-xl/semibold" color="text-strong">
             {intl.string(t.MFA_V2_HEADER)}
           </Heading>
 

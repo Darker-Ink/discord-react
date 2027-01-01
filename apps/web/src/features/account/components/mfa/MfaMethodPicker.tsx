@@ -9,10 +9,7 @@ export const MfaMethodPicker = ({ isReady: _isReady, onAnswer: _onAnswer, ...ste
   <MfaStep {...step} subtitle={intl.string(t.MFA_V2_SELECT_HEADER)}>
     {step.challenge.methods.map(({ type }) => (
       <Clickable key={type} className={styles.method} onClick={() => step.onStepChange(type)}>
-        <Text variant="body-md/semibold" lineClamp={1}>
-          {intl.string(MFA_METHOD_NAMES[type])}
-        </Text>
-
+        <Text variant="body-md/semibold">{intl.string(MFA_METHOD_NAMES[type])}</Text>
         <ChevronSmallRightIcon className={styles.arrow} size="custom" width={20} height={20} color="currentColor" />
       </Clickable>
     ))}

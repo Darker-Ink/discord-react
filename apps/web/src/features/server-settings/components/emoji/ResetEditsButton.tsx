@@ -14,7 +14,7 @@ export const ResetEditsButton = ({ onReset }: { onReset: () => void }) => {
       renderPopout={({ closePopout }) => (
         <Menu
           navId="reset-emoji"
-          aria-label={intl.string(t.EMOJI_STUDIO_RESET_MENU_TRIGGER)}
+          aria-label={intl.string(t.EMOJI_STUDIO_RESET_MENU)}
           onClose={closePopout}
           onSelect={closePopout}
         >

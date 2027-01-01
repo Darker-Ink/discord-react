@@ -35,6 +35,7 @@
   "EMOJI_STUDIO_PREVIEW_JUMBO": "Emoji-förhandsgranskning när den visas i stor skala",
   "EMOJI_STUDIO_PREVIEW_REACTION": "Emoji-förhandsgranskning när den används som en reaktion",
   "EMOJI_STUDIO_RESET_ACTION_TITLE": "Återställ alla ändringar",
+  "EMOJI_STUDIO_RESET_MENU": "Alternativ för att återställa ändringar till den ursprungliga bilden",
   "EMOJI_STUDIO_RESET_MENU_TRIGGER": "Öppna menyn för återställningsalternativ",
   "EMOJI_STUDIO_ROTATE": "Rotera",
   "EMOJI_STUDIO_SELECT_SERVER": "Välj server",

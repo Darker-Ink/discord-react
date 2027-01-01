@@ -43,6 +43,7 @@ export default defineMessages({
   EMOJI_STUDIO_PREVIEW_JUMBO: 'Emoji preview when rendered large',
   EMOJI_STUDIO_PREVIEW_REACTION: 'Emoji Preview when used as a reaction',
   EMOJI_STUDIO_RESET_ACTION_TITLE: 'Reset all edits',
+  EMOJI_STUDIO_RESET_MENU: 'Options for resetting edits to the original image',
   EMOJI_STUDIO_RESET_MENU_TRIGGER: 'Open reset options menu',
   EMOJI_STUDIO_ROTATE: 'Rotate',
   EMOJI_STUDIO_SELECT_SERVER: 'Select Server',

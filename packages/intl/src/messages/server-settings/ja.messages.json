@@ -34,6 +34,7 @@
   "EMOJI_STUDIO_PREVIEW_JUMBO": "絵文字のプレビュー（大きく表示された場合）",
   "EMOJI_STUDIO_PREVIEW_REACTION": "絵文字のプレビュー（リアクションとして使用された場合）",
   "EMOJI_STUDIO_RESET_ACTION_TITLE": "全ての編集をリセット",
+  "EMOJI_STUDIO_RESET_MENU": "編集を元の画像にリセットするオプション",
   "EMOJI_STUDIO_RESET_MENU_TRIGGER": "リセットオプションメニューを開く",
   "EMOJI_STUDIO_ROTATE": "回転",
   "EMOJI_STUDIO_SELECT_SERVER": "サーバーを選択",
