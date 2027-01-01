@@ -143,7 +143,7 @@ export const FileUpload = (component: FileUploadComponent) => {
   const i18n = useMessageI18n();
   const { i18n: mediaI18n } = useMediaContext();
   const context = useComponentContext();
-  const maxUploadSize = Math.max(DEFAULT_MAX_UPLOAD_SIZE, context.maxUploadSize ?? 0);
+  const maxUploadSize = Math.max(DEFAULT_MAX_UPLOAD_SIZE, context?.maxUploadSize ?? 0);
   if (context?.modal == null) throw new Error('FileUploadActionComponent requires modalCustomId from context');
   const { state, executeStateUpdate, error } = useComponentState(component);
   const { locale } = useManaContext();
