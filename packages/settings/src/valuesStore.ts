@@ -25,3 +25,11 @@ export const forgetValue = (groupId: string, key: string) => {
     return { [groupId]: rest };
   });
 };
+
+/** Every group whose id starts like this, also ones that aren't there anymore. */
+export const forgetGroups = (idStart: string) => {
+  valuesStore.setState(
+    (values) => Object.fromEntries(Object.entries(values).filter(([id]) => !id.startsWith(idStart))),
+    true,
+  );
+};

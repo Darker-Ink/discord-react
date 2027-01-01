@@ -3,6 +3,7 @@ import { root, section } from '@/features/settings/lib/nodes/define';
 import { accessibilityPage } from '@/features/settings/pages/accessibility/accessibilityPage';
 import { appearancePage } from '@/features/settings/pages/appearance/appearancePage';
 import { createExtrasPage } from '@/features/settings/pages/client/createExtrasPage';
+import { pluginsPage } from '@/features/settings/pages/client/pluginsPage';
 import { developerPage } from '@/features/settings/pages/developer/developerPage';
 import { logOut } from '@/features/settings/pages/logOut';
 import { accountPage } from '@/features/settings/pages/account/accountPage';
@@ -17,8 +18,7 @@ import { connectedAppsPage } from '@/features/settings/pages/connected-apps/conn
 import { profilesPage } from '@/features/settings/pages/profiles/profilesPage';
 
 /**
- * Everything in the window, in the order of the sidebar. Made each time it opens, because plugins can add to it. A page
- * without anything in it doesn't show.
+ * Everything in the window, in the order of the sidebar. A page without anything in it doesn't show.
  */
 export const createUserSettings = () =>
   root([
@@ -39,7 +39,7 @@ export const createUserSettings = () =>
     section({
       key: 'client_section',
       title: t.CLIENT_SETTINGS,
-      items: [createExtrasPage()],
+      items: [createExtrasPage(), pluginsPage],
     }),
 
     section({

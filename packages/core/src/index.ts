@@ -42,6 +42,8 @@ export type {
   DesktopBadge,
   DesktopBridge,
   GlobalShortcut,
+  PluginFile,
+  PluginFiles,
   PowerState,
   ScreenChoice,
   ScreenSource,

@@ -4,6 +4,7 @@ export { calls } from './calls';
 export { chatBox } from './chatBox';
 export { keybinds, type Keybind } from './keybinds';
 export { notifications } from './notifications';
+export { plugins, type PluginInfo, type SavedPlugin, type SavedPlugins } from './plugins';
 export { sounds } from './sounds';
 export { streamerMode } from './streamerMode';
 export { voiceEncryption, type VerifiedDevices } from './voiceEncryption';

@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@discord/core": "workspace:*",
-    "@discord/settings": "workspace:*"
+    "@discord/settings": "workspace:*",
+    "@types/react": "catalog:",
+    "discord-mana": "workspace:*"
   }
 }

@@ -13,8 +13,8 @@ const ACTIVITY_IMAGES = ['https://i.scdn.co', 'https://i.ytimg.com', 'https://st
 const DIRECTIVES: Record<string, string[]> = {
   'default-src': ["'none'"],
 
-  // The Rive animations need WebAssembly.
-  'script-src': ["'self'", "'wasm-unsafe-eval'", ...HCAPTCHA],
+  // The Rive animations need WebAssembly. Plugins are loaded from a blob.
+  'script-src': ["'self'", "'wasm-unsafe-eval'", 'blob:', ...HCAPTCHA],
 
   'style-src': ["'self'", "'unsafe-inline'", ...HCAPTCHA],
   'font-src': ["'self'", 'data:'],

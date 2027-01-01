@@ -2,6 +2,7 @@ import { app, BrowserWindow } from 'electron';
 import { APP_ID } from './identity';
 import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
+import { servePlugins } from './plugins';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
 import { serveShortcuts } from './shortcuts';
@@ -39,6 +40,7 @@ const start = async () => {
   serveStreaming();
   serveSystem(focusWindow);
   serveScreens();
+  servePlugins();
   serveApp();
   createWindow();
 

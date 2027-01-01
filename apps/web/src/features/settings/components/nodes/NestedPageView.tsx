@@ -14,6 +14,10 @@ export const NestedPageView = ({ node }: NestedPageViewProps) => {
   const pageTitle = node.page.useTitle();
   const icon = node.useLeadingIcon?.();
 
+  if (node.isRowHidden) {
+    return null;
+  }
+
   return (
     <SettingRow
       role="link"

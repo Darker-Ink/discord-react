@@ -150,6 +150,27 @@ export interface DesktopScreens {
   openSettings: () => void;
 }
 
+export interface PluginFile {
+  /** Like `plugin.js`. */
+  name: string;
+
+  code: string;
+}
+
+/** The files of plugins. In Electron they're in a folder that the user can open. */
+export interface PluginFiles {
+  list: () => Promise<PluginFile[]>;
+
+  /** Replaces one with the same name. */
+  save: (file: PluginFile) => Promise<void>;
+
+  remove: (name: string) => Promise<void>;
+}
+
+export interface DesktopPlugins extends PluginFiles {
+  openFolder: () => void;
+}
+
 /** `window.desktop` in the Electron app. */
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
@@ -161,4 +182,5 @@ export interface DesktopBridge {
   system: DesktopSystem;
   screens: DesktopScreens;
   streaming: DesktopStreaming;
+  plugins: DesktopPlugins;
 }

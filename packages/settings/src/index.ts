@@ -17,4 +17,5 @@ export type { SettingDefinitions, SettingsDeclaration, SettingsGroup } from './g
 export type { ClientThemeSettings, CustomThemeSettings, SavedCustomTheme } from './clientTheme';
 export type { BaseTheme, DeviceThemes } from './deviceTheme';
 export * from './groups';
+export { forgetGroups } from './valuesStore';
 export { getSettingsGroups, useSettingsGroups } from './registry';

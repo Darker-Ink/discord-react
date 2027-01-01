@@ -6,6 +6,7 @@ import { startBackground } from '@/app/background';
 import { startSession } from '@/features/auth';
 import { startLocaleSync } from '@/features/language';
 import { startNotifications } from '@/features/notifications';
+import { startPlugins } from '@/features/plugins';
 import { startThemeSync } from '@/features/themes';
 import { startFocusReports } from '@/shared/lib/reportFocus';
 import '@/shared/lib/cdn';
@@ -14,6 +15,7 @@ startThemeSync();
 startFocusReports();
 startBackground();
 startNotifications();
+void startPlugins();
 
 // Without the token, the first render would leave the page in the address for the login. It also needs its text.
 await Promise.all([startSession(), startLocaleSync()]);

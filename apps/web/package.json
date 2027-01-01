@@ -12,6 +12,7 @@
   "dependencies": {
     "@discord/core": "workspace:*",
     "@discord/i18n": "workspace:*",
+    "@discord/plugin-api": "workspace:*",
     "@discord/settings": "workspace:*",
     "@react-spring/web": "catalog:",
     "clsx": "catalog:",

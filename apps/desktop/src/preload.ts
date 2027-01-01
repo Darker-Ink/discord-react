@@ -1,5 +1,6 @@
 import type { DesktopBridge, PowerState } from '@discord/core';
 import { contextBridge, ipcRenderer } from 'electron';
+import { PLUGIN_CHANNELS } from './plugins/channels';
 import { POWER_CHANNELS } from './power/channels';
 import { SHORTCUT_CHANNELS } from './shortcuts/channels';
 import { STREAMING_CHANNELS } from './streaming/channels';
@@ -69,6 +70,13 @@ const bridge: DesktopBridge = {
     choose: (choice) => ipcRenderer.invoke(SCREEN_CHANNELS.choose, choice),
     hasAccess: () => ipcRenderer.invoke(SCREEN_CHANNELS.hasAccess),
     openSettings: () => ipcRenderer.send(SCREEN_CHANNELS.openSettings),
+  },
+
+  plugins: {
+    list: () => ipcRenderer.invoke(PLUGIN_CHANNELS.list),
+    save: (file) => ipcRenderer.invoke(PLUGIN_CHANNELS.save, file),
+    remove: (name) => ipcRenderer.invoke(PLUGIN_CHANNELS.remove, name),
+    openFolder: () => ipcRenderer.send(PLUGIN_CHANNELS.openFolder),
   },
 
   streaming: {

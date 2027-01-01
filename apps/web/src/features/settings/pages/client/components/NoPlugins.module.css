@@ -1,0 +1,13 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-24);
+  text-align: center;
+}
+
+.picture {
+  height: 180px;
+  margin-block-end: var(--space-16);
+}

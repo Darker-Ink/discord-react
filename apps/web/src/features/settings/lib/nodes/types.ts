@@ -206,6 +206,9 @@ export interface PageInput extends GroupInput {
 export interface NestedPageInput extends RowInput {
   page: PageNode;
 
+  /** Something else on the page opens it, with `navigate`. */
+  isRowHidden?: boolean;
+
   /** Words in the row, when they aren't the title of the page. */
   useDisplayTitle?: () => ReactNode;
 }

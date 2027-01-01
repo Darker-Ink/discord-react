@@ -95,6 +95,9 @@ importers:
       '@discord/i18n':
         specifier: workspace:*
         version: link:../../packages/intl
+      '@discord/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
       '@discord/settings':
         specifier: workspace:*
         version: link:../../packages/settings
@@ -780,6 +783,12 @@ importers:
       '@discord/settings':
         specifier: workspace:*
         version: link:../settings
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      discord-mana:
+        specifier: workspace:*
+        version: link:../mana/discord-mana
 
   packages/settings:
     dependencies:
