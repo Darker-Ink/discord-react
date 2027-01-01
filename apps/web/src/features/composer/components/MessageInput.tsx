@@ -164,6 +164,8 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const onSubmit = async (text: string, command: SubmitCommand | null) => {
     // Only what it finds can be sent.
     if (command?.command.inputType === ApplicationCommandInputType.BUILT_IN_INTEGRATION) {
+      shakeApp();
+
       return KEEP_TYPING;
     }
 
