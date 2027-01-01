@@ -217,7 +217,10 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
       COMMAND_FAILED: (state, { channelId, nonce, error }) => {
         return changeMessage(state, { channel_id: channelId, message_id: nonce }, (message) => ({
           ...message,
-          flags: (message.flags ?? 0) & ~MessageFlags.Loading,
+
+          // Shows that it's only here, with a way to take it away.
+          flags: ((message.flags ?? 0) & ~MessageFlags.Loading) | MessageFlags.Ephemeral,
+
           sendState: 'failed',
           sendError: error,
         }));

@@ -36,6 +36,7 @@ import {
   EphemeralMessageFooter,
   MessageContent,
   MessageEditedTag,
+  isCommandMessage,
   useMessageRenderedContent,
 } from './MessageContent';
 import {
@@ -148,6 +149,8 @@ export interface MessageProps {
   mentioned?: boolean;
   /** Fades the text while the message is being sent, or makes it red when that failed. */
   sendState?: 'sending' | 'failed';
+  /** What went wrong with an app's command, in place of "This interaction failed". */
+  interactionError?: string;
   /** Starts a group (avatar and header); set false for follow-up messages from the same author. */
   isGroupStart?: boolean;
   /** Disables buttons and selects, as in message previews. */
@@ -330,6 +333,7 @@ const MessageBody = ({
   currentUserId,
   mentioned = isMentioned(message, currentUserId),
   sendState,
+  interactionError,
   onClickReply,
   authorBadge,
   onReactionClick,
@@ -363,7 +367,8 @@ const MessageBody = ({
   const displayNameStylesEnabled = useDisplayNameStylesEnabled();
   const [animate, setAnimate] = useState(false);
   const animationContext = useMemo(() => ({ animate }), [animate]);
-  const content = useMessageRenderedContent(message, now);
+  const content = useMessageRenderedContent(message, now, { sendState, interactionError });
+  const isSendingCommand = sendState === 'sending' && isCommandMessage(message);
   const isReply = message.type === MessageType.Reply;
   // System messages (joins, pins, boosts…) have no header; their renderer replaces the content.
   const system = isSystemMessage(message);
@@ -401,10 +406,10 @@ const MessageBody = ({
     const active = event.currentTarget.ownerDocument.activeElement;
     if (event.target === event.currentTarget || !event.currentTarget.contains(active)) setFocused(false);
   };
-  // The client skips the bar on ephemeral messages.
+  // The client skips the bar on ephemeral messages, unless they're there to be sent again.
   const showHoverBar =
     hoverBar != null &&
-    !hasFlag(message.flags, MessageFlags.Ephemeral) &&
+    (sendState === 'failed' || !hasFlag(message.flags, MessageFlags.Ephemeral)) &&
     (hasHovered || hasFocused || openPopouts.size > 0);
   const article = (
     <FocusRing offset={{ left: 4, right: 4 }}>
@@ -416,6 +421,7 @@ const MessageBody = ({
           {
             [listItemStyles.mentioned]: mentioned,
             [listItemStyles.ephemeral]: hasFlag(message.flags, MessageFlags.Ephemeral),
+            [styles.isSending]: isSendingCommand,
             [listItemStyles.automodMessage]: automodNotice != null,
             [listItemStyles.systemMessage]: system,
             [listItemStyles.groupStart]: isGroupStart || isReply,
@@ -489,7 +495,7 @@ const MessageBody = ({
               content={content}
               compact={compact}
               className={clsx({
-                [styles.isSending]: sendState === 'sending',
+                [styles.isSending]: sendState === 'sending' && !isSendingCommand,
                 [styles.isFailed]: sendState === 'failed' && automodNotice == null,
               })}
             >

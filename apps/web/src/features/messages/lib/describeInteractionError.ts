@@ -1,4 +1,4 @@
-import { APIError, InteractionError } from '@discord/core';
+import { APIError, InteractionError, type SendError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 
 const TOO_MANY_REQUESTS = 429;
@@ -16,4 +16,13 @@ export const describeInteractionError = (error: unknown, applicationName?: strin
   }
 
   return intl.string(t.APPLICATION_COMMAND_FAILED);
+};
+
+/** Why an app's command failed. */
+export const describeCommandError = ({ cause, message }: SendError) => {
+  if (cause instanceof InteractionError) {
+    return intl.string(cause.isTimeout ? t.APPLICATION_COMMAND_TIMED_OUT : t.APPLICATION_COMMAND_FAILED);
+  }
+
+  return message ?? intl.string(t.APPLICATION_COMMAND_FAILED);
 };

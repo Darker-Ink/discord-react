@@ -28,8 +28,24 @@ export const getSnowflakeTimestamp = (id: string) => {
 export const isCommandMessage = (message: Pick<APIMessage, 'type'>) =>
   message.type === MessageType.ChatInputCommand || message.type === MessageType.ContextMenuCommand;
 
-/** "<app> is thinking…" or "The application did not respond", from the message alone (the client's status). */
-export const MessageInteractionStatus = ({ message, now }: { message: APIMessage; now?: number }) => {
+export interface InteractionSendState {
+  sendState?: 'sending' | 'failed';
+  /** Why the command failed. */
+  interactionError?: string;
+}
+
+export interface MessageInteractionStatusProps extends InteractionSendState {
+  message: APIMessage;
+  now?: number;
+}
+
+/** "Sending command…", "<app> is thinking…" or what went wrong (the client's status). */
+export const MessageInteractionStatus = ({
+  message,
+  now,
+  sendState,
+  interactionError,
+}: MessageInteractionStatusProps) => {
   const i18n = useMessageI18n();
   // eslint-disable-next-line react-hooks/purity -- the client checks the timeout against the clock on render too
   const timedOut = getSnowflakeTimestamp(message.id) + INTERACTION_TIMEOUT < (now ?? Date.now());
@@ -38,6 +54,8 @@ export const MessageInteractionStatus = ({ message, now }: { message: APIMessage
   let status = null;
   if (loading && !timedOut) status = loadingStatus(i18n.APP_IS_THINKING(message.author.username));
   else if (hasInteraction && loading && timedOut) status = errorStatus(i18n.APP_DID_NOT_RESPOND);
+  else if (sendState === 'sending') status = loadingStatus(i18n.SENDING_COMMAND);
+  else if (sendState === 'failed') status = errorStatus(interactionError ?? i18n.INTERACTION_FAILED);
   if (status == null) return null;
   return <ComponentStatusLine {...status} />;
 };
@@ -59,9 +77,14 @@ export const isOnlyEmbedLink = (message: APIMessage) => {
 };
 
 /** What the content div shows: the client's status line, nothing for a lone embed link, or the (markdown) text. */
-export const useMessageRenderedContent = (message: APIMessage, now?: Date): ReactNode => {
+export const useMessageRenderedContent = (
+  message: APIMessage,
+  now?: Date,
+  sending?: InteractionSendState,
+): ReactNode => {
   const renderMarkdown = useRenderMarkdown();
-  if (hasCustomContent(message)) return <MessageInteractionStatus message={message} now={now?.getTime()} />;
+  if (hasCustomContent(message))
+    return <MessageInteractionStatus message={message} now={now?.getTime()} {...sending} />;
   if (isOnlyEmbedLink(message)) return '';
   return renderMarkdown(message.content, { kind: 'content', messageId: message.id, channelId: message.channel_id });
 };

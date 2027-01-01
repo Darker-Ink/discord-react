@@ -1,4 +1,4 @@
-import { APIError, ErrorCode, type Message, type ReactionEmoji } from '@discord/core';
+import { APIError, ErrorCode, MessageType, type Message, type ReactionEmoji } from '@discord/core';
 import type { HoverBarEmoji } from 'discord-mana';
 import { startReply } from '@/features/composer';
 import {
@@ -20,6 +20,15 @@ const isOwn = ({ author }: Message) => author.id === client.stores.currentUser.g
 
 export const reply = (message: Message, { shiftKey }: ShiftEvent) => {
   startReply(message.channel_id, { messageId: message.id, mention: !shiftKey && !isOwn(message) });
+};
+
+const isCommand = ({ type }: Message) => {
+  return type === MessageType.ChatInputCommand || type === MessageType.ContextMenuCommand;
+};
+
+/** For messages and commands that couldn't be sent. */
+export const retry = (message: Message) => {
+  void (isCommand(message) ? client.commands.retry(message) : client.messages.retry(message));
 };
 
 export const remove = (message: Message, { shiftKey }: ShiftEvent) => {

@@ -34,6 +34,7 @@ import {
   copy,
   remove,
   reply,
+  retry,
   togglePin,
   toggleReaction,
   toReactionEmoji,
@@ -49,7 +50,7 @@ const QUICK_REACTIONS = 3;
 /** For messages that couldn't be sent. */
 export const UnsentToolbar = ({ message }: { message: Message }) => (
   <>
-    <HoverBarButton label={intl.string(t.RETRY)} icon={RetryIcon} onClick={() => client.messages.retry(message)} />
+    <HoverBarButton label={intl.string(t.RETRY)} icon={RetryIcon} onClick={() => retry(message)} />
     <HoverBarButton label={intl.string(t.DELETE)} icon={TrashIcon} onClick={(event) => remove(message, event)} />
   </>
 );

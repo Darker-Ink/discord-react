@@ -28,7 +28,7 @@ import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
-import { copy, remove, reply, togglePin } from '@/features/messages/lib/messageActions';
+import { copy, remove, reply, retry, togglePin } from '@/features/messages/lib/messageActions';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
 import { renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
 import { speak } from '@/shared/lib/speak';
@@ -116,7 +116,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {abilities.canForward && renderItem(t.APPS, ChevronSmallRightIcon)}
 
         {sendState === 'failed' && (
-          <MenuItem id="resend" label={intl.string(t.RESEND_MESSAGE)} action={() => client.messages.retry(message)} />
+          <MenuItem id="resend" label={intl.string(t.RESEND_MESSAGE)} action={() => retry(message)} />
         )}
 
         {!sendState && renderItem(t.MARK_UNREAD, ChatMarkUnreadIcon, () => void client.readStates.markUnread(message))}

@@ -16,7 +16,7 @@ import { useMessageKeys } from '@/features/messages/hooks/useMessageKeys';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
-import { describeInteractionError } from '@/features/messages/lib/describeInteractionError';
+import { describeCommandError, describeInteractionError } from '@/features/messages/lib/describeInteractionError';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
@@ -112,6 +112,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           isGroupStart={isGroupStart}
           mentioned={isMentioned(message, viewer)}
           sendState={sendState}
+          interactionError={message.sendError && describeCommandError(message.sendError)}
           accessories={message.upload && !message.blockedByAutomod && <UploadProgress message={message} />}
           automodNotice={message.blockedByAutomod && <AutomodNotice message={message} />}
           currentUserId={viewer.userId}
