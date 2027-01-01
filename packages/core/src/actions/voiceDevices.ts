@@ -166,6 +166,11 @@ export const createVoiceDeviceActions = (
     /** Makes someone or a stream larger than the others. Null shows everyone in the same size. */
     setFocus: (channelId: string, id: string | null) => dispatcher.dispatch('CALL_FOCUS_CHANGE', { channelId, id }),
 
+    /** Call it while a call is shown without its messages, so that it's known who's in it. */
+    setCallShown: (channelId: string, isShown: boolean) => {
+      dispatcher.dispatch('CALL_SCREEN_CHANGE', { channelId, isShown });
+    },
+
     setPictureInPicture: (isOpen: boolean) => dispatcher.dispatch('CALL_PICTURE_IN_PICTURE_CHANGE', { isOpen }),
 
     /**

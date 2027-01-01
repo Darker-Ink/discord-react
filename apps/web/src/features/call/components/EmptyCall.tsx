@@ -1,11 +1,12 @@
 import { Permissions, type CallUser, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Button, Heading, PulseGradientRive, Text } from 'discord-mana';
+import { Button, Heading, Text } from 'discord-mana';
 import { useGuestNames } from '@/features/call/hooks/useGuestNames';
 import { describePeople } from '@/features/call/lib/describePeople';
 import { joinVoice } from '@/features/call/lib/joinVoice';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { usePermissions } from '@/shared/hooks/usePermissions';
+import { CallLights } from './CallLights';
 import styles from './EmptyCall.module.css';
 import { ParticipantTile } from './ParticipantTile';
 
@@ -31,7 +32,7 @@ export const EmptyCall = ({ channel, people }: EmptyCallProps) => {
 
   return (
     <div className={styles.screen}>
-      <PulseGradientRive className={styles.background} />
+      <CallLights />
 
       <div className={styles.tiles} style={{ maxWidth: TILE_WIDTH * columns }}>
         {people.slice(0, MAX_TILES).map((person) => (

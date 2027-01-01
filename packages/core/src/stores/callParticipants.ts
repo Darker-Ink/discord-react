@@ -117,7 +117,9 @@ export const createCallParticipantsStore = (stores: UsedStores): StoreApi<CallPa
   return createDerivedStore<CallParticipantsState>(sources, { calls: {} }, (previous) => {
     const { channelId } = stores.ownVoice.getState();
     const { channels } = stores.channels.getState();
-    const ids = new Set([...stores.views.getState().openIds, ...(channelId === null ? [] : [channelId])]);
+    const { openIds } = stores.views.getState();
+    const { shownIds } = stores.callViews.getState();
+    const ids = new Set([...openIds, ...shownIds, ...(channelId === null ? [] : [channelId])]);
 
     const screens = [...ids]
       .map((id) => channels[id])

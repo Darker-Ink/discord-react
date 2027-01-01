@@ -11,6 +11,7 @@ import { clickTile } from '@/features/call/lib/clickTile';
 import { leaveFullScreen } from '@/features/call/lib/fullScreen';
 import type { ClickTile, TileParticipant } from '@/features/call/lib/types';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { client } from '@/shared/lib/client';
 import { CallFrame } from './CallFrame';
 import { CallGrid } from './CallGrid';
 import { CallInviteButton } from './CallInviteButton';
@@ -56,6 +57,12 @@ export const CallView = ({ channel, renderHeader, startButtons, canShowRow, plac
   const onClick: ClickTile = (participant, event) => clickTile(channel, participant, event);
 
   useEffect(() => leaveFullScreen, []);
+
+  useEffect(() => {
+    client.voice.setCallShown(channel.id, true);
+
+    return () => client.voice.setCallShown(channel.id, false);
+  }, [channel.id]);
 
   const renderPeople = () => {
     if (focused) {

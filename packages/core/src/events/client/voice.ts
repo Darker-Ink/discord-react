@@ -56,6 +56,8 @@ export interface VoiceClientEvents {
   /** Discord didn't answer. */
   STREAM_TIMEOUT: { streamKey: string };
 
+  CALL_SCREEN_CHANGE: { channelId: string; isShown: boolean };
+
   /** `id` is a user or a stream key. Null shows everyone in the same size. */
   CALL_FOCUS_CHANGE: { channelId: string; id: string | null };
 
