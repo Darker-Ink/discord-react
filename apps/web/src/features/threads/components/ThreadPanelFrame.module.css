@@ -17,7 +17,7 @@
   z-index: 100;
   margin-inline-start: 0;
   max-width: 100%;
-  box-shadow: 0 8px 40px var(--opacity-black-52);
+  box-shadow: 0 8px 40px hsl(var(--opacity-black-52-hsl) / 0.5216);
 }
 
 .panel {
