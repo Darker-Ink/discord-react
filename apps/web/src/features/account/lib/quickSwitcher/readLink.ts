@@ -3,6 +3,7 @@ import { getChannel } from '@/shared/lib/guildData';
 import type { LinkEntry } from './types';
 
 const DISCORD_HOST = /^((canary|ptb)\.)?(discord|discordapp)\.com$/;
+const INVITE_LINK = /^(discord\.gg|((canary|ptb)\.)?(discord|discordapp)\.com\/invite)\/[\w-]+\/?$/;
 const MESSAGE_PATH = /^\/channels\/(?:\d+|@me)\/(\d+)\/(?:threads\/(\d+)\/)?\d+\/?$/;
 
 /** Parts of the app that a link can lead to. */
@@ -23,6 +24,11 @@ const parseAddress = (text: string) => {
 /** Tells what a link to somewhere in Discord leads to. `url` is the path in the app. */
 export const readLink = (text: string): LinkEntry | undefined => {
   const address = parseAddress(text);
+
+  if (address && INVITE_LINK.test(address.host + address.pathname)) {
+    return { kind: 'invite', url: address.href };
+  }
+
   const isDiscord = address !== null && (DISCORD_HOST.test(address.hostname) || address.host === location.host);
 
   if (!isDiscord || !APP_PATH.test(address.pathname)) {

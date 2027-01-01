@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { intl, t } from '@discord/i18n';
 import { Stack, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, FormError } from '@/features/modals';
+import { useEnterFocus } from '@/features/account/hooks/useEnterFocus';
 import { PasswordField } from '@/features/account/components/PasswordField';
 import { client } from '@/shared/lib/client';
 
@@ -14,6 +15,8 @@ export const ChangePasswordModal = ({ isRequired = false, ...props }: ChangePass
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [repeatedPassword, setRepeatedPassword] = useState('');
+
+  const passwordRef = useEnterFocus(props.transitionState);
 
   const save = () => {
     const problems = {
@@ -46,7 +49,7 @@ export const ChangePasswordModal = ({ isRequired = false, ...props }: ChangePass
         <PasswordField
           label={intl.string(t.FORM_LABEL_CURRENT_PASSWORD)}
           required
-          autoFocus
+          inputRef={passwordRef}
           value={password}
           error={fieldErrors.password}
           onChange={setPassword}

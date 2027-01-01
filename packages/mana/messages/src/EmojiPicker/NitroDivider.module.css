@@ -24,6 +24,7 @@
   background: var(--background-surface-highest);
   border: 1px solid var(--border-normal);
   border-radius: 50%;
+  color: #fff;
   display: flex;
   height: 28px;
   inset-inline-start: 50%;
@@ -32,6 +33,10 @@
   transform: translateX(-50%);
   width: 28px;
   z-index: 9999;
+}
+
+:global(.theme-light) .lock {
+  color: #000;
 }
 
 .below {

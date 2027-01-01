@@ -13,7 +13,7 @@ export const NitroDivider = () => (
       <div className={styles.border} />
 
       <div className={styles.lock}>
-        <LockIcon size="xs" color="var(--icon-strong)" />
+        <LockIcon size="xs" color="currentColor" />
       </div>
 
       <div className={styles.border} />
