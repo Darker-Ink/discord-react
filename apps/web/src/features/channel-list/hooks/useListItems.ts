@@ -70,7 +70,9 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   }, [groups, threads]);
 
   const unreads = useUnreads(guildId, channels);
-  const isOptInOn = isOptInActive(useGuild(guildId), settings);
+  const guild = useGuild(guildId);
+  const hasBoostGoal = guild?.premium_progress_bar_enabled ?? false;
+  const isOptInOn = isOptInActive(guild, settings);
   const isVoiceExpanded = useIsVoiceExpanded(guildId);
   const connectedId = useClientStore('ownVoice', ({ channelId }) => channelId);
   const subtitles = useVoiceSubtitles(guildId, channels);
@@ -80,6 +82,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
     const byParent = Map.groupBy(threads.toSorted(compareJoins), ({ parent_id: parentId }) => parentId);
 
     return createListItems({
+      hasBoostGoal,
       shortcuts,
       groups,
       threads: byParent,
@@ -96,6 +99,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
       isVoiceExpanded,
     });
   }, [
+    hasBoostGoal,
     shortcuts,
     groups,
     threads,

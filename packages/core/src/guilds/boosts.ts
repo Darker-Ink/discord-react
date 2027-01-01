@@ -149,6 +149,14 @@ export const isBoostOnCooldown = ({ cooldown_ends_at: endsAt }: BoostSlot, now =
   return endsAt !== null && endsAt !== undefined && Date.parse(endsAt) >= now;
 };
 
+/** How many boosts a server can use, for the highest level and every perk that doesn't come with one. */
+export const getMaxBoosts = (guild: Pick<Guild, 'features'>) => {
+  const perks = Object.entries(PERK_COSTS).filter(([feature]) => !(feature in FEATURE_LEVELS));
+  const levels = hasFreeLevels(guild) ? 0 : BOOST_LEVEL_LIMITS[3].boosts;
+
+  return perks.reduce((total, [, cost]) => total + cost, levels);
+};
+
 /** It can go to a server right now. */
 export const isBoostAvailable = (slot: BoostSlot, now = Date.now()) => {
   return !slot.premium_guild_subscription && !isBoostOnCooldown(slot, now);

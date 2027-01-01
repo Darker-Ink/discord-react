@@ -37,9 +37,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: content-box;
-  width: 16px;
-  height: 16px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
   border: 2px solid var(--background-surface-high);
   border-radius: var(--radius-round);
   color: var(--black);

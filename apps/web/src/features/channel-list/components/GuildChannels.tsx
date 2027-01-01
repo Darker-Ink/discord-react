@@ -13,6 +13,7 @@ import { getChannelPath } from '@/shared/lib/routes';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
 import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/rowHeights';
+import { BoostGoal } from './BoostGoal';
 import { CategoryRow } from './CategoryRow';
 import { ChannelRow } from './ChannelRow';
 import { Gap } from './Gap';
@@ -138,6 +139,9 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
             isSelected={item.page !== undefined && item.page === channelId}
           />
         );
+
+      case 'boostGoal':
+        return <BoostGoal key={id} guild={guild} height={height} />;
 
       case 'voiceUsers':
         return <VoiceUsers key={id} {...item} height={height} guildId={guild.id} />;

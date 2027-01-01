@@ -22,19 +22,25 @@ const NO_UNREAD: RowUnread = {
   isMuted: false,
 };
 
-const createShortcutItems = (shortcuts: Shortcut[]): ListItem[] => {
-  return shortcuts.length === 0
-    ? []
-    : [
-        { type: 'gap', id: 'shortcuts-gap' },
-        ...shortcuts.map((shortcut): ShortcutItem => ({ type: 'shortcut', ...shortcut })),
-        { type: 'divider', id: 'shortcuts-divider' },
-      ];
+const createShortcutItems = (shortcuts: Shortcut[], hasBoostGoal: boolean): ListItem[] => {
+  const hasShortcuts = shortcuts.length > 0;
+
+  if (!hasShortcuts && !hasBoostGoal) {
+    return [];
+  }
+
+  return [
+    { type: 'gap', id: 'shortcuts-gap' },
+    ...(hasBoostGoal ? [{ type: 'boostGoal' as const, id: 'boost-goal', hasShortcuts }] : []),
+    ...shortcuts.map((shortcut): ShortcutItem => ({ type: 'shortcut', ...shortcut })),
+    ...(hasShortcuts ? [{ type: 'divider' as const, id: 'shortcuts-divider' }] : []),
+  ];
 };
 
 /** The rows of the channel list from top to bottom, without the ones that are hidden. */
 export const createListItems = (options: ListItemsOptions): ListItem[] => {
   const {
+    hasBoostGoal,
     shortcuts,
     groups,
     threads,
@@ -266,7 +272,7 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
   };
 
   return [
-    ...createShortcutItems(shortcuts),
+    ...createShortcutItems(shortcuts, hasBoostGoal),
     ...createPinnedItems(),
     ...createSuggestedItems(),
     ...groups.flatMap(createGroupItems),

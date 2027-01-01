@@ -12,6 +12,15 @@ export interface GapItem {
   id: string;
 }
 
+/** How many boosts the server has. */
+export interface BoostGoalItem {
+  type: 'boostGoal';
+  id: string;
+
+  /** There are more rows under it. */
+  hasShortcuts: boolean;
+}
+
 export interface RowUnread {
   isUnread: boolean;
   mentionCount: number;
@@ -103,6 +112,7 @@ export interface VoiceToggleItem {
 }
 
 export type ListItem =
+  | BoostGoalItem
   | ShortcutItem
   | GapItem
   | CategoryItem
@@ -114,6 +124,7 @@ export type ListItem =
   | VoiceToggleItem;
 
 export interface ListItemsOptions {
+  hasBoostGoal: boolean;
   shortcuts: Shortcut[];
   groups: ChannelGroup[];
 
