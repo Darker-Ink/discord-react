@@ -14,6 +14,7 @@ const TRANSLATED = [
   'features/auth/**',
   'features/chat/**',
   'features/composer/**',
+  'features/events/**',
   'features/friends/**',
   'features/guild-list/**',
   'features/guilds/**',
@@ -22,6 +23,7 @@ const TRANSLATED = [
   'features/search/**',
   'features/server-settings/**',
   'features/settings/**',
+  'features/stages/**',
   'features/themes/**',
   'features/threads/**',
   'features/user-menu/**',
@@ -92,7 +94,7 @@ export default tseslint.config(
 
   {
     files: TRANSLATED.map((folder) => `apps/web/src/${folder}/*.{ts,tsx}`),
-    ignores: ['**/samples.ts', '**/samples.tsx'],
+    ignores: ['**/samples.ts', '**/samples.tsx', '**/sampleEvents.ts'],
     plugins: { text: { rules: { 'no-hardcoded-text': noHardcodedText } } },
     rules: { 'text/no-hardcoded-text': 'error' },
   },

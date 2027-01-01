@@ -43,12 +43,16 @@ export const StageTopicModal = ({
 
   const texts = isNew
     ? {
-        title: 'What will you be talking about?',
-        subtitle: 'Write a topic to start your Stage.',
-        submitText: 'Start Stage',
+        title: intl.string(t.START_STAGE_CHANNEL_EVENT_MODAL_TITLE),
+        subtitle: intl.string(t.START_STAGE_CHANNEL_EVENT_MODAL_SUBTITLE),
+        submitText: intl.string(t.START_STAGE_CHANNEL_EVENT_MODAL_BUTTON),
         graphic: STAGE_ARTWORK,
       }
-    : { title: 'Edit Stage', subtitle: 'Change the topic', submitText: 'Save Changes' };
+    : {
+        title: intl.string(t.EDIT_STAGE_CHANNEL_TITLE),
+        subtitle: intl.string(t.EDIT_STAGE_SUBTITLE),
+        submitText: intl.string(t.SAVE_CHANGES),
+      };
 
   return (
     <FormModalFrame
@@ -70,11 +74,11 @@ export const StageTopicModal = ({
       }
     >
       <TextInput
-        label="Stage Topic"
+        label={intl.string(t.START_STAGE_CHANNEL_EVENT_MODAL_TOPIC_LABEL)}
         required
         autoFocus
         autoComplete="off"
-        placeholder="The debate is over: diet is better than regular"
+        placeholder={intl.string(t.START_STAGE_CHANNEL_EVENT_MODAL_TOPIC_PLACEHOLDER)}
         maxLength={MAX_TOPIC_LENGTH}
         value={topic}
         onChange={setTopic}

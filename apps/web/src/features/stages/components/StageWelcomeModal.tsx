@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { ComponentType, ReactNode } from 'react';
 import {
   ExpressiveModal,
@@ -32,16 +33,16 @@ export const StageWelcomeModal = (props: ModalRenderProps) => (
   <ExpressiveModal
     {...props}
     graphic={STAGE_ARTWORK}
-    title="Welcome to Stages!"
-    actions={[{ text: 'Got it!', variant: 'primary', onClick: props.onClose }]}
+    title={intl.string(t.STAGE_CHANNEL_AUDIENCE_MODAL_TITLE)}
+    actions={[{ text: intl.string(t.STAGE_CHANNEL_AUDIENCE_MODAL_ACTION), variant: 'primary', onClick: props.onClose }]}
   >
     <ul className={styles.tips}>
       <Tip icon={MicrophoneSlashIcon} color="var(--icon-feedback-critical)">
-        Your mic will be muted unless you are invited to speak.
+        {intl.string(t.STAGE_CHANNEL_AUDIENCE_MODAL_BULLET_1)}
       </Tip>
 
-      <Tip icon={PhoneHangUpIcon}>You can leave and rejoin anytime without making noise.</Tip>
-      <Tip icon={HandRequestSpeakIcon}>Request to speak to join the conversation!</Tip>
+      <Tip icon={PhoneHangUpIcon}>{intl.string(t.STAGE_CHANNEL_AUDIENCE_MODAL_BULLET_2)}</Tip>
+      <Tip icon={HandRequestSpeakIcon}>{intl.string(t.STAGE_CHANNEL_AUDIENCE_MODAL_BULLET_3)}</Tip>
     </ul>
   </ExpressiveModal>
 );

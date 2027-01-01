@@ -1,4 +1,5 @@
 import { intl, t } from '@discord-react/intl';
+import type { ReactNode } from 'react';
 import { ExpressiveModal, InlineNotice, StageIcon, type ModalRenderProps } from 'discord-mana';
 import { useCloseGuard, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -23,8 +24,8 @@ export const SpeakInviteModal = ({ channel, onClose, ...props }: SpeakInviteModa
 
   useCloseGuard(SPEAK_INVITE_KEY, decline);
 
-  const channelName = (
-    <span className={styles.channel}>
+  const renderChannelName = (_: ReactNode, key: string) => (
+    <span key={key} className={styles.channel}>
       <StageIcon size="custom" width={14} height={14} color="currentColor" />
       {channel.name}
     </span>
@@ -35,11 +36,16 @@ export const SpeakInviteModal = ({ channel, onClose, ...props }: SpeakInviteModa
       {...props}
       onClose={decline}
       graphic={STAGE_ARTWORK}
-      title="You have been invited to speak."
-      subtitle={<>Join the speakers in {channelName}</>}
+      title={intl.string(t.STAGE_SPEAK_INVITE_HEADER)}
+      subtitle={intl.format(t.STAGE_SPEAK_INVITE_MODAL, { stageChannelHook: renderChannelName })}
       actions={[
         { text: intl.string(t.NOT_NOW), variant: 'secondary', onClick: onClose },
-        { text: 'Accept', variant: 'active', loading: accept.isPending, onClick: () => void accept.submit() },
+        {
+          text: intl.string(t.ACCEPT),
+          variant: 'active',
+          loading: accept.isPending,
+          onClick: () => void accept.submit(),
+        },
       ]}
     >
       {accept.error && <InlineNotice type="critical" role="alert" message={accept.error} />}

@@ -1,1 +1,8 @@
-{ "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Add individual members by starting with @ or type a role name" }
+{
+  "EXPLICIT_END_STAGE_SUBTITLE": "A Stage with no Speakers will automatically end after a few minutes.",
+  "EXPLICIT_END_STAGE_TITLE": "Do you also want to end the Stage?",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Add individual members by starting with @ or type a role name",
+  "PTT_NOT_SUPPORTED_PLAYSTATION": "Push-to-Talk isn’t supported on PlayStation",
+  "PTT_NOT_SUPPORTED_XBOX": "Push-to-Talk isn’t supported on Xbox",
+  "STAGE_CHANNEL_AUDIENCE_MODAL_BULLET_2": "You can leave and re-join at any time without making noise."
+}

@@ -1,14 +1,13 @@
+import { intl, t } from '@discord-react/intl';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
-const NO_SPEAKERS = 'A Stage with no speakers will automatically end after a few minutes.';
-
 /** Asked when the last speaker disconnects. */
 export const endStageOnLeave = defineConfirm(({ channelId, onLeave }: { channelId: string; onLeave: () => void }) => ({
-  title: 'Do you want to also end the Stage?',
-  subtitle: NO_SPEAKERS,
-  confirmText: 'Disconnect and End',
-  cancelText: 'No, just disconnect quietly',
+  title: intl.string(t.EXPLICIT_END_STAGE_TITLE),
+  subtitle: intl.string(t.EXPLICIT_END_STAGE_SUBTITLE),
+  confirmText: intl.string(t.EXPLICIT_END_STAGE_CONFIRM),
+  cancelText: intl.string(t.EXPLICIT_END_STAGE_CANCEL),
   onCancel: onLeave,
 
   onConfirm: async () => {
@@ -19,29 +18,29 @@ export const endStageOnLeave = defineConfirm(({ channelId, onLeave }: { channelI
 
 /** Asked when the last speaker moves to the audience. */
 export const endStageWithoutSpeakers = defineConfirm(({ channelId }: { channelId: string }) => ({
-  title: 'Do you want to end the Stage?',
-  subtitle: NO_SPEAKERS,
-  confirmText: 'End Stage',
+  title: intl.string(t.END_STAGE_TITLE),
+  subtitle: intl.string(t.EXPLICIT_END_STAGE_SUBTITLE),
+  confirmText: intl.string(t.END_STAGE),
   onConfirm: () => client.stages.end(channelId),
 }));
 
 export const endStageForEveryone = defineConfirm(({ channelId }: { channelId: string }) => ({
-  title: 'Are you sure you want to end the Stage for everyone?',
-  subtitle: 'The Stage will end immediately.',
-  confirmText: 'End Stage',
+  title: intl.string(t.END_EVENT_STAGE_CONFIRMATION_TITLE),
+  subtitle: intl.string(t.END_EVENT_STAGE_CONFIRMATION_SUBTITLE),
+  confirmText: intl.string(t.END_STAGE),
   onConfirm: () => client.stages.end(channelId),
 }));
 
 /** Discord shows its boost artwork here, which only makes sense next to an offer to boost. */
 export const stageFull = defineAlert(() => ({
-  title: 'Sorry, this Stage is full.',
-  subtitle: 'This Stage is at maximum capacity.',
-  buttonText: 'Got It',
+  title: intl.string(t.STAGE_FULL_TITLE),
+  subtitle: intl.string(t.STAGE_FULL_MAX_BODY),
+  buttonText: intl.string(t.GOT_IT),
 }));
 
 /** Shown to people who join a voice channel from a console with push to talk on. */
 export const consolePushToTalk = defineAlert(({ console: name }: { console: 'Xbox' | 'PlayStation' }) => ({
-  title: `Push to Talk isn’t supported on ${name}`,
-  subtitle: 'Once you join this Voice Channel, your Input Mode will switch to Voice Activity.',
-  buttonText: 'Okay',
+  title: intl.string(name === 'Xbox' ? t.PTT_NOT_SUPPORTED_XBOX : t.PTT_NOT_SUPPORTED_PLAYSTATION),
+  subtitle: intl.string(t.PTT_NOT_SUPPORTED_ALERT_BODY),
+  buttonText: intl.string(t.OKAY),
 }));
