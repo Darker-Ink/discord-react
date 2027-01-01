@@ -10,25 +10,29 @@ const compareInviters = (a: ManagedInvite, b: ManagedInvite) => {
   return first < second ? -1 : Number(first > second);
 };
 
-/** The server's invites by who made them. Empty until they're loaded. */
-export const useGuildInvites = (guildId: string) => {
+/** The invites of a server, or of one of its channels, by who made them. */
+export const useManagedInvites = (guildId: string, channelId?: string) => {
   const [invites, setInvites] = useState<ManagedInvite[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isCurrent = true;
+    const request = channelId ? client.invites.getForChannel(channelId) : client.invites.getForGuild(guildId);
 
-    client.invites.getForGuild(guildId).then(
-      (loaded) => isCurrent && setInvites(loaded),
-      () => {},
-    );
+    request
+      .then(
+        (loaded) => isCurrent && setInvites(loaded),
+        () => {},
+      )
+      .finally(() => isCurrent && setIsLoading(false));
 
     const remove = (code: string) => setInvites((current) => current.filter((invite) => invite.code !== code));
 
     const subscriptions = [
       client.subscribe('INVITE_REVOKED', ({ code }) => remove(code)),
 
-      client.subscribe('INVITE_CREATED', ({ invite }) => {
-        if (invite.guild?.id === guildId) {
+      client.subscribe('INVITE_CREATED', ({ invite, channelId: createdIn }) => {
+        if (channelId ? createdIn === channelId : invite.guild?.id === guildId) {
           remove(invite.code);
           setInvites((current) => [...current, invite]);
         }
@@ -39,7 +43,7 @@ export const useGuildInvites = (guildId: string) => {
       isCurrent = false;
       subscriptions.forEach((unsubscribe) => unsubscribe());
     };
-  }, [guildId]);
+  }, [guildId, channelId]);
 
-  return invites.toSorted(compareInviters);
+  return { invites: invites.toSorted(compareInviters), isLoading };
 };

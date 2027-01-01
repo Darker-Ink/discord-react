@@ -14,6 +14,7 @@ const keepText = () => Promise.resolve({ shouldClear: false, shouldRefocus: true
 export const TopicField = () => {
   const { channel, guild, values, errors, canManage, change } = useOverview();
   const isGuidelines = isForum(channel);
+  const maxLength = isGuidelines ? MaxLength.PostGuidelines : MaxLength.ChannelTopic;
   const emojiPicker = useEmojiPicker(channel);
   const resolvers = useMemo(() => createResolvers(guild.id), [guild.id]);
 
@@ -27,7 +28,8 @@ export const TopicField = () => {
         guildId={guild.id}
         value={values.topic}
         placeholder={intl.string(t.CHANNEL_TOPIC_EMPTY)}
-        maxCharacterCount={isGuidelines ? MaxLength.PostGuidelines : MaxLength.ChannelTopic}
+        maxCharacterCount={maxLength}
+        showRemainingCharsAfterCount={maxLength}
         emojiPickerProps={emojiPicker}
         resolvers={resolvers}
         error={errors.topic}

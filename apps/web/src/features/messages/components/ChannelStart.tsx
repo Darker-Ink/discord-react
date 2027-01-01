@@ -1,10 +1,10 @@
 import { isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord/core';
 import { ChannelWelcome, Markdown, ThreadWelcome } from 'discord-mana';
+import { channelModals } from '@/features/channels';
 import { openChannelSettings } from '@/features/channel-settings';
 import { useIsDefaultChannel } from '@/features/messages/hooks/useIsDefaultChannel';
 import { useGuild, useUser } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { PrivateChannelStart } from './PrivateChannelStart';
 import { ServerStart } from './ServerStart';
 import { ThreadOwner } from './ThreadOwner';
@@ -35,7 +35,7 @@ const ServerChannelStart = ({ channel }: { channel: Channel }) => {
       channel={channel}
       isPrivate={can(Permissions.ManageRoles) && isRestricted(guild, channel)}
       onEditChannel={can(Permissions.ManageChannels) ? () => openChannelSettings(channel.id) : undefined}
-      onAddMembers={notBuiltYet}
+      onAddMembers={() => void channelModals.addMembers.open({ channel, guild })}
       renderTopic={(topic) => <Markdown content={topic} preset="message" />}
     />
   );

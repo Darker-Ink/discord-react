@@ -1,0 +1,37 @@
+.popout {
+  width: 250px;
+  background-color: var(--background-base-lower);
+  border-radius: 8px;
+  box-shadow: var(--elevation-high);
+}
+
+.search {
+  padding: 12px 12px 8px;
+}
+
+.role,
+.person {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.role {
+  gap: 8px;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.person {
+  gap: 16px;
+}
+
+.names,
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name {
+  white-space: pre-wrap;
+}

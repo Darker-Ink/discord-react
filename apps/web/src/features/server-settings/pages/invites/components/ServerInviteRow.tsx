@@ -31,7 +31,12 @@ const TimeLeft = ({ expiresAt }: { expiresAt: string }) => {
   return formatCountdown(Math.max(0, Math.floor((end - now) / 1000)));
 };
 
-const InviteAuthor = ({ invite: { inviter, channel } }: { invite: ManagedInvite }) => {
+interface InviteAuthorProps {
+  invite: ManagedInvite;
+  hidesChannel: boolean;
+}
+
+const InviteAuthor = ({ invite: { inviter, channel }, hidesChannel }: InviteAuthorProps) => {
   const assets = useProfileAssets();
 
   return (
@@ -48,7 +53,7 @@ const InviteAuthor = ({ invite: { inviter, channel } }: { invite: ManagedInvite 
       <div className={styles.names}>
         {inviter && <div className={styles.cut}>{getDisplayName(inviter)}</div>}
 
-        {channel && (
+        {channel && !hidesChannel && (
           <Text variant="body-xs/normal" color="text-default" className={styles.cut}>
             {getChannelLabel(channel)}
           </Text>
@@ -67,16 +72,18 @@ interface ServerInviteRowProps {
 
   /** In streamer mode others don't get to see the code. */
   isHidden: boolean;
+
+  hidesChannel: boolean;
 }
 
-export const ServerInviteRow = ({ guild, invite, isPaused, isHidden }: ServerInviteRowProps) => {
+export const ServerInviteRow = ({ guild, invite, isPaused, isHidden, hidesChannel }: ServerInviteRowProps) => {
   const { code, uses, max_uses: maxUses, expires_at: expiresAt, flags = 0 } = invite;
   const roles = invite.roles?.flatMap(({ id }) => guild.roles[id] ?? []) ?? [];
 
   return (
     <div role="row" className={clsx(hoverStyles.row, styles.row, { [styles.paused]: isPaused })}>
       <div role="cell" className={clsx(columns.inviter, styles.cell)}>
-        <InviteAuthor invite={invite} />
+        <InviteAuthor invite={invite} hidesChannel={hidesChannel} />
       </div>
 
       <div role="cell" className={clsx(columns.code, styles.cell)}>

@@ -23,11 +23,6 @@
   background-color: var(--background-mod-strong);
 }
 
-.linked {
-  flex-shrink: 0;
-  margin: 0 4px;
-}
-
 .lock {
   color: var(--interactive-text-default);
   margin-inline-start: 4px;

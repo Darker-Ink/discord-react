@@ -1,0 +1,56 @@
+.card {
+  margin-top: 16px;
+  background: var(--background-mod-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.active {
+  background: var(--background-mod-subtle);
+}
+
+.summary {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon {
+  color: var(--text-default);
+}
+
+.title {
+  flex: 1;
+  margin: 0 10px;
+}
+
+.description {
+  padding-top: 8px;
+  padding-inline-start: 4px;
+}
+
+.content {
+  background: var(--background-surface-high);
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+.notice {
+  padding: 16px;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.listTitle {
+  margin: 0;
+  color: var(--text-default);
+}

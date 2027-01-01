@@ -1,0 +1,30 @@
+.title {
+  padding-bottom: 40px;
+}
+
+.tip {
+  margin-bottom: 20px;
+}
+
+.pause,
+.paused {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.paused {
+  gap: 4px;
+}
+
+.warning {
+  color: var(--yellow-300);
+}
+
+.divider {
+  margin: 16px 0;
+}
+
+.spinner {
+  margin-top: 20px;
+}

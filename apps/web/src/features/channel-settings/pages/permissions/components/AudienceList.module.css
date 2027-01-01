@@ -1,0 +1,51 @@
+.list {
+  max-height: 400px;
+  padding: 0 16px 8px;
+}
+
+.divider {
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  padding-bottom: 16px;
+  color: var(--text-default);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 40px;
+  padding-bottom: 16px;
+}
+
+.cell {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.tag {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove {
+  margin-inline-start: 4px;
+}
+
+.removeIcon {
+  display: block;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.removeIcon.locked {
+  color: var(--icon-muted);
+  cursor: auto;
+}

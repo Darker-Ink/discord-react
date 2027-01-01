@@ -47,12 +47,19 @@ export const findOverwrite = (channel: ChannelSummary, id: string) => {
   return channel.permission_overwrites?.find((overwrite) => overwrite.id === id);
 };
 
+/** Keeps what they could and couldn't do already. */
+export const addToOverwrite = (added: APIOverwrite, existing: APIOverwrite | undefined): APIOverwrite => ({
+  ...added,
+  allow: String(BigInt(existing?.allow ?? 0) | BigInt(added.allow)),
+  deny: String(BigInt(existing?.deny ?? 0) & ~BigInt(added.allow)),
+});
+
 /** What everyone can do in a channel. `permissions` are those of the @everyone role, which has the server's id. */
 export const getEveryonePermissions = (channel: ChannelSummary, guildId: string, permissions: string) => {
   return applyOverwrite(BigInt(permissions), findOverwrite(channel, guildId));
 };
 
-const allow = (id: string, type: OverwriteType, permissions: bigint): APIOverwrite => ({
+export const allowOverwrite = (id: string, type: OverwriteType, permissions: bigint): APIOverwrite => ({
   id,
   type,
   allow: String(permissions),
@@ -81,7 +88,7 @@ export const createPrivateOverwrites = ({ guild, type, audience, creator }: Priv
 
   const overwrites = [
     denyEveryone(guild.id, permissions),
-    ...audience.map((target) => allow(target.id, target.type, permissions)),
+    ...audience.map((target) => allowOverwrite(target.id, target.type, permissions)),
   ];
 
   const hasAccess =
@@ -89,12 +96,12 @@ export const createPrivateOverwrites = ({ guild, type, audience, creator }: Priv
     hasPermission(guild, creator, Administrator) ||
     audience.some(({ id }) => id === creator.id || creator.roles.includes(id));
 
-  return hasAccess ? overwrites : [...overwrites, allow(creator.id, OverwriteType.Member, permissions)];
+  return hasAccess ? overwrites : [...overwrites, allowOverwrite(creator.id, OverwriteType.Member, permissions)];
 };
 
 /** Only people with more permissions can post in announcement channels. */
 export const createReadOnlyOverwrites = (guildId: string) => [denyEveryone(guildId, SendMessages)];
 
 export const createStageModeratorOverwrites = (moderators: MemberOrRole[]) => {
-  return moderators.map(({ id, type }) => allow(id, type, STAGE_MODERATOR));
+  return moderators.map(({ id, type }) => allowOverwrite(id, type, STAGE_MODERATOR));
 };

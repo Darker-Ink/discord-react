@@ -70,6 +70,9 @@ export interface GuildClientEvents {
   GUILD_TEMPLATES_LOADED: { templates: APITemplate[] };
   GUILD_TEMPLATE_DELETED: { code: string };
 
+  /** For a channel's own settings. */
+  CHANNEL_WEBHOOKS_CHANGE: { channelId: string; webhooks: Loadable<APIWebhook[]> };
+
   SERVER_LIST_CHANGE: {
     [Kind in keyof ServerLists]: { kind: Kind; guildId: string; list: Loadable<ServerLists[Kind]> };
   }[keyof ServerLists];

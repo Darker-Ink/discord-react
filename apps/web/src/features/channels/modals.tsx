@@ -25,6 +25,9 @@ export const channelModals = {
     import('./components/CreatePrivateChannelModal').then((module) => module.CreatePrivateChannelModal),
   ),
 
+  /** For a private channel. */
+  addMembers: defineModal(() => import('./components/AddMembersModal').then((module) => module.AddMembersModal)),
+
   topic: defineModal(() => import('./components/ChannelTopicModal').then((module) => module.ChannelTopicModal)),
 
   voiceStatus: defineModal(() => import('./components/VoiceStatusModal').then((module) => module.VoiceStatusModal)),

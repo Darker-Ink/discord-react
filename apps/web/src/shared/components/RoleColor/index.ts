@@ -1,0 +1,1 @@
+export { RoleColor } from './RoleColor';

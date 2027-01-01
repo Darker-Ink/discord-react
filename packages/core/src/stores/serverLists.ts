@@ -28,9 +28,34 @@ export interface ServerLists {
 }
 
 /** Each by server id, for servers whose settings were opened. */
-export type ServerListsState = { [Kind in keyof ServerLists]: Record<string, Loadable<ServerLists[Kind]>> };
+export type ServerListsState = { [Kind in keyof ServerLists]: Record<string, Loadable<ServerLists[Kind]>> } & {
+  /** By channel id. For people who can manage the webhooks there, but not in the whole server. */
+  channelWebhooks: Record<string, Loadable<APIWebhook[]>>;
+};
 
-const EMPTY: ServerListsState = { integrations: {}, webhooks: {}, invites: {} };
+const EMPTY: ServerListsState = { integrations: {}, webhooks: {}, invites: {}, channelWebhooks: {} };
+
+/** Adds a webhook to a list, or replaces it. */
+const saveWebhook = (list: APIWebhook[], webhook: APIWebhook) => {
+  return list.some(({ id }) => id === webhook.id)
+    ? list.map((other) => (other.id === webhook.id ? { ...other, ...webhook } : other))
+    : [...list, webhook];
+};
+
+const withoutWebhook = (list: APIWebhook[], webhookId: string) => {
+  return list.some(({ id }) => id === webhookId) ? list.filter(({ id }) => id !== webhookId) : list;
+};
+
+/** Changes the webhooks of every channel that's loaded. */
+const updateChannels = (
+  { channelWebhooks }: ServerListsState,
+  update: (webhooks: APIWebhook[], channelId: string) => APIWebhook[],
+) => {
+  return Object.keys(channelWebhooks).reduce(
+    (all, channelId) => updateLoaded(all, channelId, (list) => update(list, channelId)),
+    channelWebhooks,
+  );
+};
 
 /** Adds an integration to those of its server, or replaces it. */
 const setIntegration = (
@@ -58,17 +83,25 @@ export const createServerListsStore = createEventStore<ServerListsState>({
       integrations: updateLoaded(integrations, guildId, (list) => list.filter((integration) => integration.id !== id)),
     }),
 
-    WEBHOOK_SAVED: ({ webhooks }, { guildId, webhook }) => ({
-      webhooks: updateLoaded(webhooks, guildId, (list) => {
-        return list.some(({ id }) => id === webhook.id)
-          ? list.map((other) => (other.id === webhook.id ? { ...other, ...webhook } : other))
-          : [...list, webhook];
+    CHANNEL_WEBHOOKS_CHANGE: ({ channelWebhooks }, { channelId, webhooks }) => ({
+      channelWebhooks: { ...channelWebhooks, [channelId]: webhooks },
+    }),
+
+    // It may have moved to another channel.
+    WEBHOOK_SAVED: (state, { guildId, webhook }) => ({
+      webhooks: updateLoaded(state.webhooks, guildId, (list) => saveWebhook(list, webhook)),
+
+      channelWebhooks: updateChannels(state, (list, channelId) => {
+        return webhook.channel_id === channelId ? saveWebhook(list, webhook) : withoutWebhook(list, webhook.id);
       }),
     }),
 
-    WEBHOOK_DELETED: ({ webhooks }, { guildId, webhookId }) => ({
-      webhooks: updateLoaded(webhooks, guildId, (list) => list.filter(({ id }) => id !== webhookId)),
+    WEBHOOK_DELETED: (state, { guildId, webhookId }) => ({
+      webhooks: updateLoaded(state.webhooks, guildId, (list) => withoutWebhook(list, webhookId)),
+      channelWebhooks: updateChannels(state, (list) => withoutWebhook(list, webhookId)),
     }),
+
+    CHANNEL_DELETE: ({ channelWebhooks }, { id }) => ({ channelWebhooks: omit(channelWebhooks, id) }),
 
     INVITE_REVOKED: ({ invites }, { code, guildId }) => ({
       invites: guildId

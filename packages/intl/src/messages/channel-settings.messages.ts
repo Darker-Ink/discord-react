@@ -7,12 +7,38 @@ export default defineMessages({
   AUTO_ARCHIVE_DURATION_1_WEEK: '1 Week',
   AUTO_ARCHIVE_DURATION_24_HOURS: '24 Hours',
   AUTO_ARCHIVE_DURATION_3_DAYS: '3 Days',
+  CATEGORY_PERMISSIONS_SUBTITLE: 'Use permissions to customize who can do what in this category.',
+  CATEGORY_SETTINGS: 'Category Settings',
   CHANNEL_CONTENT_VISIBILITY: 'Content Visibility',
   CHANNEL_CONTENT_VISIBILITY_DEFAULT: 'Default',
   CHANNEL_CONTENT_VISIBILITY_DEFAULT_DESCRIPTION: 'Channel content is always visible.',
   CHANNEL_LINKED_LOBBY_CHANNEL_CONTENT_VISIBILITY_DISABLED_REASON: 'Linked channels must be always visible.',
+  CHANNEL_LOCKED_TO_CATEGORY: 'Permissions synced with category: **{categoryName}**',
+  CHANNEL_PERMISSIONS: 'Channel Permissions',
+  CHANNEL_PERMISSIONS_ADD_MEMBERS_TOOLTIP: 'Remove access to channel.',
+  CHANNEL_PERMISSIONS_ADD_MEMBERS_TOOLTIP_ADMINISTRATOR: 'Cannot be removed due to Administrator access.',
+  CHANNEL_PERMISSIONS_ADD_MEMBERS_TOOLTIP_OWNER: 'Server owner cannot be removed.',
+  CHANNEL_PERMISSIONS_ADVANCED_PERMISSIONS: 'Advanced permissions',
+  CHANNEL_PERMISSIONS_CANNOT_REMOVE_MODERATOR: 'Cannot remove permissions',
+  CHANNEL_PERMISSIONS_EVERYONE_CAN_NOT_VIEW_WARNING:
+    'Heads up, @everyone does not have permission to view or connect to channels in this server. All channels will be default hidden to members. Use the Advanced View to give specific roles or members access to this channel.',
+  CHANNEL_PERMISSIONS_EVERYONE_IS_ADMIN_WARNING:
+    'All members can view this channel because @everyone has Administrator permissions. You can change this in Roles via Server Settings.',
+  CHANNEL_PERMISSIONS_MEMBER_ACTIONS_MENU_LABEL: 'Channel Permissions Member Actions',
+  CHANNEL_PERMISSIONS_MODERATOR_LABEL: 'Who is a Stage moderator for this channel?',
+  CHANNEL_PERMISSIONS_MODERATOR_TITLE: 'Stage Moderators',
+  CHANNEL_PERMISSIONS_NOT_MODERATOR: 'You are not a Stage moderator.',
+  CHANNEL_PERMISSIONS_NO_ROLES: 'No Roles',
+  CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION:
+    'By making a channel private, only select members and roles will be able to view this channel.',
+  CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION_VOICE:
+    'By making a channel private, only select members and roles will have access to view or connect to this channel.',
+  CHANNEL_PERMISSIONS_REMOVE_MODERATOR: 'Remove Stage moderator from channel.',
+  CHANNEL_PERMISSIONS_ROLE_ACTIONS_MENU_LABEL: 'Channel Permissions Role Actions',
+  CHANNEL_PERMISSIONS_SUBTITLE: 'Use permissions to customize who can do what in this channel.',
   CHANNEL_SETTINGS: 'Channel Settings',
   CHANNEL_TOPIC_EMPTY: 'Let everyone know how to use this channel!',
+  DESKTOP_ADD_COLON: 'Add:',
   FORM_HELP_AUTO_ARCHIVE_DURATION:
     'Threads will not show in the channel list after being inactive for the specified duration.',
   FORM_HELP_AUTO_ARCHIVE_DURATION_FORUM_POST:
@@ -43,7 +69,9 @@ export default defineMessages({
   FORM_HELP_VIDEO_QUALITY_MODE:
     'Sets camera video quality for all channel participants. Choose **Auto** for optimal performance.',
   FORM_LABEL_BITRATE: 'Bitrate',
+  FORM_LABEL_CATEGORY_PERMISSIONS: 'Who can access this category?',
   FORM_LABEL_CHANNEL_GUIDELINES: 'Post Guidelines',
+  FORM_LABEL_CHANNEL_PERMISSIONS: 'Who can access this channel?',
   FORM_LABEL_NSFW_CHANNEL: 'Age-Restricted Channel',
   FORM_LABEL_OFF: 'Off',
   FORM_LABEL_REGION_OVERRIDE: 'Region Override',
@@ -74,6 +102,7 @@ export default defineMessages({
   FORUM_SORT_ACTIVITY: 'Recent Activity',
   FORUM_SORT_CREATION: 'Creation Time',
   FORUM_TAG_EDIT_LABEL: '{name}, edit tag',
+  INVITES_DISABLED_TIP: 'Invites to this server are currently paused.',
   MARKDOWN_BOLD: 'Bold',
   MARKDOWN_INLINE_CODE: 'Code',
   MARKDOWN_ITALIC: 'Italic',
@@ -84,8 +113,24 @@ export default defineMessages({
   MEDIA_CHANNEL_HIDE_MEDIA_DOWNLOAD_OPTIONS_TOGGLE_LABEL: 'Show Option to Save and Copy Embedded Media',
   NO_USER_LIMIT: 'No Limit',
   NUM_USERS: '{num, plural, one {# user} other {# users}}',
+  OVERWRITE_AUTOCOMPLETE_PLACEHOLDER: 'Role/Member',
+  PERMISSIONS_UNSYNCED: 'Permissions not synced with category: **{categoryName}**',
+  PERMISSION_HELPDESK: 'Need help with permissions?',
+  PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ADMINISTRATOR: 'Administrator',
+  PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_OWNER: 'Server Owner',
   QUOTE: 'Quote',
+  ROLE: 'Role',
+  SELF_DENY_PERMISSION_BODY:
+    'You cannot deny this permission to **{name}** because it will deny it to you as well. Allow another role or yourself\nbefore trying again.',
+  SETTINGS_INVITE_TIP:
+    "Here's a list of all active invite links. You can revoke any one or [create one](onCreateInvite).",
+  SETTINGS_PERMISSIONS_DELETE_BODY:
+    'Are you sure you want to delete **{name}** permissions? This action cannot be undone.',
+  SETTINGS_PERMISSIONS_DELETE_TITLE: 'Delete Permission Settings',
+  SETTINGS_PERMISSIONS_REMOVE_USER: 'Remove User',
   SPOILER_CHANNEL: 'Spoiler Channel',
   SPOILER_CHANNEL_DESCRIPTION:
     'Mark this channel as containing spoilers, so that plot twists, heavy topics, or other sensitive discussions are hidden until users choose to view.',
+  STAGE_CHANNEL_CANNOT_OVERWRITE_PERMISSION: 'This override is currently disabled for Stage channels.',
+  SYNC_NOW: 'Sync Now',
 });

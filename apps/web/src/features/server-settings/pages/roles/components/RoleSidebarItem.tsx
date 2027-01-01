@@ -1,41 +1,12 @@
 import type { Guild, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { accessibility } from '@discord/settings';
 import { clsx } from 'clsx';
-import {
-  Clickable,
-  DEFAULT_ROLE_COLOR_STRING,
-  getEnhancedColorStrings,
-  getRoleColorString,
-  getRoleColorStrings,
-  LinkedRoleIcon,
-  LockIcon,
-  RoleCircle,
-  RoleDot,
-  Text,
-  Tooltip,
-  type RoleLockReason,
-} from 'discord-mana';
+import { Clickable, LockIcon, Text, Tooltip, type RoleLockReason } from 'discord-mana';
 import type { RoleActions } from '@/features/server-settings/pages/roles/hooks/useRoleActions';
 import { useRoleMenu } from '@/features/server-settings/pages/roles/hooks/useRoleMenu';
+import { RoleColor } from '@/shared/components/RoleColor';
 import type { Sortable } from '@/shared/components/Sortable';
 import styles from './RoleSidebarItem.module.css';
-
-const RoleColor = ({ guild, role }: { guild: Guild; role: Role }) => {
-  const roleStyle = accessibility.use('roleStyle');
-  const color = getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING;
-  const colors = getEnhancedColorStrings(guild.features, getRoleColorStrings(role));
-
-  if (role.tags?.guild_connections !== undefined) {
-    return <LinkedRoleIcon size={12} color={color} className={styles.linked} />;
-  }
-
-  return roleStyle === 'dot' ? (
-    <RoleDot color={color} colors={colors} background={false} tooltip={false} />
-  ) : (
-    <RoleCircle color={color} colors={colors} />
-  );
-};
 
 interface RoleSidebarItemProps {
   guild: Guild;

@@ -31,9 +31,7 @@ export const useChannelPages = (channel: Channel, parent: Channel | undefined, a
     const content = CHANNEL_PAGE_CONTENTS[key];
     const { label, icon } = CHANNEL_PAGES[key];
 
-    return content && canOpenChannelPage(key, channel, access)
-      ? [{ key, label: intl.string(label), icon, ...content }]
-      : [];
+    return canOpenChannelPage(key, channel, access) ? [{ key, label: intl.string(label), icon, ...content }] : [];
   });
 
   const groups: LayerPageGroup[] = [

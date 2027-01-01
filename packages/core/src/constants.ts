@@ -2049,6 +2049,7 @@ export const HelpArticle = {
   MicrophoneInChrome: '205093487',
   MicrophoneInFirefox: '204392448',
   PausedInvites: '8458903738647',
+  Permissions: '206029707',
   QuickSwitcher: '115000070311',
   RaidReports: '10989121220631',
   RecentActivity: '7931156448919',
