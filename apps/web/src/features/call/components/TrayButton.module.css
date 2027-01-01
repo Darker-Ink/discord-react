@@ -35,9 +35,9 @@
     color 0.15s ease-in-out;
 }
 
-/* The two parts show that they belong together. */
-.group:not(.red, .green):is(:hover, .open) .button.attached,
-.group:not(.red, .green):is(:hover, .open) .arrow {
+/* The two parts show that they belong together. The one under the mouse, or with an open menu, is brighter. */
+:where(.group:not(.red, .green):is(:hover, .open)) .button.attached,
+:where(.group:not(.red, .green):is(:hover, .open)) .arrow {
   background: var(--background-mod-muted);
 }
 

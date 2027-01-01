@@ -52,7 +52,7 @@ export const TileMenu = ({ participant, channel, isMinimal, hold, onClose, onHid
       callItems={{
         focus: (
           <>
-            {channel.guild_id && view.getFocusItem(userId)}
+            {view.getFocusItem(userId)}
             {isSelf && view.cameraPreview}
           </>
         ),

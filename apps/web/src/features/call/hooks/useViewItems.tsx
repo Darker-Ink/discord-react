@@ -6,7 +6,7 @@ import { usePoppedOutIds } from '@/features/call/lib/callWindows';
 import { openTilePopout } from '@/features/call/lib/openPopouts';
 import type { TileParticipant } from '@/features/call/lib/types';
 import { callModals } from '@/features/call/modals';
-import { renderCameraPreviewItem } from '@/features/voice';
+import { renderCameraPreviewItem, useHasVideo } from '@/features/voice';
 import { calls } from '@discord/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
@@ -19,6 +19,7 @@ export const useViewItems = (channel: Channel) => {
   const { participants, focusedId } = useCall(channelId);
   const ownId = useClientStore('ownVoice', ({ userId }) => userId) ?? '';
   const isCameraOn = useClientStore('ownVoice', ({ selfVideo }) => selfVideo);
+  const hasVideo = useHasVideo(channel);
   const isVideoOnly = useIsVideoOnly(channelId);
   const areToastsMuted = useAreToastsMuted(channelId);
   const isCameraHidden = useClientStore('callVideos', ({ disabledUserIds }) => disabledUserIds.has(ownId));
@@ -110,13 +111,16 @@ export const useViewItems = (channel: Channel) => {
       />
     ),
 
-    getFocusItem: (userId: string) => (
-      <MenuItem
-        id="focus-video"
-        label={intl.string(focusedId === userId ? t.UNFOCUS_PARTICIPANT : t.FOCUS_PARTICIPANT)}
-        action={() => client.voice.setFocus(channelId, focusedId === userId ? null : userId)}
-      />
-    ),
+    /** Only while someone has their camera on, and never in a DM. */
+    getFocusItem: (userId: string) =>
+      hasVideo &&
+      channel.guild_id && (
+        <MenuItem
+          id="focus-video"
+          label={intl.string(focusedId === userId ? t.UNFOCUS_PARTICIPANT : t.FOCUS_PARTICIPANT)}
+          action={() => client.voice.setFocus(channelId, focusedId === userId ? null : userId)}
+        />
+      ),
 
     cameraPreview: renderCameraPreviewItem(isCameraOn),
   };

@@ -20,6 +20,7 @@ export { clickVoiceChannel, joinVoice, watchStream } from './lib/joinVoice';
 export { SILENCE } from './lib/silence';
 export { renderVolumeItem } from './lib/renderVolumeItem';
 export { openVoiceChat } from './lib/openVoiceChat';
+export { useHasVideo } from './hooks/useHasVideo';
 export { useVideoLimit } from './hooks/useVideoLimit';
 export { useCameraPreview } from './hooks/useCameraPreview';
 export { renderCameraPreviewItem } from './lib/renderCameraPreviewItem';
