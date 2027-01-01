@@ -6,7 +6,7 @@ import { useWindowWidth } from '@/shared/hooks/useWindowWidth';
 import styles from './ThreadPanelFrame.module.css';
 
 /** What the lists and the channel keep, in pixels. */
-const RESERVED_WIDTH = 315;
+const RESERVED_WIDTH = 690;
 
 const KEYBOARD_STEP = 10;
 

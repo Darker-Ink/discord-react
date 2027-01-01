@@ -6,6 +6,7 @@
   flex: none;
   min-height: 0;
   box-sizing: border-box;
+  margin-inline-start: var(--thread-panel-handle-width);
 }
 
 /* Over the channel. */
@@ -14,6 +15,7 @@
   inset-block: 0;
   inset-inline-end: 0;
   z-index: 100;
+  margin-inline-start: 0;
   max-width: 100%;
   box-shadow: 0 8px 40px var(--opacity-black-52);
 }
