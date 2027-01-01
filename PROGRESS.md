@@ -2,7 +2,7 @@
 
 Tick something once it works like it does in Discord. There are 20 items, so each one is 5%. Update the number in the [README](README.md) when you tick one.
 
-- [x] Login
+- [ ] Login
 - [ ] Server list
 - [ ] Channel list
 - [ ] Reading messages
