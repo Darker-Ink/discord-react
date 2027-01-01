@@ -40,7 +40,12 @@ export const TagPreview = ({ guildId, tag }: TagPreviewProps) => (
             </Text>
 
             {showsTag && (
-              <GuildTagChip guildId={guildId} guildTag={tag.tag} guildBadge={tag.badge} badgeClassName={styles.badge} />
+              <GuildTagChip
+                guildId={guildId}
+                guildTag={tag.tag}
+                guildBadge={tag.badge ?? ''}
+                badgeClassName={styles.badge}
+              />
             )}
           </div>
 

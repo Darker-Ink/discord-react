@@ -50,7 +50,7 @@ export const VerificationLevelModal = ({ guild, isCommunity, ...modalProps }: Ve
       title={intl.string(t.FORM_LABEL_VERIFICATION_LEVEL)}
       subtitle={intl.format(t.FORM_HELP_VERIFICATION_LEVEL, {})}
       submitText={intl.string(t.SAVE)}
-      showsErrorAsText
+      onError={modalProps.onClose}
       focusesSubmit
       onSubmit={() => client.guilds.update(guild.id, { verification_level: Number(level) })}
     >

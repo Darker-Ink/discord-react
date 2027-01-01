@@ -49,9 +49,5 @@ export const userModals = {
 
   turnOffDms: defineModal(() => import('./components/TurnOffDmsModal').then((module) => module.TurnOffDmsModal)),
 
-  friendsInServer: defineModal(() => {
-    return import('./components/FriendsInServerModal').then((module) => module.FriendsInServerModal);
-  }),
-
   verifyDevice: defineModal(() => import('./components/VerifyDeviceModal').then((module) => module.VerifyDeviceModal)),
 };

@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Αποκλεισμός και αναφορά",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Αποκλεισμός",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Δεν θα μπορούν να σου στείλουν μήνυμα. Εάν πιστεύεις πως οι ενέργειες αυτών των χρηστών θα μπορούσαν να βλάψουν κάποιον, παρακαλούμε να το αναφέρεις στο Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Μη έγκυρη είσοδος",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Δεν μπορέσαμε να εντοπίσουμε το περιεχόμενο που προσπαθείς να αναφέρεις. Έλεγξε προσεκτικά τις λεπτομέρειες της υποβολής σου και κάνε μια νέα υποβολή.",
   "MAXIMUM_LENGTH": "Έως {maxLength} χαρακτήρες.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Δεν είναι στη λίστα φίλων σου. Κάνε κλικ στην επιλογή 'Επιβεβαίωση' παρακάτω αν θέλεις σίγουρα να του μιλήσεις με ένα ΑΜ.",

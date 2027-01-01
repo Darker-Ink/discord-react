@@ -15,12 +15,5 @@
 }
 
 .switch {
-  display: flex;
   flex: none;
-}
-
-/* Room between the text and the switch, which gives way first. */
-.switch::before {
-  flex: 0 1 24px;
-  content: '';
 }

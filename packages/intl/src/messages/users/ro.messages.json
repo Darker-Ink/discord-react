@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blochează și raportează",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blochează",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Nu va putea să îți trimită mesaje. Dacă simți că acțiunile sale i-ar putea face rău cuiva, trimite un raport către Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Text nevalid",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Nu am putut găsi conținutul pe care încerci să-l raportezi. Te rugăm să revezi detaliile raportului tău și să-l retrimiți.",
   "MAXIMUM_LENGTH": "Maximum {maxLength} caractere.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Această persoană nu este pe lista ta de prieteni. Dă clic pe „Confirmă” mai jos dacă vrei sigur să discuți cu persoana respectivă prin DM-uri.",

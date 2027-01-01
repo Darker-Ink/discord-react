@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Заблокировать и пожаловаться",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Заблокировать",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Этот пользователь не сможет вам больше написать. Если вы полагаете, что его действия могут нанести кому-либо вред, пожалуйста, отправьте жалобу в Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Некорректный текст",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Мы не смогли найти контент, на который вы хотите пожаловаться. Пожалуйста, проверьте правильность данных в вашей заявке и отправьте её ещё раз.",
   "MAXIMUM_LENGTH": "Максимум символов: {maxLength}.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Этого человека нет в вашем списке друзей. Нажмите «Подтвердить», если вы уверены, что хотите ответить на личное сообщение.",

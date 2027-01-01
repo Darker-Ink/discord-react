@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Engelle ve bildir",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Engelle",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Sana mesaj atamayacaklar. Eylemlerinin birilerine zarar verebileceğini düşünüyorsan lütfen Discord'a bildir.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Geçersiz Girdi",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Bildirdiğin içeriği bulamadık. Lütfen gönderinin detaylarını gözden geçir ve tekrar gönder.",
   "MAXIMUM_LENGTH": "Maksimum {maxLength} karakter.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Bu kişi arkadaş listende yok. Bu kişiyle DM üzerinden konuşmak istediğine eminsen \"Onayla\" yazan butona tıkla.",

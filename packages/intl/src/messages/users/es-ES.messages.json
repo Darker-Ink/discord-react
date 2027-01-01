@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Bloquear y denunciar",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Bloquear",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "No podrán enviarte mensajes. Si crees que sus acciones podrían perjudicar a alguien, envía una denuncia a Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Entrada no válida",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "No hemos podido localizar el contenido que intentas denunciar. Revisa los detalles de tu denuncia y vuelve a enviarla.",
   "MAXIMUM_LENGTH": "{maxLength} caracteres máximo.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Esta persona no está en tu lista de amigos. Haz clic a continuación en Confirmar si quieres comunicarte con esta persona por mensaje directo.",

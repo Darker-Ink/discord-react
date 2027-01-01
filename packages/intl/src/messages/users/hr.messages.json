@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blokiraj i prijavi",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blokiraj",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Neće ti moći poslati poruku. Ako smatraš da ponašanje te osobe može naštetiti nekome, podnesi prijavu Discordu.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Nevažeći unos",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Ne možemo pronaći sadržaj koji pokušavaš prijaviti. Pregledaj podrobno svoju prijavu i podnesi je ponovo.",
   "MAXIMUM_LENGTH": "Najveći broj znakova je {maxLength}.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Nije ti na popisu prijatelja. Klikni „Potvrdi” u nastavku ako sigurno želiš razgovarati s njom preko DM-a.",

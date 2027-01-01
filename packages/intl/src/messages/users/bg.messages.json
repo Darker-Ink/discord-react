@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Блокиране и докладване",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Блокиране",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Потребителят няма да може да ти изпраща съобщения. Ако смяташ, че неговите действия могат да наранят някой друг, подай доклад към Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Невалидни въведени данни",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Не успяхме да намерим съдържанието, за което се опитваш да подадеш сигнал. Прегледай подробностите за подаването и го изпрати отново.",
   "MAXIMUM_LENGTH": "Максимум {maxLength} знака.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Той не е в списъка ти с приятели. Кликни върху „Потвърждаване“ по-долу, ако наистина искаш да говориш с него в директни съобщения.",

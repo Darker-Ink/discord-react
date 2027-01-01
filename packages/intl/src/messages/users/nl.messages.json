@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blokkeren en melden",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blokkeren",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Deze gebruiker kan je geen berichten meer sturen. Als je vermoedt dat de acties van deze gebruiker iemand kunnen schaden, verstuur dan een melding naar Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Ongeldige invoer",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "De content waarover je een melding wilt maken, kunnen we niet vinden. Controleer de gegevens van je melding en probeer hem opnieuw te versturen.",
   "MAXIMUM_LENGTH": "Maximaal {maxLength} tekens.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Deze persoon staat niet in je vriendenlijst. Klik hieronder op 'Bevestigen' als je zeker weet dat je deze persoon wilt spreken via een privébericht.",

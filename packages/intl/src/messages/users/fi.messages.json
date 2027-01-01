@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Estä ja tee ilmianto",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Estä",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Käyttäjä ei voi lähettää sinulle viestejä. Jos uskot, että käyttäjän toiminta voi aiheuttaa vahinkoa muille, tee ilmianto Discordille.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Virheellinen syöte",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Emme löytäneet sisältöä, jota ilmoituksesi koskee. Tarkasta ilmoituksesi tiedot ja lähetä se sitten uudelleen.",
   "MAXIMUM_LENGTH": "Enintään {maxLength} merkkiä.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "He eivät ole kaverilistallasi. Valitse alta Vahvista, jos olet varma, että haluat keskustella heidän kanssaan yksityisviesteillä.",

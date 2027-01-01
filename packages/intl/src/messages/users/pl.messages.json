@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Zablokuj i zgłoś",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Zablokuj",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Użytkownicy ci nie będą mogli wysyłać Ci wiadomości. Jeśli uważasz, że ich działania mogą wyrządzić komuś krzywdę, prześlij zgłoszenie do Discorda.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Nieprawidłowe wejście",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Nie możemy znaleźć zawartości, którą próbujesz zgłosić. Zweryfikuj informacje w zgłoszeniu i wyślij je ponownie.",
   "MAXIMUM_LENGTH": "Maksymalna liczba znaków to {maxLength}.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Nie ma jej na Twojej liście znajomych. Kliknij „Potwierdź” poniżej, jeśli na pewno chcesz rozmawiać z nią w prywatnej wiadomości.",

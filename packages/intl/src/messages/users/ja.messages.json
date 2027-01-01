@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "ブロックして通報",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "ブロック",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "彼らはあなたにメッセージを送ることができません。彼らの行動が誰かに害を及ぼす可能性があると感じた場合は、Discordに通報を送信してください。",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "無効な入力",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "あなたが通報しようとしているコンテンツを特定できませんでした。ご提出の詳細をご確認いただき、再度送信してください。",
   "MAXIMUM_LENGTH": "最大 {maxLength} 文字。",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "あなたのフレンドリストにいない人たちです。この人たちとDMで会話したい場合は、以下の「確認」をクリックしてください。",

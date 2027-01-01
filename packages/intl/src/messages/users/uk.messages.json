@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Заблокувати й поскаржитися",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Заблокувати",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Ці користувачі більше не зможуть надсилати вам повідомлення. Якщо, на вашу думку, вони можуть комусь нашкодити, подайте скаргу до Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Некоректне введення",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Нам не вдалося знайти контент, на який ви скаржитеся. Будь ласка, передивіться скаргу й подайте її знову.",
   "MAXIMUM_LENGTH": "Максимум {maxLength} символів.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Цього користувача немає у вашому списку друзів. Натисніть «Підтвердити», якщо ви впевнені, що хочете відповісти на приватне повідомлення.",

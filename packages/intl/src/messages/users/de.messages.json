@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blockieren und melden",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blockieren",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Der Benutzer wird dir keine Nachrichten mehr schicken können. Wenn du glaubst, dass seine Handlungen jemandem schaden könnten, sende bitte eine Meldung an Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Ungültige Eingabe",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Wir konnten den Inhalt, den du melden willst, nicht ausfindig machen. Bitte überprüfe die Details deiner Meldung und sende sie erneut.",
   "MAXIMUM_LENGTH": "Maximal {maxLength} Zeichen.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Die Person ist nicht in deiner Freundesliste. Klicke auf „Bestätigen“, wenn du dich wirklich mit ihr über Direktnachrichten unterhalten möchtest.",

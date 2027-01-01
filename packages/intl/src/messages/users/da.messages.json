@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blokér og anmeld",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Bloker",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Personen vil ikke kunne sende dig beskeder. Hvis du føler, at personens handlinger kan være til skade for nogen, bedes du anmelde det til Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Ugyldig indtastning",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Vi kunne ikke finde det indhold, du forsøger at anmelde. Gennemgå venligst oplysningerne i din indsendte anmeldelse, og indsend igen.",
   "MAXIMUM_LENGTH": "Maks. {maxLength} tegn.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Personen er ikke på din venneliste. Klik på \"Bekræft\" nedenfor, hvis du er helt sikker på, at det er en person, som du har lyst til at modtage direkte beskeder fra.",

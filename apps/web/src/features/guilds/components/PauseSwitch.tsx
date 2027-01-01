@@ -1,5 +1,4 @@
-import { useId } from 'react';
-import { RichTooltip, SwitchControl, Text } from 'discord-mana';
+import { RichTooltip, Switch, Text } from 'discord-mana';
 import styles from './PauseSwitch.module.css';
 
 interface PauseSwitchProps {
@@ -8,37 +7,37 @@ interface PauseSwitchProps {
   isPaused: boolean;
   onChange: (isPaused: boolean) => void;
 
-  /** Why it can't be changed. */
-  disabledText?: string;
+  /** Why it can't be changed. Null when it can, and left out when that's always so. */
+  disabledText?: string | null;
 }
 
 /** Something moderators can stop for a while. */
 export const PauseSwitch = ({ title, description, isPaused, onChange, disabledText }: PauseSwitchProps) => {
-  const id = useId();
+  const control = (
+    <div className={styles.switch}>
+      <Switch label={title} hideLabel checked={isPaused} disabled={Boolean(disabledText)} onChange={onChange} />
+    </div>
+  );
 
   return (
     <div className={styles.container}>
       <div className={styles.text}>
-        <Text id={`${id}-title`} variant="body-md/semibold" color="text-strong">
+        <Text variant="body-md/semibold" color="text-strong" aria-hidden>
           {title}
         </Text>
 
-        <Text id={`${id}-description`} variant="body-sm/normal" color="text-muted">
+        <Text variant="body-sm/normal" color="text-muted">
           {description}
         </Text>
       </div>
 
-      <RichTooltip body={disabledText} shouldShow={disabledText !== undefined} asContainer element="div">
-        <div className={styles.switch}>
-          <SwitchControl
-            checked={isPaused}
-            disabled={disabledText !== undefined}
-            onChange={onChange}
-            labelledBy={`${id}-title`}
-            describedBy={`${id}-description`}
-          />
-        </div>
-      </RichTooltip>
+      {disabledText === undefined ? (
+        control
+      ) : (
+        <RichTooltip body={disabledText} shouldShow={disabledText !== null} asContainer element="div">
+          {control}
+        </RichTooltip>
+      )}
     </div>
   );
 };

@@ -67,10 +67,6 @@ export default defineMessages({
   FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY:
     "This may be someone you don't know. You don't share any mutual friends or small mutual servers with them.",
   FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER: 'Accept friend request?',
-  GUILD_FRIENDS: 'Friends in Server',
-  GUILD_FRIENDS_MODAL_HEADER: '{numFriends, plural, one {# Friend} other {# Friends}} in {guildName}',
-  GUILD_FRIENDS_MODAL_HEADER_LOADING:
-    '{numFriends, plural, =0 {Friends} one {#+ Friend} other {#+ Friends}} in {guildName}',
   IAR_UPSELLS_BLOCKED_BUTTON: 'Blocked',
   IAR_UPSELLS_BLOCK_BUTTON: 'Block',
   IAR_UPSELLS_BLOCK_DESCRIPTION: 'Stop seeing their messages',
@@ -104,7 +100,6 @@ export default defineMessages({
   INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON: 'Block',
   INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION:
     "They won't be able to message you. If you feel their actions could harm someone, please submit a report to Discord.",
-  IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR: 'Invalid Input',
   IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR:
     "We couldn't locate the content you are trying to report. Please review the details of your submission and re-submit.",
   MAXIMUM_LENGTH: 'Maximum {maxLength} characters.',

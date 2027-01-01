@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Chặn và báo cáo",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Chặn",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Người này sẽ không thể gửi tin nhắn cho bạn. Nếu bạn cảm thấy hành động của họ có thể gây hại cho người khác, vui lòng gửi báo cáo cho Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Dữ liệu nhập vào không hợp lệ",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Chúng tôi không thể tìm thấy nội dung mà bạn muốn báo cáo. Vui lòng xem lại chi tiết nội dung báo cáo và gửi lại.",
   "MAXIMUM_LENGTH": "Tối đa {maxLength} ký tự.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Những người này không nằm trong danh sách bạn bè của bạn. Nhấp vào 'Xác nhận' bên dưới nếu bạn chắc chắn muốn nói chuyện với họ trong Tin Nhắn Trực Tiếp.",

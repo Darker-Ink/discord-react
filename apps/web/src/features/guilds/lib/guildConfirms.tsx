@@ -41,6 +41,7 @@ export const guildConfirms = {
   })),
 
   unavailableGuild: defineConfirm(({ guild }: { guild: GuildName }) => ({
+    role: 'dialog',
     title: intl.string(t.GEO_RESTRICTED_MODAL_TITLE),
     subtitle: intl.format(t.GEO_RESTRICTED_MODAL_BODY, { serverName: guild.name }),
     cancelText: intl.string(t.LEAVE_SERVER),

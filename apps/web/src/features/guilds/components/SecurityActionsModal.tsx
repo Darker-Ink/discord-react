@@ -93,7 +93,7 @@ export const SecurityActionsModal = ({
           description={intl.string(t.GUILD_INVITE_DISABLE_ACTION_SHEET_DESCRIPTION)}
           isPaused={current.pausesInvites}
           onChange={(pausesInvites) => setCurrent({ ...current, pausesInvites })}
-          disabledText={areInvitesDisabled ? intl.string(t.INVITES_PERMANENTLY_DISABLED_TIP) : undefined}
+          disabledText={areInvitesDisabled ? intl.string(t.INVITES_PERMANENTLY_DISABLED_TIP) : null}
         />
 
         <PauseSwitch

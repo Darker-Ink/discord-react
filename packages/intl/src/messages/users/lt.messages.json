@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blokuoti ir pranešti",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blokuoti",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Šis naudotojas negalės tau siųsti žinučių. Jei manai, kad jo veiksmai gali kam nors padaryti žalą, pateik pranešimą Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Netinkama įvestis",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Mums nepavyko rasti turinio, apie kurį bandei pranešti. Prašome peržiūrėti savo pateiktus duomenis ir dar kartą pateikti pranešimą.",
   "MAXIMUM_LENGTH": "Ne daugiau kaip {maxLength} simbolių.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Tavo draugų sąraše jo nėra. Spausk „Patvirtinti“, jei esi tikras (-a), kad su šiuo žmogumi nori bendrauti AŽ.",

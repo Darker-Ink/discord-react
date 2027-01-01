@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blockera och anmäl",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blockera",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "De kommer inte att kunna skicka meddelanden till dig. Om du tror att deras handlingar kan skada någon bör du anmäla detta till Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Ogiltig inmatning",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Vi kunde inte hitta innehållet du vill anmäla. Vänligen granska din anmälan och skicka in den igen.",
   "MAXIMUM_LENGTH": "Max {maxLength} tecken.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Personen finns inte med på din vänlista. Klicka på Bekräfta nedan om du är säker på att du vill tala med personen i ett direktmeddelande.",

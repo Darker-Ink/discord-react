@@ -82,7 +82,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Blokker og meld fra",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Blokker",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Brukeren kan ikke sende deg meldinger. Hvis du mener at handlingene hens kan skade noen, ber vi deg melde fra til Discord.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Ugyldig inndata",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Vi finner ikke innholdet du prøver å melde fra om. Vi ber deg gå gjennom opplysningene i rapporten og sende den på nytt.",
   "MAXIMUM_LENGTH": "Maks {maxLength} tegn.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Hen er ikke på vennelisten din. Klikk på «Bekreft» under hvis du vil skrive direktemeldinger med denne personen.",

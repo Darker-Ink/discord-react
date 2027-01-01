@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Zablokovat a nahlásit",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Zablokovat",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Už ti nebudou moct posílat zprávy. Pokud máš dojem, že by dané chování mohlo někoho ohrozit nebo mu uškodit, nahlas to prosím Discordu.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Neplatný vstup",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Nepodařilo se nám najít obsah, který se snažíš nahlásit. Zkontroluj podrobnosti hlášení a odešli ho znovu.",
   "MAXIMUM_LENGTH": "Maximální počet znaků je {maxLength}.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Nenachází se ve tvém seznamu přátel. Pokud chceš být s dotyčnou osobou v kontaktu přes PZ, klikni na „Potvrdit“.",

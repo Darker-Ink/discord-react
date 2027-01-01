@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "Tiltás and jelentés",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "Tiltás",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "Nem fog tudni üzenetet küldeni neked. Ha úgy érzed, hogy valaki számára ártalmas lehet a tevékenysége, küldj jelentést a Discordnak.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "Érvénytelen bemenet",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "Nem találjuk a tartalmat, amelyet jelenteni próbálsz. Tekintsd át a jelentés részleteit, és küldd be újra.",
   "MAXIMUM_LENGTH": "Legfeljebb {maxLength} karakter.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "Nem szerepel a barátaid listáján. Kattints lent a „Megerősítés” lehetőségre, ha biztosan beszélgetni szeretnél vele közvetlen üzenetben.",

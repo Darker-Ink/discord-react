@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "บล็อกและรายงาน",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "บล็อก",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "ผู้ใช้จะไม่สามารถส่งข้อความหาคุณได้ หากคุณรู้สึกว่าการกระทำของผู้ใช้อาจเป็นอันตรายต่อคนอื่น โปรดส่งรายงานถึง Discord",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "ค่าที่ป้อนไม่ถูกต้อง",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "เราไม่พบตำแหน่งของเนื้อหาที่คุณพยายามรายงาน โปรดตรวจสอบรายละเอียดของรายงานที่คุณส่งแล้วส่งอีกครั้ง",
   "MAXIMUM_LENGTH": "สูงสุด {maxLength} ตัวอักษร",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "เขาไม่ได้อยู่ในรายชื่อเพื่อนของคุณ คลิก \"ยืนยัน\" ด้านล่างหากคุณมั่นใจว่าต้องการคุยกับเขาใน DM",

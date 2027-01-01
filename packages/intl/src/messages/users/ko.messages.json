@@ -83,7 +83,6 @@
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON": "차단하고 신고",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON": "차단하기",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "상대는 회원님에게 메시지를 보낼 수 없을 거예요. 만약 해당 사용자의 행동이 누군가에게 해를 끼칠 수 있다고 느끼신다면, Discord에 신고를 제출해주세요.",
-  "IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR": "잘못된 입력",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "회원님께서 신고하려고 하는 콘텐츠를 찾을 수 없었어요. 제출하신 내용의 세부 사항을 검토하신 후 다시 제출해주세요.",
   "MAXIMUM_LENGTH": "최대 {maxLength}자.",
   "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "친구 목록에 없는 사람이에요. 이 사람과 정말 DM으로 대화하려면 아래 '확인'을 누르세요.",
