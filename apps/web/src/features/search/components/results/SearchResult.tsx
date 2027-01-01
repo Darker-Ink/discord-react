@@ -1,9 +1,9 @@
 import type { Channel, Message } from '@discord/core';
-import { intl, t } from '@discord/i18n';
-import { Clickable, Markdown, Text, type ASTNode, type RenderMessageMarkdown } from 'discord-mana';
+import { Markdown, type ASTNode, type RenderMessageMarkdown } from 'discord-mana';
 import { useCallback, useState, type MouseEvent } from 'react';
 import { StaticMessage } from '@/features/messages';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
+import { JumpButton } from '@/shared/components/JumpButton';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { SearchResultMenu } from './SearchResultMenu';
 import styles from './SearchResult.module.css';
@@ -64,11 +64,7 @@ export const SearchResult = ({ message, channel, highlight, onJump }: SearchResu
           <StaticMessage message={message} hasReactions renderMarkdown={renderMarkdown} />
         </div>
 
-        <Clickable className={styles.jump} onClick={onJump}>
-          <Text variant="body-xs/medium" color="currentColor">
-            {intl.string(t.JUMP)}
-          </Text>
-        </Clickable>
+        <JumpButton className={styles.jump} onClick={onJump} />
       </li>
 
       {contextMenu}

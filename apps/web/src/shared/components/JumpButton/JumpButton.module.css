@@ -1,0 +1,22 @@
+.jumpButton {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 4px;
+  border-radius: 3px;
+  background: var(--background-base-lowest);
+  color: var(--text-default);
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.jumpButton:hover {
+  color: var(--interactive-text-hover);
+}
+
+.jumpButton:active {
+  color: var(--interactive-text-active);
+  transform: translateY(1px);
+}

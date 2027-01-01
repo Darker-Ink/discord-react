@@ -17,6 +17,9 @@ interface StaticMessageProps {
   /** Reactions are left out without it. */
   hasReactions?: boolean;
 
+  /** Shows the thread that was made from it. */
+  hasThread?: boolean;
+
   renderMarkdown?: RenderMessageMarkdown;
 }
 
@@ -24,6 +27,7 @@ interface StaticMessageProps {
 export const StaticMessage = ({
   message,
   hasReactions = false,
+  hasThread = true,
   renderMarkdown = renderMessageMarkdown,
 }: StaticMessageProps) => {
   const guildId = useChannel(message.channel_id)?.guild_id ?? null;
@@ -34,6 +38,7 @@ export const StaticMessage = ({
     <MessageView
       message={hasReactions ? shown : { ...shown, reactions: [] }}
       resolvers={resolvers}
+      thread={hasThread ? undefined : null}
       renderMarkdown={renderMarkdown}
       renderEmbedMarkdown={renderEmbedMarkdown}
       onReactionClick={

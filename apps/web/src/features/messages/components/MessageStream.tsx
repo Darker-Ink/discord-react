@@ -1,9 +1,11 @@
+import { MessageType } from '@discord/core';
 import { MessageDivider } from 'discord-mana';
 import { memo, type Ref } from 'react';
 import type { Jump } from '@/features/messages/hooks/useJump';
 import type { StreamItem } from '@/features/messages/lib/buildStream';
 import { HiddenMessages } from './HiddenMessages';
 import { MessageRow } from './MessageRow';
+import { ThreadStarter } from './ThreadStarter';
 
 interface MessageStreamProps {
   items: StreamItem[];
@@ -33,7 +35,9 @@ export const MessageStream = memo(({ items, jump, unreadDividerRef }: MessageStr
         return <HiddenMessages key={item.key} item={item} jumpId={flashId} flashKey={jump?.key} />;
 
       case 'message':
-        return (
+        return item.message.type === MessageType.ThreadStarterMessage && item.message.referenced_message ? (
+          <ThreadStarter key={item.key} message={item.message} original={item.message.referenced_message} />
+        ) : (
           <MessageRow
             key={item.key}
             message={item.message}

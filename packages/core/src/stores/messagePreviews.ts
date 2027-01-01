@@ -191,6 +191,12 @@ export const createMessagePreviewsStore = (dispatcher: AppDispatcher, stores: Me
         }
 
         const known = state.latest[channelId];
+
+        // Own messages come twice, as the answer to sending them and from the gateway.
+        if (known?.id === id) {
+          return addLatest(state, [message]);
+        }
+
         const count = Math.min((state.counts[channelId] ?? 0) + 1, MAX_COUNT);
         const counted = { ...state, counts: { ...state.counts, [channelId]: count } };
 

@@ -671,6 +671,7 @@ export const Autocomplete = ({
     requestAutocomplete,
     resolvers,
     textValue,
+    type.autocomplete?.addReactionShortcut,
     type.commands?.enabled,
     type.users?.allowMentioning,
   ]);
