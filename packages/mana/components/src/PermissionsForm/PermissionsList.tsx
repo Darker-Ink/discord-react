@@ -5,6 +5,7 @@ import { ClearPermissionsButton } from './ClearPermissionsButton';
 import { PermissionsEmptyState } from './PermissionsEmptyState';
 import { PermissionsForm } from './PermissionsForm';
 import { filterPermissionSections, groupPermissions } from './permissionSections';
+import { usePermissionsI18n } from './permissionsI18n';
 import type {
   Permission,
   PermissionChangeHandler,
@@ -58,6 +59,7 @@ export const PermissionsList = ({
   overwriteName,
   className,
 }: PermissionsListProps) => {
+  const i18n = usePermissionsI18n();
   const sections = useMemo(() => {
     const all = sectionsProp ?? groupPermissions(permissions ?? []);
     return query != null ? filterPermissionSections(all, query) : all;
@@ -87,7 +89,7 @@ export const PermissionsList = ({
           <div className={channelStyles.removeButtonContainer}>
             <Button
               variant="critical-secondary"
-              text={overwriteName != null ? `Remove ${overwriteName}` : 'Remove'}
+              text={overwriteName != null ? i18n.REMOVE_ROLE_OR_USER(overwriteName) : i18n.REMOVE}
               onClick={onRemove}
             />
           </div>

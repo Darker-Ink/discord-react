@@ -20,7 +20,7 @@ import {
   type OnboardingAnswer,
   type OnboardingQuestion,
 } from '@/features/server-settings/lib/onboarding';
-import { hasRiskyPermissions, splitRiskyPermissions } from '@/features/server-settings/lib/riskyPermissions';
+import { useElevatedPermissions } from '@/features/server-settings/hooks/useElevatedPermissions';
 import { RemoveButton } from './RemoveButton';
 import { RoleSelect } from './RoleSelect';
 import { SettingsSection } from './SettingsSection';
@@ -61,7 +61,13 @@ export const OnboardingAnswerModal = ({
   const [roleIds, setRoleIds] = useState(answer?.role_ids ?? []);
   const [emoji, setEmoji] = useState(answer?.emoji ?? null);
 
-  const riskyRole = roles.find(({ id, permissions }) => roleIds.includes(id) && hasRiskyPermissions(permissions));
+  const getElevatedPermissions = useElevatedPermissions();
+
+  const elevatedPermissions = roles
+    .filter(({ id }) => roleIds.includes(id))
+    .map(({ permissions }) => getElevatedPermissions(permissions))
+    .find((names) => names.length > 0);
+
   const hasAccess = channelIds.length > 0 || roleIds.length > 0;
   const accessError = getAnswerError({ channel_ids: channelIds, role_ids: roleIds }, question, questions);
 
@@ -132,11 +138,11 @@ export const OnboardingAnswerModal = ({
           </Text>
         )}
 
-        {riskyRole && (
+        {elevatedPermissions && (
           <InlineNotice
             type="warning"
             message={intl.formatToPlainString(t.ROLE_PROMPT_ROLE_IS_POWERFUL, {
-              permissions: splitRiskyPermissions(riskyRole.permissions).enabled.join(', '),
+              permissions: elevatedPermissions.join(', '),
             })}
           />
         )}

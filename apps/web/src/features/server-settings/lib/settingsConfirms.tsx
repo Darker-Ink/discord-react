@@ -60,9 +60,11 @@ const DROPDOWN_ANSWERS = 13;
 /** Shown when adding the answer that makes a question a dropdown. */
 export const answersToDropdown = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
   title: intl.string(t.ONBOARDING_PROMPT_THRESHOLD_ALERT_TITLE),
+
   subtitle: intl.formatToPlainString(t.ONBOARDING_PROMPT_THRESHOLD_ALERT_DESCRIPTION, {
     thresholdCount: DROPDOWN_ANSWERS,
   }),
+
   confirmText: intl.string(t.OKAY),
   variant: 'primary',
   onConfirm,

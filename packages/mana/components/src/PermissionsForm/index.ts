@@ -1,8 +1,8 @@
 export { ClearPermissionsButton, type ClearPermissionsButtonProps } from './ClearPermissionsButton';
 export {
   DISCORD_ELEVATED_PERMISSIONS,
-  DISCORD_PERMISSIONS,
   DiscordPermissionFlags,
+  getDiscordPermissions,
   getDiscordPermissionSections,
   type DiscordChannelType,
   type DiscordPermission,
@@ -25,7 +25,13 @@ export { countPermissions, filterPermissionSections, groupPermissions } from './
 export { PermissionsEmptyState, type PermissionsEmptyStateProps } from './PermissionsEmptyState';
 export { PermissionsForm, type PermissionsFormProps } from './PermissionsForm';
 export { PermissionsList, type PermissionsListProps } from './PermissionsList';
-export { PermissionsSearch, formatPermissionResultCount, type PermissionsSearchProps } from './PermissionsSearch';
+export { PermissionsSearch, type PermissionsSearchProps } from './PermissionsSearch';
+export {
+  DEFAULT_PERMISSIONS_I18N,
+  PermissionsI18nContext,
+  usePermissionsI18n,
+  type PermissionsI18n,
+} from './permissionsI18n';
 export {
   overwriteToValues,
   permissionsToValues,

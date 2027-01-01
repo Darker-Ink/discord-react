@@ -1,4 +1,11 @@
-import { CheckmarkLargeIcon, DISCORD_PERMISSIONS, Modal, Text, type ModalRenderProps } from 'discord-mana';
+import {
+  CheckmarkLargeIcon,
+  Modal,
+  Text,
+  getDiscordPermissions,
+  usePermissionsI18n,
+  type ModalRenderProps,
+} from 'discord-mana';
 import styles from './RequiredPermissionsModal.module.css';
 
 interface RequiredPermissionsModalProps extends ModalRenderProps {
@@ -8,7 +15,8 @@ interface RequiredPermissionsModalProps extends ModalRenderProps {
 
 /** What a member needs to use a command when nothing else is set for it. */
 export const RequiredPermissionsModal = ({ permissions, ...modalProps }: RequiredPermissionsModalProps) => {
-  const required = DISCORD_PERMISSIONS.filter(({ flag }) => (BigInt(permissions) & flag) !== 0n);
+  const text = usePermissionsI18n();
+  const required = getDiscordPermissions(text).filter(({ flag }) => (BigInt(permissions) & flag) !== 0n);
 
   return (
     <Modal

@@ -8,6 +8,7 @@ import {
   LinkEmbedI18nContext,
   MemberListI18nContext,
   MessageI18nContext,
+  PermissionsI18nContext,
   RolesI18nContext,
   SystemMessageI18nContext,
   UserProfileI18nContext,
@@ -16,6 +17,7 @@ import {
 import { createMessageText } from '@/features/language/lib/mana/message';
 import { createEmbedText } from '@/features/language/lib/mana/embed';
 import { createLinkEmbedText } from '@/features/language/lib/mana/linkEmbed';
+import { createPermissionsText } from '@/features/language/lib/mana/permissions';
 import { createRolesText } from '@/features/language/lib/mana/roles';
 import { createForumPostText } from '@/features/language/lib/mana/forumPost';
 import { createGuildProfileText } from '@/features/language/lib/mana/guildProfile';
@@ -47,6 +49,7 @@ const PROVIDERS: ComponentType<ManaLanguageProps>[] = [
   provideText(EmbedI18nContext, createEmbedText),
   provideText(LinkEmbedI18nContext, createLinkEmbedText),
   provideText(RolesI18nContext, createRolesText),
+  provideText(PermissionsI18nContext, createPermissionsText),
   provideText(ForumPostI18nContext, createForumPostText),
   provideText(GuildProfileI18nContext, createGuildProfileText),
   provideText(UserProfileI18nContext, createUserProfileText),

@@ -37,6 +37,7 @@ export const CommunityDefaultsStep = ({ missing, everyonePermissions }: Communit
             permissions={enabled}
             isWarning
           />
+
           {disabled.length > 0 && (
             <PermissionBox
               title={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_DISABLED_PERMISSIONS)}

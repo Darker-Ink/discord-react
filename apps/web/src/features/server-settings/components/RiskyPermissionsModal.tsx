@@ -61,6 +61,7 @@ export const RiskyPermissionsModal = ({
               isWarning
             />
           )}
+
           {disabled.length > 0 && (
             <PermissionBox
               title={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_DISABLED_PERMISSIONS)}
@@ -77,6 +78,7 @@ export const RiskyPermissionsModal = ({
             text={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_NOTICE_DISMISS)}
             onClick={onClose}
           />
+
           <Button
             text={intl.string(t.UPDATE_COMMUNICATION_NOTIFICATIONS_CONFIRMATION)}
             loading={isPending}

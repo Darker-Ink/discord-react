@@ -30,6 +30,7 @@ export const RoleIconUpload = ({ onUpload }: RoleIconUploadProps) => {
       </div>
 
       <Text variant="body-md/normal">{intl.string(t.ROLE_ICON_UPLOAD_FILES_INFO)}</Text>
+
       <Button
         variant="primary"
         text={intl.string(t.ROLE_ICON_UPLOAD_BROWSE_FILES)}

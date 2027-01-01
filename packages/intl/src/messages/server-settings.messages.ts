@@ -178,7 +178,6 @@ export default defineMessages({
   OPTIONAL: 'Optional',
   PUBLIC_GUILD_POLICY_ACCEPT: 'I agree and understand',
   PUBLIC_GUILD_POLICY_TITLE: 'Follow the rules',
-  REQUIRED: 'Required',
   ROLE_ICON_TAB_EMOJI: 'Emoji',
   ROLE_ICON_TAB_UPLOAD_IMAGE: 'Upload Image',
   ROLE_ICON_UPLOAD_BROWSE_FILES: 'Browse Files',

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Anchor } from '../Anchor';
 import { PermissionWarning } from './PermissionWarning';
+import { DEFAULT_PERMISSIONS_I18N, type PermissionsI18n } from './permissionsI18n';
+import type { WarningHook } from './text/channelDescriptions';
 import type { Permission, PermissionSection } from './types';
 
 const bit = (n: number) => 1n << BigInt(n);
@@ -131,243 +132,213 @@ type PermissionTexts = Partial<Record<DiscordPermissionName, PermissionText>>;
 
 const helpCenterArticle = (locale: string, id: string) => `https://support.discord.com/hc/${locale}/articles/${id}`;
 
-const getServerPermissionTexts = ({
-  helpCenterLocale = 'en-us',
-  onPriorityKeybindClick,
-}: DiscordPermissionSectionsOptions): PermissionTexts => {
+const renderWarning: WarningHook = (content, key) => <PermissionWarning key={key}>{content}</PermissionWarning>;
+
+const getServerPermissionTexts = (
+  text: PermissionsI18n,
+  { helpCenterLocale = 'en-us', onPriorityKeybindClick }: DiscordPermissionSectionsOptions,
+): PermissionTexts => {
   const SOUNDBOARD_ARTICLE_URL = helpCenterArticle(helpCenterLocale, '12612888127767');
   return {
     VIEW_CHANNEL: {
-      title: 'View Channels',
-      description: 'Allows members to view channels by default (excluding private channels).',
+      title: text.ROLE_PERMISSIONS_VIEW_CHANNEL,
+      description: text.ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION,
     },
-    MANAGE_CHANNELS: { title: 'Manage Channels', description: 'Allows members to create, edit, or delete channels.' },
+    MANAGE_CHANNELS: { title: text.MANAGE_CHANNELS, description: text.ROLE_PERMISSIONS_MANAGE_CHANNELS_DESCRIPTION },
     MANAGE_ROLES: {
-      title: 'Manage Roles',
-      description:
-        'Allows members to create new roles and edit or delete roles lower than their highest role. Also allows members to change permissions of individual channels that they have access to.',
+      title: text.MANAGE_ROLES,
+      description: text.ROLE_PERMISSIONS_MANAGE_ROLES_DESCRIPTION,
     },
     MANAGE_GUILD_EXPRESSIONS: {
-      title: 'Manage Expressions',
-      description: 'Allows members to edit or remove custom emoji, stickers, and sounds in this server.',
+      title: text.MANAGE_EXPRESSIONS,
+      description: text.ROLE_PERMISSIONS_MANAGE_EXPRESSIONS_DESCRIPTION,
     },
     CREATE_GUILD_EXPRESSIONS: {
-      title: 'Create Expressions',
-      description: 'Allows members to add custom emoji, stickers, and sounds in this server.',
+      title: text.CREATE_EXPRESSIONS,
+      description: text.ROLE_PERMISSIONS_CREATE_EXPRESSIONS_DESCRIPTION,
     },
     VIEW_AUDIT_LOG: {
-      title: 'View Audit Log',
-      description: 'Allows members to view a record of who made which changes in this server.',
+      title: text.VIEW_AUDIT_LOG,
+      description: text.ROLE_PERMISSIONS_VIEW_AUDIT_LOG_DESCRIPTION,
     },
     VIEW_GUILD_ANALYTICS: {
-      title: 'View Server Insights',
-      description:
-        'Allows members to view Server Insights, which shows data on community growth, engagement, and more. This will allow them to see certain data about channel activity, even for channels they cannot access.',
+      title: text.VIEW_GUILD_ANALYTICS,
+      description: text.ROLE_PERMISSIONS_VIEW_GUILD_ANALYTICS_DESCRIPTION,
     },
     VIEW_CREATOR_MONETIZATION_ANALYTICS: {
-      title: 'View Server Subscription Insights',
-      description:
-        'Allows members to view Server Subscription Insights, which shows data on revenue, subscribers, and free trials.',
+      title: text.VIEW_CREATOR_MONETIZATION_ANALYTICS,
+      description: text.ROLE_PERMISSIONS_VIEW_CREATOR_MONETIZATION_ANALYTICS_DESCRIPTION,
     },
     MANAGE_WEBHOOKS: {
-      title: 'Manage Webhooks',
-      description:
-        'Allows members to create, edit, or delete webhooks, which can post messages from other apps or sites into this server.',
+      title: text.MANAGE_WEBHOOKS,
+      description: text.ROLE_PERMISSIONS_MANAGE_WEBHOOKS_DESCRIPTION,
     },
     MANAGE_GUILD: {
-      title: 'Manage Server',
-      description:
-        "Allow members to change this server's name, switch regions, view all invites, add apps to this server and create and update AutoMod rules.",
+      title: text.MANAGE_SERVER,
+      description: text.ROLE_PERMISSIONS_MANAGE_SERVER_DESCRIPTION,
     },
     CREATE_INSTANT_INVITE: {
-      title: 'Create Invite',
-      description: 'Allows members to invite new people to this server.',
+      title: text.CREATE_INSTANT_INVITE,
+      description: text.ROLE_PERMISSIONS_CREATE_INSTANT_INVITE_DESCRIPTION,
     },
     CHANGE_NICKNAME: {
-      title: 'Change Nickname',
-      description: 'Allows members to change their own nickname, a custom name for just this server.',
+      title: text.CHANGE_NICKNAME,
+      description: text.ROLE_PERMISSIONS_CHANGE_NICKNAME_DESCRIPTION,
     },
     MANAGE_NICKNAMES: {
-      title: 'Manage Nicknames',
-      description: 'Allows members to change the nicknames of other members.',
+      title: text.MANAGE_NICKNAMES,
+      description: text.ROLE_PERMISSIONS_MANAGE_NICKNAMES_DESCRIPTION,
     },
     KICK_MEMBERS: {
-      title: 'Kick, Approve, and Reject Members',
-      description:
-        'Kick will remove other members from this server. Kicked members will be able to rejoin if they have another invite. If the server enables Member Requirements, this permission enables the ability to approve or reject members who request to join.',
+      title: text.KICK_MEMBERS_AND_REVIEW_APPLICATIONS,
+      description: text.ROLE_PERMISSIONS_KICK_MEMBERS_AND_REVIEW_APPLICATION_DESCRIPTION,
     },
     BAN_MEMBERS: {
-      title: 'Ban Members',
-      description:
-        'Allows members to permanently ban and delete the message history of other members from this server.',
+      title: text.BAN_MEMBERS,
+      description: text.ROLE_PERMISSIONS_BAN_MEMBERS_DESCRIPTION,
     },
     MODERATE_MEMBERS: {
-      title: 'Timeout Members',
-      description:
-        'When you put a user in timeout they will not be able to send messages in chat, reply within threads, react to messages, or speak in voice or Stage channels.',
+      title: text.MODERATE_MEMBER,
+      description: text.ROLE_PERMISSIONS_MODERATE_MEMBER_DESCRIPTION,
     },
     SEND_MESSAGES: {
-      title: 'Send Messages and Create Posts',
-      description: 'Allow members to send messages in text channels and create posts in forum channels.',
+      title: text.SEND_MESSAGES_AND_CREATE_FORUM_POSTS,
+      description: text.ROLE_PERMISSIONS_SEND_MESSAGES_WITH_FORUMS_DESCRIPTION,
     },
     EMBED_LINKS: {
-      title: 'Embed Links',
-      description: 'Allows links that members share to show embedded content in text channels.',
+      title: text.EMBED_LINKS,
+      description: text.ROLE_PERMISSIONS_EMBED_LINKS_DESCRIPTION,
     },
-    ATTACH_FILES: { title: 'Attach Files', description: 'Allows members to upload files or media in text channels.' },
+    ATTACH_FILES: { title: text.ATTACH_FILES, description: text.ROLE_PERMISSIONS_ATTACH_FILES_DESCRIPTION },
     ADD_REACTIONS: {
-      title: 'Add Reactions',
-      description:
-        'Allows members to add new emoji reactions to a message. If this permission is disabled, members can still react using any existing reactions on a message.',
+      title: text.ADD_REACTIONS,
+      description: text.ROLE_PERMISSIONS_ADD_REACTIONS_DESCRIPTION,
     },
     USE_EXTERNAL_EMOJIS: {
-      title: 'Use External Emoji',
-      description: 'Allows members to use emoji from other servers, if they’re a Discord Nitro member.',
+      title: text.ROLE_PERMISSIONS_USE_EXTERNAL_EMOJIS,
+      description: text.ROLE_PERMISSIONS_USE_EXTERNAL_EMOJIS_DESCRIPTION,
     },
     USE_EXTERNAL_STICKERS: {
-      title: 'Use External Stickers',
-      description: 'Allows members to use stickers from other servers, if they’re a Discord Nitro member.',
+      title: text.ROLE_PERMISSIONS_USE_EXTERNAL_STICKERS,
+      description: text.ROLE_PERMISSIONS_USE_EXTERNAL_STICKERS_DESCRIPTION,
     },
     MENTION_EVERYONE: {
-      title: 'Mention @everyone, @here, and All Roles',
-      description:
-        'Allows members to use @everyone (everyone in the server) or @here (only online members in that channel). They can also @mention all roles, even if the role’s “Allow anyone to mention this role” permission is disabled.',
+      title: text.MENTION_EVERYONE,
+      description: text.ROLE_PERMISSIONS_MENTION_EVERYONE_DESCRIPTION,
     },
     MANAGE_MESSAGES: {
-      title: 'Manage Messages',
-      description: 'Allows members to delete or remove embeds from messages by other members.',
+      title: text.MANAGE_MESSAGES,
+      description: text.ROLE_PERMISSIONS_MANAGE_MESSAGES_DESCRIPTION,
     },
-    PIN_MESSAGES: { title: 'Pin Messages', description: 'Allows members to pin or unpin any message.' },
+    PIN_MESSAGES: { title: text.PIN_MESSAGES, description: text.ROLE_PERMISSIONS_PIN_MESSAGES_DESCRIPTION },
     BYPASS_SLOWMODE: {
-      title: 'Bypass Slowmode',
-      description: 'Allows members to send messages without being affected by slowmode.',
+      title: text.BYPASS_SLOWMODE,
+      description: text.ROLE_PERMISSIONS_BYPASS_SLOWMODE_DESCRIPTION,
     },
     MANAGE_OFFICIAL_MESSAGES: {
-      title: 'Manage Official Messages',
-      description: 'Allows members to mark or unmark messages as official.',
+      title: text.ROLE_PERMISSIONS_MANAGE_OFFICIAL_MESSAGES,
+      description: text.ROLE_PERMISSIONS_MANAGE_OFFICIAL_MESSAGES_DESCRIPTION,
     },
     READ_MESSAGE_HISTORY: {
-      title: 'Read Message History',
-      description:
-        'Allows members to read previous messages sent in channels. If this permission is disabled, members only see messages sent when they are online. This does not fully apply to threads and forum posts.',
+      title: text.READ_MESSAGE_HISTORY,
+      description: text.ROLE_PERMISSIONS_READ_MESSAGE_HISTORY_DESCRIPTION,
     },
     SEND_TTS_MESSAGES: {
-      title: 'Send Text-to-Speech Messages',
-      description:
-        'Allows members to send text-to-speech messages by starting a message with /tts. These messages can be heard by anyone focused on the channel.',
+      title: text.ROLE_PERMISSIONS_SEND_TTS_MESSAGES,
+      description: text.ROLE_PERMISSIONS_SEND_TTS_MESSAGES_DESCRIPTION,
     },
     USE_APPLICATION_COMMANDS: {
-      title: 'Use Application Commands',
-      description:
-        'Allows members to use commands from applications, including slash commands and context menu commands.',
+      title: text.ROLE_PERMISSIONS_USE_APPLICATION_COMMANDS,
+      description: text.ROLE_PERMISSIONS_USE_APPLICATION_COMMANDS_GUILD_DESCRIPTION,
     },
     USE_EXTERNAL_APPS: {
-      title: 'Use External Apps',
-      description:
-        'Allows apps that members have added to their account to post messages. When disabled, the messages will be private.',
+      title: text.ROLE_PERMISSIONS_USE_EXTERNAL_APPS,
+      description: text.ROLE_PERMISSIONS_USE_EXTERNAL_APPS_GUILD_DESCRIPTION,
     },
-    SEND_VOICE_MESSAGES: { title: 'Send Voice Messages', description: 'Allows members to send voice messages.' },
-    SEND_POLLS: { title: 'Create Polls', description: 'Allows members to create polls.' },
-    CONNECT: { title: 'Connect', description: 'Allows members to join voice channels and hear others.' },
+    SEND_VOICE_MESSAGES: {
+      title: text.ROLE_PERMISSIONS_SEND_VOICE_MESSAGE,
+      description: text.ROLE_PERMISSIONS_SEND_VOICE_MESSAGE_GUILD_DESCRIPTION,
+    },
+    SEND_POLLS: {
+      title: text.ROLE_PERMISSIONS_SEND_POLLS,
+      description: text.ROLE_PERMISSIONS_SEND_POLLS_DESCRIPTION_GUILD,
+    },
+    CONNECT: { title: text.CONNECT, description: text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION },
     SPEAK: {
-      title: 'Speak',
-      description:
-        'Allows members to talk in voice channels. If this permission is disabled, members are default muted until somebody with the “Mute Members” permission un-mutes them.',
+      title: text.SPEAK,
+      description: text.ROLE_PERMISSIONS_SPEAK_DESCRIPTION,
     },
     STREAM: {
-      title: 'Video',
-      description: 'Allows members to share their video, screen share, or stream a game in this server.',
+      title: text.VIDEO,
+      description: text.ROLE_PERMISSIONS_STREAM_DESCRIPTION,
     },
-    USE_EMBEDDED_ACTIVITIES: { title: 'Use Activities', description: 'Allows members to use Activities.' },
+    USE_EMBEDDED_ACTIVITIES: {
+      title: text.USE_EMBEDDED_ACTIVITIES,
+      description: text.ROLE_PERMISSIONS_USE_EMBEDDED_ACTIVITIES_DESCRIPTION,
+    },
     USE_SOUNDBOARD: {
-      title: 'Use Soundboard',
-      description: (
-        <>
-          {'Allows members to send sounds from server soundboard. '}
-          <Anchor href={SOUNDBOARD_ARTICLE_URL}>{'Learn more.'}</Anchor>
-        </>
-      ),
+      title: text.USE_SOUNDBOARD,
+      description: text.ROLE_PERMISSIONS_USE_SOUNDBOARD_DESCRIPTION_LEARN_MORE(SOUNDBOARD_ARTICLE_URL),
     },
     USE_EXTERNAL_SOUNDS: {
-      title: 'Use External Sounds',
-      description: "Allows members to use sounds from other servers, if they're a Discord Nitro member.",
+      title: text.USE_EXTERNAL_SOUNDS,
+      description: text.ROLE_PERMISSIONS_USE_EXTERNAL_SOUNDS_DESCRIPTION,
     },
     USE_VAD: {
-      title: 'Use Voice Activity',
-      description:
-        'Allows members to speak in voice channels by simply talking. If this permission is disabled, members are required to use Push-to-talk. Good for controlling background noise or noisy members.',
+      title: text.USE_VAD,
+      description: text.ROLE_PERMISSIONS_USE_VAD_DESCRIPTION,
     },
     PRIORITY_SPEAKER: {
-      title: 'Priority Speaker',
-      description: (
-        <>
-          {
-            'Allows members to be more easily heard in voice channels. When activated, the volume of others without this permission will be automatically lowered. Priority Speaker is activated by using the '
-          }
-          <strong>
-            <Anchor onClick={onPriorityKeybindClick}>{'Push to Talk (Priority)'}</Anchor>
-          </strong>
-          {' keybind.'}
-        </>
-      ),
+      title: text.PRIORITY_SPEAKER,
+      description: text.ROLE_PERMISSIONS_PRIORITY_SPEAKER_DESCRIPTION_APP(onPriorityKeybindClick),
     },
     MUTE_MEMBERS: {
-      title: 'Mute Members',
-      description: 'Allows members to mute other members in voice channels for everyone.',
+      title: text.MUTE_MEMBERS,
+      description: text.ROLE_PERMISSIONS_MUTE_MEMBERS_DESCRIPTION,
     },
     DEAFEN_MEMBERS: {
-      title: 'Deafen Members',
-      description:
-        'Allows members to deafen other members in voice channels, which means they won’t be able to speak or hear others.',
+      title: text.DEAFEN_MEMBERS,
+      description: text.ROLE_PERMISSIONS_DEAFEN_MEMBERS_DESCRIPTION,
     },
     MOVE_MEMBERS: {
-      title: 'Move Members',
-      description:
-        'Allows members to disconnect or move other members between voice channels that the member with this permission has access to.',
+      title: text.MOVE_MEMBERS,
+      description: text.ROLE_PERMISSIONS_MOVE_MEMBERS_DESCRIPTION,
     },
     REQUEST_TO_SPEAK: {
-      title: 'Request to Speak',
-      description: 'Allow requests to speak in Stage channels. Stage moderators manually approve or deny each request.',
+      title: text.REQUEST_TO_SPEAK,
+      description: text.ROLE_PERMISSIONS_REQUEST_TO_SPEAK_DESCRIPTION,
     },
     ADMINISTRATOR: {
-      title: 'Administrator',
-      description: (
-        <>
-          {
-            'Members with this permission will have every permission and will also bypass all channel specific permissions or restrictions (for example, these members would get access to all private channels). '
-          }
-          <strong>{'This is a dangerous permission to grant'}</strong>
-          {'.'}
-        </>
-      ),
+      title: text.ADMINISTRATOR,
+      description: text.ROLE_PERMISSIONS_ADMINISTRATOR_DESCRIPTION,
     },
-    MANAGE_EVENTS: { title: 'Manage Events', description: 'Allows members to edit and cancel events.' },
-    CREATE_EVENTS: { title: 'Create Events', description: 'Allows members to create events.' },
+    MANAGE_EVENTS: { title: text.MANAGE_EVENTS, description: text.ROLE_PERMISSIONS_MANAGE_EVENTS_DESCRIPTION },
+    CREATE_EVENTS: { title: text.CREATE_EVENTS, description: text.ROLE_PERMISSIONS_CREATE_EVENTS_DESCRIPTION },
     MANAGE_THREADS: {
-      title: 'Manage Threads and Posts',
-      description:
-        'Allows members to rename, delete, close, and turn on slow mode for threads and posts. They can also view private threads.',
+      title: text.MANAGE_THREADS_AND_FORUM_POSTS,
+      description: text.ROLE_PERMISSIONS_MANAGE_THREADS_AND_FORUMS_DESCRIPTION,
     },
     CREATE_PUBLIC_THREADS: {
-      title: 'Create Public Threads',
-      description: 'Allow members to create threads that everyone in a channel can view.',
+      title: text.CREATE_PUBLIC_THREADS,
+      description: text.ROLE_PERMISSIONS_CREATE_PUBLIC_THREADS_DESCRIPTION,
     },
     CREATE_PRIVATE_THREADS: {
-      title: 'Create Private Threads',
-      description: 'Allow members to create invite-only threads.',
+      title: text.CREATE_PRIVATE_THREADS,
+      description: text.ROLE_PERMISSIONS_CREATE_PRIVATE_THREADS_DESCRIPTION,
     },
     SEND_MESSAGES_IN_THREADS: {
-      title: 'Send Messages in Threads and Posts',
-      description: 'Allow members to send messages in threads and in posts on forum channels.',
+      title: text.SEND_MESSAGES_IN_THREADS_AND_FORUM_POSTS,
+      description: text.ROLE_PERMISSIONS_SEND_MESSAGES_IN_THREADS_AND_FORUM_POSTS_DESCRIPTION,
     },
     SET_VOICE_CHANNEL_STATUS: {
-      title: 'Set Voice Channel Status',
-      description: 'Allows members to create and edit voice channel status.',
+      title: text.VOICE_CHANNEL_STATUS_PERMISSION_TITLE,
+      description: text.VOICE_CHANNEL_STATUS_PERMISSION_DESCRIPTION,
     },
   };
 };
 
 const getChannelPermissionTexts = (
+  text: PermissionsI18n,
   type: DiscordChannelType,
   everyone: boolean,
   options: DiscordPermissionSectionsOptions,
@@ -378,524 +349,455 @@ const getChannelPermissionTexts = (
   const threadsOnly = type === 'GUILD_FORUM' || type === 'GUILD_MEDIA';
   return {
     VIEW_CHANNEL: {
-      title: type === 'GUILD_CATEGORY' ? 'View Channels' : 'View Channel',
+      title: type === 'GUILD_CATEGORY' ? text.ROLE_PERMISSIONS_VIEW_CHANNEL : text.VIEW_CHANNEL,
       description: (() => {
         if (everyone)
           switch (type) {
             case 'GUILD_CATEGORY':
-              return 'Allows members to view these channels by default. Disabling this for @everyone will make text channels private. Disabling this and the Connect permission for @everyone will make voice channels private.';
+              return text.ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_CATEGORY_EVERYONE;
             case 'GUILD_VOICE':
             case 'GUILD_STAGE_VOICE':
-              return 'Allows members to view this channel by default. Disabling this and the Connect permission for @everyone will make this channel private.';
+              return text.ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_VOICE_EVERYONE;
             default:
-              return 'Allows members to view this channel by default. Disabling this for @everyone will make this channel private.';
+              return text.ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_TEXT_EVERYONE;
           }
         return type === 'GUILD_CATEGORY'
-          ? 'Allows members to view these channels by default.'
-          : 'Allows members to view this channel by default.';
+          ? text.ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_VIEW_CHANNEL_DESCRIPTION_CHANNEL;
       })(),
     },
     MANAGE_CHANNELS: {
-      title: type === 'GUILD_CATEGORY' ? 'Manage Channels' : 'Manage Channel',
+      title: type === 'GUILD_CATEGORY' ? text.MANAGE_CHANNELS : text.MANAGE_CHANNEL,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to change these channels’ name, description, and text / voice settings. They can also delete these channels.';
+            return text.ROLE_PERMISSIONS_MANAGE_CHANNEL_DESCRIPTION_CATEGORY;
           case 'GUILD_VOICE':
-            return 'Allows members to change this channel’s name, description, and voice settings. They can also delete the channel.';
+            return text.ROLE_PERMISSIONS_MANAGE_CHANNEL_DESCRIPTION_VOICE;
           case 'GUILD_STAGE_VOICE':
-            return '(Required for Stage moderator) Allow members to set a topic to start the Stage and enable or disable requests to speak. They can also delete the Stage channel.';
+            return text.ROLE_PERMISSIONS_MANAGE_CHANNEL_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to change this channel’s name, description, and text settings. They can also delete the channel.';
+            return text.ROLE_PERMISSIONS_MANAGE_CHANNEL_DESCRIPTION_TEXT;
         }
       })(),
     },
     MANAGE_ROLES: {
-      title: 'Manage Permissions',
+      title: text.MANAGE_PERMISSIONS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to change these channels’ permissions.';
+            return text.ROLE_PERMISSIONS_MANAGE_ROLES_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return "Allow members to change this channel's permissions.";
+            return text.ROLE_PERMISSIONS_MANAGE_ROLES_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to change this channel’s permissions.';
+            return text.ROLE_PERMISSIONS_MANAGE_ROLES_DESCRIPTION_CHANNEL;
         }
       })(),
     },
     MANAGE_WEBHOOKS: {
-      title: 'Manage Webhooks',
+      title: text.MANAGE_WEBHOOKS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to create, edit, or delete webhooks in these channels, which can post messages from other apps or sites.'
-          : 'Allows members to create, edit, or delete webhooks in this channel, which can post messages from other apps or sites.',
+          ? text.ROLE_PERMISSIONS_MANAGE_WEBHOOKS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_MANAGE_WEBHOOKS_DESCRIPTION_CHANNEL,
     },
     CREATE_INSTANT_INVITE: {
-      title: 'Create Invite',
+      title: text.CREATE_INSTANT_INVITE,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to invite new people to this server via a direct invite link to these channels.';
+            return text.ROLE_PERMISSIONS_CREATE_INSTANT_INVITE_DESCRIPTION_CATEGORY;
           case 'GUILD_VOICE':
           case 'GUILD_STAGE_VOICE':
-            return 'Allows members to invite new people to this server via a direct invite link to this channel. The recipient will automatically join the voice channel if they have permission to connect.';
+            return text.ROLE_PERMISSIONS_CREATE_INSTANT_INVITE_DESCRIPTION_VOICE;
           default:
-            return 'Allows members to invite new people to this server via a direct invite link to this channel.';
+            return text.ROLE_PERMISSIONS_CREATE_INSTANT_INVITE_DESCRIPTION_TEXT;
         }
       })(),
     },
     SEND_MESSAGES: {
       title: threadsOnly
-        ? 'Create Posts'
+        ? text.CREATE_FORUM_POSTS
         : type === 'GUILD_CATEGORY'
-          ? 'Send Messages and Create Posts'
-          : 'Send Messages',
+          ? text.SEND_MESSAGES_AND_CREATE_FORUM_POSTS
+          : text.SEND_MESSAGES,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allow members to send messages and create posts in these channels.';
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_WITH_FORUMS_DESCRIPTION_CATEGORY;
           case 'GUILD_FORUM':
-            return options.createPostsDisabled ? (
-              <>
-                {'Allow members to create posts in this channel.\n'}
-                <PermissionWarning>{'We recommend you keep this permission enabled.'}</PermissionWarning>
-                {
-                  '\nCommunities that let all members post have more success keeping their servers active and engaging members.'
-                }
-              </>
-            ) : (
-              'Allow members to create posts in this channel.'
-            );
+            return options.createPostsDisabled
+              ? text.ROLE_PERMISSIONS_SEND_MESSAGES_WITH_FORUMS_DESCRIPTION_TEXT_DISABLED(renderWarning)
+              : text.ROLE_PERMISSIONS_SEND_MESSAGES_WITH_FORUMS_DESCRIPTION_TEXT;
           case 'GUILD_MEDIA':
-            return 'Allow members to create posts in this channel.';
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_WITH_FORUMS_DESCRIPTION_TEXT;
           case 'GUILD_ANNOUNCEMENT':
-            return (
-              <>
-                {'Allows members to publish their own messages to all servers following this '}
-                <Anchor href={ANNOUNCEMENT_CHANNELS_ARTICLE_URL}>{'Announcement Channel'}</Anchor>
-                {'.'}
-              </>
-            );
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_DESCRIPTION_ANNOUNCEMENT(ANNOUNCEMENT_CHANNELS_ARTICLE_URL);
           case 'GUILD_VOICE':
-            return options.sendMessagesDisabled ? (
-              <>
-                {'Allows members to send messages in this channel.\n'}
-                <PermissionWarning>{'We recommend you keep this permission enabled.'}</PermissionWarning>
-                {
-                  "\nKeeping Send Messages enabled allows your members to participate in conversations when they're unable to speak, either because of their environment or comfort level."
-                }
-              </>
-            ) : (
-              'Allows members to send messages in this channel.'
-            );
+            return options.sendMessagesDisabled
+              ? text.ROLE_PERMISSIONS_SEND_MESSAGES_WITH_TIV_DESCRIPTION_TEXT_DISABLED(renderWarning)
+              : text.ROLE_PERMISSIONS_SEND_MESSAGES_DESCRIPTION_TEXT;
           default:
-            return 'Allows members to send messages in this channel.';
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_DESCRIPTION_TEXT;
         }
       })(),
     },
     EMBED_LINKS: {
-      title: 'Embed Links',
+      title: text.EMBED_LINKS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows links that members share to show embedded content in these channels.'
-          : 'Allows links that members share to show embedded content in this channel.',
+          ? text.ROLE_PERMISSIONS_EMBED_LINKS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_EMBED_LINKS_DESCRIPTION_TEXT,
     },
     ATTACH_FILES: {
-      title: 'Attach Files',
+      title: text.ATTACH_FILES,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to upload files or media in these channels.'
-          : 'Allows members to upload files or media in this channel.',
+          ? text.ROLE_PERMISSIONS_ATTACH_FILES_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_ATTACH_FILES_DESCRIPTION_TEXT,
     },
     ADD_REACTIONS: {
-      title: 'Add Reactions',
+      title: text.ADD_REACTIONS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to add new emoji reactions to a message in these channels. If this permission is disabled, members can still react using any existing reactions on a message.';
+            return text.ROLE_PERMISSIONS_ADD_REACTIONS_DESCRIPTION_CATEGORY;
           case 'GUILD_VOICE':
-            return 'Allows members to add new emoji reactions to a message in this channel and send reactions in voice channels. If this permission is disabled, members can still react using any existing reactions on a message.';
+            return text.ROLE_PERMISSIONS_ADD_REACTIONS_DESCRIPTION_TEXT_WITH_VOICE_CHANNEL_EFFECTS;
           default:
-            return 'Allows members to add new emoji reactions to a message in this channel. If this permission is disabled, members can still react using any existing reactions on a message.';
+            return text.ROLE_PERMISSIONS_ADD_REACTIONS_DESCRIPTION_TEXT;
         }
       })(),
     },
     USE_EXTERNAL_EMOJIS: {
-      title: 'Use External Emoji',
+      title: text.ROLE_PERMISSIONS_USE_EXTERNAL_EMOJIS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to use emoji from other servers in these channels, if they’re a Discord Nitro member.'
-          : 'Allows members to use emoji from other servers in this channel, if they’re a Discord Nitro member.',
+          ? text.ROLE_PERMISSIONS_USE_EXTERNAL_EMOJIS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_USE_EXTERNAL_EMOJIS_DESCRIPTION_TEXT,
     },
     USE_EXTERNAL_STICKERS: {
-      title: 'Use External Stickers',
+      title: text.ROLE_PERMISSIONS_USE_EXTERNAL_STICKERS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to use stickers from other servers in these channels, if they’re a Discord Nitro member.'
-          : 'Allows members to use stickers from other servers in this channel, if they’re a Discord Nitro member.',
+          ? text.ROLE_PERMISSIONS_USE_EXTERNAL_STICKERS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_USE_EXTERNAL_STICKERS_DESCRIPTION_TEXT,
     },
     MENTION_EVERYONE: {
-      title:
-        type === 'GUILD_STAGE_VOICE'
-          ? 'Mention @everyone when a Stage starts'
-          : 'Mention @everyone, @here, and All Roles',
+      title: type === 'GUILD_STAGE_VOICE' ? text.MENTION_EVERYONE_STAGE : text.MENTION_EVERYONE,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to use @everyone or @here (only online members) in these channels. They can also @mention all roles in these channels, even if the role’s “Allow anyone to mention this role” permission is disabled.'
+          ? text.ROLE_PERMISSIONS_MENTION_EVERYONE_DESCRIPTION_CATEGORY
           : type === 'GUILD_STAGE_VOICE'
-            ? 'Allow Stage Moderators with this role to notify @everyone when a Stage starts. This is the same permission as Mention @everyone, @here, and All Roles.'
-            : 'Allows members to use @everyone or @here (only online members) in this channel. They can also @mention all roles in this channel, even if the role’s “Allow anyone to mention this role” permission is disabled.',
+            ? text.ROLE_PERMISSIONS_MENTION_EVERYONE_DESCRIPTION_STAGE
+            : text.ROLE_PERMISSIONS_MENTION_EVERYONE_DESCRIPTION_TEXT,
     },
     MANAGE_MESSAGES: {
-      title: 'Manage Messages',
+      title: text.MANAGE_MESSAGES,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to delete or remove embeds from messages by other members in these channels.';
+            return text.ROLE_PERMISSIONS_MANAGE_MESSAGES_DESCRIPTION_CATEGORY;
           case 'GUILD_ANNOUNCEMENT':
-            return (
-              <>
-                {
-                  'Allows members to delete or remove embeds from messages by other members in this channel. They can also publish messages by other members to all servers that follow this '
-                }
-                <Anchor href={ANNOUNCEMENT_CHANNELS_ARTICLE_URL}>{'Announcement Channel'}</Anchor>
-                {'.'}
-              </>
-            );
+            return text.ROLE_PERMISSIONS_MANAGE_MESSAGES_DESCRIPTION_ANNOUNCEMENT(ANNOUNCEMENT_CHANNELS_ARTICLE_URL);
           default:
-            return 'Allows members to delete or remove embeds from messages by other members in this channel.';
+            return text.ROLE_PERMISSIONS_MANAGE_MESSAGES_DESCRIPTION_TEXT;
         }
       })(),
     },
     PIN_MESSAGES: {
-      title: 'Pin Messages',
+      title: text.PIN_MESSAGES,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to pin or unpin any message in these channels.'
-          : 'Allows members to pin or unpin any message in this channel.',
+          ? text.ROLE_PERMISSIONS_PIN_MESSAGES_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_PIN_MESSAGES_DESCRIPTION_TEXT,
     },
     BYPASS_SLOWMODE: {
-      title: 'Bypass Slowmode',
+      title: text.BYPASS_SLOWMODE,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to send messages in these channels without being affected by slowmode.'
-          : 'Allows members to send messages in this channel without being affected by slowmode.',
+          ? text.ROLE_PERMISSIONS_BYPASS_SLOWMODE_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_BYPASS_SLOWMODE_DESCRIPTION_TEXT,
     },
     MANAGE_OFFICIAL_MESSAGES: {
-      title: 'Manage Official Messages',
+      title: text.ROLE_PERMISSIONS_MANAGE_OFFICIAL_MESSAGES,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to mark or unmark messages as official in these channels.'
-          : 'Allows members to mark or unmark messages as official in this channel.',
+          ? text.ROLE_PERMISSIONS_MANAGE_OFFICIAL_MESSAGES_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_MANAGE_OFFICIAL_MESSAGES_DESCRIPTION_TEXT,
     },
     READ_MESSAGE_HISTORY: {
-      title: threadsOnly ? 'Read Post History' : 'Read Message History',
+      title: threadsOnly ? text.READ_POST_HISTORY : text.READ_MESSAGE_HISTORY,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to read previous messages sent in these channels. If this permission is disabled, members only see messages sent when they are online.';
+            return text.ROLE_PERMISSIONS_READ_MESSAGE_HISTORY_DESCRIPTION_CATEGORY;
           case 'GUILD_VOICE':
-            return options.readMessageHistoryDisabled ? (
-              <>
-                {
-                  'Allows members to read previous messages sent in this channel. If this permission is disabled, members only see messages sent when they are online.\n'
-                }
-                <PermissionWarning>{'We recommend you keep this permission enabled.'}</PermissionWarning>
-                {
-                  '\nKeeping Read Message History enabled gives your members context in ongoing conversations so that they can participate, leading to a more engaged community. Members can also refer back to previously shared links and memes.'
-                }
-              </>
-            ) : (
-              'Allows members to read previous messages sent in this channel. If this permission is disabled, members only see messages sent when they are online.'
-            );
+            return options.readMessageHistoryDisabled
+              ? text.ROLE_PERMISSIONS_READ_MESSAGE_HISTORY_WITH_TIV_DESCRIPTION_TEXT_DISABLED(renderWarning)
+              : text.ROLE_PERMISSIONS_READ_MESSAGE_HISTORY_DESCRIPTION_TEXT;
           case 'GUILD_FORUM':
           case 'GUILD_MEDIA':
-            return 'Allows members to read previous messages and posts created in this channel. If this permission is disabled, members only see messages and posts created when they are online.';
+            return text.ROLE_PERMISSIONS_READ_MESSAGE_HISTORY_DESCRIPTION_FORUM_CHANNEL;
           default:
-            return 'Allows members to read previous messages sent in this channel. If this permission is disabled, members only see messages sent when they are online.';
+            return text.ROLE_PERMISSIONS_READ_MESSAGE_HISTORY_DESCRIPTION_TEXT;
         }
       })(),
     },
     SEND_TTS_MESSAGES: {
-      title: 'Send Text-to-Speech Messages',
+      title: text.ROLE_PERMISSIONS_SEND_TTS_MESSAGES,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to send text-to-speech messages in these channels by starting a message with /tts. These messages can be heard by anyone focused on that channel.'
-          : 'Allows members to send text-to-speech messages in this channel by starting a message with /tts. These messages can be heard by anyone focused on this channel.',
+          ? text.ROLE_PERMISSIONS_SEND_TTS_MESSAGES_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_SEND_TTS_MESSAGES_DESCRIPTION_TEXT,
     },
     USE_APPLICATION_COMMANDS: {
-      title: 'Use Application Commands',
+      title: text.ROLE_PERMISSIONS_USE_APPLICATION_COMMANDS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to use commands from applications in these channels, including slash commands and context menu commands.'
-          : 'Allows members to use commands from applications in this channel, including slash commands and context menu commands.',
+          ? text.ROLE_PERMISSIONS_USE_APPLICATION_COMMANDS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_USE_APPLICATION_COMMANDS_DESCRIPTION_TEXT,
     },
     SEND_VOICE_MESSAGES: {
-      title: 'Send Voice Messages',
+      title: text.ROLE_PERMISSIONS_SEND_VOICE_MESSAGE,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to send voice messages in these channels. Requires the "Attach Files" permission as well.'
-          : 'Allows members to send voice messages in this channel. Requires the "Attach Files" permission as well.',
+          ? text.ROLE_PERMISSIONS_SEND_VOICE_MESSAGES_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_SEND_VOICE_MESSAGES_DESCRIPTION_TEXT,
     },
     SEND_POLLS: {
-      title: 'Create Polls',
+      title: text.ROLE_PERMISSIONS_SEND_POLLS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to create polls in these channels.'
-          : 'Allows members to create polls in this channel.',
+          ? text.ROLE_PERMISSIONS_SEND_POLLS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_SEND_POLLS_DESCRIPTION_TEXT,
     },
     CONNECT: {
-      title: 'Connect',
+      title: text.CONNECT,
       description: (() => {
         if (everyone)
           switch (type) {
             case 'GUILD_CATEGORY':
-              return 'Allows members to join these voice channels and hear others. Disabling this and the View Channel permissions for @everyone will make these channels private.';
+              return text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION_CATEGORY_EVERYONE;
             case 'GUILD_STAGE_VOICE':
-              return 'Allow members to join this Stage channel as the audience. Disabling this and the View Channel permissions for @everyone will make this channel private.';
+              return text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION_STAGE_EVERYONE;
             default:
-              return 'Allows members to join this voice channel and hear others. Disabling this and the View Channel permissions for @everyone will make this channel private.';
+              return text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION_VOICE_EVERYONE;
           }
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to join these voice channels and hear others.';
+            return text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return 'Allow members to join this Stage channel as the audience.';
+            return text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to join this voice channel and hear others.';
+            return text.ROLE_PERMISSIONS_CONNECT_DESCRIPTION_VOICE;
         }
       })(),
     },
     SPEAK: {
-      title: 'Speak',
+      title: text.SPEAK,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to talk in these voice channels. If this permission is disabled, members are default muted until somebody with the “Mute Members” permission un-mutes them.';
+            return text.ROLE_PERMISSIONS_SPEAK_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return 'Allow members to be Speakers in this channel.';
+            return text.ROLE_PERMISSIONS_SPEAK_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to talk in this voice channel. If this permission is disabled, members are default muted until somebody with the “Mute Members” permission un-mutes them.';
+            return text.ROLE_PERMISSIONS_SPEAK_DESCRIPTION_VOICE;
         }
       })(),
     },
     STREAM: {
-      title: 'Video',
+      title: text.VIDEO,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to share their video, screen share, or stream a game in these voice channels.';
+            return text.ROLE_PERMISSIONS_STREAM_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return 'Allows speakers to share their video, screen share, or stream a game in this Stage channel.';
+            return text.ROLE_PERMISSIONS_STREAM_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to share their video, screen share, or stream a game in this voice channel.';
+            return text.ROLE_PERMISSIONS_STREAM_DESCRIPTION_VOICE;
         }
       })(),
     },
     USE_EMBEDDED_ACTIVITIES: {
-      title: 'Use Activities',
+      title: text.USE_EMBEDDED_ACTIVITIES,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to use Activities in these channels.';
+            return text.ROLE_PERMISSIONS_USE_EMBEDDED_ACTIVITIES_DESCRIPTION_CATEGORY;
           case 'GUILD_FORUM':
           case 'GUILD_MEDIA':
-            return "Allows members to use Activities in this channel's threads.";
+            return text.ROLE_PERMISSIONS_USE_EMBEDDED_ACTIVITIES_DESCRIPTION_THREADS;
           default:
-            return 'Allows members to use Activities in this channel.';
+            return text.ROLE_PERMISSIONS_USE_EMBEDDED_ACTIVITIES_DESCRIPTION_CHANNEL;
         }
       })(),
     },
     USE_EXTERNAL_APPS: {
-      title: 'Use External Apps',
+      title: text.USE_EXTERNAL_APPS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows apps that members have added to their account to post messages in these channels. When disabled, the messages will be private.';
+            return text.ROLE_PERMISSIONS_USE_EXTERNAL_APPS_DESCRIPTION_CATEGORY;
           case 'GUILD_FORUM':
           case 'GUILD_MEDIA':
-            return "Allows members to use External Apps in this channel's threads.";
+            return text.ROLE_PERMISSIONS_USE_EXTERNAL_APPS_DESCRIPTION_THREADS;
           default:
-            return 'Allows apps that members have added to their account to post messages in this channel. When disabled, the messages will be private.';
+            return text.ROLE_PERMISSIONS_USE_EXTERNAL_APPS_DESCRIPTION_CHANNEL;
         }
       })(),
     },
     USE_SOUNDBOARD: {
-      title: 'Use Soundboard',
+      title: text.USE_SOUNDBOARD,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return (
-              <>
-                {'Allows members to send sounds from server soundboard in these voice channels. '}
-                <Anchor href={SOUNDBOARD_ARTICLE_URL}>{'Learn more.'}</Anchor>
-              </>
-            );
+            return text.ROLE_PERMISSIONS_USE_SOUNDBOARD_DESCRIPTION_CATEGORY(SOUNDBOARD_ARTICLE_URL);
           default:
-            return (
-              <>
-                {'Allows members to send sounds from server soundboard in this voice channel.  '}
-                <Anchor href={SOUNDBOARD_ARTICLE_URL}>{'Learn more.'}</Anchor>
-              </>
-            );
+            return text.ROLE_PERMISSIONS_USE_SOUNDBOARD_DESCRIPTION_VOICE(SOUNDBOARD_ARTICLE_URL);
         }
       })(),
     },
     USE_EXTERNAL_SOUNDS: {
-      title: 'Use External Sounds',
-      description: "Allows members to use sounds from other servers, if they're a Discord Nitro member.",
+      title: text.USE_EXTERNAL_SOUNDS,
+      description: text.ROLE_PERMISSIONS_USE_EXTERNAL_SOUNDS_DESCRIPTION,
     },
     USE_VAD: {
-      title: 'Use Voice Activity',
+      title: text.USE_VAD,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to speak in these voice channels by simply talking. If this permission is disabled, members are required to use Push-to-talk. Good for controlling background noise or noisy members.';
+            return text.ROLE_PERMISSIONS_USE_VAD_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return 'Allow Speaker voices to be heard automatically when they start talking. If this permission is disabled, Speakers will be required to use Push to Talk.';
+            return text.ROLE_PERMISSIONS_USE_VAD_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to speak in this voice channel by simply talking. If this permission is disabled, members are required to use Push-to-talk. Good for controlling background noise or noisy members.';
+            return text.ROLE_PERMISSIONS_USE_VAD_DESCRIPTION_VOICE;
         }
       })(),
     },
     PRIORITY_SPEAKER: {
-      title: 'Priority Speaker',
+      title: text.PRIORITY_SPEAKER,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return (
-              <>
-                {
-                  'Allows members to be more easily heard in these voice channels. When activated, the volume of others without this permission will be automatically lowered. Priority Speaker is activated by using the '
-                }
-                <strong>
-                  <Anchor onClick={onPriorityKeybindClick}>{'Push to Talk (Priority)'}</Anchor>
-                </strong>
-                {' keybind.'}
-              </>
-            );
+            return text.ROLE_PERMISSIONS_PRIORITY_SPEAKER_DESCRIPTION_CATEGORY(onPriorityKeybindClick);
           default:
-            return (
-              <>
-                {
-                  'Allows members to be more easily heard in this voice channel. When activated, the volume of others without this permission will be automatically lowered. Priority Speaker is activated by using the '
-                }
-                <strong>
-                  <Anchor onClick={onPriorityKeybindClick}>{'Push to Talk (Priority)'}</Anchor>
-                </strong>
-                {' keybind.'}
-              </>
-            );
+            return text.ROLE_PERMISSIONS_PRIORITY_SPEAKER_DESCRIPTION_VOICE(onPriorityKeybindClick);
         }
       })(),
     },
     MUTE_MEMBERS: {
-      title: 'Mute Members',
+      title: text.MUTE_MEMBERS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to mute other members in these voice channels for everyone.';
+            return text.ROLE_PERMISSIONS_MUTE_MEMBERS_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return '(Required for Stage moderator) Allow members to add or remove Speakers.';
+            return text.ROLE_PERMISSIONS_MUTE_MEMBERS_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to mute other members in this voice channel for everyone.';
+            return text.ROLE_PERMISSIONS_MUTE_MEMBERS_DESCRIPTION_VOICE;
         }
       })(),
     },
     DEAFEN_MEMBERS: {
-      title: 'Deafen Members',
+      title: text.DEAFEN_MEMBERS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to deafen other members in these voice channels, which means they won’t be able to speak or hear others.';
+            return text.ROLE_PERMISSIONS_DEAFEN_MEMBERS_DESCRIPTION_CATEGORY;
           default:
-            return 'Allows members to deafen other members in this voice channel, which means they won’t be able to speak or hear others.';
+            return text.ROLE_PERMISSIONS_DEAFEN_MEMBERS_DESCRIPTION_VOICE;
         }
       })(),
     },
     MOVE_MEMBERS: {
-      title: 'Move Members',
+      title: text.MOVE_MEMBERS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to disconnect other members from these channels. They will also be able to move somebody into other channels that they have this permission in.';
+            return text.ROLE_PERMISSIONS_MOVE_MEMBERS_DESCRIPTION_CATEGORY;
           case 'GUILD_STAGE_VOICE':
-            return '(Required for Stage moderator) Allow members to force others to disconnect from this channel.';
+            return text.ROLE_PERMISSIONS_MOVE_MEMBERS_DESCRIPTION_STAGE;
           default:
-            return 'Allows members to disconnect other members from this channel. They will also be able to move somebody into other channels that they have this permission in.';
+            return text.ROLE_PERMISSIONS_MOVE_MEMBERS_DESCRIPTION_VOICE;
         }
       })(),
     },
     REQUEST_TO_SPEAK: {
-      title: 'Request to Speak',
+      title: text.REQUEST_TO_SPEAK,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allow requests to speak in these Stage channels. Stage moderators manually approve or deny each request.'
-          : 'Allow requests to speak in this Stage channel. Stage moderators manually approve or deny each request.',
+          ? text.ROLE_PERMISSIONS_REQUEST_TO_SPEAK_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_REQUEST_TO_SPEAK_DESCRIPTION_STAGE,
     },
     MANAGE_THREADS: {
-      title: threadsOnly ? 'Manage Posts' : type === 'GUILD_CATEGORY' ? 'Manage Threads and Posts' : 'Manage Threads',
+      title: threadsOnly
+        ? text.MANAGE_FORUM_POSTS
+        : type === 'GUILD_CATEGORY'
+          ? text.MANAGE_THREADS_AND_FORUM_POSTS
+          : text.MANAGE_THREADS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allows members to rename, delete, close, and turn on slow mode for threads and posts in these channels. They can also view private threads.';
+            return text.ROLE_PERMISSIONS_MANAGE_THREADS_AND_FORUMS_DESCRIPTION_CATEGORY;
           case 'GUILD_FORUM':
           case 'GUILD_MEDIA':
-            return 'Allows members to rename, delete, close, and turn on slow mode for posts in this channel.';
+            return text.ROLE_PERMISSIONS_MANAGE_THREADS_AND_FORUMS_DESCRIPTION_TEXT;
           default:
-            return 'Allows members to rename, delete, close, and turn on slow mode for threads in this channel. They can also view private threads.';
+            return text.ROLE_PERMISSIONS_MANAGE_THREADS_DESCRIPTION_TEXT;
         }
       })(),
     },
     CREATE_PUBLIC_THREADS: {
-      title: 'Create Public Threads',
+      title: text.CREATE_PUBLIC_THREADS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allow members to create threads that everyone in these channels can view.'
-          : 'Allow members to create threads that everyone in this channel can view.',
+          ? text.ROLE_PERMISSIONS_CREATE_PUBLIC_THREADS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_CREATE_PUBLIC_THREADS_DESCRIPTION_TEXT,
     },
     CREATE_PRIVATE_THREADS: {
-      title: 'Create Private Threads',
+      title: text.CREATE_PRIVATE_THREADS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allow members to create invite-only threads in these channels.'
-          : 'Allow members to create invite-only threads in this channel.',
+          ? text.ROLE_PERMISSIONS_CREATE_PRIVATE_THREADS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_CREATE_PRIVATE_THREADS_DESCRIPTION_TEXT,
     },
     SEND_MESSAGES_IN_THREADS: {
       title: threadsOnly
-        ? 'Send Messages in Posts'
+        ? text.SEND_MESSAGES_IN_FORUM_POSTS
         : type === 'GUILD_CATEGORY'
-          ? 'Send Messages in Threads and Posts'
-          : 'Send Messages in Threads',
+          ? text.SEND_MESSAGES_IN_THREADS_AND_FORUM_POSTS
+          : text.SEND_MESSAGES_IN_THREADS,
       description: (() => {
         switch (type) {
           case 'GUILD_CATEGORY':
-            return 'Allow members to send messages in threads and posts under these channels.';
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_IN_THREADS_AND_FORUM_POSTS_DESCRIPTION_CATEGORY;
           case 'GUILD_FORUM':
           case 'GUILD_MEDIA':
-            return 'Allow members to send messages in threads and posts under this channel.';
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_IN_THREADS_AND_FORUM_POSTS_DESCRIPTION_TEXT;
           default:
-            return 'Allow members to send messages in threads under this channel.';
+            return text.ROLE_PERMISSIONS_SEND_MESSAGES_IN_THREADS_DESCRIPTION_TEXT;
         }
       })(),
     },
     MANAGE_EVENTS: {
-      title: 'Manage Events',
+      title: text.MANAGE_EVENTS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to edit and cancel events in these channels.'
-          : 'Allows members to edit and cancel events in this channel.',
+          ? text.ROLE_PERMISSIONS_MANAGE_EVENTS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_MANAGE_EVENTS_DESCRIPTION_CHANNEL,
     },
     CREATE_EVENTS: {
-      title: 'Create Events',
+      title: text.CREATE_EVENTS,
       description:
         type === 'GUILD_CATEGORY'
-          ? 'Allows members to create events in these channels.'
-          : 'Allows members to create events in this channel.',
+          ? text.ROLE_PERMISSIONS_CREATE_EVENTS_DESCRIPTION_CATEGORY
+          : text.ROLE_PERMISSIONS_CREATE_EVENTS_DESCRIPTION_CHANNEL,
     },
     SET_VOICE_CHANNEL_STATUS: {
-      title: 'Set Voice Channel Status',
-      description: 'Allows members to create and edit voice channel status.',
+      title: text.VOICE_CHANNEL_STATUS_PERMISSION_TITLE,
+      description: text.VOICE_CHANNEL_STATUS_PERMISSION_DESCRIPTION,
     },
   };
 };
@@ -976,19 +878,14 @@ const makeSection = (
     })),
 });
 
-const automodDescription = (text: string, link: string, onSetUpAutomod?: () => void) =>
-  onSetUpAutomod != null ? (
-    <>
-      {text}
-      <Anchor onClick={onSetUpAutomod}>{link}</Anchor>
-    </>
-  ) : undefined;
-
-const getServerPermissionSections = (options: DiscordPermissionSectionsOptions): PermissionSection[] => {
+const getServerPermissionSections = (
+  text: PermissionsI18n,
+  options: DiscordPermissionSectionsOptions,
+): PermissionSection[] => {
   const { community = true, creatorMonetization = false } = options;
-  const texts = getServerPermissionTexts(options);
+  const texts = getServerPermissionTexts(text, options);
   return [
-    makeSection(texts, 'general', 'General Server Permissions', [
+    makeSection(texts, 'general', text.ROLE_PERMISSIONS_SECTION_GENERAL_GUILD, [
       'VIEW_CHANNEL',
       'MANAGE_CHANNELS',
       'MANAGE_ROLES',
@@ -1000,7 +897,7 @@ const getServerPermissionSections = (options: DiscordPermissionSectionsOptions):
       'MANAGE_WEBHOOKS',
       'MANAGE_GUILD',
     ]),
-    makeSection(texts, 'membership', 'Membership Permissions', [
+    makeSection(texts, 'membership', text.ROLE_PERMISSIONS_SECTION_MEMBERSHIP, [
       'CREATE_INSTANT_INVITE',
       'CHANGE_NICKNAME',
       'MANAGE_NICKNAMES',
@@ -1008,25 +905,26 @@ const getServerPermissionSections = (options: DiscordPermissionSectionsOptions):
       'BAN_MEMBERS',
       'MODERATE_MEMBERS',
     ]),
-    makeSection(texts, 'text', 'Text Channel Permissions', TEXT_CHANNEL_PERMISSIONS),
-    makeSection(texts, 'voice', 'Voice Channel Permissions', VOICE_CHANNEL_PERMISSIONS),
-    makeSection(texts, 'apps', 'Apps Permissions', [
+    makeSection(texts, 'text', text.ROLE_PERMISSIONS_SECTION_TEXT, TEXT_CHANNEL_PERMISSIONS),
+    makeSection(texts, 'voice', text.ROLE_PERMISSIONS_SECTION_VOICE, VOICE_CHANNEL_PERMISSIONS),
+    makeSection(texts, 'apps', text.ROLE_PERMISSIONS_SECTION_APPS, [
       'USE_APPLICATION_COMMANDS',
       'USE_EMBEDDED_ACTIVITIES',
       'USE_EXTERNAL_APPS',
     ]),
-    ...(community ? [makeSection(texts, 'stage', 'Stage Channel Permissions', ['REQUEST_TO_SPEAK'])] : []),
-    makeSection(texts, 'events', 'Events Permissions', ['CREATE_EVENTS', 'MANAGE_EVENTS']),
-    makeSection(texts, 'advanced', 'Advanced Permissions', ['ADMINISTRATOR']),
+    ...(community ? [makeSection(texts, 'stage', text.ROLE_PERMISSIONS_SECTION_STAGE, ['REQUEST_TO_SPEAK'])] : []),
+    makeSection(texts, 'events', text.ROLE_PERMISSIONS_SECTION_GUILD_EVENTS, ['CREATE_EVENTS', 'MANAGE_EVENTS']),
+    makeSection(texts, 'advanced', text.ROLE_PERMISSIONS_SECTION_ADVANCED, ['ADMINISTRATOR']),
   ];
 };
 
 const getChannelPermissionSections = (
+  text: PermissionsI18n,
   type: DiscordChannelType,
   options: DiscordPermissionSectionsOptions,
 ): PermissionSection[] => {
   const { community = true, stageVideo = true, onSetUpAutomod } = options;
-  const texts = getChannelPermissionTexts(type, options.everyone ?? false, options);
+  const texts = getChannelPermissionTexts(text, type, options.everyone ?? false, options);
   const general = (title: string, webhooks = true) =>
     makeSection(texts, 'general', title, [
       'VIEW_CHANNEL',
@@ -1034,8 +932,10 @@ const getChannelPermissionSections = (
       'MANAGE_ROLES',
       webhooks && 'MANAGE_WEBHOOKS',
     ]);
-  const membership = makeSection(texts, 'membership', 'Membership Permissions', ['CREATE_INSTANT_INVITE']);
-  const text = (title: string, privateThreads: boolean, createThreads: boolean, description?: ReactNode) =>
+  const membership = makeSection(texts, 'membership', text.ROLE_PERMISSIONS_SECTION_MEMBERSHIP, [
+    'CREATE_INSTANT_INVITE',
+  ]);
+  const textSection = (title: string, privateThreads: boolean, createThreads: boolean, description?: ReactNode) =>
     makeSection(
       texts,
       'text',
@@ -1047,45 +947,47 @@ const getChannelPermissionSections = (
       ),
       description,
     );
-  const voice = makeSection(texts, 'voice', 'Voice Channel Permissions', VOICE_CHANNEL_PERMISSIONS);
+  const voice = makeSection(texts, 'voice', text.ROLE_PERMISSIONS_SECTION_VOICE, VOICE_CHANNEL_PERMISSIONS);
   const voiceChat = makeSection(
     texts,
     'voice-chat',
-    'Voice Channel Chat Permissions',
+    text.ROLE_PERMISSIONS_SECTION_VOICE_CHAT,
     VOICE_CHANNEL_CHAT_PERMISSIONS,
-    automodDescription(
-      'Automated moderation makes monitoring text chat in voice channels easier. ',
-      'Enable AutoMod',
-      onSetUpAutomod,
-    ),
+    onSetUpAutomod && text.ROLE_PERMISSIONS_SECTION_VOICE_CHAT_DESCRIPTION(onSetUpAutomod),
   );
   const apps = (activities = true) =>
-    makeSection(texts, 'apps', 'Apps Permissions', [
+    makeSection(texts, 'apps', text.ROLE_PERMISSIONS_SECTION_APPS, [
       'USE_APPLICATION_COMMANDS',
       activities && 'USE_EMBEDDED_ACTIVITIES',
       'USE_EXTERNAL_APPS',
     ]);
-  const stage = makeSection(texts, 'stage', 'Stage Channel Permissions', ['REQUEST_TO_SPEAK', 'MENTION_EVERYONE']);
-  const events = makeSection(texts, 'events', 'Events Permissions', ['CREATE_EVENTS', 'MANAGE_EVENTS']);
+  const stage = makeSection(texts, 'stage', text.ROLE_PERMISSIONS_SECTION_STAGE, [
+    'REQUEST_TO_SPEAK',
+    'MENTION_EVERYONE',
+  ]);
+  const events = makeSection(texts, 'events', text.ROLE_PERMISSIONS_SECTION_GUILD_EVENTS, [
+    'CREATE_EVENTS',
+    'MANAGE_EVENTS',
+  ]);
 
   switch (type) {
     case 'GUILD_CATEGORY':
       return [
-        general('General Category Permissions'),
+        general(text.ROLE_PERMISSIONS_SECTION_GENERAL_CATEGORY),
         membership,
-        text('Text Channel Permissions', true, true),
+        textSection(text.ROLE_PERMISSIONS_SECTION_TEXT, true, true),
         voice,
         apps(),
         ...(community ? [stage] : []),
         events,
       ];
     case 'GUILD_VOICE':
-      return [general('General Channel Permissions'), membership, voice, voiceChat, events, apps()];
+      return [general(text.ROLE_PERMISSIONS_SECTION_GENERAL_CHANNEL), membership, voice, voiceChat, events, apps()];
     case 'GUILD_STAGE_VOICE':
       return [
-        general('General Channel Permissions', false),
+        general(text.ROLE_PERMISSIONS_SECTION_GENERAL_CHANNEL, false),
         membership,
-        makeSection(texts, 'voice', 'Voice Channel Permissions', [
+        makeSection(texts, 'voice', text.ROLE_PERMISSIONS_SECTION_VOICE, [
           'CONNECT',
           stageVideo && 'STREAM',
           'MUTE_MEMBERS',
@@ -1100,28 +1002,25 @@ const getChannelPermissionSections = (
     case 'GUILD_MEDIA': {
       const media = type === 'GUILD_MEDIA';
       return [
-        general('General Channel Permissions'),
+        general(text.ROLE_PERMISSIONS_SECTION_GENERAL_CHANNEL),
         membership,
-        text(
-          media ? 'Media Channel Permissions' : 'Forum Channel Permissions',
+        textSection(
+          media ? text.ROLE_PERMISSIONS_SECTION_MEDIA_CHANNEL : text.ROLE_PERMISSIONS_SECTION_FORUMS,
           false,
           false,
-          automodDescription(
-            media
-              ? 'Automated moderation makes monitoring media channels easier. '
-              : 'Automated moderation makes monitoring forums easier. ',
-            'Enable',
-            onSetUpAutomod,
-          ),
+          onSetUpAutomod &&
+            (media
+              ? text.ROLE_PERMISSIONS_SECTION_MEDIA_CHANNEL_DESCRIPTION
+              : text.ROLE_PERMISSIONS_SECTION_FORUMS_DESCRIPTION)(onSetUpAutomod),
         ),
         apps(),
       ];
     }
     default:
       return [
-        general('General Channel Permissions'),
+        general(text.ROLE_PERMISSIONS_SECTION_GENERAL_CHANNEL),
         membership,
-        text('Text Channel Permissions', type !== 'GUILD_ANNOUNCEMENT', true),
+        textSection(text.ROLE_PERMISSIONS_SECTION_TEXT, type !== 'GUILD_ANNOUNCEMENT', true),
         apps(),
       ];
   }
@@ -1131,11 +1030,14 @@ const getChannelPermissionSections = (
  * Discord's permissions, titles, descriptions and sections as the client lists them: a role's server
  * permissions, or with `channelType`, a channel's overwrites. Each permission's id is its flag name.
  */
-export const getDiscordPermissionSections = (options: DiscordPermissionSectionsOptions = {}): PermissionSection[] => {
+export const getDiscordPermissionSections = (
+  options: DiscordPermissionSectionsOptions = {},
+  text: PermissionsI18n = DEFAULT_PERMISSIONS_I18N,
+): PermissionSection[] => {
   const sections =
     options.channelType != null
-      ? getChannelPermissionSections(options.channelType, options)
-      : getServerPermissionSections(options);
+      ? getChannelPermissionSections(text, options.channelType, options)
+      : getServerPermissionSections(text, options);
   if (options.verified) return sections;
   return sections.map((section) => ({
     ...section,
@@ -1144,9 +1046,9 @@ export const getDiscordPermissionSections = (options: DiscordPermissionSectionsO
 };
 
 /** Every Discord permission with its server-settings title, description and section. */
-export const DISCORD_PERMISSIONS: readonly DiscordPermission[] = (() => {
-  const texts = getServerPermissionTexts({});
-  const sections = getServerPermissionSections({ creatorMonetization: true });
+export const getDiscordPermissions = (text: PermissionsI18n = DEFAULT_PERMISSIONS_I18N): DiscordPermission[] => {
+  const texts = getServerPermissionTexts(text, {});
+  const sections = getServerPermissionSections(text, { creatorMonetization: true });
   return (Object.keys(DiscordPermissionFlags) as DiscordPermissionName[]).map((name) => ({
     id: name,
     ...texts[name]!,
@@ -1155,4 +1057,4 @@ export const DISCORD_PERMISSIONS: readonly DiscordPermission[] = (() => {
     flag: DiscordPermissionFlags[name],
     elevated: ELEVATED.has(name),
   }));
-})();
+};

@@ -4,6 +4,7 @@ import { CheckmarkLargeIcon, SlashIcon, XSmallIcon } from '@discord-mana/icons';
 import { Clickable } from '../Clickable';
 import { Field, type FieldOwnProps } from '../Field';
 import { createFocusableElementFinder } from '../ListNavigator/utils';
+import { usePermissionsI18n } from './permissionsI18n';
 import type { PermissionOverwriteValue } from './types';
 import styles from './PermissionOverwriteToggle.module.css';
 
@@ -12,10 +13,10 @@ const Types = { DENY: 'deny', PASSTHROUGH: 'passthrough', ALLOW: 'allow' } as co
 const ORDER: PermissionOverwriteValue[] = [Types.DENY, Types.PASSTHROUGH, Types.ALLOW];
 
 const ITEMS = {
-  deny: { label: 'Deny', Icon: XSmallIcon, className: styles.deny },
-  passthrough: { label: 'Passthrough', Icon: SlashIcon, className: styles.passthrough },
-  allow: { label: 'Allow', Icon: CheckmarkLargeIcon, className: styles.allow },
-};
+  deny: { label: 'PERMISSION_OVERRIDE_DENY', Icon: XSmallIcon, className: styles.deny },
+  passthrough: { label: 'PERMISSION_OVERRIDE_PASSTHROUGH', Icon: SlashIcon, className: styles.passthrough },
+  allow: { label: 'PERMISSION_OVERRIDE_ALLOW', Icon: CheckmarkLargeIcon, className: styles.allow },
+} as const;
 
 // The client's horizontal radio group: arrow keys move focus between the options and wrap around.
 const useRadioGroup = ({ isDisabled = false, labelledBy }: { isDisabled?: boolean; labelledBy?: string }) => {
@@ -60,14 +61,16 @@ const PermissionOverwriteToggleItem = ({
   permissionName,
   onSelect,
 }: PermissionOverwriteToggleItemProps) => {
-  const { label, Icon, className } = ITEMS[type];
+  const i18n = usePermissionsI18n();
+  const { label: labelKey, Icon, className } = ITEMS[type];
+  const label = i18n[labelKey];
   return (
     <Clickable
       className={clsx(styles.item, className, { [styles.selected]: isSelected })}
       onClick={() => onSelect(type)}
       role="radio"
       tabIndex={isSelected ? 0 : -1}
-      aria-label={permissionName != null ? `${permissionName}, ${label}` : label}
+      aria-label={permissionName != null ? i18n.PERMISSION_OVERRIDE_ACTION_LABEL(permissionName, label) : label}
       aria-checked={isSelected}
     >
       <Icon color="currentColor" size="xs" />
