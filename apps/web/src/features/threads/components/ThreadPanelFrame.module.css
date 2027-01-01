@@ -33,6 +33,12 @@
   background: var(--background-gradient-app-frame, var(--background-base-lowest));
 }
 
+/* The same as the page under it. */
+.request {
+  border-color: transparent;
+  background: var(--background-gradient-app-frame, var(--background-base-lower));
+}
+
 .handle {
   position: absolute;
   inset-block: 0;

@@ -64,7 +64,7 @@ export const ThreadPanelFrame = ({ kind = 'thread', children }: ThreadPanelFrame
         />
       )}
 
-      <div className={styles.panel}>{children}</div>
+      <div className={clsx(styles.panel, kind === 'messageRequest' && styles.request)}>{children}</div>
     </div>
   );
 };

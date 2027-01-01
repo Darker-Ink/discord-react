@@ -38,7 +38,7 @@ export const RequestPreview = (preview: Preview) => {
     <Text
       className={clsx(styles.message, replacement && styles.replacement)}
       variant="body-sm/normal"
-      color={replacement ? 'text-muted' : 'none'}
+      color="text-muted"
     >
       {replacement
         ? intl.string(replacement)

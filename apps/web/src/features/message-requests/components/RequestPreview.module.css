@@ -10,3 +10,8 @@
 .replacement {
   font-style: italic;
 }
+
+/* Emojis are taller than the line and would push the text down. */
+.message img {
+  margin-block: -2px;
+}

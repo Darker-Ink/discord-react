@@ -1,8 +1,12 @@
+.start,
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-8);
+}
+
+.start {
   margin-top: var(--space-8);
 }
 

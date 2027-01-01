@@ -2,5 +2,12 @@
   display: flex;
   gap: var(--space-4);
   align-items: center;
+  box-sizing: border-box;
+  min-height: 25px;
   padding-top: var(--space-4);
+}
+
+/* The icons are a bit above the middle of the text. */
+.servers > :first-child {
+  align-self: flex-start;
 }

@@ -78,15 +78,17 @@ const StartActions = ({ channel, user }: { channel: Channel; user: User }) => {
 
 /** What the user can do with the other person, at the start of a DM. */
 export const RecipientActions = ({ channel, user }: { channel: Channel; user: User }) => (
-  <div className={styles.actions}>
+  <div className={styles.start}>
     <ProfileContexts guildId={null}>
       <MutualServers user={user} />
     </ProfileContexts>
 
-    {channel.is_message_request ? (
-      <RequestStartActions channel={channel} user={user} />
-    ) : (
-      <StartActions channel={channel} user={user} />
-    )}
+    <div className={styles.actions}>
+      {channel.is_message_request || channel.is_spam ? (
+        <RequestStartActions channel={channel} user={user} />
+      ) : (
+        <StartActions channel={channel} user={user} />
+      )}
+    </div>
   </div>
 );

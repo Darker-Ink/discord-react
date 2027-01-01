@@ -6,8 +6,8 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 export const useUnread = (channel: Channel, { messages }: History, viewerId: string) => {
   const readState = useClientStore('readStates', ({ readStates }) => readStates.get(channel.id));
 
-  // Nothing is new in threads that the user isn't in.
-  const isFollowed = !isThread(channel) || channel.member !== undefined;
+  // Nothing is new in threads that the user isn't in, and in conversations that they haven't accepted.
+  const isFollowed = isThread(channel) ? channel.member !== undefined : !channel.is_message_request && !channel.is_spam;
   const { markerId = null, lastReadId = null, unreadCount = 0, isEstimated = false } = (isFollowed && readState) || {};
 
   return useMemo(() => {

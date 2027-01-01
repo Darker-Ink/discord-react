@@ -13,7 +13,7 @@ export const useCanWave = (channel: Channel, { isLoaded, hasMoreBefore, hasMoreA
   const recipient = useUser(recipientId);
   const isRecipientBlocked = useClientStore('relationships', (state) => isBlocked(state, recipientId));
 
-  if (!recipient || recipient.bot || recipient.system || isRecipientBlocked) {
+  if (channel.is_message_request || !recipient || recipient.bot || recipient.system || isRecipientBlocked) {
     return false;
   }
 

@@ -1,4 +1,6 @@
+/* The text's least width is a part of the row's. */
 .row {
+  container-type: inline-size;
   position: relative;
   display: flex;
   align-items: center;
