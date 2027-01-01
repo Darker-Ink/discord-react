@@ -34,9 +34,9 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
     openFullProfile(user);
   };
 
-  const editStatus = () => {
+  const editStatus = (prompt?: string) => {
     onClose();
-    openCustomStatus();
+    openCustomStatus(prompt);
   };
 
   return (

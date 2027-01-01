@@ -5,20 +5,21 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 
-/** The servers with custom emojis that can be sent in the channel. Ones that can't aren't in it. */
-export const useUsableEmojis = (channel: Channel): EmojiPickerGuild[] => {
+/** The servers with custom emojis that can be sent in the channel, or without one, that can be in a status. */
+export const useUsableEmojis = (channel?: Channel): EmojiPickerGuild[] => {
   const user = useCurrentUser();
   const userId = user?.id ?? '';
   const guilds = useClientStore('guilds', (state): Guild[] => Object.values(state.guilds));
   const members = useClientStore('members', (state) => guilds.map(({ id }) => state.members[id]?.[userId]));
 
-  const permissions = usePermissions(channel.id);
-  const canUseExternal = isPrivateChannel(channel) || permissions.can(Permissions.UseExternalEmojis);
-  const guildId = channel.guild_id ?? null;
+  const permissions = usePermissions(channel?.id);
+  const canUseExternal = !channel || isPrivateChannel(channel) || permissions.can(Permissions.UseExternalEmojis);
+  const use = channel ? 'message' : 'status';
+  const guildId = channel?.guild_id ?? null;
 
   return useMemo(() => {
     return guilds.map(({ id, name, icon, emojis }, index) => {
-      const place = { guildId, user, member: members[index], canUseExternal };
+      const place = { guildId, user, member: members[index], canUseExternal, use } as const;
 
       return {
         id,
@@ -32,5 +33,5 @@ export const useUsableEmojis = (channel: Channel): EmojiPickerGuild[] => {
         }),
       };
     });
-  }, [guilds, members, user, guildId, canUseExternal]);
+  }, [guilds, members, user, guildId, canUseExternal, use]);
 };

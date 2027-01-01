@@ -9,8 +9,11 @@ import { useUsableEmojis } from './useUsableEmojis';
 
 const MAX_FREQUENT = 42;
 
-/** Give it to an `EmojiPicker`, or to a `ChannelTextArea` as `emojiPickerProps`. */
-export const useEmojiPicker = (channel: Channel, kind: 'emoji' | 'reaction' = 'emoji') => {
+/**
+ * Give it to an `EmojiPicker`, or to a `ChannelTextArea` as `emojiPickerProps`. Without a channel it's for the user's
+ * status.
+ */
+export const useEmojiPicker = (channel?: Channel, kind: 'emoji' | 'reaction' = 'emoji') => {
   const guilds = useUsableEmojis(channel);
   const skinTone = useClientStore('userSettings', ({ settings }) => getUserSetting(settings, 'skinTone'));
 

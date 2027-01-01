@@ -1,1 +1,5 @@
-{}
+{
+  "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "A profile card with your avatar, username and a thought bubble displaying your status: {emoji} {text}",
+  "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Example showing a profile card with your avatar, username and a status bubble displaying: {placeholder}",
+  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "What’s on your mind?"
+}

@@ -1,0 +1,57 @@
+.group {
+  margin-bottom: var(--space-20);
+}
+
+.field {
+  position: relative;
+  margin-top: var(--space-4);
+  line-height: 0;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding-block: var(--space-12);
+  padding-inline: 48px 36px;
+  border: 1px solid var(--input-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-background-default);
+  color: var(--text-default);
+  font-size: 16px;
+  resize: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.input:focus {
+  border-color: var(--text-link);
+}
+
+.input::placeholder {
+  overflow: hidden;
+  color: var(--input-placeholder-text-default);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.clear {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.clear:hover,
+.clear:focus {
+  opacity: 1;
+}

@@ -103,6 +103,23 @@ export const useVariableSelect = <T,>({
   serialize,
 });
 
+export interface UseSingleSelectOptions<T> {
+  value: T;
+  onChange: (value: T) => void;
+  serialize?: (value: T) => string;
+}
+
+/** State props for a `PopoutSelect` that always has one value. */
+export const useSingleSelect = <T,>({
+  value,
+  onChange,
+  serialize = (item: T) => String(item),
+}: UseSingleSelectOptions<T>): PopoutSelectStateProps<T> => ({
+  select: onChange,
+  isSelected: (item: T) => item === value,
+  serialize,
+});
+
 export type PopoutSelectSize = 'sm' | 'md';
 
 export type PopoutSelectVariant = 'filled' | 'text-only';
@@ -181,6 +198,7 @@ interface SelectOptionRowProps<T> {
   preventCloseOnSelect?: boolean;
   serialize: (value: T) => string;
   omitId?: boolean;
+  isFocused?: boolean;
 }
 
 const SelectOptionRow = <T,>({
@@ -193,12 +211,16 @@ const SelectOptionRow = <T,>({
   preventCloseOnSelect,
   serialize,
   omitId = false,
+  isFocused = false,
 }: SelectOptionRowProps<T>) => {
   const itemProps = useListItem(serialize(value));
   return (
     <Clickable
       focusProps={{ enabled: false }}
-      className={clsx(styles.option, className, { [styles.optionDisabled]: isDisabled })}
+      className={clsx(styles.option, className, {
+        [styles.optionDisabled]: isDisabled,
+        [styles.focused]: isFocused,
+      })}
       onClick={() => !isDisabled && onSelect(value, preventCloseOnSelect)}
       {...itemProps}
       id={omitId ? undefined : itemProps['data-list-item-id']}
@@ -239,6 +261,8 @@ interface SelectPopoutProps<T, O extends PopoutSelectOption<T>> {
   buttonRef: { current: HTMLElement | null };
   updatePosition: () => void;
   popoutPosition?: string | null;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
 }
 
 const SelectPopout = <T, O extends PopoutSelectOption<T>>({
@@ -257,6 +281,8 @@ const SelectPopout = <T, O extends PopoutSelectOption<T>>({
   buttonRef,
   updatePosition,
   popoutPosition,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
 }: SelectPopoutProps<T, O>) => {
   const [maxHeight, setMaxHeight] = useState(0);
   const measurementRef = useRef<HTMLDivElement>(null);
@@ -305,10 +331,11 @@ const SelectPopout = <T, O extends PopoutSelectOption<T>>({
           className={optionClassName}
           isDisabled={option.disabled}
           preventCloseOnSelect={option.preventCloseOnSelect}
+          isFocused={focusedItem != null && serialize(option.value) === focusedItem}
           serialize={serialize}
         />
       )),
-    [handleSelect, isSelected, optionClassName, options, renderOptionLabel, serialize],
+    [focusedItem, handleSelect, isSelected, optionClassName, options, renderOptionLabel, serialize],
   );
   // An invisible copy of the first rows sizes the list to `maxVisibleItems`.
   const measuredRows = useMemo(
@@ -355,6 +382,8 @@ const SelectPopout = <T, O extends PopoutSelectOption<T>>({
                 onKeyDown(event);
               }}
               aria-activedescendant={focusedItem != null ? makeListItemId(listId, focusedItem) : undefined}
+              aria-label={ariaLabelledBy == null ? ariaLabel : undefined}
+              aria-labelledby={ariaLabelledBy}
               role="listbox"
             >
               {rows}
@@ -477,6 +506,8 @@ export const PopoutSelect = <T, O extends PopoutSelectOption<T>>({
           optionClassName={optionClassName}
           updatePosition={updatePosition}
           popoutPosition={position}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
         />
       )}
       position={popoutPosition}

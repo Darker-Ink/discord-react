@@ -1,5 +1,7 @@
+import { intl, t } from '@discord-react/intl';
 import {
   CustomStatusBubble,
+  ProfileEffects,
   USER_PROFILE_SPECS,
   UserBanner,
   UserProfileAvatar,
@@ -41,40 +43,49 @@ export const StatusPreview = ({
   placeholder,
   hasEntered,
 }: StatusPreviewProps) => {
-  const { displayProfile, displayName } = useUserProfileData(user, null, { profile });
+  const { displayProfile, displayName, profileEffect } = useUserProfileData(user, null, { profile });
   const assets = useProfileAssets();
 
   const avatarSrc = assets.profileAvatarURL({ user, canAnimate: false, size: AVATAR_SIZE });
-  const isEmpty = !text && !emoji;
+
+  const label =
+    text || emoji
+      ? intl.formatToPlainString(t.CUSTOM_STATUS_PREVIEW_A11Y_LABEL, { emoji: emoji?.name ?? '', text })
+      : intl.formatToPlainString(t.CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL, { placeholder });
 
   return (
-    <div inert role="img" aria-label="Preview of your profile with the status" className={styles.preview}>
+    <div role="img" aria-label={label} className={styles.preview}>
       <UserProfileThemeContainer
         userId={user.id}
         displayProfile={displayProfile}
         avatarSrc={avatarSrc}
         themeType={THEME_TYPE}
       >
-        <header className={styles.header}>
+        <header>
           <UserBanner userId={user.id} displayProfile={displayProfile} avatarSrc={avatarSrc} themeType={THEME_TYPE} />
 
-          <UserProfileAvatar
-            user={user}
-            displayProfile={displayProfile}
-            avatarSize={AVATAR_SIZE}
-            previewStatus={onlineStatus}
-          />
+          <div inert>
+            <UserProfileAvatar
+              user={user}
+              displayProfile={displayProfile}
+              avatarSize={AVATAR_SIZE}
+              previewStatus={onlineStatus}
+            />
+          </div>
 
           <CustomStatusBubble
             emoji={emoji}
-            text={isEmpty ? placeholder : text || null}
-            statusLabel="Your custom status"
+            text={text || null}
+            placeholder={{ text: placeholder, label: `${intl.string(t.EXAMPLE)}: ${placeholder}` }}
+            statusLabel={intl.string(t.CUSTOM_STATUS_YOUR_CUSTOM_STATUS_A11Y_LABEL)}
             themeType={THEME_TYPE}
             hasEntered={hasEntered}
           />
         </header>
 
-        <div className={styles.names}>
+        <ProfileEffects profileEffect={profileEffect} />
+
+        <div inert className={styles.names}>
           <UserProfileUsernameSection
             user={user}
             displayName={displayName}

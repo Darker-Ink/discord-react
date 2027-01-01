@@ -16,8 +16,10 @@ export type EmojiPickerOptions = Pick<
   | 'guilds'
   | 'frequentlyUsedEmojis'
   | 'showOnlyUnicode'
+  | 'diversitySurrogate'
   | 'defaultDiversitySurrogate'
   | 'onDiversitySurrogateChange'
+  | 'onAddEmoji'
 >;
 
 export interface EmojiPopoutProps

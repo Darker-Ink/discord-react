@@ -1,0 +1,23 @@
+/* Puts the text in line with the field above. */
+.container {
+  width: fit-content;
+  margin-inline-start: calc(-1 * var(--space-12));
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 200px;
+}
+
+.option:has(> .title) {
+  color: var(--text-muted);
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Keeps room for the check mark of the chosen one. */
+.label:only-child {
+  padding-inline-end: 28px;
+}

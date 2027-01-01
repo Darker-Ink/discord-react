@@ -285,6 +285,8 @@ export const EmojiButton = ({
   'aria-label': ariaLabel,
   'aria-controls': ariaControls,
   focusProps = { offset: { top: 4, bottom: 4, left: -4, right: -4 } },
+  spriteSize = 18,
+  children,
 }: {
   ref?: Ref<HTMLElement>;
   className?: string;
@@ -293,6 +295,9 @@ export const EmojiButton = ({
   onMouseDown?: () => void;
   'aria-label'?: string;
   'aria-controls'?: string;
+  spriteSize?: number;
+  /** Shown in place of the face, like the emoji that was picked. */
+  children?: ReactNode;
   focusProps?: ComponentProps<typeof Clickable>['focusProps'];
 }) => {
   const text = useChatInputI18n();
@@ -307,7 +312,7 @@ export const EmojiButton = ({
   }, [highlighted]);
   const { value } = useSpring({ value: highlighted ? 1 : 0, config: { tension: 800, friction: 24 } });
   const spriteStyle = {
-    '--custom-emoji-sprite-size': '18px',
+    '--custom-emoji-sprite-size': `${spriteSize}px`,
     '--custom-emoji-sprite-row': Math.floor(sprite / 20),
     '--custom-emoji-sprite-col': sprite % 20,
   } as React.CSSProperties;
@@ -326,28 +331,30 @@ export const EmojiButton = ({
       tabIndex={0}
       focusProps={focusProps}
     >
-      <animated.div
-        className={emojiStyles.spriteContainer}
-        style={{ ...spriteStyle, transform: value.to([0, 1], [1, 1.14]).to((scale) => `scale(${scale})`) }}
-      >
-        <div
-          className={clsx(
-            emojiStyles.sprite,
-            emojiStyles.spriteColored,
-            highlighted ? emojiStyles.active : emojiStyles.inactive,
-          )}
-        />
-        <div
-          className={clsx(
-            emojiStyles.sprite,
-            emojiStyles.spriteGreyscale,
-            highlighted ? emojiStyles.inactive : emojiStyles.active,
-            {
-              [emojiStyles.reducedMotion]: reducedMotion,
-            },
-          )}
-        />
-      </animated.div>
+      {children ?? (
+        <animated.div
+          className={emojiStyles.spriteContainer}
+          style={{ ...spriteStyle, transform: value.to([0, 1], [1, 1.14]).to((scale) => `scale(${scale})`) }}
+        >
+          <div
+            className={clsx(
+              emojiStyles.sprite,
+              emojiStyles.spriteColored,
+              highlighted ? emojiStyles.active : emojiStyles.inactive,
+            )}
+          />
+          <div
+            className={clsx(
+              emojiStyles.sprite,
+              emojiStyles.spriteGreyscale,
+              highlighted ? emojiStyles.inactive : emojiStyles.active,
+              {
+                [emojiStyles.reducedMotion]: reducedMotion,
+              },
+            )}
+          />
+        </animated.div>
+      )}
     </Clickable>
   );
 };

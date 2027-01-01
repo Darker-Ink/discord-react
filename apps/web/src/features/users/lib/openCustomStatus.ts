@@ -25,8 +25,8 @@ const getCurrentStatus = (): CustomStatus | undefined => {
   };
 };
 
-/** Lets the user write what they're up to. */
-export const openCustomStatus = () => {
+/** Lets the user write what they're up to, with an idea for it if there is one. */
+export const openCustomStatus = (prompt?: string) => {
   const user = client.stores.currentUser.getState().user;
 
   if (!user) {
@@ -37,6 +37,7 @@ export const openCustomStatus = () => {
     user: user as APIProfileUser,
     onlineStatus: client.stores.ownPresence.getState().status as StatusType,
     current: getCurrentStatus(),
+    prompt,
     onSave: (next) => client.settings.setCustomStatus(next),
   });
 };

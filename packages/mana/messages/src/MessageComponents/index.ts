@@ -59,6 +59,7 @@ export {
   type EmojiURLOptions,
   type MessageResolvers,
 } from './resolvers';
+export { PopoutSelect, useSingleSelect, type PopoutSelectOption } from './PopoutSelect';
 export {
   PopoutSearchableSelect,
   type PopoutSearchableSelectProps,

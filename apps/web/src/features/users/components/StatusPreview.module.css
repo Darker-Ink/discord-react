@@ -3,11 +3,6 @@
   margin: var(--space-8) auto 36px;
 }
 
-.header {
-  position: relative;
-  min-height: calc(var(--custom-user-profile-banner-height) + 35px);
-}
-
 .names {
   padding: var(--space-8) var(--space-16) var(--space-16);
 }

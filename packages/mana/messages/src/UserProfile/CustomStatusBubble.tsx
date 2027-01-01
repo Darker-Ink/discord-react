@@ -63,6 +63,8 @@ const getLayoutHeight = (element: HTMLElement) => parseFloat(getComputedStyle(el
 export interface CustomStatusBubbleProps {
   emoji: APIActivityEmoji | null;
   text: string | null;
+  /** Shown while there's no status, when it's a preview. */
+  placeholder?: { text: string; label: string };
   /** The bubble's group label ("{name}'s custom status"). */
   statusLabel: string;
   themeType: UserProfileThemeType;
@@ -87,6 +89,7 @@ export interface CustomStatusBubbleProps {
 export const CustomStatusBubble = ({
   emoji,
   text,
+  placeholder,
   statusLabel,
   themeType,
   animate = false,
@@ -155,7 +158,7 @@ export const CustomStatusBubble = ({
   }, [api, collapsed, collapsedMax, clampHeight]);
   useLayoutEffect(() => {
     if (hasEntered) measure();
-  }, [hasEntered, text, emoji, measure]);
+  }, [hasEntered, text, emoji, placeholder?.text, measure]);
   useEffect(() => {
     if (!hasEntered || clampedRef.current == null || unclampedRef.current == null) return;
     const observer = new ResizeObserver(() => measure());
@@ -168,6 +171,15 @@ export const CustomStatusBubble = ({
     text != null && text !== '' ? (
       <Text variant="body-sm/normal" className={styles.statusText}>
         {text}
+      </Text>
+    ) : placeholder != null && emoji == null ? (
+      <Text
+        variant="body-sm/normal"
+        color="text-muted"
+        aria-label={placeholder.label}
+        className={clsx(styles.statusText, styles.italicPrompt)}
+      >
+        {placeholder.text}
       </Text>
     ) : null;
   const toggleLabel = expanded ? i18n.COLLAPSE_CUSTOM_STATUS : i18n.EXPAND_CUSTOM_STATUS;

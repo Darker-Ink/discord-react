@@ -36,7 +36,7 @@ export const useProfileActions = (): UserProfileActions => {
       onUnblock: (user) => void unblockUser(user),
       onUpdateNote: ({ id }, note) => client.users.setNote(id, note).catch(() => undefined),
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
-      onEditCustomStatus: openCustomStatus,
+      onEditCustomStatus: () => openCustomStatus(),
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
       onSendMessage: ({ id }) => void openConversation(id),
       onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),

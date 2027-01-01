@@ -1,21 +1,18 @@
-import { useState } from 'react';
+import { intl, t } from '@discord-react/intl';
 import {
-  EmojiIntention,
+  Modal,
   ModalTransitionState,
-  TextInput,
   type APIProfileUser,
   type APIUserProfile,
   type ModalRenderProps,
   type StatusType,
 } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { useState } from 'react';
 import { findOption, getExpiry } from '@/features/users/lib/clearAfter';
-import { MAX_STATUS_LENGTH, type CustomStatus } from '@/features/users/lib/customStatus';
-import { EmojiButton } from '@/shared/components/EmojiButton';
-import { ClearAfterMenu } from './ClearAfterMenu';
+import type { CustomStatus } from '@/features/users/lib/customStatus';
+import { ClearAfterSelect } from './ClearAfterSelect';
+import { StatusField } from './StatusField';
 import { StatusPreview } from './StatusPreview';
-
-const PLACEHOLDER = "What's on your mind?";
 
 interface CustomStatusModalProps extends ModalRenderProps {
   user: APIProfileUser;
@@ -25,8 +22,11 @@ interface CustomStatusModalProps extends ModalRenderProps {
   /** The status that's set now. */
   current?: CustomStatus;
 
+  /** An idea for what to write, in place of the usual question. */
+  prompt?: string;
+
   /** Saves it in `custom_status` of the user's settings. Null removes it. */
-  onSave: (status: CustomStatus | null) => unknown;
+  onSave: (status: CustomStatus | null) => void;
 }
 
 export const CustomStatusModal = ({
@@ -34,6 +34,7 @@ export const CustomStatusModal = ({
   profile,
   onlineStatus = 'online',
   current,
+  prompt = intl.string(t.CUSTOM_STATUS_WHATS_ON_YOUR_MIND),
   onSave,
   ...props
 }: CustomStatusModalProps) => {
@@ -41,25 +42,19 @@ export const CustomStatusModal = ({
   const [emoji, setEmoji] = useState(current?.emoji ?? null);
   const [clearAfter, setClearAfter] = useState(() => findOption(current?.expiresAt));
 
-  const clear = () => {
-    setText('');
-    setEmoji(null);
-  };
-
   const save = () => {
     const trimmed = text.trim();
 
-    return onSave(trimmed || emoji ? { text: trimmed, emoji, expiresAt: getExpiry(clearAfter) } : null);
+    onSave(trimmed || emoji ? { text: trimmed, emoji, expiresAt: getExpiry(clearAfter) } : null);
+    props.onClose();
   };
 
   return (
-    <FormModal
+    <Modal
       {...props}
-      title="Set your status"
-      cancelText={null}
-      submitText="Save"
-      actionBarInput={<ClearAfterMenu value={clearAfter} onChange={setClearAfter} />}
-      onSubmit={save}
+      title={intl.string(t.CUSTOM_STATUS_SET_YOUR_STATUS)}
+      actionBarInput={<ClearAfterSelect value={clearAfter} onChange={setClearAfter} />}
+      actions={[{ text: intl.string(t.SAVE), variant: 'primary', onClick: save }]}
     >
       <StatusPreview
         user={user}
@@ -67,33 +62,18 @@ export const CustomStatusModal = ({
         onlineStatus={onlineStatus}
         text={text}
         emoji={emoji}
-        placeholder={PLACEHOLDER}
+        placeholder={prompt}
         hasEntered={props.transitionState === ModalTransitionState.ENTERED}
       />
 
-      <TextInput
-        autoFocus
-        fullWidth
-        label="Status"
-        placeholder={PLACEHOLDER}
-        maxLength={MAX_STATUS_LENGTH}
-        value={text}
-        onChange={setText}
-        leading={{
-          button: (
-            <EmojiButton
-              emoji={emoji ?? undefined}
-              pickerIntention={EmojiIntention.STATUS}
-              position="left"
-              align="top"
-              aria-label={emoji ? `Status emoji: ${emoji.name}` : 'Status emoji: not set'}
-              onSelect={({ id, name, animated }) => setEmoji({ id, name, animated })}
-            />
-          ),
-        }}
-        clearable={{ show: text !== '' || emoji !== null }}
-        onClear={clear}
+      <StatusField
+        text={text}
+        emoji={emoji}
+        placeholder={prompt}
+        onChangeText={setText}
+        onChangeEmoji={setEmoji}
+        onSubmit={save}
       />
-    </FormModal>
+    </Modal>
   );
 };

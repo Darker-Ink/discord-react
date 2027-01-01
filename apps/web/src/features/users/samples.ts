@@ -1,6 +1,7 @@
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { sampleReportMenu, startSampleAt } from './lib/report/sampleReportMenu';
 import { acceptStranger } from './lib/relationships';
+import type { CustomStatus } from './lib/customStatus';
 import { userModals } from './modals';
 
 const { me, nelly, phibi, cap, graggle } = sampleUsers;
@@ -37,6 +38,12 @@ const openSampleProfile = (props: Partial<Parameters<typeof userModals.profile.o
   });
 };
 
+const soup = { id: null, name: '🍲', animated: false };
+
+const openSampleStatus = (current: CustomStatus) => {
+  return userModals.customStatus.open({ user: me, current, onSave: log });
+};
+
 export const samples: ModalSamples = {
   title: 'People',
   modals: {
@@ -49,14 +56,11 @@ export const samples: ModalSamples = {
     'Profile without a bio': () => openSampleProfile({ profile: { user: nelly }, mutualFriends: [], mutualGuilds: [] }),
 
     'Set status': () => userModals.customStatus.open({ user: me, onSave: log }),
+    'Edit status': () => openSampleStatus({ text: 'Making soup', emoji: soup, expiresAt: null }),
+    'Status with an emoji': () => openSampleStatus({ text: '', emoji: soup, expiresAt: null }),
 
-    'Edit status': () => {
-      return userModals.customStatus.open({
-        user: me,
-        onlineStatus: 'dnd',
-        current: { text: 'Making soup', emoji: { id: null, name: '🍲', animated: false }, expiresAt: null },
-        onSave: log,
-      });
+    'Status that ends soon': () => {
+      return openSampleStatus({ text: 'Making soup', emoji: null, expiresAt: Date.now() + 40 * 60 * 1000 });
     },
 
     'Change nickname': () => {

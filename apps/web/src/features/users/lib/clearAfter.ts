@@ -1,70 +1,81 @@
+import { intl, t } from '@discord-react/intl';
+
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 
-const formatClock = (time: number) => new Date(time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-
-const isToday = (time: number) => new Date(time).toDateString() === new Date().toDateString();
-
-export interface ClearAfterOption {
-  id: string;
-  label: string;
-
-  /** Null keeps the status. */
-  duration: number | null;
-}
-
-export const DEFAULT_CLEAR_AFTER: ClearAfterOption = { id: '24-hours', label: '24 hours', duration: 24 * HOUR };
-
-const DONT_CLEAR: ClearAfterOption = { id: 'never', label: "Don't clear", duration: null };
+/** In milliseconds. `day` lasts until the same time tomorrow, and `never` keeps the status. */
+export type ClearAfter = number | 'day' | 'never';
 
 /** From the longest to the shortest. */
-export const CLEAR_AFTER_OPTIONS: ClearAfterOption[] = [
-  DEFAULT_CLEAR_AFTER,
-  { id: '4-hours', label: '4 hours', duration: 4 * HOUR },
-  { id: '1-hour', label: '1 hour', duration: HOUR },
-  { id: '30-minutes', label: '30 minutes', duration: 30 * MINUTE },
-  DONT_CLEAR,
-];
+export const CLEAR_AFTER_OPTIONS: ClearAfter[] = ['day', 4 * HOUR, HOUR, 30 * MINUTE, 'never'];
 
-export const getExpiry = ({ duration }: ClearAfterOption) => (duration === null ? null : Date.now() + duration);
+const isSameDay = (time: number, other: number) => new Date(time).toDateString() === new Date(other).toDateString();
+
+const formatTime = (time: number) => intl.data.formatTime(time, { format: 'short' });
+
+export const getExpiry = (option: ClearAfter) => {
+  if (option === 'never') {
+    return null;
+  }
+
+  if (option !== 'day') {
+    return Date.now() + option;
+  }
+
+  const tomorrow = new Date();
+
+  return tomorrow.setDate(tomorrow.getDate() + 1);
+};
+
+const describeDuration = (option: number) => {
+  return option < HOUR
+    ? intl.formatToPlainString(t.CUSTOM_STATUS_MINUTES, { minutes: option / MINUTE })
+    : intl.formatToPlainString(t.CUSTOM_STATUS_HOURS, { hours: option / HOUR });
+};
 
 /** "4 hours (8:30 PM)" */
-export const describeOption = (option: ClearAfterOption) => {
+export const describeOption = (option: ClearAfter) => {
   const expiresAt = getExpiry(option);
 
   if (expiresAt === null) {
-    return option.label;
+    return intl.string(t.CUSTOM_STATUS_DONT_CLEAR);
   }
 
-  const clock = formatClock(expiresAt);
+  const time = formatTime(expiresAt);
 
-  return `${option.label} (${isToday(expiresAt) ? clock : `tomorrow at ${clock}`})`;
+  const when = isSameDay(expiresAt, Date.now())
+    ? time
+    : intl.formatToPlainString(t.CUSTOM_STATUS_CLEAR_AFTER_TOMORROW_AT_TIME, { time });
+
+  return `${describeDuration(option === 'day' ? 24 * HOUR : Number(option))} (${when})`;
 };
 
 /** "Clear at 8:30 PM" */
-export const describeExpiry = (option: ClearAfterOption) => {
+export const describeExpiry = (option: ClearAfter) => {
   const expiresAt = getExpiry(option);
 
   if (expiresAt === null) {
-    return option.label;
+    return intl.string(t.CUSTOM_STATUS_DONT_CLEAR);
   }
 
-  return `Clear ${isToday(expiresAt) ? '' : 'tomorrow '}at ${formatClock(expiresAt)}`;
+  const time = formatTime(expiresAt);
+
+  return isSameDay(expiresAt, Date.now())
+    ? intl.formatToPlainString(t.CUSTOM_STATUS_CLEAR_AT_TIME, { time })
+    : intl.formatToPlainString(t.CUSTOM_STATUS_CLEAR_TOMORROW_AT_TIME, { time });
 };
 
-/** The option closest to what's left of the status that's set now. */
-export const findOption = (expiresAt: number | null | undefined) => {
+/** The shortest option that lasts as long as what's left of the status that's set now. */
+export const findOption = (expiresAt: number | null | undefined): ClearAfter => {
   if (expiresAt === null) {
-    return DONT_CLEAR;
+    return 'never';
   }
 
-  const timeLeft = (expiresAt ?? 0) - Date.now();
-
-  if (timeLeft <= 0) {
-    return DEFAULT_CLEAR_AFTER;
+  if (expiresAt === undefined || !isSameDay(expiresAt, Date.now())) {
+    return 'day';
   }
 
-  return (
-    CLEAR_AFTER_OPTIONS.findLast(({ duration }) => duration !== null && timeLeft <= duration) ?? DEFAULT_CLEAR_AFTER
-  );
+  const timeLeft = expiresAt - Date.now();
+
+  return CLEAR_AFTER_OPTIONS.findLast((option) => typeof option === 'number' && timeLeft <= option) ?? 'day';
 };
