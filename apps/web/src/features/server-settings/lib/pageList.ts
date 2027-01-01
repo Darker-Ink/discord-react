@@ -71,7 +71,6 @@ export const SERVER_PAGES = {
   },
 
   safety: { label: t.SAFETY_SETUP, icon: ShieldUserIcon, needs: MANAGE },
-  'audit-log': { label: t.GUILD_SETTINGS_LABEL_AUDIT_LOG, icon: ClipboardListIcon, needs: [Permissions.ViewAuditLog] },
   bans: { label: t.BANS, icon: DenyIcon, needs: [Permissions.BanMembers, Permissions.ViewAuditLog] },
 
   // Part of the safety page of a community.
@@ -105,6 +104,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'soundboard',
   'roles',
   'invites',
+  'bans',
 ]);
 
 export const isPageBuilt = (key: ServerPageKey) => BUILT.has(key);

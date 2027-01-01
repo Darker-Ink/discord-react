@@ -1,5 +1,9 @@
 {
   "ADD_EMOJI": "Dodaj emoji",
+  "BANS_HEADER_NEW": "Popis zabranjenih na serveru",
+  "BANS_HINT": "Izvorno postavljeno, banovi su po računu i IP adresi.\nKorisnik može zaobići ban IP adrese koristeći proxy.\nZaobilaženje banova se može jako otežati uključivanjem potvrde broja mobitela u [Postavljanje sigurnosti](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Nisi nikoga banao/la... ali ako i kada moraš, ne oklijevaj!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Pretraži banove prema ID-ju korisnika ili korisničkom imenu",
   "BAN_MEMBERS": "Bananje članova",
   "CLIPS_CROP_END": "Oreži kraj",
   "CLIPS_CROP_START": "Oreži početak",
@@ -225,6 +229,7 @@
   "NEVERMIND": "Zanemari",
   "NOT_AVAILABLE": "nema",
   "NO_AFK_CHANNEL": "Nema kanala za neaktivnost",
+  "NO_BANS": "Nema banova",
   "NO_INSTANT_INVITE": "Nema pozivnice",
   "NO_SYSTEM_CHANNEL": "Nema sistemskih poruka",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Imaš napredno postavljanje servera? Omogući ovaj način rada ako želiš postići da novi korisnik treba odgovoriti na pitanja kao preduvjet za pristup zadanim kanalima.",

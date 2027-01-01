@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Adaugă un emoji",
   "AKA": "Zis(ă) și",
+  "BANS_HEADER_NEW": "Lista interdicțiilor pe server",
+  "BANS_HINT": "Interzicerile sunt în mod implicit legate de cont și IP.\nUn utilizator poate ocoli o interzicere IP prin folosirea unui proxy.\nOcolirea interzicerilor poate fi făcută foarte dificilă prin activarea verificării cu telefonul în [Configurare siguranță](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Nu ai interzis accesul nimănui... \nînsă atunci când va trebui, nu ezita!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Caută interdicții după ID sau nume utilizator",
   "BAN_MEMBERS": "Interzice accesul membrilor",
   "CLIPS_CROP_END": "Sfârșitul decupajului",
   "CLIPS_CROP_START": "Începutul decupajului",
@@ -227,6 +231,7 @@
   "MODERATION": "Moderare",
   "NEVERMIND": "Mai bine lasă",
   "NO_AFK_CHANNEL": "Niciun canal de inactivitate",
+  "NO_BANS": "Nicio interzicere",
   "NO_INSTANT_INVITE": "Nicio invitație",
   "NO_SYSTEM_CHANNEL": "Fără mesaje de sistem",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Ai o configurare avansată de server? Activează acest mod pentru a îndeplini cerințele prin intermediul canalelor implicite și al întrebărilor.",

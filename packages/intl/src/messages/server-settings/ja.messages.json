@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "絵文字を追加",
   "ADMINISTRATOR": "管理者",
+  "BANS_HEADER_NEW": "サーバーのBANリスト",
+  "BANS_HINT": "BANは通常、アカウントとIPアドレスに対して行われます。\nユーザーは、プロキシを使用してIPアドレスのBANを回避することができます。\n[安全設定](onModerationClick)で電話認証を有効化すると、BAN回避が非常に困難になります。",
+  "BANS_NO_USERS_BANNED": "あなたは誰もBANしていないようです...\nしかし必要になった時はためらいなく行いましょう。",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "ユーザーIDまたはユーザー名でBANを検索",
   "BAN_MEMBERS": "メンバーをBAN",
   "CLIPS_CROP_END": "終了時刻を設定",
   "CLIPS_CROP_START": "開始時刻を設定",
@@ -230,6 +234,7 @@
   "NEVERMIND": "やめておく",
   "NOT_AVAILABLE": "なし",
   "NO_AFK_CHANNEL": "休止チャンネルはありません",
+  "NO_BANS": "誰もBANしていません",
   "NO_INSTANT_INVITE": "招待なし",
   "NO_SYSTEM_CHANNEL": "システムのメッセージはありません",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "サーバー詳細設定をお使いですか？　このモードを有効にすると、デフォルトチャンネルと質問を組み合わせて要件を満たすことができます。",

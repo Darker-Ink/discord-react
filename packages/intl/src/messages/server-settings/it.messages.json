@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Aggiungi emoji",
   "ADMINISTRATOR": "Amministratore",
+  "BANS_HEADER_NEW": "Lista utenti bannati nel server",
+  "BANS_HINT": "Per impostazione predefinita, i ban sono eseguiti per account e IP.\nUn utente può aggirare il ban dell'IP utilizzando un proxy.\nEludere un ban può essere molto difficile se abiliti la verifica tramite telefono in [Configurazione di sicurezza](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Non hai ancora bannato nessuno...\nMa se e quando vorrai, non esitare!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Cerca tra i ban con l'ID utente o il nome utente",
   "BAN_MEMBERS": "Bannare i membri",
   "CLIPS_CROP_END": "Fine ritaglio",
   "CLIPS_CROP_START": "Inizio ritaglio",
@@ -227,6 +231,7 @@
   "NEVERMIND": "Non importa",
   "NOT_AVAILABLE": "N.A.",
   "NO_AFK_CHANNEL": "Nessun canale utenti inattivi",
+  "NO_BANS": "Nessun ban",
   "NO_INSTANT_INVITE": "Nessun invito",
   "NO_SYSTEM_CHANNEL": "Nessun messaggio di sistema",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Hai una configurazione avanzata del server? Abilita questa modalità per soddisfare i requisiti con la combinazione di Canali predefiniti e Domande.",

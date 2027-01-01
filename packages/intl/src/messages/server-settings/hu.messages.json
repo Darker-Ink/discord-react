@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Emotikon hozzáadása",
   "ADMINISTRATOR": "Rendszergazda",
+  "BANS_HEADER_NEW": "Szerver tiltólistája",
+  "BANS_HINT": "A kitiltások alapértelmezés szerint adott fiókra és IP-címre vonatkoznak.\nA felhasználó proxy használatával kijátszhatja az IP-alapú kitiltást.\nA kitiltások kijátszása jelentősen megnehezíthető a telefonos hitelesítés bekapcsolásával a [Biztonsági beállítás](onModerationClick) menüben.",
+  "BANS_NO_USERS_BANNED": "Még nem tiltottál ki senkit...\nde amennyiben majd szükséges lesz, ne töprengj sokat rajta.",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Tiltások keresése felhasználói azonosító vagy felhasználónév szerint",
   "BAN_MEMBERS": "Tagok kitiltása",
   "CLIPS_CROP_END": "Körülvágás befejezése",
   "CLIPS_CROP_START": "Körülvágás indítása",
@@ -226,6 +230,7 @@
   "MODERATION": "Moderáció",
   "NEVERMIND": "Mindegy",
   "NO_AFK_CHANNEL": "Nincs inaktív csatorna",
+  "NO_BANS": "Nincsenek kitiltások",
   "NO_INSTANT_INVITE": "Nincs meghívó",
   "NO_SYSTEM_CHANNEL": "Nincsenek rendszerüzenetek",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Speciális szerverbeállítással rendelkezel? Ha engedélyezed ezt a módot, alapértelmezett csatornák és a kérdések kombinációjával lehet megfelelni a követelményeknek.",

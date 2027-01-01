@@ -1,4 +1,5 @@
 import type { LayerPage } from '@/features/settings';
+import { BansPage } from '@/features/server-settings/pages/bans/BansPage';
 import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
 import { engagementChanges } from '@/features/server-settings/pages/engagement/EngagementBar';
@@ -25,6 +26,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   soundboard: { Component: SoundboardPage },
   roles: { Component: RolesPage, layout: 'custom', unsavedChanges: rolesChanges },
   invites: { Component: InvitesPage },
+  bans: { Component: BansPage },
 };
 
 /** Changes that weren't saved are gone when the settings are opened again. */

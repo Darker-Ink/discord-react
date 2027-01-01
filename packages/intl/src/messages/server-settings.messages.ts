@@ -6,6 +6,11 @@ export default defineMessages({
   ADD_EMOJI: 'Add Emoji',
   ADMINISTRATOR: 'Administrator',
   AKA: 'AKA',
+  BANS_HEADER_NEW: 'Server Ban List',
+  BANS_HINT:
+    'Bans by default are by account and IP.\nA user can circumvent an IP ban by using a proxy.\nBan circumvention can be made very hard by enabling phone verification in [Safety Setup](onModerationClick).',
+  BANS_NO_USERS_BANNED: "You haven't banned anybody...\nbut if and when you must, do not hesitate!",
+  BANS_SEARCH_PLACEHOLDER_NEW: 'Search Bans by User Id or Username',
   BAN_MEMBERS: 'Ban Members',
   CLIPS_CROP_END: 'Crop End',
   CLIPS_CROP_START: 'Crop Start',
@@ -274,6 +279,7 @@ export default defineMessages({
   NEVERMIND: 'Never Mind',
   NOT_AVAILABLE: 'N/A',
   NO_AFK_CHANNEL: 'No Inactive Channel',
+  NO_BANS: 'No Bans',
   NO_INSTANT_INVITE: 'No Invite',
   NO_SYSTEM_CHANNEL: 'No System Messages',
   ONBOARDING_ADVANCED_MODE_DESCRIPTION:

@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Emoji toevoegen",
   "ADMINISTRATOR": "Beheerder",
+  "BANS_HEADER_NEW": "Overzicht serververbanningen",
+  "BANS_HINT": "Verbanningen zijn standaard per account en IP.\nEen gebruiker kan een IP-verbanning omzeilen door een proxy te gebruiken.\nEen omzeiling van een verbanning kan heel moeilijk worden gemaakt door telefoonverificatie in te schakelen in [Veiligheidsset-up](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Je hebt nog niemand verbannen...\nmaar als en wanneer het moet, moet je niet aarzelen!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Zoek verbanningen op gebruikers-ID of gebruikersnaam",
   "BAN_MEMBERS": "Leden verbannen",
   "CLIPS_CROP_END": "Bijsnijden beëindigen",
   "CLIPS_CROP_START": "Bijsnijden starten",
@@ -221,6 +225,7 @@
   "NEVERMIND": "Laat maar",
   "NOT_AVAILABLE": "N.v.t.",
   "NO_AFK_CHANNEL": "Geen inactiviteitkanaal",
+  "NO_BANS": "Geen verbanningen",
   "NO_INSTANT_INVITE": "Geen uitnodiging",
   "NO_SYSTEM_CHANNEL": "Geen systeemberichten",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Wil je een geavanceerde serverset-up? Schakel deze modus in om te voldoen aan de vereisten via een combinatie van standaardkanalen en vragen.",

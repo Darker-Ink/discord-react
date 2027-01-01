@@ -1,4 +1,4 @@
-import type { APIRole } from 'discord-api-types/v10';
+import type { APIRole, APIUser } from 'discord-api-types/v10';
 import type { GuildBundle } from '@core/gateway/normalize';
 import type { GameServer, GuildJoinRequest, GuildProperties, JoinRequestStatus } from '@core/types';
 
@@ -35,6 +35,9 @@ export interface GuildEvents {
    * it the user isn't in the server anymore.
    */
   GUILD_DELETE: RestrictedGuild & { unavailable?: boolean; geo_restricted?: boolean };
+
+  GUILD_BAN_ADD: { guild_id: string; user: APIUser };
+  GUILD_BAN_REMOVE: { guild_id: string; user: APIUser };
 
   GUILD_PRUNE_UPDATE: { guild_id: string; prune: PruneProgress };
 

@@ -1,5 +1,6 @@
 export { UserMenu } from './components/UserMenu';
 export { useInviteItem } from './hooks/useInviteItem';
+export { useMentionItem } from './hooks/useMentionItem';
 export { usePersonItems } from './hooks/usePersonItems';
 export { useRelationshipItems } from './hooks/useRelationshipItems';
 export { renderAppsItem } from './lib/renderAppsItem';

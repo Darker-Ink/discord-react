@@ -1,5 +1,9 @@
 {
   "ADD_EMOJI": "Dodaj emoji",
+  "BANS_HEADER_NEW": "Lista banów na serwerze",
+  "BANS_HINT": "Bany są domyślnie nakładane na konto i adres IP.\nUżytkownik może obejść bana na IP, korzystając z proxy.\nOmijanie bana można znacznie utrudnić, włączając weryfikację telefonu w [Konfiguracji zabezpieczeń](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Nikogo nie zbanowałeś...\nale jeżeli zajdzie taka potrzeba, to nie wahaj się!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Wyszukaj bany wg ID lub nazwy użytkownika",
   "BAN_MEMBERS": "Banowanie członków",
   "CLIPS_CROP_END": "Punkt końcowy przycinania",
   "CLIPS_CROP_START": "Punkt startowy przycinania",
@@ -228,6 +232,7 @@
   "NEVERMIND": "Nieważne",
   "NOT_AVAILABLE": "Nie dotyczy",
   "NO_AFK_CHANNEL": "Brak kanału nieaktywności",
+  "NO_BANS": "Brak banów",
   "NO_INSTANT_INVITE": "Brak zaproszenia",
   "NO_SYSTEM_CHANNEL": "Brak wiadomości systemowych",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Masz zaawansowaną konfigurację serwera? Włącz ten tryb, aby spełnić wymagania przy pomocy połączenia domyślnych kanałów i pytań.",

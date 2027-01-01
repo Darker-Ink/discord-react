@@ -1,5 +1,9 @@
 {
   "ADD_EMOJI": "Tilføj emoji",
+  "BANS_HEADER_NEW": "Liste over udelukkede fra server",
+  "BANS_HINT": "Udelukkelser er som standard efter konto og IP.\nEn bruger kan omgå et IP-udelukkelse ved at bruge en proxy.\nUdelukkelsesomgåelse kan gøres meget svært ved at aktivere telefonverificering i [Sikkerhedsopsætning](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Du har ikke udelukket nogen…\nmen hvis og når du skal, må du ikke tøve.",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Søg efter udelukkelser efter bruger-id eller brugernavn",
   "BAN_MEMBERS": "Udeluk medlemmer",
   "CLIPS_CROP_END": "Beskæringens slutning",
   "CLIPS_CROP_START": "Beskæringens start",
@@ -224,6 +228,7 @@
   "NEVERMIND": "Det’ ligemeget",
   "NOT_AVAILABLE": "Ikke relevant",
   "NO_AFK_CHANNEL": "Ingen inaktive kanaler",
+  "NO_BANS": "Ingen udelukkelser",
   "NO_INSTANT_INVITE": "Ingen invitation",
   "NO_SYSTEM_CHANNEL": "Ingen systembeskeder",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Har du en avanceret serveropsætning? Aktivér denne tilstand for at sørge for, at nye brugere opfylder kravene via kombinerede standardkanaler og spørgsmål.",

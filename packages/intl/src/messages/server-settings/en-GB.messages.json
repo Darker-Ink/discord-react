@@ -1,4 +1,6 @@
 {
+  "BANS_NO_USERS_BANNED": "You haven’t banned anybody...\nbut if and when you must, do not hesitate!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Search Bans by User ID or Username",
   "EMOJI_STUDIO_ERROR_IMAGE_DATA": "Please select a different image. This one is not valid.",
   "EMOJI_STUDIO_LOAD_IMAGE_ERROR": "The selected file failed to load.\n\nSupported file types include .jpg, .png, .gif, .webp and others.",
   "EMOJI_STUDIO_NO_PERMISSIONS": "You currently don’t have emoji upload permissions in any of your servers.",

@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Lägg till emoji",
   "ADMINISTRATOR": "Administratör",
+  "BANS_HEADER_NEW": "Serverns bannlysningslista",
+  "BANS_HINT": "Bannlysningar sker som standard efter konto och IP.\nEn användare kan kringgå en IP-blockering genom att använda en proxy.\nEn bannlysning blir mycket svårare att kringgå om man aktiverar telefonautentisering i [Säkerhetsinställningar](onModerationClick).",
+  "BANS_NO_USERS_BANNED": "Du har inte bannlyst någon ...\nmen om och när du måste, så tveka inte!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Sök bannlysningar efter användar-ID eller användarnamn",
   "BAN_MEMBERS": "Stänga av medlemmar",
   "CLIPS_CROP_END": "Avsluta Beskära",
   "CLIPS_CROP_START": "Starta Beskära",
@@ -225,6 +229,7 @@
   "MODERATION": "Moderering",
   "NEVERMIND": "Glöm det",
   "NO_AFK_CHANNEL": "Ingen inaktivitetskanal",
+  "NO_BANS": "Inga bannlysningar",
   "NO_INSTANT_INVITE": "Ingen inbjudan",
   "NO_SYSTEM_CHANNEL": "Inga systemmeddelanden",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "En avancerad serverinställning? Aktivera det här läget för att uppfylla kraven via kombinerade standardkanaler och frågor.",

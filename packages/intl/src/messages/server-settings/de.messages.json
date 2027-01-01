@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Emoji hinzufügen",
   "AKA": "aka",
+  "BANS_HEADER_NEW": "Server-Banliste",
+  "BANS_HINT": "Bans gelten standardmäßig für Account und IP.\nEin Benutzer kann einen IP-Ban durch Benutzung eines Proxys umgehen.\nDas Umgehen von Bans kann deutlich erschwert werden, indem die Handyverifizierung in [Sicherheitseinrichtung](onModerationClick) aktiviert wird.",
+  "BANS_NO_USERS_BANNED": "Du hast bisher niemanden gebannt …\naber wenn es sein muss, muss es sein.",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Bans mittels Benutzer-ID oder Benutzername suchen",
   "BAN_MEMBERS": "Mitglieder bannen",
   "CLIPS_CROP_END": "Ende zuschneiden",
   "CLIPS_CROP_START": "Start zuschneiden",
@@ -218,6 +222,7 @@
   "MODERATE_MEMBERS_PERMISSION_INTERNAL": "Mitglieder moderieren",
   "NEVERMIND": "Vergiss es",
   "NO_AFK_CHANNEL": "Kein Inaktivitätskanal",
+  "NO_BANS": "Keine Bans",
   "NO_INSTANT_INVITE": "Keine Einladungen",
   "NO_SYSTEM_CHANNEL": "Keine Systembenachrichtigungen",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Du hast einen erweiterten Server eingerichtet? Aktiviere diesen Modus, um die Voraussetzungen für Standardkanäle und Fragen zu erfüllen.",

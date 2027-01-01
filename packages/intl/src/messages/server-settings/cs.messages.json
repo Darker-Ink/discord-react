@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Přidat smajlík",
   "ADMINISTRATOR": "Administrátor",
+  "BANS_HEADER_NEW": "Seznam zabanovaných uživatelů na serveru",
+  "BANS_HINT": "Bany jsou standardně pro účet a IP.\nUživatel může obejít ban IP pomocí proxy.\nPokud v [Nastavení bezpečnosti](onModerationClick) zapneš ověření telefonem, obejít ban může být velmi obtížné.",
+  "BANS_NO_USERS_BANNED": "Ještě jsi nikoho nezabanoval/a… ale pokud musíš, neváhej.",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Hledat bany podle ID uživatele nebo uživatelského jména",
   "BAN_MEMBERS": "Zabanovat členy",
   "CLIPS_CROP_END": "Oříznout konec",
   "CLIPS_CROP_START": "Oříznout začátek",
@@ -228,6 +232,7 @@
   "NEVERMIND": "Nevadí",
   "NOT_AVAILABLE": "Nelze použít",
   "NO_AFK_CHANNEL": "Žádný kanál pro neaktivní",
+  "NO_BANS": "Žádné bany",
   "NO_INSTANT_INVITE": "Žádná pozvánka",
   "NO_SYSTEM_CHANNEL": "Žádné systémové zprávy",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Máš pokročilé nastavení serveru? Povol tento režim a noví uživatelé budou při příchodu muset splnit požadavky přes Výchozí kanály a Otázky.",

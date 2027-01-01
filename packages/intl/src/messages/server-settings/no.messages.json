@@ -1,5 +1,9 @@
 {
   "ADD_EMOJI": "Legg til emoji",
+  "BANS_HEADER_NEW": "Liste med utestengte på serveren",
+  "BANS_HINT": "Utestengelser følger som standard konto og IP-adresse.\nEn bruker kan omgå IP-utestengelse ved å bruke en proxy.\nVed å slå på telefonbekreftelse i [Sikkerhetsoppsett](onModerationClick) kan du gjøre det vanskeligere å omgå utestengelser.",
+  "BANS_NO_USERS_BANNED": "Du har ikke blokkert noen …\nmen ikke nøl hvis og når du må gjøre det!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Søk etter utestengte via bruker-ID eller brukernavn",
   "BAN_MEMBERS": "Forby medlemmer",
   "CLIPS_CROP_END": "Beskjæring – slutt",
   "CLIPS_CROP_START": "Beskjæring – start",
@@ -226,6 +230,7 @@
   "NEVERMIND": "Ikke tenk på det",
   "NOT_AVAILABLE": "I/A",
   "NO_AFK_CHANNEL": "Ingen kanal for inaktive",
+  "NO_BANS": "Ingen utestengelser",
   "NO_INSTANT_INVITE": "Ingen invitasjoner",
   "NO_SYSTEM_CHANNEL": "Ingen systemmeldinger",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Har du et avansert serveroppsett? Aktiver denne modusen for å overholde kravene via både standardkanaler og spørsmål.",

@@ -1,6 +1,10 @@
 {
   "ADD_EMOJI": "Pridėti jaustuką",
   "ADMINISTRATOR": "Administratorius",
+  "BANS_HEADER_NEW": "Serverio užblokuotųjų sąrašas",
+  "BANS_HINT": "Pagal numatytuosius nustatymus užblokuojama paskyra ir IP.\nNaudotojas gali apeiti IP užblokavimą naudodamas tarpinį serverį.\nUžblokavimą apeiti bus sunkiau [saugos sąrankoje](onModerationClick) įjungus telefono patvirtinimą.",
+  "BANS_NO_USERS_BANNED": "Tu dar nieko neužblokavai...\nbet jei turi tai padaryti, nedvejok!",
+  "BANS_SEARCH_PLACEHOLDER_NEW": "Ieškok užblokuotų narių pagal naudotojo ID ir naudotojo vardą",
   "BAN_MEMBERS": "Užblokuoti Narius",
   "CLIPS_CROP_END": "Apkirpti pabaigą",
   "CLIPS_CROP_START": "Apkirpti pradžią",
@@ -229,6 +233,7 @@
   "NEVERMIND": "Nesvarbu",
   "NOT_AVAILABLE": "Netaikoma",
   "NO_AFK_CHANNEL": "Nėra neaktyvaus kanalo",
+  "NO_BANS": "Nėra Užblokuotų Naudotojų",
   "NO_INSTANT_INVITE": "Kvietimo nėra",
   "NO_SYSTEM_CHANNEL": "Sistemos pranešimų nėra",
   "ONBOARDING_ADVANCED_MODE_DESCRIPTION": "Turi išplėstinę serverio sąranką? Įjunk šį režimą, kad atitiktum numatytųjų kanalų ir klausimų reikalavimus.",
