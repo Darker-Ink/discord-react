@@ -21,17 +21,23 @@ export interface RawCommandIndex {
   version?: string;
 }
 
-const splitNames = ({ name, name_default: ownName, description, description_default: ownDescription }: RawNames) => ({
+const splitName = ({ name, name_default: ownName }: RawNames) => ({
   name: ownName ?? name,
+
+  // Discord's client also has it when it's the same.
+  ...(name !== ownName && { name_localized: name }),
+});
+
+const splitNames = ({ description, description_default: ownDescription, ...names }: RawNames) => ({
+  ...splitName(names),
   description: ownDescription ?? description ?? '',
-  ...(ownName !== undefined && ownName !== name && { name_localized: name }),
-  ...(ownDescription !== undefined && ownDescription !== description && { description_localized: description }),
+  ...(description !== ownDescription && { description_localized: description }),
 });
 
 const toOption = (option: RawOption): RawOption => ({
   ...option,
   ...splitNames(option),
-  ...(option.choices && { choices: option.choices.map((choice) => ({ ...choice, ...splitNames(choice) })) }),
+  ...(option.choices && { choices: option.choices.map((choice) => ({ ...choice, ...splitName(choice) })) }),
   ...(option.options && { options: option.options.map(toOption) }),
 });
 

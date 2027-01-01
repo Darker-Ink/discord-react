@@ -78,6 +78,8 @@ const FileInput = ({
     onMouseDown={(event) => {
       event.currentTarget.value = '';
     }}
+    // The tile around it clicks it again for every click that it gets, and then no window opens.
+    onClick={(event) => event.stopPropagation()}
     onChange={onChange}
     multiple={false}
     accept={extensions.map((extension) => `.${extension}`).join(',')}

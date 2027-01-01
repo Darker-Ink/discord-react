@@ -37,7 +37,7 @@ const toData = ({ command, values, targetId }: OutgoingCommand, attachments: Out
   options: values ?? [],
   target_id: targetId,
   application_command: command,
-  attachments: attachments.length > 0 ? attachments : undefined,
+  attachments,
 });
 
 /** Uses commands of apps. The user sees the app think right away. */
