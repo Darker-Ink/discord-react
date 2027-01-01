@@ -1,6 +1,6 @@
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import type { MessageReference } from '@discord-react/core';
-import { removeAllReactions } from './actions';
+import { client } from '@/shared/lib/client';
 
 export const reactionModals = {
   reactions: defineModal(() =>
@@ -12,7 +12,7 @@ export const reactionModals = {
     subtitle: 'Are you sure you want to remove all reactions from this message?',
     confirmText: 'Yes',
     cancelText: 'No',
-    onConfirm: () => removeAllReactions(message),
+    onConfirm: () => client.messages.removeAllReactions(message),
   })),
 
   tooManyReactions: defineAlert(() => ({

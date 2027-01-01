@@ -10,7 +10,7 @@ import { openHeaderPopout } from './useHeaderPopout';
 /** Threads that ended, or that the user isn't in, aren't loaded with the server. */
 const loadThread = async (threadId: string) => {
   if (!client.stores.channels.getState().channels[threadId]) {
-    client.dispatch('THREAD_UPDATE', await client.rest.get(`/channels/${threadId}`));
+    client.dispatch('THREAD_UPDATE', await client.channels.fetch(threadId));
   }
 };
 

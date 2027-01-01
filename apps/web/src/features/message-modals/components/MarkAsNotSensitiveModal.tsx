@@ -1,6 +1,6 @@
 import { showToast, type APIAttachment, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { reportNotSensitive } from '@/features/message-modals/lib/actions';
+import { client } from '@/shared/lib/client';
 import type { MessageReference } from '@discord-react/core';
 import styles from './MarkAsNotSensitiveModal.module.css';
 
@@ -35,7 +35,10 @@ export const MarkAsNotSensitiveModal = ({
   ...props
 }: MarkAsNotSensitiveModalProps) => {
   const report = async () => {
-    await reportNotSensitive(message, attachments, isOwnUpload);
+    await (isOwnUpload
+      ? client.reports.reportOwnNotSensitive(message, attachments)
+      : client.reports.reportNotSensitive(message, attachments));
+
     showToast({ text: 'Thanks for letting us know!', variant: 'success' });
   };
 

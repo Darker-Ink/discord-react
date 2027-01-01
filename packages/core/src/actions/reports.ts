@@ -1,4 +1,6 @@
+import type { APIAttachment } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
+import type { MessageReference } from '@core/types';
 import type { ActionContext } from './context';
 
 export interface ReportBody {
@@ -24,6 +26,30 @@ export const createReportActions = ({ rest }: ActionContext) => ({
   getMenu: <Menu>(name: string, variant?: string) => rest.get<Menu>(Routes.reports.menu(name), { query: { variant } }),
 
   submit: (name: string, body: ReportBody) => rest.post(Routes.reports.root(name), { body: { name, ...body } }),
+
+  /** Tells Discord that its filter for sensitive media was wrong. This sends them the media. */
+  reportNotSensitive: (message: MessageReference, attachments: Pick<APIAttachment, 'id'>[]) => {
+    return rest.post(Routes.messages.reportFalsePositive, {
+      body: {
+        channel_id: message.channel_id,
+        message_id: message.id,
+        attachment_ids: attachments.map(({ id }) => id),
+        embed_ids: [],
+      },
+    });
+  },
+
+  /** The same for the user's own upload, which the filter stopped. */
+  reportOwnNotSensitive: (message: MessageReference, attachments: Pick<APIAttachment, 'id' | 'filename'>[]) => {
+    return rest.post(Routes.messages.reportOwnFalsePositive, {
+      body: {
+        channel_id: message.channel_id,
+        message_id: message.id,
+        attachment_ids: attachments.map(({ id }) => id),
+        filenames: attachments.map(({ filename }) => filename),
+      },
+    });
+  },
 
   /** Members can flag messages for the moderators. Each flag has its own channel. */
   resolveFlag: (channelId: string) => rest.post(Routes.reports.closeFlag(channelId), { body: {} }),

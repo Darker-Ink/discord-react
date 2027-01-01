@@ -3,7 +3,7 @@ import { toSendError, type Uploader } from '@core/actions/uploads';
 import { ErrorCode, ReferenceType, Routes, SECOND } from '@core/constants';
 import { APIError } from '@core/rest';
 import { findMessage, isSlowmodeActive } from '@core/stores';
-import type { Message, OutgoingFile, OutgoingMessage, SendResult } from '@core/types';
+import type { Message, MessageReference, OutgoingFile, OutgoingMessage, SendResult } from '@core/types';
 import type { SendQueue } from './createSendQueue';
 import { createPendingMessage, isEmpty, NO_REPLY_MENTION, parseSilent, toMessageBody } from './toMessageBody';
 import { createUnarchiver } from './unarchive';
@@ -29,6 +29,12 @@ export interface ForwardOptions {
   attachmentIds?: string[];
 
   embedIndices?: number[];
+}
+
+/** What's needed of a message to edit it. */
+interface EditedMessage extends MessageReference, Pick<Partial<Message>, 'blockedByAutomod'> {
+  mentions?: { id: string }[];
+  referenced_message?: { author: { id: string } } | null;
 }
 
 const getUploadIds = (files: OutgoingFile[] = []) => files.flatMap(({ uploadId }) => uploadId ?? []);
@@ -186,7 +192,7 @@ export const createSendingActions = (context: ActionContext, uploader: Uploader,
   };
 
   /** Nothing is shown until Discord has it, because what's in it comes from another channel. */
-  const forwardTo = async (channelId: string, message: Message, options: ForwardOptions) => {
+  const forwardTo = async (channelId: string, message: MessageReference, options: ForwardOptions) => {
     const { attachmentIds, embedIndices } = options;
     const { content: comment, isSilent } = parseSilent(options.comment?.trim() ?? '');
     const author = stores.currentUser.getState().user!;
@@ -234,16 +240,16 @@ export const createSendingActions = (context: ActionContext, uploader: Uploader,
     },
 
     /** Resolves with what happened for each channel, in the same order. */
-    forward: (message: Message, channelIds: string[], options: ForwardOptions = {}) => {
+    forward: (message: MessageReference, channelIds: string[], options: ForwardOptions = {}) => {
       return Promise.allSettled(channelIds.map((channelId) => forwardTo(channelId, message, options)));
     },
 
     /** Goes after what's still being sent in the channel. Rejects when it fails. */
-    edit: async (message: Message, content: string) => {
+    edit: async (message: EditedMessage, content: string) => {
       const { channel_id: channelId, id, referenced_message: referenced, mentions } = message;
 
       // Without this, the edit would mention them after all.
-      const isSilentReply = referenced && !mentions.some((user) => user.id === referenced.author.id);
+      const isSilentReply = referenced && !mentions?.some((user) => user.id === referenced.author.id);
 
       await unarchive(channelId);
 

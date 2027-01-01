@@ -345,6 +345,8 @@ export const Routes = {
       `/attachments/${uploadName.split('/').map(encodeURIComponent).join('/')}` as Path,
 
     refreshUrls: '/attachments/refresh-urls',
+    reportFalsePositive: '/attachments/report-false-positive',
+    reportOwnFalsePositive: '/attachments/sender-report-false-positive',
 
     pins: (channelId: string) => route`/channels/${channelId}/messages/pins`,
     pin: (channelId: string, messageId: string) => route`/channels/${channelId}/messages/pins/${messageId}`,

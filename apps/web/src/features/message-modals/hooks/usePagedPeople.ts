@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { APIUser } from 'discord-mana';
-import type { PeoplePage } from '@/features/message-modals/lib/actions';
+import type { PeoplePage } from '@/features/message-modals/lib/people';
 
 export type LoadPeople = (after?: string) => Promise<PeoplePage>;
 

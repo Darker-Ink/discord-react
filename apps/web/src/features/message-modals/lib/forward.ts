@@ -1,42 +1,13 @@
-import { ArrowAngleRightUpIcon, MessageFlags, showToast, tokens, type APIMessage } from 'discord-mana';
+import { ArrowAngleRightUpIcon, showToast, tokens, type APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { sendMessage } from './actions';
-import { hasSlowmode, type Destination } from './destinations';
+import type { Destination } from './destinations';
 import { forwardModals } from './forwardModals';
-
-const FORWARD_TYPE = 1;
-const SILENT_PREFIX = '@silent';
 
 /** Forwards only these, for a message with several. */
 export interface ForwardSelection {
   attachmentIds?: string[];
   embedIndices?: number[];
 }
-
-export interface ForwardReference {
-  type: typeof FORWARD_TYPE;
-  message_id: string;
-  channel_id: string;
-  guild_id?: string;
-  forward_only?: { attachment_ids?: string[]; embed_indices?: number[] };
-}
-
-const createReference = (message: APIMessage, selection?: ForwardSelection): ForwardReference => ({
-  type: FORWARD_TYPE,
-  message_id: message.id,
-  channel_id: message.channel_id,
-  guild_id: message.guild_id,
-  forward_only: selection && { attachment_ids: selection.attachmentIds, embed_indices: selection.embedIndices },
-});
-
-/** `@silent` in front of a message sends it without a notification. */
-const parseComment = (comment: string) => {
-  const text = comment.trim();
-
-  return text.startsWith(`${SILENT_PREFIX} `)
-    ? { content: text.slice(SILENT_PREFIX.length).trim(), flags: MessageFlags.SuppressNotifications }
-    : { content: text, flags: 0 };
-};
 
 /** Creates the DM when there isn't one yet. */
 export const getDestinationChannelId = async (destination: Destination) => {
@@ -58,12 +29,10 @@ interface ForwardOptions {
 
 const forwardTo = async (destination: Destination, { message, selection, comment }: ForwardOptions) => {
   const channelId = await getDestinationChannelId(destination);
-  const { content, flags } = parseComment(comment);
+  const [result] = await client.messages.forward(message, [channelId], { comment, ...selection });
 
-  await sendMessage(channelId, { message_reference: createReference(message, selection), flags });
-
-  if (content && !hasSlowmode(destination)) {
-    await sendMessage(channelId, { content, flags });
+  if (result.status === 'rejected') {
+    throw result.reason;
   }
 };
 

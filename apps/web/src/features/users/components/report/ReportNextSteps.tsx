@@ -5,8 +5,8 @@ import { ActionRow } from '@/features/users/components/ActionRow';
 import { blockUser, ignoreUser } from '@/features/users/lib/actions';
 import { findElement, type PlainElement, type ReportNode } from '@/features/users/lib/report/reportMenu';
 import { getReportedUser, type ReportSubject } from '@/features/users/lib/report/reportSubject';
-import { deleteReportedMessage } from '@/features/users/lib/report/reportActions';
 import { getDisplayName } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import { OneTimeAction } from './OneTimeAction';
 import styles from './ReportNextSteps.module.css';
 
@@ -50,7 +50,7 @@ export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
         buttonText="Delete"
         doneText="Deleted"
         variant="critical-primary"
-        onRun={() => deleteReportedMessage(subject.message.channel_id, subject.message.id)}
+        onRun={() => client.messages.delete(subject.message)}
       />
     ),
     (subject.name === 'guild' || subject.name === 'voice_call') && has('leave_guild') && (

@@ -1,7 +1,7 @@
 import { ChannelType } from 'discord-api-types/v10';
 import { MessageFlags, type APIAttachment, type APIMessage, type APIUser } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers } from '@/features/modal-gallery';
-import type { PeoplePage } from './lib/actions';
+import type { PeoplePage } from './lib/people';
 import type { Destination } from './lib/destinations';
 
 const createPicture = (from: string, to: string) => {

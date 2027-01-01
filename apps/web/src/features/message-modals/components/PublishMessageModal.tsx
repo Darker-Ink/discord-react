@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ConfirmModal, Spinner, Stack, Text, TextButton, type ModalRenderProps } from 'discord-mana';
-import { loadFollowerCount, publishMessage } from '@/features/message-modals/lib/actions';
 import { pluralize } from '@/shared/lib/pluralize';
 import type { MessageReference } from '@discord-react/core';
+import { client } from '@/shared/lib/client';
 
 interface PublishMessageModalProps extends ModalRenderProps {
   message: MessageReference;
@@ -18,11 +18,12 @@ const useFollowerCount = (channelId: string) => {
   useEffect(() => {
     let isCurrent = true;
 
-    void loadFollowerCount(channelId)
-      .catch(() => 0)
-      .then((loaded) => {
+    void client.channels
+      .getFollowerStats(channelId)
+      .catch(() => undefined)
+      .then((stats) => {
         if (isCurrent) {
-          setCount(loaded);
+          setCount(stats?.guilds_following ?? 0);
         }
       });
 
@@ -50,7 +51,7 @@ export const PublishMessageModal = ({ message, onOpenInsights, ...props }: Publi
       title="Are you sure?"
       confirmText="Confirm"
       variant="primary"
-      onConfirm={() => publishMessage(message)}
+      onConfirm={() => client.messages.publish(message)}
     >
       {followerCount === null ? (
         <Spinner />

@@ -1,7 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { ME, ReactionType, Routes } from '@core/constants';
 import type { ReactionEmoji } from '@core/events';
-import type { Message, MessageReference, User } from '@core/types';
+import type { MessageReference, User } from '@core/types';
 import { createUnarchiver } from './unarchive';
 
 /** It doesn't matter when one of these arrives twice. */
@@ -27,7 +27,7 @@ export const createReactionActions = (context: ActionContext) => {
   /** Shows the change, and takes it back when Discord doesn't allow it. Then it also rejects. */
   const change = async (
     name: 'MESSAGE_REACTION_ADD' | 'MESSAGE_REACTION_REMOVE',
-    message: Message,
+    message: MessageReference,
     emoji: ReactionEmoji,
     options: ReactionOptions & { userId?: string },
     request: () => Promise<unknown>,
@@ -56,7 +56,7 @@ export const createReactionActions = (context: ActionContext) => {
   };
 
   return {
-    addReaction: (message: Message, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
+    addReaction: (message: MessageReference, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
       return change('MESSAGE_REACTION_ADD', message, emoji, options, () => {
         return rest.put(Routes.messages.userReaction(message.channel_id, message.id, toName(emoji), ME), {
           query: { type: getType(options) },
@@ -66,7 +66,11 @@ export const createReactionActions = (context: ActionContext) => {
     },
 
     /** Without a `userId` it's the user's own reaction. Others need the permission to manage messages. */
-    removeReaction: (message: Message, emoji: ReactionEmoji, options: ReactionOptions & { userId?: string } = {}) => {
+    removeReaction: (
+      message: MessageReference,
+      emoji: ReactionEmoji,
+      options: ReactionOptions & { userId?: string } = {},
+    ) => {
       const { userId = ME, isBurst = false } = options;
 
       return change('MESSAGE_REACTION_REMOVE', message, emoji, options, () => {
@@ -86,13 +90,19 @@ export const createReactionActions = (context: ActionContext) => {
     },
 
     /** Removes what everyone reacted with an emoji. */
-    removeEmojiReactions: async (message: Message, emoji: ReactionEmoji) => {
+    removeEmojiReactions: async (message: MessageReference, emoji: ReactionEmoji) => {
       await unarchive(message.channel_id);
       await rest.delete(Routes.messages.reaction(message.channel_id, message.id, toName(emoji)));
     },
 
     /** Some of the people who reacted with an emoji. `after` is the id of the last one of the page before. */
-    getReactors: async (message: Message, emoji: ReactionEmoji, limit: number, isBurst = false, after?: string) => {
+    getReactors: async (
+      message: MessageReference,
+      emoji: ReactionEmoji,
+      limit: number,
+      isBurst = false,
+      after?: string,
+    ) => {
       const type = getType({ isBurst });
 
       const users = await rest.get<User[]>(Routes.messages.reaction(message.channel_id, message.id, toName(emoji)), {

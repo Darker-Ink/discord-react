@@ -2,7 +2,8 @@ import type { SavedCustomTheme } from '@discord-react/settings';
 import { showToast } from 'discord-mana';
 import type { Destination } from '@/features/message-modals/lib/destinations';
 import { getDestinationChannelId } from '@/features/message-modals/lib/forward';
-import { request } from '@/shared/lib/request';
+import { client } from '@/shared/lib/client';
+import { Routes } from '@discord-react/core';
 
 /** Discord's numbers for the themes. */
 const BASE_THEMES: Record<SavedCustomTheme['theme'], number> = { light: 2, darker: 3 };
@@ -20,7 +21,7 @@ export const shareTheme = async (theme: SavedCustomTheme, destinations: Destinat
     destinations.map(async (destination) => {
       const channelId = await getDestinationChannelId(destination);
 
-      await request('POST', `/channels/${channelId}/messages`, {
+      await client.rest.post(Routes.messages.all(channelId), {
         body: { content, shared_client_theme: toSharedTheme(theme) },
       });
     }),

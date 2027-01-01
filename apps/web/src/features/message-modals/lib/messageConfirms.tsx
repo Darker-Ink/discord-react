@@ -3,7 +3,7 @@ import { defineConfirm, defineModal } from '@/features/modals';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { editMessage, keepAttachments, removeEmbeds } from './actions';
+import { client } from '@/shared/lib/client';
 import { pinOrExplain, unpinOrExplain } from './pins';
 import { isDirectMessage } from './messages';
 
@@ -56,7 +56,7 @@ export const messageConfirms = {
       'This message will also be updated in all servers following this channel. It may take some time before all servers are updated.',
     confirmText: 'Confirm',
     variant: 'primary',
-    onConfirm: () => editMessage(message, content),
+    onConfirm: () => client.messages.edit(message, content),
   })),
 
   publishMessage: defineModal(() =>
@@ -69,7 +69,7 @@ export const messageConfirms = {
     children: 'Hold shift when clearing embeds to skip this modal.',
     size: 'sm',
     confirmText: 'Remove All Embeds',
-    onConfirm: () => removeEmbeds(message),
+    onConfirm: () => client.messages.suppressEmbeds(message),
   })),
 
   removeAttachment: defineConfirm(({ message, attachment }: MessageProps & { attachment: APIAttachment }) => ({
@@ -80,7 +80,10 @@ export const messageConfirms = {
     onConfirm: () => {
       const remaining = (message.attachments ?? []).filter(({ id }) => id !== attachment.id);
 
-      return keepAttachments(message, remaining);
+      return client.messages.setAttachments(
+        message,
+        remaining.map(({ id }) => id),
+      );
     },
   })),
 };

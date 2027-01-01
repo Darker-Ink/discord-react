@@ -1,10 +1,10 @@
-import { request } from '@/shared/lib/request';
+import { client } from '@/shared/lib/client';
 import type { ReportStep } from './reportAnswers';
 import { findElement, type ReportMenu } from './reportMenu';
 import { getSubjectIds, type ReportSubject } from './reportSubject';
 
 export const loadReportMenu = (name: ReportSubject['name'], variant?: string) => {
-  return request<ReportMenu>('GET', `/reporting/menu/${name}`, { query: { variant } });
+  return client.reports.getMenu<ReportMenu>(name, variant);
 };
 
 const getSubmittedElements = (menu: ReportMenu, steps: ReportStep[]) => {
@@ -18,19 +18,12 @@ const getSubmittedElements = (menu: ReportMenu, steps: ReportStep[]) => {
 };
 
 export const submitReport = (menu: ReportMenu, subject: ReportSubject, steps: ReportStep[]) => {
-  return request('POST', `/reporting/${subject.name}`, {
-    body: {
-      name: subject.name,
-      version: menu.version,
-      variant: menu.variant,
-      language: menu.language ?? 'en',
-      breadcrumbs: steps.map((step) => step.nodeId),
-      elements: getSubmittedElements(menu, steps),
-      ...getSubjectIds(subject),
-    },
+  return client.reports.submit(subject.name, {
+    version: menu.version,
+    variant: menu.variant,
+    language: menu.language ?? 'en',
+    breadcrumbs: steps.map((step) => step.nodeId),
+    elements: getSubmittedElements(menu, steps),
+    ...getSubjectIds(subject),
   });
-};
-
-export const deleteReportedMessage = (channelId: string, messageId: string) => {
-  return request('DELETE', `/channels/${channelId}/messages/${messageId}`);
 };

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Checkbox, ConfirmModal, showToast, Stack, type APIMessage, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
-import { deleteMessage } from '@/features/message-modals/lib/actions';
 import { isPublished } from '@/features/message-modals/lib/messages';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
+import { client } from '@/shared/lib/client';
 
 interface DeleteMessageModalProps extends ModalRenderProps {
   message: APIMessage;
@@ -23,7 +23,7 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
   const confirm = () => {
     if (shouldReport && onReport) {
       onReport(() => {
-        deleteMessage(message).catch((error: unknown) => {
+        client.messages.delete(message).catch((error: unknown) => {
           showToast({ text: errorMessage(error), variant: 'critical' });
         });
       });
@@ -31,7 +31,7 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
       return;
     }
 
-    return deleteMessage(message);
+    return client.messages.delete(message);
   };
 
   return (

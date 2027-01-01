@@ -1,6 +1,5 @@
 import { showToast } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { request } from '@/shared/lib/request';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 
 const showFailure = () => {
@@ -8,7 +7,7 @@ const showFailure = () => {
 };
 
 export const changeNickname = (guildId: string, userId: string, nick: string) => {
-  return request('PATCH', `/guilds/${guildId}/members/${userId}`, { body: { nick } });
+  return client.moderation.updateMember(guildId, userId, { nick });
 };
 
 export const changeFriendNickname = (userId: string, nickname: string | null) => {

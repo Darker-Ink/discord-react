@@ -13,7 +13,8 @@ import {
 } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { useMessageReactions } from '@/features/message-modals/hooks/useMessageReactions';
-import { loadReactionPeople, removeReaction, type PeoplePage } from '@/features/message-modals/lib/actions';
+import { loadReactionPeople, type PeoplePage } from '@/features/message-modals/lib/people';
+import { client } from '@/shared/lib/client';
 import { getReactionKey } from '@/features/message-modals/lib/reactions';
 import { PagedPeopleList } from './PagedPeopleList';
 import { PersonRow } from './PersonRow';
@@ -59,7 +60,9 @@ export const ReactionsModal = ({
       removeFromList();
       removeOne(reaction);
 
-      removeReaction(message, reaction, user.id).catch((error: unknown) => {
+      const isBurst = reaction.type === ReactionType.BURST;
+
+      client.messages.removeReaction(message, reaction.emoji, { userId: user.id, isBurst }).catch((error: unknown) => {
         showToast({ text: errorMessage(error), variant: 'critical' });
       });
     };

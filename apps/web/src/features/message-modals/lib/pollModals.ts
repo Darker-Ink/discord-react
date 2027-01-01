@@ -1,6 +1,6 @@
 import { defineConfirm, defineModal } from '@/features/modals';
 import type { MessageReference } from '@discord-react/core';
-import { endPoll } from './actions';
+import { client } from '@/shared/lib/client';
 
 export const CREATE_POLL_KEY = 'create-poll';
 
@@ -23,7 +23,7 @@ export const pollModals = {
     subtitle: 'This will close the poll immediately and reveal the results.',
     confirmText: 'Okay',
     variant: 'primary',
-    onConfirm: () => endPoll(message),
+    onConfirm: () => client.messages.endPoll(message),
   })),
 
   pollVotes: defineModal(() =>

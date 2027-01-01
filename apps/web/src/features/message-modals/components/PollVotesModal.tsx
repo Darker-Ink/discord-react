@@ -7,7 +7,7 @@ import {
   type APIUser,
   type ModalRenderProps,
 } from 'discord-mana';
-import { loadPollVoters, type PeoplePage } from '@/features/message-modals/lib/actions';
+import { loadPollVoters, type PeoplePage } from '@/features/message-modals/lib/people';
 import { pluralize } from '@/shared/lib/pluralize';
 import { NoVotes } from './NoVotes';
 import { PagedPeopleList } from './PagedPeopleList';
