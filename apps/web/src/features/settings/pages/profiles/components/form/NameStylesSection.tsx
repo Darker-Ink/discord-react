@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { openNameStyles } from '@/features/settings/pages/profiles/lib/pickers';
-import { isEquipped } from '@/features/settings/pages/profiles/lib/isEquipped';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { openNameStyles } from '@/features/profile-form/lib/pickers';
+import { isEquipped } from '@/features/profile-form/lib/isEquipped';
 import { ChangeRemoveSection } from './ChangeRemoveSection';
 
 interface NameStylesSectionProps {

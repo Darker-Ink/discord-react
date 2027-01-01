@@ -9,7 +9,7 @@ import {
   type APIUserPrimaryGuild,
   type APIUserProfile,
 } from 'discord-mana';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import { client } from '@/shared/lib/client';
 import { getMetadata, type EquippedItem } from './profileFields';
 

@@ -10,7 +10,7 @@ import {
   useUserProfileThemeContext,
   type AvatarSize,
 } from 'discord-mana';
-import type { ShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
+import type { ShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { usePresence } from '@/shared/hooks/usePresence';
 
 /** Decorations are bigger than the avatar under them. */

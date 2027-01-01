@@ -1,10 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, Menu, MenuItem, PencilIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { changeAvatar } from '@/features/settings/pages/profiles/lib/changeImages';
-import { openDecorations } from '@/features/settings/pages/profiles/lib/pickers';
-import type { ShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { changeAvatar } from '@/features/profile-form/lib/changeImages';
+import { openDecorations } from '@/features/profile-form/lib/pickers';
+import type { ShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { PreviewPicture } from './PreviewPicture';
 import styles from './PreviewAvatar.module.css';

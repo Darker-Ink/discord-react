@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Button, hex2int } from 'discord-mana';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { useAvatarColors } from '@/features/settings/pages/profiles/hooks/useAvatarColors';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { useAvatarColors } from '@/features/profile-form/hooks/useAvatarColors';
 import { ColorButton } from './ColorButton';
 import { ProfileSection } from './ProfileSection';
 import styles from './ColorSections.module.css';

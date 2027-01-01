@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import type { ProfileTab } from '@/features/settings/pages/profiles/lib/profileStore';
+import type { ProfileTab } from '@/features/profile-form/lib/profileStore';
 import { BrandTabs } from '@/shared/components/BrandTabs';
 import styles from './ProfileTabs.module.css';
 

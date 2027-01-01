@@ -1,11 +1,7 @@
 import { ME, type Member, type Profile, type User } from '@discord/core';
 import { useEffect, useMemo } from 'react';
-import {
-  getSavedFields,
-  type ProfileDraft,
-  type SavedFields,
-} from '@/features/settings/pages/profiles/lib/profileFields';
-import { changeProfile, type ProfileErrors } from '@/features/settings/pages/profiles/lib/profileStore';
+import { getSavedFields, type ProfileDraft, type SavedFields } from '@/features/profile-form/lib/profileFields';
+import { changeProfile, type ProfileErrors } from '@/features/profile-form/lib/profileStore';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useMember } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';

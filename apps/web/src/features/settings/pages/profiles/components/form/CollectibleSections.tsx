@@ -1,12 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { isEquipped } from '@/features/settings/pages/profiles/lib/isEquipped';
-import {
-  openDecorations,
-  openEffects,
-  openFrames,
-  openNameplates,
-} from '@/features/settings/pages/profiles/lib/pickers';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { isEquipped } from '@/features/profile-form/lib/isEquipped';
+import { openDecorations, openEffects, openFrames, openNameplates } from '@/features/profile-form/lib/pickers';
 import { ChangeRemoveSection } from './ChangeRemoveSection';
 
 const SECTIONS = [

@@ -3,8 +3,16 @@ import { category, custom, page } from '@/features/settings/lib/nodes/define';
 import { ProfileBar } from './components/ProfileBar';
 import { Profiles } from './components/Profiles';
 import { EditProfilesItem } from './components/sidebar/EditProfilesItem';
-import { useHasProfileChanges } from './hooks/useHasProfileChanges';
-import { discardProfileChanges } from './lib/profileStore';
+import { useHasProfileChanges } from '@/features/profile-form/hooks/useHasProfileChanges';
+import { discardProfileChanges, profileStore } from '@/features/profile-form/lib/profileStore';
+import { windowStore } from '@/features/settings/lib/navigation/windowStore';
+
+// The next time the settings open, it's the main profile again.
+windowStore.subscribe(({ page }, { page: pageBefore }) => {
+  if (pageBefore !== undefined && page === undefined) {
+    profileStore.setState({ tab: 'main' });
+  }
+});
 
 const SEARCH_TERMS = [
   t.USER_SETTINGS_PROFILES,

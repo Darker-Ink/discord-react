@@ -2,7 +2,7 @@ import { MEGABYTE } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer } from 'discord-mana';
 import { accountModals } from '@/features/account';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 
 const MAX_SIZE = 10 * MEGABYTE;
 

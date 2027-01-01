@@ -1,8 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { Heading } from 'discord-mana';
 import type { ReactNode } from 'react';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { getShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { getShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { NameplateRow } from './preview/NameplateRow';
 import { ProfilePreview } from './preview/ProfilePreview';
 import styles from './ProfileLayout.module.css';

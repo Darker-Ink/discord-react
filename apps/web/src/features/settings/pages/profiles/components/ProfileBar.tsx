@@ -1,9 +1,9 @@
 import { MaxLength, ME } from '@discord/core';
 import { UnsavedChangesBar } from '@/shared/components/UnsavedChanges';
 import { useEditedServer } from '@/features/settings/pages/profiles/hooks/useEditedServer';
-import { useProfileState } from '@/features/settings/pages/profiles/hooks/useProfileState';
-import { discardProfileChanges } from '@/features/settings/pages/profiles/lib/profileStore';
-import { getBarError, saveProfile } from '@/features/settings/pages/profiles/lib/saveProfile';
+import { useProfileState } from '@/features/profile-form/hooks/useProfileState';
+import { discardProfileChanges } from '@/features/profile-form/lib/profileStore';
+import { getBarError, saveProfile } from '@/features/profile-form/lib/saveProfile';
 
 export const ProfileBar = () => {
   const serverId = useEditedServer()?.id ?? null;

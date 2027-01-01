@@ -1,7 +1,7 @@
 import { tokens, useImagePalette } from 'discord-mana';
 import { useMemo } from 'react';
-import { getShownAvatarURL } from '@/features/settings/pages/profiles/lib/shownProfile';
-import { suggestColors } from '@/features/settings/pages/profiles/lib/suggestColors';
+import { getShownAvatarURL } from '@/features/profile-form/lib/shownProfile';
+import { suggestColors } from '@/features/profile-form/lib/suggestColors';
 import type { ProfileForm } from './useProfileForm';
 
 const FALLBACK = tokens.unsafe_rawColors.PRIMARY_530.resolve({ saturation: 1 }).hex();

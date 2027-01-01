@@ -2,7 +2,7 @@ import { MaxLength, Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { getUserDisplayName, TextInput } from 'discord-mana';
 import { useId } from 'react';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { NameStylesSection } from './NameStylesSection';

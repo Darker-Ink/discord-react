@@ -1,5 +1,5 @@
 import { useStore } from 'zustand';
-import { profileStore } from '@/features/settings/pages/profiles/lib/profileStore';
+import { profileStore } from '@/features/profile-form/lib/profileStore';
 
 type ProfileState = ReturnType<typeof profileStore.getState>;
 

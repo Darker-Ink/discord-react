@@ -13,7 +13,7 @@ import {
   UserNameWithEffects,
 } from 'discord-mana';
 import { useRef } from 'react';
-import type { ShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
+import type { ShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { PreviewPicture } from './PreviewPicture';
 import styles from './NameplateRow.module.css';
 

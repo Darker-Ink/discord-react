@@ -2,7 +2,7 @@ import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { TextInput } from 'discord-mana';
 import { useId } from 'react';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import { ProfileSection } from './ProfileSection';
 
 export const PronounsSection = ({ form: { draft, saved, errors, change } }: { form: ProfileForm }) => {

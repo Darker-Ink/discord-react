@@ -2,7 +2,7 @@ import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ChannelTextArea, HiddenVisually } from 'discord-mana';
 import { useId, useMemo } from 'react';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { createResolvers } from '@/shared/lib/resolvers';
 import { ProfileSection } from './ProfileSection';

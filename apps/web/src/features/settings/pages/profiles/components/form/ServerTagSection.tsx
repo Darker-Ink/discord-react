@@ -2,7 +2,7 @@ import { GuildFeature, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ClanGuildIcon, getPrimaryGuild, GuildTagChip, Select, type APIProfileUser } from 'discord-mana';
 import { useOrderedGuilds } from '@/features/guild-list';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { ProfileSection } from './ProfileSection';
 import styles from './ServerTagSection.module.css';

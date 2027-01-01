@@ -1,4 +1,4 @@
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import type { SavedFields } from './profileFields';
 
 /** Whether the profile would have it after saving. */

@@ -1,7 +1,7 @@
 import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { useProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { useQuarantineErrors } from '@/features/settings/pages/profiles/hooks/useQuarantineErrors';
+import { useProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { useQuarantineErrors } from '@/features/profile-form/hooks/useQuarantineErrors';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { AboutMeSection } from './form/AboutMeSection';

@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, Heading, PencilIcon, UserBanner, type DisplayProfile } from 'discord-mana';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { changeBanner } from '@/features/settings/pages/profiles/lib/changeImages';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { changeBanner } from '@/features/profile-form/lib/changeImages';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import styles from './PreviewBanner.module.css';
 

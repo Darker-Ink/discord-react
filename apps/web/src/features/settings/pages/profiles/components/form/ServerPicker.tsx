@@ -1,8 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { GuildIcon, SearchableSelect } from 'discord-mana';
 import { useOrderedGuilds } from '@/features/guild-list';
-import { useHasProfileChanges } from '@/features/settings/pages/profiles/hooks/useHasProfileChanges';
-import { chooseProfileServer } from '@/features/settings/pages/profiles/lib/profileStore';
+import { useHasProfileChanges } from '@/features/profile-form/hooks/useHasProfileChanges';
+import { chooseProfileServer } from '@/features/profile-form/lib/profileStore';
 import { ProfileSection } from './ProfileSection';
 import styles from './ServerPicker.module.css';
 

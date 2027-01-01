@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { changeAvatar, changeBanner, removeAvatar } from '@/features/settings/pages/profiles/lib/changeImages';
-import { isEquipped } from '@/features/settings/pages/profiles/lib/isEquipped';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { changeAvatar, changeBanner, removeAvatar } from '@/features/profile-form/lib/changeImages';
+import { isEquipped } from '@/features/profile-form/lib/isEquipped';
 import { ChangeRemoveSection } from './ChangeRemoveSection';
 
 interface ImageSectionProps {

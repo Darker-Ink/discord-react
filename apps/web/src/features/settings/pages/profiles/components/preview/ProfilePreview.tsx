@@ -8,8 +8,8 @@ import {
   Button,
 } from 'discord-mana';
 import { ProfileContexts } from '@/features/user-profile';
-import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { getShownAvatarURL, type ShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
+import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { getShownAvatarURL, type ShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { PreviewAvatar } from './PreviewAvatar';
 import { PreviewBanner } from './PreviewBanner';
