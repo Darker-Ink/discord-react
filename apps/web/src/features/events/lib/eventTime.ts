@@ -1,6 +1,6 @@
+import { getEventSchedule, getEventStatus } from '@discord-react/core';
 import { GuildScheduledEventEntityType, GuildScheduledEventStatus } from 'discord-api-types/v10';
 import { HOUR, MINUTE, formatEventDate, formatTime, isSameDay } from './dates';
-import { getSchedule, getStatus } from './occurrences';
 import type { ScheduledEvent } from './types';
 
 type EventPhase = 'planned' | 'soon' | 'late' | 'live' | 'over' | 'canceled';
@@ -44,8 +44,8 @@ const describeSoon = (start: Date, now: Date) => {
 };
 
 export const getEventTime = (event: ScheduledEvent, occurrenceId: string | null, now: Date): EventTime => {
-  const { start, end } = getSchedule(event, occurrenceId);
-  const phase = getPhase(getStatus(event, occurrenceId), start, now);
+  const { start, end } = getEventSchedule(event, occurrenceId);
+  const phase = getPhase(getEventStatus(event, occurrenceId), start, now);
   const startText = formatEventDate(start, now);
   const endText = end ? (isSameDay(start, end) ? formatTime(end) : formatEventDate(end, now)) : undefined;
 

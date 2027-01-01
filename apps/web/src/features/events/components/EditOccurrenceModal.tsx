@@ -1,10 +1,10 @@
+import { getEventSchedule } from '@discord-react/core';
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
-import { updateOccurrence } from '@/features/events/lib/actions';
 import { addHours } from '@/features/events/lib/dates';
-import { getSchedule } from '@/features/events/lib/occurrences';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { FormModal } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 import { ScheduleFields } from './ScheduleFields';
 
 interface EditOccurrenceModalProps extends ModalRenderProps {
@@ -14,7 +14,7 @@ interface EditOccurrenceModalProps extends ModalRenderProps {
 
 /** Moves one event of a series. */
 export const EditOccurrenceModal = ({ event, occurrenceId, ...props }: EditOccurrenceModalProps) => {
-  const [initial] = useState(() => getSchedule(event, occurrenceId));
+  const [initial] = useState(() => getEventSchedule(event, occurrenceId));
   const [schedule, setSchedule] = useState(initial);
   const { start, end } = schedule;
 
@@ -27,7 +27,7 @@ export const EditOccurrenceModal = ({ event, occurrenceId, ...props }: EditOccur
       title="Edit this Event"
       submitText="Save Event"
       canSubmit={hasChanges && !error}
-      onSubmit={() => updateOccurrence(event, occurrenceId, schedule)}
+      onSubmit={() => client.scheduledEvents.updateOccurrence(event, occurrenceId, schedule)}
     >
       <ScheduleFields
         schedule={schedule}

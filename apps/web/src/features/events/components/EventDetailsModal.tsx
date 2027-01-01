@@ -1,7 +1,7 @@
+import { getNextOccurrenceId } from '@discord-react/core';
 import { useState } from 'react';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRenderProps } from 'discord-mana';
 import { useEventActions } from '@/features/events/hooks/useEventActions';
-import { getNextOccurrenceId } from '@/features/events/lib/occurrences';
 import type { EventDetails } from '@/features/events/lib/types';
 import type { Person } from '@/shared/lib/names';
 import { EventImage } from './EventImage';

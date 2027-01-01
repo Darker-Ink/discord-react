@@ -55,6 +55,7 @@ export * from './memberVerification';
 export * from './onboarding';
 export * from './serverLists';
 export * from './welcomeScreens';
+export * from './eventRsvps';
 export * from './expressions';
 export * from './sounds';
 export * from './stickerPacks';

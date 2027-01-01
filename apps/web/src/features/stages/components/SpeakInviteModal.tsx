@@ -1,6 +1,6 @@
 import { ExpressiveModal, InlineNotice, StageIcon, type ModalRenderProps } from 'discord-mana';
 import { useCloseGuard, useSubmit } from '@/features/modals';
-import { answerSpeakInvite } from '@/features/stages/lib/actions';
+import { client } from '@/shared/lib/client';
 import { STAGE_ARTWORK } from '@/shared/lib/artwork';
 import { SPEAK_INVITE_KEY } from '@/features/stages/lib/speakInvite';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -12,10 +12,11 @@ interface SpeakInviteModalProps extends ModalRenderProps {
 
 /** Shown when a moderator invites them to speak. Closing it any way says no. */
 export const SpeakInviteModal = ({ channel, onClose, ...props }: SpeakInviteModalProps) => {
-  const accept = useSubmit(() => answerSpeakInvite(channel, true), onClose);
+  const { guild_id: guildId = '' } = channel;
+  const accept = useSubmit(() => client.stages.speak(guildId, channel.id), onClose);
 
   const decline = () => {
-    void answerSpeakInvite(channel, false);
+    void client.stages.declineInvite(guildId, channel.id);
     onClose();
   };
 

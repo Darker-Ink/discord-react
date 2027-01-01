@@ -1,22 +1,19 @@
-import { useEffect, useState } from 'react';
-import { getInterestedUsers } from '@/features/events/lib/actions';
+import { useEffect } from 'react';
 import type { ScheduledEvent } from '@/features/events/lib/types';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { client } from '@/shared/lib/client';
 import type { Person } from '@/shared/lib/names';
 
 /** Loads the first 100. */
-export const useInterestedUsers = (event: ScheduledEvent, knownUsers: Person[] = []) => {
-  const [users, setUsers] = useState<Person[]>();
-  const [hasFailed, setHasFailed] = useState(false);
+export const useInterestedUsers = ({ id }: ScheduledEvent, knownUsers: Person[] = []) => {
+  const loaded = useClientStore('eventRsvps', ({ users }) => users[id]);
+  const users = loaded?.value?.flatMap(({ user, member }) => (user ? [{ ...user, nick: member?.nick }] : []));
 
-  useEffect(() => {
-    getInterestedUsers(event)
-      .then((answers) => setUsers(answers.map(({ user, member }) => ({ ...user, nick: member?.nick }) as Person)))
-      .catch(() => setHasFailed(true));
-  }, [event]);
+  useEffect(() => void client.scheduledEvents.loadUsers(id), [id]);
 
   return {
     users: users?.length ? users : knownUsers,
-    isLoading: !users && !hasFailed,
-    hasFailed,
+    isLoading: !users && !loaded?.error,
+    hasFailed: Boolean(loaded?.error),
   };
 };

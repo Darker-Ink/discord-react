@@ -1,7 +1,7 @@
+import { createRecurrenceRule, getRepeat } from '@discord-react/core';
 import type { Ref } from 'react';
 import { Stack, TextArea, TextInput } from 'discord-mana';
 import { changeStart, type DraftChange, type EventDraft } from '@/features/events/lib/eventDraft';
-import { createRecurrenceRule, getRepeat } from '@/features/events/lib/recurrence';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { CoverImageField } from './CoverImageField';
 import { ScheduleFields } from './ScheduleFields';

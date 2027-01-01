@@ -1,8 +1,8 @@
+import { getEventSchedule } from '@discord-react/core';
 import clsx from 'clsx';
 import { Badge, CalendarIcon, ClockIcon, Text, Tooltip } from 'discord-mana';
 import { useNow } from '@/features/events/hooks/useNow';
 import { getEventTime, type EventTime } from '@/features/events/lib/eventTime';
-import { getSchedule } from '@/features/events/lib/occurrences';
 import { describeRepeat } from '@/features/events/lib/recurrence';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import styles from './EventStatus.module.css';
@@ -49,7 +49,7 @@ export const EventStatus = ({ event, occurrenceId, showRepeat, isNew, className 
 
   const repeat =
     showRepeat && event.recurrence_rule
-      ? describeRepeat(event.recurrence_rule, getSchedule(event, occurrenceId).start)
+      ? describeRepeat(event.recurrence_rule, getEventSchedule(event, occurrenceId).start)
       : null;
 
   return (

@@ -1,12 +1,12 @@
+import type { EventSchedule, Repeat } from '@discord-react/core';
 import { Select, type ListboxOption } from 'discord-mana';
 import { addHours } from '@/features/events/lib/dates';
-import type { Schedule } from '@/features/events/lib/occurrences';
-import { getRepeatOptions, type Repeat } from '@/features/events/lib/recurrence';
+import { getRepeatOptions } from '@/features/events/lib/recurrence';
 import { DateTimeFields } from '@/shared/components/DateTimeFields';
 import styles from './ScheduleFields.module.css';
 
 interface ScheduleFieldsProps {
-  schedule: Schedule;
+  schedule: EventSchedule;
   onStartChange: (start: Date) => void;
   onEndChange: (end: Date) => void;
 

@@ -1,10 +1,10 @@
+import { type RecurrenceRule, createRecurrenceRule, getRepeat } from '@discord-react/core';
 import {
   GuildScheduledEventEntityType,
   GuildScheduledEventPrivacyLevel,
   GuildScheduledEventStatus,
 } from 'discord-api-types/v10';
 import { addHours } from './dates';
-import { createRecurrenceRule, getRepeat, type RecurrenceRule } from './recurrence';
 import type { ScheduledEvent } from './types';
 
 /** What's filled in while creating or editing an event. */
@@ -114,7 +114,10 @@ export const toEventBody = (draft: EventDraft) => {
     privacy_level: GuildScheduledEventPrivacyLevel.GuildOnly,
     scheduled_start_time: draft.start.toISOString(),
     scheduled_end_time: draft.end?.toISOString() ?? null,
-    entity_type: draft.entityType,
+
+    // It can't be saved before they picked one.
+    entity_type: draft.entityType!,
+
     channel_id: isExternal ? null : draft.channelId,
     entity_metadata: isExternal ? { location: draft.location.trim() } : null,
     recurrence_rule: draft.recurrenceRule,

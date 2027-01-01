@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Checkbox, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';
-import { startStage, updateStageTopic } from '@/features/stages/lib/actions';
 import { STAGE_ARTWORK } from '@/shared/lib/artwork';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
+import { client } from '@/shared/lib/client';
 import styles from './StageTopicModal.module.css';
 
 interface StageTopicModalProps extends ModalRenderProps {
@@ -44,8 +44,8 @@ export const StageTopicModal = ({
   const form = useSubmit(
     () =>
       isNew
-        ? startStage({ channelId, topic: topic.trim(), notifyEveryone: canNotify && isNotifying })
-        : updateStageTopic(channelId, topic.trim()),
+        ? client.stages.start(channelId, { topic: topic.trim(), notifyEveryone: canNotify && isNotifying })
+        : client.stages.update(channelId, topic.trim()),
     props.onClose,
   );
 

@@ -1,10 +1,10 @@
+import { getNextOccurrenceId } from '@discord-react/core';
 import { useState } from 'react';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import { Checkbox, type ModalRenderProps } from 'discord-mana';
-import { startEvent } from '@/features/events/lib/actions';
-import { getNextOccurrenceId } from '@/features/events/lib/occurrences';
 import type { EventDetails } from '@/features/events/lib/types';
 import { FormModal } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 import { EventCard } from './EventCard';
 
 interface StartEventModalProps extends EventDetails, ModalRenderProps {
@@ -18,7 +18,7 @@ export const StartEventModal = ({ transitionState, onClose, onStarted, ...detail
   const [notifyEveryone, setNotifyEveryone] = useState(isStage);
 
   const start = async () => {
-    await startEvent(event, notifyEveryone);
+    await client.scheduledEvents.start(event, { notifyEveryone });
     onJoinChannel?.();
     onStarted?.();
   };

@@ -1,20 +1,9 @@
-import type { APIGuild, APIGuildScheduledEvent, Snowflake } from 'discord-api-types/v10';
+import type { EventRsvp, ScheduledEvent } from '@discord-react/core';
+import type { APIGuild } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import type { Person } from '@/shared/lib/names';
 
-/** What's different about one event of a series. Null times are the ones the series has. */
-export interface EventException {
-  event_exception_id: Snowflake;
-  event_id: Snowflake;
-  guild_id: Snowflake;
-  scheduled_start_time: string | null;
-  scheduled_end_time: string | null;
-  is_canceled: boolean;
-}
-
-export type ScheduledEvent = APIGuildScheduledEvent & {
-  guild_scheduled_event_exceptions?: EventException[];
-};
+export type { EventRsvp, ScheduledEvent };
 
 export type EventGuild = Pick<APIGuild, 'id' | 'name' | 'icon'> &
   Partial<Pick<APIGuild, 'features' | 'vanity_url_code'>>;
@@ -33,17 +22,13 @@ export interface EventFormData {
   inviteChannelId?: string;
 }
 
-/** The answers of the user who's logged in. The answer for one event of a series goes before the one for the series. */
-export interface EventRsvp {
-  series: boolean;
-  occurrences: Record<Snowflake, boolean>;
-}
-
 /** An event with what's needed to show it and act on it. */
 export interface EventDetails extends EventFormData {
   event: ScheduledEvent;
   channel?: ChannelSummary;
   creator?: Person;
+
+  /** The user's own answers, until the client has them itself. */
   rsvp?: EventRsvp;
 
   /** They haven't seen it in the list before. */

@@ -1,7 +1,6 @@
+import { getOccurrenceId, getOccurrences } from '@discord-react/core';
 import { useMemo, useState } from 'react';
 import { Heading, ScrollerThin, TextButton } from 'discord-mana';
-import { getOccurrences } from '@/features/events/lib/recurrence';
-import { createIdFromDate } from '@/features/events/lib/snowflakes';
 import type { EventDetails } from '@/features/events/lib/types';
 import { OccurrenceRow } from './OccurrenceRow';
 import styles from './OccurrenceList.module.css';
@@ -42,7 +41,7 @@ export const OccurrenceList = ({ details, selectedId, onSelect, scrolls }: Occur
       <List className={scrolls ? styles.scroller : undefined}>
         {occurrences
           .slice(0, count)
-          .map(createIdFromDate)
+          .map(getOccurrenceId)
           .map((id) => (
             <OccurrenceRow
               key={id}

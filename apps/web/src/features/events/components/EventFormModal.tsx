@@ -1,3 +1,4 @@
+import { isEventActive } from '@discord-react/core';
 import { useRef, useState, type FormEvent } from 'react';
 import {
   Button,
@@ -13,7 +14,6 @@ import {
 } from 'discord-mana';
 import { useEventForm } from '@/features/events/hooks/useEventForm';
 import { getScheduleError, isLocationReady, toPreviewEvent } from '@/features/events/lib/eventDraft';
-import { isActive } from '@/features/events/lib/occurrences';
 import type { EventFormData, ScheduledEvent } from '@/features/events/lib/types';
 import type { Person } from '@/shared/lib/names';
 import { InfoStep } from './InfoStep';
@@ -36,7 +36,7 @@ const SHARE = 'share';
 
 export const EventFormModal = ({ event, creator, transitionState, onClose, ...data }: EventFormModalProps) => {
   const { draft, change, hasChanges, save, isSaving, error, inviteUrl } = useEventForm({ ...data, event, onClose });
-  const hasStarted = !!event && isActive(event);
+  const hasStarted = !!event && isEventActive(event);
   const [step, setStep] = useState(hasStarted ? INFO : LOCATION);
   const nameRef = useRef<HTMLInputElement>(null);
 

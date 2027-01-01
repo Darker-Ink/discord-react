@@ -1,30 +1,28 @@
-import { useState } from 'react';
+import { hasOccurrenceRsvp, isInterestedInEvent, NO_RSVP } from '@discord-react/core';
 import { showToast } from 'discord-mana';
-import { toggleRsvp } from '@/features/events/lib/actions';
-import { NO_ANSWER, hasOccurrenceAnswer, isInterested, toggleAnswer } from '@/features/events/lib/rsvp';
-import type { EventDetails, EventRsvp } from '@/features/events/lib/types';
+import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
 import { errorMessage } from '@/features/modals';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { client } from '@/shared/lib/client';
 
 /** The user's answer for an event, or for one event of a series. */
-export const useEventRsvp = ({ event, rsvp: savedRsvp = NO_ANSWER }: EventDetails, occurrenceId: string | null) => {
-  // The saved one can still be loading when this shows up.
-  const [changedRsvp, setRsvp] = useState<EventRsvp>();
-  const rsvp = changedRsvp ?? savedRsvp;
+export const useEventRsvp = ({ event, rsvp: givenRsvp = NO_RSVP }: EventDetails, occurrenceId: string | null) => {
+  const userId = useCurrentUser()?.id ?? '';
+  const rsvp = useClientStore('eventRsvps', ({ rsvps }) => rsvps[event.id]?.[userId]) ?? givenRsvp;
+  const hasAnswer = hasOccurrenceRsvp(rsvp, occurrenceId);
 
   const toggle = async (id: string | null) => {
-    setRsvp(toggleAnswer(rsvp, id));
-
     try {
-      await toggleRsvp(event, rsvp, id);
+      await client.scheduledEvents.toggleRsvp(event, id);
     } catch (error) {
-      setRsvp(rsvp);
       showToast({ text: errorMessage(error), variant: 'critical' });
     }
   };
 
   const ask = () => {
-    if (!occurrenceId || hasOccurrenceAnswer(rsvp, occurrenceId)) {
+    if (!occurrenceId || hasAnswer) {
       return toggle(occurrenceId);
     }
 
@@ -35,8 +33,8 @@ export const useEventRsvp = ({ event, rsvp: savedRsvp = NO_ANSWER }: EventDetail
   };
 
   return {
-    isInterested: isInterested(rsvp, occurrenceId),
-    canChangeSeries: !hasOccurrenceAnswer(rsvp, occurrenceId),
+    isInterested: isInterestedInEvent(rsvp, occurrenceId),
+    canChangeSeries: !hasAnswer,
     toggle,
 
     /** Asks which events of a series it's for when it isn't clear. */

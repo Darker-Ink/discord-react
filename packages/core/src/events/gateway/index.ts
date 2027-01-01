@@ -5,6 +5,7 @@ import type { GuildEvents } from './guilds';
 import type { InteractionEvents } from './interactions';
 import type { MemberEvents } from './members';
 import type { MessageEvents } from './messages';
+import type { ScheduledEventEvents } from './scheduledEvents';
 import type { ThreadEvents } from './threads';
 import type { UnreadEvents } from './unreads';
 import type { UserEvents } from './users';
@@ -17,6 +18,7 @@ export type * from './guilds';
 export type * from './interactions';
 export type * from './members';
 export type * from './messages';
+export type * from './scheduledEvents';
 export type * from './threads';
 export type * from './unreads';
 export type * from './users';
@@ -30,6 +32,7 @@ export interface AccountEvents
     ExpressionEvents,
     MemberEvents,
     ChannelEvents,
+    ScheduledEventEvents,
     ThreadEvents,
     MessageEvents,
     InteractionEvents,

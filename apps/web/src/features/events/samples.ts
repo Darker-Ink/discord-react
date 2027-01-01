@@ -1,3 +1,4 @@
+import { createRecurrenceRule, getOccurrenceId, getOccurrences } from '@discord-react/core';
 import {
   GuildScheduledEventEntityType,
   GuildScheduledEventPrivacyLevel,
@@ -5,8 +6,6 @@ import {
 } from 'discord-api-types/v10';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { addHours } from './lib/dates';
-import { createRecurrenceRule, getOccurrences } from './lib/recurrence';
-import { createIdFromDate } from './lib/snowflakes';
 import type { EventDetails, ScheduledEvent } from './lib/types';
 import { eventModals } from './modals';
 
@@ -53,7 +52,7 @@ const movieRule = createRecurrenceRule('weekly', movieStart)!;
 const [, secondMovie, thirdMovie] = getOccurrences(movieRule, movieStart, 3);
 
 const createException = (date: Date, isCanceled: boolean) => ({
-  event_exception_id: createIdFromDate(date),
+  event_exception_id: getOccurrenceId(date),
   event_id: '601',
   guild_id: sampleGuild.id,
   scheduled_start_time: isCanceled ? null : addHours(date, 1).toISOString(),
@@ -125,7 +124,7 @@ export const samples: ModalSamples = {
     'Start event': () => eventModals.start.open(details.standup),
 
     'Edit one event of a series': () =>
-      eventModals.editOccurrence.open({ event: movieNight, occurrenceId: createIdFromDate(movieStart) }),
+      eventModals.editOccurrence.open({ event: movieNight, occurrenceId: getOccurrenceId(movieStart) }),
 
     'Edit all events of a series': () => eventModals.editSeries.open({ onConfirm: () => {} }),
     'Interested in one or all': () => eventModals.rsvp.open({ isInterested: false, onSubmit: () => {} }),

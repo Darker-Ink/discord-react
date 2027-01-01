@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { createEvent, createEventInvite, updateEvent } from '@/features/events/lib/actions';
-import { createDraft, hasScheduleChanged, isSameDraft, type DraftChange } from '@/features/events/lib/eventDraft';
+import { createEventInvite } from '@/features/events/lib/actions';
+import {
+  createDraft,
+  hasScheduleChanged,
+  isSameDraft,
+  toEventBody,
+  type DraftChange,
+} from '@/features/events/lib/eventDraft';
 import { getEventInviteUrl } from '@/features/events/lib/eventLinks';
 import type { EventFormData, ScheduledEvent } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
 import { useSubmit } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 
 interface EventFormOptions extends EventFormData {
   event?: ScheduledEvent;
@@ -18,7 +25,7 @@ export const useEventForm = ({ event, guild, inviteChannelId, onClose }: EventFo
   const [inviteUrl, setInviteUrl] = useState<string>();
 
   const create = async () => {
-    const created = await createEvent(guild.id, draft);
+    const created = await client.scheduledEvents.create(guild.id, toEventBody(draft));
     const channelId = draft.channelId ?? inviteChannelId;
 
     if (!created || !inviteChannelId || !channelId) {
@@ -33,7 +40,7 @@ export const useEventForm = ({ event, guild, inviteChannelId, onClose }: EventFo
   };
 
   const update = async (current: ScheduledEvent) => {
-    await updateEvent(current, draft);
+    await client.scheduledEvents.update(current, toEventBody(draft));
     onClose();
   };
 

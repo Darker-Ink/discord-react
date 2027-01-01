@@ -35,6 +35,7 @@ import { createReportActions } from './reports';
 import { createRoleActions } from './roles';
 import { createServerListActions } from './serverLists';
 import { createSearchActions } from './search';
+import { createScheduledEventActions } from './scheduledEvents';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
@@ -78,6 +79,7 @@ export type * from './reports';
 export type * from './roles';
 export { getSearchPageCount, RESULTS_PER_PAGE, type SearchOptions } from './search';
 export type { NewCustomStatus, SettableStatus } from './settings';
+export type { ScheduledEventDetails } from './scheduledEvents';
 export type { StageOptions } from './stages';
 export type { ThreadSearch } from './threads';
 export { UploadError } from './uploads';
@@ -92,6 +94,8 @@ export const createActions = (context: ActionContext) => {
   const uploader = createUploader(context);
 
   const threads = createThreadActions(context);
+
+  const stages = createStageActions(context);
 
   return {
     account: createAccountActions(context),
@@ -130,7 +134,8 @@ export const createActions = (context: ActionContext) => {
     serverLists: createServerListActions(context),
     search: createSearchActions(context),
     settings,
-    stages: createStageActions(context),
+    scheduledEvents: createScheduledEventActions(context, stages),
+    stages,
     subscriptions: createSubscriptionActions(context),
     threads,
     uploads: createUploadActions(context, uploader),

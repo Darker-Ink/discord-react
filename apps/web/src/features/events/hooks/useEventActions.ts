@@ -1,8 +1,8 @@
+import { findEventException, isEventActive } from '@discord-react/core';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import { BellIcon, CheckmarkLargeIcon, LinkIcon, type ButtonProps } from 'discord-mana';
 import { canStart } from '@/features/events/lib/eventTime';
 import { getEventUrl } from '@/features/events/lib/eventLinks';
-import { findException, isActive } from '@/features/events/lib/occurrences';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
 import { useCopyLink } from './useCopyLink';
@@ -27,7 +27,7 @@ const getJoinText = ({ event, isJoined, canConnect = true }: EventDetails) => {
 export const useEventActions = (details: EventDetails, occurrenceId: string | null, onActionTaken?: () => void) => {
   const { event, canManage, canConnect = true, onJoinChannel } = details;
   const isExternal = event.entity_type === External;
-  const isCanceled = !!findException(event, occurrenceId)?.is_canceled;
+  const isCanceled = !!findEventException(event, occurrenceId)?.is_canceled;
   const rsvp = useEventRsvp(details, occurrenceId);
   const link = useCopyLink(getEventUrl(event, occurrenceId));
   const now = useNow();
@@ -42,7 +42,7 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
     },
   ];
 
-  if (!isActive(event)) {
+  if (!isEventActive(event)) {
     actions.push({
       variant: rsvp.isInterested ? 'active' : 'secondary',
       icon: rsvp.isInterested ? CheckmarkLargeIcon : BellIcon,

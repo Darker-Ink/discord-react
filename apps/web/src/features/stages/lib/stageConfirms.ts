@@ -1,5 +1,5 @@
 import { defineAlert, defineConfirm } from '@/features/modals';
-import { endStage } from './actions';
+import { client } from '@/shared/lib/client';
 
 const NO_SPEAKERS = 'A Stage with no speakers will automatically end after a few minutes.';
 
@@ -12,7 +12,7 @@ export const endStageOnLeave = defineConfirm(({ channelId, onLeave }: { channelI
   onCancel: onLeave,
 
   onConfirm: async () => {
-    await endStage(channelId);
+    await client.stages.end(channelId);
     onLeave();
   },
 }));
@@ -22,14 +22,14 @@ export const endStageWithoutSpeakers = defineConfirm(({ channelId }: { channelId
   title: 'Do you want to end the Stage?',
   subtitle: NO_SPEAKERS,
   confirmText: 'End Stage',
-  onConfirm: () => endStage(channelId),
+  onConfirm: () => client.stages.end(channelId),
 }));
 
 export const endStageForEveryone = defineConfirm(({ channelId }: { channelId: string }) => ({
   title: 'Are you sure you want to end the Stage for everyone?',
   subtitle: 'The Stage will end immediately.',
   confirmText: 'End Stage',
-  onConfirm: () => endStage(channelId),
+  onConfirm: () => client.stages.end(channelId),
 }));
 
 export const stageFull = defineAlert(() => ({

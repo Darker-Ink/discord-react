@@ -1,5 +1,5 @@
+import { findEventException, getEventSchedule, isEventActive } from '@discord-react/core';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
-import { findException, getSchedule, isActive } from './occurrences';
 import type { EventDetails } from './types';
 
 /** What can be done with an event right now. */
@@ -8,9 +8,9 @@ export const getEventMenuState = (
   occurrenceId: string | null,
   isInSeriesList: boolean,
 ) => {
-  const isRunning = isActive(event);
-  const isCanceled = !!findException(event, occurrenceId)?.is_canceled;
-  const isInFuture = getSchedule(event, occurrenceId).start > new Date();
+  const isRunning = isEventActive(event);
+  const isCanceled = !!findEventException(event, occurrenceId)?.is_canceled;
+  const isInFuture = getEventSchedule(event, occurrenceId).start > new Date();
 
   return {
     isActive: isRunning,

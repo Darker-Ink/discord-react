@@ -1,6 +1,6 @@
 import { closeAllModals } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
-import { cancelEvent, cancelOccurrence, endEvent } from './lib/actions';
+import { client } from '@/shared/lib/client';
 import type { ScheduledEvent } from './lib/types';
 
 const eventForm = defineModal(() => import('./components/EventFormModal').then((module) => module.EventFormModal));
@@ -50,7 +50,12 @@ export const eventModals = {
       ),
       confirmText: isSeries ? 'Cancel all Events' : 'Cancel Event',
       cancelText: 'Never Mind',
-      onConfirm: () => (occurrenceId ? cancelOccurrence(event, occurrenceId) : cancelEvent(event)),
+
+      onConfirm: () => {
+        return occurrenceId
+          ? client.scheduledEvents.cancelOccurrence(event, occurrenceId)
+          : client.scheduledEvents.cancel(event);
+      },
     };
   }),
 
@@ -60,7 +65,7 @@ export const eventModals = {
     confirmText: 'Yes, end the event',
 
     onConfirm: async () => {
-      await endEvent(event);
+      await client.scheduledEvents.end(event);
       closeAllModals();
     },
   })),
@@ -74,7 +79,7 @@ export const eventModals = {
     onCancel: onLeave,
 
     onConfirm: async () => {
-      await endEvent(event);
+      await client.scheduledEvents.end(event);
       onLeave();
     },
   })),

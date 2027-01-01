@@ -1,11 +1,11 @@
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useEventRsvp } from '@/features/events/hooks/useEventRsvp';
 import { getEventMenuState } from '@/features/events/lib/eventMenuState';
-import { restoreOccurrence } from '@/features/events/lib/actions';
 import { downloadCalendarFile, openCalendarSite } from '@/features/events/lib/calendarLinks';
 import { copyEventUrl } from '@/features/events/lib/eventLinks';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
+import { client } from '@/shared/lib/client';
 
 export interface EventMenuProps {
   details: EventDetails;
@@ -85,7 +85,11 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
         )}
 
         {can.restore && occurrenceId && (
-          <MenuItem id="restore" label="Restore Event" action={() => restoreOccurrence(event, occurrenceId)} />
+          <MenuItem
+            id="restore"
+            label="Restore Event"
+            action={() => client.scheduledEvents.restoreOccurrence(event, occurrenceId)}
+          />
         )}
 
         {occurrenceId ? (

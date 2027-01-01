@@ -783,6 +783,17 @@ export const VoiceEffectAnimation = {
   Basic: 1,
 } as const;
 
+/** Someone's answer to a scheduled event. */
+export const RsvpResponse = {
+  Uninterested: 0,
+  Interested: 1,
+} as const;
+
+export type RsvpResponse = (typeof RsvpResponse)[keyof typeof RsvpResponse];
+
+/** How many events of a series Discord counts in one request. */
+export const MAX_COUNTED_OCCURRENCES = 10;
+
 /** How many of the picked tags a post needs. */
 export const ForumTagMatch = {
   Some: 'match_some',

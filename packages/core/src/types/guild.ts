@@ -1,12 +1,4 @@
-import type {
-  APIEmoji,
-  APIGuild,
-  APIGuildMember,
-  APIGuildScheduledEvent,
-  APIRole,
-  APIStageInstance,
-  APISticker,
-} from 'discord-api-types/v10';
+import type { APIEmoji, APIGuild, APIGuildMember, APIRole, APIStageInstance, APISticker } from 'discord-api-types/v10';
 import type { DisplayNameStyles } from './user';
 
 /** What servers bought with boosts one by one, in place of what comes with a level. */
@@ -48,8 +40,6 @@ export interface Member extends Omit<APIGuildMember, 'user' | 'deaf' | 'mute' | 
 }
 
 export type Role = APIRole;
-
-export type ScheduledEvent = APIGuildScheduledEvent;
 
 export type StageInstance = APIStageInstance;
 

@@ -1,6 +1,6 @@
+import { getNextOccurrenceId } from '@discord-react/core';
 import { Button, ButtonGroup } from 'discord-mana';
 import { useEventActions } from '@/features/events/hooks/useEventActions';
-import { getNextOccurrenceId } from '@/features/events/lib/occurrences';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
 import { EventCard } from './EventCard';
