@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "Ο χρήστης $[{actorName}](actorHook) ξεκίνησε ένα νήμα: **[{threadName}](threadOnClick)**. Δες όλα τα [νήματα](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "Ο χρήστης $[{actorName}](actorHook) πρόσθεσε τον χρήστη $[{targetName}](targetHook) στο νήμα.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "Ο χρήστης $[{actorName}](actorHook) αφαίρεσε τον χρήστη $[{targetName}](targetHook) από το νήμα.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "Ο χρήστης $[{username}](usernameHook) άλλαξε το όνομα του νήματος σε: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "Ο χρήστης $[{username}](usernameHook) άλλαξε το όνομα του νήματος: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Συγγνώμη, δεν μπορέσαμε να φορτώσουμε το πρώτο μήνυμα σε αυτό το νήμα",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "άγνωστος-χρήστης",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) και $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) και $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) και $[{otherCount} άλλοι](othersHook)}} ήταν μαζί για {duration}.",

@@ -202,5 +202,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Pasveikinimo žinutės turi turėti autorių",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Pasveikinimo žinutės turi turėti ir autorių, ir bent {minLength} simbolių (-us).",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Pasveikinimo žinutės turi būti bent {minLength} simbolių.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Peršokti"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Ieškoti"
 }

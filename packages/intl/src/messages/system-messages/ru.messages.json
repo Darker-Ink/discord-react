@@ -126,7 +126,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) начинает ветку: **[{threadName}](threadOnClick)**. Показать все [ветки](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) добавляет $[{targetName}](targetHook) к ветке.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) удаляет $[{targetName}](targetHook) из ветки.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) меняет название ветки на: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) меняет название ветки: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Ой! Нам не удалось загрузить первое сообщение в этой ветке",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "неизвестный-пользователь",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook)Пользователь  и $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) и $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) и ещё $[{otherCount} человек](othersHook)}} {userCount, plural, one {общался} other {общались}} {duration}.",

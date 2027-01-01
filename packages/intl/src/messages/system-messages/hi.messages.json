@@ -69,7 +69,7 @@
   "SYSTEM_MESSAGE_CHANNEL_FOLLOW_ADD_HOOK": "$[{username}](usernameHook) ने इस चैनल में **$[{webhookName}](webhookNameHook)** ऐड किया है. इसकी सबसे अहम अपडेट यहां पर दिखेंगी.",
   "SYSTEM_MESSAGE_CHANNEL_ICON_CHANGE_HOOK": "$[{username}](usernameHook) ने ग्रुप का आइकन बदल दिया.",
   "SYSTEM_MESSAGE_CHANNEL_ICON_CHANGE_HOOK_EDITABLE": "$[{username}](usernameHook) ने ग्रुप का आइकन बदल दिया. [{editGroupButton}](onEditGroup)",
-  "SYSTEM_MESSAGE_CHANNEL_LINKED_TO_LOBBY_NEW": "$[{username}](usernameHook) ने इस चैनल को $[{applicationName}](applicationNameHook) से लिंक किया है. मैसेज अब सिंक हो रहे हैं. [और जानें]({helpdeskArticle})",
+  "SYSTEM_MESSAGE_CHANNEL_LINKED_TO_LOBBY_NEW": "$[{username}](usernameHook) ने इस चैनल को $[{applicationName}](applicationNameHook) से लिंक किया है. मैसेज अब सिंक हो रहे हैं. [और जानें",
   "SYSTEM_MESSAGE_CHANNEL_NAME_CHANGE2": "$[{username}](usernameHook) ने चैनल का नाम बदल दिया: **{channelName}**",
   "SYSTEM_MESSAGE_CHANNEL_NAME_CHANGE_HOOK_EDITABLE": "$[{username}](usernameHook) ने ग्रुप का नाम बदल दिया: **{channelName}**. [{editGroupButton}](onEditGroup)",
   "SYSTEM_MESSAGE_CHANNEL_NAME_REMOVED_HOOK_EDITABLE": "$[{username}](usernameHook) ने कस्टम ग्रुप नाम को हटा दिया है. [{editGroupButton}](onEditGroup)",

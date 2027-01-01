@@ -5,7 +5,7 @@
   "APPLICATION_COMMAND_NO_COMMANDS": "Không có câu lệnh khả dụng",
   "APPS": "Ứng dụng",
   "BAN_USER": "Cấm {user}",
-  "CHANGE_DM_OWNER": "Trao chủ nhóm",
+  "CHANGE_DM_OWNER": "Trao quyền chủ nhóm",
   "CHANGE_FRIEND_NICKNAME": "Đổi Biệt danh Bạn bè",
   "CHANGE_IDENTITY": "Chỉnh Sửa Hồ Sơ Theo Máy Chủ",
   "CLOSE_DM": "Đóng trò chuyện",

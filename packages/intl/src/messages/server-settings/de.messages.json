@@ -198,5 +198,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Willkommensnachrichten erfordern einen Autor.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Willkommensnachrichten erfordern sowohl einen Autor als auch eine Nachricht von mindestens {minLength} Zeichen.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Willkommensnachrichten erfordern eine Nachricht von mindestens {minLength} Zeichen.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Spulen"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Suchen"
 }

@@ -35,7 +35,7 @@
   "WIDGETS_GAME_STATS": "Statystyki gry",
   "WIDGETS_INTERESTS": "Zainteresowania",
   "WIDGETS_MAX_GAMES_EXCEEDED_NOTICE": "Możesz dodać maksymalnie tyle gier: {maxGames}. Usuń jedną, aby zapisać.",
-  "WIDGETS_MAX_WIDGETS_REACHED": "Możesz dodać maksymalnie tyle widgetów: {maxWidgets}. Usuń jeden, zanim dodasz kolejny.",
+  "WIDGETS_MAX_WIDGETS_REACHED": "Możesz dodać maksymalnie {maxWidgets} widgetów. Usuń jeden, zanim dodasz kolejny.",
   "WIDGETS_MODAL_ALL_WIDGETS_ADDED": "Dodałeś(-aś) już wszystkie widgety, które mamy! 🎉 Pracujemy nad kolejnymi. Sprawdź ponownie wkrótce!",
   "WIDGETS_PLUS_ADD_GAME_TITLE_CASE": "Dodaj grę",
   "WIDGETS_REMOVE_BYPASS_CONFIRMATION_HINT": "Wskazówka: możesz przytrzymać Shift podczas klikania Usuń, aby pominąć to potwierdzenie.",

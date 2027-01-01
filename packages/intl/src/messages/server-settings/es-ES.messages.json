@@ -203,5 +203,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Los mensajes de bienvenida deben tener un autor.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Los mensajes de bienvenida deben tener un autor y una extensión de al menos {minLength} caracteres.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Los mensajes de bienvenida deben tener una extensión de al menos {minLength} caracteres.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Desplazar"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Buscar"
 }

@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) započeo je nit: **[{threadName}](threadOnClick)**. Vidi sve [niti](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) dodao $[{targetName}](targetHook) u nit.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) uklonio $[{targetName}](targetHook) iz niti.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) je promijenio/la ime niti u: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) je promijenio/la naziv niti: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Žao nam je, nismo uspjeli učitati prvu poruku u ovu nit",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "nepoznati-korisnik",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) i $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) i $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) i još $[{otherCount} drugi(h)](othersHook)}} {userCount, plural, one {se} other {}} družilo {duration}.",

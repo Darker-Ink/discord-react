@@ -201,5 +201,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Uvítací zpráva musí obsahovat autora",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Uvítací zprávy musí obsahovat autora a text zprávy o délce alespoň {minLength} znaků.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Uvítací zprávy musí obsahovat text zprávy o délce alespoň {minLength} znaků.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Posunout"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Hledat"
 }

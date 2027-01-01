@@ -123,7 +123,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) aloitti ketjun: **[{threadName}](threadOnClick)**. Näytä kaikki [ketjut](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) lisäsi käyttäjän $[{targetName}](targetHook) ketjuun.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) poisti käyttäjän $[{targetName}](targetHook) ketjusta.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) vaihtoi ketjun nimen: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) muutti ketjun nimeä: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Tämän ketjun ensimmäisen viestin lataaminen ei onnistunut",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "tuntematon-käyttäjä",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) ja $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) ja $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) ja $[{otherCount} muuta](othersHook)}} {userCount, plural, one {hengaili} other {hengailivat}} {duration}.",

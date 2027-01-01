@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) がスレッド：**[{threadName}](threadOnClick)** を開始しました。すべてのスレッドを見る場合は[こちら](viewThreadsOnClick)。",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) が $[{targetName}](targetHook) をスレッドに追加しました。",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) が $[{targetName}](targetHook) をスレッドから削除しました。",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook)がスレッド名を変更しました：**{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook)さんがスレッド名を変更しました：**{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "申し訳ありません。このスレッドの最初のメッセージを読み込めませんでした",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "不明なユーザー",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook)と$[{username2}](username2Hook)} 3 {$[{username}](usernameHook)、$[{username2}](username2Hook)、$[{username3}](username3Hook)} other {$[{username}](usernameHook)、$[{username2}](username2Hook)、$[他{otherCount}人が](othersHook)}}{duration}おしゃべりしました。",

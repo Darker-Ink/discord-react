@@ -199,5 +199,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Mesajele de bun venit trebuie să aibă autor",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Mesajele de bun venit trebuie să aibă autor și un mesaj de cel puțin {minLength} caractere.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Mesajele de bun venit trebuie să aibă un mesaj de cel puțin {minLength} caractere.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Derulează"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Caută"
 }

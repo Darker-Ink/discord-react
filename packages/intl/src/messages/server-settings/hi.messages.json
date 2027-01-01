@@ -201,5 +201,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "वेलकम मैसेज के लिए ऑथर की ज़रूरत होती है",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "वेलकम मैसेज के लिए ऑथर और कम से कम {minLength} कैरेक्टर के मैसेज, की ज़रूरत होती है.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "वेलकम मैसेज के लिए कम से कम {minLength} कैरेक्टर के मैसेज की ज़रूरत होती है.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "सीक करें"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "देखें"
 }

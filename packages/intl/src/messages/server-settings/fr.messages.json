@@ -202,5 +202,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Les messages de bienvenue nécessitent un auteur",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Les messages de bienvenue nécessitent à la fois un auteur et un message d'au moins {minLength} caractères.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Les messages de bienvenue nécessitent un message d'au moins {minLength} caractères.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Navigation"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Rechercher"
 }

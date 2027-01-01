@@ -13,7 +13,7 @@
   "GUILD_EVENT_INVITE_MODAL_TITLE": "Invite des amis à rejoindre l'événement",
   "HUB_INVITE_HEADER": "Invite des amis au Pôle étudiant de ton établissement scolaire",
   "HUB_INVITE_SUBHEADER": "Il te faut une adresse e-mail étudiante pour rejoindre.",
-  "INSTANT_INVITE_EXPIRES": "Expiration",
+  "INSTANT_INVITE_EXPIRES": "Date d'expiration",
   "INSTANT_INVITE_INVITER": "Hôte",
   "INSTANT_INVITE_INVITE_CODE": "Code d'invitation",
   "INSTANT_INVITE_MODAL_TITLE": "Inviter des amis sur **{name}**",

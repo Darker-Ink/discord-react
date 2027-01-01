@@ -125,7 +125,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) 开始了一个子区：**[{threadName}](threadOnClick)**。查看所有[子区](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) 邀请 $[{targetName}](targetHook) 加入子区。",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) 将 $[{targetName}](targetHook) 移除出了子区。",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) 重命名子区为：**{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) 更改了子区名称：**{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "抱歉，我们无法在此子区中加载第一条消息",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "未知用户",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook)和$[{username2}](username2Hook)} 3 {$[{username}](usernameHook)、$[{username2}](username2Hook)以及$[{username3}](username3Hook)} other {$[{username}](usernameHook)、$[{username2}](username2Hook)和$[{otherCount}其他人](othersHook)}}聚在一起玩了 {duration}。",

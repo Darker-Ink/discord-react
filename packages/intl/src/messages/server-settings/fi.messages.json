@@ -202,5 +202,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Tervetuloviestillä on oltava kirjoittaja",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Tervetuloviestiin on määritettävä sekä kirjoittaja että vähintään {minLength} merkin pituinen viesti.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Tervetuloviestin on oltava vähintään {minLength} merkin pituinen.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Siirry"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Etsi"
 }

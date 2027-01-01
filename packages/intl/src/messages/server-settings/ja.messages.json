@@ -201,5 +201,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "歓迎メッセージには作者が必要です",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "歓迎メッセージには、作者と{minLength}文字以上のメッセージの両方が必要です。",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "歓迎メッセージには{minLength}文字以上のメッセージが必要です。",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "シーク"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "探す"
 }

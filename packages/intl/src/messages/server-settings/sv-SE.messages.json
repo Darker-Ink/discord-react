@@ -199,5 +199,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Välkomstmeddelanden kräver en författare",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Välkomstmeddelanden kräver både författare och ett meddelande på minst {minLength} tecken.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Välkomstmeddelanden kräver ett meddelande på minst {minLength} tecken.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Spola"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Sök"
 }

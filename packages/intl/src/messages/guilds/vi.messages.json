@@ -10,7 +10,7 @@
   "CHANNEL_NOTIFICATION_OVERRIDE_NOTHING_LABEL": "Không có gì cho {channelName}",
   "CHANNEL_OR_CATEGORY": "Kênh hoặc Danh mục",
   "CONNECTIONS_ROLES_CHANNEL_CALL_TO_ACTION_LEARN_MORE": "Kết nối các tài khoản hoặc ứng dụng của bạn để nhận Vai Trò Đã Liên Kết trong máy chủ này. [Tìm hiểu thêm]({helpdeskArticleUrl}).",
-  "CONNECTIONS_ROLES_CHANNEL_LEAVE_VERIFIED_ROLE": "Rời khỏi Vai Trò Đã Liên Kết",
+  "CONNECTIONS_ROLES_CHANNEL_LEAVE_VERIFIED_ROLE": "Từ bỏ vai trò đã liên kết",
   "CONNECTIONS_ROLES_CHANNEL_NAME": "Vai Trò Đã Liên Kết",
   "CREATE_SERVER_DEFAULT_SERVER_NAME_FORMAT": "Máy chủ của {username}",
   "CREATE_SERVER_GUIDELINES": "Khi tạo máy chủ, nghĩa là bạn đã đồng ý với **[Nguyên Tắc Cộng Đồng]({guidelinesURL})** của Discord.",

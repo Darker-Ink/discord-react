@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) gondolatmenetet kezdett: **[{threadName}](threadOnClick)**. Nézz meg minden [gondolatmenetet](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) hozzáadta a gondolatmenethez: $[{targetName}](targetHook).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) eltávolította a gondolatmenetből: $[{targetName}](targetHook).",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) megváltoztatta a gondolatmenet nevét: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) módosította a gondolatmenet nevét: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Sajnáljuk, de nem sikerült a gondolatmenet első üzenetét betölteni",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "ismeretlen-felhasználó",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) és $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) és $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) és $[{otherCount} további személy](othersHook)}} együtt lazult ennyi ideig: {duration}.",

@@ -201,5 +201,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Hoş geldin mesajlarının bir yazarı olmalıdır",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Hoş geldin mesajları hem bir yazar hem de en az {minLength} karakter içeren bir mesaj içermelidir.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Hoş geldin mesajları en az {minLength} karakter içeren bir mesaj içermelidir.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Oynatma konumunu değiştir"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Ara"
 }

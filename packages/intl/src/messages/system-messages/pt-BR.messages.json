@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) iniciou um tópico: **[{threadName}](threadOnClick)**. Veja todos os [tópicos](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) adicionou $[{targetName}](targetHook) ao tópico.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) removeu $[{targetName}](targetHook) do tópico.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) mudou o nome do tópico: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) alterou o nome do tópico: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Foi mal, não deu para carregar a primeira mensagem deste tópico",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "usuário-desconhecido",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) e $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) e $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook), e $[{otherCount} outros](othersHook)}} {userCount, plural, one {estava} other {estavam}} se encontrando por {duration}.",

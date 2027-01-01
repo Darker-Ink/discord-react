@@ -122,7 +122,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) is een thread begonnen: **[{threadName}](threadOnClick)**. Alle [threads](viewThreadsOnClick) tonen.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) heeft $[{targetName}](targetHook) toegevoegd aan de thread.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) heeft $[{targetName}](targetHook) verwijderd uit de groep.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) wijzigde de threadnaam: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) heeft de threadnaam gewijzigd: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Sorry, we konden het eerste bericht van deze thread niet laden",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "onbekende-gebruiker",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) en $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) en $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) en $[{otherCount} anderen](othersHook)}} {userCount, plural, one {was} other {waren}} {duration} lang aan het chillen.",

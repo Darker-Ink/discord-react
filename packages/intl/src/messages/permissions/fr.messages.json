@@ -148,7 +148,7 @@
   "ROLE_PERMISSIONS_SECTION_MEMBERSHIP": "Permissions des membres",
   "ROLE_PERMISSIONS_SECTION_STAGE": "Permissions de salon de conférence",
   "ROLE_PERMISSIONS_SECTION_TEXT": "Permissions de salon textuel",
-  "ROLE_PERMISSIONS_SECTION_VOICE": "Permissions de salon vocal",
+  "ROLE_PERMISSIONS_SECTION_VOICE": "Permissions du salon vocal",
   "ROLE_PERMISSIONS_SECTION_VOICE_CHAT": "Permissions de salon de discussion vocale",
   "ROLE_PERMISSIONS_SECTION_VOICE_CHAT_DESCRIPTION": "La modération automatique permet de simplifier le suivi du chat textuel dans un salon vocal. [Activer l’AutoMod](setUpAutomod)",
   "ROLE_PERMISSIONS_SEND_MESSAGES_DESCRIPTION_ANNOUNCEMENT": "Permet aux membres de publier leurs propres messages sur tous les serveurs abonnés à ce [salon des annonces]({articleURL}).",

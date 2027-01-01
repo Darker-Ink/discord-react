@@ -123,7 +123,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) startede en tråd: **[{threadName}](threadOnClick)**. Se alle [tråde](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) føjede $[{targetName}](targetHook) til tråden.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) fjernede $[{targetName}](targetHook) fra tråden.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) ændrede trådnavnet: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) har ændret trådens navn til: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Beklager. Vi kunne ikke indlæse den første meddelelse i denne tråd",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "ukendt-bruger",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) og $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) og $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) og $[{otherCount} andre](othersHook)}} hang ud i {duration}.",

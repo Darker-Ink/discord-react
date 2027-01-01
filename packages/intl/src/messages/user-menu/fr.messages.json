@@ -5,7 +5,7 @@
   "APPLICATION_COMMAND_NO_COMMANDS": "Aucune commande n'est disponible",
   "APPS": "Applications",
   "BAN_USER": "Bannir {user}",
-  "CHANGE_DM_OWNER": "Définir le propriétaire du groupe",
+  "CHANGE_DM_OWNER": "Définir comme propriétaire du groupe",
   "CHANGE_FRIEND_NICKNAME": "Modifier un pseudo d'ami",
   "CHANGE_IDENTITY": "Modifier le profil par serveur",
   "CLOSE_DM": "Fermer le MP",

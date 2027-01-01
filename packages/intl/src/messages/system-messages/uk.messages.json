@@ -126,7 +126,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) розпочинає гілку: **[{threadName}](threadOnClick)**. Дивитися усі [гілки](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) додає $[{targetName}](targetHook) до гілки.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) видаляє $[{targetName}](targetHook) з гілки.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) змінив назву гілки на: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) змінює назву гілки на: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Вибач, ми не можемо завантажити перше повідомлення в цій гілці",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "невідомий-користувач",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) і $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) і $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) і ще $[{otherCount} інших](othersHook)}} {userCount, plural, one {зависав} other {зависали}} протягом {duration}.",

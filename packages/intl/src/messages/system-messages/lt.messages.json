@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) pradėjo giją: **[{threadName}](threadOnClick)**. Peržiūrėti visas [gijas](viewThreadsOnClick).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) pridėjo $[{targetName}](targetHook) į giją.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) pašalino $[{targetName}](targetHook) iš gijos.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) pakeitė gijos pavadinimą į: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) pakeitė gijos pavadinimą: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "Atsiprašome, negalėjome įkelti pirmos šios gijos žinutės",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "nežinomas-naudotojas",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) ir $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) ir $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) ir dar $[{otherCount}](othersHook)}} bendravo {duration}.",

@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) 님이 **[{threadName}](threadOnClick)** 스레드를 시작하셨어요([스레드](viewThreadsOnClick) 모두 보기).",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) 님이 $[{targetName}](targetHook) 님을 스레드에 추가했어요.",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) 님이 $[{targetName}](targetHook) 님을 스레드에서 제거했어요.",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) 님이 스레드 이름을 변경하셨어요: **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) 님이 스레드 이름을 변경했어요. 새 이름: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "죄송하지만 스레드에서 첫 메시지를 불러오지 못했어요",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "알수없는-사용자",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) 님, $[{username2}](username2Hook)} 3 {$[{username}](usernameHook) 님, $[{username2}](username2Hook) 님, $[{username3}](username3Hook)} other {$[{username}](usernameHook) 님, $[{username2}](username2Hook) 님 및 $[{otherCount}명이](othersHook)}} {duration} 동안 {userCount, number}모임을 가졌어요.",

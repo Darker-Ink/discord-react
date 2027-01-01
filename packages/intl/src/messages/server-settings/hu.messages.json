@@ -200,5 +200,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Az üdvözlő üzeneteknél meg kell adni a szerzőt",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Az üdvözlő üzeneteknél meg kell adni a szerzőt és egy legalább {minLength} karakterből álló üzenetet.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Az üdvözlő üzeneteknél meg kell adni egy legalább {minLength} karakterből álló üzenetet.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Tekerés"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Keresés"
 }

@@ -35,7 +35,7 @@
   "WIDGETS_GAME_STATS": "Στατιστικά παιχνιδιού",
   "WIDGETS_INTERESTS": "Ενδιαφέροντα",
   "WIDGETS_MAX_GAMES_EXCEEDED_NOTICE": "Μπορείς να προσθέσεις μόνο έως {maxGames} παιχνίδια. Αφαίρεσε ένα για αποθήκευση.",
-  "WIDGETS_MAX_WIDGETS_REACHED": "Μπορείς να προσθέσεις έως {maxWidgets} widget. Αφαίρεσε ένα πριν προσθέσεις άλλο.",
+  "WIDGETS_MAX_WIDGETS_REACHED": "Μπορείς να προσθέσεις έως {maxWidgets} widget. Αφαίρεσε ένα πριν προσθέσεις κάποιο άλλο.",
   "WIDGETS_MODAL_ALL_WIDGETS_ADDED": "Πρόσθεσες όλα τα widget που έχουμε! 🎉 Σκοπεύουμε να προσθέσουμε κι άλλα. Έλα ξανά σύντομα!",
   "WIDGETS_PLUS_ADD_GAME_TITLE_CASE": "Προσθήκη παιχνιδιού",
   "WIDGETS_REMOVE_BYPASS_CONFIRMATION_HINT": "Συμβουλή για προχωρημένους: Κράτησε πατημένο το shift όταν κάνεις κλικ στην επιλογή Αφαίρεση για να παρακάμψεις εντελώς αυτή την επιβεβαίωση.",

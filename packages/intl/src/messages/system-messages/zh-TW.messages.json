@@ -125,7 +125,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) 已開啟討論串：**[{threadName}](threadOnClick)**。查看所有[討論串](viewThreadsOnClick)。",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) 已將 $[{targetName}](targetHook) 加入到討論串。",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) 已將 $[{targetName}](targetHook) 移出討論串。",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) 已變更討論串名稱為：**{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook)已變更討論串名稱：**{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "抱歉，我們無法載入此討論串的第一則訊息",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "未知使用者",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) 和 $[{username2}](username2Hook)} 3 {$[{username}](usernameHook)、$[{username2}](username2Hook) 和 $[{username3}](username3Hook)} other {$[{username}](usernameHook)、$[{username2}](username2Hook) 和 $[{otherCount} 其他人](othersHook)}}正在消磨時間，持續時間：{duration}。",

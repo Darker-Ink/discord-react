@@ -200,5 +200,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Welkomstberichten vereisen een auteur",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Welkomstberichten vereisen een auteur en een bericht van minstens {minLength} tekens.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Welkomstberichten vereisen een bericht van minstens {minLength} tekens.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Naar positie springen"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Zoeken"
 }

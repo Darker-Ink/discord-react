@@ -199,5 +199,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Poruke dobrodošlice trebaju imati autora",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Poruke dobrodošlice trebaju imati autora i najmanje {minLength} znakova.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Poruke dobrodošlice trebaju imati najmanje {minLength} znakova.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Premotaj"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Traži"
 }

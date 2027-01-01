@@ -199,5 +199,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Velkomstmeldingen må ha en forfatter",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Velkomstmeldinger må både ha en forfatter og en melding på minst {minLength} tegn.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Velkomstmeldinger må bestå av en tekst med minst {minLength} tegn.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Spol"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Søk"
 }

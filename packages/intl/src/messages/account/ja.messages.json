@@ -206,7 +206,7 @@
   "SET_DEBUG_LOGGING_BODY": "デバッグログを変更すると、Discordは終了して再起動します。\n実行してもよろしいですか？",
   "STAGE_CHANNEL": "ステージチャンネル",
   "START_EMAIL_REVERIFICATION_BUTTON": "メールで再認証",
-  "START_PHONE_REVERIFICATION_BUTTON": "電話で再認証",
+  "START_PHONE_REVERIFICATION_BUTTON": "電話番号で再認証",
   "START_PHONE_VERIFICATION_BUTTON": "電話で認証",
   "SWITCH_ACCOUNTS_ACTION_LOG_IN": "ログイン",
   "SWITCH_ACCOUNTS_ACTION_SWITCH": "切り替える",

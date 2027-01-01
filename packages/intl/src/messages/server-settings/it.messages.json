@@ -199,5 +199,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "I messaggi di benvenuto richiedono un autore",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "I messaggi di benvenuto richiedono un autore e un messaggio di almeno {minLength} caratteri.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "I messaggi di benvenuto richiedono un messaggio di almeno {minLength} caratteri.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Vai al punto"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Cerca"
 }

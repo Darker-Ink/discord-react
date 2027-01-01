@@ -201,5 +201,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "ข้อความต้อนรับจะต้องมีผู้เขียน",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "ข้อความต้อนรับจะต้องมีทั้งผู้เขียนและข้อความที่มีความยาวอย่างน้อย {minLength} อักขระ",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "ข้อความต้อนรับจะต้องมีความยาวอย่างน้อย {minLength} อักขระ",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "เลื่อนตำแหน่ง"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "เลื่อนตำแหน่งการเล่น"
 }

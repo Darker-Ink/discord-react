@@ -197,7 +197,7 @@
   "SYSTEM_DM_URGENT_MESSAGE_MODAL_HEADER": "Hitna poruka",
   "TIMESTAMP_EDITOR_FORMAT_LABEL": "Formatiraj",
   "TIMESTAMP_EDITOR_INSERT_TITLE": "Umetni vremensku oznaku",
-  "TIMESTAMP_EDITOR_TIMEZONE": "{zone} (UTC{offset}) · Svima se ovo prikazuje u njihovom lokalnom vremenu",
+  "TIMESTAMP_EDITOR_TIMEZONE": "{zone} (UTC{offset}) · Svatko ovo vidi u svojem lokalnom vremenu",
   "TIMESTAMP_EDITOR_TITLE": "Uredi vremensku oznaku",
   "TOO_MANY_REACTIONS_ALERT_BODY": "Tvoja reakcija nije dodana jer ova poruka ima previše reakcija.",
   "TOO_MANY_REACTIONS_ALERT_HEADER": "Drago nam je što imaš toliko volje, ali...",

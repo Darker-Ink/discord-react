@@ -124,7 +124,7 @@
   "SYSTEM_MESSAGE_THREAD_CREATED": "$[{actorName}](actorHook) ได้เริ่มต้นเธรด: **[{threadName}](threadOnClick)** ดู[เธรด](viewThreadsOnClick)ทั้งหมด",
   "SYSTEM_MESSAGE_THREAD_MEMBER_ADD": "$[{actorName}](actorHook) ได้เพิ่ม $[{targetName}](targetHook) ไปยังเธรด",
   "SYSTEM_MESSAGE_THREAD_MEMBER_REMOVE": "$[{actorName}](actorHook) ได้ลบ $[{targetName}](targetHook) ออกจากเธรด",
-  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) เปลี่ยนชื่อเธรดเป็น **{channelName}**",
+  "SYSTEM_MESSAGE_THREAD_NAME_CHANGE2": "$[{username}](usernameHook) เปลี่ยนชื่อเธรด: **{channelName}**",
   "THREAD_STARTER_MESSAGE_NOT_LOADED": "ขออภัย เราไม่สามารถโหลดข้อความแรกในเธรดนี้ได้",
   "UNKNOWN_USER_MENTION_PLACEHOLDER": "ไม่ทราบ-ผู้ใช้",
   "VOICE_SESSION_ENDED_SYSTEM_MESSAGE": "{userCount, select, 1 {$[{username}](usernameHook)} 2 {$[{username}](usernameHook) และ $[{username2}](username2Hook)} 3 {$[{username}](usernameHook), $[{username2}](username2Hook) และ $[{username3}](username3Hook)} other {$[{username}](usernameHook), $[{username2}](username2Hook) และ $[อีก {otherCount} คน](othersHook)}} ได้สังสรรค์กันเป็นเวลา {duration}",

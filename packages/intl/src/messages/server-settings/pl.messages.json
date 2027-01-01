@@ -200,5 +200,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Wiadomości powitalne muszą mieć autora",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Wiadomości powitalne muszą mieć autora i treść o długości co najmniej {minLength} znaków.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Wiadomości powitalne muszą mieć treść o długości co najmniej {minLength} znaków.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Przewiń"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Przewijanie"
 }

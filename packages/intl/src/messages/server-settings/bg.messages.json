@@ -202,5 +202,5 @@
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR": "Съобщенията за добре дошли задължително трябва да имат автор",
   "WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE": "Съобщенията за добре дошли задължително трябва да имат както автор, така и текст от поне {minLength} знака.",
   "WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE": "Съобщенията за добре дошли трябва да имат поне {minLength} знака.",
-  "WIDGETS_CLIPS_GALLERY_SEEK": "Превъртане"
+  "WIDGETS_CLIPS_GALLERY_SEEK": "Търсене"
 }
