@@ -30,9 +30,6 @@ const RETRY_DELAYS = { first: SECOND, longest: 10 * SECOND };
 /** For when the server didn't choose. */
 const DEFAULT_CODECS = { audio: 'opus', video: 'H264' };
 
-/** In frames of sound. The server waits for it before it stops to send. */
-const SPEAKING_DELAY = { voice: 5, stream: 0 } satisfies Record<RtcKind, number>;
-
 const STATES: Record<MediaState, RtcState> = {
   connecting: 'rtc-connecting',
   'ice-checking': 'ice-checking',
@@ -74,6 +71,7 @@ export interface RtcConnectionOptions extends RtcConnectionHandlers {
   getChannelId: () => string;
 
   isStage: () => boolean;
+  getSpeakingDelay: () => number;
   connectMedia: ConnectMedia;
   createWants: (handlers: VideoWantsHandlers) => VideoWants;
 
@@ -89,6 +87,7 @@ export const createRtcConnection = ({
   serverId,
   getChannelId,
   isStage,
+  getSpeakingDelay,
   connectMedia,
   createWants,
   encryption: library,
@@ -267,7 +266,7 @@ export const createRtcConnection = ({
       onLocalStreams: handleLocalStreams,
 
       onSpeaking: (speaking, ownSsrc) => {
-        send(VoiceOpcode.Speaking, { speaking, delay: SPEAKING_DELAY[kind], ssrc: ownSsrc });
+        send(VoiceOpcode.Speaking, { speaking, delay: getSpeakingDelay(), ssrc: ownSsrc });
       },
 
       onPing: handlePing,

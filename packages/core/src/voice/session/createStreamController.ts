@@ -85,6 +85,7 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
         serverId,
         getChannelId: () => getStreamChannelId(serverId, rtc_channel_id),
         isStage: () => false,
+        getSpeakingDelay: () => 0,
         encryption,
         connectMedia: (options) => createMediaConnection(environment, options),
         createWants: (handlers) => createStreamWants({ ...handlers, getView: () => view.get(streamKey) }),

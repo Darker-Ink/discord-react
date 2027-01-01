@@ -2,6 +2,7 @@ import { ChannelType } from 'discord-api-types/v10';
 import type { ActionContext } from '@core/actions/context';
 import { MINUTE, Opcode, SECOND } from '@core/constants';
 import type { AppEvents } from '@core/events';
+import type { VoiceInputMode } from '@core/types';
 import type { VoiceBrowser } from '@core/voice/browser';
 import { createRtcConnection, type RtcConnection } from '@core/voice/connection/createRtcConnection';
 import { createVoiceWants } from '@core/voice/connection/createVoiceWants';
@@ -15,6 +16,9 @@ const REJOIN_TIMEOUT = 5 * MINUTE;
 
 /** Unless they just chose it themselves. */
 const SELECTION_TIMEOUT = 30 * SECOND;
+
+/** In frames of sound. The voice server waits that long before it counts the user as silent. */
+const SPEAKING_DELAYS: Record<VoiceInputMode, number> = { 'voice-activity': 5, 'push-to-talk': 0 };
 
 interface Current {
   guildId: string | null;
@@ -85,6 +89,7 @@ export const createVoiceController = (
       serverId: guildId ?? channelId,
       getChannelId,
       isStage,
+      getSpeakingDelay: () => SPEAKING_DELAYS[stores.voiceSettings.getState().settings.inputMode],
       encryption,
       connectMedia: (options) => createMediaConnection(environment, options),
       createWants: (handlers) => createVoiceWants({ ...handlers, isStage, getView: () => view.get(null) }),
@@ -199,14 +204,19 @@ export const createVoiceController = (
     }
   });
 
-  // The server or channel is gone, or the user logged out.
-  stores.ownVoice.subscribe(({ channelId }) => {
-    if (channelId === null) {
+  /** The server, channel or call is gone. */
+  const leaveIfOutside = () => {
+    if (stores.ownVoice.getState().channelId === null) {
       destroy();
     }
-  });
+  };
+
+  dispatcher.subscribe('GUILD_DELETE', leaveIfOutside);
+  dispatcher.subscribe('CHANNEL_DELETE', leaveIfOutside);
+  dispatcher.subscribe('CALL_DELETE', leaveIfOutside);
 
   dispatcher.subscribe('LOGOUT', () => {
+    destroy();
     lastConnectedAt = null;
     lastSelectedAt = 0;
   });
