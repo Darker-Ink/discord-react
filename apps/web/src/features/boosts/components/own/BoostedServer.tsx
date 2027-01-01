@@ -4,7 +4,7 @@ import { BoostGemIcon, Button, GuildIcon, Heading, Text } from 'discord-mana';
 import { openBoosts } from '@/features/boosts/lib/boostPage';
 import { getBoostPerkText } from '@/features/boosts/lib/boostPerkText';
 import { getLevelName } from '@/features/boosts/lib/levelName';
-import { closeSettings } from '@/features/settings';
+import { closeSettings } from '@/features/settings/lib/openSettings';
 import { useGuild } from '@/shared/hooks/useEntities';
 import styles from './BoostedServer.module.css';
 import { BoostMenu } from './BoostMenu';
