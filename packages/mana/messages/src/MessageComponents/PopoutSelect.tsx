@@ -295,7 +295,8 @@ const SelectPopout = <T, O extends PopoutSelectOption<T>>({
     wrap: true,
   });
   const [focusedItem, setFocusedItem] = useState<string | null>(null);
-  useEffect(() => subscribeToFocusChange(listId, (itemId) => setFocusedItem(itemId)), [listId]);
+  // Before the list gets the focus below, or the first option would be missed.
+  useLayoutEffect(() => subscribeToFocusChange(listId, (itemId) => setFocusedItem(itemId)), [listId]);
   const scrollerRef = useRef<HTMLElement | null>(null);
   useFocusLock(scrollerRef, { returnRef: buttonRef });
   useLayoutEffect(() => {

@@ -10,6 +10,8 @@ export type TextColor = SemanticColor | 'currentColor' | 'none';
 export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
   variant: TextVariant;
   tag?: ElementType;
+  // The id of the input, when it's a `label`.
+  htmlFor?: string;
   selectable?: boolean;
   lineClamp?: number;
   color?: TextColor;

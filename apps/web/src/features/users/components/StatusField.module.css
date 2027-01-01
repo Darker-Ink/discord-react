@@ -9,7 +9,6 @@
 }
 
 .input {
-  display: block;
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
@@ -20,6 +19,7 @@
   background-color: var(--input-background-default);
   color: var(--text-default);
   font-size: 16px;
+  vertical-align: top;
   resize: none;
   transition: border-color 0.2s ease-in-out;
 }

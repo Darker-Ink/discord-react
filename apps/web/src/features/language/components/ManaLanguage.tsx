@@ -18,6 +18,7 @@ import {
   UserProfileI18nContext,
   MediaContextProvider,
 } from 'discord-mana';
+import { useEmojiKeywords } from '@/features/language/hooks/useEmojiKeywords';
 import { createAutocompleteText } from '@/features/language/lib/mana/autocomplete';
 import { createChatInputText } from '@/features/language/lib/mana/chatInput';
 import { createCommandsText } from '@/features/language/lib/mana/commands';
@@ -71,13 +72,17 @@ const PROVIDERS: ComponentType<ManaLanguageProps>[] = [
 ];
 
 /** Gives discord-mana its text in the language of the client. */
-export const ManaLanguage = ({ children }: ManaLanguageProps) => (
-  <MediaContextProvider i18n={useMediaText()}>
-    {PROVIDERS.reduce<ReactNode>(
-      (content, TextProvider) => (
-        <TextProvider>{content}</TextProvider>
-      ),
-      children,
-    )}
-  </MediaContextProvider>
-);
+export const ManaLanguage = ({ children }: ManaLanguageProps) => {
+  useEmojiKeywords();
+
+  return (
+    <MediaContextProvider i18n={useMediaText()}>
+      {PROVIDERS.reduce<ReactNode>(
+        (content, TextProvider) => (
+          <TextProvider>{content}</TextProvider>
+        ),
+        children,
+      )}
+    </MediaContextProvider>
+  );
+};

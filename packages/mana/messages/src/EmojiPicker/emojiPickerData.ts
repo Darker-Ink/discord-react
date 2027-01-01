@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { getEmojiKeywords } from '../Emoji/emojiKeywords';
 import {
   UNICODE_EMOJI_CATEGORIES,
   forEachUnicodeEmoji,
@@ -257,7 +258,7 @@ export const searchEmojis = ({
   const matches = (name: string) => contains.test(name.replaceAll('_', ''));
   const results: EmojiPickerEmoji[] = [];
   forEachUnicodeEmoji((emoji) => {
-    if (emoji.names.some(matches)) results.push(emoji);
+    if (emoji.names.some(matches) || getEmojiKeywords(emoji.uniqueName).some(matches)) results.push(emoji);
   });
   if (!showOnlyUnicode)
     for (const emoji of custom.all) if (matches(emoji.name) && isUsable(emoji, intention, guildId)) results.push(emoji);

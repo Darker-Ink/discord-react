@@ -37,6 +37,7 @@ export {
   type EmojiSize,
 } from './Emoji/Emoji';
 export * from './Emoji/unicodeEmoji';
+export { setEmojiKeywords } from './Emoji/emojiKeywords';
 export * from './EmojiPicker';
 export * from './InteractionModal';
 export { default as embedStyles } from './Embed/Embed.module.css';

@@ -52,17 +52,11 @@ export const StatusField = ({ text, emoji, placeholder, onChangeText, onChangeEm
 
   return (
     <div className={styles.group}>
-      <label htmlFor={inputId}>
-        <Text tag="span" variant="heading-sm/semibold">
-          {intl.string(t.CUSTOM_STATUS_LABEL_STATUS)}
-        </Text>
-      </label>
+      <Text tag="label" htmlFor={inputId} variant="heading-sm/semibold">
+        {intl.string(t.CUSTOM_STATUS_LABEL_STATUS)}
+      </Text>
 
       <div className={styles.field}>
-        <HiddenVisually id={limitId}>
-          {intl.formatToPlainString(t.MAXIMUM_LENGTH, { maxLength: MAX_STATUS_LENGTH })}
-        </HiddenVisually>
-
         <StatusEmojiButton emoji={emoji} onChange={onChangeEmoji} />
 
         <FocusRing>
@@ -79,6 +73,10 @@ export const StatusField = ({ text, emoji, placeholder, onChangeText, onChangeEm
             onKeyDown={handleKeyDown}
           />
         </FocusRing>
+
+        <HiddenVisually id={limitId}>
+          {intl.formatToPlainString(t.MAXIMUM_LENGTH, { maxLength: MAX_STATUS_LENGTH })}
+        </HiddenVisually>
 
         {(text || emoji) && (
           <Clickable
