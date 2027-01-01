@@ -30,10 +30,6 @@ export const messageModals = {
     import('./components/AddToFavoritesModal').then((module) => module.AddToFavoritesModal),
   ),
 
-  searchFilters: defineModal(() =>
-    import('./components/SearchFiltersModal').then((module) => module.SearchFiltersModal),
-  ),
-
   /** For the system DM that Discord marks as urgent. */
   urgentMessage: defineModal(() =>
     import('./components/UrgentMessageModal').then((module) => module.UrgentMessageModal),

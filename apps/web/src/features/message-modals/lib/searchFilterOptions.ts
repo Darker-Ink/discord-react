@@ -34,13 +34,13 @@ const createOptionsHook = <Value extends string>(options: Record<Value, OptionCo
   );
 
 export const useMediaOptions = createOptionsHook<MediaKind>({
-  link: { icon: LinkIcon, label: t.SEARCH_ANSWER_HAS_LINK },
-  embed: { icon: EmbedIcon, label: t.SEARCH_ANSWER_HAS_EMBED },
-  poll: { icon: PollsIcon, label: t.SEARCH_ANSWER_HAS_POLL },
-  file: { icon: FileIcon, label: t.SEARCH_ANSWER_HAS_ATTACHMENT },
-  video: { icon: VideoIcon, label: t.SEARCH_ANSWER_HAS_VIDEO },
   image: { icon: ImageIcon, label: t.SEARCH_ANSWER_HAS_IMAGE },
+  video: { icon: VideoIcon, label: t.SEARCH_ANSWER_HAS_VIDEO },
+  link: { icon: LinkIcon, label: t.SEARCH_ANSWER_HAS_LINK },
+  file: { icon: FileIcon, label: t.SEARCH_ANSWER_HAS_ATTACHMENT },
+  embed: { icon: EmbedIcon, label: t.SEARCH_ANSWER_HAS_EMBED },
   sound: { icon: SoundboardIcon, label: t.SEARCH_ANSWER_HAS_SOUND },
+  poll: { icon: PollsIcon, label: t.SEARCH_ANSWER_HAS_POLL },
   sticker: { icon: StickerIcon, label: t.SEARCH_ANSWER_HAS_STICKER },
   forward: { icon: ArrowAngleRightUpIcon, label: t.SEARCH_ANSWER_HAS_SNAPSHOT },
 });

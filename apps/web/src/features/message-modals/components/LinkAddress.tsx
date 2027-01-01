@@ -12,7 +12,7 @@ interface LinkAddressProps {
 
 /** A link with the part that matters in bold: the domain, or the protocol when it opens an app. */
 export const LinkAddress = ({ url, isRound = false }: LinkAddressProps) => {
-  const { origin, hostname, rest, isApp } = splitLink(url);
+  const { protocol, origin, hostname, rest, isApp } = splitLink(url);
 
   return (
     <ScrollerThin className={clsx(styles.address, isRound && styles.round)}>
@@ -21,7 +21,9 @@ export const LinkAddress = ({ url, isRound = false }: LinkAddressProps) => {
         variant={isApp ? 'body-md/semibold' : 'body-md/normal'}
         color={isApp ? 'text-default' : 'text-muted'}
       >
-        {origin}
+        {/* In two parts like Discord's, or the letters after it are a fraction of a pixel off. */}
+        {protocol}
+        {origin.slice(protocol.length)}
       </Text>
 
       <Text tag="span" variant="body-md/semibold">

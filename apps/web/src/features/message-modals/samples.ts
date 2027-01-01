@@ -1,7 +1,9 @@
 import { ErrorCode, HOUR, MEGABYTE, type Channel, type InteractionForm, type Message } from '@discord/core';
 import { ReactionType, type APIMessage, type APIModalInteractionResponseCallbackData } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { searchModals } from '@/features/search/modals';
 import { client } from '@/shared/lib/client';
+import { NO_FILTERS } from './lib/searchFilters';
 import { removeFormDraft } from './lib/formDrafts';
 import { messageModals } from './modals';
 import {
@@ -305,9 +307,10 @@ export const samples: ModalSamples = {
     },
 
     'Search filters': () => {
-      return messageModals.searchFilters.open({
-        people: Object.values(sampleUsers),
-        channels: Object.values(sampleChannels),
+      return searchModals.filters.open({
+        place: { type: 'guild', id: sampleGuild.id },
+        filters: NO_FILTERS,
+        text: '',
         onApply: log('filters'),
       });
     },

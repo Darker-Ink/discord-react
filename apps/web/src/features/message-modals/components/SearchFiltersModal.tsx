@@ -11,7 +11,6 @@ import {
   type SearchableSelectProps,
 } from 'discord-mana';
 import {
-  createPersonOption,
   PINNED_OPTIONS,
   useAuthorTypeOptions,
   useMediaOptions,
@@ -30,6 +29,7 @@ import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import type { Person } from '@/shared/lib/names';
 import { DateFilterFields } from './DateFilterFields';
+import { PeopleSelect } from './PeopleSelect';
 import styles from './SearchFiltersModal.module.css';
 
 interface MultiSelectProps<Value> extends Pick<SearchableSelectProps, 'label' | 'description' | 'placeholder'> {
@@ -48,14 +48,23 @@ const MultiSelect = <Value,>({ onChange, ...props }: MultiSelectProps<Value>) =>
   />
 );
 
+/** What's picked comes first the next time the list is made. */
+const putPickedFirst = <Value,>(options: (ListboxOption & { value: Value })[], picked: Value[]) => [
+  ...picked.flatMap((value) => options.find((option) => option.value === value) ?? []),
+  ...options.filter(({ value }) => !picked.includes(value)),
+];
+
 interface SearchFiltersModalProps extends ModalRenderProps {
   filters?: SearchFilters;
 
   /** The rest of the search, which has to fit with the filters. */
   text?: string;
 
-  /** Who can be picked for "From" and "Mentions". */
-  people: Person[];
+  /** For "From" and "Mentions". */
+  findPeople: (query: string) => Person[];
+
+  getPerson: (id: string) => Person | undefined;
+  onSearchPeople: (query: string) => void;
 
   /** The channels or DMs that can be searched. "In" is left out without any. */
   channels?: ChannelSummary[];
@@ -69,7 +78,9 @@ interface SearchFiltersModalProps extends ModalRenderProps {
 export const SearchFiltersModal = ({
   filters: applied = NO_FILTERS,
   text = '',
-  people,
+  findPeople,
+  getPerson,
+  onSearchPeople,
   channels = [],
   isDms = false,
   onApply,
@@ -79,7 +90,6 @@ export const SearchFiltersModal = ({
   const count = countFilters(filters);
   const currentUser = useCurrentUser();
 
-  const peopleOptions = useMemo(() => people.map(createPersonOption), [people]);
   const username = currentUser?.username ?? intl.string(t.WUMPUS);
   const mediaOptions = useMediaOptions();
   const authorTypeOptions = useAuthorTypeOptions();
@@ -91,7 +101,7 @@ export const SearchFiltersModal = ({
   );
 
   const getName = (id: string) => {
-    return people.find((user) => user.id === id)?.username ?? channels.find((channel) => channel.id === id)?.name ?? id;
+    return getPerson(id)?.username ?? channels.find((channel) => channel.id === id)?.name ?? id;
   };
 
   const change =
@@ -137,11 +147,13 @@ export const SearchFiltersModal = ({
       }
     >
       <div className={styles.filters}>
-        <MultiSelect
+        <PeopleSelect
           label={intl.string(t.SEARCH_FILTERS_MODAL_FROM_FILTER_LABEL)}
           description={intl.string(t.SEARCH_FILTERS_MODAL_FROM_FILTER_SUBLABEL)}
           placeholder={intl.formatToPlainString(t.SEARCH_FILTERS_MODAL_FROM_PLACEHOLDER, { username })}
-          options={peopleOptions}
+          findPeople={findPeople}
+          getPerson={getPerson}
+          onSearch={onSearchPeople}
           value={filters.from}
           onChange={change('from')}
         />
@@ -170,16 +182,18 @@ export const SearchFiltersModal = ({
           label={intl.string(t.SEARCH_FILTERS_MODAL_HAS_FILTER_LABEL)}
           description={intl.string(t.SEARCH_FILTERS_MODAL_HAS_FILTER_SUBLABEL)}
           placeholder={intl.string(t.SEARCH_FILTERS_MODAL_HAS_PLACEHOLDER)}
-          options={mediaOptions}
+          options={putPickedFirst(mediaOptions, filters.has)}
           value={filters.has}
           onChange={change('has')}
         />
 
-        <MultiSelect
+        <PeopleSelect
           label={intl.string(t.SEARCH_FILTERS_MODAL_MENTIONS_FILTER_LABEL)}
           description={intl.string(t.SEARCH_FILTERS_MODAL_MENTIONS_FILTER_SUBLABEL)}
           placeholder={intl.formatToPlainString(t.SEARCH_FILTERS_MODAL_MENTIONS_PLACEHOLDER, { username })}
-          options={peopleOptions}
+          findPeople={findPeople}
+          getPerson={getPerson}
+          onSearch={onSearchPeople}
           value={filters.mentions}
           onChange={change('mentions')}
         />
