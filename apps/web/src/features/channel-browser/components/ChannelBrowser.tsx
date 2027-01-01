@@ -32,7 +32,7 @@ export const ChannelBrowser = ({ guild }: { guild: Guild }) => {
     <div className={styles.page}>
       <div className={styles.header}>
         <SearchBar
-          size="sm"
+          size="md"
           query={query}
           placeholder={intl.string(t.CHANNEL_BROWSER_SEARCH_PLACEHOLDER)}
           onChange={setQuery}
@@ -42,7 +42,7 @@ export const ChannelBrowser = ({ guild }: { guild: Guild }) => {
 
         {can(Permissions.ManageChannels) && (
           <Button
-            size="sm"
+            size="md"
             icon={PlusSmallIcon}
             text={intl.string(t.CREATE)}
             onClick={() => openCreateChannel(guild.id)}

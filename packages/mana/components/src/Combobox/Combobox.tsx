@@ -290,6 +290,8 @@ export interface ComboboxInputProps extends FieldOwnProps {
   placeholder?: string;
   // Hide the selected options' tags (multiple selection).
   hideTags?: boolean;
+  // Leaves the options' `leading` out of their tags.
+  hideTagIcons?: boolean;
   name?: string;
   form?: string;
   showChevronButton?: boolean;
@@ -310,6 +312,7 @@ const ComboboxInputField = ({
   autoFocus,
   placeholder,
   hideTags,
+  hideTagIcons,
   name,
   form,
   showChevronButton = false,
@@ -556,7 +559,7 @@ const ComboboxInputField = ({
     const items = Array.from(selectedOptions).map((option) => ({
       id: option.id,
       label: option.label,
-      icon: option.leading != null ? option.leading : undefined,
+      icon: option.leading != null && !hideTagIcons ? option.leading : undefined,
       isDisabled: disabled || option.disabled,
       accessibilityHint: i18n.PRESS_DELETE_TO_REMOVE_TAG,
     }));
@@ -570,7 +573,7 @@ const ComboboxInputField = ({
         onRemove={handleRemove}
       />
     );
-  }, [selectionMode, disabled, selectQuery, handleRemove, isEditing, selectedOptions, hideTags, i18n]);
+  }, [selectionMode, disabled, selectQuery, handleRemove, isEditing, selectedOptions, hideTags, hideTagIcons, i18n]);
 
   const mergedRef = useMergeRefs(inputFieldRef, ref);
 

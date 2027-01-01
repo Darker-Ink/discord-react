@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-sizing: border-box;
-  min-height: 64px;
+  box-sizing: content-box;
+  min-height: 36px;
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--border-subtle);
   border-bottom: none;
@@ -37,6 +37,8 @@
 
 .icon {
   flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   color: var(--channel-icon);
 }
 

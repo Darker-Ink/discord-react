@@ -42,6 +42,9 @@ export interface GuildClientEvents {
     optionsSeen: Record<string, number>;
   };
 
+  /** Roles that an answer gives or takes, before Discord says so. */
+  MEMBER_ROLES_CHANGE: { guildId: string; userId: string; addedIds: string[]; removedIds: string[] };
+
   ONBOARDING_COMPLETE: { guildId: string };
 
   NEW_MEMBER_WELCOME_CHANGE: { guildId: string; welcome: Loadable<NewMemberWelcome> };

@@ -11,7 +11,7 @@ interface Changes {
   overrides: Record<string, OverrideChange>;
 }
 
-const createDefaultSettings = (guildId: string): GuildSettings => ({
+export const createDefaultSettings = (guildId: string): GuildSettings => ({
   guild_id: guildId === DIRECT_MESSAGES ? null : guildId,
   channel_overrides: {},
   message_notifications: NotificationLevel.Inherit,
@@ -30,7 +30,7 @@ const createDefaultOverride = (channelId: string): ChannelOverride => ({
   mute_config: null,
 });
 
-const applyChanges = (settings: GuildSettings, { own, overrides }: Changes): GuildSettings => {
+export const applyChanges = (settings: GuildSettings, { own, overrides }: Changes): GuildSettings => {
   const changed = Object.entries(overrides).map(([id, change]) => [
     id,
     { ...(settings.channel_overrides[id] ?? createDefaultOverride(id)), ...change },

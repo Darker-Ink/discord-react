@@ -14,6 +14,7 @@ type SearchableSelectInputProps = Pick<
   | 'placeholder'
   | 'wrapTags'
   | 'hideTags'
+  | 'hideTagIcons'
   | 'selectOnBlur'
   | 'autoFocus'
 >;
@@ -28,6 +29,7 @@ export type SearchableSelectProps<T extends ListboxOption = ListboxOption> = Omi
 /** A Select whose field is a text input that filters the options. */
 export const SearchableSelect = <T extends ListboxOption = ListboxOption>({
   hideTags,
+  hideTagIcons,
   wrapTags,
   maxOptionsVisible = 5,
   ...props
@@ -56,6 +58,7 @@ export const SearchableSelect = <T extends ListboxOption = ListboxOption>({
     >
       <ComboboxInput
         hideTags={hideTags}
+        hideTagIcons={hideTagIcons}
         wrapTags={wrapTags}
         showChevronButton
         selectOnBlur={selectOnBlur}

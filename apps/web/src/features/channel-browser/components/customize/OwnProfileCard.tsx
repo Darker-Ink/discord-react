@@ -8,7 +8,7 @@ import {
   getRoleColorStrings,
   getUserDisplayName,
   Heading,
-  RoleDot,
+  RoleCircle,
   Text,
   UserBio,
 } from 'discord-mana';
@@ -55,11 +55,10 @@ const OwnProfile = ({ guild, user }: OwnProfileProps) => {
           <div className={styles.roles}>
             {roles.map((role) => (
               <div key={role.id} className={styles.role}>
-                <RoleDot
+                <RoleCircle
                   className={styles.dot}
                   color={getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING}
                   colors={getEnhancedColorStrings(guild.features, getRoleColorStrings(role))}
-                  background={false}
                 />
 
                 <Text variant="body-xs/medium" color="text-strong">

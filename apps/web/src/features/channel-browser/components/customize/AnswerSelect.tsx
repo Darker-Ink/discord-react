@@ -37,6 +37,13 @@ export const AnswerSelect = ({ options, answers, onPick }: AnswerSelectProps) =>
   };
 
   return (
-    <SearchableSelect selectionMode="multiple" wrapTags options={items} value={answers} onSelectionChange={change} />
+    <SearchableSelect
+      selectionMode="multiple"
+      wrapTags
+      hideTagIcons
+      options={items}
+      value={answers}
+      onSelectionChange={change}
+    />
   );
 };

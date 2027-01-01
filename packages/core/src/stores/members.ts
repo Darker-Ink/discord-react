@@ -83,6 +83,15 @@ export const createMembersStore = createEventStore<MembersState>({
     GUILD_MEMBER_UPDATE: (state, { guild_id: guildId, ...member }) => add(state, guildId, [member as RawMember]),
     GUILD_MEMBER_REMOVE: (state, { guild_id: guildId, user }) => remove(state, guildId, [user.id]),
 
+    MEMBER_ROLES_CHANGE: (state, { guildId, userId, addedIds, removedIds }) => {
+      return updateGuild(state, guildId, (members) => {
+        return updateKey(members, userId, (member) => ({
+          ...member,
+          roles: [...new Set([...member.roles, ...addedIds])].filter((id) => !removedIds.includes(id)),
+        }));
+      });
+    },
+
     PROFILE_LOADED: (state, { guildId, profile }) => {
       return profile.guild_member ? add(state, guildId ?? undefined, [profile.guild_member as RawMember]) : state;
     },

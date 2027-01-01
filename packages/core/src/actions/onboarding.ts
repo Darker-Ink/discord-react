@@ -1,8 +1,10 @@
-import { ClientGuildFeature, HOUR, MemberFlags, Routes } from '@core/constants';
+import { ChannelOverrideFlags, ClientGuildFeature, HOUR, MemberFlags, Routes } from '@core/constants';
 import { hasGuildFeature } from '@core/guilds';
+import { getOverride } from '@core/unreads';
 import type { OnboardingStep } from '@core/stores';
-import type { NewMemberWelcome, Onboarding, OnboardingPrompt } from '@core/types';
+import type { NewMemberWelcome, Onboarding, OnboardingOption, OnboardingPrompt } from '@core/types';
 import type { ActionContext } from './context';
+import { applyChanges, createDefaultSettings } from './guildSettings/createSettingsSaver';
 import { createLoader } from './createLoader';
 
 /** Picking several options in a row becomes one request. */
@@ -93,6 +95,45 @@ export const createOnboardingActions = (context: ActionContext) => {
     dispatcher.dispatch('NEW_MEMBER_ACTIONS_CHANGE', { guildId, channelIds: [channelId] });
   };
 
+  const getAnswers = (guildId: string, { options }: OnboardingPrompt) => {
+    const responses = getOnboarding(guildId)?.responses ?? [];
+
+    return options.filter(({ id }) => responses.includes(id));
+  };
+
+  const without = (ids: string[], others: string[]) => ids.filter((id) => !others.includes(id));
+
+  /** Discord gives these itself once the answers are saved. The user sees them right away. */
+  const showChanges = (guildId: string, before: OnboardingOption[], after: OnboardingOption[]) => {
+    const added = after.filter((option) => !before.includes(option));
+
+    const [oldRoles, keptRoles, newRoles] = [before, after, added].map((options) =>
+      options.flatMap((option) => option.role_ids),
+    );
+
+    const [oldChannels, keptChannels, newChannels] = [before, after, added].map((options) =>
+      options.flatMap((option) => option.channel_ids),
+    );
+
+    dispatcher.dispatch('MEMBER_ROLES_CHANGE', {
+      guildId,
+      userId: stores.currentUser.getState().user?.id ?? '',
+      addedIds: newRoles,
+      removedIds: without(oldRoles, keptRoles),
+    });
+
+    const settings = stores.guildSettings.getState().settings[guildId] ?? createDefaultSettings(guildId);
+    const { OptInEnabled } = ChannelOverrideFlags;
+    const getFlags = (channelId: string) => getOverride(settings, channelId)?.flags ?? 0;
+
+    const overrides = Object.fromEntries([
+      ...newChannels.map((id) => [id, { flags: getFlags(id) | OptInEnabled }]),
+      ...without(oldChannels, keptChannels).map((id) => [id, { flags: getFlags(id) & ~OptInEnabled }]),
+    ]);
+
+    dispatcher.dispatch('USER_GUILD_SETTINGS_UPDATE', applyChanges(settings, { own: {}, overrides }));
+  };
+
   return {
     load,
 
@@ -123,6 +164,8 @@ export const createOnboardingActions = (context: ActionContext) => {
     setOption: (guildId: string, prompt: OnboardingPrompt, optionId: string, isPicked: boolean) => {
       const others = prompt.options.map(({ id }) => id).filter((id) => id !== optionId);
 
+      const before = getAnswers(guildId, prompt);
+
       dispatcher.dispatch('ONBOARDING_RESPOND', {
         guildId,
         optionIds: isPicked ? [optionId] : [],
@@ -133,6 +176,7 @@ export const createOnboardingActions = (context: ActionContext) => {
         return;
       }
 
+      showChanges(guildId, before, getAnswers(guildId, prompt));
       clearTimeout(saveTimers.get(guildId));
 
       // What wasn't saved stays in the store, so the next change sends it too.

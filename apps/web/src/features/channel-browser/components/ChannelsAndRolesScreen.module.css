@@ -10,7 +10,7 @@
 }
 
 .header {
-  padding-inline-start: 19px;
+  padding-inline-start: 27px;
 }
 
 .tabs {
@@ -24,10 +24,6 @@
   display: flex;
   gap: 8px;
   align-items: center;
-}
-
-.tab + .tab {
-  margin-inline-start: 0;
 }
 
 .count {
