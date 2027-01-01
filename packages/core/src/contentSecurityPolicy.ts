@@ -59,7 +59,14 @@ const DIRECTIVES: Record<string, string[]> = {
   'frame-ancestors': ["'none'"],
 };
 
-/** Everything that the client may load and connect to, for the website and the desktop app. */
-export const CONTENT_SECURITY_POLICY = Object.entries(DIRECTIVES)
-  .map(([name, sources]) => [name, ...sources].join(' '))
-  .join('; ');
+/**
+ * Everything that the client may load and connect to, for the website and the desktop app. Scripts inside of the page
+ * only run with their hash, like `sha256-…`.
+ */
+export const getContentSecurityPolicy = (scriptHashes: string[] = []) => {
+  const inPage = scriptHashes.map((hash) => `'${hash}'`);
+
+  return Object.entries(DIRECTIVES)
+    .map(([name, sources]) => [name, ...sources, ...(name === 'script-src' ? inPage : [])].join(' '))
+    .join('; ');
+};

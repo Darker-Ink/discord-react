@@ -1,10 +1,11 @@
-import { CONTENT_SECURITY_POLICY } from '@discord/core';
+import { getContentSecurityPolicy } from '@discord/core';
 import { app, net, protocol } from 'electron';
 import { extname, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { APP_HOST } from './identity';
 
 const SCHEME = 'app';
+const CONTENT_SECURITY_POLICY = getContentSecurityPolicy();
 
 export const APP_URL = `${SCHEME}://${APP_HOST}/`;
 

@@ -1,12 +1,15 @@
+import { createHash } from 'node:crypto';
 import type { Plugin } from 'vite';
 // eslint-disable-next-line no-restricted-imports -- Vite doesn't read the path aliases for its own config.
-import { CONTENT_SECURITY_POLICY } from '../../../packages/core/src/contentSecurityPolicy.ts';
+import { getContentSecurityPolicy } from '../../../packages/core/src/contentSecurityPolicy.ts';
 
 const YEAR = 365 * 24 * 60 * 60;
 
-const HEADERS: Record<string, Record<string, string>> = {
+const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
+
+const getHeaders = (scriptHashes: string[]): Record<string, Record<string, string>> => ({
   '/*': {
-    'Content-Security-Policy': CONTENT_SECURITY_POLICY,
+    'Content-Security-Policy': getContentSecurityPolicy(scriptHashes),
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Strict-Transport-Security': `max-age=${YEAR}`,
     'X-Content-Type-Options': 'nosniff',
@@ -16,18 +19,36 @@ const HEADERS: Record<string, Record<string, string>> = {
 
   // Their names change with what's in them. Cloudflare has browsers check everything else each time.
   '/assets/*': { 'Cache-Control': `public, max-age=${YEAR}, immutable` },
-};
+});
+
+const hash = (script: string) => `sha256-${createHash('sha256').update(script).digest('base64')}`;
 
 /** The `_headers` file that tells Cloudflare what to send with the files. */
 export const siteHeaders = (): Plugin => ({
   name: 'site-headers',
   apply: 'build',
+  enforce: 'post',
 
-  generateBundle() {
-    const source = Object.entries(HEADERS)
-      .map(([path, headers]) => [path, ...Object.entries(headers).map((entry) => `  ${entry.join(': ')}`)].join('\n'))
-      .join('\n\n');
+  generateBundle: {
+    order: 'post',
 
-    this.emitFile({ type: 'asset', fileName: '_headers', source: `${source}\n` });
+    handler(_options, bundle) {
+      const page = bundle['index.html'];
+
+      if (page?.type !== 'asset') {
+        this.error('The page is missing');
+      }
+
+      // The map with the names of the files.
+      const scripts = [...String(page.source).matchAll(INLINE_SCRIPT)].map(([, script = '']) => hash(script));
+
+      const source = Object.entries(getHeaders(scripts))
+        .map(([path, headers]) => {
+          return [path, ...Object.entries(headers).map((entry) => `  ${entry.join(': ')}`)].join('\n');
+        })
+        .join('\n\n');
+
+      this.emitFile({ type: 'asset', fileName: '_headers', source: `${source}\n` });
+    },
   },
 });

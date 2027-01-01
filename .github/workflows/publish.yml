@@ -11,6 +11,9 @@ on:
     paths-ignore:
       - '**.md'
       - LICENSE
+  # Old files are kept for 30 days after their last use, as long as this runs every few days.
+  schedule:
+    - cron: '23 9 */2 * *'
 
 permissions:
   contents: read
@@ -49,17 +52,27 @@ jobs:
         run: pnpm typecheck
 
       - name: Build
-        run: pnpm build --sourcemap
+        run: pnpm build:site
 
       # Out of the repo, so that installing wrangler doesn't touch its packages.
       - name: Collect the files
         run: |
           mkdir "$RUNNER_TEMP/site"
-          mv apps/web/dist apps/web/wrangler.jsonc "$RUNNER_TEMP/site/"
+          cp -r apps/web/dist apps/web/site apps/web/wrangler.jsonc "$RUNNER_TEMP/site/"
 
       - name: Say that the secrets are missing
         if: env.HAS_SECRETS != 'true'
         run: echo "::warning::Nothing is published until the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are set."
+
+      # For pages that are open with this version when the next one is published.
+      - name: Keep the files in R2
+        if: env.HAS_SECRETS == 'true'
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node apps/web/site/keepOldFiles.ts "$RUNNER_TEMP/site"
 
       - name: Publish
         if: env.HAS_SECRETS == 'true'

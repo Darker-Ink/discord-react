@@ -8,9 +8,44 @@ import { clientProperties } from './build/clientProperties/index.ts';
 import { fastConnect } from './build/fastConnect.ts';
 import { siteHeaders } from './build/siteHeaders.ts';
 
-export default defineConfig({
-  plugins: [intl(), react(), clientProperties(), fastConnect(), siteHeaders()],
+/** Before it's minified, in bytes. */
+const MAX_CHUNK_SIZE = 1_500_000;
+
+/** `vite build --mode site`, for client.discord-mana.dev. */
+const SITE = 'site';
+
+const LANGUAGE = '\0virtual:intl/';
+
+export default defineConfig(({ mode }) => ({
+  plugins: [intl(), react(), clientProperties(), fastConnect(), mode === SITE && siteHeaders()],
   define: { 'import.meta.env.COMMIT': JSON.stringify(getCommit()) },
   resolve: { tsconfigPaths: true },
   css: { modules: { generateScopedName: createClassNames() } },
-});
+
+  build: {
+    sourcemap: mode === SITE,
+
+    // Without it, a change in one file gives a new name to every file that uses it.
+    chunkImportMap: mode === SITE,
+
+    rolldownOptions: {
+      output: {
+        // `site/keepOldFiles.ts` leaves these out.
+        chunkFileNames: ({ facadeModuleId }) => {
+          return `assets/${facadeModuleId?.startsWith(LANGUAGE) ? 'languages/' : ''}[name]-[hash].js`;
+        },
+
+        // Hundreds of small files that the start needs become a few large ones.
+        codeSplitting: {
+          groups: [
+            { name: 'libraries', test: /node_modules/, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },
+            { name: 'start', tags: ['$initial'], maxSize: MAX_CHUNK_SIZE },
+          ],
+        },
+
+        // The groups don't keep the order by themselves.
+        strictExecutionOrder: true,
+      },
+    },
+  },
+}));
