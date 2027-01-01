@@ -4,7 +4,8 @@ import { client } from '@/shared/lib/client';
 
 /** Asks the user to add an app to their account, for its commands. Says whether they did. */
 export const askToAddApp = async (applicationId: string) => {
-  const [application] = await client.applications.getMany([applicationId]);
+  const known = client.stores.widgetConfigs.getState().applications[applicationId];
+  const application = known ?? (await client.applications.getMany([applicationId]))[0];
   const integrationType = ApplicationIntegrationType.UserInstall;
   const scopes = application?.integration_types_config?.[integrationType]?.oauth2_install_params?.scopes;
 

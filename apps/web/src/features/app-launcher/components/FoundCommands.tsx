@@ -4,8 +4,8 @@ import { useHeightMotion } from '@/features/app-launcher/hooks/useHeightMotion';
 import { useLauncher } from '@/features/app-launcher/lib/launcherContext';
 import type { FoundCommand } from '@/features/app-launcher/lib/types';
 import { AppRow } from './AppRow';
-import styles from './SearchResults.module.css';
-import { SectionHeader } from './SectionHeader';
+import styles from './FoundCommands.module.css';
+import { LauncherSectionHeader } from './LauncherSectionHeader';
 
 const MAX_COMMANDS = 4;
 
@@ -17,7 +17,7 @@ export const FoundCommands = ({ commands }: { commands: FoundCommand[] }) => {
 
   return (
     <div>
-      <SectionHeader
+      <LauncherSectionHeader
         title={intl.string(t.COMMANDS)}
         isExpanded={isExpanded}
         onToggle={commands.length > MAX_COMMANDS ? () => setIsExpanded(!isExpanded) : undefined}

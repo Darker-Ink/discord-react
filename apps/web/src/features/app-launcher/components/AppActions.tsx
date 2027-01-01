@@ -21,7 +21,12 @@ import { openReport } from '@/features/users';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import styles from './AppActions.module.css';
 
-const MoreMenu = ({ app, onClose }: { app: LauncherApp; onClose: () => void }) => {
+interface AppActionsProps {
+  app: LauncherApp;
+  canReport: boolean;
+}
+
+const MoreMenu = ({ app, canReport, onClose }: AppActionsProps & { onClose: () => void }) => {
   const { channel, close } = useLauncher();
   const manageItems = useManageAppItems(app, channel.guild_id, close);
   const copyId = useCopyIdItem(intl.string(t.COPY_ID_APP), app.id);
@@ -56,7 +61,9 @@ const MoreMenu = ({ app, onClose }: { app: LauncherApp; onClose: () => void }) =
       </MenuGroup>
 
       <MenuGroup>
-        <MenuItem id="report-app" color="danger" label={intl.string(t.APPLICATION_REPORT_BUTTON)} action={report} />
+        {canReport && (
+          <MenuItem id="report-app" color="danger" label={intl.string(t.APPLICATION_REPORT_BUTTON)} action={report} />
+        )}
       </MenuGroup>
 
       <MenuGroup>{copyId}</MenuGroup>
@@ -65,7 +72,7 @@ const MoreMenu = ({ app, onClose }: { app: LauncherApp; onClose: () => void }) =
 };
 
 /** What can be done with an app besides using it. */
-export const AppActions = ({ app }: { app: LauncherApp }) => {
+export const AppActions = ({ app, canReport }: AppActionsProps) => {
   const moreRef = useRef<HTMLDivElement>(null);
 
   const copyLink = async () => {
@@ -83,7 +90,7 @@ export const AppActions = ({ app }: { app: LauncherApp }) => {
         targetElementRef={moreRef}
         position="bottom"
         align="right"
-        renderPopout={({ closePopout }) => <MoreMenu app={app} onClose={closePopout} />}
+        renderPopout={({ closePopout }) => <MoreMenu app={app} canReport={canReport} onClose={closePopout} />}
       >
         {(props) => (
           <Clickable {...props} ref={moreRef} className={styles.button} aria-label={intl.string(t.MORE)}>

@@ -5,7 +5,7 @@ import { useLauncher } from '@/features/app-launcher/lib/launcherContext';
 import type { LauncherApp } from '@/features/app-launcher/lib/types';
 import { AppIcon } from './AppIcon';
 import styles from './RecentApps.module.css';
-import { SectionHeader } from './SectionHeader';
+import { LauncherSectionHeader } from './LauncherSectionHeader';
 
 const MAX_APPS = 8;
 
@@ -41,7 +41,7 @@ export const RecentApps = ({ apps }: { apps: LauncherApp[] }) => {
 
   return (
     <div>
-      <SectionHeader
+      <LauncherSectionHeader
         title={title}
         onToggle={apps.length > MAX_APPS ? () => show({ name: 'list', title, apps }) : undefined}
       />

@@ -76,7 +76,7 @@
   background-color: var(--app-color);
 }
 
-.icon {
+.page .icon {
   position: absolute;
   top: 66px;
   inset-inline-start: var(--space-12);

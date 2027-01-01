@@ -1,8 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, Text } from 'discord-mana';
-import styles from './SectionHeader.module.css';
+import styles from './LauncherSectionHeader.module.css';
 
-interface SectionHeaderProps {
+interface LauncherSectionHeaderProps {
   title: string;
 
   /** The button shows the rest, or hides it again. Without `onToggle` there's no button. */
@@ -11,7 +11,7 @@ interface SectionHeaderProps {
   onToggle?: () => void;
 }
 
-export const SectionHeader = ({ title, isExpanded = false, onToggle }: SectionHeaderProps) => (
+export const LauncherSectionHeader = ({ title, isExpanded = false, onToggle }: LauncherSectionHeaderProps) => (
   <div className={styles.header}>
     <Text variant="body-md/medium" color="text-strong">
       {title}

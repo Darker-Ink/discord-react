@@ -2,9 +2,9 @@ import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import { ArrowLargeLeftIcon, Clickable, tokens } from 'discord-mana';
 import { useLauncher } from '@/features/app-launcher/lib/launcherContext';
-import styles from './BackButton.module.css';
+import styles from './LauncherBackButton.module.css';
 
-export const BackButton = ({ className }: { className?: string }) => {
+export const LauncherBackButton = ({ className }: { className?: string }) => {
   const { goBack } = useLauncher();
 
   return (

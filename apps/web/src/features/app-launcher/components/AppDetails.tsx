@@ -11,7 +11,7 @@ import { AppActions } from './AppActions';
 import { AppCommands } from './AppCommands';
 import styles from './AppDetails.module.css';
 import { AppIcon } from './AppIcon';
-import { BackButton } from './BackButton';
+import { LauncherBackButton } from './LauncherBackButton';
 
 /** In px. The banner is over the first part of the page, and the header stays at the top. */
 const BANNER_HEIGHT = 106;
@@ -32,7 +32,7 @@ const getProgress = ({ scrollTop, scrollHeight, clientHeight }: HTMLElement) => 
 
 /** What an app is, and everything it can do here. */
 export const AppDetails = ({ app: known }: { app: LauncherApp }) => {
-  const app = useFullApp(known);
+  const { app, isLoaded } = useFullApp(known);
   const [progress, setProgress] = useState(0);
   const colors = useAppColors(app);
 
@@ -49,7 +49,7 @@ export const AppDetails = ({ app: known }: { app: LauncherApp }) => {
     >
       <div className={styles.sticky}>
         <div className={styles.header} />
-        <BackButton className={styles.back} />
+        <LauncherBackButton className={styles.back} />
 
         <Heading className={styles.headerName} variant="heading-lg/semibold">
           {app.name}
@@ -58,7 +58,7 @@ export const AppDetails = ({ app: known }: { app: LauncherApp }) => {
 
       {!isBuiltIn(app) && (
         <div className={styles.actions}>
-          <AppActions app={app} />
+          <AppActions app={app} canReport={isLoaded} />
         </div>
       )}
 

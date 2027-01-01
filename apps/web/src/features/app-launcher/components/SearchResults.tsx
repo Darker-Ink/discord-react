@@ -5,8 +5,8 @@ import { AppRow } from './AppRow';
 import { FoundCommands } from './FoundCommands';
 import { NothingFound } from './NothingFound';
 import { RowPlaceholders } from './RowPlaceholders';
-import styles from './SearchResults.module.css';
-import { SectionHeader } from './SectionHeader';
+import styles from './FoundCommands.module.css';
+import { LauncherSectionHeader } from './LauncherSectionHeader';
 
 interface SearchResultsProps {
   query: string;
@@ -22,13 +22,13 @@ export const SearchResults = ({ query, isNearEnd }: SearchResultsProps) => {
   if (isLoading) {
     return (
       <>
-        <SectionHeader title={intl.string(t.COMMANDS)} />
+        <LauncherSectionHeader title={intl.string(t.COMMANDS)} />
 
         <div className={styles.results}>
           <RowPlaceholders count={6} />
         </div>
 
-        <SectionHeader title={intl.string(t.APPS)} />
+        <LauncherSectionHeader title={intl.string(t.APPS)} />
 
         <div className={styles.results}>
           <RowPlaceholders count={3} />
@@ -47,7 +47,7 @@ export const SearchResults = ({ query, isNearEnd }: SearchResultsProps) => {
 
       {(apps.length > 0 || isLoadingApps) && (
         <div>
-          <SectionHeader title={intl.string(t.APPS)} />
+          <LauncherSectionHeader title={intl.string(t.APPS)} />
 
           <div className={styles.results}>
             {apps.map((app) => (

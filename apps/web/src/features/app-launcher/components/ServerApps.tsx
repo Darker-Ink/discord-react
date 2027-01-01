@@ -3,7 +3,7 @@ import { useLauncher } from '@/features/app-launcher/lib/launcherContext';
 import type { LauncherApp } from '@/features/app-launcher/lib/types';
 import { AppRow } from './AppRow';
 import { RowPlaceholders } from './RowPlaceholders';
-import { SectionHeader } from './SectionHeader';
+import { LauncherSectionHeader } from './LauncherSectionHeader';
 import styles from './ServerApps.module.css';
 
 const MAX_APPS = 4;
@@ -23,7 +23,7 @@ export const ServerApps = ({ apps, isLoading }: ServerAppsProps) => {
 
   return (
     <div>
-      <SectionHeader
+      <LauncherSectionHeader
         title={title}
         onToggle={apps.length > MAX_APPS ? () => show({ name: 'list', title, apps }) : undefined}
       />

@@ -7,7 +7,7 @@ import { Heading } from 'discord-mana';
 import styles from './AppCommands.module.css';
 import { CommandPlaceholders } from './CommandPlaceholders';
 import { CommandRow } from './CommandRow';
-import { SortButton, type CommandOrder } from './SortButton';
+import { CommandSortButton, type CommandOrder } from './CommandSortButton';
 
 const MAX_RECENT = 5;
 
@@ -63,7 +63,7 @@ export const AppCommands = ({ app }: { app: LauncherApp }) => {
 
       <CommandList
         title={intl.string(t.APP_LAUNCHER_USE_THIS_APP_HEADER)}
-        button={byPopularity && <SortButton order={order} onChange={setOrder} />}
+        button={byPopularity && <CommandSortButton order={order} onChange={setOrder} />}
       >
         {isLoading ? <CommandPlaceholders /> : shown.map(renderRow)}
       </CommandList>

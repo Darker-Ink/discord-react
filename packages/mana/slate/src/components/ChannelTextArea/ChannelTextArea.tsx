@@ -71,7 +71,7 @@ import styles from './ChannelTextArea.module.css';
 import './chatInputVariables.css';
 
 export interface ChannelTextAreaHandle extends ChannelEditorHandle {
-  /** Picks a command in place of what's written. Its options can have values already. */
+  /** Picks a command in place of what's written, and focuses it. Its options can have values already. */
   setCommand: (
     command: ApplicationCommand,
     section: ApplicationCommandSection | null,
@@ -326,6 +326,8 @@ export const ChannelTextArea = ({
       ...editorRef.current!,
 
       setCommand: (command, section, initialValues) => {
+        // It selects the first option, and a later focus would move that.
+        editorRef.current?.focus();
         commandStore.setActiveCommand({ command, section, initialValues });
       },
     }),

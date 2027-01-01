@@ -265,10 +265,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
           <AppLauncher
             channel={channel}
             close={close}
-            pick={(command, section) => {
-              editorRef.current?.setCommand(command, section);
-              editorRef.current?.focus();
-            }}
+            pick={(command, section) => editorRef.current?.setCommand(command, section)}
           />
         )}
         shownButtons={shownButtons}

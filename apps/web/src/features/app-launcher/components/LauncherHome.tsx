@@ -19,7 +19,9 @@ export const LauncherHome = () => {
   const [isNearEnd, setIsNearEnd] = useState(false);
   const { recent, server, isLoading } = useHomeApps();
 
-  useLayoutEffect(() => scrollerRef.current?.scrollTo(0, 0), [query]);
+  useLayoutEffect(() => {
+    scrollerRef.current?.scrollTo(0, 0);
+  }, [query]);
 
   const onScroll = ({ currentTarget }: UIEvent<HTMLElement>) => {
     const { scrollHeight, scrollTop, clientHeight } = currentTarget;

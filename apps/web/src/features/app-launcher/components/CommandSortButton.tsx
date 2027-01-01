@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { ArrowsUpDownIcon, Button, Menu, MenuGroup, MenuRadioItem, Popout } from 'discord-mana';
 import { useRef } from 'react';
-import styles from './SortButton.module.css';
+import styles from './CommandSortButton.module.css';
 
 export type CommandOrder = 'popular' | 'alphabetical';
 
@@ -15,7 +15,7 @@ const ORDERS = [
   ['alphabetical', t.APP_LAUNCHER_COMMAND_LIST_SORT_OPTION_ALPHABETICAL],
 ] as const;
 
-export const SortButton = ({ order, onChange }: SortButtonProps) => {
+export const CommandSortButton = ({ order, onChange }: SortButtonProps) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const header = intl.string(t.APP_LAUNCHER_COMMAND_LIST_SORT_HEADER);
 

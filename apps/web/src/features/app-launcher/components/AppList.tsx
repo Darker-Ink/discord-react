@@ -4,7 +4,7 @@ import { useLauncher } from '@/features/app-launcher/lib/launcherContext';
 import type { LauncherApp } from '@/features/app-launcher/lib/types';
 import styles from './AppList.module.css';
 import { AppRow } from './AppRow';
-import { BackButton } from './BackButton';
+import { LauncherBackButton } from './LauncherBackButton';
 
 interface AppListProps {
   title: string;
@@ -21,7 +21,7 @@ export const AppList = ({ title, apps }: AppListProps) => {
       aria-label={intl.formatToPlainString(t.APP_LAUNCHER_SECTION_VIEW_MORE_ARIA_LABEL, { sectionTitle: title })}
     >
       <div className={styles.header}>
-        <BackButton className={styles.back} />
+        <LauncherBackButton className={styles.back} />
 
         <Heading variant="heading-sm/medium" color="text-strong">
           {title}

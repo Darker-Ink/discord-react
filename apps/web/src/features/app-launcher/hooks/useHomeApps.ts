@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLauncher } from '@/features/app-launcher/lib/launcherContext';
 import { orderByUse } from '@/features/app-launcher/lib/orderByUse';
-import { useAuthorizations } from '@/features/settings';
+import { loadAuthorizations, useAuthorizations } from '@/features/settings';
 import { client } from '@/shared/lib/client';
 import { useAppUses } from './useAppUses';
 import { useLauncherCommands } from './useLauncherCommands';
@@ -10,8 +10,16 @@ import { useLauncherCommands } from './useLauncherCommands';
 export const useHomeApps = () => {
   const { channel } = useLauncher();
   const { applications, isLoading } = useLauncherCommands(channel);
-  const { authorizations } = useAuthorizations();
+  const { authorizations, isLoaded } = useAuthorizations();
   const uses = useAppUses();
+
+  useEffect(() => {
+    if (!isLoaded) {
+      void loadAuthorizations();
+    }
+    // Once for every time it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return useMemo(() => {
     const usableIds = new Set(applications.map(({ id }) => id));
