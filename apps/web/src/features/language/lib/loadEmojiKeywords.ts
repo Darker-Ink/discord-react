@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE } from '@discord-react/intl';
+import { DEFAULT_LOCALE } from '@discord/i18n';
 
 type EmojiKeywords = Record<string, string[]>;
 

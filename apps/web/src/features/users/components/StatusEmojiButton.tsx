@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Emoji, EmojiButton, EmojiIntention } from 'discord-mana';
 import { useRef } from 'react';
 import type { CustomStatus } from '@/features/users/lib/customStatus';

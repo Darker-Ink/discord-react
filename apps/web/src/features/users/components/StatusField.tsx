@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { CircleXIcon, Clickable, FocusRing, HiddenVisually, Text, useCharacterLimitAnnouncement } from 'discord-mana';
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import { useAutoHeight } from '@/features/users/hooks/useAutoHeight';

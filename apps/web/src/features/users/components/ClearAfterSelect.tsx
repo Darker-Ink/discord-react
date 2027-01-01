@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { PopoutSelect, useSingleSelect } from 'discord-mana';
 import { CLEAR_AFTER_OPTIONS, describeExpiry, describeOption, type ClearAfter } from '@/features/users/lib/clearAfter';

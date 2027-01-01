@@ -1,4 +1,4 @@
-import { useLocale } from '@discord-react/intl';
+import { useLocale } from '@discord/i18n';
 import { setEmojiKeywords } from 'discord-mana';
 import { useEffect } from 'react';
 import { loadEmojiKeywords } from '@/features/language/lib/loadEmojiKeywords';
