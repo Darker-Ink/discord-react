@@ -63,7 +63,6 @@ export const createAgeCheckActions = (context: ActionContext) => {
       return rest.post<AgeCheck>(suspendedToken ? suspended.start : Routes.ageCheck.start, {
         body: { token: suspendedToken, method, vendor },
         withoutToken: suspendedToken !== undefined,
-        throwsRateLimits: true,
       });
     },
 
@@ -78,7 +77,6 @@ export const createAgeCheckActions = (context: ActionContext) => {
       return rest.post<AgeReview>(suspended.manualReview, {
         body: { token: suspendedToken },
         withoutToken: true,
-        throwsRateLimits: true,
       });
     },
   };

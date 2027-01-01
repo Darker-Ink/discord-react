@@ -61,7 +61,7 @@ export const createMemberSearchActions = ({ rest, dispatcher, stores }: ActionCo
     const body = createSearchBody(search, limit, cursor);
 
     const { members = [], total_result_count: total = 0 } = await searchIndexed<SearchAnswer>({
-      search: () => rest.post(Routes.members.search(guildId), { body, signal }),
+      search: () => rest.post(Routes.members.search(guildId), { body, signal, waitsForRateLimits: true }),
       hasResults: (answer) => answer.members !== undefined,
       onIndexing: () => update(guildId, { status: 'indexing' }),
       signal,
@@ -187,6 +187,7 @@ export const createMemberSearchActions = ({ rest, dispatcher, stores }: ActionCo
       if (missing.length > 0) {
         const origins = await rest.post<MemberOrigin[]>(Routes.members.supplemental(guildId), {
           body: { user_ids: missing },
+          waitsForRateLimits: true,
         });
 
         dispatcher.dispatch('MEMBER_ORIGINS_LOADED', { guildId, origins });

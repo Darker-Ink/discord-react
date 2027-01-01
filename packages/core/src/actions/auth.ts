@@ -39,9 +39,6 @@ interface LoginResponse {
 
 const MFA_METHODS: MfaMethod[] = ['totp', 'backup', 'sms'];
 
-/** Someone waits for the answer, and there's no account yet. */
-const FORM_REQUEST = { withoutToken: true, throwsRateLimits: true };
-
 const toChallenge = (response: LoginResponse): MfaChallenge => ({
   ticket: response.ticket ?? '',
   loginInstanceId: response.login_instance_id,
@@ -68,7 +65,7 @@ export const createAuthActions = (context: ActionContext) => {
         exchangeTicket: async (ticket) => {
           const { encrypted_token: token } = await rest.post<{ encrypted_token: string }>(Routes.auth.remoteAuthLogin, {
             body: { ticket },
-            ...FORM_REQUEST,
+            withoutToken: true,
           });
 
           return token;
@@ -85,7 +82,7 @@ export const createAuthActions = (context: ActionContext) => {
     login: async (credentials: Credentials): Promise<MfaChallenge | null> => {
       const response = await rest.post<LoginResponse>(Routes.auth.login, {
         body: { undelete: false, ...credentials, login_source: null, gift_code_sku_id: null },
-        ...FORM_REQUEST,
+        withoutToken: true,
         retries: 2,
       });
 
@@ -101,7 +98,7 @@ export const createAuthActions = (context: ActionContext) => {
     verifyMfa: async (method: MfaMethod, code: string, { ticket, loginInstanceId }: MfaChallenge) => {
       const { token } = await rest.post<{ token: string }>(Routes.auth.verifyMfa(method), {
         body: { code, ticket, login_instance_id: loginInstanceId, login_source: null, gift_code_sku_id: null },
-        ...FORM_REQUEST,
+        withoutToken: true,
         retries: 2,
       });
 
@@ -112,12 +109,12 @@ export const createAuthActions = (context: ActionContext) => {
     loginWithPasskey: async (getPasskey: (challenge: string) => Promise<string>) => {
       const { challenge, ticket } = await rest.post<{ challenge: string; ticket: string }>(
         Routes.auth.startPasskeyLogin,
-        FORM_REQUEST,
+        { withoutToken: true },
       );
 
       const { token } = await rest.post<{ token: string }>(Routes.auth.finishPasskeyLogin, {
         body: { credential: await getPasskey(challenge), ticket },
-        ...FORM_REQUEST,
+        withoutToken: true,
         retries: 1,
       });
 
@@ -128,7 +125,7 @@ export const createAuthActions = (context: ActionContext) => {
     sendMfaSms: async (ticket: string) => {
       const { phone } = await rest.post<{ phone: string }>(Routes.auth.sendMfaSms, {
         body: { ticket },
-        ...FORM_REQUEST,
+        withoutToken: true,
       });
 
       return phone;
@@ -138,7 +135,6 @@ export const createAuthActions = (context: ActionContext) => {
     verifyPhone: async (phone: string, code: string) => {
       const { token } = await rest.post<{ token: string }>(Routes.auth.verifyPhone, {
         body: { phone, code },
-        throwsRateLimits: true,
       });
 
       return token;
@@ -146,18 +142,18 @@ export const createAuthActions = (context: ActionContext) => {
 
     /** Lets the account log in from here. The token is from the email or a phone code. */
     authorizeLocation: (token: string) => {
-      return rest.post(Routes.auth.authorizeLocation, { body: { token }, ...FORM_REQUEST });
+      return rest.post(Routes.auth.authorizeLocation, { body: { token }, withoutToken: true });
     },
 
     resendPhoneCode: (phone: string) => {
-      return rest.post(Routes.auth.resendPhoneCode, { body: { phone }, throwsRateLimits: true });
+      return rest.post(Routes.auth.resendPhoneCode, { body: { phone } });
     },
 
     /** Discord sends an email. */
     forgotPassword: async (email: string) => {
       const { method } = await rest.post<{ method: PasswordResetMethod }>(Routes.auth.forgotPassword, {
         body: { login: email },
-        ...FORM_REQUEST,
+        withoutToken: true,
       });
 
       return method;
@@ -179,7 +175,7 @@ export const createAuthActions = (context: ActionContext) => {
           source: '/reset',
           ...(mfa && { method: mfa.method, code: mfa.code, ticket: mfa.challenge.ticket }),
         },
-        ...FORM_REQUEST,
+        withoutToken: true,
       });
 
       if (response?.mfa) {
@@ -199,7 +195,7 @@ export const createAuthActions = (context: ActionContext) => {
     verifyEmail: async (emailToken: string) => {
       const { token } = await rest.post<{ token: string }>(Routes.auth.verifyEmail, {
         body: { token: emailToken },
-        ...FORM_REQUEST,
+        withoutToken: true,
       });
 
       start(token);

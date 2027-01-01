@@ -12,7 +12,7 @@ const describeTarget = (target: InviteTarget | undefined) => {
       return { targetType: InviteTargetType.EmbeddedApplication, targetApplicationId: target.application.id };
 
     default:
-      return {};
+      return { targetType: null };
   }
 };
 
@@ -27,7 +27,7 @@ interface NewInvite {
 
 export const createInvite = ({ channelId, settings, target, code }: NewInvite) => {
   return client.invites.create(channelId, {
-    code: code ?? undefined,
+    code: code ?? null,
     maxAge: settings.maxAge,
     maxUses: settings.maxUses,
     isTemporary: settings.isTemporary,
@@ -41,7 +41,7 @@ export const sendInvite = async (channelId: string, url: string) => {
   const { error } = await client.messages.send(channelId, { content: url });
 
   if (error) {
-    throw error;
+    throw error.cause;
   }
 };
 

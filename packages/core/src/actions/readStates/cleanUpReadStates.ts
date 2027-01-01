@@ -47,7 +47,7 @@ export const cleanUpReadStates = ({ rest, dispatcher, stores, permissions }: Act
     for (const channelId of channelIds) {
       const body = { version: VERSION, read_state_type: ReadStateType.Channel };
 
-      await rest.delete(Routes.readStates.channel(channelId), { body }).catch(() => undefined);
+      await rest.delete(Routes.readStates.channel(channelId), { body, waitsForRateLimits: true }).catch(() => undefined);
     }
   };
 

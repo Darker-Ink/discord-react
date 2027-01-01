@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { startPruneEstimate } from '@/features/moderation/lib/actions';
 import { client } from '@/shared/lib/client';
 
 interface PruneEstimate {
@@ -37,7 +36,7 @@ export const usePruneEstimate = (guildId: string, days: number, roleIds: string[
   useEffect(() => {
     if (!isKnown) {
       // Without an answer it stays at "calculating".
-      startPruneEstimate(guildId, days, roleIds).catch(() => {});
+      client.moderation.startPruneCount(guildId, { days, roleIds }).catch(() => {});
     }
 
     // `key` stands for the other three.

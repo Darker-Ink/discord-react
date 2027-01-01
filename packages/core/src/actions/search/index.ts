@@ -76,7 +76,7 @@ export const createSearchActions = ({ rest, dispatcher, stores }: ActionContext)
     const { place, tab } = search;
 
     if (place.type === 'directMessages') {
-      return rest.post(Routes.me.searchMessages, { body: toTabsBody(search, cursor), signal });
+      return rest.post(Routes.me.searchMessages, { body: toTabsBody(search, cursor), signal, waitsForRateLimits: true });
     }
 
     const isGuild = place.type === 'guild';
@@ -84,7 +84,7 @@ export const createSearchActions = ({ rest, dispatcher, stores }: ActionContext)
     if (tab) {
       const path = isGuild ? Routes.messages.searchGuildTabs(place.id) : Routes.messages.searchChannelTabs(place.id);
 
-      return rest.post(path, { body: toTabsBody(search, cursor), signal });
+      return rest.post(path, { body: toTabsBody(search, cursor), signal, waitsForRateLimits: true });
     }
 
     const path = isGuild ? Routes.messages.searchGuild(place.id) : Routes.messages.searchChannel(place.id);

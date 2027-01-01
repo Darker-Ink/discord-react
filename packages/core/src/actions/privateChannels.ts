@@ -102,6 +102,19 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
       return channelId;
     },
 
+    /** Makes a group with one other person, who the user may have a DM with already. Returns its id. */
+    createGroupWith: async (userId: string, { location }: CreateOptions = {}) => {
+      const channel = await rest.post<RawChannel>(Routes.privateChannels.groupWithOne, {
+        body: { recipient_id: userId },
+        context: { location },
+        retries: CREATE_RETRIES,
+      });
+
+      dispatcher.dispatch('CHANNEL_CREATE', channel);
+
+      return channel.id;
+    },
+
     /** Changes the name or the icon of a group. */
     edit,
 
@@ -178,7 +191,7 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
       });
 
       return changeOptimistically(channelId, { safety_warnings: dismissed }, () => {
-        return rest.post(Routes.privateChannels.ackSafetyWarnings(channelId), { body: { warning_ids: warningIds } });
+        return rest.post(Routes.privateChannels.ackSafetyWarnings(channelId), { body: { warning_ids: warningIds }, waitsForRateLimits: true });
       });
     },
 

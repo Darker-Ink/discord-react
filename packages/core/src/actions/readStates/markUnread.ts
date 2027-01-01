@@ -44,6 +44,7 @@ export const createMarkUnread = (
 
     await rest.post(Routes.readStates.message(channelId, messageId), {
       body: { manual: true, mention_count: mentionCount },
+      waitsForRateLimits: true,
     });
   };
 };

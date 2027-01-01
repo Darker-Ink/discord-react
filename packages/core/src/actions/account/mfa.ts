@@ -52,7 +52,6 @@ export const createMfaActions = (context: ActionContext) => {
       const { token } = await rest.post<{ token: string }>(Routes.auth.finishMfa, {
         body: { ticket, mfa_type: type, data },
         retries: 2,
-        throwsRateLimits: true,
       });
 
       return token;

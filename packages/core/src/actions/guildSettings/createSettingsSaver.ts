@@ -90,8 +90,8 @@ export const createSettingsSaver = ({ rest, dispatcher, stores }: ActionContext)
     const body = { ...own, ...(Object.keys(overrides).length > 0 && { channel_overrides: overrides }) };
 
     return guildId === DIRECT_MESSAGES
-      ? rest.patch(Routes.me.guildSettings(guildId), { body })
-      : rest.patch(Routes.me.allGuildSettings, { body: { guilds: { [guildId]: body } } });
+      ? rest.patch(Routes.me.guildSettings(guildId), { body, waitsForRateLimits: true })
+      : rest.patch(Routes.me.allGuildSettings, { body: { guilds: { [guildId]: body } }, waitsForRateLimits: true });
   };
 
   /** What waits for its request, which it's taken out for. */

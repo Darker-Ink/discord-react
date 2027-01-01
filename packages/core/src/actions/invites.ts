@@ -22,12 +22,12 @@ export interface InviteOptions {
   /** `InviteFlags`, like the one for guests of a voice channel. */
   flags?: number;
 
-  targetType?: InviteTargetType;
+  targetType?: InviteTargetType | null;
   targetUserId?: string;
   targetApplicationId?: string;
 
   /** An invite from before. Discord gives it back when it still works and is the same. */
-  code?: string;
+  code?: string | null;
 
   /** Makes a new one even when there's one with the same options. */
   isUnique?: boolean;
@@ -47,29 +47,41 @@ export const createInviteActions = (context: ActionContext) => {
     maxAge: MINUTE,
   });
 
+  /** `inputValue` is what the user typed, when it came from a field. */
+  const request = (key: string, inputValue?: string) => {
+    const { code, eventId, channelId, messageId } = parseInviteKey(key);
+
+    return rest.get<Invite>(Routes.invites.root(code), {
+      query: {
+        inputValue,
+        with_counts: true,
+        with_expiration: true,
+        with_permissions: true,
+        guild_scheduled_event_id: eventId,
+        target_channel_id: channelId,
+        target_message_id: messageId,
+      },
+    });
+  };
+
   const load = createLoader<Invite>(context, {
     get: (key) => stores.invites.getState().invites[key],
     set: (key, invite) => dispatcher.dispatch('INVITE_CHANGE', { key, invite }),
-
-    request: (key) => {
-      const { code, eventId, channelId, messageId } = parseInviteKey(key);
-
-      return rest.get(Routes.invites.root(code), {
-        query: {
-          with_counts: true,
-          with_expiration: true,
-          with_permissions: true,
-          guild_scheduled_event_id: eventId,
-          target_channel_id: channelId,
-          target_message_id: messageId,
-        },
-      });
-    },
+    request: (key) => request(key),
   });
 
   return {
     /** Gets what an invite is for. Once is enough for the chat, which shows the same ones often. */
     load,
+
+    /** Asks Discord again even when it's known, for a field that someone pasted an invite into. Rejects when it's bad. */
+    lookUp: async (key: string, inputValue?: string) => {
+      const value = await request(key, inputValue);
+
+      dispatcher.dispatch('INVITE_CHANGE', { key, invite: { value, isLoading: false, loadedAt: Date.now() } });
+
+      return value;
+    },
 
     /** Joins with an invite. `location` is where in the app it was used. */
     accept: async (key: string, location?: string) => {

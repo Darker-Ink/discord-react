@@ -32,10 +32,11 @@ export interface RequestOptions {
   retries?: number;
 
   /**
-   * Fails when it runs into a rate limit, for forms. Trying again waits for the end of the limit. Normally a request
-   * waits and is sent again by itself, if the limit ends soon.
+   * Waits when it runs into a rate limit and is sent again by itself, if the limit ends soon. GET does that, and the
+   * others should when they happen in the background. Without it the request fails, so forms can say it. Trying again
+   * waits for the end of the limit.
    */
-  throwsRateLimits?: boolean;
+  waitsForRateLimits?: boolean;
 
   /** Goes on when the page closes. Browsers only allow that for small bodies. */
   keepalive?: boolean;

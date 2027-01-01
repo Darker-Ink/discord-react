@@ -94,7 +94,7 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
       setNote(userId, note);
 
       try {
-        await rest.put(Routes.me.note(userId), { body: { note } });
+        await rest.put(Routes.me.note(userId), { body: { note }, waitsForRateLimits: true });
       } catch (error) {
         setNote(userId, previous ?? '');
 

@@ -39,7 +39,7 @@ export const createPresenceActions = ({ rest, dispatcher }: ActionContext) => {
     }));
 
     try {
-      await rest.post(Routes.users.subscribeToActivities, { body: { subscriptions }, retries: 1 });
+      await rest.post(Routes.users.subscribeToActivities, { body: { subscriptions }, retries: 1, waitsForRateLimits: true });
     } catch {
       // It's asked for again the next time the message is shown.
       invites.forEach((invite) => watched.delete(getKey(invite)));

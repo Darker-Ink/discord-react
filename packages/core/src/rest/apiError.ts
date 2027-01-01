@@ -28,13 +28,11 @@ const flattenErrors = (errors: FieldErrors, path: string[] = []): [field: string
   });
 };
 
-const getMessage = (status: number, body: APIErrorBody) => {
+const getServerMessage = ({ message, captcha_key: captcha }: APIErrorBody) => {
   // Only seen when the captcha was closed or couldn't be shown.
-  if ('captcha_key' in body) {
-    return "Discord needs to know that you're human. Try again and complete the captcha.";
-  }
+  const text: unknown = message ?? (Array.isArray(captcha) ? captcha[0] : undefined);
 
-  return body.message ?? `Discord answered ${status}`;
+  return typeof text === 'string' && text !== '' ? text : null;
 };
 
 /** An answer from Discord that isn't a success. Failed connections throw what `fetch` throws. */
@@ -48,12 +46,18 @@ export class APIError extends Error {
   /** Discord's error code, like 50013. 0 when it has none. */
   readonly code: number;
 
+  /** Discord's own text, in the user's language. Null when it gave none. */
+  readonly serverMessage: string | null;
+
   /** The first message of each field, for forms. */
   readonly fields: Record<string, string>;
 
   constructor(status: number, body: APIErrorBody) {
-    super(getMessage(status, body));
+    const serverMessage = getServerMessage(body);
 
+    super(serverMessage ?? `Discord answered ${status}`);
+
+    this.serverMessage = serverMessage;
     this.status = status;
     this.body = body;
     this.code = body.code ?? 0;
@@ -69,11 +73,9 @@ export const isInvalidToken = ({ status, code }: APIError) => {
 /** The user closed the captcha, or it couldn't be shown. */
 export const isUnsolvedCaptcha = (error: unknown) => error instanceof APIError && 'captcha_key' in error.body;
 
-/** The best text to show for something that was thrown. */
+/**
+ * What Discord says is wrong. Null when it says nothing or can't be reached, then the app shows its own text.
+ */
 export const getErrorMessage = (error: unknown) => {
-  if (error instanceof APIError) {
-    return Object.values(error.fields)[0] ?? error.message;
-  }
-
-  return "Couldn't reach Discord. Check your connection and try again.";
+  return error instanceof APIError ? (Object.values(error.fields)[0] ?? error.serverMessage) : null;
 };

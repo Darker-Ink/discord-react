@@ -308,6 +308,7 @@ export const Routes = {
   /** DMs and group DMs. What works in every channel is in `channels`. */
   privateChannels: {
     all: '/users/@me/channels',
+    groupWithOne: '/users/@me/channels/group-dm-shell',
     leaveBulk: '/users/@me/channels/bulk-leave',
     withUser: (userId: string) => route`/users/@me/dms/${userId}`,
     recipients: (channelId: string) => route`/channels/${channelId}/recipients`,
@@ -569,6 +570,7 @@ export const Routes = {
     timeOutBulk: (guildId: string) => route`/guilds/${guildId}/bulk/timeout`,
     editRolesBulk: (guildId: string) => route`/guilds/${guildId}/bulk/role`,
     prune: (guildId: string) => route`/guilds/${guildId}/prune`,
+    pruneCount: (guildId: string) => route`/guilds/${guildId}/prune/v2`,
 
     /** Requests to join a server that has to approve its members. */
     joinRequests: (guildId: string) => route`/guilds/${guildId}/requests`,

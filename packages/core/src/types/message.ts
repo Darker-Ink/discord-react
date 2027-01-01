@@ -42,6 +42,9 @@ export interface OutgoingMessage {
   stickers?: APIStickerItem[];
   poll?: OutgoingPoll;
 
+  /** Colors of the app that others can try from the message. */
+  sharedTheme?: SharedTheme;
+
   /** Read out loud to everyone who has the channel open. */
   isTts?: boolean;
 
@@ -50,6 +53,18 @@ export interface OutgoingMessage {
 
   /** The only file is a recording. */
   isVoiceMessage?: boolean;
+}
+
+export interface SharedTheme {
+  /** Hex, without the `#`. */
+  colors: string[];
+
+  gradient_angle: number;
+
+  /** How much of the colors shows, in percent. */
+  base_mix: number;
+
+  base_theme?: number;
 }
 
 export interface OutgoingPoll {
@@ -91,7 +106,11 @@ export interface SendError {
   /** Discord's error code, or 0 when it has none. */
   code: number;
 
-  message: string;
+  /** Discord's own words. Null when it gave none. */
+  message: string | null;
+
+  /** What was thrown, for forms that show what went wrong themselves. */
+  cause: unknown;
 }
 
 export interface BlockedByAutomod {

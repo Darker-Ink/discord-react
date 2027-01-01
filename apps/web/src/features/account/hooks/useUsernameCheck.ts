@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { APIError, getErrorMessage } from '@discord-react/core';
+import { APIError } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { getUsernameProblem } from '@/features/account/lib/username';
+import { errorMessage } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
 export interface UsernameStatus {
@@ -31,7 +32,7 @@ const getStatus = async (username: string): Promise<UsernameStatus | undefined> 
       message: intl.string(isTaken ? t.POMELO_EXISTING_FLOW_ERROR_UNAVAILABLE : t.POMELO_EXISTING_FLOW_AVAILABLE),
     };
   } catch (error) {
-    return isAboutUsername(error) ? { isAvailable: false, message: getErrorMessage(error) } : undefined;
+    return isAboutUsername(error) ? { isAvailable: false, message: errorMessage(error) } : undefined;
   }
 };
 

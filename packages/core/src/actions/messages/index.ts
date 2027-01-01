@@ -35,7 +35,7 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
     delete: async ({ channel_id: channelId, id }: MessageReference) => {
       await unarchive(channelId);
-      await rest.delete(Routes.messages.root(channelId, id));
+      await rest.delete(Routes.messages.root(channelId, id), { waitsForRateLimits: true });
     },
 
     /** Hides the embeds for everyone, or shows them again. */
@@ -61,13 +61,12 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
     /** Sends a message of an announcement channel to the servers that follow it. */
     publish: ({ channel_id: channelId, id }: MessageReference) => {
-      return rest.post(Routes.messages.crosspost(channelId, id), { throwsRateLimits: true });
+      return rest.post(Routes.messages.crosspost(channelId, id));
     },
 
     /** Waves at someone with one of Discord's stickers, as a reply when there's a message. */
     greet: (channelId: string, stickerId: string, message?: Message) => {
       return rest.post(Routes.messages.greet(channelId), {
-        throwsRateLimits: true,
         body: {
           sticker_ids: [stickerId],
           ...(message && { message_reference: { channel_id: channelId, message_id: message.id } }),
@@ -77,7 +76,7 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
     /** What the chat would show for links. 4 at most. */
     getEmbeds: async (urls: string[]) => {
-      const { embeds } = await rest.post<{ embeds: APIEmbed[] }>(Routes.unfurl, { body: { urls } });
+      const { embeds } = await rest.post<{ embeds: APIEmbed[] }>(Routes.unfurl, { body: { urls }, waitsForRateLimits: true });
 
       return embeds;
     },
@@ -86,7 +85,7 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
     refreshAttachmentUrl: async (url: string) => {
       const { refreshed_urls: urls } = await rest.post<{ refreshed_urls: { refreshed: string }[] }>(
         Routes.messages.refreshUrls,
-        { body: { attachment_urls: [url] } },
+        { body: { attachment_urls: [url] }, waitsForRateLimits: true },
       );
 
       return urls[0]?.refreshed ?? url;

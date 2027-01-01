@@ -12,7 +12,7 @@ export const createUnarchiver = ({ rest, stores, permissions }: ActionContext) =
     }
 
     if (!channel.thread_metadata?.locked || permissions.canInChannel(channelId, Permissions.ManageThreads)) {
-      await rest.patch(Routes.channels.root(channelId), { body: { archived: false } });
+      await rest.patch(Routes.channels.root(channelId), { body: { archived: false }, waitsForRateLimits: true });
     }
   };
 };

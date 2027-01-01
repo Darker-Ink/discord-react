@@ -56,6 +56,7 @@ export const createUpload = ({ rest, channelId, file }: UploadOptions) => {
   const requestTarget = async (signal: AbortSignal) => {
     const { attachments } = await rest.post<{ attachments: UploadTarget[] }>(Routes.messages.attachments(channelId), {
       signal,
+      waitsForRateLimits: true,
       body: {
         files: [
           { id: '0', filename: file.name, file_size: file.size, is_clip: false, original_content_type: file.type },

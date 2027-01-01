@@ -61,6 +61,7 @@ export const createReactionActions = (context: ActionContext) => {
         return rest.put(Routes.messages.userReaction(message.channel_id, message.id, toName(emoji), ME), {
           query: { type: getType(options) },
           retries: RETRIES,
+          waitsForRateLimits: true,
         });
       });
     },
@@ -79,6 +80,7 @@ export const createReactionActions = (context: ActionContext) => {
           {
             query: { burst: isBurst },
             retries: RETRIES,
+          waitsForRateLimits: true,
           },
         );
       });

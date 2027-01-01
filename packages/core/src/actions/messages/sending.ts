@@ -116,7 +116,7 @@ export const createSendingActions = (context: ActionContext, uploader: Uploader,
 
         run: async (signal) => {
           try {
-            resolve(await rest.post<Message>(Routes.messages.all(channelId), { body, signal, retries: SEND_RETRIES }));
+            resolve(await rest.post<Message>(Routes.messages.all(channelId), { body, signal, retries: SEND_RETRIES, waitsForRateLimits: true }));
           } catch (error) {
             if (!signal.aborted) {
               queue.drop(channelId);
@@ -263,6 +263,7 @@ export const createSendingActions = (context: ActionContext, uploader: Uploader,
                 .patch<Message>(Routes.messages.root(channelId, id), {
                   body: { content, allowed_mentions: isSilentReply ? NO_REPLY_MENTION : undefined },
                   retries: EDIT_RETRIES,
+                  waitsForRateLimits: true,
                   signal,
                 })
                 .then(resolve, reject);

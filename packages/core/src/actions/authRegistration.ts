@@ -54,7 +54,6 @@ export const createRegistrationActions = (rest: Rest, start: (token: string) => 
         gift_code_sku_id: null,
       },
       withoutToken: true,
-      throwsRateLimits: true,
     });
 
     start(token);

@@ -53,7 +53,7 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
 
     // The next one that works covers it, so nobody has to know when it fails.
     const answer = await rest
-      .post<{ token: string | null }>(Routes.readStates.message(channelId, messageId), { body, retries: RETRIES })
+      .post<{ token: string | null }>(Routes.readStates.message(channelId, messageId), { body, retries: RETRIES, waitsForRateLimits: true })
       .catch(() => null);
 
     if (answer && stores.currentUser.getState().user?.id === userId) {

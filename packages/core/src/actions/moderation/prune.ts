@@ -20,6 +20,11 @@ export const createPruneActions = ({ rest }: ActionContext) => ({
     return pruned;
   },
 
+  /** Counts them in the background. The numbers come with `GUILD_PRUNE_UPDATE`, for servers of any size. */
+  startPruneCount: (guildId: string, { days, roleIds }: PruneOptions) => {
+    return rest.get(Routes.members.pruneCount(guildId), { query: { days, include_roles: roleIds } });
+  },
+
   prune: (guildId: string, { days, roleIds }: PruneOptions) => {
     return rest.post(Routes.members.prune(guildId), {
       body: { days, compute_prune_count: false, include_roles: roleIds },

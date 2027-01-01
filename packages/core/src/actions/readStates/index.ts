@@ -42,7 +42,7 @@ export const createReadStateActions = (context: ActionContext, threads: ThreadAc
 
       if (latestPin && latestPin !== lastReadPin) {
         dispatcher.dispatch('CHANNEL_PINS_ACK', { channel_id: channelId, timestamp: latestPin });
-        await rest.post(Routes.readStates.pins(channelId)).catch(() => undefined);
+        await rest.post(Routes.readStates.pins(channelId), { waitsForRateLimits: true }).catch(() => undefined);
       }
     },
 
@@ -53,7 +53,7 @@ export const createReadStateActions = (context: ActionContext, threads: ThreadAc
 
       if (latestId && latestId !== lastReadId) {
         dispatcher.dispatch('GUILD_FEATURE_ACK', { resource_id: guildId, ack_type: type, entity_id: latestId });
-        await rest.post(Routes.readStates.guildFeature(guildId, type, latestId)).catch(() => undefined);
+        await rest.post(Routes.readStates.guildFeature(guildId, type, latestId), { waitsForRateLimits: true }).catch(() => undefined);
       }
     },
   };

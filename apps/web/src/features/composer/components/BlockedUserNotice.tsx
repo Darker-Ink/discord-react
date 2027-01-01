@@ -1,7 +1,7 @@
-import { getErrorMessage } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { Button } from 'discord-mana';
 import { useState } from 'react';
+import { errorMessage } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { ChatBlocker } from './ChatBlocker';
 
@@ -16,7 +16,7 @@ export const BlockedUserNotice = ({ userId }: { userId: string }) => {
     try {
       await client.relationships.remove(userId);
     } catch (reason) {
-      setError(getErrorMessage(reason));
+      setError(errorMessage(reason));
     }
 
     setIsBusy(false);

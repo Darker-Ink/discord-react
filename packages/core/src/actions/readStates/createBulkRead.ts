@@ -28,7 +28,7 @@ export const createBulkRead = ({ rest, dispatcher, stores, unreads }: ActionCont
         await wait(REQUEST_INTERVAL);
       }
 
-      await rest.post(Routes.readStates.bulk, { body: { read_states: part } });
+      await rest.post(Routes.readStates.bulk, { body: { read_states: part }, waitsForRateLimits: true });
     }
   };
 

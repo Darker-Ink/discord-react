@@ -1,7 +1,6 @@
 import { Routes, type MessageReference } from '@discord-react/core';
 import { client } from '@/shared/lib/client';
 import { request } from '@/shared/lib/request';
-import { UserError } from '@/features/modals';
 import type { PollRequest } from './pollDraft';
 
 export const moveScheduledMessage = (scheduledMessageId: string, date: Date) => {
@@ -27,6 +26,6 @@ export const sendPoll = async (channelId: string, poll: PollRequest, scheduledFo
   const { error } = await client.messages.send(channelId, { content: '', poll });
 
   if (error) {
-    throw new UserError(error.message ?? 'Something went wrong! Please try again later.');
+    throw error.cause;
   }
 };

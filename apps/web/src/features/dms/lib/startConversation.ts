@@ -1,4 +1,3 @@
-import { createGroupWith } from '@/features/dms/lib/actions';
 import { client } from '@/shared/lib/client';
 import type { GroupSummary } from './groups';
 import { inviteToGroup } from './inviteToGroup';
@@ -31,7 +30,7 @@ const createGroup = async ({ friends, invited }: SplitRecipients) => {
   // With one person it would open the DM with them.
   const channelId =
     invited.length > 0 && ids.length === 1
-      ? (await createGroupWith(ids[0])).id
+      ? await client.privateChannels.createGroupWith(ids[0])
       : await client.privateChannels.createGroup(ids);
 
   await inviteToGroup(channelId, invited);

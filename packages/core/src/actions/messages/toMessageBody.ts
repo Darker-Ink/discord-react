@@ -17,8 +17,8 @@ export const parseSilent = (content: string) => {
     : { content, isSilent: false };
 };
 
-export const isEmpty = ({ content, files = [], stickers = [], poll }: OutgoingMessage) => {
-  return parseSilent(content).content === '' && files.length === 0 && stickers.length === 0 && !poll;
+export const isEmpty = ({ content, files = [], stickers = [], poll, sharedTheme }: OutgoingMessage) => {
+  return parseSilent(content).content === '' && files.length === 0 && stickers.length === 0 && !poll && !sharedTheme;
 };
 
 const getFlags = (outgoing: OutgoingMessage) => {
@@ -44,7 +44,7 @@ export const createPendingMessage = (
   author: User,
   outgoing: OutgoingMessage,
 ): Message => {
-  const { reply, files = [], stickers, poll } = outgoing;
+  const { reply, files = [], stickers, poll, sharedTheme } = outgoing;
   const nonce = createSnowflake();
 
   return {
@@ -67,6 +67,7 @@ export const createPendingMessage = (
     components: [],
     sticker_items: stickers,
     poll: poll && toPoll(poll),
+    shared_client_theme: sharedTheme,
     sendState: 'sending',
     ...(files.length > 0 && { upload: { files, progress: 0 } }),
     ...(reply && {
@@ -83,7 +84,7 @@ export const createPendingMessage = (
 
 export const toMessageBody = (
   { nonce, content, tts, flags, message_reference: reference }: Message,
-  { reply, stickers, poll }: OutgoingMessage,
+  { reply, stickers, poll, sharedTheme }: OutgoingMessage,
   attachments: OutgoingAttachment[],
 ) => ({
   // The web client sends this with every message.
@@ -96,5 +97,6 @@ export const toMessageBody = (
   allowed_mentions: reply && !reply.mention ? NO_REPLY_MENTION : undefined,
   sticker_ids: stickers?.map(({ id }) => id),
   poll,
+  shared_client_theme: sharedTheme,
   attachments: attachments.length > 0 ? attachments : undefined,
 });
