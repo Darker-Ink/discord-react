@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Tryb dewelopera dodaje funkcje menu kontekstowego pomocne dla osób piszących aplikacje przy użyciu [API Discorda]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Style wyświetlanej nazwy",
   "HIDE_ITEMS": "Ukryj {count, plural, one {# przedmiot} few {przedmioty} other {# przedmiotów}}",
-  "LOGIN": "Zaloguj się",
   "PRIVACY_POLICY_RAW": "Polityka prywatności",
   "RELATED_SETTINGS": "Powiązane ustawienia",
   "SETTINGS": "Ustawienia",

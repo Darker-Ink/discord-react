@@ -32,7 +32,6 @@ export default defineMessages({
     'Developer Mode exposes context menu items helpful for people writing apps using the [Discord API]({apiDocsUrl}).',
   DISPLAY_NAME_STYLES_SETTING_TITLE: 'Display Name Styles',
   HIDE_ITEMS: 'Hide {count, plural, one {# item} other {# items}}',
-  LOGIN: 'Login',
   PRIVACY_POLICY_RAW: 'Privacy Policy',
   RELATED_SETTINGS: 'Related Settings',
   SETTINGS: 'Settings',

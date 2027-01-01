@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "开发者模式提供了语境菜单，为 APP 开发者提供使用[Discord API]({apiDocsUrl})方面的帮助。",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "显示昵称样式",
   "HIDE_ITEMS": "隐藏 {count, number} 件物品",
-  "LOGIN": "登录",
   "PRIVACY_POLICY_RAW": "隐私政策",
   "RELATED_SETTINGS": "相关设置",
   "SETTINGS": "设置",

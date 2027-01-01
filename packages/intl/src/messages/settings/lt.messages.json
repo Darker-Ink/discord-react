@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Programuotojo režimas atskleidžia kontekstinio meniu elementus, naudingus žmonėms, rašantiems programėles su [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Rodomo vardo stiliai",
   "HIDE_ITEMS": "Slėpti {count, plural, one {# prekę} few {# prekes} other {# prekių}}",
-  "LOGIN": "Prisijungti",
   "PRIVACY_POLICY_RAW": "Privatumo politika",
   "RELATED_SETTINGS": "Susiję nustatymai",
   "SETTINGS": "Nustatymai",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Modul Dezvoltator afișează articolele din meniul contextual care le-ar putea fi de ajutor celor care programează aplicații folosind [API-ul Discord]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Stiluri pentru numele afișat",
   "HIDE_ITEMS": "Ascunde {count, plural, one {# articol} other {# articole}}",
-  "LOGIN": "Autentificare",
   "PRIVACY_POLICY_RAW": "Politica de confidențialitate",
   "RELATED_SETTINGS": "Setări asociate",
   "SETTINGS": "Setări",

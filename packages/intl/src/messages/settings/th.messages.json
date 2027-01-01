@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "โหมดผู้พัฒนาจะแสดงรายการเมนูเฉพาะที่มีประโยชน์กับบุคคลที่ต้องการเขียนแอปโดยใช้ [Discord API]({apiDocsUrl})",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "สไตล์ชื่อที่แสดง",
   "HIDE_ITEMS": "ซ่อน {count, number} รายการ",
-  "LOGIN": "เข้าสู่ระบบ",
   "PRIVACY_POLICY_RAW": "นโยบายความเป็นส่วนตัว",
   "RELATED_SETTINGS": "การตั้งค่าที่เกี่ยวข้อง",
   "SETTINGS": "การตั้งค่า",

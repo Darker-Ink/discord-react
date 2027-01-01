@@ -23,7 +23,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Der Entwicklermodus zeigt Kontextmenü-Elemente an, die für Personen nützlich sind, die Anwendungen mit der [Discord-API]({apiDocsUrl}) erstellen.",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Anzeigenamen-Stile",
   "HIDE_ITEMS": "{count, number} Artikel ausblenden",
-  "LOGIN": "Anmelden",
   "PRIVACY_POLICY_RAW": "Datenschutzerklärung",
   "RELATED_SETTINGS": "Verwandte Einstellungen",
   "SETTINGS": "Einstellungen",

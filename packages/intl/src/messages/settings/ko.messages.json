@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "개발자 모드는 [Discord API]({apiDocsUrl})를 사용하여 앱을 제작하는 분들에게 도움을 주는 컨텍스트 메뉴를 표시합니다.",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "별명 스타일",
   "HIDE_ITEMS": "{count, number}개 아이템 숨기기",
-  "LOGIN": "로그인",
   "PRIVACY_POLICY_RAW": "개인정보 보호 정책",
   "RELATED_SETTINGS": "관련 설정",
   "SETTINGS": "설정",

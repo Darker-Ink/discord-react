@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Режимът на разработчик дава достъп до контекстови менюта, които са полезни за хора, които създават приложения, използвайки [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Стилове за име на екран",
   "HIDE_ITEMS": "Скрий {count, plural, one {# артикул} other {# артикула}}",
-  "LOGIN": "Вписване",
   "PRIVACY_POLICY_RAW": "Политика за поверителност",
   "RELATED_SETTINGS": "Свързани настройки",
   "SETTINGS": "Настройки",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "El modo desarrollador muestra elementos del menú contextual que resultan útiles para personas que programan aplicaciones con la [API de Discord]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Estilos de nombre de visualización",
   "HIDE_ITEMS": "Ocultar {count, plural, one {# artículo} other {# artículos}}",
-  "LOGIN": "Iniciar sesión",
   "PRIVACY_POLICY_RAW": "Política de Privacidad",
   "RELATED_SETTINGS": "Ajustes relacionados",
   "SETTINGS": "Ajustes",

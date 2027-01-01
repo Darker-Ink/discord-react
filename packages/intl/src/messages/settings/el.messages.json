@@ -23,7 +23,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Η λειτουργία προγραμματιστή αποκαλύπτει διάφορα στοιχεία μενού που είναι χρήσιμα για άτομα που φτιάχνουν εφαρμογές χρησιμοποιώντας το [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Στυλ εμφανιζόμενου ονόματος",
   "HIDE_ITEMS": "Απόκρυψη {count, plural, one {# στοιχείου} other {# στοιχείων}}",
-  "LOGIN": "Είσοδος",
   "PRIVACY_POLICY_RAW": "Πολιτική Απορρήτου",
   "RELATED_SETTINGS": "Σχετικές ρυθμίσεις",
   "SETTINGS": "Ρυθμίσεις",

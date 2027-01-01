@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Chế Độ Nhà Phát Triển sẽ hiển thị các mục menu ngữ cảnh, rất hữu ích cho việc viết ứng dụng bằng [API Discord]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Kiểu Tên Hiển Thị",
   "HIDE_ITEMS": "Ẩn {count, number} vật phẩm",
-  "LOGIN": "Đăng nhập",
   "PRIVACY_POLICY_RAW": "Chính Sách Bảo Mật",
   "RELATED_SETTINGS": "Cài Đặt Liên Quan",
   "SETTINGS": "Cài đặt",

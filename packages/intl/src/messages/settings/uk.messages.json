@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Режим розробника розкриває пункти у контекстному меню, корисні для людей, які створюють програми для Discord, використовуючи [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Стилі відображуваного імені",
   "HIDE_ITEMS": "Сховати {count, plural, one {# предмет} few {#предмети} other {# предметів}}",
-  "LOGIN": "Вхід",
   "PRIVACY_POLICY_RAW": "Політика конфіденційності",
   "RELATED_SETTINGS": "Пов'язані налаштування",
   "SETTINGS": "Налаштування",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Режим разработчика раскрывает элементы контекстного меню для создателей приложений, использующих [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Стили отображаемого имени",
   "HIDE_ITEMS": "Скрыть {count, plural, one {# предмет} few {# предмета} other {# предметов}}",
-  "LOGIN": "Вход",
   "PRIVACY_POLICY_RAW": "Политика конфиденциальности",
   "RELATED_SETTINGS": "Связанные настройки",
   "SETTINGS": "Настройки",

@@ -23,7 +23,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "La modalità per sviluppatori espone gli elementi del menu di contesto utili agli utenti che stanno creando app usando l'[API di Discord]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Stili nome visualizzato",
   "HIDE_ITEMS": "Nascondi {count, plural, one {# prodotto} other {# prodotti}}",
-  "LOGIN": "Accedi",
   "PRIVACY_POLICY_RAW": "Informativa sulla privacy",
   "RELATED_SETTINGS": "Impostazioni correlate",
   "SETTINGS": "Impostazioni",

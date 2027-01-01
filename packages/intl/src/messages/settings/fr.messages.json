@@ -23,7 +23,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Le Mode développeur révèle des éléments du menu contextuel utiles pour les personnes qui écrivent des applications en utilisant l'[API Discord]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Styles de pseudonymes",
   "HIDE_ITEMS": "Masquer {count, plural, one {# élément} other {# éléments}}",
-  "LOGIN": "Se connecter",
   "PRIVACY_POLICY_RAW": "Politique de Confidentialité",
   "RELATED_SETTINGS": "Paramètres connexes",
   "SETTINGS": "Paramètres",

@@ -23,7 +23,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Developer Mode laat contextmenu-items zien die nuttig zijn voor mensen die apps schrijven met behulp van de [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Weergavenaamstijlen",
   "HIDE_ITEMS": "{count, plural, one {# item} other {# items}} verbergen",
-  "LOGIN": "Inloggen",
   "PRIVACY_POLICY_RAW": "Privacybeleid",
   "RELATED_SETTINGS": "Gerelateerde instellingen",
   "SETTINGS": "Instellingen",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Utvecklarverktyg synliggör kontextmenyn som är användbar för personer som skriver appar med [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Visningsnamnsstilar",
   "HIDE_ITEMS": "Dölj {count, number} föremål",
-  "LOGIN": "Logga in",
   "PRIVACY_POLICY_RAW": "Sekretesspolicy",
   "RELATED_SETTINGS": "Relaterade inställningar",
   "SETTINGS": "Inställningar",

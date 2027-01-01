@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Vývojářský režim zobrazuje položky kontextové nabídky, které jsou užitečné pro ty, kdo píší aplikace s pomocí [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Styly zobrazovaného jména",
   "HIDE_ITEMS": "Skrýt {count, plural, one {# položku} few {# položky} other {# položek}}",
-  "LOGIN": "Přihlásit se",
   "PRIVACY_POLICY_RAW": "Zásady ochrany osobních údajů",
   "RELATED_SETTINGS": "Související nastavení",
   "SETTINGS": "Nastavení",

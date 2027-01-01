@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "開發者模式可顯示操作功能選單，這對於使用 [Discord API]({apiDocsUrl}) 撰寫應用程式的人來說是有幫助的。",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "顯示名稱樣式",
   "HIDE_ITEMS": "隱藏 {count, number} 個項目",
-  "LOGIN": "登入",
   "PRIVACY_POLICY_RAW": "隱私權政策",
   "RELATED_SETTINGS": "相關設定",
   "SETTINGS": "設定",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "A Fejlesztői mód hasznos helyi menüt jelenít meg azok számára, akik alkalmazásokat programoznak a [Discord API-val]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Megjelenítettnév-stílusok",
   "HIDE_ITEMS": "{count, number} elem elrejtése",
-  "LOGIN": "Bejelentkezés",
   "PRIVACY_POLICY_RAW": "Adatvédelmi szabályzat",
   "RELATED_SETTINGS": "Kapcsolódó beállítások",
   "SETTINGS": "Beállítások",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Udviklertilstand viser punkter i indholdsmenuen, som er nyttige for personer, der skriver apps vha. [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Vist navn-stilarter",
   "HIDE_ITEMS": "Skjul {count, plural, one {# genstand} other {# genstande}}",
-  "LOGIN": "Log ind",
   "PRIVACY_POLICY_RAW": "Fortrolighedspolitik",
   "RELATED_SETTINGS": "Tilknyttede indstillinger",
   "SETTINGS": "Indstillinger",

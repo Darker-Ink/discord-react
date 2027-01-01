@@ -1,7 +1,5 @@
 import { useHasAnyModalOpen } from 'discord-mana';
-import { useRoute } from 'wouter';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { SETTINGS_PATH } from '@/shared/lib/routes';
 import styles from './SystemBar.module.css';
 import { WindowButtons } from './WindowButtons';
 
@@ -9,9 +7,8 @@ import { WindowButtons } from './WindowButtons';
 export const SystemBar = () => {
   const isConnected = useClientStore('session', ({ connection }) => connection === 'connected');
   const hasModal = useHasAnyModalOpen();
-  const [isInSettings] = useRoute(SETTINGS_PATH);
 
-  if (isConnected && !hasModal && !isInSettings) {
+  if (isConnected && !hasModal) {
     return null;
   }
 

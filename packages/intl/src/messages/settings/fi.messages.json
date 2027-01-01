@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Kehittäjätila avaa pikavalikoihin lisää toimintoja, jotka ovat käteviä [Discordin rajapintaa]({apiDocsUrl}) käyttäviä sovelluksia kirjoittaville.",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Näyttönimen tyylit",
   "HIDE_ITEMS": "Piilota {count, plural, one {# kohde} other {# kohdetta}}",
-  "LOGIN": "Kirjaudu sisään",
   "PRIVACY_POLICY_RAW": "Tietosuojakäytäntö",
   "RELATED_SETTINGS": "Liittyvät asetukset",
   "SETTINGS": "Asetukset",

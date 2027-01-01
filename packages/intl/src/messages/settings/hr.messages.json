@@ -23,7 +23,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Razvojni način prikazuje stavke iz kontekstualnog izbornika, korisne za osobe koje stvaraju aplikacije koristeći [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Stilovi zaslonskog imena",
   "HIDE_ITEMS": "Sakrij {count, plural, one {# predmet} other {# predmeta}}",
-  "LOGIN": "Prijava",
   "PRIVACY_POLICY_RAW": "Pravila zaštite osobnih podataka",
   "RELATED_SETTINGS": "Povezane postavke",
   "SETTINGS": "Postavke",

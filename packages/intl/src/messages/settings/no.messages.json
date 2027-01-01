@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "Utviklermodus viser elementer i hurtigmenyen som er nyttige for dem som skriver apper ved hjelp av [Discord API]({apiDocsUrl}).",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "Visningsnavnstiler",
   "HIDE_ITEMS": "Skjul {count, plural, one {# vare} other {# varer}}",
-  "LOGIN": "Pålogging",
   "PRIVACY_POLICY_RAW": "Personvernerklæring",
   "RELATED_SETTINGS": "Relaterte innstillinger",
   "SETTINGS": "Innstillinger",

@@ -24,7 +24,6 @@
   "DEVELOPER_MODE_HELP_TEXT": "開発者モードをオンにすると、[Discord API]({apiDocsUrl})を使用したBotを作成するのに役に立つコンテキストメニューが使用可能になります。",
   "DISPLAY_NAME_STYLES_SETTING_TITLE": "表示名スタイル",
   "HIDE_ITEMS": "{count, number}個のアイテムを非表示",
-  "LOGIN": "ログイン",
   "PRIVACY_POLICY_RAW": "プライバシーポリシー",
   "RELATED_SETTINGS": "関連設定",
   "SETTINGS": "設定",
