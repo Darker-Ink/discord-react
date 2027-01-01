@@ -4,7 +4,9 @@
   align-items: center;
   justify-content: center;
   max-width: 440px;
+  box-sizing: border-box;
   height: 100%;
+  padding-bottom: 48px;
   margin-inline: auto;
   text-align: center;
 }

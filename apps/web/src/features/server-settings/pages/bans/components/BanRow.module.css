@@ -6,7 +6,7 @@
   cursor: pointer;
   background: var(--background-mod-subtle);
   border-radius: var(--radius-sm);
-  box-shadow: 0 1px 0 0 var(--opacity-white-4);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 4%);
   transition: background-color 0.05s ease-in-out;
 }
 

@@ -29,10 +29,9 @@ export const BanDetailsModal = ({ guildId, user, reason, canRevoke, ...props }: 
     <Modal
       {...props}
       title={getUserTag(user)}
-      actions={[
-        ...(canRevoke ? [revokeAction] : []),
-        { text: intl.string(t.DONE), autoFocus: false, onClick: onClose },
-      ]}
+      actions={
+        canRevoke ? [revokeAction, { text: intl.string(t.DONE), autoFocus: false, onClick: onClose }] : undefined
+      }
     >
       <Text variant="body-md/medium">{intl.string(t.BAN_REASON)}</Text>
 
