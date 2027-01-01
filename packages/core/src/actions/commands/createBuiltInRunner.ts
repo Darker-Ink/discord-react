@@ -14,7 +14,7 @@ export interface BuiltInTools {
   threads: ThreadActions;
 }
 
-const toText = (value: string | number | undefined) => (value === undefined ? undefined : String(value) || undefined);
+const toText = (value: BuiltInValues[string]) => (value === undefined ? undefined : String(value) || undefined);
 
 /** Runs the commands of Discord's own client. */
 export const createBuiltInRunner = (
@@ -48,6 +48,9 @@ export const createBuiltInRunner = (
     const reason = toText(values.reason);
 
     switch (name) {
+      case 'leave':
+        return privateChannels.close(channelId, { isSilent: values.silent === true });
+
       case 'nick':
         return moderation.updateMember(getGuildId(channelId), ME, { nick: String(values.new_nick ?? '') });
 

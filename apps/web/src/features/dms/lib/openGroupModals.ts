@@ -41,6 +41,8 @@ export const openAddPeople = (channel: Channel) => {
 
 export const openEditGroup = (channel: Channel) => dmModals.editGroup.open({ group: summarize(channel) });
 
-export const openLeaveGroup = (channel: Channel) => dmModals.leaveGroup.open({ group: summarize(channel) });
+export const openLeaveGroup = (channel: Channel, options?: { isSilent?: boolean }) => {
+  return dmModals.leaveGroup.open({ group: summarize(channel), ...options });
+};
 
 export const openInviteList = (channel: Channel) => inviteModals.inviteList.open({ channelId: channel.id });

@@ -1,6 +1,12 @@
 import { getMessageLimit, type Channel, type Sticker } from '@discord/core';
-import { AccessibilityPreferencesContext, ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
-import { useContext, useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import {
+  AccessibilityPreferencesContext,
+  ChannelTextArea,
+  type ChannelTextAreaHandle,
+  type SubmitCommand,
+} from 'discord-mana';
+import { useContext, useEffect, useMemo, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { createCommandResolvers, runCommand, useCommands } from '@/features/commands';
 import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
@@ -38,6 +44,9 @@ import { Uploads } from './Uploads';
 /** Keeps the text and the focus. */
 const KEEP_TYPING = { shouldClear: false, shouldRefocus: true };
 
+/** Nobody is told that the user types one of these. The second is a reaction to the last message. */
+const IS_COMMAND = /^\/|^\+(?!\w+):?(?!:)(\w+)?:?$/;
+
 interface MessageInputProps {
   channel: Channel;
   isInPanel?: boolean;
@@ -60,7 +69,14 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const canUpload = useCanUpload(channel);
   const isImmune = useIsSlowModeImmune(id);
   const emojiPicker = useEmojiPicker(channel);
-  const resolvers = useEditorResolvers(channel, emojiPicker.guilds);
+  const editorResolvers = useEditorResolvers(channel, emojiPicker.guilds);
+
+  const resolvers = useMemo(
+    () => ({ ...editorResolvers, ...createCommandResolvers(channel) }),
+    [editorResolvers, channel],
+  );
+
+  const commands = useCommands(channel, draft);
   const shownButtons = useShownButtons();
   const placeholder = getPlaceholder(channel, useChannelName(channel));
 
@@ -71,7 +87,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   useEffect(() => (editorRef.current ? registerEditor(id, editorRef.current) : undefined), [id]);
 
   const onChange = (text: string) => {
-    if (text !== '' && text !== draft) {
+    if (text !== '' && text !== draft && !IS_COMMAND.test(text)) {
       startTyping(id);
     }
 
@@ -123,8 +139,14 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
     onSend: sendAlone,
   });
 
-  const onSubmit = async (text: string) => {
-    const content = text.trim();
+  const onSubmit = async (text: string, command: SubmitCommand | null) => {
+    const message = command && runCommand(channel, command);
+
+    if (command && !message) {
+      return { shouldClear: true, shouldRefocus: true };
+    }
+
+    const content = message?.content ?? text.trim();
 
     const problem = findSendProblem(channel, {
       content,
@@ -153,6 +175,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
 
     client.messages.send(id, {
       content,
+      isTts: message?.isTts,
       reply: reply ?? undefined,
       files: getOutgoingFiles(id),
       stickers: sticker && [sticker],
@@ -218,6 +241,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         resolvers={resolvers}
         emojiPickerProps={emojiPicker}
         {...pickers}
+        {...commands}
         shownButtons={shownButtons}
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
         attachments={

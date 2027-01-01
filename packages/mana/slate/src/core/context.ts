@@ -9,6 +9,7 @@ import type {
   ApplicationCommand,
   ApplicationCommandOption,
   ApplicationCommandSection,
+  CommandUseScore,
 } from './applicationCommands';
 import type { ApplicationCommandStore } from './applicationCommandStore';
 import type { APIResolvedChannel, APIResolvedRole, APIResolvedUser, MessageResolvers } from '@discord-mana/messages';
@@ -92,6 +93,7 @@ export interface ApplicationCommandContext {
   commands: ApplicationCommand[];
   sections: ApplicationCommandSection[];
   loading: boolean;
+  getUseScore: CommandUseScore;
 }
 
 export interface EditorContextValue {

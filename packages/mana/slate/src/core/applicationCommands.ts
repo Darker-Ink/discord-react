@@ -266,6 +266,24 @@ export const BUILT_IN_SECTION: ApplicationCommandSection = {
   name: '',
 };
 
+const FREQUENT_SECTION: ApplicationCommandSection = { ...BUILT_IN_SECTION, id: BuiltInSectionId.FRECENCY };
+
+/** Most commands that the picker shows as frequently used. */
+const MAX_FREQUENT = 5;
+
+/** What the user picks the most, as a section. Null when there's nothing. */
+export const getFrequentCommands = (
+  commands: ScoredApplicationCommand[],
+  getUseScore: CommandUseScore,
+): ApplicationCommandSectionResult | null => {
+  const data = commands
+    .filter((command) => getUseScore(command) > 0)
+    .sort((a, b) => getUseScore(b) - getUseScore(a))
+    .slice(0, MAX_FREQUENT);
+
+  return data.length > 0 ? { section: FREQUENT_SECTION, data } : null;
+};
+
 /** The client's own sections have a name in every language. */
 export const getSectionName = ({ id, name }: ApplicationCommandSection, text: CommandsI18n) => {
   switch (id) {
@@ -316,7 +334,7 @@ const fuzzyMatch = (needle: string, haystack: string) => {
   return true;
 };
 
-const collator = new Intl.Collator(undefined, { sensitivity: 'base' });
+const collator = new Intl.Collator(undefined, { sensitivity: 'accent', numeric: true });
 const compareNames = (a: string, b: string) => collator.compare(a, b);
 
 export const CommandScoreMethod = {
@@ -372,6 +390,9 @@ const scoreSection = (section: ApplicationCommandSection, query: string) => {
   return undefined;
 };
 
+/** How much the user picked a command lately, 0 when they never did. */
+export type CommandUseScore = (command: ApplicationCommand) => number;
+
 export interface ScoredApplicationCommand extends ApplicationCommand {
   score?: number;
   section?: ApplicationCommandSection;
@@ -393,12 +414,14 @@ export const queryApplicationCommands = ({
   text,
   scoreMethod = CommandScoreMethod.NONE,
   allowEmptySections = false,
+  getUseScore = () => 0,
 }: {
   commands: ApplicationCommand[];
   sections: ApplicationCommandSection[];
   text?: string;
   scoreMethod?: CommandScoreMethod;
   allowEmptySections?: boolean;
+  getUseScore?: CommandUseScore;
 }) => {
   const query = text?.toLowerCase();
   const splitQuery = query?.split(' ');
@@ -429,6 +452,10 @@ export const queryApplicationCommands = ({
     results.push({ section, data });
   }
   results.sort((a, b) => {
+    // The client's own ones are always last.
+    const builtIn = Number(a.section.type === ApplicationCommandSectionType.BUILT_IN);
+    const otherBuiltIn = Number(b.section.type === ApplicationCommandSectionType.BUILT_IN);
+    if (builtIn !== otherBuiltIn) return builtIn - otherBuiltIn;
     if (scoreMethod === CommandScoreMethod.APPLICATION_ONLY) {
       const scoreA = a.data[0]?.score ?? Number.MAX_VALUE;
       const scoreB = b.data[0]?.score ?? Number.MAX_VALUE;
@@ -442,6 +469,9 @@ export const queryApplicationCommands = ({
       const scoreA = a.score ?? 0;
       const scoreB = b.score ?? 0;
       if (scoreA !== scoreB) return scoreA - scoreB;
+      const useA = getUseScore(a);
+      const useB = getUseScore(b);
+      if (useA !== useB) return useB - useA;
       return compareNames(a.displayName, b.displayName);
     });
   return { commands: flat, descriptors: results.map((result) => result.section), sectionedCommands: results };
@@ -750,6 +780,8 @@ const toInteractionValue = (
   option: ApplicationCommandOption,
   content: CommandOptionValuePart[],
   autocompleteChoices?: ApplicationCommandOptionChoice[] | null,
+  resolveMention?: CommandOptionValidationContext['resolveMention'],
+  guildId?: string | null,
 ): string | number | boolean => {
   const text = getCommandOptionText({ content }, 'content').trim();
   const choices = option.choices ?? (option.autocomplete ? autocompleteChoices : null);
@@ -764,8 +796,12 @@ const toInteractionValue = (
     case ApplicationCommandOptionType.USER:
     case ApplicationCommandOptionType.CHANNEL:
     case ApplicationCommandOptionType.ROLE:
-    case ApplicationCommandOptionType.MENTIONABLE:
-      return mentionId(content.find((part) => part.type !== 'text')) ?? text;
+    case ApplicationCommandOptionType.MENTIONABLE: {
+      const pill =
+        content.find((part) => part.type !== 'text') ?? (SNOWFLAKE_RE.test(text) ? null : resolveMention?.(text));
+      // The @everyone role has the server's id.
+      return mentionId(pill ?? undefined) ?? (text === '@everyone' ? guildId : null) ?? text;
+    }
     default:
       return text;
   }
@@ -773,14 +809,16 @@ const toInteractionValue = (
 
 /**
  * The command's option values as the API's interaction options, nested under its subcommand and group like the
- * interaction payload the client sends. An attachment option's value is the id its file has in `attachmentIds`
+ * interaction payload the client sends. An attachment option's value is the place of its file in `attachmentIds`
  * (options without a file are left out).
  */
 export const toInteractionOptions = (
   command: ApplicationCommand,
   values: CommandOptionValues,
   getAutocompleteChoices?: (optionName: string) => ApplicationCommandOptionChoice[] | null | undefined,
-  attachmentIds?: Record<string, string>,
+  attachmentIds?: Record<string, number>,
+  resolveMention?: CommandOptionValidationContext['resolveMention'],
+  guildId?: string | null,
 ): APIApplicationCommandInteractionDataOption[] => {
   let options: APIApplicationCommandInteractionDataOption[] = [];
   for (const option of command.options ?? []) {
@@ -794,7 +832,7 @@ export const toInteractionOptions = (
     options.push({
       name: option.name,
       type: option.type,
-      value: toInteractionValue(option, content, getAutocompleteChoices?.(option.name)),
+      value: toInteractionValue(option, content, getAutocompleteChoices?.(option.name), resolveMention, guildId),
     });
   }
   for (const part of [...(command.subCommandPath ?? [])].reverse())

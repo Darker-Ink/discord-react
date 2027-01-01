@@ -29,6 +29,7 @@ import {
   BUILT_IN_SECTION,
   BuiltInSectionId,
   createPlaceholderCommands,
+  getFrequentCommands,
   getSectionName,
   queryApplicationCommands,
   type ApplicationCommand,
@@ -170,10 +171,11 @@ export const ApplicationCommandDiscovery = ({
   const [filteredSectionId, setFilteredSectionId] = useState<string | null>(null);
 
   const { sectionDescriptors, activeSections, commandsByActiveSection, commandList } = useMemo(() => {
-    const { commands, descriptors, sectionedCommands } = queryApplicationCommands({
-      commands: context.commands,
-      sections: context.sections,
-    });
+    const found = queryApplicationCommands({ commands: context.commands, sections: context.sections });
+    const frequent = getFrequentCommands(found.commands, context.getUseScore);
+    const sectionedCommands = frequent ? [frequent, ...found.sectionedCommands] : found.sectionedCommands;
+    const descriptors = frequent ? [frequent.section, ...found.descriptors] : found.descriptors;
+    const commands = frequent ? [...frequent.data, ...found.commands] : found.commands;
     let active: ApplicationCommandSection[] = descriptors;
     let bySection: ApplicationCommandSectionResult[] = sectionedCommands;
     let list: ApplicationCommand[] = commands;
@@ -199,7 +201,7 @@ export const ApplicationCommandDiscovery = ({
       commandsByActiveSection: bySection,
       commandList: list,
     };
-  }, [context.commands, context.loading, context.sections, filteredSectionId]);
+  }, [context.commands, context.getUseScore, context.loading, context.sections, filteredSectionId]);
 
   const handleActiveCategoryScroll = useActiveCategoryOnScroll({
     activeCategoryIndex,

@@ -632,6 +632,7 @@ export const Autocomplete = ({
         sections: commands.sections,
         text: parsed.text,
         scoreMethod: CommandScoreMethod.COMMAND_OR_APPLICATION,
+        getUseScore: commands.getUseScore,
       });
       let list: ApplicationCommand[] = commands.loading ? [...found, ...createPlaceholderCommands(3)] : found;
       if (parsed.hasSpaceTerminator) {

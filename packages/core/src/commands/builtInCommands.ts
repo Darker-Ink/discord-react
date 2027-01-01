@@ -5,7 +5,7 @@ import type { Stores } from '@core/stores';
 import type { Channel, OutgoingMessage } from '@core/types';
 import { getUserSetting } from '@core/userSettings';
 
-const { String: Text, Integer, User } = ApplicationCommandOptionType;
+const { String: Text, Boolean: YesOrNo, Integer, User } = ApplicationCommandOptionType;
 
 export interface BuiltInOption {
   name: string;
@@ -19,34 +19,42 @@ const TEXT: BuiltInOption[] = [{ name: 'message', type: Text, isRequired: true }
 const USER: BuiltInOption = { name: 'user', type: User, isRequired: true };
 const REASON: BuiltInOption = { name: 'reason', type: Text };
 
-/** Commands that Discord's own client has. */
+interface BuiltInCommand {
+  /** What its uses are counted under. */
+  id: string;
+
+  options: BuiltInOption[];
+}
+
+/** Commands that Discord's own client has, in its order. */
 export const BUILT_IN_COMMANDS = {
-  shrug: OPTIONAL_TEXT,
-  tableflip: OPTIONAL_TEXT,
-  unflip: OPTIONAL_TEXT,
-  tts: TEXT,
-  me: TEXT,
-  spoiler: TEXT,
+  leave: { id: '-15', options: [{ name: 'silent', type: YesOrNo }] },
+  shrug: { id: '-1', options: OPTIONAL_TEXT },
+  tableflip: { id: '-2', options: OPTIONAL_TEXT },
+  unflip: { id: '-3', options: OPTIONAL_TEXT },
+  tts: { id: '-4', options: TEXT },
+  me: { id: '-5', options: TEXT },
+  spoiler: { id: '-6', options: TEXT },
 
   /** Empty takes the nickname away. */
-  nick: [{ name: 'new_nick', type: Text, maxLength: 32 }],
+  nick: { id: '-7', options: [{ name: 'new_nick', type: Text, maxLength: 32 }] },
 
-  thread: [{ name: 'name', type: Text, isRequired: true, maxLength: 100 }, ...TEXT],
-  kick: [USER, REASON],
+  thread: { id: '-10', options: [{ name: 'name', type: Text, isRequired: true, maxLength: 100 }, ...TEXT] },
+  kick: { id: '-11', options: [USER, REASON] },
 
   /** `delete_messages` is how far back they're deleted, in seconds. */
-  ban: [USER, { name: 'delete_messages', type: Integer, isRequired: true }, REASON],
+  ban: { id: '-12', options: [USER, { name: 'delete_messages', type: Integer, isRequired: true }, REASON] },
 
   /** `duration` is in seconds. */
-  timeout: [USER, { name: 'duration', type: Integer, isRequired: true }, REASON],
+  timeout: { id: '-13', options: [USER, { name: 'duration', type: Integer, isRequired: true }, REASON] },
 
-  msg: [USER, ...TEXT],
-} satisfies Record<string, BuiltInOption[]>;
+  msg: { id: '-14', options: [USER, ...TEXT] },
+} satisfies Record<string, BuiltInCommand>;
 
 export type BuiltInName = keyof typeof BUILT_IN_COMMANDS;
 
 /** By the name of the option. */
-export type BuiltInValues = Partial<Record<string, string | number>>;
+export type BuiltInValues = Partial<Record<string, string | number | boolean>>;
 
 /** The ones that only change the text. */
 const TEXTS: Partial<Record<BuiltInName, (text: string) => OutgoingMessage>> = {
@@ -73,6 +81,9 @@ const isAvailable = (name: BuiltInName, channel: Channel, stores: UsedStores, pe
   const canInGuild = (permission: bigint) => guildId !== undefined && permissions.canInGuild(guildId, permission);
 
   switch (name) {
+    case 'leave':
+      return type === ChannelType.GroupDM;
+
     case 'tts':
       return (
         guildId !== undefined &&

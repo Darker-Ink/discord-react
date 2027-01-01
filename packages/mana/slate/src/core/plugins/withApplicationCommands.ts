@@ -8,6 +8,7 @@ import {
   validateCommandOption,
   type ApplicationCommand,
   type CommandOptionValidationContext,
+  type CommandOptionValuePart,
   type CommandOptionValues,
 } from '../applicationCommands';
 import type { ApplicationCommandOptionStateChange, ApplicationCommandStore } from '../applicationCommandStore';
@@ -18,7 +19,7 @@ import {
   parseTypedCommandOptions,
 } from '../applicationCommandEditor';
 import { FIRST_BLOCK_PATH, FIRST_TEXT_PATH } from '../constants';
-import type { ApplicationCommandContext } from '../context';
+import type { ApplicationCommandContext, EditorResolvers } from '../context';
 import { HistoryUtils } from '../history';
 import { serializeNode, toTextValue } from '../serialize';
 import { EditorUtils, NodeUtils, PathUtils, PointUtils, RangeUtils, SelectionUtils, TextUtils } from '../slateUtils';
@@ -35,17 +36,10 @@ const COMMAND_BLOCK_TYPES = new Set(['line', 'applicationCommand']);
 
 const getCommands = (editor: Editor): ApplicationCommandContext | null => editor.context.applicationCommands ?? null;
 
-/** The validation context: typed text as mentions, from the editor's resolvers. */
-export const getOptionValidationContext = (
-  editor: Editor,
-  store: ApplicationCommandStore,
-  optionName: string,
-  text: string,
-): CommandOptionValidationContext => ({
-  autocompleteChoices: store.getAutocompleteChoices(optionName, text.trim().toLocaleLowerCase()) ?? null,
-  getUpload: () => store.getUpload(optionName),
-  resolveMention: (value) => {
-    const { resolvers } = editor.context;
+/** Finds who or what typed text means, like `@name` or `#channel`. */
+export const createMentionResolver =
+  (resolvers: EditorResolvers) =>
+  (value: string): CommandOptionValuePart | null => {
     const trimmed = value.trim();
     const syntax = trimmed.match(/^<(@!?|@&|#)(\d+)>$/);
     if (syntax != null)
@@ -64,7 +58,18 @@ export const getOptionValidationContext = (
     const channel = resolvers.getChannels?.().find((entry) => entry.name === query);
     if (channel != null) return { type: 'channelMention', channelId: channel.id };
     return null;
-  },
+  };
+
+/** The validation context: typed text as mentions, from the editor's resolvers. */
+export const getOptionValidationContext = (
+  editor: Editor,
+  store: ApplicationCommandStore,
+  optionName: string,
+  text: string,
+): CommandOptionValidationContext => ({
+  autocompleteChoices: store.getAutocompleteChoices(optionName, text.trim().toLocaleLowerCase()) ?? null,
+  getUpload: () => store.getUpload(optionName),
+  resolveMention: createMentionResolver(editor.context.resolvers),
 });
 
 /** Replaces the command with its text as plain lines (or nothing) and clears the store's command. */
@@ -346,6 +351,7 @@ const findTypedCommand = (editor: Editor, text: string) => {
     sections: commands.sections,
     text: query.text,
     scoreMethod: CommandScoreMethod.COMMAND_OR_APPLICATION,
+    getUseScore: commands.getUseScore,
   });
   if (found.length === 0) return null;
   const name = query.text.trim();

@@ -32,6 +32,7 @@ import {
 import { EditorResolversContext, type EditorContextValue, type EditorResolvers } from '../../core/context';
 import {
   ApplicationCommandOptionType,
+  BUILT_IN_SECTION,
   buildApplicationCommands,
   buildApplicationCommandSection,
   toInteractionOptions,
@@ -41,7 +42,9 @@ import {
   type ApplicationCommand,
   type ApplicationCommandSection,
   type CommandOptionValues,
+  type CommandUseScore,
 } from '../../core/applicationCommands';
+import { createMentionResolver } from '../../core/plugins/withApplicationCommands';
 import { createApplicationCommandStore } from '../../core/applicationCommandStore';
 import {
   ApplicationCommandDiscovery,
@@ -73,8 +76,8 @@ export type SubmitResult = void | boolean | { shouldClear?: boolean; shouldRefoc
 
 /** A file attached to one of the command's attachment options. */
 export interface SubmitCommandAttachment {
-  /** The id the option's value refers to: the attachment's position in `attachments`, as a string ("0", "1"…). */
-  id: string;
+  /** What the option's value refers to: the attachment's position in `attachments`. */
+  id: number;
   /** The attachment option the file was picked for. */
   optionName: string;
   file: File;
@@ -133,6 +136,10 @@ export interface ChannelTextAreaProps {
   applicationCommands?: APIApplicationCommand[] | null;
   /** The applications the commands belong to; left out, `resolvers.getApplications` provides them. */
   applications?: APIApplicationCommandApplication[] | null;
+  /** The client's own commands, after the ones of apps. */
+  builtInCommands?: ApplicationCommand[];
+  /** What the user picks the most comes first. Keep the function. */
+  getCommandUseScore?: CommandUseScore;
   /** Commands are still loading: the picker shows placeholder rows. */
   applicationCommandsLoading?: boolean;
   /**
@@ -207,6 +214,8 @@ export interface ChannelTextAreaProps {
   'aria-labelledby'?: string;
 }
 
+const neverUsed: CommandUseScore = () => 0;
+
 const resolveType = (type: ChatInputType | ChatInputTypeName | undefined): ChatInputType =>
   type == null ? ChatInputTypes.NORMAL : typeof type === 'string' ? ChatInputTypes[type] : type;
 
@@ -226,6 +235,8 @@ export const ChannelTextArea = ({
   resolvers,
   applicationCommands: applicationCommandsProp,
   applications: applicationsProp,
+  builtInCommands,
+  getCommandUseScore = neverUsed,
   applicationCommandsLoading = false,
   emojiPickerProps,
   renderGifPicker,
@@ -309,12 +320,24 @@ export const ChannelTextArea = ({
       commandsEnabled
         ? {
             store: commandStore,
-            commands: buildApplicationCommands(apiCommands ?? []),
-            sections: (apiApplications ?? []).map(buildApplicationCommandSection),
+            commands: [...buildApplicationCommands(apiCommands ?? []), ...(builtInCommands ?? [])],
+            sections: [
+              ...(apiApplications ?? []).map(buildApplicationCommandSection),
+              ...(builtInCommands?.length ? [BUILT_IN_SECTION] : []),
+            ],
             loading: applicationCommandsLoading,
+            getUseScore: getCommandUseScore,
           }
         : null,
-    [apiApplications, apiCommands, applicationCommandsLoading, commandStore, commandsEnabled],
+    [
+      apiApplications,
+      apiCommands,
+      applicationCommandsLoading,
+      builtInCommands,
+      commandStore,
+      commandsEnabled,
+      getCommandUseScore,
+    ],
   );
   const context = useMemo<EditorContextValue>(
     () => ({
@@ -379,7 +402,7 @@ export const ChannelTextArea = ({
                 : undefined;
             if (upload != null)
               attachments.push({
-                id: String(attachments.length),
+                id: attachments.length,
                 optionName: option.name,
                 file: upload.file,
                 filename: upload.filename,
@@ -397,6 +420,8 @@ export const ChannelTextArea = ({
                 return commandStore.getAutocompleteChoices(name, text.trim().toLocaleLowerCase());
               },
               Object.fromEntries(attachments.map((attachment) => [attachment.optionName, attachment.id])),
+              (name) => createMentionResolver(mergedResolvers)(name),
+              guildId,
             ),
             attachments,
           };
@@ -409,7 +434,7 @@ export const ChannelTextArea = ({
         setSubmitting(false);
       }
     },
-    [clear, commandStore, onSubmit, submitting, type.submit],
+    [clear, commandStore, guildId, mergedResolvers, onSubmit, submitting, type.submit],
   );
 
   const handleResize = useCallback(

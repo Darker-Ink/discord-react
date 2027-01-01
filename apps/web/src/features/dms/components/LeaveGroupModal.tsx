@@ -6,10 +6,13 @@ import { getGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 
 interface LeaveGroupModalProps extends ModalRenderProps {
   group: GroupSummary;
+
+  /** Whether it's ticked that nobody is told. */
+  isSilent?: boolean;
 }
 
-export const LeaveGroupModal = ({ group, ...modalProps }: LeaveGroupModalProps) => {
-  const [isSilent, setIsSilent] = useState(false);
+export const LeaveGroupModal = ({ group, isSilent: isSilentAtFirst = false, ...modalProps }: LeaveGroupModalProps) => {
+  const [isSilent, setIsSilent] = useState(isSilentAtFirst);
   const name = getGroupName(group);
 
   return (
