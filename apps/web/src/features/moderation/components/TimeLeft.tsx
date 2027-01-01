@@ -49,7 +49,7 @@ export const TimeLeft = ({ until, onEnd }: TimeLeftProps) => {
   }, [isOver, onEnd]);
 
   return splitTimeLeft(timeLeft).map((part, index) => (
-    <Fragment key={part.at(-1)}>
+    <Fragment key={index}>
       {index > 0 && ' '}
       <strong className={styles.part}>{part}</strong>
     </Fragment>
