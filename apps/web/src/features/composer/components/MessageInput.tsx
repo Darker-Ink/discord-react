@@ -7,6 +7,7 @@ import { useComposerFocus } from '@/features/composer/hooks/useComposerFocus';
 import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
 import { usePendingReply } from '@/features/composer/hooks/usePendingReply';
+import { useShownButtons } from '@/features/composer/hooks/useShownButtons';
 import { useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
 import { useHasUploads } from '@/features/composer/hooks/useUploads';
 import { explainTooLong, findSendProblem, type SendProblem } from '@/features/composer/lib/checkMessage';
@@ -24,6 +25,7 @@ import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
+import { startTyping } from '@/shared/lib/startTyping';
 import { AttachMenu } from './AttachMenu';
 import styles from './MessageInput.module.css';
 import { ReplyBar } from './ReplyBar';
@@ -53,6 +55,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const isImmune = useIsSlowModeImmune(id);
   const emojiPicker = useEmojiPicker(channel);
   const resolvers = useEditorResolvers(channel, emojiPicker.guilds);
+  const shownButtons = useShownButtons();
   const placeholder = getPlaceholder(channel, useChannelName(channel));
 
   const { askAboutWarning, warningPopout } = useContentWarning(containerRef);
@@ -63,7 +66,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
 
   const onChange = (text: string) => {
     if (text !== '' && text !== draft) {
-      void client.channels.startTyping(id);
+      startTyping(id);
     }
 
     setDraft(text);
@@ -158,6 +161,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         maxCharacterCount={limit}
         resolvers={resolvers}
         emojiPickerProps={emojiPicker}
+        shownButtons={shownButtons}
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
         attachments={<Uploads channelId={id} />}
         renderAttachButton={(className) => (

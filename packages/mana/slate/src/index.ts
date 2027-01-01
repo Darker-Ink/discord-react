@@ -51,6 +51,7 @@ export {
   richValueToText,
   type ChannelTextAreaHandle,
   type ChannelTextAreaProps,
+  type ShownButtons,
   type SubmitCommand,
   type SubmitCommandAttachment,
   type SubmitResult,

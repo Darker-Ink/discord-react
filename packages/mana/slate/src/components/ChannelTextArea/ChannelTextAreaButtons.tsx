@@ -495,6 +495,9 @@ export interface ChannelTextAreaButtonsProps {
   onGiftClick?: () => void;
   /** The gift button shows for chats with users who can receive Nitro (the client checks the recipient). */
   showGiftButton?: boolean;
+  showGifButton?: boolean;
+  showStickerButton?: boolean;
+  showEmojiButton?: boolean;
   /** The send button shows when the user turned it on in settings (or on mobile). */
   showSubmitButton?: boolean;
   /** False collapses the GIF and sticker buttons (narrow chat bars). */
@@ -545,6 +548,9 @@ export const ChannelTextAreaButtons = memo(
     onStickerClick,
     onGiftClick,
     showGiftButton = true,
+    showGifButton = true,
+    showStickerButton = true,
+    showEmojiButton = true,
     showSubmitButton = false,
     showAllButtons = true,
     showAppLauncher = true,
@@ -563,7 +569,7 @@ export const ChannelTextAreaButtons = memo(
     const buttons: ReactNode[] = [];
     if (type.gifts?.button != null && showGiftButton && !disabled && activeCommand == null)
       buttons.push(<GiftButton key="gift" onClick={onGiftClick} />);
-    if (type.gifs?.button != null && showAllButtons && !disabled && activeCommand == null)
+    if (type.gifs?.button != null && showGifButton && showAllButtons && !disabled && activeCommand == null)
       buttons.push(
         <LottieButton
           key="gif"
@@ -573,7 +579,7 @@ export const ChannelTextAreaButtons = memo(
           onClick={onGifClick}
         />,
       );
-    if (type.stickers?.button != null && showAllButtons && !disabled && activeCommand == null)
+    if (type.stickers?.button != null && showStickerButton && showAllButtons && !disabled && activeCommand == null)
       buttons.push(
         <LottieButton
           key="sticker"
@@ -583,7 +589,7 @@ export const ChannelTextAreaButtons = memo(
           onClick={onStickerClick}
         />,
       );
-    if (type.emojis?.button != null && !disabled && commandAllowsEmoji)
+    if (type.emojis?.button != null && showEmojiButton && !disabled && commandAllowsEmoji)
       buttons.push(
         <div key="emoji" className={clsx(EXPRESSION_PICKER_BUTTON, styles.buttonContainer)}>
           {onEmojiClick == null && renderEmojiPicker != null ? (

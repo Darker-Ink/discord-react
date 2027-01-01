@@ -47,7 +47,7 @@ import type { CodeHighlightSpan, RichValue } from '../../core/types';
 import { Autocomplete, type AutocompleteHandle } from '../Autocomplete/Autocomplete';
 import { ChannelEditor, type ChannelEditorHandle } from './ChannelEditor';
 import { useChatInputI18n } from '../../i18n/chatInputI18n';
-import { AttachButton, ChannelTextAreaButtons } from './ChannelTextAreaButtons';
+import { AttachButton, ChannelTextAreaButtons, type ChannelTextAreaButtonsProps } from './ChannelTextAreaButtons';
 import { ChannelAttachmentArea } from './ChannelAttachmentArea';
 import { CharacterCount, getCharacterCountVisibility, NON_PREMIUM_MAX_MESSAGE_LENGTH } from './CharacterCount';
 import styles from './ChannelTextArea.module.css';
@@ -87,6 +87,11 @@ export interface SubmitCommand {
 
 /** Narrower than this, the GIF and sticker buttons are left out. */
 const ALL_BUTTONS_MIN_WIDTH = 450;
+
+export type ShownButtons = Pick<
+  ChannelTextAreaButtonsProps,
+  'showGiftButton' | 'showGifButton' | 'showStickerButton' | 'showEmojiButton' | 'showAppLauncher'
+>;
 
 export interface ChannelTextAreaProps {
   ref?: Ref<ChannelTextAreaHandle>;
@@ -160,6 +165,8 @@ export interface ChannelTextAreaProps {
   ) => ReactNode;
   /** The buttons on the right; defaults to the type's gift, GIF, sticker and emoji buttons. */
   renderButtons?: () => ReactNode;
+  /** The ones to leave out, when `renderButtons` doesn't make them. */
+  shownButtons?: ShownButtons;
   /** Return true when the paste was handled (e.g. files); the editor ignores it then. */
   onPaste?: (event: ClipboardEvent<HTMLDivElement>) => boolean;
   onFocus?: (event: FocusEvent<HTMLDivElement>) => void;
@@ -221,6 +228,7 @@ export const ChannelTextArea = ({
   renderAttachButton,
   renderApplicationCommandIcon,
   renderButtons,
+  shownButtons,
   onPaste,
   onFocus,
   onBlur,
@@ -435,6 +443,7 @@ export const ChannelTextArea = ({
       renderButtons()
     ) : (
       <ChannelTextAreaButtons
+        {...shownButtons}
         type={type}
         disabled={disabled}
         isEmpty={textValue.trim().length === 0}
