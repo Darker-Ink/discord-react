@@ -1,7 +1,16 @@
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
-import { CirclePlusIcon, Clickable, HiddenVisually, IconButton, RetryIcon, Tooltip, TrashIcon } from 'discord-mana';
-import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import {
+  CirclePlusIcon,
+  Clickable,
+  HiddenVisually,
+  IconButton,
+  RetryIcon,
+  Tooltip,
+  TrashIcon,
+  useHoverOrFocus,
+} from 'discord-mana';
+import { useId, useRef, type ReactNode, type RefObject } from 'react';
 import type { ClearAction } from '@/features/profile-editor/lib/clearField';
 import styles from './EditTile.module.css';
 
@@ -98,9 +107,8 @@ export const EditTile = ({
   const ref = buttonRef ?? ownRef;
   const valueId = useId();
   const hintId = useId();
-  const [isHovered, setHovered] = useState(false);
-  const [isFocused, setFocused] = useState(false);
-  const isHighlighted = (isHovered || isFocused) && !isDisabled;
+  const { isHoveringOrFocusing, handlers } = useHoverOrFocus();
+  const isHighlighted = isHoveringOrFocusing && !isDisabled;
 
   const clearAndStay = clear && {
     ...clear,
@@ -112,13 +120,7 @@ export const EditTile = ({
   };
 
   return (
-    <div
-      className={styles.events}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-    >
+    <div className={styles.events} {...handlers}>
       <TileFrame
         {...frame}
         isDisabled={isDisabled}

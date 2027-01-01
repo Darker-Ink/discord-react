@@ -72,7 +72,7 @@ export interface UserProfileAvatarProps {
   guildId?: string | null;
   member?: APIProfileGuildMember | null;
   presence?: APIPresence | null;
-  avatarSize: 80 | 120;
+  avatarSize: 80 | 96 | 120;
   animateOnHover?: boolean;
   /** Shows this status instead of the presence's (previews). */
   previewStatus?: StatusType;

@@ -6,7 +6,7 @@ import { useMediaContext } from '../media/MediaContext';
 import { hexToInt, intToHex } from './colors';
 import type { DisplayProfile } from './profile';
 import { useProfileAssets } from './resolvers';
-import { USER_PROFILE_SPECS, useImagePalette, type UserProfileThemeType } from './theme';
+import { USER_PROFILE_SPECS, useImagePalette, type UserProfileSpecs, type UserProfileThemeType } from './theme';
 import profileBannerStyles from './ProfileBanner.module.css';
 import styles from './UserBanner.module.css';
 
@@ -74,7 +74,7 @@ export const Banner = ({
 Banner.displayName = 'Banner';
 
 // The avatar's radius plus its border stroke.
-const getCutoutRadius = (avatarSize: 80 | 120) => {
+const getCutoutRadius = (avatarSize: UserProfileSpecs['avatarSize']) => {
   const { size, stroke } = getAvatarSpecs(`SIZE_${avatarSize}`);
   return size / 2 + stroke;
 };
@@ -91,6 +91,8 @@ export interface UserBannerProps {
   /** Plays animated banners only while hovered. */
   animateOnHoverOrFocusOnly?: boolean;
   overlay?: ReactNode;
+  /** Where the avatar is, when that's not where the surface has it. */
+  avatarSpecs?: Partial<Pick<UserProfileSpecs, 'avatarSize' | 'avatarOffsetX'>>;
   className?: string;
 }
 
@@ -107,9 +109,10 @@ export const UserBanner = ({
   pendingAccentColor,
   animateOnHoverOrFocusOnly = false,
   overlay,
+  avatarSpecs,
   className,
 }: UserBannerProps) => {
-  const specs = USER_PROFILE_SPECS[themeType] ?? USER_PROFILE_SPECS.POPOUT!;
+  const specs = { ...(USER_PROFILE_SPECS[themeType] ?? USER_PROFILE_SPECS.POPOUT!), ...avatarSpecs };
   const themePadding =
     canUsePremiumProfileCustomization || displayProfile?.canUsePremiumProfileCustomization === true
       ? specs.themePadding

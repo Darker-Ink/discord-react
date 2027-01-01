@@ -34,6 +34,7 @@ import { UserProfileCustomStatus } from './CustomStatusBubble';
 import { UserProfileBadges } from './ProfileBadges';
 import { MemberSince } from './MemberSince';
 import { ProfileBackdrop } from './ProfileBackdrop';
+import { useProfileWidth } from './useProfileWidth';
 import { ProfileButtons } from './ProfileButtons';
 import {
   EditingPanel,
@@ -253,7 +254,8 @@ const ProfileColumn = ({
   const { user, displayProfile } = data;
   // Without a server profile the modal shows the main one: no nickname and no roles.
   const serverProfile = displayProfile?.guildId != null;
-  const avatarSize = USER_PROFILE_SPECS[THEME_TYPE]!.avatarSize;
+  const { ref, compact } = useProfileWidth();
+  const avatarSize = compact?.specs.avatarSize ?? USER_PROFILE_SPECS[THEME_TYPE]!.avatarSize;
   const avatarSrc = assets.profileAvatarURL({
     user,
     guildId: displayProfile?.guildId,
@@ -268,7 +270,13 @@ const ProfileColumn = ({
   const badgeEditorRef = useMemo(() => ({ current: badgeEditorAnchor }), [badgeEditorAnchor]);
   const { isHoveringOrFocusing, handlers } = useHoverOrFocus();
   const banner = (
-    <UserBanner userId={user.id} displayProfile={displayProfile} avatarSrc={avatarSrc} themeType={THEME_TYPE} />
+    <UserBanner
+      userId={user.id}
+      displayProfile={displayProfile}
+      avatarSrc={avatarSrc}
+      avatarSpecs={compact?.specs}
+      themeType={THEME_TYPE}
+    />
   );
   const avatar = (
     <UserProfileAvatar
@@ -297,7 +305,7 @@ const ProfileColumn = ({
     />
   );
   return (
-    <main className={styles.profile} aria-busy={isBusy} {...handlers}>
+    <main ref={ref} className={clsx(styles.profile, compact && styles[compact.width])} aria-busy={isBusy} {...handlers}>
       <div className={styles.profileHeader}>
         <div className={styles.profileHeaderBannerContainer}>{editing?.renderBanner(banner) ?? banner}</div>
         {editing?.renderAvatar(avatar) ?? avatar}

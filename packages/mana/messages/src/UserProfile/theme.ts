@@ -33,7 +33,7 @@ const THEME_TYPE_CLASS_NAMES: Record<UserProfileThemeType, string> = {
 };
 
 export interface UserProfileSpecs {
-  avatarSize: 80 | 120;
+  avatarSize: 80 | 96 | 120;
   avatarOffsetX: number;
   avatarOffsetY: number;
   bannerWidth: number;
