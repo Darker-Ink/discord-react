@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { APIError, getErrorMessage } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { getUsernameProblem } from '@/features/account/lib/username';
 import { client } from '@/shared/lib/client';
 
@@ -9,52 +11,68 @@ export interface UsernameStatus {
 
 const TYPING_PAUSE = 800;
 
-const AVAILABLE: UsernameStatus = { isAvailable: true, message: 'Username is available. Nice!' };
-
-const TAKEN: UsernameStatus = {
-  isAvailable: false,
-  message: 'Username is unavailable. Try adding numbers, letters, underscores _ , or periods.',
+/** Being unable to check says nothing about the name. Discord checks again when it's saved. */
+const isAboutUsername = (error: unknown): error is APIError => {
+  return error instanceof APIError && error.status < 500 && ![401, 429].includes(error.status);
 };
 
-/** Asks Discord if a new username is free, once the typing stops. Undefined while there's nothing to say. */
+const getStatus = async (username: string): Promise<UsernameStatus | undefined> => {
+  const problem = getUsernameProblem(username);
+
+  if (problem) {
+    return { isAvailable: false, message: problem };
+  }
+
+  try {
+    const isTaken = await client.account.isUsernameTaken(username);
+
+    return {
+      isAvailable: !isTaken,
+      message: intl.string(isTaken ? t.POMELO_EXISTING_FLOW_ERROR_UNAVAILABLE : t.POMELO_EXISTING_FLOW_AVAILABLE),
+    };
+  } catch (error) {
+    return isAboutUsername(error) ? { isAvailable: false, message: getErrorMessage(error) } : undefined;
+  }
+};
+
+/**
+ * Tells if a new username is fine, once the typing stops. Until then it keeps what it said about the last one.
+ * Undefined while there's nothing to say.
+ */
 export const useUsernameCheck = (username: string, currentUsername: string): UsernameStatus | undefined => {
-  const [checked, setChecked] = useState<{ username: string; isTaken: boolean }>();
+  const [status, setStatus] = useState<UsernameStatus>();
+  const known = useRef(new Map<string, UsernameStatus | undefined>());
 
   const isUnchanged = username === '' || username === currentUsername;
-  const problem = isUnchanged ? undefined : getUsernameProblem(username);
-  const canCheck = !isUnchanged && !problem;
+
+  if (isUnchanged && status) {
+    setStatus(undefined);
+  }
 
   useEffect(() => {
-    if (!canCheck) {
+    if (isUnchanged) {
       return;
     }
 
     let isOutdated = false;
 
     const check = async () => {
-      // Being unable to check isn't a reason to stop someone. Discord checks again when it's saved.
-      const isTaken = await client.account.isUsernameTaken(username).catch(() => undefined);
+      const result = known.current.has(username) ? known.current.get(username) : await getStatus(username);
 
-      if (isTaken !== undefined && !isOutdated) {
-        setChecked({ username, isTaken });
+      known.current.set(username, result);
+
+      if (!isOutdated) {
+        setStatus(result);
       }
     };
 
-    const timer = setTimeout(() => void check(), TYPING_PAUSE);
+    const timer = setTimeout(() => void check(), known.current.has(username) ? 0 : TYPING_PAUSE);
 
     return () => {
       isOutdated = true;
       clearTimeout(timer);
     };
-  }, [username, canCheck]);
+  }, [username, isUnchanged]);
 
-  if (problem) {
-    return { isAvailable: false, message: problem };
-  }
-
-  if (!canCheck || checked?.username !== username) {
-    return undefined;
-  }
-
-  return checked.isTaken ? TAKEN : AVAILABLE;
+  return status;
 };

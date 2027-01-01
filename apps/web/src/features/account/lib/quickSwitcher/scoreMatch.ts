@@ -1,11 +1,11 @@
-const normalize = (text: string) => {
-  return text
+const SCORES = { exact: 10, start: 7, middle: 5, everyWord: 3, scattered: 1 };
+const LEVELS = Object.values(SCORES);
+
+const removeAccents = (text: string) =>
+  text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
-};
-
-const isWordStart = (text: string, index: number) => index === 0 || /[\s\-_.]/.test(text[index - 1]);
 
 /** All letters in the right order, with others in between, like "gnrl" in "general". */
 const isScattered = (text: string, query: string) => {
@@ -18,30 +18,39 @@ const isScattered = (text: string, query: string) => {
   });
 };
 
-const scoreText = (text: string, query: string) => {
+const scoreText = (text: string, query: string, canScatter: boolean) => {
   if (text === query) {
-    return 10;
+    return SCORES.exact;
   }
 
-  const index = text.indexOf(query);
-
-  if (index === 0) {
-    return 7;
+  if (text.startsWith(query)) {
+    return SCORES.start;
   }
 
-  if (index > 0) {
-    return isWordStart(text, index) ? 6 : 4;
+  if (text.includes(query)) {
+    return SCORES.middle;
   }
 
-  return isScattered(text, query) ? 1 : 0;
+  if (query.split(/[, ]+/).every((word) => text.includes(word))) {
+    return SCORES.everyWord;
+  }
+
+  return canScatter && isScattered(text, query) ? SCORES.scattered : 0;
 };
 
-/** How well the best of these names matches the search, or 0 when none does. Spaces and dashes are the same. */
-export const scoreMatch = (names: (string | null | undefined)[], query: string) => {
-  const search = normalize(query);
-  const variants = [search, search.replace(/\s/g, '-')];
+/** How well a name matches what's typed, or 0 when it doesn't. Typing other accents than the name has costs a step. */
+export const scoreMatch = (name: string | null | undefined, query: string, canScatter = true) => {
+  const text = (name ?? '').toLowerCase();
+  const plainText = removeAccents(text);
+  const search = query.toLowerCase();
 
-  const scores = names.flatMap((name) => variants.map((variant) => scoreText(normalize(name ?? ''), variant)));
+  const score = Math.max(scoreText(text, search, canScatter), scoreText(plainText, search, canScatter));
 
-  return Math.max(0, ...scores);
+  if (score > 0 || plainText === text) {
+    return score;
+  }
+
+  const level = LEVELS.indexOf(scoreText(plainText, removeAccents(search), canScatter));
+
+  return level === -1 ? 0 : LEVELS[Math.min(level + 1, LEVELS.length - 1)];
 };

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { TextInput, type TextInputProps } from 'discord-mana';
 import { useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
@@ -14,18 +15,17 @@ interface CodeKind {
 
   field: TextInputProps;
 
-  /** What people type that Discord doesn't want. */
-  clean?: (value: string) => string;
+  /** The most that fits, without the spaces of a pasted code. */
+  maxLength?: number;
 }
 
 const CODE_KINDS: Record<TypedMethod, CodeKind> = {
   totp: {
     minLength: 6,
-    clean: (value) => value.replace(/\s/g, ''),
+    maxLength: 6,
     field: {
       label: 'Enter Discord Auth Code',
       placeholder: '6-digit authentication code',
-      maxLength: 7,
       inputMode: 'numeric',
       autoComplete: 'one-time-code',
     },
@@ -33,8 +33,8 @@ const CODE_KINDS: Record<TypedMethod, CodeKind> = {
 
   backup: {
     minLength: 8,
-    clean: (value) => value.replace(/[\s-]/g, ''),
-    field: { label: 'Enter Discord Backup Code', placeholder: '8-digit backup code', maxLength: 11 },
+    maxLength: 11,
+    field: { label: intl.string(t.TWO_FA_ENTER_BACKUP_LABEL), placeholder: intl.string(t.TWO_FA_BACKUP_CODE) },
   },
 
   password: {
@@ -49,27 +49,36 @@ interface MfaCodeFormProps extends MfaStepProps {
 
 /** Answers with something typed: a code from an app, a backup code or the password. */
 export const MfaCodeForm = ({ method, isReady, onAnswer, ...step }: MfaCodeFormProps) => {
-  const { minLength, field, clean } = CODE_KINDS[method];
+  const { minLength, maxLength, field } = CODE_KINDS[method];
 
   const [value, setValue] = useState('');
   const inputRef = useFocusWhen(isReady);
 
-  const answer = clean ? clean(value) : value;
-  const canSubmit = answer.length >= minLength;
+  const canSubmit = value.length >= minLength;
 
-  const { submit, isPending, error } = useSubmit(() => onAnswer({ type: method, data: answer }));
+  const handleChange = (typed: string) => {
+    setValue(maxLength ? typed.replace(/\s/g, '').slice(0, maxLength) : typed);
+  };
+
+  const { submit, isPending, error } = useSubmit(() => {
+    return onAnswer({ type: method, data: method === 'backup' ? value.replaceAll('-', '') : value });
+  });
 
   return (
     <ModalForm canSubmit={canSubmit} onSubmit={submit}>
-      <MfaStep {...step} action={{ text: 'Confirm', type: 'submit', disabled: !canSubmit, loading: isPending }}>
+      <MfaStep
+        {...step}
+        action={{ text: intl.string(t.CONFIRM), type: 'submit', disabled: !canSubmit, loading: isPending }}
+        error={error}
+      >
         <TextInput
           {...field}
+          minLength={minLength > 1 ? minLength : undefined}
           inputRef={inputRef}
           value={value}
-          error={error}
           disabled={isPending}
           spellCheck={false}
-          onChange={setValue}
+          onChange={handleChange}
         />
       </MfaStep>
     </ModalForm>

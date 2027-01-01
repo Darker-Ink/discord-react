@@ -1,10 +1,13 @@
 .tile {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
-  height: 212px;
+  aspect-ratio: 1;
+  overflow: hidden;
   border-radius: var(--radius-sm);
   background-color: var(--background-mod-normal);
   color: var(--text-default);
@@ -12,6 +15,45 @@
   transition: background-color 50ms ease-in;
 }
 
-.tile:hover {
-  background-color: var(--background-mod-strong);
+.background,
+.background::after,
+.plain::before {
+  position: absolute;
+  inset: 0;
+}
+
+.background,
+.plain::before {
+  z-index: -1;
+}
+
+/* Keeps the label readable on top of the pictures. */
+.background::after,
+.plain::before {
+  content: '';
+  transition: background-color 50ms ease-in;
+}
+
+:global(.theme-dark) .background::after {
+  background-color: var(--opacity-black-64);
+}
+
+:global(.theme-dark) .tile:hover .background::after {
+  background-color: var(--opacity-black-68);
+}
+
+:global(.theme-dark) .plain:hover::before {
+  background-color: var(--opacity-black-8);
+}
+
+:global(.theme-light) .background::after {
+  background-color: var(--opacity-white-64);
+}
+
+:global(.theme-light) .tile:hover {
+  background-color: var(--interactive-background-selected);
+}
+
+:global(.theme-light) .tile:hover .background::after {
+  background-color: var(--opacity-white-56);
 }

@@ -3,21 +3,29 @@
 }
 
 .select {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-round);
   cursor: pointer;
+}
+
+.select::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  transition: background-color 50ms ease-in;
+}
+
+.select:hover::after {
+  background-color: var(--opacity-black-20);
 }
 
 .image {
   display: block;
   width: 56px;
   height: 56px;
-  border-radius: inherit;
-  background-color: var(--background-mod-normal);
+  border-radius: var(--radius-round);
   object-fit: cover;
-}
-
-.select:hover .image {
-  filter: brightness(0.8);
 }
 
 .remove {
@@ -43,4 +51,16 @@
 .container:hover .remove,
 .container:has(:focus-visible) .remove {
   opacity: 1;
+}
+
+:global(.full-motion) .removeIcon {
+  transition: transform 150ms ease-in-out;
+}
+
+:global(.full-motion) .remove:hover .removeIcon {
+  transform: scale(1.125);
+}
+
+:global(.full-motion) .remove:active .removeIcon {
+  transform: scale(0.875);
 }

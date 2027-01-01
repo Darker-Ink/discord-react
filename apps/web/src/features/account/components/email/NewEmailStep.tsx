@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, getFieldErrors } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
-import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { EMAIL_PICTURE } from '@/features/account/lib/artwork';
 import { client } from '@/shared/lib/client';
 
 interface NewEmailStepProps extends ModalRenderProps {
@@ -38,11 +38,10 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
     <FormModalFrame
       {...props}
       form={form}
-      graphic={EMAIL_ARTWORK}
+      graphic={EMAIL_PICTURE}
       title="Enter an email address"
       subtitle="Enter a new email address and your existing password."
       submitText="Done"
-      canSubmit={email !== '' && password !== ''}
       cancelText={onBack ? 'Back' : 'Cancel'}
       onCancel={onBack}
     >

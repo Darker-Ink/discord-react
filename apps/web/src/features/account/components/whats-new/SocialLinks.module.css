@@ -1,0 +1,8 @@
+.links {
+  display: flex;
+}
+
+.link {
+  margin-inline-end: var(--space-16);
+  color: var(--icon-subtle);
+}

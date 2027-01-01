@@ -1,0 +1,29 @@
+.alert {
+  --question-text-top: var(--space-20);
+  --question-text-bottom: var(--space-4);
+  --question-button-gap: var(--space-8);
+
+  width: 442px;
+  min-height: auto;
+}
+
+.confirm {
+  --question-text-top: var(--space-8);
+  --question-text-bottom: var(--space-20);
+  --question-button-gap: var(--space-12);
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.content {
+  padding-top: var(--question-text-top);
+  padding-bottom: var(--question-text-bottom);
+}
+
+.footer {
+  gap: var(--question-button-gap);
+}

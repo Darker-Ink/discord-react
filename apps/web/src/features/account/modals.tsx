@@ -23,12 +23,27 @@ import * as toolModals from './lib/toolModals';
 export const accountModals = {
   ...imageModals,
   ...settingsConfirms,
+
+  limitedPushToTalk: defineModal(() =>
+    import('./components/question/LimitedPushToTalkModal').then((module) => module.LimitedPushToTalkModal),
+  ),
+
   ...toolModals,
 
   logOut: logOutConfirm,
   deauthorizeApp: deauthorizeAppConfirm,
 
-  claimAccount: defineModal(() => import('./components/ClaimAccountModal').then((module) => module.ClaimAccountModal)),
+  directMessagesDefault: defineModal(() =>
+    import('./components/question/ServerDefaultModals').then((module) => module.DirectMessagesDefaultModal),
+  ),
+
+  messageRequestsDefault: defineModal(() =>
+    import('./components/question/ServerDefaultModals').then((module) => module.MessageRequestsDefaultModal),
+  ),
+
+  claimAccount: defineModal(() =>
+    import('./components/claim/ClaimAccountModal').then((module) => module.ClaimAccountModal),
+  ),
 
   changeUsername: defineModal(() =>
     import('./components/ChangeUsernameModal').then((module) => module.ChangeUsernameModal),

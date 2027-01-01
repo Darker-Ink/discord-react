@@ -1,0 +1,7 @@
+.guildIcon {
+  border-radius: 3px;
+}
+
+.channelIcon {
+  color: var(--interactive-text-default);
+}

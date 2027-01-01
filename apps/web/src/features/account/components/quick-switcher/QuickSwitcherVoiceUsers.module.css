@@ -1,0 +1,24 @@
+.users {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+
+.user:not(:last-child) {
+  margin-inline-end: calc(-1 * var(--space-4));
+
+  /* Room for the next avatar and a bit of space around it. */
+  mask: radial-gradient(circle at 31.6px 50%, transparent 15.6px, black 16px);
+}
+
+.others {
+  height: 20px;
+  padding-inline: 6px var(--space-8);
+  border-radius: 10px;
+  background-color: var(--primary-500);
+  color: var(--primary-300);
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  line-height: 20px;
+}

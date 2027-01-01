@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { Text } from 'discord-mana';
 import styles from './MfaBackupWarning.module.css';
 import { MfaStep } from './MfaStep';
@@ -32,26 +33,15 @@ export const MfaBackupWarning = ({ isReady, onAnswer: _onAnswer, ...step }: MfaS
         onClick: () => step.onStepChange('backupCode'),
       }}
     >
-      <div className={styles.text}>
-        <Text variant="body-md/normal">
-          Backup codes can only be used one time each and are for emergency access to your account!
-        </Text>
+      <Text className={styles.text} tag="div" variant="body-md/normal">
+        {intl.format(t.MFA_V2_BACKUP_ACK_CONTENT, {})}
 
-        <Text variant="body-md/normal">
-          If you have access to any of your other methods, select “Verify with something else” to go back.
-        </Text>
-
-        <Text variant="body-md/normal">
-          {isWaiting ? (
-            <>
-              If you do not have access to any other methods, the button below will activate in{' '}
-              <strong>{secondsLeft}</strong> seconds.
-            </>
-          ) : (
-            'If you do not have access to any other methods, use the other button below to proceed.'
-          )}
-        </Text>
-      </div>
+        <p>
+          {isWaiting
+            ? intl.format(t.MFA_V2_BACKUP_ACK_COUNTDOWN, { countdown: secondsLeft })
+            : intl.string(t.MFA_V2_BACKUP_ACK_READY)}
+        </p>
+      </Text>
     </MfaStep>
   );
 };

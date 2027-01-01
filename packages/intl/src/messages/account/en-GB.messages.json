@@ -1,0 +1,12 @@
+{
+  "EMAIL_CHANGE_REASONING_DISCORD_NEVER_ASKS_FOR_EMAIL_CHANGE": "Discord will never ask you to change your email – report anyone who asks you to do this.",
+  "EMAIL_CHANGE_REASONING_IMPERSONATION_EDUCATION": "This sounds very similar to common scams going around! Changing your email address can give someone else access to your account – [learn more about trending scams here]({hcArticle}).",
+  "KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_TITLE": "Hey there, $[](tab) friend",
+  "MESSAGE_REQUESTS_SETTING_GENERAL_MODAL_DESCRIPTION": "Do you want to also apply this change to all your existing servers? You can also disable messages requests on individual servers by visiting that servers setting’s page.",
+  "PASSKEY_SETUP_CTA_DESCRIPTION": "Skip passwords entirely. Sign in with your face, fingerprint, device PIN or password manager for the ultimate convenience and security.",
+  "QUICKSWITCHER_EMPTY_TEXT": "Can't seem to find what you're looking for?",
+  "TWO_FA_CONFIRM_VIEW_BACKUP_CODES_BODY": "As an added security measure, please enter the key we’ve just sent to your email address. You should see it in a minute or two.",
+  "TWO_FA_CONFIRM_WEBAUTHN_BODY": "Are you sure you don’t want to download your backup codes? Without them, you are at risk of losing your account permanently if you lose access to your security key!",
+  "UPLOAD_AREA_TOO_LARGE_HELP": "Max file size is {maxSize}, please.",
+  "USER_DM_SETTINGS_DESCRIPTION": "Do you want to also apply this change to all your existing servers? You can also disable direct messages on individual servers by visiting that server’s settings page."
+}

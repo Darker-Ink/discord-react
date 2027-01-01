@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import type { ListScrollerHandle } from 'discord-mana';
 import type { QuickSwitcherRow } from '@/features/account/lib/quickSwitcher/types';
 
 const canSelect = (row?: QuickSwitcherRow) => row !== undefined && row.type !== 'header';
@@ -6,7 +7,7 @@ const canSelect = (row?: QuickSwitcherRow) => row !== undefined && row.type !== 
 /** Which row Enter picks. It goes back to the first one when the search changes, and skips the headers. */
 export const useSelectedRow = (rows: QuickSwitcherRow[], query: string) => {
   const [selected, setSelected] = useState({ query, index: rows.findIndex(canSelect) });
-  const listRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<ListScrollerHandle>(null);
 
   if (selected.query !== query) {
     setSelected({ query, index: rows.findIndex(canSelect) });
@@ -17,11 +18,15 @@ export const useSelectedRow = (rows: QuickSwitcherRow[], query: string) => {
   // Scrolling moves other rows under the mouse, which shouldn't select them until it really moves.
   const isMouseIgnored = useRef(true);
 
-  useEffect(() => {
-    if (isMouseIgnored.current) {
-      listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  useLayoutEffect(() => {
+    listRef.current?.scrollTo({ to: 0 });
+  }, [query]);
+
+  useLayoutEffect(() => {
+    if (isMouseIgnored.current && index >= 0) {
+      listRef.current?.scrollToIndex({ section: 0, row: index, padding: 10 });
     }
-  }, [index, query]);
+  }, [index]);
 
   const move = (step: 1 | -1) => {
     isMouseIgnored.current = true;

@@ -1,4 +1,3 @@
-import { Text } from 'discord-mana';
 import { UserError, useSubmit } from '@/features/modals';
 import { signWithSecurityKey } from '@/features/account/lib/webauthn';
 import { MfaStep } from './MfaStep';
@@ -27,12 +26,7 @@ export const MfaSecurityKey = ({ onAnswer, isReady: _isReady, ...step }: MfaStep
         loading: isPending,
         onClick: () => void submit(),
       }}
-    >
-      {error && (
-        <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
-          {error}
-        </Text>
-      )}
-    </MfaStep>
+      error={error}
+    />
   );
 };

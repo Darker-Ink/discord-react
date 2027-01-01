@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { APIError } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MultiStepModal, TextInput, type ModalRenderProps } from 'discord-mana';
-import { ModalForm, useFormSubmit } from '@/features/modals';
+import { FormError, ModalForm, useFormSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { DomainProof, type ProofMethod } from './DomainProof';
 
@@ -28,6 +29,12 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
   const domain = typed.trim();
 
   const connecting = useFormSubmit(async () => {
+    if (!domain) {
+      const problem = intl.string(t.FORM_REQUIRED_ERROR);
+
+      throw new FormError(problem, { domain: problem });
+    }
+
     try {
       await client.connections.connectDomain(domain);
       props.onClose();
@@ -45,10 +52,14 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
 
   const verifying = useFormSubmit(() => client.connections.connectDomain(domain), props.onClose);
   const verifyError = verifying.fieldErrors.domain ?? verifying.error;
-  const canConnect = domain !== '';
+
+  const switchMethod = () => {
+    setMethod(method === 'dns' ? 'https' : 'dns');
+    verifying.clearErrors();
+  };
 
   return (
-    <ModalForm canSubmit={canConnect} onSubmit={step === 'domain' ? connecting.submit : verifying.submit}>
+    <ModalForm noValidate onSubmit={step === 'domain' ? connecting.submit : verifying.submit}>
       <MultiStepModal
         {...props}
         currentStepKey={step}
@@ -76,7 +87,6 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
             nextButtonProps: {
               text: 'Next',
               type: 'submit',
-              disabled: !canConnect,
               loading: connecting.isPending,
               autoFocus: false,
               onClick: undefined,
@@ -91,7 +101,7 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
             body: <DomainProof domain={domain} proof={proof} method={method} />,
             secondaryActionButtonProps: {
               text: method === 'dns' ? 'Verify using HTTPS' : 'Verify using DNS',
-              onClick: () => setMethod(method === 'dns' ? 'https' : 'dns'),
+              onClick: switchMethod,
             },
             nextButtonProps: { text: 'Verify', type: 'submit', loading: verifying.isPending, onClick: undefined },
           },

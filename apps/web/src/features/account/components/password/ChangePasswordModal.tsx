@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { Stack, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, FormError } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
@@ -15,16 +16,15 @@ export const ChangePasswordModal = ({ isRequired = false, ...props }: ChangePass
   const [repeatedPassword, setRepeatedPassword] = useState('');
 
   const save = () => {
-    if (newPassword === '') {
-      const message = 'Your new password cannot be empty.';
+    const problems = {
+      new_password: newPassword === '' ? intl.string(t.PASSWORD_REQUIREMENTS_EMPTY) : undefined,
+      repeated_password: newPassword === repeatedPassword ? undefined : intl.string(t.FORM_LABEL_NEW_PASSWORD_MISMATCH),
+    };
 
-      throw new FormError(message, { new_password: message });
-    }
+    const [firstProblem] = Object.values(problems).filter(Boolean);
 
-    if (newPassword !== repeatedPassword) {
-      const message = 'Passwords do not match!';
-
-      throw new FormError(message, { repeated_password: message });
+    if (firstProblem) {
+      throw new FormError(firstProblem, problems);
     }
 
     return client.account.updateAccount({ password, new_password: newPassword });

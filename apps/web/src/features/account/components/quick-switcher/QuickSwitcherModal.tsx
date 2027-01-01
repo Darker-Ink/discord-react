@@ -1,5 +1,6 @@
-import { useId, useMemo, useState, type KeyboardEvent } from 'react';
-import { BaseModal, FocusRing, ScrollerAuto, Text, type ModalRenderProps } from 'discord-mana';
+import { useId, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { intl, t } from '@discord-react/intl';
+import { BaseModal, FocusRing, ListAuto, type ModalRenderProps } from 'discord-mana';
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSelectedRow } from '@/features/account/hooks/useSelectedRow';
 import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';
@@ -8,18 +9,21 @@ import styles from './QuickSwitcherModal.module.css';
 import { QuickSwitcherRow } from './QuickSwitcherRow';
 import { QuickSwitcherTip } from './QuickSwitcherTip';
 
+const ROW_HEIGHT = 34;
+
 export interface QuickSwitcherModalProps extends ModalRenderProps {
   /** Usually `searchQuickSwitcher` with the data of the moment. */
   search: (query: string) => Row[];
 
-  /** Called after the modal has closed. */
-  onSelect: (result: QuickSwitcherResult) => void;
+  /** Called after the modal has closed. A search for text channels opens the chat of a voice channel. */
+  onSelect: (result: QuickSwitcherResult, options: { opensChat: boolean }) => void;
 
   initialQuery?: string;
 }
 
 export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...props }: QuickSwitcherModalProps) => {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialQuery);
   const rows = useMemo(() => search(query), [search, query]);
   const { listRef, selectedIndex, move, hover, handleMouseMove } = useSelectedRow(rows, query);
@@ -29,7 +33,7 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
   const pick = (row?: Row) => {
     if (row && row.type !== 'header') {
       props.onClose();
-      onSelect(row);
+      onSelect(row, { opensChat: query.startsWith('#') });
     }
   };
 
@@ -42,13 +46,14 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
       n: event.ctrlKey && (() => move(1)),
       p: event.ctrlKey && (() => move(-1)),
       k: hasModifier && props.onClose,
+      t: hasModifier && props.onClose,
       Enter: () => pick(rows[selectedIndex]),
 
       // The first time it only empties the search.
       Escape: query !== '' && (() => setQuery('')),
     };
 
-    const action = actions[event.key];
+    const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
 
     if (action) {
       event.preventDefault();
@@ -57,13 +62,23 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
     }
   };
 
+  /** Pasting works from anywhere in the modal. */
+  const handlePaste = (event: ClipboardEvent) => {
+    if (event.target !== inputRef.current) {
+      event.preventDefault();
+      setQuery(query + event.clipboardData.getData('text'));
+      inputRef.current?.focus();
+    }
+  };
+
   const hasNoResults = query !== '' && rows.length === 0;
 
   return (
     <BaseModal {...props} size="lg" aria-label="Quick Switcher">
-      <div className={styles.switcher} onMouseMove={handleMouseMove}>
+      <div className={styles.switcher} onMouseMove={handleMouseMove} onPaste={handlePaste}>
         <FocusRing>
           <input
+            ref={inputRef}
             className={styles.search}
             role="combobox"
             aria-label="Quick Switcher"
@@ -80,32 +95,41 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
           />
         </FocusRing>
 
-        {hasNoResults ? (
-          <div className={styles.empty}>
-            <Text variant="body-md/medium" color="text-muted">
-              Can’t seem to find what you’re looking for?
-            </Text>
+        <div className={styles.results}>
+          {hasNoResults && (
+            <div className={styles.empty}>
+              <div className={styles.emptyNote}>{intl.string(t.QUICKSWITCHER_EMPTY_TEXT)}</div>
 
-            <Text variant="body-sm/medium">
-              <ExternalLink href={QUICK_SWITCHER_ARTICLE}>Learn more about Quick Switcher</ExternalLink>
-            </Text>
-          </div>
-        ) : (
-          <ScrollerAuto className={styles.results}>
-            <div ref={listRef} id={id} role="listbox" aria-label="Results">
-              {rows.map((row, index) => (
+              <div className={styles.emptyLink}>
+                <ExternalLink href={QUICK_SWITCHER_ARTICLE}>{intl.string(t.QUICKSWITCHER_EMPTY_CTA)}</ExternalLink>
+              </div>
+            </div>
+          )}
+
+          {rows.length > 0 && (
+            <ListAuto
+              ref={listRef}
+              className={styles.list}
+              innerId={id}
+              innerRole="listbox"
+              aria-label={intl.string(t.QUICK_SWITCHER_RESULTS_LABEL)}
+              sections={[rows.length]}
+              sectionHeight={0}
+              rowHeight={ROW_HEIGHT}
+              paddingBottom={10}
+              renderRow={({ row: index }) => (
                 <QuickSwitcherRow
-                  key={`${row.type}-${row.id}`}
+                  key={`${rows[index].type}-${rows[index].id}`}
                   id={getRowId(index)}
-                  row={row}
+                  row={rows[index]}
                   isSelected={index === selectedIndex}
                   onHover={() => hover(index)}
-                  onClick={() => pick(row)}
+                  onClick={() => pick(rows[index])}
                 />
-              ))}
-            </div>
-          </ScrollerAuto>
-        )}
+              )}
+            />
+          )}
+        </div>
 
         <QuickSwitcherTip hasBorder={query !== ''} />
       </div>

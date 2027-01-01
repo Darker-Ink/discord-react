@@ -1,8 +1,8 @@
 import { useRef } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { Field, Modal, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { CodeField } from '@/shared/components/CodeField';
-import { useResend } from '@/features/account/hooks/useResend';
 
 interface PhoneCodeStepProps extends ModalRenderProps {
   onSubmit: (code: string) => Promise<void>;
@@ -12,12 +12,12 @@ interface PhoneCodeStepProps extends ModalRenderProps {
 /** Submits by itself once all digits are in. */
 export const PhoneCodeStep = ({ onSubmit, onResend, ...props }: PhoneCodeStepProps) => {
   const code = useRef('');
-  const { submit, isPending, error } = useSubmit(() => onSubmit(code.current));
-  const { resend, isSending } = useResend(onResend, 'Verification code sent.');
+  const verifying = useSubmit(() => onSubmit(code.current));
+  const resending = useSubmit(onResend);
 
   const verify = (completeCode: string) => {
     code.current = completeCode;
-    void submit();
+    void verifying.submit();
   };
 
   return (
@@ -30,13 +30,21 @@ export const PhoneCodeStep = ({ onSubmit, onResend, ...props }: PhoneCodeStepPro
         {
           text: 'Resend Code',
           variant: 'secondary',
-          loading: isSending || isPending,
-          onClick: () => void resend(),
+          loading: resending.isPending || verifying.isPending,
+          onClick: () => void resending.submit(),
         },
       ]}
     >
-      <Field label="Verify Your Number" hideLabel errorMessage={error}>
-        <CodeField aria-label="Verify Your Number" disabled={isPending} onComplete={verify} />
+      <Field
+        label={intl.string(t.VERIFICATION_PHONE_TITLE)}
+        hideLabel
+        errorMessage={verifying.error ?? resending.error}
+      >
+        <CodeField
+          aria-label={intl.string(t.VERIFICATION_PHONE_TITLE)}
+          disabled={verifying.isPending}
+          onComplete={verify}
+        />
       </Field>
     </Modal>
   );

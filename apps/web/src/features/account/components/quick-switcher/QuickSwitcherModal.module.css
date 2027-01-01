@@ -21,16 +21,38 @@
   color: var(--input-placeholder-text-default);
 }
 
-.results,
-.empty {
+.results {
+  height: 262px;
+}
+
+.list {
   height: 236px;
   margin-top: var(--space-16);
-  margin-bottom: 10px;
+
+  /* The scrollbar goes in the padding. */
+  margin-inline-end: -17px;
+}
+
+.list::-webkit-scrollbar-track {
+  background-color: var(--background-mod-normal);
 }
 
 .empty {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  height: 100%;
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+}
+
+.emptyNote {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.emptyLink {
+  font-size: 14px;
+  line-height: 16px;
 }

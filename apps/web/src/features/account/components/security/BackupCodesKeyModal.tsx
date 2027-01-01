@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
-import { FormModalFrame, useFormSubmit } from '@/features/modals';
-import { useResend } from '@/features/account/hooks/useResend';
+import { intl, t } from '@discord-react/intl';
+import { Anchor, Card, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
+import { FormModalFrame, useFormSubmit, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import type { BackupCode } from '@discord-react/core';
+import styles from './BackupCodesKeyModal.module.css';
 
 export interface BackupCodesKeyModalProps extends ModalRenderProps {
   /** For sending another key. */
@@ -17,39 +18,54 @@ export interface BackupCodesKeyModalProps extends ModalRenderProps {
 export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...props }: BackupCodesKeyModalProps) => {
   const [key, setKey] = useState('');
   const [nonce, setNonce] = useState(firstNonce);
+  const [isResent, setIsResent] = useState(false);
 
   const form = useFormSubmit(
     async () => onCodes(await client.account.getBackupCodes(key.trim(), nonce)),
     props.onClose,
   );
 
-  const { resend } = useResend(async () => {
+  const resending = useSubmit(async () => {
     const nonces = await client.account.sendBackupCodesKey(password);
 
     setNonce(nonces.nonce);
-  }, 'Verification email resent, please check your email.');
+    setIsResent(true);
+  });
 
   return (
     <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
       title="Enter Verification Key"
-      subtitle="As an added security measure, please enter the key we just sent to your email address. You should see it in a minute or two."
       submitText="Submit"
-      canSubmit={key.trim() !== ''}
+      canSubmit={key !== ''}
     >
       <Stack gap={8}>
+        <Text className={styles.intro} variant="body-md/normal">
+          {intl.string(t.TWO_FA_CONFIRM_VIEW_BACKUP_CODES_BODY)}
+        </Text>
+
+        {isResent && (
+          <Card className={styles.resent} type={Card.Types.SUCCESS}>
+            <Text variant="body-md/normal">{intl.string(t.TWO_FA_CONFIRM_VIEW_RESEND_EMAIL_SUCCESS)}</Text>
+          </Card>
+        )}
+
         <TextInput
           label="Verification key"
           autoComplete="one-time-code"
           autoFocus
           maxLength={8}
           value={key}
-          error={form.fieldErrors.key ?? form.error}
+          error={form.fieldErrors.key ?? form.error ?? resending.error}
           onChange={setKey}
         />
 
-        <TextButton textVariant="body-sm/normal" text="Don't see an email? Resend it." onClick={() => void resend()} />
+        <Text variant="body-sm/normal">
+          <Anchor onClick={() => void resending.submit()}>
+            {intl.string(t.TWO_FA_CONFIRM_VIEW_RESEND_EMAIL_PROMPT)}
+          </Anchor>
+        </Text>
       </Stack>
     </FormModalFrame>
   );

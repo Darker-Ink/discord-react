@@ -1,11 +1,12 @@
 import { sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import type { CropShapeName } from '@/shared/components/ImageCropper';
+import { client } from '@/shared/lib/client';
 import type { MfaChallenge, MfaMethodType } from './lib/mfa';
 import { requestMfa } from './lib/requestMfa';
 import { accountModals } from './modals';
 import { toolSamples } from './toolSamples';
 
-const user = { ...sampleUsers.me, email: 'darkerink@example.com', phone: '+15551234567', verified: true };
+const user = { ...sampleUsers.me, email: 'someone@example.com', phone: '+15551234567', verified: true };
 
 const noop = () => {};
 
@@ -58,7 +59,13 @@ export const samples: ModalSamples = {
     'Change email, scam warning': () => accountModals.changeEmail.open({ user, initialStep: 'warning' }),
     'Change email, new email': () => accountModals.changeEmail.open({ user, initialStep: 'email' }),
     'Change email, done': () => accountModals.changeEmail.open({ user, initialStep: 'done' }),
-    'Verify email': () => accountModals.verifyEmail.open({ email: user.email, onChangeEmail: noop }),
+    'Verify email': () => accountModals.verifyEmail.open({ email: user.email }),
+
+    'Email code': () =>
+      accountModals.emailCode.open({
+        onSubmit: client.account.verifyEmailCode,
+        onResend: client.account.sendEmailCode,
+      }),
 
     'Change password': () => accountModals.changePassword.open(),
     'Change password, required': () => accountModals.changePassword.open({ isRequired: true }),

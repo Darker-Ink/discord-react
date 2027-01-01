@@ -1,108 +1,109 @@
+import { intl, t } from '@discord-react/intl';
 import { isVocal } from '@/shared/lib/channels';
-import { getDisplayName } from '@/shared/lib/names';
-import { scoreMatch } from './scoreMatch';
-import type { QuickSwitcherData, QuickSwitcherHeader, QuickSwitcherResult, QuickSwitcherRow } from './types';
-
-type ResultType = QuickSwitcherResult['type'];
+import { createHeader, getSuggestions } from './getSuggestions';
+import { scoreResult } from './scoreResult';
+import type { QuickSwitcherData, QuickSwitcherResult, QuickSwitcherRow } from './types';
 
 interface Mode {
   prefix: string;
-  type: ResultType;
   getTitle: (data: QuickSwitcherData) => string;
+
+  /** What can be found with it. */
+  matches: (result: QuickSwitcherResult, data: QuickSwitcherData) => boolean;
+
+  /** What's there before anything is typed. */
+  suggest: (matching: QuickSwitcherResult[], data: QuickSwitcherData) => QuickSwitcherResult[];
 }
+
+const suggestRecentAuthors: Mode['suggest'] = (matching, { recentAuthorIds = [] }) => {
+  return recentAuthorIds.flatMap((authorId) => matching.find(({ id }) => id === authorId) ?? []);
+};
+
+const suggestFromCurrentGuild =
+  (type: 'textChannel' | 'voiceChannel'): Mode['suggest'] =>
+  (matching, { currentGuild }) => {
+    return matching.filter((result) => {
+      return result.type === type && (!currentGuild || result.channel.guild_id === currentGuild.id);
+    });
+  };
 
 /** What a search can start with to find only one kind of thing. "@@" has to be tried before "@". */
 const MODES: Mode[] = [
-  { prefix: '@@', type: 'user', getTitle: () => 'Searching All Users' },
+  {
+    prefix: '@@',
+    getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_USERS),
+    matches: ({ type }) => type === 'user',
+    suggest: suggestRecentAuthors,
+  },
   {
     prefix: '@',
-    type: 'user',
+    suggest: suggestRecentAuthors,
 
     getTitle: ({ currentGuild }) =>
-      currentGuild ? `Search friends and users in: ${currentGuild.name}` : 'Searching All Users',
+      currentGuild
+        ? intl.formatToPlainString(t.QUICKSWITCHER_QUERYMODE_USERS_IN_GUILD, { name: currentGuild.name })
+        : intl.string(t.QUICKSWITCHER_QUERYMODE_USERS),
+
+    matches: (result, { currentGuild }) => {
+      return (
+        result.type === 'user' &&
+        (!currentGuild || result.isFriend === true || result.guildIds?.includes(currentGuild.id) === true)
+      );
+    },
   },
-  { prefix: '#', type: 'textChannel', getTitle: () => 'Searching Text Channels' },
-  { prefix: '!', type: 'voiceChannel', getTitle: () => 'Searching Voice Channels' },
-  { prefix: '*', type: 'guild', getTitle: () => 'Searching Servers' },
+  {
+    prefix: '#',
+    getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_TEXT_CHANNELS),
+
+    // Voice channels have a chat too.
+    matches: (result) => 'channel' in result,
+    suggest: suggestFromCurrentGuild('textChannel'),
+  },
+  {
+    prefix: '!',
+    getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_VOICE_CHANNELS),
+    matches: ({ type }) => type === 'voiceChannel',
+    suggest: suggestFromCurrentGuild('voiceChannel'),
+  },
+  {
+    prefix: '*',
+    getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_GUILDS),
+    matches: ({ type }) => type === 'guild',
+    suggest: (matching) => matching,
+  },
 ];
 
 const MAX_PER_TYPE = 5;
-const MAX_WITH_PREFIX = 100;
+const MAX_OF_ONE_TYPE = 100;
 
-const MAX_RECENT = 7;
-
-/** Leaves room for the mentions and unread channels under them. */
-const MAX_RECENT_WITH_OTHERS = 3;
-
-const createHeader = (text: string): QuickSwitcherHeader => ({ type: 'header', id: text, text });
-
-const getNames = (result: QuickSwitcherResult) => {
-  switch (result.type) {
-    case 'user':
-      return [result.user.nick, result.user.global_name, result.user.username];
-
-    case 'group':
-      return [result.group.name, ...result.recipients.map((user) => getDisplayName(user))];
-
-    case 'guild':
-      return [result.guild.name];
-
-    default:
-      return [result.channel.name];
-  }
-};
-
-const getResults = ({ users, groups, channels, guilds }: QuickSwitcherData): QuickSwitcherResult[] => [
+const getResults = ({ users, groups, channels, guilds, pages = [] }: QuickSwitcherData): QuickSwitcherResult[] => [
   ...users.map((entry) => ({ type: 'user' as const, id: entry.user.id, ...entry })),
   ...groups.map((entry) => ({ type: 'group' as const, id: entry.group.id, ...entry })),
-  ...guilds.map((entry) => ({ type: 'guild' as const, id: entry.guild.id, ...entry })),
   ...channels.map((entry) => ({
     type: isVocal(entry.channel.type) ? ('voiceChannel' as const) : ('textChannel' as const),
     id: entry.channel.id,
     ...entry,
   })),
+  ...guilds.map((entry) => ({ type: 'guild' as const, id: entry.guild.id, ...entry })),
+  ...pages.map((entry) => ({ type: 'page' as const, id: entry.page.id, ...entry })),
 ];
 
-const rank = (results: QuickSwitcherResult[], query: string, boosts: Record<string, number> = {}) => {
+/** The best ones first. What fits as well stays in the order it had. */
+const rank = (results: QuickSwitcherResult[], query: string, { boosts = {}, currentGuild }: QuickSwitcherData) => {
   return results
-    .map((result) => ({ result, score: scoreMatch(getNames(result), query) * (boosts[result.id] ?? 1) }))
+    .filter(({ id }) => id !== currentGuild?.id)
+    .map((result) => ({ result, score: scoreResult(result, query) * (boosts[result.id] ?? 1) }))
     .filter(({ score }) => score > 0)
     .toSorted((a, b) => b.score - a.score)
     .map(({ result }) => result);
 };
 
-const isKnownIn = (guildId: string | undefined) => (result: QuickSwitcherResult) => {
-  return result.type !== 'user' || !guildId || result.isFriend || result.guildIds?.includes(guildId);
-};
+const limitEachType = (results: QuickSwitcherResult[]) => {
+  const byType = Object.values(Object.groupBy(results, ({ type }) => type));
+  const max = byType.length > 1 ? MAX_PER_TYPE : MAX_OF_ONE_TYPE;
+  const shown = new Set(byType.flatMap((sameType) => sameType.slice(0, max)));
 
-/** For an empty search: where you just were, and where something is waiting. */
-const getSuggestions = (results: QuickSwitcherResult[], { recentIds = [], currentGuild }: QuickSwitcherData) => {
-  const recent = recentIds.flatMap((id) => results.find((result) => result.id === id) ?? []);
-  const shownIds = new Set(recent.slice(0, MAX_RECENT_WITH_OTHERS).map(({ id }) => id));
-
-  const takeWhere = (matches: (result: QuickSwitcherResult) => boolean) => {
-    const taken = results.filter((result) => !shownIds.has(result.id) && matches(result));
-
-    taken.forEach(({ id }) => shownIds.add(id));
-
-    return taken;
-  };
-
-  const mentions = takeWhere((result) => result.type !== 'guild' && (result.mentions ?? 0) > 0);
-
-  const unread = takeWhere((result) => {
-    return 'channel' in result && result.isUnread === true && result.channel.guild_id === currentGuild?.id;
-  });
-
-  const hasOthers = mentions.length + unread.length > 0;
-
-  const sections: [string, QuickSwitcherResult[]][] = [
-    ['Previous Channels', recent.slice(0, hasOthers ? MAX_RECENT_WITH_OTHERS : MAX_RECENT)],
-    ['Mentions', mentions],
-    ['Unread Channels', unread],
-  ];
-
-  return sections.flatMap(([title, rows]) => (rows.length > 0 ? [createHeader(title), ...rows] : []));
+  return results.filter((result) => shown.has(result));
 };
 
 /** Gives the rows for what's typed, the best ones first. */
@@ -112,24 +113,18 @@ export const searchQuickSwitcher = (typed: string, data: QuickSwitcherData): Qui
   const results = getResults(data);
 
   if (mode) {
-    const isInGuild = isKnownIn(mode.prefix === '@' ? data.currentGuild?.id : undefined);
-    const candidates = results.filter((result) => result.type === mode.type && isInGuild(result));
-    const found = query === '' ? candidates : rank(candidates, query, data.boosts);
+    const matching = results.filter((result) => mode.matches(result, data));
+    const found = query ? rank(matching, query, data) : mode.suggest(matching, data);
 
-    return [createHeader(mode.getTitle(data)), ...found.slice(0, MAX_WITH_PREFIX)];
+    return [createHeader(mode.getTitle(data)), ...found.slice(0, MAX_OF_ONE_TYPE)];
   }
 
   if (query === '') {
     return getSuggestions(results, data);
   }
 
-  const counts = new Map<ResultType, number>();
+  const link = data.readLink?.(query);
+  const linkResults: QuickSwitcherResult[] = link ? [{ type: 'link', id: link.url, ...link }] : [];
 
-  return rank(results, query, data.boosts).filter(({ type }) => {
-    const count = (counts.get(type) ?? 0) + 1;
-
-    counts.set(type, count);
-
-    return count <= MAX_PER_TYPE;
-  });
+  return limitEachType(rank([...linkResults, ...results], query, data));
 };

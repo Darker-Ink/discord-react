@@ -1,29 +1,33 @@
 .modal {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 80vw;
+  min-width: 800px;
   max-width: 950px;
   max-height: 80vh;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   background-color: var(--background-base-lower);
-}
-
-.header {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-16);
-  padding: var(--space-20) var(--space-40);
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .title {
   display: flex;
   align-items: center;
   gap: var(--space-20);
-  margin-bottom: var(--space-4);
+  margin: 0 0 5px;
+  padding: var(--space-20) var(--space-40) 0;
+  overflow: hidden;
+  font-size: 26px;
+  line-height: 34px;
+}
+
+.subtitle {
+  padding: 0 var(--space-40) var(--space-20);
+  border-bottom: 1px solid var(--opacity-black-8);
+  color: var(--text-default);
+  font-size: 16px;
+  line-height: 20px;
 }
 
 .group {
@@ -57,8 +61,6 @@
   background-color: var(--background-mod-muted);
 }
 
-.keys {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+.combo {
+  margin-bottom: var(--space-8);
 }

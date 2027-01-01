@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   AdvancedScrollerAuto,
   Heading,
@@ -26,9 +27,9 @@ const Group = ({ title, description, shortcuts }: ShortcutGroup) => (
         <div key={shortcut.description} className={styles.shortcut}>
           <Text variant="body-sm/normal">{shortcut.description}</Text>
 
-          <div className={styles.keys}>
+          <div>
             {shortcut.keys.map((keys) => (
-              <KeyCombo key={keys} shortcut={keys} />
+              <KeyCombo key={keys} className={styles.combo} shortcut={keys} />
             ))}
           </div>
         </div>
@@ -38,19 +39,14 @@ const Group = ({ title, description, shortcuts }: ShortcutGroup) => (
 );
 
 export const KeyboardShortcutsModal = ({ transitionState }: ModalRenderProps) => (
-  <ModalRoot transitionState={transitionState} size={ModalSize.DYNAMIC} aria-label="Keyboard shortcuts">
+  <ModalRoot transitionState={transitionState} size={ModalSize.DYNAMIC} aria-label={intl.string(t.KEYBINDS)}>
     <div className={styles.modal}>
-      <header className={styles.header}>
-        <div>
-          <Heading className={styles.title} variant="heading-xxl/medium" color="text-strong">
-            Keyboard Combos <KeyCombo shortcut="mod+/" />
-          </Heading>
+      <Heading className={styles.title} variant="heading-xxl/medium" color="text-strong">
+        {intl.string(t.KEYBIND_DESCRIPTION_MODAL_TITLE)} <KeyCombo shortcut="mod+/" />
+      </Heading>
 
-          <Text variant="body-md/normal">Master these to be the greatest Discord Discord Revolution player</Text>
-        </div>
-
-        <DanceArrows />
-      </header>
+      <div className={styles.subtitle}>{intl.string(t.KEYBIND_DESCRIPTION_MODAL_SUBTITLE)}</div>
+      <DanceArrows />
 
       <AdvancedScrollerAuto fade>
         {shortcutGroups.map((group) => (

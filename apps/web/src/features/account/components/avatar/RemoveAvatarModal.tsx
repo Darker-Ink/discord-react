@@ -1,5 +1,5 @@
-import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
-import { ProTip } from '@/shared/components/ProTip';
+import { intl, t } from '@discord-react/intl';
+import { ConfirmModal, Text, type ModalRenderProps } from 'discord-mana';
 import { getRecentAvatarUrl } from '@/features/account/lib/recentAvatars';
 import type { RecentAvatar } from '@discord-react/core';
 import styles from './RemoveAvatarModal.module.css';
@@ -25,6 +25,12 @@ export const RemoveAvatarModal = ({ userId, avatar, onRemove, ...props }: Remove
       alt={avatar.description ?? ''}
     />
 
-    <ProTip>You can hold down shift when removing an avatar to bypass this confirmation entirely.</ProTip>
+    <Text variant="body-sm/medium" color="text-feedback-positive">
+      {intl.string(t.RECENT_AVATARS_PROTIP_HEADING)}
+    </Text>
+
+    <Text variant="body-xs/normal" color="text-subtle">
+      {intl.string(t.RECENT_AVATARS_PROTIP_HOLD_SHIFT_DELETE)}
+    </Text>
   </ConfirmModal>
 );

@@ -17,3 +17,7 @@
   grid-auto-flow: column;
   gap: var(--space-8);
 }
+
+.hint {
+  padding-inline: var(--space-4);
+}

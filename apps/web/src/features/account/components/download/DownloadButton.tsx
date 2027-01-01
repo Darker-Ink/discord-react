@@ -1,10 +1,11 @@
 import { useRef } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { Button, ChevronLargeDownIcon, ChevronLargeUpIcon, Menu, MenuItem, Popout } from 'discord-mana';
 import type { Platform } from '@/features/account/lib/downloads';
 
 const open = (url: string) => window.open(url, '_blank', 'noopener');
 
-export const DownloadButton = ({ name, downloads }: Pick<Platform, 'name' | 'downloads'>) => {
+export const DownloadButton = ({ downloads }: Pick<Platform, 'downloads'>) => {
   const ref = useRef<HTMLButtonElement>(null);
   const [first, ...others] = downloads;
 
@@ -18,7 +19,7 @@ export const DownloadButton = ({ name, downloads }: Pick<Platform, 'name' | 'dow
       position="bottom"
       align="left"
       renderPopout={({ closePopout }) => (
-        <Menu navId="download-app" aria-label={`Downloads for ${name}`} onClose={closePopout}>
+        <Menu navId="download-app" aria-label={intl.string(t.OPTIONS)} onClose={closePopout}>
           {downloads.map((download) => (
             <MenuItem key={download.url} id={download.name} label={download.name} action={() => open(download.url)} />
           ))}

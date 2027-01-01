@@ -1,10 +1,16 @@
-import { useRef, type ChangeEvent, type ComponentType } from 'react';
+import { useRef, type ChangeEvent, type ComponentType, type ReactNode } from 'react';
+import clsx from 'clsx';
 import { Clickable, Text, type IconProps } from 'discord-mana';
 import styles from './ImageSourceTile.module.css';
 
 interface TileProps {
   icon: ComponentType<IconProps<'color'>>;
   label: string;
+
+  /** Behind the icon and the label. */
+  background?: ReactNode;
+
+  onHoverChange?: (isHovered: boolean) => void;
 }
 
 interface UploadTileProps extends TileProps {
@@ -22,7 +28,15 @@ interface ButtonTileProps extends TileProps {
 }
 
 /** A big button, which asks for a file when it has `onFile`. */
-export const ImageSourceTile = ({ icon: Icon, label, onClick, accept, onFile }: UploadTileProps | ButtonTileProps) => {
+export const ImageSourceTile = ({
+  icon: Icon,
+  label,
+  background,
+  onHoverChange,
+  onClick,
+  accept,
+  onFile,
+}: UploadTileProps | ButtonTileProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = ({ currentTarget: input }: ChangeEvent<HTMLInputElement>) => {
@@ -38,7 +52,13 @@ export const ImageSourceTile = ({ icon: Icon, label, onClick, accept, onFile }: 
 
   return (
     <>
-      <Clickable className={styles.tile} onClick={onClick ?? (() => inputRef.current?.click())}>
+      <Clickable
+        className={clsx(styles.tile, { [styles.plain]: !background })}
+        onMouseEnter={() => onHoverChange?.(true)}
+        onMouseLeave={() => onHoverChange?.(false)}
+        onClick={onClick ?? (() => inputRef.current?.click())}
+      >
+        {background && <div className={styles.background}>{background}</div>}
         <Icon size="md" color="currentColor" />
 
         <Text variant="body-sm/semibold" color="text-strong">

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Card, Stack, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
+import { Card, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
 import styles from './ConfirmPasswordModal.module.css';
@@ -27,25 +27,27 @@ export const ConfirmPasswordModal = ({
   const [password, setPassword] = useState('');
   const form = useFormSubmit(() => onSubmit(password), props.onClose);
 
+  const error = form.fieldErrors.password ?? form.error;
+
   return (
     <FormModalFrame {...props} form={{ ...form, error: undefined }} submitText={submitText} canSubmit={password !== ''}>
-      <Stack gap={20}>
-        {warning && (
-          <Card className={styles.warning} type={Card.Types.WARNING}>
-            <Text variant="body-md/normal" color="currentColor">
-              {warning}
-            </Text>
-          </Card>
-        )}
+      {warning && (
+        <Card className={styles.warning} type={Card.Types.WARNING}>
+          <Text variant="body-md/normal" color="currentColor">
+            {warning}
+          </Text>
+        </Card>
+      )}
 
-        <PasswordField
-          required
-          autoFocus
-          value={password}
-          error={form.fieldErrors.password ?? form.error}
-          onChange={setPassword}
-        />
-      </Stack>
+      <div className={styles.field}>
+        <PasswordField required autoFocus value={password} onChange={setPassword} />
+
+        {error && (
+          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical" role="alert">
+            {error}
+          </Text>
+        )}
+      </div>
     </FormModalFrame>
   );
 };

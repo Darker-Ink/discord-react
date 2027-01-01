@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Field, TextInput, useStableCallback } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { Button, Stack, TextInput, useStableCallback } from 'discord-mana';
 import { useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
 import { client } from '@/shared/lib/client';
-import styles from './MfaSmsForm.module.css';
 import { MfaStep } from './MfaStep';
 import type { MfaStepProps } from './types';
 
@@ -45,29 +45,28 @@ export const MfaSmsForm = ({ isReady, onAnswer, ...step }: MfaStepProps) => {
         {...step}
         subtitle={subtitle}
         action={{ text: 'Confirm', type: 'submit', disabled: !canSubmit, loading: answering.isPending }}
+        error={answering.error ?? sending.error}
       >
-        <Field label="Enter Discord Auth Code" errorMessage={answering.error ?? sending.error}>
-          <div className={styles.row}>
-            <TextInput
-              aria-label="Enter Discord Auth Code"
-              inputRef={inputRef}
-              placeholder="6-digit authentication code"
-              maxLength={10}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              value={code}
-              disabled={answering.isPending}
-              onChange={setCode}
-            />
+        <Stack direction="horizontal" gap={8} align="end">
+          <TextInput
+            label={intl.string(t.TWO_FA_ENTER_TOKEN_NO_BACKUP_LABEL)}
+            inputRef={inputRef}
+            placeholder={intl.string(t.TWO_FA_AUTH_CODE_NO_BACKUP)}
+            maxLength={10}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            value={code}
+            disabled={answering.isPending}
+            onChange={setCode}
+          />
 
-            <Button
-              variant="secondary"
-              text="Resend SMS?"
-              loading={sending.isPending}
-              onClick={() => void sending.submit()}
-            />
-          </div>
-        </Field>
+          <Button
+            variant="secondary"
+            text={intl.string(t.MFA_SMS_RESEND)}
+            loading={sending.isPending}
+            onClick={() => void sending.submit()}
+          />
+        </Stack>
       </MfaStep>
     </ModalForm>
   );

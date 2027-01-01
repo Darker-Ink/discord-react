@@ -1,7 +1,7 @@
 import { MobilePhoneIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
-import { IconTile } from '@/features/account/components/security/IconTile';
 import type { AccountUser } from '@/features/account/lib/types';
 import styles from './EditPhoneModal.module.css';
+import { IconTile } from './IconTile';
 
 export interface EditPhoneModalProps extends ModalRenderProps {
   user: AccountUser;

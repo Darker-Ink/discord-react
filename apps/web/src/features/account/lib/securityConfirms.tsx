@@ -10,7 +10,11 @@ export const continueWithoutBackup = defineConfirm(
   ({ warning, onConfirm }: { warning: string; onConfirm: () => void }) => ({
     title: 'Continue without Backup',
     confirmText: "I'm sure",
-    children: <Text variant="body-md/normal">{warning}</Text>,
+    children: (
+      <Text variant="body-md/normal" color="text-subtle">
+        {warning}
+      </Text>
+    ),
     onConfirm,
   }),
 );

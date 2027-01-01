@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useResend } from '@/features/account/hooks/useResend';
-import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { EMAIL_PICTURE } from '@/features/account/lib/artwork';
 
 export interface EmailCodeModalProps extends ModalRenderProps {
   title?: string;
@@ -36,11 +36,10 @@ export const EmailCodeModal = ({
     <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
-      graphic={EMAIL_ARTWORK}
+      graphic={EMAIL_PICTURE}
       title={title}
       subtitle="Check your email: we sent you a verification code. Enter it here to verify you’re really you."
       submitText={submitText}
-      canSubmit={code.trim() !== ''}
     >
       <Stack gap={8}>
         <TextInput

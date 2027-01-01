@@ -18,8 +18,6 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
   const status = useUsernameCheck(username, user.username);
   const form = useFormSubmit(() => client.account.updateAccount({ username, password }), props.onClose);
 
-  const canSubmit = username !== '' && password !== '' && status?.isAvailable !== false;
-
   return (
     <FormModalFrame
       {...props}
@@ -27,7 +25,6 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
       title="Change your username"
       subtitle="Enter a new username and your existing password."
       submitText="Done"
-      canSubmit={canSubmit}
     >
       <Stack gap={16}>
         <TextInput
@@ -39,7 +36,7 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
           value={username}
           helperText={USERNAME_HINT}
           successMessage={status?.isAvailable ? status.message : undefined}
-          error={form.fieldErrors.username ?? (status?.isAvailable === false ? status.message : undefined)}
+          error={status?.isAvailable === false ? status.message : form.fieldErrors.username}
           onChange={setUsername}
         />
 

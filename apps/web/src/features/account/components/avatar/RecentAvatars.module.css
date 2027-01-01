@@ -1,17 +1,41 @@
-.description {
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.slots,
+.avatars {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.slots {
   margin-top: var(--space-4);
 }
 
-.avatars {
+.emptySlots {
   display: flex;
   gap: var(--space-12);
-  margin-top: var(--space-16);
 }
 
 .empty {
-  box-sizing: border-box;
   width: 56px;
   height: 56px;
-  border: 2px dashed var(--border-normal);
   border-radius: var(--radius-round);
+  background-color: var(--background-mod-normal);
+  mask: url('../../assets/empty-avatar.svg');
+}
+
+.error {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-4);
 }

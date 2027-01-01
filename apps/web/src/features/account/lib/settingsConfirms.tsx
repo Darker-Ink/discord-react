@@ -1,4 +1,6 @@
+import { intl, t } from '@discord-react/intl';
 import { defineConfirm } from '@/features/modals';
+import styles from './settingsConfirms.module.css';
 
 /** What the setting does is up to whoever opens these. */
 interface ConfirmProps {
@@ -12,10 +14,8 @@ export const changeHardwareAcceleration = defineConfirm(
       'Enabling hardware acceleration setting will improve system performance. Changing this setting will relaunch Discord.'
     ) : (
       <>
-        Disabling hardware acceleration setting will degrade system performance.
-        <br />
-        <br />
-        Are you sure you want to do this?
+        <p className={styles.paragraph}>Disabling hardware acceleration setting will degrade system performance.</p>
+        <p className={styles.paragraph}>Are you sure you want to do this?</p>
       </>
     ),
     confirmText: 'Change & Restart',
@@ -25,13 +25,7 @@ export const changeHardwareAcceleration = defineConfirm(
 
 export const changeDebugLogging = defineConfirm(({ onConfirm }: ConfirmProps) => ({
   title: 'Change Debug Logging',
-  subtitle: (
-    <>
-      Changing debug logging will quit and re-launch Discord.
-      <br />
-      Are you sure you want to do this?
-    </>
-  ),
+  subtitle: intl.string(t.SET_DEBUG_LOGGING_BODY),
   confirmText: 'Okay',
   onConfirm,
 }));
@@ -51,45 +45,6 @@ export const systemScreenPicker = defineConfirm(({ onConfirm }: ConfirmProps) =>
   confirmText: 'Okay',
   variant: 'primary',
   onConfirm,
-}));
-
-/** Browsers only pass on keys while their tab has the focus. */
-export const limitedPushToTalk = defineConfirm(({ onDownload }: { onDownload: () => unknown }) => ({
-  title: 'Hey, just a quick heads up',
-  subtitle:
-    'Push to Talk (Limited) will only work when this browser tab has focus. Download the desktop application to get system-wide Push to Talk.',
-  confirmText: 'Download',
-  cancelText: 'Okay',
-  variant: 'primary',
-  onConfirm: onDownload,
-}));
-
-/** Confirming only changes direct messages from new servers. Cancelling changes the existing ones too. */
-interface PrivacyDefaultProps {
-  onNewServersOnly: () => unknown;
-  onAllServers: () => unknown;
-}
-
-export const directMessagesDefault = defineConfirm(({ onNewServersOnly, onAllServers }: PrivacyDefaultProps) => ({
-  title: 'Server Privacy',
-  subtitle:
-    "Do you want to also apply this change to all your existing servers? You can also disable direct messages on individual servers by visiting that server's settings page.",
-  confirmText: 'No',
-  cancelText: 'Yes',
-  variant: 'primary',
-  onConfirm: onNewServersOnly,
-  onCancel: onAllServers,
-}));
-
-export const messageRequestsDefault = defineConfirm(({ onNewServersOnly, onAllServers }: PrivacyDefaultProps) => ({
-  title: 'Message Requests',
-  subtitle:
-    "Do you want to also apply this change to all your existing servers? You can also disable messages requests on individual servers by visiting that server's settings page.",
-  confirmText: 'No',
-  cancelText: 'Yes',
-  variant: 'primary',
-  onConfirm: onNewServersOnly,
-  onCancel: onAllServers,
 }));
 
 export const reconnectForPersistentCodes = defineConfirm(

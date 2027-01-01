@@ -13,15 +13,21 @@ export const DownloadAppsModal = (props: ModalRenderProps) => {
 
   const renderPlatforms = (platforms: Platform[]) => (
     <ul className={styles.platforms}>
-      {platforms.map(({ id, name, icon: Icon, downloads }) => (
+      {platforms.map(({ id, name, downloads }) => (
         <li
           key={id}
           className={clsx(styles.platform, { [styles.active]: id === activeId })}
           onMouseEnter={() => setActiveId(id)}
         >
-          <Icon className={styles.icon} size="custom" color="currentColor" />
-          <Heading variant="heading-lg/semibold">{name}</Heading>
-          <DownloadButton name={name} downloads={downloads} />
+          <div className={clsx(styles.icon, styles[id])} />
+
+          <div>
+            <Heading className={styles.name} variant="heading-lg/semibold">
+              {name}
+            </Heading>
+
+            <DownloadButton downloads={downloads} />
+          </div>
         </li>
       ))}
     </ul>

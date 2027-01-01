@@ -1,0 +1,53 @@
+.header {
+  overflow: visible;
+  padding: var(--space-16) var(--space-16) 0;
+}
+
+.artwork {
+  position: absolute;
+  width: 88px;
+  height: 80px;
+}
+
+.title {
+  margin-top: 95px;
+  margin-bottom: var(--space-8);
+}
+
+.subtitle {
+  margin-bottom: var(--space-16);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: var(--space-4);
+  box-sizing: content-box;
+}
+
+.form {
+  padding-bottom: var(--space-16);
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sentArtwork {
+  width: 104px;
+  height: 80px;
+  margin-block: var(--space-16);
+}
+
+.sentTitle {
+  margin-bottom: var(--space-12);
+  text-align: center;
+}
+
+.sentHint {
+  margin-bottom: var(--space-20);
+  text-align: center;
+}

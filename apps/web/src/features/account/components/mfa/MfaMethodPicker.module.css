@@ -1,15 +1,10 @@
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
 .method {
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
   height: 52px;
+  margin-bottom: var(--space-8);
   padding-inline: var(--space-16);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);

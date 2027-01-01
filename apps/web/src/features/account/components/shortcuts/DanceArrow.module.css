@@ -1,0 +1,37 @@
+/* Each picture has three frames below each other: off, halfway and lit. */
+.arrow {
+  width: 50px;
+  height: 50px;
+  margin: var(--space-4);
+}
+
+.lit {
+  background-position: 0 -100px;
+  animation: dance-arrow 200ms steps(2);
+}
+
+.left {
+  background-image: url('../../assets/dance-arrows/left.svg');
+}
+
+.down {
+  background-image: url('../../assets/dance-arrows/down.svg');
+}
+
+.up {
+  background-image: url('../../assets/dance-arrows/up.svg');
+}
+
+.right {
+  background-image: url('../../assets/dance-arrows/right.svg');
+}
+
+@keyframes dance-arrow {
+  from {
+    background-position: 0 -50px;
+  }
+
+  to {
+    background-position: 0 -150px;
+  }
+}

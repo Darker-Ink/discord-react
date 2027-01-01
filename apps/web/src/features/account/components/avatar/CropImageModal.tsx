@@ -1,6 +1,8 @@
+import { intl, t } from '@discord-react/intl';
 import { Modal, TextButton, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { ImageCropper, useImageCrop, type CropShapeName } from '@/shared/components/ImageCropper';
+import styles from './CropImageModal.module.css';
 
 export interface CropImageModalProps extends ModalRenderProps {
   file: File;
@@ -32,7 +34,13 @@ export const CropImageModal = ({ file, shape, onCrop, ...props }: CropImageModal
         },
       ]}
     >
-      <ImageCropper crop={crop} disabled={isPending} aria-label={`Image editor, ${file.name}`} />
+      <div className={styles.content}>
+        <ImageCropper
+          crop={crop}
+          disabled={isPending}
+          aria-label={intl.formatToPlainString(t.IMAGE_CROP_CONTROLS_GROUP_LABEL, { filename: file.name })}
+        />
+      </div>
     </Modal>
   );
 };

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, type ModalProps, type ModalRenderProps } from 'discord-mana';
+import { InlineNotice, Modal, type InlineNoticeProps, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { MAX_ACCOUNTS, type SavedAccount } from '@/features/account/lib/savedAccounts';
 import { AccountCard } from './AccountCard';
@@ -26,7 +26,7 @@ export const AccountSwitcherModal = ({
   ...props
 }: AccountSwitcherModalProps) => {
   const [accounts, setAccounts] = useState(initialAccounts);
-  const [notice, setNotice] = useState<ModalProps['notice']>();
+  const [notice, setNotice] = useState<Pick<InlineNoticeProps, 'type' | 'message' | 'role'>>();
 
   const logIn = () => {
     props.onClose();
@@ -67,9 +67,14 @@ export const AccountSwitcherModal = ({
       {...props}
       title="Manage Accounts"
       subtitle="Switch accounts, sign in, sign out, go wild."
-      notice={notice}
       actions={[{ text: 'Add an account', variant: 'secondary', onClick: addAccount }]}
     >
+      {notice && (
+        <div className={styles.notice}>
+          <InlineNotice {...notice} />
+        </div>
+      )}
+
       <ul className={styles.list}>
         {accounts.map((account) => (
           <AccountCard

@@ -1,14 +1,7 @@
-import { Avatar, GuildIcon, getDefaultAvatarURL } from 'discord-mana';
-import { getGroupIconURL } from '@/shared/lib/cdn';
-import { ChannelIcon } from '@/shared/components/ChannelIcon';
-import { getDisplayName, getUserTag } from '@/shared/lib/names';
-import type {
-  GroupEntry,
-  QuickSwitcherResult,
-  QuickSwitcherRow as Row,
-} from '@/features/account/lib/quickSwitcher/types';
+import type { QuickSwitcherRow as Row } from '@/features/account/lib/quickSwitcher/types';
+import { getRowLabel } from '@/features/account/lib/quickSwitcher/rowLabels';
 import styles from './QuickSwitcherRow.module.css';
-import { RowContent } from './RowContent';
+import { ResultContent } from './ResultContent';
 
 interface QuickSwitcherRowProps {
   id: string;
@@ -17,55 +10,6 @@ interface QuickSwitcherRowProps {
   onHover: () => void;
   onClick: () => void;
 }
-
-const getGroupIcon = ({ group, recipients }: GroupEntry) => {
-  return getGroupIconURL(group, 40) ?? (recipients[0] && getDefaultAvatarURL(recipients[0], 20));
-};
-
-const renderContent = (result: QuickSwitcherResult) => {
-  switch (result.type) {
-    case 'user':
-      return (
-        <RowContent
-          icon={<Avatar src={getDefaultAvatarURL(result.user, 20)} size="SIZE_20" status={result.status} aria-hidden />}
-          name={getDisplayName(result.user)}
-          username={getUserTag(result.user)}
-          mentions={result.mentions}
-        />
-      );
-
-    case 'group':
-      return (
-        <RowContent
-          icon={<Avatar src={getGroupIcon(result)} size="SIZE_20" aria-hidden />}
-          name={result.group.name}
-          mentions={result.mentions}
-        />
-      );
-
-    case 'guild':
-      return (
-        <RowContent
-          icon={<GuildIcon guild={result.guild} size="Mini" className={styles.guildIcon} tabIndex={-1} />}
-          name={result.guild.name}
-          note="Server"
-          isUnread={result.isUnread}
-        />
-      );
-
-    default:
-      return (
-        <RowContent
-          icon={<ChannelIcon channel={result.channel} size="xs" />}
-          name={result.channel.name ?? ''}
-          note={result.categoryName}
-          trailing={result.guildName}
-          mentions={result.mentions}
-          isUnread={result.isUnread}
-        />
-      );
-  }
-};
 
 export const QuickSwitcherRow = ({ id, row, isSelected, onHover, onClick }: QuickSwitcherRowProps) => {
   if (row.type === 'header') {
@@ -81,11 +25,12 @@ export const QuickSwitcherRow = ({ id, row, isSelected, onHover, onClick }: Quic
       id={id}
       className={styles.row}
       role="option"
+      aria-label={getRowLabel(row)}
       aria-selected={isSelected}
       onMouseMove={onHover}
       onClick={onClick}
     >
-      {renderContent(row)}
+      <ResultContent result={row} />
     </div>
   );
 };

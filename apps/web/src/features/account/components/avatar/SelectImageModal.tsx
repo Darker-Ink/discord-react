@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { GifIcon, ImagePlusIcon, InlineNotice, Modal, Text, type ModalRenderProps } from 'discord-mana';
+import { ImagePlusIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import type { CropShapeName } from '@/shared/components/ImageCropper';
-import { checkFile } from '@/shared/components/FileDropField/checkFile';
-import { cropImage } from '@/features/account/lib/imageModals';
+import { readImage } from '@/shared/components/ImageUpload/readImage';
+import { cropImage, fileTooBig } from '@/features/account/lib/imageModals';
 import type { RecentAvatar } from '@discord-react/core';
+import { GifTile } from './GifTile';
 import { ImageSourceTile } from './ImageSourceTile';
 import { RecentAvatars } from './RecentAvatars';
 import styles from './SelectImageModal.module.css';
 
-const EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
+const IMAGE_TYPES = '.jpg,.jpeg,.jfif,.png,.gif,.webp,.avif';
 
 export interface SelectImageModalProps extends ModalRenderProps {
   shape: CropShapeName;
@@ -44,11 +44,7 @@ export const SelectImageModal = ({
   recentAvatars,
   ...props
 }: SelectImageModalProps) => {
-  const [error, setError] = useState<string>();
-
   const crop = (file: File) => {
-    setError(undefined);
-
     void cropImage.open({
       file,
       shape,
@@ -61,12 +57,10 @@ export const SelectImageModal = ({
   };
 
   const checkUpload = async (upload: File) => {
-    const result = await checkFile(upload, { extensions: EXTENSIONS, maxSize });
-
-    if ('error' in result) {
-      setError(result.error);
-    } else {
-      crop(result.file);
+    if (maxSize && upload.size > maxSize) {
+      await fileTooBig.open({ maxSize });
+    } else if (await readImage(upload)) {
+      crop(upload);
     }
   };
 
@@ -81,28 +75,26 @@ export const SelectImageModal = ({
   return (
     <Modal {...props} size="md" title={title}>
       <div className={styles.content}>
-        {error && <InlineNotice type="critical" role="alert" message={error} />}
-
         <div className={styles.sources}>
           <div className={styles.tiles}>
             <ImageSourceTile
               icon={ImagePlusIcon}
               label={uploadText}
-              accept={EXTENSIONS.map((extension) => `.${extension}`).join()}
+              accept={IMAGE_TYPES}
               onFile={(file) => void checkUpload(file)}
             />
 
-            {pickGif && <ImageSourceTile icon={GifIcon} label="Choose GIF" onClick={() => void chooseGif()} />}
+            {pickGif && <GifTile onClick={() => void chooseGif()} />}
           </div>
 
           {hint && (
-            <Text variant="body-sm/normal" color="text-muted">
+            <Text className={styles.hint} variant="body-sm/normal" color="text-muted">
               {hint}
             </Text>
           )}
         </div>
 
-        {recentAvatars && <RecentAvatars {...recentAvatars} onSelect={crop} onError={setError} />}
+        {recentAvatars && <RecentAvatars {...recentAvatars} onSelect={crop} />}
       </div>
     </Modal>
   );

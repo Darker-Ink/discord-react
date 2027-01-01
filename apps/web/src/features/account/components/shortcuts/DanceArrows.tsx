@@ -1,38 +1,50 @@
 import { useEffect, useState } from 'react';
-import clsx from 'clsx';
-import { ArrowLargeDownIcon, ArrowLargeLeftIcon, ArrowLargeRightIcon, ArrowLargeUpIcon } from 'discord-mana';
+import { DanceArrow, type Direction } from './DanceArrow';
 import styles from './DanceArrows.module.css';
 
-const ARROWS = [
-  { key: 'ArrowLeft', Icon: ArrowLargeLeftIcon, color: styles.left },
-  { key: 'ArrowDown', Icon: ArrowLargeDownIcon, color: styles.down },
-  { key: 'ArrowUp', Icon: ArrowLargeUpIcon, color: styles.up },
-  { key: 'ArrowRight', Icon: ArrowLargeRightIcon, color: styles.right },
-];
+const DIRECTIONS: Direction[] = ['left', 'down', 'up', 'right'];
+
+const KEYS: Record<string, Direction> = {
+  ArrowLeft: 'left',
+  ArrowDown: 'down',
+  ArrowUp: 'up',
+  ArrowRight: 'right',
+};
 
 /** Just for fun: they light up when you press the arrow keys, like on a dance mat. */
 export const DanceArrows = () => {
-  const [pressedKeys, setPressedKeys] = useState<string[]>([]);
+  const [pressed, setPressed] = useState<Direction[]>([]);
 
   useEffect(() => {
-    const press = ({ key }: KeyboardEvent) => setPressedKeys((keys) => (keys.includes(key) ? keys : [...keys, key]));
-    const release = ({ key }: KeyboardEvent) => setPressedKeys((keys) => keys.filter((other) => other !== key));
+    const handleKey = (event: KeyboardEvent) => {
+      const direction = KEYS[event.key];
 
-    window.addEventListener('keydown', press);
-    window.addEventListener('keyup', release);
+      if (!direction) {
+        return;
+      }
+
+      event.preventDefault();
+
+      setPressed((directions) => {
+        const others = directions.filter((other) => other !== direction);
+
+        return event.type === 'keydown' ? [...others, direction] : others;
+      });
+    };
+
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('keyup', handleKey);
 
     return () => {
-      window.removeEventListener('keydown', press);
-      window.removeEventListener('keyup', release);
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('keyup', handleKey);
     };
   }, []);
 
   return (
-    <div className={styles.arrows} aria-hidden>
-      {ARROWS.map(({ key, Icon, color }) => (
-        <span key={key} className={clsx(styles.arrow, color, { [styles.pressed]: pressedKeys.includes(key) })}>
-          <Icon size="custom" width={36} height={36} color="currentColor" />
-        </span>
+    <div className={styles.arrows}>
+      {DIRECTIONS.map((direction) => (
+        <DanceArrow key={direction} direction={direction} isPressed={pressed.includes(direction)} />
       ))}
     </div>
   );

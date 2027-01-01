@@ -1,0 +1,123 @@
+import { defineMessages } from '@discord/intl';
+
+export const meta = { translationsPath: './account' };
+
+export default defineMessages({
+  CHANGELOG_CONTENT_LABEL: 'Changelog content',
+  CHANGE_EMAIL_SHORT: 'Change Email',
+  CLAIM_ACCOUNT: 'Claim Account',
+  CLAIM_ACCOUNT_BODY_2: 'Claim your account by entering an email and password.',
+  CLAIM_ACCOUNT_EMAIL_TO: "Thanks! We've sent a confirmation link to: **{email}**",
+  CLAIM_ACCOUNT_GET_APP: 'Get the Desktop App',
+  CLAIM_ACCOUNT_PROMOTE_APP_2021_04:
+    'Now that you have an account, download the Discord desktop app for better performance and more features!',
+  CUSTOM_THEME_SHARE_TO_HEADING: 'Share custom theme',
+  DOWNLOAD: 'Download',
+  EMAIL_CHANGE_REASONING_DISCORD_NEVER_ASKS_FOR_EMAIL_CHANGE:
+    'Discord will never ask you to change your email - report anyone who asks you to do this.',
+  EMAIL_CHANGE_REASONING_IMPERSONATION_EDUCATION:
+    'This sounds very similar to common scams going around! Changing your email address can give someone else access to your account - [learn more about trending scams here]({hcArticle}).',
+  ENTER_EMAIL_BODY: 'In order to verify your email address, you must first enter an email address.',
+  FINISH_SIGNING_UP: 'Finish signing up',
+  FOLLOW_US_FOR_MORE_UPDATES: 'Follow us for more updates!',
+  FORM_LABEL_NEWS_CHANNEL: 'Announcement Channel',
+  FORM_LABEL_NEW_PASSWORD_MISMATCH: 'Passwords do not match!',
+  FORUM_CHANNEL: 'Forum Channel',
+  KEYBINDS: 'Keybinds',
+  KEYBIND_DESCRIPTION_MODAL_SUBTITLE: 'Master these to be the greatest Discord Discord Revolution player',
+  KEYBIND_DESCRIPTION_MODAL_TITLE: 'Keyboard Combos',
+  KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_TITLE: 'Hey there $[](tab) friend',
+  MEDIA_CHANNEL: 'Media Channel',
+  MESSAGE_FORWARD_MESSAGE_PLACEHOLDER: 'Add an optional message...',
+  MESSAGE_REQUESTS_SETTING_GENERAL_MODAL_DESCRIPTION:
+    "Do you want to also apply this change to all your existing servers? You can also disable messages requests on individual servers by visiting that servers setting's page.",
+  MESSAGE_REQUESTS_SETTING_GENERAL_MODAL_HEADER: 'Message Requests',
+  MORE_OPTIONS: 'More Options',
+  NO_TEXT: 'No',
+  OPTIONS: 'Options',
+  PASSKEY_SETUP_CTA_DESCRIPTION:
+    'Skip passwords entirely. Sign in with your face, fingerprint, device PIN, or password manager for the ultimate convenience and security.',
+  PASSWORD_REQUIREMENTS_EMPTY: 'Your new password cannot be empty.',
+  PRIVATE_THREAD: 'Private Thread',
+  QUICKSWITCHER_DRAFTS: 'Drafts',
+  QUICKSWITCHER_EMPTY_CTA: 'Learn more about Quick Switcher',
+  QUICKSWITCHER_EMPTY_TEXT: 'Can’t seem to find what you’re looking for?',
+  QUICKSWITCHER_LAST_CHANNEL: 'Previous Channels',
+  QUICKSWITCHER_LINK_INVITE: 'Open invite',
+  QUICKSWITCHER_MENTIONS: 'Mentions',
+  QUICKSWITCHER_PROTIP_GUILDS: 'Servers',
+  QUICKSWITCHER_PROTIP_TEXT_CHANNELS: 'Text Channels',
+  QUICKSWITCHER_PROTIP_USERNAMES: 'Usernames',
+  QUICKSWITCHER_PROTIP_VOICE_CHANNELS: 'Voice Channels',
+  QUICKSWITCHER_PROTIP_WITH_GAME_PROFILES:
+    'Start searches with $[](userSymbolHook) $[](textChannelSymbolHook) $[](voiceChannelSymbolHook) $[](guildSymbolHook) $[](gameProfileSymbolHook) to narrow results. [Learn more]({helpdeskArticle})',
+  QUICKSWITCHER_QUERYMODE_GUILDS: 'Searching Servers',
+  QUICKSWITCHER_QUERYMODE_TEXT_CHANNELS: 'Searching Text Channels',
+  QUICKSWITCHER_QUERYMODE_USERS: 'Searching All Users',
+  QUICKSWITCHER_QUERYMODE_USERS_IN_GUILD: 'Search friends and users in: {name}',
+  QUICKSWITCHER_QUERYMODE_VOICE_CHANNELS: 'Searching Voice Channels',
+  QUICKSWITCHER_UNREAD_CHANNELS: 'Unread Channels',
+  QUICK_SWITCHER_RESULTS_CHANNEL_LABEL: '{name}, {type}, {guild}',
+  QUICK_SWITCHER_RESULTS_GROUP_DM_UNREAD_LABEL:
+    '{name}, Group Message {mentions, plural, =0 {} one {, # unread message} other {, # unread messages}}',
+  QUICK_SWITCHER_RESULTS_GUILD_LABEL: '{name}, Server',
+  QUICK_SWITCHER_RESULTS_LABEL: 'Results',
+  QUICK_SWITCHER_RESULTS_USER_UNREAD_LABEL:
+    '{name}, User, {id} {mentions, plural, =0 {} one {, # unread message} other {, # unread messages}}',
+  RECENT_AVATARS: 'Recent Avatars',
+  RECENT_AVATARS_DELETE_A11Y_ANNOUNCEMENT: 'Avatar removed',
+  RECENT_AVATARS_DELETE_BUTTON_ARIA_LABEL: 'Remove avatar {orderNumber}: {description}',
+  RECENT_AVATARS_DELETE_ERROR: 'Removing the avatar failed. Please try again later.',
+  RECENT_AVATARS_DESCRIPTION:
+    '{recentAvatarsLimit, plural, one {Access your most recent avatar upload.} other {Access your # most recent avatar uploads.}}',
+  RECENT_AVATARS_EMPTY_A11Y_HINT: 'You have no recent avatars.',
+  RECENT_AVATARS_LIST_ARIA_LABEL: 'Your recent avatars',
+  RECENT_AVATARS_PROTIP_HEADING: 'Protip:',
+  RECENT_AVATARS_PROTIP_HOLD_SHIFT_DELETE:
+    'You can hold down shift when removing an avatar to bypass this confirmation entirely.',
+  RECENT_AVATARS_REMAINING_A11Y_HINT: 'You have room for {numberOfEmptyAvatarSlots} more avatars.',
+  RECENT_AVATAR_BUTTON_ARIA_LABEL: 'Select avatar {orderNumber}: {description}',
+  RESEND_EMAIL_SHORT: 'Resend Email',
+  SEARCH_NO_RESULTS: 'We searched far and wide. Unfortunately, no results were found.',
+  SELECT_IMAGE_MODAL_CHOOSE_GIF: 'Choose GIF',
+  SERVER: 'Server',
+  SET_DEBUG_LOGGING_BODY: 'Changing debug logging will quit and re-launch Discord.\nAre you sure you want to do this?',
+  STAGE_CHANNEL: 'Stage Channel',
+  SWITCH_ACCOUNTS_MANAGE_ACCOUNT: 'Manage account',
+  SWITCH_ACCOUNTS_REMOVE_ACCOUNT: 'Log out',
+  TEXT_CHANNEL: 'Text Channel',
+  TWO_FA_ACTIVATE: 'Activate',
+  TWO_FA_BACKUP_CODES_WARNING:
+    'Without your backup codes, you are at risk of **losing your account permanently** if you lose access to your authenticator! Save these somewhere safe on and off your device to reduce the risk of losing your account!',
+  TWO_FA_BACKUP_CODES_WEBAUTHN_WARNING:
+    'Without your backup codes, you are at risk of **losing your account permanently** if you lose access to your security key! Save these somewhere safe on and off your device to reduce the risk of losing your account!',
+  TWO_FA_CONFIRM_BODY:
+    "Are you sure you don't want to enable SMS authentication or download your backup codes? Without them, you are at risk of losing your account permanently if you lose access to your authenticator app!",
+  TWO_FA_CONFIRM_VIEW_BACKUP_CODES_BODY:
+    'As an added security measure, please enter the key we just sent to your email address. You should see it in a minute or two.',
+  TWO_FA_CONFIRM_VIEW_RESEND_EMAIL_PROMPT: "Don't see an email? Resend it.",
+  TWO_FA_CONFIRM_VIEW_RESEND_EMAIL_SUCCESS: 'Verification email resent, please check your email.',
+  TWO_FA_CONFIRM_WEBAUTHN_BODY:
+    "Are you sure you don't want to download your backup codes? Without them, you are at risk of losing your account permanently if you lose access to your security key!",
+  TWO_FA_DOWNLOAD_APP_LABEL: 'Download an authenticator app',
+  TWO_FA_SUCCESS_HEADER_MOBILE: '2FA is activated! 🎉',
+  TWO_FA_SUCCESS_WEABAUTHN_HEADER_MOBILE: 'Security key activated! 🎉',
+  TWO_FA_WEBAUTHN_NAME: 'Name your security key',
+  TWO_FA_WEBAUTHN_NAME_INSTRUCTIONS: 'Choose a name for your new key',
+  UPLOAD_AREA_TOO_LARGE_HELP: 'Max file size is {maxSize} please.',
+  UPLOAD_AREA_TOO_LARGE_TITLE: 'Your files are too powerful',
+  USER_DM_SETTINGS_DESCRIPTION:
+    "Do you want to also apply this change to all your existing servers? You can also disable direct messages on individual servers by visiting that server's settings page.",
+  USER_DM_SETTINGS_TITLE: 'Server Privacy',
+  USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_COMPLETE_DESCRIPTION: 'To finish, we sent a verification email to: **{email}**',
+  USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_SEND_DESCRIPTION_NO_LINK:
+    'We’ll need to verify your old email address, **{oldEmail}**, in order to change it.\n\nLost access to your email? Please contact your email provider to regain access.',
+  USER_SETTINGS_AVATAR: 'Avatar',
+  VERIFICATION_PHONE_TITLE: 'Verify Your Number',
+  VERIFY_ACCOUNT: 'Verify Account',
+  VERIFY_BY_EMAIL: 'Verify by Email',
+  VOICE_CHANNEL: 'Voice Channel',
+  WHATS_NEW: "What's New",
+  YES_TEXT: 'Yes',
+  _TWO_FA_LOGIN_LABEL: 'Log in with your code',
+});

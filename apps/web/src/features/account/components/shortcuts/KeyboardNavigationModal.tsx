@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   Button,
   Heading,
@@ -12,16 +13,20 @@ import { ExternalLink } from '@/shared/components/ExternalLink';
 import { KEYBOARD_NAVIGATION_ARTICLE } from '@/features/account/lib/helpArticles';
 import styles from './KeyboardNavigationModal.module.css';
 
+const TITLE_ID = 'keyboard-navigation-title';
+
 const TIPS = [
   { keys: 'mod+/', text: 'List of keyboard shortcuts' },
   { keys: 'mod+k', text: 'Open the Quick Switcher—it’s the fastest way to move around!' },
 ];
 
 export const KeyboardNavigationModal = ({ transitionState, onClose }: ModalRenderProps) => (
-  <ModalRoot transitionState={transitionState} role="alertdialog" aria-label="Keyboard navigation">
+  <ModalRoot transitionState={transitionState} role="alertdialog" aria-labelledby={TITLE_ID}>
     <ModalContent className={styles.content}>
-      <Heading className={styles.title} variant="heading-xl/semibold">
-        Hey there <KeyCombo shortcut="tab" /> friend
+      <Heading id={TITLE_ID} className={styles.title} variant="heading-xl/semibold">
+        {intl.format(t.KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_TITLE, {
+          tab: (_content, key) => <KeyCombo key={key} className={styles.key} shortcut="tab" />,
+        })}
       </Heading>
 
       <Text variant="body-md/normal">
@@ -31,7 +36,7 @@ export const KeyboardNavigationModal = ({ transitionState, onClose }: ModalRende
 
       <ul className={styles.tips}>
         {TIPS.map(({ keys, text }) => (
-          <li key={keys} className={styles.tip}>
+          <li key={keys}>
             <KeyCombo shortcut={keys} />
             <Text variant="body-md/normal">{text}</Text>
           </li>

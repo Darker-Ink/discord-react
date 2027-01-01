@@ -1,8 +1,0 @@
-.row {
-  display: flex;
-  gap: var(--space-8);
-}
-
-.row > :first-child {
-  flex: 1;
-}

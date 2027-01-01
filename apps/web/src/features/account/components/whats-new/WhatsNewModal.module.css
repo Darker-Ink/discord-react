@@ -1,3 +1,7 @@
+.content {
+  padding-bottom: var(--space-20);
+}
+
 .media {
   display: block;
   width: 100%;
@@ -5,16 +9,24 @@
 }
 
 .title {
+  text-transform: uppercase;
+}
+
+.added,
+.fixed,
+.improved,
+.progress {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   margin-top: var(--space-24);
-  color: var(--text-strong);
-  text-transform: uppercase;
 }
 
 /* A line for the rest of the width. */
-.title::after {
+.added::after,
+.fixed::after,
+.improved::after,
+.progress::after {
   flex: 1;
   height: 1px;
   background-color: currentColor;
@@ -39,5 +51,17 @@
 }
 
 .text {
-  margin-top: var(--space-8);
+  margin: var(--space-8) 0;
+  color: var(--text-default);
+}
+
+.text ul,
+.text ol {
+  margin: var(--space-4) 0 var(--space-4) var(--space-20);
+  padding: 0;
+  list-style: disc;
+}
+
+.text li {
+  margin-bottom: var(--space-16);
 }

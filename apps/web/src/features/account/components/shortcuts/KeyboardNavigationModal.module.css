@@ -3,26 +3,24 @@
 }
 
 .title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-8);
   margin-bottom: var(--space-8);
+  text-align: center;
+}
+
+.key {
+  display: inline-block;
+  margin: 0 var(--space-4);
+  transform: translateY(-4px);
 }
 
 .tips {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  margin-block: var(--space-16);
+  margin: var(--space-16) 0;
   padding: var(--space-16);
   border-radius: var(--radius-sm);
   background-color: var(--background-mod-normal);
 }
 
-.tip {
+.tips > li {
   display: grid;
   grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: var(--space-8);
 }

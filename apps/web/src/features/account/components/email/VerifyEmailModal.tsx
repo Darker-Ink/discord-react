@@ -1,36 +1,105 @@
-import { useState } from 'react';
-import { ExpressiveModal, InlineNotice, type ModalRenderProps } from 'discord-mana';
-import { useSubmit } from '@/features/modals';
+import { useEffect, useRef, useState } from 'react';
+import { intl, t } from '@discord-react/intl';
+import { ExpressiveModal, showToast, Stack, TextInput, type ModalRenderProps } from 'discord-mana';
+import { errorMessage, FormModalFrame, getFieldErrors, useFormSubmit } from '@/features/modals';
+import { PasswordField } from '@/features/account/components/PasswordField';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 import { client } from '@/shared/lib/client';
 
-export interface VerifyEmailModalProps extends ModalRenderProps {
-  email?: string | null;
+/** How long the message that it was sent again stays. */
+const CLOSE_DELAY = 3000;
 
-  /** Opens the modal to change it. */
-  onChangeEmail: () => void;
+export interface VerifyEmailModalProps extends ModalRenderProps {
+  /** Without one it asks for it first. */
+  email?: string | null;
 }
 
 /** For someone whose email isn't verified yet. */
-export const VerifyEmailModal = ({ email, onChangeEmail, ...props }: VerifyEmailModalProps) => {
+export const VerifyEmailModal = ({ email: initialEmail, ...props }: VerifyEmailModalProps) => {
+  const [email, setEmail] = useState(initialEmail);
+  const [isChanging, setIsChanging] = useState(!initialEmail);
   const [isResent, setIsResent] = useState(false);
+  const [newEmail, setNewEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const closeTimer = useRef<number>(undefined);
 
-  const {
-    submit: resend,
-    isPending,
-    error,
-  } = useSubmit(client.account.resendVerificationEmail, () => setIsResent(true));
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
-  const changeEmail = () => {
-    props.onClose();
-    onChangeEmail();
+  const resend = async () => {
+    if (!isResent) {
+      setIsResent(true);
+      closeTimer.current = window.setTimeout(props.onClose, CLOSE_DELAY);
+    }
+
+    try {
+      await client.account.resendVerificationEmail();
+    } catch (error) {
+      clearTimeout(closeTimer.current);
+      setIsResent(false);
+      showToast({ text: errorMessage(error), variant: 'critical' });
+    }
   };
+
+  const startChanging = () => {
+    clearTimeout(closeTimer.current);
+    setIsResent(false);
+    setIsChanging(true);
+  };
+
+  const form = useFormSubmit(
+    async () => {
+      try {
+        await client.account.updateAccount({ email: newEmail, password });
+      } catch (error) {
+        const { email: emailError, password: passwordError } = getFieldErrors(error);
+
+        if (!emailError && !passwordError) {
+          showToast({ text: errorMessage(error), variant: 'critical' });
+        }
+
+        throw error;
+      }
+    },
+    () => {
+      setEmail(newEmail);
+      setIsChanging(false);
+    },
+    ['email', 'password'],
+  );
+
+  if (isChanging) {
+    return (
+      <FormModalFrame
+        {...props}
+        form={{ ...form, error: undefined }}
+        graphic={EMAIL_ARTWORK}
+        title={intl.string(t.VERIFY_BY_EMAIL)}
+        subtitle={intl.string(t.ENTER_EMAIL_BODY)}
+        submitText={intl.string(t.VERIFY_ACCOUNT)}
+        canSubmit={newEmail !== '' && password !== ''}
+        cancelText={null}
+      >
+        <Stack gap={20} padding={{ bottom: 8 }}>
+          <TextInput
+            label={intl.string(t.FORM_LABEL_EMAIL)}
+            autoComplete="email"
+            autoFocus
+            value={newEmail}
+            error={form.fieldErrors.email}
+            onChange={setNewEmail}
+          />
+
+          <PasswordField value={password} error={form.fieldErrors.password} onChange={setPassword} />
+        </Stack>
+      </FormModalFrame>
+    );
+  }
 
   return (
     <ExpressiveModal
       {...props}
       graphic={EMAIL_ARTWORK}
-      title="Verify by Email"
+      title={intl.string(t.VERIFY_BY_EMAIL)}
       subtitle={
         isResent ? (
           <>
@@ -42,11 +111,9 @@ export const VerifyEmailModal = ({ email, onChangeEmail, ...props }: VerifyEmail
         )
       }
       actions={[
-        { text: 'Resend Email', variant: 'secondary', loading: isPending, onClick: () => void resend() },
-        { text: 'Change Email', variant: 'primary', onClick: changeEmail },
+        { text: intl.string(t.RESEND_EMAIL_SHORT), variant: 'secondary', onClick: () => void resend() },
+        { text: intl.string(t.CHANGE_EMAIL_SHORT), variant: 'primary', onClick: startChanging },
       ]}
-    >
-      {error && <InlineNotice type="critical" role="alert" message={error} />}
-    </ExpressiveModal>
+    />
   );
 };

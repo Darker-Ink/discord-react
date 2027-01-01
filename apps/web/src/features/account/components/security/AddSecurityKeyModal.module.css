@@ -1,5 +1,8 @@
-.name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-16);
+.step {
+  margin-bottom: var(--space-8);
+}
+
+.picture {
+  flex-shrink: 0;
+  width: 120px;
 }

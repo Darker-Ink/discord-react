@@ -1,7 +1,8 @@
 import { useState, type MouseEvent } from 'react';
-import { Heading, HiddenVisually, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { AccessibilityAnnouncer, CircleErrorIcon, Heading, HiddenVisually, Text } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
-import { removeAvatar } from '@/features/account/lib/imageModals';
+import { avatarNotRemoved, removeAvatar } from '@/features/account/lib/imageModals';
 import { MAX_RECENT_AVATARS, downloadRecentAvatar } from '@/features/account/lib/recentAvatars';
 import { client } from '@/shared/lib/client';
 import type { RecentAvatar } from '@discord-react/core';
@@ -12,12 +13,12 @@ interface RecentAvatarsProps {
   userId: string;
   avatars: RecentAvatar[];
   onSelect: (file: File) => void;
-  onError: (message: string) => void;
 }
 
-export const RecentAvatars = ({ userId, avatars, onSelect, onError }: RecentAvatarsProps) => {
+export const RecentAvatars = ({ userId, avatars, onSelect }: RecentAvatarsProps) => {
   const [removedIds, setRemovedIds] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string>();
 
   const shown = avatars.filter(({ id }) => !removedIds.includes(id));
   const emptyCount = Math.max(MAX_RECENT_AVATARS - shown.length, 0);
@@ -28,63 +29,87 @@ export const RecentAvatars = ({ userId, avatars, onSelect, onError }: RecentAvat
     }
 
     setIsLoading(true);
+    setError(undefined);
 
     try {
       onSelect(await downloadRecentAvatar(userId, avatar));
-    } catch (error) {
-      onError(errorMessage(error));
+    } catch (caught) {
+      setError(errorMessage(caught));
     } finally {
       setIsLoading(false);
     }
   };
 
   const remove = async (id: string) => {
-    await client.account.removeRecentAvatar(id);
-    setRemovedIds((ids) => [...ids, id]);
+    try {
+      await client.account.removeRecentAvatar(id);
+      setRemovedIds((ids) => [...ids, id]);
+      AccessibilityAnnouncer.announce(intl.string(t.RECENT_AVATARS_DELETE_A11Y_ANNOUNCEMENT));
+    } catch {
+      void avatarNotRemoved.open();
+    }
   };
 
   /** Holding shift skips the question. */
-  const askToRemove = async (event: MouseEvent, avatar: RecentAvatar) => {
-    if (!event.shiftKey) {
-      await removeAvatar.open({ userId, avatar, onRemove: () => remove(avatar.id) });
-
-      return;
-    }
-
-    try {
-      await remove(avatar.id);
-    } catch {
-      onError('Removing the avatar failed. Please try again later.');
+  const askToRemove = (event: MouseEvent, avatar: RecentAvatar) => {
+    if (event.shiftKey) {
+      void remove(avatar.id);
+    } else {
+      void removeAvatar.open({ userId, avatar, onRemove: () => remove(avatar.id) });
     }
   };
 
   return (
-    <section>
-      <Heading variant="body-md/medium">Recent Avatars</Heading>
+    <section className={styles.section}>
+      <div className={styles.header}>
+        <Heading variant="body-md/medium">{intl.string(t.RECENT_AVATARS)}</Heading>
 
-      <Text className={styles.description} variant="body-sm/normal" color="text-muted">
-        Access your {MAX_RECENT_AVATARS} most recent avatar uploads.
-      </Text>
+        <Text variant="body-sm/normal" color="text-muted">
+          {intl.format(t.RECENT_AVATARS_DESCRIPTION, { recentAvatarsLimit: MAX_RECENT_AVATARS })}
+        </Text>
+      </div>
 
-      <ul className={styles.avatars} aria-label="Your recent avatars">
-        {shown.map((avatar, index) => (
-          <li key={avatar.id}>
-            <RecentAvatarButton
-              userId={userId}
-              avatar={avatar}
-              label={`avatar ${index + 1}: ${avatar.description ?? 'Avatar'}`}
-              onSelect={() => void select(avatar)}
-              onRemove={(event) => void askToRemove(event, avatar)}
-            />
-          </li>
-        ))}
+      <div className={styles.slots}>
+        {shown.length > 0 && (
+          <ul className={styles.avatars} aria-label={intl.string(t.RECENT_AVATARS_LIST_ARIA_LABEL)}>
+            {shown.map((avatar, index) => (
+              <li key={avatar.id}>
+                <RecentAvatarButton
+                  userId={userId}
+                  avatar={avatar}
+                  position={index + 1}
+                  description={avatar.description ?? avatar.storage_hash.slice(0, 6).toUpperCase()}
+                  onSelect={() => void select(avatar)}
+                  onRemove={(event) => askToRemove(event, avatar)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
 
-        {[...Array(emptyCount).keys()].map((index) => (
-          <li key={index} className={styles.empty} aria-hidden />
-        ))}
-      </ul>
+        {emptyCount > 0 && (
+          <div className={styles.emptySlots}>
+            <HiddenVisually>
+              {shown.length === 0 && `${intl.string(t.RECENT_AVATARS_EMPTY_A11Y_HINT)} `}
+              {intl.format(t.RECENT_AVATARS_REMAINING_A11Y_HINT, { numberOfEmptyAvatarSlots: emptyCount })}
+            </HiddenVisually>
 
-      <HiddenVisually>You have room for {emptyCount} more avatars.</HiddenVisually>
+            {[...Array(emptyCount).keys()].map((index) => (
+              <div key={index} className={styles.empty} aria-hidden />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {error && (
+        <div className={styles.error} role="alert">
+          <CircleErrorIcon size="xs" color="var(--text-feedback-critical)" />
+
+          <Text variant="body-xs/normal" color="text-feedback-critical">
+            {error}
+          </Text>
+        </div>
+      )}
     </section>
   );
 };

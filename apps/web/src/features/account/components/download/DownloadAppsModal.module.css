@@ -18,12 +18,10 @@
 .platform {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
   padding: var(--space-12);
   border: 1px solid var(--border-normal);
   border-radius: var(--radius-md);
-  transition: background-color 200ms ease;
+  transition: all 300ms ease-in-out;
 }
 
 .active {
@@ -31,15 +29,50 @@
   background-color: var(--opacity-blurple-12);
 }
 
+.name {
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
 .icon {
-  width: 84px;
-  height: 84px;
-  margin: var(--space-8);
-  color: var(--icon-subtle);
+  align-self: center;
+  width: 100px;
+  height: 100px;
+  background-color: var(--icon-subtle);
+  mask-repeat: no-repeat;
+  transition: background-color 200ms ease;
 }
 
 .active .icon {
-  color: var(--text-brand);
+  background-color: var(--text-brand);
+}
+
+.mac {
+  mask-image: url('../../assets/platforms/mac.svg');
+  mask-position: center;
+}
+
+.windows {
+  mask-image: url('../../assets/platforms/windows.svg');
+}
+
+.linux {
+  mask-image: url('../../assets/platforms/linux.svg');
+}
+
+.quest {
+  mask-image: url('../../assets/platforms/quest.svg');
+  mask-position: center;
+  mask-size: contain;
+}
+
+.ios {
+  mask-image: url('../../assets/platforms/ios.svg');
+}
+
+.android {
+  mask-image: url('../../assets/platforms/android.svg');
+  mask-position: bottom;
 }
 
 @media (max-width: 486px) {

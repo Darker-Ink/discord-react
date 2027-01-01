@@ -1,0 +1,8 @@
+.intro,
+.resent {
+  margin-bottom: var(--space-20);
+}
+
+.resent {
+  padding: 10px;
+}

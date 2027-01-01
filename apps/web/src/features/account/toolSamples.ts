@@ -1,4 +1,5 @@
 import type { SavedCustomTheme } from '@discord-react/settings';
+import { AppsIcon, SettingsIcon } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { sampleDestinations } from '@/features/message-modals/sampleMessages';
 import type { Changelog } from './lib/changelog';
@@ -12,21 +13,33 @@ const guildName = sampleGuild.name;
 
 const quickSwitcherData: QuickSwitcherData = {
   users: [
-    { user: sampleUsers.nelly, status: 'online', isFriend: true, guildIds: [sampleGuild.id] },
-    { user: sampleUsers.phibi, status: 'idle', isFriend: true, mentions: 3 },
-    { user: sampleUsers.cap, status: 'dnd', guildIds: [sampleGuild.id] },
+    { user: sampleUsers.nelly, status: 'online', isFriend: true, hasDirectMessage: true, guildIds: [sampleGuild.id] },
+    { user: sampleUsers.phibi, status: 'idle', isFriend: true, hasDirectMessage: true, mentions: 3 },
+    { user: sampleUsers.cap, status: 'dnd', hasDirectMessage: true, guildIds: [sampleGuild.id] },
     { user: sampleUsers.graggle, status: 'offline', isFriend: true },
     { user: sampleUsers.locke, guildIds: [sampleGuild.id] },
   ],
   groups: [{ group: { id: '702', name: 'Movie night' }, recipients: [sampleUsers.phibi, sampleUsers.cap] }],
   channels: [
-    { channel: sampleChannels.general, categoryName: 'Text Channels', guildName, isUnread: true },
+    { channel: sampleChannels.general, categoryName: 'Text Channels', guildName },
     { channel: sampleChannels.artwork, categoryName: 'Text Channels', guildName, isUnread: true, mentions: 2 },
-    { channel: sampleChannels.announcements, categoryName: 'Text Channels', guildName },
-    { channel: sampleChannels.voice, categoryName: 'Text Channels', guildName },
+    { channel: sampleChannels.announcements, categoryName: 'Text Channels', guildName, isUnread: true },
+    { channel: sampleChannels.help, categoryName: 'Text Channels', guildName },
+    {
+      channel: sampleChannels.voice,
+      categoryName: 'Text Channels',
+      guildName,
+      voiceUsers: [sampleUsers.cap, sampleUsers.graggle],
+    },
+    { channel: sampleChannels.stage, categoryName: 'Text Channels', guildName },
   ],
   guilds: [{ guild: sampleGuild, isUnread: true }],
+  pages: [
+    { page: { id: 'apps', name: 'Apps', aliases: ['App Directory'] }, Icon: AppsIcon },
+    { page: { id: 'settings', name: 'Settings' }, Icon: SettingsIcon },
+  ],
   currentGuild: sampleGuild,
+  currentChannelId: sampleChannels.general.id,
   recentIds: [sampleUsers.nelly.id, sampleChannels.artwork.id, '702'],
 };
 

@@ -19,7 +19,7 @@ export const PhoneNumberStep = ({ onSubmit, ...props }: PhoneNumberStepProps) =>
       title="Enter a phone number"
       subtitle="You will receive a text message with a verification code."
       submitText="Send"
-      canSubmit={/\d/.test(phone.number)}
+      canSubmit={phone.number !== ''}
       cancelText={null}
     >
       <Stack gap={8}>

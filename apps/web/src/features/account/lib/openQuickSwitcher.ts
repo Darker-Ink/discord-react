@@ -126,8 +126,9 @@ const goTo = (result: QuickSwitcherResult) => {
     case 'guild':
       return navigate(getChannelPath(result.id));
 
+    // `getData` gives no pages or links yet.
     default:
-      return navigate(getChannelPath(result.channel.guild_id, result.id));
+      return 'channel' in result ? navigate(getChannelPath(result.channel.guild_id, result.id)) : undefined;
   }
 };
 

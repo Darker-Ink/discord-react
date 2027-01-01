@@ -1,5 +1,5 @@
 import { ExpressiveModal, RadioGroup, type ModalRenderProps } from 'discord-mana';
-import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { EMAIL_PICTURE } from '@/features/account/lib/artwork';
 import { EMAIL_CHANGE_REASONS, type EmailChangeReason } from '@/features/account/lib/emailChange';
 
 interface EmailReasonStepProps extends ModalRenderProps {
@@ -12,7 +12,7 @@ interface EmailReasonStepProps extends ModalRenderProps {
 export const EmailReasonStep = ({ reason, onReasonChange, onNext, ...props }: EmailReasonStepProps) => (
   <ExpressiveModal
     {...props}
-    graphic={EMAIL_ARTWORK}
+    graphic={EMAIL_PICTURE}
     title="Why are you changing your email?"
     actions={[
       { text: 'Cancel', variant: 'secondary', onClick: props.onClose },

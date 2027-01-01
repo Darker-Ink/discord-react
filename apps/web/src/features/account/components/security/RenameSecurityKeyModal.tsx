@@ -18,7 +18,7 @@ export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurity
       form={{ ...form, error: undefined }}
       title="Rename your security key"
       submitText="Done"
-      canSubmit={name.trim() !== ''}
+      canSubmit={name !== ''}
       input={
         <TextInput
           label="New Key Name"

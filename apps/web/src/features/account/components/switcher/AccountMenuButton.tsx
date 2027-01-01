@@ -1,29 +1,24 @@
-import { useRef } from 'react';
-import { IconButton, Menu, MenuItem, MoreHorizontalIcon, Popout } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { IconButton, Menu, MenuItem, MoreHorizontalIcon } from 'discord-mana';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
 
 export const AccountMenuButton = ({ onLogOut }: { onLogOut: () => void }) => {
-  const ref = useRef<HTMLButtonElement>(null);
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
+    <Menu navId="manage-account" aria-label={intl.string(t.SWITCH_ACCOUNTS_MANAGE_ACCOUNT)} onClose={onClose}>
+      <MenuItem id="log-out" label={intl.string(t.SWITCH_ACCOUNTS_REMOVE_ACCOUNT)} color="danger" action={onLogOut} />
+    </Menu>
+  ));
 
   return (
-    <Popout
-      targetElementRef={ref}
-      position="bottom"
-      align="right"
-      renderPopout={({ closePopout }) => (
-        <Menu navId="manage-account" aria-label="Manage account" onClose={closePopout}>
-          <MenuItem id="log-out" label="Log out" color="danger" action={onLogOut} />
-        </Menu>
-      )}
-    >
-      {(props) => (
-        <IconButton
-          {...props}
-          buttonRef={ref}
-          icon={MoreHorizontalIcon}
-          variant="icon-only"
-          aria-label="More Options"
-        />
-      )}
-    </Popout>
+    <>
+      <IconButton
+        icon={MoreHorizontalIcon}
+        variant="icon-only"
+        aria-label={intl.string(t.MORE_OPTIONS)}
+        onClick={openContextMenu}
+      />
+
+      {contextMenu}
+    </>
   );
 };

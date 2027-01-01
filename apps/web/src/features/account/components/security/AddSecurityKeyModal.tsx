@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { KeyIcon, MultiStepModal, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { MultiStepModal, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { UserError, useSubmit, ModalForm } from '@/features/modals';
 import { createSecurityKey } from '@/features/account/lib/webauthn';
+import securityKeyPicture from '@/features/account/assets/security-key.png';
 import { client } from '@/shared/lib/client';
-import type { SecurityKeySetup, BackupCode } from '@discord-react/core';
-import { IconTile } from './IconTile';
+import type { BackupCode, SecurityKeySetup } from '@discord-react/core';
 import styles from './AddSecurityKeyModal.module.css';
 
 type Step = 'register' | 'name';
@@ -42,18 +43,21 @@ export const AddSecurityKeyModal = ({
   });
 
   const saving = useSubmit(async () => {
-    const backupCodes = await client.account.addSecurityKey(name, setup.ticket, credential);
+    try {
+      const backupCodes = await client.account.addSecurityKey(name, setup.ticket, credential);
 
-    props.onClose();
-    onAdded(backupCodes);
+      props.onClose();
+      onAdded(backupCodes);
+    } catch {
+      setStep('register');
+
+      throw new UserError(intl.string(t.ERROR_OCCURRED_TRY_AGAIN));
+    }
   });
 
   const isWaitingForKey = registering.isPending;
-  const canSave = name.trim() !== '';
-
-  const createNotice = (error?: string) => {
-    return error ? ({ message: error, type: 'critical', role: 'alert' } as const) : undefined;
-  };
+  const canSave = name !== '';
+  const error = registering.error ?? saving.error;
 
   return (
     <ModalForm canSubmit={step === 'name' && canSave} onSubmit={saving.submit}>
@@ -66,10 +70,10 @@ export const AddSecurityKeyModal = ({
             stepKey: 'register',
             modalProps: {
               title: isWaitingForKey ? 'Interact with your security key' : 'Register a Security Key',
-              notice: createNotice(registering.error),
+              notice: error ? { message: error, type: 'critical', role: 'alert' } : undefined,
             },
             body: (
-              <Text variant="body-md/normal">
+              <Text className={styles.step} variant="body-md/normal">
                 {isWaitingForKey
                   ? 'You may need to tap your device or confirm a prompt.'
                   : 'When you are ready to authenticate, press the button below.'}
@@ -83,23 +87,22 @@ export const AddSecurityKeyModal = ({
           },
           {
             stepKey: 'name',
-            modalProps: { title: 'Name your security key', notice: createNotice(saving.error) },
+            modalProps: { title: intl.string(t.TWO_FA_WEBAUTHN_NAME) },
             body: (
-              <div className={styles.name}>
-                <IconTile icon={KeyIcon} size="lg" />
+              <Stack className={styles.step} direction="horizontal" align="center" gap={16}>
+                <img className={styles.picture} src={securityKeyPicture} alt="" />
 
                 <Stack gap={8}>
                   <Text variant="body-md/normal">Choose a name for your new key</Text>
 
                   <TextInput
-                    aria-label="Choose a name for your new key"
+                    aria-label={intl.string(t.TWO_FA_WEBAUTHN_NAME_INSTRUCTIONS)}
                     autoFocus
-                    maxLength={32}
                     value={name}
                     onChange={setName}
                   />
                 </Stack>
-              </div>
+              </Stack>
             ),
             nextButtonProps: {
               text: 'Finish',
