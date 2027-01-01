@@ -1,3 +1,6 @@
+import type { EncryptionState } from '@core/types';
+import type { VoiceMessage } from '@core/voice/gateway/message';
+
 /**
  * The keys of one person, for one epoch of the group. Only the library knows what's in it, which can be that there are
  * none for someone who isn't in the group.
@@ -68,3 +71,38 @@ export interface EncryptionLibrary {
 
 /** Loads the library for a call. Null where the browser can't do it. Calls that need it refuse the connection then. */
 export type LoadEncryption = () => Promise<EncryptionLibrary | null>;
+
+/** What the encryption of one connection needs to know, and where it says what it wants. */
+export interface EncryptionSetup {
+  userId: string;
+
+  /** The id of the channel, as the voice server knows it. */
+  groupId: string;
+
+  /** Stages can go without. */
+  isOptional: () => boolean;
+
+  /** Everyone in the call, the user too. */
+  getUserIds: () => string[];
+
+  send: (op: number, data: unknown) => void;
+  sendBinary: (op: number, data: Uint8Array) => void;
+
+  /** It can't go on. */
+  onFail: (code: number) => void;
+
+  onChange: (state: EncryptionState) => void;
+}
+
+/** Keeps the keys of a connection in step with everyone else's. */
+export interface Encryption {
+  /** `version` is the one that the voice server chose for the call. */
+  start: (version: number) => void;
+
+  handleMessage: (message: VoiceMessage) => void;
+
+  /** For someone who joined after the last transition was prepared. */
+  addUser: (userId: string) => void;
+
+  destroy: () => void;
+}

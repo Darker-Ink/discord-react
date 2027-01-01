@@ -1,5 +1,10 @@
-import type { EncryptionLibrary, FrameCryptor } from '@core/voice/e2ee/types';
-import type { SinkWantsPayload, VoiceCodec } from '@core/voice/gateway/payloads';
+import type { Encryption, EncryptionSetup } from '@core/voice/e2ee/types';
+import type {
+  ReadyPayload,
+  SessionDescriptionPayload,
+  SinkWantsPayload,
+  VoiceCodec,
+} from '@core/voice/gateway/payloads';
 import type { MediaKind } from '@core/voice/sdp/readOffer';
 import type { RtcKind, VideoLayer } from '@core/types';
 
@@ -26,13 +31,25 @@ export interface VideoFormat {
   isSource: boolean;
 }
 
-/** What a voice server has to know to answer. */
-export interface MediaOffer {
-  /** Only the lines that the server looks at. */
-  sdp: string;
-
-  codecs: VoiceCodec[];
+/** Where the sound goes, and what it's encrypted with on the way. */
+export interface UdpAddress {
+  address: string;
+  port: number;
+  mode: string;
 }
+
+/** What a voice server has to know to answer. It's sent the way it is. */
+export type MediaOffer = { codecs: VoiceCodec[] } & (
+  | {
+      protocol: 'webrtc';
+
+      /** Only the lines that the server looks at. */
+      data: string;
+
+      sdp: string;
+    }
+  | ({ protocol: 'udp'; data: UdpAddress } & UdpAddress)
+);
 
 /** The user's own ssrcs. They're 0 for what isn't sent. */
 export interface LocalStreams {
@@ -71,7 +88,10 @@ export interface MediaConnection {
   setCodecs: (audio: string, video: string) => void;
 
   /** What the voice server answered to the offer. */
-  setServerSdp: (sdp: string) => void;
+  setDescription: (description: SessionDescriptionPayload) => void;
+
+  /** Someone joined. What they send is known later, if they send anything. */
+  addUser: (userId: string) => void;
 
   /** Someone to listen to. A video of 0 is for none, and null keeps the one that was there. */
   setUser: (userId: string, audioSsrc: number, videoSsrc: number | null) => void;
@@ -81,8 +101,8 @@ export interface MediaConnection {
   /** What the voice server wants of the user's own video. */
   setDemand: (wants: SinkWantsPayload) => void;
 
-  /** Missing when the browser can't change frames before they're sent, or there's no library for it. */
-  cryptor: FrameCryptor | null;
+  /** Null without end-to-end encryption. */
+  createEncryption: ((setup: EncryptionSetup) => Encryption) | null;
 
   /** Volumes, devices or the quality changed. */
   update: () => void;
@@ -97,11 +117,42 @@ export interface MediaOptions extends MediaHandlers {
   kind: RtcKind;
   userId: string;
 
+  server: ReadyPayload;
+
   /** What the voice server offers for the user's own video. */
   layers: VideoLayer[];
+}
 
-  /** The connection has to be made for it. */
-  encryption?: EncryptionLibrary;
+/** How loud someone is for the user. */
+export interface OutputSettings {
+  /** 1 is as loud as they are. */
+  volume: number;
+
+  isMuted: boolean;
+}
+
+/** What a connection needs to know of the user's settings, and where it reports to. */
+export interface MediaEnvironment {
+  /** In bits per second. */
+  getAudioBitrate: () => number;
+
+  /** The channel always wants the best video. */
+  isFullQuality: () => boolean;
+
+  getOutput: (userId: string) => OutputSettings;
+
+  /** Of everyone together. 1 is as loud as they are. */
+  getOutputVolume: () => number;
+
+  getOutputDevice: () => string | null;
+
+  /** Someone else, or the user. */
+  onSpeaking: (userId: string, flags: number) => void;
+
+  onVideo: (userId: string, video: MediaStream | null) => void;
+
+  /** Sound only works after a click. Call `allowSound` in one. */
+  onBlocked: () => void;
 }
 
 export type ConnectMedia = (options: MediaOptions) => MediaConnection;

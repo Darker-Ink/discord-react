@@ -4,11 +4,17 @@ import type { VoiceInputProfile, VoiceSettings } from '@core/types';
 const PROFILES: Record<VoiceInputProfile, Partial<VoiceSettings>> = {
   custom: {},
 
-  'voice-isolation': { echoCancellation: true, noiseSuppression: true, automaticGainControl: true },
+  'voice-isolation': {
+    isThresholdAutomatic: true,
+    echoCancellation: true,
+    noiseSuppression: true,
+    automaticGainControl: true,
+  },
 
   studio: {
     inputMode: 'voice-activity',
     threshold: -84,
+    isThresholdAutomatic: false,
     echoCancellation: false,
     noiseSuppression: false,
     automaticGainControl: false,

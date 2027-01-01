@@ -2,14 +2,10 @@ import { ChannelType } from 'discord-api-types/v10';
 import type { ActionContext } from '@core/actions/context';
 import { MINUTE, Opcode, SECOND } from '@core/constants';
 import type { AppEvents } from '@core/events';
-import type { VoiceInputMode } from '@core/types';
-import type { VoiceBrowser } from '@core/voice/browser';
 import { createRtcConnection, type RtcConnection } from '@core/voice/connection/createRtcConnection';
 import { createVoiceWants } from '@core/voice/connection/createVoiceWants';
-import { applyInputProfile } from '@core/voice/inputProfile';
-import { createMediaConnection } from '@core/voice/media/createMediaConnection';
+import type { VoiceEngine } from '@core/voice/engine/types';
 import { createMediaEnvironment } from './createMediaEnvironment';
-import type { LocalMedia } from './createLocalMedia';
 import type { VideoViewReader } from './createVideoView';
 
 /** After this long without a connection, the user isn't put back into the channel. */
@@ -17,9 +13,6 @@ const REJOIN_TIMEOUT = 5 * MINUTE;
 
 /** Unless they just chose it themselves. */
 const SELECTION_TIMEOUT = 30 * SECOND;
-
-/** In frames of sound. The voice server waits that long before it counts the user as silent. */
-const SPEAKING_DELAYS: Record<VoiceInputMode, number> = { 'voice-activity': 5, 'push-to-talk': 0 };
 
 interface Current {
   guildId: string | null;
@@ -36,13 +29,8 @@ type VoiceServer = AppEvents['VOICE_SERVER_UPDATE'];
 type VoiceStates = AppEvents['VOICE_STATE_UPDATE_BATCH']['voice_states'];
 
 /** Keeps the connection for the user's voice channel or call in step with what Discord says about where they are. */
-export const createVoiceController = (
-  context: ActionContext,
-  browser: VoiceBrowser,
-  localMedia: LocalMedia,
-  view: VideoViewReader,
-) => {
-  const { dispatcher, gateway, stores, loadEncryption } = context;
+export const createVoiceController = (context: ActionContext, engine: VoiceEngine, view: VideoViewReader) => {
+  const { dispatcher, gateway, stores } = context;
 
   let current: Current | null = null;
   let lastConnectedAt: number | null = null;
@@ -57,7 +45,7 @@ export const createVoiceController = (
 
     current = null;
     connection.destroy();
-    localMedia.microphone.setActive(false);
+    engine.microphone.setActive(false);
     dispatcher.dispatch('RTC_CONNECTION_CHANGE', { streamKey: null, change: null });
   };
 
@@ -77,11 +65,7 @@ export const createVoiceController = (
       return stores.channels.getState().channels[getChannelId()]?.type === ChannelType.GuildStageVoice;
     };
 
-    const environment = createMediaEnvironment(context, browser, {
-      streamKey: null,
-      source: localMedia.source,
-      getChannelId,
-    });
+    const environment = createMediaEnvironment(context, { streamKey: null, getChannelId });
 
     const connection = createRtcConnection({
       kind: 'voice',
@@ -90,9 +74,9 @@ export const createVoiceController = (
       serverId: guildId ?? channelId,
       getChannelId,
       isStage,
-      getSpeakingDelay: () => SPEAKING_DELAYS[applyInputProfile(stores.voiceSettings.getState().settings).inputMode],
-      loadEncryption,
-      connectMedia: (options) => createMediaConnection(environment, options),
+      getSpeakingDelay: engine.getSpeakingDelay,
+      loadEncryption: engine.loadEncryption,
+      connectMedia: (options) => engine.connectVoice(environment, options),
       createWants: (handlers) => createVoiceWants({ ...handlers, isStage, getView: () => view.get(null) }),
 
       onChange: (change) => {
@@ -102,7 +86,7 @@ export const createVoiceController = (
 
         // The voice needs a moment to be there, so it's opened before everything else is ready.
         if (change.state === 'connecting') {
-          localMedia.microphone.setActive(true);
+          engine.microphone.setActive(true);
         }
 
         dispatcher.dispatch('RTC_CONNECTION_CHANGE', { streamKey: null, change });

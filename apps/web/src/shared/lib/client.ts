@@ -18,6 +18,7 @@ export const client = createClient({
   },
 
   loadEncryption,
+  nativeVoice: window.desktop?.native?.voice ?? undefined,
   openSpotify: () => window.desktop?.spotify.open(),
   getEarlyConnection: () => window.start?.connection,
   endpoints: testEndpoints,

@@ -7,19 +7,17 @@ const DELAYS = { first: SECOND / 2, usual: 5 * MINUTE, afterFailure: MINUTE };
 const MAX_SIZE = { width: 512, height: 288 };
 
 /** Others see a picture of the user's screen before they watch it. Returns how to stop. */
-export const startPreviewUploads = (
-  { rest, stores }: ActionContext,
-  browser: VoiceBrowser,
-  streamKey: string,
-  getTrack: () => MediaStreamTrack,
-) => {
+export const startPreviewUploads = ({ rest, stores }: ActionContext, browser: VoiceBrowser, streamKey: string) => {
   let timer: ReturnType<typeof setTimeout>;
   let isStopped = false;
 
   const isDisabled = () => getUserSetting(stores.userSettings.getState().settings, 'disableStreamPreviews');
 
   const upload = async () => {
-    const thumbnail = isDisabled() ? null : await browser.captureFrame(getTrack(), MAX_SIZE.width, MAX_SIZE.height);
+    const track = stores.callVideos.getState().screens[streamKey]?.stream?.getVideoTracks()[0];
+
+    const thumbnail =
+      track && !isDisabled() ? await browser.captureFrame(track, MAX_SIZE.width, MAX_SIZE.height) : null;
 
     if (!thumbnail || isStopped) {
       return;

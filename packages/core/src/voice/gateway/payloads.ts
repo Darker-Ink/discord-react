@@ -27,6 +27,11 @@ export interface SessionDescriptionPayload {
   video_codec?: string;
   media_session_id?: string;
   sdp?: string;
+
+  /** For a connection without the browser. */
+  mode?: string;
+
+  secret_key?: number[];
   dave_protocol_version: number;
 }
 
@@ -58,4 +63,9 @@ export interface VoiceCodec {
 
   payload_type: number;
   rtx_payload_type: number | null;
+
+  /** Browsers can do both with all of theirs. */
+  encode?: boolean;
+
+  decode?: boolean;
 }

@@ -209,7 +209,9 @@ export const createNegotiator = ({
     onLocalSsrcs({ audio, video, repeat });
 
     if (serverSdp === null) {
-      onOffer({ sdp: shortenOffer(sdp, offer.codecs), codecs: offer.codecs });
+      const data = shortenOffer(sdp, offer.codecs);
+
+      onOffer({ protocol: 'webrtc', data, sdp: data, codecs: offer.codecs });
     } else {
       await answer();
     }

@@ -1,23 +1,7 @@
 import type { VoiceBrowser } from '@core/voice/browser';
 import { createSource } from '@core/voice/media/createSource';
-import type { VideoFormat } from '@core/voice/media/types';
-
-/** A camera or capture card that's shared like a screen. */
-export interface ScreenDevice {
-  cameraId: string;
-
-  /** Where its sound comes from. */
-  microphoneId: string | null;
-}
-
-interface ScreenSettings {
-  format: VideoFormat;
-
-  /** Whether others hear it. The user can change that later. */
-  hasSound: boolean;
-
-  device?: ScreenDevice;
-}
+import type { LocalSource, VideoFormat } from '@core/voice/media/types';
+import type { Screen, ScreenDevice, ScreenSettings } from './types';
 
 const openDevice = async (browser: VoiceBrowser, device: ScreenDevice, format: VideoFormat) => {
   const video = await browser.openCamera({
@@ -42,8 +26,14 @@ const openDevice = async (browser: VoiceBrowser, device: ScreenDevice, format: V
   return { video, audio };
 };
 
+type BrowserScreen = Omit<Screen, 'connect'> & { source: LocalSource };
+
 /** Asks the user what to share, unless it's a device. Rejects when they don't want to. */
-export const openScreen = async (browser: VoiceBrowser, settings: ScreenSettings, onEnd: () => void) => {
+export const openScreen = async (
+  browser: VoiceBrowser,
+  settings: ScreenSettings,
+  onEnd: () => void,
+): Promise<BrowserScreen> => {
   const { source, setTracks, setSpeaking, setFormat } = createSource(settings.format);
 
   const open = ({ format, device }: ScreenSettings) => {
@@ -83,11 +73,10 @@ export const openScreen = async (browser: VoiceBrowser, settings: ScreenSettings
 
   return {
     source,
-    getVideo: () => tracks.video,
+    getVideo: () => browser.createStream(tracks.video),
     stop,
 
-    /** Asks again, and shares that instead. What was shared goes on when they change their mind. */
-    change: async (next: ScreenSettings) => {
+    change: async (next) => {
       const opened = await open(next);
 
       stop();
@@ -96,10 +85,9 @@ export const openScreen = async (browser: VoiceBrowser, settings: ScreenSettings
       setScreen(opened);
     },
 
-    /** There's something to hear, whether it's sent or not. */
     canHaveSound: () => tracks.audio !== null,
 
-    update: async ({ format, ...next }: Omit<ScreenSettings, 'device'>) => {
+    update: async ({ format, ...next }) => {
       hasSound = next.hasSound;
       syncSound();
       setFormat(format);
@@ -109,5 +97,3 @@ export const openScreen = async (browser: VoiceBrowser, settings: ScreenSettings
     },
   };
 };
-
-export type Screen = Awaited<ReturnType<typeof openScreen>>;

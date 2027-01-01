@@ -21,6 +21,7 @@ export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
   inputProfile: 'custom',
   inputMode: 'voice-activity',
   threshold: -60,
+  isThresholdAutomatic: true,
   pushToTalkKeys: [],
   releaseDelay: 20,
   echoCancellation: true,

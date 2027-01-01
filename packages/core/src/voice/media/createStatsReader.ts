@@ -1,12 +1,13 @@
+import { createLossCounter } from './createLossCounter';
 import type { ConnectionStats } from './types';
 
 const SECOND = 1000;
 
 type Entry = RTCStats & Partial<RTCIceCandidatePairStats & RTCOutboundRtpStreamStats> & { packetsLost?: number };
 
-/** What the browser counts goes on for the whole connection, but the loss is only about the time since the last look. */
+/** Reads the ping and the loss from what the browser counts. */
 export const createStatsReader = () => {
-  let before = { sent: 0, lost: 0 };
+  const countLoss = createLossCounter();
 
   return (report: RTCStatsReport): ConnectionStats => {
     let ping: number | null = null;
@@ -22,15 +23,6 @@ export const createStatsReader = () => {
       }
     });
 
-    const sent = total.sent - before.sent;
-    const lost = total.lost - before.lost;
-
-    before = total;
-
-    if (sent < 0 || lost < 0) {
-      return { ping, lossRate: null };
-    }
-
-    return { ping, lossRate: sent === 0 ? 0 : Math.min(1, lost / (sent + lost)) * 100 };
+    return { ping, lossRate: countLoss(total) };
   };
 };

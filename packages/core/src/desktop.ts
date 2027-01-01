@@ -1,3 +1,5 @@
+import type { NativeVoice } from '@core/voice/native/types';
+
 /** Where the token is between launches. In Electron it is encrypted, and never in the page's own storage. */
 export interface TokenStore {
   load: () => Promise<string | null>;
@@ -180,6 +182,10 @@ export interface DesktopSpotify {
   open: (uri?: string) => void;
 }
 
+export interface DesktopNative {
+  voice: NativeVoice | null;
+}
+
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
   versions: { electron: string; chrome: string };
@@ -192,4 +198,7 @@ export interface DesktopBridge {
   streaming: DesktopStreaming;
   plugins: DesktopPlugins;
   spotify: DesktopSpotify;
+
+  /** Discord's own modules. Missing until they're there, and where they don't work. */
+  native?: DesktopNative;
 }

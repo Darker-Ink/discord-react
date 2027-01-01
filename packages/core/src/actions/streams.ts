@@ -4,7 +4,7 @@ import type { APIError } from '@core/rest';
 import type { CaptureError, StreamSettings } from '@core/types';
 import { getUserSetting } from '@core/userSettings';
 import { getCaptureError } from '@core/voice/media/captureError';
-import { openScreen, type ScreenDevice } from '@core/voice/session/createScreen';
+import type { ScreenSettings } from '@core/voice/engine/types';
 import type { VoiceSession } from '@core/voice/session';
 import { getBrowserStreamQuality, getStreamQuality, isAutoWatched, toVideoFormat } from '@core/voice/streamFormat';
 import { getStreamKey, parseStreamKey, type StreamTarget } from '@core/voice/streamKey';
@@ -56,10 +56,10 @@ const createTimers = () => {
 export interface ShareOptions {
   /** Shares in what `stores.streamSettings` says, where the user can choose it. Otherwise it's what browsers get. */
   usesSettings?: boolean;
-
-  /** Shares this instead of a screen, so the user isn't asked. */
-  device?: ScreenDevice;
 }
+
+/** What to share: a camera or capture card, or what the user picked in the desktop app. Otherwise they're asked. */
+export type ShareTarget = Pick<ScreenSettings, 'device' | 'choice'>;
 
 /** Shared screens. */
 export const createStreamActions = (context: ActionContext, session: VoiceSession) => {
@@ -304,10 +304,13 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
      * Asks the user what to share, and shares it in the channel or call that they're in. Call it in a click. Returns why it
      * didn't work, `denied` when the user changed their mind, or null.
      */
-    start: async (options: ShareOptions = {}): Promise<CaptureError | null> => {
+    start: async ({
+      usesSettings: uses = false,
+      ...target
+    }: ShareOptions & ShareTarget = {}): Promise<CaptureError | null> => {
       const { guildId, channelId, userId } = stores.ownVoice.getState();
 
-      usesSettings = options.usesSettings ?? false;
+      usesSettings = uses;
 
       if (!session || channelId === null || !userId) {
         return 'failed';
@@ -316,9 +319,7 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
       const streamKey = getStreamKey({ guildId, channelId, ownerId: userId });
 
       try {
-        const screen = await openScreen(session.browser, { ...getScreenSettings(), device: options.device }, () => {
-          stop(streamKey);
-        });
+        const screen = await session.engine.openScreen({ ...getScreenSettings(), ...target }, () => stop(streamKey));
 
         // They left while they chose.
         if (stores.ownVoice.getState().channelId !== channelId) {
@@ -349,7 +350,7 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
     },
 
     /** Shares something else. Call it in a click. Returns what `start` does. */
-    change: async (device?: ScreenDevice): Promise<CaptureError | null> => {
+    change: async (target: ShareTarget = {}): Promise<CaptureError | null> => {
       const streamKey = getOwnStreamKey();
       const screen = streamKey === undefined ? null : session?.getScreen(streamKey);
 
@@ -358,7 +359,7 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
       }
 
       try {
-        await screen.change({ ...getScreenSettings(), device });
+        await screen.change({ ...getScreenSettings(), ...target });
         session.refreshScreen(streamKey);
 
         return null;

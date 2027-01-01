@@ -1,8 +1,7 @@
 import { SECOND, VoiceCloseCode, VoiceOpcode } from '@core/constants';
 import type { RtcConnectionInfo, RtcKind, RtcState, VideoLayer, VideoQualityInfo } from '@core/types';
 import { createBackoff } from '@core/lib';
-import { createEncryption, type Encryption } from '@core/voice/e2ee/createEncryption';
-import type { EncryptionLibrary, LoadEncryption } from '@core/voice/e2ee/types';
+import type { Encryption } from '@core/voice/e2ee/types';
 import { createVoiceSocket, type VoiceSocket } from '@core/voice/gateway/createVoiceSocket';
 import type { VoiceMessage } from '@core/voice/gateway/message';
 import type {
@@ -75,7 +74,8 @@ export interface RtcConnectionOptions extends RtcConnectionHandlers {
   connectMedia: ConnectMedia;
   createWants: (handlers: VideoWantsHandlers) => VideoWants;
 
-  loadEncryption?: LoadEncryption;
+  /** See `VoiceEngine`. */
+  loadEncryption: () => Promise<number>;
 }
 
 /** A connection to a voice server, over a socket for what's said about the sound and another connection for the sound itself. */
@@ -98,12 +98,13 @@ export const createRtcConnection = ({
   const backoff = createBackoff(RETRY_DELAYS);
   const encryptionBackoff = createBackoff(RETRY_DELAYS);
 
-  let library: EncryptionLibrary | null = null;
+  /** The newest version of the encryption that works here. */
+  let maxVersion = 0;
 
   /** Most calls refuse a client without it, but the others work. */
-  const loading = loadEncryption?.()
-    .then((loaded) => {
-      library = loaded;
+  const loading = loadEncryption()
+    .then((version) => {
+      maxVersion = version;
     })
     .catch(() => undefined);
 
@@ -176,7 +177,7 @@ export const createRtcConnection = ({
     endSession();
 
     // Another try can't help, because this client will never have what the call needs.
-    const willReconnect = code !== VoiceCloseCode.EncryptionRequired || library !== null;
+    const willReconnect = code !== VoiceCloseCode.EncryptionRequired || maxVersion > 0;
 
     if (willReconnect) {
       const [used, other] = ENCRYPTION_CODES.has(code) ? [encryptionBackoff, backoff] : [backoff, encryptionBackoff];
@@ -245,7 +246,9 @@ export const createRtcConnection = ({
     }
   };
 
-  const handleReady = ({ ssrc, streams }: ReadyPayload) => {
+  const handleReady = (server: ReadyPayload) => {
+    const { ssrc, streams } = server;
+
     const layers =
       streams.length > 0 ? streams : [{ ...LAYERS[kind], ssrc: ssrc + 1, rtx_ssrc: ssrc + 2, active: false }];
 
@@ -254,18 +257,11 @@ export const createRtcConnection = ({
     media = connectMedia({
       kind,
       userId,
+      server,
       layers,
-      encryption: library ?? undefined,
 
-      onOffer: ({ sdp, codecs }) => {
-        send(VoiceOpcode.SelectProtocol, {
-          protocol: 'webrtc',
-          data: sdp,
-          sdp,
-          codecs,
-          rtc_connection_id: connectionId,
-        });
-
+      onOffer: (offer) => {
+        send(VoiceOpcode.SelectProtocol, { ...offer, rtc_connection_id: connectionId });
         backoff.reset();
       },
 
@@ -280,23 +276,22 @@ export const createRtcConnection = ({
     });
   };
 
+  const handleCodecs = ({ audio_codec: audio, video_codec: video }: Partial<SessionDescriptionPayload>) => {
+    media?.setCodecs(audio || DEFAULT_CODECS.audio, video || DEFAULT_CODECS.video);
+  };
+
   const handleDescription = (description: SessionDescriptionPayload) => {
-    media?.setCodecs(description.audio_codec || DEFAULT_CODECS.audio, description.video_codec || DEFAULT_CODECS.video);
+    handleCodecs(description);
+    media?.setDescription(description);
 
-    if (description.sdp) {
-      media?.setServerSdp(description.sdp);
-    }
-
-    if (library) {
+    if (media?.createEncryption) {
       encryption?.destroy();
 
-      encryption = createEncryption({
-        library,
+      encryption = media.createEncryption({
         userId,
         groupId: getChannelId(),
         isOptional: isStage,
         getUserIds: () => [...userIds],
-        getCryptor: () => media?.cryptor ?? null,
         send,
         sendBinary: (op, data) => socket?.sendBinary(op, data),
         onFail: fail,
@@ -305,10 +300,6 @@ export const createRtcConnection = ({
 
       encryption.start(description.dave_protocol_version);
     }
-  };
-
-  const handleCodecs = ({ audio_codec: audio, video_codec: video }: Partial<SessionDescriptionPayload>) => {
-    media?.setCodecs(audio || DEFAULT_CODECS.audio, video || DEFAULT_CODECS.video);
   };
 
   /** In a stage, the voice server doesn't say who listens. */
@@ -349,7 +340,10 @@ export const createRtcConnection = ({
     setUsers(new Set([...userIds, ...ids]));
 
     for (const id of ids) {
-      encryption?.addUser(id);
+      if (id !== userId) {
+        media?.addUser(id);
+        encryption?.addUser(id);
+      }
     }
   };
 
@@ -424,7 +418,7 @@ export const createRtcConnection = ({
       user_id: userId,
       session_id: sessionId,
       token: token ?? '',
-      max_dave_protocol_version: library?.maxVersion ?? 0,
+      max_dave_protocol_version: maxVersion,
       video: true,
       streams: [LAYERS[kind]],
     });

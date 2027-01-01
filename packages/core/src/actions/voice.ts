@@ -151,7 +151,7 @@ export const createVoiceActions = (
 
       // Without a microphone the user is muted already, so this asks for it. They stay muted when they say no.
       if (session && !stores.voiceSettings.getState().isMicrophoneReady) {
-        void session.microphone.request().then(() => {
+        void session.engine.microphone.request().then(() => {
           if (stores.voiceSettings.getState().isMicrophoneReady) {
             dispatcher.dispatch('VOICE_SELF_UPDATE', { selfMute: false, selfDeaf: false });
           }

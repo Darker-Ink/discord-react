@@ -1,6 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { SECOND } from '@core/constants';
-import { createLocalMedia } from './createLocalMedia';
+import { createBrowserEngine } from '@core/voice/engine/createBrowserEngine';
+import { createNativeEngine } from '@core/voice/native/createNativeEngine';
 import { createStreamController } from './createStreamController';
 import { createVideoView } from './createVideoView';
 import { createVoiceController } from './createVoiceController';
@@ -11,13 +12,15 @@ const CHECK_TIMEOUTS = { online: 5 * SECOND, offline: 15 * SECOND };
 
 /** Makes the connections for calls and shared screens by itself, from what happens in the stores. Null where there can't be calls. */
 export const createVoiceSession = (context: ActionContext) => {
-  const { stores, voiceBrowser: browser } = context;
+  const { stores, voiceBrowser: browser, nativeVoice } = context;
 
   if (!browser) {
     return null;
   }
 
-  const localMedia = createLocalMedia(context, browser);
+  const engine = nativeVoice
+    ? createNativeEngine(context, browser, nativeVoice)
+    : createBrowserEngine(context, browser);
 
   const update = () => {
     voice.update();
@@ -25,8 +28,8 @@ export const createVoiceSession = (context: ActionContext) => {
   };
 
   const view = createVideoView(context, browser, () => update());
-  const voice = createVoiceController(context, browser, localMedia, view);
-  const streams = createStreamController(context, browser, view);
+  const voice = createVoiceController(context, engine, view);
+  const streams = createStreamController(context, browser, engine, view);
 
   restoreVoice(context, browser);
 
@@ -71,22 +74,20 @@ export const createVoiceSession = (context: ActionContext) => {
   stores.channels.subscribe(() => {
     if (getChannel() !== channel) {
       channel = getChannel();
-      localMedia.updateMute();
+      engine.updateMute();
       update();
     }
   });
 
   return {
-    browser,
-    microphone: localMedia.microphone,
+    engine,
     setScreen: streams.setScreen,
     getScreen: streams.getScreen,
     refreshScreen: streams.refreshScreen,
     setShown: view.setShown,
 
-    /** Call it in a click, for browsers that don't play sound before one. */
     allowSound: async () => {
-      await browser.allowSound();
+      await engine.allowSound();
       voice.play();
       streams.play();
       context.dispatcher.dispatch('VOICE_SOUND_BLOCKED', { isBlocked: false });

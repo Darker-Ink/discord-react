@@ -7,6 +7,7 @@ import type { Stores } from '@core/stores';
 import type { MentionRules, UnreadReader } from '@core/unreads';
 import type { VoiceBrowser } from '@core/voice/browser';
 import type { LoadEncryption } from '@core/voice/e2ee/types';
+import type { NativeVoice } from '@core/voice/native/types';
 
 /** Like `localStorage`. Nothing secret goes in it. */
 export type ClientStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -25,6 +26,9 @@ export interface ActionContext {
 
   /** Null where there can't be calls. */
   voiceBrowser: VoiceBrowser | null;
+
+  /** Takes the place of the browser's calls in the desktop app. */
+  nativeVoice?: NativeVoice;
 
   /** Opens the Spotify app. Missing where it isn't installed. */
   openSpotify?: () => void;

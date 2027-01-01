@@ -4,12 +4,9 @@ import type { AppEvents } from '@core/events';
 import type { VoiceBrowser } from '@core/voice/browser';
 import { createRtcConnection, type RtcConnection } from '@core/voice/connection/createRtcConnection';
 import { createStreamWants } from '@core/voice/connection/createStreamWants';
-import { createMediaConnection } from '@core/voice/media/createMediaConnection';
-import { createSource } from '@core/voice/media/createSource';
-import { CAMERA_FORMAT } from '@core/voice/media/videoQuality';
+import type { Screen, VoiceEngine } from '@core/voice/engine/types';
 import { parseStreamKey } from '@core/voice/streamKey';
 import { createMediaEnvironment } from './createMediaEnvironment';
-import type { Screen } from './createScreen';
 import { startPreviewUploads } from './createStreamPreviewUploader';
 import type { VideoViewReader } from './createVideoView';
 
@@ -24,8 +21,13 @@ const getStreamChannelId = (serverId: string, channelId: string | undefined) => 
 };
 
 /** The connections for shared screens, the user's own and the ones they watch. Each has one of its own. */
-export const createStreamController = (context: ActionContext, browser: VoiceBrowser, view: VideoViewReader) => {
-  const { dispatcher, gateway, stores, loadEncryption } = context;
+export const createStreamController = (
+  context: ActionContext,
+  browser: VoiceBrowser,
+  engine: VoiceEngine,
+  view: VideoViewReader,
+) => {
+  const { dispatcher, gateway, stores } = context;
   const connections = new Map<string, RtcConnection>();
   const ownStreams = new Map<string, OwnStream>();
 
@@ -52,11 +54,11 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
   };
 
   const showOwn = (streamKey: string, { getVideo }: Screen) => {
-    dispatcher.dispatch('RTC_VIDEO', {
-      streamKey,
-      userId: parseStreamKey(streamKey).ownerId,
-      video: browser.createStream(getVideo()),
-    });
+    const video = getVideo();
+
+    if (video) {
+      dispatcher.dispatch('RTC_VIDEO', { streamKey, userId: parseStreamKey(streamKey).ownerId, video });
+    }
   };
 
   const create = ({ stream_key: streamKey, rtc_server_id: serverId, rtc_channel_id }: AppEvents['STREAM_CREATE']) => {
@@ -70,11 +72,8 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
       return;
     }
 
-    const environment = createMediaEnvironment(context, browser, {
-      streamKey,
-      source: own?.screen.source ?? createSource(CAMERA_FORMAT).source,
-      getChannelId: () => channelId,
-    });
+    const environment = createMediaEnvironment(context, { streamKey, getChannelId: () => channelId });
+    const connect = own?.screen.connect ?? engine.connectViewer;
 
     connections.set(
       streamKey,
@@ -86,8 +85,8 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
         getChannelId: () => getStreamChannelId(serverId, rtc_channel_id),
         isStage: () => false,
         getSpeakingDelay: () => 0,
-        loadEncryption,
-        connectMedia: (options) => createMediaConnection(environment, options),
+        loadEncryption: engine.loadEncryption,
+        connectMedia: (options) => connect(environment, options),
         createWants: (handlers) => createStreamWants({ ...handlers, getView: () => view.get(streamKey) }),
         onChange: (change) => dispatcher.dispatch('RTC_CONNECTION_CHANGE', { streamKey, change }),
         onLost: () => gateway.send(Opcode.StreamPing, { stream_key: streamKey }),
@@ -102,7 +101,7 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
     });
 
     if (own) {
-      own.stopPreviews ??= startPreviewUploads(context, browser, streamKey, own.screen.getVideo);
+      own.stopPreviews ??= startPreviewUploads(context, browser, streamKey);
       showOwn(streamKey, own.screen);
     }
   };
@@ -157,7 +156,7 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
 
         if (own.stopPreviews) {
           own.stopPreviews();
-          own.stopPreviews = startPreviewUploads(context, browser, streamKey, own.screen.getVideo);
+          own.stopPreviews = startPreviewUploads(context, browser, streamKey);
         }
       }
     },

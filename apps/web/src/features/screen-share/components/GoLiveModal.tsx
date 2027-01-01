@@ -53,7 +53,7 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
 
   const shareDevice = async () => {
     if (cameraId !== null) {
-      finish((await share({ cameraId, microphoneId })) === null);
+      finish((await share({ device: { cameraId, microphoneId } })) === null);
     }
   };
 

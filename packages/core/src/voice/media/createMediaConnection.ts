@@ -2,37 +2,23 @@ import { SECOND, SpeakingFlags } from '@core/constants';
 import type { VideoLayer } from '@core/types';
 import type { VoiceBrowser } from '@core/voice/browser';
 import type { SinkWantsPayload } from '@core/voice/gateway/payloads';
+import { createEncryption } from '@core/voice/e2ee/createEncryption';
+import type { EncryptionLibrary } from '@core/voice/e2ee/types';
 import { createNegotiator } from './createNegotiator';
-import { createOutputs, type OutputSettings } from './createOutputs';
+import { createOutputs } from './createOutputs';
+import { createQuietTracker } from './createQuietTracker';
 import { createStatsReader } from './createStatsReader';
-import type { LocalSource, LocalStreams, MediaConnection, MediaOptions, MediaState } from './types';
+import type { LocalSource, LocalStreams, MediaConnection, MediaEnvironment, MediaOptions, MediaState } from './types';
 import { getCameraQuality, getScreenQuality } from './videoQuality';
 
 const STATS_INTERVAL = 5 * SECOND;
 
-/** After this long without a word, others get fewer pictures of the user's camera. */
-const QUIET_AFTER = 15 * SECOND;
-
-export interface MediaEnvironment {
+interface MediaParts {
   browser: VoiceBrowser;
   source: LocalSource;
 
-  /** In bits per second. */
-  getAudioBitrate: () => number;
-
-  /** The channel always wants the best video. */
-  isFullQuality: () => boolean;
-
-  getOutput: (userId: string) => OutputSettings;
-  getOutputDevice: () => string | null;
-
-  /** Someone else, or the user. */
-  onSpeaking: (userId: string, flags: number) => void;
-
-  onVideo: (userId: string, video: MediaStream | null) => void;
-
-  /** Sound only works after a click. Call `allowSound` in one. */
-  onBlocked: () => void;
+  /** The connection has to be made for it. */
+  library: EncryptionLibrary | null;
 }
 
 const PEER_STATES: Record<Exclude<RTCPeerConnectionState, 'connecting'>, MediaState> = {
@@ -53,27 +39,33 @@ const getState = ({ connectionState, iceConnectionState }: RTCPeerConnection): M
 
 /** The sound and video of one connection, through the browser's WebRTC. */
 export const createMediaConnection = (
+  { browser, source, library }: MediaParts,
   {
-    browser,
-    source,
     getAudioBitrate,
     isFullQuality,
     getOutput,
+    getOutputVolume,
     getOutputDevice,
     onSpeaking: onUserSpeaking,
     onVideo,
     onBlocked,
   }: MediaEnvironment,
-  { kind, userId, layers, encryption, onOffer, onStateChange, onLocalStreams, onSpeaking, onStats }: MediaOptions,
+  { kind, userId, layers, onOffer, onStateChange, onLocalStreams, onSpeaking, onStats }: MediaOptions,
 ): MediaConnection => {
-  const cryptor = encryption?.createCryptor() ?? null;
+  const cryptor = library?.createCryptor() ?? null;
   const peer = browser.createPeer({ bundlePolicy: 'max-bundle', ...(cryptor && { encodedInsertableStreams: true }) });
 
   const outputs = createOutputs({
     browser,
-    getSettings: getOutput,
     getDevice: getOutputDevice,
     onBlocked,
+
+    getSettings: (id) => {
+      const { volume, isMuted } = getOutput(id);
+
+      // Browsers can't play anything louder than it is.
+      return { isMuted, volume: Math.min(Math.max(volume * getOutputVolume(), 0), 1) };
+    },
 
     onSpeaking: (id, isSpeaking) => {
       onUserSpeaking(id, isSpeaking ? SpeakingFlags.Voice : SpeakingFlags.None);
@@ -94,15 +86,14 @@ export const createMediaConnection = (
   /** Everyone whose video is shown. */
   const videos = new Set<string>();
 
-  let isQuiet = false;
-  let quietTimer: ReturnType<typeof setTimeout> | undefined;
+  const quiet = createQuietTracker(() => applyQuality());
   const readStats = createStatsReader();
   let statsTimer: ReturnType<typeof setInterval> | undefined;
 
   const getQuality = () => {
     return kind === 'stream'
       ? getScreenQuality(demand, local.videoSsrc, source.getFormat())
-      : getCameraQuality(demand, local.videoSsrc, { isQuiet, isFull: isFullQuality() });
+      : getCameraQuality(demand, local.videoSsrc, { isQuiet: quiet.isQuiet(), isFull: isFullQuality() });
   };
 
   /** Keeps what the browser has if it refuses. */
@@ -142,17 +133,7 @@ export const createMediaConnection = (
     const isSpeaking = state === 'connected' && local.audioSsrc > 0 && source.isSpeaking();
     const flags = isSpeaking ? SpeakingFlags.Voice : SpeakingFlags.None;
 
-    clearTimeout(quietTimer);
-
-    if (isQuiet && isSpeaking) {
-      isQuiet = false;
-      applyQuality();
-    } else if (!isSpeaking && !isQuiet) {
-      quietTimer = setTimeout(() => {
-        isQuiet = true;
-        applyQuality();
-      }, QUIET_AFTER);
-    }
+    quiet.setSpeaking(isSpeaking);
 
     if (flags !== sentSpeaking.flags) {
       onUserSpeaking(userId, flags);
@@ -270,14 +251,21 @@ export const createMediaConnection = (
   reportSpeaking();
 
   return {
-    cryptor,
+    createEncryption: library && ((setup) => createEncryption({ ...setup, library, getCryptor: () => cryptor })),
 
     setCodecs: (audio, video) => {
       cryptor?.setCodecs(audio, video);
       negotiator.setCodecs(audio, video);
     },
 
-    setServerSdp: negotiator.setServerSdp,
+    setDescription: ({ sdp }) => {
+      if (sdp) {
+        negotiator.setServerSdp(sdp);
+      }
+    },
+
+    // Nothing has to be ready before they send something.
+    addUser: () => undefined,
 
     setUser: (id, audioSsrc, videoSsrc) => {
       cryptor?.setSsrcs(id, audioSsrc, videoSsrc);
@@ -305,7 +293,7 @@ export const createMediaConnection = (
 
     destroy: () => {
       isDestroyed = true;
-      clearTimeout(quietTimer);
+      quiet.stop();
       clearInterval(statsTimer);
       unsubscribe();
       outputs.destroy();

@@ -2,9 +2,7 @@ import { SaveDelay, SECOND } from '@core/constants';
 import { getUserVolume, changeSavedVolume, getKindOfVolume, type UserVolume } from '@core/voice/volumes';
 import type { RtcKind, VoiceSettings } from '@core/types';
 import type { ShownVideo } from '@core/voice/connection/types';
-import { getCameraConstraints } from '@core/voice/media/cameraConstraints';
-import { applyInputProfile } from '@core/voice/inputProfile';
-import { getMicrophoneConstraints } from '@core/voice/media/createMicrophone';
+import type { CameraPreview } from '@core/voice/engine/types';
 import { DEFAULT_VOICE_SETTINGS } from '@core/stores';
 import type { VoiceSession } from '@core/voice/session';
 import type { ActionContext } from './context';
@@ -12,12 +10,6 @@ import type { SettingsActions } from './settings';
 
 const STORAGE_KEY = 'voice';
 const SAVE_DELAY = SECOND / 2;
-
-/** How often a test says how loud the microphone is, in milliseconds. */
-const LEVEL_INTERVAL = 20;
-
-/** In decibels. Nothing is quieter. */
-const SILENCE = -100;
 
 /** Discord saves a volume soon after the user let go of the slider. */
 const VOLUME_DELAY = 2 * SECOND;
@@ -32,10 +24,7 @@ export interface MicrophoneTest {
   stop: () => void;
 }
 
-export interface CameraPreview {
-  stream: MediaStream;
-  stop: () => void;
-}
+export type { CameraPreview } from '@core/voice/engine/types';
 
 /** How the user hears others, and how others hear them. */
 export const createVoiceDeviceActions = (
@@ -79,7 +68,7 @@ export const createVoiceDeviceActions = (
 
   const loadDevices = async () => {
     if (session) {
-      dispatcher.dispatch('VOICE_DEVICES_CHANGE', { devices: await session.browser.listDevices() });
+      dispatcher.dispatch('VOICE_DEVICES_CHANGE', { devices: await session.engine.listDevices() });
     }
   };
 
@@ -99,7 +88,7 @@ export const createVoiceDeviceActions = (
     isSupported: session !== null,
 
     /** Browsers on phones can't share a screen. */
-    canShareScreen: session?.browser.canShareScreen ?? false,
+    canShareScreen: session?.engine.canShareScreen ?? false,
 
     /** On this device only. */
     setSettings: (change: Partial<VoiceSettings>) => dispatcher.dispatch('VOICE_SETTINGS_CHANGE', change),
@@ -111,22 +100,24 @@ export const createVoiceDeviceActions = (
     loadDevices: async () => {
       if (session && !isFollowingDevices) {
         isFollowingDevices = true;
-        session.browser.onDevicesChange(() => void loadDevices());
+        session.engine.onDevicesChange(() => void loadDevices());
       }
 
       await loadDevices();
     },
 
     /** While the user holds or lets go of their key. */
-    setPushToTalkActive: (isActive: boolean) => session?.microphone.setKeyHeld(isActive),
+    setPushToTalkActive: (isActive: boolean) => session?.engine.microphone.setKeyHeld(isActive),
 
     /** The other way around: others don't hear the user while this is on. */
-    setPushToMuteActive: (isActive: boolean) => session?.microphone.setMuteKeyHeld(isActive),
+    setPushToMuteActive: (isActive: boolean) => session?.engine.microphone.setMuteKeyHeld(isActive),
 
     /**
      * Says how loud the user's microphone is in a call, in decibels from -100 to 0. Returns a function that stops it.
      */
-    watchMicrophone: (onLevel: (level: number) => void) => session?.microphone.watchLevel(onLevel) ?? (() => undefined),
+    watchMicrophone: (onLevel: (level: number) => void) => {
+      return session?.engine.microphone.watchLevel(onLevel) ?? (() => undefined);
+    },
 
     /** Everything as it was at first, and everyone as loud as usual again. */
     resetSettings: () => {
@@ -147,40 +138,11 @@ export const createVoiceDeviceActions = (
       onLevel: (level: number) => void,
       { isHeard = true }: { isHeard?: boolean } = {},
     ): Promise<MicrophoneTest | null> => {
-      if (!session) {
-        return null;
-      }
-
-      const { browser } = session;
-      const voice = applyInputProfile(stores.voiceSettings.getState().settings);
-      const track = await browser.openMicrophone(await getMicrophoneConstraints(browser, voice));
-      const meter = browser.createMeter(track);
-      const player = isHeard ? browser.createPlayer(track, () => undefined) : null;
-      const timer = setInterval(() => onLevel(Math.max(meter.getPeak(), SILENCE)), LEVEL_INTERVAL);
-
-      player?.setDevice(voice.outputDeviceId);
-
-      return {
-        stop: () => {
-          clearInterval(timer);
-          meter.destroy();
-          player?.destroy();
-          track.stop();
-        },
-      };
+      return session && { stop: await session.engine.testMicrophone({ isHeard, onLevel }) };
     },
 
     /** Opens the chosen camera for the user alone, like before they answer a call. Throws when they don't allow it. */
-    previewCamera: async (): Promise<CameraPreview | null> => {
-      if (!session) {
-        return null;
-      }
-
-      const { browser } = session;
-      const track = await browser.openCamera(getCameraConstraints(stores.voiceSettings.getState().settings));
-
-      return { stream: browser.createStream(track), stop: () => track.stop() };
-    },
+    previewCamera: async (): Promise<CameraPreview | null> => session && session.engine.previewCamera(),
 
     /** Call it in a click while `isSoundBlocked` is true. */
     allowSound: async () => session?.allowSound(),

@@ -1,4 +1,5 @@
 import type { SoundMeter, SoundPlayer, VoiceBrowser } from '@core/voice/browser';
+import type { OutputSettings } from './types';
 
 /** In decibels. A microphone that's off is quieter, one in a quiet room isn't. */
 const SPEAKING_LEVEL = -80;
@@ -8,16 +9,12 @@ const METER_INTERVAL = 50;
 /** So the short breaks within a sentence don't count. */
 const SILENT_CHECKS = 3;
 
-export interface OutputSettings {
-  /** From 0 to 1. */
-  volume: number;
-
-  isMuted: boolean;
-}
-
 interface OutputsOptions {
   browser: VoiceBrowser;
+
+  /** A volume from 0 to 1. */
   getSettings: (userId: string) => OutputSettings;
+
   getDevice: () => string | null;
   onSpeaking: (userId: string, isSpeaking: boolean) => void;
   onBlocked: () => void;

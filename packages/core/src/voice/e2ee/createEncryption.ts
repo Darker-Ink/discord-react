@@ -1,8 +1,8 @@
-import { VoiceCloseCode, VoiceOpcode } from '@core/constants';
+import { VoiceOpcode } from '@core/constants';
 import { toBase64 } from '@core/lib';
-import type { EncryptionState } from '@core/types';
-import { readUint16, type VoiceMessage } from '@core/voice/gateway/message';
-import type { EncryptionLibrary, EncryptionSession, FrameCryptor } from './types';
+import { createEncryptionRules } from './createRules';
+import { readEncryptionMessage, type EpochPayload, type TransitionPayload } from './readMessage';
+import type { Encryption, EncryptionLibrary, EncryptionSession, EncryptionSetup, FrameCryptor } from './types';
 
 /** The one that goes with the start of a session. It needs no answer from everyone else. */
 const FIRST_TRANSITION = 0;
@@ -10,60 +10,19 @@ const FIRST_TRANSITION = 0;
 /** The first epoch is for a new group. */
 const FIRST_EPOCH = 1;
 
-/** After this many in a row, only a new connection helps. */
-const MAX_INVALID_MESSAGES = 5;
-
-const TRANSITION_ID_LENGTH = 2;
-
-interface TransitionPayload {
-  transition_id: number;
-  protocol_version: number;
-}
-
-interface EpochPayload {
-  epoch: number;
-  protocol_version: number;
-}
-
-interface EncryptionOptions {
+interface EncryptionOptions extends EncryptionSetup {
   library: EncryptionLibrary;
-  userId: string;
-
-  /** The id of the channel, as the voice server knows it. */
-  groupId: string;
-
-  /** Stages can go without. */
-  isOptional: () => boolean;
-
-  /** Everyone in the call, the user too. */
-  getUserIds: () => string[];
-
   getCryptor: () => FrameCryptor | null;
-  send: (op: number, data: unknown) => void;
-  sendBinary: (op: number, data: Uint8Array) => void;
-
-  /** It can't go on. */
-  onFail: (code: number) => void;
-
-  onChange: (state: EncryptionState) => void;
 }
 
 /**
  * Keeps the end-to-end encryption of a connection in step with everyone else's. New keys come in two parts: first
  * everybody gets ready to read with them, and once all are, the voice server says to send with them too.
  */
-export const createEncryption = ({
-  library,
-  userId,
-  groupId,
-  isOptional,
-  getUserIds,
-  getCryptor,
-  send,
-  sendBinary,
-  onFail,
-  onChange,
-}: EncryptionOptions) => {
+export const createEncryption = (options: EncryptionOptions): Encryption => {
+  const { library, userId, groupId, getUserIds, getCryptor, send, sendBinary, onFail, onChange } = options;
+  const { isAllowed, reportInvalid, resetInvalid } = createEncryptionRules(options);
+
   let session: EncryptionSession | null = null;
 
   /** Of the group. */
@@ -72,22 +31,10 @@ export const createEncryption = ({
   /** What's sent next, by transition. */
   const pending = new Map<number, number>();
 
-  let invalidMessages = 0;
-
   /** What others send next or now. Null before the first transition. */
   let received: number | null = null;
 
   let externalSender: Uint8Array | null = null;
-
-  const isAllowed = (next: number, isStart: boolean) => {
-    const allowed = next > 0 || (isStart && isOptional());
-
-    if (!allowed) {
-      onFail(VoiceCloseCode.DowngradeRefused);
-    }
-
-    return allowed;
-  };
 
   const getKeys = (id: string, atVersion: number) => {
     return atVersion > 0 && session ? session.getKeys(id) : null;
@@ -149,27 +96,11 @@ export const createEncryption = ({
     }
   };
 
-  /** Returns whether to try again. */
-  const reportInvalid = (transitionId: number) => {
-    invalidMessages += 1;
-
-    if (invalidMessages >= MAX_INVALID_MESSAGES) {
-      invalidMessages = 0;
-      onFail(VoiceCloseCode.RepeatedInvalidMessages);
-
-      return false;
-    }
-
-    send(VoiceOpcode.InvalidCommitWelcome, { transition_id: transitionId });
-
-    return true;
-  };
-
   const handleCommit = (transitionId: number, data: Uint8Array) => {
     const result = session?.processCommit(data) ?? 'failed';
 
     if (result === 'applied') {
-      invalidMessages = 0;
+      resetInvalid();
       prepare(transitionId, version);
     } else if (result === 'failed' && reportInvalid(transitionId)) {
       start(version);
@@ -178,7 +109,7 @@ export const createEncryption = ({
 
   const handleWelcome = (transitionId: number, data: Uint8Array) => {
     if (session?.processWelcome(data, getUserIds()) === 'applied') {
-      invalidMessages = 0;
+      resetInvalid();
       prepare(transitionId, version);
     } else if (reportInvalid(transitionId) && session) {
       sendBinary(VoiceOpcode.KeyPackage, session.getKeyPackage());
@@ -221,39 +152,28 @@ export const createEncryption = ({
     }
   };
 
-  const handleBinary = (op: number, data: Uint8Array) => {
-    if (op === VoiceOpcode.ExternalSender) {
-      externalSender = data;
-      session?.setExternalSender(data);
-    } else if (op === VoiceOpcode.Proposals) {
-      handleProposals(data);
-    } else if (data.length < TRANSITION_ID_LENGTH) {
-      onFail(VoiceCloseCode.InvalidEncryptionMessage);
-    } else {
-      const handle = op === VoiceOpcode.Welcome ? handleWelcome : handleCommit;
-
-      handle(readUint16(data), data.subarray(TRANSITION_ID_LENGTH));
-    }
+  const handleExternalSender = (data: Uint8Array) => {
+    externalSender = data;
+    session?.setExternalSender(data);
   };
 
   return {
-    /** `version` is the one that the voice server chose for the call. */
     start,
 
-    handleMessage: ({ op, d }: VoiceMessage) => {
-      if (d instanceof Uint8Array) {
-        handleBinary(op, d);
-      } else if (op === VoiceOpcode.PrepareTransition) {
-        handleTransition(d as TransitionPayload);
-      } else if (op === VoiceOpcode.PrepareEpoch) {
-        handleEpoch(d as EpochPayload);
-      } else if (op === VoiceOpcode.ExecuteTransition) {
-        execute((d as Pick<TransitionPayload, 'transition_id'>).transition_id);
-      }
+    handleMessage: (message) => {
+      readEncryptionMessage(message, {
+        onExternalSender: handleExternalSender,
+        onProposals: handleProposals,
+        onCommit: handleCommit,
+        onWelcome: handleWelcome,
+        onTransition: handleTransition,
+        onEpoch: handleEpoch,
+        onExecute: execute,
+        onFail,
+      });
     },
 
-    /** For someone who joined after the last transition was prepared. */
-    addUser: (id: string) => {
+    addUser: (id) => {
       if (received !== null && id !== userId) {
         getCryptor()?.setReceiverKeys(id, getKeys(id, received));
       }
@@ -266,5 +186,3 @@ export const createEncryption = ({
     },
   };
 };
-
-export type Encryption = ReturnType<typeof createEncryption>;

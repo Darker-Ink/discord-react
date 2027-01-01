@@ -8,6 +8,7 @@ import { createReaders, createStores } from '@core/stores';
 import { createForumReader } from '@core/threads';
 import { createVoiceBrowser, type VoiceBrowser } from '@core/voice/browser';
 import type { LoadEncryption } from '@core/voice/e2ee/types';
+import type { NativeVoice } from '@core/voice/native/types';
 
 export interface ClientOptions extends ChallengeHandlers, Pick<GatewayOptions, 'getEarlyConnection'> {
   getProperties: () => ClientProperties;
@@ -24,6 +25,9 @@ export interface ClientOptions extends ChallengeHandlers, Pick<GatewayOptions, '
   /** What calls are made with. It's the browser's own WebRTC where there is one. Without one, the user only shows up in the channel. */
   voiceBrowser?: VoiceBrowser | null;
 
+  /** Discord's own module for calls, in the desktop app. It goes before the browser's. */
+  nativeVoice?: NativeVoice;
+
   /** Opens the Spotify app, to play something in it. Only where it's installed. */
   openSpotify?: () => void;
 
@@ -39,6 +43,7 @@ export const createClient = ({
   storage,
   endpoints: overrides,
   voiceBrowser = createVoiceBrowser(),
+  nativeVoice,
   openSpotify,
   loadEncryption,
   getEarlyConnection,
@@ -87,6 +92,7 @@ export const createClient = ({
     stores,
     storage,
     voiceBrowser,
+    nativeVoice,
     openSpotify,
     loadEncryption,
     ...readers,

@@ -111,6 +111,9 @@ export interface VoiceSettings {
   /** In decibels, from -100 to 0. What's louder is sent. */
   threshold: number;
 
+  /** The desktop app finds the threshold by itself. Browsers can't. */
+  isThresholdAutomatic: boolean;
+
   /** All of them have to be held, like `['ControlLeft', 'KeyV']`. They're codes of keyboard events. Empty without any. */
   pushToTalkKeys: string[];
 

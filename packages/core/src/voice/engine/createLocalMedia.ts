@@ -104,10 +104,6 @@ export const createLocalMedia = ({ dispatcher, stores, permissions }: ActionCont
   return {
     source,
     microphone,
-
-    /** Permissions changed. */
     updateMute,
   };
 };
-
-export type LocalMedia = ReturnType<typeof createLocalMedia>;

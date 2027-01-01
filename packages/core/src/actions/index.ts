@@ -112,6 +112,7 @@ export type { ScheduledEventDetails } from './scheduledEvents';
 export type { StageOptions } from './stages';
 export type { ThreadSearch } from './threads';
 export { UploadError } from './uploads';
+export type { ShareTarget } from './streams';
 export type { OutgoingVoiceEffect } from './voice';
 export type { CameraPreview, MicrophoneTest } from './voiceDevices';
 

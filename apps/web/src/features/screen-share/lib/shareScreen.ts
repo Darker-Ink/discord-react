@@ -1,4 +1,4 @@
-import type { ScreenChoice, ScreenDevice } from '@discord/core';
+import type { ScreenChoice, ShareTarget } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { downloadApps } from '@/features/account/lib/toolModals';
 import { defineAlert, defineModal } from '@/features/modals';
@@ -27,17 +27,17 @@ const isSharing = () => {
 };
 
 /** Starts to share something, or shares it instead of what's shared now. Call it in a click. */
-export const share = (device?: ScreenDevice) => {
+export const share = (target: ShareTarget = {}) => {
   const usesSettings = window.desktop !== undefined;
 
-  return isSharing() ? client.streams.change(device) : client.streams.start({ usesSettings, device });
+  return isSharing() ? client.streams.change(target) : client.streams.start({ usesSettings, ...target });
 };
 
 /** For the desktop app, which chose what to share before it asks. Returns whether it worked. */
 export const shareChoice = async (choice: ScreenChoice) => {
   await window.desktop?.screens.choose(choice);
 
-  const problem = await share();
+  const problem = await share({ choice });
 
   // The system's own window can be closed, and that's fine.
   if (problem === 'denied' && 'id' in choice) {

@@ -201,5 +201,3 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
     },
   };
 };
-
-export type Microphone = ReturnType<typeof createMicrophone>;
