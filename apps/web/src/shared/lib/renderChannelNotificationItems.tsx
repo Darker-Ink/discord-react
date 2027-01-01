@@ -10,7 +10,7 @@ export const renderChannelNotificationItems = (
   inheritedLevel?: number,
 ) => [
   renderMuteItem({
-    name: 'Channel',
+    target: 'channel',
     settings: override,
     onChange: (muted, duration) => void client.guilds.setChannelMuted(guildId, id, muted, duration),
   }),

@@ -46,7 +46,7 @@ const useConversationItems = (channel: Channel) => {
     ],
 
     mute: renderMuteItem({
-      name: type === ChannelType.DM ? <strong>@{name}</strong> : 'Conversation',
+      target: type === ChannelType.DM ? { name: `@${name}` } : 'conversation',
       settings: getOverride(settings, id),
       onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
     }),

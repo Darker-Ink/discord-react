@@ -1,6 +1,6 @@
 import { isMuted, type Mutable } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuItem } from 'discord-mana';
-import type { ReactNode } from 'react';
 import { formatMuteEnd } from './formatMuteEnd';
 
 const MINUTE = 60;
@@ -8,17 +8,26 @@ const HOUR = 60 * MINUTE;
 
 /** In seconds. Null is until it's turned back on. */
 const DURATIONS = [
-  { label: 'For 15 Minutes', duration: 15 * MINUTE },
-  { label: 'For 1 Hour', duration: HOUR },
-  { label: 'For 3 Hours', duration: 3 * HOUR },
-  { label: 'For 8 Hours', duration: 8 * HOUR },
-  { label: 'For 24 Hours', duration: 24 * HOUR },
-  { label: 'Until I turn it back on', duration: null },
+  { label: t.MUTE_DURATION_15_MINUTES, duration: 15 * MINUTE },
+  { label: t.MUTE_DURATION_1_HOUR, duration: HOUR },
+  { label: t.MUTE_DURATION_3_HOURS, duration: 3 * HOUR },
+  { label: t.MUTE_DURATION_8_HOURS, duration: 8 * HOUR },
+  { label: t.MUTE_DURATION_24_HOURS, duration: 24 * HOUR },
+  { label: t.MUTE_DURATION_ALWAYS, duration: null },
 ];
 
+const LABELS = {
+  server: { mute: t.MUTE_SERVER, unmute: t.UNMUTE_SERVER },
+  category: { mute: t.MUTE_CATEGORY, unmute: t.UNMUTE_CATEGORY },
+  channel: { mute: t.MUTE_CHANNEL_GENERIC, unmute: t.UNMUTE_CHANNEL_GENERIC },
+  thread: { mute: t.MUTE_THREAD, unmute: t.UNMUTE_THREAD },
+  post: { mute: t.MUTE_FORUM_POST, unmute: t.UNMUTE_FORUM_POST },
+  conversation: { mute: t.MUTE_CONVERSATION, unmute: t.UNMUTE_CONVERSATION },
+};
+
 export interface MuteItemOptions {
-  /** What gets muted, like "Server" or "Channel". */
-  name: ReactNode;
+  /** What gets muted. A DM goes by its name. */
+  target: keyof typeof LABELS | { name: string };
 
   /** The current settings, if there are any. */
   settings: Mutable | undefined;
@@ -26,25 +35,22 @@ export interface MuteItemOptions {
   onChange: (muted: boolean, duration?: number | null) => void;
 }
 
-/** One string when it can be, so the letters are spaced right. */
-const createLabel = (verb: string, name: ReactNode) => {
-  return typeof name === 'string' ? (
-    `${verb} ${name}`
-  ) : (
-    <>
-      {verb} {name}
-    </>
-  );
+const getLabel = (target: MuteItemOptions['target'], action: 'mute' | 'unmute') => {
+  if (typeof target === 'string') {
+    return intl.string(LABELS[target][action]);
+  }
+
+  return intl.format(action === 'mute' ? t.MUTE_DM : t.UNMUTE_DM, { name: target.name });
 };
 
 /** The menu item to mute or unmute something. Menus read their children, so this can't be a component. */
-export const renderMuteItem = ({ name, settings, onChange }: MuteItemOptions) => {
+export const renderMuteItem = ({ target, settings, onChange }: MuteItemOptions) => {
   if (isMuted(settings)) {
     return (
       <MenuItem
         key="unmute"
         id="unmute"
-        label={createLabel('Unmute', name)}
+        label={getLabel(target, 'unmute')}
         subtext={formatMuteEnd(settings)}
         action={() => onChange(false)}
       />
@@ -52,9 +58,14 @@ export const renderMuteItem = ({ name, settings, onChange }: MuteItemOptions) =>
   }
 
   return (
-    <MenuItem key="mute" id="mute" label={createLabel('Mute', name)} action={() => onChange(true)}>
+    <MenuItem key="mute" id="mute" label={getLabel(target, 'mute')} action={() => onChange(true)}>
       {DURATIONS.map(({ label, duration }) => (
-        <MenuItem key={label} id={`mute-${duration}`} label={label} action={() => onChange(true, duration)} />
+        <MenuItem
+          key={duration}
+          id={`mute-${duration}`}
+          label={intl.string(label)}
+          action={() => onChange(true, duration)}
+        />
       ))}
     </MenuItem>
   );

@@ -60,7 +60,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
 
       <MenuGroup>
         {renderMuteItem({
-          name: 'Server',
+          target: 'server',
           settings,
           onChange: (muted, duration) => void client.guilds.setMuted(guildId, muted, duration),
         })}

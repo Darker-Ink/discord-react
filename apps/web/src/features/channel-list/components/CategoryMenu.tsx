@@ -64,7 +64,7 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
 
       <MenuGroup>
         {renderMuteItem({
-          name: 'Category',
+          target: 'category',
           settings: override,
           onChange: (muted, duration) => void client.guilds.setChannelMuted(guildId, category.id, muted, duration),
         })}

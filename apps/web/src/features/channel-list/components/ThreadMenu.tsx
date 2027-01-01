@@ -14,6 +14,7 @@ import { useCanSend } from '@/shared/hooks/useCanSend';
 import { openHeaderPopoutNext } from '@/shared/hooks/useHeaderPopout';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
@@ -47,6 +48,7 @@ export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuPro
   const unreadIds = useUnreadIdsInside(guildId, id);
   const isDeveloper = useDeveloperMode();
   const canSend = useCanSend(thread);
+  const isPost = useIsPost(thread);
 
   const isModerator = can(Permissions.ManageThreads);
   const isLocked = metadata?.locked ?? false;
@@ -117,7 +119,7 @@ export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuPro
       {member && (
         <MenuGroup>
           {renderMuteItem({
-            name: 'Thread',
+            target: isPost ? 'post' : 'thread',
             settings: { muted: false, ...member },
             onChange: (muted, duration) => void client.threads.setMuted(id, muted, duration),
           })}

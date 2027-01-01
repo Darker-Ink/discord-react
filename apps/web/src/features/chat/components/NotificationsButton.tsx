@@ -3,6 +3,7 @@ import { intl, t } from '@discord-react/intl';
 import { BellIcon, BellSlashIcon, HeaderBar, Menu, MenuGroup, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
+import { useIsPost } from '@/shared/hooks/useIsPost';
 import { client } from '@/shared/lib/client';
 import { renderChannelNotificationItems } from '@/shared/lib/renderChannelNotificationItems';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
@@ -14,10 +15,11 @@ interface NotificationsButtonProps {
 
 const NotificationsMenu = ({ channel, onClose }: NotificationsButtonProps & { onClose: () => void }) => {
   const settings = useGuildSettings(channel.guild_id);
+  const isPost = useIsPost(channel);
 
   const items = isThread(channel)
     ? renderMuteItem({
-        name: 'Thread',
+        target: isPost ? 'post' : 'thread',
         settings: channel.member && { muted: false, ...channel.member },
         onChange: (muted, duration) => void client.threads.setMuted(channel.id, muted, duration),
       })
