@@ -4,6 +4,8 @@ import { playSound } from '@/features/notifications';
 import { client } from '@/shared/lib/client';
 import { watchPressedKeys } from './pressedKeys';
 
+const getInputMode = () => applyInputProfile(client.stores.voiceSettings.getState().settings).inputMode;
+
 /** From the list of the desktop app. The web client has none. */
 const getKeybinds = (wanted: string) =>
   window.desktop
@@ -21,18 +23,13 @@ const getTalkShortcuts = () => {
 };
 
 /** It's for who talks without a key. */
-const getMuteShortcuts = () => {
-  const { inputMode } = client.stores.voiceSettings.getState().settings;
-
-  return inputMode === 'voice-activity' ? getKeybinds('push-to-mute') : [];
-};
+const getMuteShortcuts = () => (getInputMode() === 'voice-activity' ? getKeybinds('push-to-mute') : []);
 
 /** Only where others hear the user while they hold the key. */
 const playKeySound = (isHeld: boolean) => {
   const { channelId, selfMute, selfDeaf } = client.stores.ownVoice.getState();
-  const { inputMode } = applyInputProfile(client.stores.voiceSettings.getState().settings);
 
-  if (channelId !== null && inputMode === 'push-to-talk' && !selfMute && !selfDeaf) {
+  if (channelId !== null && getInputMode() === 'push-to-talk' && !selfMute && !selfDeaf) {
     playSound(isHeld ? 'pushToTalkStart' : 'pushToTalkStop');
   }
 };
@@ -63,10 +60,7 @@ const createHold = (getShortcuts: () => string[][], onChange: (isHeld: boolean) 
  * front. Call it once.
  */
 export const startPushToTalk = () => {
-  const holds = [
-    createHold(getTalkShortcuts, talk),
-    createHold(getMuteShortcuts, client.voice.setPushToMuteActive),
-  ];
+  const holds = [createHold(getTalkShortcuts, talk), createHold(getMuteShortcuts, client.voice.setPushToMuteActive)];
 
   const update = (pressed: string[]) => holds.forEach((hold) => hold(pressed));
 
