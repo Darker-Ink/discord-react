@@ -1,0 +1,25 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--black);
+}
+
+.zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+
+.zoomed:active {
+  cursor: grabbing;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+:global(.full-motion) .smooth {
+  transition: transform 0.15s ease-out;
+}

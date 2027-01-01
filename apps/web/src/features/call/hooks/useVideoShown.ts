@@ -1,9 +1,17 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { setVideoShown } from '@/features/call/lib/shownVideos';
 import { getView } from '@/shared/lib/getView';
 
 /** Says how large a video is, so nothing is sent for the ones that nobody sees. Cameras have no stream key. */
-export const useVideoShown = (elementRef: RefObject<HTMLElement | null>, streamKey: string | null, userId: string) => {
+export const useVideoShown = (
+  elementRef: RefObject<HTMLElement | null>,
+  streamKey: string | null,
+  userId: string,
+  zoom: number,
+) => {
+  const zoomRef = useRef(zoom);
+  const reportRef = useRef<() => void>(undefined);
+
   useEffect(() => {
     const element = elementRef.current;
 
@@ -20,8 +28,15 @@ export const useVideoShown = (elementRef: RefObject<HTMLElement | null>, streamK
       const { devicePixelRatio: ratio } = view;
       const pixelCount = Math.round(element.clientWidth * element.clientHeight * ratio * ratio);
 
-      setVideoShown(streamKey, userId, tile, isVisible && pixelCount > 0 ? { pixelCount, zoom: 1 } : null);
+      setVideoShown(
+        streamKey,
+        userId,
+        tile,
+        isVisible && pixelCount > 0 ? { pixelCount, zoom: zoomRef.current } : null,
+      );
     };
+
+    reportRef.current = report;
 
     const sizes = new view.ResizeObserver(report);
 
@@ -39,4 +54,9 @@ export const useVideoShown = (elementRef: RefObject<HTMLElement | null>, streamK
       setVideoShown(streamKey, userId, tile, null);
     };
   }, [elementRef, streamKey, userId]);
+
+  useEffect(() => {
+    zoomRef.current = zoom;
+    reportRef.current?.();
+  }, [zoom]);
 };

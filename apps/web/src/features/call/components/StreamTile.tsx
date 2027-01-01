@@ -2,6 +2,8 @@ import { HelpArticle, type CallStream } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import hiddenArtwork from '@/features/call/assets/stream-hidden.svg';
 import { useIsOwnPreviewPaused } from '@/features/call/hooks/useIsOwnPreviewPaused';
+import { useIsStreamPaused } from '@/features/call/hooks/useIsStreamPaused';
+import type { StreamZoom } from '@/features/call/hooks/useStreamZoom';
 import { getStreamNotice, STREAM_ERROR } from '@/features/call/lib/streamNotice';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -29,6 +31,10 @@ export interface StreamTileProps {
   isSelected: boolean;
 
   isPaused: boolean;
+
+  /** Without it, it can't be zoomed. */
+  zoom?: StreamZoom;
+
   onResize?: (width: number, height: number) => void;
 
   /** Watches it next to the others. */
@@ -36,9 +42,19 @@ export interface StreamTileProps {
 }
 
 /** Someone's shared screen, or what it looks like before the user watches it. */
-export const StreamTile = ({ participant, width, fit, isSelected, isPaused, onResize, onAdd }: StreamTileProps) => {
+export const StreamTile = ({
+  participant,
+  width,
+  fit,
+  isSelected,
+  isPaused,
+  zoom,
+  onResize,
+  onAdd,
+}: StreamTileProps) => {
   const { id, userId, name, isHidden, isOpen } = participant;
   const isOwnPaused = useIsOwnPreviewPaused(userId);
+  const isStreamPaused = useIsStreamPaused(participant);
   const isOwn = useClientStore('ownVoice', ({ userId: ownId }) => ownId === userId);
   const state = useClientStore('streams', ({ streams }) => streams[id]?.state);
   const video = useClientStore('callVideos', ({ screens }) => screens[id]?.stream ?? null);
@@ -76,11 +92,6 @@ export const StreamTile = ({ participant, width, fit, isSelected, isPaused, onRe
     );
   }
 
-  // It only waits for the server, so there's nothing to load yet.
-  if (isOpen && !isSelected && state === 'connecting' && video === null) {
-    return <div className={styles.content} />;
-  }
-
   if (isOpen && !isSelected) {
     const notice = state && getStreamNotice(state, { name, isOwn, isOwnPaused });
 
@@ -91,7 +102,8 @@ export const StreamTile = ({ participant, width, fit, isSelected, isPaused, onRe
           streamKey={id}
           userId={userId}
           fit={fit}
-          isPaused={isPaused || isOwnPaused || state === 'paused'}
+          isPaused={isPaused || isStreamPaused}
+          zoom={zoom}
           className={styles.content}
           onResize={onResize}
         />

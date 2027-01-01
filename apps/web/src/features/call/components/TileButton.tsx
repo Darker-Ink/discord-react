@@ -14,11 +14,20 @@ interface TileButtonProps {
   /** Only shown while the mouse is on the tile. */
   isOnHover?: boolean;
 
+  isDisabled?: boolean;
+
   onClick: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /** A small button in the corner of a tile. */
-export const TileButton = ({ label, Icon, isPressed, isOnHover = false, onClick }: TileButtonProps) => {
+export const TileButton = ({
+  label,
+  Icon,
+  isPressed,
+  isOnHover = false,
+  isDisabled = false,
+  onClick,
+}: TileButtonProps) => {
   const isIdle = useIsIdle();
 
   return (
@@ -30,6 +39,7 @@ export const TileButton = ({ label, Icon, isPressed, isOnHover = false, onClick 
             className={styles.button}
             aria-label={label}
             aria-pressed={isPressed}
+            disabled={isDisabled}
             onClick={(event) => {
               event.stopPropagation();
               onClick(event);

@@ -1,14 +1,18 @@
 import clsx from 'clsx';
 import { Spinner } from 'discord-mana';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
+import type { StreamZoom } from '@/features/call/hooks/useStreamZoom';
 import { useVideoShown } from '@/features/call/hooks/useVideoShown';
+import { useVideoStream } from '@/features/call/hooks/useVideoStream';
+import { MIN_ZOOM } from '@/features/call/lib/streamZoom';
+import { ZoomFrame } from './ZoomFrame';
 import styles from './CallVideo.module.css';
 
 /** `landscape` fills the tile too, but shows all of a picture that's higher than wide. */
 export type VideoFit = 'contain' | 'cover' | 'landscape';
 
 interface CallVideoProps {
-  /** Null while it loads. */
+  /** Null while there's nothing to load yet. */
   stream: MediaStream | null;
 
   /** Null for a camera. */
@@ -21,6 +25,10 @@ interface CallVideoProps {
   isMirrored?: boolean;
 
   isPaused?: boolean;
+
+  /** Without it, it can't be zoomed. */
+  zoom?: StreamZoom;
+
   onResize?: (width: number, height: number) => void;
   className?: string;
 
@@ -36,73 +44,58 @@ export const CallVideo = ({
   fit = 'contain',
   isMirrored = false,
   isPaused = false,
+  zoom,
   onResize,
   className,
   children,
 }: CallVideoProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isLoading, setLoading] = useState(true);
+  const [loadedStream, setLoadedStream] = useState<MediaStream | null>(null);
+  const isLoading = !stream || loadedStream !== stream;
   const [isHigh, setHigh] = useState(false);
 
-  useVideoShown(wrapperRef, streamKey, userId);
+  /** Nothing says that a screen is on its way until its video is there. */
+  const isScreen = streamKey !== null;
 
-  useEffect(() => {
-    const video = videoRef.current;
+  useVideoShown(wrapperRef, streamKey, userId, zoom?.level ?? MIN_ZOOM);
 
-    if (!video) {
-      return;
-    }
-
-    setLoading(true);
-    video.srcObject = stream;
-
-    return () => {
-      video.srcObject = null;
-    };
-  }, [stream]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-
-    if (!video || !stream) {
-      return;
-    }
-
-    if (isPaused) {
-      video.pause();
-    } else {
-      // It fails when something else is loaded meanwhile, and that plays by itself.
-      video.play().catch(() => undefined);
-    }
-  }, [stream, isPaused]);
+  useVideoStream(videoRef, stream, isPaused);
 
   const handleResize = () => {
     const { videoWidth: width = 0, videoHeight: height = 0 } = videoRef.current ?? {};
 
     setHigh(width < height);
+
+    if (width > 0 && height > 0) {
+      zoom?.setRatio(width / height);
+    }
+
     onResize?.(width, height);
   };
 
-  return (
-    <div ref={wrapperRef} className={clsx(styles.wrapper, className)}>
-      <video
-        ref={videoRef}
-        className={clsx(
-          styles.video,
-          (fit === 'cover' || (fit === 'landscape' && !isHigh)) && styles.cover,
-          isMirrored && styles.mirrored,
-        )}
-        autoPlay={!isPaused}
-        muted
-        playsInline
-        onLoadedData={() => setLoading(false)}
-        onResize={handleResize}
-      />
+  const video = (
+    <video
+      ref={videoRef}
+      className={clsx(
+        styles.video,
+        (fit === 'cover' || (fit === 'landscape' && !isHigh)) && styles.cover,
+        isMirrored && styles.mirrored,
+      )}
+      autoPlay={!isPaused}
+      muted
+      playsInline
+      onLoadedData={() => setLoadedStream(stream)}
+      onResize={handleResize}
+    />
+  );
 
+  return (
+    <div ref={wrapperRef} className={clsx(styles.wrapper, isScreen && styles.screen, className)}>
+      {zoom ? <ZoomFrame zoom={zoom}>{video}</ZoomFrame> : video}
       {children}
 
-      {!isPaused && (
+      {!isPaused && (stream || !isScreen) && (
         <div className={clsx(styles.placeholder, isLoading && styles.loading)}>
           {isLoading && (
             <>

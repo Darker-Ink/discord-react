@@ -13,6 +13,7 @@ import { useState, type ReactNode } from 'react';
 import { useVoiceStatus } from '@/features/soundboard';
 import { useSpeaking } from '@/shared/hooks/useSpeaking';
 import { useIsUnwanted } from '@/shared/hooks/useIsUnwanted';
+import { useStreamZoom } from '@/features/call/hooks/useStreamZoom';
 import type { ClickTile, OpenTileMenu, TileParticipant } from '@/features/call/lib/types';
 import { client } from '@/shared/lib/client';
 import { parseStreamKey } from '@discord/core';
@@ -94,6 +95,8 @@ export const ParticipantTile = ({
   const [isHovered, setHovered] = useState(false);
   const { isBlocked, isIgnored } = useIsUnwanted(userId);
   const isSpeaking = useSpeaking(userId) && !isStream;
+  const streamZoom = useStreamZoom();
+  const zoom = isStream && isFocused ? streamZoom : undefined;
   const voiceStatus = useVoiceStatus(userId);
 
   const speakingStyles = useSpeakingStyles({
@@ -129,6 +132,7 @@ export const ParticipantTile = ({
             fit={fit}
             isSelected={isSelected}
             isPaused={isPaused}
+            zoom={zoom}
             onResize={onVideoResize}
             onAdd={() => client.streams.watch(parseStreamKey(participant.id), { isAdded: true })}
           />
@@ -164,6 +168,7 @@ export const ParticipantTile = ({
           isIgnored={isIgnored}
           isFocused={isFocused}
           buttons={buttons}
+          zoom={zoom}
           buttonsBottom={buttonsBottom}
           onMenu={onMenu}
         />

@@ -22,6 +22,9 @@ export default defineMessages({
   CURRENTLY_IN_VOICE_EMPTY: 'No one is currently in voice',
   FOCUS_PARTICIPANT: 'Focus This Person',
   GO_LIVE_TILE_SCREEN: '{username}’s Screen',
+  GO_LIVE_ZOOM_IN: 'Zoom in',
+  GO_LIVE_ZOOM_LEVEL: 'Zoom level',
+  GO_LIVE_ZOOM_OUT: 'Zoom out',
   GRID_VIEW: 'Grid View',
   GUEST_NAME_SUFFIX: '(Guest)',
   HIDE_SELF_STREAM_CONFIRMATION_BODY:

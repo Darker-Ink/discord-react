@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { MoreHorizontalIcon, VoiceNormalIcon, VoiceXIcon } from 'discord-mana';
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
+import type { StreamZoom } from '@/features/call/hooks/useStreamZoom';
 import { useIsIdle } from '@/features/call/lib/idle';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';
 import type { OpenTileMenu } from '@/features/call/lib/types';
@@ -10,11 +11,15 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import { TileButton } from './TileButton';
 import { TileName, type TileNameProps } from './TileName';
+import { ZoomControls } from './ZoomControls';
 import styles from './TileOverlay.module.css';
 
 interface TileOverlayProps extends TileNameProps {
   /** It's the large one. */
   isFocused: boolean;
+
+  /** For a screen that can be zoomed. */
+  zoom?: StreamZoom;
 
   onMenu?: OpenTileMenu;
 
@@ -26,7 +31,7 @@ interface TileOverlayProps extends TileNameProps {
 }
 
 /** The name and the buttons over a tile. */
-export const TileOverlay = ({ isFocused, onMenu, buttons, buttonsBottom, ...nameProps }: TileOverlayProps) => {
+export const TileOverlay = ({ isFocused, zoom, onMenu, buttons, buttonsBottom, ...nameProps }: TileOverlayProps) => {
   const { participant, width } = nameProps;
   const { kind, userId } = participant;
   const isIdle = useIsIdle();
@@ -49,7 +54,15 @@ export const TileOverlay = ({ isFocused, onMenu, buttons, buttonsBottom, ...name
             <TileName {...nameProps} />
           </div>
 
-          {buttons && <div className={clsx(styles.buttons, isIdle && styles.idle)}>{buttons}</div>}
+          {(buttons || (zoom && kind === 'stream' && participant.isOpen)) && (
+            <div className={clsx(styles.buttons, isIdle && styles.idle)} style={{ marginBottom: buttonsBottom }}>
+              {zoom && kind === 'stream' && participant.isOpen && (
+                <ZoomControls participant={participant} zoom={zoom} />
+              )}
+
+              {buttons}
+            </div>
+          )}
 
           {!buttons && !isFocused && onMenu && (
             <div className={clsx(styles.buttons, isIdle && styles.idle)} style={{ marginBottom: buttonsBottom }}>
