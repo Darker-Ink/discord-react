@@ -28,11 +28,16 @@
 }
 
 .inModal {
+  --person-actions-gap: 0;
+
+  height: 61px;
   margin-inline: 0;
+  padding-inline: 8px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.divider.inModal:first-child {
-  background-color: transparent;
+.inModal:hover {
+  border-color: transparent;
 }
 
 .active,

@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Field, ImagePlusIcon, LottieAnimation } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { StickerImage, type StickerImageProps } from '@/shared/components/StickerImage/StickerImage';
+import { StickerFailed } from '@/shared/components/StickerImage/StickerFailed';
 import styles from './StickerPreview.module.css';
 
 interface StickerPreviewProps {
@@ -13,21 +15,34 @@ interface StickerPreviewProps {
   isLottie?: boolean;
 }
 
+/** In pixels. */
+const SIZE = 160;
+
 const loadAnimation = async (url: string): Promise<unknown> => (await fetch(url)).json();
 
 const Picture = ({ sticker, url, isLottie, label }: StickerPreviewProps & { label: string }) => {
+  const [failedUrl, setFailedUrl] = useState<string>();
+
   if (sticker) {
-    return <StickerImage sticker={sticker} size={160} />;
+    return <StickerImage sticker={sticker} size={SIZE} />;
   }
 
   if (!url) {
     return <ImagePlusIcon size="lg" color="currentColor" aria-label={label} />;
   }
 
+  if (url === failedUrl) {
+    return (
+      <div className={styles.sticker} role="img" aria-label={intl.string(t.ERROR_LOADING_STICKER)}>
+        <StickerFailed size={SIZE} />
+      </div>
+    );
+  }
+
   return isLottie ? (
     <LottieAnimation key={url} className={styles.sticker} importData={() => loadAnimation(url)} />
   ) : (
-    <img className={styles.sticker} src={url} alt="" />
+    <img className={styles.sticker} src={url} alt="" onError={() => setFailedUrl(url)} />
   );
 };
 

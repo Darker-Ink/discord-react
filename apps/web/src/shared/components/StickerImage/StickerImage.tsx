@@ -2,14 +2,12 @@ import type { Sticker } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { StickerFormatType } from 'discord-api-types/v10';
 import clsx from 'clsx';
-import { getStickerURL, LottieAnimation, StickerSadIcon, Text } from 'discord-mana';
+import { getStickerURL, LottieAnimation } from 'discord-mana';
 import { useState } from 'react';
 import { usePlaysStickers } from '@/shared/hooks/usePlaysStickers';
 import { getStickerAnimationURL } from '@/shared/lib/cdn';
+import { StickerFailed } from './StickerFailed';
 import styles from './StickerImage.module.css';
-
-/** Smaller ones have no space for the text of an error, in pixels. */
-const MIN_TEXT_SIZE = 33;
 
 const animations = new Map<string, Promise<unknown>>();
 
@@ -77,17 +75,7 @@ export const StickerImage = ({
 
   const renderPicture = () => {
     if (hasFailed) {
-      return (
-        <div className={styles.failed}>
-          <StickerSadIcon size="custom" width={20} height={20} color="var(--text-default)" />
-
-          {size >= MIN_TEXT_SIZE && (
-            <Text variant="body-sm/normal" color="text-default">
-              {intl.string(t.STICKER_ASSET_LOAD_ERROR)}
-            </Text>
-          )}
-        </div>
-      );
+      return <StickerFailed size={size} />;
     }
 
     if (format === StickerFormatType.Lottie) {

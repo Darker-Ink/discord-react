@@ -17,7 +17,7 @@ export interface PeopleListRowProps {
   /** Something in the row has a menu open. */
   isActive?: boolean;
 
-  /** Without the space around it. */
+  /** Without the space around it, and with a line below each instead of between them. */
   isInModal?: boolean;
 
   children: (isHighlighted: boolean) => ReactNode;
@@ -46,9 +46,7 @@ export const PeopleListRow = ({
 
   return (
     <>
-      <div
-        className={clsx(styles.divider, isInModal && styles.inModal, (isOpen || isHovered) && styles.hiddenDivider)}
-      />
+      {!isInModal && <div className={clsx(styles.divider, (isOpen || isHovered) && styles.hiddenDivider)} />}
 
       <div
         className={clsx(styles.row, isInModal && styles.inModal, isOpen && styles.active)}

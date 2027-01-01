@@ -13,7 +13,7 @@ const noPermission = defineAlert(() => ({
   subtitle: intl.string(t.WARNING_SCREEN_RECORDING_PERMISSION_BODY),
 }));
 
-const screenShareUnavailable = defineAlert(() => ({
+export const screenShareUnavailable = defineAlert(() => ({
   title: intl.string(t.SCREENSHARE_UNAVAILABLE),
   subtitle: intl.string(t.SCREENSHARE_UNAVAILABLE_DOWNLOAD_APP),
   buttonText: intl.string(t.DOWNLOAD_APP),

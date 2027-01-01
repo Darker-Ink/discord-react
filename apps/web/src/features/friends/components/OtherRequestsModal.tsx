@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useListedPeople } from '@/features/friends/hooks/usePeople';
 import { useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
+import styles from './OtherRequestsModal.module.css';
 import { RequestRow } from './RequestRow';
 
 /** Requests that are probably spam, or from people the user ignores. Closes after the last one is answered. */
@@ -36,7 +37,7 @@ export const OtherRequestsModal = (props: ModalRenderProps) => {
           : []
       }
     >
-      <div>
+      <div className={styles.requests}>
         {ignored.map((person) => (
           <RequestRow
             key={person.id}

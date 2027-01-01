@@ -23,7 +23,7 @@ const notFriends = defineConfirm(({ user }: { user: Person }) => ({
   onConfirm: () => void addFriend(user),
 }));
 
-const callConfirm = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
+export const callConfirm = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
   title: intl.string(t.CALL_USER_PROMPT_HEADER),
   subtitle: intl.string(t.CALL_USER_BODY),
   confirmText: intl.string(t.CALL_USER_CONFIRM),
