@@ -2,6 +2,7 @@ export * from './account';
 export * from './activityInstance';
 export * from './ageCheck';
 export * from './channel';
+export * from './collectible';
 export * from './command';
 export * from './dataRequest';
 export * from './draft';

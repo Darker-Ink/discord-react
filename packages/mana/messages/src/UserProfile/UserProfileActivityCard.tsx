@@ -31,6 +31,7 @@ import {
   UserPlayIcon,
   type IconProps,
 } from '@discord-mana/icons';
+import { getPlatformGlyphURL } from '@discord-mana/icons/artwork';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import {
   formatDurationA11y,
@@ -277,7 +278,8 @@ const ActivityHeader = ({
   const i18n = useUserProfileI18n();
   const resolvers = useMessageResolvers();
   const { text, platform, platformLabel } = getActivityHeading(activity, i18n);
-  const platformIcon = platform != null ? resolvers.getActivityPlatformIconURL?.(platform) : null;
+  const platformIcon =
+    platform != null ? (resolvers.getActivityPlatformIconURL?.(platform) ?? getPlatformGlyphURL(platform)) : null;
   if (text == null || text === '')
     return <div className={clsx(styles.headerContextMenu, styles.absolute)}>{contextMenu}</div>;
   return (
@@ -290,7 +292,7 @@ const ActivityHeader = ({
             aria-label={platformLabel}
             aria-hidden={platformLabel == null}
             className={styles.platformIcon}
-            style={{ maskImage: `url(${platformIcon})`, WebkitMaskImage: `url(${platformIcon})` }}
+            style={{ maskImage: `url("${platformIcon}")`, WebkitMaskImage: `url("${platformIcon}")` }}
           />
         )}
       </Text>

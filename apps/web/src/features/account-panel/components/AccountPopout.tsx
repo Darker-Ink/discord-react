@@ -2,14 +2,18 @@ import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   Dialog,
+  ProfileEffects,
+  ProfileFrame,
   ScrollerThin,
   UserProfileActivities,
   UserProfileBioSection,
   UserProfileThemeContainer,
   useProfileAssets,
+  useProfileFrameFadeIn,
   useUserProfileData,
   type APIPresence,
 } from 'discord-mana';
+import { useState } from 'react';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
 import { ProfileContexts, openFullProfile, useProfileData } from '@/features/user-profile';
 import { useStreamerMode } from '@/shared/lib/streamerMode';
@@ -32,6 +36,8 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
   const avatarSrc = useProfileAssets().profileAvatarURL({ user, canAnimate: false, size: AVATAR_SIZE });
 
   const hidesPersonalInfo = useStreamerMode('hidesPersonalInfo');
+  const fadeIn = useProfileFrameFadeIn(data.displayProfile?.profileFrameSkuId, data.profileFrame);
+  const [isHovering, setHovering] = useState(false);
 
   const openProfile = () => {
     onClose();
@@ -44,7 +50,12 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
   };
 
   return (
-    <Dialog aria-label={intl.string(t.USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL)} className={styles.popout}>
+    <Dialog
+      aria-label={intl.string(t.USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL)}
+      className={styles.popout}
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+    >
       <UserProfileThemeContainer
         userId={user.id}
         displayProfile={data.displayProfile}
@@ -68,6 +79,9 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
           <UserProfileActivities user={user} presence={data.presence} isCurrentUser onViewAllActivity={openActivity} />
           <AccountPopoutActions user={user} status={presence.status} onClose={onClose} />
         </ScrollerThin>
+
+        {data.profileEffect && <ProfileEffects profileEffect={data.profileEffect} isHovering={isHovering} />}
+        {data.profileFrame && <ProfileFrame frame={data.profileFrame} fadeIn={fadeIn} />}
       </UserProfileThemeContainer>
     </Dialog>
   );

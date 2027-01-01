@@ -20,6 +20,7 @@ export * from './gameRelationships';
 export type { GuildListState } from './guildList';
 export * from './drafts';
 export * from './featureReadStates';
+export * from './collectibles';
 export * from './commands';
 export * from './interactions';
 export * from './guilds';

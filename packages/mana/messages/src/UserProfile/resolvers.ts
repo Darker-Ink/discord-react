@@ -94,8 +94,8 @@ export interface UserProfileResolvers {
   /** The icon of an activity's app, which its card shows without a large image (else an unknown game icon). */
   getApplicationIconURL?: (applicationId: string) => string | null | undefined;
   /**
-   * The white logo of the platform an activity runs on (`spotify`, `twitch`, `youtube`, `xbox`, `playstation`,
-   * `crunchyroll`…), which activity cards mask next to their heading; without one they leave it out.
+   * The white logo of the platform an activity runs on (`spotify`, `twitch`, `xbox`…), which activity cards mask
+   * next to their heading. Defaults to the client's.
    */
   getActivityPlatformIconURL?: (platform: string) => string | null | undefined;
 }

@@ -6,6 +6,7 @@ import { createAuthActions } from './auth';
 import { createAutoModActions } from './autoMod';
 import { createCallActions } from './calls';
 import { createChannelManagementActions } from './channelManagement';
+import { createCollectibleActions } from './collectibles';
 import { createCommandActions } from './commands';
 import { createCommunityActions } from './community';
 import { createConnectionActions } from './connections';
@@ -143,6 +144,8 @@ export const createActions = (context: ActionContext) => {
     autoMod: createAutoModActions(context),
     calls: createCallActions(context),
     channels: { ...createTypingActions(context), ...createChannelManagementActions(context) },
+
+    collectibles: createCollectibleActions(context),
 
     commands: createCommandActions(context, {
       sender,

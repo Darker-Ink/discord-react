@@ -7,6 +7,7 @@ import { createCallVideosStore } from './callVideos';
 import { createCallViewsStore } from './callViews';
 import { createArchivedThreadsStore } from './archivedThreads';
 import { createChannelsStore } from './channels';
+import { createCollectiblesStore } from './collectibles';
 import { createCommandsStore } from './commands';
 import { createCurrentUserStore } from './currentUser';
 import { createForumPostsStore } from './forumPosts';
@@ -198,6 +199,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     pins: createPinsStore(dispatcher, independent),
     reactors: createReactorsStore(dispatcher),
     search: createSearchStore(dispatcher, independent),
+    collectibles: createCollectiblesStore(dispatcher),
     commands: createCommandsStore(dispatcher, independent),
 
     friends: createFriendsStore(independent),

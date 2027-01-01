@@ -9,6 +9,7 @@ import { getVisibleProfile, withoutActivities } from '@/features/user-profile/li
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
+import { useProfileCollectibles } from '@/shared/hooks/useProfileCollectibles';
 import { client } from '@/shared/lib/client';
 import { useStreamerMode } from '@/shared/lib/streamerMode';
 
@@ -28,6 +29,13 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   const widgetData = useWidgetData(userId);
   const loaded = useClientStore('profiles', (state) => state.profiles[userId]?.[guildId ?? ME]);
   const profile = loaded?.profile as APIUserProfile | null | undefined;
+
+  const visibleProfile = useMemo(
+    () => (profile ? getVisibleProfile(profile, member, parts) : null),
+    [profile, member, parts],
+  );
+
+  const { profileEffect, profileFrame } = useProfileCollectibles(visibleProfile, guildId);
   const isOld = loaded?.loadedAt === 0;
 
   useEffect(() => {
@@ -44,7 +52,9 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
     () =>
       ({
         ...widgetData,
-        profile: profile ? getVisibleProfile(profile, member, parts) : null,
+        profile: visibleProfile,
+        profileEffect,
+        profileFrame,
         presence: presence ?? { status: 'offline' },
         relationshipType: relationship?.type ?? null,
         isIgnored: relationship?.user_ignored ?? false,
@@ -53,6 +63,6 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
         note: hidesPersonalInfo ? null : (note ?? null),
         guild: guild ? { ...guild, roles: Object.values(guild.roles) } : null,
       }) as UserProfileDataProps,
-    [profile, member, parts, presence, relationship, note, guild, widgetData, hidesPersonalInfo],
+    [visibleProfile, profileEffect, profileFrame, presence, relationship, note, guild, widgetData, hidesPersonalInfo],
   );
 };

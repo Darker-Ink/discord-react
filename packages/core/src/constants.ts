@@ -581,6 +581,11 @@ export const Routes = {
     widgets: (guildId: string) => route`/guilds/${guildId}/space/widgets/hydrate`,
   },
 
+  /** Something from the shop, with its pictures. */
+  collectibles: {
+    product: (skuId: string) => route`/collectibles-products/${skuId}`,
+  },
+
   /** Servers of games like Minecraft that members can play on. */
   gameServers: {
     all: (guildId: string) => route`/guilds/${guildId}/game-servers`,

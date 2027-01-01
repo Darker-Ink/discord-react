@@ -15,6 +15,7 @@ import {
   type StatusType,
 } from 'discord-mana';
 import type { CustomStatus } from '@/features/users/lib/customStatus';
+import { useProfileCollectibles } from '@/shared/hooks/useProfileCollectibles';
 import styles from './StatusPreview.module.css';
 
 const THEME_TYPE = 'POPOUT';
@@ -43,7 +44,8 @@ export const StatusPreview = ({
   placeholder,
   hasEntered,
 }: StatusPreviewProps) => {
-  const { displayProfile, displayName, profileEffect } = useUserProfileData(user, null, { profile });
+  const { displayProfile, displayName } = useUserProfileData(user, null, { profile });
+  const { profileEffect } = useProfileCollectibles(profile ?? null, null);
   const assets = useProfileAssets();
 
   const avatarSrc = assets.profileAvatarURL({ user, canAnimate: false, size: AVATAR_SIZE });
