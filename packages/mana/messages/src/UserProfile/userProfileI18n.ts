@@ -72,6 +72,8 @@ export const DEFAULT_USER_PROFILE_I18N = {
   COPY_ADD_APP_URL: 'Copy Add App URL',
   SERVER_TAG_LABEL: (tag: string) => `Server Tag: ${tag}`,
   UNABLE_TO_LOAD_PROFILE: 'Unable to load parts of profile',
+  BLOCKED: 'You blocked them',
+  IGNORED: 'You ignored them',
   SHOW_RESTRICTED_PROFILE: 'Show Profile?',
   /** Before and after their name: "You blocked Nelly, so just making sure." */
   YOU_BLOCKED: 'You blocked',
