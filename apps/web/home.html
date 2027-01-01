@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkcord, an open-source client for Discord</title>
+    <meta
+      name="description"
+      content="An unofficial, open-source client for Discord, in your browser or on your desktop."
+    />
+    <meta property="og:title" content="Inkcord, an open-source client for Discord" />
+    <meta
+      property="og:description"
+      content="An unofficial, open-source client for Discord, in your browser or on your desktop."
+    />
+    <meta name="theme-color" content="#1a1a1e" />
+    <link rel="icon" href="/src/app/assets/favicon.ico" />
+    <link rel="canonical" href="https://inkcord.discord-mana.dev/" />
+
+    <!-- People who are logged in go on to the app. -->
+    <script>
+      if (localStorage.getItem('discord-react:token')) {
+        location.replace('/channels/@me');
+      }
+    </script>
+
+    <link rel="stylesheet" href="/src/home/styles/index.css" />
+  </head>
+
+  <body>
+    <header class="bar width">
+      <a class="brand" href="/">
+        <img src="/src/shared/assets/brand/octopus.svg" width="36" height="36" alt="" />
+        Inkcord
+      </a>
+
+      <span class="badge">Unofficial client</span>
+
+      <nav class="links">
+        <a href="#download">Download</a>
+        <a href="https://github.com/Darker-Ink/inkcord">Source code</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro width">
+        <h1>An <span class="together">open-source</span> client for Discord</h1>
+        <p class="lead">Discord rebuilt in React, with plugins and a lot more settings.</p>
+
+        <div class="actions">
+          <a class="button main" href="/login">Open in browser</a>
+          <a class="button" href="#download">Download</a>
+        </div>
+
+        <p class="risk">Discord doesn't allow clients like this and can disable your account for using one.</p>
+      </div>
+
+      <div class="stage width">
+        <svg class="octopus" viewBox="84 80 344 352" aria-hidden="true">
+          <path
+            fill="#5865f2"
+            d="M256 84C344 84 404 146 404 228C404 262 398 288 398 312C398 336 424 334 424 362C424 390 396 404 370 396C350 390 340 376 330 376C316 376 320 428 290 428C264 428 270 384 256 384C242 384 248 428 222 428C192 428 196 376 182 376C172 376 162 390 142 396C116 404 88 390 88 362C88 334 114 336 114 312C114 288 108 262 108 228C108 146 168 84 256 84Z"
+          />
+          <g class="eyes" fill="#fff">
+            <rect x="187" y="215" width="34" height="58" rx="17" />
+            <rect x="291" y="215" width="34" height="58" rx="17" />
+          </g>
+        </svg>
+
+        <img
+          class="window"
+          src="/src/home/pictures/chat.webp"
+          srcset="/src/home/pictures/chat.webp 1080w, /src/home/pictures/chat@2x.webp 2160w"
+          sizes="(max-width: 1168px) 94vw, 1120px"
+          width="1080"
+          height="675"
+          alt="Inkcord with a made-up server: channels on the left, a chat about a small game in the middle and its members on the right."
+        />
+      </div>
+
+      <section id="download" class="download width">
+        <h2>Download</h2>
+
+        <ul>
+          <li><a class="button main" href="/download/win32-x64">Windows</a></li>
+          <li><a class="button main" href="/download/darwin-arm64">Mac (Apple silicon)</a></li>
+          <li><a class="button main" href="/download/darwin-x64">Mac (Intel)</a></li>
+          <li><a class="button main" href="/download/linux-x64">Linux (.deb)</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="end width">
+      <p>Inkcord isn't made by or affiliated with Discord Inc.</p>
+
+      <nav>
+        <a href="https://github.com/Darker-Ink/inkcord">Source code</a>
+        <a href="https://github.com/Darker-Ink/inkcord/blob/master/NOTICE.md">Licenses</a>
+      </nav>
+    </footer>
+  </body>
+</html>

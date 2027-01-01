@@ -7,13 +7,14 @@ import { getCommit } from './build/commit.ts';
 import { clientProperties } from './build/clientProperties/index.ts';
 import { devSourceMaps } from './build/devSourceMaps.ts';
 import { fastConnect } from './build/fastConnect.ts';
+import { homePage } from './build/homePage.ts';
 import { siteHeaders } from './build/siteHeaders.ts';
 import { version } from './build/version.ts';
 
 /** Before it's minified, in bytes. */
 const MAX_CHUNK_SIZE = 1_500_000;
 
-/** `vite build --mode site`, for client.discord-mana.dev. */
+/** `vite build --mode site`, for inkcord.discord-mana.dev. It has a home page too, which the desktop app doesn't need. */
 const SITE = 'site';
 
 const commit = getCommit();
@@ -31,7 +32,7 @@ export default defineConfig(({ mode }) => ({
     clientProperties(),
     fastConnect(),
     devSourceMaps(),
-    mode === SITE && [siteHeaders(), version(commit)],
+    mode === SITE && [homePage(), siteHeaders(), version(commit)],
   ],
   define: { 'import.meta.env.COMMIT': JSON.stringify(commit) },
   resolve: { tsconfigPaths: true },

@@ -35,14 +35,12 @@ export const siteHeaders = (): Plugin => ({
     order: 'post',
 
     handler(_options, bundle) {
-      const page = bundle['index.html'];
+      const pages = Object.values(bundle).filter((file) => file.type === 'asset' && file.fileName.endsWith('.html'));
 
-      if (page?.type !== 'asset') {
-        this.error('The page is missing');
-      }
-
-      // The map with the names of the files.
-      const scripts = [...String(page.source).matchAll(INLINE_SCRIPT)].map(([, script = '']) => hash(script));
+      // The map with the names of the files, and the one that sends people from the home page to the app.
+      const scripts = pages
+        .flatMap((page) => [...String('source' in page && page.source).matchAll(INLINE_SCRIPT)])
+        .map(([, script = '']) => hash(script));
 
       const source = Object.entries(getHeaders(scripts))
         .map(([path, headers]) => {
