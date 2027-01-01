@@ -13,8 +13,8 @@ const isUser = (user: PartialUser): user is User => user.username !== undefined;
  * Keeps the fields that a partial user doesn't have. Someone who didn't change stays the same object: users come with
  * every message, and what shows them would render again for each.
  */
-const mergeUsers = ({ users }: UsersState, incoming: Iterable<PartialUser | undefined>): Partial<UsersState> => {
-  const merged = { ...users };
+const mergeUsers = (state: UsersState, incoming: Iterable<PartialUser | undefined>): UsersState => {
+  let merged = state.users;
 
   for (const user of incoming) {
     if (!user) {
@@ -29,12 +29,18 @@ const mergeUsers = ({ users }: UsersState, incoming: Iterable<PartialUser | unde
 
     const next = { ...known, ...user } as User;
 
-    if (!isEqual(known, next)) {
-      merged[user.id] = next;
+    if (isEqual(known, next)) {
+      continue;
     }
+
+    if (merged === state.users) {
+      merged = { ...merged };
+    }
+
+    merged[user.id] = next;
   }
 
-  return { users: merged };
+  return merged === state.users ? state : { users: merged };
 };
 
 /** Everyone the client has seen. */

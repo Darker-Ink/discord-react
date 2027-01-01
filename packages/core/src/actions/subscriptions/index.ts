@@ -28,7 +28,12 @@ export const createSubscriptionActions = ({ gateway, dispatcher, stores }: Actio
     return Object.fromEntries(guildIds.map((id) => [id, subscriptions.describe(id)]));
   };
 
-  const getOtherGuildIds = () => subscriptions.guildIds().filter((id) => id !== openGuildId);
+  /** Everything but the open server and the one of the voice channel that the user is in. */
+  const getOtherGuildIds = () => {
+    const { guildId: voiceGuildId } = stores.ownVoice.getState();
+
+    return subscriptions.guildIds().filter((id) => id !== openGuildId && id !== voiceGuildId);
+  };
 
   const reopen = () => {
     if (openGuildId && openGuildId in stores.guilds.getState().guilds) {

@@ -2,6 +2,7 @@ export * from './base64';
 export * from './channelTypes';
 export * from './editable';
 export * from './names';
+export * from './limitCalls';
 export * from './nitro';
 export * from './isEqual';
 export * from './privateChannels';

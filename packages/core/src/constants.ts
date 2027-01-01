@@ -7,6 +7,7 @@ import { ChannelType, MessageType, PermissionFlagsBits } from 'discord-api-types
 import { route, type Path } from '@core/lib/route';
 
 export {
+  ActivityType,
   ChannelFlags,
   ChannelType,
   GuildFeature,

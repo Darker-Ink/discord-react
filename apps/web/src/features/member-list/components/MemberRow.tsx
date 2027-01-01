@@ -27,7 +27,7 @@ interface MemberRowProps {
 const LoadedRow = ({ user, channelId, guildId, isOwner, index }: Omit<MemberRowProps, 'userId'> & { user: User }) => {
   const parts = useVisibleUserParts();
   const member = useMember(guildId, user.id);
-  const presence = usePresence(user.id);
+  const presence = usePresence(user.id, guildId);
   const itemProps = useListItem(String(index));
   const currentUser = useCurrentUser();
   const isTyping = useIsUserTyping(channelId, user.id);

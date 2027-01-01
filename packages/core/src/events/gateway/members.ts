@@ -1,9 +1,9 @@
-import type { RawMember } from '@core/gateway/normalize';
-import type { MemberListGroup, Presence } from '@core/types';
+import type { RawMember, RawPresence } from '@core/gateway/normalize';
+import type { MemberListGroup } from '@core/types';
 
 /** A row of a member list. Headers have no member. */
 export interface MemberListItem {
-  member?: RawMember & { presence?: Presence };
+  member?: RawMember & { presence?: RawPresence };
 }
 
 /** Ranges have the first and last row. */
@@ -17,7 +17,7 @@ export interface MemberEvents {
   GUILD_MEMBERS_CHUNK: {
     guild_id: string;
     members: RawMember[];
-    presences?: Presence[];
+    presences?: RawPresence[];
 
     /** Asked for by id, but not in the server. */
     not_found?: string[];

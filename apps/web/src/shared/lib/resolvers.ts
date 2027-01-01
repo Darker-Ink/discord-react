@@ -1,8 +1,8 @@
-import { canViewChannel, getOwnPresence, isThread, type Channel } from '@discord-react/core';
+import { canViewChannel, getPresence, isThread, type Channel } from '@discord-react/core';
 import type { APIResolvedChannel, MessageResolvers } from 'discord-mana';
 import { client } from './client';
 
-const { channels, currentUser, guilds, members, presences, users, userSettings } = client.stores;
+const { channels, currentUser, guilds, members, ownPresence, presences, users } = client.stores;
 
 const getChannel = (id: string | null | undefined): Channel | undefined => channels.getState().channels[id ?? ''];
 
@@ -35,7 +35,7 @@ export const createResolvers = (guildId: string | null): MessageResolvers => ({
 
   getUserStatus: (id) => {
     return id === currentUser.getState().user?.id
-      ? getOwnPresence(userSettings.getState().settings).status
-      : presences.getState().presences[id]?.status;
+      ? ownPresence.getState().status
+      : getPresence(presences.getState(), id, guildId)?.status;
   },
 });

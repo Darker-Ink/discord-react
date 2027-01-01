@@ -5,5 +5,5 @@ export { decodeSettings, encodeSettings } from './messages';
 export type { FrecencySettings, Section, SectionName, SettingsKind, SettingsKinds, UserSettings } from './messages';
 export * from './favorites';
 export * from './frecency';
-export * from './ownPresence';
+export * from './customStatus';
 export * from './theme';

@@ -1,6 +1,8 @@
-export const keyById = <Item extends { id: string }>(items: Iterable<Item>): Record<string, Item> => {
-  return Object.fromEntries(Array.from(items, (item) => [item.id, item]));
+export const keyBy = <Item>(items: Iterable<Item>, getKey: (item: Item) => string): Record<string, Item> => {
+  return Object.fromEntries(Array.from(items, (item) => [getKey(item), item]));
 };
+
+export const keyById = <Item extends { id: string }>(items: Iterable<Item>) => keyBy(items, ({ id }) => id);
 
 export const omit = <Value>(record: Record<string, Value>, ...keys: string[]): Record<string, Value> => {
   const copy = { ...record };

@@ -1,6 +1,5 @@
-import { Opcode, SaveDelay } from '@core/constants';
+import { SaveDelay } from '@core/constants';
 import {
-  getOwnPresence,
   getUserSetting,
   setAccountTheme,
   settingDefinitions,
@@ -18,22 +17,9 @@ import { createStatusActions } from './status';
 export type { NewCustomStatus, SettableStatus } from './status';
 
 export const createSettingsActions = (context: ActionContext) => {
-  const { gateway, dispatcher, stores } = context;
+  const { dispatcher, stores } = context;
   const { userSettings } = stores;
   const editor = createSettingsEditor(context);
-
-  let sentPresence = '';
-
-  /** Every session tells the gateway its own presence, also when the status was changed somewhere else. */
-  const sendPresence = () => {
-    const presence = getOwnPresence(userSettings.getState().settings);
-    const serialized = JSON.stringify(presence);
-
-    if (serialized !== sentPresence) {
-      sentPresence = serialized;
-      gateway.send(Opcode.PresenceUpdate, { ...presence, since: 0, afk: false });
-    }
-  };
 
   const get = <Name extends UserSettingName>(name: Name): UserSettingValue<Name> => {
     return getUserSetting(userSettings.getState().settings, name);
@@ -49,20 +35,11 @@ export const createSettingsActions = (context: ActionContext) => {
   };
 
   dispatcher.subscribe('READY', ({ userSettings: settings }) => {
-    // The gateway starts with the saved status.
-    sentPresence = JSON.stringify(getOwnPresence(settings));
-
     // Discord sends notifications and emails by the time of day.
     const offset = new Date().getTimezoneOffset();
 
     if (settings.localization?.timezoneOffset?.value !== offset) {
       set('timezoneOffset', offset, SaveDelay.Automatic);
-    }
-  });
-
-  userSettings.subscribe(({ settings }, { settings: previous }) => {
-    if (settings && previous && settings.status !== previous.status) {
-      sendPresence();
     }
   });
 

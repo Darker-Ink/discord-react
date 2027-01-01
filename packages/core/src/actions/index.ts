@@ -12,6 +12,7 @@ import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
 import { createVoiceActions } from './voice';
 import { watchMutes } from './watchMutes';
+import { watchOwnPresence } from './watchOwnPresence';
 
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
 export type { ClientStorage } from './context';
@@ -26,6 +27,7 @@ export type { OutgoingVoiceEffect } from './voice';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);
+  watchOwnPresence(context);
 
   return {
     auth: createAuthActions(context),

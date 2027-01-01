@@ -8,6 +8,7 @@ import { createIdleStore } from './idle';
 import { createMemberListsStore } from './memberLists';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
+import { createOwnPresenceStore } from './ownPresence';
 import { createPresencesStore } from './presences';
 import { createOwnVoiceStore } from './ownVoice';
 import { createReadStatesStore } from './readStates';
@@ -15,6 +16,7 @@ import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
 import { createSessionStore } from './session';
 import { createStageInstancesStore } from './stageInstances';
+import { createSessionsStore } from './sessions';
 import { createTypingStore } from './typing';
 import { createUsersStore } from './users';
 import { createUserSettingsStore } from './userSettings';
@@ -26,11 +28,13 @@ import { createVoiceStatesStore } from './voiceStates';
 
 /** The order matters: stores that read others come after them, so they see an event's changes. */
 export const createStores = (dispatcher: AppDispatcher) => {
+  const currentUser = createCurrentUserStore(dispatcher);
+
   const independent = {
-    currentUser: createCurrentUserStore(dispatcher),
+    currentUser,
     users: createUsersStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),
-    presences: createPresencesStore(dispatcher),
+    presences: createPresencesStore(dispatcher, { currentUser }),
     guilds: createGuildsStore(dispatcher),
     members: createMembersStore(dispatcher),
     memberLists: createMemberListsStore(dispatcher),
@@ -39,6 +43,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     viewedRoles: createViewedRolesStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
     idle: createIdleStore(dispatcher),
+    sessions: createSessionsStore(dispatcher),
     typing: createTypingStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
     voiceChannels: createVoiceChannelsStore(dispatcher),
@@ -54,6 +59,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     ...independent,
     readStates,
     messages: createMessagesStore(dispatcher, independent),
+    ownPresence: createOwnPresenceStore(independent),
 
     guildUnreads: createGuildUnreadsStore({
       currentUser: independent.currentUser,

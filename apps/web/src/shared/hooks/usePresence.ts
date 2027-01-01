@@ -1,17 +1,13 @@
-import { getOwnPresence } from '@discord-react/core';
+import { getPresence } from '@discord-react/core';
 import type { APIPresence } from 'discord-mana';
-import { useMemo } from 'react';
 import { useClientStore } from './useClientStore';
 import { useCurrentUser } from './useEntities';
 
-/** Someone's status and activities. The user's own come from their settings. */
-export const usePresence = (userId: string): APIPresence | undefined => {
+/** Someone's status and activities. In a server they can be different from what friends see. */
+export const usePresence = (userId: string, guildId?: string | null): APIPresence | undefined => {
   const isCurrentUser = useCurrentUser()?.id === userId;
-  const presence = useClientStore('presences', ({ presences }) => presences[userId]);
-  const settings = useClientStore('userSettings', (state) => (isCurrentUser ? state.settings : null));
+  const ownPresence = useClientStore('ownPresence', (state) => (isCurrentUser ? state : undefined));
+  const presence = useClientStore('presences', (state) => getPresence(state, userId, guildId));
 
-  return useMemo(
-    () => (isCurrentUser ? getOwnPresence(settings) : presence) as APIPresence | undefined,
-    [isCurrentUser, settings, presence],
-  );
+  return (isCurrentUser ? ownPresence : presence) as APIPresence | undefined;
 };

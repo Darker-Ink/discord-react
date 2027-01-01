@@ -9,6 +9,7 @@ export * from './gateway';
 export * from './lib';
 export * from './memberLists';
 export * from './permissions';
+export * from './presences';
 export type { RemoteAuth, RemoteAuthState, RemoteAuthUser } from './remoteAuth';
 export * from './rest';
 export * from './stores';

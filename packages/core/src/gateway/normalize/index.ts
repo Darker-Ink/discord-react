@@ -3,9 +3,9 @@ import { toGuildBundle } from './guild';
 import type { RawGuild, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 import { normalizeReady, normalizeReadySupplemental } from './ready';
 
-export { toChannel, toMember, toVoiceState } from './entities';
+export { toChannel, toMember, toPresence, toVoiceState } from './entities';
 export type { GuildBundle } from './guild';
-export type { RawChannel, RawMember, RawVoiceState } from './rawTypes';
+export type { RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
 export type { ReadyPayload, ReadySupplementalPayload } from './ready';
 
 /** Dispatches a gateway event in the shape the stores use. Most are used as they come. */

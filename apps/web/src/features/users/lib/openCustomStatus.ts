@@ -1,4 +1,3 @@
-import { getOwnPresence } from '@discord-react/core';
 import type { APIProfileUser, StatusType } from 'discord-mana';
 import { userModals } from '@/features/users/modals';
 import { client } from '@/shared/lib/client';
@@ -34,11 +33,9 @@ export const openCustomStatus = () => {
     return;
   }
 
-  const { status } = getOwnPresence(client.stores.userSettings.getState().settings);
-
   void userModals.customStatus.open({
     user: user as APIProfileUser,
-    onlineStatus: status as StatusType,
+    onlineStatus: client.stores.ownPresence.getState().status as StatusType,
     current: getCurrentStatus(),
     onSave: (next) => client.settings.setCustomStatus(next),
   });
