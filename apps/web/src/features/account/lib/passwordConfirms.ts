@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { defineModal, type ModalOpener } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import type { BackupCode } from '@discord/core';
+import type { BackupCodesProof } from './backupCodesStore';
 
 export const confirmPassword = defineModal(() =>
   import('@/features/account/components/password/ConfirmPasswordModal').then((module) => module.ConfirmPasswordModal),
@@ -50,14 +51,18 @@ export const removeMfaSmsConfirm = definePasswordConfirm(() => ({
   onSubmit: client.account.disableMfaSms,
 }));
 
+interface ViewBackupCodesProps {
+  onCodes: (codes: BackupCode[], proof: BackupCodesProof) => void;
+}
+
 /** Asks for the password, then for a key that's emailed. */
-export const viewBackupCodes = definePasswordConfirm(({ onCodes }: { onCodes: (codes: BackupCode[]) => void }) => ({
+export const viewBackupCodes = definePasswordConfirm(({ onCodes }: ViewBackupCodesProps) => ({
   title: intl.string(t.TWO_FA_VIEW_BACKUP_CODES_ENTER_PASSWORD),
   submitText: intl.string(t.TWO_FA_BACKUP_CODES_NEXT_ACTION),
 
   onSubmit: async (password) => {
-    const { nonce } = await client.account.sendBackupCodesKey(password);
+    const nonces = await client.account.sendBackupCodesKey(password);
 
-    await backupCodesKey.open({ password, nonce, onCodes });
+    await backupCodesKey.open({ password, nonces, onCodes });
   },
 }));

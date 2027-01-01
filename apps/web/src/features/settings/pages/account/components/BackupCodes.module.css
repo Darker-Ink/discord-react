@@ -1,0 +1,13 @@
+.codes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.code {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  cursor: pointer;
+}

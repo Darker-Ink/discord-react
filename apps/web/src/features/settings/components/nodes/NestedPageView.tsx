@@ -17,6 +17,7 @@ export const NestedPageView = ({ node }: NestedPageViewProps) => {
   return (
     <SettingRow
       role="link"
+      aria-label={typeof pageTitle === 'string' ? pageTitle : undefined}
       title={displayTitle ?? title ?? pageTitle}
       description={node.useDescription()}
       leading={icon && <IconSquare {...icon} />}

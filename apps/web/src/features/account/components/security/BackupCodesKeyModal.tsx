@@ -3,32 +3,32 @@ import { intl, t } from '@discord/i18n';
 import { Anchor, Card, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import type { BackupCode } from '@discord/core';
+import type { BackupCode, BackupCodeNonces } from '@discord/core';
+import type { BackupCodesProof } from '@/features/account/lib/backupCodesStore';
 import styles from './BackupCodesKeyModal.module.css';
 
 export interface BackupCodesKeyModalProps extends ModalRenderProps {
   /** For sending another key. */
   password: string;
 
-  nonce: string;
-  onCodes: (codes: BackupCode[]) => void;
+  nonces: BackupCodeNonces;
+  onCodes: (codes: BackupCode[], proof: BackupCodesProof) => void;
 }
 
 /** Asks for the key that was emailed, and gives the backup codes. */
-export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...props }: BackupCodesKeyModalProps) => {
+export const BackupCodesKeyModal = ({ password, nonces: firstNonces, onCodes, ...props }: BackupCodesKeyModalProps) => {
   const [key, setKey] = useState('');
-  const [nonce, setNonce] = useState(firstNonce);
+  const [nonces, setNonces] = useState(firstNonces);
   const [isResent, setIsResent] = useState(false);
 
-  const form = useFormSubmit(
-    async () => onCodes(await client.account.getBackupCodes(key.trim(), nonce)),
-    props.onClose,
-  );
+  const form = useFormSubmit(async () => {
+    const codes = await client.account.getBackupCodes(key.trim(), nonces.nonce);
+
+    onCodes(codes, { key: key.trim(), regenerateNonce: nonces.regenerate_nonce });
+  }, props.onClose);
 
   const resending = useSubmit(async () => {
-    const nonces = await client.account.sendBackupCodesKey(password);
-
-    setNonce(nonces.nonce);
+    setNonces(await client.account.sendBackupCodesKey(password));
     setIsResent(true);
   });
 

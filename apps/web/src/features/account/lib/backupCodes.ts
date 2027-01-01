@@ -7,14 +7,14 @@ const LINE_BREAK = '\r\n';
 
 export const formatBackupCode = (code: string) => `${code.slice(0, 4)}-${code.slice(4)}`;
 
-const createFile = (codes: BackupCode[], email?: string | null) => {
-  const used = ` (${intl.string(t.TWO_FA_BACKUP_CODE_USED)})`;
-  const lines = codes.map(({ code, consumed }) => `* ${formatBackupCode(code)}${consumed ? used : ''}`);
-  const title = intl.formatToPlainString(t.TWO_FA_DISCORD_BACKUP_CODES, { email: email ?? '' });
-
-  return new Blob([[title, '', ...lines].join(LINE_BREAK)], { type: 'text/plain' });
+const formatLine = ({ code, consumed }: BackupCode) => {
+  return `* ${formatBackupCode(code)}${consumed ? ` (${intl.string(t.TWO_FA_BACKUP_CODE_USED)})` : ''}`;
 };
 
+/** With an email it says above them which account they're for. */
 export const downloadBackupCodes = (codes: BackupCode[], email?: string | null) => {
-  saveFile(createFile(codes, email), FILE_NAME);
+  const title = email ? [intl.formatToPlainString(t.TWO_FA_DISCORD_BACKUP_CODES, { email }), ''] : [];
+  const text = [...title, ...codes.map(formatLine)].join(LINE_BREAK);
+
+  saveFile(new Blob([text], { type: 'text/plain' }), FILE_NAME);
 };

@@ -1,5 +1,6 @@
+import { APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { defineAlert, getFieldErrors } from '@/features/modals';
+import { defineAlert } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
 const emailSent = defineAlert(({ email }: { email: string }) => ({
@@ -17,7 +18,9 @@ export const resendVerificationEmail = async (email: string) => {
   try {
     await client.account.resendVerificationEmail();
   } catch (error) {
-    void emailNotSent.open({ reason: getFieldErrors(error).email });
+    const reason = error instanceof APIError ? error.body.email : undefined;
+
+    void emailNotSent.open({ reason: reason ? String(reason) : undefined });
 
     return;
   }

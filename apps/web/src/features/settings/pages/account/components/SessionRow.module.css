@@ -1,0 +1,9 @@
+.logOut {
+  margin-inline-start: auto;
+  cursor: pointer;
+  color: var(--interactive-icon-default);
+}
+
+.logOut:hover {
+  color: var(--interactive-icon-hover);
+}
