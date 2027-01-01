@@ -1,5 +1,6 @@
 import type { Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { GuildOnboardingMode } from 'discord-api-types/v10';
 import { FriendsIcon, SignPostIcon, Switch, TextIcon } from 'discord-mana';
 import {
@@ -146,7 +147,7 @@ const GuidePart = ({ guild, showsGood }: PartProps) => {
 export const PartList = (props: PartProps) => (
   <>
     <ChannelsPart {...props} />
-    <div className={styles.divider} />
+    <div className={clsx(styles.divider, styles.thick)} />
     <QuestionsPart {...props} />
     <div className={styles.divider} />
     <GuidePart {...props} />

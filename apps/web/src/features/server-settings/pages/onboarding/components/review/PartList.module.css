@@ -1,6 +1,10 @@
 .divider {
   margin-inline: 16px;
-  border-block: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.thick {
+  border-top-width: 2px;
 }
 
 .enough {

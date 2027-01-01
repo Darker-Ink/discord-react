@@ -9,7 +9,11 @@
   transition: background-color 0.3s ease;
 }
 
-.emphasized {
+:global(.theme-light) .bar {
+  background-color: #ebedef;
+}
+
+.bar.emphasized {
   background-color: var(--background-feedback-mod-critical);
 }
 
