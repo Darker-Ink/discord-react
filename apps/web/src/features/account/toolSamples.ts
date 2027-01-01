@@ -4,6 +4,7 @@ import { AppsIcon, SettingsIcon } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { sampleDestinations } from '@/features/message-modals/sampleMessages';
 import type { Changelog } from './lib/changelog';
+import { readLink } from './lib/quickSwitcher/readLink';
 import { searchQuickSwitcher } from './lib/quickSwitcher/searchQuickSwitcher';
 import type { QuickSwitcherData } from './lib/quickSwitcher/types';
 import * as toolModals from './lib/toolModals';
@@ -46,6 +47,7 @@ const quickSwitcherData: QuickSwitcherData = {
     { page: { id: 'settings', name: 'Settings' }, Icon: SettingsIcon },
   ],
   currentGuild: sampleGuild,
+  readLink,
   currentChannelId: sampleChannels.general.id,
   mentionIds: [sampleUsers.phibi.id, sampleChannels.artwork.id],
   recentIds: [sampleUsers.nelly.id, sampleChannels.artwork.id, '702'],

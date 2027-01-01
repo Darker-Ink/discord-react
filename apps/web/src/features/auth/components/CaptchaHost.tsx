@@ -15,7 +15,6 @@ export const CaptchaHost = () => {
 
     const key = openModal((props) => <CaptchaModal {...props} request={request} />, {
       Layer: VerificationLayer,
-      stackingBehavior: 'stack',
 
       // While it fades out it would take the focus back from what the answer opens, like the two-factor code.
       instant: true,
