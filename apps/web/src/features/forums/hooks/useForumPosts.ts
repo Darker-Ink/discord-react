@@ -28,6 +28,15 @@ export const useForumPosts = ({ id, guild_id: guildId = '' }: Channel, filter: F
     [id, filter, posts, order, archived],
   );
 
+  const hasActive = lists.activeIds.length > 0;
+
+  useEffect(() => {
+    if (!isLoadingActive && hasActive) {
+      client.threads.loadUnreadCounts(id, lists.activeIds);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each way to look at the forum, not for each new post.
+  }, [id, filter, isLoadingActive, hasActive]);
+
   return {
     ...lists,
     newCount: order?.newCount ?? 0,

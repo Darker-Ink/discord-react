@@ -1,19 +1,17 @@
 import type { ActionContext } from '@core/actions/context';
 import { searchIndexed } from '@core/actions/searchIndexed';
 import { Opcode, Routes } from '@core/constants';
-import type { RawChannel, RawMember } from '@core/gateway/normalize';
+import type { RawChannel } from '@core/gateway/normalize';
 import { chunk, isThread } from '@core/lib';
 import { getArchivedListKey } from '@core/threads';
 import type { ForumFilter, Message, ThreadMember } from '@core/types';
+import { createPostLoader } from './createPostLoader';
 
 const THREADS_PER_PAGE = 25;
 const SEARCH_RETRIES = 2;
 
-/** Discord's client asks for this many posts at once. */
-const MAX_POSTS = 10;
-
-/** The gateway doesn't answer for more. */
-const MAX_UNREAD_COUNTS = 100;
+/** Discord's client asks for this many. */
+const MAX_UNREAD_COUNTS = 180;
 const MAX_LAST_MESSAGES = 50;
 
 export interface ThreadSearch extends Partial<Pick<ForumFilter, 'tagIds' | 'tagMatch'>> {
@@ -37,12 +35,6 @@ interface ThreadPage {
   most_recent_messages?: (Message | null)[];
 }
 
-interface PostData {
-  owner?: RawMember | null;
-  first_message?: Message | null;
-  most_recent_message?: Message | null;
-}
-
 /** Discord leaves out the threads that have none. */
 const keyByThread = (threads: RawChannel[], messages: (Message | null)[] | undefined) => {
   const byThread = new Map(messages?.map((message) => [message?.channel_id, message]));
@@ -51,8 +43,8 @@ const keyByThread = (threads: RawChannel[], messages: (Message | null)[] | undef
 };
 
 /** Gets what isn't sent by itself: closed threads, and what posts look like in a list. */
-export const createLoadingActions = ({ rest, gateway, dispatcher, stores }: ActionContext) => {
-  const loadingPosts = new Set<string>();
+export const createLoadingActions = (context: ActionContext) => {
+  const { rest, gateway, dispatcher, stores } = context;
 
   /** The gateway answers once, and the count is kept up to date after that. */
   const countedPosts = new Set<string>();
@@ -71,14 +63,14 @@ export const createLoadingActions = ({ rest, gateway, dispatcher, stores }: Acti
           query: {
             archived: isArchived,
             name,
-            tag: tagIds.length > 0 ? tagIds.join(',') : undefined,
-            tag_setting: tagMatch,
             ...(name === undefined && {
               sort_by: 'last_message_time',
               sort_order: 'desc',
               limit: THREADS_PER_PAGE,
-              offset: offset ?? 0,
             }),
+            tag: tagIds.length > 0 ? tagIds.join(',') : undefined,
+            tag_setting: tagMatch,
+            ...(name === undefined && { offset: offset ?? 0 }),
           },
         });
       },
@@ -139,65 +131,33 @@ export const createLoadingActions = ({ rest, gateway, dispatcher, stores }: Acti
     /** Puts the posts of an open forum in order again, with the ones that were made since. */
     refresh: (forumId: string) => dispatcher.dispatch('FORUM_REFRESH', { forumId }),
 
-    /** Gets the first and newest message of posts that are in view, and who made them. Loaded ones are skipped. */
-    loadPosts: async (forumId: string, postIds: string[]) => {
-      const { first } = stores.messagePreviews.getState();
-      const missing = postIds.filter((id) => !(id in first) && !loadingPosts.has(id));
-      const guildId = getChannel(forumId)?.guild_id ?? '';
+    loadPosts: createPostLoader(context),
 
-      await Promise.all(
-        chunk(missing, MAX_POSTS).map(async (ids) => {
-          ids.forEach((id) => loadingPosts.add(id));
-
-          try {
-            const { threads } = await rest.post<{ threads: Record<string, PostData> }>(
-              Routes.threads.postData(forumId),
-              { body: { thread_ids: ids } },
-            );
-
-            const posts = Object.entries(threads);
-
-            dispatcher.dispatch('MEMBERS_LOADED', {
-              guildId,
-              members: posts.flatMap(([, { owner }]) => owner ?? []),
-            });
-
-            dispatcher.dispatch('MESSAGE_PREVIEWS_LOADED', {
-              first: Object.fromEntries(posts.map(([id, post]) => [id, post.first_message ?? null])),
-
-              latest: Object.fromEntries(
-                posts.flatMap(([id, { most_recent_message: latest }]) => (latest === undefined ? [] : [[id, latest]])),
-              ),
-            });
-          } catch {
-            // They're asked for again when they come into view the next time.
-          } finally {
-            ids.forEach((id) => loadingPosts.delete(id));
-          }
-        }),
-      );
-    },
-
-    /** Gets how many new messages posts have, for the read states. Only for posts that the user opened before. */
+    /**
+     * Gets how many new messages the posts of a forum have, for the read states. Give it the whole list, in the order
+     * that it's shown in. Only the ones that the user opened before are asked for, once.
+     */
     loadUnreadCounts: (forumId: string, postIds: string[]) => {
       const { readStates } = stores.readStates.getState();
       const { guild_id: guildId } = getChannel(forumId) ?? {};
-
-      const threads = postIds.flatMap((id) => {
-        const { lastReadId, latestId } = readStates.get(id) ?? {};
-        const isCounted = countedPosts.has(id) || !lastReadId || lastReadId === latestId;
-
-        return isCounted ? [] : [{ thread_id: id, ack_message_id: lastReadId }];
-      });
 
       // It knows nothing about threads before that.
       if (!guildId || !stores.channels.getState().guildsWithAllThreads[guildId]) {
         return;
       }
 
-      for (const part of chunk(threads, MAX_UNREAD_COUNTS)) {
-        part.forEach(({ thread_id: id }) => countedPosts.add(id));
-        gateway.send(Opcode.RequestForumUnreads, { guild_id: guildId, channel_id: forumId, threads: part });
+      const threads = postIds
+        .flatMap((id) => {
+          const { lastReadId, latestId } = readStates.get(id) ?? {};
+          const isCounted = countedPosts.has(id) || !lastReadId || lastReadId === latestId;
+
+          return isCounted ? [] : [{ thread_id: id, ack_message_id: lastReadId }];
+        })
+        .slice(0, MAX_UNREAD_COUNTS);
+
+      if (threads.length > 0) {
+        threads.forEach(({ thread_id: id }) => countedPosts.add(id));
+        gateway.send(Opcode.RequestForumUnreads, { guild_id: guildId, channel_id: forumId, threads });
       }
     },
 

@@ -36,9 +36,13 @@ export const ForumView = ({ forum }: { forum: Channel }) => {
   const options = useForumOptions(forum);
   const form = usePostForm(id);
   const { ref: widthRef, width } = useWidth();
-  const postRef = useVisiblePosts(id);
+  const postRef = useVisiblePosts(id, options.sortOrder);
   const [shownCount, setShownCount] = useState(PAGE_SIZE);
   const canReadHistory = usePermissions(id).can(Permissions.ReadMessageHistory);
+
+  // Before the posts, because opening it is what loads the first ones.
+  useReading(id);
+
   const { activeIds, archivedIds, newCount, isLoading, loadMore } = useForumPosts(forum, options);
 
   const query = form.isOpen || form.isStarted ? '' : form.name.trim();
@@ -49,8 +53,6 @@ export const ForumView = ({ forum }: { forum: Channel }) => {
   const isEmpty = activeIds.length === 0 && !isLoading && !foundIds;
   const Scroller = isGallery ? AdvancedScrollerThin : AdvancedScrollerAuto;
   const shared = { forum, width, postRef };
-
-  useReading(id);
 
   const onScroll = ({ currentTarget: { scrollHeight, scrollTop, clientHeight } }: UIEvent<HTMLElement>) => {
     if (scrollHeight - scrollTop - clientHeight > LOAD_DISTANCE || foundIds) {

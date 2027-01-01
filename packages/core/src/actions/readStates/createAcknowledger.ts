@@ -1,6 +1,6 @@
 import type { ActionContext } from '@core/actions/context';
 import { ReadStateFlags, Routes, SECOND } from '@core/constants';
-import { getDaysSinceEpoch, isForum, isThread } from '@core/lib';
+import { getDaysSinceEpoch, getSnowflakeAt, isForum, isThread } from '@core/lib';
 import { NO_READ_STATE } from '@core/stores/readStates';
 
 /** Reading a few messages in a row is one request then. */
@@ -23,6 +23,9 @@ export interface ReadOptions {
 export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: ActionContext) => {
   /** Channel id to the newest message that Discord wasn't told about. */
   const pending = new Map<string, { messageId: string; timer: ReturnType<typeof setTimeout> }>();
+
+  /** Open forums that were read since their posts were put in order. */
+  const readForums = new Set<string>();
 
   /** Older servers only accept changes from clients that send back what they got last. */
   let token: string | null = null;
@@ -144,15 +147,29 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
     readForumOf(channelId);
   };
 
+  /** Reading a forum covers the answers in its posts too, so it's up to now and not up to the newest post. */
+  const readForum = (forumId: string) => {
+    readForums.add(forumId);
+    read(forumId, { messageId: getSnowflakeAt(Date.now()), isExplicit: true, isForced: true });
+  };
+
   const readIfSeen = (channelId: string) => {
     const channel = getChannel(channelId);
 
-    if (!unreads.isBeingRead(channelId, stores.messages.getState().histories[channelId])) {
+    if (!channel || !unreads.isBeingRead(channelId, stores.messages.getState().histories[channelId])) {
+      return;
+    }
+
+    if (isForum(channel)) {
+      if (!readForums.has(channelId) || unreads.needsRead(channel, getReadState(channelId))) {
+        readForum(channelId);
+      }
+
       return;
     }
 
     // Opening a post is enough to have seen it, also when it's old.
-    const parent = getChannel(channel?.parent_id);
+    const parent = getChannel(channel.parent_id);
     const isFirstVisit = parent !== undefined && isForum(parent) && !getReadState(channelId).isSaved;
 
     read(channelId, { isForced: isFirstVisit });
@@ -166,11 +183,22 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
 
     readIfSeen(channelId);
 
+    if (channel && isForum(channel)) {
+      return;
+    }
+
     const isNewDay = readState.lastViewed !== getDaysSinceEpoch();
 
     if (channel && isNewDay && unreads.canTrack(channel) && !unreads.hasNewMessages(channel, readState)) {
       read(channelId, { isForced: true });
     }
+  });
+
+  dispatcher.subscribe('CHANNEL_CLOSE', ({ channelId }) => void readForums.delete(channelId));
+
+  dispatcher.subscribe('FORUM_REFRESH', ({ forumId }) => {
+    readForums.delete(forumId);
+    readIfSeen(forumId);
   });
 
   dispatcher.subscribe('WINDOW_FOCUS_CHANGE', readOpen);
@@ -183,8 +211,18 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
     // Discord knows that the user read what they wrote.
     if (author.id === stores.currentUser.getState().user?.id) {
       cancel(channelId);
-    } else if (getReadState(channelId).lastReadId === id) {
+
+      return;
+    }
+
+    if (getReadState(channelId).lastReadId === id) {
       schedule(channelId, id, false);
+    }
+
+    const parent = getChannel(getChannel(channelId)?.parent_id);
+
+    if (parent && isForum(parent) && unreads.isBeingRead(parent.id, undefined)) {
+      readForum(parent.id);
     }
   });
 
@@ -210,6 +248,7 @@ export const createAcknowledger = ({ rest, dispatcher, stores, unreads }: Action
   });
 
   dispatcher.subscribe('LOGOUT', () => {
+    readForums.clear();
     [...pending.keys()].forEach(cancel);
     token = null;
   });

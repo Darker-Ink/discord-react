@@ -1,32 +1,26 @@
-import { useCallback, useEffect, useRef } from 'react';
+import type { ForumSortOrder } from '@discord/core';
+import { useCallback, useMemo } from 'react';
 import { client } from '@/shared/lib/client';
 
 /** Posts that are about to come into view are loaded too. */
 const MARGIN = '400px 0px';
 
 /** Loads what posts look like once they're in view. Give the function that it returns to each post as its `ref`. */
-export const useVisiblePosts = (forumId: string) => {
-  const observerRef = useRef<IntersectionObserver | null>(null);
+export const useVisiblePosts = (forumId: string, sortOrder?: ForumSortOrder) => {
+  const observer = useMemo(
+    () =>
+      new IntersectionObserver(
+        (entries) => {
+          const ids = entries.flatMap(({ isIntersecting, target }) => {
+            return isIntersecting && target instanceof HTMLElement ? (target.dataset.postId ?? []) : [];
+          });
 
-  const getObserver = useCallback(() => {
-    observerRef.current ??= new IntersectionObserver(
-      (entries) => {
-        const ids = entries.flatMap(({ isIntersecting, target }) => {
-          return isIntersecting && target instanceof HTMLElement ? (target.dataset.postId ?? []) : [];
-        });
-
-        if (ids.length > 0) {
-          void client.threads.loadPosts(forumId, ids);
-          client.threads.loadUnreadCounts(forumId, ids);
-        }
-      },
-      { rootMargin: MARGIN },
-    );
-
-    return observerRef.current;
-  }, [forumId]);
-
-  useEffect(() => () => observerRef.current?.disconnect(), []);
+          client.threads.loadPosts(forumId, ids, sortOrder);
+        },
+        { rootMargin: MARGIN },
+      ),
+    [forumId, sortOrder],
+  );
 
   return useCallback(
     (element: HTMLElement | null) => {
@@ -34,12 +28,10 @@ export const useVisiblePosts = (forumId: string) => {
         return;
       }
 
-      const observer = getObserver();
-
       observer.observe(element);
 
       return () => observer.unobserve(element);
     },
-    [getObserver],
+    [observer],
   );
 };
