@@ -6,6 +6,7 @@ import type { MessageClientEvents } from './client/messages';
 import type { PrivateChannelClientEvents } from './client/privateChannels';
 import type { ProfileClientEvents } from './client/profiles';
 import type { RelationshipClientEvents } from './client/relationships';
+import type { SearchClientEvents } from './client/search';
 import type { SettingsClientEvents } from './client/settings';
 import type { VoiceClientEvents } from './client/voice';
 import type { UnreadClientEvents } from './client/unreads';
@@ -24,6 +25,7 @@ export interface ClientEvents
     MessageClientEvents,
     PrivateChannelClientEvents,
     RelationshipClientEvents,
+    SearchClientEvents,
     SettingsClientEvents,
     UnreadClientEvents,
     ProfileClientEvents,

@@ -28,6 +28,7 @@ export * from './privateChannels';
 export * from './readStates';
 export * from './relationships';
 export * from './scheduledEvents';
+export * from './search';
 export * from './session';
 export * from './sessions';
 export * from './slowmode';

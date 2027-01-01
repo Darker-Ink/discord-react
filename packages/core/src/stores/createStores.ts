@@ -37,6 +37,7 @@ import { createReaders } from './createReaders';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
+import { createSearchStore } from './search';
 import { createSessionStore } from './session';
 import { createSoundsStore } from './sounds';
 import { createStageInstancesStore } from './stageInstances';
@@ -120,6 +121,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     threadMemberLists: createThreadMemberListsStore({ ...independent, ownPresence }),
     pins: createPinsStore(dispatcher, independent),
     reactors: createReactorsStore(dispatcher),
+    search: createSearchStore(dispatcher, independent),
 
     friends: createFriendsStore(independent),
     featureReadStates,

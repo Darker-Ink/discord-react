@@ -17,6 +17,7 @@ export * from './permissions';
 export * from './presences';
 export type { RemoteAuth, RemoteAuthState, RemoteAuthUser } from './remoteAuth';
 export * from './rest';
+export * from './search';
 export * from './stores';
 export * from './types';
 export * from './unreads';

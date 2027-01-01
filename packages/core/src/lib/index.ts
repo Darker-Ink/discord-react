@@ -18,5 +18,6 @@ export * from './route';
 export * from './snowflake';
 export * from './sortChannels';
 export * from './sortRecipients';
+export * from './updateItems';
 export * from './wait';
 export * from './waitUntilOnline';

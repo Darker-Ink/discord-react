@@ -1,4 +1,4 @@
-import { ChannelType, MESSAGE_TYPES_WITH_REFERENCE, MessageFlags } from '@core/constants';
+import { MESSAGE_TYPES_WITH_REFERENCE, MessageFlags } from '@core/constants';
 import type { AppDispatcher } from '@core/events';
 import { omit } from '@core/lib';
 import { createPermissionReader } from '@core/permissions';
@@ -18,8 +18,7 @@ import {
   updateReferences,
   type History,
 } from './history';
-import { applyVote } from './polls';
-import { applyReaction, removeEmoji } from './reactions';
+import { createMessageHandlers, type MessageIds } from './messageHandlers';
 
 export { EMPTY_HISTORY, findMessage, showLoaded, type History } from './history';
 export { isSameEmoji } from './reactions';
@@ -30,11 +29,6 @@ export interface MessagesState {
 }
 
 type UsedStores = Parameters<typeof createPermissionReader>[0];
-
-interface MessageIds {
-  channel_id: string;
-  message_id: string;
-}
 
 const updateHistory = (state: MessagesState, channelId: string, update: (history: History) => History) => {
   const history = state.histories[channelId] ?? EMPTY_HISTORY;
@@ -106,11 +100,6 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
 
   const getViewerId = () => currentUser.getState().user?.id;
 
-  const getReactionContext = (channelId: string) => ({
-    viewerId: getViewerId(),
-    isDirect: channels.getState().channels[channelId]?.type === ChannelType.DM,
-  });
-
   /** Discord doesn't send the messages of channels that the user can't see, so there's a gap when they can again. */
   const checkAccess = (state: MessagesState, guildId: string | undefined) => {
     const known = channels.getState().channels;
@@ -134,6 +123,8 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
   return createEventStore<MessagesState>({
     initialState: { histories: {} },
     handlers: {
+      ...createMessageHandlers(changeMessage, stores),
+
       // A new session can have missed messages. A resumed one gets them all.
       READY: (state) => mapHistories(state, makeStale),
 
@@ -233,53 +224,6 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
 
       MESSAGE_DELETE: (state, { channel_id: channelId, id }) => remove(state, channelId, [id]),
       MESSAGE_DELETE_BULK: (state, { channel_id: channelId, ids }) => remove(state, channelId, ids),
-
-      MESSAGE_REACTION_ADD: (state, reaction) => {
-        const context = getReactionContext(reaction.channel_id);
-
-        return changeMessage(state, reaction, (message) => applyReaction(message, reaction, 1, context));
-      },
-
-      MESSAGE_REACTION_REMOVE: (state, reaction) => {
-        const context = getReactionContext(reaction.channel_id);
-
-        return changeMessage(state, reaction, (message) => applyReaction(message, reaction, -1, context));
-      },
-
-      MESSAGE_REACTION_ADD_MANY: (state, { reactions, ...ids }) => {
-        const context = getReactionContext(ids.channel_id);
-        const added = reactions.flatMap(({ emoji, users }) => users.map((userId) => ({ emoji, user_id: userId })));
-
-        return changeMessage(state, ids, (message) => {
-          return added.reduce((updated, reaction) => applyReaction(updated, reaction, 1, context), message);
-        });
-      },
-
-      MESSAGE_REACTION_REMOVE_ALL: (state, ids) => {
-        return changeMessage(state, ids, (message) => ({ ...message, reactions: [] }));
-      },
-
-      MESSAGE_REACTION_REMOVE_EMOJI: (state, { emoji, ...ids }) => {
-        return changeMessage(state, ids, (message) => removeEmoji(message, emoji));
-      },
-
-      MESSAGE_POLL_VOTE_ADD: (state, vote) => {
-        return changeMessage(state, vote, (message) => applyVote(message, vote, 1, getViewerId()));
-      },
-
-      MESSAGE_POLL_VOTE_REMOVE: (state, vote) => {
-        return changeMessage(state, vote, (message) => applyVote(message, vote, -1, getViewerId()));
-      },
-
-      MESSAGE_POLL_VOTE_ADD_MANY: (state, { votes, ...ids }) => {
-        const added = votes.flatMap(({ answer_id: answerId, users }) => {
-          return users.map((userId) => ({ answer_id: answerId, user_id: userId }));
-        });
-
-        return changeMessage(state, ids, (message) => {
-          return added.reduce((updated, vote) => applyVote(updated, vote, 1, getViewerId()), message);
-        });
-      },
 
       CHANNEL_UPDATE: (state, { guild_id: guildId }) => checkAccess(state, guildId),
       GUILD_ROLE_UPDATE: (state, { guild_id: guildId }) => checkAccess(state, guildId),

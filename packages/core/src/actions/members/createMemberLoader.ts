@@ -140,6 +140,12 @@ export const createMemberLoader = ({ gateway, dispatcher, stores }: ActionContex
 
   dispatcher.subscribe('MESSAGES_LOADED', ({ channelId, messages }) => requestForChannel(channelId, messages));
 
+  dispatcher.subscribe('SEARCH_LOADED', ({ page }) => {
+    for (const message of page.messages) {
+      requestForChannel(message.channel_id, [message]);
+    }
+  });
+
   // Others get asked for once their messages are loaded.
   dispatcher.subscribe('MESSAGE_CREATE', (message) => {
     if (message.channel_id in stores.messages.getState().histories) {
@@ -163,8 +169,8 @@ export const createMemberLoader = ({ gateway, dispatcher, stores }: ActionContex
     request,
 
     /**
-     * The same for everyone in these messages. It happens by itself for the messages of channels, so this is for other
-     * places, like search results.
+     * The same for everyone in these messages. It happens by itself for the messages of channels and for search results,
+     * so this is for other places.
      */
     requestForMessages,
 

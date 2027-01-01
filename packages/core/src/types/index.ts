@@ -10,6 +10,7 @@ export * from './memberSearch';
 export * from './message';
 export * from './profile';
 export * from './readState';
+export * from './search';
 export * from './session';
 export * from './user';
 export * from './voice';

@@ -377,8 +377,10 @@ export const Routes = {
       return route`/channels/${channelId}/messages/${messageId}/interaction-data`;
     },
 
-    searchChannel: (channelId: string) => route`/channels/${channelId}/messages/search/tabs`,
-    searchGuild: (guildId: string) => route`/guilds/${guildId}/messages/search/tabs`,
+    searchChannel: (channelId: string) => route`/channels/${channelId}/messages/search`,
+    searchGuild: (guildId: string) => route`/guilds/${guildId}/messages/search`,
+    searchChannelTabs: (channelId: string) => route`/channels/${channelId}/messages/search/tabs`,
+    searchGuildTabs: (guildId: string) => route`/guilds/${guildId}/messages/search/tabs`,
   },
 
   readStates: {

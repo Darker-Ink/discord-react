@@ -1,9 +1,9 @@
 import type { AppDispatcher } from '@core/events';
-import { omit, updateKey } from '@core/lib';
+import { omit, updateItems, updateKey } from '@core/lib';
 import type { Message, MessagePin } from '@core/types';
-import type { createChannelsStore } from './channels';
 import { createEventStore } from './createEventStore';
 import { applyUpdate } from './messages/applyUpdate';
+import { createMessageHandlers, type MessageHandlerStores, type MessageIds } from './messages/messageHandlers';
 
 export interface ChannelPins {
   /** Newest first. */
@@ -28,10 +28,27 @@ const removeMessages = ({ pins }: PinsState, channelId: string, ids: string[]) =
   }),
 });
 
-export const createPinsStore = (
-  dispatcher: AppDispatcher,
-  { channels }: { channels: ReturnType<typeof createChannelsStore> },
+const changeMessage = (
+  state: PinsState,
+  { channel_id: channelId, message_id: messageId }: MessageIds,
+  update: (message: Message) => Message,
 ) => {
+  const pins = updateKey(state.pins, channelId, (known) => {
+    const items = updateItems(known.items, (pin) => {
+      const message = pin.message.id === messageId ? update(pin.message) : pin.message;
+
+      return message === pin.message ? pin : { ...pin, message };
+    });
+
+    return items === known.items ? known : { ...known, items };
+  });
+
+  return pins === state.pins ? state : { pins };
+};
+
+export const createPinsStore = (dispatcher: AppDispatcher, stores: MessageHandlerStores) => {
+  const { channels } = stores;
+
   const removeUnknown = ({ pins }: PinsState) => {
     const known = channels.getState().channels;
 
@@ -59,6 +76,8 @@ export const createPinsStore = (
         })),
       }),
 
+      ...createMessageHandlers(changeMessage, stores),
+
       // There's no event for pins that has the message, but the message itself changes.
       MESSAGE_UPDATE: ({ pins }, update) => ({
         pins: updateKey(pins, update.channel_id, (known) => {
@@ -78,11 +97,9 @@ export const createPinsStore = (
           }
 
           const pin = known.items[index];
+          const message = applyUpdate(pin.message, update);
 
-          return {
-            ...known,
-            items: known.items.with(index, { ...pin, message: applyUpdate(pin.message, update) }),
-          };
+          return { ...known, items: known.items.with(index, { ...pin, message }) };
         }),
       }),
 

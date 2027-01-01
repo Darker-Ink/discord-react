@@ -34,6 +34,7 @@ import { createRelationshipActions } from './relationships';
 import { createReportActions } from './reports';
 import { createRoleActions } from './roles';
 import { createServerListActions } from './serverLists';
+import { createSearchActions } from './search';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
@@ -75,6 +76,7 @@ export type { GroupChanges } from './privateChannels';
 export type { FriendRequestOptions, RelationshipOptions } from './relationships';
 export type * from './reports';
 export type * from './roles';
+export { getSearchPageCount, RESULTS_PER_PAGE, type SearchOptions } from './search';
 export type { NewCustomStatus, SettableStatus } from './settings';
 export type { StageOptions } from './stages';
 export type { ThreadSearch } from './threads';
@@ -126,6 +128,7 @@ export const createActions = (context: ActionContext) => {
     reports: createReportActions(context),
     roles: createRoleActions(context),
     serverLists: createServerListActions(context),
+    search: createSearchActions(context),
     settings,
     stages: createStageActions(context),
     subscriptions: createSubscriptionActions(context),
