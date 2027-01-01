@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { useMediaContext } from '../media/MediaContext';
 import { useWindowFocused } from '@discord-mana/components';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
-import { EmojiSpriteImage, getEmojiSpriteStyle, useSpriteTile } from './EmojiSprite';
+import { EmojiSpriteImage, spriteTileStyle, useSpriteTile } from './EmojiSprite';
 import './Emoji.css';
 
 // The client's emoji sizes (CSS pixels it requests from the CDN).
@@ -105,7 +105,7 @@ export const Emoji = memo(
           aria-label={alt ?? emojiName ?? undefined}
           style={{
             ...(sprite != null
-              ? getEmojiSpriteStyle(sprite)
+              ? spriteTileStyle
               : {
                   backgroundImage: `url(${url})`,
                   backgroundSize: 'contain',

@@ -5,6 +5,7 @@ import { intl } from '../../packages/intl/build/plugin.ts';
 import { createClassNames } from './build/classNames.ts';
 import { getCommit } from './build/commit.ts';
 import { clientProperties } from './build/clientProperties/index.ts';
+import { devSourceMaps } from './build/devSourceMaps.ts';
 import { fastConnect } from './build/fastConnect.ts';
 import { siteHeaders } from './build/siteHeaders.ts';
 import { version } from './build/version.ts';
@@ -24,7 +25,14 @@ const MANA_MESSAGES = /packages[\\/]mana[\\/]messages[\\/]/;
 const LANGUAGE = '\0virtual:intl/';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [intl(), react(), clientProperties(), fastConnect(), mode === SITE && [siteHeaders(), version(commit)]],
+  plugins: [
+    intl(),
+    react(),
+    clientProperties(),
+    fastConnect(),
+    devSourceMaps(),
+    mode === SITE && [siteHeaders(), version(commit)],
+  ],
   define: { 'import.meta.env.COMMIT': JSON.stringify(commit) },
   resolve: { tsconfigPaths: true },
   css: { modules: { generateScopedName: createClassNames() } },

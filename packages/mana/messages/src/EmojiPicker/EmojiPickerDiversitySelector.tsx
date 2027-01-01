@@ -11,7 +11,7 @@ import {
   useSpring,
   useRenderWindow,
 } from '@discord-mana/components';
-import { getEmojiSpriteStyle, useSpriteTile } from '../Emoji/EmojiSprite';
+import { spriteTileStyle, useSpriteTile } from '../Emoji/EmojiSprite';
 import { SKIN_TONE_SURROGATES } from '../Emoji/unicodeEmoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getUnicodeEmojiImage } from './emojiImage';
@@ -35,7 +35,7 @@ const useDiversityImage = (surrogate: string) => {
 
   return {
     ref: useSpriteTile(sprite),
-    style: sprite != null ? getEmojiSpriteStyle(sprite) : url,
+    style: sprite != null ? spriteTileStyle : url,
     text: image == null ? CLAPPING_HANDS + surrogate : null,
   };
 };

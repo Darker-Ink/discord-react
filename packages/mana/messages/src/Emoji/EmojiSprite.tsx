@@ -3,23 +3,15 @@ import type { EmojiSprite } from '../MessageComponents/resolvers';
 import { loadSpriteTile } from './spriteTiles';
 
 const IMAGE = '--emoji-tile-image';
-const SIZE = '--emoji-tile-size';
-const POSITION = '--emoji-tile-position';
 
 /**
- * Background styles that draw a sprite sheet tile over the whole element, at any size. With `useSpriteTile` on the
- * element, the sheet is replaced by an image of the tile in exactly the element's size.
+ * Background styles for an element that has `useSpriteTile`: an image of the tile in exactly the element's size. Until
+ * it's here nothing shows, because drawing the sheet itself would keep all of it decoded, once for each size.
  */
-export const getEmojiSpriteStyle = ({ url, column, row, columns, rows }: EmojiSprite): CSSProperties => {
-  const x = columns > 1 ? (column / (columns - 1)) * 100 : 0;
-  const y = rows > 1 ? (row / (rows - 1)) * 100 : 0;
-
-  return {
-    backgroundImage: `var(${IMAGE}, url("${url}"))`,
-    backgroundSize: `var(${SIZE}, ${columns * 100}% ${rows * 100}%)`,
-    backgroundPosition: `var(${POSITION}, ${x}% ${y}%)`,
-    backgroundRepeat: 'no-repeat',
-  };
+export const spriteTileStyle: CSSProperties = {
+  backgroundImage: `var(${IMAGE}, none)`,
+  backgroundSize: '100% 100%',
+  backgroundRepeat: 'no-repeat',
 };
 
 type Draw = (size: number) => void;
@@ -60,7 +52,7 @@ const stopObserving = (element: HTMLElement) => {
   observer?.unobserve(element);
 };
 
-/** A ref for the element that has the styles of `getEmojiSpriteStyle`. `outerRef` gets the element too. */
+/** A ref for the element that has `spriteTileStyle`. `outerRef` gets the element too. */
 export const useSpriteTile = <T extends HTMLElement>(sprite: EmojiSprite | null | undefined, outerRef?: Ref<T>) => {
   return useCallback(
     (element: T | null) => {
@@ -80,11 +72,8 @@ export const useSpriteTile = <T extends HTMLElement>(sprite: EmojiSprite | null 
             if (current !== size) return;
 
             element.style.setProperty(IMAGE, `url("${url}")`);
-            element.style.setProperty(SIZE, '100% 100%');
-            element.style.setProperty(POSITION, '0 0');
           },
 
-          // The sheet itself still shows.
           () => {},
         );
       });
@@ -92,7 +81,7 @@ export const useSpriteTile = <T extends HTMLElement>(sprite: EmojiSprite | null 
       return () => {
         current = 0;
         stopObserving(element);
-        for (const property of [IMAGE, SIZE, POSITION]) element.style.removeProperty(property);
+        element.style.removeProperty(IMAGE);
         releaseRef();
       };
     },
@@ -110,12 +99,7 @@ export interface EmojiSpriteImageProps extends Omit<ComponentProps<'img'>, 'src'
 
 /** An `img` that shows a sprite sheet tile. */
 export const EmojiSpriteImage = ({ sprite, style, ref, ...props }: EmojiSpriteImageProps) => (
-  <img
-    {...props}
-    ref={useSpriteTile(sprite, ref)}
-    src={EMPTY_IMAGE}
-    style={{ ...getEmojiSpriteStyle(sprite), ...style }}
-  />
+  <img {...props} ref={useSpriteTile(sprite, ref)} src={EMPTY_IMAGE} style={{ ...spriteTileStyle, ...style }} />
 );
 
 EmojiSpriteImage.displayName = 'EmojiSpriteImage';
