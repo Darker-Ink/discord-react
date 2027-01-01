@@ -85,7 +85,7 @@ export type Reaction = APIReaction;
 
 /** Why a message wasn't sent. */
 export interface SendError {
-  /** The answer's. Missing when Discord couldn't be reached. */
+  /** The answer's. Missing when Discord couldn't be reached, or the user closed its captcha. */
   status?: number;
 
   /** Discord's error code, or 0 when it has none. */
