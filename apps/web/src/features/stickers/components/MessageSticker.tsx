@@ -1,5 +1,6 @@
-import { StickerSmallIcon, Tooltip, type APIStickerItem } from 'discord-mana';
-import { useState } from 'react';
+import { Clickable, Popout, StickerSmallIcon, Tooltip, type APIStickerItem } from 'discord-mana';
+import { useRef, useState } from 'react';
+import { StickerPopout } from '@/features/expression-sources';
 import { StickerImage } from '@/shared/components/StickerImage/StickerImage';
 import styles from './MessageSticker.module.css';
 
@@ -11,23 +12,41 @@ interface MessageStickerProps {
 }
 
 const MessageSticker = ({ sticker, size }: MessageStickerProps) => {
+  const targetRef = useRef<HTMLElement>(null);
   const [isHovered, setHovered] = useState(false);
 
   return (
-    <Tooltip
-      aria-label={false}
-      delay={300}
-      __unsupportedReactNodeAsText={
-        <span className={styles.name}>
-          <StickerSmallIcon size="xs" color="currentColor" />
-          {sticker.name}
-        </span>
-      }
+    <Popout
+      targetElementRef={targetRef}
+      align="center"
+      renderPopout={({ closePopout, updatePosition }) => (
+        <StickerPopout sticker={sticker} onClose={closePopout} onResize={updatePosition} />
+      )}
     >
-      <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-        <StickerImage sticker={sticker} size={size} isHovered={isHovered} />
-      </div>
-    </Tooltip>
+      {({ onClick }, { isShown }) => (
+        <Tooltip
+          aria-label={false}
+          delay={300}
+          shouldShow={!isShown}
+          __unsupportedReactNodeAsText={
+            <span className={styles.name}>
+              <StickerSmallIcon size="xs" color="currentColor" />
+              {sticker.name}
+            </span>
+          }
+        >
+          <Clickable
+            innerRef={targetRef}
+            className={styles.sticker}
+            onClick={onClick}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+          >
+            <StickerImage sticker={sticker} size={size} isHovered={isHovered} />
+          </Clickable>
+        </Tooltip>
+      )}
+    </Popout>
   );
 };
 

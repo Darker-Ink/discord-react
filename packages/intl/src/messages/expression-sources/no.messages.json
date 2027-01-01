@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Dette klistremerket er fra denne serveren. Skaff deg Nitro for å bruke det hvor du vil.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Dette klistremerket er fra en av serverne dine. Skaff deg Nitro for å bruke det hvor du vil.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Dette klistremerket er fra",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Dette er et **{stickerPackName}** klistremerke.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Dette er et **{stickerPackName}** klistremerke. De er ikke lenger tilgjengelige.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Dette klistremerket er fra denne serveren. Du kan bruke det overalt.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Dette klistremerket er fra en av serverne dine. Skriv navnet på det i chatlinjen for å bruke det.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vil du bruke dette klistremerket overalt? Bli med i serveren.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Dette klistremerket er fra en server som enten er bare for inviterte eller ikke tilgjengelig.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Vis flere klistremerker",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vil du bruke dette klistremerket overalt? Få Nitro og bli med i serveren.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Få dette klistremerket fra"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Få dette klistremerket fra",
+  "STICKER_VIEW_MORE_STICKERS": "Se flere klistremerker"
 }

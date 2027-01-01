@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Este sticker es de este servidor. Consigue Nitro para usarlo donde quieras.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Este sticker es de uno de tus servidores. Consigue Nitro para usarlo donde quieras.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Este sticker es de",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Este es un sticker de **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Este es un sticker de **{stickerPackName}**. Ya no está disponible.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Este sticker es de este servidor. Puedes usarlo donde quieras.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Este sticker es de uno de tus servidores. Escribe su nombre en la barra del chat para usarlo.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "¿Te gustaría usar este sticker donde quieras? Únete al servidor.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Este sticker es de un servidor al que se accede solo por invitación o que no está disponible.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Mostrar más stickers",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "¿Te gustaría usar este sticker donde quieras? Consigue Nitro y únete al servidor.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Consigue este sticker de"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Consigue este sticker de",
+  "STICKER_VIEW_MORE_STICKERS": "Ver más stickers"
 }

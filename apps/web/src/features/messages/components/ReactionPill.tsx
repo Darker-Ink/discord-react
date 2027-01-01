@@ -1,6 +1,7 @@
 import type { Message } from '@discord/core';
 import { Popout, ReactionType, type MessageReaction } from 'discord-mana';
-import { useRef, type ReactNode, type RefObject } from 'react';
+import { useRef, useState, type ReactNode, type RefObject } from 'react';
+import { EmojiDetails } from '@/features/expression-sources';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useReactorNames } from '@/features/messages/hooks/useReactorNames';
 import { useHoverDelay } from '@/shared/hooks/useHoverDelay';
@@ -31,6 +32,8 @@ interface HoveredReactionProps extends Omit<ReactionPillProps, 'children'> {
 const HoveredReaction = ({ message, reaction, targetRef, onHoverChange }: HoveredReactionProps) => {
   const { guildId, channelAbilities } = useMessageContext();
   const names = useReactorNames(message, reaction, guildId);
+  const [hasDetails, setHasDetails] = useState(false);
+  const emojiId = reaction.emoji.id;
 
   return (
     <Popout
@@ -38,14 +41,25 @@ const HoveredReaction = ({ message, reaction, targetRef, onHoverChange }: Hovere
       shouldShow={names.length > 0}
       position="top"
       align="center"
-      avoidancePadding={AVOIDANCE_PADDING}
-      renderPopout={() => (
+      avoidancePadding={hasDetails ? undefined : AVOIDANCE_PADDING}
+      renderPopout={({ updatePosition }) => (
         <ReactorsPopout
           message={message}
           reaction={reaction}
           names={names}
           isReadOnly={!channelAbilities.canUseReactions}
           onHoverChange={onHoverChange}
+          details={
+            emojiId && (
+              <EmojiDetails
+                emojiId={emojiId}
+                isOpen={hasDetails}
+                onOpenChange={setHasDetails}
+                onClose={() => onHoverChange(false)}
+                onResize={updatePosition}
+              />
+            )
+          }
         />
       )}
     >

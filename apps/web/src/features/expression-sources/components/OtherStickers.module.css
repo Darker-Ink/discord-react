@@ -1,0 +1,14 @@
+.sticker {
+  transition: opacity 0.1s;
+}
+
+.sticker:hover {
+  z-index: 1;
+  transform: scale(2);
+}
+
+/* The one under the mouse stands out. */
+.sticker:is(:hover ~ *),
+.sticker:has(~ :hover) {
+  opacity: 0.5;
+}

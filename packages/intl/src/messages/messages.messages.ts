@@ -47,16 +47,12 @@ export default defineMessages({
   BUILD_OVERRIDE_LINK_COPIED: 'Link Copied!',
   BUILD_OVERRIDE_LINK_COPY: 'Copy Link',
   BURST_REACTION_TOOLTIP_1: '{emojiName} Super reacted by {a}',
-  BURST_REACTION_TOOLTIP_1_N: '{emojiName} Super reacted by {a} and {n, plural, one {# other} other {# others}}',
   BURST_REACTION_TOOLTIP_1_N_INTERACTIVE:
     '{emojiName} Super reacted by {a} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   BURST_REACTION_TOOLTIP_2: '{emojiName} Super reacted by {a} and {b}',
-  BURST_REACTION_TOOLTIP_2_N: '{emojiName} Super reacted by {a}, {b}, and {n, plural, one {# other} other {# others}}',
   BURST_REACTION_TOOLTIP_2_N_INTERACTIVE:
     '{emojiName} Super reacted by {a}, {b}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   BURST_REACTION_TOOLTIP_3: '{emojiName} Super reacted by {a}, {b}, and {c}',
-  BURST_REACTION_TOOLTIP_3_N:
-    '{emojiName} Super reacted by {a}, {b}, {c}, and {n, plural, one {# other} other {# others}}',
   BURST_REACTION_TOOLTIP_3_N_INTERACTIVE:
     '{emojiName} Super reacted by {a}, {b}, {c}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   BUTTON_LINK_ACTIONS: 'Button Link Actions',
@@ -248,15 +244,12 @@ export default defineMessages({
   RADIO_GROUP_COMPONENT_CLEAR_SELECTION: 'Clear selection',
   REACTIONS: 'Reactions',
   REACTION_TOOLTIP_1: '{emojiName} reacted by {a}',
-  REACTION_TOOLTIP_1_N: '{emojiName} reacted by {a} and {n, plural, one {# other} other {# others}}',
   REACTION_TOOLTIP_1_N_INTERACTIVE:
     '{emojiName} reacted by {a} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   REACTION_TOOLTIP_2: '{emojiName} reacted by {a} and {b}',
-  REACTION_TOOLTIP_2_N: '{emojiName} reacted by {a}, {b}, and {n, plural, one {# other} other {# others}}',
   REACTION_TOOLTIP_2_N_INTERACTIVE:
     '{emojiName} reacted by {a}, {b}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   REACTION_TOOLTIP_3: '{emojiName} reacted by {a}, {b}, and {c}',
-  REACTION_TOOLTIP_3_N: '{emojiName} reacted by {a}, {b}, {c}, and {n, plural, one {# other} other {# others}}',
   REACTION_TOOLTIP_3_N_INTERACTIVE:
     '{emojiName} reacted by {a}, {b}, {c}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   REACT_REMOVE_WITH_COUNT_A11Y_LABEL:

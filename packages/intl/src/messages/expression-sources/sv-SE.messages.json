@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Den här dekalen kommer från den här servern. Skaffa Nitro för att använda den överallt.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Den här dekalen kommer från en av dina servrar. Skaffa Nitro för att använda den överallt.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Den här dekalen är från",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Det här är en **{stickerPackName}**-dekal.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Det här är en **{stickerPackName}**-dekal. De är inte längre tillgängliga.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Den här dekalen är från den här servern. Du kan använda den överallt.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Den här dekalen är från en av dina servrar. Skriv in namnet i chattfönstret för att använda den.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vill du använda den här dekalen överallt? Gå med i servern.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Den här dekalen kommer från en server med inbjudningskrav eller är otillgänglig.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Visa fler dekaler",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vill du använda den här dekalen överallt? Skaffa Nitro och gå med i servern.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Hämta den här dekalen från"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Hämta den här dekalen från",
+  "STICKER_VIEW_MORE_STICKERS": "Visa fler dekaler"
 }

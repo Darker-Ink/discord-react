@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "이 서버의 스티커예요. Nitro가 있으면 어디서나 사용할 수 있어요.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "내 서버의 스티커예요. Nitro가 있으면 어디서나 사용할 수 있어요.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "스티커 출처:",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "이건 **{stickerPackName}** 스티커예요.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "이건 **{stickerPackName}** 스티커예요. 더는 사용할 수 없답니다.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "이 서버의 스티커예요. 어디서나 사용할 수 있어요.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "내 서버의 스티커예요. 입력바에 이름을 입력하면 이용할 수 있어요.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "이 스티커를 어디서나 사용하고 싶으신가요? 서버에 참가하세요.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "초대 전용 또는 사용할 수 없는 서버의 스티커예요.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "스티커 더 보기",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "이 스티커를 어디서나 사용하고 싶으신가요? Nitro에 구독하고 서버에 참가하세요.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "스티커 가져오기:"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "스티커 가져오기:",
+  "STICKER_VIEW_MORE_STICKERS": "스티커 더 보기"
 }

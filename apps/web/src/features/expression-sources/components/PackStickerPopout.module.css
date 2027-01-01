@@ -1,0 +1,9 @@
+.content {
+  padding: 16px;
+}
+
+.stickers {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}

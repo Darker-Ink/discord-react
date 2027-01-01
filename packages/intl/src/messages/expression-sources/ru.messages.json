@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Этот стикер с этого сервера. Оформите подписку Nitro, чтобы использовать его где хотите.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Этот стикер с одного из ваших серверов. Оформите подписку Nitro, чтобы использовать его где хотите.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Этот стикер с",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Это стикер из набора **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Это стикер из набора **{stickerPackName}**. Набор больше не доступен.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Этот стикер с этого сервера. Вы можете использовать его где хотите.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Этот стикер с одного из ваших серверов. Чтобы использовать его, введите название в строке чата.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Хотите использовать этот стикер где угодно? Присоединитесь к серверу.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Этот стикер с недоступного сервера или сервера с доступом только по приглашению.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Показать больше стикеров",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Хотите использовать этот стикер где угодно? Оформите подписку Nitro и присоединитесь к серверу.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Получите этот стикер с"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Получите этот стикер с",
+  "STICKER_VIEW_MORE_STICKERS": "Показать больше стикеров"
 }

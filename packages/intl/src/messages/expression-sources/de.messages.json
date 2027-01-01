@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Dieser Sticker ist von diesem Server. Hol dir Nitro, um ihn überall zu verwenden.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Dieser Sticker ist von einem deiner Server. Hol dir Nitro, um ihn überall zu verwenden.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Dieser Sticker ist von",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Das ist ein **{stickerPackName}**-Sticker.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Das ist ein **{stickerPackName}**-Sticker. Sie sind nicht mehr verfügbar.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Dieser Sticker ist von diesem Server. Du kannst ihn überall verwenden.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Dieser Sticker ist von einem deiner Server. Tippe den Namen in den Chat, um ihn zu benutzen.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Willst du diesen Sticker überall verwenden? Tritt dem Server bei.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Dieser Sticker ist von einem Server, der entweder eine Einladung erfordert oder nicht verfügbar ist.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Mehr Sticker anzeigen",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Willst du diesen Sticker überall verwenden? Hol dir Nitro und tritt dem Server bei.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Hol dir diesen Sticker von"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Hol dir diesen Sticker von",
+  "STICKER_VIEW_MORE_STICKERS": "Weitere Sticker anzeigen"
 }

@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Acest sticker este de pe acest server. Treci la Nitro pentru a-l putea folosi oriunde.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Acest sticker este de pe unul dintre serverele tale. Treci la Nitro pentru a-l putea folosi oriunde.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Acest sticker este de pe",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Este un sticker din **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Stickerul e din pachetul **{stickerPackName}**, care nu mai este disponibil.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Acest sticker este de pe acest server. Îl poți folosi oriunde.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Acest sticker este de pe unul dintre serverele tale. Introdu-i numele în bara de chat pentru a-l folosi.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vrei să folosești acest sticker oriunde? Alătură-te serverului.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Acest sticker provine de pe un server care este fie pe bază de invitație, fie indisponibil.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Arată mai multe stickere",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vrei să folosești acest sticker oriunde? Abonează-te la Nitro și alătură-te serverului.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Primește acest sticker de pe"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Primește acest sticker de pe",
+  "STICKER_VIEW_MORE_STICKERS": "Vezi mai multe stickere"
 }

@@ -18,11 +18,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Denne sticker er fra denne server. Få Nitro, så du kan anvende den alle steder.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Denne sticker er fra en af dine servere. Få Nitro, så du kan anvende den alle steder.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Denne sticker kommer fra",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Dette er en **{stickerPackName}** sticker.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Dette er en **{stickerPackName}** sticker. De er ikke længere tilgængelig.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Denne sticker er fra denne server. Du kan anvende den alle steder.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Denne sticker er fra en af dine servere. Indtast dens navn i chat-ruden for at anvende den.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Ønsker du at kunne anvende denne sticker alle steder? Tilslut serveren.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Denne sticker er fra en server, der enten kræver invitation eller ikke er tilgængelig.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Vis flere stickere",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Ønsker du at kunne anvende denne sticker alle steder? Få Nitro og tilslut serveren.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Få denne sticker fra"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Få denne sticker fra",
+  "STICKER_VIEW_MORE_STICKERS": "Se flere stickere"
 }

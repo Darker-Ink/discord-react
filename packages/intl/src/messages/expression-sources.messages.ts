@@ -27,6 +27,8 @@ export default defineMessages({
   STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION: 'This sticker is from this server. Get Nitro to use it everywhere.',
   STICKER_POPOUT_JOINED_GUILD_DESCRIPTION: 'This sticker is from one of your servers. Get Nitro to use it everywhere.',
   STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION: 'This sticker is from',
+  STICKER_POPOUT_PACK_INFO_PREMIUM: 'This is a **{stickerPackName}** sticker.',
+  STICKER_POPOUT_PACK_INFO_UNAVAILABLE: 'This is a **{stickerPackName}** sticker. They are no longer available.',
   STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION: 'This sticker is from this server. You can use it everywhere.',
   STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION:
     'This sticker is from one of your servers. Type its name in the chat bar to use it.',
@@ -38,4 +40,5 @@ export default defineMessages({
   STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION:
     'Want to use this sticker everywhere? Get Nitro and join the server.',
   STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION: 'Get this sticker from',
+  STICKER_VIEW_MORE_STICKERS: 'View More Stickers',
 });

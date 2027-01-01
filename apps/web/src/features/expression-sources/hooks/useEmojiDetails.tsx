@@ -38,6 +38,7 @@ export const useEmojiDetails = (emojiId: string) => {
     isLoading,
     guild,
     isJoined,
+    isPublic,
     description: describe(),
 
     /** The emoji can be used after joining. */

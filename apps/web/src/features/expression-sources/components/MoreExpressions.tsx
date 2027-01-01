@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, Text } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
 import { useFittingPopout } from '@/features/expression-sources/hooks/useFittingPopout';
+import { ExpressionList } from './ExpressionList';
 import styles from './MoreExpressions.module.css';
 
 interface MoreExpressionsProps {
@@ -30,7 +31,7 @@ export const MoreExpressions = ({ label, onResize, children }: MoreExpressionsPr
         <ChevronSmallDownIcon size="md" color="currentColor" className={clsx(styles.arrow, !isOpen && styles.closed)} />
       </Clickable>
 
-      {isOpen && <div className={styles.list}>{children}</div>}
+      {isOpen && <ExpressionList>{children}</ExpressionList>}
     </>
   );
 };

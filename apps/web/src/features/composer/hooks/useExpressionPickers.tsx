@@ -7,6 +7,7 @@ import { pickerWidthStore, setPickerWidth } from '@/features/composer/lib/picker
 import { GifPicker } from '@/features/gifs';
 import { StickerPicker } from '@/features/stickers';
 import { usePickerShortcuts } from './usePickerShortcuts';
+import { useStickerPackOpener } from './useStickerPackOpener';
 
 interface ExpressionPickersOptions {
   channel: Channel;
@@ -42,6 +43,7 @@ export const useExpressionPickers = ({
   const pickerRef = useRef<ExpressionPickerHandle>(null);
 
   usePickerShortcuts(pickerRef);
+  useStickerPackOpener(pickerRef, channel.id);
 
   return {
     pickerRef,

@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Bu çıkartma bu sunucudan geliyor. Onu her yerde kullanmak için Nitro aboneliği al.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Bu çıkartma, sunucularından birinden geliyor. Onu her yerde kullanmak için Nitro aboneliği al.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Bu çıkartma şuradan geliyor:",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Bu bir **{stickerPackName}** çıkartması.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Bu bir **{stickerPackName}** çıkartması. Artık mevcut değil.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Bu çıkartma bu sunucudan geliyor. Onu her yerde kullanabilirsin.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Bu çıkartma, sunucularından birinden geliyor. Çıkartmayı kullanmak için sohbet çubuğuna adını yaz.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Bu çıkartmayı her yerde kullanmak ister misin? Sunucuya katıl.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Bu çıkartma yalnızca davetle girilebilen veya kullanım dışı olan bir sunucudan geliyor.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Daha Fazla Çıkartma Göster",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Bu çıkartmayı her yerde kullanmak ister misin? Nitro aboneliği al ve sunucuya katıl.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Bu çıkartmayı şuradan al:"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Bu çıkartmayı şuradan al:",
+  "STICKER_VIEW_MORE_STICKERS": "Daha Fazla Çıkartma Göster"
 }

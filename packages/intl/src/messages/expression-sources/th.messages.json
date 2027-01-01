@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "สติกเกอร์นี้มาจากเซิร์ฟเวอร์นี้ รับ Nitro เพื่อให้ใช้งานอิโมจินี้ได้ทุกที่",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "สติกเกอร์นี้มาจากเซิร์ฟเวอร์หนึ่งของคุณ รับ Nitro เพื่อให้ใช้งานอิโมจินี้ได้ทุกที่",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "สติกเกอร์นี้มาจาก",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "นี่คือสติกเกอร์ **{stickerPackName}**",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "สติกเกอร์**{stickerPackName}**นี้ไม่สามารถใช้งานได้อีกต่อไป",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "สติกเกอร์นี้มาจากเซิร์ฟเวอร์นี้ คุณสามารถใช้ที่ใดก็ได้",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "สติกเกอร์นี้มาจากเซิร์ฟเวอร์หนึ่งของคุณ พิมพ์ชื่อสติกเกอร์ลงในช่องแชทเพื่อใช้งาน",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "หากต้องการให้ใช้สติกเกอร์นี้ได้ทุกที่ เข้าร่วมเซิร์ฟเวอร์สิ",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "สติกเกอร์นี้มาจากเซิร์ฟเวอร์ที่อาจเป็นแบบเชิญเท่านั้นหรือไม่พร้อมใช้งาน",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "แสดงสติกเกอร์เพิ่มเติม",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "หากต้องการให้ใช้สติกเกอร์นี้ได้ทุกที่ รับ Nitro และเข้าร่วมเซิร์ฟเวอร์สิ",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "รับสติกเกอร์นี้จาก"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "รับสติกเกอร์นี้จาก",
+  "STICKER_VIEW_MORE_STICKERS": "ดูสติกเกอร์เพิ่มเติม"
 }

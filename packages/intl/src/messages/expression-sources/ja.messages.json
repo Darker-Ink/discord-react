@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "このサーバーで作られたスタンプです。Discord Nitro に登録すればどこでも使えます。",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "あなたの所属しているサーバーで作られたスタンプです。Discord Nitro　に登録すればどこでも使えます。",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "このスタンプが作られたサーバー：",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "これは **{stickerPackName}** のスタンプです。",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "これは **{stickerPackName}** のスタンプです。現在はご購入いただけません。",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "このサーバーで作られたスタンプです。どこでも使用可能です。",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "あなたの所属しているサーバーで作られたスタンプです。チャットバーにスタンプ名を打ち込んで使用できます。",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "このスタンプをどこでも使いたい？ サーバーに参加すれば叶います！",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "招待限定または利用不可のサーバーで作られたスタンプです。",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "スタンプをもっと表示",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "このスタンプをどこでも使いたい？ Discord Nitro に登録してサーバーに参加すれば叶います！",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "このスタンプをゲットできるサーバー："
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "このスタンプをゲットできるサーバー：",
+  "STICKER_VIEW_MORE_STICKERS": "さらにスタンプを表示"
 }

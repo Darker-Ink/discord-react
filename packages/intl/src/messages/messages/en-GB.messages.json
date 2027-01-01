@@ -1,8 +1,6 @@
 {
-  "BURST_REACTION_TOOLTIP_2_N": "{emojiName} Super reacted by {a}, {b} and {n, plural, one {# other} other {# others}}",
   "BURST_REACTION_TOOLTIP_2_N_INTERACTIVE": "{emojiName} Super reacted by {a}, {b} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}",
   "BURST_REACTION_TOOLTIP_3": "{emojiName} Super reacted by {a}, {b} and {c}",
-  "BURST_REACTION_TOOLTIP_3_N": "{emojiName} Super reacted by {a}, {b}, {c} and {n, plural, one {# other} other {# others}}",
   "BURST_REACTION_TOOLTIP_3_N_INTERACTIVE": "{emojiName} Super reacted by {a}, {b}, {c} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}",
   "GDM_INVITE_EMBED_INVALID_HEADER_TEXT": "You’ve been invited, but",
   "GDM_INVITE_EMBED_INVITED_HEADER_TEXT": "You’ve been invited to",
@@ -20,10 +18,8 @@
   "MARK_AS_READ": "Mark as Read",
   "MESSAGES_FAILED_TO_LOAD": "Messages Failed to Load",
   "OPEN_ORIGIANL_IMAGE_BUTTON_A11Y_DESCRIPTION": "click to open image dialogue",
-  "REACTION_TOOLTIP_2_N": "{emojiName} reacted by {a}, {b} and {n, plural, one {# other} other {# others}}",
   "REACTION_TOOLTIP_2_N_INTERACTIVE": "{emojiName} reacted by {a}, {b} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}",
   "REACTION_TOOLTIP_3": "{emojiName} reacted by {a}, {b} and {c}",
-  "REACTION_TOOLTIP_3_N": "{emojiName} reacted by {a}, {b}, {c} and {n, plural, one {# other} other {# others}}",
   "REACTION_TOOLTIP_3_N_INTERACTIVE": "{emojiName} reacted by {a}, {b}, {c} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}",
   "SUPER_REACTION_TOOLTIP_CTA_REACTED": "You’ve sent this Super Reaction",
   "YOURE_VIEWING_OLDER_MESSAGES": "You’re Viewing Older Messages"

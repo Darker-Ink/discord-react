@@ -7,13 +7,16 @@ interface SourceFrameProps {
   /** What it's about. */
   name: string;
 
+  /** Wider, whatever is in it. */
+  isWide?: boolean;
+
   children: ReactNode;
 }
 
 /** The box of the popouts about emojis and stickers. */
-export const SourceFrame = ({ name, children }: SourceFrameProps) => (
+export const SourceFrame = ({ name, isWide = false, children }: SourceFrameProps) => (
   <Dialog aria-label={name}>
-    <div className={clsx(styles.frame, styles.content)}>{children}</div>
+    <div className={clsx(styles.frame, styles.content, isWide && styles.wide)}>{children}</div>
   </Dialog>
 );
 

@@ -10,6 +10,7 @@ import {
   Text,
   type MessageReaction,
 } from 'discord-mana';
+import type { ReactNode } from 'react';
 import { openReactions } from '@/features/message-modals';
 import { formatReactors } from '@/features/messages/lib/formatReactors';
 import { toggleReaction } from '@/features/messages/lib/messageActions';
@@ -26,6 +27,9 @@ interface ReactorsPopoutProps {
 
   isReadOnly: boolean;
   onHoverChange: (isHovered: boolean) => void;
+
+  /** More about a custom emoji. */
+  details: ReactNode;
 }
 
 const getEmojiName = ({ id, name }: MessageReaction['emoji']) => {
@@ -46,7 +50,7 @@ const BurstSection = ({ message, reaction }: Pick<ReactorsPopoutProps, 'message'
 
   return (
     <div className={styles.burst}>
-      {canBurst && <NitroWheelIcon size="md" color="currentColor" />}
+      {canBurst && <NitroWheelIcon size="md" className={styles.nitro} color="currentColor" />}
 
       {reaction.meBurst ? (
         <Text variant="body-sm/normal" className={styles.text}>
@@ -64,7 +68,14 @@ const BurstSection = ({ message, reaction }: Pick<ReactorsPopoutProps, 'message'
 };
 
 /** Who reacted with an emoji. A click shows everyone. */
-export const ReactorsPopout = ({ message, reaction, names, isReadOnly, onHoverChange }: ReactorsPopoutProps) => {
+export const ReactorsPopout = ({
+  message,
+  reaction,
+  names,
+  isReadOnly,
+  onHoverChange,
+  details,
+}: ReactorsPopoutProps) => {
   const { emoji, type, count, burstCount } = reaction;
   const isBurst = type === ReactionType.BURST;
 
@@ -94,6 +105,7 @@ export const ReactorsPopout = ({ message, reaction, names, isReadOnly, onHoverCh
       )}
 
       {isBurst && <BurstSection message={message} reaction={reaction} />}
+      {details}
     </div>
   );
 };

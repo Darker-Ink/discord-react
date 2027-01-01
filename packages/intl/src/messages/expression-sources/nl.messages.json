@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Deze sticker is afkomstig van deze server. Schaf Nitro aan om hem overal te gebruiken.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Deze sticker is afkomstig van een van je servers. Schaf Nitro aan om hem overal te gebruiken.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Deze sticker is afkomstig van",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Dit is een **{stickerPackName}**-sticker.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Dit is een **{stickerPackName}**-sticker. Deze is niet langer beschikbaar.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Deze sticker is afkomstig van deze server. Je kunt hem overal gebruiken.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Deze sticker is afkomstig van een van je servers. Typ de naam in de chatbalk om hem te gebruiken.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Wil je deze sticker overal gebruiken? Word dan lid van de server.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Deze sticker is afkomstig van een server die niet beschikbaar of alleen op uitnodiging is.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Meer stickers tonen",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Wil je deze sticker overal gebruiken? Schaf Nitro aan en word lid van de server.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Deze sticker krijg je via"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Deze sticker krijg je via",
+  "STICKER_VIEW_MORE_STICKERS": "Meer stickers bekijken"
 }

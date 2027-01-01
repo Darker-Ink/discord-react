@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Ova naljepnica je s ovog servera. Nabavi Nitro da ju koristiš svugdje.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Ova naljepnica je s jednog od tvojih servera. Nabavi Nitro da je koristiš svugdje.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Ova naljepnica je od",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Ovo je naljepnica **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Ovo je naljepnica **{stickerPackName}**. Više ih nema.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Ova naljepnica je od ovog servera. Možeš je koristiti bilo gdje.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Ova naljepnica je od nekog od tvojih servera. Upiši njezino ime u chat traku da ju možeš pozvati u upotrebu.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Želiš li koristiti ovu naljepnicu svugdje? Pridruži se serveru.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Ova je naljepnica sa servera kojemu se pristupa samo uz pozivnicu ili je nedostupan.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Prikaži više naljepnica",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Želiš koristiti ovu naljepnicu svugdje? Nabavi Nitro i pridruži se serveru.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Uzmi ovu naljepnicu od"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Uzmi ovu naljepnicu od",
+  "STICKER_VIEW_MORE_STICKERS": "Pogledaj više naljepnica"
 }

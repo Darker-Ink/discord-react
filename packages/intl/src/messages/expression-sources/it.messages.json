@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Questo adesivo proviene da questo server. Abbonati a Nitro per usarlo ovunque.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Questo adesivo proviene da uno dei tuoi server. Abbonati a Nitro per usarlo ovunque.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Questa adesivo proviene da",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Questo è un adesivo **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Questo è un adesivo **{stickerPackName}**. Il pacchetto non è più disponibile.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Questa adesivo proviene da questo server. Puoi usarlo ovunque.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Questa adesivo proviene da uno dei tuoi server. Digitane il nome nella barra della chat per usarlo.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vuoi usare questo adesivo ovunque? Unisciti al server.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Questo adesivo proviene da un server accessibile solo su invito o non disponibile.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Mostra altri adesivi",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Vuoi usare questo adesivo ovunque? Abbonati a Nitro e unisciti al server.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Ottieni questo adesivo da"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Ottieni questo adesivo da",
+  "STICKER_VIEW_MORE_STICKERS": "Visualizza altri adesivi"
 }

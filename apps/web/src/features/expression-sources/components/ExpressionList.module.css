@@ -1,0 +1,14 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.list > * {
+  flex-basis: calc(100% / 6 - 4px);
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  margin: 4px 2px;
+}

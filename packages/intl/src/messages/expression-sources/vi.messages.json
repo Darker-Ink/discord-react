@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Sticker này thuộc máy chủ này. Hãy đăng ký Nitro để có thể tùy ý sử dụng.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Sticker này thuộc một trong các máy chủ của bạn. Hãy đăng ký Nitro để có thể tùy ý sử dụng.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Sticker này là từ",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Đây là sticker **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Đây là sticker **{stickerPackName}**. Gói sticker này không còn nữa.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Sticker này thuộc máy chủ này. Bạn có thể sử dụng sticker này ở bất cứ đâu.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Sticker này thuộc một trong các máy chủ của bạn. Hãy nhập tên sticker vào khung trò chuyện để sử dụng.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Bạn muốn tùy ý sử dụng sticker này? Hãy tham gia máy chủ.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Sticker này của một máy chủ chỉ mở cho người được mời hoặc không khả dụng.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Hiển thị thêm Sticker",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Bạn muốn tùy ý sử dụng sticker này? Hãy đăng ký Nitro và tham gia máy chủ.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Nhận sticker này từ"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Nhận sticker này từ",
+  "STICKER_VIEW_MORE_STICKERS": "Xem Thêm Sticker"
 }

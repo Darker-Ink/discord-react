@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Ez a matrica erről a szerverről származik. Szerezd be a Nitro-előfizetést, hogy bárhol használhasd!",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Ez a matrica az egyik szerveredről származik. Szerezd be a Nitro-előfizetést, hogy bárhol használhasd!",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Ez a matrica innen származik:",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Ez egy **{stickerPackName}** matrica.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Ez egy **{stickerPackName}** matrica. Már nem érhető el.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Ez a matrica erről a szerverről származik. Bárhol használhatod.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Ez a matrica az egyik szerveredről származik. Írd be a nevét a csevegési sávba, ha használni szeretnéd.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Mindenhol használni szeretnéd ezt a matricát? Csatlakozz a szerverhez!",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Ez a matrica egy meghívásos alapú vagy elérhetetlen szerverről származik.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Még több matrica megjelenítése",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Mindenhol használni szeretnéd ezt az matricát? Szerezd be a Nitro-előfizetést, és csatlakozz a szerverhez!",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Matrica beszerzése innen:"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Matrica beszerzése innen:",
+  "STICKER_VIEW_MORE_STICKERS": "További matricák megtekintése"
 }

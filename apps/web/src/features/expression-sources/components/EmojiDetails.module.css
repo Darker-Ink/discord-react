@@ -1,0 +1,46 @@
+.toggle {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+  margin-top: 8px;
+  color: var(--interactive-text-hover);
+  background-color: hsl(var(--primary-300-hsl) / 0.1);
+  border-radius: var(--radius-xs);
+  transition: color 0.125s;
+}
+
+:global(.theme-light) .toggle {
+  background-color: hsl(var(--primary-700-hsl) / 0.1);
+}
+
+.toggle:hover {
+  color: var(--interactive-text-active);
+}
+
+.arrow {
+  margin-top: 2px;
+}
+
+:global(.full-motion) .arrow {
+  transition: transform 0.1s;
+}
+
+.closed {
+  transform: rotate(-90deg);
+}
+
+.details {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.guild {
+  margin: 16px 0 8px;
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}

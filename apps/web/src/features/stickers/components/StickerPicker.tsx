@@ -15,6 +15,7 @@ import { useStickerPacks } from '@/features/stickers/hooks/useStickerPacks';
 import { useStickerSections } from '@/features/stickers/hooks/useStickerSections';
 import { setFavoriteSticker } from '@/features/stickers/lib/favoriteStickers';
 import { findStickers } from '@/features/stickers/lib/findStickers';
+import { takeOpenedPack } from '@/features/stickers/lib/openedPackStore';
 import { getStickerGrid, toRows } from '@/features/stickers/lib/stickerGrid';
 import { getCells, type StickerCell, type StickerSection } from '@/features/stickers/lib/stickerSections';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -106,6 +107,18 @@ export const StickerPicker = ({ channel, width, onSelect, onClose }: StickerPick
   const navigation = useStickerNavigation({ store, listRef, rows, onSelect: select });
 
   useEffect(() => searchRef.current?.focus(), [isLoaded]);
+
+  // It can be opened for a pack. They're there once it's loaded.
+  useEffect(() => {
+    const packId = isLoaded ? takeOpenedPack(channel.id) : null;
+    const index = sections.findIndex(({ key }) => key === packId);
+
+    if (index >= 0) {
+      store.setActiveCategoryIndex(index);
+      listRef.current?.scrollToSectionTop(index);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when it opens.
+  }, [isLoaded]);
 
   const search = (text: string) => {
     store.setActiveCategoryIndex(text === '' ? 0 : -1);

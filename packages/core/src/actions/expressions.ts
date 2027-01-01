@@ -174,6 +174,9 @@ export const createExpressionActions = (context: ActionContext) => {
     /** Discord's own stickers. */
     loadStickerPacks: () => loadPacks(ALL),
 
+    /** One that may not be in the picker anymore. */
+    loadStickerPack: (packId: string) => rest.get<StickerPack>(Routes.expressions.stickerPack(packId)),
+
     /** Finds any sticker, like one in a message from a server that the user isn't in. Null when it's gone. */
     loadSticker: (stickerId: string): Promise<Sticker | null> => {
       const known = findSticker(stickerId);

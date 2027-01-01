@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Tarra on peräisin tältä palvelimelta. Voit käyttää sitä kaikkialla hankkimalla Nitro-tilauksen.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Tarra on peräisin joltakin sinun palvelimeltasi. Voit käyttää sitä kaikkialla hankkimalla Nitro-tilauksen.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Tarra on peräisin täältä:",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Tämä tarra on pakkauksesta **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Tämä tarra on pakkauksesta **{stickerPackName}**. Se ei ole enää saatavana.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Tarra on peräisin tältä palvelimelta. Voit käyttää sitä kaikkialla.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Tarra on peräisin joltakin sinun palvelimeltasi. Voit käyttää sitä kirjoittamalla sen nimen keskustelupalkkiin.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Haluatko käyttää tätä tarraa kaikkialla? Liity palvelimelle.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Tarra on peräisin palvelimelta, johon voi liittyä vain kutsusta tai joka ei ole käytettävissä.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Näytä lisää tarroja",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Haluatko käyttää tätä tarraa kaikkialla? Hanki Nitro-tilaus ja liity palvelimelle.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Tämän tarran saa täältä:"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Tämän tarran saa täältä:",
+  "STICKER_VIEW_MORE_STICKERS": "Näytä lisää tarroja"
 }

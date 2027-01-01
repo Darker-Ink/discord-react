@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Αυτό το αυτοκόλλητο είναι από αυτόν τον διακομιστή. Πάρε το Nitro για να το χρησιμοποιείς παντού.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Αυτό το αυτοκόλλητο είναι από έναν από τους διακομιστές σου. Πάρε το Nitro για να το χρησιμοποιείς παντού.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Αυτό το αυτοκόλλητο είναι από",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Αυτό είναι ένα αυτοκόλλητο **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Αυτό το αυτοκόλλητο ανήκει στο πακέτο **{stickerPackName}**. Δεν είναι πλέον διαθέσιμο.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Αυτό το αυτοκόλλητο είναι από αυτόν τον διακομιστή. Μπορείς να το χρησιμοποιείς παντού.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Αυτό το αυτοκόλλητο είναι από έναν από τους διακομιστές σου. Πληκτρολόγησε το όνομά του στην μπάρα συνομιλίας για να το χρησιμοποιήσεις.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Θέλεις να χρησιμοποιείς αυτό το αυτοκόλλητο παντού; Μπες στον διακομιστή.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Αυτό το αυτοκόλλητο είναι από έναν διακομιστή που είτε είναι διαθέσιμος μόνο με πρόσκληση είτε δεν είναι διαθέσιμος.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Εμφάνιση περισσότερων αυτοκόλλητων",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Θέλεις να χρησιμοποιείς αυτό το αυτοκόλλητο παντού; Πάρε το Nitro και μπες στον διακομιστή.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Πάρε αυτό το αυτοκόλλητο από"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Πάρε αυτό το αυτοκόλλητο από",
+  "STICKER_VIEW_MORE_STICKERS": "Δες περισσότερα αυτοκόλλητα"
 }

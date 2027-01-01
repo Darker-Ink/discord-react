@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Цей стікер походить з цього сервера. Отримайте Nitro, щоби використовувати його будь-де.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Цей стікер походить з одного з ваших серверів. Отримайте Nitro, щоби використовувати його будь-де.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Цей стікер із",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Це стікер з набору **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Це стікер з набору **{stickerPackName}**. Такі стікери більше не доступні.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Цей стікер із цього сервера. Ви можете використовувати його будь-де.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Цей стікер із одного з ваших серверів. Введіть його назву в панелі чату, щоби використати його.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Хочете використовувати цей стікер будь-де? Приєднайтеся до сервера.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Цей стікер походить з сервера, де вхід лише за запрошенням або недоступного сервера.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Показати більше стікерів",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Хочете використовувати цей стікер будь-де? Отримайте Nitro та приєднуйтеся до сервера.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Отримайте цей стікер із"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Отримайте цей стікер із",
+  "STICKER_VIEW_MORE_STICKERS": "Бачити більше стікерів"
 }

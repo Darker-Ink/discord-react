@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Esta figurinha é deste servidor. Assine o Nitro para usá-la em qualquer lugar.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Esta figurinha é de um dos seus servidores. Assine o Nitro para usá-la em qualquer lugar.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Esta figurinha é de",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Esta é uma figurinha do pacote **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Esta é uma figurinha do pacote **{stickerPackName}**. Ela não está mais disponível.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Esta figurinha é deste servidor. Você pode usá-la em qualquer lugar.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Esta figurinha é de um dos seus servidores. Digite o nome dela na barra de chat para usá-la.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Quer usar esta figurinha em qualquer lugar? Junte-se a esse servidor.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Esta figurinha é de um servidor apenas para convidados ou indisponível.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Mostrar mais figurinhas",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Quer usar esta figurinha em qualquer lugar? Assine o Nitro e entre neste servidor.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Consiga essa figurinha em"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Consiga essa figurinha em",
+  "STICKER_VIEW_MORE_STICKERS": "Ver mais figurinhas"
 }

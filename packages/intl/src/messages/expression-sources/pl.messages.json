@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Ta naklejka pochodzi z tego serwera. Zdobądź Nitro, by korzystać z niej wszędzie.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Ta naklejka pochodzi z jednego z Twoich serwerów. Zdobądź Nitro, by korzystać z niej wszędzie.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Ta naklejka jest od:",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "To naklejka z pakietu **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "To naklejka z pakietu **{stickerPackName}**. Nie jest on już dostępny.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Ta naklejka pochodzi z tego serwera. Możesz z niej korzystać wszędzie.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Ta naklejka pochodzi z jednego z Twoich serwerów. Wpisz jej nazwę w pasku czatu, by z niej skorzystać.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Chcesz wszędzie korzystać z tej naklejki? Dołącz do tego serwera.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Ta naklejka pochodzi z niedostępnego lub dostępnego tylko na zaproszenie serwera.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Pokaż więcej naklejek",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Chcesz wszędzie korzystać z tej naklejki? Zdobądź Nitro i dołącz do tego serwera.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Zdobądź tę naklejkę od:"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Zdobądź tę naklejkę od:",
+  "STICKER_VIEW_MORE_STICKERS": "Wyświetl więcej naklejek"
 }

@@ -19,11 +19,14 @@
   "STICKER_POPOUT_CURRENT_GUILD_DESCRIPTION": "Tato samolepka je z tohoto serveru. Pokud ji chceš používat všude, pořiď si Nitro.",
   "STICKER_POPOUT_JOINED_GUILD_DESCRIPTION": "Tato samolepka je z jednoho z tvých serverů. Pokud ji chceš používat všude, pořiď si Nitro.",
   "STICKER_POPOUT_JOINED_GUILD_EMOJI_DESCRIPTION": "Tato samolepka je z",
+  "STICKER_POPOUT_PACK_INFO_PREMIUM": "Toto je samolepka ze sady **{stickerPackName}**.",
+  "STICKER_POPOUT_PACK_INFO_UNAVAILABLE": "Toto je samolepka ze sady **{stickerPackName}**. Tyto samolepky už nejsou dostupné.",
   "STICKER_POPOUT_PREMIUM_CURRENT_GUILD_DESCRIPTION": "Tato samolepka je z tohoto serveru. Můžeš ji používat všude.",
   "STICKER_POPOUT_PREMIUM_JOINED_GUILD_DESCRIPTION": "Tato samolepka je z jednoho z tvých serverů. Když ji budeš chtít použít, napiš její název do okna chatu.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Chceš tuto samolepku používat všude? Přidej se k serveru.",
   "STICKER_POPOUT_PREMIUM_UNJOINED_PRIVATE_GUILD_DESCRIPTION": "Tato samolepka je ze serveru, který je pouze pro pozvané nebo je nedostupný.",
   "STICKER_POPOUT_SHOW_MORE_STICKERS": "Zobrazit další samolepky",
   "STICKER_POPOUT_UNJOINED_DISCOVERABLE_GUILD_DESCRIPTION": "Chceš tuto samolepku používat všude? Pořiď si Nitro a přidej se k serveru.",
-  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Získat tuto samolepku z"
+  "STICKER_POPOUT_UNJOINED_GUILD_EMOJI_DESCRIPTION": "Získat tuto samolepku z",
+  "STICKER_VIEW_MORE_STICKERS": "Zobrazit další samolepky"
 }
