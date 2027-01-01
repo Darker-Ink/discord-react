@@ -77,17 +77,22 @@ export const createScheduledEventActions = (
     times: ExceptionTimes,
     isCanceled: boolean,
   ) => {
-    const body = {
-      scheduled_start_time: times.scheduled_start_time,
-      scheduled_end_time: times.scheduled_end_time,
-      is_canceled: isCanceled,
-    };
+    const { scheduled_start_time: start, scheduled_end_time: end } = times;
 
     if (findEventException(event, occurrenceId)) {
-      await rest.patch(Routes.guilds.eventException(event.guild_id, event.id, occurrenceId), { body });
+      await rest.patch(Routes.guilds.eventException(event.guild_id, event.id, occurrenceId), {
+        body: { scheduled_start_time: start, scheduled_end_time: end, is_canceled: isCanceled },
+      });
     } else {
       await rest.post(Routes.guilds.eventExceptions(event.guild_id, event.id), {
-        body: { ...body, original_scheduled_start_time: getOccurrenceDate(occurrenceId).toISOString() },
+        body: {
+          original_scheduled_start_time: getOccurrenceDate(occurrenceId).toISOString(),
+
+          // A new one leaves out what stays as planned.
+          scheduled_start_time: start ?? undefined,
+          scheduled_end_time: end ?? undefined,
+          is_canceled: isCanceled,
+        },
       });
     }
   };
