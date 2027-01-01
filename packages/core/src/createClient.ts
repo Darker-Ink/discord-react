@@ -3,7 +3,7 @@ import type { ClientProperties } from '@core/clientProperties';
 import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
 import { createGateway } from '@core/gateway';
-import { createRest, type ChallengeHandlers } from '@core/rest';
+import { createRest, getLimitedTarget, type APIError, type ChallengeHandlers } from '@core/rest';
 import { createReaders, createStores } from '@core/stores';
 import { createForumReader } from '@core/threads';
 
@@ -35,6 +35,16 @@ export const createClient = ({
 
   const onInvalidToken = () => actions.auth.end('invalid-token');
 
+  const onError = (error: APIError) => {
+    const target = getLimitedTarget(error);
+
+    if (target === 'account') {
+      dispatcher.dispatch('ACCOUNT_LIMITED', { error });
+    } else if (target === 'guild') {
+      dispatcher.dispatch('GUILD_LIMITED', { guildId: (error.body.guild_id as string | undefined) ?? null, error });
+    }
+  };
+
   const rest = createRest({
     endpoints,
     getProperties,
@@ -43,6 +53,7 @@ export const createClient = ({
     onCaptcha,
     onMfa,
     onInvalidToken,
+    onError,
   });
 
   const gateway = createGateway({

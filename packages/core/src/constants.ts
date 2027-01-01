@@ -714,6 +714,7 @@ export const ErrorCode = {
   AccountDisabled: 20013,
   SlowmodeRateLimited: 20016,
   AnnouncementEditedTooOften: 20022,
+  UnderMinimumAge: 20024,
   TooManyPins: 30003,
   TooManyFriends: 30002,
   TooManyReactions: 30010,
@@ -729,6 +730,7 @@ export const ErrorCode = {
   FileTooLarge: 40005,
   EmptyFile: 40006,
   LimitedAccess: 40068,
+  InvitesPaused: 40069,
   CannotMessageUser: 50007,
   MissingPermissions: 50013,
   InvalidFile: 50046,
@@ -760,6 +762,12 @@ export const ErrorCode = {
   HarmfulLinkMessageBlocked: 240000,
   HarmfulLinkBlocked: 240001,
   GuildTooBusy: 400005,
+} as const;
+
+/** Codes for what an account or a server isn't allowed to do for now, because it broke the rules. */
+export const LIMITED_ACCESS_CODES = {
+  account: { first: 340000, last: 349999 },
+  guild: { first: 400000, last: 409999 },
 } as const;
 
 // Channels

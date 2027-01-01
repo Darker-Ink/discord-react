@@ -1,10 +1,6 @@
+import { ErrorCode } from '@discord-react/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { formatFileSize } from 'discord-mana';
-
-/** Codes that discord-api-types doesn't have. */
-const EMPTY_FILE = 40006;
-const TOTAL_SIZE_TOO_LARGE = 30053;
-const UPLOAD_NOT_FOUND = 50146;
 
 const MAX_FILES = 10;
 const MAX_TOTAL_SIZE_MB = 500;
@@ -29,16 +25,16 @@ export const describeUploadError = ({ code, maxFileSize }: UploadErrorProps) => 
     case RESTJSONErrorCodes.MaximumNumberOfAttachmentsInAMessageReached:
       return { title: 'Too many uploads!', subtitle: `You can only upload ${MAX_FILES} files at a time!` };
 
-    case EMPTY_FILE:
+    case ErrorCode.EmptyFile:
       return { title: 'Upload Failed', subtitle: 'File cannot be empty' };
 
-    case TOTAL_SIZE_TOO_LARGE:
+    case ErrorCode.TotalUploadSizeTooLarge:
       return {
         title: 'Upload Failed',
         subtitle: `Your attachment(s) are too large. Maximum total size is ${MAX_TOTAL_SIZE_MB} MB.`,
       };
 
-    case UPLOAD_NOT_FOUND:
+    case ErrorCode.UploadNotFound:
       return {
         title: 'Upload Failed',
         subtitle: "We couldn't find your file upload. Try removing the attachment and adding it again.",

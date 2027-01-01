@@ -1,3 +1,4 @@
+import type { APIEmbed } from 'discord-api-types/v10';
 import type { ActionContext } from '@core/actions/context';
 import type { Uploader } from '@core/actions/uploads';
 import { MessageFlags, Routes } from '@core/constants';
@@ -72,6 +73,13 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
           ...(message && { message_reference: { channel_id: channelId, message_id: message.id } }),
         },
       });
+    },
+
+    /** What the chat would show for links. 4 at most. */
+    getEmbeds: async (urls: string[]) => {
+      const { embeds } = await rest.post<{ embeds: APIEmbed[] }>(Routes.unfurl, { body: { urls } });
+
+      return embeds;
     },
 
     /** Addresses of attachments only work for a day. Gives one that works again. */

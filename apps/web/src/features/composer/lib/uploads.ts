@@ -1,4 +1,4 @@
-import { getFileLimit, omit, type OutgoingFile } from '@discord-react/core';
+import { ErrorCode, getFileLimit, omit, type OutgoingFile } from '@discord-react/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { createCommandOptionUpload, type CommandOptionUpload } from 'discord-mana';
 import { createStore } from 'zustand/vanilla';
@@ -10,8 +10,6 @@ const SPOILER_PREFIX = 'SPOILER_';
 
 const MAX_FILES = 10;
 const MAX_TOTAL_SIZE = 500 * 1024 * 1024;
-
-const EMPTY_FILE = 40006;
 
 const { RequestEntityTooLarge: FILE_TOO_LARGE, MaximumNumberOfAttachmentsInAMessageReached: TOO_MANY_FILES } =
   RESTJSONErrorCodes;
@@ -41,7 +39,7 @@ const explainProblem = (channelId: string, files: File[], fileCount: number) => 
   const limit = getLimit(channelId);
 
   if (files.some(({ size }) => size === 0)) {
-    showProblem(channelId, EMPTY_FILE);
+    showProblem(channelId, ErrorCode.EmptyFile);
   } else if (files.some(({ size }) => size > limit)) {
     showProblem(channelId, FILE_TOO_LARGE);
   } else if (files.reduce((sum, { size }) => sum + size, 0) > MAX_TOTAL_SIZE) {
