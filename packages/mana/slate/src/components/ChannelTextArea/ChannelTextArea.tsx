@@ -490,8 +490,10 @@ export const ChannelTextArea = ({
             // DMs have no server to add one to.
             showAddEmojiButton={guildId != null}
             closePopout={closePicker}
-            onSelectEmoji={({ emoji }) =>
+            onSelectEmoji={({ emoji, willClose }) =>
               editorRef.current?.insertEmoji({
+                // With Shift held the picker stays, and the next emoji goes right beside this one.
+                addSpace: willClose,
                 emoji:
                   emoji.id != null
                     ? { id: emoji.id, name: emoji.name, animated: emoji.animated }

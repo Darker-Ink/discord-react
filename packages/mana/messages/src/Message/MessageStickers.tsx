@@ -8,7 +8,8 @@ import styles from './MessageStickers.module.css';
 
 const SIZE = 160;
 
-const MEDIA_URL = CDN_URL.replace('cdn.discordapp.com', 'media.discordapp.net');
+/** A function, because `setCDNEndpoints` can still change where the CDN is. */
+const getMediaURL = () => CDN_URL.replace('cdn.discordapp.com', 'media.discordapp.net');
 
 /** Lottie stickers need a player, so they have no image. */
 export const getStickerURL = (
@@ -23,11 +24,11 @@ export const getStickerURL = (
     case StickerFormatType.Lottie:
       return null;
     case StickerFormatType.GIF:
-      return `${MEDIA_URL}/stickers/${id}.${isStill ? 'png' : 'gif'}?${query}`;
+      return `${getMediaURL()}/stickers/${id}.${isStill ? 'png' : 'gif'}?${query}`;
     case StickerFormatType.APNG:
-      return `${MEDIA_URL}/stickers/${id}.png?${query}${isStill ? '&passthrough=false' : ''}`;
+      return `${getMediaURL()}/stickers/${id}.png?${query}${isStill ? '&passthrough=false' : ''}`;
     default:
-      return `${MEDIA_URL}/stickers/${id}.webp?${query}&quality=lossless`;
+      return `${getMediaURL()}/stickers/${id}.webp?${query}&quality=lossless`;
   }
 };
 
