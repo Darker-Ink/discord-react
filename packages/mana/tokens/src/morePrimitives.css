@@ -1,0 +1,5 @@
+/* Colors that Discord's client uses and that `primitives.css` leaves out, because no component has them. */
+:root {
+  --orange-345: hsl(22.252 calc(var(--saturation-factor, 1) * 67.111%) 55.882%);
+  --opacity-orange-12: hsl(25.079 calc(var(--saturation-factor, 1) * 100%) 37.059% / 0.12156862745098039);
+}

@@ -1,5 +1,6 @@
 import './fonts.css';
 import './primitives.css';
+import './morePrimitives.css';
 import './themes/light.css';
 import './themes/ash.css';
 import './themes/dark.css';

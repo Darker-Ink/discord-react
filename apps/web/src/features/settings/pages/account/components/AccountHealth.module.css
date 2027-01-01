@@ -1,0 +1,69 @@
+.health {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.line {
+  position: absolute;
+  top: var(--space-12);
+  width: 100%;
+  height: 4px;
+  background-color: var(--background-mod-strong);
+}
+
+.state {
+  position: absolute;
+  inset-inline-start: var(--place);
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-8);
+  align-items: center;
+  width: 15%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.first {
+  align-items: flex-start;
+  text-align: start;
+  transform: none;
+}
+
+.last {
+  align-items: flex-end;
+  text-align: end;
+  transform: translateX(-100%);
+}
+
+.marker {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--background-base-low);
+  border-radius: 50%;
+}
+
+.first .other {
+  margin-inline-start: -6px;
+}
+
+.last .other {
+  margin-inline-end: -6px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  background-color: var(--background-mod-strong);
+  border-radius: 50%;
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

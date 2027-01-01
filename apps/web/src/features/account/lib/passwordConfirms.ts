@@ -1,7 +1,7 @@
-import { intl, t } from '@discord/i18n';
-import { defineModal, type ModalOpener } from '@/features/modals';
+import { defineAlert, defineModal, type ModalOpener } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import type { BackupCode } from '@discord/core';
+import { APIError, ErrorCode, getErrorMessage, type BackupCode } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import type { BackupCodesProof } from './backupCodesStore';
 
 export const confirmPassword = defineModal(() =>
@@ -21,12 +21,30 @@ const definePasswordConfirm = <Props extends object = object>(
   open: (...[props, options]) => confirmPassword.open(getContent((props ?? {}) as Props), options),
 });
 
+const leaveFailed = defineAlert(({ reason }: { reason?: string }) => ({
+  title: intl.string(t.DELETE_ACCOUNT_ERROR),
+  subtitle: reason,
+}));
+
+/** Only a wrong password can be corrected right there. Anything else closes the question. */
+const leaveWith = (leave: (password: string) => Promise<void>) => async (password: string) => {
+  try {
+    await leave(password);
+  } catch (error) {
+    if (!(error instanceof APIError) || error.code === ErrorCode.InvalidPassword) {
+      throw error;
+    }
+
+    void leaveFailed.open({ reason: getErrorMessage(error) ?? undefined });
+  }
+};
+
 export const disableAccountConfirm = definePasswordConfirm(() => ({
   title: intl.string(t.DISABLE_ACCOUNT_TITLE),
   warning: intl.string(t.DISABLE_ACCOUNT_BODY),
   submitText: intl.string(t.DISABLE_ACCOUNT),
   submitVariant: 'critical-primary',
-  onSubmit: client.account.disable,
+  onSubmit: leaveWith(client.account.disable),
 }));
 
 export const deleteAccountConfirm = definePasswordConfirm(() => ({
@@ -34,7 +52,7 @@ export const deleteAccountConfirm = definePasswordConfirm(() => ({
   warning: intl.string(t.DELETE_ACCOUNT_BODY),
   submitText: intl.string(t.DELETE_ACCOUNT),
   submitVariant: 'critical-primary',
-  onSubmit: client.account.delete,
+  onSubmit: leaveWith(client.account.delete),
 }));
 
 export const removePhoneConfirm = definePasswordConfirm(({ hasMfaSms = false }: { hasMfaSms?: boolean }) => ({

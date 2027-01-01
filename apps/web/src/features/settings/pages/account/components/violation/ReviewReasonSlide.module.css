@@ -1,0 +1,9 @@
+.content {
+  min-height: min-content;
+  padding-top: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+.disclaimer {
+  margin-top: var(--space-16);
+}

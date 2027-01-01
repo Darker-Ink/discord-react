@@ -1,0 +1,51 @@
+.explanation {
+  margin-top: 10px;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  padding: var(--space-12) var(--space-16);
+  margin-top: 14px;
+  background: var(--background-base-lower);
+  border-radius: 8px;
+}
+
+.rule:hover {
+  background: var(--interactive-background-hover);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--background-base-lowest);
+  border-radius: 200px;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: 12px;
+}
+
+.arrow {
+  margin-inline-start: auto;
+}
+
+.review {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-block: 22px;
+}
+
+.expired {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
+}

@@ -1,0 +1,14 @@
+.content {
+  padding-top: var(--space-16);
+}
+
+.label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  text-transform: none;
+}
+
+.more {
+  margin-top: 12px;
+}

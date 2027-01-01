@@ -1,0 +1,42 @@
+.list {
+  margin-bottom: 8px;
+  color: var(--text-strong);
+  list-style: inside;
+}
+
+.item {
+  display: list-item;
+  margin-top: 10px;
+  margin-inline-start: 4px;
+  color: var(--text-strong);
+}
+
+.edit {
+  margin-bottom: 16px;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.footnote {
+  margin-bottom: var(--space-16);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-feedback-critical);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+}

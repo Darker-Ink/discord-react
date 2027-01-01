@@ -38,6 +38,15 @@ export interface Classification {
   appeal_status?: { status: number } | null;
 
   has_indefinite_suspension?: boolean;
+
+  /** For someone who is too young, which needs an age check in place of a review. */
+  is_coppa?: boolean;
+
+  /** For an app of theirs. Those are reviewed somewhere else. */
+  is_developer_classification?: boolean;
+
+  /** How it can be reviewed, as `ReviewPlace`. */
+  appeal_ingestion_type?: number | null;
 }
 
 export interface FlaggedMessage {
@@ -54,5 +63,9 @@ export interface AccountStanding {
   classifications: Classification[];
   guild_classifications?: Classification[];
   is_appeal_eligible?: boolean;
+
+  /** For people in the European Union, who have more ways to object. */
+  is_dsa_eligible?: boolean;
+
   username?: string;
 }

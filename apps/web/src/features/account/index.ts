@@ -21,3 +21,4 @@ export { enableMfaSms } from './lib/enableMfaSms';
 export { makeNewBackupCodes, revealBackupCodes } from './lib/newBackupCodes';
 export { askToRemoveTotp, deleteSecurityKey } from './lib/removeMfa';
 export { setUpSecurityKey, setUpTotp } from './lib/setUpMfa';
+export { deleteAccount, disableAccount } from './lib/leaveAccount';

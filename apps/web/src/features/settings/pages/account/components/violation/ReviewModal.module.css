@@ -1,0 +1,12 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  max-height: 880px;
+}
+
+@media (width <= 500px) {
+  .modal {
+    width: 100%;
+  }
+}

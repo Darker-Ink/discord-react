@@ -1,0 +1,21 @@
+.header {
+  flex-grow: 0;
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 1000;
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.subtitle {
+  margin-top: 8px;
+  text-align: center;
+}

@@ -898,6 +898,7 @@ export const ErrorCode = {
   MissingAccess: 50001,
   CannotMessageUser: 50007,
   MissingPermissions: 50013,
+  InvalidPassword: 50018,
   MessageFromOtherChannel: 50019,
   SystemMessage: 50021,
   InvalidFormBody: 50035,
@@ -937,6 +938,9 @@ export const ErrorCode = {
   HarmfulLinkBlocked: 240001,
   FriendRequestsLimited: 340007,
   GuildTooBusy: 400005,
+
+  /** The user can't ask for a review of this violation now. */
+  ReviewNotAllowed: 522001,
 
   /** Joining a big server that's only for adults. */
   LargeGuildAgeRestricted: 700000,
@@ -1571,6 +1575,32 @@ export const AuthenticatorType = {
   SecurityKey: 1,
   App: 2,
   Sms: 3,
+} as const;
+
+/** What the user is in a server that broke the rules. */
+export const GuildMemberType = {
+  Owner: 1,
+  Member: 2,
+} as const;
+
+/** Why the user wants Discord to look at a decision again. */
+export const ReviewReason = {
+  NotAViolation: 0,
+  UnfairRule: 1,
+  UnfairPenalty: 2,
+  Other: 3,
+} as const;
+
+/** What Discord can do about a violation. */
+export const ViolationAction = {
+  Ban: 0,
+} as const;
+
+/** Where the user can ask for a review. */
+export const ReviewPlace = {
+  Website: 0,
+  AgeCheck: 1,
+  App: 2,
 } as const;
 
 /** How far Discord is with looking at a decision again. */

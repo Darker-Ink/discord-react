@@ -1,0 +1,15 @@
+.row {
+  position: relative;
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16);
+  cursor: pointer;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.row:hover {
+  background-color: var(--background-mod-strong);
+}

@@ -1,0 +1,37 @@
+.summary {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-16);
+  width: 100%;
+  padding-top: var(--space-8);
+  margin-bottom: var(--space-32);
+  border: none;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  background-color: var(--background-mod-strong);
+  border-radius: 50%;
+}
+
+.profile {
+  margin-inline-start: var(--space-16);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-24);
+  width: 100%;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-8);
+  width: 100%;
+}

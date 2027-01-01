@@ -1,0 +1,40 @@
+.error {
+  position: relative;
+  z-index: 101;
+  flex-grow: 0;
+  flex-shrink: 0;
+  padding-inline: 4px 28px;
+  margin-top: -24px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 36px;
+  color: var(--notice-text-critical);
+  text-align: center;
+  background: var(--notice-background-critical);
+  border-top: 1px solid var(--app-frame-border);
+  border-inline-start: 1px solid var(--app-frame-border);
+  border-radius: 0 0 10px 10px;
+}
+
+.retry {
+  position: relative;
+  top: 6px;
+  box-sizing: border-box;
+  display: inline-block;
+  height: 24px;
+  padding: 0 10px;
+  margin-inline-start: 10px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 22px;
+  vertical-align: top;
+  color: var(--notice-text-critical);
+  background-color: transparent;
+  border: 1px solid var(--notice-text-critical);
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.retry:hover {
+  background-color: var(--background-mod-subtle);
+}

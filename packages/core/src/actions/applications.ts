@@ -1,4 +1,4 @@
-import type { APIApplication, ApplicationIntegrationType } from 'discord-api-types/v10';
+import type { APIApplication, APITeam, ApplicationIntegrationType } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import { chunk } from '@core/lib';
 import type { User } from '@core/types';
@@ -121,6 +121,11 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
         unknown.forEach((id) => requestedIds.add(id));
         dispatcher.dispatch('WIDGET_APPLICATIONS_LOADED', { applications: await getMany(unknown).catch(() => []) });
       }
+    },
+
+    /** The teams of developers that the user is in. */
+    getTeams: () => {
+      return rest.get<APITeam[]>(Routes.teams, { query: { include_payout_account_status: true } });
     },
 
     /** The apps the user gave access. */

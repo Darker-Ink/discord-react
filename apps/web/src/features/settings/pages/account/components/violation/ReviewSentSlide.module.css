@@ -1,0 +1,22 @@
+.picture {
+  align-self: center;
+  padding: 8px;
+  margin-bottom: var(--space-4);
+}
+
+.picture img {
+  width: 86px;
+  height: 78.33px;
+  margin-inline-start: -2px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.more {
+  margin-top: 31px;
+  margin-bottom: 16px;
+}

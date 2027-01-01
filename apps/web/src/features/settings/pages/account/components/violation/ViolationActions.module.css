@@ -1,0 +1,11 @@
+.list {
+  color: var(--text-strong);
+  list-style: inside;
+}
+
+.action {
+  display: list-item;
+  margin-top: 10px;
+  margin-inline-start: 4px;
+  color: var(--text-strong);
+}

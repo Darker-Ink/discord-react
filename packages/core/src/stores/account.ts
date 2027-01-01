@@ -4,6 +4,7 @@ import type { AdDataLocks } from '@core/gateway/normalize/ready';
 import type {
   AccountStanding,
   AuthSession,
+  Classification,
   ConnectedAccount,
   Consents,
   DataRequest,
@@ -100,6 +101,13 @@ const updateKeys = (
   return type === AuthenticatorType.SecurityKey ? { securityKeys: updateValue(state.securityKeys, update) } : {};
 };
 
+const markAsReviewed = (classifications: Classification[], reviewedId: string) =>
+  classifications.map((classification) => {
+    return classification.id === reviewedId
+      ? { ...classification, appeal_status: { status: ReviewStatus.Pending } }
+      : classification;
+  });
+
 export const createAccountStore = createEventStore<AccountState>({
   initialState: EMPTY,
   handlers: {
@@ -151,12 +159,8 @@ export const createAccountStore = createEventStore<AccountState>({
     REVIEW_REQUESTED: ({ standing }, { classificationId }) => ({
       standing: updateValue(standing, (value) => ({
         ...value,
-
-        classifications: value.classifications.map((classification) => {
-          return classification.id === classificationId
-            ? { ...classification, appeal_status: { status: ReviewStatus.Pending } }
-            : classification;
-        }),
+        classifications: markAsReviewed(value.classifications, classificationId),
+        guild_classifications: markAsReviewed(value.guild_classifications ?? [], classificationId),
       })),
     }),
 
