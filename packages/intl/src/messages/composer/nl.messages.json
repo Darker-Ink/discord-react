@@ -80,6 +80,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Stuur langere berichten met [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Stuur langere berichten met Discord Nitro!",
   "QUICK_DM_USER": "Bericht sturen aan @{name}",
+  "REACTIONS_MATCHING": "Voeg reactie **{prefix}** toe",
   "REPLYING_TO": "Antwoord op $[](userHook)",
   "REPLY_MENTION_OFF": "UIT",
   "REPLY_MENTION_OFF_TOOLTIP": "Klik om pingen van oorspronkelijke auteur in te schakelen.",

@@ -85,6 +85,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Στείλε μεγαλύτερα μηνύματα με το [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Στείλε μεγαλύτερα μηνύματα με το Discord Nitro!",
   "QUICK_DM_USER": "Μήνυμα στον χρήστη @{name}",
+  "REACTIONS_MATCHING": "Πρόσθεσε αντίδραση **{prefix}**",
   "REPLYING_TO": "Απαντάει στον $[](userHook)",
   "REPLY_MENTION_OFF": "ΑΝΕΝΕΡΓΟ",
   "REPLY_MENTION_OFF_TOOLTIP": "Κάνε κλικ για να ενεργοποιήσεις τη δυνατότητα ειδοποίησης του αρχικού συντάκτη.",

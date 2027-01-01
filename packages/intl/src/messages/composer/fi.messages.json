@@ -84,6 +84,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Lähetä pidempiä viestejä [Discord Nitrolla](onLearnMore)!",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Lähetä pidempiä viestejä Discord Nitrolla!",
   "QUICK_DM_USER": "Viestitä käyttäjälle @{name}",
+  "REACTIONS_MATCHING": "Lisää reaktio **{prefix}**",
   "REPLYING_TO": "Vastataan käyttäjälle $[](userHook)",
   "REPLY_MENTION_OFF": "Pois",
   "REPLY_MENTION_OFF_TOOLTIP": "Ota ping-ilmoitukset alkuperäiselle kirjoittajalle käyttöön napsauttamalla.",

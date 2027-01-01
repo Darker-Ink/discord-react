@@ -12,6 +12,7 @@ export const createAutocompleteText = (): AutocompleteI18n => ({
   TEXT_CHANNELS_MATCHING: (prefix) => intl.formatToPlainString(t.TEXT_CHANNELS_MATCHING, { prefix }),
   EMOJI: intl.string(t.EMOJI),
   EMOJI_MATCHING: (prefix) => intl.formatToPlainString(t.EMOJI_MATCHING, { prefix }),
+  REACTIONS_MATCHING: (prefix) => intl.formatToPlainString(t.REACTIONS_MATCHING, { prefix }),
   COMMANDS: intl.string(t.COMMANDS),
   COMMANDS_MATCHING: (prefix) => intl.formatToPlainString(t.COMMANDS_MATCHING, { prefix }),
   OPTIONS: intl.string(t.OPTIONS),

@@ -107,6 +107,7 @@ export default defineMessages({
   PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP: 'Send longer messages with [Discord Nitro!](onLearnMore)',
   PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK: 'Send longer messages with Discord Nitro!',
   QUICK_DM_USER: 'Message @{name}',
+  REACTIONS_MATCHING: 'Add reaction **{prefix}**',
   REPLYING_TO: 'Replying to $[](userHook)',
   REPLY_MENTION_OFF: 'OFF',
   REPLY_MENTION_OFF_TOOLTIP: 'Click to enable pinging the original author.',

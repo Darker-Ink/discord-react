@@ -87,6 +87,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "[Discord Nitro](onLearnMore)로 더 긴 메시지를 보내세요!",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Discord Nitro로 더 긴 메시지를 보내세요!",
   "QUICK_DM_USER": "@{name} 님에게 메시지 보내기",
+  "REACTIONS_MATCHING": "반응 추가 **{prefix}**",
   "REPLYING_TO": "$[](userHook) 님에게 답장하는 중",
   "REPLY_MENTION_OFF": "꺼짐",
   "REPLY_MENTION_OFF_TOOLTIP": "클릭해서 원 게시자 멘션을 활성화하세요.",

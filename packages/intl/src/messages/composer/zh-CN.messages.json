@@ -87,6 +87,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "发送长消息，快来使用[Discord Nitro！](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "发送长消息，快来使用Discord Nitro！",
   "QUICK_DM_USER": "私信 @{name}",
+  "REACTIONS_MATCHING": "添加反应 **{prefix}**",
   "REPLYING_TO": "正在回复至 $[](userHook)",
   "REPLY_MENTION_OFF": "关闭",
   "REPLY_MENTION_OFF_TOOLTIP": "点击开启，引用时通知原作者。",

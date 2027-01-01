@@ -112,6 +112,8 @@ export interface AutocompleteProps {
   /** The height of the bars floating above the input. */
   barsHeight?: number;
   onPopupChange?: (popup: { id: string | null; activeDescendant: string | null }) => void;
+  /** Picking a reaction sends it right away. */
+  onSendMessage: (text: string) => void;
 }
 
 type Emoji = (EditorCustomEmoji & { kind: 'custom' }) | (EditorUnicodeEmoji & { kind: 'unicode'; name: string });
@@ -137,7 +139,7 @@ type Query =
       hideDescription: boolean;
     }
   | { type: 'CHANNELS'; text: string; channels: APIResolvedChannel[]; forCommandOption: boolean }
-  | { type: 'EMOJIS'; text: string; emojis: Emoji[] }
+  | { type: 'EMOJIS' | 'REACTIONS'; text: string; emojis: Emoji[] }
   | { type: 'COMMANDS'; text: string; entries: CommandEntry[] }
   | {
       type: 'COMMAND_OPTIONS';
@@ -172,6 +174,7 @@ const resultCount = (query: Query) => {
     case 'CHANNELS':
       return query.channels.length;
     case 'EMOJIS':
+    case 'REACTIONS':
       return query.emojis.length;
     case 'COMMANDS':
       return query.entries.length;
@@ -471,6 +474,7 @@ export const Autocomplete = ({
   editorScrollerRef,
   barsHeight = 0,
   onPopupChange,
+  onSendMessage,
 }: AutocompleteProps) => {
   const view = useRenderWindow();
   const { resolvers, guildId, applicationCommands } = useEditorContext();
@@ -596,18 +600,23 @@ export const Autocomplete = ({
     if (word != null && word.length > 0) {
       const sentinel = word[0];
       const text = word.slice(1).toLocaleLowerCase();
-      if (sentinel === ':' && text.length > 1) {
-        const results = resolvers.searchEmojis?.(text);
-        const emojis = rankEmojis(text, [
-          ...(results?.unicode ?? findUnicodeEmojis(text)).map((emoji) => ({
+      const searchEmojis = (name: string) => {
+        const results = resolvers.searchEmojis?.(name);
+        return rankEmojis(name, [
+          ...(results?.unicode ?? findUnicodeEmojis(name)).map((emoji) => ({
             ...emoji,
             kind: 'unicode' as const,
             name: emoji.names[0],
           })),
           ...(results?.custom ?? []).map((emoji) => ({ ...emoji, kind: 'custom' as const })),
         ]).slice(0, MAX_EMOJI_RESULTS);
-        matched = { type: 'EMOJIS', text, emojis };
-      } else if (sentinel === '#' && guildId != null && permissions.channels) matched = channelsQuery(text);
+      };
+      if (word.startsWith('+:')) {
+        const name = text.slice(1);
+        if (isAtStart && type.autocomplete?.addReactionShortcut === true && resolvers.canAddReactions?.() !== false)
+          matched = { type: 'REACTIONS', text: name, emojis: searchEmojis(name) };
+      } else if (sentinel === ':' && text.length > 1) matched = { type: 'EMOJIS', text, emojis: searchEmojis(text) };
+      else if (sentinel === '#' && guildId != null && permissions.channels) matched = channelsQuery(text);
       else if (
         sentinel === '@' &&
         type.users?.allowMentioning !== false &&
@@ -744,6 +753,12 @@ export const Autocomplete = ({
           );
           break;
         }
+        case 'REACTIONS': {
+          const emoji = query.emojis[index];
+          if (emoji == null) return false;
+          onSendMessage(`+:${emoji.name}:`);
+          break;
+        }
         case 'COMMANDS': {
           const entry = query.entries[index];
           if (entry == null || entry.command.inputType === ApplicationCommandInputType.PLACEHOLDER) return false;
@@ -767,7 +782,7 @@ export const Autocomplete = ({
       // The list stays until the changed text queries again (it may go straight to the next suggestions).
       return true;
     },
-    [editorRef, query, store],
+    [editorRef, onSendMessage, query, store],
   );
 
   const handleHover = useCallback(() => {
@@ -907,10 +922,17 @@ export const Autocomplete = ({
           </Fragment>
         );
       case 'EMOJIS':
+      case 'REACTIONS':
         if (query.emojis.length === 0) return null;
         return (
           <Fragment key="emoji">
-            <Title title={title(query.text, ':', i18n.EMOJI_MATCHING, i18n.EMOJI)} />
+            <Title
+              title={
+                query.type === 'REACTIONS'
+                  ? title(query.text, '+:', i18n.REACTIONS_MATCHING, i18n.EMOJI)
+                  : title(query.text, ':', i18n.EMOJI_MATCHING, i18n.EMOJI)
+              }
+            />
             {query.emojis.map((emoji, i) => {
               const url =
                 emoji.kind === 'custom'

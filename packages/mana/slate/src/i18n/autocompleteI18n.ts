@@ -13,6 +13,7 @@ export const DEFAULT_AUTOCOMPLETE_I18N = {
   TEXT_CHANNELS_MATCHING: (prefix: string) => `Text channels matching ${prefix}`,
   EMOJI: 'Emoji',
   EMOJI_MATCHING: (prefix: string) => `Emoji matching ${prefix}`,
+  REACTIONS_MATCHING: (prefix: string) => `Add reaction ${prefix}`,
   COMMANDS: 'Commands',
   COMMANDS_MATCHING: (prefix: string) => `Commands matching ${prefix}`,
   OPTIONS: 'Options',

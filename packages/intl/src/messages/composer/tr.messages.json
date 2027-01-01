@@ -85,6 +85,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "[Discord Nitro](onLearnMore) ile daha uzun mesajlar gönder!",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Discord Nitro ile daha uzun mesajlar gönder!",
   "QUICK_DM_USER": "@{name} kullanıcısına mesaj gönder",
+  "REACTIONS_MATCHING": "Tepki ekle **{prefix}**",
   "REPLYING_TO": "$[](userHook) kişisine yanıt veriliyor",
   "REPLY_MENTION_OFF": "KAPALI",
   "REPLY_MENTION_OFF_TOOLTIP": "İlk yazardan bahsetmeyi açmak için tıkla.",

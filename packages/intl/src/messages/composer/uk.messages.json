@@ -87,6 +87,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Надсилай довші повідомлення із [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Надсилайте довші повідомлення із Discord Nitro!",
   "QUICK_DM_USER": "Надіслати повідомлення @{name}",
+  "REACTIONS_MATCHING": "Додати реакцію **{prefix}**",
   "REPLYING_TO": "Відповідь на $[](userHook)",
   "REPLY_MENTION_OFF": "ВИМК.",
   "REPLY_MENTION_OFF_TOOLTIP": "Натисни, щоб увімкнути сповіщення автора оригінального повідомлення.",

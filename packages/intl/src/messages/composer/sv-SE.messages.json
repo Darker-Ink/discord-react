@@ -82,6 +82,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Skicka längre meddelanden med [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Skicka längre meddelanden med Discord Nitro!",
   "QUICK_DM_USER": "Skicka meddelande till @{name}",
+  "REACTIONS_MATCHING": "Lägg till reaktion **{prefix}**",
   "REPLYING_TO": "Svarar $[](userHook)",
   "REPLY_MENTION_OFF": "AV",
   "REPLY_MENTION_OFF_TOOLTIP": "Klicka om du vill pinga den ursprungliga meddelandeskrivaren.",

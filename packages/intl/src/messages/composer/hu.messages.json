@@ -88,6 +88,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Küldj hosszabb üzeneteket a [Discord Nitro-előfizetéssel!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Küldj hosszabb üzeneteket a Discord Nitro-előfizetéssel!",
   "QUICK_DM_USER": "Üzenet neki: @{name}",
+  "REACTIONS_MATCHING": "Reakció hozzáadása **{prefix}**",
   "REPLYING_TO": "Válasz a következőnek: $[](userHook)",
   "REPLY_MENTION_OFF": "KI",
   "REPLY_MENTION_OFF_TOOLTIP": "Kattints az eredeti szerző pingelésének engedélyezéséhez.",

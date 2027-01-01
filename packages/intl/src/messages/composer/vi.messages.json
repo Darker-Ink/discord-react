@@ -85,6 +85,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Gửi tin nhắn dài hơn với [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Gửi tin nhắn dài hơn với Discord Nitro!",
   "QUICK_DM_USER": "Tin nhắn @{name}",
+  "REACTIONS_MATCHING": "Thêm biểu cảm **{prefix}**",
   "REPLYING_TO": "Đang phản hồi $[](userHook)",
   "REPLY_MENTION_OFF": "TẮT",
   "REPLY_MENTION_OFF_TOOLTIP": "Nhấn để bật tính năng ping tác giả gốc.",

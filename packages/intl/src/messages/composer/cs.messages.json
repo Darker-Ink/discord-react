@@ -83,6 +83,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Posílej delší zprávy s [Discordem Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Posílej delší zprávy s Discordem Nitro!",
   "QUICK_DM_USER": "Poslat zprávu @{name}",
+  "REACTIONS_MATCHING": "Přidat reakci **{prefix}**",
   "REPLYING_TO": "Odpovídáš $[](userHook)",
   "REPLY_MENTION_OFF": "VYP",
   "REPLY_MENTION_OFF_TOOLTIP": "Kliknutím zapneš označování původního autora.",

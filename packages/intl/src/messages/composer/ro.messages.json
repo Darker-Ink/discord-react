@@ -83,6 +83,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Trimite mesaje mai lungi cu [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Trimite mesaje mai lungi cu Discord Nitro!",
   "QUICK_DM_USER": "Trimite-i un mesaj lui @{name}",
+  "REACTIONS_MATCHING": "Adaugă reacție **{prefix}**",
   "REPLYING_TO": "Se trimite răspuns către $[](userHook)",
   "REPLY_MENTION_OFF": "OPRIT",
   "REPLY_MENTION_OFF_TOOLTIP": "Dă clic pentru a activa ping-ul către autorul original.",

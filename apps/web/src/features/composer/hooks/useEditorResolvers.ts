@@ -18,6 +18,7 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
   const groups = useChannelGroups(channel.guild_id ?? null);
   const permissions = usePermissions(channel.id);
   const canMentionEveryone = !isPrivateChannel(channel) && permissions.can(Permissions.MentionEveryone);
+  const canAddReactions = isPrivateChannel(channel) || permissions.can(Permissions.AddReactions);
 
   return useMemo(() => {
     const source = isThread(channel) && parent ? parent : channel;
@@ -38,6 +39,7 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
       getChannels: () => channels,
       getMentionableUsers: () => getMentionableUsers(channel),
       canMentionEveryone: () => canMentionEveryone,
+      canAddReactions: () => canAddReactions,
 
       searchUsers: (query) => {
         if (guild && query) {
@@ -56,5 +58,5 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
 
       resolveCustomEmoji: (name) => emojis.find((emoji) => emoji.name === name),
     };
-  }, [resolvers, channel, parent, guild, groups, emojiGuilds, canMentionEveryone]);
+  }, [resolvers, channel, parent, guild, groups, emojiGuilds, canMentionEveryone, canAddReactions]);
 };

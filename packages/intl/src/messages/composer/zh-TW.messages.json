@@ -88,6 +88,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "有了 [Discord Nitro](onLearnMore)，就能發送更長的訊息！",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "有了 Discord Nitro，就能發送更長的訊息！",
   "QUICK_DM_USER": "傳訊息給 @{name}",
+  "REACTIONS_MATCHING": "新增反應 **{prefix}**",
   "REPLYING_TO": "回覆 $[](userHook)",
   "REPLY_MENTION_OFF": "關閉",
   "REPLY_MENTION_OFF_TOOLTIP": "按一下以啟用 ping 原始作者。",

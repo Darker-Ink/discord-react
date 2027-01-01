@@ -86,6 +86,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "[Discord Nitro](onLearnMore) सब्सक्रिप्शन के साथ लंबे से लंबा मैसेज भेजें!",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Discord Nitro सब्सक्रिप्शन के साथ लंबे से लंबा मैसेज भेजें!",
   "QUICK_DM_USER": "@{name} को मैसेज करें",
+  "REACTIONS_MATCHING": "रिएक्शन ऐड करें **{prefix}**",
   "REPLYING_TO": "$[](userHook) को जवाब दे रहे हैं",
   "REPLY_MENTION_OFF": "ऑफ़",
   "REPLY_MENTION_OFF_TOOLTIP": "ओरिजिनल ऑथर को पिंग करना ऑन करने के लिए क्लिक करें.",

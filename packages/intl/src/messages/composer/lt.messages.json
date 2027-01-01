@@ -88,6 +88,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Siųsk ilgesnes žinutes su [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Siųsk ilgesnes žinutes su Discord Nitro!",
   "QUICK_DM_USER": "Parašyti @{name}",
+  "REACTIONS_MATCHING": "Pridėti reakciją **{prefix}**",
   "REPLYING_TO": "Atsakymas į $[](userHook)",
   "REPLY_MENTION_OFF": "IŠJUNGTA",
   "REPLY_MENTION_OFF_TOOLTIP": "Spustelėk, kad įjungtum pradinio autoriaus pakibinimą.",

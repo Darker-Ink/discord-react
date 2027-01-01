@@ -85,6 +85,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Envoie des messages plus longs avec [Discord Nitro !](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Envoie des messages plus longs avec Discord Nitro !",
   "QUICK_DM_USER": "Envoyer un message à @{name}",
+  "REACTIONS_MATCHING": "Ajouter la réaction **{prefix}**",
   "REPLYING_TO": "Répondre à $[](userHook)",
   "REPLY_MENTION_OFF": "DÉSACTIVÉ",
   "REPLY_MENTION_OFF_TOOLTIP": "Clique pour activer la mention de l'auteur original.",

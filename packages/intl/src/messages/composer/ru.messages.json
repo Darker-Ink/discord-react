@@ -87,6 +87,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Посылайте сообщения большей длины, подписавшись на [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Посылайте сообщения большей длины, подписавшись на Discord Nitro!",
   "QUICK_DM_USER": "Сообщение для @{name}",
+  "REACTIONS_MATCHING": "Добавить реакцию **{prefix}**",
   "REPLYING_TO": "Отвечает на $[](userHook)",
   "REPLY_MENTION_OFF": "ВЫКЛ",
   "REPLY_MENTION_OFF_TOOLTIP": "Щёлкните, чтобы разрешить пинговать автора оригинального сообщения.",

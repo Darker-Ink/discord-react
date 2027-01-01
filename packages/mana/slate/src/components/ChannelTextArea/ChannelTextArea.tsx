@@ -648,6 +648,7 @@ export const ChannelTextArea = ({
             editorScrollerRef={scrollerRef}
             barsHeight={hasFloatingBar ? 40 : 0}
             onPopupChange={setPopup}
+            onSendMessage={(text) => void handleSubmit(text)}
           />
           {showCharacterCount ? (
             <CharacterCount

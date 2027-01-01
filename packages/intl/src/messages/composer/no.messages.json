@@ -81,6 +81,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "Send lengre meldinger med [Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "Send lengre meldinger med Discord Nitro!",
   "QUICK_DM_USER": "Send melding til @{name}",
+  "REACTIONS_MATCHING": "Legg til reaksjon **{prefix}**",
   "REPLYING_TO": "Svarer $[](userHook)",
   "REPLY_MENTION_OFF": "AV",
   "REPLY_MENTION_OFF_TOOLTIP": "Klikk for å aktivere pinging av opphavspersonen.",

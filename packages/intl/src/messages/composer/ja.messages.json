@@ -87,6 +87,7 @@
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP": "もっと長いメッセージを [Discord Nitro で送りましょう！](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK": "もっと長いメッセージを Discord Nitro で送りましょう！",
   "QUICK_DM_USER": "@{name}へメッセージを送信",
+  "REACTIONS_MATCHING": "**{prefix}**のリアクションの追加",
   "REPLYING_TO": "$[](userHook) に返信中",
   "REPLY_MENTION_OFF_TOOLTIP": "クリックすると元の投稿者への通知が有効になります。",
   "REPLY_MENTION_ON_TOOLTIP": "クリックすると元の投稿者への通知が無効になります。",
