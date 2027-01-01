@@ -1,0 +1,12 @@
+import { client } from '@/shared/lib/client';
+import { startAwayReports } from './reportAway';
+import { startSavingBeforeClose } from './saveBeforeClose';
+
+/** What goes on without anything on the screen. Call it once, before the login. */
+export const startBackground = () => {
+  // Reminders only fire once they're known, and menus show what's bookmarked.
+  client.subscribe('READY', () => void client.inbox.loadSaved());
+
+  startSavingBeforeClose();
+  startAwayReports();
+};

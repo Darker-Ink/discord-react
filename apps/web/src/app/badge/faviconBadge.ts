@@ -75,7 +75,7 @@ export const drawFaviconBadge = async (count: number) => {
 
   shownCount = count;
 
-  if (!link || !context || window.desktop) {
+  if (!link || !context) {
     return;
   }
 

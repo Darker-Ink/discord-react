@@ -22,7 +22,7 @@ const APP_NAME = window.desktop ? undefined : 'Discord';
 const pageTitleStore = createStore<PageTitleState>(() => ({ titles: [], badge: 0 }));
 
 const getPrefix = (badge: number) => {
-  if (badge === 0 || window.desktop) {
+  if (badge === 0) {
     return '';
   }
 

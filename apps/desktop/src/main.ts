@@ -1,10 +1,11 @@
 import { app, BrowserWindow } from 'electron';
 import { APP_ID } from './identity';
 import { limitPermissions } from './permissions';
+import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
 import { serveTokenStore } from './tokenStore';
 import { setUserAgent } from './userAgent';
-import { createWindow, focusWindow } from './window';
+import { createWindow, focusWindow, serveWindow, watchQuit } from './window';
 
 const start = async () => {
   registerAppScheme();
@@ -13,6 +14,7 @@ const start = async () => {
   // Windows shows notifications and groups windows under this id.
   app.setAppUserModelId(APP_ID);
 
+  watchQuit();
   app.on('second-instance', focusWindow);
 
   app.on('window-all-closed', () => {
@@ -25,6 +27,8 @@ const start = async () => {
 
   limitPermissions();
   serveTokenStore();
+  serveWindow();
+  servePower();
   serveApp();
   createWindow();
 

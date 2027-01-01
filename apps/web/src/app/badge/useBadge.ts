@@ -1,10 +1,13 @@
+import { notifications } from '@discord-react/settings';
 import { useEffect } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { setTitleBadge } from '@/shared/lib/pageTitle';
+import { showDesktopBadge } from './desktopBadge';
 import { drawFaviconBadge } from './faviconBadge';
 
 /** Mentions and friend requests. -1 when there are none, but something else is unread. */
 const useBadgeCount = () => {
+  const showsUnread = notifications.use('unreadBadge');
   const messages = useClientStore('privateChannels', ({ mentionCount }) => mentionCount);
   const requests = useClientStore('friends', ({ incoming }) => incoming.length);
 
@@ -18,23 +21,22 @@ const useBadgeCount = () => {
       .reduce((sum, { mentionCount, isLowImportance }) => sum + (isLowImportance ? 0 : mentionCount), 0);
   });
 
-  return messages + requests + mentions || (isUnread ? -1 : 0);
+  return messages + requests + mentions || (isUnread && showsUnread ? -1 : 0);
 };
 
-/** Shows what's new in the title and icon of the tab. */
+const showBadge = (count: number) => {
+  if (window.desktop) {
+    showDesktopBadge(count);
+  } else {
+    setTitleBadge(count);
+    void drawFaviconBadge(count);
+  }
+};
+
+/** Shows what's new in the title and icon of the tab, or on the icon of the desktop app. */
 export const useBadge = () => {
   const count = useBadgeCount();
 
-  useEffect(() => {
-    setTitleBadge(count);
-    void drawFaviconBadge(count);
-  }, [count]);
-
-  useEffect(
-    () => () => {
-      setTitleBadge(0);
-      void drawFaviconBadge(0);
-    },
-    [],
-  );
+  useEffect(() => showBadge(count), [count]);
+  useEffect(() => () => showBadge(0), []);
 };

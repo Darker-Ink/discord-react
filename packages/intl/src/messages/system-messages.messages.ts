@@ -5,7 +5,11 @@ export const meta = { translationsPath: './system-messages' };
 export default defineMessages({
   CHECK_IT_OUT: 'Check it out',
   EDIT_GDM: 'Edit Group',
+  GUILD_ACTIVITY_ALERTS_ENABLED_NOTIFICATION: 'Activity alerts are now enabled in {guildName}',
+  GUILD_APP_INTERACTION_BLOCKED_NOTIFICATION: 'App interaction blocked in {guildName}',
   GUILD_AUTOMOD_USERNAME: 'AutoMod',
+  GUILD_INCIDENT_ACTIONS_DISABLED_NOTIFICATION: '{username} disabled security actions for {guildName}',
+  GUILD_INCIDENT_ACTIONS_ENABLED_NOTIFICATION: '{username} enabled security actions for {guildName} until {time}',
   GUILD_JOIN_REQUEST_APPROVED_SYSTEM_MESSAGE:
     "$[{username}'s](usernameHook) application to [{guildName}](guildNameClick) was approved! Welcome!",
   GUILD_JOIN_REQUEST_APPROVED_SYSTEM_MESSAGE_ANONYMOUS: 'This application was approved! Welcome!',
@@ -21,6 +25,7 @@ export default defineMessages({
   GUILD_SERVER_LOCKDOWN_DISABLED_SYSTEM_MESSAGE: '$[{username}](usernameHook) disabled security actions.',
   GUILD_SERVER_LOCKDOWN_ENABLED_SYSTEM_MESSAGE_SHORT:
     '$[{username}](usernameHook) enabled security actions until {time}.',
+  GUILD_SERVER_RAID_ALERT_NOTIFICATION: 'Unusual activity detected in {guildName}',
   GUILD_SPACE_MESSAGE_MUSIC_TOP_ARTIST: '{artistName} is the new top artist!',
   GUILD_SPACE_MESSAGE_MUSIC_TOP_ARTIST_GENERIC: 'There’s a new top artist in Popular Music.',
   GUILD_SPACE_MESSAGE_MUSIC_TOP_LISTENER: '$[{username}](usernameHook) is the new top listener!',
@@ -92,6 +97,7 @@ export default defineMessages({
     '$[{username}](usernameHook) started a call that lasted {callDuration}.',
   SYSTEM_MESSAGE_CHANNEL_FOLLOW_ADD_HOOK:
     '$[{username}](usernameHook) has added **$[{webhookName}](webhookNameHook)** to this channel. Its most important updates will show up here.',
+  SYSTEM_MESSAGE_CHANNEL_ICON_CHANGE_HOOK: '$[{username}](usernameHook) changed the group icon.',
   SYSTEM_MESSAGE_CHANNEL_ICON_CHANGE_HOOK_EDITABLE:
     '$[{username}](usernameHook) changed the group icon. [{editGroupButton}](onEditGroup)',
   SYSTEM_MESSAGE_CHANNEL_LINKED_TO_LOBBY_NEW:
@@ -144,9 +150,12 @@ export default defineMessages({
   SYSTEM_MESSAGE_GUILD_STREAM_ACTIVE:
     '$[{username}](usernameHook) is live! Now streaming {activityName}. [Join Stream](onJoinStream)',
   SYSTEM_MESSAGE_GUILD_STREAM_ENDED: '$[{username}](usernameHook) was live for {duration} in {channelName}',
+  SYSTEM_MESSAGE_INVITE_NOTIFICATION:
+    'Wondering who to invite? Start by inviting anyone who can help you build the server!',
   SYSTEM_MESSAGE_JOIN_CALL: 'Join the call',
   SYSTEM_MESSAGE_PINNED_MESSAGE:
     '$[{username}](usernameHook) pinned a message to this channel. See all [pinned messages](pinsActionOnClick).',
+  SYSTEM_MESSAGE_PINNED_MESSAGE_NO_CTA_FORMATTED_HOOK: '$[{username}](usernameHook) pinned a message to this channel.',
   SYSTEM_MESSAGE_PINNED_MESSAGE_WITH_MESSAGE:
     '$[{username}](usernameHook) pinned [a message](messageOnClick) to this channel. See all [pinned messages](pinsActionOnClick).',
   SYSTEM_MESSAGE_RECIPIENT_ADD_HOOK:

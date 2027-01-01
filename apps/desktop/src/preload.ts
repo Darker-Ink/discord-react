@@ -1,6 +1,8 @@
-import type { DesktopBridge } from '@discord-react/core';
+import type { DesktopBridge, PowerState } from '@discord-react/core';
 import { contextBridge, ipcRenderer } from 'electron';
+import { POWER_CHANNELS } from './power/channels';
 import { TOKEN_CHANNELS } from './tokenStore/channels';
+import { WINDOW_CHANNELS } from './window/channels';
 
 const bridge: DesktopBridge = {
   platform: process.platform as DesktopBridge['platform'],
@@ -10,6 +12,26 @@ const bridge: DesktopBridge = {
     load: () => ipcRenderer.invoke(TOKEN_CHANNELS.load),
     save: (token) => ipcRenderer.invoke(TOKEN_CHANNELS.save, token),
     clear: () => ipcRenderer.invoke(TOKEN_CHANNELS.clear),
+  },
+
+  window: {
+    focus: () => ipcRenderer.send(WINDOW_CHANNELS.focus),
+    flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
+    setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
+
+    onClose: (listener) => {
+      ipcRenderer.on(WINDOW_CHANNELS.closing, () => {
+        void listener().finally(() => ipcRenderer.send(WINDOW_CHANNELS.readyToClose));
+      });
+    },
+  },
+
+  power: {
+    getIdleTime: () => ipcRenderer.invoke(POWER_CHANNELS.getIdleTime),
+
+    onChange: (listener) => {
+      ipcRenderer.on(POWER_CHANNELS.change, (_event, state: PowerState) => listener(state));
+    },
   },
 };
 

@@ -36,4 +36,4 @@ export * from './unreads';
 export * from './userSettings';
 export * from './voice';
 export * from './wishlists';
-export type { DesktopBridge, TokenStore } from './desktop';
+export type { DesktopBadge, DesktopBridge, PowerState, TokenStore } from './desktop';

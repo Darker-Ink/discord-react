@@ -1,0 +1,9 @@
+{
+  "DESKTOP_NOTIFICATIONS_ENABLE_BODY": "If you’re looking for per-channel or per-server notifications, right-click the desired server icon and select Notification Settings.",
+  "DISABLE_ALL_NOTIFICATION_SOUNDS_DESCRIPTION": "Disables all notification sounds, including voice and video sound effects. Your individual sound preferences will be saved and restored if you turn this on.",
+  "FORUM_CHANNEL_THREAD_CREATED_PUSH_BODY_MOBILE": "{channelName} – Posted by {userUsername}",
+  "GUILD_SCHEDULED_EVENT_EXTERNAL_START_BODY": "'{topic}'. Join in!",
+  "GUILD_SCHEDULED_EVENT_STAGE_START_BODY": "'{topic}' with {username}. Join in!",
+  "STAGE_START_PUSH_NOTIFICATION_BODY": "{username}: @everyone '{topic}' is starting. Listen in!",
+  "THREAD_STARTER_MESSAGE_NOTIFICATION": "{username} started a thread, '{threadName}'"
+}
