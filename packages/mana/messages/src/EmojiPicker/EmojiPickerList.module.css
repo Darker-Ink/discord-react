@@ -38,7 +38,7 @@
 }
 .categorySectionNitroLocked {
   background: linear-gradient(
-    90deg,
+    90deg in oklab,
     var(--expressive-gradient-nitro-pink-start) 0,
     var(--expressive-gradient-nitro-pink-end) 100%
   );

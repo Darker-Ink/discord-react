@@ -34,6 +34,7 @@ import {
   useCustomEmoji,
   useEmojiCategories,
   useEmojiGrid,
+  type EmojiGridCell,
   type EmojiGridItem,
   type EmojiPickerEmoji,
   type EmojiPickerEmojiReference,
@@ -143,6 +144,9 @@ const toSelectedEmoji = (emoji: EmojiPickerEmoji, surrogate: string): EmojiPicke
   return { id: emoji.id, name: emoji.originalName ?? emoji.name, animated: emoji.animated, guildId: emoji.guildId };
 };
 
+// The locked servers that were opened, for the next picker.
+let lastExpandedGuilds: ReadonlySet<string> = new Set();
+
 interface OpenEmojiMenu {
   emoji: EmojiPickerEmoji;
   point: DOMRect;
@@ -187,7 +191,7 @@ const EmojiPickerInspector = memo(
     favorites,
   }: {
     className?: string;
-    emojiGrid: EmojiGridItem[][];
+    emojiGrid: EmojiGridCell[][];
     diversitySurrogate: string;
     guilds: EmojiPickerGuild[];
     favorites: EmojiPickerEmoji[];
@@ -197,6 +201,14 @@ const EmojiPickerInspector = memo(
     const i18n = useEmojiPickerI18n();
     const item = emojiGrid[inspected.rowIndex]?.[inspected.columnIndex];
     if (item == null) return null;
+    if (item.type === 1)
+      return (
+        <ExpressionPickerInspector
+          className={className}
+          graphicPrimary={null}
+          titlePrimary={item.isExpanded ? i18n.VIEW_LESS_EMOJI : i18n.VIEW_ALL_GUILD_EMOJI}
+        />
+      );
     const { emoji } = item;
     const names = getEmojiNames(emoji);
     let graphic: ReactNode;
@@ -378,6 +390,7 @@ const EmojiPickerContent = ({
     },
     [onCollapsedSectionsChange],
   );
+  const [expandedGuilds, setExpandedGuilds] = useState<ReadonlySet<string>>(lastExpandedGuilds);
   const gridWidth = useGridWidth(gridWrapperRef, containerWidth, EMOJI_LIST_PADDING_LEFT, LIST_SCROLLBAR_WIDTH);
   const { rowCountBySection, sectionDescriptors, emojiGrid, columnCounts } = useEmojiGrid({
     gridWidth,
@@ -389,6 +402,7 @@ const EmojiPickerContent = ({
     frequentlyUsed,
     searchResults,
     collapsedSections,
+    expandedGuilds,
     emojiPaddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
     emojiSpriteSize: emojiSize,
     showOnlyUnicode,
@@ -412,7 +426,10 @@ const EmojiPickerContent = ({
     [onSelectEmoji, closePopout, diversitySurrogate],
   );
   const toggleFavoriteEmoji = useCallback(
-    (emoji: EmojiPickerEmoji) => onToggleFavorite?.(toSelectedEmoji(emoji, ''), !favorites.includes(emoji)),
+    ({ emoji, isDisabled }: EmojiGridItem) => {
+      const isFavorite = favorites.includes(emoji);
+      if (isFavorite || !isDisabled) onToggleFavorite?.(toSelectedEmoji(emoji, ''), !isFavorite);
+    },
     [onToggleFavorite, favorites],
   );
   const [openMenu, setOpenMenu] = useState<OpenEmojiMenu | null>(null);
@@ -422,10 +439,23 @@ const EmojiPickerContent = ({
     event.stopPropagation();
     setOpenMenu({ emoji, point: new DOMRect(event.clientX, event.clientY) });
   }, []);
+  const handleToggleGuild = useCallback(
+    (toggledId: string) => {
+      const next = new Set(expandedGuilds);
+      if (!next.delete(toggledId)) next.add(toggledId);
+      lastExpandedGuilds = next;
+      setExpandedGuilds(next);
+      if (next.has(toggledId)) return;
+      emojiListRef.current?.scrollToSectionTop(
+        sectionDescriptors.findIndex((section) => section.type === 'GUILD' && section.guild?.id === toggledId),
+      );
+    },
+    [expandedGuilds, sectionDescriptors],
+  );
   const handleEmojiSelect = useCallback(
     (descriptor: EmojiGridItem, { isFinalSelection, toggleFavorite }: EmojiSelectOptions) => {
       if (toggleFavorite) {
-        toggleFavoriteEmoji(descriptor.emoji);
+        toggleFavoriteEmoji(descriptor);
         return;
       }
       if (descriptor.isDisabled) return;
@@ -466,13 +496,18 @@ const EmojiPickerContent = ({
     (x: number, y: number, event: KeyboardEvent) => {
       const item = getGridItem(x, y);
       if (item == null) return;
-      if (event.altKey) {
-        toggleFavoriteEmoji(item.emoji);
+      if (item.type === 1) {
+        handleToggleGuild(item.guildId);
         return;
       }
+      if (event.altKey) {
+        toggleFavoriteEmoji(item);
+        return;
+      }
+      if (item.isDisabled) return;
       selectEmoji(item.emoji, !event.shiftKey);
     },
-    [getGridItem, selectEmoji, toggleFavoriteEmoji],
+    [getGridItem, selectEmoji, toggleFavoriteEmoji, handleToggleGuild],
   );
   const {
     dispatch: gridDispatch,
@@ -565,6 +600,7 @@ const EmojiPickerContent = ({
                 getEmojiRowProps={getRowProps}
                 isUsingKeyboardNavigation={isUsingKeyboardNavigation}
                 onEmojiSelect={handleEmojiSelect}
+                onToggleGuild={handleToggleGuild}
                 rowCount={emojiGrid.length}
                 rowCountBySection={rowCountBySection}
                 sectionDescriptors={sectionDescriptors}

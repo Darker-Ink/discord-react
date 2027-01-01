@@ -1,0 +1,13 @@
+.icon {
+  color: #fff;
+  height: 100%;
+  width: 100%;
+}
+
+:global(.theme-light) .icon {
+  color: #060607;
+}
+
+.expanded {
+  transform: scaleY(-1);
+}

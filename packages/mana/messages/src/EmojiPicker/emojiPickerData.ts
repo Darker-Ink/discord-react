@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { GuildBadgeGuild } from '../GuildProfile/GuildBadge';
 import { createEmojiMatcher, findUnicodeEmojis } from '../Emoji/findUnicodeEmojis';
 import {
   UNICODE_EMOJI_CATEGORIES,
@@ -52,6 +53,7 @@ export const EmojiCategoryTypes = {
   RECENT: 'RECENT',
   CUSTOM: 'CUSTOM',
   SEARCH_RESULTS: 'SEARCH_RESULTS',
+  NITRO_RESULTS: 'NITRO_RESULTS',
   FAVORITES: 'FAVORITES',
 } as const;
 
@@ -80,6 +82,8 @@ export interface APIGuildEmoji {
   animated?: boolean;
   /** `false` when the server lost the boost level it needs for the emoji. */
   available?: boolean;
+  /** It needs Nitro: it's shown with a lock, and can't be picked. */
+  isNitroLocked?: boolean;
 }
 
 /** A server and its custom emoji, for the picker's server sections. */
@@ -88,6 +92,8 @@ export interface EmojiPickerGuild {
   name: string;
   /** The server's icon hash. */
   icon?: string | null;
+  /** For the badge in the tooltip of its icon. */
+  badge?: GuildBadgeGuild;
   emojis: APIGuildEmoji[];
 }
 
@@ -99,6 +105,7 @@ export interface EmojiPickerCustomEmoji {
   originalName?: string;
   animated: boolean;
   available: boolean;
+  isNitroLocked: boolean;
   guildId: string;
   allNamesString: string;
 }
@@ -125,7 +132,7 @@ export interface EmojiPickerEmojiReference {
 export type EmojiPickerCategory =
   | { type: 'RECENT'; id: 'recent'; name: string }
   | { type: 'FAVORITES'; id: 'favorites'; name: string }
-  | { type: 'GUILD'; guild: EmojiPickerGuild }
+  | { type: 'GUILD'; guild: EmojiPickerGuild; isNitroLocked: boolean }
   | { type: 'UNICODE'; id: UnicodeEmojiCategory; name: UnicodeEmojiCategory };
 
 /** A section of the grid. */
@@ -149,6 +156,20 @@ export interface EmojiGridItem {
   category: EmojiCategoryType;
 }
 
+/** The last cell of a locked server with many emoji, which shows all of them or only the first three rows. */
+export interface EmojiGridToggle {
+  type: 1;
+  guildId: string;
+  isExpanded: boolean;
+  rowIndex: number;
+  columnIndex: number;
+  visibleRowIndex: number;
+}
+
+export type EmojiGridCell = EmojiGridItem | EmojiGridToggle;
+
+const LOCKED_ROWS = 3;
+
 /** The custom emoji of the picker's servers, named and grouped like the client's emoji store. */
 export const useCustomEmoji = (guilds: EmojiPickerGuild[], guildId: string | null) =>
   useMemo(() => {
@@ -169,6 +190,7 @@ export const useCustomEmoji = (guilds: EmojiPickerGuild[], guildId: string | nul
           ...(count > 0 ? { originalName: emoji.name } : null),
           animated: emoji.animated ?? false,
           available: emoji.available ?? true,
+          isNitroLocked: emoji.isNitroLocked ?? false,
           guildId: guild.id,
           allNamesString: `:${name}:`,
         };
@@ -192,11 +214,21 @@ export const resolveEmojiReferences = (references: EmojiPickerEmojiReference[], 
     )
     .filter((emoji): emoji is EmojiPickerEmoji => emoji != null);
 
+const isDisabled = (emoji: EmojiPickerEmoji) => !isUnicodeEmoji(emoji) && (!emoji.available || emoji.isNitroLocked);
+
+/** Whether Nitro is what's missing for everything that a server has. */
+const isGuildNitroLocked = (emojis: EmojiPickerCustomEmoji[]) =>
+  emojis.every(isDisabled) && emojis.some((emoji) => emoji.isNitroLocked);
+
 const isUsable = (emoji: EmojiPickerEmoji, intention: EmojiIntention, guildId: string | null) => {
   if (isUnicodeEmoji(emoji)) return true;
   if (!canUseCustomEmoji(intention)) return false;
   return canUseExternalEmoji(intention) || emoji.guildId === guildId;
 };
+
+/** Favorites and frequently used ones that the server lost aren't listed there. */
+const isListed = (emoji: EmojiPickerEmoji, intention: EmojiIntention, guildId: string | null) =>
+  isUsable(emoji, intention, guildId) && (isUnicodeEmoji(emoji) || emoji.available);
 
 /** The categories of the side rail (the client's `useEmojiCategories`). */
 export const useEmojiCategories = ({
@@ -224,16 +256,17 @@ export const useEmojiCategories = ({
     const unicode = UNICODE_EMOJI_CATEGORIES.map((id) => ({ type: 'UNICODE' as const, id, name: id }));
     if (showOnlyUnicode) return unicode;
     const categories: EmojiPickerCategory[] = [];
-    if (favorites.some((emoji) => isUsable(emoji, intention, guildId)))
+    if (favorites.some((emoji) => isListed(emoji, intention, guildId)))
       categories.push({ type: 'FAVORITES', id: 'favorites', name: favoritesName });
-    if (frequentlyUsed.some((emoji) => isUsable(emoji, intention, guildId)))
+    if (frequentlyUsed.some((emoji) => isListed(emoji, intention, guildId)))
       categories.push({ type: 'RECENT', id: 'recent', name: recentName });
     const guildCategories: EmojiPickerCategory[] = [];
     for (const guild of guilds) {
       const emojis = (custom.byGuild.get(guild.id) ?? []).filter((emoji) => isUsable(emoji, intention, guildId));
       if (emojis.length === 0) continue;
-      if (guild.id === guildId) guildCategories.unshift({ type: 'GUILD', guild });
-      else guildCategories.push({ type: 'GUILD', guild });
+      const category: EmojiPickerCategory = { type: 'GUILD', guild, isNitroLocked: isGuildNitroLocked(emojis) };
+      if (guild.id === guildId) guildCategories.unshift(category);
+      else guildCategories.push(category);
     }
     categories.push(...guildCategories, ...unicode);
     return categories;
@@ -263,7 +296,8 @@ export const searchEmojis = ({
   const matches = createEmojiMatcher(query);
   const results: EmojiPickerEmoji[] = findUnicodeEmojis(query);
   if (!showOnlyUnicode)
-    for (const emoji of custom.all) if (matches(emoji.name) && isUsable(emoji, intention, guildId)) results.push(emoji);
+    for (const emoji of custom.all)
+      if (emoji.available && matches(emoji.name) && isUsable(emoji, intention, guildId)) results.push(emoji);
   const lower = query.toLowerCase();
   const escaped = escapeRegExp(lower);
   const prefix = new RegExp(`^${escaped}`, 'i');
@@ -279,11 +313,14 @@ export const searchEmojis = ({
     );
   };
   const nameOf = (emoji: EmojiPickerEmoji) => (isUnicodeEmoji(emoji) ? emoji.names[0] : emoji.name);
-  const unlocked = results
+  const sorted = results
     .map((emoji, index) => ({ emoji, index, score: score(emoji), name: nameOf(emoji) }))
     .sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : a.name > b.name ? 1 : a.index - b.index))
     .map(({ emoji }) => emoji);
-  return { unlocked, locked: [] };
+  return {
+    unlocked: sorted.filter((emoji) => !isDisabled(emoji)),
+    locked: sorted.filter(isDisabled),
+  };
 };
 
 /** Lays the sections out in rows that fit the grid's width (the client's `useEmojiGrid`). */
@@ -297,6 +334,7 @@ export const useEmojiGrid = ({
   frequentlyUsed,
   searchResults,
   collapsedSections,
+  expandedGuilds,
   emojiPaddingHorizontal,
   emojiSpriteSize,
   showOnlyUnicode,
@@ -310,6 +348,8 @@ export const useEmojiGrid = ({
   frequentlyUsed: EmojiPickerEmoji[];
   searchResults: EmojiSearchResults | null;
   collapsedSections: Set<string>;
+  /** The locked servers that show all of their emoji. */
+  expandedGuilds: ReadonlySet<string>;
   emojiPaddingHorizontal: number;
   emojiSpriteSize: number;
   showOnlyUnicode: boolean;
@@ -317,29 +357,45 @@ export const useEmojiGrid = ({
   useMemo(() => {
     const rowCountBySection: number[] = [];
     const sectionDescriptors: EmojiPickerSectionDescriptor[] = [];
-    const emojiGrid: EmojiGridItem[][] = [];
+    const emojiGrid: EmojiGridCell[][] = [];
     const columnCounts: number[] = [];
     let visibleRowIndex = 0;
     let rowIndex = 0;
     if (gridWidth != null) {
       const columns = Math.floor(gridWidth / (emojiSpriteSize + 2 * emojiPaddingHorizontal));
       const addSection = (
-        emojis: EmojiPickerEmoji[],
+        sectionEmojis: EmojiPickerEmoji[],
         descriptor: Omit<EmojiPickerSectionDescriptor, 'count'> & { count?: number },
       ) => {
         const collapsed = collapsedSections.has(descriptor.sectionId);
-        const rows = Math.ceil(emojis.length / columns);
+        const usable = sectionEmojis.filter((emoji) => !isDisabled(emoji));
+        const emojis = [...usable, ...sectionEmojis.filter(isDisabled)];
+        const { guild, isNitroLocked } = descriptor;
+        const maxLocked = LOCKED_ROWS * columns;
+        const toggleGuild = guild != null && isNitroLocked && emojis.length > maxLocked ? guild : null;
+        const isExpanded = toggleGuild != null && expandedGuilds.has(toggleGuild.id);
+        if (toggleGuild != null && !isExpanded) emojis.splice(maxLocked - 1);
+        const rows = Math.ceil((emojis.length + (toggleGuild == null ? 0 : 1)) / columns);
         for (let row = 0; row < rows; row++) {
-          const items = emojis.slice(row * columns, row * columns + columns).map((emoji, column): EmojiGridItem => ({
+          const items = emojis.slice(row * columns, row * columns + columns).map((emoji, column): EmojiGridCell => ({
             type: 0,
             emoji,
             size: emojiSpriteSize,
-            isDisabled: !isUnicodeEmoji(emoji) && !emoji.available,
+            isDisabled: isDisabled(emoji),
             rowIndex,
             columnIndex: column,
             visibleRowIndex,
             category: descriptor.type,
           }));
+          if (toggleGuild != null && row === rows - 1)
+            items.push({
+              type: 1,
+              guildId: toggleGuild.id,
+              isExpanded,
+              rowIndex,
+              columnIndex: items.length,
+              visibleRowIndex,
+            });
           if (!collapsed) {
             columnCounts.push(items.length);
             emojiGrid.push(items);
@@ -347,7 +403,7 @@ export const useEmojiGrid = ({
           }
           rowIndex++;
         }
-        sectionDescriptors.push({ ...descriptor, count: emojis.length });
+        sectionDescriptors.push({ ...descriptor, count: sectionEmojis.length });
         rowCountBySection.push(collapsed ? 0 : rows);
       };
       if (searchResults != null) {
@@ -356,6 +412,13 @@ export const useEmojiGrid = ({
             type: 'SEARCH_RESULTS',
             sectionId: 'SEARCH_RESULTS',
             isNitroLocked: false,
+          });
+        if (searchResults.locked.length !== 0)
+          addSection(searchResults.locked, {
+            type: 'NITRO_RESULTS',
+            categoryId: 'nitro',
+            sectionId: 'NITRO_RESULTS',
+            isNitroLocked: true,
           });
       } else {
         const categories: string[] = showOnlyUnicode
@@ -378,14 +441,14 @@ export const useEmojiGrid = ({
                 guild,
                 type: 'GUILD',
                 sectionId: guild.id,
-                isNitroLocked: false,
+                isNitroLocked: isGuildNitroLocked(emojis),
               });
             };
             const current = guilds.find((guild) => guild.id === guildId);
             if (current != null) addGuild(current);
             if (canUseExternalEmoji(intention)) for (const guild of guilds) if (guild !== current) addGuild(guild);
           } else if (category === EmojiCategories.FAVORITES) {
-            const emojis = favorites.filter((emoji) => isUsable(emoji, intention, guildId));
+            const emojis = favorites.filter((emoji) => isListed(emoji, intention, guildId));
             if (emojis.length > 0)
               addSection(emojis, {
                 categoryId: category,
@@ -394,7 +457,7 @@ export const useEmojiGrid = ({
                 isNitroLocked: false,
               });
           } else if (category === EmojiCategories.RECENT) {
-            const emojis = frequentlyUsed.filter((emoji) => isUsable(emoji, intention, guildId));
+            const emojis = frequentlyUsed.filter((emoji) => isListed(emoji, intention, guildId));
             if (emojis.length > 0)
               addSection(emojis, { categoryId: category, type: 'RECENT', sectionId: 'RECENT', isNitroLocked: false });
           } else {
@@ -419,6 +482,7 @@ export const useEmojiGrid = ({
     frequentlyUsed,
     searchResults,
     collapsedSections,
+    expandedGuilds,
     emojiPaddingHorizontal,
     emojiSpriteSize,
     showOnlyUnicode,

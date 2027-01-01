@@ -13,6 +13,7 @@ import {
 } from 'discord-mana';
 import { useRef, useState, type Ref } from 'react';
 import { openInvite } from '@/features/invites';
+import { getBadgeGuild } from '@/shared/lib/getBadgeGuild';
 import { getGuildBannerURL } from '@/shared/lib/cdn';
 import { GuildBanner } from './GuildBanner';
 import styles from './GuildHeader.module.css';
@@ -37,17 +38,7 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
   const banner = isBannerShown && getGuildBannerURL(guild, BANNER_SIZE, isHovered);
 
   const badge = (
-    <GuildBadge
-      className={styles.badge}
-      guild={{
-        id: guild.id,
-        features: guild.features,
-        premiumTier: guild.premium_tier,
-        premiumSubscriberCount: guild.premium_subscription_count ?? 0,
-      }}
-      tooltipColor="primary"
-      tooltipPosition="bottom"
-    />
+    <GuildBadge className={styles.badge} guild={getBadgeGuild(guild)} tooltipColor="primary" tooltipPosition="bottom" />
   );
 
   return (

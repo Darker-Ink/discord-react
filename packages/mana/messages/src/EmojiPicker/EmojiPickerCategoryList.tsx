@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactElement,
   type ReactNode,
   type RefObject,
 } from 'react';
@@ -17,6 +18,7 @@ import {
   Clickable,
   Mask,
   MaskIDs,
+  RichTooltip,
   Tooltip,
   getGuildAcronym,
   getGuildIconURL,
@@ -30,12 +32,16 @@ import {
   FoodIcon,
   GameControllerIcon,
   HeartIcon,
+  LockIcon,
   NatureIcon,
+  NitroWheelIcon,
   ObjectIcon,
   ReactionIcon,
   StarIcon,
   type IconProps,
 } from '@discord-mana/icons';
+import { GuildBadge } from '../GuildProfile/GuildBadge';
+import { GuildBadgeTypes, getGuildBadgeType, getGuildTraits } from '../GuildProfile/guildProfileUtils';
 import { ExpressionPickerCategoryList, createCategoryItemIds } from './ExpressionPickerCategoryList';
 import type { ExpressionPickerListHandle } from './ExpressionPickerList';
 import type { EmojiPickerCategory, EmojiPickerGuild, EmojiPickerSectionDescriptor } from './emojiPickerData';
@@ -78,6 +84,7 @@ const CATEGORY_ICONS: Record<string, (props: IconProps) => ReactNode> = {
   objects: ObjectIcon,
   symbols: HeartIcon,
   flags: FlagIcon,
+  nitro: NitroWheelIcon,
 };
 
 /** The icon of a picker category. */
@@ -139,6 +146,7 @@ export interface ExpressionGuildIconProps {
   width?: number;
   height?: number;
   shouldAnimate?: boolean;
+  isLocked?: boolean;
 }
 
 /** A server's squircle icon (or acronym) in the expression pickers. */
@@ -149,6 +157,7 @@ export const ExpressionGuildIcon = ({
   width = 32,
   height = 32,
   shouldAnimate = true,
+  isLocked = false,
 }: ExpressionGuildIconProps) => {
   const src = getGuildIconURL({ id: guild.id, icon: guild.icon, size: 32, canAnimate: shouldAnimate && isSelected });
   return (
@@ -162,6 +171,17 @@ export const ExpressionGuildIcon = ({
           <img alt={guild.name} src={src} className={guildIconStyles.guildIcon} />
         )}
       </Mask>
+      {isLocked ? (
+        <div className={guildIconStyles.categoryItemLockIconContainer}>
+          <LockIcon
+            size="custom"
+            color="currentColor"
+            width={10}
+            height={10}
+            className={guildIconStyles.categoryItemLockIcon}
+          />
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -197,6 +217,30 @@ const useHoverOrFocus = (ref: RefObject<HTMLElement | null>) => {
   }, [ref]);
   return hovering || (keyboardModeEnabled && focusing);
 };
+
+/** The server's name, with its badge when it has one. */
+const GuildNameTooltip = ({ guild, children }: { guild: EmojiPickerGuild; children: ReactElement }) => {
+  const { name, badge } = guild;
+  if (badge == null || getGuildBadgeType(getGuildTraits(badge)) === GuildBadgeTypes.NONE)
+    return (
+      <Tooltip position="right" align="center" text={name}>
+        {children}
+      </Tooltip>
+    );
+  return (
+    <RichTooltip
+      asset={<GuildBadge guild={badge} size={20} disableBoostClick />}
+      assetSize={20}
+      position="right"
+      align="center"
+      body={name}
+    >
+      {children}
+    </RichTooltip>
+  );
+};
+
+GuildNameTooltip.displayName = 'GuildNameTooltip';
 
 interface EmojiPickerCategoryItemProps {
   activeIndex: number;
@@ -243,6 +287,7 @@ const EmojiPickerCategoryItem = ({
           guild={guild}
           isSelected={isSelected}
           shouldAnimate={!useReducedMotion && isWindowFocused}
+          isLocked={category.type === 'GUILD' && category.isNitroLocked}
         />
       ) : null}
       {guild == null ? (
@@ -261,9 +306,7 @@ const EmojiPickerCategoryItem = ({
   if (guild == null) return item;
   return (
     <>
-      <Tooltip position="right" align="center" text={guild.name}>
-        {item}
-      </Tooltip>
+      <GuildNameTooltip guild={guild}>{item}</GuildNameTooltip>
       {separator ? <hr className={styles.guildCategorySeparator} key="separator" /> : null}
     </>
   );

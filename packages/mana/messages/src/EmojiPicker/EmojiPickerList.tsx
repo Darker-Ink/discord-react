@@ -13,15 +13,19 @@ import {
   type RefObject,
 } from 'react';
 import clsx from 'clsx';
+import { LockIcon } from '@discord-mana/icons';
 import { AccessibilityAnnouncer, FocusRing, HiddenVisually, Text } from '@discord-mana/components';
 import { convertSurrogateToName, getEmojiWithSkinTone, type UnicodeEmoji } from '../Emoji/unicodeEmoji';
 import { useMessageResolvers, createResolver } from '../MessageComponents/resolvers';
 import { ExpressionPickerList, type ExpressionPickerListHandle } from './ExpressionPickerList';
 import { ExpressionPickerListSectionHeading } from './ExpressionPickerListSectionHeading';
 import { EmojiCategoryIcon, ExpressionGuildIcon } from './EmojiPickerCategoryList';
+import { EmojiToggleItem } from './EmojiToggleItem';
+import { NITRO_DIVIDER_HEIGHT, NITRO_END_HEIGHT, NitroDivider, NitroEnd } from './NitroDivider';
 import {
   getEmojiNames,
   isUnicodeEmoji,
+  type EmojiGridCell,
   type EmojiGridItem,
   type EmojiPickerEmoji,
   type EmojiPickerGuild,
@@ -160,6 +164,15 @@ const EmojiPickerEmojiImage = memo(
   },
 );
 
+/** Over an emoji that can't be picked. */
+const EmojiLock = ({ size }: { size: number }) => (
+  <div className={spriteStyles.emojiLockIconContainer} style={{ width: size, height: size }}>
+    <LockIcon size="xs" color="currentColor" className={spriteStyles.emojiLockIcon} />
+  </div>
+);
+
+EmojiLock.displayName = 'EmojiLock';
+
 EmojiPickerEmojiImage.displayName = 'EmojiPickerEmojiImage';
 
 // The client names a unicode emoji with its skin tone when one is chosen (`thumbsup::skin-tone-2`).
@@ -194,6 +207,8 @@ interface EmojiPickerListItemProps {
   isLargeSize: boolean;
   guildName?: string;
   isFavorite: boolean;
+  /** The whole section is locked and says so, its emoji don't. */
+  isInLockedSection: boolean;
   onContextMenu?: (event: MouseEvent<HTMLElement>, emoji: EmojiPickerEmoji) => void;
 }
 
@@ -212,6 +227,7 @@ const EmojiPickerListItem = ({
   isLargeSize,
   guildName,
   isFavorite,
+  isInLockedSection,
   onContextMenu,
 }: EmojiPickerListItemProps) => {
   const [isPulsing, setIsPulsing] = useState(false);
@@ -256,6 +272,7 @@ const EmojiPickerListItem = ({
             size={size}
             surrogate={surrogate}
           />
+          {descriptor.isDisabled && !isInLockedSection ? <EmojiLock size={size} /> : null}
         </button>
       </FocusRing>
     </li>
@@ -265,10 +282,12 @@ const EmojiPickerListItem = ({
 EmojiPickerListItem.displayName = 'EmojiPickerListItem';
 
 interface EmojiPickerListRowProps {
-  emojiDescriptors: EmojiGridItem[];
+  emojiDescriptors: EmojiGridCell[];
   emojiSize: number;
   onSelect: (descriptor: EmojiGridItem, options: EmojiSelectOptions) => void;
-  onInspect: (descriptor: EmojiGridItem) => void;
+  onInspect: (descriptor: EmojiGridCell) => void;
+  onToggleGuild: (guildId: string) => void;
+  isInLockedSection: boolean;
   surrogate: string;
   getEmojiItemProps: (column: number, row: number) => GridItemProps | undefined;
   getEmojiRowProps: (row: number) => { role: 'row'; 'aria-rowindex': number };
@@ -285,6 +304,8 @@ const EmojiPickerListRow = ({
   emojiSize,
   onSelect,
   onInspect,
+  onToggleGuild,
+  isInLockedSection,
   surrogate,
   getEmojiItemProps,
   getEmojiRowProps,
@@ -308,15 +329,33 @@ const EmojiPickerListRow = ({
     >
       {emojiDescriptors.map((descriptor) => {
         const key = `${descriptor.rowIndex}c${descriptor.columnIndex}`;
+        const isInspected =
+          inspected.rowIndex === descriptor.visibleRowIndex && inspected.columnIndex === descriptor.columnIndex;
+        if (descriptor.type === 1)
+          return (
+            <EmojiToggleItem
+              key={key}
+              toggle={descriptor}
+              isInspected={isInspected}
+              isLargeSize={isLargeSize}
+              isMediumSize={isMediumSize}
+              itemProps={getEmojiItemProps(descriptor.columnIndex, rowIndex) ?? {}}
+              onInspect={() => {
+                if (!isScrolling.current && !isUsingKeyboardNavigation.current) onInspect(descriptor);
+              }}
+              onToggle={() => {
+                if (!isScrolling.current && !isUsingKeyboardNavigation.current) onToggleGuild(descriptor.guildId);
+              }}
+            />
+          );
         return (
           <EmojiPickerListItem
             key={key}
             rowIndex={rowIndex}
             descriptor={descriptor}
             emojiItemKey={key}
-            isInspected={
-              inspected.rowIndex === descriptor.visibleRowIndex && inspected.columnIndex === descriptor.columnIndex
-            }
+            isInspected={isInspected}
+            isInLockedSection={isInLockedSection}
             isScrolling={isScrolling}
             isUsingKeyboardNavigation={isUsingKeyboardNavigation}
             surrogate={surrogate}
@@ -338,6 +377,7 @@ const EmojiPickerListRow = ({
 EmojiPickerListRow.displayName = 'EmojiPickerListRow';
 
 const sectionName = (descriptor: EmojiPickerSectionDescriptor, i18n: EmojiPickerI18n) => {
+  if (descriptor.type === 'NITRO_RESULTS') return i18n.AVAILABLE_WITH_NITRO;
   if (descriptor.categoryId == null || descriptor.type === 'GUILD') return descriptor.guild?.name;
   if (descriptor.categoryId === 'recent') return i18n.FREQUENTLY_USED;
   if (descriptor.categoryId === 'favorites') return i18n.FAVORITES;
@@ -401,7 +441,7 @@ export const useActiveCategoryOnScroll = ({
 
 export interface EmojiPickerListProps {
   diversitySurrogate: string;
-  emojiGrid: EmojiGridItem[][];
+  emojiGrid: EmojiGridCell[][];
   emojiListRef: RefObject<ExpressionPickerListHandle | null>;
   emojiSize: number;
   onEmojiSelect: (descriptor: EmojiGridItem, options: EmojiSelectOptions) => void;
@@ -409,6 +449,7 @@ export interface EmojiPickerListProps {
   rowCountBySection: number[];
   collapsedSections: Set<string>;
   setCollapsedSections: (sections: Set<string>) => void;
+  onToggleGuild: (guildId: string) => void;
   getEmojiItemProps: (column: number, row: number) => GridItemProps | undefined;
   getEmojiRowProps: (row: number) => { role: 'row'; 'aria-rowindex': number };
   rowCount: number;
@@ -432,6 +473,7 @@ export const EmojiPickerList = memo(
     rowCountBySection,
     collapsedSections,
     setCollapsedSections,
+    onToggleGuild,
     getEmojiItemProps,
     getEmojiRowProps,
     rowCount,
@@ -458,7 +500,7 @@ export const EmojiPickerList = memo(
       [collapsedSections, setCollapsedSections],
     );
     const handleInspect = useCallback(
-      (descriptor: EmojiGridItem) => {
+      (descriptor: EmojiGridCell) => {
         const { columnIndex, visibleRowIndex } = descriptor;
         if (frameRef.current !== 0) cancelAnimationFrame(frameRef.current);
         frameRef.current = requestAnimationFrame(() => {
@@ -467,15 +509,28 @@ export const EmojiPickerList = memo(
             visibleRowIndex,
             InspectedExpressionChangeSource.MOUSE_EVENT,
           );
-          store.setSearchPlaceholder(getEmojiNames(descriptor.emoji));
+          store.setSearchPlaceholder(
+            descriptor.type === 0 ? getEmojiNames(descriptor.emoji) : i18n.VIEW_ALL_GUILD_EMOJI,
+          );
           frameRef.current = 0;
         });
       },
-      [store],
+      [store, i18n],
+    );
+    /** Where the locked servers start, and where they end. */
+    const isBeforeLocked = useCallback(
+      (section: number) =>
+        !sectionDescriptors[section].isNitroLocked && sectionDescriptors[section + 1]?.isNitroLocked === true,
+      [sectionDescriptors],
+    );
+    const isLastLocked = useCallback(
+      (section: number) =>
+        sectionDescriptors[section].isNitroLocked && sectionDescriptors[section + 1]?.isNitroLocked !== true,
+      [sectionDescriptors],
     );
     const renderRow = useMemo(() => {
       const cache = new Map<number, ReactNode>();
-      return (row: number) => {
+      return (row: number, { sectionIndex }: { sectionIndex: number }) => {
         let element = cache.get(row);
         if (element === undefined) {
           element = (
@@ -486,6 +541,8 @@ export const EmojiPickerList = memo(
               surrogate={diversitySurrogate}
               onInspect={handleInspect}
               onSelect={onEmojiSelect}
+              onToggleGuild={onToggleGuild}
+              isInLockedSection={sectionDescriptors[sectionIndex].isNitroLocked}
               getEmojiItemProps={getEmojiItemProps}
               getEmojiRowProps={getEmojiRowProps}
               isScrolling={isScrolling}
@@ -506,6 +563,8 @@ export const EmojiPickerList = memo(
       diversitySurrogate,
       handleInspect,
       onEmojiSelect,
+      onToggleGuild,
+      sectionDescriptors,
       getEmojiItemProps,
       getEmojiRowProps,
       isUsingKeyboardNavigation,
@@ -530,7 +589,10 @@ export const EmojiPickerList = memo(
         const element = (
           <ExpressionPickerListSectionHeading
             key={descriptor.sectionId}
-            className={clsx(listStyles.header, listHeaderClassName)}
+            className={clsx(listStyles.header, listHeaderClassName, {
+              [listStyles.activeNitroHeader]: descriptor.isNitroLocked && section === activeCategoryIndex,
+              [listStyles.inactiveNitroHeader]: descriptor.isNitroLocked && section !== activeCategoryIndex,
+            })}
             icon={icon}
             isCollapsed={collapsedSections.has(descriptor.sectionId)}
             onClick={() => toggleSection(descriptor.sectionId)}
@@ -542,7 +604,7 @@ export const EmojiPickerList = memo(
         return element;
       };
       return renderHeading;
-    }, [sectionDescriptors, collapsedSections, toggleSection, listHeaderClassName, i18n]);
+    }, [sectionDescriptors, collapsedSections, toggleSection, listHeaderClassName, i18n, activeCategoryIndex]);
     const renderSection = useCallback(
       (section: number, children: ReactNode[]) => {
         const descriptor = sectionDescriptors[section];
@@ -553,20 +615,39 @@ export const EmojiPickerList = memo(
             className={clsx(listStyles.categorySection, {
               [listStyles.categorySectionLast]: section === sectionDescriptors.length - 1,
               [listStyles.categorySectionCollapsed]: collapsedSections.has(descriptor.sectionId),
+              [listStyles.categorySectionNitroLocked]: descriptor.isNitroLocked,
+              [listStyles.categorySectionNitroDivider]: isBeforeLocked(section) || isLastLocked(section),
             })}
           >
             {children}
           </div>
         );
       },
-      [collapsedSections, sectionDescriptors],
+      [collapsedSections, sectionDescriptors, isBeforeLocked, isLastLocked],
+    );
+    const renderSectionFooter = useCallback(
+      (section: number) => {
+        if (isBeforeLocked(section)) return <NitroDivider key="divider" />;
+        return isLastLocked(section) ? <NitroEnd key="end" /> : null;
+      },
+      [isBeforeLocked, isLastLocked],
+    );
+    const sectionFooterHeight = useCallback(
+      (section: number) => {
+        if (isBeforeLocked(section)) return NITRO_DIVIDER_HEIGHT;
+        return isLastLocked(section) ? NITRO_END_HEIGHT : 0;
+      },
+      [isBeforeLocked, isLastLocked],
     );
     const sectionMarginBottom = useCallback(
       (section: number) =>
-        section === sectionDescriptors.length - 1 || collapsedSections.has(sectionDescriptors[section]?.sectionId)
+        section === sectionDescriptors.length - 1 ||
+        collapsedSections.has(sectionDescriptors[section]?.sectionId) ||
+        isBeforeLocked(section) ||
+        isLastLocked(section)
           ? 0
           : EMOJI_SECTION_MARGIN_BOTTOM,
-      [collapsedSections, sectionDescriptors],
+      [collapsedSections, sectionDescriptors, isBeforeLocked, isLastLocked],
     );
     const sectionHeaderHeight = useCallback(
       (section: number) => (sectionDescriptors[section].type === 'SEARCH_RESULTS' ? 0 : SECTION_HEADING_HEIGHT),
@@ -630,7 +711,8 @@ export const EmojiPickerList = memo(
             rowHeight={emojiSize + 2 * EMOJI_CONTAINER_PADDING_VERTICAL}
             sectionHeaderHeight={sectionHeaderHeight}
             sectionMarginBottom={sectionMarginBottom}
-            sectionFooterHeight={0}
+            renderSectionFooter={renderSectionFooter}
+            sectionFooterHeight={sectionFooterHeight}
             stickyHeaders
             ref={emojiListRef}
           />

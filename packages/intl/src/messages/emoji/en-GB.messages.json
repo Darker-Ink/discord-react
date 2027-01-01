@@ -3,6 +3,8 @@
   "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} is in favourites",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Medium-dark skin tone",
   "EMOJI_NAMES_WITH_FAVORITED": "{names}, favourited",
+  "EMOJI_PICKER_COLLAPSE_EMOJI_SECTION": "View fewer emojis",
+  "EMOJI_PICKER_EXPAND_EMOJI_SECTION": "View all server emojis",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Scroll to Unicode emojis",
   "FAVORITE_EMOJI": "Favourite Emoji",
   "NO_EMOJI_SEARCH_RESULTS": "No emojis match your search",

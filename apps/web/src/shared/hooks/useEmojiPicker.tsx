@@ -7,7 +7,7 @@ import { DEFAULT_CHAT_EMOJIS, DEFAULT_REACTIONS, toEmojiReference, toggleFavorit
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { useClientStore } from './useClientStore';
 import { useFrequentKeys } from './useFrequentKeys';
-import { useUsableEmojis } from './useUsableEmojis';
+import { useEmojiGuilds } from './useEmojiGuilds';
 
 const MAX_FREQUENT = 42;
 
@@ -18,7 +18,7 @@ const renderEmojiMenu: EmojiPickerProps['renderEmojiMenu'] = (emoji, menu) => <E
  * status.
  */
 export const useEmojiPicker = (channel?: Channel, kind: 'emoji' | 'reaction' = 'emoji') => {
-  const guilds = useUsableEmojis(channel);
+  const guilds = useEmojiGuilds(channel);
   const skinTone = useClientStore('userSettings', ({ settings }) => getUserSetting(settings, 'skinTone'));
 
   const collapsedSections = useClientStore('userSettings', ({ settings }) => {
