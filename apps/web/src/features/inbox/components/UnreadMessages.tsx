@@ -45,7 +45,11 @@ export const UnreadMessages = ({ entry, channel }: UnreadMessagesProps) => {
           return (
             <Fragment key={message.id}>
               {isNewDay && <MessageDivider className={styles.day}>{getDay(message)}</MessageDivider>}
-              <UnreadMessage message={message} isGroupStart={!previous || startsGroup(previous, message)} />
+
+              <UnreadMessage
+                message={message}
+                isGroupStart={!previous || startsGroup(previous, message, Boolean(channel.linked_lobby))}
+              />
             </Fragment>
           );
         })}

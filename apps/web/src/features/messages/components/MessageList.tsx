@@ -49,9 +49,10 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
 
   const { history, loader } = useHistory(channelId);
   const { jump, jumpTo } = useJump(messageId);
-  const { isAtEnd, goToEnd, onScroll, attach } = useMessageScroll({ channelId, history, loader, jump });
   const { markerId, firstUnreadId, bar } = useUnread(channel, history, userId);
-  const items = useStream({ history, viewerId: userId, firstUnreadId });
+  const hasUnread = firstUnreadId !== null;
+  const { isAtEnd, goToEnd, onScroll, attach } = useMessageScroll({ channelId, history, loader, jump, hasUnread });
+  const items = useStream({ history, viewerId: userId, isLinked: Boolean(channel.linked_lobby), firstUnreadId });
   const actions = useNavigation(channelId, jumpTo);
 
   useReading(channelId);

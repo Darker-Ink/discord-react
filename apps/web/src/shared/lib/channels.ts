@@ -1,4 +1,4 @@
-import { THREAD_TYPES, VOCAL_CHANNEL_TYPES } from '@discord/core';
+import { THREAD_TYPES, VOCAL_CHANNEL_TYPES, type LinkedLobby } from '@discord/core';
 import { ChannelType, PermissionFlagsBits, type APIOverwrite } from 'discord-api-types/v10';
 
 /** The parts of a channel or thread that pickers and modals show. */
@@ -12,7 +12,7 @@ export interface ChannelSummary {
   flags?: number;
 
   /** The game's chat that the channel is linked to. */
-  linked_lobby?: { application_id: string; lobby_id: string };
+  linked_lobby?: LinkedLobby | null;
 
   permission_overwrites?: APIOverwrite[];
 }

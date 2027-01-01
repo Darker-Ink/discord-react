@@ -30,6 +30,7 @@ import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { client } from '@/shared/lib/client';
 import { AddReactionButton } from './AddReactionButton';
 import { AutomodNotice } from './AutomodNotice';
+import { LobbyName } from './LobbyName';
 import { MessageMenu } from './MessageMenu';
 import styles from './MessageRow.module.css';
 import { MessageToolbar, UnsentToolbar } from './MessageToolbar';
@@ -104,6 +105,13 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
     }
   };
 
+  const onClick = (event: MouseEvent<HTMLLIElement>) => {
+    if (event.altKey && !sendState && event.currentTarget.contains(event.target as Element)) {
+      event.preventDefault();
+      void client.readStates.markUnread(message);
+    }
+  };
+
   const onInteraction: MessageProps['onInteraction'] = async ({ data }) => {
     try {
       await client.interactions.sendComponent(message, guildId ?? undefined, data);
@@ -130,7 +138,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
 
   return (
     <>
-      <MessageListItem message={message} onContextMenu={onContextMenu}>
+      <MessageListItem message={message} onClick={onClick} onContextMenu={onContextMenu}>
         <MessageView
           message={shown}
           focusProps={{ ...itemProps, onKeyDown }}
@@ -146,7 +154,12 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           accessories={renderAccessories(message)}
           automodNotice={message.blockedByAutomod && <AutomodNotice message={message} />}
           currentUserId={viewer.userId}
-          authorBadge={<NewMemberBadge user={message.author} guildId={guildId ?? null} />}
+          authorBadge={
+            <>
+              {message.lobby_member && <LobbyName message={message} />}
+              <NewMemberBadge user={message.author} guildId={guildId ?? null} />
+            </>
+          }
           selected={isEditing || contextMenu !== null}
           replying={isReplying}
           hoverBar={isEditing ? undefined : renderToolbar(message)}

@@ -1,6 +1,7 @@
 import type { ClientEvents, HistoryPosition } from '@core/events';
 import { compareSnowflakes, isNewer } from '@core/lib';
 import type { Message } from '@core/types';
+import { keepLobbyMember } from './keepLobbyMember';
 
 /** The most messages that new ones are added to. */
 const MAX_SHOWN = 150;
@@ -156,7 +157,10 @@ const addPage = (history: History, { messages, position, hasMoreBefore, hasMoreA
 };
 
 export const addLoaded = (history: History, loaded: Loaded): History => ({
-  ...addPage(history, loaded),
+  ...addPage(history, {
+    ...loaded,
+    messages: loaded.messages.map((message) => keepLobbyMember(message, findMessage(history, message.id))),
+  }),
   isLoading: false,
   hasFailed: false,
   isLoaded: true,
@@ -239,7 +243,11 @@ const isSentCopy = (sent: Message) => (message: Message) => {
 const insertById = (messages: Message[], message: Message) => {
   const index = messages.findLastIndex(({ id }) => !isNewer(id, message.id));
 
-  return messages[index]?.id === message.id ? messages.with(index, message) : messages.toSpliced(index + 1, 0, message);
+  const known = messages[index];
+
+  return known?.id === message.id
+    ? messages.with(index, keepLobbyMember(message, known))
+    : messages.toSpliced(index + 1, 0, message);
 };
 
 export const addUnsent = (history: History, message: Message): History => ({

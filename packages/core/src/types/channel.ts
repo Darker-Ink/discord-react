@@ -22,6 +22,12 @@ export interface SafetyWarning {
   dismiss_timestamp?: string | null;
 }
 
+/** The chat of a game that a channel is connected to. */
+export interface LinkedLobby {
+  application_id: string;
+  lobby_id: string;
+}
+
 /** Every kind of channel in one flat type. */
 export interface Channel {
   id: string;
@@ -50,6 +56,8 @@ export interface Channel {
 
   /** One of `VideoQuality`. */
   video_quality_mode?: number;
+
+  linked_lobby?: LinkedLobby | null;
 
   /** The other people in a DM or group DM. */
   recipient_ids?: string[];

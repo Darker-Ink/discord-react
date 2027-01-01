@@ -34,6 +34,9 @@ export type StreamItem = MessageItem | DividerItem | HiddenItem;
 interface StreamOptions {
   viewerId: string;
 
+  /** The channel is connected to a game. */
+  isLinked: boolean;
+
   /** The red line goes above this message. */
   firstUnreadId: string | null;
 
@@ -61,11 +64,13 @@ const addMessage = (items: StreamItem[], item: MessageItem, reason: HiddenReason
 /** Everything between the start and the end of the loaded messages, oldest first. */
 export const buildStream = (
   messages: Message[],
-  { viewerId, firstUnreadId, formatDay, getHiddenReason }: StreamOptions,
+  { viewerId, isLinked, firstUnreadId, formatDay, getHiddenReason }: StreamOptions,
 ): StreamItem[] => {
   const items: StreamItem[] = [];
 
-  let previous: Message | null = null;
+  /** The message with the avatar and name. The ones below it are compared to this one, not to each other. */
+  let groupStart: Message | null = null;
+
   let previousDay: string | null = null;
   let previousReason: HiddenReason | null = null;
 
@@ -76,7 +81,9 @@ export const buildStream = (
     const isUnread = message.id === firstUnreadId;
     const hasDivider = isNewDay || isUnread;
     const isAfterHidden = reason !== previousReason;
-    const isGroupStart = !previous || hasDivider || isAfterHidden || startsGroup(previous, message);
+
+    // The line for new messages can go through a group.
+    const isGroupStart = !groupStart || isNewDay || isAfterHidden || startsGroup(groupStart, message, isLinked);
 
     if (hasDivider) {
       items.push({
@@ -84,13 +91,16 @@ export const buildStream = (
         key: isNewDay ? day : 'unread',
         day: isNewDay ? day : null,
         isUnread,
-        isBeforeGroup: !isNewDay,
+        isBeforeGroup: !isNewDay && isGroupStart,
       });
     }
 
     addMessage(items, { type: 'message', key: getKey(message, viewerId), message, isGroupStart }, reason);
 
-    previous = message;
+    if (isGroupStart) {
+      groupStart = message;
+    }
+
     previousDay = day;
     previousReason = reason;
   }

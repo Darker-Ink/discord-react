@@ -1,0 +1,25 @@
+.name {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--background-mod-strong);
+  line-height: 16px;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  max-width: 120px;
+  line-height: 16px;
+}
+
+.icon {
+  margin-inline-end: 3px;
+  border-radius: 4px;
+  vertical-align: middle;
+}

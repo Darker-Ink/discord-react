@@ -9,13 +9,14 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 interface StreamHookOptions {
   history: History;
   viewerId: string;
+  isLinked: boolean;
 
   /** The line for new messages goes above this one. */
   firstUnreadId: string | null;
 }
 
 /** Groups the messages and adds the lines between them. */
-export const useStream = ({ history, viewerId, firstUnreadId }: StreamHookOptions) => {
+export const useStream = ({ history, viewerId, isLinked, firstUnreadId }: StreamHookOptions) => {
   const relationships = useClientStore('relationships', (state) => state);
   const hidesBlocked = messageSettings.use('hidesBlocked');
   const { messages, hasMoreAfter } = history;
@@ -30,9 +31,10 @@ export const useStream = ({ history, viewerId, firstUnreadId }: StreamHookOption
 
     return buildStream(shown, {
       viewerId,
+      isLinked,
       firstUnreadId: firstShownUnread ? firstShownUnread.id : null,
       formatDay: (timestamp) => formatDate(new Date(timestamp), 'LL'),
       getHiddenReason: (message) => getHiddenReason(relationships, message),
     });
-  }, [messages, hasMoreAfter, viewerId, firstUnreadId, relationships, hidesBlocked]);
+  }, [messages, hasMoreAfter, viewerId, isLinked, firstUnreadId, relationships, hidesBlocked]);
 };

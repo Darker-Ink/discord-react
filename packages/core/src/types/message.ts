@@ -147,6 +147,9 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
   /** The message a reply is for. Null when it was deleted, undefined when Discord didn't send it. */
   referenced_message?: Message | null;
 
+  /** In channels that are linked to a game: who the author is there. Discord leaves it out of many copies. */
+  lobby_member?: { additional_name?: string | null } | null;
+
   /** Only on messages from the server's hub. */
   guild_space_data?: ServerHubNews | null;
 

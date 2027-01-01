@@ -1,5 +1,6 @@
 import type { MessageEvents } from '@core/events';
 import type { Message } from '@core/types';
+import { keepLobbyMember } from './keepLobbyMember';
 import { keepVotes } from './polls';
 
 /** Merges what changed. Edits have the whole message, but things like embeds can come with little more than the ids. */
@@ -17,5 +18,5 @@ export const applyUpdate = (message: Message, update: MessageEvents['MESSAGE_UPD
   // Reactions in here don't say which ones are the user's.
   next.reactions = message.reactions;
 
-  return keepVotes(next, message);
+  return keepVotes(keepLobbyMember(next, message), message);
 };
