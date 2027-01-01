@@ -72,6 +72,9 @@ export const createConnectionActions = ({ rest, dispatcher }: ActionContext) => 
     refresh: (type: string, id: string) => rest.post(Routes.me.refreshConnection(type, id)),
     remove: (type: string, id: string) => rest.delete(Routes.me.connection(type, id)),
 
+    /** One of the servers that a connection gives access to, like that of a streamer the user subscribed to. */
+    joinServer: (integrationId: string) => rest.post(Routes.connections.joinServer(integrationId)),
+
     /** For talking to the platform as the user, like for listening along. */
     getToken: async (type: string, id: string) => {
       const { access_token: token } = await rest.get<{ access_token: string }>(Routes.me.connectionToken(type, id));

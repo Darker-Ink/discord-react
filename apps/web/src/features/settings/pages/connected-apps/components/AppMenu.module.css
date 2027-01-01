@@ -1,0 +1,11 @@
+.button {
+  display: flex;
+  padding: var(--space-8);
+  border-radius: var(--radius-xs);
+  background-color: var(--background-base-lower);
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--interactive-background-hover);
+}

@@ -1,0 +1,27 @@
+.summary {
+  padding-top: 4px;
+}
+
+.permission {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.permission:first-child {
+  margin-top: 0;
+}
+
+.allowed {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 5px;
+  filter: saturate(var(--saturation-factor, 1));
+}
+
+.disclosure {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 5px;
+  color: var(--text-muted);
+}

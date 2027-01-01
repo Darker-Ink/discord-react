@@ -130,6 +130,15 @@ export const createProfileWidgetActions = (context: ActionContext, { application
       ]);
     },
 
+    /** Someone's accounts in apps and games. It never rejects. */
+    loadIdentities,
+
+    setIdentityVisible: (applicationId: string, identityId: string, isVisible: boolean) => {
+      return rest.patch(Routes.me.applicationIdentity(applicationId, identityId), {
+        body: { connection_visible: isVisible },
+      });
+    },
+
     /** The apps whose widgets can be added, for `getAddableWidgets`. */
     loadFeatured: () => loadFeatured(ONLY_KEY),
 

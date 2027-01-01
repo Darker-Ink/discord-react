@@ -1,0 +1,13 @@
+.loading {
+  min-height: 200px;
+}
+
+.apps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search {
+  margin-bottom: 16px;
+}

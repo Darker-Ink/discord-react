@@ -11,3 +11,4 @@ export { useQuickSwitcherShortcut } from './hooks/useQuickSwitcherShortcut';
 export { switchAccount } from './lib/accounts';
 export { AccountList } from './components/switcher/AccountList';
 export { useSavedAccounts } from './hooks/useSavedAccounts';
+export { connectService } from './lib/connectService';

@@ -1,0 +1,60 @@
+.details {
+  display: flex;
+  align-content: flex-start;
+  padding: var(--space-8);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-muted);
+}
+
+.detail {
+  align-self: center;
+  margin-inline-end: 8px;
+}
+
+.detail > strong {
+  font-weight: inherit;
+}
+
+.tag {
+  padding: 1px 8px;
+  border-radius: 12px;
+  background-color: var(--background-mod-subtle);
+}
+
+.green {
+  background-color: var(--status-positive-background);
+  color: var(--white) !important;
+}
+
+.items {
+  display: flex;
+  align-items: center;
+}
+
+.game {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 4px;
+}
+
+.memberSince {
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  display: flex;
+  flex: none;
+  align-self: center;
+}
+
+.hint {
+  align-self: center;
+  padding: 0 4px;
+}
+
+.refresh {
+  align-self: center;
+  margin-inline-start: auto;
+}

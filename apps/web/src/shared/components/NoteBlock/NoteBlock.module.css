@@ -1,0 +1,38 @@
+.note {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid;
+  border-radius: var(--radius-xs);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-inline-end: 10px;
+}
+
+.text {
+  flex: 1;
+}
+
+.info {
+  border-color: var(--icon-feedback-info);
+  background-color: var(--background-feedback-mod-info);
+}
+
+.info .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--icon-feedback-info);
+}
+
+.warning {
+  border-color: var(--icon-feedback-warning);
+  background-color: var(--background-feedback-mod-warning);
+}
+
+.warning .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--icon-feedback-warning);
+}

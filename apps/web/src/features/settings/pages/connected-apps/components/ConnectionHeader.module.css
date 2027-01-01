@@ -1,0 +1,59 @@
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+}
+
+.round {
+  border-radius: var(--radius-round);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+}
+
+.text {
+  margin-inline-start: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  width: 20px;
+  height: 16px;
+  margin-inline-start: 4px;
+}
+
+.disconnect {
+  align-self: center;
+  margin: 0 8px;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.disconnect:hover {
+  color: var(--interactive-text-hover);
+}
+
+:global(.enable-forced-colors) .header {
+  border-bottom: 1px solid CanvasText;
+}
+
+:global(.enable-forced-colors) .disconnect {
+  border: 1px solid ButtonFace;
+  background-color: ButtonFace;
+  color: ButtonText;
+}
+
+:global(.enable-forced-colors) .disconnect:focus,
+:global(.enable-forced-colors) .disconnect:hover {
+  border-color: ButtonText;
+}

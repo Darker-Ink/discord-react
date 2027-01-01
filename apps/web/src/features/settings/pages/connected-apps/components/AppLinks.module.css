@@ -1,0 +1,18 @@
+.links {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.link {
+  display: flex;
+}
+
+.icon {
+  height: 18px;
+}
+
+.divider {
+  width: 1px;
+  background-color: var(--border-subtle);
+}

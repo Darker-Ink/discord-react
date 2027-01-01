@@ -264,6 +264,10 @@ export const Routes = {
     refreshConnection: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/refresh`,
     connectionToken: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/access-token`,
 
+    applicationIdentity: (applicationId: string, identityId: string) => {
+      return route`/users/@me/application-identities/${applicationId}/${identityId}/config`;
+    },
+
     notes: '/users/@me/notes',
     note: (userId: string) => route`/users/@me/notes/${userId}`,
 
@@ -715,6 +719,8 @@ export const Routes = {
 
     /** Domains are connected with a record instead of a login. */
     domain: (domain: string) => route`/users/@me/connections/domain/${domain}`,
+
+    joinServer: (integrationId: string) => route`/integrations/${integrationId}/join`,
   },
 
   applications: {

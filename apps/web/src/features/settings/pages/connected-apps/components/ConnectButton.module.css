@@ -1,0 +1,47 @@
+.wrapper {
+  position: relative;
+  height: 45px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--control-secondary-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--control-secondary-background-default);
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: transparent;
+  background-color: rgb(153 170 181 / 30%);
+}
+
+.button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.round {
+  border-radius: var(--radius-round);
+}
+
+:global(.enable-forced-colors) .button {
+  border-color: ButtonFace;
+}
+
+:global(.enable-forced-colors) .button:focus,
+:global(.enable-forced-colors) .button:hover {
+  border-color: ButtonText;
+  background-color: ButtonFace;
+}

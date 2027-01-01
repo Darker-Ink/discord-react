@@ -1,6 +1,5 @@
 import { defineModal } from '@/features/modals';
 import {
-  deauthorizeAppConfirm,
   deleteUnclaimedAccount,
   limitedAccess,
   logOutConfirm,
@@ -8,6 +7,7 @@ import {
   ownsTeams,
   phoneVerified,
 } from './lib/accountConfirms';
+import { deauthorizeAppConfirm } from './lib/deauthorizeApp';
 import * as imageModals from './lib/imageModals';
 import {
   confirmPassword,

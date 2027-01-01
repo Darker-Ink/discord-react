@@ -1,0 +1,26 @@
+.section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+}
+
+.panel {
+  height: var(--disclosure-panel-height);
+  overflow-y: clip;
+}
+
+:global(.full-motion) .panel {
+  transition: height 0.2s ease-in-out;
+}
+
+.content {
+  padding-top: 4px;
+}

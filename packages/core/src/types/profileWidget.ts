@@ -100,6 +100,10 @@ export interface ApplicationIdentity {
 
   profile?: {
     username?: string | null;
+
+    /** Shows as a connection on the profile. */
+    connection_visible?: boolean;
+
     metadata?: string | null;
 
     data?: {

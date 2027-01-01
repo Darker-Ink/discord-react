@@ -1,8 +1,8 @@
 import { intl, t } from '@discord/i18n';
-import { CircleErrorIcon, Stack, Switch, Text } from 'discord-mana';
+import { Stack, Switch } from 'discord-mana';
 import { changeHardwareAcceleration } from '@/features/settings/pages/system/lib/changeHardwareAcceleration';
 import { useSystemSetting } from '@/features/settings/pages/system/lib/systemSettings';
-import styles from './HardwareAcceleration.module.css';
+import { NoteBlock } from '@/shared/components/NoteBlock';
 
 export const HardwareAcceleration = () => {
   const isOn = useSystemSetting('usesHardwareAcceleration');
@@ -16,15 +16,7 @@ export const HardwareAcceleration = () => {
         onChange={(next) => void changeHardwareAcceleration.open({ isOn: next })}
       />
 
-      {!isOn && (
-        <div className={styles.warning}>
-          <CircleErrorIcon className={styles.icon} color="currentColor" />
-
-          <Text variant="body-sm/medium" color="text-default" className={styles.text}>
-            {intl.string(t.HARDWARE_ACCELERATION_DISABLED_NOTICE)}
-          </Text>
-        </div>
-      )}
+      {!isOn && <NoteBlock look="warning">{intl.string(t.HARDWARE_ACCELERATION_DISABLED_NOTICE)}</NoteBlock>}
     </Stack>
   );
 };

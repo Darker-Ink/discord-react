@@ -1,0 +1,27 @@
+.server {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-normal);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon {
+  margin-inline-end: 8px;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.error {
+  display: flex;
+  justify-content: center;
+}

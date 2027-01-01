@@ -60,6 +60,8 @@
   --illo-yellow-70-hsl: 30.137 calc(var(--saturation-factor, 1) * 100%) 42.941%;
   --platform-gold: hsl(var(--platform-gold-hsl)/1);
   --platform-gold-hsl: 45.652 calc(var(--saturation-factor, 1) * 100%) 54.902%;
+  --platform-twitter: hsl(var(--platform-twitter-hsl)/1);
+  --platform-twitter-hsl: 202.817 calc(var(--saturation-factor, 1) * 89.121%) 53.137%;
   --premium-tier-2-pink: hsl(var(--premium-tier-2-pink-hsl)/1);
   --premium-tier-2-pink-hsl: 342 calc(var(--saturation-factor, 1) * 57.971%) 72.941%;
   --premium-tier-2-pink-for-gradients: hsl(var(--premium-tier-2-pink-for-gradients-hsl)/1);

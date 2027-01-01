@@ -41,17 +41,3 @@ export const phoneVerified = defineAlert(() => ({
   subtitle: intl.string(t.PHONE_THEN_EMAIL_INTERSTITIAL_BODY),
   buttonText: intl.string(t.PHONE_THEN_EMAIL_INTERSTITIAL_CONFIRM),
 }));
-
-interface DeauthorizeProps {
-  /** Of the authorization, not the app. */
-  tokenId: string;
-
-  applicationName: string;
-}
-
-export const deauthorizeAppConfirm = defineConfirm(({ tokenId, applicationName }: DeauthorizeProps) => ({
-  title: intl.string(t.DEAUTHORIZE_APP),
-  subtitle: intl.formatToPlainString(t.DELETE_APP_CONFIRM_MSG_V2, { applicationName }),
-  confirmText: intl.string(t.DEAUTHORIZE),
-  onConfirm: () => client.applications.deauthorize(tokenId),
-}));

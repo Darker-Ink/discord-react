@@ -4,11 +4,23 @@ import { chunk } from '@core/lib';
 import type { User } from '@core/types';
 import type { ActionContext } from './context';
 
+export type Application = APIApplication & {
+  /** The app of the company that it belongs to. */
+  parent_id?: string | null;
+
+  /** Where a game or its company connects its accounts with Discord. */
+  connection_entrypoint_url?: string | null;
+};
+
 /** Access that the user gave an app. */
 export interface AppAuthorization {
   id: string;
   scopes: string[];
-  application: APIApplication;
+
+  /** What the app has to tell people: 1 is seeing the IP address, 2 is showing ads. */
+  disclosures?: number[];
+
+  application: Application;
 }
 
 /** What the link of an app asks for. */

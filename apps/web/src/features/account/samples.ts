@@ -148,7 +148,13 @@ export const samples: ModalSamples = {
     'Reconnect for persistent codes': () =>
       accountModals.reconnectForPersistentCodes.open({ isEnabled: true, onConfirm: noop }),
 
-    'Deauthorize app': () => accountModals.deauthorizeApp.open({ tokenId: '1', applicationName: 'Rythm' }),
+    'Deauthorize app': () =>
+      accountModals.deauthorizeApp.open({
+        application: { id: '1', name: 'Rythm' },
+        scopes: [],
+        onConfirm: () => client.applications.deauthorize('1'),
+      }),
+
     'Claim account': () => accountModals.claimAccount.open(),
 
     ...toolSamples,
