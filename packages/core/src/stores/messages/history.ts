@@ -13,9 +13,6 @@ const MAX_CACHED = 150;
 
 const MAX_EPHEMERAL = 50;
 
-/** How many are put back at once. As many as a request gives. */
-const PAGE_SIZE = 50;
-
 /** The part of a channel's messages that's loaded, without gaps. */
 export interface History {
   /** The ones to show, oldest first. Ones that are still sending are at the end. */
@@ -166,8 +163,13 @@ export const addLoaded = (history: History, loaded: Loaded): History => ({
   arrived: [],
 });
 
-/** Shows messages that are already here. Undefined when they have to be requested. */
-export const showLoaded = (history: History, position: HistoryPosition, messageId?: string): History | undefined => {
+/** Shows messages that are already here, `limit` at once. Undefined when they have to be requested. */
+export const showLoaded = (
+  history: History,
+  position: HistoryPosition,
+  limit: number,
+  messageId?: string,
+): History | undefined => {
   const { older, newer, isLoaded, isStartLoaded, isEndLoaded } = history;
 
   if (!isLoaded) {
@@ -179,10 +181,10 @@ export const showLoaded = (history: History, position: HistoryPosition, messageI
   /** Shows a part of everything that's loaded. */
   const showPart = (start: number) => {
     const all = [...older, ...sent, ...newer];
-    const from = Math.max(0, Math.min(start, all.length - PAGE_SIZE));
-    const next = { ...history, older: all.slice(0, from), newer: all.slice(from + PAGE_SIZE) };
+    const from = Math.max(0, Math.min(start, all.length - limit));
+    const next = { ...history, older: all.slice(0, from), newer: all.slice(from + limit) };
 
-    return arrange(next, all.slice(from, from + PAGE_SIZE));
+    return arrange(next, all.slice(from, from + limit));
   };
 
   switch (position) {
@@ -195,12 +197,12 @@ export const showLoaded = (history: History, position: HistoryPosition, messageI
 
     case 'before':
       return older.length > 0 && messageId === sent.at(0)?.id
-        ? arrange({ ...history, older: older.slice(0, -PAGE_SIZE) }, [...older.slice(-PAGE_SIZE), ...sent])
+        ? arrange({ ...history, older: older.slice(0, -limit) }, [...older.slice(-limit), ...sent])
         : undefined;
 
     case 'after':
       return newer.length > 0 && messageId === sent.at(-1)?.id
-        ? arrange({ ...history, newer: newer.slice(PAGE_SIZE) }, [...sent, ...newer.slice(0, PAGE_SIZE)])
+        ? arrange({ ...history, newer: newer.slice(limit) }, [...sent, ...newer.slice(0, limit)])
         : undefined;
 
     case 'around': {
@@ -216,7 +218,7 @@ export const showLoaded = (history: History, position: HistoryPosition, messageI
         return undefined;
       }
 
-      return showPart(index === -1 ? Infinity : index - PAGE_SIZE / 2);
+      return showPart(index === -1 ? Infinity : index - Math.floor(limit / 2));
     }
   }
 };

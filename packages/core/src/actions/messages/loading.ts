@@ -5,16 +5,16 @@ import { compareSnowflakes, hasExpiredMedia } from '@core/lib';
 import { EMPTY_HISTORY, showLoaded } from '@core/stores';
 import type { Message } from '@core/types';
 
-const PAGE_SIZE = 50;
-
-/** How many are on each side of a message in the middle, when neither side is at its end. */
-const HALF_PAGE = PAGE_SIZE / 2 - 1;
+const DEFAULT_PAGE_SIZE = 50;
 
 /** These are added to what's shown, the others replace it. */
 const isPage = (position: HistoryPosition) => position === 'before' || position === 'after';
 
-const hasMore = (messages: Message[], position: HistoryPosition, messageId = '0') => {
-  const isFull = messages.length === PAGE_SIZE;
+const hasMore = (messages: Message[], position: HistoryPosition, limit: number, messageId = '0') => {
+  const isFull = messages.length === limit;
+
+  // How many are on each side of a message in the middle, when neither side is at its end.
+  const half = Math.floor(limit / 2) - 1;
 
   switch (position) {
     case 'latest':
@@ -30,8 +30,8 @@ const hasMore = (messages: Message[], position: HistoryPosition, messageId = '0'
     // The message in the middle may be deleted.
     case 'around':
       return {
-        hasMoreBefore: messages.filter(({ id }) => compareSnowflakes(id, messageId) < 0).length >= HALF_PAGE,
-        hasMoreAfter: messages.filter(({ id }) => compareSnowflakes(id, messageId) > 0).length >= HALF_PAGE,
+        hasMoreBefore: messages.filter(({ id }) => compareSnowflakes(id, messageId) < 0).length >= half,
+        hasMoreAfter: messages.filter(({ id }) => compareSnowflakes(id, messageId) > 0).length >= half,
       };
   }
 };
@@ -75,7 +75,7 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
     }
   });
 
-  const request = async (channelId: string, position: HistoryPosition, messageId?: string) => {
+  const request = async (channelId: string, position: HistoryPosition, limit: number, messageId?: string) => {
     const id = Symbol(channelId);
     const isCurrent = () => requests.get(channelId) === id;
 
@@ -84,7 +84,7 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
 
     try {
       const messages = await rest.get<Message[]>(Routes.messages.all(channelId), {
-        query: { limit: PAGE_SIZE, ...(position !== 'latest' && { [position]: messageId }) },
+        query: { limit, ...(position !== 'latest' && { [position]: messageId }) },
       });
 
       if (!isCurrent()) {
@@ -93,9 +93,14 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
 
       if (!canContinue(channelId, position, messageId)) {
         // Something else is at that end now, so there would be a gap.
-        dispatcher.dispatch('MESSAGES_SHOW_LOADED', { channelId, position, messageId: getEdge(channelId, position) });
+        dispatcher.dispatch('MESSAGES_SHOW_LOADED', {
+          channelId,
+          position,
+          limit,
+          messageId: getEdge(channelId, position),
+        });
       } else {
-        const more = hasMore(messages, position, messageId);
+        const more = hasMore(messages, position, limit, messageId);
         const isNewest = messages.at(0)?.id === stores.readStates.getState().readStates.get(channelId)?.latestId;
 
         dispatcher.dispatch('MESSAGES_LOADED', {
@@ -116,22 +121,26 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
   return {
     /**
      * Shows a page of messages, without a request when they were loaded before. `messageId` is where to continue from,
-     * or what to go to with `around`. It isn't used for the latest messages.
+     * or what to go to with `around`. It isn't used for the latest messages. `limit` is how many a page has, 100 at most.
      */
-    load: async (channelId: string, position: HistoryPosition, messageId?: string) => {
+    load: async (
+      channelId: string,
+      position: HistoryPosition,
+      { messageId, limit = DEFAULT_PAGE_SIZE }: { messageId?: string; limit?: number } = {},
+    ) => {
       const history = getHistory(channelId);
 
       if (history.isLoading && isPage(position)) {
         return;
       }
 
-      const shown = showLoaded(history, position, messageId);
+      const shown = showLoaded(history, position, limit, messageId);
 
       if (!shown) {
-        await request(channelId, position, messageId);
+        await request(channelId, position, limit, messageId);
       } else if (shown !== history || history.isLoading) {
         requests.delete(channelId);
-        dispatcher.dispatch('MESSAGES_SHOW_LOADED', { channelId, position, messageId });
+        dispatcher.dispatch('MESSAGES_SHOW_LOADED', { channelId, position, limit, messageId });
       }
     },
 

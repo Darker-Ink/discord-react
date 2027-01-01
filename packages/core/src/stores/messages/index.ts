@@ -153,9 +153,9 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
         return updateHistory(state, channelId, (history) => addLoaded(history, { ...loaded, messages }));
       },
 
-      MESSAGES_SHOW_LOADED: (state, { channelId, position, messageId }) => {
+      MESSAGES_SHOW_LOADED: (state, { channelId, position, limit, messageId }) => {
         return updateKnown(state, channelId, (history) => ({
-          ...(showLoaded(history, position, messageId) ?? history),
+          ...(showLoaded(history, position, limit, messageId) ?? history),
           isLoading: false,
         }));
       },

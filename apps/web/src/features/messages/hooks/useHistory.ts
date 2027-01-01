@@ -1,5 +1,6 @@
 import { EMPTY_HISTORY, type History, type HistoryPosition } from '@discord/core';
 import { useMemo } from 'react';
+import { getPageSize } from '@/features/messages/lib/getPageSize';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 
@@ -12,7 +13,7 @@ const createLoader = (channelId: string) => {
 
   const load = (position: HistoryPosition, messageId?: string) => {
     last = { position, messageId };
-    void client.messages.load(channelId, position, messageId);
+    void client.messages.load(channelId, position, { messageId, limit: getPageSize(position) });
   };
 
   const canContinue = ({ isLoaded, isLoading, hasFailed }: History) => isLoaded && !isLoading && !hasFailed;
