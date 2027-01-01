@@ -14,6 +14,7 @@ import {
 import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
+import { useDefaultChannel } from '@/shared/hooks/useDefaultChannel';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './RelatedEmojiField.module.css';
 
@@ -36,7 +37,7 @@ const openOnce = (event: MouseEvent<HTMLElement>, open: PopoutTriggerProps['onCl
 /** The emoji that a sticker or sound is found by. */
 export const RelatedEmojiField = ({ value, onChange, isRequired, errorMessage, guildId }: RelatedEmojiFieldProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
-  const picker = useEmojiPicker();
+  const picker = useEmojiPicker(useDefaultChannel(guildId));
 
   return (
     <Field

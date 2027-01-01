@@ -12,6 +12,7 @@ import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { errorMessage } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';
+import { useDefaultChannel } from '@/shared/hooks/useDefaultChannel';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './RoleIconModal.module.css';
 import { RoleIconUpload } from './RoleIconUpload';
@@ -37,7 +38,7 @@ const toRoleIcon = async ({ id, name }: EmojiPickerSelectedEmoji): Promise<RoleI
 
 /** Picks the icon next to the names of a role's members: an image or an emoji. */
 export const RoleIconModal = ({ guildId, onSelect, transitionState, onClose }: RoleIconModalProps) => {
-  const picker = useEmojiPicker();
+  const picker = useEmojiPicker(useDefaultChannel(guildId));
 
   const select = (icon: RoleIcon) => {
     onSelect(icon);

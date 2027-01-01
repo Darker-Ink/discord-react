@@ -3,6 +3,7 @@ import { CircleXIcon, Clickable, Emoji, EmojiButton, EmojiIntention } from 'disc
 import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { OnboardingAnswer } from '@/features/server-settings/lib/onboarding';
+import { useDefaultChannel } from '@/shared/hooks/useDefaultChannel';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './AnswerEmojiButton.module.css';
 
@@ -15,7 +16,7 @@ interface AnswerEmojiButtonProps {
 /** A small box that opens the emoji picker. Once there's an emoji, it can be removed from the corner. */
 export const AnswerEmojiButton = ({ emoji, onChange, guildId }: AnswerEmojiButtonProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
-  const picker = useEmojiPicker();
+  const picker = useEmojiPicker(useDefaultChannel(guildId));
 
   return (
     <div ref={boxRef} className={styles.box}>

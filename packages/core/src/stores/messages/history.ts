@@ -77,10 +77,26 @@ const merge = (...parts: Message[][]) => {
   return sortById([...new Map(parts.flat().map((message) => [message.id, message])).values()]);
 };
 
+/** Newer ones than all others are the usual case, so it looks from the end. */
+const insertById = (messages: Message[], message: Message) => {
+  const index = messages.findLastIndex(({ id }) => !isNewer(id, message.id));
+
+  const known = messages[index];
+
+  return known?.id === message.id
+    ? messages.with(index, keepLobbyMember(message, known))
+    : messages.toSpliced(index + 1, 0, message);
+};
+
+/** What failed stays where it was written. Ones that are on their way are always the newest. */
+const addBack = (messages: Message[], unsent: Message) => {
+  return unsent.sendState === 'failed' ? insertById(messages, unsent) : [...messages, unsent];
+};
+
 /** Puts messages that were sent and ones that weren't back together. Also says whether there's more to show. */
 const arrange = (history: History, sent: Message[]): History => ({
   ...history,
-  messages: [...sent, ...history.messages.filter(isUnsent)],
+  messages: history.messages.filter(isUnsent).reduce(addBack, sent),
   hasMoreBefore: history.older.length > 0 || !history.isStartLoaded,
   hasMoreAfter: history.newer.length > 0 || !history.isEndLoaded,
 });
@@ -237,17 +253,6 @@ const isSentCopy = (sent: Message) => (message: Message) => {
     String(message.nonce) === String(sent.nonce) &&
     senderIds.includes(message.author.id)
   );
-};
-
-/** Newer ones than all others are the usual case, so it looks from the end. */
-const insertById = (messages: Message[], message: Message) => {
-  const index = messages.findLastIndex(({ id }) => !isNewer(id, message.id));
-
-  const known = messages[index];
-
-  return known?.id === message.id
-    ? messages.with(index, keepLobbyMember(message, known))
-    : messages.toSpliced(index + 1, 0, message);
 };
 
 export const addUnsent = (history: History, message: Message): History => ({

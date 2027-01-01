@@ -1,4 +1,4 @@
-import { ChannelType, isTextBased, isVocal, NewMemberActionType, Permissions } from '@discord/core';
+import { ChannelType, NewMemberActionType, Permissions } from '@discord/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { BOOSTS_PAGE, BoostsScreen } from '@/features/boosts';
@@ -19,6 +19,7 @@ import {
 } from '@/features/onboarding';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { useDefaultChannel } from '@/shared/hooks/useDefaultChannel';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -32,11 +33,10 @@ import { useLeaveRemovedGuild } from './useLeaveRemovedGuild';
 /** The channel to open when the address only has the server. */
 const useFirstChannel = (guildId: string | null) => {
   const channels = useChannelGroups(guildId).flatMap((group) => group.channels);
+  const defaultChannel = useDefaultChannel(guildId);
   const lastId = getLastChannel(guildId);
 
-  return (
-    channels.find(({ id }) => id === lastId) ?? channels.find((channel) => isTextBased(channel) && !isVocal(channel))
-  );
+  return channels.find(({ id }) => id === lastId) ?? defaultChannel;
 };
 
 /** What's next to the channel list. */
