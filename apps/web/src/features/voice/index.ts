@@ -1,7 +1,12 @@
+export { AudioMenu } from './components/AudioMenu';
+export { CameraMenu } from './components/CameraMenu';
 export { InputMenu } from './components/InputMenu';
 export { OutputMenu } from './components/OutputMenu';
 export { VoicePanel } from './components/VoicePanel';
+export { useCamera } from './hooks/useCamera';
+export { useCanShareVideo } from './hooks/useCanShareVideo';
 export { useDevices } from './hooks/useDevices';
 export { useOwnAudio } from './hooks/useOwnAudio';
+export { canUseSoundboard } from './lib/canUseSoundboard';
 export { toggleDeafen, toggleMute } from './lib/ownAudio';
 export { voiceModals } from './modals';

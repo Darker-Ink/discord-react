@@ -1,21 +1,13 @@
-import { ChannelType, type Channel } from '@discord/core';
-import { intl, t } from '@discord/i18n';
+import type { Channel } from '@discord/core';
 import { Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { useLocation } from 'wouter';
-import { useDevices } from '@/features/voice/hooks/useDevices';
-import { useVideoLimit } from '@/features/voice/hooks/useVideoLimit';
-import { voiceModals } from '@/features/voice/modals';
+import { useCamera } from '@/features/voice/hooks/useCamera';
 import { useToggleIcon } from '@/shared/hooks/useAnimatedIcon';
-import { useClientStore } from '@/shared/hooks/useClientStore';
-import { client } from '@/shared/lib/client';
 import { CAMERA } from '@/shared/lib/iconAnimations';
 import { getChannelPath } from '@/shared/lib/routes';
 import { CameraMenu } from './CameraMenu';
 import { PanelAction } from './PanelAction';
-
-/** Stages of this size can't have more with a better boost level. */
-const MAX_STAGE_LIMIT = 300;
 
 interface CameraButtonProps {
   channel: Channel;
@@ -28,44 +20,13 @@ interface CameraButtonProps {
 export const CameraButton = ({ channel, canShare }: CameraButtonProps) => {
   const buttonRef = useRef<HTMLElement>(null);
   const [, navigate] = useLocation();
-  const isOn = useClientStore('ownVoice', ({ selfVideo }) => selfVideo);
-  const { selected } = useDevices('camera');
-  const { limit, isReached } = useVideoLimit(channel);
+  const { isOn, isUnavailable, isDisabled, label, toggle } = useCamera(channel, canShare);
   const { icon, hoverProps } = useToggleIcon(CAMERA, isOn);
-  const isUnavailable = selected.isDisabled ?? false;
 
-  const getLabel = () => {
-    if (isReached && !isOn) {
-      if (channel.type === ChannelType.GuildStageVoice) {
-        return intl.string(
-          limit >= MAX_STAGE_LIMIT ? t.CAMERA_DISABLED_STAGE_LIMIT_REACHED_MAX : t.CAMERA_DISABLED_STAGE_LIMIT_REACHED,
-        );
-      }
+  const handleClick = () => {
+    toggle();
 
-      return intl.formatToPlainString(t.CAMERA_DISABLED_LIMIT_REACHED, { limit });
-    }
-
-    if (!canShare) {
-      return intl.string(t.ACTIVITY_PANEL_GO_LIVE_TOOLTIP_NO_PERMISSION_IN_VOICE);
-    }
-
-    if (isUnavailable) {
-      return intl.string(t.CAMERA_UNAVAILABLE);
-    }
-
-    return intl.string(isOn ? t.CAMERA_OFF : t.CAMERA_ON);
-  };
-
-  const toggle = () => {
-    if (isUnavailable) {
-      void voiceModals.cameraUnavailable.open();
-
-      return;
-    }
-
-    client.voice.setSelfVideo(!isOn);
-
-    if (!isOn) {
+    if (!isOn && !isUnavailable) {
       navigate(getChannelPath(channel.guild_id, channel.id));
     }
   };
@@ -81,12 +42,12 @@ export const CameraButton = ({ channel, canShare }: CameraButtonProps) => {
       {({ onClick: openMenu }) => (
         <PanelAction
           innerRef={buttonRef}
-          label={getLabel()}
+          label={label}
           isActive={isOn}
           isUnavailable={isUnavailable}
-          isDisabled={!isOn && (!canShare || isReached)}
+          isDisabled={isDisabled}
           aria-pressed={isOn}
-          onClick={toggle}
+          onClick={handleClick}
           onContextMenu={isUnavailable ? undefined : openMenu}
           {...hoverProps}
         >
