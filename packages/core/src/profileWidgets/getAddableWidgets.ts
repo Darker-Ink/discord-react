@@ -1,7 +1,7 @@
 import { MAX_WIDGET_GAMES, ProfileWidgetType, type GameWidgetType } from '@core/constants';
 import type { WidgetConfigsState } from '@core/stores';
 import type { ApplicationWidgetConfig, ProfileWidget } from '@core/types';
-import { getWidgetKey } from './readWidgets';
+import { getProfileWidgetKey } from './readWidgets';
 
 const GAME_WIDGETS = Object.keys(MAX_WIDGET_GAMES) as GameWidgetType[];
 
@@ -15,7 +15,7 @@ export const getAddableWidgets = (
   widgets: ProfileWidget[],
   { configs, featured }: WidgetConfigsState,
 ): ProfileWidget[] => {
-  const added = new Set(widgets.map(getWidgetKey));
+  const added = new Set(widgets.map(getProfileWidgetKey));
 
   const ofApplications = (featured.value ?? []).flatMap((id): ProfileWidget[] => {
     const config = configs[id]?.value?.[0];
@@ -25,5 +25,5 @@ export const getAddableWidgets = (
 
   const ofGames = GAME_WIDGETS.map((type): ProfileWidget => ({ data: { type, games: [] } }));
 
-  return [...ofApplications, ...ofGames].filter((widget) => !added.has(getWidgetKey(widget)));
+  return [...ofApplications, ...ofGames].filter((widget) => !added.has(getProfileWidgetKey(widget)));
 };

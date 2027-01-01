@@ -1,7 +1,7 @@
 import { GAME_TAGS, MAX_GAME_TAGS, MAX_PROFILE_WIDGETS, MAX_WIDGET_GAMES, type GameWidgetType } from '@core/constants';
 import { moveItem } from '@core/lib';
 import type { ProfileWidget, WidgetGame } from '@core/types';
-import { getWidgetKey, isGamesWidget, type GamesWidget } from './readWidgets';
+import { getProfileWidgetKey, isGamesWidget, type GamesWidget } from './readWidgets';
 
 // Changes for `profileWidgets.edit`. They all give back the same list when the change can't be made.
 
@@ -29,27 +29,27 @@ const updateGames = (
 };
 
 /** New widgets come first. */
-export const addWidget = (widgets: ProfileWidget[], widget: ProfileWidget): ProfileWidget[] => {
-  const isThere = widgets.some((other) => getWidgetKey(other) === getWidgetKey(widget));
+export const addProfileWidget = (widgets: ProfileWidget[], widget: ProfileWidget): ProfileWidget[] => {
+  const isThere = widgets.some((other) => getProfileWidgetKey(other) === getProfileWidgetKey(widget));
 
   return isThere || widgets.length >= MAX_PROFILE_WIDGETS ? widgets : [widget, ...widgets];
 };
 
-/** `key` is from `getWidgetKey`. */
-export const removeWidget = (widgets: ProfileWidget[], key: string): ProfileWidget[] => {
-  const left = widgets.filter((widget) => getWidgetKey(widget) !== key);
+/** `key` is from `getProfileWidgetKey`. */
+export const removeProfileWidget = (widgets: ProfileWidget[], key: string): ProfileWidget[] => {
+  const left = widgets.filter((widget) => getProfileWidgetKey(widget) !== key);
 
   return left.length === widgets.length ? widgets : left;
 };
 
-export const moveWidget = (widgets: ProfileWidget[], from: number, to: number) => moveItem(widgets, from, to);
+export const moveProfileWidget = (widgets: ProfileWidget[], from: number, to: number) => moveItem(widgets, from, to);
 
 /** Puts a game first in its widget, and makes the widget when it isn't there yet. */
 export const addWidgetGame = (widgets: ProfileWidget[], type: GameWidgetType, game: WidgetGame): ProfileWidget[] => {
   const widget = findWidget(widgets, type);
 
   if (!widget) {
-    return addWidget(widgets, { data: { type, games: [game] } });
+    return addProfileWidget(widgets, { data: { type, games: [game] } });
   }
 
   const { games } = widget.data;

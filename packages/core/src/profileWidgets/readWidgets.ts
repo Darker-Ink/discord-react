@@ -44,6 +44,6 @@ export const readWidgets = (widgets: ProfileWidget[] | null | undefined): Profil
 };
 
 /** There's one of each kind, and one for every app. */
-export const getWidgetKey = ({ data }: ProfileWidget) => {
+export const getProfileWidgetKey = ({ data }: ProfileWidget) => {
   return data.type === ProfileWidgetType.Application ? `${data.type}-${data.application_id}` : data.type;
 };
