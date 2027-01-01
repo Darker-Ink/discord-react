@@ -45,7 +45,7 @@ export interface StreamPayload {
   /** See `voice/streamKey`. */
   stream_key: string;
 
-  region: string;
+  region: string | null;
   viewer_ids: string[];
   paused: boolean;
 }

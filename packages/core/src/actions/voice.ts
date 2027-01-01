@@ -88,8 +88,9 @@ export const createVoiceActions = (
   const acceptOwnVoice = () => {
     const voice = getOwnVoice();
 
-    // Nothing to say from outside of a channel. It could end the call on another device.
-    if (voice.channelId === null) {
+    // Nothing to say from outside of a channel. It could end the call on another device, or join one again that was left
+    // just before.
+    if (voice.channelId === null || sent.channelId === null) {
       sent = voice;
 
       return;

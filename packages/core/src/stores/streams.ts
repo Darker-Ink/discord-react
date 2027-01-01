@@ -49,7 +49,12 @@ const update = (
 ) => ({
   streams: {
     ...streams,
-    [key]: { ...parseStreamKey(key), state: paused ? ('paused' as const) : ('active' as const), region, viewerIds },
+    [key]: {
+      ...parseStreamKey(key),
+      state: paused ? ('paused' as const) : ('active' as const),
+      region: region ?? '',
+      viewerIds,
+    },
   },
 });
 

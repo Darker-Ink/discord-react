@@ -95,10 +95,12 @@ export const createNegotiator = ({
     for (const [mid, stream] of streams) {
       if (!isWanted(stream)) {
         streams.delete(mid);
+
         peer
           .getTransceivers()
           .find((transceiver) => transceiver.mid === mid)
           ?.stop();
+
         onTrackEnd(stream.userId, stream.kind);
       }
     }
