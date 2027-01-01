@@ -34,6 +34,11 @@ export const createSpeakingStore = createEventStore<SpeakingState>({
       };
     },
 
+    // Nobody says that they went silent once the call is over.
+    RTC_CONNECTION_CHANGE: (state, { streamKey, change }) => {
+      return streamKey === null && change === null ? { voice: {} } : state;
+    },
+
     LOGOUT: () => ({ voice: {}, stream: {} }),
   },
 });

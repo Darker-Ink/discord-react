@@ -11,11 +11,13 @@ import {
   Popout,
   Text,
   UserNameWithEffects,
+  type APIResolvedChannel,
 } from 'discord-mana';
 import { useRef, useState } from 'react';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import { useVoicePresence } from '@/shared/hooks/useVoicePresence';
 import { getDisplayName } from '@/shared/lib/names';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
 import styles from './AccountPanel.module.css';
@@ -27,6 +29,7 @@ const Account = ({ user }: { user: User }) => {
   const [isHovered, setIsHovered] = useState(false);
   const visibleUser = useVisibleUser(user);
   const { status, activities } = useOwnPresence();
+  const { voiceChannel, applicationStream } = useVoicePresence(user.id);
   const getStatusName = useStatusName();
   const name = getDisplayName(user);
 
@@ -75,8 +78,14 @@ const Account = ({ user }: { user: User }) => {
 
               <Text className={styles.details} variant="body-xs/medium" color="none">
                 <div className={styles.status}>
-                  {activities.length > 0 ? (
-                    <ActivityStatus activities={activities} animateEmoji={isHovered} hideTooltip />
+                  {activities.length > 0 || voiceChannel ? (
+                    <ActivityStatus
+                      activities={activities}
+                      applicationStream={applicationStream}
+                      voiceChannel={voiceChannel as APIResolvedChannel | undefined}
+                      animateEmoji={isHovered}
+                      hideTooltip
+                    />
                   ) : (
                     getStatusName(status)
                   )}

@@ -1,7 +1,7 @@
 import type { User } from '@discord/core';
 import { ActivityStatus, getPresenceStatus, StatusTypes, useStatusName, type APIResolvedChannel } from 'discord-mana';
-import { useVoiceChannel } from '@/features/friends/hooks/useVoiceChannel';
 import { usePresence } from '@/shared/hooks/usePresence';
+import { useVoicePresence } from '@/shared/hooks/useVoicePresence';
 import styles from './PersonStatus.module.css';
 
 interface PersonStatusProps {
@@ -14,7 +14,7 @@ interface PersonStatusProps {
 /** What someone is doing, or else whether they're online. */
 export const PersonStatus = ({ user, isHighlighted }: PersonStatusProps) => {
   const presence = usePresence(user.id);
-  const voiceChannel = useVoiceChannel(user.id);
+  const { voiceChannel, applicationStream } = useVoicePresence(user.id);
   const { status } = getPresenceStatus(presence);
   const getStatusName = useStatusName();
   const activities = presence?.activities ?? [];
@@ -28,6 +28,7 @@ export const PersonStatus = ({ user, isHighlighted }: PersonStatusProps) => {
     <ActivityStatus
       user={user}
       activities={activities}
+      applicationStream={applicationStream}
       voiceChannel={voiceChannel as APIResolvedChannel | undefined}
       animateEmoji={isHighlighted}
       textSize="sm"
