@@ -1,13 +1,21 @@
 import { getSortedRoles, Permissions, type Guild, type Member, type Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { MenuCheckboxItem, MenuItem } from 'discord-mana';
+import {
+  DEFAULT_ROLE_COLOR_STRING,
+  getRoleColorString,
+  getRoleColorStrings,
+  MenuCheckboxItem,
+  MenuItem,
+  RoleCircle,
+} from 'discord-mana';
 import { updateMember } from '@/features/moderation';
 import { client } from '@/shared/lib/client';
 
-const getDot = ({ color, colors }: Role) => ({
+const getDot = (role: Role) => ({
   type: 'roleDot' as const,
-  color: color ? `#${color.toString(16).padStart(6, '0')}` : undefined,
-  colors,
+  element: (
+    <RoleCircle color={getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING} colors={getRoleColorStrings(role)} />
+  ),
 });
 
 /** The item with someone's roles, to change them when the user can. Menus read their children, so it's a function. */

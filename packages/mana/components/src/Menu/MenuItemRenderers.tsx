@@ -133,9 +133,8 @@ const LeadingAccessory = ({ accessory, isFocused }: { accessory: MenuLeadingAcce
       );
     case 'guildTag':
       return <div className={styles.guildTagAccessory}>{accessory.element}</div>;
-    default:
-      // Role dots need the app's role colors; they render nothing here.
-      return null;
+    case 'roleDot':
+      return <div className={styles.roleDotAccessory}>{accessory.element}</div>;
   }
 };
 
@@ -347,6 +346,7 @@ export const MenuCheckboxItemRow = ({
   subtext,
   subtextLineClamp,
   leftIcon,
+  leadingAccessory,
   disabled,
   isFocused,
   menuItemProps,
@@ -387,6 +387,7 @@ export const MenuCheckboxItemRow = ({
       data-marquee-active={isFocused}
     >
       {leftIcon != null && renderIcon(leftIcon, styles.iconContainerLeft)}
+      {leadingAccessory != null && <LeadingAccessory accessory={leadingAccessory} isFocused={isFocused} />}
       <div className={styles.label}>
         {resolveLabel(voidLabel ?? label, { isFocused, disabled })}
         {subtext != null && <Subtext lineClamp={subtextLineClamp}>{subtext}</Subtext>}

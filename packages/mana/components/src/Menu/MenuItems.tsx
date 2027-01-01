@@ -28,7 +28,8 @@ export type MenuLeadingAccessory =
   | { type: 'emoji'; emojiId?: string; src?: string; animated?: boolean }
   | { type: 'image'; src: string }
   | { type: 'avatar'; src: string }
-  | { type: 'roleDot'; variant?: 'dot' | 'circle'; color?: string; colors?: unknown }
+  // Role dots come from the messages package, so they're passed in.
+  | { type: 'roleDot'; element: ReactNode }
   | { type: 'status'; status: string }
   | { type: 'guildTag'; element: ReactNode };
 
