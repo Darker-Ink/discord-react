@@ -1,9 +1,13 @@
 import { Field, ImagePlusIcon, LottieAnimation } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
+import { StickerImage, type StickerImageProps } from './StickerImage';
 import styles from './StickerPreview.module.css';
 
 interface StickerPreviewProps {
-  /** Without one it shows where the sticker goes. */
+  /** One that's uploaded already. */
+  sticker?: StickerImageProps['sticker'];
+
+  /** A new one. Without any it shows where the sticker goes. */
   url?: string;
 
   isLottie?: boolean;
@@ -11,7 +15,11 @@ interface StickerPreviewProps {
 
 const loadAnimation = async (url: string): Promise<unknown> => (await fetch(url)).json();
 
-const StickerImage = ({ url, isLottie, label }: StickerPreviewProps & { label: string }) => {
+const Picture = ({ sticker, url, isLottie, label }: StickerPreviewProps & { label: string }) => {
+  if (sticker) {
+    return <StickerImage sticker={sticker} size={160} />;
+  }
+
   if (!url) {
     return <ImagePlusIcon size="lg" color="currentColor" aria-label={label} />;
   }
@@ -28,11 +36,11 @@ export const StickerPreview = (props: StickerPreviewProps) => (
   <Field label={intl.string(t.GUILD_STICKER_UPLOAD_PREVIEW_TITLE)}>
     <div className={styles.preview}>
       <div className={styles.dark}>
-        <StickerImage {...props} label={intl.string(t.GUILD_STICKER_PREVIEW_IMG_ALT_DARK)} />
+        <Picture {...props} label={intl.string(t.GUILD_STICKER_PREVIEW_IMG_ALT_DARK)} />
       </div>
 
       <div className={styles.light}>
-        <StickerImage {...props} label={intl.string(t.GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT)} />
+        <Picture {...props} label={intl.string(t.GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT)} />
       </div>
     </div>
   </Field>

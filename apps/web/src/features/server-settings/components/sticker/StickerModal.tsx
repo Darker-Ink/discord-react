@@ -50,14 +50,6 @@ const getExtension = ({ format_type }: StickerFile) => {
   return format_type === StickerFormatType.APNG ? 'png' : 'webp';
 };
 
-const getStickerUrl = (sticker: StickerFile) => {
-  if (sticker.format_type === StickerFormatType.Lottie) {
-    return `https://discord.com/stickers/${sticker.id}.json`;
-  }
-
-  return `https://media.discordapp.net/stickers/${sticker.id}.${getExtension(sticker)}?size=320`;
-};
-
 /** A sticker's tag is the id of a custom emoji, or a standard emoji. */
 const getEmoji = (tag: string, guilds: EmojiPickerGuild[]): RelatedEmoji | null => {
   if (!/^\d+$/.test(tag)) {
@@ -120,10 +112,7 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
       canSubmit={canSubmit}
     >
       <Stack gap={24}>
-        <StickerPreview
-          url={sticker ? getStickerUrl(sticker) : fileUrl}
-          isLottie={sticker ? sticker.format_type === StickerFormatType.Lottie : !!file && isLottieFile(file)}
-        />
+        <StickerPreview sticker={sticker} url={fileUrl} isLottie={!!file && isLottieFile(file)} />
 
         {sticker ? (
           <TextInput

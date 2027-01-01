@@ -133,7 +133,7 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
       cancelText={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_CANCEL)}
       canSubmit={!!selectedGuildId && name.length >= MinLength.SoundName && hasSound}
     >
-      <Stack gap={16}>
+      <Stack gap={24}>
         {error && <InlineNotice type="critical" role="alert" message={error} />}
 
         {servers && (

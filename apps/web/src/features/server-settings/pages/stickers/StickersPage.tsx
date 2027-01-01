@@ -10,40 +10,39 @@ import styles from './StickersPage.module.css';
 
 const UPLOAD_ARTICLE = '4403089981975';
 
-const StickerLevels = () => {
+const UploadHelp = () => (
+  <Stack gap={8}>
+    <Text variant="body-md/medium">{intl.string(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_HEADING)}</Text>
+
+    <Text variant="body-sm/normal">
+      {intl.format(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_INSTRUCTIONS, { fileSize: formatStickerLimit() })}
+    </Text>
+
+    <Text variant="body-sm/normal">
+      {intl.format(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_HELP, { articleUrl: helpArticle(UPLOAD_ARTICLE) })}
+    </Text>
+  </Stack>
+);
+
+export const StickersPage = () => {
   const guild = useOpenGuild();
   const stickers = useServerStickers(guild);
 
-  return stickers ? (
-    <Stack gap={24}>
-      {getStickerLevels(guild, stickers).map((level) => (
-        <StickerLevelCard key={level.level} guild={guild} level={level} />
-      ))}
+  return (
+    <Stack gap={16}>
+      <Heading variant="heading-lg/semibold">{intl.string(t.GUILD_SETTINGS_STICKERS)}</Heading>
+      {stickers && <UploadHelp />}
+      <Divider className={styles.divider} />
+
+      {stickers ? (
+        <Stack gap={24}>
+          {getStickerLevels(guild, stickers).map((level) => (
+            <StickerLevelCard key={level.level} guild={guild} level={level} />
+          ))}
+        </Stack>
+      ) : (
+        <Spinner />
+      )}
     </Stack>
-  ) : (
-    <Spinner />
   );
 };
-
-export const StickersPage = () => (
-  <Stack gap={16}>
-    <Heading variant="heading-lg/semibold">{intl.string(t.GUILD_SETTINGS_STICKERS)}</Heading>
-
-    <Stack gap={8}>
-      <Text variant="body-md/medium">{intl.string(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_HEADING)}</Text>
-
-      <Text variant="body-sm/normal">
-        {intl.format(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_INSTRUCTIONS, {
-          fileSize: formatStickerLimit(),
-        })}
-      </Text>
-
-      <Text variant="body-sm/normal">
-        {intl.format(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_HELP, { articleUrl: helpArticle(UPLOAD_ARTICLE) })}
-      </Text>
-    </Stack>
-
-    <Divider className={styles.divider} />
-    <StickerLevels />
-  </Stack>
-);

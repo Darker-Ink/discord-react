@@ -47,7 +47,15 @@ export const InviteRoles = ({ guildId, roles }: { guildId: string; roles: Role[]
   return (
     first && (
       <div className={styles.roles}>
-        <RolePill role={first} guildId={guildId} className={styles.first} />
+        <RolePill
+          role={first}
+          guildId={guildId}
+          className={styles.first}
+          style={{
+            backgroundColor: `color-mix(in srgb, ${getRoleColorString(first) ?? 'var(--primary-300)'} 15.3%, transparent)`,
+          }}
+          textVariant="body-xs/medium"
+        />
 
         {others.length > 0 && (
           <Clickable className={styles.others} onClick={openContextMenu}>

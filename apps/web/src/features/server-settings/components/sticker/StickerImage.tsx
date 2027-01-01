@@ -12,8 +12,8 @@ const loadAnimation = async (stickerId: string): Promise<unknown> => {
   return response.json();
 };
 
-interface StickerImageProps {
-  sticker: Sticker;
+export interface StickerImageProps {
+  sticker: Pick<Sticker, 'id' | 'name' | 'description' | 'format_type'>;
 
   /** In pixels. */
   size: number;

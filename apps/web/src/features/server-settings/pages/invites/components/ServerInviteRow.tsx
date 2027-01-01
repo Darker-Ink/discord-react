@@ -16,7 +16,7 @@ import { useNow } from '@/shared/hooks/useNow';
 import { client } from '@/shared/lib/client';
 import { getChannelLabel } from '@/shared/lib/channels';
 import { formatCountdown } from '@/shared/lib/formatDuration';
-import { getUserTag } from '@/shared/lib/names';
+import { getDisplayName } from '@/shared/lib/names';
 import { InviteRoles } from './InviteRoles';
 import columns from './InviteColumns.module.css';
 import styles from './ServerInviteRow.module.css';
@@ -46,7 +46,7 @@ const InviteAuthor = ({ invite: { inviter, channel } }: { invite: ManagedInvite 
       )}
 
       <div className={styles.names}>
-        {inviter && <div className={styles.cut}>{getUserTag(inviter)}</div>}
+        {inviter && <div className={styles.cut}>{getDisplayName(inviter)}</div>}
 
         {channel && (
           <Text variant="body-xs/normal" color="text-default" className={styles.cut}>

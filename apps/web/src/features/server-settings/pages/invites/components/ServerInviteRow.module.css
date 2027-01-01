@@ -1,6 +1,8 @@
 .row {
   display: flex;
+  gap: 20px;
   height: 62px;
+  padding-inline-end: 10px;
   color: var(--text-default);
   box-shadow: 0 1px var(--border-subtle);
 }
