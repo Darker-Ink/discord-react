@@ -1,5 +1,15 @@
 .controls {
+  position: relative;
   display: flex;
   gap: 12px;
   align-items: center;
+  justify-content: center;
+}
+
+.prompts {
+  position: absolute;
+  bottom: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }

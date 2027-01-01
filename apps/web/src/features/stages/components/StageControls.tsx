@@ -17,6 +17,7 @@ import {
   TrayButton,
   useCall,
 } from '@/features/call';
+import { EventPrompts } from '@/features/events';
 import type { Stage } from '@/features/stages/hooks/useStage';
 import { openTopic, run } from '@/features/stages/lib/stageActions';
 import { useStageMusic } from '@/features/stages/lib/stageMusic';
@@ -24,7 +25,7 @@ import { useCanShareVideo, useVideoLimit } from '@/features/voice';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import { LeaveStageButton } from './LeaveStageButton';
-import { PromptCard } from './PromptCard';
+import { StagePrompt } from './StagePrompt';
 import styles from './StageControls.module.css';
 
 interface StageControlsProps {
@@ -99,7 +100,7 @@ export const StageControls = ({ channel, stage, isStarting }: StageControlsProps
   const { focusedId } = useCall(id);
   const isSpeaker = stage.ownState === 'speaker';
   const canBeSeen = isSpeaker && limit > 0;
-  const hasPrompt = stage.isModerator && !stage.isLive && focusedId === null;
+  const canStart = stage.isModerator && !stage.isLive;
 
   if (isStarting) {
     return (
@@ -115,9 +116,10 @@ export const StageControls = ({ channel, stage, isStarting }: StageControlsProps
 
   return (
     <div className={styles.column}>
-      {hasPrompt && (
+      {focusedId === null && (
         <div className={styles.prompts}>
-          <PromptCard kind="start" isHighlighted onClick={() => openTopic(channel)} />
+          <EventPrompts channel={channel} isDismissible />
+          {canStart && <StagePrompt kind="start" isHighlighted onClick={() => openTopic(channel)} />}
         </div>
       )}
 

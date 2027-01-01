@@ -24,7 +24,7 @@
 }
 
 :global(.full-motion) .highlighted {
-  animation: stage-prompt-pulse 2s 1s infinite;
+  animation: prompt-pulse 2s 1s infinite;
 }
 
 .card.highlighted:hover {
@@ -42,14 +42,19 @@
 }
 
 .description {
-  margin-top: 1px;
+  margin-top: var(--prompt-gap, 0);
 }
 
-.arrow {
+.note::before {
+  content: '•';
+  margin: 0 8px;
+}
+
+.end {
   margin-inline-start: auto;
 }
 
-@keyframes stage-prompt-pulse {
+@keyframes prompt-pulse {
   70% {
     box-shadow: 0 0 0 10px transparent;
   }

@@ -10,6 +10,8 @@
 }
 
 .content {
+  --prompt-gap: 1px;
+
   position: relative;
   z-index: 1;
 }

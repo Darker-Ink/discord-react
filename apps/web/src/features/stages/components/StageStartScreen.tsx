@@ -2,12 +2,12 @@ import { Permissions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Heading, Text } from 'discord-mana';
 import { CallLights } from '@/features/call';
-import { openCreateEvent } from '@/features/events';
+import { EventPrompts, openCreateEvent } from '@/features/events';
 import { useStage } from '@/features/stages/hooks/useStage';
 import { describeWaiting } from '@/features/stages/lib/describeSpeakers';
 import { openTopic } from '@/features/stages/lib/stageActions';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { PromptCard } from './PromptCard';
+import { StagePrompt } from './StagePrompt';
 import { SpeakerFaces } from '@/shared/components/SpeakerFaces';
 import styles from './StageStartScreen.module.css';
 
@@ -38,9 +38,10 @@ export const StageStartScreen = ({ channel, onContinue }: StageStartScreenProps)
           </Text>
         </div>
 
-        <PromptCard className={styles.card} kind="start" onClick={() => openTopic(channel)} />
-        {canCreateEvent && <PromptCard className={styles.card} kind="plan" onClick={() => openCreateEvent(guildId)} />}
-        <PromptCard className={styles.card} kind="continue" onClick={onContinue} />
+        <EventPrompts channel={channel} className={styles.card} />
+        <StagePrompt className={styles.card} kind="start" onClick={() => openTopic(channel)} />
+        {canCreateEvent && <StagePrompt className={styles.card} kind="plan" onClick={() => openCreateEvent(guildId)} />}
+        <StagePrompt className={styles.card} kind="continue" onClick={onContinue} />
 
         <div className={styles.waiting}>
           {waiting.length > 0 && (

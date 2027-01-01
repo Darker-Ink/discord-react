@@ -24,17 +24,17 @@ export const openCreateEvent = (guildId: string) => {
   }
 };
 
-export const openEventDetails = (event: ScheduledEvent) => {
+const getEventDetails = (event: ScheduledEvent) => {
   const guild = getGuild(event.guild_id);
 
   if (!guild) {
-    return;
+    return null;
   }
 
   const channel = getChannel(event.channel_id);
   const userId = client.stores.currentUser.getState().user?.id ?? '';
 
-  const details = {
+  return {
     ...getEventFormData(guild),
     event,
     channel,
@@ -42,6 +42,24 @@ export const openEventDetails = (event: ScheduledEvent) => {
     canManage: canManageEvent(guild, event, channel, userId),
     canConnect: !channel || canInGuild(guild, Permissions.Connect, channel),
   };
+};
 
-  void eventModals.details.open({ details, occurrenceId: null });
+/** Whether the user can start, change and end it. */
+export const canManage = (event: ScheduledEvent) => getEventDetails(event)?.canManage ?? false;
+
+export const openEventDetails = (event: ScheduledEvent) => {
+  const details = getEventDetails(event);
+
+  if (details) {
+    void eventModals.details.open({ details, occurrenceId: null });
+  }
+};
+
+/** Asks whether to start it. */
+export const openStartEvent = (event: ScheduledEvent) => {
+  const details = getEventDetails(event);
+
+  if (details) {
+    void eventModals.start.open(details);
+  }
 };

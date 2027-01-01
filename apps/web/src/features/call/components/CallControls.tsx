@@ -1,4 +1,5 @@
 import type { Channel } from '@discord/core';
+import { EventPrompts } from '@/features/events';
 import { canUseSoundboard, useCanShareVideo } from '@/features/voice';
 import { CallMoreButton } from './CallMoreButton';
 import { CameraButton } from './CameraButton';
@@ -22,6 +23,10 @@ export const CallControls = ({ channel, isSmall = false }: CallControlsProps) =>
 
   return (
     <div className={styles.controls}>
+      <div className={styles.prompts}>
+        <EventPrompts channel={channel} isDismissible />
+      </div>
+
       <TraySection>
         <MicrophoneButton />
         <CameraButton channel={channel} canShare={canShare} />

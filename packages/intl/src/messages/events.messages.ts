@@ -78,6 +78,7 @@ export default defineMessages({
   GUILD_EVENT_END_PROMPT_TITLE: 'Do you want to also end the event?',
   GUILD_EVENT_EXTERNAL_END_PROMPT_TITLE: 'Are you sure you want to end the event?',
   GUILD_EVENT_IMAGE: 'Cover Image',
+  GUILD_EVENT_INTERESTED: '{count, number} Interested',
   GUILD_EVENT_INTERESTED_COUNT: '{count, plural, one {# person is} other {# people are}} interested',
   GUILD_EVENT_JOIN: 'Join',
   GUILD_EVENT_LOCATION_A11Y_LABEL: 'Event Location',
@@ -112,6 +113,9 @@ export default defineMessages({
   GUILD_EVENT_REMOVE_IMAGE: 'Remove Image',
   GUILD_EVENT_ROLE_TIP:
     'You can give other people permission to create events in **[Server Settings > Roles](onClick)**.',
+  GUILD_EVENT_START_PROMPT: 'Start Event: "{eventName}"',
+  GUILD_EVENT_START_PROMPT_DESCRIPTION: 'Scheduled for {startTime}',
+  GUILD_EVENT_UPCOMING_PROMPT: 'Upcoming Event: "{eventName}"',
   GUILD_SCHEDULED_EVENT_REPEATS: 'Events in series',
   GUILD_SCHEDULED_EVENT_REPEATS_BIWEEKLY: 'Repeats every other {weekday}',
   GUILD_SCHEDULED_EVENT_REPEATS_DAILY: 'Repeats every day',
