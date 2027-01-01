@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Đã đăng {count} ngày trước",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Đã đăng {count} giờ trước",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Đã đăng {count} phút trước",
+  "FORUM_POST_ARIA_LABEL": "Bài đăng {title}, {count, number} tin nhắn",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, người tạo bài đăng",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Bài đăng chứa một tin nhắn bị chặn",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Đã đăng {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Bài đăng chứa một tin nhắn bị bỏ qua",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} tin mới",
+  "FORUM_TAGS": "Tag",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Lọc theo thẻ, {tagName}",
+  "PINNED_POST": "Đã ghim",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, bị ẩn"
+}

@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "โพสต์เมื่อ {count} วันที่แล้ว",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "โพสต์เมื่อ {count} ชั่วโมงที่แล้ว",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "โพสต์เมื่อ {count} นาทีที่แล้ว",
+  "FORUM_POST_ARIA_LABEL": "โพสต์ {title}, {count, number} ข้อความ",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, ผู้เขียนโพสต์",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "โพสต์มีข้อความที่ถูกบล็อก",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "โพสต์เมื่อ {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "โพสต์มีข้อความที่ถูกลบคำขอ",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} รายการใหม่",
+  "FORUM_TAGS": "แท็ก",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "กรองตามแท็ก {tagName}",
+  "PINNED_POST": "ปักหมุดแล้ว",
+  "SPOILER_HIDDEN_A11Y_LABEL": "สปอยล์ ซ่อนแล้ว"
+}

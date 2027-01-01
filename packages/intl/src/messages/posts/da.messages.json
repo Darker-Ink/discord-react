@@ -1,0 +1,14 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Opslået for {count}d siden",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Opslået for {count}t siden",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Opslået for {count}m siden",
+  "FORUM_POST_ARIA_LABEL": "Opslag {title}, {count, plural, one {# besked} other {# beskeder}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, opslagets forfatter",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Opslag indeholder en blokeret besked",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Slog op {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Opslag indeholder en ignoreret besked",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} Nyt",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtrer efter tag, {tagName}",
+  "PINNED_POST": "Fastgjorte",
+  "SPOILER_HIDDEN_A11Y_LABEL": "skjult spoiler"
+}

@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Lagt ut for {count} d siden",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Lagt ut for {count} t siden",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Lagt ut for {count} m siden",
+  "FORUM_POST_ARIA_LABEL": "Innlegg {title}, {count, plural, one {# melding} other {# meldinger}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, forfatter av melding",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Innlegget inneholder en blokkert melding",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Lagt ut {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Innlegget inneholder en ignorert melding",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} ny(e)",
+  "FORUM_TAGS": "Tagger",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtrer etter tagg, {tagName}",
+  "PINNED_POST": "Festet",
+  "SPOILER_HIDDEN_A11Y_LABEL": "røpevarsel, skjult"
+}

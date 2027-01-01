@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Публікація створена {count} д. тому",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Публікація створена {count} г. тому",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Публікація створена {count} хв. тому",
+  "FORUM_POST_ARIA_LABEL": "Публікація «{title}», {count, plural, one {# повідомлення} few {# повідомлення} other { повідомлень}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, автор публікації",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Публікація містить заблоковане повідомлення",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Опубліковано {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Публікація містить проігнороване повідомлення",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} нов.",
+  "FORUM_TAGS": "Теги",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Фільтр по тегу {tagName}",
+  "PINNED_POST": "Закріплено",
+  "SPOILER_HIDDEN_A11Y_LABEL": "спойлер, приховано"
+}

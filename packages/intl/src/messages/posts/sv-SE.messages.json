@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Postades för {count} d sedan",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Postades för {count} h sedan",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Postades för {count} m sedan",
+  "FORUM_POST_ARIA_LABEL": "Posta {title}, {count, plural, one {# meddelande} other {# meddelanden}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, postare",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Posten innehåller ett blockerat meddelande",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Postades {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Posten innehåller ett ignorerat meddelande",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} nya",
+  "FORUM_TAGS": "Taggar",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtrera efter tagg, {tagName}",
+  "PINNED_POST": "Fäst",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, dold"
+}

@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count}d पहले पोस्ट किया गया",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count}h पहले पोस्ट किया गया",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count}m पहले पोस्ट किया गया",
+  "FORUM_POST_ARIA_LABEL": "पोस्ट {title}, {count, plural, one {# मैसेज} other {# कई मैसेज}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, पोस्ट का ऑथर",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "इस पोस्ट में एक ब्लॉक किया गया मैसेज शामिल है",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "{timestamp} पर पोस्ट किया",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "इस पोस्ट में एक इग्नोर किया गया मैसेज शामिल है",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} नया",
+  "FORUM_TAGS": "टैग्स",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "{tagName}, टैग से फ़िल्टर",
+  "PINNED_POST": "पिन किया गया",
+  "SPOILER_HIDDEN_A11Y_LABEL": "स्पॉयलर, हिडन"
+}

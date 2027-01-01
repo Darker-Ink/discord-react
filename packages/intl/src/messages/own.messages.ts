@@ -12,15 +12,19 @@ export default defineMessages({
     'Are you sure you want to delete **{soundName}**? This action cannot be undone.',
   GUILD_STICKER_INVALID_FILE: 'Invalid sticker file',
   BEGINNING_CHANNEL_DESCRIPTION: 'This is the start of the {channelName} channel. $[](topicHook)',
+  BUILD_OVERRIDE_INCOMPATIBLE_CLIENT: '{releaseChannel} client only',
+  BUILD_OVERRIDE_INCOMPATIBLE_TARGETS: 'This build override is only valid for targets: {requestedTargets}',
   BUTTON_LINK_ACTIONS: 'Button Link Actions',
   KEY_BACKSPACE: 'Backspace',
   KEY_ENTER: 'Enter',
   KEY_ESCAPE: 'Esc',
   KEY_SHIFT: 'Shift',
+  OBSCURED_CONTENT: 'Obscured content',
   OPEN_THREAD_BUTTON: 'Open Thread Button',
   USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER: 'Mutual Friends',
 
   // Discord's own client has this only in English too.
+  BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
   RESIZE_SIDEBAR: 'Resize Sidebar',
 
   // Our own settings.

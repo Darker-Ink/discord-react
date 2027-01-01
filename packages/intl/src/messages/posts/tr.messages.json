@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count}g önce paylaşıldı",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count}s önce paylaşıldı",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count}d önce paylaşıldı",
+  "FORUM_POST_ARIA_LABEL": "Paylaş: {title}, {count, number} mesaj",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, gönderi yazarı",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Gönderide engellenmiş bir mesaj var",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Paylaşım zamanı: {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Gönderi yok sayılan bir mesaj içeriyor",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} Yeni",
+  "FORUM_TAGS": "Etiketler",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "{tagName} etiketine göre filtrele",
+  "PINNED_POST": "Sabitlendi",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, gizli"
+}

@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Zveřejněno před {count} d",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Zveřejněno před {count} h",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Zveřejněno před {count} min",
+  "FORUM_POST_ARIA_LABEL": "Příspěvek {title}, {count, plural, one {# zpráva} few {# zprávy} other {# zpráv}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, autor příspěvku",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Příspěvek obsahuje blokovanou zprávu",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Zveřejněno {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Příspěvek obsahuje ignorovanou zprávu",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "Nové: {count}",
+  "FORUM_TAGS": "Tagy",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtrovat podle tagu {tagName}",
+  "PINNED_POST": "Připnuto",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, skrytý"
+}

@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Įkelta prieš {count} d.",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Įkelta prieš {count} val.",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Įkelta prieš {count} min.",
+  "FORUM_POST_ARIA_LABEL": "Įrašas {title}, {count, plural, one {# žinutė} few {# žinutės} other {#žinučių}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, įrašo autorius",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Įraše yra užblokuota žinutė",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Įkelta {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Įraše yra ignoruojama žinutė",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "Naujų: {count}",
+  "FORUM_TAGS": "Žymės",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtruoti pagal žymę {tagName}",
+  "PINNED_POST": "Prisegta",
+  "SPOILER_HIDDEN_A11Y_LABEL": "turinio atskleidimas, paslėpta"
+}

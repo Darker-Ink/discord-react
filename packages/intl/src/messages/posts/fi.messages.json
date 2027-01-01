@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Julkaistu {count} pv sitten",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Julkaistu {count} t sitten",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Julkaistu {count} min sitten",
+  "FORUM_POST_ARIA_LABEL": "Foorumijulkaisu {title}, {count, plural, one {# viesti} other {# viestiä}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, foorumiviestin laatija",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Foorumiviesti sisältää estetyn viestin",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Julkaistu {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Foorumiviesti sisältää ohitetun viestin",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} uutta",
+  "FORUM_TAGS": "Tunnisteet",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Suodata tunnisteen {tagName} mukaan",
+  "PINNED_POST": "Kiinnitetty",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoileri, piilotettu"
+}

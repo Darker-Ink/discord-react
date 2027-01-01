@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Objavljeno prije {count} dana",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Objavljeno prije {count} h",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Objavljeno prije {count} min",
+  "FORUM_POST_ARIA_LABEL": "Post {title}, {count, plural, few {# poruke} other {# poruka}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, autor posta",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Post sadrži blokiranu poruku",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Objavljeno {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Post sadrži ignoriranu poruku",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} novo",
+  "FORUM_TAGS": "Tagovi",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtriraj po tagu, {tagName}",
+  "PINNED_POST": "Prikvačeno",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, skriven"
+}

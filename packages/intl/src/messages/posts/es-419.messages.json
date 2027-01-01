@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Publicado hace {count} d",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Publicado hace {count} h",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Publicado hace {count} min",
+  "FORUM_POST_ARIA_LABEL": "Publicar {title}, {count, plural, one {# mensaje} other {# mensajes}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, autor de la publicación",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "La publicación contiene un mensaje bloqueado",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Publicado el {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "La publicación contiene un mensaje ignorado",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} nuevas",
+  "FORUM_TAGS": "Etiquetas",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtrar por etiqueta, {tagName}",
+  "PINNED_POST": "Fijados",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, oculto"
+}

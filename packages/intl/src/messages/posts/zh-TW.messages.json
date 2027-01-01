@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count} 天前張貼",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count} 小時前張貼",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count} 分鐘前張貼",
+  "FORUM_POST_ARIA_LABEL": "貼文 {title}，{count, number} 則訊息",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "貼文作者：{name}",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "貼文含有被封鎖的訊息",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "已張貼 {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "貼文包含一則被忽略的訊息",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} 則新內容",
+  "FORUM_TAGS": "標籤",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "以標籤 {tagName} 篩選",
+  "PINNED_POST": "已釘選",
+  "SPOILER_HIDDEN_A11Y_LABEL": "爆雷內容，已隱藏"
+}

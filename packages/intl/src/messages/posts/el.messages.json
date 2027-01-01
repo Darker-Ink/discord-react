@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Δημοσιεύτηκε πριν από {count}η",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Δημοσιεύτηκε πριν από {count}ώ",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Δημοσιεύτηκε πριν από {count}λ",
+  "FORUM_POST_ARIA_LABEL": "Δημοσίευση {title}, {count, plural, one {# μήνυμα} other {# μηνύματα}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, δημιουργός δημοσίευσης",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Η δημοσίευση περιέχει ένα μπλοκαρισμένο μήνυμα",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Δημοσιεύτηκε στις {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Η δημοσίευση περιέχει ένα αγνοημένο μήνυμα",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} νέο/νέα",
+  "FORUM_TAGS": "Tag",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Φιλτράρισμα ανά tag, {tagName}",
+  "PINNED_POST": "Καρφιτσωμένη",
+  "SPOILER_HIDDEN_A11Y_LABEL": "σπόιλερ, κρυμμένο"
+}

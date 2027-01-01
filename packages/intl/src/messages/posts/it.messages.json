@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Postato {count}g fa",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Postato {count}h fa",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Postato {count}m fa",
+  "FORUM_POST_ARIA_LABEL": "Post {title}, {count, plural, one {# messaggio} other {# messaggi}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, autore del post",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Il post contiene un messaggio bloccato",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Postato {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Il post contiene un messaggio ignorato",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} novità",
+  "FORUM_TAGS": "Tag",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtra per tag: {tagName}",
+  "PINNED_POST": "Attaccato",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, nascosto"
+}

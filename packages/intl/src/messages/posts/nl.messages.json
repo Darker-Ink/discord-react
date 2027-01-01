@@ -1,0 +1,14 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Gepost: {count}d geleden",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Gepost: {count}u geleden",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Gepost: {count}m geleden",
+  "FORUM_POST_ARIA_LABEL": "Plaats {title}, {count, plural, one {# bericht} other {# berichten}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name}, schrijver van post",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Post bevat een geblokkeerd bericht",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Gepost: {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Post bevat een genegeerd bericht",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} nieuw",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filter op tag, {tagName}",
+  "PINNED_POST": "Vastgepind",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, verborgen"
+}

@@ -1,0 +1,15 @@
+{
+  "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Postat acum {count} z",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Postat acum {count} o",
+  "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Postat acum {count} m",
+  "FORUM_POST_ARIA_LABEL": "Postarea {title}, {count, plural, one {# mesaj} other {# mesaje}}",
+  "FORUM_POST_AUTHOR_A11Y_LABEL": "{name} a scris postarea",
+  "FORUM_POST_BLOCKED_FIRST_MESSAGE": "Postarea conține un mesaj blocat",
+  "FORUM_POST_CREATED_AT_TOOLTIP": "Postat la {timestamp}",
+  "FORUM_POST_IGNORED_FIRST_MESSAGE": "Postarea conține un mesaj ignorat",
+  "FORUM_POST_MESSAGE_COUNT_SHORT": "{count} noi",
+  "FORUM_TAGS": "Tag-uri",
+  "FORUM_TAG_A11Y_FILTER_BY_TAG": "Filtrează după tagul {tagName}",
+  "PINNED_POST": "Fixat",
+  "SPOILER_HIDDEN_A11Y_LABEL": "spoiler, ascuns"
+}

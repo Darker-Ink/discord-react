@@ -1,5 +1,6 @@
 import { intl, t } from '@discord-react/intl';
 import { DEFAULT_MESSAGE_I18N, type MessageI18n } from 'discord-mana';
+import { formatCappedCount } from '@/features/language/lib/formatCappedCount';
 import { slot } from '@/features/language/lib/slot';
 
 const getReactionLabel: MessageI18n['REACTION_LABEL'] = (emojiName, reactions, me, burst) => {
@@ -16,18 +17,10 @@ const getReactionLabel: MessageI18n['REACTION_LABEL'] = (emojiName, reactions, m
     : intl.formatToPlainString(t.REACT_WITH_COUNT_A11Y_LABEL, values);
 };
 
-/** The count can be capped, like "50+" or "100k+". The message needs a number to pick the plural, so the cap goes in after. */
-const getThreadMessageCount: MessageI18n['THREAD_MESSAGE_COUNT'] = (label) => {
-  const count = parseInt(label.replace('k', '000'), 10);
-
-  if (count === 0) {
-    return intl.string(t.SEE_THREAD);
-  }
-
-  const text = intl.formatToPlainString(t.THREAD_MESSAGE_COUNT, { count });
-
-  return label.endsWith('+') ? text.replace(intl.data.formatNumber(count), label) : text;
-};
+const getThreadMessageCount: MessageI18n['THREAD_MESSAGE_COUNT'] = (label) =>
+  label === '0'
+    ? intl.string(t.SEE_THREAD)
+    : formatCappedCount(label, (count) => intl.formatToPlainString(t.THREAD_MESSAGE_COUNT, { count }));
 
 const getFileUploadHint: MessageI18n['FILE_UPLOAD_HINT'] = (minValues, maxValues, types, maxSize) => {
   if (types != null) {
