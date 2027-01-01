@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
 import type { MarkdownRules } from '@discord-mana/markdown/internal';
 import type { CodeHighlightSpan } from './types';
 import type {
@@ -70,6 +70,12 @@ export interface EditorResolvers extends MessageResolvers {
   getApplicationCommands?: () => APIApplicationCommand[] | null | undefined;
   /** The applications the commands belong to, when the `applications` prop is left out. */
   getApplications?: () => APIApplicationCommandApplication[] | null | undefined;
+  /** Who a command's option can be: everybody in the server, also who can't see the channel. */
+  searchOptionUsers?: (query: string) => APIResolvedUser[];
+  searchOptionRoles?: (query: string) => APIResolvedRole[];
+  searchOptionChannels?: (query: string, channelTypes?: number[]) => APIResolvedChannel[];
+  /** The icon next to a channel, like one with a lock. */
+  getChannelIcon?: (channel: APIResolvedChannel) => ComponentType<{ className?: string }> | null | undefined;
   /** An application's icon in the picker (the client uses its bot's avatar first). */
   getApplicationCommandIconURL?: (
     application: APIApplicationCommandApplication,

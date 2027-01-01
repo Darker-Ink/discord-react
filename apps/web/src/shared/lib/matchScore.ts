@@ -1,4 +1,4 @@
-const STARTS_WITH = 7;
+export const MATCH_SCORES = { same: 10, start: 7 } as const;
 
 /** Whether all letters of the query are in the text in the same order, with others between them. */
 const isFuzzyMatch = (text: string, query: string) => {
@@ -19,11 +19,11 @@ export const getMatchScore = (name: string, query: string) => {
   const search = query.toLowerCase();
 
   if (text === search) {
-    return 10;
+    return MATCH_SCORES.same;
   }
 
   if (text.startsWith(search)) {
-    return STARTS_WITH;
+    return MATCH_SCORES.start;
   }
 
   if (text.includes(search)) {
@@ -38,4 +38,4 @@ export const getMatchScore = (name: string, query: string) => {
 };
 
 /** Whether the name starts with what was typed. */
-export const isGoodMatch = (score: number) => score >= STARTS_WITH;
+export const isGoodMatch = (score: number) => score >= MATCH_SCORES.start;

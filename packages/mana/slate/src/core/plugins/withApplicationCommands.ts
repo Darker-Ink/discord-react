@@ -75,7 +75,7 @@ export const getOptionValidationContext = (
 /** Replaces the command with its text as plain lines (or nothing) and clears the store's command. */
 export const clearApplicationCommand = (editor: Editor, keepText: boolean, clearStore = true) => {
   const [first] = EditorUtils.blocks(editor)[0];
-  const lines = (keepText ? serializeNode(first, { mode: 'plain' }).trimEnd() : '')
+  const lines = (keepText ? serializeNode(first, { mode: 'plain', resolvers: editor.context.resolvers }).trimEnd() : '')
     .split('\n')
     .map((text): Descendant => ({ type: 'line', children: [{ text }] }));
   const last = [lines.length - 1];

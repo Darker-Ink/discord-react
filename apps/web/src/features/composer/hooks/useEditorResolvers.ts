@@ -1,11 +1,19 @@
-import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
+import { ChannelType, isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
 import type { EditorCustomEmoji, EditorResolvers, EmojiPickerGuild } from 'discord-mana';
 import { useMemo } from 'react';
-import { getMentionableUsers, searchChannels, searchRoles, searchUsers } from '@/shared/lib/searchMentions';
+import {
+  getMentionableUsers,
+  searchAllUsers,
+  searchChannels,
+  searchOptionChannels,
+  searchRoles,
+  searchUsers,
+} from '@/shared/lib/searchMentions';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useResolvers } from '@/shared/hooks/useResolvers';
+import { getChannelIcon } from '@/shared/lib/channelIcon';
 import { client } from '@/shared/lib/client';
 
 const normalize = (name: string) => name.toLowerCase().replaceAll('_', '');
@@ -25,9 +33,14 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
     const channels = groups.flatMap((group) => group.channels);
 
     // The @everyone role has the server's id, and its own row in the list.
-    const roles = Object.values(guild?.roles ?? {}).filter(({ id, mentionable }) => {
-      return id !== guild?.id && (mentionable || canMentionEveryone);
-    });
+    const allRoles = Object.values(guild?.roles ?? {}).filter(({ id }) => id !== guild?.id);
+    const roles = allRoles.filter(({ mentionable }) => mentionable || canMentionEveryone);
+
+    const findMembers = (query: string) => {
+      if (guild && query) {
+        client.members.find([guild.id], query);
+      }
+    };
 
     const emojis = emojiGuilds.flatMap((emojiGuild): EditorCustomEmoji[] => {
       return emojiGuild.emojis.map((emoji) => ({ ...emoji, guildName: emojiGuild.name }));
@@ -42,15 +55,28 @@ export const useEditorResolvers = (channel: Channel, emojiGuilds: EmojiPickerGui
       canAddReactions: () => canAddReactions,
 
       searchUsers: (query) => {
-        if (guild && query) {
-          client.members.find([guild.id], query);
-        }
+        findMembers(query);
 
         return searchUsers(query, { channel, source, guild });
       },
 
       searchRoles: (query) => searchRoles(query, roles),
       searchChannels: (query) => searchChannels(query, channels),
+
+      searchOptionUsers: (query) => {
+        findMembers(query);
+
+        return searchAllUsers(query, channel);
+      },
+
+      searchOptionRoles: (query) => searchRoles(query, allRoles),
+      searchOptionChannels: (query, types) => searchOptionChannels(query, channel, types),
+
+      getChannelIcon: (found) => {
+        return guild && found.type !== ChannelType.GuildCategory && !isThread(found as Channel)
+          ? getChannelIcon(found as Channel, guild, false).Icon
+          : undefined;
+      },
 
       searchEmojis: (query) => ({
         custom: emojis.filter(({ name }) => normalize(name).includes(normalize(query))),

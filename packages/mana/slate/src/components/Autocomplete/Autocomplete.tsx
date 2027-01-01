@@ -34,6 +34,7 @@ import {
 import {
   AnnouncementsIcon,
   ChatIcon,
+  FolderIcon,
   ForumIcon,
   ImageIcon,
   StageIcon,
@@ -365,9 +366,12 @@ EmptyResults.displayName = 'AutocompleteEmptyResults';
 const title = (query: string, prefix: string, withQuery: (query: string) => string, withoutQuery: string) =>
   query.length > 0 ? withQuery(prefix + query) : withoutQuery;
 
+const CATEGORY = 4;
+
 const CHANNEL_ICONS: Record<number, typeof TextIcon> = {
   0: TextIcon,
   2: VoiceNormalIcon,
+  [CATEGORY]: FolderIcon,
   5: AnnouncementsIcon,
   10: ThreadIcon,
   11: ThreadIcon,
@@ -526,7 +530,9 @@ export const Autocomplete = ({
   const runQuery = useCallback((): Query | null => {
     const editor = editorRef.current;
     if (editor == null) return null;
-    const { word, isAtStart } = editor.getCurrentWord();
+    const { word: currentWord, isAtStart } = editor.getCurrentWord();
+    // Options also suggest while a part of the text is selected.
+    const word = currentWord ?? '';
     const commands = applicationCommands;
     const activeCommand = commands?.store.getActiveCommand() ?? null;
     const activeOption = commands?.store.getActiveOption() ?? null;
@@ -582,10 +588,17 @@ export const Autocomplete = ({
       return finds === undefined ? null : { type: 'FINDS', text: optionText, finds };
     };
 
+    const isPick = activeOption != null && activeOption.type !== ApplicationCommandOptionType.STRING;
+    const searchUsers = isPick ? (resolvers.searchOptionUsers ?? resolvers.searchUsers) : resolvers.searchUsers;
+    const searchRoles = isPick ? (resolvers.searchOptionRoles ?? resolvers.searchRoles) : resolvers.searchRoles;
+    const searchChannels = isPick
+      ? (resolvers.searchOptionChannels ?? resolvers.searchChannels)
+      : resolvers.searchChannels;
+
     const mentionsQuery = (text: string): Query => {
       const users = permissions.users
         ? (
-            resolvers.searchUsers?.(text) ??
+            searchUsers?.(text) ??
             (resolvers.getMentionableUsers?.() ?? []).filter((user) =>
               startsWith(text, user.username, user.global_name, resolvers.resolveMember?.(user.id)?.nick),
             )
@@ -601,10 +614,10 @@ export const Autocomplete = ({
           : [];
       const roles =
         guildId != null && permissions.roles
-          ? (
-              resolvers.searchRoles?.(text) ??
-              (resolvers.getRoles?.() ?? []).filter((role) => startsWith(text, role.name))
-            ).slice(0, MAX_RESULTS - users.length)
+          ? (searchRoles?.(text) ?? (resolvers.getRoles?.() ?? []).filter((role) => startsWith(text, role.name))).slice(
+              0,
+              MAX_RESULTS - users.length,
+            )
           : [];
       return {
         type: 'MENTIONS',
@@ -621,35 +634,36 @@ export const Autocomplete = ({
       type: 'CHANNELS',
       text,
       channels: (
-        resolvers.searchChannels?.(text) ??
+        searchChannels?.(text, isPick ? activeOption.channelTypes : undefined) ??
         (resolvers.getChannels?.() ?? []).filter((channel) => startsWith(text, channel.name))
       )
         .filter(
           (channel) =>
-            channel.type !== 4 &&
+            (isPick || channel.type !== CATEGORY) &&
             (activeOption?.channelTypes == null || activeOption.channelTypes.includes(channel.type)),
         )
         .slice(0, MAX_RESULTS),
-      forCommandOption: activeOption != null && activeOption.type !== ApplicationCommandOptionType.STRING,
+      forCommandOption: isPick,
     });
 
     const choices = choicesQuery() ?? findsQuery();
     if (choices != null) return choices;
-    if (commandsEnabled && !isAtStart && activeCommand?.options != null && activeOption == null && word != null) {
+    if (commandsEnabled && !isAtStart && activeCommand?.options != null && activeOption == null) {
+      const text = word.toLocaleLowerCase();
       const states = commands.store.getOptionStates();
       const options = activeCommand.options.filter(
-        (option) => option.displayName.startsWith(word) && !states[option.name]?.hasValue,
+        (option) => option.displayName.startsWith(text) && !states[option.name]?.hasValue,
       );
       if (options.length > 0)
         return {
           type: 'COMMAND_OPTIONS',
-          text: word.toLocaleLowerCase(),
+          text,
           required: options.filter((option) => option.required),
           optional: options.filter((option) => !option.required),
         };
     }
     let matched: Query | null = null;
-    if (word != null && word.length > 0) {
+    if (word.length > 0) {
       const sentinel = word[0];
       const text = word.slice(1).toLocaleLowerCase();
       const searchEmojis = (name: string) => {
@@ -703,7 +717,7 @@ export const Autocomplete = ({
     }
     // An option that takes a user, role or channel searches as you type, without `@` or `#`; other kinds of
     // suggestions don't show in it.
-    if (commandsEnabled && activeOption != null && word != null) {
+    if (commandsEnabled && activeOption != null) {
       const optionType =
         activeOption.type === ApplicationCommandOptionType.CHANNEL
           ? 'CHANNELS'
@@ -1007,7 +1021,7 @@ export const Autocomplete = ({
               }
             />
             {query.channels.map((channel, i) => {
-              const Icon = CHANNEL_ICONS[channel.type] ?? ChatIcon;
+              const Icon = resolvers.getChannelIcon?.(channel) ?? CHANNEL_ICONS[channel.type] ?? ChatIcon;
               const category = channel.parent_id != null ? resolvers.resolveChannel?.(channel.parent_id) : null;
               return (
                 <Row key={channel.id} {...rowProps(i)}>
