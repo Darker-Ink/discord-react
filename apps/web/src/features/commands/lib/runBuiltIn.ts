@@ -11,6 +11,7 @@ import { intl, t } from '@discord/i18n';
 import { openLeaveGroup } from '@/features/dms';
 import { client } from '@/shared/lib/client';
 import { sayAsClyde } from '@/shared/lib/clyde';
+import { scheduleMessage } from './scheduleMessage';
 
 interface ModerationText {
   permission: bigint;
@@ -102,6 +103,8 @@ export const runBuiltIn = (channel: Channel, name: BuiltInName, values: BuiltInV
     void changeNickname(channel, values);
   } else if (name === 'leave') {
     openLeaveGroup(channel, { isSilent: values.silent === true });
+  } else if (name === 'schedule') {
+    scheduleMessage(channel, String(values.message));
   } else {
     client.commands.runBuiltIn(channel.id, name, values).catch(() => {
       // Nothing says so when a thread can't be made.

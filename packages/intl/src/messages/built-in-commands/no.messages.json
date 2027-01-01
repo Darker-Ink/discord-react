@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Eventuell årsak til utestengningen",
   "COMMAND_BAN_UNABLE": "Du har ikke de nødvendige tillatelsene til å utestenge denne brukeren.",
   "COMMAND_BAN_USER_DESCRIPTION": "Brukeren som skal utestenges",
+  "COMMAND_GIPHY_DESCRIPTION": "Søk etter animerte GIF-bilder på nettet",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Søk etter GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} ble sparket ut fra serveren.",
   "COMMAND_KICK_DESCRIPTION": "Spark ut bruker",
   "COMMAND_KICK_ERROR": "Det oppsto en feil da brukeren skulle sparkes ut.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Meldingen din",
   "COMMAND_SPOILER_DESCRIPTION": "Markerer meldingen din som en spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Meldingen din",
+  "COMMAND_STICKER_DESCRIPTION": "Søk i klistremerker",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Søk etter et klistremerke",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Tilføyer (╯°□°)╯︵ ┻━┻ til meldingen.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Meldingen din",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Tilføyer ┬─┬ ノ( ゜-゜ノ) til meldingen.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Du har ikke de nødvendige tillatelsene til å gi denne brukeren timeout.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Brukeren som skal få timeout",
   "COMMAND_TTS_DESCRIPTION": "Bruk tekst-til-tale for å lese meldingen til alle medlemmer som ser på kanalen.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Meldingen din"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Meldingen din",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Planlegg en melding som skal sendes senere",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Meldingen som skal sendes"
 }

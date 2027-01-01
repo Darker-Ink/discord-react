@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "ファイルを添付してください",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "ドラッグ＆ドロップまたはクリックでファイルをアップロード",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "ドラッグ＆ドロップまたはクリックで{types}ファイルをアップロード",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "類似：{queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count}（任意）",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "他{count}",
   "COMMANDS_OPTION_COUNT": "+{count, number}オプション",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "{minimum}文字以上である必要があります。",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "{minimum}～{maximum}文字である必要があります。",
   "COMMAND_VALIDATION_USER_ERROR": "有効なユーザーではありません。",
+  "CONTENT_MATCHING": "**{query}**に一致する{command}",
   "FREQUENTLY_USED": "よく使うスラッシュコマンド",
   "FREQUENTLY_USED_COMMANDS": "よく使われるコマンド",
   "MANAGE_SERVER_INTEGRATION": "サーバー連携を管理",
   "MANAGE_YOUR_AUTHORIZED_APP": "アプリを管理",
-  "SEARCH_COMMANDS": "コマンドを検索"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "メッセージの予約に失敗しました。{error}",
+  "SCROLL_LEFT": "左にスクロール",
+  "SCROLL_RIGHT": "右にスクロール",
+  "SEARCH_COMMANDS": "コマンドを検索",
+  "STICKERS_MATCHING": "**{prefix}**に一致するスタンプ"
 }

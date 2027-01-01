@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "La raison du bannissement, le cas échéant",
   "COMMAND_BAN_UNABLE": "Tu n’as pas les permissions appropriées pour bannir cet utilisateur.",
   "COMMAND_BAN_USER_DESCRIPTION": "L’utilisateur à bannir",
+  "COMMAND_GIPHY_DESCRIPTION": "Chercher des GIF animés sur Internet",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Rechercher un GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} a été expulsé(e) du serveur.",
   "COMMAND_KICK_DESCRIPTION": "Expulser l’utilisateur",
   "COMMAND_KICK_ERROR": "Oups ! Une erreur s’est produite lors de l’expulsion de cet utilisateur.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Ton message",
   "COMMAND_SPOILER_DESCRIPTION": "Définit ton message comme étant un spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Ton message",
+  "COMMAND_STICKER_DESCRIPTION": "Recherche dans tes autocollants",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Recherche un autocollant",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Ajoute (╯°□°)╯︵ ┻━┻ à ton message.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Ton message",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Ajoute ┬─┬﻿ ノ( ゜-゜ノ) à ton message.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Tu n’as pas les permissions appropriées pour exclure temporairement cet utilisateur.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "L’utilisateur à exclure temporairement",
   "COMMAND_TTS_DESCRIPTION": "Utiliser la synthèse vocale pour lire un message à tous les membres présents dans le salon.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Ton message"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Ton message",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Programme l'envoi d'un message pour plus tard",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Le MP à envoyer"
 }

@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Lütfen bir dosya ekle",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Dosyayı yüklemek için sürükleyip bırak veya tıkla",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "{types} dosyası yüklemek için sürükleyip bırak veya tıkla",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Şuna benzer: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} isteğe bağlı",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} daha",
   "COMMANDS_OPTION_COUNT": "+{count, number} seçenek",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "{minimum} veya daha fazla karakter gir.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "{minimum}-{maximum} karakter gir.",
   "COMMAND_VALIDATION_USER_ERROR": "Geçersiz kullanıcı.",
+  "CONTENT_MATCHING": "**{query}** ile eşleşen {command} içeriği",
   "FREQUENTLY_USED": "Sık Kullanılan",
   "FREQUENTLY_USED_COMMANDS": "Sık Kullanılan Komutlar",
   "MANAGE_SERVER_INTEGRATION": "Sunucu Entegrasyonunu Yönet",
   "MANAGE_YOUR_AUTHORIZED_APP": "Uygulamayı Yönet",
-  "SEARCH_COMMANDS": "Komutları ara"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Mesaj zamanlanamadı. {error}",
+  "SCROLL_LEFT": "Sola kaydır",
+  "SCROLL_RIGHT": "Sağa kaydır",
+  "SEARCH_COMMANDS": "Komutları ara",
+  "STICKERS_MATCHING": "**{prefix}** ile eşleşen çıkartmalar"
 }

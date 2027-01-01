@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Razlog za bananje, ako ga ima",
   "COMMAND_BAN_UNABLE": "Nemaš odgovarajuće dopuštenje za bananje tog korisnika.",
   "COMMAND_BAN_USER_DESCRIPTION": "Korisnik kojeg treba banati",
+  "COMMAND_GIPHY_DESCRIPTION": "Pretražuj animirane GIFove na webu",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Traži GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} je izbačen/a sa servera.",
   "COMMAND_KICK_DESCRIPTION": "Izbaci korisnika",
   "COMMAND_KICK_ERROR": "O! Dakle, kad smo htjeli izbaciti tog korisnika, javila se neka greška.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Tvoja poruka",
   "COMMAND_SPOILER_DESCRIPTION": "Ovo će ti poruku označiti kao spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Tvoja poruka",
+  "COMMAND_STICKER_DESCRIPTION": "Pretraži među svojim naljepnicama",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Potraži naljepnicu",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Dodaje (╯°□°)╯︵ ┻━┻ tvojoj poruci.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Tvoja poruka",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Dodaje ┬─┬ ノ( ゜-゜ノ) tvojoj poruci.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Nemaš odgovarajuće dopuštenje za staviš tog korisnika u time out.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Korisnik kojeg treba timeoutirati",
   "COMMAND_TTS_DESCRIPTION": "Koristi tekst-u-govor kako bi pročitao/la poruku svim članovima koji trenutno pregledavaju kanal.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tvoja poruka"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tvoja poruka",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Zakaži poruku za slanje kasnije",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Poruka koju treba poslati"
 }

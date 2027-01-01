@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Atașează un fișier",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Trage și dă drumul sau dă clic pentru a încărca un fișier",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Trage și dă drumul sau dă clic pentru a încărca un fișier {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Seamănă cu: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} opțional",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ încă {count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# opțiune} other {# opțiuni}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Introdu {minimum} sau mai multe caractere.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Introdu între {minimum} și {maximum} caractere.",
   "COMMAND_VALIDATION_USER_ERROR": "Utilizatorul nu este valid.",
+  "CONTENT_MATCHING": "Conținut {command} care corespunde cu **{query}**",
   "FREQUENTLY_USED": "Folosite frecvent",
   "FREQUENTLY_USED_COMMANDS": "Comenzi utilizate frecvent",
   "MANAGE_SERVER_INTEGRATION": "Gestionează integrarea serverului",
   "MANAGE_YOUR_AUTHORIZED_APP": "Gestionează aplicația",
-  "SEARCH_COMMANDS": "Caută comenzi"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Nu s-a putut programa mesajul. {error}",
+  "SCROLL_LEFT": "Derulează la stânga",
+  "SCROLL_RIGHT": "Derulează la dreapta",
+  "SEARCH_COMMANDS": "Caută comenzi",
+  "STICKERS_MATCHING": "Stickere care corespund cu **{prefix}**"
 }

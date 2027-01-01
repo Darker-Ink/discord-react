@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Załącz plik",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Przeciągnij i upuść lub kliknij, aby przesłać plik",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Przeciągnij i upuść lub kliknij, aby przesłać plik typu {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Podobne do: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+ opcjonalne {count}",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ dodatkowo {count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# opcja} few {# opcje} other {# opcji}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Liczba znaków musi wynosić przynajmniej {minimum}.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Wprowadź od {minimum} do {maximum} znaków.",
   "COMMAND_VALIDATION_USER_ERROR": "Nieprawidłowy użytkownik.",
+  "CONTENT_MATCHING": "{command} dopasowanie zawartości **{query}**",
   "FREQUENTLY_USED": "Często używane",
   "FREQUENTLY_USED_COMMANDS": "Często używane polecenia",
   "MANAGE_SERVER_INTEGRATION": "Zarządzaj integracją serwera",
   "MANAGE_YOUR_AUTHORIZED_APP": "Zarządzaj aplikacją",
-  "SEARCH_COMMANDS": "Szukaj poleceń"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Nie udało się zaplanować wiadomości. {error}",
+  "SCROLL_LEFT": "Przewiń w lewo",
+  "SCROLL_RIGHT": "Przewiń w prawo",
+  "SEARCH_COMMANDS": "Szukaj poleceń",
+  "STICKERS_MATCHING": "Naklejki pasujące do **{prefix}**"
 }

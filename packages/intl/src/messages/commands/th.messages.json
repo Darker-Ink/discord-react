@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "โปรดแนบไฟล์",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "ลากและวาง หรือคลิกเพื่ออัปโหลดไฟล์",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "ลากและวางหรือคลิกเพื่ออัปโหลดไฟล์ {types} ไฟล์",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "เช่นเดียวกับ: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} ไม่บังคับ",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} เพิ่มเติม",
   "COMMANDS_OPTION_COUNT": "+{count, number} ตัวเลือก",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "ป้อนตัวอักษร {minimum} หรือมากกว่า",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "ป้อนตัวอักษรระหว่าง {minimum} ถึง {maximum}",
   "COMMAND_VALIDATION_USER_ERROR": "ผู้ใช้ไม่ถูกต้อง",
+  "CONTENT_MATCHING": "{command} เนื้อหาที่ตรงกับ **{query}**",
   "FREQUENTLY_USED": "ใช้บ่อย",
   "FREQUENTLY_USED_COMMANDS": "คำสั่งที่ใช้บ่อย",
   "MANAGE_SERVER_INTEGRATION": "จัดการการผสานการทำงานของเซิร์ฟเวอร์",
   "MANAGE_YOUR_AUTHORIZED_APP": "จัดการแอป",
-  "SEARCH_COMMANDS": "ค้นหาคำสั่ง"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "ไม่สามารถกำหนดเวลาส่งข้อความได้ {error}",
+  "SCROLL_LEFT": "เลื่อนซ้าย",
+  "SCROLL_RIGHT": "เลื่อนขวา",
+  "SEARCH_COMMANDS": "ค้นหาคำสั่ง",
+  "STICKERS_MATCHING": "สติกเกอร์ที่ตรงกับ **{prefix}**"
 }

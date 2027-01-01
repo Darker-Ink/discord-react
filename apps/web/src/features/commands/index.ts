@@ -7,3 +7,4 @@ export { useManageAppItems } from './hooks/useManageAppItems';
 export { useUsableCommands } from './hooks/useUsableCommands';
 export { createBuiltInCommand } from './lib/createBuiltInCommand';
 export { sendCommand } from './lib/sendCommand';
+export { useCommandFinds } from './hooks/useCommandFinds';

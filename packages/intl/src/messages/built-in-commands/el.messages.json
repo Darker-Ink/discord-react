@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Αιτία αποκλεισμού, εάν υπάρχει",
   "COMMAND_BAN_UNABLE": "Δεν έχεις τις απαραίτητες άδειες για να αποκλείσεις αυτόν τον χρήστη.",
   "COMMAND_BAN_USER_DESCRIPTION": "Χρήστης προς αποκλεισμό",
+  "COMMAND_GIPHY_DESCRIPTION": "Αναζήτηση κινούμενων εικόνων GIF στο διαδίκτυο",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Αναζήτηση GIF",
   "COMMAND_KICK_CONFIRMATION": "Ο χρήστης {user} εκδιώχθηκε από τον διακομιστή.",
   "COMMAND_KICK_DESCRIPTION": "Εκδίωξη χρήστη",
   "COMMAND_KICK_ERROR": "Ωχ! Προέκυψε σφάλμα κατά την εκδίωξη αυτού του χρήστη.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Το μήνυμά σου",
   "COMMAND_SPOILER_DESCRIPTION": "Μαρκάρει το μήνυμά σας ως σπόιλερ.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Το μήνυμά σου",
+  "COMMAND_STICKER_DESCRIPTION": "Κάνε αναζήτηση στα αυτοκόλλητά σου",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Αναζήτηση αυτοκόλλητου",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Προσθέτει (╯°□°)╯︵ ┻━┻ στο μήνυμά σου.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Το μήνυμά σου",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Προσθέτει ┬─┬ ノ( ゜-゜ノ) στο μήνυμά σου.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Δεν έχεις τις απαραίτητες άδειες για να βάλεις σε διάλειμμα αυτόν τον χρήστη.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Χρήστης προς διάλειμμα",
   "COMMAND_TTS_DESCRIPTION": "Χρησιμοποίησε τη λειτουργία text-to-speech (κείμενο σε ομιλία) για να διαβάσεις το μήνυμα σε όλα τα μέλη που βλέπουν αυτήν τη στιγμή το κανάλι.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Το μήνυμά σου"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Το μήνυμά σου",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Προγραμμάτισε ένα μήνυμα για αποστολή αργότερα",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Το μήνυμα προς αποστολή"
 }

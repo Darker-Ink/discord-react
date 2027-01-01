@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import type { MarkdownRules } from '@discord-mana/markdown/internal';
 import type { CodeHighlightSpan } from './types';
 import type {
@@ -83,8 +83,32 @@ export interface EditorResolvers extends MessageResolvers {
     | null
     | undefined
     | Promise<APIApplicationCommandOptionChoice[] | null | undefined>;
+  /**
+   * What one of the client's own commands finds for a text, to pick instead of sending the command. Null while it loads;
+   * then give other resolvers when it's there. Undefined for commands that don't find anything.
+   */
+  searchWithCommand?: (command: ApplicationCommand, text: string) => CommandFinds | null | undefined;
   /** Clicking a user or role pill (the client opens the user's or role's popout). */
   onMentionClick?: (mention: { type: 'user' | 'role'; id: string }, event: React.MouseEvent<HTMLElement>) => void;
+}
+
+export interface CommandFind {
+  key: string;
+  /** The picture. It can move while the user is at it. */
+  render: (isActive: boolean) => ReactNode;
+  /** These are for rows. */
+  name?: string;
+  note?: string;
+  group?: string;
+}
+
+export interface CommandFinds {
+  title: ReactNode;
+  /** Large pictures next to each other, or rows with a small one. */
+  layout: 'pictures' | 'rows';
+  items: CommandFind[];
+  /** With Tab it's only put into the input. */
+  onPick: (index: number, isInsert: boolean) => void;
 }
 
 /** The chat input's commands: the picked command's state and the commands it can pick from. */

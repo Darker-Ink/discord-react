@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Будь ласка, прикріпіть файл",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Перетягніть і відпустіть або натисніть, щоб завантажити файл",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Перетягніть і відпустіть чи натисніть, щоб завантажити файл типу {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Схоже на: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} додатково",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ ще {count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# параметр} few {# параметри} other {# параметрів}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Введіть не менше {minimum} символів.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Введіть від {minimum} до {maximum} символів.",
   "COMMAND_VALIDATION_USER_ERROR": "Недійсний користувач.",
+  "CONTENT_MATCHING": "Результати {command}, відповідні запиту **{query}**",
   "FREQUENTLY_USED": "Часто вживані",
   "FREQUENTLY_USED_COMMANDS": "Часто вживані команди",
   "MANAGE_SERVER_INTEGRATION": "Керування інтеграцією сервера",
   "MANAGE_YOUR_AUTHORIZED_APP": "Керувати програмою",
-  "SEARCH_COMMANDS": "Пошук команд"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Не вдалося запланувати повідомлення. {error}",
+  "SCROLL_LEFT": "Прокрутити ліворуч",
+  "SCROLL_RIGHT": "Прокрутити праворуч",
+  "SEARCH_COMMANDS": "Пошук команд",
+  "STICKERS_MATCHING": "Стікери, назви яких містять **{prefix}**"
 }

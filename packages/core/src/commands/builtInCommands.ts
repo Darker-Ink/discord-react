@@ -16,6 +16,7 @@ export interface BuiltInOption {
 
 const OPTIONAL_TEXT: BuiltInOption[] = [{ name: 'message', type: Text }];
 const TEXT: BuiltInOption[] = [{ name: 'message', type: Text, isRequired: true }];
+const QUERY: BuiltInOption[] = [{ name: 'query', type: Text, isRequired: true }];
 const USER: BuiltInOption = { name: 'user', type: User, isRequired: true };
 const REASON: BuiltInOption = { name: 'reason', type: Text };
 
@@ -28,7 +29,13 @@ interface BuiltInCommand {
 
 /** Commands that Discord's own client has, in its order. */
 export const BUILT_IN_COMMANDS = {
+  /** These two aren't run. What they find is sent instead. */
+  gif: { id: '-16', options: QUERY },
+
+  sticker: { id: '-17', options: QUERY },
+
   leave: { id: '-15', options: [{ name: 'silent', type: YesOrNo }] },
+  schedule: { id: '-19', options: TEXT },
   shrug: { id: '-1', options: OPTIONAL_TEXT },
   tableflip: { id: '-2', options: OPTIONAL_TEXT },
   unflip: { id: '-3', options: OPTIONAL_TEXT },
@@ -83,6 +90,9 @@ const isAvailable = (name: BuiltInName, channel: Channel, stores: UsedStores, pe
   switch (name) {
     case 'leave':
       return type === ChannelType.GroupDM;
+
+    case 'schedule':
+      return !guildId || canInChannel(Permissions.SendMessages);
 
     case 'tts':
       return (

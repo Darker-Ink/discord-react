@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "請附加檔案",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "拖放或按一下上傳檔案",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "拖放或按一下上傳 {types} 檔案",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "相似於： {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "還有其他 {count} 個選項",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "還有其他 {count} 個",
   "COMMANDS_OPTION_COUNT": "+{count, number}選項",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "輸入 {minimum} 個以上的字元。",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "輸入 {minimum} 到 {maximum} 個字元。",
   "COMMAND_VALIDATION_USER_ERROR": "使用者無效。",
+  "CONTENT_MATCHING": "{command} 內容符合 **{query}**",
   "FREQUENTLY_USED": "經常使用",
   "FREQUENTLY_USED_COMMANDS": "常用指令",
   "MANAGE_SERVER_INTEGRATION": "管理伺服器整合",
   "MANAGE_YOUR_AUTHORIZED_APP": "管理應用程式",
-  "SEARCH_COMMANDS": "搜尋指令"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "無法設定訊息行程表。{error}",
+  "SCROLL_LEFT": "向左捲動",
+  "SCROLL_RIGHT": "向右捲動",
+  "SEARCH_COMMANDS": "搜尋指令",
+  "STICKERS_MATCHING": "貼圖符合 **{prefix}**"
 }

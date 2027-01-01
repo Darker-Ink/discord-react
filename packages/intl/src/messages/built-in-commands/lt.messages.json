@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Užblokavimo priežastis, jei yra",
   "COMMAND_BAN_UNABLE": "Neturi tinkamo leidimo šiam naudotojui užblokuoti.",
   "COMMAND_BAN_USER_DESCRIPTION": "Naudotojas, kurį nori užblokuoti",
+  "COMMAND_GIPHY_DESCRIPTION": "Ieškoti Animuotų Nuotraukų Internete",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Ieškoti GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} išmestas iš serverio.",
   "COMMAND_KICK_DESCRIPTION": "Išmesti naudotoją",
   "COMMAND_KICK_ERROR": "Ups! Bandant išmesti šį naudotoją įvyko klaida.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Tavo pranešimas",
   "COMMAND_SPOILER_DESCRIPTION": "Pažymi pranešimą kaip atskleidžiamą turinį.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Tavo pranešimas",
+  "COMMAND_STICKER_DESCRIPTION": "Ieškok savo lipdukų",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Ieškok lipduko",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Prie tavo žinutės prideda (╯°□°)╯︵ ┻━┻.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Tavo pranešimas",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Prideda ┬─┬ ノ (゜-゜ノ) prie tavo žinutės.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Neturi tinkamo leidimo šiam naudotojui laikinai nutildyti.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Naudotojas, kurį nori laikinai nutildyti",
   "COMMAND_TTS_DESCRIPTION": "Naudoti text-to-speech funkciją, kad perskaitytų žinutę šiuo metu esantiems nariams.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tavo pranešimas"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tavo pranešimas",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Suplanuok žinutę vėlesniam laikui",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Žinutė, kurią nori siųsti"
 }

@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "O motivo do banimento, se houver",
   "COMMAND_BAN_UNABLE": "Você não tem a permissão de banir este usuário.",
   "COMMAND_BAN_USER_DESCRIPTION": "O usuário a ser banido",
+  "COMMAND_GIPHY_DESCRIPTION": "Procura GIFs animados na internet",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Busque um GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} foi expulso(a) do servidor.",
   "COMMAND_KICK_DESCRIPTION": "Expulsar usuário",
   "COMMAND_KICK_ERROR": "Opa! Encontramos um erro ao tentar expulsar este usuário.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Sua mensagem",
   "COMMAND_SPOILER_DESCRIPTION": "Marca sua mensagem como um spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Sua mensagem",
+  "COMMAND_STICKER_DESCRIPTION": "Procure em suas figurinhas",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Procure por uma figurinha",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Adiciona (╯°□°)╯︵ ┻━┻ à sua mensagem.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Sua mensagem",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Adiciona ┬─┬ ノ( ゜-゜ノ) à sua mensagem.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Você não tem a permissão para colocar um usuário de castigo.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "O usuário a receber o castigo",
   "COMMAND_TTS_DESCRIPTION": "Use o texto-para-voz para ler mensagens para todos os membros que estão visualizando o canal nesse momento.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Sua mensagem"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Sua mensagem",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Agende uma mensagem para enviar mais tarde",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "A mensagem a enviar"
 }

@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Årsag til bandlysning, hvis nogen",
   "COMMAND_BAN_UNABLE": "Du har ikke de fornødne tilladelser til at bandlyse denne bruger.",
   "COMMAND_BAN_USER_DESCRIPTION": "Bruger, som skal bandlyses",
+  "COMMAND_GIPHY_DESCRIPTION": "Søg efter animerede GIF-filer på internettet",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Søg efter en GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} blev smidt ud af serveren.",
   "COMMAND_KICK_DESCRIPTION": "Smid bruger ud",
   "COMMAND_KICK_ERROR": "Ups! Vi stødte på en fejl, da vi forsøgte at smide denne bruger ud.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Din besked",
   "COMMAND_SPOILER_DESCRIPTION": "Marker din besked som en spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Din besked",
+  "COMMAND_STICKER_DESCRIPTION": "Søg blandt dine stickers",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Søg efter et sticker",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Tilføjer (╯°□°)╯︵ ┻━┻ til din besked.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Din besked",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Tilføjer ┬─┬ ノ( ゜-゜ノ) til din besked.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Du har ikke de fornødne tilladelser til at sætte denne bruger på timeout.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Bruger, der skal sættes på timeout",
   "COMMAND_TTS_DESCRIPTION": "Brug tekst-til-tale til at læse beskeden højt for alle medlemmer, der har kanalen åben lige nu.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Din besked"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Din besked",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Planlæg en besked til senere afsendelse",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Beskeden, der skal sendes"
 }

@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Il motivo del ban, se presente",
   "COMMAND_BAN_UNABLE": "Non disponi del permesso necessario per bannare l'utente.",
   "COMMAND_BAN_USER_DESCRIPTION": "L'utente da bannare",
+  "COMMAND_GIPHY_DESCRIPTION": "Cerca una GIF animata nel Web",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Cerca una GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} è stato espulso dal server.",
   "COMMAND_KICK_DESCRIPTION": "Espelli utente",
   "COMMAND_KICK_ERROR": "Ops! Si è verificato un errore durante il tentativo di espellere l'utente.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Il tuo messaggio",
   "COMMAND_SPOILER_DESCRIPTION": "Segna il tuo messaggio come spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Il tuo messaggio",
+  "COMMAND_STICKER_DESCRIPTION": "Cerca tra i tuoi adesivi",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Cerca un adesivo",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Aggiunge (╯°□°)╯︵ ┻━┻ in fondo al tuo messaggio.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Il tuo messaggio",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Aggiunge ┬─┬﻿ ノ( ゜-゜ノ) in fondo al tuo messaggio.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Non disponi del permesso necessario per mettere in Time out l'utente.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "L'utente da mettere in Time out",
   "COMMAND_TTS_DESCRIPTION": "Usa la sintesi vocale per leggere il messaggio a tutti gli utenti che hanno il canale selezionato.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Il tuo messaggio"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Il tuo messaggio",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Programma un messaggio da inviare più tardi",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Il messaggio da inviare"
 }

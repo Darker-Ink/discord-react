@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "बैन किए जाने की वजह क्या है, अगर कोई हो तो",
   "COMMAND_BAN_UNABLE": "आपके पास उस यूज़र को बैन करने के लिए उचित परमिशन नहीं है.",
   "COMMAND_BAN_USER_DESCRIPTION": "यूज़र को बैन किया जाए",
+  "COMMAND_GIPHY_DESCRIPTION": "वेब पर एनिमेटेड GIF सर्च करें",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "GIF के लिए सर्च करें",
   "COMMAND_KICK_CONFIRMATION": "{user} को सर्वर से किक कर दिया गया था.",
   "COMMAND_KICK_DESCRIPTION": "यूज़र को किक करें",
   "COMMAND_KICK_ERROR": "उफ़्फ! जब हम यूज़र को किक करने की कोशिश कर रहे थे तब हमारे सामने एक एरर आया.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "आपका मैसेज",
   "COMMAND_SPOILER_DESCRIPTION": "आपके मैसेज को स्पॉइलर के रूप में मार्क करता है.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "आपका मैसेज",
+  "COMMAND_STICKER_DESCRIPTION": "अपने स्टिकर्स सर्च करें",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "स्टिकर सर्च करें",
   "COMMAND_TABLEFLIP_DESCRIPTION": "आपके मैसेज में (╯°□°)╯︵ ┻━┻ जोड़ देता है.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "आपका मैसेज",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "आपके मैसेज में ┬─┬ ノ( ゜-゜ノ) अपेंड करता है.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "आपके पास उस यूज़र को टाइमआउट करने के लिए उचित परमिशन नहीं है.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "यूज़र को टाइमआउट किया जाए",
   "COMMAND_TTS_DESCRIPTION": "फिलहाल चैनल देखने वाले सारे मेम्बर को मैसेज पढ़ने के लिए टेक्स्ट-टू-स्पीच का इस्तेमाल करें.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "आपका मैसेज"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "आपका मैसेज",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "बाद में भेजने के लिए मैसेज शेड्यूल करें",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "भेजने के लिए मैसेज"
 }

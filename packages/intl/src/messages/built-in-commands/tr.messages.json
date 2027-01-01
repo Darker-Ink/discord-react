@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Varsa, yasaklama nedeni",
   "COMMAND_BAN_UNABLE": "Bu kullanıcıyı yasaklamak için gerekli izinlere sahip değilsin.",
   "COMMAND_BAN_USER_DESCRIPTION": "Yasaklanacak kullanıcı",
+  "COMMAND_GIPHY_DESCRIPTION": "Canlandırılmış GIF'leri Ağda ara",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "GIF ara",
   "COMMAND_KICK_CONFIRMATION": "{user} sunucudan atıldı.",
   "COMMAND_KICK_DESCRIPTION": "Kullanıcıyı at",
   "COMMAND_KICK_ERROR": "Tüh! Bu kullanıcıyı atarken bir hatayla karşılaştık.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Mesajın",
   "COMMAND_SPOILER_DESCRIPTION": "Mesajını spoiler olarak işaretler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Mesajın",
+  "COMMAND_STICKER_DESCRIPTION": "Çıkartmalarını ara",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Çıkartma ara",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Mesajına (╯°□°)╯︵ ┻━┻ ekler.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Mesajın",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Mesajına ┬─┬ ノ( ゜-゜ノ) ekler.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Bu kullanıcıyı zamanaşımına sokmak için gerekli izinlere sahip değilsin.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Zamanaşımına sokulacak kullanıcı",
   "COMMAND_TTS_DESCRIPTION": "Bu mesajı kanalı gören tüm üyelere okumak için metin okumayı kullan.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Mesajın"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Mesajın",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Daha sonra göndermek üzere bir mesaj zamanla",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Gönderilecek mesaj"
 }

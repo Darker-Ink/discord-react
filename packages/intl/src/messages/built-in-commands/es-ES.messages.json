@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Razón del baneo, de haberla",
   "COMMAND_BAN_UNABLE": "No tienes los permisos necesarios para banear a ese usuario.",
   "COMMAND_BAN_USER_DESCRIPTION": "Usuario al que vas a banear",
+  "COMMAND_GIPHY_DESCRIPTION": "Busca GIFs animados en la web",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Buscar GIF",
   "COMMAND_KICK_CONFIRMATION": "Se ha expulsado a {user} del servidor.",
   "COMMAND_KICK_DESCRIPTION": "Expulsar usuario",
   "COMMAND_KICK_ERROR": "¡Ups! Se ha producido un error al intentar expulsar a ese usuario.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Tu mensaje",
   "COMMAND_SPOILER_DESCRIPTION": "Marca tu mensaje como spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Tu mensaje",
+  "COMMAND_STICKER_DESCRIPTION": "Buscar tus stickers",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Busca un sticker",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Añade (╯°□°)╯︵ ┻━┻ a tu mensaje.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Tu mensaje",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Añade ┬─┬ ノ( ゜-゜ノ) a tu mensaje.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "No tienes los permisos necesarios para aislar temporalmente a ese usuario.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Usuario al que vas a aislar temporalmente",
   "COMMAND_TTS_DESCRIPTION": "Usa texto a voz para leer mensajes en voz alta a todos los miembros que están viendo el canal.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tu mensaje"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tu mensaje",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Programa un mensaje para enviarlo más tarde",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "El mensaje que quieres enviar"
 }

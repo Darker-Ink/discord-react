@@ -26,6 +26,8 @@ export const DEFAULT_AUTOCOMPLETE_I18N = {
   MENTION_USERS_WITH_ROLE: 'Notify users with this role who have permission to view this channel.',
   APPLICATION_COMMAND_AUTOCOMPLETE_FAILED: 'Loading options failed',
   APPLICATION_COMMAND_AUTOCOMPLETE_NO_OPTIONS: 'No options match your search',
+  SCROLL_LEFT: 'Scroll left',
+  SCROLL_RIGHT: 'Scroll right',
 };
 
 export type AutocompleteI18n = typeof DEFAULT_AUTOCOMPLETE_I18N;

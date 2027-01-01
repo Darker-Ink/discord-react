@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Прикачи файл",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Плъзни и пусни или кликни, за да качиш файл",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Плъзни и пусни или кликни, за да качиш {types} файл",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Подобно на: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+ незадължителни {count}",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ още {count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# опция} other {# опции}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Въведи {minimum} или повече знаци.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Въведи между {minimum} и {maximum} знака.",
   "COMMAND_VALIDATION_USER_ERROR": "Това не е валиден потребител.",
+  "CONTENT_MATCHING": "{command} съвпадение на съдържание **{query}**",
   "FREQUENTLY_USED": "Често използвани",
   "FREQUENTLY_USED_COMMANDS": "Често използвани команди",
   "MANAGE_SERVER_INTEGRATION": "Управление на интегрирането на сървър",
   "MANAGE_YOUR_AUTHORIZED_APP": "Управление на приложението",
-  "SEARCH_COMMANDS": "Команди за търсене"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Неуспешно насрочване на съобщение. {error}",
+  "SCROLL_LEFT": "Скролване наляво",
+  "SCROLL_RIGHT": "Скролване надясно",
+  "SEARCH_COMMANDS": "Команди за търсене",
+  "STICKERS_MATCHING": "Стикери, отговарящи на **{prefix}**"
 }

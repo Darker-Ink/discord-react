@@ -1,6 +1,7 @@
 import { getMessageLimit, type Channel, type Sticker } from '@discord/core';
 import {
   AccessibilityPreferencesContext,
+  ApplicationCommandInputType,
   ChannelTextArea,
   SetKeyboardModeContext,
   type ChannelTextAreaHandle,
@@ -8,7 +9,7 @@ import {
 } from 'discord-mana';
 import { useContext, useEffect, useMemo, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { AppLauncher } from '@/features/app-launcher';
-import { createCommandResolvers, runCommand, useCommands } from '@/features/commands';
+import { createCommandResolvers, runCommand, useCommandFinds, useCommands } from '@/features/commands';
 import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
@@ -75,11 +76,6 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const emojiPicker = useEmojiPicker(channel);
   const editorResolvers = useEditorResolvers(channel, emojiPicker.guilds);
 
-  const resolvers = useMemo(
-    () => ({ ...editorResolvers, ...createCommandResolvers(channel) }),
-    [editorResolvers, channel],
-  );
-
   const commands = useCommands(channel, draft);
   const shownButtons = useShownButtons();
   const placeholder = getPlaceholder(channel, useChannelName(channel));
@@ -142,6 +138,19 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
     stopReply(id);
   };
 
+  const searchWithCommand = useCommandFinds(channel, ({ isInsert, ...message }) => {
+    setDraft(isInsert ? message.content : '');
+
+    if (!isInsert) {
+      sendAlone(message);
+    }
+  });
+
+  const resolvers = useMemo(
+    () => ({ ...editorResolvers, ...createCommandResolvers(channel), searchWithCommand }),
+    [editorResolvers, channel, searchWithCommand],
+  );
+
   const pickers = useExpressionPickers({
     channel,
     editorRef,
@@ -152,6 +161,11 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   });
 
   const onSubmit = async (text: string, command: SubmitCommand | null) => {
+    // Only what it finds can be sent.
+    if (command?.command.inputType === ApplicationCommandInputType.BUILT_IN_INTEGRATION) {
+      return KEEP_TYPING;
+    }
+
     const message = command && runCommand(channel, command);
 
     if (command && !message) {

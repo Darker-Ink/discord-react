@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Lý do bị cấm (nếu có)",
   "COMMAND_BAN_UNABLE": "Bạn không có quyền hạn thích hợp để cấm người dùng đó.",
   "COMMAND_BAN_USER_DESCRIPTION": "Người dùng bị cấm",
+  "COMMAND_GIPHY_DESCRIPTION": "Tìm ảnh động trên Web",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Tìm kiếm ảnh GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} đã bị đuổi khỏi máy chủ.",
   "COMMAND_KICK_DESCRIPTION": "Đuổi người dùng",
   "COMMAND_KICK_ERROR": "Ối! Chúng tôi đã gặp lỗi trong khi cố đuổi người dùng đó.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Tin nhắn của bạn",
   "COMMAND_SPOILER_DESCRIPTION": "Đánh dấu tin nhắn của bạn thành một tin nhắn ẩn.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Tin nhắn của bạn",
+  "COMMAND_STICKER_DESCRIPTION": "Tìm kiếm trong sticker của bạn",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Tìm kiếm một sticker",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Thêm (╯°□°)╯︵ ┻━┻ vào tin nhắn của bạn.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Tin nhắn của bạn",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Thêm ┬─┬ ノ( ゜-゜ノ) vào tin nhắn của bạn.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Bạn không có quyền hạn thích hợp để hạn chế người dùng đó.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Người dùng bị hạn chế",
   "COMMAND_TTS_DESCRIPTION": "Sử dụng chức năng chuyển tin nhắn văn bản thành giọng nói tới tất cả các thành viên hiện đang xem kênh.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tin nhắn của bạn"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tin nhắn của bạn",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Lên lịch gửi tin nhắn sau",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Tin nhắn để gửi"
 }

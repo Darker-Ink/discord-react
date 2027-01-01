@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Priloži datoteku, lijepo bismo te zamolili",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Povuci i ispusti ili klikni za prijenos datoteke",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Povuci i ispusti ili klikni za prijenos {types} datoteke",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Slično kao: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} neobavezno",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} dodatno",
   "COMMANDS_OPTION_COUNT": "+{count, plural, few {# opcije} other {# opcija}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Unesi {minimum} ili više znakova.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Unesi između {minimum} i {maximum} znakova.",
   "COMMAND_VALIDATION_USER_ERROR": "Ovo nije valjani korisnik.",
+  "CONTENT_MATCHING": "{command} sadržaj koji odgovara **{query} **",
   "FREQUENTLY_USED": "Često korišteno",
   "FREQUENTLY_USED_COMMANDS": "Često korištene naredbe",
   "MANAGE_SERVER_INTEGRATION": "Upravljanje integracijom servera",
   "MANAGE_YOUR_AUTHORIZED_APP": "Upravljanje aplikacijom",
-  "SEARCH_COMMANDS": "Traži naredbe"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Zakazivanje poruke nije uspjelo. {error}",
+  "SCROLL_LEFT": "Listaj ulijevo",
+  "SCROLL_RIGHT": "Listaj udesno",
+  "SEARCH_COMMANDS": "Traži naredbe",
+  "STICKERS_MATCHING": "Naljepnice koje odgovaraju **{prefix}**"
 }

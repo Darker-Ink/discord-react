@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Důvod, proč chceš uživatele zabanovat (pokud ho máš)",
   "COMMAND_BAN_UNABLE": "Nemáš oprávnění zabanovat tohoto uživatele.",
   "COMMAND_BAN_USER_DESCRIPTION": "Uživatel, kterého chceš zabanovat",
+  "COMMAND_GIPHY_DESCRIPTION": "Hledat animované GIFy na webu",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Hledat GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} byl/a vyhozen/a ze serveru.",
   "COMMAND_KICK_DESCRIPTION": "Vyhodit uživatele",
   "COMMAND_KICK_ERROR": "Jejda! Při pokusu o vyhození tohoto uživatele došlo k chybě.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Tvá zpráva",
   "COMMAND_SPOILER_DESCRIPTION": "Označí tvou zprávu jako spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Tvá zpráva",
+  "COMMAND_STICKER_DESCRIPTION": "Prohledej své samolepky",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Hledat samolepku",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Připojí k tvojí zprávě (╯°□°)╯︵ ┻━┻.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Tvá zpráva",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Připojí k tvé zprávě ┬─┬ ノ( ゜-゜ノ).",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Nemáš oprávnění dočasně blokovat tohoto uživatele.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Uživatel, kterého chceš dočasně zablokovat",
   "COMMAND_TTS_DESCRIPTION": "Použít funkci převod textu na řeč k přečtení zprávy všem uživatelům právě prohlížejícím tento kanál.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tvá zpráva"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Tvá zpráva",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Naplánuj zprávu k pozdějšímu odeslání",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Zpráva k odeslání"
 }

@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Пожалуйста, прикрепите файл",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Перетащите и отпустите или щёлкните, чтобы загрузить файл.",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Перетащите и отпустите или щёлкните, чтобы загрузить файл ({types}).",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Похожие варианты: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} (необязательно)",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ ещё {count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# настройка} few {# настройки} other {# настроек}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Введите не менее {minimum} символов.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Введите от {minimum} до {maximum} символов.",
   "COMMAND_VALIDATION_USER_ERROR": "Некорректный пользователь.",
+  "CONTENT_MATCHING": "Результаты {command} по запросу **{query}**",
   "FREQUENTLY_USED": "Часто используемые",
   "FREQUENTLY_USED_COMMANDS": "Часто используемые команды",
   "MANAGE_SERVER_INTEGRATION": "Управление интеграцией сервера",
   "MANAGE_YOUR_AUTHORIZED_APP": "Управлять приложением",
-  "SEARCH_COMMANDS": "Поиск команд"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Не удалось запланировать отправку сообщения. {error}",
+  "SCROLL_LEFT": "Прокрутить влево",
+  "SCROLL_RIGHT": "Прокрутить вправо",
+  "SEARCH_COMMANDS": "Поиск команд",
+  "STICKERS_MATCHING": "Стикеры, названия которых содержат **{prefix}**"
 }

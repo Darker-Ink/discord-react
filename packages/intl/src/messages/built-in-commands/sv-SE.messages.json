@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Anledning till bannlysning, om det finns",
   "COMMAND_BAN_UNABLE": "Du har inte behörighet att bannlysa den användaren.",
   "COMMAND_BAN_USER_DESCRIPTION": "Användaren som ska bannlysas",
+  "COMMAND_GIPHY_DESCRIPTION": "Sök animerade GIF-bilder på nätet",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Sök GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} har sparkats från servern.",
   "COMMAND_KICK_DESCRIPTION": "Sparka användare",
   "COMMAND_KICK_ERROR": "Hoppsan! Vi stötte på ett fel när du skulle sparka den användaren.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Ditt meddelande",
   "COMMAND_SPOILER_DESCRIPTION": "Markerar ditt meddelande som en spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Ditt meddelande",
+  "COMMAND_STICKER_DESCRIPTION": "Sök bland dina dekaler",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Sök efter en dekal",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Lägger till (╯°□°)╯︵ ┻━┻ till ditt meddelande.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Ditt meddelande",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Lägger till ┬─┬ ノ( ゜-゜ノ) till ditt meddelande.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Du har inte behörighet att ge den användaren en timeout.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Användaren som ska ges timeout",
   "COMMAND_TTS_DESCRIPTION": "Använd text-till-tal för att tala meddelandet till alla medlemmar som visar denna kanal.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Ditt meddelande"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Ditt meddelande",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Schemalägg när ett meddelande ska skickas",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Meddelandet att skicka"
 }

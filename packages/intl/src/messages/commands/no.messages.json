@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Legg ved en fil",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Dra og slipp eller klikk for å laste opp fil",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Dra og slipp eller klikk for å laste opp {types}-fil",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Minner om: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} valgfri",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} mer",
   "COMMANDS_OPTION_COUNT": "+{count, number} valg",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Bruk {minimum} eller flere tegn.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Bruk mellom {minimum} og {maximum} tegn.",
   "COMMAND_VALIDATION_USER_ERROR": "Ikke en gyldig bruker.",
+  "CONTENT_MATCHING": "{command} innhold samsvarer **{query}**",
   "FREQUENTLY_USED": "Ofte brukt",
   "FREQUENTLY_USED_COMMANDS": "Vanlige kommandoer",
   "MANAGE_SERVER_INTEGRATION": "Administrer serverintegrasjon",
   "MANAGE_YOUR_AUTHORIZED_APP": "Administrer app",
-  "SEARCH_COMMANDS": "Søk etter kommandoer"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Meldingen ble ikke planlagt. {error}",
+  "SCROLL_LEFT": "Skroll til venstre",
+  "SCROLL_RIGHT": "Skroll til høyre",
+  "SEARCH_COMMANDS": "Søk etter kommandoer",
+  "STICKERS_MATCHING": "Klistremerker som samsvarer med **{prefix}**"
 }

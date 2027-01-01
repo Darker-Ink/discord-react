@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Adjunta un archivo",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Arrastra y suelta o haz clic para subir el archivo",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Arrastra y suelta o haz clic para subir el archivo de tipo {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Parecido a: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} opcional",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} más",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# opción} other {# opciones}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Introduce {minimum} caracteres o más.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Introduce entre {minimum} y {maximum} caracteres.",
   "COMMAND_VALIDATION_USER_ERROR": "El usuario no es válido.",
+  "CONTENT_MATCHING": "Contenido de {command} que coincide con **{query}**",
   "FREQUENTLY_USED": "Usados frecuentemente",
   "FREQUENTLY_USED_COMMANDS": "Comandos usados frecuentemente",
   "MANAGE_SERVER_INTEGRATION": "Gestionar la integración del servidor",
   "MANAGE_YOUR_AUTHORIZED_APP": "Gestionar aplicación",
-  "SEARCH_COMMANDS": "Buscar comandos"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "No se ha podido programar el mensaje. {error}",
+  "SCROLL_LEFT": "Desplazar a la izquierda",
+  "SCROLL_RIGHT": "Desplazar a la derecha",
+  "SEARCH_COMMANDS": "Buscar comandos",
+  "STICKERS_MATCHING": "Stickers que coinciden con **{prefix}**"
 }

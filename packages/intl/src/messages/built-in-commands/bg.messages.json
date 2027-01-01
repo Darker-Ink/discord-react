@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Причина за банването, ако има",
   "COMMAND_BAN_UNABLE": "Нямаш подходящи разрешения, за да баннеш този потребител.",
   "COMMAND_BAN_USER_DESCRIPTION": "Потребител, който да баннеш",
+  "COMMAND_GIPHY_DESCRIPTION": "Търсене на анимирани GIF-ове в интернет",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Търсене на GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} беше изритан(а) от сървъра.",
   "COMMAND_KICK_DESCRIPTION": "Изритай потребител",
   "COMMAND_KICK_ERROR": "Ами сега! Попаднахме на грешка, когато се опитахме да изритаме този потребител.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Твоето съобщение",
   "COMMAND_SPOILER_DESCRIPTION": "Маркира съобщението си като спойлер.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Твоето съобщение",
+  "COMMAND_STICKER_DESCRIPTION": "Потърси в стикерите си",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Потърси стикер",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Добавя (╯°□°)╯︵ ┻━┻ към съобщението ти.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Твоето съобщение",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Добавя ┬─┬ ノ( ゜-゜ノ) към съобщението ти.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Нямаш подходящите разрешения, за да наложиш таймаут на този потребител.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Потребителят, на който да наложиш таймаут",
   "COMMAND_TTS_DESCRIPTION": "Използва Text-to-Speech (текст с изговаряне) опцията, за да прочете съобщението на всички членове в канала.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Твоето съобщение"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Твоето съобщение",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Насрочи съобщение за по-късно изпращане",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Съобщението за изпращане"
 }

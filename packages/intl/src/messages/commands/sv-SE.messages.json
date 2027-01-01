@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Vänligen bifoga en fil",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Dra och släpp eller klicka för att ladda upp fil",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Dra och släpp eller klicka för att ladda upp {types}-fil",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Liknar: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} valfri",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} mer",
   "COMMANDS_OPTION_COUNT": "+{count, number} alternativ",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Ange {minimum} eller fler tecken.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Ange mellan {minimum} och {maximum} tecken.",
   "COMMAND_VALIDATION_USER_ERROR": "Ogiltig användare.",
+  "CONTENT_MATCHING": "{command}-innehåll matchar **{query}**",
   "FREQUENTLY_USED": "Ofta använda",
   "FREQUENTLY_USED_COMMANDS": "Vanligt använda kommandon",
   "MANAGE_SERVER_INTEGRATION": "Hantera serverintegration",
   "MANAGE_YOUR_AUTHORIZED_APP": "Hantera app",
-  "SEARCH_COMMANDS": "Sök kommandon"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Det gick inte att schemalägga meddelandet. {error}",
+  "SCROLL_LEFT": "Skrolla åt vänster",
+  "SCROLL_RIGHT": "Skrolla åt höger",
+  "SEARCH_COMMANDS": "Sök kommandon",
+  "STICKERS_MATCHING": "Dekaler som matchar **{prefix}**"
 }

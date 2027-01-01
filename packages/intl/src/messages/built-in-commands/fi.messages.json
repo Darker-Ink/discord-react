@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Porttikiellon mahdollinen syy",
   "COMMAND_BAN_UNABLE": "Sinulla ei ole oikeutta antaa porttikieltoa kyseiselle käyttäjälle.",
   "COMMAND_BAN_USER_DESCRIPTION": "Käyttäjä, jota porttikielto koskee",
+  "COMMAND_GIPHY_DESCRIPTION": "Etsi animoituja GIF-tiedostoja verkosta",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Etsi GIF-animaatio",
   "COMMAND_KICK_CONFIRMATION": "{user} on erotettu palvelimelta.",
   "COMMAND_KICK_DESCRIPTION": "Erota käyttäjä",
   "COMMAND_KICK_ERROR": "Hups! Kyseistä käyttäjää erotettaessa ilmeni virhe.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Viestisi",
   "COMMAND_SPOILER_DESCRIPTION": "Merkitsee viestisi spoileriksi.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Viestisi",
+  "COMMAND_STICKER_DESCRIPTION": "Etsi tarroistasi",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Etsi tarraa",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Liittää merkkijonon (╯°□°)╯︵ ┻━┻ viestiisi.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Viestisi",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Liittää ┬─┬﻿ ノ( ゜-゜ノ) -merkkijonon viestiisi.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Sinulla ei ole oikeutta asettaa kyseistä käyttäjää jäähylle.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Jäähylle asetettava käyttäjä",
   "COMMAND_TTS_DESCRIPTION": "Käytä tekstistä puheeksi -toimintoa, jos haluat, että tämä viesti luetaan ääneen kaikille tätä kanavaa tarkasteleville jäsenille.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Viestisi"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Viestisi",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Ajoita viesti lähetettäväksi myöhemmin",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Lähetettävä viesti"
 }

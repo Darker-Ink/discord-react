@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "BAN する理由（任意）",
   "COMMAND_BAN_UNABLE": "このユーザーを BAN するのに必要な権限がありません。",
   "COMMAND_BAN_USER_DESCRIPTION": "BAN 対象のユーザー",
+  "COMMAND_GIPHY_DESCRIPTION": "GIFアニメをインターネット上で検索します。",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "GIFを検索",
   "COMMAND_KICK_CONFIRMATION": "{user} がサーバーからキックされました。",
   "COMMAND_KICK_DESCRIPTION": "ユーザーをキック",
   "COMMAND_KICK_ERROR": "おっと！　ユーザーをキックしようとしたときにエラーが発生しました。",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "あなたのメッセージ",
   "COMMAND_SPOILER_DESCRIPTION": "自分のメッセージをスポイラーとしてマークします。",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "あなたのメッセージ",
+  "COMMAND_STICKER_DESCRIPTION": "スタンプを検索",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "スタンプを検索",
   "COMMAND_TABLEFLIP_DESCRIPTION": "(╯°□°)╯︵ ┻━┻をメッセージに追加します。",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "あなたのメッセージ",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "メッセージに┬─┬ ノ( ゜-゜ノ) を追加します",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "このユーザーをタイムアウトするのに必要な権限がありません。",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "タイムアウト対象のユーザー",
   "COMMAND_TTS_DESCRIPTION": "音声読み上げ機能を使って、現在このチャンネルを見ているメンバーにメッセージを読み上げます。",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "あなたのメッセージ"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "あなたのメッセージ",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "メッセージを予約して後で送信",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "送信するメッセージ"
 }

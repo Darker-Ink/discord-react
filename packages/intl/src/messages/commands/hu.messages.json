@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Fájl csatolása",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Húzással vagy kattintással tudsz fájlt feltölteni",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Húzással vagy kattintással tudsz {types}-fájlt feltölteni",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Hasonló ehhez: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} opcionális",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} még",
   "COMMANDS_OPTION_COUNT": "+{count, number} beállítás",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "A megadott karakterek számának legalább ennyinek kell lennie: {minimum}.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "A megadott karakterek számának {minimum} és {maximum} közé kell esnie.",
   "COMMAND_VALIDATION_USER_ERROR": "Érvénytelen felhasználó.",
+  "CONTENT_MATCHING": "{command} tartalom, ami egyezik ezzel: **{query}**",
   "FREQUENTLY_USED": "Gyakran használt",
   "FREQUENTLY_USED_COMMANDS": "Gyakran használt parancsok",
   "MANAGE_SERVER_INTEGRATION": "Szerverintegráció kezelése",
   "MANAGE_YOUR_AUTHORIZED_APP": "Alkalmazás kezelése",
-  "SEARCH_COMMANDS": "Parancsok keresése"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Az üzenet beütemezése sikertelen. {error}",
+  "SCROLL_LEFT": "Balra görgetés",
+  "SCROLL_RIGHT": "Jobbra görgetés",
+  "SEARCH_COMMANDS": "Parancsok keresése",
+  "STICKERS_MATCHING": "Ezzel egyező matricák: **{prefix}**"
 }

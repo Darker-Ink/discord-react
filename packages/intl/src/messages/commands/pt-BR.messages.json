@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Por favor, anexe um arquivo",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Arraste e solte ou clique para enviar arquivo",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Arraste e solte ou clique para enviar um arquivo ({types})",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Parecido com: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} opcional",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# opção} other {# opções}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Insira {minimum} caracteres ou mais.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Insira caracteres entre {minimum} e {maximum}.",
   "COMMAND_VALIDATION_USER_ERROR": "Usuário inválido.",
+  "CONTENT_MATCHING": "Resultados de conteúdo de {command} para **{query}**",
   "FREQUENTLY_USED": "Utilizados com frequência",
   "FREQUENTLY_USED_COMMANDS": "Comandos usados com frequência",
   "MANAGE_SERVER_INTEGRATION": "Gerenciar integração do servidor",
   "MANAGE_YOUR_AUTHORIZED_APP": "Gerenciar app",
-  "SEARCH_COMMANDS": "Buscar comandos"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Erro ao agendar mensagem. {error}",
+  "SCROLL_LEFT": "Role para a esquerda",
+  "SCROLL_RIGHT": "Role para a direita",
+  "SEARCH_COMMANDS": "Buscar comandos",
+  "STICKERS_MATCHING": "Resultados de figurinha para **{prefix}**"
 }

@@ -32,7 +32,9 @@ export const createScheduledMessageActions = ({ rest, dispatcher, stores }: Acti
 
     return {
       ...toMessageBody({ ...pending, nonce: undefined }, outgoing, attachments),
+      attachments,
       mobile_network_type: undefined,
+      tts: undefined,
     };
   };
 

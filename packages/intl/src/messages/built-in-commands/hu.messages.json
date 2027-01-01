@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "A kitiltás indoklása, ha van",
   "COMMAND_BAN_UNABLE": "Nincs megfelelő engedélyed a felhasználó kitiltására.",
   "COMMAND_BAN_USER_DESCRIPTION": "A kitiltandó felhasználó",
+  "COMMAND_GIPHY_DESCRIPTION": "Animált GIF-ek keresése a weben",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "GIF keresése",
   "COMMAND_KICK_CONFIRMATION": "{user} felhasználó ki lett rúgva a szerverről.",
   "COMMAND_KICK_DESCRIPTION": "Felhasználó kirúgása",
   "COMMAND_KICK_ERROR": "Hoppá! Hiba merült fel a felhasználó kirúgásakor.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Az üzeneted",
   "COMMAND_SPOILER_DESCRIPTION": "Spoilerként jelöli meg az üzenetedet.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Az üzeneted",
+  "COMMAND_STICKER_DESCRIPTION": "Keresés a matricáid között",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Matrica keresése",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Hozzáteszi a következőt az üzenetedhez: (╯°□°)╯︵ ┻━┻.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Az üzeneted",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Hozzáteszi ezt: ┬─┬ ノ( ゜-゜ノ) az üzenetedhez.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Nincs megfelelő engedélyed a felhasználó felfüggesztésére.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "A felfüggesztendő felhasználó",
   "COMMAND_TTS_DESCRIPTION": "Text-to-speech használatával olvastass fel egy üzenetet minden tagnak, aki a csatornát nézi.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Az üzeneted"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Az üzeneted",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Később elküldendő üzenetet ütemezhetsz be",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Az elküldendő üzenet"
 }

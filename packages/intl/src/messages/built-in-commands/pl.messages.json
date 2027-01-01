@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Przyczyna zbanowania, jeśli istnieje",
   "COMMAND_BAN_UNABLE": "Nie masz uprawnień wymaganych do zbanowania tego użytkownika.",
   "COMMAND_BAN_USER_DESCRIPTION": "Użytkownik, którego chcesz zbanować",
+  "COMMAND_GIPHY_DESCRIPTION": "Szukaj animowanych GIFów w Internecie",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Szukaj GIF-a",
   "COMMAND_KICK_CONFIRMATION": "Użytkownik {user} został wyrzucony z serwera.",
   "COMMAND_KICK_DESCRIPTION": "Użytkownik do wyrzucenia",
   "COMMAND_KICK_ERROR": "Ups! Podczas próby wyrzucenia użytkownika wystąpił błąd.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Twoja wiadomość",
   "COMMAND_SPOILER_DESCRIPTION": "Oznacza Twoją wiadomość jako spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Twoja wiadomość",
+  "COMMAND_STICKER_DESCRIPTION": "Przeszukaj swoje naklejki",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Wyszukaj naklejkę",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Dodaje (╯°□°)╯︵ ┻━┻ do Twojej wiadomości.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Twoja wiadomość",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Dołącza ┬─┬ ノ( ゜-゜ノ) do Twojej wiadomości.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Nie masz uprawnień wymaganych do wysłania tego użytkownika na przerwę.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Użytkownik, którego chcesz wysłać na przerwę",
   "COMMAND_TTS_DESCRIPTION": "Użyj TTS, aby przeczytać wiadomość wszystkim użytkownikom aktualnie przeglądającym kanał.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Twoja wiadomość"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Twoja wiadomość",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Zaplanuj wiadomość do wysłania później",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Wiadomość do wysłania"
 }

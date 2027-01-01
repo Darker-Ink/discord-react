@@ -22,7 +22,22 @@ const getDeleteChoices = () => {
 
 /** What Discord's own commands are described with. */
 export const BUILT_IN_TEXTS: Record<BuiltInName, CommandText> = {
+  gif: {
+    description: t.COMMAND_GIPHY_DESCRIPTION,
+    options: { query: { description: t.COMMAND_GIPHY_QUERY_DESCRIPTION } },
+  },
+
+  sticker: {
+    description: t.COMMAND_STICKER_DESCRIPTION,
+    options: { query: { description: t.COMMAND_STICKER_QUERY_DESCRIPTION } },
+  },
+
   leave: { description: t.LEAVE_GROUP_DM, options: { silent: { description: t.LEAVE_GROUP_DM_SILENTLY } } },
+
+  schedule: {
+    description: t.SCHEDULED_MESSAGES_COMMAND_DESCRIPTION,
+    options: { message: { description: t.SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION } },
+  },
 
   shrug: {
     description: t.COMMAND_SHRUG_DESCRIPTION,

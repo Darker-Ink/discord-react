@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Voeg een bestand toe",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Sleep en plaats of klik om bestand te uploaden",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Sleep en zet neer, of klik om {types}-bestand te uploaden",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Lijkt op: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} optioneel",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} extra",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# optie} other {# opties}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Voer {minimum} of meer tekens in.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Voer tussen {minimum} en {maximum} tekens in.",
   "COMMAND_VALIDATION_USER_ERROR": "Geen geldige gebruiker.",
+  "CONTENT_MATCHING": "{command} content dat overeenkomt met **{query}**",
   "FREQUENTLY_USED": "Vaak gebruikt",
   "FREQUENTLY_USED_COMMANDS": "Veelgebruikte opdrachten",
   "MANAGE_SERVER_INTEGRATION": "Serverintegratie beheren",
   "MANAGE_YOUR_AUTHORIZED_APP": "App beheren",
-  "SEARCH_COMMANDS": "Zoeken naar opdrachten"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Bericht plannen mislukt. {error}",
+  "SCROLL_LEFT": "Naar links scrollen",
+  "SCROLL_RIGHT": "Naar rechts scrollen",
+  "SEARCH_COMMANDS": "Zoeken naar opdrachten",
+  "STICKERS_MATCHING": "Stickers die overeenkomen met **{prefix}**"
 }

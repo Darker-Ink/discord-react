@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Bitte hänge eine Datei an",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Ziehen und ablegen oder klicken, um Datei hochzuladen",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Ziehen und ablegen oder klicken, um Datei ({types}) hochzuladen",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Ähnlich wie: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} weitere",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# Option} other {# Optionen}}",
   "COMMAND_SECTION_BUILT_IN_NAME": "Integriert",
@@ -22,9 +23,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Gib {minimum} oder mehr Zeichen ein.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Gib zwischen {minimum} und {maximum} Zeichen ein.",
   "COMMAND_VALIDATION_USER_ERROR": "Kein gültiger Nutzer.",
+  "CONTENT_MATCHING": "**{query}** entsprechende {command}-Inhalte",
   "FREQUENTLY_USED": "Häufig verwendet",
   "FREQUENTLY_USED_COMMANDS": "Häufig verwendete Befehle",
   "MANAGE_SERVER_INTEGRATION": "Server-Integration verwalten",
   "MANAGE_YOUR_AUTHORIZED_APP": "App verwalten",
-  "SEARCH_COMMANDS": "Befehle durchsuchen"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Nachricht konnte nicht geplant werden. {error}",
+  "SCROLL_LEFT": "Nach links scrollen",
+  "SCROLL_RIGHT": "Nach rechts scrollen",
+  "SEARCH_COMMANDS": "Befehle durchsuchen",
+  "STICKERS_MATCHING": "Stickers mit **{prefix}**"
 }

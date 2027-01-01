@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "De reden voor verbanning, indien van toepassing",
   "COMMAND_BAN_UNABLE": "Je hebt niet de juiste bevoegdheid om die gebruiker te verbannen.",
   "COMMAND_BAN_USER_DESCRIPTION": "De gebruiker die verbannen moet worden",
+  "COMMAND_GIPHY_DESCRIPTION": "Zoek geanimeerde GIF's op internet",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Gifje zoeken",
   "COMMAND_KICK_CONFIRMATION": "{user} is van de server verwijderd.",
   "COMMAND_KICK_DESCRIPTION": "Gebruiker verwijderen",
   "COMMAND_KICK_ERROR": "Oeps! Er is een probleem opgetreden tijdens het verwijderen van die gebruiker.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Je bericht",
   "COMMAND_SPOILER_DESCRIPTION": "Dit markeert je bericht als spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Je bericht",
+  "COMMAND_STICKER_DESCRIPTION": "Zoeken in je stickers",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Zoeken naar een sticker",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Voegt (╯°□°)╯︵ ┻━┻ toe aan je bericht.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Je bericht",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Voegt ┬─┬ ノ( ゜-゜ノ) toe aan je bericht.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Je hebt niet de juiste bevoegdheid om die gebruiker een time-out te geven.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "De gebruiker die een time-out moet krijgen",
   "COMMAND_TTS_DESCRIPTION": "Gebruik tekst-naar-spraak om het bericht voor te lezen aan alle leden die het kanaal momenteel bekijken.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Je bericht"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Je bericht",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Plan een bericht in om later te verzenden",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Het bericht dat je wilt verzenden"
 }

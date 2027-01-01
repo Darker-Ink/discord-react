@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "차단 사유",
   "COMMAND_BAN_UNABLE": "해당 사용자를 차단할 권한이 없어요.",
   "COMMAND_BAN_USER_DESCRIPTION": "차단할 사용자",
+  "COMMAND_GIPHY_DESCRIPTION": "인터넷에서 GIF 검색하기",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "GIF 검색하기",
   "COMMAND_KICK_CONFIRMATION": "{user} 님이 서버에서 추방되었어요.",
   "COMMAND_KICK_DESCRIPTION": "사용자 추방",
   "COMMAND_KICK_ERROR": "이런! 해당 사용자를 추방하는 과정에서 오류가 발생했어요.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "내 메시지",
   "COMMAND_SPOILER_DESCRIPTION": "메시지를 스포일러로 표시해요.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "내 메시지",
+  "COMMAND_STICKER_DESCRIPTION": "스티커 검색하기",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "스티커 검색하기",
   "COMMAND_TABLEFLIP_DESCRIPTION": "메시지에 (╯°□°)╯︵ ┻━┻ 붙이기.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "내 메시지",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "메시지에 ┬─┬﻿ ノ( ゜-゜ノ) 붙이기.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "해당 사용자에게 타임아웃을 적용할 권한이 없어요.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "타임아웃을 적용할 사용자",
   "COMMAND_TTS_DESCRIPTION": "이 채널을 보고 있는 멤버에게 텍스트 음성 변환(TTS) 메시지 보내기.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "내 메시지"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "내 메시지",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "나중에 보낼 메시지 예약",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "보낼 메시지"
 }

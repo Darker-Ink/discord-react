@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Joins un fichier",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Glisse et dépose ou clique pour uploader un fichier",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Glisse et dépose ou clique pour uploader un fichier {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Similaire à : {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+ {count} facultatif",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ {count} en plus",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# option} other {# options}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Saisis un minimum de {minimum} caractères.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Saisis entre {minimum} et {maximum} caractères.",
   "COMMAND_VALIDATION_USER_ERROR": "Utilisateur invalide.",
+  "CONTENT_MATCHING": "{command} correspond à **{query}**",
   "FREQUENTLY_USED": "Fréquemment utilisés",
   "FREQUENTLY_USED_COMMANDS": "Commandes souvent utilisées",
   "MANAGE_SERVER_INTEGRATION": "Gérer l'intégration du serveur",
   "MANAGE_YOUR_AUTHORIZED_APP": "Gérer l'application",
-  "SEARCH_COMMANDS": "Rechercher des commandes"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Échec de la programmation du message. {error}",
+  "SCROLL_LEFT": "Défile vers la gauche",
+  "SCROLL_RIGHT": "Défiler vers la droite",
+  "SEARCH_COMMANDS": "Rechercher des commandes",
+  "STICKERS_MATCHING": "Autocollants correspondant à **{prefix}**"
 }

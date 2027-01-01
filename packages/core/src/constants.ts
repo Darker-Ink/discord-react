@@ -1001,6 +1001,8 @@ export const ErrorCode = {
   /** The user can't ask for a review of this violation now. */
   ReviewNotAllowed: 522001,
 
+  TooManyScheduledMessages: 640003,
+
   /** Joining a big server that's only for adults. */
   LargeGuildAgeRestricted: 700000,
 } as const;

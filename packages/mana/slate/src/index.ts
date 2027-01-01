@@ -114,7 +114,7 @@ export {
   type CommandUseScore,
   type ScoredApplicationCommand,
 } from './core/applicationCommands';
-export type { ApplicationCommandAutocompleteRequest } from './core/context';
+export type { ApplicationCommandAutocompleteRequest, CommandFind, CommandFinds } from './core/context';
 export { MessageUploads, type MessageUploadsProps } from './components/ChannelTextArea/MessageUploads';
 export {
   classifyFile,

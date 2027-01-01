@@ -25,6 +25,7 @@ import {
   ListNavigatorContainer,
   ListNavigatorItem,
   ListNavigatorProvider,
+  Spinner,
   Text,
   useListNavigator,
   type AdvancedScrollerHandle,
@@ -68,6 +69,7 @@ import {
 } from '../../core/applicationCommands';
 import { createMentionResolver } from '../../core/plugins/withApplicationCommands';
 import {
+  type CommandFinds,
   useEditorContext,
   type EditorCustomEmoji,
   type ApplicationCommandContext,
@@ -85,6 +87,8 @@ import noResultsStyles from '../ApplicationCommands/NoAutocompleteResults.module
 import type { ChannelEditorHandle } from '../ChannelTextArea/ChannelEditor';
 import { useCaretRect } from './useCaretRect';
 import styles from './Autocomplete.module.css';
+import findsStyles from './CommandFinds.module.css';
+import { PictureFinds } from './PictureFinds';
 import rowStyles from './AutocompleteRow.module.css';
 
 // The chat input's autocomplete (the client's ChannelAutocomplete): `@` mentions, `#` channels, `:` emoji, `/`
@@ -147,6 +151,7 @@ type Query =
       required: ApplicationCommandOption[];
       optional: ApplicationCommandOption[];
     }
+  | { type: 'FINDS'; text: string; finds: CommandFinds | null }
   | { type: 'CHOICES'; text: string; choices: ApplicationCommandOptionChoice[]; isLoading: boolean; isError: boolean };
 
 const FocusMode = { AUTO: 0, AUTO_WHEN_FILTERED: 1, MANUAL: 2 } as const;
@@ -182,12 +187,15 @@ const resultCount = (query: Query) => {
       return query.required.length + query.optional.length;
     case 'CHOICES':
       return query.choices.length;
+    case 'FINDS':
+      return query.finds == null ? 0 : query.finds.items.length;
   }
 };
 
 const focusMode = (query: Query) => (query.type === 'COMMAND_OPTIONS' ? FocusMode.AUTO_WHEN_FILTERED : FocusMode.AUTO);
 
-const isLoading = (query: Query) => query.type === 'CHOICES' && query.isLoading;
+const isLoading = (query: Query) =>
+  (query.type === 'CHOICES' && query.isLoading) || (query.type === 'FINDS' && query.finds == null);
 
 const getQueryKey = (query: Query) => `${query.type}\0${query.text}\0${isLoading(query)}`;
 
@@ -204,6 +212,8 @@ export interface AutocompleteRowProps {
   index: number;
   selected: boolean;
   small?: boolean;
+  /** Next to each other, without space around what's in them. */
+  isHorizontal?: boolean;
   selectable?: boolean;
   className?: string;
   onClick: (index: number) => void;
@@ -216,6 +226,7 @@ export const AutocompleteRow = ({
   index,
   selected,
   small,
+  isHorizontal = false,
   selectable = true,
   className: rowClassName,
   onClick,
@@ -226,7 +237,7 @@ export const AutocompleteRow = ({
   const className = clsx(
     rowStyles.clickable,
     rowClassName,
-    rowStyles.autocompleteRowVertical,
+    isHorizontal ? rowStyles.autocompleteRowHorizontal : rowStyles.autocompleteRowVertical,
     small && rowStyles.autocompleteRowVerticalSmall,
   );
   const content = <div className={rowStyles.base}>{typeof children === 'function' ? children(hovered) : children}</div>;
@@ -329,7 +340,7 @@ const Divider = () => (
 );
 Divider.displayName = 'AutocompleteDivider';
 
-const Title = ({ title }: { title: string }) => {
+const Title = ({ title }: { title: ReactNode }) => {
   const { id } = useContext(AutocompleteIdContext);
   return (
     <div className={rowStyles.base}>
@@ -561,6 +572,16 @@ export const Autocomplete = ({
       };
     };
 
+    const findsQuery = (): Query | null => {
+      if (!commandsEnabled || activeCommand == null || activeOption == null) return null;
+      const optionText = getCommandOptionText(
+        { [activeOption.name]: editor.getCurrentCommandOptionValue() },
+        activeOption.name,
+      ).trim();
+      const finds = optionText === '' ? undefined : resolvers.searchWithCommand?.(activeCommand, optionText);
+      return finds === undefined ? null : { type: 'FINDS', text: optionText, finds };
+    };
+
     const mentionsQuery = (text: string): Query => {
       const users = permissions.users
         ? (
@@ -612,7 +633,7 @@ export const Autocomplete = ({
       forCommandOption: activeOption != null && activeOption.type !== ApplicationCommandOptionType.STRING,
     });
 
-    const choices = choicesQuery();
+    const choices = choicesQuery() ?? findsQuery();
     if (choices != null) return choices;
     if (commandsEnabled && !isAtStart && activeCommand?.options != null && activeOption == null && word != null) {
       const states = commands.store.getOptionStates();
@@ -764,7 +785,7 @@ export const Autocomplete = ({
   useEffect(() => setPositioned(visible && query != null), [query, visible]);
 
   const select = useCallback(
-    (index: number) => {
+    (index: number, isInsert = false) => {
       const editor = editorRef.current;
       if (query == null || editor == null) return false;
       switch (query.type) {
@@ -815,6 +836,11 @@ export const Autocomplete = ({
           editor.insertAutocomplete(text, text);
           break;
         }
+        case 'FINDS': {
+          if (query.finds?.items[index] == null) return false;
+          query.finds.onPick(index, isInsert);
+          break;
+        }
         case 'CHOICES': {
           const choice = query.choices[index];
           if (choice == null) return false;
@@ -845,7 +871,7 @@ export const Autocomplete = ({
           }
           return false;
         }
-        return select(selectedIndex);
+        return select(selectedIndex, !isEnter);
       },
       onSpace: () => false,
       onMoveSelection: (delta) => {
@@ -879,10 +905,42 @@ export const Autocomplete = ({
     const rowProps = (index: number) => ({
       index,
       selected: selectedIndex === index,
-      onClick: select,
+      onClick: (clicked: number) => select(clicked),
       onHover: handleHover,
     });
     switch (query.type) {
+      case 'FINDS':
+        return query.finds == null ? (
+          <Spinner className={findsStyles.spinner} type={Spinner.Type.SPINNING_CIRCLE} />
+        ) : (
+          <Fragment key="finds">
+            <Title title={query.finds.title} />
+            {query.finds.layout === 'pictures' ? (
+              <PictureFinds>
+                {query.finds.items.map((item, i) => (
+                  <AutocompleteRow key={item.key} className={findsStyles.picture} isHorizontal {...rowProps(i)}>
+                    {(hovered) => item.render(hovered || selectedIndex === i)}
+                  </AutocompleteRow>
+                ))}
+              </PictureFinds>
+            ) : (
+              query.finds.items.map((item, i) => (
+                <Row key={item.key} small {...rowProps(i)}>
+                  {(hovered) => (
+                    <RowContent>
+                      <RowIcon>{item.render(hovered || selectedIndex === i)}</RowIcon>
+                      <RowPrimary>
+                        <RowHeading>{item.name}</RowHeading>
+                        {item.note != null && <RowSecondary>{item.note}</RowSecondary>}
+                      </RowPrimary>
+                      {item.group != null && <RowSecondary>{item.group}</RowSecondary>}
+                    </RowContent>
+                  )}
+                </Row>
+              ))
+            )}
+          </Fragment>
+        );
       case 'MENTIONS': {
         const { users, globals, roles, text, usersDenied, hideDescription } = query;
         if (users.length + globals.length + roles.length === 0) return null;

@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Vui lòng đính kèm một tệp tin",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Kéo và thả hoặc nhấp để tải lên tệp tin",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Kéo và thả hoặc nhấp để tải lên tệp {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Tương tự với: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} tùy chọn",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "Cộng thêm {count}",
   "COMMANDS_OPTION_COUNT": "+{count, number} tùy chọn",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Nhập {minimum} ký tự trở lên.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Nhập từ {minimum} đến {maximum} ký tự.",
   "COMMAND_VALIDATION_USER_ERROR": "Không phải là người dùng hợp lệ.",
+  "CONTENT_MATCHING": "{command} trùng với nội dung **{query}**",
   "FREQUENTLY_USED": "Thường được sử dụng",
   "FREQUENTLY_USED_COMMANDS": "Lệnh Thường Dùng",
   "MANAGE_SERVER_INTEGRATION": "Tích Hợp Quản Lý Máy Chủ",
   "MANAGE_YOUR_AUTHORIZED_APP": "Quản Lý Ứng Dụng",
-  "SEARCH_COMMANDS": "Tìm kiếm câu lệnh"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Không thể lên lịch tin nhắn. {error}",
+  "SCROLL_LEFT": "Cuộn sang trái",
+  "SCROLL_RIGHT": "Cuộn sang phải",
+  "SEARCH_COMMANDS": "Tìm kiếm câu lệnh",
+  "STICKERS_MATCHING": "Sticker khớp với **{prefix}**"
 }

@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Prašome pridėti failą",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Nuvilk failą arba spustelėk, kad jį įkeltum",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Nuvilk arba spustelėk, kad įkeltum {types} failą",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Panašu į: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} neprivaloma",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+ dar {count}",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# parinktis} few {# parinktys} other {# parinkčių}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Įvesk {minimum} simbolių arba daugiau.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Įvesk tarp {minimum} ir {maximum} simbolių.",
   "COMMAND_VALIDATION_USER_ERROR": "Netinkamas naudotojas.",
+  "CONTENT_MATCHING": "{command} turinio atitikmuo **{query}**",
   "FREQUENTLY_USED": "Dažniausiai naudojamas",
   "FREQUENTLY_USED_COMMANDS": "Dažnai naudojamos komandos",
   "MANAGE_SERVER_INTEGRATION": "Tvarkyti serverio integraciją",
   "MANAGE_YOUR_AUTHORIZED_APP": "Tvarkyti programėlę",
-  "SEARCH_COMMANDS": "Ieškok komandų"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Nepavyko suplanuoti žinutės. {error}",
+  "SCROLL_LEFT": "Slink kairėn",
+  "SCROLL_RIGHT": "Slink dešinėn",
+  "SEARCH_COMMANDS": "Ieškok komandų",
+  "STICKERS_MATCHING": "Lipdukai, atitinkantys **{prefix}**"
 }

@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Причина заблокувати, якщо є",
   "COMMAND_BAN_UNABLE": "У вас немає необхідних дозволів, щоби заблокувати цього користувача.",
   "COMMAND_BAN_USER_DESCRIPTION": "Користувач, якого треба заблокувати",
+  "COMMAND_GIPHY_DESCRIPTION": "Шукати анімовані зображення в Інтернеті",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Пошук GIF",
   "COMMAND_KICK_CONFIRMATION": "Користувач {user} вигнаний із сервера.",
   "COMMAND_KICK_DESCRIPTION": "Вигнати користувача",
   "COMMAND_KICK_ERROR": "Йой. Відбулася якась помилка під час спроби вигнати цього користувача.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Твоє повідомлення",
   "COMMAND_SPOILER_DESCRIPTION": "Позначає твоє повідомлення як спойлер.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Твоє повідомлення",
+  "COMMAND_STICKER_DESCRIPTION": "Пошук серед стікерів",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Шукати стікер",
   "COMMAND_TABLEFLIP_DESCRIPTION": "Додає до вашого повідомлення (╯°□°)╯︵ ┻━┻",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Твоє повідомлення",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "Додає ┬─┬ ノ (゜-゜ノ) до твого повідомлення.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "У вас немає необхідних дозволів, щоби тимчасово заблокувати цього користувача.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Користувач, якого треба тимчасово заблокувати",
   "COMMAND_TTS_DESCRIPTION": "Використовуй синтез мови для зачитування повідомлення всім учасникам, що знаходяться на каналі.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Твоє повідомлення"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Твоє повідомлення",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Запланувати повідомлення на потім",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Повідомлення для надсилання"
 }

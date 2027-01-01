@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "请添加文件",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "拖拽上传，或点击上传文件",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "拖拽或点击上传{types}文件",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "类似于：{queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} 可选",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "增加 {count}",
   "COMMANDS_OPTION_COUNT": "+{count, number} 选项",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "输入 {minimum} 个或更多的字符。",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "输入 {minimum} 到 {maximum} 个字符。",
   "COMMAND_VALIDATION_USER_ERROR": "非有效用户。",
+  "CONTENT_MATCHING": "{command} 内容匹配 **{query}**",
   "FREQUENTLY_USED": "常用",
   "FREQUENTLY_USED_COMMANDS": "常用命令",
   "MANAGE_SERVER_INTEGRATION": "管理服务器集成",
   "MANAGE_YOUR_AUTHORIZED_APP": "管理 APP",
-  "SEARCH_COMMANDS": "搜索命令"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "消息定时失败。{error}",
+  "SCROLL_LEFT": "向左滚动",
+  "SCROLL_RIGHT": "向右滚动",
+  "SEARCH_COMMANDS": "搜索命令",
+  "STICKERS_MATCHING": "符合 **{prefix}**的贴纸"
 }

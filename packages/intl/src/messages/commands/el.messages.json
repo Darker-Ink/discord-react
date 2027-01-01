@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Επισύναψε ένα αρχείο",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Σύρε και άφησε ή κάνε κλικ για να μεταφορτώσεις το αρχείο",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Σύρε και άφησε ή κάνε κλικ για να μεταφορτώσεις το αρχείο {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Παρόμοια με: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} προαιρετικό",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} περισσότερα",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# επιλογή} other {# επιλογές}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Συμπλήρωσε {minimum} ή περισσότερους χαρακτήρες.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Συμπλήρωσε από {minimum} έως και {maximum} χαρακτήρες.",
   "COMMAND_VALIDATION_USER_ERROR": "Μη έγκυρος χρήστης.",
+  "CONTENT_MATCHING": "{command} περιεχόμενο που αντιστοιχεί σε **{query}**",
   "FREQUENTLY_USED": "Χρησιμοποιούνται συχνά",
   "FREQUENTLY_USED_COMMANDS": "Συχνά χρησιμοποιούμενες Εντολές",
   "MANAGE_SERVER_INTEGRATION": "Διαχείριση ενσωμάτωσης διακομιστή",
   "MANAGE_YOUR_AUTHORIZED_APP": "Διαχείριση εφαρμογής",
-  "SEARCH_COMMANDS": "Αναζήτηση εντολών"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Ο προγραμματισμός του μηνύματος απέτυχε. {error}",
+  "SCROLL_LEFT": "Κύλιση προς τα αριστερά",
+  "SCROLL_RIGHT": "Κύλιση προς τα δεξιά",
+  "SEARCH_COMMANDS": "Αναζήτηση εντολών",
+  "STICKERS_MATCHING": "Αυτοκόλλητα που αντιστοιχούν σε **{prefix}**"
 }

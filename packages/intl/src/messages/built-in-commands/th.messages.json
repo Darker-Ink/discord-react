@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "เหตุผลที่แบน หากมี",
   "COMMAND_BAN_UNABLE": "คุณไม่มีสิทธิ์การอนุญาตที่เหมาะสมในการแบนผู้ใช้รายนั้น",
   "COMMAND_BAN_USER_DESCRIPTION": "ผู้ใช้ที่จะถูกแบน",
+  "COMMAND_GIPHY_DESCRIPTION": "ค้นหาภาพ GIF เคลื่อนไหว บนเว็บ",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "ค้นหา GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} ถูกเตะออกจากเซิร์ฟเวอร์",
   "COMMAND_KICK_DESCRIPTION": "เตะผู้ใช้",
   "COMMAND_KICK_ERROR": "แย่แล้ว! เราพบข้อผิดพลาดระหว่างการพยายามเตะผู้ใช้รายนั้น",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "ข้อความของคุณ",
   "COMMAND_SPOILER_DESCRIPTION": "ทำเครื่องหมายข้อความเป็นสปอยล์",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "ข้อความของคุณ",
+  "COMMAND_STICKER_DESCRIPTION": "ค้นหาสติกเกอร์ของคุณ",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "ค้นหาสติกเกอร์",
   "COMMAND_TABLEFLIP_DESCRIPTION": "เพิ่ม (╯°□°)╯︵ ┻━┻ ลงในข้อความของคุณ",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "ข้อความของคุณ",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "เติม ┬─┬ ノ( ゜-゜ノ) ไปในข้อความของคุณ",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "คุณไม่มีสิทธิ์การอนุญาตที่เหมาะสมในการกำหนดการหมดเวลาให้ผู้ใช้รายนั้น",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "ผู้ใช้ที่จะถูกกำหนดให้หมดเวลา",
   "COMMAND_TTS_DESCRIPTION": "ใช้ระบบอ่านออกเสียงเพื่ออ่านข้อความให้สมาชิกทุกคนที่ดูช่องนี้อยู่ฟัง",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "ข้อความของคุณ"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "ข้อความของคุณ",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "กำหนดเวลาส่งข้อความไว้ภายหลัง",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "ข้อความที่จะส่ง"
 }

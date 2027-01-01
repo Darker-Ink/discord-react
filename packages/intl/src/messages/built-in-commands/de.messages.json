@@ -6,6 +6,8 @@
   "COMMAND_BAN_REASON_DESCRIPTION": "Begründung für das Bannen, wenn vorhanden",
   "COMMAND_BAN_UNABLE": "Du bist nicht berechtigt, diesen Benutzer zu bannen.",
   "COMMAND_BAN_USER_DESCRIPTION": "Der zu bannende Benutzer",
+  "COMMAND_GIPHY_DESCRIPTION": "Animierte GIFs im Web suchen.",
+  "COMMAND_GIPHY_QUERY_DESCRIPTION": "Suche nach GIF",
   "COMMAND_KICK_CONFIRMATION": "{user} wurde vom Server gekickt.",
   "COMMAND_KICK_DESCRIPTION": "Benutzer kicken",
   "COMMAND_KICK_ERROR": "Ups! Beim Versuch, den Benutzer zu kicken, ist ein Fehler aufgetreten.",
@@ -28,6 +30,8 @@
   "COMMAND_SHRUG_MESSAGE_DESCRIPTION": "Deine Nachricht",
   "COMMAND_SPOILER_DESCRIPTION": "Markiert deine Nachricht als Spoiler.",
   "COMMAND_SPOILER_MESSAGE_DESCRIPTION": "Deine Nachricht",
+  "COMMAND_STICKER_DESCRIPTION": "Deine Sticker durchsuchen",
+  "COMMAND_STICKER_QUERY_DESCRIPTION": "Nach einem Sticker suchen",
   "COMMAND_TABLEFLIP_DESCRIPTION": "(╯°□°)╯︵ ┻━┻ an deine Nachricht anhängen.",
   "COMMAND_TABLEFLIP_MESSAGE_DESCRIPTION": "Deine Nachricht",
   "COMMAND_TABLEUNFLIP_DESCRIPTION": "┬─┬﻿ ノ( ゜-゜ノ) an deine Nachricht anhängen.",
@@ -43,5 +47,7 @@
   "COMMAND_TIMEOUT_UNABLE": "Du bist nicht berechtigt, diesen Benutzer ins Timeout zu schicken.",
   "COMMAND_TIMEOUT_USER_DESCRIPTION": "Der vom Timeout betroffene Benutzer",
   "COMMAND_TTS_DESCRIPTION": "Text-zu-Sprache verwenden, um die Nachricht jedem Benutzer in diesem Kanal vorzulesen.",
-  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Deine Nachricht"
+  "COMMAND_TTS_MESSAGE_DESCRIPTION": "Deine Nachricht",
+  "SCHEDULED_MESSAGES_COMMAND_DESCRIPTION": "Plane eine Nachricht, die später gesendet wird",
+  "SCHEDULED_MESSAGES_COMMAND_MESSAGE_DESCRIPTION": "Die zu sendende Nachricht"
 }

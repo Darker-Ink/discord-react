@@ -2,6 +2,7 @@
   "APPLICATION_COMMAND_FILE_ATTACHMENT": "Vedhæft en fil",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT": "Træk og slip eller klik for at uploade fil",
   "APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES": "Træk og slip eller klik for at uploade fil af typen {types}",
+  "AUTOCOMPLETE_STICKERS_QUERY_MATCH": "Svarende til: {queryMatch}",
   "COMMANDS_OPTIONAL_COUNT": "+{count} valgfri",
   "COMMANDS_OPTIONAL_COUNT_REMAINING": "+{count} mere",
   "COMMANDS_OPTION_COUNT": "+{count, plural, one {# indstilling} other {# indstillinger}}",
@@ -23,9 +24,14 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Indtast {minimum} eller flere tegn.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Indtast mellem {minimum} og {maximum} tegn.",
   "COMMAND_VALIDATION_USER_ERROR": "Ikke en gyldig bruger.",
+  "CONTENT_MATCHING": "{command} indhold, der matcher **{query}**",
   "FREQUENTLY_USED": "Ofte brugt",
   "FREQUENTLY_USED_COMMANDS": "Ofte brugte kommandoer",
   "MANAGE_SERVER_INTEGRATION": "Administrer serverintegration",
   "MANAGE_YOUR_AUTHORIZED_APP": "Administrer app",
-  "SEARCH_COMMANDS": "Søg efter kommandoer"
+  "SCHEDULED_MESSAGES_FAILED_TO_CREATE": "Kunne ikke planlægge beskeden. {error}",
+  "SCROLL_LEFT": "Scroll til venstre",
+  "SCROLL_RIGHT": "Scroll til højre",
+  "SEARCH_COMMANDS": "Søg efter kommandoer",
+  "STICKERS_MATCHING": "Stickers matcher **{prefix}**"
 }
