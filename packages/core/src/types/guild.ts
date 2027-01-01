@@ -41,4 +41,9 @@ export interface Member extends Omit<APIGuildMember, 'user' | 'deaf' | 'mute' | 
 
 export type Role = APIRole;
 
-export type StageInstance = APIStageInstance;
+export type StageInstance = APIStageInstance & {
+  /** Everyone who can join hears about it. */
+  send_start_notification?: boolean;
+
+  host_id?: string | null;
+};

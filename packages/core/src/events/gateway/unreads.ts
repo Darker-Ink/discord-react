@@ -1,4 +1,4 @@
-import type { GuildSettings } from '@core/types';
+import type { GuildSettings, SavedMessage } from '@core/types';
 import type { RawMember, RawVoiceState } from '@core/gateway/normalize';
 import type { ChannelLatest } from './channels';
 
@@ -47,4 +47,12 @@ export interface UnreadEvents {
     /** User ids. */
     removed_voice_states?: string[];
   };
+
+  /** On every device. */
+  RECENT_MENTION_DELETE: { message_id: string };
+
+  /** Also when a bookmark gets a reminder, or the other way around. */
+  SAVED_MESSAGE_CREATE: SavedMessage;
+
+  SAVED_MESSAGE_DELETE: { channel_id: string; message_id: string };
 }

@@ -7,7 +7,7 @@ import type { GuildsState } from '@core/stores/guilds';
 import type { GuildSettingsState } from '@core/stores/guildSettings';
 import { isBlockedOrIgnored, type RelationshipsState } from '@core/stores/relationships';
 import type { Channel, Message } from '@core/types';
-import { isMentioned } from './isMentioned';
+import { getIgnoredMentions, isMentioned } from './isMentioned';
 import { getNotificationLevel, getThreadNotificationLevel } from './notificationLevel';
 import type { UnreadReader } from './unreadReader';
 
@@ -30,11 +30,11 @@ export const createMentionRules = (
     return guildSettings.getState().settings[guildId ?? DIRECT_MESSAGES];
   };
 
-  /** Everything except what a server's settings say about @everyone and roles. */
+  /** `ignoresSettings` is for what counts although the server's settings say that @everyone or roles don't. */
   const isUserMentioned = (message: Message, channel: Channel, { ignoresSettings = false } = {}) => {
     const { userId, member } = permissions.getViewer(channel.guild_id ?? '');
 
-    return isMentioned(message, { userId, member, settings: ignoresSettings ? undefined : getSettings(channel) });
+    return isMentioned(message, { userId, member, ...(!ignoresSettings && getIgnoredMentions(getSettings(channel))) });
   };
 
   const notifiesOnEveryMessage = (channel: Channel) => {

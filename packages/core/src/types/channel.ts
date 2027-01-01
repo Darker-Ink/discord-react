@@ -58,6 +58,9 @@ export interface Channel {
   is_message_request_timestamp?: string | null;
   is_spam?: boolean;
 
+  /** An app made the group. */
+  managed?: boolean;
+
   /** About the other person in a DM. */
   safety_warnings?: SafetyWarning[];
 

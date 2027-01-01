@@ -41,9 +41,11 @@ import { createReactorsStore } from './reactors';
 import { createPrivateChannelsStore } from './privateChannels';
 import { createReaders } from './createReaders';
 import { createReadStatesStore } from './readStates';
+import { createRecentMentionsStore } from './recentMentions';
 import { createRelationshipsStore } from './relationships';
 import { createActivityInstancesStore } from './activityInstances';
 import { createEventRsvpsStore } from './eventRsvps';
+import { createSavedMessagesStore } from './savedMessages';
 import { createScheduledEventsStore } from './scheduledEvents';
 import { createSearchStore } from './search';
 import { createSessionStore } from './session';
@@ -123,6 +125,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
   const ownPresence = createOwnPresenceStore(independent);
   const readers = createReaders(independent);
   const messages = createMessagesStore(dispatcher, independent);
+  const savedMessages = createSavedMessagesStore(dispatcher, independent);
+  const recentMentions = createRecentMentionsStore(dispatcher, independent, readers.permissions);
   const messagePreviews = createMessagePreviewsStore(dispatcher, independent);
   const readStates = createReadStatesStore(dispatcher, { ...independent, messages }, readers);
   const forumPosts = createForumPostsStore(dispatcher, { ...independent, readStates });
@@ -132,6 +136,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
     ...independent,
     messages,
     messagePreviews,
+    savedMessages,
+    recentMentions,
     readStates,
     ownPresence,
     threadMemberLists: createThreadMemberListsStore({ ...independent, ownPresence }),

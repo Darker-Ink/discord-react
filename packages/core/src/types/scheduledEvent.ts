@@ -22,6 +22,9 @@ export interface EventException {
 
 export type ScheduledEvent = APIGuildScheduledEvent & {
   guild_scheduled_event_exceptions?: EventException[];
+
+  /** Why Discord sent the update, when it's for a notification. 1 is that it starts. */
+  notification_type?: number | null;
 };
 
 /** Someone's answer to an event. */

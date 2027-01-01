@@ -175,6 +175,11 @@ export const createUnreadReader = (
     hasNewMessages,
 
     isMutedAnywhere,
+
+    /** False for age-restricted channels when the user isn't old enough. */
+    canSeeContent,
+
+    /** Whether the user can read the channel, and it still changes. */
     canTrack,
 
     /** Whether the user is looking at the newest message, so that it's read as soon as it's there. */

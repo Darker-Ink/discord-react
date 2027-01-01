@@ -1,8 +1,10 @@
-import type { EventException, EventUser } from '@core/types';
+import type { EventException, EventUser, ScheduledEvent } from '@core/types';
 
 type EventUserChange = EventUser & { guild_id: string };
 
 export interface ScheduledEventEvents {
+  GUILD_SCHEDULED_EVENT_UPDATE: ScheduledEvent;
+
   /** The answer replaces the one they had. */
   GUILD_SCHEDULED_EVENT_USER_ADD: EventUserChange;
 

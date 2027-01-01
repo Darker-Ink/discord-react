@@ -1,6 +1,8 @@
 import type { RawChannel } from '@core/gateway/normalize';
 import type { ArchivedThreadList } from '@core/stores/archivedThreads';
-import type { Message, ThreadMember } from '@core/types';
+import type { RecentMentionsState } from '@core/stores/recentMentions';
+import type { BookmarkPage } from '@core/stores/savedMessages';
+import type { AppNotification, Message, SavedMessage, ThreadMember } from '@core/types';
 
 export interface ChannelRead {
   channelId: string;
@@ -24,6 +26,23 @@ export interface ThreadsLoaded {
 type PreviewedMessages = Record<string, Message | null>;
 
 export interface UnreadClientEvents {
+  /** Something the user should hear about now, already checked against their settings on Discord. */
+  NOTIFICATION: AppNotification;
+
+  /** The user has seen what's in the channel, so its notifications can go. */
+  NOTIFICATIONS_DISMISS: { channelId: string };
+
+  /** It's time for what the user wanted to be reminded of. */
+  REMINDER_DUE: SavedMessage;
+
+  /** All reminders, and the ids of the messages that are bookmarked. */
+  SAVED_MESSAGES_LOADED: { reminders: SavedMessage[]; bookmark_ids: string[] };
+
+  BOOKMARKS_CHANGE: { change: Partial<BookmarkPage>; loaded?: SavedMessage[] };
+
+  /** With `replaces`, the ones from before are gone. */
+  MENTIONS_CHANGE: { change: Partial<Omit<RecentMentionsState, 'messages'>>; messages?: Message[]; replaces?: boolean };
+
   /** The user looks at the app. Report it, or everything counts as unseen. */
   WINDOW_FOCUS_CHANGE: { isFocused: boolean };
 

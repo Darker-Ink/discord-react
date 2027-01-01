@@ -21,6 +21,7 @@ import { createIdleActions } from './idle';
 import { createIncidentActions } from './incidents';
 import { createIntegrationActions } from './integrations';
 import { createInteractionActions, createInteractionSender } from './interactions';
+import { createInboxActions } from './inbox';
 import { createInviteActions } from './invites';
 import { createJoiningActions } from './joining';
 import { createMemberActions } from './members';
@@ -48,6 +49,7 @@ import { createUserActions } from './users';
 import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
 import { watchMutes } from './watchMutes';
+import { watchNotifications } from './watchNotifications';
 import { watchOwnPresence } from './watchOwnPresence';
 import { watchSlowmode } from './watchSlowmode';
 
@@ -90,6 +92,7 @@ export type { OutgoingVoiceEffect } from './voice';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);
+  watchNotifications(context);
   watchOwnPresence(context);
   watchSlowmode(context);
 
@@ -131,6 +134,7 @@ export const createActions = (context: ActionContext) => {
     incidents: createIncidentActions(context),
     integrations: createIntegrationActions(context),
     interactions: createInteractionActions(context, sender, uploader),
+    inbox: createInboxActions(context, settings),
     invites: createInviteActions(context),
     joining: createJoiningActions(context),
     members,

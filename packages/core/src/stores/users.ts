@@ -1,5 +1,5 @@
 import { isEqual } from '@core/lib';
-import type { PartialUser, User } from '@core/types';
+import type { PartialUser, SavedMessage, User } from '@core/types';
 import { createEventStore } from './createEventStore';
 import { getListMembers } from './listMembers';
 import { getMessageUsers } from './messagePeople';
@@ -47,6 +47,9 @@ const mergeUsers = (state: UsersState, incoming: Iterable<PartialUser | undefine
 };
 
 /** Everyone the client has seen. */
+const getSavedUsers = (saved: SavedMessage[]) =>
+  saved.flatMap(({ message }) => (message ? getMessageUsers(message) : []));
+
 export const createUsersStore = createEventStore<UsersState>({
   initialState: { users: {} },
   handlers: {
@@ -94,6 +97,11 @@ export const createUsersStore = createEventStore<UsersState>({
     MESSAGES_LOADED: (state, { messages }) => mergeUsers(state, messages.flatMap(getMessageUsers)),
     SEARCH_LOADED: (state, { page }) => mergeUsers(state, page.messages.flatMap(getMessageUsers)),
     LAST_MESSAGES: (state, { messages }) => mergeUsers(state, messages.flatMap(getMessageUsers)),
+
+    MENTIONS_CHANGE: (state, { messages = [] }) => mergeUsers(state, messages.flatMap(getMessageUsers)),
+    SAVED_MESSAGES_LOADED: (state, { reminders }) => mergeUsers(state, getSavedUsers(reminders)),
+    BOOKMARKS_CHANGE: (state, { loaded = [] }) => mergeUsers(state, getSavedUsers(loaded)),
+    SAVED_MESSAGE_CREATE: (state, saved) => mergeUsers(state, getSavedUsers([saved])),
 
     MESSAGE_PREVIEWS_LOADED: (state, { first = {}, latest = {} }) => {
       const messages = [...Object.values(first), ...Object.values(latest)].filter((message) => message !== null);

@@ -19,6 +19,7 @@ export {
   ReactionType,
   StageInstancePrivacyLevel as StagePrivacyLevel,
   MessageReferenceType as ReferenceType,
+  UserFlags,
   SortOrderType as ForumSortOrder,
 } from 'discord-api-types/v10';
 
