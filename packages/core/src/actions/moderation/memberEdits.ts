@@ -2,6 +2,7 @@ import type { ActionContext } from '@core/actions/context';
 import { Routes, SECOND } from '@core/constants';
 import type { AppEvents } from '@core/events';
 import type { RawMember } from '@core/gateway/normalize';
+import type { Member } from '@core/types';
 
 export interface MemberChanges {
   nick?: string | null;
@@ -34,12 +35,32 @@ const toTimeoutEnd = (seconds: number | null) => {
   return seconds === null ? null : new Date(Date.now() + seconds * SECOND).toISOString();
 };
 
-export const createMemberEditActions = ({ rest, dispatcher }: ActionContext) => {
+export const createMemberEditActions = ({ rest, dispatcher, stores }: ActionContext) => {
   const edit = async (guildId: string, userId: string, body: object, reason?: string) => {
     const member = await rest.patch<RawMember>(Routes.members.root(guildId, userId), { body, reason });
 
     // The gateway only says it for members that the client is subscribed to.
     dispatcher.dispatch('GUILD_MEMBER_UPDATE', { ...member, guild_id: guildId } as AppEvents['GUILD_MEMBER_UPDATE']);
+  };
+
+  /** Like in `edit`, the gateway may not say it. Members that the client doesn't know are skipped. */
+  const updateMembers = (guildId: string, userIds: string[], update: (member: Member) => Partial<Member>) => {
+    const known = stores.members.getState().members[guildId] ?? {};
+    const { users } = stores.users.getState();
+
+    for (const userId of userIds) {
+      const member = known[userId];
+      const user = users[userId];
+
+      if (member && user) {
+        dispatcher.dispatch('GUILD_MEMBER_UPDATE', {
+          ...member,
+          ...update(member),
+          user,
+          guild_id: guildId,
+        } as AppEvents['GUILD_MEMBER_UPDATE']);
+      }
+    }
   };
 
   return {
@@ -49,8 +70,20 @@ export const createMemberEditActions = ({ rest, dispatcher }: ActionContext) => 
       return rest.delete(Routes.members.root(guildId, userId), { query: { reason } });
     },
 
-    kickMany: (guildId: string, userIds: string[], reason?: string) => {
-      return rest.post<BulkResult>(Routes.members.kickBulk(guildId), { body: { user_ids: userIds }, reason });
+    kickMany: async (guildId: string, userIds: string[], reason?: string) => {
+      const result = await rest.post<BulkResult>(Routes.members.kickBulk(guildId), {
+        body: { user_ids: userIds },
+        reason,
+      });
+
+      for (const id of result.applied_user_ids) {
+        dispatcher.dispatch('GUILD_MEMBER_REMOVE', {
+          guild_id: guildId,
+          user: { id },
+        } as AppEvents['GUILD_MEMBER_REMOVE']);
+      }
+
+      return result;
     },
 
     /** Null ends the timeout. */
@@ -58,17 +91,29 @@ export const createMemberEditActions = ({ rest, dispatcher }: ActionContext) => 
       return edit(guildId, userId, { communication_disabled_until: toTimeoutEnd(seconds) }, reason);
     },
 
-    timeOutMany: (guildId: string, userIds: string[], seconds: number | null, reason?: string) => {
-      return rest.post<BulkResult>(Routes.members.timeOutBulk(guildId), {
-        body: { user_ids: userIds, communication_disabled_until: toTimeoutEnd(seconds) },
+    timeOutMany: async (guildId: string, userIds: string[], seconds: number | null, reason?: string) => {
+      const end = toTimeoutEnd(seconds);
+
+      const result = await rest.post<BulkResult>(Routes.members.timeOutBulk(guildId), {
+        body: { user_ids: userIds, communication_disabled_until: end },
         reason,
       });
+
+      updateMembers(guildId, result.applied_user_ids, () => ({ communication_disabled_until: end }));
+
+      return result;
     },
 
-    editRoles: (guildId: string, userIds: string[], roleIds: string[], action: 'add' | 'remove') => {
-      return rest.post<BulkResult>(Routes.members.editRolesBulk(guildId), {
+    editRoles: async (guildId: string, userIds: string[], roleIds: string[], action: 'add' | 'remove') => {
+      const result = await rest.post<BulkResult>(Routes.members.editRolesBulk(guildId), {
         body: { role_ids: roleIds, action, user_ids: userIds },
       });
+
+      updateMembers(guildId, result.applied_user_ids, ({ roles }) => ({
+        roles: action === 'add' ? [...new Set([...roles, ...roleIds])] : roles.filter((id) => !roleIds.includes(id)),
+      }));
+
+      return result;
     },
 
     /** For the page of one role. */
