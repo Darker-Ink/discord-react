@@ -6,6 +6,8 @@ import { engagementDraft, widgetDraft } from '@/features/server-settings/pages/e
 import { ProfilePage } from '@/features/server-settings/pages/profile/ProfilePage';
 import { profileChanges } from '@/features/server-settings/pages/profile/ProfileBar';
 import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
+import { SoundboardPage } from '@/features/server-settings/pages/soundboard/SoundboardPage';
+import { StickersPage } from '@/features/server-settings/pages/stickers/StickersPage';
 import type { ServerPageKey } from './pageList';
 
 type PageContent = Pick<LayerPage, 'Component' | 'layout' | 'unsavedChanges'>;
@@ -15,6 +17,8 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   profile: { Component: ProfilePage, layout: 'full', unsavedChanges: profileChanges },
   engagement: { Component: EngagementPage, unsavedChanges: engagementChanges },
   emoji: { Component: EmojiPage },
+  stickers: { Component: StickersPage },
+  soundboard: { Component: SoundboardPage },
 };
 
 /** Changes that weren't saved are gone when the settings are opened again. */

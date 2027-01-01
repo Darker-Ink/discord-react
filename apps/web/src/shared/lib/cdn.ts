@@ -37,6 +37,9 @@ export const getEmojiURL = ({ id, animated }: { id: string | null; animated: boo
   return `${cdn}/emojis/${id}.webp?size=48${animated ? '&animated=true' : ''}`;
 };
 
+/** What plays a sticker that isn't a picture. */
+export const getStickerAnimationURL = (id: string) => `${cdn}/stickers/${id}.json`;
+
 /** Emoji as they were uploaded, to edit them. */
 export const getEmojiFileURL = (id: string, extension: 'png' | 'gif', size: number) => {
   return `${cdn}/emojis/${id}.${extension}?size=${size}`;

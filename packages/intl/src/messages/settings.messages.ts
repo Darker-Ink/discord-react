@@ -280,6 +280,7 @@ export default defineMessages({
   CONTENT_FILTERS_CATEGORY_TITLE: 'Content Filters',
   CONVERT_EMOTICONS: 'Automatically convert emoticons in your messages to emoji',
   CONVERT_EMOTICONS_SUBTITLE: 'For example, when you type :) Discord will convert it to $[🙂](emojiHook)',
+  COPY_ID_SOUND: 'Copy Sound ID',
   COPY_SUCCESS_10: 'GODLIKE!!!',
   COPY_SUCCESS_11: 'BEYOND GODLIKE!!!!',
   COPY_SUCCESS_2: 'Double Copy!',
@@ -406,6 +407,33 @@ export default defineMessages({
   GUILD_SETTINGS_EMOJI_NAME: 'Name',
   GUILD_SETTINGS_EMOJI_UPLOAD_TO_SERVER_DESCRIPTION:
     'Add up to {count} custom emoji that anyone can use in this server. Animated GIF emoji may be used by members with Discord Nitro.',
+  GUILD_SETTINGS_PREMIUM_GUILD_TIER_REQUIREMENT:
+    '{required, plural, one {#{decorator} Boost} other {#{decorator} Boosts}}',
+  GUILD_SETTINGS_SOUNDBOARD_BOOST_LEVEL: 'This server is boosted to level {currentBoostLevel}',
+  GUILD_SETTINGS_SOUNDBOARD_DESCRIPTION:
+    'Upload custom sound reactions that anyone in this server can use. Nitro members will be able to access these sounds in any server on Discord.',
+  GUILD_SETTINGS_SOUNDBOARD_UPLOAD_SOUND: 'Upload Sound',
+  GUILD_SETTINGS_SOUND_LIST_SOUNDS_AVAILABLE: '{slots, plural, one {# Slot} other {# Slots}} of {totalSlots} available',
+  GUILD_SETTINGS_SOUND_LIST_SOUNDS_AVAILABLE_BOOST_LEVEL:
+    'Level {boostLevel} - {slots, plural, one {# Slot} other {# Slots}} of {totalSlots} available',
+  GUILD_SETTINGS_SOUND_NAME_COLUMN: 'Name',
+  GUILD_SETTINGS_SOUND_UPLOADER_COLUMN: 'Uploaded By',
+  GUILD_SETTINGS_STICKERS_FREE_SLOTS_HEADER: 'Free Slots',
+  GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_HEADING: 'Upload Instructions',
+  GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_HELP:
+    'For more information about file types and tips on uploading custom stickers, check out this [Help Center article]({articleUrl}).',
+  GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_INSTRUCTIONS:
+    'Stickers can be static (JPG, PNG) or animated (APNG, GIF). Stickers must be exactly 320 x 320 pixels and no larger than {fileSize}. We will automatically resize static JPG, PNG and animated GIF stickers for you.',
+  GUILD_STICKER_GRID_UPLOAD_LABEL: 'Upload Sticker',
+  GUILD_STICKER_SETTINGS_ADDITIONAL_SLOTS:
+    '+{numAdditional, plural, one {# Sticker Slot} other {# Sticker Slots}} ({numTotal, number} total)',
+  GUILD_STICKER_SETTINGS_ADDITIONAL_SLOTS_WITHOUT_TOTAL:
+    '+{numAdditional, plural, one {# Sticker Slot} other {# Sticker Slots}}',
+  GUILD_STICKER_SETTINGS_EMPTY_ALT: 'A smiling sticker icon surrounded by purple and pink sparkles',
+  GUILD_STICKER_SETTINGS_PLACEHOLDER_ALT: 'A grayscale wumpus sticker peeling off the screen from the top left corner.',
+  GUILD_STICKER_SETTINGS_REMAINING_SLOTS_AVAILABLE:
+    '{numAvailable, number} of {numTotal, plural, one {# slot} other {# slots}} available',
+  GUILD_STICKER_UNUSED_TIER: 'Upload more stickers to make use of this unlocked level.',
   HARDWARE_ACCELERATION_CHANGE_CONFIRM: 'Change & Restart',
   HARDWARE_ACCELERATION_CHANGE_TITLE: 'Change Hardware Acceleration',
   HARDWARE_ACCELERATION_DESCRIPTION:
@@ -513,6 +541,8 @@ export default defineMessages({
   NO_EMOJI_BODY: 'None',
   NO_EMOJI_TITLE: 'No Emoji',
   NO_GAMES_CONNECTED: 'No games Connected',
+  NO_SOUNDS: 'Get the party started by uploading a sound',
+  NO_SOUNDS_TITLE: 'No Sounds',
   NSFW_DM_COMMANDS_SUBTITLE:
     'Allows people 18+ to access commands marked as age-restricted in DMs. Applies to all apps.',
   NSFW_DM_COMMANDS_TITLE: 'Allow access to age-restricted commands from apps in DMs',
@@ -711,6 +741,10 @@ export default defineMessages({
   SOCIAL_LAYER_APPLICATION_UNLINK_WARNING:
     'If you disconnect your accounts, your direct messages will stay on Discord and your in-game friends will remain in the game.',
   SORT_BY: 'Sort by',
+  SOUNDBOARD_CONTEXT_MENU_DOWNLOAD_SOUND: 'Download Sound',
+  SOUNDBOARD_CONTEXT_MENU_EDIT_SOUND: 'Edit Sound',
+  SOUNDBOARD_DOWNLOAD_SOUND_FAILED_BODY: 'Discord failed to download that sound for some reason. Sorry about that.',
+  SOUNDBOARD_DOWNLOAD_SOUND_FAILED_TITLE: 'Sound Download Failed',
   SOUND_CAMERA_OFF: 'Camera Off',
   SOUND_CAMERA_ON: 'Camera On',
   SOUND_INCOMING_RING: 'Incoming Ring',
@@ -942,6 +976,7 @@ export default defineMessages({
   USER_SETTINGS_MINIMIZE_TO_TRAY_TITLE: 'Minimize Discord to System Tray',
   USER_SETTINGS_NAMEPLATE: 'Nameplate',
   USER_SETTINGS_NESTED_ACCOUNT_LOADING_DESCRIPTION: 'Loading your account standing...',
+  USER_SETTINGS_NOTIFICATIONS_PREVIEW_SOUND: 'Preview sound',
   USER_SETTINGS_NOTIFICATIONS_PREVIEW_SOUND_LINK: '[Preview Sound](onClick)',
   USER_SETTINGS_NO_EMAIL_PLACEHOLDER: "You haven't added an email yet.",
   USER_SETTINGS_NO_GUILDS_DESCRIPTION: 'Join servers to hang out with friends and explore new communities.',

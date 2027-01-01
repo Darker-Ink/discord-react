@@ -1,0 +1,46 @@
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  min-height: 60px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.emoji {
+  align-self: center;
+  color: var(--icon-muted);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.playIcon {
+  flex-shrink: 0;
+  margin-inline-start: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.author {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.tools {
+  display: flex;
+  grid-column: -2;
+  gap: 4px;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.row:is(:hover, :focus-within) :is(.playIcon, .tools) {
+  opacity: 1;
+}

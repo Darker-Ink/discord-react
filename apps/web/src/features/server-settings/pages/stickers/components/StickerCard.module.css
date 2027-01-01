@@ -1,0 +1,138 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--background-base-lower);
+  border-radius: 8px;
+  transition: background-color 0.125s;
+}
+
+.card:is(:hover, :focus-within) {
+  background: var(--background-mod-normal);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.1s;
+}
+
+.removing {
+  opacity: 0.25;
+}
+
+.sticker {
+  display: flex;
+  justify-content: center;
+  margin-inline-end: 24px;
+}
+
+.locked .sticker {
+  filter: grayscale(100%);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 4px;
+  border-radius: 50%;
+}
+
+.actions {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  inset-inline-end: 8px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card:is(:hover, :focus-within) .actions {
+  opacity: 1;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: 16px;
+  color: var(--interactive-text-default);
+  background: var(--background-base-lowest);
+  border-radius: 24px;
+  box-shadow: var(--legacy-elevation-low), var(--legacy-elevation-border);
+  transition: color 0.125s;
+}
+
+.action:is(:hover, :focus) {
+  color: var(--interactive-text-active);
+}
+
+.remove,
+.remove:is(:hover, :focus) {
+  color: var(--text-feedback-critical);
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+}
+
+/* With room for it, the cards are in a grid. */
+@media (width >= 1010px) {
+  .card {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+
+  .content {
+    display: block;
+    max-width: 108px;
+  }
+
+  .sticker {
+    margin-inline-end: 0;
+    margin-bottom: 8px;
+  }
+
+  .name {
+    text-align: center;
+  }
+
+  .author {
+    justify-content: center;
+  }
+
+  .actions {
+    top: -11px;
+    flex-direction: column;
+    gap: 8px;
+    inset-inline-end: -10px;
+  }
+
+  .action {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: var(--background-base-low);
+  }
+}
