@@ -3,7 +3,6 @@ import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer } from 'discord-mana';
 import { accountModals } from '@/features/account';
 import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
-import { client } from '@/shared/lib/client';
 
 const MAX_SIZE = 10 * MEGABYTE;
 
@@ -22,14 +21,10 @@ const describeAvatar = (fileName: string) => {
   });
 };
 
-export const changeAvatar = async ({ user, guildId, change }: ProfileForm) => {
-  // Without them there's only no list of old avatars.
-  const avatars = await client.account.getRecentAvatars().catch(() => []);
-
+export const changeAvatar = ({ guildId, change }: ProfileForm) => {
   void accountModals.selectImage.open({
     shape: 'avatar',
     maxSize: MAX_SIZE,
-    recentAvatars: { userId: user.id, avatars },
 
     onSelect: (dataUri, fileName) => {
       change({ avatar: { dataUri, description: describeAvatar(fileName) } });

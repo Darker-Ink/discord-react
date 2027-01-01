@@ -16,7 +16,7 @@ export const AvatarSection = ({ form, ...sectionProps }: ImageSectionProps) => (
     title={intl.string(t.USER_SETTINGS_AVATAR)}
     error={form.errors.avatar}
     changeText={intl.string(t.USER_SETTINGS_CHANGE_AVATAR)}
-    onChange={() => void changeAvatar(form)}
+    onChange={() => changeAvatar(form)}
     removeText={intl.string(form.guildId ? t.USER_SETTINGS_RESET_AVATAR : t.USER_SETTINGS_REMOVE_AVATAR)}
     onRemove={isEquipped(form, 'avatar') ? () => removeAvatar(form) : undefined}
   />

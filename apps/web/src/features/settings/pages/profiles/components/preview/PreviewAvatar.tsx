@@ -40,7 +40,7 @@ export const PreviewAvatar = ({ form, shown }: PreviewAvatarProps) => {
           <MenuItem
             id="change-avatar"
             label={intl.string(t.USER_SETTINGS_CHANGE_AVATAR)}
-            action={() => void changeAvatar(form)}
+            action={() => changeAvatar(form)}
           />
 
           <MenuItem
