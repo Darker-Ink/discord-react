@@ -7,6 +7,8 @@
   "CUSTOM_COLOR": "Prilagođena boja",
   "DATE": "Datum",
   "FORM_LABEL_DEFAULT_CATEGORY": "Koristi zadane vrijednosti kategorije",
+  "FORM_LABEL_LIVE_STAGES_ONLY": "Sve aktivne pozornice",
+  "FORUM_NEW_POSTS_CREATED": "Nastali su novi postovi",
   "GUILD_CHANNEL_OPT_IN": "Prikaži sve kanale",
   "GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT": "Tvoja ikona",
   "GUILD_SETTINGS_ACCESS_PAGE": "Pristup",

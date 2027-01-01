@@ -92,12 +92,33 @@ export const createRecentMentionsStore = (
     return removeWhere(state, ({ channel_id: channelId }) => !(channelId in channels.getState().channels));
   };
 
+  /** With fewer allowed ones, the list only loses some. Otherwise it starts again. */
+  const getKept = ({ messages, filter: from }: RecentMentionsState, to: MentionFilter) => {
+    const isSame = from.guildId === to.guildId && from.everyone === to.everyone && from.roles === to.roles;
+
+    if (isSame) {
+      return messages;
+    }
+
+    const isNarrower =
+      (to.guildId !== null && from.guildId !== to.guildId) ||
+      (from.everyone && !to.everyone) ||
+      (from.roles && !to.roles);
+
+    return isNarrower ? messages.filter((message) => isListed(message, to)) : [];
+  };
+
   return createEventStore<RecentMentionsState>({
     initialState: NOTHING,
     handlers: {
       READY: ({ filter }) => ({ ...NOTHING, filter }),
 
       MENTIONS_CHANGE: (state, { change: changes, messages = [], replaces = false }) => {
+        // Until the answer is there, which has all of them.
+        if (changes.filter) {
+          return { ...state, ...changes, messages: getKept(state, changes.filter) };
+        }
+
         const known = replaces ? [] : state.messages;
         const knownIds = new Set(known.map(({ id }) => id));
 

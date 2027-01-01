@@ -16,8 +16,7 @@ export const createMentionActions = ({ rest, dispatcher, stores }: ActionContext
     const current = request;
 
     dispatcher.dispatch('MENTIONS_CHANGE', {
-      change: { filter, isLoading: true, hasFailed: false },
-      replaces: before === undefined,
+      change: { ...(before === undefined && { filter }), isLoading: true, hasFailed: false },
     });
 
     try {

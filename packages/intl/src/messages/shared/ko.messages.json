@@ -7,6 +7,8 @@
   "CUSTOM_COLOR": "사용자 지정 색상",
   "DATE": "날짜",
   "FORM_LABEL_DEFAULT_CATEGORY": "카테고리 기본값 사용",
+  "FORM_LABEL_LIVE_STAGES_ONLY": "모든 열린 스테이지 채널",
+  "FORUM_NEW_POSTS_CREATED": "새 포스트 생성됨",
   "GUILD_CHANNEL_OPT_IN": "모든 채널 표시하기",
   "GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT": "내 아이콘",
   "GUILD_SETTINGS_ACCESS_PAGE": "접근 권한",

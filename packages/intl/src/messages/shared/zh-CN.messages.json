@@ -7,6 +7,8 @@
   "CUSTOM_COLOR": "自定义颜色",
   "DATE": "日期",
   "FORM_LABEL_DEFAULT_CATEGORY": "使用类别默认",
+  "FORM_LABEL_LIVE_STAGES_ONLY": "所有正在直播的讲堂",
+  "FORUM_NEW_POSTS_CREATED": "已创建新贴",
   "GUILD_CHANNEL_OPT_IN": "显示所有频道",
   "GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT": "您的图标",
   "GUILD_SETTINGS_ACCESS_PAGE": "访问",

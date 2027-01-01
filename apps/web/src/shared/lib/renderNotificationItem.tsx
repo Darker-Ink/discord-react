@@ -14,7 +14,13 @@ const getLevels = (): NotificationOption[] => [
   { level: NotificationLevel.Nothing, label: intl.string(t.FORM_LABEL_NOTHING) },
 ];
 
-export interface NotificationItemOptions {
+/** Stages notify when they start, and not for messages. */
+const getStageLevels = (): NotificationOption[] => [
+  { level: NotificationLevel.OnlyMentions, label: intl.string(t.FORM_LABEL_LIVE_STAGES_ONLY) },
+  { level: NotificationLevel.Nothing, label: intl.string(t.FORM_LABEL_NOTHING) },
+];
+
+export interface NotificationLevelOptions {
   /** One of `NotificationLevel`. */
   level: number;
 
@@ -26,6 +32,10 @@ export interface NotificationItemOptions {
   /** The level that is, to show it too. */
   inheritedLevel?: number;
 
+  isStage?: boolean;
+}
+
+export interface NotificationItemOptions extends NotificationLevelOptions {
   /** Whether the level is under the label, true by default. */
   showsLevel?: boolean;
 
@@ -36,22 +46,43 @@ export interface NotificationItemOptions {
   onOpenSettings?: () => void;
 }
 
+const getInheritedName = (inheritedLevel: number | undefined) => {
+  return getLevels().find(({ level }) => level === inheritedLevel)?.label;
+};
+
+const getOptions = ({ inheritedLabel, isStage }: NotificationLevelOptions): NotificationOption[] => [
+  ...(inheritedLabel ? [{ level: NotificationLevel.Inherit, label: inheritedLabel }] : []),
+  ...(isStage ? getStageLevels() : getLevels()),
+];
+
+/** Every level to choose from, for a menu that has nothing else to choose. */
+export const renderNotificationLevels = (options: NotificationLevelOptions) => {
+  return getOptions(options).map(({ level, label }) => (
+    <MenuRadioItem
+      key={level}
+      id={`notifications-${level}`}
+      group="notifications"
+      label={label}
+      subtext={level === NotificationLevel.Inherit ? getInheritedName(options.inheritedLevel) : undefined}
+      checked={level === options.level}
+      action={() => options.onChange(level)}
+    />
+  ));
+};
+
 /** The menu item to choose what makes a sound. Menus read their children, so this can't be a component. */
 export const renderNotificationItem = ({
-  level,
-  onChange,
-  inheritedLabel,
-  inheritedLevel,
   showsLevel = true,
   switches,
   onOpenSettings,
+  ...options
 }: NotificationItemOptions) => {
-  const levels = getLevels();
-  const inherited = inheritedLabel ? [{ level: NotificationLevel.Inherit, label: inheritedLabel }] : [];
-  const options: NotificationOption[] = [...inherited, ...levels];
-  const inheritedName = levels.find((option) => option.level === inheritedLevel)?.label;
+  const { level, inheritedLevel } = options;
   const isInherited = level === NotificationLevel.Inherit;
-  const name = (isInherited && inheritedName) || options.find((option) => option.level === level)?.label;
+
+  const name =
+    (isInherited && getInheritedName(inheritedLevel)) ||
+    getOptions(options).find((option) => option.level === level)?.label;
 
   return (
     <MenuItem
@@ -61,20 +92,7 @@ export const renderNotificationItem = ({
       subtext={showsLevel ? name : undefined}
       action={onOpenSettings}
     >
-      <MenuGroup>
-        {options.map((option) => (
-          <MenuRadioItem
-            key={option.level}
-            id={`notifications-${option.level}`}
-            group="notifications"
-            label={option.label}
-            subtext={option.level === NotificationLevel.Inherit ? inheritedName : undefined}
-            checked={option.level === level}
-            action={() => onChange(option.level)}
-          />
-        ))}
-      </MenuGroup>
-
+      <MenuGroup>{renderNotificationLevels(options)}</MenuGroup>
       {switches}
     </MenuItem>
   );

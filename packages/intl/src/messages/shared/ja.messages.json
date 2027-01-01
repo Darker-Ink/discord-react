@@ -7,6 +7,8 @@
   "CUSTOM_COLOR": "カスタムカラー",
   "DATE": "日付",
   "FORM_LABEL_DEFAULT_CATEGORY": "カテゴリーのデフォルト設定を使用する",
+  "FORM_LABEL_LIVE_STAGES_ONLY": "ライブ中の全てのステージ",
+  "FORUM_NEW_POSTS_CREATED": "新しい投稿が作成されました",
   "GUILD_CHANNEL_OPT_IN": "全てのチャンネルを表示",
   "GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT": "あなたのアイコン",
   "GUILD_SETTINGS_ACCESS_PAGE": "アクセス",

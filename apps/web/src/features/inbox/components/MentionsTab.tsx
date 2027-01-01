@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { AtIcon } from 'discord-mana';
 import { useEffect } from 'react';
 import { useLoadNearEnd } from '@/features/inbox/hooks/useLoadNearEnd';
+import { loadMissingMentions } from '@/features/inbox/lib/mentionFilter';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import { EmptyInbox } from './EmptyInbox';
@@ -17,11 +18,7 @@ export const MentionsTab = () => {
   const { messages, isLoaded, isLoading, hasMore } = useClientStore('recentMentions', (state) => state);
   const { ref, onScroll } = useLoadNearEnd(loadMore);
 
-  useEffect(() => {
-    if (!client.stores.recentMentions.getState().isLoaded) {
-      void client.inbox.loadMentions();
-    }
-  }, []);
+  useEffect(loadMissingMentions, []);
 
   if (messages.length === 0) {
     return isLoading || !isLoaded ? (

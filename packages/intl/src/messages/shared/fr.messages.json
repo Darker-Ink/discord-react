@@ -6,6 +6,8 @@
   "COPY_ID_GUILD": "Copier l'identifiant du serveur",
   "CUSTOM_COLOR": "Couleurs personnalisées",
   "FORM_LABEL_DEFAULT_CATEGORY": "Utiliser la catégorie par défaut",
+  "FORM_LABEL_LIVE_STAGES_ONLY": "Toutes les conférences en direct",
+  "FORUM_NEW_POSTS_CREATED": "Nouveaux posts créés",
   "GUILD_CHANNEL_OPT_IN": "Montrer tous les salons",
   "GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT": "Ton icône",
   "GUILD_SETTINGS_ACCESS_PAGE": "Accès",

@@ -7,6 +7,8 @@
   "CUSTOM_COLOR": "สีที่กำหนดเอง",
   "DATE": "วันที่",
   "FORM_LABEL_DEFAULT_CATEGORY": "ใช้ค่าเริ่มต้นหมวดหมู่",
+  "FORM_LABEL_LIVE_STAGES_ONLY": "เวทีถ่ายทอดสดทั้งหมด",
+  "FORUM_NEW_POSTS_CREATED": "สร้างโพสต์ใหม่แล้ว",
   "GUILD_CHANNEL_OPT_IN": "แสดงช่องทั้งหมด",
   "GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT": "ไอคอนของคุณ",
   "GUILD_SETTINGS_ACCESS_PAGE": "การเข้าถึง",

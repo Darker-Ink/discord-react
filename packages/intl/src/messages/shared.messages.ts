@@ -11,6 +11,8 @@ export default defineMessages({
   CUSTOM_COLOR: 'Custom Color',
   DATE: 'Date',
   FORM_LABEL_DEFAULT_CATEGORY: 'Use Category Default',
+  FORM_LABEL_LIVE_STAGES_ONLY: 'All Live Stages',
+  FORUM_NEW_POSTS_CREATED: 'New Posts Created',
   GUILD_CHANNEL_OPT_IN: 'Show All Channels',
   GUILD_CREATE_UPLOAD_ICON_PREVIEW_ALT_TEXT: 'Your icon',
   GUILD_SETTINGS_ACCESS_PAGE: 'Access',

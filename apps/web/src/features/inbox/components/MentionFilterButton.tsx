@@ -1,16 +1,12 @@
-import type { MentionFilter } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { FiltersHorizontalIcon, IconButton, Menu, MenuCheckboxItem, Popout, Tooltip } from 'discord-mana';
 import { useRef } from 'react';
-import { useClientStore } from '@/shared/hooks/useClientStore';
-import { client } from '@/shared/lib/client';
+import { useStore } from 'zustand';
+import { mentionFilterStore, toggleMentionFilter } from '@/features/inbox/lib/mentionFilter';
 import { getOpenGuildId } from '@/shared/lib/routes';
 
-const change = (filter: Partial<MentionFilter>) => void client.inbox.loadMentions(filter);
-
 const FilterMenu = ({ onClose }: { onClose: () => void }) => {
-  const { guildId, everyone, roles } = useClientStore('recentMentions', ({ filter }) => filter);
-  const openGuildId = getOpenGuildId();
+  const { everyone, roles, allServers } = useStore(mentionFilterStore);
 
   return (
     <Menu navId="mentions-filter" aria-label={intl.string(t.FILTER)} onClose={onClose} onSelect={undefined}>
@@ -18,22 +14,22 @@ const FilterMenu = ({ onClose }: { onClose: () => void }) => {
         id="everyone"
         label={intl.string(t.RECENT_MENTIONS_FILTER_EVERYONE)}
         checked={everyone}
-        action={() => change({ everyone: !everyone })}
+        action={() => toggleMentionFilter('everyone')}
       />
 
       <MenuCheckboxItem
         id="roles"
         label={intl.string(t.RECENT_MENTIONS_FILTER_ROLES)}
         checked={roles}
-        action={() => change({ roles: !roles })}
+        action={() => toggleMentionFilter('roles')}
       />
 
-      {openGuildId && (
+      {getOpenGuildId() && (
         <MenuCheckboxItem
           id="all-servers"
           label={intl.string(t.RECENT_MENTIONS_FILTER_ALL_SERVERS)}
-          checked={guildId === null}
-          action={() => change({ guildId: guildId === null ? openGuildId : null })}
+          checked={allServers}
+          action={() => toggleMentionFilter('allServers')}
         />
       )}
     </Menu>
