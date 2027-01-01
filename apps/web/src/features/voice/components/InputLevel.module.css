@@ -5,7 +5,7 @@
   position: relative;
   height: 20px;
   overflow: hidden;
-  background: linear-gradient(to right, var(--yellow-new-31), var(--green-360));
+  background: linear-gradient(to right, var(--yellow-new-30), var(--green-360));
   mask: var(--bar) 0 0 / 8px 20px repeat-x;
 }
 
