@@ -1,7 +1,6 @@
 import type { Channel, User } from '@discord-react/core';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { inviteModals } from '@/features/invites/modals';
-import { removeFromGroup } from '@/features/invites/lib/actions';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
@@ -9,6 +8,7 @@ import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationship
 import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
+import { client } from '@/shared/lib/client';
 
 interface GroupUserMenuProps {
   user: User;
@@ -48,7 +48,7 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
             id="remove"
             label="Remove From Group"
             color="danger"
-            action={() => void removeFromGroup(channel.id, user.id)}
+            action={() => void client.privateChannels.removeRecipient(channel.id, user.id)}
           />
 
           <MenuItem

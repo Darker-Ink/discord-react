@@ -1,4 +1,4 @@
-import type { APIExtendedInvite } from 'discord-api-types/v10';
+import type { ManagedInvite } from '@discord-react/core';
 import { IconButton, Modal, Spinner, Text, TrashIcon, type ModalRenderProps } from 'discord-mana';
 import { UserRow } from '@/shared/components/UserRow';
 import { useChannelInvites } from '@/features/invites/hooks/useChannelInvites';
@@ -7,7 +7,7 @@ import { formatTimeLeft } from '@/features/invites/lib/formatTimeLeft';
 import styles from './InviteListModal.module.css';
 
 interface InviteTableProps {
-  invites: APIExtendedInvite[];
+  invites: ManagedInvite[];
   onRevoke: (code: string) => void;
 }
 
@@ -70,7 +70,7 @@ interface InviteListModalProps extends ModalRenderProps {
   channelId: string;
 
   /** Skips loading them. */
-  invites?: APIExtendedInvite[];
+  invites?: ManagedInvite[];
 }
 
 /** The links people can join a group with. */

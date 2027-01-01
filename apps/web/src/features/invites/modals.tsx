@@ -1,7 +1,7 @@
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import type { Person } from '@/shared/lib/names';
 import { TransferPreview } from './components/TransferPreview';
-import { transferGroup } from './lib/actions';
+import { client } from '@/shared/lib/client';
 
 interface GroupTransfer {
   channelId: string;
@@ -24,6 +24,6 @@ export const inviteModals = {
     title: 'Transfer Group Ownership',
     children: <TransferPreview from={owner} to={newOwner} />,
     confirmText: 'Confirm',
-    onConfirm: () => transferGroup(channelId, newOwner.id),
+    onConfirm: () => client.privateChannels.transferOwnership(channelId, newOwner.id),
   })),
 };

@@ -1,8 +1,6 @@
 import { groupChannels, isThread, Permissions, type Guild } from '@discord-react/core';
-import type { APIExtendedInvite } from 'discord-api-types/v10';
 import { showToast } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { request } from '@/shared/lib/request';
 import { sendInviteToUser } from './actions';
 import { getInviteUrl } from './inviteText';
 
@@ -24,11 +22,9 @@ const getCode = async (guild: Guild) => {
     return guild.vanity_url_code;
   }
 
-  const invite = await request<APIExtendedInvite>('POST', `/channels/${channel.id}/invites`, {
-    body: { max_uses: 1, unique: true },
-  });
+  const { code } = await client.invites.create(channel.id, { maxUses: 1, isUnique: true });
 
-  return invite.code;
+  return code;
 };
 
 /** Sends someone an invite that only works once. */

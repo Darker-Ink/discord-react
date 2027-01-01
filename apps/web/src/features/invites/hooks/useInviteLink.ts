@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { APIExtendedInvite } from 'discord-api-types/v10';
+import type { ManagedInvite } from '@discord-react/core';
 import { errorMessage } from '@/features/modals';
 import { createInvite } from '@/features/invites/lib/actions';
 import { DEFAULT_MAX_AGE, NEVER_EXPIRES, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 import type { InviteTarget } from '@/features/invites/lib/inviteText';
 
-export type KnownInvite = Pick<APIExtendedInvite, 'code' | 'max_age' | 'max_uses' | 'temporary'>;
+export type KnownInvite = Pick<ManagedInvite, 'code' | 'max_age' | 'max_uses' | 'temporary'>;
 
 interface InviteLinkOptions {
   channelId?: string;

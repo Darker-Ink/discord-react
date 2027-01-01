@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { ButtonColors, CopyInput, Field } from 'discord-mana';
-import { createGroupInvite } from '@/features/dms/lib/actions';
+import { client } from '@/shared/lib/client';
 
 const INVITE_URL = 'https://discord.gg/';
+
+/** In seconds. */
+const INVITE_LIFETIME = 24 * 60 * 60;
+
 const COPIED_DURATION = 1000;
 
 /** Makes an invite link, then copies it. */
@@ -11,7 +15,7 @@ export const GroupInviteField = ({ channelId }: { channelId: string }) => {
   const [isCopied, setIsCopied] = useState(false);
 
   const createInvite = async () => {
-    const invite = await createGroupInvite(channelId);
+    const invite = await client.invites.create(channelId, { maxAge: INVITE_LIFETIME });
 
     setCode(invite?.code);
   };

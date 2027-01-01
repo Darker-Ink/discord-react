@@ -25,6 +25,12 @@ export interface InviteOptions {
   targetType?: InviteTargetType;
   targetUserId?: string;
   targetApplicationId?: string;
+
+  /** An invite from before. Discord gives it back when it still works and is the same. */
+  code?: string;
+
+  /** Makes a new one even when there's one with the same options. */
+  isUnique?: boolean;
 }
 
 /** A single key, for what there's only one of. */
@@ -107,6 +113,8 @@ export const createInviteActions = (context: ActionContext) => {
           target_type: options.targetType,
           target_user_id: options.targetUserId,
           target_application_id: options.targetApplicationId,
+          validate: options.code,
+          unique: options.isUnique,
         },
 
         context: location ? { location } : undefined,
@@ -116,6 +124,9 @@ export const createInviteActions = (context: ActionContext) => {
 
       return invite;
     },
+
+    /** All of a channel, for people who manage it. */
+    getForChannel: (channelId: string) => rest.get<ManagedInvite[]>(Routes.channels.invites(channelId)),
 
     revoke: async (code: string, guildId?: string) => {
       await rest.delete(Routes.invites.root(code));

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { APIExtendedInvite } from 'discord-api-types/v10';
+import type { ManagedInvite } from '@discord-react/core';
 import { errorMessage } from '@/features/modals';
-import { fetchInvites, revokeInvite } from '@/features/invites/lib/actions';
+import { client } from '@/shared/lib/client';
 
 /** The invites of a channel. They're loaded when they aren't passed in. */
-export const useChannelInvites = (channelId: string, known?: APIExtendedInvite[]) => {
+export const useChannelInvites = (channelId: string, known?: ManagedInvite[]) => {
   const [invites, setInvites] = useState(known);
   const [error, setError] = useState<string>();
   const needsInvites = known === undefined;
@@ -16,7 +16,7 @@ export const useChannelInvites = (channelId: string, known?: APIExtendedInvite[]
 
     let isCurrent = true;
 
-    fetchInvites(channelId).then(
+    client.invites.getForChannel(channelId).then(
       (loaded) => isCurrent && setInvites(loaded),
       (caught) => isCurrent && setError(errorMessage(caught)),
     );
@@ -30,7 +30,7 @@ export const useChannelInvites = (channelId: string, known?: APIExtendedInvite[]
     setError(undefined);
 
     try {
-      await revokeInvite(code);
+      await client.invites.revoke(code);
       setInvites((current) => current?.filter((invite) => invite.code !== code));
     } catch (caught) {
       setError(errorMessage(caught));
