@@ -11,7 +11,7 @@ on:
         description: Only check whether it builds
         type: boolean
   schedule:
-    # Every hour. A publish takes about 4 of the account's free minutes, a check without changes takes 1.
+    # Every hour. A publish takes about 3 of the account's free minutes, a check without changes takes 1.
     # For once every 6 hours: '17 */6 * * *'.
     - cron: '17 * * * *'
 
