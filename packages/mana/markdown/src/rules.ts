@@ -914,9 +914,9 @@ const baseRules: MarkdownRules = {
     order: TEXT_ORDER - 1,
     requiredFirstCharacters: ['<'],
     match: (source: string) => TIMESTAMP_RE.exec(source),
-    parse: (capture: Capture, _parse: Parser, state: MarkdownState) => {
+    parse: (capture: Capture) => {
       const [whole, timestamp, format] = capture;
-      const parsed = parseTimestamp(timestamp, format, state.locale);
+      const parsed = parseTimestamp(timestamp, format);
       return parsed == null ? { type: 'text', content: whole } : { ...parsed, type: 'timestamp' };
     },
   },

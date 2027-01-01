@@ -26,39 +26,6 @@ export interface StatusOptions {
   isVR?: boolean;
 }
 
-// The client's English strings.
-const STATUS_LABELS = {
-  ONLINE_VR: 'Online via VR',
-  ONLINE_MOBILE: 'Online via mobile',
-  ONLINE: 'Online',
-  OFFLINE: 'Offline',
-  IDLE: 'Idle',
-  DND: 'Do Not Disturb',
-  INVISIBLE: 'Invisible',
-  STREAMING: 'Streaming',
-};
-
-export const humanizeStatus = (status: StatusType, { isMobile = false, isVR = false }: StatusOptions = {}) => {
-  switch (status) {
-    case StatusTypes.ONLINE:
-      if (isVR) return STATUS_LABELS.ONLINE_VR;
-      if (isMobile) return STATUS_LABELS.ONLINE_MOBILE;
-      return STATUS_LABELS.ONLINE;
-    case StatusTypes.OFFLINE:
-      return STATUS_LABELS.OFFLINE;
-    case StatusTypes.IDLE:
-      return STATUS_LABELS.IDLE;
-    case StatusTypes.DND:
-      return STATUS_LABELS.DND;
-    case StatusTypes.INVISIBLE:
-      return STATUS_LABELS.INVISIBLE;
-    case StatusTypes.STREAMING:
-      return STATUS_LABELS.STREAMING;
-    default:
-      return null;
-  }
-};
-
 const getStatusRawColor = (status: StatusType | null | undefined) => {
   switch (status) {
     case StatusTypes.ONLINE:

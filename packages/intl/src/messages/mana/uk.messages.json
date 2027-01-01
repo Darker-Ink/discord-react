@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Ой, ні!",
   "BETA": "Бета",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "безкоштовний пробний період",
+  "CALENDAR_NEXT_MONTH_LABEL": "Наступний місяць",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Попередній місяць",
   "CHARACTER_COUNT_A11Y_LABEL": "Кількість символів, залишилось {remainingCharacters, plural, one {# символ} few {# символи} other {# символів}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Досягнено ліміт символів",
   "CLEAR_SELECTION": "Очистити",
@@ -39,5 +41,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Натисніть на кнопку видалення, щоб прибрати.",
   "SELECTED_TAGS_HEADING": "Обрані",
   "SELECT_PLACEHOLDER": "Обрати...",
+  "STATUS_DND": "Не турбувати",
+  "STATUS_IDLE": "Відійшов",
+  "STATUS_INVISIBLE": "Невидимий",
+  "STATUS_ONLINE_MOBILE": "В мережі з мобільного",
+  "STATUS_ONLINE_VR": "У мережі через VR",
+  "STATUS_STREAMING": "Трансляція",
   "STEP_INDICATOR": "Етап {stepNumber} з {stepCount}"
 }

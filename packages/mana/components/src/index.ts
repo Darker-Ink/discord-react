@@ -84,6 +84,7 @@ export * from './RangeCalendar';
 export * from './DateInput';
 export * from './DatePicker';
 export * from './dateValues';
+export * from './dates';
 export * from './DateRangePicker';
 export * from './Menu';
 export * from './Modal';

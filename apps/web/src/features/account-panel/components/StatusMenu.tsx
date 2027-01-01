@@ -1,5 +1,5 @@
 import type { Status } from '@discord-react/core';
-import { humanizeStatus, Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { useStatusName, Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { STATUS_DURATIONS, TIMED_STATUSES } from '@/features/account-panel/lib/statusOptions';
 import { client } from '@/shared/lib/client';
@@ -12,6 +12,7 @@ interface StatusMenuProps {
 
 export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) => {
   const end = useStatusEnd();
+  const getStatusName = useStatusName();
 
   return (
     <Menu
@@ -26,7 +27,7 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
       <MenuGroup>
         <MenuItem
           id="online"
-          label={humanizeStatus('online')}
+          label={getStatusName('online')}
           leadingAccessory={{ type: 'status', status: 'online' }}
           dontCloseOnAction
           action={() => client.settings.setStatus('online')}
@@ -38,7 +39,7 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
           <MenuItem
             key={status}
             id={status}
-            label={humanizeStatus(status)}
+            label={getStatusName(status)}
             subtext={(status === currentStatus && end) || description}
             leadingAccessory={{ type: 'status', status }}
             dontCloseOnAction

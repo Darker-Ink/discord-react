@@ -1,5 +1,5 @@
 import type { Status, User } from '@discord-react/core';
-import { humanizeStatus, IdIcon, PencilIcon, RibbonIcon, Status as StatusDot, UserCircleIcon } from 'discord-mana';
+import { useStatusName, IdIcon, PencilIcon, RibbonIcon, Status as StatusDot, UserCircleIcon } from 'discord-mana';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import styles from './AccountPopoutActions.module.css';
@@ -17,6 +17,7 @@ interface AccountPopoutActionsProps {
 /** Editing the profile, badges and other accounts don't exist yet. */
 export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps) => {
   const statusEnd = useStatusEnd();
+  const getStatusName = useStatusName();
   const isDeveloper = useDeveloperMode();
 
   return (
@@ -26,7 +27,7 @@ export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps
 
         <AccountPopoutItem
           icon={<StatusDot status={status} size={12} />}
-          label={humanizeStatus(status) ?? ''}
+          label={getStatusName(status) ?? ''}
           subtext={statusEnd}
           renderMenu={(props) => <StatusMenu status={status} {...props} />}
         />

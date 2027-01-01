@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Ne!",
   "BETA": "Beta versija",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "nemokamas bandomasis laikotarpis",
+  "CALENDAR_NEXT_MONTH_LABEL": "Kitas mėnuo",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Ankstesnis mėnuo",
   "CHARACTER_COUNT_A11Y_LABEL": "Simbolių skaičius, liko {remainingCharacters, plural, one {# simbolis} few {# simboliai} other {# simbolių}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Pasiekta simbolių skaičiaus riba",
   "CLEAR_SELECTION": "Išvalyti",
@@ -41,5 +43,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Paspausk Ištrinti, kad pašalintum.",
   "SELECTED_TAGS_HEADING": "Pasirinkti",
   "SELECT_PLACEHOLDER": "Pasirink...",
+  "STATUS_DND": "Netrukdyti",
+  "STATUS_IDLE": "Pasitraukęs",
+  "STATUS_INVISIBLE": "Nematomas",
+  "STATUS_ONLINE_MOBILE": "Prisijungęs per mobilųjį įrenginį",
+  "STATUS_ONLINE_VR": "Prisijungęs per VR",
+  "STATUS_STREAMING": "Transliuojama",
   "STEP_INDICATOR": "{stepNumber} veiksmas iš {stepCount}"
 }

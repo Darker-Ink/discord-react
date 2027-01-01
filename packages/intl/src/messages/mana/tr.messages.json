@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Yazım hatası mı yaptın?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Hayır!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "ücretsiz deneme sürümü",
+  "CALENDAR_NEXT_MONTH_LABEL": "Gelecek ay",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Önceki ay",
   "CHARACTER_COUNT_A11Y_LABEL": "Karakter sayısı, {remainingCharacters, number} karakter kaldı",
   "CHARACTER_COUNT_LIMIT_REACHED": "Karakter sınırına ulaştın",
   "CLEAR_SELECTION": "Temizle",
@@ -42,5 +44,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Kaldırmak için sil butonuna bas.",
   "SELECTED_TAGS_HEADING": "Seçilenler",
   "SELECT_PLACEHOLDER": "Seç...",
+  "STATUS_DND": "Rahatsız Etmeyin",
+  "STATUS_IDLE": "Boşta",
+  "STATUS_INVISIBLE": "Görünmez",
+  "STATUS_ONLINE_MOBILE": "Mobil üzerinden çevrimiçi",
+  "STATUS_ONLINE_VR": "VR üzerinden çevrim içi",
+  "STATUS_STREAMING": "Yayın Yapıyor",
   "STEP_INDICATOR": "Adım {stepNumber} / {stepCount}"
 }

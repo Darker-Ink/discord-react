@@ -95,8 +95,6 @@ export interface MarkdownParseOptions {
   mentionChannels?: MentionChannel[];
   /** Mention rules return bare `{ type, id }` nodes (what the client's chat input uses). */
   returnMentionIds?: boolean;
-  /** The locale dates are formatted in (default en-US). */
-  locale?: string;
   /** The word to highlight (AutoMod system messages). */
   highlightWord?: string;
   isSlate?: boolean;

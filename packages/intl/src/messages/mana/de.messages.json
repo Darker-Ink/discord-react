@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Hast du dich vertippt?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Nichts!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "Kostenlose Probezeit",
+  "CALENDAR_NEXT_MONTH_LABEL": "Nächster Monat",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Vorheriger Monat",
   "CHARACTER_COUNT_A11Y_LABEL": "Zeichenanzahl, {remainingCharacters, number} Zeichen verbleibend",
   "CHARACTER_COUNT_LIMIT_REACHED": "Zeichenlimit erreicht",
   "CLEAR_SELECTION": "Löschen",
@@ -44,5 +46,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Klicke zum Entfernen auf „Löschen“.",
   "SELECTED_TAGS_HEADING": "Ausgewählt",
   "SELECT_PLACEHOLDER": "Auswählen …",
+  "STATUS_DND": "Bitte nicht stören",
+  "STATUS_IDLE": "Abwesend",
+  "STATUS_INVISIBLE": "Unsichtbar",
+  "STATUS_ONLINE_MOBILE": "Via Mobilgerät online",
+  "STATUS_ONLINE_VR": "Online über VR",
+  "STATUS_STREAMING": "Streamt",
   "STEP_INDICATOR": "Schritt {stepNumber} von {stepCount}"
 }

@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "ไม่พบ!",
   "BETA": "เบต้า",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "การทดลองใช้ฟรี",
+  "CALENDAR_NEXT_MONTH_LABEL": "เดือนถัดไป",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "เดือนก่อนหน้า",
   "CHARACTER_COUNT_A11Y_LABEL": "จำนวนตัวอักษร {remainingCharacters, number} ตัว ที่เหลืออยู่",
   "CHARACTER_COUNT_LIMIT_REACHED": "ถึงขีดจำกัดตัวอักษรแล้ว",
   "CLEAR_SELECTION": "ล้าง",
@@ -39,5 +41,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "กดลบเพื่อลบ",
   "SELECTED_TAGS_HEADING": "เลือกแล้ว",
   "SELECT_PLACEHOLDER": "เลือก...",
+  "STATUS_DND": "ห้ามรบกวน",
+  "STATUS_IDLE": "ไม่อยู่",
+  "STATUS_INVISIBLE": "ไม่ระบุ",
+  "STATUS_ONLINE_MOBILE": "ออนไลน์ผ่านโทรศัพท์มือถือ",
+  "STATUS_ONLINE_VR": "ออนไลน์ผ่าน VR",
+  "STATUS_STREAMING": "ถ่ายทอดสด",
   "STEP_INDICATOR": "ขั้นที่ {stepNumber} จาก {stepCount}"
 }

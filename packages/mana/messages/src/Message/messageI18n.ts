@@ -1,8 +1,7 @@
 import { createContext, createElement, Fragment, useContext, type ReactNode } from 'react';
-import { Anchor } from '@discord-mana/components';
-import { formatDate } from '../formatTimestamp';
+import { Anchor, formatDate } from '@discord-mana/components';
 
-const formatSince = (since: Date) => formatDate(since, 'LT', 'en-US');
+const formatSince = (since: Date) => formatDate(since, 'LT');
 
 // Strings messages, message components and interaction modals render, in the client's en-US wording.
 // Apps can provide translations through MessageI18nContext.
@@ -145,9 +144,6 @@ export const DEFAULT_MESSAGE_I18N = {
       createElement('strong', null, applicationName),
       '. Do not share passwords or other sensitive information.',
     ),
-  CALENDAR_TODAY_AT: (time: string) => `Today at ${time}`,
-  CALENDAR_YESTERDAY_AT: (time: string) => `Yesterday at ${time}`,
-  CALENDAR_TOMORROW_AT: (time: string) => `Tomorrow at ${time}`,
   MESSAGE_ACTIONS: 'Message Actions',
   REPLY: 'Reply',
   EDIT: 'Edit',
@@ -185,12 +181,12 @@ export const DEFAULT_MESSAGE_I18N = {
     `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${formatSince(since)}`,
   /** With the day, for when that isn't today. */
   NEW_MESSAGES_SINCE_ON: (count: number, since: Date) =>
-    `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${formatSince(since)}\non ${formatDate(since, 'LL', 'en-US')}`,
+    `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${formatSince(since)}\non ${formatDate(since, 'LL')}`,
   /** The count is a lower bound: the client hasn't loaded every unread message. */
   NEW_MESSAGES_ESTIMATED_SINCE: (count: number, since: Date) =>
     `${count.toLocaleString('en-US')}+ new messages since ${formatSince(since)}`,
   NEW_MESSAGES_ESTIMATED_SINCE_ON: (count: number, since: Date) =>
-    `${count.toLocaleString('en-US')}+ new messages since ${formatSince(since)} on ${formatDate(since, 'LL', 'en-US')}`,
+    `${count.toLocaleString('en-US')}+ new messages since ${formatSince(since)} on ${formatDate(since, 'LL')}`,
   JUMP_TO_LAST_UNREAD_MESSAGE: 'Jump to last unread message',
   MARK_AS_READ: 'Mark As Read',
   VIEWING_OLDER_MESSAGES: "You're Viewing Older Messages",

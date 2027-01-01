@@ -6,9 +6,6 @@ export const DEFAULT_EMBED_I18N = {
   GIF: 'GIF',
   OPEN_LINK: 'Open Link',
   REMOVE_ALL_EMBEDS: 'Remove all embeds',
-  CALENDAR_TODAY_AT: (time: string) => `Today at ${time}`,
-  CALENDAR_YESTERDAY_AT: (time: string) => `Yesterday at ${time}`,
-  CALENDAR_TOMORROW_AT: (time: string) => `Tomorrow at ${time}`,
 };
 
 export type EmbedI18n = typeof DEFAULT_EMBED_I18N;

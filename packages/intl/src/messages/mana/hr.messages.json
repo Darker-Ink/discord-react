@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Pogreška u pisanju?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Ne!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "besplatno probno razdoblje",
+  "CALENDAR_NEXT_MONTH_LABEL": "Sljedeći mjesec",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Prošli mjesec",
   "CHARACTER_COUNT_A11Y_LABEL": "Broj znakova, {remainingCharacters, plural, one {# preostao znak} few {# preostala znaka} other {# preostalih znakova}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Dosegnuto je ograničenje znakova",
   "CLEAR_SELECTION": "Obriši",
@@ -37,5 +39,10 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Pritisni tipku za brisanje da ukloniš.",
   "SELECTED_TAGS_HEADING": "Odabrano",
   "SELECT_PLACEHOLDER": "Odaberi...",
+  "STATUS_DND": "Ne uznemiravaj",
+  "STATUS_IDLE": "U mirovanju",
+  "STATUS_INVISIBLE": "Nevidljiv/a",
+  "STATUS_ONLINE_MOBILE": "Online na mobilnom uređaju",
+  "STATUS_ONLINE_VR": "Online putem VR-a",
   "STEP_INDICATOR": "Korak {stepNumber} od {stepCount}"
 }

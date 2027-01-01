@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { ButtonColors, ButtonSizes, LegacyButton, LoadingDots } from '@discord-mana/components';
+import { ButtonColors, ButtonSizes, LegacyButton, LoadingDots, useManaContext } from '@discord-mana/components';
 import { ShopIcon, WindowLaunchIcon } from '@discord-mana/icons';
 import { Emoji } from '../Emoji/Emoji';
 import { useMessageI18n } from '../Message/messageI18n';
@@ -30,21 +30,25 @@ export interface ComponentButtonSKU {
   price?: { amount: number; currency: string } | null;
 }
 
-const formatPrice = (amount: number, currency: string) =>
-  new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(amount / 100);
+const formatPrice = (amount: number, currency: string, locale: string) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount / 100);
 
 /** A message component button: the legacy small button with the component's label, emoji and link icon. */
 export const ComponentButton = (component: ButtonComponent) => {
   const { label, style, disabled = false, emoji, url, skuId } = component;
   const { executeStateUpdate, visualState, isDisabled } = useComponentState(component);
   const i18n = useMessageI18n();
+  const { locale } = useManaContext();
   const actions = useMessageActions();
   const isPremium = skuId != null && style === ButtonStyle.Premium;
   const sku = isPremium ? actions.resolveSKU?.(skuId) : undefined;
   const premium = (() => {
     if (!isPremium || sku == null) return undefined;
     if (sku.available === false || sku.price == null) return { disabled: true, label: i18n.PRODUCT_UNAVAILABLE };
-    return { disabled: false, label: i18n.PRODUCT_PRICE(sku.name, formatPrice(sku.price.amount, sku.price.currency)) };
+    return {
+      disabled: false,
+      label: i18n.PRODUCT_PRICE(sku.name, formatPrice(sku.price.amount, sku.price.currency, locale)),
+    };
   })();
   const premiumDisabled = isPremium && premium?.disabled;
   const text = isPremium ? premium?.label : label;

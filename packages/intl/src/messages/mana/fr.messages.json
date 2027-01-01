@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Non !",
   "BETA": "Bêta",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "essai gratuit",
+  "CALENDAR_NEXT_MONTH_LABEL": "Mois suivant",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Mois précédent",
   "CHARACTER_COUNT_A11Y_LABEL": "Nombre de caractères, {remainingCharacters, plural, =0 {# caractère restant} one {# caractère restant} other {# caractères restants}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Limite de caractères atteinte",
   "CLEAR_SELECTION": "Effacer",
@@ -47,5 +49,10 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Appuie sur Supprimer pour effacer.",
   "SELECTED_TAGS_HEADING": "Sélectionné(s)",
   "SELECT_PLACEHOLDER": "Sélection…",
+  "STATUS_DND": "Ne pas déranger",
+  "STATUS_IDLE": "Inactif",
+  "STATUS_ONLINE_MOBILE": "En ligne sur mobile",
+  "STATUS_ONLINE_VR": "En ligne via VR",
+  "STATUS_STREAMING": "En direct",
   "STEP_INDICATOR": "Étape {stepNumber} sur {stepCount}"
 }

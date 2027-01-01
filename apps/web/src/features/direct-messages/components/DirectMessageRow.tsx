@@ -8,7 +8,7 @@ import {
   EyeSlashIcon,
   getNameplate,
   getPresenceStatus,
-  humanizeStatus,
+  useStatusName,
   Nameplate,
   NameplatePlacements,
   StatusTypes,
@@ -37,6 +37,7 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
   const contentRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const name = useChannelName(channel);
+  const getStatusName = useStatusName();
   const visibleUser = useVisibleUser(user);
   const isTyping = useIsTyping(channel.id);
   const isDimmed = useClientStore('relationships', (state) => isBlockedOrIgnored(state, user.id));
@@ -65,7 +66,7 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
       channel={channel}
       isSelected={isSelected}
       height={height}
-      label={user.system ? `${name}, official message` : `${name}, direct message, ${humanizeStatus(status)}`}
+      label={user.system ? `${name}, official message` : `${name}, direct message, ${getStatusName(status)}`}
       isDimmed={isDimmed}
       icon={isDimmed && <DimmedIcon size="xs" color="currentColor" />}
       contentRef={contentRef}

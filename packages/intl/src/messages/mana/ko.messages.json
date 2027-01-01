@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "없네요!",
   "BETA": "베타",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "무료 체험",
+  "CALENDAR_NEXT_MONTH_LABEL": "다음 달",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "지난달",
   "CHARACTER_COUNT_A11Y_LABEL": "글자 수, {remainingCharacters, number}자 남음",
   "CHARACTER_COUNT_LIMIT_REACHED": "글자 수 제한 도달",
   "CLEAR_SELECTION": "지우기",
@@ -40,5 +42,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "삭제하려면 버튼을 누르세요.",
   "SELECTED_TAGS_HEADING": "선택됨",
   "SELECT_PLACEHOLDER": "선택...",
+  "STATUS_DND": "방해 금지",
+  "STATUS_IDLE": "자리 비움",
+  "STATUS_INVISIBLE": "오프라인 표시",
+  "STATUS_ONLINE_MOBILE": "모바일에서 온라인 접속 중",
+  "STATUS_ONLINE_VR": "VR을 통해 온라인으로 접속하세요",
+  "STATUS_STREAMING": "방송 중",
   "STEP_INDICATOR": "{stepCount}단계 중 {stepNumber}단계"
 }

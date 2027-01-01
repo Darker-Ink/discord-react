@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Ai făcut o greșeală de scriere?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Nup!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "probă gratuită",
+  "CALENDAR_NEXT_MONTH_LABEL": "Luna viitoare",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Luna trecută",
   "CHARACTER_COUNT_A11Y_LABEL": "Număr de caractere, {remainingCharacters, plural, one {# caracter} other {# caractere}} rămase",
   "CHARACTER_COUNT_LIMIT_REACHED": "S-a atins limita de caractere",
   "CLEAR_SELECTION": "Șterge",
@@ -36,5 +38,11 @@
   "PLAY": "Joacă",
   "PRESS_DELETE_TO_REMOVE_TAG": "Apasă „Șterge” pentru a elimina.",
   "SELECT_PLACEHOLDER": "Selectează...",
+  "STATUS_DND": "Nu deranja",
+  "STATUS_IDLE": "Inactiv",
+  "STATUS_INVISIBLE": "Invizibil",
+  "STATUS_ONLINE_MOBILE": "Online prin mobil",
+  "STATUS_ONLINE_VR": "Online prin VR",
+  "STATUS_STREAMING": "Transmite live",
   "STEP_INDICATOR": "Pasul {stepNumber} din {stepCount}"
 }

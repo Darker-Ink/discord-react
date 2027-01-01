@@ -1,5 +1,5 @@
 import type { History } from '@discord-react/core';
-import { formatDate, useManaContext } from 'discord-mana';
+import { formatDate } from 'discord-mana';
 import { useMemo } from 'react';
 import { buildStream } from '@/features/messages/lib/buildStream';
 import { getHiddenReason } from '@/features/messages/lib/getHiddenReason';
@@ -15,7 +15,6 @@ interface StreamHookOptions {
 
 /** Groups the messages and adds the lines between them. */
 export const useStream = ({ history, viewerId, firstUnreadId }: StreamHookOptions) => {
-  const { locale } = useManaContext();
   const relationships = useClientStore('relationships', (state) => state);
   const { messages, hasMoreAfter } = history;
 
@@ -26,8 +25,8 @@ export const useStream = ({ history, viewerId, firstUnreadId }: StreamHookOption
     return buildStream(shown, {
       viewerId,
       firstUnreadId,
-      formatDay: (timestamp) => formatDate(new Date(timestamp), 'LL', locale),
+      formatDay: (timestamp) => formatDate(new Date(timestamp), 'LL'),
       getHiddenReason: (message) => getHiddenReason(relationships, message),
     });
-  }, [messages, hasMoreAfter, viewerId, firstUnreadId, relationships, locale]);
+  }, [messages, hasMoreAfter, viewerId, firstUnreadId, relationships]);
 };

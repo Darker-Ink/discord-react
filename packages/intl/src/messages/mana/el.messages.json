@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Όχι!",
   "BETA": "Δοκιμαστική έκδοση (Beta)",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "δωρεάν δοκιμή",
+  "CALENDAR_NEXT_MONTH_LABEL": "Επόμενος μήνας",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Προηγούμενος μήνας",
   "CHARACTER_COUNT_A11Y_LABEL": "Αριθμός χαρακτήρων, {remainingCharacters, plural, one {# χαρακτήρας} other {# χαρακτήρες}} ακόμα",
   "CHARACTER_COUNT_LIMIT_REACHED": "Έφτασες το όριο χαρακτήρων",
   "CLEAR_SELECTION": "Διαγραφή",
@@ -38,5 +40,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Πάτα διαγραφή για αφαίρεση.",
   "SELECTED_TAGS_HEADING": "Επιλεγμένα",
   "SELECT_PLACEHOLDER": "Επίλεξε...",
+  "STATUS_DND": "Μην ενοχλείτε",
+  "STATUS_IDLE": "Αδρανής",
+  "STATUS_INVISIBLE": "Αόρατος",
+  "STATUS_ONLINE_MOBILE": "Σύνδεση μέσω κινητού",
+  "STATUS_ONLINE_VR": "Σε σύνδεση μέσω VR",
+  "STATUS_STREAMING": "Ζωντανά",
   "STEP_INDICATOR": "Βήμα {stepNumber} από {stepCount}"
 }

@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Har du lavet en tastefejl?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Niks!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "gratis prøveperiode",
+  "CALENDAR_NEXT_MONTH_LABEL": "Næste måned",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Forrige måned",
   "CHARACTER_COUNT_A11Y_LABEL": "Antal tegn: {remainingCharacters, plural, =0 {# tegn} one {# tegn} other {# resterende}} tegn",
   "CHARACTER_COUNT_LIMIT_REACHED": "Grænse for antal tegn nået",
   "CLEAR_SELECTION": "Ryd",
@@ -42,5 +44,10 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Tryk på Slet for at fjerne.",
   "SELECTED_TAGS_HEADING": "Valgt",
   "SELECT_PLACEHOLDER": "Vælg ...",
+  "STATUS_DND": "Vil ikke forstyrres",
+  "STATUS_IDLE": "Inaktiv",
+  "STATUS_INVISIBLE": "Usynlig",
+  "STATUS_ONLINE_MOBILE": "Online via mobil",
+  "STATUS_STREAMING": "Streamer",
   "STEP_INDICATOR": "Trin {stepNumber} af {stepCount}"
 }

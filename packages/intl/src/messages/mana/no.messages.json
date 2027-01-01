@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Hadde du en skrivefeil?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Nei!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "gratis prøveperiode",
+  "CALENDAR_NEXT_MONTH_LABEL": "Neste måned",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Forrige måned",
   "CHARACTER_COUNT_A11Y_LABEL": "Antall tegn, {remainingCharacters, number} tegn gjenstår",
   "CHARACTER_COUNT_LIMIT_REACHED": "Tegngrensen er nådd",
   "CLEAR_SELECTION": "Fjern",
@@ -38,5 +40,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Trykk på x for å fjerne.",
   "SELECTED_TAGS_HEADING": "Valgt",
   "SELECT_PLACEHOLDER": "Velg …",
+  "STATUS_DND": "Ikke forstyrr",
+  "STATUS_IDLE": "Inaktiv",
+  "STATUS_INVISIBLE": "Usynlig",
+  "STATUS_ONLINE_MOBILE": "Pålogget via mobil",
+  "STATUS_ONLINE_VR": "Pålogget via VR",
+  "STATUS_STREAMING": "Strømmer",
   "STEP_INDICATOR": "Trinn {stepNumber} av {stepCount}"
 }

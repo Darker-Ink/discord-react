@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Пусто!",
   "BETA": "Бета",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "бесплатный пробный период",
+  "CALENDAR_NEXT_MONTH_LABEL": "Следующий месяц",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Предыдущий месяц",
   "CHARACTER_COUNT_A11Y_LABEL": "Количество символов, осталось {remainingCharacters, plural, one {# символ} few {# символа} other {# символов}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Достигнуто макс. количество символов",
   "CLEAR_SELECTION": "Очистить",
@@ -48,5 +50,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Нажмите на крестик, чтобы удалить.",
   "SELECTED_TAGS_HEADING": "Выбрано",
   "SELECT_PLACEHOLDER": "Выберите...",
+  "STATUS_DND": "Не беспокоить",
+  "STATUS_IDLE": "Неактивен",
+  "STATUS_INVISIBLE": "Невидимый",
+  "STATUS_ONLINE_MOBILE": "В сети (моб. устройство)",
+  "STATUS_ONLINE_VR": "В сети с VR-гарнитуры",
+  "STATUS_STREAMING": "Стримит",
   "STEP_INDICATOR": "Шаг {stepNumber} из {stepCount}"
 }

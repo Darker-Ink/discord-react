@@ -1,5 +1,5 @@
 import { intl, t } from '@discord-react/intl';
-import type { ForumPostI18n } from 'discord-mana';
+import { formatDate, type ForumPostI18n } from 'discord-mana';
 import { formatCappedCount } from '@/features/language/lib/formatCappedCount';
 
 export const createForumPostText = (): ForumPostI18n => ({
@@ -27,5 +27,5 @@ export const createForumPostText = (): ForumPostI18n => ({
   POSTED_HOURS_AGO: (count) => intl.formatToPlainString(t.FORM_POST_CREATED_AGO_TIMESTAMP_HOURS, { count }),
   POSTED_DAYS_AGO: (count) => intl.formatToPlainString(t.FORM_POST_CREATED_AGO_TIMESTAMP_DAYS, { count }),
   DATE: (date) => intl.data.formatDate(date, { format: 'long' }),
-  DATE_TIME: (date) => intl.data.formatDate(date, { dateStyle: 'full', timeStyle: 'short' }),
+  DATE_TIME: (date) => formatDate(date, 'LLLL'),
 });

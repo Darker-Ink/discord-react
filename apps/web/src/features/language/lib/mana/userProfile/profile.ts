@@ -25,8 +25,7 @@ export const createProfileText = () =>
     MEMBER_SINCE: intl.string(t.USER_PROFILE_MEMBER_SINCE),
     CREATED_ON: intl.string(t.BOT_PROFILE_CREATED_ON),
 
-    DATE_FORMAT: (date) =>
-      date.toLocaleDateString(intl.currentLocale, { month: 'short', day: 'numeric', year: 'numeric' }),
+    DATE_FORMAT: (date) => intl.data.formatDate(date, { month: 'short', day: 'numeric', year: 'numeric' }),
 
     MUTUAL_SERVERS: intl.string(t.USER_PROFILE_MUTUAL_GUILDS_PLACEHOLDER),
     NO_MUTUAL_SERVERS: intl.string(t.USER_PROFILE_NO_MUTUAL_SERVERS),

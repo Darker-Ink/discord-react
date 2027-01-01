@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "沒有！",
   "BETA": "測試版",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "免費試用",
+  "CALENDAR_NEXT_MONTH_LABEL": "下個月",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "上個月",
   "CHARACTER_COUNT_A11Y_LABEL": "字數，剩餘 {remainingCharacters, number} 字元",
   "CHARACTER_COUNT_LIMIT_REACHED": "已達字數上限",
   "CLEAR_SELECTION": "清除",
@@ -37,6 +39,7 @@
   "KEY_RIGHT_A11Y_LABEL": "向右鍵",
   "KEY_SHIFT_A11Y_LABEL": "移位鍵",
   "KEY_UP_A11Y_LABEL": "向上鍵",
+  "LABEL_WITH_ONLINE_STATUS": "{label}，{status}",
   "LISTBOX_EMPTY_STATE": "沒有可顯示的項目",
   "LISTBOX_EMPTY_STATE_WITH_QUERY": "找不到有關「{query}」的結果",
   "MAXIMUM_LENGTH_ERROR": "長度不可超過 {maxLength} 個字元。",
@@ -50,5 +53,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "按下刪除即可移除。",
   "SELECTED_TAGS_HEADING": "已選擇",
   "SELECT_PLACEHOLDER": "選擇...",
+  "STATUS_DND": "請勿打擾",
+  "STATUS_IDLE": "閒置",
+  "STATUS_INVISIBLE": "隱形",
+  "STATUS_ONLINE_MOBILE": "透過行動裝置上線",
+  "STATUS_ONLINE_VR": "透過 VR 上線",
+  "STATUS_STREAMING": "直播中",
   "STEP_INDICATOR": "第 {stepNumber}/{stepCount} 個步驟"
 }

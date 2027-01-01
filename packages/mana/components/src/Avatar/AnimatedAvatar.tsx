@@ -6,12 +6,12 @@ import { LoadingDots } from '../LoadingDots';
 import {
   getStatusBackdropOpacity,
   getStatusValues,
-  humanizeStatus,
   renderStatusMask,
   StatusTypes,
   useStatusColor,
   type StatusType,
 } from '../Status/statusUtils';
+import { useStatusName } from '../Status/useStatusName';
 import { Tooltip } from '../Tooltip';
 import { Avatar, AvatarImg, AvatarWrapper, getStatusBackdropRect, type AvatarProps } from './Avatar';
 import { getAvatarSize, getAvatarSpecs, type AvatarSize, type AvatarSpecs } from './avatarSizes';
@@ -122,6 +122,7 @@ const AnimatedStatusAvatar = ({
   ref: _ref,
   ...wrapperProps
 }: AnimatedStatusAvatarProps) => {
+  const getStatusName = useStatusName();
   const fill = useStatusColor(status, statusColor);
   const avatarMaskId = useId();
   const statusMaskId = useId();
@@ -214,7 +215,7 @@ const AnimatedStatusAvatar = ({
           />
         )}
         <Tooltip
-          text={statusTooltip ? humanizeStatus(status) : null}
+          text={statusTooltip ? getStatusName(status) : null}
           ariaHidden
           position="top"
           spacing={getTooltipSpacing(specs.status, specs.stroke, isMobile, isTyping)}

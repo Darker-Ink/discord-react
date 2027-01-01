@@ -13,6 +13,8 @@ export default defineMessages({
   AUTOCOMPLETE_NO_RESULTS_HEADER: 'Nope!',
   BETA: 'Beta',
   BILLING_TRIAL_FREE_TRIAL_TEXT: 'free trial',
+  CALENDAR_NEXT_MONTH_LABEL: 'Next month',
+  CALENDAR_PREVIOUS_MONTH_LABEL: 'Previous month',
   CHARACTER_COUNT_A11Y_LABEL:
     'Character count, {remainingCharacters, plural, one {# character} other {# characters}} remaining',
   CHARACTER_COUNT_LIMIT_REACHED: 'Character limit reached',
@@ -46,6 +48,7 @@ export default defineMessages({
   KEY_SHIFT: 'Shift',
   KEY_SHIFT_A11Y_LABEL: 'Shift',
   KEY_UP_A11Y_LABEL: 'Up arrow',
+  LABEL_WITH_ONLINE_STATUS: '{label}, {status}',
   LISTBOX_EMPTY_STATE: 'No items to show',
   LISTBOX_EMPTY_STATE_WITH_QUERY: 'No results for ‘{query}’',
   MAXIMUM_LENGTH_ERROR: 'Must be {maxLength} characters or fewer in length.',
@@ -59,5 +62,11 @@ export default defineMessages({
   PRESS_DELETE_TO_REMOVE_TAG: 'Press delete to remove.',
   SELECTED_TAGS_HEADING: 'Selected',
   SELECT_PLACEHOLDER: 'Select...',
+  STATUS_DND: 'Do Not Disturb',
+  STATUS_IDLE: 'Idle',
+  STATUS_INVISIBLE: 'Invisible',
+  STATUS_ONLINE_MOBILE: 'Online via mobile',
+  STATUS_ONLINE_VR: 'Online via VR',
+  STATUS_STREAMING: 'Streaming',
   STEP_INDICATOR: 'Step {stepNumber} of {stepCount}',
 });

@@ -1,5 +1,5 @@
 import { intl, t } from '@discord-react/intl';
-import { DEFAULT_MESSAGE_I18N, type MessageI18n } from 'discord-mana';
+import type { MessageI18n } from 'discord-mana';
 import { formatCappedCount } from '@/features/language/lib/formatCappedCount';
 import { slot } from '@/features/language/lib/slot';
 
@@ -155,10 +155,6 @@ export const createMessageText = (): MessageI18n => ({
 
   MODAL_SUBMISSION_WARNING: (applicationName) =>
     intl.format(t.INTERACTION_FORM_SUBMISSION_APPLICATION, { applicationName }),
-
-  CALENDAR_TODAY_AT: DEFAULT_MESSAGE_I18N.CALENDAR_TODAY_AT,
-  CALENDAR_YESTERDAY_AT: DEFAULT_MESSAGE_I18N.CALENDAR_YESTERDAY_AT,
-  CALENDAR_TOMORROW_AT: DEFAULT_MESSAGE_I18N.CALENDAR_TOMORROW_AT,
 
   MESSAGE_ACTIONS: intl.string(t.MESSAGE_UTILITIES_A11Y_LABEL),
   REPLY: intl.string(t.MESSAGE_ACTION_REPLY),

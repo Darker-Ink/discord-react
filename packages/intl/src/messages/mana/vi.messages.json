@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Bạn viết sai chính tả?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Không!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "dùng thử miễn phí",
+  "CALENDAR_NEXT_MONTH_LABEL": "Tháng sau",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Tháng trước",
   "CHARACTER_COUNT_A11Y_LABEL": "Số ký tự, còn lại {remainingCharacters, number} ký tự",
   "CHARACTER_COUNT_LIMIT_REACHED": "Đã đạt giới hạn ký tự",
   "CLEAR_SELECTION": "Xóa",
@@ -39,5 +41,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Nhấn xóa để gỡ bỏ.",
   "SELECTED_TAGS_HEADING": "Đã chọn",
   "SELECT_PLACEHOLDER": "Chọn...",
+  "STATUS_DND": "Vui Lòng Không Làm Phiền",
+  "STATUS_IDLE": "Chờ",
+  "STATUS_INVISIBLE": "Vô hình",
+  "STATUS_ONLINE_MOBILE": "Trực tuyến trên điện thoại",
+  "STATUS_ONLINE_VR": "Trực tuyến qua VR",
+  "STATUS_STREAMING": "Đang stream",
   "STEP_INDICATOR": "Bước {stepNumber} / {stepCount}"
 }

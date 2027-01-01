@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "नहीं!",
   "BETA": "बीटा",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "फ़्री ट्रायल",
+  "CALENDAR_NEXT_MONTH_LABEL": "अगला महीना",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "पिछला महीना",
   "CHARACTER_COUNT_A11Y_LABEL": "कैरेक्टर काउंट, {remainingCharacters, number} कैरेक्टर बचे हैं",
   "CHARACTER_COUNT_LIMIT_REACHED": "कैरेक्टर लिमिट पूरी हुई",
   "CLEAR_SELECTION": "क्लियर करें",
@@ -49,5 +51,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "रिमूव करने के लिए डिलीट प्रेस करें.",
   "SELECTED_TAGS_HEADING": "सलेक्ट किया गया",
   "SELECT_PLACEHOLDER": "सलेक्ट करें...",
+  "STATUS_DND": "डिस्टर्ब न करें",
+  "STATUS_IDLE": "एक्टिव नहीं",
+  "STATUS_INVISIBLE": "इनविजिबल",
+  "STATUS_ONLINE_MOBILE": "मोबाइल से ऑनलाइन आएं",
+  "STATUS_ONLINE_VR": "VR से ऑनलाइन",
+  "STATUS_STREAMING": "स्ट्रीम हो रहा है",
   "STEP_INDICATOR": "{stepCount} में से {stepNumber} स्टेप"
 }

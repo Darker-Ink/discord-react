@@ -9,7 +9,7 @@ import {
   ScrollerThin,
   StatusTypes,
   Text,
-  humanizeStatus,
+  useStatusName,
   isThemeDark,
   tokens,
   type GuildIconGuild,
@@ -127,12 +127,13 @@ const MutualFriendRow = ({
   onSelect?: () => void;
 }) => {
   const i18n = useUserProfileI18n();
+  const getStatusName = useStatusName();
   const assets = useProfileAssets();
   const descriptionId = useId();
   const webhook = friend.bot === true && friend.discriminator === '0000';
   const { status, isMobileOnline } = getPresenceStatus(presence);
   const avatarStatus: StatusType = webhook ? StatusTypes.UNKNOWN : (status ?? StatusTypes.OFFLINE);
-  const presenceLabel = webhook ? null : humanizeStatus(avatarStatus, { isMobile: isMobileOnline });
+  const presenceLabel = webhook ? null : getStatusName(avatarStatus, { isMobile: isMobileOnline });
   const name = getUserDisplayName(friend);
   return (
     <Clickable

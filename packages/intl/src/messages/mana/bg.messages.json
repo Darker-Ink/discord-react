@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Не!",
   "BETA": "Бета",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "безплатен пробен период",
+  "CALENDAR_NEXT_MONTH_LABEL": "Следващия месец",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Предходния месец",
   "CHARACTER_COUNT_A11Y_LABEL": "Брой знаци, остават {remainingCharacters, plural, one {# знак} other {# знака}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Достигнат е лимитът на знаците",
   "CLEAR_SELECTION": "Изчистване",
@@ -45,5 +47,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Натисни „Изтриване“, за да премахнеш.",
   "SELECTED_TAGS_HEADING": "Избрани",
   "SELECT_PLACEHOLDER": "Избиране...",
+  "STATUS_DND": "Не ме безпокой",
+  "STATUS_IDLE": "Не се използва",
+  "STATUS_INVISIBLE": "Невидим",
+  "STATUS_ONLINE_MOBILE": "Онлайн чрез мобилно приложение",
+  "STATUS_ONLINE_VR": "Онлайн чрез VR",
+  "STATUS_STREAMING": "Стрийминг",
   "STEP_INDICATOR": "Стъпка {stepNumber} от {stepCount}"
 }

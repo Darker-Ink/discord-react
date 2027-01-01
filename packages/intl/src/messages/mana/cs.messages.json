@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Ne!",
   "BETA": "Beta verze",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "bezplatné zkušební období",
+  "CALENDAR_NEXT_MONTH_LABEL": "Příští měsíc",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Předchozí měsíc",
   "CHARACTER_COUNT_A11Y_LABEL": "Počet znaků, zbývá {remainingCharacters, plural, one {# znak} other {# znaků}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Bylo dosaženo limitu znaků",
   "CLEAR_SELECTION": "Vymazat",
@@ -37,5 +39,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Stiskem klávesy Odstranit odstraníš.",
   "SELECTED_TAGS_HEADING": "Vybrané",
   "SELECT_PLACEHOLDER": "Vyber…",
+  "STATUS_DND": "Nerušit",
+  "STATUS_IDLE": "Nečinný",
+  "STATUS_INVISIBLE": "Neviditelný",
+  "STATUS_ONLINE_MOBILE": "Online přes mobil",
+  "STATUS_ONLINE_VR": "Online přes VR",
+  "STATUS_STREAMING": "Streamuje",
   "STEP_INDICATOR": "Krok {stepNumber} z {stepCount}"
 }

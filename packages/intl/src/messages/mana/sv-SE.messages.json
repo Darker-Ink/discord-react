@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Gjorde du ett stavfel?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Näpp!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "gratis provperiod",
+  "CALENDAR_NEXT_MONTH_LABEL": "Nästa månad",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Förra månaden",
   "CHARACTER_COUNT_A11Y_LABEL": "Antal tecken, {remainingCharacters, number} tecken återstår",
   "CHARACTER_COUNT_LIMIT_REACHED": "Teckengräns uppnådd",
   "CLEAR_SELECTION": "Rensa",
@@ -40,5 +42,10 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Tryck på ”X” för att ta bort.",
   "SELECTED_TAGS_HEADING": "Valda",
   "SELECT_PLACEHOLDER": "Välj ...",
+  "STATUS_DND": "Stör ej",
+  "STATUS_IDLE": "Inaktiv",
+  "STATUS_INVISIBLE": "Osynlig",
+  "STATUS_ONLINE_MOBILE": "Online via mobil",
+  "STATUS_STREAMING": "Streamar",
   "STEP_INDICATOR": "Steg {stepNumber} av {stepCount}"
 }

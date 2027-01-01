@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "見つからないよ！",
   "BETA": "ベータ",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "無料体験",
+  "CALENDAR_NEXT_MONTH_LABEL": "来月",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "前月",
   "CHARACTER_COUNT_A11Y_LABEL": "文字数カウント、残り{remainingCharacters, number}文字",
   "CHARACTER_COUNT_LIMIT_REACHED": "字数の上限に達しました",
   "CLEAR_SELECTION": "クリア",
@@ -28,6 +30,7 @@
   "KEY_LEFT_A11Y_LABEL": "左矢印",
   "KEY_RIGHT_A11Y_LABEL": "右矢印",
   "KEY_UP_A11Y_LABEL": "上矢印",
+  "LABEL_WITH_ONLINE_STATUS": "{label}、 {status}",
   "LISTBOX_EMPTY_STATE": "表示するアイテムがありません",
   "LISTBOX_EMPTY_STATE_WITH_QUERY": "「{query}」の結果が見つかりません",
   "MAXIMUM_LENGTH_ERROR": "{maxLength} 文字以下で入力してください。",
@@ -41,5 +44,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "削除するには削除マークを押します。",
   "SELECTED_TAGS_HEADING": "選択済み",
   "SELECT_PLACEHOLDER": "選択...",
+  "STATUS_DND": "取り込み中",
+  "STATUS_IDLE": "退席中",
+  "STATUS_INVISIBLE": "オンライン状態を隠す",
+  "STATUS_ONLINE_MOBILE": "モバイル経由のオンライン",
+  "STATUS_ONLINE_VR": "VR経由でオンライン",
+  "STATUS_STREAMING": "配信",
   "STEP_INDICATOR": "ステップ {stepNumber} / {stepCount}"
 }

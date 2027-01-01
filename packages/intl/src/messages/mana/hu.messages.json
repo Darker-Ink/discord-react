@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Neeem!",
   "BETA": "Béta",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "ingyenes próbaidőszak",
+  "CALENDAR_NEXT_MONTH_LABEL": "Következő hónap",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Előző hónap",
   "CHARACTER_COUNT_A11Y_LABEL": "Karakterek száma, {remainingCharacters, number} karakter van hátra",
   "CHARACTER_COUNT_LIMIT_REACHED": "Karakterlimit elérve",
   "CLEAR_SELECTION": "Törlés",
@@ -40,5 +42,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Az eltávolításhoz nyomd meg a Törlés gombot.",
   "SELECTED_TAGS_HEADING": "Kiválasztva",
   "SELECT_PLACEHOLDER": "Kiválasztás…",
+  "STATUS_DND": "Elfoglalt",
+  "STATUS_IDLE": "Tétlen",
+  "STATUS_INVISIBLE": "Láthatatlan",
+  "STATUS_ONLINE_MOBILE": "Online mobillal",
+  "STATUS_ONLINE_VR": "Online VR-on keresztül",
+  "STATUS_STREAMING": "Közvetítés",
   "STEP_INDICATOR": "{stepNumber}/{stepCount}. lépés"
 }

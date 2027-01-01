@@ -4,7 +4,7 @@ import {
   Clickable,
   DisplayNameEffectDisplayTypes,
   getNameplate,
-  humanizeStatus,
+  useStatusName,
   Nameplate,
   NameplatePlacements,
   Popout,
@@ -26,6 +26,7 @@ const Account = ({ user }: { user: User }) => {
   const [isHovered, setIsHovered] = useState(false);
   const visibleUser = useVisibleUser(user);
   const { status, activities } = useOwnPresence();
+  const getStatusName = useStatusName();
   const name = getDisplayName(user);
 
   return (
@@ -55,7 +56,7 @@ const Account = ({ user }: { user: User }) => {
             {...popoutProps}
             innerRef={buttonRef}
             className={styles.account}
-            aria-label={`${name}, ${humanizeStatus(status)}, set your status`}
+            aria-label={`${name}, ${getStatusName(status)}, set your status`}
           >
             <UserAvatar user={visibleUser} status={status} isAnimated={isHovered} />
 
@@ -76,7 +77,7 @@ const Account = ({ user }: { user: User }) => {
                   {activities.length > 0 ? (
                     <ActivityStatus activities={activities} animateEmoji={isHovered} hideTooltip />
                   ) : (
-                    humanizeStatus(status)
+                    getStatusName(status)
                   )}
                 </div>
 

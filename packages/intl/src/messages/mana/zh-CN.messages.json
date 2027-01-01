@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "未找到该用户！",
   "BETA": "测试版",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "免费试用",
+  "CALENDAR_NEXT_MONTH_LABEL": "下个月",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "上个月",
   "CHARACTER_COUNT_A11Y_LABEL": "字符数，剩余 {remainingCharacters, number} 字符",
   "CHARACTER_COUNT_LIMIT_REACHED": "已达到字符上限",
   "CLEAR_SELECTION": "清除",
@@ -49,5 +51,11 @@
   "PLAY": "开始游戏",
   "PRESS_DELETE_TO_REMOVE_TAG": "按下删除键以移除。",
   "SELECT_PLACEHOLDER": "选择……",
+  "STATUS_DND": "请勿打扰",
+  "STATUS_IDLE": "闲置",
+  "STATUS_INVISIBLE": "隐身",
+  "STATUS_ONLINE_MOBILE": "移动端在线",
+  "STATUS_ONLINE_VR": "通过 VR 端在线",
+  "STATUS_STREAMING": "正在直播",
   "STEP_INDICATOR": "第 {stepNumber} 步，共 {stepCount} 步"
 }

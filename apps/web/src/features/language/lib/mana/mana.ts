@@ -1,5 +1,5 @@
 import { intl, t } from '@discord-react/intl';
-import { DEFAULT_MANA_I18N, type ManaI18n } from 'discord-mana';
+import type { ManaI18n } from 'discord-mana';
 
 export const createManaText = (): ManaI18n => ({
   CANCEL: intl.string(t.CANCEL),
@@ -47,8 +47,18 @@ export const createManaText = (): ManaI18n => ({
   KEY_DELETE_A11Y_LABEL: intl.string(t.KEY_DELETE_A11Y_LABEL),
 
   DATE_INPUT_OPEN_CALENDAR_LABEL: intl.string(t.DATE_INPUT_OPEN_CALENDAR_LABEL),
-  CALENDAR_PREVIOUS_MONTH_LABEL: DEFAULT_MANA_I18N.CALENDAR_PREVIOUS_MONTH_LABEL,
-  CALENDAR_NEXT_MONTH_LABEL: DEFAULT_MANA_I18N.CALENDAR_NEXT_MONTH_LABEL,
+  CALENDAR_PREVIOUS_MONTH_LABEL: intl.string(t.CALENDAR_PREVIOUS_MONTH_LABEL),
+  CALENDAR_NEXT_MONTH_LABEL: intl.string(t.CALENDAR_NEXT_MONTH_LABEL),
+
+  STATUS_ONLINE: intl.string(t.STATUS_ONLINE),
+  STATUS_ONLINE_MOBILE: intl.string(t.STATUS_ONLINE_MOBILE),
+  STATUS_ONLINE_VR: intl.string(t.STATUS_ONLINE_VR),
+  STATUS_OFFLINE: intl.string(t.STATUS_OFFLINE),
+  STATUS_IDLE: intl.string(t.STATUS_IDLE),
+  STATUS_DND: intl.string(t.STATUS_DND),
+  STATUS_INVISIBLE: intl.string(t.STATUS_INVISIBLE),
+  STATUS_STREAMING: intl.string(t.STATUS_STREAMING),
+  LABEL_WITH_ONLINE_STATUS: (label, status) => intl.formatToPlainString(t.LABEL_WITH_ONLINE_STATUS, { label, status }),
 
   INLINE_NOTICE_GENERIC_ERROR: intl.string(t.INLINE_NOTICE_GENERIC_ERROR),
   FEEDBACK_CRITICAL_ICON_A11Y_LABEL: intl.string(t.FEEDBACK_CRITICAL_ICON_A11Y_LABEL),

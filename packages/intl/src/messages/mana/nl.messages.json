@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Neuh!",
   "BETA": "Bèta",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "gratis proefperiode",
+  "CALENDAR_NEXT_MONTH_LABEL": "Volgende maand",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Vorige maand",
   "CHARACTER_COUNT_A11Y_LABEL": "Aantal tekens, {remainingCharacters, plural, one {# teken} other {# tekens}} over",
   "CHARACTER_COUNT_LIMIT_REACHED": "Limiet tekens bereikt",
   "CLEAR_SELECTION": "Wissen",
@@ -40,5 +42,10 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Druk op X om te verwijderen.",
   "SELECTED_TAGS_HEADING": "Geselecteerd",
   "SELECT_PLACEHOLDER": "Selecteren...",
+  "STATUS_DND": "Niet storen",
+  "STATUS_IDLE": "Inactief",
+  "STATUS_INVISIBLE": "Onzichtbaar",
+  "STATUS_ONLINE_MOBILE": "Online via mobiel",
+  "STATUS_STREAMING": "Streamt",
   "STEP_INDICATOR": "Stap {stepNumber} van {stepCount}"
 }

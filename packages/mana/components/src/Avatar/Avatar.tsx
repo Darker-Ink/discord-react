@@ -27,12 +27,13 @@ import {
   getStatusBackdropOpacity,
   getStatusMask,
   getStatusSize,
-  humanizeStatus,
   StatusTypes,
   useStatusColor,
   type StatusOptions,
   type StatusType,
 } from '../Status/statusUtils';
+import { useStatusName } from '../Status/useStatusName';
+import { useManaContext } from '../ManaContext';
 import styles from './Avatar.module.css';
 
 // Sizes with a mask for each status shape; other sizes can't show a status.
@@ -82,10 +83,6 @@ const getAvatarDecorationMask = (
     getSizedMask('AVATAR_DECORATION_STATUS_ROUND', size)
   );
 };
-
-// The client's English string.
-const formatAvatarLabel = (label: string, status: StatusType, isMobile = false, isVR = false) =>
-  `${label}, ${humanizeStatus(status, { isMobile, isVR })}`;
 
 export const getStatusRect = (specs: AvatarSpecs, status: StatusType, options: StatusOptions) => {
   const rect = getStatusSize(specs.status, status, options);
@@ -272,12 +269,14 @@ export const AvatarWrapper = ({
   typingOffset,
   specs,
 }: AvatarWrapperProps) => {
+  const { i18n } = useManaContext();
+  const getStatusName = useStatusName();
   const style = { width: getAvatarSize(size), height: getAvatarSize(size) };
   const label =
     ariaLabel == null || ariaHidden
       ? undefined
       : status != null
-        ? formatAvatarLabel(ariaLabel, status, isMobile, isVR)
+        ? i18n.LABEL_WITH_ONLINE_STATUS(ariaLabel, getStatusName(status, { isMobile, isVR }) ?? '')
         : ariaLabel;
   const decorationSize = 1.2 * specs.size;
   const decorationMask = getAvatarDecorationMask(status, size, isMobile, isTyping, isVR);
@@ -386,6 +385,7 @@ export const Avatar = (props: AvatarProps) => {
     ref,
     ...wrapperProps
   } = props;
+  const getStatusName = useStatusName();
   const status = statusProp !== StatusTypes.UNKNOWN ? (statusProp ?? null) : null;
   const specs = getAvatarSpecs(size);
   const typingOffset = status != null ? Math.ceil((2.5 * specs.status - specs.status) / 2) : 0;
@@ -432,7 +432,7 @@ export const Avatar = (props: AvatarProps) => {
           : null}
         {status != null ? (
           <Tooltip
-            text={statusTooltip ? humanizeStatus(status) : null}
+            text={statusTooltip ? getStatusName(status) : null}
             ariaHidden
             position="top"
             spacing={5 + 1.5 * specs.stroke}

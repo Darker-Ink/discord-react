@@ -1,29 +1,8 @@
 import moment, { type Moment } from 'moment';
+import { formatDate } from '@discord-mana/components';
 
-// `<t:unix:format>` timestamps, formatted like the client: its long date formats (`L`, `LLL`…) map onto
-// Intl.DateTimeFormat styles in the app's locale, and relative times are moment's, counting seconds up to a
-// minute and minutes up to an hour.
-
-const formatters = new Map<string, Intl.DateTimeFormat['format']>();
-
-const intlFormat = (
-  locale: string,
-  dateStyle: Intl.DateTimeFormatOptions['dateStyle'],
-  timeStyle?: Intl.DateTimeFormatOptions['timeStyle'],
-) => {
-  const key = `${locale}:${dateStyle}:${timeStyle}`;
-  let format = formatters.get(key);
-  if (format == null) {
-    const options = { dateStyle, timeStyle };
-    try {
-      format = Intl.DateTimeFormat(locale, options).format;
-    } catch {
-      format = Intl.DateTimeFormat(undefined, options).format;
-    }
-    formatters.set(key, format);
-  }
-  return format;
-};
+// `<t:unix:format>` timestamps, formatted like the client: dates in its long formats, and relative times from moment,
+// counting seconds up to a minute and minutes up to an hour.
 
 const relative = (date: Moment) => {
   const seconds = moment.relativeTimeThreshold('s') as number;
@@ -44,19 +23,17 @@ const relative = (date: Moment) => {
   return result ?? moment(date.toDate()).fromNow();
 };
 
-type Formatter = (date: Moment, locale?: string) => string;
-
-export const DEFAULT_LOCALE = 'en-US';
+type Formatter = (date: Moment) => string;
 
 export const TIMESTAMP_FORMATS: Record<string, Formatter> = Object.assign(Object.create(null), {
-  t: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, undefined, 'short')(date.toDate()),
-  T: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, undefined, 'medium')(date.toDate()),
-  d: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, 'short')(date.toDate()),
-  D: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, 'long')(date.toDate()),
-  f: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, 'long', 'short')(date.toDate()),
-  F: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, 'full', 'short')(date.toDate()),
-  s: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, 'short', 'short')(date.toDate()),
-  S: (date: Moment, locale = DEFAULT_LOCALE) => intlFormat(locale, 'short', 'medium')(date.toDate()),
+  t: (date: Moment) => formatDate(date, 'LT'),
+  T: (date: Moment) => formatDate(date, 'LTS'),
+  d: (date: Moment) => formatDate(date, 'L'),
+  D: (date: Moment) => formatDate(date, 'LL'),
+  f: (date: Moment) => formatDate(date, 'LLL'),
+  F: (date: Moment) => formatDate(date, 'LLLL'),
+  s: (date: Moment) => formatDate(date, 'L LT'),
+  S: (date: Moment) => formatDate(date, 'L LTS'),
   R: (date: Moment) => relative(date),
 });
 
@@ -73,16 +50,12 @@ export interface ParsedTimestamp {
   formatted: string;
 }
 
-export const parseTimestamp = (
-  timestamp: string,
-  format: string | undefined,
-  locale: string = DEFAULT_LOCALE,
-): ParsedTimestamp | null => {
+export const parseTimestamp = (timestamp: string, format: string | undefined): ParsedTimestamp | null => {
   const parsed = moment(Number(timestamp) * 1000);
   if (!parsed.isValid()) return null;
   let formatter = format != null ? TIMESTAMP_FORMATS[format] : undefined;
   if (formatter == null) formatter = TIMESTAMP_FORMATS.f;
-  return { timestamp, format, parsed, full: TIMESTAMP_FORMATS.F(parsed, locale), formatted: formatter(parsed, locale) };
+  return { timestamp, format, parsed, full: TIMESTAMP_FORMATS.F(parsed), formatted: formatter(parsed) };
 };
 
 export const timestampMarkdown = (timestamp: string, format?: TimestampFormat) =>

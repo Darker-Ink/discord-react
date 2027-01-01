@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "¿Te has equivocado al escribir?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "¡Nop!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "prueba gratis",
+  "CALENDAR_NEXT_MONTH_LABEL": "Mes siguiente",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Mes anterior",
   "CHARACTER_COUNT_A11Y_LABEL": "Número de caracteres, {remainingCharacters, plural, one {queda # carácter} other {quedan # caracteres}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Límite de caracteres alcanzado",
   "CLEAR_SELECTION": "Borrar",
@@ -45,5 +47,10 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Pulsa eliminar para quitarla.",
   "SELECTED_TAGS_HEADING": "Seleccionado",
   "SELECT_PLACEHOLDER": "Selecciona...",
+  "STATUS_DND": "No molestar",
+  "STATUS_IDLE": "Ausente",
+  "STATUS_ONLINE_MOBILE": "En línea con móvil",
+  "STATUS_ONLINE_VR": "En línea a través de RV",
+  "STATUS_STREAMING": "Transmitiendo",
   "STEP_INDICATOR": "Paso {stepNumber} de {stepCount}"
 }

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { CDN_URL, Clickable, Text, tokens, useManaContext } from '@discord-mana/components';
+import { CDN_URL, Clickable, formatRecentDate, Text, tokens } from '@discord-mana/components';
 import { ArrowAngleRightUpIcon, ChevronSmallRightIcon } from '@discord-mana/icons';
-import { formatRelativeDate } from '../formatTimestamp';
 import { useMessageActions } from '../MessageComponents/MessageActions';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
 import { getSnowflakeTimestamp, MessageContent, useMessageRenderedContent } from './MessageContent';
@@ -57,12 +56,11 @@ const ForwardFooter = ({
   const resolvers = useMessageResolvers();
   const actions = useMessageActions();
   const resolver = createResolver(resolvers, message.resolved);
-  const { locale } = useManaContext();
   const reference = message.message_reference;
   const referencedId = reference?.message_id;
   const date =
     referencedId != null ? new Date(getSnowflakeTimestamp(referencedId)) : new Date(snapshot.message.timestamp);
-  const timestampLabel = formatRelativeDate(date, i18n, locale);
+  const timestampLabel = formatRecentDate(date);
   let origin: { label: string; iconUrl?: string } | null = null;
   const channel = reference?.channel_id != null ? resolver.channel(reference.channel_id) : null;
   if (channel?.name != null) origin = { label: `#${channel.name}` };

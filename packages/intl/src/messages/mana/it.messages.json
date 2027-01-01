@@ -8,6 +8,8 @@
   "AUTOCOMPLETE_NO_RESULTS_BODY": "Hai sbagliato qualcosa?",
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "No!",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "periodo di prova gratuito",
+  "CALENDAR_NEXT_MONTH_LABEL": "Mese successivo",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Mese precedente",
   "CHARACTER_COUNT_A11Y_LABEL": "Conteggio caratteri, ancora {remainingCharacters, plural, one {# carattere} other {# caratteri}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Limite di caratteri raggiunto",
   "CLEAR_SELECTION": "Elimina",
@@ -45,5 +47,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Premi elimina per rimuovere.",
   "SELECTED_TAGS_HEADING": "Selezionati",
   "SELECT_PLACEHOLDER": "Seleziona...",
+  "STATUS_DND": "Non disturbare",
+  "STATUS_IDLE": "Inattivo",
+  "STATUS_INVISIBLE": "Invisibile",
+  "STATUS_ONLINE_MOBILE": "Online su dispositivo mobile",
+  "STATUS_ONLINE_VR": "Online su VR",
+  "STATUS_STREAMING": "In diretta",
   "STEP_INDICATOR": "Passo {stepNumber} di {stepCount}"
 }

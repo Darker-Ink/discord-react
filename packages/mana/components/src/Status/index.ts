@@ -5,9 +5,9 @@ export {
   getStatusBackdropOpacity,
   getStatusMask,
   getStatusSize,
-  humanizeStatus,
   useSaturatedColor,
   useStatusColor,
   type StatusOptions,
   type StatusType,
 } from './statusUtils';
+export { useStatusName } from './useStatusName';

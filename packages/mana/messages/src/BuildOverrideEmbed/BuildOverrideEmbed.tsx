@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import clsx from 'clsx';
+import moment from 'moment';
 import {
   Anchor,
   Button,
@@ -115,28 +116,6 @@ export const parseAdsManagerBuildOverrideLink = (url: string): BuildOverrideLink
   }
 };
 
-const RELATIVE_UNITS: [limit: number, unit: number, one: string, many: string][] = [
-  [45, 1, 'a few seconds', 'a few seconds'],
-  [90, 60, 'a minute', 'a minute'],
-  [45 * 60, 60, '', 'minutes'],
-  [90 * 60, 3600, 'an hour', 'an hour'],
-  [22 * 3600, 3600, '', 'hours'],
-  [36 * 3600, 86400, 'a day', 'a day'],
-  [26 * 86400, 86400, '', 'days'],
-  [46 * 86400, 30 * 86400, 'a month', 'a month'],
-  [320 * 86400, 30.4 * 86400, '', 'months'],
-  [548 * 86400, 365 * 86400, 'a year', 'a year'],
-  [Infinity, 365 * 86400, '', 'years'],
-];
-
-/** "in 3 days" or "2 hours ago", with moment's rounding thresholds (the client formats these with moment). */
-export const formatRelativeTime = (date: number, now: number) => {
-  const seconds = Math.abs(date - now) / 1000;
-  const [, unit, one, many] = RELATIVE_UNITS.find(([limit]) => seconds < limit)!;
-  const text = one !== '' ? one : `${Math.max(Math.round(seconds / unit), 2)} ${many}`;
-  return date > now ? `in ${text}` : `${text} ago`;
-};
-
 export interface AdsManagerBuildOverrideEmbedProps {
   url: string;
   /** Open in Browser; defaults to `MessageActions.onOpenBuildOverrideLink`, then `openLink`. */
@@ -174,7 +153,7 @@ export const AdsManagerBuildOverrideEmbed = ({ url, onOpenLink, now: nowProp }: 
           {meta.expiresAt !== '' && (
             <Text variant="body-xs/normal" color="text-subtle" title={meta.expiresAt}>
               {(Date.parse(meta.expiresAt) <= now ? i18n.BUILD_OVERRIDE_EXPIRED_AT : i18n.BUILD_OVERRIDE_EXPIRES)(
-                formatRelativeTime(Date.parse(meta.expiresAt), now),
+                moment(meta.expiresAt).from(now),
               )}
             </Text>
           )}

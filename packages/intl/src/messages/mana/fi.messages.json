@@ -9,6 +9,8 @@
   "AUTOCOMPLETE_NO_RESULTS_HEADER": "Ei!",
   "BETA": "Beeta",
   "BILLING_TRIAL_FREE_TRIAL_TEXT": "ilmaiskokeilu",
+  "CALENDAR_NEXT_MONTH_LABEL": "Seuraava kuukausi",
+  "CALENDAR_PREVIOUS_MONTH_LABEL": "Edellinen kuukausi",
   "CHARACTER_COUNT_A11Y_LABEL": "Merkkimäärä, {remainingCharacters, plural, one {# merkki} other {# merkkiä}} jäljellä",
   "CHARACTER_COUNT_LIMIT_REACHED": "Merkkiraja täyttynyt",
   "CLEAR_SELECTION": "Tyhjennä",
@@ -43,5 +45,11 @@
   "PRESS_DELETE_TO_REMOVE_TAG": "Poista painamalla Delete-näppäintä.",
   "SELECTED_TAGS_HEADING": "Valittu",
   "SELECT_PLACEHOLDER": "Valitse...",
+  "STATUS_DND": "Älä häiritse",
+  "STATUS_IDLE": "Toimeton",
+  "STATUS_INVISIBLE": "Näkymätön",
+  "STATUS_ONLINE_MOBILE": "Paikalla mobiilissa",
+  "STATUS_ONLINE_VR": "Paikalla VR-ympäristössä",
+  "STATUS_STREAMING": "Striimaa",
   "STEP_INDICATOR": "Vaihe {stepNumber}/{stepCount}"
 }

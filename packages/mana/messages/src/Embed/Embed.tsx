@@ -8,10 +8,9 @@ import {
   type ReactNode,
 } from 'react';
 import clsx from 'clsx';
-import { Clickable, useManaContext } from '@discord-mana/components';
+import { Clickable, formatCalendarTime } from '@discord-mana/components';
 import { XSmallIcon } from '@discord-mana/icons';
 import { textVariantClassNames as textVariants } from '@discord-mana/components';
-import { formatCalendarTimestamp } from '../formatTimestamp';
 import { useEmbedI18n } from './embedI18n';
 import { useMediaContext } from '../media/MediaContext';
 import markupStyles from '../markup/markup.module.css';
@@ -145,7 +144,6 @@ export const Embed = (props: EmbedProps) => {
   } = props;
   const i18n = useEmbedI18n();
   const mediaI18n = useMediaContext().i18n;
-  const { locale } = useManaContext();
   const { disableAnimations } = useContext(MediaInteractionContext);
   const renderImageAccessory = useContext(GifFavoriteButtonContext);
   const [isVisible, setIsVisible] = useState(obscureReason == null);
@@ -605,7 +603,7 @@ export const Embed = (props: EmbedProps) => {
 
   const renderFooter = () => {
     const { footer, timestamp } = embed;
-    const formatted = timestamp != null ? formatCalendarTimestamp(timestamp, i18n, locale) : null;
+    const formatted = timestamp != null ? formatCalendarTime(timestamp) : null;
     if (footer != null) {
       return (
         <div className={clsx(styles.embedFooter, styles.embedMargin)}>
