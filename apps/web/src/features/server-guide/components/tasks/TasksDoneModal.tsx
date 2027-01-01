@@ -36,7 +36,7 @@ export const TasksDoneModal = ({ taskCount, onClose }: TasksDoneModalProps) => {
         {intl.format(t.MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT, { count: taskCount })}
       </Heading>
 
-      <GreenProgress percent={isFull ? 100 : ((taskCount - 1) / taskCount) * 100} />
+      <GreenProgress size="md" percent={isFull ? 100 : ((taskCount - 1) / taskCount) * 100} />
       <div ref={centerRef} className={styles.center} />
       {hasConfetti && <Confetti targetRef={centerRef} count={12} spread={5} />}
     </div>

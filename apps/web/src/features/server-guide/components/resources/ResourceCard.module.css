@@ -38,3 +38,10 @@
   margin-inline-start: 12px;
   border-radius: 8px;
 }
+
+/* Like messages, which are hard to read there otherwise. */
+@media (-webkit-max-device-pixel-ratio: 1) {
+  :global(.theme-light) .description {
+    font-weight: var(--font-weight-medium);
+  }
+}

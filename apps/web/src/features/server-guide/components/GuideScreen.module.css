@@ -14,7 +14,6 @@
 
 /* A resource is open next to it. */
 .withPanel {
-  border-inline-end: 1px solid var(--border-subtle);
   border-start-end-radius: var(--radius-md);
 }
 

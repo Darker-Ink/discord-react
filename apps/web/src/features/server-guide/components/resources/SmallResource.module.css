@@ -1,7 +1,7 @@
 .resource {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   padding: 8px;
   border-radius: 4px;
   color: var(--interactive-text-default);
