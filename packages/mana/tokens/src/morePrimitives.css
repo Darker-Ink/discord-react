@@ -3,7 +3,6 @@
   --orange-300: hsl(25.468 calc(var(--saturation-factor, 1) * 94.558%) 71.176%);
   --orange-345: hsl(22.252 calc(var(--saturation-factor, 1) * 67.111%) 55.882%);
   --orange-360: hsl(22.264 calc(var(--saturation-factor, 1) * 64.372%) 51.569%);
---orange-new-39-hsl:330 100 71%);
   --opacity-orange-12: hsl(25.079 calc(var(--saturation-factor, 1) * 100%) 37.059% / 0.12156862745098039);
   --blue-new-10: hsl(var(--blue-new-10-hsl)/1);
   --blue-new-19: hsl(var(--blue-new-19-hsl)/1);

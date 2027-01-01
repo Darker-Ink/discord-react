@@ -1,7 +1,7 @@
 import type { Channel, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
-import { Clickable, Divider, Heading, ScrollerThin, Text } from 'discord-mana';
+import { Clickable, Divider, Heading, ScrollerAuto, Text } from 'discord-mana';
 import { useId, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
 import {
@@ -118,6 +118,7 @@ export const ExemptionPicker = ({ rule, hasOnlyRoles = false }: ExemptionPickerP
           onQueryChange={setQuery}
           tags={tags}
           onRemoveTag={remove}
+          keepsPlaceholder
           placeholder={intl.string(
             hasOnlyRoles
               ? t.GUILD_AUTOMOD_EXEMPTION_SEARCH_ROLE_PLACEHOLDER
@@ -131,7 +132,7 @@ export const ExemptionPicker = ({ rule, hasOnlyRoles = false }: ExemptionPickerP
 
         {isOpen && (
           <div className={styles.results} tabIndex={-1}>
-            <ScrollerThin className={styles.scroller} id={listId} role="listbox">
+            <ScrollerAuto className={styles.scroller} id={listId} role="listbox">
               {foundChannels.length > 0 && <Title>{intl.string(t.CHANNELS)}</Title>}
 
               {foundChannels.map((channel) => (
@@ -151,7 +152,7 @@ export const ExemptionPicker = ({ rule, hasOnlyRoles = false }: ExemptionPickerP
                   <RoleLabel role={role} className={styles.found} />
                 </ResultRow>
               ))}
-            </ScrollerThin>
+            </ScrollerAuto>
           </div>
         )}
       </div>

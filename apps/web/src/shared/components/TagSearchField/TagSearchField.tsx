@@ -25,6 +25,10 @@ export interface TagSearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputE
   tags: SearchTag[];
 
   onRemoveTag: (id: string) => void;
+
+  /** Shows the placeholder after the tags too. */
+  keepsPlaceholder?: boolean;
+
   ref?: Ref<HTMLInputElement>;
 }
 
@@ -35,6 +39,7 @@ export const TagSearchField = ({
   tags,
   onRemoveTag,
   placeholder,
+  keepsPlaceholder,
   ref,
   ...props
 }: TagSearchFieldProps) => {
@@ -65,7 +70,7 @@ export const TagSearchField = ({
             {...props}
             ref={mergedRef}
             className={clsx(styles.input, { [styles.afterTags]: tags.length > 0 })}
-            placeholder={tags.length === 0 ? placeholder : ''}
+            placeholder={tags.length === 0 || keepsPlaceholder ? placeholder : ''}
             value={query}
             onChange={(event) => onQueryChange(event.currentTarget.value)}
           />
