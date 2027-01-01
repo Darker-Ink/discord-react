@@ -183,8 +183,8 @@ export const createVoiceActions = (
       return rest.put(Routes.channels.voiceStatus(channelId), { body: { status } });
     },
 
-    /** The user knows now that another device took over their call. */
-    dismissTakenOver: () => dispatcher.dispatch('VOICE_TAKEN_OVER', { channelId: null }),
+    /** The user doesn't want to go back into the call. */
+    dismissRejoinOffer: () => dispatcher.dispatch('VOICE_REJOIN_OFFER', { offer: null }),
 
     /** The places that a voice channel or a call can be moved to. Some servers have more. */
     getRegions: (guildId: string | null) => {

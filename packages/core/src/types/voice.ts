@@ -47,6 +47,12 @@ export interface RtcPing {
 /** What's sent is either the voice of a channel, or a shared screen. Each has its own connection and volumes. */
 export type RtcKind = 'voice' | 'stream';
 
+/** A call that the user was in until they joined it on another device, or closed the app. */
+export interface RejoinOffer {
+  channelId: string;
+  reason: 'other-device' | 'closed';
+}
+
 /** The state of end-to-end encryption. Version 0 is without it. */
 export interface EncryptionState {
   version: number;

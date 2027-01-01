@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Wycisz panel dźwięków",
   "NOTICE_CONNECTION_CONFLICT": "Rozłączono Cię, ponieważ połączyłeś(-łaś) się z innego miejsca.",
   "NOTICE_USER_DISCONNECTED": "Użytkownik może mieć problemy z dołączeniem do rozmowy.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Byłeś(-aś) na kanale głosowym, gdy ostatnio opuściłeś(-aś) Discord.",
   "NO_CAMERA_BODY": "Instrukcje dotyczące włączania dostępu do kamery można znaleźć w Centrum pomocy Discorda.",
   "NO_CAMERA_TITLE": "Odmowa dostępu do kamery",
   "NO_INPUT_DEVICES": "Brak urządzeń nagrywania",

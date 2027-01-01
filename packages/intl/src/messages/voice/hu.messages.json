@@ -56,6 +56,7 @@
   "MUTE_SOUNDBOARD": "Soundboard némítása",
   "NOTICE_CONNECTION_CONFLICT": "Le lettél csatlakozva a hangos beszélgetésről, mert máshonnan is bejelentkeztél.",
   "NOTICE_USER_DISCONNECTED": "A felhasználó problémába ütközhet, amikor csatlakozni próbál a híváshoz.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Amikor a legutóbb kiléptél a Discordból, egy hangcsatornát használtál.",
   "NO_CAMERA_BODY": "A kamera hozzáférésének engedélyezéséhez kövesd a Discord Súgóközpont utasításait.",
   "NO_CAMERA_TITLE": "Kamera hozzáférés megtagadva",
   "NO_INPUT_DEVICES": "Nincs bemeneti eszköz",

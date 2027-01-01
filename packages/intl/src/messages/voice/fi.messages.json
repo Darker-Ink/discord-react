@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Mykistä äänipankki",
   "NOTICE_CONNECTION_CONFLICT": "Ääniyhteytesi on katkaistu, koska muodostit yhteyden toisesta sijainnista.",
   "NOTICE_USER_DISCONNECTED": "Käyttäjällä saattaa olla vaikeuksia puheluun yhdistämisessä.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Olit viimeksi puhekanavalla, kun poistuit Discordista.",
   "NO_CAMERA_BODY": "Discordin ohjekeskuksessa on ohjeita kameran käytön sallimisesta.",
   "NO_CAMERA_TITLE": "Kameran käyttö estetty",
   "NO_INPUT_DEVICES": "Ei syöttölaitteita",

@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Nutildyti garsų grotuvą",
   "NOTICE_CONNECTION_CONFLICT": "Tavo balsas buvo atjungtas, nes prisijungei kitoje vietoje.",
   "NOTICE_USER_DISCONNECTED": "Naudotojui galbūt kyla problemų jungiantis prie pokalbio.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Kai pastarąjį kartą palikai Discord, buvai balso kanale.",
   "NO_CAMERA_BODY": "Nurodymus, kaip įjungti savo kameros prieigą, gali rasti Discord pagalbos centre.",
   "NO_CAMERA_TITLE": "Kameros prieiga atšaukta",
   "NO_INPUT_DEVICES": "Įvesties Įrenginių Neaptikta",

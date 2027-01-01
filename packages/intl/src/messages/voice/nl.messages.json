@@ -54,6 +54,7 @@
   "MUTE_SOUNDBOARD": "Soundboard dempen",
   "NOTICE_CONNECTION_CONFLICT": "Je stem is verbroken omdat je op een andere locatie bent verbonden.",
   "NOTICE_USER_DISCONNECTED": "Mogelijk kan de gebruiker geen verbinding maken.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Vorige keer dat je Discord afsloot, zat je in een spraakkanaal.",
   "NO_CAMERA_BODY": "Instructies voor toegang tot je camera zijn te vinden in het Helpcentrum van Discord.",
   "NO_CAMERA_TITLE": "Cameratoegang is geweigerd",
   "NO_INPUT_DEVICES": "Geen invoerapparaten",

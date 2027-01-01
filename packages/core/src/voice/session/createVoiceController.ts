@@ -152,7 +152,7 @@ export const createVoiceController = (
           destroy();
         }
       } else if (current && channelId !== null && current.guildId === guildId) {
-        dispatcher.dispatch('VOICE_TAKEN_OVER', { channelId: current.channelId });
+        dispatcher.dispatch('VOICE_REJOIN_OFFER', { offer: { channelId: current.channelId, reason: 'other-device' } });
         destroy();
       }
     }

@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Slå soundboard fra",
   "NOTICE_CONNECTION_CONFLICT": "Din stemme er blevet frakoblet, fordi du er forbundet til et andet sted.",
   "NOTICE_USER_DISCONNECTED": "Brugeren har muligvis problemer med at oprette forbindelse til opkaldet.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Du var i en talekanal, da du sidst gik ud af Discord.",
   "NO_CAMERA_BODY": "Instruktioner for at aktivere adgang til dit kamera kan findes i Discords hjælpecenter.",
   "NO_CAMERA_TITLE": "Adgang til kamera nægtet",
   "NO_INPUT_DEVICES": "Ingen indgangsenheder",

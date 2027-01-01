@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Demp lydkatalog",
   "NOTICE_CONNECTION_CONFLICT": "Stemmen din ble frakoblet fordi du koblet til et annet sted.",
   "NOTICE_USER_DISCONNECTED": "Brukeren kan ha problemer med å koble seg til samtalen.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Du var i en talekanal da du avsluttet Discord forrige gang.",
   "NO_CAMERA_BODY": "Du finner instruksjoner for aktivering av tilgang til kamera i brukerstøtten for Discord.",
   "NO_CAMERA_TITLE": "Kameratilgang er avvist",
   "NO_INPUT_DEVICES": "Ingen inndataenheter",

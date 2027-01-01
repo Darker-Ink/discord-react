@@ -56,6 +56,7 @@
   "MUTE_SOUNDBOARD": "Isključi zvučnu ploču",
   "NOTICE_CONNECTION_CONFLICT": "Veza s tvojim glasom je prekinuta jer si se povezao/la na nekoj drugoj lokaciji.",
   "NOTICE_USER_DISCONNECTED": "Korisnik može imati problema pri povezivanju s pozivom.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Kad si zadnji put napustio/la Discord, bio/la si u glasovnom kanalu.",
   "NO_CAMERA_BODY": "Upute za omogućivanje pristupa tvojoj kameri možeš pronaći u Discord Centru za Pomoć.",
   "NO_CAMERA_TITLE": "Pristup kameri je odbijen",
   "NO_INPUT_DEVICES": "Nema ulaznih uređaja",

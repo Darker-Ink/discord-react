@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Soundboard stummschalten",
   "NOTICE_CONNECTION_CONFLICT": "Deine Verbindung zum Sprachchat wurde getrennt, weil du dich von einem anderen Standort aus verbunden hast.",
   "NOTICE_USER_DISCONNECTED": "Der Nutzer kann Probleme haben, sich mit dem Anruf zu verbinden.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Beim letzten Mal als du Discord verlassen hast, warst du in einem Sprachkanal.",
   "NO_CAMERA_BODY": "Wie du den Zugriff auf dein Mikrofon aktivieren kannst, erfährst du im Discord-Hilfecenter.",
   "NO_CAMERA_TITLE": "Kamerazugriff verweigert",
   "NO_INPUT_DEVICES": "Keine Eingabegeräte",

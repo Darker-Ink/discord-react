@@ -56,6 +56,7 @@
   "MUTE_SOUNDBOARD": "Rendre le Soundboard muet",
   "NOTICE_CONNECTION_CONFLICT": "Ta voix a été déconnectée car tu t'es connecté(e) à un autre endroit.",
   "NOTICE_USER_DISCONNECTED": "L'utilisateur peut avoir du mal à se connecter à l'appel.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Tu étais dans un salon vocal la dernière fois que tu as quitté Discord.",
   "NO_CAMERA_BODY": "Des instructions pour activer l'accès à ton microphone sont disponibles dans le centre d'aide Discord.",
   "NO_CAMERA_TITLE": "Accès à la caméra refusé",
   "NO_INPUT_DEVICES": "Aucun périphérique d'entrée",

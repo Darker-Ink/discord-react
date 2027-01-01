@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Tysta ljudskärm",
   "NOTICE_CONNECTION_CONFLICT": "Din röst har kopplats från eftersom du anslöt på en annan plats.",
   "NOTICE_USER_DISCONNECTED": "Användaren kan ha problem med att ansluta till samtalet.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Du var i en röstkanal senast du lämnade Discord.",
   "NO_CAMERA_BODY": "Instruktioner för att ge tillgång till din mikrofon finns i hjälpcentret för Discord.",
   "NO_CAMERA_TITLE": "Åtkomst till kamera nekad",
   "NO_INPUT_DEVICES": "Inga inmatningsenheter",

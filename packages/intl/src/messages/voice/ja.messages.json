@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "サウンドボードをミュート",
   "NOTICE_CONNECTION_CONFLICT": "別のデバイスで接続されたため音声チャットの接続が切断されました。",
   "NOTICE_USER_DISCONNECTED": "ユーザーが通話に接続する際に問題が生じている可能性があります。",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "最後にDiscordを閉じたときにボイスチャンネルにいました。",
   "NO_CAMERA_BODY": "マイクへのアクセスを有効にする方法は、Discordヘルプセンターで確認ができます。",
   "NO_CAMERA_TITLE": "カメラへのアクセス拒否",
   "NO_INPUT_DEVICES": "入力デバイスがありません。",

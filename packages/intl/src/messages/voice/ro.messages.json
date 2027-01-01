@@ -56,6 +56,7 @@
   "MUTE_SOUNDBOARD": "Amuțire Soundboard",
   "NOTICE_CONNECTION_CONFLICT": "Vocea ta a fost deconectată deoarece te-ai conectat dintr-o locație diferită.",
   "NOTICE_USER_DISCONNECTED": "S-ar putea ca utilizatorul să aibă probleme cu conectarea la apel.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Erai într-un canal de voce data trecută când ai părăsit Discord.",
   "NO_CAMERA_BODY": "Instrucțiunile pentru permiterea accesului la cameră pot fi găsite în Centrul de asistență Discord.",
   "NO_CAMERA_TITLE": "Accesul la cameră este refuzat",
   "NO_INPUT_DEVICES": "Niciun dispozitiv de intrare",

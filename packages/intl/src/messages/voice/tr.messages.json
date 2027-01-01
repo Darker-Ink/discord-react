@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Ses Panelini Sustur",
   "NOTICE_CONNECTION_CONFLICT": "Ses bağlantın koptu, çünkü bağlantın başka bir kanalda.",
   "NOTICE_USER_DISCONNECTED": "Kullanıcı, çağrıya bağlanmada sorun yaşıyor olabilir.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Discord'dan son çıktığında bir ses kanalındaydın.",
   "NO_CAMERA_BODY": "Kamera erişimini etkinleştirmek için gerekli olan açıklamalar Discord Yardım Merkezi'nde bulunabilir.",
   "NO_CAMERA_TITLE": "Kamera Erişimi Engellendi",
   "NO_INPUT_DEVICES": "Giriş Aygıtı Yok",

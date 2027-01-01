@@ -66,6 +66,7 @@ export default defineMessages({
   MUTE_SOUNDBOARD: 'Mute Soundboard',
   NOTICE_CONNECTION_CONFLICT: 'Your voice has been disconnected because you connected at another location.',
   NOTICE_USER_DISCONNECTED: 'User may be having trouble connecting to the call.',
+  NOTICE_VOICE_CONNECTED_LAST_SESSION: 'You were in a voice channel last time you left Discord.',
   NO_CAMERA_BODY: 'Instructions for enabling access to your camera can be found in the Discord Help Center.',
   NO_CAMERA_TITLE: 'Camera Access is Denied',
   NO_INPUT_DEVICES: 'No Input Devices',

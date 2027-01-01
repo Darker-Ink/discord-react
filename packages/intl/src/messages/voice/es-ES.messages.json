@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Silenciar panel de sonidos",
   "NOTICE_CONNECTION_CONFLICT": "Se ha desconectado tu voz porque te has conectado en otra ubicación.",
   "NOTICE_USER_DISCONNECTED": "El usuario puede estar teniendo problemas para conectarse a la llamada.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Estabas en un canal de voz la última vez que saliste de Discord.",
   "NO_CAMERA_BODY": "Puedes encontrar las instrucciones para habilitar el acceso a la cámara en el Centro de ayuda de Discord.",
   "NO_CAMERA_TITLE": "Acceso a la cámara denegado",
   "NO_INPUT_DEVICES": "No hay dispositivos de entrada",

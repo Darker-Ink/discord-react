@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "Ztlumit Soundboard",
   "NOTICE_CONNECTION_CONFLICT": "Tvůj hlas byl odpojen, protože jsi připojen/a na jiném místě.",
   "NOTICE_USER_DISCONNECTED": "Uživatel může mít problém připojit se k hovoru.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Při posledním opuštění Discordu jsi byl/a v hlasovém kanálu.",
   "NO_CAMERA_BODY": "Pokyny k povolení přístupu ke kameře najdeš v Centru nápovědy Discord.",
   "NO_CAMERA_TITLE": "Přístup ke kameře byl odepřen",
   "NO_INPUT_DEVICES": "Žádná vstupní zařízení",

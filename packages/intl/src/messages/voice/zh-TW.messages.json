@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "靜音音效板",
   "NOTICE_CONNECTION_CONFLICT": "因為您從其他的地方連線了，語音已被斷線",
   "NOTICE_USER_DISCONNECTED": "使用者可能無法通話。",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "您上次離開 Discord 時，停留在語音頻道。",
   "NO_CAMERA_BODY": "關於麥克風啟用的說明可以在 Discord 說明中心裡找到。",
   "NO_CAMERA_TITLE": "相機的存取被拒絕",
   "NO_INPUT_DEVICES": "沒有輸入裝置",

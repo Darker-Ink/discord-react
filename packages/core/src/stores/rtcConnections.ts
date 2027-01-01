@@ -1,5 +1,5 @@
 import { omit } from '@core/lib';
-import type { RtcConnectionInfo } from '@core/types';
+import type { RejoinOffer, RtcConnectionInfo } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 export interface RtcConnectionsState {
@@ -9,8 +9,8 @@ export interface RtcConnectionsState {
   /** The ones of shared screens, the user's own and the ones they watch, by stream key. */
   streams: Record<string, RtcConnectionInfo>;
 
-  /** The user joined this channel on another device, so this one left. */
-  takenOverChannelId: string | null;
+  /** A call that the user can go back to. */
+  rejoinOffer: RejoinOffer | null;
 }
 
 const NEW_CONNECTION: RtcConnectionInfo = {
@@ -29,7 +29,7 @@ const NEW_CONNECTION: RtcConnectionInfo = {
 };
 
 export const createRtcConnectionsStore = createEventStore<RtcConnectionsState>({
-  initialState: { voice: null, streams: {}, takenOverChannelId: null },
+  initialState: { voice: null, streams: {}, rejoinOffer: null },
   handlers: {
     RTC_CONNECTION_CHANGE: ({ voice, streams }, { streamKey, change }) => {
       if (streamKey === null) {
@@ -43,12 +43,12 @@ export const createRtcConnectionsStore = createEventStore<RtcConnectionsState>({
       };
     },
 
-    VOICE_TAKEN_OVER: (_state, { channelId }) => ({ takenOverChannelId: channelId }),
+    VOICE_REJOIN_OFFER: (_state, { offer }) => ({ rejoinOffer: offer }),
 
     VOICE_CHANNEL_SELECT: (state, { channelId }) => {
-      return channelId === null || state.takenOverChannelId === null ? state : { takenOverChannelId: null };
+      return channelId === null || state.rejoinOffer === null ? state : { rejoinOffer: null };
     },
 
-    LOGOUT: () => ({ voice: null, streams: {}, takenOverChannelId: null }),
+    LOGOUT: () => ({ voice: null, streams: {}, rejoinOffer: null }),
   },
 });

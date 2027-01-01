@@ -1,5 +1,6 @@
 import type {
   CaptureError,
+  RejoinOffer,
   RtcConnectionInfo,
   RtcKind,
   StreamSettings,
@@ -18,8 +19,8 @@ export interface VoiceClientEvents {
   /** Something about a connection changed. Null when it's gone. Without a stream's key it's the one of the channel. */
   RTC_CONNECTION_CHANGE: { streamKey: string | null; change: Partial<RtcConnectionInfo> | null };
 
-  /** The same user joined on another device, and this one had to leave the channel. Null when it isn't news anymore. */
-  VOICE_TAKEN_OVER: { channelId: string | null };
+  /** The user isn't in a call anymore that they may want to go back to. Null when they don't. */
+  VOICE_REJOIN_OFFER: { offer: RejoinOffer | null };
 
   /** `flags` are from `SpeakingFlags`. */
   RTC_SPEAKING: { kind: RtcKind; userId: string; flags: number };

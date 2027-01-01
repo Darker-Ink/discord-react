@@ -57,6 +57,7 @@
   "MUTE_SOUNDBOARD": "声音板静音",
   "NOTICE_CONNECTION_CONFLICT": "您的语音连接已经被断开，因为您已经在另外一个位置连接.",
   "NOTICE_USER_DISCONNECTED": "用户可能在连接通话时遇到了问题。",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "您上次离开 Discord 时正在语音频道中。",
   "NO_CAMERA_BODY": "在帮助中心中可以找到允许Discord使用您的麦克风的操作步骤。",
   "NO_CAMERA_TITLE": "相机使用被拒绝",
   "NO_INPUT_DEVICES": "无输入设备",

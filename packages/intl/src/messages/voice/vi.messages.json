@@ -56,6 +56,7 @@
   "MUTE_SOUNDBOARD": "Tắt âm Biểu Cảm Tiếng",
   "NOTICE_CONNECTION_CONFLICT": "Giọng nói đã bị ngắt vì bạn đã kết nối tại một địa điểm khác.",
   "NOTICE_USER_DISCONNECTED": "Người dùng có thể gặp rắc rối trong việc kết nối cuộc gọi.",
+  "NOTICE_VOICE_CONNECTED_LAST_SESSION": "Bạn đã ở trong một kênh thoại vào lần cuối cùng rời Discord.",
   "NO_CAMERA_BODY": "Có thể xem Hướng dẫn cấp quyền truy cập camera trong Trung Tâm Hỗ Trợ của Discord.",
   "NO_CAMERA_TITLE": "Truy cập Camera bị từ chối",
   "NO_INPUT_DEVICES": "Không Có Thiết Bị Đầu Vào",
