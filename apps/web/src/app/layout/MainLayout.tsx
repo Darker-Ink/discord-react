@@ -6,6 +6,7 @@ import { ChannelList } from '@/features/channel-list';
 import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
 import { ViewedRolesBar } from '@/features/server-settings';
+import { ListenAlongBar, SpotifyPausedNotice } from '@/features/spotify';
 import { TakenOverNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { CustomizePanels } from './CustomizePanels';
@@ -32,6 +33,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
 
       <div className={styles.notices}>
         <TakenOverNotice />
+        <SpotifyPausedNotice />
         <ViewedRolesBar guildId={guildId} />
       </div>
 
@@ -41,6 +43,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
       </div>
 
       <div ref={panelsRef} className={styles.panels}>
+        <ListenAlongBar />
         <VoicePanel />
         <AccountPanel />
       </div>

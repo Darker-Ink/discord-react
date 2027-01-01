@@ -7,6 +7,9 @@ export interface SpotifyClientEvents {
 
   SPOTIFY_ACCOUNT_REMOVE: { accountId: string };
 
+  /** Whether the Spotify app is on this computer. */
+  SPOTIFY_APP_CHANGE: { isInstalled: boolean };
+
   /** The client told Spotify to play something. */
   SPOTIFY_PLAY: { trackId: string };
 

@@ -12,6 +12,7 @@ import {
 import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
 import { openActivityPrivacy, openConnections } from '@/features/recent-activity';
+import { useSpotifyProfileActions } from '@/features/spotify';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
 import {
   acceptFriend,
@@ -41,6 +42,7 @@ const openAvatar = (url: string) => {
 export const useProfileActions = (): UserProfileActions => {
   const [, navigate] = useLocation();
   const isBadgeEditorOpen = useBadgeEditorOpen();
+  const spotify = useSpotifyProfileActions();
 
   return useMemo(
     () => ({
@@ -59,6 +61,7 @@ export const useProfileActions = (): UserProfileActions => {
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
       onConnectAccounts: openConnections,
       onAddGame: openActivityPrivacy,
+      ...spotify,
 
       BadgeTooltip,
       onOpenBadge: (userId, badge) => openBadgeDirectory({ userId, badgeId: badge && getBadgeId(badge.id) }),
@@ -76,6 +79,6 @@ export const useProfileActions = (): UserProfileActions => {
       renderMessageInput: (props) => <DirectMessageInput {...props} />,
       onOpenMutualFriend: (user) => openFullProfile(user),
     }),
-    [navigate, isBadgeEditorOpen],
+    [navigate, isBadgeEditorOpen, spotify],
   );
 };

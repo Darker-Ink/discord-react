@@ -1,0 +1,65 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-self: start;
+  width: 100%;
+  max-width: 343px;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  color: var(--white);
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.content {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.image {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.64) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  box-sizing: border-box;
+}
+
+@container (max-width: 270px) {
+  .image {
+    display: none;
+  }
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.content[role='button'] {
+  cursor: pointer;
+}
+
+.content[role='button']:hover .title {
+  text-decoration: underline;
+}
+
+.secondary {
+  color: var(--app-message-embed-secondary-text);
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}

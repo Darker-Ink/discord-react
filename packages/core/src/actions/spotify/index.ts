@@ -2,6 +2,7 @@ import type { ActionContext } from '@core/actions/context';
 import { MINUTE, Routes, SECOND } from '@core/constants';
 import { isEqual } from '@core/lib';
 import { createSpotifyApi } from '@core/spotify/createSpotifyApi';
+import { SpotifyPremiumError } from '@core/spotify/SpotifyPremiumError';
 import { createTimer } from '@core/spotify/createTimer';
 import { findSpotifyActivity, isSpotifyParty } from '@core/spotify/party';
 import { readTrack, type SpotifyPlayer } from '@core/spotify/readPlayer';
@@ -24,14 +25,9 @@ const SILENT_HOST_DELAY = 5 * MINUTE;
 
 interface SpotifyMetadata {
   context_uri?: string;
+  album_id?: string;
+  artist_ids?: string[];
   type?: string;
-}
-
-/** Why someone can't listen along. */
-export class SpotifyPremiumError extends Error {
-  constructor() {
-    super('Only Spotify Premium can listen along');
-  }
 }
 
 /** What the user plays on Spotify, and playing what others do. */
@@ -93,9 +89,13 @@ export const createSpotifyActions = (context: ActionContext) => {
 
     const known = getAccount(accountId)?.playing?.context;
 
+    if (known?.uri === source.uri) {
+      return known;
+    }
+
     const loaded =
-      known?.uri === source.uri || source.type === 'album' || !source.href
-        ? (known ?? source)
+      source.type === 'album' || !source.href
+        ? source
         : await api.get<SpotifyContext>(accountId, source.href).catch(() => null);
 
     return loaded?.type === 'playlist' && !loaded.public ? null : loaded;

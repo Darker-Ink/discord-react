@@ -1,6 +1,7 @@
 import type { Channel, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { useSpotifyItems } from '@/features/spotify';
 import type { CallItems } from '@/features/user-menu/lib/types';
 import { inviteModals } from '@/features/invites/modals';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
@@ -34,6 +35,7 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
   const invite = useInviteItem(user, null);
   const currentUser = useCurrentUser();
   const voice = useVoiceItems(user, null, channel?.id);
+  const spotify = useSpotifyItems(user, channel?.id);
 
   const isManaging =
     channel && currentUser?.id === channel.owner_id && channel.recipient_ids?.includes(user.id) === true;
@@ -76,6 +78,8 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
 
       <MenuGroup>{callItems?.view}</MenuGroup>
       <MenuGroup>{voice.volume}</MenuGroup>
+      <MenuGroup>{spotify.listenInvite}</MenuGroup>
+      <MenuGroup>{spotify.music}</MenuGroup>
 
       <MenuGroup>
         {voice.sound}

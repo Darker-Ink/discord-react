@@ -1,0 +1,31 @@
+.bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px 4px 0 0;
+  background: var(--background-gradient-lowest, var(--background-base-low));
+  box-sizing: border-box;
+}
+
+.title,
+.subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  color: var(--text-strong);
+  line-height: 18px;
+}
+
+.subtitle {
+  color: var(--text-subtle);
+  line-height: 13px;
+}
+
+.button {
+  display: flex;
+  margin-inline-start: 4px;
+}

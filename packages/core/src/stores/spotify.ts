@@ -18,6 +18,9 @@ export interface SpotifyState {
   /** By the id of the connected account. */
   accounts: Record<string, SpotifyAccount>;
 
+  /** The Spotify app is on this computer. Only the desktop app can know. */
+  isInstalled: boolean;
+
   /** Who the user listens along with. */
   host: SpotifyHost | null;
 
@@ -28,7 +31,7 @@ export interface SpotifyState {
   isPausedForVoice: boolean;
 }
 
-const EMPTY: SpotifyState = { accounts: {}, host: null, lastTrackId: null, isPausedForVoice: false };
+const LOGGED_OUT = { accounts: {}, host: null, lastTrackId: null, isPausedForVoice: false };
 
 const NEW_ACCOUNT: SpotifyAccount = { isConnected: false, isPremium: null, devices: [], playing: null };
 
@@ -54,7 +57,7 @@ export const getActiveSpotifyDevice = ({ accounts }: SpotifyState) => {
 
 /** `spotify` in the client keeps it up to date. */
 export const createSpotifyStore = createEventStore<SpotifyState>({
-  initialState: EMPTY,
+  initialState: { ...LOGGED_OUT, isInstalled: false },
   handlers: {
     READY: () => ({ host: null }),
 
@@ -63,9 +66,10 @@ export const createSpotifyStore = createEventStore<SpotifyState>({
     }),
 
     SPOTIFY_ACCOUNT_REMOVE: ({ accounts }, { accountId }) => ({ accounts: omit(accounts, accountId) }),
+    SPOTIFY_APP_CHANGE: (_state, { isInstalled }) => ({ isInstalled }),
     SPOTIFY_PLAY: (_state, { trackId }) => ({ lastTrackId: trackId }),
     SPOTIFY_HOST_CHANGE: (_state, { host }) => ({ host }),
     SPOTIFY_VOICE_PAUSE_CHANGE: (_state, { isPaused }) => ({ isPausedForVoice: isPaused }),
-    LOGOUT: () => EMPTY,
+    LOGOUT: () => LOGGED_OUT,
   },
 });

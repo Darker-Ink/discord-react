@@ -16,11 +16,16 @@ export const client = createClient({
     return requestMfa(prompt);
   },
 
+  openSpotify: () => window.desktop?.spotify.open(),
   endpoints: testEndpoints,
   storage: localStorage,
 });
 
-// Only browsers ask before they let the app use the microphone.
 if (window.desktop) {
+  // Only browsers ask before they let the app use the microphone.
   client.dispatch('VOICE_CAPTURE_CHANGE', { kind: 'microphone', error: null });
+
+  void window.desktop.spotify.isInstalled().then((isInstalled) => {
+    client.dispatch('SPOTIFY_APP_CHANGE', { isInstalled });
+  });
 }

@@ -156,3 +156,14 @@ export const getImagePalette = (src: string) => {
 };
 
 export const rgbToHex = ([r, g, b]: RGB) => chroma(r, g, b).hex();
+
+/** Makes a color darker until white text on it is readable: the embeds of apps and invites. */
+export const darkenForWhiteText = (color: string) => {
+  let current = chroma(color);
+
+  for (let step = 1; step < 8 && getDarkness(current.num()) < 0.725; step++) {
+    current = current.darken(0.5);
+  }
+
+  return current.hex();
+};

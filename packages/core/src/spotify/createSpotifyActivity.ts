@@ -1,5 +1,4 @@
-import { ActivityFlags } from 'discord-api-types/v10';
-import { ActivityType } from '@core/constants';
+import { ActivityFlags, ActivityType } from '@core/constants';
 import type { Activity, SpotifyPlaying } from '@core/types';
 import { getSpotifyPartyId } from './party';
 

@@ -28,7 +28,7 @@ export const findDevice = async ({ stores, openSpotify }: ActionContext) => {
     return found;
   }
 
-  if (!openSpotify) {
+  if (!openSpotify || !state.isInstalled) {
     throw new Error("Spotify isn't open anywhere");
   }
 

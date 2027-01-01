@@ -14,6 +14,7 @@ import {
   type MenuIconComponent,
 } from 'discord-mana';
 import { useRef } from 'react';
+import { useListenInviteItem } from '@/features/spotify';
 import { useCanCreateThreads } from '@/features/threads/hooks/useThreadPrivacy';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { messageModals } from '@/features/message-modals';
@@ -43,6 +44,7 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
   const { can } = usePermissions(channel.id);
   const canCreateThreads = useCanCreateThreads(channel);
   const canUpload = useCanUpload(channel);
+  const listenInvite = useListenInviteItem(channel);
   const canSendPolls = !isDisabled && can(Permissions.SendPolls);
 
   const createPoll = () => void messageModals.createPoll.open({ channel });
@@ -83,6 +85,7 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
 
             {canSendPolls && renderItem(intl.string(t.CREATE_POLL), PollsIcon, createPoll)}
             {!isDisabled && renderItem(intl.string(t.CHAT_ATTACH_USE_SLASH_COMMAND), AppsIcon)}
+            {!isDisabled && listenInvite}
 
             {!isDisabled && (
               <MenuItem

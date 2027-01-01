@@ -1,4 +1,10 @@
-import type { APIMessage, APIReaction, APIStickerItem, PollLayoutType } from 'discord-api-types/v10';
+import type {
+  APIMessage,
+  APIReaction,
+  APIStickerItem,
+  MessageActivityType,
+  PollLayoutType,
+} from 'discord-api-types/v10';
 import type { Member } from './guild';
 import type { ServerHubNews } from './serverHub';
 import type { User } from './user';
@@ -42,6 +48,9 @@ export interface OutgoingMessage {
   stickers?: APIStickerItem[];
   poll?: OutgoingPoll;
 
+  /** Asks people to do the same. */
+  activity?: OutgoingActivity;
+
   /** Colors of the app that others can try from the message. */
   sharedTheme?: SharedTheme;
 
@@ -53,6 +62,13 @@ export interface OutgoingMessage {
 
   /** The only file is a recording. */
   isVoiceMessage?: boolean;
+}
+
+/** An invite to something that the user does. */
+export interface OutgoingActivity {
+  type: MessageActivityType;
+  party_id: string;
+  session_id: string;
 }
 
 export interface SharedTheme {

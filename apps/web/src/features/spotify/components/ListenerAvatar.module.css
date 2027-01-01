@@ -1,0 +1,8 @@
+.image {
+  display: block;
+  border-radius: 50%;
+}
+
+.overlapped {
+  margin-inline-end: -4px;
+}

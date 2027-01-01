@@ -172,6 +172,14 @@ export interface DesktopPlugins extends PluginFiles {
 }
 
 /** `window.desktop` in the Electron app. */
+/** The Spotify app on this computer. */
+export interface DesktopSpotify {
+  isInstalled: () => Promise<boolean>;
+
+  /** Shows something in the app. */
+  open: (uri?: string) => void;
+}
+
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
   versions: { electron: string; chrome: string };
@@ -183,4 +191,5 @@ export interface DesktopBridge {
   screens: DesktopScreens;
   streaming: DesktopStreaming;
   plugins: DesktopPlugins;
+  spotify: DesktopSpotify;
 }

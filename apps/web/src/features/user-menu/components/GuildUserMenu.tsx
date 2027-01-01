@@ -1,6 +1,7 @@
 import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup } from 'discord-mana';
+import { useSpotifyItems } from '@/features/spotify';
 import type { CallItems } from '@/features/user-menu/lib/types';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
@@ -31,6 +32,7 @@ export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: 
   const copyId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
   const invite = useInviteItem(user, guildId);
   const voice = useVoiceItems(user, guildId, channelId);
+  const spotify = useSpotifyItems(user, channelId);
 
   return (
     <Menu
@@ -51,6 +53,8 @@ export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: 
       </MenuGroup>
 
       <MenuGroup>{voice.volume}</MenuGroup>
+      <MenuGroup>{spotify.listenInvite}</MenuGroup>
+      <MenuGroup>{spotify.music}</MenuGroup>
 
       <MenuGroup>
         {voice.sound}

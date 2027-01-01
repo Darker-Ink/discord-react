@@ -6,6 +6,7 @@ import { servePlugins } from './plugins';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
 import { serveShortcuts } from './shortcuts';
+import { serveSpotify } from './spotify';
 import { serveStreaming } from './streaming';
 import { applySystemSettings, serveSystem } from './system';
 import { serveScreens } from './screens';
@@ -41,6 +42,7 @@ const start = async () => {
   serveSystem(focusWindow);
   serveScreens();
   servePlugins();
+  serveSpotify();
   serveApp();
   createWindow();
 

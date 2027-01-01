@@ -7,6 +7,7 @@ import { ChannelType, MessageType, PermissionFlagsBits } from 'discord-api-types
 import { route, type Path } from '@core/lib/route';
 
 export {
+  ActivityFlags,
   ActivityType,
   BaseThemeType as BaseTheme,
   ChannelFlags,
@@ -15,6 +16,7 @@ export {
   GuildFeature,
   GuildMemberFlags as MemberFlags,
   GuildScheduledEventStatus as ScheduledEventStatus,
+  MessageActivityType,
   MessageFlags,
   MessageType,
   ReactionType,
@@ -2045,6 +2047,8 @@ export const HelpArticle = {
   ServerPrivacy: '7924992471191',
   ServerTags: '31444248479639',
   ServerTypes: '14078261239831',
+  SpotifyAutoPause: '115002872212',
+  SpotifyConnection: '360000167212',
   StreamFailed: '360040816151',
   Timeouts: '4413305239191',
   TwoFactor: '219576828',

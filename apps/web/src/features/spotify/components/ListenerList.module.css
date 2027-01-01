@@ -1,0 +1,36 @@
+.list {
+  min-width: 250px;
+  overflow: hidden;
+  border: 1px solid var(--primary-700);
+  border-radius: 3px;
+}
+
+:global(.theme-light) .list {
+  border-color: var(--primary-100);
+}
+
+.title {
+  padding: 12px;
+  background-color: var(--background-base-lower);
+  text-align: center;
+}
+
+.scroller {
+  max-height: 260px;
+  background-color: var(--background-base-lowest);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  color: var(--text-default);
+  font-size: 14px;
+}
+
+.avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}

@@ -3,6 +3,7 @@ import { contextBridge, ipcRenderer, webFrame } from 'electron';
 import { PLUGIN_CHANNELS } from './plugins/channels';
 import { POWER_CHANNELS } from './power/channels';
 import { SHORTCUT_CHANNELS } from './shortcuts/channels';
+import { SPOTIFY_CHANNELS } from './spotify/channels';
 import { STREAMING_CHANNELS } from './streaming/channels';
 import { SYSTEM_CHANNELS } from './system/channels';
 import { SCREEN_CHANNELS } from './screens/channels';
@@ -76,6 +77,11 @@ const bridge: DesktopBridge = {
     save: (file) => ipcRenderer.invoke(PLUGIN_CHANNELS.save, file),
     remove: (name) => ipcRenderer.invoke(PLUGIN_CHANNELS.remove, name),
     openFolder: () => ipcRenderer.send(PLUGIN_CHANNELS.openFolder),
+  },
+
+  spotify: {
+    isInstalled: () => ipcRenderer.invoke(SPOTIFY_CHANNELS.isInstalled),
+    open: (uri) => ipcRenderer.send(SPOTIFY_CHANNELS.open, uri),
   },
 
   streaming: {

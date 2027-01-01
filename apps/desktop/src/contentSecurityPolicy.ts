@@ -10,6 +10,9 @@ const DISCORD_MEDIA = [cdn, mediaProxy, 'https://*.discordapp.net'];
 /** Pictures in activities, which Discord doesn't proxy. */
 const ACTIVITY_IMAGES = ['https://i.scdn.co', 'https://i.ytimg.com', 'https://static-cdn.jtvnw.net'];
 
+/** The user's own account, for what they listen to. */
+const SPOTIFY = ['https://api.spotify.com', 'wss://dealer.spotify.com'];
+
 const DIRECTIVES: Record<string, string[]> = {
   'default-src': ["'none'"],
 
@@ -29,6 +32,7 @@ const DIRECTIVES: Record<string, string[]> = {
     new URL(api).origin,
     'wss://*.discord.gg',
     'https://discord-attachments-uploads-prd.storage.googleapis.com',
+    ...SPOTIFY,
     ...DISCORD_MEDIA,
     ...HCAPTCHA,
   ],

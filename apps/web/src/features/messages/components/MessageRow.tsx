@@ -23,6 +23,7 @@ import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
 import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
+import { ListenInvite } from '@/features/spotify';
 import { UserMenu } from '@/features/user-menu';
 import { useJoinCall } from '@/features/direct-calls';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
@@ -50,6 +51,22 @@ const renderToolbar = (message: Message) => {
   }
 
   return <MessageToolbar message={message} />;
+};
+
+const renderAccessories = (message: Message) => {
+  const isUploading = message.upload && !message.blockedByAutomod;
+
+  // Without it, the message shows its own poll there.
+  if (!isUploading && !message.activity) {
+    return undefined;
+  }
+
+  return (
+    <>
+      {isUploading && <UploadProgress message={message} />}
+      {message.activity && <ListenInvite message={message} />}
+    </>
+  );
 };
 
 /** One message in the list, with everything that can be done with it. */
@@ -125,7 +142,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           mentioned={isMentioned(message, viewer)}
           sendState={sendState}
           interactionError={message.sendError && describeCommandError(message.sendError)}
-          accessories={message.upload && !message.blockedByAutomod && <UploadProgress message={message} />}
+          accessories={renderAccessories(message)}
           automodNotice={message.blockedByAutomod && <AutomodNotice message={message} />}
           currentUserId={viewer.userId}
           authorBadge={<NewMemberBadge user={message.author} guildId={guildId ?? null} />}

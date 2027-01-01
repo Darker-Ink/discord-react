@@ -2,6 +2,7 @@ import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } fr
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
+import { useSpotifyItems } from '@/features/spotify';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
@@ -61,6 +62,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
+  const spotify = useSpotifyItems(user, channel.id);
   const copyUserId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
 
   return (
@@ -79,6 +81,9 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
         {relationship.friendNickname}
         <MenuItem id="close-dm" label={intl.string(t.CLOSE_DM)} action={() => void leaveConversation(channel)} />
       </MenuGroup>
+
+      <MenuGroup>{spotify.listenInvite}</MenuGroup>
+      <MenuGroup>{spotify.music}</MenuGroup>
 
       <MenuGroup>
         {renderAppsItem()}

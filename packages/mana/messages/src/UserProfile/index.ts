@@ -10,7 +10,7 @@ export {
   type DisplayProfile,
 } from './profile';
 export * from './assets';
-export { getImagePalette, rgbToHex } from './colors';
+export { darkenForWhiteText, getImagePalette, rgbToHex } from './colors';
 export { useProfileAssets, type ProfileAssets, type UserProfileResolvers } from './resolvers';
 export {
   USER_PROFILE_SPECS,
