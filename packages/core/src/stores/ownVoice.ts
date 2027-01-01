@@ -14,13 +14,24 @@ export interface OwnVoice {
 }
 
 export interface OwnVoiceState extends OwnVoice {
+  /** A moderator muted them, or they're in the audience of a stage. */
+  isServerMuted: boolean;
+
+  isServerDeafened: boolean;
+
   /** To tell this device from the user's others. */
   userId: string | null;
 
   sessionId: string | null;
 }
 
-const NO_CHANNEL = { guildId: null, channelId: null, selfVideo: false };
+const NO_CHANNEL = {
+  guildId: null,
+  channelId: null,
+  selfVideo: false,
+  isServerMuted: false,
+  isServerDeafened: false,
+};
 
 /** Mute and deafen stay when the user leaves a channel or logs out. */
 export const createOwnVoiceStore = createEventStore<OwnVoiceState>({
@@ -28,8 +39,21 @@ export const createOwnVoiceStore = createEventStore<OwnVoiceState>({
   handlers: {
     READY: (_state, { user, sessionId }) => ({ userId: user.id, sessionId }),
 
-    VOICE_CHANNEL_SELECT: (state, { guildId, channelId }) => {
-      return channelId === null ? NO_CHANNEL : { ...state, guildId, channelId };
+    VOICE_CHANNEL_SELECT: (state, { guildId, channelId, video = false }) => {
+      if (channelId === null) {
+        return NO_CHANNEL;
+      }
+
+      const isInCall = state.channelId !== null && state.guildId === null;
+
+      return {
+        guildId,
+        channelId,
+        selfVideo: channelId === state.channelId ? state.selfVideo || video : video,
+
+        // Whoever takes a call wants to talk.
+        ...(guildId === null && !isInCall && { selfMute: false, selfDeaf: false }),
+      };
     },
 
     VOICE_SELF_UPDATE: (_state, update) => update,
@@ -48,7 +72,16 @@ export const createOwnVoiceStore = createEventStore<OwnVoiceState>({
             ? guildId === updated.guildId
               ? { ...updated, ...NO_CHANNEL }
               : updated
-            : { ...updated, guildId, channelId: change.channel_id };
+            : {
+                ...updated,
+                guildId,
+                channelId: change.channel_id,
+                isServerMuted: Boolean(change.mute || change.suppress),
+                isServerDeafened: Boolean(change.deaf),
+
+                // Nobody should be seen where they didn't go themselves.
+                selfVideo: updated.selfVideo && change.channel_id === updated.channelId,
+              };
         }
 
         // Another device of the user took over.

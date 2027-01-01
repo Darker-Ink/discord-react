@@ -10,3 +10,146 @@ export interface VoiceState extends Omit<APIVoiceState, 'member' | 'channel_id'>
   /** Whether others may see it on the profile. */
   discoverable?: boolean;
 }
+
+/**
+ * Where a connection to a voice server is:
+ *
+ * - `awaiting-endpoint`: Discord didn't say yet which server it is
+ * - `connecting`, `authenticating`: the socket opens, then the server checks who it is
+ * - `rtc-connecting`, `ice-checking`, `dtls-connecting`: the connection for the sound is made
+ * - `rtc-connected`: everything works
+ * - `no-route`: the sound can't get through, like behind a strict firewall
+ */
+export type RtcState =
+  | 'disconnected'
+  | 'awaiting-endpoint'
+  | 'connecting'
+  | 'authenticating'
+  | 'rtc-connecting'
+  | 'ice-checking'
+  | 'dtls-connecting'
+  | 'rtc-connected'
+  | 'rtc-disconnected'
+  | 'no-route';
+
+export type RtcQuality = 'unknown' | 'bad' | 'average' | 'fine';
+
+export interface RtcPing {
+  /** Unix time in milliseconds. */
+  time: number;
+
+  /** In milliseconds. */
+  value: number;
+}
+
+/** What's sent is either the voice of a channel, or a shared screen. Each has its own connection and volumes. */
+export type RtcKind = 'voice' | 'stream';
+
+/** The state of end-to-end encryption. Version 0 is without it. */
+export interface EncryptionState {
+  version: number;
+
+  /** Everyone in the call has the same one, so they can compare it. Empty without encryption. */
+  epochAuthenticator: string;
+}
+
+/** A connection to a voice server. */
+export interface RtcConnectionInfo {
+  state: RtcState;
+
+  /** It lost the server and tries again by itself. */
+  willReconnect: boolean;
+
+  /** The call only takes clients with end-to-end encryption, and this one can't do it. */
+  encryptionRequired: boolean;
+
+  /** Null in a call. */
+  guildId: string | null;
+
+  channelId: string;
+
+  /** The address of the voice server. Its region is in it. */
+  hostname: string | null;
+
+  quality: RtcQuality;
+
+  /** The newest last. */
+  pings: RtcPing[];
+
+  /** When it was connected first, in milliseconds. */
+  connectedAt: number | null;
+
+  encryption: EncryptionState | null;
+
+  /** Everyone the voice server knows, the user too. */
+  userIds: string[];
+}
+
+export type VoiceInputMode = 'voice-activity' | 'push-to-talk';
+
+/** How this device records and plays. It isn't synced, because every device is different. */
+export interface VoiceSettings {
+  inputMode: VoiceInputMode;
+
+  /** In decibels, from -100 to 0. What's louder is sent. */
+  threshold: number;
+
+  /** How long the user is still heard after they let go of the key, in milliseconds. */
+  releaseDelay: number;
+
+  echoCancellation: boolean;
+  noiseSuppression: boolean;
+  automaticGainControl: boolean;
+
+  /** Null is the usual one of the device. */
+  inputDeviceId: string | null;
+
+  outputDeviceId: string | null;
+  cameraDeviceId: string | null;
+
+  /** In percent. Browsers can't play louder than 100. */
+  outputVolume: number;
+}
+
+/** Why a microphone, camera or screen can't be used. */
+export type CaptureError = 'denied' | 'not-found' | 'failed';
+
+/** A microphone, speaker or camera. */
+export type { VoiceDevice } from '@core/voice/browser';
+
+export interface VideoSize {
+  width: number;
+  height: number;
+}
+
+/** One quality of a video. Discord's name for it is a stream. */
+export interface VideoLayer {
+  type?: string;
+  rid?: string;
+  ssrc?: number;
+  rtx_ssrc?: number;
+  active?: boolean;
+
+  /** 100 is the best one. */
+  quality?: number;
+
+  max_bitrate?: number;
+  max_framerate?: number;
+
+  /** Both sizes are 0 for `source`, the size of the screen. */
+  max_resolution?: VideoSize & { type: string };
+}
+
+/** The best that a video is sent in. */
+export interface VideoQualityInfo {
+  resolution: (VideoSize & { type: string }) | null;
+  frameRate: number | null;
+}
+
+/**
+ * - `connecting`: Discord was asked for it
+ * - `reconnecting`: its server went away, and another one comes
+ * - `ended`: stays there while it's the large one on the screen, so the user sees that it's over
+ * - `failed`: it didn't start
+ */
+export type StreamState = 'connecting' | 'active' | 'reconnecting' | 'paused' | 'ended' | 'failed';

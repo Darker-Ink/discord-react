@@ -6,6 +6,8 @@ import { createGateway } from '@core/gateway';
 import { createRest, getLimitedTarget, type APIError, type ChallengeHandlers } from '@core/rest';
 import { createReaders, createStores } from '@core/stores';
 import { createForumReader } from '@core/threads';
+import { createVoiceBrowser, type VoiceBrowser } from '@core/voice/browser';
+import type { EncryptionLibrary } from '@core/voice/e2ee/types';
 
 export interface ClientOptions extends ChallengeHandlers {
   getProperties: () => ClientProperties;
@@ -18,6 +20,12 @@ export interface ClientOptions extends ChallengeHandlers {
 
   /** Keeps what isn't saved yet for the next time the app opens. */
   storage?: ClientStorage;
+
+  /** What calls are made with. It's the browser's own WebRTC where there is one. Without one, the user only shows up in the channel. */
+  voiceBrowser?: VoiceBrowser | null;
+
+  /** Most calls need it. They refuse clients without end-to-end encryption. */
+  encryption?: EncryptionLibrary;
 }
 
 export const createClient = ({
@@ -27,6 +35,8 @@ export const createClient = ({
   onMfa,
   storage,
   endpoints: overrides,
+  voiceBrowser = createVoiceBrowser(),
+  encryption,
 }: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
@@ -63,7 +73,17 @@ export const createClient = ({
     onInvalidToken,
   });
 
-  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores, storage, ...readers });
+  const actions = createActions({
+    endpoints,
+    rest,
+    gateway,
+    dispatcher,
+    stores,
+    storage,
+    voiceBrowser,
+    encryption,
+    ...readers,
+  });
 
   dispatcher.subscribe('LOGIN', rest.clearFingerprint);
   dispatcher.subscribe('LOGOUT', rest.forgetMfa);

@@ -45,6 +45,12 @@ export interface Channel {
   user_limit?: number;
   bitrate?: number;
 
+  /** The voice region. Null lets Discord pick one. */
+  rtc_region?: string | null;
+
+  /** One of `VideoQuality`. */
+  video_quality_mode?: number;
+
   /** The other people in a DM or group DM. */
   recipient_ids?: string[];
 

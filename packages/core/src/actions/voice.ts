@@ -1,6 +1,10 @@
-import { Opcode, Routes, SECOND } from '@core/constants';
+import { ChannelType } from 'discord-api-types/v10';
+import { Opcode, Routes, SECOND, VoiceFlags } from '@core/constants';
 import { isEqual } from '@core/lib';
 import type { OwnVoice } from '@core/stores';
+import { getUserSetting } from '@core/userSettings';
+import { isVoiceMuted } from '@core/voice/ownMute';
+import type { VoiceSession } from '@core/voice/session';
 import type { ActionContext } from './context';
 
 export interface OutgoingVoiceEffect {
@@ -18,18 +22,43 @@ export interface OutgoingVoiceEffect {
 /** Discord doesn't take more emojis than this. */
 const EFFECT_LIMIT = { count: 20, time: 10 * SECOND };
 
-const OUTSIDE: OwnVoice = { guildId: null, channelId: null, selfMute: false, selfDeaf: false, selfVideo: false };
+interface SentVoice extends OwnVoice {
+  flags: number;
+}
 
-/**
- * Everything about voice channels but the connection for the sound itself. That one can follow the `ownVoice` store and
- * the `VOICE_SERVER_UPDATE` event, which Discord answers with once the user is in a channel.
- */
-export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: ActionContext) => {
-  const getOwnVoice = (): OwnVoice => {
-    const { guildId, channelId, selfMute, selfDeaf, selfVideo } = stores.ownVoice.getState();
+const OUTSIDE: SentVoice = {
+  guildId: null,
+  channelId: null,
+  selfMute: false,
+  selfDeaf: false,
+  selfVideo: false,
+  flags: 0,
+};
 
-    // Discord counts deafened people as muted.
-    return { guildId, channelId, selfMute: selfMute || selfDeaf, selfDeaf, selfVideo };
+/** A stage has to know in advance what will be sent. */
+const STAGE_TRACKS = [{ type: 'video', rid: '100', quality: 100 }];
+
+/** Everything about voice channels. The connection for the sound follows the stores by itself, see `voice/session`. */
+export const createVoiceActions = (
+  { rest, gateway, dispatcher, stores, permissions }: ActionContext,
+  session: VoiceSession,
+) => {
+  const getOwnVoice = (): SentVoice => {
+    const { guildId, channelId, selfDeaf, selfVideo } = stores.ownVoice.getState();
+    const allowsRecording = getUserSetting(stores.userSettings.getState().settings, 'allowClipVoiceRecording');
+
+    return {
+      guildId,
+      channelId,
+      selfMute: isVoiceMuted(stores, permissions),
+      selfDeaf,
+      selfVideo,
+      flags: channelId !== null && allowsRecording ? VoiceFlags.AllowVoiceRecording : 0,
+    };
+  };
+
+  const isStage = (channelId: string | null) => {
+    return stores.channels.getState().channels[channelId ?? '']?.type === ChannelType.GuildStageVoice;
   };
 
   let sent = OUTSIDE;
@@ -49,15 +78,31 @@ export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: Action
       self_mute: voice.selfMute,
       self_deaf: voice.selfDeaf,
       self_video: voice.selfVideo,
-      flags: 0,
+      flags: voice.flags,
+      ...(voice.selfVideo && isStage(voice.channelId) && { tracks: STAGE_TRACKS }),
     });
   };
 
   /** Someone else changed it, so Discord already knows. */
   const acceptOwnVoice = () => {
-    const { guildId, channelId } = getOwnVoice();
+    const voice = getOwnVoice();
 
-    sent = { ...sent, guildId, channelId };
+    // Nothing to say from outside of a channel. It could end the call on another device.
+    if (voice.channelId === null) {
+      sent = voice;
+
+      return;
+    }
+
+    sent = { ...sent, guildId: voice.guildId, channelId: voice.channelId };
+    sendOwnVoice();
+  };
+
+  /** Settings only matter to others while the user is in a channel. */
+  const sendSettings = () => {
+    if (stores.ownVoice.getState().channelId !== null) {
+      sendOwnVoice();
+    }
   };
 
   // Another session starts outside of a channel. One that was resumed may have missed something.
@@ -70,6 +115,8 @@ export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: Action
   dispatcher.subscribe('RESUMED', sendAgain);
   dispatcher.subscribe('VOICE_CHANNEL_SELECT', sendOwnVoice);
   dispatcher.subscribe('VOICE_SELF_UPDATE', sendOwnVoice);
+  dispatcher.subscribe('VOICE_SETTINGS_CHANGE', sendSettings);
+  dispatcher.subscribe('VOICE_CAPTURE_CHANGE', sendSettings);
   dispatcher.subscribe('VOICE_STATE_UPDATE_BATCH', acceptOwnVoice);
   dispatcher.subscribe('GUILD_DELETE', acceptOwnVoice);
   dispatcher.subscribe('CHANNEL_DELETE', acceptOwnVoice);
@@ -90,15 +137,23 @@ export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: Action
   };
 
   return {
-    /** Tells Discord to put the user in the channel, or in the call of a DM without a server. */
-    join: (guildId: string | null, channelId: string) => {
-      dispatcher.dispatch('VOICE_CHANNEL_SELECT', { guildId, channelId });
+    /** Tells Discord to put the user in the channel, or in the call of a DM without a server. `video` turns the camera on. */
+    join: (guildId: string | null, channelId: string, { video = false }: { video?: boolean } = {}) => {
+      dispatcher.dispatch('VOICE_CHANNEL_SELECT', { guildId, channelId, video });
     },
 
     leave: () => dispatcher.dispatch('VOICE_CHANNEL_SELECT', { guildId: null, channelId: null }),
 
     toggleSelfMute: () => {
       const { selfMute, selfDeaf } = stores.ownVoice.getState();
+
+      // Without a microphone the user is muted already, so they want to try it again.
+      if (stores.voiceSettings.getState().errors.microphone !== null) {
+        session?.microphone.reopen();
+        dispatcher.dispatch('VOICE_SELF_UPDATE', { selfMute: false, selfDeaf: false });
+
+        return;
+      }
 
       // Someone who is deafened wants to be heard and to hear again.
       dispatcher.dispatch('VOICE_SELF_UPDATE', { selfMute: !selfDeaf && !selfMute, selfDeaf: false });

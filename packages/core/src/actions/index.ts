@@ -53,6 +53,7 @@ import { createSearchActions } from './search';
 import { createScheduledEventActions } from './scheduledEvents';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
+import { createStreamActions } from './streams';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
 import { createTypingActions } from './typing';
@@ -60,6 +61,8 @@ import { createUploadActions, createUploader } from './uploads';
 import { createUserActions } from './users';
 import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
+import { createVoiceDeviceActions } from './voiceDevices';
+import { createVoiceSession } from '@core/voice/session';
 import { createBadgeActions } from './badges';
 import { createWishlistActions } from './wishlists';
 import { watchMutes } from './watchMutes';
@@ -105,6 +108,7 @@ export type { StageOptions } from './stages';
 export type { ThreadSearch } from './threads';
 export { UploadError } from './uploads';
 export type { OutgoingVoiceEffect } from './voice';
+export type { MicrophoneTest } from './voiceDevices';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);
@@ -125,6 +129,7 @@ export const createActions = (context: ActionContext) => {
   const applications = createApplicationActions(context);
   const games = createGameActions(context);
   const users = createUserActions(context);
+  const voiceSession = createVoiceSession(context);
 
   return {
     account: createAccountActions(context),
@@ -192,7 +197,11 @@ export const createActions = (context: ActionContext) => {
     uploads: createUploadActions(context, uploader),
     users,
     views: createViewActions(context),
-    voice: createVoiceActions(context),
+    streams: createStreamActions(context, voiceSession),
+    voice: {
+      ...createVoiceActions(context, voiceSession),
+      ...createVoiceDeviceActions(context, voiceSession, settings),
+    },
     badges: createBadgeActions(context, users),
     wishlists: createWishlistActions(context, users),
   };

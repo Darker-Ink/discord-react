@@ -1,0 +1,49 @@
+import type { CaptureError, VoiceDevice, VoiceSettings } from '@core/types';
+import { createEventStore } from './createEventStore';
+
+export interface VoiceSettingsState {
+  settings: VoiceSettings;
+
+  /** Empty until the app asks for them, see `voice.loadDevices`. */
+  devices: VoiceDevice[];
+
+  /** Why they don't work. Null when they do, or weren't used yet. */
+  errors: Record<'microphone' | 'camera', CaptureError | null>;
+
+  /** The browser waits for a click before it plays sound. */
+  isSoundBlocked: boolean;
+}
+
+export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
+  inputMode: 'voice-activity',
+  threshold: -60,
+  releaseDelay: 20,
+  echoCancellation: true,
+  noiseSuppression: true,
+  automaticGainControl: true,
+  inputDeviceId: null,
+  outputDeviceId: null,
+  cameraDeviceId: null,
+  outputVolume: 100,
+};
+
+/** How this device records and plays. It stays when the account changes. */
+export const createVoiceSettingsStore = createEventStore<VoiceSettingsState>({
+  initialState: {
+    settings: DEFAULT_VOICE_SETTINGS,
+    devices: [],
+    errors: { microphone: null, camera: null },
+    isSoundBlocked: false,
+  },
+
+  handlers: {
+    VOICE_SETTINGS_CHANGE: ({ settings }, change) => ({ settings: { ...settings, ...change } }),
+    VOICE_DEVICES_CHANGE: (_state, { devices }) => ({ devices }),
+
+    VOICE_CAPTURE_CHANGE: (state, { kind, error }) => {
+      return state.errors[kind] === error ? state : { errors: { ...state.errors, [kind]: error } };
+    },
+
+    VOICE_SOUND_BLOCKED: (_state, { isBlocked }) => ({ isSoundBlocked: isBlocked }),
+  },
+});

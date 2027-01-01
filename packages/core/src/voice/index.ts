@@ -1,2 +1,12 @@
+export type * from './browser';
+export * from './callParticipants';
+export { getAveragePing } from './connection/pings';
+export type { ShownVideo } from './connection/types';
+export type * from './e2ee/types';
+export * from './joining';
+export { canUseVoiceActivity } from './ownMute';
 export * from './participants';
 export * from './stage';
+export { getStreamFormat } from './streamFormat';
+export * from './streamKey';
+export { getUserVolume, type UserVolume } from './volumes';

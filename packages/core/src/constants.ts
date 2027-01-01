@@ -69,6 +69,10 @@ export const Opcode = {
   Identify: 2,
   PresenceUpdate: 3,
   VoiceStateUpdate: 4,
+
+  /** Asks Discord to check the voice server, when the connection to it was lost. `StreamPing` is the same for a stream. */
+  VoiceServerPing: 5,
+
   Resume: 6,
   Reconnect: 7,
   RequestGuildMembers: 8,
@@ -76,6 +80,11 @@ export const Opcode = {
   Hello: 10,
   HeartbeatAck: 11,
   CallConnect: 13,
+  StreamCreate: 18,
+  StreamDelete: 19,
+  StreamWatch: 20,
+  StreamPing: 21,
+  StreamSetPaused: 22,
   RequestForumUnreads: 28,
   RequestSoundboardSounds: 31,
   RequestLastMessages: 34,
@@ -795,6 +804,14 @@ export const Routes = {
     },
   },
 
+  streams: {
+    /** Only to change the region. */
+    root: (streamKey: string) => route`/streams/${streamKey}/stream`,
+
+    preview: (streamKey: string) => route`/streams/${streamKey}/preview`,
+    notify: (streamKey: string) => route`/streams/${streamKey}/notify`,
+  },
+
   unfurl: '/unfurler/embed-urls',
 
   /** What Discord did about the account. */
@@ -915,12 +932,6 @@ export const TEXT_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([
   ChannelType.GuildAnnouncement,
 ]);
 
-/** How an emoji flies over a voice channel. The first needs Nitro. */
-export const VoiceEffectAnimation = {
-  Premium: 0,
-  Basic: 1,
-} as const;
-
 /** Someone's answer to a scheduled event. */
 export const RsvpResponse = {
   Uninterested: 0,
@@ -972,6 +983,111 @@ export const JoinSource = {
 export const MemberGroupId = {
   Online: 'online',
   Offline: 'offline',
+} as const;
+
+// Voice
+
+export const VOICE_GATEWAY_VERSION = 9;
+
+/** What the client and a voice server send each other. The ones for end-to-end encryption start at 21. */
+export const VoiceOpcode = {
+  Identify: 0,
+  SelectProtocol: 1,
+  Ready: 2,
+  Heartbeat: 3,
+  SessionDescription: 4,
+  Speaking: 5,
+  HeartbeatAck: 6,
+  Resume: 7,
+  Hello: 8,
+  Resumed: 9,
+  ClientsConnect: 11,
+  Video: 12,
+  ClientDisconnect: 13,
+  SessionUpdate: 14,
+  MediaSinkWants: 15,
+  ClientFlags: 18,
+  ClientPlatform: 20,
+  PrepareTransition: 21,
+  ExecuteTransition: 22,
+  TransitionReady: 23,
+  PrepareEpoch: 24,
+  ExternalSender: 25,
+  KeyPackage: 26,
+  Proposals: 27,
+  CommitWelcome: 28,
+  AnnounceCommit: 29,
+  Welcome: 30,
+  InvalidCommitWelcome: 31,
+  NoRoute: 32,
+} as const;
+
+export const VoiceCloseCode = {
+  /** Also our own, for when heartbeats aren't answered. */
+  ConnectionLost: 4000,
+
+  AuthenticationFailed: 4004,
+  InvalidSession: 4006,
+  ServerNotFound: 4011,
+  ServerCrashed: 4015,
+
+  /** The call only takes clients with end-to-end encryption. */
+  EncryptionRequired: 4017,
+
+  /** From here on they're the client's own. */
+  CannotResume: 4801,
+
+  RepeatedInvalidMessages: 4803,
+  DowngradeRefused: 4804,
+  InvalidEncryptionMessage: 4805,
+} as const;
+
+/** What someone sends. Only `Voice` lights up their avatar. */
+export const SpeakingFlags = {
+  None: 0,
+  Voice: 1 << 0,
+  SoundShare: 1 << 1,
+  Priority: 1 << 2,
+} as const;
+
+/** What others can do with the user's voice. It goes with the voice state. */
+export const VoiceFlags = {
+  AllowVoiceRecording: 1 << 1,
+} as const;
+
+/** What someone in a call uses. */
+export const VoicePlatform = {
+  Desktop: 0,
+  Mobile: 1,
+  Xbox: 2,
+  PlayStation: 3,
+  Quest: 4,
+} as const;
+
+/** In percent. People start at 100, and the sound of a stream is quieter. */
+export const DEFAULT_VOLUME = { voice: 100, stream: 18 } as const;
+
+/** In bits per second, for calls and channels that don't say. */
+export const DEFAULT_BITRATE = 64_000;
+
+/** Why a stream ended or didn't start. */
+export const StreamDeleteReason = {
+  UserRequested: 'user_requested',
+  StreamFull: 'stream_full',
+  Unauthorized: 'unauthorized',
+  RateLimited: 'safety_guild_rate_limited',
+} as const;
+
+/** `video_quality_mode` of a voice channel. */
+export const VideoQuality = {
+  Auto: 1,
+  Full: 2,
+} as const;
+
+/** How an emoji flies over a voice channel. The first needs Nitro. */
+export const VoiceEffectAnimation = {
+  Premium: 0,
+  Basic: 1,
 } as const;
 
 // Messages

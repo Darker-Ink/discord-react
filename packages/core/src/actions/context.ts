@@ -5,6 +5,8 @@ import type { PermissionReader } from '@core/permissions';
 import type { Rest } from '@core/rest';
 import type { Stores } from '@core/stores';
 import type { MentionRules, UnreadReader } from '@core/unreads';
+import type { VoiceBrowser } from '@core/voice/browser';
+import type { EncryptionLibrary } from '@core/voice/e2ee/types';
 
 /** Like `localStorage`. Nothing secret goes in it. */
 export type ClientStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -20,4 +22,10 @@ export interface ActionContext {
   permissions: PermissionReader;
   unreads: UnreadReader;
   mentions: MentionRules;
+
+  /** Null where there can't be calls. */
+  voiceBrowser: VoiceBrowser | null;
+
+  /** For end-to-end encrypted calls. */
+  encryption?: EncryptionLibrary;
 }

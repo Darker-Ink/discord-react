@@ -3,6 +3,7 @@ import type { Guild, User } from '@core/types';
 
 const ANY_NITRO: number[] = [NitroType.Classic, NitroType.Nitro, NitroType.Basic];
 const FULL_NITRO: number[] = [NitroType.Nitro];
+const NITRO_WITHOUT_BASIC: number[] = [NitroType.Classic, NitroType.Nitro];
 const NITRO_WITHOUT_CLASSIC: number[] = [NitroType.Nitro, NitroType.Basic];
 
 /** Which kinds of Nitro have each feature. */
@@ -15,6 +16,12 @@ const NITRO_FEATURES = {
 
   /** Sounds of other servers. */
   customSounds: FULL_NITRO,
+
+  /** Shared screens in more than 720p, or with 60 pictures in a second. */
+  largeStreams: NITRO_WITHOUT_BASIC,
+
+  /** Shared screens in their own size. */
+  sourceStreams: FULL_NITRO,
 
   longMessages: FULL_NITRO,
   scheduledMessages: FULL_NITRO,

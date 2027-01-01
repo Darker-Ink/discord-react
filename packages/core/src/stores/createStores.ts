@@ -2,6 +2,9 @@ import type { AppDispatcher } from '@core/events';
 import { createAccountStore } from './account';
 import { createAgeChecksStore } from './ageChecks';
 import { createCallsStore } from './calls';
+import { createCallParticipantsStore } from './callParticipants';
+import { createCallVideosStore } from './callVideos';
+import { createCallViewsStore } from './callViews';
 import { createArchivedThreadsStore } from './archivedThreads';
 import { createChannelsStore } from './channels';
 import { createCommandsStore } from './commands';
@@ -55,6 +58,11 @@ import { createPinsStore } from './pins';
 import { createReactorsStore } from './reactors';
 import { createPrivateChannelsStore } from './privateChannels';
 import { createReaders } from './createReaders';
+import { createRtcConnectionsStore } from './rtcConnections';
+import { createSpeakingStore } from './speaking';
+import { createStreamPreviewsStore } from './streamPreviews';
+import { createStreamsStore } from './streams';
+import { createVoiceSettingsStore } from './voiceSettings';
 import { createReadStatesStore } from './readStates';
 import { createRecentMentionsStore } from './recentMentions';
 import { createRelationshipsStore } from './relationships';
@@ -131,6 +139,13 @@ export const createStores = (dispatcher: AppDispatcher) => {
     voiceChannels: createVoiceChannelsStore(dispatcher),
     voiceEffects: createVoiceEffectsStore(dispatcher),
     ownVoice: createOwnVoiceStore(dispatcher),
+    voiceSettings: createVoiceSettingsStore(dispatcher),
+    rtcConnections: createRtcConnectionsStore(dispatcher),
+    speaking: createSpeakingStore(dispatcher),
+    callVideos: createCallVideosStore(dispatcher),
+    callViews: createCallViewsStore(dispatcher),
+    streams: createStreamsStore(dispatcher),
+    streamPreviews: createStreamPreviewsStore(dispatcher),
     stageInstances: createStageInstancesStore(dispatcher),
     stickerPacks: createStickerPacksStore(dispatcher),
     sounds: createSoundsStore(dispatcher),
@@ -162,6 +177,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
   const readStates = createReadStatesStore(dispatcher, { ...independent, messages }, readers);
   const forumPosts = createForumPostsStore(dispatcher, { ...independent, readStates });
   const featureReadStates = createFeatureReadStatesStore(dispatcher, independent);
+  const voiceParticipants = createVoiceParticipantsStore(independent);
 
   return {
     ...independent,
@@ -184,7 +200,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
     privateChannels: createPrivateChannelsStore({ ...independent, readStates }),
     guildList: createGuildListStore(independent),
     guildUnreads: createGuildUnreadsStore({ ...independent, readStates, featureReadStates }, readers),
-    voiceParticipants: createVoiceParticipantsStore(independent),
+    voiceParticipants,
+    callParticipants: createCallParticipantsStore({ ...independent, voiceParticipants }),
     expressions: createExpressionsStore(independent),
 
     // Last, so everything is there when it says the client is ready.

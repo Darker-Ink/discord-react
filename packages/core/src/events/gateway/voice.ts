@@ -35,12 +35,39 @@ export interface VoiceChannelMetadata {
   voice_start_time?: number | null;
 }
 
+/** Where the voice server of a channel or a stream is. Without an endpoint there's none for now, and another event comes. */
+interface VoiceServer {
+  token: string;
+  endpoint: string | null;
+}
+
+export interface StreamPayload {
+  /** See `voice/streamKey`. */
+  stream_key: string;
+
+  region: string;
+  viewer_ids: string[];
+  paused: boolean;
+}
+
 export interface VoiceEvents {
   /** Someone started, joined or left an app in a channel. */
   EMBEDDED_ACTIVITY_UPDATE_V2: RawActivityInstance;
 
   /** One change or a few that came close together. `VOICE_STATE_UPDATE` comes as this too. */
   VOICE_STATE_UPDATE_BATCH: { voice_states: RawVoiceState[] };
+
+  /** Calls come with a channel, servers don't. */
+  VOICE_SERVER_UPDATE: VoiceServer & { guild_id?: string | null; channel_id?: string | null };
+
+  /** The user shares their screen now, or watches someone else's. */
+  STREAM_CREATE: StreamPayload & { rtc_server_id: string; rtc_channel_id?: string };
+
+  STREAM_SERVER_UPDATE: VoiceServer & { stream_key: string };
+  STREAM_UPDATE: StreamPayload;
+
+  /** `reason` is one of `StreamDeleteReason`, among others. `unavailable` is when the stream's server is down. */
+  STREAM_DELETE: { stream_key: string; reason?: string; unavailable?: boolean };
 
   CALL_CREATE: CallPayload & { voice_states?: RawVoiceState[] };
   CALL_UPDATE: CallPayload;

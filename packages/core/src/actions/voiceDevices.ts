@@ -1,0 +1,174 @@
+import { SaveDelay, SECOND } from '@core/constants';
+import { getUserVolume, changeSavedVolume, getKindOfVolume, type UserVolume } from '@core/voice/volumes';
+import type { RtcKind, VoiceSettings } from '@core/types';
+import type { ShownVideo } from '@core/voice/connection/types';
+import { getMicrophoneConstraints } from '@core/voice/media/createMicrophone';
+import type { VoiceSession } from '@core/voice/session';
+import type { ActionContext } from './context';
+import type { SettingsActions } from './settings';
+
+const STORAGE_KEY = 'voice';
+const SAVE_DELAY = SECOND / 2;
+
+/** How often a test says how loud the microphone is, in milliseconds. */
+const LEVEL_INTERVAL = 20;
+
+/** Discord saves a volume soon after the user let go of the slider. */
+const VOLUME_DELAY = 2 * SECOND;
+
+interface SavedVoice {
+  settings: Partial<VoiceSettings>;
+  selfMute: boolean;
+  selfDeaf: boolean;
+}
+
+export interface MicrophoneTest {
+  stop: () => void;
+}
+
+/** How the user hears others, and how others hear them. */
+export const createVoiceDeviceActions = (
+  { dispatcher, stores, storage }: ActionContext,
+  session: VoiceSession,
+  settings: SettingsActions,
+) => {
+  let saveTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const save = () => {
+    const { selfMute, selfDeaf } = stores.ownVoice.getState();
+
+    saveTimer = undefined;
+
+    storage?.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ settings: stores.voiceSettings.getState().settings, selfMute, selfDeaf } satisfies SavedVoice),
+    );
+  };
+
+  const scheduleSave = () => {
+    saveTimer ??= setTimeout(save, SAVE_DELAY);
+  };
+
+  const load = () => {
+    try {
+      const saved = JSON.parse(storage?.getItem(STORAGE_KEY) ?? 'null') as Partial<SavedVoice> | null;
+
+      if (saved) {
+        dispatcher.dispatch('VOICE_SETTINGS_CHANGE', saved.settings ?? {});
+        dispatcher.dispatch('VOICE_SELF_UPDATE', { selfMute: saved.selfMute, selfDeaf: saved.selfDeaf });
+      }
+    } catch {
+      // Something else wrote it. The usual settings are fine.
+    }
+  };
+
+  load();
+  dispatcher.subscribe('VOICE_SETTINGS_CHANGE', scheduleSave);
+  dispatcher.subscribe('VOICE_SELF_UPDATE', scheduleSave);
+
+  const loadDevices = async () => {
+    if (session) {
+      dispatcher.dispatch('VOICE_DEVICES_CHANGE', { devices: await session.browser.listDevices() });
+    }
+  };
+
+  let isFollowingDevices = false;
+
+  const changeVolume = (kind: RtcKind, userId: string, change: Partial<UserVolume>, delay: number) => {
+    settings.edit(
+      'settings',
+      'audioContextSettings',
+      (section) => changeSavedVolume(section[getKindOfVolume(kind)], kind, userId, change),
+      { delay },
+    );
+  };
+
+  return {
+    /** On this device only. */
+    setSettings: (change: Partial<VoiceSettings>) => dispatcher.dispatch('VOICE_SETTINGS_CHANGE', change),
+
+    /**
+     * Lists microphones, speakers and cameras. Call it where they're shown. Browsers only tell their names after the user
+     * allowed them, so call it again after that.
+     */
+    loadDevices: async () => {
+      if (session && !isFollowingDevices) {
+        isFollowingDevices = true;
+        session.browser.onDevicesChange(() => void loadDevices());
+      }
+
+      await loadDevices();
+    },
+
+    /** While the user holds or lets go of their key. */
+    setPushToTalkActive: (isActive: boolean) => session?.microphone.setKeyHeld(isActive),
+
+    /** Opens the microphone outside of a call, and plays it back. `onLevel` gets decibels from -100 to 0. */
+    testMicrophone: async (onLevel: (level: number) => void): Promise<MicrophoneTest | null> => {
+      if (!session) {
+        return null;
+      }
+
+      const { browser } = session;
+
+      const track = await browser.openMicrophone(
+        await getMicrophoneConstraints(browser, stores.voiceSettings.getState().settings),
+      );
+
+      const meter = browser.createMeter(track);
+      const player = browser.createPlayer(track, () => undefined);
+      const timer = setInterval(() => onLevel(meter.getPeak()), LEVEL_INTERVAL);
+
+      player.setDevice(stores.voiceSettings.getState().settings.outputDeviceId);
+
+      return {
+        stop: () => {
+          clearInterval(timer);
+          meter.destroy();
+          player.destroy();
+          track.stop();
+        },
+      };
+    },
+
+    /** Call it in a click while `isSoundBlocked` is true. */
+    allowSound: async () => session?.allowSound(),
+
+    /** How loud someone is for the user, from the synced settings. `kind` is their voice or the sound of their screen. */
+    getVolume: (userId: string, kind: RtcKind = 'voice') => {
+      return getUserVolume(stores.userSettings.getState().settings, kind, userId);
+    },
+
+    /** In percent. */
+    setVolume: (userId: string, volume: number, kind: RtcKind = 'voice') => {
+      changeVolume(kind, userId, { volume }, VOLUME_DELAY);
+    },
+
+    /** Only the user doesn't hear them anymore. */
+    setMuted: (userId: string, isMuted: boolean, kind: RtcKind = 'voice') => {
+      changeVolume(kind, userId, { isMuted }, SaveDelay.Rare);
+    },
+
+    setSoundboardMuted: (userId: string, isSoundboardMuted: boolean) => {
+      changeVolume('voice', userId, { isSoundboardMuted }, SaveDelay.Rare);
+    },
+
+    /** The user doesn't want to see someone's camera. */
+    setVideoDisabled: (userId: string, isDisabled: boolean) => {
+      dispatcher.dispatch('CALL_VIDEO_DISABLE', { userId, isDisabled });
+    },
+
+    /** Makes someone or a stream larger than the others. Null shows everyone in the same size. */
+    setFocus: (channelId: string, id: string | null) => dispatcher.dispatch('CALL_FOCUS_CHANGE', { channelId, id }),
+
+    setPictureInPicture: (isOpen: boolean) => dispatcher.dispatch('CALL_PICTURE_IN_PICTURE_CHANGE', { isOpen }),
+
+    /**
+     * Call it when a video is shown, when its size changes, and with null when it's gone. Videos that nobody sees aren't
+     * asked for, which saves traffic. Cameras have no stream key.
+     */
+    setVideoShown: (streamKey: string | null, userId: string, video: ShownVideo | null) => {
+      session?.setShown(streamKey, userId, video);
+    },
+  };
+};
