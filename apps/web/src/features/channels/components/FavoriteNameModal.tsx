@@ -24,7 +24,7 @@ export const FavoriteNameModal = ({ channel, nickname = '', onSave, ...props }: 
   const title = isCategory ? intl.string(t.FAVORITES_RENAME_CATEGORY) : intl.string(t.CHANGE_NICKNAME);
 
   return (
-    <FormModal {...props} title={title} submitText={title} onSubmit={() => onSave(name)}>
+    <FormModal {...props} title={title} submitText={title} focusesSubmit onSubmit={() => onSave(name)}>
       <TextInput
         label={isCategory ? intl.string(t.CATEGORY_NAME) : intl.string(t.NICKNAME)}
         placeholder={channel.name ?? undefined}

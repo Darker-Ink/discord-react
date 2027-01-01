@@ -10,6 +10,10 @@ export interface ChannelSummary {
   parent_id?: string | null;
   nsfw?: boolean;
   flags?: number;
+
+  /** The game's chat that the channel is linked to. */
+  linked_lobby?: { application_id: string; lobby_id: string };
+
   permission_overwrites?: APIOverwrite[];
 }
 

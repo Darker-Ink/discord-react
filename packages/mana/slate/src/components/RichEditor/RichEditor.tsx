@@ -13,6 +13,7 @@ import {
 import { HistoryUtils } from '../../core/history';
 import { EditorUtils, PathUtils, RangeUtils } from '../../core/slateUtils';
 import { SlateTransforms } from '../../core/transforms';
+import { IS_FIREFOX } from '../../slate-react/utils/environment';
 import { toRichValue } from '../../core/serialize';
 import type { DiscordEditor, RichElement } from '../../core/types';
 import {
@@ -362,11 +363,8 @@ export class RichEditor extends Component<RichEditorProps, RichEditorState> {
     const domRange = selection != null && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
     let target: StaticRange | Range | globalThis.Range | null = event.getTargetRanges()[0] ?? null;
     if (editor.composition != null) return;
-    if (
-      typeof navigator !== 'undefined' &&
-      /Chrome/i.test(navigator.userAgent) &&
-      (event.inputType === 'insertText' || event.inputType === 'insertReplacementText')
-    ) {
+    // Other browsers put the text in themselves, which also scrolls to it.
+    if (IS_FIREFOX && (event.inputType === 'insertText' || event.inputType === 'insertReplacementText')) {
       if (target == null) target = domRange;
       if (target != null) {
         const range = EditorUtils.toSlateRange(editor, target as StaticRange, {

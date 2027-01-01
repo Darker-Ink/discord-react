@@ -1,8 +1,8 @@
+import { DIRECT_MESSAGES } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import { DIRECT_MESSAGES } from '@discord/core';
 
 interface MuteChannelModalProps extends ModalRenderProps {
   /** The app's conversation. */
@@ -20,6 +20,7 @@ export const MuteChannelModal = ({ channelId, isMuted, ...props }: MuteChannelMo
     submitText={isMuted ? intl.string(t.UNMUTE) : intl.string(t.MUTE)}
     submitVariant={isMuted ? 'primary' : 'critical-primary'}
     cancelText={null}
-    onSubmit={() => client.guilds.setChannelMuted(DIRECT_MESSAGES, channelId, !isMuted)}
+    focusesSubmit
+    onSubmit={() => void client.guilds.updateChannelSettings(DIRECT_MESSAGES, [channelId], { muted: !isMuted })}
   />
 );

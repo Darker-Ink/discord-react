@@ -35,7 +35,7 @@ const describeChannel = (channel: ChannelSummary, subscriberCount: number) => {
 };
 
 interface DeletedPost {
-  post: Pick<ChannelSummary, 'id' | 'name'>;
+  post: Pick<ChannelSummary, 'id' | 'type' | 'name'>;
 
   /** Without this only the message goes, because others have already replied. */
   canDeletePost: boolean;
@@ -49,7 +49,7 @@ const describePost = ({ post, canDeletePost, hasReplies }: DeletedPost) => {
   }
 
   return intl.format(hasReplies ? t.DELETE_FORUM_POST_CONFIRM_BODY : t.DELETE_FORUM_POST_OP_CONFIRM_BODY, {
-    postName: post.name ?? '',
+    postName: getChannelLabel(post),
   });
 };
 
@@ -107,6 +107,7 @@ export const deleteConfirms = {
     const title = canDeletePost ? intl.string(t.DELETE_FORUM_POST) : intl.string(t.DELETE_MESSAGE);
 
     return {
+      size: 'sm',
       title,
       subtitle: describePost(props),
       confirmText: title,

@@ -1,8 +1,8 @@
-import { MaxLength } from '@discord/core';
+import { MaxLength, getErrorMessage } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
-import { useSubmit } from '@/features/modals';
+import { UserError, useSubmit } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import artwork from '@/features/channels/assets/voice-status.svg';
 import { client } from '@/shared/lib/client';
@@ -25,7 +25,18 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
   const [value, setValue] = useState(status);
   const isTooLong = value.length > MaxLength.VoiceStatus;
 
-  const save = () => (value === status ? undefined : client.channels.setVoiceStatus(channel.id, value));
+  const save = async () => {
+    if (value === status) {
+      return;
+    }
+
+    try {
+      await client.channels.setVoiceStatus(channel.id, value);
+    } catch (error) {
+      throw new UserError(getErrorMessage(error) ?? intl.string(t.UNEXPECTED_ERROR));
+    }
+  };
+
   const { submit, isPending, error } = useSubmit(save, onClose);
 
   return (

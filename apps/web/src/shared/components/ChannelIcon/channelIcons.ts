@@ -19,6 +19,7 @@ import {
   ImageWarningIcon,
   StageIcon,
   StageLockIcon,
+  TextControllerIcon,
   TextIcon,
   TextLockIcon,
   TextSpoilerIcon,
@@ -112,6 +113,10 @@ export const getChannelTypeIcon = (type: ChannelType, state: ChannelIconState = 
 export const getChannelIcon = (channel: ChannelSummary, rulesChannelId?: string | null): ChannelIconComponent => {
   if (channel.id === rulesChannelId) {
     return BookCheckIcon;
+  }
+
+  if (channel.type === ChannelType.GuildText && channel.linked_lobby) {
+    return TextControllerIcon;
   }
 
   return getChannelTypeIcon(channel.type, {

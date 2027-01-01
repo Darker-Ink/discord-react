@@ -68,6 +68,7 @@ export default defineMessages({
   TITLE_BAR_CLOSE_WINDOW: 'Close',
   TITLE_BAR_MAXIMIZE_WINDOW: 'Maximize',
   TITLE_BAR_MINIMIZE_WINDOW: 'Minimize',
+  UNEXPECTED_ERROR: 'An unexpected error occurred.',
   UNMUTE_CATEGORY: 'Unmute Category',
   UNMUTE_CHANNEL_GENERIC: 'Unmute Channel',
   UNMUTE_CONVERSATION: 'Unmute Conversation',

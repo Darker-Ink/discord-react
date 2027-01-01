@@ -3,6 +3,10 @@
   background: var(--input-background-default);
 }
 
+.input [data-slate-placeholder='true'] {
+  color: var(--input-placeholder-text-default);
+}
+
 .characterCount {
   bottom: 6px;
 }

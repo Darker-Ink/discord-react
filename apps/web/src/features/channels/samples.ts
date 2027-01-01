@@ -155,7 +155,7 @@ export const samples: ModalSamples = {
 
     'Channel topic of a linked channel': () => {
       return channelModals.topic.open({
-        channel: { ...general, topic },
+        channel: { ...general, topic, linked_lobby: { application_id: '1390000000000000000', lobby_id: '1' } },
         linkedApplication: { name: 'Soup Simulator' },
       });
     },
