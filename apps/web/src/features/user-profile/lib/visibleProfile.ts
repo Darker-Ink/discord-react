@@ -13,10 +13,9 @@ export interface VisibleProfileParts extends VisibleUserParts {
 /** Of the user, or what they have of their own in a server. */
 const getVisibleMetadata = <Metadata extends APIUserProfileMetadata>(
   metadata: Metadata,
-  { colors, effects, frames }: VisibleProfileParts,
+  { effects, frames }: VisibleProfileParts,
 ): Metadata => ({
   ...metadata,
-  theme_colors: colors ? metadata.theme_colors : null,
 
   collectibles: metadata.collectibles?.filter(({ type }) => {
     return (effects || type !== CollectibleTypes.PROFILE_EFFECT) && (frames || type !== CollectibleTypes.PROFILE_FRAME);
@@ -34,6 +33,7 @@ export const getVisibleProfile = (
 
   return {
     ...profile,
+    is_plain: !parts.colors,
     badges: parts.badges ? profile.badges : [],
     connected_accounts: parts.connections ? profile.connected_accounts : [],
     user: getVisibleUser(profile.user, parts),

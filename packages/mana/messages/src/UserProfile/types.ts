@@ -184,6 +184,8 @@ export interface APIUserProfile {
   connected_accounts?: APIConnectedAccount[];
   /** 0 none, 1 Nitro Classic, 2 Nitro, 3 Nitro Basic. */
   premium_type?: number | null;
+  /** Not part of the API: it has the colors of the viewer's theme, and none of its own. */
+  is_plain?: boolean;
   premium_since?: string | null;
   premium_guild_since?: string | null;
   mutual_guilds?: { id: string; nick: string | null }[];

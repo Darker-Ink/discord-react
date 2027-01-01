@@ -86,7 +86,7 @@ export const getDisplayProfile = (profile: APIUserProfile, guildId?: string | nu
     premiumGuildSince: profile.premium_guild_since != null ? new Date(profile.premium_guild_since) : null,
     primaryColor: themeColors?.[0] ?? user.accent_color ?? profile.user.accent_color,
     canUsePremiumProfileCustomization,
-    canEditThemes: canUsePremiumProfileCustomization,
+    canEditThemes: canUsePremiumProfileCustomization && profile.is_plain !== true,
     isUsingGuildMemberBanner: guild?.banner != null,
     badges: [...(profile.badges ?? []), ...(guild?.badges ?? [])],
     legacyUsername: profile.legacy_username,
