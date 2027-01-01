@@ -19,11 +19,18 @@ const loadThread = async (threadId: string) => {
   }
 };
 
-const openLink = (url: string) => void window.open(url, '_blank', 'noopener,noreferrer');
+const openInBrowser = (url: string) => void window.open(url, '_blank', 'noopener,noreferrer');
+
+/** For buttons, like those that add an app. */
+const openLink = (url: string) => {
+  if (!openAppLink(url)) {
+    openInBrowser(url);
+  }
+};
 
 /** The file of a link that someone pasted. Its address has ended after a day. */
 const openAttachment = async (url: string) => {
-  openLink(await client.messages.refreshAttachmentUrl(url).catch(() => url));
+  openInBrowser(await client.messages.refreshAttachmentUrl(url).catch(() => url));
 };
 
 /** Goes to the channels, messages and threads that are clicked in messages. */

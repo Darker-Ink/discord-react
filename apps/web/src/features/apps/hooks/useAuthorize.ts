@@ -121,6 +121,11 @@ export const useAuthorize = ({ request, onAnswer, onClose }: AuthorizeOptions) =
     }
   });
 
+  const pickGuild = (id: string | null) => {
+    setGuildId(id);
+    setChannelId(null);
+  };
+
   const scopes = fullRequest?.scopes ?? [];
   const needsWebhook = isForGuild && scopes.includes(Scope.Webhook);
   const needsGuild = needsWebhook || (isForGuild && (scopes.includes(Scope.Bot) || scopes.includes(Scope.Commands)));
@@ -147,12 +152,12 @@ export const useAuthorize = ({ request, onAnswer, onClose }: AuthorizeOptions) =
     needsGuild,
     guild,
     guildId,
-    setGuildId,
+    pickGuild,
     isGuildFixed: Boolean(guildId) && request.isGuildFixed === true,
 
     needsWebhook,
     channelId,
-    setChannelId,
+    pickChannel: setChannelId,
 
     deniedPermissions,
     setDeniedPermissions,

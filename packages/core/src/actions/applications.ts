@@ -91,13 +91,13 @@ const MAX_APPLICATIONS = 50;
 
 const toAuthorizeQuery = (request: AuthorizeRequest) => ({
   client_id: request.clientId,
-  scope: request.scopes?.join(' '),
   response_type: request.responseType,
   redirect_uri: request.redirectUri,
-  state: request.state,
-  nonce: request.nonce,
   code_challenge: request.codeChallenge,
   code_challenge_method: request.codeChallengeMethod,
+  scope: request.scopes?.join(' '),
+  state: request.state,
+  nonce: request.nonce,
 });
 
 export const createApplicationActions = ({ rest, dispatcher, stores }: ActionContext) => {

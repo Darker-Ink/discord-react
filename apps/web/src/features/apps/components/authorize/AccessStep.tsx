@@ -57,7 +57,7 @@ export const AccessStep = ({ authorize, info, endRef }: AccessStepProps) => {
                   guildId={guildId}
                   error={scopeErrors[Scope.Bot] ?? scopeErrors[Scope.Commands]}
                   isDisabled={authorize.isGuildFixed}
-                  onChange={authorize.setGuildId}
+                  onChange={authorize.pickGuild}
                 />
               )}
 
@@ -67,7 +67,7 @@ export const AccessStep = ({ authorize, info, endRef }: AccessStepProps) => {
                   guildId={guildId}
                   channelId={authorize.channelId}
                   error={scopeErrors[Scope.Webhook]}
-                  onChange={authorize.setChannelId}
+                  onChange={authorize.pickChannel}
                 />
               )}
             </>
