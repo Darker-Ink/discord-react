@@ -1,0 +1,18 @@
+.flag {
+  flex: none;
+  margin-inline: 8px;
+}
+
+.image {
+  display: block;
+  width: 27px;
+  height: 18px;
+  filter: saturate(var(--saturation-factor, 1));
+  user-select: none;
+}
+
+.translatedName {
+  font-size: 14px;
+  font-weight: var(--font-weight-normal);
+  line-height: 20px;
+}
