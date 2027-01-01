@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { estimatePrune } from '@/features/moderation/lib/actions';
+import { client } from '@/shared/lib/client';
 
 /** How many members a prune would kick. Undefined while it's being counted. */
 export const usePruneEstimate = (guildId: string, days: number, roleIds: string[]) => {
@@ -11,10 +11,12 @@ export const usePruneEstimate = (guildId: string, days: number, roleIds: string[
     let isCurrent = true;
 
     const load = async () => {
-      const result = await estimatePrune(guildId, days, roles).catch(() => null);
+      const count = await client.moderation
+        .countPrunable(guildId, { days, roleIds: roles ? roles.split(',') : [] })
+        .catch(() => null);
 
       if (isCurrent) {
-        setEstimate({ key, count: result?.pruned ?? undefined });
+        setEstimate({ key, count: count ?? undefined });
       }
     };
 

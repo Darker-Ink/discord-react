@@ -3,8 +3,8 @@ import type { APIGuild, APIRole } from 'discord-api-types/v10';
 import { RadioGroup, SearchableSelect, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { usePruneEstimate } from '@/features/moderation/hooks/usePruneEstimate';
-import { pruneMembers } from '@/features/moderation/lib/actions';
 import { pluralize } from '@/shared/lib/pluralize';
+import { client } from '@/shared/lib/client';
 
 const DAY_OPTIONS = [7, 30].map((days) => ({ name: `more than ${days} days ago`, value: days }));
 
@@ -31,7 +31,7 @@ export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
       {...props}
       title={`Prune Members\u2014${guild.name}`}
       submitText="Prune"
-      onSubmit={() => pruneMembers(guild.id, days, roleIds)}
+      onSubmit={() => client.moderation.prune(guild.id, { days, roleIds })}
     >
       <Stack gap={16}>
         <RadioGroup label="Last Seen" options={DAY_OPTIONS} value={days} onChange={setDays} />

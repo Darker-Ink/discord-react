@@ -1,6 +1,6 @@
+import type { BulkResult } from '@discord-react/core';
 import { showToast } from 'discord-mana';
 import { pluralize } from '@/shared/lib/pluralize';
-import type { BulkResult } from './actions';
 
 interface BulkTexts {
   /** Goes before "3 members". */

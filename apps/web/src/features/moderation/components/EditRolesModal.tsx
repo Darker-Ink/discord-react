@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { HiddenVisually, Modal, SearchBar, Stack, Tabs, Text, showToast, type ModalRenderProps } from 'discord-mana';
-import { editMemberRoles } from '@/features/moderation/lib/actions';
 import { showBulkResult } from '@/features/moderation/lib/bulkToast';
 import { MAX_ROLES, type RoleAction, type RoleSummary } from '@/features/moderation/lib/roles';
 import { pluralize } from '@/shared/lib/pluralize';
 import type { Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import { RoleCheckboxes } from './RoleCheckboxes';
 import { SelectedMembers } from './SelectedMembers';
 
@@ -61,7 +61,7 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
 
     showToast({ text: 'Updating roles…' });
 
-    void showBulkResult(members.length, editMemberRoles(guildId, userIds, [...selectedIds], action), {
+    void showBulkResult(members.length, client.moderation.editRoles(guildId, userIds, [...selectedIds], action), {
       success: 'Roles updated for',
       failed: 'Role update failed',
     });

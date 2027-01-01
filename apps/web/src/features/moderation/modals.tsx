@@ -2,7 +2,7 @@ import type { APIRole } from 'discord-api-types/v10';
 import { InlineNotice } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
 import { pluralize } from '@/shared/lib/pluralize';
-import { deleteRole, removeRoleRequirements, removeTimeouts, resolveReport } from './lib/actions';
+import { client } from '@/shared/lib/client';
 import { automodModals } from './lib/automodModals';
 import { showBulkResult } from './lib/bulkToast';
 
@@ -38,7 +38,7 @@ export const moderationModals = {
     confirmText: 'Remove Timeout',
 
     onConfirm: () => {
-      return showBulkResult(userIds.length, removeTimeouts(guildId, userIds), {
+      return showBulkResult(userIds.length, client.moderation.timeOutMany(guildId, userIds, null), {
         success: 'Removed timeout for',
         failed: 'Couldn’t remove timeouts',
       });
@@ -65,10 +65,10 @@ export const moderationModals = {
     onConfirm: async () => {
       // Discord sends null for linked roles.
       if (role.tags?.guild_connections === null) {
-        await removeRoleRequirements(guildId, role.id);
+        await client.roles.setRequirements(guildId, role.id, []);
       }
 
-      await deleteRole(guildId, role.id);
+      await client.roles.delete(guildId, role.id);
     },
   })),
 
@@ -78,6 +78,6 @@ export const moderationModals = {
     subtitle: 'This will update the status of the flag to "Resolved". You can view and reopen them.',
     confirmText: 'Resolve',
     variant: 'primary',
-    onConfirm: () => resolveReport(channelId),
+    onConfirm: () => client.reports.resolveFlag(channelId),
   })),
 };

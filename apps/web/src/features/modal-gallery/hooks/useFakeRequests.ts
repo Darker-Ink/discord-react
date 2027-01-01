@@ -3,6 +3,9 @@ import { client } from '@/shared/lib/client';
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'] as const;
 
+/** What the client tells itself after a request. Without an answer there's nothing in it. */
+const IGNORED_EVENTS = ['LOGOUT', 'CHANNEL_CREATE', 'GUILD_MEMBER_UPDATE', 'JOIN_REQUEST_CHANGE'] as const;
+
 const logRequest = async (...request: unknown[]) => {
   console.info('Not sent:', ...request);
 
@@ -19,11 +22,11 @@ export const useFakeRequests = () => {
       rest[method] = (path, options) => logRequest(method.toUpperCase(), path, options?.body);
     }
 
-    const allowLogout = client.intercept('LOGOUT', () => null);
+    const allowEvents = IGNORED_EVENTS.map((name) => client.intercept(name, () => null));
 
     return () => {
       Object.assign(rest, original);
-      allowLogout();
+      allowEvents.forEach((allow) => allow());
     };
   }, []);
 };

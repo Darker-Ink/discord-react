@@ -24,4 +24,9 @@ export const createReportActions = ({ rest }: ActionContext) => ({
   getMenu: <Menu>(name: string, variant?: string) => rest.get<Menu>(Routes.reports.menu(name), { query: { variant } }),
 
   submit: (name: string, body: ReportBody) => rest.post(Routes.reports.root(name), { body: { name, ...body } }),
+
+  /** Members can flag messages for the moderators. Each flag has its own channel. */
+  resolveFlag: (channelId: string) => rest.post(Routes.reports.closeFlag(channelId), { body: {} }),
+
+  reopenFlag: (channelId: string) => rest.put(Routes.reports.reopenFlag(channelId)),
 });

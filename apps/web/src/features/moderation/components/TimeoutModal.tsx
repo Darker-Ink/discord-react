@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Anchor, Stack, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { timeOutMember, timeOutMembers } from '@/features/moderation/lib/actions';
 import { showBulkResult } from '@/features/moderation/lib/bulkToast';
 import { DEFAULT_TIMEOUT, TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, type Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import { TimeoutDurationPicker } from './TimeoutDurationPicker';
 
 interface TimeoutModalProps extends ModalRenderProps {
@@ -23,7 +23,7 @@ export const TimeoutModal = ({ guildId, users, ...props }: TimeoutModalProps) =>
 
   const timeOut = async () => {
     if (users.length === 1) {
-      await timeOutMember(guildId, users[0].id, seconds, reason);
+      await client.moderation.timeOut(guildId, users[0].id, seconds, reason);
       showToast({ text: `${name} Timed Out`, variant: 'success' });
 
       return;
@@ -31,7 +31,7 @@ export const TimeoutModal = ({ guildId, users, ...props }: TimeoutModalProps) =>
 
     const userIds = users.map((user) => user.id);
 
-    await showBulkResult(users.length, timeOutMembers(guildId, userIds, seconds, reason), {
+    await showBulkResult(users.length, client.moderation.timeOutMany(guildId, userIds, seconds, reason), {
       success: 'Timed out',
       failed: 'Timeout failed',
     });

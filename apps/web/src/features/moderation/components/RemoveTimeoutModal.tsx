@@ -1,9 +1,9 @@
 import { Anchor, Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { removeTimeout } from '@/features/moderation/lib/actions';
 import { TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import type { Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import { TimeLeft } from './TimeLeft';
 
 interface RemoveTimeoutModalProps extends ModalRenderProps {
@@ -16,7 +16,7 @@ interface RemoveTimeoutModalProps extends ModalRenderProps {
 
 export const RemoveTimeoutModal = ({ guildId, user, until, ...props }: RemoveTimeoutModalProps) => {
   const remove = async () => {
-    await removeTimeout(guildId, user.id);
+    await client.moderation.timeOut(guildId, user.id, null);
     showToast({ text: 'Timeout Removed', variant: 'success' });
   };
 

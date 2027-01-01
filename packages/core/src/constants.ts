@@ -677,6 +677,8 @@ export const Routes = {
   reports: {
     menu: (name: string) => route`/reporting/menu/${name}`,
     root: (name: string) => route`/reporting/${name}`,
+    closeFlag: (channelId: string) => route`/mod-report/${channelId}/close`,
+    reopenFlag: (channelId: string) => route`/mod-report/${channelId}/reopen`,
   },
 
   unfurl: '/unfurler/embed-urls',

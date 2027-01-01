@@ -2,10 +2,10 @@ import { useState } from 'react';
 import type { APIRole } from 'discord-api-types/v10';
 import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { addMembersToRole } from '@/features/moderation/lib/actions';
 import { MAX_NEW_MEMBERS } from '@/features/moderation/lib/roles';
 import { UserPicker } from '@/shared/components/UserPicker';
 import type { Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 
 interface AddRoleMembersModalProps extends ModalRenderProps {
   guildId: string;
@@ -24,7 +24,7 @@ export const AddRoleMembersModal = ({ guildId, role, members, onSearch, ...props
   const add = () => {
     const userIds = selected.map((user) => user.id);
 
-    return addMembersToRole(guildId, role.id, userIds);
+    return client.moderation.addToRole(guildId, role.id, userIds);
   };
 
   return (

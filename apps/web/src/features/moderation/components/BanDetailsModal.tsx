@@ -1,8 +1,8 @@
 import type { APIBan } from 'discord-api-types/v10';
 import { Modal, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
-import { revokeBan } from '@/features/moderation/lib/actions';
 import { getUserTag, type Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import styles from './BanDetailsModal.module.css';
 
 interface BanDetailsModalProps extends ModalRenderProps {
@@ -15,7 +15,7 @@ interface BanDetailsModalProps extends ModalRenderProps {
 /** Why someone is banned, and a button to undo it. */
 export const BanDetailsModal = ({ guildId, user, reason, canRevoke, ...props }: BanDetailsModalProps) => {
   const { onClose } = props;
-  const { submit, isPending, error } = useSubmit(() => revokeBan(guildId, user.id), onClose);
+  const { submit, isPending, error } = useSubmit(() => client.moderation.unban(guildId, user.id), onClose);
 
   const revokeAction: ModalAction = {
     text: 'Revoke Ban',

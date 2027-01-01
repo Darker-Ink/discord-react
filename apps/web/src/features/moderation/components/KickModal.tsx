@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { kickMember, kickMembers } from '@/features/moderation/lib/actions';
 import { showBulkResult } from '@/features/moderation/lib/bulkToast';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, type Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 
 interface KickModalProps extends ModalRenderProps {
   guildId: string;
@@ -32,12 +32,12 @@ export const KickModal = ({ guildId, users, ...props }: KickModalProps) => {
 
   const kick = () => {
     if (users.length === 1) {
-      return kickMember(guildId, users[0].id, reason);
+      return client.moderation.kick(guildId, users[0].id, reason);
     }
 
     const userIds = users.map((user) => user.id);
 
-    return showBulkResult(users.length, kickMembers(guildId, userIds, reason), {
+    return showBulkResult(users.length, client.moderation.kickMany(guildId, userIds, reason), {
       success: 'Kicked',
       failed: 'Kick failed',
     });
