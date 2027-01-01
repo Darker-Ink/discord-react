@@ -1,0 +1,7 @@
+.badge {
+  background-color: var(--icon-overlay-dark);
+}
+
+.joined {
+  background-color: var(--status-positive);
+}

@@ -36,6 +36,13 @@ export const createCallActions = ({ rest, gateway, dispatcher, stores }: ActionC
 
   dispatcher.subscribe('CALL_DELETE', ({ channel_id: channelId }) => waitingRings.delete(channelId));
 
+  // They changed their mind before there was a call.
+  dispatcher.subscribe('VOICE_CHANNEL_SELECT', ({ channelId }) => {
+    if (channelId === null) {
+      waitingRings.clear();
+    }
+  });
+
   dispatcher.subscribe('LOGOUT', () => {
     openChannelId = null;
     waitingRings.clear();

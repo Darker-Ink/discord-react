@@ -1,10 +1,4 @@
-import {
-  PROVISIONAL_ACCOUNT_FLAG,
-  RelationshipType,
-  type GameRelationship,
-  type Relationship,
-  type User,
-} from '@discord/core';
+import { RelationshipType, type GameRelationship, type Relationship, type User } from '@discord/core';
 import { getDisplayName } from '@/shared/lib/names';
 
 /** Someone in the lists of the friends page. */
@@ -50,9 +44,4 @@ export const comparePeople = (a: Person, b: Person) => {
 /** The game they're from, or the one their friend request was sent from. */
 export const getApplicationId = ({ relationship, game }: Person) => {
   return game?.application_id ?? relationship?.origin_application_id ?? null;
-};
-
-/** They only have an account for a game, without a username or calls. */
-export const isProvisional = ({ flags = 0, public_flags: publicFlags = 0 }: User) => {
-  return ((flags | publicFlags) & PROVISIONAL_ACCOUNT_FLAG) !== 0;
 };

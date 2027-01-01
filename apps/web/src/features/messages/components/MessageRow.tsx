@@ -21,6 +21,7 @@ import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
 import { UserMenu } from '@/features/user-menu';
+import { useJoinCall } from '@/features/direct-calls';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { client } from '@/shared/lib/client';
 import { AddReactionButton } from './AddReactionButton';
@@ -91,13 +92,16 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
 
   const onKeyDown = useMessageKeys(message);
 
+  const onJoinCall = useJoinCall(message);
+
   const actions = useMemo(
     (): Partial<MessageActions> => ({
+      onJoinCall,
       onDismissMessage: () => client.messages.discard(message),
       onWave: ({ id: stickerId }) => client.messages.greet(channelId, stickerId, message),
       onPollVote: (_shown, answerIds) => client.messages.vote(message, answerIds),
     }),
-    [channelId, message],
+    [channelId, message, onJoinCall],
   );
 
   return (

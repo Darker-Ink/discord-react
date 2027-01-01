@@ -1,4 +1,4 @@
-import { getDisplayName, type Channel, type NamedUser } from '@discord/core';
+import { getDisplayName, PROVISIONAL_ACCOUNT_FLAG, type Channel, type NamedUser, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { APIResolvedUser } from 'discord-mana';
 import { client } from './client';
@@ -27,4 +27,9 @@ const getLonelyGroupName = () => {
 /** `users` are the other people in the DM. */
 export const getPrivateChannelName = ({ name }: Pick<Channel, 'name'>, users: (NamedUser | undefined)[]) => {
   return name || getDisplayNames(users) || getLonelyGroupName();
+};
+
+/** They only have an account for a game, without a username or calls. */
+export const isProvisional = ({ flags = 0, public_flags: publicFlags = 0 }: User) => {
+  return ((flags | publicFlags) & PROVISIONAL_ACCOUNT_FLAG) !== 0;
 };

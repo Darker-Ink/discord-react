@@ -1,9 +1,11 @@
 import { ChannelType, type Channel, type User } from '@discord/core';
 import { BlobMask, getDefaultAvatarURL, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
+import { useCallLabel, useCallState } from '@/features/direct-calls';
 import { useHover } from '@/features/guild-list/hooks/useHover';
 import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
 import { getPrivateChannelLabel } from '@/features/guild-list/lib/labels';
+import { getCallBadge } from '@/features/guild-list/lib/callBadge';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';
 import { PrivateChannelMenu } from '@/features/user-menu';
@@ -31,7 +33,7 @@ interface PrivateChannelItemProps {
   isSelected: boolean;
 }
 
-/** A DM with unread messages. */
+/** A DM with unread messages, or the one whose call the user is in. */
 export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemProps) => {
   const users = useRecipients(channel);
   const messageCount = useClientStore('readStates', ({ readStates }) => readStates.get(channel.id)?.mentionCount ?? 0);
@@ -42,6 +44,8 @@ export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemPr
     <PrivateChannelMenu channelId={channel.id} {...props} />
   ));
 
+  const call = useCallState(channel.id);
+  const callLabel = useCallLabel(channel.id);
   const name = getPrivateChannelName(channel, users);
   const icon = getIcon(channel, users);
 
@@ -49,20 +53,24 @@ export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemPr
     <div className={styles.channel}>
       <ListItem
         id={channel.id}
-        isUnread
+        isUnread={messageCount > 0}
         isSelected={isSelected}
         isHovered={isHovered}
         mentionCount={messageCount}
         tooltip={name}
       >
-        <BlobMask rounded {...getMentionBadge(messageCount)}>
+        <BlobMask
+          rounded
+          {...getCallBadge(call.isActive || call.isJoined ? { ...call, hasVideo: call.mode === 'video' } : null)}
+          {...getMentionBadge(messageCount)}
+        >
           <NavItem
             {...hoverProps}
             {...focusProps}
             tag={Link}
             role="link"
             href={getChannelPath(null, channel.id)}
-            aria-label={getPrivateChannelLabel(name, messageCount)}
+            aria-label={[getPrivateChannelLabel(name, messageCount), callLabel].filter(Boolean).join(', ')}
             aria-current={isSelected ? 'page' : undefined}
             icon={icon}
             backgroundStyle="on-hover"

@@ -1,7 +1,7 @@
 import { ChannelType, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { GroupPlusIcon, HeaderBar, PhoneCallIcon, VideoIcon } from 'discord-mana';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { GroupPlusIcon, HeaderBar } from 'discord-mana';
+import { CallButtons } from '@/features/direct-calls';
 import { openAddPeople } from '@/features/dms';
 import { PinsButton } from '@/features/pins';
 import { MembersButton } from './MembersButton';
@@ -13,8 +13,7 @@ export const PrivateToolbar = ({ channel }: { channel: Channel }) => {
 
   return (
     <>
-      <HeaderBar.Icon icon={PhoneCallIcon} tooltip={intl.string(t.START_VOICE_CALL)} onClick={notBuiltYet} />
-      <HeaderBar.Icon icon={VideoIcon} tooltip={intl.string(t.START_VIDEO_CALL)} onClick={notBuiltYet} />
+      <CallButtons channel={channel} />
       <PinsButton channelId={channel.id} />
 
       <HeaderBar.Icon

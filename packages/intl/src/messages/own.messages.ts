@@ -8,6 +8,10 @@ export default defineMessages({
   BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
   RESIZE_SIDEBAR: 'Resize Sidebar',
 
+  // Discord's own, which the translations don't have.
+  CALL_UNAVAILABLE: 'Call Unavailable',
+  INCOMING_CALL_ELLIPSIS: 'Incoming Call...',
+
   // Our own settings.
   CLIENT_SETTING_ASK_BEFORE_LEAVING: 'Ask before opening links to websites I don’t trust yet',
   CLIENT_SETTING_AVATAR_DECORATIONS_DESCRIPTION: "Show the decorations around people's avatars.",

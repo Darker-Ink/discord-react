@@ -1,10 +1,12 @@
 import { ChannelType, isBlocked, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
+import { askToCallUser } from '@/features/direct-calls';
 import { useNote, openFullProfile } from '@/features/user-profile';
 import { openConversation } from '@/features/dms';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { isProvisional } from '@/shared/lib/names';
 
 const getNoteLabel = (note: string | undefined) => {
   if (note === undefined) {
@@ -20,11 +22,13 @@ export const usePersonItems = (user: User, guildId: string | null) => {
   const isUserBlocked = useClientStore('relationships', (state) => isBlocked(state, user.id));
   const note = useNote(user.id);
 
-  const hasConversation = useClientStore('channels', ({ channels }) => {
-    return Object.values(channels).some(
+  const conversationId = useClientStore('channels', ({ channels }) => {
+    return Object.values(channels).find(
       ({ type, recipient_ids: ids }) => type === ChannelType.DM && ids?.[0] === user.id,
-    );
+    )?.id;
   });
+
+  const isInCall = useClientStore('ownVoice', ({ channelId }) => channelId !== null && channelId === conversationId);
 
   return {
     profile: (
@@ -39,9 +43,13 @@ export const usePersonItems = (user: User, guildId: string | null) => {
       />
     ),
 
-    // Calls don't exist yet. Discord only offers them where there's a DM already.
-    call: !isSelf && !user.bot && hasConversation && (
-      <MenuItem id="call" label={intl.string(t.START_A_CALL)} disabled={isUserBlocked} />
+    call: !isSelf && !user.bot && !isProvisional(user) && !isInCall && (
+      <MenuItem
+        id="call"
+        label={intl.string(t.START_A_CALL)}
+        disabled={isUserBlocked}
+        action={() => askToCallUser(user.id)}
+      />
     ),
 
     note: !isSelf && (

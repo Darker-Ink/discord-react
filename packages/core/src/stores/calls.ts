@@ -11,8 +11,14 @@ export interface Call {
 
   region: string | null;
 
+  /** Someone moved the call there. Before that, Discord chose it. */
+  isRegionChosen: boolean;
+
   /** Ids of people whose client is ringing. */
   ringing: string[];
+
+  /** Who called each of them, by the id of the one who's called. */
+  callers: Record<string, string>;
 
   /** The call's server is down. */
   isUnavailable: boolean;
@@ -27,17 +33,27 @@ const toCall = ({
   channel_id: channelId,
   message_id: messageId,
   region,
-  ongoing_rings: ringing,
+  ongoing_rings: callers = {},
 }: CallPayload): Call => ({
   channelId,
   messageId,
   region: region ?? null,
-  ringing: ringing ?? [],
+  isRegionChosen: false,
+  ringing: Object.keys(callers),
+  callers,
   isUnavailable: false,
 });
 
 const setCall = ({ calls }: CallsState, payload: CallPayload) => {
   return { calls: { ...calls, [payload.channel_id]: toCall(payload) } };
+};
+
+const updateCall = (state: CallsState, payload: CallPayload) => {
+  const known = state.calls[payload.channel_id];
+  const call = toCall(payload);
+  const isRegionChosen = known !== undefined && (known.isRegionChosen || known.region !== call.region);
+
+  return { calls: { ...state.calls, [call.channelId]: { ...call, isRegionChosen } } };
 };
 
 export const createCallsStore = createEventStore<CallsState>({
@@ -47,7 +63,7 @@ export const createCallsStore = createEventStore<CallsState>({
     READY: () => ({ calls: {} }),
 
     CALL_CREATE: setCall,
-    CALL_UPDATE: setCall,
+    CALL_UPDATE: updateCall,
 
     CALL_DELETE: ({ calls }, { channel_id: id, unavailable: isUnavailable }) => ({
       calls: isUnavailable ? updateKey(calls, id, (call) => ({ ...call, isUnavailable })) : omit(calls, id),

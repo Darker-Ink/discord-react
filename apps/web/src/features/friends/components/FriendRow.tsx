@@ -1,10 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import { ChatIcon, getPresenceStatus, MoreVerticalIcon } from 'discord-mana';
 import { openConversation } from '@/features/dms';
-import { isProvisional, type Person } from '@/features/friends/lib/people';
+import { type Person } from '@/features/friends/lib/people';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { usePresence } from '@/shared/hooks/usePresence';
-import { getDisplayName } from '@/shared/lib/names';
+import { getDisplayName, isProvisional } from '@/shared/lib/names';
 import { FriendMenu } from './FriendMenu';
 import styles from './FriendRow.module.css';
 import { PersonAction } from './PersonAction';

@@ -25,6 +25,7 @@ import { createGuildsStore } from './guilds';
 import { createExpressionsStore } from './expressions';
 import { createGuildProfilesStore } from './guildProfiles';
 import { createGuildTemplatesStore } from './guildTemplates';
+import { createIncomingCallsStore } from './incomingCalls';
 import { createInteractionsStore } from './interactions';
 import { createInvitesStore } from './invites';
 import { createJoinRequestsStore } from './joinRequests';
@@ -201,6 +202,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     guildList: createGuildListStore(independent),
     guildUnreads: createGuildUnreadsStore({ ...independent, readStates, featureReadStates }, readers),
     voiceParticipants,
+    incomingCalls: createIncomingCallsStore({ ...independent, ownPresence }),
     callParticipants: createCallParticipantsStore({ ...independent, voiceParticipants }),
     expressions: createExpressionsStore(independent),
 

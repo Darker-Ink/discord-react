@@ -1,9 +1,9 @@
 import { intl, t } from '@discord/i18n';
 import type { APIApplication } from 'discord-api-types/v10';
 import { Text, UnknownGameIcon } from 'discord-mana';
-import { isIncoming, isProvisional, type Person } from '@/features/friends/lib/people';
+import { isIncoming, type Person } from '@/features/friends/lib/people';
 import { getImageURL } from '@/shared/lib/cdn';
-import { getUserTag } from '@/shared/lib/names';
+import { getUserTag, isProvisional } from '@/shared/lib/names';
 import styles from './RequestDetails.module.css';
 import { RequestNote } from './RequestNote';
 

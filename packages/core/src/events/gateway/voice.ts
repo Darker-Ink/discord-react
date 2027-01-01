@@ -9,8 +9,8 @@ export interface CallPayload {
 
   region?: string | null;
 
-  /** Ids of people whose phone is ringing. */
-  ongoing_rings?: string[];
+  /** Who's being called, and by whom. Both are ids. */
+  ongoing_rings?: Record<string, string>;
 }
 
 /** An emoji or a sound that someone sent in a voice channel. */

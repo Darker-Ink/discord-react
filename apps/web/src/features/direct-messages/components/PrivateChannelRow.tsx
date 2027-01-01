@@ -5,6 +5,7 @@ import { Clickable, textVariantClassNames, XSmallIcon } from 'discord-mana';
 import type { ReactNode, Ref } from 'react';
 import { ListRow } from '@/shared/components/ListRow';
 import type { RowState } from '@/features/direct-messages/lib/rowLabels';
+import { useCallLabel } from '@/features/direct-calls';
 import { leaveConversation } from '@/features/dms';
 import { PrivateChannelMenu } from '@/features/user-menu';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -66,6 +67,7 @@ export const PrivateChannelRow = ({
 
   const isChannelItselfMuted = isChannelMuted(channel, useGuildSettings(DIRECT_MESSAGES));
   const isMuted = isChannelItselfMuted || isDimmed;
+  const callLabel = useCallLabel(channel.id);
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <PrivateChannelMenu channelId={channel.id} onClose={onClose} />
@@ -78,7 +80,7 @@ export const PrivateChannelRow = ({
       <ListRow
         className={clsx(styles.row, isUnread && !isMuted && styles.unread, isMuted && !isActive && styles.muted)}
         href={getChannelPath(null, channel.id)}
-        label={getLabel({ isUnread, isMuted: isChannelItselfMuted })}
+        label={getLabel({ isUnread, isMuted: isChannelItselfMuted, callLabel })}
         height={height}
         isSelected={isActive}
         isUnread={isUnread}
