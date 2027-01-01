@@ -1,4 +1,4 @@
-import { getLastReadId, isNewer, type Channel, type History } from '@discord-react/core';
+import { getLastReadId, isNewer, MessageFlags, type Channel, type History } from '@discord-react/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuild } from '@/shared/hooks/useEntities';
@@ -28,8 +28,10 @@ export const useUnreadCount = (
       return null;
     }
 
-    const unread = messages.filter(({ id, author, sendState }) => {
-      return !sendState && author.id !== viewerId && isNewer(id, lastReadId);
+    const unread = messages.filter(({ id, author, sendState, flags = 0 }) => {
+      const isLocal = sendState !== undefined || (flags & MessageFlags.Ephemeral) !== 0;
+
+      return !isLocal && author.id !== viewerId && isNewer(id, lastReadId);
     });
 
     const startsEarlier = hasMoreBefore && isNewer(messages.at(0)?.id, lastReadId);

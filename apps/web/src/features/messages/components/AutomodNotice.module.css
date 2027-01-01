@@ -1,7 +1,15 @@
+.reverted {
+  font-size: 0.625rem;
+  line-height: 1;
+  color: var(--text-muted);
+  user-select: none;
+}
+
 .reason {
   display: flex;
   gap: 4px;
   align-items: center;
+  min-height: 22px;
   margin-top: 8px;
 }
 

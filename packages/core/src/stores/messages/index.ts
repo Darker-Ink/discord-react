@@ -190,7 +190,9 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
       },
 
       MESSAGE_CREATE_LOCAL: (state, message) => {
-        return updateHistory(state, message.channel_id, (history) => addNew(addEphemeral(history, message), message));
+        return updateHistory(state, message.channel_id, (history) =>
+          addUnsent(addEphemeral(history, message), message),
+        );
       },
 
       MESSAGE_SEND_START: (state, message) => {

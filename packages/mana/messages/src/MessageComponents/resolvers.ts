@@ -14,6 +14,8 @@ import type { APIDisplayNameStyles } from '../DisplayNameStyles/displayNameStyle
 // `resolved` data is used as a fallback) so selects, mentions and headers can show names, avatars and colors.
 
 export interface APIResolvedUser {
+  /** `1 << 16` is set for apps that Discord verified. */
+  public_flags?: number;
   id: string;
   username: string;
   global_name?: string | null;

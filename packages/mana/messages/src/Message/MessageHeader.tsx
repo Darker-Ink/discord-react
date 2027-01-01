@@ -42,6 +42,9 @@ import { MessageFlags, USER_MESSAGE_TYPES, type APIMessage } from './types';
 import styles from './Message.module.css';
 import silentStyles from './SilentMessage.module.css';
 
+/** Apps that Discord verified. */
+const VERIFIED_BOT_FLAG = 1 << 16;
+
 export const getMessageUsernameId = (message: Pick<APIMessage, 'id'>) => `message-username-${message.id}`;
 export const getMessageTimestampId = (message: Pick<APIMessage, 'id'>) => `message-timestamp-${message.id}`;
 export const getMessageContentId = (message: Pick<APIMessage, 'id'>) => `message-content-${message.id}`;
@@ -280,6 +283,7 @@ export const MessageHeader = memo(
         <BotTag
           className={clsx(compact ? styles.botTagCompact : styles.botTagCozy, styles.botTag)}
           type={tagType}
+          verified={((message.author.public_flags ?? 0) & VERIFIED_BOT_FLAG) !== 0}
           useRemSizes
         />
       ) : null;

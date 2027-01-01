@@ -31,7 +31,9 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
   const dismiss = () => (isEdit ? client.messages.dismissBlocked(message) : client.messages.discard(message));
 
   return (
-    <div className={styles.notice}>
+    <>
+      {isEdit && <span className={styles.reverted}> (reverted)</span>}
+
       <div className={styles.reason}>
         <ShieldIcon size="xs" color="currentColor" className={styles.shield} />
 
@@ -48,6 +50,6 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
           • <Anchor href={HELP}>Learn more</Anchor>
         </Text>
       </div>
-    </div>
+    </>
   );
 };
