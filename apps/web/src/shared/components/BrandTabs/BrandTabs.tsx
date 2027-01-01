@@ -1,11 +1,12 @@
 import { clsx } from 'clsx';
 import { Clickable } from 'discord-mana';
+import type { ReactNode } from 'react';
 import { moveTabFocus } from '@/shared/lib/moveTabFocus';
 import styles from './BrandTabs.module.css';
 
 interface BrandTab<Id> {
   id: Id;
-  label: string;
+  label: ReactNode;
 
   /** When screen readers should hear something else. */
   'aria-label'?: string;

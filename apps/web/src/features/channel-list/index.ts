@@ -1,3 +1,4 @@
+export { CategoryMenu } from './components/CategoryMenu';
 export { ChannelList } from './components/ChannelList';
 export { ChannelMenu } from './components/ChannelMenu';
 export { ChannelNotificationMenu, ThreadNotificationMenu } from './components/NotificationMenus';

@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktivt innlegg} other {# aktive innlegg}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktiv for {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Du må avfølge denne kategorien for å kunne legge til eller fjerne bestemte kanaler.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Søk etter kanaler",
+  "CHANNEL_BROWSER_SELECT_ALL": "Følg kategorien",
+  "CHANNEL_BROWSER_VIEW": "Vis",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Du fikk {count, plural, =1 {kanalen $[{channel1}](itemHook).} =2 { kanalene$[{channel1}](itemHook) og $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) og {extraCount, plural, one {# annen kanal} other {# andre kanaler}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Du fikk {channelCount, plural, =1 {$[{channel1}](itemHook) kanalen} =2 {$[{channel1}](itemHook) og kanalene $[{channel2}](itemHook) } other {$[{channel1}](itemHook), $[{channel2}](itemHook) og {extraChannelCount, plural, one {# annen kanal} other {# andre kanaler}}}} og {roleCount, plural, =1 {rollen $[{role1}](itemHook).} =2 {rollene $[{role1}](itemHook) og $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) og {extraRoleCount, plural, one {# annen rolle} other {# andre roller}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Du fikk {count, plural, =1 {rollen $[{role1}](itemHook).} =2 {rollene $[{role1}](itemHook) og $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) og {extraCount, plural, one {# annen rolle} other {# andre roller}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Du kan legge til eller fjerne kanaler i [Se gjennom kanaler]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Det finnes ingen tilpassingsmuligheter.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Profilen din",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Slik kommer andre til å se deg!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Velg alle aktuelle.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Nytt alternativ} other {Nye alternativ}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Svar på spørsmål for å få tilgang til flere kanaler og roller.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "Tilpasningsspørsmål",
+  "OPT_IN_GUILD_NOTICE_CTA": "Tilpass"
+}

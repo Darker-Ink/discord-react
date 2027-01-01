@@ -1,7 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { createMute } from '@core/actions/createMute';
 import { ChannelOverrideFlags, GuildSettingsFlags, Routes, SECOND } from '@core/constants';
-import { getOverride } from '@core/unreads';
+import { getOverride, isOptInEnabled } from '@core/unreads';
 import { createSettingsSaver, type OverrideChange, type SettingsChange } from './createSettingsSaver';
 
 export type { OverrideChange, SettingsChange } from './createSettingsSaver';
@@ -37,7 +37,7 @@ export const createGuildSettingsActions = (context: ActionContext) => {
     guildId: string,
     channelIds: string[],
     { removed = 0, added = 0 }: { removed?: number; added?: number },
-    delay?: number,
+    { own = {}, delay }: { own?: SettingsChange; delay?: number } = {},
   ) => {
     const settings = getSettings(guildId);
 
@@ -45,7 +45,7 @@ export const createGuildSettingsActions = (context: ActionContext) => {
       channelIds.map((id) => [id, { flags: replaceFlags(getOverride(settings, id)?.flags, removed, added) }]),
     );
 
-    return save(guildId, { overrides }, delay).catch(() => undefined);
+    return save(guildId, { own, overrides }, delay).catch(() => undefined);
   };
 
   const replaceGuildFlags = (guildId: string, removed: number, added: number) => {
@@ -103,13 +103,16 @@ export const createGuildSettingsActions = (context: ActionContext) => {
       return replaceGuildFlags(guildId, OptInChannelsOff | OptInChannelsOn, shown ? OptInChannelsOff : OptInChannelsOn);
     },
 
-    /** Picks channels or whole categories in "Channels & Roles". */
+    /** Picks channels or whole categories in "Channels & Roles". From then on only the picked ones show. */
     setChannelsPicked: (guildId: string, channelIds: string[], isPicked: boolean) => {
+      const { OptInChannelsOff, OptInChannelsOn } = GuildSettingsFlags;
+      const flags = replaceFlags(getSettings(guildId)?.flags, OptInChannelsOff, OptInChannelsOn);
+
       return replaceChannelFlags(
         guildId,
         channelIds,
         isPicked ? { added: OptInEnabled } : { removed: OptInEnabled | Favorited },
-        OPT_IN_DELAY,
+        isOptInEnabled(getSettings(guildId)) ? { delay: OPT_IN_DELAY } : { own: { flags } },
       );
     },
 

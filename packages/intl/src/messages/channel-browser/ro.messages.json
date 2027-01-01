@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# postare activă} other {# postări active}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Activ acum {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Trebuie să anulezi urmărirea acestei categorii pentru a adăuga sau a elimina canale specifice.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Caută canale",
+  "CHANNEL_BROWSER_SELECT_ALL": "Urmărește categoria",
+  "CHANNEL_BROWSER_VIEW": "Vizualizează",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Ai primit {count, plural, =1 {canalul $[{channel1}](itemHook) .} =2 {canalele $[{channel1}](itemHook) și $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) și încă {extraCount, plural, one {# canal} other {# canale}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Ai primit {channelCount, plural, =1 {canalul $[{channel1}](itemHook)} =2 {canalele $[{channel1}](itemHook) și $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) și încă {extraChannelCount, plural, one {# canal} other {# canale}}}}, precum și {roleCount, plural, =1 {rolul $[{role1}](itemHook).} =2 {rolurile $[{role1}](itemHook) și $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) și încă {extraRoleCount, plural, one {# rol} other {# roluri}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Ai primit {count, plural, =1 {rolul $[{role1}](itemHook).} =2 {rolurile $[{role1}](itemHook) și $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) și încă {extraCount, plural, one {# rol} other {# roluri}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Poți adăuga și elimina canale din [Răsfoiește canale]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Nu există încă opțiuni de personalizare.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Profilul meu",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Așa te vor vedea ceilalți!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Alege toate variantele aplicabile.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Opțiune nouă} other {Opțiuni noi}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Răspunde la întrebări pentru a obține acces la mai multe canale și roluri.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Întrebare de personalizare} other {Întrebări de personalizare}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Personalizează"
+}

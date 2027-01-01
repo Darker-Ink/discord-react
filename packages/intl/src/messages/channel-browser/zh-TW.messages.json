@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, number} 則進行中貼文",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "{timeAgo} 活躍",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "您必需取消追蹤此類別，才能新增或移除特定頻道。",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "搜尋頻道",
+  "CHANNEL_BROWSER_SELECT_ALL": "追蹤類別",
+  "CHANNEL_BROWSER_VIEW": "檢視",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "您已收到 {count, plural, =1 {$[{channel1}](itemHook) 頻道。} =2 {$[{channel1}](itemHook) 與 $[{channel2}](itemHook) 頻道。} other {$[{channel1}](itemHook)、$[{channel2}](itemHook) 與 {extraCount, plural, =1 {另外 1 個頻道} other {另外 # 個頻道}}。}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "您已收到 {channelCount, plural, =1 {$[{channel1}](itemHook) 頻道} =2 {$[{channel1}](itemHook) 與 $[{channel2}](itemHook) 頻道} other {$[{channel1}](itemHook)、$[{channel2}](itemHook)，以及 {extraChannelCount, plural, =1 {另外 1 個頻道} other {另外 # 個頻道}}}}，以及 {roleCount, plural, =1 {$[{role1}](itemHook) 身分組。} =2 {$[{role1}](itemHook) 與 $[{role2}](itemHook) 身分組。} other {$[{role1}](itemHook)、$[{role2}](itemHook) 與 {extraRoleCount, plural, =1 {另外 1 個身分組} other {另外 # 個身分組}}。}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "您已收到 {count, plural, =1 {$[{role1}](itemHook) 身分組。} =2 {$[{role1}](itemHook) 與 $[{role2}](itemHook) 身分組。} other {$[{role1}](itemHook)、$[{role2}](itemHook) 與 {extraCount, plural, =1 {另外 1 個身分組} other {另外 # 個身分組}}。}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "您可以將頻道新增至 [瀏覽頻道]({onBrowseChannels})，以及將頻道從中移除。",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "目前尚無自訂選項。",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "我的個人資料",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "這就是您在別人眼中的樣子！",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "選擇所有適用的項目。",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "新選項",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "回答問題以存取更多頻道和身分組。",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "個自訂問題",
+  "OPT_IN_GUILD_NOTICE_CTA": "自訂"
+}

@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, number} 个活跃帖子",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "活跃于 {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "您必须取消对此类别的关注才能添加或删除特定频道。",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "搜索频道",
+  "CHANNEL_BROWSER_SELECT_ALL": "关注类别",
+  "CHANNEL_BROWSER_VIEW": "查看",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "您获得了 {count, plural, =1 { $[{channel1}](itemHook) 频道。} =2 { $[{channel1}](itemHook) 和 $[{channel2}](itemHook) 频道。} other {$[{channel1}](itemHook)、$[{channel2}](itemHook) 和 {extraCount, number} 个其他频道。}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "你收到了 {channelCount, plural, =1 {$[{channel1}](itemHook) 频道} =2 {$[{channel1}](itemHook) 和 $[{channel2}](itemHook) 频道} other {$[{channel1}](itemHook), $[{channel2}](itemHook), 和 {extraChannelCount, number} 个其他频道}}, and {roleCount, plural, =1 {$[{role1}](itemHook) 的身份组。} =2 {$[{role1}](itemHook) 和 $[{role2}](itemHook) 的身分组。} other {$[{role1}](itemHook), $[{role2}](itemHook), 和 {extraRoleCount, number} 个其他身份组。}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "您获得了 {count, plural, =1 {$[{role1}](itemHook) 身份组。} =2 {$[{role1}](itemHook) 和 $[{role2}](itemHook) 身份组。} other {$[{role1}](itemHook)、$[{role2}](itemHook) 和 {extraCount, number} 个其他身份组。}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "你可以在[浏览频道]({onBrowseChannels})中添加和删除频道。",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "目前还没有自定义选项。",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "个人资料",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "在别人眼中的您！",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "选择所有合适的。",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "个新选项",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "回答问题，访问更多频道和身份组。",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "个自定义问题",
+  "OPT_IN_GUILD_NOTICE_CTA": "自定义"
+}

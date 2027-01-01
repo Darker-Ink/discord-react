@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, number} aktív bejegyzés",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktív ekkor: {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Bizonyos csatornák hozzáadásához vagy eltávolításához vissza kell vonnod a kategória követését.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Csatornák keresése",
+  "CHANNEL_BROWSER_SELECT_ALL": "Kategória követése",
+  "CHANNEL_BROWSER_VIEW": "Nézet",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Hozzáférést kaptál {count, plural, =1 {a(z) $[{channel1}](itemHook) csatornához.} =2 {a(z) $[{channel1}](itemHook) és a(z) $[{channel2}](itemHook) csatornához.} other {$[{channel1}](itemHook), $[{channel2}](itemHook), és {extraCount, number} további csatornához.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "A következőket kaptad meg: {channelCount, plural, =1 {the $[{channel1}](itemHook) channel} =2 {the $[{channel1}](itemHook) és $[{channel2}](itemHook) csatorna} other {$[{channel1}](itemHook), $[{channel2}](itemHook), és {extraChannelCount, number} további csatorna}}, és {roleCount, plural, =1 {the $[{role1}](itemHook) role.} =2 {the $[{role1}](itemHook) és $[{role2}](itemHook) rang.} other {$[{role1}](itemHook), $[{role2}](itemHook), és {extraRoleCount, plural, one {# other role} other {# további rang}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Megkaptad {count, plural, =1 {a(z) $[{role1}](itemHook) rangot.} =2 {a(z) $[{role1}](itemHook) és a(z) $[{role2}](itemHook) rangot.} other {$[{role1}](itemHook), $[{role2}](itemHook), és {extraCount, number} további rangot.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Hozzáadhatsz és eltávolíthatsz csatornákat a [Csatornák böngészéséhez]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Még nincsenek személyre szabási beállítások.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Saját profil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Mások így fognak látni téged!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Válaszd ki az összes megfelelő lehetőséget.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "új lehetőség",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Ha megválaszolsz néhány kérdést, több csatornához és ranghoz férhetsz hozzá.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "személyre szabási kérdés",
+  "OPT_IN_GUILD_NOTICE_CTA": "Személyre szabás"
+}

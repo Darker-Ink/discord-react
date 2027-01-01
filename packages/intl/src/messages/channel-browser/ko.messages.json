@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "활성 포스트 {count, number}개",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "{timeAgo} 활동",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "특정 채널을 추가하거나 제거하려면 이 카테고리를 팔로우 취소하세요.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "채널 검색",
+  "CHANNEL_BROWSER_SELECT_ALL": "카테고리 팔로우",
+  "CHANNEL_BROWSER_VIEW": "보기",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "{count, plural, =1 {$[{channel1}](itemHook)채널} =2 {$[{channel1}](itemHook), $[{channel2}](itemHook) 채널} other {$[{channel1}](itemHook), $[{channel2}](itemHook), {extraCount, plural, =1 {그 외 1개 채널} other {그 외 #개 채널}}을 지정받았어요.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "{channelCount, plural, =1 {$[{channel1}](itemHook) 채널} =2 {$[{channel1}](itemHook), $[{channel2}](itemHook) 채널} other {$[{channel1}](itemHook), $[{channel2}](itemHook), {extraChannelCount, plural, =1 {그 외 1개 채널} other {그 외 #개 채널}}}}, {roleCount, plural, =1 {$[{role1}](itemHook) 역할} =2 {$[{role1}](itemHook), $[{role2}](itemHook) 역할} other {$[{role1}](itemHook), $[{role2}](itemHook), {extraRoleCount, plural, =1 {그 외 1개 역할} other {그 외 #개 역할}}을 지정받았어요.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "{count, plural, =1 {$[{role1}](itemHook) 역할} =2 {$[{role1}](itemHook) 및 $[{role2}](itemHook) 역할 } other {$[{role1}](itemHook) 및 $[{role2}](itemHook), 그 외 {extraCount, number}개 역할을 지정받았어요.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "[채널 훑어보기]({onBrowseChannels})에서 채널을 추가하거나 제거할 수 있어요.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "아직 사용자 지정 옵션이 없어요.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "나의 프로필",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "다른 사람에게 이렇게 표시돼요!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "해당하는 것을 전부 선택하세요.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "새 옵션",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "질문에 답변하여 더 많은 채널과 역할에 액세스하세요.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "맞춤형 설정 질문",
+  "OPT_IN_GUILD_NOTICE_CTA": "사용자 지정"
+}

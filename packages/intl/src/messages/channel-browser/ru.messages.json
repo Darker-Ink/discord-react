@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# активная публикация} few {# активные публикации} other { новых публикаций}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Последняя активность {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Вы должны отменить подписку на эту категорию, чтобы добавлять или удалять отдельные каналы.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Поиск каналов",
+  "CHANNEL_BROWSER_SELECT_ALL": "Подписаться на категорию",
+  "CHANNEL_BROWSER_VIEW": "Просмотр",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Вы получили {count, plural, =1 {канал $[{channel1}](itemHook).} =2 {каналы $[{channel1}](itemHook) и $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) и ещё {extraCount, plural, one {# канал} few {# канала} other {# каналов}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Вы получили {channelCount, plural, =1 {канал$[{channel1}](itemHook)} =2 {каналы $[{channel1}](itemHook), $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook), {extraChannelCount, number}}}, и {roleCount, plural, =1 {роль $[{role1}](itemHook).} =2 {роли $[{role1}](itemHook), $[{role2}](itemHook).} other {роли$[{role1}](itemHook), $[{role2}](itemHook) и {extraRoleCount, plural, one {ещё 1} other {ещё #}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Вы получили {count, plural, =1 {роль $[{role1}](itemHook).} =2 {роли $[{role1}](itemHook) и $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) и ещё {extraCount, plural, one {# роль} few {# роли} other {# ролей}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "С помощью функции [просмотра каналов]({onBrowseChannels}) вы можете добавлять и удалять каналы.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Варианты настройки пока отсутствуют.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Мой профиль",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Так будут видеть вас остальные участники.",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Выберите все подходящие варианты.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Новый вариант} other {Новые варианты}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Ответьте на вопросы, чтобы получить доступ к дополнительным каналам и ролям.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Вопрос для персонализации} other {Вопросы для персонализации}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Настроить"
+}

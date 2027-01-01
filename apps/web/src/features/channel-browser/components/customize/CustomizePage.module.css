@@ -1,0 +1,40 @@
+.scroller {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-16);
+  padding: var(--space-32) var(--space-32) 0;
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+  padding-inline-end: var(--space-16);
+}
+
+/* Keeps the last question away from the end. */
+.page::after {
+  flex-shrink: 0;
+  height: 4px;
+  content: '';
+}
+
+.separator {
+  min-height: 1px;
+  margin-block: var(--space-16);
+  background: var(--border-subtle);
+}
+
+.none {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.noneTitle {
+  margin-block-end: var(--space-4);
+}

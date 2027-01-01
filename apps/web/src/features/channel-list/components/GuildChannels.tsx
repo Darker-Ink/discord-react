@@ -137,7 +137,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
             key={id}
             {...item}
             height={height}
-            isSelected={item.page !== undefined && item.page === channelId}
+            isSelected={channelId !== null && item.pages?.includes(channelId) === true}
           />
         );
 

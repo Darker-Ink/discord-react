@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# एक्टिव पोस्ट} other {# कई एक्टिव पोस्ट}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "{timeAgo} से एक्टिव",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "खास चैनल को जोड़ने या हटाने के लिए आपको इस कैटेगरी को अनफ़ॉलो करना होगा.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "चैनल सर्च करें",
+  "CHANNEL_BROWSER_SELECT_ALL": "कैटेगरी को फ़ॉलो करें",
+  "CHANNEL_BROWSER_VIEW": "देखें",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "आपको {count, plural, =1 {$[{channel1}](itemHook) चैनल मिल गया है} =2 {$[{channel1}](itemHook) और $[{channel2}](itemHook) चैनल मिल गए हैं} other {$[{channel1}](itemHook), $[{channel2}](itemHook) और {extraCount, plural, one {# अन्य चैनल} other {# अन्य चैनल मिल गए हैं}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "आपको {channelCount, plural, =1 {$[{channel1}](itemHook) चैनल मिला है} =2 {$[{channel1}](itemHook) और $[{channel2}](itemHook) चैनल मिले हैं} other {$[{channel1}](itemHook), $[{channel2}](itemHook) और {extraChannelCount, plural, one {# और चैनल मिला है} other {# और चैनल मिले हैं}}}} और {roleCount, plural, =1 {$[{role1}](itemHook) रोल मिला है} =2 {$[{role1}](itemHook) और $[{role2}](itemHook) रोल मिले हैं} other {$[{role1}](itemHook), $[{role2}](itemHook) और {extraRoleCount, plural, one {# और रोल मिला है} other {# और रोल मिले हैं}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "आपको {count, plural, =1 {$[{role1}](itemHook) रोल मिल गया है} =2 {$[{role1}](itemHook) और $[{role2}](itemHook) रोल्स मिल गए हैं} other {$[{role1}](itemHook), $[{role2}](itemHook) और {extraCount, plural, one {# अन्य रोल} other {# अन्य रोल्स मिल गए हैं}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "आप [चैनल ब्राउज़ करें]({onBrowseChannels}) में चैनल जोड़ या हटा सकते हैं.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "फ़िलहाल कस्टमाइज़ेशन के लिए कोई ऑप्शन नहीं हैं.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "मेरी प्रोफ़ाइल",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "आप दूसरों को इस तरह नज़र आएंगे!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "जो लागू होता है वह सब चुनें.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {नया ऑप्शन} other {नए ऑप्शन}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "ज़्यादा चैनल्स और रोल्स का ऐक्सेस पाने के लिए सवालों के जवाब दें.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {कस्टमाइज़ेशन से जुड़ा सवाल} other {कस्टमाइज़ेशन से जुड़े सवाल}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "कस्टमाइज़ करें"
+}

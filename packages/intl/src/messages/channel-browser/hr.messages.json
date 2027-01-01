@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktivni post} few {# aktivna posta} other {# aktivnih postova}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktivnost {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Za uklanjanje ili dodavanje određenih kanala, moraš prestati pratiti ovu kategoriju.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Traži kanale",
+  "CHANNEL_BROWSER_SELECT_ALL": "Prati kategoriju",
+  "CHANNEL_BROWSER_VIEW": "Prikaži",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Dobio/la si {count, plural, =1 {kanal $[{channel1}](itemHook).} =2 {kanale $[{channel1}](itemHook) i $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) i {extraCount, plural, one {još # drugi kanal} few {još # druga kanala} other {još # drugih kanala}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Dobio si {channelCount, plural, =1 {kanal $[{channel1}](itemHook)} =2 {kanale $[{channel1}](itemHook) i $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) i {extraChannelCount, plural, one {još 1 kanal} other {# drugih kanala}}}} i {roleCount, plural, =1 {ulogu $[{role1}](itemHook).} =2 {uloge $[{role1}](itemHook) i $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) i {extraRoleCount, plural, one {još 1 ulogu} other {# drugih uloga}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Dobio/la si {count, plural, =1 {$[{role1}](itemHook) ulogu.} =2 {$[{role1}](itemHook) i $[{role2}](itemHook) uloge.} other {$[{role1}](itemHook), $[{role2}](itemHook) i još {extraCount, plural, one {# ulogu} other {# drugih uloga}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Od sada možeš kanale dodavati ili uklanjati iz odjeljka [Razgledaj kanale]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Za sada još nema opcija za prilagodbu.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Moj profil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Ovako ćeš izgledati drugima!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Odaberi sve koje mogu proći.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Nova opcija} other {Nove opcije}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Odgovori na pitanja da dobiješ pristup većem broju kanala i uloga.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Pitanje prilagodbe} other {Pitanja prilagodbe}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Prilagodi"
+}

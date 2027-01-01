@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# publicación activa} other {# publicaciones activas}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Activo {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Debes dejar de seguir esta categoría para añadir o eliminar ciertos canales.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Buscar canales",
+  "CHANNEL_BROWSER_SELECT_ALL": "Seguir categoría",
+  "CHANNEL_BROWSER_VIEW": "Ver",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Has recibido {count, plural, =1 {el canal $[{channel1}](itemHook).} =2 {los canales $[{channel1}](itemHook) y $[{channel2}](itemHook).} other {los canales $[{channel1}](itemHook), $[{channel2}](itemHook) y {extraCount, plural, one {otro más} other {# más}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Has recibido {channelCount, plural, =1 {el canal $[{channel1}](itemHook)} =2 {los canales $[{channel1}](itemHook) y $[{channel2}](itemHook)} other {los canales $[{channel1}](itemHook), $[{channel2}](itemHook) y {extraChannelCount, plural, one {otro más} other {# más}}}}, y {roleCount, plural, =1 {el rol de $[{role1}](itemHook).} =2 {los roles de $[{role1}](itemHook) y $[{role2}](itemHook).} other {los roles de $[{role1}](itemHook), $[{role2}](itemHook) y {extraRoleCount, plural, one {otro más} other {# más}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Has recibido {count, plural, =1 {el rol de $[{role1}](itemHook).} =2 {los roles de $[{role1}](itemHook) y $[{role2}](itemHook).} other {los roles de $[{role1}](itemHook), $[{role2}](itemHook) y {extraCount, plural, one {otro más} other {# más}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Puedes añadir y eliminar canales desde [Explorar canales]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Todavía no hay opciones de personalización.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Mi perfil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "¡Así es cómo te verán los demás!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Elija todas las opciones que correspondan.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Nueva opción} other {Nuevas opciones}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Responde a preguntas para poder acceder a más canales y roles.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Pregunta de personalización} other {Preguntas de personalización}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Personalizar"
+}

@@ -20,6 +20,19 @@ export const createReadStateActions = (
 
   cleanUpReadStates(context);
 
+  const markFeatureRead = async (type: number, guildId: string, entityId?: string) => {
+    const { latestId, lastReadId } = stores.featureReadStates.getState().features[type]?.[guildId] ?? {};
+    const readId = entityId ?? latestId;
+
+    if (readId && readId !== lastReadId) {
+      dispatcher.dispatch('GUILD_FEATURE_ACK', { resource_id: guildId, ack_type: type, entity_id: readId });
+
+      await rest
+        .post(Routes.readStates.guildFeature(guildId, type, readId), { waitsForRateLimits: true })
+        .catch(() => undefined);
+    }
+  };
+
   return {
     /** For a category it's the channels in it, and the threads that the user joined. */
     markRead: async (channelId: string) => {
@@ -67,19 +80,10 @@ export const createReadStateActions = (
     },
 
     /** Call it when the user looks at the events of a server. An older `eventId` makes the ones after it new again. */
-    markEventsRead: async (guildId: string, eventId?: string) => {
-      const type = ReadStateType.GuildEvent;
-      const { latestId, lastReadId } = stores.featureReadStates.getState().features[type]?.[guildId] ?? {};
-      const readId = eventId ?? latestId;
+    markEventsRead: (guildId: string, eventId?: string) => markFeatureRead(ReadStateType.GuildEvent, guildId, eventId),
 
-      if (readId && readId !== lastReadId) {
-        dispatcher.dispatch('GUILD_FEATURE_ACK', { resource_id: guildId, ack_type: type, entity_id: readId });
-
-        await rest
-          .post(Routes.readStates.guildFeature(guildId, type, readId), { waitsForRateLimits: true })
-          .catch(() => undefined);
-      }
-    },
+    /** Call it when the user saw the questions in "Channels & Roles". */
+    markQuestionsRead: (guildId: string) => markFeatureRead(ReadStateType.GuildOnboardingQuestion, guildId),
   };
 };
 

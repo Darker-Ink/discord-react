@@ -1,0 +1,36 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-block-start: 1px solid var(--app-frame-border);
+  background: var(--background-base-lower);
+}
+
+.header {
+  padding-inline-start: 19px;
+}
+
+.tabs {
+  flex-shrink: 0;
+  gap: 24px;
+  margin: 32px 32px 0;
+  border-bottom-width: 2px;
+}
+
+.tab {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tab + .tab {
+  margin-inline-start: 0;
+}
+
+.count {
+  background: var(--badge-secondary-background);
+  color: var(--badge-secondary-text);
+}

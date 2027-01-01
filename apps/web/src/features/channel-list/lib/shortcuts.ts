@@ -1,6 +1,14 @@
-import { GuildFeature, isOptInEnabled, Permissions, type Guild, type GuildSettings } from '@discord/core';
+import { isOptInEnabled, Permissions, type Guild, type GuildSettings } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { BOOSTS_PAGE, openBoosts } from '@/features/boosts';
+import {
+  BROWSER_PAGE,
+  CUSTOMIZE_PAGE,
+  hasQuestions,
+  isCommunity,
+  openChannelBrowser,
+  openCustomize,
+} from '@/features/channel-browser/lib/pages';
 import { openEvents } from '@/features/events';
 import { hasMembersPage, MEMBERS_PAGE, MEMBERS_PERMISSIONS, openMembers } from '@/features/members/lib/membersPage';
 import { openServerGuide, SERVER_GUIDE_PAGE } from '@/features/server-guide/lib/guidePage';
@@ -13,9 +21,6 @@ import {
   type MenuIconComponent,
 } from 'discord-mana';
 
-/** It's missing from the enum. */
-const ONBOARDING_PROMPTS = 'GUILD_ONBOARDING_HAS_PROMPTS' as GuildFeature;
-
 /** A row above the channels that opens something of the server. */
 export interface Shortcut {
   id: string;
@@ -26,7 +31,7 @@ export interface Shortcut {
   onClick?: () => void;
 
   /** What takes the place of the channel in the address while it's open. */
-  page?: string;
+  pages?: string[];
 
   /** Something in it needs to be looked at. */
   hasWarning?: boolean;
@@ -53,8 +58,7 @@ export const getShortcuts = ({
   isLosingPerks,
   can,
 }: ShortcutsOptions): Shortcut[] => {
-  const isCommunity = guild.features.includes(GuildFeature.Community);
-  const hasOnboarding = guild.features.includes(ONBOARDING_PROMPTS);
+  const isAsking = hasQuestions(guild);
   const shortcuts: Shortcut[] = [];
 
   if (hasGuide) {
@@ -62,7 +66,7 @@ export const getShortcuts = ({
       id: 'guide',
       label: intl.string(t.SERVER_GUIDE),
       Icon: SignPostIcon,
-      page: SERVER_GUIDE_PAGE,
+      pages: [SERVER_GUIDE_PAGE],
       onClick: () => openServerGuide(guild.id),
     });
   }
@@ -76,10 +80,16 @@ export const getShortcuts = ({
     shortcuts.push({ id: 'events', label, Icon: CalendarIcon, onClick: () => openEvents(guild.id) });
   }
 
-  if (isCommunity && (hasOnboarding || isOptInEnabled(settings))) {
-    const label = intl.string(hasOnboarding ? t.CHANNELS_AND_ROLES : t.CHANNEL_BROWSER_TITLE);
+  if (isCommunity(guild) && (isAsking || isOptInEnabled(settings))) {
+    const label = intl.string(isAsking ? t.CHANNELS_AND_ROLES : t.CHANNEL_BROWSER_TITLE);
 
-    shortcuts.push({ id: 'channels', label, Icon: ChannelListMagnifyingGlassIcon });
+    shortcuts.push({
+      id: 'channels',
+      label,
+      Icon: ChannelListMagnifyingGlassIcon,
+      pages: [BROWSER_PAGE, CUSTOMIZE_PAGE],
+      onClick: () => (isAsking ? openCustomize(guild.id) : openChannelBrowser(guild.id)),
+    });
   }
 
   if (hasMembersPage(guild) && MEMBERS_PERMISSIONS.some(can)) {
@@ -87,7 +97,7 @@ export const getShortcuts = ({
       id: 'members',
       label: intl.string(t.MEMBER_SAFETY_CHANNEL_TITLE),
       Icon: GroupIcon,
-      page: MEMBERS_PAGE,
+      pages: [MEMBERS_PAGE],
       onClick: () => openMembers(guild.id),
     });
   }
@@ -96,7 +106,7 @@ export const getShortcuts = ({
     id: 'boosts',
     label: intl.string(t.SKILL_TREES_CHANNEL_SIDBAR_HEADER),
     Icon: BoostGemIcon,
-    page: BOOSTS_PAGE,
+    pages: [BOOSTS_PAGE],
     hasWarning: isLosingPerks,
     onClick: () => openBoosts(guild.id),
   });

@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, number} Aktif Gönderi",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "{timeAgo} aktifti",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Belirli kanalları eklemek veya kaldırmak için bu kategoriyi takipten çıkmalısın.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Kanalları Ara",
+  "CHANNEL_BROWSER_SELECT_ALL": "Kategoriyi Takip Et",
+  "CHANNEL_BROWSER_VIEW": "Görüntüle",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "{count, plural, =1 {$[{channel1}](itemHook) kanalına} =2 {$[{channel1}](itemHook) ve $[{channel2}](itemHook) kanallarına} other {$[{channel1}](itemHook), $[{channel2}](itemHook) ve {extraCount, number} diğer kanala}} erişimin açıldı.",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "{channelCount, plural, =1 {$[{channel1}](itemHook) kanalına} =2 {$[{channel1}](itemHook) ve $[{channel2}](itemHook) kanallarına} other {$[{channel1}](itemHook), $[{channel2}](itemHook) ve {extraChannelCount, number} diğer kanala}} ve {roleCount, plural, =1 {$[{role1}](itemHook) rolüne} =2 {$[{role1}](itemHook) ile $[{role2}](itemHook) rollerine} other {$[{role1}](itemHook), $[{role2}](itemHook) ve {extraRoleCount, number} diğer role}} erişimin açıldı.",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "{count, plural, =1 {$[{role1}](itemHook) rolüne} =2 {$[{role1}](itemHook) ve $[{role2}](itemHook) rollerine} other {$[{role1}](itemHook), $[{role2}](itemHook) ve {extraCount, number} diğer role}} erişimin açıldı.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "[Sunucu Tarayıcısı]({onBrowseChannels})'na kanal ekleyip çıkarabilirsin.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Henüz özelleştirme seçenekleri yok.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Profilim",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Diğer insanlara böyle görünüyorsun!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Uygun olanların tümünü seç.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Yeni Seçenek} other {Yeni Seçenekler}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Soru cevaplayarak daha fazla kanala ve role erişim sağla.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Özelleştirme Sorusu} other {Özelleştirme Soruları}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Özelleştir"
+}

@@ -1,0 +1,19 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--space-16) var(--space-8);
+}
+
+.header {
+  display: flex;
+  gap: 16px;
+  margin-block-end: var(--space-md);
+  margin-inline: var(--space-8) var(--space-24);
+}
+
+.list {
+  padding-inline: var(--space-8);
+  padding-block-end: 4px;
+}

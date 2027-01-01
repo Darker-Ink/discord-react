@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { BOOSTS_PAGE, BoostsScreen } from '@/features/boosts';
 import { CallScreen } from '@/features/call';
+import { BROWSER_PAGE, ChannelsAndRolesScreen, CUSTOMIZE_PAGE, isCommunity } from '@/features/channel-browser';
 import { ChatView } from '@/features/chat';
 import { StageScreen } from '@/features/stages';
 import { showThreadPanel } from '@/features/threads';
@@ -11,7 +12,7 @@ import { FriendsScreen } from '@/features/friends';
 import { MEMBERS_PAGE, MEMBERS_PERMISSIONS, MembersScreen } from '@/features/members';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
-import { useChannel } from '@/shared/hooks/useEntities';
+import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
@@ -33,6 +34,7 @@ const useFirstChannel = (guildId: string | null) => {
 export const ChannelScreen = () => {
   const { guildId, channelId, threadId, messageId } = useCurrentRoute();
   const channel = useChannel(channelId);
+  const guild = useGuild(guildId);
   const first = useFirstChannel(guildId);
   const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId;
 
@@ -104,6 +106,10 @@ export const ChannelScreen = () => {
 
   if (channelId === SERVER_GUIDE_PAGE) {
     return <GuideScreen key={guildId} guildId={guildId} />;
+  }
+
+  if ((channelId === BROWSER_PAGE || channelId === CUSTOMIZE_PAGE) && guild && isCommunity(guild)) {
+    return <ChannelsAndRolesScreen key={guildId} guild={guild} page={channelId} />;
   }
 
   return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;

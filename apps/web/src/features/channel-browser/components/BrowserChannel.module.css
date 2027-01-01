@@ -1,0 +1,63 @@
+.channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  background: var(--background-base-low);
+  cursor: pointer;
+}
+
+.channel:hover {
+  background: var(--background-mod-subtle);
+}
+
+.channel.locked {
+  background: var(--background-base-low);
+  cursor: default;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.name {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  margin-inline-end: 8px;
+  overflow: hidden;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--channel-icon);
+}
+
+.badge {
+  display: flex;
+  flex-shrink: 0;
+  margin-inline-start: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.open {
+  display: none;
+  margin-inline-end: 16px;
+}
+
+.channel:hover .open,
+.channel:focus-within .open {
+  display: block;
+}

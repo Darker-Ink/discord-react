@@ -1,0 +1,63 @@
+@keyframes new-prompt {
+  from {
+    border-color: var(--brand-500);
+  }
+}
+
+.prompt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--background-surface-high);
+}
+
+.new {
+  animation: new-prompt 2s 0.5s;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-end: -10px;
+  display: flex;
+}
+
+.required {
+  margin-inline-start: var(--space-4);
+  color: var(--text-feedback-critical);
+  text-decoration: underline transparent;
+  transition: text-decoration-color 0.3s ease-in-out;
+}
+
+.required.error {
+  text-decoration-color: var(--text-feedback-critical);
+}
+
+.answers {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (width >= 1672px) {
+  .answers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (width >= 2000px) {
+  .answers {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

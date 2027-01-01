@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktivní příspěvek} few {# aktivní příspěvky} other {# aktivních příspěvků}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktivní {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Pokud chceš přidat nebo odebrat konkrétní kanály, musíš přestat sledovat tuto kategorii.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Hledat kanály",
+  "CHANNEL_BROWSER_SELECT_ALL": "Sledovat kategorii",
+  "CHANNEL_BROWSER_VIEW": "Zobrazit",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Získal/a jsi {count, plural, =1 {kanál $[{channel1}](itemHook).} =2 {kanály $[{channel1}](itemHook) a $[{channel2}](itemHook).} other {kanály $[{channel1}](itemHook), $[{channel2}](itemHook) a {extraCount, plural, one {# další kanál} few {# další kanály} other {# dalších kanálů}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Obdržel/a jsi {channelCount, plural, =1 {kanál $[{channel1}](itemHook)} =2 {kanály $[{channel1}](itemHook) a $[{channel2}](itemHook)} other {kanály $[{channel1}](itemHook), $[{channel2}](itemHook) a {extraChannelCount, plural, one {# další kanál} few {# další kanály} other {# dalších kanálů}}}}, a {roleCount, plural, =1 {roli $[{role1}](itemHook).} =2 {role $[{role1}](itemHook) a $[{role2}](itemHook).} other {role $[{role1}](itemHook), $[{role2}](itemHook) a {extraRoleCount, plural, one {# další roli} few {# další role} other {# dalších rolí}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Získal/a jsi {count, plural, =1 {roli $[{role1}](itemHook).} =2 {role $[{role1}](itemHook) a $[{role2}](itemHook).} other {role $[{role1}](itemHook), $[{role2}](itemHook) a {extraCount, plural, one {# další roli} few {# další role} other {# dalších rolí}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "V [procházení kanálů]({onBrowseChannels}) můžeš přidávat nebo odebírat kanály.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Zatím tu nejsou žádné možnosti k přizpůsobení.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Můj profil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Takto tvůj profil uvidí ostatní!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Vyber všechny vyhovující.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {nová možnost} few {nové možnosti} other {nových možností}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Odpověz na otázky a získej přístup k dalším kanálům a rolím.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {otázka ohledně přizpůsobení} few {otázky ohledně přizpůsobení} other {otázek ohledně přizpůsobení}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Přizpůsobit"
+}

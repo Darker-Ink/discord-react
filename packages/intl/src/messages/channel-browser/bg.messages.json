@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# активна публикация} other {# активни публикации}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Активност {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Трябва да следваш тази категория, за да добавяш или премахваш конкретни канали.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Търсене на канали",
+  "CHANNEL_BROWSER_SELECT_ALL": "Следвай категорията",
+  "CHANNEL_BROWSER_VIEW": "Виж",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Получи {count, plural, =1 {канал $[{channel1}](itemHook).} =2 {канали $[{channel1}](itemHook) и $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) и още {extraCount, plural, one {# канал} other {# канала}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Ти получи {channelCount, plural, =1 {the $[{channel1}](itemHook) channel} =2 {the $[{channel1}](itemHook) и $[{channel2}](itemHook) канала} other {$[{channel1}](itemHook), $[{channel2}](itemHook) и още {extraChannelCount, plural, one {# other channel} other {# други канала}}}}, както и {roleCount, plural, =1 {the $[{role1}](itemHook) role.} =2 {the $[{role1}](itemHook) и $[{role2}](itemHook) роли.} other {$[{role1}](itemHook), $[{role2}](itemHook) и още {extraRoleCount, plural, one {# other role} other {# други роли}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Получи {count, plural, =1 {ролята $[{role1}](itemHook).} =2 {ролите $[{role1}](itemHook) и $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) и още {extraCount, plural, one {# роля} other {# роли}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Можеш да добавяш и премахваш канали от [„Преглед на канали“]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Все още няма опции за персонализиране.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Моят профил",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Ето така ще изглеждаш пред другите!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Избери всичко приложимо.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Нова опция} other {Нови опции}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Отговори на въпроси, за да получиш достъп до канали и роли.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Въпрос за персонализиране} other {Въпроси за персонализиране}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Персонализиране"
+}

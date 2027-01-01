@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-md) var(--space-xs);
+}
+
+.header.empty {
+  padding-block: 0 8px;
+}
+
+.name {
+  overflow: hidden;
+}
+
+.channels > :first-child {
+  border-start-start-radius: var(--radius-sm);
+  border-start-end-radius: var(--radius-sm);
+}
+
+.channels > :last-child {
+  border-block-end: 1px solid var(--border-subtle);
+  border-end-start-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+}

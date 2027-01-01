@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# активна публікація} few {# активні публікації} other { активних публікацій}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Остання активність {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Ви повинні відписатися від цієї категорії, щоб додавати чи видаляти окремі канали.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Пошук каналів",
+  "CHANNEL_BROWSER_SELECT_ALL": "Підписатися на категорію",
+  "CHANNEL_BROWSER_VIEW": "Дивитися",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Ви отримали {count, plural, =1 {канал $[{channel1}](itemHook).} =2 {канали $[{channel1}](itemHook) та $[{channel2}](itemHook).} other {канали $[{channel1}](itemHook), $[{channel2}](itemHook) та ще {extraCount, plural, one {# інший канал} few {# інші канали} many {# інших каналів} other {# іншого каналу}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Ви отримали {channelCount, plural, =1 {канал$[{channel1}](itemHook)} =2 {канали $[{channel1}](itemHook), $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook), {extraChannelCount, number}}}, і {roleCount, plural, =1 {роль $[{role1}](itemHook).} =2 {ролі $[{role1}](itemHook), $[{role2}](itemHook).} other {ролі$[{role1}](itemHook), $[{role2}](itemHook) і {extraRoleCount, plural, one {ще 1} other {ще #}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Ви отримали {count, plural, =1 {роль $[{role1}](itemHook).} =2 {ролі $[{role1}](itemHook) та $[{role2}](itemHook).} other {ролі $[{role1}](itemHook), $[{role2}](itemHook) та ще {extraCount, plural, one {# іншу роль} few {# інші ролі} many {# інших ролей} other {# іншої ролі}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "З допомогою функції [перегляду каналів]({onBrowseChannels}) ви можете додавати та видаляти канали.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Варіанти налаштування наразі відсутні.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Мій профіль",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Так будуть бачити вас інші учасники.",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Оберіть усі варіанти, що підходять.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Новий варіант} other {Нові варіанти}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Залиште відповіді на питання, щоб отримати доступ до додаткових каналів та ролей.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "Питання для персоналізації",
+  "OPT_IN_GUILD_NOTICE_CTA": "Налаштувати"
+}

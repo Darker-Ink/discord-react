@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktyvus įrašas} few {# aktyvūs įrašai} other {# aktyvių įrašų}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Paskutinį kartą aktyvus prieš {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Kad pridėtum arba pašalintum konkrečius kanalus, privalai nebesekti šios kategorijos.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Ieškoti Kanalų",
+  "CHANNEL_BROWSER_SELECT_ALL": "Sekti kategoriją",
+  "CHANNEL_BROWSER_VIEW": "Peržiūrėti",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Gavai {count, plural, =1 {kanalą $[{channel1}](itemHook).} =2 {kanalus $[{channel1}](itemHook) ir $[{channel2}](itemHook).} other {kanalus $[{channel1}](itemHook), $[{channel2}](itemHook) ir dar {extraCount, plural, one {# kanalą} few {# kanalus} other {# kanalų}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Gavai {channelCount, plural, =1 {kanalą $[{channel1}](itemHook)} =2 {kanalus $[{channel1}](itemHook) ir $[{channel2}](itemHook)} other {kanalus$[{channel1}](itemHook), $[{channel2}](itemHook) ir dar {extraChannelCount, plural, one {# papildomą kanalą} few {# papildomus kanalus} other {# papildomų kanalų}}}} bei {roleCount, plural, =1 {vaidmenį $[{role1}](itemHook).} =2 {vaidmenis $[{role1}](itemHook) ir $[{role2}](itemHook).} other {vaidmenis $[{role1}](itemHook), $[{role2}](itemHook) ir dar {extraRoleCount, plural, one {# papildomą vaidmenį} few {# papildomus vaidmenis} other {# papildomų vaidmenų}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Gavai {count, plural, =1 {vaidmenį $[{role1}](itemHook).} =2 {vaidmenis $[{role1}](itemHook) ir $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) ir dar {extraCount, plural, one {# vaidmenį} few {# vaidmenis} other {# vaidmenų}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Kanalus gali pašalinti iš arba pridėti į [Kanalų peržiūrą]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Kol kas nėra jokių tinkinimo parinkčių.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Mano profilis",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Kitiems atrodysi taip!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Pažymėk visus tinkamus.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Nauja parinktis} other {Naujos parinktys}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Atsakyk į klausimus, kad gautum prieigą prie daugiau kanalų ir vaidmenų.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Tinkinimo klausimas} other {Tinkinimo klausimai}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Tinkinti"
+}

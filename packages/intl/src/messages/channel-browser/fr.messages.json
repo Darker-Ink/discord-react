@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# post actif} other {# posts actifs}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Dernière activité {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Tu dois arrêter de suivre cette catégorie pour pouvoir ajouter ou retirer des salons spécifiques.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Rechercher des salons",
+  "CHANNEL_BROWSER_SELECT_ALL": "Suivre la catégorie",
+  "CHANNEL_BROWSER_VIEW": "Afficher",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Tu as reçu {count, plural, =1 {le salon $[{channel1}](itemHook).} =2 {les salons $[{channel1}](itemHook) et $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), et {extraCount, plural, one {# autre salon} other {# autres salons}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Tu as reçu {channelCount, plural, =1 {le salon $[{channel1}](itemHook) } =2 {les salons $[{channel1}](itemHook) et $[{channel2}](itemHook) } other {$[{channel1}](itemHook), $[{channel2}](itemHook), et {extraChannelCount, plural, one {# autre salon} other {# autres salons}}}}, et {roleCount, plural, =1 {le rôle $[{role1}](itemHook).} =2 {les rôles $[{role1}](itemHook) et $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook), et {extraRoleCount, plural, one {# autre rôle} other {# autres rôles}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Tu as reçu {count, plural, =1 {le rôle $[{role1}](itemHook).} =2 {les rôles $[{role1}](itemHook) et $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook), et {extraCount, plural, one {# autre rôle} other {# autres rôles}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Tu peux ajouter ou retirer des salons de [Chercher des salons]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Il n'y a pas encore d'options de personnalisation.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Mon profil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Voici comment les autres te verront !",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Sélectionne toutes celles qui s'appliquent.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Nouvelle option} other {Nouvelles options}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Réponds au questionnaire pour accéder à plus de salons et de rôles.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Question de personnalisation} other {Questions de personnalisation}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Personnaliser"
+}

@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktiv post} other {# aktiva poster}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktiv {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Du måste sluta följa den här kategorin för att kunna lägga till eller ta bort specifika kanaler.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Sök kanaler",
+  "CHANNEL_BROWSER_SELECT_ALL": "Följ kategori",
+  "CHANNEL_BROWSER_VIEW": "Visa",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Du fick {count, plural, =1 { $[{channel1}](itemHook)-kanalen.} =2 {$[{channel1}](itemHook) och $[{channel2}](itemHook)-kanalerna.} other {$[{channel1}](itemHook), $[{channel2}](itemHook) och {extraCount, plural, one {# annan kanal} other {# andra kanaler}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Du fick {channelCount, plural, =1 { $[{channel1}](itemHook)-kanalen} =2 {$[{channel1}](itemHook) och $[{channel2}](itemHook)-kanalerna} other {$[{channel1}](itemHook), $[{channel2}](itemHook) och {extraChannelCount, plural, one {# annan kanal} other {# andra kanaler}}}} och {roleCount, plural, =1 {$[{role1}](itemHook)-rollen.} =2 {$[{role1}](itemHook) och $[{role2}](itemHook)-rollerna.} other {$[{role1}](itemHook), $[{role2}](itemHook) och {extraRoleCount, plural, one {# annan roll} other {# andra roller}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Du fick {count, plural, =1 { $[{role1}](itemHook)-rollen.} =2 {$[{role1}](itemHook) och $[{role2}](itemHook)-rollerna.} other {$[{role1}](itemHook),$[{role2}](itemHook) och {extraCount, plural, one {# annan roll} other {# andra roller}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Du kan lägga till och ta bort kanaler från [Bläddra bland kanaler]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Det finns inga anpassningsalternativ ännu.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Min profil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Så här kommer du att se ut för andra!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Välj alla som är tillämpliga.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {nytt alternativ} other {nya alternativ}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Svara på frågor för att få tillgång till fler kanaler och roller.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {anpassningsfråga} other {anpassningsfrågor}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Anpassa"
+}

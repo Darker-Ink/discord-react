@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, =1 {# bài đăng đang hoạt động} other {# Bài đăng đang hoạt động}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Hoạt động {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Bạn cần phải bỏ theo dõi danh mục này để thêm hoặc gỡ bỏ các kênh cụ thể.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Tìm Kênh",
+  "CHANNEL_BROWSER_SELECT_ALL": "Theo dõi Danh mục",
+  "CHANNEL_BROWSER_VIEW": "Xem",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Bạn đã nhận được {count, plural, =1 {kênh $[{channel1}](itemHook).} =2 {kênh $[{channel1}](itemHook) và $[{channel2}](itemHook) kênh.} other {$[{channel1}](itemHook), $[{channel2}](itemHook), và {extraCount, number} kênh khác.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Bạn đã nhận được {channelCount, plural, =1 {kênh $[{channel1}](itemHook)} =2 {kênh $[{channel1}](itemHook) và kênh $[{channel2}](itemHook) } other {$[{channel1}](itemHook), $[{channel2}](itemHook), và {extraChannelCount, number} kênh khác}}, và {roleCount, plural, =1 {vai trò $[{role1}](itemHook).} =2 {vai trò $[{role1}](itemHook) và vai trò $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook), và {extraRoleCount, number} vai trò khác.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Bạn đã nhận được {count, plural, =1 {vai trò $[{role1}](itemHook).} =2 {vai trò $[{role1}](itemHook) và $[{role2}](itemHook) vai trò.} other {$[{role1}](itemHook), $[{role2}](itemHook) và {extraCount, number} vai trò khác.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Bạn có thể thêm hoặc gỡ bỏ các kênh khỏi [Duyệt Kênh]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Chưa có các lựa chọn tùy chỉnh nào.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Hồ sơ của tôi",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Người khác sẽ thấy bạn thế này!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Chọn tất cả các đáp án đúng.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "Tùy Chọn Mới",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Trả lời các câu hỏi để có quyền truy cập vào nhiều kênh và vai trò hơn.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "Câu Hỏi Tùy Chỉnh",
+  "OPT_IN_GUILD_NOTICE_CTA": "Tùy chỉnh"
+}

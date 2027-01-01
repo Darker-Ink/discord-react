@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktiivinen viesti} other {# aktiivista viestiä}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktiivisena {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Sinun on peruttava tämän luokan seuraaminen, jos haluat lisätä tai poistaa tiettyjä kanavia.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Hae kanavia",
+  "CHANNEL_BROWSER_SELECT_ALL": "Seuraa luokkaa",
+  "CHANNEL_BROWSER_VIEW": "Näytä",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Sinulle lisättiin {count, plural, =1 {kanava $[{channel1}](itemHook).} =2 {kanavat $[{channel1}](itemHook) ja $[{channel2}](itemHook).} other {Kanavat $[{channel1}](itemHook) ja $[{channel2}](itemHook) sekä {extraCount, plural, one {# muu kanava} other {# muuta kanavaa}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Sinulle lisättiin {channelCount, plural, =1 {kanava $[{channel1}](itemHook)} =2 {kanavat $[{channel1}](itemHook) ja $[{channel2}](itemHook)} other {kanavat $[{channel1}](itemHook) ja $[{channel2}](itemHook) sekä {extraChannelCount, plural, one {# muu kanava} other {# muuta kanavaa}}}} ja {roleCount, plural, =1 {rooli $[{role1}](itemHook).} =2 {roolit $[{role1}](itemHook) ja $[{role2}](itemHook).} other {Roolit $[{role1}](itemHook) ja $[{role2}](itemHook) sekä {extraRoleCount, plural, one {# muu rooli} other {# muuta roolia}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Sinulle annettiin nämä roolit: {count, plural, =1 {$[{role1}](itemHook).} =2 {$[{role1}](itemHook) ja $[{role2}](itemHook).} other {$[{role1}](itemHook) ja $[{role2}](itemHook) sekä {extraCount, plural, one {# muu rooli} other {# muuta roolia}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Voit lisätä ja poistaa kanavia valitsemalla [Selaa kanavia]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Mukautusvaihtoehtoja ei ole vielä.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Oma profiili",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Näin muut näkevät sinut!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Valitse kaikki sopivat.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Uusi vaihtoehto} other {Uusia vaihtoehtoja}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Hanki uusien kanavien ja roolien käyttöoikeuksia vastaamalla kysymyksiin.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Mukautuskysymys} other {Mukautuskysymykset}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Mukauta"
+}

@@ -1,0 +1,53 @@
+.profile {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: flex-start;
+  padding-block-end: var(--space-32);
+}
+
+.card {
+  box-sizing: content-box;
+  width: 256px;
+  margin-block-start: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-sm);
+  background: var(--background-base-low);
+}
+
+.name {
+  margin-block: var(--space-16) var(--space-4);
+}
+
+.separator {
+  height: 1px;
+  margin-block: var(--space-16);
+  border: 0;
+  background: var(--border-subtle);
+}
+
+.title {
+  margin-block-end: var(--space-8);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.role {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--background-mod-normal);
+}
+
+.dot {
+  width: var(--space-8);
+  height: var(--space-8);
+  margin: 0;
+}

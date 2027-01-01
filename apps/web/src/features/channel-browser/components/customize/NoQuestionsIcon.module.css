@@ -1,0 +1,21 @@
+.icon {
+  margin-block-end: var(--space-16);
+}
+
+.back {
+  fill: var(--primary-700);
+}
+
+.front {
+  fill: var(--primary-300);
+  stroke: var(--primary-300);
+}
+
+:global(.theme-light) .back {
+  fill: var(--primary-230);
+}
+
+:global(.theme-light) .front {
+  fill: var(--primary-500);
+  stroke: var(--primary-500);
+}

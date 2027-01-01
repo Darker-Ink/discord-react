@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# ενεργή δημοσίευση} other {# ενεργές δημοσιεύσεις}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Ενεργό {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Πρέπει να σταματήσεις να ακολουθείς αυτή την κατηγορία για να προσθέσεις ή να αφαιρέσεις συγκεκριμένα κανάλια.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Αναζήτηση καναλιών",
+  "CHANNEL_BROWSER_SELECT_ALL": "Ακολούθησε την κατηγορία",
+  "CHANNEL_BROWSER_VIEW": "Προβολή",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Έλαβες {count, plural, =1 {το κανάλι $[{channel1}](itemHook).} =2 {τα κανάλια $[{channel1}](itemHook) και $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) και {extraCount, plural, one {# άλλο κανάλι} other {# άλλα κανάλια}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Έλαβες {channelCount, plural, =1 {το κανάλι $[{channel1}](itemHook)} =2 {τα κανάλια $[{channel1}](itemHook) και $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) και {extraChannelCount, plural, one {# άλλο κανάλι} other {# άλλα κανάλια}}}}, και {roleCount, plural, =1 {τον ρόλο $[{role1}](itemHook).} =2 {τους ρόλους $[{role1}](itemHook) και $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) και {extraRoleCount, plural, one {# άλλο ρόλο} other {# άλλους ρόλους}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Έλαβες {count, plural, =1 {τον ρόλο $[{role1}](itemHook).} =2 {τους ρόλους $[{role1}](itemHook) και $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) και {extraCount, plural, one {# άλλο ρόλο} other {# άλλους ρόλους}}.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Μπορείς να προσθέσεις και να αφαιρέσεις κανάλια από την [Περιήγηση καναλιών]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Δεν υπάρχουν επιλογές προσαρμογής ακόμα.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Το προφίλ μου",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Έτσι σε βλέπουν οι άλλοι!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Επίλεξε όλα όσα ισχύουν.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Νέα επιλογή} other {Νέες επιλογές}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Απάντησε σε ερωτήσεις για να αποκτήσεις πρόσβαση σε περισσότερα κανάλια και ρόλους.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Ερώτηση προσαρμογής} other {Ερωτήσεις προσαρμογής}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Προσαρμογή"
+}

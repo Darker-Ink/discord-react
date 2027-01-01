@@ -13,15 +13,18 @@ export const isOptInActive = (guild: Guild | undefined, settings: GuildSettings 
   return isOptInEnabled(settings) && Boolean(guild?.features.includes(GuildFeature.Community));
 };
 
+/** Whether the user picked exactly this channel or category, also while all of them show. */
+export const isPicked = (channelId: string | null | undefined, settings: GuildSettings | undefined) => {
+  return Boolean((getOverride(settings, channelId)?.flags ?? 0) & ChannelOverrideFlags.OptInEnabled);
+};
+
 /** Whether the user picked a channel or its category. Joining a thread is enough to pick it. */
 export const isOptedIn = (channel: Channel, settings: GuildSettings | undefined) => {
   if (!isOptInEnabled(settings) || isThread(channel)) {
     return true;
   }
 
-  return [channel.id, channel.parent_id].some((id) => {
-    return Boolean((getOverride(settings, id)?.flags ?? 0) & ChannelOverrideFlags.OptInEnabled);
-  });
+  return isPicked(channel.id, settings) || isPicked(channel.parent_id, settings);
 };
 
 /** Pinned to the top of the channel list, or of the DMs. */

@@ -1,0 +1,30 @@
+.details {
+  display: flex;
+  margin-inline-end: 16px;
+  overflow: hidden;
+}
+
+.details > :not(:first-child)::before {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-inline: 8px;
+  border-radius: 4px;
+  background: var(--border-subtle);
+  content: '';
+  vertical-align: middle;
+}
+
+.detail {
+  flex-shrink: 0;
+}
+
+.topic {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic:focus-within {
+  overflow: visible;
+}

@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# actieve post} other {# actieve posts}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Actief {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Stop met het volgen van deze categorie om specifieke kanalen toe te voegen of te verwijderen.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Kanalen zoeken",
+  "CHANNEL_BROWSER_SELECT_ALL": "Categorie volgen",
+  "CHANNEL_BROWSER_VIEW": "Bekijken",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Je hebt nu {count, plural, =1 {het $[{channel1}](itemHook)-kanaal.} =2 {de $[{channel1}](itemHook)- en $[{channel2}](itemHook)-kanalen.} other {$[{channel1}](itemHook), $[{channel2}](itemHook) en {extraCount, plural, one {# ander kanaal} other {# andere kanalen}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Je hebt nu {channelCount, plural, =1 {het $[{channel1}](itemHook)-kanaal} =2 {de $[{channel1}](itemHook)- en $[{channel2}](itemHook)-kanalen} other {$[{channel1}](itemHook), $[{channel2}](itemHook) en {extraChannelCount, plural, one {nog 1 kanaal} other {# andere kanalen}}}} en {roleCount, plural, =1 {de $[{role1}](itemHook)-rol.} =2 {de $[{role1}](itemHook)- en $[{role2}](itemHook)-rollen.} other {$[{role1}](itemHook), $[{role2}](itemHook), en {extraRoleCount, plural, one {# andere rol} other {# andere rollen}}.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Je hebt {count, plural, =1 {de $[{role1}](itemHook)-rol gekregen.} =2 {de $[{role1}](itemHook)- en $[{role2}](itemHook)-rollen gekregen.} other {$[{role1}](itemHook), $[{role2}](itemHook) en {extraCount, plural, one {# andere rol} other {# andere rollen}} gekregen.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Je kunt kanalen toevoegen aan en verwijderen van [Kanalen browsen]({onBrowseChannels}).",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Er zijn nog geen aanpassingsopties.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Mijn profiel",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "Zo zien anderen je!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Kies alles wat van toepassing is.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Nieuwe optie} other {Nieuwe opties}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Beantwoord vragen om toegang te krijgen tot meer kanalen en rollen.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Aanpassingsvraag} other {Aanpassingsvragen}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Aanpassen"
+}

@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, number} โพสต์ที่มีการใช้งาน",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "ใช้งานอยู่ {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "คุณต้องยกเลิกการติดตามหมวดหมู่นี้เพื่อเพิ่มหรือลบช่องเฉพาะออก",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "ค้นหาช่อง",
+  "CHANNEL_BROWSER_SELECT_ALL": "ติดตามหมวดหมู่",
+  "CHANNEL_BROWSER_VIEW": "มุมมอง",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "คุณได้รับ{count, plural, =1 {ช่อง $[{channel1}](itemHook)} =2 {ช่อง $[{channel1}](itemHook) และ $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) และ{extraCount, plural, =1 {อีก 1 ช่อง} other {อีก # ช่อง}}}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "คุณได้รับ {channelCount, plural, =1 {ช่อง $[{channel1}](itemHook)} =2 {ช่อง $[{channel1}](itemHook) และ $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) และ {extraChannelCount, plural, =1 {อีก 1 ช่อง} other {อีก # ช่อง}}}} และ{roleCount, plural, =1 {บทบาท $[{role1}](itemHook)} =2 {บทบาท $[{role1}](itemHook) และ $[{role2}](itemHook)} other {$[{role1}](itemHook), $[{role2}](itemHook) และ {extraRoleCount, plural, =1 {อีก 1 บทบาท} other {อีก # บทบาท}}}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "คุณได้รับบทบาท {count, plural, =1 {$[{role1}](itemHook)} =2 {บทบาท $[{role1}](itemHook) และ $[{role2}](itemHook)} other {$[{role1}](itemHook), $[{role2}](itemHook)และ{extraCount, plural, =1 {อีก 1 บทบาท} other {อีก # บทบาท}}}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "คุณสามารถเพิ่มและลบช่องได้จาก [เรียกดูช่อง]({onBrowseChannels})",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "ยังไม่มีตัวเลือกการปรับแต่ง",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "โปรไฟล์ของฉัน",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "คนอื่นจะมองเห็นคุณแบบนี้!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "เลือกทั้งหมดที่ใช้",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "ตัวเลือกใหม่",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "ตอบคำถามเพื่อเข้าถึงช่องและบทบาทได้มากขึ้น",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "คำถามเกี่ยวกับการปรับแต่ง",
+  "OPT_IN_GUILD_NOTICE_CTA": "ปรับแต่ง"
+}

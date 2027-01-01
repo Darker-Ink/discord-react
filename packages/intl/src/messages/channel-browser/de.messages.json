@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, plural, one {# aktiver Post} other {# aktive Posts}}",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "Aktiv {timeAgo}",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "Du musst dieser Kategorie entfolgen, um bestimmte Kanäle hinzuzufügen oder zu entfernen.",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "Kanäle suchen",
+  "CHANNEL_BROWSER_SELECT_ALL": "Kategorie folgen",
+  "CHANNEL_BROWSER_VIEW": "Anzeigen",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "Dir {count, plural, =1 {wurde der Kanal $[{channel1}](itemHook) zugewiesen.} =2 {wurden die Kanäle $[{channel1}](itemHook) und $[{channel2}](itemHook) zugewiesen.} other {wurden $[{channel1}](itemHook), $[{channel2}](itemHook) und {extraCount, plural, one {# weiterer Kanal} other {# weitere Kanäle}} zugewiesen.}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "Dir wurden {channelCount, plural, =1 {der Kanal $[{channel1}](itemHook)} =2 {die Kanäle $[{channel1}](itemHook) und $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) und {extraChannelCount, plural, one {# weiterer Kanal} other {# weitere Kanäle}}}} und {roleCount, plural, =1 {die Rolle $[{role1}](itemHook)} =2 {die Rollen $[{role1}](itemHook) und $[{role2}](itemHook)} other {$[{role1}](itemHook), $[{role2}](itemHook) und {extraRoleCount, plural, one {# weitere Rolle} other {# weitere Rollen}}}} zugewiesen.",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "Dir {count, plural, =1 {wurde die Rolle $[{role1}](itemHook) zugewiesen.} =2 {wurden die Rollen $[{role1}](itemHook) und $[{role2}](itemHook) zugewiesen.} other {wurden $[{role1}](itemHook), $[{role2}](itemHook) und {extraCount, plural, one {# weitere Rolle} other {# weitere Rollen}} zugewiesen.}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "Du kannst Kanäle über [Kanäle durchstöbern]({onBrowseChannels}) hinzufügen und entfernen.",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "Es gibt noch keine Anpassungsoptionen.",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "Mein Profil",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "So sieht dein Profil für andere aus!",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "Wähle alle zutreffenden Optionen aus.",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "{count, plural, one {Neue Option} other {Neue Optionen}}",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "Beantworte Fragen, um Zugriff auf weitere Kanäle und Rollen zu erhalten.",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "{count, plural, one {Anpassungsfrage} other {Anpassungsfragen}}",
+  "OPT_IN_GUILD_NOTICE_CTA": "Anpassen"
+}

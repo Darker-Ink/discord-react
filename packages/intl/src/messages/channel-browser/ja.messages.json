@@ -1,0 +1,20 @@
+{
+  "ACTIVE_FORUM_POST_COUNT": "{count, number} 件のアクティブな投稿",
+  "CHANNEL_BROWSER_ACTIVE_TEXT": "{timeAgo}からアクティブ",
+  "CHANNEL_BROWSER_DISABLED_BY_CATEGORY": "チャンネルを追加または削除するには、このカテゴリーをアンフォローする必要があります。",
+  "CHANNEL_BROWSER_SEARCH_PLACEHOLDER": "チャンネルを検索",
+  "CHANNEL_BROWSER_SELECT_ALL": "カテゴリーをフォロー",
+  "CHANNEL_BROWSER_VIEW": "表示",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS": "{count, plural, =1 {「$[{channel1}](itemHook)」チャンネル} =2 {「$[{channel1}](itemHook)」と「$[{channel2}](itemHook)」チャンネル} other {「$[{channel1}](itemHook)」、「$[{channel2}](itemHook)」{extraCount, plural, =1 {とその他#件} other {その他#件}}のチャンネルに入室しました。}}",
+  "CUSTOMIZE_COMMUNITY_ADD_CHANNELS_AND_ROLES": "{channelCount, plural, =1 {「$[{channel1}](itemHook)」チャンネル} =2 {「$[{channel1}](itemHook)」と「$[{channel2}](itemHook)」チャンネル} other {「$[{channel1}](itemHook)」、「$[{channel2}](itemHook)」とその他{extraChannelCount, number}件のチャンネルに入室しました。}}ロール{roleCount, plural, =1 {「$[{role1}](itemHook)」} =2 {「$[{role1}](itemHook)」と「$[{role2}](itemHook)」が付与されました} other {「$[{role1}](itemHook)」、「$[{role2}](itemHook)」{extraRoleCount, plural, =1 {その他#} other {とその他#件}}のロールが付与されました。}}",
+  "CUSTOMIZE_COMMUNITY_ADD_ROLES": "ロール「{count, plural, =1 {$[{role1}](itemHook)」が付与されました} =2 {$[{role1}](itemHook)」と「$[{role2}](itemHook)」が付与されました} other {「$[{role1}](itemHook)」、「$[{role2}](itemHook)」と他{extraCount, number}件のロールが付与されました。}}",
+  "CUSTOMIZE_COMMUNITY_EMPTY_DESCRIPTION": "[「チャンネル一覧」]({onBrowseChannels})からチャンネルを追加または削除できます。",
+  "CUSTOMIZE_COMMUNITY_EMPTY_HEADER": "まだカスタマイズオプションがありません。",
+  "CUSTOMIZE_COMMUNITY_PROFILE": "マイプロフィール",
+  "CUSTOMIZE_COMMUNITY_PROFILE_DESCRIPTION": "他のユーザーに表示されるあなたのプロフィールの見え方です！",
+  "ONBOARDING_CHOOSE_ALL_OPTIONS": "可能のものすべてを選択してください。",
+  "ONBOARDING_PROMPT_ANSWERS_NEW": "新選択肢",
+  "ONBOARDING_PROMPT_MEMBER_DESCRIPTION": "質問に答えてより多くのチャンネルやロールのアクセスをゲットしましょう。",
+  "ONBOARDING_PROMPT_QUESTIONS_HEADER": "カスタマイズの質問",
+  "OPT_IN_GUILD_NOTICE_CTA": "カスタマイズ"
+}
