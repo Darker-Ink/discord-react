@@ -58,7 +58,8 @@ export interface TextInputPressableLeadingText {
 
 export interface TextInputProps
   extends
-    FieldOwnProps,
+    // `error` is what shows here, as it goes with the checks of the input itself.
+    Omit<FieldOwnProps, 'errorMessage'>,
     Omit<
       InputHTMLAttributes<HTMLInputElement>,
       keyof FieldOwnProps | 'size' | 'value' | 'defaultValue' | 'onChange' | 'type'

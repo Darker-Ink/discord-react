@@ -108,7 +108,7 @@ export const OnboardingAnswerModal = ({
             maxLength={MaxLength.OnboardingAnswer}
             value={title}
             onChange={setTitle}
-            errorMessage={form.fieldErrors.title}
+            error={form.fieldErrors.title}
           />
 
           <TextInput

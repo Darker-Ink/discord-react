@@ -6,10 +6,13 @@ const COPIED_DURATION = 1000;
 
 type PassedProps = 'value' | 'placeholder' | 'disabled' | 'autoFocus' | 'hideMessage' | 'buttonColor';
 
-export type CopyFieldProps = Pick<CopyInputProps, PassedProps>;
+export interface CopyFieldProps extends Pick<CopyInputProps, PassedProps> {
+  /** What the button says once it's copied. */
+  copiedText?: string;
+}
 
 /** Text with a button that copies it, and says so for a second. */
-export const CopyField = (props: CopyFieldProps) => {
+export const CopyField = ({ copiedText = intl.string(t.COPIED), ...props }: CopyFieldProps) => {
   const [isCopied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -31,7 +34,7 @@ export const CopyField = (props: CopyFieldProps) => {
     <CopyInput
       buttonColor={ButtonColors.BRAND}
       {...props}
-      text={intl.string(isCopied ? t.COPIED : t.COPY)}
+      text={isCopied ? copiedText : intl.string(t.COPY)}
       mode={isCopied ? 'success' : 'default'}
       onCopy={(text) => void copy(text)}
     />

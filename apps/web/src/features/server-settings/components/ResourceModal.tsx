@@ -85,7 +85,7 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
 
       <SettingsSection
         title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD)}
-        description={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER)}
+        hint={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER)}
         trailing={
           <ThumbnailButton
             aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD)}

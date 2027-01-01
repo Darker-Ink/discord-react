@@ -7,7 +7,8 @@ import { ModalActionBarCheckbox, type ModalActionBarCheckboxProps } from './Moda
 
 export interface ConfirmModalProps extends Omit<ModalProps, 'actions' | 'actionBarInput' | 'notice'> {
   confirmText: string;
-  cancelText?: string;
+  // Null leaves the button out.
+  cancelText?: string | null;
   // Adds a checkbox (e.g. "Don't show again") before the buttons.
   checkboxProps?: ModalActionBarCheckboxProps;
   // Awaited before the modal closes; throwing keeps it open with an error notice. Call `setError`
@@ -34,7 +35,6 @@ export const ConfirmModal = ({
   ...props
 }: ConfirmModalProps) => {
   const { i18n } = useManaContext();
-  const defaultCancelText = i18n.CANCEL;
   const genericError = i18n.INLINE_NOTICE_GENERIC_ERROR;
   const [pending, setPending] = useState(false);
   const onCloseCallbackRef = useRef(onCloseCallback);
@@ -54,14 +54,18 @@ export const ConfirmModal = ({
   return (
     <Modal
       actions={[
-        {
-          text: cancelText ?? defaultCancelText,
-          variant: 'secondary',
-          onClick: () => {
-            onCancel?.();
-            props.onClose();
-          },
-        },
+        ...(cancelText === null
+          ? []
+          : [
+              {
+                text: cancelText ?? i18n.CANCEL,
+                variant: 'secondary' as const,
+                onClick: () => {
+                  onCancel?.();
+                  props.onClose();
+                },
+              },
+            ]),
         {
           text: confirmText,
           variant: variant === 'critical' ? 'critical-primary' : variant,

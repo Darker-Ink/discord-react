@@ -189,7 +189,7 @@ export const SoundModal = ({ guildId, servers, sound, ...props }: SoundModalProp
             maxLength={ExpressionLimits.SoundName}
             value={name}
             onChange={setName}
-            errorMessage={fieldErrors.name}
+            error={fieldErrors.name}
           />
 
           <RelatedEmojiField

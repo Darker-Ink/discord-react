@@ -24,9 +24,8 @@ export const TransferPreview = ({ from, to }: { from: Person; to: Person }) => (
     <Text className={styles.question} variant="body-md/normal">
       {intl.format(t.CONFIRM_CHANGE_DM_OWNER, {
         usernameHook: (_, key) => (
-          <span key={key}>
-            <Avatar className={styles.icon} size="SIZE_16" src={getDefaultAvatarURL(to, 16)} aria-hidden />{' '}
-            <strong>{getDisplayName(to)}</strong>
+          <span key={key} className={styles.name}>
+            {getDisplayName(to)}
           </span>
         ),
       })}

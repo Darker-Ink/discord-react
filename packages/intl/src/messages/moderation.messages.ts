@@ -125,6 +125,7 @@ export default defineMessages({
   REMOVE_TIME_OUT: 'Remove Timeout',
   REPORT_TO_MOD_RESOLVE_CONFIRM_DESCRIPTION:
     'This will update the status of the flag to "Resolved". You can view and reopen them.',
+  REPORT_TO_MOD_RESOLVE_CONFIRM_DONT_SHOW_AGAIN: "Don't show again",
   REPORT_TO_MOD_RESOLVE_CONFIRM_HEADER: 'Resolve flag?',
   REPORT_TO_MOD_RESOLVE_CONFIRM_RESOLVE: 'Resolve',
   REVOKE_BAN: 'Revoke Ban',

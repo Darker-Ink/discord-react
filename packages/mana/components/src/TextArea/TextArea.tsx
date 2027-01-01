@@ -11,7 +11,9 @@ import { TextAreaAutosize } from './TextAreaAutosize';
 import styles from './TextArea.module.css';
 
 export interface TextAreaProps
-  extends FieldOwnProps, Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, keyof FieldOwnProps | 'value' | 'onChange'> {
+  extends
+    Omit<FieldOwnProps, 'errorMessage'>,
+    Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, keyof FieldOwnProps | 'value' | 'onChange'> {
   value?: string;
   /** Grow with the content, from `rows` up to `maxRows`. */
   autosize?: boolean;

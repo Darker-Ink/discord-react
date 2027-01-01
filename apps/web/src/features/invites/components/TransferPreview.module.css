@@ -28,7 +28,6 @@
   text-align: center;
 }
 
-.icon {
-  display: inline-block;
-  vertical-align: middle;
+.name {
+  color: var(--text-strong);
 }

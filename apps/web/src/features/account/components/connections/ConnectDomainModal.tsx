@@ -84,7 +84,6 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
               text: intl.string(t.NEXT),
               type: 'submit',
               loading: connecting.isPending,
-              autoFocus: false,
               onClick: undefined,
             },
           },

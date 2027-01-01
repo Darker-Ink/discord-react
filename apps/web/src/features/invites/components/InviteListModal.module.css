@@ -2,6 +2,7 @@
   overflow: hidden;
   box-sizing: border-box;
   width: 100%;
+  margin-bottom: var(--space-16);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background-color: var(--background-mod-muted);

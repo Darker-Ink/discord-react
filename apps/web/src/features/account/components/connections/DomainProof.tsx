@@ -13,7 +13,7 @@ interface DomainProofProps {
 
 const ProofField = ({ label, value }: { label: string; value: string }) => (
   <Field label={label}>
-    <CopyField buttonColor={ButtonColors.PRIMARY} value={value} />
+    <CopyField buttonColor={ButtonColors.PRIMARY} copiedText={intl.string(t.COPY)} value={value} />
   </Field>
 );
 

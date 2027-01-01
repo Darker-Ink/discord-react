@@ -73,9 +73,11 @@ export const moderationModals = {
 
   resolveReport: defineConfirm(({ channelId }: { channelId: string }) => ({
     setting: 'resolveReport',
+    settingLabel: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_DONT_SHOW_AGAIN),
     title: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_HEADER),
     subtitle: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_DESCRIPTION),
     confirmText: intl.string(t.REPORT_TO_MOD_RESOLVE_CONFIRM_RESOLVE),
+    cancelText: null,
     variant: 'primary',
     onConfirm: () => client.reports.resolveFlag(channelId),
   })),
