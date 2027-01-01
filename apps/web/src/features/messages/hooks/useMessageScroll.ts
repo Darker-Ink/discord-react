@@ -27,10 +27,13 @@ interface MessageScrollOptions {
   history: History;
   loader: HistoryLoader;
   jump: Jump | null;
+
+  /** Whether there's a line above the first new message. */
+  hasUnread: boolean;
 }
 
 /** Decides where the messages are scrolled to, and loads more of them when that's close to an end. */
-export const useMessageScroll = ({ channelId, history, loader, jump }: MessageScrollOptions) => {
+export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }: MessageScrollOptions) => {
   const view = useRenderWindow();
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
 
@@ -228,7 +231,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
       handleNewPage();
     }
 
-    pages.handleRender(history);
+    pages.handleRender(history, hasUnread);
     shown.current = history;
 
     trim();

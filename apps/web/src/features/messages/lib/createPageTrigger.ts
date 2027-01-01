@@ -5,6 +5,9 @@ import type { ScrollElements } from './createScrollElements';
 /** More messages start loading this far before the user gets to where they end. */
 export const LOAD_DISTANCE = 500;
 
+/** While there's a line for new messages, older ones wait until their placeholder is in view: they'd move the line up. */
+const UNREAD_LOAD_DISTANCE = -18;
+
 /** A page that's less high than this has nothing to see, like when all of it is hidden. */
 const MIN_PAGE_HEIGHT = 100;
 
@@ -12,6 +15,8 @@ const MIN_PAGE_HEIGHT = 100;
 export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoader) => {
   /** What's on the screen. When something newer comes, it's too early to tell what's missing. */
   let shown: History | null = null;
+
+  let hasUnread = false;
 
   /** Of everything that scrolls, when a page was requested. */
   let heightBefore: number | null = null;
@@ -33,8 +38,10 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
     const fromStart = scrollTop - (elements.topPlaceholder?.offsetHeight ?? 0);
     const fromEnd = scrollHeight - offsetHeight - scrollTop - (elements.bottomPlaceholder?.offsetHeight ?? 0);
 
+    const startDistance = hasUnread ? UNREAD_LOAD_DISTANCE : LOAD_DISTANCE;
+
     const isLoading =
-      (fromStart < LOAD_DISTANCE && loader.loadOlder()) || (fromEnd < LOAD_DISTANCE && loader.loadNewer());
+      (fromStart < startDistance && loader.loadOlder()) || (fromEnd < LOAD_DISTANCE && loader.loadNewer());
 
     if (isLoading) {
       heightBefore = scrollHeight;
@@ -45,8 +52,9 @@ export const createPageTrigger = (elements: ScrollElements, loader: HistoryLoade
     loadIfNeeded,
 
     /** Call it when the messages are on the screen. */
-    handleRender: (history: History) => {
+    handleRender: (history: History, hasUnreadLine: boolean) => {
       shown = history;
+      hasUnread = hasUnreadLine;
 
       if (history.isLoading) {
         return;
