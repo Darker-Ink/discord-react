@@ -1,0 +1,37 @@
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 520px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-32);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boosts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.servers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}

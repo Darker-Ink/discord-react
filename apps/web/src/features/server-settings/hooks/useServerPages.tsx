@@ -59,7 +59,7 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
     {
       key: 'server',
       label: name || intl.string(t.SERVER_SETTINGS),
-      pages: toPages(['profile', 'tag', 'engagement']),
+      pages: toPages(['profile', 'tag', 'engagement', 'boost-perks']),
     },
 
     ...GROUPS.map(({ key, label, pages }) => ({

@@ -210,6 +210,7 @@ export default defineMessages({
   AUTH_SESSIONS_UNKNOWN_LEGACY: 'Some older devices may not be shown here',
   AUTH_SESSIONS_UNKNOWN_LEGACY_LOG_OUT: 'To log them out, please [change your password](onClick)',
   AUTOMATIC_GAIN_CONTROL: 'Automatic Gain Control',
+  BILLING: 'Billing',
   CALL_SOUNDS_SETTINGS: 'Entrance Sounds',
   CALL_SOUNDS_SETTINGS_DESCRIPTION_2:
     'Choose a Soundboard sound to automatically play whenever you join a voice channel. Right-click on a voice channel to join without playing your entrance sound. [Learn More]({helpdeskArticle}).',
@@ -650,6 +651,8 @@ export default defineMessages({
     'The "Holographic" role style doesn\'t require you to select any colors.',
   PREMIUM_GIFTING_INTENT_FRIEND_ANNIVERSARY_NOTIFICATIONS: 'Friend Anniversary Notifications',
   PREMIUM_GIFTING_INTENT_FRIEND_ANNIVERSARY_NOTIFICATIONS_TITLE: 'A friend and I reach a friendship anniversary',
+  PREMIUM_GUILD_SUBSCRIPTION_TITLE: 'Server Boost',
+  PREMIUM_GUILD_SUBSCRIPTION_TITLE_PLURAL: 'Server Boosts',
   PREMIUM_GUILD_TIER_2_SHORT: 'LVL 2',
   PREMIUM_GUILD_TIER_UNLOCKED: 'Unlocked',
   PREVIEW_MARKDOWN_DESCRIPTION: 'Preview emoji, mentions, and markdown syntax as you type',

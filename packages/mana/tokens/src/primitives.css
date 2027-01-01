@@ -5,10 +5,14 @@
   --brand-gradient-blurple-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;
   --brand-gradient-blurple-dark: hsl(var(--brand-gradient-blurple-dark-hsl)/1);
   --brand-gradient-blurple-dark-hsl: 241.739 calc(var(--saturation-factor, 1) * 60%) 22.549%;
+  --guild-boosting-blue: hsl(var(--guild-boosting-blue-hsl)/1);
+  --guild-boosting-blue-hsl: 221.132 calc(var(--saturation-factor, 1) * 70.044%) 55.49%;
   --guild-boosting-pink: hsl(var(--guild-boosting-pink-hsl)/1);
   --guild-boosting-pink-hsl: 302.143 calc(var(--saturation-factor, 1) * 100%) 72.549%;
   --guild-boosting-pink-refresh: hsl(var(--guild-boosting-pink-refresh-hsl)/1);
   --guild-boosting-pink-refresh-hsl: 315.084 calc(var(--saturation-factor, 1) * 100%) 64.902%;
+  --guild-boosting-purple: hsl(var(--guild-boosting-purple-hsl)/1);
+  --guild-boosting-purple-hsl: 269.032 calc(var(--saturation-factor, 1) * 83.784%) 70.98%;
   --illo-blue-10-hsl: 235.2 calc(var(--saturation-factor, 1) * 100%) 95.098%;
   --illo-blue-20-hsl: 234.737 calc(var(--saturation-factor, 1) * 90.476%) 87.647%;
   --illo-blue-30: hsl(var(--illo-blue-30-hsl)/1);

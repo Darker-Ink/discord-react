@@ -15,6 +15,7 @@ export const samples: ModalSamples = {
     Notifications: () => openSettings('notifications_panel'),
     'Voice & Video': () => openSettings('voice_and_video_panel'),
     System: () => openSettings('system_panel'),
+    'Server Boost': () => openSettings('premium_guild_subscriptions_panel'),
     'Language & Time': () => openSettings('language_and_time_panel'),
     'Activity Privacy': () => openSettings('activity_privacy_panel'),
     'Connected Apps': () => openSettings('connected_apps_panel'),

@@ -19,9 +19,36 @@ export default defineMessages({
   BOOSTING_MARKETING_REDESIGN_EXPERIMENT_PERK_VANITY_URL: 'Custom Server Invite Link',
   FILE_UPLOAD_LIMIT_BOOSTED_GUILD_TIER_2: '50MB',
   FILE_UPLOAD_LIMIT_BOOSTED_GUILD_TIER_3: '100MB',
+  GUILD_BOOSTING_USER_SETTINGS_ACTIVE_BOOSTS_DESCRIPTION:
+    'These are your purchased Boosts, powering your favorite servers. [Learn more]({helpdeskArticle})',
+  GUILD_BOOSTING_USER_SETTINGS_APPLIED_GUILD_BOOST_UNKNOWN_GUILD: 'Unknown Server',
+  GUILD_BOOSTING_USER_SETTINGS_BOOST_ANY_SERVER: 'Boost any server',
+  GUILD_BOOSTING_USER_SETTINGS_BOOST_COOLDOWN: 'Cooldown until {date}',
+  GUILD_BOOSTING_USER_SETTINGS_DESCRIPTION:
+    'Boosting a server unlocks perks for everyone in that server. You can manage your Boosts here (add, subtract, cancel — just beware the 7 day cooldown). [Learn more]({helpdeskArticle})',
+  GUILD_BOOSTING_USER_SETTINGS_HEADING_UNAPPLIED_GUILD_BOOST_HEADING_V2:
+    'Your {numUnappliedGuildBoostSlots, plural, one {Boost} other {Boosts}} {numUnappliedGuildBoostSlots, plural, one {is} other {are}} waiting!',
+  GUILD_BOOSTING_USER_SETTINGS_HEADING_UNAPPLIED_GUILD_BOOST_SUBHEADING:
+    'Just waiting here until you choose a server to give {numUnappliedGuildBoostSlots, plural, one {it} other {them}} to!',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_ANIMATED_GUILD_ICON: 'an animated server icon',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_AUDIO_QUALITY: '{bitrate}kbps audio quality',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_CUSTOM_ROLE_ICONS: 'custom role icons',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_EMOJI_SLOTS: '{numEmojiSlots} emoji slots',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_GUILD_BANNER: 'a server banner',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_GUILD_INVITE_BACKGROUND: 'a server invite background',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_SOUNDBOARD_SLOTS: '{numSoundboardSlots} soundboard slots',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_STICKER_SLOTS: '{numStickerSlots} sticker slots',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_STREAM_QUALITY: '{resolution} & {framerate}fps stream quality',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_TEMPLATE: 'This Boost helped unlock **{perk}** for everyone',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_UPLOAD_SIZE_LIMIT: '{filesize} upload size limit',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_VANITY_URL: 'a custom invite link',
+  GUILD_BOOSTING_USER_SETTINGS_PERK_VIDEO_STAGE_SEATS: '{numVideoStageSeats} video stage seats',
+  GUILD_BOOSTING_USER_SETTINGS_SUBTITLE_ACTIVE_BOOSTS: 'Active Boosts',
+  GUILD_BOOSTING_USER_SETTINGS_UNAPPLIED_GUILD_BOOST_DESCRIPTION: 'Looks like this Boost could use a new home!',
   GUILD_SETTINGS_BOOST_PERKS: 'Boost Perks',
   GUILD_SETTINGS_GUILD_PREMIUM_PERK_TITLE_TIER_ANY_AUDIO_QUALITY: '{bitrate, number} kbps audio quality',
   GUILD_SUBSCRIPTION_PURCHASE_MODAL_ACTIVATED_CLOSE_BUTTON: 'Nice!',
+  NAVIGATE_TO_GUILD: 'Go to server',
   POWERUP_COOLDOWN_WARNING:
     "This perk can't be disabled within {cooldownDays, plural, one {# day} other {# days}} of enabling.",
   POWERUP_GROUP_BADGE_PACKS_DESCRIPTION: 'Stand out with special, themed badge packs for your Server Tag.',
@@ -49,6 +76,12 @@ export default defineMessages({
   PREMIUM_GUILD_BOOST_THIS_SERVER: 'Boost this server',
   PREMIUM_GUILD_BOOST_TRANSFERRED_DESCRIPTION: 'You just Boosted {guildName}.',
   PREMIUM_GUILD_BOOST_TRANSFERRED_TITLE: 'Boost Transferred',
+  PREMIUM_GUILD_COOLDOWN_AVAILABLE_COUNTDOWN_DAYS:
+    'Cooldown! Boost cannot be moved for {days, plural, one {# day} other {# days}}.',
+  PREMIUM_GUILD_COOLDOWN_AVAILABLE_COUNTDOWN_HOURS:
+    'Cooldown! Boost cannot be moved for {hours, plural, one {# hour} other {# hours}} and {minutes, plural, one {# minute} other {# minutes}}.',
+  PREMIUM_GUILD_COOLDOWN_AVAILABLE_COUNTDOWN_MINUTES:
+    'Cooldown! Boost cannot be moved for {minutes, plural, one {# minute} other {# minutes}}.',
   PREMIUM_GUILD_PERKS_MODAL_BUTTON_SUBSCRIBE_THIS_SERVER: 'Boost This Server',
   PREMIUM_GUILD_PERKS_MODAL_HEADER_SUBSCRIPTION_COUNT:
     '{subscriptions, plural, =0 {No Boosts} one {# Boost} other {# Boosts}}',
@@ -71,7 +104,9 @@ export default defineMessages({
   PREMIUM_GUILD_SUBSCRIBE_UNUSED_SLOTS_NEXT: 'Next',
   PREMIUM_GUILD_SUBSCRIPTION: 'Boost',
   PREMIUM_GUILD_SUBSCRIPTION_APPLY_GUILD_NOT_FOUND: "Couldn't find any guilds by that name.",
+  PREMIUM_GUILD_SUBSCRIPTION_DURATION_SHORTENED: 'Since {date, date, medium}',
   PREMIUM_GUILD_SUBSCRIPTION_TRANSFER_BUTTON: 'Transfer Boost',
+  PREMIUM_GUILD_SUBSCRIPTION_TRANSFER_BUTTON_DISABLED_TOOLTIP: 'This Boost is on cooldown',
   PREMIUM_GUILD_SUBSCRIPTION_TRANSFER_HERE: 'Transfer here',
   RECENT_ACTIVITY: 'Recent Activity',
   SKILL_TREES_AND_MORE: '...and more!',

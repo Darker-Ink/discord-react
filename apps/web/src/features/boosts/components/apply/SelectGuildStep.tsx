@@ -8,19 +8,21 @@ import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import styles from './SelectGuildStep.module.css';
 import type { StepProps } from './types';
 
+const NO_IDS: string[] = [];
+
 interface SelectGuildStepProps extends StepProps {
-  isTransfer: boolean;
+  isTransfer?: boolean;
 
   /** Where the boosts are already. */
-  hiddenIds: string[];
+  hiddenIds?: string[];
 
   onSelect: (guild: Guild) => void;
 }
 
 /** Which server the boosts go to. */
 export const SelectGuildStep = ({
-  isTransfer,
-  hiddenIds,
+  isTransfer = false,
+  hiddenIds = NO_IDS,
   onSelect,
   onClose,
   transitionState,

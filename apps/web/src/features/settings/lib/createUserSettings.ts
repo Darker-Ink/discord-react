@@ -11,6 +11,7 @@ import { dataAndPrivacyPage } from '@/features/settings/pages/data-and-privacy/d
 import { messagingPermissionsPage } from '@/features/settings/pages/messaging-permissions/messagingPermissionsPage';
 import { notificationsPage } from '@/features/settings/pages/notifications/notificationsPage';
 import { voiceAndVideoPage } from '@/features/settings/pages/voice-and-video/voiceAndVideoPage';
+import { serverBoostPage } from '@/features/settings/pages/server-boost/serverBoostPage';
 import { systemPage } from '@/features/settings/pages/system/systemPage';
 import { languageAndTimePage } from '@/features/settings/pages/language-and-time/languageAndTimePage';
 import { activityPrivacyPage } from '@/features/settings/pages/activity-privacy/activityPrivacyPage';
@@ -34,6 +35,12 @@ export const createUserSettings = () =>
       title: t.USER_SETTINGS_USER_SECTION,
       isTitleHidden: true,
       items: [accountPage, dataAndPrivacyPage, messagingPermissionsPage, notificationsPage],
+    }),
+
+    section({
+      key: 'billing_section',
+      title: t.BILLING,
+      items: [serverBoostPage],
     }),
 
     section({

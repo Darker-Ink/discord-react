@@ -1,0 +1,56 @@
+.card {
+  overflow: clip;
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+  background: var(--background-surface-high);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12);
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.gem {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.picture {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.badge {
+  position: absolute;
+  top: 27px;
+  inset-inline-start: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--background-surface-high);
+  border-radius: var(--radius-round);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  line-height: 20px;
+  background: var(--white);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

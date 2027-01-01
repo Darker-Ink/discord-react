@@ -13,6 +13,10 @@ export const boostModals = {
     import('./components/modals/DisablePowerupModal').then((module) => module.DisablePowerupModal),
   ),
 
+  pickBoostedServer: defineModal(() =>
+    import('./components/apply/PickBoostedServerModal').then((module) => module.PickBoostedServerModal),
+  ),
+
   applyBoosts: defineModal(() =>
     import('./components/apply/ApplyBoostsModal').then((module) => module.ApplyBoostsModal),
   ),

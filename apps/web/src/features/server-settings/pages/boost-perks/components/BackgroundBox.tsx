@@ -1,7 +1,18 @@
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
-import { Anchor, Clickable, FocusRing, ImagePlusIcon, PencilIcon, tokens } from 'discord-mana';
+import {
+  Anchor,
+  Clickable,
+  FocusRing,
+  ImagePlusIcon,
+  isThemeLight,
+  PencilIcon,
+  tokens,
+  useThemeContext,
+} from 'discord-mana';
 import styles from './BackgroundBox.module.css';
+
+const { PRIMARY_400, PRIMARY_500 } = tokens.unsafe_rawColors;
 
 interface BackgroundBoxProps {
   url: string | null;
@@ -14,12 +25,13 @@ interface BackgroundBoxProps {
 
 /** A wide picture of the server that can be changed. */
 export const BackgroundBox = ({ url, onPick, onRemove }: BackgroundBoxProps) => {
+  const { theme } = useThemeContext();
   const Icon = url ? PencilIcon : ImagePlusIcon;
   const style = { backgroundImage: url ? `url("${url}")` : undefined };
 
   const icon = (
     <div className={styles.icon}>
-      <Icon size="custom" width={18} height={18} color={tokens.unsafe_rawColors.PRIMARY_500} />
+      <Icon size="custom" width={18} height={18} color={isThemeLight(theme) ? PRIMARY_500 : PRIMARY_400} />
     </div>
   );
 

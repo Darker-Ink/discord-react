@@ -1,6 +1,10 @@
 {
   "BOOSTING_MARKETING_REDESIGN_EXPERIMENT_PERK_ANIMATED_GUILD_BANNER": "Animated server banner",
   "BOOSTING_MARKETING_REDESIGN_EXPERIMENT_PERK_GUILD_BANNER_ANIMATED": "Animated server banner",
+  "GUILD_BOOSTING_USER_SETTINGS_ACTIVE_BOOSTS_DESCRIPTION": "These are your purchased Boosts, powering your favourite servers. [Learn more]({helpdeskArticle})",
+  "GUILD_BOOSTING_USER_SETTINGS_DESCRIPTION": "Boosting a server unlocks perks for everyone in that server. You can manage your Boosts here (add, subtract, cancel – just beware the 7-day cooldown). [Learn more]({helpdeskArticle})",
+  "GUILD_BOOSTING_USER_SETTINGS_PERK_AUDIO_QUALITY": "{bitrate} kbps audio quality",
+  "GUILD_BOOSTING_USER_SETTINGS_PERK_STREAM_QUALITY": "{resolution} & {framerate} fps stream quality",
   "POWERUP_COOLDOWN_WARNING": "This perk can’t be disabled within {cooldownDays, plural, one {# day} other {# days}} of enabling.",
   "POWERUP_WARNING_VANITY_URL_DISABLED": "Your Custom Invite Link will stop working immediately, but the URL will be reserved for you for 30 more days before it’s released.",
   "PREMIUM_GUILD_BOOST_TRANSFERRED_DESCRIPTION": "You’ve just Boosted {guildName}.",
