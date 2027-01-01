@@ -56,7 +56,7 @@ export const BioField = ({ form }: { form: ProfileForm }) => {
   const resolvers = useMemo(() => createResolvers(guildId), [guildId]);
   const { bio: warning } = useQuarantineErrors(user.id, guildId, guildId !== null);
 
-  const { isEditing, text, setText, start, commit, onKeyDown, containerRef, buttonRef } = useInPlaceEditing({
+  const { isEditing, text, setText, start, commit, onKeyDown, onBlur, containerRef, buttonRef } = useInPlaceEditing({
     value: own,
     onCommit: (bio) => change({ bio: bio.trim() }),
   });
@@ -77,7 +77,7 @@ export const BioField = ({ form }: { form: ProfileForm }) => {
   const message = error ?? warning;
 
   return (
-    <div ref={containerRef} className={styles.container} onKeyDown={onKeyDown}>
+    <div ref={containerRef} className={styles.container} onKeyDown={onKeyDown} onBlur={onBlur}>
       {isEditing ? (
         <ChannelTextArea
           type="PROFILE_BIO_INPUT"
@@ -91,10 +91,11 @@ export const BioField = ({ form }: { form: ProfileForm }) => {
           resolvers={resolvers}
           ref={editorRef}
           onChange={setText}
-          onSubmit={() => {
-            commit();
-
-            return Promise.resolve({ shouldClear: false, shouldRefocus: false });
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.defaultPrevented) {
+              event.preventDefault();
+              commit();
+            }
           }}
         />
       ) : (

@@ -2337,6 +2337,7 @@ export const HelpArticle = {
   CommunityGuidelines: '360035969312',
   DiscoveryGuidelines: '4409308485271',
   CustomTypingIndicator: '42962943077271',
+  DisplayNameStyles: '33833879643927',
   Encryption: '25968222946071',
   FavoritesServer: '38810584460439',
   ForcedColors: '1500010454681',

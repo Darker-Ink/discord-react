@@ -1,7 +1,12 @@
-/* Room for the handles at the start, and for the bar that saves changes at the end. */
+/* With room for the handles at the start. */
 .board {
   gap: 12px;
   margin-inline-start: calc(var(--custom-modal-v2-gutter) * -1);
-  padding-bottom: 100px;
   padding-inline-start: var(--custom-modal-v2-gutter);
+}
+
+@media (max-height: 1000px) {
+  .hasSaveBar {
+    padding-bottom: 100px;
+  }
 }

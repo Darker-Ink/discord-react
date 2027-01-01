@@ -1,0 +1,36 @@
+.modal {
+  border-radius: var(--radius-sm);
+}
+
+.fitted {
+  width: unset;
+}
+
+.spinner {
+  align-self: center;
+  margin: 8px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.close {
+  margin-inline-end: -8px;
+  padding: 0;
+}
+
+.inside {
+  margin-inline-end: 0;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer {
+  gap: var(--space-8);
+}

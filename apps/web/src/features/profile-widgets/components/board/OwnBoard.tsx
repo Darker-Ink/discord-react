@@ -7,6 +7,7 @@ import {
   type ProfileWidget,
 } from '@discord/core';
 import { intl } from '@discord/i18n';
+import { clsx } from 'clsx';
 import {
   ProfileWidget as WidgetCard,
   UserProfileTabScroller,
@@ -29,10 +30,13 @@ interface OwnBoardProps {
 
   /** Their profile couldn't be loaded, so they can't change anything. */
   hasFailed: boolean;
+
+  /** The bar that saves changes floats over the end of it. */
+  hasSaveBar: boolean;
 }
 
 /** The widgets on the user's own profile, which they change right there. */
-export const OwnBoard = ({ user, hasFailed }: OwnBoardProps) => {
+export const OwnBoard = ({ user, hasFailed, hasSaveBar }: OwnBoardProps) => {
   const { widgets } = useOwnWidgets();
   const applications = useClientStore('widgetConfigs', (state) => state.applications);
 
@@ -49,16 +53,18 @@ export const OwnBoard = ({ user, hasFailed }: OwnBoardProps) => {
     return isApplicationWidget(widget) ? (applications[widget.data.application_id]?.name ?? '') : '';
   };
 
+  const className = clsx(styles.board, hasSaveBar && styles.hasSaveBar);
+
   if (widgets.length === 0) {
     return (
-      <UserProfileTabScroller>
+      <UserProfileTabScroller className={className}>
         <EmptyBoard hasFailed={hasFailed} />
       </UserProfileTabScroller>
     );
   }
 
   return (
-    <UserProfileTabScroller className={styles.board}>
+    <UserProfileTabScroller className={className}>
       <BoardHeader isFull={widgets.length >= MAX_PROFILE_WIDGETS} />
 
       {widgets.map((widget, index) => (

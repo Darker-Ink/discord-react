@@ -3,6 +3,9 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './profile-editor' };
 
 export default defineMessages({
+  COLLECTIBLES_NITRO_EXCLUSIVE: 'Nitro exclusive',
+  CUSTOM_COLOR_ARIA_LABEL: 'Custom color, {color}',
+  CUSTOM_GRADIENT_NUMBERED: 'Custom Gradient Color {number}',
   DISPLAY_NAME_EFFECT_GRADIENT: 'Gradient',
   DISPLAY_NAME_EFFECT_GUMMY: 'Gummy',
   DISPLAY_NAME_EFFECT_NEON: 'Neon',
@@ -23,6 +26,18 @@ export default defineMessages({
   DISPLAY_NAME_FONT_PIXELIFY: '8Bit',
   DISPLAY_NAME_FONT_SINISTRE: 'Vampyre',
   DISPLAY_NAME_FONT_ZILLA_SLAB: 'Tempo',
+  DISPLAY_NAME_STYLES_COLOR_PRESET_A11Y_LABEL: 'Color option {number}: {hexList}',
+  DISPLAY_NAME_STYLES_MODAL_CHAT_PREVIEW: 'does anyone read this?',
+  DISPLAY_NAME_STYLES_MODAL_CHOOSE_COLOR: 'Choose Color',
+  DISPLAY_NAME_STYLES_MODAL_CHOOSE_EFFECT: 'Choose Effect',
+  DISPLAY_NAME_STYLES_MODAL_CHOOSE_FONT: 'Choose Font',
+  DISPLAY_NAME_STYLES_MODAL_DISABLED_APPLY_TOOLTIP: 'Add colors first',
+  DISPLAY_NAME_STYLES_MODAL_NON_LATIN_DISCLAIMER:
+    'At this time, the selected font only supports Latin-based characters.',
+  DISPLAY_NAME_STYLES_MODAL_SURPRISE_ME: 'Surprise Me',
+  DISPLAY_NAME_STYLES_MODAL_THEME_TOGGLE_DESCRIPTION:
+    'Note: Display name colors and effects will not appear in servers. Styles may also look different across Discord and light/dark mode. [Learn more]({helpArticleLink})',
+  DISPLAY_NAME_STYLES_MODAL_TITLE: 'Change Display Name Style',
   USER_PROFILE_BIO_PROMPT_1: 'Describe yourself in a haiku',
   USER_PROFILE_BIO_PROMPT_10: 'Your vibe in five words',
   USER_PROFILE_BIO_PROMPT_2: 'Describe yourself like a game character',
@@ -93,9 +108,15 @@ export default defineMessages({
   USER_PROFILE_SELECT_PROFILE_LABEL: 'Select profile',
   USER_PROFILE_STREAMER_MODE_TAKEOVER_HEADING: 'Streamer mode enabled',
   USER_SETTINGS_CHANGE_PRIMARY_GUILD_TAG_LABEL: 'Change Server Tag',
+  USER_SETTINGS_COLLECTIBLES_APPLY_BUTTON: 'Apply',
+  USER_SETTINGS_COLLECTIBLES_AVATAR_DECORATIONS_SUBHEADER: 'Your Decorations',
   USER_SETTINGS_COLLECTIBLES_CHANGE_AVATAR_DECORATION: 'Change Avatar Decoration',
   USER_SETTINGS_COLLECTIBLES_CHANGE_PROFILE_EFFECT: 'Change Profile Effect',
   USER_SETTINGS_COLLECTIBLES_CHANGE_PROFILE_FRAME: 'Change Profile Frame',
+  USER_SETTINGS_COLLECTIBLES_NAMEPLATES_SUBHEADER: 'Your Nameplates',
+  USER_SETTINGS_COLLECTIBLES_NITRO_EXCLUSIVE_SUBHEADER: 'Exclusive to Nitro',
+  USER_SETTINGS_COLLECTIBLES_PROFILE_EFFECTS_SUBHEADER: 'Your Effects',
+  USER_SETTINGS_COLLECTIBLES_PROFILE_FRAMES_SUBHEADER: 'Your Frames',
   USER_SETTINGS_COLLECTIBLES_REMOVE_AVATAR_DECORATION: 'Remove Avatar Decoration',
   USER_SETTINGS_COLLECTIBLES_REMOVE_PROFILE_EFFECT: 'Remove Profile Effect',
   USER_SETTINGS_COLLECTIBLES_REMOVE_PROFILE_FRAME: 'Remove Profile Frame',
@@ -105,4 +126,5 @@ export default defineMessages({
   USER_SETTINGS_PROFILE_COLOR_ACCENT_BUTTON_A11Y_LABEL: 'Accent color, selected: {colorHex}',
   USER_SETTINGS_PROFILE_COLOR_PRIMARY_BUTTON_A11Y_LABEL: 'Primary color, selected: {colorHex}',
   USER_SETTINGS_RESET_PROFILE_EFFECT: 'Reset Effect',
+  WIDGETS_PENDING_CHANGES_ALERT_ON_CLOSE_ATTEMPT: 'You must save or reset your changes before closing your profile.',
 });

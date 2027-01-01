@@ -1,0 +1,42 @@
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.decoration {
+  width: 64px;
+  height: 64px;
+}
+
+.preview {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  width: 280px;
+  height: 212px;
+  margin-top: 24px;
+  border: 2px solid transparent;
+}
+
+.big,
+.column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background-base-lowest);
+  border-radius: 4px;
+}
+
+.big {
+  width: 208px;
+}
+
+.column {
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px;
+}

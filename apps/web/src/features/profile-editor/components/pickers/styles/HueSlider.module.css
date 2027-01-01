@@ -1,0 +1,30 @@
+.popout {
+  width: 240px;
+  padding: var(--space-8);
+  background: var(--background-base-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.track {
+  position: relative;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.thumb {
+  position: absolute;
+  top: -2px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 36px;
+  border: 2px solid var(--white-500);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 2px rgb(0 0 0 / 10%),
+    0 1px 4px rgb(0 0 0 / 25%);
+  transform: translateX(-10px);
+}

@@ -1,4 +1,5 @@
 export * from './displayNameStyles';
+export * from './gummyColors';
 export * from './DisplayNameStylesContext';
 export {
   normalizeDisplayNameStyles,

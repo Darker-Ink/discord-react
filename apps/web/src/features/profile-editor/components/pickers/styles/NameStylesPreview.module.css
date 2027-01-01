@@ -1,0 +1,87 @@
+.preview {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-12);
+  background-color: var(--background-base-lower);
+}
+
+.cards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+  margin: var(--space-32) auto 0;
+  padding-inline-start: var(--space-16);
+  user-select: none;
+}
+
+.cards .profile {
+  z-index: 0;
+  justify-content: flex-start;
+  width: 300px;
+}
+
+.cards .message {
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 320px;
+  margin-block: -10px -5px;
+  margin-inline-start: 25px;
+  padding-block: 20px;
+  padding-inline: 70px 20px;
+  background-color: var(--background-surface-high);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.cards .nameplate {
+  z-index: 2;
+  width: 280px;
+  background-color: var(--background-surface-highest);
+  border: 1px solid var(--border-subtle);
+}
+
+.footer {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--space-16) var(--space-16);
+}
+
+.preview .backdrop {
+  position: absolute;
+  inset: 0;
+  min-width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.banner {
+  position: absolute;
+  inset: 0;
+  background-position: bottom;
+  background-size: 100%;
+  opacity: 0.3;
+  filter: saturate(0.5);
+  mask-image: linear-gradient(180deg, #000 0, transparent 280px);
+  pointer-events: none;
+}
+
+.banner::after {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(15px);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 50%) 0, #000 280px);
+  content: '';
+}
+
+:global(.theme-light) .banner {
+  opacity: 0.4;
+}

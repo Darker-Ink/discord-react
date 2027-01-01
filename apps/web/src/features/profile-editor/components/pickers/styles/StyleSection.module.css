@@ -1,0 +1,10 @@
+.section:not(:nth-child(2)) {
+  margin-top: var(--space-24);
+}
+
+.title {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  margin-bottom: var(--space-8);
+}

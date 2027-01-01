@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
 import { getShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { NameplateRow } from '@/features/profile-form/components/NameplateRow';
-import { ProfilePreview } from './preview/ProfilePreview';
+import { ProfilePreview } from '@/features/profile-form/components/preview/ProfilePreview';
 import styles from './ProfileLayout.module.css';
 
 interface ProfileLayoutProps {

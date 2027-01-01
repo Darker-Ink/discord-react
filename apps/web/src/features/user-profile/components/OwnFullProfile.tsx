@@ -1,5 +1,6 @@
 import { ME, previewProfileBadges, type User } from '@discord/core';
-import type { APIProfileUser, APIUserProfile } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { AccessibilityAnnouncer, type APIProfileUser, type APIUserProfile } from 'discord-mana';
 import { useMemo, useRef } from 'react';
 import { useCloseGuard } from '@/features/modals';
 import { useEditing } from '@/features/profile-editor';
@@ -19,6 +20,8 @@ import { useShake } from '@/shared/hooks/useShake';
 import { ProfileContexts } from './ProfileContexts';
 import { ProfileNotice } from './ProfileNotice';
 import { ProfileSaveBar } from './ProfileSaveBar';
+
+const EMPHASIS_DURATION = 2500;
 
 /** The user's profile as it would be after saving. */
 const useEditedProfile = (form: ProfileForm) => {
@@ -43,7 +46,7 @@ export const OwnFullProfile = ({ currentUser, ...props }: FullProfileProps & { c
   const changes = useProfileChanges(guildId);
   const widgets = useWidgetChanges();
   const hasNitro = useNitroFeature('profileCustomization');
-  const [isEmphasized, emphasize] = useEmphasis();
+  const [isEmphasized, emphasize] = useEmphasis(EMPHASIS_DURATION);
   const shake = useShake(contentRef);
   const data = useProfileData(user, guildId, useEditedProfile(form));
   const modalProps = useFullProfile({ ...props, user }, data);
@@ -57,6 +60,10 @@ export const OwnFullProfile = ({ currentUser, ...props }: FullProfileProps & { c
     if (hasChanges) {
       shake();
       emphasize();
+
+      AccessibilityAnnouncer.announce(
+        `${intl.string(t.SETTINGS_NOTICE_MESSAGE)} ${intl.string(t.WIDGETS_PENDING_CHANGES_ALERT_ON_CLOSE_ATTEMPT)}`,
+      );
     }
 
     return hasChanges;
@@ -94,7 +101,7 @@ export const OwnFullProfile = ({ currentUser, ...props }: FullProfileProps & { c
         canLeaveTab={(section) => !stopForChanges(section === 'WIDGETS' && widgets.hasChanges)}
         tabContents={{
           ...modalProps.tabContents,
-          WIDGETS: <OwnBoard user={user} hasFailed={hasFailed && !data.profile} />,
+          WIDGETS: <OwnBoard user={user} hasFailed={hasFailed && !data.profile} hasSaveBar={changes.hasChanges} />,
         }}
         toolbar={<ProfileSaveBar changes={changes} isEmphasized={isEmphasized} />}
         notice={<ProfileNotice />}

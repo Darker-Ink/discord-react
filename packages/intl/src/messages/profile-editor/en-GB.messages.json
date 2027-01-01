@@ -1,4 +1,10 @@
 {
+  "CUSTOM_COLOR_ARIA_LABEL": "Custom colour, {color}",
+  "CUSTOM_GRADIENT_NUMBERED": "Custom Gradient Colour {number}",
+  "DISPLAY_NAME_STYLES_COLOR_PRESET_A11Y_LABEL": "Colour option {number}: {hexList}",
+  "DISPLAY_NAME_STYLES_MODAL_CHOOSE_COLOR": "Choose Colour",
+  "DISPLAY_NAME_STYLES_MODAL_DISABLED_APPLY_TOOLTIP": "Add colours first",
+  "DISPLAY_NAME_STYLES_MODAL_THEME_TOGGLE_DESCRIPTION": "Note: Display name colours and effects will not appear in servers. Styles may also look different across Discord and light/dark mode. [Learn more]({helpArticleLink})",
   "USER_PROFILE_BIO_PROMPT_7": "What’s your villain origin story?",
   "USER_PROFILE_BIO_PROMPT_9": "Your vibe – chaotic, calm or somewhere in between?",
   "USER_PROFILE_EDITING_CHANGE_BANNER_COLOR_BUTTON": "Change Banner Colour",

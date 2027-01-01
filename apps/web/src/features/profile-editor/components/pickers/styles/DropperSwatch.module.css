@@ -1,0 +1,30 @@
+.empty {
+  background: var(--background-mod-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--white-500);
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.dropper {
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 45%));
+}
+
+.dark {
+  color: var(--black-500);
+}
+
+.onCircle {
+  background: var(--white-500);
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 0 var(--space-4) var(--white-500);
+}

@@ -1,0 +1,49 @@
+.list {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  margin-top: var(--space-8);
+}
+
+.swatch {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: var(--space-40);
+  height: var(--space-40);
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.stripe {
+  flex: 1 1 0;
+}
+
+.selected::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--background-brand);
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
+}
+
+:global(.enable-forced-colors) .swatch {
+  outline: 1px solid ButtonText;
+  forced-color-adjust: none;
+}
+
+:global(.enable-forced-colors) .selected::after {
+  border-color: Highlight;
+}

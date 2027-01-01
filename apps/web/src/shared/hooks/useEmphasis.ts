@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const DURATION = 1000;
-
-/** Returns whether something stands out, and a function that makes it stand out for a second. */
-export const useEmphasis = () => {
+/** Returns whether something stands out, and a function that makes it stand out for a moment. */
+export const useEmphasis = (duration = 1000) => {
   const [isEmphasized, setIsEmphasized] = useState(false);
   const emphasize = useCallback(() => setIsEmphasized(true), []);
 
@@ -12,10 +10,10 @@ export const useEmphasis = () => {
       return;
     }
 
-    const timer = setTimeout(() => setIsEmphasized(false), DURATION);
+    const timer = setTimeout(() => setIsEmphasized(false), duration);
 
     return () => clearTimeout(timer);
-  }, [isEmphasized]);
+  }, [isEmphasized, duration]);
 
   return [isEmphasized, emphasize] as const;
 };

@@ -34,6 +34,14 @@
   width: 100%;
 }
 
+.small {
+  padding: 0;
+}
+
+.small .sample {
+  background-color: var(--background-surface-higher);
+}
+
 .behind {
   box-sizing: border-box;
   inset: 0;

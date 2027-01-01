@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
+
+const getOpenPopoutId = (container: HTMLElement | null) => {
+  return container?.querySelector('[aria-expanded="true"][aria-controls]')?.getAttribute('aria-controls');
+};
 
 /** Popouts of the field, like emoji, aren't in it, but pressing something in them isn't leaving it. */
 const isInside = (target: EventTarget | null, container: HTMLElement | null) => {
@@ -6,7 +11,7 @@ const isInside = (target: EventTarget | null, container: HTMLElement | null) => 
     return true;
   }
 
-  const popoutId = container?.querySelector('[aria-expanded="true"][aria-controls]')?.getAttribute('aria-controls');
+  const popoutId = getOpenPopoutId(container);
 
   return Boolean(popoutId && target.closest(`#${CSS.escape(popoutId)}`));
 };
@@ -22,6 +27,7 @@ export const useInPlaceEditing = ({ value, onCommit }: InPlaceEditingOptions) =>
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
   const isEditing = edited !== undefined;
+  const hasReducedMotion = useReducedMotion();
 
   const stop = (isKept: boolean) => {
     if (isKept && edited !== undefined && edited !== value) {
@@ -48,11 +54,11 @@ export const useInPlaceEditing = ({ value, onCommit }: InPlaceEditingOptions) =>
       }
     };
 
-    containerRef.current?.scrollIntoView({ block: 'nearest' });
+    containerRef.current?.scrollIntoView({ block: 'nearest', behavior: hasReducedMotion ? 'auto' : 'smooth' });
     document.addEventListener('mousedown', leave);
 
     return () => document.removeEventListener('mousedown', leave);
-  }, [isEditing]);
+  }, [isEditing, hasReducedMotion]);
 
   const stopWithKey = (isKept: boolean) => {
     stop(isKept);
@@ -67,6 +73,14 @@ export const useInPlaceEditing = ({ value, onCommit }: InPlaceEditingOptions) =>
     commit: () => stopWithKey(true),
     containerRef,
     buttonRef,
+
+    onBlur: ({ relatedTarget }: FocusEvent) => {
+      const { current: container } = containerRef;
+
+      if (isEditing && !isInside(relatedTarget, container) && !getOpenPopoutId(container)) {
+        stop(true);
+      }
+    },
 
     onKeyDown: (event: KeyboardEvent) => {
       if (isEditing && event.key === 'Escape' && !event.defaultPrevented) {

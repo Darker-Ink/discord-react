@@ -12,14 +12,15 @@ import styles from './PreviewAvatar.module.css';
 interface PreviewAvatarProps {
   form: ProfileForm;
   shown: ShownProfile;
+  isStatic: boolean;
 }
 
 /** Opens a menu to change the avatar or its decoration. In a server that needs Nitro. */
-export const PreviewAvatar = ({ form, shown }: PreviewAvatarProps) => {
+export const PreviewAvatar = ({ form, shown, isStatic }: PreviewAvatarProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const hasNitro = useNitroFeature('profileCustomization');
 
-  if (form.guildId && !hasNitro) {
+  if (isStatic || (form.guildId && !hasNitro)) {
     return (
       <div className={styles.avatar}>
         <PreviewPicture shown={shown} />

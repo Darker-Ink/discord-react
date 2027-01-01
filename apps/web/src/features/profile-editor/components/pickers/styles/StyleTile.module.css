@@ -1,0 +1,25 @@
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 66px;
+  overflow: hidden;
+  background-color: var(--background-mod-muted);
+  border: 1px solid var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.selected {
+  border-color: var(--brand-500);
+}
+
+/* Four in a row. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 88px);
+  gap: var(--space-8);
+}

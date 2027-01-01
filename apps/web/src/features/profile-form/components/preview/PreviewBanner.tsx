@@ -9,10 +9,11 @@ interface PreviewBannerProps {
   form: ProfileForm;
   displayProfile: DisplayProfile;
   avatarSrc: string | null;
+  isStatic: boolean;
 }
 
 /** With Nitro a press changes it. Without it there's nothing to change but the color. */
-export const PreviewBanner = ({ form, displayProfile, avatarSrc }: PreviewBannerProps) => {
+export const PreviewBanner = ({ form, displayProfile, avatarSrc, isStatic }: PreviewBannerProps) => {
   const hasNitro = useNitroFeature('profileCustomization');
 
   return (
@@ -23,7 +24,8 @@ export const PreviewBanner = ({ form, displayProfile, avatarSrc }: PreviewBanner
       themeType="POPOUT"
       canUsePremiumProfileCustomization={hasNitro}
       overlay={
-        hasNitro && (
+        hasNitro &&
+        !isStatic && (
           <Clickable className={styles.change} onClick={() => changeBanner(form)}>
             <PencilIcon size="xs" color="white" />
 
