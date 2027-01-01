@@ -67,6 +67,8 @@ export interface FloatingLayerProps {
   focus?: FloatingLayerFocus;
   returnFocusElement?: HTMLElement | null;
   dismissOnEscapeKey?: boolean;
+  // Escape closes the layers around this one too, as in a submenu.
+  escapeKeyBubbles?: boolean;
   ownerDocument?: Document;
   open: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -98,6 +100,7 @@ const FloatingLayerInner = ({
   focus = 'none',
   returnFocusElement,
   dismissOnEscapeKey = true,
+  escapeKeyBubbles = false,
   ownerDocument = document,
   open,
   onOpenChange,
@@ -202,7 +205,7 @@ const FloatingLayerInner = ({
     [refs, parentLayer],
   );
 
-  const dismiss = useDismiss(context, { escapeKey: dismissOnEscapeKey });
+  const dismiss = useDismiss(context, { escapeKey: dismissOnEscapeKey, bubbles: { escapeKey: escapeKeyBubbles } });
   const hover = useHover(context, {
     restMs: hoverDelay,
     delay: { open: hoverDelay, close: 0 },

@@ -272,6 +272,7 @@ const MenuSubmenu = ({
       shiftPadding={8}
       maxHeight={360}
       onOpenChange={setHovered}
+      escapeKeyBubbles
       spacing={4}
       alignmentSpacing={SUBMENU_ALIGNMENT_SPACING}
       placement={placement}
@@ -331,6 +332,7 @@ const MenuSubmenuList = ({
     <FloatingLayer
       open={hovered || isFocused}
       onOpenChange={setHovered}
+      escapeKeyBubbles
       trigger="hover"
       spacing={4}
       placement="right-start"
