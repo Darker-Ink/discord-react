@@ -101,6 +101,8 @@
   white-space: pre-wrap;
 }
 .input.field {
+  /* Inputs are bolder in the light theme, but this one has to be as wide as the text that it covers. */
+  font-weight: inherit;
   inset-block: calc(var(--custom-editable-text-block-padding) - 1px);
   inset-inline-start: 0;
   padding-block: 1px;
