@@ -1,1 +1,6 @@
-{ "STATUS_ONLINE_MOBILE": "Online via Mobile" }
+{
+  "COLOR_HEX": "Colour {hex}",
+  "PICK_A_COLOR": "Pick a Colour",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Pick a colour from the page",
+  "STATUS_ONLINE_MOBILE": "Online via Mobile"
+}

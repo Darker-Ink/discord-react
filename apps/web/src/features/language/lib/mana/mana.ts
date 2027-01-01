@@ -89,4 +89,12 @@ export const createManaText = (): ManaI18n => ({
   MINIMUM_VALUE_ERROR: (min) => intl.formatToPlainString(t.MINIMUM_VALUE_ERROR, { min }),
   MAXIMUM_VALUE_ERROR: (max) => intl.formatToPlainString(t.MAXIMUM_VALUE_ERROR, { max }),
   GLOBAL_BANNER_COUNTDOWN_TIME_LEFT: (time) => intl.formatToPlainString(t.GLOBAL_BANNER_COUNTDOWN_TIME_LEFT, { time }),
+
+  PICK_A_COLOR: intl.string(t.PICK_A_COLOR),
+  PICK_A_COLOR_FROM_THE_PAGE: intl.string(t.PICK_A_COLOR_FROM_THE_PAGE),
+  COLOR_HEX: (hex) => intl.formatToPlainString(t.COLOR_HEX, { hex }),
+  GRADIENT: intl.string(t.ROLE_STYLE_GRADIENT),
+  VIDEO_ENLARGE_AND_PLAY: intl.string(t.VIDEO_ENLARGE_AND_PLAY),
+  VIEW_ALL_COUNT: (count) => intl.formatToPlainString(t.VIDEO_CALL_VIEW_ALL_COUNT, { count }),
+  AND_OTHERS: (count) => intl.formatToPlainString(t.USER_SUMMARY_AND_OTHERS, { count }),
 });

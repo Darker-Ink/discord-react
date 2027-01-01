@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "글자 수, {remainingCharacters, number}자 남음",
   "CHARACTER_COUNT_LIMIT_REACHED": "글자 수 제한 도달",
   "CLEAR_SELECTION": "지우기",
+  "COLOR_HEX": "색상 {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "캘린더 열기",
   "EARLY_ACCESS": "얼리 액세스",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "오류",
@@ -38,8 +39,11 @@
   "MODAL_DONT_SHOW_AGAIN": "다시 보지 않기",
   "PAUSE": "일시 정지",
   "PERCENT_COMPLETE": "{percent}% 완료",
+  "PICK_A_COLOR": "색상 고르기",
+  "PICK_A_COLOR_FROM_THE_PAGE": "페이지에서 색상 고르기",
   "PLAY": "게임 시작",
   "PRESS_DELETE_TO_REMOVE_TAG": "삭제하려면 버튼을 누르세요.",
+  "ROLE_STYLE_GRADIENT": "그라데이션",
   "SELECTED_TAGS_HEADING": "선택됨",
   "SELECT_PLACEHOLDER": "선택...",
   "STATUS_DND": "방해 금지",
@@ -48,5 +52,8 @@
   "STATUS_ONLINE_MOBILE": "모바일에서 온라인 접속 중",
   "STATUS_ONLINE_VR": "VR을 통해 온라인으로 접속하세요",
   "STATUS_STREAMING": "방송 중",
-  "STEP_INDICATOR": "{stepCount}단계 중 {stepNumber}단계"
+  "STEP_INDICATOR": "{stepCount}단계 중 {stepNumber}단계",
+  "USER_SUMMARY_AND_OTHERS": "외 {count, number}명",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "모두 보기 ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "확대하고 영상 재생"
 }

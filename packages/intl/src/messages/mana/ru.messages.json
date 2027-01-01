@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Количество символов, осталось {remainingCharacters, plural, one {# символ} few {# символа} other {# символов}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Достигнуто макс. количество символов",
   "CLEAR_SELECTION": "Очистить",
+  "COLOR_HEX": "Цвет {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Открыть календарь",
   "EARLY_ACCESS": "Ранний доступ",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Ошибка",
@@ -46,8 +47,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Больше не показывать",
   "PAUSE": "Пауза",
   "PERCENT_COMPLETE": "Завершено на {percent} процентов",
+  "PICK_A_COLOR": "Выберите цвет",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Выберите цвет на странице",
   "PLAY": "Играть",
   "PRESS_DELETE_TO_REMOVE_TAG": "Нажмите на крестик, чтобы удалить.",
+  "ROLE_STYLE_GRADIENT": "Градиент",
   "SELECTED_TAGS_HEADING": "Выбрано",
   "SELECT_PLACEHOLDER": "Выберите...",
   "STATUS_DND": "Не беспокоить",
@@ -56,5 +60,8 @@
   "STATUS_ONLINE_MOBILE": "В сети (моб. устройство)",
   "STATUS_ONLINE_VR": "В сети с VR-гарнитуры",
   "STATUS_STREAMING": "Стримит",
-  "STEP_INDICATOR": "Шаг {stepNumber} из {stepCount}"
+  "STEP_INDICATOR": "Шаг {stepNumber} из {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "и ещё {count, plural, few {# человека} other {# человек}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Посмотреть все ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Увеличить и запустить видео"
 }

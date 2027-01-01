@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Zeichenanzahl, {remainingCharacters, number} Zeichen verbleibend",
   "CHARACTER_COUNT_LIMIT_REACHED": "Zeichenlimit erreicht",
   "CLEAR_SELECTION": "Löschen",
+  "COLOR_HEX": "Farbe {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Kalender öffnen",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Fehler",
   "FEEDBACK_POSITIVE_ICON_A11Y_LABEL": "Erfolg",
@@ -46,8 +47,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Nicht erneut anzeigen",
   "PAUSE": "Anhalten",
   "PERCENT_COMPLETE": "{percent} % abgeschlossen",
+  "PICK_A_COLOR": "Farbe wählen",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Farbe von der Seite wählen",
   "PLAY": "Spielen",
   "PRESS_DELETE_TO_REMOVE_TAG": "Klicke zum Entfernen auf „Löschen“.",
+  "ROLE_STYLE_GRADIENT": "Farbverlauf",
   "SELECTED_TAGS_HEADING": "Ausgewählt",
   "SELECT_PLACEHOLDER": "Auswählen …",
   "STATUS_DND": "Bitte nicht stören",
@@ -56,5 +60,8 @@
   "STATUS_ONLINE_MOBILE": "Via Mobilgerät online",
   "STATUS_ONLINE_VR": "Online über VR",
   "STATUS_STREAMING": "Streamt",
-  "STEP_INDICATOR": "Schritt {stepNumber} von {stepCount}"
+  "STEP_INDICATOR": "Schritt {stepNumber} von {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "und {count, plural, one {# weiterer} other {# weitere}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Alle anzeigen ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Video vergrößern und abspielen"
 }

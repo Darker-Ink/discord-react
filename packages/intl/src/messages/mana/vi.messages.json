@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Số ký tự, còn lại {remainingCharacters, number} ký tự",
   "CHARACTER_COUNT_LIMIT_REACHED": "Đã đạt giới hạn ký tự",
   "CLEAR_SELECTION": "Xóa",
+  "COLOR_HEX": "Màu {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Mở lịch",
   "EARLY_ACCESS": "Truy Cập Sớm",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Lỗi",
@@ -38,8 +39,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Không hiển thị lại nội dung này",
   "PAUSE": "Dừng",
   "PERCENT_COMPLETE": "Tỷ lệ hoàn thành {percent}",
+  "PICK_A_COLOR": "Chọn một màu",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Chọn một màu từ trang",
   "PLAY": "Chơi",
   "PRESS_DELETE_TO_REMOVE_TAG": "Nhấn xóa để gỡ bỏ.",
+  "ROLE_STYLE_GRADIENT": "Chuyển Màu",
   "SELECTED_TAGS_HEADING": "Đã chọn",
   "SELECT_PLACEHOLDER": "Chọn...",
   "STATUS_DND": "Vui Lòng Không Làm Phiền",
@@ -48,5 +52,8 @@
   "STATUS_ONLINE_MOBILE": "Trực tuyến trên điện thoại",
   "STATUS_ONLINE_VR": "Trực tuyến qua VR",
   "STATUS_STREAMING": "Đang stream",
-  "STEP_INDICATOR": "Bước {stepNumber} / {stepCount}"
+  "STEP_INDICATOR": "Bước {stepNumber} / {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "và {count, number} người khác",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Xem tất cả ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Phóng to và phát video"
 }

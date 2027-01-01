@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Liczba znaków, pozostało: {remainingCharacters, number}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Osiągnięto limit znaków",
   "CLEAR_SELECTION": "Wyczyść",
+  "COLOR_HEX": "Kolor {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Otwórz kalendarz",
   "EARLY_ACCESS": "Wczesny dostęp",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Błąd",
@@ -36,6 +37,8 @@
   "MODAL_DONT_SHOW_AGAIN": "Nie pokazuj ponownie",
   "PAUSE": "Wstrzymaj",
   "PERCENT_COMPLETE": "{percent} procent ukończono",
+  "PICK_A_COLOR": "Wybór koloru",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Wybierz kolor ze strony",
   "PLAY": "Graj",
   "PRESS_DELETE_TO_REMOVE_TAG": "Naciśnij X, aby usunąć.",
   "SELECTED_TAGS_HEADING": "Zaznaczone",
@@ -46,5 +49,8 @@
   "STATUS_ONLINE_MOBILE": "Dostępny mobilnie",
   "STATUS_ONLINE_VR": "Online przez VR",
   "STATUS_STREAMING": "Streamowanie",
-  "STEP_INDICATOR": "Krok {stepNumber} z {stepCount}"
+  "STEP_INDICATOR": "Krok {stepNumber} z {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "i {count, plural, one {# inna osoba} few {# inne osoby} other {# innych osób}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Wyświetl wszystko ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Powiększ i odtwórz wideo"
 }

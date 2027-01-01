@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "文字数カウント、残り{remainingCharacters, number}文字",
   "CHARACTER_COUNT_LIMIT_REACHED": "字数の上限に達しました",
   "CLEAR_SELECTION": "クリア",
+  "COLOR_HEX": "色{hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "カレンダーを開く",
   "EARLY_ACCESS": "早期アクセス",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "エラー",
@@ -41,8 +42,11 @@
   "MODAL_DONT_SHOW_AGAIN": "次回から表示しない",
   "PAUSE": "ポーズ",
   "PERCENT_COMPLETE": "{percent}パーセント完了",
+  "PICK_A_COLOR": "色を選択",
+  "PICK_A_COLOR_FROM_THE_PAGE": "ページから色を選択",
   "PLAY": "プレイ",
   "PRESS_DELETE_TO_REMOVE_TAG": "削除するには削除マークを押します。",
+  "ROLE_STYLE_GRADIENT": "グラデーション",
   "SELECTED_TAGS_HEADING": "選択済み",
   "SELECT_PLACEHOLDER": "選択...",
   "STATUS_DND": "取り込み中",
@@ -51,5 +55,8 @@
   "STATUS_ONLINE_MOBILE": "モバイル経由のオンライン",
   "STATUS_ONLINE_VR": "VR経由でオンライン",
   "STATUS_STREAMING": "配信",
-  "STEP_INDICATOR": "ステップ {stepNumber} / {stepCount}"
+  "STEP_INDICATOR": "ステップ {stepNumber} / {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "と他{count, number}人",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "全て表示（{count}）",
+  "VIDEO_ENLARGE_AND_PLAY": "拡大して動画を再生"
 }

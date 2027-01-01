@@ -9,13 +9,12 @@ import {
   useListItem,
   useListNavigator,
 } from '../ListNavigator';
+import { useManaContext } from '../ManaContext';
 import { tokens } from '../tokens';
 import { DEFAULT_ROLE_COLOR, getDarkness, getGradientBackground, int2hex } from './colorUtils';
 import styles from './ColorPicker.module.css';
 
 // The client's English strings.
-const GRADIENT_LABEL = 'Gradient';
-const PICK_A_COLOR_LABEL = 'Pick a Color';
 
 export interface ColorPickerSwatchProps {
   color: number | null | undefined;
@@ -50,6 +49,7 @@ export const ColorPickerSwatch = ({
   className,
   'aria-selected': ariaSelected,
 }: ColorPickerSwatchProps) => {
+  const { i18n } = useManaContext();
   const listItemProps = useListItem(listItemId ?? `color-${color}`);
   const background: CSSProperties =
     isGradient && gradientColors != null && gradientColors.length > 0
@@ -88,7 +88,7 @@ export const ColorPickerSwatch = ({
         disabled={disabled}
         onClick={() => onClick?.(isGradient ? gradientColors : color)}
         style={{ ...style, ...background }}
-        aria-label={ariaLabel ?? (isGradient ? GRADIENT_LABEL : (background.backgroundColor as string | undefined))}
+        aria-label={ariaLabel ?? (isGradient ? i18n.GRADIENT : (background.backgroundColor as string | undefined))}
         {...listItemProps}
         role={ariaSelected != null ? 'option' : listItemProps.role}
         aria-selected={ariaSelected}
@@ -207,6 +207,7 @@ export const ColorPicker = ({
   shouldRenderSingleRow = false,
   swatchClassName,
 }: ColorPickerProps) => {
+  const { i18n } = useManaContext();
   const fullWidth = gradientWidth === '100%';
   const navigator = useListNavigator({
     id: 'color-picker',
@@ -220,7 +221,7 @@ export const ColorPicker = ({
     <div
       className={clsx(styles.colorPickerRow, { [styles.singleRow]: shouldRenderSingleRow })}
       role={shouldRenderSingleRow ? 'listbox' : undefined}
-      aria-label={shouldRenderSingleRow ? PICK_A_COLOR_LABEL : undefined}
+      aria-label={shouldRenderSingleRow ? i18n.PICK_A_COLOR : undefined}
       aria-orientation={shouldRenderSingleRow ? 'horizontal' : undefined}
     >
       {isGradient

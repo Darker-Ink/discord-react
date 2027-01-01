@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { Avatar, AvatarSizes, getAvatarSize, type AvatarSize } from '../Avatar';
 import { HiddenVisually } from '../HiddenVisually';
+import { useManaContext } from '../ManaContext';
 import { Text, type TextColor, type TextVariant } from '../Text';
 import { Tooltip } from '../Tooltip';
 import styles from './StackedAvatars.module.css';
@@ -25,9 +26,6 @@ export const getDisplayName = (user: StackedAvatarsUser) =>
       : isNonEmpty(user.username)
         ? user.username
         : '???';
-
-// The client's English string.
-const formatOthersCount = (count: number) => `and ${count} ${count === 1 ? 'other' : 'others'}`;
 
 const getSizeClassName = (size: AvatarSize = AvatarSizes.SIZE_24) => {
   switch (size) {
@@ -124,16 +122,20 @@ export const StackedAvatarsOverflowCount = ({
   color = 'interactive-text-default',
   size = AvatarSizes.SIZE_24,
   className,
-}: StackedAvatarsOverflowCountProps) => (
-  <Text
-    variant={textVariant ?? getOverflowTextVariant(size)}
-    color={color}
-    className={clsx(styles.overflow, getSizeClassName(size), className)}
-  >
-    <HiddenVisually>{formatOthersCount(count)}</HiddenVisually>
-    <span aria-hidden>{count > 99 ? '>99' : `+${count}`}</span>
-  </Text>
-);
+}: StackedAvatarsOverflowCountProps) => {
+  const { i18n } = useManaContext();
+
+  return (
+    <Text
+      variant={textVariant ?? getOverflowTextVariant(size)}
+      color={color}
+      className={clsx(styles.overflow, getSizeClassName(size), className)}
+    >
+      <HiddenVisually>{i18n.AND_OTHERS(count)}</HiddenVisually>
+      <span aria-hidden>{count > 99 ? '>99' : `+${count}`}</span>
+    </Text>
+  );
+};
 
 StackedAvatarsOverflowCount.displayName = 'StackedAvatarsOverflowCount';
 

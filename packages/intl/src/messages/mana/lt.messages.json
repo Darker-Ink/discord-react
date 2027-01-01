@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Simbolių skaičius, liko {remainingCharacters, plural, one {# simbolis} few {# simboliai} other {# simbolių}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Pasiekta simbolių skaičiaus riba",
   "CLEAR_SELECTION": "Išvalyti",
+  "COLOR_HEX": "Spalva {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Atidaryti kalendorių",
   "EARLY_ACCESS": "Išankstinė prieiga",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Klaida",
@@ -40,8 +41,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Neberodyti",
   "PAUSE": "Pristabdyti",
   "PERCENT_COMPLETE": "{percent} % baigta",
+  "PICK_A_COLOR": "Pasirinkite Spalvą",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Pasirink vieną iš puslapio spalvų",
   "PLAY": "Žaisti",
   "PRESS_DELETE_TO_REMOVE_TAG": "Paspausk Ištrinti, kad pašalintum.",
+  "ROLE_STYLE_GRADIENT": "Pereinančios spalvos",
   "SELECTED_TAGS_HEADING": "Pasirinkti",
   "SELECT_PLACEHOLDER": "Pasirink...",
   "STATUS_DND": "Netrukdyti",
@@ -50,5 +54,8 @@
   "STATUS_ONLINE_MOBILE": "Prisijungęs per mobilųjį įrenginį",
   "STATUS_ONLINE_VR": "Prisijungęs per VR",
   "STATUS_STREAMING": "Transliuojama",
-  "STEP_INDICATOR": "{stepNumber} veiksmas iš {stepCount}"
+  "STEP_INDICATOR": "{stepNumber} veiksmas iš {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "ir {count, plural, one {# kitas} few {# kiti} other {# kitų}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Peržiūrėti visus ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Padidinti ir paleisti vaizdo įrašą"
 }

@@ -42,8 +42,11 @@
   "MODAL_DONT_SHOW_AGAIN": "No mostrar de nuevo",
   "PAUSE": "Pausar",
   "PERCENT_COMPLETE": "{percent} % completado",
+  "PICK_A_COLOR": "Elegir un color",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Elige un color de la página",
   "PLAY": "Jugar",
   "PRESS_DELETE_TO_REMOVE_TAG": "Presiona Eliminar para quitar la etiqueta.",
+  "ROLE_STYLE_GRADIENT": "Degradado",
   "SELECTED_TAGS_HEADING": "Seleccionadas",
   "SELECT_PLACEHOLDER": "Selecciona...",
   "STATUS_DND": "No molestar",
@@ -51,5 +54,8 @@
   "STATUS_ONLINE_MOBILE": "En línea en un dispositivo móvil",
   "STATUS_ONLINE_VR": "En línea a través de realidad virtual",
   "STATUS_STREAMING": "Transmitiendo",
-  "STEP_INDICATOR": "Paso {stepNumber} de {stepCount}"
+  "STEP_INDICATOR": "Paso {stepNumber} de {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "y {count, plural, one {# persona más} other {# personas más}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Ver todos ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Ampliar y reproducir video"
 }

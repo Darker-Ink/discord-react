@@ -20,7 +20,6 @@ import {
 } from '../Popover';
 import styles from './VideoPopover.module.css';
 
-const ENLARGE_AND_PLAY_VIDEO = 'Enlarge and play video';
 
 const VideoPopoverCloseButton = ({
   onClick,
@@ -163,7 +162,8 @@ export const VideoPopover = ({
 }: VideoPopoverProps) => {
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
   const windowFocused = useWindowFocused();
-  const isWindowFocused = useManaContext().isWindowFocused?.() ?? windowFocused;
+  const { i18n, isWindowFocused: getIsWindowFocused } = useManaContext();
+  const isWindowFocused = getIsWindowFocused?.() ?? windowFocused;
   const videoRef = useRef<HTMLVideoElement>(null);
   const isAnimatedImage = isAnimatedImageUrl(previewUrl);
   const isImage = isStaticImageUrl(previewUrl);
@@ -204,7 +204,7 @@ export const VideoPopover = ({
       )}
       {!disableMediaViewer && (
         <div className={styles.playButton}>
-          <PlayPauseButton playing={false} size="sm" aria-label={ENLARGE_AND_PLAY_VIDEO} onClick={handleWatchVideo} />
+          <PlayPauseButton playing={false} size="sm" aria-label={i18n.VIDEO_ENLARGE_AND_PLAY} onClick={handleWatchVideo} />
         </div>
       )}
     </>

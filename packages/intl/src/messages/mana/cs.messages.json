@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Počet znaků, zbývá {remainingCharacters, plural, one {# znak} other {# znaků}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Bylo dosaženo limitu znaků",
   "CLEAR_SELECTION": "Vymazat",
+  "COLOR_HEX": "Barva {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Otevřít kalendář",
   "EARLY_ACCESS": "Předběžný přístup",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Chyba",
@@ -35,8 +36,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Příště nezobrazovat",
   "PAUSE": "Pozastavit",
   "PERCENT_COMPLETE": "{percent} % dokončeno",
+  "PICK_A_COLOR": "Vyberte barvu",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Vybrat barvu ze stránky",
   "PLAY": "Hrát",
   "PRESS_DELETE_TO_REMOVE_TAG": "Stiskem klávesy Odstranit odstraníš.",
+  "ROLE_STYLE_GRADIENT": "Barevný přechod",
   "SELECTED_TAGS_HEADING": "Vybrané",
   "SELECT_PLACEHOLDER": "Vyber…",
   "STATUS_DND": "Nerušit",
@@ -45,5 +49,8 @@
   "STATUS_ONLINE_MOBILE": "Online přes mobil",
   "STATUS_ONLINE_VR": "Online přes VR",
   "STATUS_STREAMING": "Streamuje",
-  "STEP_INDICATOR": "Krok {stepNumber} z {stepCount}"
+  "STEP_INDICATOR": "Krok {stepNumber} z {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "a {count, plural, one {# další} few {# další} other {# dalších}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Zobrazit vše ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Zvětšit a přehrát video"
 }

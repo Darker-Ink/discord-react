@@ -12,6 +12,7 @@ import {
 import clsx from 'clsx';
 import { AccessibilityAnnouncer } from '../AccessibilityAnnouncer';
 import { FocusRing, type FocusRingProps } from '../FocusRing';
+import { useManaContext } from '../ManaContext';
 import { Spinner, SpinnerTypes } from '../Spinner';
 import underlineStyles from './LinkUnderline.module.css';
 import styles from './LegacyButton.module.css';
@@ -52,8 +53,6 @@ export type ButtonColor = (typeof ButtonColors)[keyof typeof ButtonColors];
 export type ButtonSizeClass = (typeof ButtonSizes)[keyof typeof ButtonSizes];
 
 // The client's English strings for the submitting announcements.
-const SUBMITTING_STARTED_LABEL = 'Loading';
-const SUBMITTING_FINISHED_LABEL = 'Loading finished';
 
 export interface LegacyButtonStyleOptions {
   look?: ButtonLook;
@@ -155,6 +154,7 @@ export const LegacyButton = ({
   submittingFinishedLabel,
   ...rest
 }: LegacyButtonProps) => {
+  const { i18n } = useManaContext();
   const inactive = disabled || submitting;
   // A disabled button gets no mouse events, so hover handlers move to an overlay on a wrapper.
   const wrapped = inactive && (onMouseEnter != null || onMouseLeave != null);
@@ -163,12 +163,12 @@ export const LegacyButton = ({
   useEffect(() => {
     if (submitting === true) {
       wasSubmitting.current = true;
-      AccessibilityAnnouncer.announce(submittingStartedLabel ?? SUBMITTING_STARTED_LABEL);
+      AccessibilityAnnouncer.announce(submittingStartedLabel ?? i18n.BUTTON_LOADING_STARTED_LABEL);
     }
     if (submitting === false && wasSubmitting.current === true) {
-      AccessibilityAnnouncer.announce(submittingFinishedLabel ?? SUBMITTING_FINISHED_LABEL);
+      AccessibilityAnnouncer.announce(submittingFinishedLabel ?? i18n.BUTTON_LOADING_FINISHED_LABEL);
     }
-  }, [submitting, submittingStartedLabel, submittingFinishedLabel]);
+  }, [submitting, submittingStartedLabel, submittingFinishedLabel, i18n]);
 
   const button = (
     <FocusRing {...focusProps} offset={getRingOffset(look, focusProps?.offset)}>

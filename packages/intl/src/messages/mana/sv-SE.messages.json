@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Antal tecken, {remainingCharacters, number} tecken återstår",
   "CHARACTER_COUNT_LIMIT_REACHED": "Teckengräns uppnådd",
   "CLEAR_SELECTION": "Rensa",
+  "COLOR_HEX": "Färg {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Öppna kalendern",
   "EARLY_ACCESS": "Tidig tillgång",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Fel",
@@ -40,8 +41,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Visa inte igen",
   "PAUSE": "Paus",
   "PERCENT_COMPLETE": "{percent} procent klart",
+  "PICK_A_COLOR": "Välj en färg",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Välj en färg från sidan",
   "PLAY": "Spela",
   "PRESS_DELETE_TO_REMOVE_TAG": "Tryck på ”X” för att ta bort.",
+  "ROLE_STYLE_GRADIENT": "Toning",
   "SELECTED_TAGS_HEADING": "Valda",
   "SELECT_PLACEHOLDER": "Välj ...",
   "STATUS_DND": "Stör ej",
@@ -49,5 +53,8 @@
   "STATUS_INVISIBLE": "Osynlig",
   "STATUS_ONLINE_MOBILE": "Online via mobil",
   "STATUS_STREAMING": "Streamar",
-  "STEP_INDICATOR": "Steg {stepNumber} av {stepCount}"
+  "STEP_INDICATOR": "Steg {stepNumber} av {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "och {count, plural, one {en till} other {# till}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Se alla ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Förstora och spela video"
 }

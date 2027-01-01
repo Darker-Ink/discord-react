@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { Avatar } from '../Avatar';
 import { Clickable } from '../Clickable';
 import { Dialog } from '../Dialog';
+import { useManaContext } from '../ManaContext';
 import { Popout } from '../Popout';
 import { ScrollerThin } from '../Scroller';
 import { Text } from '../Text';
@@ -89,6 +90,7 @@ export const StackedAvatarsWithList = ({
   renderUserPopout,
   ...labels
 }: StackedAvatarsWithListProps) => {
+  const { i18n } = useManaContext();
   const overflowRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -124,7 +126,7 @@ export const StackedAvatarsWithList = ({
             innerRef={overflowRef}
             className={styles.button}
             aria-expanded={isOpen}
-            aria-label={`View all (${overflow})`}
+            aria-label={i18n.VIEW_ALL_COUNT(overflow)}
             onClick={() => openUserList()}
           >
             <StackedAvatarsOverflowCount

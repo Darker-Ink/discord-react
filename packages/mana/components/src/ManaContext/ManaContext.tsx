@@ -85,6 +85,13 @@ export const DEFAULT_MANA_I18N = {
   MINIMUM_VALUE_ERROR: (value: number) => `Must be ${value} or more.`,
   MAXIMUM_VALUE_ERROR: (value: number) => `Must be ${value} or less.`,
   GLOBAL_BANNER_COUNTDOWN_TIME_LEFT: (time: string) => `${time} left`,
+  PICK_A_COLOR: 'Pick a Color',
+  PICK_A_COLOR_FROM_THE_PAGE: 'Pick a color from the page',
+  COLOR_HEX: (hex: string) => `Color ${hex}`,
+  GRADIENT: 'Gradient',
+  VIDEO_ENLARGE_AND_PLAY: 'Enlarge and play video',
+  VIEW_ALL_COUNT: (count: number) => `View all (${count})`,
+  AND_OTHERS: (count: number) => `and ${count} ${count === 1 ? 'other' : 'others'}`,
 };
 
 export type ManaI18n = typeof DEFAULT_MANA_I18N;

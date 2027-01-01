@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "จำนวนตัวอักษร {remainingCharacters, number} ตัว ที่เหลืออยู่",
   "CHARACTER_COUNT_LIMIT_REACHED": "ถึงขีดจำกัดตัวอักษรแล้ว",
   "CLEAR_SELECTION": "ล้าง",
+  "COLOR_HEX": "สี {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "เปิดปฏิทิน",
   "EARLY_ACCESS": "สิทธิใช้ก่อนใคร",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "ข้อผิดพลาด",
@@ -38,8 +39,11 @@
   "MODAL_DONT_SHOW_AGAIN": "อย่าแสดงสิ่งนี้อีก",
   "PAUSE": "พัก",
   "PERCENT_COMPLETE": "เสร็จแล้ว {percent} เปอร์เซ็นต์",
+  "PICK_A_COLOR": "เลือกสี",
+  "PICK_A_COLOR_FROM_THE_PAGE": "เลือกสีจากหน้า",
   "PLAY": "เล่น",
   "PRESS_DELETE_TO_REMOVE_TAG": "กดลบเพื่อลบ",
+  "ROLE_STYLE_GRADIENT": "การไล่สี",
   "SELECTED_TAGS_HEADING": "เลือกแล้ว",
   "SELECT_PLACEHOLDER": "เลือก...",
   "STATUS_DND": "ห้ามรบกวน",
@@ -48,5 +52,8 @@
   "STATUS_ONLINE_MOBILE": "ออนไลน์ผ่านโทรศัพท์มือถือ",
   "STATUS_ONLINE_VR": "ออนไลน์ผ่าน VR",
   "STATUS_STREAMING": "ถ่ายทอดสด",
-  "STEP_INDICATOR": "ขั้นที่ {stepNumber} จาก {stepCount}"
+  "STEP_INDICATOR": "ขั้นที่ {stepNumber} จาก {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "และคนอื่นๆ อีก {count, number} คน",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "ดูทั้งหมด ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "ขยายและเล่นวิดีโอ"
 }

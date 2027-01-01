@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Merkkimäärä, {remainingCharacters, plural, one {# merkki} other {# merkkiä}} jäljellä",
   "CHARACTER_COUNT_LIMIT_REACHED": "Merkkiraja täyttynyt",
   "CLEAR_SELECTION": "Tyhjennä",
+  "COLOR_HEX": "Väri {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Avaa kalenteri",
   "EARLY_ACCESS": "Ennakkojulkaisu",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Virhe",
@@ -43,8 +44,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Älä näytä uudelleen",
   "PAUSE": "Keskeytä",
   "PERCENT_COMPLETE": "{percent}-prosenttisesti valmis",
+  "PICK_A_COLOR": "Valitse väri",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Valitse väri sivulta",
   "PLAY": "Pelaa",
   "PRESS_DELETE_TO_REMOVE_TAG": "Poista painamalla Delete-näppäintä.",
+  "ROLE_STYLE_GRADIENT": "Liukuväritys",
   "SELECTED_TAGS_HEADING": "Valittu",
   "SELECT_PLACEHOLDER": "Valitse...",
   "STATUS_DND": "Älä häiritse",
@@ -53,5 +57,8 @@
   "STATUS_ONLINE_MOBILE": "Paikalla mobiilissa",
   "STATUS_ONLINE_VR": "Paikalla VR-ympäristössä",
   "STATUS_STREAMING": "Striimaa",
-  "STEP_INDICATOR": "Vaihe {stepNumber}/{stepCount}"
+  "STEP_INDICATOR": "Vaihe {stepNumber}/{stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "ja {count, plural, one {# muu} other {# muuta}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Näytä kaikki ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Suurenna ja toista video"
 }

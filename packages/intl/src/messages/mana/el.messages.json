@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Αριθμός χαρακτήρων, {remainingCharacters, plural, one {# χαρακτήρας} other {# χαρακτήρες}} ακόμα",
   "CHARACTER_COUNT_LIMIT_REACHED": "Έφτασες το όριο χαρακτήρων",
   "CLEAR_SELECTION": "Διαγραφή",
+  "COLOR_HEX": "Χρώμα {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Άνοιγμα ημερολογίου",
   "EARLY_ACCESS": "Πρώιμη Πρόσβαση",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Σφάλμα",
@@ -36,8 +37,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Να μην εμφανιστεί ξανά",
   "PAUSE": "Παύση",
   "PERCENT_COMPLETE": "{percent} τοις εκατό ολοκληρωμένο",
+  "PICK_A_COLOR": "Επιλέξτε ένα χρώμα",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Επίλεξε ένα χρώμα από τη σελίδα",
   "PLAY": "Παίξε",
   "PRESS_DELETE_TO_REMOVE_TAG": "Πάτα διαγραφή για αφαίρεση.",
+  "ROLE_STYLE_GRADIENT": "Διαβάθμιση",
   "SELECTED_TAGS_HEADING": "Επιλεγμένα",
   "SELECT_PLACEHOLDER": "Επίλεξε...",
   "STATUS_DND": "Μην ενοχλείτε",
@@ -46,5 +50,8 @@
   "STATUS_ONLINE_MOBILE": "Σύνδεση μέσω κινητού",
   "STATUS_ONLINE_VR": "Σε σύνδεση μέσω VR",
   "STATUS_STREAMING": "Ζωντανά",
-  "STEP_INDICATOR": "Βήμα {stepNumber} από {stepCount}"
+  "STEP_INDICATOR": "Βήμα {stepNumber} από {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "και {count, number} ακόμα",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Προβολή όλων ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Μεγέθυνση και αναπαραγωγή βίντεο"
 }

@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "कैरेक्टर काउंट, {remainingCharacters, number} कैरेक्टर बचे हैं",
   "CHARACTER_COUNT_LIMIT_REACHED": "कैरेक्टर लिमिट पूरी हुई",
   "CLEAR_SELECTION": "क्लियर करें",
+  "COLOR_HEX": "रंग {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "कैलेंडर खोलें",
   "EARLY_ACCESS": "अर्ली ऐक्सेस",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "एरर",
@@ -50,8 +51,11 @@
   "MODAL_DONT_SHOW_AGAIN": "फिर से न दिखाएं",
   "PAUSE": "पॉज़ करें",
   "PERCENT_COMPLETE": "{percent} प्रतिशत पूरा",
+  "PICK_A_COLOR": "कोई कलर चुनें",
+  "PICK_A_COLOR_FROM_THE_PAGE": "पेज में से कोई कलर चुनें",
   "PLAY": "प्ले करें",
   "PRESS_DELETE_TO_REMOVE_TAG": "रिमूव करने के लिए डिलीट प्रेस करें.",
+  "ROLE_STYLE_GRADIENT": "ग्रेडिएंट",
   "SELECTED_TAGS_HEADING": "सलेक्ट किया गया",
   "SELECT_PLACEHOLDER": "सलेक्ट करें...",
   "STATUS_DND": "डिस्टर्ब न करें",
@@ -60,5 +64,8 @@
   "STATUS_ONLINE_MOBILE": "मोबाइल से ऑनलाइन आएं",
   "STATUS_ONLINE_VR": "VR से ऑनलाइन",
   "STATUS_STREAMING": "स्ट्रीम हो रहा है",
-  "STEP_INDICATOR": "{stepCount} में से {stepNumber} स्टेप"
+  "STEP_INDICATOR": "{stepCount} में से {stepNumber} स्टेप",
+  "USER_SUMMARY_AND_OTHERS": "और {count, plural, one {# अन्य} other {# दूसरे}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "सब देखें ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "एनलार्ज करें और वीडियो प्ले करें"
 }

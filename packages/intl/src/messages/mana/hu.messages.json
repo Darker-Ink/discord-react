@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Karakterek száma, {remainingCharacters, number} karakter van hátra",
   "CHARACTER_COUNT_LIMIT_REACHED": "Karakterlimit elérve",
   "CLEAR_SELECTION": "Törlés",
+  "COLOR_HEX": "{hex} szín",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Naptár megnyitása",
   "EARLY_ACCESS": "Korai hozzáférés",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Hiba",
@@ -38,8 +39,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Ne jelenjen meg többször",
   "PAUSE": "Szünet",
   "PERCENT_COMPLETE": "{percent} százalékban kész",
+  "PICK_A_COLOR": "Válassz egy színt",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Válassz egy színt az oldalról",
   "PLAY": "Játszás",
   "PRESS_DELETE_TO_REMOVE_TAG": "Az eltávolításhoz nyomd meg a Törlés gombot.",
+  "ROLE_STYLE_GRADIENT": "Színátmenet",
   "SELECTED_TAGS_HEADING": "Kiválasztva",
   "SELECT_PLACEHOLDER": "Kiválasztás…",
   "STATUS_DND": "Elfoglalt",
@@ -48,5 +52,8 @@
   "STATUS_ONLINE_MOBILE": "Online mobillal",
   "STATUS_ONLINE_VR": "Online VR-on keresztül",
   "STATUS_STREAMING": "Közvetítés",
-  "STEP_INDICATOR": "{stepNumber}/{stepCount}. lépés"
+  "STEP_INDICATOR": "{stepNumber}/{stepCount}. lépés",
+  "USER_SUMMARY_AND_OTHERS": "és {count, number} további személy",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Összes megtekintése ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Nagyítás és videó lejátszása"
 }

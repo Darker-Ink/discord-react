@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Număr de caractere, {remainingCharacters, plural, one {# caracter} other {# caractere}} rămase",
   "CHARACTER_COUNT_LIMIT_REACHED": "S-a atins limita de caractere",
   "CLEAR_SELECTION": "Șterge",
+  "COLOR_HEX": "Culoare {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Deschide calendarul",
   "EARLY_ACCESS": "Acces timpuriu",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Eroare",
@@ -35,6 +36,8 @@
   "MODAL_DONT_SHOW_AGAIN": "Nu mai afișa",
   "PAUSE": "Pauză",
   "PERCENT_COMPLETE": "{percent}% realizat",
+  "PICK_A_COLOR": "Alege o culoare",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Alege o culoare de pe pagină",
   "PLAY": "Joacă",
   "PRESS_DELETE_TO_REMOVE_TAG": "Apasă „Șterge” pentru a elimina.",
   "SELECT_PLACEHOLDER": "Selectează...",
@@ -44,5 +47,8 @@
   "STATUS_ONLINE_MOBILE": "Online prin mobil",
   "STATUS_ONLINE_VR": "Online prin VR",
   "STATUS_STREAMING": "Transmite live",
-  "STEP_INDICATOR": "Pasul {stepNumber} din {stepCount}"
+  "STEP_INDICATOR": "Pasul {stepNumber} din {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "și {count, plural, one {încă 1} other {încă #}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Vezi toate ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Mărește și redă clipul video"
 }

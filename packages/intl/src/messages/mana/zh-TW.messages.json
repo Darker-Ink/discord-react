@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "字數，剩餘 {remainingCharacters, number} 字元",
   "CHARACTER_COUNT_LIMIT_REACHED": "已達字數上限",
   "CLEAR_SELECTION": "清除",
+  "COLOR_HEX": "色彩 {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "開啟日曆",
   "EARLY_ACCESS": "先睹為快",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "錯誤",
@@ -53,8 +54,11 @@
   "MODAL_DONT_SHOW_AGAIN": "不要再顯示",
   "PAUSE": "暫停",
   "PERCENT_COMPLETE": "{percent}% 完成",
+  "PICK_A_COLOR": "選取一種顏色",
+  "PICK_A_COLOR_FROM_THE_PAGE": "從頁面中選取一種顏色",
   "PLAY": "遊玩",
   "PRESS_DELETE_TO_REMOVE_TAG": "按下刪除即可移除。",
+  "ROLE_STYLE_GRADIENT": "漸層",
   "SELECTED_TAGS_HEADING": "已選擇",
   "SELECT_PLACEHOLDER": "選擇...",
   "STATUS_DND": "請勿打擾",
@@ -63,5 +67,8 @@
   "STATUS_ONLINE_MOBILE": "透過行動裝置上線",
   "STATUS_ONLINE_VR": "透過 VR 上線",
   "STATUS_STREAMING": "直播中",
-  "STEP_INDICATOR": "第 {stepNumber}/{stepCount} 個步驟"
+  "STEP_INDICATOR": "第 {stepNumber}/{stepCount} 個步驟",
+  "USER_SUMMARY_AND_OTHERS": "和其他 {count, number} 人",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "檢視全部 ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "放大並播放影片"
 }

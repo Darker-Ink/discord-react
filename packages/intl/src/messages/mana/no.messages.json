@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Antall tegn, {remainingCharacters, number} tegn gjenstår",
   "CHARACTER_COUNT_LIMIT_REACHED": "Tegngrensen er nådd",
   "CLEAR_SELECTION": "Fjern",
+  "COLOR_HEX": "Farge {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Åpne kalender",
   "EARLY_ACCESS": "Tidlig tilgang",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Feil",
@@ -37,6 +38,8 @@
   "MODAL_DONT_SHOW_AGAIN": "Ikke vis på nytt",
   "PAUSE": "Sett på pause",
   "PERCENT_COMPLETE": "{percent} prosent fullført",
+  "PICK_A_COLOR": "Velg en farge",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Velg en farge på siden",
   "PLAY": "Spill",
   "PRESS_DELETE_TO_REMOVE_TAG": "Trykk på x for å fjerne.",
   "SELECTED_TAGS_HEADING": "Valgt",
@@ -47,5 +50,8 @@
   "STATUS_ONLINE_MOBILE": "Pålogget via mobil",
   "STATUS_ONLINE_VR": "Pålogget via VR",
   "STATUS_STREAMING": "Strømmer",
-  "STEP_INDICATOR": "Trinn {stepNumber} av {stepCount}"
+  "STEP_INDICATOR": "Trinn {stepNumber} av {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "og {count, plural, one {# annen} other {# andre}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Vis alle ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Forstørr og spill video"
 }

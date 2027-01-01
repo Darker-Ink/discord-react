@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Aantal tekens, {remainingCharacters, plural, one {# teken} other {# tekens}} over",
   "CHARACTER_COUNT_LIMIT_REACHED": "Limiet tekens bereikt",
   "CLEAR_SELECTION": "Wissen",
+  "COLOR_HEX": "Kleur {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Naar agenda",
   "EARLY_ACCESS": "Vroegtijdige toegang",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Fout",
@@ -38,8 +39,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Niet meer tonen",
   "PAUSE": "Pauze",
   "PERCENT_COMPLETE": "{percent} procent voltooid",
+  "PICK_A_COLOR": "Kies een kleur",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Kies een kleur op de pagina",
   "PLAY": "Speel",
   "PRESS_DELETE_TO_REMOVE_TAG": "Druk op X om te verwijderen.",
+  "ROLE_STYLE_GRADIENT": "Kleurverloop",
   "SELECTED_TAGS_HEADING": "Geselecteerd",
   "SELECT_PLACEHOLDER": "Selecteren...",
   "STATUS_DND": "Niet storen",
@@ -47,5 +51,8 @@
   "STATUS_INVISIBLE": "Onzichtbaar",
   "STATUS_ONLINE_MOBILE": "Online via mobiel",
   "STATUS_STREAMING": "Streamt",
-  "STEP_INDICATOR": "Stap {stepNumber} van {stepCount}"
+  "STEP_INDICATOR": "Stap {stepNumber} van {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "en {count, plural, one {# andere persoon} other {# anderen}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Alles bekijken ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Video vergroten en afspelen"
 }

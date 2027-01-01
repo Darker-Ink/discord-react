@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "字符数，剩余 {remainingCharacters, number} 字符",
   "CHARACTER_COUNT_LIMIT_REACHED": "已达到字符上限",
   "CLEAR_SELECTION": "清除",
+  "COLOR_HEX": "颜色 {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "打开日历",
   "EARLY_ACCESS": "抢先体验",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "错误",
@@ -52,8 +53,11 @@
   "MODAL_DONT_SHOW_AGAIN": "不再提示",
   "PAUSE": "暂停",
   "PERCENT_COMPLETE": "完成 {percent}%",
+  "PICK_A_COLOR": "选取一种颜色",
+  "PICK_A_COLOR_FROM_THE_PAGE": "从页面上选取一种颜色",
   "PLAY": "开始游戏",
   "PRESS_DELETE_TO_REMOVE_TAG": "按下删除键以移除。",
+  "ROLE_STYLE_GRADIENT": "渐变",
   "SELECT_PLACEHOLDER": "选择……",
   "STATUS_DND": "请勿打扰",
   "STATUS_IDLE": "闲置",
@@ -61,5 +65,8 @@
   "STATUS_ONLINE_MOBILE": "移动端在线",
   "STATUS_ONLINE_VR": "通过 VR 端在线",
   "STATUS_STREAMING": "正在直播",
-  "STEP_INDICATOR": "第 {stepNumber} 步，共 {stepCount} 步"
+  "STEP_INDICATOR": "第 {stepNumber} 步，共 {stepCount} 步",
+  "USER_SUMMARY_AND_OTHERS": "和 {count, number} 位其他用户",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "查看全部（{count}）",
+  "VIDEO_ENLARGE_AND_PLAY": "放大并播放视频"
 }

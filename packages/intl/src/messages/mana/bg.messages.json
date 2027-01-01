@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Брой знаци, остават {remainingCharacters, plural, one {# знак} other {# знака}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Достигнат е лимитът на знаците",
   "CLEAR_SELECTION": "Изчистване",
+  "COLOR_HEX": "Цвят: {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Отваряне на календара",
   "EARLY_ACCESS": "Ранен достъп",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Грешка",
@@ -44,8 +45,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Не показвай отново",
   "PAUSE": "Пауза",
   "PERCENT_COMPLETE": "{percent} процента готово",
+  "PICK_A_COLOR": "Избор на цвят",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Избери на цвят от страницата",
   "PLAY": "Играй",
   "PRESS_DELETE_TO_REMOVE_TAG": "Натисни „Изтриване“, за да премахнеш.",
+  "ROLE_STYLE_GRADIENT": "Градиент",
   "SELECTED_TAGS_HEADING": "Избрани",
   "SELECT_PLACEHOLDER": "Избиране...",
   "STATUS_DND": "Не ме безпокой",
@@ -54,5 +58,8 @@
   "STATUS_ONLINE_MOBILE": "Онлайн чрез мобилно приложение",
   "STATUS_ONLINE_VR": "Онлайн чрез VR",
   "STATUS_STREAMING": "Стрийминг",
-  "STEP_INDICATOR": "Стъпка {stepNumber} от {stepCount}"
+  "STEP_INDICATOR": "Стъпка {stepNumber} от {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "и още {count, plural, one {#} other {# }}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Преглед на всички ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Уголемяване и възпроизвеждане на видео"
 }

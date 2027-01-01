@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Broj znakova, {remainingCharacters, plural, one {# preostao znak} few {# preostala znaka} other {# preostalih znakova}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Dosegnuto je ograničenje znakova",
   "CLEAR_SELECTION": "Obriši",
+  "COLOR_HEX": "Boja {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Otvori kalendar",
   "EARLY_ACCESS": "Rani pristup",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Pogreška",
@@ -35,8 +36,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Ne prikazuj ovo više",
   "PAUSE": "Pauza",
   "PERCENT_COMPLETE": "Dovršeno: {percent} posto",
+  "PICK_A_COLOR": "Odaberi boju",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Odaberi boju sa stranice",
   "PLAY": "Igraj",
   "PRESS_DELETE_TO_REMOVE_TAG": "Pritisni tipku za brisanje da ukloniš.",
+  "ROLE_STYLE_GRADIENT": "Gradijent",
   "SELECTED_TAGS_HEADING": "Odabrano",
   "SELECT_PLACEHOLDER": "Odaberi...",
   "STATUS_DND": "Ne uznemiravaj",
@@ -44,5 +48,8 @@
   "STATUS_INVISIBLE": "Nevidljiv/a",
   "STATUS_ONLINE_MOBILE": "Online na mobilnom uređaju",
   "STATUS_ONLINE_VR": "Online putem VR-a",
-  "STEP_INDICATOR": "Korak {stepNumber} od {stepCount}"
+  "STEP_INDICATOR": "Korak {stepNumber} od {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "i još {count, plural, one {# druga osoba} few {# druge osobe} other {# drugih osoba}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Pogledaj sve ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Povećaj i reproduciraj video"
 }

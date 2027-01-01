@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Karakter sayısı, {remainingCharacters, number} karakter kaldı",
   "CHARACTER_COUNT_LIMIT_REACHED": "Karakter sınırına ulaştın",
   "CLEAR_SELECTION": "Temizle",
+  "COLOR_HEX": "Renk {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Takvimi aç",
   "EARLY_ACCESS": "Erken Erişim",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Hata",
@@ -41,8 +42,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Bir daha gösterme",
   "PAUSE": "Duraklat",
   "PERCENT_COMPLETE": "{percent} tamamlandı",
+  "PICK_A_COLOR": "Bir Renk Seç",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Sayfadan bir renk seç",
   "PLAY": "Oyna",
   "PRESS_DELETE_TO_REMOVE_TAG": "Kaldırmak için sil butonuna bas.",
+  "ROLE_STYLE_GRADIENT": "Gradyan",
   "SELECTED_TAGS_HEADING": "Seçilenler",
   "SELECT_PLACEHOLDER": "Seç...",
   "STATUS_DND": "Rahatsız Etmeyin",
@@ -51,5 +55,8 @@
   "STATUS_ONLINE_MOBILE": "Mobil üzerinden çevrimiçi",
   "STATUS_ONLINE_VR": "VR üzerinden çevrim içi",
   "STATUS_STREAMING": "Yayın Yapıyor",
-  "STEP_INDICATOR": "Adım {stepNumber} / {stepCount}"
+  "STEP_INDICATOR": "Adım {stepNumber} / {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "ve {count, number} kişi daha",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Tümünü göster ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Görüntüyü büyüt ve videoyu oynat"
 }

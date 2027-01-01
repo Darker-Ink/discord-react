@@ -13,6 +13,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Antal tegn: {remainingCharacters, plural, =0 {# tegn} one {# tegn} other {# resterende}} tegn",
   "CHARACTER_COUNT_LIMIT_REACHED": "Grænse for antal tegn nået",
   "CLEAR_SELECTION": "Ryd",
+  "COLOR_HEX": "Farve {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Åbn kalender",
   "EARLY_ACCESS": "Tidlig adgang",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Fejl",
@@ -40,8 +41,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Vis mig ikke dette igen",
   "PAUSE": "Sæt på pause",
   "PERCENT_COMPLETE": "{percent} procent fuldført",
+  "PICK_A_COLOR": "Vælg en farve",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Vælg en farve fra siden",
   "PLAY": "Spil",
   "PRESS_DELETE_TO_REMOVE_TAG": "Tryk på Slet for at fjerne.",
+  "ROLE_STYLE_GRADIENT": "Graduering",
   "SELECTED_TAGS_HEADING": "Valgt",
   "SELECT_PLACEHOLDER": "Vælg ...",
   "STATUS_DND": "Vil ikke forstyrres",
@@ -49,5 +53,8 @@
   "STATUS_INVISIBLE": "Usynlig",
   "STATUS_ONLINE_MOBILE": "Online via mobil",
   "STATUS_STREAMING": "Streamer",
-  "STEP_INDICATOR": "Trin {stepNumber} af {stepCount}"
+  "STEP_INDICATOR": "Trin {stepNumber} af {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "og {count, plural, one {# anden} other {# andre}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Vis alle ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Forstør og afspil video"
 }

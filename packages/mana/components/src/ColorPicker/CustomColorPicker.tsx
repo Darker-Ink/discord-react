@@ -21,6 +21,7 @@ import { Clickable } from '../Clickable';
 import { DialogAnnouncerTarget, useFocusLock } from '../Dialog';
 import { FocusRingScope } from '../FocusRing';
 import { HeadingLevel } from '../HeadingLevel';
+import { useManaContext } from '../ManaContext';
 import { TextInput } from '../TextInput';
 import { hex2int, int2hex, int2hsl, isValidHex, type HSLColor } from './colorUtils';
 import styles from './ColorPicker.module.css';
@@ -28,9 +29,6 @@ import styles from './ColorPicker.module.css';
 const SaturationHue = lazy(() => import('./ColorPickerSaturationHue'));
 
 // The client's English strings.
-const PICK_A_COLOR_LABEL = 'Pick a Color';
-const EYE_DROPPER_LABEL = 'Pick a color from the page';
-const suggestedColorLabel = (hex: string) => `Color ${hex}`;
 
 export interface PopoutDialogContextValue {
   inDialog: boolean | undefined;
@@ -148,6 +146,7 @@ const CustomColorPickerInner = ({
   wrapperComponentType,
   className,
 }: CustomColorPickerProps) => {
+  const { i18n } = useManaContext();
   const eyeDropper = useEyeDropper();
   const color = toColor(value);
   const initial = color ?? 0;
@@ -213,7 +212,7 @@ const CustomColorPickerInner = ({
                     // The user dismissed the eye dropper.
                   }
                 },
-                'aria-label': EYE_DROPPER_LABEL,
+                'aria-label': i18n.PICK_A_COLOR_FROM_THE_PAGE,
               }
             : undefined
         }
@@ -223,7 +222,7 @@ const CustomColorPickerInner = ({
           {suggestedColors.map((suggested, index) => (
             <Clickable
               key={`${suggested}-${index}`}
-              aria-label={suggestedColorLabel(suggested)}
+              aria-label={i18n.COLOR_HEX(suggested)}
               style={{ backgroundColor: suggested }}
               className={styles.suggestedColor}
               onClick={() => commitInput(suggested)}
@@ -236,7 +235,7 @@ const CustomColorPickerInner = ({
   );
   const Wrapper = wrapperComponentType ?? PopoutDialog;
   return (
-    <Wrapper aria-label={PICK_A_COLOR_LABEL} className={clsx(styles.customColorPicker, className)}>
+    <Wrapper aria-label={i18n.PICK_A_COLOR} className={clsx(styles.customColorPicker, className)}>
       {contents}
     </Wrapper>
   );

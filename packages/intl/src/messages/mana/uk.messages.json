@@ -14,6 +14,7 @@
   "CHARACTER_COUNT_A11Y_LABEL": "Кількість символів, залишилось {remainingCharacters, plural, one {# символ} few {# символи} other {# символів}}",
   "CHARACTER_COUNT_LIMIT_REACHED": "Досягнено ліміт символів",
   "CLEAR_SELECTION": "Очистити",
+  "COLOR_HEX": "Колір {hex}",
   "DATE_INPUT_OPEN_CALENDAR_LABEL": "Відкрити календар",
   "EARLY_ACCESS": "Ранній доступ",
   "FEEDBACK_CRITICAL_ICON_A11Y_LABEL": "Помилка",
@@ -37,8 +38,11 @@
   "MODAL_DONT_SHOW_AGAIN": "Не показувати знову",
   "PAUSE": "Пауза",
   "PERCENT_COMPLETE": "{percent} відсотків завершено",
+  "PICK_A_COLOR": "Обери колір",
+  "PICK_A_COLOR_FROM_THE_PAGE": "Оберіть колір на сторінці",
   "PLAY": "Грати",
   "PRESS_DELETE_TO_REMOVE_TAG": "Натисніть на кнопку видалення, щоб прибрати.",
+  "ROLE_STYLE_GRADIENT": "Градієнт",
   "SELECTED_TAGS_HEADING": "Обрані",
   "SELECT_PLACEHOLDER": "Обрати...",
   "STATUS_DND": "Не турбувати",
@@ -47,5 +51,8 @@
   "STATUS_ONLINE_MOBILE": "В мережі з мобільного",
   "STATUS_ONLINE_VR": "У мережі через VR",
   "STATUS_STREAMING": "Трансляція",
-  "STEP_INDICATOR": "Етап {stepNumber} з {stepCount}"
+  "STEP_INDICATOR": "Етап {stepNumber} з {stepCount}",
+  "USER_SUMMARY_AND_OTHERS": "та ще {count, plural, one {# учасник} few { учасника} other {# учасників}}",
+  "VIDEO_CALL_VIEW_ALL_COUNT": "Дивитися все ({count})",
+  "VIDEO_ENLARGE_AND_PLAY": "Збільшити та відтворити відео"
 }
