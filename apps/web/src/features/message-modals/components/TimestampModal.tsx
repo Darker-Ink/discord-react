@@ -1,9 +1,11 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import {
   Modal,
   RadioGroup,
   Stack,
   Text,
+  formatDate,
   parseTimestamp,
   timestampMarkdown,
   type ModalRenderProps,
@@ -15,17 +17,12 @@ const FORMATS: TimestampFormat[] = ['F', 'f', 'D', 'S', 's', 'd', 'T', 't', 'R']
 
 const toUnix = (date: Date) => String(Math.floor(date.getTime() / 1000));
 
-/** "Central European Time (UTC+01:00)" */
-const describeTimeZone = (date: Date) => {
-  const getPart = (timeZoneName: 'longGeneric' | 'longOffset') => {
-    const parts = new Intl.DateTimeFormat(undefined, { timeZoneName }).formatToParts(date);
+/** "Central European Time" */
+const getTimeZoneName = (date: Date) => {
+  const formatter = new Intl.DateTimeFormat(intl.currentLocale, { timeZoneName: 'longGeneric' });
+  const name = formatter.formatToParts(date).find(({ type }) => type === 'timeZoneName');
 
-    return parts.find(({ type }) => type === 'timeZoneName')?.value ?? '';
-  };
-
-  const offset = getPart('longOffset').replace('GMT', '') || '+00:00';
-
-  return `${getPart('longGeneric')} (UTC${offset})`;
+  return name?.value ?? formatter.resolvedOptions().timeZone;
 };
 
 interface TimestampModalProps extends ModalRenderProps {
@@ -50,10 +47,10 @@ export const TimestampModal = ({ value, onSave, ...props }: TimestampModalProps)
       {...props}
       size="md"
       maxHeight="viewport"
-      title={value ? 'Edit timestamp' : 'Insert timestamp'}
+      title={value ? intl.string(t.TIMESTAMP_EDITOR_TITLE) : intl.string(t.TIMESTAMP_EDITOR_INSERT_TITLE)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
-        { text: 'Save', variant: 'primary', autoFocus: false, onClick: save },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: props.onClose },
+        { text: intl.string(t.SAVE), variant: 'primary', autoFocus: false, onClick: save },
       ]}
     >
       <Stack gap={16}>
@@ -67,12 +64,12 @@ export const TimestampModal = ({ value, onSave, ...props }: TimestampModalProps)
           />
 
           <Text variant="body-sm/normal" color="text-muted">
-            {describeTimeZone(date)} · Everyone sees this in their own local time
+            {intl.format(t.TIMESTAMP_EDITOR_TIMEZONE, { zone: getTimeZoneName(date), offset: formatDate(date, 'Z') })}
           </Text>
         </Stack>
 
         <RadioGroup
-          label="Format"
+          label={intl.string(t.TIMESTAMP_EDITOR_FORMAT_LABEL)}
           value={format}
           onChange={setFormat}
           options={FORMATS.map((option) => ({

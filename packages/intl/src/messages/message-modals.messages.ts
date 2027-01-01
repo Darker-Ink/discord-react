@@ -4,6 +4,8 @@ export const meta = { translationsPath: './message-modals' };
 
 export default defineMessages({
   A11Y_FORWARD_SEND_BUTTON: 'Send to {names}',
+  APP_LAUNCHER_UNKNOWN_COMMAND_ERROR_MODAL_BODY: 'We were unable to run the command. Please try again later.',
+  APP_LAUNCHER_UNKNOWN_COMMAND_ERROR_MODAL_TITLE: 'Something went wrong...',
   ARE_YOU_SURE_PROMPT: 'Are you sure?',
   BAD_LINK_WARNING_BODY_V2:
     'Heads up, this link goes to **a known abusive domain**. Websites like these might try to trick you into sharing personal information, steal your password, or install unwanted software on your device.',
@@ -54,6 +56,12 @@ export default defineMessages({
   FAVORITES_GUILD_ADD_MODAL_NO_RESULTS:
     'We searched far and wide. Unfortunately, no results were found. Join a server or start a DM to add your first Favorite.',
   FAVORITES_GUILD_ADD_MODAL_TITLE: 'Add to Favorites',
+  FOR_LATER_MANAGE_MESSAGES: 'Manage Messages',
+  FOR_LATER_TOO_MANY_BODY:
+    "You've reached the limit for bookmarks ({max, number} total). To add more, please delete a few messages.",
+  FOR_LATER_TOO_MANY_REMINDERS_BODY:
+    "You've reached the limit for reminders ({max, number} total). To add more, please delete a few reminders.",
+  FOR_LATER_TOO_MANY_TITLE: 'Oops! Limit reached.',
   GO_BACK: 'Go Back',
   INACCESSIBLE_CHANNEL_LINK_SUBTITLE: "This link is to a server or channel you don't have access to.",
   INACCESSIBLE_CHANNEL_LINK_TITLE: "You don't have access to this link.",
@@ -84,6 +92,9 @@ export default defineMessages({
     'The message you added will not be sent to slowmode {count, plural, one {channel} other {channels}}: {channelNames}.',
   MESSAGE_FORWARD_SUBTITLE: 'Select where you want to share this message.',
   MESSAGE_FORWARD_SUCCESS: 'Message forwarded!',
+  MESSAGE_RATE_LIMITED_BODY: "You're sending messages too quickly!",
+  MESSAGE_RATE_LIMITED_BUTTON: 'Enter the chill zone',
+  MESSAGE_RATE_LIMITED_HEADER: 'WOAH THERE. WAY TOO SPICY',
   MESSAGE_REMINDERS_CREATE_SUCCESS: 'Reminder added.',
   MESSAGE_REMINDERS_SET_CUSTOM: 'Set Custom Reminder',
   MODIFY_FOLLOWED_NEWS_HEADER: 'Are you sure?',
@@ -122,6 +133,10 @@ export default defineMessages({
   POLL_END_EARLY_CONFIRMATION_TITLE: 'End Poll Now?',
   POLL_VOTES_NO_RESULTS_SUBTITLE: 'There are no votes for this answer',
   POLL_VOTES_NO_RESULTS_TITLE: 'Nothing to see here',
+  PREMIUM_MESSAGE_LENGTH_ROADBLOCK_MODAL_BODY:
+    'You’ve hit the {maxLength} character count limit.\n\nSpeak your mind with 2x longer messages, send larger file uploads, [and more with Discord Nitro!](onLearnMore)',
+  PREMIUM_MESSAGE_LENGTH_ROADBLOCK_MODAL_HEADER: 'Your message is too long...',
+  PREMIUM_MESSAGE_LENGTH_UPSELL_MODAL_UPLOAD: 'Upload as File',
   PUBLISH_FOLLOWED_NEWS_BODY:
     'This message will be sent to all servers following this channel. You can edit or delete this message later, and it will update correspondingly in each following server.',
   PUBLISH_FOLLOWED_NEWS_BODY_REACH:
@@ -138,8 +153,21 @@ export default defineMessages({
   REMOVE_ATTACHMENT_CONFIRM: 'Remove Attachment',
   REMOVE_ATTACHMENT_TITLE: 'Are you sure?',
   REMOVE_REACTION: 'Remove Reaction',
+  SCHEDULED_MESSAGES_FAILED_TO_EDIT: 'Failed to update message. {error}',
+  SCHEDULED_MESSAGES_MANAGE: 'Manage Messages',
   SCHEDULED_MESSAGES_SCHEDULE_POLL: 'Schedule Poll',
+  SCHEDULED_MESSAGES_SET_SCHEDULE: 'Set Schedule',
+  SCHEDULED_MESSAGES_SUCCESSFULLY_EDITED: 'Scheduled message updated',
   SCHEDULED_MESSAGES_TIMESTAMP_SHORT: 'Scheduling for {timestamp, date, ::MMMMd} at {timestamp, time, short}',
+  SCHEDULED_MESSAGES_TIME_TOO_FAR: 'Scheduled time is too far away',
+  SCHEDULED_MESSAGES_TIME_TOO_SOON: 'Scheduled time is too soon',
+  SCHEDULED_MESSAGES_TOO_MANY_BODY:
+    "You've reached the limit of {max, number} scheduled messages. Cancel one to schedule another.",
+  SCHEDULED_MESSAGES_TOO_MANY_TITLE: 'Oops! Limit reached.',
+  SCHEDULED_MESSAGES_UPDATE_MESSAGE: 'Update Scheduled Message',
+  SEARCH_FILTERS_MODAL_FILTER_TOO_LONG_ALERT_BODY: 'You have reached the maximum length for a search query.',
+  SEARCH_FILTERS_MODAL_FILTER_TOO_LONG_ALERT_CONFIRM_TEXT: 'Back to editing',
+  SEARCH_FILTERS_MODAL_FILTER_TOO_LONG_ALERT_TITLE: 'Unable to add filter',
   SUPPRESS_EMBED_BODY: 'This will remove all embeds on this message for everyone.',
   SUPPRESS_EMBED_CONFIRM: 'Remove All Embeds',
   SUPPRESS_EMBED_TIP: 'Hold shift when clearing embeds to skip this modal.',
@@ -151,6 +179,10 @@ export default defineMessages({
   SUSPICIOUS_DOWNLOAD_WARNING_TITLE: 'Potential Dangerous Download',
   SYSTEM_DM_URGENT_MESSAGE_MODAL_BODY: "There's an official message from the Discord team that needs your attention.",
   SYSTEM_DM_URGENT_MESSAGE_MODAL_HEADER: 'Urgent Message',
+  TIMESTAMP_EDITOR_FORMAT_LABEL: 'Format',
+  TIMESTAMP_EDITOR_INSERT_TITLE: 'Insert timestamp',
+  TIMESTAMP_EDITOR_TIMEZONE: '{zone} (UTC{offset}) · Everyone sees this in their own local time',
+  TIMESTAMP_EDITOR_TITLE: 'Edit timestamp',
   TOO_MANY_REACTIONS_ALERT_BODY: 'Your reaction was not added because there are too many reactions on this message.',
   TOO_MANY_REACTIONS_ALERT_HEADER: 'We appreciate the enthusiasm, but...',
   TRY_AGAIN: 'Try Again',
@@ -165,6 +197,7 @@ export default defineMessages({
   UNPIN_MESSAGE_FAILED_BODY: 'Discord failed to unpin that message for some reason. Sorry about that.',
   UNPIN_MESSAGE_FAILED_TITLE: 'The Pin Is Stuck!',
   UNPIN_MESSAGE_TITLE: 'Unpin Message',
+  UPDATE: 'Update',
   USER_SUMMARY_ONE: '{first}',
   USER_SUMMARY_THREE: '{first}, {second}, {third}',
   USER_SUMMARY_THREE_AND_OTHERS: '{first}, {second}, {third}, and {count, plural, one {# other} other {# others}}',

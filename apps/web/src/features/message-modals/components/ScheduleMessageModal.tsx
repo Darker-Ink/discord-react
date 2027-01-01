@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Modal, type ModalRenderProps } from 'discord-mana';
 import { getScheduleError, getSuggestedSchedule } from '@/features/message-modals/lib/schedule';
@@ -32,11 +33,11 @@ export const ScheduleMessageModal = ({ value, onSchedule, onClear, ...props }: S
     <Modal
       {...props}
       size="md"
-      title="Schedule Message"
+      title={intl.string(t.SCHEDULED_MESSAGES_SCHEDULE_MESSAGE)}
       actions={[
-        { text: onClear ? 'Clear' : 'Cancel', variant: 'secondary', onClick: clear },
+        { text: onClear ? intl.string(t.CLEAR) : intl.string(t.CANCEL), variant: 'secondary', onClick: clear },
         {
-          text: 'Set Schedule',
+          text: intl.string(t.SCHEDULED_MESSAGES_SET_SCHEDULE),
           variant: 'primary',
           disabled: getScheduleError(date) !== undefined,
           onClick: schedule,

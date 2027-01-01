@@ -1,3 +1,5 @@
+import { intl, t } from '@discord/i18n';
+
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -30,8 +32,8 @@ export const getSuggestedSchedule = () => {
 
 export const getScheduleError = (date: Date, scheduledMessageId?: string) => {
   if (date < getEarliestSchedule()) {
-    return 'Scheduled time is too soon';
+    return intl.string(t.SCHEDULED_MESSAGES_TIME_TOO_SOON);
   }
 
-  return date > getLatestSchedule(scheduledMessageId) ? 'Scheduled time is too far away' : undefined;
+  return date > getLatestSchedule(scheduledMessageId) ? intl.string(t.SCHEDULED_MESSAGES_TIME_TOO_FAR) : undefined;
 };

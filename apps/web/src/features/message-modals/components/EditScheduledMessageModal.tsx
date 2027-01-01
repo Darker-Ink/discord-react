@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Modal, showToast, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
@@ -21,10 +22,13 @@ export const EditScheduledMessageModal = ({ scheduledMessageId, value, ...props 
     try {
       await moveScheduledMessage(scheduledMessageId, date);
 
-      showToast({ text: 'Scheduled message updated', variant: 'success' });
+      showToast({ text: intl.string(t.SCHEDULED_MESSAGES_SUCCESSFULLY_EDITED), variant: 'success' });
       onClose();
     } catch (error) {
-      showToast({ text: `Failed to update message. ${errorMessage(error)}`, variant: 'critical' });
+      showToast({
+        text: intl.formatToPlainString(t.SCHEDULED_MESSAGES_FAILED_TO_EDIT, { error: errorMessage(error) }),
+        variant: 'critical',
+      });
     } finally {
       setIsSaving(false);
     }
@@ -34,11 +38,11 @@ export const EditScheduledMessageModal = ({ scheduledMessageId, value, ...props 
     <Modal
       {...props}
       size="md"
-      title="Update Scheduled Message"
+      title={intl.string(t.SCHEDULED_MESSAGES_UPDATE_MESSAGE)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: onClose },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose },
         {
-          text: 'Update',
+          text: intl.string(t.UPDATE),
           variant: 'primary',
           loading: isSaving,
           disabled: getScheduleError(date, scheduledMessageId) !== undefined,
