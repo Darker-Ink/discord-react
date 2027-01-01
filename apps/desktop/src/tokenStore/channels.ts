@@ -5,5 +5,4 @@ export const TOKEN_CHANNELS = {
   load: 'token:load',
   save: 'token:save',
   clear: 'token:clear',
-  isPersistent: 'token:is-persistent',
 } satisfies Record<keyof TokenStore, string>;

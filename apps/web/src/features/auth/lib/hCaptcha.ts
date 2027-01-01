@@ -5,7 +5,6 @@ export interface HCaptchaOptions {
   callback: (solution: string) => void;
   'open-callback': () => void;
   'close-callback': () => void;
-  'expired-callback': () => void;
   'error-callback': (code: string) => void;
 }
 

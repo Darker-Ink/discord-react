@@ -1,7 +1,7 @@
 import { intl, t } from '@discord-react/intl';
 import { Button, Text } from 'discord-mana';
 import { useFormSubmit } from '@/features/modals';
-import { getGeneralError } from '@/features/auth/lib/getGeneralError';
+import { showAnswer } from '@/features/auth/lib/showAnswer';
 import { CodeField } from '@/shared/components/CodeField';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -14,26 +14,21 @@ interface PhoneCodeFormProps {
   description: typeof t.PHONE_IP_AUTHORIZATION_SUBTITLE_RESEND;
 
   onSubmit: (code: string) => Promise<void>;
-  onResend: () => Promise<void>;
+  onResend: () => void;
   onCancel: () => void;
 }
 
 /** Discord sent a text message to know who it is. */
 export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel }: PhoneCodeFormProps) => {
-  const submission = useFormSubmit(onSubmit);
-  const resend = useFormSubmit(onResend);
-  const error = getGeneralError(submission, []) ?? getGeneralError(resend, []);
+  const { submit, error } = useFormSubmit(showAnswer(onSubmit));
 
   return (
     <AuthBox>
       <div className={styles.form}>
-        <AuthHeader
-          title={title}
-          description={intl.format(description, { onResendClick: () => void resend.submit() })}
-        />
+        <AuthHeader title={title} description={intl.format(description, { onResendClick: onResend })} />
 
         <div>
-          <CodeField onComplete={(code) => void submission.submit(code)} />
+          <CodeField onComplete={(code) => void submit(code)} />
 
           {error && (
             <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">

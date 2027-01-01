@@ -3,7 +3,6 @@ import { Button, Text, TextInput, Tooltip } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { useRegistration } from '@/features/auth/hooks/useRegistration';
-import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import { LOGIN_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -13,8 +12,6 @@ import { DateOfBirthField } from './DateOfBirthField';
 import { FieldHint } from './FieldHint';
 import styles from './RegisterForm.module.css';
 import { UsernameField } from './UsernameField';
-
-const FIELDS = ['email', 'global_name', 'username', 'password', 'date_of_birth'];
 
 /** Which one to fix first. */
 const FOCUS_ORDER = ['email', 'username', 'global_name', 'password'];
@@ -28,7 +25,6 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
   const [isNaming, setIsNaming] = useState(false);
   const registration = useRegistration(onTooYoung);
   const { location, values, fieldErrors, rejectedFields, hasConsent, wantsEmails, setValue } = registration;
-  const generalError = getGeneralError({ error: registration.error, fieldErrors: rejectedFields }, FIELDS);
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -125,9 +121,9 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
           />
         </Tooltip>
 
-        {generalError && (
+        {registration.error && (
           <Text variant="body-xs/normal" color="text-feedback-critical" role="alert">
-            {generalError}
+            {registration.error}
           </Text>
         )}
 

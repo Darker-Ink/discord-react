@@ -3,9 +3,9 @@ import { intl, t } from '@discord-react/intl';
 import { Button, ButtonGroup, Text, TextInput } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useFormSubmit } from '@/features/modals';
-import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import type { SmsCode } from '@/features/auth/hooks/useSmsCode';
 import { MFA_METHODS } from '@/features/auth/lib/mfaMethods';
+import { showAnswer } from '@/features/auth/lib/showAnswer';
 import styles from './MfaCodeForm.module.css';
 
 interface MfaCodeFormProps {
@@ -29,8 +29,8 @@ export const MfaCodeForm = ({ method, sms, isReady, onSubmit, onOpenList }: MfaC
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Backup codes have a dash that isn't part of them.
-  const form = useFormSubmit(() => onSubmit(code.replaceAll('-', '')));
-  const error = getGeneralError(form, []) ?? sms?.error;
+  const form = useFormSubmit(showAnswer(() => onSubmit(code.replaceAll('-', ''))));
+  const error = form.error ?? sms?.error;
 
   useEffect(() => {
     if (isReady) {

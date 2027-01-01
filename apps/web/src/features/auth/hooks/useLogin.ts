@@ -20,7 +20,7 @@ type LoginStep =
   | { name: 'credentials' }
   | { name: 'mfa'; challenge: MfaChallenge }
   | { name: 'password-reset' }
-  | { name: LoginIssue };
+  | { name: Exclude<LoginIssue, 'suspended'> };
 
 const FIRST_STEP: LoginStep = { name: 'credentials' };
 
@@ -37,6 +37,11 @@ export const useLogin = () => {
   /** Goes to the step for what's in the way. Throws what the current step has to show. */
   const handleError = (error: unknown, phoneStep: LoginStep = { name: 'phone-verification' }) => {
     const issue = getLoginIssue(error);
+
+    // Discord shows the account's standing then, which isn't here yet.
+    if (issue === 'suspended') {
+      return;
+    }
 
     if (issue) {
       setStep(issue === 'phone-verification' ? phoneStep : { name: issue });
@@ -80,7 +85,6 @@ export const useLogin = () => {
     setPassword,
 
     fieldErrors: { ...loginForm.fieldErrors, ...resetForm.fieldErrors },
-    error: loginForm.error ?? resetForm.error,
     isLoggingIn: loginForm.isPending,
 
     logIn: () => logIn(false),
@@ -111,7 +115,7 @@ export const useLogin = () => {
       navigate(`${RESET_PASSWORD_PATH}?${new URLSearchParams({ token, from_login: 'true' })}`);
     },
 
-    resendPhoneCode: () => client.auth.resendPhoneCode(login),
+    resendPhoneCode: () => void client.auth.resendPhoneCode(login).catch(() => undefined),
 
     /** Goes back to what was typed. */
     cancel: () => {

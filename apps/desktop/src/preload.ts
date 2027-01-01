@@ -10,7 +10,6 @@ const bridge: DesktopBridge = {
     load: () => ipcRenderer.invoke(TOKEN_CHANNELS.load),
     save: (token) => ipcRenderer.invoke(TOKEN_CHANNELS.save, token),
     clear: () => ipcRenderer.invoke(TOKEN_CHANNELS.clear),
-    isPersistent: () => ipcRenderer.invoke(TOKEN_CHANNELS.isPersistent),
   },
 };
 

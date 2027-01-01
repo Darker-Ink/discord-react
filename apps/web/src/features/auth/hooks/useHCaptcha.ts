@@ -11,11 +11,9 @@ export interface HCaptchaHookOptions {
   onCancel: () => void;
 }
 
-export type HCaptchaStatus = 'loading' | 'shown' | 'puzzle';
-
 /** Put the ref on an empty element. */
 export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHookOptions) => {
-  const [status, setStatus] = useState<HCaptchaStatus>('loading');
+  const [isPuzzleOpen, setIsPuzzleOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onSolve, onCancel });
@@ -31,7 +29,7 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
     const start = (hCaptcha: HCaptcha, element: HTMLElement) => {
       const { siteKey, data, invisible } = challenge;
 
-      const execute = () => {
+      const prepare = () => {
         if (data) {
           hCaptcha.setData(id, { rqdata: data });
         }
@@ -46,19 +44,23 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
         theme,
         size: invisible ? 'invisible' : 'normal',
         callback: (solution) => callbacks.current.onSolve(solution),
-        'open-callback': () => setStatus('puzzle'),
-        'close-callback': () => (invisible ? callbacks.current.onCancel() : setStatus('shown')),
-        'expired-callback': execute,
-        'error-callback': execute,
+        'open-callback': () => setIsPuzzleOpen(true),
+
+        'close-callback': () => {
+          setIsPuzzleOpen(false);
+
+          if (invisible) {
+            callbacks.current.onCancel();
+          } else {
+            prepare();
+          }
+        },
+
+        'error-callback': prepare,
       });
 
       remove = () => hCaptcha.remove(id);
-
-      if (!invisible) {
-        setStatus('shown');
-      }
-
-      execute();
+      prepare();
     };
 
     loadHCaptcha()
@@ -75,5 +77,5 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
     };
   }, [challenge, theme]);
 
-  return { containerRef, status };
+  return { containerRef, isPuzzleOpen };
 };

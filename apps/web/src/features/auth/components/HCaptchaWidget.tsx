@@ -1,4 +1,4 @@
-import { isThemeLight, Spinner, useFocusLock, useThemeContext } from 'discord-mana';
+import { isThemeLight, Spinner, SpinnerTypes, useFocusLock, useThemeContext } from 'discord-mana';
 import { useRef } from 'react';
 import { useHCaptcha, type HCaptchaHookOptions } from '@/features/auth/hooks/useHCaptcha';
 import styles from './CaptchaModal.module.css';
@@ -12,14 +12,14 @@ const FocusRelease = () => {
 
 export const HCaptchaWidget = (options: Omit<HCaptchaHookOptions, 'theme'>) => {
   const { theme } = useThemeContext();
-  const { containerRef, status } = useHCaptcha({ ...options, theme: isThemeLight(theme) ? 'light' : 'dark' });
+  const { containerRef, isPuzzleOpen } = useHCaptcha({ ...options, theme: isThemeLight(theme) ? 'light' : 'dark' });
 
   return (
     <>
-      {status === 'puzzle' && <FocusRelease />}
+      {isPuzzleOpen && <FocusRelease />}
 
       <div className={styles.captcha}>
-        {status === 'loading' && <Spinner className={styles.spinner} />}
+        {options.challenge.invisible && <Spinner type={SpinnerTypes.SPINNING_CIRCLE} />}
         <div ref={containerRef} />
       </div>
     </>

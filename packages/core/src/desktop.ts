@@ -3,9 +3,6 @@ export interface TokenStore {
   load: () => Promise<string | null>;
   save: (token: string) => Promise<void>;
   clear: () => Promise<void>;
-
-  /** False when the system can't encrypt it. Then it's only kept until the app closes. */
-  isPersistent: () => Promise<boolean>;
 }
 
 /** `window.desktop` in the Electron app. */

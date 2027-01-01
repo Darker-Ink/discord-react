@@ -1,17 +1,5 @@
 .captcha {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  /* hCaptcha's box, so nothing moves when it's loaded. */
-  min-height: 78px;
-}
-
-.captcha[hidden] {
-  display: none;
-}
-
-.spinner {
-  position: absolute;
 }

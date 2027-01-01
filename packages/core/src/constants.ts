@@ -153,7 +153,11 @@ export const Routes = {
     finishMfa: '/mfa/finish',
 
     oneTimeLogin: '/auth/one-time-login',
-    startPasskeyLogin: '/auth/conditional/start',
+    startPasskeyLogin: '/auth/passwordless/start',
+
+    /** For a passkey that the browser suggests in the field for the name. */
+    startPasskeySuggestion: '/auth/conditional/start',
+
     finishPasskeyLogin: '/auth/conditional/finish',
     remoteAuthLogin: '/users/@me/remote-auth/login',
     forgotPassword: '/auth/forgot',

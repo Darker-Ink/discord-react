@@ -108,6 +108,22 @@ export const createAuthActions = (context: ActionContext) => {
       start(token);
     },
 
+    /** `getPasskey` gets a challenge for the browser, and returns the browser's answer. Both are JSON. */
+    loginWithPasskey: async (getPasskey: (challenge: string) => Promise<string>) => {
+      const { challenge, ticket } = await rest.post<{ challenge: string; ticket: string }>(
+        Routes.auth.startPasskeyLogin,
+        FORM_REQUEST,
+      );
+
+      const { token } = await rest.post<{ token: string }>(Routes.auth.finishPasskeyLogin, {
+        body: { credential: await getPasskey(challenge), ticket },
+        ...FORM_REQUEST,
+        retries: 1,
+      });
+
+      start(token);
+    },
+
     /** Resolves with the phone number it was sent to, partly hidden. */
     sendMfaSms: async (ticket: string) => {
       const { phone } = await rest.post<{ phone: string }>(Routes.auth.sendMfaSms, {

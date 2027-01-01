@@ -3,11 +3,12 @@ import { intl, t } from '@discord-react/intl';
 import qrCodeLogoUrl from '@/features/auth/assets/qr-code-logo.png?url';
 import { AvatarSizes, Heading, HeadingLevel, Spinner, StatusTypes, Text } from 'discord-mana';
 import type { ReactNode } from 'react';
+import type { PasskeyLogin } from '@/features/auth/hooks/usePasskeyLogin';
 import { useRemoteAuth } from '@/features/auth/hooks/useRemoteAuth';
-import { showPasskeyNotice } from '@/features/auth/lib/passkeyNotice';
 import { QrCode } from '@/shared/components/QrCode';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { AuthLink } from './AuthLink';
+import { PasskeyLink } from './PasskeyLink';
 import styles from './QrLogin.module.css';
 
 const QrText = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -22,7 +23,13 @@ const QrText = ({ title, children }: { title: string; children: ReactNode }) => 
   </>
 );
 
-const Step = ({ state, onRestart }: { state: RemoteAuthState; onRestart: () => void }) => {
+interface StepProps {
+  state: RemoteAuthState;
+  passkey: PasskeyLogin;
+  onRestart: () => void;
+}
+
+const Step = ({ state, passkey, onRestart }: StepProps) => {
   switch (state.step) {
     case 'scanned':
       return (
@@ -71,7 +78,7 @@ const Step = ({ state, onRestart }: { state: RemoteAuthState; onRestart: () => v
           <QrText title={intl.string(t.LOGIN_WITH_QR)}>{intl.format(t.LOGIN_WITH_QR_DESCRIPTION, {})}</QrText>
 
           <div className={styles.passkey}>
-            <AuthLink text={intl.string(t.SIGN_IN_WITH_PASSKEY)} onClick={showPasskeyNotice} />
+            <PasskeyLink passkey={passkey} />
           </div>
         </div>
       );
@@ -79,13 +86,13 @@ const Step = ({ state, onRestart }: { state: RemoteAuthState; onRestart: () => v
 };
 
 /** The right side of the login, for people who are logged in on their phone. */
-export const QrLogin = () => {
+export const QrLogin = ({ passkey }: { passkey: PasskeyLogin }) => {
   const { state, restart } = useRemoteAuth();
 
   return (
     <aside className={styles.side}>
       <HeadingLevel>
-        <Step state={state} onRestart={restart} />
+        <Step state={state} passkey={passkey} onRestart={restart} />
       </HeadingLevel>
     </aside>
   );

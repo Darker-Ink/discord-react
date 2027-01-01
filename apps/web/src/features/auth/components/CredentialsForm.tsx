@@ -1,20 +1,19 @@
 import { intl, t } from '@discord-react/intl';
-import { Button, InlineNotice, Stack, TextInput } from 'discord-mana';
+import { Button, Stack, TextInput } from 'discord-mana';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
 import type { Login } from '@/features/auth/hooks/useLogin';
-import { getGeneralError } from '@/features/auth/lib/getGeneralError';
+import { usePasskeyLogin } from '@/features/auth/hooks/usePasskeyLogin';
 import { loadLocationMetadata } from '@/features/auth/lib/locationMetadata';
 import { needsCountryCode } from '@/features/auth/lib/loginName';
-import { showPasskeyNotice } from '@/features/auth/lib/passkeyNotice';
 import { REGISTER_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
 import { AuthLink } from './AuthLink';
 import styles from './CredentialsForm.module.css';
 import { LoginNameField } from './LoginNameField';
+import { PasskeyLink } from './PasskeyLink';
 import { QrLogin } from './QrLogin';
-import { TokenNotice } from './TokenNotice';
 
 const wasPasswordReset = () => (history.state as { passwordReset?: boolean } | null)?.passwordReset === true;
 
@@ -22,10 +21,10 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
   const nameRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const [, navigate] = useLocation();
+  const passkey = usePasskeyLogin();
 
   const { fieldErrors } = login;
   const nameError = fieldErrors.login ?? fieldErrors.email;
-  const generalError = getGeneralError(login, ['login', 'email', 'password']);
 
   useEffect(loadLocationMetadata, []);
 
@@ -56,9 +55,6 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
             title={intl.string(t.LOGIN_TITLE)}
             description={intl.string(wasPasswordReset() ? t.AUTH_LOGIN_BODY_PASSWORD_RESET : t.AUTH_LOGIN_BODY)}
           />
-
-          <TokenNotice />
-          {generalError && <InlineNotice type="critical" role="alert" message={generalError} />}
 
           <LoginNameField
             value={login.name}
@@ -95,7 +91,7 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
             <Button text={intl.string(t._LOGIN)} type="submit" fullWidth loading={login.isLoggingIn} />
 
             <div className={styles.passkey}>
-              <AuthLink text={intl.string(t.SIGN_IN_WITH_PASSKEY)} onClick={showPasskeyNotice} />
+              <PasskeyLink passkey={passkey} />
             </div>
 
             <AuthLink
@@ -106,7 +102,7 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
           </Stack>
         </form>
 
-        <QrLogin />
+        <QrLogin passkey={passkey} />
       </div>
     </AuthBox>
   );

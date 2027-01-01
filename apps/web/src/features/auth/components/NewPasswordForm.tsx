@@ -1,9 +1,8 @@
 import { intl, t } from '@discord-react/intl';
-import { Button, ButtonGroup, InlineNotice, TextInput } from 'discord-mana';
+import { Button, ButtonGroup, TextInput } from 'discord-mana';
 import { useLocation } from 'wouter';
 import errorUrl from '@/features/auth/assets/reset-password-error.svg?url';
 import imageUrl from '@/features/auth/assets/reset-password.svg?url';
-import { getGeneralError } from '@/features/auth/lib/getGeneralError';
 import { FormError, useFormSubmit } from '@/features/modals';
 import { LOGIN_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
@@ -31,7 +30,6 @@ export const NewPasswordForm = ({ password, onChange, onSubmit }: NewPasswordFor
   });
 
   const passwordError = form.fieldErrors.password;
-  const generalError = getGeneralError(form, ['password']);
 
   return (
     <AuthBox>
@@ -42,9 +40,8 @@ export const NewPasswordForm = ({ password, onChange, onSubmit }: NewPasswordFor
           void form.submit();
         }}
       >
-        <img className={styles.image} src={passwordError || generalError ? errorUrl : imageUrl} alt="" />
+        <img className={styles.image} src={passwordError ? errorUrl : imageUrl} alt="" />
         <AuthHeader title={intl.string(t.RESET_PASSWORD_TITLE)} />
-        {generalError && <InlineNotice type="critical" role="alert" message={generalError} />}
 
         <TextInput
           label={intl.string(t.FORM_LABEL_NEW_PASSWORD)}

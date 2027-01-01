@@ -5,7 +5,6 @@ import { CredentialsForm } from './CredentialsForm';
 import { MfaForm } from './MfaForm';
 import { PhoneCodeForm } from './PhoneCodeForm';
 import { RestoreAccount } from './RestoreAccount';
-import { SuspendedAccount } from './SuspendedAccount';
 
 const Step = () => {
   const login = useLogin();
@@ -45,9 +44,6 @@ const Step = () => {
           onCancel={login.cancel}
         />
       );
-
-    case 'suspended':
-      return <SuspendedAccount onCancel={login.startOver} />;
 
     default:
       return <RestoreAccount issue={step.name} onRestore={login.restoreAccount} onCancel={login.startOver} />;

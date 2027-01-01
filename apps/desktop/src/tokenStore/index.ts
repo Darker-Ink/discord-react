@@ -25,5 +25,4 @@ export const serveTokenStore = () => {
   handle(TOKEN_CHANNELS.load, store.load);
   handle(TOKEN_CHANNELS.save, (token) => store.save(String(token)));
   handle(TOKEN_CHANNELS.clear, store.clear);
-  handle(TOKEN_CHANNELS.isPersistent, store.isPersistent);
 };

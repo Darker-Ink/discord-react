@@ -3,6 +3,7 @@ import { canEncrypt } from './encryption';
 import { readTokenFile, removeTokenFile, writeTokenFile } from './tokenFile';
 
 export const createTokenStore = (): TokenStore => {
+  // Without a keyring, the token is only kept until the app closes.
   const isPersistent = canEncrypt().catch(() => false);
 
   // Survives reloads of the window, also when it can't be saved.
@@ -20,8 +21,6 @@ export const createTokenStore = (): TokenStore => {
   };
 
   return {
-    isPersistent: () => isPersistent,
-
     load: () => {
       return inOrder(async () => {
         if (current === null && (await isPersistent)) {
