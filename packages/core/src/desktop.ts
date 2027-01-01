@@ -173,7 +173,6 @@ export interface DesktopPlugins extends PluginFiles {
   openFolder: () => void;
 }
 
-/** `window.desktop` in the Electron app. */
 /** The Spotify app on this computer. */
 export interface DesktopSpotify {
   isInstalled: () => Promise<boolean>;
@@ -182,10 +181,22 @@ export interface DesktopSpotify {
   open: (uri?: string) => void;
 }
 
+/** As JSON, the way Discord wants it, or why there's none. */
+export type PasskeyAnswer = { credential: string } | { error: { name: string; message: string } };
+
+/** Passkeys belong to Discord's own page, so the app's page can't ask for them itself. */
+export interface DesktopPasskeys {
+  /** What to ask for is JSON from Discord. */
+  get: (challenge: string) => Promise<PasskeyAnswer>;
+
+  create: (challenge: string) => Promise<PasskeyAnswer>;
+}
+
 export interface DesktopNative {
   voice: NativeVoice | null;
 }
 
+/** `window.desktop` in the Electron app. */
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
   versions: { electron: string; chrome: string };
@@ -198,6 +209,7 @@ export interface DesktopBridge {
   streaming: DesktopStreaming;
   plugins: DesktopPlugins;
   spotify: DesktopSpotify;
+  passkeys: DesktopPasskeys;
 
   /** Discord's own modules. Missing until they're there, and where they don't work. */
   native?: DesktopNative;

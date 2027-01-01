@@ -3,6 +3,7 @@ import { APP_ID } from './identity';
 import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
 import { presentAsDiscord } from './network';
+import { servePasskeys } from './passkeys';
 import { servePlugins } from './plugins';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
@@ -45,6 +46,7 @@ const start = async () => {
   serveSystem(focusWindow);
   serveScreens();
   servePlugins();
+  servePasskeys();
   serveSpotify();
   serveApp();
 

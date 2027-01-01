@@ -49,10 +49,12 @@ export const createWindow = () => {
   void window.loadURL(START_URL.href);
 };
 
-export const focusWindow = () => {
-  const window = mainWindow;
+export const getMainWindow = () => (mainWindow?.isDestroyed() ? null : mainWindow);
 
-  if (!window || window.isDestroyed()) {
+export const focusWindow = () => {
+  const window = getMainWindow();
+
+  if (!window) {
     return;
   }
 

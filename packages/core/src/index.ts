@@ -44,7 +44,9 @@ export * from './wishlists';
 export type {
   DesktopBadge,
   DesktopBridge,
+  DesktopPasskeys,
   GlobalShortcut,
+  PasskeyAnswer,
   PluginFile,
   PluginFiles,
   PowerState,

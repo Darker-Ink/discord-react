@@ -1,5 +1,6 @@
 import type { DesktopBridge, PowerState } from '@discord/core';
 import { ipcRenderer, webFrame } from 'electron';
+import { PASSKEY_CHANNELS } from '@desktop/passkeys/channels';
 import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
 import { POWER_CHANNELS } from '@desktop/power/channels';
 import { SHORTCUT_CHANNELS } from '@desktop/shortcuts/channels';
@@ -83,6 +84,11 @@ export const bridge: DesktopBridge = {
   spotify: {
     isInstalled: () => ipcRenderer.invoke(SPOTIFY_CHANNELS.isInstalled),
     open: (uri) => ipcRenderer.send(SPOTIFY_CHANNELS.open, uri),
+  },
+
+  passkeys: {
+    get: (challenge) => ipcRenderer.invoke(PASSKEY_CHANNELS.get, challenge),
+    create: (challenge) => ipcRenderer.invoke(PASSKEY_CHANNELS.create, challenge),
   },
 
   streaming: {

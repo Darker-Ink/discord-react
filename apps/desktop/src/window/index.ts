@@ -6,7 +6,7 @@ import { WINDOW_CHANNELS } from './channels';
 import { focusWindow } from './createWindow';
 import { allowPopout, getPopout } from './popouts';
 
-export { createWindow, focusWindow } from './createWindow';
+export { createWindow, focusWindow, getMainWindow } from './createWindow';
 export { watchQuit } from './delayClose';
 
 /** One that the page popped out, or its own. */
