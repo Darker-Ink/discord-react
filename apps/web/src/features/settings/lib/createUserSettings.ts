@@ -5,20 +5,53 @@ import { appearancePage } from '@/features/settings/pages/appearance/appearanceP
 import { createExtrasPage } from '@/features/settings/pages/client/createExtrasPage';
 import { developerPage } from '@/features/settings/pages/developer/developerPage';
 import { logOut } from '@/features/settings/pages/logOut';
+import { accountPage } from '@/features/settings/pages/account/accountPage';
+import { dataAndPrivacyPage } from '@/features/settings/pages/data-and-privacy/dataAndPrivacyPage';
+import { messagingPermissionsPage } from '@/features/settings/pages/messaging-permissions/messagingPermissionsPage';
+import { notificationsPage } from '@/features/settings/pages/notifications/notificationsPage';
+import { voiceAndVideoPage } from '@/features/settings/pages/voice-and-video/voiceAndVideoPage';
+import { systemPage } from '@/features/settings/pages/system/systemPage';
+import { languageAndTimePage } from '@/features/settings/pages/language-and-time/languageAndTimePage';
+import { activityPrivacyPage } from '@/features/settings/pages/activity-privacy/activityPrivacyPage';
+import { connectedAppsPage } from '@/features/settings/pages/connected-apps/connectedAppsPage';
+import { profilesPage } from '@/features/settings/pages/profiles/profilesPage';
 
-/** Everything in the window, in the order of the sidebar. Made each time it opens, because plugins can add to it. */
+/**
+ * Everything in the window, in the order of the sidebar. Made each time it opens, because plugins can add to it. A page
+ * without anything in it doesn't show.
+ */
 export const createUserSettings = () =>
   root([
     section({
-      key: 'app_section',
-      title: t.USER_SETTINGS_EXPERIENCE_SECTION,
-      items: [appearancePage, accessibilityPage],
+      key: 'profile_section',
+      title: t.SETTINGS,
+      isPinned: true,
+      items: [profilesPage],
+    }),
+
+    section({
+      key: 'user_section',
+      title: t.USER_SETTINGS_USER_SECTION,
+      isTitleHidden: true,
+      items: [accountPage, dataAndPrivacyPage, messagingPermissionsPage, notificationsPage],
     }),
 
     section({
       key: 'client_section',
       title: t.CLIENT_SETTINGS,
       items: [createExtrasPage()],
+    }),
+
+    section({
+      key: 'app_section',
+      title: t.USER_SETTINGS_EXPERIENCE_SECTION,
+      items: [voiceAndVideoPage, appearancePage, accessibilityPage, systemPage, languageAndTimePage],
+    }),
+
+    section({
+      key: 'games_and_apps_section',
+      title: t.USER_SETTINGS_GAMES_AND_APPS_SECTION,
+      items: [activityPrivacyPage, connectedAppsPage],
     }),
 
     section({

@@ -32,7 +32,7 @@ export default defineMessages({
   CLIENT_SETTING_PROFILE_EFFECTS_DESCRIPTION: "Play the animated effects on people's profiles.",
   CLIENT_SETTING_SERVER_TAGS: 'Server tags',
   CLIENT_SETTING_SERVER_TAGS_DESCRIPTION: "Show the server tag next to people's names.",
-  CLIENT_SETTINGS: 'Discord Mana',
+  CLIENT_SETTINGS: 'Inkcord',
   CLIENT_SETTINGS_CONFIRMATIONS: 'Confirmations',
   CLIENT_SETTINGS_CONFIRMATIONS_DESCRIPTION: 'Ask before doing these.',
   CLIENT_SETTINGS_EXTRAS: 'Extras',
