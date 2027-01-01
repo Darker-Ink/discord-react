@@ -1,9 +1,13 @@
-import { ChannelFlags, type Channel, type ChannelGroup, type Guild, type GuildFeature } from '@discord/core';
-import { ChannelType } from '@discord/core';
+import {
+  ChannelFlags,
+  ChannelType,
+  ClientGuildFeature,
+  hasGuildFeature,
+  type Channel,
+  type ChannelGroup,
+  type Guild,
+} from '@discord/core';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
-
-/** It's missing from the enum. */
-const SERVER_GUIDE = 'GUILD_SERVER_GUIDE' as GuildFeature;
 
 const isMatch = ({ name, topic }: Channel, query: string) => {
   return isFuzzyMatch(query, name ?? '') || Boolean(topic?.toLowerCase().includes(query.toLowerCase()));
@@ -11,7 +15,8 @@ const isMatch = ({ name, topic }: Channel, query: string) => {
 
 /** Resources are in the server guide, and nobody can follow a hub's directory. */
 const canBeFollowed = ({ type, flags = 0 }: Channel, guild: Guild) => {
-  const isResource = guild.features.includes(SERVER_GUIDE) && (flags & ChannelFlags.IsGuildResourceChannel) !== 0;
+  const isResource =
+    hasGuildFeature(guild, ClientGuildFeature.GuildServerGuide) && (flags & ChannelFlags.IsGuildResourceChannel) !== 0;
 
   return type !== ChannelType.GuildDirectory && !isResource;
 };
