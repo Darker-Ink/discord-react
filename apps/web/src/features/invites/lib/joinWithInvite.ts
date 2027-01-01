@@ -27,7 +27,7 @@ export const getDefaultJoinSettings = (memberCount: number): JoinSettings => {
 
   return {
     nickname: '',
-    allowsDirectMessages: !client.settings.get('defaultGuildsRestrictedV2'),
+    allowsDirectMessages: !client.settings.get('defaultGuildsRestricted'),
 
     showsActivity:
       restriction !== ActivityRestriction.ACTIVITY_STATUS_ON &&
