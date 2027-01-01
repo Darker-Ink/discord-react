@@ -530,7 +530,8 @@ export const ChannelTextArea = ({
       />
     ) : null;
   const hasStackedBars = (commandBar != null || attachedBar != null) && !inline && !flush;
-  const hasFloatingBar = !(inline || flush || guildId == null || type !== ChatInputTypes.NORMAL);
+  const { NORMAL } = ChatInputTypes;
+  const hasFloatingBar = !(inline || flush || guildId == null || type.analyticsName !== NORMAL.analyticsName);
   const insertEmoji: EmojiPickerProps['onSelectEmoji'] = ({ emoji, willClose }) =>
     editorRef.current?.insertEmoji({
       // With Shift held the picker stays, and the next emoji goes right beside this one.

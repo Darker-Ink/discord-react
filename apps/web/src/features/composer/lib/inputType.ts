@@ -14,6 +14,7 @@ export const MESSAGE_INPUT: ChatInputType = {
 /** Next to a channel, without buttons for GIFs and stickers. */
 export const PANEL_INPUT: ChatInputType = {
   ...MESSAGE_INPUT,
+  analyticsName: ChatInputTypes.SIDEBAR.analyticsName,
   gifs: { allowSending: true },
   stickers: ChatInputTypes.SIDEBAR.stickers,
 };
