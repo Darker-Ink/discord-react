@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { RefObject } from 'react';
 import { useHiddenMentions } from '@/features/guild-list/hooks/useHiddenMentions';
 import { UnreadBar } from '@/shared/components/UnreadBar';
@@ -20,7 +21,7 @@ export const HiddenMentions = ({ scrollerRef }: { scrollerRef: RefObject<HTMLEle
           position={position}
           isShown={hidden[side]}
           mentionCount={1}
-          text="New"
+          text={intl.string(t.NEW)}
           onClick={() => scrollTo(side)}
           className={styles.bar}
         />

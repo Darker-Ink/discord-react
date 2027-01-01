@@ -1,9 +1,8 @@
 import type { Guild } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import type { GuildFolder } from '@discord-react/core';
 
 const MAX_LENGTH = 64;
-
-export const DEFAULT_FOLDER_NAME = 'Server Folder';
 
 /** The folder's own name, or as many of its servers as fit. */
 export const getFolderName = ({ name, guildIds }: GuildFolder, guilds: Record<string, Guild>) => {
@@ -24,7 +23,7 @@ export const getFolderName = ({ name, guildIds }: GuildFolder, guilds: Record<st
     return isFitting;
   });
 
-  const more = shown.length < names.length ? ', …' : '';
+  const more = shown.length < names.length ? ', ...' : '';
 
-  return shown.length > 0 ? `${shown.join(', ')}${more}` : DEFAULT_FOLDER_NAME;
+  return shown.length > 0 ? `${shown.join(', ')}${more}` : intl.string(t.SERVER_FOLDER_PLACEHOLDER);
 };

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { BlobMask, ClydeIcon, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
 import { useHover } from '@/features/guild-list/hooks/useHover';
@@ -8,16 +9,16 @@ import { getChannelPath } from '@/shared/lib/routes';
 import { ListItem } from './ListItem';
 
 const ID = 'home';
-const LABEL = 'Direct Messages';
 
 export const HomeButton = ({ isSelected }: { isSelected: boolean }) => {
   // It can be closed since then.
   const lastChannel = useChannel(useLastChannel(null));
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(ID);
+  const label = intl.string(t.DIRECT_MESSAGES);
 
   return (
-    <ListItem id={ID} isSelected={isSelected} isHovered={isHovered} tooltip={LABEL}>
+    <ListItem id={ID} isSelected={isSelected} isHovered={isHovered} tooltip={label}>
       <BlobMask>
         <NavItem
           {...hoverProps}
@@ -25,7 +26,7 @@ export const HomeButton = ({ isSelected }: { isSelected: boolean }) => {
           tag={Link}
           role="link"
           href={getChannelPath(null, lastChannel?.id)}
-          aria-label={LABEL}
+          aria-label={label}
           aria-current={isSelected ? 'page' : undefined}
           selected={isSelected}
           ignoreKeyPress

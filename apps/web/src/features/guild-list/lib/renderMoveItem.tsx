@@ -1,4 +1,5 @@
 import type { GuildFolder } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MenuGroup, MenuItem } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import { getFolderName } from './folderNames';
@@ -7,11 +8,11 @@ const renderFolders = (id: string, folders: GuildFolder[], current: GuildFolder 
   const { guilds } = client.stores.guilds.getState();
 
   return (
-    <MenuItem id="move-to-folder" label="Folder">
+    <MenuItem id="move-to-folder" label={intl.string(t.MOVE_TO_FOLDER)}>
       <MenuGroup>
         <MenuItem
           id="no-folder"
-          label="No Folder"
+          label={intl.string(t.MOVE_TO_NO_FOLDER)}
           disabled={!current}
           action={() => current && client.guildList.move(id, { id: current.id, place: 'after' })}
         />
@@ -41,25 +42,24 @@ export const renderMoveItem = (id: string) => {
 
   const first = ids[0];
   const last = ids[ids.length - 1];
-  const place = current ? 'in Folder' : 'in List';
 
   const isFolder = folders.some((folder) => folder.id === id);
 
   return (
-    <MenuItem key="move-to" id="move-to" label="Move to...">
+    <MenuItem key="move-to" id="move-to" label={intl.string(t.MOVE_TO_MENU)}>
       <MenuGroup>{!isFolder && folders.length > 0 && renderFolders(id, folders, current)}</MenuGroup>
 
       <MenuGroup>
         <MenuItem
           id="move-to-first"
-          label={`First ${place}`}
+          label={intl.string(current ? t.MOVE_TO_FOLDER_FIRST : t.MOVE_TO_LIST_FIRST)}
           disabled={id === first}
           action={() => client.guildList.move(id, { id: first, place: 'before' })}
         />
 
         <MenuItem
           id="move-to-last"
-          label={`Last ${place}`}
+          label={intl.string(current ? t.MOVE_TO_FOLDER_LAST : t.MOVE_TO_LIST_LAST)}
           disabled={id === last}
           action={() => client.guildList.move(id, { id: last, place: 'after' })}
         />

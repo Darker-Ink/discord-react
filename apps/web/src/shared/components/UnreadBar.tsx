@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, Text } from 'discord-mana';
 import { useState } from 'react';
@@ -30,7 +31,6 @@ export const UnreadBar = ({ position, isShown, mentionCount, text, onClick, clas
     setShownCount(mentionCount);
   }
 
-  const mentions = `${shownCount} New Mention${shownCount === 1 ? '' : 's'}`;
   const Icon = position === 'top' ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
   return (
@@ -43,7 +43,10 @@ export const UnreadBar = ({ position, isShown, mentionCount, text, onClick, clas
         {shownCount === 0 && <Icon {...ICON_SIZE} />}
 
         <Text variant="body-xs/semibold" color="none" lineClamp={1}>
-          {text ?? (shownCount === 0 ? 'New Unreads' : mentions)}
+          {text ??
+            (shownCount === 0
+              ? intl.string(t.NEW_UNREADS)
+              : intl.formatToPlainString(t.NEW_MENTIONS_COUNT, { count: shownCount }))}
         </Text>
       </Clickable>
     </div>

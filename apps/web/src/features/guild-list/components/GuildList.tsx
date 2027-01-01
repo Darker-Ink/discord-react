@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ListNavigatorProvider, ScrollerNone } from 'discord-mana';
 import { useRef } from 'react';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
@@ -24,14 +25,14 @@ export const GuildList = () => {
 
   return (
     <ListNavigatorProvider navigator={navigator}>
-      <nav aria-label="Servers sidebar" className={styles.list} {...navigator.containerProps}>
+      <nav aria-label={intl.string(t.GUILDS_BAR_A11Y_LABEL)} className={styles.list} {...navigator.containerProps}>
         <ScrollerNone ref={scrollerRef} className={styles.scroller}>
           <div className={styles.items} {...dragHandlers}>
             <HomeButton isSelected={guildId === null} />
             <UnreadPrivateChannels selectedId={channelId} />
             <hr className={styles.separator} />
 
-            <ul className={styles.items} aria-label="Servers">
+            <ul className={styles.items} aria-label={intl.string(t.SERVERS)}>
               {entries.map((entry) => (
                 <li key={entry.id}>
                   {entry.type === 'folder' ? (

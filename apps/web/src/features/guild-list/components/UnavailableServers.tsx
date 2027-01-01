@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { CircleErrorIcon } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { ListItem } from './ListItem';
@@ -13,12 +14,9 @@ export const UnavailableServers = () => {
     return null;
   }
 
-  const subject = count === 1 ? '1 other server is' : `${count} other servers are`;
-  const text = `${subject} unavailable due to a temporary outage.`;
-
   return (
-    <ListItem id="unavailable" tooltip={text}>
-      <div role="img" aria-label={text} className={styles.icon}>
+    <ListItem id="unavailable" tooltip={intl.format(t.PARTIAL_OUTAGE, { count })}>
+      <div role="img" aria-label={intl.formatToPlainString(t.PARTIAL_OUTAGE_A11Y, { count })} className={styles.icon}>
         <CircleErrorIcon color="currentColor" />
       </div>
     </ListItem>

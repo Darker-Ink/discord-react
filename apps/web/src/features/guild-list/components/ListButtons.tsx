@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { CirclePlusIcon, CompassIcon } from 'discord-mana';
 import { openCreateServer } from '@/features/guilds';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
@@ -13,13 +14,13 @@ export const ListButtons = () => {
       <ListButton
         id="add-server"
         icon={CirclePlusIcon}
-        label="Add a Server"
+        label={intl.string(t.ADD_A_SERVER)}
         onClick={() => void openCreateServer()}
         onContextMenu={openContextMenu}
       />
 
       {contextMenu}
-      <ListButton id="discover" icon={CompassIcon} label="Discover" />
+      <ListButton id="discover" icon={CompassIcon} label={intl.string(t.DISCOVER)} />
     </>
   );
 };

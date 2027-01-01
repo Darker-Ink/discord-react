@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useUnreadPrivateChannels } from '@/features/guild-list/hooks/useUnreadPrivateChannels';
 import { PrivateChannelItem } from './PrivateChannelItem';
 import styles from './GuildList.module.css';
@@ -10,7 +11,7 @@ export const UnreadPrivateChannels = ({ selectedId }: { selectedId: string | nul
   }
 
   return (
-    <ul className={styles.items} aria-label="Unread direct messages">
+    <ul className={styles.items} aria-label={intl.string(t.DIRECT_MESSAGES)}>
       {channels.map((channel) => (
         <li key={channel.id}>
           <PrivateChannelItem channel={channel} isSelected={channel.id === selectedId} />
