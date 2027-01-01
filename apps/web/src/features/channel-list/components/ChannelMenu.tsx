@@ -33,7 +33,8 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const settings = useGuildSettings(guild.id);
   const unreadIds = useUnreadIdsInside(guild.id, channel.id);
   const isDeveloper = useDeveloperMode();
-  const { categories, isFirst, isLast } = useChannelSiblings(channel, guild.id);
+  const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
+  const place = channel.parent_id ? 'in Category' : 'in List';
 
   const isVoice = isVocal(channel);
   const canManage = can(Permissions.ManageChannels);
@@ -83,33 +84,50 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
         {canManage && (
           <MenuItem id="move" label="Move to...">
             <MenuGroup>
-              <MenuItem id="move-category" label="Category">
-                {categories.map(({ id, name }) => (
-                  <MenuItem
-                    key={id}
-                    id={`move-${id}`}
-                    label={name ?? ''}
-                    disabled={id === channel.parent_id}
-                    action={() => moveChannel(channel, 'last', id)}
-                  />
-                ))}
-              </MenuItem>
+              {categories.length > 0 && (
+                <MenuItem id="move-category" label="Category">
+                  <MenuGroup>
+                    <MenuItem
+                      id="move-uncategorized"
+                      label="Uncategorized"
+                      disabled={!channel.parent_id}
+                      action={() => moveChannel(channel, 'last', null)}
+                    />
+                  </MenuGroup>
+
+                  <MenuGroup>
+                    {categories.map(({ id, name }) => (
+                      <MenuItem
+                        key={id}
+                        id={`move-${id}`}
+                        label={name ?? ''}
+                        disabled={id === channel.parent_id}
+                        action={() => moveChannel(channel, 'last', id)}
+                      />
+                    ))}
+                  </MenuGroup>
+                </MenuItem>
+              )}
             </MenuGroup>
 
             <MenuGroup>
-              <MenuItem
-                id="move-first"
-                label="First in Category"
-                disabled={isFirst}
-                action={() => moveChannel(channel, 'first')}
-              />
+              {hasSiblings && (
+                <MenuItem
+                  id="move-first"
+                  label={`First ${place}`}
+                  disabled={isFirst}
+                  action={() => moveChannel(channel, 'first')}
+                />
+              )}
 
-              <MenuItem
-                id="move-last"
-                label="Last in Category"
-                disabled={isLast}
-                action={() => moveChannel(channel, 'last')}
-              />
+              {hasSiblings && (
+                <MenuItem
+                  id="move-last"
+                  label={`Last ${place}`}
+                  disabled={isLast}
+                  action={() => moveChannel(channel, 'last')}
+                />
+              )}
             </MenuGroup>
           </MenuItem>
         )}

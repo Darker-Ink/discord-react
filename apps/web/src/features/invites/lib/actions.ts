@@ -25,7 +25,7 @@ const describeTarget = (target: InviteTarget | undefined) => {
       return { target_type: InviteTargetType.EmbeddedApplication, target_application_id: target.application.id };
 
     default:
-      return {};
+      return { target_type: null };
   }
 };
 

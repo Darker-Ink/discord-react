@@ -1,12 +1,10 @@
-import { ChannelType, GuildFeature, Permissions, type Guild } from '@discord-react/core';
+import { GuildFeature, Permissions, type Guild } from '@discord-react/core';
 import {
   AnalyticsIcon,
   AppsIcon,
   BellIcon,
   CalendarPlusIcon,
-  CirclePlusIcon,
   DoorExitIcon,
-  FolderPlusIcon,
   GroupPlusIcon,
   Menu,
   MenuCheckboxItem,
@@ -16,7 +14,7 @@ import {
   SettingsIcon,
   ShieldIcon,
 } from 'discord-mana';
-import { openCreateChannel } from '@/features/channels';
+import { renderCreateChannelItems } from '@/features/channels';
 import { openCreateEvent } from '@/features/events';
 import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
@@ -51,23 +49,7 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
           <MenuItem id="insights" label="Server Insights" icon={AnalyticsIcon} />
         )}
 
-        {can(Permissions.ManageChannels) && (
-          <MenuItem
-            id="create-channel"
-            label="Create Channel"
-            icon={CirclePlusIcon}
-            action={() => openCreateChannel(guild.id)}
-          />
-        )}
-
-        {can(Permissions.ManageChannels) && (
-          <MenuItem
-            id="create-category"
-            label="Create Category"
-            icon={FolderPlusIcon}
-            action={() => openCreateChannel(guild.id, { type: ChannelType.GuildCategory })}
-          />
-        )}
+        {renderCreateChannelItems(guild.id, can, { hasIcons: true })}
 
         {can(Permissions.CreateEvents) && (
           <MenuItem

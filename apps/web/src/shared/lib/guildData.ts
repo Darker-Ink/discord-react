@@ -1,11 +1,4 @@
-import {
-  getChannelPermissions,
-  getGuildPermissions,
-  groupChannels,
-  isThread,
-  type Channel,
-  type Guild,
-} from '@discord-react/core';
+import { groupChannels, type Channel, type Guild } from '@discord-react/core';
 import { client } from './client';
 import type { Person } from './names';
 
@@ -20,18 +13,9 @@ export const getChannel = (channelId: string | null | undefined): Channel | unde
   return channels.getState().channels[channelId ?? ''];
 };
 
-const getOwnMember = (guildId: string) => {
-  const userId = currentUser.getState().user?.id ?? '';
-
-  return { userId, member: members.getState().members[guildId]?.[userId] };
-};
-
 /** Everything the user can do in a server, or in one of its channels. */
 export const getOwnPermissions = (guild: Guild, channel?: Channel) => {
-  const { userId, member } = getOwnMember(guild.id);
-  const source = channel && isThread(channel) ? getChannel(channel.parent_id) : channel;
-
-  return source ? getChannelPermissions(guild, source, member, userId) : getGuildPermissions(guild, member, userId);
+  return channel ? client.permissions.getChannel(channel.id) : client.permissions.getGuild(guild.id);
 };
 
 export const canInGuild = (guild: Guild, permission: bigint, channel?: Channel) => {
@@ -40,7 +24,8 @@ export const canInGuild = (guild: Guild, permission: bigint, channel?: Channel) 
 
 /** The user the way the API describes members with their permissions. */
 export const describeOwnMember = (guild: Guild, channel?: Channel) => {
-  const { userId, member } = getOwnMember(guild.id);
+  const userId = currentUser.getState().user?.id ?? '';
+  const member = members.getState().members[guild.id]?.[userId];
 
   return { id: userId, roles: member?.roles ?? [], permissions: String(getOwnPermissions(guild, channel)) };
 };

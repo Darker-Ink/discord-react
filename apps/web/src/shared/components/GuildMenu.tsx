@@ -1,6 +1,7 @@
 import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord-react/core';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import type { ReactNode } from 'react';
+import { renderCreateChannelItems } from '@/features/channels';
 import { openCreateEvent } from '@/features/events';
 import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
@@ -15,6 +16,7 @@ import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderGuildSettingsItem } from '@/shared/lib/renderGuildSettingsItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
 import { renderNotificationItem } from '@/shared/lib/renderNotificationItem';
+import { renderNotificationSwitches } from '@/shared/lib/renderNotificationSwitches';
 
 interface GuildMenuProps {
   guildId: string;
@@ -67,6 +69,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
           level: level === NotificationLevel.Inherit ? guild.default_message_notifications : level,
           onChange: (next) => void client.guilds.setNotificationLevel(guildId, next),
           showsLevel: !isMuted(settings),
+          switches: renderNotificationSwitches(guildId, settings),
           onOpenSettings: () => openNotificationSettings(guildId),
         })}
 
@@ -88,12 +91,14 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {canAny(...GUILD_SETTINGS_PERMISSIONS) && renderGuildSettingsItem()}
+        {canAny(...GUILD_SETTINGS_PERMISSIONS) && renderGuildSettingsItem(guild, canAny)}
         <MenuItem id="privacy" label="Privacy Settings" action={() => openPrivacySettings(guildId)} />
         <MenuItem id="profile" label="Edit Per-server Profile" action={() => openNickname(guildId, userId ?? '')} />
       </MenuGroup>
 
       <MenuGroup>
+        {renderCreateChannelItems(guildId, can)}
+
         {can(Permissions.CreateEvents) && (
           <MenuItem id="create-event" label="Create Event" action={() => openCreateEvent(guildId)} />
         )}

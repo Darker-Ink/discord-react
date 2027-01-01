@@ -1,5 +1,5 @@
 import { NotificationLevel } from '@discord-react/core';
-import { MenuItem, MenuRadioItem } from 'discord-mana';
+import { MenuGroup, MenuItem, MenuRadioItem } from 'discord-mana';
 import type { ReactNode } from 'react';
 
 interface NotificationOption {
@@ -34,6 +34,9 @@ export interface NotificationItemOptions {
   /** Whether the level is under the label, true by default. */
   showsLevel?: boolean;
 
+  /** More groups under the levels. */
+  switches?: ReactNode;
+
   /** For a click on the item itself. */
   onOpenSettings?: () => void;
 }
@@ -45,6 +48,7 @@ export const renderNotificationItem = ({
   inheritedLabel,
   inheritedLevel,
   showsLevel = true,
+  switches,
   onOpenSettings,
 }: NotificationItemOptions) => {
   const inherited = inheritedLabel ? [{ level: NotificationLevel.Inherit, label: inheritedLabel }] : [];
@@ -61,17 +65,21 @@ export const renderNotificationItem = ({
       subtext={showsLevel ? name : undefined}
       action={onOpenSettings}
     >
-      {options.map((option) => (
-        <MenuRadioItem
-          key={option.level}
-          id={`notifications-${option.level}`}
-          group="notifications"
-          label={option.label}
-          subtext={option.level === NotificationLevel.Inherit ? inheritedName : undefined}
-          checked={option.level === level}
-          action={() => onChange(option.level)}
-        />
-      ))}
+      <MenuGroup>
+        {options.map((option) => (
+          <MenuRadioItem
+            key={option.level}
+            id={`notifications-${option.level}`}
+            group="notifications"
+            label={option.label}
+            subtext={option.level === NotificationLevel.Inherit ? inheritedName : undefined}
+            checked={option.level === level}
+            action={() => onChange(option.level)}
+          />
+        ))}
+      </MenuGroup>
+
+      {switches}
     </MenuItem>
   );
 };
