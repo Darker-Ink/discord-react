@@ -2,18 +2,27 @@ import { getContentSecurityPolicy } from '@discord/core';
 import { app, net, protocol } from 'electron';
 import { extname, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { APP_HOST } from './identity';
+import { APP_HOST, OLD_APP_HOST } from './identity';
 import { findWebFile } from './updates/webPart';
 
 const SCHEME = 'app';
+const BLANK_PATH = '/blank';
 const CONTENT_SECURITY_POLICY = getContentSecurityPolicy();
 
 export const APP_URL = `${SCHEME}://${APP_HOST}/`;
+
+/** An empty page at each address, to read and write what's stored there. See `moveOldStorage`. */
+export const BLANK_URLS = {
+  old: `${SCHEME}://${OLD_APP_HOST}${BLANK_PATH}`,
+  current: `${SCHEME}://${APP_HOST}${BLANK_PATH}`,
+};
 
 /** What came with the app. Released ones have none, and download theirs. */
 export const BUNDLED_WEB_PART = app.isPackaged
   ? join(process.resourcesPath, 'web')
   : join(import.meta.dirname, '../../web/dist');
+
+const createBlankPage = () => new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } });
 
 const notFound = () => new Response('Not found', { status: 404 });
 
@@ -50,6 +59,11 @@ const createResponse = async (file: string) => {
 const handleRequest = async (request: Request): Promise<Response> => {
   try {
     const url = new URL(request.url);
+
+    if (url.pathname === BLANK_PATH) {
+      return createBlankPage();
+    }
+
     const file = url.host === APP_HOST ? resolveFile(url) : null;
 
     return file ? await createResponse(file) : notFound();

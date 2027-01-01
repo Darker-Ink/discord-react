@@ -11,15 +11,23 @@
 
     // What isn't a file goes to the Worker.
     "not_found_handling": "none",
+
+    // So does the home page, because the app's page has its name there.
+    "run_worker_first": ["/", "/home"],
   },
 
   // `scripts/keepOldFiles.ts` and `scripts/release.ts` fill it.
   "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "inkcord-assets" }],
 
   // `wrangler deploy` makes its DNS record and certificate.
-  "routes": [{ "pattern": "client.discord-mana.dev", "custom_domain": true }],
+  "routes": [
+    { "pattern": "inkcord.discord-mana.dev", "custom_domain": true },
 
-  // Only on that address.
+    // Until the apps that are installed have the version that knows the new address.
+    { "pattern": "client.discord-mana.dev", "custom_domain": true },
+  ],
+
+  // Only on those addresses.
   "workers_dev": false,
   "preview_urls": false,
 }

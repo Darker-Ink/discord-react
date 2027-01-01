@@ -19,7 +19,7 @@ import { buildApps } from './buildApps.mjs';
 import { packHost } from './packHost.mjs';
 import { makeWindowsInstaller } from './windowsInstaller.mjs';
 
-const ADDRESS = 'https://client.discord-mana.dev/updates';
+const ADDRESS = 'https://inkcord.discord-mana.dev/updates';
 
 /** What the app around the web part is made of. */
 const SOURCES = ['apps/desktop', 'packages/updates', 'packages/core/src/contentSecurityPolicy.ts'];

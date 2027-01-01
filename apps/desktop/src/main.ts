@@ -3,6 +3,7 @@ import { APP_ID, WINDOWS_ID } from './identity';
 import { answerInstaller } from './installer';
 import { setMenu } from './menu';
 import { moveOldData } from './moveOldData';
+import { moveOldStorage } from './moveOldStorage';
 import { serveFiles } from './files';
 import { serveLinks, watchLinks } from './links';
 import { limitPermissions } from './permissions';
@@ -82,6 +83,8 @@ const start = async () => {
 
     return;
   }
+
+  await moveOldStorage();
 
   const window = createWindow();
 

@@ -1,4 +1,4 @@
-# Publishes the web app to client.discord-mana.dev after every push to master.
+# Publishes the web app to inkcord.discord-mana.dev after every push to master.
 #
 # "Run workflow" in the Actions tab publishes too. When a step fails, the version that's online stays.
 name: Publish

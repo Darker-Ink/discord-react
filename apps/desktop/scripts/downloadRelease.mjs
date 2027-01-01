@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ADDRESS = 'https://client.discord-mana.dev/download';
+const ADDRESS = 'https://inkcord.discord-mana.dev/download';
 
 const system = `${process.platform}-${process.arch}`;
 const folder = join(fileURLToPath(new URL('..', import.meta.url)), 'release', system);
