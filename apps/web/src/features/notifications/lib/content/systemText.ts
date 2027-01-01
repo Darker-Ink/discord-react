@@ -8,7 +8,7 @@ import { helpArticle } from '@/shared/lib/helpArticle';
 import { getJoinMessage } from '@/shared/lib/joinMessages';
 import { getName } from './getName';
 
-const INTEGRATIONS_ARTICLE = helpArticle('15104189280151');
+const INTEGRATIONS_ARTICLE = '15104189280151';
 
 const asIs = (text: string[]) => text;
 
@@ -108,7 +108,7 @@ const describeSubscription = ({ message, channel, author }: SystemMessage) => {
 
 const describeApp = ({ message: { type, application }, author }: SystemMessage) => {
   const isAdded = Number(type) === UndocumentedMessageType.PrivateChannelIntegrationAdded;
-  const values = { ...author, helpCenterLink: INTEGRATIONS_ARTICLE };
+  const values = { ...author, helpCenterLink: helpArticle(INTEGRATIONS_ARTICLE) };
 
   if (!application) {
     return intl.formatToPlainString(

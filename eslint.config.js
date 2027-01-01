@@ -73,7 +73,7 @@ export default tseslint.config(
   },
 
   {
-    files: ['apps/web/src/**/*.{ts,tsx}'],
+    files: ['apps/web/src/**/*.{ts,tsx}', 'packages/{core,settings}/src/**/*.ts'],
     ignores: SAMPLES.map((folder) => `apps/web/src/${folder}`),
     plugins: { text: { rules: { 'no-hardcoded-text': noHardcodedText } } },
     rules: { 'text/no-hardcoded-text': 'error' },
