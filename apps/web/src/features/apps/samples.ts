@@ -1,5 +1,6 @@
 import type { AuthorizeInfo } from '@discord/core';
 import { sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { client } from '@/shared/lib/client';
 import { openAuthorize } from './lib/openAuthorize';
 import type { AppRequest } from './lib/types';
 import { appModals } from './modals';
@@ -21,7 +22,6 @@ export const sampleApp = {
   terms_of_service_url: 'https://example.com/terms',
 } as unknown as AuthorizeInfo['application'];
 
-/** What Discord says comes from `answers` here, and from the script when it's compared. */
 const open = (request: Partial<AppRequest>) => () => openAuthorize({ clientId, ...request });
 
 const info = {
@@ -54,7 +54,16 @@ export const samples: ModalSamples = {
     }),
 
     'Authorize commands': open({ scopes: ['applications.commands'], integrationType: 1 }),
-    'Authorize webhook': open({ scopes: ['webhook.incoming'], guildId: sampleGuild.id }),
+    
+'Authorize commands when too young': () => {
+      const { user } = client.stores.currentUser.getState();
+
+      client.dispatch('USER_UPDATE', { ...user!, nsfw_allowed: false });
+
+      return open({ scopes: ['applications.commands'], integrationType: 1 })();
+    },
+
+    'Authorize webhook': open({ scopes: ['webhook.incoming'] }),
     'Authorize game': open({ scopes: ['openid', 'sdk.social_layer'], integrationType: 1 }),
     'Authorize app without scopes': open({}),
     'Authorize bad link': open({ scopes: ['soup'] }),

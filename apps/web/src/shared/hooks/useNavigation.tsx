@@ -2,6 +2,7 @@ import type { Invite } from '@discord/core';
 import type { MessageActions } from 'discord-mana';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';
+import { openAppLink } from '@/features/apps';
 import { openEditGroup } from '@/features/dms';
 import { goToInvite, joinFromMessage, openInviteLink } from '@/features/invites';
 import { getInviteKey } from '@/features/invites/lib/inviteText';
@@ -78,6 +79,8 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
         } else if (interaction.type === 'link' && getInviteKey(interaction.href)) {
           interaction.event.preventDefault();
           void openInviteLink(interaction.href);
+        } else if (interaction.type === 'link' && openAppLink(interaction.href)) {
+          interaction.event.preventDefault();
         } else if (interaction.type === 'link' && (interaction.event.currentTarget as Element).localName !== 'a') {
           void openAttachment(interaction.href);
         }
