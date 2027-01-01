@@ -23,6 +23,7 @@ const environment = (input: string, format: 'es' | 'cjs', entryFileNames: string
 export default defineConfig({
   plugins: [clientProperties()],
   resolve: { tsconfigPaths: true },
+  assetsInclude: ['**/*.dll'],
 
   environments: {
     main: environment('src/main.ts', 'es', 'main.js'),

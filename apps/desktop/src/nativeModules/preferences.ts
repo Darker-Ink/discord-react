@@ -1,5 +1,6 @@
 import type { WebPreferences } from 'electron';
 import { join } from 'node:path';
+import { addFfmpeg } from './addFfmpeg';
 import { writeModulesArgument } from './argument';
 import { getInstalledModules } from './folders';
 
@@ -12,6 +13,10 @@ export const getNativePreferences = (): WebPreferences => {
 
   if (Object.keys(folders).length === 0) {
     return {};
+  }
+
+  if (folders.discord_voice) {
+    addFfmpeg(folders.discord_voice);
   }
 
   return {

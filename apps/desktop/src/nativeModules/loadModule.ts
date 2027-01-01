@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { readModulesArgument } from './argument';
+import { reportFailure } from './reportFailure';
 import type { ModuleName } from './types';
 
 const require = createRequire(__filename);
@@ -16,7 +17,7 @@ export const loadModule = <Module>(name: ModuleName): Module | null => {
   try {
     return require(join(folder, `${name}.node`)) as Module;
   } catch (error) {
-    console.error(`Can't load ${name}`, error);
+    reportFailure(name, folder, error);
 
     return null;
   }

@@ -98,7 +98,7 @@ try {
     expression: `(async () => ({
       platform: window.desktop.platform,
       versions: window.desktop.versions,
-      native: await window.desktop.native?.check(),
+      codecs: (await window.desktop.native?.voice?.getCodecs())?.map(({ name }) => name) ?? null,
       settings: await window.desktop.system.getSettings(),
       screens: (await window.desktop.screens.list()).length,
     }))()`,
@@ -113,6 +113,12 @@ try {
   }
 
   if (!result.value) {
+    process.exitCode = 1;
+  }
+
+  // Discord has its modules for everything that we build for, so it's a mistake of ours.
+  if (!result.value?.codecs) {
+    console.error("Discord's voice module doesn't work here");
     process.exitCode = 1;
   }
 } catch (error) {
