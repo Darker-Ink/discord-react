@@ -1,0 +1,20 @@
+{
+  "FINISH": "Hoàn tất",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Bạn phải đọc hết quy định mới được tham gia",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Bằng việc nhấp \"Hoàn tất\", bạn đã đọc và đồng ý với các Quy Định Máy Chủ.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Phản hồi của bạn sẽ được xử lý tuân thủ theo [Chính Sách Bảo Mật]({privacyLink}) của Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Hãy cùng tùy chỉnh trải nghiệm của bạn",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Chào mừng!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Bạn phải hoàn thành hướng dẫn làm quen để có thể xem cộng đồng này.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Bạn sẽ được thêm vào {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) và $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), và {extraCount, number} kênh khác.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Bạn sẽ nhận được {count, plural, =1 {vai trò $[{role1}](itemHook).} =2 {vai trò $[{role1}](itemHook) và $[{role2}](itemHook).} other {vai trò $[{role1}](itemHook), $[{role2}](itemHook) và {extraCount, number} vai trò khác.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Bạn cũng sẽ nhận được {count, plural, =1 {vai trò $[{role1}](itemHook).} =2 {vai trò $[{role1}](itemHook) và $[{role2}](itemHook).} other {vai trò $[{role1}](itemHook), $[{role2}](itemHook) và {extraCount, number} vai trò khác.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** người có chung sở thích",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Yêu cầu",
+  "ONBOARDING_QUESTION_COUNT": "Câu hỏi {currentQuestion, number} trên {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Đây là một câu hỏi bắt buộc.",
+  "ONBOARDING_RULES_STEP": "Một bước nữa thôi!",
+  "ONBOARDING_RULES_TITLE": "Đọc & Đồng ý với Quy Định Máy Chủ",
+  "START_ONBOARDING": "Bắt đầu Hướng Dẫn Làm Quen",
+  "WELCOME_CTA_TITLE_MOBILE": "Chào mừng bạn đến với {guildName}"
+}

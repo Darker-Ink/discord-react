@@ -1,0 +1,20 @@
+{
+  "FINISH": "Gör klart",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Du måste läsa klart reglerna för att få gå med",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "När du klickar på \"Klart\" har du läst och godkänt serverreglerna.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Dina svar kommer att behandlas i enlighet med Discords [Sekretesspolicy]({privacyLink})",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Låt oss anpassa din upplevelse",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Välkommen!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Du måste slutföra ombordstigningen för att se den här communityn.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Du kommer att läggas till i {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) och $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), och {extraCount, plural, one {# annan} other {# andra}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Du får {count, plural, =1 {$[{role1}](itemHook)-rollen.} =2 {$[{role1}](itemHook) och $[{role2}](itemHook)-rollerna.} other {$[{role1}](itemHook), $[{role2}](itemHook) och {extraCount, plural, one {# ytterligare roll} other {# ytterligare roller}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Du får dessutom {count, plural, =1 {$[{role1}](itemHook)-rollen.} =2 {$[{role1}](itemHook) och $[{role2}](itemHook)-rollerna.} other {$[{role1}](itemHook), $[{role2}](itemHook) och {extraCount, plural, one {# ytterligare roll} other {# ytterligare roller}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** personer med denna roll",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Obligatorisk",
+  "ONBOARDING_QUESTION_COUNT": "Fråga {currentQuestion, number} av {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Detta är en obligatorisk fråga.",
+  "ONBOARDING_RULES_STEP": "Ett sista steg!",
+  "ONBOARDING_RULES_TITLE": "Läs och godkänn serverreglerna",
+  "START_ONBOARDING": "Påbörja ombordstigning",
+  "WELCOME_CTA_TITLE_MOBILE": "Välkommen till {guildName}"
+}

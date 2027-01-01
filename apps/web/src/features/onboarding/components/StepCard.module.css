@@ -1,0 +1,32 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(800px, 90vw);
+  height: min(640px, 90vh);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--modal-background);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  background: var(--background-base-lower);
+}
+
+.forward {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.help {
+  max-width: 300px;
+  margin-inline-start: 12px;
+  text-align: end;
+}

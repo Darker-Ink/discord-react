@@ -1,0 +1,11 @@
+.note {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 16px;
+  text-align: center;
+}
+
+.text a {
+  color: inherit;
+  text-decoration: underline;
+}

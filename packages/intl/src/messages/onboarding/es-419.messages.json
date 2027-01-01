@@ -1,0 +1,20 @@
+{
+  "FINISH": "Finalizar",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Debes terminar de leer las normas antes de unirte.",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Al hacer clic en \"Terminar\", confirmas que has leído las normas del servidor y estás de acuerdo con ellas.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Tus respuestas se procesarán según lo establecido en la [Política de Privacidad]({privacyLink}) de Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Personalicemos tu experiencia",
+  "ONBOARDING_ERROR_PAGE_HEADER": "¡Te damos la bienvenida!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Debes completar la incorporación para ver esta comunidad.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Se te agregará a {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) y $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) y {extraCount, number} más.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Recibirás {count, plural, =1 {el rol $[{role1}](itemHook).} =2 {los roles $[{role1}](itemHook) y $[{role2}](itemHook).} other {los roles $[{role1}](itemHook), $[{role2}](itemHook) y {extraCount, number} más.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "También recibirás {count, plural, =1 {el rol $[{role1}](itemHook).} =2 {los roles $[{role1}](itemHook) y $[{role2}](itemHook).} other {los roles $[{role1}](itemHook), $[{role2}](itemHook) y {extraCount, number} más.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** personas en común",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Requerido",
+  "ONBOARDING_QUESTION_COUNT": "Pregunta {currentQuestion, number} de {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Esta es una pregunta obligatoria.",
+  "ONBOARDING_RULES_STEP": "¡Un último paso!",
+  "ONBOARDING_RULES_TITLE": "Lee y acepta las normas del servidor",
+  "START_ONBOARDING": "Iniciar incorporación",
+  "WELCOME_CTA_TITLE_MOBILE": "Te damos la bienvenida a {guildName}"
+}

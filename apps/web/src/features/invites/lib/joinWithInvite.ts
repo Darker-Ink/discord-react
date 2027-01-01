@@ -1,7 +1,8 @@
-import { ActivityRestriction, ME, type Invite } from '@discord/core';
+import { ActivityRestriction, hasFlag, ME, type AcceptedInvite, type Invite } from '@discord/core';
+import { InviteFlags } from 'discord-api-types/v10';
 import { getPrivacy, savePrivacy } from '@/features/guilds/lib/serverPrivacy';
+import { onboardNewMember } from '@/features/onboarding/lib/onboardMember';
 import { client } from '@/shared/lib/client';
-import { openServer } from '@/shared/lib/openServer';
 import { waitForState } from '@/shared/lib/waitForState';
 import { goToInvite } from './goToInvite';
 
@@ -50,11 +51,23 @@ const openGroup = async (invite: Invite) => {
   goToInvite(invite);
 };
 
+/** New members answer the server's questions first. */
+const openJoinedServer = async (invite: AcceptedInvite, guildId: string) => {
+  await waitForState(client.stores.guilds, ({ guilds }) => guildId in guilds);
+
+  const isGuest = hasFlag(invite.flags, InviteFlags.IsGuestInvite);
+  const isAsked = invite.new_member && !invite.show_verification_form && !isGuest;
+
+  if (!isAsked || (await onboardNewMember(guildId)) !== 'left') {
+    goToInvite(invite);
+  }
+};
+
 const join = async (key: string, location: string) => {
   const joined = await client.invites.accept(key, location);
 
   if (joined.guild) {
-    void openServer(joined.guild.id, joined.target_channel_id ?? joined.channel?.id);
+    void openJoinedServer(joined, joined.guild.id);
   } else if (joined.channel) {
     void openGroup(joined);
   }

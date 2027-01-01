@@ -1,0 +1,10 @@
+.count {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding-inline: 8px;
+  border-radius: 10px;
+  background: var(--brand-500);
+  box-sizing: border-box;
+  white-space: nowrap;
+}

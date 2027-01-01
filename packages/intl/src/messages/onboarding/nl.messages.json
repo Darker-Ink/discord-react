@@ -1,0 +1,20 @@
+{
+  "FINISH": "Afronden",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Je moet de regels helemaal lezen om lid te kunnen worden",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Als je op Afronden klikt, geef je aan dat je de serverregels hebt gelezen en ermee akkoord gaat.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Je antwoorden worden behandeld in overeenstemming met het [privacybeleid]({privacyLink}) van Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "We gaan je ervaring aanpassen",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Welkom!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Je moet het onboarden voltooien om deze community te zien.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Je wordt toegevoegd aan {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) en $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), en {extraCount, number} andere.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Je krijgt de {count, plural, =1 {$[{role1}](itemHook)-rol toegewezen.} =2 {$[{role1}](itemHook) en $[{role2}](itemHook)-rollen toegewezen.} other {$[{role1}](itemHook), $[{role2}](itemHook) en {extraCount, plural, one {# andere rol} other {# andere rollen}} toegewezen.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Je krijgt ook de {count, plural, =1 {$[{role1}](itemHook)-rol toegewezen.} =2 {$[{role1}](itemHook) en $[{role2}](itemHook)-rollen toegewezen.} other {$[{role1}](itemHook), $[{role2}](itemHook) en {extraCount, plural, one {# andere rol} other {# andere rollen}} toegewezen.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** gemeenschappelijke gebruikers",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Vereist",
+  "ONBOARDING_QUESTION_COUNT": "Vraag {currentQuestion, number} van {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Dit is een verplichte vraag.",
+  "ONBOARDING_RULES_STEP": "Nog één stap!",
+  "ONBOARDING_RULES_TITLE": "Serverregels lezen en ermee instemmen",
+  "START_ONBOARDING": "Beginnen met onboarden",
+  "WELCOME_CTA_TITLE_MOBILE": "Welkom bij {guildName}"
+}

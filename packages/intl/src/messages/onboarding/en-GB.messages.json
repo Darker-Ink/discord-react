@@ -1,0 +1,10 @@
+{
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "You must finish reading the rules to join",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "By clicking 'Finish', you have read and agreed to the Server Rules.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Your responses will be treated in accordance with Discord’s [Privacy Policy]({privacyLink})",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Let’s customise your experience",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "You will be added to {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) and $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) and {extraCount, plural, one {# other} other {# others}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "You will receive the {count, plural, =1 {$[{role1}](itemHook) role.} =2 {$[{role1}](itemHook) and $[{role2}](itemHook) roles.} other {$[{role1}](itemHook), $[{role2}](itemHook) and {extraCount, plural, one {# other role} other {# other roles}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "You will also receive the {count, plural, =1 {$[{role1}](itemHook) role.} =2 {$[{role1}](itemHook) and $[{role2}](itemHook) roles.} other {$[{role1}](itemHook), $[{role2}](itemHook) and {extraCount, plural, one {# other role} other {# other roles}}.}}",
+  "ONBOARDING_RULES_TITLE": "Read & agree to Server rules"
+}

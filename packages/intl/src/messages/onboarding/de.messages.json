@@ -1,0 +1,20 @@
+{
+  "FINISH": "Abschließen",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Du musst die Regeln gelesen haben, um beizutreten",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Durch Klicken auf „Abschließen“ bestätigst du, dass du die Serverregeln gelesen hast und ihnen zustimmst.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Deine Antworten werden gemäß der [Datenschutzerklärung]({privacyLink}) von Discord verarbeitet.",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Lass uns deine Erfahrung anpassen",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Willkommen!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Schließe die Einführung ab, um diese Community zu sehen.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Du wirst zu {count, plural, =1 {$[{channel1}](itemHook)} =2 {$[{channel1}](itemHook) und $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) und {extraCount, plural, one {# weiterem} other {# weiteren}}}} hinzugefügt.",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Dir {count, plural, =1 {wird die Rolle $[{role1}](itemHook)} =2 {werden die Rollen $[{role1}](itemHook) und $[{role2}](itemHook)} other {werden die Rollen $[{role1}](itemHook), $[{role2}](itemHook) und {extraCount, plural, one {# weitere Rolle} other {# weitere Rollen}}}} zugewiesen.",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Dir wird außerdem die {count, plural, =1 {$[{role1}](itemHook) Rolle} =2 {$[{role1}](itemHook) und $[{role2}](itemHook) Rollen} other {$[{role1}](itemHook), $[{role2}](itemHook) und {extraCount, plural, one {# weitere Rolle} other {# weitere Rollen}} zugewiesen.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** Personen mit dieser Rolle",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Erforderlich",
+  "ONBOARDING_QUESTION_COUNT": "Frage {currentQuestion, number} von {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Dies ist eine Pflichtfrage.",
+  "ONBOARDING_RULES_STEP": "Nur noch ein letzter Schritt!",
+  "ONBOARDING_RULES_TITLE": "Serverregeln lesen und zustimmen",
+  "START_ONBOARDING": "Einführung starten",
+  "WELCOME_CTA_TITLE_MOBILE": "Willkommen bei {guildName}"
+}

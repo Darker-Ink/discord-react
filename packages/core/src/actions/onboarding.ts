@@ -137,18 +137,19 @@ export const createOnboardingActions = (context: ActionContext) => {
   return {
     load,
 
-    /** Call it when a server is opened. It starts the questions if the user still has to answer them. */
-    startIfNeeded: async (guildId: string) => {
+    /** Starts the questions if the user still has to answer them. `isRetry` asks again when that didn't work before. */
+    startIfNeeded: async (guildId: string, { isRetry = false } = {}) => {
       const guild = stores.guilds.getState().guilds[guildId];
       const userId = stores.currentUser.getState().user?.id ?? '';
       const member = stores.members.getState().members[guildId]?.[userId];
       const isCompleted = ((member?.flags ?? 0) & MemberFlags.CompletedOnboarding) !== 0;
+      const status = getOnboarding(guildId)?.status;
 
       if (
         !guild ||
         !member ||
         isCompleted ||
-        getOnboarding(guildId)?.status ||
+        (status && !(isRetry && status === 'notNeeded')) ||
         !hasGuildFeature(guild, ClientGuildFeature.GuildOnboarding)
       ) {
         return;
@@ -188,11 +189,11 @@ export const createOnboardingActions = (context: ActionContext) => {
 
     save,
 
-    /** Saves the answers and ends the questions. Discord gives the roles and channels then. */
-    complete: async (guildId: string) => {
-      await save(guildId, { isJoining: true });
-      dispatcher.dispatch('ONBOARDING_COMPLETE', { guildId });
-    },
+    /** Sends the answers. Discord gives the roles and channels then, and says so in the user's member flags. */
+    complete: (guildId: string) => save(guildId, { isJoining: true }),
+
+    /** Ends the questions. */
+    finish: (guildId: string) => dispatcher.dispatch('ONBOARDING_COMPLETE', { guildId }),
 
     loadServerGuide: createLoader<NewMemberWelcome>(context, {
       get: (guildId) => stores.onboarding.getState().welcomes[guildId],

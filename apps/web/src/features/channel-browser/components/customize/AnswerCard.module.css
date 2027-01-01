@@ -4,6 +4,23 @@
   }
 }
 
+@keyframes common-count {
+  from {
+    opacity: 0;
+    transform: translateX(var(--custom-slide, 0));
+  }
+
+  5%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 .card {
   position: relative;
   display: flex;
@@ -72,4 +89,15 @@
 .picked .check {
   opacity: 1;
   transform: none;
+}
+
+.common {
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-end: 20px;
+  animation: common-count 3s forwards;
+}
+
+:global(.full-motion) .common {
+  --custom-slide: 8px;
 }

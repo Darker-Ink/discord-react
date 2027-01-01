@@ -1,0 +1,20 @@
+{
+  "FINISH": "Tamamla",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Katılmak için kuralları okumalısın",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "\"Tamamla\"ya tıklayınca sunucu kurallarını okumuş ve kabul etmiş sayılırsın.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Yanıtların Discord'un [Gizlilik Politikası]({privacyLink}) uyarınca işleme alınacaktır.",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Hadi deneyimini özelleştirelim",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Hoş geldin!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Bu topluluğu görüntüleyebilmek için oryantasyonu tamamlaman gerek.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Ekleneceğin kanal veya kanallar: {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) ve $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) ve {extraCount, number} diğer kanal.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Alacağın rol veya roller: {count, plural, =1 {$[{role1}](itemHook).} =2 {$[{role1}](itemHook) ve $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) ve {extraCount, number} diğer rol.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Ayrıca alacağın rol veya roller: {count, plural, =1 {$[{role1}](itemHook).} =2 {$[{role1}](itemHook) ve $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) ve {extraCount, number} diğer rol.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** kişi ortak ilgi alanına sahip",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Gerekli",
+  "ONBOARDING_QUESTION_COUNT": "Soru {currentQuestion, number} / {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Bu soru zorunludur.",
+  "ONBOARDING_RULES_STEP": "Son bir adım!",
+  "ONBOARDING_RULES_TITLE": "Sunucu Kurallarını Oku ve Kabul Et",
+  "START_ONBOARDING": "Oryantasyonu Başlat",
+  "WELCOME_CTA_TITLE_MOBILE": "{guildName} kademesine hoş geldin"
+}

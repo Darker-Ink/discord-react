@@ -1,0 +1,20 @@
+{
+  "FINISH": "완료",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "이 규칙을 읽어야만 참가할 수 있어요",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "\"완료\"를 누르면 서버 규칙을 읽고 동의하시는 걸로 간주해요.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "답변은 Discord의 [개인정보 보호 정책]({privacyLink})에 따라 처리됩니다",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "경험을 커스터마이즈해요",
+  "ONBOARDING_ERROR_PAGE_HEADER": "환영합니다!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "이 커뮤니티를 살펴보기 위한 온보딩을 마치셨군요.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "{count, plural, =1 {$[{channel1}](itemHook)} =2 {$[{channel1}](itemHook) 및 $[{channel2}](itemHook)} other {$[{channel1}](itemHook) 및 $[{channel2}](itemHook), 그 외 {extraCount, number}개 채널에 추가될 거예요.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "{count, plural, =1 {$[{role1}](itemHook) 역할 } =2 {$[{role1}](itemHook) 및 $[{role2}](itemHook) 역할 } other {$[{role1}](itemHook) 및 $[{role2}](itemHook), 그 외 {extraCount, number}개 역할이 부여될 거예요.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "또한 {count, plural, =1 {$[{role1}](itemHook) 역할} =2 {$[{role1}](itemHook) 및 $[{role2}](itemHook) 역할 } other {$[{role1}](itemHook) 및 $[{role2}](itemHook), 그 외 {extraCount, number}개 역할이 부여될 거예요.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "같이 아는 사람 **+{memberCount}**명",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "필수 요건",
+  "ONBOARDING_QUESTION_COUNT": "질문 {questionCount, number}개 중 {currentQuestion, number}번",
+  "ONBOARDING_REQUIRED_QUESTION": "필수 질문이에요.",
+  "ONBOARDING_RULES_STEP": "마지막 단계에요!",
+  "ONBOARDING_RULES_TITLE": "서버 규칙 읽고 동의",
+  "START_ONBOARDING": "온보딩 시작하기",
+  "WELCOME_CTA_TITLE_MOBILE": "{guildName}에 오신 것을 환영합니다!"
+}

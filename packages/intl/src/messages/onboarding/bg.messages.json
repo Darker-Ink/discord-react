@@ -1,0 +1,20 @@
+{
+  "FINISH": "Завършване",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Трябва да прочетеш правилата, за да можеш да се присъединиш",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Когато кликнеш върху „Завършване“, това значи, че си прочел(а) и се съгласяваш с правилата на сървъра.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Отговорите ти ще бъдат третирани съгласно [Политиката за поверителност]({privacyLink}) на Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Нека персонализираме изживяването ти",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Добре дошли!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Трябва да завършиш процедурата по присъединяване, за да прегледаш тази общност.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Ще те добавим към {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) и $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) и {extraCount, plural, one {още 1} other {# друг}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Ще получиш {count, plural, =1 {ролята $[{role1}](itemHook).} =2 {ролите $[{role1}](itemHook) и $[{role2}](itemHook).} other {ролите $[{role1}](itemHook), $[{role2}](itemHook) и още {extraCount, plural, one {# друга роля} other {# други роли}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Ще получиш също така ролята {count, plural, =1 {$[{role1}](itemHook). Ролите} =2 {$[{role1}](itemHook) и $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) и още {extraCount, plural, one {# друга роля} other {# други роли}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** хора със същите интереси",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Задължително",
+  "ONBOARDING_QUESTION_COUNT": "Въпрос {currentQuestion, number} от {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Това е задължителен въпрос.",
+  "ONBOARDING_RULES_STEP": "Една последна стъпка!",
+  "ONBOARDING_RULES_TITLE": "Прочети и приеми правилата на сървъра",
+  "START_ONBOARDING": "Стартиране на процедурата по присъединяване",
+  "WELCOME_CTA_TITLE_MOBILE": "Добре дошъл(ла) в {guildName}"
+}

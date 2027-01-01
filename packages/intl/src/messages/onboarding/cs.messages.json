@@ -1,0 +1,20 @@
+{
+  "FINISH": "Dokončit",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Než se připojíš, musíš dočíst celá pravidla",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Kliknutím na tlačítko „Dokončit“ potvrzuješ, že máš přečtená pravidla severu a souhlasíš s nimi.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Tvoje odpovědi budou zpracovány v souladu se [zásadami ochrany osobních údajů]({privacyLink}) Discordu",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Přizpůsob si prostředí",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Vítáme tě!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Jestli chceš zobrazit tuto komunitu, musíš dokončit onboarding.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Přidáme tě do kanálu {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) a $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) a {extraCount, plural, one {# dalšího} other {# dalších}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Získáš {count, plural, =1 {roli $[{role1}](itemHook).} =2 {role $[{role1}](itemHook) a $[{role2}](itemHook).} other {role $[{role1}](itemHook), $[{role2}](itemHook) a {extraCount, plural, one {# další roli} few {# další role} other {# dalších rolí}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Taky získáš {count, plural, =1 {roli $[{role1}](itemHook).} =2 {role $[{role1}](itemHook) a $[{role2}](itemHook).} other {role $[{role1}](itemHook), $[{role2}](itemHook) a {extraCount, plural, one {# další roli} few {# další role} other { dalších rolí}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**Lidé se stejnou rolí: +{memberCount}**",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Povinné",
+  "ONBOARDING_QUESTION_COUNT": "Otázka {currentQuestion, number} z {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Na tuto otázku musíš odpovědět.",
+  "ONBOARDING_RULES_STEP": "Jeden poslední krok!",
+  "ONBOARDING_RULES_TITLE": "Přečti si a odsouhlas pravidla serveru",
+  "START_ONBOARDING": "Zahájit onboarding",
+  "WELCOME_CTA_TITLE_MOBILE": "Vítej v {guildName}"
+}

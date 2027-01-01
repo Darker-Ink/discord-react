@@ -1,0 +1,20 @@
+{
+  "FINISH": "เสร็จสิ้น",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "คุณต้องอ่านกฎให้เสร็จก่อนจึงจะเข้าร่วมได้",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "การคลิกที่ \"เสร็จสิ้น\" แสดงว่าคุณได้อ่านและยอมรับกฎของเซิร์ฟเวอร์แล้ว",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "คำตอบของคุณจะได้รับการปฏิบัติตาม[นโยบายความเป็นส่วนตัว]({privacyLink})ของ Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "มาปรับแต่งประสบการณ์ของคุณกันเถอะ",
+  "ONBOARDING_ERROR_PAGE_HEADER": "ยินดีต้อนรับ!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "คุณต้องทำขั้นตอนการเตรียมความพร้อมให้เสร็จเพื่อดูชุมชนนี้",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "คุณจะถูกเพิ่มเข้า {count, plural, =1 {$[{channel1}](itemHook)} =2 {$[{channel1}](itemHook) และ $[{channel2}](itemHook)} other {$[{channel1}](itemHook), $[{channel2}](itemHook) และ {extraCount, plural, =1 {อีก 1 อย่าง} other {# อื่นๆ}}}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "คุณจะได้รับ{count, plural, =1 {$[{role1}](itemHook)บทบาท } =2 {$[{role1}](itemHook) และ$[{role2}](itemHook) บทบาท} other {$[{role1}](itemHook), $[{role2}](itemHook) และ {extraCount, plural, =1 { อีก 1 บทบาท } other {# บทบาทอื่น}} }}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "นอกจากนี้ คุณจะยังได้รับ {count, plural, =1 {$[{role1}](itemHook)บทบาท } =2 {$[{role1}](itemHook) และ$[{role2}](itemHook) บทบาท} other {$[{role1}](itemHook), $[{role2}](itemHook) และ {extraCount, plural, =1 { อีก 1 บทบาท } other {# บทบาทอื่น}} }}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** คนที่เหมือนกัน",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "ต้องระบุ",
+  "ONBOARDING_QUESTION_COUNT": "คำถาม {currentQuestion, number} จาก {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "นี่เป็นคำถามจำเป็น",
+  "ONBOARDING_RULES_STEP": "อีกแค่ขั้นตอนเดียว",
+  "ONBOARDING_RULES_TITLE": "อ่านและยอมรับกฎของเซิร์ฟเวอร์",
+  "START_ONBOARDING": "เริ่มการเตรียมความพร้อม",
+  "WELCOME_CTA_TITLE_MOBILE": "ยินดีต้อนรับสู่ {guildName}"
+}

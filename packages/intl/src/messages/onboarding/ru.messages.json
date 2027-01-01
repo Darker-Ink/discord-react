@@ -1,0 +1,20 @@
+{
+  "FINISH": "Завершить",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Прочтите правила до конца, чтобы присоединиться",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Нажимая «Завершить», вы подтверждаете, что ознакомились и согласны с правилами сервера.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Ваши ответы будут обработаны в соответствии с [Политикой конфиденциальности]({privacyLink}) Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Давайте всё настроим по вашему вкусу",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Добро пожаловать!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Завершите настройку профиля, чтобы получить доступ к этому сообществу.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Вы будете добавлены на {count, plural, =1 {канал $[{channel1}](itemHook).} =2 {каналы $[{channel1}](itemHook) и $[{channel2}](itemHook).} other {каналы $[{channel1}](itemHook), $[{channel2}](itemHook) и ещё {extraCount, number}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Вы получите {count, plural, =1 {роль $[{role1}](itemHook).} =2 {роли $[{role1}](itemHook) и $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) и ещё {extraCount, plural, one {# роль} few {# роли} other {# ролей}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Вы также получите {count, plural, =1 {роль $[{role1}](itemHook).} =2 {роли $[{role1}](itemHook) и $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) и ещё {extraCount, plural, one {# роль} few {# роли} other {# ролей}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** общих участников",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Обязательно",
+  "ONBOARDING_QUESTION_COUNT": "Вопрос {currentQuestion, number} из {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Необходимо ответить на этот вопрос.",
+  "ONBOARDING_RULES_STEP": "Последний шаг!",
+  "ONBOARDING_RULES_TITLE": "Прочтите правила сервера и согласитесь с ними",
+  "START_ONBOARDING": "Начать адаптацию",
+  "WELCOME_CTA_TITLE_MOBILE": "Добро пожаловать на сервер {guildName}!"
+}

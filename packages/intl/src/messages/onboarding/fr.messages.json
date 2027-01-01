@@ -1,0 +1,20 @@
+{
+  "FINISH": "Terminer",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Tu dois d'abord lire l'ensemble des règles avant de rejoindre",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "En cliquant sur « Terminer », tu affirmes avoir lu et accepté les règles du serveur.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Tes réponses seront traitées conformément à la [Politique de Confidentialité]({privacyLink}) de Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Personnalisons ton expérience",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Bienvenue !",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Tu dois d'abord terminer le processus d'accueil afin de pouvoir voir cette communauté.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Tu feras maintenant partie de {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) et $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) et {extraCount, plural, one {# autre salon} other {#d'autres salons}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Tu recevras {count, plural, =1 {le rôle $[{role1}](itemHook).} =2 {les rôles $[{role1}](itemHook) et $[{role2}](itemHook).} other {les rôles $[{role1}](itemHook), $[{role2}](itemHook) et {extraCount, plural, one {# autre rôle} other {# autres rôles}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Tu recevras également {count, plural, =1 {le rôle $[{role1}](itemHook).} =2 {les rôles $[{role1}](itemHook) et $[{role2}](itemHook).} other {les rôles $[{role1}](itemHook), $[{role2}](itemHook) et {extraCount, plural, one {# autre rôle} other {# autres rôles}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** personnes en commun",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Requis",
+  "ONBOARDING_QUESTION_COUNT": "Question {currentQuestion, number} sur {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Cette question est obligatoire.",
+  "ONBOARDING_RULES_STEP": "Dernière étape !",
+  "ONBOARDING_RULES_TITLE": "Lire et accepter les règles du serveur",
+  "START_ONBOARDING": "Démarrer le processus d'accueil",
+  "WELCOME_CTA_TITLE_MOBILE": "Bienvenue sur {guildName}"
+}

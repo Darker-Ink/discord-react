@@ -7,6 +7,7 @@ import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
 import { ViewedRolesBar } from '@/features/server-settings';
 import { ListenAlongBar, SpotifyPausedNotice } from '@/features/spotify';
+import { ONBOARDING_PAGE } from '@/features/onboarding';
 import { RejoinNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { CustomizePanels } from './CustomizePanels';
@@ -17,7 +18,10 @@ import { TitleBar } from './TitleBar';
 import { usePanelsHeight } from './usePanelsHeight';
 
 export const MainLayout = ({ children }: { children: ReactNode }) => {
-  const { guildId } = useCurrentRoute();
+  const { guildId, channelId } = useCurrentRoute();
+
+  // The questions for new members take the place of everything but the server list.
+  const isOnboarding = channelId === ONBOARDING_PAGE;
 
   const panelsRef = usePanelsHeight();
 
@@ -37,12 +41,14 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
         <ViewedRolesBar guildId={guildId} />
       </div>
 
-      <div className={clsx(styles.channels, guildId && styles.ofServer)}>
-        {guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />}
-        <SidebarResizer />
-      </div>
+      {!isOnboarding && (
+        <div className={clsx(styles.channels, guildId && styles.ofServer)}>
+          {guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />}
+          <SidebarResizer />
+        </div>
+      )}
 
-      <div ref={panelsRef} className={styles.panels}>
+      <div ref={panelsRef} className={styles.panels} hidden={isOnboarding}>
         <ListenAlongBar />
         <VoicePanel />
         <AccountPanel />

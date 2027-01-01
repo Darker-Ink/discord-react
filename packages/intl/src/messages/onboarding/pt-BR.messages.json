@@ -1,0 +1,19 @@
+{
+  "FINISH": "Terminar",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Você precisa terminar de ler as regras para entrar",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Ao clicar em “Terminar”, você afirma que leu e concorda com as regras do servidor.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Suas respostas serão tratadas de acordo com a [política de privacidade]({privacyLink}) do Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Vamos personalizar sua experiência",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Bem-vindo(a)!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Bem-vindo(a)! Você precisa concluir a integração para ver esta comunidade.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Você será adicionado(a) a {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) e $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), e {extraCount, plural, one {# outro} other {# outros}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Você receberá o cargo {count, plural, =1 {$[{role1}](itemHook).} =2 {Cargos $[{role1}](itemHook) e $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) e {extraCount, plural, one {# outro cargo} other {# outros cargos}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Você também receberá o cargo {count, plural, =1 {$[{role1}](itemHook).} =2 {Cargos $[{role1}](itemHook) e $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) e {extraCount, plural, one {# outro cargo} other {# outros cargos}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** pessoas em comum",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Necessário",
+  "ONBOARDING_QUESTION_COUNT": "Pergunta {currentQuestion, number} de {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Esta pergunta é obrigatória.",
+  "ONBOARDING_RULES_STEP": "Só mais uma coisinha!",
+  "ONBOARDING_RULES_TITLE": "Ler e concordar com as regras do servidor",
+  "WELCOME_CTA_TITLE_MOBILE": "Bem-vindo(a) a {guildName}"
+}

@@ -1,0 +1,20 @@
+{
+  "FINISH": "完成",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "您必须完整阅读规则后才能加入",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "点击“完成”意味着您已阅读并同意服务器规则。",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "您的回复将遵循 Discord 的[隐私政策]({privacyLink})",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "自定义您的体验",
+  "ONBOARDING_ERROR_PAGE_HEADER": "欢迎！",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "您必须完成新手教程才能访问该社区。",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "您将被添加至 {count, plural, =1 {$[{channel1}](itemHook)。} =2 {$[{channel1}](itemHook) 和 $[{channel2}](itemHook)。} other {$[{channel1}](itemHook)、$[{channel2}](itemHook) 和 {extraCount, number} 个其他频道。}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "您将获得 {count, plural, =1 {$[{role1}](itemHook) 身份组。} =2 {$[{role1}](itemHook) 和 $[{role2}](itemHook) 身份组。} other {$[{role1}](itemHook)、$[{role2}](itemHook) 和 {extraCount, number} 个其他身份组。}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "您还将获得 {count, plural, =1 {$[{role1}](itemHook) 身份组。} =2 {$[{role1}](itemHook) 和 $[{role2}](itemHook) 身份组。} other {$[{role1}](itemHook)、$[{role2}](itemHook) 和 {extraCount, number} 个其他身份组。}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** 同好",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "所需项",
+  "ONBOARDING_QUESTION_COUNT": "共 {questionCount, number} 题目，第 {currentQuestion, number} 题",
+  "ONBOARDING_REQUIRED_QUESTION": "这是一个必答题。",
+  "ONBOARDING_RULES_STEP": "最后一步！",
+  "ONBOARDING_RULES_TITLE": "阅读并同意服务器规则",
+  "START_ONBOARDING": "开始新手教程",
+  "WELCOME_CTA_TITLE_MOBILE": "欢迎来到{guildName}"
+}

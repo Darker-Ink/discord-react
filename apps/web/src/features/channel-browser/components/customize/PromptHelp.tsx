@@ -2,9 +2,7 @@ import type { Guild, OnboardingOption, OnboardingPrompt } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import type { ReactNode } from 'react';
-import { client } from '@/shared/lib/client';
-import { formatNameOf } from '@/shared/lib/channelNames';
-import { getChannel } from '@/shared/lib/guildData';
+import { getExtraCount, getRewards } from '@/features/channel-browser/lib/rewards';
 
 interface PromptHelpProps {
   guild: Guild;
@@ -18,22 +16,9 @@ const itemHook = (content: ReactNode, key: string) => (
   </Text>
 );
 
-/** Two are named and the others are counted. */
-const getExtraCount = (names: string[]) => Math.max(names.length - 2, 0);
-
 /** What the user got for the answers they just picked. */
 export const PromptHelp = ({ guild, prompt, justPicked }: PromptHelpProps) => {
-  const roleIds = new Set(justPicked.flatMap((option) => option.role_ids));
-  const channelIds = new Set(justPicked.flatMap((option) => option.channel_ids));
-
-  const roles = [...roleIds].flatMap((id) => (guild.roles[id] ? `@${guild.roles[id].name}` : []));
-
-  const channels = [...channelIds].flatMap((id) => {
-    const channel = getChannel(id);
-
-    return channel && client.permissions.canView(channel) ? formatNameOf(channel, channel.name ?? '') : [];
-  });
-
+  const { roles, channels } = getRewards(guild, justPicked);
   const [role1, role2] = roles;
   const [channel1, channel2] = channels;
 

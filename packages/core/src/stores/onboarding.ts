@@ -67,11 +67,10 @@ export const createOnboardingStore = createEventStore<OnboardingState>({
       if (status === 'started') {
         const isAsked = value.enabled && value.prompts.some(({ in_onboarding: isAsked }) => isAsked);
 
-        // Someone who rejoins starts over.
         return update(state, guildId, {
           ...onboarding,
           status: isAsked ? 'ready' : 'notNeeded',
-          responses: isAsked ? [] : (value.responses ?? []),
+          responses: value.responses ?? [],
           unsaved: {},
         });
       }

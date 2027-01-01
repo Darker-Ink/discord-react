@@ -1,0 +1,20 @@
+{
+  "FINISH": "Valmis",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Sinun on vahvistettava sääntöjen lukeminen, jotta voit liittyä",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Valitsemalla Valmis vahvistat, että olet lukenut palvelimen säännöt ja hyväksyt ne.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Vastauksesi käsitellään Discordin [tietosuojakäytännön]({privacyLink}) mukaisesti",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Mukautetaan käyttökokemuksesi",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Tervetuloa!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Sinun on suoritettava perehdytys, jotta voit tarkastella tätä yhteisöä.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Sinut lisätään näille kanaville: {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) ja $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) ja {extraCount, plural, one {# muu} other {# muuta}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Sinulle annetaan nämä roolit: {count, plural, =1 {$[{role1}](itemHook).} =2 {$[{role1}](itemHook) ja $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) ja {extraCount, plural, one {# muu rooli} other {# muuta roolia}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Sinulle annetaan lisäksi nämä roolit: {count, plural, =1 {$[{role1}](itemHook).} =2 {$[{role1}](itemHook) ja $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) ja {extraCount, plural, one {# muu rooli} other {# muuta roolia}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** yhteistä henkilöä",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Pakollinen",
+  "ONBOARDING_QUESTION_COUNT": "Kysymys {currentQuestion, number}/{questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Tämä on pakollinen kysymys.",
+  "ONBOARDING_RULES_STEP": "Enää yksi vaihe!",
+  "ONBOARDING_RULES_TITLE": "Lue ja hyväksy palvelimen säännöt",
+  "START_ONBOARDING": "Aloita perehdytys",
+  "WELCOME_CTA_TITLE_MOBILE": "Tervetuloa tasolle {guildName}"
+}

@@ -1,0 +1,20 @@
+{
+  "FINISH": "完了",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "参加するにはルールを読み終える必要があります",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "「完了」をクリックすることで、サーバールールを読み終え、同意したことになります。",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "あなたの回答は、Discordの[プライバシーポリシー]({privacyLink})に則って扱われます。",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "体験をカスタマイズしましょう",
+  "ONBOARDING_ERROR_PAGE_HEADER": "ようこそ！",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "このコミュニティを表示するには、オンボーディングを完了する必要があります。",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "チャンネル「{count, select, 1 {$[{channel1}](itemHook)」に追加されます。} 2 {チャンネル「} 2 {$[{channel1}](itemHook)」と「$[{channel2}](itemHook)」に追加されます。チャンネル「} other {$[{channel1}](itemHook)」、チャンネル「$[{channel2}](itemHook)」、{extraCount, plural, =1 {他#個} other {他#件のチャンネル}}に追加されます。}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "ロール「{count, plural, =1 {$[{role1}](itemHook)」が付与されます} =2 {「$[{role1}](itemHook)」と「$[{role2}](itemHook)」が付与されます} other {「$[{role1}](itemHook)」、「$[{role2}](itemHook)」、{extraCount, plural, =1 {他#件のロール} other {他#件のロールが付与されます}}。}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "また、ロール「{count, plural, =1 {$[{role1}](itemHook)」が付与されます。} =2 {ロール「$[{role1}](itemHook)」と「$[{role2}](itemHook)」が付与されます。} other {ロール「$[{role1}](itemHook)」、ロール「$[{role2}](itemHook)」、他{extraCount, number}件のロールが付与されます。}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}**人の仲間がいます",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "必須",
+  "ONBOARDING_QUESTION_COUNT": "{currentQuestion, number}／{questionCount, number}の質問",
+  "ONBOARDING_REQUIRED_QUESTION": "これは必須の質問です。",
+  "ONBOARDING_RULES_STEP": "あと1歩で完了！",
+  "ONBOARDING_RULES_TITLE": "サーバールールを読んで同意しましょう",
+  "START_ONBOARDING": "オンボーディングを始める",
+  "WELCOME_CTA_TITLE_MOBILE": "{guildName}へようこそ"
+}

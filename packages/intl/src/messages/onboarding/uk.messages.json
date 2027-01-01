@@ -1,0 +1,20 @@
+{
+  "FINISH": "Завершити",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Прочитайте правила до кінця, щоб приєднатися",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Натискаючи «Завершити», ви підтверджуєте, що ознайомилися та погодилися із правилами сервера.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Ваші відповіді будуть оброблені відповідно до [Политики конфіденційності]({privacyLink}) Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Давайте все налаштуємо за вашим смаком",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Ласкаво просимо!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Ви повинні завершити адаптацію, щоб переглянути цю спільноту.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Вас буде додано на {count, plural, =1 {канал $[{channel1}](itemHook).} =2 {канали $[{channel1}](itemHook) и $[{channel2}](itemHook).} other {каналів $[{channel1}](itemHook), $[{channel2}](itemHook) та ще {extraCount, number}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Ви отримаєте {count, plural, =1 {роль $[{role1}](itemHook).} =2 {ролі $[{role1}](itemHook) та $[{role2}](itemHook).} other {ролі $[{role1}](itemHook), $[{role2}](itemHook) та ще {extraCount, plural, one {# іншу роль} few {# інші ролі} many {# інших ролей} other {# іншої ролі}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Ви також отримаєте {count, plural, =1 {роль $[{role1}](itemHook).} =2 {ролі $[{role1}](itemHook) та $[{role2}](itemHook).} other {ролі $[{role1}](itemHook), $[{role2}](itemHook) та ще {extraCount, plural, one {# іншу роль} few {# інші ролі} many {# інших ролей} other {# іншої ролі}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** спільних учасників",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Необхідно",
+  "ONBOARDING_QUESTION_COUNT": "Запитання {currentQuestion, number} з {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Необхідно відповісти на це питання.",
+  "ONBOARDING_RULES_STEP": "І останній крок!",
+  "ONBOARDING_RULES_TITLE": "Прочитайте правила сервера та погодьтесь з ними",
+  "START_ONBOARDING": "Почати адаптацію",
+  "WELCOME_CTA_TITLE_MOBILE": "Ласкаво просимо в гільдію {guildName}"
+}

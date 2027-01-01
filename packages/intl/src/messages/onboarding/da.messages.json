@@ -1,0 +1,20 @@
+{
+  "FINISH": "Færdig",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Du skal læse reglerne færdig for at tilslutte dig",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Ved at klikke på \"Afslut\" giver du dit samtykke til, at du har læst og accepteret serverreglerne.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Dine svar vil blive behandlet i overensstemmelse med Discords [fortrolighedspolitik]({privacyLink})",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Lad os tilpasse din oplevelse",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Velkommen!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Du skal gennemføre onboarding for at se dette community.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Du vil blive føjet til {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) og $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) og {extraCount, plural, one {# anden} other {# andre}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Du modtager {count, plural, =1 {$[{role1}](itemHook) rolle.} =2 {$[{role1}](itemHook) og $[{role2}](itemHook) roller.} other {$[{role1}](itemHook), $[{role2}](itemHook), og {extraCount, plural, one {# anden rolle} other {# andre roller}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Du modtager også {count, plural, =1 {$[{role1}](itemHook) rollen.} =2 {$[{role1}](itemHook) og $[{role2}](itemHook) roller.} other {$[{role1}](itemHook), $[{role2}](itemHook), og {extraCount, plural, one {# anden rolle} other {# andre roller}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** personer med denne interesse til fælles",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Påkrævet",
+  "ONBOARDING_QUESTION_COUNT": "Spørgsmål {currentQuestion, number} om {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Dette er et obligatorisk spørgsmål.",
+  "ONBOARDING_RULES_STEP": "Et trin til!",
+  "ONBOARDING_RULES_TITLE": "Læs og accepter serverreglerne",
+  "START_ONBOARDING": "Kom i gang med at onboarde",
+  "WELCOME_CTA_TITLE_MOBILE": "Velkommen til {guildName}"
+}

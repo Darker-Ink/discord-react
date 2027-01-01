@@ -1,0 +1,20 @@
+{
+  "FINISH": "Finalizează",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Pentru a te alătura trebuie să citești regulamentul până la sfârșit",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Când dai clic pe „Finalizează”, declari că ai citit și ai acceptat Regulamentul serverului.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Răspunsurile tale vor fi tratate în conformitate cu [Politica de confidențialitate]({privacyLink}) Discord",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Hai să-ți personalizăm experiența",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Bine ai venit!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "trebuie să finalizezi orientarea pentru a vedea această comunitate.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Te vei alătura la {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) și la $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) și încă {extraCount, number}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Vei primi {count, plural, =1 {rolul $[{role1}](itemHook).} =2 {rolurile $[{role1}](itemHook) și $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) și încă {extraCount, plural, one {# rol} other {# roluri}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Vei primi, de asemenea, {count, plural, =1 {rolul $[{role1}](itemHook).} =2 {rolurile $[{role1}](itemHook) și $[{role2}](itemHook).} other {$[{role1}](itemHook), $[{role2}](itemHook) și încă {extraCount, plural, one {# rol} other {# roluri}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** persoane în comun",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Obligatorie",
+  "ONBOARDING_QUESTION_COUNT": "Întrebarea {currentQuestion, number} din {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Această întrebare este obligatorie.",
+  "ONBOARDING_RULES_STEP": "Un ultim pas!",
+  "ONBOARDING_RULES_TITLE": "Citește și exprimă-ți acordul cu Regulamentul serverului",
+  "START_ONBOARDING": "Începe orientarea",
+  "WELCOME_CTA_TITLE_MOBILE": "Bine ai venit în {guildName}"
+}

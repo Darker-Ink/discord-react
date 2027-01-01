@@ -1,0 +1,20 @@
+{
+  "FINISH": "Befejezés",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "A csatlakozáshoz végig kell olvasnod a szabályokat",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "A „Befejezés” gombra kattintva nyugtázod, hogy elolvastad és elfogadtad a szerverszabályokat.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "A válaszaidat a Discord [adatvédelmi szabályzata]({privacyLink}) szerint kezeljük",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Szabjuk személyre az élményedet!",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Üdv!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "A közösség megtekintéséhez át kell esned a beléptetési folyamaton.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "A következő csatoná(k)hoz leszel hozzáadva: {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) és $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook) és {extraCount, number} további.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "A következő rangot kapod: {count, plural, =1 {$[{role1}](itemHook) rang.} =2 {$[{role1}](itemHook) és $[{role2}](itemHook) rang.} other {$[{role1}](itemHook), $[{role2}](itemHook) és {extraCount, number} további rang.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Megkapod továbbá a következőt: {count, plural, =1 {$[{role1}](itemHook) rang.} =2 {$[{role1}](itemHook) és $[{role2}](itemHook) rang.} other {$[{role1}](itemHook), $[{role2}](itemHook) és {extraCount, number} további rang.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** tag egyezik",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Kötelező",
+  "ONBOARDING_QUESTION_COUNT": "{currentQuestion, number}/{questionCount, number} kérdés",
+  "ONBOARDING_REQUIRED_QUESTION": "Erre a kérdésre kötelező válaszolni.",
+  "ONBOARDING_RULES_STEP": "Még egy utolsó teendő!",
+  "ONBOARDING_RULES_TITLE": "Szerverszabályok elolvasása és elfogadása",
+  "START_ONBOARDING": "Beléptetés indítása",
+  "WELCOME_CTA_TITLE_MOBILE": "Üdvözöl a(z) {guildName}!"
+}

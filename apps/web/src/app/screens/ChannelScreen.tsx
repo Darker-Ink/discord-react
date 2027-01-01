@@ -10,6 +10,13 @@ import { showThreadPanel } from '@/features/threads';
 import { completeTask, GuideScreen, SERVER_GUIDE_PAGE } from '@/features/server-guide';
 import { FriendsScreen } from '@/features/friends';
 import { MEMBERS_PAGE, MEMBERS_PERMISSIONS, MembersScreen } from '@/features/members';
+import {
+  ONBOARDING_PAGE,
+  OnboardingBlockedScreen,
+  OnboardingScreen,
+  useIsBlocked,
+  useResumeOnboarding,
+} from '@/features/onboarding';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
@@ -43,7 +50,10 @@ export const ChannelScreen = () => {
 
   const canSeeMembers = useGuildPermissions(guildId ?? '').canAny(...MEMBERS_PERMISSIONS);
 
+  const isBlocked = useIsBlocked(guildId);
+
   useLeaveRemovedGuild(guildId);
+  useResumeOnboarding(guildId, channelId);
 
   useEffect(() => {
     if (isOpen && channelId) {
@@ -83,6 +93,10 @@ export const ChannelScreen = () => {
     }
   }, [isOpen, channelId]);
 
+  if (isOpen && guild && isBlocked) {
+    return <OnboardingBlockedScreen guild={guild} channelId={channel.id} />;
+  }
+
   if (isOpen && channel.type === ChannelType.GuildVoice) {
     return <CallScreen key={channel.id} channel={channel} messageId={messageId} />;
   }
@@ -105,6 +119,10 @@ export const ChannelScreen = () => {
 
   if (channelId === MEMBERS_PAGE && canSeeMembers) {
     return <MembersScreen key={guildId} guildId={guildId} />;
+  }
+
+  if (channelId === ONBOARDING_PAGE && guild) {
+    return <OnboardingScreen key={guildId} guild={guild} />;
   }
 
   if (channelId === SERVER_GUIDE_PAGE) {

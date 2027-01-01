@@ -1,0 +1,20 @@
+{
+  "FINISH": "Završi",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Moraš završiti čitanje pravila da bi se pridružio/la",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Kada klikneš „Završi“, smatra se da si pročitao/la i prihvatio/la Pravila servera.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "S tvojim ćemo odgovorima postupati u skladu s Discordovim [Pravilima zaštite osobnih podataka]({privacyLink})",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Prilagodimo tvoje iskustvo",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Dobrodošao/a!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Moraš dovršiti integraciju da bi mogao/la vidjeti ovu zajednicu.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Dodat ćemo te u {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) i $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), and {extraCount, plural, one {# drugi} few {# druga} other {# drugih}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Primit ćeš {count, plural, =1 {ulogu $[{role1}](itemHook).} =2 {uloge $[{role1}](itemHook) i $[{role2}](itemHook).} other {uloge $[{role1}](itemHook), $[{role2}](itemHook) i još {extraCount, plural, one {# dodatnu ulogu} few {# druge uloge} other {# drugih uloga}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Primit ćeš također {count, plural, =1 {ulogu $[{role1}](itemHook).} =2 {uloge $[{role1}](itemHook) i $[{role2}](itemHook).} other {uloge $[{role1}](itemHook), $[{role2}](itemHook) i još {extraCount, plural, one {# dodatnu ulogu} few {# druge uloge} other {# drugih uloga}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** osoba s takvim interesima",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Obavezno",
+  "ONBOARDING_QUESTION_COUNT": "Pitanje {currentQuestion, number} od ukupnih {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Ovo pitanje je obavezno.",
+  "ONBOARDING_RULES_STEP": "Još samo jedna stvar!",
+  "ONBOARDING_RULES_TITLE": "Pročitaj i prihvati Pravila servera",
+  "START_ONBOARDING": "Pokreni integraciju",
+  "WELCOME_CTA_TITLE_MOBILE": "Dobro došao/la u {guildName}!"
+}

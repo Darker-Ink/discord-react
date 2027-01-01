@@ -1,0 +1,20 @@
+{
+  "FINISH": "Ukończ",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Zanim dołączysz, musisz przeczytać zasady do końca",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Klikając „Ukończ”, potwierdzasz przeczytanie i akceptację zasad serwera.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Twoje odpowiedzi będą przetwarzane zgodnie z [Polityką prywatności]({privacyLink}) Discorda",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Spersonalizujmy Twoje doświadczenie",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Witamy!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Musisz ukończyć wprowadzenie, aby wyświetlić tę społeczność.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Zostaniesz dodany(-a) do {count, plural, =1 {kanału $[{channel1}](itemHook).} =2 {kanałów $[{channel1}](itemHook) oraz $[{channel2}](itemHook).} other {kanałów $[{channel1}](itemHook), $[{channel2}](itemHook) i {extraCount, plural, one {# innego} other {# innych}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Otrzymasz {count, plural, =1 {rolę $[{role1}](itemHook).} =2 {role $[{role1}](itemHook) i $[{role2}](itemHook).} other {role $[{role1}](itemHook), $[{role2}](itemHook) i {extraCount, plural, one {# inną rolę} other {# inne role}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Otrzymasz również {count, plural, =1 {rolę $[{role1}](itemHook).} =2 {role $[{role1}](itemHook) i $[{role2}](itemHook).} other {role $[{role1}](itemHook), $[{role2}](itemHook) i {extraCount, plural, one {# inną rolę} other {# inne role}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** os. z tą rolą",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Wymagane",
+  "ONBOARDING_QUESTION_COUNT": "Pytanie {currentQuestion, number} z {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "To jest obowiązkowe pytanie.",
+  "ONBOARDING_RULES_STEP": "Ostatni krok!",
+  "ONBOARDING_RULES_TITLE": "Przeczytaj i zaakceptuj zasady serwera",
+  "START_ONBOARDING": "Rozpocznij wprowadzenie",
+  "WELCOME_CTA_TITLE_MOBILE": "Witamy w: {guildName}"
+}

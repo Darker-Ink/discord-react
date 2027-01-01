@@ -1,0 +1,20 @@
+{
+  "FINISH": "Baigti",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "Kad galėtum prisijungti, privalai baigti skaityti taisykles",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "Spausdamas (-a) „Baigti“ patvirtini, kad perskaitei serverio taisykles ir su jomis sutinki.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "Tavo atsakymai bus tvarkomi pagal Discord [Privatumo politiką]({privacyLink})",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "Tinkinkim tavo patirtį",
+  "ONBOARDING_ERROR_PAGE_HEADER": "Smagu tave čia matyti!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "Kad galėtum matyti šią bendruomenę, privalai užbaigti naujo nario įvedimo procedūrą.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "Būsi pridėtas (-a) į {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) ir $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), ir dar {extraCount, plural, one {# papildomas} few {# papildomus} other {# papildomų}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "Tau bus {count, plural, =1 {skirtas $[{role1}](itemHook) vaidmuo.} =2 {skirti $[{role1}](itemHook) ir $[{role2}](itemHook) vaidmenys.} other {skirti $[{role1}](itemHook), $[{role2}](itemHook) ir dar {extraCount} {extraCount, plural, one {kitas vaidmuo} few {kiti vaidmenys} other {kitų vaidmenų}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "Tau taip pat bus {count, plural, =1 {skirtas $[{role1}](itemHook) vaidmuo.} =2 {skirti $[{role1}](itemHook) ir $[{role2}](itemHook) vaidmenys.} other {skirti $[{role1}](itemHook), $[{role2}](itemHook) ir dar {extraCount} {extraCount, plural, one {kitas vaidmuo} few {kiti vaidmenys} other {kitų vaidmenų}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "Bendraminčių: **+{memberCount}**",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "Privaloma",
+  "ONBOARDING_QUESTION_COUNT": "{currentQuestion, number} klausimas iš {questionCount, number}",
+  "ONBOARDING_REQUIRED_QUESTION": "Šis klausimas yra privalomas.",
+  "ONBOARDING_RULES_STEP": "Paskutinis veiksmas!",
+  "ONBOARDING_RULES_TITLE": "Perskaityk serverio taisykles ir su jomis sutik",
+  "START_ONBOARDING": "Pradėti naujų narių įvedimą",
+  "WELCOME_CTA_TITLE_MOBILE": "Sveikiname įsigijus {guildName}"
+}

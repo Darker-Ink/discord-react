@@ -1,0 +1,20 @@
+{
+  "FINISH": "完成",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "您必須完整閱讀規則才能加入",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "按一下「完成」，即表示您已詳閱並同意伺服器規則。",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "將根據 Discord 的[隱私權政策]({privacyLink})處理您的回應",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "讓我們一起自訂您的體驗吧",
+  "ONBOARDING_ERROR_PAGE_HEADER": "歡迎！",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "您必須完成培訓，才能檢視此社群。",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "您將會新增至 {count, plural, =1 {$[{channel1}](itemHook)。} =2 {$[{channel1}](itemHook) 與 $[{channel2}](itemHook)。} other {$[{channel1}](itemHook)、$[{channel2}](itemHook)，以及{extraCount, number} 個其他項目。}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "您將收到 {count, plural, =1 {$[{role1}](itemHook) 身分組。} =2 {$[{role1}](itemHook) 與 $[{role2}](itemHook) 身分組。} other {$[{role1}](itemHook)，$[{role2}](itemHook)，與 {extraCount, number} 個其他身分組。}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "您也將收到 {count, plural, =1 {$[{role1}](itemHook) 身分組。} =2 {$[{role1}](itemHook) 與 $[{role2}](itemHook) 身分組。} other {$[{role1}](itemHook)，$[{role2}](itemHook)，與 {extraCount, number} 個其他身分組。}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** 位志同道合的人",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "必要",
+  "ONBOARDING_QUESTION_COUNT": "問題 {currentQuestion, number}，共 {questionCount, number} 題",
+  "ONBOARDING_REQUIRED_QUESTION": "此為必填問題。",
+  "ONBOARDING_RULES_STEP": "最後一步！",
+  "ONBOARDING_RULES_TITLE": "閱讀並同意伺服器規則",
+  "START_ONBOARDING": "開始培訓",
+  "WELCOME_CTA_TITLE_MOBILE": "歡迎來到 {guildName}"
+}

@@ -1,0 +1,20 @@
+{
+  "FINISH": "फ़िनिश करें",
+  "MEMBER_VERIFICATION_MUST_READ_RULES": "जॉइन करने के लिए आपको सारे नियम पढ़ने होंगे",
+  "MEMBER_VERIFICATION_READ_AGREE_RULES": "\"फ़िनिश करें\" पर क्लिक करके आप बताते हैं कि आपने सर्वर के नियमों को पढ़ा और स्वीकार किया है.",
+  "ONBOARDING_COVER_PRIVACY_POLICY": "आपके जवाब को Discord की [निजता नीति]({privacyLink}) के हिसाब से ट्रीट किया जाएगा",
+  "ONBOARDING_COVER_WELCOME_SUBTITLE": "आइए, आपके अनुभव को कस्टमाइज़ करें",
+  "ONBOARDING_ERROR_PAGE_HEADER": "स्वागत है आपका!",
+  "ONBOARDING_ERROR_PAGE_TEXT_REFRESH": "इस कम्युनिटी को देखने के लिए आपको ऑनबोर्डिंग पूरी करनी होगी.",
+  "ONBOARDING_HELP_TEXT_ADD_CHANNELS": "आपको {count, plural, =1 {$[{channel1}](itemHook).} =2 {$[{channel1}](itemHook) और $[{channel2}](itemHook).} other {$[{channel1}](itemHook), $[{channel2}](itemHook), और {extraCount, plural, one {# अन्य} other {# कई अन्य}} में ऐड किया जाएगा.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES": "आपको {count, plural, =1 {$[{role1}](itemHook), रोल मिलेगा.} =2 {$[{role1}](itemHook) और $[{role2}](itemHook) रोल मिलेंगे.} other {$[{role1}](itemHook), $[{role2}](itemHook) और {extraCount, plural, one {# अन्य रोल मिलेगा} other {# अन्य रोल मिलेंगे}}.}}",
+  "ONBOARDING_HELP_TEXT_ADD_ROLES_ALSO": "आपको {count, plural, =1 {$[{role1}](itemHook), रोल मिलेगा.} =2 {$[{role1}](itemHook) और $[{role2}](itemHook) रोल मिलेंगे.} other {$[{role1}](itemHook), $[{role2}](itemHook) और {extraCount, plural, one {# अन्य रोल मिलेगा} other {# अन्य रोल मिलेंगे}}.}}",
+  "ONBOARDING_OPTION_ROLE_COUNTS": "**+{memberCount}** लोग कॉमन हैं",
+  "ONBOARDING_PROMPT_REQUIRED_LABEL": "ज़रूरी है",
+  "ONBOARDING_QUESTION_COUNT": "{questionCount, number} में से {currentQuestion, number} का सवाल",
+  "ONBOARDING_REQUIRED_QUESTION": "यह एक ज़रूरी सवाल है.",
+  "ONBOARDING_RULES_STEP": "एक आखिरी स्टेप!",
+  "ONBOARDING_RULES_TITLE": "सर्वर के नियम पढ़ें और उन पर सहमति दें",
+  "START_ONBOARDING": "ऑनबोर्डिंग शुरू करें",
+  "WELCOME_CTA_TITLE_MOBILE": "{guildName} में आपका स्वागत है"
+}
