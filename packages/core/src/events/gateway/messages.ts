@@ -15,6 +15,9 @@ export interface ReactionPayload {
 
   burst?: boolean;
   burst_colors?: string[];
+
+  /** Ours, from before Discord confirmed it. */
+  isOptimistic?: boolean;
 }
 
 export interface PollVotePayload {

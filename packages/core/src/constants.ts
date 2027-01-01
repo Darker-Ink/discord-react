@@ -893,6 +893,10 @@ export const ErrorCode = {
   SendMessagesTemporarilyDisabled: 40004,
   FileTooLarge: 40005,
   EmptyFile: 40006,
+
+  /** A forum where every post needs a tag has to keep one that everyone can use. */
+  NonModeratedTagRequired: 40066,
+
   LimitedAccess: 40068,
   InvitesPaused: 40069,
   MissingAccess: 50001,

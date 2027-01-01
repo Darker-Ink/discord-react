@@ -32,7 +32,10 @@ export const createMemberFinder = ({ gateway, dispatcher, stores }: ActionContex
   dispatcher.subscribe('READY', () => sent.clear());
 
   return {
-    /** Gets members of these servers whose name starts with `query`. They arrive in the members store. */
+    /**
+     * Gets members of these servers whose name starts with `query`. They arrive in the members store. Says whether
+     * Discord is asked, because what's known can be enough.
+     */
     find: (guildIds: string[], text: string, { limit = 10, presences = true }: FindOptions = {}) => {
       const query = text.trim().toLowerCase();
       const wanted = guildIds.filter((id) => needsSearch(id, query));
@@ -40,13 +43,15 @@ export const createMemberFinder = ({ gateway, dispatcher, stores }: ActionContex
       clearTimeout(timer);
 
       if (wanted.length === 0) {
-        return;
+        return false;
       }
 
       timer = setTimeout(() => {
         wanted.forEach((id) => sent.set(`${id}:${query}`, Date.now()));
         gateway.send(Opcode.RequestGuildMembers, { guild_id: wanted, query, limit, presences });
       }, DELAY);
+
+      return true;
     },
   };
 };

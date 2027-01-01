@@ -14,7 +14,7 @@ export interface NewChannel extends Pick<
   permission_overwrites?: APIOverwrite[];
 }
 
-export type NewForumTag = Omit<APIGuildForumTag, 'id'>;
+export type NewForumTag = Pick<APIGuildForumTag, 'name'> & Partial<Omit<APIGuildForumTag, 'id'>>;
 
 /** Channels that stay as they are can be left out. */
 export interface ChannelMove {

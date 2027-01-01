@@ -82,7 +82,7 @@ export const hasPollErrors = ({ question, answers }: PollErrors) => {
 
 const toPollMedia = ({ text, emoji }: AnswerDraft) => ({
   text: text.trim(),
-  emoji: emoji && (emoji.id ? { id: emoji.id, name: '' } : { id: null, name: emoji.name }),
+  emoji: emoji && (emoji.id ? { id: emoji.id, name: '' } : { name: emoji.name }),
 });
 
 /** The poll the way the API wants it. Empty answers are left out. */

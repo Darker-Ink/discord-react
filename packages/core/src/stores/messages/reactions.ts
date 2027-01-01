@@ -93,7 +93,14 @@ export interface ReactionContext {
 /** `amount` is 1 to add the reaction and -1 to remove it. */
 export const applyReaction = (
   message: Message,
-  { emoji, user_id: userId, type, burst, burst_colors: colors }: Omit<ReactionPayload, 'channel_id' | 'message_id'>,
+  {
+    emoji,
+    user_id: userId,
+    type,
+    burst,
+    burst_colors: colors,
+    isOptimistic,
+  }: Omit<ReactionPayload, 'channel_id' | 'message_id'>,
   amount: 1 | -1,
   { viewerId, isDirect }: ReactionContext,
 ) => {
@@ -104,12 +111,19 @@ export const applyReaction = (
     return message;
   }
 
+  const isMe = userId === viewerId;
+
+  // Nothing says whose reactions are counted already, so someone else's would be counted again once Discord confirms it.
+  if (isOptimistic && !isMe) {
+    return message;
+  }
+
   return changeReaction(message, {
     emoji,
     amount,
     colors,
     isDirect,
-    isMe: userId === viewerId,
+    isMe,
     isBurst: kind === ReactionType.Super,
   });
 };

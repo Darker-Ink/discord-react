@@ -7,6 +7,9 @@ import { createUnarchiver } from './unarchive';
 /** It doesn't matter when one of these arrives twice. */
 const RETRIES = 1;
 
+/** Where in the app it was. */
+const LOCATION = 'Message';
+
 export interface ReactionOptions {
   /** A super reaction. */
   isBurst?: boolean;
@@ -41,6 +44,7 @@ export const createReactionActions = (context: ActionContext) => {
       emoji,
       type: getType(options),
       burst_colors: options.colors,
+      isOptimistic: true,
     };
 
     dispatcher.dispatch(name, payload);
@@ -59,7 +63,7 @@ export const createReactionActions = (context: ActionContext) => {
     addReaction: (message: MessageReference, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
       return change('MESSAGE_REACTION_ADD', message, emoji, options, () => {
         return rest.put(Routes.messages.userReaction(message.channel_id, message.id, toName(emoji), ME), {
-          query: { type: getType(options) },
+          query: { location: LOCATION, type: getType(options) },
           retries: RETRIES,
           waitsForRateLimits: true,
         });
@@ -78,7 +82,7 @@ export const createReactionActions = (context: ActionContext) => {
         return rest.delete(
           Routes.messages.userReaction(message.channel_id, message.id, toName(emoji), userId, getType(options)),
           {
-            query: { burst: isBurst },
+            query: { location: LOCATION, burst: isBurst },
             retries: RETRIES,
             waitsForRateLimits: true,
           },

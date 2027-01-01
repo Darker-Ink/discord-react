@@ -69,7 +69,7 @@ export interface SharedTheme {
 
 export interface OutgoingPoll {
   question: { text: string };
-  answers: { poll_media: { text?: string; emoji?: { id: string | null; name: string } } }[];
+  answers: { poll_media: { text?: string; emoji?: { id?: string; name: string } } }[];
   allow_multiselect: boolean;
 
   /** In hours. */

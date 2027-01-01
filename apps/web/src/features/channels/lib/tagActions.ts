@@ -1,13 +1,7 @@
-import { APIError, ErrorCode } from '@discord/core';
+import { APIError, ErrorCode, type NewForumTag } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import type { APIGuildForumTag } from 'discord-api-types/v10';
 import { defineAlert } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-
-type NewTag = Omit<APIGuildForumTag, 'id'>;
-
-/** A forum where every post needs a tag has to keep one that everyone can use. */
-const NON_MODERATED_TAG_REQUIRED = 40066;
 
 const tagError = defineAlert(({ title, text }: { title: string; text: string }) => ({ title, subtitle: text }));
 
@@ -17,7 +11,7 @@ const showError = (error: unknown, title: string) => {
     return;
   }
 
-  if (error.code === NON_MODERATED_TAG_REQUIRED) {
+  if (error.code === ErrorCode.NonModeratedTagRequired) {
     void tagError.open({ title, text: intl.string(t.FORUM_POST_NON_MODERATED_TAG_REQUIRED) });
   } else if (
     error.code === ErrorCode.InvalidFormBody &&
@@ -31,11 +25,11 @@ const showError = (error: unknown, title: string) => {
 };
 
 /** Discord says nothing when a new tag can't be made. */
-export const createTag = (channelId: string, tag: NewTag) => {
+export const createTag = (channelId: string, tag: NewForumTag) => {
   client.channels.createTag(channelId, tag).catch(() => undefined);
 };
 
-export const updateTag = (channelId: string, tagId: string, tag: NewTag) => {
+export const updateTag = (channelId: string, tagId: string, tag: NewForumTag) => {
   client.channels.updateTag(channelId, tagId, tag).catch((error) => {
     showError(error, intl.string(t.FORUM_TAG_EDIT_ERROR));
   });

@@ -41,7 +41,7 @@ export const ForumTagModal = ({ channel, tag, ...props }: ForumTagModalProps) =>
     isModerated !== tag.moderated;
 
   const save = () => {
-    const draft = { name, emoji_id: emoji?.id ?? null, emoji_name: emoji?.name ?? null, moderated: isModerated };
+    const draft = { name, emoji_id: emoji?.id, emoji_name: emoji?.name, moderated: isModerated };
 
     if (tag) {
       updateTag(channel.id, tag.id, draft);
