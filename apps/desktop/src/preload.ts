@@ -29,11 +29,10 @@ const bridge: DesktopBridge = {
     // The page waits for it, because the window opens next.
     allowPopout: (name) => void ipcRenderer.sendSync(WINDOW_CHANNELS.allowPopout, name),
 
-    setOnTop: (name, isOnTop) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, { name, isOnTop }),
+    setOnTop: (isOnTop, name) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, { name, isOnTop }),
     flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
     setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
 
-    setOnTop: (isOnTop) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, isOnTop),
 
     onClose: (listener) => {
       ipcRenderer.on(WINDOW_CHANNELS.closing, () => {

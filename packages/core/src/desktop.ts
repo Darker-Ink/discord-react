@@ -32,16 +32,13 @@ export interface DesktopWindow {
   /** The page opens a window with this name right after it. No other windows are allowed. */
   allowPopout: (name: string) => void;
 
-  /** Keeps a pop-out window in front of other apps, or not anymore. */
-  setOnTop: (name: string, isOnTop: boolean) => void;
+  /** Keeps a window in front of other apps, or not anymore. Without the name of a pop-out it's the app's own. */
+  setOnTop: (isOnTop: boolean, name?: string) => void;
 
   /** Lets the taskbar button blink until the user is back. Only on Windows, and only behind other windows. */
   flash: () => void;
 
   setBadge: (badge: DesktopBadge) => void;
-
-  /** In front of the windows of other apps. */
-  setOnTop: (isOnTop: boolean) => void;
 
   /** The window stays open until the listener is done, or a moment at most. */
   onClose: (listener: () => Promise<void>) => void;

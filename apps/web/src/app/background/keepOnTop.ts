@@ -8,6 +8,6 @@ export const startKeepingOnTop = () => {
     return;
   }
 
-  desktopWindow.subscribe('isOnTop', appWindow.setOnTop);
+  desktopWindow.subscribe('isOnTop', (isOnTop) => appWindow.setOnTop(isOnTop));
   appWindow.setOnTop(desktopWindow.get('isOnTop'));
 };

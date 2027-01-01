@@ -18,10 +18,6 @@ export const serveWindow = () => {
   listen(WINDOW_CHANNELS.minimize, ({ sender }, name) => findWindow(sender, name)?.minimize());
   listen(WINDOW_CHANNELS.close, ({ sender }, name) => findWindow(sender, name)?.close());
 
-  listen(WINDOW_CHANNELS.setOnTop, ({ sender }, isOnTop) => {
-    BrowserWindow.fromWebContents(sender)?.setAlwaysOnTop(Boolean(isOnTop));
-  });
-
   listen(WINDOW_CHANNELS.maximize, ({ sender }, name) => {
     const window = findWindow(sender, name);
 
@@ -45,10 +41,10 @@ export const serveWindow = () => {
     event.returnValue = null;
   });
 
-  listen(WINDOW_CHANNELS.setOnTop, (_event, payload) => {
-    const { name, isOnTop } = payload as { name: string; isOnTop: boolean };
+  listen(WINDOW_CHANNELS.setOnTop, ({ sender }, payload) => {
+    const { name, isOnTop } = payload as { name?: string; isOnTop: boolean };
 
-    getPopout(name)?.setAlwaysOnTop(isOnTop === true);
+    findWindow(sender, name)?.setAlwaysOnTop(isOnTop === true);
   });
 
   listen(WINDOW_CHANNELS.flash, ({ sender }) => {

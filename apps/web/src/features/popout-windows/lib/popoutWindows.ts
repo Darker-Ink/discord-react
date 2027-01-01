@@ -68,7 +68,7 @@ export const focusPopoutWindow = (key: string) => {
 
 /** In front of other apps, or not anymore. Only the desktop app can do this. */
 export const setPopoutWindowOnTop = (key: string, isOnTop: boolean) => {
-  window.desktop?.window.setOnTop(key, isOnTop);
+  window.desktop?.window.setOnTop(isOnTop, key);
   change(key, { isOnTop });
 };
 
