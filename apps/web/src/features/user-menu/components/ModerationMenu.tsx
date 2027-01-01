@@ -45,6 +45,7 @@ export const ModerationMenu = ({ user, guildId, onClose }: ModerationMenuProps) 
 
       <MenuGroup>
         {moderation.roles}
+        {moderation.modView}
         {member && voice.serverMute}
         {member && voice.serverDeafen}
         {member && voice.disconnect}

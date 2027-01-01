@@ -21,7 +21,7 @@ export const MembersScreen = ({ guildId }: { guildId: string }) => {
     guild && (
       <>
         <main className={clsx(styles.screen, hasPanel && styles.hasPanel)} aria-label={title}>
-          <HeaderBar keepToastsBelow>
+          <HeaderBar keepToastsBelow className={styles.header}>
             <HeaderBar.ChannelIcon icon={GroupIcon} aria-hidden />
             <HeaderBar.Title>{title}</HeaderBar.Title>
           </HeaderBar>

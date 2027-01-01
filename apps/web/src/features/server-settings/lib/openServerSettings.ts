@@ -1,4 +1,4 @@
-import { hasMembersPage, openMembers } from '@/features/members';
+import { hasMembersPage, openMembers } from '@/features/members/lib/membersPage';
 import { hasLayer, openLayer } from '@/features/settings';
 import { client } from '@/shared/lib/client';
 import { focusApp } from '@/shared/lib/focusApp';

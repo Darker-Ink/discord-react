@@ -2,7 +2,7 @@ import { GuildMFALevel } from 'discord-api-types/v10';
 import type { Guild } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import { TrashIcon, WindowLaunchIcon } from 'discord-mana';
-import { hasMembersPage, openMembers } from '@/features/members';
+import { hasMembersPage, openMembers } from '@/features/members/lib/membersPage';
 import { closeLayer, type LayerPage, type LayerPageGroup } from '@/features/settings';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
 import { canOpenPage, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';

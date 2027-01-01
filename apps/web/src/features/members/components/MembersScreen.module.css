@@ -23,3 +23,7 @@
   padding-block: var(--space-16);
   padding-inline: var(--space-16) var(--space-8);
 }
+
+.header {
+  padding-inline-start: 19px;
+}

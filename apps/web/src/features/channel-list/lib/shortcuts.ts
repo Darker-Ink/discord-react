@@ -10,7 +10,7 @@ import {
 import { intl, t } from '@discord/i18n';
 import { BOOSTS_PAGE, openBoosts } from '@/features/boosts';
 import { openEvents } from '@/features/events';
-import { hasMembersPage, MEMBERS_PAGE, MEMBERS_PERMISSIONS, openMembers } from '@/features/members';
+import { hasMembersPage, MEMBERS_PAGE, MEMBERS_PERMISSIONS, openMembers } from '@/features/members/lib/membersPage';
 import {
   BoostGemIcon,
   CalendarIcon,
