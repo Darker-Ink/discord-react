@@ -1,7 +1,7 @@
 import { ContentRedaction, type MediaPlace } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { DenyIcon, EyeIcon, ImageIcon, Text } from 'discord-mana';
-import { InlineSelect } from '@/features/settings/components/common/InlineSelect';
+import { InlineSelect } from '@/shared/components/InlineSelect';
 import { useMediaFilters, type MediaKind } from '@/features/settings/pages/messaging-permissions/hooks/useMediaFilters';
 import styles from './MediaFilterList.module.css';
 

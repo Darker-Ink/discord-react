@@ -1,0 +1,16 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.description {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.divider {
+  align-self: stretch;
+  height: 1px;
+  background: var(--border-strong);
+}

@@ -1190,6 +1190,11 @@ export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([
 
 /** Features that only matter to clients, so Discord doesn't document them. The others are in `GuildFeature`. */
 export const ClientGuildFeature = {
+  /** Where someone decided about the feed of activities. Without these it depends on how many members there are. */
+  ActivityFeedOff: 'ACTIVITY_FEED_DISABLED_BY_USER',
+
+  ActivityFeedOn: 'ACTIVITY_FEED_ENABLED_BY_USER',
+
   /** It has at least one, see `gameServers`. */
   GameServers: 'GAME_SERVERS',
 

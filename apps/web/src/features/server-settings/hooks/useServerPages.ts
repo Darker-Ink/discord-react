@@ -6,6 +6,7 @@ import type { LayerPage, LayerPageGroup } from '@/features/settings';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
 import { canOpenPage, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
+import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
@@ -22,6 +23,9 @@ const GROUPS: { key: string; label?: PlainMessage; pages: ServerPageKey[] }[] = 
 export const useServerPages = (guild: Guild): LayerPageGroup[] => {
   const user = useCurrentUser();
   const { canAny } = useGuildPermissions(guild.id);
+
+  // With a new name already before it's saved.
+  const name = profileDraft.useState().changes.name ?? guild.name;
 
   if (!canAny(...GUILD_SETTINGS_PERMISSIONS)) {
     return [];
@@ -50,7 +54,7 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
   const groups: LayerPageGroup[] = [
     {
       key: 'server',
-      label: guild.name || intl.string(t.SERVER_SETTINGS),
+      label: name || intl.string(t.SERVER_SETTINGS),
       pages: toPages(['profile', 'tag', 'engagement']),
     },
 

@@ -1,0 +1,9 @@
+.selects {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.half {
+  flex-basis: 50%;
+}

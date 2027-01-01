@@ -1,0 +1,30 @@
+.option {
+  display: flex;
+  align-items: baseline;
+  overflow: hidden;
+}
+
+.icon {
+  align-self: center;
+  min-width: 16px;
+  opacity: 0.3;
+}
+
+.name,
+.category {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  margin: 0 4px;
+}
+
+.category {
+  min-width: 48px;
+  margin-inline-start: 8px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--input-placeholder-text-default);
+}

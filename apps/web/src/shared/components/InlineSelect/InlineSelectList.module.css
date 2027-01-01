@@ -1,5 +1,8 @@
 .list {
   box-sizing: border-box;
+
+  /* Seven of them, and the line around it. */
+  max-height: calc(44px * 7 + 2px);
   overflow: hidden auto;
   margin-top: 8px;
   background-color: var(--background-surface-higher);

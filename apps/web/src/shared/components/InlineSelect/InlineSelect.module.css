@@ -9,6 +9,9 @@
   font-weight: var(--font-weight-medium);
   color: var(--text-default);
   cursor: pointer;
+}
+
+.plain.plain {
   background: none;
   border: none;
 }

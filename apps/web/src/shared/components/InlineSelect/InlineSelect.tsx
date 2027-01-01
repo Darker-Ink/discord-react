@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, InputField, Popout, Text } from 'discord-mana';
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { InlineSelectList } from './InlineSelectList';
@@ -13,16 +14,21 @@ interface InlineSelectProps<Value extends string | number> {
   value: Value;
   onChange: (value: Value) => void;
   disabled?: boolean;
+
+  /** Puts it in a box like other fields. */
+  isFilled?: boolean;
+
   className?: string;
   'aria-label': string;
 }
 
-/** A select without a box around it, for in a list of other things. */
+/** A select whose options can look like anything. Without a box it's for in a list of other things. */
 export const InlineSelect = <Value extends string | number>({
   options,
   value,
   onChange,
   disabled = false,
+  isFilled = false,
   className,
   'aria-label': ariaLabel,
 }: InlineSelectProps<Value>) => {
@@ -77,7 +83,7 @@ export const InlineSelect = <Value extends string | number>({
             aria-disabled={disabled}
             disabled={disabled}
             containerClassName={className}
-            className={styles.select}
+            className={clsx(styles.select, !isFilled && styles.plain)}
             onClick={
               disabled
                 ? undefined

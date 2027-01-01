@@ -83,7 +83,34 @@ export default defineMessages({
     'Optionally select a channel for your server rules or guidelines, or choose None.',
   ENABLE_PUBLIC_MODAL_RULES_CHANNEL_TITLE: 'Rules or Guidelines Channel',
   EXPRESSION_PICKER: 'Expression Picker',
+  FORM_ACTIVITY_FEED_TOGGLE: 'Display Activity Feed in this server',
+  FORM_HELP_ACTIVITY_FEED: 'Shows a feed of activity from games and connected apps in this server.',
+  FORM_HELP_AFK_CHANNEL:
+    'Automatically move members to this channel and mute them when they have been idle for longer than the\ninactive timeout. This does not affect browsers.',
+  FORM_HELP_INSTANT_INVITE_CHANNEL:
+    'If a channel is selected then an invite link will be generated with the widget,\notherwise only online members and voice channels will be provided.',
+  FORM_HELP_SYSTEM_CHANNEL_GUILD_REMINDERS: 'Send helpful tips for server setup.',
+  FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGES: 'Send a random welcome message when someone joins this server.',
+  FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGE_REPLIES: 'Prompt members to reply to welcome messages with a sticker.',
+  FORM_HELP_SYSTEM_CHANNEL_PREMIUM_SUBSCRIPTION_MESSAGES: 'Send a message when someone boosts this server.',
+  FORM_HELP_SYSTEM_CHANNEL_ROLE_SUBSCRIPTION_PURCHASE_MESSAGES:
+    'Send a message when someone purchases a Server Product or Server Subscription',
+  FORM_HELP_SYSTEM_CHANNEL_ROLE_SUBSCRIPTION_PURCHASE_MESSAGE_REPLIES:
+    'Prompt members to reply to Server Subscription congratulation messages with a sticker',
+  FORM_HELP_SYSTEM_CHANNEL_SHORT: 'This is the channel we send system event messages to.',
+  FORM_HELP_SYSTEM_CHANNEL_SWITCHES: 'Configure system event messages sent to your server.',
+  FORM_HELP_SYSTEM_CHANNEL_VOICE_HANGOUT_MESSAGES: 'Send a message when a voice hangout has started.',
+  FORM_LABEL_ACTIVITY_FEED: 'Activity Feed Settings',
+  FORM_LABEL_AFK_CHANNEL: 'Inactive Channel',
+  FORM_LABEL_AFK_TIMEOUT: 'Inactive Timeout',
+  FORM_LABEL_DEFAULT_NOTIFICATION_SETTINGS: 'Default Notification Settings',
   FORM_LABEL_EXPLICIT_CONTENT_FILTER: 'Explicit Media Content Filter',
+  FORM_LABEL_INSTANT_INVITE_CHANNEL: 'Invite Channel',
+  FORM_LABEL_JSON_API: 'JSON API',
+  FORM_LABEL_ONLY_MENTIONS_PLAIN: 'Only @mentions',
+  FORM_LABEL_PREMADE_WIDGET: 'Premade Widget',
+  FORM_LABEL_SERVER_ID: 'Server ID',
+  FORM_LABEL_SYSTEM_CHANNEL: 'System Messages Channel',
   GAME_PROFILE_PLATFORM_CONSOLE: 'Console',
   GAME_PROFILE_PLATFORM_DESKTOP: 'Desktop',
   GAME_PROFILE_PLATFORM_MOBILE: 'Mobile',
@@ -127,6 +154,8 @@ export default defineMessages({
     'Discoverable servers cannot have their content hidden. You can change this setting in $[Access](accessLink)',
   GUILD_PROFILE_SETTINGS_VISIBILITY_LABEL: 'Private Profile',
   GUILD_PROFILE_SETUP_GAMES_SEARCH_PLACEHOLDER: 'Search for a game...',
+  GUILD_PROFILE_WIDGET_DISCLAIMER:
+    'By enabling the widget, your server profile will be visible to others outside of your server members. You can control Profile privacy in Server Settings > Profile.',
   GUILD_ROLE_SUBSCRIPTION_FORMAT_ALL_CHANNELS_DIALOG_TEXT:
     'After saving this change, only admins and server subscribers can view channels and send messages on your server.',
   GUILD_ROLE_SUBSCRIPTION_FORMAT_ALL_CHANNELS_DIALOG_TITLE: 'Make entire server exclusive',
@@ -137,8 +166,18 @@ export default defineMessages({
   GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_TITLE: 'Community Updates Channel',
   GUILD_SETTINGS_COMMUNITY_NO_MODERATOR_CHANNEL_NOTICE:
     "Without a moderator channel, raid alerts and lockdown notices won't be delivered.",
+  GUILD_SETTINGS_DEFAULT_NOTIFICATIONS_LARGE_GUILD_NOTIFY_ALL:
+    "Due to this server's size, members will not get mobile push notifications for non-@mention messages.",
+  GUILD_SETTINGS_DEFAULT_NOTIFICATION_SETTINGS_INTRO:
+    'This will determine whether members who have not explicitly set their notification settings receive a notification for every message sent in this server or not.',
+  GUILD_SETTINGS_DEFAULT_NOTIFICATION_SETTINGS_TIP:
+    'We highly recommend setting this to only @mentions for a Community Server.',
   GUILD_SETTINGS_DISCOVERY_DISABLE_PUBLIC_CONFIRM_TEXT:
     'Disabling Community will also remove your server from Server Discovery.',
+  GUILD_SETTINGS_ENGAGEMENT_DESCRIPTION: 'Manage settings that help keep your server active.',
+  GUILD_SETTINGS_ENGAGEMENT_SYSTEM_MESSAGES: 'System Messages',
+  GUILD_SETTINGS_ENGAGEMENT_WIDGET_DESCRIPTION:
+    'Embed an HTML widget on your website to display your online members, voice channels, and invite link.',
   GUILD_SETTINGS_MEMBER_VERIFICATION_PARAGRAPH_DESCRIPTION:
     'A free-form response with a 1,000 character limit. Let them go wild.',
   GUILD_SETTINGS_MEMBER_VERIFICATION_TEXT_DESCRIPTION: 'A free-form response with a 150 character limit.',
@@ -168,6 +207,10 @@ export default defineMessages({
   GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY:
     'Are you sure you want to delete **{soundName}**? This action cannot be undone.',
   GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE: "Delete '{soundName}'",
+  GUILD_SETTINGS_TITLE_SERVER_WIDGET: 'Server Widget',
+  GUILD_SETTINGS_WIDGET_EMBED_HELP:
+    "Embed this HTML on your website to use Discord's beautiful pre-made widget.\n\nIf you have access to your site's users then you can dynamically add &username= to the querystring.",
+  GUILD_SETTINGS_WIDGET_ENABLE_WIDGET: 'Enable Server Widget',
   GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL: 'Reorder {widgetName}',
   GUILD_STICKERS_UPDATE: 'Update',
   GUILD_STICKER_FILE_TOO_BIG: 'That sticker was too big! Stickers must be under {maxSize}.',
@@ -214,6 +257,9 @@ export default defineMessages({
   MODERATION: 'Moderation',
   NEVERMIND: 'Never Mind',
   NOT_AVAILABLE: 'N/A',
+  NO_AFK_CHANNEL: 'No Inactive Channel',
+  NO_INSTANT_INVITE: 'No Invite',
+  NO_SYSTEM_CHANNEL: 'No System Messages',
   ONBOARDING_ADVANCED_MODE_DESCRIPTION:
     'Have an advanced server setup? Enable this mode to meet requirements via Default Channels and Questions combined.',
   ONBOARDING_ADVANCED_MODE_ENABLE: 'Enable',

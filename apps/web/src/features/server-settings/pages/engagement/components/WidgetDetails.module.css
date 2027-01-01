@@ -1,0 +1,16 @@
+.columns {
+  display: flex;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.column {
+  flex-basis: 50%;
+}
+
+.divider {
+  align-self: stretch;
+  height: 1px;
+  margin-block: 24px;
+  background: var(--border-subtle);
+}
