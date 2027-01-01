@@ -13,8 +13,8 @@
 .basic {
   background-image: linear-gradient(
     to right,
-    var(--premium-tier-0-purple-for-gradients),
-    var(--premium-tier-0-blue-for-gradients)
+    hsl(234.935deg calc(var(--saturation-factor, 1) * 85.556%) 64.706%),
+    hsl(201.649deg calc(var(--saturation-factor, 1) * 100%) 38.039%)
   );
 }
 

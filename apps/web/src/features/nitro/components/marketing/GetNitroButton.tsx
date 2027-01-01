@@ -1,4 +1,5 @@
 import { intl, t } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { ButtonColors, ButtonLooks, LegacyButton, NitroWheelIcon } from 'discord-mana';
 import { openNitro } from '@/features/nitro/lib/openNitro';
 import styles from './GetNitroButton.module.css';
@@ -15,7 +16,7 @@ export const GetNitroButton = ({ isBasic = false, hasIcon = false, className }: 
     color={isBasic ? ButtonColors.WHITE : ButtonColors.BRAND_INVERTED}
     look={isBasic ? ButtonLooks.OUTLINED : ButtonLooks.FILLED}
     className={className}
-    innerClassName={styles.content}
+    innerClassName={clsx(styles.content, !isBasic && styles.inverted)}
     onClick={openNitro}
   >
     {hasIcon && <NitroWheelIcon size="custom" width={16} height={16} color="currentColor" className={styles.icon} />}

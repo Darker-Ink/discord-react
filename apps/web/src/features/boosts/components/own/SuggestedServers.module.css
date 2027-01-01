@@ -1,0 +1,21 @@
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.servers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12);
+  background: var(--background-surface-high);
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+}

@@ -1,14 +1,14 @@
 import { getSnowflakeTime, isBoostOnCooldown, type BoostSlot } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { BoostGemIcon, Button, GuildIcon, Heading, Text } from 'discord-mana';
+import { Button, Heading, Text } from 'discord-mana';
 import { openBoosts } from '@/features/boosts/lib/boostPage';
 import { getBoostPerkText } from '@/features/boosts/lib/boostPerkText';
-import { getLevelName } from '@/features/boosts/lib/levelName';
 import { closeSettings } from '@/features/settings/lib/openSettings';
 import { useGuild } from '@/shared/hooks/useEntities';
 import styles from './BoostedServer.module.css';
 import { BoostMenu } from './BoostMenu';
 import { OwnBoostRow } from './OwnBoostRow';
+import { ServerSummary } from './ServerSummary';
 
 interface BoostedServerProps {
   guildId: string;
@@ -33,37 +33,7 @@ export const BoostedServer = ({ guildId, slots }: BoostedServerProps) => {
       <div className={styles.header}>
         {guild ? (
           <>
-            <div className={styles.server}>
-              <GuildIcon className={styles.icon} guild={guild} size={GuildIcon.Sizes.MEDIUM} />
-
-              <div className={styles.details}>
-                <Text tag="span" variant="heading-sm/semibold" color="text-default">
-                  {guild.name}
-                </Text>
-
-                <div className={styles.stats}>
-                  <div className={styles.count}>
-                    <BoostGemIcon size="custom" width={14} height={14} color="var(--guild-boosting-pink-refresh)" />
-
-                    <Text variant="body-xs/semibold" color="text-subtle">
-                      {intl.format(t.PREMIUM_GUILD_PERKS_MODAL_HEADER_SUBSCRIPTION_COUNT, {
-                        subscriptions: guild.premium_subscription_count ?? 0,
-                      })}
-                    </Text>
-                  </div>
-
-                  {guild.premium_tier > 0 && (
-                    <>
-                      <div className={styles.dot} />
-
-                      <Text variant="body-xs/semibold" color="text-subtle">
-                        {getLevelName(guild.premium_tier)}
-                      </Text>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
+            <ServerSummary guild={guild} />
 
             <Button
               variant="secondary"

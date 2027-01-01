@@ -1,3 +1,8 @@
+/* The color of the text, which is on white. */
+.inverted {
+  color: var(--brand-500);
+}
+
 .content {
   display: flex;
   align-items: center;

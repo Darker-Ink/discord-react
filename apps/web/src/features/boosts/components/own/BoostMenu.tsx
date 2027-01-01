@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { Clickable, Menu, MenuItem, MoreHorizontalIcon, Popout, tokens } from 'discord-mana';
 import { useRef } from 'react';
 import { boostModals } from '@/features/boosts/modals';
+import { renderBoostSubscriptionItem } from './renderBoostSubscriptionItem';
 
 /** What can be done with a boost that's in a server. Its subscription is only managed on Discord's own page. */
 export const BoostMenu = ({ slot }: { slot: BoostSlot }) => {
@@ -30,6 +31,8 @@ export const BoostMenu = ({ slot }: { slot: BoostSlot }) => {
             disabled={isOnCooldown}
             action={() => void boostModals.applyBoosts.open({ slots: [slot] })}
           />
+
+          {renderBoostSubscriptionItem(slot)}
         </Menu>
       )}
     >

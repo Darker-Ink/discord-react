@@ -13,37 +13,6 @@
   border-bottom: 1px solid var(--border-muted);
 }
 
-.server {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-}
-
-.icon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-}
-
-.details {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stats {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.count {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
 .dot {
   flex-shrink: 0;
   width: 4px;

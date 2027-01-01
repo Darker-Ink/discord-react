@@ -9,11 +9,11 @@
   text-align: center;
   background: linear-gradient(
     192.85deg,
-    var(--premium-tier-0-header-gradient-1) 42.31%,
-    var(--premium-tier-0-header-gradient-2) 72.74%,
-    var(--premium-tier-0-header-gradient-3) 86.45%,
-    var(--premium-tier-0-header-gradient-4) 98.78%,
-    var(--premium-tier-0-header-gradient-5) 123.01%
+    hsl(240.451deg calc(var(--saturation-factor, 1) * 55.187%) 47.255%) 42.31%,
+    hsl(224.444deg calc(var(--saturation-factor, 1) * 77.885%) 59.216%) 72.74%,
+    hsl(246.207deg calc(var(--saturation-factor, 1) * 74.359%) 69.412%) 86.45%,
+    hsl(294.595deg calc(var(--saturation-factor, 1) * 79.856%) 72.745%) 98.78%,
+    hsl(336.456deg calc(var(--saturation-factor, 1) * 55.245%) 71.961%) 123.01%
   );
   border-radius: 16px;
 }
