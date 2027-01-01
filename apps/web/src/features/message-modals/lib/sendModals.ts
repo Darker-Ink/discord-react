@@ -9,9 +9,12 @@ interface MessageTooLongProps {
   onUploadAsFile: () => void;
 }
 
-/** The rest of the message is an ad for Nitro, in a paragraph of its own. */
+/**
+ * The rest of the message is an ad for Nitro, in a paragraph of its own. Only as Markdown there's still something
+ * between the two.
+ */
 const describeMaxLength = (maxLength: number) => {
-  const text = intl.formatToPlainString(t.PREMIUM_MESSAGE_LENGTH_ROADBLOCK_MODAL_BODY, {
+  const text = intl.formatToMarkdownString(t.PREMIUM_MESSAGE_LENGTH_ROADBLOCK_MODAL_BODY, {
     maxLength,
     onLearnMore: undefined,
   });
