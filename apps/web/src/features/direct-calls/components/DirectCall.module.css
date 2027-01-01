@@ -14,6 +14,13 @@
   height: 50%;
 }
 
+/* Both are black there. */
+:global(.theme-midnight) .area:not(.covering, .fullScreen) {
+  box-sizing: content-box;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--background-surface-high);
+}
+
 /* It only says where the call is. */
 .area.poppedOut {
   height: 154px;
