@@ -42,7 +42,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) tilføjede en slettet applikation. Besøg vores [Hjælpecenter]({helpCenterLink}) for flere oplysninger.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) fjernede $[{otherUsername}](otherUsernameHook)-appen. Besøg vores [Hjælpecenter]({helpCenterLink}) for flere oplysninger.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) fjernede en slettet applikation. Besøg vores [Hjælpecenter]({helpCenterLink}) for flere oplysninger.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Den originale besked blev slettet",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) udelukkede $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) løste denne markering",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) slettede beskeden",

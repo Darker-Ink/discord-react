@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) 님이 삭제된 애플리케이션을 추가했어요. [지원 센터]({helpCenterLink})에서 자세히 알아보세요.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) 님이 $[{otherUsername}](otherUsernameHook) 앱을 제거했어요. [지원 센터]({helpCenterLink})에서 자세히 알아보세요.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) 님이 삭제된 애플리케이션을 제거했어요. [지원 센터]({helpCenterLink})에서 자세히 알아보세요.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "원본 메시지가 삭제되었어요",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) 님이 $[{targetName}](targetHook) 님을 차단했어요",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) 님이 이 신고 건을 해결했어요",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) 님이 메시지를 삭제했어요",

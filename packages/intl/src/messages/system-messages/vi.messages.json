@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) đã thêm một ứng dụng bị xóa. Xem [trung tâm trợ giúp]({helpCenterLink}) của chúng tôi để biết thêm thông tin.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) đã gỡ bỏ ứng dụng $[{otherUsername}](otherUsernameHook). Xem [trung tâm trợ giúp]({helpCenterLink}) của chúng tôi để biết thêm thông tin.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) đã gỡ bỏ một ứng dụng bị xóa. Xem [trung tâm trợ giúp]({helpCenterLink}) của chúng tôi để biết thêm thông tin.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Tin nhắn gốc đã bị xóa",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) đã cấm $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) đã giải quyết lượt gắn cờ này",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) đã xóa tin nhắn",

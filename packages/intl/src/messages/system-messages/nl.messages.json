@@ -41,7 +41,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) heeft een verwijderde applicatie toegevoegd. Ga naar ons [Helpcentrum]({helpCenterLink}) voor meer info.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) heeft de $[{otherUsername}](otherUsernameHook)-app verwijderd. Ga naar ons [Helpcentrum]({helpCenterLink}) voor meer info.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) heeft een verwijderde applicatie verwijderd. Ga naar ons [Helpcentrum]({helpCenterLink}) voor meer info.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Oorspronkelijk bericht verwijderd",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) heeft $[{targetName}](targetHook) verbannen",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) heeft deze melding afgehandeld",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) heeft het bericht verwijderd",

@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) a adăugat o aplicație ștearsă. Vizitează [Centrul de asistență]({helpCenterLink}) pentru a afla mai multe.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) a eliminat aplicația $[{otherUsername}](otherUsernameHook). Vizitează [Centrul de asistență]({helpCenterLink}) pentru a afla mai multe.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) a eliminat o aplicație ștearsă. Vizitează [Centrul de asistență]({helpCenterLink}) pentru a afla mai multe.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Mesajul original a fost șters",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) i-a interzis accesul lui $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) a rezolvat această semnalare",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) a șters mesajul",

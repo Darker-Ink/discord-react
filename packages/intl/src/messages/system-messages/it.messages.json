@@ -44,7 +44,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) ha aggiunto un'applicazione eliminata. Visita il nostro [Centro assistenza]({helpCenterLink}) per ulteriori informazioni.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) ha rimosso l'app $[{otherUsername}](otherUsernameHook). Visita il nostro [Centro assistenza]({helpCenterLink}) per ulteriori informazioni.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) ha rimosso un'applicazione eliminata. Visita il nostro [Centro assistenza]({helpCenterLink}) per ulteriori informazioni.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Il messaggio originale è stato eliminato",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) ha bannato $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) ha risolto questa segnalazione",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) ha cancellato il messaggio",

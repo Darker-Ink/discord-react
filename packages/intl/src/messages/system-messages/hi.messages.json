@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) ने डिलीट की हुई ऐप्लीकेशन को जोड़ा है. ज़्यादा जानकारी के लिए हमारे [सहायता केंद्र]({helpCenterLink}) पर जाएं.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) ने $[{otherUsername}](otherUsernameHook) ऐप को हटा दिया है. ज़्यादा जानकारी के लिए हमारे [सहायता केंद्र]({helpCenterLink}) पर जाएं.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) ने डिलीट की हुई ऐप्लीकेशन को हटा दिया है. ज़्यादा जानकारी के लिए हमारे [सहायता केंद्र]({helpCenterLink}) पर जाएं.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "ओरिजनल मैसेज डिलीट हो गया",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) ने $[{targetName}](targetHook) को बैन कर दिया",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) ने इस फ़्लैग को सुलझा दिया",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) ने मैसेज डिलीट कर दिया",

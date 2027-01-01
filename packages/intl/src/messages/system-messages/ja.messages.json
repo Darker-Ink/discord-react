@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook)が削除済みのアプリを追加しました。詳しくは[ヘルプセンター]({helpCenterLink})をご確認ください。",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook)が$[{otherUsername}](otherUsernameHook)アプリを削除しました。詳しくは[ヘルプセンター]({helpCenterLink})をご確認ください。",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook)が削除済みのアプリを削除しました。詳しくは[ヘルプセンター]({helpCenterLink})をご確認ください。",
-  "REPLY_QUOTE_MESSAGE_DELETED": "元のメッセージが削除されました",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook)が$[{targetName}](targetHook)をBANしました",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook)がこのフラッグを解決しました",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook)がメッセージを削除しました",

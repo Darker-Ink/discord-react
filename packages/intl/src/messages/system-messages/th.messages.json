@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) ได้เพิ่มแอปพลิเคชันที่ถูกลบ ไปที่[ศูนย์ช่วยเหลือ]({helpCenterLink})ของเราเพื่อดูข้อมูลเพิ่มเติม",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) ได้ลบแอปของ $[{otherUsername}](otherUsernameHook) ไปที่[ศูนย์ช่วยเหลือ]({helpCenterLink})ของเราเพื่อดูข้อมูลเพิ่มเติม",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) ได้ลบแอปพลิเคชันที่ถูกลบออก ไปที่[ศูนย์ช่วยเหลือ]({helpCenterLink})ของเราเพื่อดูข้อมูลเพิ่มเติม",
-  "REPLY_QUOTE_MESSAGE_DELETED": "ข้อความต้นฉบับถูกลบแล้ว",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) ได้แบน $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) ได้พิจารณาการรายงานนี้แล้ว",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) ได้ลบข้อความแล้ว",

@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) добави изтрито приложение. Виж нашия [помощен център]({helpCenterLink}) за повече инфо.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) премахна приложението $[{otherUsername}](otherUsernameHook). Виж нашия [помощен център]({helpCenterLink}) за повече инфо.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) премахна изтрито приложение. Виж нашия [помощен център]({helpCenterLink}) за повече инфо.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Оригиналното съобщение е изтрито",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) банна $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) разреши този сигнал",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) изтри съобщението",

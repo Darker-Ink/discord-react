@@ -42,7 +42,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) lade till en raderad applikation. Läs mer i vårt [hjälpcenter]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) tog bort appen $[{otherUsername}](otherUsernameHook). Läs mer i vårt [hjälpcenter]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) tog bort en raderad applikation. Läs mer i vårt [hjälpcenter]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Originalmeddelandet har raderats",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) bannlyste $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) löste den här flaggningen",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) tog bort meddelandet",

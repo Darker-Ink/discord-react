@@ -45,7 +45,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) добавил(а) удалённое приложение. Подробнее в нашем [справочном центре]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) убрал(а) приложение $[{otherUsername}](otherUsernameHook). Подробнее в нашем [справочном центре]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) убрал(а) удалённое приложение. Подробнее в нашем [справочном центре]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Оригинальное сообщение удалено",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) банит $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) закрывает эту жалобу",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) удаляет сообщение",

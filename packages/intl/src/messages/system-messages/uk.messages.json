@@ -45,7 +45,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "Користувач $[{username}](usernameHook) додав віддалену програму. Більше інформації можна знайти в нашому [Центрі допомоги]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "Користувач $[{username}](usernameHook) видалив програму $[{otherUsername}](otherUsernameHook). Більше інформації можна знайти в нашому [Центрі допомоги]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "Користувач $[{username}](usernameHook) видалив віддалену програму. Більше інформації можна знайти в нашому [Центрі допомоги]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Оригінальне повідомлення видалено",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) блокує $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) закриває цю скаргу",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) видаляє повідомлення",

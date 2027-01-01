@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "Ο χρήστης $[{username}](usernameHook) πρόσθεσε μια διαγραμμένη εφαρμογή. Επισκέψου το [κέντρο βοήθειας]({helpCenterLink}) για περισσότερες πληροφορίες.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "Ο χρήστης $[{username}](usernameHook) αφαίρεσε την εφαρμογή $[{otherUsername}](otherUsernameHook). Επισκέψου το [κέντρο βοήθειας]({helpCenterLink}) για περισσότερες πληροφορίες.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "Ο χρήστης $[{username}](usernameHook) αφαίρεσε μια διαγραμμένη εφαρμογή. Επισκέψου το [κέντρο βοήθειας]({helpCenterLink}) για περισσότερες πληροφορίες.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Το αρχικό μήνυμα διαγράφηκε",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "Ο χρήστης $[{actorName}](actorHook) απέκλεισε τον χρήστη $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "Ο χρήστης $[{actorName}](actorHook) επέλυσε αυτή την επισήμανση",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "Ο χρήστης $[{actorName}](actorHook) διέγραψε το μήνυμα",

@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) přidal/a odstraněnou aplikaci. Další informace najdeš v našem [centru nápovědy]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) odebral/a aplikaci $[{otherUsername}](otherUsernameHook). Další informace najdeš v našem [centru nápovědy]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) odebral/a odstraněnou aplikaci. Další informace najdeš v našem [centru nápovědy]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Původní zpráva byla odstraněna",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) zabanoval/a uživatele $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) vyřešil/a toto označení",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) odstranil/a zprávu",

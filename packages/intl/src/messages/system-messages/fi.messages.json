@@ -42,7 +42,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) lisäsi poistetun sovelluksen. Katso lisätietoja [ohjekeskuksestamme]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) poisti sovelluksen $[{otherUsername}](otherUsernameHook). Katso lisätietoja [ohjekeskuksestamme]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) poisti poistetun sovelluksen. Katso lisätietoja [ohjekeskuksestamme]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Alkuperäinen viesti on poistettu",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) antoi porttikiellon käyttäjälle $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) ratkaisi tämän merkinnän",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) poisti viestin",

@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "Korisnik $[{username}](usernameHook) dodao je aplikaciju koja je obrisana. Više informacija može ti pružiti naš [centar za pomoć]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "Korisnik $[{username}](usernameHook) uklonio je aplikaciju $[{otherUsername}](otherUsernameHook). Više informacija može ti pružiti naš [centar za pomoć]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "Korisnik $[{username}](usernameHook) uklonio je aplikaciju koja je obrisana. Više informacija može ti pružiti naš [centar za pomoć]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Izvorna je poruka izbrisana",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) je banao/la $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) je riješio/la ovu oznaku",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) je izbrisao/la poruku",

@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) pridėjo ištrintą programėlę. Daugiau informacijos rasi mūsų [Pagalbos centre]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) pašalino programėlę $[{otherUsername}](otherUsernameHook). Daugiau informacijos rasi mūsų [Pagalbos centre]({helpCenterLink}).",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) pašalino ištrintą programėlę. Daugiau informacijos rasi mūsų [Pagalbos centre]({helpCenterLink}).",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Pradinė žinutė pašalinta",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) užblokavo $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) išsprendė šį pažymėjimą",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) ištrynė žinutę",

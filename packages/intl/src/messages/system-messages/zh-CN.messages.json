@@ -44,7 +44,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) 添加了已被删除的 APP。访问我们的[帮助中心]({helpCenterLink})以获取更多信息。",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) 移除了 $[{otherUsername}](otherUsernameHook) APP。访问我们的[帮助中心]({helpCenterLink})以获取更多信息。",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) 移除了已被删除的 APP。访问我们的[帮助中心]({helpCenterLink})以获取更多信息。",
-  "REPLY_QUOTE_MESSAGE_DELETED": "原始消息已删除",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) 封锁了 $[{targetName}](targetHook)",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) 解决了此标记",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) 删除了该消息",

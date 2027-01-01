@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook) hozzáadott egy törölt alkalmazást. További tájékoztatást a [Súgóközpontban]({helpCenterLink}) találsz.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook) eltávolította a(z) $[{otherUsername}](otherUsernameHook) alkalmazást. További tájékoztatást a [Súgóközpontban]({helpCenterLink}) találsz.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook) eltávolított egy törölt alkalmazást. További tájékoztatást a [Súgóközpontban]({helpCenterLink}) találsz.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Az eredeti üzenetet törölték",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook) kitiltotta $[{targetName}](targetHook) felhasználót",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook) lezárta ezt a megjelölést",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook) törölte az üzenetet",

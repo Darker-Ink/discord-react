@@ -67,7 +67,6 @@ export default defineMessages({
     '$[{username}](usernameHook) removed the $[{otherUsername}](otherUsernameHook) app. See our [help center]({helpCenterLink}) for more info.',
   PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION:
     '$[{username}](usernameHook) removed a deleted application. See our [help center]({helpCenterLink}) for more info.',
-  REPLY_QUOTE_MESSAGE_DELETED: 'Original message was deleted',
   REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER: '$[{actorName}](actorHook) banned $[{targetName}](targetHook)',
   REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT: '$[{actorName}](actorHook) resolved this flag',
   REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE: '$[{actorName}](actorHook) deleted the message',

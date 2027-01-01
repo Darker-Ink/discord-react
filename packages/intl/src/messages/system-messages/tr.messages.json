@@ -43,7 +43,6 @@
   "PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED_APPLICATION": "$[{username}](usernameHook), silinmiş bir uygulama ekledi. Daha fazla bilgi için [yardım merkezimizi]({helpCenterLink}) ziyaret et.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED": "$[{username}](usernameHook), $[{otherUsername}](otherUsernameHook) uygulamasını kaldırdı. Daha fazla bilgi için [yardım merkezimizi]({helpCenterLink}) ziyaret et.",
   "PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED_APPLICATION": "$[{username}](usernameHook), silinmiş bir uygulamayı kaldırdı. Daha fazla bilgi için [yardım merkezimizi]({helpCenterLink}) ziyaret et.",
-  "REPLY_QUOTE_MESSAGE_DELETED": "Orijinal mesaj silinmiş",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER": "$[{actorName}](actorHook), $[{targetName}](targetHook) kullanıcısını yasakladı",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT": "$[{actorName}](actorHook), bu işaretlemeyi çözdü",
   "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE": "$[{actorName}](actorHook), mesajı sildi",
