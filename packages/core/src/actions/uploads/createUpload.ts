@@ -95,7 +95,7 @@ export const createUpload = ({ rest, channelId, file }: UploadOptions) => {
     if (!isOk(status)) {
       throw status >= 500 || status === 429
         ? new Error(`The storage answered ${status}`)
-        : new UploadError(0, `${file.name} couldn't be uploaded (${status})`);
+        : new UploadError(`${file.name} couldn't be uploaded (${status})`, 0);
     }
   };
 
@@ -134,7 +134,7 @@ export const createUpload = ({ rest, channelId, file }: UploadOptions) => {
     /** Starts it, or continues after it failed. Resolves with the name that goes in the message. */
     run: () => {
       if (file.size === 0) {
-        return Promise.reject(new UploadError(ErrorCode.EmptyFile, `${file.name} is empty`));
+        return Promise.reject(new UploadError(`${file.name} is empty`, ErrorCode.EmptyFile));
       }
 
       if (isDone && target) {

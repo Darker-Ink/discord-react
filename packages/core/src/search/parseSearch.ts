@@ -1,4 +1,5 @@
 import type { SearchAuthorType, SearchFilters, SearchHas } from '@core/types';
+import { escapeRegExp } from '@core/lib';
 import { parseDate } from './parseDate';
 import { ENGLISH_SEARCH_WORDS, type SearchWord, type SearchWords } from './searchWords';
 
@@ -122,7 +123,7 @@ const getValuePattern = (word: SearchWord) => {
 const createNamePattern = ({ names }: SearchWords) => {
   const all = Object.values(names).flat();
 
-  return new RegExp(`(?<=^|\\s)(${all.join('|')}):`, 'gi');
+  return new RegExp(`(?<=^|\\s)(${all.map(escapeRegExp).join('|')}):`, 'gi');
 };
 
 const findWord = ({ names }: SearchWords, name: string) => {

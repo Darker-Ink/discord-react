@@ -5,6 +5,7 @@ import { createAuthActions } from './auth';
 import { createAutoModActions } from './autoMod';
 import { createCallActions } from './calls';
 import { createChannelManagementActions } from './channelManagement';
+import { createCommandActions } from './commands';
 import { createCommunityActions } from './community';
 import { createConnectionActions } from './connections';
 import type { ActionContext } from './context';
@@ -19,12 +20,13 @@ import { createGuildTemplateActions } from './guildTemplates';
 import { createIdleActions } from './idle';
 import { createIncidentActions } from './incidents';
 import { createIntegrationActions } from './integrations';
-import { createInteractionActions } from './interactions';
+import { createInteractionActions, createInteractionSender } from './interactions';
 import { createInviteActions } from './invites';
 import { createJoiningActions } from './joining';
 import { createMemberActions } from './members';
 import { createMemberSearchActions } from './memberSearch';
 import { createMessageActions } from './messages';
+import { createSendQueue } from './messages/createSendQueue';
 import { createModerationActions } from './moderation';
 import { createOnboardingActions } from './onboarding';
 import { createPrivateChannelActions } from './privateChannels';
@@ -67,7 +69,8 @@ export type * from './guildManagement';
 export type { TemplateDetails } from './guildTemplates';
 export type { IncidentActions, RaidOutcome } from './incidents';
 export type * from './integrations';
-export type { ComponentInteraction } from './interactions';
+export type { GuildCommandPermissions } from './commands';
+export { InteractionError, type ComponentInteraction, type UsedCommand } from './interactions';
 export type { InviteOptions } from './invites';
 export * from './loginIssues';
 export type { ForwardOptions, ReactionOptions } from './messages';
@@ -92,9 +95,10 @@ export const createActions = (context: ActionContext) => {
 
   const settings = createSettingsActions(context);
   const uploader = createUploader(context);
-
+  const queue = createSendQueue();
+  const sender = createInteractionSender(context);
+  const members = createMemberActions(context);
   const threads = createThreadActions(context, uploader);
-
   const stages = createStageActions(context);
 
   return {
@@ -105,6 +109,15 @@ export const createActions = (context: ActionContext) => {
     autoMod: createAutoModActions(context),
     calls: createCallActions(context),
     channels: { ...createTypingActions(context), ...createChannelManagementActions(context) },
+
+    commands: createCommandActions(context, {
+      sender,
+      uploader,
+      queue,
+      recordUse: settings.recordUse,
+      requestMembers: members.request,
+    }),
+
     community: createCommunityActions(context),
     connections: createConnectionActions(context),
     discovery: createDiscoveryActions(context),
@@ -117,12 +130,12 @@ export const createActions = (context: ActionContext) => {
     idle: createIdleActions(context),
     incidents: createIncidentActions(context),
     integrations: createIntegrationActions(context),
-    interactions: createInteractionActions(context),
+    interactions: createInteractionActions(context, sender, uploader),
     invites: createInviteActions(context),
     joining: createJoiningActions(context),
-    members: createMemberActions(context),
+    members,
     memberSearch: createMemberSearchActions(context),
-    messages: createMessageActions(context, uploader),
+    messages: createMessageActions(context, uploader, queue),
     moderation: createModerationActions(context),
     onboarding: createOnboardingActions(context),
     privateChannels: createPrivateChannelActions(context),

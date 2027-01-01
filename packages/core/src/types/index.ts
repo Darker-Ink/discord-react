@@ -1,5 +1,6 @@
 export * from './activityInstance';
 export * from './channel';
+export * from './command';
 export * from './draft';
 export * from './expressions';
 export * from './forum';

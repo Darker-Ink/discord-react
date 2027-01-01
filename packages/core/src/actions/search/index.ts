@@ -2,7 +2,7 @@ import type { ActionContext } from '@core/actions/context';
 import { toSendError } from '@core/actions/uploads';
 import { Routes } from '@core/constants';
 import { toChannel, type RawChannel } from '@core/gateway/normalize';
-import { wait } from '@core/lib';
+import { ClientError, wait } from '@core/lib';
 import { getSearchKey } from '@core/stores';
 import type {
   Message,
@@ -130,7 +130,7 @@ export const createSearchActions = ({ rest, dispatcher, stores }: ActionContext)
     }
 
     if (attempt === MAX_ATTEMPTS) {
-      throw new Error("Discord hasn't indexed the messages yet");
+      throw new ClientError("Discord hasn't indexed the messages yet");
     }
 
     dispatcher.dispatch('SEARCH_INDEXING', { key, indexedCount: answer.documents_indexed ?? 0 });

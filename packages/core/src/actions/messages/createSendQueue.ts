@@ -72,3 +72,5 @@ export const createSendQueue = () => {
     },
   };
 };
+
+export type SendQueue = ReturnType<typeof createSendQueue>;

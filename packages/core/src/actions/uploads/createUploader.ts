@@ -47,15 +47,15 @@ export const createUploader = ({ rest, dispatcher, stores }: ActionContext) => {
     const tooLarge = files.find(({ file }) => file.size > limit);
 
     if (tooLarge) {
-      throw new UploadError(ErrorCode.FileTooLarge, `${tooLarge.file.name} is too large`);
+      throw new UploadError(`${tooLarge.file.name} is too large`, ErrorCode.FileTooLarge);
     }
 
     if (files.length > MAX_ATTACHMENTS) {
-      throw new UploadError(ErrorCode.TooManyAttachments, `A message can have ${MAX_ATTACHMENTS} files`);
+      throw new UploadError(`A message can have ${MAX_ATTACHMENTS} files`, ErrorCode.TooManyAttachments);
     }
 
     if (getTotalSize(files) > MAX_ATTACHMENTS_SIZE) {
-      throw new UploadError(ErrorCode.TotalUploadSizeTooLarge, 'The files are too large together');
+      throw new UploadError('The files are too large together', ErrorCode.TotalUploadSizeTooLarge);
     }
   };
 

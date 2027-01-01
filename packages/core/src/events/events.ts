@@ -1,6 +1,7 @@
 import type { ConnectionState } from '@core/gateway';
 import type { ExpressionClientEvents } from './client/expressions';
 import type { GuildClientEvents } from './client/guilds';
+import type { InteractionClientEvents } from './client/interactions';
 import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
 import type { AccountClientEvents } from './client/account';
@@ -26,6 +27,7 @@ export interface ClientEvents
   extends
     ExpressionClientEvents,
     GuildClientEvents,
+    InteractionClientEvents,
     MemberClientEvents,
     MessageClientEvents,
     AccountClientEvents,

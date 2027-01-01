@@ -4,7 +4,7 @@ import { ErrorCode, ReferenceType, Routes, SECOND } from '@core/constants';
 import { APIError } from '@core/rest';
 import { findMessage, isSlowmodeActive } from '@core/stores';
 import type { Message, OutgoingFile, OutgoingMessage, SendResult } from '@core/types';
-import { createSendQueue } from './createSendQueue';
+import type { SendQueue } from './createSendQueue';
 import { createPendingMessage, isEmpty, NO_REPLY_MENTION, parseSilent, toMessageBody } from './toMessageBody';
 import { createUnarchiver } from './unarchive';
 
@@ -33,9 +33,8 @@ export interface ForwardOptions {
 
 const getUploadIds = (files: OutgoingFile[] = []) => files.flatMap(({ uploadId }) => uploadId ?? []);
 
-export const createSendingActions = (context: ActionContext, uploader: Uploader) => {
+export const createSendingActions = (context: ActionContext, uploader: Uploader, queue: SendQueue) => {
   const { rest, dispatcher, stores, permissions } = context;
-  const queue = createSendQueue();
   const unarchive = createUnarchiver(context);
 
   /** By nonce, for messages that aren't sent yet. What's shown doesn't have everything that's needed to try again. */

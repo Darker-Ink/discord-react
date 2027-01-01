@@ -1,6 +1,7 @@
 export * from './base64';
 export * from './channelTypes';
 export * from './chunk';
+export * from './clientError';
 export * from './editable';
 export * from './escapeRegExp';
 export * from './loadable';

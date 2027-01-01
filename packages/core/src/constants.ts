@@ -644,6 +644,17 @@ export const Routes = {
     allPublic: '/applications/public',
     rpc: (applicationId: string) => route`/oauth2/applications/${applicationId}/rpc`,
     commands: (applicationId: string) => route`/applications/${applicationId}/application-command-index`,
+
+    /** Who can use its commands in a server. */
+    commandPermissions: (applicationId: string, guildId: string) => {
+      return route`/applications/${applicationId}/guilds/${guildId}/commands/permissions`;
+    },
+
+    /** With the id of the app, it's for all commands that don't have their own. */
+    ownCommandPermissions: (applicationId: string, guildId: string, commandId: string) => {
+      return route`/applications/${applicationId}/guilds/${guildId}/commands/${commandId}/permissions`;
+    },
+
     disclosures: (applicationId: string) => route`/applications/${applicationId}/disclosures`,
     directory: '/application-directory-static/search',
     directoryCategories: '/application-directory-static/categories',
@@ -693,6 +704,7 @@ export const Routes = {
 
 /** The ones that are handled in a special way. https://docs.discord.food/topics/errors#json-error-codes */
 export const ErrorCode = {
+  UnknownIntegration: 10005,
   UnknownMessage: 10008,
   ExplicitContent: 20009,
   AccountScheduledForDeletion: 20011,

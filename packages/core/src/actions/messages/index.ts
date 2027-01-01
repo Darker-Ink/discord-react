@@ -2,6 +2,7 @@ import type { ActionContext } from '@core/actions/context';
 import type { Uploader } from '@core/actions/uploads';
 import { MessageFlags, Routes } from '@core/constants';
 import type { Message } from '@core/types';
+import type { SendQueue } from './createSendQueue';
 import { createLoadingActions } from './loading';
 import { createPinActions } from './pins';
 import { createPollActions } from './polls';
@@ -12,13 +13,13 @@ import { createUnarchiver } from './unarchive';
 export type { ReactionOptions } from './reactions';
 export type { ForwardOptions } from './sending';
 
-export const createMessageActions = (context: ActionContext, uploader: Uploader) => {
+export const createMessageActions = (context: ActionContext, uploader: Uploader, queue: SendQueue) => {
   const { rest, dispatcher } = context;
   const unarchive = createUnarchiver(context);
 
   return {
     ...createLoadingActions(context),
-    ...createSendingActions(context, uploader),
+    ...createSendingActions(context, uploader, queue),
     ...createReactionActions(context),
     ...createPollActions(context),
     ...createPinActions(context),

@@ -3,6 +3,7 @@ import { createAccountStore } from './account';
 import { createCallsStore } from './calls';
 import { createArchivedThreadsStore } from './archivedThreads';
 import { createChannelsStore } from './channels';
+import { createCommandsStore } from './commands';
 import { createCurrentUserStore } from './currentUser';
 import { createForumPostsStore } from './forumPosts';
 import { createFriendsStore } from './friends';
@@ -14,6 +15,7 @@ import { createGuildsStore } from './guilds';
 import { createExpressionsStore } from './expressions';
 import { createGuildProfilesStore } from './guildProfiles';
 import { createGuildTemplatesStore } from './guildTemplates';
+import { createInteractionsStore } from './interactions';
 import { createInvitesStore } from './invites';
 import { createJoinRequestsStore } from './joinRequests';
 import { createMemberVerificationStore } from './memberVerification';
@@ -94,6 +96,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     slowmode: createSlowmodeStore(dispatcher),
     uploads: createUploadsStore(dispatcher),
     drafts: createDraftsStore(dispatcher),
+    interactions: createInteractionsStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
     voiceChannels: createVoiceChannelsStore(dispatcher),
     voiceEffects: createVoiceEffectsStore(dispatcher),
@@ -135,6 +138,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     pins: createPinsStore(dispatcher, independent),
     reactors: createReactorsStore(dispatcher),
     search: createSearchStore(dispatcher, independent),
+    commands: createCommandsStore(dispatcher, independent),
 
     friends: createFriendsStore(independent),
     featureReadStates,

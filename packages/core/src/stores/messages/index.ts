@@ -205,6 +205,24 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
         }));
       },
 
+      // The app shows as thinking until it answers.
+      COMMAND_DELIVERED: (state, { channelId, nonce, interactionId }) => {
+        return changeMessage(state, { channel_id: channelId, message_id: nonce }, (message) => ({
+          ...message,
+          flags: (message.flags ?? 0) | MessageFlags.Loading,
+          interaction: message.interaction && { ...message.interaction, id: interactionId },
+        }));
+      },
+
+      COMMAND_FAILED: (state, { channelId, nonce, error }) => {
+        return changeMessage(state, { channel_id: channelId, message_id: nonce }, (message) => ({
+          ...message,
+          flags: (message.flags ?? 0) & ~MessageFlags.Loading,
+          sendState: 'failed',
+          sendError: error,
+        }));
+      },
+
       MESSAGE_BLOCKED: (state, { channelId, messageId, blocked }) => {
         return changeMessage(state, { channel_id: channelId, message_id: messageId }, (message) => {
           return setBlocked(message, blocked);
