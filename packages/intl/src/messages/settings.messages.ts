@@ -795,13 +795,13 @@ export default defineMessages({
   USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION: 'Adjust the space between server, channel, and member lists.',
   USER_SETTINGS_APPEARANCE_SPACING_TITLE: 'UI Density',
   USER_SETTINGS_APPEARANCE_ZOOM_DESCRIPTION: 'Control the zoom level to adjust the size of the interface',
+  USER_SETTINGS_AUTO_STREAMER_MODE_LABEL: 'Automatically enable Streamer Mode if OBS or XSplit are running',
   USER_SETTINGS_AVATAR_ACTIONS: 'Avatar Actions',
   USER_SETTINGS_AVATAR_DECORATION: 'Avatar Decoration',
   USER_SETTINGS_AVATAR_REMOVED: 'No avatar set',
   USER_SETTINGS_AVATAR_RESET: 'Avatar reset',
   USER_SETTINGS_BADGES_DESCRIPTION: 'Browse your collection and find new ones to unlock.',
   USER_SETTINGS_BANNER_COLOR_TITLE: 'Banner Color',
-  USER_SETTINGS_AUTO_STREAMER_MODE_LABEL: 'Automatically enable Streamer Mode if OBS or XSplit are running',
   USER_SETTINGS_BLOCKED_USERS_SUBLABEL_V2: '{numberOfBlockedUsers, plural, one {# account} other {# accounts}}',
   USER_SETTINGS_BLOCKED_USERS_V2: 'Blocked accounts',
   USER_SETTINGS_BROWSE_GUILDS: 'Browse Servers',
@@ -846,10 +846,10 @@ export default defineMessages({
   USER_SETTINGS_EMAIL_CATEGORY_UPDATES_AND_ANNOUNCEMENTS_SUBLABEL:
     'Receive emails about product updates, our newest features, improvements and bug fixes.',
   USER_SETTINGS_EMAIL_NOTIFICATIONS_UNSUB_MARKETING: 'Unsubscribe from all marketing emails',
-  USER_SETTINGS_EXAMPLE_BUTTON: 'Example Button',
   USER_SETTINGS_ENABLE_STREAMER_MODE: 'Enable Streamer Mode',
   USER_SETTINGS_ENABLE_STREAMER_MODE_DESCRIPTION:
     'Streamer Mode hides your personal info so others watching your stream can’t see it.',
+  USER_SETTINGS_EXAMPLE_BUTTON: 'Example Button',
   USER_SETTINGS_EXPERIENCE_SECTION: 'Experience',
   USER_SETTINGS_GAMES_AND_APPS_SECTION: 'Games & Apps',
   USER_SETTINGS_GORE_MEDIA_FILTER_DESCRIPTION:

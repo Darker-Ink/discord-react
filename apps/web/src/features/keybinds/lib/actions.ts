@@ -1,4 +1,4 @@
-import type { Keybind } from '@discord/settings';
+import { streamerMode, type Keybind } from '@discord/settings';
 import { t, type PlainMessage } from '@discord/i18n';
 import { toggleQuickSwitcher } from '@/features/account';
 import { client } from '@/shared/lib/client';
@@ -78,6 +78,7 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
     id: 'toggle-streamer-mode',
     label: t.KEYBIND_TOGGLE_STREAM_MODE,
     description: t.KEYBIND_DESCRIPTION_TOGGLE_STREAMER_MODE,
+    onPress: () => streamerMode.set('isOn', !streamerMode.get('isOn')),
   },
 
   {

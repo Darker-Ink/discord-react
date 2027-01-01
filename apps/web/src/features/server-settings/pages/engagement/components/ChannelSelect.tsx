@@ -2,7 +2,7 @@ import type { Channel } from '@discord/core';
 import { intl, type PlainMessage } from '@discord/i18n';
 import type { ChannelType } from 'discord-api-types/v10';
 import { Field, Text, type FieldProps } from 'discord-mana';
-import { getChannelIcon } from '@/shared/components/ChannelIcon';
+import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import { InlineSelect } from '@/shared/components/InlineSelect';
 import { getChannel, getGuildChannels } from '@/shared/lib/guildData';
 import styles from './ChannelSelect.module.css';
@@ -10,12 +10,11 @@ import styles from './ChannelSelect.module.css';
 const NONE = 'none';
 
 const ChannelOption = ({ channel }: { channel: Channel }) => {
-  const Icon = getChannelIcon(channel);
   const category = getChannel(channel.parent_id);
 
   return (
     <div className={styles.option}>
-      <Icon size="xs" color="currentColor" className={styles.icon} />
+      <ChannelIcon channel={channel} size="xs" className={styles.icon} />
 
       <Text variant="body-md/normal" color="none" className={styles.name}>
         {channel.name}

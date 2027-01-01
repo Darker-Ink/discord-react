@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Heading, HeadingLevel, HiddenVisually } from 'discord-mana';
 import { use } from 'react';
+import { useStreamerModeNotice } from '@/features/settings/hooks/useStreamerModeNotice';
 import { useProfileState } from '@/features/settings/pages/profiles/hooks/useProfileState';
 import { openProfileTab } from '@/features/settings/pages/profiles/lib/profileStore';
 import { UnsavedChangesContext } from '@/shared/components/UnsavedChanges';
@@ -13,6 +14,7 @@ import { ServerProfiles } from './ServerProfiles';
 export const Profiles = () => {
   const user = useCurrentUser();
   const tab = useProfileState((state) => state.tab);
+  const streamerModeNotice = useStreamerModeNotice();
   const { tryToLeave } = use(UnsavedChangesContext);
 
   if (!user) {
@@ -27,7 +29,7 @@ export const Profiles = () => {
 
       <HeadingLevel>
         <ProfileTabs selected={tab} onSelect={(next) => next !== tab && tryToLeave(() => openProfileTab(next))} />
-        {tab === 'servers' ? <ServerProfiles user={user} /> : <MainProfile user={user} />}
+        {streamerModeNotice ?? (tab === 'servers' ? <ServerProfiles user={user} /> : <MainProfile user={user} />)}
       </HeadingLevel>
     </div>
   );

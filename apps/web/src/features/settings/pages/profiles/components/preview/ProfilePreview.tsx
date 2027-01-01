@@ -1,7 +1,5 @@
 import { intl, t } from '@discord/i18n';
 import {
-  ProfileEffects,
-  ProfileFrame,
   UserProfileBadges,
   UserProfileBioSection,
   UserProfileThemeContainer,
@@ -9,7 +7,6 @@ import {
   getUserDisplayName,
   Button,
 } from 'discord-mana';
-import { useMemo } from 'react';
 import { ProfileContexts } from '@/features/user-profile';
 import type { ProfileForm } from '@/features/settings/pages/profiles/hooks/useProfileForm';
 import { getShownAvatarURL, type ShownProfile } from '@/features/settings/pages/profiles/lib/shownProfile';
