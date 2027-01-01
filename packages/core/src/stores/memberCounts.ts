@@ -47,6 +47,17 @@ export const createMemberCountsStore = createEventStore<MemberCountsState>({
 
     ROLE_MEMBER_COUNTS_LOADED: ({ roles }, { guildId, counts }) => ({ roles: { ...roles, [guildId]: counts } }),
 
+    ROLE_MEMBERS_CHANGED: ({ roles }, { guildId, changes }) => ({
+      roles: updateKey(roles, guildId, (counts) => ({
+        ...counts,
+        ...Object.fromEntries(
+          Object.entries(changes)
+            .filter(([roleId]) => roleId in counts)
+            .map(([roleId, change]) => [roleId, Math.max((counts[roleId] ?? 0) + change, 0)]),
+        ),
+      })),
+    }),
+
     GUILD_ROLE_CREATE: ({ roles }, { guild_id: guildId, role }) => ({
       roles: updateKey(roles, guildId, (counts) => ({ ...counts, [role.id]: 0 })),
     }),

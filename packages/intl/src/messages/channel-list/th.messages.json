@@ -50,6 +50,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "เปิดใช้แถบความคืบหน้า",
   "GUILD_EVENTS": "กิจกรรม",
   "GUILD_EVENTS_PLURAL": "{number, number} กิจกรรม",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "รายงานการบุกรุก",
   "GUILD_SIDEBAR_A11Y_LABEL": "{guildName} (เซิร์ฟเวอร์)",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName} การดำเนินการสำหรับเซิร์ฟเวอร์",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (ช่องประกาศ)",

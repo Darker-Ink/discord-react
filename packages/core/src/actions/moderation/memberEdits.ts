@@ -30,6 +30,12 @@ export interface BulkResult {
   failed: { user_id: string; [name: string]: unknown }[];
 }
 
+/** What changes in the number of people with each role. */
+const toRoleChanges = (before: string[], after: string[]) => ({
+  ...Object.fromEntries(after.filter((id) => !before.includes(id)).map((id) => [id, 1])),
+  ...Object.fromEntries(before.filter((id) => !after.includes(id)).map((id) => [id, -1])),
+});
+
 /** Null ends it. */
 const toTimeoutEnd = (seconds: number | null) => {
   return seconds === null ? null : new Date(Date.now() + seconds * SECOND).toISOString();
@@ -64,7 +70,15 @@ export const createMemberEditActions = ({ rest, dispatcher, stores }: ActionCont
   };
 
   return {
-    updateMember: (guildId: string, userId: string, changes: MemberChanges) => edit(guildId, userId, changes),
+    updateMember: async (guildId: string, userId: string, changes: MemberChanges) => {
+      const before = stores.members.getState().members[guildId]?.[userId]?.roles;
+
+      await edit(guildId, userId, changes);
+
+      if (before && changes.roles) {
+        dispatcher.dispatch('ROLE_MEMBERS_CHANGED', { guildId, changes: toRoleChanges(before, changes.roles) });
+      }
+    },
 
     kick: (guildId: string, userId: string, reason?: string) => {
       return rest.delete(Routes.members.root(guildId, userId), { query: { reason } });
@@ -117,10 +131,14 @@ export const createMemberEditActions = ({ rest, dispatcher, stores }: ActionCont
     },
 
     /** For the page of one role. */
-    addToRole: (guildId: string, roleId: string, userIds: string[]) => {
-      return rest.patch<Record<string, RawMember>>(Routes.roles.members(guildId, roleId), {
+    addToRole: async (guildId: string, roleId: string, userIds: string[]) => {
+      const added = await rest.patch<Record<string, RawMember>>(Routes.roles.members(guildId, roleId), {
         body: { member_ids: userIds },
       });
+
+      dispatcher.dispatch('ROLE_MEMBERS_CHANGED', { guildId, changes: { [roleId]: Object.keys(added).length } });
+
+      return added;
     },
   };
 };

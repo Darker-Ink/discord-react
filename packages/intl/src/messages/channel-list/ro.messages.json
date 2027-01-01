@@ -48,6 +48,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Activează bara de progres",
   "GUILD_EVENTS": "Evenimente",
   "GUILD_EVENTS_PLURAL": "{number, plural, one {# eveniment} other {# evenimente}}",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Raportează raid",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, acțiuni pentru server",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (canal pentru anunțuri)",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL_WITH_MENTIONS": "{mentionCount, plural, one {# mențiune} other {# mențiuni}}, {channelName} (canal pentru anunțuri)",

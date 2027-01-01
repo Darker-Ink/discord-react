@@ -49,6 +49,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Voortgangsbalk inschakelen",
   "GUILD_EVENTS": "Evenementen",
   "GUILD_EVENTS_PLURAL": "{number, plural, one {# evenement} other {# evenementen}}",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Raid melden",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, serveracties",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (aankondigingskanaal)",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL_WITH_MENTIONS": "{mentionCount, plural, one {# vermelding,} other {# vermeldingen}}, {channelName} (aankondigingskanaal)",

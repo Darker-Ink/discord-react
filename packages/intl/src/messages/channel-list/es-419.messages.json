@@ -50,6 +50,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Activar la barra de progreso",
   "GUILD_EVENTS": "Eventos",
   "GUILD_EVENTS_PLURAL": "{number, plural, one {# evento} other {# eventos}}",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Denunciar ataque",
   "GUILD_SIDEBAR_A11Y_LABEL": "{guildName} (servidor)",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, acciones del servidor",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (canal de anuncios)",

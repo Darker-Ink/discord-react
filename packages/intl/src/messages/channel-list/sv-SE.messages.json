@@ -48,6 +48,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Aktivera framstegsmätare",
   "GUILD_EVENTS": "Event",
   "GUILD_EVENTS_PLURAL": "{number, number} event",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Anmäl räd",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, serveråtgärder",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (meddelandekanal)",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL_WITH_MENTIONS": "{mentionCount, plural, one {# omnämning} other {# omnämningar}}, {channelName} (meddelandekanal)",

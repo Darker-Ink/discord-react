@@ -50,6 +50,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "开启进度条",
   "GUILD_EVENTS": "组织活动",
   "GUILD_EVENTS_PLURAL": "{number, number} 场活动",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "举报网暴",
   "GUILD_SIDEBAR_A11Y_LABEL": "{guildName} (服务器)",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}，服务器操作",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName}（公告频道）",

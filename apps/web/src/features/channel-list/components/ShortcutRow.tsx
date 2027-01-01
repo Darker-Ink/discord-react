@@ -1,16 +1,26 @@
 import clsx from 'clsx';
 import { CircleErrorIcon, Clickable, Text } from 'discord-mana';
+import type { MouseEvent } from 'react';
 import type { ShortcutItem } from '@/features/channel-list/lib/listItems';
 import styles from './ShortcutRow.module.css';
 
 interface ShortcutRowProps extends ShortcutItem {
   height: number;
   isSelected: boolean;
+  onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /** Opens something of the server that isn't a channel. */
-export const ShortcutRow = ({ label, Icon, onClick, hasWarning, isSelected, height }: ShortcutRowProps) => (
-  <li className={styles.row} style={{ height }}>
+export const ShortcutRow = ({
+  label,
+  Icon,
+  onClick,
+  onContextMenu,
+  hasWarning,
+  isSelected,
+  height,
+}: ShortcutRowProps) => (
+  <li className={styles.row} style={{ height }} onContextMenu={onContextMenu}>
     <Clickable
       className={clsx(styles.button, isSelected && styles.selected)}
       aria-current={isSelected ? 'page' : undefined}

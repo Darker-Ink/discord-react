@@ -47,6 +47,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Увімкнути шкалу прогресу",
   "GUILD_EVENTS": "Події",
   "GUILD_EVENTS_PLURAL": "{number, plural, one {# Подія} few {# Події} other {# Подій}}",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Поскаржитися на рейд",
   "GUILD_SIDEBAR_A11Y_LABEL": "{guildName} (сервер)",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, дії з серверами",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (канал оголошень)",

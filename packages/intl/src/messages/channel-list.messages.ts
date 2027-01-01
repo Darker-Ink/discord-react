@@ -54,6 +54,7 @@ export default defineMessages({
   GUILD_ENABLE_PROGRESS_BAR: 'Enable Progress Bar',
   GUILD_EVENTS: 'Events',
   GUILD_EVENTS_PLURAL: '{number, plural, one {# Event} other {# Events}}',
+  GUILD_REPORT_RAID_BUTTON_TITLE: 'Report Raid',
   GUILD_SIDEBAR_A11Y_LABEL: '{guildName} (server)',
   GUILD_SIDEBAR_ACTIONS_BUTTON: '{guildName}, server actions',
   GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL: '{channelName} (announcement channel)',

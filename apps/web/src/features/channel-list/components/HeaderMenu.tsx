@@ -1,4 +1,4 @@
-import { GuildFeature, Permissions, type Guild } from '@discord/core';
+import { getIncidents, GuildFeature, Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   AnalyticsIcon,
@@ -17,14 +17,16 @@ import {
 } from 'discord-mana';
 import { renderCreateChannelItems } from '@/features/channels';
 import { openCreateEvent } from '@/features/events';
-import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
+import { guildModals, openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
+import { MODERATOR_PERMISSIONS } from '@/features/members/lib/membersPage';
 import { openServerSettings } from '@/features/server-settings';
 import { editProfile } from '@/features/user-profile';
 import { useCurrentUser, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
+import { renderAllChannelsItem } from '@/shared/lib/renderAllChannelsItem';
 
 interface HeaderMenuProps {
   guild: Guild;
@@ -35,7 +37,9 @@ interface HeaderMenuProps {
 export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
   const { can, canAny } = useGuildPermissions(guild.id);
   const userId = useCurrentUser()?.id ?? '';
-  const areMutedHidden = useGuildSettings(guild.id)?.hide_muted_channels ?? false;
+  const settings = useGuildSettings(guild.id);
+  const areMutedHidden = settings?.hide_muted_channels ?? false;
+  const incidents = getIncidents(guild);
   const isCommunity = guild.features.includes(GuildFeature.Community);
 
   return (
@@ -82,6 +86,8 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
+        {renderAllChannelsItem(guild, settings)}
+
         <MenuItem
           id="notifications"
           label={intl.string(t.NOTIFICATION_SETTINGS)}
@@ -114,6 +120,16 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
+        {isCommunity && canAny(...MODERATOR_PERMISSIONS) && !incidents?.hasRaid && !incidents?.hasDmSpam && (
+          <MenuItem
+            id="report-raid"
+            label={intl.string(t.GUILD_REPORT_RAID_BUTTON_TITLE)}
+            color="danger"
+            icon={ShieldIcon}
+            action={() => guildModals.reportRaid.open({ guildId: guild.id })}
+          />
+        )}
+
         {userId !== guild.owner_id && (
           <MenuItem
             id="leave"

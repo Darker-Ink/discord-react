@@ -98,15 +98,14 @@ export const createGuildSettingsActions = (context: ActionContext) => {
 
     /** Shows every channel, or only the ones the user picked in "Channels & Roles". */
     setAllChannelsShown: (guildId: string, shown: boolean) => {
-      const { OptInChannelsOff, OptInChannelsOn } = GuildSettingsFlags;
+      const { OptInChannelsOn } = GuildSettingsFlags;
 
-      return replaceGuildFlags(guildId, OptInChannelsOff | OptInChannelsOn, shown ? OptInChannelsOff : OptInChannelsOn);
+      return replaceGuildFlags(guildId, OptInChannelsOn, shown ? 0 : OptInChannelsOn);
     },
 
     /** Picks channels or whole categories in "Channels & Roles". From then on only the picked ones show. */
     setChannelsPicked: (guildId: string, channelIds: string[], isPicked: boolean) => {
-      const { OptInChannelsOff, OptInChannelsOn } = GuildSettingsFlags;
-      const flags = replaceFlags(getSettings(guildId)?.flags, OptInChannelsOff, OptInChannelsOn);
+      const flags = replaceFlags(getSettings(guildId)?.flags, 0, GuildSettingsFlags.OptInChannelsOn);
 
       return replaceChannelFlags(
         guildId,

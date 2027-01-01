@@ -11,10 +11,12 @@ import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 import { TaskProgress } from '@/features/server-guide/components/tasks/TaskProgress';
+import { BROWSER_PAGE } from '@/features/channel-browser/lib/pages';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
 import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/rowHeights';
 import { BoostGoal } from './BoostGoal';
+import { BrowseChannelsMenu } from './BrowseChannelsMenu';
 import { CategoryRow } from './CategoryRow';
 import { ChannelRow } from './ChannelRow';
 import { Gap } from './Gap';
@@ -53,6 +55,8 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
     (row: number) => (items[row] ? getItemHeight(items[row], density) : 0),
     [items, density],
   );
+
+  const browseMenu = useContextMenu(({ onClose }) => <BrowseChannelsMenu guild={guild} onClose={onClose} />);
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <ListMenu guildId={guild.id} onClose={onClose} />
@@ -138,6 +142,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
             {...item}
             height={height}
             isSelected={channelId !== null && item.pages?.includes(channelId) === true}
+            onContextMenu={item.pages?.includes(BROWSER_PAGE) ? browseMenu.openContextMenu : undefined}
           />
         );
 
@@ -204,6 +209,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
       </div>
 
       {contextMenu}
+      {browseMenu.contextMenu}
     </>
   );
 };

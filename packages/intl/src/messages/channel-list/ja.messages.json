@@ -50,6 +50,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "進捗バーを有効にする",
   "GUILD_EVENTS": "イベント",
   "GUILD_EVENTS_PLURAL": "{number, number} 件のイベント",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "レイドを通報",
   "GUILD_SIDEBAR_A11Y_LABEL": "{guildName} (サーバー)",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}、サーバー操作",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName}(アナウンスチャンネル)",

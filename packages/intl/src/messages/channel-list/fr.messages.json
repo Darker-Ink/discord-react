@@ -49,6 +49,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Activer la barre de progression",
   "GUILD_EVENTS": "Événements",
   "GUILD_EVENTS_PLURAL": "{number, plural, one {# événement} other {# événements}}",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Signaler un raid",
   "GUILD_SIDEBAR_A11Y_LABEL": "{guildName} (serveur)",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, actions du serveur",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (salon des annonces)",

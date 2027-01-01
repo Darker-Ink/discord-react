@@ -1,4 +1,4 @@
-import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord/core';
+import { isMuted, NotificationLevel, Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import type { ReactNode } from 'react';
@@ -13,6 +13,7 @@ import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { useHasUnreads } from '@/shared/hooks/useHasUnreads';
 import { client } from '@/shared/lib/client';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
+import { renderAllChannelsItem } from '@/shared/lib/renderAllChannelsItem';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderGuildSettingsItem } from '@/shared/lib/renderGuildSettingsItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
@@ -41,7 +42,6 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
   }
 
   const areMutedHidden = settings?.hide_muted_channels ?? false;
-  const areAllShown = !isOptInEnabled(settings);
   const level = settings?.message_notifications ?? NotificationLevel.Inherit;
 
   return (
@@ -81,14 +81,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
           action={() => void client.guilds.setMutedChannelsHidden(guildId, !areMutedHidden)}
         />
 
-        {guild.features.includes(GuildFeature.Community) && (
-          <MenuCheckboxItem
-            id="show-all"
-            label={intl.string(t.GUILD_CHANNEL_OPT_IN)}
-            checked={areAllShown}
-            action={() => void client.guilds.setAllChannelsShown(guildId, !areAllShown)}
-          />
-        )}
+        {renderAllChannelsItem(guild, settings)}
       </MenuGroup>
 
       <MenuGroup>

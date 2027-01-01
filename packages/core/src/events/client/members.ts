@@ -13,6 +13,9 @@ export interface MemberClientEvents {
   /** How many people have each role, by its id. */
   ROLE_MEMBER_COUNTS_LOADED: { guildId: string; counts: Record<string, number> };
 
+  /** How many people more or fewer have these roles, because of something the user did. */
+  ROLE_MEMBERS_CHANGED: { guildId: string; changes: Record<string, number> };
+
   MEMBER_SEARCH_START: { guildId: string; search: MemberSearch };
   MEMBER_SEARCH_UPDATE: { guildId: string; changes: Partial<MemberSearch> };
   MEMBER_ORIGINS_LOADED: { guildId: string; origins: MemberOrigin[] };

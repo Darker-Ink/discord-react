@@ -39,7 +39,11 @@ interface MemberRowProps {
 const stop = (action: () => void) => (event: MouseEvent<HTMLElement>) => {
   event.preventDefault();
   event.stopPropagation();
-  action();
+
+  // Clicks in a menu of the row arrive here too.
+  if (event.currentTarget.contains(event.target as Node)) {
+    action();
+  }
 };
 
 export const MemberRow = ({ guild, userId, isCompact, hasLongDates }: MemberRowProps) => {

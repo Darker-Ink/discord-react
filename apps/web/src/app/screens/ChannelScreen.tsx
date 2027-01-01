@@ -75,10 +75,10 @@ export const ChannelScreen = () => {
   }, [guildId]);
 
   useEffect(() => {
-    if (channelId) {
+    if (isOpen && channelId) {
       client.settings.recordUse('place', channelId);
     }
-  }, [channelId]);
+  }, [isOpen, channelId]);
 
   if (isOpen && channel.type === ChannelType.GuildVoice) {
     return <CallScreen key={channel.id} channel={channel} messageId={messageId} />;

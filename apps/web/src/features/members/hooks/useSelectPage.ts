@@ -14,14 +14,14 @@ export const useSelectPage = (guildId: string, userIds: string[]) => {
   const selection = useSelection(guildId);
   const available = canSelect ? userIds.filter((id) => canPickMember(guildId, id)) : [];
   const canSelectAny = available.length > 0;
-  const isEveryoneSelected = available.every((id) => selection.has(id));
+  const isEveryoneSelected = canSelectAny && available.every((id) => selection.has(id));
 
   return {
     canSelectAny,
     isEveryoneSelected,
 
     toggleAll: () => {
-      if (canSelectAny && isEveryoneSelected) {
+      if (isEveryoneSelected) {
         clearSelection(guildId);
       } else if (canSelectAny) {
         selectMembers(guildId, available);

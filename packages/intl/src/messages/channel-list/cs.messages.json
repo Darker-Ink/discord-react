@@ -49,6 +49,7 @@
   "GUILD_ENABLE_PROGRESS_BAR": "Zapnout lištu průběhu",
   "GUILD_EVENTS": "Události",
   "GUILD_EVENTS_PLURAL": "{number, plural, one {# akce} few {# akce} other {# akcí}}",
+  "GUILD_REPORT_RAID_BUTTON_TITLE": "Nahlásit útok",
   "GUILD_SIDEBAR_ACTIONS_BUTTON": "{guildName}, akce serveru",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL": "{channelName} (kanál oznámení)",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL_WITH_MENTIONS": "{mentionCount, plural, one {# zmínka} few {# zmínky} other {# zmínek}}, {channelName} (kanál oznámení)",
