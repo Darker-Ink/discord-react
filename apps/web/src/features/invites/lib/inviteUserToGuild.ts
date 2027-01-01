@@ -1,5 +1,4 @@
 import { groupChannels, isThread, Permissions, type Guild } from '@discord/core';
-import { showToast } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import { sendInviteToUser } from './actions';
 import { getInviteUrl } from './inviteText';
@@ -36,6 +35,6 @@ export const inviteUserToGuild = async (guild: Guild, userId: string) => {
       await sendInviteToUser(userId, getInviteUrl(code));
     }
   } catch {
-    showToast({ text: 'Something went wrong! Please try again later.', variant: 'critical' });
+    // Discord doesn't say when it didn't work.
   }
 };

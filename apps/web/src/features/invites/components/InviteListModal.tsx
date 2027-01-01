@@ -23,7 +23,7 @@ interface InviteTableProps {
   onRevoke: (code: string) => void;
 }
 
-const COLUMNS = ['Inviter', 'Invite Code', 'Expires'];
+const COLUMNS = [t.INSTANT_INVITE_INVITER, t.INSTANT_INVITE_INVITE_CODE, t.INSTANT_INVITE_EXPIRES];
 
 const Inviter = ({ user }: { user: Person }) => (
   <div className={styles.inviter}>
@@ -42,12 +42,12 @@ const InviteTable = ({ invites, onRevoke }: InviteTableProps) => {
 
   return (
     <div className={styles.container}>
-      <table className={styles.table} aria-label="Invites">
+      <table className={styles.table} aria-label={intl.string(t.INVITES)}>
         <thead>
           <tr>
             {COLUMNS.map((column) => (
-              <th key={column} scope="col">
-                <Text variant="body-sm/medium">{column}</Text>
+              <th key={intl.string(column)} scope="col">
+                <Text variant="body-sm/medium">{intl.string(column)}</Text>
               </th>
             ))}
           </tr>
@@ -70,14 +70,14 @@ const InviteTable = ({ invites, onRevoke }: InviteTableProps) => {
                     {invite.expires_at ? (
                       formatTimeLeft(new Date(invite.expires_at), now)
                     ) : (
-                      <span aria-label="Never">∞</span>
+                      <span aria-label={intl.string(t.MAX_AGE_NEVER)}>∞</span>
                     )}
                   </Text>
 
                   <IconButton
                     size="sm"
                     variant="critical-secondary"
-                    aria-label="Remove"
+                    aria-label={intl.string(t.REMOVE)}
                     icon={TrashIcon}
                     onClick={() => onRevoke(invite.code)}
                   />
@@ -107,10 +107,10 @@ export const InviteListModal = ({ channelId, invites: knownInvites, onClose, ...
     <Modal
       {...props}
       onClose={onClose}
-      title="Invites"
-      subtitle="Here's a list of all active invite links. You can revoke any one."
+      title={intl.string(t.INVITES)}
+      subtitle={intl.string(t.SETTINGS_INVITE_TIP_WITHOUT_CREATE)}
       notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
-      actions={[{ text: 'Done', onClick: onClose }]}
+      actions={[{ text: intl.string(t.DONE), onClick: onClose }]}
     >
       {!invites && !error && (
         <div className={styles.spinner}>

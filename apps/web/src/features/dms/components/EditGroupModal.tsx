@@ -49,8 +49,8 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
     <FormModal
       transitionState={transitionState}
       onClose={handleClose}
-      title="Edit Group"
-      submitText="Save"
+      title={intl.string(t.EDIT_GDM)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={hasChanges}
       onSubmit={save}
     >
@@ -62,7 +62,7 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
             <TextButton
               variant="critical"
               textVariant="body-sm/medium"
-              text="Remove Icon"
+              text={intl.string(t.REMOVE_ICON)}
               aria-label={intl.string(t.REMOVE_ICON)}
               onClick={() => setNewIcon(null)}
             />
@@ -70,7 +70,7 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
         </Stack>
 
         <TextInput
-          aria-label="Group Name"
+          aria-label={intl.string(t.GROUP_NAME)}
           placeholder={getDefaultGroupName(group.recipients)}
           maxLength={100}
           value={name}

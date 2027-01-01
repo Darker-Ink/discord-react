@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { ButtonColors, CopyInput, Field, showToast } from 'discord-mana';
-import { createGroupInvite } from '@/features/dms/lib/actions';
+import { INVITE_HOURS, createGroupInvite } from '@/features/dms/lib/actions';
 import { getInviteUrl } from '@/features/invites/lib/inviteText';
 
 const COPIED_DURATION = 1000;
@@ -41,11 +41,20 @@ export const GroupInviteField = ({ channelId }: { channelId: string }) => {
   };
 
   return (
-    <Field label="Or, send an invite link" helperText={code ? 'Your invite link expires in 24 hours.' : undefined}>
+    <Field
+      label={intl.string(t.GROUP_DM_INVITE_LINK)}
+      helperText={code ? intl.formatToPlainString(t.INVITE_EXPIRES_HOURS, { numHours: INVITE_HOURS }) : undefined}
+    >
       <CopyInput
         value={code ? getInviteUrl(code) : ''}
-        placeholder={getInviteUrl('example')}
-        text={code ? (isCopied ? 'Copied' : 'Copy') : 'Create'}
+        placeholder={getInviteUrl(intl.string(t.GROUP_DM_INVITE_LINK_EXAMPLE))}
+        text={
+          code
+            ? isCopied
+              ? intl.string(t.INVITE_COPIED)
+              : intl.string(t.COPY)
+            : intl.string(t.GROUP_DM_INVITE_LINK_CREATE)
+        }
         mode={isCopied ? 'success' : 'default'}
         buttonColor={ButtonColors.BRAND}
         onCopy={(url) => void (code ? copy(url) : retry())}

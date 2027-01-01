@@ -15,8 +15,10 @@ export const LeaveGroupModal = ({ group, ...modalProps }: LeaveGroupModalProps) 
   return (
     <ConfirmModal
       {...modalProps}
-      title={group.managed ? intl.formatToPlainString(t.LEAVE_GROUP_DM_MANAGED_TITLE, { name }) : `Leave '${name}'`}
-      confirmText="Leave Group"
+      title={intl.formatToPlainString(group.managed ? t.LEAVE_GROUP_DM_MANAGED_TITLE : t.LEAVE_GROUP_DM_TITLE, {
+        name,
+      })}
+      confirmText={intl.string(t.LEAVE_GROUP_DM)}
       onConfirm={() => closeConversation(group.id, { isSilent })}
     >
       <Stack gap={16}>

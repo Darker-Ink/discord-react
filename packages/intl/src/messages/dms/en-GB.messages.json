@@ -1,7 +1,10 @@
 {
   "CLEAN_UP_INACTIVE_GDMS_ERROR_TOAST": "Couldn’t leave those Group DMs. Please try again.",
+  "DISCARD_CHANGES_DESCRIPTION": "You have unsaved changes. Are you sure you want to discard them?",
+  "FRIEND_REQUESTS_OTHER_MODAL_DESCRIPTION": "These requests are from accounts you’ve ignored or that appear to be spam",
   "GROUP_DM_INVITE_EMPTY_SUBTITLE_GROUP_DM": "Can’t find them? Try sending an invite link.",
   "GROUP_DM_INVITE_FULL_SUB2": "This group has a limit of {number} members.",
+  "GROUP_DM_INVITE_LINK": "Or send an invite link",
   "GROUP_DM_INVITE_SEND_ERROR_TO_USERS": "{inviteCount, plural, =1 {Couldn’t send an invite to {username1}} =2 {Couldn’t send invites to {username1} and {username2}} other {Couldn’t send invites to {username1}, {username2} and {remaining, plural, one {# other} other {# others}}}}",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Invite sent to {username1}} =2 {Invite sent to {username1} and {username2}} other {Invite sent to {username1}, {username2} and {remaining, plural, one {# other} other {# others}}}}",
   "LEAVE_GROUP_DM_BODY": "Are you sure you want to leave **{name}**? You won’t be able to re-join this group unless you are re-invited.",

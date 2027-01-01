@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import {
   Avatar,
   CheckmarkLargeIcon,
@@ -48,14 +49,14 @@ export const OtherRequestRow = ({ user, details, onAccept, onIgnore, onOpenProfi
         </div>
       </Clickable>
 
-      <Tooltip text="Accept">
-        <Clickable className={styles.accept} aria-label={`Accept ${name}`} onClick={onAccept}>
+      <Tooltip text={intl.string(t.FRIEND_REQUEST_ACCEPT)}>
+        <Clickable className={styles.accept} aria-label={intl.string(t.FRIEND_REQUEST_ACCEPT)} onClick={onAccept}>
           <CheckmarkLargeIcon size="refresh_sm" color="currentColor" />
         </Clickable>
       </Tooltip>
 
-      <Tooltip text="Ignore">
-        <Clickable className={styles.ignore} aria-label={`Ignore ${name}`} onClick={onIgnore}>
+      <Tooltip text={intl.string(t.FRIEND_REQUEST_IGNORE)}>
+        <Clickable className={styles.ignore} aria-label={intl.string(t.FRIEND_REQUEST_IGNORE)} onClick={onIgnore}>
           <XSmallIcon size="refresh_sm" color="currentColor" />
         </Clickable>
       </Tooltip>

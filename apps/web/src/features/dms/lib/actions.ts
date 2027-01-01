@@ -1,6 +1,8 @@
 import { client } from '@/shared/lib/client';
 
-/** In seconds. */
-const INVITE_LIFETIME = 24 * 60 * 60;
+/** How long an invite to a group works. */
+export const INVITE_HOURS = 24;
 
-export const createGroupInvite = (channelId: string) => client.invites.create(channelId, { maxAge: INVITE_LIFETIME });
+export const createGroupInvite = (channelId: string) => {
+  return client.invites.create(channelId, { maxAge: INVITE_HOURS * 60 * 60 });
+};

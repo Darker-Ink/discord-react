@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Modal, type ModalRenderProps } from 'discord-mana';
 import { client } from '@/shared/lib/client';
@@ -42,12 +43,12 @@ export const OtherRequestsModal = ({ requests, onOpenProfile, ...modalProps }: O
   return (
     <Modal
       {...modalProps}
-      title="Other requests"
-      subtitle="These requests are from accounts you've ignored, or that appear to be spam"
+      title={intl.string(t.FRIEND_REQUESTS_OTHER_MODAL_TITLE)}
+      subtitle={intl.string(t.FRIEND_REQUESTS_OTHER_MODAL_DESCRIPTION)}
       notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
       actions={
         remaining.length > 1
-          ? [{ text: 'Clear all', variant: 'secondary', loading: isPending, onClick: () => void clear() }]
+          ? [{ text: intl.string(t.CLEAR_ALL), variant: 'secondary', loading: isPending, onClick: () => void clear() }]
           : []
       }
     >
@@ -57,7 +58,11 @@ export const OtherRequestsModal = ({ requests, onOpenProfile, ...modalProps }: O
           <OtherRequestRow
             key={user.id}
             user={user}
-            details={isIgnored ? 'Ignored' : 'Potential spam'}
+            details={
+              isIgnored
+                ? intl.string(t.FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED)
+                : intl.string(t.FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM)
+            }
             onAccept={() => void answer(user.id, client.relationships.add)}
             onIgnore={() => void answer(user.id, client.relationships.remove)}
             onOpenProfile={() => onOpenProfile?.(user.id)}

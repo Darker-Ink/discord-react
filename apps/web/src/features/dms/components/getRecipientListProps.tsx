@@ -32,7 +32,7 @@ export const getRecipientListProps = ({
     ref: picker.listRef,
     innerRole: 'grid',
     innerId: id,
-    innerAriaLabel: 'Recipient results',
+    innerAriaLabel: intl.string(t.GROUP_DM_INVITE_RECIPIENT_RESULTS),
     paddingBottom: PADDING_BOTTOM,
   };
 

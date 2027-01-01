@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Avatar, Clickable, ConfirmModal, Text, type ModalRenderProps } from 'discord-mana';
 import { getGroupName, getLastActivity, type GroupSummary } from '@/features/dms/lib/groups';
 import { getGroupPictureURL } from '@/shared/lib/groupIcons';
@@ -21,14 +22,14 @@ export const ConfirmNewGroupModal = ({ groups, onConfirm, onOpenGroup, ...modalP
   return (
     <ConfirmModal
       {...modalProps}
-      title="Confirm New Group"
-      subtitle="You already have a group with these people! Are you sure you want to create a new one?"
-      confirmText="Create Group"
+      title={intl.string(t.GROUP_DM_INVITE_CONFIRM)}
+      subtitle={intl.string(t.GROUP_DM_INVITE_CONFIRM_DESCRIPTION)}
+      confirmText={intl.string(t.GROUP_DM_INVITE_CONFIRM_BUTTON)}
       variant="primary"
       onConfirm={onConfirm}
       input={
         <Text className={styles.label} variant="body-md/normal">
-          Existing Groups
+          {intl.string(t.GROUP_DM_INVITE_SELECT_EXISTING)}
         </Text>
       }
     >

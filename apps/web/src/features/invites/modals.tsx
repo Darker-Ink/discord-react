@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import type { Person } from '@/shared/lib/names';
 import { TransferPreview } from './components/TransferPreview';
@@ -15,15 +16,15 @@ export const inviteModals = {
   inviteList: defineModal(() => import('./components/InviteListModal').then((module) => module.InviteListModal)),
 
   permissionRequired: defineAlert(() => ({
-    title: 'Invite permission required',
-    subtitle: 'To add a friend to this server, ask someone with invite permissions for help.',
-    buttonText: 'Got It',
+    title: intl.string(t.INVITE_PERMISSION_MODAL_TITLE),
+    subtitle: intl.string(t.INVITE_PERMISSION_MODAL_TEXT),
+    buttonText: intl.string(t.GOT_IT),
   })),
 
   transferGroup: defineConfirm(({ channelId, owner, newOwner }: GroupTransfer) => ({
-    title: 'Transfer Group Ownership',
+    title: intl.string(t.TRANSFER_GROUP_OWNERSHIP),
     children: <TransferPreview from={owner} to={newOwner} />,
-    confirmText: 'Confirm',
+    confirmText: intl.string(t.CONFIRM),
     onConfirm: () => client.privateChannels.transferOwnership(channelId, newOwner.id),
   })),
 };
