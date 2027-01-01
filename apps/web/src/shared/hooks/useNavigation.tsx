@@ -1,6 +1,7 @@
 import type { MessageActions } from 'discord-mana';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';
+import { openEditGroup } from '@/features/dms';
 import { ProfilePopout } from '@/features/user-profile';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -38,6 +39,14 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       onOpenPins: () => openHeaderPopout('pins'),
       onViewThreads: () => openHeaderPopout('threads'),
       onOpenThread: (threadId) => void loadThread(threadId).then(() => open(threadId)),
+
+      onEditGroup: (groupId) => {
+        const group = client.stores.channels.getState().channels[groupId];
+
+        if (group) {
+          openEditGroup(group);
+        }
+      },
 
       renderUserPopout: (target) => <ProfilePopout {...target} />,
 

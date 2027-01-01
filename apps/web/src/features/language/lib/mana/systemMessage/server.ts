@@ -1,0 +1,74 @@
+import type { SystemMessageI18n } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+
+/** Boosts, purchases, discovery and moderation of a server. */
+export const createServerText = () =>
+  ({
+    GUILD_BOOST: (values) => intl.format(t.SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_HOOK, values),
+    GUILD_BOOST_MULTIPLE: (values) => intl.format(t.SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_MANY_HOOK, values),
+    GUILD_BOOST_TIER: (values) => intl.format(t.SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_ACHIEVED_TIER_HOOK, values),
+    
+GUILD_BOOST_TIER_MULTIPLE: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_GUILD_MEMBER_SUBSCRIBED_MANY_ACHIEVED_TIER_HOOK, values),
+    
+BOOST_TIER_NAMES: {
+      1: intl.string(t.PREMIUM_GUILD_TIER_1),
+      2: intl.string(t.PREMIUM_GUILD_TIER_2),
+      3: intl.string(t.PREMIUM_GUILD_TIER_3),
+    },
+
+    GUILD_DISCOVERY_DISQUALIFIED: (values) => intl.format(t.SYSTEM_MESSAGE_GUILD_DISCOVERY_DISQUALIFIED, values),
+    GUILD_DISCOVERY_REQUALIFIED: intl.string(t.SYSTEM_MESSAGE_GUILD_DISCOVERY_REQUALIFIED),
+    
+GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING, values),
+    
+GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING, values),
+
+    GUILD_APPLICATION_PREMIUM_SUBSCRIPTION: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_APPLICATION_SUBSCRIPTION_PURCHASE, values),
+    
+GUILD_APPLICATION_PREMIUM_SUBSCRIPTION_DELETED: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_APPLICATION_SUBSCRIPTION_PURCHASE_FROM_DELETED_APPLICATION, values),
+
+    ROLE_SUBSCRIPTION_JOINED: (values) => intl.format(t.SYSTEM_MESSAGE_ROLE_SUBSCRIPTION_JOIN, values),
+    ROLE_SUBSCRIPTION_RENEWED: (values) => intl.format(t.SYSTEM_MESSAGE_ROLE_SUBSCRIPTION_RENEW, values),
+    
+ROLE_SUBSCRIPTION_JOINED_WITH_DURATION: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_ROLE_SUBSCRIPTION_JOIN_WITH_DURATION, values),
+    
+ROLE_SUBSCRIPTION_RENEWED_WITH_DURATION: (values) =>
+      intl.format(t.SYSTEM_MESSAGE_ROLE_SUBSCRIPTION_RENEW_WITH_DURATION, values),
+    
+ROLE_SUBSCRIPTION_CTA: [
+      intl.string(t.ROLE_SUBSCRIPTION_JOIN_CTA_LABEL1),
+      intl.string(t.ROLE_SUBSCRIPTION_JOIN_CTA_LABEL2),
+    ],
+    ROLE_SUBSCRIPTION_RENEWAL_CTA: [
+      intl.string(t.ROLE_SUBSCRIPTION_RENEW_CTA_LABEL1),
+      intl.string(t.ROLE_SUBSCRIPTION_RENEW_CTA_LABEL2),
+    ],
+    WELCOME_CARD: (values) => intl.format(t.ROLE_SUBSCRIPTION_WELCOME_CARD_TEXT, values),
+    
+WELCOME_CARD_LABEL: (username) =>
+      intl.formatToPlainString(t.ROLE_SUBSCRIPTION_WELCOME_CARD_ARIA_LABEL, { username }),
+
+    PURCHASE_NOTIFICATION: (values) => intl.format(t.SYSTEM_MESSAGE_GUILD_PRODUCT_PURCHASE, values),
+    THANK_YOU_CARD: (values) => intl.format(t.GUILD_PRODUCT_PURCHASE_THANK_YOU_CARD_TEXT, values),
+
+    REPORT_TO_MOD_BAN_USER: (values) => intl.format(t.REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_BAN_USER, values),
+    REPORT_TO_MOD_KICK_USER: (values) => intl.format(t.REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_KICK_USER, values),
+    REPORT_TO_MOD_TIMEOUT_USER: (values) => intl.format(t.REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_TIMEOUT_USER, values),
+    
+REPORT_TO_MOD_DELETED_MESSAGE: (values) =>
+      intl.format(t.REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_DELETED_MESSAGE, values),
+    
+REPORT_TO_MOD_CLOSED_REPORT: (values) => intl.format(t.REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_CLOSED_REPORT, values),
+
+    AUTOMOD: intl.string(t.GUILD_AUTOMOD_USERNAME),
+    INCIDENT_ALERT_MODE_ENABLED: (values) => intl.format(t.GUILD_SERVER_LOCKDOWN_ENABLED_SYSTEM_MESSAGE_SHORT, values),
+    INCIDENT_ALERT_MODE_DISABLED: (values) => intl.format(t.GUILD_SERVER_LOCKDOWN_DISABLED_SYSTEM_MESSAGE, values),
+    INCIDENT_REPORT_RAID: (values) => intl.format(t.GUILD_RAID_REPORT_SYSTEM_MESSAGE, values),
+    INCIDENT_REPORT_FALSE_ALARM: (values) => intl.format(t.GUILD_REPORT_FALSE_ALARM_SYSTEM_MESSAGE_SHORT, values),
+  }) satisfies Partial<SystemMessageI18n>;

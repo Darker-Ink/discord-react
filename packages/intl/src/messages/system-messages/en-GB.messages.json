@@ -1,0 +1,4 @@
+{
+  "POLL_RESULT_TIED": "The result was a draw",
+  "ROLE_SUBSCRIPTION_WELCOME_CARD_ARIA_LABEL": "A special access badge containing {username}’s avatar. Next to it reads, ‘Welcome, {username}!’"
+}

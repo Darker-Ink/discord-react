@@ -1,5 +1,6 @@
 import { Fragment, useMemo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
+import moment from 'moment';
 import {
   Anchor,
   Avatar,
@@ -64,8 +65,7 @@ import incidentStyles from './Incident.module.css';
 import liveStyles from './LiveIndicator.module.css';
 import lobbyStyles from './LobbyLink.module.css';
 import { SystemMessageUsername } from './SystemMessageUsername';
-import { useSystemMessageI18n, type Hook, type SystemMessageI18n } from './systemMessageI18n';
-import { humanizeDuration } from './duration';
+import { useSystemMessageI18n, type Hook, type LinkHandler, type SystemMessageI18n } from './systemMessageI18n';
 import { ROLE_SUBSCRIPTION_STICKERS, WELCOME_STICKERS, WelcomeSticker } from './WelcomeSticker';
 import { cardNameHook, ThankYouCard, WelcomeCard } from './PurchaseCards';
 import headerStyles from '../Message/Message.module.css';
@@ -127,14 +127,14 @@ const usernameHook = (
   return renderUsername;
 };
 
-const linkHook = (onClick?: (event: MouseEvent<HTMLElement>) => void): Hook => {
-  const renderLink: Hook = (children, key) => (
-    <Anchor key={key} onClick={(event) => onClick?.(event)}>
-      {children}
-    </Anchor>
-  );
-  return renderLink;
-};
+const linkHandler =
+  (onClick?: (event: MouseEvent<HTMLElement>) => void): LinkHandler =>
+  (event) =>
+    onClick?.(event as MouseEvent<HTMLElement>);
+
+/** How long something took, like "a few seconds" or "2 hours", in the language moment is set to. */
+const humanizeDuration = (start: string, end: string) =>
+  moment.duration(Date.parse(end) - Date.parse(start)).humanize();
 
 const resolveUser = (resolver: Resolver, user: APIUser | null | undefined) =>
   user == null ? null : ((resolver.user(user.id) as APIUser | null) ?? user);
@@ -205,10 +205,7 @@ const Call = (props: RendererProps) => {
   // The API marks an ongoing call with no end; a call the viewer didn't join is missed once it ended.
   const isActive = call != null && call.ended_timestamp == null;
   const missed = !isActive && call != null && currentUserId != null && !call.participants.includes(currentUserId);
-  const callDuration =
-    call?.ended_timestamp != null
-      ? humanizeDuration(Date.parse(call.ended_timestamp) - Date.parse(message.timestamp), i18n.DURATION)
-      : null;
+  const callDuration = call?.ended_timestamp != null ? humanizeDuration(message.timestamp, call.ended_timestamp) : null;
   const user = { username: author.nick, usernameHook: authorHook(props) };
   if (missed)
     return (
@@ -230,43 +227,41 @@ const Call = (props: RendererProps) => {
 
 Call.displayName = 'Call';
 
-const EditGroupLink = ({ message, actions, i18n }: RendererProps) =>
-  actions.onEditGroup == null ? null : (
-    <Anchor key={`edit-group-${message.id}`} onClick={() => actions.onEditGroup?.(message.channel_id)}>
-      <Text tag="span" variant="body-md/medium" color="text-link">
+const getEditGroup = ({ message, actions, i18n }: RendererProps) => ({
+  editGroupButton:
+    actions.onEditGroup == null ? null : (
+      <Text key={`edit-group-button-${message.id}`} tag="span" variant="body-md/medium" color="text-link">
         {i18n.EDIT_GROUP}
       </Text>
-    </Anchor>
-  );
-
-EditGroupLink.displayName = 'EditGroupLink';
+    ),
+  onEditGroup: () => actions.onEditGroup?.(message.channel_id),
+});
 
 const ChannelNameChange = (props: RendererProps) => {
   const { message, author, channel, resolver, i18n, compact } = props;
   const user = { username: author.nick, usernameHook: authorHook(props) };
   const parent = channel?.parent_id != null ? resolver.channel(channel.parent_id) : null;
-  const isForumPost =
-    channel != null && THREAD_CHANNEL_TYPES.has(channel.type) && parent != null && FORUM_CHANNEL_TYPES.has(parent.type);
+  const isThread = channel != null && THREAD_CHANNEL_TYPES.has(channel.type);
+  const isForumPost = isThread && parent != null && FORUM_CHANNEL_TYPES.has(parent.type);
   let text: ReactNode;
   if (channel?.type === ChannelTypes.GROUP_DM) {
-    const editGroupLink = EditGroupLink(props);
+    const editGroup = getEditGroup(props);
     text =
       message.content === ''
-        ? i18n.GROUP_NAME_REMOVE({ ...user, editGroupLink })
+        ? i18n.GROUP_NAME_REMOVE({ ...user, ...editGroup })
         : i18n.GROUP_NAME_CHANGE({
             ...user,
-            editGroupLink,
+            ...editGroup,
             channelName: (
               <Text key={`group-name-${message.id}`} tag="span" variant="body-md/medium" color="text-strong">
                 {message.content}
               </Text>
             ),
           });
-  } else
-    text = (isForumPost ? i18n.POST_TITLE_CHANGE : i18n.CHANNEL_NAME_CHANGE)({
-      ...user,
-      channelName: message.content,
-    });
+  } else {
+    const format = isForumPost ? i18n.POST_TITLE_CHANGE : isThread ? i18n.THREAD_NAME_CHANGE : i18n.CHANNEL_NAME_CHANGE;
+    text = format({ ...user, channelName: message.content });
+  }
   return (
     <SystemMessage
       compact={compact}
@@ -291,7 +286,7 @@ const ChannelIconChange = (props: RendererProps) => {
       {i18n.GROUP_ICON_CHANGE({
         username: author.nick,
         usernameHook: authorHook(props),
-        editGroupLink: EditGroupLink(props),
+        ...getEditGroup(props),
       })}
     </SystemMessage>
   );
@@ -303,7 +298,7 @@ const PinnedMessage = (props: RendererProps) => {
   const { message, author, actions, i18n, compact } = props;
   const reference = message.message_reference;
   const user = { username: author.nick, usernameHook: authorHook(props) };
-  const pinsLink = linkHook(() => actions.onOpenPins?.(message.channel_id));
+  const pinsActionOnClick = linkHandler(() => actions.onOpenPins?.(message.channel_id));
   return (
     <SystemMessage
       iconNode={<PinIcon size="sm" color="currentColor" />}
@@ -313,10 +308,10 @@ const PinnedMessage = (props: RendererProps) => {
       {reference != null
         ? i18n.PINNED_MESSAGE_WITH_LINK_AND_PINS({
             ...user,
-            pinsLink,
-            messageLink: linkHook((event) => actions.onJumpToMessage?.(reference, event)),
+            pinsActionOnClick,
+            messageOnClick: linkHandler((event) => actions.onJumpToMessage?.(reference, event)),
           })
-        : i18n.PINNED_MESSAGE_WITH_PINS({ ...user, pinsLink })}
+        : i18n.PINNED_MESSAGE_WITH_PINS({ ...user, pinsActionOnClick })}
     </SystemMessage>
   );
 };
@@ -453,9 +448,16 @@ const ChannelFollowAdd = (props: RendererProps) => {
         username: author.nick,
         usernameHook: authorHook(props),
         webhookName: message.content,
-        webhookNameHook: linkHook((event) => {
-          if (guildId != null) actions.onOpenGuild?.(guildId, event);
-        }),
+        webhookNameHook: (children, key) => (
+          <Anchor
+            key={key}
+            onClick={(event) => {
+              if (guildId != null) actions.onOpenGuild?.(guildId, event);
+            }}
+          >
+            {children}
+          </Anchor>
+        ),
       })}
     </SystemMessage>
   );
@@ -463,9 +465,10 @@ const ChannelFollowAdd = (props: RendererProps) => {
 
 ChannelFollowAdd.displayName = 'ChannelFollowAdd';
 
-const discoveryGuild = ({ guildId, guild, actions, i18n }: RendererProps) => ({
-  guildName: guild?.name ?? i18n.THIS_SERVER,
-  guildLink: linkHook((event) => {
+const discoveryGuild = ({ guildId, guild, actions }: RendererProps) => ({
+  // Discord has this only in English.
+  guildName: guild?.name ?? 'this server',
+  onClickGuild: linkHandler((event) => {
     if (guildId != null) actions.onOpenGuild?.(guildId, event);
   }),
 });
@@ -485,7 +488,7 @@ const GuildDiscovery = (props: RendererProps) => {
         <SystemMessage icon={SYSTEM_MESSAGE_ICONS.DISCOVERY_DISQUALIFIED} {...common}>
           {i18n.GUILD_DISCOVERY_DISQUALIFIED({
             ...discoveryGuild(props),
-            settingsLink: linkHook(() => {
+            onClick: linkHandler(() => {
               if (guildId != null) actions.onOpenGuildSettings?.(guildId);
             }),
           })}
@@ -528,10 +531,10 @@ const ThreadCreated = (props: RendererProps) => {
         actorName: author.nick,
         actorHook: authorHook(props),
         threadName: thread?.name ?? message.content,
-        threadLink: linkHook((event) => {
+        threadOnClick: linkHandler((event) => {
           if (threadId != null) actions.onOpenThread?.(threadId, event);
         }),
-        threadsLink: linkHook(() => actions.onViewThreads?.(message.channel_id)),
+        viewThreadsOnClick: linkHandler(() => actions.onViewThreads?.(message.channel_id)),
       })}
     </SystemMessage>
   );
@@ -731,11 +734,7 @@ const PrivateChannelIntegration = (props: RendererProps) => {
   const application = message.application;
   const added = message.type === UndocumentedMessageType.PrivateChannelIntegrationAdded;
   const user = { username: author.nick, usernameHook: authorHook(props) };
-  const helpCenterLink: Hook = (children, key) => (
-    <Anchor key={key} href={PRIVATE_CHANNEL_INTEGRATIONS_ARTICLE}>
-      {children}
-    </Anchor>
-  );
+  const helpCenterLink = PRIVATE_CHANNEL_INTEGRATIONS_ARTICLE;
   // The app's name opens its bot user's profile.
   const bot = application?.bot;
   const otherUsernameHook: Hook = (children, key) =>
@@ -785,7 +784,7 @@ const GuildStream = (props: RendererProps) => {
       >
         {i18n.GUILD_STREAM_ENDED({
           ...user,
-          duration: humanizeDuration(Date.parse(endedTimestamp) - Date.parse(message.timestamp), i18n.DURATION),
+          duration: humanizeDuration(message.timestamp, endedTimestamp),
           channelName: streamChannel.name ?? '',
         })}
       </SystemMessage>
@@ -802,8 +801,9 @@ const GuildStream = (props: RendererProps) => {
     >
       {i18n.GUILD_STREAM_LIVE({
         ...user,
-        activityName: resolvers.getPlayingActivityName?.(message.author.id) ?? i18n.UNKNOWN_ACTIVITY,
-        joinLink: linkHook(() =>
+        // Discord has this only in English.
+        activityName: resolvers.getPlayingActivityName?.(message.author.id) ?? 'unknown',
+        onJoinStream: linkHandler(() =>
           actions.onJoinStream?.({ ownerId: message.author.id, channelId: streamChannel.id, guildId }),
         ),
       })}
@@ -835,11 +835,7 @@ const ChannelLinkedToLobby = (props: RendererProps) => {
             {applicationName}
           </Text>
         ),
-        learnMoreLink: (children, key) => (
-          <Anchor key={key} href="#">
-            {children}
-          </Anchor>
-        ),
+        helpdeskArticle: '#',
       })}
     </SystemMessage>
   );
@@ -850,10 +846,7 @@ ChannelLinkedToLobby.displayName = 'ChannelLinkedToLobby';
 const VoiceSession = (props: RendererProps) => {
   const { message, author, resolver, actions, i18n, compact } = props;
   const { call } = message;
-  const callDuration =
-    call?.ended_timestamp != null
-      ? humanizeDuration(Date.parse(call.ended_timestamp) - Date.parse(message.timestamp), i18n.DURATION)
-      : null;
+  const callDuration = call?.ended_timestamp != null ? humanizeDuration(message.timestamp, call.ended_timestamp) : null;
   const voiceChannelId = message.message_reference?.channel_id;
   const voiceChannel = voiceChannelId != null ? resolver.channel(voiceChannelId) : null;
   const participants = (call?.participants ?? [])
@@ -1052,7 +1045,7 @@ const PollResult = (props: RendererProps) => {
           username: author.nick,
           usernameHook: usernameHook(message.author, author, actions, true),
           title: truncateText(data.questionText ?? '', 50),
-          titleLink: linkHook(jumpToPoll),
+          titleOnClick: linkHandler(jumpToPoll),
         })}
       </SystemMessage>
       <PollResultEmbed data={data} i18n={i18n} onClickPollLink={jumpToPoll} />
@@ -1079,7 +1072,7 @@ const RoleSubscriptionPurchase = (props: RendererProps) => {
     usernameHook: authorHook(props),
     tierName: data.tier_name,
     guildName: guild?.name,
-    guildLink: linkHook(() => {
+    handleGuildNameClick: linkHandler(() => {
       if (guildId != null) actions.onOpenRoleSubscriptions?.(guildId, data.role_subscription_listing_id ?? null);
     }),
   };
@@ -1139,7 +1132,7 @@ const PurchaseNotification = (props: RendererProps) => {
           username: author.nick,
           usernameHook: authorHook(props),
           productName: product?.product_name ?? '',
-          productLink: linkHook(() => {
+          handleProductListingClick: linkHandler(() => {
             if (guildId != null) actions.onOpenGuildProduct?.(guildId, product?.listing_id ?? '');
           }),
         })}
@@ -1279,7 +1272,9 @@ const GuildSpaceLeaderboard = (props: RendererProps) => {
   const minutes = Math.floor(Math.max(secondaryValue, 0) / 60000);
   const hours = Math.floor(minutes / 60);
   const gameTime =
-    hours === 0 ? i18n.LEADERBOARD_GAME_TIME_MINUTES(minutes % 60) : i18n.LEADERBOARD_GAME_TIME(hours, minutes % 60);
+    hours === 0
+      ? i18n.LEADERBOARD_GAME_TIME_MINUTES({ minutes: minutes % 60 })
+      : i18n.LEADERBOARD_GAME_TIME({ hours, minutes: minutes % 60 });
   const subjectHook = usernameHook(subjectUser, subjectAuthor, actions);
   const ended = leaderboard.event === LeaderboardEvents.COMPETITION_ENDED;
   const text = i18n[LEADERBOARD_MESSAGES[leaderboard.event][leaderboard.stat]]({

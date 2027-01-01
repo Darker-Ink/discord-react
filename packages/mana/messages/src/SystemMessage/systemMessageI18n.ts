@@ -1,16 +1,28 @@
-import { createContext, createElement, Fragment, useContext, type ReactNode } from 'react';
+import {
+  createContext,
+  createElement,
+  Fragment,
+  useContext,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+import { Anchor } from '@discord-mana/components';
 
 // System message strings in the client's en-US wording. The client formats ICU messages with "hooks": a
 // placeholder like <usernameHook>{username}</usernameHook> is rendered by a function that gets the formatted
-// children (and a key). Here each string is a function of those hooks; apps can translate them through
-// SystemMessageI18nContext.
+// children (and a key), and links in it get what a click does. Here each string is a function of those values, with
+// the names they have in the client's messages; apps can translate them through SystemMessageI18nContext.
 
 /** Wraps a part of a string, e.g. a user name in its profile link. */
 export type Hook = (children: ReactNode, key: string) => ReactNode;
 
+/** What clicking a link in a string does. */
+export type LinkHandler = (event: MouseEvent | KeyboardEvent) => void;
+
 // Adjacent strings (a hook that returns its text as is) become one text node, as in the client: text nodes
 // shape separately, so a split string draws slightly differently.
-const parts = (...nodes: ReactNode[]) =>
+const parts = (...nodes: ReactNode[]): ReactNode =>
   createElement(
     Fragment,
     null,
@@ -21,6 +33,8 @@ const parts = (...nodes: ReactNode[]) =>
       return merged;
     }, []),
   );
+const link = (children: ReactNode, target: LinkHandler | string, key: string) =>
+  createElement(Anchor, { key, ...(typeof target === 'string' ? { href: target } : { onClick: target }) }, children);
 const bold = (children: ReactNode) => createElement('strong', null, children);
 const number = (value: number) => new Intl.NumberFormat('en-US').format(value);
 const plural = (count: number, one: string, other: string) => `${number(count)}${count === 1 ? one : other}`;
@@ -30,6 +44,8 @@ interface User {
   username: string;
   usernameHook: Hook;
 }
+
+const editGroupLink = ({ editGroupButton, onEditGroup }: EditGroup) => link(editGroupButton, onEditGroup, 'edit');
 
 export const DEFAULT_SYSTEM_MESSAGE_I18N = {
   RECIPIENT_ADD: ({ username, usernameHook, otherUsername, otherUsernameHook }: User & OtherUser) =>
@@ -50,52 +66,40 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
   CALL_STARTED_WITH_DURATION: ({ username, usernameHook, callDuration }: User & { callDuration: string }) =>
     parts(usernameHook(username, '0'), ` started a call that lasted ${callDuration}.`),
   JOIN_CALL: 'Join the call',
-  /** moment's `duration.humanize()` wording for call lengths. */
-  DURATION: {
-    seconds: 'a few seconds',
-    minute: 'a minute',
-    minutes: (count: number) => `${count} minutes`,
-    hour: 'an hour',
-    hours: (count: number) => `${count} hours`,
-    day: 'a day',
-    days: (count: number) => `${count} days`,
-    month: 'a month',
-    months: (count: number) => `${count} months`,
-    year: 'a year',
-    years: (count: number) => `${count} years`,
-  },
 
   CHANNEL_NAME_CHANGE: ({ username, usernameHook, channelName }: User & { channelName: ReactNode }) =>
     parts(usernameHook(username, '0'), ' changed the channel name: ', bold(channelName)),
   POST_TITLE_CHANGE: ({ username, usernameHook, channelName }: User & { channelName: ReactNode }) =>
     parts(usernameHook(username, '0'), ' changed the post title: ', bold(channelName)),
-  GROUP_NAME_CHANGE: ({ username, usernameHook, channelName, editGroupLink }: User & GroupName) =>
-    parts(usernameHook(username, '0'), ' changed the group name: ', bold(channelName), '. ', editGroupLink),
-  GROUP_NAME_REMOVE: ({ username, usernameHook, editGroupLink }: User & Omit<GroupName, 'channelName'>) =>
-    parts(usernameHook(username, '0'), ' removed the custom group name. ', editGroupLink),
-  GROUP_ICON_CHANGE: ({ username, usernameHook, editGroupLink }: User & Omit<GroupName, 'channelName'>) =>
-    parts(usernameHook(username, '0'), ' changed the group icon. ', editGroupLink),
+  THREAD_NAME_CHANGE: ({ username, usernameHook, channelName }: User & { channelName: ReactNode }) =>
+    parts(usernameHook(username, '0'), ' changed the thread name: ', bold(channelName)),
+  GROUP_NAME_CHANGE: ({ username, usernameHook, channelName, ...editGroup }: User & GroupName & EditGroup) =>
+    parts(usernameHook(username, '0'), ' changed the group name: ', bold(channelName), '. ', editGroupLink(editGroup)),
+  GROUP_NAME_REMOVE: ({ username, usernameHook, ...editGroup }: User & EditGroup) =>
+    parts(usernameHook(username, '0'), ' removed the custom group name. ', editGroupLink(editGroup)),
+  GROUP_ICON_CHANGE: ({ username, usernameHook, ...editGroup }: User & EditGroup) =>
+    parts(usernameHook(username, '0'), ' changed the group icon. ', editGroupLink(editGroup)),
   EDIT_GROUP: 'Edit Group',
 
-  PINNED_MESSAGE_WITH_PINS: ({ username, usernameHook, pinsLink }: User & { pinsLink: Hook }) =>
+  PINNED_MESSAGE_WITH_PINS: ({ username, usernameHook, pinsActionOnClick }: User & Pins) =>
     parts(
       usernameHook(username, '0'),
       ' pinned a message to this channel. See all ',
-      pinsLink('pinned messages', '2'),
+      link('pinned messages', pinsActionOnClick, '2'),
       '.',
     ),
   PINNED_MESSAGE_WITH_LINK_AND_PINS: ({
     username,
     usernameHook,
-    messageLink,
-    pinsLink,
-  }: User & { messageLink: Hook; pinsLink: Hook }) =>
+    messageOnClick,
+    pinsActionOnClick,
+  }: User & Pins & { messageOnClick: LinkHandler }) =>
     parts(
       usernameHook(username, '0'),
       ' pinned ',
-      messageLink('a message', '2'),
+      link('a message', messageOnClick, '2'),
       ' to this channel. See all ',
-      pinsLink('pinned messages', '4'),
+      link('pinned messages', pinsActionOnClick, '4'),
       '.',
     ),
 
@@ -156,25 +160,23 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
       ' to this channel. Its most important updates will show up here.',
     ),
 
-  /** The guild name when the client doesn't know the guild. */
-  THIS_SERVER: 'this server',
-  GUILD_DISCOVERY_DISQUALIFIED: ({ guildName, guildLink, settingsLink }: DiscoveryGuild & { settingsLink: Hook }) =>
+  GUILD_DISCOVERY_DISQUALIFIED: ({ guildName, onClickGuild, onClick }: DiscoveryGuild & { onClick: LinkHandler }) =>
     parts(
-      guildLink(guildName, '0'),
+      link(guildName, onClickGuild, '0'),
       ' has been removed from Server Discovery because it no longer passes all the requirements. Check ',
-      settingsLink('Server Settings', '2'),
+      link('Server Settings', onClick, '2'),
       ' for more details.',
     ),
   GUILD_DISCOVERY_REQUALIFIED:
     'This server is eligible for Server Discovery again and has been automatically relisted!',
-  GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING: ({ guildName, guildLink }: DiscoveryGuild) =>
+  GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING: ({ guildName, onClickGuild }: DiscoveryGuild) =>
     parts(
-      guildLink(guildName, '0'),
+      link(guildName, onClickGuild, '0'),
       ' has failed Discovery activity requirements for 1 week. If it fails for 4 weeks in a row, it will be automatically removed from Discovery.',
     ),
-  GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING: ({ guildName, guildLink }: DiscoveryGuild) =>
+  GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING: ({ guildName, onClickGuild }: DiscoveryGuild) =>
     parts(
-      guildLink(guildName, '0'),
+      link(guildName, onClickGuild, '0'),
       ' has failed Discovery activity requirements for 3 weeks in a row. If it fails for 1 more week, it will be removed from Discovery.',
     ),
 
@@ -182,21 +184,21 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     actorName,
     actorHook,
     threadName,
-    threadLink,
-    threadsLink,
+    threadOnClick,
+    viewThreadsOnClick,
   }: {
     actorName: string;
     actorHook: Hook;
     threadName: string;
-    threadLink: Hook;
-    threadsLink: Hook;
+    threadOnClick: LinkHandler;
+    viewThreadsOnClick: LinkHandler;
   }) =>
     parts(
       actorHook(actorName, '0'),
       ' started a thread: ',
-      bold(threadLink(threadName, '0')),
+      bold(link(threadName, threadOnClick, '0')),
       '. See all ',
-      threadsLink('threads', '4'),
+      link('threads', viewThreadsOnClick, '4'),
       '.',
     ),
   THREAD_STARTER_MESSAGE_NOT_LOADED: "Sorry, we couldn't load the first message in this thread",
@@ -226,20 +228,20 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     otherUsername,
     otherUsernameHook,
     helpCenterLink,
-  }: User & OtherUser & { helpCenterLink: Hook }) =>
+  }: User & OtherUser & HelpCenter) =>
     parts(
       usernameHook(username, '0'),
       ' added the ',
       otherUsernameHook(otherUsername, '2'),
       ' app. See our ',
-      helpCenterLink('help center', '4'),
+      link('help center', helpCenterLink, '4'),
       ' for more info.',
     ),
   PRIVATE_CHANNEL_INTEGRATION_ADDED_DELETED: ({ username, usernameHook, helpCenterLink }: User & HelpCenter) =>
     parts(
       usernameHook(username, '0'),
       ' added a deleted application. See our ',
-      helpCenterLink('help center', '2'),
+      link('help center', helpCenterLink, '2'),
       ' for more info.',
     ),
   PRIVATE_CHANNEL_INTEGRATION_REMOVED: ({
@@ -254,14 +256,14 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
       ' removed the ',
       otherUsernameHook(otherUsername, '2'),
       ' app. See our ',
-      helpCenterLink('help center', '4'),
+      link('help center', helpCenterLink, '4'),
       ' for more info.',
     ),
   PRIVATE_CHANNEL_INTEGRATION_REMOVED_DELETED: ({ username, usernameHook, helpCenterLink }: User & HelpCenter) =>
     parts(
       usernameHook(username, '0'),
       ' removed a deleted application. See our ',
-      helpCenterLink('help center', '2'),
+      link('help center', helpCenterLink, '2'),
       ' for more info.',
     ),
 
@@ -269,9 +271,13 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     username,
     usernameHook,
     activityName,
-    joinLink,
-  }: User & { activityName: string; joinLink: Hook }) =>
-    parts(usernameHook(username, '0'), ` is live! Now streaming ${activityName}. `, joinLink('Join Stream', '2')),
+    onJoinStream,
+  }: User & { activityName: string; onJoinStream: LinkHandler }) =>
+    parts(
+      usernameHook(username, '0'),
+      ` is live! Now streaming ${activityName}. `,
+      link('Join Stream', onJoinStream, '2'),
+    ),
   GUILD_STREAM_ENDED: ({
     username,
     usernameHook,
@@ -281,21 +287,19 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     parts(usernameHook(username, '0'), ` was live for ${duration} in ${channelName}`),
   /** The live badge of an ongoing stream. */
   LIVE: 'Live',
-  /** The client's activity name when it doesn't know what the streamer plays. */
-  UNKNOWN_ACTIVITY: 'unknown',
   CHANNEL_LINKED_TO_LOBBY: ({
     username,
     usernameHook,
     applicationName,
     applicationNameHook,
-    learnMoreLink,
-  }: User & { applicationName: string; applicationNameHook: Hook; learnMoreLink: Hook }) =>
+    helpdeskArticle,
+  }: User & { applicationName: string; applicationNameHook: Hook; helpdeskArticle: string }) =>
     parts(
       usernameHook(username, '0'),
       ' has linked this channel to ',
       applicationNameHook(applicationName, '2'),
       '. Messages are now syncing. ',
-      learnMoreLink('Learn More', '4'),
+      link('Learn More', helpdeskArticle, '4'),
     ),
   VOICE_SESSION_STARTED: ({ username, usernameHook, channelHook }: User & { channelHook: Hook }) =>
     parts(usernameHook(username, '0'), ' started ', channelHook('a voice hangout', '2'), '.'),
@@ -325,22 +329,34 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     return parts(names, ` ${userCount === 1 ? 'was' : 'were'} hanging out for ${duration}.`);
   },
 
-  ROLE_SUBSCRIPTION_JOINED: ({ username, usernameHook, tierName, guildName, guildLink }: User & RoleSubscription) =>
+  ROLE_SUBSCRIPTION_JOINED: ({
+    username,
+    usernameHook,
+    tierName,
+    guildName,
+    handleGuildNameClick,
+  }: User & RoleSubscription) =>
     parts(
       usernameHook(username, '0'),
       ' joined ',
       bold(tierName),
       ' as a subscriber of ',
-      guildLink(guildName, '4'),
+      link(guildName, handleGuildNameClick, '4'),
       '!',
     ),
-  ROLE_SUBSCRIPTION_RENEWED: ({ username, usernameHook, tierName, guildName, guildLink }: User & RoleSubscription) =>
+  ROLE_SUBSCRIPTION_RENEWED: ({
+    username,
+    usernameHook,
+    tierName,
+    guildName,
+    handleGuildNameClick,
+  }: User & RoleSubscription) =>
     parts(
       usernameHook(username, '0'),
       ' renewed ',
       bold(tierName),
       ' in their ',
-      guildLink(guildName, '4'),
+      link(guildName, handleGuildNameClick, '4'),
       ' membership!',
     ),
   ROLE_SUBSCRIPTION_JOINED_WITH_DURATION: ({
@@ -348,7 +364,7 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     usernameHook,
     tierName,
     guildName,
-    guildLink,
+    handleGuildNameClick,
     months,
   }: User & RoleSubscription & { months: number }) =>
     parts(
@@ -356,7 +372,7 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
       ' joined ',
       bold(tierName),
       ' and has been a subscriber of ',
-      guildLink(guildName, '4'),
+      link(guildName, handleGuildNameClick, '4'),
       ` for ${plural(months, ' month', ' months')}!`,
     ),
   ROLE_SUBSCRIPTION_RENEWED_WITH_DURATION: ({
@@ -364,7 +380,7 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     usernameHook,
     tierName,
     guildName,
-    guildLink,
+    handleGuildNameClick,
     months,
   }: User & RoleSubscription & { months: number }) =>
     parts(
@@ -372,7 +388,7 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
       ' renewed ',
       bold(tierName),
       ' and has been a subscriber of ',
-      guildLink(guildName, '4'),
+      link(guildName, handleGuildNameClick, '4'),
       ` for ${plural(months, ' month', ' months')}!`,
     ),
   /** Button labels of the sticker CTA under a role subscription purchase (picked like the sticker). */
@@ -386,13 +402,13 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
     username,
     usernameHook,
     productName,
-    productLink,
-  }: User & { productName: string; productLink: Hook }) =>
-    parts(usernameHook(username, '0'), ' has purchased ', productLink(productName, '2'), '!'),
+    handleProductListingClick,
+  }: User & { productName: string; handleProductListingClick: LinkHandler }) =>
+    parts(usernameHook(username, '0'), ' has purchased ', link(productName, handleProductListingClick, '2'), '!'),
   THANK_YOU_CARD: ({ username, usernameHook }: User) => parts('Thank you,\n', usernameHook(username, '1')),
 
-  POLL_RESULT: ({ username, usernameHook, title, titleLink }: User & { title: string; titleLink: Hook }) =>
-    parts(usernameHook(username, '0'), "'s poll ", titleLink(title, '2'), ' has closed.'),
+  POLL_RESULT: ({ username, usernameHook, title, titleOnClick }: User & { title: string; titleOnClick: LinkHandler }) =>
+    parts(usernameHook(username, '0'), "'s poll ", link(title, titleOnClick, '2'), ' has closed.'),
   POLL_RESULT_NO_WINNER: 'There was no winner',
   POLL_RESULT_WINNING_ANSWER: 'Winning answer',
   POLL_RESULT_TIED: 'The results were tied',
@@ -418,19 +434,33 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
   REPORT_TO_MOD_CLOSED_REPORT: ({ actorName, actorHook }: Actor) =>
     parts(actorHook(actorName, '0'), ' resolved this flag'),
 
-  GUILD_JOIN_REQUEST_ACCEPTED: ({ username, usernameHook, guildName, guildLink }: User & JoinRequestGuild) =>
-    parts(usernameHook(`${username}'s`, '0'), ' application to ', guildLink(guildName, '2'), ' was approved! Welcome!'),
+  GUILD_JOIN_REQUEST_ACCEPTED: ({ username, usernameHook, guildName, guildNameClick }: User & JoinRequestGuild) =>
+    parts(
+      usernameHook(`${username}'s`, '0'),
+      ' application to ',
+      link(guildName, guildNameClick, '2'),
+      ' was approved! Welcome!',
+    ),
   GUILD_JOIN_REQUEST_ACCEPTED_FALLBACK: 'This application was approved! Welcome!',
-  GUILD_JOIN_REQUEST_REJECTED: ({ username, usernameHook, guildName, guildLink }: User & JoinRequestGuild) =>
-    parts(usernameHook(`${username}'s`, '0'), ' application to ', guildLink(guildName, '2'), ' was rejected.'),
+  GUILD_JOIN_REQUEST_REJECTED: ({ username, usernameHook, guildName, guildNameClick }: User & JoinRequestGuild) =>
+    parts(
+      usernameHook(`${username}'s`, '0'),
+      ' application to ',
+      link(guildName, guildNameClick, '2'),
+      ' was rejected.',
+    ),
   GUILD_JOIN_REQUEST_REJECTED_FALLBACK: 'This application was rejected.',
-  GUILD_JOIN_REQUEST_WITHDRAWN: ({ username, usernameHook, guildName, guildLink }: User & JoinRequestGuild) =>
-    parts(usernameHook(`${username}'s`, '0'), ' application to ', guildLink(guildName, '2'), ' has been withdrawn.'),
+  GUILD_JOIN_REQUEST_WITHDRAWN: ({ username, usernameHook, guildName, guildNameClick }: User & JoinRequestGuild) =>
+    parts(
+      usernameHook(`${username}'s`, '0'),
+      ' application to ',
+      link(guildName, guildNameClick, '2'),
+      ' has been withdrawn.',
+    ),
   GUILD_JOIN_REQUEST_WITHDRAWN_FALLBACK: 'This application has been withdrawn.',
 
-  /** The AutoMod and safety alert header name. */
+  /** The name in the header of incident notices. */
   AUTOMOD: 'AutoMod',
-  SAFETY_ALERT: 'safety alert!',
   INCIDENT_ALERT_MODE_ENABLED: ({ username, usernameHook, time }: User & { time: string }) =>
     parts(usernameHook(username, '0'), ` enabled security actions until ${time}.`),
   INCIDENT_ALERT_MODE_DISABLED: ({ username, usernameHook }: User) =>
@@ -442,8 +472,8 @@ export const DEFAULT_SYSTEM_MESSAGE_I18N = {
 
   /** The leaderboard's name for a user it can't find. */
   UNKNOWN_USER: 'unknown-user',
-  LEADERBOARD_GAME_TIME_MINUTES: (minutes: number) => `${minutes}m`,
-  LEADERBOARD_GAME_TIME: (hours: number, minutes: number) => `${hours}h ${minutes}m`,
+  LEADERBOARD_GAME_TIME_MINUTES: ({ minutes }: { minutes: number }) => `${minutes}m`,
+  LEADERBOARD_GAME_TIME: ({ hours, minutes }: { hours: number; minutes: number }) => `${hours}h ${minutes}m`,
   LEADERBOARD_ENDED_HOURS: ({ username, usernameHook, gameTime }: User & GameTime) =>
     parts(usernameHook(username, '0'), ` won this week’s competition with ${gameTime} of game time.`),
   LEADERBOARD_ENDED_DAYS: ({ username, usernameHook, value, gameTime }: User & GameTime) =>
@@ -567,7 +597,11 @@ interface ActorTarget extends Actor {
 
 interface GroupName {
   channelName: ReactNode;
-  editGroupLink: ReactNode;
+}
+
+interface EditGroup {
+  editGroupButton: ReactNode;
+  onEditGroup: LinkHandler;
 }
 
 interface BoostTier {
@@ -575,24 +609,29 @@ interface BoostTier {
   newTierName: string;
 }
 
+interface Pins {
+  pinsActionOnClick: LinkHandler;
+}
+
 interface HelpCenter {
-  helpCenterLink: Hook;
+  /** An address. */
+  helpCenterLink: string;
 }
 
 interface RoleSubscription {
   tierName: string | undefined;
   guildName: string | undefined;
-  guildLink: Hook;
+  handleGuildNameClick: LinkHandler;
 }
 
 interface DiscoveryGuild {
   guildName: string;
-  guildLink: Hook;
+  onClickGuild: LinkHandler;
 }
 
 interface JoinRequestGuild {
   guildName: string;
-  guildLink: Hook;
+  guildNameClick: LinkHandler;
 }
 
 export type SystemMessageI18n = typeof DEFAULT_SYSTEM_MESSAGE_I18N;
