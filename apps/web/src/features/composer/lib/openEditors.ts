@@ -18,6 +18,14 @@ export const focusEditor = (channelId: string) => editors.get(channelId)?.focus(
 
 export const canInsertInto = (channelId: string | null | undefined) => editors.has(channelId ?? '');
 
+/** What's written there is gone. */
+export const putCommandIntoEditor = (
+  channelId: string,
+  ...command: Parameters<ChannelTextAreaHandle['setCommand']>
+) => {
+  editors.get(channelId)?.setCommand(...command);
+};
+
 /** `rawText` is what's sent, like `<@id>` for a mention. */
 export const insertIntoEditor = (channelId: string, text: string, rawText: string) => {
   const editor = editors.get(channelId);

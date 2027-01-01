@@ -1,4 +1,4 @@
-import type { CommandIndex, SendError } from '@core/types';
+import type { CommandIndex, SendError, UsedCommand } from '@core/types';
 
 export interface InteractionClientEvents {
   /** `key` comes from `getCommandSourceKey`. */
@@ -12,6 +12,8 @@ export interface InteractionClientEvents {
 
   /** The app has the command and can take a while to answer. */
   COMMAND_DELIVERED: { channelId: string; nonce: string; interactionId: string };
+
+  USED_COMMAND_LOADED: { channelId: string; messageId: string; command: UsedCommand };
 
   COMMAND_FAILED: { channelId: string; nonce: string; error: SendError };
 

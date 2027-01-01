@@ -95,7 +95,7 @@ export { hasInsights } from './insights';
 export type * from './integrations';
 export type { GuildCommand, GuildCommandPermissions } from './commands';
 export type { ProfileRequestType } from './users';
-export { InteractionError, type ComponentInteraction, type UsedCommand } from './interactions';
+export { InteractionError, type ComponentInteraction } from './interactions';
 export type { InviteOptions } from './invites';
 export * from './loginIssues';
 export type { ForwardOptions, ReactionOptions } from './messages';

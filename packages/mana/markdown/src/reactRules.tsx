@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { cloneElement, type MouseEvent, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, type MouseEvent, type MouseEventHandler, type ReactElement, type ReactNode } from 'react';
 import { HiddenVisually } from '@discord-mana/components';
 import { ChatIcon } from '@discord-mana/icons';
 import {
@@ -110,26 +110,36 @@ const CommandMentionPill = ({
   const resolvers = useMessageResolvers();
   const actions = useMessageActions();
   const command = resolvers.resolveCommand?.(node.commandId, node.commandName);
-  const usable = command != null && command.name === node.commandName;
-  return usable ? (
+  const renderPill = (onClick: MouseEventHandler<HTMLElement>) => (
     <Mention
       key={stateKey}
       role="link"
       onClick={(event) => {
         event?.stopPropagation();
+        onClick(event);
+      }}
+    >
+      /{children}
+    </Mention>
+  );
+  const text = <span>/{children}</span>;
+  if (actions.renderCommandMention != null)
+    return actions.renderCommandMention({
+      name: node.commandName,
+      commandKey: node.commandKey,
+      channelId: node.channelId ?? null,
+      render: (onClick) => (onClick != null ? renderPill(() => onClick()) : text),
+    });
+  return command != null && command.name === node.commandName
+    ? renderPill((event) =>
         actions.onMarkdownInteraction?.({
           type: 'command',
           commandId: node.commandId,
           commandName: node.commandName,
           event,
-        });
-      }}
-    >
-      /{children}
-    </Mention>
-  ) : (
-    <span>/{children}</span>
-  );
+        }),
+      )
+    : text;
 };
 
 const StaticRouteLinkPill = ({ node, output, state }: { node: ASTNode; output: ReactOutput; state: MarkdownState }) => {

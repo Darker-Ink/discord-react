@@ -253,12 +253,14 @@ export const addEphemeral = (history: History, message: Message): History => ({
 });
 
 /** For a message that was just sent, by anyone. */
-export const addNew = (history: History, message: Message): History => {
-  const isCopy = isSentCopy(message);
+export const addNew = (history: History, sentMessage: Message): History => {
+  const isCopy = isSentCopy(sentMessage);
+  const copy = history.messages.find(isCopy);
 
-  const withoutCopy = history.messages.some(isCopy)
-    ? { ...history, messages: history.messages.filter((other) => !isCopy(other)) }
-    : history;
+  const withoutCopy = copy ? { ...history, messages: history.messages.filter((other) => !isCopy(other)) } : history;
+
+  // Discord doesn't send this again.
+  const message = copy?.usedCommand ? { ...sentMessage, usedCommand: copy.usedCommand } : sentMessage;
 
   // It can be too new for the answer that's on its way.
   const others = withoutCopy.isLoading

@@ -1,16 +1,7 @@
-import { useContext, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
+import { useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { AccessibilityPreferencesContext, BlockInteractions, Clickable } from '@discord-mana/components';
-import {
-  AppsIcon,
-  ChatIcon,
-  CommandSlashIcon,
-  ImageIcon,
-  MicrophoneIcon,
-  ReplyIcon,
-  SlashBoxIcon,
-  StickerSmallIcon,
-} from '@discord-mana/icons';
+import { BlockInteractions, Clickable } from '@discord-mana/components';
+import { ChatIcon, ImageIcon, MicrophoneIcon, ReplyIcon, SlashBoxIcon, StickerSmallIcon } from '@discord-mana/icons';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
 import { useRenderMarkdown } from './markdown';
 import { BotTag } from './BotTag';
@@ -94,10 +85,18 @@ export interface RepliedMessageProps {
   onClickReply?: MouseEventHandler<HTMLElement>;
   /** The compact message display: a reply icon in place of the avatar, lined up with the timestamps. */
   compact?: boolean;
+  /** The line to the message that it's for. */
+  showSpine?: boolean;
 }
 
 /** The bar above a reply: spine, the replied message's avatar, author and a one-line preview. */
-export const RepliedMessage = ({ message, referencedMessage, onClickReply, compact = false }: RepliedMessageProps) => {
+export const RepliedMessage = ({
+  message,
+  referencedMessage,
+  onClickReply,
+  compact = false,
+  showSpine = true,
+}: RepliedMessageProps) => {
   const widthClass = useCompactTimestampWidthClass(compact);
   const i18n = useMessageI18n();
   const renderMarkdown = useRenderMarkdown();
@@ -156,7 +155,7 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
       >
         {({ onClick, ...triggerProps }, { isShown }) => (
           <MessageUsername
-            userId={message.author.id}
+            userId={referenced.author.id}
             compact
             author={mentionsAuthor ? { ...repliedAuthor, nick: `@${repliedAuthor.nick}` } : repliedAuthor}
             channel={channel}
@@ -224,14 +223,16 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
       className={clsx(styles.repliedMessage, widthClass, isContextCommand ? styles.contextCommandMessage : null)}
       aria-label={repliedAuthor != null ? i18n.REPLYING_TO(baseAuthor.nick, repliedAuthor.nick) : undefined}
     >
-      <Clickable
-        tag="div"
-        aria-label={i18n.JUMP_TO_REPLY}
-        className={clsx(styles.repliedMessageClickableSpine, { [styles.repliedMessageContentHovered]: hovered })}
-        onClick={onClickReply}
-        onMouseEnter={toggleHovered}
-        onMouseLeave={toggleHovered}
-      />
+      {showSpine ? (
+        <Clickable
+          tag="div"
+          aria-label={i18n.JUMP_TO_REPLY}
+          className={clsx(styles.repliedMessageClickableSpine, { [styles.repliedMessageContentHovered]: hovered })}
+          onClick={onClickReply}
+          onMouseEnter={toggleHovered}
+          onMouseLeave={toggleHovered}
+        />
+      ) : null}
       {avatar}
       {username}
       {preview}
@@ -240,61 +241,3 @@ export const RepliedMessage = ({ message, referencedMessage, onClickReply, compa
 };
 
 RepliedMessage.displayName = 'RepliedMessage';
-
-/** The "<user> used <command>" line above a command's response. */
-export const ExecutedCommand = ({
-  message,
-  onClickUser,
-  onClickCommand,
-  compact = false,
-}: {
-  message: APIMessage;
-  onClickUser?: MouseEventHandler<HTMLElement>;
-  onClickCommand?: MouseEventHandler<HTMLElement>;
-  /** The compact message display: a slash in place of the avatar, lined up with the timestamps. */
-  compact?: boolean;
-}) => {
-  const { roleStyle } = useContext(AccessibilityPreferencesContext);
-  const i18n = useMessageI18n();
-  const widthClass = useCompactTimestampWidthClass(compact);
-  const resolver = createResolver(useMessageResolvers(), message.resolved);
-  const interaction = message.interaction;
-  if (interaction == null || interaction.name === '') return null;
-  const user = resolver.user(interaction.user.id) ?? interaction.user;
-  const author = getMessageAuthor(user, resolver, interaction.member);
-  return (
-    <div
-      className={clsx(styles.repliedMessage, styles.messageSpine, styles.executedCommand, widthClass)}
-      aria-hidden={!compact}
-    >
-      {compact ? (
-        <div className={styles.replyBadge}>
-          <CommandSlashIcon className={styles.commandIcon} />
-        </div>
-      ) : (
-        <img alt="" src={resolver.avatarURL(user, 16) ?? undefined} className={styles.executedCommandAvatar} />
-      )}
-      {/* The client opens profile and command popouts from these. */}
-      {i18n.USED_COMMAND(
-        <Clickable
-          tag="span"
-          aria-expanded={false}
-          className={clsx(styles.username, styles.clickable)}
-          onClick={onClickUser}
-          style={roleStyle === 'username' && author.colorString != null ? { color: author.colorString } : undefined}
-          data-text={author.nick}
-        >
-          {author.nick}
-        </Clickable>,
-        <Clickable tag="span" className="" aria-expanded={false} onClick={onClickCommand}>
-          <div className={clsx(styles.appLauncherOnboardingCommandName, styles.clickable)}>
-            <AppsIcon size="custom" color="currentColor" height={10} width={10} className={styles.appsIcon} />
-            {interaction.name}
-          </div>
-        </Clickable>,
-      )}
-    </div>
-  );
-};
-
-ExecutedCommand.displayName = 'ExecutedCommand';

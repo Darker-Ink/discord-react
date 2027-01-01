@@ -42,6 +42,32 @@ export interface MessageActions extends SystemMessageActions, LinkEmbedActions {
   preloadUserPopout?: (target: Omit<UserPopoutTarget, 'closePopout'>) => Promise<unknown>;
   /** Content for the popout of an emoji in rendered markdown, which tells where it's from. Without it nothing opens. */
   renderEmojiPopout?: (target: EmojiPopoutTarget) => ReactNode;
+  /** A command in rendered markdown. Without it, it's a link when the resolvers know the command. */
+  renderCommandMention?: (target: CommandMentionTarget) => ReactNode;
+  /**
+   * Content for the popout of the command above an app's message, which tells what was filled in. Without it nothing
+   * opens.
+   */
+  renderUsedCommandPopout?: (target: UsedCommandPopoutTarget) => ReactNode;
+}
+
+/** A command that's mentioned like `</play song:1234>`. */
+export interface CommandMentionTarget {
+  /** With the names of its subcommand group and subcommand. */
+  name: string;
+  /** Like `ApplicationCommand.id`. */
+  commandKey: string;
+  /** Null when it isn't in a channel. */
+  channelId: string | null;
+  /** How it looks: a link, or plain text without `onClick`. */
+  render: (onClick?: () => void) => ReactNode;
+}
+
+export interface UsedCommandPopoutTarget {
+  messageId: string;
+  channelId: string;
+  /** Fits the popout in the window again, after its size changed. */
+  updatePosition: () => void;
 }
 
 /** The emoji a popout is for. */

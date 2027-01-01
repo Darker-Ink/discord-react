@@ -102,6 +102,18 @@ export const createCommandReader = (stores: UsedStores, permissions: PermissionR
   return {
     getApplications,
 
+    /** Every command in a channel, with its app, also the ones that the user can't use. Load them first. */
+    getKnown: (channelId: string) => {
+      const channel = channels.getState().channels[channelId];
+      const source = channel && getChannelSource(channel, users);
+      const indexes = [getCommands({ type: 'user' })?.index, source && getCommands(source)?.index];
+
+      return {
+        commands: indexes.flatMap((index) => index?.commands ?? []),
+        applications: indexes.flatMap((index) => index?.applications ?? []).map(withBot),
+      };
+    },
+
     /** Whether the user has to add an app before they can use its commands. */
     isMissing: (channelId: string, { application_id: applicationId, integration_types: types }: Command) => {
       const { installed, own } = getApplications(channelId);

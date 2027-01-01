@@ -336,6 +336,8 @@ export const ChannelTextArea = ({
       setCommand: (command, section, initialValues) => {
         // It selects the first option, and a later focus would move that.
         editorRef.current?.focus();
+        // Takes the one that's there out of the text.
+        commandStore.setActiveCommand({ command: null });
         commandStore.setActiveCommand({ command, section, initialValues });
       },
     }),

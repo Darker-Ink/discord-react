@@ -6,6 +6,9 @@ export default defineMessages({
   APPLICATION_COMMAND_FILE_ATTACHMENT: 'Please attach a file',
   APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT: 'Drag and drop or click to upload file',
   APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES: 'Drag and drop or click to upload {types} file',
+  APPLICATION_COMMAND_MENTION_CONFIRM_BODY:
+    "Looks like you've already written something. Do you want to clear it and use a command?",
+  APPLICATION_COMMAND_MENTION_CONFIRM_HEADER: 'Clear message?',
   AUTOCOMPLETE_STICKERS_QUERY_MATCH: 'Similar to: {queryMatch}',
   COMMANDS_OPTIONAL_COUNT: '+{count} optional',
   COMMANDS_OPTIONAL_COUNT_REMAINING: '+{count} more',
@@ -29,6 +32,7 @@ export default defineMessages({
   COMMAND_VALIDATION_STRING_RANGE_ERROR: 'Enter between {minimum} and {maximum} characters.',
   COMMAND_VALIDATION_USER_ERROR: 'Not a valid user.',
   CONTENT_MATCHING: '{command} content matching **{query}**',
+  EXECUTED_COMMAND_POPOUT_ATTACHMENT_OPTION_VALUE: '[attachment]',
   FREQUENTLY_USED: 'Frequently Used',
   FREQUENTLY_USED_COMMANDS: 'Frequently Used Commands',
   MANAGE_SERVER_INTEGRATION: 'Manage Server Integration',

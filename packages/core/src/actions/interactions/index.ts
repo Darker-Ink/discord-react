@@ -3,7 +3,7 @@ import type { ActionContext } from '@core/actions/context';
 import { toSendError, type Uploader } from '@core/actions/uploads';
 import { Routes } from '@core/constants';
 import { createSnowflake } from '@core/lib';
-import type { Command, CommandValue, FormValue, Message, OutgoingFile } from '@core/types';
+import type { FormValue, Message, MessageReference, OutgoingFile, UsedCommand } from '@core/types';
 import { createUnarchiver } from '@core/actions/messages/unarchive';
 import type { InteractionSender } from './createInteractionSender';
 
@@ -16,17 +16,6 @@ export interface ComponentInteraction {
 
   /** What's picked in a select menu. */
   values?: string[];
-}
-
-/** The command that an app's message is the answer to, with what was filled in. */
-export interface UsedCommand {
-  id: string;
-  name: string;
-  name_localized?: string;
-  type: number;
-  version: string;
-  application_command?: Command;
-  options?: CommandValue[];
 }
 
 export const createInteractionActions = (context: ActionContext, sender: InteractionSender, uploader: Uploader) => {
@@ -121,9 +110,11 @@ export const createInteractionActions = (context: ActionContext, sender: Interac
 
     closeForm: () => dispatcher.dispatch('FORM_CLOSE'),
 
-    /** For using a command again. */
-    getUsedCommand: ({ channel_id: channelId, id }: Message) => {
-      return rest.get<UsedCommand>(Routes.messages.interactionData(channelId, id));
+    /** Puts the command that an app's message is the answer to in the message. */
+    loadUsedCommand: async ({ channel_id: channelId, id }: MessageReference) => {
+      const command = await rest.get<UsedCommand>(Routes.messages.interactionData(channelId, id));
+
+      dispatcher.dispatch('USED_COMMAND_LOADED', { channelId, messageId: id, command });
     },
   };
 };

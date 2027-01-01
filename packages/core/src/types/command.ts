@@ -78,6 +78,17 @@ export interface OutgoingCommand {
   targetId?: string;
 }
 
+/** The command that an app's message is the answer to, with what was filled in. */
+export interface UsedCommand {
+  id: string;
+  name: string;
+  name_localized?: string;
+  type: number;
+  version?: string;
+  application_command?: Command;
+  options?: CommandValue[];
+}
+
 /** A form that an app opened. */
 export interface InteractionForm {
   /** Of the interaction that opened it. */

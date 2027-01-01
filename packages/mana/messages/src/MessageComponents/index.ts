@@ -40,7 +40,9 @@ export {
   type MarkdownInteraction,
   type MarkdownPopoutTarget,
   type MessageActions,
+  type CommandMentionTarget,
   type EmojiPopoutTarget,
+  type UsedCommandPopoutTarget,
   type UserPopoutTarget,
 } from './MessageActions';
 export {

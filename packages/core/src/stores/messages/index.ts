@@ -231,6 +231,13 @@ export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStore
         }));
       },
 
+      USED_COMMAND_LOADED: (state, { channelId, messageId, command }) => {
+        return changeMessage(state, { channel_id: channelId, message_id: messageId }, (message) => ({
+          ...message,
+          usedCommand: command,
+        }));
+      },
+
       MESSAGE_BLOCKED: (state, { channelId, messageId, blocked }) => {
         return changeMessage(state, { channel_id: channelId, message_id: messageId }, (message) => {
           return setBlocked(message, blocked);

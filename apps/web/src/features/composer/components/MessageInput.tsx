@@ -1,4 +1,4 @@
-import { getMessageLimit, type Channel, type Sticker } from '@discord/core';
+import { getMessageLimit, type Channel, type Sticker, type UsedCommand } from '@discord/core';
 import {
   AccessibilityPreferencesContext,
   ApplicationCommandInputType,
@@ -9,7 +9,14 @@ import {
 } from 'discord-mana';
 import { useContext, useEffect, useMemo, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { AppLauncher } from '@/features/app-launcher';
-import { createCommandResolvers, runCommand, useCommandFinds, useCommands } from '@/features/commands';
+import {
+  createCommandResolvers,
+  recallCommand,
+  runCommand,
+  USED_COMMAND_FORMAT,
+  useCommandFinds,
+  useCommands,
+} from '@/features/commands';
 import { useAttachedSticker } from '@/features/composer/hooks/useAttachedSticker';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
@@ -253,6 +260,12 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   };
 
   const onPaste = ({ clipboardData }: ClipboardEvent) => {
+    const used = draft === '' && clipboardData.getData(USED_COMMAND_FORMAT);
+
+    if (used && recallCommand(id, JSON.parse(used) as UsedCommand)) {
+      return true;
+    }
+
     const files = [...clipboardData.files];
 
     if (files.length > 0 && canUpload) {

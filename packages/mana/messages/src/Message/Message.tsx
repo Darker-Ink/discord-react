@@ -56,7 +56,8 @@ import { useDisplayNameStylesEnabled } from '../DisplayNameStyles/DisplayNameSty
 import { useMessageDisplayCompact } from './messageDisplay';
 import { useMessageI18n } from './messageI18n';
 import { MessageTimestamp } from './MessageTimestamp';
-import { ExecutedCommand, RepliedMessage } from './RepliedMessage';
+import { ExecutedCommand } from './ExecutedCommand';
+import { RepliedMessage } from './RepliedMessage';
 import { ForwardedMessage, isForwardedMessage } from './ForwardedMessage';
 import { hasSystemMessageRenderer, SystemMessageContent } from '../SystemMessage/SystemMessageContent';
 import { MessageStickers } from './MessageStickers';

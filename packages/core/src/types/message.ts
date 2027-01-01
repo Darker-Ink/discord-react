@@ -5,6 +5,7 @@ import type {
   MessageActivityType,
   PollLayoutType,
 } from 'discord-api-types/v10';
+import type { UsedCommand } from './command';
 import type { Member } from './guild';
 import type { ServerHubNews } from './serverHub';
 import type { User } from './user';
@@ -158,6 +159,9 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
   upload?: { files: OutgoingFile[]; progress: number };
 
   blockedByAutomod?: BlockedByAutomod;
+
+  /** What the user filled in for the command that it's the answer to. Discord only tells it when it's asked. */
+  usedCommand?: UsedCommand;
 }
 
 /** Enough to say which message it is. */

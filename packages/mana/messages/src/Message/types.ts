@@ -146,6 +146,7 @@ export interface APIMessageInteraction {
   id: string;
   type: number;
   name: string;
+  name_localized?: string;
   user: APIUser;
   member?: APIResolvedMember;
 }

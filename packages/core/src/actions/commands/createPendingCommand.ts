@@ -32,5 +32,13 @@ export const createPendingCommand = (
       name: [command.name, ...getSubcommandPath(values)].join(' '),
       user: user as never,
     },
+    usedCommand: {
+      id: command.id,
+      name: command.name,
+      type: command.type,
+      version: command.version,
+      application_command: command,
+      options: values,
+    },
   };
 };
