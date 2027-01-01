@@ -28,6 +28,6 @@ export interface LayerPage {
 
 export interface LayerPageGroup {
   key: string;
-  label?: string;
+  label?: ReactNode;
   pages: LayerPage[];
 }

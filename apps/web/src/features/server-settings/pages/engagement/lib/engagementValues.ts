@@ -1,5 +1,5 @@
 import type { Guild, GuildWidget } from '@discord/core';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 
 /** What's sent together, also when only some of it changed. */
 const KEYS = [

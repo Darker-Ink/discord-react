@@ -1,5 +1,5 @@
 import type { APITemplate } from 'discord-api-types/v10';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 
 export interface TemplateValues {
   name: string;

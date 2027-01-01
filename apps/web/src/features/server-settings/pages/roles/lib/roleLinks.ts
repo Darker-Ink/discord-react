@@ -1,6 +1,6 @@
 import { isEqual, type RoleRequirement, type RoleRequirements } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 import { client } from '@/shared/lib/client';
 
 /** What the server has, by role id. Only of roles that were opened. */

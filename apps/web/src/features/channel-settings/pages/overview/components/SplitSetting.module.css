@@ -1,0 +1,23 @@
+/* A setting on the left, and what it looks like on the right. */
+.setting {
+  display: flex;
+  justify-content: space-between;
+}
+
+.buttons,
+.select {
+  flex: 1;
+  margin-inline-end: 16px;
+}
+
+.buttons {
+  max-width: 284px;
+}
+
+.select {
+  max-width: 312px;
+}
+
+.picture {
+  color: var(--interactive-text-default);
+}

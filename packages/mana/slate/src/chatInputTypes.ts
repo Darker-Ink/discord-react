@@ -1,3 +1,5 @@
+import type { EmojiIntention } from '@discord-mana/messages';
+
 // The client's chat input configurations: every rich text area in the app is the same editor with one of these.
 
 export const DraftType = {
@@ -36,7 +38,7 @@ export interface ChatInputType {
   disableAutoFocus?: boolean;
   drafts: { type: DraftType; commandType?: DraftType; autoSave?: boolean };
   emojis?: { button?: boolean };
-  expressionPicker?: { onlyEmojis?: boolean; emojiIntention?: string };
+  expressionPicker?: { onlyEmojis?: boolean; emojiIntention?: keyof typeof EmojiIntention };
   gifs?: { button?: boolean; allowSending?: boolean };
   gifts?: { button?: boolean };
   hideAccessoryBar?: boolean;

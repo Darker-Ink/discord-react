@@ -9,6 +9,7 @@ import {
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { openChannelSettings } from '@/features/channel-settings';
 import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
 import { openInvite } from '@/features/invites';
 import { openVoiceChat } from '@/features/voice';
@@ -155,7 +156,9 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {canManage && <MenuItem id="edit" label={intl.string(t.EDIT_CHANNEL)} />}
+        {canManage && (
+          <MenuItem id="edit" label={intl.string(t.EDIT_CHANNEL)} action={() => openChannelSettings(channel.id)} />
+        )}
 
         {canManage && (
           <MenuItem id="duplicate" label={intl.string(t.CLONE_CHANNEL)} action={() => openDuplicateChannel(channel)} />

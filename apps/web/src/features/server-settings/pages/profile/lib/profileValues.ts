@@ -1,6 +1,6 @@
 import type { GuildProfile, GuildProfileChanges, GuildTrait } from '@discord/core';
 import { getGuildProfileRecord } from 'discord-mana';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 
 const TRAIT_COUNT = 5;
 

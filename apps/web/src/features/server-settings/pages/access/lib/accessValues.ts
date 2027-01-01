@@ -12,7 +12,7 @@ import { intl, t } from '@discord/i18n';
 import { GuildNSFWLevel } from 'discord-api-types/v10';
 import { readRules, toRules, type Rule } from '@/features/guilds/components/RulesEditor';
 import type { TermsField, VerificationField } from '@/features/guilds/lib/verificationForm';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 
 export type JoinType = 'invite' | 'apply' | 'discoverable';
 

@@ -1,6 +1,6 @@
 import type { Integration, IntegrationChanges, WebhookChanges } from '@discord/core';
 import type { APIWebhook } from 'discord-api-types/v10';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 import type { Overrides } from './overrides';
 
 export type WebhookValues = Required<WebhookChanges>;

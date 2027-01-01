@@ -1,0 +1,23 @@
+.field {
+  background: var(--input-background-default);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.field.disabled {
+  border-radius: var(--radius-sm);
+}
+
+.text {
+  min-height: 200px;
+}
+
+.text.disabled {
+  opacity: 0.5;
+}
+
+.count {
+  bottom: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 12px;
+}

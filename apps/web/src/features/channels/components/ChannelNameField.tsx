@@ -1,12 +1,11 @@
 import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
-import { EmojiIntention, TextInput } from 'discord-mana';
+import { TextInput } from 'discord-mana';
+import { useChannelNameInput } from '@/features/channels/hooks/useChannelNameInput';
 import { getNewChannelIcon } from '@/features/channels/lib/channelTypes';
-import { EmojiButton } from '@/shared/components/EmojiButton';
-import { formatChannelName } from '@/shared/lib/channels';
-import styles from './ChannelNameField.module.css';
+import { NameEmojiButton } from './NameEmojiButton';
 
 const getPlaceholder = (type: ChannelType) => {
   switch (type) {
@@ -45,16 +44,8 @@ export const ChannelNameField = ({
   autoFocus = true,
   hideEmojiButton,
 }: ChannelNameFieldProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const caretRef = useRef<number>(null);
+  const { inputRef, onType, insertEmoji } = useChannelNameInput({ type, value, onChange });
   const isCategory = type === ChannelType.GuildCategory;
-
-  useLayoutEffect(() => {
-    if (caretRef.current !== null) {
-      inputRef.current?.setSelectionRange(caretRef.current, caretRef.current);
-      caretRef.current = null;
-    }
-  }, [value]);
 
   // Selected, so that the name of a duplicated channel is easy to replace.
   const focusName = useEffectEvent(() => {
@@ -66,20 +57,6 @@ export const ChannelNameField = ({
 
   useEffect(() => focusName(), []);
 
-  /** `caret` is where the caret is in what was typed. It moves when characters before it are taken out. */
-  const change = (typed: string, caret: number) => {
-    caretRef.current = formatChannelName(type, typed.slice(0, caret)).length;
-    onChange(formatChannelName(type, typed).slice(0, MaxLength.ChannelName));
-  };
-
-  const insertEmoji = (emoji: string) => {
-    const start = inputRef.current?.selectionStart ?? value.length;
-    const end = inputRef.current?.selectionEnd ?? value.length;
-
-    change(value.slice(0, start) + emoji + value.slice(end), start + emoji.length);
-    inputRef.current?.focus();
-  };
-
   return (
     <TextInput
       label={intl.string(isCategory ? t.CATEGORY_NAME : t.FORM_LABEL_CHANNEL_NAME)}
@@ -89,22 +66,9 @@ export const ChannelNameField = ({
       inputRef={inputRef}
       maxLength={MaxLength.ChannelName}
       value={value}
-      onChange={(typed) => change(typed, inputRef.current?.selectionStart ?? typed.length)}
+      onChange={onType}
       leading={isCategory ? undefined : getNewChannelIcon(type, isPrivate)}
-      trailing={
-        hideEmojiButton
-          ? undefined
-          : {
-              button: (
-                <EmojiButton
-                  className={styles.emojiButton}
-                  pickerIntention={EmojiIntention.NO_CUSTOM_EMOJI}
-                  showOnlyUnicode
-                  onSelect={({ name }) => insertEmoji(name)}
-                />
-              ),
-            }
-      }
+      trailing={hideEmojiButton ? undefined : { button: <NameEmojiButton onSelect={insertEmoji} /> }}
     />
   );
 };

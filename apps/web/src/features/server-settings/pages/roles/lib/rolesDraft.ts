@@ -1,5 +1,5 @@
 import { getSortedRoles, type Guild, type Role } from '@discord/core';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 import { roleLinksDraft } from './roleLinks';
 
 /** What can be changed of a role. A new icon is a data URI, the others are hashes. */

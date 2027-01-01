@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
 import type { ReactNode } from 'react';
+import { openChannelSettings } from '@/features/channel-settings';
 import { openInvite } from '@/features/invites';
 import { openVoiceChat } from '@/features/voice';
 import { RowAction } from '@/shared/components/RowAction';
@@ -26,7 +27,7 @@ interface ChannelActionsProps {
   info: ReactNode;
 }
 
-/** The buttons at the end of a channel. The one for the settings doesn't do anything yet. */
+/** The buttons at the end of a channel. */
 export const ChannelActions = ({
   channel,
   isSelected,
@@ -70,7 +71,12 @@ export const ChannelActions = ({
         )}
 
         {EDITING.some(can) && (
-          <RowAction className={styles.action} icon={SettingsIcon} label={intl.string(t.EDIT_CHANNEL)} />
+          <RowAction
+            className={styles.action}
+            icon={SettingsIcon}
+            label={intl.string(t.EDIT_CHANNEL)}
+            onClick={() => openChannelSettings(channel.id)}
+          />
         )}
       </div>
 

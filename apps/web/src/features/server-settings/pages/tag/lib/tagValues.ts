@@ -1,6 +1,6 @@
 import type { GuildProfile } from '@discord/core';
 import { GUILD_TAG_BADGE_ORDER, type GuildTagBadgePreset } from 'discord-mana';
-import { createDraft } from '@/features/server-settings/lib/draft';
+import { createDraft } from '@/shared/lib/draft';
 
 export interface TagValues {
   /** Null while the server has none. */

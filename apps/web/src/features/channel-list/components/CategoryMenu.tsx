@@ -7,6 +7,7 @@ import {
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
+import { openChannelSettings } from '@/features/channel-settings';
 import { moveChannel, openDeleteChannel } from '@/features/channels';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
@@ -24,7 +25,7 @@ interface CategoryMenuProps {
   onClose: () => void;
 }
 
-/** What the user can do with a category. There are no settings to edit yet. */
+/** What the user can do with a category. */
 export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) => {
   const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
@@ -106,7 +107,9 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
       </MenuGroup>
 
       <MenuGroup>
-        {canManage && <MenuItem id="edit" label={intl.string(t.EDIT_CATEGORY)} />}
+        {canManage && (
+          <MenuItem id="edit" label={intl.string(t.EDIT_CATEGORY)} action={() => openChannelSettings(category.id)} />
+        )}
 
         {canManage && (
           <MenuItem

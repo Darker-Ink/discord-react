@@ -36,6 +36,12 @@ export const DEFAULT_CHAT_INPUT_I18N = {
   ATTACHMENT_UTILITIES_REMOVE: 'Remove Attachment',
   IMAGE_ALT: 'Alt',
   SPOILER: 'Spoiler',
+  MARKDOWN_BOLD: 'Bold',
+  MARKDOWN_ITALIC: 'Italic',
+  MARKDOWN_UNDERLINE: 'Underline',
+  MARKDOWN_STRIKETHROUGH: 'Strikethrough',
+  MARKDOWN_INLINE_CODE: 'Code',
+  QUOTE: 'Quote',
   OPEN_MEDIA_VIEWER_A11Y_TEXT: (filename: string) => `Open expanded image view for ${filename}`,
   OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT: (filename: string, alt: string) =>
     `Open expanded image view for ${filename} with description ${alt}`,

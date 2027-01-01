@@ -15,7 +15,13 @@ import clsx from 'clsx';
 import type { Descendant } from 'slate';
 import { FocusRing, useResizeObserver } from '@discord-mana/components';
 import type { MarkdownRules } from '@discord-mana/markdown/internal';
-import { ChatInputLayouts, ChatInputTypes, type ChatInputType, type ChatInputTypeName } from '../../chatInputTypes';
+import {
+  ChatInputLayouts,
+  ChatInputToolbarTypes,
+  ChatInputTypes,
+  type ChatInputType,
+  type ChatInputTypeName,
+} from '../../chatInputTypes';
 import {
   EmojiIntention,
   EmojiPicker,
@@ -55,6 +61,7 @@ import {
   type RenderPicker,
 } from './ChannelTextAreaButtons';
 import { ChannelAttachmentArea } from './ChannelAttachmentArea';
+import { StaticToolbar } from './StaticToolbar';
 import { CharacterCount, getCharacterCountVisibility, NON_PREMIUM_MAX_MESSAGE_LENGTH } from './CharacterCount';
 import styles from './ChannelTextArea.module.css';
 import './chatInputVariables.css';
@@ -460,6 +467,15 @@ export const ChannelTextArea = ({
     ) : null;
   const hasStackedBars = (commandBar != null || attachedBar != null) && !inline && !flush;
   const hasFloatingBar = !(inline || flush || guildId == null || type !== ChatInputTypes.NORMAL);
+  const insertEmoji: EmojiPickerProps['onSelectEmoji'] = ({ emoji, willClose }) =>
+    editorRef.current?.insertEmoji({
+      // With Shift held the picker stays, and the next emoji goes right beside this one.
+      addSpace: willClose,
+      emoji:
+        emoji.id != null
+          ? { id: emoji.id, name: emoji.name, animated: emoji.animated }
+          : { name: emoji.names?.[0] ?? emoji.name, surrogates: emoji.name },
+    });
   const buttons =
     renderButtons != null ? (
       renderButtons()
@@ -490,16 +506,7 @@ export const ChannelTextArea = ({
             // DMs have no server to add one to.
             showAddEmojiButton={guildId != null}
             closePopout={closePicker}
-            onSelectEmoji={({ emoji, willClose }) =>
-              editorRef.current?.insertEmoji({
-                // With Shift held the picker stays, and the next emoji goes right beside this one.
-                addSpace: willClose,
-                emoji:
-                  emoji.id != null
-                    ? { id: emoji.id, name: emoji.name, animated: emoji.animated }
-                    : { name: emoji.names?.[0] ?? emoji.name, surrogates: emoji.name },
-              })
-            }
+            onSelectEmoji={insertEmoji}
           />
         )}
       />
@@ -513,6 +520,22 @@ export const ChannelTextArea = ({
   return (
     <EditorResolversContext.Provider value={context}>
       <MessageResolversContext.Provider value={context.resolvers}>
+        {type.toolbarType === ChatInputToolbarTypes.STATIC && !disabled && (
+          <StaticToolbar
+            type={type}
+            getEditor={() => editorRef.current?.getSlateEditor() ?? null}
+            renderEmojiPicker={(closePopout) => (
+              <EmojiPicker
+                {...emojiPickerProps}
+                persistSearch
+                pickerIntention={EmojiIntention[type.expressionPicker?.emojiIntention ?? 'COMMUNITY_CONTENT']}
+                guildId={guildId}
+                closePopout={closePopout}
+                onSelectEmoji={insertEmoji}
+              />
+            )}
+          />
+        )}
         <div
           ref={containerRef}
           className={clsx(className, styles.channelTextArea, {

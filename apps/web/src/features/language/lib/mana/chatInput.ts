@@ -35,6 +35,12 @@ export const createChatInputText = (): ChatInputI18n => ({
   ATTACHMENT_UTILITIES_REMOVE: intl.string(t.ATTACHMENT_UTILITIES_REMOVE),
   IMAGE_ALT: intl.string(t.IMAGE_ALT),
   SPOILER: intl.string(t.SPOILER),
+  MARKDOWN_BOLD: intl.string(t.MARKDOWN_BOLD),
+  MARKDOWN_ITALIC: intl.string(t.MARKDOWN_ITALIC),
+  MARKDOWN_UNDERLINE: intl.string(t.MARKDOWN_UNDERLINE),
+  MARKDOWN_STRIKETHROUGH: intl.string(t.MARKDOWN_STRIKETHROUGH),
+  MARKDOWN_INLINE_CODE: intl.string(t.MARKDOWN_INLINE_CODE),
+  QUOTE: intl.string(t.QUOTE),
   OPEN_MEDIA_VIEWER_A11Y_TEXT: (filename) => intl.formatToPlainString(t.OPEN_MEDIA_VIEWER_A11Y_TEXT, { filename }),
 
   OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT: (filename, alt) =>

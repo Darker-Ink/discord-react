@@ -1,0 +1,14 @@
+.title {
+  display: flex;
+  align-items: baseline;
+}
+
+.icon {
+  flex-shrink: 0;
+  align-self: center;
+  margin-inline-end: var(--space-4);
+}
+
+.parent {
+  margin-inline-start: 4px;
+}

@@ -1,0 +1,8 @@
+{
+  "FORM_HELP_FORUM_TAGS": "Help people organise their posts into subcategories by creating a tag.",
+  "FORM_HELP_NSFW": "Users will need to confirm that they are of over the legal age to view the content in this channel.\nAge-restricted channels are exempt from the explicit content filter.",
+  "FORUM_CHANNEL_SETTINGS_DEFAULT_LAYOUT": "Default layout",
+  "FORUM_CHANNEL_SETTINGS_LIST_VIEW": "List view",
+  "MEDIA_CHANNEL_HIDE_MEDIA_DOWNLOAD_OPTIONS_TOGGLE_DESCRIPTION": "Allows members to save, copy and share media attachments uploaded to this channel. However, files that cannot be embedded can still be downloaded.",
+  "SPOILER_CHANNEL_DESCRIPTION": "Mark this channel as containing spoilers, so that plot twists, heavy topics or other sensitive discussions are hidden until users choose to view."
+}

@@ -1,13 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import type { APIGuildForumDefaultReactionEmoji } from 'discord-api-types/v10';
-import {
-  Button,
-  ButtonGroup,
-  EmojiIntention,
-  type EmojiPickerSelectedEmoji,
-  type ModalRenderProps,
-} from 'discord-mana';
+import { Button, ButtonGroup, EmojiIntention, type ModalRenderProps } from 'discord-mana';
+import { toReactionEmoji } from '@/features/channels/lib/reactionEmoji';
 import { FormModal } from '@/features/modals';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import { client } from '@/shared/lib/client';
@@ -26,10 +21,6 @@ export const DefaultReactionModal = ({ channel, ...props }: DefaultReactionModal
   const [emoji, setEmoji] = useState(saved);
   const emojiPicker = useEmojiPicker(useChannel(channel.id));
   const buttonRef = useRef<HTMLButtonElement>(null);
-
-  const select = ({ id, name }: EmojiPickerSelectedEmoji) => {
-    setEmoji(id ? { emoji_id: id, emoji_name: null } : { emoji_id: null, emoji_name: name });
-  };
 
   /** Discord closes the modal either way and says nothing when it fails. */
   const save = () => client.channels.update(channel.id, { default_reaction_emoji: emoji }).catch(() => undefined);
@@ -54,7 +45,7 @@ export const DefaultReactionModal = ({ channel, ...props }: DefaultReactionModal
           pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
           guildId={channel.guild_id}
           {...emojiPicker}
-          onSelect={select}
+          onSelect={(picked) => setEmoji(toReactionEmoji(picked))}
         >
           {(trigger) => (
             <Button

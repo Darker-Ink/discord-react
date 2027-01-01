@@ -983,6 +983,9 @@ export const PROVISIONAL_ACCOUNT_FLAG = 1 << 23;
 /** The flag of a private channel that's not in the list, like the ones of games. */
 export const UNLISTED_CHANNEL_FLAG = 1 << 26;
 
+/** In seconds. */
+export const MAX_SLOWMODE = 21_600;
+
 /** A flag that `ChannelFlags` doesn't have: everything in the channel is a spoiler. */
 export const SPOILER_CHANNEL_FLAG = 1 << 21;
 
@@ -1165,6 +1168,9 @@ export const SOURCE_HEIGHT = 0;
 /** What a screen can be shared in, when the user chooses. */
 export const STREAM_HEIGHTS = [480, 720, 1080, 1440, SOURCE_HEIGHT] as const;
 export const STREAM_FRAME_RATES = [15, 30, 60] as const;
+
+/** The lowest bitrate of a voice channel, in bits per second. */
+export const MIN_BITRATE = 8000;
 
 /** `video_quality_mode` of a voice channel. */
 export const VideoQuality = {
@@ -1410,6 +1416,11 @@ export const MaxLength = {
 
   /** For channels, threads and groups. */
   ChannelName: 100,
+
+  ChannelTopic: 1024,
+
+  /** What people read before they post in a forum. */
+  PostGuidelines: 4096,
 
   ForumTag: 20,
   VoiceStatus: 500,

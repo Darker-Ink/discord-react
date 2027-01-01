@@ -8,6 +8,7 @@ import {
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuItem, MenuRadioItem } from 'discord-mana';
+import { openChannelSettings } from '@/features/channel-settings';
 import { channelModals } from '@/features/channels/modals';
 import { joinThread, reopenThread } from '@/features/threads/lib/threadActions';
 import { useCanSend } from '@/shared/hooks/useCanSend';
@@ -145,7 +146,7 @@ export const useThreadItems = (thread: Channel) => {
       />
     ),
 
-    edit: canEdit && <MenuItem id="edit" label={intl.string(labels.edit)} />,
+    edit: canEdit && <MenuItem id="edit" label={intl.string(labels.edit)} action={() => openChannelSettings(id)} />,
     copyLink: renderCopyItem(intl.string(t.COPY_LINK), getChannelLink(guildId, id)),
 
     remove: isModerator && (
