@@ -38,6 +38,11 @@
   position: relative;
 }
 
-.join {
+.buttons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-end;
   margin-top: 24px;
 }

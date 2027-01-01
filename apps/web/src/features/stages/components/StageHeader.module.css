@@ -1,0 +1,55 @@
+.header {
+  padding-inline-end: var(--space-md);
+}
+
+.header .toolbar {
+  gap: var(--space-md);
+}
+
+.header .icon {
+  margin-inline-start: 0;
+  color: var(--text-muted);
+}
+
+.header .name {
+  color: var(--text-strong);
+}
+
+.header .title {
+  margin-inline-end: 0;
+}
+
+.header .divider {
+  margin-inline: 16px;
+  background: var(--primary-560);
+}
+
+.counts {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.count {
+  margin-inline: 4px 8px;
+}
+
+.requests {
+  position: relative;
+  display: flex;
+}
+
+.badge {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--background-feedback-notification);
+  color: var(--white);
+  text-align: center;
+}

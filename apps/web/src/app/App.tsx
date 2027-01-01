@@ -13,6 +13,7 @@ import { FloatingCall, SoundGate } from '@/features/call';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { LayerHost } from '@/features/settings';
+import { StageHost } from '@/features/stages';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import {
   AUTHORIZE_LOCATION_PATH,
@@ -59,6 +60,7 @@ const LoggedInScreens = () => {
       {isReady && <RequiredActionHost />}
       {isReady && <FloatingCall />}
       {isReady && <SoundGate />}
+      {isReady && <StageHost />}
       {isReady && <IncomingCalls />}
       <LoadingScreen />
     </>

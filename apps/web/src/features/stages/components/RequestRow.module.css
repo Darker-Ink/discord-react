@@ -1,0 +1,38 @@
+.row {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-top: 16px;
+}
+
+.person {
+  display: flex;
+  flex-shrink: 1;
+  align-items: center;
+  overflow: hidden;
+  margin-inline-end: auto;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-width: 1px;
+  margin-inline: 16px 8px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answers {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}

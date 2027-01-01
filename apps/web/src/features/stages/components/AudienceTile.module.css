@@ -1,0 +1,73 @@
+/* There can be thousands, so the ones outside of the screen aren't drawn. */
+.tile {
+  box-sizing: border-box;
+  width: 102px;
+  height: 98px;
+  margin-inline: auto;
+  border-radius: 8px;
+  text-align: center;
+  content-visibility: auto;
+  contain-intrinsic-size: 102px 98px;
+}
+
+.tile:hover {
+  background: var(--background-base-lowest);
+}
+
+.face {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin: 8px auto;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.faded {
+  opacity: 0.5;
+}
+
+.hand {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  box-sizing: content-box;
+  padding: 2px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  background: var(--text-strong);
+  background-clip: padding-box;
+  color: var(--black);
+}
+
+.invited {
+  background-color: var(--green-360);
+  color: var(--text-strong);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem {
+  flex-shrink: 0;
+  margin-inline-end: 2px;
+}
+
+.boost {
+  flex-shrink: 0;
+  margin-inline-start: 4px;
+}

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { CallScreen } from '@/features/call';
 import { ChatView } from '@/features/chat';
+import { StageScreen } from '@/features/stages';
 import { showThreadPanel } from '@/features/threads';
 import { FriendsScreen } from '@/features/friends';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
@@ -63,6 +64,10 @@ export const ChannelScreen = () => {
 
   if (isOpen && channel.type === ChannelType.GuildVoice) {
     return <CallScreen key={channel.id} channel={channel} messageId={messageId} />;
+  }
+
+  if (isOpen && channel.type === ChannelType.GuildStageVoice) {
+    return <StageScreen key={channel.id} channel={channel} messageId={messageId} />;
   }
 
   if (isOpen) {

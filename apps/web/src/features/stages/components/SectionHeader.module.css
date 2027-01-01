@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-strong);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-inline-end: 16px;
+}
+
+.label {
+  margin-inline-end: 12px;
+}
+
+.arrow {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.flipped {
+  transform: rotate(180deg);
+}

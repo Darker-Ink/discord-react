@@ -1,0 +1,18 @@
+.faces {
+  display: flex;
+  align-items: center;
+  margin-inline-end: 8px;
+}
+
+.face:not(:last-child) {
+  margin-inline-end: -4px;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: var(--background-surface-high);
+}

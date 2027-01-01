@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';
+import { startStage } from '@/features/stages/lib/stageActions';
 import { STAGE_ARTWORK } from '@/shared/lib/artwork';
 import { client } from '@/shared/lib/client';
 
@@ -36,7 +37,7 @@ export const StageTopicModal = ({
   const form = useSubmit(
     () =>
       isNew
-        ? client.stages.start(channelId, { topic, notifyEveryone: canNotify && isNotifying })
+        ? startStage(channelId, topic, canNotify && isNotifying)
         : client.stages.update(channelId, topic),
     props.onClose,
   );
