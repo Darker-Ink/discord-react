@@ -14,7 +14,6 @@ export const TitleBarButtons = () => {
   return (
     <div className={styles.buttons}>
       <InboxButton />
-
       {hasHelpButton && <TitleBarButton icon={CircleQuestionIcon} label={intl.string(t.HELP)} onClick={openHelp} />}
     </div>
   );

@@ -49,6 +49,8 @@
 .subtitle {
   flex-basis: 100%;
   min-width: 0;
+  position: relative;
+  top: calc(var(--space-xs) - 8px);
   height: 16px;
   padding-inline: calc(20px + 2 * var(--space-xs)) var(--space-xs);
 }
