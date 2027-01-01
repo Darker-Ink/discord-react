@@ -1,11 +1,11 @@
-import type { Channel, Command, CommandValue } from '@discord/core';
+import type { Channel, Command, CommandValue, OutgoingFile } from '@discord/core';
 import type { ApplicationCommand } from 'discord-mana';
 import { askToAddApp } from '@/features/apps';
 import { client } from '@/shared/lib/client';
 
 interface SendOptions {
   values?: CommandValue[];
-  files?: File[];
+  files?: OutgoingFile[];
 
   /** The message or user that it's about. */
   targetId?: string;
@@ -32,7 +32,7 @@ export const sendCommand = async (
     command,
     values,
     targetId,
-    files: files?.map((file) => ({ file })),
+    files,
   });
 
   return true;

@@ -1,6 +1,7 @@
 import type { BuiltInName, BuiltInValues, Channel, CommandValue, OutgoingMessage } from '@discord/core';
 import { ApplicationCommandInputType, type SubmitCommand } from 'discord-mana';
 import { client } from '@/shared/lib/client';
+import { getOptionUploadsId } from './uploadOptionFile';
 import { runBuiltIn } from './runBuiltIn';
 import { sendCommand } from './sendCommand';
 
@@ -17,9 +18,11 @@ export const runCommand = (channel: Channel, submitted: SubmitCommand): Outgoing
     return runBuiltIn(channel, command.untranslatedName as BuiltInName, values);
   }
 
+  client.uploads.take(getOptionUploadsId(channel.id));
+
   void sendCommand(channel, command, {
     values: options as unknown as CommandValue[],
-    files: attachments.map(({ file }) => file),
+    files: attachments.map(({ file, uploadId }) => ({ file, uploadId })),
   });
 
   return undefined;

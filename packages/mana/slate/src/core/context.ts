@@ -74,6 +74,8 @@ export interface EditorResolvers extends MessageResolvers {
   searchOptionUsers?: (query: string) => APIResolvedUser[];
   searchOptionRoles?: (query: string) => APIResolvedRole[];
   searchOptionChannels?: (query: string, channelTypes?: number[]) => APIResolvedChannel[];
+  /** Starts with a file before the command is sent. `cancel` is called when it's taken out again. */
+  uploadOptionFile?: (file: File) => { id: string; cancel: () => void } | null | undefined;
   /** The icon next to a channel, like one with a lock. */
   getChannelIcon?: (channel: APIResolvedChannel) => ComponentType<{ className?: string }> | null | undefined;
   /** An application's icon in the picker (the client uses its bot's avatar first). */

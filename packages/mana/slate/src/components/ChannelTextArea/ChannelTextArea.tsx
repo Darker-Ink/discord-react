@@ -90,6 +90,8 @@ export interface SubmitCommandAttachment {
   optionName: string;
   file: File;
   filename: string;
+  /** What `uploadOptionFile` gave back for it. */
+  uploadId?: string;
 }
 
 /** The slash command being sent, with what was typed into its options. */
@@ -429,6 +431,7 @@ export const ChannelTextArea = ({
         let submitCommand: SubmitCommand | null = null;
         if (command != null) {
           const attachments: SubmitCommandAttachment[] = [];
+          const uploadIds = commandStore.takeStartedUploads();
           for (const option of command.options ?? []) {
             const upload =
               option.type === ApplicationCommandOptionType.ATTACHMENT && values != null && option.name in values
@@ -440,6 +443,7 @@ export const ChannelTextArea = ({
                 optionName: option.name,
                 file: upload.file,
                 filename: upload.filename,
+                uploadId: uploadIds.get(option.name),
               });
           }
           submitCommand = {

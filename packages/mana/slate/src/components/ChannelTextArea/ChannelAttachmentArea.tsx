@@ -26,6 +26,7 @@ import { CHAT_INPUT_UPLOAD_FILE } from '@discord-mana/icons/artwork';
 import { ApplicationCommandOptionType, type ApplicationCommandOption } from '../../core/applicationCommands';
 import type { ApplicationCommandStore } from '../../core/applicationCommandStore';
 import { formatFileTypes, getAllowedExtensions, matchesExtensions } from '../../core/uploads';
+import { useEditorContext } from '../../core/context';
 import { useCommandsI18n, type CommandsI18n } from '../../i18n/commandsI18n';
 import { ChannelAttachmentUpload, UploadItem } from './ChannelAttachmentUpload';
 import styles from './ChannelAttachmentArea.module.css';
@@ -99,6 +100,7 @@ const CommandOptionUpload = ({
   option: ApplicationCommandOption;
 }) => {
   const text = useCommandsI18n();
+  const { resolvers } = useEditorContext();
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRef = useRef<HTMLLIElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -112,9 +114,9 @@ const CommandOptionUpload = ({
         showInvalidFileTypeAlert(typesText ?? '', text);
         return;
       }
-      store.setUpload(option.name, file);
+      store.setUpload(option.name, file, resolvers.uploadOptionFile?.(file));
     },
-    [extensions, option.name, store, text, typesText],
+    [extensions, option.name, resolvers, store, text, typesText],
   );
 
   useEffect(() => {

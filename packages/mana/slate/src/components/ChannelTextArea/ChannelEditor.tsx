@@ -287,6 +287,12 @@ export const ChannelEditor = ({
     });
   }, [commandStore, editor]);
 
+  // A command can be typed or pasted in full before the commands are there.
+  const knownCommands = context.applicationCommands?.commands;
+  useEffect(() => {
+    if (knownCommands?.length) editor.onChange();
+  }, [editor, knownCommands]);
+
   useEffect(() => {
     if (editor.previewMarkdown !== previewMarkdown) {
       editor.previewMarkdown = previewMarkdown;

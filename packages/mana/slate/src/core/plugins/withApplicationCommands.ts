@@ -352,7 +352,8 @@ const findTypedCommand = (editor: Editor, text: string) => {
   );
   if (matches.length === 1 && matches[0].displayName === name) {
     const command = matches[0];
-    return { command, section: descriptors.find((section) => section.id === command.applicationId) ?? null };
+    // The client's own commands only have an icon when they're picked from the list.
+    return { command, section: descriptors.find(({ application }) => application?.id === command.applicationId) ?? null };
   }
   return null;
 };

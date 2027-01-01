@@ -28,6 +28,12 @@ export interface ApplicationCommandState {
   initialValues: Record<string, { value: string | number | boolean }>;
 }
 
+/** A file that's on its way to the server while the rest of the command is filled in. */
+export interface StartedUpload {
+  id: string;
+  cancel: () => void;
+}
+
 export type ApplicationCommandOptionStateChange = Partial<ApplicationCommandOptionState>;
 
 const initialState = (): ApplicationCommandState => ({
@@ -43,11 +49,19 @@ export const createApplicationCommandStore = () => {
   let state = initialState();
   const suggestions = createCommandSuggestions();
   let uploads = new Map<string, CommandOptionUpload>();
+  const started = new Map<string, StartedUpload>();
   let version = 0;
   const listeners = new Set<() => void>();
   const emit = () => {
     version++;
     for (const listener of [...listeners]) listener();
+  };
+
+  const cancelUploads = (optionNames = [...started.keys()]) => {
+    for (const name of optionNames) {
+      started.get(name)?.cancel();
+      started.delete(name);
+    }
   };
 
   const setActiveCommand = ({
@@ -73,6 +87,7 @@ export const createApplicationCommandStore = () => {
       optionStates,
     };
     suggestions.clear();
+    cancelUploads();
     uploads = new Map();
     emit();
   };
@@ -154,25 +169,36 @@ export const createApplicationCommandStore = () => {
     hasAutocompleteFailed: suggestions.hasFailed,
     getUpload: (optionName: string): CommandOptionUpload | undefined => uploads.get(optionName),
     /** Puts a file in the option (in place of one it had). */
-    setUpload: (optionName: string, file: File) => {
+    setUpload: (optionName: string, file: File, start?: StartedUpload | null) => {
+      cancelUploads([optionName]);
+      if (start != null) started.set(optionName, start);
       uploads = new Map(uploads).set(optionName, createCommandOptionUpload(optionName, file));
       emit();
     },
     removeUpload: (optionName: string) => {
       if (!uploads.has(optionName)) return;
+      cancelUploads([optionName]);
       uploads = new Map(uploads);
       uploads.delete(optionName);
       emit();
     },
     clearUploads: () => {
       if (uploads.size === 0) return;
+      cancelUploads();
       uploads = new Map();
       emit();
     },
     getUploads: () => uploads,
+    /** The ids of the files by option. They go with the command now, so nothing stops them anymore. */
+    takeStartedUploads: () => {
+      const ids = new Map([...started].map(([name, { id }]) => [name, id]));
+      started.clear();
+      return ids;
+    },
     reset: () => {
       state = initialState();
       suggestions.clear();
+      cancelUploads();
       uploads = new Map();
       emit();
     },
