@@ -71,7 +71,7 @@ const renderAccessories = (message: Message) => {
 
 /** One message in the list, with everything that can be done with it. */
 export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowProps) => {
-  const { guildId, viewer, channelAbilities, jumpTo } = useMessageContext();
+  const { guildId, viewer, channelAbilities, isPage, jumpTo } = useMessageContext();
   const { id, channel_id: channelId, sendState, message_reference: reference } = message;
 
   const shown = useShownMessage(message, guildId);
@@ -139,6 +139,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           renderMarkdown={renderMessageMarkdown}
           renderEmbedMarkdown={renderEmbedMarkdown}
           isGroupStart={isGroupStart}
+          contentOnly={isPage}
           mentioned={isMentioned(message, viewer)}
           sendState={sendState}
           interactionError={message.sendError && describeCommandError(message.sendError)}

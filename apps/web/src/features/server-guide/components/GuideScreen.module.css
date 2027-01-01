@@ -4,8 +4,12 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border-block-start: 1px solid var(--app-frame-border);
   background: var(--background-gradient-chat, var(--background-base-lower));
+}
+
+/* Its height has the line in it. */
+.header {
+  border-block-start: 1px solid var(--app-frame-border);
 }
 
 /* A resource is open next to it. */

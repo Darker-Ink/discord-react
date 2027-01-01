@@ -23,6 +23,16 @@
   margin-block-end: 8px;
 }
 
+/* What was written for the guide is as big as messages. */
+.description {
+  font-size: 1rem;
+  line-height: 1.375;
+}
+
+.description strong {
+  font-weight: var(--font-weight-bold);
+}
+
 .image {
   flex: none;
   margin-inline-start: 12px;

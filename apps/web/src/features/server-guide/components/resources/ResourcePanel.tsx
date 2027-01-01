@@ -41,7 +41,7 @@ export const ResourcePanel = ({ guildId }: { guildId: string }) => {
           </HeaderBar.Title>
         </HeaderBar>
 
-        <Conversation key={channel.id} channel={channel} messageId={channel.id} isInPanel />
+        <Conversation key={channel.id} channel={channel} messageId={channel.id} isPage />
       </section>
     </ThreadPanelFrame>
   );

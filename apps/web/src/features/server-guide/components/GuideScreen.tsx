@@ -45,8 +45,8 @@ const Guide = ({ guild, isNew }: { guild: Guild; isNew: boolean }) => {
   return (
     <>
       <main className={clsx(styles.screen, hasPanel && styles.withPanel)} aria-label={title}>
-        <HeaderBar>
-          <HeaderBar.ChannelIcon icon={SignPostIcon} aria-hidden />
+        <HeaderBar className={styles.header}>
+          <HeaderBar.Icon icon={SignPostIcon} aria-hidden />
 
           <HeaderBar.Title>
             <HiddenVisually>{guild.name}</HiddenVisually>

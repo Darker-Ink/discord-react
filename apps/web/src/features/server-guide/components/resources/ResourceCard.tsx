@@ -25,7 +25,12 @@ export const ResourceCard = ({ resource, guildId }: ResourceCardProps) => {
 
         {description && (
           <ResolversProvider resolvers={resolvers}>
-            <Text variant="body-sm/normal" color="text-default" lineClamp={3}>
+            <Text
+              className={resource.description ? styles.description : undefined}
+              variant="body-sm/normal"
+              color="text-default"
+              lineClamp={3}
+            >
               <Markdown content={description} context={{ channelId: resource.channel_id }} />
             </Text>
           </ResolversProvider>

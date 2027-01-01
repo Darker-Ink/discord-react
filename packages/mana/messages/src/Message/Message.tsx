@@ -154,6 +154,8 @@ export interface MessageProps {
   sendState?: 'sending' | 'failed';
   /** What went wrong with an app's command, in place of "This interaction failed". */
   interactionError?: string;
+  /** Leaves out who wrote it and when, for a channel that's shown as a page. */
+  contentOnly?: boolean;
   /** Starts a group (avatar and header); set false for follow-up messages from the same author. */
   isGroupStart?: boolean;
   /** Disables buttons and selects, as in message previews. */
@@ -351,6 +353,7 @@ const MessageBody = ({
   areReactionsReadOnly,
   addReactionButton,
   isGroupStart = true,
+  contentOnly = false,
   shouldDisableInteractiveComponents,
   now,
   className,
@@ -438,7 +441,7 @@ const MessageBody = ({
             [styles.isSending]: isSendingCommand,
             [listItemStyles.automodMessage]: automodNotice != null,
             [listItemStyles.systemMessage]: system,
-            [listItemStyles.groupStart]: isGroupStart || isReply,
+            [listItemStyles.groupStart]: !contentOnly && (isGroupStart || isReply),
             [listItemStyles.selected]: isSelected,
             [listItemStyles.replying]: replying,
           },
@@ -448,6 +451,7 @@ const MessageBody = ({
             [styles.wrapper]: true,
             [styles.compact]: compact,
             [styles.cozy]: !compact,
+            [styles.contentOnly]: contentOnly,
             // An editor in place of the content has popups that would be cut off.
             [styles.zalgo]: children == null,
             [styles.hasThread]: thread != null,
@@ -466,7 +470,7 @@ const MessageBody = ({
         onMouseEnter={() => setAnimate(true)}
         onMouseLeave={() => setAnimate(false)}
       >
-        {isReply && message.message_reference != null ? (
+        {!contentOnly && isReply && message.message_reference != null ? (
           <RepliedMessage
             message={message}
             referencedMessage={message.referenced_message}
@@ -476,7 +480,7 @@ const MessageBody = ({
         ) : null}
         <ExecutedCommand message={message} compact={compact} />
         <div className={styles.contents}>
-          {system ? null : isGroupStart || isReply || compact ? (
+          {system || contentOnly ? null : isGroupStart || isReply || compact ? (
             <MessageHeader
               message={message}
               author={author}

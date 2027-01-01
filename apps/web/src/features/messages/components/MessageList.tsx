@@ -27,9 +27,16 @@ interface MessageListProps {
 
   /** Scrolls to this message. */
   messageId: string | null;
+
+  /** Shows only what's written, like a page. */
+  isPage?: boolean;
 }
 
-const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: string | null }) => {
+interface ChannelMessagesProps extends Omit<MessageListProps, 'channelId'> {
+  channel: Channel;
+}
+
+const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessagesProps) => {
   const { id: channelId } = channel;
   const guildId = channel.guild_id ?? null;
   const userId = useCurrentUser()?.id ?? '';
@@ -72,9 +79,10 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
       guildId,
       viewer: { userId, member, ...getIgnoredMentions(settings) },
       channelAbilities,
+      isPage,
       jumpTo,
     }),
-    [guildId, userId, member, settings, channelAbilities, jumpTo],
+    [guildId, userId, member, settings, channelAbilities, isPage, jumpTo],
   );
 
   return (
@@ -107,6 +115,7 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
               history={history}
               label={intl.formatToPlainString(t.CHANNEL_MESSAGES_A11Y_LABEL, { channelName: name })}
               isAtEnd={isAtEnd}
+              isPage={isPage}
               attach={attach}
               onScroll={onScroll}
             >
@@ -120,8 +129,8 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
 };
 
 /** The messages of a channel, between its header and the input. */
-export const MessageList = ({ channelId, messageId }: MessageListProps) => {
+export const MessageList = ({ channelId, ...props }: MessageListProps) => {
   const channel = useChannel(channelId);
 
-  return channel && <ChannelMessages channel={channel} messageId={messageId} />;
+  return channel && <ChannelMessages channel={channel} {...props} />;
 };

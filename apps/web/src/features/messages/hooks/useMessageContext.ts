@@ -8,6 +8,9 @@ export interface MessageContextValue {
   viewer: Viewer;
   channelAbilities: ChannelAbilities;
 
+  /** The channel is shown as a page, without who wrote it. */
+  isPage: boolean;
+
   /** Scrolls to a message in this channel. `returnId` is the message to offer to go back to. */
   jumpTo: (messageId: string, options?: { returnId?: string }) => void;
 }

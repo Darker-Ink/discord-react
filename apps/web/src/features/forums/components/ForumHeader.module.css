@@ -2,6 +2,19 @@
   padding-bottom: var(--space-16);
 }
 
+/* It slides in over the bar. */
+.task {
+  position: relative;
+  top: var(--space-md);
+  margin-block-end: var(--space-xs);
+  border-radius: var(--radius-sm);
+}
+
+.inGallery {
+  top: 0;
+  margin-block-end: var(--space-sm);
+}
+
 .bar,
 .status {
   border: 1px solid var(--input-border-default);

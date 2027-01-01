@@ -25,6 +25,7 @@ interface MessageScrollerProps {
   label: string;
 
   isAtEnd: boolean;
+  isPage: boolean;
   attach: AttachScrollElements;
   onScroll: () => void;
 
@@ -38,6 +39,7 @@ export const MessageScroller = ({
   history,
   label,
   isAtEnd,
+  isPage,
   attach,
   onScroll,
   children,
@@ -46,7 +48,7 @@ export const MessageScroller = ({
   const { scroller, content, list, topPlaceholder, bottomPlaceholder } = attach;
   const { navigator, setScroller } = useMessageNavigator({ channelId: channel.id, hasMoreAfter, scroller });
   const { ref: _, ...listProps } = getListContainerProps(navigator);
-  const isCompact = useIsMessageDisplayCompact();
+  const isCompact = useIsMessageDisplayCompact() && !isPage;
   const hasNothing = !isLoaded && messages.length === 0;
   const fade = getBottomFade({ hasStatus: useHasStatus(channel), isAtEnd });
   const isEmpty = isLoaded && messages.length === 0;
@@ -67,7 +69,7 @@ export const MessageScroller = ({
               {hasMoreBefore || hasNothing ? (
                 <HistoryPlaceholder ref={topPlaceholder} />
               ) : (
-                <ChannelStart channel={channel} />
+                !isPage && <ChannelStart channel={channel} />
               )}
 
               <ol {...listProps} ref={list} className={styles.list} aria-label={label} aria-busy={history.isLoading}>

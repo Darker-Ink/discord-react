@@ -10,15 +10,18 @@ interface ConversationProps {
   messageId: string | null;
 
   isInPanel?: boolean;
+
+  /** Shows only what's written, and nothing to write with. */
+  isPage?: boolean;
 }
 
 /** The messages of a channel and its input. */
-export const Conversation = ({ channel, messageId, isInPanel }: ConversationProps) => (
+export const Conversation = ({ channel, messageId, isInPanel, isPage = false }: ConversationProps) => (
   <div className={styles.conversation} {...useFileDrop(channel)}>
     <div className={styles.messages}>
-      <MessageList channelId={channel.id} messageId={messageId} />
+      <MessageList channelId={channel.id} messageId={messageId} isPage={isPage} />
     </div>
 
-    <Composer channelId={channel.id} isInPanel={isInPanel} />
+    {!isPage && <Composer channelId={channel.id} isInPanel={isInPanel} />}
   </div>
 );
