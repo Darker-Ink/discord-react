@@ -10,14 +10,7 @@ import {
   GlobeEarthIcon,
   type IconProps,
 } from 'discord-mana';
-
-/** The ids only have to be unique within the request, Discord replaces them. */
-interface TemplateChannel {
-  id: string;
-  parent_id: string | null;
-  name: string;
-  type: ChannelType;
-}
+import type { NewGuildChannel } from '@discord-react/core';
 
 type TemplateRole = Pick<APIRole, 'id' | 'name' | 'permissions'> & Partial<APIRole>;
 
@@ -26,18 +19,18 @@ export interface ServerTemplate {
   label: string;
   icon: ComponentType<IconProps>;
   iconColor: string;
-  channels: TemplateChannel[];
+  channels: NewGuildChannel[];
   roles?: TemplateRole[];
   systemChannelId: string | null;
 }
 
-type ChannelSketch = Pick<TemplateChannel, 'name' | 'type'>;
+type ChannelSketch = Pick<NewGuildChannel, 'name' | 'type'>;
 
 const text = (name: string): ChannelSketch => ({ name, type: ChannelType.GuildText });
 const voice = (name: string): ChannelSketch => ({ name, type: ChannelType.GuildVoice });
 
 const createChannels = (categories: Record<string, ChannelSketch[]>) =>
-  Object.entries(categories).flatMap(([name, channels], category): TemplateChannel[] => [
+  Object.entries(categories).flatMap(([name, channels], category): NewGuildChannel[] => [
     { id: `${category}0`, parent_id: null, name, type: ChannelType.GuildCategory },
     ...channels.map((channel, index) => ({
       id: `${category}${index + 1}`,

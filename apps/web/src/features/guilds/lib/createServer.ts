@@ -1,5 +1,4 @@
-import type { APIGuild, APIInvite } from 'discord-api-types/v10';
-import { request } from '@/shared/lib/request';
+import { client } from '@/shared/lib/client';
 import { toInviteError } from './inviteErrors';
 import type { ServerTemplate } from './serverTemplates';
 
@@ -13,21 +12,19 @@ interface NewServer {
 }
 
 export const createServer = ({ name, icon, template }: NewServer) => {
-  return request<APIGuild | undefined>('POST', '/guilds', {
-    body: {
-      name,
-      icon,
-      channels: template.channels,
-      roles: template.roles,
-      system_channel_id: template.systemChannelId,
-      guild_template_code: template.code,
-    },
+  return client.guilds.create({
+    name,
+    icon,
+    channels: template.channels,
+    roles: template.roles,
+    system_channel_id: template.systemChannelId,
+    guild_template_code: template.code,
   });
 };
 
 export const acceptInvite = async (code: string) => {
   try {
-    return await request<APIInvite | undefined>('POST', `/invites/${code}`, { body: {} });
+    return await client.invites.accept(code, 'Join Guild');
   } catch (error) {
     throw toInviteError(error);
   }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { updateNotificationSettings } from '@/features/guilds/lib/actions';
+import { client } from '@/shared/lib/client';
 import type {
   ChannelNotificationSettings,
   GuildNotificationSettings,
@@ -12,7 +12,7 @@ export const useNotificationSettings = (guildId: string, initial: GuildNotificat
 
   const update = (changes: Partial<Omit<GuildNotificationSettings, 'channel_overrides'>>) => {
     setSettings((current) => ({ ...current, ...changes }));
-    void updateNotificationSettings(guildId, changes);
+    void client.guilds.updateSettings(guildId, changes);
   };
 
   const updateChannel = (channelId: string, changes: Partial<ChannelNotificationSettings>) => {
@@ -24,7 +24,7 @@ export const useNotificationSettings = (guildId: string, initial: GuildNotificat
       },
     }));
 
-    void updateNotificationSettings(guildId, { channel_overrides: { [channelId]: changes } });
+    void client.guilds.updateChannelSettings(guildId, [channelId], changes);
   };
 
   return { settings, update, updateChannel };

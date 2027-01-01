@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { CheckboxGroup, showToast, type ModalRenderProps } from 'discord-mana';
-import { resolveRaidAlert, type RaidOutcome } from '@/features/guilds/lib/actions';
 import { FormModal } from '@/features/modals';
+import type { RaidOutcome } from '@discord-react/core';
+import { client } from '@/shared/lib/client';
 
 /** Discord takes one answer. The first one here that's checked is sent. */
 const OUTCOMES: { label: string; value: RaidOutcome }[] = [
@@ -24,7 +25,7 @@ export const ResolveRaidModal = ({ guildId, messageId, ...modalProps }: ResolveR
   const resolve = async () => {
     const outcome = OUTCOMES.find(({ value }) => selected.includes(value))?.value ?? 'OTHER';
 
-    await resolveRaidAlert(guildId, messageId, outcome);
+    await client.incidents.resolveRaid(guildId, messageId, outcome);
     showToast({ text: 'Thanks for letting us know!', variant: 'success' });
   };
 

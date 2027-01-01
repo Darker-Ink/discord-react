@@ -82,7 +82,11 @@ export const createJoiningActions = (context: ActionContext) => {
     loadVerificationForm,
 
     /** Agrees to the rules and sends the answers, which are `response` in the fields. */
-    submitVerificationForm: async (guildId: string, { version }: VerificationForm, fields: VerificationField[]) => {
+    submitVerificationForm: async (
+      guildId: string,
+      { version }: Pick<VerificationForm, 'version'>,
+      fields: VerificationField[],
+    ) => {
       const request = await rest.put<GuildJoinRequest>(Routes.members.joinRequest(guildId, ME), {
         body: { version, form_fields: fields },
       });

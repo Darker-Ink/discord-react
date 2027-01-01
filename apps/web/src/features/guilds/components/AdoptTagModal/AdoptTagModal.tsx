@@ -10,9 +10,9 @@ import {
   Tooltip,
   type ModalRenderProps,
 } from 'discord-mana';
-import { adoptTag } from '@/features/guilds/lib/actions';
 import { useSubmit } from '@/features/modals';
 import type { Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import styles from './AdoptTagModal.module.css';
 import { TagPreview } from './TagPreview';
 
@@ -43,7 +43,7 @@ export const AdoptTagModal = ({
   transitionState,
   onClose,
 }: AdoptTagModalProps) => {
-  const { submit, isPending, error } = useSubmit(() => adoptTag(guild.id), onClose);
+  const { submit, isPending, error } = useSubmit(() => client.account.setServerTag(guild.id), onClose);
 
   const editProfile = () => {
     onClose();

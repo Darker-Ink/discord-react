@@ -1,6 +1,7 @@
 import type {
   APIGuild,
   APIGuildPreview,
+  ChannelType,
   GuildMFALevel,
   RESTPatchAPIGuildJSONBody,
   RESTPostAPIGuildsJSONBody,
@@ -9,10 +10,21 @@ import { Routes } from '@core/constants';
 import type { GuildProfile } from '@core/types';
 import type { ActionContext } from './context';
 
-export interface NewGuild extends Pick<
-  RESTPostAPIGuildsJSONBody,
-  'name' | 'icon' | 'channels' | 'roles' | 'system_channel_id'
-> {
+/** The ids only have to be unique within the request, Discord replaces them. */
+export interface NewGuildChannel {
+  id: string;
+  parent_id?: string | null;
+  name: string;
+  type: ChannelType;
+}
+
+export interface NewGuild extends Pick<RESTPostAPIGuildsJSONBody, 'name' | 'roles'> {
+  /** A data URI. */
+  icon?: string | null;
+
+  channels?: NewGuildChannel[];
+  system_channel_id?: string | null;
+
   /** Of the template that the channels and roles are from. */
   guild_template_code?: string;
 }

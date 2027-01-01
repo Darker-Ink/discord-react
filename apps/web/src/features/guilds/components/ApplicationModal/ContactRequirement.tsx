@@ -1,7 +1,7 @@
 import { Button, EnvelopeIcon, MobilePhoneIcon, Text, Tooltip } from 'discord-mana';
 import { useState } from 'react';
-import { resendVerificationEmail } from '@/features/guilds/lib/actions';
 import { useSubmit } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 import styles from './ContactRequirement.module.css';
 
 export type ContactMethod = 'email' | 'phone';
@@ -15,7 +15,11 @@ interface ContactRequirementProps {
 /** Asks for a verified email or phone number. */
 export const ContactRequirement = ({ method, isPreview, onVerifyPhone }: ContactRequirementProps) => {
   const [isSent, setIsSent] = useState(false);
-  const { submit: sendEmail, isPending, error } = useSubmit(resendVerificationEmail, () => setIsSent(true));
+  const {
+    submit: sendEmail,
+    isPending,
+    error,
+  } = useSubmit(client.account.resendVerificationEmail, () => setIsSent(true));
 
   const isEmail = method === 'email';
   const Icon = isEmail ? EnvelopeIcon : MobilePhoneIcon;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { TextArea, type ModalRenderProps } from 'discord-mana';
-import { rejectApplication } from '@/features/guilds/lib/actions';
 import { FormModal } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 
 interface RejectApplicationModalProps extends ModalRenderProps {
   guildId: string;
@@ -17,7 +17,7 @@ export const RejectApplicationModal = ({ guildId, requestId, ...modalProps }: Re
       title="Provide a denial reason to the user (OPTIONAL)"
       submitText="Reject"
       submitVariant="critical-primary"
-      onSubmit={() => rejectApplication(guildId, requestId, reason.trim() || undefined)}
+      onSubmit={() => client.community.answerJoinRequest(guildId, requestId, 'REJECTED', reason.trim() || undefined)}
     >
       <TextArea aria-label="Reason" maxLength={160} value={reason} onChange={setReason} autoFocus />
     </FormModal>

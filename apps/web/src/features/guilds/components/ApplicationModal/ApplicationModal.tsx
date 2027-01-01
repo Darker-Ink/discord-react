@@ -12,7 +12,6 @@ import {
   type APIGuildProfile,
   type ModalRenderProps,
 } from 'discord-mana';
-import { submitVerificationForm } from '@/features/guilds/lib/actions';
 import { confirmLosingProgress } from '@/features/guilds/lib/applicationConfirms';
 import {
   hasQuestions,
@@ -21,6 +20,7 @@ import {
   type VerificationForm,
 } from '@/features/guilds/lib/verificationForm';
 import { useSubmit } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 import styles from './ApplicationModal.module.css';
 import { ContactRequirement, type ContactMethod } from './ContactRequirement';
 import { FormField } from './FormField';
@@ -50,9 +50,10 @@ export const ApplicationModal = ({
 }: ApplicationModalProps) => {
   const [fields, setFields] = useState(form.form_fields);
 
-  const { submit, isPending, error } = useSubmit(() => {
-    return submitVerificationForm(guild.id, { ...form, form_fields: fields });
-  }, onClose);
+  const { submit, isPending, error } = useSubmit(
+    () => client.joining.submitVerificationForm(guild.id, form, fields),
+    onClose,
+  );
 
   const isApplication = hasQuestions(form);
   const contact = isApplication ? undefined : missingContact;

@@ -1,7 +1,7 @@
 import type { APIGuild } from 'discord-api-types/v10';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import { defineAlert, defineConfirm } from '@/features/modals';
-import { leaveGuild, reportRaid } from './actions';
+import { client } from '@/shared/lib/client';
 
 type GuildName = Pick<APIGuild, 'id' | 'name'>;
 
@@ -15,7 +15,7 @@ export const guildConfirms = {
       </>
     ),
     confirmText: 'Leave Server',
-    onConfirm: () => leaveGuild(guild.id),
+    onConfirm: () => client.guilds.leave(guild.id),
   })),
 
   /** What's read depends on the unread channels, so the caller does it. */
@@ -38,7 +38,7 @@ export const guildConfirms = {
     ),
     confirmText: 'Submit',
     variant: 'primary',
-    onConfirm: () => reportRaid(guildId),
+    onConfirm: () => client.incidents.reportRaid(guildId),
   })),
 
   limitedFeatures: defineAlert(({ guildName = 'This server' }: { guildName?: string }) => ({
@@ -61,6 +61,6 @@ export const guildConfirms = {
     cancelText: 'Leave Server',
     confirmText: 'OK',
     variant: 'primary',
-    onCancel: () => void leaveGuild(guild.id),
+    onCancel: () => void client.guilds.leave(guild.id),
   })),
 };

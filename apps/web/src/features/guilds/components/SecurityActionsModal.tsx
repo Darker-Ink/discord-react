@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Select, Stack, Switch, Tooltip, type ModalRenderProps } from 'discord-mana';
-import { setSecurityActions } from '@/features/guilds/lib/actions';
 import { FormModal } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 import styles from './SecurityActionsModal.module.css';
 
 const HOURS = [1, 2, 4, 6, 12, 24];
@@ -38,23 +38,25 @@ export const SecurityActionsModal = ({
 }: SecurityActionsModalProps) => {
   const initial = {
     hours: incidents?.lockdown_duration_hours ?? DEFAULT_HOURS,
-    pauseInvites: isInFuture(incidents?.invites_disabled_until) || areInvitesDisabled,
-    pauseDms: isInFuture(incidents?.dms_disabled_until),
+    pausesInvites: isInFuture(incidents?.invites_disabled_until) || areInvitesDisabled,
+    pausesDms: isInFuture(incidents?.dms_disabled_until),
   };
 
   const [saved] = useState(initial);
   const [current, setCurrent] = useState(initial);
 
   const hasChanges =
-    current.hours !== saved.hours || current.pauseInvites !== saved.pauseInvites || current.pauseDms !== saved.pauseDms;
+    current.hours !== saved.hours ||
+    current.pausesInvites !== saved.pausesInvites ||
+    current.pausesDms !== saved.pausesDms;
 
   const invitesSwitch = (
     <Switch
       label="Pause Invites"
       description="Temporarily stop new members from joining this server via invite or vanity links."
-      checked={current.pauseInvites}
+      checked={current.pausesInvites}
       disabled={areInvitesDisabled}
-      onChange={(pauseInvites) => setCurrent({ ...current, pauseInvites })}
+      onChange={(pausesInvites) => setCurrent({ ...current, pausesInvites })}
     />
   );
 
@@ -64,7 +66,7 @@ export const SecurityActionsModal = ({
       title="Security Actions"
       submitText="Save"
       canSubmit={hasChanges}
-      onSubmit={() => setSecurityActions(guildId, current)}
+      onSubmit={() => client.incidents.setPaused(guildId, current)}
     >
       <Stack gap={16}>
         <Select
@@ -92,8 +94,8 @@ export const SecurityActionsModal = ({
           <Switch
             label="Pause DMs"
             description="Temporarily stop new direct messages from being sent between members in your server. Friends can still DM each other, moderators can still DM members, and your Apps can still DM members."
-            checked={current.pauseDms}
-            onChange={(pauseDms) => setCurrent({ ...current, pauseDms })}
+            checked={current.pausesDms}
+            onChange={(pausesDms) => setCurrent({ ...current, pausesDms })}
           />
         </div>
       </Stack>

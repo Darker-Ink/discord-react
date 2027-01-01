@@ -1,7 +1,7 @@
 import type { APIGuild } from 'discord-api-types/v10';
 import { Modal, Text, type ModalRenderProps } from 'discord-mana';
-import { resetApplication } from '@/features/guilds/lib/actions';
 import { useSubmit } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 
 interface ApplicationDeniedModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name'>;
@@ -15,7 +15,7 @@ export const ApplicationDeniedModal = ({ guild, reason, onReapply, ...modalProps
   const { onClose } = modalProps;
 
   const { submit, isPending, error } = useSubmit(
-    () => resetApplication(guild.id),
+    () => client.joining.restartRequest(guild.id),
     () => {
       onClose();
       onReapply?.();

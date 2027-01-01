@@ -1,6 +1,6 @@
 import type { APIGuild } from 'discord-api-types/v10';
 import { defineConfirm } from '@/features/modals';
-import { withdrawApplication } from './actions';
+import { client } from '@/shared/lib/client';
 
 export const confirmLosingProgress = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
   title: 'Are you sure? Your progress will be lost.',
@@ -18,7 +18,7 @@ export const applicationConfirms = {
     ),
     cancelText: 'Never Mind',
     confirmText: 'Yes',
-    onConfirm: () => withdrawApplication(guild.id),
+    onConfirm: () => client.joining.withdrawRequest(guild.id),
   })),
 
   discardApplication: defineConfirm(({ guildId }: { guildId: string }) => ({
@@ -26,6 +26,6 @@ export const applicationConfirms = {
     subtitle: 'If you discard, you can start a new application from an invite link.',
     cancelText: 'Never Mind',
     confirmText: 'Yes',
-    onConfirm: () => withdrawApplication(guildId),
+    onConfirm: () => client.joining.withdrawRequest(guildId),
   })),
 };

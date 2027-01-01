@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { GuildVerificationLevel, type APIGuild } from 'discord-api-types/v10';
 import { RadioGroup, type ModalRenderProps } from 'discord-mana';
-import { updateVerificationLevel } from '@/features/guilds/lib/actions';
 import { FormModal } from '@/features/modals';
+import { client } from '@/shared/lib/client';
 
 const LEVELS = [
   { name: 'None', value: GuildVerificationLevel.None, desc: 'Unrestricted' },
@@ -50,7 +50,7 @@ export const VerificationLevelModal = ({ guild, isCommunity, ...modalProps }: Ve
         </>
       }
       submitText="Save"
-      onSubmit={() => updateVerificationLevel(guild.id, Number(level))}
+      onSubmit={() => client.guilds.update(guild.id, { verification_level: Number(level) })}
     >
       <RadioGroup
         label="Verification Level"
