@@ -1,7 +1,8 @@
 import { BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { isAppUrl, START_URL } from '@desktop/appUrl';
-import { canHideInTray, isStartingMinimized } from '@desktop/system';
+import { isStartingMinimized } from '@desktop/system';
+import { canHideInTray } from '@desktop/tray';
 import { getNativePreferences } from '@desktop/nativeModules/preferences';
 import { delayClose } from './delayClose';
 import { servePopouts } from './popouts';
@@ -47,6 +48,8 @@ export const createWindow = () => {
   });
 
   void window.loadURL(START_URL.href);
+
+  return window;
 };
 
 export const getMainWindow = () => (mainWindow?.isDestroyed() ? null : mainWindow);

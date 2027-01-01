@@ -2,6 +2,9 @@ import { Arch, type Configuration } from 'electron-builder';
 import { addFfmpeg } from './scripts/addFfmpeg.mjs';
 import { APP_ID } from './src/identity.ts';
 
+/** Of a released app, which gets its web part and its updates from our server. Made by `scripts/release.mjs`. */
+const version = process.env.INKCORD_VERSION;
+
 const config: Configuration = {
   appId: APP_ID,
   productName: 'Inkcord',
@@ -10,11 +13,12 @@ const config: Configuration = {
     // Otherwise the executable and data folder get the scoped package name.
     name: 'inkcord',
     desktopName: `${APP_ID}.desktop`,
+    ...(version && { version }),
   },
 
   directories: { output: 'release' },
-  files: ['dist/**', 'assets/icons/*.png', 'assets/tray/**', 'package.json'],
-  extraResources: [{ from: '../web/dist', to: 'web' }],
+  files: ['dist/**', 'assets/icons/*.png', 'assets/{badges,taskbar,tray}/**', 'package.json'],
+  extraResources: [version ? { from: 'release/build.json', to: 'build.json' } : { from: '../web/dist', to: 'web' }],
   npmRebuild: false,
   publish: null,
 

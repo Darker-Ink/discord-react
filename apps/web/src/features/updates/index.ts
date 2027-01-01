@@ -1,10 +1,13 @@
+import { startDesktopUpdates } from './lib/desktopUpdates';
 import { startCheckingWebVersion } from './lib/webUpdates';
 
 export { UpdateButton } from './components/UpdateButton';
 
-/** Only the website has versions to compare. */
+/** Keeps the app up to date while it's open. */
 export const startUpdates = () => {
-  if (import.meta.env.MODE === 'site') {
+  if (window.desktop) {
+    startDesktopUpdates(window.desktop.updates);
+  } else if (import.meta.env.MODE === 'site') {
     startCheckingWebVersion();
   }
 };

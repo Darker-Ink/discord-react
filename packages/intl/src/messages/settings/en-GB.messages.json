@@ -109,6 +109,7 @@
   "SAFETY_HUB_VIOLATIONS_CONTAINER_HEADER_EXPIRED_V2": "Expired violations – {count}",
   "SETTINGS_NOTICE_MESSAGE": "Careful – you have unsaved changes!",
   "STICKER_ASSET_LOAD_ERROR": "Oops!",
+  "SYSTEM_TRAY_CHECK_FOR_UPDATES": "Check for Updates...",
   "THEME_DISABLED_FOR_CONTRAST_SYNC": "Discord is using your computer’s contrast theme. To use a Discord Theme, turn off ‘Sync contrast settings’ in the [Accessibility](onClick) settings.",
   "TTS_NOTIFICATIONS_SETTING_DESCRIPTION": "Speaks messages out loud, even if they weren’t using the /tts command.",
   "UPLOADED_BY": "Uploaded by",

@@ -14,8 +14,12 @@ import { applySystemSettings, serveSystem } from './system';
 import { serveScreens } from './screens';
 import { serveTokenStore } from './tokenStore';
 import { setUserAgent } from './userAgent';
-import { prepareModules } from './splash/prepareModules';
-import { createWindow, focusWindow, serveWindow, setDockIcon, watchQuit } from './window';
+import { prepareApp } from './splash/prepareApp';
+import { serveTaskbar } from './taskbar';
+import { serveTray } from './tray';
+import { TRAY_CHANNELS } from './tray/channels';
+import { checkForUpdates, openRightVersion, serveUpdates } from './updates';
+import { createWindow, focusWindow, getMainWindow, serveWindow, setDockIcon, watchQuit } from './window';
 
 const start = async () => {
   registerAppScheme();
@@ -44,17 +48,33 @@ const start = async () => {
   servePower();
   serveShortcuts();
   serveStreaming();
-  serveSystem(focusWindow);
+  serveSystem();
+  serveTaskbar();
+
+  serveTray({
+    openWindow: focusWindow,
+    checkForUpdates,
+    ask: (action) => getMainWindow()?.webContents.send(TRAY_CHANNELS.action, action),
+  });
+
   serveScreens();
   servePlugins();
   servePasskeys();
   serveSpotify();
   serveApp();
 
-  const splash = await prepareModules();
+  const splash = await prepareApp();
 
-  createWindow();
-  splash?.close();
+  if (!splash) {
+    app.quit();
+
+    return;
+  }
+
+  const window = createWindow();
+
+  serveUpdates(window);
+  window.once('ready-to-show', splash.close);
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -65,8 +85,8 @@ const start = async () => {
 
 moveOldData();
 
-if (app.requestSingleInstanceLock()) {
-  void start();
-} else {
+if (openRightVersion() || !app.requestSingleInstanceLock()) {
   app.quit();
+} else {
+  void start();
 }

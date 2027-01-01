@@ -3,15 +3,10 @@ import { getWindowIcon } from '@desktop/window/appIcon';
 import font from '@discord-mana/tokens/fonts/gg-sans-500.woff2?inline';
 import artwork from './connecting.webp?inline';
 import styles from './splash.css?raw';
+import { getStatusText, type SplashState } from './status';
 
-const SIZE = 300;
-
-interface SplashState {
-  status: string;
-
-  /** In percent. */
-  percent: number;
-}
+const WIDTH = 300;
+const HEIGHT = process.platform === 'darwin' ? 300 : 350;
 
 const PAGE = `<!doctype html>
 <meta charset="utf-8" />
@@ -21,23 +16,36 @@ const PAGE = `<!doctype html>
   <img width="200" height="200" src="${artwork}" alt="" />
   <div class="text">
     <div class="status"></div>
-    <div class="bar"><div class="fill"></div></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+      <div class="fill downloaded"></div>
+      <div class="fill installed"></div>
+    </div>
   </div>
 </div>`;
 
-const createScript = ({ status, percent }: SplashState) => `
-  document.querySelector('.status').textContent = ${JSON.stringify(status)};
-  document.querySelector('.fill').style.width = '${percent}%';
-`;
+const createScript = (state: SplashState) => {
+  const { downloads, installs } = state.status === 'updating' ? state.progress : {};
+  const text = JSON.stringify(getStatusText(state));
 
-/** The small window that shows while the app gets what it needs. */
-export const openSplash = () => {
-  let state: SplashState | null = null;
+  return `
+    document.querySelector('.status').textContent = ${text};
+    document.querySelector('.bar').ariaLabel = ${text};
+    document.querySelector('.bar').ariaValueNow = '${downloads?.percent ?? 0}';
+    document.querySelector('.bar').style.visibility = '${downloads ? 'visible' : 'hidden'}';
+    document.querySelector('.downloaded').style.width = '${downloads?.percent ?? 0}%';
+    document.querySelector('.installed').style.width = '${installs?.percent ?? 0}%';
+  `;
+};
+
+/** The small window that shows while the app gets what's new. */
+export const openSplash = ({ isHidden }: { isHidden: boolean }) => {
+  let state: SplashState = { status: 'checking' };
   let isLoaded = false;
+  let isDone = false;
 
   const window = new BrowserWindow({
-    width: SIZE,
-    height: SIZE,
+    width: WIDTH,
+    height: HEIGHT,
     frame: false,
     resizable: false,
     show: false,
@@ -47,31 +55,45 @@ export const openSplash = () => {
   });
 
   const render = () => {
-    if (state && isLoaded && !window.isDestroyed()) {
+    if (isLoaded && !window.isDestroyed()) {
       void window.webContents.executeJavaScript(createScript(state));
     }
   };
 
   window.webContents.on('will-navigate', (event) => event.preventDefault());
 
+  // Someone who closes it doesn't want the app to open.
+  window.on('closed', () => {
+    if (!isDone) {
+      app.quit();
+    }
+  });
+
   window.webContents.once('did-finish-load', () => {
     isLoaded = true;
     render();
-    window.show();
+
+    if (!isHidden) {
+      window.showInactive();
+    }
   });
 
   void window.loadURL(`data:text/html;base64,${Buffer.from(PAGE).toString('base64')}`);
 
   return {
-    update: (next: SplashState) => {
+    show: (next: SplashState) => {
       state = next;
       render();
     },
 
     close: () => {
+      isDone = true;
+
       if (!window.isDestroyed()) {
         window.destroy();
       }
     },
   };
 };
+
+export type Splash = ReturnType<typeof openSplash>;

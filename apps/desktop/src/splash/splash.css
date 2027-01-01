@@ -12,8 +12,7 @@
 
 html,
 body {
-  width: 300px;
-  height: 300px;
+  height: 100%;
   margin: 0;
   overflow: hidden;
   background: #282b30;
@@ -45,6 +44,7 @@ body {
 }
 
 .bar {
+  position: relative;
   width: 180px;
   height: 8px;
   margin: 10px auto 0;
@@ -53,10 +53,19 @@ body {
 }
 
 .fill {
-  width: 0;
-  height: 100%;
+  position: absolute;
+  inset-block: 0;
+  left: 0;
   border-radius: 4px;
   background: #737f8d;
+}
+
+/* Behind what's installed, like the part of a video that's loaded. */
+.downloaded {
+  opacity: 0.4;
+}
+
+.installed {
   box-shadow:
     0 2px 4px 0 rgb(0 0 0 / 10%),
     inset 0 1px 0 0 rgb(255 255 255 / 10%);

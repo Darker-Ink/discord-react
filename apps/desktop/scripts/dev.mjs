@@ -57,7 +57,7 @@ process.once('SIGINT', shutdown);
 process.once('SIGTERM', shutdown);
 
 const builder = await createBuilder({ root: desktopRoot, build: { watch: {} } });
-const unbuilt = new Set(['main', 'preload', 'nativePreload']);
+const unbuilt = new Set(['main', 'helper', 'preload', 'nativePreload']);
 
 for (const name of [...unbuilt]) {
   const watcher = await builder.build(builder.environments[name]);

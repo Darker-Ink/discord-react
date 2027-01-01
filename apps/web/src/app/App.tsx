@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazy, useEffect } from 'react';
 import { Redirect, Route, Switch } from 'wouter';
 import {
   AuthorizeLocationScreen,
@@ -31,6 +31,7 @@ import { MainLayout } from './layout/MainLayout';
 import { Providers } from './Providers';
 import { ChannelScreen } from './screens/ChannelScreen';
 import { LoadingScreen } from './screens/LoadingScreen';
+import { TaskbarButtons } from './taskbar/TaskbarButtons';
 import { SystemBar } from './window/SystemBar';
 
 const LoggedInScreens = () => {
@@ -63,6 +64,7 @@ const LoggedInScreens = () => {
       {isReady && <SoundGate />}
       {isReady && <StageHost />}
       {isReady && <IncomingCalls />}
+      {isReady && <TaskbarButtons />}
       <LoadingScreen />
     </>
   );
@@ -87,20 +89,25 @@ const ModalGallery = import.meta.env.DEV
   ? lazy(() => import('@/features/modal-gallery').then((module) => ({ default: module.ModalGallery })))
   : null;
 
-export const App = () => (
-  <Providers>
-    <LayerHost>
-      <Switch>
-        {ModalGallery && <Route path="/dev/modals" component={ModalGallery} />}
-        <Route path={RESET_PASSWORD_PATH} component={ResetPasswordScreen} />
-        <Route path={VERIFY_EMAIL_PATH} component={VerifyEmailScreen} />
-        <Route path={AUTHORIZE_LOCATION_PATH} component={AuthorizeLocationScreen} />
-        <Route component={Screens} />
-      </Switch>
-    </LayerHost>
+export const App = () => {
+  // A new version of the desktop app is taken for broken until this.
+  useEffect(() => window.desktop?.updates.reportReady(), []);
 
-    <CaptchaHost />
-    <PopoutWindowHost />
-    {window.desktop && <SystemBar />}
-  </Providers>
-);
+  return (
+    <Providers>
+      <LayerHost>
+        <Switch>
+          {ModalGallery && <Route path="/dev/modals" component={ModalGallery} />}
+          <Route path={RESET_PASSWORD_PATH} component={ResetPasswordScreen} />
+          <Route path={VERIFY_EMAIL_PATH} component={VerifyEmailScreen} />
+          <Route path={AUTHORIZE_LOCATION_PATH} component={AuthorizeLocationScreen} />
+          <Route component={Screens} />
+        </Switch>
+      </LayerHost>
+
+      <CaptchaHost />
+      <PopoutWindowHost />
+      {window.desktop && <SystemBar />}
+    </Providers>
+  );
+};

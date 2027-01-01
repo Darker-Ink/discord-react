@@ -7,8 +7,8 @@ import { startStageMusic } from '@/features/stages';
 import { startUpdates } from '@/features/updates';
 import { startSuggestingDevices, startWatchingDeniedDevices, startWatchingFullStreams } from '@/features/voice';
 import { client } from '@/shared/lib/client';
+import { startTray } from '@/app/tray/startTray';
 import { startKeepingOnTop } from './keepOnTop';
-import { startLabelingTray } from './labelTray';
 import { startMutingNewServers } from './muteNewServers';
 import { startOpeningAppForms } from './openAppForms';
 import { startAwayReports } from './reportAway';
@@ -32,7 +32,7 @@ export const startBackground = () => {
   startCallSounds();
   startSoundboard();
   startStageMusic();
-  startLabelingTray();
+  startTray();
   startWatchingStreaming();
   startPopoutWindows();
   startKeepingOnTop();

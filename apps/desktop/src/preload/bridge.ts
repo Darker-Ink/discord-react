@@ -1,4 +1,4 @@
-import type { DesktopBridge, PowerState } from '@discord/core';
+import type { DesktopBridge, PowerState, UpdateState, TaskbarButtonName, TrayAction } from '@discord/core';
 import { ipcRenderer, webFrame } from 'electron';
 import { PASSKEY_CHANNELS } from '@desktop/passkeys/channels';
 import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
@@ -7,9 +7,12 @@ import { SHORTCUT_CHANNELS } from '@desktop/shortcuts/channels';
 import { SPOTIFY_CHANNELS } from '@desktop/spotify/channels';
 import { STREAMING_CHANNELS } from '@desktop/streaming/channels';
 import { SYSTEM_CHANNELS } from '@desktop/system/channels';
+import { TASKBAR_CHANNELS } from '@desktop/taskbar/channels';
+import { TRAY_CHANNELS } from '@desktop/tray/channels';
 import { SCREEN_CHANNELS } from '@desktop/screens/channels';
 import { hasSystemPicker } from '@desktop/screens/hasSystemPicker';
 import { TOKEN_CHANNELS } from '@desktop/tokenStore/channels';
+import { UPDATE_CHANNELS } from '@desktop/updates/channels';
 import { WINDOW_CHANNELS } from '@desktop/window/channels';
 
 /** What the page can ask of the main process. */
@@ -63,7 +66,24 @@ export const bridge: DesktopBridge = {
   system: {
     getSettings: () => ipcRenderer.invoke(SYSTEM_CHANNELS.getSettings),
     changeSettings: (changes) => ipcRenderer.invoke(SYSTEM_CHANNELS.changeSettings, changes),
-    setTrayLabels: (labels) => ipcRenderer.send(SYSTEM_CHANNELS.setTrayLabels, labels),
+  },
+
+  tray: {
+    update: (state) => ipcRenderer.send(TRAY_CHANNELS.update, state),
+
+    onAction: (listener) => {
+      ipcRenderer.on(TRAY_CHANNELS.action, (_event, action: TrayAction) => listener(action));
+    },
+  },
+
+  taskbar: {
+    setButtons: (buttons) => ipcRenderer.send(TASKBAR_CHANNELS.setButtons, buttons),
+
+    // Only the last one counts.
+    onClick: (listener) => {
+      ipcRenderer.removeAllListeners(TASKBAR_CHANNELS.click);
+      ipcRenderer.on(TASKBAR_CHANNELS.click, (_event, name: TaskbarButtonName) => listener(name));
+    },
   },
 
   screens: {
@@ -84,6 +104,16 @@ export const bridge: DesktopBridge = {
   spotify: {
     isInstalled: () => ipcRenderer.invoke(SPOTIFY_CHANNELS.isInstalled),
     open: (uri) => ipcRenderer.send(SPOTIFY_CHANNELS.open, uri),
+  },
+
+  updates: {
+    reportReady: () => ipcRenderer.send(UPDATE_CHANNELS.ready),
+    check: () => ipcRenderer.send(UPDATE_CHANNELS.check),
+    install: () => ipcRenderer.send(UPDATE_CHANNELS.install),
+
+    onChange: (listener) => {
+      ipcRenderer.on(UPDATE_CHANNELS.change, (_event, state: UpdateState) => listener(state));
+    },
   },
 
   passkeys: {

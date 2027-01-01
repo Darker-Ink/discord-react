@@ -4,9 +4,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** The system keeps whether the app opens by itself. */
-export type SavedSettings = Omit<SystemSettings, 'opensOnStartup'>;
+export interface SavedSettings extends Omit<SystemSettings, 'opensOnStartup'> {
+  /** They've been told that the app stays in the tray. */
+  knowsTray: boolean;
+}
 
-const DEFAULTS: SavedSettings = { startsMinimized: false, minimizesToTray: true, usesHardwareAcceleration: true };
+const DEFAULTS: SavedSettings = {
+  startsMinimized: false,
+  minimizesToTray: true,
+  usesHardwareAcceleration: true,
+  knowsTray: false,
+};
 
 const getPath = () => join(app.getPath('userData'), 'system.json');
 

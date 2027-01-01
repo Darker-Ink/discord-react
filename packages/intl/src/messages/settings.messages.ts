@@ -343,6 +343,7 @@ export default defineMessages({
   DELETE_ACCOUNT_ERROR: 'Error Deleting Your Account',
   DELETE_EMOJI: 'Delete Emoji',
   DESKTOP_CALL_SOUNDS_SETTINGS_JOIN_SOUND: 'Choose a sound',
+  DESKTOP_VOICE_VIDEO_SETTINGS: 'Voice / Video Settings',
   DEVELOPER_MODE: 'Developer Mode',
   DEVELOPER_MODE_HELP_TEXT:
     'Developer Mode exposes context menu items helpful for people writing apps using the [Discord API]({apiDocsUrl}).',
@@ -907,6 +908,8 @@ export default defineMessages({
   SYNC_FRIENDS: 'Sync friends to Discord',
   SYSTEM: 'System',
   SYSTEM_GENERAL: 'General',
+  SYSTEM_TRAY_CHECK_FOR_UPDATES: 'Check For Updates...',
+  SYSTEM_TRAY_OPEN_APP: 'Open {appName}',
   SYSTEM_TRAY_QUIT_APP: 'Quit {appName}',
   TERMS_OF_SERVICE_RAW: 'Terms of Service',
   TEST_VIDEO: 'Test Video',

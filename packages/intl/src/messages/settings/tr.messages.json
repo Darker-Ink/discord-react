@@ -283,6 +283,7 @@
   "DELETE_ACCOUNT_ERROR": "Hesabını Silerken Hata Oluştu",
   "DELETE_EMOJI": "Emojiyi Sil",
   "DESKTOP_CALL_SOUNDS_SETTINGS_JOIN_SOUND": "Bir ses seç",
+  "DESKTOP_VOICE_VIDEO_SETTINGS": "Ses / Görüntü Ayarları",
   "DEVELOPER_MODE": "Geliştirici modu",
   "DEVELOPER_MODE_HELP_TEXT": "Geliştirici Modu [Discord API]({apiDocsUrl})'yi kullanarak uygulamalar yazan insanlar için içerik menüsü öğelerini ortaya çıkarır.",
   "DISABLE_YOUR_ACCOUNT": "Hesabını devre dışı bırak",

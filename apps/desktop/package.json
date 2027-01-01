@@ -10,13 +10,15 @@
     "build": "vite build",
     "start": "node scripts/start.mjs",
     "pin:modules": "node scripts/pinModules.mjs",
-    "package": "electron-builder --config electron-builder.config.ts"
+    "package": "electron-builder --config electron-builder.config.ts",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@discord-mana/tokens": "workspace:*",
     "@discord/core": "workspace:*",
+    "@discord/updates": "workspace:*",
     "@types/node": "catalog:",
-    "electron": "^45.8.3",
+    "electron": "45.8.3",
     "electron-builder": "^26.18.0",
     "vite": "catalog:"
   }

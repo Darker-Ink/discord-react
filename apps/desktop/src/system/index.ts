@@ -1,13 +1,11 @@
-import type { SystemSettings, TrayLabels } from '@discord/core';
+import type { SystemSettings } from '@discord/core';
 import { app, systemPreferences } from 'electron';
-import { handle, listen } from '@desktop/ipc';
+import { handle } from '@desktop/ipc';
 import { opensOnStartup, START_MINIMIZED_FLAG, setOpensOnStartup } from './autostart';
 import { SYSTEM_CHANNELS } from './channels';
 import { getSavedSettings, saveSettings } from './settingsFile';
-import { setTrayLabels, showTray } from './tray';
 
 export { isStartingMinimized } from './autostart';
-export { canHideInTray } from './tray';
 
 const changeSettings = async ({ opensOnStartup: opens, ...changes }: Partial<SystemSettings>) => {
   const hadAcceleration = getSavedSettings().usesHardwareAcceleration;
@@ -42,9 +40,7 @@ export const applySystemSettings = () => {
 };
 
 /** What the user can set about the app and their computer. Call this once the app is ready. */
-export const serveSystem = (openWindow: () => void) => {
-  showTray(openWindow);
-
+export const serveSystem = () => {
   handle(SYSTEM_CHANNELS.askForAccess, (kind) => askForAccess(kind as 'microphone' | 'camera'));
 
   handle(SYSTEM_CHANNELS.getSettings, (): SystemSettings => ({
@@ -53,5 +49,4 @@ export const serveSystem = (openWindow: () => void) => {
   }));
 
   handle(SYSTEM_CHANNELS.changeSettings, (changes) => changeSettings(changes as Partial<SystemSettings>));
-  listen(SYSTEM_CHANNELS.setTrayLabels, (_event, labels) => setTrayLabels(labels as TrayLabels));
 };

@@ -77,11 +77,14 @@ importers:
       '@discord/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@discord/updates':
+        specifier: workspace:*
+        version: link:../../packages/updates
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
       electron:
-        specifier: ^45.8.3
+        specifier: 45.8.3
         version: 45.8.3
       electron-builder:
         specifier: ^26.18.0

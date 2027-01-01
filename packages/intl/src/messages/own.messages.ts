@@ -24,6 +24,8 @@ export default defineMessages({
   DEFAULT_DEVICE_SYSTEM: 'System Default',
   DEFAULT_DEVICE_WINDOWS: 'Windows Default',
   GUILD_VERIFICATION_VOICE_NOT_CLAIMED: 'You must claim and verify your account before you can speak in this server.',
+  SYSTEM_TRAY_CLOSE_HINT:
+    'Hi! Inkcord will run in the background to keep you in touch with your friends. You can right-click here to quit.',
   INPUT_SENSITIVITY_NOT_SPEAKING: 'Not speaking',
   INPUT_SENSITIVITY_SPEAKING: 'Speaking',
   INTERACTION_REQUIRED_BODY:

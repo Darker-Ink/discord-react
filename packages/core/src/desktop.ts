@@ -12,10 +12,7 @@ export interface DesktopBadge {
   /** -1 is for something unread without a mention. */
   count: number;
 
-  /** A picture as a data URL, only used on Windows. It has no badges with numbers. */
-  overlay: string | null;
-
-  /** What a screen reader says for the picture. */
+  /** What a screen reader says for it. */
   description: string;
 }
 
@@ -102,19 +99,69 @@ export interface SystemSettings {
   usesHardwareAcceleration: boolean;
 }
 
-export interface TrayLabels {
-  open: string;
-  quit: string;
-}
-
 export interface DesktopSystem {
   getSettings: () => Promise<SystemSettings>;
 
   /** Changing the hardware acceleration starts the app again. */
   changeSettings: (changes: Partial<SystemSettings>) => Promise<void>;
+}
 
-  /** The menu of the icon in the tray. */
-  setTrayLabels: (labels: TrayLabels) => void;
+export type TrayIcon = 'default' | 'unread' | 'connected' | 'speaking' | 'muted' | 'deafened';
+
+/** Something in the menu with a check mark. */
+export interface TrayToggle {
+  label: string;
+  isOn: boolean;
+
+  /** Others muted the user, so they can't change it. */
+  isDisabled: boolean;
+}
+
+export interface TrayState {
+  icon: TrayIcon;
+
+  labels: {
+    open: string;
+    checkForUpdates: string;
+    acknowledgements: string;
+    quit: string;
+
+    /** Shows once, when the closed window stays in the tray for the first time. */
+    closeHint: string;
+  };
+
+  /** Only while the user is in a call. */
+  call: { mute: TrayToggle; deafen: TrayToggle; settings: string } | null;
+}
+
+/** What the page does for the menu. */
+export type TrayAction = 'toggleMute' | 'toggleDeafen' | 'openVoiceSettings';
+
+/** The icon next to the clock. Macs only have it during calls. */
+export interface DesktopTray {
+  update: (state: TrayState) => void;
+  onAction: (listener: (action: TrayAction) => void) => void;
+}
+
+export type TaskbarButtonName = 'video' | 'mute' | 'deafen' | 'disconnect';
+
+export interface TaskbarButton {
+  name: TaskbarButtonName;
+  tooltip: string;
+
+  /** Shows its icon without the line through it. */
+  isActive: boolean;
+
+  isDisabled: boolean;
+}
+
+/** Under the preview of the window in the taskbar. Only Windows has them. */
+export interface DesktopTaskbar {
+  /** In place of the ones from before. */
+  setButtons: (buttons: TaskbarButton[]) => void;
+
+  /** In place of the one from before. */
+  onClick: (listener: (name: TaskbarButtonName) => void) => void;
 }
 
 export type ScreenSourceKind = 'screen' | 'window';
@@ -181,6 +228,23 @@ export interface DesktopSpotify {
   open: (uri?: string) => void;
 }
 
+/** A page is ready right away. The desktop app downloads its update first. */
+export type UpdateState = 'none' | 'downloading' | 'ready';
+
+/** Only released versions of the app update. Nothing happens in the others. */
+export interface DesktopUpdates {
+  /** Call it once the page shows something. Without it, a new version is taken for broken. */
+  reportReady: () => void;
+
+  /** The app also looks by itself from time to time. */
+  check: () => void;
+
+  onChange: (listener: (state: UpdateState) => void) => void;
+
+  /** Closes the page, and maybe the app, and opens the new version. */
+  install: () => void;
+}
+
 /** As JSON, the way Discord wants it, or why there's none. */
 export type PasskeyAnswer = { credential: string } | { error: { name: string; message: string } };
 
@@ -205,11 +269,14 @@ export interface DesktopBridge {
   power: DesktopPower;
   shortcuts: DesktopShortcuts;
   system: DesktopSystem;
+  tray: DesktopTray;
+  taskbar: DesktopTaskbar;
   screens: DesktopScreens;
   streaming: DesktopStreaming;
   plugins: DesktopPlugins;
   spotify: DesktopSpotify;
   passkeys: DesktopPasskeys;
+  updates: DesktopUpdates;
 
   /** Discord's own modules. Missing until they're there, and where they don't work. */
   native?: DesktopNative;
