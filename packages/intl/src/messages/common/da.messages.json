@@ -38,6 +38,7 @@
   "MUTE_CATEGORY": "Gør kategori stum",
   "MUTE_CHANNEL_GENERIC": "Gør kanal stum",
   "MUTE_CONVERSATION": "Gør samtale stum",
+  "MUTE_DM": "Gør **{name}** stum",
   "MUTE_DURATION_3_HOURS": "I 3 timer",
   "MUTE_DURATION_ALWAYS": "Indtil jeg slår det til igen",
   "MUTE_FORUM_POST": "Mute opslag",
@@ -64,6 +65,7 @@
   "UNMUTE_CATEGORY": "Fjern kategori-stumhed",
   "UNMUTE_CHANNEL_GENERIC": "Ophæv stumhed for kanal",
   "UNMUTE_CONVERSATION": "Ophæv stumhed for samtale",
+  "UNMUTE_DM": "Ophæv stumhed for **{name}**",
   "UNMUTE_FORUM_POST": "Mute ikke længere opslag",
   "UNMUTE_SERVER": "Ophæv stumhed for server",
   "UNMUTE_THREAD": "Ophæv stumhed i tråd"

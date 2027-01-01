@@ -42,6 +42,7 @@
   "MUTE_CATEGORY": "Заглушити категорію",
   "MUTE_CHANNEL_GENERIC": "Заглушити канал",
   "MUTE_CONVERSATION": "Заглушити розмову",
+  "MUTE_DM": "Заглушити **{name}**",
   "MUTE_DURATION_3_HOURS": "На 3 години",
   "MUTE_DURATION_ALWAYS": "До повторного ввімкнення",
   "MUTE_SERVER": "Заглушити сервер",
@@ -68,6 +69,7 @@
   "UNMUTE_CATEGORY": "Увімкнути мікрофон для категорії",
   "UNMUTE_CHANNEL_GENERIC": "Увімкнути звук каналу",
   "UNMUTE_CONVERSATION": "Увімкнути звук розмови",
+  "UNMUTE_DM": "Увімкнути мікрофон користувача **{name}**",
   "UNMUTE_SERVER": "Увімкнути звук сервера",
   "UNMUTE_THREAD": "Увімкнути гілку",
   "UPLOAD": "Завантажити"

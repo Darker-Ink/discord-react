@@ -4,6 +4,8 @@ import type { Source } from '../source.ts';
 import { writeArea } from '../writeArea.ts';
 import { writeTypes } from '../writeTypes.ts';
 
+const OWN = 'own';
+
 /**
  * Writes all areas again with the messages they have now. Use it with newer text from Discord, or after a merge conflict:
  * fix the English file, and this does the other languages.
@@ -15,8 +17,8 @@ export const sync = async (source: Source, locales: string[]) => {
     const messages = getEnglishText(area);
     const names = Object.keys(messages);
 
-    if (!names.some((name) => name in source)) {
-      // It's text of our own.
+    // Text of our own is only in English and written by hand.
+    if (area === OWN) {
       continue;
     }
 
