@@ -38,7 +38,8 @@ export interface LocationMetadata {
 }
 
 export const createRegistrationActions = (rest: Rest, start: (token: string) => void) => ({
-  getLocationMetadata: () => rest.get<LocationMetadata>(Routes.auth.locationMetadata, { withoutToken: true, retries: 2 }),
+  getLocationMetadata: () =>
+    rest.get<LocationMetadata>(Routes.auth.locationMetadata, { withoutToken: true, retries: 2 }),
 
   /** Makes an account and logs in with it. */
   register: async ({ globalName, dateOfBirth, wantsEmails, invite, ...registration }: Registration) => {

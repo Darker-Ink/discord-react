@@ -199,6 +199,13 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     }
   };
 
+  // Discord gives new ones after some changes, like of the password. The next connection needs that.
+  dispatcher.subscribe('LOGIN', ({ token: nextToken }) => {
+    if (token) {
+      token = nextToken;
+    }
+  });
+
   globalThis.addEventListener?.('online', () => checkConnection(5 * SECOND));
 
   globalThis.addEventListener?.('offline', () => {

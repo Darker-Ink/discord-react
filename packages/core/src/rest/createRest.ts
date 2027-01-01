@@ -170,11 +170,11 @@ export const createRest = ({
     /** For the body of a registration. Other requests without a token send it by themselves. */
     getFingerprint: fingerprint.get,
 
-    /** Call it when another account logs in. */
-    resetIdentity: () => {
-      fingerprint.clear();
-      challenges.forgetMfa();
-    },
+    /** Once there's an account. */
+    clearFingerprint: fingerprint.clear,
+
+    /** Asks for two-factor authentication again, for when someone else may use the client. */
+    forgetMfa: challenges.forgetMfa,
   };
 };
 

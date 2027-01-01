@@ -39,7 +39,8 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, endpoints: overr
 
   const actions = createActions({ endpoints, rest, gateway, dispatcher, stores });
 
-  dispatcher.subscribe('LOGIN', rest.resetIdentity);
+  dispatcher.subscribe('LOGIN', rest.clearFingerprint);
+  dispatcher.subscribe('LOGOUT', rest.forgetMfa);
 
   dispatcher.subscribe('READY', ({ newToken: token }) => {
     if (token) {

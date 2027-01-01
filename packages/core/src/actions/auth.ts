@@ -73,10 +73,10 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
         onToken: start,
 
         exchangeTicket: async (ticket) => {
-          const { encrypted_token: token } = await rest.post<{ encrypted_token: string }>(
-            Routes.auth.remoteAuthLogin,
-            { body: { ticket }, ...FORM_REQUEST },
-          );
+          const { encrypted_token: token } = await rest.post<{ encrypted_token: string }>(Routes.auth.remoteAuthLogin, {
+            body: { ticket },
+            ...FORM_REQUEST,
+          });
 
           return token;
         },
