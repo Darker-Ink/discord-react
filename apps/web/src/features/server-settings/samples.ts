@@ -6,10 +6,13 @@ import {
   StickerFormatType,
 } from 'discord-api-types/v10';
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
-import { closeLayer } from '@/features/settings';
+import { createElement } from 'react';
+import { ViewedRolesBar } from './components/viewed-roles/ViewedRolesBar';
+import { closeLayer, openLayer } from '@/features/settings';
 import { openServerSettings } from './lib/openServerSettings';
 import type { ServerPageKey } from './lib/pageList';
 import type { OnboardingQuestion } from './lib/onboarding';
+import { changeViewedRoles, stopViewing } from './lib/viewAsRole';
 import { serverSettingsModals } from './modals';
 
 const { KickMembers, ManageMessages, MentionEveryone } = PermissionFlagsBits;
@@ -81,6 +84,7 @@ const openTransfer = (needsEmailCode: boolean) =>
 
 /** One that's still open goes first, so that it starts afresh. */
 const openPage = (page: ServerPageKey) => () => {
+  stopViewing(guild.id);
   closeLayer();
   openServerSettings(guild.id, page);
 };
@@ -95,6 +99,11 @@ export const samples: ModalSamples = {
     'Soundboard page': openPage('soundboard'),
     Invites: openPage('invites'),
     'Roles page': openPage('roles'),
+
+    'Viewing as a role': () => {
+      changeViewedRoles(guild.id, ['302']);
+      void openLayer(() => Promise.resolve(() => createElement(ViewedRolesBar, { guildId: guild.id })));
+    },
 
     'Delete server': () => serverSettingsModals.deleteServer.open({ guild }),
     'Delete server, without MFA': () => serverSettingsModals.deleteServerByName.open({ guild }),

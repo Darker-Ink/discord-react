@@ -1,5 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { CircleInformationIcon, Divider, Switch, Text, TextInput } from 'discord-mana';
+import { canViewAsRole } from '@/features/server-settings/lib/viewAsRole';
 import { PromptNotice } from '@/features/server-settings/pages/roles/components/PromptNotice';
 import { RoleTabPage } from '@/features/server-settings/pages/roles/components/RoleTabPage';
 import { changeRole } from '@/features/server-settings/pages/roles/lib/rolesDraft';
@@ -9,6 +10,7 @@ import { RoleColorField } from './RoleColorField';
 import { RoleIconField } from './RoleIconField';
 import { RolePreview } from './RolePreview';
 import { RoleStyleField } from './RoleStyleField';
+import { ViewAsRoleField } from './ViewAsRoleField';
 import styles from './DisplayTab.module.css';
 
 const MAX_NAME_LENGTH = 100;
@@ -66,5 +68,15 @@ export const DisplayTab = ({ guild, role, isLocked, isNameFocused, header }: Rol
       onChange={(mentionable) => changeRole(role, { mentionable })}
       disabled={isLocked}
     />
+
+    {canViewAsRole(guild, role) && (
+      <>
+        <Divider className={styles.divider} />
+
+        <div className={styles.viewAs}>
+          <ViewAsRoleField guild={guild} role={role} />
+        </div>
+      </>
+    )}
   </RoleTabPage>
 );

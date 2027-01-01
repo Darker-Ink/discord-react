@@ -5,6 +5,7 @@ import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
 import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
+import { ViewedRolesBar } from '@/features/server-settings';
 import { TakenOverNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { CustomizePanels } from './CustomizePanels';
@@ -31,6 +32,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
 
       <div className={styles.notices}>
         <TakenOverNotice />
+        <ViewedRolesBar guildId={guildId} />
       </div>
 
       <div className={clsx(styles.channels, guildId && styles.ofServer)}>

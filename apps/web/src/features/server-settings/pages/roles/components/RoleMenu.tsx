@@ -1,6 +1,6 @@
 import type { Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { CopyIcon, Menu, MenuGroup, MenuItem, TrashIcon } from 'discord-mana';
+import { ArrowSmallRightIcon, CopyIcon, Menu, MenuGroup, MenuItem, TrashIcon } from 'discord-mana';
 import type { RoleActions } from '@/features/server-settings/pages/roles/hooks/useRoleActions';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 
@@ -29,6 +29,15 @@ export const RoleMenu = ({ role, actions, onClose }: RoleMenuProps) => {
             action={() => void actions.duplicate(role)}
           />
         </MenuGroup>
+      )}
+
+      {actions.canViewAs(role) && (
+        <MenuItem
+          id="view-as-role"
+          label={intl.string(t.VIEW_AS_ROLE)}
+          icon={ArrowSmallRightIcon}
+          action={() => actions.viewAs(role)}
+        />
       )}
 
       {copyIdItem}

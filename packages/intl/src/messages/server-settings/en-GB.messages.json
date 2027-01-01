@@ -33,5 +33,6 @@
   "ONBOARDING_PROMPT_THRESHOLD_ALERT_TITLE": "Changing answers to a drop-down",
   "SAFETY_REMOVE_RISKY_PERMS_MODAL_SUBTITLE": "With one easy click, you can disable risky permissions for the @everyone role",
   "TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED": "Partnered or Verified servers must reach out to the [Community team]({ticketUrl}) for ownership transfer requests. However, our Partner and Verified Server Programmes are currently paused and not able to handle any requests.",
-  "TRANSFER_OWNERSHIP_SERVER_SUBSCRIPTION_GUILD": "You are transferring a server with Server Monetisation enabled. Please also read our [Support Article]({server_subscription_owner_transfer_article})."
+  "TRANSFER_OWNERSHIP_SERVER_SUBSCRIPTION_GUILD": "You are transferring a server with Server Monetisation enabled. Please also read our [Support Article]({server_subscription_owner_transfer_article}).",
+  "VIEW_AS_ROLE": "View Server as Role"
 }

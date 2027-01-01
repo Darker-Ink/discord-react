@@ -1,0 +1,85 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding-inline: 8px;
+  font-size: 14px;
+  line-height: 36px;
+  color: var(--white);
+  background: var(--brand-600);
+  border-top: 1px solid var(--app-frame-border);
+  border-inline-start: 1px solid var(--app-frame-border);
+  border-start-start-radius: 8px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  font-weight: var(--font-weight-semibold);
+}
+
+.bar .button {
+  align-items: center;
+  height: fit-content;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  margin-inline-start: 16px;
+}
+
+.bar .button:hover {
+  background: var(--brand-530);
+}
+
+.buttonContent {
+  display: flex;
+}
+
+.side {
+  z-index: 1;
+}
+
+.bar .end {
+  margin-inline: 0 16px;
+}
+
+.arrow {
+  margin-inline-end: 8px;
+}
+
+.caret {
+  margin-inline-start: 8px;
+}
+
+/* Over the settings, where it's also what the window is dragged with. */
+.overLayer {
+  position: fixed;
+  top: 0;
+  z-index: 2000;
+  padding-inline: 0;
+  -webkit-app-region: drag;
+  inset-inline: 0;
+}
+
+.overLayer .content {
+  position: fixed;
+  inset-inline: 0;
+}
+
+.overLayer .button {
+  -webkit-app-region: no-drag;
+}
+
+:global(.platform-osx) .overLayer {
+  padding-inline-start: 76px;
+}
+
+:global(:is(.platform-win, .platform-linux)) .overLayer {
+  padding-inline-end: calc(var(--custom-app-top-bar-height) * 3 + var(--space-4) * 2);
+}

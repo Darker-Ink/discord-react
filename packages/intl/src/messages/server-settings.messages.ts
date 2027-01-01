@@ -330,6 +330,12 @@ export default defineMessages({
   UPDATE_COMMUNICATION_NOTIFICATIONS_CONFIRMATION: 'Yes, change the default',
   UPLOAD_ERROR_RATE_LIMIT: 'Rate Limited',
   UPLOAD_ERROR_RESIZE_ANIMATED: 'Cannot resize animated image',
+  VIEWING_AS_ROLES: 'You are viewing this server as {numRoles, plural, =0 {@everyone} one {# role} other {# roles}}.',
+  VIEWING_AS_ROLES_BACK: 'Back to Roles Settings',
+  VIEW_AS_ROLE: 'View Server As Role',
+  VIEW_AS_ROLES_NO_ACCESS: 'You do not have permissions to use this feature',
+  VIEW_AS_ROLE_DESCRIPTION:
+    'This will let you test what actions this role can take and what channels it can see. Only available to Server Owners and Admins.',
   WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR: 'Welcome messages require an author',
   WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE:
     'Welcome messages require both an author and a message of at least {minLength} characters.',

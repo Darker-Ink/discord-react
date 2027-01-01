@@ -14,4 +14,8 @@ export const createViewActions = ({ dispatcher }: ActionContext) => ({
 
     return () => dispatcher.dispatch('CHANNEL_CLOSE', { channelId });
   },
+
+  /** Shows a server the way someone with these roles sees it. Null goes back to what the user really can do. */
+  viewAsRoles: (guildId: string, roleIds: string[] | null) =>
+    dispatcher.dispatch('VIEWED_ROLES_CHANGE', { guildId, roleIds }),
 });

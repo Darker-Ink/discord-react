@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { useStore } from 'zustand';
 import { closeLayer, SettingsLayer } from '@/features/settings';
 import { OpenGuildContext } from '@/features/server-settings/hooks/useOpenGuild';
+import { ViewedRolesBar } from '@/features/server-settings/components/viewed-roles/ViewedRolesBar';
 import { useServerPages } from '@/features/server-settings/hooks/useServerPages';
 import type { ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { resetDrafts } from '@/features/server-settings/lib/pages';
@@ -32,6 +33,8 @@ const ServerSettingsWindow = ({ guild }: { guild: Guild }) => {
         onPageChange={(key) => serverSettingsStore.setState({ page: key as ServerPageKey })}
         onClose={closeLayer}
       />
+
+      <ViewedRolesBar guildId={guild.id} isOverLayer />
     </OpenGuildContext>
   );
 };

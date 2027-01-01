@@ -12,5 +12,7 @@ export const useRoleMenu = (role: Role, actions: RoleActions) => {
     <RoleMenu {...props} role={role} actions={actions} />
   ));
 
-  return { hasMenu: isDeveloper || actions.canChange(role), openContextMenu, contextMenu };
+  const hasMenu = isDeveloper || actions.canChange(role) || actions.canViewAs(role);
+
+  return { hasMenu, openContextMenu, contextMenu };
 };

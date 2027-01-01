@@ -2,6 +2,7 @@ import type { Guild, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { moderationModals } from '@/features/moderation';
+import { canViewAsRole, viewAsRole } from '@/features/server-settings/lib/viewAsRole';
 import { duplicateRole } from '@/features/server-settings/pages/roles/lib/duplicateRole';
 import { useEditedRoles } from './useEditedRoles';
 import { useRoleLock } from './useRoleLock';
@@ -18,6 +19,9 @@ export const useRoleActions = (guild: Guild, onDuplicate: (roleId: string) => vo
 
       return role.id !== guild.id && (!role.managed || isLinked) && !getLock(role);
     },
+
+    canViewAs: (role: Role) => canViewAsRole(guild, role),
+    viewAs: (role: Role) => viewAsRole(guild.id, role),
 
     duplicate: async (role: Role) => {
       try {
