@@ -14,12 +14,14 @@ export const createBackoff = ({ first, longest }: BackoffOptions) => {
   return {
     getFails: () => fails,
 
-    /** Takes the place of a try that still waits. */
+    /** Takes the place of a try that still waits. Returns how long this one does. */
     retry: (run: () => void) => {
       fails += 1;
       delay = Math.min(delay + 2 * delay * Math.random(), longest);
       cancel();
       timer = setTimeout(run, delay);
+
+      return delay;
     },
 
     /** It worked, so the next failure starts from the beginning. */

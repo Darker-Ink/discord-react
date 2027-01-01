@@ -2,7 +2,7 @@ import type { ClientProperties } from '@core/clientProperties';
 import { Capabilities, CloseCode, MINUTE, Opcode, SECOND } from '@core/constants';
 import type { Endpoints } from '@core/endpoints';
 import type { AppDispatcher } from '@core/events';
-import { getRetryDelay } from '@core/lib';
+import { createBackoff } from '@core/lib';
 import { createConnection, type Connection, type QosPayload } from './createConnection';
 import { normalizeEvent } from './normalize';
 import type { GatewayPayload } from './types';
@@ -53,8 +53,8 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
   /** Discord took the identify or resume, so other things can be sent. */
   let isEstablished = false;
 
-  let retries = 0;
-  let retryTimer: ReturnType<typeof setTimeout> | undefined;
+  const backoff = createBackoff(RETRY_DELAYS);
+  let refusedTimer: ReturnType<typeof setTimeout> | undefined;
 
   const setState = (state: ConnectionState, retryAt?: number) => {
     dispatcher.dispatch('CONNECTION_STATE_CHANGE', { state, retryAt });
@@ -97,7 +97,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
   };
 
   const establish = () => {
-    retries = 0;
+    backoff.reset();
     isEstablished = true;
   };
 
@@ -123,7 +123,8 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
 
   const drop = (code?: number) => {
     isEstablished = false;
-    clearTimeout(retryTimer);
+    backoff.cancel();
+    clearTimeout(refusedTimer);
     connection?.close(code);
     connection = null;
   };
@@ -175,7 +176,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
   /** A new password or two-factor method ends the connection, and replaces the token at about the same time. */
   const handleRefusedToken = () => {
     if (token && token !== usedToken) {
-      retries = 0;
+      backoff.reset();
       setState('reconnecting');
       open();
     } else {
@@ -190,8 +191,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
 
     if (code === CloseCode.AuthenticationFailed) {
       forgetSession();
-      clearTimeout(retryTimer);
-      retryTimer = setTimeout(handleRefusedToken, wasEstablished ? NEW_TOKEN_TIMEOUT : 0);
+      refusedTimer = setTimeout(handleRefusedToken, wasEstablished ? NEW_TOKEN_TIMEOUT : 0);
 
       return;
     }
@@ -201,15 +201,11 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
       session.resumeUrl = null;
     }
 
-    if (retries >= MAX_RETRIES_WITH_SESSION) {
+    if (backoff.getFails() >= MAX_RETRIES_WITH_SESSION) {
       forgetSession();
     }
 
-    const delay = getRetryDelay(retries, RETRY_DELAYS);
-
-    retries += 1;
-    setState('reconnecting', Date.now() + delay);
-    retryTimer = setTimeout(open, delay);
+    setState('reconnecting', Date.now() + backoff.retry(open));
   };
 
   /** Connects right away when it was waiting for the next try. */
@@ -217,7 +213,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     if (isEstablished) {
       connection?.check(timeout);
     } else if (token && !connection) {
-      retries = 0;
+      backoff.reset();
       setState('reconnecting');
       open();
     }
@@ -241,7 +237,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
   return {
     connect: (nextToken: string) => {
       token = nextToken;
-      retries = 0;
+      backoff.reset();
       forgetSession();
       setState('connecting');
       open();

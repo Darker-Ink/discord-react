@@ -1,6 +1,6 @@
 import { SECOND, VoiceCloseCode, VoiceOpcode } from '@core/constants';
 import type { RtcConnectionInfo, RtcKind, RtcState, VideoLayer, VideoQualityInfo } from '@core/types';
-import { createBackoff } from '@core/voice/createBackoff';
+import { createBackoff } from '@core/lib';
 import { createEncryption, type Encryption } from '@core/voice/e2ee/createEncryption';
 import type { EncryptionLibrary } from '@core/voice/e2ee/types';
 import { createVoiceSocket, type VoiceSocket } from '@core/voice/gateway/createVoiceSocket';

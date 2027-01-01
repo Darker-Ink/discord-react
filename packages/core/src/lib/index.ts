@@ -1,4 +1,5 @@
 export * from './attachmentUrls';
+export { createBackoff, type Backoff } from './createBackoff';
 export * from './base64';
 export * from './channelTypes';
 export * from './chunk';

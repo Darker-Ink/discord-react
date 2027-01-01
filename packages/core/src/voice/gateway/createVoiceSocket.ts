@@ -1,6 +1,6 @@
 import { MINUTE, SECOND, VOICE_GATEWAY_VERSION, VoiceCloseCode, VoiceOpcode } from '@core/constants';
 import { createHeartbeat } from '@core/gateway/createHeartbeat';
-import { createBackoff } from '@core/voice/createBackoff';
+import { createBackoff } from '@core/lib';
 import { createBinaryMessage, parseBinaryMessage, type VoiceMessage } from './message';
 import type { IdentifyPayload, VoiceIdentity } from './payloads';
 
