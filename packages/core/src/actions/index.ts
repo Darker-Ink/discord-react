@@ -93,7 +93,7 @@ export const createActions = (context: ActionContext) => {
   const settings = createSettingsActions(context);
   const uploader = createUploader(context);
 
-  const threads = createThreadActions(context);
+  const threads = createThreadActions(context, uploader);
 
   const stages = createStageActions(context);
 
@@ -126,7 +126,7 @@ export const createActions = (context: ActionContext) => {
     moderation: createModerationActions(context),
     onboarding: createOnboardingActions(context),
     privateChannels: createPrivateChannelActions(context),
-    readStates: createReadStateActions(context, threads.open),
+    readStates: createReadStateActions(context, threads),
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),
     reports: createReportActions(context),

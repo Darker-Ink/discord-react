@@ -189,6 +189,8 @@ export const createChannelsStore = (
         return isViewer(member.user_id) ? update(state, member.id ?? '', { member }) : state;
       },
 
+      THREAD_MEMBERSHIP_CHANGE: (state, { threadId, member }) => update(state, threadId, { member }),
+
       THREAD_MEMBERS_UPDATE: (state, payload) => {
         const { id, member_count: memberCount, added_members: added = [], removed_member_ids: removed = [] } = payload;
         const own = added.find(({ user_id: userId }) => isViewer(userId));

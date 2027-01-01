@@ -802,6 +802,8 @@ export const ForumTagMatch = {
   All: 'match_all',
 } as const;
 
+export type ForumTagMatch = (typeof ForumTagMatch)[keyof typeof ForumTagMatch];
+
 /** What makes a sound in a thread. Without one of these it's what its channel does. */
 export const ThreadMemberFlags = {
   AllMessages: 1 << 1,

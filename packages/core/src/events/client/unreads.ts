@@ -1,4 +1,5 @@
 import type { RawChannel } from '@core/gateway/normalize';
+import type { ArchivedThreadList } from '@core/stores/archivedThreads';
 import type { Message, ThreadMember } from '@core/types';
 
 export interface ChannelRead {
@@ -18,12 +19,9 @@ export interface ThreadsLoaded {
 
   /** The user's own, for the threads that they're in. */
   members?: ThreadMember[];
-
-  /** Forums only. */
-  firstMessages?: Message[];
-
-  mostRecentMessages?: (Message | null)[];
 }
+
+type PreviewedMessages = Record<string, Message | null>;
 
 export interface UnreadClientEvents {
   /** The user looks at the app. Report it, or everything counts as unseen. */
@@ -42,4 +40,16 @@ export interface UnreadClientEvents {
 
   /** Threads that were searched for. They aren't always active. */
   THREADS_LOADED: ThreadsLoaded;
+
+  /** The first messages of posts and the newest ones of channels, by channel id. Null when there's none. */
+  MESSAGE_PREVIEWS_LOADED: { first?: PreviewedMessages; latest?: PreviewedMessages };
+
+  /** How far archived threads are loaded, by `getArchivedListKey`. */
+  ARCHIVED_THREADS_CHANGE: { key: string; channelId: string; change: Partial<Omit<ArchivedThreadList, 'channelId'>> };
+
+  /** Sorts the posts of a forum again. */
+  FORUM_REFRESH: { forumId: string };
+
+  /** The user joined or left, before Discord says so. */
+  THREAD_MEMBERSHIP_CHANGE: { threadId: string; member: ThreadMember | undefined };
 }

@@ -1,4 +1,5 @@
 import type { ActionContext } from '@core/actions/context';
+import type { ThreadActions } from '@core/actions/threads';
 import { ReadStateType, Routes } from '@core/constants';
 import { isForum, getSnowflakeAt } from '@core/lib';
 import { cleanUpReadStates } from './cleanUpReadStates';
@@ -7,7 +8,7 @@ import { createBulkRead } from './createBulkRead';
 import { createMarkUnread } from './markUnread';
 
 /** What the user is looking at is read by itself, see `views`. These are for everything they do on purpose. */
-export const createReadStateActions = (context: ActionContext, openThread: (threadId: string) => Promise<void>) => {
+export const createReadStateActions = (context: ActionContext, threads: ThreadActions) => {
   const { rest, dispatcher, stores } = context;
   const acknowledger = createAcknowledger(context);
   const { readGuilds, readInside } = createBulkRead(context, acknowledger);
@@ -30,7 +31,7 @@ export const createReadStateActions = (context: ActionContext, openThread: (thre
       await readInside(channel);
     },
 
-    markUnread: createMarkUnread(context, acknowledger, openThread),
+    markUnread: createMarkUnread(context, acknowledger, threads),
 
     /** All channels, joined threads and events of these servers. */
     markGuildsRead: (guildIds: string[]) => readGuilds(guildIds),

@@ -1,5 +1,5 @@
 import type { RawChannel } from '@core/gateway/normalize';
-import type { User } from '@core/types';
+import type { Message, User } from '@core/types';
 
 export interface ChannelLatest {
   id: string;
@@ -15,5 +15,9 @@ export interface ChannelEvents {
   CHANNEL_SYNC: { guild_id: string; channels: RawChannel[]; integrity_check?: boolean };
   CHANNEL_RECIPIENT_ADD: { channel_id: string; user: User; nick?: string };
   CHANNEL_RECIPIENT_REMOVE: { channel_id: string; user: User };
+
+  /** What was asked for with `RequestLastMessages`. */
+  LAST_MESSAGES: { guild_id: string; messages: Message[] };
+
   CHANNEL_UNREAD_UPDATE: { guild_id: string; channel_unread_updates: ChannelLatest[] };
 }

@@ -1,10 +1,11 @@
-import { createStore, type StoreApi } from 'zustand/vanilla';
+import type { StoreApi } from 'zustand/vanilla';
 import { ReadStateType } from '@core/constants';
-import { createScheduler, isEqual } from '@core/lib';
+import { isEqual } from '@core/lib';
 import type { PermissionReader } from '@core/permissions';
 import type { ChannelUnread } from '@core/types';
 import type { UnreadReader } from '@core/unreads';
 import type { ChannelsState } from './channels';
+import { createDerivedStore } from './createDerivedStore';
 import type { CurrentUserState } from './currentUser';
 import type { FeatureReadStatesState } from './featureReadStates';
 import type { GuildsState } from './guilds';
@@ -82,8 +83,6 @@ export const createGuildUnreadsStore = (
   }: UsedStores,
   { unreads, permissions }: Readers,
 ): StoreApi<GuildUnreadsState> => {
-  const store = createStore<GuildUnreadsState>(() => ({ unreads: {} }));
-
   /** What the unreads of a server were calculated from. */
   const sources = new Map<string, unknown[]>();
 
@@ -119,15 +118,21 @@ export const createGuildUnreadsStore = (
   };
 
   /** `known` are the channels that aren't looked at again. */
-  const calculateGuild = (guildId: string, channelIds: string[], known: Record<string, ChannelUnread>) => {
-    const previous = store.getState().unreads[guildId];
+  const calculateGuild = (
+    guildId: string,
+    previous: GuildUnread | undefined,
+    channelIds: string[],
+    known: Record<string, ChannelUnread>,
+  ) => {
     const next = { ...known };
 
     for (const id of channelIds) {
       const unread = readChannel(id);
 
       if (unread) {
-        next[id] = isEqual(previous?.channels[id], unread) ? previous.channels[id] : unread;
+        const last = previous?.channels[id];
+
+        next[id] = last && isEqual(last, unread) ? last : unread;
       } else {
         delete next[id];
       }
@@ -144,25 +149,27 @@ export const createGuildUnreadsStore = (
     return isUnchanged ? previous : sumUp(next, hasUnreadEvents);
   };
 
-  const updateGuild = (guildId: string, changedInGuild: string[]) => {
-    const previous = store.getState().unreads[guildId];
+  const updateGuild = (guildId: string, previous: GuildUnread | undefined, changedInGuild: string[]) => {
     const current = getSources(guildId);
 
     if (!previous || changedIds === null || !haveSameItems(sources.get(guildId), current)) {
       sources.set(guildId, current);
 
-      return calculateGuild(guildId, Object.keys(channels.getState().byGuild[guildId] ?? {}), {});
+      return calculateGuild(guildId, previous, Object.keys(channels.getState().byGuild[guildId] ?? {}), {});
     }
 
-    return changedInGuild.length > 0 ? calculateGuild(guildId, changedInGuild, previous.channels) : previous;
+    return changedInGuild.length > 0 ? calculateGuild(guildId, previous, changedInGuild, previous.channels) : previous;
   };
 
-  const update = () => {
-    const { unreads: previous } = store.getState();
+  const calculate = ({ unreads: previous }: GuildUnreadsState): GuildUnreadsState => {
     const all = channels.getState().channels;
     const changedByGuild = Map.groupBy(new Set(changedIds), (id) => all[id]?.guild_id);
     const guildIds = Object.keys(guilds.getState().guilds);
-    const next = Object.fromEntries(guildIds.map((id) => [id, updateGuild(id, changedByGuild.get(id) ?? [])]));
+
+    const next = Object.fromEntries(
+      guildIds.map((id) => [id, updateGuild(id, previous[id], changedByGuild.get(id) ?? [])]),
+    );
+
     const hasLeft = Object.keys(previous).length !== guildIds.length;
 
     changedIds = [];
@@ -171,33 +178,16 @@ export const createGuildUnreadsStore = (
       sources.delete(id);
     }
 
-    if (hasLeft || guildIds.some((id) => next[id] !== previous[id])) {
-      store.setState({ unreads: next });
-    }
+    return hasLeft || guildIds.some((id) => next[id] !== previous[id]) ? { unreads: next } : { unreads: previous };
   };
-
-  // One event can change several stores.
-  const schedule = createScheduler(update);
 
   readStates.subscribe(({ changedIds: changed }) => {
     changedIds = changed && changedIds && [...changedIds, ...changed];
   });
 
-  const followed: StoreApi<unknown>[] = [
-    currentUser,
-    guilds,
-    members,
-    channels,
-    guildSettings,
-    userSettings,
-    viewedRoles,
-    readStates,
-    featureReadStates,
-  ];
-
-  for (const { subscribe } of followed) {
-    subscribe(schedule);
-  }
-
-  return store;
+  return createDerivedStore<GuildUnreadsState>(
+    [currentUser, guilds, members, channels, guildSettings, userSettings, viewedRoles, readStates, featureReadStates],
+    { unreads: {} },
+    calculate,
+  );
 };

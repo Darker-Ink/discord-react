@@ -285,6 +285,16 @@ export const createReadStatesStore = (
         return finish(state);
       },
 
+      FORUM_UNREADS: (state, { threads = [] }) => {
+        for (const { thread_id: threadId, count } of threads) {
+          if (count !== undefined) {
+            update(threadId, { unreadCount: count, isEstimated: false });
+          }
+        }
+
+        return finish(state);
+      },
+
       CHANNEL_PINS_UPDATE: (state, { channel_id: channelId, last_pin_timestamp: latestPin = null }) => {
         update(channelId, { latestPin });
 

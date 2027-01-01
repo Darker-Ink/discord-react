@@ -93,6 +93,14 @@ export const createUsersStore = createEventStore<UsersState>({
     MESSAGE_CREATE: (state, message) => mergeUsers(state, getMessageUsers(message)),
     MESSAGES_LOADED: (state, { messages }) => mergeUsers(state, messages.flatMap(getMessageUsers)),
     SEARCH_LOADED: (state, { page }) => mergeUsers(state, page.messages.flatMap(getMessageUsers)),
+    LAST_MESSAGES: (state, { messages }) => mergeUsers(state, messages.flatMap(getMessageUsers)),
+
+    MESSAGE_PREVIEWS_LOADED: (state, { first = {}, latest = {} }) => {
+      const messages = [...Object.values(first), ...Object.values(latest)].filter((message) => message !== null);
+
+      return mergeUsers(state, messages.flatMap(getMessageUsers));
+    },
+
     REACTORS_LOADED: (state, { users }) => mergeUsers(state, users),
 
     VOICE_STATE_UPDATE_BATCH: (state, { voice_states: voiceStates }) => {

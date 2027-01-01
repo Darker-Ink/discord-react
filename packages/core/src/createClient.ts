@@ -5,6 +5,7 @@ import { createDispatcher, type AppEvents } from '@core/events';
 import { createGateway } from '@core/gateway';
 import { createRest, type ChallengeHandlers } from '@core/rest';
 import { createReaders, createStores } from '@core/stores';
+import { createForumReader } from '@core/threads';
 
 export interface ClientOptions extends ChallengeHandlers {
   getProperties: () => ClientProperties;
@@ -69,6 +70,7 @@ export const createClient = ({
     endpoints,
     stores,
     ...readers,
+    forums: createForumReader(stores, readers.unreads),
     rest,
     gateway,
   };

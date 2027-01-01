@@ -1,16 +1,10 @@
-import { createStore, type StoreApi } from 'zustand/vanilla';
+import type { StoreApi } from 'zustand/vanilla';
 import { ChannelType, DIRECT_MESSAGES } from '@core/constants';
-import {
-  compareSnowflakes,
-  createScheduler,
-  keepEqual,
-  isListedPrivateChannel,
-  isPrivateChannel,
-  getSnowflakeAt,
-} from '@core/lib';
+import { compareSnowflakes, isListedPrivateChannel, isPrivateChannel, getSnowflakeAt, keepEqual } from '@core/lib';
 import type { Channel } from '@core/types';
 import { isFavorited } from '@core/unreads';
 import type { ChannelsState } from './channels';
+import { createDerivedStore } from './createDerivedStore';
 import type { GuildSettingsState } from './guildSettings';
 import type { ReadStatesState } from './readStates';
 
@@ -63,8 +57,6 @@ export const createPrivateChannelsStore = ({
   guildSettings,
   readStates,
 }: UsedStores): StoreApi<PrivateChannelsState> => {
-  const store = createStore<PrivateChannelsState>(() => EMPTY);
-
   /** An answered message request goes to the top, even when its last message is old. */
   const getActivity = ({ id, is_message_request_timestamp: requestedAt }: Channel) => {
     const latestId = readStates.getState().readStates.get(id)?.latestId ?? id;
@@ -73,8 +65,7 @@ export const createPrivateChannelsStore = ({
     return compareSnowflakes(latestId, requestId) > 0 ? latestId : requestId;
   };
 
-  const update = () => {
-    const previous = store.getState();
+  const calculate = (previous: PrivateChannelsState): PrivateChannelsState => {
     const settings = guildSettings.getState().settings[DIRECT_MESSAGES];
 
     const all = Object.values(channels.getState().byGuild[DIRECT_MESSAGES] ?? {});
@@ -108,22 +99,21 @@ export const createPrivateChannelsStore = ({
       directMessageIds: getDirectMessageIds(all),
     };
 
-    store.setState(keepEqual(previous, next));
+    return keepEqual(previous, next);
   };
 
-  const schedule = createScheduler(update);
-
-  channels.subscribe(schedule);
-  guildSettings.subscribe(schedule);
-
   // Messages of servers don't change anything here.
-  readStates.subscribe(({ changedIds }) => {
-    const all = channels.getState().channels;
+  const ownReadStates: Pick<StoreApi<ReadStatesState>, 'subscribe'> = {
+    subscribe: (listener) => {
+      return readStates.subscribe((state, previous) => {
+        const all = channels.getState().channels;
 
-    if (!changedIds || changedIds.some((id) => all[id] && isPrivateChannel(all[id]))) {
-      schedule();
-    }
-  });
+        if (!state.changedIds || state.changedIds.some((id) => all[id] && isPrivateChannel(all[id]))) {
+          listener(state, previous);
+        }
+      });
+    },
+  };
 
-  return store;
+  return createDerivedStore<PrivateChannelsState>([channels, guildSettings, ownReadStates], EMPTY, calculate);
 };

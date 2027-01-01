@@ -1,0 +1,83 @@
+import type { StoreApi } from 'zustand/vanilla';
+import { ForumSortOrder, ForumTagMatch } from '@core/constants';
+import { compareSnowflakes, isActiveThread, isPinnedPost, isThread } from '@core/lib';
+import type { ArchivedThreadsState } from '@core/stores/archivedThreads';
+import type { ChannelsState } from '@core/stores/channels';
+import type { ForumPostsState } from '@core/stores/forumPosts';
+import type { ReadStatesState } from '@core/stores/readStates';
+import type { Channel, ForumFilter } from '@core/types';
+import type { UnreadReader } from '@core/unreads';
+import { getArchivedListKey } from './getArchivedListKey';
+import { matchesTags, sortPosts } from './sortPosts';
+
+interface UsedStores {
+  channels: StoreApi<ChannelsState>;
+  readStates: StoreApi<ReadStatesState>;
+  forumPosts: StoreApi<ForumPostsState>;
+  archivedThreads: StoreApi<ArchivedThreadsState>;
+}
+
+/** Puts the posts of a forum and the archived threads of a channel in order. */
+export const createForumReader = (
+  { channels, readStates, forumPosts, archivedThreads }: UsedStores,
+  unreads: UnreadReader,
+) => {
+  const getChannel = (id: string | null | undefined) => channels.getState().channels[id ?? ''];
+  const getReadState = (id: string) => readStates.getState().readStates.get(id);
+  const getLatestId = ({ id }: Channel) => getReadState(id)?.latestId ?? id;
+
+  const getThreads = (parentId: string) => {
+    const { byGuild } = channels.getState();
+    const inGuild = Object.values(byGuild[getChannel(parentId)?.guild_id ?? ''] ?? {});
+
+    return inGuild.filter((channel) => channel.parent_id === parentId && isThread(channel));
+  };
+
+  return {
+    /** How a forum looks before the user picks something else. */
+    getDefaultFilter: (forum: Channel): ForumFilter => ({
+      sortOrder: forum.default_sort_order ?? ForumSortOrder.LatestActivity,
+      tagIds: [],
+      tagMatch: (forum.default_tag_setting as ForumTagMatch | undefined) ?? ForumTagMatch.Some,
+    }),
+
+    /**
+     * The open posts of a forum. Their order stays as it was when the user opened the forum, until `threads.refresh`.
+     * `forumPosts` has how many were made since.
+     */
+    getActivePosts: (forumId: string, filter: ForumFilter): Channel[] => {
+      const shownIds = forumPosts.getState().forums[forumId]?.ids[filter.sortOrder] ?? [];
+
+      return shownIds.flatMap((id) => getChannel(id) ?? []).filter((post) => matchesTags(post, filter));
+    },
+
+    /** The closed posts of a forum or threads of a channel, as far as `threads.loadArchived` loaded them. */
+    getArchivedThreads: (channelId: string, filter: ForumFilter): Channel[] => {
+      const list = archivedThreads.getState().lists[getArchivedListKey(channelId, filter)];
+
+      if (!list) {
+        return [];
+      }
+
+      // Other searches can have found older ones. They would leave a gap.
+      const isLoaded = (thread: Channel) => {
+        return !list.hasMore || !list.oldestId || compareSnowflakes(getLatestId(thread), list.oldestId) >= 0;
+      };
+
+      const archived = getThreads(channelId).filter((thread) => {
+        return !isActiveThread(thread) && !isPinnedPost(thread) && matchesTags(thread, filter) && isLoaded(thread);
+      });
+
+      return sortPosts(archived, filter.sortOrder, getLatestId);
+    },
+
+    /** Whether a post was made since the user last looked at the forum, and they didn't open it yet. */
+    isNewPost: (post: Channel) => {
+      const seenId = getReadState(post.parent_id ?? '')?.lastReadIdOnOpen;
+
+      return unreads.isNewPost(post, getReadState(post.id), seenId);
+    },
+  };
+};
+
+export type ForumReader = ReturnType<typeof createForumReader>;

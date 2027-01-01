@@ -1,4 +1,5 @@
 import type { ActionContext } from '@core/actions/context';
+import type { ThreadActions } from '@core/actions/threads';
 import { Routes } from '@core/constants';
 import { getPreviousSnowflake, isLocalMessage, isNewer, isThread } from '@core/lib';
 import type { Message } from '@core/types';
@@ -8,7 +9,7 @@ import type { Acknowledger } from './createAcknowledger';
 export const createMarkUnread = (
   { rest, dispatcher, stores, mentions }: ActionContext,
   { cancel }: Acknowledger,
-  openThread: (threadId: string) => Promise<void>,
+  threads: ThreadActions,
 ) => {
   return async ({ channel_id: channelId, id }: Message) => {
     const channel = stores.channels.getState().channels[channelId];
@@ -25,7 +26,11 @@ export const createMarkUnread = (
     const mentionCount = unread.filter((message) => mentions.getMentionKind(message) !== null).length;
 
     if (channel && isThread(channel)) {
-      await openThread(channelId);
+      await threads.reopen(channelId);
+
+      if (!channel.member) {
+        await threads.join(channelId);
+      }
     }
 
     cancel(channelId);

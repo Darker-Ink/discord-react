@@ -1,8 +1,10 @@
 import type { AppDispatcher } from '@core/events';
 import { createAccountStore } from './account';
 import { createCallsStore } from './calls';
+import { createArchivedThreadsStore } from './archivedThreads';
 import { createChannelsStore } from './channels';
 import { createCurrentUserStore } from './currentUser';
+import { createForumPostsStore } from './forumPosts';
 import { createFriendsStore } from './friends';
 import { createFriendSuggestionsStore } from './friendSuggestions';
 import { createGuildListStore } from './guildList';
@@ -25,6 +27,7 @@ import { createMemberCountsStore } from './memberCounts';
 import { createMemberListsStore } from './memberLists';
 import { createMemberSearchesStore } from './memberSearches';
 import { createMembersStore } from './members';
+import { createMessagePreviewsStore } from './messagePreviews';
 import { createMessagesStore } from './messages';
 import { createNotesStore } from './notes';
 import { createOwnPresenceStore } from './ownPresence';
@@ -108,18 +111,22 @@ export const createStores = (dispatcher: AppDispatcher) => {
     serverLists: createServerListsStore(dispatcher),
     scheduledEvents: createScheduledEventsStore(dispatcher),
     eventRsvps: createEventRsvpsStore(dispatcher),
+    archivedThreads: createArchivedThreadsStore(dispatcher),
     views: createViewsStore(dispatcher),
   };
 
   const ownPresence = createOwnPresenceStore(independent);
   const readers = createReaders(independent);
   const messages = createMessagesStore(dispatcher, independent);
+  const messagePreviews = createMessagePreviewsStore(dispatcher, independent);
   const readStates = createReadStatesStore(dispatcher, { ...independent, messages }, readers);
+  const forumPosts = createForumPostsStore(dispatcher, { ...independent, readStates });
   const featureReadStates = createFeatureReadStatesStore(dispatcher, independent);
 
   return {
     ...independent,
     messages,
+    messagePreviews,
     readStates,
     ownPresence,
     threadMemberLists: createThreadMemberListsStore({ ...independent, ownPresence }),
@@ -129,6 +136,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
 
     friends: createFriendsStore(independent),
     featureReadStates,
+    forumPosts,
     privateChannels: createPrivateChannelsStore({ ...independent, readStates }),
     guildList: createGuildListStore(independent),
     guildUnreads: createGuildUnreadsStore({ ...independent, readStates, featureReadStates }, readers),

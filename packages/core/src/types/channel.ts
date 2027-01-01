@@ -96,6 +96,9 @@ export interface Channel {
   /** In minutes. For new threads. */
   default_auto_archive_duration?: number;
 
+  /** Threads only. When something other than a message happened in it. */
+  last_non_message_activity_timestamp?: string | null;
+
   /** In seconds. For new threads. */
   default_thread_rate_limit_per_user?: number;
 }

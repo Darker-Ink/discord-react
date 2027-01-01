@@ -1,6 +1,8 @@
 export type { AccountState } from './account';
 export type { Call, CallsState } from './calls';
+export * from './archivedThreads';
 export * from './channels';
+export * from './forumPosts';
 export * from './createEventStore';
 export * from './createReaders';
 export * from './createStores';
@@ -18,6 +20,7 @@ export * from './memberCounts';
 export * from './memberLists';
 export * from './members';
 export * from './memberSearches';
+export * from './messagePreviews';
 export * from './messages';
 export * from './ownPresence';
 export * from './pins';

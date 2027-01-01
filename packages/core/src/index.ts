@@ -21,6 +21,7 @@ export * from './rest';
 export * from './search';
 export * from './scheduledEvents';
 export * from './stores';
+export * from './threads';
 export * from './types';
 export * from './unreads';
 export * from './userSettings';

@@ -1,7 +1,6 @@
 export * from './base64';
 export * from './channelTypes';
 export * from './chunk';
-export * from './createScheduler';
 export * from './editable';
 export * from './escapeRegExp';
 export * from './loadable';
@@ -19,5 +18,6 @@ export * from './snowflake';
 export * from './sortChannels';
 export * from './sortRecipients';
 export * from './updateItems';
+export * from './threads';
 export * from './wait';
 export * from './waitUntilOnline';
