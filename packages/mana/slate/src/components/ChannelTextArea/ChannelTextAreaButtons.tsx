@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ComponentProps,
   type ReactNode,
   type Ref,
   type RefObject,
@@ -283,6 +284,7 @@ export const EmojiButton = ({
   onMouseDown,
   'aria-label': ariaLabel,
   'aria-controls': ariaControls,
+  focusProps = { offset: { top: 4, bottom: 4, left: -4, right: -4 } },
 }: {
   ref?: Ref<HTMLElement>;
   className?: string;
@@ -291,6 +293,7 @@ export const EmojiButton = ({
   onMouseDown?: () => void;
   'aria-label'?: string;
   'aria-controls'?: string;
+  focusProps?: ComponentProps<typeof Clickable>['focusProps'];
 }) => {
   const text = useChatInputI18n();
   const [hovered, setHovered] = useState(false);
@@ -321,7 +324,7 @@ export const EmojiButton = ({
       aria-label={ariaLabel ?? text.CHAT_INPUT_BUTTON_INSERT_EMOJI}
       aria-controls={ariaControls}
       tabIndex={0}
-      focusProps={{ offset: { top: 4, bottom: 4, left: -4, right: -4 } }}
+      focusProps={focusProps}
     >
       <animated.div
         className={emojiStyles.spriteContainer}

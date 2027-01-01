@@ -1,4 +1,12 @@
-import { useContext, useMemo, type ComponentType, type ReactNode, type Ref } from 'react';
+import {
+  isValidElement,
+  useContext,
+  useMemo,
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import clsx from 'clsx';
 import {
   Button as AriaButton,
@@ -33,12 +41,14 @@ const TEXT_VARIANTS: Record<TagGroupSize, TextVariant> = {
 const ICON_SIZES: Record<TagGroupSize, IconSize> = { xs: 'xxs', sm: 'xs', md: 'sm' };
 
 export type TagGraphic =
+  | ReactElement
   | ComponentType<{ size?: IconSize; color?: IconColor }>
   | { type: 'role'; color: string }
   | { type: 'avatar'; src: string }
   | { type: 'image'; src: string };
 
 const TagGraphicView = ({ graphic, size }: { graphic: TagGraphic; size: TagGroupSize }) => {
+  if (isValidElement(graphic)) return graphic;
   if ('type' in graphic) {
     switch (graphic.type) {
       case 'role':

@@ -1,35 +1,9 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useMemo, useReducer, useRef, useState, type KeyboardEvent } from 'react';
+import { matchSorter } from 'match-sorter';
 import moment, { type Moment } from 'moment';
 import type { ListboxOption } from '../Listbox';
 import { SearchableSelect, type SearchableSelectProps } from '../SearchableSelect';
-
-const LEADING_ZEROS = /^[0]+/;
-const ZERO_MINUTES = /:00/;
-const AM = /(AM|ΠΜ|सुबह)/i;
-const PM = /(PM|ΜΜ|शाम)/i;
-const WHITESPACE = /\s+/;
-
-const normalizeAM = (value: string) =>
-  value.replace(LEADING_ZEROS, '').replace(ZERO_MINUTES, '').replace(AM, '').replace(WHITESPACE, '');
-
-const normalizePM = (value: string) => value.replace(LEADING_ZEROS, '').replace(PM, '').replace(WHITESPACE, '');
-
-const LABEL_FORMAT = 'LT';
-
-// Reads a typed time ("3:30 pm", "15.30") on the given day.
-const parseTime = (day: Moment | null | undefined, text: string) => {
-  const query = text.toUpperCase().trim();
-  if (query.length === 0) return undefined;
-  for (const format of [LABEL_FORMAT, 'H:mm', 'H.mm']) {
-    const parsed = moment(`${day?.format('YYYY-MM-DD')} ${query}`, `YYYY-MM-DD ${format}`);
-    if (normalizeAM(parsed.format(format)) === normalizeAM(query)) return parsed;
-  }
-  return undefined;
-};
-
-const REFERENCE_DAY = moment('2021-04-12T00:00:00');
-
-const withTimeOf = (day: Moment, time: Moment) => day.clone().hours(time.hour()).minutes(time.minutes()).seconds(0);
+import { parseTime } from './parseTime';
 
 interface TimeOption extends ListboxOption<Moment> {
   id: string;
@@ -37,95 +11,27 @@ interface TimeOption extends ListboxOption<Moment> {
   value: Moment;
 }
 
-const byTime = (a: TimeOption, b: TimeOption) => a.value.unix() - b.value.unix();
+const byTime = (a: TimeOption, b: TimeOption) => a.value.valueOf() - b.value.valueOf();
 
-// The day's times every `intervalInMinutes`, plus times the user typed that aren't on the grid.
-class TimeOptions {
-  intervalInMinutes: number;
-  labelFormat: string;
-  options: TimeOption[] = [];
-  private index: Record<number, Moment> = {};
+/** Every step of the day, without the hour that the clocks skip. */
+const createTimes = (day: Moment, intervalInMinutes: number) => {
+  const times: Moment[] = [];
 
-  constructor({
-    intervalInMinutes = 15,
-    labelFormat = LABEL_FORMAT,
-  }: { intervalInMinutes?: number; labelFormat?: string } = {}) {
-    if (intervalInMinutes <= 0) throw Error(`intervalInMinutes should be positive number, got ${intervalInMinutes}`);
-    this.intervalInMinutes = intervalInMinutes;
-    this.labelFormat = labelFormat;
-    this.generateTimeOptions();
-  }
+  for (let minutes = 0; minutes < 24 * 60; minutes += intervalInMinutes) {
+    const time = day
+      .clone()
+      .startOf('day')
+      .set({ hour: Math.floor(minutes / 60), minute: minutes % 60 });
 
-  lookupByValue(value: Moment | null | undefined) {
-    if (value == null) return undefined;
-    return this.index[withTimeOf(REFERENCE_DAY, value).unix()];
-  }
-
-  private createLabel(time: Moment) {
-    return time.locale(moment.locale()).format(this.labelFormat);
-  }
-
-  private generateTimeOptions() {
-    this.options = [];
-    this.index = {};
-    const start = moment(REFERENCE_DAY);
-    const end = moment(start).add(1, 'day');
-    const time = moment(start);
-    while (time < end) {
-      const option = this.createOption(time.clone());
-      this.options.push(option);
-      this.index[option.value.unix()] = option.value;
-      time.add(this.intervalInMinutes, 'minutes');
+    if (time.hour() === Math.floor(minutes / 60)) {
+      times.push(time);
     }
   }
 
-  private createOption(time: Moment): TimeOption {
-    const value = withTimeOf(REFERENCE_DAY, time);
-    return { id: value.toISOString(), label: this.createLabel(value), value };
-  }
+  return times;
+};
 
-  private addOption(time: Moment) {
-    const value = withTimeOf(REFERENCE_DAY, time);
-    this.index[value.unix()] = value;
-    this.options.push({ id: value.toISOString(), label: this.createLabel(value), value });
-    this.options.sort(byTime);
-    return time;
-  }
-
-  private guessOptions(query: string) {
-    const guesses: Moment[] = [];
-    if (/[:\\.]/.test(query)) {
-      const parsed = parseTime(REFERENCE_DAY, query);
-      if (parsed != null) {
-        guesses.push(parsed.clone());
-        const afternoon = parsed.add({ hours: 12 });
-        if (
-          afternoon.isBefore(REFERENCE_DAY.clone().add({ hours: 24 })) &&
-          normalizePM(afternoon.format('LT')) === normalizePM(query)
-        ) {
-          guesses.push(afternoon);
-        }
-      }
-    }
-    return guesses;
-  }
-
-  getOptions(query: string) {
-    const guesses = this.guessOptions(query);
-    if (!(guesses.length > 0)) return this.options;
-    const options = [...this.options];
-    guesses.forEach((guess) => {
-      if (this.lookupByValue(guess) == null) options.push(this.createOption(guess));
-    });
-    options.sort(byTime);
-    return options;
-  }
-
-  selectValue(value: Moment) {
-    const existing = this.lookupByValue(value);
-    return existing == null ? this.addOption(value) : existing;
-  }
-}
+const showAll = (options: TimeOption[]) => options;
 
 export type TimeInputProps = Omit<
   SearchableSelectProps<TimeOption>,
@@ -138,6 +44,8 @@ export type TimeInputProps = Omit<
   disabled?: boolean;
   /** Minutes between the times in the list. */
   intervalInMinutes?: number;
+  /** Shows and keeps the seconds. */
+  includeSeconds?: boolean;
 };
 
 /** Picks a time of day from a searchable list, or from what the user types. */
@@ -147,32 +55,103 @@ export const TimeInput = ({
   hideValue,
   disabled = false,
   intervalInMinutes = 15,
+  includeSeconds = false,
+  autoFocus,
   ...props
 }: TimeInputProps) => {
-  const [timeOptions] = useState(() => new TimeOptions({ intervalInMinutes }));
   const [query, setQuery] = useState('');
-  // A time between two steps gets an option of its own, so it shows.
-  if (value != null) timeOptions.selectValue(value);
+
+  // Leaving the field happens before the next render, so what was typed is needed right away.
+  const typed = useRef('');
+  const [resets, reset] = useReducer((count: number) => count + 1, 0);
+
+  const changeQuery = (next: string) => {
+    typed.current = next;
+    setQuery(next);
+  };
+
   const select = (time: Moment | null | undefined) => {
-    if (value != null && time != null) onChange(withTimeOf(value, timeOptions.selectValue(time)));
+    if (value != null && time != null) {
+      changeQuery('');
+      onChange(includeSeconds ? time : time.clone().second(0));
+    }
   };
-  const selectTypedTime = () => {
-    const parsed = parseTime(value, query);
-    if (parsed != null) select(parsed);
+
+  const commitQuery = () => {
+    const time = value && typed.current !== '' ? parseTime(value, typed.current, includeSeconds).preferred : undefined;
+
+    changeQuery('');
+    select(time);
   };
+
+  // Enter without a match in the list puts the field back to what it was.
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing || typed.current === '') {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    commitQuery();
+    reset();
+  };
+
+  const { options, selected, hasTypedTime } = useMemo(() => {
+    const day = value ?? moment();
+    const labelFormat = includeSeconds ? 'LTS' : 'LT';
+    const toOption = (time: Moment): TimeOption => ({
+      id: time.toISOString(),
+      label: time.format(labelFormat),
+      value: time,
+    });
+
+    const all = createTimes(day, intervalInMinutes)
+      .filter((time) => value == null || !time.isSame(value, 'minute'))
+      .map(toOption);
+
+    // A time between two steps gets an option of its own, so it shows.
+    if (value != null) {
+      all.push(toOption(value));
+      all.sort(byTime);
+    }
+
+    if (query === '' || value == null) {
+      return { options: all, selected: value, hasTypedTime: false };
+    }
+
+    const { times, preferred } = parseTime(value, query, includeSeconds);
+    const matches = matchSorter(all, query, { keys: ['label'] });
+
+    if (!preferred) {
+      return { options: matches, selected: value, hasTypedTime: false };
+    }
+
+    const others = matches.filter((option) => {
+      return !times.some((time) => option.value.isSame(time, includeSeconds ? 'second' : 'minute'));
+    });
+
+    return { options: [...times.map(toOption), ...others], selected: preferred, hasTypedTime: true };
+  }, [includeSeconds, intervalInMinutes, query, value]);
+
   return (
     <SearchableSelect<TimeOption>
       {...props}
+      key={resets}
+      autoFocus={autoFocus || resets > 0}
       selectionMode="single"
-      options={timeOptions.getOptions(query)}
-      value={hideValue ? undefined : timeOptions.lookupByValue(value)}
+      options={options}
+      customMatchSorter={showAll}
+      value={hideValue && query === '' ? undefined : selected}
+      selectOnBlur={hasTypedTime}
       onSelectionChange={select}
       disabled={disabled}
-      onQueryChange={(event) => setQuery(event.target.value)}
-      onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === 'Enter') selectTypedTime();
+      onQueryChange={(event) => changeQuery(event.target.value)}
+      onKeyDown={(event) => {
+        if (options.length === 0) {
+          handleKeyDown(event);
+        }
       }}
-      onBlur={selectTypedTime}
+      onBlur={commitQuery}
     />
   );
 };

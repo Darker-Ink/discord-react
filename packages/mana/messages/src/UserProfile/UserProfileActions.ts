@@ -26,12 +26,24 @@ export interface UserProfileActions {
   onAddFriend?: (user: APIProfileUser) => void | Promise<unknown>;
   /** Removes a friend or cancels/ignores a request (the friend menu). */
   onRemoveFriend?: (user: APIProfileUser) => void;
+  /** Accepts their friend request. */
+  onAcceptRequest?: (user: APIProfileUser) => void | Promise<unknown>;
+  /** Turns down a friend request (the full profile's Ignore button). */
+  onIgnoreRequest?: (user: APIProfileUser) => void;
   onIgnore?: (user: APIProfileUser) => void;
+  onUnignore?: (user: APIProfileUser) => void;
+  /** Stops asking before the profiles of ignored users are shown. */
+  onAlwaysShowIgnored?: () => void;
+  alwaysShowsIgnored?: boolean;
   onBlock?: (user: APIProfileUser) => void;
+  onUnblock?: (user: APIProfileUser) => void;
   onReport?: (user: APIProfileUser, guildId: string | null) => void;
-  onInviteToServer?: (user: APIProfileUser) => void;
-  /** Copies the user's id (the client shows it in developer mode). */
-  onCopyUserId?: (user: APIProfileUser) => void;
+  /** The servers in the Invite to Server menu. It's left out without any. */
+  invitableGuilds?: { id: string; name: string }[];
+  onInviteToServer?: (user: APIProfileUser, guildId: string) => void | Promise<unknown>;
+  onShareProfile?: (user: APIProfileUser) => void;
+  /** Copies the user's id or a link from the Copy User Info menu (the client has it in developer mode). */
+  onCopyUserInfo?: (text: string) => void;
   /** The viewer's own profile: Edit Profile in the footer. */
   onEditProfile?: (guildId: string | null) => void;
   /** Opens the avatar in the media viewer (users with an uploaded avatar). */

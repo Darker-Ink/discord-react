@@ -1,0 +1,28 @@
+.item {
+  align-items: center;
+  border-radius: var(--radius-xs);
+  display: flex;
+  margin: 8px -8px;
+  padding: 4px 8px;
+}
+
+.item:last-child {
+  margin-bottom: 4px;
+}
+
+.clickable:hover {
+  background-color: var(--background-mod-subtle);
+  cursor: pointer;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+  margin-inline-start: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

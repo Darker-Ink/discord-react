@@ -5,7 +5,7 @@ import { useManaContext } from '../ManaContext';
 import styles from './KeyCombo.module.css';
 
 // Discord's desktop app on macOS reports its platform; in a browser, the user agent tells.
-const isMac = () => {
+export const isMac = () => {
   const native = (window as { DiscordNative?: { process: { platform: string } } }).DiscordNative;
   return native?.process.platform === 'darwin' || navigator.userAgent?.match(/Macintosh/i) != null;
 };

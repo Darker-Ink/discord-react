@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
 import {
   Button,
@@ -7,22 +7,20 @@ import {
   H,
   HeadingLevel,
   HiddenVisually,
-  Menu,
-  MenuGroup,
-  MenuItem,
   ModalRoot,
   ModalTransitionState,
-  Popout,
   ScrollerThin,
   Text,
-  Tooltip,
   getThemeClassName,
   type ModalTransitionStateValue,
 } from '@discord-mana/components';
-import { ChatIcon, WarningIcon, MoreHorizontalIcon, UserPlusIcon, XSmallIcon } from '@discord-mana/icons';
+import { ChatIcon, WarningIcon, XSmallIcon } from '@discord-mana/icons';
 import { UserProfileConnections } from './ConnectedAccounts';
 import { UserProfileCustomStatus } from './CustomStatusBubble';
 import { UserProfileBadges } from './ProfileBadges';
+import { ProfileButtons } from './ProfileButtons';
+import { ProfileOverlays } from './ProfileOverlays';
+import { RestrictedProfile } from './RestrictedProfile';
 import { UserBio, UserProfileRoleList, UserProfileSection, type UserProfileModalTabSection } from './ProfileSections';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getUserDisplayName } from './profile';
@@ -89,103 +87,6 @@ export const UserProfileFetchErrorNotice = () => {
 };
 
 UserProfileFetchErrorNotice.displayName = 'UserProfileFetchErrorNotice';
-
-const ModalButtons = ({
-  data,
-  isCurrentUser,
-  onSendMessage,
-}: {
-  data: UserProfileData;
-  isCurrentUser: boolean;
-  onSendMessage?: () => void;
-}) => {
-  const i18n = useUserProfileI18n();
-  const actions = useUserProfileActions();
-  const moreRef = useRef<HTMLButtonElement>(null);
-  const { user, relationshipType } = data;
-  const [adding, setAdding] = useState(false);
-  if (isCurrentUser) return null;
-  const canAddFriend =
-    user.bot !== true &&
-    actions.onAddFriend != null &&
-    (relationshipType == null || relationshipType === RelationshipTypes.NONE);
-  const menuItems = [
-    actions.onInviteToServer != null && (
-      <MenuItem
-        key="invite"
-        id="invite-to-server"
-        label={i18n.INVITE_TO_SERVER}
-        action={() => actions.onInviteToServer?.(user)}
-      />
-    ),
-    actions.onIgnore != null && (
-      <MenuItem key="ignore" id="ignore" label={i18n.IGNORE} action={() => actions.onIgnore?.(user)} />
-    ),
-    actions.onBlock != null && (
-      <MenuItem key="block" id="block" label={i18n.BLOCK} color="danger" action={() => actions.onBlock?.(user)} />
-    ),
-    actions.onCopyUserId != null && (
-      <MenuItem key="copy" id="copy-user-id" label={i18n.COPY_USER_ID} action={() => actions.onCopyUserId?.(user)} />
-    ),
-  ].filter(Boolean);
-  return (
-    <div className={styles.profileButtons}>
-      {canAddFriend && (
-        <Button
-          variant="primary"
-          size="sm"
-          icon={UserPlusIcon}
-          text={i18n.ADD_FRIEND}
-          loading={adding}
-          onClick={async () => {
-            setAdding(true);
-            try {
-              await actions.onAddFriend?.(user);
-            } finally {
-              setAdding(false);
-            }
-          }}
-        />
-      )}
-      {onSendMessage != null && (
-        <Tooltip text={i18n.MESSAGE} asContainer ariaHidden>
-          <Button variant="secondary" size="sm" icon={ChatIcon} aria-label={i18n.MESSAGE} onClick={onSendMessage} />
-        </Tooltip>
-      )}
-      {menuItems.length > 0 && (
-        <Popout
-          targetElementRef={moreRef}
-          renderPopout={({ closePopout }) => (
-            <Menu
-              navId="user-profile-overflow-menu"
-              aria-label={i18n.PROFILE_ACTIONS}
-              onClose={closePopout}
-              onSelect={undefined}
-            >
-              <MenuGroup>{menuItems}</MenuGroup>
-            </Menu>
-          )}
-        >
-          {(props) => (
-            <Tooltip text={i18n.MORE} asContainer ariaHidden>
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={MoreHorizontalIcon}
-                aria-label={i18n.MORE}
-                buttonRef={moreRef}
-                onClick={props.onClick as () => void}
-                aria-expanded={props['aria-expanded']}
-              />
-            </Tooltip>
-          )}
-        </Popout>
-      )}
-    </div>
-  );
-};
-
-ModalButtons.displayName = 'UserProfileModalButtons';
 
 const NoteSection = ({ data, startsEditing }: { data: UserProfileData; startsEditing: boolean }) => {
   const i18n = useUserProfileI18n();
@@ -325,7 +226,11 @@ const ProfileColumn = ({
             }
           />
         </div>
-        <ModalButtons data={data} isCurrentUser={isCurrentUser} onSendMessage={onSendMessage} />
+
+        <ProfileOverlays data={data} />
+
+        <ProfileButtons data={data} isCurrentUser={isCurrentUser} guildId={guildId} onSendMessage={onSendMessage} />
+
         {displayProfile?.bio != null && displayProfile.bio !== '' && (
           <UserProfileSection heading={i18n.BIO} hideHeading className={styles.section}>
             <UserBio userBio={displayProfile.bio} />
@@ -339,6 +244,18 @@ const ProfileColumn = ({
         >
           <Text variant="body-sm/normal">{i18n.DATE_FORMAT(data.memberSince)}</Text>
         </UserProfileSection>
+
+        {data.friendsSince != null && (
+          <UserProfileSection
+            heading={i18n.FRIENDS_SINCE}
+            headingVariant="body-xs/medium"
+            headingColor="text-subtle"
+            className={styles.section}
+          >
+            <Text variant="body-sm/normal">{i18n.DATE_FORMAT(data.friendsSince)}</Text>
+          </UserProfileSection>
+        )}
+
         {serverProfile && data.guild != null && data.roles.length > 0 && (
           <UserProfileSection
             heading={i18n.ROLES}
@@ -527,6 +444,23 @@ const Tabs = ({
           },
         ]),
   ];
+  const focusTab = (event: KeyboardEvent<HTMLElement>) => {
+    const items = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const index = items.findIndex((item) => item === document.activeElement);
+
+    const next = {
+      ArrowRight: (index + 1) % items.length,
+      ArrowLeft: (index - 1 + items.length) % items.length,
+      Home: 0,
+      End: items.length - 1,
+    }[event.key];
+
+    if (next !== undefined) {
+      event.preventDefault();
+      items[next]?.focus();
+    }
+  };
+
   const [selected, setSelected] = useState<UserProfileModalTabSection>(
     tabs.some((tab) => tab.section === initialTabSection) ? initialTabSection! : tabs[0]!.section,
   );
@@ -535,7 +469,7 @@ const Tabs = ({
   return (
     <div className={tabStyles.container}>
       <ScrollerThin orientation="horizontal" fade scrollbarGutter={false} className={tabStyles.tabListScroller}>
-        <div className={tabBarStyles.top} role="tablist" aria-orientation="horizontal">
+        <div className={tabBarStyles.top} role="tablist" aria-orientation="horizontal" onKeyDown={focusTab}>
           {tabs.map((tab) => {
             const isSelected = tab.section === current.section;
             return (
@@ -632,6 +566,11 @@ export const UserProfileModal = ({
   const resolvers = useMessageResolvers();
   const data = useUserProfileData(userProp, guildId, pickUserProfileDataProps(props));
   const { user, displayProfile } = data;
+  const [isShown, setIsShown] = useState(false);
+
+  const isRestricted =
+    data.relationshipType === RelationshipTypes.BLOCKED || (data.isIgnored && !actions.alwaysShowsIgnored);
+
   const currentUser = currentUserProp !== undefined ? currentUserProp : (resolvers.getCurrentUser?.() ?? null);
   const isCurrentUser = currentUser != null && user.id === currentUser.id;
   // Like the name in the profile, the heading has the server nickname only on a server profile.
@@ -667,6 +606,18 @@ export const UserProfileModal = ({
           actions.onSendMessage?.(user);
         }
       : undefined);
+
+  if (isRestricted && !isShown) {
+    return (
+      <RestrictedProfile
+        data={data}
+        transitionState={transitionState}
+        onClose={onClose}
+        onShow={() => setIsShown(true)}
+      />
+    );
+  }
+
   return (
     <ModalRoot
       transitionState={transitionState}

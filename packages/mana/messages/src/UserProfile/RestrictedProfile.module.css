@@ -1,0 +1,107 @@
+.container {
+  --custom-modal-v2-min-height: 400px;
+  height: var(--custom-modal-v2-height);
+  max-width: var(--custom-modal-v2-max-width);
+  min-height: var(--custom-modal-v2-min-height);
+  overflow: hidden;
+  width: var(--custom-modal-v2-width);
+}
+
+:global(.enable-forced-colors) .container {
+  outline: 2px solid CanvasText;
+  outline-offset: -1px;
+}
+
+.background {
+  background: url('./assets/restricted-profile.svg') 0 0 / cover;
+  inset: 0;
+  position: absolute;
+}
+
+/* The bottom edge stays sharp, like a card that goes on below it. */
+.background::before {
+  backdrop-filter: blur(5px);
+  content: '';
+  inset: var(--space-16) var(--space-16) 0;
+  position: absolute;
+}
+
+.background::after {
+  background-color: var(--background-surface-high);
+  content: '';
+  inset: 0;
+  opacity: 0.7;
+  position: absolute;
+}
+
+.content {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  justify-content: center;
+  margin-top: var(--custom-modal-v2-system-bar-padding);
+  padding-inline: var(--space-16);
+  position: relative;
+  width: 100%;
+}
+
+.avatar {
+  position: relative;
+}
+
+.icon {
+  align-items: center;
+  background-color: var(--background-mod-normal);
+  border-radius: var(--radius-round);
+  bottom: -8px;
+  display: flex;
+  inset-inline-end: -8px;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--space-4);
+  position: absolute;
+}
+
+.question {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  justify-content: center;
+}
+
+.facts {
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--space-16);
+  max-width: 100%;
+  width: 376px;
+}
+
+:global(.theme-light) .facts {
+  background-color: var(--opacity-white-24);
+}
+
+.fact {
+  align-items: center;
+  display: flex;
+  gap: var(--space-16);
+  margin: 0 var(--space-16);
+  padding: var(--space-16) 0;
+  position: relative;
+}
+
+.fact:not(:last-child) {
+  margin-bottom: 1px;
+}
+
+/* From where the text starts to the edge of the table. */
+.fact:not(:last-child)::after {
+  background-color: var(--border-subtle);
+  bottom: 0;
+  content: '';
+  height: 1px;
+  inset-inline: calc(var(--space-16) + var(--space-24)) calc(var(--space-16) * -1);
+  position: absolute;
+}

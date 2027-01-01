@@ -1,0 +1,17 @@
+.request {
+  gap: var(--space-8);
+  padding: var(--space-12);
+}
+
+.buttons {
+  align-items: center;
+  display: flex;
+  gap: var(--space-8);
+}
+
+.restriction {
+  align-items: center;
+  flex-direction: row;
+  gap: var(--space-8);
+  padding: var(--space-12);
+}

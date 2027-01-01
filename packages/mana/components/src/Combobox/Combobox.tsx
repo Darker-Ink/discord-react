@@ -293,6 +293,8 @@ export interface ComboboxInputProps extends FieldOwnProps {
   name?: string;
   form?: string;
   showChevronButton?: boolean;
+  // Picks the highlighted option when the field is left after typing (single selection).
+  selectOnBlur?: boolean;
   onQueryChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   onFocus?: (event: FocusEvent<HTMLInputElement>) => void;
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
@@ -311,6 +313,7 @@ const ComboboxInputField = ({
   name,
   form,
   showChevronButton = false,
+  selectOnBlur = false,
   onQueryChange,
   onFocus,
   onBlur,
@@ -383,11 +386,27 @@ const ComboboxInputField = ({
   const handleBlur = useCallback(
     (event: FocusEvent<HTMLInputElement>) => {
       if ((event.relatedTarget as Element | null)?.closest(`[data-list-id="${listBoxId}"]`) != null) return;
+      if (selectOnBlur && selectionMode === 'single' && isOpen && query !== '' && activeDescendantIndex != null) {
+        const option = filteredOptions[activeDescendantIndex];
+        if (option != null && !option.disabled) handleSelectionChange([option]);
+      }
       setIsEditing(false);
       setIsOpen?.(false);
       onBlur?.(event);
     },
-    [onBlur, setIsOpen, listBoxId, setIsEditing],
+    [
+      activeDescendantIndex,
+      filteredOptions,
+      handleSelectionChange,
+      isOpen,
+      listBoxId,
+      onBlur,
+      query,
+      selectOnBlur,
+      selectionMode,
+      setIsEditing,
+      setIsOpen,
+    ],
   );
   useEffect(() => {
     if (showsTags && !wrapTags) {

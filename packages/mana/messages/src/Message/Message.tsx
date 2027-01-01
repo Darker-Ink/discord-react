@@ -493,7 +493,13 @@ const MessageBody = ({
                 [styles.isFailed]: sendState === 'failed' && automodNotice == null,
               })}
             >
-              {children ?? (automodNotice != null ? <>{content}{automodNotice}</> : undefined)}
+              {children ??
+                (automodNotice != null ? (
+                  <>
+                    {content}
+                    {automodNotice}
+                  </>
+                ) : undefined)}
             </MessageContent>
           )}
         </div>

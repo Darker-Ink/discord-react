@@ -485,6 +485,9 @@ export const UserPopout = ({
                 user={user}
                 guildId={guildId}
                 isCurrentUser={isCurrentUser}
+                relationshipType={data.relationshipType}
+                isIgnored={data.isIgnored}
+                displayProfile={displayProfile}
                 onViewProfile={onOpenProfile != null ? () => onOpenProfile() : undefined}
               />
             )}

@@ -6,6 +6,7 @@ export type UIDensity = 'compact' | 'default' | 'cozy';
 
 export interface RootClassOptions {
   keyboardMode: boolean;
+  mouseMode: boolean;
   reducedMotion: boolean;
   highContrastMode?: boolean;
   saturation?: number;
@@ -36,6 +37,7 @@ export const useRootClasses = (
   theme: Theme,
   {
     keyboardMode,
+    mouseMode,
     reducedMotion,
     highContrastMode = false,
     saturation = 1,
@@ -65,7 +67,8 @@ export const useRootClasses = (
     'font-size-16',
     'visual-refresh',
     reducedMotion ? 'reduce-motion' : 'full-motion',
-    keyboardMode ? 'keyboard-mode' : 'mouse-mode',
+    ...(keyboardMode ? ['keyboard-mode'] : []),
+    ...(mouseMode ? ['mouse-mode'] : []),
     'has-webkit-scrollbar',
     ...(focused ? ['app-focused'] : []),
     ...(saturation <= 0.4 ? ['low-saturation'] : []),

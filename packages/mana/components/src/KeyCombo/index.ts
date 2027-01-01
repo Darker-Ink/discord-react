@@ -1,1 +1,1 @@
-export { KeyCombo, type KeyComboProps } from './KeyCombo';
+export { isMac, KeyCombo, type KeyComboProps } from './KeyCombo';

@@ -92,7 +92,7 @@
 :global(.has-webkit-scrollbar) .contentScrollbarGutterAuto {
   padding-inline-end: calc(var(--modal-horizontal-padding) - var(--space-16));
 }
-.close {
+.close.close {
   border-radius: 3px;
   box-sizing: content-box;
   color: var(--icon-strong);
@@ -102,7 +102,7 @@
   padding: 4px;
   transition: opacity 0.2s ease-in-out;
 }
-.close:hover {
+.close.close:hover {
   color: var(--interactive-text-hover);
   opacity: 1;
 }

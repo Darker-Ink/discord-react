@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { Radio, RadioGroup as AriaRadioGroup } from 'react-aria-components';
 import type { IconProps } from '@discord-mana/icons';
@@ -66,7 +66,7 @@ RadioIndicator.displayName = 'RadioIndicator';
 export type RadioGroupLeadingIcon = ComponentType<IconProps<'color'>>;
 
 export interface RadioGroupOption<T = string> {
-  name: string;
+  name: ReactNode;
   value: T;
   desc?: string;
   disabled?: boolean;
@@ -74,7 +74,7 @@ export interface RadioGroupOption<T = string> {
 }
 
 interface RadioGroupItemProps {
-  name: string;
+  name: ReactNode;
   value: string;
   desc?: string;
   disabled?: boolean;

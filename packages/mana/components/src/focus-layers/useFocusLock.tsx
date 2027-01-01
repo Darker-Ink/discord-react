@@ -1,4 +1,5 @@
 // Vendored from focus-layers 0.6.1 (https://github.com/discord/focus-layers), MIT licensed: see ./LICENSE.
+// `handleFocusOut` follows the newer version that Discord's client has.
 import * as React from "react";
 
 import LockStack, { type LockListener } from "./LockStack";
@@ -128,15 +129,19 @@ export function useFocusLock(
       const root = containerRef.current;
       if (root == null) return;
 
-      const newFocusElement = (event.relatedTarget as Element | null) || document.body;
-      if (event.relatedTarget === document.body) {
+      // Another window got the focus. It comes back to the same element by itself.
+      if (!root.ownerDocument.hasFocus()) return;
+
+      // Nothing got it, like when a button that has it is disabled.
+      if (event.relatedTarget == null || event.relatedTarget === document.body) {
         event.preventDefault();
         root.focus();
       }
 
-      if (root.contains(newFocusElement)) return;
+      const oldFocusElement = (event.target as Element | null) || document.body;
+      if (root.contains(oldFocusElement)) return;
 
-      wrapFocus(root, newFocusElement);
+      wrapFocus(root, oldFocusElement);
     }
 
     const attachTo = attachToRef.current;

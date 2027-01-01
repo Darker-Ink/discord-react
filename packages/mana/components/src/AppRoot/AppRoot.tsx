@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ThemeTypes, type Theme } from '@discord-mana/tokens';
 import {
   AccessibilityPreferencesContext,
@@ -19,33 +19,76 @@ import { useRootClasses, type UIDensity } from './useRootClasses';
 // Keys that switch Discord into keyboard mode (focus rings on). Outside text fields only Tab does.
 const NAVIGATION_KEYS = new Set(['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'F6']);
 
+const TEXT_INPUT_TYPES = new Set(
+  'text password number date datetime-local time week month email search tel url'.split(' '),
+);
+
 const isTextField = (element: Element | null) =>
-  element instanceof HTMLInputElement ||
+  (element instanceof HTMLInputElement && TEXT_INPUT_TYPES.has(element.type)) ||
   element instanceof HTMLTextAreaElement ||
   (element instanceof HTMLElement && element.isContentEditable);
 
 // Mirrors the client's keyboard-mode listener: navigation keys turn it on, any mouse press turns it off.
 const useKeyboardMode = () => {
   const [enabled, setEnabled] = useState(false);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      const isTyping = isTextField(document.activeElement);
+
       if (event.ctrlKey || event.altKey || event.metaKey) return;
-      if (event.key !== 'Tab' && (event.shiftKey || isTextField(document.activeElement))) return;
-      if (NAVIGATION_KEYS.has(event.key)) setEnabled(true);
+      if (event.key !== 'Tab' && (event.shiftKey || isTyping)) return;
+      if (!NAVIGATION_KEYS.has(event.key)) return;
+
+      setEnabled(true);
+
+      // The first Tab in a text field only shows the ring around it, so that people see where they start.
+      if (isTyping) event.preventDefault();
     };
+
     const onMouseDown = () => setEnabled(false);
-    window.addEventListener('keydown', onKeyDown, true);
-    window.addEventListener('mousedown', onMouseDown, true);
+
+    if (enabled) window.addEventListener('mousedown', onMouseDown, true);
+    else window.addEventListener('keydown', onKeyDown, true);
+
     return () => {
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('mousedown', onMouseDown, true);
     };
-  }, []);
+  }, [enabled]);
+
   useEffect(() => {
     FocusRingManager.setRingsEnabled(enabled);
     if (enabled) FocusRingManager.enableAnimationTracking();
     else FocusRingManager.disableAnimationTracking();
   }, [enabled]);
+  return enabled;
+};
+
+const MODIFIER_KEYS = new Set(['Shift', 'Alt', 'Meta', 'Control']);
+
+// Moving the mouse turns this on, and typing turns it off. Some hover styles only count while it's on.
+const useMouseMode = () => {
+  const [enabled, setEnabled] = useState(false);
+
+  useLayoutEffect(() => {
+    const onMouseMove = () => setEnabled(true);
+
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || MODIFIER_KEYS.has(event.key)) return;
+
+      setEnabled(false);
+    };
+
+    if (enabled) window.addEventListener('keyup', onKeyUp);
+    else window.addEventListener('mousemove', onMouseMove);
+
+    return () => {
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('mousemove', onMouseMove);
+    };
+  }, [enabled]);
+
   return enabled;
 };
 
@@ -65,6 +108,7 @@ const RootElement = ({
   const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled } = useContext(AccessibilityPreferencesContext);
   const { className, variables, focused } = useRootClasses(theme, {
     keyboardMode: keyboardModeEnabled,
+    mouseMode: useMouseMode(),
     reducedMotion: reducedMotion.enabled,
     highContrastMode: highContrastModeEnabled,
     saturation,

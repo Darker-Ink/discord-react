@@ -17,7 +17,7 @@ export interface StackedAvatarsUser {
 const isNonEmpty = (value: string | null | undefined): value is string => value != null && value !== '';
 
 // Discord's display name: the global name, else the username. Nicknames come from the client's member store.
-const getDisplayName = (user: StackedAvatarsUser) =>
+export const getDisplayName = (user: StackedAvatarsUser) =>
   isNonEmpty(user.global_name)
     ? user.global_name
     : isNonEmpty(user.globalName)
@@ -64,7 +64,7 @@ interface AvatarListProps {
   disableUsernameTooltip: boolean;
 }
 
-const AvatarList = ({
+export const AvatarList = ({
   users,
   maxUsers,
   guildId,

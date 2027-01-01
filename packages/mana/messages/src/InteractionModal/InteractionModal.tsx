@@ -1,10 +1,11 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   CDN_URL,
   Avatar,
   AvatarSizes,
   BaseModal,
   InlineNotice,
+  isMac,
   ModalActionBar,
   ModalBody,
   ModalHeader,
@@ -224,8 +225,15 @@ export const InteractionModal = ({
     }
   };
 
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Enter' || !(isMac() ? event.metaKey : event.ctrlKey) || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    if (!event.repeat && !submitting) void submit();
+  };
+
   const body = (
     <form
+      onKeyDown={handleKeyDown}
       onSubmit={(event: FormEvent) => {
         event.preventDefault();
         void submit();

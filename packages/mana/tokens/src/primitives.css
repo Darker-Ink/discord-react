@@ -664,8 +664,12 @@
   --opacity-white-40-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 100%;
   --opacity-white-48: hsl(var(--opacity-white-48-hsl)/0.47843137254901963);
   --opacity-white-48-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 100%;
+  --opacity-white-56: hsl(var(--opacity-white-56-hsl)/0.5607843137254902);
+  --opacity-white-56-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 100%;
   --opacity-white-60: hsl(var(--opacity-white-60-hsl)/0.6);
   --opacity-white-60-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 100%;
+  --opacity-white-64: hsl(var(--opacity-white-64-hsl)/0.6392156862745098);
+  --opacity-white-64-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 100%;
   --opacity-white-68: hsl(var(--opacity-white-68-hsl)/0.6784313725490196);
   --opacity-white-68-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 100%;
   --opacity-white-72: hsl(var(--opacity-white-72-hsl)/0.7215686274509804);
@@ -703,6 +707,7 @@
   --opacity-black-56-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 0%;
   --opacity-black-60: hsl(var(--opacity-black-60-hsl)/0.6);
   --opacity-black-60-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 0%;
+  --opacity-black-64: hsl(var(--opacity-black-64-hsl)/0.6392156862745098);
   --opacity-black-64-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 0%;
   --opacity-black-68: hsl(var(--opacity-black-68-hsl)/0.6784313725490196);
   --opacity-black-68-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 0%;

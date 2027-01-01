@@ -5,7 +5,7 @@ import { openModal } from '../ModalStack/modalStore';
 import { Modal, type ModalProps } from './Modal';
 import { ModalActionBarCheckbox, type ModalActionBarCheckboxProps } from './ModalActionBar';
 
-export interface ConfirmModalProps extends Omit<ModalProps, 'actions' | 'actionBarInput' | 'role' | 'notice'> {
+export interface ConfirmModalProps extends Omit<ModalProps, 'actions' | 'actionBarInput' | 'notice'> {
   confirmText: string;
   cancelText?: string;
   // Adds a checkbox (e.g. "Don't show again") before the buttons.

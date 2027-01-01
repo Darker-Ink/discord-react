@@ -7,7 +7,15 @@ import selectStyles from '../SelectInputField/SelectInputField.module.css';
 
 type SearchableSelectInputProps = Pick<
   ComboboxInputProps,
-  'onQueryChange' | 'onKeyDown' | 'onFocus' | 'onBlur' | 'placeholder' | 'wrapTags' | 'hideTags'
+  | 'onQueryChange'
+  | 'onKeyDown'
+  | 'onFocus'
+  | 'onBlur'
+  | 'placeholder'
+  | 'wrapTags'
+  | 'hideTags'
+  | 'selectOnBlur'
+  | 'autoFocus'
 >;
 
 export type SearchableSelectProps<T extends ListboxOption = ListboxOption> = Omit<
@@ -25,7 +33,17 @@ export const SearchableSelect = <T extends ListboxOption = ListboxOption>({
   ...props
 }: SearchableSelectProps<T>) => {
   const { fieldProps } = splitFieldProps(props);
-  const { onQueryChange, onKeyDown, onFocus, onBlur, placeholder, closeOnSelect, selectionMode } = props;
+  const {
+    onQueryChange,
+    onKeyDown,
+    onFocus,
+    onBlur,
+    placeholder,
+    closeOnSelect,
+    selectionMode,
+    selectOnBlur,
+    autoFocus,
+  } = props;
   const { isOpen, setIsOpen, refs, floatingStyles, getFloatingProps, transitionStyles } = useSelectFloating();
   const { setReference, setFloating } = refs;
   return (
@@ -40,6 +58,8 @@ export const SearchableSelect = <T extends ListboxOption = ListboxOption>({
         hideTags={hideTags}
         wrapTags={wrapTags}
         showChevronButton
+        selectOnBlur={selectOnBlur}
+        autoFocus={autoFocus}
         ref={setReference}
         placeholder={placeholder}
         {...fieldProps}

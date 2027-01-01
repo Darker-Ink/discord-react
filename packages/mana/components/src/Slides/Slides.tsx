@@ -1,4 +1,4 @@
-import { Children, useContext, useState, type ReactElement, type ReactNode } from 'react';
+import { Children, useContext, useEffect, useEffectEvent, useState, type ReactElement, type ReactNode } from 'react';
 import { animated } from '@react-spring/web';
 import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import { useElementSize, useSpring, useTransition } from '../hooks';
@@ -54,6 +54,13 @@ export const Slides = ({ activeSlide, width, onSlideReady, children }: SlidesPro
     },
     motion,
   );
+
+  // The first slide doesn't move, so it never comes to rest.
+  const announceFirstSlide = useEffectEvent(() => {
+    onSlideReady?.(activeSlide);
+  });
+
+  useEffect(() => announceFirstSlide(), []);
 
   return (
     <animated.div className={styles.slides} style={{ width, height: size.height.to(Math.round) }}>
