@@ -9,6 +9,7 @@ import type {
   RadioGroupOption,
 } from 'discord-mana';
 import type { ComponentType, ReactNode } from 'react';
+import type { UnsavedChanges } from '@/shared/components/UnsavedChanges';
 
 export type SettingIcon = ComponentType<IconProps<'color'>>;
 
@@ -179,12 +180,6 @@ export interface CategoryInput extends GroupInput {
 
   /** Stays when none of its settings show. */
   staysWhenEmpty?: boolean;
-}
-
-/** The bar that slides in at the bottom. While it's there, the page can't be left. */
-export interface UnsavedChanges {
-  useHasChanges: () => boolean;
-  Bar: ComponentType;
 }
 
 export interface PageInput extends GroupInput {

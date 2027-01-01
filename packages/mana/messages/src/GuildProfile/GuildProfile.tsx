@@ -75,11 +75,12 @@ export const GuildProfileBanner = ({ profile, className }: { profile: GuildProfi
 GuildProfileBanner.displayName = 'GuildProfileBanner';
 
 /** The server's icon over the banner's edge. */
-export const GuildProfileAvatar = ({ profile }: { profile: GuildProfileRecord }) => (
+export const GuildProfileAvatar = ({ profile, children }: { profile: GuildProfileRecord; children?: ReactNode }) => (
   <div className={styles.avatarContainer}>
     <Mask mask={MaskIDs.CLAN_ICON} width={70} height={70}>
       <div className={styles.avatarWrapper}>
         <ClanGuildIcon guildId={profile.id} guildName={profile.name} guildIcon={profile.icon} iconSize={64} />
+        {children}
       </div>
     </Mask>
   </div>
@@ -92,6 +93,8 @@ export interface GuildProfileProps {
   /** The viewer's standing with the server; defaults to the `getGuildViewerState` resolver. */
   viewerState?: GuildProfileViewerState | null;
   className?: string;
+  /** Goes over the icon, like something that changes it. */
+  iconOverlay?: ReactNode;
   /** Leaves out the button. */
   disableCTA?: boolean;
   /** Replaces the button. */
@@ -107,6 +110,7 @@ export const GuildProfile = ({
   profile,
   viewerState,
   className,
+  iconOverlay,
   disableCTA,
   CTAOverride,
   onClose,
@@ -120,7 +124,7 @@ export const GuildProfile = ({
   return (
     <div className={clsx(styles.container, className)}>
       <GuildProfileBanner profile={profile} />
-      <GuildProfileAvatar profile={profile} />
+      <GuildProfileAvatar profile={profile}>{iconOverlay}</GuildProfileAvatar>
       <GuildProfileHeader
         profile={profile}
         isMember={state?.isMember === true}

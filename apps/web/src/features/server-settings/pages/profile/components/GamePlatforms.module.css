@@ -1,0 +1,19 @@
+.platforms {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: flex-end;
+
+  /* Room for three, so that the names line up. */
+  min-width: calc(20px * 3 + var(--space-4) * 2);
+}
+
+.platform {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--icon-muted);
+}

@@ -1,0 +1,12 @@
+.error {
+  gap: 16px;
+  width: 100%;
+  padding: 80px 40px;
+}
+
+.error,
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

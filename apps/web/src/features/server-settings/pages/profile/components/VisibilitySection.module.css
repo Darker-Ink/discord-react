@@ -1,0 +1,15 @@
+.columns {
+  display: flex;
+  gap: 32px;
+}
+
+.column {
+  display: flex;
+  flex-basis: 50%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.off {
+  opacity: 0.5;
+}

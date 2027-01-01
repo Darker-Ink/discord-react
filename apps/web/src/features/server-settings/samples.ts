@@ -6,6 +6,9 @@ import {
   StickerFormatType,
 } from 'discord-api-types/v10';
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { closeLayer } from '@/features/settings';
+import { openServerSettings } from './lib/openServerSettings';
+import type { ServerPageKey } from './lib/pageList';
 import type { OnboardingQuestion } from './lib/onboarding';
 import { serverSettingsModals } from './modals';
 
@@ -76,9 +79,17 @@ const openTransfer = (needsEmailCode: boolean) =>
     needsEmailCode,
   });
 
+/** One that's still open goes first, so that it starts afresh. */
+const openPage = (page: ServerPageKey) => () => {
+  closeLayer();
+  openServerSettings(guild.id, page);
+};
+
 export const samples: ModalSamples = {
   title: 'Server settings',
   modals: {
+    'Server Profile': openPage('profile'),
+
     'Delete server': () => serverSettingsModals.deleteServer.open({ guild }),
     'Delete server, without MFA': () => serverSettingsModals.deleteServerByName.open({ guild }),
     'Transfer ownership': () => openTransfer(false),

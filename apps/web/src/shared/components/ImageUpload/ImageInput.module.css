@@ -6,6 +6,10 @@
   cursor: pointer;
 }
 
+.input:disabled {
+  cursor: not-allowed;
+}
+
 .input::file-selector-button {
   cursor: pointer;
 }

@@ -1,4 +1,4 @@
-import { POPULAR_GAME_IDS, toGameQuery, type GamesWidget, type GameMedia } from '@discord/core';
+import { POPULAR_GAME_IDS, type GamesWidget, type GameMedia } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   Combobox,
@@ -9,15 +9,11 @@ import {
   useFocusLock,
   useProfileAssets,
 } from 'discord-mana';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { useGameResults } from '@/features/profile-widgets/hooks/useGameResults';
 import { useGames } from '@/features/profile-widgets/hooks/useGames';
 import { useSuggestedGames } from '@/features/profile-widgets/hooks/useSuggestedGames';
-import { useClientStore } from '@/shared/hooks/useClientStore';
-import { client } from '@/shared/lib/client';
 import styles from './GameSearch.module.css';
-
-/** After the last letter, before it asks Discord. */
-const SEARCH_DELAY = 300;
 
 const SUGGESTION_COUNT = 6;
 const ICON_SIZE = 20;
@@ -43,8 +39,7 @@ export const GameSearch = ({ widget, onSelect }: GameSearchProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [text, setText] = useState('');
   const assets = useProfileAssets();
-  const query = toGameQuery(text);
-  const results = useClientStore('games', ({ searches }) => (query ? searches[query]?.value : undefined));
+  const { isSearching, results } = useGameResults(text);
   const suggested = useSuggestedGames(widget.data.type, SUGGESTION_COUNT);
 
   const startIds = useMemo(() => [...new Set([...suggested.gameIds, ...POPULAR_GAME_IDS])], [suggested.gameIds]);
@@ -53,18 +48,8 @@ export const GameSearch = ({ widget, onSelect }: GameSearchProps) => {
 
   useFocusLock(ref);
 
-  useEffect(() => {
-    if (!query) {
-      return;
-    }
-
-    const timer = setTimeout(() => void client.games.search(query), SEARCH_DELAY);
-
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  const found = query
-    ? (results ?? [])
+  const found = isSearching
+    ? results
     : startGames.flatMap((game) => (game ? [{ ...game, icon: game.media?.icon }] : []));
 
   const added = new Set(widget.data.games.map(({ game_id: id }) => id));

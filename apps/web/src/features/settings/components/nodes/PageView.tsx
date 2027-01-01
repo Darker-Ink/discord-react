@@ -1,33 +1,12 @@
 import { clsx } from 'clsx';
 import { AdvancedScrollerAuto, Divider, FocusRingScope, HeadingLevel } from 'discord-mana';
-import { Fragment, use, useEffect, useRef } from 'react';
-import { SlideIn, UnsavedChangesContext } from '@/shared/components/UnsavedChanges';
+import { Fragment, useEffect, useRef } from 'react';
+import { UnsavedChangesArea } from '@/shared/components/UnsavedChanges';
 import { PAGE_END_ATTRIBUTE, STICKY_HEADER_ATTRIBUTE } from '@/features/settings/lib/navigation/attributes';
 import { setPageScroller } from '@/features/settings/lib/navigation/scrollers';
-import type { PageNode, UnsavedChanges } from '@/features/settings/lib/nodes/types';
+import type { PageNode } from '@/features/settings/lib/nodes/types';
 import { renderNode } from './NodeView';
 import styles from './PageView.module.css';
-
-interface UnsavedChangesAreaProps {
-  unsavedChanges: UnsavedChanges;
-}
-
-const UnsavedChangesArea = ({ unsavedChanges: { useHasChanges, Bar } }: UnsavedChangesAreaProps) => {
-  const isChanged = useHasChanges();
-  const { setHasChanges } = use(UnsavedChangesContext);
-
-  useEffect(() => {
-    setHasChanges(isChanged);
-  }, [isChanged, setHasChanges]);
-
-  useEffect(() => () => setHasChanges(false), [setHasChanges]);
-
-  return (
-    <SlideIn isShown={isChanged} className={styles.bar}>
-      <Bar />
-    </SlideIn>
-  );
-};
 
 interface PageViewProps {
   node: PageNode;
@@ -66,7 +45,7 @@ const PageContent = ({ node: { items, header, unsavedChanges } }: PageViewProps)
         <div className={styles.end} {...{ [PAGE_END_ATTRIBUTE]: true }} />
       </AdvancedScrollerAuto>
 
-      {unsavedChanges && <UnsavedChangesArea unsavedChanges={unsavedChanges} />}
+      {unsavedChanges && <UnsavedChangesArea unsavedChanges={unsavedChanges} className={styles.bar} />}
     </>
   );
 };

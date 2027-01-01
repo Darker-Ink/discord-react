@@ -1,0 +1,75 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+}
+
+.disabled:not(.dimmed) {
+  opacity: 0.5;
+}
+
+.dimmed {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.dimmed:not(.disabled):is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+.cover {
+  position: relative;
+  height: 100%;
+  margin-bottom: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--background-base-lowest);
+  border-radius: 4px;
+}
+
+.disabled .cover {
+  cursor: not-allowed;
+}
+
+.loading {
+  animation: waiting 1.3s ease-in-out infinite;
+}
+
+@keyframes waiting {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.check {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+}
+
+.image,
+.unknown {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.unknown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

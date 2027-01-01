@@ -1,74 +1,49 @@
-import { GuildFeature, Permissions, type Guild } from '@discord/core';
-import { intl, t, type PlainMessage } from '@discord/i18n';
+import type { Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem, WindowLaunchIcon } from 'discord-mana';
+import { openServerSettings } from '@/features/server-settings';
+import {
+  canOpenPage,
+  isPageBuilt,
+  SERVER_PAGE_KEYS,
+  SERVER_PAGES,
+  type ServerPageKey,
+} from '@/features/server-settings/lib/pageList';
 
-const {
-  BanMembers,
-  CreateGuildExpressions,
-  KickMembers,
-  ManageGuild,
-  ManageGuildExpressions,
-  ManageNicknames,
-  ManageRoles,
-  ManageWebhooks,
-  ModerateMembers,
-  ViewAuditLog,
-} = Permissions;
+/** After this comes a link to something that isn't a page. */
+const BEFORE_DIRECTORY: ServerPageKey = 'integrations';
 
-interface SettingsPage {
-  id: string;
-  label: PlainMessage;
+/** The menu item for a server's settings. Menus read their children, so it's no component. */
+export const renderGuildSettingsItem = (guild: Guild, canAny: (...permissions: bigint[]) => boolean) => {
+  const keys = SERVER_PAGE_KEYS.filter((key) => canOpenPage(key, guild, canAny));
+  const end = SERVER_PAGE_KEYS.indexOf(BEFORE_DIRECTORY);
 
-  /** Any of them shows it. Without this, everyone who can open the settings sees it. */
-  needs?: bigint[];
-}
-
-const EXPRESSIONS = [ManageGuildExpressions, CreateGuildExpressions];
-
-const PAGES: SettingsPage[] = [
-  { id: 'profile', label: t.GUILD_SETTINGS_PROFILE },
-  { id: 'tag', label: t.GUILD_SETTINGS_TAG, needs: [ManageGuild] },
-  { id: 'engagement', label: t.GUILD_SETTINGS_ENGAGEMENT },
-  { id: 'emoji', label: t.EMOJI, needs: EXPRESSIONS },
-  { id: 'stickers', label: t.GUILD_SETTINGS_STICKERS, needs: EXPRESSIONS },
-  { id: 'soundboard', label: t.GUILD_SETTINGS_SOUNDBOARD, needs: EXPRESSIONS },
-  {
-    id: 'members',
-    label: t.MEMBERS,
-    needs: [ManageGuild, ManageRoles, ManageNicknames, BanMembers, KickMembers, ModerateMembers],
-  },
-  { id: 'roles', label: t.ROLES, needs: [ManageRoles] },
-  { id: 'invites', label: t.GUILD_SETTINGS_INVITES, needs: [ManageGuild] },
-  { id: 'access', label: t.GUILD_SETTINGS_ACCESS_PAGE, needs: [ManageGuild] },
-  { id: 'integrations', label: t.INTEGRATIONS, needs: [ManageGuild, ManageWebhooks] },
-  { id: 'app-directory', label: t.APP_DIRECTORY },
-  { id: 'safety', label: t.SAFETY_SETUP, needs: [ManageGuild] },
-  { id: 'audit-log', label: t.GUILD_SETTINGS_LABEL_AUDIT_LOG, needs: [ViewAuditLog] },
-  { id: 'bans', label: t.BANS, needs: [BanMembers, ViewAuditLog] },
-  { id: 'automod', label: t.GUILD_SETTINGS_AUTOMOD_TITLE, needs: [ManageGuild] },
-  { id: 'community', label: t.GUILD_SETTINGS_COMMUNITY, needs: [ManageGuild] },
-  { id: 'template', label: t.GUILD_TEMPLATES, needs: [ManageGuild] },
-];
-
-/** The menu item for a server's settings, which don't exist yet. Menus read their children, so it's no component. */
-export const renderGuildSettingsItem = ({ features }: Guild, canAny: (...permissions: bigint[]) => boolean) => {
-  const isCommunity = features.includes(GuildFeature.Community);
-
-  // AutoMod is part of the safety page of a community.
-  const pages = PAGES.filter(({ id, needs }) => {
-    return (!needs || canAny(...needs)) && !(isCommunity && id === 'automod');
-  });
+  const renderPage = (key: ServerPageKey) => (
+    <MenuItem
+      key={key}
+      id={`settings-${key}`}
+      label={intl.string(SERVER_PAGES[key].label)}
+      action={isPageBuilt(key) ? () => openServerSettings(guild.id, key) : undefined}
+    />
+  );
 
   return (
-    <MenuItem key="settings" id="settings" label={intl.string(t.SERVER_SETTINGS)}>
-      {pages.map(({ id, label }) => (
-        <MenuItem
-          key={id}
-          id={`settings-${id}`}
-          label={intl.string(label)}
-          trailingIndicator={id === 'app-directory' ? { type: 'icon', icon: WindowLaunchIcon } : undefined}
-        />
-      ))}
+    <MenuItem
+      key="settings"
+      id="settings"
+      label={intl.string(t.SERVER_SETTINGS)}
+      action={() => openServerSettings(guild.id)}
+    >
+      {keys.filter((key) => SERVER_PAGE_KEYS.indexOf(key) <= end).map(renderPage)}
+
+      <MenuItem
+        key="app-directory"
+        id="settings-app-directory"
+        label={intl.string(t.APP_DIRECTORY)}
+        trailingIndicator={{ type: 'icon', icon: WindowLaunchIcon }}
+      />
+
+      {keys.filter((key) => SERVER_PAGE_KEYS.indexOf(key) > end).map(renderPage)}
     </MenuItem>
   );
 };

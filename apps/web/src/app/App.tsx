@@ -11,6 +11,7 @@ import {
 import { RequiredActionHost } from '@/features/account';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
+import { LayerHost } from '@/features/settings';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import {
@@ -83,13 +84,15 @@ const ModalGallery = import.meta.env.DEV
 
 export const App = () => (
   <Providers>
-    <Switch>
-      {ModalGallery && <Route path="/dev/modals" component={ModalGallery} />}
-      <Route path={RESET_PASSWORD_PATH} component={ResetPasswordScreen} />
-      <Route path={VERIFY_EMAIL_PATH} component={VerifyEmailScreen} />
-      <Route path={AUTHORIZE_LOCATION_PATH} component={AuthorizeLocationScreen} />
-      <Route component={Screens} />
-    </Switch>
+    <LayerHost>
+      <Switch>
+        {ModalGallery && <Route path="/dev/modals" component={ModalGallery} />}
+        <Route path={RESET_PASSWORD_PATH} component={ResetPasswordScreen} />
+        <Route path={VERIFY_EMAIL_PATH} component={VerifyEmailScreen} />
+        <Route path={AUTHORIZE_LOCATION_PATH} component={AuthorizeLocationScreen} />
+        <Route component={Screens} />
+      </Switch>
+    </LayerHost>
 
     <ThemeEditor />
     <CaptchaHost />

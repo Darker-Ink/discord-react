@@ -1,0 +1,51 @@
+import { intl, t } from '@discord/i18n';
+import { useEffect, useLayoutEffect } from 'react';
+import { useStore } from 'zustand';
+import { closeLayer, SettingsLayer } from '@/features/settings';
+import { OpenGuildContext } from '@/features/server-settings/hooks/useOpenGuild';
+import { useServerPages } from '@/features/server-settings/hooks/useServerPages';
+import type { ServerPageKey } from '@/features/server-settings/lib/pageList';
+import { resetDrafts } from '@/features/server-settings/lib/pages';
+import { serverSettingsStore } from '@/features/server-settings/lib/serverSettingsStore';
+import { useGuild } from '@/shared/hooks/useEntities';
+import type { Guild } from '@discord/core';
+
+const ServerSettingsWindow = ({ guild }: { guild: Guild }) => {
+  const page = useStore(serverSettingsStore, (state) => state.page);
+  const groups = useServerPages(guild);
+  const canOpen = groups.length > 0;
+
+  useLayoutEffect(resetDrafts, []);
+
+  useEffect(() => {
+    if (!canOpen) {
+      closeLayer();
+    }
+  }, [canOpen]);
+
+  return (
+    <OpenGuildContext value={guild}>
+      <SettingsLayer
+        title={guild.name || intl.string(t.SERVER_SETTINGS)}
+        groups={groups}
+        page={page}
+        onPageChange={(key) => serverSettingsStore.setState({ page: key as ServerPageKey })}
+        onClose={closeLayer}
+      />
+    </OpenGuildContext>
+  );
+};
+
+/** What `openServerSettings` opens. It closes when the server is gone. */
+export const ServerSettings = () => {
+  const guildId = useStore(serverSettingsStore, (state) => state.guildId);
+  const guild = useGuild(guildId);
+
+  useEffect(() => {
+    if (!guild) {
+      closeLayer();
+    }
+  }, [guild]);
+
+  return guild && <ServerSettingsWindow guild={guild} />;
+};

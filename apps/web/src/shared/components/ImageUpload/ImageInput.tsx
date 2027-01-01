@@ -6,11 +6,12 @@ const IMAGE_TYPES = '.jpg,.jpeg,.png,.gif,.webp,.avif';
 
 export interface ImageInputProps {
   onChange: (dataUri: string, file: File) => void;
+  disabled?: boolean;
   'aria-label': string;
 }
 
 /** Covers its positioned parent, so that all of it asks for an image when it's clicked. */
-export const ImageInput = ({ onChange, 'aria-label': label }: ImageInputProps) => {
+export const ImageInput = ({ onChange, disabled, 'aria-label': label }: ImageInputProps) => {
   const handleChange = async ({ currentTarget: input }: ChangeEvent<HTMLInputElement>) => {
     const file = input.files?.[0];
 
@@ -29,6 +30,7 @@ export const ImageInput = ({ onChange, 'aria-label': label }: ImageInputProps) =
       type="file"
       accept={IMAGE_TYPES}
       className={styles.input}
+      disabled={disabled}
       aria-label={label}
       onChange={(event) => void handleChange(event)}
     />

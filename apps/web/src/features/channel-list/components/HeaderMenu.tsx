@@ -19,6 +19,7 @@ import { renderCreateChannelItems } from '@/features/channels';
 import { openCreateEvent } from '@/features/events';
 import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
+import { openServerSettings } from '@/features/server-settings';
 import { openNickname } from '@/features/users/lib/openNickname';
 import { useCurrentUser, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
@@ -54,7 +55,12 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
         />
 
         {canAny(...GUILD_SETTINGS_PERMISSIONS) && (
-          <MenuItem id="settings" label={intl.string(t.SERVER_SETTINGS)} icon={SettingsIcon} />
+          <MenuItem
+            id="settings"
+            label={intl.string(t.SERVER_SETTINGS)}
+            icon={SettingsIcon}
+            action={() => openServerSettings(guild.id)}
+          />
         )}
 
         {isCommunity && can(Permissions.ViewGuildInsights) && (

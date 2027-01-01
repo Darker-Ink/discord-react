@@ -1,0 +1,12 @@
+.layer {
+  --settings-sidebar-width: 264px;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: var(--background-base-lowest);
+}
+
+.layer * {
+  box-sizing: border-box;
+}

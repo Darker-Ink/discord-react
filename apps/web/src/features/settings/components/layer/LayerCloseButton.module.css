@@ -1,0 +1,62 @@
+.container {
+  position: relative;
+  flex: 0 0 36px;
+  width: 60px;
+  padding-top: 60px;
+  margin-inline-end: 21px;
+}
+
+/* Stays there while the page scrolls. */
+.fixed {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+  border: 2px solid;
+  border-radius: 50%;
+}
+
+.key {
+  margin-top: 6px;
+  color: var(--interactive-text-default);
+  text-align: center;
+}
+
+.button:hover {
+  background: var(--interactive-background-hover);
+}
+
+.button:hover,
+.button:hover + .key {
+  color: var(--interactive-text-hover);
+}
+
+.button:active {
+  background: var(--interactive-background-active);
+  transform: translateY(1px);
+}
+
+.button:active,
+.button:active + .key {
+  color: var(--interactive-text-active);
+}
+
+@media (width <= 780px) {
+  .container {
+    position: absolute;
+    inset-inline-end: 0;
+    width: 36px;
+    margin-inline-end: 0;
+  }
+}

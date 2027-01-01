@@ -1,0 +1,68 @@
+.area {
+  position: relative;
+  display: flex;
+  flex: 1 1 800px;
+  align-items: flex-start;
+  background: var(--background-base-low);
+}
+
+.scroller {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  overflow-x: hidden;
+  background: var(--background-base-low);
+}
+
+/* Under the buttons of the window. */
+:global(:is(.platform-win, .platform-linux)) .scroller {
+  height: calc(100% - var(--custom-app-top-bar-height));
+  margin-top: var(--custom-app-top-bar-height);
+}
+
+.page {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 460px;
+  outline: none;
+}
+
+.column,
+.compact {
+  max-width: 740px;
+  min-height: 100%;
+}
+
+.column {
+  padding: 60px 40px 80px;
+}
+
+.compact {
+  padding-inline-end: 40px;
+}
+
+.custom {
+  position: static;
+}
+
+.bar {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  max-width: 740px;
+  padding: 0 20px 20px;
+  inset-inline: 0 71px;
+}
+
+@media (width <= 780px) {
+  .area {
+    flex: 1 1 70%;
+    min-width: 0;
+  }
+
+  .page {
+    flex: 0 0 100%;
+    min-width: unset;
+    max-width: 100%;
+  }
+}

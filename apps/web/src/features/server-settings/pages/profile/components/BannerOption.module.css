@@ -1,0 +1,21 @@
+.option {
+  display: flex;
+  height: 64px;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* A line around it, with a gap. */
+.selected {
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  margin: -4px;
+  border: 1px solid var(--brand-400);
+  border-radius: 10px;
+}

@@ -1,0 +1,67 @@
+import { GuildMFALevel } from 'discord-api-types/v10';
+import type { Guild } from '@discord/core';
+import { intl, t, type PlainMessage } from '@discord/i18n';
+import { TrashIcon } from 'discord-mana';
+import type { LayerPage, LayerPageGroup } from '@/features/settings';
+import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
+import { canOpenPage, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
+import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
+import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
+
+const GROUPS: { key: string; label?: PlainMessage; pages: ServerPageKey[] }[] = [
+  { key: 'expressions', label: t.GUILD_SETTINGS_SECTION_TITLE_EXPRESSION, pages: ['emoji', 'stickers', 'soundboard'] },
+  { key: 'people', label: t.GUILD_SETTINGS_SECTION_TITLE_PEOPLE, pages: ['members', 'roles', 'invites', 'access'] },
+  { key: 'apps', label: t.GUILD_SETTINGS_SECTION_TITLE_APPS, pages: ['integrations'] },
+  { key: 'moderation', label: t.MODERATION, pages: ['safety', 'audit-log', 'bans', 'automod'] },
+  { key: 'community', pages: ['community'] },
+];
+
+/** The pages of a server that the user can open, in their groups. Empty when they can't open any. */
+export const useServerPages = (guild: Guild): LayerPageGroup[] => {
+  const user = useCurrentUser();
+  const { canAny } = useGuildPermissions(guild.id);
+
+  if (!canAny(...GUILD_SETTINGS_PERMISSIONS)) {
+    return [];
+  }
+
+  const toPages = (keys: ServerPageKey[]): LayerPage[] => {
+    return keys.flatMap((key) => {
+      const content = PAGE_CONTENTS[key];
+      const { label, icon } = SERVER_PAGES[key];
+
+      return content && canOpenPage(key, guild, canAny) ? [{ key, label: intl.string(label), icon, ...content }] : [];
+    });
+  };
+
+  const isOwner = guild.owner_id === user?.id;
+  const needsMfa = guild.mfa_level === GuildMFALevel.Elevated && !user?.mfa_enabled;
+
+  const deleteItem: LayerPage = {
+    key: 'delete',
+    label: intl.string(t.DELETE_SERVER),
+    icon: TrashIcon,
+    isDestructive: true,
+    onClick: () => openDeleteServer(guild),
+  };
+
+  const groups: LayerPageGroup[] = [
+    {
+      key: 'server',
+      label: guild.name || intl.string(t.SERVER_SETTINGS),
+      pages: toPages(['profile', 'tag', 'engagement']),
+    },
+
+    ...GROUPS.map(({ key, label, pages }) => ({
+      key,
+      label: label && intl.string(label),
+      pages: toPages(pages),
+    })),
+
+    { key: 'end', pages: [...toPages(['template']), ...(isOwner && !needsMfa ? [deleteItem] : [])] },
+  ];
+
+  return groups.filter(({ pages }) => pages.length > 0);
+};
