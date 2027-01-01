@@ -13,6 +13,9 @@ const RECONNECT_DELAY = 5 * SECOND;
 /** After this many answers that something else changed, it's saved over whatever is there. */
 const MAX_CONFLICTS = 3;
 
+/** Browsers allow 64 KB for all requests that go on after the page closed. Both kinds can be saved at once. */
+const MAX_KEEPALIVE_LENGTH = 30_000;
+
 const PATHS: Record<SettingsKind, string> = {
   settings: Routes.me.settingsProto(SettingsType.Preloaded),
   frecency: Routes.me.settingsProto(SettingsType.Frecency),
@@ -91,10 +94,15 @@ export const createSettingsSaver = (kind: SettingsKind, { rest, dispatcher, stor
       return false;
     }
 
+    const settings = encodeSettings(kind, changes);
+
     try {
       const answer = await rest.patch<SettingsAnswer>(PATHS[kind], {
+        // The page may be closing.
+        keepalive: settings.length < MAX_KEEPALIVE_LENGTH,
+
         body: {
-          settings: encodeSettings(kind, changes),
+          settings,
           // A section has more settings than the one that changed, so it must not replace a newer one.
           required_data_version: conflicts < MAX_CONFLICTS ? (known.versions?.dataVersion ?? 0) : undefined,
         },

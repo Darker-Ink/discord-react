@@ -4,6 +4,11 @@ import type { Message, SavedMessage } from '@core/types';
 
 const PAGE_SIZE = 25;
 
+interface SavedMessages {
+  reminders: SavedMessage[];
+  bookmark_ids: string[];
+}
+
 /** Bookmarks, and messages that the user wants to be reminded of. */
 export const createSavedMessageActions = ({ rest, dispatcher, stores }: ActionContext) => {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -49,18 +54,29 @@ export const createSavedMessageActions = ({ rest, dispatcher, stores }: ActionCo
   dispatcher.subscribe('SAVED_MESSAGE_DELETE', scheduleNext);
   dispatcher.subscribe('LOGOUT', () => clearTimeout(timer));
 
+  /** When it fails there are none, so that not every menu asks again. The next connection does. */
+  const load = async () => {
+    const answer = await rest
+      .get<SavedMessages>(Routes.me.savedMessages, { query: { bookmark_ids: true } })
+      .catch((): SavedMessages => ({ reminders: [], bookmark_ids: [] }));
+
+    if (stores.session.getState().token) {
+      dispatcher.dispatch('SAVED_MESSAGES_LOADED', answer);
+    }
+  };
+
+  let loading: Promise<void> | undefined;
+
   return {
     /** Gets the reminders and which messages are bookmarked. It does nothing when they're still right. */
     loadSaved: async () => {
-      if (!stores.savedMessages.getState().isStale) {
-        return;
+      if (stores.savedMessages.getState().isStale) {
+        loading ??= load().finally(() => {
+          loading = undefined;
+        });
+
+        await loading;
       }
-
-      const answer = await rest.get<{ reminders: SavedMessage[]; bookmark_ids: string[] }>(Routes.me.savedMessages, {
-        query: { bookmark_ids: true },
-      });
-
-      dispatcher.dispatch('SAVED_MESSAGES_LOADED', answer);
     },
 
     /** Gets the next bookmarks, newest first. */

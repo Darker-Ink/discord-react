@@ -37,6 +37,9 @@ export interface RequestOptions {
    */
   throwsRateLimits?: boolean;
 
+  /** Goes on when the page closes. Browsers only allow that for small bodies. */
+  keepalive?: boolean;
+
   signal?: AbortSignal;
 }
 

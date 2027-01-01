@@ -17,8 +17,8 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
   /** The computer sleeps or is locked. */
   let isAway = false;
 
-  /** After that they're only back once they do something. */
-  let isWaitingForActivity = false;
+  /** When that began. They're only back once they do something after it. */
+  let awaySince: number | null = null;
 
   let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -31,7 +31,7 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
     const afkDelay = getAfkDelay();
     const inactiveFor = Date.now() - lastActive;
     const isIdle = isAway || inactiveFor > IDLE_AFTER;
-    const isAfk = isAway || isWaitingForActivity || afkDelay === 0 || inactiveFor > afkDelay;
+    const isAfk = isAway || awaySince !== null || afkDelay === 0 || inactiveFor > afkDelay;
 
     if (isIdle !== (idleSince !== null)) {
       dispatcher.dispatch('IDLE_CHANGE', { idleSince: isIdle ? lastActive : null });
@@ -44,7 +44,7 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
 
   const reportActivity = () => {
     lastActive = Date.now();
-    isWaitingForActivity = false;
+    awaySince = null;
 
     if (timer !== undefined) {
       check();
@@ -80,9 +80,10 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
     reportSystemIdle: (duration: number) => {
       const active = Date.now() - duration;
 
-      if (active > lastActive) {
-        lastActive = active;
-        isWaitingForActivity = false;
+      lastActive = Math.max(active, lastActive);
+
+      if (awaySince !== null && active > awaySince) {
+        awaySince = null;
       }
 
       check();
@@ -91,7 +92,7 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
     /** For the desktop app: the computer goes to sleep or is locked, or is back. */
     setAway: (away: boolean) => {
       isAway = away;
-      isWaitingForActivity ||= away;
+      awaySince = away ? Date.now() : awaySince;
       check();
     },
   };

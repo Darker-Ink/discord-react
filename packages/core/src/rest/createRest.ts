@@ -88,6 +88,7 @@ export const createRest = ({
       const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query)}`, {
         method,
         body: encodeBody(options.body),
+        keepalive: options.keepalive,
         signal,
         headers: {
           ...(token && { Authorization: token }),
