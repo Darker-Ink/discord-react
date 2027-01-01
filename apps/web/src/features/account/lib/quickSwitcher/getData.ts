@@ -11,7 +11,6 @@ import {
   isThread,
   isVocal,
   Permissions,
-  rankUses,
   type Channel,
   type Guild,
   type User,
@@ -25,6 +24,7 @@ import { getRecentChannels } from '@/shared/lib/recentChannels';
 import { getOpenChannelId, getOpenGuildId } from '@/shared/lib/routes';
 import { readLink } from './readLink';
 import type { ChannelEntry, QuickSwitcherData, UserEntry } from './types';
+import { getUses } from './getUses';
 
 const { stores } = client;
 
@@ -143,12 +143,6 @@ const getRecentAuthorIds = (channelId = '') => {
   const people = messages.filter(({ webhook_id: webhookId }) => !webhookId);
 
   return [...new Set(people.toReversed().map(({ author }) => author.id))];
-};
-
-const getUses = () => {
-  const ranked = rankUses(stores.userSettings.getState().frecency, 'place');
-
-  return Object.fromEntries(ranked.map(({ key, frecency }) => [key, frecency]));
 };
 
 /** Everything that the user can go to right now. */

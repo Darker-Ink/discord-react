@@ -1,3 +1,4 @@
+import { getUses } from '@/features/account/lib/quickSwitcher/getUses';
 import { scoreResult } from '@/features/account/lib/quickSwitcher/scoreResult';
 import type { QuickSwitcherResult } from '@/features/account/lib/quickSwitcher/types';
 import { isVocal } from '@/shared/lib/channels';
@@ -32,7 +33,7 @@ const toResult = (destination: Destination): QuickSwitcherResult => {
 
   switch (destination.type) {
     case 'user':
-      return { type: 'user', id, user: destination.user, hasDirectMessage: destination.channelId !== undefined };
+      return { type: 'user', id, user: destination.user, directMessageId: destination.channelId };
 
     case 'group': {
       const { channel, recipients } = destination;
@@ -58,13 +59,18 @@ export const isOfType = (destination: Destination, type: ResultType) => toResult
 
 /** The best ones first. */
 export const searchDestinations = (destinations: Destination[], { text, only }: DestinationSearch) => {
+  const context = { uses: getUses() };
   const counts = new Map<ResultType, number>();
   const max = only ? MAX_OF_ONE_TYPE : MAX_PER_TYPE;
 
   return destinations
     .map((destination) => ({ destination, result: toResult(destination) }))
     .filter(({ result }) => !only || result.type === only)
-    .map(({ destination, result }) => ({ destination, type: result.type, score: scoreResult(result, text) }))
+    .map(({ destination, result }) => ({
+      destination,
+      type: result.type,
+      score: scoreResult(result, text, context).score,
+    }))
     .filter(({ score }) => score > 0)
     .toSorted((a, b) => b.score - a.score)
     .filter(({ type }) => {
