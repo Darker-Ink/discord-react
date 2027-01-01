@@ -1,4 +1,7 @@
+export { CallFrame } from './components/CallFrame';
 export { CallGrid } from './components/CallGrid';
+export { CallScreen } from './components/CallScreen';
+export { CallView } from './components/CallView';
 export { FocusedCall } from './components/FocusedCall';
 export { ParticipantTile, type ParticipantTileProps } from './components/ParticipantTile';
 export { useCall } from './hooks/useCall';

@@ -12,6 +12,7 @@ import {
 } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
 import { useSpeaking } from '@/shared/hooks/useSpeaking';
+import { useIsUnwanted } from '@/features/call/hooks/useIsUnwanted';
 import type { ClickTile, OpenTileMenu, TileParticipant } from '@/features/call/lib/types';
 import { client } from '@/shared/lib/client';
 import { parseStreamKey } from '@discord/core';
@@ -44,8 +45,6 @@ export interface ParticipantTileProps {
   isVideoHidden?: boolean;
 
   isPaused?: boolean;
-  isBlocked?: boolean;
-  isIgnored?: boolean;
 
   /** With waves around the avatar of someone who talks. */
   hasPulse?: boolean;
@@ -78,8 +77,6 @@ export const ParticipantTile = ({
   fit = 'contain',
   isVideoHidden = false,
   isPaused = false,
-  isBlocked = false,
-  isIgnored = false,
   hasPulse = false,
   buttonsBottom,
   onClick,
@@ -91,6 +88,7 @@ export const ParticipantTile = ({
   const { kind, userId, name } = participant;
   const isStream = kind === 'stream';
   const [isHovered, setHovered] = useState(false);
+  const { isBlocked, isIgnored } = useIsUnwanted(userId);
   const isSpeaking = useSpeaking(userId) && !isStream;
 
   const speakingStyles = useSpeakingStyles({

@@ -1,6 +1,7 @@
-import { isTextBased, isVocal } from '@discord/core';
+import { ChannelType, isTextBased, isVocal } from '@discord/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
+import { CallScreen } from '@/features/call';
 import { ChatView } from '@/features/chat';
 import { showThreadPanel } from '@/features/threads';
 import { FriendsScreen } from '@/features/friends';
@@ -56,6 +57,10 @@ export const ChannelScreen = () => {
       client.settings.recordUse('place', channelId);
     }
   }, [channelId]);
+
+  if (isOpen && channel.type === ChannelType.GuildVoice) {
+    return <CallScreen key={channel.id} channel={channel} messageId={messageId} />;
+  }
 
   if (isOpen) {
     return <ChatView key={channel.id} channelId={channel.id} messageId={threadId ? null : messageId} />;

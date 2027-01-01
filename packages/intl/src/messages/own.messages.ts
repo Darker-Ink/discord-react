@@ -10,6 +10,8 @@ export default defineMessages({
 
   // Discord's own, which the translations don't have.
   CALL_UNAVAILABLE: 'Call Unavailable',
+  CALL_CHAT_HIDE: 'Hide Chat',
+  CALL_CHAT_CHANNEL: 'Voice Chat Text Channel',
   INCOMING_CALL_ELLIPSIS: 'Incoming Call...',
   CONNECTION_STATUS_CHECKING_ROUTE: 'Checking Route',
   CONNECTION_STATUS_DTLS_CONNECTING: 'DTLS Connecting',

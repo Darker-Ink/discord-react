@@ -17,7 +17,7 @@ export {
   type MessageContentProps,
 } from './MessageContent';
 export { MessageStickers, getStickerURL } from './MessageStickers';
-export { RepliedMessage, ExecutedCommand, type RepliedMessageProps } from './RepliedMessage';
+export { getReplyPreview, RepliedMessage, ExecutedCommand, type RepliedMessageProps } from './RepliedMessage';
 export { ThreadMessageAccessory, formatTimeAgo, type ThreadMessageAccessoryProps } from './ThreadMessageAccessory';
 export { MessageTimestamp, type MessageTimestampProps } from './MessageTimestamp';
 export {

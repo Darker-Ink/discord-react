@@ -3,30 +3,39 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
 
 interface CallScreensState {
-  /** By channel. Whether only people with a camera or a shared screen are shown. */
+  /** Only people with a camera or a shared screen are shown. */
   videoOnly: Record<string, boolean>;
 
-  /** By channel. Whether the row under the large tile is hidden. */
+  /** The row under the large tile is hidden. */
   hiddenRows: Record<string, boolean>;
+
+  /** The messages are next to the call. */
+  openChats: Record<string, boolean>;
+
+  /** New messages don't show over the call. */
+  mutedToasts: Record<string, boolean>;
 }
 
+type Flag = keyof CallScreensState;
+
+/** How the user looks at the call of each channel. Only some of it is kept for the next time. */
 const store = createStore<CallScreensState>()(
-  persist((): CallScreensState => ({ videoOnly: {}, hiddenRows: {} }), {
+  persist((): CallScreensState => ({ videoOnly: {}, hiddenRows: {}, openChats: {}, mutedToasts: {} }), {
     name: 'discord-react:call-screens',
     storage: createJSONStorage(() => localStorage),
-    partialize: ({ videoOnly }) => ({ videoOnly }),
+    partialize: ({ videoOnly, mutedToasts }) => ({ videoOnly, mutedToasts }),
   }),
 );
 
-export const useIsVideoOnly = (channelId: string) => useStore(store, ({ videoOnly }) => videoOnly[channelId] ?? false);
+const createFlag = (flag: Flag) => ({
+  use: (channelId: string) => useStore(store, (state) => state[flag][channelId] ?? false),
 
-export const setVideoOnly = (channelId: string, isVideoOnly: boolean) => {
-  store.setState(({ videoOnly }) => ({ videoOnly: { ...videoOnly, [channelId]: isVideoOnly } }));
-};
+  set: (channelId: string, isOn: boolean) => {
+    store.setState((state) => ({ [flag]: { ...state[flag], [channelId]: isOn } }));
+  },
+});
 
-export const useIsRowHidden = (channelId: string) =>
-  useStore(store, ({ hiddenRows }) => hiddenRows[channelId] ?? false);
-
-export const setRowHidden = (channelId: string, isHidden: boolean) => {
-  store.setState(({ hiddenRows }) => ({ hiddenRows: { ...hiddenRows, [channelId]: isHidden } }));
-};
+export const { use: useIsVideoOnly, set: setVideoOnly } = createFlag('videoOnly');
+export const { use: useIsRowHidden, set: setRowHidden } = createFlag('hiddenRows');
+export const { use: useIsCallChatOpen, set: setCallChatOpen } = createFlag('openChats');
+export const { use: useAreToastsMuted, set: setToastsMuted } = createFlag('mutedToasts');

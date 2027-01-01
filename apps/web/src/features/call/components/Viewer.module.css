@@ -1,0 +1,18 @@
+.viewer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.viewer:hover {
+  background-color: var(--background-base-lowest);
+}
+
+.avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}

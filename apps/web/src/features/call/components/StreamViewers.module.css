@@ -1,0 +1,30 @@
+.viewers {
+  display: flex;
+  align-items: center;
+}
+
+/* Each covers a bit of the one before it. */
+.viewer {
+  width: 24px;
+  height: 24px;
+  margin-inline-start: -2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--black);
+}
+
+.more {
+  display: flex;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-inline-start: -4px;
+  border-radius: 50%;
+  background-color: var(--primary-600);
+  box-shadow: -1px 0 0 1px var(--black);
+  color: var(--primary-300);
+  font-weight: var(--font-weight-bold);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}

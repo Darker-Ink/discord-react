@@ -1,0 +1,14 @@
+.screen {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--background-gradient-app-frame, var(--background-base-lowest));
+}
+
+/* Only the call is left of the app. */
+.fullScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}

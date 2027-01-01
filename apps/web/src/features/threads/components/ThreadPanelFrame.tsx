@@ -6,7 +6,7 @@ import { useWindowWidth } from '@/shared/hooks/useWindowWidth';
 import styles from './ThreadPanelFrame.module.css';
 
 /** What the lists and the page keep, in pixels. */
-const RESERVED_WIDTHS: Record<PanelKind, number> = { thread: 690, messageRequest: 1025 };
+const RESERVED_WIDTHS: Record<PanelKind, number> = { thread: 690, messageRequest: 1025, call: 925 };
 
 const KEYBOARD_STEP = 10;
 

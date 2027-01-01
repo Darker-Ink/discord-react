@@ -1,0 +1,12 @@
+.streamer {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: var(--space-xs);
+  overflow: hidden;
+}
+
+.streamer .divider {
+  background: var(--primary-700);
+}

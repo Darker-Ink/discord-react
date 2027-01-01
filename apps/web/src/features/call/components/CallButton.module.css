@@ -1,0 +1,11 @@
+.button {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  color: var(--interactive-text-default);
+}
+
+.button:hover,
+.active {
+  color: var(--interactive-text-active);
+}

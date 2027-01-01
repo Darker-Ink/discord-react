@@ -1,0 +1,29 @@
+.status {
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 75cqw;
+  margin-inline-start: 28px;
+  padding-inline-end: var(--space-md);
+  color: var(--channel-icon);
+}
+
+.editable {
+  cursor: pointer;
+}
+
+.editable:hover {
+  color: var(--interactive-text-hover);
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

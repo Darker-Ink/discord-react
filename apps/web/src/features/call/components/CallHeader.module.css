@@ -1,0 +1,18 @@
+.header {
+  justify-content: flex-start;
+  padding-inline-end: var(--space-md);
+}
+
+.header .content {
+  gap: var(--space-xs);
+}
+
+.header .title {
+  margin: 0;
+  padding: 0;
+}
+
+.header .toolbar {
+  gap: var(--space-md);
+  padding-inline-start: 0;
+}

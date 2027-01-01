@@ -1,0 +1,17 @@
+.popout {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  max-height: 260px;
+  border-radius: var(--radius-xs);
+  background-color: var(--background-surface-high);
+}
+
+.title {
+  padding: 16px 16px 9px;
+  color: var(--interactive-text-default);
+}
+
+.scroller {
+  padding: 0 16px 16px 8px;
+}

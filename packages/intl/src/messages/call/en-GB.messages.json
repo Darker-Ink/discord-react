@@ -1,5 +1,8 @@
 {
+  "CHANNEL_CALL_MEMBERS_POPOUT_HEADER": "Participants – {count}",
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} and {n, plural, one {# other} other {# others}} are currently in voice",
+  "GRID_VIEW": "Grid view",
+  "SPECTATORS": "Spectators – {numViewers}",
   "STREAM_CAPTURE_PAUSED_DETAILS": "Switch to your application to resume.",
   "STREAM_CAPTURE_PAUSED_DETAILS_VIEWER": "{username} has minimised their application... sit tight!"
 }

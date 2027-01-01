@@ -1,0 +1,11 @@
+.button {
+  color: var(--interactive-text-default);
+}
+
+.button:hover {
+  color: var(--interactive-text-active);
+}
+
+.button .slider {
+  margin-top: -16px;
+}
