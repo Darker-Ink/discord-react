@@ -1,17 +1,14 @@
 import { Routes } from '@core/constants';
 import { createRemoteAuth, type RemoteAuthState } from '@core/remoteAuth';
+import type { MfaPrompt } from '@core/rest';
+import type { MfaAnswer } from './account/mfa';
 import { createRegistrationActions } from './authRegistration';
 import type { ActionContext } from './context';
 import { createSession } from './session';
 
-export type MfaMethod = 'totp' | 'sms' | 'backup';
-
-export interface MfaChallenge {
-  ticket: string;
+/** The second step of a login. */
+export interface MfaChallenge extends MfaPrompt {
   loginInstanceId?: string;
-
-  /** Security keys are left out. They only work on discord.com. */
-  methods: MfaMethod[];
 }
 
 /** With `one_time_login`, the email also has a link that logs in without a new password. */
@@ -32,17 +29,30 @@ interface LoginResponse {
   mfa?: boolean;
   ticket?: string;
   login_instance_id?: string;
+
+  /** What a security key has to sign, as JSON. */
+  webauthn?: string | null;
+
   totp?: boolean;
   sms?: boolean;
   backup?: boolean;
 }
 
-const MFA_METHODS: MfaMethod[] = ['totp', 'backup', 'sms'];
+/** In the order that people can pick from. */
+const CODE_METHODS = ['totp', 'backup', 'sms'] as const;
 
-const toChallenge = (response: LoginResponse): MfaChallenge => ({
-  ticket: response.ticket ?? '',
-  loginInstanceId: response.login_instance_id,
-  methods: MFA_METHODS.filter((method) => response[method]),
+const toChallenge = ({
+  ticket = '',
+  login_instance_id: loginInstanceId,
+  ...response
+}: LoginResponse): MfaChallenge => ({
+  ticket,
+  loginInstanceId,
+
+  methods: [
+    ...(response.webauthn ? [{ type: 'webauthn' as const, challenge: response.webauthn }] : []),
+    ...CODE_METHODS.filter((type) => response[type]).map((type) => ({ type })),
+  ],
 });
 
 export const createAuthActions = (context: ActionContext) => {
@@ -95,8 +105,8 @@ export const createAuthActions = (context: ActionContext) => {
       return toChallenge(response);
     },
 
-    verifyMfa: async (method: MfaMethod, code: string, { ticket, loginInstanceId }: MfaChallenge) => {
-      const { token } = await rest.post<{ token: string }>(Routes.auth.verifyMfa(method), {
+    verifyMfa: async ({ type, data: code }: MfaAnswer, { ticket, loginInstanceId }: MfaChallenge) => {
+      const { token } = await rest.post<{ token: string }>(Routes.auth.verifyMfa(type), {
         body: { code, ticket, login_instance_id: loginInstanceId, login_source: null, gift_code_sku_id: null },
         withoutToken: true,
         retries: 2,
@@ -166,14 +176,14 @@ export const createAuthActions = (context: ActionContext) => {
     resetPassword: async (
       token: string,
       password: string,
-      mfa?: { challenge: MfaChallenge; method: MfaMethod; code: string },
+      mfa?: { challenge: MfaChallenge; answer: MfaAnswer },
     ): Promise<MfaChallenge | 'login' | null> => {
       const response = await rest.post<LoginResponse | undefined>(Routes.auth.resetPassword, {
         body: {
           token,
           password,
           source: '/reset',
-          ...(mfa && { method: mfa.method, code: mfa.code, ticket: mfa.challenge.ticket }),
+          ...(mfa && { method: mfa.answer.type, code: mfa.answer.data, ticket: mfa.challenge.ticket }),
         },
         withoutToken: true,
       });

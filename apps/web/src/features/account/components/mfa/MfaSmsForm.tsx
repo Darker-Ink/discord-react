@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { intl, t } from '@discord-react/intl';
 import { Button, Stack, TextInput, useStableCallback } from 'discord-mana';
-import { useSubmit, ModalForm } from '@/features/modals';
+import { showAnswer, useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
 import { client } from '@/shared/lib/client';
 import { MfaStep } from './MfaStep';
@@ -20,8 +20,8 @@ export const MfaSmsForm = ({ isReady, onAnswer, ...step }: MfaStepProps) => {
 
   const canSubmit = code.trim().length === CODE_LENGTH;
 
-  const sending = useSubmit(async () => setPhone(await client.auth.sendMfaSms(ticket)));
-  const answering = useSubmit(() => onAnswer({ type: 'sms', data: code.trim() }));
+  const sending = useSubmit(showAnswer(async () => setPhone(await client.auth.sendMfaSms(ticket))));
+  const answering = useSubmit(showAnswer(() => onAnswer({ type: 'sms', data: code.trim() })));
 
   const sendFirst = useStableCallback(() => {
     if (!hasSent.current) {
@@ -36,15 +36,16 @@ export const MfaSmsForm = ({ isReady, onAnswer, ...step }: MfaStepProps) => {
     }
   }, [isReady, sendFirst]);
 
-  const sentText = phone && `We've sent a message to ${phone}. Please enter the code you received.`;
-  const subtitle = sentText ?? (sending.isPending ? 'Sending...' : undefined);
+  const subtitle = phone
+    ? intl.formatToPlainString(t.TWO_FA_ENTER_SMS_TOKEN_SENT, { phoneNumber: phone })
+    : intl.string(t.TWO_FA_ENTER_SMS_TOKEN_SENDING);
 
   return (
     <ModalForm canSubmit={canSubmit} onSubmit={answering.submit}>
       <MfaStep
         {...step}
         subtitle={subtitle}
-        action={{ text: 'Confirm', type: 'submit', disabled: !canSubmit, loading: answering.isPending }}
+        action={{ text: intl.string(t.CONFIRM), type: 'submit', disabled: !canSubmit, loading: answering.isPending }}
         error={answering.error ?? sending.error}
       >
         <Stack direction="horizontal" gap={8} align="end">

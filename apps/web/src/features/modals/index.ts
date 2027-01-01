@@ -9,4 +9,5 @@ export { defineConfirm, type ConfirmContent, type ConfirmationSetting } from './
 export { defineModal } from './lib/defineModal';
 export { UserError, errorMessage } from './lib/errorMessage';
 export { FormError, getFieldErrors, type FieldErrors } from './lib/FormError';
+export { showAnswer } from './lib/showAnswer';
 export type { ModalOpener } from './lib/types';

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { getPasskey } from '@/features/auth/lib/getPasskey';
+
 import { client } from '@/shared/lib/client';
+import { signWithSecurityKey } from '@/shared/lib/webauthn';
 
 export const usePasskeyLogin = () => {
   const [isPending, setIsPending] = useState(false);
@@ -9,7 +10,7 @@ export const usePasskeyLogin = () => {
     setIsPending(true);
 
     try {
-      await client.auth.loginWithPasskey(getPasskey);
+      await client.auth.loginWithPasskey(signWithSecurityKey);
     } catch {
       // Like in Discord's own client, nothing happens when there's no passkey or the user changes their mind.
     } finally {

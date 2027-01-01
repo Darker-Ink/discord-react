@@ -1,4 +1,5 @@
 import type { MfaPromptType } from '@discord-react/core';
+import { t, type PlainMessage } from '@discord-react/intl';
 import { UserError } from '@/features/modals';
 
 export type {
@@ -7,12 +8,12 @@ export type {
   MfaPromptType as MfaMethodType,
 } from '@discord-react/core';
 
-export const MFA_METHOD_NAMES: Record<MfaPromptType, string> = {
-  webauthn: 'Use a passkey or security key',
-  totp: 'Use your authenticator app',
-  sms: 'Use a code sent to your phone',
-  password: 'Use your password',
-  backup: 'Use a backup code',
+export const MFA_METHOD_NAMES: Record<MfaPromptType, PlainMessage> = {
+  webauthn: t.MFA_V2_WEBAUTHN_NAME,
+  totp: t.MFA_V2_TOTP_NAME,
+  sms: t.MFA_V2_SMS_NAME,
+  password: t.MFA_V2_PASSWORD_NAME,
+  backup: t.MFA_V2_BACKUP_NAME,
 };
 
 /** The check was closed without an answer. */

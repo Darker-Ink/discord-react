@@ -70,7 +70,7 @@ import { watchSlowmode } from './watchSlowmode';
 export type * from './account';
 export type * from './applications';
 export type * from './auditLog';
-export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
+export type { Credentials, MfaChallenge, PasswordResetMethod } from './auth';
 export type { LocationMetadata, Registration } from './authRegistration';
 export type * from './autoMod';
 export type * from './channelManagement';

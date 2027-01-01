@@ -1,7 +1,6 @@
 import { intl, t } from '@discord-react/intl';
 import { Button, Text } from 'discord-mana';
-import { useFormSubmit } from '@/features/modals';
-import { showAnswer } from '@/features/auth/lib/showAnswer';
+import { showAnswer, useSubmit } from '@/features/modals';
 import { CodeField } from '@/shared/components/CodeField';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -20,7 +19,7 @@ interface PhoneCodeFormProps {
 
 /** Discord sent a text message to know who it is. */
 export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel }: PhoneCodeFormProps) => {
-  const { submit, error } = useFormSubmit(showAnswer(onSubmit));
+  const { submit, error } = useSubmit(showAnswer(onSubmit));
 
   return (
     <AuthBox>

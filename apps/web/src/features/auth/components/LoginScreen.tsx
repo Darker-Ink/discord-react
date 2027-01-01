@@ -18,7 +18,7 @@ const Step = () => {
       return (
         <MfaForm
           challenge={step.challenge}
-          onSubmit={(method, code) => login.verifyMfa(method, code, step.challenge)}
+          onAnswer={(answer) => login.verifyMfa(answer, step.challenge)}
           onCancel={login.cancel}
         />
       );

@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from 'react';
+import { intl, t } from '@discord-react/intl';
 import { Slide, Slides, TextButton } from 'discord-mana';
 import type { MfaChallenge } from '@/features/account/lib/mfa';
 import type { MfaAnswer } from '@discord-react/core';
@@ -49,7 +50,7 @@ export const MfaCheck = ({ challenge, onAnswer, onClose, isEmbedded = false }: M
 
       {isEmbedded && (
         <div className={styles.back}>
-          <TextButton text="Go back" textVariant="body-sm/medium" onClick={onClose} />
+          <TextButton text={intl.string(t.NAV_GO_BACK)} textVariant="body-sm/medium" onClick={onClose} />
         </div>
       )}
     </>

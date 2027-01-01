@@ -7,6 +7,8 @@ import {
 } from '../AccessibilityPreferences';
 import type { ClientTheme } from '../ClientTheme';
 import { FocusRingManager, FocusRingScope } from '../FocusRing';
+// Not in FocusRing's index, which bundlers leave out because it only exports things again.
+import '../FocusRing/focusRings.css';
 import { appLayerContext } from '../Layer';
 import { DEFAULT_MANA_CONTEXT, ManaContextProvider, type ManaContextValue } from '../ManaContext';
 import { MaskLibrary } from '../Mask';
@@ -29,7 +31,7 @@ const isTextField = (element: Element | null) =>
   (element instanceof HTMLElement && element.isContentEditable);
 
 // Mirrors the client's keyboard-mode listener: navigation keys turn it on, any mouse press turns it off.
-const useKeyboardMode = () => {
+const useKeyboardMode = (isFirstTabMoving: boolean) => {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ const useKeyboardMode = () => {
       setEnabled(true);
 
       // The first Tab in a text field only shows the ring around it, so that people see where they start.
-      if (isTyping) event.preventDefault();
+      if (isTyping && !isFirstTabMoving) event.preventDefault();
     };
 
     const onMouseDown = () => setEnabled(false);
@@ -55,7 +57,7 @@ const useKeyboardMode = () => {
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('mousedown', onMouseDown, true);
     };
-  }, [enabled]);
+  }, [enabled, isFirstTabMoving]);
 
   useEffect(() => {
     FocusRingManager.setRingsEnabled(enabled);
@@ -139,6 +141,8 @@ export interface AppRootProps {
   saturation?: number;
   density?: UIDensity;
   platform?: Platform;
+  /** For forms: the first Tab in a text field goes on to the next one, and doesn't only show where the focus is. */
+  isFirstTabMoving?: boolean;
   /** On/off indicators in switches. */
   switchIconsEnabled?: boolean;
   /** Merged over the Mana context AppRoot provides (strings, locale, dynamic graphic components…). */
@@ -158,12 +162,13 @@ export const AppRoot = ({
   saturation = 1,
   density = 'default',
   platform = 'web',
+  isFirstTabMoving = false,
   switchIconsEnabled = false,
   manaContext: manaContextOverrides,
   children,
 }: AppRootProps) => {
   const theme = clientTheme?.theme ?? baseTheme;
-  const keyboardMode = useKeyboardMode();
+  const keyboardMode = useKeyboardMode(isFirstTabMoving);
   // No document when rendering on a server.
   const bodyRef = useRef<Element | null>(typeof document !== 'undefined' ? document.body : null);
   const manaContext = useMemo(

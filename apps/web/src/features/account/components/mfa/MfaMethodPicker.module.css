@@ -16,6 +16,10 @@
   background-color: var(--interactive-background-hover);
 }
 
+:global(.keyboard-mode) .method:focus {
+  background-color: var(--interactive-background-selected);
+}
+
 .method:active {
   background-color: var(--interactive-background-active);
 }

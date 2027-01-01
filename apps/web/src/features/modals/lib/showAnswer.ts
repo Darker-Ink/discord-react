@@ -1,9 +1,12 @@
 import { APIError, isUnsolvedCaptcha } from '@discord-react/core';
-import { UserError } from '@/features/modals';
+import { UserError } from './errorMessage';
 
 const getAnswer = (error: APIError) => Object.values(error.fields)[0] ?? error.body.message;
 
-/** For `useFormSubmit`. Shows what Discord says about a code, and nothing when it says nothing. */
+/**
+ * For `useSubmit` and `useFormSubmit`. Shows what Discord says about it, and nothing when there was no answer, like
+ * Discord's own client does for codes.
+ */
 export const showAnswer = <Args extends unknown[]>(action: (...args: Args) => Promise<unknown>) => {
   return async (...args: Args) => {
     try {

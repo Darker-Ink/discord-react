@@ -1,4 +1,4 @@
-import type { MfaChallenge, MfaMethod } from '@discord-react/core';
+import type { MfaAnswer, MfaChallenge } from '@discord-react/core';
 import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { getLinkToken } from '@/features/auth/lib/linkToken';
@@ -15,7 +15,7 @@ export const ResetPasswordScreen = () => {
   const [password, setPassword] = useState('');
   const [challenge, setChallenge] = useState<MfaChallenge | null>(null);
 
-  const resetPassword = async (mfa?: { challenge: MfaChallenge; method: MfaMethod; code: string }) => {
+  const resetPassword = async (mfa?: { challenge: MfaChallenge; answer: MfaAnswer }) => {
     if (token === null) {
       return;
     }
@@ -36,7 +36,7 @@ export const ResetPasswordScreen = () => {
       {challenge ? (
         <MfaForm
           challenge={challenge}
-          onSubmit={(method, code) => resetPassword({ challenge, method, code })}
+          onAnswer={(answer) => resetPassword({ challenge, answer })}
           onCancel={() => setChallenge(null)}
         />
       ) : (

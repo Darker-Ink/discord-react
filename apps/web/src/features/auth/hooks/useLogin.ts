@@ -2,8 +2,8 @@ import {
   getLoginIssue,
   isUnsolvedCaptcha,
   type LoginIssue,
+  type MfaAnswer,
   type MfaChallenge,
-  type MfaMethod,
 } from '@discord-react/core';
 import { useState } from 'react';
 import { useLocation } from 'wouter';
@@ -95,9 +95,9 @@ export const useLogin = () => {
       void resetForm.submit();
     },
 
-    verifyMfa: async (method: MfaMethod, code: string, challenge: MfaChallenge) => {
+    verifyMfa: async (answer: MfaAnswer, challenge: MfaChallenge) => {
       try {
-        await client.auth.verifyMfa(method, code, challenge);
+        await client.auth.verifyMfa(answer, challenge);
       } catch (error) {
         handleError(error);
       }

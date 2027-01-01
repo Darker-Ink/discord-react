@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { BaseModal, type ModalRenderProps } from 'discord-mana';
 import type { MfaChallenge } from '@/features/account/lib/mfa';
 import { client } from '@/shared/lib/client';
@@ -16,7 +17,7 @@ export const MfaModal = ({ challenge, onToken, ...props }: MfaModalProps) => {
   };
 
   return (
-    <BaseModal {...props} size="sm" aria-label="Multi-Factor Authentication">
+    <BaseModal {...props} size="sm" aria-label={intl.string(t.MFA_V2_HEADER)}>
       <MfaCheck challenge={challenge} onAnswer={handleAnswer} onClose={props.onClose} />
     </BaseModal>
   );
