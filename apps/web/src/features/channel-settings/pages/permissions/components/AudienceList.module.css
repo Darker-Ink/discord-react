@@ -1,6 +1,6 @@
 .list {
   max-height: 400px;
-  padding: 0 16px 8px;
+  padding: 0 16px calc(4px * var(--row-count) + 4px);
 }
 
 .divider {
@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  height: 40px;
+  height: 36px;
   padding-bottom: 16px;
 }
 

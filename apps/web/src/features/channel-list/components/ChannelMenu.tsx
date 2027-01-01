@@ -182,7 +182,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
             id="delete"
             label={intl.string(t.DELETE_CHANNEL)}
             color="danger"
-            action={() => openDeleteChannel(channel)}
+            action={() => void openDeleteChannel(channel)}
           />
         )}
       </MenuGroup>

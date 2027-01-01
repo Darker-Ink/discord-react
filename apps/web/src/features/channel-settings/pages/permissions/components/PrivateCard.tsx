@@ -1,7 +1,8 @@
 import { ChannelType, isCategory, Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Button, Heading, InlineNotice, LockIcon } from 'discord-mana';
+import { Button, closeModal, Heading, InlineNotice, LockIcon } from 'discord-mana';
 import { channelModals } from '@/features/channels';
+import { findGuideUse } from '@/features/channels/lib/findGuideUse';
 import { getAccessPermissions } from '@/features/channels/lib/permissions';
 import { useOpenChannel } from '@/features/channel-settings/hooks/useOpenChannel';
 import { useOverwrites } from '@/features/channel-settings/pages/permissions/hooks/useOverwrites';
@@ -11,11 +12,14 @@ import {
   type AudienceKind,
 } from '@/features/channel-settings/pages/permissions/lib/audience';
 import { setPrivate } from '@/features/channel-settings/pages/permissions/lib/ownAccess';
-import { removeOverwrite } from '@/features/channel-settings/pages/permissions/lib/permissionConfirms';
+import { cannotBePrivate, removeOverwrite } from '@/features/channel-settings/pages/permissions/lib/permissionConfirms';
+import { openServerSettings } from '@/features/server-settings';
 import { useGuildPeople } from '@/shared/hooks/useGuildPeople';
 import { AudienceList } from './AudienceList';
 import { SettingCard } from './SettingCard';
 import styles from './SettingCard.module.css';
+
+const BLOCKED_KEY = 'cannot-be-private';
 
 const getHint = (kind: AudienceKind) => {
   switch (kind) {
@@ -75,13 +79,31 @@ export const PrivateCard = () => {
   const isEveryoneAdmin = (everyone & Permissions.Administrator) !== 0n;
   const canEveryoneView = isEveryoneAdmin || (everyone & Permissions.ViewChannel) !== 0n;
 
+  const toggle = async () => {
+    if (isPrivate || !(await findGuideUse(channel))) {
+      setPrivate(channel, !isPrivate);
+
+      return;
+    }
+
+    void cannotBePrivate.open(
+      {
+        onOpenSettings: () => {
+          closeModal(BLOCKED_KEY);
+          openServerSettings(guild.id, 'community');
+        },
+      },
+      { modalKey: BLOCKED_KEY },
+    );
+  };
+
   return (
     <SettingCard
       icon={LockIcon}
       title={intl.string(texts.title)}
       description={intl.string(texts.description)}
       isActive={isPrivate}
-      onChange={() => setPrivate(channel, !isPrivate)}
+      onChange={() => void toggle()}
     >
       {isEveryoneAdmin && <Notice message={intl.string(t.CHANNEL_PERMISSIONS_EVERYONE_IS_ADMIN_WARNING)} />}
 

@@ -116,7 +116,7 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
             id="delete"
             label={intl.string(t.DELETE_CATEGORY)}
             color="danger"
-            action={() => openDeleteChannel(category)}
+            action={() => void openDeleteChannel(category)}
           />
         )}
       </MenuGroup>

@@ -34,62 +34,82 @@ const toTagBody = ({ emoji_id: emojiId, emoji_name: emojiName, ...tag }: NewForu
 });
 
 /** Making channels in servers and changing them. The gateway tells about the changes. */
-export const createChannelManagementActions = ({ rest, dispatcher }: ActionContext) => ({
-  /** For ones the client doesn't have, like old threads. */
-  fetch: (channelId: string) => rest.get<Channel>(Routes.channels.root(channelId)),
+export const createChannelManagementActions = ({ rest, dispatcher, stores }: ActionContext) => {
+  /** Right after the request, so that the next one is made from what's there now. */
+  const changeOverwrites = (channelId: string, change: (overwrites: APIOverwrite[]) => APIOverwrite[]) => {
+    const channel = stores.channels.getState().channels[channelId];
 
-  create: async (guildId: string, channel: NewChannel) => {
-    const created = await rest.post<Channel>(Routes.guilds.channels(guildId), { body: channel });
+    if (channel) {
+      dispatcher.dispatch('CHANNEL_UPDATE', {
+        ...channel,
+        permission_overwrites: change(channel.permission_overwrites ?? []),
+      });
+    }
+  };
 
-    // So that it can be opened right away.
-    dispatcher.dispatch('CHANNEL_CREATE', { ...created, guild_id: guildId });
+  return {
+    /** For ones the client doesn't have, like old threads. */
+    fetch: (channelId: string) => rest.get<Channel>(Routes.channels.root(channelId)),
 
-    return created;
-  },
+    create: async (guildId: string, channel: NewChannel) => {
+      const created = await rest.post<Channel>(Routes.guilds.channels(guildId), { body: channel });
 
-  /** Also for threads and group DMs. */
-  update: (channelId: string, changes: RESTPatchAPIChannelJSONBody, reason?: string) => {
-    return rest.patch<RawChannel>(Routes.channels.root(channelId), { body: changes, reason });
-  },
+      // So that it can be opened right away.
+      dispatcher.dispatch('CHANNEL_CREATE', { ...created, guild_id: guildId });
 
-  /** Also for threads. */
-  delete: (channelId: string) => rest.delete(Routes.channels.root(channelId)),
+      return created;
+    },
 
-  move: (guildId: string, moves: ChannelMove[]) => rest.patch(Routes.guilds.channels(guildId), { body: moves }),
+    /** Also for threads and group DMs. */
+    update: (channelId: string, changes: RESTPatchAPIChannelJSONBody, reason?: string) => {
+      return rest.patch<RawChannel>(Routes.channels.root(channelId), { body: changes, reason });
+    },
 
-  /** `type` is 0 for a role and 1 for a member. */
-  setOverwrite: (channelId: string, { id, type, allow, deny }: APIOverwrite) => {
-    return rest.put(Routes.channels.overwrite(channelId, id), { body: { id, type, allow, deny } });
-  },
+    /** Also for threads. */
+    delete: (channelId: string) => rest.delete(Routes.channels.root(channelId)),
 
-  deleteOverwrite: (channelId: string, overwriteId: string) => {
-    return rest.delete(Routes.channels.overwrite(channelId, overwriteId));
-  },
+    move: (guildId: string, moves: ChannelMove[]) => rest.patch(Routes.guilds.channels(guildId), { body: moves }),
 
-  /** The text under a voice channel. */
-  setVoiceStatus: (channelId: string, status: string) => {
-    return rest.put(Routes.channels.voiceStatus(channelId), { body: { status } });
-  },
+    /** `type` is 0 for a role and 1 for a member. */
+    setOverwrite: async (channelId: string, { id, type, allow, deny }: APIOverwrite) => {
+      await rest.put(Routes.channels.overwrite(channelId, id), { body: { id, type, allow, deny } });
 
-  /** Posts of the announcement channel show up in the other one. */
-  follow: (channelId: string, targetChannelId: string) => {
-    return rest.post(Routes.channels.followers(channelId), { body: { webhook_channel_id: targetChannelId } });
-  },
+      changeOverwrites(channelId, (others) => [
+        ...others.filter((other) => other.id !== id),
+        { id, type, allow, deny },
+      ]);
+    },
 
-  getFollowerStats: (channelId: string) => {
-    return rest.get<{ guilds_following: number } | undefined>(Routes.channels.followerStats(channelId));
-  },
+    deleteOverwrite: async (channelId: string, overwriteId: string) => {
+      await rest.delete(Routes.channels.overwrite(channelId, overwriteId));
+      changeOverwrites(channelId, (others) => others.filter(({ id }) => id !== overwriteId));
+    },
 
-  createTag: (channelId: string, tag: NewForumTag) => {
-    return rest.post<RawChannel>(Routes.channels.tags(channelId), { body: toTagBody(tag) });
-  },
+    /** The text under a voice channel. */
+    setVoiceStatus: (channelId: string, status: string) => {
+      return rest.put(Routes.channels.voiceStatus(channelId), { body: { status } });
+    },
 
-  updateTag: (channelId: string, tagId: string, tag: NewForumTag) => {
-    return rest.put<RawChannel>(Routes.channels.tag(channelId, tagId), { body: toTagBody(tag) });
-  },
+    /** Posts of the announcement channel show up in the other one. */
+    follow: (channelId: string, targetChannelId: string) => {
+      return rest.post(Routes.channels.followers(channelId), { body: { webhook_channel_id: targetChannelId } });
+    },
 
-  deleteTag: (channelId: string, tagId: string) => rest.delete(Routes.channels.tag(channelId, tagId)),
+    getFollowerStats: (channelId: string) => {
+      return rest.get<{ guilds_following: number } | undefined>(Routes.channels.followerStats(channelId));
+    },
 
-  /** Ends the connection to a game's lobby. */
-  unlinkLobby: (channelId: string) => rest.delete(Routes.channels.linkedLobby(channelId)),
-});
+    createTag: (channelId: string, tag: NewForumTag) => {
+      return rest.post<RawChannel>(Routes.channels.tags(channelId), { body: toTagBody(tag) });
+    },
+
+    updateTag: (channelId: string, tagId: string, tag: NewForumTag) => {
+      return rest.put<RawChannel>(Routes.channels.tag(channelId, tagId), { body: toTagBody(tag) });
+    },
+
+    deleteTag: (channelId: string, tagId: string) => rest.delete(Routes.channels.tag(channelId, tagId)),
+
+    /** Ends the connection to a game's lobby. */
+    unlinkLobby: (channelId: string) => rest.delete(Routes.channels.linkedLobby(channelId)),
+  };
+};

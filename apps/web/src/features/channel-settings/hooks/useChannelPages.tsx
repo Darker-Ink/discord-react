@@ -47,7 +47,7 @@ export const useChannelPages = (channel: Channel, parent: Channel | undefined, a
               label: intl.string(deleteLabel),
               icon: TrashIcon,
               isDestructive: true,
-              onClick: () => openDeleteChannel(channel),
+              onClick: () => void openDeleteChannel(channel),
             },
           ]
         : [],

@@ -5,6 +5,7 @@ import {
   Avatar,
   Clickable,
   getDefaultAvatarURL,
+  getRoleColorString,
   isThemeDark,
   Popout,
   Text,
@@ -45,7 +46,7 @@ export const OverwriteList = () => {
         >
           {(trigger) => (
             <Clickable {...trigger} innerRef={headerRef} className={styles.add}>
-              <Text variant="body-xs/semibold" color="none">
+              <Text variant="heading-xs/medium" color="none">
                 {title}
               </Text>
 
@@ -58,7 +59,7 @@ export const OverwriteList = () => {
           .filter(({ id }) => id in overwrites)
           .map((role) => (
             <OverwriteTab key={role.id} id={role.id} name={role.name} isRole isSelected={role.id === selected.id}>
-              <RoleColor guild={guild} role={role} />
+              {getRoleColorString(role) && <RoleColor guild={guild} role={role} />}
               <span className={styles.name}>{role.name}</span>
             </OverwriteTab>
           ))}
@@ -73,8 +74,10 @@ export const OverwriteList = () => {
               isRole={false}
               isSelected={person.id === selected.id}
             >
-              <Avatar size="SIZE_20" src={getDefaultAvatarURL(person, 24)} aria-label={person.username} />
-              <span className={styles.name}>{getUserTag(person)}</span>
+              <div className={styles.person}>
+                <Avatar size="SIZE_20" src={getDefaultAvatarURL(person, 24)} aria-label={person.username} />
+                <span className={styles.name}>{getUserTag(person)}</span>
+              </div>
             </OverwriteTab>
           ))}
 

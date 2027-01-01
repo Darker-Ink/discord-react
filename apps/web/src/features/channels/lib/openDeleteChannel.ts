@@ -1,13 +1,49 @@
-import type { Channel } from '@discord/core';
+import { GuildFeature, hasGuildFeature, isForum, isThread, type Channel } from '@discord/core';
+import { closeModal } from 'discord-mana';
 import { channelModals } from '@/features/channels/modals';
+import { openServerSettings } from '@/features/server-settings';
 import { client } from '@/shared/lib/client';
-import { getGuild } from '@/shared/lib/guildData';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { getChannel, getGuild } from '@/shared/lib/guildData';
+import { findGuideUse } from './findGuideUse';
+import type { DeletionBlocker } from './deleteConfirms';
 
-/** For channels, categories and threads. */
-export const openDeleteChannel = (channel: Channel) => {
-  if (getGuild(channel.guild_id)?.public_updates_channel_id === channel.id) {
-    void channelModals.cannotDeleteChannel.open({ blocker: 'updates', onOpenSettings: notBuiltYet });
+const BLOCKED_KEY = 'cannot-delete-channel';
+
+const findBlocker = async (channel: Channel): Promise<DeletionBlocker | null> => {
+  const guild = getGuild(channel.guild_id);
+  const needsUpdates = guild && hasGuildFeature(guild, GuildFeature.Community);
+
+  return needsUpdates && guild.public_updates_channel_id === channel.id ? 'updates' : findGuideUse(channel);
+};
+
+const openBlocked = (guildId: string, blocker: DeletionBlocker) => {
+  void channelModals.cannotDeleteChannel.open(
+    {
+      blocker,
+
+      onOpenSettings: () => {
+        closeModal(BLOCKED_KEY);
+        openServerSettings(guildId, 'community');
+      },
+    },
+    { modalKey: BLOCKED_KEY },
+  );
+};
+
+/** For channels, categories and threads. The community may still need the channel, which has to change first. */
+export const openDeleteChannel = async (channel: Channel) => {
+  const parent = getChannel(channel.parent_id);
+
+  if (isThread(channel) && parent && isForum(parent)) {
+    void channelModals.deletePost.open({ post: channel, canDeletePost: true, hasReplies: true });
+
+    return;
+  }
+
+  const blocker = await findBlocker(channel);
+
+  if (blocker) {
+    openBlocked(channel.guild_id ?? '', blocker);
 
     return;
   }

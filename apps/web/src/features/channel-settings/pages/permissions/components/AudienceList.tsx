@@ -16,6 +16,7 @@ import {
   Tooltip,
 } from 'discord-mana';
 import { clsx } from 'clsx';
+import type { CSSProperties } from 'react';
 import type { AudienceEntry, AudienceKind } from '@/features/channel-settings/pages/permissions/lib/audience';
 import styles from './AudienceList.module.css';
 
@@ -33,7 +34,7 @@ const RoleShield = ({ role }: Pick<AudienceEntry, 'role'>) => {
   return role?.tags?.guild_connections === null ? (
     <LinkedRoleIcon size={20} color={color} />
   ) : (
-    <ShieldUserIcon size="custom" width={24} height={20} color={color} />
+    <ShieldUserIcon size="custom" width={20} height={20} color={color} />
   );
 };
 
@@ -84,7 +85,11 @@ export const AudienceList = ({ roles, members, lockReason, getHint, onRemove }: 
   ];
 
   return (
-    <AdvancedScrollerThin className={styles.list} role="list">
+    <AdvancedScrollerThin
+      className={styles.list}
+      style={{ '--row-count': roles.length + members.length } as CSSProperties}
+      role="list"
+    >
       {sections.map(({ title, entries }) => (
         <div key={title.toString()} className={styles.section}>
           <Divider className={styles.divider} />

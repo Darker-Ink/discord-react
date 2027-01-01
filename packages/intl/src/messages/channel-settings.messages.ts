@@ -7,6 +7,7 @@ export default defineMessages({
   AUTO_ARCHIVE_DURATION_1_WEEK: '1 Week',
   AUTO_ARCHIVE_DURATION_24_HOURS: '24 Hours',
   AUTO_ARCHIVE_DURATION_3_DAYS: '3 Days',
+  CANNOT_PRIVATIZE_CHANNEL: 'Cannot Make Channel Private',
   CATEGORY_PERMISSIONS_SUBTITLE: 'Use permissions to customize who can do what in this category.',
   CATEGORY_SETTINGS: 'Category Settings',
   CHANNEL_CONTENT_VISIBILITY: 'Content Visibility',
@@ -38,6 +39,8 @@ export default defineMessages({
   CHANNEL_PERMISSIONS_SUBTITLE: 'Use permissions to customize who can do what in this channel.',
   CHANNEL_SETTINGS: 'Channel Settings',
   CHANNEL_TOPIC_EMPTY: 'Let everyone know how to use this channel!',
+  DESIGNATE_OTHER_CHANNEL_ONBOARDING_PRIVATE:
+    'You must designate a replacement Default Channel in [Server Settings > Community > Onboarding](onClick) before this channel can be made private.',
   DESKTOP_ADD_COLON: 'Add:',
   FORM_HELP_AUTO_ARCHIVE_DURATION:
     'Threads will not show in the channel list after being inactive for the specified duration.',
