@@ -4,9 +4,10 @@ import { intl, t } from '@discord/i18n';
 import { DenyIcon, EyeSlashIcon, ScreenIcon, Text } from 'discord-mana';
 import { useUserVolume } from '@/features/call/hooks/useUserVolume';
 import { useIsIdle } from '@/features/call/lib/idle';
-import { getSoundProblem, SOUND_ICONS } from '@/features/call/lib/soundIcon';
+import { getSoundProblem } from '@/features/call/lib/soundIcon';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';
 import { useMember } from '@/shared/hooks/useEntities';
+import { SoundIcon } from './SoundIcon';
 import styles from './TileName.module.css';
 
 export interface TileNameProps {
@@ -27,11 +28,10 @@ export const TileName = ({ participant, channel, width, isBlocked, isIgnored }: 
   const member = useMember(channel.guild_id, participant.userId);
   const state = participant.kind === 'user' ? participant.participant?.state : undefined;
   const problem = state ? getSoundProblem(state, local) : null;
-  const SoundIcon = problem && SOUND_ICONS[problem];
   const isGuest = ((member?.flags ?? 0) & MemberFlags.IsGuest) !== 0;
   const name = isGuest ? `${participant.name} ${intl.string(t.GUEST_NAME_SUFFIX)}` : participant.name;
 
-  if (isIdle && !SoundIcon && !isBlocked && !isIgnored) {
+  if (isIdle && !problem && !isBlocked && !isIgnored) {
     return null;
   }
 
@@ -41,7 +41,7 @@ export const TileName = ({ participant, channel, width, isBlocked, isIgnored }: 
       variant={width <= TILE_WIDTHS.compact ? 'body-sm/normal' : 'body-md/normal'}
       color="none"
     >
-      {SoundIcon && <SoundIcon className={styles.icon} size="xs" color="currentColor" />}
+      {problem && <SoundIcon className={styles.icon} problem={problem} />}
 
       {isBlocked && (
         <span className={styles.blocked}>
