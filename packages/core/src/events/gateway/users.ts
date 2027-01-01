@@ -24,6 +24,10 @@ export interface UserEvents {
   USER_APPLICATION_IDENTITY_UPDATE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
 
   USER_APPLICATION_IDENTITY_REMOVE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
+
+  /** Someone got something from their wishlist. */
+  WISHLIST_ITEM_PURCHASED: { recipient_id: string; sku_id: string };
+
   PRESENCE_UPDATE: Presence;
 
   /** All friends who are online. */

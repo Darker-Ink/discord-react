@@ -6,6 +6,8 @@ import type {
   Profile,
   ProfileMetadata,
   ProfileWidget,
+  RecentActivityEntry,
+  Wishlist,
 } from '@core/types';
 import type { APIApplication } from 'discord-api-types/v10';
 
@@ -41,5 +43,7 @@ export interface ProfileClientEvents {
   /** Apps that have a widget, for their names and icons. */
   WIDGET_APPLICATIONS_LOADED: { applications: APIApplication[] };
 
+  WISHLIST_CHANGE: { wishlistId: string; wishlist: Loadable<Wishlist> };
+  RECENT_ACTIVITY_CHANGE: { userId: string; entries: Loadable<RecentActivityEntry[]> };
   APPLICATION_IDENTITIES_CHANGE: { userId: string; identities: Loadable<ApplicationIdentity[]> };
 }

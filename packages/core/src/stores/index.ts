@@ -68,6 +68,8 @@ export * from './gameServers';
 export * from './guildProfiles';
 export type { LoadedProfile, ProfilesState } from './profiles';
 export type { ProfileWidgetsState, SuggestedGames } from './profileWidgets';
+export type { RecentActivityState } from './recentActivity';
+export type { WishlistsState } from './wishlists';
 export type { WidgetConfigsState } from './widgetConfigs';
 export * from './guildTemplates';
 export * from './invites';

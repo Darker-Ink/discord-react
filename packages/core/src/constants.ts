@@ -217,6 +217,9 @@ export const Routes = {
     widgets: '/users/@me/widgets',
     suggestedGames: '/users/@me/widgets/suggested-games',
 
+    /** What the user has seen of someone else's profile. */
+    profileReadState: (userId: string) => route`/users/@me/profile-read-states/${userId}`,
+
     settingsProto: (type: number) => route`/users/@me/settings-proto/${type}`,
     notificationSettings: '/users/@me/notification-settings',
     notificationSnapshots: '/users/@me/notification-settings/snapshots',
@@ -729,6 +732,23 @@ export const Routes = {
     tokens: '/oauth2/tokens',
 
     token: (tokenId: string) => route`/oauth2/tokens/${tokenId}`,
+  },
+
+  wishlists: {
+    root: (wishlistId: string) => route`/wishlists/${wishlistId}`,
+    own: (wishlistId: string) => route`/users/@me/wishlists/${wishlistId}`,
+
+    /** Adds to the user's wishlist, and makes it when they have none. */
+    items: '/users/@me/wishlist/items',
+
+    item: (wishlistId: string, skuId: string) => route`/users/@me/wishlists/${wishlistId}/items/${skuId}`,
+  },
+
+  recentActivity: {
+    of: (userId: string) => route`/content-inventory/users/${userId}/outbox`,
+
+    /** Forgets everything the user did in the same game or app. */
+    history: (entryId: string) => route`/content-inventory/users/@me/outbox/entries/id/${entryId}/history`,
   },
 
   games: {
@@ -1290,6 +1310,61 @@ export const GAME_TAGS = {
   skillLevel: ['casual', 'intermediate', 'expert', 'better_than_you'],
   rating: ['obsessed', 'love_it', 'kind_of_love_it', 'kind_of_hate_it', 'rage_quitting'],
   lookingFor: ['looking_for_group', 'open_to_play', 'looking_for_tips', 'open_to_teach', 'looking_to_discuss'],
+} as const;
+
+export const WishlistVisibility = {
+  Private: 0,
+  Public: 1,
+} as const;
+
+export type WishlistVisibility = (typeof WishlistVisibility)[keyof typeof WishlistVisibility];
+
+/** What kind of thing is on a wishlist. */
+export const SkuProductLine = {
+  Nitro: 1,
+
+  /** Decorations, profile effects, nameplates and frames. */
+  Collectibles: 7,
+
+  /** Something in a game. */
+  GameItem: 14,
+} as const;
+
+/** What an entry of someone's recent activity is about. */
+export const RecentActivityType = {
+  PlayedGame: 1,
+  WatchedMedia: 2,
+  TopGame: 3,
+  ListenedSession: 5,
+  LaunchedActivity: 8,
+} as const;
+
+/** What else an entry of someone's recent activity says. */
+export const ActivityTrait = {
+  FirstTime: 1,
+  DurationSeconds: 2,
+  IsLive: 3,
+  AggregateRange: 4,
+
+  /** They came back to it after a while. */
+  Resurrected: 5,
+
+  Marathon: 6,
+  NewRelease: 7,
+  StreakDays: 8,
+  Trending: 9,
+} as const;
+
+export const GamePlatform = {
+  Desktop: 0,
+  Xbox: 1,
+  PlayStation: 2,
+  Ios: 3,
+  Android: 4,
+  Nintendo: 5,
+  Linux: 6,
+  MacOs: 7,
+  Roblox: 8,
 } as const;
 
 // Synced settings

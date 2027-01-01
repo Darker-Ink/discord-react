@@ -40,6 +40,7 @@ import { createModerationActions } from './moderation';
 import { createOnboardingActions } from './onboarding';
 import { createProfileWidgetActions } from './profileWidgets';
 import { createPrivateChannelActions } from './privateChannels';
+import { createRecentActivityActions } from './recentActivity';
 import { createReadStateActions } from './readStates';
 import { createPresenceActions } from './presences';
 import { createRelationshipActions } from './relationships';
@@ -59,6 +60,7 @@ import { createUploadActions, createUploader } from './uploads';
 import { createUserActions } from './users';
 import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
+import { createWishlistActions } from './wishlists';
 import { watchMutes } from './watchMutes';
 import { watchNotifications } from './watchNotifications';
 import { watchOwnPresence } from './watchOwnPresence';
@@ -121,6 +123,7 @@ export const createActions = (context: ActionContext) => {
   const privateChannels = createPrivateChannelActions(context);
   const applications = createApplicationActions(context);
   const games = createGameActions(context);
+  const users = createUserActions(context);
 
   return {
     account: createAccountActions(context),
@@ -170,6 +173,7 @@ export const createActions = (context: ActionContext) => {
     onboarding: createOnboardingActions(context),
     privateChannels,
     profileWidgets: createProfileWidgetActions(context, { applications, games }),
+    recentActivity: createRecentActivityActions(context),
     readStates: createReadStateActions(context, threads),
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),
@@ -185,8 +189,9 @@ export const createActions = (context: ActionContext) => {
     subscriptions: createSubscriptionActions(context),
     threads,
     uploads: createUploadActions(context, uploader),
-    users: createUserActions(context),
+    users,
     views: createViewActions(context),
     voice: createVoiceActions(context),
+    wishlists: createWishlistActions(context, users),
   };
 };

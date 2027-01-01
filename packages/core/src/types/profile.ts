@@ -1,5 +1,6 @@
 import type { ProfileWidget } from './profileWidget';
 import type { User } from './user';
+import type { ProfileReadState, WishlistSettings } from './wishlist';
 
 export interface ProfileMetadata {
   /** Only on the one for a server. */
@@ -40,6 +41,12 @@ export interface Profile {
 
   /** In the order they chose. Read them with `readWidgets`, because there can be ones this client doesn't know. */
   widgets?: ProfileWidget[] | null;
+
+  /** By the id of the wishlist. So far everyone has one at most, see `getWishlistId`. */
+  wishlist_settings?: Record<string, WishlistSettings> | null;
+
+  /** Only on the profiles of others. */
+  profile_read_state?: ProfileReadState | null;
 
   [name: string]: unknown;
 }
