@@ -28,8 +28,11 @@ export interface InputListener {
   inputSetFocused: (isFocused: boolean) => void;
 }
 
-/** Discord's module also tells when a key is let go, and takes single keys and mouse buttons. */
-export const createShortcuts = (input: InputListener): DesktopShortcuts => {
+/**
+ * Discord's module also tells when a key is let go, and takes single keys and mouse buttons. Where it doesn't work, it's
+ * the `fallback`.
+ */
+export const createShortcuts = (getInput: () => InputListener | null, fallback: DesktopShortcuts): DesktopShortcuts => {
   let listener: (id: string, isPressed: boolean) => void = () => {};
 
   let registered: number[] = [];
@@ -37,9 +40,18 @@ export const createShortcuts = (input: InputListener): DesktopShortcuts => {
   /** Its own ids are numbers. They're never used again, as it may still tell about an old one. */
   let nextId = 1;
 
-  ipcRenderer.on(SHORTCUT_CHANNELS.focus, (_event, isFocused: boolean) => input.inputSetFocused(isFocused));
+  let isFocused = true;
+  let hasShortcuts = false;
 
-  const register = ({ id, keys, isAlways }: GlobalShortcut) => {
+  ipcRenderer.on(SHORTCUT_CHANNELS.focus, (_event, isNowFocused: boolean) => {
+    isFocused = isNowFocused;
+
+    if (hasShortcuts) {
+      getInput()?.inputSetFocused(isFocused);
+    }
+  });
+
+  const register = (input: InputListener, { id, keys, isAlways }: GlobalShortcut) => {
     const codes = keys.map(getDeviceCode).filter((code) => code !== null);
 
     if (codes.length < keys.length) {
@@ -55,13 +67,29 @@ export const createShortcuts = (input: InputListener): DesktopShortcuts => {
 
   return {
     set: (shortcuts) => {
+      if (shortcuts.length === 0 && !hasShortcuts) {
+        return;
+      }
+
+      hasShortcuts = shortcuts.length > 0;
+
+      const input = getInput();
+
+      if (!input) {
+        fallback.set(shortcuts);
+
+        return;
+      }
+
       registered.forEach((id) => input.inputEventUnregister(id));
       registered = [];
-      shortcuts.forEach(register);
+      input.inputSetFocused(isFocused);
+      shortcuts.forEach((shortcut) => register(input, shortcut));
     },
 
     onChange: (next) => {
       listener = next;
+      fallback.onChange(next);
     },
   };
 };

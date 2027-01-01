@@ -60,6 +60,7 @@ export type {
   TextEdit,
   TokenStore,
   DesktopFiles,
+  DesktopLinks,
   DesktopTaskbar,
   DesktopText,
   DesktopTray,

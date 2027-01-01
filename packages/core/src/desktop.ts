@@ -112,6 +112,12 @@ export interface DesktopText {
   setLearnedWords: (words: string[]) => void;
 }
 
+/** Links in other programs that open the app. */
+export interface DesktopLinks {
+  /** Also for the one that started the app. Call it once the page can go somewhere. */
+  onOpen: (listener: (link: string) => void) => void;
+}
+
 export interface DesktopFiles {
   /** Asks the user where. False when they cancel. */
   save: (name: string, content: ArrayBuffer) => Promise<boolean>;
@@ -316,6 +322,7 @@ export interface DesktopBridge {
   streaming: DesktopStreaming;
   text: DesktopText;
   files: DesktopFiles;
+  links: DesktopLinks;
   plugins: DesktopPlugins;
   spotify: DesktopSpotify;
   passkeys: DesktopPasskeys;

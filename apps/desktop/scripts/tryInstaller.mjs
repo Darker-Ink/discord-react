@@ -66,6 +66,11 @@ const tryWindows = async () => {
   show('installed', join(folder, 'Inkcord.exe'), join(homedir(), 'Desktop/Inkcord.lnk'));
   run('powershell', `Get-ChildItem -Recurse '${programs}' -Filter *.lnk | % FullName`);
 
+  // What opens links.
+  for (const protocol of ['inkcord', 'discord']) {
+    run('reg', 'query', `HKCU\\Software\\Classes\\${protocol}\\shell\\open\\command`);
+  }
+
   run('powershell', 'Stop-Process -Name Inkcord');
   await wait(2 * SECOND);
   spawn(join(folder, 'Inkcord.exe'), { stdio: 'ignore' });
@@ -76,6 +81,10 @@ const tryWindows = async () => {
   run(join(folder, 'Update.exe'), '--uninstall', '-s');
   await wait(5 * SECOND);
   console.log('left over:', existsSync(folder) ? readdirSync(folder) : 'nothing');
+
+  const protocols = read('powershell', "(Test-Path 'HKCU:\\Software\\Classes\\inkcord\\shell\\open\\command')");
+
+  console.log('links left over:', protocols);
 };
 
 const tryMac = async () => {
@@ -100,6 +109,11 @@ const tryLinux = async () => {
   const app = spawn('inkcord', { stdio: 'inherit' });
 
   await wait(20 * SECOND);
+
+  // What opens links.
+  for (const protocol of ['inkcord', 'discord']) {
+    console.log(protocol, read('xdg-mime', 'query', 'default', `x-scheme-handler/${protocol}`));
+  }
 
   if (app.exitCode !== null) {
     throw new Error(`The app ended with ${app.exitCode}`);

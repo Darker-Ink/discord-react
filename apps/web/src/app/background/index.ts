@@ -1,6 +1,7 @@
 import { startCallSounds } from '@/features/call-sounds';
 import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { startSpelling } from '@/features/page-menus';
+import { startOpeningOutsideLinks } from '@/features/links';
 import { startPopoutWindows } from '@/features/popout-windows';
 import { startSoundboard } from '@/features/soundboard';
 import { startFollowingTasks } from '@/features/server-guide/lib/followTasks';
@@ -36,6 +37,7 @@ export const startBackground = () => {
   startStageMusic();
   startTray();
   startSpelling();
+  startOpeningOutsideLinks();
   startWatchingStreaming();
   startPopoutWindows();
   startKeepingOnTop();

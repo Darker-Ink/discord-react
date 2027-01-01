@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import { spawn } from 'node:child_process';
 import { basename, dirname, join } from 'node:path';
+import { unregisterProtocols } from '@desktop/links/protocols';
 
 /**
  * Squirrel, which installs the app on Windows like Discord's, starts it with one of these. The app then only adds or
@@ -28,6 +29,7 @@ export const answerInstaller = () => {
 
   if (event === '--squirrel-uninstall') {
     app.setLoginItemSettings({ openAtLogin: false });
+    unregisterProtocols();
   }
 
   if (action) {

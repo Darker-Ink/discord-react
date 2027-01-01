@@ -1,5 +1,5 @@
 import type { NativeConnection } from '@discord/core';
-import { setDesktopSound, setDesktopSource, type ProcessFinder } from './desktopSource';
+import { setDesktopSound, setDesktopSource, type GetFinder } from './desktopSource';
 import type { ModuleConnection } from './module';
 import { toListener } from './toListener';
 
@@ -40,7 +40,7 @@ const SHARED: SharedName[] = [
 const ALL_STATS = 7;
 
 /** Objects of the module can't go to the page, but functions can. */
-export const wrapConnection = (connection: ModuleConnection, finder: ProcessFinder | null): NativeConnection => {
+export const wrapConnection = (connection: ModuleConnection, getFinder: GetFinder): NativeConnection => {
   const call = (name: SharedName, args: unknown[]) => {
     const run = connection[name] as (...args: unknown[]) => void;
 
@@ -59,7 +59,7 @@ export const wrapConnection = (connection: ModuleConnection, finder: ProcessFind
     ...shared,
     getStats: (onStats) => connection.getFilteredStats(ALL_STATS, toListener(onStats as () => void)),
     setDesktopSource: (source) => setDesktopSource(connection, source),
-    setDesktopSound: (source) => setDesktopSound(connection, source, finder),
+    setDesktopSound: (source) => setDesktopSound(connection, source, getFinder),
     setDevices: (devices) => (devices ? connection.setGoLiveDevices(devices) : connection.clearGoLiveDevices()),
   };
 };

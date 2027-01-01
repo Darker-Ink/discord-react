@@ -3,6 +3,7 @@ import { APP_ID, WINDOWS_ID } from './identity';
 import { answerInstaller } from './installer';
 import { moveOldData } from './moveOldData';
 import { serveFiles } from './files';
+import { serveLinks, watchLinks } from './links';
 import { limitPermissions } from './permissions';
 import { presentAsDiscord } from './network';
 import { servePasskeys } from './passkeys';
@@ -33,6 +34,7 @@ const start = async () => {
   app.setAppUserModelId(app.isPackaged ? WINDOWS_ID : APP_ID);
 
   watchQuit();
+  watchLinks();
   app.on('second-instance', focusWindow);
 
   app.on('window-all-closed', () => {
@@ -53,6 +55,7 @@ const start = async () => {
   serveStreaming();
   serveSystem();
   serveFiles();
+  serveLinks();
   serveText();
   serveTaskbar();
 

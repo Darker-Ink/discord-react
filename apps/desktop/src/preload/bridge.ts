@@ -8,6 +8,7 @@ import type {
 } from '@discord/core';
 import { ipcRenderer, webFrame } from 'electron';
 import { FILE_CHANNELS } from '@desktop/files/channels';
+import { LINK_CHANNELS } from '@desktop/links/channels';
 import { PASSKEY_CHANNELS } from '@desktop/passkeys/channels';
 import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
 import { POWER_CHANNELS } from '@desktop/power/channels';
@@ -70,6 +71,14 @@ export const bridge: DesktopBridge = {
 
   files: {
     save: (name, content) => ipcRenderer.invoke(FILE_CHANNELS.save, { name, content }),
+  },
+
+  links: {
+    onOpen: (listener) => {
+      ipcRenderer.removeAllListeners(LINK_CHANNELS.open);
+      ipcRenderer.on(LINK_CHANNELS.open, (_event, link: string) => listener(link));
+      ipcRenderer.send(LINK_CHANNELS.ready);
+    },
   },
 
   power: {

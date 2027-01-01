@@ -25,6 +25,9 @@ const config: Configuration = {
   // A released app gets its web part and its updates from our server.
   extraResources: [isBundled ? { from: '../web/dist', to: 'web' } : { from: 'release/build.json', to: 'build.json' }],
 
+  // Only ours. Discord's own belong to Discord's app.
+  protocols: [{ name: 'Inkcord', schemes: ['inkcord'] }],
+
   npmRebuild: false,
   publish: null,
 

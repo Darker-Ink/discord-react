@@ -11,14 +11,27 @@ import type { VoiceModule } from './voice/module';
 /** Where the voice module keeps its own files. It's next to the folder of the modules, which is cleaned up. */
 const getDataFolder = () => join(dirname(readModulesArgument().discord_voice ?? ''), '..', 'voice-data');
 
-/** What finds the program behind a window, and hears keys in other apps. */
-const utils = loadModule<ProcessFinder & InputListener>('discord_utils');
+type Utils = ProcessFinder & InputListener;
+
+let utils: Utils | null | undefined;
+
+/**
+ * What finds the program behind a window, and hears keys in other apps. It isn't loaded before it's needed, as a Mac then
+ * asks the user whether the app may hear them.
+ */
+const getUtils = () => {
+  if (utils === undefined) {
+    utils = loadModule<Utils>('discord_utils');
+  }
+
+  return utils;
+};
 
 const createNativeVoice = () => {
   const voice = loadModule<VoiceModule>('discord_voice');
 
   try {
-    return voice && createVoice(voice, utils, getDataFolder());
+    return voice && createVoice(voice, getUtils, getDataFolder());
   } catch (error) {
     console.error("The voice module doesn't start, so calls go through the browser", error);
 
@@ -28,6 +41,6 @@ const createNativeVoice = () => {
 
 contextBridge.exposeInMainWorld('desktop', {
   ...bridge,
-  shortcuts: utils ? createShortcuts(utils) : bridge.shortcuts,
+  shortcuts: createShortcuts(getUtils, bridge.shortcuts),
   native: { voice: createNativeVoice() },
 });

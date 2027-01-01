@@ -8,6 +8,9 @@ export interface ProcessFinder {
   getAudioPid?: (pid: number) => number;
 }
 
+/** Null where the module doesn't work. */
+export type GetFinder = () => ProcessFinder | null;
+
 /** What a whole screen has in place of a program, and what the user picked where apps can't see it. */
 const EVERYTHING = 1;
 
@@ -49,11 +52,12 @@ const CAPTURE_OPTIONS = {
   hdrCaptureMode: 'never',
 };
 
-const findProcess = ({ type, sourceId }: NativeDesktopSource, finder: ProcessFinder | null) => {
+const findProcess = ({ type, sourceId }: NativeDesktopSource, getFinder: GetFinder) => {
   if (type !== 'window') {
     return EVERYTHING;
   }
 
+  const finder = getFinder();
   const pid = finder?.getPidFromWindowHandle?.(sourceId) ?? 0;
 
   return pid > 0 && !canHearOneApp ? (finder?.getAudioPid?.(pid) ?? pid) : pid;
@@ -70,10 +74,10 @@ export const setDesktopSource = (connection: ModuleConnection, source: NativeDes
 export const setDesktopSound = (
   connection: ModuleConnection,
   source: NativeDesktopSource | null,
-  finder: ProcessFinder | null,
+  getFinder: GetFinder,
 ) => {
   connection.setTransportOptions({
-    soundsharePid: source ? findProcess(source, finder) : 0,
+    soundsharePid: source ? findProcess(source, getFinder) : 0,
     soundshareEventDriven: true,
     soundshareLoopback: canHearOneApp,
   });

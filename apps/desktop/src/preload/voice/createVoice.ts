@@ -3,7 +3,7 @@ import { ipcRenderer } from 'electron';
 import { mkdirSync } from 'node:fs';
 import { release } from 'node:os';
 import { SYSTEM_CHANNELS } from '@desktop/system/channels';
-import type { ProcessFinder } from './desktopSource';
+import type { GetFinder } from './desktopSource';
 import { listDevices } from './devices';
 import type { ModuleCodec, VoiceModule } from './module';
 import { createVideoPorts } from './videos';
@@ -25,7 +25,7 @@ const FIRST_MAC_WITH_H265 = 22;
 const getTestOptions = () => JSON.parse(process.env.INKCORD_VOICE_OPTIONS ?? '{}') as Record<string, unknown>;
 
 /** Starts Discord's voice module, and gives the page what calls need of it. */
-export const createVoice = (voice: VoiceModule, finder: ProcessFinder | null, dataFolder: string): NativeVoice => {
+export const createVoice = (voice: VoiceModule, getFinder: GetFinder, dataFolder: string): NativeVoice => {
   const isWindows = process.platform === 'win32';
   const videos = createVideoPorts(voice);
   const { DegradationPreference: preferences } = voice;
@@ -101,7 +101,7 @@ export const createVoice = (voice: VoiceModule, finder: ProcessFinder | null, da
       }),
 
     connect: (userId, options, onConnect) => {
-      return wrapConnection(new voice.VoiceConnection(userId, options, onConnect), finder);
+      return wrapConnection(new voice.VoiceConnection(userId, options, onConnect), getFinder);
     },
 
     openVideo: videos.open,
