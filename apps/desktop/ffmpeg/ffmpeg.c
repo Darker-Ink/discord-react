@@ -1,7 +1,7 @@
 /*
- * Discord's voice module for Windows needs an ffmpeg.dll with three functions that Electron's own doesn't have. This is
- * a library with that name next to the module: it has the three, and hands everything else on to Electron's
- * (`ffmpeg.def`), which is beside it as electron_ffmpeg.dll. Neither the module nor Electron is changed.
+ * Discord's voice module for Windows needs three functions of FFmpeg that Electron's own ffmpeg.dll doesn't have. This
+ * library takes its name and place. It has the three, and hands everything else on to Electron's (`ffmpeg.def`), which
+ * stays beside it as electron_ffmpeg.dll. `scripts/addFfmpeg.mjs` puts it there.
  *
  * `build.sh` makes the files in `win32-x64` and `win32-arm64`.
  */

@@ -46,6 +46,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Install what the voice module needs
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libpulse0 libasound2t64
+
       - name: Get Electron
         run: node apps/desktop/node_modules/electron/install.js
 

@@ -1,7 +1,14 @@
 import electron from 'electron';
 import { spawn } from 'node:child_process';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBuilder, createServer } from 'vite';
+import { addFfmpeg } from './addFfmpeg.mjs';
+
+// Only Windows needs it. The installers have it from `electron-builder.config.ts`.
+if (process.platform === 'win32') {
+  addFfmpeg(dirname(electron), process.arch);
+}
 
 const desktopRoot = fileURLToPath(new URL('..', import.meta.url));
 const webRoot = fileURLToPath(new URL('../../web', import.meta.url));

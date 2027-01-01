@@ -6,9 +6,10 @@ import electron from 'electron';
 import { spawn } from 'node:child_process';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { addFfmpeg } from './addFfmpeg.mjs';
 
 const PORT = 9333;
 const SECOND = 1000;
@@ -23,6 +24,10 @@ const [picture, ...args] = process.argv.slice(2);
 const root = fileURLToPath(new URL('..', import.meta.url));
 const program = process.env.INKCORD_PROGRAM ? [process.env.INKCORD_PROGRAM] : [electron, root];
 const profile = await mkdtemp(join(tmpdir(), 'inkcord-'));
+
+if (process.platform === 'win32' && !process.env.INKCORD_PROGRAM) {
+  addFfmpeg(dirname(electron), process.arch);
+}
 
 const app = spawn(
   program[0],

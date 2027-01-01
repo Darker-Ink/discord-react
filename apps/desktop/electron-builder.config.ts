@@ -1,4 +1,5 @@
-import type { Configuration } from 'electron-builder';
+import { Arch, type Configuration } from 'electron-builder';
+import { addFfmpeg } from './scripts/addFfmpeg.mjs';
 import { APP_ID } from './src/identity.ts';
 
 const config: Configuration = {
@@ -16,6 +17,12 @@ const config: Configuration = {
   extraResources: [{ from: '../web/dist', to: 'web' }],
   npmRebuild: false,
   publish: null,
+
+  afterPack: async ({ electronPlatformName, appOutDir, arch }) => {
+    if (electronPlatformName === 'win32') {
+      addFfmpeg(appOutDir, Arch[arch]);
+    }
+  },
 
   linux: {
     target: 'AppImage',
