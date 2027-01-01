@@ -11,6 +11,7 @@ import {
   useSpring,
   useRenderWindow,
 } from '@discord-mana/components';
+import { getEmojiSpriteStyle, useSpriteTile } from '../Emoji/EmojiSprite';
 import { SKIN_TONE_SURROGATES } from '../Emoji/unicodeEmoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getUnicodeEmojiImage } from './emojiImage';
@@ -27,13 +28,16 @@ const skinToneName = (i18n: EmojiPickerI18n, surrogate: string) => {
   return index >= 0 ? i18n.SKIN_TONES[index] : i18n.SKIN_TONE_NONE;
 };
 
-const useDiversityImageStyle = (surrogate: string) => {
+const useDiversityImage = (surrogate: string) => {
   const image = getUnicodeEmojiImage(useMessageResolvers(), CLAPPING_HANDS + surrogate, DIVERSITY_EMOJI_SIZE);
-  return image?.type === 'url'
-    ? { image: { backgroundImage: `url("${image.url}")` }, text: null }
-    : image?.type === 'sprite'
-      ? { image: image.style, text: null }
-      : { image: undefined, text: CLAPPING_HANDS + surrogate };
+  const sprite = image?.type === 'sprite' ? image.sprite : null;
+  const url = image?.type === 'url' ? { backgroundImage: `url("${image.url}")` } : undefined;
+
+  return {
+    ref: useSpriteTile(sprite),
+    style: sprite != null ? getEmojiSpriteStyle(sprite) : url,
+    text: image == null ? CLAPPING_HANDS + surrogate : null,
+  };
 };
 
 const DiversityOption = ({
@@ -51,7 +55,7 @@ const DiversityOption = ({
 }) => {
   const i18n = useEmojiPickerI18n();
   const listItemProps = useListItem(`item-${index}`);
-  const { image, text } = useDiversityImageStyle(surrogate);
+  const { ref, style, text } = useDiversityImage(surrogate);
   const spring = useSpring({ opacity: 1, from: { opacity: fade ? 0 : 1 }, delay }, 'animate-always');
   return (
     <Clickable
@@ -62,9 +66,10 @@ const DiversityOption = ({
       className={styles.diversityEmojiItem}
     >
       <animated.div
+        ref={ref}
         aria-label={skinToneName(i18n, surrogate)}
         className={styles.diversityEmojiItemImage}
-        style={{ ...image, ...spring }}
+        style={{ ...style, ...spring }}
       >
         {text}
       </animated.div>
@@ -147,7 +152,7 @@ export const EmojiPickerDiversitySelector = ({
   className,
 }: EmojiPickerDiversitySelectorProps) => {
   const i18n = useEmojiPickerI18n();
-  const { image, text } = useDiversityImageStyle(selectedSurrogate);
+  const { ref, style, text } = useDiversityImage(selectedSurrogate);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
@@ -179,7 +184,7 @@ export const EmojiPickerDiversitySelector = ({
         aria-controls={OPTIONS_ID}
         tabIndex={open ? -1 : 0}
       >
-        <div className={styles.diversityEmojiItemImage} style={image}>
+        <div className={styles.diversityEmojiItemImage} ref={ref} style={style}>
           {text}
         </div>
       </Clickable>

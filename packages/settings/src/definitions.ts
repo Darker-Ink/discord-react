@@ -12,7 +12,13 @@ interface SettingOptions<Value> {
 export type ToggleOptions = SettingOptions<boolean>;
 
 export interface SelectOptions<Value extends string> extends SettingOptions<NoInfer<Value>> {
-  options: readonly { value: Value; label: TextSource }[];
+  options: readonly {
+    value: Value;
+    label: TextSource;
+
+    /** The address of a small picture of what it looks like. */
+    image?: string;
+  }[];
 }
 
 export interface SliderOptions extends SettingOptions<number> {

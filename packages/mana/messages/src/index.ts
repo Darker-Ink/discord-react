@@ -31,13 +31,12 @@ export * from './BuildOverrideEmbed';
 export {
   Emoji,
   EMOJI_SIZES,
-  EMOJI_SPRITE_SRC,
-  getEmojiSpriteStyle,
   type EmojiProps,
   type EmojiSize,
 } from './Emoji/Emoji';
+export { EmojiSpriteImage, type EmojiSpriteImageProps } from './Emoji/EmojiSprite';
+export { loadSpriteTile } from './Emoji/spriteTiles';
 export * from './Emoji/unicodeEmoji';
-export * from './Emoji/spriteTile';
 export { setEmojiKeywords } from './Emoji/emojiKeywords';
 export { findUnicodeEmojis } from './Emoji/findUnicodeEmojis';
 export * from './EmojiPicker';

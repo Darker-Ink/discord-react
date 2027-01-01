@@ -3,6 +3,7 @@ import { findByName, findBySurrogate } from 'emoji-sprites/lookup';
 import { meta } from 'emoji-sprites/meta';
 import { tilePosition } from 'emoji-sprites/sprites';
 import type { Emoji, SpriteSheet } from 'emoji-sprites/types';
+import { TEXT } from './text';
 
 const VARIATION_SELECTOR = /️/g;
 
@@ -19,7 +20,7 @@ export const createGetEmojiSprite = (sheets: Record<SpriteSheet, string>) => {
   return ({ name }: { name: string }): EmojiSprite | null => {
     let sprite = cache.get(name);
     if (sprite !== undefined) return sprite;
-    const emoji = findEmoji(name);
+    const emoji = TEXT.test(name) ? undefined : findEmoji(name);
     const tile = emoji != null ? tilePosition(emoji) : null;
     if (tile == null) sprite = null;
     else {

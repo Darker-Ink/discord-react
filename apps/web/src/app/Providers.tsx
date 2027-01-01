@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { useIntlRevision } from '@discord/i18n';
-import { accessibility, appearance } from '@discord/settings';
+import { accessibility, appearance, emoji } from '@discord/settings';
 import {
   AppRoot,
   DecorationsContext,
@@ -16,8 +16,7 @@ import { renderMessageSticker } from '@/features/stickers';
 import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
 import { useDensity } from '@/shared/hooks/useDensity';
-import { getEmojiImage } from '@/shared/lib/emojiImages';
-import { getEmojiSprite } from '@/shared/lib/emojiSheets';
+import { getMissingEmojiImage } from '@/shared/lib/emojiImages';
 import { LOGIN_PATH, REGISTER_PATH } from '@/shared/lib/routes';
 import { useAccessibilityProps } from './useAccessibilityProps';
 import { useMediaSettings } from './useMediaSettings';
@@ -45,6 +44,8 @@ export const Providers = ({ children }: ProvidersProps) => {
 
   const timestampDisplay = useTimestampDisplay();
 
+  const emojiSet = emoji.use('set');
+
   const decorations = useShownDecorations();
   const displayNameStyles = accessibility.use('displayNameStyles');
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
@@ -58,7 +59,7 @@ export const Providers = ({ children }: ProvidersProps) => {
         renderGifFavoriteButton={renderGifFavoriteButton}
         {...mediaSettings}
       >
-        <EmojiProvider getImage={getEmojiImage} getSprite={getEmojiSprite}>
+        <EmojiProvider set={emojiSet} getMissingImage={getMissingEmojiImage}>
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
             <DecorationsContext value={decorations}>
               <MessageTimestampContext value={timestampDisplay}>

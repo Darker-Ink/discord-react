@@ -1,9 +1,8 @@
 import type { CSSProperties } from 'react';
-import { getEmojiSpriteStyle } from '../Emoji/Emoji';
 import type { EmojiSprite, MessageResolvers } from '../MessageComponents/resolvers';
 
 export type UnicodeEmojiImage =
-  { type: 'url'; url: string } | { type: 'sprite'; sprite: EmojiSprite; style: CSSProperties } | null;
+  { type: 'url'; url: string } | { type: 'sprite'; sprite: EmojiSprite } | null;
 
 /** A sprite tile drawn at a known size, in pixels like the client's grid. */
 export const getSpriteTileStyle = ({ url, column, row, columns, rows }: EmojiSprite, size: number): CSSProperties => ({
@@ -26,8 +25,8 @@ export const getUnicodeEmojiImage = (
   preferSprite = false,
 ): UnicodeEmojiImage => {
   const sprite = (): UnicodeEmojiImage => {
-    const tile = resolvers.getEmojiSprite?.({ name: surrogates, size });
-    return tile != null ? { type: 'sprite', sprite: tile, style: getEmojiSpriteStyle(tile) } : null;
+    const tile = resolvers.getEmojiSprite?.({ name: surrogates });
+    return tile != null ? { type: 'sprite', sprite: tile } : null;
   };
   const url = (): UnicodeEmojiImage => {
     const value = resolvers.getEmojiURL?.({ name: surrogates, size });

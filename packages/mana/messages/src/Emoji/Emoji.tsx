@@ -1,21 +1,10 @@
-import { memo, useMemo, useState, type CSSProperties, type HTMLAttributes, type Ref } from 'react';
+import { memo, useMemo, useState, type HTMLAttributes, type Ref } from 'react';
 import clsx from 'clsx';
 import { useMediaContext } from '../media/MediaContext';
 import { useWindowFocused } from '@discord-mana/components';
-import { createResolver, useMessageResolvers, type EmojiSprite } from '../MessageComponents/resolvers';
+import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
+import { EmojiSpriteImage, getEmojiSpriteStyle, useSpriteTile } from './EmojiSprite';
 import './Emoji.css';
-
-/** Background styles that draw a sprite sheet tile over the whole element, at any size. */
-export const getEmojiSpriteStyle = ({ url, column, row, columns, rows }: EmojiSprite): CSSProperties => ({
-  backgroundImage: `url("${url}")`,
-  backgroundSize: `${columns * 100}% ${rows * 100}%`,
-  backgroundPosition: `${columns > 1 ? (column / (columns - 1)) * 100 : 0}% ${rows > 1 ? (row / (rows - 1)) * 100 : 0}%`,
-  backgroundRepeat: 'no-repeat',
-});
-
-// A sprite tile is drawn as the background of an image that shows nothing itself, so the emoji keeps the client's
-// `img.emoji` markup (its alt text is what copying the message gives).
-export const EMOJI_SPRITE_SRC = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 // The client's emoji sizes (CSS pixels it requests from the CDN).
 export const EMOJI_SIZES = { reaction: 40, default: 44, jumbo: 96 } as const;
@@ -91,6 +80,7 @@ export const Emoji = memo(
       const name = surrogate ?? emojiName;
       return name != null && name !== '' ? (getEmojiSprite?.({ name }) ?? null) : null;
     }, [url, emojiId, surrogate, emojiName, getEmojiSprite]);
+    const tileRef = useSpriteTile(canSelect ? null : sprite, ref);
     const data = emojiId != null && emojiId !== '' ? { 'data-id': emojiId } : { 'data-name': emojiName ?? undefined };
     const props = {
       ...rest,
@@ -110,7 +100,7 @@ export const Emoji = memo(
       return (
         <div
           {...props}
-          ref={ref}
+          ref={tileRef}
           role="img"
           aria-label={alt ?? emojiName ?? undefined}
           style={{
@@ -128,13 +118,13 @@ export const Emoji = memo(
       );
     if (sprite != null)
       return (
-        <img
+        <EmojiSpriteImage
           {...props}
           ref={ref}
-          src={EMOJI_SPRITE_SRC}
+          sprite={sprite}
           alt={alt ?? emojiName ?? undefined}
           draggable={false}
-          style={{ ...getEmojiSpriteStyle(sprite), ...style }}
+          style={style}
         />
       );
     if (url == null || url === '')

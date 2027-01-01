@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   getDefaultEmojiURL,
+  getUnicodeEmojiBySurrogates,
   MessageResolversContext,
   useMessageResolvers,
   type EmojiURLOptions,
   type MessageResolvers,
 } from '@discord-mana/messages';
+
+import { TEXT } from './text';
 
 /** The emoji artwork sets of emoji-sprites. */
 export const EMOJI_SETS = ['twemoji', 'noto', 'fluent'] as const;
@@ -41,20 +44,37 @@ export const loadEmojiResolvers = (set: EmojiSet = 'twemoji'): Promise<EmojiReso
   return promise;
 };
 
-/** A set's resolvers, or `null` until they have loaded (at once when they already have). */
+/** Until the biggest sheet of a set is here, so that emoji don't disappear for a moment when the set changes. */
+const loadSheet = async ({ getEmojiSprite }: EmojiResolvers) => {
+  const image = new Image();
+
+  image.src = getEmojiSprite({ name: '😀' })?.url ?? '';
+  await image.decode().catch(() => {});
+};
+
+/** A set's resolvers, or `null` until they have loaded. Another set replaces them once it's ready to show. */
 export const useEmojiResolvers = (set: EmojiSet = 'twemoji') => {
-  const [, setVersion] = useState(0);
-  const resolvers = loaded.get(set) ?? null;
+  const [resolvers, setResolvers] = useState(() => loaded.get(set) ?? null);
+  const shown = useRef(resolvers);
+
   useEffect(() => {
-    if (resolvers != null) return;
     let current = true;
-    void loadEmojiResolvers(set).then(() => {
-      if (current) setVersion((version) => version + 1);
+    const isShowingOther = shown.current != null;
+
+    void loadEmojiResolvers(set).then(async (next) => {
+      if (isShowingOther) await loadSheet(next);
+
+      if (!current) return;
+
+      shown.current = next;
+      setResolvers(next);
     });
+
     return () => {
       current = false;
     };
-  }, [set, resolvers]);
+  }, [set]);
+
   return resolvers;
 };
 
@@ -63,26 +83,24 @@ export interface EmojiProviderProps {
   set?: EmojiSet;
 
   /**
-   * An image file for a unicode emoji. Like in the client, everything but the picker's grid uses these, because the
-   * tiles of a sprite sheet get blurry at other sizes.
+   * An image file for a unicode emoji that the sheets don't have: those of people with two different skin tones.
+   * Without it they're text.
    */
-  getImage?: (surrogates: string) => string | null;
-
-  /** Where the picker's grid finds a unicode emoji, in place of the set's own sprite sheets. */
-  getSprite?: EmojiResolvers['getEmojiSprite'];
+  getMissingImage?: (surrogates: string) => string | null;
 
   children?: ReactNode;
 }
 
-const addImages = (resolvers: EmojiResolvers, getImage: (surrogates: string) => string | null) => ({
+const addMissingImages = (resolvers: EmojiResolvers, getMissingImage: (surrogates: string) => string | null) => ({
   ...resolvers,
 
   getEmojiURL: (emoji: EmojiURLOptions) => {
     if (emoji.id != null) return getDefaultEmojiURL(emoji);
+    if (emoji.name == null || resolvers.getEmojiSprite({ name: emoji.name }) != null) return null;
 
-    const isKnown = emoji.name != null && resolvers.getEmojiSprite({ name: emoji.name }) != null;
+    const known = getUnicodeEmojiBySurrogates(emoji.name);
 
-    return isKnown ? getImage(emoji.name!) : null;
+    return known != null && !TEXT.test(emoji.name) ? getMissingImage(known.surrogates) : null;
   },
 });
 
@@ -90,19 +108,15 @@ const addImages = (resolvers: EmojiResolvers, getImage: (surrogates: string) => 
  * Draws every unicode emoji inside it (messages, markdown, reactions, the chat input, profiles, the emoji picker)
  * with a set's artwork instead of the system's emoji font. Emoji show as text until the set has loaded.
  */
-export const EmojiProvider = ({ set = 'twemoji', getImage, getSprite, children }: EmojiProviderProps) => {
+export const EmojiProvider = ({ set = 'twemoji', getMissingImage, children }: EmojiProviderProps) => {
   const parent = useMessageResolvers();
   const resolvers = useEmojiResolvers(set);
 
   const value = useMemo(() => {
     if (resolvers == null) return parent;
 
-    return {
-      ...parent,
-      ...(getImage ? addImages(resolvers, getImage) : resolvers),
-      ...(getSprite && { getEmojiSprite: getSprite }),
-    };
-  }, [parent, resolvers, getImage, getSprite]);
+    return { ...parent, ...(getMissingImage ? addMissingImages(resolvers, getMissingImage) : resolvers) };
+  }, [parent, resolvers, getMissingImage]);
 
   return <MessageResolversContext.Provider value={value}>{children}</MessageResolversContext.Provider>;
 };

@@ -15,7 +15,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import { Button, FloatingLayer, PopoutDialog, Text, useRenderWindow } from '@discord-mana/components';
-import { EMOJI_SPRITE_SRC } from '../Emoji/Emoji';
+import { EmojiSpriteImage } from '../Emoji/EmojiSprite';
 import { getEmojiWithSkinTone } from '../Emoji/unicodeEmoji';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
 import { EmojiPickerCategoryList, ExpressionGuildIcon } from './EmojiPickerCategoryList';
@@ -226,14 +226,10 @@ const EmojiPickerInspector = memo(
           <Text variant="body-md/normal" className={inspectorEmojiStyles.glyphEmoji}>
             {getEmojiWithSkinTone(emoji, diversitySurrogate).surrogates}
           </Text>
+        ) : image.type === 'sprite' ? (
+          <EmojiSpriteImage key="sprite" alt={names} sprite={image.sprite} className={inspectorEmojiStyles.emoji} />
         ) : (
-          <img
-            key={image.type}
-            alt={names}
-            src={image.type === 'url' ? image.url : EMOJI_SPRITE_SRC}
-            style={image.type === 'sprite' ? image.style : undefined}
-            className={inspectorEmojiStyles.emoji}
-          />
+          <img key="url" alt={names} src={image.url} className={inspectorEmojiStyles.emoji} />
         );
     } else {
       guild = guilds.find((candidate) => candidate.id === emoji.guildId);

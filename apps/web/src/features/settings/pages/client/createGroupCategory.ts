@@ -28,7 +28,13 @@ const createSetting = (group: SettingsGroup, name: string, setting: Setting): Se
         useValue: () => group.use(name) as string,
         setValue: (value) => group.set(name, value),
 
-        useOptions: () => setting.options.map(({ value, label }) => ({ id: value, value, label: getText(label) })),
+        useOptions: () =>
+          setting.options.map(({ value, label, image }) => ({
+            id: value,
+            value,
+            label: getText(label),
+            leading: image ? { type: 'image', src: image } : undefined,
+          })),
       });
 
     case 'slider':
