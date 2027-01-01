@@ -1,8 +1,7 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, ChatIcon } from 'discord-mana';
-import { useStore } from 'zustand';
-import { uploadStore } from '@/features/composer/lib/uploads';
+import { useHasUploads } from '@/features/composer/hooks/useUploads';
 import { usePostForm } from '@/features/forums/hooks/usePostForm';
 import { usePostDraft } from '@/features/forums/hooks/usePostDraft';
 import { useThreadCooldown } from '@/features/forums/hooks/useThreadCooldown';
@@ -14,7 +13,7 @@ export const SubmitPostButton = ({ forum }: { forum: Channel }) => {
   const canPost = useCanSend(forum);
   const form = usePostForm(forum.id);
   const [draft] = usePostDraft(forum.id);
-  const hasFiles = useStore(uploadStore, (uploads) => (uploads[forum.id]?.length ?? 0) > 0);
+  const hasFiles = useHasUploads(forum.id);
   const isSlowed = useThreadCooldown(forum) > 0;
 
   const hasMessage = draft.trim() !== '' || hasFiles;

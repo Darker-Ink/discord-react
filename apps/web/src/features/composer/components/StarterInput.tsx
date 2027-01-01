@@ -5,11 +5,10 @@ import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useEffect, type Ref } from 'react';
 import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
-import { useUploads } from '@/features/composer/hooks/useUploads';
 import { explainTooLong } from '@/features/composer/lib/checkMessage';
 import { THREAD_INPUT } from '@/features/composer/lib/inputType';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
-import { addUploads, clearUploads, getThreadUploadsId, toOutgoingFile } from '@/features/composer/lib/uploads';
+import { addUploads, getOutgoingFiles, getThreadUploadsId } from '@/features/composer/lib/uploads';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -38,7 +37,6 @@ export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterI
   const { id } = channel;
   const uploadsId = getThreadUploadsId(id);
   const [draft, setDraft] = useDraft(id, 'thread');
-  const uploads = useUploads(uploadsId);
   const limit = getMessageLimit(useCurrentUser());
   const { can } = usePermissions(id);
   const canUpload = can(Permissions.AttachFiles);
@@ -65,11 +63,11 @@ export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterI
       return false;
     }
 
-    const isMade = await onSubmit({ content, files: uploads.map(toOutgoingFile) });
+    const isMade = await onSubmit({ content, files: getOutgoingFiles(uploadsId) });
 
     if (isMade) {
       recordSentEmojis(content);
-      clearUploads(uploadsId);
+      client.uploads.take(uploadsId);
     }
 
     return isMade ? true : { shouldClear: false, shouldRefocus: true };

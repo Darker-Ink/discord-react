@@ -14,18 +14,18 @@ export const createUploadActions = ({ dispatcher, stores }: ActionContext, uploa
     dispatcher.dispatch('UPLOAD_CHANGE', { channelId, id, change: changes });
   };
 
-  const start = async (channelId: string, { id, file }: DraftUpload) => {
+  const start = async (listId: string, { id, file }: DraftUpload, channelId = listId) => {
     const upload = uploader.get(channelId, file);
 
     const stopWatching = upload.watch(() => {
-      change(channelId, id, { progress: upload.getSent() / Math.max(1, file.file.size) });
+      change(listId, id, { progress: upload.getSent() / Math.max(1, file.file.size) });
     });
 
     try {
       await upload.run();
-      change(channelId, id, { status: 'done', progress: 1 });
+      change(listId, id, { status: 'done', progress: 1 });
     } catch (error) {
-      change(channelId, id, { status: 'failed', error: toSendError(error) });
+      change(listId, id, { status: 'failed', error: toSendError(error) });
     } finally {
       stopWatching();
     }
@@ -36,8 +36,11 @@ export const createUploadActions = ({ dispatcher, stores }: ActionContext, uploa
   };
 
   return {
-    /** Throws an `UploadError` when they're too large or too many. */
-    add: (channelId: string, files: OutgoingFile[]) => {
+    /**
+     * Throws an `UploadError` when they're too large or too many. The files of a channel are in a list with its id. A
+     * channel with more than one input needs another id for the others, and then `channelId` says where they belong.
+     */
+    add: (listId: string, files: OutgoingFile[], channelId = listId) => {
       const added = files.map((file): DraftUpload => {
         const id = crypto.randomUUID();
 
@@ -46,11 +49,11 @@ export const createUploadActions = ({ dispatcher, stores }: ActionContext, uploa
 
       uploader.assertFits(
         channelId,
-        [...getUploads(channelId), ...added].map(({ file }) => file),
+        [...getUploads(listId), ...added].map(({ file }) => file),
       );
 
-      dispatcher.dispatch('UPLOADS_ADD', { channelId, uploads: added });
-      added.forEach((upload) => void start(channelId, upload));
+      dispatcher.dispatch('UPLOADS_ADD', { channelId: listId, uploads: added });
+      added.forEach((upload) => void start(listId, upload, channelId));
     },
 
     /** The name, the description and whether it's a spoiler can change while it uploads. */
@@ -74,6 +77,14 @@ export const createUploadActions = ({ dispatcher, stores }: ActionContext, uploa
     remove: (channelId: string, id: string) => {
       remove(channelId, [id]);
       uploader.cancel([id]);
+    },
+
+    /** Removes all files from the input, and stops them. */
+    clear: (channelId: string) => {
+      const ids = getUploads(channelId).map(({ id }) => id);
+
+      remove(channelId, ids);
+      uploader.cancel(ids);
     },
 
     /** Removes the files from the input and returns them for `messages.send`. They go on uploading. */

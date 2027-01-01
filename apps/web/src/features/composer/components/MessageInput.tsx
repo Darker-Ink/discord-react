@@ -8,7 +8,7 @@ import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
 import { usePendingReply } from '@/features/composer/hooks/usePendingReply';
 import { useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
-import { useUploads } from '@/features/composer/hooks/useUploads';
+import { useHasUploads } from '@/features/composer/hooks/useUploads';
 import { explainTooLong, findSendProblem, type SendProblem } from '@/features/composer/lib/checkMessage';
 import { getContentWarning } from '@/features/composer/lib/contentWarnings';
 import { stopReply } from '@/features/composer/lib/composerStore';
@@ -18,7 +18,7 @@ import { MESSAGE_INPUT, PANEL_INPUT } from '@/features/composer/lib/inputType';
 import { registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
-import { addUploads, clearUploads, explainUploadProblem, toOutgoingFile } from '@/features/composer/lib/uploads';
+import { addUploads, explainUploadProblem, getOutgoingFiles } from '@/features/composer/lib/uploads';
 import { messageModals } from '@/features/message-modals';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
@@ -47,7 +47,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const editorRef = useRef<ChannelTextAreaHandle>(null);
   const [draft, setDraft] = useDraft(id);
   const reply = usePendingReply(id);
-  const uploads = useUploads(id);
+  const hasFiles = useHasUploads(id);
   const limit = getMessageLimit(useCurrentUser());
   const canUpload = useCanUpload(channel);
   const isImmune = useIsSlowModeImmune(id);
@@ -94,7 +94,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const onSubmit = async (text: string) => {
     const content = text.trim();
 
-    const problem = findSendProblem(channel, { content, hasFiles: uploads.length > 0, maxLength: limit, isImmune });
+    const problem = findSendProblem(channel, { content, hasFiles, maxLength: limit, isImmune });
 
     if (problem) {
       return explainProblem(problem, content);
@@ -106,19 +106,19 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
       return false;
     }
 
-    if (explainUploadProblem(id, uploads)) {
+    if (explainUploadProblem(id)) {
       return false;
     }
 
-    if (uploads.length === 0 && runTextCommand(id, content, resolvers.resolveCustomEmoji)) {
+    if (!hasFiles && runTextCommand(id, content, resolvers.resolveCustomEmoji)) {
       return true;
     }
 
-    client.messages.send(id, { content, reply: reply ?? undefined, files: uploads.map(toOutgoingFile) });
+    client.messages.send(id, { content, reply: reply ?? undefined, files: getOutgoingFiles(id) });
     client.channels.stopTyping(id);
     recordSentEmojis(content);
     stopReply(id);
-    clearUploads(id);
+    client.uploads.take(id);
 
     return true;
   };

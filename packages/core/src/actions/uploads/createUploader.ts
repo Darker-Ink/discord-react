@@ -88,9 +88,11 @@ export const createUploader = ({ rest, dispatcher, stores }: ActionContext) => {
       const total = Math.max(1, getTotalSize(files));
       const running = files.map((file) => get(channelId, file));
 
-      const stopWatching = running.map(({ watch }) => {
-        return watch(() => onProgress(running.reduce((sent, { getSent }) => sent + getSent(), 0) / total));
-      });
+      const report = () => onProgress(running.reduce((sent, { getSent }) => sent + getSent(), 0) / total);
+      const stopWatching = running.map(({ watch }) => watch(report));
+
+      // Some can be done already.
+      report();
 
       try {
         const names = await Promise.all(running.map(({ run }) => run()));

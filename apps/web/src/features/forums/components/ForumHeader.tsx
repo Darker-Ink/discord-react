@@ -1,8 +1,7 @@
 import type { Channel } from '@discord/core';
 import clsx from 'clsx';
 import { useState } from 'react';
-import { useStore } from 'zustand';
-import { uploadStore } from '@/features/composer/lib/uploads';
+import { useHasUploads } from '@/features/composer/hooks/useUploads';
 import { usePostDraft } from '@/features/forums/hooks/usePostDraft';
 import { usePostForm } from '@/features/forums/hooks/usePostForm';
 import { changePostForm } from '@/features/forums/lib/postForm';
@@ -31,7 +30,7 @@ export const ForumHeader = ({ forum, query, isSearching, resultCount }: ForumHea
   const [hasFocus, setHasFocus] = useState(false);
   const { isOpen, areGuidelinesOpen } = usePostForm(id);
   const [draft] = usePostDraft(id);
-  const hasFiles = useStore(uploadStore, (uploads) => id in uploads);
+  const hasFiles = useHasUploads(id);
 
   const hasStatus = query !== '' && (isSearching || resultCount !== null);
   const hasHelp = !isOpen && hasFocus && draft.trim() === '' && !hasFiles;

@@ -2,7 +2,7 @@ import { Permissions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { getContentWarning, type ContentWarning } from '@/features/composer/lib/contentWarnings';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
-import { clearUploads, explainUploadProblem, toOutgoingFile, uploadStore } from '@/features/composer/lib/uploads';
+import { explainUploadProblem, getOutgoingFiles } from '@/features/composer/lib/uploads';
 import { changePostForm, EMPTY_POST_FORM, getPostForm, postFormStore } from '@/features/forums/lib/postForm';
 import { getPostErrors } from '@/features/forums/lib/postErrors';
 import { needsTag } from '@/features/forums/lib/needsTag';
@@ -40,9 +40,9 @@ export const useSubmitPost = (forum: Channel, askAboutWarning: AskAboutWarning) 
     }
 
     const content = getDraft(id).trim();
-    const uploads = uploadStore.getState()[id] ?? [];
+    const files = getOutgoingFiles(id);
     const isNameMissing = name.length === 0;
-    const isMessageMissing = content === '' && uploads.length === 0;
+    const isMessageMissing = content === '' && files.length === 0;
 
     changePostForm(id, {
       nameError: isNameMissing ? intl.string(t.FORUM_POST_EMPTY_TITLE_ERROR) : null,
@@ -55,7 +55,7 @@ export const useSubmitPost = (forum: Channel, askAboutWarning: AskAboutWarning) 
 
     const warning = getContentWarning(forum, content);
 
-    if ((warning && !(await askAboutWarning(warning))) || explainUploadProblem(id, uploads)) {
+    if ((warning && !(await askAboutWarning(warning))) || explainUploadProblem(id)) {
       return;
     }
 
@@ -65,12 +65,12 @@ export const useSubmitPost = (forum: Channel, askAboutWarning: AskAboutWarning) 
       const postId = await client.threads.createPost(id, {
         name,
         tagIds,
-        message: { content, files: uploads.map(toOutgoingFile) },
+        message: { content, files },
       });
 
       recordSentEmojis(content);
       client.drafts.clear(id, 'thread');
-      clearUploads(id);
+      client.uploads.take(id);
       rememberGuidelines(id);
       postFormStore.setState({ [id]: EMPTY_POST_FORM });
       client.threads.refresh(id);

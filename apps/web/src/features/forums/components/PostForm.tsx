@@ -2,10 +2,10 @@ import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { type ChannelTextAreaHandle, Text } from 'discord-mana';
 import { useEffect, useRef, type FormEvent } from 'react';
-import { useStore } from 'zustand';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
-import { clearUploads, uploadStore } from '@/features/composer/lib/uploads';
+import { Uploads } from '@/features/composer/components/Uploads';
+import { useHasUploads } from '@/features/composer/hooks/useUploads';
 import { usePostDraft } from '@/features/forums/hooks/usePostDraft';
 import { usePostForm } from '@/features/forums/hooks/usePostForm';
 import { useSubmitPost } from '@/features/forums/hooks/useSubmitPost';
@@ -17,7 +17,7 @@ import { FormIcon } from './FormIcon';
 import { GuidelinesButton } from './GuidelinesButton';
 import styles from './PostForm.module.css';
 import { PostFormControls } from './PostFormControls';
-import { AddMediaButton, PostFiles } from './PostMedia';
+import { AddMediaButton } from './PostMedia';
 import { PostPreview } from './PostPreview';
 import { PostTags } from './PostTags';
 import { PostTextField } from './PostTextField';
@@ -36,7 +36,7 @@ export const PostForm = ({ forum, isSearching }: PostFormProps) => {
   const textRef = useRef<ChannelTextAreaHandle>(null);
   const form = usePostForm(id);
   const [draft] = usePostDraft(id);
-  const hasFiles = useStore(uploadStore, (uploads) => id in uploads);
+  const hasFiles = useHasUploads(id);
   const canUpload = useCanUpload(forum);
   const { askAboutWarning, warningPopout } = useContentWarning(formRef);
   const submit = useSubmitPost(forum, askAboutWarning);
@@ -62,7 +62,7 @@ export const PostForm = ({ forum, isSearching }: PostFormProps) => {
   const clear = () => {
     postFormStore.setState({ [id]: EMPTY_POST_FORM });
     client.drafts.clear(id, 'thread');
-    clearUploads(id);
+    client.uploads.clear(id);
   };
 
   // What was written before is there again after a click anywhere.
@@ -110,7 +110,7 @@ export const PostForm = ({ forum, isSearching }: PostFormProps) => {
           {form.isOpen &&
             (form.isPreviewing ? <PostPreview text={draft} /> : <PostTextField ref={textRef} forum={forum} />)}
 
-          {form.isOpen && <PostFiles forum={forum} />}
+          {form.isOpen && hasFiles && <Uploads channelId={id} />}
         </div>
 
         {form.isOpen && canUpload && <AddMediaButton forum={forum} />}

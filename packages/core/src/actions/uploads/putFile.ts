@@ -14,6 +14,9 @@ interface PutAnswer {
   range: string | null;
 }
 
+/** The storage wants the rest of the file. */
+const INCOMPLETE = 308;
+
 /** With `XMLHttpRequest`, because `fetch` doesn't tell how much was sent. */
 export const putFile = (url: string, { headers, body, signal, onSent }: PutOptions) => {
   return new Promise<PutAnswer>((resolve, reject) => {
@@ -32,7 +35,13 @@ export const putFile = (url: string, { headers, body, signal, onSent }: PutOptio
       request.upload.onprogress = ({ loaded }) => onSent(loaded);
     }
 
-    request.onload = () => resolve({ status: request.status, range: request.getResponseHeader('Range') });
+    request.onload = () => {
+      const { status } = request;
+
+      // Browsers complain when there's no permission to read it, which is how it is when everything was sent.
+      resolve({ status, range: status === INCOMPLETE ? request.getResponseHeader('Range') : null });
+    };
+
     request.onerror = () => reject(new Error('The connection was lost'));
     request.onabort = () => reject(signal.reason);
     request.onloadend = () => signal.removeEventListener('abort', abort);

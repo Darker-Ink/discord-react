@@ -74,6 +74,7 @@ export const createCreatingActions = ({ rest, dispatcher, stores }: ActionContex
       const { message: firstMessage, ...created } = post;
 
       add(created);
+      uploader.forget(files.flatMap(({ uploadId }) => uploadId ?? []));
 
       if (firstMessage) {
         dispatcher.dispatch('MESSAGE_PREVIEWS_LOADED', { first: { [post.id]: firstMessage } });

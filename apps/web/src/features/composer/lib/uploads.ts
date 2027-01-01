@@ -1,36 +1,30 @@
-import { ErrorCode, getFileLimit, omit, type OutgoingFile } from '@discord/core';
-import { RESTJSONErrorCodes } from 'discord-api-types/v10';
+import {
+  ErrorCode,
+  getFileLimit,
+  MAX_ATTACHMENTS,
+  MAX_ATTACHMENTS_SIZE,
+  type DraftUpload,
+  type OutgoingFile,
+} from '@discord/core';
 import { createCommandOptionUpload, type CommandOptionUpload } from 'discord-mana';
-import { createStore } from 'zustand/vanilla';
 import { messageModals } from '@/features/message-modals';
-import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 import { client } from '@/shared/lib/client';
 
 const SPOILER_PREFIX = 'SPOILER_';
-
-const MAX_FILES = 10;
-const MAX_TOTAL_SIZE = 500 * 1024 * 1024;
-
-const { RequestEntityTooLarge: FILE_TOO_LARGE, MaximumNumberOfAttachmentsInAMessageReached: TOO_MANY_FILES } =
-  RESTJSONErrorCodes;
 
 const THREAD_SUFFIX = ':thread';
 
 /** For the first message of a thread that the user is making in a channel, in place of the channel's id. */
 export const getThreadUploadsId = (channelId: string) => `${channelId}${THREAD_SUFFIX}`;
 
-/** Channel id to the files that go with the next message. They're gone after a reload, unlike the text. */
-export const uploadStore = createStore<Record<string, CommandOptionUpload[]>>()(() => ({}));
+const getChannelId = (listId: string) => listId.replace(THREAD_SUFFIX, '');
 
-const setUploads = (channelId: string, uploads: CommandOptionUpload[]) => {
-  const others = omit(uploadStore.getState(), channelId);
-
-  uploadStore.setState(uploads.length === 0 ? others : { ...others, [channelId]: uploads }, true);
-};
+/** The files that go with the next message. They're gone after a reload, unlike the text. */
+export const getUploads = (listId: string) => client.stores.uploads.getState().uploads[listId] ?? [];
 
 const getLimit = (channelId: string) => {
   const { channels, guilds, currentUser } = client.stores;
-  const guildId = channels.getState().channels[channelId.replace(THREAD_SUFFIX, '')]?.guild_id ?? '';
+  const guildId = channels.getState().channels[getChannelId(channelId)]?.guild_id ?? '';
 
   return getFileLimit(currentUser.getState().user, guilds.getState().guilds[guildId]);
 };
@@ -46,11 +40,11 @@ const explainProblem = (channelId: string, files: File[], fileCount: number) => 
   if (files.some(({ size }) => size === 0)) {
     showProblem(channelId, ErrorCode.EmptyFile);
   } else if (files.some(({ size }) => size > limit)) {
-    showProblem(channelId, FILE_TOO_LARGE);
-  } else if (files.reduce((sum, { size }) => sum + size, 0) > MAX_TOTAL_SIZE) {
-    void messageModals.uploadsTooLarge.open({ maxSize: MAX_TOTAL_SIZE });
-  } else if (fileCount > MAX_FILES) {
-    showProblem(channelId, TOO_MANY_FILES);
+    showProblem(channelId, ErrorCode.FileTooLarge);
+  } else if (files.reduce((sum, { size }) => sum + size, 0) > MAX_ATTACHMENTS_SIZE) {
+    void messageModals.uploadsTooLarge.open({ maxSize: MAX_ATTACHMENTS_SIZE });
+  } else if (fileCount > MAX_ATTACHMENTS) {
+    showProblem(channelId, ErrorCode.TooManyAttachments);
   } else {
     return false;
   }
@@ -59,13 +53,15 @@ const explainProblem = (channelId: string, files: File[], fileCount: number) => 
 };
 
 export const addUploads = (channelId: string, files: File[]) => {
-  const current = uploadStore.getState()[channelId] ?? [];
-
-  if (files.length === 0 || explainProblem(channelId, files, current.length + files.length)) {
+  if (files.length === 0 || explainProblem(channelId, files, getUploads(channelId).length + files.length)) {
     return;
   }
 
-  setUploads(channelId, [...current, ...files.map((file) => createCommandOptionUpload(crypto.randomUUID(), file))]);
+  client.uploads.add(
+    channelId,
+    files.map((file) => ({ file })),
+    getChannelId(channelId),
+  );
 };
 
 /** Sends files as their own message. What's in the input stays there. */
@@ -76,12 +72,10 @@ export const sendFiles = (channelId: string, files: File[]) => {
 };
 
 /** The server's boosts, and with them the limit, can be gone by the time the message is sent. */
-export const explainUploadProblem = (channelId: string, uploads: CommandOptionUpload[]) => {
-  return explainProblem(
-    channelId,
-    uploads.map(({ file }) => file),
-    uploads.length,
-  );
+export const explainUploadProblem = (channelId: string) => {
+  const files = getUploads(channelId).map(({ file }) => file.file);
+
+  return explainProblem(channelId, files, files.length);
 };
 
 /** For text that's too long for a message. */
@@ -89,24 +83,27 @@ export const uploadAsFile = (channelId: string, text: string) => {
   addUploads(channelId, [new File([text], 'message.txt', { type: 'text/plain' })]);
 };
 
-type UploadChange = (upload: CommandOptionUpload) => Partial<CommandOptionUpload>;
+/** How the input shows a file. */
+export const toShownUpload = ({ id, file }: DraftUpload): CommandOptionUpload => ({
+  ...createCommandOptionUpload(id, file.file),
+  filename: file.filename ?? file.file.name,
+  description: file.description ?? null,
+  spoiler: file.isSpoiler ?? false,
+});
 
-const updateUpload = (channelId: string, id: string, change: UploadChange) => {
-  const uploads = uploadStore.getState()[channelId] ?? [];
+const findUpload = (channelId: string, id: string) => {
+  const upload = getUploads(channelId).find((other) => other.id === id);
 
-  setUploads(
-    channelId,
-    uploads.map((upload) => (upload.id === id ? { ...upload, ...change(upload) } : upload)),
-  );
+  return upload && toShownUpload(upload);
 };
 
 export const toggleSpoiler = (channelId: string, id: string) => {
-  updateUpload(channelId, id, ({ spoiler }) => ({ spoiler: !spoiler }));
+  client.uploads.edit(channelId, id, { isSpoiler: !findUpload(channelId, id)?.spoiler });
 };
 
 /** Asks for the name, the description and whether it's a spoiler. */
 export const modifyUpload = (channelId: string, id: string) => {
-  const upload = uploadStore.getState()[channelId]?.find((candidate) => candidate.id === id);
+  const upload = findUpload(channelId, id);
 
   if (!upload) {
     return;
@@ -123,34 +120,16 @@ export const modifyUpload = (channelId: string, id: string) => {
       isSpoiler: spoiler,
     },
 
-    onSave: (details) => {
-      updateUpload(channelId, id, () => ({
-        filename: details.filename,
-        description: details.description || null,
-        spoiler: details.isSpoiler,
-      }));
-    },
+    onSave: (details) => client.uploads.edit(channelId, id, details),
   });
 };
 
-/** Older clients only know from the name that a file is a spoiler. */
-export const toOutgoingFile = ({ file, filename, description, spoiler }: CommandOptionUpload): OutgoingFile => {
-  const name = spoiler && !filename.startsWith(SPOILER_PREFIX) ? `${SPOILER_PREFIX}${filename}` : filename;
+/** The files for a message. Older clients only know from the name that one is a spoiler. */
+export const getOutgoingFiles = (channelId: string): OutgoingFile[] => {
+  return getUploads(channelId).map(({ file }) => {
+    const { filename = file.file.name, isSpoiler } = file;
+    const isMarked = !isSpoiler || filename.startsWith(SPOILER_PREFIX);
 
-  return {
-    file: name === file.name ? file : new File([file], name, { type: file.type }),
-    description,
-    isSpoiler: spoiler,
-  };
+    return { ...file, filename: isMarked ? filename : `${SPOILER_PREFIX}${filename}` };
+  });
 };
-
-export const removeUpload = (channelId: string, id: string) => {
-  setUploads(
-    channelId,
-    (uploadStore.getState()[channelId] ?? []).filter((upload) => upload.id !== id),
-  );
-};
-
-export const clearUploads = (channelId: string) => setUploads(channelId, []);
-
-clearOnLogout(uploadStore);

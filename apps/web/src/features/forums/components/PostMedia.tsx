@@ -1,16 +1,8 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Clickable, ImagePlusIcon, MessageUploads } from 'discord-mana';
+import { Clickable, ImagePlusIcon } from 'discord-mana';
 import { useRef } from 'react';
-import { useStore } from 'zustand';
-import {
-  addUploads,
-  clearUploads,
-  modifyUpload,
-  removeUpload,
-  toggleSpoiler,
-  uploadStore,
-} from '@/features/composer/lib/uploads';
+import { addUploads } from '@/features/composer/lib/uploads';
 import styles from './PostMedia.module.css';
 
 export const AddMediaButton = ({ forum }: { forum: Channel }) => {
@@ -37,22 +29,5 @@ export const AddMediaButton = ({ forum }: { forum: Channel }) => {
         }}
       />
     </>
-  );
-};
-
-/** The files of the post that the user is writing. */
-export const PostFiles = ({ forum: { id } }: { forum: Channel }) => {
-  const uploads = useStore(uploadStore, (state) => state[id]);
-
-  return (
-    uploads && (
-      <MessageUploads
-        uploads={uploads}
-        onToggleSpoiler={(uploadId) => toggleSpoiler(id, uploadId)}
-        onModify={(uploadId) => modifyUpload(id, uploadId)}
-        onRemove={(uploadId) => removeUpload(id, uploadId)}
-        onClear={() => clearUploads(id)}
-      />
-    )
   );
 };
