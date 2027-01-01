@@ -1,4 +1,5 @@
 import { ErrorCode, HOUR, MEGABYTE, type Channel, type InteractionForm, type Message } from '@discord/core';
+import { confirmations } from '@discord/settings';
 import { ReactionType, type APIMessage, type APIModalInteractionResponseCallbackData } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { searchModals } from '@/features/search/modals';
@@ -228,7 +229,12 @@ export const samples: ModalSamples = {
     'Scheduled message limit': () => messageModals.scheduledMessageLimit.open({ max: 25, onManage: log('manage') }),
     'Reminder limit': () => messageModals.reminderLimit.open({ max: 50, onManage: log('manage') }),
     'Bookmark limit': () => messageModals.bookmarkLimit.open({ max: 500, onManage: log('manage') }),
-    'Not spam': () => messageModals.notSpam.open({ onConfirm: log('not spam') }),
+    
+'Not spam': () => {
+      confirmations.set('markAsNotSpam', true);
+
+      return messageModals.notSpam.open({ onConfirm: log('not spam') });
+    },
 
     'AutoMod mistake': () => messageModals.automodMistake.open({ guildId: sampleGuild.id, alert: sampleMessage }),
 
