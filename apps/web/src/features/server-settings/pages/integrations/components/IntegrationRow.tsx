@@ -34,7 +34,7 @@ export const IntegrationRow = ({ isEmpty = false, buttonText, isDisabled, onClic
           <IntegrationInfo {...info} />
 
           {buttonText ? (
-            <Stack direction="horizontal" align="center">
+            <Stack direction="horizontal" align="center" fullWidth={false}>
               <Text variant="body-sm/normal">{buttonText}</Text>
 
               <ChevronSmallRightIcon

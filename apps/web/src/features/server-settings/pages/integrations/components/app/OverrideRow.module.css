@@ -21,6 +21,10 @@
   margin-inline: 16px;
 }
 
+.remove > * {
+  display: flex;
+}
+
 .trash {
   color: var(--interactive-text-default);
   opacity: 0;

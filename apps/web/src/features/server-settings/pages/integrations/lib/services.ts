@@ -1,10 +1,7 @@
 import { t, type PlainMessage } from '@discord/i18n';
-import { tokens } from 'discord-mana';
 import twitchLogo from '@/features/server-settings/pages/integrations/assets/twitch-white.svg';
 import youtubeLogo from '@/features/server-settings/pages/integrations/assets/youtube-white.svg';
 import { ARTICLES } from './articles';
-
-const { PLATFORM_TWITCH, PLATFORM_YOUTUBE } = tokens.unsafe_rawColors;
 
 export type ServiceType = 'twitch' | 'youtube';
 
@@ -23,7 +20,7 @@ export const SERVICES: Record<ServiceType, Service> = {
   twitch: {
     name: t.INTEGRATIONS_TWITCH,
     logo: twitchLogo,
-    color: PLATFORM_TWITCH.css,
+    color: 'hsl(264.13 calc(var(--saturation-factor, 1) * 100%) 63.922%)',
     article: ARTICLES.twitch,
     getChannelURL: ({ name }) => `https://www.twitch.tv/${encodeURIComponent(name)}`,
   },
@@ -31,7 +28,7 @@ export const SERVICES: Record<ServiceType, Service> = {
   youtube: {
     name: t.INTEGRATIONS_YOUTUBE,
     logo: youtubeLogo,
-    color: PLATFORM_YOUTUBE.css,
+    color: 'hsl(0.351 calc(var(--saturation-factor, 1) * 72.766%) 46.078%)',
     article: ARTICLES.youtube,
     getChannelURL: ({ id }) => `https://www.youtube.com/channel/${encodeURIComponent(id)}`,
   },

@@ -8,7 +8,7 @@ import type { IntegrationApp } from '@/features/server-settings/pages/integratio
 import { useMember } from '@/shared/hooks/useEntities';
 import { getAppIconURL } from '@/shared/lib/cdn';
 import { client } from '@/shared/lib/client';
-import { getUserTag } from '@/shared/lib/names';
+import { getDisplayName } from '@/shared/lib/names';
 import { PermissionList } from './PermissionList';
 import styles from './BotCard.module.css';
 
@@ -37,7 +37,7 @@ export const BotCard = ({ guild, app }: BotCardProps) => {
         <img src={getAppIconURL(app, 32)} alt="" className={styles.icon} />
 
         <Text variant="body-sm/normal" color="text-strong">
-          {getUserTag(bot)}
+          {getDisplayName(bot)}
         </Text>
 
         <span className={styles.tag}>

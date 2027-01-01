@@ -1,6 +1,18 @@
 import { getSnowflakeTime, Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Button, Card, ClockIcon, Divider, RobotIcon, Text, UserBio, UserIcon, WebhookIcon } from 'discord-mana';
+import {
+  Button,
+  Card,
+  ClockIcon,
+  Divider,
+  MessageMarkdownRendererContext,
+  renderMessageMarkdown,
+  RobotIcon,
+  Text,
+  UserBio,
+  UserIcon,
+  WebhookIcon,
+} from 'discord-mana';
 import { use } from 'react';
 import { IntegrationInfo } from '@/features/server-settings/pages/integrations/components/IntegrationInfo';
 import { WebhookList } from '@/features/server-settings/pages/integrations/components/webhooks/WebhookList';
@@ -58,13 +70,16 @@ export const AppPage = ({ guild, integration: appIntegration }: AppPageProps) =>
         <IntegrationInfo isHeader name={app.name} image={getAppIconURL(app, 32)} details={getDetails(appIntegration)} />
       </div>
 
-      <UserBio userBio={app.description} className={styles.description} />
+      <MessageMarkdownRendererContext value={renderMessageMarkdown}>
+        <UserBio userBio={app.description} className={styles.description} />
+      </MessageMarkdownRendererContext>
+
       {can(Permissions.ManageRoles) && <CommandPermissions guild={guild} integration={appIntegration} />}
       <Divider className={styles.divider} />
 
       {app.bot && (
         <div className={styles.section}>
-          <AppSectionTitle icon={RobotIcon} title={intl.string(t.INTEGRATIONS_APPLICATION_BOT)} />
+          <AppSectionTitle icon={RobotIcon} iconSize="xs" title={intl.string(t.INTEGRATIONS_APPLICATION_BOT)} />
 
           {hasBot(appIntegration) ? (
             <BotCard guild={guild} app={app} />

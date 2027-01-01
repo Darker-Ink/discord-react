@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import { Anchor, FocusRing, isThemeDark, useThemeContext } from 'discord-mana';
-import darkIcon from '@/features/server-settings/pages/integrations/assets/add-picture-dark.svg';
-import lightIcon from '@/features/server-settings/pages/integrations/assets/add-picture-light.svg';
+import { clsx } from 'clsx';
+import { Anchor, FocusRing, ThemeProvider } from 'discord-mana';
+import addIcon from '@/features/server-settings/pages/integrations/assets/add-picture.svg';
 import { ImageInput } from '@/shared/components/ImageUpload';
 import styles from './WebhookAvatar.module.css';
 
@@ -15,8 +15,6 @@ interface WebhookAvatarProps {
 
 /** The picture of a webhook, which asks for a new one when it's clicked. */
 export const WebhookAvatar = ({ image, canRemove, onChange }: WebhookAvatarProps) => {
-  const { theme } = useThemeContext();
-
   return (
     <div className={styles.avatar}>
       <FocusRing within>
@@ -25,7 +23,9 @@ export const WebhookAvatar = ({ image, canRemove, onChange }: WebhookAvatarProps
             <ImageInput aria-label={intl.string(t.CHANGE_AVATAR)} onChange={onChange} />
           </div>
 
-          <img src={isThemeDark(theme) ? darkIcon : lightIcon} alt="" className={styles.icon} />
+          <ThemeProvider theme="light">
+            {(themeClass) => <img src={addIcon} alt="" className={clsx(styles.icon, themeClass)} />}
+          </ThemeProvider>
         </div>
       </FocusRing>
 

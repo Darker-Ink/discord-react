@@ -1,6 +1,6 @@
 import type { Guild, GuildCommand } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { ApplicationCommandType, ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
+import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import {
   Card,
   CircleInformationIcon,
@@ -24,8 +24,8 @@ import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { SettingsCard } from './SettingsCard';
 import styles from './CommandList.module.css';
 
-/** Commands for users and messages come after the ones that are typed. */
-const getOrder = ({ type }: GuildCommand) => (type === ApplicationCommandType.ChatInput ? 0 : 1);
+/** Commands for users and messages come before the ones that are typed. */
+const getOrder = (command: GuildCommand) => Number(isSlashCommand(command));
 
 const isForServers = ({ integration_types: types, contexts }: GuildCommand) => {
   return (

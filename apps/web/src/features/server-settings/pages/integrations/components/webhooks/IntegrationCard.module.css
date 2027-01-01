@@ -22,7 +22,6 @@
 }
 
 .arrow {
-  flex-shrink: 0;
   color: var(--interactive-text-default);
 }
 

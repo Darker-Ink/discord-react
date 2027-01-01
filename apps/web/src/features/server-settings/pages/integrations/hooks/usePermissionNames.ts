@@ -1,4 +1,5 @@
 import { Permissions, type Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { DiscordPermissionFlags, type DiscordPermissionName } from 'discord-mana';
 import { getPermissionName } from '@/features/server-settings/pages/audit-log/lib/permissionNames';
 import { usePermissionSections } from '@/features/server-settings/pages/roles/hooks/usePermissionSections';
@@ -81,7 +82,7 @@ export const usePermissionNames = (guild: Guild, permissions: bigint) => {
     const bit = Permissions[key];
     const list = (permissions & bit) === bit ? granted : denied;
 
-    list.push(names.get(bit) ?? getPermissionName(key, 'role') ?? key);
+    list.push(names.get(bit) ?? getPermissionName(key, 'role') ?? intl.string(t.VIEW_CREATOR_MONETIZATION_ANALYTICS));
   }
 
   return { granted, denied };
