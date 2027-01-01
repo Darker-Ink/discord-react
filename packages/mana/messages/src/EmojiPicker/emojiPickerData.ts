@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { getEmojiKeywords } from '../Emoji/emojiKeywords';
+import { createEmojiMatcher, findUnicodeEmojis } from '../Emoji/findUnicodeEmojis';
 import {
   UNICODE_EMOJI_CATEGORIES,
   forEachUnicodeEmoji,
@@ -253,13 +253,8 @@ export const searchEmojis = ({
   guildId: string | null;
   showOnlyUnicode: boolean;
 }): EmojiSearchResults => {
-  const normalized = query.toLowerCase().replaceAll(/[ _]/g, '');
-  const contains = new RegExp(escapeRegExp(normalized), 'i');
-  const matches = (name: string) => contains.test(name.replaceAll('_', ''));
-  const results: EmojiPickerEmoji[] = [];
-  forEachUnicodeEmoji((emoji) => {
-    if (emoji.names.some(matches) || getEmojiKeywords(emoji.uniqueName).some(matches)) results.push(emoji);
-  });
+  const matches = createEmojiMatcher(query);
+  const results: EmojiPickerEmoji[] = findUnicodeEmojis(query);
   if (!showOnlyUnicode)
     for (const emoji of custom.all) if (matches(emoji.name) && isUsable(emoji, intention, guildId)) results.push(emoji);
   const lower = query.toLowerCase();

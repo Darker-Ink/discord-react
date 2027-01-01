@@ -1,4 +1,12 @@
-import { type Channel, type Guild, type Member, type Presence, type Status, type User } from '@discord/core';
+import {
+  ChannelType,
+  type Channel,
+  type Guild,
+  type Member,
+  type Presence,
+  type Status,
+  type User,
+} from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers } from './sampleData';
 
@@ -44,6 +52,8 @@ const presences: Presence[] = people.map(({ id }, index) => ({
   status: STATUSES[index],
 }));
 
+const directMessage = { id: '700', type: ChannelType.DM, recipient_ids: [sampleUsers.nelly.id] } as Channel;
+
 /** Gives the client the same people and server as the samples, so modals can look them up. */
 export const fillStores = () => {
   client.dispatch('USER_UPDATE', people[0]);
@@ -60,4 +70,6 @@ export const fillStores = () => {
     activityInstances: [],
     hasAllThreads: true,
   });
+
+  client.dispatch('CHANNEL_CREATE', directMessage);
 };

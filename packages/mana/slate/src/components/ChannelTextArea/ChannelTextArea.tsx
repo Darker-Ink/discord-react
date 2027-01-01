@@ -451,8 +451,9 @@ export const ChannelTextArea = ({
             showAddEmojiButton={guildId != null}
             closePopout={() => {
               closePopout();
-              // After the popout gave the focus back to the button.
-              setTimeout(() => editorRef.current?.focus(), 0);
+
+              // The popout gives the focus back to the button in the next frame, this comes after it.
+              requestAnimationFrame(() => requestAnimationFrame(() => editorRef.current?.focus()));
             }}
             onSelectEmoji={({ emoji }) =>
               editorRef.current?.insertEmoji({

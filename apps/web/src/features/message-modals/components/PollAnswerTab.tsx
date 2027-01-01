@@ -22,7 +22,7 @@ export const PollAnswerTab = ({ media: { emoji, text }, votes, isSelected, onSel
     {emoji && <Emoji className={styles.emoji} emojiId={emoji.id} emojiName={emoji.name} animated={emoji.animated} />}
 
     <Text variant="body-md/semibold" color="text-default" lineClamp={1}>
-      <Tooltip ariaHidden overflowOnly position="left" delay={500} text={text}>
+      <Tooltip ariaHidden overflowOnly hideOnClick={false} position="left" delay={500} text={text}>
         <div className={styles.text}>
           <span>{text}</span>
         </div>

@@ -38,6 +38,7 @@ export {
 } from './Emoji/Emoji';
 export * from './Emoji/unicodeEmoji';
 export { setEmojiKeywords } from './Emoji/emojiKeywords';
+export { findUnicodeEmojis } from './Emoji/findUnicodeEmojis';
 export * from './EmojiPicker';
 export * from './InteractionModal';
 export { default as embedStyles } from './Embed/Embed.module.css';

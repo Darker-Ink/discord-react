@@ -16,7 +16,9 @@ export const pollModals = {
     subtitle: intl.string(t.CREATE_POLL_MODAL_WARNING_UNSAVED_CHANGES_BODY),
     confirmText: intl.string(t.CREATE_POLL_MODAL_WARNING_UNSAVED_CHANGES_CTA_EXIT),
     cancelText: intl.string(t.CREATE_POLL_MODAL_WARNING_UNSAVED_CHANGES_BACK_TO_EDITING),
-    onConfirm: onDiscard,
+
+    // Both close at the same time.
+    onConfirm: () => void onDiscard(),
   })),
 
   endPoll: defineConfirm(({ message }: { message: MessageReference }) => ({

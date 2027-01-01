@@ -17,6 +17,7 @@ import {
 import clsx from 'clsx';
 import {
   AdvancedScrollerThin,
+  AppReferencePositionLayer,
   Avatar,
   AvatarSizes,
   Clickable,
@@ -40,7 +41,7 @@ import {
 } from '@discord-mana/icons';
 import {
   EMOJI_SPRITE_SRC,
-  forEachUnicodeEmoji,
+  findUnicodeEmojis,
   getDefaultAvatarURL,
   getEmojiSpriteStyle,
   type APIResolvedChannel,
@@ -81,6 +82,7 @@ import {
 import emptyStyles from '../ApplicationCommands/EmptyAutocompleteResults.module.css';
 import noResultsStyles from '../ApplicationCommands/NoAutocompleteResults.module.css';
 import type { ChannelEditorHandle } from '../ChannelTextArea/ChannelEditor';
+import { useCaretRect } from './useCaretRect';
 import styles from './Autocomplete.module.css';
 import rowStyles from './AutocompleteRow.module.css';
 
@@ -149,6 +151,11 @@ const FocusMode = { AUTO: 0, AUTO_WHEN_FILTERED: 1, MANUAL: 2 } as const;
 const MAX_RESULTS = 10;
 // The client suggests 10 emoji next to stickers and 50 without them; this input has no stickers.
 const MAX_EMOJI_RESULTS = 50;
+
+// How tall the list gets above the input, and in a layer at the caret.
+const MAX_HEIGHT = 490;
+const LAYER_HEIGHT = 245;
+const SMALL_LAYER_HEIGHT = 200;
 const MAX_COMMAND_RESULTS = 20;
 const LOADING_CHOICES = 5;
 
@@ -355,16 +362,6 @@ const CHANNEL_ICONS: Record<number, typeof TextIcon> = {
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// The client's emoji search: every emoji with a name containing the query (ignoring `_`).
-const searchUnicodeEmojis = (query: string) => {
-  const contains = new RegExp(escapeRegExp(query.toLowerCase().replaceAll(/[ _]/g, '')), 'i');
-  const found: EditorUnicodeEmoji[] = [];
-  forEachUnicodeEmoji((emoji) => {
-    if (emoji.names.some((name) => contains.test(name.replaceAll('_', '')))) found.push(emoji);
-  });
-  return found;
-};
-
 // Best matches first: the exact name, then whole words, then prefixes, each by name.
 const rankEmojis = (query: string, emojis: Emoji[]) => {
   const lower = query.toLowerCase();
@@ -468,6 +465,7 @@ export const Autocomplete = ({
   editorRef,
   type,
   textValue,
+  targetRef,
   editorHeight,
   editorScrollerRef,
   barsHeight = 0,
@@ -599,7 +597,7 @@ export const Autocomplete = ({
       if (sentinel === ':' && text.length > 1) {
         const results = resolvers.searchEmojis?.(text);
         const emojis = rankEmojis(text, [
-          ...(results?.unicode ?? searchUnicodeEmojis(text)).map((emoji) => ({
+          ...(results?.unicode ?? findUnicodeEmojis(text)).map((emoji) => ({
             ...emoji,
             kind: 'unicode' as const,
             name: emoji.names[0],
@@ -706,6 +704,8 @@ export const Autocomplete = ({
 
   // Like the client, the list renders once it knows where it goes: the commit after it becomes visible.
   const [positioned, setPositioned] = useState(false);
+  const usesLayer = type.autocomplete?.alwaysUseLayer ?? false;
+  const caretRect = useCaretRect(usesLayer && visible && query != null ? query.text.length : null, editorHeight);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the second commit is the point: rows mount after it.
   useEffect(() => setPositioned(visible && query != null), [query, visible]);
 
@@ -1046,11 +1046,17 @@ export const Autocomplete = ({
     // eslint-disable-next-line react-hooks/refs -- measured as it renders, like the client; the list re-renders as the input grows.
     Math.max(editorHeight, editorScrollerRef?.current?.clientHeight ?? 0),
   );
-  const maxHeight = Math.min(window.innerHeight - 120 - inputHeight - barsHeight, 490);
-  return (
+  const maxListHeight = caretRect == null ? MAX_HEIGHT : type.autocomplete?.small ? SMALL_LAYER_HEIGHT : LAYER_HEIGHT;
+  const maxHeight = Math.min(window.innerHeight - 120 - inputHeight - barsHeight, maxListHeight);
+
+  const list = (
     <AutocompleteIdContext.Provider value={{ id }}>
       <div
-        className={clsx(rowStyles.autocomplete, styles.autocomplete, styles.autocompleteAttached)}
+        className={clsx(
+          rowStyles.autocomplete,
+          styles.autocomplete,
+          caretRect == null ? styles.autocompleteAttached : styles.autocompletePopout,
+        )}
         onMouseDown={(event) => event.preventDefault()}
       >
         <div className={clsx(rowStyles.autocompleteInner, styles.autocompleteInner)}>
@@ -1076,6 +1082,23 @@ export const Autocomplete = ({
         </div>
       </div>
     </AutocompleteIdContext.Provider>
+  );
+
+  if (caretRect == null) return list;
+
+  return (
+    <AppReferencePositionLayer
+      targetRef={targetRef}
+      overrideTargetRect={caretRect}
+      positionKey={`${caretRect.left}:${caretRect.top}`}
+      position="top"
+      align="left"
+      spacing={8}
+      autoInvert
+      nudgeAlignIntoViewport
+    >
+      {() => list}
+    </AppReferencePositionLayer>
   );
 };
 

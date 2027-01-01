@@ -27,10 +27,9 @@ export const usePagedPeople = (load: LoadPeople) => {
       });
 
       setHasMore(page.hasMore);
-    } catch {
-      setHasMore(false);
-    } finally {
       isLoading.current = false;
+    } catch {
+      // Discord goes on loading when it failed, without asking again.
     }
   };
 

@@ -163,7 +163,6 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
             type: 'submit',
             variant: 'primary',
             text: intl.string(t.CREATE_POLL_POST),
-            loading: isPending,
             autoFocus: false,
             buttonRef: postButtonRef,
           },
