@@ -10,11 +10,13 @@ import {
   SearchBar,
   type ModalRenderProps,
 } from 'discord-mana';
+import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
 import { DestinationRow } from '@/features/message-modals/components/DestinationRow';
 import { useDestinationList } from '@/features/message-modals/hooks/useDestinationList';
 import { useDestinations } from '@/features/message-modals/hooks/useDestinations';
-import { getDestinationId, type Destination } from '@/features/message-modals/lib/destinations';
+import { getDestinationId, NO_CHANNEL, type Destination } from '@/features/message-modals/lib/destinations';
 import { shareTheme } from '@/features/account/lib/shareTheme';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './ShareThemeModal.module.css';
 
 const LIST_PADDING = 16;
@@ -29,6 +31,8 @@ export interface ShareThemeModalProps extends ModalRenderProps {
 export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeModalProps) => {
   const [message, setMessage] = useState('');
   const isSending = useRef(false);
+  const emojiPicker = useEmojiPicker(NO_CHANNEL);
+  const resolvers = useEditorResolvers(NO_CHANNEL, emojiPicker.guilds);
 
   const { searchProps, matches, selected, isSelected, isFull, toggle } = useDestinations({
     destinations,
@@ -75,6 +79,9 @@ export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeMod
             type="SHARE_CUSTOM_CLIENT_THEME_INPUT"
             innerClassName={styles.message}
             placeholder={intl.string(t.MESSAGE_FORWARD_MESSAGE_PLACEHOLDER)}
+            channelId={NO_CHANNEL.id}
+            resolvers={resolvers}
+            emojiPickerProps={emojiPicker}
             maxCharacterCount={MaxLength.Message}
             value={message}
             onChange={setMessage}

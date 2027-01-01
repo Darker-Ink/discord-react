@@ -1,9 +1,12 @@
-import { Permissions } from '@discord/core';
+import { ChannelType, Permissions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import type { StatusType } from 'discord-mana';
 import { getChannelLabel, isThread, type ChannelSummary } from '@/shared/lib/channels';
 import { getDisplayName, getDisplayNames, getUserTag, type Person } from '@/shared/lib/names';
+
+/** What the input works with until a place with a channel is picked. */
+export const NO_CHANNEL: Channel = { id: '1', type: ChannelType.DM };
 
 export interface UserDestination {
   type: 'user';

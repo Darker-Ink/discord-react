@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { MaxCount, ChannelType, getMessageLimit, isPrivateChannel, Permissions, type Channel } from '@discord/core';
+import { getMessageLimit, isPrivateChannel, MaxCount, Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   ChannelTextArea,
@@ -20,6 +20,7 @@ import {
   getDestinationId,
   getDestinationLabel,
   hasSlowmode,
+  NO_CHANNEL,
   type Destination,
 } from '@/features/message-modals/lib/destinations';
 import { forwardMessage, type ForwardSelection } from '@/features/message-modals/lib/forward';
@@ -30,9 +31,6 @@ import { usePermissions } from '@/shared/hooks/usePermissions';
 import { DestinationRow } from './DestinationRow';
 import { ForwardPreview } from './ForwardPreview';
 import styles from './ForwardModal.module.css';
-
-/** What the input works with until a place with a channel is picked. */
-const NO_CHANNEL: Channel = { id: '1', type: ChannelType.DM };
 
 const getChannelId = (destination: Destination) => {
   return destination.type === 'user' ? destination.channelId : destination.channel.id;
