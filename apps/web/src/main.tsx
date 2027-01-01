@@ -10,8 +10,10 @@ import { startNotifications } from '@/features/notifications';
 import { startPlugins } from '@/features/plugins';
 import { startThemeSync } from '@/features/themes';
 import { startFocusReports } from '@/shared/lib/reportFocus';
+import { restoreAddress } from '@/shared/lib/restoreAddress';
 import '@/shared/lib/cdn';
 
+restoreAddress();
 startThemeSync();
 startFocusReports();
 startBackground();

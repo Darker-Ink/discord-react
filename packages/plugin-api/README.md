@@ -9,7 +9,7 @@ Put your plugin in a folder next to this repo, and take the types from here:
 ```json
 {
   "type": "module",
-  "dependencies": { "@discord/plugin-api": "link:../discord-react/packages/plugin-api" }
+  "dependencies": { "@discord/plugin-api": "link:../inkcord/packages/plugin-api" }
 }
 ```
 
@@ -17,12 +17,12 @@ The `tsconfig.json` extends the one of this repo, which has the paths that its t
 
 ```json
 {
-  "extends": "../discord-react/tsconfig.base.json",
+  "extends": "../inkcord/tsconfig.base.json",
   "include": [
     "src",
-    "../discord-react/packages/intl/types",
-    "../discord-react/packages/mana/types",
-    "../discord-react/packages/mana/*/src/**/*.d.ts"
+    "../inkcord/packages/intl/types",
+    "../inkcord/packages/mana/types",
+    "../inkcord/packages/mana/*/src/**/*.d.ts"
   ]
 }
 ```

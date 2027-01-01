@@ -6,6 +6,7 @@ export * from './clientProperties';
 export * from './commands';
 export * from './createClient';
 export * from './constants';
+export * from './contentSecurityPolicy';
 export * from './endpoints';
 // Keep this as `export *`, or declaration merging into ClientEvents stops working.
 export * from './events';

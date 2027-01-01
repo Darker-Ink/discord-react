@@ -1,0 +1,33 @@
+import type { Plugin } from 'vite';
+// eslint-disable-next-line no-restricted-imports -- Vite doesn't read the path aliases for its own config.
+import { CONTENT_SECURITY_POLICY } from '../../../packages/core/src/contentSecurityPolicy.ts';
+
+const YEAR = 365 * 24 * 60 * 60;
+
+const HEADERS: Record<string, Record<string, string>> = {
+  '/*': {
+    'Content-Security-Policy': CONTENT_SECURITY_POLICY,
+    'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+    'Strict-Transport-Security': `max-age=${YEAR}`,
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'X-Robots-Tag': 'noindex, nofollow',
+  },
+
+  // Their names change with what's in them. Cloudflare has browsers check everything else each time.
+  '/assets/*': { 'Cache-Control': `public, max-age=${YEAR}, immutable` },
+};
+
+/** The `_headers` file that tells Cloudflare what to send with the files. */
+export const siteHeaders = (): Plugin => ({
+  name: 'site-headers',
+  apply: 'build',
+
+  generateBundle() {
+    const source = Object.entries(HEADERS)
+      .map(([path, headers]) => [path, ...Object.entries(headers).map((entry) => `  ${entry.join(': ')}`)].join('\n'))
+      .join('\n\n');
+
+    this.emitFile({ type: 'asset', fileName: '_headers', source: `${source}\n` });
+  },
+});

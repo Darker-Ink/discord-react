@@ -1,0 +1,96 @@
+# Publishes the web app to client.discord-mana.dev.
+#
+# Runs every hour, and stops early when there's nothing new. To publish right away, press "Run workflow" in the Actions tab.
+# When a step fails, the version that's online stays.
+name: Publish
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every hour. A publish takes about 4 of the account's free minutes, a check without changes takes 1.
+    # For once every 6 hours: '17 */6 * * *'.
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Look for something new
+        id: check
+        env:
+          HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$HAS_SECRETS" != true ]; then
+            echo "::warning::Nothing is published until the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are set."
+            [ "$GITHUB_EVENT_NAME" = schedule ]
+            exit
+          fi
+
+          online=$(curl -sf --max-time 20 https://client.discord-mana.dev/commit.txt || true)
+
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$online" = "$GITHUB_SHA" ]; then
+            echo "This commit is online already."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out repo
+        if: steps.check.outputs.publish
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        if: steps.check.outputs.publish
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        if: steps.check.outputs.publish
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.check.outputs.publish
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        if: steps.check.outputs.publish
+        run: pnpm typecheck
+
+      - name: Build
+        if: steps.check.outputs.publish
+        run: pnpm build
+
+      # Out of the repo, so that installing wrangler doesn't touch its packages.
+      - name: Collect the files
+        if: steps.check.outputs.publish
+        run: |
+          echo "$GITHUB_SHA" > apps/web/dist/commit.txt
+
+          if find apps/web/dist -name '*.map' | grep .; then
+            echo "::error::Source maps would show the code of a private repo."
+            exit 1
+          fi
+
+          mkdir "$RUNNER_TEMP/site"
+          mv apps/web/dist apps/web/wrangler.jsonc "$RUNNER_TEMP/site/"
+
+      - name: Publish
+        if: steps.check.outputs.publish
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: ${{ runner.temp }}/site
+          packageManager: npm
+          wranglerVersion: 4.177.0
+          command: deploy

@@ -1,0 +1,18 @@
+{
+  // Static files only: no Worker script runs. `dist/_headers` comes from `build/siteHeaders.ts`.
+  "name": "inkcord",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+
+    // Every path that isn't a file serves the app, like /channels/@me.
+    "not_found_handling": "single-page-application",
+  },
+
+  // `wrangler deploy` makes its DNS record and certificate.
+  "routes": [{ "pattern": "client.discord-mana.dev", "custom_domain": true }],
+
+  // Only on that address.
+  "workers_dev": false,
+  "preview_urls": false,
+}

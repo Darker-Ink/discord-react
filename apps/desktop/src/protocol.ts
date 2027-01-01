@@ -1,7 +1,7 @@
+import { CONTENT_SECURITY_POLICY } from '@discord/core';
 import { app, net, protocol } from 'electron';
 import { extname, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { CONTENT_SECURITY_POLICY } from './contentSecurityPolicy';
 import { APP_HOST } from './identity';
 
 const SCHEME = 'app';

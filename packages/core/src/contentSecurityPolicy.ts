@@ -1,4 +1,4 @@
-import { DISCORD_ENDPOINTS } from '@discord/core';
+import { DISCORD_ENDPOINTS } from './endpoints';
 
 const { api, cdn, mediaProxy } = DISCORD_ENDPOINTS;
 
@@ -9,6 +9,15 @@ const DISCORD_MEDIA = [cdn, mediaProxy, 'https://*.discordapp.net'];
 
 /** Pictures in activities, which Discord doesn't proxy. */
 const ACTIVITY_IMAGES = ['https://i.scdn.co', 'https://i.ytimg.com', 'https://static-cdn.jtvnw.net'];
+
+/** GIFs in the picker. */
+const GIFS = [
+  'https://media.tenor.co',
+  'https://media.tenor.com',
+  'https://c.tenor.com',
+  'https://*.giphy.com',
+  'https://static.klipy.com',
+];
 
 /** The user's own account, for what they listen to. */
 const SPOTIFY = ['https://api.spotify.com', 'wss://dealer.spotify.com'];
@@ -21,16 +30,21 @@ const DIRECTIVES: Record<string, string[]> = {
 
   'style-src': ["'self'", "'unsafe-inline'", ...HCAPTCHA],
   'font-src': ["'self'", 'data:'],
-  'img-src': ["'self'", 'data:', 'blob:', new URL(api).origin, ...DISCORD_MEDIA, ...ACTIVITY_IMAGES],
-  'media-src': ["'self'", 'data:', 'blob:', ...DISCORD_MEDIA],
+  'img-src': ["'self'", 'data:', 'blob:', new URL(api).origin, ...DISCORD_MEDIA, ...ACTIVITY_IMAGES, ...GIFS],
+  'media-src': ["'self'", 'data:', 'blob:', ...DISCORD_MEDIA, ...GIFS],
 
-  // The gateway moves to another subdomain when a session resumes. Files are uploaded to Google's servers.
   'connect-src': [
     "'self'",
     'data:',
     'blob:',
     new URL(api).origin,
+    // The gateway moves to another subdomain when a session resumes.
     'wss://*.discord.gg',
+
+    // Voice servers, which use many ports.
+    'wss://*.discord.media:*',
+
+    // Files are uploaded to Google's servers.
     'https://discord-attachments-uploads-prd.storage.googleapis.com',
     ...SPOTIFY,
     ...DISCORD_MEDIA,
@@ -45,6 +59,7 @@ const DIRECTIVES: Record<string, string[]> = {
   'frame-ancestors': ["'none'"],
 };
 
+/** Everything that the client may load and connect to, for the website and the desktop app. */
 export const CONTENT_SECURITY_POLICY = Object.entries(DIRECTIVES)
   .map(([name, sources]) => [name, ...sources].join(' '))
   .join('; ');

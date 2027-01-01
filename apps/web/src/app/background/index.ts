@@ -10,6 +10,7 @@ import { startLabelingTray } from './labelTray';
 import { startMutingNewServers } from './muteNewServers';
 import { startOpeningAppForms } from './openAppForms';
 import { startAwayReports } from './reportAway';
+import { startReloadingAfterUpdates } from './reloadAfterUpdate';
 import { startSavingBeforeClose } from './saveBeforeClose';
 import { startWatchingStreaming } from './watchStreaming';
 import { startZoom } from './zoom';
@@ -19,6 +20,7 @@ export const startBackground = () => {
   // Reminders only fire once they're known, and menus show what's bookmarked.
   client.subscribe('READY', () => void client.inbox.loadSaved());
 
+  startReloadingAfterUpdates();
   startSavingBeforeClose();
   startAwayReports();
   startKeybinds();
