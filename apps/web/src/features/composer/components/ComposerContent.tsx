@@ -9,7 +9,12 @@ import { ChatBlocker } from './ChatBlocker';
 import { MessageInput } from './MessageInput';
 import { TypingRow } from './TypingRow';
 
-export const ComposerContent = ({ channel }: { channel: Channel }) => {
+interface ComposerContentProps {
+  channel: Channel;
+  isInPanel?: boolean;
+}
+
+export const ComposerContent = ({ channel, isInPanel }: ComposerContentProps) => {
   const canSend = useCanSend(channel);
   const [isSlowModeEmphasized, emphasizeSlowMode] = useEmphasis();
   const member = useMember(channel.guild_id, useCurrentUser()?.id);
@@ -38,7 +43,7 @@ export const ComposerContent = ({ channel }: { channel: Channel }) => {
   return (
     <>
       <TypingRow channel={channel} isSlowModeEmphasized={isSlowModeEmphasized} />
-      <MessageInput channel={channel} isDisabled={!canSend} onTooEarly={emphasizeSlowMode} />
+      <MessageInput channel={channel} isInPanel={isInPanel} isDisabled={!canSend} onTooEarly={emphasizeSlowMode} />
     </>
   );
 };

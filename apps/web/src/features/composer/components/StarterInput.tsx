@@ -1,5 +1,6 @@
 import { getMessageLimit, Permissions, type Channel, type OutgoingFile } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
+import clsx from 'clsx';
 import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useEffect, type Ref } from 'react';
 import { useDraft } from '@/features/composer/hooks/useDraft';
@@ -81,7 +82,7 @@ export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterI
       <ChannelTextArea
         ref={inputRef}
         className={styles.input}
-        innerClassName={hasError ? styles.invalid : undefined}
+        innerClassName={clsx(styles.field, hasError && styles.invalid)}
         type={THREAD_INPUT}
         guildId={channel.guild_id}
         channelId={id}

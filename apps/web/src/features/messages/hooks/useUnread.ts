@@ -1,11 +1,14 @@
-import { isLocalMessage, isNewer, type Channel, type History } from '@discord-react/core';
+import { isLocalMessage, isNewer, isThread, type Channel, type History } from '@discord-react/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 
 /** What's new in a channel for the line above the new messages and the bar at the top. */
-export const useUnread = ({ id }: Channel, { messages }: History, viewerId: string) => {
-  const readState = useClientStore('readStates', ({ readStates }) => readStates.get(id));
-  const { markerId = null, lastReadId = null, unreadCount = 0, isEstimated = false } = readState ?? {};
+export const useUnread = (channel: Channel, { messages }: History, viewerId: string) => {
+  const readState = useClientStore('readStates', ({ readStates }) => readStates.get(channel.id));
+
+  // Nothing is new in threads that the user isn't in.
+  const isFollowed = !isThread(channel) || channel.member !== undefined;
+  const { markerId = null, lastReadId = null, unreadCount = 0, isEstimated = false } = (isFollowed && readState) || {};
 
   return useMemo(() => {
     // What the user wrote themselves isn't new to them.

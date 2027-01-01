@@ -11,6 +11,13 @@ export const MESSAGE_INPUT: ChatInputType = {
   submit: { ...ChatInputTypes.NORMAL.submit, useDisabledStylesOnSubmit: false, allowEmptyMessage: true },
 };
 
+/** Next to a channel, without buttons for GIFs and stickers. */
+export const PANEL_INPUT: ChatInputType = {
+  ...MESSAGE_INPUT,
+  gifs: { allowSending: true },
+  stickers: ChatInputTypes.SIDEBAR.stickers,
+};
+
 /** Saving nothing is a way to delete a message, so it has to be allowed. */
 export const EDIT_INPUT: ChatInputType = {
   ...ChatInputTypes.EDIT,
@@ -24,6 +31,7 @@ export const DIRECT_MESSAGE_INPUT: ChatInputType = ChatInputTypes.USER_PROFILE;
 export const THREAD_INPUT: ChatInputType = {
   ...ChatInputTypes.THREAD_CREATION,
   attachments: undefined,
+  submit: { ...ChatInputTypes.THREAD_CREATION.submit, useDisabledStylesOnSubmit: false, allowEmptyMessage: true },
   upsellLongMessages: undefined,
 };
 

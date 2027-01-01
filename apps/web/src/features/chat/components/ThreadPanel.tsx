@@ -30,7 +30,7 @@ export const ThreadPanel = ({ thread }: { thread: Channel }) => {
         </HeaderBar.Title>
       </HeaderBar>
 
-      <Conversation channel={thread} messageId={threadId === thread.id ? messageId : null} />
+      <Conversation channel={thread} messageId={threadId === thread.id ? messageId : null} isInPanel />
     </section>
   );
 };

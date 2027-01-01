@@ -8,15 +8,17 @@ interface ConversationProps {
 
   /** Scrolls to this message. */
   messageId: string | null;
+
+  isInPanel?: boolean;
 }
 
 /** The messages of a channel and its input. */
-export const Conversation = ({ channel, messageId }: ConversationProps) => (
+export const Conversation = ({ channel, messageId, isInPanel }: ConversationProps) => (
   <div className={styles.conversation} {...useFileDrop(channel)}>
     <div className={styles.messages}>
       <MessageList channelId={channel.id} messageId={messageId} />
     </div>
 
-    <Composer channelId={channel.id} />
+    <Composer channelId={channel.id} isInPanel={isInPanel} />
   </div>
 );

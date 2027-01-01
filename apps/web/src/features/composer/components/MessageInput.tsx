@@ -14,7 +14,7 @@ import { getContentWarning } from '@/features/composer/lib/contentWarnings';
 import { stopReply } from '@/features/composer/lib/composerStore';
 import { editLastMessage } from '@/features/composer/lib/editLastMessage';
 import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
-import { MESSAGE_INPUT } from '@/features/composer/lib/inputType';
+import { MESSAGE_INPUT, PANEL_INPUT } from '@/features/composer/lib/inputType';
 import { registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
@@ -34,13 +34,14 @@ const KEEP_TYPING = { shouldClear: false, shouldRefocus: true };
 
 interface MessageInputProps {
   channel: Channel;
+  isInPanel?: boolean;
   isDisabled: boolean;
 
   /** The user tried to send something while slow mode doesn't allow it. */
   onTooEarly: () => void;
 }
 
-export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputProps) => {
+export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: MessageInputProps) => {
   const { id } = channel;
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<ChannelTextAreaHandle>(null);
@@ -148,7 +149,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
       <ChannelTextArea
         ref={editorRef}
         className={styles.input}
-        type={MESSAGE_INPUT}
+        type={isInPanel ? PANEL_INPUT : MESSAGE_INPUT}
         guildId={channel.guild_id}
         channelId={id}
         value={draft}

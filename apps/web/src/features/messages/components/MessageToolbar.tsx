@@ -17,13 +17,16 @@ import {
   LinkIcon,
   PinIcon,
   RetryIcon,
+  ThreadIcon,
   TrashIcon,
+  useMessageActions,
   useMessageHoverBar,
 } from 'discord-mana';
 import { useContext } from 'react';
 import { startEditing } from '@/features/composer';
 import { openForward } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
+import { useMessageThread } from '@/features/messages/hooks/useMessageThread';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
 import { useShiftKey } from '@/features/messages/hooks/useShiftKey';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
@@ -35,6 +38,7 @@ import {
   toggleReaction,
   toReactionEmoji,
 } from '@/features/messages/lib/messageActions';
+import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { client } from '@/shared/lib/client';
 import { getChannelLink } from '@/shared/lib/routes';
 import { MessageMenu } from './MessageMenu';
@@ -50,11 +54,24 @@ export const UnsentToolbar = ({ message }: { message: Message }) => (
   </>
 );
 
+const CreateThreadButton = ({ message }: { message: Message }) => (
+  <HoverBarButton
+    label={intl.string(t.CREATE_THREAD)}
+    icon={ThreadIcon}
+    onClick={() => openNewThread(message.channel_id, message.id)}
+  />
+);
+
 /** What's only there while shift is held. */
 const ExtraButtons = ({ message }: { message: Message }) => {
   const { guildId, viewer, channelAbilities } = useMessageContext();
   const { id, channel_id: channelId, pinned } = message;
-  const { canPin, canReply, canEdit } = getAbilities(message, channelAbilities, viewer.userId);
+
+  const { canPin, canReply, canEdit, canForward, canStartThread } = getAbilities(
+    message,
+    channelAbilities,
+    viewer.userId,
+  );
 
   return (
     <>
@@ -80,6 +97,8 @@ const ExtraButtons = ({ message }: { message: Message }) => {
         />
       )}
 
+      {canStartThread && canForward && <CreateThreadButton message={message} />}
+
       {/* Otherwise there's only room for Edit. */}
       {canReply && canEdit && (
         <HoverBarButton
@@ -99,7 +118,10 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
   const { hasOpenPopout } = useMessageHoverBar();
   const isShiftPressed = useShiftKey();
   const quickReactions = useQuickReactions(QUICK_REACTIONS);
-  const { canReact, canReply, canEdit, canDelete, canForward } = getAbilities(message, channelAbilities, viewer.userId);
+  const thread = useMessageThread(message);
+  const { onOpenThread } = useMessageActions();
+  const abilities = getAbilities(message, channelAbilities, viewer.userId);
+  const { canReact, canReply, canEdit, canDelete, canForward, canStartThread } = abilities;
   const isExpanded = isShiftPressed && !keyboardModeEnabled && !hasOpenPopout;
 
   return (
@@ -131,6 +153,16 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
           label={intl.string(t.MESSAGE_ACTION_FORWARD)}
           icon={ArrowAngleRightUpIcon}
           onClick={() => void openForward(message)}
+        />
+      )}
+
+      {canStartThread && !canForward && <CreateThreadButton message={message} />}
+
+      {thread && (
+        <HoverBarButton
+          label={intl.string(t.VIEW_THREAD)}
+          icon={ThreadIcon}
+          onClick={(event) => onOpenThread?.(thread.id, event)}
         />
       )}
 

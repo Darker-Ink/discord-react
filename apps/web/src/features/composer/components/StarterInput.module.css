@@ -6,3 +6,8 @@
 .invalid {
   border: 1px solid var(--red-400);
 }
+
+/* As high as its text. */
+.field > div > div {
+  min-height: auto;
+}

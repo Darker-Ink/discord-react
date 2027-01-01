@@ -1,38 +1,52 @@
-import { getOverride, isChannelMuted, isThread, type Channel } from '@discord-react/core';
+import { getOverride, isChannelMuted, isThread, ThreadMemberFlags, type Channel } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { BellIcon, BellSlashIcon, HeaderBar, Menu, MenuGroup, Popout } from 'discord-mana';
 import { useRef } from 'react';
+import { useThreadItems, useThreadNotificationFlag } from '@/features/channel-list';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
-import { useIsPost } from '@/shared/hooks/useIsPost';
-import { client } from '@/shared/lib/client';
 import { renderChannelNotificationItems } from '@/shared/lib/renderChannelNotificationItems';
-import { renderMuteItem } from '@/shared/lib/renderMuteItem';
 
 interface NotificationsButtonProps {
   /** A server's channel or thread. */
   channel: Channel;
 }
 
-const NotificationsMenu = ({ channel, onClose }: NotificationsButtonProps & { onClose: () => void }) => {
-  const settings = useGuildSettings(channel.guild_id);
-  const isPost = useIsPost(channel);
+interface NotificationsMenuProps extends NotificationsButtonProps {
+  onClose: () => void;
+}
 
-  const items = isThread(channel)
-    ? renderMuteItem({
-        target: isPost ? 'post' : 'thread',
-        settings: channel.member && { muted: false, ...channel.member },
-        onChange: (muted, duration) => void client.threads.setMuted(channel.id, muted, duration),
-      })
-    : renderChannelNotificationItems(channel, getOverride(settings, channel.id));
+const ChannelMenu = ({ channel, onClose }: NotificationsMenuProps) => {
+  const settings = useGuildSettings(channel.guild_id);
 
   return (
     <Menu
       navId="channel-notifications"
-      aria-label={intl.string(isThread(channel) ? t.THREAD_ACTIONS_MENU_LABEL : t.CHANNEL_ACTIONS_MENU_LABEL)}
+      aria-label={intl.string(t.CHANNEL_ACTIONS_MENU_LABEL)}
       onClose={onClose}
       onSelect={onClose}
     >
-      <MenuGroup>{items}</MenuGroup>
+      <MenuGroup>{renderChannelNotificationItems(channel, getOverride(settings, channel.id))}</MenuGroup>
+    </Menu>
+  );
+};
+
+const ThreadMenu = ({ channel: thread, onClose }: NotificationsMenuProps) => {
+  const items = useThreadItems(thread);
+
+  return (
+    <Menu
+      navId="thread-notifications"
+      aria-label={intl.string(t.THREAD_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
+      <MenuGroup>
+        {items.join}
+        {items.mute}
+      </MenuGroup>
+
+      <MenuGroup>{items.notificationOptions}</MenuGroup>
+      <MenuGroup>{items.leave}</MenuGroup>
     </Menu>
   );
 };
@@ -40,11 +54,10 @@ const NotificationsMenu = ({ channel, onClose }: NotificationsButtonProps & { on
 export const NotificationsButton = ({ channel }: NotificationsButtonProps) => {
   const buttonRef = useRef<HTMLElement>(null);
   const isMuted = isChannelMuted(channel, useGuildSettings(channel.guild_id));
-
-  // Only threads that the user joined have settings.
-  if (isThread(channel) && !channel.member) {
-    return null;
-  }
+  const isSilentThread = useThreadNotificationFlag(channel) === ThreadMemberFlags.Nothing;
+  const isSilent = isThread(channel) ? isSilentThread : isMuted;
+  const NotificationsMenu = isThread(channel) ? ThreadMenu : ChannelMenu;
+  const label = intl.string(t.NOTIFICATION_SETTINGS);
 
   return (
     <Popout
@@ -58,10 +71,10 @@ export const NotificationsButton = ({ channel }: NotificationsButtonProps) => {
         <HeaderBar.Icon
           {...props}
           ref={buttonRef}
-          icon={isMuted ? BellSlashIcon : BellIcon}
+          icon={isSilent ? BellSlashIcon : BellIcon}
           selected={isShown}
-          tooltip={isShown ? null : intl.string(t.NOTIFICATION_SETTINGS)}
-          aria-label={intl.string(t.NOTIFICATION_SETTINGS)}
+          tooltip={isShown ? null : label}
+          aria-label={label}
           aria-haspopup="menu"
           aria-expanded={isShown}
         />

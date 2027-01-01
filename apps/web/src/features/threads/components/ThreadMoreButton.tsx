@@ -3,6 +3,7 @@ import { intl, t } from '@discord-react/intl';
 import { HeaderBar, MoreHorizontalIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { ThreadMenu } from '@/features/channel-list';
+import { ThreadPanelMenu } from './ThreadPanelMenu';
 
 interface ThreadMoreButtonProps {
   thread: Channel;
@@ -22,7 +23,11 @@ export const ThreadMoreButton = ({ thread, isInPanel = false }: ThreadMoreButton
       align="right"
       animation={Popout.Animation.NONE}
       autoInvert={false}
-      renderPopout={({ closePopout }) => <ThreadMenu thread={thread} isInPanel={isInPanel} onClose={closePopout} />}
+      renderPopout={({ closePopout }) => {
+        const ThreadActions = isInPanel ? ThreadPanelMenu : ThreadMenu;
+
+        return <ThreadActions thread={thread} onClose={closePopout} />;
+      }}
     >
       {(props, { isShown }) => (
         <HeaderBar.Icon
