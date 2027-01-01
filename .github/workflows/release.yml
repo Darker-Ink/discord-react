@@ -1,0 +1,58 @@
+# Puts a release of the desktop app online, for the apps that are installed.
+#
+# A workflow that builds the app calls this one afterwards, with `secrets: inherit`. Each system's files come as an
+# artifact that's named after it, like `win32-x64`. What's in them is at the top of `apps/worker/scripts/release.ts`.
+name: Release
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    # Not from other branches, and not in forks.
+    if: github.repository == 'Darker-Ink/inkcord' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    # Each one builds on the one before.
+    concurrency:
+      group: release
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Get what was built for each system
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*-*64'
+          path: release
+
+      - name: Build the web part
+        run: |
+          pnpm build
+          mv apps/web/dist release/web
+
+      - name: Sign and upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: node apps/worker/scripts/release.ts release --number "$GITHUB_RUN_NUMBER" --commit "$GITHUB_SHA"
