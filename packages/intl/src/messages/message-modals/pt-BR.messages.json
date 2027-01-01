@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Mensagem encaminhada!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Lembrete adicionado.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Definir lembrete personalizado",
+  "PIN_MESSAGE_TOO_MANY_BODY": "O Discord não pode fixar a mensagem. Talvez você tenha atingido o limite de {maxPins} fixações no canal #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "O Discord não pode fixar a mensagem. Talvez você tenha atingido o limite de {maxPins} fixações neste canal.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "O alfinete quebrou",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Essa mensagem será enviada a todos os servidores que seguem esse canal. Você poderá editar ou excluir essa mensagem posteriormente e ela será atualizada de acordo em cada servidor seguindo esse canal.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Essa mensagem será enviada para **{numGuildsFollowing, plural, one {# servidor} other {# servidores}}** seguindo este canal. Você poderá editar ou excluir essa mensagem posteriormente, e ela será atualizada de acordo em cada servidor seguindo esse canal.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Estatísticas de anúncios são encontradas nas [Análises do servidor](onClick).",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Você atingiu seu limite de 10 mensagens publicadas por hora. Adoramos seu entusiasmo, então tente novamente em {retryAfter, plural, one {# minuto} other {# minutos}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Eita, um pop-up.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Sentimos muito, mas tem algo de errado que não está certo.",
+  "TRY_AGAIN": "Tente novamente",
+  "UNPIN_MESSAGE_FAILED_BODY": "O Discord não conseguiu desafixar esta mensagem por algum motivo. Perdão pelo vacilo.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "A mensagem fixada está presa!"
+}

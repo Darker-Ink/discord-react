@@ -25,17 +25,16 @@
   padding-block: var(--space-4);
 }
 
-.text {
+.content > .text {
   display: -webkit-box;
   overflow: hidden;
   color: var(--text-subtle);
-  line-height: 1.375;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
-.withAttachments {
+.content > .withAttachments {
   color: var(--text-default);
   -webkit-line-clamp: 1;
 }

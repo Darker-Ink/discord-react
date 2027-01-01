@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Checkbox, Stack, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { Checkbox, Modal, Stack, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
 import { AttachmentPreview, type PreviewableAttachment } from './AttachmentPreview';
 
 /** A file that starts with this is a spoiler, whatever the checkbox says. */
@@ -22,7 +21,7 @@ interface EditAttachmentModalProps extends ModalRenderProps {
 
   canBeSpoiler?: boolean;
 
-  onSave: (details: AttachmentDetails) => unknown;
+  onSave: (details: AttachmentDetails) => void;
 }
 
 export const EditAttachmentModal = ({
@@ -39,13 +38,19 @@ export const EditAttachmentModal = ({
   const hasSpoilerName = filename.startsWith(SPOILER_PREFIX);
   const isMedia = attachment.type === 'image' || attachment.type === 'video';
 
+  const save = () => {
+    onSave({ filename, description, isSpoiler: isSpoiler || hasSpoilerName });
+    props.onClose();
+  };
+
   return (
-    <FormModal
+    <Modal
       {...props}
       title="Modify Attachment"
-      submitText="Save"
-      canSubmit={filename.trim() !== ''}
-      onSubmit={() => onSave({ filename: filename.trim(), description, isSpoiler: isSpoiler || hasSpoilerName })}
+      actions={[
+        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
+        { text: 'Save', variant: 'primary', onClick: save },
+      ]}
     >
       <Stack gap={24}>
         <Stack gap={16}>
@@ -53,17 +58,21 @@ export const EditAttachmentModal = ({
 
           <TextInput
             label="Filename"
-            autoFocus={canRename}
             disabled={!canRename}
             value={filename}
             onChange={setFilename}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                save();
+              }
+            }}
           />
 
           {isMedia && (
             <TextArea
               label="Description (Alt Text)"
               placeholder="Add a description"
-              autoFocus={!canRename}
               maxLength={MAX_DESCRIPTION_LENGTH}
               value={description}
               onChange={(value) => setDescription(value)}
@@ -80,6 +89,6 @@ export const EditAttachmentModal = ({
           />
         )}
       </Stack>
-    </FormModal>
+    </Modal>
   );
 };

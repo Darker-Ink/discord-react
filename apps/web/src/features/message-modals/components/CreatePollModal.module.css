@@ -1,7 +1,10 @@
-.answers {
+.fields {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+}
+
+.answers {
+  margin-block: 26px 18px;
 }
 
 .add {

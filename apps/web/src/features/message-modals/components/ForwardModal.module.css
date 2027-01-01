@@ -3,6 +3,8 @@
 }
 
 .comment {
+  --custom-channel-textarea-text-area-height: 38px;
+
   max-height: 88px;
   padding-inline-start: var(--space-16);
 }

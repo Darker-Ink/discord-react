@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { getMessageLimit } from '@discord-react/core';
 import {
   ChannelTextArea,
+  HiddenVisually,
+  ListNavigatorProvider,
   Modal,
   SearchBar,
   SendMessageIcon,
@@ -8,17 +11,18 @@ import {
   type APIMessage,
   type ModalRenderProps,
 } from 'discord-mana';
+import { useDraft } from '@/features/composer/hooks/useDraft';
+import { useDestinationList } from '@/features/message-modals/hooks/useDestinationList';
 import { useDestinations } from '@/features/message-modals/hooks/useDestinations';
-import { createDestinationList } from '@/features/message-modals/lib/createDestinationList';
 import {
   getDestinationId,
-  getDestinationName,
+  getDestinationLabel,
   getForwardProblem,
   hasSlowmode,
   type Destination,
 } from '@/features/message-modals/lib/destinations';
 import { forwardMessage, type ForwardSelection } from '@/features/message-modals/lib/forward';
-import type { ChannelSummary } from '@/shared/lib/channels';
+import { useChannel, useCurrentUser } from '@/shared/hooks/useEntities';
 import { DestinationRow } from './DestinationRow';
 import { ForwardPreview } from './ForwardPreview';
 import styles from './ForwardModal.module.css';
@@ -28,123 +32,145 @@ const MAX_DESTINATIONS = 5;
 export interface ForwardModalProps extends ModalRenderProps {
   message: APIMessage;
 
-  /** Where the message is. */
-  origin?: Pick<ChannelSummary, 'nsfw'>;
-
-  /** In the order to show them, like the most recent first. */
-  destinations: Destination[];
+  /** In the order to show them. Everywhere they can send a message when it's left out. */
+  destinations?: Destination[];
 
   initialSelected?: Destination[];
 
   /** Forwards only a part of the message. */
   selection?: ForwardSelection;
 
-  maxCommentLength?: number;
-
   /** Called when it goes to a single place, to go there. */
-  onNavigate?: (destination: Destination) => void;
+  onNavigate?: (channelId: string) => void;
 }
 
 export const ForwardModal = ({
   message,
-  origin,
   destinations,
-  initialSelected = [],
+  initialSelected,
   selection,
-  maxCommentLength = 2000,
   onNavigate,
   ...props
 }: ForwardModalProps) => {
-  const [comment, setComment] = useState('');
+  const namesId = useId();
+  const origin = useChannel(message.channel_id);
+  const maxLength = getMessageLimit(useCurrentUser());
+  const [comment, setComment] = useDraft(`forward:${message.channel_id}`);
+  const [isSending, setIsSending] = useState(false);
 
   const { searchProps, matches, selected, isSelected, isFull, toggle } = useDestinations({
     destinations,
     initial: initialSelected,
+    originId: message.channel_id,
     limit: MAX_DESTINATIONS,
-    canPick: (destination) => getForwardProblem(message, origin, destination) === undefined,
   });
 
-  const slowmodeNames = selected.filter(hasSlowmode).map(getDestinationName);
-  const canSend = selected.length > 0 && comment.length <= maxCommentLength;
+  const slowmodeNames = selected.filter(hasSlowmode).map(getDestinationLabel);
+  const canSend = selected.length > 0 && comment.length <= maxLength;
 
-  /** It goes on in the background. */
-  const send = () => {
-    void props.onClose();
-    void forwardMessage({ message, destinations: selected, selection, comment });
+  const send = async () => {
+    setIsSending(true);
+    setComment('');
 
-    if (selected.length === 1) {
-      onNavigate?.(selected[0]);
-    }
+    await forwardMessage({
+      message,
+      destinations: selected,
+      selection,
+      comment,
+
+      // The rest goes on in the background.
+      onReady: (channelIds) => {
+        void props.onClose();
+
+        if (channelIds.length === 1) {
+          onNavigate?.(channelIds[0]);
+        }
+      },
+    });
   };
 
-  const renderDestination = (destination: Destination) => {
-    const problem = getForwardProblem(message, origin, destination);
+  const { navigator, listProps } = useDestinationList({
+    destinations: matches,
+    emptyText: 'We searched far and wide. Unfortunately, no results were found.',
 
-    return (
-      <DestinationRow
-        key={getDestinationId(destination)}
-        destination={destination}
-        problem={problem}
-        isSelected={isSelected(destination)}
-        isDisabled={problem !== undefined || (isFull && !isSelected(destination))}
-        onToggle={() => toggle(destination)}
-      />
-    );
-  };
+    renderDestination: (destination) => {
+      const problem = getForwardProblem(message, origin, destination);
+
+      return (
+        <DestinationRow
+          key={getDestinationId(destination)}
+          destination={destination}
+          problem={problem}
+          isSelected={isSelected(destination)}
+          isDisabled={problem !== undefined || (isFull && !isSelected(destination))}
+          onToggle={() => toggle(destination)}
+        />
+      );
+    },
+  });
 
   return (
-    <Modal
-      {...props}
-      title="Forward To"
-      subtitle={isFull ? `Maximum ${MAX_DESTINATIONS} places at once.` : 'Select where you want to share this message.'}
-      input={<SearchBar {...searchProps} />}
-      listProps={createDestinationList({
-        destinations: matches,
-        emptyText: 'We searched far and wide. Unfortunately, no results were found.',
-        label: 'Places to forward to',
-        renderDestination,
-      })}
-      preview={
-        <>
-          <ForwardPreview message={message} selection={selection} />
+    <ListNavigatorProvider navigator={navigator}>
+      <Modal
+        {...props}
+        title="Forward To"
+        subtitle={
+          isFull ? `Maximum ${MAX_DESTINATIONS} places at once.` : 'Select where you want to share this message.'
+        }
+        input={
+          <>
+            <SearchBar {...searchProps} />
 
-          {slowmodeNames.length > 0 && comment && (
-            <Text className={styles.slowmode} variant="body-sm/normal" color="text-feedback-warning">
-              The message you added will not be sent to slowmode {slowmodeNames.length === 1 ? 'channel' : 'channels'}:{' '}
-              {slowmodeNames.join(', ')}.
-            </Text>
-          )}
-        </>
-      }
-      actionBarInputLayout="chat-input"
-      actionBarInput={
-        <ChannelTextArea
-          disableThemedBackground
-          type="FORWARD_MESSAGE_INPUT"
-          innerClassName={styles.comment}
-          placeholder="Add an optional message..."
-          maxCharacterCount={maxCommentLength}
-          value={comment}
-          onChange={setComment}
-          onSubmit={() => {
-            if (canSend) {
-              send();
-            }
+            {selected.length > 0 && (
+              <HiddenVisually id={namesId}>Send to {selected.map(getDestinationLabel).join(', ')}</HiddenVisually>
+            )}
+          </>
+        }
+        listProps={listProps}
+        preview={
+          <>
+            <ForwardPreview message={message} selection={selection} />
 
-            return { shouldClear: false };
-          }}
-        />
-      }
-      actions={[
-        {
-          text: selected.length > 1 ? `Send (${selected.length})` : 'Send',
-          variant: 'primary',
-          icon: SendMessageIcon,
-          iconPosition: 'end',
-          disabled: !canSend,
-          onClick: send,
-        },
-      ]}
-    />
+            {slowmodeNames.length > 0 && comment && (
+              <Text className={styles.slowmode} variant="body-sm/normal" color="text-feedback-warning">
+                The message you added will not be sent to slowmode {slowmodeNames.length === 1 ? 'channel' : 'channels'}
+                : {slowmodeNames.join(', ')}.
+              </Text>
+            )}
+          </>
+        }
+        actionBarInputLayout="chat-input"
+        actionBarInput={
+          <ChannelTextArea
+            disableThemedBackground
+            type="FORWARD_MESSAGE_INPUT"
+            innerClassName={styles.comment}
+            placeholder="Add an optional message..."
+            maxCharacterCount={maxLength}
+            value={comment}
+            onChange={setComment}
+            onSubmit={() => {
+              if (canSend && !isSending) {
+                void send();
+              }
+
+              return { shouldClear: false, shouldRefocus: true };
+            }}
+          />
+        }
+        actions={[
+          {
+            text: selected.length > 1 ? `Send (${selected.length})` : 'Send',
+            'aria-describedby': selected.length > 0 ? namesId : undefined,
+            variant: 'primary',
+            icon: SendMessageIcon,
+            iconPosition: 'end',
+            disabled: !canSend,
+            loading: isSending,
+            onClick: send,
+          },
+        ]}
+      />
+    </ListNavigatorProvider>
   );
 };

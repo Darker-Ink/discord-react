@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Viesti välitetty!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Muistutus lisätty.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Aseta mukautettu muistutus",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord ei voi kiinnittää tätä viestiä. Kanavalle #{channelName} määritetty kiinnitettyjen viestien enimmäismäärä ({maxPins} kpl) on ehkä täyttynyt.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord ei pysty kiinnittämään tätä viestiä. Tälle kanavalle määritetty kiinnitettyjen viestien enimmäismäärä ({maxPins} kpl) on ehkä täyttynyt.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Kiinnittäminen ei toimi",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Tämä viesti lähetetään kaikille tätä kanavaa seuraaville palvelimille. Voit muokata viestiä myöhemmin tai poistaa sen. Viesti päivittyy vastaavasti kaikille seuraaville palvelimille.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Tämä viesti lähetetään **{numGuildsFollowing, plural, one {# palvelimelle, joka seuraa} other {# palvelimelle, jotka seuraavat}}** tätä kanavaa. Voit muokata viestiä myöhemmin tai poistaa sen. Viesti päivittyy vastaavasti kaikille seuraaville palvelimille.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Tiedotetilastot ovat [palvelinanalyysissa.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "10 julkaistun viestin raja tunnissa on täyttynyt. Intosi on kuitenkin ihailtavaa, joten yritä uudelleen {retryAfter, number} minuutin kuluttua.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Oho, ponnahdusruutu.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Jokin meni valitettavasti vikaan.",
+  "TRY_AGAIN": "Yritä uudelleen",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord ei onnistunut poistamaan viestin kiinnitystä jostain syystä. Pahoittelut tästä.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Kiinnitys on jumissa!"
+}

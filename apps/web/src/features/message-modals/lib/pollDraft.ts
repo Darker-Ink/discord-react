@@ -44,7 +44,7 @@ export const createPollDraft = (initial: Partial<PollDraft> = {}): PollDraft => 
 
 const hasText = ({ text }: AnswerDraft) => text.trim() !== '';
 
-export const isPollEmpty = ({ question, answers }: PollDraft) => question.trim() === '' && !answers.some(hasText);
+export const isPollEmpty = ({ question, answers }: PollDraft) => question === '' && !answers.some(hasText);
 
 export interface PollErrors {
   question?: string;

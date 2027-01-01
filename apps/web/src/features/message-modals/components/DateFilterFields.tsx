@@ -1,23 +1,6 @@
-import {
-  Button,
-  DatePicker,
-  IconButton,
-  PlusMediumIcon,
-  Select,
-  Stack,
-  Text,
-  toDateValue,
-  TrashIcon,
-  withDateValue,
-} from 'discord-mana';
+import { Button, Clickable, DateInput, PlusMediumIcon, Select, Stack, Text, toMoment, TrashIcon } from 'discord-mana';
 import { DATE_RELATION_OPTIONS } from '@/features/message-modals/lib/searchFilterOptions';
-import {
-  createDateFilter,
-  FIRST_DATE,
-  MAX_DATES,
-  type DateFilter,
-  type DateRelation,
-} from '@/features/message-modals/lib/searchFilters';
+import { FIRST_DATE, MAX_DATES, type DateFilter, type DateRelation } from '@/features/message-modals/lib/searchFilters';
 import styles from './DateFilterFields.module.css';
 
 interface DateFilterRowProps {
@@ -42,26 +25,28 @@ const DateFilterRow = ({ filter, number, onChange, onRemove }: DateFilterRowProp
       onSelectionChange={(relation) => onChange({ relation: relation as DateRelation })}
     />
 
-    <DatePicker
-      fullWidth
+    <DateInput
       hideLabel
       label="Date"
-      minValue={toDateValue(FIRST_DATE)}
-      maxValue={toDateValue(new Date())}
-      value={filter.date && toDateValue(filter.date)}
-      onChange={(day) => onChange({ date: day && withDateValue(new Date(), day) })}
+      minDate={toMoment(FIRST_DATE)}
+      maxDate={toMoment(new Date())}
+      value={toMoment(filter.date)}
+      onChange={(day) => onChange({ date: day.toDate() })}
     />
 
-    <IconButton variant="icon-only" icon={TrashIcon} aria-label={`Remove date filter ${number}`} onClick={onRemove} />
+    <Clickable className={styles.remove} aria-label={`Remove date filter ${number}`} onClick={onRemove}>
+      <TrashIcon size="md" color="currentColor" />
+    </Clickable>
   </div>
 );
 
 interface DateFilterFieldsProps {
   dates: DateFilter[];
   onChange: (dates: DateFilter[]) => void;
+  onAdd: () => void;
 }
 
-export const DateFilterFields = ({ dates, onChange }: DateFilterFieldsProps) => (
+export const DateFilterFields = ({ dates, onChange, onAdd }: DateFilterFieldsProps) => (
   <div>
     <div className={styles.label}>
       <Text variant="body-md/medium" color="text-strong">
@@ -85,13 +70,7 @@ export const DateFilterFields = ({ dates, onChange }: DateFilterFieldsProps) => 
       ))}
 
       {dates.length < MAX_DATES && (
-        <Button
-          fullWidth
-          variant="secondary"
-          icon={PlusMediumIcon}
-          text="Add date"
-          onClick={() => onChange([...dates, createDateFilter()])}
-        />
+        <Button fullWidth variant="secondary" icon={PlusMediumIcon} text="Add date" onClick={onAdd} />
       )}
     </Stack>
   </div>

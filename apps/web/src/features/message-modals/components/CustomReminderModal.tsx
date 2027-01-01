@@ -1,34 +1,30 @@
 import { useState } from 'react';
-import { showToast, type ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
-import { createReminder } from '@/features/message-modals/lib/actions';
-import { getSuggestedSchedule } from '@/features/message-modals/lib/schedule';
+import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
+import { addReminder } from '@/features/message-modals/lib/reminders';
 import { DateTimeFields } from '@/shared/components/DateTimeFields';
 import type { MessageReference } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 
 interface CustomReminderModalProps extends ModalRenderProps {
   message: MessageReference;
+
+  /** Opens the inbox on the reminders, for when there are too many. */
+  onManage?: () => void;
 }
 
-export const CustomReminderModal = ({ message, ...props }: CustomReminderModalProps) => {
-  const [date, setDate] = useState(getSuggestedSchedule);
+export const CustomReminderModal = ({ message, onManage, ...props }: CustomReminderModalProps) => {
   const [openedAt] = useState(() => new Date());
-
-  const isPast = date <= openedAt;
-
-  const save = async () => {
-    await createReminder(message, date);
-    showToast({ text: 'Reminder added.', variant: 'success' });
-  };
+  const [date, setDate] = useState(openedAt);
 
   return (
-    <FormModal {...props} title="Set Custom Reminder" submitText="Save" canSubmit={!isPast} onSubmit={save}>
-      <DateTimeFields
-        value={date}
-        onChange={setDate}
-        minDate={openedAt}
-        error={isPast ? 'Pick a time in the future' : undefined}
-      />
-    </FormModal>
+    <ConfirmModal
+      {...props}
+      title={intl.string(t.MESSAGE_REMINDERS_SET_CUSTOM)}
+      confirmText={intl.string(t.SAVE)}
+      variant="primary"
+      onConfirm={() => void addReminder(message, date, onManage)}
+    >
+      <DateTimeFields value={date} onChange={setDate} minDate={openedAt} gap={8} />
+    </ConfirmModal>
   );
 };

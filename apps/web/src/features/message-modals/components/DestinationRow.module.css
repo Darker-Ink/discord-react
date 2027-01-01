@@ -1,7 +1,7 @@
 .row {
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  justify-content: space-between;
   min-height: 48px;
   margin-inline: calc(-1 * var(--space-8));
   padding-inline: var(--space-8);
@@ -17,6 +17,22 @@
   cursor: not-allowed;
 }
 
+.icon {
+  display: flex;
+}
+
 .disabled .icon {
   opacity: 0.5;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  overflow: hidden;
+}
+
+.checkbox {
+  flex: 0;
+  margin-inline-start: var(--space-16);
 }

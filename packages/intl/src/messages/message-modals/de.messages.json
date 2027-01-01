@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Nachricht weitergeleitet!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Erinnerung hinzugefügt.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Benutzerdefinierte Erinnerung einrichten",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord kann deine Nachricht nicht anpinnen. Sieht so aus, als ob du das Limit von {maxPins} im Kanal #{channelName} erreicht hast.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord kann deine Nachricht nicht anpinnen. Sieht so aus, als ob du das Limit von {maxPins} für diesen Kanal erreicht hast.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Der Pin ist kaputt",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Diese Nachricht wird an alle Server, die diesem Kanal folgen, geschickt. Du kannst sie später noch bearbeiten oder löschen. Sie wird dann auf den Servern entsprechend aktualisiert.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Diese Nachricht wird an **{numGuildsFollowing, number} Server**, die diesem Kanal folgen, gesendet. Du kannst sie später bearbeiten oder löschen. Sie wird dann auf den Servern entsprechend aktualisiert.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Ankündigungsstatistiken findest du bei den [Server-Einblicken.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Du hast dein Limit von 10 veröffentlichten Nachrichten pro Stunde erreicht. Aber wir lieben deinen Enthusiasmus, also versuch es bitte in {retryAfter, plural, one {# Minute} other {# Minuten}} erneut.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Oh-oh, ein Popup-Fenster.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Sorry, da ist etwas schiefgelaufen.",
+  "TRY_AGAIN": "Erneut versuchen",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord hat Probleme, deine Nachricht wieder zu lösen. Tut uns leid.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Der Pin steckt fest!"
+}

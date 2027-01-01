@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "消息已转发！",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "提醒已添加。",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "设置自定义提醒",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord 无法标注该消息。您也许已超过了#{channelName}频道 {maxPins} 个标注信息的上限。",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord 无法标注该消息。您也许已超过了此频道 {maxPins} 个标注信息的上限。",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "标注功能坏了",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "该消息会发送至所有关注此频道的服务器中。您可以在晚些时候编辑或删除此消息，随后每个关注的服务器中都会进行相应的更新。",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "该消息会发送至所有关注此频道的**{numGuildsFollowing, number}个服务器**中。您可以在晚些时候编辑或删除此消息，随后每个关注的服务器中都会进行相应的更新。",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "公告统计数据查找处：[服务器分析。](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "您已达到每小时发布10条消息的上限。但我们喜欢您的热情，请在{retryAfter, number}分钟后再试一次。",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "啊哦，弹出对话框啦。",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "对不起，哪里出错了。",
+  "TRY_AGAIN": "重试",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord无法移除该消息标注，抱歉。",
+  "UNPIN_MESSAGE_FAILED_TITLE": "标注功能出问题了！"
+}

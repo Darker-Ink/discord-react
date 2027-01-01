@@ -1,15 +1,14 @@
 import { useMemo, useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import {
+  Modal,
   SearchableSelect,
   Select,
-  Stack,
   TextButton,
   type ListboxOption,
   type ModalRenderProps,
   type SearchableSelectProps,
 } from 'discord-mana';
-import { FormModal } from '@/features/modals';
 import {
   AUTHOR_TYPE_OPTIONS,
   createPersonOption,
@@ -18,15 +17,19 @@ import {
 } from '@/features/message-modals/lib/searchFilterOptions';
 import {
   areFiltersEqual,
-  cleanFilters,
   countFilters,
+  createDateFilter,
+  isSearchTooLong,
   NO_FILTERS,
   type SearchFilters,
 } from '@/features/message-modals/lib/searchFilters';
+import { sendModals } from '@/features/message-modals/lib/sendModals';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import type { Person } from '@/shared/lib/names';
 import { DateFilterFields } from './DateFilterFields';
+import styles from './SearchFiltersModal.module.css';
 
 interface MultiSelectProps<Value> extends Pick<SearchableSelectProps, 'label' | 'description' | 'placeholder'> {
   options: (ListboxOption & { value: Value })[];
@@ -69,24 +72,46 @@ export const SearchFiltersModal = ({
 }: SearchFiltersModalProps) => {
   const [filters, setFilters] = useState(applied);
   const count = countFilters(filters);
+  const currentUser = useCurrentUser();
 
   const peopleOptions = useMemo(() => people.map(createPersonOption), [people]);
-  const personExample = `ex. ${people[0]?.username ?? 'Wumpus'}`;
+  const personExample = `ex. ${currentUser?.username ?? 'Wumpus'}`;
 
-  const exampleChannel = channels.find(({ type }) => type !== ChannelType.GuildCategory);
+  // Without the category, which says nothing about where to search.
+  const searchableChannels = useMemo(
+    () => channels.filter(({ type }) => type !== ChannelType.GuildCategory),
+    [channels],
+  );
+
+  const getName = (id: string) => {
+    return people.find((user) => user.id === id)?.username ?? channels.find((channel) => channel.id === id)?.name ?? id;
+  };
 
   const change =
     <Key extends keyof SearchFilters>(key: Key) =>
-    (value: SearchFilters[Key]) =>
-      setFilters((current) => ({ ...current, [key]: value }));
+    (value: SearchFilters[Key]) => {
+      const next = { ...filters, [key]: value };
+
+      if (countFilters(next) > count && isSearchTooLong(next, getName)) {
+        void sendModals.searchTooLong.open();
+      } else {
+        setFilters(next);
+      }
+    };
+
+  const apply = () => {
+    onApply(filters);
+    props.onClose();
+  };
 
   return (
-    <FormModal
+    <Modal
       {...props}
       title="Filters"
-      submitText="Apply Filters"
-      canSubmit={!areFiltersEqual(filters, applied)}
-      onSubmit={() => onApply(cleanFilters(filters))}
+      actions={[
+        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
+        { text: 'Apply Filters', variant: 'primary', disabled: areFiltersEqual(filters, applied), onClick: apply },
+      ]}
       actionBarInput={
         <TextButton
           text={count > 0 ? `Clear Filters (${count})` : 'Clear Filters'}
@@ -95,7 +120,7 @@ export const SearchFiltersModal = ({
         />
       }
     >
-      <Stack gap={20}>
+      <div className={styles.filters}>
         <MultiSelect
           label="From"
           description="Sent by any of the selected users"
@@ -105,15 +130,15 @@ export const SearchFiltersModal = ({
           onChange={change('from')}
         />
 
-        {channels.length > 0 && (
+        {searchableChannels.length > 0 && (
           <ChannelPicker
             multiple
             wrapTags
             closeOnSelect={false}
             label="In"
             description={`Sent in any of the selected ${isDms ? 'DMs' : 'channels'}`}
-            placeholder={`ex. ${exampleChannel?.name ?? 'general'}`}
-            channels={channels}
+            placeholder={`ex. ${searchableChannels[0]?.name ?? 'general'}`}
+            channels={searchableChannels}
             value={filters.in}
             onChange={change('in')}
           />
@@ -137,7 +162,11 @@ export const SearchFiltersModal = ({
           onChange={change('mentions')}
         />
 
-        <DateFilterFields dates={filters.dates} onChange={change('dates')} />
+        <DateFilterFields
+          dates={filters.dates}
+          onChange={change('dates')}
+          onAdd={() => change('dates')([...filters.dates, createDateFilter()])}
+        />
 
         <MultiSelect
           label="Author Type"
@@ -159,7 +188,7 @@ export const SearchFiltersModal = ({
           value={filters.pinned}
           onSelectionChange={(pinned) => change('pinned')((pinned as boolean | undefined) ?? null)}
         />
-      </Stack>
-    </FormModal>
+      </div>
+    </Modal>
   );
 };

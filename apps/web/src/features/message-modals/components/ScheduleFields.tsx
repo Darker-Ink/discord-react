@@ -1,5 +1,6 @@
 import { DateTimeFields } from '@/shared/components/DateTimeFields';
 import { getEarliestSchedule, getLatestSchedule, getScheduleError } from '@/features/message-modals/lib/schedule';
+import styles from './MessageScheduleFields.module.css';
 
 interface ScheduleFieldsProps {
   value: Date;
@@ -10,11 +11,13 @@ interface ScheduleFieldsProps {
 }
 
 export const ScheduleFields = ({ value, onChange, scheduledMessageId }: ScheduleFieldsProps) => (
-  <DateTimeFields
-    value={value}
-    onChange={onChange}
-    minDate={getEarliestSchedule()}
-    maxDate={getLatestSchedule(scheduledMessageId)}
-    error={getScheduleError(value, scheduledMessageId)}
-  />
+  <div className={styles.fields}>
+    <DateTimeFields
+      value={value}
+      onChange={onChange}
+      minDate={getEarliestSchedule()}
+      maxDate={getLatestSchedule(scheduledMessageId)}
+      error={getScheduleError(value, scheduledMessageId)}
+    />
+  </div>
 );

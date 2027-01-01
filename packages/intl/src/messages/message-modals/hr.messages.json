@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Poruka je proslijeđena!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Podsjetnik je dodan.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Postavi prilagođeni podsjetnik",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord ne može prikvačiti tu poruku. Možda si dosegao/la limit od {maxPins} prikvačenih poruka u kanalu #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord ne može prikvačiti tu poruku. Možda si dosegao/la limit od {maxPins} prikvačenih poruka u ovom kanalu.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Pribadača se slomila",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Ova će poruka biti poslana svim serverima koji prate ovaj kanal. Kasnije možeš urediti ili izbrisati ovu poruku i ona će se ažurirati na svakom serveru koji prati.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Ova će poruka biti poslana na **{numGuildsFollowing, plural, one {# server koji prati ovaj kanal} other {# servera koji prate ovaj kanal}}**. Kasnije možete urediti ili izbrisati ovu poruku i ona će se ažurirati na svakom sljedećem serveru.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Statistike objava i najava možeš naći u izborniku [Razrada servera.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Čini se da te ograničava pravilo da se objavljuje najviše deset poruka na sat. Ali sviđa nam se taj entuzijazam pa te molimo da pokušaj opet za {retryAfter, plural, one {# minutu} few {# minte} other {# minuta}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Opa, vidi pa to je pop-up box.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Sorry, ali nešto je pošlo krivo.",
+  "TRY_AGAIN": "Pokušaj ponovno",
+  "UNPIN_MESSAGE_FAILED_BODY": "Iz nekog čudnog razloga, Discord nije uspio otkvačiti tu poruku. Žao nam je zbog toga.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Pribadača se zaglavila!"
+}

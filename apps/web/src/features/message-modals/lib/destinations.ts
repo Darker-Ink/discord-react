@@ -1,6 +1,7 @@
 import { PermissionFlagsBits, type APIGuild } from 'discord-api-types/v10';
 import { MessageFlags, type APIMessage, type APIMessageSnapshot, type StatusType } from 'discord-mana';
-import type { ChannelSummary } from '@/shared/lib/channels';
+import { getChannelLabel, isThread, type ChannelSummary } from '@/shared/lib/channels';
+import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, getDisplayNames, getUserTag, type Person } from '@/shared/lib/names';
 
 export interface UserDestination {
@@ -14,19 +15,17 @@ export interface UserDestination {
 
 export interface GroupDestination {
   type: 'group';
-  channel: { id: string; name?: string | null; icon?: string | null };
+  channel: Pick<ChannelSummary, 'id' | 'name'> & { icon?: string | null };
   recipients: Person[];
 }
 
 export interface ChannelDestination {
   type: 'channel';
-  channel: ChannelSummary & { rate_limit_per_user?: number };
+  channel: ChannelSummary & { rate_limit_per_user?: number; last_message_id?: string | null };
   guild?: Pick<APIGuild, 'id' | 'name' | 'icon'>;
 
   /** For threads and forum posts. */
   parent?: ChannelSummary;
-
-  lastMessageAt?: Date;
 
   /** What they can do in it. Nothing is checked without this. */
   permissions?: bigint;
@@ -36,6 +35,25 @@ export type Destination = UserDestination | GroupDestination | ChannelDestinatio
 
 export const getDestinationId = (destination: Destination) => {
   return destination.type === 'user' ? destination.user.id : destination.channel.id;
+};
+
+/** Its name in a sentence, with a # for text channels. */
+export const getDestinationLabel = (destination: Destination) => {
+  const { type } = destination;
+
+  return type === 'channel' && !isThread(destination.channel.type)
+    ? getChannelLabel(destination.channel)
+    : getDestinationName(destination);
+};
+
+const MAX_PEOPLE = 3;
+
+/** "Nelly, Phibi, Cap, and 2 others" */
+const describePeople = (people: Person[]) => {
+  const names = getDisplayNames(people.slice(0, MAX_PEOPLE));
+  const others = people.length - MAX_PEOPLE;
+
+  return others > 0 ? `${names}, and ${pluralize(others, 'other')}` : names;
 };
 
 export const getDestinationName = (destination: Destination) => {
@@ -48,6 +66,20 @@ export const getDestinationName = (destination: Destination) => {
 
     case 'channel':
       return destination.channel.name ?? '';
+  }
+};
+
+/** What's under its name. */
+export const getDestinationPlace = (destination: Destination) => {
+  switch (destination.type) {
+    case 'user':
+      return getUserTag(destination.user);
+
+    case 'group':
+      return destination.channel.name ? describePeople(destination.recipients) : undefined;
+
+    case 'channel':
+      return (destination.parent ?? destination.guild)?.name ?? undefined;
   }
 };
 

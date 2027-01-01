@@ -19,7 +19,6 @@ import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { messageModals } from '@/features/message-modals';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { getScheduleLabels } from '@/features/composer/lib/getScheduleLabels';
-import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { addUploads } from '@/features/composer/lib/uploads';
 
@@ -42,12 +41,11 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
   const buttonRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { can } = usePermissions(channel.id);
-  const emojiPicker = useEmojiPicker(channel);
   const canCreateThreads = useCanCreateThreads(channel);
   const canUpload = useCanUpload(channel);
   const canSendPolls = !isDisabled && can(Permissions.SendPolls);
 
-  const createPoll = () => void messageModals.createPoll.open({ channelId: channel.id, emojiPicker });
+  const createPoll = () => void messageModals.createPoll.open({ channel });
 
   return (
     <>

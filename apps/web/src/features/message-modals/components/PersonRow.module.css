@@ -2,18 +2,38 @@
   display: flex;
   align-items: center;
   height: 52px;
+  margin-inline: var(--row-start, 0) var(--row-end, 0);
 }
 
 .person {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 10px;
   min-width: 0;
+  cursor: pointer;
 }
 
 .names {
   min-width: 0;
+  margin-inline: 10px;
+}
+
+.name,
+.username {
+  display: flex;
+}
+
+.name > *,
+.username > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.username {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 14px;
 }
 
 .action {
@@ -23,4 +43,18 @@
 .row:hover .action,
 .action:focus-within {
   opacity: 1;
+}
+
+.voter .person {
+  height: 100%;
+}
+
+.voter .names {
+  margin-inline: var(--space-8) 0;
+}
+
+.voter .username {
+  color: var(--text-default);
+  font-weight: var(--font-weight-medium);
+  opacity: 0.6;
 }

@@ -1,12 +1,14 @@
-import { ReactionType, type APIReactionEmoji, type MessageReaction } from 'discord-mana';
+import { convertSurrogateToName, ReactionType, type APIReactionEmoji, type MessageReaction } from 'discord-mana';
 
-export const getReactionKey = ({ emoji, type }: Pick<MessageReaction, 'emoji' | 'type'>) => {
-  return `${type}:${emoji.id ?? emoji.name}`;
-};
+/** One pill under a message: super reactions and normal ones with the same emoji are apart. */
+export type ReactionReference = Pick<MessageReaction, 'emoji' | 'type'>;
+
+export const getReactionKey = ({ emoji, type }: ReactionReference) => `${type}:${emoji.id ?? emoji.name}`;
 
 export const getReactionCount = ({ type, count, burstCount }: MessageReaction) => {
   return type === ReactionType.BURST ? burstCount : count;
 };
 
-/** `:name:` for custom emoji, and the emoji itself for the others. */
-export const getEmojiLabel = ({ id, name }: APIReactionEmoji) => (id ? `:${name}:` : (name ?? ''));
+export const getEmojiLabel = ({ id, name }: APIReactionEmoji) => {
+  return id ? `:${name}:` : convertSurrogateToName(name ?? '');
+};

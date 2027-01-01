@@ -8,10 +8,24 @@
   border-radius: var(--radius-sm);
 }
 
+.acronym {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-strong);
+  color: var(--text-default);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2em;
+  white-space: nowrap;
+}
+
 /* In front of the server's icon, at the bottom right. */
 .type {
   position: absolute;
-  inset-block-end: 3px;
+  inset-block-end: 0;
   inset-inline-end: 0;
   padding: var(--space-4);
   border-radius: var(--radius-round);

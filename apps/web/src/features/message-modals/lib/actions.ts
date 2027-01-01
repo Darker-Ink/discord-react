@@ -18,7 +18,7 @@ export const createReminder = ({ channel_id, id }: MessageReference, dueAt: Date
 export const sendPoll = async (channelId: string, poll: PollRequest, scheduledFor?: Date) => {
   if (scheduledFor) {
     await request('POST', Routes.me.scheduledMessages, {
-      body: { poll, channel_id: channelId, scheduled_timestamp: scheduledFor.toISOString() },
+      body: { content: '', flags: 0, poll, channel_id: channelId, scheduled_timestamp: scheduledFor.toISOString() },
     });
 
     return;

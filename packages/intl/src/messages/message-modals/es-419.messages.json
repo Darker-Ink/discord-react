@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "¡Mensaje reenviado!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Recordatorio añadido.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Establecer recordatorio personalizado",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord no puede fijar ese mensaje. Es posible que hayas alcanzado el límite de {maxPins} mensajes fijados en el canal #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord no puede fijar ese mensaje. Es posible que hayas alcanzado el límite de {maxPins} mensajes fijados en este canal.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "El pin se rompió",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Este mensaje se enviará a todos los servidores que siguen este canal. Puedes editar o eliminar este mensaje más tarde, y se actualizará de manera correspondiente en cada servidor.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Este mensaje se enviará a **{numGuildsFollowing, plural, one {# servidor que sigue este canal} other {# servidores que siguen este canal}}**. Puedes editar o borrar este mensaje más adelante, y se actualizará de manera correspondiente en cada servidor.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Puedes encontrar las estadísticas de los anuncios en [Información del servidor.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Has alcanzado tu límite de 10 mensajes publicados por hora. Pero nos encanta tu entusiasmo, así que inténtalo de nuevo en {retryAfter, plural, one {# minuto} other {# minutos}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Oh, una ventana emergente.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Lo sentimos, algo salió mal.",
+  "TRY_AGAIN": "Intenta de nuevo",
+  "UNPIN_MESSAGE_FAILED_BODY": "Por alguna razón, Discord no pudo retirar el mensaje. Lo siento.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "¡El pin está atascado!"
+}

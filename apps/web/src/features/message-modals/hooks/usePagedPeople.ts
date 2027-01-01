@@ -42,7 +42,8 @@ export const usePagedPeople = (load: LoadPeople) => {
     void loadFirst();
   }, []);
 
+  const add = (user: APIUser) => setPeople((loaded) => [...loaded, user]);
   const remove = (userId: string) => setPeople((loaded) => loaded.filter(({ id }) => id !== userId));
 
-  return { people, hasMore, loadMore, remove };
+  return { people, hasMore, loadMore, add, remove };
 };

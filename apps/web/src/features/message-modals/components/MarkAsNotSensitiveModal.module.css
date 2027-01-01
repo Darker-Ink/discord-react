@@ -1,5 +1,5 @@
 .preview {
-  margin-bottom: var(--space-16);
+  margin-block: var(--space-12) var(--space-16);
   padding: var(--space-16);
   border-radius: var(--radius-xs);
   background-color: var(--background-base-lower);

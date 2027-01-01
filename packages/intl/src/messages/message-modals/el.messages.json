@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Το μήνυμα προωθήθηκε!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Η υπενθύμιση προστέθηκε.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Ορισμός προσαρμοσμένης υπενθύμισης",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Το Discord δεν μπορεί να καρφιτσώσει το μήνυμα αυτό. Μπορεί να έχεις φτάσει το όριο των {maxPins} καρφιτσών στο κανάλι #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Το Discord δεν μπορεί να καρφιτσώσει το μήνυμα αυτό. Μπορεί να έχεις φτάσει το όριο των {maxPins} καρφιτσών σε αυτό το κανάλι.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Η καρφίτσα έσπασε",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Αυτό το μήνυμα θα σταλεί σε όλους τους διακομιστές που ακολουθούν αυτό το κανάλι. Μπορείτε να επεξεργαστείτε ή να διαγράψετε αυτό το μήνυμα αργότερα, και θα ενημερωθεί αντίστοιχα ο κάθε διακομιστής που ακολουθεί.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Αυτό το μήνυμα θα σταλεί σε **{numGuildsFollowing, plural, one {# διακομιστή} other {# διακομιστές}}** που ακολουθούν αυτό το κανάλι. Μπορείς να επεξεργαστείς ή να διαγράψεις αυτό το μήνυμα αργότερα, και θα ενημερωθεί αντίστοιχα ο κάθε διακομιστής που ακολουθεί.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Μπορείς να βρεις τα στατιστικά στοιχεία ανακοίνωσης στο [Server Insights.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Έχεις φτάσει το όριο των 10 δημοσιευμένων μηνυμάτων ανά ώρα. Μας αρέσει, όμως, ο ενθουσιασμός σου, γι' αυτό προσπαθήστε ξανά σε {retryAfter, plural, one {# λεπτό} other {# λεπτά}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Ωχ, ένα αναδυόμενο παράθυρο.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Συγγνώμη, κάτι πήγε στραβά.",
+  "TRY_AGAIN": "Προσπάθησε ξανά",
+  "UNPIN_MESSAGE_FAILED_BODY": "Το Discord δεν μπόρεσε να ξεκαρφιτσώσει το μήνυμα αυτό για κάποιον λόγο. Συγγνώμη ρε φίλε.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Η καρφίτσα κόλλησε!"
+}

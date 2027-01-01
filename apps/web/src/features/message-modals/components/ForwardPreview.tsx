@@ -4,8 +4,9 @@ import {
   CirclePlayIcon,
   ImageIcon,
   ImagesIcon,
-  Text,
+  markupStyles,
   renderMessageMarkdown,
+  Text,
   tokens,
   type APIMessage,
 } from 'discord-mana';
@@ -29,7 +30,7 @@ export const ForwardPreview = ({ message, selection }: ForwardPreviewProps) => {
     <div className={styles.preview} inert>
       <div className={styles.content}>
         {text && (
-          <div className={clsx(styles.text, { [styles.withAttachments]: attachmentCount > 0 })}>
+          <div className={clsx(markupStyles.markup, styles.text, { [styles.withAttachments]: attachmentCount > 0 })}>
             {renderMessageMarkdown(text, { kind: 'content', messageId: message.id, channelId: message.channel_id })}
           </div>
         )}

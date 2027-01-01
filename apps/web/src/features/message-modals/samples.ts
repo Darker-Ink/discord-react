@@ -1,15 +1,21 @@
-import { ComponentType, ReactionType } from 'discord-mana';
+import type { Message } from '@discord-react/core';
+import { RESTJSONErrorCodes } from 'discord-api-types/v10';
+import { ComponentType, getDefaultAvatarURL, ReactionType, type APIMessage } from 'discord-mana';
+import { setDraft } from '@/features/composer/lib/drafts';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
-import { getReactionCount } from './lib/reactions';
+import { client } from '@/shared/lib/client';
 import { messageModals } from './modals';
 import {
   imageMessage,
-  loadSamplePeople,
+  longMessage,
+  ownMessage,
   pollMessage,
   publishedMessage,
   reactedMessage,
+  sampleAppModal,
   sampleDestinations,
   sampleImages,
+  samplePeople,
 } from './sampleMessages';
 
 const HOUR = 3_600_000;
@@ -19,6 +25,26 @@ const log =
   (...args: unknown[]) =>
     console.info(name, ...args);
 
+/** Puts it in the client's stores, like when its channel is open. */
+const loadMessage = (message: APIMessage) => {
+  client.dispatch('MESSAGES_LOADED', {
+    channelId: message.channel_id,
+    messages: [message as Message],
+    position: 'latest',
+    hasMoreBefore: false,
+    hasMoreAfter: false,
+  });
+};
+
+const openForward = (message: APIMessage) => {
+  setDraft(`forward:${message.channel_id}`, '');
+
+  return messageModals.forward.open({ message, destinations: sampleDestinations });
+};
+
+/** Stands in for the report modal. */
+const onReport = (onDone: () => void) => onDone();
+
 const inHours = (hours: number) => new Date(Math.ceil(Date.now() / HOUR + hours) * HOUR);
 
 const [picture] = sampleImages;
@@ -26,14 +52,23 @@ const { general } = sampleChannels;
 
 export const samples: ModalSamples = {
   title: 'Messages',
+
+  answers: [
+    ['GET', /\/reactions\/%F0%9F%8E%89/, () => samplePeople.slice(0, 4)],
+    ['GET', /\/reactions\//, () => samplePeople.slice(1, 3)],
+    ['GET', /\/polls\/\d+\/answers\/1$/, () => ({ users: samplePeople.slice(0, 3) })],
+    ['GET', /\/polls\/\d+\/answers\//, () => ({ users: samplePeople.slice(2, 4) })],
+  ],
+
   modals: {
-    'Delete message': () => messageModals.deleteMessage.open({ message: sampleMessage, showShiftTip: true }),
+    'Delete message': () => messageModals.deleteMessage.open({ message: ownMessage, showShiftTip: true }),
 
     'Delete someone’s message': () => {
-      return messageModals.deleteMessage.open({ message: imageMessage, onReport: (onDone) => onDone() });
+      return messageModals.deleteMessage.open({ message: imageMessage, showShiftTip: true, onReport });
     },
 
-    'Delete published message': () => messageModals.deleteMessage.open({ message: publishedMessage }),
+    'Delete published message': () => messageModals.deleteMessage.open({ message: publishedMessage, onReport }),
+    'Delete long message': () => messageModals.deleteMessage.open({ message: longMessage, onReport }),
     'Pin message': () => messageModals.pinMessage.open({ message: sampleMessage, channel: general }),
     'Unpin message': () => messageModals.unpinMessage.open({ message: sampleMessage }),
 
@@ -51,19 +86,18 @@ export const samples: ModalSamples = {
     'Unpin failed': () => messageModals.unpinFailed.open({ onRetry: log('retry') }),
 
     Reactions: () => {
-      return messageModals.reactions.open({
-        message: reactedMessage,
-        currentUserId: sampleUsers.me.id,
-        loadPeople: (_, reaction) => loadSamplePeople(getReactionCount(reaction)),
-      });
+      loadMessage(reactedMessage);
+
+      return messageModals.reactions.open({ message: reactedMessage, canManageMessages: true });
     },
 
     'Super reactions': () => {
+      loadMessage(reactedMessage);
+
       return messageModals.reactions.open({
         message: reactedMessage,
         initialReaction: { emoji: { id: null, name: '🔥' }, type: ReactionType.BURST },
         canManageMessages: true,
-        loadPeople: (_, reaction) => loadSamplePeople(getReactionCount(reaction)),
       });
     },
 
@@ -71,21 +105,21 @@ export const samples: ModalSamples = {
     'Too many reactions': () => messageModals.tooManyReactions.open(),
     'Already reacted': () => messageModals.alreadyReacted.open(),
 
-    Forward: () => messageModals.forward.open({ message: sampleMessage, destinations: sampleDestinations }),
-
-    'Forward pictures': () => {
-      return messageModals.forward.open({
-        message: imageMessage,
-        destinations: sampleDestinations,
-        initialSelected: sampleDestinations.slice(0, 5),
-      });
-    },
+    Forward: () => openForward(sampleMessage),
+    'Forward pictures': () => openForward(imageMessage),
 
     'Forward failed': () => {
       return messageModals.forwardFailed.open({ message: sampleMessage, destinations: sampleDestinations.slice(0, 3) });
     },
 
     'Upload too large': () => messageModals.uploadFailed.open({ code: 40005, maxFileSize: 10 * 1024 * 1024 }),
+
+    'Upload rejected': () => {
+      return messageModals.uploadRejected.open({
+        code: RESTJSONErrorCodes.MaximumNumberOfAttachmentsInAMessageReached,
+        maxFileSize: 10 * 1024 * 1024,
+      });
+    },
 
     'Files failed': () => {
       return messageModals.filesFailed.open({
@@ -142,18 +176,25 @@ export const samples: ModalSamples = {
     'Bookmark limit': () => messageModals.bookmarkLimit.open({ max: 500, onManage: log('manage') }),
     'Not spam': () => messageModals.notSpam.open({ onConfirm: log('not spam') }),
 
-    'Create poll': () => messageModals.createPoll.open({ channelId: general.id }),
+    'Create poll': () => messageModals.createPoll.open({ channel: general }),
 
     'Poll votes': () => {
-      return messageModals.pollVotes.open({
-        message: pollMessage,
-        loadPeople: (_, answerId) => loadSamplePeople(answerId === 1 ? 3 : 2),
-      });
+      loadMessage(pollMessage);
+
+      return messageModals.pollVotes.open({ message: pollMessage });
     },
 
-    'Poll answer without votes': () => messageModals.pollVotes.open({ message: pollMessage, initialAnswerId: 3 }),
+    'Poll answer without votes': () => {
+      loadMessage(pollMessage);
+
+      return messageModals.pollVotes.open({ message: pollMessage, initialAnswerId: 3 });
+    },
 
     'Schedule message': () => messageModals.scheduleMessage.open({ onSchedule: log('schedule') }),
+
+    'Schedule message again': () => {
+      return messageModals.scheduleMessage.open({ onSchedule: log('schedule'), onClear: log('clear') });
+    },
 
     'Edit scheduled message': () => {
       return messageModals.editScheduledMessage.open({
@@ -167,6 +208,10 @@ export const samples: ModalSamples = {
 
     'Leaving Discord': () => {
       return messageModals.leaveDiscord.open({ url: 'https://example.com/recipes/soup?size=large' });
+    },
+
+    'Leaving Discord with a long link': () => {
+      return messageModals.leaveDiscord.open({ url: `https://example.com/${'soup/'.repeat(150)}` });
     },
 
     'Opening an app': () => messageModals.leaveDiscord.open({ url: 'steam://run/440' }),
@@ -211,7 +256,7 @@ export const samples: ModalSamples = {
 
     'App modal': () => {
       return messageModals.interaction.open({
-        application: { id: '800', name: 'Soup Bot', icon_url: sampleUsers.cap.avatar_url },
+        application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
         modal: {
           custom_id: 'recipe',
           title: 'Share a recipe',
@@ -229,6 +274,14 @@ export const samples: ModalSamples = {
           ],
         },
         onSubmit: log(sampleGuild.name),
+      });
+    },
+
+    'App modal with everything': () => {
+      return messageModals.interaction.open({
+        application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
+        modal: sampleAppModal,
+        onSubmit: () => new Promise((_, reject) => setTimeout(reject, 300)),
       });
     },
 

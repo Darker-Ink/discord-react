@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "메시지를 전달했어요!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "알림이 추가됐어요.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "사용자 지정 알림 설정하기",
+  "PIN_MESSAGE_TOO_MANY_BODY": "메시지를 고정할 수 없어요. #{channelName} 채널의 핀 고정 수는 {maxPins}개로 제한되어 있어요.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "메시지를 고정할 수 없어요. 이 채널의 최대 핀 고정 수는 {maxPins}개로 제한되어 있어요.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "고정된 메시지가 너무 많아요",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "이 채널을 팔로우하는 모든 서버에 메시지가 전송돼요. 메시지는 나중에 수정하거나 삭제할 수 있고, 팔로우하는 서버에도 마찬가지로 적용될 거예요.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "이 채널을 팔로우하는 서버 **{numGuildsFollowing, number}개**에 이 메시지가 전송돼요. 메시지는 나중에 수정하거나 삭제할 수 있고, 팔로우하는 서버에도 마찬가지로 적용될 거예요.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "공지 통계는 [서버 인사이트](onClick)에서 확인할 수 있어요.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "메시지는 시간당 10개까지만 발행할 수 있어요. 하지만 저희는 열정을 높이 사죠. {retryAfter, number}분 후에 다시 해보세요.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "이런, 팝업이 떴어요.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "죄송해요, 무언가가 잘못됐어요.",
+  "TRY_AGAIN": "다시 시도하기",
+  "UNPIN_MESSAGE_FAILED_BODY": "알 수 없는 이유로 메시지 고정을 해제하는 데 실패했어요. 죄송해요.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "핀이 안 떨어지는데요!"
+}

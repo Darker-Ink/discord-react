@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Съобщението е препратено!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Напомнянето е добавено.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Задай персонализирано напомняне",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord не може да закачи това съобщение. Може да си достигнал ограничението за {maxPins} закачане в канала #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord не може да закачи това съобщение. Може да си достигнал ограничението за {maxPins} закачане в този канал.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Закачалката е повредена",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Това съобщение ще бъде изпратено до всички сървъри, следващи този канал. Можеш да редактираш или изтриеш това съобщение по-късно и то ще се актуализира на всеки следващ сървър.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Това съобщение ще бъде изпратено до **{numGuildsFollowing, plural, one {# сървър} other {# сървъра}}**, които следват този канал. Можеш да редактираш или изтриеш това съобщение по-късно и то ще се актуализира на всеки сървър, който следва.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Статистиката за обявите можеш да намериш в [Показатели за сървъри.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Достигнал си лимита от 10 публикувани съобщения на час. Но ентусиазмът ти ни харесва, за това опитай пак след {retryAfter, plural, one {# минута} other {# минути}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "О не, изскачащ прозорец.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Извинявай, нещо се обърка.",
+  "TRY_AGAIN": "Опитай отново",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord не успя да откачи това съобщение поради някаква причина. Извиняваме се за това.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Закачалката се заклещи!"
+}

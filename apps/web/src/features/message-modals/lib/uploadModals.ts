@@ -3,7 +3,10 @@ import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { describeUploadError, type UploadErrorProps } from './uploadErrors';
 
 export const uploadModals = {
-  uploadFailed: defineAlert((props: UploadErrorProps) => ({ ...describeUploadError(props), buttonText: 'Got It' })),
+  uploadFailed: defineAlert((props: UploadErrorProps) => describeUploadError(props)),
+
+  /** The same before anything was sent, for files that can't be added. */
+  uploadRejected: defineAlert((props: UploadErrorProps) => ({ ...describeUploadError(props), buttonText: 'Got It' })),
 
   /** For files that fit on their own, but not together. */
   uploadsTooLarge: defineAlert(({ maxSize }: { maxSize: number }) => ({

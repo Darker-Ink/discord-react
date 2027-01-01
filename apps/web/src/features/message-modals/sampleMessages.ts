@@ -1,7 +1,13 @@
 import { ChannelType } from 'discord-api-types/v10';
-import { MessageFlags, type APIAttachment, type APIMessage, type APIUser } from 'discord-mana';
+import {
+  ComponentType,
+  MessageFlags,
+  type APIAttachment,
+  type APIMessage,
+  type APIModalInteractionResponseCallbackData,
+  type APIUser,
+} from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers } from '@/features/modal-gallery';
-import type { PeoplePage } from './lib/people';
 import type { Destination } from './lib/destinations';
 
 const createPicture = (from: string, to: string) => {
@@ -52,6 +58,14 @@ export const publishedMessage: APIMessage = {
   flags: MessageFlags.Crossposted,
 };
 
+export const ownMessage: APIMessage = { ...sampleMessage, id: '505', author: sampleUsers.me };
+
+export const longMessage: APIMessage = {
+  ...sampleMessage,
+  id: '504',
+  content: Array.from({ length: 30 }, (_, index) => `${index + 1}. Stir the soup and wait for a minute.`).join('\n'),
+};
+
 export const reactedMessage: APIMessage = {
   ...sampleMessage,
   reactions: [
@@ -91,35 +105,125 @@ export const pollMessage = {
   },
 } satisfies APIMessage;
 
-const everyone: APIUser[] = Object.values(sampleUsers);
+export const samplePeople: APIUser[] = Object.values(sampleUsers);
 
-const wait = (duration: number) => new Promise((resolve) => setTimeout(resolve, duration));
+/** The channels of `sampleDestinations` that aren't in the sample server's list. */
+export const sampleExtraChannels = {
+  group: {
+    id: '710',
+    type: ChannelType.GroupDM,
+    name: 'Movie night',
+    icon: null,
+    recipient_ids: [sampleUsers.phibi.id, sampleUsers.cap.id, sampleUsers.locke.id],
+    last_message_id: null,
+    flags: 0,
+  },
 
-/** Takes as long as a request, so the spinner shows. */
-export const loadSamplePeople = async (count: number): Promise<PeoplePage> => {
-  await wait(300);
-
-  return { people: everyone.slice(0, count), hasMore: false };
+  thread: {
+    id: '711',
+    type: ChannelType.PublicThread,
+    name: 'Soup recipes',
+    parent_id: sampleChannels.general.id,
+    guild_id: sampleGuild.id,
+    owner_id: sampleUsers.nelly.id,
+    last_message_id: '1455000000000000000',
+    message_count: 12,
+    member_count: 3,
+    rate_limit_per_user: 0,
+    flags: 0,
+    thread_metadata: { archived: false, auto_archive_duration: 1440, locked: false },
+  },
 };
 
 export const sampleDestinations: Destination[] = [
-  { type: 'user', user: sampleUsers.nelly, status: 'online', channelId: '701' },
+  { type: 'user', user: sampleUsers.nelly, status: 'online', channelId: '700' },
   { type: 'channel', channel: sampleChannels.general, guild: sampleGuild },
   {
     type: 'group',
-    channel: { id: '702', name: 'Movie night' },
-    recipients: [sampleUsers.phibi, sampleUsers.cap, sampleUsers.locke],
+    channel: sampleExtraChannels.group,
+    recipients: [sampleUsers.locke, sampleUsers.phibi, sampleUsers.cap],
   },
-  { type: 'channel', channel: { ...sampleChannels.artwork, rate_limit_per_user: 60 }, guild: sampleGuild },
+  { type: 'channel', channel: sampleChannels.artwork, guild: sampleGuild },
   {
     type: 'channel',
-    channel: { id: '703', type: ChannelType.PublicThread, name: 'Soup recipes', parent_id: sampleChannels.general.id },
+    channel: sampleExtraChannels.thread,
     parent: sampleChannels.general,
-    lastMessageAt: new Date('2026-12-30T12:00:00Z'),
     guild: sampleGuild,
   },
-  { type: 'channel', channel: sampleChannels.announcements, guild: sampleGuild, permissions: 0n },
-  { type: 'user', user: sampleUsers.graggle, status: 'idle', channelId: '704' },
+  { type: 'channel', channel: sampleChannels.announcements, guild: sampleGuild },
+  { type: 'user', user: sampleUsers.phibi, status: 'idle', channelId: '701' },
   { type: 'channel', channel: sampleChannels.voice, guild: sampleGuild },
-  { type: 'user', user: sampleUsers.cap, status: 'dnd', channelId: '705' },
+  { type: 'user', user: sampleUsers.cap, status: 'dnd', channelId: '702' },
+  { type: 'user', user: sampleUsers.graggle, status: 'offline' },
 ];
+
+/** One of everything that a form from an app can have. */
+export const sampleAppModal = {
+  custom_id: 'recipe',
+  title: 'Share a recipe',
+  components: [
+    { type: ComponentType.TextDisplay, content: 'Tell us about **your** soup.' },
+    {
+      type: ComponentType.Label,
+      label: 'Name',
+      description: 'What people call it',
+      component: { type: ComponentType.TextInput, custom_id: 'name', style: 1, min_length: 3, max_length: 20 },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Steps',
+      component: {
+        type: ComponentType.TextInput,
+        custom_id: 'steps',
+        style: 2,
+        placeholder: 'Boil the water',
+        required: false,
+      },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Taste',
+      component: {
+        type: ComponentType.StringSelect,
+        custom_id: 'taste',
+        placeholder: 'How does it taste?',
+        max_values: 2,
+        options: [
+          { label: 'Sweet', value: 'sweet', description: 'Like carrots' },
+          { label: 'Salty', value: 'salty' },
+          { label: 'Spicy', value: 'spicy' },
+        ],
+      },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Served',
+      component: {
+        type: ComponentType.RadioGroup,
+        custom_id: 'served',
+        options: [
+          { label: 'Hot', value: 'hot' },
+          { label: 'Cold', value: 'cold', description: 'For the summer' },
+        ],
+      },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Good for',
+      component: {
+        type: ComponentType.CheckboxGroup,
+        custom_id: 'diets',
+        min_values: 1,
+        options: [
+          { label: 'Vegetarians', value: 'vegetarian' },
+          { label: 'Vegans', value: 'vegan' },
+        ],
+      },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Secret recipe',
+      component: { type: ComponentType.Checkbox, custom_id: 'secret' },
+    },
+  ],
+} satisfies APIModalInteractionResponseCallbackData;

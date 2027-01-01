@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Przekazano wiadomość dalej!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Dodano przypomnienie.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Ustaw niestandardowe przypomnienie",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord nie może przypiąć tej wiadomości. Możliwe, że osiągnąłeś(-ęłaś) limit {maxPins} przypiętych wiadomości w kanale #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord nie może przypiąć tej wiadomości. Możesz przypiąć do {maxPins} wiadomości na tym kanale.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Pinezki popękały",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Ta wiadomość zostanie wysłana na wszystkie serwery śledzące ten kanał. Możesz ją później edytować lub usunąć – zostanie odpowiednio zaktualizowana na każdym śledzącym serwerze.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Ta wiadomość zostanie wysłana na **{numGuildsFollowing, plural, one {# serwer śledzący} few {# serwery śledzące} other {# serwerów śledzących}}** ten kanał. Możesz ją później edytować lub usunąć – zostanie odpowiednio zaktualizowana na każdym śledzącym serwerze.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Statystyki dotyczące ogłoszeń można znaleźć we [wglądzie w serwer.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Osiągnięto limit 10 opublikowanych wiadomości na godzinę. Ale podoba nam się twój entuzjazm, więc spróbuj ponownie za {retryAfter, plural, one {# minutę} few {# minuty} other {# minut}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "O nie, wyskakujące okienko.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Przykro nam, coś poszło nie tak.",
+  "TRY_AGAIN": "Spróbuj ponownie",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord z jakiegoś powodu nie dał rady odpiąć tej wiadomości. Dzwoń po szwagra!",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Pinezka utknęła!"
+}

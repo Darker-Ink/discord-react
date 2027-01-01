@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Besked videresendt!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Påmindelse tilføjet.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Sæt tilpasset påmindelse",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord kan ikke fastgøre beskeden. Du har muligvis ramt grænsen for {maxPins} fastgørelser i kanalen #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord kan ikke fastgøre beskeden. Du har muligvis ramt grænsen for {maxPins} fastgørelser i denne kanal.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Fastgørelsen mislykkedes",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Denne besked vil blive sendt til alle servere, der følger denne kanal. Du kan redigere eller slette denne besked senere, og den vil blive opdateret på hver af følgende servere.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Denne besked bliver sendt til **{numGuildsFollowing, plural, one {# server} other {# servere}}** der følger denne kanal. Du kan redigere eller slette denne besked senere, og den vil blive opdateret på hver af følgende servere.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Statistikker for bekendtgørelser kan findes i [Serverindsigt.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Du har nået din grænse på max. 10 beskeder i timen. Men vi er vilde med du er så dedikeret, så prøv venligst igen om {retryAfter, plural, one {# minut} other {# minutter}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Åh, crap - Et popup vindue.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Beklager, noget gik galt.",
+  "TRY_AGAIN": "Prøv igen",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord kunne ikke frigøre beskeden af en eller anden grund. Beklager fejlen.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Fastgørelsen sidder fast."
+}

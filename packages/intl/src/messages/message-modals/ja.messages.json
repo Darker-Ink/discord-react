@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "メッセージが転送されました！",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "リマインダーが追加されました。",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "カスタムリマインダーを設定",
+  "PIN_MESSAGE_TOO_MANY_BODY": "メッセージのピン留めに失敗しました。#{channelName}のピン留め最大数{maxPins}に到達しているかもしれません。",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "そのメッセージをピン留めすることが出来ませんでした。このチャンネルの最大ピン留め数({maxPins})に達しています。",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "ピンが壊れた",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "このチャンネルをフォローしている全てのサーバーにこのメッセージが送信されます。後でこのメッセージの編集と削除ができ、各サーバーでその部分が更新されます。",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "このメッセージは、このチャンネルをフォローしている **{numGuildsFollowing, number} 件のサーバー**へ送信されます。メッセージは後で編集・削除でき、変更内容は各サーバーに反映されます。",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "アナウンスの統計は[サーバーインサイト](onClick)でご確認ください。",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "1時間にメッセージを10通公開したため、制限に達しました。 でもその熱意は最高です。{retryAfter, number}分後にお試しください。",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "おや、ポップアップボックスです。",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "すみません、問題が発生しました。",
+  "TRY_AGAIN": "やり直す",
+  "UNPIN_MESSAGE_FAILED_BODY": "すみません。Discordは何らかの理由でメッセージのピン留め解除が出来ませんでした。",
+  "UNPIN_MESSAGE_FAILED_TITLE": "ピンが詰まっています！"
+}

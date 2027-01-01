@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Đã chuyển tiếp tin nhắn!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Đã thêm thông báo nhắc nhở.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Đặt LThông Báo Nhắc Nhở Tùy Chỉnh",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord sẽ không thể ghim tin nhắn đó. Có thể bạn đã đạt giới hạn ghim {maxPins} của kênh #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord không thể ghim tin nhắn đó. Có thể bạn đã đạt giới hạn ghim {maxPins} của kênh.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Chốt Bị Gãy Rồi",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Tin nhắn này sẽ được gửi đến tất cả các máy chủ đang theo dõi kênh này. Bạn có thể sửa hoặc xóa tin nhắn này sau, và nó cũng sẽ được cập nhật tương ứng trên từng máy chủ theo dõi kênh.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Tin nhắn này sẽ được gửi đến **{numGuildsFollowing, number} máy chủ** đang theo dõi kênh này. Bạn có thể sửa hoặc xóa những tin nhắn này sau, và nó cũng sẽ được cập nhật tương ứng trên từng máy chủ theo dõi kênh.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Dữ liệu chi tiết về thông báo có thể được tìm thấy trong mục [Thống Kê Máy Chủ.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Bạn đã đạt giới hạn đăng 10 tin nhắn mỗi giờ. Chúng tôi thích sự nhiệt huyết đó, hãy thử lại trong {retryAfter, number} phút nữa.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Ôi không, có cửa sổ bật lên.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Xin lỗi, có gì đó không ổn rồi.",
+  "TRY_AGAIN": "Thử lại",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord không thể bỏ ghim tin nhắn này vì một vài lý do. Xin lỗi về điều đó.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Ghim Bị Kẹt Rồi!"
+}

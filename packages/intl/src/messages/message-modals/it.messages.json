@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Messaggio inoltrato!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Promemoria aggiunto.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Imposta promemoria personalizzato",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord non può attaccare il messaggio. Puoi avere al massimo {maxPins} messaggi attaccati nel canale #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord non può attaccare il messaggio. Puoi avere al massimo {maxPins} messaggi attaccati in questo canale.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "La puntina si è rotta",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Questo messaggio verrà inviato a tutti server che seguono questo canale. Puoi modificare o cancellare il messaggio più tardi, esso verrà poi aggiornato di conseguenza su tutti i server che seguono.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Questo messaggio sarà inviato **{numGuildsFollowing, plural, one {a # server che segue} other {ai # server che seguono}}** questo canale. Più tardi puoi modificare o eliminare il messaggio che sarà aggiornato di conseguenza sui server interessati.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Puoi trovare le statistiche delle notizie in [Approfondimenti sul server.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Hai raggiunto il limite massimo di 10 messaggi pubblicati in un'ora. Tuttavia apprezziamo il tuo entusiasmo; pertanto potrai inviare di nuovo messaggi tra {retryAfter, plural, one {# minuto} other {# minuti}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Ops, è apparsa una finestra pop-up selvatica.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Mi dispiace, qualcosa è andato storto.",
+  "TRY_AGAIN": "Riprova",
+  "UNPIN_MESSAGE_FAILED_BODY": "Per qualche ragione Discord non è riuscito a staccare il messaggio. Spiacente!",
+  "UNPIN_MESSAGE_FAILED_TITLE": "La puntina è incastrata!"
+}

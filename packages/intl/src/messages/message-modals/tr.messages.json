@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Mesaj iletildi!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Hatırlatıcı eklendi.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Özel Hatırlatıcı Oluştur",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord o mesajı sabitleyemiyor. #{channelName} kanalında {maxPins} olan sabitleme limitine ulaşmış olabilirsin.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord o mesajı sabitleyemez. Bu kanalda {maxPins} olan sabitleme limitine ulaşmış olabilirsin.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Raptiye Kırıldı",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Bu mesaj, bu kanalı takip eden tüm sunuculara gönderilecektir. Bu mesajı daha sonra düzenleyebilir veya silebilirsin ve ilgili mesaj her sunucuda gerekli şekilde güncellenir.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Bu mesaj, bu kanalı takip eden **{numGuildsFollowing, number} sunucuyla** paylaşılacak. Bu mesajı sonrasında düzenleyebilir veya silebilirsin. Mesaj, takip eden her sunucuda eş zamanlı olarak güncellenir.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Duyuru istatistikleri [Sunucu Bilgileri](onClick)'nde bulunabilir.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Saatlik 10 mesaj gönderme sınırına ulaştın, ama coşkunu beğendik, lütfen {retryAfter, number} dakika sonra tekrar dene.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Olamaz, bir açılır pencere.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Üzgünüz, bir hata oluştu.",
+  "TRY_AGAIN": "Tekrar Dene",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord bir sebepten dolayı o mesajın sabitlenmesini kaldırmada başarısız oldu. Bunun için üzgünüz.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Sabitleme Sıkıştı!"
+}

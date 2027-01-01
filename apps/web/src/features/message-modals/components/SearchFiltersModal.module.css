@@ -1,0 +1,7 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-block: var(--space-12);
+  contain: layout;
+}

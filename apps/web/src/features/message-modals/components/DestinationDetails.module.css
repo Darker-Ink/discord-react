@@ -1,14 +1,21 @@
 .details {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  min-width: 0;
   margin-block: var(--space-4);
+  overflow: hidden;
 }
 
-.parent {
+.thread {
   display: flex;
   align-items: center;
-  gap: 2px;
-  color: var(--text-subtle);
+}
+
+.icon {
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 2px;
+}
+
+.separator {
+  margin-inline: var(--space-4);
 }

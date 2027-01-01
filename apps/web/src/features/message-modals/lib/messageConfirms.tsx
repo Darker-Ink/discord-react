@@ -1,11 +1,14 @@
+import { APIError } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Stack, type APIAttachment, type APIMessage } from 'discord-mana';
-import { defineConfirm, defineModal } from '@/features/modals';
+import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { client } from '@/shared/lib/client';
-import { pinOrExplain, unpinOrExplain } from './pins';
 import { isDirectMessage } from './messages';
+import { pinOrExplain, unpinOrExplain } from './pins';
+import { runInBackground } from './runInBackground';
 
 interface MessageProps {
   message: APIMessage;
@@ -14,6 +17,16 @@ interface MessageProps {
 interface ChannelMessageProps extends MessageProps {
   channel: ChannelSummary;
 }
+
+const describePublishError = (error: unknown) => {
+  if (!(error instanceof APIError) || error.status !== 429) {
+    return intl.string(t.PUBLISH_FOLLOWED_NEWS_GENERIC_BODY);
+  }
+
+  const minutes = Math.floor(Number(error.body.retry_after ?? 0) / 60);
+
+  return intl.formatToPlainString(t.PUBLISH_FOLLOWED_NEWS_FAIL_BODY, { retryAfter: minutes });
+};
 
 export const messageConfirms = {
   deleteMessage: defineModal(() =>
@@ -56,12 +69,18 @@ export const messageConfirms = {
       'This message will also be updated in all servers following this channel. It may take some time before all servers are updated.',
     confirmText: 'Confirm',
     variant: 'primary',
-    onConfirm: () => client.messages.edit(message, content),
+    onConfirm: () => runInBackground(() => client.messages.edit(message, content)),
   })),
 
   publishMessage: defineModal(() =>
     import('@/features/message-modals/components/PublishMessageModal').then((module) => module.PublishMessageModal),
   ),
+
+  publishFailed: defineAlert(({ error }: { error: unknown }) => ({
+    title: intl.string(t.PUBLISH_FOLLOWED_NEWS_FAIL_TITLE),
+    subtitle: describePublishError(error),
+    size: 'sm',
+  })),
 
   removeEmbeds: defineConfirm(({ message }: MessageProps) => ({
     title: 'Are you sure?',
@@ -69,7 +88,7 @@ export const messageConfirms = {
     children: 'Hold shift when clearing embeds to skip this modal.',
     size: 'sm',
     confirmText: 'Remove All Embeds',
-    onConfirm: () => client.messages.suppressEmbeds(message),
+    onConfirm: () => runInBackground(() => client.messages.suppressEmbeds(message)),
   })),
 
   removeAttachment: defineConfirm(({ message, attachment }: MessageProps & { attachment: APIAttachment }) => ({
@@ -78,12 +97,9 @@ export const messageConfirms = {
     confirmText: 'Remove Attachment',
 
     onConfirm: () => {
-      const remaining = (message.attachments ?? []).filter(({ id }) => id !== attachment.id);
+      const remaining = (message.attachments ?? []).map(({ id }) => id).filter((id) => id !== attachment.id);
 
-      return client.messages.setAttachments(
-        message,
-        remaining.map(({ id }) => id),
-      );
+      runInBackground(() => client.messages.setAttachments(message, remaining));
     },
   })),
 };

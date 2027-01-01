@@ -30,6 +30,13 @@ const getUsers = (ids: string[] = []) => {
   return ids.map((id) => users.getState().users[id]).filter((user): user is User => user !== undefined);
 };
 
+/** With the nickname they gave a friend. */
+const toUserDestination = (user: User, channelId?: string): Destination => {
+  const nick = relationships.getState().relationships[user.id]?.nickname;
+
+  return { type: 'user', user: { ...user, nick }, channelId, status: presences.getState().presences[user.id]?.status };
+};
+
 const toPrivateDestination = (channel: Channel): Destination | null => {
   const recipients = getUsers(channel.recipient_ids);
 
@@ -43,7 +50,7 @@ const toPrivateDestination = (channel: Channel): Destination | null => {
     return null;
   }
 
-  return { type: 'user', user, channelId: channel.id, status: presences.getState().presences[user.id]?.status };
+  return toUserDestination(user, channel.id);
 };
 
 const toChannelDestination = (channel: Channel): Destination | null => {
@@ -89,9 +96,5 @@ export const getDestinations = (): Destination[] => {
     .filter(({ id, type }) => type === RelationshipType.Friend && !withDirectMessage.has(id))
     .map(({ id }) => id);
 
-  const friends = getUsers(friendIds).map((user): Destination => {
-    return { type: 'user', user, status: presences.getState().presences[user.id]?.status };
-  });
-
-  return [...destinations, ...friends];
+  return [...destinations, ...getUsers(friendIds).map((user) => toUserDestination(user))];
 };

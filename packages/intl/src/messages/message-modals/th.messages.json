@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "ส่งต่อข้อความแล้ว!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "เพิ่มการเตือนความจำแล้ว",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "ตั้งการแจ้งเตือนที่กำหนดเอง",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord ไม่สามารถปักข้อความนั้นได้ คุณอาจถูกจำกัดไว้ที่ {maxPins} หมุดสำหรับช่อง #{channelName}",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord ไม่สามารถปักหมุดข้อความนั้นได้ คุณอาจถูกจำกัดไว้ที่ {maxPins} หมุดสำหรับช่องนี้",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "หมุดปักพัง",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "ข้อความเหล่านี้จะถูกส่งถึงเซิร์ฟเวอร์ทั้งหมดที่ติดตามช่องนี้ คุณสามารถแก้ไขหรือลบข้อความนี้ภายหลัง และคุณจะอัพเดทแต่ละเซิร์ฟเวอร์ตามลำดับต่อไป",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "ระบบจะส่งข้อความนี้ไปยัง **{numGuildsFollowing, number} เซิร์ฟเวอร์** ที่ติดตามช่องนี้ คุณสามารถแก้ไขหรือลบข้อความนี้ภายหลัง และข้อความจะได้รับการอัปเดตตามการเปลี่ยนแปลงดังกล่าวในแต่ละเซิร์ฟเวอร์",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "สามารถดูสถิติการประกาศได้ที่[ข้อมูลเชิงลึกของเซิร์ฟเวอร์](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "คุณถึงขีดจำกัดการเผยแพร่ข้อความสาธารณะ 10 ข้อความต่อชั่วโมงแล้ว แต่เราชอบความกระตือรือร้น โปรดลองใหม่อีกครั้งใน {retryAfter, number} นาที",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "อ๊ะ! กล่องป๊อปอัพ",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "ขออภัย บางอย่างผิดพลาด...",
+  "TRY_AGAIN": "ลองอีกครั้ง",
+  "UNPIN_MESSAGE_FAILED_BODY": "ขออภัย, Discord ไม่สามารถเอาหมุดออกจากข้อความนี้ได้ด้วยเหตุผลบางอย่าง",
+  "UNPIN_MESSAGE_FAILED_TITLE": "หมุดติด!"
+}

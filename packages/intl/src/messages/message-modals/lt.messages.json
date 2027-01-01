@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Žinutė persiųsta.",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Priminimas pridėtas.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Nustatyti tinkintą priminimą",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord negali pažymėti šios žinutės. Tikriausiai pasiekėte {maxPins} pažymėjimų ribą #{channelName} kanale!!.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord negali pažymėti šios žinutės. Tikriausiai pasiekėte {maxPins} pažymėjimų ribą šiame kanale.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Smeigtukas sulūžo",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Šis pranešimas bus išsiųstas į visus šį kanalą sekančius serverius. Šį pranešimą gali redaguoti arba pašalinti vėliau. Atitinkamai jis bus atnaujintas kiekviename sekančiame serveryje.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Šis pranešimas bus išsiųstas į **{numGuildsFollowing, plural, one {# serverį} other {# serverius (-ių)}}**, kuris (-ie) seka šį kanalą. Šį pranešimą gali redaguoti arba pašalinti vėliau. Atitinkamai jis bus atnaujintas kiekviename sekančiame serveryje.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Pranešimų statistiką galima rasti [serverio įžvalgose.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Pasiekei 10 paskelbtų pranešimų per valandą apribojimą. Tačiau džiaugiamės tavo entuziazmu, todėl pabandyk dar kartą po {retryAfter, number} min.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Oi, iškilo langas.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Apgailestaujame, kažkas įvyko ne taip.",
+  "TRY_AGAIN": "Bandyk Dar Kartą",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord nesugebėjo šios žinutės atžymėti.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Atžymėti nepavyko!"
+}

@@ -1,7 +1,11 @@
 .body {
   --sidebar-width: 98px;
+  --sidebar-gap: var(--space-16);
 }
 
 .people {
-  padding-inline: var(--space-16) var(--space-24);
+  --row-start: var(--space-16);
+  --row-end: 2px;
+
+  padding-inline-end: var(--space-32);
 }

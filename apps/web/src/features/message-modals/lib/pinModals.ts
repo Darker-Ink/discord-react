@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -5,9 +6,7 @@ import { isDirectMessage } from './messages';
 
 const MAX_PINS = 250;
 
-const GENERIC_ERROR = { title: 'Error', subtitle: 'An error occurred, please try again.' };
-
-const ERRORS: Partial<Record<number, typeof GENERIC_ERROR>> = {
+const ERRORS: Partial<Record<number, { title: string; subtitle: string }>> = {
   [RESTJSONErrorCodes.MissingAccess]: {
     title: 'No Access',
     subtitle: 'You do not have permission to pin messages in this channel.',
@@ -45,29 +44,34 @@ interface PinFailedProps {
 }
 
 const describePinError = ({ channel, code, message }: PinFailedProps) => {
+  const genericError = intl.string(t.ERROR_OCCURRED_TRY_AGAIN);
+
   if (code === undefined) {
-    return GENERIC_ERROR;
+    return { title: intl.string(t.ERROR), subtitle: genericError };
   }
+
+  const title = intl.string(t.PIN_MESSAGE_TOO_MANY_TITLE);
 
   if (code !== RESTJSONErrorCodes.MaximumNumberOfPinsReachedForTheChannel) {
-    return ERRORS[code] ?? { title: 'The Pin Broke', subtitle: message ?? GENERIC_ERROR.subtitle };
+    return ERRORS[code] ?? { title, subtitle: message ?? genericError };
   }
 
-  const place = isDirectMessage(channel.type) ? 'this channel' : `channel #${channel.name}`;
-
   return {
-    title: 'The Pin Broke',
-    subtitle: `Discord is unable to pin that message. You may have hit the limit of ${MAX_PINS} pins in ${place}.`,
+    title,
+    subtitle: isDirectMessage(channel.type)
+      ? intl.formatToPlainString(t.PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL, { maxPins: MAX_PINS })
+      : intl.formatToPlainString(t.PIN_MESSAGE_TOO_MANY_BODY, { maxPins: MAX_PINS, channelName: channel.name ?? '' }),
   };
 };
 
 export const pinModals = {
-  pinFailed: defineAlert(describePinError),
+  pinFailed: defineAlert((props: PinFailedProps) => ({ ...describePinError(props), size: 'sm' })),
 
   unpinFailed: defineConfirm(({ onRetry }: { onRetry: () => void }) => ({
-    title: 'The Pin Is Stuck!',
-    subtitle: 'Discord failed to unpin that message for some reason. Sorry about that.',
-    confirmText: 'Try Again',
+    title: intl.string(t.UNPIN_MESSAGE_FAILED_TITLE),
+    subtitle: intl.string(t.UNPIN_MESSAGE_FAILED_BODY),
+    size: 'sm',
+    confirmText: intl.string(t.TRY_AGAIN),
     variant: 'primary',
     onConfirm: onRetry,
   })),

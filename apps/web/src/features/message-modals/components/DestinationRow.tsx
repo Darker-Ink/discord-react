@@ -1,6 +1,11 @@
 import clsx from 'clsx';
-import { Checkbox, Clickable } from 'discord-mana';
-import { getDestinationName, type Destination } from '@/features/message-modals/lib/destinations';
+import { Checkbox, Clickable, FocusRing, useListItem } from 'discord-mana';
+import {
+  getDestinationId,
+  getDestinationName,
+  getDestinationPlace,
+  type Destination,
+} from '@/features/message-modals/lib/destinations';
 import { DestinationDetails } from './DestinationDetails';
 import { DestinationIcon } from './DestinationIcon';
 import styles from './DestinationRow.module.css';
@@ -16,20 +21,37 @@ interface DestinationRowProps {
   onToggle: () => void;
 }
 
-export const DestinationRow = ({ destination, isSelected, isDisabled, problem, onToggle }: DestinationRowProps) => (
-  <Clickable
-    role="option"
-    aria-label={getDestinationName(destination)}
-    aria-selected={isSelected}
-    aria-disabled={isDisabled}
-    className={clsx(styles.row, { [styles.disabled]: isDisabled })}
-    onClick={isDisabled ? undefined : onToggle}
-  >
-    <div className={styles.icon}>
-      <DestinationIcon destination={destination} />
-    </div>
+export const DestinationRow = ({ destination, isSelected, isDisabled, problem, onToggle }: DestinationRowProps) => {
+  const listItemProps = useListItem(getDestinationId(destination));
 
-    <DestinationDetails destination={destination} problem={problem} />
-    <Checkbox displayOnly usageVariant="indicator" checked={isSelected} disabled={isDisabled} />
-  </Clickable>
-);
+  const label = [
+    getDestinationName(destination),
+    problem ?? getDestinationPlace(destination),
+    isSelected && 'selected',
+  ];
+
+  return (
+    <FocusRing offset={{ right: 4, bottom: 4 }}>
+      <Clickable
+        {...listItemProps}
+        aria-label={label.filter(Boolean).join(', ')}
+        aria-selected={isSelected}
+        aria-disabled={isDisabled}
+        className={clsx(styles.row, { [styles.disabled]: isDisabled })}
+        onClick={isDisabled ? undefined : onToggle}
+      >
+        <div className={styles.identity}>
+          <div className={styles.icon}>
+            <DestinationIcon destination={destination} />
+          </div>
+
+          <DestinationDetails destination={destination} problem={problem} isDisabled={isDisabled} />
+        </div>
+
+        <div className={styles.checkbox}>
+          <Checkbox displayOnly usageVariant="indicator" checked={isSelected} disabled={isDisabled} />
+        </div>
+      </Clickable>
+    </FocusRing>
+  );
+};

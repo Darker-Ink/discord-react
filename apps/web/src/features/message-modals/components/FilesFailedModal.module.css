@@ -14,3 +14,11 @@
   gap: var(--space-4);
   min-width: 0;
 }
+
+.name {
+  max-width: 256px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: lowercase;
+  white-space: nowrap;
+}

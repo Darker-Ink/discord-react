@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { omit } from '@discord-react/core';
 import {
   createAnswer,
   createPollDraft,
@@ -18,14 +19,20 @@ export const usePollDraft = (initial?: Partial<PollDraft>) => {
 
   const { answers } = draft;
 
-  /** Changing the draft hides the errors until the next try. */
-  const update = (changes: Partial<PollDraft>) => {
-    setDraft((current) => ({ ...current, ...changes }));
-    setErrors(NO_ERRORS);
+  const update = (changes: Partial<PollDraft>) => setDraft((current) => ({ ...current, ...changes }));
+
+  const setQuestion = (question: string) => {
+    update({ question });
+    setErrors((current) => ({ ...current, question: undefined }));
   };
 
   const updateAnswer = (id: string, changes: Partial<AnswerDraft>) => {
     update({ answers: answers.map((answer) => (answer.id === id ? { ...answer, ...changes } : answer)) });
+  };
+
+  const setAnswerText = (id: string, text: string) => {
+    updateAnswer(id, { text });
+    setErrors((current) => ({ ...current, answers: omit(current.answers, id) }));
   };
 
   const addAnswer = () => {
@@ -51,6 +58,8 @@ export const usePollDraft = (initial?: Partial<PollDraft>) => {
     draft,
     errors,
     update,
+    setQuestion,
+    setAnswerText,
     updateAnswer,
     addAnswer,
     removeAnswer,

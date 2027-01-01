@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Bericht doorgestuurd!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Reminder toegevoegd.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Stel een gepersonaliseerde reminder in",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord kan dit bericht niet vastpinnen. Je hebt mogelijk de limiet bereikt van {maxPins} vastgepinde berichten in kanaal #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord kan dit bericht niet vastpinnen. Je hebt mogelijk de limiet bereikt van {maxPins} vastgepinde berichten in dit kanaal.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "De pin is stuk",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Dit bericht wordt gestuurd naar alle servers die dit kanaal volgen. Je kunt dit bericht later bewerken of verwijderen, waarna het wordt bijgewerkt/verwijderd in elke volgende server.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Dit bericht wordt gestuurd naar **{numGuildsFollowing, plural, one {# server} other {# servers}}** die dit kanaal volgen. Je kunt dit bericht later bewerken of verwijderen, waarna het wordt bijgewerkt/verwijderd in elke volgende server.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Aankondigingsstatistieken vind je in [serverinzichten.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Je hebt je limiet van 10 gepubliceerde berichten per uur bereikt. We waarderen je enthousiasme, maar probeer het over {retryAfter, plural, one {# minuut} other {# minuten}} nog eens.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "O jee, een pop-up.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Sorry, er ging iets fout.",
+  "TRY_AGAIN": "Probeer het opnieuw",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord kon het vastpinnen van dit bericht om de een of andere reden niet ongedaan maken. Sorry daarvoor.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "De pin hangt vast!"
+}

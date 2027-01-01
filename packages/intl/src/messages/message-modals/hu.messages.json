@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Üzenet továbbítva!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Emlékeztető hozzáadva.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Egyéni emlékeztető beállítása",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Nem sikerült kitűzni az üzenetet. Talán elérted a limitet ({maxPins}) a(z) #{channelName} csatornán.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Nem sikerült kitűzni az üzenetet. Talán elérted a limitet ({maxPins}) ezen a csatornán.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "A kitűzés hibás",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Ez az üzenet elküldésre kerül minden a csatornát követő szerverre. Később szerkesztheted vagy törölheted ezt az üzenetet, és ez minden követő szerveren megfelelően frissítve lesz.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Ez az üzenet elküldésre kerül a csatornát követő **{numGuildsFollowing, number} szerverre**. Később szerkesztheted vagy törölheted ezt az üzenetet, ami minden követő szerveren ennek megfelelően frissítve lesz.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "A bejelentési statisztikák itt találhatók: [Server Insights.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Elérted az óránkénti 10 nyilvános üzenetben meghúzott határt. De mivel imádjuk a lelkesedésedet, ezért próbálkozz újra {retryAfter, plural, one {# perc} other {# perc múlva}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "O-ó, egy felugró üzenet.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Sajnáljuk, valami félrement.",
+  "TRY_AGAIN": "Újrapróbálkozás",
+  "UNPIN_MESSAGE_FAILED_BODY": "Nem sikerült eltávolítani a kitűzést valamiért. Sajnáljuk.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "A kitűzés hibás!"
+}

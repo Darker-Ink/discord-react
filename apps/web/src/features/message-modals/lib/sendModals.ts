@@ -1,4 +1,5 @@
-import { defineAlert, defineConfirm } from '@/features/modals';
+import { confirmations } from '@discord-react/settings';
+import { defineAlert, defineConfirm, defineModal, type ModalOpener } from '@/features/modals';
 
 interface MessageTooLongProps {
   maxLength: number;
@@ -11,18 +12,41 @@ interface LimitProps {
   max: number;
 
   /** Opens the inbox on the right tab. */
-  onManage: () => void;
+  onManage?: () => void;
 }
 
 const defineLimit = (describe: (max: number) => string) =>
   defineConfirm(({ max, onManage }: LimitProps) => ({
     title: 'Oops! Limit reached.',
     subtitle: describe(max),
+    size: 'sm',
     confirmText: 'Manage Messages',
     cancelText: 'Okay',
     variant: 'primary',
     onConfirm: onManage,
   }));
+
+const askNotSpam = defineModal(() =>
+  import('@/features/message-modals/components/NotSpamModal').then((module) => module.NotSpamModal),
+);
+
+interface NotSpamProps {
+  /** Says whether they want Discord to get the message. */
+  onConfirm: (shouldForward: boolean) => void;
+}
+
+/** Without asking, Discord doesn't get the message. */
+const notSpam: ModalOpener<NotSpamProps> = {
+  open: async (props, options) => {
+    if (confirmations.get('markAsNotSpam')) {
+      return askNotSpam.open(props, options);
+    }
+
+    props.onConfirm(false);
+
+    return null;
+  },
+};
 
 export const sendModals = {
   messageTooLong: defineConfirm(({ maxLength, onUploadAsFile }: MessageTooLongProps) => ({
@@ -36,14 +60,22 @@ export const sendModals = {
   sendingTooFast: defineAlert(() => ({
     title: 'WOAH THERE. WAY TOO SPICY',
     subtitle: "You're sending messages too quickly!",
+    size: 'sm',
     buttonText: 'Enter the chill zone',
   })),
 
-  commandFailed: defineConfirm(({ onRetry }: { onRetry: () => unknown }) => ({
+  searchTooLong: defineAlert(() => ({
+    title: 'Unable to add filter',
+    subtitle: 'You have reached the maximum length for a search query.',
+    size: 'sm',
+    buttonText: 'Back to editing',
+  })),
+
+  commandFailed: defineAlert(({ onRetry }: { onRetry: () => void }) => ({
     title: 'Something went wrong...',
     subtitle: 'We were unable to run the command. Please try again later.',
-    confirmText: 'Retry',
-    variant: 'primary',
+    size: 'sm',
+    buttonText: 'Retry',
     onConfirm: onRetry,
   })),
 
@@ -59,12 +91,5 @@ export const sendModals = {
     return `You've reached the limit for bookmarks (${max} total). To add more, please delete a few messages.`;
   }),
 
-  notSpam: defineConfirm(({ onConfirm }: { onConfirm: () => unknown }) => ({
-    title: "Confirm this isn't spam",
-    subtitle: "Are you sure this message isn't spam?",
-    confirmText: 'Confirm',
-    variant: 'primary',
-    setting: 'markAsNotSpam',
-    onConfirm,
-  })),
+  notSpam,
 };

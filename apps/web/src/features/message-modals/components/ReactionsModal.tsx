@@ -1,22 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import {
   BaseModal,
   IconButton,
   ModalHeader,
   ReactionType,
-  showToast,
   XSmallIcon,
   type APIMessage,
   type APIUser,
-  type MessageReaction,
   type ModalRenderProps,
 } from 'discord-mana';
-import { errorMessage } from '@/features/modals';
 import { useMessageReactions } from '@/features/message-modals/hooks/useMessageReactions';
-import { loadReactionPeople, type PeoplePage } from '@/features/message-modals/lib/people';
+import { loadReactionPeople } from '@/features/message-modals/lib/people';
+import { getReactionKey, type ReactionReference } from '@/features/message-modals/lib/reactions';
+import { openFullProfile } from '@/features/user-profile';
+import { useChannel, useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
-import { getReactionKey } from '@/features/message-modals/lib/reactions';
-import { PagedPeopleList } from './PagedPeopleList';
+import { PagedPeopleList, type PersonInList } from './PagedPeopleList';
 import { PersonRow } from './PersonRow';
 import { ReactionTab } from './ReactionTab';
 import styles from './ReactionsModal.module.css';
@@ -27,54 +26,59 @@ interface ReactionsModalProps extends ModalRenderProps {
   message: APIMessage;
 
   /** Opens on this one. The one with the most people when it's left out. */
-  initialReaction?: Pick<MessageReaction, 'emoji' | 'type'>;
-
-  currentUserId?: string;
+  initialReaction?: ReactionReference;
 
   /** With Manage Messages they can remove everyone's reactions, otherwise only their own. */
   canManageMessages?: boolean;
-
-  onOpenProfile?: (user: APIUser) => void;
-
-  loadPeople?: (message: APIMessage, reaction: MessageReaction, after?: string) => Promise<PeoplePage>;
 }
 
 export const ReactionsModal = ({
   message,
   initialReaction,
-  currentUserId,
   canManageMessages = false,
-  onOpenProfile,
-  loadPeople = loadReactionPeople,
   ...props
 }: ReactionsModalProps) => {
   const [selectedKey, setSelectedKey] = useState(initialReaction && getReactionKey(initialReaction));
-  const { reactions, removeOne } = useMessageReactions(message, props.onClose);
+  const reactions = useMessageReactions(message);
+  const currentUser = useCurrentUser();
+  const guildId = useChannel(message.channel_id)?.guild_id;
 
   const selected = reactions.find((reaction) => getReactionKey(reaction) === selectedKey) ?? reactions.at(0);
+  const isEmpty = !selected;
 
-  const renderPerson = (user: APIUser, reaction: MessageReaction, removeFromList: () => void) => {
-    const canRemove = canManageMessages || user.id === currentUserId;
+  const close = useEffectEvent(props.onClose);
 
-    const remove = () => {
-      removeFromList();
-      removeOne(reaction);
+  useEffect(() => {
+    if (isEmpty) {
+      close();
+    }
+  }, [isEmpty]);
 
+  const renderPerson = (user: APIUser, reaction: ReactionReference, { remove, restore }: PersonInList) => {
+    const canRemove = canManageMessages || user.id === currentUser?.id;
+
+    const removeTheirs = () => {
       const isBurst = reaction.type === ReactionType.BURST;
 
-      client.messages.removeReaction(message, reaction.emoji, { userId: user.id, isBurst }).catch((error: unknown) => {
-        showToast({ text: errorMessage(error), variant: 'critical' });
-      });
+      remove();
+      client.messages.removeReaction(message, reaction.emoji, { userId: user.id, isBurst }).catch(restore);
     };
 
     return (
       <PersonRow
         key={user.id}
         user={user}
-        onClick={() => onOpenProfile?.(user)}
+        guildId={guildId}
+        onClick={() => openFullProfile(user, guildId)}
         action={
           canRemove && (
-            <IconButton size="sm" variant="icon-only" icon={XSmallIcon} aria-label="Remove Reaction" onClick={remove} />
+            <IconButton
+              size="sm"
+              variant="icon-only"
+              icon={XSmallIcon}
+              aria-label="Remove Reaction"
+              onClick={removeTheirs}
+            />
           )
         }
       />
@@ -87,12 +91,11 @@ export const ReactionsModal = ({
 
       <SplitBody
         className={styles.body}
-        sidebarLabel="Reactions"
         sidebar={reactions.map((reaction) => (
           <ReactionTab
             key={getReactionKey(reaction)}
             reaction={reaction}
-            colors={message.reactions?.find(({ emoji }) => emoji === reaction.emoji)?.burst_colors}
+            emojiColors={message.reactions?.find(({ emoji }) => emoji.name === reaction.emoji.name)?.burst_colors}
             isSelected={reaction === selected}
             onSelect={() => setSelectedKey(getReactionKey(reaction))}
           />
@@ -104,8 +107,8 @@ export const ReactionsModal = ({
           <PagedPeopleList
             key={getReactionKey(selected)}
             className={styles.people}
-            load={(after) => loadPeople(message, selected, after)}
-            renderPerson={(user, removeFromList) => renderPerson(user, selected, removeFromList)}
+            load={(after) => loadReactionPeople(message, selected, after)}
+            renderPerson={(user, inList) => renderPerson(user, selected, inList)}
           />
         )}
       </SplitBody>

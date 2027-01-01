@@ -3,33 +3,50 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  color: var(--interactive-text-default);
+  width: 38px;
   cursor: pointer;
 }
 
-.button:hover {
+.icon {
+  margin-inline-start: 6px;
+  color: var(--interactive-text-default);
+}
+
+.icon:hover {
   color: var(--interactive-text-active);
 }
 
 .button .emoji {
   width: 22px;
   height: 22px;
+  margin-inline-start: 6px;
   object-fit: contain;
+  transition: opacity var(--custom-button-transition-duration) ease;
 }
 
-.editIcon {
+.button .editIcon {
   position: absolute;
+  top: 50%;
+  inset-inline-start: 14px;
+  width: 16px;
+  height: 16px;
+  color: var(--interactive-text-default);
   opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity var(--custom-button-transition-duration) ease;
 }
 
-.button:hover .emoji,
-.button:focus .emoji {
+.filled:hover .emoji,
+.filled:focus .emoji {
   opacity: 0.15;
 }
 
-.button:hover .editIcon,
-.button:focus .editIcon {
+.filled:hover .editIcon,
+.filled:focus .editIcon {
   opacity: 1;
+}
+
+.menu {
+  margin-block-start: -16px;
+  margin-inline-start: 6px;
 }

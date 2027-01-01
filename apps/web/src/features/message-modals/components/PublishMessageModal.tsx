@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ConfirmModal, Spinner, Stack, Text, TextButton, type ModalRenderProps } from 'discord-mana';
-import { pluralize } from '@/shared/lib/pluralize';
+import { ConfirmModal, Spinner, Stack, Text, type ModalRenderProps } from 'discord-mana';
+import { messageConfirms } from '@/features/message-modals/lib/messageConfirms';
 import type { MessageReference } from '@discord-react/core';
 import { client } from '@/shared/lib/client';
+import { intl, t } from '@discord-react/intl';
+import styles from './PublishMessageModal.module.css';
 
 interface PublishMessageModalProps extends ModalRenderProps {
   message: MessageReference;
@@ -38,38 +40,52 @@ const useFollowerCount = (channelId: string) => {
 export const PublishMessageModal = ({ message, onOpenInsights, ...props }: PublishMessageModalProps) => {
   const followerCount = useFollowerCount(message.channel_id);
 
-  const target = followerCount ? <strong>{pluralize(followerCount, 'server')}</strong> : 'all servers';
+  const publish = async () => {
+    try {
+      await client.messages.publish(message);
+    } catch (error) {
+      void messageConfirms.publishFailed.open({ error });
+    }
+  };
 
   const openInsights = () => {
     props.onClose();
     onOpenInsights?.();
   };
 
+  const renderText = () => {
+    if (followerCount === null) {
+      return <Spinner />;
+    }
+
+    if (followerCount === 0) {
+      return <Text variant="body-md/normal">{intl.string(t.PUBLISH_FOLLOWED_NEWS_BODY)}</Text>;
+    }
+
+    return (
+      <Stack gap={20}>
+        <Text variant="body-sm/normal">
+          {intl.format(t.PUBLISH_FOLLOWED_NEWS_BODY_REACH, { numGuildsFollowing: followerCount })}
+        </Text>
+
+        {onOpenInsights && (
+          <Text variant="body-sm/normal">
+            {intl.format(t.PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS, { onClick: openInsights })}
+          </Text>
+        )}
+      </Stack>
+    );
+  };
+
   return (
     <ConfirmModal
       {...props}
       title="Are you sure?"
-      confirmText="Confirm"
+      confirmText={intl.string(t.CONFIRM)}
       variant="primary"
-      onConfirm={() => client.messages.publish(message)}
+      onConfirm={publish}
     >
-      {followerCount === null ? (
-        <Spinner />
-      ) : (
-        <Stack gap={20}>
-          <Text variant="body-md/normal">
-            This message will be sent to {target} following this channel. You can edit or delete this message later, and
-            it will update correspondingly in each following server.
-          </Text>
-
-          {onOpenInsights && (
-            <Text variant="body-sm/normal">
-              Announcement stats can be found in{' '}
-              <TextButton text="Server Insights." textVariant="body-sm/normal" onClick={openInsights} />
-            </Text>
-          )}
-        </Stack>
-      )}
+      <div className={styles.text}>{renderText()}</div>
     </ConfirmModal>
   );
 };

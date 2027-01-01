@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Zpráva přeposlána!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Připomenutí bylo přidáno.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Nastavit vlastní připomenutí",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord nemůže připnout tuto zprávu. Možná jsi dosáhl/a limitu {maxPins} připevněných zpráv v kanále #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord nemůže připnout tuto zprávu. Možná jsi přesáhl/a limit {maxPins} připnutých zpráv v tomto kanálu.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Rozbil jsi připínáček",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Tato zpráva bude odeslána na všechny servery sledující tento kanál. Později můžeš tuto zprávu upravit nebo odstranit – aktualizuje se také na všech sledujících serverech.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Tato zpráva bude odeslána na **{numGuildsFollowing, plural, one {# server} few {# servery} other {# serverů}}** sledující tento kanál. Později můžeš tuto zprávu upravit nebo odstranit – aktualizuje se také na všech sledujících serverech.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Statistky oznámení najdeš v [přehledech serveru](onClick).",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Dosáhl jsi svého limitu 10 zveřejněných zpráv za hodinu. Líbí se nám ale tvůj zápal, tak to prosím zkus zase za {retryAfter, plural, one {# minutu} other {# minut}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Ajaj, vyskakovací okno.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Je nám líto, něco se pokazilo.",
+  "TRY_AGAIN": "Zkusit znovu",
+  "UNPIN_MESSAGE_FAILED_BODY": "Z nějakého důvodu se Discordu nepovedlo zprávu odepnout. Omlouváme se.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Připínáček se zasekl!"
+}

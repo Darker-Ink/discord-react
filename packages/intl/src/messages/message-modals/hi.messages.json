@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "मैसेज फ़ॉरवर्ड किया गया!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "रिमाइंडर ऐड किया गया.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "कस्टम रिमाइंडर सेट करें",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord इन मैसेज को पिन नहीं कर पा रहा है. आप इस चैनल #{channelName} में #{maxPins} पिन करने की लिमिट को पूरा कर चुके हैं.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord इन मैसेज को पिन नहीं कर पा रहा है. आपने इस चैनल में{maxPins} पिन की सीमा को पार कर लिया है.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "पिन हट गया है",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "यह मैसेज इस चैनल को फ़ॉलो करने वाले सभी सर्वर को भेजा जाएगा. आप बाद में इस मैसेज को बदल या हटा सकते हैं, और उसी के मुताबिक यह हरेक फ़ॉलो करने वाले सर्वर में अपडेट हो जाएगा.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "यह मैसेज इस चैनल को फ़ॉलो करने वाले **{numGuildsFollowing, number} सर्वर** को भेजा जाएगा. आप बाद में इस मैसेज को बदल या हटा सकते हैं, और उसी के मुताबिक यह हरेक फ़ॉलो करने वाले सर्वर में अपडेट हो जाएगा.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "अनाउंसमेंट से जुड़े स्टैट्स [सर्वर इनसाईट में मिल सकते हैं.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "आप अपने हर घंटे 10 पब्लिश किए गए मैसेज सीमा तक पहुंच गए हैं. लेकिन हमें यह जूनून पसंद है, इसलिए कृपया {retryAfter, number} मिनट में फिर से कोशिश करें.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "अह-ओह, एक पॉप अप बॉक्स.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "सॉरी, कुछ गड़बड़ी हुई है.",
+  "TRY_AGAIN": "फिर से कोशिश करें",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord किसी वजह से इस मैसेज को अनपिन नहीं कर पाया. उसके लिए माफी चाहते है.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "पिन अटक गया है!"
+}

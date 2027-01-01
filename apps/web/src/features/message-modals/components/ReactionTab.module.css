@@ -1,11 +1,8 @@
 .tab {
   display: flex;
   align-items: center;
-  box-sizing: border-box;
-  height: 32px;
   margin-block-end: var(--space-8);
-  margin-inline-end: var(--space-16);
-  padding-inline: var(--space-8);
+  padding-inline: var(--space-4);
   border-radius: var(--radius-sm);
   overflow: hidden;
   cursor: pointer;
@@ -23,26 +20,31 @@
   background-color: var(--background-mod-strong);
 }
 
-.super {
-  --super-color: var(--background-brand);
-
-  border: 1px solid color-mix(in srgb, var(--super-color) 10%, transparent);
-  background-color: color-mix(in srgb, var(--super-color) 5%, transparent);
+.super,
+.super:hover {
+  border: 1px solid color-mix(in srgb, var(--super-background) 5%, transparent);
+  background-color: color-mix(in srgb, var(--super-background) 2.5%, transparent);
 }
 
-.super.selected {
-  border-color: color-mix(in srgb, var(--super-color) 40%, transparent);
-  background-color: color-mix(in srgb, var(--super-color) 25%, transparent);
+.super.selected,
+.super.selected:hover {
+  border-color: color-mix(in srgb, var(--super-background) calc(1.1 * var(--super-opacity)), transparent);
+  background-color: color-mix(in srgb, var(--super-background) var(--super-opacity), transparent);
 }
 
 .super .count {
-  color: color-mix(in srgb, var(--super-color) 40%, var(--text-default));
+  color: var(--super-text);
 }
 
+/* The space around it is part of the image, for its sprite too. */
 .tab .emoji {
-  line-height: 24px;
+  box-sizing: content-box;
   width: 24px;
   height: 24px;
-  margin-inline-end: var(--space-8);
+  padding-block: var(--space-4);
+  padding-inline: var(--space-4) var(--space-8);
+  line-height: 24px;
+  background-origin: content-box;
+  background-clip: content-box;
   object-fit: contain;
 }

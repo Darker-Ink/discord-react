@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Meddelandet har vidarebefordrats!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Påminnelse tillagd.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Ställ in anpassad påminnelse",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord kan inte fästa meddelandet. Du kanske har nått gränsen på {maxPins} fästa meddelanden i kanalen #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord kan inte fästa meddelandet. Du kanske har nått gränsen på {maxPins} fästa meddelanden i denna kanal.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Nålen gick sönder",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Det här meddelandet skickas till alla servrar som följer den här kanalen. Du kan redigera eller radera det här meddelandet senare och det kommer att uppdateras på motsvarande sätt på de följande servrarna.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Det här meddelandet skickas till **{numGuildsFollowing, plural, one {# server} other {# servrar}}** som följer den här kanalen. Du kan redigera eller radera det här meddelandet senare och det kommer att uppdateras på motsvarande sätt på de följande servrarna.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Meddelandestatistik hittas i [Server Insights.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Du har nått gränsen på 10 publicerade meddelanden per timme. Men vi älskar din entusiasm, så försök igen om {retryAfter, plural, one {# minut} other {# minuter}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Åh nej, en pop-up-ruta.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Tyvärr, något gick snett.",
+  "TRY_AGAIN": "Försök igen",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord misslyckades av någon anledning med att lossa meddelandet. Ledsen för det.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Nålen sitter för hårt!"
+}

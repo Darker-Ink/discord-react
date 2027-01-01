@@ -18,7 +18,11 @@ export const AttachmentPreview = ({ attachment }: { attachment: PreviewableAttac
   const url = fileUrl ?? attachment.url;
 
   if (attachment.type !== 'image') {
-    return <AttachmentFileIcon filename={attachment.filename} />;
+    return (
+      <div className={styles.fileIcon}>
+        <AttachmentFileIcon filename={attachment.filename} />
+      </div>
+    );
   }
 
   return url ? <img className={styles.image} src={url} alt="" /> : null;

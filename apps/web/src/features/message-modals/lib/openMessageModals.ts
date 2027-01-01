@@ -1,17 +1,13 @@
 import { Permissions, type Message } from '@discord-react/core';
 import type { APIMessage, APIPoll, MessageReaction } from 'discord-mana';
 import { messageModals } from '@/features/message-modals/modals';
-import { openFullProfile } from '@/features/user-profile';
 import { openReport } from '@/features/users/lib/report/openReport';
 import { client } from '@/shared/lib/client';
 import { getPermissions } from '@/shared/lib/getPermissions';
-import { getDestinations } from './getDestinations';
 import type { ForwardSelection } from './forward';
 import { toModalMessage } from './toModalMessage';
 
 const getChannel = ({ channel_id: channelId }: Message) => client.stores.channels.getState().channels[channelId];
-
-const getUserId = () => client.stores.currentUser.getState().user?.id;
 
 const canManage = (message: Message) => {
   return Boolean(getChannel(message)?.guild_id) && getPermissions(message.channel_id).can(Permissions.ManageMessages);
@@ -55,24 +51,15 @@ export const openRemoveEmbeds = (message: Message) => {
 };
 
 export const openForward = (message: Message, selection?: ForwardSelection) => {
-  return messageModals.forward.open({
-    message: toModalMessage(message),
-    origin: getChannel(message),
-    destinations: getDestinations(),
-    selection,
-  });
+  return messageModals.forward.open({ message: toModalMessage(message), selection });
 };
 
 /** Who reacted. Opens on the given reaction. */
 export const openReactions = (message: Message, initialReaction?: Pick<MessageReaction, 'emoji' | 'type'>) => {
-  const guildId = getChannel(message)?.guild_id;
-
   return messageModals.reactions.open({
     message: toModalMessage(message),
     initialReaction,
-    currentUserId: getUserId(),
     canManageMessages: canManage(message),
-    onOpenProfile: (user) => openFullProfile(user, guildId),
   });
 };
 
@@ -86,6 +73,5 @@ export const openPollVotes = (message: APIMessage, initialAnswerId?: number) => 
   return messageModals.pollVotes.open({
     message: message as APIMessage & { poll: APIPoll },
     initialAnswerId,
-    onOpenProfile: (user) => openFullProfile(user, message.guild_id),
   });
 };

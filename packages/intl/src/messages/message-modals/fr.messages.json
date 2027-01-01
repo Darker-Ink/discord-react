@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Message transféré !",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Rappel ajouté.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Définir le rappel personnalisé",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord ne peut pas épingler ce message. Tu as peut-être atteint la limite de {maxPins} épinglages dans le salon #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord ne peut pas épingler ce message. Tu as peut-être atteint la limite de {maxPins} épinglages dans ce salon.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Trêve d'épinglage",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Ce message va être envoyé à tous les serveurs qui suivent ce salon. Tu pourras toujours modifier ou supprimer ce message plus tard, et il sera mis à jour sur tous les serveurs abonnés.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Ce message va être envoyé à **{numGuildsFollowing, plural, one {# serveur qui suit} other {# serveurs qui suivent}}** ce salon. Tu pourras toujours modifier ou supprimer ce message plus tard, et il sera mis à jour sur tous les serveurs abonnés.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Les statistiques des annonces se trouvent dans les [analyses de serveur.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Tu as atteint ta limite de 10 messages par heure. Nous apprécions ton enthousiasme, merci de réessayer dans {retryAfter, plural, one {# minute} other {# minutes}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Oh, oh. Une boîte de dialogue.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Désolé, une erreur s'est produite.",
+  "TRY_AGAIN": "Réessayer",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord n'a pas été capable de désépingler ce message, pour une raison quelconque. Désolé de ce contretemps.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Ce message est trop bien épinglé !"
+}

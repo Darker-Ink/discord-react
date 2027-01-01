@@ -5,3 +5,17 @@
   margin-inline-start: var(--space-16);
   object-fit: contain;
 }
+
+.fileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 130px;
+  margin-top: calc(var(--space-16) * -1);
+}
+
+.fileIcon img {
+  width: 72px;
+  height: 96px;
+}

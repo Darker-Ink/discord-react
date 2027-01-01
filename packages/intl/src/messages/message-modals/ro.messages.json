@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Mesaj redirecționat!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Memento adăugat.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Setează un memento personalizat",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord nu poate să fixeze acel mesaj. Este posibil să fi atins limita de {maxPins} fixări pe canalul #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord nu poate fixa acel mesaj. Este posibil să fi atins limita de {maxPins} fixări pe acest canal.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Fixarea a eșuat",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Acest mesaj va fi trimis la toate serverele care urmăresc acest canal. Îl poți edita sau șterge mai târziu și mesajul va fi actualizat în mod corespunzător pe fiecare server urmăritor.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Acest mesaj se va trimite către **{numGuildsFollowing, plural, one {# server care urmărește acest canal} other {# servere care urmăresc acest canal}}**. Poți edita sau șterge mesajul mai târziu, iar acesta se va actualiza pe fiecare server urmăritor.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Statisticile pentru anunțuri pot fi găsite în [Analiză server.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Ai atins deja limita de 10 mesaje publicate pe oră. Însă ne place entuziasmul tău, așa că te rugăm să încerci din nou în {retryAfter, plural, one {# minut} other {# minute}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Vai, o casetă pop-up.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Ne pare rău, ceva nu a mers bine.",
+  "TRY_AGAIN": "Încearcă din nou",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord a eșuat să anuleze fixarea acelui mesaj dintr-un motiv oarecare. Ne pare rău pentru asta.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Funcția de fixare este blocată!"
+}

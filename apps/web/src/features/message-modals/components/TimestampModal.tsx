@@ -58,7 +58,13 @@ export const TimestampModal = ({ value, onSave, ...props }: TimestampModalProps)
     >
       <Stack gap={16}>
         <Stack gap={8}>
-          <DateTimeFields value={date} onChange={setDate} intervalInMinutes={30} />
+          <DateTimeFields
+            autoFocus
+            value={date}
+            onChange={setDate}
+            intervalInMinutes={30}
+            includeSeconds={format === 'S' || format === 'T'}
+          />
 
           <Text variant="body-sm/normal" color="text-muted">
             {describeTimeZone(date)} · Everyone sees this in their own local time

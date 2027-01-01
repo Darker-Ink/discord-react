@@ -1,16 +1,17 @@
-import { Heading, PollsIcon, Text, tokens } from 'discord-mana';
+import { Heading, Text } from 'discord-mana';
+import noVotes from '@/features/message-modals/assets/no-votes.svg';
 import styles from './NoVotes.module.css';
 
 export const NoVotes = () => (
   <div className={styles.empty}>
-    <PollsIcon size="custom" width={64} height={64} color={tokens.colors.ICON_MUTED} />
+    <img className={styles.image} src={noVotes} alt="" width={106} height={100} />
 
-    <div>
-      <Heading variant="heading-md/semibold">Nothing to see here</Heading>
+    <Heading variant="heading-lg/semibold" color="text-muted">
+      Nothing to see here
+    </Heading>
 
-      <Text variant="body-md/normal" color="text-muted">
-        There are no votes for this answer
-      </Text>
-    </div>
+    <Text className={styles.note} variant="body-md/normal" color="text-muted">
+      There are no votes for this answer
+    </Text>
   </div>
 );

@@ -43,6 +43,7 @@ export const linkModals = {
     confirmText: 'Continue',
     variant: 'primary',
     setting: 'openInBrowser',
+    settingLabel: "Open and don't bother me again.",
     onConfirm: () => openLink(url),
   })),
 

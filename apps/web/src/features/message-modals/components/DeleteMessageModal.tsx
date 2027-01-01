@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Checkbox, ConfirmModal, showToast, Stack, type APIMessage, type ModalRenderProps } from 'discord-mana';
-import { errorMessage } from '@/features/modals';
+import { Checkbox, Modal, Stack, type APIMessage, type ModalRenderProps } from 'discord-mana';
 import { isPublished } from '@/features/message-modals/lib/messages';
+import { runInBackground } from '@/features/message-modals/lib/runInBackground';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { ProTip } from '@/shared/components/ProTip';
 import { client } from '@/shared/lib/client';
@@ -21,21 +21,19 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
   const wasPublished = isPublished(message);
 
   const confirm = () => {
-    if (shouldReport && onReport) {
-      onReport(() => {
-        client.messages.delete(message).catch((error: unknown) => {
-          showToast({ text: errorMessage(error), variant: 'critical' });
-        });
-      });
+    const deleteNow = () => runInBackground(() => client.messages.delete(message));
 
-      return;
+    if (shouldReport && onReport) {
+      onReport(deleteNow);
+    } else {
+      deleteNow();
     }
 
-    return client.messages.delete(message);
+    props.onClose();
   };
 
   return (
-    <ConfirmModal
+    <Modal
       {...props}
       title={wasPublished ? 'Are you sure?' : 'Delete Message'}
       subtitle={
@@ -43,8 +41,10 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
           ? 'This message will be deleted in all servers following this channel. It may take some time before it’s removed from all servers.'
           : 'Are you sure you want to delete this message?'
       }
-      confirmText="Delete"
-      onConfirm={confirm}
+      actions={[
+        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
+        { text: 'Delete', variant: 'critical-primary', onClick: confirm },
+      ]}
     >
       <Stack gap={20}>
         <MessagePreview message={message} />
@@ -63,6 +63,6 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
           </ProTip>
         )}
       </Stack>
-    </ConfirmModal>
+    </Modal>
   );
 };

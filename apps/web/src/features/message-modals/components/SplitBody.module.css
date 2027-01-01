@@ -1,17 +1,21 @@
+.divider {
+  padding-top: var(--space-16);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 /* As tall as the modal can get. */
 .body {
   display: flex;
   height: 100vh;
   min-height: 1px;
-  margin-top: var(--space-16);
   padding-inline-start: var(--space-24);
-  border-top: 1px solid var(--border-subtle);
 }
 
 .sidebar {
   flex: 0 0 auto;
   box-sizing: border-box;
   width: var(--sidebar-width);
+  padding-inline-end: var(--sidebar-gap);
   margin-top: var(--space-16);
   border-inline-end: 1px solid var(--border-subtle);
 }

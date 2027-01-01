@@ -1,68 +1,70 @@
-import type { ReactNode } from 'react';
-import { Text } from 'discord-mana';
+import { getSnowflakeTime } from '@discord-react/core';
+import { ForumIcon, Text, TextIcon, tokens } from 'discord-mana';
+import { ChannelType } from 'discord-api-types/v10';
 import {
   getDestinationName,
+  getDestinationPlace,
   type ChannelDestination,
   type Destination,
 } from '@/features/message-modals/lib/destinations';
-import { ChannelIcon } from '@/shared/components/ChannelIcon';
-import { getDisplayNames, getUserTag } from '@/shared/lib/names';
+import { formatShortDate } from '@/shared/lib/formatShortDate';
 import styles from './DestinationDetails.module.css';
 
-const Muted = ({ children }: { children: ReactNode }) => (
-  <Text variant="body-xs/normal" color="text-muted" lineClamp={1}>
-    {children}
-  </Text>
-);
+const ThreadPlace = ({ channel, parent }: ChannelDestination) => {
+  const ParentIcon = parent?.type === ChannelType.GuildForum ? ForumIcon : TextIcon;
+  const { last_message_id: lastMessageId } = channel;
 
-const ThreadParent = ({ parent, lastMessageAt }: Required<Pick<ChannelDestination, 'parent'>> & ChannelDestination) => (
-  <div className={styles.parent}>
-    <ChannelIcon channel={parent} size="custom" width={12} height={12} />
+  return (
+    <div className={styles.thread}>
+      <ParentIcon className={styles.icon} color={tokens.colors.TEXT_SUBTLE} />
 
-    <Text variant="body-xs/medium" color="text-subtle" lineClamp={1}>
-      {parent.name}
-      {lastMessageAt && ` • ${lastMessageAt.toLocaleDateString()}`}
-    </Text>
-  </div>
-);
+      <Text variant="body-xs/medium" color="text-subtle" lineClamp={1}>
+        {parent?.name}
+      </Text>
 
-const Place = ({ destination }: { destination: Destination }) => {
-  switch (destination.type) {
-    case 'user':
-      return <Muted>{getUserTag(destination.user)}</Muted>;
+      {lastMessageId && (
+        <>
+          <Text className={styles.separator} variant="body-xs/medium" color="text-subtle">
+            •
+          </Text>
 
-    case 'group':
-      return destination.channel.name ? <Muted>{getDisplayNames(destination.recipients)}</Muted> : null;
+          <Text variant="body-xs/medium" color="text-subtle">
+            {formatShortDate(getSnowflakeTime(lastMessageId))}
+          </Text>
+        </>
+      )}
+    </div>
+  );
+};
 
-    case 'channel':
-      return destination.parent ? (
-        <ThreadParent {...destination} parent={destination.parent} />
-      ) : (
-        <Muted>{destination.guild?.name}</Muted>
-      );
-  }
+const isInThread = (destination: Destination): destination is ChannelDestination => {
+  return destination.type === 'channel' && destination.parent !== undefined;
 };
 
 interface DestinationDetailsProps {
   destination: Destination;
+  isDisabled?: boolean;
 
   /** Shown instead of where it is. */
   problem?: string;
 }
 
 /** A destination's name with where it is under it. */
-export const DestinationDetails = ({ destination, problem }: DestinationDetailsProps) => (
-  <div className={styles.details}>
-    <Text tag="strong" variant="body-md/semibold" color={problem ? 'text-muted' : undefined} lineClamp={1}>
-      {getDestinationName(destination)}
-    </Text>
+export const DestinationDetails = ({ destination, isDisabled = false, problem }: DestinationDetailsProps) => {
+  const place = problem ?? getDestinationPlace(destination);
+  const content = !problem && isInThread(destination) ? <ThreadPlace {...destination} /> : place;
 
-    {problem ? (
-      <Text variant="body-xs/normal" color="text-muted" lineClamp={2}>
-        {problem}
+  return (
+    <div className={styles.details}>
+      <Text tag="strong" variant="body-md/semibold" color={isDisabled ? 'text-muted' : undefined} lineClamp={1}>
+        {getDestinationName(destination)}
       </Text>
-    ) : (
-      <Place destination={destination} />
-    )}
-  </div>
-);
+
+      {content && (
+        <Text variant="body-xs/normal" color="text-muted" lineClamp={problem ? 2 : 1}>
+          {content}
+        </Text>
+      )}
+    </div>
+  );
+};

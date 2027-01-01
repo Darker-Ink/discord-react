@@ -1,0 +1,17 @@
+{
+  "MESSAGE_FORWARD_SUCCESS": "Meldingen er videresendt!",
+  "MESSAGE_REMINDERS_CREATE_SUCCESS": "Påminnelse lagt til.",
+  "MESSAGE_REMINDERS_SET_CUSTOM": "Angi egendefinert påminnelse",
+  "PIN_MESSAGE_TOO_MANY_BODY": "Discord kan ikke feste denne meldingen. Du kan ha nådd grensen på {maxPins} fester i kanalen #{channelName}.",
+  "PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL": "Discord kan ikke feste denne meldingen. Du kan ha nådd grensen på {maxPins} fester i denne kanalen.",
+  "PIN_MESSAGE_TOO_MANY_TITLE": "Festet ble ødelagt",
+  "PUBLISH_FOLLOWED_NEWS_BODY": "Denne meldingen blir sendt til alle serverne som følger denne kanalen. Du kan redigere eller slette denne meldingen senere, og den oppdateres tilsvarende på hver server som følger.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "Denne meldingen blir sendt til **{numGuildsFollowing, plural, one {# server} other {# servere}}** som følger denne kanalen. Du kan redigere eller slette denne meldingen senere, og den oppdateres tilsvarende på hver server som følger.",
+  "PUBLISH_FOLLOWED_NEWS_BODY_SETTINGS_INSIGHTS": "Du finner statistikk om kunngjøringer i [Serverinnsikt.](onClick)",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_BODY": "Du har nådd grensen på 10 publiserte meldinger i timen. Men vi digger entusiasmen, så prøv igjen om {retryAfter, plural, one {# minutt} other {# minutter}}.",
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Hoppsann, en pop up-boks.",
+  "PUBLISH_FOLLOWED_NEWS_GENERIC_BODY": "Beklager, noe gikk galt.",
+  "TRY_AGAIN": "Prøv på nytt",
+  "UNPIN_MESSAGE_FAILED_BODY": "Discord kunne ikke løsne den meldingen av en eller annen grunn. Beklager for det.",
+  "UNPIN_MESSAGE_FAILED_TITLE": "Festet sitter fast!"
+}

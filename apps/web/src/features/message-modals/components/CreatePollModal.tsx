@@ -1,3 +1,4 @@
+import type { Channel } from '@discord-react/core';
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   Button,
@@ -7,7 +8,6 @@ import {
   Modal,
   PlusSmallIcon,
   Select,
-  Stack,
   TextArea,
   type ModalRenderProps,
 } from 'discord-mana';
@@ -24,33 +24,45 @@ import {
 import { CREATE_POLL_KEY, pollModals } from '@/features/message-modals/lib/pollModals';
 import { formatSchedule } from '@/features/message-modals/lib/schedule';
 import { scheduleModals } from '@/features/message-modals/lib/scheduleModals';
-import type { EmojiPickerOptions } from '@/shared/components/EmojiButton';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { PollAnswerField } from './PollAnswerField';
 import styles from './CreatePollModal.module.css';
 
 interface CreatePollModalProps extends ModalRenderProps {
-  channelId: string;
+  channel: Channel;
 
   /** What to start with, like from a command. */
   initial?: Partial<PollDraft>;
-
-  emojiPicker?: EmojiPickerOptions;
 }
 
-export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: CreatePollModalProps) => {
-  const { draft, errors, update, updateAnswer, addAnswer, removeAnswer, validate, canAddAnswer, canRemoveAnswer } =
-    usePollDraft(initial);
+export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalProps) => {
+  const {
+    draft,
+    errors,
+    update,
+    setQuestion,
+    setAnswerText,
+    updateAnswer,
+    addAnswer,
+    removeAnswer,
+    validate,
+    canAddAnswer,
+    canRemoveAnswer,
+  } = usePollDraft(initial);
 
   const { question, answers, allowMultiselect, duration } = draft;
+  const emojiPicker = useEmojiPicker(channel);
   const [scheduledFor, setScheduledFor] = useState<Date>();
   const [addedAnswerId, setAddedAnswerId] = useState<string>();
 
   const formRef = useRef<HTMLFormElement>(null);
   const questionRef = useRef<HTMLTextAreaElement>(null);
+  const addButtonRef = useRef<HTMLButtonElement>(null);
   const answerRefs = useRef(new Map<string, HTMLInputElement | null>());
+  const removeButtonRefs = useRef(new Map<string, HTMLButtonElement | null>());
 
   const { submit, isPending, error } = useSubmit(
-    () => sendPoll(channelId, toPollRequest(draft), scheduledFor),
+    () => sendPoll(channel.id, toPollRequest(draft), scheduledFor),
     props.onClose,
   );
 
@@ -92,8 +104,16 @@ export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: C
   };
 
   const remove = (index: number) => {
+    const neighbor = answers[index + 1] ?? answers[index - 1];
+
     removeAnswer(answers[index].id);
-    goToAnswer(index === 0 ? 1 : index - 1);
+
+    // The last answer can't be removed.
+    if (answers.length === 2) {
+      addButtonRef.current?.focus();
+    } else {
+      removeButtonRefs.current.get(neighbor.id)?.focus();
+    }
   };
 
   const postOnShortcut = (event: KeyboardEvent) => {
@@ -128,6 +148,7 @@ export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: C
         actions={[
           {
             type: 'button',
+            fullWidth: false,
             variant: scheduledFor ? 'active' : 'secondary',
             icon: CalendarPlusIcon,
             'aria-label': scheduledFor ? `Scheduling for ${formatSchedule(scheduledFor)}` : 'Schedule Poll',
@@ -137,7 +158,7 @@ export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: C
           { type: 'submit', variant: 'primary', text: 'Post', loading: isPending, autoFocus: false },
         ]}
       >
-        <Stack gap={24}>
+        <div className={styles.fields}>
           <TextArea
             autoFocus
             autosize
@@ -149,11 +170,11 @@ export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: C
             inputRef={questionRef}
             value={question}
             error={errors.question}
-            onChange={(value) => update({ question: value })}
+            onChange={setQuestion}
           />
 
-          <Field label="Answers" role="group">
-            <div className={styles.answers}>
+          <div className={styles.answers}>
+            <Field label="Answers" role="group">
               {answers.map((answer, index) => (
                 <PollAnswerField
                   key={answer.id}
@@ -163,22 +184,32 @@ export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: C
                   error={errors.answers[answer.id]}
                   canRemove={canRemoveAnswer}
                   emojiPicker={emojiPicker}
-                  onChange={(changes) => updateAnswer(answer.id, changes)}
+                  onTextChange={(text) => setAnswerText(answer.id, text)}
+                  onEmojiChange={(emoji) => updateAnswer(answer.id, { emoji })}
                   onRemove={() => remove(index)}
                   onNext={() => goToNextAnswer(index)}
                   inputRef={(input) => {
                     answerRefs.current.set(answer.id, input);
+                  }}
+                  removeButtonRef={(button) => {
+                    removeButtonRefs.current.set(answer.id, button);
                   }}
                 />
               ))}
 
               {canAddAnswer && (
                 <div className={styles.add}>
-                  <Button variant="secondary" icon={PlusSmallIcon} text="Add another answer" onClick={add} />
+                  <Button
+                    variant="secondary"
+                    icon={PlusSmallIcon}
+                    text="Add another answer"
+                    buttonRef={addButtonRef}
+                    onClick={add}
+                  />
                 </div>
               )}
-            </div>
-          </Field>
+            </Field>
+          </div>
 
           <Select
             fullWidth
@@ -188,7 +219,7 @@ export const CreatePollModal = ({ channelId, initial, emojiPicker, ...props }: C
             value={duration}
             onSelectionChange={(value) => update({ duration: value as number })}
           />
-        </Stack>
+        </div>
       </Modal>
     </form>
   );

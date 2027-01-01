@@ -1,6 +1,7 @@
 import type { MessageReference } from '@discord-react/core';
-import { ReactionType, type APIUser, type MessageReaction } from 'discord-mana';
+import { ReactionType, type APIUser } from 'discord-mana';
 import { client } from '@/shared/lib/client';
+import type { ReactionReference } from './reactions';
 
 const PEOPLE_PER_PAGE = 100;
 
@@ -13,7 +14,7 @@ const toPage = (people: APIUser[] = []): PeoplePage => ({ people, hasMore: peopl
 
 export const loadReactionPeople = async (
   message: MessageReference,
-  { emoji, type }: MessageReaction,
+  { emoji, type }: ReactionReference,
   after?: string,
 ) => {
   return toPage(await client.messages.getReactors(message, emoji, PEOPLE_PER_PAGE, type === ReactionType.BURST, after));
