@@ -1,5 +1,5 @@
 import { navigate } from 'wouter/use-browser-location';
-import { QuickSwitcherMenu } from '@/features/account/components/quick-switcher/QuickSwitcherMenu';
+import { renderQuickSwitcherMenu } from '@/features/account/components/quick-switcher/QuickSwitcherMenu';
 import { openConversation } from '@/features/dms';
 import { client } from '@/shared/lib/client';
 import { getChannelPath, getOpenGuildId, SETTINGS_PATH } from '@/shared/lib/routes';
@@ -55,6 +55,6 @@ export const openQuickSwitcher = () => {
     search,
     watch: client.stores.members.subscribe,
     onSelect: (result) => void goTo(result),
-    renderMenu: (result, props) => <QuickSwitcherMenu result={result} {...props} />,
+    renderMenu: renderQuickSwitcherMenu,
   });
 };

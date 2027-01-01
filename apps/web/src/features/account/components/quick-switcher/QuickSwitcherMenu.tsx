@@ -2,6 +2,7 @@ import { isThread } from '@discord-react/core';
 import { ChannelMenu, ThreadMenu } from '@/features/channel-list';
 import { PrivateChannelMenu, UserMenu } from '@/features/user-menu';
 import { GuildMenu } from '@/shared/components/GuildMenu';
+import type { ContextMenuProps } from '@/shared/hooks/useContextMenu';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import type { QuickSwitcherResult } from '@/features/account/lib/quickSwitcher/types';
 
@@ -30,7 +31,7 @@ const ChannelResultMenu = ({ result: { id }, onClose }: MenuProps) => {
 };
 
 /** The same menu as in the lists. Parts of the app and links have none. */
-export const QuickSwitcherMenu = ({ result, onClose }: MenuProps) => {
+const QuickSwitcherMenu = ({ result, onClose }: MenuProps) => {
   if (result.type === 'page' || result.type === 'link') {
     return null;
   }
@@ -46,3 +47,7 @@ export const QuickSwitcherMenu = ({ result, onClose }: MenuProps) => {
       return <ChannelResultMenu result={result} onClose={onClose} />;
   }
 };
+
+export const renderQuickSwitcherMenu = (result: QuickSwitcherResult, props: ContextMenuProps) => (
+  <QuickSwitcherMenu result={result} {...props} />
+);
