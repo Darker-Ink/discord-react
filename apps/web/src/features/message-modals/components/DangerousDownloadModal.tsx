@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, type ModalRenderProps } from 'discord-mana';
 import { DOWNLOAD_ARTWORK } from '@/shared/lib/artwork';
 import { openLink } from '@/features/message-modals/lib/links';
@@ -17,11 +18,11 @@ export const DangerousDownloadModal = ({ url, ...props }: DangerousDownloadModal
       {...props}
       gradientColor="blue"
       graphic={DOWNLOAD_ARTWORK}
-      title="Potential Dangerous Download"
-      subtitle="Woah there! While programs downloaded from the internet may be beneficial, this type of file can damage your device or steal your personal data. Make sure to only run executables from developers that you trust!"
+      title={intl.string(t.SUSPICIOUS_DOWNLOAD_WARNING_TITLE)}
+      subtitle={intl.string(t.SUSPICIOUS_DOWNLOAD_WARNING_BODY)}
       actions={[
-        { text: 'Close', variant: 'primary', onClick: props.onClose },
-        { text: 'Continue to download', variant: 'secondary', onClick: download },
+        { text: intl.string(t.SUSPICIOUS_DOWNLOAD_WARNING_CANCEL), variant: 'primary', onClick: props.onClose },
+        { text: intl.string(t.SUSPICIOUS_DOWNLOAD_WARNING_DOWNLOAD), variant: 'secondary', onClick: download },
       ]}
     />
   );

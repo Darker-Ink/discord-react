@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { APIUser } from 'discord-mana';
 import { defineAlert, defineConfirm } from '@/features/modals';
 
@@ -8,31 +9,31 @@ interface AuthorProps {
 /** For jumping to a message by someone they don't want to see. */
 export const jumpModals = {
   jumpToBlocked: defineAlert(({ author }: AuthorProps) => ({
-    title: 'Soo... you blocked this person',
-    subtitle: `You'll need to unblock ${author.username} before you can jump to their message.`,
+    title: intl.string(t.UNBLOCK_TO_JUMP_TITLE),
+    subtitle: intl.formatToPlainString(t.UNBLOCK_TO_JUMP_BODY, { name: author.username }),
     size: 'sm',
   })),
 
   jumpToIgnored: defineAlert(({ author }: AuthorProps) => ({
-    title: 'Soo... you ignored this person',
-    subtitle: `You'll need to unignore ${author.username} before you can jump to their message.`,
+    title: intl.string(t.UNIGNORE_TO_JUMP_TITLE),
+    subtitle: intl.formatToPlainString(t.UNIGNORE_TO_JUMP_BODY, { name: author.username }),
     size: 'sm',
   })),
 
   /** In DMs, and in servers where they can time out members. */
   jumpToSpammer: defineConfirm(({ author, onJump }: AuthorProps & { onJump: () => void }) => ({
-    title: 'Are you sure?',
-    subtitle: `${author.username} is likely a spammer. Are you sure you want to jump to their message?`,
+    title: intl.string(t.ARE_YOU_SURE_PROMPT),
+    subtitle: intl.formatToPlainString(t.JUMP_REJECTED_SPAM_MODERATOR_BODY, { name: author.username }),
     size: 'sm',
-    confirmText: 'Jump to Message',
+    confirmText: intl.string(t.JUMP_TO_MESSAGE),
     variant: 'primary',
     onConfirm: onJump,
   })),
 
   /** Everywhere else, where spammers' messages stay hidden. */
   hiddenSpammer: defineAlert(({ author }: AuthorProps) => ({
-    title: 'This person is likely a spammer',
-    subtitle: `You cannot jump to ${author.username}'s message.`,
+    title: intl.string(t.JUMP_REJECTED_SPAM_TITLE),
+    subtitle: intl.formatToPlainString(t.JUMP_REJECTED_SPAM_BODY, { name: author.username }),
     size: 'sm',
   })),
 };

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Modal, Stack, type ModalRenderProps } from 'discord-mana';
 import { openLink, splitLink, trustLink } from '@/features/message-modals/lib/links';
@@ -25,19 +26,21 @@ export const LinkWarningModal = ({ url, ...props }: LinkWarningModalProps) => {
     <Modal
       {...props}
       size="md"
-      title="Leaving Discord"
+      title={intl.string(t.MASKED_LINK_ALERT_V2_HEADER)}
       subtitle={
-        isApp ? (
-          <>
-            This link is trying to open <strong>an application on your device</strong>
-          </>
-        ) : (
-          'This link is taking you to the following website'
-        )
+        isApp
+          ? intl.format(t.MASKED_LINK_ALERT_V2_WARNING_PROTOCOL, {})
+          : intl.string(t.MASKED_LINK_ALERT_V2_WARNING_WEBSITE)
       }
       actions={[
-        { text: 'Go Back', variant: 'secondary', onClick: onClose },
-        { text: isApp ? 'Open Link' : 'Visit Site', variant: 'primary', onClick: visit },
+        { text: intl.string(t.GO_BACK), variant: 'secondary', onClick: onClose },
+        {
+          text: isApp
+            ? intl.string(t.MASKED_LINK_ALERT_V2_CONFIRM_PROTOCOL)
+            : intl.string(t.MASKED_LINK_ALERT_V2_CONFIRM_WEBSITE),
+          variant: 'primary',
+          onClick: visit,
+        },
       ]}
     >
       <Stack gap={12}>
@@ -46,9 +49,9 @@ export const LinkWarningModal = ({ url, ...props }: LinkWarningModalProps) => {
         <Checkbox
           labelType="secondary"
           label={
-            <>
-              Trust <strong>{isApp ? protocol.replace(':', '') : hostname}</strong> links from now on
-            </>
+            isApp
+              ? intl.format(t.MASKED_LINK_ALERT_V2_TRUST_PROTOCOL, { protocol: protocol.replace(':', '') })
+              : intl.format(t.MASKED_LINK_ALERT_V2_TRUST_WEBSITE, { domain: hostname })
           }
           checked={shouldTrust}
           onChange={setShouldTrust}

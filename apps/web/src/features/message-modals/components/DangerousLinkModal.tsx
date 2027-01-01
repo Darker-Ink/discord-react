@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, type ModalRenderProps } from 'discord-mana';
 import { WARNING_ARTWORK } from '@/shared/lib/artwork';
 import { LinkAddress } from './LinkAddress';
@@ -11,14 +12,9 @@ export const DangerousLinkModal = ({ url, ...props }: DangerousLinkModalProps) =
     {...props}
     gradientColor="blue"
     graphic={WARNING_ARTWORK}
-    title="Dangerous Website Ahead"
-    subtitle={
-      <>
-        Heads up, this link goes to <strong>a known abusive domain</strong>. Websites like these might try to trick you
-        into sharing personal information, steal your password, or install unwanted software on your device.
-      </>
-    }
-    actions={[{ text: 'Go Back', onClick: props.onClose }]}
+    title={intl.string(t.BAD_LINK_WARNING_TITLE_V2)}
+    subtitle={intl.format(t.BAD_LINK_WARNING_BODY_V2, {})}
+    actions={[{ text: intl.string(t.GO_BACK), onClick: props.onClose }]}
   >
     <LinkAddress url={url} />
   </ExpressiveModal>

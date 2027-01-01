@@ -52,7 +52,6 @@ export const messageConfirms = {
     children: (
       <Stack gap={20}>
         <MessagePreview message={message} />
-
         <ProTip>{intl.format(t.UNPIN_MESSAGE_CONTEXT_MENU_HINT, {})}</ProTip>
       </Stack>
     ),

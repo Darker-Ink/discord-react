@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal, type ModalOpener } from '@/features/modals';
 import { isTrustedLink, openLink } from './links';
 
@@ -37,21 +38,22 @@ export const linkModals = {
 
   /** For the desktop app, when something outside of it wants to open a link. */
   openInBrowser: defineConfirm(({ url }: LinkProps) => ({
-    title: 'Hold Up!',
-    subtitle: "You're about to open this link in an external browser. Do you want to continue?",
+    title: intl.string(t.OVERLAY_LINK_ALERT_TITLE),
+    subtitle: intl.string(t.OVERLAY_LINK_ALERT_BODY),
     size: 'md',
-    confirmText: 'Continue',
+    confirmText: intl.string(t.CONTINUE),
     variant: 'primary',
     setting: 'openInBrowser',
-    settingLabel: "Open and don't bother me again.",
+    settingLabel: intl.string(t.OVERLAY_LINK_ALERT_SECONDARY),
     onConfirm: () => openLink(url),
   })),
 
   noAccessToLink: defineAlert(({ kind = 'channel' }: { kind?: 'user' | 'channel' }) => ({
-    title: "You don't have access to this link.",
+    title: intl.string(t.INACCESSIBLE_CHANNEL_LINK_TITLE),
+
     subtitle:
       kind === 'user'
-        ? "This link is to a user you don't have access to."
-        : "This link is to a server or channel you don't have access to.",
+        ? intl.string(t.INACCESSIBLE_USER_LINK_SUBTITLE)
+        : intl.string(t.INACCESSIBLE_CHANNEL_LINK_SUBTITLE),
   })),
 };

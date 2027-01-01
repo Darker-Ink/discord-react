@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, type ModalRenderProps } from 'discord-mana';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
 
@@ -17,9 +18,9 @@ export const UrgentMessageModal = ({ onOpenMessage, ...props }: UrgentMessageMod
       {...props}
       gradientColor="blue"
       graphic={EMAIL_ARTWORK}
-      title="Urgent Message"
-      subtitle="There's an official message from the Discord team that needs your attention."
-      actions={[{ text: 'Okay', onClick: open }]}
+      title={intl.string(t.SYSTEM_DM_URGENT_MESSAGE_MODAL_HEADER)}
+      subtitle={intl.string(t.SYSTEM_DM_URGENT_MESSAGE_MODAL_BODY)}
+      actions={[{ text: intl.string(t.OKAY), onClick: open }]}
     />
   );
 };
