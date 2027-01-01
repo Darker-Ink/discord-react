@@ -1,11 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { GroupIcon, Heading, ScrollerThin, Spinner, Text } from 'discord-mana';
-import sparkleBottom from '@/features/events/assets/sparkle-bottom.svg';
-import sparkleTop from '@/features/events/assets/sparkle-top.svg';
 import { useInterestedUsers } from '@/features/events/hooks/useInterestedUsers';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { InterestedUserRow } from './InterestedUserRow';
+import { SparklingIcon } from './SparklingIcon';
 import styles from './InterestedTab.module.css';
 
 interface InterestedTabProps {
@@ -22,19 +21,9 @@ const MAX_USERS = 100;
 
 const Message = ({ children }: { children: ReactNode }) => (
   <div className={styles.message}>
-    <div className={styles.artwork}>
-      <img
-        className={styles.sparkleBottom}
-        src={sparkleBottom}
-        alt={intl.string(t.MEMBER_VERIFICATION_VERIFICATION_ICON)}
-      />
-
-      <div className={styles.circle}>
-        <GroupIcon size="custom" width={40} height={40} color="currentColor" />
-      </div>
-
-      <img src={sparkleTop} alt={intl.string(t.MEMBER_VERIFICATION_VERIFICATION_ICON)} />
-    </div>
+    <SparklingIcon>
+      <GroupIcon className={styles.groupIcon} size="custom" width={40} height={40} color="currentColor" />
+    </SparklingIcon>
 
     {children}
   </div>

@@ -28,8 +28,8 @@ export const useEventForm = ({ event, guild, inviteChannelId, onClose }: EventFo
   const [inviteUrl, setInviteUrl] = useState('');
 
   const create = async () => {
-    const created = await client.scheduledEvents.create(guild.id, toEventBody(draft));
-    const channelId = draft.channelId ?? inviteChannelId;
+    const created = await client.scheduledEvents.create(guild.id, toEventBody(draft, true));
+    const channelId = created?.channel_id ?? inviteChannelId;
 
     if (!created || !inviteChannelId || !channelId) {
       onClose();
@@ -48,7 +48,7 @@ export const useEventForm = ({ event, guild, inviteChannelId, onClose }: EventFo
   };
 
   const update = async (current: ScheduledEvent) => {
-    await client.scheduledEvents.update(current, toEventBody(draft));
+    await client.scheduledEvents.update(current, toEventBody(draft, false));
     onClose();
   };
 

@@ -10,6 +10,9 @@ import type { ScheduledEvent } from './types';
 
 export const EVENT_FORM_KEY = 'event-form';
 
+/** What the preview of an event has that doesn't exist yet. */
+export const NEW_EVENT_ID = '-1';
+
 /** What's filled in while creating or editing an event. */
 export interface EventDraft {
   entityType: GuildScheduledEventEntityType | null;
@@ -59,6 +62,7 @@ export const changeEntityType = (
   entityType,
   channelId,
   end: entityType === External ? addHours(draft.start, 2) : null,
+  location: entityType === External ? draft.location : '',
 });
 
 /** Keeps the end after the start and the days it repeats on with the day it starts on. */
@@ -105,15 +109,15 @@ export const hasScheduleChanged = (a: EventDraft, b: EventDraft) => {
 
 const isNewImage = (image: string | null) => image?.startsWith('data:');
 
-export const toEventBody = (draft: EventDraft) => {
+/** What's left out keeps what the event has. */
+export const toEventBody = (draft: EventDraft, isNew: boolean) => {
   const isExternal = draft.entityType === External;
 
   return {
-    name: draft.name.trim(),
+    name: draft.name,
     description: draft.description,
 
-    // Leaving it out keeps the image the event has.
-    image: draft.image === null || isNewImage(draft.image) ? draft.image : undefined,
+    image: isNewImage(draft.image) ? draft.image : draft.image === null && !isNew ? null : undefined,
     privacy_level: GuildScheduledEventPrivacyLevel.GuildOnly,
     scheduled_start_time: draft.start.toISOString(),
     scheduled_end_time: draft.end?.toISOString() ?? null,
@@ -122,7 +126,7 @@ export const toEventBody = (draft: EventDraft) => {
     entity_type: draft.entityType!,
 
     channel_id: isExternal ? null : draft.channelId,
-    entity_metadata: isExternal ? { location: draft.location.trim() } : null,
+    entity_metadata: isExternal ? { location: draft.location } : isNew ? undefined : null,
     recurrence_rule: draft.recurrenceRule,
   };
 };
@@ -131,8 +135,8 @@ export const toEventBody = (draft: EventDraft) => {
 export const toPreviewEvent = (draft: EventDraft, guildId: string, event?: ScheduledEvent) =>
   ({
     ...event,
-    ...toEventBody(draft),
-    id: event?.id ?? '0',
+    ...toEventBody(draft, !event),
+    id: event?.id ?? NEW_EVENT_ID,
     guild_id: guildId,
     status: event?.status ?? GuildScheduledEventStatus.Scheduled,
     image: draft.image,

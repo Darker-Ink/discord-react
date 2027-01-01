@@ -31,7 +31,8 @@ export const StepTabs = ({ steps, current, canGoOn, onSelect }: StepTabsProps) =
           tabIndex={isDisabled ? -1 : 0}
           aria-label={`${intl.formatToPlainString(t.STEP_INDICATOR, { stepNumber: index + 1, stepCount: steps.length })}: ${name}`}
           aria-selected={isCurrent}
-          aria-disabled={isDisabled}
+          aria-current={isCurrent ? 'step' : undefined}
+          aria-disabled={isDisabled || undefined}
           onClick={isDisabled ? undefined : () => onSelect(index)}
         >
           <div className={styles.bar} />

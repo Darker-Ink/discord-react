@@ -71,8 +71,9 @@ export const Slides = ({ activeSlide, width, onSlideReady, children }: SlidesPro
           inert={id !== activeSlide}
           style={
             reducedMotion.enabled
-              ? { opacity: position.to((value) => 1 - Math.abs(value)) }
-              : { translate: position.to((value) => `${value * 100}%`) }
+              ? { opacity: position.to((value) => 1 - Math.abs(value)), transform: 'translate3d(0, -50%, 0)' }
+              : // Also at rest it's a transform, which keeps dropdowns inside of the slide.
+                { transform: position.to((value) => `translate3d(${value * 100}%, -50%, 0)`) }
           }
         >
           {slides.find((slide) => slide.props.id === id)?.props.children}

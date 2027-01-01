@@ -1,13 +1,16 @@
 .tabs {
   display: flex;
-  gap: var(--space-8);
 }
 
 .tab {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
+}
+
+.tab + .tab {
+  margin-inline-start: var(--space-8);
 }
 
 .bar {

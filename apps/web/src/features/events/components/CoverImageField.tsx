@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { useRef } from 'react';
-import { Button, Clickable, Field, PencilIcon, Stack, Text, tokens } from 'discord-mana';
+import { Button, Clickable, Heading, PencilIcon, Stack, Text, tokens } from 'discord-mana';
 import { cropImage } from '@/features/account/lib/imageModals';
 import { EventImage } from './EventImage';
 import styles from './CoverImageField.module.css';
@@ -22,7 +22,13 @@ export const CoverImageField = ({ eventId = '', image, onChange }: CoverImageFie
   const chooseFile = () => inputRef.current?.click();
 
   return (
-    <Field label={intl.string(t.GUILD_EVENT_IMAGE)} description={intl.string(t.GUILD_EVENT_ADD_IMAGE_SUGGESTION)}>
+    <Stack gap={4}>
+      <Heading variant="body-md/medium">{intl.string(t.GUILD_EVENT_IMAGE)}</Heading>
+
+      <Text variant="body-sm/normal" color="text-subtle">
+        {intl.string(t.GUILD_EVENT_ADD_IMAGE_SUGGESTION)}
+      </Text>
+
       <input
         ref={inputRef}
         type="file"
@@ -71,6 +77,6 @@ export const CoverImageField = ({ eventId = '', image, onChange }: CoverImageFie
           <Button size="sm" text={intl.string(t.GUILD_EVENT_ADD_IMAGE)} onClick={chooseFile} />
         </div>
       )}
-    </Field>
+    </Stack>
   );
 };

@@ -1,6 +1,14 @@
 import { findEventException, getEventSchedule, isEventActive } from '@discord/core';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
-import type { EventDetails } from './types';
+import { client } from '@/shared/lib/client';
+import type { EventDetails, ScheduledEvent } from './types';
+
+/** There can only be one event at a time in a channel. */
+const isChannelBusy = ({ channel_id: channelId }: ScheduledEvent) => {
+  const events = Object.values(client.stores.scheduledEvents.getState().scheduledEvents);
+
+  return channelId !== null && events.some((event) => event.channel_id === channelId && isEventActive(event));
+};
 
 /** What can be done with an event right now. */
 export const getEventMenuState = (
@@ -14,7 +22,7 @@ export const getEventMenuState = (
 
   return {
     isActive: isRunning,
-    start: canManage && !isRunning && !isInSeriesList,
+    start: canManage && !isRunning && !isInSeriesList && !isChannelBusy(event),
     edit: canManage,
 
     /** Edit asks whether it's about one event or all of them. */

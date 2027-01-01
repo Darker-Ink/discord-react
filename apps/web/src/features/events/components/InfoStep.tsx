@@ -1,7 +1,7 @@
 import { MaxLength, createRecurrenceRule, getRepeat } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { Ref } from 'react';
-import { Stack, Text, TextArea, TextInput } from 'discord-mana';
+import { HeadingLevel, Stack, Text, TextArea, TextInput } from 'discord-mana';
 import { changeStart, type DraftChange, type EventDraft } from '@/features/events/lib/eventDraft';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { CoverImageField } from './CoverImageField';
@@ -62,6 +62,8 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, er
       error={errors.description}
     />
 
-    <CoverImageField eventId={event?.id} image={draft.image} onChange={(image) => onChange({ image })} />
+    <HeadingLevel>
+      <CoverImageField eventId={event?.id} image={draft.image} onChange={(image) => onChange({ image })} />
+    </HeadingLevel>
   </Stack>
 );

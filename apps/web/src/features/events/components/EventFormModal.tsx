@@ -19,6 +19,7 @@ import type { EventFormData, ScheduledEvent } from '@/features/events/lib/types'
 import { useCloseGuard } from '@/features/modals';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import type { Person } from '@/shared/lib/names';
+import { Confetti } from './Confetti';
 import { InfoStep } from './InfoStep';
 import { LocationStep } from './LocationStep';
 import { ReviewStep } from './ReviewStep';
@@ -52,6 +53,7 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
   const hasStarted = !!event && isEventActive(event);
   const [step, setStep] = useState(hasStarted ? INFO : LOCATION);
 
+  const formRef = useRef<HTMLFormElement>(null);
   const locationRef = useRef<HTMLInputElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const reviewRef = useRef<HTMLHeadingElement>(null);
@@ -67,15 +69,19 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
   const isReview = step === REVIEW;
   const isStepReady = isReview || step < lastOpenStep;
 
-  const goNext = (submit: FormEvent) => {
-    submit.preventDefault();
-    submit.stopPropagation();
-
+  /** Saves it after the last step. */
+  const goOn = () => {
     if (isReview) {
       save();
     } else if (isStepReady) {
       setStep(step + 1);
     }
+  };
+
+  const goNext = (submit: FormEvent) => {
+    submit.preventDefault();
+    submit.stopPropagation();
+    goOn();
   };
 
   const focusTargets: (RefObject<HTMLElement | null> | undefined)[] = [locationRef, nameRef, reviewRef];
@@ -122,19 +128,17 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
   ];
 
   return (
-    <ModalRoot
-      transitionState={transitionState}
-      size={ModalSize.DYNAMIC}
-      aria-label={intl.string(event ? t.EDIT_EVENT : t.SCHEDULE_EVENT)}
-    >
-      <form className={styles.form} onSubmit={goNext}>
+    <ModalRoot transitionState={transitionState} size={ModalSize.DYNAMIC}>
+      {isCreated && <Confetti targetRef={formRef} />}
+
+      <form ref={formRef} className={styles.form} onSubmit={goNext}>
         <ModalContent className={styles.content} scrollbarGutter={false}>
           {!isCreated && (
             <StepTabs
               steps={STEPS}
               current={step}
               canGoOn={isStepReady}
-              onSelect={(index) => setStep(Math.min(index, lastOpenStep))}
+              onSelect={(index) => (index < step ? setStep(step - 1) : index > step && goOn())}
             />
           )}
 

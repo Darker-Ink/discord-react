@@ -1,6 +1,8 @@
 import { intl, t } from '@discord/i18n';
-import { CalendarIcon, CloseButton, CopyInput, Heading, Text } from 'discord-mana';
+import { CalendarIcon, CloseButton, Heading, Text } from 'discord-mana';
 import { EVENT_INVITE_DAYS } from '@/features/events/lib/actions';
+import { CopyField } from '@/shared/components/CopyField';
+import { SparklingIcon } from './SparklingIcon';
 import styles from './ShareStep.module.css';
 
 interface ShareStepProps {
@@ -19,7 +21,7 @@ export const ShareStep = ({ inviteUrl, expires, onClose }: ShareStepProps) => (
       <CloseButton onClick={onClose} />
     </div>
 
-    <div className={styles.icon}>
+    <SparklingIcon>
       <CalendarIcon
         size="custom"
         width={30}
@@ -27,7 +29,7 @@ export const ShareStep = ({ inviteUrl, expires, onClose }: ShareStepProps) => (
         color="currentColor"
         aria-label={intl.string(t.GUILD_EVENT_CALENDAR_ICON)}
       />
-    </div>
+    </SparklingIcon>
 
     <Heading className={styles.title} variant="heading-xl/semibold" color="text-strong">
       {intl.string(t.GUILD_EVENT_CREATED_MODAL_HEADER)}
@@ -38,7 +40,7 @@ export const ShareStep = ({ inviteUrl, expires, onClose }: ShareStepProps) => (
     </Text>
 
     <div className={styles.invite}>
-      <CopyInput value={inviteUrl} onCopy={(url) => void navigator.clipboard.writeText(url)} />
+      <CopyField value={inviteUrl} autoFocus={false} />
 
       {expires && (
         <Text className={styles.text} variant="body-xs/normal">

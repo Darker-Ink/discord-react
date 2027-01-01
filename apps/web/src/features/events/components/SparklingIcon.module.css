@@ -1,0 +1,19 @@
+.artwork {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sparkleBottom {
+  align-self: flex-end;
+}
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--background-base-lowest);
+  color: var(--text-strong);
+}

@@ -33,6 +33,9 @@ interface EventCardProps extends Pick<ClickableContainerProps, 'onContextMenu'> 
   /** Banners are higher. */
   imageStyle?: 'thumbnail' | 'banner';
 
+  /** How a new event will look. */
+  isPreview?: boolean;
+
   /** Buttons next to the channel. */
   actions?: ReactNode;
 
@@ -66,6 +69,7 @@ export const EventCard = ({
   details,
   occurrenceId,
   imageStyle = 'thumbnail',
+  isPreview = false,
   actions,
   onJoin,
   onOpen,
@@ -79,7 +83,7 @@ export const EventCard = ({
   return (
     <ClickableContainer
       aria-label={event.name}
-      className={clsx(styles.card, { [styles.joined]: onOpen && isJoined })}
+      className={clsx(styles.card, { [styles.preview]: isPreview, [styles.joined]: onOpen && isJoined })}
       onClick={() => onOpen?.(occurrenceId)}
       onContextMenu={onContextMenu}
     >

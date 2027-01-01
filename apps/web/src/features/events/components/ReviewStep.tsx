@@ -17,7 +17,7 @@ export const ReviewStep = ({ details, error, titleRef }: ReviewStepProps) => {
 
   return (
     <div>
-      <EventCard details={details} occurrenceId={null} imageStyle="banner" />
+      <EventCard details={details} occurrenceId={null} imageStyle="banner" isPreview />
 
       <div className={styles.text}>
         <Heading ref={titleRef} variant="heading-xl/semibold" color="text-strong" tabIndex={-1}>

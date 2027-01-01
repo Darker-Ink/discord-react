@@ -13,17 +13,6 @@
   inset-inline-end: calc(var(--space-12) * -1);
 }
 
-.icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-round);
-  background-color: var(--background-base-lowest);
-  color: var(--text-strong);
-}
-
 .title {
   margin-top: var(--space-24);
 }

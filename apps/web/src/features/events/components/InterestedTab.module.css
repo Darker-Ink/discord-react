@@ -6,34 +6,20 @@
   min-height: var(--space-192);
 }
 
-.artwork {
-  display: flex;
-  align-items: flex-start;
+.groupIcon {
+  color: var(--interactive-text-active);
 }
 
-.sparkleBottom {
-  align-self: flex-end;
-}
-
-.circle,
 .smallCircle {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background-color: var(--background-base-lowest);
   color: var(--interactive-text-active);
-}
-
-.circle {
-  width: 64px;
-  height: 64px;
-}
-
-.smallCircle {
-  width: 24px;
-  height: 24px;
 }
 
 .title {
