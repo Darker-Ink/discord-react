@@ -1,10 +1,11 @@
 import type { ConnectionState } from '@core/gateway';
 import type { Profile, ProfileMetadata } from '@core/types';
-import type { GuildEntryEvents } from './client/guildEntry';
+import type { GuildClientEvents } from './client/guilds';
 import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
 import type { RelationshipClientEvents } from './client/relationships';
 import type { SettingsClientEvents } from './client/settings';
+import type { VoiceClientEvents } from './client/voice';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
 
@@ -13,10 +14,13 @@ export type LogoutReason = 'user' | 'invalid-token';
 
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
 export interface ClientEvents
-  extends MemberClientEvents, MessageClientEvents, RelationshipClientEvents, SettingsClientEvents {
-export interface ClientEvents extends MemberClientEvents, MessageClientEvents, SettingsClientEvents {
-export interface ClientEvents extends SettingsClientEvents, GuildEntryEvents {
-export interface ClientEvents extends GuildEntryEvents, MemberClientEvents, MessageClientEvents, SettingsClientEvents {
+  extends
+    GuildClientEvents,
+    MemberClientEvents,
+    MessageClientEvents,
+    RelationshipClientEvents,
+    SettingsClientEvents,
+    VoiceClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 
@@ -39,15 +43,6 @@ export interface ClientEvents extends GuildEntryEvents, MemberClientEvents, Mess
 
   /** The user isn't in the thread anymore. */
   THREAD_LEAVE: { channelId: string };
-
-  /** A server went down. What's known of it stays. */
-  GUILD_UNAVAILABLE: { guildId: string };
-
-  /** The voice channel or call that this device should be in. Null leaves. */
-  VOICE_CHANNEL_SELECT: { guildId: string | null; channelId: string | null };
-
-  /** The user muted or deafened themselves, or turned their camera on or off. */
-  VOICE_SELF_UPDATE: { selfMute?: boolean; selfDeaf?: boolean; selfVideo?: boolean };
 }
 
 export type AppEvents = GatewayEvents & ClientEvents;

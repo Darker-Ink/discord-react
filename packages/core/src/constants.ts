@@ -719,8 +719,8 @@ export const ErrorCode = {
 
   /** The author of the message blocked the user. */
   ReactionBlocked: 90001,
-  
-FriendRequestsDisabled: 80000,
+
+  FriendRequestsDisabled: 80000,
   AlreadyFriends: 80007,
 
   /** Accepting a request from someone with nothing in common needs another yes. */

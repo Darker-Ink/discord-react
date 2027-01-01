@@ -13,8 +13,11 @@ import type {
   VerificationForm,
 } from '@core/types';
 
-/** About getting into servers, and what's loaded for that. */
-export interface GuildEntryEvents {
+/** About servers and getting into them. */
+export interface GuildClientEvents {
+  /** A server went down. What's known of it stays. */
+  GUILD_UNAVAILABLE: { guildId: string };
+
   GUILD_PROFILE_CHANGE: { guildId: string; profile: Loadable<GuildProfile> };
 
   WELCOME_SCREEN_CHANGE: { guildId: string; screen: Loadable<APIGuildWelcomeScreen> };
