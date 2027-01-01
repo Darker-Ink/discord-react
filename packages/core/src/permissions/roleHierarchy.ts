@@ -21,13 +21,6 @@ export const getHighestRole = (guild: Guild, member: Member | undefined): Role |
   }, undefined);
 };
 
-/** The highest role that has its own group in the member list. */
-export const getHoistRole = (guild: Guild, member: Member | undefined) => {
-  const hoisted = member?.roles.filter((id) => guild.roles[id]?.hoist) ?? [];
-
-  return member && getHighestRole(guild, { ...member, roles: hoisted });
-};
-
 /** Whether someone can change or give a role, as far as the order of roles goes. */
 export const isAboveRole = (guild: Guild, userId: string, member: Member | undefined, role: Role | undefined) => {
   if (guild.owner_id === userId) {

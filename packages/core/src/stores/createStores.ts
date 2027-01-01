@@ -35,6 +35,8 @@ import { createSessionStore } from './session';
 import { createStageInstancesStore } from './stageInstances';
 import { createSessionsStore } from './sessions';
 import { createSlowmodeStore } from './slowmode';
+import { createThreadMemberListsStore } from './threadMemberLists';
+import { createThreadMembersStore } from './threadMembers';
 import { createTypingStore } from './typing';
 import { createUploadsStore } from './uploads';
 import { createUsersStore } from './users';
@@ -60,6 +62,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     guilds: createGuildsStore(dispatcher),
     members: createMembersStore(dispatcher),
     memberLists: createMemberListsStore(dispatcher),
+    threadMembers: createThreadMembersStore(dispatcher),
     memberCounts: createMemberCountsStore(dispatcher),
     channels: createChannelsStore(dispatcher),
     guildSettings: createGuildSettingsStore(dispatcher),
@@ -88,12 +91,14 @@ export const createStores = (dispatcher: AppDispatcher) => {
   };
 
   const readStates = createReadStatesStore(dispatcher, independent);
+  const ownPresence = createOwnPresenceStore(independent);
 
   return {
     ...independent,
     readStates,
     messages: createMessagesStore(dispatcher, independent),
-    ownPresence: createOwnPresenceStore(independent),
+    ownPresence,
+    threadMemberLists: createThreadMemberListsStore({ ...independent, ownPresence }),
     pins: createPinsStore(dispatcher, independent),
     reactors: createReactorsStore(dispatcher),
 

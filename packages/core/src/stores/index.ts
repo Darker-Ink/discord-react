@@ -25,6 +25,8 @@ export * from './scheduledEvents';
 export * from './session';
 export * from './sessions';
 export * from './slowmode';
+export * from './threadMemberLists';
+export * from './threadMembers';
 export * from './typing';
 export * from './uploads';
 export * from './users';

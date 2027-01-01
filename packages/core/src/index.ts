@@ -11,6 +11,7 @@ export * from './guilds';
 export * from './invites';
 export * from './lib';
 export * from './memberLists';
+export * from './members';
 export * from './permissions';
 export * from './presences';
 export type { RemoteAuth, RemoteAuthState, RemoteAuthUser } from './remoteAuth';
