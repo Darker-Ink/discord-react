@@ -12,50 +12,48 @@ export const MASKS: ((row: number, column: number) => boolean)[] = [
   (row, column) => (((row + column) % 2) + ((row * column) % 3)) % 2 === 0,
 ];
 
-const toText = (line: boolean[]) => line.map((isDark) => (isDark ? '1' : '0')).join('');
-
-const countMatches = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].length;
-
-/** Long runs, and what looks like the squares in the corners. */
-const getLinePenalty = (line: boolean[]) => {
-  const text = toText(line);
-  const runs = text.match(/0{5,}|1{5,}/g) ?? [];
-  const finders = countMatches(text, /(?=10111010000|00001011101)/g);
-
-  return runs.reduce((sum, run) => sum + run.length - 2, 0) + finders * 40;
+const countMatches = (items: boolean[], text: string) => {
+  return [
+    ...items
+      .map((isDark) => (isDark ? '1' : '0'))
+      .join('')
+      .matchAll(new RegExp(`(?=${text})`, 'g')),
+  ].length;
 };
 
-const getSquarePenalty = (modules: QrModules) => {
-  let squares = 0;
+/** How many of the eight around it have the same color. */
+const countAlike = (modules: QrModules, row: number, column: number) => {
+  const nearby = [-1, 0, 1].flatMap((down) => [-1, 0, 1].map((right) => modules[row + down]?.[column + right]));
 
-  for (let row = 1; row < modules.length; row += 1) {
-    for (let column = 1; column < modules.length; column += 1) {
-      const color = modules[row][column];
-
-      if (
-        color === modules[row - 1][column] &&
-        color === modules[row][column - 1] &&
-        color === modules[row - 1][column - 1]
-      ) {
-        squares += 1;
-      }
-    }
-  }
-
-  return squares * 3;
+  return nearby.filter((color) => color === modules[row][column]).length - 1;
 };
 
-const getBalancePenalty = (modules: QrModules) => {
-  const all = modules.flat();
-  const share = all.filter(Boolean).length / all.length;
+const isSquare = (modules: QrModules, row: number, column: number) => {
+  const color = modules[row][column];
+  const others = [modules[row + 1]?.[column], modules[row][column + 1], modules[row + 1]?.[column + 1]];
 
-  return Math.floor(Math.abs(share * 100 - 50) / 5) * 10;
+  return others.every((other) => other === color);
 };
 
-/** How hard the code would be to scan. */
+/**
+ * How hard the code would be to scan. It doesn't count exactly like the standard, but like Discord, so the same text
+ * gets the same code.
+ */
 export const getPenalty = (modules: QrModules) => {
   const columns = modules.map((_, column) => modules.map((row) => row[column]));
-  const lines = [...modules, ...columns].reduce((sum, line) => sum + getLinePenalty(line), 0);
+  const all = modules.flat();
+  const balance = Math.abs((100 * all.filter(Boolean).length) / all.length - 50) * 2;
 
-  return lines + getSquarePenalty(modules) + getBalancePenalty(modules);
+  // What looks like the squares in the corners.
+  const finders = [...modules, ...columns].reduce((sum, line) => sum + countMatches(line, '1011101'), 0);
+
+  const areas = modules.flatMap((line, row) => {
+    return line.map((_, column) => {
+      const alike = countAlike(modules, row, column);
+
+      return (alike > 5 ? alike - 2 : 0) + (isSquare(modules, row, column) ? 3 : 0);
+    });
+  });
+
+  return areas.reduce((sum, penalty) => sum + penalty, finders * 40 + balance);
 };

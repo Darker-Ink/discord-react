@@ -56,7 +56,7 @@ export const ConfirmPasswordModal = ({
         <PasswordField required autoFocus value={password} onChange={setPassword} />
 
         {error && (
-          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical" role="alert">
+          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical">
             {error}
           </Text>
         )}

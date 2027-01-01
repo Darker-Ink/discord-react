@@ -18,6 +18,7 @@ export const useEmojiGuilds = (channel?: Channel): EmojiPickerGuild[] => {
   const user = useCurrentUser();
   const userId = user?.id ?? '';
   const guilds = useClientStore('guilds', (state): Guild[] => Object.values(state.guilds));
+  const usableEmojis = useClientStore('expressions', (state) => state.usableEmojis);
   const members = useClientStore('members', (state) => guilds.map(({ id }) => state.members[id]?.[userId]));
 
   const permissions = usePermissions(channel?.id);
@@ -27,7 +28,7 @@ export const useEmojiGuilds = (channel?: Channel): EmojiPickerGuild[] => {
 
   return useMemo(() => {
     return guilds.map((guild, index) => {
-      const { id, name, icon, emojis } = guild;
+      const { id, name, icon } = guild;
       const place = { guildId, user, member: members[index], canUseExternal, use } as const;
 
       return {
@@ -37,16 +38,16 @@ export const useEmojiGuilds = (channel?: Channel): EmojiPickerGuild[] => {
 
         badge: getBadgeGuild(guild),
 
-        emojis: emojis.flatMap((emoji) => {
+        emojis: (usableEmojis[id] ?? []).flatMap((emoji) => {
           const lock = getEmojiLock(emoji, id, place);
 
-          if (!emoji.id || isHiddenEmojiLock(lock)) {
+          if (isHiddenEmojiLock(lock)) {
             return [];
           }
 
           return {
             id: emoji.id,
-            name: emoji.name ?? '',
+            name: emoji.name,
             animated: emoji.animated,
             available: lock !== 'unavailable',
             isNitroLocked: lock === 'nitro',
@@ -54,5 +55,5 @@ export const useEmojiGuilds = (channel?: Channel): EmojiPickerGuild[] => {
         }),
       };
     });
-  }, [guilds, members, user, guildId, canUseExternal, use]);
+  }, [guilds, usableEmojis, members, user, guildId, canUseExternal, use]);
 };

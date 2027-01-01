@@ -38,7 +38,8 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
   return (
     <FormModalFrame
       {...props}
-      form={form}
+      // Only the fields say what's wrong.
+      form={{ ...form, error: undefined }}
       graphic={EMAIL_PICTURE}
       title={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_TITLE_DESKTOP)}
       subtitle={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_PROMPT_DESKTOP)}

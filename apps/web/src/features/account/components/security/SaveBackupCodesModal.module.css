@@ -4,6 +4,10 @@
   align-items: flex-start;
 }
 
+.title {
+  align-self: stretch;
+}
+
 .text {
   margin-bottom: var(--space-20);
 }

@@ -24,8 +24,7 @@ export interface EnableTotpModalProps extends ModalRenderProps {
 
 export const EnableTotpModal = ({ user, onEnabled, ...props }: EnableTotpModalProps) => {
   const [secret] = useState(createTotpSecret);
-  const [typedCode, setTypedCode] = useState('');
-  const code = typedCode.replace(/\s/g, '');
+  const [code, setCode] = useState('');
 
   const { submit, isPending, error } = useSubmit(async () => {
     const backupCodes = await client.account.enableTotp(normalizeTotpSecret(secret), code);
@@ -82,9 +81,9 @@ export const EnableTotpModal = ({ user, onEnabled, ...props }: EnableTotpModalPr
             maxLength={7}
             inputMode="numeric"
             autoComplete="one-time-code"
-            value={typedCode}
+            value={code}
             error={error}
-            onChange={setTypedCode}
+            onChange={setCode}
           />
 
           <Button text={intl.string(t.TWO_FA_ACTIVATE)} type="submit" loading={isPending} />

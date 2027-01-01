@@ -88,7 +88,8 @@ const createModules = (size: number): QrModules => range(size).map(() => Array(s
 
 const isBitSet = (value: number, bit: number) => ((value >>> bit) & 1) === 1;
 
-const drawPatterns = (version: number): Canvas => {
+/** Without the details a mask is picked before the format and the version are drawn. */
+const drawPatterns = (version: number, hasDetails = true): Canvas => {
   const size = getSize(version);
   const modules = createModules(size);
   const reserved = createModules(size);
@@ -150,7 +151,7 @@ const drawPatterns = (version: number): Canvas => {
 
   for (const index of range(8)) {
     set(size - 1 - index, 8, false);
-    set(8, size - 1 - index, index === 7);
+    set(8, size - 1 - index, hasDetails && index === 7);
   }
 
   if (version >= 7) {
@@ -166,8 +167,10 @@ const drawPatterns = (version: number): Canvas => {
       const across = size - 11 + (index % 3);
       const along = Math.floor(index / 3);
 
-      set(across, along, isBitSet(bits, index));
-      set(along, across, isBitSet(bits, index));
+      const isDark = hasDetails && isBitSet(bits, index);
+
+      set(across, along, isDark);
+      set(along, across, isDark);
     }
   }
 
@@ -232,11 +235,7 @@ const drawData = ({ modules, reserved }: Canvas, bytes: number[]) => {
 const applyMask = ({ modules, reserved }: Canvas, mask: number) => {
   const isFlipped = MASKS[mask];
 
-  const masked = modules.map((row, y) => row.map((isDark, x) => isDark !== (!reserved[y][x] && isFlipped(y, x))));
-
-  drawFormat(masked, mask);
-
-  return masked;
+  return modules.map((row, y) => row.map((isDark, x) => isDark !== (!reserved[y][x] && isFlipped(y, x))));
 };
 
 const countDataBytes = (version: number) => {
@@ -307,12 +306,18 @@ export const encodeQrCode = (value: string): QrModules => {
   }
 
   const { total, data } = countDataBytes(version);
+  const content = addErrorCorrection(packBits(text, version, data), version, total);
+  const draft = drawPatterns(version, false);
   const canvas = drawPatterns(version);
 
-  drawData(canvas, addErrorCorrection(packBits(text, version, data), version, total));
+  drawData(draft, content);
+  drawData(canvas, content);
 
-  const options = MASKS.map((_, mask) => applyMask(canvas, mask));
-  const penalties = options.map(getPenalty);
+  const penalties = MASKS.map((_, mask) => getPenalty(applyMask(draft, mask)));
+  const mask = penalties.indexOf(Math.min(...penalties));
+  const modules = applyMask(canvas, mask);
 
-  return options[penalties.indexOf(Math.min(...penalties))];
+  drawFormat(modules, mask);
+
+  return modules;
 };

@@ -425,9 +425,11 @@ const EmojiPickerContent = ({
     },
     [onSelectEmoji, closePopout, diversitySurrogate],
   );
+  const hasUsedMenuRef = useRef(false);
   const toggleFavoriteEmoji = useCallback(
     ({ emoji, isDisabled }: EmojiGridItem) => {
       const isFavorite = favorites.includes(emoji);
+      hasUsedMenuRef.current = false;
       if (isFavorite || !isDisabled) onToggleFavorite?.(toSelectedEmoji(emoji, ''), !isFavorite);
     },
     [onToggleFavorite, favorites],
@@ -437,6 +439,7 @@ const EmojiPickerContent = ({
   const handleContextMenu = useCallback((event: MouseEvent<HTMLElement>, emoji: EmojiPickerEmoji) => {
     event.preventDefault();
     event.stopPropagation();
+    hasUsedMenuRef.current = true;
     setOpenMenu({ emoji, point: new DOMRect(event.clientX, event.clientY) });
   }, []);
   const handleToggleGuild = useCallback(
@@ -558,9 +561,25 @@ const EmojiPickerContent = ({
   useLayoutEffect(() => {
     if (autoFocus) searchBarRef.current?.focus();
   }, [containerWidth, diversitySurrogate, autoFocus]);
+  // After the menu, or when the emoji that had the focus is gone.
+  const previousFavoritesRef = useRef(favorites);
   useLayoutEffect(() => {
-    const { columnIndex, rowIndex } = store.getState().inspectedExpressionPosition;
-    if (emojiGrid[rowIndex]?.[columnIndex] == null && columnIndex !== 0) store.setInspectedExpressionPosition(0, 0);
+    if (previousFavoritesRef.current === favorites) return;
+    previousFavoritesRef.current = favorites;
+    const focusSearch = () => searchBarRef.current?.focus();
+    // The menu gives the focus back to the emoji a frame after it closes.
+    if (hasUsedMenuRef.current) requestAnimationFrame(focusSearch);
+    else if (!gridWrapperRef.current?.contains(document.activeElement)) focusSearch();
+    hasUsedMenuRef.current = false;
+  }, [favorites]);
+  // The mouse reports the emoji under it a frame later, when it may be gone.
+  useLayoutEffect(() => {
+    const leaveMissingEmoji = () => {
+      const { columnIndex, rowIndex } = store.getState().inspectedExpressionPosition;
+      if (emojiGrid[rowIndex]?.[columnIndex] == null && columnIndex !== 0) store.setInspectedExpressionPosition(0, 0);
+    };
+    leaveMissingEmoji();
+    return store.subscribe((state) => state.inspectedExpressionPosition, leaveMissingEmoji);
   }, [emojiGrid, store]);
 
   const header = (

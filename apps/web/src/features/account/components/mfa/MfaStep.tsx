@@ -50,7 +50,7 @@ export const MfaStep = ({
           {children}
 
           {error && (
-            <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
+            <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical">
               {error}
             </Text>
           )}

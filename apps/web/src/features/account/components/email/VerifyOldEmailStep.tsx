@@ -27,6 +27,7 @@ export const VerifyOldEmailStep = ({ email, onNext, ...props }: VerifyOldEmailSt
       graphic={EMAIL_PICTURE}
       title={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_SEND_TITLE)}
       submitText={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_SEND_BUTTON)}
+      focusesSubmit
     >
       <Text className={styles.text} variant="body-md/normal" tag="div">
         {intl.format(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_SEND_DESCRIPTION_NO_LINK, { oldEmail: email ?? '' })}

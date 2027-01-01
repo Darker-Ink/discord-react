@@ -42,7 +42,10 @@ interface SectionProps {
 
 const Section = ({ title, children }: SectionProps) => (
   <section className={styles.section}>
-    <Heading variant="heading-sm/semibold">{title}</Heading>
+    <Heading className={styles.title} variant="heading-sm/semibold">
+      {title}
+    </Heading>
+
     {children}
   </section>
 );

@@ -26,5 +26,6 @@
 
 .arrow {
   flex-shrink: 0;
+  height: 100%;
   color: var(--interactive-text-default);
 }
