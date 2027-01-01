@@ -1,5 +1,6 @@
 import { Button, IconButton, Tooltip } from '@discord-mana/components';
 import { ChatIcon, MoreHorizontalIcon, UserPlusIcon } from '@discord-mana/icons';
+import { isInstallable, UserProfileAddAppButton } from './AddAppButton';
 import {
   FRIEND_ICONS,
   FriendMenu,
@@ -55,7 +56,7 @@ interface ProfileButtonsProps {
 /** What to do about someone, under their name in the full profile. */
 export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage, otherProfile }: ProfileButtonsProps) => {
   const i18n = useUserProfileI18n();
-  const { onAddFriend } = useUserProfileActions();
+  const { onAddFriend, onAddApp } = useUserProfileActions();
   const { user, relationshipType } = data;
 
   if (relationshipType === RelationshipTypes.BLOCKED) {
@@ -63,6 +64,8 @@ export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage, ot
   }
 
   const isKnown = isFriendRelationship(relationshipType);
+  const { application } = data.displayProfile ?? {};
+  const canAddApp = application != null && onAddApp != null && isInstallable(application);
   const canAddFriend = !isKnown && !isCurrentUser && user.bot !== true && onAddFriend != null;
 
   // Requests are answered with the buttons above these.
@@ -81,13 +84,15 @@ export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage, ot
         />
       )}
 
-      {canAddFriend && onSendMessage && (
+      {canAddApp && <UserProfileAddAppButton isMain user={user} data={data} />}
+
+      {(canAddFriend || canAddApp) && onSendMessage && (
         <Tooltip asContainer ariaHidden text={i18n.MESSAGE}>
           <IconButton variant="secondary" size="sm" icon={ChatIcon} aria-label={i18n.MESSAGE} onClick={onSendMessage} />
         </Tooltip>
       )}
 
-      {!canAddFriend && (isCurrentUser || onSendMessage) && (
+      {!canAddFriend && !canAddApp && (isCurrentUser || onSendMessage) && (
         <Button
           autoFocus={!isCurrentUser}
           variant="primary"

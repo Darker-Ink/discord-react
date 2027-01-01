@@ -15,6 +15,7 @@ import type {
   APIProfileUser,
   APIProfileWidget,
 } from './types';
+import type { UserProfileModalTabSection } from './ProfileSections';
 import type { UserPopoutMessageInputProps } from './UserPopout';
 
 /** The buttons of a Spotify activity card. */
@@ -89,6 +90,9 @@ export interface UserProfileActions {
   /** Without activity of their own: opens the connections, or the list of games. */
   onConnectAccounts?: () => void;
   onAddGame?: () => void;
+  /** Connects an account of the console someone plays on, for viewers without one. */
+  onConnectConsole?: (platform: 'xbox' | 'playstation') => void;
+  hasConsoleAccount?: (platform: 'xbox' | 'playstation') => boolean;
   /** Opens the note editor; without it the note button opens the full profile at the note. */
   onEditNote?: (user: APIProfileUser) => void;
   /** Saves the note edited in the full profile; without it the note is read-only. */
@@ -108,6 +112,8 @@ export interface UserProfileActions {
   onReplyToStatus?: (user: APIProfileUser, source: UserProfileInteractionSource) => void;
   /** An app's Add App (or Open App, once it's installed) button. */
   onAddApp?: (application: APIProfileApplication, user: APIProfileUser) => void;
+  /** Opens the app's own full profile from popouts, in place of the one that's built in. */
+  onOpenProfile?: (user: APIProfileUser, options: { guildId: string | null; tab?: UserProfileModalTabSection }) => void;
   /** Opens what moderators see of a member. Leave it out when the viewer isn't one. */
   onOpenModView?: (user: APIProfileUser) => void;
   /** Whether the viewer can give roles to this member, so that someone without any still has the button for it. */

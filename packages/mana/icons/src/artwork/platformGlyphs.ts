@@ -18,3 +18,6 @@ const PLATFORM_GLYPHS: Record<string, string> = {
 
 /** A platform's logo in one color, to mask with (the client's `whiteSVG`). */
 export const getPlatformGlyphURL = (platform: string) => PLATFORM_GLYPHS[platform] ?? null;
+
+/** What Xbox games show, since they come without a picture. The logo of the connection is another one. */
+export const XBOX_ACTIVITY_IMAGE = new URL('../assets/connections/xbox-sphere.png', import.meta.url).href;

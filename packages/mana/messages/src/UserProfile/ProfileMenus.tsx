@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Menu, MenuGroup, MenuItem, Popout, type PopoutTriggerProps } from '@discord-mana/components';
-import { UserCheckIcon, UserClockIcon } from '@discord-mana/icons';
+import { LinkIcon, UserCheckIcon, UserClockIcon } from '@discord-mana/icons';
+import { getApplicationInstallURL } from './AddAppButton';
 import type { DisplayProfile } from './profile';
 import { useProfileAssets } from './resolvers';
 import { RelationshipTypes, type APIProfileUser, type RelationshipType } from './types';
@@ -230,6 +231,7 @@ export const ProfileOverflowMenu = ({
   const isSomeoneElse = !isCurrentUser && !isNonUserBot(user);
   const inviteItem = useInviteItem(user);
   const copyItem = useCopyItem(user, displayProfile);
+  const application = displayProfile?.application;
   const ignore = isIgnored ? onUnignore : onIgnore;
   const block = isBlocked ? onUnblock : onBlock;
 
@@ -248,7 +250,7 @@ export const ProfileOverflowMenu = ({
           action={otherProfile.onOpen}
         />
       ),
-      onShareProfile && !isApp && (
+      onShareProfile && (
         <MenuItem key="share" id="share-profile" label={i18n.SHARE_PROFILE} action={() => onShareProfile(user)} />
       ),
 
@@ -286,7 +288,19 @@ export const ProfileOverflowMenu = ({
       ),
     ],
 
-    [!isApp && copyItem],
+    [
+      !isApp && copyItem,
+
+      application && (
+        <MenuItem
+          key="copy-link"
+          id="copy-app-link"
+          label={i18n.COPY_LINK}
+          icon={LinkIcon}
+          action={() => void navigator.clipboard.writeText(getApplicationInstallURL(application))}
+        />
+      ),
+    ],
   ].map((items) => items.filter(Boolean));
 
   if (groups.every((items) => items.length === 0)) {

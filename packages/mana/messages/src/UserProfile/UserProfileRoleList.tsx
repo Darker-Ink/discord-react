@@ -216,7 +216,7 @@ export const UserProfileRoleList = <Role extends APIResolvedRole>({
         innerRef={overflowRef}
         aria-label={isOpen ? i18n.COLLAPSE_ROLES : i18n.VIEW_MORE(overflowCount)}
         onClick={() => setIsOpen(!isOpen)}
-        className={clsx(styles.pillButton, !isOpen && styles.expandButton)}
+        className={clsx(styles.pillButton, styles.role, !isOpen && styles.expandButton)}
       >
         {isOpen ? (
           <ChevronSmallLeftIcon size="xs" color="currentColor" />

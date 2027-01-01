@@ -66,6 +66,7 @@ export const createActivityText = () =>
     APP_ICON: intl.string(t.APPLICATION_ICON_NO_NAME_A11Y_LABEL),
     APP_ICON_FOR: (applicationName) => intl.formatToPlainString(t.APPLICATION_ICON_A11Y_LABEL, { applicationName }),
     WATCH: intl.string(t.WATCH),
+    CONNECT_PLATFORM: (platform) => intl.formatToPlainString(t.USER_ACTIVITY_CONNECT_PLATFORM, { platform }),
     PLAY_ON_SPOTIFY: intl.string(t.ACTIVITY_FEED_NOW_PLAYING_ACTION_PLAY_ON_SPOTIFY),
     LISTEN_ALONG: intl.string(t.ACTIVITY_FEED_NOW_PLAYING_ACTION_LISTEN_ALONG),
     LISTEN_ALONG_WITH: (name) => intl.formatToPlainString(t.USER_ACTIVITY_LISTEN_ALONG_DESCRIPTION, { name }),

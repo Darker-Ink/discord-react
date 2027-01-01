@@ -2,6 +2,7 @@ import { getBadgeId, Permissions } from '@discord/core';
 import { openMediaViewer, type APIProfileUser, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
+import { connectService } from '@/features/account';
 import { addApp, openReportProfile } from '@/features/apps';
 import {
   BadgeEditor,
@@ -70,6 +71,7 @@ export const useProfileActions = (profileUser: APIProfileUser, guildId: string |
       onUnblock: (user) => void unblockUser(user),
       onReport: (user, guildId) => void openReportProfile(user, guildId ?? undefined),
       onUpdateNote: ({ id }, note) => client.users.setNote(id, note).catch(() => undefined),
+      onOpenProfile: (user, { guildId, tab }) => openFullProfile(user, guildId, { tab }),
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
       onEditProfile: editProfile,
       EmptyStatus,
@@ -77,6 +79,12 @@ export const useProfileActions = (profileUser: APIProfileUser, guildId: string |
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
       onConnectAccounts: openConnections,
       onAddGame: openActivityPrivacy,
+      onConnectConsole: (platform) => void connectService(platform),
+
+      hasConsoleAccount: (platform) => {
+        return client.stores.account.getState().connections.some(({ type }) => type === platform);
+      },
+
       ...spotify,
 
       BadgeTooltip,

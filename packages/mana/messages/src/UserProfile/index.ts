@@ -111,13 +111,7 @@ export {
   type UserProfileData,
   type UserProfileDataProps,
 } from './useUserProfileData';
-export {
-  UserPopout,
-  UserProfileAddAppButton,
-  getApplicationInstallURL,
-  type UserPopoutMessageInputProps,
-  type UserPopoutProps,
-} from './UserPopout';
+export { UserPopout, type UserPopoutMessageInputProps, type UserPopoutProps } from './UserPopout';
 export { RecentActivityCard, type RecentActivityCardProps, type RecentActivityFact } from './RecentActivityCard';
 export {
   UserProfileFetchErrorNotice,
@@ -227,3 +221,4 @@ export { OverflowTooltipText } from './OverflowTooltipText';
 export { ProfileOverlays } from './ProfileOverlays';
 export { RestrictedCard } from './RestrictedCard';
 export { useIsRestricted } from './RestrictionParts';
+export { getApplicationInstallURL, UserProfileAddAppButton } from './AddAppButton';

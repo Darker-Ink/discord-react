@@ -1,4 +1,7 @@
 {
+  "BOTS_DATA_ACCESS_BASELINE": "All apps can access a set of baseline data. Please visit the [Help Centre]({helpCenterUrl}) to learn more.",
+  "BOTS_DATA_ACCESS_GUILD_MEMBERS_BODY": "Can see who's in the server and their role, nickname and permission changes.",
+  "BOTS_DATA_ACCESS_GUILD_PRESENCES_BODY": "Can see online status of server members and what they are playing, watching or listening to.",
   "CUSTOM_STATUS_USER_CUSTOM_STATUS_A11Y_LABEL": "{name}’s custom status",
   "MEMBER_LIST_CONTENT_FEED_MARATHON_TIME_A11Y": "{hours}-hour Marathon",
   "MEMBER_LIST_CONTENT_FEED_STREAK_DAYS_A11Y": "{days}-day streak",

@@ -24,14 +24,20 @@ import {
   HourglassIcon,
   MoreHorizontalIcon,
   MusicIcon,
+  PlaystationNeutralIcon,
   SpotifyLogoIcon,
   TopicsIcon,
   TvIcon,
   UnknownGameIcon,
   UserPlayIcon,
+  XboxNeutralIcon,
   type IconProps,
 } from '@discord-mana/icons';
-import { getPlatformGlyphURL } from '@discord-mana/icons/artwork';
+import {
+  getDefaultConnectedAccountIconURL,
+  getPlatformGlyphURL,
+  XBOX_ACTIVITY_IMAGE,
+} from '@discord-mana/icons/artwork';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import {
   formatDurationA11y,
@@ -40,6 +46,7 @@ import {
   getActivityEpisode,
   getActivityHeading,
   getActivityPartyText,
+  getActivityPlatform,
   getActivityStreamURL,
   hasActivityFlag,
   hasActivityProgress,
@@ -243,6 +250,16 @@ export const ActivityImageView = ({
 
 ActivityImageView.displayName = 'ActivityImage';
 
+const CONSOLES = {
+  xbox: { name: 'Xbox', Icon: XboxNeutralIcon, image: XBOX_ACTIVITY_IMAGE },
+
+  playstation: {
+    name: 'PlayStation Network',
+    Icon: PlaystationNeutralIcon,
+    image: getDefaultConnectedAccountIconURL('playstation'),
+  },
+};
+
 /** The large and small image of an activity, with the app's icon when it has no large image. */
 const useActivityImages = (activity: APIActivity) => {
   const assets = useProfileAssets();
@@ -261,6 +278,9 @@ const useActivityImages = (activity: APIActivity) => {
   const small = resolve(activityAssets?.small_image, activityAssets?.small_text, activityAssets?.small_url);
   if (large != null) return { largeImage: large, smallImage: small };
   const iconSrc = applicationId != null ? resolvers.getApplicationIconURL?.(applicationId) : null;
+  const platform = getActivityPlatform(activity);
+  if (platform === 'xbox' || platform === 'playstation')
+    return { largeImage: { src: CONSOLES[platform].image, alt: CONSOLES[platform].name } };
   if (iconSrc != null)
     return { largeImage: { src: iconSrc, alt: i18n.APP_ICON_FOR(activity.name) }, smallImage: small };
   return { largeImage: small, smallImage: undefined };
@@ -557,7 +577,34 @@ const buttonLabel = (button: APIActivityButton) => (typeof button === 'string' ?
 
 const openURL = (url: string) => window.open(url, '_blank', 'noopener,noreferrer');
 
-/** Rich presence buttons, or Watch for a Twitch or YouTube stream. */
+const ConnectConsoleButton = ({ platform }: { platform: keyof typeof CONSOLES }) => {
+  const i18n = useUserProfileI18n();
+  const isModal = useIsModal();
+  const { onConnectConsole, hasConsoleAccount } = useUserProfileActions();
+  const { name, Icon } = CONSOLES[platform];
+
+  if (onConnectConsole == null || hasConsoleAccount?.(platform)) return null;
+
+  return (
+    <div className={styles.actions}>
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={() => <Icon size="custom" width={16} height={16} color="currentColor" />}
+        text={i18n.CONNECT_PLATFORM(name)}
+        fullWidth={!isModal || undefined}
+        onClick={(event) => {
+          event.stopPropagation();
+          onConnectConsole(platform);
+        }}
+      />
+    </div>
+  );
+};
+
+ConnectConsoleButton.displayName = 'ConnectConsoleButton';
+
+/** Rich presence buttons, a button to connect the same console, or Watch for a Twitch or YouTube stream. */
 const ActivityButtons = ({ user, activity, isCurrentUser }: CardProps) => {
   const i18n = useUserProfileI18n();
   const actions = useUserProfileActions();
@@ -570,6 +617,9 @@ const ActivityButtons = ({ user, activity, isCurrentUser }: CardProps) => {
       ({ button }) => actions.onActivityButtonClick != null || (typeof button !== 'string' && button.url != null),
     );
   let content: ReactNode = null;
+  const platform = getActivityPlatform(activity);
+  if (buttons.length === 0 && (platform === 'xbox' || platform === 'playstation'))
+    return <ConnectConsoleButton platform={platform} />;
   if (buttons.length > 0) {
     content = (
       <div className={styles.customButtons}>

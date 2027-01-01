@@ -45,7 +45,14 @@ export const useOpenUserProfileModal = () => {
   const media = useContext(MediaContext);
   const messageI18n = useContext(MessageI18nContext);
   const profileI18n = useContext(UserProfileI18nContext);
-  return (options: OpenUserProfileModalOptions) =>
+  return (options: OpenUserProfileModalOptions) => {
+    if (profileActions.onOpenProfile != null) {
+      profileActions.onOpenProfile(options.user, {
+        guildId: options.guildId ?? null,
+        tab: options.initialTabSection,
+      });
+      return;
+    }
     openUserProfileModal(options, (children) => (
       <MessageResolversContext.Provider value={resolvers}>
         <MessageActionsContext.Provider value={messageActions}>
@@ -61,4 +68,5 @@ export const useOpenUserProfileModal = () => {
         </MessageActionsContext.Provider>
       </MessageResolversContext.Provider>
     ));
+  };
 };

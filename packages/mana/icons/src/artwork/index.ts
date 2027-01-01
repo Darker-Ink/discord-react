@@ -2,7 +2,7 @@
 // tag badges.
 export { DEFAULT_AVATARS, PROVISIONAL_AVATARS } from './avatars';
 export { CONNECTED_ACCOUNT_ICONS, getDefaultConnectedAccountIconURL } from './connectionIcons';
-export { getPlatformGlyphURL } from './platformGlyphs';
+export { getPlatformGlyphURL, XBOX_ACTIVITY_IMAGE } from './platformGlyphs';
 export { FILE_ICONS } from './fileIcons';
 export {
   CHAT_INPUT_EMOJI_SPRITE,

@@ -13,6 +13,7 @@ import { showProfileNotice } from '@/features/user-profile/lib/profileNotice';
 import { ProfileModal } from '@/features/users/components/ProfileModal';
 import { useWishlistTab } from '@/features/wishlist';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { BotDataAccess } from './BotDataAccess';
 import { OwnFullProfile } from './OwnFullProfile';
 import { ProfileContexts } from './ProfileContexts';
 
@@ -82,7 +83,10 @@ export const FullProfile = ({
         startsWithNote={focusesNote}
         recentActivity={recentActivity}
         initialTabSection={tab ?? openingTab}
-        tabContents={{ WISHLIST: wishlist.content }}
+        tabContents={{
+          WISHLIST: wishlist.content,
+          DATA_ACCESS: user.bot ? <BotDataAccess application={data.profile?.application} /> : undefined,
+        }}
         newContentTabs={wishlist.isUnseen ? ['WISHLIST'] : []}
       />
     </ProfileContexts>

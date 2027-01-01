@@ -1,5 +1,7 @@
 import { ActivityType, type Member } from '@discord/core';
 import { CollectibleTypes, type APIUserProfile, type APIUserProfileMetadata } from 'discord-mana';
+import { sortMutualFriends, sortMutualGuilds } from '@/features/user-profile/lib/mutuals';
+import { getDatedBadges } from '@/features/user-profile/lib/profileBadges';
 import { getVisibleMember, getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
 export interface VisibleProfileParts extends VisibleUserParts {
@@ -35,7 +37,9 @@ export const getVisibleProfile = (
   return {
     ...profile,
     is_plain: !parts.colors,
-    badges: parts.badges ? profile.badges : [],
+    badges: parts.badges ? getDatedBadges(profile) : [],
+    mutual_friends: sortMutualFriends(profile.mutual_friends),
+    mutual_guilds: sortMutualGuilds(profile.mutual_guilds),
     connected_accounts: parts.connections ? profile.connected_accounts : [],
     user: getVisibleUser(profile.user, parts),
     user_profile: metadata && getVisibleMetadata(metadata, parts),

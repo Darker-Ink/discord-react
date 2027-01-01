@@ -578,7 +578,10 @@ const Tabs = ({
     ...(data.user.bot !== true && (data.widgets.length > 0 || tabContents.WIDGETS !== undefined)
       ? [{ section: 'WIDGETS' as const, label: i18n.BOARD }]
       : []),
-    { section: 'ACTIVITY', label: i18n.ACTIVITY },
+    // Apps only have it while there's something in it.
+    ...(data.user.bot !== true || getLiveActivities(data.presence).length > 0
+      ? [{ section: 'ACTIVITY' as const, label: i18n.ACTIVITY }]
+      : []),
     ...(tabContents.WISHLIST !== undefined ? [{ section: 'WISHLIST' as const, label: i18n.WISHLIST }] : []),
     ...(isCurrentUser || data.user.bot === true
       ? []
@@ -596,6 +599,7 @@ const Tabs = ({
             label: countLabel(guildCount, i18n.NO_MUTUAL_SERVERS, i18n.MUTUAL_SERVERS, i18n.MUTUAL_SERVERS_COUNT),
           },
         ]),
+    ...(tabContents.DATA_ACCESS !== undefined ? [{ section: 'DATA_ACCESS' as const, label: i18n.DATA_ACCESS }] : []),
   ];
   const focusTab = (event: KeyboardEvent<HTMLElement>) => {
     const items = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')];

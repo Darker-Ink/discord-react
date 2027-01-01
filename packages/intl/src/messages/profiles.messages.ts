@@ -23,6 +23,17 @@ export default defineMessages({
   APPLICATION_WIDGET_VIEW_ALL_STATS: 'View All Stats',
   BADGE_MANAGEMENT_BADGE_OVERFLOW_A11Y_LABEL: '{overflow_count, plural, one {# more badge} other {# more badges}}',
   BLOCK: 'Block',
+  BOTS_DATA_ACCESS_BASELINE:
+    'All apps can access a set of baseline data. Please visit the [Help Center]({helpCenterUrl}) to learn more.',
+  BOTS_DATA_ACCESS_GUILD_MEMBERS_BODY:
+    "Can see who's in the server and their roles, nicknames, and permission changes.",
+  BOTS_DATA_ACCESS_GUILD_MEMBERS_HEADER: 'Members',
+  BOTS_DATA_ACCESS_GUILD_PRESENCES_BODY:
+    'Can see online status of server members and what they are playing, watching, or listening to.',
+  BOTS_DATA_ACCESS_GUILD_PRESENCES_HEADER: 'Presence',
+  BOTS_DATA_ACCESS_MESSAGE_CONTENT_BODY: 'Can access messages in this server and read their contents.',
+  BOTS_DATA_ACCESS_MESSAGE_CONTENT_HEADER: 'Read Messages',
+  BOTS_DATA_ACCESS_TAB: 'Data Access',
   BOT_PROFILE_CREATED_ON: 'Created On',
   CHANGE_IDENTITY_SERVER_PROFILE_MENU_HELP: 'Visible only to those in this server',
   CHAT_ATTACH_INVITE_TO_LISTEN: 'Invite {channel} to Listen to {name}',
@@ -100,6 +111,7 @@ export default defineMessages({
   NOTICE_SPOTIFY_AUTO_PAUSED: 'Spotify playback paused while transmitting audio.',
   NOTIFICATION_CENTER_INCOMING_FRIEND_REQUEST: '**{username}** sent you a friend request.',
   PLAYING_GAME: 'Playing **{game}**',
+  PREMIUM_BADGE_TOOLTIP: 'Subscriber since {date, date, medium}',
   PROFILE_ACTIONS_MENU_LABEL: 'Profile Actions',
   PROFILE_USER_BADGES: 'User Badges',
   PROFILE_USER_BADGES_OVERFLOW_COUNT: '+{count, number}',
@@ -125,6 +137,7 @@ export default defineMessages({
   SPOTIFY_PREMIUM_UPGRADE_BUTTON: 'Upgrade Spotify',
   SPOTIFY_PREMIUM_UPGRADE_HEADER: '*Record Scratch*',
   STREAMING: 'Streaming **{name}**',
+  TIERED_TENURE_BADGE_SUBSCRIBER_SINCE: 'Subscriber since {date, date, short}',
   UNBLOCK: 'Unblock',
   UNFORMATTED_COMPETING: 'Competing in {name}',
   UNFORMATTED_LISTENING_TO: 'Listening to {name}',

@@ -51,6 +51,8 @@ export const createActionsText = () =>
 
     ADD_APP: intl.string(t.APPLICATION_ADD_BUTTON),
     ADD_APP_ACTIONS: intl.string(t.APPLICATION_ADD_BUTTON_ACTIONS),
+    COPY_LINK: intl.string(t.COPY_LINK),
+    DATA_ACCESS: intl.string(t.BOTS_DATA_ACCESS_TAB),
     COPY_ADD_APP_URL: intl.string(t.APPLICATION_ADD_BUTTON_ACTIONS_COPY),
     REPORT_APP: intl.string(t.REPORT_APP),
 
