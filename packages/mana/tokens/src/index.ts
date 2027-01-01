@@ -7,6 +7,7 @@ import './themes/dark.css';
 import './themes/onyx.css';
 import './themes/custom.css';
 import './themes/tinted.css';
+import './themes/high-contrast.css';
 import './base.css';
 
 export { ThemeTypes, themeClassName, type Theme } from './theme-types';
