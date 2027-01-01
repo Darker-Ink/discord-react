@@ -6,7 +6,7 @@ const DISCORD_HOST = /^((canary|ptb)\.)?(discord|discordapp)\.com$/;
 const MESSAGE_PATH = /^\/channels\/(?:\d+|@me)\/(\d+)\/(?:threads\/(\d+)\/)?\d+\/?$/;
 
 /** Parts of the app that a link can lead to. */
-const APP_PATH = /^\/(channels|settings)(\/|$)/;
+const APP_PATH = /^\/channels(\/|$)/;
 
 const canOpen = (channelId: string) => {
   const channel = getChannel(channelId);
