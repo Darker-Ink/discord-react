@@ -113,6 +113,7 @@ const MarkupEmojiBase = ({
 }: MarkupEmojiProps & { custom: boolean }) => {
   const targetRef = useRef<HTMLElement | null>(null);
   const [popoutOpen, setPopoutOpen] = useState(false);
+  const { renderEmojiPopout } = useMessageActions();
   const shared = {
     node,
     custom,
@@ -135,6 +136,18 @@ const MarkupEmojiBase = ({
       position="right"
       onRequestClose={() => setPopoutOpen(false)}
       targetElementRef={targetRef}
+      renderPopout={
+        renderEmojiPopout &&
+        (({ closePopout, updatePosition }) =>
+          renderEmojiPopout({
+            name: node.name,
+            surrogate: custom ? undefined : node.surrogate,
+            emojiId: custom ? node.emojiId : undefined,
+            isAnimated: custom && node.animated === true,
+            closePopout,
+            updatePosition,
+          }))
+      }
     >
       {(props) => <EmojiTooltip {...shared} triggerProps={props} />}
     </Popout>

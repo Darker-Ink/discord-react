@@ -3,6 +3,7 @@ import type { MessageActions } from 'discord-mana';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { openEditGroup } from '@/features/dms';
+import { EMOJI_POPOUT } from '@/features/expression-sources';
 import { goToInvite, joinFromMessage } from '@/features/invites';
 import { goToChannel, LINK_ACTIONS } from '@/features/links';
 import type { ChannelTarget } from '@/features/links/lib/readChannelPath';
@@ -63,6 +64,7 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       },
 
       ...PROFILE_POPOUT,
+      ...EMOJI_POPOUT,
 
       onMarkdownInteraction: (interaction) => {
         if (interaction.type === 'channel') {

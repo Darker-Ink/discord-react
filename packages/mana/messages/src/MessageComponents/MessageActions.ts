@@ -40,6 +40,22 @@ export interface MessageActions extends SystemMessageActions, LinkEmbedActions {
   renderUserPopout?: (target: UserPopoutTarget) => ReactNode;
   /** Loads what that popout needs. It opens once this is done, and shows `UserPopoutLoading` when it takes a while. */
   preloadUserPopout?: (target: Omit<UserPopoutTarget, 'closePopout'>) => Promise<unknown>;
+  /** Content for the popout of an emoji in rendered markdown, which tells where it's from. Without it nothing opens. */
+  renderEmojiPopout?: (target: EmojiPopoutTarget) => ReactNode;
+}
+
+/** The emoji a popout is for. */
+export interface EmojiPopoutTarget {
+  /** Like it's written in the message, with its colons. */
+  name: string;
+  /** The character of a unicode emoji. */
+  surrogate?: string;
+  /** Custom emoji. */
+  emojiId?: string;
+  isAnimated: boolean;
+  closePopout: () => void;
+  /** Fits the popout in the window again, after its size changed. */
+  updatePosition: () => void;
 }
 
 /** The user an author or a mention opens a popout for. */

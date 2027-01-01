@@ -222,3 +222,4 @@ export {
   type GameGridCoverProps,
 } from './ProfileWidgets/GameWidgets';
 export { useHoverOrFocus } from './useHoverOrFocus';
+export { OverflowTooltipText } from './OverflowTooltipText';

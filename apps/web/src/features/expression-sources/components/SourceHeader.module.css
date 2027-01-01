@@ -1,0 +1,36 @@
+.header {
+  padding: 16px;
+  user-select: text;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.image {
+  flex: none;
+  width: 48px;
+  margin-top: 4px;
+}
+
+.texts {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.name,
+.description {
+  contain: inline-size;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.button {
+  margin-top: 16px;
+}

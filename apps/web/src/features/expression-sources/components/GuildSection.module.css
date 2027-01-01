@@ -1,0 +1,9 @@
+.section {
+  padding: 16px;
+  contain: inline-size;
+  background-color: var(--background-base-lower);
+}
+
+.title {
+  margin-bottom: 8px;
+}

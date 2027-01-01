@@ -132,9 +132,8 @@ export const createExpressionActions = (context: ActionContext) => {
   dispatcher.subscribe('LOGOUT', () => requestedSounds.clear());
   dispatcher.subscribe('GUILD_DELETE', ({ id }) => requestedSounds.delete(id));
 
-  /** Stickers and emojis that are being asked about, or that don't exist. */
+  /** Stickers that are being asked about, or that don't exist. */
   const requestedStickers = new Map<string, Promise<Sticker | null>>();
-  const emojiSources = new Map<string, Promise<EmojiSource | null>>();
 
   const findSticker = (stickerId: string): Sticker | undefined => {
     return stores.expressions.getState().stickers[stickerId] ?? stores.stickerPacks.getState().stickers[stickerId];
@@ -192,12 +191,7 @@ export const createExpressionActions = (context: ActionContext) => {
 
     /** Where an emoji is from, for the popup about it. Null when that's not public. */
     loadEmojiSource: (emojiId: string): Promise<EmojiSource | null> => {
-      const source =
-        emojiSources.get(emojiId) ?? rest.get<EmojiSource>(Routes.expressions.emojiSource(emojiId)).catch(() => null);
-
-      emojiSources.set(emojiId, source);
-
-      return source;
+      return rest.get<EmojiSource>(Routes.expressions.emojiSource(emojiId)).catch(() => null);
     },
 
     /** The server of a sticker. Throws when that's not public. */
