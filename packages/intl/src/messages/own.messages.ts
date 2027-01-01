@@ -43,6 +43,11 @@ export default defineMessages({
   TOKEN_LOGIN_SUBTITLE: 'Whoever has your token has your account, so only use your own and never share it.',
   TOKEN_LOGIN_TITLE: 'Log in with a token',
 
+  // What Inkcord is, see `features/unofficial`.
+  UNOFFICIAL_CLIENT: 'Unofficial client',
+  UNOFFICIAL_LINE:
+    'Inkcord isn’t made by Discord. Discord can disable accounts that use unofficial clients. [See the code]({url})',
+
   // Our own settings.
   CLIENT_BILLING_NOTICE: 'To buy, change or cancel something, open this page on Discord.',
   CLIENT_BILLING_NOTICE_ACTION: 'Open Discord',

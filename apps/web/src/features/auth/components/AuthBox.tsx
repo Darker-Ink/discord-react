@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { ThemeProvider, ThemeTypes } from 'discord-mana';
 import type { ReactNode } from 'react';
-import narrowLogoUrl from '@/features/auth/assets/discord-logo-narrow.svg?url';
+import { UnofficialLine } from '@/features/unofficial';
+import { Brand } from '@/shared/components/Brand';
 import styles from './AuthBox.module.css';
 
 interface AuthBoxProps {
@@ -19,8 +20,9 @@ export const AuthBox = ({ isWide, withoutPadding, children }: AuthBoxProps) => (
   <ThemeProvider theme={ThemeTypes.DARK} disableAdaptiveTheme>
     {(themeClassName) => (
       <section className={clsx(themeClassName, styles.box, isWide && styles.wide, withoutPadding && styles.unpadded)}>
-        <img className={styles.logo} src={narrowLogoUrl} alt="" />
+        <Brand className={styles.brand} />
         {children}
+        <UnofficialLine className={styles.notice} />
       </section>
     )}
   </ThemeProvider>

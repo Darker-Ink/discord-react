@@ -1,4 +1,5 @@
 import { createStore } from 'zustand/vanilla';
+import { APP_NAME } from './project';
 
 export interface PageTitle {
   /** The server, or the page when it isn't in one. */
@@ -17,7 +18,7 @@ interface PageTitleState {
 }
 
 // The window of the desktop app has its name somewhere else, and its icon has the badge.
-const APP_NAME = window.desktop ? undefined : 'Inkcord';
+const START = window.desktop ? undefined : APP_NAME;
 
 const pageTitleStore = createStore<PageTitleState>(() => ({ titles: [], badge: 0 }));
 
@@ -33,7 +34,7 @@ const getTitle = ({ titles, badge }: PageTitleState) => {
   const location = titles.find((title) => title.location)?.location;
   const subsection = titles.find((title) => title.subsection)?.subsection;
 
-  return getPrefix(badge) + [APP_NAME, subsection, location].filter(Boolean).join(' | ');
+  return getPrefix(badge) + [START, subsection, location].filter(Boolean).join(' | ');
 };
 
 pageTitleStore.subscribe((state) => {

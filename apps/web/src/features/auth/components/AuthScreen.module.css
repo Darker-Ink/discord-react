@@ -18,7 +18,7 @@
   height: 100%;
 }
 
-.logo {
+.brand {
   position: absolute;
   top: 48px;
   inset-inline-start: 48px;
@@ -46,7 +46,7 @@
 /* The box fills the screen, and brings its own logo. */
 @media (max-width: 485px) {
   .background,
-  .logo {
+  .brand {
     display: none;
   }
 
