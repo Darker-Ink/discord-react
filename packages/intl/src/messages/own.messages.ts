@@ -40,14 +40,15 @@ export default defineMessages({
   CLIENT_SETTINGS_WINDOW: 'Window',
   CLIENT_SETTING_ACTIVE_NOW_DESCRIPTION: 'Show what your friends are doing next to the friends list.',
   CLIENT_SETTING_ACTIVITIES: 'Activities',
-  CLIENT_SETTING_ACTIVITIES_DESCRIPTION: 'Show what people are playing, watching or listening to on their profiles.',
+  CLIENT_SETTING_ACTIVITIES_DESCRIPTION:
+    'Show what other people are playing, watching or listening to on their profiles.',
   CLIENT_SETTING_ALWAYS_ON_TOP: 'Always on top',
   CLIENT_SETTING_ALWAYS_ON_TOP_DESCRIPTION: 'Keep the window in front of other windows.',
   CLIENT_SETTING_APPS_BUTTON: 'Apps button',
   CLIENT_SETTING_ASK_BEFORE_LEAVING: 'Ask before opening links to websites I don’t trust yet',
   CLIENT_SETTING_AVATAR_DECORATIONS_DESCRIPTION: "Show the decorations around people's avatars.",
   CLIENT_SETTING_BADGES: 'Badges',
-  CLIENT_SETTING_BADGES_DESCRIPTION: "Show the badges on people's profiles.",
+  CLIENT_SETTING_BADGES_DESCRIPTION: "Show the badges on other people's profiles.",
   CLIENT_SETTING_COLOR_THEMES: 'Color themes without Nitro',
   CLIENT_SETTING_COLOR_THEMES_DESCRIPTION:
     'They stay on this device. With Nitro you have them everywhere, also with this off.',

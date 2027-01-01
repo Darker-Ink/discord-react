@@ -1,5 +1,6 @@
 import { HelpArticle, getRecentActivity, type Activity } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { profiles } from '@discord/settings';
 import type { UserProfileRecentActivity } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { OtherEntryCard } from '@/features/recent-activity/components/OtherEntryCard';
@@ -15,18 +16,20 @@ interface RecentActivityUser {
 }
 
 /** What someone did in the last weeks, for the full profile. It loads it, but bots have none. */
-export const useRecentActivity = ({ id: userId, bot: isBot }: RecentActivityUser, isOwn: boolean) => {
+export const useRecentActivity = ({ id: userId, bot: isBot = false }: RecentActivityUser, isOwn: boolean) => {
+  const areActivitiesShown = profiles.use('activities');
+  const isHidden = isBot || (!areActivitiesShown && !isOwn);
   const loadable = useClientStore('recentActivity', ({ entries }) => entries[userId]);
   const activities = usePresence(userId)?.activities as Activity[] | undefined;
 
   useEffect(() => {
-    if (!isBot) {
+    if (!isHidden) {
       void client.recentActivity.load(userId);
     }
-  }, [userId, isBot]);
+  }, [userId, isHidden]);
 
   return useMemo((): UserProfileRecentActivity | undefined => {
-    if (isBot) {
+    if (isHidden) {
       return undefined;
     }
 
@@ -47,5 +50,5 @@ export const useRecentActivity = ({ id: userId, bot: isBot }: RecentActivityUser
           ),
         }),
     };
-  }, [loadable, activities, isOwn, isBot]);
+  }, [loadable, activities, isOwn, isHidden]);
 };
