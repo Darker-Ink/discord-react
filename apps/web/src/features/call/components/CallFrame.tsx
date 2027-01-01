@@ -15,6 +15,9 @@ interface CallFrameProps {
   /** Darker behind the header and the buttons, so they can be seen over any video. */
   hasShade?: boolean;
 
+  /** Only behind the header. The same as `hasShade` when left out. */
+  hasUpperShade?: boolean;
+
   header: ReactNode;
   bottomStart?: ReactNode;
   bottomCenter?: ReactNode;
@@ -31,6 +34,7 @@ export const CallFrame = ({
   idle,
   isAlwaysShown = false,
   hasShade = true,
+  hasUpperShade = hasShade,
   header,
   bottomStart,
   bottomCenter,
@@ -50,13 +54,8 @@ export const CallFrame = ({
           onMouseLeave={idle.rest}
         >
           <div className={styles.controls}>
-            {hasShade && (
-              <>
-                <div className={clsx(styles.shade, styles.upper)} />
-                <div className={clsx(styles.shade, styles.lower)} />
-              </>
-            )}
-
+            {hasUpperShade && <div className={clsx(styles.shade, styles.upper)} />}
+            {hasShade && <div className={clsx(styles.shade, styles.lower)} />}
             <div className={clsx(styles.section, styles.top)}>{header}</div>
 
             <div className={clsx(styles.section, styles.bottom)}>

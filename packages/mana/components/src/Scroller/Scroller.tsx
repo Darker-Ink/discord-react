@@ -111,8 +111,6 @@ const createScroller = (scrollerClassName: string, fadeClassName: string, displa
     scrollbarGutter = 'stable',
     fade = false,
     disableFocusRingScope = false,
-    // Discord's simple scrollers accept but never attach onScroll.
-    onScroll: _onScroll,
     style,
     ref,
     ...props
