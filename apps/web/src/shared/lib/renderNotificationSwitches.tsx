@@ -1,14 +1,12 @@
-import type { GuildSettings } from '@discord-react/core';
+import { HighlightLevel, type GuildSettings } from '@discord-react/core';
 import { MenuCheckboxItem, MenuGroup } from 'discord-mana';
 import { client } from './client';
 
-const Highlights = { Off: 1, On: 2 } as const;
-
 /** What else a server can send notifications for. Menus read their children, so this can't be a component. */
 export const renderNotificationSwitches = (guildId: string, settings: GuildSettings | undefined) => {
-  const areHighlightsOff = settings?.notify_highlights === Highlights.Off;
+  const areHighlightsOff = settings?.notify_highlights === HighlightLevel.Off;
   const hasMobilePush = settings?.mobile_push ?? true;
-  const update = (changes: Partial<GuildSettings>) => void client.guilds.updateNotifications(guildId, changes);
+  const update = (changes: Partial<GuildSettings>) => void client.guilds.updateSettings(guildId, changes);
 
   return [
     <MenuGroup key="suppress">
@@ -34,7 +32,7 @@ export const renderNotificationSwitches = (guildId: string, settings: GuildSetti
         id="suppress-highlights"
         label="Suppress Highlights"
         checked={areHighlightsOff}
-        action={() => update({ notify_highlights: areHighlightsOff ? Highlights.On : Highlights.Off })}
+        action={() => update({ notify_highlights: areHighlightsOff ? HighlightLevel.On : HighlightLevel.Off })}
       />
 
       <MenuCheckboxItem

@@ -4,7 +4,6 @@ import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
 import { useScrollToSelected } from '@/features/guild-list/hooks/useScrollToSelected';
 import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { FolderItem } from './FolderItem';
 import { GuildItem } from './GuildItem';
@@ -12,7 +11,6 @@ import styles from './GuildList.module.css';
 import { HiddenMentions } from './HiddenMentions';
 import { HomeButton } from './HomeButton';
 import { ListButtons } from './ListButtons';
-import { ServersMenu } from './ServersMenu';
 import { UnavailableServers } from './UnavailableServers';
 import { UnreadPrivateChannels } from './UnreadPrivateChannels';
 
@@ -22,18 +20,11 @@ export const GuildList = () => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const navigator = useListKeys(scrollerRef);
 
-  const { openContextMenu, contextMenu } = useContextMenu((props) => <ServersMenu {...props} />);
-
   useScrollToSelected(scrollerRef, guildId);
 
   return (
     <ListNavigatorProvider navigator={navigator}>
-      <nav
-        aria-label="Servers sidebar"
-        className={styles.list}
-        {...navigator.containerProps}
-        onContextMenu={openContextMenu}
-      >
+      <nav aria-label="Servers sidebar" className={styles.list} {...navigator.containerProps}>
         <ScrollerNone ref={scrollerRef} className={styles.scroller}>
           <div className={styles.items} {...dragHandlers}>
             <HomeButton isSelected={guildId === null} />
@@ -62,8 +53,6 @@ export const GuildList = () => {
 
         <HiddenMentions scrollerRef={scrollerRef} />
       </nav>
-
-      {contextMenu}
     </ListNavigatorProvider>
   );
 };
