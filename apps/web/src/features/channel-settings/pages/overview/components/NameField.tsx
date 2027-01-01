@@ -1,4 +1,4 @@
-import { isCategory, isThread, MaxLength } from '@discord/core';
+import { isCategory, isThread, MaxLength, Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { TextInput } from 'discord-mana';
 import { useChannelNameInput } from '@/features/channels/hooks/useChannelNameInput';
@@ -6,7 +6,7 @@ import { NameEmojiButton } from '@/features/channels/components/NameEmojiButton'
 import { useOverview } from '@/features/channel-settings/pages/overview/hooks/useOverview';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useIsPost } from '@/shared/hooks/useIsPost';
-import { Permissions } from '@discord/core';
+import styles from './NameField.module.css';
 
 const useLabel = () => {
   const { channel } = useOverview();
@@ -45,7 +45,7 @@ export const NameField = () => {
       autoFocus
       disabled={!canRename}
       maxLength={MaxLength.ChannelName}
-      trailing={canRename ? { button: <NameEmojiButton onSelect={insertEmoji} /> } : undefined}
+      trailing={canRename ? { button: <NameEmojiButton className={styles.emoji} onSelect={insertEmoji} /> } : undefined}
     />
   );
 };

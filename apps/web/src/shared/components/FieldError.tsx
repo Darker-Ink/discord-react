@@ -1,7 +1,7 @@
 import { CircleErrorIcon, Text } from 'discord-mana';
-import styles from './FormError.module.css';
+import styles from './FieldError.module.css';
 
-export const FormError = ({ error }: { error: string | null }) => {
+export const FieldError = ({ error }: { error: string | null }) => {
   return (
     error && (
       <div className={styles.error} role="alert">

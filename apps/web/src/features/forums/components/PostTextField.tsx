@@ -9,10 +9,10 @@ import { addUploads } from '@/features/composer/lib/uploads';
 import { usePostDraft } from '@/features/forums/hooks/usePostDraft';
 import { usePostForm } from '@/features/forums/hooks/usePostForm';
 import { closePostForm } from '@/features/forums/lib/postForm';
+import { FieldError } from '@/shared/components/FieldError';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
-import { FormError } from './FormError';
 import styles from './PostTextField.module.css';
 
 interface PostTextFieldProps {
@@ -69,7 +69,7 @@ export const PostTextField = ({ forum, ref }: PostTextFieldProps) => {
         onKeyDown={onKeyDown}
       />
 
-      <FormError error={shownError} />
+      <FieldError error={shownError} />
     </div>
   );
 };

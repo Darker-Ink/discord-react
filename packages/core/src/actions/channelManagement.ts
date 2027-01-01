@@ -61,8 +61,12 @@ export const createChannelManagementActions = ({ rest, dispatcher, stores }: Act
     },
 
     /** Also for threads and group DMs. */
-    update: (channelId: string, changes: RESTPatchAPIChannelJSONBody, reason?: string) => {
-      return rest.patch<RawChannel>(Routes.channels.root(channelId), { body: changes, reason });
+    update: async (channelId: string, changes: RESTPatchAPIChannelJSONBody, reason?: string) => {
+      const updated = await rest.patch<RawChannel>(Routes.channels.root(channelId), { body: changes, reason });
+
+      dispatcher.dispatch('CHANNEL_UPDATE', updated);
+
+      return updated;
     },
 
     /** Also for threads. */

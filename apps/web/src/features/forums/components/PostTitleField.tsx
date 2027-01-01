@@ -8,8 +8,8 @@ import { usePostDraft } from '@/features/forums/hooks/usePostDraft';
 import { usePostForm } from '@/features/forums/hooks/usePostForm';
 import { openPostForm } from '@/features/forums/lib/openPostForm';
 import { changePostForm, closePostForm } from '@/features/forums/lib/postForm';
+import { FieldError } from '@/shared/components/FieldError';
 import { useCanSend } from '@/shared/hooks/useCanSend';
-import { FormError } from './FormError';
 import styles from './PostTitleField.module.css';
 
 interface PostTitleFieldProps {
@@ -102,7 +102,7 @@ export const PostTitleField = ({ forum, onFocusText }: PostTitleFieldProps) => {
         />
       </FocusRing>
 
-      <FormError error={name.trim() === '' ? nameError : null} />
+      <FieldError error={name.trim() === '' ? nameError : null} />
     </div>
   );
 };

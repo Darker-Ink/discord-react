@@ -47,7 +47,7 @@ export const ChannelInvitesPage = () => {
 
       <Divider className={styles.divider} />
       {(isLoading || invites.length > 0) && <InviteTable guild={guild} invites={invites} hidesChannels />}
-      {isLoading && <Spinner className={styles.spinner} />}
+      {isLoading && <Spinner type="spinningCircle" className={styles.spinner} />}
     </>
   );
 };

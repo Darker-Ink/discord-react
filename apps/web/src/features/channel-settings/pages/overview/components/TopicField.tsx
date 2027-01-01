@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { ChannelTextArea, Field } from 'discord-mana';
 import { useMemo } from 'react';
 import { useOverview } from '@/features/channel-settings/pages/overview/hooks/useOverview';
+import { FieldError } from '@/shared/components/FieldError';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { createResolvers } from '@/shared/lib/resolvers';
 import styles from './TopicField.module.css';
@@ -39,6 +40,8 @@ export const TopicField = () => {
         onChange={(topic) => change({ topic })}
         onSubmit={keepText}
       />
+
+      <FieldError error={errors.topic ?? null} />
     </Field>
   );
 };
