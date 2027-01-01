@@ -204,7 +204,12 @@ export const createScrollKeeper = ({ elements, isMessage, onEndChange, onArrive 
       }
 
       if (getDestination) {
-        scroller.scrollTo({ to: getDestination(), animate: true });
+        const destination = getDestination();
+
+        // In a busy channel the end keeps moving away, and it would take long to get there.
+        const isAlmostAtEnd = destination >= end && end - node.scrollTop < node.offsetHeight;
+
+        scroller.scrollTo({ to: destination, animate: !isAlmostAtEnd });
       }
 
       remember();
