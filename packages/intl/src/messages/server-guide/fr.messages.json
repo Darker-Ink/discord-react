@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Modifier l'image",
+  "GUILD_HOME_RESOURCES": "Ressources",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) sur $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Commencer",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Lire les règles",
+  "IN_CHANNEL": "dans {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Suivant : {step}",
+  "MEMBER_ACTION_CHAT": "Envoyer un message",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Tout est prêt !",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Tu as exploré {count} salons de démarrage, beau travail !",
+  "ONBOARDING_ACTION_COMPLETED": "terminé",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "non terminé",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "salon-inconnu"
+}

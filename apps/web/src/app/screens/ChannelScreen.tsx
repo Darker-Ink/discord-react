@@ -1,4 +1,4 @@
-import { ChannelType, isTextBased, isVocal } from '@discord/core';
+import { ChannelType, isTextBased, isVocal, NewMemberActionType } from '@discord/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { BOOSTS_PAGE, BoostsScreen } from '@/features/boosts';
@@ -6,6 +6,7 @@ import { CallScreen } from '@/features/call';
 import { ChatView } from '@/features/chat';
 import { StageScreen } from '@/features/stages';
 import { showThreadPanel } from '@/features/threads';
+import { completeTask, GuideScreen, SERVER_GUIDE_PAGE } from '@/features/server-guide';
 import { FriendsScreen } from '@/features/friends';
 import { MEMBERS_PAGE, MEMBERS_PERMISSIONS, MembersScreen } from '@/features/members';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
@@ -45,9 +46,19 @@ export const ChannelScreen = () => {
       addRecentChannel(channelId);
     }
 
+    if (guildId && channelId === SERVER_GUIDE_PAGE) {
+      setLastChannel(guildId, channelId);
+    }
+
     client.subscriptions.openGuild(guildId, isOpen ? channelId : null);
     client.calls.openChannel(isOpen && !guildId ? channelId : null);
   }, [isOpen, guildId, channelId]);
+
+  useEffect(() => {
+    if (guildId && channelId) {
+      void completeTask(guildId, channelId, NewMemberActionType.View);
+    }
+  }, [guildId, channelId]);
 
   useEffect(() => {
     if (channelId && threadId) {
@@ -89,6 +100,10 @@ export const ChannelScreen = () => {
 
   if (channelId === MEMBERS_PAGE && canSeeMembers) {
     return <MembersScreen key={guildId} guildId={guildId} />;
+  }
+
+  if (channelId === SERVER_GUIDE_PAGE) {
+    return <GuideScreen key={guildId} guildId={guildId} />;
   }
 
   return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;

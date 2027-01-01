@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Editar imagem",
+  "GUILD_HOME_RESOURCES": "Recursos",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) de $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Comece agora",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Leia as regras",
+  "IN_CHANNEL": "em {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Próximo: {step}",
+  "MEMBER_ACTION_CHAT": "Enviar uma mensagem",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Tudo pronto!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Você explorou {count} canais iniciais. Muito bem!",
+  "ONBOARDING_ACTION_COMPLETED": "concluído",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "não concluído",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "canal desconhecido"
+}

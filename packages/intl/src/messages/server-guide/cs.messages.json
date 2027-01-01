@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Upravit obrázek",
+  "GUILD_HOME_RESOURCES": "Zdroje",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) z $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Pojďme na to",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Přečti si pravidla",
+  "IN_CHANNEL": "v {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Další: {step}",
+  "MEMBER_ACTION_CHAT": "Pošli zprávu",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Vše máš nastaveno!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Počet tebou prozkoumaných startovacích kanálů je {count}. Skvělá práce!",
+  "ONBOARDING_ACTION_COMPLETED": "dokončeno",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "nedokončeno",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "neznámý-kanál"
+}

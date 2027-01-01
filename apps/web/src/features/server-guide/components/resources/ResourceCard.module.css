@@ -1,0 +1,30 @@
+.card {
+  display: flex;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--background-surface-high);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.card:hover {
+  background-color: var(--background-surface-higher);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin-block-end: 8px;
+}
+
+.image {
+  flex: none;
+  margin-inline-start: 12px;
+  border-radius: 8px;
+}

@@ -1,12 +1,13 @@
-import { getGuildPermissions, type ChannelGroup } from '@discord/core';
+import { getGuildPermissions } from '@discord/core';
 import { useMemo } from 'react';
 import { useIsLosingPerks } from '@/features/boosts';
+import { useGuideAccess } from '@/features/server-guide/hooks/useGuideAccess';
 import { getShortcuts } from '@/features/channel-list/lib/shortcuts';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useGuild, useGuildSettings, useMember } from '@/shared/hooks/useEntities';
 
 /** The rows above the channels. */
-export const useShortcuts = (guildId: string, groups: ChannelGroup[]) => {
+export const useShortcuts = (guildId: string) => {
   const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
   const userId = useCurrentUser()?.id ?? '';
@@ -16,6 +17,7 @@ export const useShortcuts = (guildId: string, groups: ChannelGroup[]) => {
     return Object.values(scheduledEvents).filter((event) => event.guild_id === guildId).length;
   });
 
+  const { canOpen: hasGuide } = useGuideAccess(guildId);
   const isLosingPerks = useIsLosingPerks(guildId);
 
   return useMemo(() => {
@@ -28,10 +30,10 @@ export const useShortcuts = (guildId: string, groups: ChannelGroup[]) => {
     return getShortcuts({
       guild,
       settings,
-      channels: groups.flatMap((group) => group.channels),
+      hasGuide,
       eventCount,
       isLosingPerks,
       can: (permission) => Boolean(permissions & permission),
     });
-  }, [guild, settings, userId, member, groups, eventCount, isLosingPerks]);
+  }, [guild, settings, userId, member, hasGuide, eventCount, isLosingPerks]);
 };

@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Редактировать изображение",
+  "GUILD_HOME_RESOURCES": "Информация",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) из $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Начать",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Прочитать правила",
+  "IN_CHANNEL": "в {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Далее: {step}",
+  "MEMBER_ACTION_CHAT": "Отправить сообщение",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Вы готовы!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Отлично, вы открыли {count} {count, plural, one {начальный канал} few {начальных канала} other {начальных каналов}}!",
+  "ONBOARDING_ACTION_COMPLETED": "завершено",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "не завершено",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "неизвестный-канал"
+}

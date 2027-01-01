@@ -1,5 +1,7 @@
 import { navigate } from 'wouter/use-browser-location';
 import { messageModals } from '@/features/message-modals';
+import { hasServerGuide } from '@/features/server-guide/lib/guideAccess';
+import { SERVER_GUIDE_PAGE } from '@/features/server-guide/lib/guidePage';
 import { client } from '@/shared/lib/client';
 import { getGuild } from '@/shared/lib/guildData';
 import { loadChannel } from '@/shared/lib/loadChannel';
@@ -14,6 +16,10 @@ const findPath = async ({ guildId, channelId, threadId, messageId }: ChannelTarg
 
   if (!channelId) {
     return getChannelPath(guildId);
+  }
+
+  if (channelId === SERVER_GUIDE_PAGE) {
+    return hasServerGuide(getGuild(guildId)) ? getChannelPath(guildId, channelId) : null;
   }
 
   const channel = await loadChannel(channelId);

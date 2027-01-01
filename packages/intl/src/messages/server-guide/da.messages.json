@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Redigér billede",
+  "GUILD_HOME_RESOURCES": "Ressourcer",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) af $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Kom i gang",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Læs reglerne",
+  "IN_CHANNEL": "i {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Næste: {step}",
+  "MEMBER_ACTION_CHAT": "Send en besked",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Du er helt klar!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Du har udforsket {count} starterkanaler. Godt gået!",
+  "ONBOARDING_ACTION_COMPLETED": "gennemført",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "ikke gennemført",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "ukendt-kanal"
+}

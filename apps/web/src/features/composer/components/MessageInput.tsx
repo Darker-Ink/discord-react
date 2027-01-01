@@ -32,6 +32,7 @@ import { registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
 import { addUploads, explainUploadProblem, getOutgoingFiles } from '@/features/composer/lib/uploads';
+import { TaskBar } from '@/features/server-guide/components/tasks/TaskBar';
 import { messageModals } from '@/features/message-modals';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
@@ -283,6 +284,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
           />
         )}
         shownButtons={shownButtons}
+        floatingBar={!isInPanel && <TaskBar channel={channel} />}
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
         attachments={
           <>

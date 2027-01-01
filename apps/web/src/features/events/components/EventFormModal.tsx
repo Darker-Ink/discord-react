@@ -19,7 +19,7 @@ import type { EventFormData, ScheduledEvent } from '@/features/events/lib/types'
 import { useCloseGuard } from '@/features/modals';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import type { Person } from '@/shared/lib/names';
-import { Confetti } from './Confetti';
+import { Confetti } from '@/shared/components/Confetti';
 import { InfoStep } from './InfoStep';
 import { LocationStep } from './LocationStep';
 import { ReviewStep } from './ReviewStep';

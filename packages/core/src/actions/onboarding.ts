@@ -19,6 +19,9 @@ export const createOnboardingActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;
   const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
+  /** By server id. */
+  const actionRequests = new Map<string, Promise<void>>();
+
   const getOnboarding = (guildId: string) => stores.onboarding.getState().onboarding[guildId];
 
   const load = createLoader<Onboarding>(context, {
@@ -67,6 +70,24 @@ export const createOnboardingActions = (context: ActionContext) => {
     saveTimers.forEach(clearTimeout);
     saveTimers.clear();
   });
+
+  const loadActions = async (guildId: string) => {
+    try {
+      const { channel_actions: actions = {} } =
+        (await rest.get<{ channel_actions?: Record<string, { completed: boolean }> } | undefined>(
+          Routes.guilds.newMemberActions(guildId),
+        )) ?? {};
+
+      dispatcher.dispatch('NEW_MEMBER_ACTIONS_CHANGE', {
+        guildId,
+        channelIds: Object.keys(actions).filter((channelId) => actions[channelId].completed),
+      });
+    } catch {
+      // It's asked for again when the guide or a channel is opened.
+    } finally {
+      actionRequests.delete(guildId);
+    }
+  };
 
   const completeAction = (guildId: string, channelId: string) => {
     dispatcher.dispatch('NEW_MEMBER_ACTIONS_CHANGE', { guildId, channelIds: [channelId] });
@@ -133,20 +154,18 @@ export const createOnboardingActions = (context: ActionContext) => {
       get: (guildId) => stores.onboarding.getState().welcomes[guildId],
       set: (guildId, welcome) => dispatcher.dispatch('NEW_MEMBER_WELCOME_CHANGE', { guildId, welcome }),
       request: (guildId) => rest.get(Routes.guilds.newMemberWelcome(guildId)),
-      maxAge: HOUR,
     }),
 
-    /** Gets which of the things for new members the user did. */
+    /** Gets which of the things for new members the user did. It's only asked for once. */
     loadCompletedActions: async (guildId: string) => {
-      const { channel_actions: actions = {} } =
-        (await rest.get<{ channel_actions?: Record<string, { completed: boolean }> } | undefined>(
-          Routes.guilds.newMemberActions(guildId),
-        )) ?? {};
+      if (stores.onboarding.getState().completedActions[guildId]) {
+        return;
+      }
 
-      dispatcher.dispatch('NEW_MEMBER_ACTIONS_CHANGE', {
-        guildId,
-        channelIds: Object.keys(actions).filter((channelId) => actions[channelId].completed),
-      });
+      const current = actionRequests.get(guildId) ?? loadActions(guildId);
+
+      actionRequests.set(guildId, current);
+      await current;
     },
 
     completeAction: async (guildId: string, channelId: string) => {

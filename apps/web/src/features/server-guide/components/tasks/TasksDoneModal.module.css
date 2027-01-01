@@ -1,0 +1,10 @@
+.title {
+  margin-block-end: 16px;
+}
+
+/* Of the window. The confetti comes from there. */
+.center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+}

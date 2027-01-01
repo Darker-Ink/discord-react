@@ -12,6 +12,12 @@ export interface GapItem {
   id: string;
 }
 
+/** How much of what new members are asked to do is done. */
+export interface TaskProgressItem {
+  type: 'taskProgress';
+  id: string;
+}
+
 /** How many boosts the server has. */
 export interface BoostGoalItem {
   type: 'boostGoal';
@@ -112,6 +118,7 @@ export interface VoiceToggleItem {
 }
 
 export type ListItem =
+  | TaskProgressItem
   | BoostGoalItem
   | ShortcutItem
   | GapItem
@@ -124,7 +131,14 @@ export type ListItem =
   | VoiceToggleItem;
 
 export interface ListItemsOptions {
+  /** New members have things to do. It takes the place of the boosts. */
+  hasTasks: boolean;
+
   hasBoostGoal: boolean;
+
+  /** With a server guide, the channels in it aren't in the list for who picks their own. */
+  hidesResources: boolean;
+
   shortcuts: Shortcut[];
   groups: ChannelGroup[];
 

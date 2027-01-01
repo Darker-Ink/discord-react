@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Редагувати зображення",
+  "GUILD_HOME_RESOURCES": "Інформація",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) із $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Розпочати",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Читайте правила",
+  "IN_CHANNEL": "у {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Далі: {step}",
+  "MEMBER_ACTION_CHAT": "Надіслати повідомлення",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Ви все налаштували!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Ви відкрили {count, plural, one {# початковий канал} few {# початкові канали} many {# початкових каналів} other {# початкових каналів}}!",
+  "ONBOARDING_ACTION_COMPLETED": "завершено",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "не завершено",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "невідомий-канал"
+}

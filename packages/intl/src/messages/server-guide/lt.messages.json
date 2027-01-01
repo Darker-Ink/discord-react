@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Redaguoti vaizdą",
+  "GUILD_HOME_RESOURCES": "Ištekliai",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) iš $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Pradžia",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Skaityti taisykles",
+  "IN_CHANNEL": "Serveryje {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Toliau: {step}",
+  "MEMBER_ACTION_CHAT": "Siųsti žinutę",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Baigta!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Peržiūrėjai {count} kanalus (-ų/-ą) pradedantiesiems, šaunu!",
+  "ONBOARDING_ACTION_COMPLETED": "baigta",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "nebaigta",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "nežinomas-kanalas"
+}

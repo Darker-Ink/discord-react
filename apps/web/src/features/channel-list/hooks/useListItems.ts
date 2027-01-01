@@ -12,6 +12,8 @@ import { useVoiceSubtitles } from '@/features/channel-list/hooks/useVoiceSubtitl
 import { createListItems } from '@/features/channel-list/lib/createListItems';
 import { useIsVoiceExpanded } from '@/features/channel-list/lib/expandedVoice';
 import { useHiddenNames } from '@/features/channel-list/lib/hiddenNames';
+import { useHasTasks } from '@/features/server-guide/hooks/useHasTasks';
+import { hasServerGuide } from '@/features/server-guide/lib/guideAccess';
 import type { RowUnread } from '@/features/channel-list/lib/listItems';
 
 /** The open thread comes first when the user isn't in it, then the ones that were joined last. */
@@ -59,7 +61,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   const settings = useGuildSettings(guildId);
   const hidesMutedEverywhere = lists.use('hidesMutedChannels');
   const hidesMuted = hidesMutedEverywhere || (settings?.hide_muted_channels ?? false);
-  const shortcuts = useShortcuts(guildId, groups);
+  const shortcuts = useShortcuts(guildId);
   const voiceStates = useVoiceStates(guildId);
 
   const channels = useMemo(() => {
@@ -72,6 +74,8 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   const unreads = useUnreads(guildId, channels);
   const guild = useGuild(guildId);
   const hasBoostGoal = guild?.premium_progress_bar_enabled ?? false;
+  const hasTasks = useHasTasks(guildId);
+  const hidesResources = hasServerGuide(guild);
   const isOptInOn = isOptInActive(guild, settings);
   const isVoiceExpanded = useIsVoiceExpanded(guildId);
   const connectedId = useClientStore('ownVoice', ({ channelId }) => channelId);
@@ -82,7 +86,9 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
     const byParent = Map.groupBy(threads.toSorted(compareJoins), ({ parent_id: parentId }) => parentId);
 
     return createListItems({
+      hasTasks,
       hasBoostGoal,
+      hidesResources,
       shortcuts,
       groups,
       threads: byParent,
@@ -99,7 +105,9 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
       isVoiceExpanded,
     });
   }, [
+    hasTasks,
     hasBoostGoal,
+    hidesResources,
     shortcuts,
     groups,
     threads,

@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "แก้ไขภาพ",
+  "GUILD_HOME_RESOURCES": "แหล่งข้อมูล",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) ของ $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "เริ่มต้นใช้งาน",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "อ่านกฏ",
+  "IN_CHANNEL": "ใน {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "ถัดไป: {step}",
+  "MEMBER_ACTION_CHAT": "ส่งข้อความ",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "คุณพร้อมทุกอย่างแล้ว",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "คุณได้สำรวจช่องเริ่มต้นไปแล้ว {count} ช่อง เยี่ยมมาก!",
+  "ONBOARDING_ACTION_COMPLETED": "เสร็จสิ้น",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "ยังไม่เสร็จสิ้น",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "ช่องที่ไม่ทราบ"
+}

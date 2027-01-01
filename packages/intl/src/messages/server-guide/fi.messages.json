@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Muokkaa kuvaa",
+  "GUILD_HOME_RESOURCES": "Resurssit",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook)/$[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Aloita",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Lue säännöt",
+  "IN_CHANNEL": "palvelimella {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Seuraava: {step}",
+  "MEMBER_ACTION_CHAT": "Lähetä viesti",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Kaikki on valmista!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Olet tutkinut {count} aloituskanavaa, hyvää työtä.",
+  "ONBOARDING_ACTION_COMPLETED": "tehty",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "ei tehty",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "tuntematon_kanava"
+}

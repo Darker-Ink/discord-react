@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "編輯圖片",
+  "GUILD_HOME_RESOURCES": "資源",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{total}](numberHook) 中的 $[{completed}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "啟用步驟",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "閱讀規則",
+  "IN_CHANNEL": "在 {channelName} 中",
+  "MEMBER_ACTIONS_NEXT_STEP": "下一步：{step}",
+  "MEMBER_ACTION_CHAT": "傳送訊息",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "您已經就緒！",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "您已探索 {count} 個新頻道，做得好！",
+  "ONBOARDING_ACTION_COMPLETED": "已完成",
+  "ONBOARDING_ACTION_LABEL": "{title}、{status}",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "未完成"
+}

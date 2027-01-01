@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "画像を編集",
+  "GUILD_HOME_RESOURCES": "リソース",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook)／$[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "始めよう",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "ルールを読む",
+  "IN_CHANNEL": "{channelName}内",
+  "MEMBER_ACTIONS_NEXT_STEP": "次：{step}",
+  "MEMBER_ACTION_CHAT": "メッセージの送信",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "準備完了です！",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "{count}件のスターターチャンネルをチェックしました。お疲れ様です！",
+  "ONBOARDING_ACTION_COMPLETED": "支払い済み",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "未支払い",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "不明なチャンネル"
+}

@@ -1,0 +1,34 @@
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+/* Half of it is above the card. */
+.avatar {
+  position: absolute;
+  inset-block-start: -20px;
+  inset-inline-start: 20px;
+  border-radius: var(--radius-round);
+  background-color: var(--background-base-low);
+}
+
+.content {
+  min-height: 56px;
+  padding: 4px 16px 16px;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-end: 10px;
+  padding-inline-start: 58px;
+}
+
+.crown {
+  position: relative;
+  top: 1px;
+  flex: none;
+  color: var(--text-feedback-warning);
+}

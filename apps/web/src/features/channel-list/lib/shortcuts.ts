@@ -1,16 +1,9 @@
-import {
-  ChannelFlags,
-  GuildFeature,
-  isOptInEnabled,
-  Permissions,
-  type Channel,
-  type Guild,
-  type GuildSettings,
-} from '@discord/core';
+import { GuildFeature, isOptInEnabled, Permissions, type Guild, type GuildSettings } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { BOOSTS_PAGE, openBoosts } from '@/features/boosts';
 import { openEvents } from '@/features/events';
 import { hasMembersPage, MEMBERS_PAGE, MEMBERS_PERMISSIONS, openMembers } from '@/features/members/lib/membersPage';
+import { openServerGuide, SERVER_GUIDE_PAGE } from '@/features/server-guide/lib/guidePage';
 import {
   BoostGemIcon,
   CalendarIcon,
@@ -20,8 +13,7 @@ import {
   type MenuIconComponent,
 } from 'discord-mana';
 
-/** These are missing from the enum. */
-const SERVER_GUIDE = 'GUILD_SERVER_GUIDE' as GuildFeature;
+/** It's missing from the enum. */
 const ONBOARDING_PROMPTS = 'GUILD_ONBOARDING_HAS_PROMPTS' as GuildFeature;
 
 /** A row above the channels that opens something of the server. */
@@ -43,7 +35,7 @@ export interface Shortcut {
 interface ShortcutsOptions {
   guild: Guild;
   settings: GuildSettings | undefined;
-  channels: Channel[];
+  hasGuide: boolean;
   eventCount: number;
 
   /** The server is about to lose something that it got for boosts. */
@@ -53,17 +45,10 @@ interface ShortcutsOptions {
   can: (permission: bigint) => boolean;
 }
 
-const hasResources = (guild: Guild, channels: Channel[]) => {
-  return (
-    guild.features.includes(SERVER_GUIDE) &&
-    channels.some(({ flags = 0 }) => flags & ChannelFlags.IsGuildResourceChannel)
-  );
-};
-
 export const getShortcuts = ({
   guild,
   settings,
-  channels,
+  hasGuide,
   eventCount,
   isLosingPerks,
   can,
@@ -72,8 +57,14 @@ export const getShortcuts = ({
   const hasOnboarding = guild.features.includes(ONBOARDING_PROMPTS);
   const shortcuts: Shortcut[] = [];
 
-  if (isCommunity && hasResources(guild, channels)) {
-    shortcuts.push({ id: 'guide', label: intl.string(t.SERVER_GUIDE), Icon: SignPostIcon });
+  if (hasGuide) {
+    shortcuts.push({
+      id: 'guide',
+      label: intl.string(t.SERVER_GUIDE),
+      Icon: SignPostIcon,
+      page: SERVER_GUIDE_PAGE,
+      onClick: () => openServerGuide(guild.id),
+    });
   }
 
   if (eventCount > 0 || can(Permissions.CreateEvents)) {

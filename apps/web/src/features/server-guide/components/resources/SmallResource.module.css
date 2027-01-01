@@ -1,0 +1,33 @@
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 4px;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.resource:hover {
+  background-color: var(--border-subtle);
+  color: var(--interactive-text-hover);
+}
+
+.image,
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background-base-lowest);
+}

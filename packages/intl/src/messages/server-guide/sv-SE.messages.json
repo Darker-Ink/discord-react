@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Redigera bild",
+  "GUILD_HOME_RESOURCES": "Resurser",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) av $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Kom igång",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Läs reglerna",
+  "IN_CHANNEL": "i {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Nästa: {step}",
+  "MEMBER_ACTION_CHAT": "Skicka ett meddelande",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Du är klar!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Du har utforskat {count} startkanaler, bra gjort!",
+  "ONBOARDING_ACTION_COMPLETED": "slutförd",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "inte slutförd",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "unknown-kanal"
+}

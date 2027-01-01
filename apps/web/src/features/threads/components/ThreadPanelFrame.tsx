@@ -10,7 +10,12 @@ import styles from './ThreadPanelFrame.module.css';
 const LISTS_WIDTH = 375;
 
 /** What the lists and the page keep, in pixels. */
-const RESERVED_WIDTHS: Record<PanelKind, number> = { thread: 690, messageRequest: 1025, call: 550 + LISTS_WIDTH };
+const RESERVED_WIDTHS: Record<PanelKind, number> = {
+  thread: 690,
+  messageRequest: 1025,
+  call: 550 + LISTS_WIDTH,
+  guide: 896 + LISTS_WIDTH,
+};
 
 const KEYBOARD_STEP = 10;
 

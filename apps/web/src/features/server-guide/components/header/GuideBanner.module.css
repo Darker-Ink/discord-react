@@ -1,0 +1,36 @@
+/* A bit wider than the page. */
+.banner {
+  position: relative;
+  width: calc(100% + 32px);
+  margin-inline: -16px;
+}
+
+.image {
+  width: 100%;
+  padding-block-start: 25%;
+  border-radius: 16px;
+  background-position: center;
+  background-size: cover;
+}
+
+.placeholder {
+  padding-block-start: 12%;
+  background-color: var(--background-base-lowest);
+}
+
+:global(.theme-light) .placeholder {
+  background-color: var(--background-base-lower);
+}
+
+.edit {
+  position: absolute;
+  inset-block-end: min(24px, 2vw);
+  inset-inline-end: min(24px, 2vw);
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+}
+
+.banner:hover .edit,
+.edit:focus-within {
+  opacity: 1;
+}

@@ -1,0 +1,14 @@
+{
+  "EDIT_IMAGE": "Afbeelding bewerken",
+  "GUILD_HOME_RESOURCES": "Bronnen",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) van $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Aan de slag",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Lees de regels",
+  "MEMBER_ACTIONS_NEXT_STEP": "Volgende: {step}",
+  "MEMBER_ACTION_CHAT": "Een bericht sturen",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Je bent er helemaal klaar voor!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Je hebt {count} starterskanalen bekeken. Goed gedaan!",
+  "ONBOARDING_ACTION_COMPLETED": "voltooid",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "niet voltooid",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "onbekend-kanaal"
+}

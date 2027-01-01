@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Επεξεργασία εικόνας",
+  "GUILD_HOME_RESOURCES": "Πόροι",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) από $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Ξεκίνα",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Διάβασε τους κανόνες",
+  "IN_CHANNEL": "στο κανάλι {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Επόμενο: {step}",
+  "MEMBER_ACTION_CHAT": "Αποστολή μηνύματος",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Όλα έτοιμα!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Εξερεύνησες {count} κανάλια έναρξης, μπράβο!",
+  "ONBOARDING_ACTION_COMPLETED": "ολοκληρώθηκε",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "δεν ολοκληρώθηκε",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "άγνωστο-κανάλι"
+}

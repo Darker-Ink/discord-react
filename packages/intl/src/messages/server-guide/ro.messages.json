@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Editează imaginea",
+  "GUILD_HOME_RESOURCES": "Resurse",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) din $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Să începem",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Citește regulamentul",
+  "IN_CHANNEL": "în {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Mai departe: {step}",
+  "MEMBER_ACTION_CHAT": "Trimite un mesaj",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Acum ești gata!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Ai explorat {count} canale de început. Bravo!",
+  "ONBOARDING_ACTION_COMPLETED": "finalizat",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "nefinalizat",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "canal-necunoscut"
+}

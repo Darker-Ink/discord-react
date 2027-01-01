@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Görseli Düzenle",
+  "GUILD_HOME_RESOURCES": "Kaynaklar",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook)/$[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Başla",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Kuralları oku",
+  "IN_CHANNEL": "{channelName} kategorisinde",
+  "MEMBER_ACTIONS_NEXT_STEP": "Sıradaki: {step}",
+  "MEMBER_ACTION_CHAT": "Mesaj gönder",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Hazırsın!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "{count} başlangıç kanalını keşfettin. Tebrikler!",
+  "ONBOARDING_ACTION_COMPLETED": "tamamlandı",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "tamamlanmadı",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "bilinmeyen-kanal"
+}

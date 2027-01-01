@@ -1,0 +1,29 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-start: -8px;
+  margin-inline-start: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.texts,
+.count {
+  display: flex;
+  align-items: center;
+}
+
+.texts {
+  justify-content: space-between;
+}
+
+.bar {
+  margin-block-start: 4px;
+}
+
+.line {
+  height: 1px;
+  margin-block: 4px;
+  background-color: var(--border-subtle);
+}

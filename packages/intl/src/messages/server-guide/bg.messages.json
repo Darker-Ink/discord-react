@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "Редактирай изображение",
+  "GUILD_HOME_RESOURCES": "Ресурси",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) от $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Започвай",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Прочети правилата",
+  "IN_CHANNEL": "в {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Следва: {step}",
+  "MEMBER_ACTION_CHAT": "Изпращане на съобщение",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Всичко е готово!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Ти разгледа {count} стартови канали, добра работа!",
+  "ONBOARDING_ACTION_COMPLETED": "завършено",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "не е завършено",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "неизвестен-канал"
+}

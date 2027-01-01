@@ -1,0 +1,14 @@
+{
+  "EDIT_IMAGE": "Uredi sliku",
+  "GUILD_HOME_RESOURCES": "Resursi",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) od $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Započni",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Pročitaj pravila",
+  "IN_CHANNEL": "u {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Sljedeće: {step}",
+  "MEMBER_ACTION_CHAT": "Pošalji poruku",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Sad imaš sve!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Istražio/la si sljedeći broj kanala za početnike: {count}. Sjajan uspjeh!",
+  "ONBOARDING_ACTION_COMPLETED": "završeno",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "nije završeno"
+}

@@ -1,0 +1,14 @@
+{
+  "EDIT_IMAGE": "Chỉnh sửa Hình ảnh",
+  "GUILD_HOME_RESOURCES": "Nguồn Tham Khảo",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook) / $[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Bắt Đầu",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Đọc các quy tắc",
+  "IN_CHANNEL": "trong {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Tiếp theo: {step}",
+  "MEMBER_ACTION_CHAT": "Gửi tin nhắn",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Bạn đã sẵn sàng!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "Bạn đã khám phá {count} kênh khởi đầu, tuyệt vời!",
+  "ONBOARDING_ACTION_COMPLETED": "đã hoàn thành",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "chưa hoàn thành"
+}

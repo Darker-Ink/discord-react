@@ -2,6 +2,7 @@ import { startCallSounds } from '@/features/call-sounds';
 import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { startPopoutWindows } from '@/features/popout-windows';
 import { startSoundboard } from '@/features/soundboard';
+import { startFollowingTasks } from '@/features/server-guide/lib/followTasks';
 import { startStageMusic } from '@/features/stages';
 import { startUpdates } from '@/features/updates';
 import { startWatchingDeniedDevices } from '@/features/voice';
@@ -39,4 +40,5 @@ export const startBackground = () => {
   startWatchingDeniedDevices();
   startZoom();
   startOpeningAppForms();
+  startFollowingTasks();
 };

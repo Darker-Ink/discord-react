@@ -10,6 +10,7 @@ import {
   type ChannelGroup,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { isResource } from '@/features/server-guide/lib/guideAccess';
 import type { ChannelItem, ListItem, ListItemsOptions, RowUnread, ShortcutItem, ThreadItem } from './listItems';
 import type { Shortcut } from './shortcuts';
 import { isInAudience } from './voiceUsers';
@@ -22,15 +23,17 @@ const NO_UNREAD: RowUnread = {
   isMuted: false,
 };
 
-const createShortcutItems = (shortcuts: Shortcut[], hasBoostGoal: boolean): ListItem[] => {
+const createShortcutItems = (shortcuts: Shortcut[], hasTasks: boolean, hasBoosts: boolean): ListItem[] => {
+  const hasBoostGoal = hasBoosts && !hasTasks;
   const hasShortcuts = shortcuts.length > 0;
 
-  if (!hasShortcuts && !hasBoostGoal) {
+  if (!hasShortcuts && !hasBoostGoal && !hasTasks) {
     return [];
   }
 
   return [
     { type: 'gap', id: 'shortcuts-gap' },
+    ...(hasTasks ? [{ type: 'taskProgress' as const, id: 'task-progress' }] : []),
     ...(hasBoostGoal ? [{ type: 'boostGoal' as const, id: 'boost-goal', hasShortcuts }] : []),
     ...shortcuts.map((shortcut): ShortcutItem => ({ type: 'shortcut', ...shortcut })),
     ...(hasShortcuts ? [{ type: 'divider' as const, id: 'shortcuts-divider' }] : []),
@@ -40,7 +43,9 @@ const createShortcutItems = (shortcuts: Shortcut[], hasBoostGoal: boolean): List
 /** The rows of the channel list from top to bottom, without the ones that are hidden. */
 export const createListItems = (options: ListItemsOptions): ListItem[] => {
   const {
+    hasTasks,
     hasBoostGoal,
+    hidesResources,
     shortcuts,
     groups,
     threads,
@@ -62,7 +67,11 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
   const getStates = (channel: Channel) => voiceStates.get(channel.id) ?? [];
   const hasPeople = (channel: Channel) => getStates(channel).length > 0;
   const isPinned = ({ id }: Channel) => isFavorited(id, settings);
-  const isPicked = (channel: Channel) => !isOptInActive || isOptedIn(channel, settings);
+  const isHidden = (channel: Channel) => isOptInActive && hidesResources && isResource(channel);
+
+  const isPicked = (channel: Channel) => {
+    return isHidden(channel) ? channel.id === selectedId : !isOptInActive || isOptedIn(channel, settings);
+  };
 
   /** These are never hidden. */
   const isImportant = ({ id }: Channel) => {
@@ -194,7 +203,10 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
         ];
   };
 
-  const unpicked = allChannels.filter((channel) => !isPicked(channel) && !isPinned(channel));
+  const unpicked = allChannels.filter((channel) => {
+    return !isPicked(channel) && !isPinned(channel) && !isHidden(channel);
+  });
+
   const isWithVoice = (channel: Channel) => isVocal(channel) && (isVoiceExpanded || hasPeople(channel));
 
   /** What the user didn't pick but is in right now, or is mentioned in. */
@@ -272,7 +284,7 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
   };
 
   return [
-    ...createShortcutItems(shortcuts, hasBoostGoal),
+    ...createShortcutItems(shortcuts, hasTasks, hasBoostGoal),
     ...createPinnedItems(),
     ...createSuggestedItems(),
     ...groups.flatMap(createGroupItems),

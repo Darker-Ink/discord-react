@@ -1,0 +1,14 @@
+{
+  "EDIT_IMAGE": "Kép szerkesztése",
+  "GUILD_HOME_RESOURCES": "Források",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{completed}](numberHook)/$[{total}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "Első lépések",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "Szabályok elolvasása",
+  "IN_CHANNEL": "itt: {channelName}",
+  "MEMBER_ACTIONS_NEXT_STEP": "Következő lépés: {step}",
+  "MEMBER_ACTION_CHAT": "Üzenet küldése",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "Készen állsz!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "{count} kezdőcsatornát térképeztél fel. Szép munka!",
+  "ONBOARDING_ACTION_COMPLETED": "teljesítve",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "nincs teljesítve"
+}

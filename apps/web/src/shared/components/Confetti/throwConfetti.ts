@@ -1,8 +1,12 @@
 const COLORS = ['#ff73fa', '#ffc0ff', '#ffd836', '#ff9a15', '#a5f7de', '#51bc9d', '#aec7ff', '#3e70dd'];
-const PIECES_PER_CORNER = 80;
 
-/** Pixels around the corner that they start in. */
-const SPREAD = 100;
+export interface ConfettiOptions {
+  /** How many come from each corner. */
+  count?: number;
+
+  /** Pixels around the corner that they start in. */
+  spread?: number;
+}
 
 const GRAVITY = 980;
 
@@ -47,9 +51,9 @@ const SHAPES: Draw[] = [
 ];
 
 /** `direction` is 1 to fly to the right, and -1 to the left. */
-const createPiece = (x: number, y: number, direction: 1 | -1): Piece => ({
-  x: x + random(-SPREAD, SPREAD),
-  y: y + random(-SPREAD, SPREAD),
+const createPiece = (x: number, y: number, direction: 1 | -1, spread: number): Piece => ({
+  x: x + random(-spread, spread),
+  y: y + random(-spread, spread),
   speedX: random(200, 600) * direction,
   speedY: random(-600, -200),
   size: random(14, 28),
@@ -82,12 +86,16 @@ const drawPiece = (context: CanvasRenderingContext2D, { x, y, angle, tilt, color
 };
 
 /** Throws confetti from both upper corners until all of it fell out of the window. Call what it returns to stop. */
-export const throwConfetti = (canvas: HTMLCanvasElement, { left, right, top }: DOMRect) => {
+export const throwConfetti = (
+  canvas: HTMLCanvasElement,
+  { left, right, top }: DOMRect,
+  { count = 80, spread = 100 }: ConfettiOptions = {},
+) => {
   const context = canvas.getContext('2d');
 
-  let pieces = Array.from({ length: PIECES_PER_CORNER }, () => [
-    createPiece(left, top, -1),
-    createPiece(right, top, 1),
+  let pieces = Array.from({ length: count }, () => [
+    createPiece(left, top, -1, spread),
+    createPiece(right, top, 1, spread),
   ]).flat();
 
   let last = performance.now();

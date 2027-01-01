@@ -218,6 +218,8 @@ export interface ChannelTextAreaProps {
   onResize?: (height: number) => void;
   /** A bar attached to the top of the chat bar, like the one of a reply. */
   attachedBar?: ReactNode;
+  /** Above `attachedBar`, like what new members are asked to do in the channel. */
+  floatingBar?: ReactNode;
   /** The files to send, above the text (`MessageUploads`). */
   attachments?: ReactNode;
   /** Rendered at the end of the chat bar. */
@@ -289,6 +291,7 @@ export const ChannelTextArea = ({
   onKeyDown,
   onResize,
   attachedBar,
+  floatingBar,
   attachments,
   children,
   'aria-describedby': ariaDescribedBy,
@@ -603,10 +606,7 @@ export const ChannelTextArea = ({
           })}
         >
           <div ref={pickerAnchorRef} className={styles.pickerAnchor} />
-          {hasFloatingBar ? (
-            // The new member action bar's slot (empty for members).
-            <div className={styles.floatingBars} />
-          ) : null}
+          {hasFloatingBar ? <div className={styles.floatingBars}>{floatingBar}</div> : null}
           {hasStackedBars ? (
             <div className={styles.stackedBars}>
               {commandBar != null ? <div>{commandBar}</div> : null}

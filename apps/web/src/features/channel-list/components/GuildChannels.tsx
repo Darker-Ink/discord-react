@@ -10,6 +10,7 @@ import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
+import { TaskProgress } from '@/features/server-guide/components/tasks/TaskProgress';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
 import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/rowHeights';
@@ -139,6 +140,9 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
             isSelected={item.page !== undefined && item.page === channelId}
           />
         );
+
+      case 'taskProgress':
+        return <TaskProgress key={id} guildId={guild.id} height={height} />;
 
       case 'boostGoal':
         return <BoostGoal key={id} guild={guild} height={height} />;

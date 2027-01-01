@@ -1,0 +1,15 @@
+{
+  "EDIT_IMAGE": "इमेज में बदलाव करें",
+  "GUILD_HOME_RESOURCES": "रिसोर्स",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_COUNTER": "$[{total}](numberHook)में से$[{completed}](numberHook)",
+  "GUILD_ONBOARDING_NEW_MEMBER_PROGRESS_BAR_GET_STARTED": "शुरू करें",
+  "GUILD_SETTINGS_ONBOARDING_RULES_ACTION": "नियम पढ़ें",
+  "IN_CHANNEL": "{channelName} में",
+  "MEMBER_ACTIONS_NEXT_STEP": "अगला: {step}",
+  "MEMBER_ACTION_CHAT": "मैसेज भेजें",
+  "MEMBER_ACTION_COMPLETE_EMPTY_STATE": "आप पूरी तरह से सेट हैं!",
+  "MEMBER_ACTION_COMPLETE_MODAL_TEXT_WITH_COUNT": "आपने {count} स्टार्टर चैनल को एक्सप्लोर किया, बहुत अच्छे!",
+  "ONBOARDING_ACTION_COMPLETED": "पूरा हुआ",
+  "ONBOARDING_ACTION_NOT_COMPLETED": "पूरा नहीं हुआ",
+  "UNKNOWN_CHANNEL_PLACEHOLDER": "अनजान-चैनल"
+}

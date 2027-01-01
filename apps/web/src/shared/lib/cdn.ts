@@ -53,6 +53,16 @@ export const getGuildBannerURL = ({ id, banner }: Guild, size: number, isAnimate
   return banner ? getImageURL(`banners/${id}`, banner, { size, isAnimated }) : null;
 };
 
+/** What's behind the name of a server in its guide. */
+export const getGuideHeaderURL = ({ id, home_header: header }: Guild) => {
+  return header ? `${cdn}/home-headers/${id}/${header}.png?size=1280` : null;
+};
+
+/** The picture of something in the server guide. */
+export const getGuideIconURL = (kind: 'resource-channels' | 'new-member-actions', channelId: string, icon: string) => {
+  return getImageURL(`${kind}/${channelId}`, icon, { size: 128, isAnimated: true });
+};
+
 /** The picture next to an invite, for servers with enough boosts. */
 export const getGuildSplashURL = ({ id, splash }: Pick<Guild, 'id' | 'splash'>, size: number) => {
   return splash ? `${cdn}/splashes/${id}/${splash}.jpg?size=${size}` : null;

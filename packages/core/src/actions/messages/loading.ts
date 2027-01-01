@@ -7,6 +7,9 @@ import type { Message } from '@core/types';
 
 const DEFAULT_PAGE_SIZE = 50;
 
+/** Discord's client asks for this many to show the first one. */
+const FIRST_MESSAGES = 5;
+
 /** These are added to what's shown, the others replace it. */
 const isPage = (position: HistoryPosition) => position === 'before' || position === 'after';
 
@@ -39,6 +42,9 @@ const hasMore = (messages: Message[], position: HistoryPosition, limit: number, 
 export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext) => {
   /** The last request of each channel. A jump doesn't wait for the page that's loading, it takes its place. */
   const requests = new Map<string, symbol>();
+
+  /** Channels whose first message is loading. */
+  const firstRequests = new Set<string>();
 
   const getHistory = (channelId: string) => stores.messages.getState().histories[channelId] ?? EMPTY_HISTORY;
 
@@ -152,6 +158,27 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
     /** Call it when the user scrolls to the newest messages or away from them. New ones push out old ones there. */
     setAtBottom: (channelId: string, isAtBottom: boolean) => {
       dispatcher.dispatch('MESSAGES_SCROLL', { channelId, isAtBottom });
+    },
+
+    /** Gets what a channel starts with, for a preview of it. */
+    loadFirst: async (channelId: string) => {
+      if (channelId in stores.messagePreviews.getState().first || firstRequests.has(channelId)) {
+        return;
+      }
+
+      firstRequests.add(channelId);
+
+      try {
+        const messages = await rest.get<Message[]>(Routes.messages.all(channelId), {
+          query: { after: channelId, limit: FIRST_MESSAGES },
+        });
+
+        dispatcher.dispatch('MESSAGE_PREVIEWS_LOADED', { first: { [channelId]: messages.at(-1) ?? null } });
+      } catch {
+        // There's no preview then.
+      } finally {
+        firstRequests.delete(channelId);
+      }
     },
 
     /** Gets one message that may not be loaded. Undefined when it was deleted. */
