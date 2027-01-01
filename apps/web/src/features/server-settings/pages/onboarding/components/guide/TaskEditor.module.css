@@ -23,7 +23,7 @@
 .circle {
   box-sizing: border-box;
   display: flex;
-  flex: 0 0 48px;
+  flex: 0 0 46px;
   align-items: center;
   justify-content: center;
   height: 48px;

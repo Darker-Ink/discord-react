@@ -21,6 +21,7 @@ import { integrationsChanges, IntegrationsPage } from '@/features/server-setting
 import { resetIntegrations } from '@/features/server-settings/pages/integrations/lib/integrationsView';
 import { InvitesPage } from '@/features/server-settings/pages/invites/InvitesPage';
 import { MembersPage } from '@/features/server-settings/pages/members/MembersPage';
+import { InsightsPage } from '@/features/server-settings/pages/insights/InsightsPage';
 import { resetOnboarding } from '@/features/server-settings/pages/onboarding/lib/saveStep';
 import { onboardingChanges } from '@/features/server-settings/pages/onboarding/OnboardingBar';
 import { OnboardingPage } from '@/features/server-settings/pages/onboarding/OnboardingPage';
@@ -63,6 +64,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   automod: { Component: AutoModPage, unsavedChanges: autoModChanges },
   community: { Component: CommunityPage, unsavedChanges: communityChanges },
   onboarding: { Component: OnboardingPage, unsavedChanges: onboardingChanges },
+  insights: { Component: InsightsPage },
   template: { Component: TemplatePage, unsavedChanges: templateChanges },
 };
 

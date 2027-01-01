@@ -1,7 +1,7 @@
 import type { Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { GuildOnboardingMode } from 'discord-api-types/v10';
-import { Divider, FriendsIcon, SignPostIcon, Switch, TextIcon } from 'discord-mana';
+import { FriendsIcon, SignPostIcon, Switch, TextIcon } from 'discord-mana';
 import {
   useSavedGuide,
   useSavedOnboarding,
@@ -146,9 +146,9 @@ const GuidePart = ({ guild, showsGood }: PartProps) => {
 export const PartList = (props: PartProps) => (
   <>
     <ChannelsPart {...props} />
-    <Divider className={styles.divider} />
+    <div className={styles.divider} />
     <QuestionsPart {...props} />
-    <Divider className={styles.divider} />
+    <div className={styles.divider} />
     <GuidePart {...props} />
   </>
 );

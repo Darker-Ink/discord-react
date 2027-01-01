@@ -20,7 +20,7 @@ const GROUPS: { key: string; label?: PlainMessage; pages: ServerPageKey[] }[] = 
   { key: 'people', label: t.GUILD_SETTINGS_SECTION_TITLE_PEOPLE, pages: ['members', 'roles', 'invites', 'access'] },
   { key: 'apps', label: t.GUILD_SETTINGS_SECTION_TITLE_APPS, pages: ['integrations'] },
   { key: 'moderation', label: t.MODERATION, pages: ['safety', 'audit-log', 'bans', 'automod'] },
-  { key: 'community', pages: ['community', 'onboarding'] },
+  { key: 'community', pages: ['community', 'onboarding', 'insights'] },
 ];
 
 /** The pages of a server that the user can open, in their groups. Empty when they can't open any. */

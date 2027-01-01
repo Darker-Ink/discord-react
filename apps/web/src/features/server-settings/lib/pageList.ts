@@ -1,6 +1,7 @@
 import { GuildFeature, Permissions, type Guild } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import {
+  AnalyticsIcon,
   BadgeIcon,
   BoostGemIcon,
   ClipboardListIcon,
@@ -104,6 +105,13 @@ export const SERVER_PAGES = {
     isShown: isCommunity,
   },
 
+  insights: {
+    label: t.SERVER_INSIGHTS,
+    icon: AnalyticsIcon,
+    needs: [Permissions.ViewGuildInsights],
+    isShown: isCommunity,
+  },
+
   template: { label: t.GUILD_TEMPLATES, icon: ServerGridIcon, needs: MANAGE },
 } satisfies Record<string, ServerPageInfo>;
 
@@ -143,6 +151,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'automod',
   'community',
   'onboarding',
+  'insights',
   'template',
 ]);
 

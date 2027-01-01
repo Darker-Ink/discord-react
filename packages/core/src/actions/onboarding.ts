@@ -17,6 +17,12 @@ interface SavedResponses {
 }
 
 /** The questions for new members, "Channels & Roles" and the server guide. */
+/** Its lists are null until someone sets the guide up. */
+type WelcomeResponse = Omit<NewMemberWelcome, 'new_member_actions' | 'resource_channels'> & {
+  new_member_actions: NewMemberWelcome['new_member_actions'] | null;
+  resource_channels: NewMemberWelcome['resource_channels'] | null;
+};
+
 export const createOnboardingActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;
   const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -198,7 +204,16 @@ export const createOnboardingActions = (context: ActionContext) => {
     loadServerGuide: createLoader<NewMemberWelcome>(context, {
       get: (guildId) => stores.onboarding.getState().welcomes[guildId],
       set: (guildId, welcome) => dispatcher.dispatch('NEW_MEMBER_WELCOME_CHANGE', { guildId, welcome }),
-      request: (guildId) => rest.get(Routes.guilds.newMemberWelcome(guildId)),
+
+      request: async (guildId) => {
+        const welcome = await rest.get<WelcomeResponse>(Routes.guilds.newMemberWelcome(guildId));
+
+        return {
+          ...welcome,
+          new_member_actions: welcome.new_member_actions ?? [],
+          resource_channels: welcome.resource_channels ?? [],
+        };
+      },
     }),
 
     /** Gets which of the things for new members the user did. It's only asked for once. */

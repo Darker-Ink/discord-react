@@ -132,7 +132,11 @@ export const OnboardingIntro = () => {
           {TASKS.map(({ title, place }, index) => (
             <TaskCard
               key={index}
-              picture={<TextIcon size="custom" width={20} height={20} color="currentColor" />}
+              picture={
+                <div className={styles.taskIcon}>
+                  <TextIcon size="custom" width={20} height={20} color="currentColor" />
+                </div>
+              }
               title={intl.string(title)}
               subtitle={intl.string(place)}
               isCompleted
@@ -147,7 +151,15 @@ export const OnboardingIntro = () => {
           {CHANNELS.map(({ Icon, label, isPicked }, index) => (
             <PreviewItem
               key={index}
-              icon={<Icon className={styles.channelIcon} size="xs" color="currentColor" />}
+              icon={
+                <Icon
+                  className={styles.channelIcon}
+                  size="custom"
+                  width={16}
+                  height={index === 0 ? 16 : 24}
+                  color="currentColor"
+                />
+              }
               label={intl.string(label)}
               isPicked={isPicked}
               hasBox

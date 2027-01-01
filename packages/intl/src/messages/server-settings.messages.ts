@@ -24,6 +24,7 @@ export default defineMessages({
   CLICK_TO_LEARN_MORE: 'Click to learn more',
   CLIPS_CROP_END: 'Crop End',
   CLIPS_CROP_START: 'Crop Start',
+  COMMUNICATORS_INFO: 'A visitor who talked (voice or text).',
   COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES:
     'By setting your server as a Community Server, you agree that your server complies with our [Community Server Guidelines]({communityGuidelines}). Learn more about [Community Servers]({typesOfGuilds}).',
   CONNECTIONS_ADD_CONNECTIONS: 'Add Connection',
@@ -204,6 +205,12 @@ export default defineMessages({
   GAME_PROFILE_PLATFORM_MOBILE: 'Mobile',
   GAME_PROFILE_PLATFORM_ROBLOX: 'Roblox',
   GET_STARTED: 'Get Started',
+  GUILD_ANALYTICS_DESCRIPTION:
+    'We’ve put together a bunch of helpful data to help you better run your community. Learn how active your community is, where new members are coming from, and much more. Use what you learn to make informed decisions to improve your server’s engagement!\n\nAnalytics about Announcement Channels, Server Discovery, and Welcome Screen also live here.',
+  GUILD_ANALYTICS_ERROR_GUILD_SIZE:
+    'Looks like your server isn’t quite ready to see full insights. You will only have access to Announcement Channels and Welcome Screen analytics.',
+  GUILD_ANALYTICS_ERROR_MESSAGE: 'Uh oh! Looks like something broke. Please refresh the application and try again.',
+  GUILD_ANALYTICS_METRICS_LAST_WEEK: 'From the most recent week',
   GUILD_ANTIRAID_SAFETY_CHANNEL_DESCRIPTION:
     'This is the channel where Discord will send you important safety updates about your server. As some info might be sensitive, we recommend selecting a role-restricted channel.',
   GUILD_ANTIRAID_SAFETY_CHANNEL_TITLE: 'Safety Notifications Channel',
@@ -998,6 +1005,7 @@ export default defineMessages({
   MODERATION: 'Moderation',
   NEVERMIND: 'Never Mind',
   NEW_MEMBER_ACTION_CHANNEL: 'in #{channelName}',
+  NEW_MEMBER_RETENTION_INFO: 'Percentage of new members that still came back to the server the week after joining.',
   NOT_AVAILABLE: 'N/A',
   NO_AFK_CHANNEL: 'No Inactive Channel',
   NO_BANS: 'No Bans',
@@ -1078,6 +1086,7 @@ export default defineMessages({
   ONBOARDING_QUESTIONS_SAVE_TOO_MANY_PROMPTS_IN_ONBOARDING:
     'You cannot have more than {numQuestions} pre-join Questions',
   OPTIONAL: 'Optional',
+  PERCENTAGE_SINCE_LAST_WEEK: '{percentage}% since last week',
   PREMIUM_GUILD_INCLUDED: 'Included in Boosting',
   PREMIUM_GUILD_TIER_1_SHORT: 'LVL 1',
   PREMIUM_GUILD_TIER_3_SHORT: 'LVL 3',
@@ -1313,6 +1322,8 @@ export default defineMessages({
   TRANSFER_OWNERSHIP_TO_USER_V2: 'This will transfer ownership of $[](GuildHook) to **{user}**. This cannot be undone!',
   TRANSFER_OWNERSHIP_TO_USER_WITH_AKA_V2:
     'This will transfer ownership of $[](GuildHook) to **{user}**, $[](AKAHook). This cannot be undone!',
+  TRENDING_ARROW_DOWN: 'Trending Arrow Down',
+  TRENDING_ARROW_UP: 'Trending Arrow Up',
   UNLOCK: 'Unlock',
   UPDATE_COMMUNICATION_NOTIFICATIONS_CONFIRMATION: 'Yes, change the default',
   UPLOAD_BACKGROUND: 'Upload Background',
@@ -1330,6 +1341,7 @@ export default defineMessages({
   VIEW_AS_ROLES_NO_ACCESS: 'You do not have permissions to use this feature',
   VIEW_AS_ROLE_DESCRIPTION:
     'This will let you test what actions this role can take and what channels it can see. Only available to Server Owners and Admins.',
+  VISITORS_INFO: 'A member who has clicked into the server and viewed a channel.',
   WEBHOOK_CANCEL: 'Cancel',
   WEBHOOK_DELETE: 'Delete',
   WEBHOOK_DELETE_BODY: 'Are you sure you want to delete the **{name}** webhook? This action cannot be undone.',
@@ -1341,6 +1353,10 @@ export default defineMessages({
   WEBHOOK_ERROR_INTERNAL_SERVER_ERROR: 'An internal server error has occurred.',
   WEBHOOK_ERROR_MAX_WEBHOOKS_REACHED: 'You have reached the maximum number of webhooks.',
   WEBHOOK_FORM_NAME: 'Name',
+  WEEKLY_COMMUNICATORS: 'Weekly Communicators',
+  WEEKLY_NEW_MEMBERS: 'Weekly New Members',
+  WEEKLY_NEW_MEMBER_RETENTION: 'Weekly New Member Retention',
+  WEEKLY_VISITORS: 'Weekly Visitors',
   WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR: 'Welcome messages require an author',
   WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE:
     'Welcome messages require both an author and a message of at least {minLength} characters.',

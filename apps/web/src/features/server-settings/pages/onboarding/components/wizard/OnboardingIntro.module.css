@@ -55,3 +55,15 @@
 .channelIcon {
   color: var(--text-strong);
 }
+
+.taskIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--interactive-text-default);
+  background-color: var(--background-base-lowest);
+  border-radius: 50%;
+}

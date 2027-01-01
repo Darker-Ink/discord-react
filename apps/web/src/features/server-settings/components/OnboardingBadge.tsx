@@ -29,7 +29,7 @@ export const OnboardingBadge = ({ guild }: { guild: Guild }) => {
   return (
     status && (
       <span className={styles.badge}>
-        <Text variant="body-xs/medium" color="none">
+        <Text variant="body-md/normal" color="text-muted">
           {status}
         </Text>
       </span>

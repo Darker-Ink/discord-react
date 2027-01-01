@@ -68,7 +68,12 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
         )}
 
         {isCommunity && can(Permissions.ViewGuildInsights) && (
-          <MenuItem id="insights" label={intl.string(t.SERVER_INSIGHTS)} icon={AnalyticsIcon} />
+          <MenuItem
+            id="insights"
+            label={intl.string(t.SERVER_INSIGHTS)}
+            icon={AnalyticsIcon}
+            action={() => openServerSettings(guild.id, 'insights')}
+          />
         )}
 
         {renderCreateChannelItems(guild.id, can, { hasIcons: true })}

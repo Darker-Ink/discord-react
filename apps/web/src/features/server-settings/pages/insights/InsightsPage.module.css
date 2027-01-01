@@ -1,0 +1,14 @@
+.description {
+  margin-block: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.streamerMode {
+  margin-top: 20px;
+}
