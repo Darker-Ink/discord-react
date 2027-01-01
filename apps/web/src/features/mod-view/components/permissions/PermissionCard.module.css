@@ -1,0 +1,56 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+}
+
+.elevated {
+  box-shadow: var(--elevation-stroke);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.category,
+.mark {
+  display: flex;
+  align-items: center;
+}
+
+.category {
+  gap: var(--space-8);
+}
+
+.mark {
+  gap: 2px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--icon-muted);
+  border-radius: 50%;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.editable {
+  cursor: pointer;
+}
+
+.owner {
+  padding: var(--space-4);
+  background-color: var(--background-mod-strong);
+  border-radius: 4px;
+}

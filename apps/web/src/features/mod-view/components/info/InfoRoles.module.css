@@ -1,0 +1,25 @@
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  padding: 13px var(--space-12);
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-stroke);
+}
+
+.add {
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.add svg {
+  display: block;
+}
+
+.none {
+  padding: var(--space-4);
+  background-color: var(--background-mod-subtle);
+  border-radius: 4px;
+}

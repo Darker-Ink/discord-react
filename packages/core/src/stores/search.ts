@@ -11,7 +11,7 @@ export interface SearchState {
 
 /** Each place has one search, and one more for each tab. */
 export const getSearchKey = (place: SearchPlace, tab?: SearchTab) => {
-  const id = 'id' in place ? place.id : place.type;
+  const id = 'id' in place ? [place.id, place.purpose].filter(Boolean).join(':') : place.type;
 
   return tab ? `${id}:${tab}` : id;
 };

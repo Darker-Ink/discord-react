@@ -16,11 +16,3 @@
 .notice {
   margin-block-end: 16px;
 }
-
-.pages {
-  flex: none;
-  z-index: 2;
-  padding: 0 var(--space-16);
-  border-block-start: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-medium);
-}

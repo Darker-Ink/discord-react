@@ -1,25 +1,13 @@
-import { ClientGuildFeature, getGuildPermissions, MemberFlags, Permissions, type User } from '@discord/core';
+import { ClientGuildFeature, MemberFlags, Permissions, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
-import { moderationModals, updateMember } from '@/features/moderation';
+import { openModView, useCanOpenModView } from '@/features/mod-view';
+import { moderationModals, updateMember, useModerationRights } from '@/features/moderation';
 import { userModals } from '@/features/users';
 import { editProfile } from '@/features/user-profile';
 import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
-import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
-import { client } from '@/shared/lib/client';
 import { isTimedOut } from '@/shared/lib/isTimedOut';
 import { renderRolesItem } from '@/features/user-menu/lib/renderRolesItem';
-
-/** Any of them opens the mod view. */
-const MOD_VIEW_PERMISSIONS = [
-  Permissions.Administrator,
-  Permissions.ManageGuild,
-  Permissions.BanMembers,
-  Permissions.KickMembers,
-  Permissions.ModerateMembers,
-  Permissions.ManageRoles,
-  Permissions.ManageNicknames,
-];
 
 /** What the user can do with someone in a server. Menus read their children, so these can't be components. */
 export const useModerationItems = (user: User, guildId: string) => {
@@ -27,8 +15,8 @@ export const useModerationItems = (user: User, guildId: string) => {
   const userId = useCurrentUser()?.id ?? '';
   const member = useMember(guildId, user.id);
 
-  // What the user can do comes from these two.
-  const canOpenModView = useGuildPermissions(guildId).canAny(...MOD_VIEW_PERMISSIONS);
+  const canOpenModView = useCanOpenModView(guildId);
+  const { canManage, canKick, canBan, canTimeOut } = useModerationRights(guildId, user);
 
   if (!guild) {
     return {};
@@ -37,15 +25,10 @@ export const useModerationItems = (user: User, guildId: string) => {
   const { id: targetId, username } = user;
   const isSelf = targetId === userId;
 
-  const canManage = (permission: bigint) => client.permissions.canManageUser(guildId, permission, targetId);
-
-  const isAdmin = Boolean(getGuildPermissions(guild, member, targetId) & Permissions.Administrator);
-  const canTimeOut = !isSelf && !isAdmin && canManage(Permissions.ModerateMembers);
   const until = member?.communication_disabled_until;
   const canChangeNickname = !isSelf && canManage(Permissions.ManageNicknames);
 
-  const canModerate =
-    canManage(Permissions.ModerateMembers) && canManage(Permissions.KickMembers) && canManage(Permissions.BanMembers);
+  const canModerate = canManage(Permissions.ModerateMembers) && canKick && canBan;
 
   const canVerify =
     !isSelf &&
@@ -92,8 +75,13 @@ export const useModerationItems = (user: User, guildId: string) => {
 
     roles: member && renderRolesItem(guild, member),
 
-    // The mod view doesn't exist yet.
-    modView: canOpenModView && <MenuItem id="mod-view" label={intl.string(t.GUILD_MEMBER_MOD_VIEW_TITLE)} />,
+    modView: canOpenModView && (
+      <MenuItem
+        id="mod-view"
+        label={intl.string(t.GUILD_MEMBER_MOD_VIEW_TITLE)}
+        action={() => openModView(guildId, targetId)}
+      />
+    ),
 
     verify: canVerify && (
       <MenuItem
@@ -103,9 +91,9 @@ export const useModerationItems = (user: User, guildId: string) => {
       />
     ),
 
-    timeout: canTimeOut && timeout,
+    timeout: !isSelf && canTimeOut && timeout,
 
-    kick: !isSelf && canManage(Permissions.KickMembers) && (
+    kick: !isSelf && canKick && (
       <MenuItem
         id="kick"
         label={intl.formatToPlainString(t.KICK_USER, { user: username })}
@@ -114,7 +102,7 @@ export const useModerationItems = (user: User, guildId: string) => {
       />
     ),
 
-    ban: !isSelf && !user.bot && canManage(Permissions.BanMembers) && (
+    ban: !isSelf && !user.bot && canBan && (
       <MenuItem
         id="ban"
         label={intl.formatToPlainString(t.BAN_USER, { user: username })}

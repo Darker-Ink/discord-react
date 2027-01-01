@@ -1,0 +1,36 @@
+.actions {
+  display: flex;
+  gap: 1px;
+  margin-block-start: 1px;
+}
+
+.action {
+  flex: 1;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+  background-color: color-mix(in oklab, var(--background-base-lower), transparent 20%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+}
+
+.action:hover .inner {
+  color: var(--interactive-text-hover);
+  background-color: var(--interactive-background-selected);
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+.disabled .inner,
+.disabled:hover .inner {
+  color: var(--text-muted);
+  background-color: var(--background-mod-subtle);
+  opacity: 0.5;
+}

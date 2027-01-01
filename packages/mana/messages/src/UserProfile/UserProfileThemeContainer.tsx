@@ -19,7 +19,8 @@ export interface UserProfileThemeContainerProps {
   displayProfile: DisplayProfile | null | undefined;
   /** The avatar the theme colors fall back to (its palette). */
   avatarSrc?: string | null;
-  themeType: UserProfileThemeType;
+  /** Null for a surface that isn't a profile itself. */
+  themeType: UserProfileThemeType | null;
   className?: string;
   innerClassName?: string;
   style?: CSSProperties;

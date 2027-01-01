@@ -1,0 +1,37 @@
+.header {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-8);
+}
+
+.all {
+  display: flex;
+  align-items: center;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.permissions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-stroke);
+}
+
+.permission {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  background-color: var(--background-mod-subtle);
+  border-radius: 4px;
+}
+
+.elevated {
+  background-color: var(--background-mod-strong);
+}

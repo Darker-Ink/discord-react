@@ -9,6 +9,9 @@ import { client } from '@/shared/lib/client';
 export interface AuditFilter {
   userId?: string;
   action?: number;
+
+  /** Who or what it was done to. */
+  targetId?: string;
 }
 
 interface LogState {
@@ -24,6 +27,8 @@ interface LogState {
   isLoadingMore: boolean;
   hasError: boolean;
 }
+
+const NO_FILTER: AuditFilter = {};
 
 const EMPTY: LogState = {
   entries: [],
@@ -55,9 +60,9 @@ const addPage = (state: LogState, { hasMore, ...page }: Page): LogState => {
 };
 
 /** The log of a server, page by page, with what its entries talk about. */
-export const useAuditLog = (guild: Guild) => {
+export const useAuditLog = (guild: Guild, initialFilter = NO_FILTER) => {
   const guildId = guild.id;
-  const [filter, setFilter] = useState<AuditFilter>({});
+  const [filter, setFilter] = useState(initialFilter);
   const [state, setState] = useState(EMPTY);
   const isBusy = useRef(false);
 
@@ -84,7 +89,9 @@ export const useAuditLog = (guild: Guild) => {
   useEffect(() => {
     // It's the first page, which shows as loading from the start.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- it's only set when the server has answered.
-    void load({});
+    void load(initialFilter);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- it's only where the log starts.
   }, [load]);
 
   /** Starts over. While something is still loading, it does nothing. */

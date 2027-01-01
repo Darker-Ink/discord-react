@@ -2,7 +2,15 @@ import type { Channel } from './channel';
 import type { Message, SendError } from './message';
 
 /** What's searched: a server, one DM, or all DMs. */
-export type SearchPlace = { type: 'guild' | 'channel'; id: string } | { type: 'directMessages' };
+export type SearchPlace =
+  | {
+      type: 'guild' | 'channel';
+      id: string;
+
+      /** Keeps its results apart from the normal search of the same place. */
+      purpose?: 'modView';
+    }
+  | { type: 'directMessages' };
 
 export type SearchSort = 'newest' | 'oldest' | 'relevant';
 

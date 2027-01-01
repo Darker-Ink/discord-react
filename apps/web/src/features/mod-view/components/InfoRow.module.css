@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-stroke);
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-12);
+  background-color: var(--background-base-lower);
+  box-shadow: var(--elevation-stroke);
+}
+
+.row:not(:last-child) {
+  margin-block-end: 1px;
+}
+
+.openable {
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+}
+
+.openable:hover {
+  color: var(--interactive-text-hover);
+  background-color: var(--interactive-background-active);
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.name {
+  flex: auto;
+}
+
+.value {
+  text-align: end;
+}

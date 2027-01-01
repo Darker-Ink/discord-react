@@ -5,8 +5,8 @@ import { updateMember } from '@/features/moderation';
 import { client } from '@/shared/lib/client';
 import { getRoleDot } from '@/shared/lib/getRoleDot';
 
-/** The item with someone's roles, to change them when the user can. Menus read their children, so it's a function. */
-export const renderRolesItem = (guild: Guild, member: Member) => {
+/** Someone's roles, to change them when the user can. Menus read their children, so it's a function. */
+export const renderRoleItems = (guild: Guild, member: Member) => {
   // The @everyone role has the server's id.
   const roles = getSortedRoles(guild).filter(({ id }) => id !== guild.id);
 
@@ -19,7 +19,7 @@ export const renderRolesItem = (guild: Guild, member: Member) => {
     void updateMember(guild.id, member.user_id, { roles: next });
   };
 
-  const items = client.permissions.canInGuild(guild.id, Permissions.ManageRoles)
+  return client.permissions.canInGuild(guild.id, Permissions.ManageRoles)
     ? roles
         .filter((role) => hasRole(role) || canGive(role))
         .map((role) => (
@@ -36,6 +36,11 @@ export const renderRolesItem = (guild: Guild, member: Member) => {
     : roles
         .filter(hasRole)
         .map((role) => <MenuItem key={role.id} id={role.id} label={role.name} leadingAccessory={getRoleDot(role)} />);
+};
+
+/** The item with someone's roles. */
+export const renderRolesItem = (guild: Guild, member: Member) => {
+  const items = renderRoleItems(guild, member);
 
   return (
     items.length > 0 && (

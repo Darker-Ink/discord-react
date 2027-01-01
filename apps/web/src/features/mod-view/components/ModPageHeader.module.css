@@ -1,0 +1,40 @@
+.header {
+  z-index: 1;
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-12) var(--space-16);
+  background-color: color-mix(in oklab, var(--background-base-lower), transparent 20%);
+  box-shadow: var(--elevation-stroke), var(--elevation-low);
+}
+
+.title,
+.actions {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.title {
+  flex: 1;
+}
+
+.back {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  cursor: pointer;
+}
+
+.keys {
+  background-color: var(--interactive-background-selected);
+  border-radius: var(--radius-sm);
+}
+
+.key.key {
+  color: var(--text-default);
+  cursor: pointer;
+  background-color: var(--background-mod-subtle);
+  border: 1px solid var(--interactive-background-hover);
+  box-shadow: inset 0 -4px 0 var(--interactive-background-selected);
+}

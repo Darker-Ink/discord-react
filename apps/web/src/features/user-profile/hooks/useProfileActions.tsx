@@ -14,6 +14,7 @@ import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
 import { useInvitableGuilds } from '@/features/invites/hooks/useInvitableGuilds';
 import { inviteUserToGuild } from '@/features/invites/lib/inviteUserToGuild';
+import { openModView, useCanOpenModView } from '@/features/mod-view';
 import { openActivityPrivacy, openConnections } from '@/features/recent-activity';
 import { useSpotifyProfileActions } from '@/features/spotify';
 import { EmptyStatus } from '@/features/user-profile/components/EmptyStatus';
@@ -53,6 +54,7 @@ export const useProfileActions = (profileUser: APIProfileUser, guildId: string |
   const spotify = useSpotifyProfileActions();
   const isDeveloper = useDeveloperMode();
   const canGiveRoles = useGuildPermissions(guildId ?? '').can(Permissions.ManageRoles);
+  const canOpenModView = useCanOpenModView(guildId);
   const invitableGuilds = useInvitableGuilds(profileUser, guildId);
 
   return useMemo(
@@ -98,12 +100,13 @@ export const useProfileActions = (profileUser: APIProfileUser, guildId: string |
       },
 
       canGiveRoles,
+      onOpenModView: canOpenModView && guildId !== null ? ({ id }) => openModView(guildId, id) : undefined,
       Roles: ProfileRoles,
       onOpenAvatar: (_user, url) => openAvatar(url),
       onOpenMutualGuild: (guildId) => navigate(getChannelPath(guildId)),
       renderMessageInput: (props) => <DirectMessageInput {...props} />,
       onOpenMutualFriend: (user) => openFullProfile(user),
     }),
-    [navigate, isBadgeEditorOpen, spotify, isDeveloper, canGiveRoles, invitableGuilds],
+    [navigate, isBadgeEditorOpen, spotify, isDeveloper, canGiveRoles, canOpenModView, guildId, invitableGuilds],
   );
 };

@@ -1,0 +1,31 @@
+.panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 472px;
+  min-height: 0;
+  margin-inline-start: var(--space-8);
+}
+
+.loading {
+  align-items: center;
+  justify-content: center;
+}
+
+.theme.theme {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+  border-radius: 8px 0 0;
+  box-shadow: none;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: 0;
+  padding: var(--space-8);
+  color: var(--text-default);
+}

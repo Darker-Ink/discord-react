@@ -1,0 +1,12 @@
+.message {
+  padding: var(--space-12);
+  background-color: var(--background-base-lower);
+}
+
+.log {
+  flex: none;
+}
+
+.title {
+  margin-block-end: var(--space-8);
+}

@@ -47,6 +47,9 @@ export interface Guild extends GuildProperties {
 }
 
 export interface Member extends Omit<APIGuildMember, 'user' | 'deaf' | 'mute' | 'flags'> {
+  /** Only moderators get it. */
+  unusual_dm_activity_until?: string | null;
+
   user_id: string;
   flags?: number;
   display_name_styles?: DisplayNameStyles | null;

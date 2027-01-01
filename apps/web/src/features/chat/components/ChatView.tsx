@@ -3,6 +3,7 @@ import { isForum, type Channel } from '@discord/core';
 import { SpaceGateScreen, useSpaceGate } from '@/features/age-checks';
 import { DirectCall, useHasCallArea } from '@/features/direct-calls';
 import { ForumView } from '@/features/forums';
+import { ModViewPanel, useModView } from '@/features/mod-view';
 import { useSearchPanel, useThreadsCoverSearch } from '@/features/search';
 import { useThreadPanel } from '@/features/threads';
 import { useChannelName, useFormattedChannelName } from '@/shared/hooks/useChannelName';
@@ -34,7 +35,9 @@ const Chat = ({ channel, messageId }: ChatProps) => {
 
   const gate = useSpaceGate(channel);
   const searchPlace = useSearchPanel(channel);
-  const hasPanel = useThreadPanel(channel.id) !== undefined && !searchPlace && !gate;
+  const hasThread = useThreadPanel(channel.id) !== undefined && !searchPlace && !gate;
+  const hasModView = useModView(channel.guild_id) !== undefined && !hasThread;
+  const hasPanel = hasThread || hasModView;
 
   const hasCall = useHasCallArea(channel);
 
@@ -64,7 +67,8 @@ const Chat = ({ channel, messageId }: ChatProps) => {
         </div>
       </main>
 
-      {hasPanel && <ChannelThreads channel={channel} />}
+      {hasThread && <ChannelThreads channel={channel} />}
+      {hasModView && channel.guild_id && <ModViewPanel guildId={channel.guild_id} />}
     </>
   );
 };

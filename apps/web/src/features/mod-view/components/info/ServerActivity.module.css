@@ -1,0 +1,10 @@
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+}

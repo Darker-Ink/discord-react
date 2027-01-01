@@ -5,3 +5,4 @@ export { useRelationshipItems } from './hooks/useRelationshipItems';
 export { PrivateChannelMenu } from './components/PrivateChannelMenu';
 export { useModerationItems } from './hooks/useModerationItems';
 export { useVoiceItems } from './hooks/useVoiceItems';
+export { renderRoleItems } from './lib/renderRolesItem';

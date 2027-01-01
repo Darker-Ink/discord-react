@@ -1,0 +1,8 @@
+{
+  "GUILD_COMMUNICATION_DISABLED_ON_MEMBER": "Timed out",
+  "GUILD_MEMBER_MOD_VIEW_AUDIT_LOG_TIMED_OUT": "Timed out",
+  "GUILD_MEMBER_MOD_VIEW_ELEVATED_PERMISSION_TOOLTIP": "Elevated permissions grant higher levels of access to server settings and should only be granted to highly trusted mods.",
+  "GUILD_MEMBER_MOD_VIEW_HIGHEST_ROLE_A11Y_LABEL": "Permission Granted by These Roles",
+  "GUILD_MEMBER_MOD_VIEW_PERMISSIONS_SEARCH_PLACEHOLDER": "Search permission names, category or description...",
+  "TIMEOUT_USER": "Time-out"
+}

@@ -9,7 +9,7 @@ import {
   type DiscordPermissionName,
 } from 'discord-mana';
 import { useState } from 'react';
-import { usePermissionSections } from '@/features/server-settings/pages/roles/hooks/usePermissionSections';
+import { usePermissionSections } from '@/features/server-settings/hooks/usePermissionSections';
 import { changeRole } from '@/features/server-settings/pages/roles/lib/rolesDraft';
 import type { RoleTabProps } from '@/features/server-settings/pages/roles/lib/tabProps';
 import { client } from '@/shared/lib/client';

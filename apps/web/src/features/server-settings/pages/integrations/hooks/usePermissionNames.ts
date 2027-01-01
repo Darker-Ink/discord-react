@@ -2,7 +2,7 @@ import { Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { DiscordPermissionFlags, type DiscordPermissionName } from 'discord-mana';
 import { getPermissionName } from '@/features/server-settings/pages/audit-log/lib/permissionNames';
-import { usePermissionSections } from '@/features/server-settings/pages/roles/hooks/usePermissionSections';
+import { usePermissionSections } from '@/features/server-settings/hooks/usePermissionSections';
 import { PERMISSION_KEYS } from '@/shared/lib/permissionNames';
 
 /** Names the permissions, split by whether they're in `permissions`. They're called like on the page of the roles. */

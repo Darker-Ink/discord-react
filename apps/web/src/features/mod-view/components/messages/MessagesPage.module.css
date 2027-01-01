@@ -1,0 +1,9 @@
+.results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  padding: var(--space-12) var(--space-16);
+  margin-block-start: 1px;
+}
