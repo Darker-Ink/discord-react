@@ -17,6 +17,8 @@ export {
   ComponentActions,
   ComponentDispatcher,
   WindowContext,
+  createWindowDispatch,
+  useRenderWindow,
   windowDispatch,
   type ComponentAction,
   type WindowContextValue,

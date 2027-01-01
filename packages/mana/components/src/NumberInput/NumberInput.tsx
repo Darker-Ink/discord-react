@@ -79,7 +79,7 @@ const useStepping = ({
       }
     };
     const handleWheel = (event: WheelEvent) => {
-      if (document.activeElement !== element) return;
+      if (element.ownerDocument.activeElement !== element) return;
       event.preventDefault();
       stepBy(event.deltaY < 0 ? 1 : -1);
     };

@@ -1,0 +1,4 @@
+/* The same arrow, the other way around. */
+.back {
+  transform: rotate(-180deg);
+}

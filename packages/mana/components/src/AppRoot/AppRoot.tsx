@@ -1,7 +1,6 @@
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ThemeTypes, type Theme } from '@discord-mana/tokens';
 import {
-  AccessibilityPreferencesContext,
   AccessibilityPreferencesProvider,
   type RoleStyle,
   type ReducedMotionSetting,
@@ -15,132 +14,10 @@ import { appLayerContext } from '../Layer';
 import { DEFAULT_MANA_CONTEXT, ManaContextProvider, type ManaContextValue } from '../ManaContext';
 import { MaskLibrary } from '../Mask';
 import { ModalLayerRoot } from '../ModalStack';
-import { RootElementContext } from '../RootElementContext';
 import { ThemeContextProvider } from '../Theme';
 import { AppToastContainer } from '../Toast';
-import { useRootClasses, type Platform, type UIDensity } from './useRootClasses';
-
-// Keys that switch Discord into keyboard mode (focus rings on). Outside text fields only Tab does.
-const NAVIGATION_KEYS = new Set(['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'F6']);
-
-const TEXT_INPUT_TYPES = new Set(
-  'text password number date datetime-local time week month email search tel url'.split(' '),
-);
-
-const isTextField = (element: Element | null) =>
-  (element instanceof HTMLInputElement && TEXT_INPUT_TYPES.has(element.type)) ||
-  element instanceof HTMLTextAreaElement ||
-  (element instanceof HTMLElement && element.isContentEditable);
-
-// Mirrors the client's keyboard-mode listener: navigation keys turn it on, any mouse press turns it off.
-const useKeyboardMode = (isFirstTabMoving: boolean) => {
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const isTyping = isTextField(document.activeElement);
-
-      if (event.ctrlKey || event.altKey || event.metaKey) return;
-      if (event.key !== 'Tab' && (event.shiftKey || isTyping)) return;
-      if (!NAVIGATION_KEYS.has(event.key)) return;
-
-      setEnabled(true);
-
-      // The first Tab in a text field only shows the ring around it, so that people see where they start.
-      if (isTyping && !isFirstTabMoving) event.preventDefault();
-    };
-
-    const onMouseDown = () => setEnabled(false);
-
-    // Not while capturing: keys that a slider or a menu keeps for itself don't count.
-    if (enabled) window.addEventListener('mousedown', onMouseDown);
-    else window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('mousedown', onMouseDown);
-    };
-  }, [enabled, isFirstTabMoving]);
-
-  useEffect(() => {
-    FocusRingManager.setRingsEnabled(enabled);
-    if (enabled) FocusRingManager.enableAnimationTracking();
-    else FocusRingManager.disableAnimationTracking();
-  }, [enabled]);
-  return enabled;
-};
-
-const MODIFIER_KEYS = new Set(['Shift', 'Alt', 'Meta', 'Control']);
-
-// Moving the mouse turns this on, and typing turns it off. Some hover styles only count while it's on.
-const useMouseMode = () => {
-  const [enabled, setEnabled] = useState(false);
-
-  useLayoutEffect(() => {
-    const onMouseMove = () => setEnabled(true);
-
-    const onKeyUp = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || MODIFIER_KEYS.has(event.key)) return;
-
-      setEnabled(false);
-    };
-
-    if (enabled) window.addEventListener('keyup', onKeyUp);
-    else window.addEventListener('mousemove', onMouseMove);
-
-    return () => {
-      window.removeEventListener('keyup', onKeyUp);
-      window.removeEventListener('mousemove', onMouseMove);
-    };
-  }, [enabled]);
-
-  return enabled;
-};
-
-const RootElement = ({
-  theme,
-  clientTheme,
-  saturation,
-  density,
-  platform,
-  fontSize,
-  desaturateUserColors,
-  children,
-}: {
-  theme: Theme;
-  clientTheme: ClientTheme | null;
-  saturation: number;
-  density: UIDensity;
-  platform: Platform;
-  fontSize: number;
-  desaturateUserColors: boolean;
-  children: ReactNode;
-}) => {
-  const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled, alwaysShowLinkDecorations } = useContext(
-    AccessibilityPreferencesContext,
-  );
-  const { className, variables, focused } = useRootClasses(theme, {
-    keyboardMode: keyboardModeEnabled,
-    mouseMode: useMouseMode(),
-    reducedMotion: reducedMotion.enabled,
-    highContrastMode: highContrastModeEnabled,
-    saturation,
-    density,
-    platform,
-    clientTheme,
-    fontSize,
-    alwaysShowLinkDecorations,
-    desaturateUserColors,
-  });
-  const lang = typeof document !== 'undefined' ? document.documentElement.lang : '';
-  const style = Object.entries(variables)
-    .map(([name, value]) => `${name}: ${value}`)
-    .join('; ');
-  const value = useMemo(() => ({ lang, style, className, focused }), [lang, style, className, focused]);
-  return <RootElementContext.Provider value={value}>{children}</RootElementContext.Provider>;
-};
-
-RootElement.displayName = 'RootElement';
+import { RootElement, RootLookContext, type RootLook } from './RootElement';
+import type { Platform, UIDensity } from './useRootClasses';
 
 export interface AppRootProps {
   theme?: Theme;
@@ -195,7 +72,37 @@ export const AppRoot = ({
   children,
 }: AppRootProps) => {
   const theme = clientTheme?.theme ?? baseTheme;
-  const keyboardMode = useKeyboardMode(isFirstTabMoving);
+  const [isKeyboardMode, setKeyboardMode] = useState(false);
+  const look = useMemo<RootLook>(
+    () => ({
+      theme,
+      clientTheme,
+      saturation,
+      density,
+      platform,
+      fontSize,
+      desaturateUserColors,
+      keyboardMode: { enabled: isKeyboardMode, setEnabled: setKeyboardMode, isFirstTabMoving },
+    }),
+    [
+      theme,
+      clientTheme,
+      saturation,
+      density,
+      platform,
+      fontSize,
+      desaturateUserColors,
+      isKeyboardMode,
+      isFirstTabMoving,
+    ],
+  );
+
+  useEffect(() => {
+    FocusRingManager.setRingsEnabled(isKeyboardMode);
+    if (isKeyboardMode) FocusRingManager.enableAnimationTracking();
+    else FocusRingManager.disableAnimationTracking();
+  }, [isKeyboardMode]);
+
   // No document when rendering on a server.
   const bodyRef = useRef<Element | null>(typeof document !== 'undefined' ? document.body : null);
   const manaContext = useMemo(
@@ -210,7 +117,7 @@ export const AppRoot = ({
   );
   return (
     <AccessibilityPreferencesProvider
-      keyboardModeEnabled={keyboardMode}
+      keyboardModeEnabled={isKeyboardMode}
       prefersReducedMotion={reducedMotion}
       highContrastModeEnabled={highContrastMode}
       switchIconsEnabled={switchIconsEnabled}
@@ -221,19 +128,13 @@ export const AppRoot = ({
     >
       <ManaContextProvider value={manaContext}>
         <ThemeContextProvider theme={theme}>
-          <RootElement
-            theme={theme}
-            clientTheme={clientTheme}
-            saturation={saturation}
-            density={density}
-            platform={platform}
-            fontSize={fontSize}
-            desaturateUserColors={desaturateUserColors}
-          >
+          <RootElement look={look}>
             <FocusRingScope containerRef={bodyRef}>
               <MaskLibrary />
               <FocusGuard />
-              <ModalLayerRoot>{children}</ModalLayerRoot>
+              <ModalLayerRoot>
+                <RootLookContext.Provider value={look}>{children}</RootLookContext.Provider>
+              </ModalLayerRoot>
               <AppToastContainer appContext="APP" />
               <FocusGuard />
             </FocusRingScope>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
-import { useMergeRefs } from '@discord-mana/components';
+import { useMergeRefs, useRenderWindow } from '@discord-mana/components';
 import { ImageReadyState, MediaLayoutType } from '../constants';
 import { Image, type ImageProps, type ImageRenderProps } from '../Image/Image';
 import { GifTag } from '../GifTag/GifTag';
@@ -53,30 +53,32 @@ export interface LazyImageProps extends Omit<
   ref?: Ref<HTMLDivElement>;
 }
 
-let visibilityObserver: IntersectionObserver | null | undefined;
+// An observer only sees what's in its own window.
+const visibilityObservers = new WeakMap<Window, IntersectionObserver>();
 const visibilityListeners = new WeakMap<Element, (visible: boolean) => void>();
 
 // Animated images only play while at least 60% of them is on screen.
-const getVisibilityObserver = () => {
-  if (visibilityObserver === undefined) {
-    visibilityObserver =
-      typeof IntersectionObserver === 'undefined'
-        ? null
-        : new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) visibilityListeners.get(entry.target)?.(entry.isIntersecting);
-            },
-            { threshold: 0.6 },
-          );
+const getVisibilityObserver = (view: Window) => {
+  const { IntersectionObserver: Observer } = view as typeof globalThis & Window;
+  let observer = visibilityObservers.get(view);
+  if (observer == null && Observer != null) {
+    observer = new Observer(
+      (entries) => {
+        for (const entry of entries) visibilityListeners.get(entry.target)?.(entry.isIntersecting);
+      },
+      { threshold: 0.6 },
+    );
+    visibilityObservers.set(view, observer);
   }
-  return visibilityObserver;
+  return observer;
 };
 
 const useVisibility = (ref: { current: Element | null }, enabled: boolean) => {
+  const view = useRenderWindow();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const node = ref.current;
-    const observer = getVisibilityObserver();
+    const observer = getVisibilityObserver(view);
     if (!enabled || node == null || observer == null) return;
     visibilityListeners.set(node, setVisible);
     observer.observe(node);
@@ -85,8 +87,8 @@ const useVisibility = (ref: { current: Element | null }, enabled: boolean) => {
       visibilityListeners.delete(node);
       setVisible(false);
     };
-  }, [ref, enabled]);
-  return getVisibilityObserver() == null || visible;
+  }, [ref, enabled, view]);
+  return getVisibilityObserver(view) == null || visible;
 };
 
 /** Discord's `LazyImage`: picks the proxy URL for the displayed size, loads it, and plays animated media on hover. */

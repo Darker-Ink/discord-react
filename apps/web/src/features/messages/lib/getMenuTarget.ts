@@ -10,7 +10,7 @@ export interface MenuTarget {
 
 /** What the user right-clicked in a message. */
 export const getMenuTarget = (target: Element): MenuTarget => {
-  const selection = window.getSelection();
+  const selection = target.ownerDocument.getSelection();
   const isOnSelection = selection?.containsNode(target, true) ?? false;
 
   return {

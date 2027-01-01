@@ -1,20 +1,25 @@
 import type { DesktopBadge } from '@discord/core';
-import { BrowserWindow } from 'electron';
+import { BrowserWindow, type WebContents } from 'electron';
 import { listen } from '@desktop/ipc';
 import { showBadge } from './badge';
 import { WINDOW_CHANNELS } from './channels';
 import { focusWindow } from './createWindow';
+import { allowPopout, getPopout } from './popouts';
 
 export { createWindow, focusWindow } from './createWindow';
 export { watchQuit } from './delayClose';
 
-/** What the page can do with its window. Call this once the app is ready. */
-export const serveWindow = () => {
-  listen(WINDOW_CHANNELS.minimize, ({ sender }) => BrowserWindow.fromWebContents(sender)?.minimize());
-  listen(WINDOW_CHANNELS.close, ({ sender }) => BrowserWindow.fromWebContents(sender)?.close());
+/** One that the page popped out, or its own. */
+const findWindow = (sender: WebContents, name: unknown) =>
+  typeof name === 'string' ? getPopout(name) : BrowserWindow.fromWebContents(sender);
 
-  listen(WINDOW_CHANNELS.maximize, ({ sender }) => {
-    const window = BrowserWindow.fromWebContents(sender);
+/** What the page can do with its windows. Call this once the app is ready. */
+export const serveWindow = () => {
+  listen(WINDOW_CHANNELS.minimize, ({ sender }, name) => findWindow(sender, name)?.minimize());
+  listen(WINDOW_CHANNELS.close, ({ sender }, name) => findWindow(sender, name)?.close());
+
+  listen(WINDOW_CHANNELS.maximize, ({ sender }, name) => {
+    const window = findWindow(sender, name);
 
     if (window?.isMaximized()) {
       window.unmaximize();
@@ -23,7 +28,24 @@ export const serveWindow = () => {
     }
   });
 
-  listen(WINDOW_CHANNELS.focus, focusWindow);
+  listen(WINDOW_CHANNELS.focus, (_event, name) => {
+    if (typeof name === 'string') {
+      getPopout(name)?.show();
+    } else {
+      focusWindow();
+    }
+  });
+
+  listen(WINDOW_CHANNELS.allowPopout, (event, name) => {
+    allowPopout(String(name));
+    event.returnValue = null;
+  });
+
+  listen(WINDOW_CHANNELS.setOnTop, (_event, payload) => {
+    const { name, isOnTop } = payload as { name: string; isOnTop: boolean };
+
+    getPopout(name)?.setAlwaysOnTop(isOnTop === true);
+  });
 
   listen(WINDOW_CHANNELS.flash, ({ sender }) => {
     const window = BrowserWindow.fromWebContents(sender);

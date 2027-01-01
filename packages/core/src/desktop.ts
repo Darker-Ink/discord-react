@@ -17,16 +17,23 @@ export interface DesktopBadge {
   description: string;
 }
 
+/** The functions with a name are for a pop-out window, and for the app's own window without one. */
 export interface DesktopWindow {
-  minimize: () => void;
+  minimize: (name?: string) => void;
 
   /** Or back to how it was. */
-  maximize: () => void;
+  maximize: (name?: string) => void;
 
-  close: () => void;
+  close: (name?: string) => void;
 
   /** Brings it to the front. */
-  focus: () => void;
+  focus: (name?: string) => void;
+
+  /** The page opens a window with this name right after it. No other windows are allowed. */
+  allowPopout: (name: string) => void;
+
+  /** Keeps a pop-out window in front of other apps, or not anymore. */
+  setOnTop: (name: string, isOnTop: boolean) => void;
 
   /** Lets the taskbar button blink until the user is back. Only on Windows, and only behind other windows. */
   flash: () => void;

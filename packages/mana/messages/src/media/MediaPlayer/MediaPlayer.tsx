@@ -17,7 +17,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import { animated, useSpringValue } from '@react-spring/web';
-import { Clickable, FocusRingScope, ThemeProvider, createLayer } from '@discord-mana/components';
+import { Clickable, FocusRingScope, ThemeProvider, createLayer, useRenderWindow } from '@discord-mana/components';
 import { PauseIcon, PlayIcon, ReplayIcon } from '@discord-mana/icons';
 import { ThemeTypes } from '@discord-mana/tokens';
 import { MediaLayoutType } from '../constants';
@@ -162,6 +162,7 @@ const Controls = ({
   children,
   ref,
 }: ControlsProps) => {
+  const view = useRenderWindow();
   const { i18n } = useMediaContext();
   const translateY = useSpringValue(autoPlay ? 1 : 0, { config: CONTROLS_SPRING_CONFIG });
   const durationBar = useRef<MediaBarHandle>(null);
@@ -242,7 +243,7 @@ const Controls = ({
           value={volume}
           minValue={0}
           maxValue={1}
-          currentWindow={window}
+          currentWindow={view}
           onValueChange={(value) => onDrag(value, MediaBarTypes.VOLUME)}
           onToggleMute={onToggleMuted}
           onVolumeShow={onVolumeShow}
@@ -460,6 +461,7 @@ export const MediaPlayer = ({
   initialTimeSec,
   ref,
 }: MediaPlayerProps) => {
+  const view = useRenderWindow();
   const { i18n } = useMediaContext();
   const mediaRef = useRef<HTMLMediaElement | null>(null);
   const controlsRef = useRef<ControlsHandle>(null);
@@ -640,9 +642,9 @@ export const MediaPlayer = ({
       const node = media != null ? findFullscreenNode(media.parentElement, media) : null;
       if (node == null || !isFullscreen(node, node.ownerDocument)) setFullscreen(false);
     };
-    document.addEventListener(FULLSCREEN_CHANGE_EVENT, handleChange);
-    return () => document.removeEventListener(FULLSCREEN_CHANGE_EVENT, handleChange);
-  }, [fullscreen]);
+    view.document.addEventListener(FULLSCREEN_CHANGE_EVENT, handleChange);
+    return () => view.document.removeEventListener(FULLSCREEN_CHANGE_EVENT, handleChange);
+  }, [fullscreen, view]);
 
   const handleBuffer = useRef(
     debounce(() => {
@@ -777,7 +779,7 @@ export const MediaPlayer = ({
   );
 
   const renderControls = () => {
-    const controlsWidth = fullscreen ? window.screen.width : getWidth();
+    const controlsWidth = fullscreen ? view.screen.width : getWidth();
     if (!(hasClickedPlay || autoPlay || type === MediaPlayerTypes.AUDIO))
       return <MediaPlayOverlay onPlay={handleVideoClick} inactive={!playable} />;
     return (
@@ -814,7 +816,6 @@ export const MediaPlayer = ({
             aria-label={i18n.FULL_SCREEN}
             className={styles.videoButton}
             iconClassName={styles.controlIcon}
-            guestWindow={window}
             onClick={toggleFullscreen}
             node={
               mediaRef.current != null ? findFullscreenNode(mediaRef.current.parentElement, mediaRef.current) : null

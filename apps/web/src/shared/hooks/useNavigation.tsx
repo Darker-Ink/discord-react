@@ -78,7 +78,7 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
         } else if (interaction.type === 'link' && getInviteKey(interaction.href)) {
           interaction.event.preventDefault();
           void openInviteLink(interaction.href);
-        } else if (interaction.type === 'link' && !(interaction.event.currentTarget instanceof HTMLAnchorElement)) {
+        } else if (interaction.type === 'link' && (interaction.event.currentTarget as Element).localName !== 'a') {
           void openAttachment(interaction.href);
         }
       },

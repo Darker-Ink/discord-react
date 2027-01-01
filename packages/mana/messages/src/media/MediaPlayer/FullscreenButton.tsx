@@ -1,6 +1,6 @@
-import { useSyncExternalStore, type ComponentType, type MouseEvent } from 'react';
+import { useCallback, useSyncExternalStore, type ComponentType, type MouseEvent } from 'react';
 import clsx from 'clsx';
-import { FocusRing, Tooltip } from '@discord-mana/components';
+import { FocusRing, Tooltip, useRenderWindow } from '@discord-mana/components';
 import { FullscreenEnterIcon, FullscreenExitIcon, type IconProps, type IconSize } from '@discord-mana/icons';
 import type { FocusRingProps } from 'react-focus-rings';
 import { useMediaContext } from '../MediaContext';
@@ -75,14 +75,18 @@ export interface FullscreenButtonProps extends Omit<ControlButtonProps, 'label' 
   guestWindow?: Window;
 }
 
-const subscribe = (callback: () => void) => {
-  document.addEventListener('fullscreenchange', callback);
-  return () => document.removeEventListener('fullscreenchange', callback);
-};
-
 export const FullscreenButton = ({ node, guestWindow, ...props }: FullscreenButtonProps) => {
   const { i18n } = useMediaContext();
-  const fullscreen = useSyncExternalStore(subscribe, () => isFullscreen(node, guestWindow?.document));
+  const view = useRenderWindow();
+  const { document } = guestWindow ?? view;
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      document.addEventListener('fullscreenchange', callback);
+      return () => document.removeEventListener('fullscreenchange', callback);
+    },
+    [document],
+  );
+  const fullscreen = useSyncExternalStore(subscribe, () => isFullscreen(node, document));
   return (
     <ControlButton
       label={fullscreen ? i18n.EXIT_FULL_SCREEN : i18n.ENTER_FULL_SCREEN}

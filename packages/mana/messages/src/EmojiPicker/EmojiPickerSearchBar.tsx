@@ -62,7 +62,7 @@ export const EmojiPickerSearchBar = memo(
             case 'ArrowRight':
             case 'ArrowUp':
             case 'ArrowDown':
-              if (document.activeElement !== event.target) event.preventDefault();
+              if (event.currentTarget.ownerDocument.activeElement !== event.target) event.preventDefault();
           }
           onKeyDown(event);
         }}

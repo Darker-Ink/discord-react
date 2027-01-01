@@ -7,5 +7,6 @@ export {
   type FloatingBoundary,
   type UseDropdownFloatingOptions,
 } from './useDropdownFloating';
+export { useWindowFocused } from './useWindowFocused';
 export { useStableCallback } from './useStableCallback';
 export { useElementSize, useResizeObserver, type UseResizeObserverOptions } from './useResizeObserver';

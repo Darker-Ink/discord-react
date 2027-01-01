@@ -48,7 +48,7 @@ export const LazyImageZoomable = ({
   const handleZoom = useCallback(
     (event: MouseEvent<HTMLElement>, { zoomThumbnailPlaceholder, trigger }: LazyImageZoomInfo) => {
       event.preventDefault();
-      if (event.currentTarget instanceof HTMLElement) event.currentTarget.blur();
+      event.currentTarget.blur?.();
       openMediaViewer?.({
         items: [
           {

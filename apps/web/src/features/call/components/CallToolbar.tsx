@@ -1,4 +1,5 @@
 import type { Channel } from '@discord/core';
+import { useIsElsewhere } from '@/features/call/hooks/useIsElsewhere';
 import { useIsCallChatOpen, useIsVideoOnly } from '@/features/call/lib/callScreens';
 import type { TileParticipant } from '@/features/call/lib/types';
 import { ChatButton } from './ChatButton';
@@ -17,7 +18,8 @@ interface CallToolbarProps {
 /** The right side of the header. */
 export const CallToolbar = ({ channel, focused }: CallToolbarProps) => {
   const isVideoOnly = useIsVideoOnly(channel.id);
-  const isChatOpen = useIsCallChatOpen(channel.id);
+  const isElsewhere = useIsElsewhere(channel.id);
+  const isChatOpen = useIsCallChatOpen(channel.id) || isElsewhere;
 
   return (
     <>

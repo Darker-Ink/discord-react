@@ -1,4 +1,4 @@
-import { BrowserWindow } from 'electron';
+import { app, BrowserWindow } from 'electron';
 import { listen } from '@desktop/ipc';
 import { STREAMING_CHANNELS } from './channels';
 import { getRunningPrograms } from './runningPrograms';
@@ -7,7 +7,8 @@ const INTERVAL = 10_000;
 
 /** OBS, XSplit, Bebo, Streamlabs and Twitch Studio. */
 const STREAMING_APPS: Record<string, RegExp> = {
-  win32: /^(obs|obs32|obs64|xsplit\.gamecaster|xsplit\.core|gamecaster|bebo|streamlabs obs|streamlabs desktop|twitchstudio)\.exe$/i,
+  win32:
+    /^(obs|obs32|obs64|xsplit\.gamecaster|xsplit\.core|gamecaster|bebo|streamlabs obs|streamlabs desktop|twitchstudio)\.exe$/i,
   darwin: /\/(obs|streamlabs obs|streamlabs desktop|twitch studio)\.app\//i,
   linux: /^obs$/,
 };
@@ -16,6 +17,7 @@ const STREAMING_APPS: Record<string, RegExp> = {
 export const serveStreaming = () => {
   let timer: NodeJS.Timeout | undefined;
   let isStreaming = false;
+  let isProtected = false;
 
   const look = async () => {
     const programs = await getRunningPrograms();
@@ -41,7 +43,11 @@ export const serveStreaming = () => {
     }
   });
 
-  listen(STREAMING_CHANNELS.hideWindow, ({ sender }, isHidden) => {
-    BrowserWindow.fromWebContents(sender)?.setContentProtection(isHidden === true);
+  listen(STREAMING_CHANNELS.hideWindow, (_event, isHidden) => {
+    isProtected = isHidden === true;
+    BrowserWindow.getAllWindows().forEach((window) => window.setContentProtection(isProtected));
   });
+
+  // The ones that the page pops out later too.
+  app.on('browser-window-created', (_event, window) => window.setContentProtection(isProtected));
 };

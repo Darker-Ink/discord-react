@@ -1,3 +1,4 @@
+import { watchWindows } from '@/features/popout-windows';
 import { getButtonName, getKeyName, isModifier } from './keyNames';
 
 interface PressedKeysHandlers {
@@ -10,11 +11,6 @@ interface PressedKeysHandlers {
 
 /** Follows which keys and mouse buttons are down, in the order they were pressed. Returns what stops it. */
 export const watchPressedKeys = ({ onPress, onRelease, onClear }: PressedKeysHandlers) => {
-  const controller = new AbortController();
-
-  // Before anything on the page gets them.
-  const options = { signal: controller.signal, capture: true };
-
   let pressed: string[] = [];
 
   const press = (key: string | null, event: Event) => {
@@ -31,34 +27,37 @@ export const watchPressedKeys = ({ onPress, onRelease, onClear }: PressedKeysHan
     }
   };
 
-  window.addEventListener('keydown', (event) => press(getKeyName(event), event), options);
+  return watchWindows((view, signal) => {
+    // Before anything on the page gets them.
+    const options = { signal, capture: true };
 
-  window.addEventListener(
-    'keyup',
-    (event) => {
-      const key = getKeyName(event);
+    view.addEventListener('keydown', (event) => press(getKeyName(event), event), options);
 
-      release(key);
+    view.addEventListener(
+      'keyup',
+      (event) => {
+        const key = getKeyName(event);
 
-      // Macs don't say when another key is let go while Command is down.
-      if (key?.endsWith('meta')) {
-        pressed = pressed.filter(isModifier);
-      }
-    },
-    options,
-  );
+        release(key);
 
-  window.addEventListener('mousedown', (event) => press(getButtonName(event), event), options);
-  window.addEventListener('mouseup', (event) => release(getButtonName(event)), options);
+        // Macs don't say when another key is let go while Command is down.
+        if (key?.endsWith('meta')) {
+          pressed = pressed.filter(isModifier);
+        }
+      },
+      options,
+    );
 
-  window.addEventListener(
-    'blur',
-    () => {
-      pressed = [];
-      onClear?.();
-    },
-    options,
-  );
+    view.addEventListener('mousedown', (event) => press(getButtonName(event), event), options);
+    view.addEventListener('mouseup', (event) => release(getButtonName(event)), options);
 
-  return () => controller.abort();
+    view.addEventListener(
+      'blur',
+      () => {
+        pressed = [];
+        onClear?.();
+      },
+      options,
+    );
+  });
 };

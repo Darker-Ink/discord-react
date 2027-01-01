@@ -49,6 +49,9 @@ export interface ParticipantTileProps {
   /** With waves around the avatar of someone who talks. */
   hasPulse?: boolean;
 
+  /** Instead of the ones for its menu. */
+  buttons?: ReactNode;
+
   /** How far up the buttons are, in pixels. */
   buttonsBottom?: number;
 
@@ -78,6 +81,7 @@ export const ParticipantTile = ({
   isVideoHidden = false,
   isPaused = false,
   hasPulse = false,
+  buttons,
   buttonsBottom,
   onClick,
   onMenu,
@@ -159,6 +163,7 @@ export const ParticipantTile = ({
           isBlocked={isBlocked}
           isIgnored={isIgnored}
           isFocused={isFocused}
+          buttons={buttons}
           buttonsBottom={buttonsBottom}
           onMenu={onMenu}
         />

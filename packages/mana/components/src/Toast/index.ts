@@ -4,7 +4,6 @@ export {
   AppToastContainer,
   ToastContainer,
   type AppToastContainerProps,
-  type ToastAppContext,
   type ToastContainerOffset,
   type ToastContainerProps,
 } from './ToastContainer';
@@ -14,6 +13,7 @@ export {
   showToast,
   toastStore,
   useToastStore,
+  type ToastAppContext,
   type ToastEntry,
   type ToastOptions,
   type ToastPosition,

@@ -2,7 +2,7 @@ import { useHasAnyModalOpen } from 'discord-mana';
 import { useLayers } from '@/features/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import styles from './SystemBar.module.css';
-import { WindowButtons } from './WindowButtons';
+import { WindowButtons } from '@/shared/components/WindowButtons';
 
 /** Lets the user move and close the window when the title bar isn't there, or is behind something. */
 export const SystemBar = () => {

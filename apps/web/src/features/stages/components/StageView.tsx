@@ -5,16 +5,19 @@ import {
   CallFrame,
   CallVolumeButton,
   FullScreenButton,
-  leaveFullScreen,
+  PopoutButtons,
+  PoppedOutMessage,
   useCall,
+  useCallShown,
   useIdle,
+  useIsElsewhere,
   useTileMenu,
 } from '@/features/call';
 import { useStage } from '@/features/stages/hooks/useStage';
 import { useStageStart } from '@/features/stages/hooks/useStageStart';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { joinVoice } from '@/features/voice';
-import { client } from '@/shared/lib/client';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 import { StageControls } from './StageControls';
 import { StageHeader } from './StageHeader';
 import { StageLobby } from './StageLobby';
@@ -43,17 +46,16 @@ export const StageView = ({ channel, onOpenRequests, overlay }: StageViewProps) 
   const { participants, focusedId } = useCall(channel.id);
   const ownId = useCurrentUser()?.id;
   const isInStage = stage.ownState !== null;
+  const isPoppedOut = useIsElsewhere(channel.id);
 
   const focused = participants.find((participant) => participant.id === focusedId && participant.kind !== 'activity');
   const hasVolume = focused && focused.kind !== 'activity' && focused.userId !== ownId;
 
-  useEffect(() => leaveFullScreen, []);
+  const { leaveFullScreen } = useFullScreen();
 
-  useEffect(() => {
-    client.voice.setCallShown(channel.id, true);
+  useEffect(() => leaveFullScreen, [leaveFullScreen]);
 
-    return () => client.voice.setCallShown(channel.id, false);
-  }, [channel.id]);
+  useCallShown(channel.id, !isPoppedOut);
 
   const continueWithoutStart = () => {
     start.skip();
@@ -61,6 +63,10 @@ export const StageView = ({ channel, onOpenRequests, overlay }: StageViewProps) 
   };
 
   const renderContent = () => {
+    if (isPoppedOut) {
+      return <PoppedOutMessage width={width} />;
+    }
+
     if (start.isShown) {
       return <StageStartScreen channel={channel} onContinue={continueWithoutStart} />;
     }
@@ -87,7 +93,8 @@ export const StageView = ({ channel, onOpenRequests, overlay }: StageViewProps) 
               isInStage && (
                 <>
                   {hasVolume && <CallVolumeButton participant={focused} />}
-                  <FullScreenButton />
+                  <PopoutButtons channel={channel} />
+                  {!isPoppedOut && <FullScreenButton />}
                 </>
               )
             }

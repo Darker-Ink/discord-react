@@ -1,8 +1,9 @@
 import { animated } from '@react-spring/web';
 import clsx from 'clsx';
-import { useMergeRefs, useSpring } from 'discord-mana';
+import { useMergeRefs, useRenderWindow, useSpring } from 'discord-mana';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { snapWidth, type Corner } from '@/features/call/lib/floatingWindows';
+import { getView } from '@/shared/lib/getView';
 import styles from './CornerFrame.module.css';
 
 /** The mouse has to move this far before it's not a click, in pixels. */
@@ -54,6 +55,7 @@ const getPlace = (
 /** Something in a corner, which can be dragged to another one and made larger. */
 export const CornerFrame = (props: CornerFrameProps) => {
   const { corner, onCornerChange, width, minWidth, maxWidth, onWidthChange, space, edges, className, children } = props;
+  const view = useRenderWindow();
   const frameRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState<'move' | 'resize' | null>(null);
   const [resizedWidth, setResizedWidth] = useState<number | null>(null);
@@ -84,7 +86,7 @@ export const CornerFrame = (props: CornerFrameProps) => {
       return;
     }
 
-    const observer = new ResizeObserver(() => settleRef.current(corner, false));
+    const observer = new (getView(frame).ResizeObserver)(() => settleRef.current(corner, false));
 
     observer.observe(frame);
 
@@ -142,16 +144,16 @@ export const CornerFrame = (props: CornerFrameProps) => {
         return;
       }
 
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
+      view.removeEventListener('pointermove', move);
+      view.removeEventListener('pointerup', end);
+      view.removeEventListener('pointercancel', end);
 
       if (!isMoving) {
         return;
       }
 
       // The click that ends it isn't meant for what's in the window.
-      window.addEventListener('click', (click) => click.stopPropagation(), { capture: true, once: true });
+      view.addEventListener('click', (click) => click.stopPropagation(), { capture: true, once: true });
       setTimeout(() => setDragging(null));
 
       const size = frameRef.current?.getBoundingClientRect();
@@ -163,9 +165,9 @@ export const CornerFrame = (props: CornerFrameProps) => {
       onCornerChange(nextCorner);
     };
 
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
+    view.addEventListener('pointermove', move);
+    view.addEventListener('pointerup', end);
+    view.addEventListener('pointercancel', end);
   };
 
   const startResize = (event: PointerEvent<HTMLElement>) => {

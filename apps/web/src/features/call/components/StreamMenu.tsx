@@ -19,7 +19,7 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
   const { id, userId, isOpen } = stream;
   const isOwn = useCurrentUser()?.id === userId;
   const ownItems = useOwnStreamItems();
-  const view = useViewItems(channel.id);
+  const view = useViewItems(channel);
   const { volume, isMuted } = useUserVolume(userId, 'stream');
 
   /** On a stage everyone watches. */
@@ -70,6 +70,8 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
           })}
         </MenuGroup>
       )}
+
+      <MenuGroup>{view.getPopOutItem(stream)}</MenuGroup>
 
       {isOwn && (
         <MenuGroup>

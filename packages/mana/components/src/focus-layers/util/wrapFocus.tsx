@@ -1,6 +1,6 @@
 // Vendored from focus-layers 0.6.1 (https://github.com/discord/focus-layers), MIT licensed: see ../LICENSE.
 function createFocusWalker(root: HTMLElement) {
-  return document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+  return root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
     acceptNode: (node: HTMLElement) =>
       // `.tabIndex` is not the same as the `tabindex` attribute. It works on the
       // runtime's understanding of tabbability, so this automatically accounts

@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
   type Ref,
 } from 'react';
+import { useRenderWindow } from '@discord-mana/components';
 
 export const GridActionType = {
   NAVIGATE_UP: 'NAVIGATE_UP',
@@ -102,8 +103,6 @@ export const getGridItemId = (navId: string, x: number, y: number) => `${navId}-
 const selectorFor = (navId: string, x?: number, y?: number) =>
   x != null && y != null ? `#${getGridItemId(navId, x, y)}` : `[data-ref-id=${navId}]`;
 
-const query = (selector: string) => document.querySelector<HTMLElement>(selector);
-
 const throttle = <A extends unknown[]>(fn: (...args: A) => void, wait: number) => {
   let blocked = false;
   return (...args: A) => {
@@ -193,6 +192,8 @@ export const useGridNavigator = ({
     rawDispatch({ type: 'UPDATE_COLUMN_COUNTS', columnCounts: initialColumnCounts });
   }, [initialColumnCounts]);
 
+  const { document } = useRenderWindow();
+  const query = useCallback((selector: string) => document.querySelector<HTMLElement>(selector), [document]);
   const focusedElement = query(selectorFor(navId, focusedX, focusedY));
   const [hasFocus, setHasFocus] = useState(false);
   const [pendingFocus, setPendingFocus] = useState(false);
@@ -226,7 +227,7 @@ export const useGridNavigator = ({
         setPendingFocus(false);
       } else requestAnimationFrame(() => setPendingFocus(true));
     },
-    [navId, focusElement],
+    [navId, focusElement, query],
   );
   const focusCurrent = useCallback(
     (focus = true) => {
@@ -240,7 +241,7 @@ export const useGridNavigator = ({
         focusElement(element);
       }
     },
-    [focusedX, focusedY, navId, focusElement],
+    [focusedX, focusedY, navId, focusElement, query],
   );
   const [lostFocus, setLostFocus] = useState(false);
   useEffect(() => {
@@ -254,7 +255,7 @@ export const useGridNavigator = ({
     setHasFocus(false);
     const container = query(selectorFor(navId));
     if (container != null) focusElement(container);
-  }, [navId, lostFocus, hasFocus, focusElement, focusedX, focusedY]);
+  }, [navId, lostFocus, hasFocus, focusElement, focusedX, focusedY, query]);
   const focusedItemRef = useCallback((element: HTMLElement | null) => {
     if (element == null) setLostFocus(true);
   }, []);

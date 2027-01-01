@@ -9,6 +9,7 @@ import {
   useListItem,
   useListNavigator,
   useSpring,
+  useRenderWindow,
 } from '@discord-mana/components';
 import { SKIN_TONE_SURROGATES } from '../Emoji/unicodeEmoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
@@ -151,13 +152,14 @@ export const EmojiPickerDiversitySelector = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
+  const view = useRenderWindow();
   useEffect(() => {
     const handleMouseDown = (event: MouseEvent) => {
       if (containerRef.current != null && !containerRef.current.contains(event.target as Node)) close();
     };
-    document.addEventListener('mousedown', handleMouseDown);
-    return () => document.removeEventListener('mousedown', handleMouseDown);
-  }, [close]);
+    view.document.addEventListener('mousedown', handleMouseDown);
+    return () => view.document.removeEventListener('mousedown', handleMouseDown);
+  }, [close, view]);
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       event.stopPropagation();

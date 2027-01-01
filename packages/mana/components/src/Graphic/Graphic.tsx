@@ -1,16 +1,8 @@
-import {
-  Suspense,
-  useContext,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-  type ComponentType,
-  type Ref,
-} from 'react';
+import { Suspense, useContext, useEffect, useImperativeHandle, useRef, type ComponentType, type Ref } from 'react';
 import clsx from 'clsx';
 import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import { useManaContext } from '../ManaContext';
+import { useWindowFocused } from '../hooks/useWindowFocused';
 import { LottieAnimation, type LottieAnimationProps } from './LottieAnimation';
 import styles from './Graphic.module.css';
 
@@ -90,24 +82,6 @@ export const isAnimatedGraphic = (graphic: GraphicAsset | null | undefined) =>
     isVideo(graphic) ||
     isLottie(graphic) ||
     isRive(graphic));
-
-const useWindowFocused = () => {
-  const [focused, setFocused] = useState(true);
-  useEffect(() => {
-    const onFocus = () => setFocused(true);
-    const onBlur = () => setFocused(false);
-    // The window may already have lost focus before the listeners were attached.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFocused(window.document.hasFocus());
-    window.addEventListener('focus', onFocus);
-    window.addEventListener('blur', onBlur);
-    return () => {
-      window.removeEventListener('focus', onFocus);
-      window.removeEventListener('blur', onBlur);
-    };
-  }, []);
-  return focused;
-};
 
 const GraphicImage = ({ src }: { src: string }) => <img className={styles.image} src={src} alt="" draggable={false} />;
 

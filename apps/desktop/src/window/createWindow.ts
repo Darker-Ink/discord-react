@@ -1,9 +1,13 @@
 import { BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { isAppUrl, START_URL } from '@desktop/appUrl';
-import { openExternalLink } from '@desktop/externalLinks';
 import { canHideInTray, isStartingMinimized } from '@desktop/system';
 import { delayClose } from './delayClose';
+import { servePopouts } from './popouts';
+import { WEB_PREFERENCES, WINDOW_OPTIONS } from './windowOptions';
+
+/** The app's own, and not one that it popped out. */
+let mainWindow: BrowserWindow | null = null;
 
 export const createWindow = () => {
   const window = new BrowserWindow({
@@ -11,24 +15,13 @@ export const createWindow = () => {
     height: 800,
     minWidth: 800,
     minHeight: 500,
-    backgroundColor: '#121214',
     show: false,
-
-    // The page has its own title bar. Macs keep their buttons, which are on top of it.
-    ...(process.platform === 'darwin'
-      ? { titleBarStyle: 'hidden', trafficLightPosition: { x: 9, y: 9 } }
-      : { frame: false }),
-
-    webPreferences: {
-      preload: join(import.meta.dirname, 'preload.cjs'),
-      contextIsolation: true,
-      sandbox: true,
-      nodeIntegration: false,
-
-      // Messages have to arrive on time behind other windows too.
-      backgroundThrottling: false,
-    },
+    ...WINDOW_OPTIONS,
+    trafficLightPosition: { x: 9, y: 9 },
+    webPreferences: { ...WEB_PREFERENCES, preload: join(import.meta.dirname, 'preload.cjs') },
   });
+
+  mainWindow = window;
 
   window.once('ready-to-show', () => {
     if (!isStartingMinimized()) {
@@ -40,11 +33,7 @@ export const createWindow = () => {
 
   delayClose(window);
 
-  window.webContents.setWindowOpenHandler(({ url }) => {
-    openExternalLink(url);
-
-    return { action: 'deny' };
-  });
+  servePopouts(window);
 
   window.webContents.on('will-navigate', (event) => {
     if (!isAppUrl(event.url)) {
@@ -56,9 +45,9 @@ export const createWindow = () => {
 };
 
 export const focusWindow = () => {
-  const [window] = BrowserWindow.getAllWindows();
+  const window = mainWindow;
 
-  if (!window) {
+  if (!window || window.isDestroyed()) {
     return;
   }
 

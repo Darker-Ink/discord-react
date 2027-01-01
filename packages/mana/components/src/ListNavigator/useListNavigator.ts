@@ -20,6 +20,7 @@ import {
   makeListItemId,
   notifyFocusChange,
 } from './utils';
+import { useRenderWindow } from '../Popout/windowDispatch';
 
 export interface UseListNavigatorOptions {
   id: string;
@@ -57,10 +58,8 @@ export interface ListNavigator {
   focusedItemId: () => string | null;
 }
 
-const getItems = (listId: string, containerRef: RefObject<HTMLElement | null>) =>
-  Array.from(
-    (containerRef.current ?? document).querySelectorAll<HTMLElement>(`[${LIST_ITEM_ID_ATTRIBUTE}^="${listId}"]`),
-  );
+const getItems = (listId: string, container: HTMLElement) =>
+  Array.from(container.querySelectorAll<HTMLElement>(`[${LIST_ITEM_ID_ATTRIBUTE}^="${listId}"]`));
 
 // Resolves with the first item fully inside `root`, or the most visible one.
 const findFirstVisibleItem = (root: Element, items: HTMLElement[]) =>
@@ -158,7 +157,9 @@ export const useListNavigator = ({
   }, [defaultFocused, id]);
 
   const enabledRef = useRef(isEnabled);
-  const query = (selector: string) => (containerRef.current ?? document).querySelector<HTMLElement>(selector);
+  const view = useRenderWindow();
+  const getContainer = useCallback(() => containerRef.current ?? view.document.body, [view]);
+  const query = useCallback((selector: string) => getContainer().querySelector<HTMLElement>(selector), [getContainer]);
   const focusSelector = (selector: string) => {
     query(selector)?.focus();
   };
@@ -201,12 +202,12 @@ export const useListNavigator = ({
   const finder = useMemo(
     () =>
       createFocusableElementFinder({
-        getFocusableElements: () => getItems(id, containerRef),
+        getFocusableElements: () => getItems(id, getContainer()),
         getActiveElement: () => containerRef.current?.ownerDocument.activeElement,
         scrollToStart,
         scrollToEnd,
       }),
-    [id, scrollToStart, scrollToEnd],
+    [id, scrollToStart, scrollToEnd, getContainer],
   );
 
   const [hasFocus, setHasFocus] = useState(false);
@@ -242,7 +243,7 @@ export const useListNavigator = ({
           if (await isMostlyVisible(element, item)) return focusItem(selector, getItemIdFromListItemId(focused));
         }
       }
-      const first = await findFirstVisibleItem(element, getItems(id, containerRef));
+      const first = await findFirstVisibleItem(element, getItems(id, getContainer()));
       if (first !== null) setFocusedItem(first);
     };
     const handleScroll = () => {
@@ -258,8 +259,7 @@ export const useListNavigator = ({
       container.removeEventListener('focus', handleFocus);
       container.removeEventListener('scroll', handleScroll);
     };
-    // query reads only the container ref.
-  }, [isEnabled, id, preserveFocusPosition, focusItem, setFocusOnList, focusList, setFocusedItem]);
+  }, [isEnabled, id, preserveFocusPosition, focusItem, setFocusOnList, focusList, setFocusedItem, getContainer, query]);
 
   const findOptions = useMemo(
     () => ({
@@ -272,7 +272,7 @@ export const useListNavigator = ({
       },
     }),
 
-    [useVirtualFocus, wrap],
+    [useVirtualFocus, wrap, query],
   );
 
   const focusNextItem = useCallback(async () => {
@@ -309,7 +309,7 @@ export const useListNavigator = ({
           event.stopPropagation();
           event.preventDefault();
           void scrollToStart().then(() => {
-            const firstId = getItems(id, containerRef)[0]?.getAttribute(LIST_ITEM_ID_ATTRIBUTE);
+            const firstId = getItems(id, getContainer())[0]?.getAttribute(LIST_ITEM_ID_ATTRIBUTE);
             if (firstId != null) setFocusedItem(firstId);
           });
           return;
@@ -317,7 +317,7 @@ export const useListNavigator = ({
           event.stopPropagation();
           event.preventDefault();
           void scrollToEnd().then(() => {
-            const items = getItems(id, containerRef);
+            const items = getItems(id, getContainer());
             const lastId = items[items.length - 1]?.getAttribute(LIST_ITEM_ID_ATTRIBUTE);
             if (lastId != null) setFocusedItem(lastId);
           });
@@ -363,11 +363,11 @@ export const useListNavigator = ({
       orientation,
       setFocus: setFocusedItemId,
       async focusLastVisibleItem() {
-        const last = await findLastVisibleItem(containerRef.current ?? document.body, getItems(id, containerRef));
+        const last = await findLastVisibleItem(getContainer(), getItems(id, getContainer()));
         if (last !== null) setFocusedItem(last);
       },
       async focusFirstVisibleItem() {
-        const first = await findFirstVisibleItem(containerRef.current ?? document.body, getItems(id, containerRef));
+        const first = await findFirstVisibleItem(getContainer(), getItems(id, getContainer()));
         if (first !== null) setFocusedItem(first);
       },
       focusPreviousItem,
@@ -379,6 +379,7 @@ export const useListNavigator = ({
     }),
     [
       id,
+      getContainer,
       handleKeyDown,
       orientation,
       hasFocus,

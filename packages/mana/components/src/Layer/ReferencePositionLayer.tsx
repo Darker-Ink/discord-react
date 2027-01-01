@@ -318,7 +318,7 @@ export class ReferencePositionLayer extends Component<ReferencePositionLayerProp
         });
       case 'window_center':
         return this.getVerticalAlignmentStyle(rect, element, container, {
-          left: Math.max((window.innerWidth - element.offsetWidth) / 2, 0),
+          left: Math.max(((element.ownerDocument.defaultView ?? window).innerWidth - element.offsetWidth) / 2, 0),
         });
       default:
         throw Error(`Unexpected position: ${position}`);

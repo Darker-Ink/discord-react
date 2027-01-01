@@ -56,11 +56,11 @@ export const Video = ({
       if (video == null) return;
       video.removeAttribute('src');
       Array.from(video.children).forEach((child) => {
-        if (child instanceof HTMLSourceElement) {
+        if (child.localName === 'source') {
           child.removeAttribute('src');
           child.removeAttribute('type');
         }
-        if (child instanceof HTMLImageElement) child.removeAttribute('src');
+        if (child.localName === 'img') child.removeAttribute('src');
       });
       try {
         video.load();

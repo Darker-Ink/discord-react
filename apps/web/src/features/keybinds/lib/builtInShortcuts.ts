@@ -1,4 +1,5 @@
 import { isMac } from 'discord-mana';
+import { watchWindows } from '@/features/popout-windows';
 import { toggleSoundboard } from '@/features/soundboard';
 import { client } from '@/shared/lib/client';
 
@@ -26,4 +27,5 @@ const onKeyDown = (event: KeyboardEvent) => {
 };
 
 /** Call it once. The user's own keybinds come first. */
-export const startBuiltInShortcuts = () => window.addEventListener('keydown', onKeyDown);
+export const startBuiltInShortcuts = () =>
+  watchWindows((view, signal) => view.addEventListener('keydown', onKeyDown, { signal }));

@@ -1,6 +1,7 @@
+import { useRenderWindow } from '@discord-mana/components';
 import { useCallback, useEffect, useState } from 'react';
 
-const findQueryStart = (queryLength: number) => {
+const findQueryStart = (document: Document, queryLength: number) => {
   const selection = document.getSelection();
   const caret = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
 
@@ -22,22 +23,23 @@ const findQueryStart = (queryLength: number) => {
  * they don't belong to a place in the text.
  */
 export const useCaretRect = (queryLength: number | null, editorHeight: number) => {
+  const { document } = useRenderWindow();
   const [rect, setRect] = useState<DOMRect | null>(null);
 
   const update = useCallback(() => {
-    const next = queryLength == null ? null : findQueryStart(queryLength);
+    const next = queryLength == null ? null : findQueryStart(document, queryLength);
 
     // A caret that isn't drawn yet has no height.
     if (next?.height !== 0) {
       setRect(next);
     }
-  }, [queryLength]);
+  }, [document, queryLength]);
 
   useEffect(() => {
     document.addEventListener('selectionchange', update);
 
     return () => document.removeEventListener('selectionchange', update);
-  }, [update]);
+  }, [document, update]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- measures what was just drawn.
   useEffect(update, [update, editorHeight]);

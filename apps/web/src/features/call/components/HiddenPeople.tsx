@@ -5,8 +5,15 @@ import styles from './HiddenPeople.module.css';
 
 const LIGHTS = ['startDark', 'startLight', 'endDark', 'endLight', 'middle'];
 
-/** Nobody has a camera on, and the user only wants to see who does. */
-export const HiddenPeople = ({ channelId }: { channelId: string }) => (
+interface HiddenPeopleProps {
+  channelId: string;
+
+  /** Everyone has their own window. */
+  arePoppedOut: boolean;
+}
+
+/** There are people, but nobody to show: nobody has a camera on, and the user only wants to see who does. */
+export const HiddenPeople = ({ channelId, arePoppedOut }: HiddenPeopleProps) => (
   <div className={styles.screen}>
     <div className={styles.lights} aria-hidden>
       {LIGHTS.map((light) => (
@@ -15,14 +22,20 @@ export const HiddenPeople = ({ channelId }: { channelId: string }) => (
     </div>
 
     <div className={styles.content}>
-      <Heading variant="heading-lg/medium">{intl.format(t.STREAM_PARTICIPANTS_HIDDEN_REFRESHED, {})}</Heading>
+      <Heading variant="heading-lg/medium">
+        {arePoppedOut
+          ? intl.string(t.STREAM_ALL_PARTICIPANTS_POPPED_OUT)
+          : intl.format(t.STREAM_PARTICIPANTS_HIDDEN_REFRESHED, {})}
+      </Heading>
 
-      <Button
-        variant="secondary"
-        size="md"
-        text={intl.string(t.STREAM_SHOW_ALL_PARTICIPANTS)}
-        onClick={() => setVideoOnly(channelId, false)}
-      />
+      {!arePoppedOut && (
+        <Button
+          variant="secondary"
+          size="md"
+          text={intl.string(t.STREAM_SHOW_ALL_PARTICIPANTS)}
+          onClick={() => setVideoOnly(channelId, false)}
+        />
+      )}
     </div>
   </div>
 );

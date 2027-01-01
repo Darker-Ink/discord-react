@@ -39,6 +39,7 @@ import {
   type FieldOwnProps,
   type ListScrollerHandle,
   type ReferencePosition,
+  useRenderWindow,
 } from '@discord-mana/components';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, CircleCheckIcon, XSmallIcon } from '@discord-mana/icons';
 import { useMessageI18n } from '../Message/messageI18n';
@@ -697,6 +698,7 @@ export const PopoutSearchableSelect = <T, O extends SearchableSelectOption<T> = 
       [setShown, open],
     ),
   );
+  const view = useRenderWindow();
   const navigator = useListNavigator({
     id: navigatorId,
     defaultFocused: lastSelected != null ? String(lastSelected.value) : undefined,
@@ -716,7 +718,7 @@ export const PopoutSearchableSelect = <T, O extends SearchableSelectOption<T> = 
     wrap: true,
     useVirtualFocus: true,
     setFocus: (selector, itemId) => {
-      const node = document.querySelector<HTMLElement>(selector);
+      const node = view.document.querySelector<HTMLElement>(selector);
       setActiveDescendant(itemId);
       if (node != null) listRef.current?.scrollIntoViewNode({ node });
     },

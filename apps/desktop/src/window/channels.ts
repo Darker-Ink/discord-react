@@ -4,6 +4,8 @@ export const WINDOW_CHANNELS = {
   maximize: 'window:maximize',
   close: 'window:close',
   focus: 'window:focus',
+  allowPopout: 'window:allow-popout',
+  setOnTop: 'window:set-on-top',
   flash: 'window:flash',
   setBadge: 'window:set-badge',
 

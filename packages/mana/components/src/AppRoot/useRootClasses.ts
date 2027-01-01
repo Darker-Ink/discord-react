@@ -1,5 +1,7 @@
-import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { themeClassName, type Theme } from '@discord-mana/tokens';
+import { useWindowFocused } from '../hooks/useWindowFocused';
+import { useRenderWindow } from '../Popout/windowDispatch';
 import { getClientThemeClassName, getClientThemeVariables, type ClientTheme } from '../ClientTheme';
 
 export type UIDensity = 'compact' | 'default' | 'cozy';
@@ -25,23 +27,6 @@ export interface RootClassOptions {
 
 const DEFAULT_FONT_SIZE = 16;
 
-const subscribeToWindowFocus = (onChange: () => void) => {
-  window.addEventListener('focus', onChange);
-  window.addEventListener('blur', onChange);
-  return () => {
-    window.removeEventListener('focus', onChange);
-    window.removeEventListener('blur', onChange);
-  };
-};
-
-// Whether this window has focus. Discord pauses ambient animations (spinners, for one) while it doesn't.
-export const useWindowFocused = () =>
-  useSyncExternalStore(
-    subscribeToWindowFocus,
-    () => document.hasFocus(),
-    () => true,
-  );
-
 // Discord applies these to <html> in its RootElementContextProvider; tokens and component
 // styles key off them (theme, density, motion, input mode, the visual refresh flag).
 export const useRootClasses = (
@@ -60,6 +45,7 @@ export const useRootClasses = (
     desaturateUserColors = false,
   }: RootClassOptions,
 ) => {
+  const { document } = useRenderWindow();
   const variables = useMemo(
     () => ({
       'font-size': `${(fontSize / DEFAULT_FONT_SIZE) * 100}%`,
@@ -74,7 +60,7 @@ export const useRootClasses = (
     return () => {
       for (const name of Object.keys(variables)) style.removeProperty(name);
     };
-  }, [variables]);
+  }, [document, variables]);
   const focused = useWindowFocused();
   const className = [
     themeClassName(theme),
@@ -103,13 +89,13 @@ export const useRootClasses = (
     classList.remove(...appliedRef.current.filter((name) => !classes.includes(name)));
     classList.add(...classes);
     appliedRef.current = classes;
-  }, [className]);
+  }, [className, document]);
   useLayoutEffect(
     () => () => {
       document.documentElement.classList.remove(...appliedRef.current);
       appliedRef.current = [];
     },
-    [],
+    [document],
   );
   return { className, variables, focused };
 };

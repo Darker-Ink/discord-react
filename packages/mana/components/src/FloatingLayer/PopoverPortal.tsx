@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { FloatingPortal, type FloatingPortalProps } from '@floating-ui/react';
+import { useRenderWindow } from '../Popout/windowDispatch';
 
 export const POPOVER_PORTAL_ID = 'popover-portal';
 
@@ -41,10 +42,12 @@ export interface PopoverPortalProps extends Omit<FloatingPortalProps, 'root'> {
   ownerDocument?: Document;
 }
 
-export const PopoverPortal = ({ ownerDocument = document, ...props }: PopoverPortalProps) => {
+export const PopoverPortal = ({ ownerDocument, ...props }: PopoverPortalProps) => {
+  const view = useRenderWindow();
   const context = useContext(PopoverPortalContext);
   if (context?.enabled === true && context.target == null) return null;
-  const root = context?.enabled === true ? context.target : ownerDocument.getElementById(POPOVER_PORTAL_ID);
+  const root =
+    context?.enabled === true ? context.target : (ownerDocument ?? view.document).getElementById(POPOVER_PORTAL_ID);
   return <FloatingPortal {...props} root={root} />;
 };
 

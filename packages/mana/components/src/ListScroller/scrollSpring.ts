@@ -255,9 +255,11 @@ export const getScrollHelpers = (
       const offsetSize = orientation === 'horizontal' ? node.offsetWidth : node.offsetHeight;
       let parent: Node | null = node.offsetParent;
       while (parent != null && parent !== current) {
-        if (parent instanceof HTMLElement) {
-          offset += orientation === 'horizontal' ? parent.offsetLeft : parent.offsetTop;
-          parent = parent.offsetParent;
+        // Not with instanceof: elements in another window have their own classes.
+        if ('offsetParent' in parent) {
+          const element = parent as HTMLElement;
+          offset += orientation === 'horizontal' ? element.offsetLeft : element.offsetTop;
+          parent = element.offsetParent;
         } else parent = parent.parentNode;
       }
       scrollIntoViewRect({ start: offset, end: offset + offsetSize, shouldScrollToStart, padding, animate, callback });

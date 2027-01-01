@@ -115,7 +115,7 @@ export const createMediaViewerHandlers = (
     const src = getAttachmentSrc({ proxyURL: item.proxyUrl, url: item.url });
     handlers.srcToOnClickOverride[src] = (event, overrides) => {
       event.preventDefault();
-      if (event.currentTarget instanceof HTMLElement) event.currentTarget.blur();
+      (event.currentTarget as HTMLElement | null)?.blur?.();
       openMediaViewer?.({
         ...options,
         items: overrides == null ? items : items.map((other) => (other === item ? { ...other, ...overrides } : other)),

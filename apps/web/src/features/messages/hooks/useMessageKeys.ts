@@ -25,7 +25,11 @@ const handleKey = (event: KeyboardEvent, message: Message, abilities: MessageAbi
       return isPlain && abilities.canDelete && (void openDeleteMessage(message, { showShiftTip: false }), true);
 
     case 'c':
-      return isCommand && window.getSelection()?.isCollapsed !== false && (copy(message.content), true);
+      return (
+        isCommand &&
+        event.currentTarget.ownerDocument.getSelection()?.isCollapsed !== false &&
+        (copy(message.content), true)
+      );
 
     case 'e':
       return isPlain && abilities.canEdit && (startEditing(message.channel_id, message.id), true);

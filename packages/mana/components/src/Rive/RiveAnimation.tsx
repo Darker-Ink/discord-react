@@ -23,6 +23,7 @@ import {
 import riveWasmUrl from '@rive-app/canvas/rive.wasm?url';
 import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import { useManaContext } from '../ManaContext';
+import { useWindowFocused } from '../hooks/useWindowFocused';
 import { getRiveCanvas } from './getRiveCanvas';
 import { RiveDataBindingContext, type RiveDataBindingContextValue } from './RiveDataBinding';
 import { Alignment, EventType, Fit, Layout, RuntimeLoader } from './riveRuntime';
@@ -95,21 +96,6 @@ export interface RiveAnimationProps {
 }
 
 const IDLE_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'pointerdown'] as const;
-
-const useWindowFocused = () => {
-  const [focused, setFocused] = useState(() => window.document.hasFocus());
-  useEffect(() => {
-    const onFocus = () => setFocused(true);
-    const onBlur = () => setFocused(false);
-    window.addEventListener('focus', onFocus);
-    window.addEventListener('blur', onBlur);
-    return () => {
-      window.removeEventListener('focus', onFocus);
-      window.removeEventListener('blur', onBlur);
-    };
-  }, []);
-  return focused;
-};
 
 const useUserIdle = (timeout: number) => {
   const [idle, setIdle] = useState(false);

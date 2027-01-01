@@ -1,15 +1,24 @@
-import { Fragment, PureComponent, useCallback, useLayoutEffect, useMemo, useRef, type ReactElement } from 'react';
+import {
+  Fragment,
+  PureComponent,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ReactElement,
+} from 'react';
 import clsx from 'clsx';
-import { ModalTransitionState, type ModalTransitionStateValue } from '../Dialog/ModalContext';
+import { DEFAULT_MODAL_CONTEXT, ModalTransitionState, type ModalTransitionStateValue } from '../Dialog/ModalContext';
 import { AppLayer } from '../Layer/AppLayer';
 import { VerificationLayer } from '../Layer/VerificationLayer';
-import { ComponentActions, windowDispatch } from '../Popout/windowDispatch';
+import { ComponentActions, WindowContext } from '../Popout/windowDispatch';
 import { Backdrop } from './Backdrop';
 import {
   BackdropStyles,
   closeModal,
-  getCurrentModalContext,
   useModalsStore,
+  type ModalContextKey,
   type ModalLayerComponent,
   type ModalRender,
   type ModalStackEntry,
@@ -120,11 +129,15 @@ const withVisibility = (stack: ModalStackEntry[]) => {
   return result;
 };
 
-// Renders the open modals of the current modal context, each in its layer above a backdrop, and
+export interface ModalStackProps {
+  contextKey?: ModalContextKey;
+}
+
+// Renders the open modals of a modal context, each in its layer above a backdrop, and
 // closes the top one on Escape (MODAL_CLOSE) or a backdrop click. Render it once near the app root,
 // inside the layer providers (Discord's client renders it right before the layer containers).
-export const ModalStack = (): ReactElement => {
-  const contextKey = getCurrentModalContext();
+export const ModalStack = ({ contextKey = DEFAULT_MODAL_CONTEXT }: ModalStackProps): ReactElement => {
+  const { windowDispatch } = useContext(WindowContext);
   const stack = useModalsStore((state) => state[contextKey] ?? EMPTY_STACK);
   const modals = useMemo(() => withVisibility(stack), [stack]);
   const topModalRef = useRef<ModalStackEntry | undefined>(undefined);
@@ -143,11 +156,11 @@ export const ModalStack = (): ReactElement => {
     return () => {
       windowDispatch.unsubscribe(ComponentActions.MODAL_CLOSE, onModalClose);
     };
-  }, [hasModals]);
+  }, [hasModals, windowDispatch]);
 
   const onBackdropClick = useCallback(() => {
     if (topModalRef.current?.dismissable !== false) windowDispatch.dispatch(ComponentActions.MODAL_CLOSE);
-  }, []);
+  }, [windowDispatch]);
   const close = useCallback(
     (key: string) => {
       closeModal(key, contextKey);

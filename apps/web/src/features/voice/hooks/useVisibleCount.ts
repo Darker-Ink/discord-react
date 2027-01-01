@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { getView } from '@/shared/lib/getView';
 
 interface ItemSize {
   size: number;
@@ -18,7 +19,7 @@ export const useVisibleCount = ({ size, gap }: ItemSize) => {
     }
 
     const measure = () => setCount(Math.floor((element.offsetWidth + gap) / (size + gap)));
-    const observer = new ResizeObserver(measure);
+    const observer = new (getView(element).ResizeObserver)(measure);
 
     measure();
     observer.observe(element);

@@ -26,6 +26,7 @@ import {
 } from '../ListNavigator';
 import { useManaContext } from '../ManaContext';
 import marqueeStyles from '../MarqueeText/MarqueeText.module.css';
+import { useRenderWindow } from '../Popout/windowDispatch';
 import { Spinner, SpinnerTypes } from '../Spinner';
 import { Text } from '../Text';
 import { tokens } from '../tokens';
@@ -223,6 +224,7 @@ export const Listbox = <T extends ListboxOption = ListboxOption>({
 }: ListboxProps<T>) => {
   const generatedId = useId();
   const listboxId = id ?? generatedId;
+  const view = useRenderWindow();
   const listRef = useRef<ListScrollerHandle>(null);
   const indexedItems = useMemo(() => items.map((item, index) => ({ ...item, index })), [items]);
   const [uncontrolledSelection, setUncontrolledSelection] = useState<T[]>(defaultSelectedItems ?? []);
@@ -256,9 +258,9 @@ export const Listbox = <T extends ListboxOption = ListboxOption>({
   useEffect(() => {
     if (typeaheadIndex != null && typeahead && tabIndex !== -1) {
       const selector = getListItemSelector(makeListItemId(listboxId, getListboxOptionId(listboxId, typeaheadIndex)));
-      document.querySelector<HTMLElement>(selector)?.focus();
+      view.document.querySelector<HTMLElement>(selector)?.focus();
     }
-  }, [typeaheadIndex, indexedItems, typeahead, listboxId, tabIndex]);
+  }, [typeaheadIndex, indexedItems, typeahead, listboxId, tabIndex, view]);
 
   const rowHeight = useCallback(
     (section: number, row: number) =>

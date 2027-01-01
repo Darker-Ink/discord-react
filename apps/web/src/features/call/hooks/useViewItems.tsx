@@ -1,6 +1,10 @@
+import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { MenuCheckboxItem, MenuItem } from 'discord-mana';
+import { MenuCheckboxItem, MenuItem, WindowLaunchIcon } from 'discord-mana';
 import { setToastsMuted, setVideoOnly, useAreToastsMuted, useIsVideoOnly } from '@/features/call/lib/callScreens';
+import { usePoppedOutIds } from '@/features/call/lib/callWindows';
+import { openTilePopout } from '@/features/call/lib/openPopouts';
+import type { TileParticipant } from '@/features/call/lib/types';
 import { callModals } from '@/features/call/modals';
 import { calls } from '@discord/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -8,7 +12,9 @@ import { client } from '@/shared/lib/client';
 import { useCall } from './useCall';
 
 /** What the user sees of a call, for menus. They read their children, so these can't be components. */
-export const useViewItems = (channelId: string) => {
+export const useViewItems = (channel: Channel) => {
+  const { id: channelId } = channel;
+  const poppedOutIds = usePoppedOutIds(channelId);
   const { participants, focusedId } = useCall(channelId);
   const ownId = useClientStore('ownVoice', ({ userId }) => userId) ?? '';
   const isVideoOnly = useIsVideoOnly(channelId);
@@ -25,6 +31,25 @@ export const useViewItems = (channelId: string) => {
   const getFirstId = () => (participants.find(({ kind }) => kind === 'stream') ?? participants[0])?.id ?? null;
 
   return {
+    /** Nothing for who has their own window already. */
+    getPopOutItem: (participant: TileParticipant) => {
+      const { id, kind, hasVideo } = participant;
+
+      const label =
+        kind === 'stream' ? t.CALL_TILE_POPOUT_STREAM : hasVideo ? t.CALL_TILE_POPOUT_VIDEO : t.CALL_TILE_POPOUT_USER;
+
+      return (
+        !poppedOutIds.has(id) && (
+          <MenuItem
+            id="call-tile-popout"
+            label={intl.string(label)}
+            leadingAccessory={{ type: 'icon', icon: WindowLaunchIcon }}
+            action={() => openTilePopout(channel, participant)}
+          />
+        )
+      );
+    },
+
     grid: (
       <MenuCheckboxItem
         id="call-grid-view"

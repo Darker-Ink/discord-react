@@ -35,6 +35,7 @@ import {
 import clsx from 'clsx';
 import { floatingLayerParents, ParentLayerContext } from '../Layer/parentLayer';
 import { FLOATING_LAYER_ATTRIBUTE } from './constants';
+import { useRenderWindow } from '../Popout/windowDispatch';
 import { PopoverPortal } from './PopoverPortal';
 import styles from './FloatingLayer.module.css';
 
@@ -101,7 +102,7 @@ const FloatingLayerInner = ({
   returnFocusElement,
   dismissOnEscapeKey = true,
   escapeKeyBubbles = false,
-  ownerDocument = document,
+  ownerDocument: ownDocument,
   open,
   onOpenChange,
   id,
@@ -126,6 +127,8 @@ const FloatingLayerInner = ({
   hoverDelay = 100,
   autoUpdate: shouldAutoUpdate = false,
 }: FloatingLayerProps) => {
+  const view = useRenderWindow();
+  const ownerDocument = ownDocument ?? view.document;
   const returnFocusRef = useRef<HTMLElement | null>(returnFocusElement ?? null);
   useLayoutEffect(() => {
     returnFocusRef.current = returnFocusElement ?? null;

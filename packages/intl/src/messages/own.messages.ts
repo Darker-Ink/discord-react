@@ -9,6 +9,7 @@ export default defineMessages({
   RESIZE_SIDEBAR: 'Resize Sidebar',
 
   // Discord's own, which the translations don't have.
+  CALL_TILE_POPOUT_STREAM_TITLE: "{username}'s Stream",
   CALL_UNAVAILABLE: 'Call Unavailable',
   CALL_CHAT_HIDE: 'Hide Chat',
   CALL_CHAT_CHANNEL: 'Voice Chat Text Channel',

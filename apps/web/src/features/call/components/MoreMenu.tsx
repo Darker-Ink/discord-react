@@ -19,7 +19,7 @@ interface MoreMenuProps {
 export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
   const { id, guild_id: guildId } = channel;
   const canInvite = useCanInviteToVoice(channel);
-  const view = useViewItems(id);
+  const view = useViewItems(channel);
   const region = useRegionItem(channel);
   const isStage = channel.type === ChannelType.GuildStageVoice;
   const canModerate = usePermissions(id).can(STAGE_MODERATOR_PERMISSIONS);

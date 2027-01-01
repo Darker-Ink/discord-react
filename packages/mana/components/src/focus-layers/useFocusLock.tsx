@@ -100,13 +100,15 @@ export function useFocusLock(
     // Move focus into the container if it is not already, or if an element
     // inside of the container will automatically receive focus, it won't be moved.
     const container = containerRef.current;
+    // Not always the document that the script runs in.
+    const activeElement = container?.ownerDocument.activeElement;
     if (
       container != null &&
-      document.activeElement != null &&
-      !container.contains(document.activeElement) &&
+      activeElement != null &&
+      !container.contains(activeElement) &&
       container.querySelector("[autofocus]") == null
     ) {
-      wrapFocus(container, document.activeElement, true);
+      wrapFocus(container, activeElement, true);
     }
 
     function handleFocusIn(event: FocusEvent) {
@@ -115,7 +117,7 @@ export function useFocusLock(
       const root = containerRef.current;
       if (root == null) return;
 
-      const newFocusElement = (event.target as Element | null) || document.body;
+      const newFocusElement = (event.target as Element | null) || root.ownerDocument.body;
       if (root.contains(newFocusElement)) return;
 
       event.preventDefault();
@@ -133,12 +135,12 @@ export function useFocusLock(
       if (!root.ownerDocument.hasFocus()) return;
 
       // Nothing got it, like when a button that has it is disabled.
-      if (event.relatedTarget == null || event.relatedTarget === document.body) {
+      if (event.relatedTarget == null || event.relatedTarget === root.ownerDocument.body) {
         event.preventDefault();
         root.focus();
       }
 
-      const oldFocusElement = (event.target as Element | null) || document.body;
+      const oldFocusElement = (event.target as Element | null) || root.ownerDocument.body;
       if (root.contains(oldFocusElement)) return;
 
       wrapFocus(root, oldFocusElement);

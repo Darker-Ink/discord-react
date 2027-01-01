@@ -1,7 +1,7 @@
 import type { CallStream, CallUser, Channel } from '@discord/core';
 import clsx from 'clsx';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { CallView, useCall, useIsFullScreen, useIsInCall } from '@/features/call';
+import { CallView, useCall, useIsInCall } from '@/features/call';
 import { useCallState } from '@/features/direct-calls/hooks/useCallState';
 import {
   getMaxCallHeight,
@@ -11,6 +11,7 @@ import {
   useIsChatHidden,
 } from '@/features/direct-calls/lib/callArea';
 import { useWindowHeight } from '@/shared/hooks/useWindowSize';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 import { CallResizer } from './CallResizer';
 import { ChatToggle } from './ChatToggle';
 import styles from './DirectCall.module.css';
@@ -31,7 +32,7 @@ export const DirectCall = ({ channel, renderHeader }: DirectCallProps) => {
   const height = useCallHeight();
   const windowHeight = useWindowHeight();
   const isInCall = useIsInCall(id);
-  const isFullScreen = useIsFullScreen();
+  const { isFullScreen } = useFullScreen();
   const isChatHidden = useIsChatHidden(id);
   const { isIncoming } = useCallState(id);
   const { participants } = useCall(id);

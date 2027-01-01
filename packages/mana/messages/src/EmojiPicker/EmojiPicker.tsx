@@ -14,7 +14,7 @@ import {
   type UIEvent,
 } from 'react';
 import clsx from 'clsx';
-import { Button, FloatingLayer, PopoutDialog, Text } from '@discord-mana/components';
+import { Button, FloatingLayer, PopoutDialog, Text, useRenderWindow } from '@discord-mana/components';
 import { EMOJI_SPRITE_SRC } from '../Emoji/Emoji';
 import { getEmojiWithSkinTone } from '../Emoji/unicodeEmoji';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
@@ -167,18 +167,19 @@ const useGridWidth = (
   useLayoutEffect(() => {
     measure();
   }, [containerWidth, measure]);
+  const view = useRenderWindow();
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout> | undefined;
     const handleResize = () => {
       clearTimeout(timeout);
       timeout = setTimeout(measure, 250);
     };
-    window.addEventListener('resize', handleResize);
+    view.addEventListener('resize', handleResize);
     return () => {
       clearTimeout(timeout);
-      window.removeEventListener('resize', handleResize);
+      view.removeEventListener('resize', handleResize);
     };
-  }, [measure]);
+  }, [measure, view]);
   return width;
 };
 
@@ -527,13 +528,14 @@ const EmojiPickerContent = ({
     useVirtualFocus: true,
   });
   const gridContainerProps = useMemo(() => getContainerProps(), [getContainerProps]);
+  const view = useRenderWindow();
   useEffect(() => {
     const handleMouseMove = () => {
       isUsingKeyboardNavigation.current = false;
     };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+    view.addEventListener('mousemove', handleMouseMove);
+    return () => view.removeEventListener('mousemove', handleMouseMove);
+  }, [view]);
   useEffect(
     () =>
       store.subscribe(
@@ -569,9 +571,9 @@ const EmojiPickerContent = ({
     const focusSearch = () => searchBarRef.current?.focus();
     // The menu gives the focus back to the emoji a frame after it closes.
     if (hasUsedMenuRef.current) requestAnimationFrame(focusSearch);
-    else if (!gridWrapperRef.current?.contains(document.activeElement)) focusSearch();
+    else if (!gridWrapperRef.current?.contains(view.document.activeElement)) focusSearch();
     hasUsedMenuRef.current = false;
-  }, [favorites]);
+  }, [favorites, view]);
   // The mouse reports the emoji under it a frame later, when it may be gone.
   useLayoutEffect(() => {
     const leaveMissingEmoji = () => {

@@ -3,18 +3,25 @@ import { PopoverPortalTarget } from '../FloatingLayer';
 import { AppLayerContainer, AppLayerProvider } from '../Layer/AppLayer';
 import { VerificationLayerContainer, VerificationLayerProvider } from '../Layer/VerificationLayer';
 import { ModalStack } from './ModalStack';
+import type { ModalContextKey } from './modalStore';
 
 const CONTENTS = { display: 'contents' } as const;
+
+export interface ModalLayerRootProps {
+  // Whose modals show here, or null for none.
+  contextKey?: ModalContextKey | null;
+  children?: ReactNode;
+}
 
 // Everything modals and popouts need around an app, arranged like Discord's client root: the App and
 // Verification layer providers, the modal stack after the app's content, and then the containers
 // overlays portal into (#popover-portal, the App layer and the Verification layer) inside two
 // `display: contents` wrappers.
-export const ModalLayerRoot = ({ children }: { children?: ReactNode }) => (
+export const ModalLayerRoot = ({ contextKey, children }: ModalLayerRootProps) => (
   <AppLayerProvider>
     <VerificationLayerProvider>
       {children}
-      <ModalStack />
+      {contextKey !== null && <ModalStack contextKey={contextKey} />}
       <div style={CONTENTS}>
         <div style={CONTENTS}>
           <PopoverPortalTarget />

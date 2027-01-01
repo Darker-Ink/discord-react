@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+import { createContext, useContext } from 'react';
 
 export const ComponentActions = {
   POPOUT_CLOSE: 'POPOUT_CLOSE',
@@ -43,8 +43,6 @@ export class ComponentDispatcher {
   }
 }
 
-export const windowDispatch = new ComponentDispatcher();
-
 // Discord's client handles Escape with a global keybind that asks, in order, the media viewer, the
 // popouts opened last (including ones inside a modal), the modal stack and then popouts that were
 // open below the modals to close. Without the client, the dispatcher does it itself.
@@ -57,17 +55,21 @@ const ESCAPE_ACTIONS = [
 
 // Like the client's key binding library, which listens on the window (bubble phase) and doesn't care
 // whether the event's default was prevented.
-if (typeof window !== 'undefined') {
-  window.addEventListener('keydown', (event) => {
+export const createWindowDispatch = (view?: Window) => {
+  const dispatcher = new ComponentDispatcher();
+  view?.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    const action = ESCAPE_ACTIONS.find((name) => windowDispatch.hasSubscribers(name));
+    const action = ESCAPE_ACTIONS.find((name) => dispatcher.hasSubscribers(name));
     if (action == null) return;
-    windowDispatch.dispatch(action, event);
+    dispatcher.dispatch(action, event);
     // Like a keybind handler returning false.
     event.preventDefault();
     event.stopPropagation();
   });
-}
+  return dispatcher;
+};
+
+export const windowDispatch = createWindowDispatch(typeof window !== 'undefined' ? window : undefined);
 
 export interface WindowContextValue {
   renderWindow: Window;
@@ -81,3 +83,6 @@ export const WindowContext = createContext<WindowContextValue>({
 });
 
 WindowContext.displayName = 'WindowContext';
+
+// The window that a component is shown in, which isn't always the one its code runs in.
+export const useRenderWindow = () => useContext(WindowContext).renderWindow;

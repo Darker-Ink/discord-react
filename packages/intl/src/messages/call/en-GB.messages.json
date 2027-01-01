@@ -6,6 +6,8 @@
   "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Unchecking ‘Show My Screen Share’ doesn’t end your stream, it just hides it from your own personal view. Others in this voice channel will still see your stream. If that’s what you wanted, confirm below.",
   "HIDE_SELF_VIDEO_CONFIRMATION_BODY": "Unchecking ‘Show My Own Camera’ doesn’t end your video, it just hides it from your own personal view. Others in this voice channel will still see your camera. If that’s what you wanted, confirm below.",
   "OPEN_IN_THEATER": "Open in Theatre",
+  "POPOUT_REMOVE_FROM_TOP": "Remove from Top",
+  "POPOUT_STAY_ON_TOP": "Stay on Top",
   "SPECTATORS": "Spectators – {numViewers}",
   "STREAM_CAPTURE_PAUSED_DETAILS": "Switch to your application to resume.",
   "STREAM_CAPTURE_PAUSED_DETAILS_VIEWER": "{username} has minimised their application... sit tight!"

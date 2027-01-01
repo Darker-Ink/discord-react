@@ -5,7 +5,15 @@ import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import { tokens, useToken } from '../tokens';
 import { createStore, useStore } from './createStore';
 import { Toast } from './Toast';
-import { DEFAULT_TOAST_SURFACE, popToast, toastStore, useToastStore, type ToastEntry } from './toastStore';
+import {
+  DEFAULT_TOAST_SURFACE,
+  popToast,
+  TOAST_SURFACES,
+  toastStore,
+  useToastStore,
+  type ToastAppContext,
+  type ToastEntry,
+} from './toastStore';
 import { useToastTopOffset } from './toastTopOffset';
 import styles from './ToastContainer.module.css';
 
@@ -126,15 +134,6 @@ export const ToastContainer = ({ surface = DEFAULT_TOAST_SURFACE, offset }: Toas
 
 ToastContainer.displayName = 'ToastContainer';
 
-export type ToastAppContext = 'APP' | 'OVERLAY' | 'POPOUT' | 'CALL_TILE_POPOUT';
-
-const SURFACES: Record<ToastAppContext, string> = {
-  APP: 'app',
-  OVERLAY: 'overlay',
-  POPOUT: 'popout',
-  CALL_TILE_POPOUT: 'call-tile-popout',
-};
-
 export interface AppToastContainerProps {
   appContext: ToastAppContext;
 }
@@ -142,7 +141,7 @@ export interface AppToastContainerProps {
 // The toast container an app window renders: in the main app, toasts sit below the title bar (or
 // whatever registered a lower top edge) and above the bottom 132px.
 export const AppToastContainer = ({ appContext }: AppToastContainerProps) => {
-  const surface = SURFACES[appContext];
+  const surface = TOAST_SURFACES[appContext];
   const topOffset = useToastTopOffset(surface);
   const offset = useMemo(() => {
     if (appContext === 'APP') return { top: topOffset ?? 'var(--custom-app-top-bar-height)', bottom: 132 };

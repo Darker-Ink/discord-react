@@ -22,7 +22,7 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
   const voice = useVoiceItems(user, guildId, channel.id);
   const relationship = useRelationshipItems(user);
   const moderation = useModerationItems(user, guildId ?? '');
-  const view = useViewItems(channel.id);
+  const view = useViewItems(channel);
   const copyId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
 
   return (

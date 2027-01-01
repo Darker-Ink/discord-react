@@ -24,7 +24,7 @@ export const TileMenu = ({ participant, channel, isMinimal, hold, onClose, onHid
   const { userId } = participant;
   const user = useUser(userId);
   const isSelf = useCurrentUser()?.id === userId;
-  const view = useViewItems(channel.id);
+  const view = useViewItems(channel);
   const handleHide = useEffectEvent(onHide);
 
   useEffect(() => {
@@ -53,6 +53,7 @@ export const TileMenu = ({ participant, channel, isMinimal, hold, onClose, onHid
         focus: view.getFocusItem(userId),
         view: (
           <>
+            {view.getPopOutItem(participant)}
             {view.withoutVideo}
             {isSelf && view.ownCamera}
           </>

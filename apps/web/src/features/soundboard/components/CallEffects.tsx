@@ -1,4 +1,4 @@
-import { Emoji } from 'discord-mana';
+import { Emoji, useRenderWindow } from 'discord-mana';
 import { useEffect, useState } from 'react';
 import { client } from '@/shared/lib/client';
 import styles from './CallEffects.module.css';
@@ -18,12 +18,13 @@ let lastKey = 0;
 
 /** The emojis that people in a call send, and those of the sounds that they play. They fly up over it. */
 export const CallEffects = ({ channelId }: { channelId: string }) => {
+  const { document: page } = useRenderWindow();
   const [emojis, setEmojis] = useState<FlyingEmoji[]>([]);
 
   useEffect(
     () =>
       client.subscribe('VOICE_CHANNEL_EFFECT_SEND', ({ channel_id: id, emoji }) => {
-        const isMoving = document.documentElement.classList.contains('full-motion');
+        const isMoving = page.documentElement.classList.contains('full-motion');
 
         if (id === channelId && emoji && isMoving) {
           lastKey += 1;
@@ -32,7 +33,7 @@ export const CallEffects = ({ channelId }: { channelId: string }) => {
           setEmojis((others) => [...others, { ...emoji, key: lastKey, path }]);
         }
       }),
-    [channelId],
+    [channelId, page],
   );
 
   return (

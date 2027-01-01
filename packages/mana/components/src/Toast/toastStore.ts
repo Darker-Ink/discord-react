@@ -1,10 +1,12 @@
+import { getCurrentAppContext } from '../AppRoot/openWindows';
 import { createStore, useStore } from './createStore';
 import type { ToastProps } from './Toast';
 
 export type ToastPosition = 'top' | 'bottom';
 
 export interface ToastOptions extends ToastProps {
-  // Which container shows the toast; each surface (app, overlay, popout window…) has its own queue.
+  // Which container shows the toast; each surface (app, overlay, popout window…) has its own queue. The one of the
+  // window the user is in unless given.
   surface?: string;
   position?: ToastPosition;
   // How long the toast stays up, at least the user's minimum toast duration. Defaults to 3 seconds.
@@ -25,6 +27,15 @@ interface ToastState {
 
 export const DEFAULT_TOAST_SURFACE = 'app';
 
+export type ToastAppContext = 'APP' | 'OVERLAY' | 'POPOUT' | 'CALL_TILE_POPOUT';
+
+export const TOAST_SURFACES: Record<ToastAppContext, string> = {
+  APP: DEFAULT_TOAST_SURFACE,
+  OVERLAY: 'overlay',
+  POPOUT: 'popout',
+  CALL_TILE_POPOUT: 'call-tile-popout',
+};
+
 let nextKey = 1;
 
 export const toastStore = createStore<ToastState>({ currentToastMap: new Map(), queuedToastsMap: new Map() });
@@ -33,7 +44,7 @@ export const useToastStore = <Selected>(selector: (state: ToastState) => Selecte
 
 // Shows a toast now, or after the toasts already queued on its surface.
 export const showToast = (toast: ToastOptions) => {
-  const surface = toast.surface ?? DEFAULT_TOAST_SURFACE;
+  const surface = toast.surface ?? TOAST_SURFACES[getCurrentAppContext()];
   const entry: ToastEntry = { toast, key: nextKey++ };
   toastStore.setState((state) => {
     const current = state.currentToastMap.get(surface);

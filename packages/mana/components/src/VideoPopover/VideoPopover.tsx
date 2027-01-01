@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type Ref, type RefObject } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, type Ref, type RefObject } from 'react';
 import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import type { BadgeProps, BadgeType } from '../Badge';
 import type { ButtonProps } from '../Button';
@@ -18,8 +18,8 @@ import {
   type PopoverPosition,
   type PopoverTextLink,
 } from '../Popover';
+import { useWindowFocused } from '../hooks/useWindowFocused';
 import styles from './VideoPopover.module.css';
-
 
 const VideoPopoverCloseButton = ({
   onClick,
@@ -44,24 +44,6 @@ const VideoPopoverCloseButton = ({
 };
 
 VideoPopoverCloseButton.displayName = 'VideoPopoverCloseButton';
-
-const useWindowFocused = () => {
-  const [focused, setFocused] = useState(true);
-  useEffect(() => {
-    const onFocus = () => setFocused(true);
-    const onBlur = () => setFocused(false);
-    // The window may already have lost focus before the listeners were attached.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFocused(window.document.hasFocus());
-    window.addEventListener('focus', onFocus);
-    window.addEventListener('blur', onBlur);
-    return () => {
-      window.removeEventListener('focus', onFocus);
-      window.removeEventListener('blur', onBlur);
-    };
-  }, []);
-  return focused;
-};
 
 interface PreviewVideoProps {
   ref: Ref<HTMLVideoElement>;
@@ -204,7 +186,12 @@ export const VideoPopover = ({
       )}
       {!disableMediaViewer && (
         <div className={styles.playButton}>
-          <PlayPauseButton playing={false} size="sm" aria-label={i18n.VIDEO_ENLARGE_AND_PLAY} onClick={handleWatchVideo} />
+          <PlayPauseButton
+            playing={false}
+            size="sm"
+            aria-label={i18n.VIDEO_ENLARGE_AND_PLAY}
+            onClick={handleWatchVideo}
+          />
         </div>
       )}
     </>

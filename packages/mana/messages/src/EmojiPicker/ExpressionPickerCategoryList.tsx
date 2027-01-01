@@ -17,6 +17,7 @@ import {
   getListItemSelector,
   makeListItemId,
   useListNavigator,
+  useRenderWindow,
 } from '@discord-mana/components';
 import { ExpressionPickerList, type ExpressionPickerListHandle } from './ExpressionPickerList';
 import type { ExpressionPickerStore } from './emojiPickerStore';
@@ -33,13 +34,14 @@ export const createCategoryItemIds = (prefix: string) => ({
   },
 });
 
-const focusedIndex = (parseIndex: (itemId: string | null) => number | null) => {
+const focusedIndex = (document: Document, parseIndex: (itemId: string | null) => number | null) => {
   const listItemId = document.activeElement?.getAttribute('data-list-item-id');
   return listItemId == null ? null : parseIndex(getItemIdFromListItemId(listItemId));
 };
 
 // Focuses an item once the list has rendered it (it may be scrolled out of the virtualized list).
 const focusWhenRendered = (
+  document: Document,
   navId: string,
   itemId: string,
   version: { current: number },
@@ -50,7 +52,8 @@ const focusWhenRendered = (
   if (current !== version.current) return;
   const element = document.querySelector<HTMLElement>(getListItemSelector(makeListItemId(navId, itemId)));
   if (element != null) element.focus();
-  else if (attempts > 0) requestAnimationFrame(() => focusWhenRendered(navId, itemId, version, attempts - 1, current));
+  else if (attempts > 0)
+    requestAnimationFrame(() => focusWhenRendered(document, navId, itemId, version, attempts - 1, current));
 };
 
 export interface ExpressionPickerCategoryListProps<T> {
@@ -107,6 +110,7 @@ export const ExpressionPickerCategoryList = <T,>({
   const listId = navId ?? 'expression-picker-categories-disabled';
   const lastIndexRef = useRef<number | null>(null);
   const versionRef = useRef(0);
+  const { document } = useRenderWindow();
   useEffect(
     () => () => {
       versionRef.current += 1;
@@ -124,7 +128,7 @@ export const ExpressionPickerCategoryList = <T,>({
     (selector: string, itemId: string) => {
       const index = parseIndex(itemId);
       if (index != null) {
-        const previous = focusedIndex(parseIndex) ?? lastIndexRef.current;
+        const previous = focusedIndex(document, parseIndex) ?? lastIndexRef.current;
         scrollIntoView(index, previous == null || index >= previous);
         lastIndexRef.current = index;
       } else lastIndexRef.current = null;
@@ -134,17 +138,17 @@ export const ExpressionPickerCategoryList = <T,>({
         element.focus();
         return;
       }
-      if (index != null) focusWhenRendered(listId, itemIdForIndex(index), versionRef);
+      if (index != null) focusWhenRendered(document, listId, itemIdForIndex(index), versionRef);
     },
-    [itemIdForIndex, listId, parseIndex, scrollIntoView],
+    [document, itemIdForIndex, listId, parseIndex, scrollIntoView],
   );
   const focusIndex = useCallback(
     (index: number, forward: boolean) => {
       scrollIntoView(index, forward);
       lastIndexRef.current = index;
-      focusWhenRendered(listId, itemIdForIndex(index), versionRef);
+      focusWhenRendered(document, listId, itemIdForIndex(index), versionRef);
     },
-    [itemIdForIndex, listId, scrollIntoView],
+    [document, itemIdForIndex, listId, scrollIntoView],
   );
   const scrollToStart = useCallback(
     () =>
@@ -170,11 +174,11 @@ export const ExpressionPickerCategoryList = <T,>({
     scrollToStart,
     scrollToEnd,
     onNavigateNextAtEnd: () => {
-      const index = focusedIndex(parseIndex) ?? lastIndexRef.current;
+      const index = focusedIndex(document, parseIndex) ?? lastIndexRef.current;
       if (index != null && index < rowCount - 1) focusIndex(index + 1, true);
     },
     onNavigatePreviousAtStart: () => {
-      const index = focusedIndex(parseIndex) ?? lastIndexRef.current;
+      const index = focusedIndex(document, parseIndex) ?? lastIndexRef.current;
       if (index != null && index > 0) focusIndex(index - 1, false);
     },
   });
@@ -193,7 +197,7 @@ export const ExpressionPickerCategoryList = <T,>({
       cancelAnimationFrame(outer);
       cancelAnimationFrame(inner);
     };
-  }, [activeIndex, categoryListRef, navigable, itemIdForIndex, navigatorSetFocus, rowCount]);
+  }, [activeIndex, categoryListRef, navigable, itemIdForIndex, navigatorSetFocus, rowCount, document]);
   useScrollActiveCategoryIntoView(activeIndex, categoryListRef, getScrollOffsetForIndex);
 
   const selectCategory = useCallback(

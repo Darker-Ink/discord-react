@@ -4,14 +4,16 @@ import { useEffect, type ReactNode } from 'react';
 import { useCall } from '@/features/call/hooks/useCall';
 import { useIdle } from '@/features/call/hooks/useIdle';
 import { useIsInCall } from '@/features/call/hooks/useIsInCall';
+import { useCallShown } from '@/features/call/hooks/useCallShown';
+import { useIsElsewhere } from '@/features/call/hooks/useIsElsewhere';
 import { useTileMenu } from '@/features/call/hooks/useTileMenu';
 import { useIsVideoOnly } from '@/features/call/lib/callScreens';
+import { usePoppedOutIds } from '@/features/call/lib/callWindows';
 import { getCallRoom } from '@/features/call/lib/callWidth';
 import { clickTile } from '@/features/call/lib/clickTile';
-import { leaveFullScreen } from '@/features/call/lib/fullScreen';
 import type { ClickTile, TileParticipant } from '@/features/call/lib/types';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
-import { client } from '@/shared/lib/client';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 import { CallControls } from './CallControls';
 import { CallFrame } from './CallFrame';
 import { CallGrid } from './CallGrid';
@@ -21,6 +23,8 @@ import { CallVolumeButton } from './CallVolumeButton';
 import { FocusedCall } from './FocusedCall';
 import { FullScreenButton } from './FullScreenButton';
 import { HiddenPeople } from './HiddenPeople';
+import { PopoutButtons } from './PopoutButtons';
+import { PoppedOutMessage } from './PoppedOutMessage';
 
 interface CallViewProps {
   channel: Channel;
@@ -58,25 +62,29 @@ export const CallView = ({
   const call = useCall(channel.id);
   const isInCall = useIsInCall(channel.id);
   const isVideoOnly = useIsVideoOnly(channel.id);
+  const isPoppedOut = useIsElsewhere(channel.id);
   const ownUserId = useCurrentUser()?.id;
   const idle = useIdle();
+  const { leaveFullScreen } = useFullScreen();
   const { openTileMenu, tileMenu } = useTileMenu(channel, idle.hold);
   const { hasInvite, hasMoreButtons } = getCallRoom(width);
 
   const people = call.participants.filter((participant) => participant.kind !== 'activity');
-  const shown = isVideoOnly ? people.filter(({ hasVideo }) => hasVideo) : people;
+  const poppedOutIds = usePoppedOutIds(channel.id);
+  const remaining = people.filter(({ id }) => !poppedOutIds.has(id));
+  const shown = isVideoOnly ? remaining.filter(({ hasVideo }) => hasVideo) : remaining;
   const focused = (isInCall && people.find(({ id }) => id === call.focusedId)) || null;
   const onClick: ClickTile = (participant, event) => clickTile(channel, participant, event);
 
-  useEffect(() => leaveFullScreen, []);
+  useEffect(() => leaveFullScreen, [leaveFullScreen]);
 
-  useEffect(() => {
-    client.voice.setCallShown(channel.id, true);
-
-    return () => client.voice.setCallShown(channel.id, false);
-  }, [channel.id]);
+  useCallShown(channel.id, !isPoppedOut);
 
   const renderPeople = () => {
+    if (isPoppedOut) {
+      return <PoppedOutMessage width={width ?? 0} />;
+    }
+
     if (focused) {
       return (
         <FocusedCall
@@ -91,7 +99,7 @@ export const CallView = ({
     }
 
     return shown.length === 0 && people.length > 0 ? (
-      <HiddenPeople channelId={channel.id} />
+      <HiddenPeople channelId={channel.id} arePoppedOut={!isVideoOnly} />
     ) : (
       <CallGrid
         channel={channel}
@@ -126,7 +134,8 @@ export const CallView = ({
               isInCall && (
                 <>
                   {focused && focused.userId !== ownUserId && <CallVolumeButton participant={focused} />}
-                  <FullScreenButton />
+                  <PopoutButtons channel={channel} />
+                  {!isPoppedOut && <FullScreenButton />}
                 </>
               )
             }

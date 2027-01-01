@@ -77,8 +77,10 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
 
   const onContextMenu = (event: MouseEvent<HTMLLIElement>) => {
     // Clicks in popouts that were opened from the message arrive here too.
-    if (event.target instanceof Element && event.currentTarget.contains(event.target) && !isEditing) {
-      setMenuTarget(getMenuTarget(event.target));
+    const target = event.target as Element;
+
+    if (event.currentTarget.contains(target) && !isEditing) {
+      setMenuTarget(getMenuTarget(target));
       openContextMenu(event);
     }
   };

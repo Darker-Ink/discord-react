@@ -1,10 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import { FullscreenEnterIcon, FullscreenExitIcon } from 'discord-mana';
-import { toggleFullScreen, useIsFullScreen } from '@/features/call/lib/fullScreen';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 import { CallButton } from './CallButton';
 
 export const FullScreenButton = () => {
-  const isFullScreen = useIsFullScreen();
+  const { isFullScreen, toggleFullScreen } = useFullScreen();
 
   return (
     <CallButton

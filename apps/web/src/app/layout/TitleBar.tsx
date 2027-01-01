@@ -3,7 +3,7 @@ import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useRoute } from 'wouter';
 import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
 import { HistoryButtons } from '@/app/window/HistoryButtons';
-import { WindowButtons } from '@/app/window/WindowButtons';
+import { WindowButtons } from '@/shared/components/WindowButtons';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuild } from '@/shared/hooks/useEntities';
 import styles from './TitleBar.module.css';

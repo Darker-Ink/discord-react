@@ -28,6 +28,7 @@ import {
   Text,
   useListNavigator,
   type AdvancedScrollerHandle,
+  useRenderWindow,
 } from '@discord-mana/components';
 import {
   AnnouncementsIcon,
@@ -471,6 +472,7 @@ export const Autocomplete = ({
   barsHeight = 0,
   onPopupChange,
 }: AutocompleteProps) => {
+  const view = useRenderWindow();
   const { resolvers, guildId, applicationCommands } = useEditorContext();
   const store = applicationCommands?.store ?? null;
   const storeVersion = useSyncExternalStore((store ?? NO_STORE).subscribe, (store ?? NO_STORE).getVersion);
@@ -1042,12 +1044,12 @@ export const Autocomplete = ({
   if (!visible || !positioned || query == null || rows == null) return null;
   // Attached to the input, the list takes what's left of the window above it (at most 490px).
   const inputHeight = Math.min(
-    0.5 * window.innerHeight,
+    0.5 * view.innerHeight,
     // eslint-disable-next-line react-hooks/refs -- measured as it renders, like the client; the list re-renders as the input grows.
     Math.max(editorHeight, editorScrollerRef?.current?.clientHeight ?? 0),
   );
   const maxListHeight = caretRect == null ? MAX_HEIGHT : type.autocomplete?.small ? SMALL_LAYER_HEIGHT : LAYER_HEIGHT;
-  const maxHeight = Math.min(window.innerHeight - 120 - inputHeight - barsHeight, maxListHeight);
+  const maxHeight = Math.min(view.innerHeight - 120 - inputHeight - barsHeight, maxListHeight);
 
   const list = (
     <AutocompleteIdContext.Provider value={{ id }}>

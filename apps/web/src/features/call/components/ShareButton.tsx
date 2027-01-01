@@ -1,9 +1,9 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { leaveFullScreen } from '@/features/call/lib/fullScreen';
 import { ManageStreamsMenu, shareScreen, stopSharing, useOwnStream } from '@/features/screen-share';
 import { useToggleIcon } from '@/shared/hooks/useAnimatedIcon';
 import { SCREEN_SHARE } from '@/shared/lib/iconAnimations';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 import { TrayButton } from './TrayButton';
 
 interface ShareButtonProps {
@@ -15,6 +15,7 @@ interface ShareButtonProps {
 
 /** Shares the user's screen, or stops that. While it's shared, there's a menu for the rest. */
 export const ShareButton = ({ channel, canShare }: ShareButtonProps) => {
+  const { leaveFullScreen } = useFullScreen();
   const isSharing = useOwnStream() !== undefined;
   const { icon, hoverProps } = useToggleIcon(SCREEN_SHARE, isSharing);
 

@@ -1,28 +1,21 @@
 import { useSyncExternalStore } from 'react';
+import { watchWindows } from '@/features/popout-windows';
 
 let isPressed = false;
 
 const subscribe = (onChange: () => void) => {
   const update = (value: boolean) => {
-    if (value !== isPressed) {
-      isPressed = value;
-    }
-
+    isPressed = value;
     onChange();
   };
 
   const onKey = (event: KeyboardEvent) => update(event.shiftKey);
-  const onBlur = () => update(false);
 
-  window.addEventListener('keydown', onKey);
-  window.addEventListener('keyup', onKey);
-  window.addEventListener('blur', onBlur);
-
-  return () => {
-    window.removeEventListener('keydown', onKey);
-    window.removeEventListener('keyup', onKey);
-    window.removeEventListener('blur', onBlur);
-  };
+  return watchWindows((view, signal) => {
+    view.addEventListener('keydown', onKey, { signal });
+    view.addEventListener('keyup', onKey, { signal });
+    view.addEventListener('blur', () => update(false), { signal });
+  });
 };
 
 /** Whether shift is held down. */

@@ -1,12 +1,22 @@
-import { useSyncExternalStore } from 'react';
+import { useRenderWindow } from 'discord-mana';
+import { useCallback, useSyncExternalStore } from 'react';
 
-const subscribe = (onChange: () => void) => {
-  window.addEventListener('resize', onChange);
+const useSize = (side: 'innerWidth' | 'innerHeight') => {
+  const view = useRenderWindow();
 
-  return () => window.removeEventListener('resize', onChange);
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      view.addEventListener('resize', onChange);
+
+      return () => view.removeEventListener('resize', onChange);
+    },
+    [view],
+  );
+
+  return useSyncExternalStore(subscribe, () => view[side]);
 };
 
 /** In pixels. */
-export const useWindowWidth = () => useSyncExternalStore(subscribe, () => window.innerWidth);
+export const useWindowWidth = () => useSize('innerWidth');
 
-export const useWindowHeight = () => useSyncExternalStore(subscribe, () => window.innerHeight);
+export const useWindowHeight = () => useSize('innerHeight');

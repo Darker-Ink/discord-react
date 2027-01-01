@@ -1,11 +1,12 @@
 import { intl, t } from '@discord/i18n';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon } from 'discord-mana';
-import { CallButton, leaveFullScreen, useIsFullScreen } from '@/features/call';
+import { CallButton } from '@/features/call';
 import { setChatHidden, useIsChatHidden } from '@/features/direct-calls/lib/callArea';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 
 /** Covers the messages of a DM with its call, or shows them again. */
 export const ChatToggle = ({ channelId }: { channelId: string }) => {
-  const isFullScreen = useIsFullScreen();
+  const { isFullScreen, leaveFullScreen } = useFullScreen();
   const isCovered = useIsChatHidden(channelId) || isFullScreen;
 
   return (

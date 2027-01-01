@@ -1,5 +1,6 @@
 import type { ComponentType, ReactElement, ReactNode } from 'react';
 import { create } from 'zustand';
+import { getCurrentAppContext } from '../AppRoot/openWindows';
 import { DEFAULT_MODAL_CONTEXT, type ModalTransitionStateValue } from '../Dialog/ModalContext';
 import { renderModalSpinner } from '../ModalRoot/ModalSpinner';
 
@@ -76,9 +77,12 @@ export const useModalsStore = create<ModalStoreState>(() => ({
 let lastModalId = 0;
 const uniqueModalKey = () => String(++lastModalId);
 
-// Discord's client maps the window a modal is opened from to a modal context (the main window and
-// the overlay use 'default', pop-out windows 'popout'). Without the client there is only one window.
-export const getCurrentModalContext = (): ModalContextKey => DEFAULT_MODAL_CONTEXT;
+// A modal opens in the window the user is in. Windows with only a tile of a call have no room for one.
+export const getCurrentModalContext = (): ModalContextKey =>
+  getCurrentAppContext() === 'POPOUT' ? POPOUT_MODAL_CONTEXT : DEFAULT_MODAL_CONTEXT;
+
+const findModalContext = (key: string) =>
+  MODAL_CONTEXTS.find((context) => isModalOpen(key, context)) ?? getCurrentModalContext();
 
 export const openModal = (
   render: ModalRender,
@@ -125,7 +129,7 @@ export const openModal = (
   return key;
 };
 
-export const closeModal = (key: string, contextKey: ModalContextKey = getCurrentModalContext()): boolean => {
+export const closeModal = (key: string, contextKey: ModalContextKey = findModalContext(key)): boolean => {
   const entry = useModalsStore.getState()[contextKey]?.find((modal) => modal.key === key) ?? null;
   useModalsStore.setState((state) =>
     state[contextKey] === undefined
@@ -141,7 +145,7 @@ export const updateModal = (
   render: ModalRender,
   onCloseRequest?: () => void,
   onCloseCallback?: () => void,
-  contextKey: ModalContextKey = getCurrentModalContext(),
+  contextKey: ModalContextKey = findModalContext(key),
 ) => {
   useModalsStore.setState((state) =>
     state[contextKey] === undefined

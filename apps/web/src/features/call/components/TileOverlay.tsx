@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { MoreHorizontalIcon, VoiceNormalIcon, VoiceXIcon } from 'discord-mana';
-import { useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { useIsIdle } from '@/features/call/lib/idle';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';
@@ -18,12 +18,15 @@ interface TileOverlayProps extends TileNameProps {
 
   onMenu?: OpenTileMenu;
 
+  /** Instead of the ones for its menu. */
+  buttons?: ReactNode;
+
   /** How far up the buttons are, in pixels, so that the bar at the bottom isn't over them. */
   buttonsBottom?: number;
 }
 
 /** The name and the buttons over a tile. */
-export const TileOverlay = ({ isFocused, onMenu, buttonsBottom, ...nameProps }: TileOverlayProps) => {
+export const TileOverlay = ({ isFocused, onMenu, buttons, buttonsBottom, ...nameProps }: TileOverlayProps) => {
   const { participant, width } = nameProps;
   const { kind, userId } = participant;
   const isIdle = useIsIdle();
@@ -46,7 +49,9 @@ export const TileOverlay = ({ isFocused, onMenu, buttonsBottom, ...nameProps }: 
             <TileName {...nameProps} />
           </div>
 
-          {!isFocused && onMenu && (
+          {buttons && <div className={clsx(styles.buttons, isIdle && styles.idle)}>{buttons}</div>}
+
+          {!buttons && !isFocused && onMenu && (
             <div className={clsx(styles.buttons, isIdle && styles.idle)} style={{ marginBottom: buttonsBottom }}>
               <TileButton
                 label={intl.string(t.OPTIONS)}

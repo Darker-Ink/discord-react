@@ -1,5 +1,5 @@
 import { isNewer, type History, type Message } from '@discord/core';
-import { AccessibilityPreferencesContext } from 'discord-mana';
+import { AccessibilityPreferencesContext, useRenderWindow } from 'discord-mana';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createScrollElements } from '@/features/messages/lib/createScrollElements';
 import { createScrollKeeper } from '@/features/messages/lib/createScrollKeeper';
@@ -43,6 +43,7 @@ const findNearest = ({ messages }: History, messageId: string) => {
 
 /** Decides where the messages are scrolled to, and loads more of them when that's close to an end. */
 export const useMessageScroll = ({ channelId, history, loader, jump }: MessageScrollOptions) => {
+  const view = useRenderWindow();
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
 
   // Not until the messages are there, since the channel is marked as read when it's true.
@@ -88,7 +89,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
   const goToJump = (current: Jump) => {
     const wasRequested = requestedJump.current === current.key;
     const target = findTarget(history, current) ?? (wasRequested ? findNearest(history, current.messageId) : undefined);
-    const element = target && getMessageElement(channelId, target.id);
+    const element = target && getMessageElement(view.document, channelId, target.id);
 
     if (!history.isLoaded || history.isLoading || history.hasFailed) {
       return false;
@@ -117,7 +118,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
 
   const goToStart = () => {
     const saved = getSavedPosition(channelId);
-    const element = saved && getMessageElement(channelId, saved.messageId);
+    const element = saved && getMessageElement(view.document, channelId, saved.messageId);
 
     if (elements.unreadDivider) {
       keeper.scrollToElement({ element: elements.unreadDivider, align: 'top', padding: NEW_MESSAGES_BAR });
@@ -181,7 +182,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
 
   // Images, embeds and the window change the height without a render of the list.
   useLayoutEffect(() => {
-    const observer = new ResizeObserver(() => {
+    const observer = new (view as Window & typeof globalThis).ResizeObserver(() => {
       restore();
       loadIfNeeded();
     });
@@ -193,7 +194,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
     }
 
     return () => observer.disconnect();
-  }, [elements, restore, loadIfNeeded]);
+  }, [view, elements, restore, loadIfNeeded]);
 
   useLayoutEffect(
     () => () => savePosition(channelId, getViewedMessage(channelId, keeper.getAnchors())),

@@ -32,7 +32,7 @@ export {
   type OpenModalOptions,
 } from './modalStore';
 export { Backdrop, type BackdropProps, type BackdropVariant } from './Backdrop';
-export { ModalStack } from './ModalStack';
+export { ModalStack, type ModalStackProps } from './ModalStack';
 export { TransitionGroup, type TransitionGroupChild, type TransitionGroupProps } from './TransitionGroup';
 export {
   MODAL_ENTER_SPRING_CONFIG,
@@ -40,4 +40,4 @@ export {
   useModalTransitionStyle,
   type ModalAnimationVariant,
 } from './useModalTransitionStyle';
-export { ModalLayerRoot } from './ModalLayerRoot';
+export { ModalLayerRoot, type ModalLayerRootProps } from './ModalLayerRoot';

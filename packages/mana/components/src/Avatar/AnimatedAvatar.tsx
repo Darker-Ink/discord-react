@@ -11,6 +11,7 @@ import {
   useStatusColor,
   type StatusType,
 } from '../Status/statusUtils';
+import { useRenderWindow } from '../Popout/windowDispatch';
 import { useStatusName } from '../Status/useStatusName';
 import { Tooltip } from '../Tooltip';
 import { Avatar, AvatarImg, AvatarWrapper, getStatusBackdropRect, type AvatarProps } from './Avatar';
@@ -21,7 +22,7 @@ const STATUS_SPRING = { tension: 1200, friction: 70 };
 const PULSE_SPRING = { tension: 450, friction: 20, clamp: true };
 
 // Animations only run while the window has focus; otherwise the avatar jumps to the new status.
-const getMotion = () => (document.hasFocus() ? 'animate-always' : 'animate-never');
+const getMotion = (view: Window) => (view.document.hasFocus() ? 'animate-always' : 'animate-never');
 
 interface StatusHitAreaProps extends SVGProps<SVGRectElement> {
   size: AvatarSize;
@@ -125,6 +126,7 @@ const AnimatedStatusAvatar = ({
   const getStatusName = useStatusName();
   const fill = useStatusColor(status, statusColor);
   const avatarMaskId = useId();
+  const view = useRenderWindow();
   const statusMaskId = useId();
   const [from] = useState(() => ({
     fill: fromColor,
@@ -147,7 +149,7 @@ const AnimatedStatusAvatar = ({
     backdropRadius,
     fill: animatedFill,
     ...statusValues
-  } = useSpring({ config: STATUS_SPRING, from, to }, getMotion());
+  } = useSpring({ config: STATUS_SPRING, from, to }, getMotion(view));
   const avatarSize = getAvatarSize(size);
   const specs = getAvatarSpecs(size);
   const statusWidth = 2.5 * specs.status;
@@ -160,7 +162,7 @@ const AnimatedStatusAvatar = ({
       from: { scale: 1 },
       to: pulseStatusIcon ? [{ scale: 0.8 }, { scale: 1.1 }, { scale: 1 }] : [],
     },
-    getMotion(),
+    getMotion(view),
     [pulseStatusIcon, status],
   );
   return (

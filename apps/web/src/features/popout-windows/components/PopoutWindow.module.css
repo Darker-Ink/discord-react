@@ -1,0 +1,31 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  --custom-app-top-bar-height: 24px;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--custom-app-top-bar-height);
+  background: var(--background-gradient-app-frame, var(--background-base-lowest));
+  -webkit-app-region: drag;
+}
+
+.buttons {
+  -webkit-app-region: no-drag;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+
+  --custom-chat-input-margin-bottom: var(--space-xs);
+}

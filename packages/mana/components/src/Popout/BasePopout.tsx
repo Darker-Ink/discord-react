@@ -419,7 +419,7 @@ export class BasePopout extends Component<BasePopoutProps, BasePopoutState> {
     const element = this.domElementRef.current;
     return !(
       element == null ||
-      (event.target instanceof Element && isElementWithinReferencePositionLayer(element, event.target)) ||
+      isElementWithinReferencePositionLayer(element, event.target as Element) ||
       (ignoreModalClicks && modalStack.hasModalOpenedSince(this.modalsAtOpen))
     );
   }

@@ -1,5 +1,5 @@
 import type { ChannelTextAreaHandle } from 'discord-mana';
-import { hasAnyModalOpen } from 'discord-mana';
+import { hasAnyModalOpen, useRenderWindow } from 'discord-mana';
 import { useEffect, type RefObject } from 'react';
 
 const TYPING_TARGETS = 'input, textarea, select, [contenteditable="true"]';
@@ -25,6 +25,8 @@ const isForInput = (event: KeyboardEvent) => {
 
 /** Typing anywhere goes to the input. The key that was pressed still gets there, since the focus moves first. */
 export const useFocusOnType = (editorRef: RefObject<ChannelTextAreaHandle | null>, isEnabled = true) => {
+  const view = useRenderWindow();
+
   useEffect(() => {
     if (!isEnabled) {
       return;
@@ -36,8 +38,8 @@ export const useFocusOnType = (editorRef: RefObject<ChannelTextAreaHandle | null
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    view.addEventListener('keydown', onKeyDown);
 
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [editorRef, isEnabled]);
+    return () => view.removeEventListener('keydown', onKeyDown);
+  }, [view, editorRef, isEnabled]);
 };

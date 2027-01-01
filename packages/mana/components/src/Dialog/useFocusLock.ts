@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useRenderWindow } from '../Popout/windowDispatch';
 import { useFocusLock as useFocusLayersLock } from '../focus-layers/useFocusLock';
 
 type ReturnTarget = HTMLElement | { element: HTMLElement; focus: () => void } | null;
@@ -29,6 +30,7 @@ const unwrap = (target: ReturnTarget | undefined) =>
 // that owns it (a lock opened later, or an element outside).
 export const useFocusLock = (containerRef: RefObject<HTMLElement | null>, options: FocusLockOptions = {}) => {
   const { returnRef, disable = false, disableReturn = false } = options;
+  const { document } = useRenderWindow();
   const previousActiveElement = useRef<Element | null>(document.activeElement);
   const containerElementRef = useRef<HTMLElement | null>(null);
   const returnRefRef = useRef(returnRef);
@@ -98,8 +100,8 @@ export const useFocusLock = (containerRef: RefObject<HTMLElement | null>, option
       }
       if (entry != null) activeLocks.delete(entry);
     };
-    // Runs once: the lock lives as long as the component.
-  }, []);
+    // Runs once: the lock lives as long as the component, which stays in its window.
+  }, [document]);
 
   const attachToRef = useRef<HTMLElement | Document>(document);
   useLayoutEffect(() => {

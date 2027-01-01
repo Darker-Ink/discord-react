@@ -20,10 +20,15 @@ const bridge: DesktopBridge = {
   },
 
   window: {
-    minimize: () => ipcRenderer.send(WINDOW_CHANNELS.minimize),
-    maximize: () => ipcRenderer.send(WINDOW_CHANNELS.maximize),
-    close: () => ipcRenderer.send(WINDOW_CHANNELS.close),
-    focus: () => ipcRenderer.send(WINDOW_CHANNELS.focus),
+    minimize: (name) => ipcRenderer.send(WINDOW_CHANNELS.minimize, name),
+    maximize: (name) => ipcRenderer.send(WINDOW_CHANNELS.maximize, name),
+    close: (name) => ipcRenderer.send(WINDOW_CHANNELS.close, name),
+    focus: (name) => ipcRenderer.send(WINDOW_CHANNELS.focus, name),
+
+    // The page waits for it, because the window opens next.
+    allowPopout: (name) => void ipcRenderer.sendSync(WINDOW_CHANNELS.allowPopout, name),
+
+    setOnTop: (name, isOnTop) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, { name, isOnTop }),
     flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
     setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
 
