@@ -4,7 +4,7 @@ import { Clickable, useListItem } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
 import { UserMenu } from '@/features/user-menu';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
-import styles from './FriendsRow.module.css';
+import styles from './FriendsListRow.module.css';
 
 interface PersonRowProps {
   user: User;
