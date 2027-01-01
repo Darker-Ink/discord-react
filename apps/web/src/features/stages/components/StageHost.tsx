@@ -18,13 +18,24 @@ export const StageHost = () => {
   });
 
   useEffect(() => {
-    if (channel && isInvited) {
-      void stageModals.speakInvite.open({ channel });
-
-      return () => {
-        closeModal(SPEAK_INVITE_KEY);
-      };
+    if (!channel || !isInvited) {
+      return;
     }
+
+    let isOver = false;
+    const close = () => closeModal(SPEAK_INVITE_KEY);
+
+    void stageModals.speakInvite.open({ channel }).then(() => {
+      // It was taken back before the modal had loaded.
+      if (isOver) {
+        close();
+      }
+    });
+
+    return () => {
+      isOver = true;
+      close();
+    };
 
     // The channel can change while it's open, which doesn't matter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
