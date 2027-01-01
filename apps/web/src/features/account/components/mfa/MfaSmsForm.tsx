@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Field, TextInput, useStableCallback } from 'discord-mana';
 import { useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';
-import { sendMfaSms } from '@/features/account/lib/mfaActions';
+import { client } from '@/shared/lib/client';
 import styles from './MfaSmsForm.module.css';
 import { MfaStep } from './MfaStep';
 import type { MfaStepProps } from './types';
@@ -20,7 +20,7 @@ export const MfaSmsForm = ({ isReady, onAnswer, ...step }: MfaStepProps) => {
 
   const canSubmit = code.trim().length === CODE_LENGTH;
 
-  const sending = useSubmit(async () => setPhone(await sendMfaSms(ticket)));
+  const sending = useSubmit(async () => setPhone(await client.auth.sendMfaSms(ticket)));
   const answering = useSubmit(() => onAnswer({ type: 'sms', data: code.trim() }));
 
   const sendFirst = useStableCallback(() => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
 import { ConfirmPasswordModal } from '@/features/account/components/password/ConfirmPasswordModal';
-import { savePhone, sendPhoneCode, verifyPhone } from '@/features/account/lib/phoneActions';
+import { client } from '@/shared/lib/client';
 import { PhoneCodeStep } from './PhoneCodeStep';
 import { PhoneNumberStep } from './PhoneNumberStep';
 
@@ -24,7 +24,7 @@ export const AddPhoneModal = ({ onAdded, initialStep = 'number', ...props }: Add
         <PhoneNumberStep
           {...props}
           onSubmit={async (number) => {
-            await sendPhoneCode(number);
+            await client.account.sendPhoneCode(number);
             setPhone(number);
             setStep('code');
           }}
@@ -35,9 +35,9 @@ export const AddPhoneModal = ({ onAdded, initialStep = 'number', ...props }: Add
       return (
         <PhoneCodeStep
           {...props}
-          onResend={() => sendPhoneCode(phone)}
+          onResend={() => client.account.sendPhoneCode(phone)}
           onSubmit={async (code) => {
-            setToken(await verifyPhone(phone, code));
+            setToken(await client.auth.verifyPhone(phone, code));
             setStep('password');
           }}
         />
@@ -49,7 +49,7 @@ export const AddPhoneModal = ({ onAdded, initialStep = 'number', ...props }: Add
           {...props}
           title="Enter your password to confirm changes"
           onSubmit={async (password) => {
-            await savePhone(token, password);
+            await client.account.savePhone(token, password);
             onAdded?.();
           }}
         />

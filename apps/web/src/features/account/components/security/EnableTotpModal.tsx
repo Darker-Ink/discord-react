@@ -13,10 +13,10 @@ import {
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSubmit, ModalForm } from '@/features/modals';
 import { QrCode } from '@/shared/components/QrCode';
-import type { BackupCode } from '@/features/account/lib/mfa';
-import { enableTotp } from '@/features/account/lib/mfaActions';
 import { createTotpSecret, getTotpUrl, normalizeTotpSecret } from '@/features/account/lib/totp';
 import type { AccountUser } from '@/features/account/lib/types';
+import { client } from '@/shared/lib/client';
+import type { BackupCode } from '@discord-react/core';
 import styles from './EnableTotpModal.module.css';
 import { IconTile } from './IconTile';
 import { SetupStep } from './SetupStep';
@@ -39,7 +39,7 @@ export const EnableTotpModal = ({ user, onEnabled, ...props }: EnableTotpModalPr
   const code = typedCode.replace(/\s/g, '');
 
   const { submit, isPending, error } = useSubmit(async () => {
-    const backupCodes = await enableTotp(code, normalizeTotpSecret(secret));
+    const backupCodes = await client.account.enableTotp(normalizeTotpSecret(secret), code);
 
     props.onClose();
     onEnabled(backupCodes);

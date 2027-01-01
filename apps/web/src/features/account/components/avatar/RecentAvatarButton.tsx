@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { Clickable, Tooltip, TrashIcon } from 'discord-mana';
-import { getRecentAvatarUrl, type RecentAvatar } from '@/features/account/lib/recentAvatars';
+import { getRecentAvatarUrl } from '@/features/account/lib/recentAvatars';
+import type { RecentAvatar } from '@discord-react/core';
 import styles from './RecentAvatarButton.module.css';
 
 interface RecentAvatarButtonProps {

@@ -1,5 +1,5 @@
 import { saveFile } from '@/shared/lib/saveFile';
-import type { BackupCode } from './mfa';
+import type { BackupCode } from '@discord-react/core';
 
 const FILE_NAME = 'discord_backup_codes.txt';
 const LINE_BREAK = '\r\n';

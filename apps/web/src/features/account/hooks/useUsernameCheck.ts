@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { checkUsername } from '@/features/account/lib/actions';
 import { getUsernameProblem } from '@/features/account/lib/username';
+import { client } from '@/shared/lib/client';
 
 export interface UsernameStatus {
   isAvailable: boolean;
@@ -33,10 +33,10 @@ export const useUsernameCheck = (username: string, currentUsername: string): Use
 
     const check = async () => {
       // Being unable to check isn't a reason to stop someone. Discord checks again when it's saved.
-      const result = await checkUsername(username).catch(() => undefined);
+      const isTaken = await client.account.isUsernameTaken(username).catch(() => undefined);
 
-      if (result && !isOutdated) {
-        setChecked({ username, isTaken: result.taken });
+      if (isTaken !== undefined && !isOutdated) {
+        setChecked({ username, isTaken });
       }
     };
 

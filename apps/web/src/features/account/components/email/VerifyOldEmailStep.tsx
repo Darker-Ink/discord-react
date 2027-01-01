@@ -1,7 +1,7 @@
 import { Text, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
-import { sendEmailCode } from '@/features/account/lib/actions';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { client } from '@/shared/lib/client';
 import styles from './EmailText.module.css';
 
 interface VerifyOldEmailStepProps extends ModalRenderProps {
@@ -10,7 +10,7 @@ interface VerifyOldEmailStepProps extends ModalRenderProps {
 }
 
 export const VerifyOldEmailStep = ({ email, onNext, ...props }: VerifyOldEmailStepProps) => {
-  const form = useFormSubmit(sendEmailCode, onNext);
+  const form = useFormSubmit(client.account.sendEmailCode, onNext);
 
   return (
     <FormModalFrame

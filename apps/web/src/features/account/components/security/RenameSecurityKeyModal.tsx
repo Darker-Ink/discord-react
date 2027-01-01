@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
-import { renameSecurityKey, type SecurityKey } from '@/features/account/lib/securityKeys';
+import type { SecurityKey } from '@discord-react/core';
+import { client } from '@/shared/lib/client';
 
 export interface RenameSecurityKeyModalProps extends ModalRenderProps {
   securityKey: SecurityKey;
@@ -9,7 +10,7 @@ export interface RenameSecurityKeyModalProps extends ModalRenderProps {
 
 export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurityKeyModalProps) => {
   const [name, setName] = useState('');
-  const form = useFormSubmit(() => renameSecurityKey(securityKey.id, name.trim()), props.onClose);
+  const form = useFormSubmit(() => client.account.renameSecurityKey(securityKey.id, name.trim()), props.onClose);
 
   return (
     <FormModalFrame

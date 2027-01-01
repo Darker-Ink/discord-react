@@ -8,7 +8,10 @@ export const useSmsCode = (challenge: MfaChallenge, isOpen: boolean) => {
   /** Partly hidden. */
   const [phone, setPhone] = useState<string | null>(null);
 
-  const { submit, isPending, error } = useFormSubmit(async () => setPhone(await client.auth.sendMfaSms(challenge)));
+  const { submit, isPending, error } = useFormSubmit(async () =>
+    setPhone(await client.auth.sendMfaSms(challenge.ticket)),
+  );
+
   const send = useEffectEvent(() => void submit());
 
   useEffect(() => {

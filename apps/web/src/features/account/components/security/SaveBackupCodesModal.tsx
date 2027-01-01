@@ -4,8 +4,8 @@ import { ExternalLink } from '@/shared/components/ExternalLink';
 import { downloadBackupCodes } from '@/features/account/lib/backupCodes';
 import { continueWithoutBackup } from '@/features/account/lib/securityConfirms';
 import { TWO_FACTOR_ARTICLE } from '@/features/account/lib/helpArticles';
-import type { BackupCode } from '@/features/account/lib/mfa';
 import type { AccountUser } from '@/features/account/lib/types';
+import type { BackupCode } from '@discord-react/core';
 import styles from './SaveBackupCodesModal.module.css';
 
 export type NewMfaMethod = 'totp' | 'securityKey';

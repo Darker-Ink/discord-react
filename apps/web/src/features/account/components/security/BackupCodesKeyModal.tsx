@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useResend } from '@/features/account/hooks/useResend';
-import type { BackupCode } from '@/features/account/lib/mfa';
-import { getBackupCodes, sendBackupCodesKey } from '@/features/account/lib/mfaActions';
+import { client } from '@/shared/lib/client';
+import type { BackupCode } from '@discord-react/core';
 
 export interface BackupCodesKeyModalProps extends ModalRenderProps {
   /** For sending another key. */
@@ -18,10 +18,13 @@ export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...p
   const [key, setKey] = useState('');
   const [nonce, setNonce] = useState(firstNonce);
 
-  const form = useFormSubmit(async () => onCodes(await getBackupCodes(key.trim(), nonce)), props.onClose);
+  const form = useFormSubmit(
+    async () => onCodes(await client.account.getBackupCodes(key.trim(), nonce)),
+    props.onClose,
+  );
 
   const { resend } = useResend(async () => {
-    const nonces = await sendBackupCodesKey(password);
+    const nonces = await client.account.sendBackupCodesKey(password);
 
     setNonce(nonces.nonce);
   }, 'Verification email resent, please check your email.');

@@ -1,6 +1,7 @@
 import { BaseModal, type ModalRenderProps } from 'discord-mana';
-import type { MfaAnswer, MfaChallenge } from '@/features/account/lib/mfa';
-import { finishMfa } from '@/features/account/lib/mfaActions';
+import type { MfaChallenge } from '@/features/account/lib/mfa';
+import { client } from '@/shared/lib/client';
+import type { MfaAnswer } from '@discord-react/core';
 import { MfaCheck } from './MfaCheck';
 
 export interface MfaModalProps extends ModalRenderProps {
@@ -10,7 +11,7 @@ export interface MfaModalProps extends ModalRenderProps {
 
 export const MfaModal = ({ challenge, onToken, ...props }: MfaModalProps) => {
   const handleAnswer = async (answer: MfaAnswer) => {
-    onToken(await finishMfa(challenge.ticket, answer));
+    onToken(await client.account.finishMfa(challenge.ticket, answer));
     props.onClose();
   };
 

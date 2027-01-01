@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { APIError } from '@discord-react/core';
 import { MultiStepModal, TextInput, type ModalRenderProps } from 'discord-mana';
 import { ModalForm, useFormSubmit } from '@/features/modals';
-import { connectDomain } from '@/features/account/lib/connections';
+import { client } from '@/shared/lib/client';
 import { DomainProof, type ProofMethod } from './DomainProof';
 
 const TITLE = 'Connect your Domain';
@@ -29,7 +29,7 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
 
   const connecting = useFormSubmit(async () => {
     try {
-      await connectDomain(domain);
+      await client.connections.connectDomain(domain);
       props.onClose();
     } catch (error) {
       const newProof = getProof(error);
@@ -43,7 +43,7 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
     }
   });
 
-  const verifying = useFormSubmit(() => connectDomain(domain), props.onClose);
+  const verifying = useFormSubmit(() => client.connections.connectDomain(domain), props.onClose);
   const verifyError = verifying.fieldErrors.domain ?? verifying.error;
   const canConnect = domain !== '';
 

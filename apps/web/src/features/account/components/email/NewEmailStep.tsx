@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, getFieldErrors } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
-import { updateAccount } from '@/features/account/lib/actions';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { client } from '@/shared/lib/client';
 
 interface NewEmailStepProps extends ModalRenderProps {
   emailToken?: string;
@@ -21,7 +21,7 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
 
   const save = async () => {
     try {
-      await updateAccount({ email, email_token: emailToken, password });
+      await client.account.updateAccount({ email, email_token: emailToken, password });
       onNext(email);
     } catch (error) {
       if (getFieldErrors(error).email_token) {

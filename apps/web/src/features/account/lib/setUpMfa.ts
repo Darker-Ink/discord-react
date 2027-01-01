@@ -1,14 +1,14 @@
 import { showToast } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { accountModals } from '@/features/account/modals';
+import { client } from '@/shared/lib/client';
 import { MfaCancelledError } from './mfa';
-import { startSecurityKeySetup } from './securityKeys';
 import type { AccountUser } from './types';
 
 /** Adds a security key or passkey, then offers the new backup codes. */
 export const setUpSecurityKey = async (user: AccountUser) => {
   try {
-    const setup = await startSecurityKeySetup();
+    const setup = await client.account.startSecurityKeySetup();
 
     await accountModals.addSecurityKey.open({
       setup,

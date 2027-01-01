@@ -7,16 +7,6 @@ export type {
   MfaPromptType as MfaMethodType,
 } from '@discord-react/core';
 
-export interface MfaAnswer {
-  type: MfaPromptType;
-  data: string;
-}
-
-export interface BackupCode {
-  code: string;
-  consumed: boolean;
-}
-
 export const MFA_METHOD_NAMES: Record<MfaPromptType, string> = {
   webauthn: 'Use a passkey or security key',
   totp: 'Use your authenticator app',

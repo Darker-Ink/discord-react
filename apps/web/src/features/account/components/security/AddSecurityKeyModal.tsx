@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { KeyIcon, MultiStepModal, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { UserError, useSubmit, ModalForm } from '@/features/modals';
-import type { BackupCode } from '@/features/account/lib/mfa';
-import { addSecurityKey, type SecurityKeySetup } from '@/features/account/lib/securityKeys';
 import { createSecurityKey } from '@/features/account/lib/webauthn';
+import { client } from '@/shared/lib/client';
+import type { SecurityKeySetup, BackupCode } from '@discord-react/core';
 import { IconTile } from './IconTile';
 import styles from './AddSecurityKeyModal.module.css';
 
@@ -42,7 +42,7 @@ export const AddSecurityKeyModal = ({
   });
 
   const saving = useSubmit(async () => {
-    const backupCodes = await addSecurityKey(name, setup.ticket, credential);
+    const backupCodes = await client.account.addSecurityKey(name, setup.ticket, credential);
 
     props.onClose();
     onAdded(backupCodes);

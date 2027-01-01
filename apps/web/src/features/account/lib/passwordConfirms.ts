@@ -1,8 +1,6 @@
 import { defineModal, type ModalOpener } from '@/features/modals';
-import { deleteAccount, disableAccount } from './actions';
-import type { BackupCode } from './mfa';
-import { disableMfaSms, sendBackupCodesKey } from './mfaActions';
-import { removePhone } from './phoneActions';
+import { client } from '@/shared/lib/client';
+import type { BackupCode } from '@discord-react/core';
 
 export const confirmPassword = defineModal(() =>
   import('@/features/account/components/password/ConfirmPasswordModal').then((module) => module.ConfirmPasswordModal),
@@ -27,7 +25,7 @@ export const disableAccountConfirm = definePasswordConfirm(() => ({
     'Are you sure that you want to disable your account? This will immediately log you out and make your account inaccessible to anyone.',
   submitText: 'Disable Account',
   submitVariant: 'critical-primary',
-  onSubmit: disableAccount,
+  onSubmit: client.account.disable,
 }));
 
 export const deleteAccountConfirm = definePasswordConfirm(() => ({
@@ -36,7 +34,7 @@ export const deleteAccountConfirm = definePasswordConfirm(() => ({
     'Are you sure that you want to delete your account? This will immediately log you out of your account and you will not be able to log in again.',
   submitText: 'Delete Account',
   submitVariant: 'critical-primary',
-  onSubmit: deleteAccount,
+  onSubmit: client.account.delete,
 }));
 
 export const removePhoneConfirm = definePasswordConfirm(({ hasMfaSms = false }: { hasMfaSms?: boolean }) => ({
@@ -44,14 +42,14 @@ export const removePhoneConfirm = definePasswordConfirm(({ hasMfaSms = false }: 
   warning: hasMfaSms ? 'Removing your phone number will disable SMS backup for two-factor authentication.' : undefined,
   submitText: 'Remove',
   submitVariant: 'critical-primary',
-  onSubmit: removePhone,
+  onSubmit: client.account.removePhone,
 }));
 
 export const removeMfaSmsConfirm = definePasswordConfirm(() => ({
   title: 'Remove SMS Authentication',
   warning:
     'This removes the ability to log in with an authentication code through SMS. Are you sure you want to remove this?',
-  onSubmit: disableMfaSms,
+  onSubmit: client.account.disableMfaSms,
 }));
 
 /** Asks for the password, then for a key that's emailed. */
@@ -60,7 +58,7 @@ export const viewBackupCodes = definePasswordConfirm(({ onCodes }: { onCodes: (c
   submitText: 'Next',
 
   onSubmit: async (password) => {
-    const { nonce } = await sendBackupCodesKey(password);
+    const { nonce } = await client.account.sendBackupCodesKey(password);
 
     await backupCodesKey.open({ password, nonce, onCodes });
   },

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { UserError, FormModalFrame, useFormSubmit } from '@/features/modals';
-import { authorizeConnection, handlePlatforms, type HandlePlatform } from '@/features/account/lib/connections';
+import { handlePlatforms, type HandlePlatform } from '@/features/account/lib/connections';
+import { client } from '@/shared/lib/client';
 
 export interface ConnectHandleModalProps extends ModalRenderProps {
   platform: HandlePlatform;
@@ -13,7 +14,7 @@ export const ConnectHandleModal = ({ platform, ...props }: ConnectHandleModalPro
 
   const connect = async () => {
     try {
-      window.open(await authorizeConnection(platform, handle.trim()), '_blank', 'noopener');
+      window.open(await client.connections.authorize(platform, handle.trim()), '_blank', 'noopener');
     } catch {
       throw new UserError('An unknown error occurred. Maybe check your handle?');
     }

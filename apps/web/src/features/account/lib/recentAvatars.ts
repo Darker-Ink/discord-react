@@ -1,23 +1,9 @@
+import type { RecentAvatar } from '@discord-react/core';
 import { getImageURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
-import { request } from '@/shared/lib/request';
-
-export interface RecentAvatar {
-  id: string;
-  storage_hash: string;
-  description?: string | null;
-}
 
 /** How many Discord keeps. */
 export const MAX_RECENT_AVATARS = 6;
-
-export const getRecentAvatars = async () => {
-  const { avatars } = await request<{ avatars: RecentAvatar[] }>('GET', '/users/@me/avatars');
-
-  return avatars;
-};
-
-export const removeRecentAvatar = (id: string) => request('DELETE', `/users/@me/avatars/${id}`);
 
 interface AvatarImageOptions {
   size: number;

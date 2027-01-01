@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ExpressiveModal, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
-import { updateAccount } from '@/features/account/lib/actions';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { client } from '@/shared/lib/client';
 import { PasswordField } from './PasswordField';
 
 /** Gives an account that was made without an email a way to log in again. */
@@ -11,7 +11,7 @@ export const ClaimAccountModal = (props: ModalRenderProps) => {
   const [password, setPassword] = useState('');
   const [isClaimed, setIsClaimed] = useState(false);
 
-  const claim = () => updateAccount({ email, password });
+  const claim = () => client.account.updateAccount({ email, password });
   const form = useFormSubmit(claim, () => setIsClaimed(true));
 
   if (isClaimed) {

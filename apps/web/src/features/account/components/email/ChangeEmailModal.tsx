@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
-import { sendEmailCode, verifyEmailCode } from '@/features/account/lib/actions';
 import { isScamReason, type EmailChangeReason, type EmailChangeStep } from '@/features/account/lib/emailChange';
 import type { AccountUser } from '@/features/account/lib/types';
+import { client } from '@/shared/lib/client';
 import { EmailChangedStep } from './EmailChangedStep';
 import { EmailCodeModal } from './EmailCodeModal';
 import { EmailReasonStep } from './EmailReasonStep';
@@ -38,8 +38,8 @@ export const ChangeEmailModal = ({
         <EmailCodeModal
           {...props}
           cancelText={null}
-          onSubmit={async (code) => setEmailToken(await verifyEmailCode(code))}
-          onResend={sendEmailCode}
+          onSubmit={async (code) => setEmailToken(await client.account.verifyEmailCode(code))}
+          onResend={client.account.sendEmailCode}
           onSuccess={() => setStep('reason')}
         />
       );

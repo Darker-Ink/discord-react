@@ -3,7 +3,7 @@ import { GifIcon, ImagePlusIcon, InlineNotice, Modal, Text, type ModalRenderProp
 import type { CropShapeName } from '@/shared/components/ImageCropper';
 import { checkFile } from '@/shared/components/FileDropField/checkFile';
 import { cropImage } from '@/features/account/lib/imageModals';
-import type { RecentAvatar } from '@/features/account/lib/recentAvatars';
+import type { RecentAvatar } from '@discord-react/core';
 import { ImageSourceTile } from './ImageSourceTile';
 import { RecentAvatars } from './RecentAvatars';
 import styles from './SelectImageModal.module.css';

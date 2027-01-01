@@ -1,6 +1,7 @@
 import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
 import { ProTip } from '@/shared/components/ProTip';
-import { getRecentAvatarUrl, type RecentAvatar } from '@/features/account/lib/recentAvatars';
+import { getRecentAvatarUrl } from '@/features/account/lib/recentAvatars';
+import type { RecentAvatar } from '@discord-react/core';
 import styles from './RemoveAvatarModal.module.css';
 
 export interface RemoveAvatarModalProps extends ModalRenderProps {

@@ -2,12 +2,9 @@ import { useState, type MouseEvent } from 'react';
 import { Heading, HiddenVisually, Text } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { removeAvatar } from '@/features/account/lib/imageModals';
-import {
-  MAX_RECENT_AVATARS,
-  downloadRecentAvatar,
-  removeRecentAvatar,
-  type RecentAvatar,
-} from '@/features/account/lib/recentAvatars';
+import { MAX_RECENT_AVATARS, downloadRecentAvatar } from '@/features/account/lib/recentAvatars';
+import { client } from '@/shared/lib/client';
+import type { RecentAvatar } from '@discord-react/core';
 import { RecentAvatarButton } from './RecentAvatarButton';
 import styles from './RecentAvatars.module.css';
 
@@ -42,7 +39,7 @@ export const RecentAvatars = ({ userId, avatars, onSelect, onError }: RecentAvat
   };
 
   const remove = async (id: string) => {
-    await removeRecentAvatar(id);
+    await client.account.removeRecentAvatar(id);
     setRemovedIds((ids) => [...ids, id]);
   };
 

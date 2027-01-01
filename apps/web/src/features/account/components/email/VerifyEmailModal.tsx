@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ExpressiveModal, InlineNotice, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
-import { resendVerificationEmail } from '@/features/account/lib/actions';
 import { EMAIL_ARTWORK } from '@/shared/lib/artwork';
+import { client } from '@/shared/lib/client';
 
 export interface VerifyEmailModalProps extends ModalRenderProps {
   email?: string | null;
@@ -14,7 +14,12 @@ export interface VerifyEmailModalProps extends ModalRenderProps {
 /** For someone whose email isn't verified yet. */
 export const VerifyEmailModal = ({ email, onChangeEmail, ...props }: VerifyEmailModalProps) => {
   const [isResent, setIsResent] = useState(false);
-  const { submit: resend, isPending, error } = useSubmit(resendVerificationEmail, () => setIsResent(true));
+
+  const {
+    submit: resend,
+    isPending,
+    error,
+  } = useSubmit(client.account.resendVerificationEmail, () => setIsResent(true));
 
   const changeEmail = () => {
     props.onClose();
