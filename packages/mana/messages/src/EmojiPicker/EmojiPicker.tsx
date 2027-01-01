@@ -218,13 +218,7 @@ const EmojiPickerInspector = memo(
         graphicPrimary={graphic}
         graphicSecondary={guild != null ? <ExpressionGuildIcon guild={guild} /> : null}
         titlePrimary={names}
-        titleSecondary={
-          guild != null ? (
-            <>
-              {i18n.FROM_GUILD} <strong>{guild.name}</strong>
-            </>
-          ) : null
-        }
+        titleSecondary={guild != null ? i18n.FROM_GUILD(guild.name) : null}
       />
     );
   },

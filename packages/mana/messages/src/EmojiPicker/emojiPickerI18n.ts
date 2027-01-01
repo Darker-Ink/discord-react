@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, createElement, Fragment, useContext, type ReactNode } from 'react';
 
 // Strings the emoji picker renders, in the client's en-US wording. Apps can translate them through
 // EmojiPickerI18nContext.
@@ -33,7 +33,8 @@ export const DEFAULT_EMOJI_PICKER_I18N = {
   RESULTS_UPDATED: 'Results updated.',
   EMOJI_FROM_GUILD: (names: string, guildName: string) => `${names} from ${guildName}`,
   /** The inspector's line under a custom emoji; the server's name is bold. */
-  FROM_GUILD: 'from',
+  FROM_GUILD: (guildName: string): ReactNode =>
+    createElement(Fragment, null, 'from ', createElement('strong', null, guildName)),
 };
 
 export type EmojiPickerI18n = typeof DEFAULT_EMOJI_PICKER_I18N;
