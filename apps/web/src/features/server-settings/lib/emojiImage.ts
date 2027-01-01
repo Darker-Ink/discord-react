@@ -1,14 +1,8 @@
-import { APIError } from '@discord/core';
+import { MinLength, ExpressionLimits, HttpStatus, ErrorCode, APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 import { isAnimated } from '@/shared/components/ImageCropper/gif/cropAnimation';
-
-export const MIN_EMOJI_NAME_LENGTH = 2;
-export const MAX_EMOJI_NAME_LENGTH = 32;
-
-/** 256 KB. */
-const MAX_EMOJI_SIZE = 256 * 1024;
 
 const EMOJI_SIZE = 128;
 
@@ -25,24 +19,23 @@ export interface EmojiSource {
 
 /** Only letters, digits and underscores are allowed. Names that are too short get underscores. */
 const fixEmojiName = (name: string) => {
-  return name.replaceAll(/\W/g, '').slice(0, MAX_EMOJI_NAME_LENGTH).padEnd(MIN_EMOJI_NAME_LENGTH, '_');
+  return name.replaceAll(/\W/g, '').slice(0, ExpressionLimits.EmojiName).padEnd(MinLength.EmojiName, '_');
 };
 
 /** For while someone types. The first letter is left alone, so that it doesn't get an underscore. */
 export const cleanEmojiName = (name: string) => {
   const withoutSpaces = name.replaceAll(/\s/g, '_');
 
-  return withoutSpaces.length < MIN_EMOJI_NAME_LENGTH ? withoutSpaces : fixEmojiName(withoutSpaces);
+  return withoutSpaces.length < MinLength.EmojiName ? withoutSpaces : fixEmojiName(withoutSpaces);
 };
 
 export const getFileEmojiName = (file: File) => fixEmojiName(file.name.replace(/\.[^.]*$/, ''));
 
 /** Discord's error codes for an upload. */
-const NO_SLOTS_CODES = [30008, 30018];
-const TOO_BIG_CODES = [50035, 50045];
-const RESIZE_ANIMATED_CODE = 50138;
+const NO_SLOTS_CODES: number[] = [ErrorCode.TooManyEmojis, ErrorCode.TooManyAnimatedEmojis];
+const TOO_BIG_CODES: number[] = [ErrorCode.InvalidFormBody, ErrorCode.UploadTooLarge];
 
-const describeTooBig = () => intl.formatToPlainString(t.EMOJI_TOO_BIG, { maxSize: MAX_EMOJI_SIZE / 1024 });
+const describeTooBig = () => intl.formatToPlainString(t.EMOJI_TOO_BIG, { maxSize: ExpressionLimits.EmojiFile / 1024 });
 
 /** What to say about an error while uploading. */
 export const describeEmojiError = (error: unknown) => {
@@ -54,7 +47,7 @@ export const describeEmojiError = (error: unknown) => {
     return intl.string(t.GENERIC_ERROR_TITLE);
   }
 
-  if (error.status === 429) {
+  if (error.status === HttpStatus.TooManyRequests) {
     return intl.string(t.UPLOAD_ERROR_RATE_LIMIT);
   }
 
@@ -66,7 +59,9 @@ export const describeEmojiError = (error: unknown) => {
     return describeTooBig();
   }
 
-  return intl.string(error.code === RESIZE_ANIMATED_CODE ? t.UPLOAD_ERROR_RESIZE_ANIMATED : t.GENERIC_ERROR_TITLE);
+  return intl.string(
+    error.code === ErrorCode.CannotResizeImage ? t.UPLOAD_ERROR_RESIZE_ANIMATED : t.GENERIC_ERROR_TITLE,
+  );
 };
 
 const downloadEmoji = async ({ id, name, animated }: ServerEmoji) => {
@@ -111,7 +106,7 @@ export const createEmojiImage = async (dataUri: string, isMoving: boolean) => {
     return shrink(blob);
   }
 
-  if (blob.size > MAX_EMOJI_SIZE) {
+  if (blob.size > ExpressionLimits.EmojiFile) {
     throw new UserError(describeTooBig());
   }
 

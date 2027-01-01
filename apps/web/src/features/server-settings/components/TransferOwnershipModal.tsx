@@ -1,3 +1,4 @@
+import { DiscordURL } from '@discord/core';
 import { Fragment, useState, type ReactNode } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import {
@@ -26,9 +27,6 @@ interface TransferOwnershipModalProps extends ModalRenderProps {
   /** Accounts without multi-factor authentication get a code by email. */
   needsEmailCode: boolean;
 }
-
-const COMMUNITY_TEAM_URL = 'https://support.discord.com/hc/en-us/requests/new?ticket_form_id=360000168511';
-const MONETIZATION_URL = 'https://creator-support.discord.com/hc/en-us/articles/12653663868823';
 
 const hasAnyFeature = (guild: Pick<APIGuild, 'features'>, features: string[]) => {
   return guild.features.some((feature) => features.includes(feature));
@@ -130,7 +128,7 @@ export const TransferOwnershipModal = ({
             type="info"
             role="none"
             message={intl.format(t.TRANSFER_OWNERSHIP_SERVER_SUBSCRIPTION_GUILD, {
-              server_subscription_owner_transfer_article: MONETIZATION_URL,
+              server_subscription_owner_transfer_article: DiscordURL.MonetizationTransfer,
             })}
           />
         </div>
@@ -147,7 +145,9 @@ export const TransferOwnershipModal = ({
         <InlineNotice
           type="warning"
           role="none"
-          message={intl.format(t.TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED, { ticketUrl: COMMUNITY_TEAM_URL })}
+          message={intl.format(t.TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED, {
+            ticketUrl: DiscordURL.CommunityTeam,
+          })}
         />
       )}
     </FormModal>

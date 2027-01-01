@@ -1,11 +1,10 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { changeFriendNickname } from '@/features/users/lib/actions';
 import { getDisplayName, type Person } from '@/shared/lib/names';
-
-const MAX_LENGTH = 32;
 
 interface FriendNicknameModalProps extends ModalRenderProps {
   /** With the nickname you gave them, if there is one. */
@@ -35,7 +34,7 @@ export const FriendNicknameModal = ({ user, ...props }: FriendNicknameModalProps
           autoFocus
           label={intl.string(t.FRIEND_NICKNAME)}
           inputRef={inputRef}
-          maxLength={MAX_LENGTH}
+          maxLength={MaxLength.Nickname}
           placeholder={getDisplayName({ ...user, nick: null })}
           value={nickname ?? ''}
           onChange={setNickname}

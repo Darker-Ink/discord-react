@@ -1,4 +1,4 @@
-import { ChannelType, type Channel } from '@discord/core';
+import { MaxLength, ChannelType, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   AdvancedScrollerThin,
@@ -23,8 +23,6 @@ import { client } from '@/shared/lib/client';
 import styles from './NewThread.module.css';
 import { NewThreadHeader } from './NewThreadHeader';
 import { StarterError } from './StarterError';
-
-const MAX_NAME_LENGTH = 100;
 
 interface NewThreadProps {
   channel: Channel;
@@ -123,7 +121,7 @@ export const NewThread = ({ channel, messageId }: NewThreadProps) => {
                   label={intl.string(source ? t.THREAD_NAME_OPTIONAL : t.THREAD_NAME)}
                   placeholder={suggestedName || intl.string(t.FORM_THREAD_NAME_PLACEHOLDER)}
                   value={name}
-                  maxLength={MAX_NAME_LENGTH}
+                  maxLength={MaxLength.ChannelName}
                   error={problems.name}
                   disabled={isCreating}
                   onChange={changeName}

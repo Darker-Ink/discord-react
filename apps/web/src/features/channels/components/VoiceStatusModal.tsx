@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
@@ -7,7 +8,6 @@ import artwork from '@/features/channels/assets/voice-status.svg';
 import { client } from '@/shared/lib/client';
 import styles from './VoiceStatusModal.module.css';
 
-const MAX_LENGTH = 500;
 const SHOW_COUNT_AFTER = 250;
 
 interface VoiceStatusModalProps extends ModalRenderProps {
@@ -23,7 +23,7 @@ interface VoiceStatusModalProps extends ModalRenderProps {
 /** Says what a voice channel is about, for as long as someone is in it. */
 export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, ...props }: VoiceStatusModalProps) => {
   const [value, setValue] = useState(status);
-  const isTooLong = value.length > MAX_LENGTH;
+  const isTooLong = value.length > MaxLength.VoiceStatus;
 
   const save = () => (value === status ? undefined : client.channels.setVoiceStatus(channel.id, value));
   const { submit, isPending, error } = useSubmit(save, onClose);
@@ -59,7 +59,7 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
             channelName: channel.name ?? '',
           })}
           allowNewLines={false}
-          maxCharacterCount={MAX_LENGTH}
+          maxCharacterCount={MaxLength.VoiceStatus}
           showRemainingCharsAfterCount={SHOW_COUNT_AFTER}
           value={value}
           onChange={setValue}

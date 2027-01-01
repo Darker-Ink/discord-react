@@ -1,9 +1,8 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-
-const TEAMS_URL = 'https://discord.com/developers/teams';
 
 export const logOutConfirm = defineConfirm(() => ({
   title: intl.string(t.LOGOUT),
@@ -28,7 +27,7 @@ export const ownsServers = defineAlert(() => ({
 
 export const ownsTeams = defineAlert(() => ({
   title: intl.string(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_TITLE),
-  subtitle: intl.format(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_BODY, { devPortalLink: TEAMS_URL }),
+  subtitle: intl.format(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_BODY, { devPortalLink: DiscordURL.DeveloperTeams }),
 }));
 
 export const limitedAccess = defineAlert(() => ({

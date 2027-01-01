@@ -1,14 +1,13 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { AngleBracketsIcon } from 'discord-mana';
 import { category, page, toggle } from '@/features/settings/lib/nodes/define';
 import { accountSetting } from '@/features/settings/lib/values';
 
-const API_DOCS_URL = 'https://discord.com/developers/docs/intro';
-
 const developerMode = toggle({
   key: 'developer_mode',
   title: t.DEVELOPER_MODE,
-  useDescription: () => intl.format(t.DEVELOPER_MODE_HELP_TEXT, { apiDocsUrl: API_DOCS_URL }),
+  useDescription: () => intl.format(t.DEVELOPER_MODE_HELP_TEXT, { apiDocsUrl: DiscordURL.ApiDocs }),
   ...accountSetting('developerMode'),
 });
 

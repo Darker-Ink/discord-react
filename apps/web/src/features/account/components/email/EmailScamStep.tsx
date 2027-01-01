@@ -1,7 +1,7 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, Text, type ModalRenderProps } from 'discord-mana';
 import { WARNING_ARTWORK } from '@/shared/lib/artwork';
-import { SCAMS_URL } from '@/features/account/lib/emailChange';
 import styles from './EmailText.module.css';
 
 interface EmailScamStepProps extends ModalRenderProps {
@@ -19,7 +19,7 @@ export const EmailScamStep = ({ onNext, ...props }: EmailScamStepProps) => (
     ]}
   >
     <Text className={styles.text} variant="body-md/normal">
-      {intl.format(t.EMAIL_CHANGE_REASONING_IMPERSONATION_EDUCATION, { hcArticle: SCAMS_URL })}
+      {intl.format(t.EMAIL_CHANGE_REASONING_IMPERSONATION_EDUCATION, { hcArticle: DiscordURL.Scams })}
     </Text>
 
     <Text className={styles.text} variant="body-md/normal">

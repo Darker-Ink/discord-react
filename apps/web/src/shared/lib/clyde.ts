@@ -1,10 +1,8 @@
 import { UserFlags } from 'discord-api-types/v10';
-import { createSnowflake, MessageFlags, MessageType, type Message, type User } from '@discord/core';
+import { CLYDE_ID, createSnowflake, MessageFlags, MessageType, type Message, type User } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 export { default as CLYDE_AVATAR } from '@/shared/assets/clyde.png';
-
-export const CLYDE_ID = '1';
 
 const CLYDE = {
   id: CLYDE_ID,

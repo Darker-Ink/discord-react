@@ -4,9 +4,8 @@ import { Button, Divider, Heading, Modal, Text, type ModalRenderProps } from 'di
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { downloadBackupCodes } from '@/features/account/lib/backupCodes';
 import { continueWithoutBackup } from '@/features/account/lib/securityConfirms';
-import { TWO_FACTOR_ARTICLE } from '@/features/account/lib/helpArticles';
 import type { AccountUser } from '@/features/account/lib/types';
-import type { BackupCode } from '@discord/core';
+import { HelpArticle, type BackupCode } from '@discord/core';
 import styles from './SaveBackupCodesModal.module.css';
 
 export type NewMfaMethod = 'totp' | 'securityKey';
@@ -82,7 +81,7 @@ export const SaveBackupCodesModal = ({ user, codes, method, onAddPasskey, ...pro
 
             <Text className={styles.text} variant="body-md/normal" color="text-muted">
               {intl.format(t.PASSKEY_MODAL_ONBOARDING_UPSELL_LEARN_MORE_LINK, {
-                learnMoreLink: helpArticle(TWO_FACTOR_ARTICLE),
+                learnMoreLink: helpArticle(HelpArticle.TwoFactor),
               })}
             </Text>
 

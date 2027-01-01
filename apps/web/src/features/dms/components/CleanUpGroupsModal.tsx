@@ -1,3 +1,4 @@
+import { MaxCount, DAY } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useId, useMemo, useState } from 'react';
 import {
@@ -19,10 +20,7 @@ import styles from './CleanUpGroupsModal.module.css';
 import { NoGroupsToCleanUp } from './NoGroupsToCleanUp';
 import { GroupSortButton, type SortOrder } from './GroupSortButton';
 
-const INACTIVE_AFTER = 180 * 24 * 60 * 60 * 1000;
-
-/** Discord leaves this many at once at most. */
-const LIMIT = 1000;
+const INACTIVE_AFTER = 180 * DAY;
 
 const ROW_HEIGHT = 48;
 const LIST_HEIGHT = 480;
@@ -52,7 +50,7 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
   const [sortOrder, setSortOrder] = useState<SortOrder>('oldest');
 
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(
-    () => new Set(oldestFirst.slice(0, LIMIT).map(({ id }) => id)),
+    () => new Set(oldestFirst.slice(0, MaxCount.LeftGroups).map(({ id }) => id)),
   );
 
   const sorted = useMemo(
@@ -87,8 +85,8 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
     );
   }
 
-  const isFull = selectedIds.size >= LIMIT;
-  const isEverythingSelected = selectedIds.size >= Math.min(sorted.length, LIMIT);
+  const isFull = selectedIds.size >= MaxCount.LeftGroups;
+  const isEverythingSelected = selectedIds.size >= Math.min(sorted.length, MaxCount.LeftGroups);
 
   const toggle = (group: GroupSummary) => {
     const next = new Set(selectedIds);
@@ -109,7 +107,7 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
   };
 
   const toggleAll = () => {
-    const next = isEverythingSelected ? [] : sorted.slice(0, LIMIT).map(({ id }) => id);
+    const next = isEverythingSelected ? [] : sorted.slice(0, MaxCount.LeftGroups).map(({ id }) => id);
 
     setSelectedIds(new Set(next));
 
@@ -122,8 +120,8 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
   };
 
   const selectAllText =
-    sorted.length > LIMIT
-      ? intl.formatToPlainString(t.CLEAN_UP_INACTIVE_GDMS_SELECT_LIMIT, { count: LIMIT })
+    sorted.length > MaxCount.LeftGroups
+      ? intl.formatToPlainString(t.CLEAN_UP_INACTIVE_GDMS_SELECT_LIMIT, { count: MaxCount.LeftGroups })
       : intl.string(t.CLEAN_UP_INACTIVE_GDMS_SELECT_ALL);
 
   return (

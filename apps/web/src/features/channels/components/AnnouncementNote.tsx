@@ -1,9 +1,8 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './AnnouncementNote.module.css';
-
-const ANNOUNCEMENT_CHANNELS_ARTICLE = '360032008192';
 
 interface AnnouncementNoteProps {
   /** The first announcement channel makes the server's profile visible to everyone. */
@@ -13,7 +12,7 @@ interface AnnouncementNoteProps {
 export const AnnouncementNote = ({ makesProfilePublic }: AnnouncementNoteProps) => (
   <>
     <Text className={styles.note} variant="body-sm/normal">
-      {intl.format(t.FORM_HELP_NEWS, { documentationLink: helpArticle(ANNOUNCEMENT_CHANNELS_ARTICLE) })}
+      {intl.format(t.FORM_HELP_NEWS, { documentationLink: helpArticle(HelpArticle.AnnouncementChannels) })}
     </Text>
 
     {makesProfilePublic && (

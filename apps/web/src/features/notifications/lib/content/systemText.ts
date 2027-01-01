@@ -1,4 +1,4 @@
-import { isForum, isThread, MessageType, type Channel, type Message } from '@discord/core';
+import { HelpArticle, isForum, isThread, MessageType, type Channel, type Message } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { UndocumentedMessageType, type APIMessage } from 'discord-mana';
 import { getChannelName } from '@/shared/lib/channelNames';
@@ -7,8 +7,6 @@ import { getChannel, getGuild } from '@/shared/lib/guildData';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { getJoinMessage } from '@/shared/lib/joinMessages';
 import { getName } from './getName';
-
-const INTEGRATIONS_ARTICLE = '15104189280151';
 
 const asIs = (text: string[]) => text;
 
@@ -108,7 +106,7 @@ const describeSubscription = ({ message, channel, author }: SystemMessage) => {
 
 const describeApp = ({ message: { type, application }, author }: SystemMessage) => {
   const isAdded = Number(type) === UndocumentedMessageType.PrivateChannelIntegrationAdded;
-  const values = { ...author, helpCenterLink: helpArticle(INTEGRATIONS_ARTICLE) };
+  const values = { ...author, helpCenterLink: helpArticle(HelpArticle.Integrations) };
 
   if (!application) {
     return intl.formatToPlainString(

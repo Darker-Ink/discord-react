@@ -1,9 +1,10 @@
+import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useId, useState } from 'react';
 import { Button, Modal, showToast, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { useRecipientPicker } from '@/features/dms/hooks/useRecipientPicker';
 import { confirmNewGroup } from '@/features/dms/lib/confirmNewGroup';
-import { GROUP_LIMIT, findSameGroups, type GroupSummary } from '@/features/dms/lib/groups';
+import { findSameGroups, type GroupSummary } from '@/features/dms/lib/groups';
 import type { Recipient } from '@/features/dms/lib/recipients';
 import {
   addPeople,
@@ -53,7 +54,7 @@ export const AddToGroupModal = ({
   onSearch,
   conversation,
   groups = [],
-  limit = GROUP_LIMIT,
+  limit = MaxCount.GroupMembers,
   onOpenConversation,
   ...modalProps
 }: AddToGroupModalProps) => {

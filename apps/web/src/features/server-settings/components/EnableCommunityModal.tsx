@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { useState } from 'react';
 import { Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
@@ -85,8 +86,8 @@ export const EnableCommunityModal = ({ guild, everyoneRole, channels, ...props }
       <Field
         label={intl.string(t.PUBLIC_GUILD_POLICY_TITLE)}
         description={intl.format(t.COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES, {
-          communityGuidelines: helpArticle('360035969312'),
-          typesOfGuilds: helpArticle('14078261239831'),
+          communityGuidelines: helpArticle(HelpArticle.CommunityGuidelines),
+          typesOfGuilds: helpArticle(HelpArticle.ServerTypes),
         })}
       >
         <Checkbox label={intl.string(t.PUBLIC_GUILD_POLICY_ACCEPT)} checked={hasAgreed} onChange={setHasAgreed} />

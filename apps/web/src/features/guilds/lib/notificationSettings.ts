@@ -1,12 +1,25 @@
-import type { Guild, GuildSettings } from '@discord/core';
+import {
+  ChannelOverrideFlags,
+  GuildSettingsFlags,
+  NotificationLevel as MessageNotifications,
+  type Guild,
+  type GuildSettings,
+} from '@discord/core';
 
-/** Discord's MessageNotificationLevel. `Inherit` only exists for channels. */
-const MessageNotifications = { All: 0, OnlyMentions: 1, Nothing: 2, Inherit: 3 } as const;
+const GUILD_UNREAD_FLAGS = {
+  all: GuildSettingsFlags.UnreadsAllMessages,
+  onlyMentions: GuildSettingsFlags.UnreadsOnlyMentions,
+};
 
-const GUILD_UNREAD_FLAGS = { all: 1 << 11, onlyMentions: 1 << 12 };
-const CHANNEL_UNREAD_FLAGS = { all: 1 << 10, onlyMentions: 1 << 9 };
+const CHANNEL_UNREAD_FLAGS = {
+  all: ChannelOverrideFlags.UnreadsAllMessages,
+  onlyMentions: ChannelOverrideFlags.UnreadsOnlyMentions,
+};
 
-type UnreadFlags = typeof GUILD_UNREAD_FLAGS;
+interface UnreadFlags {
+  all: number;
+  onlyMentions: number;
+}
 
 export interface MuteConfig {
   /** In seconds. -1 is until it's turned back on. */
@@ -31,7 +44,7 @@ export interface GuildNotificationSettings extends MuteSettings {
   mute_scheduled_events: boolean;
   mobile_push: boolean;
 
-  /** 1 is off, 2 is on. */
+  /** A `HighlightLevel`. */
   notify_highlights: number;
 
   channel_overrides: Record<string, ChannelNotificationSettings>;
@@ -40,9 +53,6 @@ export interface GuildNotificationSettings extends MuteSettings {
 const toMuteConfig = (config: GuildSettings['mute_config']): MuteConfig | null => {
   return config ? { end_time: config.end_time, selected_time_window: config.selected_time_window ?? -1 } : null;
 };
-
-export const HIGHLIGHTS_OFF = 1;
-export const HIGHLIGHTS_ON = 2;
 
 /** Fills in the defaults for what the user never changed. */
 export const toNotificationSettings = (
@@ -77,7 +87,7 @@ export const toNotificationSettings = (
 export type NotificationLevel = 'all' | 'mentionsAndUnreads' | 'mentions' | 'nothing';
 
 const MESSAGE_NOTIFICATIONS: Record<NotificationLevel, number> = {
-  all: MessageNotifications.All,
+  all: MessageNotifications.AllMessages,
   mentionsAndUnreads: MessageNotifications.OnlyMentions,
   mentions: MessageNotifications.OnlyMentions,
   nothing: MessageNotifications.Nothing,
@@ -109,7 +119,7 @@ const readLevel = (
   hasUnreadSettings: boolean,
 ): NotificationLevel => {
   switch (message_notifications) {
-    case MessageNotifications.All:
+    case MessageNotifications.AllMessages:
       return 'all';
 
     case MessageNotifications.OnlyMentions:

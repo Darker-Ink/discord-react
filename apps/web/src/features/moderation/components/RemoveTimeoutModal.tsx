@@ -1,8 +1,8 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { showFailure } from '@/features/moderation/lib/resultToasts';
-import { TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
@@ -37,7 +37,7 @@ export const RemoveTimeoutModal = ({ guildId, user, until, ...props }: RemoveTim
       onSubmit={remove}
     >
       <Text variant="body-md/normal" color="interactive-text-default">
-        {intl.format(t.GUILD_ENABLE_COMMUNICATION_CTA, { link: helpArticle(TIMEOUT_ARTICLE) })}
+        {intl.format(t.GUILD_ENABLE_COMMUNICATION_CTA, { link: helpArticle(HelpArticle.Timeouts) })}
       </Text>
     </FormModal>
   );

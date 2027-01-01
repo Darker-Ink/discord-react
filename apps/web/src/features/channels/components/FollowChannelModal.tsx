@@ -1,6 +1,7 @@
+import { ErrorCode } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState, type FormEvent } from 'react';
-import { ChannelType, RESTJSONErrorCodes, type APIGuild } from 'discord-api-types/v10';
+import { ChannelType, type APIGuild } from 'discord-api-types/v10';
 import {
   Button,
   ButtonGroup,
@@ -52,8 +53,7 @@ const getDefaultChannelId = ({ channels }: FollowDestination) => {
 };
 
 const toFollowError = (error: unknown) => {
-  const hasTooManyWebhooks =
-    error instanceof Object && 'code' in error && error.code === RESTJSONErrorCodes.MaximumNumberOfWebhooksReached;
+  const hasTooManyWebhooks = error instanceof Object && 'code' in error && error.code === ErrorCode.TooManyWebhooks;
 
   return new UserError(
     hasTooManyWebhooks ? intl.string(t.FOLLOW_MODAL_TOO_MANY_WEBHOOKS) : intl.string(t.FOLLOW_MODAL_FAIL),

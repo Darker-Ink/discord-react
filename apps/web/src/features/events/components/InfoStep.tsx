@@ -1,4 +1,4 @@
-import { createRecurrenceRule, getRepeat } from '@discord/core';
+import { MaxLength, createRecurrenceRule, getRepeat } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { Ref } from 'react';
 import { Stack, Text, TextArea, TextInput } from 'discord-mana';
@@ -27,7 +27,7 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, er
       label={intl.string(t.GUILD_EVENT_CREATE_TOPIC_LABEL)}
       required
       placeholder={intl.string(t.GUILD_EVENT_CREATE_TOPIC_PLACEHOLDER)}
-      maxLength={100}
+      maxLength={MaxLength.EventName}
       autoComplete="off"
       value={draft.name}
       onChange={(name) => onChange({ name })}
@@ -55,7 +55,7 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, er
     <TextArea
       label={intl.string(t.GUILD_EVENT_DESCRIPTION)}
       placeholder={intl.string(t.GUILD_EVENT_CREATE_DESCRIPTION_PLACEHOLDER)}
-      maxLength={1000}
+      maxLength={MaxLength.EventDescription}
       autosize
       value={draft.description}
       onChange={(description) => onChange({ description })}

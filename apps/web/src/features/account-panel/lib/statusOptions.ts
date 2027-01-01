@@ -1,8 +1,5 @@
+import { MINUTE, HOUR, DAY } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-
-const MINUTE = 60_000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 
 /** What takes a duration, so all but online. */
 export const TIMED_STATUSES = [

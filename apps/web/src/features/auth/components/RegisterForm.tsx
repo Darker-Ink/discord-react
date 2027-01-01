@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, Text, TextInput, Tooltip } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
@@ -68,7 +69,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
             name="global_name"
             value={values.global_name}
             error={fieldErrors.global_name}
-            maxLength={32}
+            maxLength={MaxLength.Nickname}
             autoComplete="off"
             onChange={(globalName) => setValue('global_name', globalName)}
             onFocus={() => setIsNaming(true)}

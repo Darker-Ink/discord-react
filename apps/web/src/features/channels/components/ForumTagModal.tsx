@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import type { APIGuildForumTag } from 'discord-api-types/v10';
@@ -15,8 +16,6 @@ import { FormModal, useSubmit } from '@/features/modals';
 import { EmojiButton } from '@/shared/components/EmojiButton';
 import { client } from '@/shared/lib/client';
 import styles from './ForumTagModal.module.css';
-
-const MAX_LENGTH = 20;
 
 interface ForumTagModalProps extends ModalRenderProps {
   channel: { id: string; guild_id?: string };
@@ -94,7 +93,7 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
         <TextInput
           autoFocus
           inputRef={inputRef}
-          maxLength={MAX_LENGTH}
+          maxLength={MaxLength.ForumTag}
           placeholder={intl.string(t.FORUM_TAG_CREATE_PLACEHOLDER)}
           value={name}
           onChange={setName}

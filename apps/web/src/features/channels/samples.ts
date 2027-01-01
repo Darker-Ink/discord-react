@@ -1,3 +1,4 @@
+import { NewMemberActionType } from '@discord/core';
 import { ChannelType, GuildFeature, OverwriteType, PermissionFlagsBits } from 'discord-api-types/v10';
 import { getDefaultAvatarURL } from 'discord-mana';
 import {
@@ -8,7 +9,6 @@ import {
   sampleUsers,
   type ModalSamples,
 } from '@/features/modal-gallery';
-import { TaskAction } from './lib/newMemberTasks';
 import { channelModals } from './modals';
 
 const { announcements, artwork, category, general, help, voice } = sampleChannels;
@@ -51,7 +51,7 @@ const tag = { id: '600', name: 'Recipes', moderated: false, emoji_id: null, emoj
 
 const task = {
   channel_id: general.id,
-  action_type: TaskAction.Chat,
+  action_type: NewMemberActionType.Chat,
   title: 'Say hi to everyone',
   description: '',
   emoji: { id: null, name: '👋' },

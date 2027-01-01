@@ -1,6 +1,6 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ClockWarningIcon, Text } from 'discord-mana';
-import { TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
 import { Countdown } from '@/shared/components/Countdown';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './TimeoutNotice.module.css';
@@ -15,7 +15,9 @@ export const TimeoutNotice = ({ end }: { end: number }) => (
       </Text>
 
       <Text variant="body-sm/normal" color="text-default">
-        {intl.format(t.GUILD_COMMUNICATION_DISABLED_CHAT_NOTICE_DESCRIPTION, { link: helpArticle(TIMEOUT_ARTICLE) })}
+        {intl.format(t.GUILD_COMMUNICATION_DISABLED_CHAT_NOTICE_DESCRIPTION, {
+          link: helpArticle(HelpArticle.Timeouts),
+        })}
       </Text>
     </div>
 

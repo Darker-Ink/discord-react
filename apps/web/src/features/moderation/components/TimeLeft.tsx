@@ -1,11 +1,7 @@
+import { DAY, HOUR, MINUTE, SECOND } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Fragment, useEffect, useState } from 'react';
 import styles from './TimeLeft.module.css';
-
-const SECOND = 1000;
-const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 
 /** "1d", "02h", "03m" and "04s" */
 const splitTimeLeft = (milliseconds: number) => {

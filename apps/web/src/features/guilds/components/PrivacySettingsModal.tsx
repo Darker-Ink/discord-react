@@ -1,10 +1,9 @@
+import { DiscordURL, HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import { Modal, Stack, Switch, Text, type ModalRenderProps } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';
-
-const POLICIES_URL = 'https://discord.com/safety/360043709612-our-policies';
 
 /** What's allowed in one server. */
 export interface ServerPrivacy {
@@ -56,7 +55,7 @@ export const PrivacySettingsModal = ({ guild, privacy, onChange, ...modalProps }
           disabled={!current.directMessages}
           label={intl.string(t.PRIVACY_AND_SAFETY_SOCIAL_PERMISSIONS_MESSAGE_REQUESTS_SETTING_TITLE)}
           description={intl.format(t.PRIVACY_SETTINGS_MESSAGE_REQUESTS_DESC_V2, {
-            helpdeskArticle: helpArticle('7924992471191'),
+            helpdeskArticle: helpArticle(HelpArticle.ServerPrivacy),
           })}
         />
 
@@ -70,12 +69,12 @@ export const PrivacySettingsModal = ({ guild, privacy, onChange, ...modalProps }
           {...createToggle('activityJoining')}
           label={intl.string(t.USER_SETTINGS_ACTIVITY_JOINING_TITLE)}
           description={intl.format(t.PRIVACY_SETTINGS_ACTIVITY_JOINING_DESC_V2, {
-            helpdeskArticle: helpArticle('7931156448919'),
+            helpdeskArticle: helpArticle(HelpArticle.RecentActivity),
           })}
         />
 
         <Text variant="body-sm/normal" color="text-default">
-          {intl.format(t.PRIVACY_SETTINGS_COMMUNITY_GUILDS_DISCLAIMER, { policyLink: POLICIES_URL })}
+          {intl.format(t.PRIVACY_SETTINGS_COMMUNITY_GUILDS_DISCLAIMER, { policyLink: DiscordURL.Policies })}
         </Text>
       </Stack>
     </Modal>

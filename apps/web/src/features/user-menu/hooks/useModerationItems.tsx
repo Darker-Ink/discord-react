@@ -1,4 +1,4 @@
-import { getGuildPermissions, MemberFlags, Permissions, type User } from '@discord/core';
+import { ClientGuildFeature, getGuildPermissions, MemberFlags, Permissions, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { moderationModals, updateMember } from '@/features/moderation';
@@ -8,9 +8,6 @@ import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { isTimedOut } from '@/shared/lib/isTimedOut';
 import { renderRolesItem } from '@/features/user-menu/lib/renderRolesItem';
-
-/** The server had onboarding at some point, so members can be verified by hand. */
-const HAD_ONBOARDING = 'GUILD_ONBOARDING_EVER_ENABLED';
 
 /** Any of them opens the mod view. */
 const MOD_VIEW_PERMISSIONS = [
@@ -52,7 +49,7 @@ export const useModerationItems = (user: User, guildId: string) => {
   const canVerify =
     !isSelf &&
     member &&
-    (guild.features as string[]).includes(HAD_ONBOARDING) &&
+    (guild.features as string[]).includes(ClientGuildFeature.GuildOnboardingEverEnabled) &&
     (canModerate || canManage(Permissions.ManageGuild) || canManage(Permissions.ManageRoles));
 
   const flags = member?.flags ?? 0;

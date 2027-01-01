@@ -1,5 +1,4 @@
-import type { Channel, Message } from '@discord/core';
-import { RESTJSONErrorCodes } from 'discord-api-types/v10';
+import { ErrorCode, HOUR, MEGABYTE, type Channel, type Message } from '@discord/core';
 import { ComponentType, getDefaultAvatarURL, ReactionType, type APIMessage } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { client } from '@/shared/lib/client';
@@ -23,8 +22,6 @@ import {
   limitedDestinations,
   squareImageMessage,
 } from './forwardSamples';
-
-const HOUR = 3_600_000;
 
 const log =
   (name: string) =>
@@ -132,12 +129,13 @@ export const samples: ModalSamples = {
       return messageModals.forwardFailed.open({ message: sampleMessage, failed: sampleDestinations.slice(0, 3) });
     },
 
-    'Upload too large': () => messageModals.uploadFailed.open({ code: 40005, maxFileSize: 10 * 1024 * 1024 }),
+    'Upload too large': () =>
+      messageModals.uploadFailed.open({ code: ErrorCode.FileTooLarge, maxFileSize: 10 * MEGABYTE }),
 
     'Upload rejected': () => {
       return messageModals.uploadRejected.open({
-        code: RESTJSONErrorCodes.MaximumNumberOfAttachmentsInAMessageReached,
-        maxFileSize: 10 * 1024 * 1024,
+        code: ErrorCode.TooManyAttachments,
+        maxFileSize: 10 * MEGABYTE,
       });
     },
 

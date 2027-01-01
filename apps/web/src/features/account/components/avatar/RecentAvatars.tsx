@@ -3,9 +3,9 @@ import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer, CircleErrorIcon, Heading, HiddenVisually, Text } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { avatarNotRemoved, removeAvatar } from '@/features/account/lib/imageModals';
-import { MAX_RECENT_AVATARS, downloadRecentAvatar } from '@/features/account/lib/recentAvatars';
+import { downloadRecentAvatar } from '@/features/account/lib/recentAvatars';
 import { client } from '@/shared/lib/client';
-import type { RecentAvatar } from '@discord/core';
+import { MaxCount, type RecentAvatar } from '@discord/core';
 import { RecentAvatarButton } from './RecentAvatarButton';
 import styles from './RecentAvatars.module.css';
 
@@ -21,7 +21,7 @@ export const RecentAvatars = ({ userId, avatars, onSelect }: RecentAvatarsProps)
   const [error, setError] = useState<string>();
 
   const shown = avatars.filter(({ id }) => !removedIds.includes(id));
-  const emptyCount = Math.max(MAX_RECENT_AVATARS - shown.length, 0);
+  const emptyCount = Math.max(MaxCount.RecentAvatars - shown.length, 0);
 
   const select = async (avatar: RecentAvatar) => {
     if (isLoading) {
@@ -65,7 +65,7 @@ export const RecentAvatars = ({ userId, avatars, onSelect }: RecentAvatarsProps)
         <Heading variant="body-md/medium">{intl.string(t.RECENT_AVATARS)}</Heading>
 
         <Text variant="body-sm/normal" color="text-muted">
-          {intl.format(t.RECENT_AVATARS_DESCRIPTION, { recentAvatarsLimit: MAX_RECENT_AVATARS })}
+          {intl.format(t.RECENT_AVATARS_DESCRIPTION, { recentAvatarsLimit: MaxCount.RecentAvatars })}
         </Text>
       </div>
 

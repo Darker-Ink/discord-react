@@ -1,3 +1,4 @@
+import { MaxLength, MinLength } from '@discord/core';
 import { useState } from 'react';
 import { Avatar, SearchableSelect, Text, TextArea, getDefaultAvatarURL, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
@@ -21,10 +22,8 @@ interface WelcomeMessageModalProps extends ModalRenderProps {
   onSave: (welcomeMessage: WelcomeMessage | null) => unknown;
 }
 
-const MIN_LENGTH = 7;
-
 const getProblem = (message: string, hasAuthor: boolean) => {
-  const isTooShort = message.length < MIN_LENGTH;
+  const isTooShort = message.length < MinLength.WelcomeMessage;
 
   if (!message || (!isTooShort && hasAuthor)) {
     return undefined;
@@ -32,11 +31,13 @@ const getProblem = (message: string, hasAuthor: boolean) => {
 
   if (!hasAuthor) {
     return isTooShort
-      ? intl.formatToPlainString(t.WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE, { minLength: MIN_LENGTH })
+      ? intl.formatToPlainString(t.WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR_AND_MESSAGE, {
+          minLength: MinLength.WelcomeMessage,
+        })
       : intl.string(t.WELCOME_MESSAGE_VALIDATION_ERROR_AUTHOR);
   }
 
-  return intl.formatToPlainString(t.WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE, { minLength: MIN_LENGTH });
+  return intl.formatToPlainString(t.WELCOME_MESSAGE_VALIDATION_ERROR_MESSAGE, { minLength: MinLength.WelcomeMessage });
 };
 
 /** The message new members see at the top of the server guide. */
@@ -81,7 +82,7 @@ export const WelcomeMessageModal = ({ authors, welcomeMessage, onSave, ...props 
         <TextArea
           aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_MESSAGE_INPUT_HEADER)}
           placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_PLACEHOLDER)}
-          maxLength={300}
+          maxLength={MaxLength.WelcomeMessage}
           value={message}
           onChange={setMessage}
         />

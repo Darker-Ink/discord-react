@@ -1,10 +1,9 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleXIcon, DragIcon, IconButton } from 'discord-mana';
 import styles from './RuleInput.module.css';
-
-const RULE_LENGTH = 300;
 
 interface RuleInputProps {
   value: string;
@@ -76,7 +75,7 @@ export const RuleInput = ({
         className={styles.input}
         aria-label={intl.string(t.MEMBER_VERIFICATION_RULE_PLACEHOLDER)}
         placeholder={intl.string(t.MEMBER_VERIFICATION_RULE_PLACEHOLDER)}
-        maxLength={RULE_LENGTH}
+        maxLength={MaxLength.ServerRule}
         value={value}
         onChange={({ currentTarget }) => onChange(currentTarget.value)}
       />

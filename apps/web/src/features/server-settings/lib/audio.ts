@@ -1,3 +1,4 @@
+import { ExpressionLimits } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { UserError } from '@/features/modals';
 
@@ -5,9 +6,6 @@ export const SOUND_EXTENSIONS = ['mp3', 'wav', 'ogg', 'opus', 'mp4'];
 
 /** In seconds. */
 export const MAX_SOUND_LENGTH = 5;
-
-/** 512 KB. */
-const MAX_SOUND_SIZE = 512 * 1024;
 
 /** What Discord takes as is. */
 const UPLOAD_TYPES = ['audio/mpeg', 'audio/mp3', 'audio/ogg'];
@@ -104,7 +102,7 @@ const encodeWav = (samples: Float32Array, sampleRate: number) => {
 export const cutSound = (file: File, audio: AudioBuffer, { start, end }: SoundSelection): Blob => {
   const isWhole = start <= 0 && end >= audio.duration;
 
-  if (isWhole && file.size <= MAX_SOUND_SIZE && UPLOAD_TYPES.includes(file.type)) {
+  if (isWhole && file.size <= ExpressionLimits.SoundFile && UPLOAD_TYPES.includes(file.type)) {
     return file;
   }
 

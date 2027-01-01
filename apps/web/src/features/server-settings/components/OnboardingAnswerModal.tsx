@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { useState } from 'react';
 import type { APIRole } from 'discord-api-types/v10';
 import { Divider, Field, Stack, Text, TextInput, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
@@ -104,7 +105,7 @@ export const OnboardingAnswerModal = ({
             required
             autoFocus
             placeholder={intl.string(t.ONBOARDING_PROMPT_OPTION_TITLE_PLACEHOLDER)}
-            maxLength={50}
+            maxLength={MaxLength.OnboardingAnswer}
             value={title}
             onChange={setTitle}
             errorMessage={form.fieldErrors.title}
@@ -112,7 +113,7 @@ export const OnboardingAnswerModal = ({
 
           <TextInput
             placeholder={intl.string(t.ONBOARDING_PROMPT_OPTION_DESCRIPTION_PLACEHOLDER)}
-            maxLength={100}
+            maxLength={MaxLength.OnboardingAnswerDescription}
             value={description}
             onChange={setDescription}
           />

@@ -1,8 +1,9 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { CircleXIcon, Clickable, FocusRing, HiddenVisually, Text, useCharacterLimitAnnouncement } from 'discord-mana';
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import { useAutoHeight } from '@/features/users/hooks/useAutoHeight';
-import { MAX_STATUS_LENGTH, type CustomStatus } from '@/features/users/lib/customStatus';
+import { type CustomStatus } from '@/features/users/lib/customStatus';
 import { StatusEmojiButton } from './StatusEmojiButton';
 import styles from './StatusField.module.css';
 
@@ -22,7 +23,7 @@ export const StatusField = ({ text, emoji, placeholder, onChangeText, onChangeEm
 
   useCharacterLimitAnnouncement({
     currentLength: text.length,
-    maxLength: MAX_STATUS_LENGTH,
+    maxLength: MaxLength.CustomStatus,
     message: intl.string(t.CHARACTER_COUNT_LIMIT_REACHED),
   });
 
@@ -65,7 +66,7 @@ export const StatusField = ({ text, emoji, placeholder, onChangeText, onChangeEm
             id={inputId}
             className={styles.input}
             rows={1}
-            maxLength={MAX_STATUS_LENGTH}
+            maxLength={MaxLength.CustomStatus}
             placeholder={placeholder}
             value={text}
             aria-describedby={limitId}
@@ -75,7 +76,7 @@ export const StatusField = ({ text, emoji, placeholder, onChangeText, onChangeEm
         </FocusRing>
 
         <HiddenVisually id={limitId}>
-          {intl.formatToPlainString(t.MAXIMUM_LENGTH, { maxLength: MAX_STATUS_LENGTH })}
+          {intl.formatToPlainString(t.MAXIMUM_LENGTH, { maxLength: MaxLength.CustomStatus })}
         </HiddenVisually>
 
         {(text || emoji) && (

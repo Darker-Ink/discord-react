@@ -1,4 +1,5 @@
 import {
+  DiscordURL,
   BadgeId,
   BadgeRarity,
   getNextTier,
@@ -43,7 +44,6 @@ import { BadgeProgress } from './BadgeProgress';
 import { BadgeTiers } from './BadgeTiers';
 import styles from './BadgeDetails.module.css';
 
-const STAFF_LINK = 'https://discord.com/careers';
 const PRIVACY_PAGE = 'data_and_privacy_panel';
 
 interface BadgeDetailsProps {
@@ -192,7 +192,7 @@ export const BadgeDetails = ({ badge, ownBadge, owner, onClose, onShowOwn }: Bad
                           variant={ownBadge?.owned ? 'secondary' : 'primary'}
                           size="sm"
                           text={intl.string(t.BADGE_DIRECTORY_CTA_WORK_WITH_US)}
-                          onClick={() => window.open(STAFF_LINK, '_blank', 'noreferrer')}
+                          onClick={() => window.open(DiscordURL.Careers, '_blank', 'noreferrer')}
                         />
                       )}
                     </div>

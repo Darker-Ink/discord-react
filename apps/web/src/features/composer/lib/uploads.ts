@@ -1,4 +1,5 @@
 import {
+  SPOILER_PREFIX,
   ErrorCode,
   getFileLimit,
   MAX_ATTACHMENTS,
@@ -9,8 +10,6 @@ import {
 import { createCommandOptionUpload, type CommandOptionUpload } from 'discord-mana';
 import { messageModals } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
-
-const SPOILER_PREFIX = 'SPOILER_';
 
 const THREAD_SUFFIX = ':thread';
 

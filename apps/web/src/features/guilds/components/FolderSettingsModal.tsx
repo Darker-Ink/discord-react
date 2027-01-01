@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
@@ -34,7 +35,7 @@ export const FolderSettingsModal = ({ folder, onSave, ...modalProps }: FolderSet
         <TextInput
           label={intl.string(t.GUILD_FOLDER_NAME)}
           placeholder={intl.string(t.SERVER_FOLDER_PLACEHOLDER)}
-          maxLength={32}
+          maxLength={MaxLength.FolderName}
           value={name}
           onChange={setName}
           autoFocus

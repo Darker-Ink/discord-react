@@ -1,3 +1,4 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   AccessibilityPreferencesContext,
@@ -12,7 +13,6 @@ import { useContext, useEffect, useState } from 'react';
 import darkLogoUrl from '@/app/assets/loading-dark.webm?url';
 import lightLogoUrl from '@/app/assets/loading-light.webm?url';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { STATUS_URL } from '@/shared/lib/statusPage';
 import { pickLoadingTip } from './loadingTips';
 import styles from './LoadingScreen.module.css';
 import { StatusPageIcon } from './StatusPageIcon';
@@ -76,7 +76,7 @@ const Content = ({ isLeaving }: { isLeaving: boolean }) => {
             {intl.string(t.TWEET_US)}
           </Anchor>
 
-          <Anchor className={styles.link} href={STATUS_URL}>
+          <Anchor className={styles.link} href={DiscordURL.Status}>
             <StatusPageIcon />
             {intl.string(t.SERVER_STATUS)}
           </Anchor>

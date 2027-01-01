@@ -1,18 +1,15 @@
-import { isMuted, type Mutable } from '@discord/core';
+import { SecondsIn, isMuted, type Mutable } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { formatMuteEnd } from './formatMuteEnd';
 
-const MINUTE = 60;
-const HOUR = 60 * MINUTE;
-
 /** In seconds. Null is until it's turned back on. */
 const DURATIONS = [
-  { label: t.MUTE_DURATION_15_MINUTES, duration: 15 * MINUTE },
-  { label: t.MUTE_DURATION_1_HOUR, duration: HOUR },
-  { label: t.MUTE_DURATION_3_HOURS, duration: 3 * HOUR },
-  { label: t.MUTE_DURATION_8_HOURS, duration: 8 * HOUR },
-  { label: t.MUTE_DURATION_24_HOURS, duration: 24 * HOUR },
+  { label: t.MUTE_DURATION_15_MINUTES, duration: 15 * SecondsIn.Minute },
+  { label: t.MUTE_DURATION_1_HOUR, duration: SecondsIn.Hour },
+  { label: t.MUTE_DURATION_3_HOURS, duration: 3 * SecondsIn.Hour },
+  { label: t.MUTE_DURATION_8_HOURS, duration: 8 * SecondsIn.Hour },
+  { label: t.MUTE_DURATION_24_HOURS, duration: 24 * SecondsIn.Hour },
   { label: t.MUTE_DURATION_ALWAYS, duration: null },
 ];
 

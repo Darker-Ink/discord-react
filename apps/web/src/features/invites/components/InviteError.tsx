@@ -1,13 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
-import { APIError } from '@discord/core';
-import { RESTJSONErrorCodes } from 'discord-api-types/v10';
+import { HelpArticle, ErrorCode, APIError } from '@discord/core';
 import { Clickable, Text } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import styles from './InviteError.module.css';
-
-const INVITES_ARTICLE = '208866998';
 
 interface InviteErrorProps {
   error: unknown;
@@ -17,7 +14,7 @@ interface InviteErrorProps {
 }
 
 const isTooMany = (error: unknown) => {
-  return error instanceof APIError && error.code === RESTJSONErrorCodes.MaximumNumberOfInvitesReached;
+  return error instanceof APIError && error.code === ErrorCode.TooManyInvites;
 };
 
 const LinkText = ({ children }: { children: ReactNode }) => (
@@ -41,7 +38,7 @@ export const InviteError = ({ error, onViewInvites }: InviteErrorProps) => {
           ),
 
           inviteHelpHook: (text, key) => (
-            <HelpLink key={key} article={INVITES_ARTICLE}>
+            <HelpLink key={key} article={HelpArticle.Invites}>
               <LinkText>{text}</LinkText>
             </HelpLink>
           ),

@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, TextInput, type ModalRenderProps } from 'discord-mana';
@@ -18,7 +19,6 @@ interface StageTopicModalProps extends ModalRenderProps {
   memberCount?: number;
 }
 
-const MAX_TOPIC_LENGTH = 120;
 const BIG_SERVER = 50_000;
 
 /** Starts a stage, or changes what it's about. */
@@ -79,7 +79,7 @@ export const StageTopicModal = ({
         autoFocus
         autoComplete="off"
         placeholder={intl.string(t.START_STAGE_CHANNEL_EVENT_MODAL_TOPIC_PLACEHOLDER)}
-        maxLength={MAX_TOPIC_LENGTH}
+        maxLength={MaxLength.StageTopic}
         value={topic}
         onChange={setTopic}
         error={form.error}

@@ -1,9 +1,8 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { TextArea, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-
-const MAX_LENGTH = 300;
 
 interface AutomodMessageModalProps extends ModalRenderProps {
   initialMessage?: string;
@@ -26,7 +25,7 @@ export const AutomodMessageModal = ({ initialMessage = '', onSave, ...props }: A
         autoFocus
         aria-label={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_CUSTOM_MESSAGE_PLACEHOLDER)}
         placeholder={intl.string(t.GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_MODAL_CUSTOM_MESSAGE_PLACEHOLDER)}
-        maxLength={MAX_LENGTH}
+        maxLength={MaxLength.AutoModMessage}
         value={message}
         onChange={setMessage}
       />

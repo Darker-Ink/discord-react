@@ -1,4 +1,4 @@
-import { APIError, ErrorCode, getLimitedTarget } from '@discord/core';
+import { HttpStatus, APIError, ErrorCode, getLimitedTarget } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import type { AlertContent } from '@/features/modals';
@@ -6,9 +6,6 @@ import type { AlertContent } from '@/features/modals';
 /** Letters, numbers, underscores and dots, or the old kind of name with four digits. */
 const USERNAME = /^[a-zA-Z0-9_\\.]+$/;
 const OLD_USERNAME = /^(.+?@.+?\..+?|.+?#\d{4})$/;
-
-const RATE_LIMITED = 429;
-const SERVER_ERROR = 500;
 
 /** What's wrong with a username before it's sent. */
 export const validateUsername = (username: string) => {
@@ -27,7 +24,7 @@ const describeServerError = (error: unknown) => {
     return intl.string(t.NETWORK_ERROR_REST_REQUEST);
   }
 
-  return error.status >= SERVER_ERROR ? intl.string(t.INTERNAL_SERVER_ERROR) : undefined;
+  return error.status >= HttpStatus.ServerError ? intl.string(t.INTERNAL_SERVER_ERROR) : undefined;
 };
 
 const describeCode = (code: number, username: string): ReactNode => {
@@ -62,7 +59,7 @@ export const getFriendRequestError = (error: unknown, username: string): ReactNo
 };
 
 export const describeBlockError = (error: unknown): AlertContent => {
-  if (error instanceof APIError && error.status === RATE_LIMITED) {
+  if (error instanceof APIError && error.status === HttpStatus.TooManyRequests) {
     return { title: intl.string(t.RATE_LIMITED), subtitle: intl.string(t.RATE_LIMITED_TRY_AGAIN) };
   }
 
@@ -78,7 +75,7 @@ export const describeBlockError = (error: unknown): AlertContent => {
 /** Null when something else explains it, like the banner about a limited account. */
 export const describeFriendRequestError = (error: unknown, username: string): AlertContent | null => {
   if (error instanceof APIError) {
-    if (error.status === RATE_LIMITED) {
+    if (error.status === HttpStatus.TooManyRequests) {
       return {
         title: intl.string(t.FRIEND_REQUEST_RATE_LIMITED_HEADER),
         subtitle: intl.string(t.FRIEND_REQUEST_RATE_LIMITED_BODY),

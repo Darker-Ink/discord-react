@@ -1,9 +1,8 @@
+import { MAX_WIDGET_COMMENT_LENGTH } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { EditableText, Text } from 'discord-mana';
 import styles from './GameCommentField.module.css';
-
-const MAX_LENGTH = 200;
 
 interface GameCommentFieldProps {
   comment: string;
@@ -21,7 +20,7 @@ export const GameCommentField = ({ comment, onChange }: GameCommentFieldProps) =
       label={intl.string(t.WIDGETS_COMMENT_FIELD_LABEL)}
       hideLabel
       placeholder={placeholder}
-      maxLength={MAX_LENGTH}
+      maxLength={MAX_WIDGET_COMMENT_LENGTH}
       multiline
       autoComplete="off"
       defaultDirty

@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
@@ -6,8 +7,6 @@ import { getNewChannelIcon } from '@/features/channels/lib/channelTypes';
 import { EmojiButton } from '@/shared/components/EmojiButton';
 import { formatChannelName } from '@/shared/lib/channels';
 import styles from './ChannelNameField.module.css';
-
-export const MAX_CHANNEL_NAME_LENGTH = 100;
 
 const getPlaceholder = (type: ChannelType) => {
   switch (type) {
@@ -70,7 +69,7 @@ export const ChannelNameField = ({
   /** `caret` is where the caret is in what was typed. It moves when characters before it are taken out. */
   const change = (typed: string, caret: number) => {
     caretRef.current = formatChannelName(type, typed.slice(0, caret)).length;
-    onChange(formatChannelName(type, typed).slice(0, MAX_CHANNEL_NAME_LENGTH));
+    onChange(formatChannelName(type, typed).slice(0, MaxLength.ChannelName));
   };
 
   const insertEmoji = (emoji: string) => {
@@ -88,7 +87,7 @@ export const ChannelNameField = ({
       error={error}
       placeholder={getPlaceholder(type)}
       inputRef={inputRef}
-      maxLength={MAX_CHANNEL_NAME_LENGTH}
+      maxLength={MaxLength.ChannelName}
       value={value}
       onChange={(typed) => change(typed, inputRef.current?.selectionStart ?? typed.length)}
       leading={isCategory ? undefined : getNewChannelIcon(type, isPrivate)}

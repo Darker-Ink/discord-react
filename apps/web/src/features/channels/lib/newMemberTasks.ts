@@ -1,13 +1,8 @@
+import { NewMemberActionType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ChannelType, PermissionFlagsBits } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { getEveryonePermissions } from './permissions';
-
-/** What finishes a task. */
-export enum TaskAction {
-  View = 0,
-  Chat = 1,
-}
 
 export interface TaskEmoji {
   id: string | null;
@@ -18,7 +13,7 @@ export interface TaskEmoji {
 /** Something new members are asked to do first. */
 export interface NewMemberTask {
   channel_id: string;
-  action_type: TaskAction;
+  action_type: NewMemberActionType;
   title: string;
   description: string;
   emoji: TaskEmoji | null;
@@ -26,9 +21,6 @@ export interface NewMemberTask {
   /** A URL, or a data URI for a new one. */
   icon: string | null;
 }
-
-export const MIN_TASK_LENGTH = 7;
-export const MAX_TASK_LENGTH = 60;
 
 const TASK_CHANNEL_TYPES = new Set([
   ChannelType.GuildText,
@@ -42,10 +34,15 @@ const { SendMessages, SendMessagesInThreads, ViewChannel } = PermissionFlagsBits
 const hasThreadsOnly = ({ type }: ChannelSummary) => type === ChannelType.GuildForum || type === ChannelType.GuildMedia;
 
 /** Whether every member can do this in the channel. */
-export const canEveryoneDo = (action: TaskAction, channel: ChannelSummary, guildId: string, permissions: string) => {
+export const canEveryoneDo = (
+  action: NewMemberActionType,
+  channel: ChannelSummary,
+  guildId: string,
+  permissions: string,
+) => {
   const granted = getEveryonePermissions(channel, guildId, permissions);
 
-  if (action === TaskAction.View) {
+  if (action === NewMemberActionType.View) {
     return (granted & ViewChannel) !== 0n;
   }
 
@@ -55,7 +52,7 @@ export const canEveryoneDo = (action: TaskAction, channel: ChannelSummary, guild
 };
 
 export const canHaveTask = (channel: ChannelSummary, guildId: string, permissions: string) => {
-  return TASK_CHANNEL_TYPES.has(channel.type) && canEveryoneDo(TaskAction.View, channel, guildId, permissions);
+  return TASK_CHANNEL_TYPES.has(channel.type) && canEveryoneDo(NewMemberActionType.View, channel, guildId, permissions);
 };
 
 export const describeChatting = (channel?: ChannelSummary) => {

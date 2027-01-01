@@ -1,8 +1,6 @@
+import { ExpressionLimits } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { UserError } from '@/features/modals';
-
-/** 512 KB. */
-export const MAX_STICKER_SIZE = 512 * 1024;
 
 export const STICKER_EXTENSIONS = ['png', 'apng', 'gif', 'jpeg', 'jpg'];
 
@@ -45,7 +43,7 @@ const resizeImage = async (file: File) => {
 
 /** Discord doesn't take JPEGs as stickers, and big still images can be made smaller. */
 export const prepareSticker = async (file: File) => {
-  const isTooBigPng = file.type === 'image/png' && file.size > MAX_STICKER_SIZE;
+  const isTooBigPng = file.type === 'image/png' && file.size > ExpressionLimits.StickerFile;
 
   if (file.type === 'image/jpeg' || (isTooBigPng && !(await isAnimatedPng(file)))) {
     return resizeImage(file);

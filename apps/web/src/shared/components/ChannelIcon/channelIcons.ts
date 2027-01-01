@@ -1,3 +1,4 @@
+import { SPOILER_CHANNEL_FLAG } from '@discord/core';
 import type { FunctionComponent } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import {
@@ -48,8 +49,6 @@ interface IconSet {
   spoiler?: ChannelIconComponent;
   private?: ChannelIconComponent;
 }
-
-const SPOILER_FLAG = 1 << 21;
 
 const ICONS: Record<ChannelType, IconSet> = {
   [ChannelType.GuildText]: {
@@ -117,7 +116,7 @@ export const getChannelIcon = (channel: ChannelSummary, rulesChannelId?: string 
 
   return getChannelTypeIcon(channel.type, {
     isAgeRestricted: channel.nsfw,
-    isSpoiler: ((channel.flags ?? 0) & SPOILER_FLAG) !== 0,
+    isSpoiler: ((channel.flags ?? 0) & SPOILER_CHANNEL_FLAG) !== 0,
     isPrivate: isPrivateChannel(channel),
   });
 };

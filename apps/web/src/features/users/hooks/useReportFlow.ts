@@ -1,15 +1,13 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { APIError } from '@discord/core';
+import { ErrorCode, APIError } from '@discord/core';
 import { submitReport } from '@/features/users/lib/report/reportActions';
 import { getInitialAnswers, type ReportAnswers, type ReportStep } from '@/features/users/lib/report/reportAnswers';
 import { findElement, type ReportMenu } from '@/features/users/lib/report/reportMenu';
 import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
 
-const INVALID_FORM_BODY = 50035;
-
 const describeError = (error: unknown) => {
-  if (error instanceof APIError && error.code === INVALID_FORM_BODY) {
+  if (error instanceof APIError && error.code === ErrorCode.InvalidFormBody) {
     return intl.string(t.IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR);
   }
 

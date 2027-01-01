@@ -1,27 +1,26 @@
-import { APIError } from '@discord/core';
+import { HttpStatus, ErrorCode, APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert } from '@/features/modals';
-
-/** discord-api-types doesn't have this one. */
-const TOO_MANY_MEMBERS = 30_033;
 
 const getFailure = () => ({ title: intl.string(t.ERROR), subtitle: intl.string(t.ERROR_OCCURRED_TRY_AGAIN) });
 
 const getLimitError = ({ code, status }: APIError) => {
-  if (code === RESTJSONErrorCodes.MaximumActiveThreads) {
+  if (code === ErrorCode.TooManyThreads) {
     return t.TOO_MANY_THREADS_MESSAGE;
   }
 
-  if (code === RESTJSONErrorCodes.MaximumActiveAnnouncementThreads) {
+  if (code === ErrorCode.TooManyAnnouncementThreads) {
     return t.TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE;
   }
 
-  return status === 429 ? t.RATE_LIMITED : undefined;
+  return status === HttpStatus.TooManyRequests ? t.RATE_LIMITED : undefined;
 };
 
 const getReopenError = (error: APIError) => {
-  return getLimitError(error) ?? (error.status === 403 ? t.CANNOT_UNARCHIVE_THREAD_NO_PERMISSION : undefined);
+  return (
+    getLimitError(error) ??
+    (error.status === HttpStatus.Forbidden ? t.CANNOT_UNARCHIVE_THREAD_NO_PERMISSION : undefined)
+  );
 };
 
 export const threadAlerts = {
@@ -38,7 +37,7 @@ export const threadAlerts = {
   }),
 
   joinFailed: defineAlert(({ error }: { error: unknown }) => {
-    return error instanceof APIError && error.code === TOO_MANY_MEMBERS
+    return error instanceof APIError && error.code === ErrorCode.TooManyThreadMembers
       ? { title: intl.string(t.CANNOT_JOIN_THREAD), subtitle: intl.string(t.TOO_MANY_MEMBERS_MESSAGE) }
       : getFailure();
   }),

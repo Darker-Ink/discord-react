@@ -4,8 +4,6 @@ import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { explainFriendRequestError, getFriendRequestError, validateUsername } from '@/features/users';
 import { client } from '@/shared/lib/client';
 
-export const MAX_NOTE_LENGTH = 120;
-
 interface Result {
   error?: ReactNode;
   success?: ReactNode;

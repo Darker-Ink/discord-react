@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { accessibility } from '@discord/settings';
 import { helpArticle } from '@/shared/lib/helpArticle';
@@ -43,7 +44,7 @@ const syncForcedColors = toggle({
 
   useDescription: () =>
     intl.format(t.ACCESSIBILITY_SETTINGS_SYNC_FORCED_COLORS_DESCRIPTION, {
-      learnMoreLink: helpArticle('1500010454681'),
+      learnMoreLink: helpArticle(HelpArticle.ForcedColors),
     }),
 
   // Only Windows has contrast themes.

@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   Button,
@@ -10,7 +11,6 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import { KEYBOARD_NAVIGATION_ARTICLE } from '@/features/account/lib/helpArticles';
 import styles from './KeyboardNavigationModal.module.css';
 
 const TITLE_ID = 'keyboard-navigation-title';
@@ -42,7 +42,7 @@ export const KeyboardNavigationModal = ({ transitionState, onClose }: ModalRende
 
       <Text variant="body-md/normal">
         {intl.format(t.KEYBOARD_SHORTCUTS_EXPLAINER_HELP_CENTER_LINK, {
-          link: helpArticle(KEYBOARD_NAVIGATION_ARTICLE),
+          link: helpArticle(HelpArticle.KeyboardNavigation),
         })}
       </Text>
     </ModalContent>

@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { Markdown, Modal, RefreshIcon, Text, markupStyles, type ModalRenderProps } from 'discord-mana';
@@ -5,8 +6,6 @@ import { getChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './ChannelTopicModal.module.css';
-
-const LINKED_CHANNELS_ARTICLE = '29216887858967';
 
 interface ChannelTopicModalProps extends ModalRenderProps {
   channel: ChannelSummary & { topic?: string | null };
@@ -47,7 +46,7 @@ export const ChannelTopicModal = ({
         <Text variant="body-sm/normal">
           {intl.format(t.CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE, {
             applicationName: linkedApplication.name,
-            helpdeskArticle: helpArticle(LINKED_CHANNELS_ARTICLE),
+            helpdeskArticle: helpArticle(HelpArticle.LinkedChannels),
 
             separatorHook: (text, key) => (
               <span key={key} className={styles.separator}>

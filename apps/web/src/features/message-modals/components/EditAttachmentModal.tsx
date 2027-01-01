@@ -1,12 +1,8 @@
+import { SPOILER_PREFIX, MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Modal, Stack, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
 import { AttachmentPreview, type PreviewableAttachment } from './AttachmentPreview';
-
-/** A file that starts with this is a spoiler, whatever the checkbox says. */
-const SPOILER_PREFIX = 'SPOILER_';
-
-const MAX_DESCRIPTION_LENGTH = 1024;
 
 export interface AttachmentDetails {
   filename: string;
@@ -74,7 +70,7 @@ export const EditAttachmentModal = ({
             <TextArea
               label={intl.string(t.ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL)}
               placeholder={intl.string(t.ATTACHMENT_MODAL_IMAGE_DESCRIPTION_PLACEHOLDER)}
-              maxLength={MAX_DESCRIPTION_LENGTH}
+              maxLength={MaxLength.AttachmentDescription}
               value={description}
               onChange={(value) => setDescription(value)}
             />

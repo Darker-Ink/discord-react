@@ -1,16 +1,16 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Divider, ExpressiveModal, LinkExternalSmallIcon, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { Fragment, useState } from 'react';
 import { TERMS_ARTWORK } from '@/shared/lib/artwork';
 import { client } from '@/shared/lib/client';
-import { GUIDELINES_URL, PAID_TERMS_URL, PRIVACY_URL, TERMS_SUMMARY_URL, TERMS_URL } from '@/shared/lib/policies';
 import styles from './AgreementsModal.module.css';
 
 const LINKS = [
-  { text: t.TERMS_OF_SERVICE, url: TERMS_URL },
-  { text: t.PAID_SERVICES_TERMS, url: PAID_TERMS_URL },
-  { text: t.PRIVACY_POLICY, url: PRIVACY_URL },
-  { text: t.COMMUNITY_GUIDELINES, url: GUIDELINES_URL },
+  { text: t.TERMS_OF_SERVICE, url: DiscordURL.Terms },
+  { text: t.PAID_SERVICES_TERMS, url: DiscordURL.PaidTerms },
+  { text: t.PRIVACY_POLICY, url: DiscordURL.Privacy },
+  { text: t.COMMUNITY_GUIDELINES, url: DiscordURL.Guidelines },
 ];
 
 /** When Discord has new terms. It's closed by Discord's answer, and can't be closed before that. */
@@ -39,7 +39,7 @@ export const AgreementsModal = (props: ModalRenderProps) => {
     >
       <Stack gap={20}>
         <Text className={styles.description} variant="body-md/normal">
-          {intl.format(t.NEW_TERMS_DESCRIPTION, { url: TERMS_SUMMARY_URL })}
+          {intl.format(t.NEW_TERMS_DESCRIPTION, { url: DiscordURL.TermsSummary })}
         </Text>
 
         <ul className={styles.links}>

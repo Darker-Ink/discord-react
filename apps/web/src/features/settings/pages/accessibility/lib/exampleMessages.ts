@@ -1,8 +1,7 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-
-const ACCESSIBILITY_URL = 'https://discord.com/accessibility';
 
 const createReaction = (name: string, count: number, me: boolean) => ({
   emoji: { id: null, name, animated: false },
@@ -33,5 +32,5 @@ export const createExampleMessages = (hasReactions: boolean) => [
     intl.string(t.ACCESSIBILITY_EXAMPLE_MESSAGE_1),
     hasReactions ? [createReaction('🥀', 3, true), createReaction('🪤', 1, false)] : [],
   ),
-  createMessage('2', intl.formatToPlainString(t.ACCESSIBILITY_EXAMPLE_MESSAGE_2, { link: ACCESSIBILITY_URL })),
+  createMessage('2', intl.formatToPlainString(t.ACCESSIBILITY_EXAMPLE_MESSAGE_2, { link: DiscordURL.Accessibility })),
 ];

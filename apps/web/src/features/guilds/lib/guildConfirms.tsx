@@ -1,10 +1,9 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { client } from '@/shared/lib/client';
-
-const LIMITED_ACCESS_ARTICLE = '6461420677527';
 
 type GuildName = Pick<APIGuild, 'id' | 'name'>;
 
@@ -32,10 +31,10 @@ export const guildConfirms = {
     subtitle: guildName
       ? intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION, {
           guildName,
-          helpdeskArticle: helpArticle(LIMITED_ACCESS_ARTICLE),
+          helpdeskArticle: helpArticle(HelpArticle.LimitedAccess),
         })
       : intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK, {
-          helpdeskArticle: helpArticle(LIMITED_ACCESS_ARTICLE),
+          helpdeskArticle: helpArticle(HelpArticle.LimitedAccess),
         }),
   })),
 

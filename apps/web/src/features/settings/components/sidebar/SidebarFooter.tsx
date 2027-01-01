@@ -1,13 +1,10 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import { Anchor, Menu, MenuGroup, MenuItem, Popout, Text } from 'discord-mana';
 import { useRef } from 'react';
-import { PRIVACY_URL, TERMS_URL } from '@/shared/lib/policies';
 import { VersionInfo } from './VersionInfo';
 import styles from './SidebarFooter.module.css';
-
-const ACKNOWLEDGEMENTS_URL = 'https://discord.com/acknowledgements';
-const SUPPORT_URL = 'https://support.discord.com';
 
 const openPage = (url: string) => window.open(url, '_blank', 'noreferrer');
 
@@ -25,10 +22,10 @@ const MoreMenu = ({ onClose }: MoreMenuProps) => (
       <MenuItem
         id="acknowledgements"
         label={intl.string(t.ACKNOWLEDGEMENTS)}
-        action={() => openPage(ACKNOWLEDGEMENTS_URL)}
+        action={() => openPage(DiscordURL.Acknowledgements)}
       />
 
-      <MenuItem id="support" label={intl.string(t.SUPPORT)} action={() => openPage(SUPPORT_URL)} />
+      <MenuItem id="support" label={intl.string(t.SUPPORT)} action={() => openPage(DiscordURL.Support)} />
     </MenuGroup>
   </Menu>
 );
@@ -47,7 +44,7 @@ export const SidebarFooter = () => {
       <VersionInfo />
 
       <div className={styles.links}>
-        <Anchor href={PRIVACY_URL}>
+        <Anchor href={DiscordURL.Privacy}>
           <Text tag="span" variant="footnote/normal" color="currentColor">
             {intl.string(t.PRIVACY_POLICY_RAW)}
           </Text>
@@ -55,7 +52,7 @@ export const SidebarFooter = () => {
 
         <Bullet />
 
-        <Anchor href={TERMS_URL}>
+        <Anchor href={DiscordURL.Terms}>
           <Text tag="span" variant="footnote/normal" color="currentColor">
             {intl.string(t.TERMS_OF_SERVICE_RAW)}
           </Text>

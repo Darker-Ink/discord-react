@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { useState } from 'react';
 import { Text, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
@@ -67,7 +68,7 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
       <SettingsSection title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE)} isRequired>
         <TextInput
           placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER)}
-          maxLength={30}
+          maxLength={MaxLength.ResourceTitle}
           value={title}
           onChange={setTitle}
         />
@@ -76,7 +77,7 @@ export const ResourceModal = ({ resource, channels, onSave, onRemove, ...props }
       <SettingsSection title={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_DESCRIPTION)}>
         <TextArea
           placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_RESOURCE_DESCRIPTION_PLACEHOLDER)}
-          maxLength={200}
+          maxLength={MaxLength.ResourceDescription}
           value={description}
           onChange={setDescription}
         />

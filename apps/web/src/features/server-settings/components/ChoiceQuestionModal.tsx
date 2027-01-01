@@ -1,12 +1,10 @@
+import { MIN_FORM_CHOICES, MaxCount, MaxLength } from '@discord/core';
 import { useState } from 'react';
 import { CirclePlusIcon, Clickable, Divider, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { FormModalFrame, UserError, useSubmit } from '@/features/modals';
 import type { ChoiceField } from '@/features/guilds/lib/verificationForm';
 import {
-  MAX_CHOICES,
-  MAX_QUESTION_LENGTH,
-  MIN_CHOICES,
   createChoice,
   moveChoice,
   readQuestion,
@@ -34,7 +32,7 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
     const readLabel = readQuestion(label);
     const texts = choices.map(({ text }) => text.trim()).filter((text) => text !== '');
 
-    if (texts.length < MIN_CHOICES) {
+    if (texts.length < MIN_FORM_CHOICES) {
       throw new UserError(intl.string(t.MEMBER_VERIFICATION_CHOICES_REQUIRED_ERROR));
     }
 
@@ -76,7 +74,7 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
       <TextInput
         autoFocus
         placeholder={intl.string(t.MEMBER_VERIFICATION_FIELD_QUESTION)}
-        maxLength={MAX_QUESTION_LENGTH}
+        maxLength={MaxLength.FormQuestion}
         value={label}
         onChange={(value) => {
           setLabel(toSingleLine(value));
@@ -109,7 +107,7 @@ export const ChoiceQuestionModal = ({ question, onSave, ...props }: ChoiceQuesti
         ))}
       </Stack>
 
-      {choices.length < MAX_CHOICES && (
+      {choices.length < MaxCount.FormChoices && (
         <Clickable className={styles.addButton} onClick={addChoice}>
           <CirclePlusIcon size="custom" width={17} height={17} color="currentColor" />
 

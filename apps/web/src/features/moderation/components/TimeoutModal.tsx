@@ -1,9 +1,10 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Heading, Stack, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { showBulkResult, showFailure } from '@/features/moderation/lib/resultToasts';
-import { DEFAULT_TIMEOUT, TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
+import { DEFAULT_TIMEOUT } from '@/features/moderation/lib/timeoutDurations';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { getDisplayName, type Person } from '@/shared/lib/names';
@@ -54,7 +55,7 @@ export const TimeoutModal = ({ guildId, users, ...props }: TimeoutModalProps) =>
           : intl.formatToPlainString(t.DISABLE_GUILD_COMMUNICATION_FOR_USER, { user: name })
       }
       subtitle={intl.format(t.DISABLE_GUILD_COMMUNICATION_BODY_HEADER, {
-        helpdeskArticle: helpArticle(TIMEOUT_ARTICLE),
+        helpdeskArticle: helpArticle(HelpArticle.Timeouts),
       })}
       focusesSubmit={isBulk}
       submitText={intl.string(t.TIMEOUT_SUBMIT)}

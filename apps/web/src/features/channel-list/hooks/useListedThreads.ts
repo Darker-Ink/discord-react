@@ -1,9 +1,7 @@
-import { isActiveThread, isThread, type Channel } from '@discord/core';
+import { MINUTE, isActiveThread, isThread, type Channel } from '@discord/core';
 import { useEffect, useMemo, useReducer } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
-
-const MINUTE = 60_000;
 
 /** Threads leave the list when nothing happened in them for a while, and nothing says when that is. */
 const useRenderEveryMinute = () => {

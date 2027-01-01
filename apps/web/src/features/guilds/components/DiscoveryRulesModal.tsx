@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Stack, type ModalRenderProps } from 'discord-mana';
@@ -35,8 +36,8 @@ export const DiscoveryRulesModal = ({ onConfirm, ...modalProps }: DiscoveryRules
       {...modalProps}
       title={intl.string(t.SERVER_DISCOVERY_AGREE_TO_RULES)}
       subtitle={intl.format(t.JOIN_RULES_DISCOVERABLE_RULES_BODY_WITH_LINKS, {
-        onCommunityGuidelinesClick: openArticle('360035969312'),
-        onDiscoveryGuidelinesClick: openArticle('4409308485271'),
+        onCommunityGuidelinesClick: openArticle(HelpArticle.CommunityGuidelines),
+        onDiscoveryGuidelinesClick: openArticle(HelpArticle.DiscoveryGuidelines),
       })}
       submitText={intl.string(t.JOIN_RULES_NOTICE_DISCOVERY_LIST)}
       cancelText={null}

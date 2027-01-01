@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { RadioGroup, Text, TextArea, TextInput } from 'discord-mana';
 import type { VerificationField } from '@/features/guilds/lib/verificationForm';
@@ -20,7 +21,7 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
         <TextInput
           aria-label={field.label}
           placeholder={intl.string(t.MEMBER_VERIFICATION_ANSWER_PLACEHOLDER)}
-          maxLength={150}
+          maxLength={MaxLength.FormShortAnswer}
           value={field.response ?? ''}
           onChange={(response) => onChange({ ...field, response })}
           autoFocus={autoFocus}
@@ -32,7 +33,7 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
         <TextArea
           aria-label={field.label}
           placeholder={intl.string(t.MEMBER_VERIFICATION_ANSWER_PLACEHOLDER)}
-          maxLength={1000}
+          maxLength={MaxLength.FormLongAnswer}
           autosize
           showCharacterCount
           showRemainingCharacterCount

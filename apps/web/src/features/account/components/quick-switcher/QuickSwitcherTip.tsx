@@ -1,10 +1,10 @@
+import { HelpArticle } from '@discord/core';
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import { Tooltip } from 'discord-mana';
 import { ProTip } from '@/shared/components/ProTip';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';
 import styles from './QuickSwitcherTip.module.css';
 
 const renderPrefix = (symbol: string, name: PlainMessage) => {
@@ -31,7 +31,7 @@ export const QuickSwitcherTip = ({ hasBorder }: QuickSwitcherTipProps) => (
 
       // There's no search for game profiles.
       gameProfileSymbolHook: () => null,
-      helpdeskArticle: helpArticle(QUICK_SWITCHER_ARTICLE),
+      helpdeskArticle: helpArticle(HelpArticle.QuickSwitcher),
     })}
   </ProTip>
 );

@@ -1,12 +1,16 @@
-import { ErrorCode, type Channel } from '@discord/core';
+import {
+  MEGABYTE,
+  HttpStatus,
+  HelpArticle,
+  DiscordURL,
+  MAX_ATTACHMENTS_SIZE,
+  ErrorCode,
+  type Channel,
+} from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { sayAsClyde } from '@/shared/lib/clyde';
-
-const NOT_DELIVERED_ARTICLE = '360060145013';
-const HARMFUL_LINKS_ARTICLE = 'https://dis.gd/phish';
-const MAX_TOTAL_SIZE_MB = 500;
 
 const isBotDirectMessage = ({ recipient_ids: ids = [] }: Channel) => {
   return ids.length === 1 && client.stores.users.getState().users[ids[0]]?.bot === true;
@@ -15,13 +19,13 @@ const isBotDirectMessage = ({ recipient_ids: ids = [] }: Channel) => {
 // These have paragraphs, which plain text doesn't keep.
 const explainNotDelivered = () => {
   return intl
-    .formatToMarkdownString(t.BOT_DM_SEND_FAILED_GENERIC, { helpUrl: helpArticle(NOT_DELIVERED_ARTICLE) })
+    .formatToMarkdownString(t.BOT_DM_SEND_FAILED_GENERIC, { helpUrl: helpArticle(HelpArticle.MessageNotDelivered) })
     .trim();
 };
 
 const explainFriendsOnly = () => {
   return intl
-    .formatToMarkdownString(t.BOT_DM_SEND_FAILED_FRIENDS, { helpUrl: helpArticle(NOT_DELIVERED_ARTICLE) })
+    .formatToMarkdownString(t.BOT_DM_SEND_FAILED_FRIENDS, { helpUrl: helpArticle(HelpArticle.MessageNotDelivered) })
     .trim();
 };
 
@@ -31,11 +35,13 @@ const EXPLANATIONS: Partial<Record<number, (channel: Channel) => string>> = {
   },
 
   [ErrorCode.HarmfulLinkMessageBlocked]: () => {
-    return intl.formatToPlainString(t.HARMFUL_LINK_MESSAGE_BLOCKED_ERROR, { helpUrl: HARMFUL_LINKS_ARTICLE });
+    return intl.formatToPlainString(t.HARMFUL_LINK_MESSAGE_BLOCKED_ERROR, { helpUrl: DiscordURL.HarmfulLinks });
   },
 
   [ErrorCode.TotalUploadSizeTooLarge]: () => {
-    return intl.formatToPlainString(t.ATTACHMENT_UPLOAD_ABORT_TOTAL_SIZE_BODY, { maxSizeMb: MAX_TOTAL_SIZE_MB });
+    return intl.formatToPlainString(t.ATTACHMENT_UPLOAD_ABORT_TOTAL_SIZE_BODY, {
+      maxSizeMb: MAX_ATTACHMENTS_SIZE / MEGABYTE,
+    });
   },
 
   [ErrorCode.HarmfulLinkBlocked]: () => intl.string(t.HARMFUL_URL_BLOCKED_ERROR),
@@ -63,15 +69,13 @@ const EXPLAINED_ELSEWHERE = new Set<number>([
   ErrorCode.AutomodUnavailable,
 ]);
 
-const FIRST_SERVER_ERROR = 500;
-
 const explain = (channel: Channel, code: number) => EXPLANATIONS[code]?.(channel) ?? explainNotDelivered();
 
 /** Clyde says why a message wasn't sent, when Discord didn't want it. Other failures only turn it red. */
 client.subscribe('MESSAGE_SEND_FAILED', ({ channelId, error }) => {
   const channel = client.stores.channels.getState().channels[channelId];
 
-  if (!channel || !error?.status || error.status >= FIRST_SERVER_ERROR) {
+  if (!channel || !error?.status || error.status >= HttpStatus.ServerError) {
     return;
   }
 

@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import {
@@ -20,8 +21,6 @@ import { getDisplayName, type Person } from '@/shared/lib/names';
 import { ActionRow } from './ActionRow';
 import styles from './RestrictUserModal.module.css';
 import { RestrictionEffects } from './RestrictionEffects';
-
-const GUIDE_ARTICLE = '28084948873623';
 
 export interface RestrictUserModalProps extends ModalRenderProps {
   user: Person;
@@ -90,7 +89,7 @@ const RestrictUserModal = ({
             </div>
 
             <Text variant="body-sm/medium" className={styles.guide}>
-              {intl.format(alternative.guide, { articleLink: helpArticle(GUIDE_ARTICLE) })}
+              {intl.format(alternative.guide, { articleLink: helpArticle(HelpArticle.RestrictedUsers) })}
             </Text>
           </div>
         )}

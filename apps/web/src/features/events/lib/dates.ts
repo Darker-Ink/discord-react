@@ -1,9 +1,6 @@
+import { DAY, HOUR } from '@discord/core';
 import { intl } from '@discord/i18n';
 import { formatCalendarTime, formatDate } from 'discord-mana';
-
-export const MINUTE = 60_000;
-export const HOUR = 60 * MINUTE;
-export const DAY = 24 * HOUR;
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
 

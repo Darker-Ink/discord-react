@@ -1,8 +1,9 @@
+import { HelpArticle, HighlightLevel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Divider, Stack, Switch, Text } from 'discord-mana';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
-import { HIGHLIGHTS_OFF, HIGHLIGHTS_ON, isMuted } from '@/features/guilds/lib/notificationSettings';
+import { isMuted } from '@/features/guilds/lib/notificationSettings';
 
 export const OtherSection = ({ settings, update }: NotificationSettingsState) => {
   const muted = isMuted(settings);
@@ -29,12 +30,12 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
         <Switch
           label={intl.string(t.FORM_LABEL_SUPPRESS_HIGHLIGHTS)}
           description={intl.string(t.HIGHLIGHTS_NOTE_SUBTEXT)}
-          checked={muted || settings.notify_highlights === HIGHLIGHTS_OFF}
+          checked={muted || settings.notify_highlights === HighlightLevel.Off}
           disabled={muted}
-          onChange={(checked) => update({ notify_highlights: checked ? HIGHLIGHTS_OFF : HIGHLIGHTS_ON })}
+          onChange={(checked) => update({ notify_highlights: checked ? HighlightLevel.Off : HighlightLevel.On })}
         />
 
-        <HelpLink article="5304469213079">
+        <HelpLink article={HelpArticle.Highlights}>
           <Text variant="body-sm/normal" color="text-link">
             {intl.string(t.HIGHLIGHTS_LEARN_MORE)}
           </Text>

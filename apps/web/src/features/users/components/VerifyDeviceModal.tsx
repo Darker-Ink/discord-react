@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { InlineNotice, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -5,8 +6,6 @@ import { helpArticle } from '@/shared/lib/helpArticle';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { VerificationCode } from './VerificationCode';
 import styles from './VerifyDeviceModal.module.css';
-
-const ENCRYPTION_ARTICLE = '25968222946071';
 
 interface VerifyDeviceModalProps extends ModalRenderProps {
   user: Person;
@@ -34,7 +33,7 @@ const getExplanation = ({
   isMyKeyPersistent,
   isTheirKeyPersistent,
 }: Pick<VerifyDeviceModalProps, 'user' | 'isMyKeyPersistent' | 'isTheirKeyPersistent'>) => {
-  const helpLink = { helpArticle: helpArticle(ENCRYPTION_ARTICLE) };
+  const helpLink = { helpArticle: helpArticle(HelpArticle.Encryption) };
 
   if (isMyKeyPersistent && isTheirKeyPersistent) {
     return intl.format(t.E2EE_PERSISTENT_VERIFICATION_DESC, helpLink);

@@ -1,3 +1,4 @@
+import { MinLength, ExpressionLimits } from '@discord/core';
 import { useMemo, useState } from 'react';
 import {
   InlineNotice,
@@ -49,8 +50,6 @@ interface SoundModalProps extends ModalRenderProps {
   emojiGuilds?: EmojiPickerGuild[];
 }
 
-const MIN_NAME_LENGTH = 2;
-const MAX_NAME_LENGTH = 32;
 const SHOWN_FIELDS = ['sound', 'name', 'emoji', 'volume'];
 
 const getEmoji = ({ emoji_id, emoji_name }: ServerSound, guilds: EmojiPickerGuild[]): RelatedEmoji | null => {
@@ -132,7 +131,7 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
         sound ? intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SAVE) : intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_UPLOAD)
       }
       cancelText={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_CANCEL)}
-      canSubmit={!!selectedGuildId && name.length >= MIN_NAME_LENGTH && hasSound}
+      canSubmit={!!selectedGuildId && name.length >= MinLength.SoundName && hasSound}
     >
       <Stack gap={16}>
         {error && <InlineNotice type="critical" role="alert" message={error} />}
@@ -184,7 +183,7 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
             label={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_NAME)}
             required
             placeholder={intl.string(t.SOUNDBOARD_SOUND_UPLOAD_MODAL_SOUND_NAME)}
-            maxLength={MAX_NAME_LENGTH}
+            maxLength={ExpressionLimits.SoundName}
             value={name}
             onChange={setName}
             errorMessage={fieldErrors.name}

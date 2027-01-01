@@ -1,33 +1,31 @@
+import { MaxCount, ErrorCode } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
-import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { isDirectMessage } from './messages';
 
-const MAX_PINS = 250;
-
 const ERRORS: Partial<Record<number, { title: PlainMessage; subtitle: PlainMessage }>> = {
-  [RESTJSONErrorCodes.MissingAccess]: {
+  [ErrorCode.MissingAccess]: {
     title: t.PIN_MESSAGE_INVALID_ACCESS_TITLE,
     subtitle: t.PIN_MESSAGE_INVALID_ACCESS_BODY,
   },
 
-  [RESTJSONErrorCodes.MessageCanOnlyBePinnedInTheChannelItWasSentIn]: {
+  [ErrorCode.MessageFromOtherChannel]: {
     title: t.PIN_MESSAGE_INVALID_PIN_MESSAGE_CHANNEL_TITLE,
     subtitle: t.PIN_MESSAGE_INVALID_PIN_MESSAGE_CHANNEL_BODY,
   },
 
-  [RESTJSONErrorCodes.InvalidActionOnArchivedThread]: {
+  [ErrorCode.ThreadArchived]: {
     title: t.PIN_MESSAGE_INVALID_THREAD_ARCHIVE_STATE_TITLE,
     subtitle: t.PIN_MESSAGE_INVALID_THREAD_ARCHIVE_STATE_BODY,
   },
 
-  [RESTJSONErrorCodes.CannotExecuteActionOnSystemMessage]: {
+  [ErrorCode.SystemMessage]: {
     title: t.PIN_MESSAGE_INVALID_ACTION_SYSTEM_MESSAGE_TITLE,
     subtitle: t.PIN_MESSAGE_INVALID_ACTION_SYSTEM_MESSAGE_BODY,
   },
 
-  [RESTJSONErrorCodes.UnknownMessage]: {
+  [ErrorCode.UnknownMessage]: {
     title: t.PIN_MESSAGE_UNKNOWN_MESSAGE_TITLE,
     subtitle: t.PIN_MESSAGE_UNKNOWN_MESSAGE_BODY,
   },
@@ -52,15 +50,18 @@ const describePinError = ({ channel, code, message }: PinFailedProps) => {
 
   const title = intl.string(t.PIN_MESSAGE_TOO_MANY_TITLE);
 
-  if (code !== RESTJSONErrorCodes.MaximumNumberOfPinsReachedForTheChannel) {
+  if (code !== ErrorCode.TooManyPins) {
     return { title, subtitle: message };
   }
 
   return {
     title,
     subtitle: isDirectMessage(channel.type)
-      ? intl.formatToPlainString(t.PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL, { maxPins: MAX_PINS })
-      : intl.formatToPlainString(t.PIN_MESSAGE_TOO_MANY_BODY, { maxPins: MAX_PINS, channelName: channel.name ?? '' }),
+      ? intl.formatToPlainString(t.PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL, { maxPins: MaxCount.Pins })
+      : intl.formatToPlainString(t.PIN_MESSAGE_TOO_MANY_BODY, {
+          maxPins: MaxCount.Pins,
+          channelName: channel.name ?? '',
+        }),
   };
 };
 

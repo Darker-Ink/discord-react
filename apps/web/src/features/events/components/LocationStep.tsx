@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { Ref } from 'react';
 import { ChannelType, GuildScheduledEventEntityType } from 'discord-api-types/v10';
@@ -112,7 +113,7 @@ export const LocationStep = ({
           label={intl.string(t.GUILD_EVENT_LOCATION_ELSEWHERE_FIELD_LABEL)}
           required
           placeholder={intl.string(t.GUILD_EVENT_LOCATION_OPTION_ELSEWHERE_PLACEHOLDER)}
-          maxLength={100}
+          maxLength={MaxLength.EventLocation}
           value={draft.location}
           onChange={(location) => onChange({ location })}
           inputRef={locationRef}

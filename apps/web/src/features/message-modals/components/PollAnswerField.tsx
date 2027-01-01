@@ -1,7 +1,8 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { TextInput, TrashIcon } from 'discord-mana';
-import { MAX_ANSWER_LENGTH, type AnswerDraft } from '@/features/message-modals/lib/pollDraft';
+import { type AnswerDraft } from '@/features/message-modals/lib/pollDraft';
 import type { EmojiPickerOptions } from '@/shared/components/EmojiButton';
 import { PollEmojiButton } from './PollEmojiButton';
 
@@ -64,7 +65,7 @@ export const PollAnswerField = ({
         placeholder={intl.string(t.CREATE_POLL_ANSWER_PLACEHOLDER)}
         autoFocus={autoFocus}
         value={answer.text}
-        maxLength={MAX_ANSWER_LENGTH}
+        maxLength={MaxLength.PollAnswer}
         error={error}
         inputRef={inputRef}
         onChange={onTextChange}

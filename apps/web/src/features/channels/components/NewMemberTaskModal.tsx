@@ -1,3 +1,4 @@
+import { MaxLength, MinLength, NewMemberActionType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState, type ReactNode } from 'react';
 import {
@@ -15,9 +16,6 @@ import { FormModal } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import {
-  MAX_TASK_LENGTH,
-  MIN_TASK_LENGTH,
-  TaskAction,
   canEveryoneDo,
   canHaveTask,
   describeChatting,
@@ -68,8 +66,8 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 );
 
 const PERMISSION_ERRORS = {
-  [TaskAction.View]: t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_VIEW_INVALID_FOR_CHANNEL,
-  [TaskAction.Chat]: t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_CHAT_INVALID_FOR_CHANNEL,
+  [NewMemberActionType.View]: t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_VIEW_INVALID_FOR_CHANNEL,
+  [NewMemberActionType.Chat]: t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_CHAT_INVALID_FOR_CHANNEL,
 };
 
 /** Something for new members to do first, shown in the server guide. */
@@ -91,7 +89,8 @@ export const NewMemberTaskModal = ({
 
   const channel = channels.find(({ id }) => id === channelId);
 
-  const isAllowed = (option: TaskAction) => !channel || canEveryoneDo(option, channel, guildId, everyonePermissions);
+  const isAllowed = (option: NewMemberActionType) =>
+    !channel || canEveryoneDo(option, channel, guildId, everyonePermissions);
 
   const availableChannels = channels.filter(
     (option) =>
@@ -99,7 +98,7 @@ export const NewMemberTaskModal = ({
       (option.id === task?.channel_id || !usedChannelIds.includes(option.id)),
   );
 
-  const isTooShort = title.length > 0 && title.trim().length < MIN_TASK_LENGTH;
+  const isTooShort = title.length > 0 && title.trim().length < MinLength.NewMemberTask;
   const isActionAllowed = action !== undefined && isAllowed(action);
 
   const save = () => {
@@ -133,13 +132,13 @@ export const NewMemberTaskModal = ({
         <TextInput
           aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE)}
           placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE_PLACEHOLDER)}
-          maxLength={MAX_TASK_LENGTH}
+          maxLength={MaxLength.NewMemberTask}
           value={title}
           onChange={setTitle}
           error={
             isTooShort
               ? intl.formatToPlainString(t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TITLE_REQUIRED, {
-                  minLength: MIN_TASK_LENGTH,
+                  minLength: MinLength.NewMemberTask,
                 })
               : undefined
           }
@@ -166,11 +165,15 @@ export const NewMemberTaskModal = ({
           onChange={setAction}
           options={[
             {
-              value: TaskAction.View,
+              value: NewMemberActionType.View,
               name: intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_VIEW),
-              disabled: !isAllowed(TaskAction.View),
+              disabled: !isAllowed(NewMemberActionType.View),
             },
-            { value: TaskAction.Chat, name: describeChatting(channel), disabled: !isAllowed(TaskAction.Chat) },
+            {
+              value: NewMemberActionType.Chat,
+              name: describeChatting(channel),
+              disabled: !isAllowed(NewMemberActionType.Chat),
+            },
           ]}
         />
 

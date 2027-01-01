@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import { useState } from 'react';
 import { AccessibilityAnnouncer, CheckboxGroup, type ModalRenderProps } from 'discord-mana';
@@ -32,7 +33,7 @@ export const ReportRaidModal = ({ guildId, ...modalProps }: ReportRaidModalProps
       {...modalProps}
       title={intl.string(t.GUILD_REPORT_RAID_MODAL_TITLE)}
       subtitle={intl.format(t.GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE, {
-        onClick: () => window.open(helpArticle('10989121220631'), '_blank', 'noreferrer'),
+        onClick: () => window.open(helpArticle(HelpArticle.RaidReports), '_blank', 'noreferrer'),
       })}
       submitText={intl.string(t.SUBMIT)}
       onSubmit={report}

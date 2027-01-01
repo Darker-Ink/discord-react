@@ -1,8 +1,9 @@
+import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { HiddenVisually, Modal, SearchBar, Stack, Tabs, Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { showBulkResult } from '@/features/moderation/lib/resultToasts';
-import { MAX_ROLES, type RoleAction, type RoleSummary } from '@/features/moderation/lib/roles';
+import { type RoleAction, type RoleSummary } from '@/features/moderation/lib/roles';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
@@ -41,7 +42,7 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
 
   const text = TEXTS[action];
   const selectedIds = selected[action];
-  const isFull = selectedIds.size >= MAX_ROLES;
+  const isFull = selectedIds.size >= MaxCount.ChangedRoles;
 
   const countHolders = (role: RoleSummary) => members.filter((member) => member.roles.includes(role.id)).length;
 
@@ -121,7 +122,10 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
           ? {
               type: 'info',
               role: 'status',
-              message: intl.formatToPlainString(t.MEMBER_SAFETY_BULK_ROLE_TOO_MANY_ROLES, { max: MAX_ROLES }),
+
+              message: intl.formatToPlainString(t.MEMBER_SAFETY_BULK_ROLE_TOO_MANY_ROLES, {
+                max: MaxCount.ChangedRoles,
+              }),
             }
           : undefined
       }

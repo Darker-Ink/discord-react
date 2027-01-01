@@ -1,3 +1,4 @@
+import { MinLength, ExpressionLimits } from '@discord/core';
 import { useState } from 'react';
 import {
   Stack,
@@ -17,7 +18,6 @@ import { RelatedEmojiField } from '@/features/server-settings/components/Related
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
 import {
   LOTTIE_EXTENSION,
-  MAX_STICKER_SIZE,
   STICKER_EXTENSIONS,
   isLottieFile,
   prepareSticker,
@@ -33,10 +33,6 @@ interface StickerModalProps extends ModalRenderProps {
 
   emojiGuilds?: EmojiPickerGuild[];
 }
-
-const MIN_LENGTH = 2;
-const MAX_NAME_LENGTH = 30;
-const MAX_DESCRIPTION_LENGTH = 100;
 
 type StickerFile = Pick<APISticker, 'id' | 'format_type'>;
 
@@ -78,8 +74,10 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
 
   const canUploadLottie = guild.features.some((feature) => feature === 'VERIFIED' || feature === 'PARTNERED');
 
-  const hasDescription = !description || description.length >= MIN_LENGTH;
-  const canSubmit = !!emoji && name.length >= MIN_LENGTH && hasDescription && (!!sticker || (!!file && !fileError));
+  const hasDescription = !description || description.length >= MinLength.StickerDescription;
+
+  const canSubmit =
+    !!emoji && name.length >= MinLength.StickerName && hasDescription && (!!sticker || (!!file && !fileError));
 
   const save = async () => {
     const details = { name, description, tags: emoji?.id ?? emoji?.name ?? '' };
@@ -109,7 +107,7 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
       title={intl.string(t.GUILD_STICKER_UPLOAD_TITLE)}
       subtitle={intl.formatToPlainString(
         canUploadLottie ? t.GUILD_STICKER_UPLOAD_DESCRIPTION : t.GUILD_STICKER_UPLOAD_DESCRIPTION_NO_LOTTIE,
-        { fileSize: formatMaxSize(MAX_STICKER_SIZE) },
+        { fileSize: formatMaxSize(ExpressionLimits.StickerFile) },
       )}
       submitText={sticker ? intl.string(t.GUILD_STICKERS_UPDATE) : intl.string(t.UPLOAD)}
       cancelText={intl.string(t.NEVERMIND)}
@@ -140,10 +138,10 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
             extensions={canUploadLottie ? [...STICKER_EXTENSIONS, LOTTIE_EXTENSION] : STICKER_EXTENSIONS}
             wrongTypeText={() => intl.string(t.GUILD_STICKER_UNKNOWN_MIME_TYPE)}
             sizeLimit={{
-              maxSize: MAX_STICKER_SIZE,
+              maxSize: ExpressionLimits.StickerFile,
 
               tooBigText: intl.formatToPlainString(t.GUILD_STICKER_FILE_TOO_BIG, {
-                maxSize: formatMaxSize(MAX_STICKER_SIZE),
+                maxSize: formatMaxSize(ExpressionLimits.StickerFile),
               }),
             }}
             prepare={prepareSticker}
@@ -156,7 +154,7 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
           label={intl.string(t.GUILD_STICKER_UPLOAD_NAME_TITLE)}
           required
           placeholder={intl.string(t.GUILD_STICKER_UPLOAD_NAME_PLACEHOLDER)}
-          maxLength={MAX_NAME_LENGTH}
+          maxLength={ExpressionLimits.StickerName}
           value={name}
           onChange={setName}
         />
@@ -164,7 +162,7 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
         <TextArea
           label={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_TITLE)}
           placeholder={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_PLACEHOLDER)}
-          maxLength={MAX_DESCRIPTION_LENGTH}
+          maxLength={ExpressionLimits.StickerDescription}
           value={description}
           onChange={setDescription}
           helperText={intl.string(t.GUILD_STICKER_UPLOAD_DESCRIPTION_TOOLTIP)}

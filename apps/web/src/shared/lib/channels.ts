@@ -1,3 +1,4 @@
+import { THREAD_TYPES, VOCAL_CHANNEL_TYPES } from '@discord/core';
 import { ChannelType, PermissionFlagsBits, type APIOverwrite } from 'discord-api-types/v10';
 
 /** The parts of a channel or thread that pickers and modals show. */
@@ -19,14 +20,12 @@ const TEXT_LIKE_TYPES = new Set([
   ChannelType.GuildMedia,
 ]);
 
-const THREAD_TYPES = new Set([ChannelType.AnnouncementThread, ChannelType.PublicThread, ChannelType.PrivateThread]);
-
 /** Channels whose names are lowercase with dashes, like #new-channel. */
 export const isTextLike = (type: ChannelType) => TEXT_LIKE_TYPES.has(type);
 
 export const isThread = (type: ChannelType) => THREAD_TYPES.has(type);
 
-export const isVocal = (type: ChannelType) => type === ChannelType.GuildVoice || type === ChannelType.GuildStageVoice;
+export const isVocal = (type: ChannelType) => VOCAL_CHANNEL_TYPES.has(type);
 
 /** The name to use in a sentence: #general, "a thread" or Lounge. */
 export const getChannelLabel = ({ type, name }: Pick<ChannelSummary, 'type' | 'name'>) => {

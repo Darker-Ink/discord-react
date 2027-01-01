@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { MaxCount, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, ChevronSmallDownIcon, ForumTag, Popout, TagIcon } from 'discord-mana';
 import { useRef } from 'react';
@@ -10,15 +10,13 @@ import { toggleItem } from '@/features/forums/lib/toggleItem';
 import styles from './PostTags.module.css';
 import { PostTagSearch } from './PostTagSearch';
 
-const MAX_TAGS = 5;
-
 /** The tags of the post that the user is writing. */
 export const PostTags = ({ forum }: { forum: Channel }) => {
   const buttonRef = useRef<HTMLDivElement>(null);
   const { tagIds } = usePostForm(forum.id);
   const tags = useUsableTags(forum);
   const { ref, end, isOverflowing } = useFirstRow();
-  const isFull = tagIds.length >= MAX_TAGS;
+  const isFull = tagIds.length >= MaxCount.PostTags;
 
   if (tags.length === 0) {
     return null;

@@ -1,6 +1,6 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { FocusRing, Text } from 'discord-mana';
-import { MAX_NOTE_LENGTH } from '@/features/friends/hooks/useAddFriendForm';
 import styles from './RequestNoteField.module.css';
 
 interface RequestNoteFieldProps {
@@ -10,7 +10,7 @@ interface RequestNoteFieldProps {
 
 /** A few words for the other person. It's one line, whatever its height. */
 export const RequestNoteField = ({ value, onChange }: RequestNoteFieldProps) => {
-  const left = MAX_NOTE_LENGTH - value.length;
+  const left = MaxLength.FriendRequestNote - value.length;
 
   return (
     <div className={styles.field}>
@@ -18,7 +18,7 @@ export const RequestNoteField = ({ value, onChange }: RequestNoteFieldProps) => 
         <textarea
           className={styles.input}
           placeholder={intl.string(t.ADD_FRIEND_MESSAGE_LABEL)}
-          maxLength={MAX_NOTE_LENGTH}
+          maxLength={MaxLength.FriendRequestNote}
           autoCorrect="off"
           value={value}
           onChange={(event) => onChange(event.currentTarget.value)}

@@ -1,10 +1,10 @@
+import { MaxLength } from '@discord/core';
 import { useEffect, useRef, useState } from 'react';
 import { intl, t } from '@discord/i18n';
 import { ModalTransitionState, Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useUsernameCheck } from '@/features/account/hooks/useUsernameCheck';
 import type { AccountUser } from '@/features/account/lib/types';
-import { MAX_USERNAME_LENGTH } from '@/features/account/lib/username';
 import { client } from '@/shared/lib/client';
 import { PasswordField } from './PasswordField';
 
@@ -45,7 +45,7 @@ export const ChangeUsernameModal = ({ user, ...props }: ChangeUsernameModalProps
           name="username"
           autoComplete="username"
           inputRef={usernameRef}
-          maxLength={MAX_USERNAME_LENGTH}
+          maxLength={MaxLength.Username}
           value={username}
           helperText={intl.string(t.POMELO_EXISTING_FLOW_ERROR_INVALID)}
           successMessage={status?.isAvailable ? status.message : undefined}

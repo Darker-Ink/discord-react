@@ -1,6 +1,5 @@
+import { SECOND } from '@discord/core';
 import { useEffect, useState } from 'react';
-
-const SECOND = 1000;
 
 /** The time, updated every second until `until`. */
 export const useNow = (until = Infinity) => {

@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { APIError, type Channel } from '@discord/core';
+import { DEFAULT_BITRATE, APIError, type Channel } from '@discord/core';
 import { ChannelType, type APIOverwrite } from 'discord-api-types/v10';
 import type { MemberOrRole } from '@/shared/components/AudienceModal';
 import { formatChannelName, type ChannelSummary } from '@/shared/lib/channels';
@@ -16,8 +16,6 @@ import {
   type OwnMember,
 } from '@/features/channels/lib/permissions';
 import { client } from '@/shared/lib/client';
-
-const DEFAULT_BITRATE = 64_000;
 
 export interface ChannelToDuplicate extends ChannelSummary {
   type: CreatableChannelType;

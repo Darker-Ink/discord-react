@@ -1,4 +1,4 @@
-import { StickerAnimation } from '@discord/core';
+import { HelpArticle, StickerAnimation } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { accessibility, TOAST_DURATION } from '@discord/settings';
 import { AccessibilityPreferencesContext } from 'discord-mana';
@@ -24,7 +24,9 @@ const reducedMotion = toggle({
   title: t.ACCESSIBILITY_PREFERS_REDUCED_MOTION_ENABLE,
 
   useDescription: () =>
-    intl.format(t.ACCESSIBILITY_PREFERS_REDUCED_MOTION_SUBTITLE, { helpdeskArticle: helpArticle('360040613412') }),
+    intl.format(t.ACCESSIBILITY_PREFERS_REDUCED_MOTION_SUBTITLE, {
+      helpdeskArticle: helpArticle(HelpArticle.ReducedMotion),
+    }),
 
   useValue: useIsReduced,
   setValue: (isReduced) => motion.setValue(isReduced ? 'reduce' : 'no-preference'),

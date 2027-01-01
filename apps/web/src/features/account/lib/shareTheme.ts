@@ -1,10 +1,10 @@
+import { BaseTheme } from '@discord/core';
 import type { SavedCustomTheme } from '@discord/settings';
 import type { Destination } from '@/features/message-modals/lib/destinations';
 import { getDestinationChannelId } from '@/features/message-modals/lib/forward';
 import { client } from '@/shared/lib/client';
 
-/** Discord's numbers for the themes. */
-const BASE_THEMES: Record<SavedCustomTheme['theme'], number> = { light: 2, darker: 3 };
+const BASE_THEMES: Record<SavedCustomTheme['theme'], number> = { light: BaseTheme.Light, darker: BaseTheme.Darker };
 
 const toSharedTheme = ({ colors, gradientAngle, baseMix, theme }: SavedCustomTheme) => ({
   colors: colors.map((color) => color.replace('#', '')),

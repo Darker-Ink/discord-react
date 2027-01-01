@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, closeModal, Heading, Stack, Text, useFocusLock, VerificationLayer } from 'discord-mana';
 import { useEffect, useRef } from 'react';
@@ -5,7 +6,6 @@ import type { VerificationWay } from '@/features/account/lib/requiredActions';
 import { accountModals } from '@/features/account/modals';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { helpArticle, getSupportRequestURL } from '@/shared/lib/helpArticle';
-import { VERIFICATION_ARTICLE } from '@/features/account/lib/helpArticles';
 import { useEmailAfterPhone } from '@/features/account/hooks/useEmailAfterPhone';
 import styles from './RequiredActionScreen.module.css';
 
@@ -66,7 +66,9 @@ export const RequiredActionScreen = ({ ways }: RequiredActionScreenProps) => {
             <Heading variant="heading-xl/medium">{intl.string(t.VERIFICATION_TITLE)}</Heading>
 
             <Text variant="body-md/normal">
-              {intl.format(t.VERIFICATION_BODY_WITH_HELP_LINK_V2, { helpCenterURL: helpArticle(VERIFICATION_ARTICLE) })}
+              {intl.format(t.VERIFICATION_BODY_WITH_HELP_LINK_V2, {
+                helpCenterURL: helpArticle(HelpArticle.Verification),
+              })}
             </Text>
           </Stack>
 

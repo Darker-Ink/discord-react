@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { ChannelType, getMessageLimit, isPrivateChannel, Permissions, type Channel } from '@discord/core';
+import { MaxCount, ChannelType, getMessageLimit, isPrivateChannel, Permissions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   ChannelTextArea,
@@ -30,8 +30,6 @@ import { usePermissions } from '@/shared/hooks/usePermissions';
 import { DestinationRow } from './DestinationRow';
 import { ForwardPreview } from './ForwardPreview';
 import styles from './ForwardModal.module.css';
-
-const MAX_DESTINATIONS = 5;
 
 /** What the input works with until a place with a channel is picked. */
 const NO_CHANNEL: Channel = { id: '1', type: ChannelType.DM };
@@ -74,7 +72,7 @@ export const ForwardModal = ({
     destinations,
     initial: initialSelected,
     originId: message.channel_id,
-    limit: MAX_DESTINATIONS,
+    limit: MaxCount.ForwardDestinations,
   });
 
   const channel = useChannel(selected.map(getChannelId).find(Boolean)) ?? NO_CHANNEL;
@@ -136,7 +134,9 @@ export const ForwardModal = ({
         title={intl.string(t.MESSAGE_ACTION_FORWARD_TO)}
         subtitle={
           isFull
-            ? intl.formatToPlainString(t.MESSAGES_FORWARD_MAX_DESTINATION_COUNT, { count: MAX_DESTINATIONS })
+            ? intl.formatToPlainString(t.MESSAGES_FORWARD_MAX_DESTINATION_COUNT, {
+                count: MaxCount.ForwardDestinations,
+              })
             : intl.string(t.MESSAGE_FORWARD_SUBTITLE)
         }
         input={

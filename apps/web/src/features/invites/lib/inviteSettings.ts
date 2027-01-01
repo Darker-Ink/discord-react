@@ -1,11 +1,5 @@
+import { SecondsIn } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-
-const MINUTE = 60;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-
-/** Invites of servers with join applications can let people skip them. */
-export const APPLICATION_BYPASS = 1 << 3;
 
 export interface InviteSettings {
   /** In seconds. 0 never expires. */
@@ -24,7 +18,7 @@ export interface InviteSettings {
 }
 
 export const NEVER_EXPIRES = 0;
-export const DEFAULT_MAX_AGE = 7 * DAY;
+export const DEFAULT_MAX_AGE = 7 * SecondsIn.Day;
 
 /** "7 days" */
 const describeAge = (maxAge: number) => {
@@ -32,18 +26,27 @@ const describeAge = (maxAge: number) => {
     return intl.string(t.MAX_AGE_NEVER);
   }
 
-  if (maxAge < HOUR) {
-    return intl.formatToPlainString(t.DURATION_MINUTES, { minutes: maxAge / MINUTE });
+  if (maxAge < SecondsIn.Hour) {
+    return intl.formatToPlainString(t.DURATION_MINUTES, { minutes: maxAge / SecondsIn.Minute });
   }
 
-  return maxAge < DAY
-    ? intl.formatToPlainString(t.DURATION_HOURS, { hours: maxAge / HOUR })
-    : intl.formatToPlainString(t.DURATION_DAYS, { days: maxAge / DAY });
+  return maxAge < SecondsIn.Day
+    ? intl.formatToPlainString(t.DURATION_HOURS, { hours: maxAge / SecondsIn.Hour })
+    : intl.formatToPlainString(t.DURATION_DAYS, { days: maxAge / SecondsIn.Day });
 };
 
 const createOption = (value: number, label: string) => ({ id: String(value), value, label });
 
-const MAX_AGES = [30 * MINUTE, HOUR, 6 * HOUR, 12 * HOUR, DAY, 7 * DAY, NEVER_EXPIRES];
+const MAX_AGES = [
+  30 * SecondsIn.Minute,
+  SecondsIn.Hour,
+  6 * SecondsIn.Hour,
+  12 * SecondsIn.Hour,
+  SecondsIn.Day,
+  7 * SecondsIn.Day,
+  NEVER_EXPIRES,
+];
+
 const MAX_USES = [0, 1, 5, 10, 25, 50, 100];
 
 export const getMaxAgeOptions = () => MAX_AGES.map((age) => createOption(age, describeAge(age)));
@@ -61,21 +64,21 @@ export const describeExpiry = ({ maxAge, maxUses: numUses }: Pick<InviteSettings
   }
 
   // Half an hour is the only age under an hour.
-  if (maxAge < HOUR) {
+  if (maxAge < SecondsIn.Hour) {
     return numUses === 0
       ? intl.string(t.INVITE_EXPIRES_MINUTES)
       : intl.formatToPlainString(t.INVITE_EXPIRES_MINUTES_OR_USES, { numUses });
   }
 
-  if (maxAge < DAY) {
-    const numHours = maxAge / HOUR;
+  if (maxAge < SecondsIn.Day) {
+    const numHours = maxAge / SecondsIn.Hour;
 
     return numUses === 0
       ? intl.formatToPlainString(t.INVITE_EXPIRES_HOURS, { numHours })
       : intl.formatToPlainString(t.INVITE_EXPIRES_HOURS_OR_USES, { numHours, numUses });
   }
 
-  const numDays = maxAge / DAY;
+  const numDays = maxAge / SecondsIn.Day;
 
   return numUses === 0
     ? intl.formatToPlainString(t.INVITE_EXPIRES_DAYS_PLURAL, { numDays })

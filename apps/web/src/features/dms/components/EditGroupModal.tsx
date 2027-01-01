@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
@@ -77,7 +78,7 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
         <TextInput
           aria-label={intl.string(t.GROUP_NAME)}
           placeholder={getDefaultGroupName(group.recipients)}
-          maxLength={100}
+          maxLength={MaxLength.ChannelName}
           value={name}
           onChange={setName}
           autoFocus

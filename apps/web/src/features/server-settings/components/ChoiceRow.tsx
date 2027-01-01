@@ -1,8 +1,9 @@
+import { MaxLength } from '@discord/core';
 import { useState, type DragEvent, type KeyboardEvent } from 'react';
 import clsx from 'clsx';
 import { CircleXIcon, Clickable, DragIcon, IconButton, TextInput } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
-import { MAX_CHOICE_LENGTH, toSingleLine } from '@/features/server-settings/lib/formQuestions';
+import { toSingleLine } from '@/features/server-settings/lib/formQuestions';
 import styles from './ChoiceRow.module.css';
 
 interface ChoiceRowProps {
@@ -73,7 +74,7 @@ export const ChoiceRow = ({
         <TextInput
           autoFocus={autoFocus}
           placeholder={label}
-          maxLength={MAX_CHOICE_LENGTH}
+          maxLength={MaxLength.FormChoice}
           value={text}
           onChange={(value) => onChange(toSingleLine(value))}
         />

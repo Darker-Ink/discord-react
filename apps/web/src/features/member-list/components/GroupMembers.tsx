@@ -1,4 +1,4 @@
-import type { Channel, User } from '@discord/core';
+import { MaxCount, type Channel, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   AdvancedScrollerThin,
@@ -14,8 +14,6 @@ import { useRecipients } from '@/shared/hooks/useRecipients';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import styles from './MemberList.module.css';
 import { MemberRow } from './MemberRow';
-
-const MAX_PEOPLE = 10;
 
 const isLoaded = (user: User | null | undefined): user is User => Boolean(user);
 
@@ -45,7 +43,7 @@ export const GroupMembers = ({ channel }: { channel: Channel }) => {
           />
         ))}
 
-        {people.length < MAX_PEOPLE && (
+        {people.length < MaxCount.GroupMembers && (
           <div className={styles.invite}>
             <Button
               variant="secondary"

@@ -1,8 +1,8 @@
-import type { Message } from '@discord/core';
+import { MINUTE, type Message } from '@discord/core';
 import { isSystemMessage, MessageFlags, MessageType } from 'discord-mana';
 
 /** Messages by one author that are further apart don't share a header. */
-const LONGEST_GAP = 7 * 60 * 1000;
+const LONGEST_GAP = 7 * MINUTE;
 
 const COMMANDS: number[] = [MessageType.ChatInputCommand, MessageType.ContextMenuCommand];
 

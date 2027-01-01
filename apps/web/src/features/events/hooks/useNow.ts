@@ -1,5 +1,5 @@
+import { MINUTE } from '@discord/core';
 import { useEffect, useState } from 'react';
-import { MINUTE } from '@/features/events/lib/dates';
 
 /** The current time, updated every minute. */
 export const useNow = () => {

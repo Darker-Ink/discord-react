@@ -1,4 +1,4 @@
-import type { Message } from '@discord/core';
+import { HelpArticle, type Message } from '@discord/core';
 import { isThread } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { EyeIcon, ShieldIcon, Text } from 'discord-mana';
@@ -6,8 +6,6 @@ import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './AutomodNotice.module.css';
-
-const HELP_ARTICLE = '4421269296535';
 
 const getDefaultReason = (isEdit: boolean, isInThread: boolean) => {
   if (isEdit) {
@@ -48,7 +46,7 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
         {intl.format(t.ONLY_YOU_CAN_SEE_AND_DELETE_THESE, { count: 1, countMessages: 1, handleDelete: dismiss })}
 
         <Text tag="span" variant="body-xs/normal" color="interactive-text-default" className={styles.help}>
-          {intl.format(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_LEARN_MORE, { helpUrl: helpArticle(HELP_ARTICLE) })}
+          {intl.format(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_LEARN_MORE, { helpUrl: helpArticle(HelpArticle.AutoMod) })}
         </Text>
       </div>
     </>

@@ -1,4 +1,4 @@
-import { WishlistVisibility } from '@discord/core';
+import { HelpArticle, WishlistVisibility } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   IconButton,
@@ -15,8 +15,6 @@ import {
 import { useRef } from 'react';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
-
-const ARTICLE = '4403147417623#h_01K6DY1CJBBQHBFPETCDTJH';
 
 interface WishlistMenuButtonProps {
   isPublic: boolean;
@@ -55,7 +53,7 @@ export const WishlistMenuButton = ({ isPublic, onError }: WishlistMenuButtonProp
                 id="learn-more"
                 label={intl.string(t.LEARN_MORE)}
                 icon={LinkExternalSmallIcon}
-                action={() => window.open(helpArticle(ARTICLE), '_blank', 'noopener,noreferrer')}
+                action={() => window.open(helpArticle(HelpArticle.Wishlists), '_blank', 'noopener,noreferrer')}
               />
             </MenuGroup>
           </Menu>

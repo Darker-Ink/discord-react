@@ -1,8 +1,6 @@
+import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Modal, Text, TextButton, type ModalAction, type ModalRenderProps } from 'discord-mana';
-
-/** Discord only accepts all of them when there are few enough. */
-const ACCEPT_LIMIT = 200;
 
 interface PendingApplicationsModalProps extends ModalRenderProps {
   count: number;
@@ -18,7 +16,7 @@ export const PendingApplicationsModal = ({
   ...modalProps
 }: PendingApplicationsModalProps) => {
   const { onClose } = modalProps;
-  const canAcceptAll = count <= ACCEPT_LIMIT;
+  const canAcceptAll = count <= MaxCount.AcceptedJoinRequests;
 
   const closeAnd = (action?: () => unknown) => () => {
     onClose();

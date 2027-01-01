@@ -1,4 +1,4 @@
-import { APIError, isUnsolvedCaptcha } from '@discord/core';
+import { DiscordURL, APIError, isUnsolvedCaptcha } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
@@ -8,7 +8,6 @@ import { EMPTY_DATE, formatDate, type DateOfBirth } from '@/features/auth/lib/da
 import { loadLocationMetadata, locationStore } from '@/features/auth/lib/locationMetadata';
 import { getTypedEmail } from '@/features/auth/lib/typedEmail';
 import { client } from '@/shared/lib/client';
-import { STATUS_URL } from '@/shared/lib/statusPage';
 
 /** By the names that Discord gives them. */
 interface RegistrationValues {
@@ -89,7 +88,7 @@ export const useRegistration = (onTooYoung: () => void) => {
       }
 
       if (!(reason instanceof APIError)) {
-        throw new UserError(intl.formatToPlainString(t.FORM_ERROR_GENERIC, { statusPageURL: STATUS_URL }));
+        throw new UserError(intl.formatToPlainString(t.FORM_ERROR_GENERIC, { statusPageURL: DiscordURL.Status }));
       }
 
       if (typeof reason.body.retry_after === 'number') {

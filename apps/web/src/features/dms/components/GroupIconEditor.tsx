@@ -1,11 +1,9 @@
+import { MAX_GROUP_ICON_SIZE } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, GroupIcon, PencilIcon } from 'discord-mana';
 import { selectImage } from '@/features/account/lib/imageModals';
 import styles from './GroupIconEditor.module.css';
-
-/** In bytes. */
-const MAX_ICON_SIZE = 8 * 1024 * 1024;
 
 interface GroupIconEditorProps {
   /** A URL or data URI. */
@@ -24,7 +22,7 @@ export const GroupIconEditor = ({ image, onChange, size = 'lg' }: GroupIconEdito
     void selectImage.open({
       shape: 'avatar',
       title: intl.string(t.CHANGE_ICON),
-      maxSize: MAX_ICON_SIZE,
+      maxSize: MAX_GROUP_ICON_SIZE,
       onSelect: onChange,
     });
   };

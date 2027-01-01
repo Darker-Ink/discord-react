@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import { Card, CardTypes, Text, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
@@ -5,8 +6,6 @@ import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { changeNickname } from '@/features/users/lib/actions';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './NicknameModal.module.css';
-
-const MAX_LENGTH = 32;
 
 interface NicknameModalProps extends ModalRenderProps {
   guildId: string;
@@ -59,7 +58,7 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
         label={intl.string(canChange ? t.NICKNAME : t.CHANGE_NICKNAME_LABEL_DISABLED)}
         disabled={!canChange}
         inputRef={inputRef}
-        maxLength={MAX_LENGTH}
+        maxLength={MaxLength.Nickname}
         spellCheck={false}
         placeholder={getDisplayName({ ...user, nick: null })}
         value={nickname}

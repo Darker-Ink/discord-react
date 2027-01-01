@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { intl, t } from '@discord/i18n';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
-import type { SecurityKey } from '@discord/core';
+import { MaxLength, type SecurityKey } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 export interface RenameSecurityKeyModalProps extends ModalRenderProps {
@@ -26,7 +26,7 @@ export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurity
           required
           autoFocus
           placeholder={securityKey.name}
-          maxLength={32}
+          maxLength={MaxLength.SecurityKeyName}
           value={name}
           error={form.fieldErrors.name ?? form.error}
           onChange={setName}

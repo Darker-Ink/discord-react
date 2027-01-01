@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { MaxLength, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { FocusRing, Heading, textVariantClassNames } from 'discord-mana';
@@ -11,8 +11,6 @@ import { changePostForm, closePostForm } from '@/features/forums/lib/postForm';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import { FormError } from './FormError';
 import styles from './PostTitleField.module.css';
-
-const MAX_LENGTH = 100;
 
 interface PostTitleFieldProps {
   forum: Channel;
@@ -93,7 +91,7 @@ export const PostTitleField = ({ forum, onFocusText }: PostTitleFieldProps) => {
           ref={ref}
           className={clsx(styles.title, textVariantClassNames['heading-lg/semibold'], !isOpen && styles.collapsed)}
           rows={1}
-          maxLength={MAX_LENGTH}
+          maxLength={MaxLength.ChannelName}
           value={name}
           placeholder={intl.string(getPlaceholder())}
           autoCorrect="off"

@@ -3,9 +3,6 @@ import type { RecentAvatar } from '@discord/core';
 import { getImageURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 
-/** How many Discord keeps. */
-export const MAX_RECENT_AVATARS = 6;
-
 interface AvatarImageOptions {
   size: number;
 

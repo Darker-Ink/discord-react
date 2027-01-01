@@ -1,10 +1,10 @@
+import { MinLength } from '@discord/core';
 import { useState } from 'react';
 import { Button, CloseButton, Heading, Stack, Text, TextInput } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { useCloseGuard, useSubmit } from '@/features/modals';
 import type { ServerOption } from '@/features/server-settings/components/ServerSelect';
 import {
-  MIN_EMOJI_NAME_LENGTH,
   cleanEmojiName,
   createEmojiImage,
   describeEmojiError,
@@ -104,7 +104,7 @@ export const EmojiEditor = ({
     (caught) => setError(describeEmojiError(caught)),
   );
 
-  const canSubmit = !!crop.layout && !!guildId && !serverError && name.length >= MIN_EMOJI_NAME_LENGTH;
+  const canSubmit = !!crop.layout && !!guildId && !serverError && name.length >= MinLength.EmojiName;
 
   return (
     <form

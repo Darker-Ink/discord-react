@@ -1,9 +1,9 @@
+import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import { OverwriteType, type APIRole } from 'discord-api-types/v10';
 import { Text, type ModalRenderProps } from 'discord-mana';
 import { ModalForm, useSubmit } from '@/features/modals';
-import { MAX_NEW_MEMBERS } from '@/features/moderation/lib/roles';
 import { AudienceModal, type MemberOrRole } from '@/shared/components/AudienceModal';
 import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
@@ -42,13 +42,13 @@ export const AddRoleMembersModal = ({ guildId, role, members, onSearch, ...props
         {...props}
         title={intl.string(t.ROLE_ADD_MEMBERS_TITLE)}
         subtitle={intl.format(t.ROLE_ADD_MEMBERS_ROLE_DESCRIPTION, {
-          numMembers: MAX_NEW_MEMBERS,
+          numMembers: MaxCount.AddedRoleMembers,
           roleName: role.name,
         })}
         audience={audience}
         selected={selected}
         onChange={setSelected}
-        limit={MAX_NEW_MEMBERS}
+        limit={MaxCount.AddedRoleMembers}
         onSearchMembers={onSearch}
         placeholder={intl.string(t.ROLE_ADD_MEMBERS_SEARCH)}
         hint={

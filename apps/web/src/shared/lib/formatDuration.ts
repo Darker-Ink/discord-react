@@ -1,15 +1,12 @@
+import { SecondsIn } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-
-const MINUTE = 60;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
 export const splitDuration = (seconds: number) => ({
-  hours: Math.floor(seconds / HOUR),
-  minutes: Math.floor((seconds % HOUR) / MINUTE),
-  seconds: seconds % MINUTE,
+  hours: Math.floor(seconds / SecondsIn.Hour),
+  minutes: Math.floor((seconds % SecondsIn.Hour) / SecondsIn.Minute),
+  seconds: seconds % SecondsIn.Minute,
 });
 
 /** 65 → `1:05`, 3665 → `1:01:05`. */
@@ -21,8 +18,8 @@ export const formatClock = (total: number) => {
 
 /** 65 → `00h 01m 05s`. Days are only there when it takes that long. */
 export const formatCountdown = (total: number) => {
-  const { hours, minutes, seconds } = splitDuration(total % DAY);
-  const days = Math.floor(total / DAY);
+  const { hours, minutes, seconds } = splitDuration(total % SecondsIn.Day);
+  const days = Math.floor(total / SecondsIn.Day);
 
   const parts = [
     { value: hours, unit: t.COUNTDOWN_UNITS_HOURS },

@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Button, FocusRing, Heading, Text } from 'discord-mana';
@@ -7,8 +8,6 @@ import { useAddFriendForm } from '@/features/friends/hooks/useAddFriendForm';
 import { blockExtraCharacters, getMissingDigits } from '@/features/friends/lib/discriminator';
 import styles from './AddFriendForm.module.css';
 import { RequestNoteField } from './RequestNoteField';
-
-const MAX_USERNAME_LENGTH = 37;
 
 export const AddFriendForm = () => {
   const id = useId();
@@ -39,7 +38,7 @@ export const AddFriendForm = () => {
                 ref={inputRef}
                 className={styles.username}
                 name="add-friend"
-                maxLength={MAX_USERNAME_LENGTH}
+                maxLength={MaxLength.OldUsername}
                 autoComplete="off"
                 placeholder={placeholder}
                 aria-label={placeholder}

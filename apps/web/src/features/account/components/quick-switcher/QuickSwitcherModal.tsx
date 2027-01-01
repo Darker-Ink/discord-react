@@ -1,10 +1,10 @@
+import { HelpArticle } from '@discord/core';
 import { useEffect, useId, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { intl, t } from '@discord/i18n';
 import { BaseModal, FocusRing, ListAuto, type ModalRenderProps } from 'discord-mana';
 import { useContextMenu, type ContextMenuProps } from '@/shared/hooks/useContextMenu';
-import { ExternalLink } from '@/shared/components/ExternalLink';
+import { HelpLink } from '@/shared/components/ExternalLink';
 import { useSelectedRow } from '@/features/account/hooks/useSelectedRow';
-import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';
 import type { QuickSwitcherResult, QuickSwitcherRow as Row } from '@/features/account/lib/quickSwitcher/types';
 import styles from './QuickSwitcherModal.module.css';
 import { QuickSwitcherRow } from './QuickSwitcherRow';
@@ -138,7 +138,7 @@ export const QuickSwitcherModal = ({
               <div className={styles.emptyNote}>{intl.string(t.QUICKSWITCHER_EMPTY_TEXT)}</div>
 
               <div className={styles.emptyLink}>
-                <ExternalLink href={QUICK_SWITCHER_ARTICLE}>{intl.string(t.QUICKSWITCHER_EMPTY_CTA)}</ExternalLink>
+                <HelpLink article={HelpArticle.QuickSwitcher}>{intl.string(t.QUICKSWITCHER_EMPTY_CTA)}</HelpLink>
               </div>
             </div>
           )}

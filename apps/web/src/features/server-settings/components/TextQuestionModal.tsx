@@ -1,9 +1,10 @@
+import { MaxLength } from '@discord/core';
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import type { TextField } from '@/features/guilds/lib/verificationForm';
-import { MAX_QUESTION_LENGTH, readQuestion, toSingleLine } from '@/features/server-settings/lib/formQuestions';
+import { readQuestion, toSingleLine } from '@/features/server-settings/lib/formQuestions';
 
 interface TextQuestionModalProps extends ModalRenderProps {
   type: TextField['field_type'];
@@ -45,7 +46,7 @@ export const TextQuestionModal = ({ type, question, onSave, ...props }: TextQues
       <TextInput
         autoFocus
         placeholder={intl.string(t.MEMBER_VERIFICATION_FIELD_QUESTION)}
-        maxLength={MAX_QUESTION_LENGTH}
+        maxLength={MaxLength.FormQuestion}
         value={label}
         onChange={(value) => {
           setLabel(toSingleLine(value));

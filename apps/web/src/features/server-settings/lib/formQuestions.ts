@@ -4,11 +4,6 @@ import type { ChoiceField, TextField } from '@/features/guilds/lib/verificationF
 
 export type FormQuestion = TextField | ChoiceField;
 
-export const MAX_QUESTION_LENGTH = 300;
-export const MAX_CHOICE_LENGTH = 150;
-export const MAX_CHOICES = 8;
-export const MIN_CHOICES = 2;
-
 /** Pasted text can have more than one line. */
 export const toSingleLine = (text: string) => text.replaceAll(/\r\n|\n|\r/g, ' ');
 

@@ -1,4 +1,4 @@
-import { APIError } from '@discord/core';
+import { HttpStatus, APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Stack, type APIAttachment, type APIMessage } from 'discord-mana';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
@@ -18,7 +18,7 @@ interface ChannelMessageProps extends MessageProps {
 }
 
 const describePublishError = (error: unknown) => {
-  if (!(error instanceof APIError) || error.status !== 429) {
+  if (!(error instanceof APIError) || error.status !== HttpStatus.TooManyRequests) {
     return intl.string(t.PUBLISH_FOLLOWED_NEWS_GENERIC_BODY);
   }
 

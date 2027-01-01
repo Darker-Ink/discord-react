@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { omit } from '@discord/core';
+import { MaxCount, omit } from '@discord/core';
 import {
   createAnswer,
   createPollDraft,
   findPollErrors,
   hasPollErrors,
-  MAX_ANSWERS,
   type AnswerDraft,
   type PollDraft,
   type PollErrors,
@@ -64,7 +63,7 @@ export const usePollDraft = (initial?: Partial<PollDraft>) => {
     addAnswer,
     removeAnswer,
     validate,
-    canAddAnswer: answers.length < MAX_ANSWERS,
+    canAddAnswer: answers.length < MaxCount.PollAnswers,
     canRemoveAnswer: answers.length > 1,
   };
 };

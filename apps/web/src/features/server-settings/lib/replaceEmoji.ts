@@ -1,4 +1,4 @@
-import { APIError } from '@discord/core';
+import { HttpStatus, APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { defineAlert } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -13,7 +13,7 @@ export const replaceEmoji = async (guildId: string, emojiId: string, replacement
   try {
     await client.expressions.deleteEmoji(guildId, emojiId, replacementId);
   } catch (error) {
-    if (!(error instanceof APIError && error.status === 429)) {
+    if (!(error instanceof APIError && error.status === HttpStatus.TooManyRequests)) {
       throw error;
     }
 

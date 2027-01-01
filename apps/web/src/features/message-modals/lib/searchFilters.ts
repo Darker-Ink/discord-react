@@ -1,3 +1,5 @@
+import { MaxLength } from '@discord/core';
+
 export type MediaKind = 'link' | 'embed' | 'poll' | 'file' | 'video' | 'image' | 'sound' | 'sticker' | 'forward';
 export type AuthorType = 'user' | 'bot' | 'webhook';
 export type DateRelation = 'before' | 'after' | 'during';
@@ -54,9 +56,6 @@ const serialize = ({ dates, ...others }: SearchFilters) => {
 
 export const areFiltersEqual = (a: SearchFilters, b: SearchFilters) => serialize(a) === serialize(b);
 
-/** A search is one line of text with all filters in it, and Discord takes no more than this. */
-const MAX_QUERY_LENGTH = 512;
-
 /** "2026-12-31" */
 const DATE_LENGTH = 10;
 
@@ -79,5 +78,5 @@ export const isSearchTooLong = (filters: SearchFilters, getName: (id: string) =>
   const lengths = [...parts.map(({ length }) => length), ...dates, ...pinned];
   const spaces = Math.max(lengths.length - 1, 0);
 
-  return lengths.reduce((total, length) => total + length, spaces) > MAX_QUERY_LENGTH;
+  return lengths.reduce((total, length) => total + length, spaces) > MaxLength.SearchQuery;
 };

@@ -1,4 +1,5 @@
 import {
+  SecondsIn,
   ActivityTrait,
   DAY,
   getActivityTrait,
@@ -27,7 +28,6 @@ import { getTimeSince } from './timeSince';
 const NEW_RELEASE_DAYS = 7;
 const MIN_STREAK = 3;
 const STREAK_LENGTH = 2 * DAY;
-const SECONDS_PER_HOUR = 3600;
 const MONTH = 30 * DAY;
 
 type Entry<Type extends RecentActivityEntry['content_type']> = Extract<RecentActivityEntry, { content_type: Type }>;
@@ -35,7 +35,7 @@ type Entry<Type extends RecentActivityEntry['content_type']> = Extract<RecentAct
 type MaybeFact = RecentActivityFact | false | undefined;
 
 const getHours = (entry: RecentActivityEntry) => {
-  return Math.round((getActivityTrait(entry, ActivityTrait.DurationSeconds)?.duration_seconds ?? 0) / SECONDS_PER_HOUR);
+  return Math.round((getActivityTrait(entry, ActivityTrait.DurationSeconds)?.duration_seconds ?? 0) / SecondsIn.Hour);
 };
 
 const getTime = (entry: RecentActivityEntry, icon: RecentActivityFact['icon']): RecentActivityFact => ({

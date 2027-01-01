@@ -8,6 +8,7 @@ import { route, type Path } from '@core/lib/route';
 
 export {
   ActivityType,
+  BaseThemeType as BaseTheme,
   ChannelFlags,
   ChannelType,
   ForumLayoutType as ForumLayout,
@@ -39,6 +40,13 @@ export const SECOND = 1000;
 export const MINUTE = 60 * SECOND;
 export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
+
+/** For what the API counts in seconds, like how long an invite works. */
+export const SecondsIn = {
+  Minute: 60,
+  Hour: 60 * 60,
+  Day: 24 * 60 * 60,
+};
 
 /** The first second of 2015. Ids count from here. */
 export const DISCORD_EPOCH = 1_420_070_400_000;
@@ -825,6 +833,16 @@ export const Routes = {
 
 // API errors
 
+/** The ones that mean something by themselves. */
+export const HttpStatus = {
+  Forbidden: 403,
+  Conflict: 409,
+  TooManyRequests: 429,
+
+  /** This one and everything above it is Discord's fault. */
+  ServerError: 500,
+} as const;
+
 /** The ones that are handled in a special way. https://docs.discord.food/topics/errors#json-error-codes */
 export const ErrorCode = {
   UnknownIntegration: 10005,
@@ -839,16 +857,24 @@ export const ErrorCode = {
   /** Discord doesn't know how old the user is, and this needs an age check. */
   AgeNotConfirmed: 20086,
 
-  TooManyPins: 30003,
+  TooManyGuilds: 30001,
   TooManyFriends: 30002,
+  TooManyPins: 30003,
+  TooManyWebhooks: 30007,
+  TooManyEmojis: 30008,
   TooManyReactions: 30010,
   TooManyAttachments: 30015,
+  TooManyInvites: 30016,
+  TooManyAnimatedEmojis: 30018,
+  GuildFull: 30019,
 
   /** The server is too small for insights. */
   TooFewMembers: 30029,
 
+  TooManyThreadMembers: 30033,
   TotalUploadSizeTooLarge: 30053,
   TooManyBlockedUsers: 30059,
+  TooManySavedMessages: 30074,
   TooManyFriendRequests: 30078,
   Unauthorized: 40001,
   UserBanned: 40007,
@@ -859,10 +885,19 @@ export const ErrorCode = {
   EmptyFile: 40006,
   LimitedAccess: 40068,
   InvitesPaused: 40069,
+  MissingAccess: 50001,
   CannotMessageUser: 50007,
   MissingPermissions: 50013,
+  MessageFromOtherChannel: 50019,
+  SystemMessage: 50021,
+  InvalidFormBody: 50035,
+  UploadTooLarge: 50045,
   InvalidFile: 50046,
+  ThreadArchived: 50083,
+  UnavailableInCountry: 50095,
+  CannotFriendSelf: 50096,
   InvalidUserSettings: 50105,
+  CannotResizeImage: 50138,
   UploadNotFound: 50146,
   CannotMessageGameFriend: 50251,
   CannotMessageOfflineAccount: 50252,
@@ -917,6 +952,9 @@ export const PROVISIONAL_ACCOUNT_FLAG = 1 << 23;
 
 /** The flag of a private channel that's not in the list, like the ones of games. */
 export const UNLISTED_CHANNEL_FLAG = 1 << 26;
+
+/** A flag that `ChannelFlags` doesn't have: everything in the channel is a spoiler. */
+export const SPOILER_CHANNEL_FLAG = 1 << 21;
 
 /** DMs and group DMs. */
 export const PRIVATE_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([ChannelType.DM, ChannelType.GroupDM]);
@@ -1107,6 +1145,9 @@ export const MAX_ATTACHMENTS = 10;
 /** All files of a message together. */
 export const MAX_ATTACHMENTS_SIZE = 500 * MEGABYTE;
 
+/** In front of the name of a file that's a spoiler. Older clients only know it from that. */
+export const SPOILER_PREFIX = 'SPOILER_';
+
 /** Missing in discord-api-types: news from a server's hub, like a new leader of the leaderboard. */
 export const SERVER_HUB_MESSAGE_TYPE = 69;
 
@@ -1145,6 +1186,22 @@ export const GuildVisibility = {
 } as const;
 
 export type GuildVisibility = (typeof GuildVisibility)[keyof typeof GuildVisibility];
+
+export const InviteFlags = {
+  /** For people who leave when they disconnect from voice. */
+  IsGuest: 1 << 0,
+
+  /** Lets people in without answering the server's form. */
+  SkipsApplication: 1 << 3,
+} as const;
+
+/** What finishes a task for new members. */
+export const NewMemberActionType = {
+  View: 0,
+  Chat: 1,
+} as const;
+
+export type NewMemberActionType = (typeof NewMemberActionType)[keyof typeof NewMemberActionType];
 
 /** Whether everyone in a server can see its hub, or only those who manage it. */
 export const ServerHubStatus = {
@@ -1260,6 +1317,118 @@ export const ExpressionLimits = {
   SoundDuration: 5.2,
 } as const;
 
+// Limits
+
+/** The longest text that Discord takes, in characters. What's about emojis and the like is in `ExpressionLimits`. */
+export const MaxLength = {
+  /** Without Nitro. */
+  Message: 2000,
+
+  AttachmentDescription: 1024,
+
+  /** All words and filters together. */
+  SearchQuery: 512,
+
+  PollQuestion: 300,
+  PollAnswer: 55,
+  Username: 32,
+
+  /** A name from before usernames were unique, with `#` and four digits. */
+  OldUsername: 37,
+
+  /** Also for the name that's the same in every server. */
+  Nickname: 32,
+
+  CustomStatus: 128,
+
+  /** What goes along with a friend request. */
+  FriendRequestNote: 120,
+
+  SecurityKeyName: 32,
+  GuildName: 100,
+  FolderName: 32,
+
+  /** For channels, threads and groups. */
+  ChannelName: 100,
+
+  ForumTag: 20,
+  VoiceStatus: 500,
+  StageTopic: 120,
+  EventName: 100,
+  EventLocation: 100,
+  EventDescription: 1000,
+
+  /** For the audit log. */
+  Reason: 512,
+
+  /** What people see when the server doesn't let them in. */
+  RejectionReason: 160,
+
+  /** What automod says when it blocks a message. */
+  AutoModMessage: 300,
+
+  ServerRule: 300,
+  FormQuestion: 300,
+  FormChoice: 150,
+  FormShortAnswer: 150,
+  FormLongAnswer: 1000,
+  OnboardingAnswer: 50,
+  OnboardingAnswerDescription: 100,
+  WelcomeMessage: 300,
+  NewMemberTask: 60,
+  ResourceTitle: 30,
+  ResourceDescription: 200,
+  Domain: 253,
+} as const;
+
+/** The shortest text that Discord takes, in characters. */
+export const MinLength = {
+  Username: 2,
+  EmojiName: 2,
+  StickerName: 2,
+  StickerDescription: 2,
+  SoundName: 2,
+  WelcomeMessage: 7,
+  NewMemberTask: 7,
+} as const;
+
+/** The most that Discord takes of something. */
+export const MaxCount = {
+  Pins: 250,
+  Reminders: 50,
+
+  /** Where one message can be forwarded to at a time. */
+  ForwardDestinations: 5,
+
+  PollAnswers: 10,
+  PostTags: 5,
+
+  /** With the user. */
+  GroupMembers: 10,
+
+  /** Groups that can be left at a time. */
+  LeftGroups: 1000,
+
+  RecentAvatars: 6,
+  ServerRules: 16,
+  FormChoices: 8,
+
+  /** Requests to join that can be accepted at a time. */
+  AcceptedJoinRequests: 200,
+
+  /** Roles of a member that can be changed at a time. */
+  ChangedRoles: 10,
+
+  /** Members that can be added to a role at a time. */
+  AddedRoleMembers: 30,
+} as const;
+
+/** A question in the form of a server needs at least this many. */
+export const MIN_FORM_CHOICES = 2;
+
+/** In bytes. */
+export const MAX_GROUP_ICON_SIZE = 8 * MEGABYTE;
+
 // Permissions
 
 export const Permissions = {
@@ -1282,6 +1451,9 @@ export const ELEVATED_PERMISSIONS =
   Permissions.ModerateMembers;
 
 // Users
+
+/** Discord's own bot, which writes messages that only the user sees. */
+export const CLYDE_ID = '1';
 
 export const RelationshipType = {
   None: 0,
@@ -1682,4 +1854,61 @@ export const ReadStateType = {
   GuildHome: 3,
   GuildOnboardingQuestion: 4,
   MessageRequests: 5,
+} as const;
+
+// Pages of Discord
+
+/** Articles of the help center by their id. */
+export const HelpArticle = {
+  AgeChecks: '30326565624343',
+  AgeRestrictedContent: '115000084051#h_5206f3f2-0ee4-4380-b50a-25319e45bc7c',
+  AnnouncementChannels: '360032008192',
+  AutoMod: '4421269296535',
+  Birthday: '360040724612',
+  CommunityGuidelines: '360035969312',
+  DiscoveryGuidelines: '4409308485271',
+  Encryption: '25968222946071',
+  ForcedColors: '1500010454681',
+  HiddenMedia: '18210995019671',
+  Highlights: '5304469213079',
+  Integrations: '15104189280151',
+  Invites: '208866998',
+  KeyboardNavigation: '1500000056121',
+  LimitedAccess: '6461420677527',
+  LinkedChannels: '29216887858967',
+  LinkedRoles: '8063233404823',
+  MessageNotDelivered: '360060145013',
+  PausedInvites: '8458903738647',
+  QuickSwitcher: '115000070311',
+  RaidReports: '10989121220631',
+  RecentActivity: '7931156448919',
+  ReducedMotion: '360040613412',
+  RestrictedUsers: '28084948873623',
+  ServerPrivacy: '7924992471191',
+  ServerTypes: '14078261239831',
+  Timeouts: '4413305239191',
+  TwoFactor: '219576828',
+  Verification: '6181726888215',
+  Wishlists: '4403147417623#h_01K6DY1CJBBQHBFPETCDTJH',
+} as const;
+
+/** Pages that open in the browser. */
+export const DiscordURL = {
+  Accessibility: 'https://discord.com/accessibility',
+  Acknowledgements: 'https://discord.com/acknowledgements',
+  ApiDocs: 'https://discord.com/developers/docs/intro',
+  Careers: 'https://discord.com/careers',
+  CommunityTeam: 'https://support.discord.com/hc/en-us/requests/new?ticket_form_id=360000168511',
+  DeveloperTeams: 'https://discord.com/developers/teams',
+  Guidelines: 'https://discord.com/guidelines',
+  HarmfulLinks: 'https://dis.gd/phish',
+  MonetizationTransfer: 'https://creator-support.discord.com/hc/en-us/articles/12653663868823',
+  PaidTerms: 'https://discord.com/terms/paid-services-terms',
+  Policies: 'https://discord.com/safety/360043709612-our-policies',
+  Privacy: 'https://discord.com/privacy',
+  Scams: 'https://discord.com/safety/understanding-and-avoiding-common-scams',
+  Status: 'https://discordstatus.com',
+  Support: 'https://support.discord.com',
+  Terms: 'https://discord.com/terms',
+  TermsSummary: 'https://discord.com/safety/important-policy-updates',
 } as const;

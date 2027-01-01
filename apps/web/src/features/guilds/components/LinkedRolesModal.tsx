@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { APIRole } from 'discord-api-types/v10';
 import { Modal, Stack, isThemeLight, useThemeContext, type ModalRenderProps } from 'discord-mana';
@@ -38,7 +39,7 @@ export const LinkedRolesModal = ({
       {...modalProps}
       title={intl.string(t.CONNECTIONS_ROLES_CHANNEL_NAME)}
       subtitle={intl.format(t.CONNECTIONS_ROLES_CHANNEL_CALL_TO_ACTION_LEARN_MORE, {
-        helpdeskArticleUrl: helpArticle('8063233404823'),
+        helpdeskArticleUrl: helpArticle(HelpArticle.LinkedRoles),
       })}
     >
       <Stack gap={16} padding={{ top: 8 }}>

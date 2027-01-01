@@ -1,9 +1,6 @@
 import { getSnowflakeTime } from '@discord/core';
 import { getPrivateChannelName, type Person } from '@/shared/lib/names';
 
-/** The most people a group can have, with the current user. */
-export const GROUP_LIMIT = 10;
-
 /** A group chat. The recipients are everyone but the current user. */
 export interface GroupSummary {
   id: string;

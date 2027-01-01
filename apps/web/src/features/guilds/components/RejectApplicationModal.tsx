@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { TextArea, type ModalRenderProps } from 'discord-mana';
@@ -21,7 +22,13 @@ export const RejectApplicationModal = ({ guildId, requestId, ...modalProps }: Re
       submitVariant="critical-primary"
       onSubmit={() => client.community.answerJoinRequest(guildId, requestId, 'REJECTED', reason.trim() || undefined)}
     >
-      <TextArea aria-label={title} maxLength={160} value={reason} onChange={setReason} autoFocus />
+      <TextArea
+        aria-label={title}
+        maxLength={MaxLength.RejectionReason}
+        value={reason}
+        onChange={setReason}
+        autoFocus
+      />
     </FormModal>
   );
 };

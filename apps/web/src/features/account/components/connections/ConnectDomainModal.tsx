@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { APIError } from '@discord/core';
+import { MaxLength, APIError } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MultiStepModal, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormError, ModalForm, useFormSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { DomainProof, type ProofMethod } from './DomainProof';
-
-const MAX_DOMAIN_LENGTH = 253;
 
 type Step = 'domain' | 'proof';
 
@@ -76,7 +74,7 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
                 required
                 autoFocus
                 placeholder="example.com"
-                maxLength={MAX_DOMAIN_LENGTH}
+                maxLength={MaxLength.Domain}
                 value={typed}
                 error={connecting.fieldErrors.domain ?? connecting.error}
                 disabled={connecting.isPending}

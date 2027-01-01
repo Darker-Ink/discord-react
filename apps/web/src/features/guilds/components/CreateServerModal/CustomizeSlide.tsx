@@ -1,3 +1,4 @@
+import { DiscordURL, MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
@@ -8,7 +9,6 @@ import { createServer } from '@/features/guilds/lib/createServer';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
 import { useFormSubmit } from '@/features/modals';
 import { ImageUpload } from '@/shared/components/ImageUpload';
-import { GUIDELINES_URL } from '@/shared/lib/policies';
 import styles from './CustomizeSlide.module.css';
 import { SlideLayout } from './SlideLayout';
 
@@ -74,7 +74,7 @@ export const CustomizeSlide = ({ template, username, isReady, onCreated, onBack,
         <TextInput
           label={intl.string(t.FORM_LABEL_SERVER_NAME)}
           required
-          maxLength={100}
+          maxLength={MaxLength.GuildName}
           value={name}
           onChange={setName}
           error={fieldErrors.name}
@@ -82,7 +82,7 @@ export const CustomizeSlide = ({ template, username, isReady, onCreated, onBack,
         />
 
         <Text className={styles.guidelines} variant="body-xs/normal" color="text-muted">
-          {intl.format(t.CREATE_SERVER_GUIDELINES, { guidelinesURL: GUIDELINES_URL })}
+          {intl.format(t.CREATE_SERVER_GUIDELINES, { guidelinesURL: DiscordURL.Guidelines })}
         </Text>
       </Stack>
 

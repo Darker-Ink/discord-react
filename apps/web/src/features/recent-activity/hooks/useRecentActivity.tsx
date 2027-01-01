@@ -1,4 +1,4 @@
-import { getRecentActivity, type Activity } from '@discord/core';
+import { HelpArticle, getRecentActivity, type Activity } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { UserProfileRecentActivity } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
@@ -13,8 +13,6 @@ interface RecentActivityUser {
   id: string;
   bot?: boolean;
 }
-
-const LEARN_MORE_ARTICLE = '7931156448919';
 
 /** What someone did in the last weeks, for the full profile. It loads it, but bots have none. */
 export const useRecentActivity = ({ id: userId, bot: isBot }: RecentActivityUser, isOwn: boolean) => {
@@ -43,7 +41,7 @@ export const useRecentActivity = ({ id: userId, bot: isBot }: RecentActivityUser
         isOwn &&
         intl.format(t.USER_RECENT_ACTIVITY_LEARN_MORE, {
           learnMoreHook: (text, key) => (
-            <HelpLink key={key} article={LEARN_MORE_ARTICLE}>
+            <HelpLink key={key} article={HelpArticle.RecentActivity}>
               {text}
             </HelpLink>
           ),

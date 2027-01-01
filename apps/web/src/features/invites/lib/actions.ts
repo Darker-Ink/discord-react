@@ -1,7 +1,8 @@
+import { InviteFlags } from '@discord/core';
 import { InviteTargetType } from 'discord-api-types/v10';
 import { client } from '@/shared/lib/client';
 import type { InviteTarget } from './inviteText';
-import { APPLICATION_BYPASS, type InviteSettings } from './inviteSettings';
+import { type InviteSettings } from './inviteSettings';
 
 const describeTarget = (target: InviteTarget | undefined) => {
   switch (target?.type) {
@@ -31,7 +32,7 @@ export const createInvite = ({ channelId, settings, target, code }: NewInvite) =
     maxAge: settings.maxAge,
     maxUses: settings.maxUses,
     isTemporary: settings.isTemporary,
-    flags: settings.skipsApplication ? APPLICATION_BYPASS : 0,
+    flags: settings.skipsApplication ? InviteFlags.SkipsApplication : 0,
     roleIds: settings.roleIds,
     ...describeTarget(target),
   });

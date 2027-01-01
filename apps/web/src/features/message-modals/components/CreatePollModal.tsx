@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { MaxLength, MaxCount, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
@@ -19,8 +19,6 @@ import { sendPoll } from '@/features/message-modals/lib/actions';
 import {
   getDurationLabel,
   isPollEmpty,
-  MAX_ANSWERS,
-  MAX_QUESTION_LENGTH,
   POLL_DURATIONS,
   toPollRequest,
   type PollDraft,
@@ -107,7 +105,7 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
 
   // The button that had the focus goes away in both, and then Discord goes on at the end.
   const addFromButton = () => {
-    if (answers.length === MAX_ANSWERS - 1) {
+    if (answers.length === MaxCount.PollAnswers - 1) {
       addAnswer();
       postButtonRef.current?.focus();
     } else {
@@ -178,7 +176,7 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
             label={intl.string(t.CREATE_POLL_QUESTION_INPUT_LABEL)}
             placeholder={intl.string(t.CREATE_POLL_QUESTION_PLACEHOLDER)}
             rows={1}
-            maxLength={MAX_QUESTION_LENGTH}
+            maxLength={MaxLength.PollQuestion}
             inputRef={questionRef}
             value={question}
             error={errors.question}

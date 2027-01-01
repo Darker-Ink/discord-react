@@ -1,3 +1,4 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Modal, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { openLink } from '@/features/message-modals/lib/links';
@@ -19,7 +20,7 @@ export const WhyMediaIsHiddenModal = ({
   onMarkAsNotSensitive,
   ...props
 }: WhyMediaIsHiddenModalProps) => {
-  const learnMore = () => openLink(helpArticle('18210995019671'));
+  const learnMore = () => openLink(helpArticle(HelpArticle.HiddenMedia));
 
   const closeAnd = (action: () => void) => () => {
     void props.onClose();

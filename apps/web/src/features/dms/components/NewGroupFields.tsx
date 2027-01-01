@@ -1,3 +1,4 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text, TextInput } from 'discord-mana';
 import { getDefaultGroupName } from '@/features/dms/lib/groups';
@@ -5,8 +6,6 @@ import type { NewGroupDetails } from '@/features/dms/lib/startConversation';
 import type { Person } from '@/shared/lib/names';
 import { GroupIconEditor } from './GroupIconEditor';
 import styles from './NewGroupFields.module.css';
-
-const MAX_NAME_LENGTH = 100;
 
 interface NewGroupFieldsProps {
   people: Person[];
@@ -28,7 +27,7 @@ export const NewGroupFields = ({ people, details, onChange }: NewGroupFieldsProp
     <TextInput
       aria-label={intl.string(t.GDM_NAME_INPUT_LABEL)}
       placeholder={getDefaultGroupName(people)}
-      maxLength={MAX_NAME_LENGTH}
+      maxLength={MaxLength.ChannelName}
       value={details.name}
       onChange={(name) => onChange({ ...details, name })}
     />

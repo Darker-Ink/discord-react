@@ -1,10 +1,10 @@
+import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { MAX_CHANNEL_NAME_LENGTH } from './ChannelNameField';
 import styles from './FavoriteNameModal.module.css';
 
 interface FavoriteNameModalProps extends ModalRenderProps {
@@ -28,7 +28,7 @@ export const FavoriteNameModal = ({ channel, nickname = '', onSave, ...props }: 
       <TextInput
         label={isCategory ? intl.string(t.CATEGORY_NAME) : intl.string(t.NICKNAME)}
         placeholder={channel.name ?? undefined}
-        maxLength={MAX_CHANNEL_NAME_LENGTH}
+        maxLength={MaxLength.ChannelName}
         autoFocus
         value={name}
         onChange={setName}

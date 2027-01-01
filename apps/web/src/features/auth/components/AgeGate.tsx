@@ -1,12 +1,12 @@
+import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, Heading, LinkExternalSmallIcon, Text } from 'discord-mana';
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { loadLocationMetadata, locationStore } from '@/features/auth/lib/locationMetadata';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './AgeGate.module.css';
 import { AuthBox } from './AuthBox';
-
-const HELP_URL = 'https://support.discord.com/hc/articles/360040724612';
 
 export const AgeGate = () => {
   const minimumAge = useStore(locationStore, ({ metadata }) => metadata?.minimum_age);
@@ -32,7 +32,7 @@ export const AgeGate = () => {
         text={intl.string(t.LEARN_MORE)}
         icon={LinkExternalSmallIcon}
         iconPosition="end"
-        onClick={() => window.open(HELP_URL, '_blank', 'noopener')}
+        onClick={() => window.open(helpArticle(HelpArticle.Birthday), '_blank', 'noopener')}
       />
     </AuthBox>
   );

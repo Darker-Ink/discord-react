@@ -1,10 +1,6 @@
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { EmojiPickerSelectedEmoji } from 'discord-mana';
 
-export const MAX_ANSWERS = 10;
-export const MAX_QUESTION_LENGTH = 300;
-export const MAX_ANSWER_LENGTH = 55;
-
 const DEFAULT_LAYOUT = 1;
 
 /** In hours. */

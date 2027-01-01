@@ -13,5 +13,3 @@ export const EMAIL_CHANGE_REASONS: { value: EmailChangeReason; name: PlainMessag
 
 /** Being asked to change your email is how accounts get stolen. */
 export const isScamReason = (reason: EmailChangeReason) => reason === 'employeeAsked' || reason === 'someoneAsked';
-
-export const SCAMS_URL = 'https://discord.com/safety/understanding-and-avoiding-common-scams';

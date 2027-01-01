@@ -1,7 +1,5 @@
+import { HOUR, MINUTE } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-
-const MINUTE = 60 * 1000;
-const HOUR = 60 * MINUTE;
 
 /** In milliseconds. `day` lasts until the same time tomorrow, and `never` keeps the status. */
 export type ClearAfter = number | 'day' | 'never';

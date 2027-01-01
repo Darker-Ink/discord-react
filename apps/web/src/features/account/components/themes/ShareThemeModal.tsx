@@ -1,3 +1,4 @@
+import { MaxCount, MaxLength } from '@discord/core';
 import { useRef, useState } from 'react';
 import type { SavedCustomTheme } from '@discord/settings';
 import { intl, t } from '@discord/i18n';
@@ -16,8 +17,6 @@ import { getDestinationId, type Destination } from '@/features/message-modals/li
 import { shareTheme } from '@/features/account/lib/shareTheme';
 import styles from './ShareThemeModal.module.css';
 
-const MAX_DESTINATIONS = 5;
-const MAX_LENGTH = 2000;
 const LIST_PADDING = 16;
 
 export interface ShareThemeModalProps extends ModalRenderProps {
@@ -33,11 +32,11 @@ export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeMod
 
   const { searchProps, matches, selected, isSelected, isFull, toggle } = useDestinations({
     destinations,
-    limit: MAX_DESTINATIONS,
+    limit: MaxCount.ForwardDestinations,
     clearsSearch: false,
   });
 
-  const canSend = selected.length > 0 && message.length <= MAX_LENGTH;
+  const canSend = selected.length > 0 && message.length <= MaxLength.Message;
 
   const send = async () => {
     if (!canSend || isSending.current) {
@@ -76,7 +75,7 @@ export const ShareThemeModal = ({ theme, destinations, ...props }: ShareThemeMod
             type="SHARE_CUSTOM_CLIENT_THEME_INPUT"
             innerClassName={styles.message}
             placeholder={intl.string(t.MESSAGE_FORWARD_MESSAGE_PLACEHOLDER)}
-            maxCharacterCount={MAX_LENGTH}
+            maxCharacterCount={MaxLength.Message}
             value={message}
             onChange={setMessage}
             onSubmit={() => {

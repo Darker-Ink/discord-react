@@ -1,3 +1,4 @@
+import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import clsx from 'clsx';
@@ -8,8 +9,6 @@ import { AddRow } from '@/shared/components/AddRow';
 import { EXAMPLE_RULES } from './exampleRules';
 import { RuleInput } from './RuleInput';
 import styles from './ServerRulesModal.module.css';
-
-const RULE_LIMIT = 16;
 
 interface Rule {
   /** Keeps the inputs apart while they're moved. */
@@ -33,9 +32,11 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
 
   const [draggedId, setDraggedId] = useState<string>();
   const [newId, setNewId] = useState<string>();
-  const isFull = rules.length >= RULE_LIMIT;
+  const isFull = rules.length >= MaxCount.ServerRules;
 
-  const limitText = isFull ? intl.formatToPlainString(t.MEMBER_VERIFICATION_RULE_LIMIT, { number: RULE_LIMIT }) : null;
+  const limitText = isFull
+    ? intl.formatToPlainString(t.MEMBER_VERIFICATION_RULE_LIMIT, { number: MaxCount.ServerRules })
+    : null;
 
   const addRule = (text?: string) => {
     const last = rules.at(-1);

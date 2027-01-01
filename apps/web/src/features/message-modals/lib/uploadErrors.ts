@@ -1,10 +1,6 @@
 import { intl, t } from '@discord/i18n';
-import { ErrorCode } from '@discord/core';
-import { RESTJSONErrorCodes } from 'discord-api-types/v10';
+import { MEGABYTE, MAX_ATTACHMENTS, MAX_ATTACHMENTS_SIZE, ErrorCode } from '@discord/core';
 import { formatFileSize } from 'discord-mana';
-
-const MAX_FILES = 10;
-const MAX_TOTAL_SIZE_MB = 500;
 
 export interface UploadErrorProps {
   /** The API's error code. */
@@ -22,16 +18,16 @@ export const describeUploadError = ({ code, maxFileSize }: UploadErrorProps) => 
   const failed = intl.string(t.UPLOAD_AREA_UPLOAD_FAILED_TITLE);
 
   switch (code) {
-    case RESTJSONErrorCodes.RequestEntityTooLarge:
+    case ErrorCode.FileTooLarge:
       return {
         title: intl.string(t.UPLOAD_AREA_TOO_LARGE_TITLE),
         subtitle: intl.formatToPlainString(t.UPLOAD_AREA_TOO_LARGE_HELP, { maxSize: formatUploadLimit(maxFileSize) }),
       };
 
-    case RESTJSONErrorCodes.MaximumNumberOfAttachmentsInAMessageReached:
+    case ErrorCode.TooManyAttachments:
       return {
         title: intl.string(t.ATTACHMENT_TOO_MANY_ERROR_TITLE),
-        subtitle: intl.formatToPlainString(t.ATTACHMENT_TOO_MANY_ERROR_MESSAGE, { limit: MAX_FILES }),
+        subtitle: intl.formatToPlainString(t.ATTACHMENT_TOO_MANY_ERROR_MESSAGE, { limit: MAX_ATTACHMENTS }),
       };
 
     case ErrorCode.EmptyFile:
@@ -40,13 +36,16 @@ export const describeUploadError = ({ code, maxFileSize }: UploadErrorProps) => 
     case ErrorCode.TotalUploadSizeTooLarge:
       return {
         title: failed,
-        subtitle: intl.formatToPlainString(t.ATTACHMENT_UPLOAD_ABORT_TOTAL_SIZE_BODY, { maxSizeMb: MAX_TOTAL_SIZE_MB }),
+
+        subtitle: intl.formatToPlainString(t.ATTACHMENT_UPLOAD_ABORT_TOTAL_SIZE_BODY, {
+          maxSizeMb: MAX_ATTACHMENTS_SIZE / MEGABYTE,
+        }),
       };
 
     case ErrorCode.UploadNotFound:
       return { title: failed, subtitle: intl.string(t.ATTACHMENT_UPLOAD_ABORT_CLOUD_NOT_FOUND_BODY) };
 
-    case RESTJSONErrorCodes.MissingPermissions:
+    case ErrorCode.MissingPermissions:
       return { title: failed, subtitle: intl.string(t.MISSING_PERMISSION_ERROR_BODY) };
 
     default:
