@@ -76,7 +76,10 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
     /** What the chat would show for links. 4 at most. */
     getEmbeds: async (urls: string[]) => {
-      const { embeds } = await rest.post<{ embeds: APIEmbed[] }>(Routes.unfurl, { body: { urls }, waitsForRateLimits: true });
+      const { embeds } = await rest.post<{ embeds: APIEmbed[] }>(Routes.unfurl, {
+        body: { urls },
+        waitsForRateLimits: true,
+      });
 
       return embeds;
     },

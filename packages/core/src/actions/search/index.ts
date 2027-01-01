@@ -76,7 +76,11 @@ export const createSearchActions = ({ rest, dispatcher, stores }: ActionContext)
     const { place, tab } = search;
 
     if (place.type === 'directMessages') {
-      return rest.post(Routes.me.searchMessages, { body: toTabsBody(search, cursor), signal, waitsForRateLimits: true });
+      return rest.post(Routes.me.searchMessages, {
+        body: toTabsBody(search, cursor),
+        signal,
+        waitsForRateLimits: true,
+      });
     }
 
     const isGuild = place.type === 'guild';

@@ -80,7 +80,7 @@ export const createReactionActions = (context: ActionContext) => {
           {
             query: { burst: isBurst },
             retries: RETRIES,
-          waitsForRateLimits: true,
+            waitsForRateLimits: true,
           },
         );
       });

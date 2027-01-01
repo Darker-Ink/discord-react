@@ -191,7 +191,10 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
       });
 
       return changeOptimistically(channelId, { safety_warnings: dismissed }, () => {
-        return rest.post(Routes.privateChannels.ackSafetyWarnings(channelId), { body: { warning_ids: warningIds }, waitsForRateLimits: true });
+        return rest.post(Routes.privateChannels.ackSafetyWarnings(channelId), {
+          body: { warning_ids: warningIds },
+          waitsForRateLimits: true,
+        });
       });
     },
 

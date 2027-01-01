@@ -116,7 +116,14 @@ export const createSendingActions = (context: ActionContext, uploader: Uploader,
 
         run: async (signal) => {
           try {
-            resolve(await rest.post<Message>(Routes.messages.all(channelId), { body, signal, retries: SEND_RETRIES, waitsForRateLimits: true }));
+            resolve(
+              await rest.post<Message>(Routes.messages.all(channelId), {
+                body,
+                signal,
+                retries: SEND_RETRIES,
+                waitsForRateLimits: true,
+              }),
+            );
           } catch (error) {
             if (!signal.aborted) {
               queue.drop(channelId);
