@@ -15,7 +15,7 @@ import { serveScreens } from './screens';
 import { serveTokenStore } from './tokenStore';
 import { setUserAgent } from './userAgent';
 import { prepareModules } from './splash/prepareModules';
-import { createWindow, focusWindow, serveWindow, watchQuit } from './window';
+import { createWindow, focusWindow, serveWindow, setDockIcon, watchQuit } from './window';
 
 const start = async () => {
   registerAppScheme();
@@ -36,6 +36,7 @@ const start = async () => {
 
   await app.whenReady();
 
+  setDockIcon();
   limitPermissions();
   presentAsDiscord();
   serveTokenStore();

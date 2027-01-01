@@ -1,9 +1,7 @@
 import type { TrayLabels } from '@discord/core';
 import { app, Menu, nativeImage, Tray } from 'electron';
+import { getAssetPath } from '@desktop/assets';
 import { getSavedSettings } from './settingsFile';
-import icon from './tray.png?inline';
-
-const SIZE = 32;
 
 /** Without it, a tray icon is gone once memory is cleaned up. */
 let tray: Tray | undefined;
@@ -20,7 +18,7 @@ export const showTray = (onOpen: () => void) => {
   }
 
   openWindow = onOpen;
-  tray = new Tray(nativeImage.createFromDataURL(icon).resize({ width: SIZE, height: SIZE }));
+  tray = new Tray(nativeImage.createFromPath(getAssetPath(`tray/${process.platform}/tray.png`)));
   tray.setToolTip(app.getName());
   tray.on('click', openWindow);
 };

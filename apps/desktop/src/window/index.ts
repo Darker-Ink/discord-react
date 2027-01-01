@@ -6,6 +6,7 @@ import { WINDOW_CHANNELS } from './channels';
 import { focusWindow } from './createWindow';
 import { allowPopout, getPopout } from './popouts';
 
+export { setDockIcon } from './appIcon';
 export { createWindow, focusWindow, getMainWindow } from './createWindow';
 export { watchQuit } from './delayClose';
 

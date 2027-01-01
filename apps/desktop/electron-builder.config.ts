@@ -13,7 +13,7 @@ const config: Configuration = {
   },
 
   directories: { output: 'release' },
-  files: ['dist/**', 'package.json'],
+  files: ['dist/**', 'assets/icons/*.png', 'assets/tray/**', 'package.json'],
   extraResources: [{ from: '../web/dist', to: 'web' }],
   npmRebuild: false,
   publish: null,
@@ -26,12 +26,14 @@ const config: Configuration = {
 
   linux: {
     target: 'AppImage',
+    icon: 'assets/icons/inkcord.png',
     category: 'Network',
     syncDesktopName: true,
   },
 
   mac: {
     target: 'dmg',
+    icon: 'assets/icons/inkcord.icns',
     category: 'public.app-category.social-networking',
 
     extendInfo: {
@@ -40,7 +42,7 @@ const config: Configuration = {
     },
   },
 
-  win: { target: 'nsis' },
+  win: { target: 'nsis', icon: 'assets/icons/inkcord.ico' },
 };
 
 export default config;

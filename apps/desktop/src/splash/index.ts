@@ -1,4 +1,5 @@
 import { app, BrowserWindow } from 'electron';
+import { getWindowIcon } from '@desktop/window/appIcon';
 import font from '@discord-mana/tokens/fonts/gg-sans-500.woff2?inline';
 import artwork from './connecting.webp?inline';
 import styles from './splash.css?raw';
@@ -41,6 +42,7 @@ export const openSplash = () => {
     resizable: false,
     show: false,
     backgroundColor: '#282b30',
+    icon: getWindowIcon(),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
 

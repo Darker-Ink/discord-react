@@ -1,6 +1,6 @@
 /**
  * Starts the built app, says what works of it on this computer, and takes a picture: `node scripts/tryOut.mjs
- * picture.png`. It doesn't log in. Extra arguments go to Electron.
+ * picture.png`. On Windows and macOS there's a picture of the whole screen too. It doesn't log in. Extra arguments go to Electron.
  */
 import electron from 'electron';
 import { spawn } from 'node:child_process';
@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { addFfmpeg } from './addFfmpeg.mjs';
+import { takePicture } from './takePicture.mjs';
 
 const PORT = 9333;
 const SECOND = 1000;
@@ -115,6 +116,7 @@ try {
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
 
     await writeFile(picture, Buffer.from(data, 'base64'));
+    takePicture(join(root, 'screen.jpg'));
   }
 
   if (!result.value) {

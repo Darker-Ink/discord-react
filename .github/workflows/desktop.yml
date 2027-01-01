@@ -16,6 +16,9 @@ on:
 permissions:
   contents: read
 
+  # For the picture of the screen.
+  checks: write
+
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
@@ -74,6 +77,21 @@ jobs:
           path: apps/desktop/picture.png
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Show the picture of the screen
+        if: always() && runner.os != 'Linux'
+        shell: bash
+        working-directory: apps/desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYSTEM: ${{ runner.os }}
+        run: |
+          base64 < screen.jpg | tr -d '\r\n' > screen.txt
+          wc -c screen.txt
+
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent \
+            -f name="Screen on $SYSTEM" -f head_sha="$GITHUB_SHA" -f status=completed -f conclusion=neutral \
+            -f 'output[title]=The app on the screen' -f 'output[summary]=A JPEG as Base64.' -F 'output[text]=@screen.txt'
 
       - name: Make the installer
         run: pnpm --filter @discord/desktop package
