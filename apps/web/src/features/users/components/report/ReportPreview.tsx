@@ -6,6 +6,7 @@ import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
 import { MessagePreview } from '@/shared/components/MessagePreview';
 import { getUserTag, type Person } from '@/shared/lib/names';
 import styles from './ReportPreview.module.css';
+import { ReportedApp } from './ReportedApp';
 import { ReportSection } from './ReportSection';
 
 type GuildSummary = Extract<ReportSubject, { guild: unknown }>['guild'];
@@ -127,12 +128,7 @@ export const ReportPreview = ({ type, subject }: ReportPreviewProps) => {
   }
 
   if (type === 'app_preview' && 'application' in subject) {
-    return render(
-      t.REPORT_MODAL_APPLICATION_PREVIEW_HEADER,
-      <Text className={styles.box} variant="body-md/medium" color="text-strong">
-        {subject.application.name}
-      </Text>,
-    );
+    return render(t.REPORT_MODAL_APPLICATION_PREVIEW_HEADER, <ReportedApp application={subject.application} />);
   }
 
   return null;

@@ -120,6 +120,7 @@ export default defineMessages({
   REMOVE_FRIEND_TITLE: "Remove '{name}'",
   REPORTS_GUILD_PREVIEW_TITLE: 'Selected Server',
   REPORTS_USER_PREVIEW_TITLE: 'Selected User',
+  REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT: 'Authorized on {authorizedAt, date, medium}',
   REPORT_MODAL_APPLICATION_PREVIEW_HEADER: 'Selected App',
   REPORT_MODAL_SERVER_PREVIEW_HEADER: 'Selected Server',
   RESET_FRIEND_NICKNAME: 'Reset Friend Nickname',

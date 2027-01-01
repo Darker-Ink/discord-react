@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "'{name}' Kişisini Sil",
   "REPORTS_GUILD_PREVIEW_TITLE": "Seçili Sunucu",
   "REPORTS_USER_PREVIEW_TITLE": "Seçili Kullanıcı",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "{authorizedAt, date, medium} Tarihinde yetkilendirildi",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Seçili Uygulama",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Seçili Sunucu",
   "RESET_FRIEND_NICKNAME": "Arkadaş Takma Adını Sıfırla",

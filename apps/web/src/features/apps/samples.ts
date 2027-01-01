@@ -54,8 +54,8 @@ export const samples: ModalSamples = {
     }),
 
     'Authorize commands': open({ scopes: ['applications.commands'], integrationType: 1 }),
-    
-'Authorize commands when too young': () => {
+
+    'Authorize commands when too young': () => {
       const { user } = client.stores.currentUser.getState();
 
       client.dispatch('USER_UPDATE', { ...user!, nsfw_allowed: false });
@@ -68,6 +68,9 @@ export const samples: ModalSamples = {
     'Authorize app without scopes': open({}),
     'Authorize bad link': open({ scopes: ['soup'] }),
     'Authorize at once': open({ scopes: ['identify'], prompt: 'none' }),
+
+    'Report app': () =>
+      appModals.report.open({ user: sampleUsers.cap, application: sampleApp, guildId: sampleGuild.id }),
 
     'App added to server': () => appModals.authorized.open({ application: sampleApp, guild: authorizedGuild }),
     'App added to account': () => appModals.authorized.open({ application: sampleApp }),

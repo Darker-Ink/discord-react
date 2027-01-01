@@ -99,6 +99,7 @@
   "REMOVE_FRIEND_TITLE": "Elimină pe '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "Serverul selectat",
   "REPORTS_USER_PREVIEW_TITLE": "Utilizatorul selectat",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "S-a autorizat pe {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Aplicația selectată",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Serverul selectat",
   "RESET_FRIEND_NICKNAME": "Resetează poreclă prieten",

@@ -25,7 +25,7 @@ export type ReportSubject =
   | { name: 'voice_call'; channel: NamedInGuild; guild: GuildSummary }
   | {
       name: 'application';
-      application: Pick<APIApplication, 'id' | 'name' | 'icon'>;
+      application: Pick<APIApplication, 'id' | 'name' | 'icon' | 'bot'>;
       guildId?: string;
       channelId?: string;
       entrypoint?: string;

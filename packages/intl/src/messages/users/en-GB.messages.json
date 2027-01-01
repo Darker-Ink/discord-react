@@ -10,5 +10,6 @@
   "IGNORE_USER_CONFIRM_EXPLAIN_LINE_3_SUBTITLE": "They won’t know you’ve ignored them",
   "INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION": "They won’t be able to message you. If you feel their actions could harm someone, please submit a report to Discord.",
   "IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR": "We couldn’t locate the content you are trying to report. Please review the details of your submission and re-submit.",
-  "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "They’re not on your friends list. Click ‘Confirm’ below if you’re sure you want to speak to them in a DM."
+  "MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY": "They’re not on your friends list. Click ‘Confirm’ below if you’re sure you want to speak to them in a DM.",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Authorised on {authorizedAt, date, medium}"
 }

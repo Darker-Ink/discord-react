@@ -1,0 +1,24 @@
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16);
+  gap: var(--space-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+  cursor: pointer;
+}
+
+.choice:hover {
+  background-color: var(--background-mod-strong);
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.arrow {
+  flex-shrink: 0;
+}

@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Αφαίρεση '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "Επιλεγμένος διακομιστής",
   "REPORTS_USER_PREVIEW_TITLE": "Επιλεγμένος χρήστης",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Εξουσιοδοτήθηκε στις {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Επιλεγμένη Εφαρμογή",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Επιλεγμένος διακομιστής",
   "RESET_FRIEND_NICKNAME": "Επαναφορά ψευδώνυμου φίλου",

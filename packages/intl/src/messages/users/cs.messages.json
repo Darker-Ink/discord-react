@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Odebrat „{name}“",
   "REPORTS_GUILD_PREVIEW_TITLE": "Vybraný server",
   "REPORTS_USER_PREVIEW_TITLE": "Vybraný uživatel",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Autorizováno dne {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Vybraná aplikace",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Vybraný server",
   "RESET_FRIEND_NICKNAME": "Resetovat přezdívku kamaráda",

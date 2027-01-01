@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "'{name}' eltávolítása",
   "REPORTS_GUILD_PREVIEW_TITLE": "Választott szerver",
   "REPORTS_USER_PREVIEW_TITLE": "Kiválasztott felhasználó",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Engedélyezés dátuma: {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Kiválasztott alkalmazás",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Választott szerver",
   "RESET_FRIEND_NICKNAME": "Barát becenevének visszaállítása",

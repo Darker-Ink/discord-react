@@ -99,6 +99,7 @@
   "REMOVE_FRIEND_TITLE": "Fjern '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "Valgt server",
   "REPORTS_USER_PREVIEW_TITLE": "Valgt bruger",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Autoriseret den {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Valgte app",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Valgt server",
   "RESET_FRIEND_NICKNAME": "Nulstil din vens kaldenavn",

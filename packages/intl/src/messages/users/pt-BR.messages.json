@@ -99,6 +99,7 @@
   "REMOVE_FRIEND_TITLE": "Remover \"{name}\"",
   "REPORTS_GUILD_PREVIEW_TITLE": "Servidor selecionado",
   "REPORTS_USER_PREVIEW_TITLE": "Usuário Selecionado",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Autorizado em {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Aplicativo selecionado",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Servidor selecionado",
   "RESET_FRIEND_NICKNAME": "Redefinir apelido de amigo",

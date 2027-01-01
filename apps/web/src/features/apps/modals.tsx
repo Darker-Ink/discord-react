@@ -13,4 +13,7 @@ export const appModals = {
   authorizeFailed: defineModal(() => {
     return import('./components/authorize/AuthorizeFailedModal').then((module) => module.AuthorizeFailedModal);
   }),
+
+  /** Open it with `openReportProfile`, which gets the app first. */
+  report: defineModal(() => import('./components/ReportAppModal').then((module) => module.ReportAppModal)),
 };

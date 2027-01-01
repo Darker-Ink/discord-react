@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "ลบ '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "เซิร์ฟเวอร์ที่เลือก",
   "REPORTS_USER_PREVIEW_TITLE": "ผู้ใช้ที่เลือก",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "ได้รับอนุญาตเมื่อ {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "แอปที่เลือกไว้",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "เซิร์ฟเวอร์ที่เลือก",
   "RESET_FRIEND_NICKNAME": "รีเซ็ตชื่อเล่นของเพื่อน",

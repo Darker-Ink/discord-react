@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Видалити «{name}»",
   "REPORTS_GUILD_PREVIEW_TITLE": "Обраний сервер",
   "REPORTS_USER_PREVIEW_TITLE": "Обрано користувача",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Авторизовано {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Вибраний застосунок",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Обраний сервер",
   "RESET_FRIEND_NICKNAME": "Скинути нік друга",

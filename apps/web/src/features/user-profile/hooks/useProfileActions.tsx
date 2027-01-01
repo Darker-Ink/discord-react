@@ -2,7 +2,7 @@ import { getBadgeId } from '@discord/core';
 import { openMediaViewer, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
-import { addApp } from '@/features/apps';
+import { addApp, openReportProfile } from '@/features/apps';
 import {
   BadgeEditor,
   BadgeTooltip,
@@ -56,6 +56,7 @@ export const useProfileActions = (): UserProfileActions => {
       onUnignore: (user) => void unignoreUser(user),
       onBlock: (user) => void userModals.block.open({ user }),
       onUnblock: (user) => void unblockUser(user),
+      onReport: (user, guildId) => void openReportProfile(user, guildId ?? undefined),
       onUpdateNote: ({ id }, note) => client.users.setNote(id, note).catch(() => undefined),
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
       onEditCustomStatus: () => openCustomStatus(),

@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Премахни „{name}“",
   "REPORTS_GUILD_PREVIEW_TITLE": "Избор на сървър",
   "REPORTS_USER_PREVIEW_TITLE": "Избран потребител",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Оторизирано на {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Избрано приложение",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Избор на сървър",
   "RESET_FRIEND_NICKNAME": "Нулиране на псевдоним на приятел",

@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "'{name}' को रिमूव करें",
   "REPORTS_GUILD_PREVIEW_TITLE": "सलेक्ट किया हुआ सर्वर",
   "REPORTS_USER_PREVIEW_TITLE": "सलेक्ट किया गया यूज़र",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "{authorizedAt, date, medium} को ऑथराइज़ किया गया",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "सलेक्ट किए गए ऐप",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "सलेक्ट किया हुआ सर्वर",
   "RESET_FRIEND_NICKNAME": "फ्रेंड का निकनेम रीसेट करें",

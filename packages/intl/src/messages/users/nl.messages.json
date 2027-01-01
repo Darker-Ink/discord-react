@@ -99,6 +99,7 @@
   "REMOVE_FRIEND_TITLE": "Verwijder '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "Geselecteerde server",
   "REPORTS_USER_PREVIEW_TITLE": "Geselecteerde gebruiker",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Goedgekeurd op {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Geselecteerde app",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Geselecteerde server",
   "RESET_FRIEND_NICKNAME": "Bijnaam vriend(in) resetten",

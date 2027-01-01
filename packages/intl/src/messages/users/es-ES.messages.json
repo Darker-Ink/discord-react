@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Eliminar a «{name}»",
   "REPORTS_GUILD_PREVIEW_TITLE": "Servidor seleccionado",
   "REPORTS_USER_PREVIEW_TITLE": "Usuario seleccionado",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Fecha de autorización: {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Aplicación seleccionada",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Servidor seleccionado",
   "RESET_FRIEND_NICKNAME": "Restablecer apodo de amigo",

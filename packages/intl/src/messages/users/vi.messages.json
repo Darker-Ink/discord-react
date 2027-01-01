@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Xóa '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "Máy chủ đã chọn",
   "REPORTS_USER_PREVIEW_TITLE": "Người Dùng Đã Chọn",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Đã phê duyệt vào ngày {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Ứng Dụng Đã Chọn",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Máy chủ đã chọn",
   "RESET_FRIEND_NICKNAME": "Đặt lại Biệt danh Bạn bè",

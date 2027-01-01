@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "Rimuovi {name}",
   "REPORTS_GUILD_PREVIEW_TITLE": "Server selezionato",
   "REPORTS_USER_PREVIEW_TITLE": "Utente selezionato",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Data di autorizzazione: {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "App selezionata",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Server selezionato",
   "RESET_FRIEND_NICKNAME": "Ripristina il nickname dell'amico",

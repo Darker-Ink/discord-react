@@ -99,6 +99,7 @@
   "REMOVE_FRIEND_TITLE": "Ta bort ”{name}”",
   "REPORTS_GUILD_PREVIEW_TITLE": "Vald server",
   "REPORTS_USER_PREVIEW_TITLE": "Vald användare",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Auktoriserat {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Vald app",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Vald server",
   "RESET_FRIEND_NICKNAME": "Nollställ vännens smeknamn",

@@ -100,6 +100,7 @@
   "REMOVE_FRIEND_TITLE": "「{name}」を削除",
   "REPORTS_GUILD_PREVIEW_TITLE": "選択したサーバー",
   "REPORTS_USER_PREVIEW_TITLE": "選択されたユーザー",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "{authorizedAt, date, medium}に認証済み",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "選択したアプリ",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "選択したサーバー",
   "RESET_FRIEND_NICKNAME": "フレンドのニックネームをリセット",

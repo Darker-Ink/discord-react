@@ -99,6 +99,7 @@
   "REMOVE_FRIEND_TITLE": "Ukloni '{name}'",
   "REPORTS_GUILD_PREVIEW_TITLE": "Odabrani server",
   "REPORTS_USER_PREVIEW_TITLE": "Odabrani korisnik",
+  "REPORT_MODAL_APPLICATION_PREVIEW_AUTHORIZED_AT": "Datum autorizacije: {authorizedAt, date, medium}",
   "REPORT_MODAL_APPLICATION_PREVIEW_HEADER": "Odabrana aplikacija",
   "REPORT_MODAL_SERVER_PREVIEW_HEADER": "Odabrani server",
   "RESET_FRIEND_NICKNAME": "Ponovno postavi nadimak prijatelja",
