@@ -8,7 +8,6 @@ import {
 } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useIsMessageDisplayCompact } from '@/shared/hooks/useIsMessageDisplayCompact';
-import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import { useHasStatus } from '@/features/composer';
 import { useMessageNavigator } from '@/features/messages/hooks/useMessageNavigator';
 import { getBottomFade } from '@/features/messages/lib/bottomFade';
@@ -47,7 +46,6 @@ export const MessageScroller = ({
   const { scroller, content, list, topPlaceholder, bottomPlaceholder } = attach;
   const { navigator, setScroller } = useMessageNavigator({ channelId: channel.id, hasMoreAfter, scroller });
   const { ref: _, ...listProps } = getListContainerProps(navigator);
-  const groupSpacing = useMessageGroupSpacing();
   const isCompact = useIsMessageDisplayCompact();
   const hasNothing = !isLoaded && messages.length === 0;
   const fade = getBottomFade({ hasStatus: useHasStatus(channel), isAtEnd });
@@ -57,7 +55,7 @@ export const MessageScroller = ({
     <ListNavigatorProvider navigator={navigator}>
       <AdvancedScrollerAuto
         ref={setScroller}
-        className={clsx(styles.scroller, fade.scroller, `group-spacing-${groupSpacing}`)}
+        className={clsx(styles.scroller, fade.scroller)}
         fade
         role="group"
         tabIndex={-1}
