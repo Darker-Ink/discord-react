@@ -592,6 +592,7 @@ export const ChannelTextAreaButtons = memo(
               align="right"
               spacing={8}
               autoInvert
+              clickTrap
               nudgeAlignIntoViewport
               targetElementRef={pickerAnchorRef}
               renderPopout={({ closePopout }) => (

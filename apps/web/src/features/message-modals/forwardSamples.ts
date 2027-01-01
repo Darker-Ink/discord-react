@@ -1,5 +1,5 @@
 import { Permissions } from '@discord/core';
-import type { APIAttachment, APIMessage } from 'discord-mana';
+import { MessageFlags, type APIAttachment, type APIMessage } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers } from '@/features/modal-gallery';
 import type { Destination } from './lib/destinations';
 import { createPicture, imageMessage, longMessage, pollMessage, sampleImages } from './sampleMessages';
@@ -76,6 +76,25 @@ export const forwardPreviews = {
     sticker_items: [{ id: '749054660769218631', name: 'Wave', format_type: 3 }],
   },
 
+  'voice message': {
+    ...sampleMessage,
+    id: '532',
+    content: '',
+    flags: MessageFlags.IsVoiceMessage,
+    attachments: [
+      {
+        id: '614',
+        filename: 'voice-message.ogg',
+        size: 24_000,
+        url: picture.url,
+        proxy_url: picture.url,
+        content_type: 'audio/ogg',
+        duration_secs: 4.2,
+        waveform: 'AAAA/wAAAP8AAAD/',
+      },
+    ],
+  },
+
   poll: pollMessage,
 
   forwarded: {
@@ -101,6 +120,11 @@ export const forwardPreviews = {
     ],
   },
 } as unknown as Record<string, APIMessage>;
+
+/** Where only adults get in. */
+export const ageRestrictedChannel = { ...sampleChannels.general, id: '420', name: 'after-dark', nsfw: true };
+
+export const ageRestrictedMessage: APIMessage = { ...sampleMessage, channel_id: ageRestrictedChannel.id };
 
 const { SendMessages, ViewChannel, AttachFiles, EmbedLinks } = Permissions;
 

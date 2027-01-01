@@ -1,4 +1,4 @@
-import type { Message } from '@discord/core';
+import type { Channel, Message } from '@discord/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { ComponentType, getDefaultAvatarURL, ReactionType, type APIMessage } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
@@ -16,7 +16,13 @@ import {
   sampleImages,
   samplePeople,
 } from './sampleMessages';
-import { forwardPreviews, limitedDestinations, squareImageMessage } from './forwardSamples';
+import {
+  ageRestrictedChannel,
+  ageRestrictedMessage,
+  forwardPreviews,
+  limitedDestinations,
+  squareImageMessage,
+} from './forwardSamples';
 
 const HOUR = 3_600_000;
 
@@ -110,6 +116,13 @@ export const samples: ModalSamples = {
     'Forward to limited places': () => openForward(sampleMessage, limitedDestinations),
     'Forward pictures to limited places': () => openForward(squareImageMessage, limitedDestinations),
     'Forward embed to limited places': () => openForward(forwardPreviews.embed, limitedDestinations),
+    'Forward voice message to limited places': () => openForward(forwardPreviews['voice message'], limitedDestinations),
+
+    'Forward from an age-restricted channel': () => {
+      client.dispatch('CHANNEL_CREATE', ageRestrictedChannel as Channel);
+
+      return openForward(ageRestrictedMessage, limitedDestinations);
+    },
 
     ...Object.fromEntries(
       Object.entries(forwardPreviews).map(([name, message]) => [`Forward: ${name}`, () => openForward(message)]),
