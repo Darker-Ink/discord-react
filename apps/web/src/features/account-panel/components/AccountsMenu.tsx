@@ -38,6 +38,7 @@ export const AccountsMenu = ({ user, onClose }: AccountsMenuProps) => (
 
     <MenuGroup>
       <MenuItem id="manage-accounts" label={intl.string(t.SWITCH_ACCOUNTS_MANAGE_ACCOUNTS)} />
+
       <MenuItem
         id="log-out"
         label={intl.string(t.LOGOUT)}

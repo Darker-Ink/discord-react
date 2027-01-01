@@ -79,6 +79,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
 
       <MenuGroup>
         {isVoice && <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} />}
+
         {isVoice && (
           <MenuCheckboxItem
             id="hide-names"
