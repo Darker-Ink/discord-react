@@ -47,6 +47,7 @@
   "E2EE_VERIFIED_DEVICES_DESCRIPTION_V2": "These are the devices that you have verified. Whenever you’re in a call with users on these devices, they will have the verified symbol next to their name. You can clear verification for one or all of a user’s devices at any time. [Learn more]({helpArticle})",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Your Favourites stay saved, even if you toggle this off. [Learn more]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Show Favourites server",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "GAME_FRIEND_DM_SETTING_SUBTITLE": "Let friends from connected games send DMs and invite me to play games, even when the game we play isn’t open.",
   "GUILD_SETTINGS_EMOJI_UPLOAD_TO_SERVER_DESCRIPTION": "Add up to {count} custom emojis that anyone can use in this server. Animated GIF emojis may be used by members with Discord Nitro.",
   "GUILD_SETTINGS_SOUND_LIST_SOUNDS_AVAILABLE_BOOST_LEVEL": "Level {boostLevel} – {slots, plural, one {# Slot} other {# Slots}} of {totalSlots} available",

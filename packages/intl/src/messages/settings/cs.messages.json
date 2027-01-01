@@ -322,6 +322,7 @@
   "ERROR_LOADING_STICKER": "Chyba při načítání samolepky",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Tvoje oblíbené zůstávají uložené, i když tuto funkci vypneš. [Zjistit více]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Zobrazit oblíbené servery",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} kB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Vstup chatu",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Přátelé se připojují online",
   "FRIEND_REQUESTS": "Žádosti o přátelství",

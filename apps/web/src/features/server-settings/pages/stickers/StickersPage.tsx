@@ -1,7 +1,7 @@
-import { ExpressionLimits } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Divider, Heading, Spinner, Stack, Text } from 'discord-mana';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
+import { formatStickerLimit } from '@/features/server-settings/lib/stickerFile';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { StickerLevelCard } from './components/StickerLevelCard';
 import { useServerStickers } from './hooks/useServerStickers';
@@ -34,7 +34,7 @@ export const StickersPage = () => (
 
       <Text variant="body-sm/normal">
         {intl.format(t.GUILD_SETTINGS_STICKERS_UPLOAD_AUTO_RESIZE_INSTRUCTIONS, {
-          fileSize: `${ExpressionLimits.StickerFile / 1024}KB`,
+          fileSize: formatStickerLimit(),
         })}
       </Text>
 

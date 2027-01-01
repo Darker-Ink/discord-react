@@ -12,7 +12,7 @@ import {
 import { StickerFormatType, type APIGuild, type APISticker } from 'discord-api-types/v10';
 import { intl, t } from '@discord/i18n';
 import { FormModalFrame, useSubmit } from '@/features/modals';
-import { FileDropField, formatMaxSize } from '@/shared/components/FileDropField';
+import { FileDropField } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { RelatedEmojiField } from '@/features/server-settings/components/RelatedEmojiField';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
@@ -21,6 +21,7 @@ import {
   STICKER_EXTENSIONS,
   isLottieFile,
   prepareSticker,
+  formatStickerLimit,
 } from '@/features/server-settings/lib/stickerFile';
 import { client } from '@/shared/lib/client';
 import { StickerPreview } from './StickerPreview';
@@ -41,7 +42,12 @@ const getExtension = ({ format_type }: StickerFile) => {
     return LOTTIE_EXTENSION;
   }
 
-  return format_type === StickerFormatType.GIF ? 'gif' : 'png';
+  if (format_type === StickerFormatType.GIF) {
+    return 'gif';
+  }
+
+  // Still pictures come in a smaller format than they were uploaded in.
+  return format_type === StickerFormatType.APNG ? 'png' : 'webp';
 };
 
 const getStickerUrl = (sticker: StickerFile) => {
@@ -107,13 +113,13 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
       title={intl.string(t.GUILD_STICKER_UPLOAD_TITLE)}
       subtitle={intl.formatToPlainString(
         canUploadLottie ? t.GUILD_STICKER_UPLOAD_DESCRIPTION : t.GUILD_STICKER_UPLOAD_DESCRIPTION_NO_LOTTIE,
-        { fileSize: formatMaxSize(ExpressionLimits.StickerFile) },
+        { fileSize: formatStickerLimit() },
       )}
       submitText={sticker ? intl.string(t.GUILD_STICKERS_UPDATE) : intl.string(t.UPLOAD)}
       cancelText={intl.string(t.NEVERMIND)}
       canSubmit={canSubmit}
     >
-      <Stack gap={16}>
+      <Stack gap={24}>
         <StickerPreview
           url={sticker ? getStickerUrl(sticker) : fileUrl}
           isLottie={sticker ? sticker.format_type === StickerFormatType.Lottie : !!file && isLottieFile(file)}
@@ -141,7 +147,7 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
               maxSize: ExpressionLimits.StickerFile,
 
               tooBigText: intl.formatToPlainString(t.GUILD_STICKER_FILE_TOO_BIG, {
-                maxSize: formatMaxSize(ExpressionLimits.StickerFile),
+                maxSize: formatStickerLimit(),
               }),
             }}
             prepare={prepareSticker}

@@ -330,6 +330,7 @@
   "ERROR_LOADING_STICKER": "Помилка під час завантаження стікерів",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Ваше обране зберігається, навіть якщо ви вимкнете цю функцію. [Дізнатися більше]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Показувати сервер «Обране»",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} КБ",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Рядок введення тексту",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Друзі з'являються у мережі",
   "FRIEND_REQUESTS": "Запити на дружбу",

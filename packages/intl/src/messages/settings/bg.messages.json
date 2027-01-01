@@ -329,6 +329,7 @@
   "ERROR_LOADING_STICKER": "Грешка при зареждането на стикера",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Елементите ти от „Любими“ остават запазени, дори и да изключиш тази опция. [Научи повече]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Показване на Сървър „Любими“",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Въвеждане на съдържание в чат",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Приятели, минали онлайн",
   "FRIEND_REQUESTS": "Покани за приятелство",

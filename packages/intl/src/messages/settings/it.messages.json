@@ -319,6 +319,7 @@
   "ERROR_LOADING_STICKER": "Errore caricamento adesivo",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "I tuoi Preferiti restano salvati, anche se disattivi questa opzione. [Scopri di più]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Mostra server preferiti",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} kB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Scrittura in chat",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Gli amici sono online",
   "FRIEND_REQUESTS": "Richieste di amicizia",

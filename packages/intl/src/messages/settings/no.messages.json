@@ -318,6 +318,7 @@
   "ERROR_LOADING_STICKER": "Feil ved innlasting av klistremerke",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Favorittene dine forblir lagret også hvis du slår av dette. [Mer info]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Vis server med favoritter",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} kB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Chatfelt",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Venner logger seg på",
   "FRIEND_REQUESTS": "Venneforespørsler",

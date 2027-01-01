@@ -316,6 +316,7 @@
   "ERROR_LOADING_STICKER": "Fehler beim Laden des Stickers",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Deine Favoriten bleiben gespeichert, auch wenn du diese Option deaktivierst. [Mehr erfahren]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Favoriten-Server anzeigen",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} kB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Chateingabe",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Freunde kommen online",
   "FRIEND_REQUESTS": "Freundschaftsanfragen",

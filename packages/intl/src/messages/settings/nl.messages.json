@@ -315,6 +315,7 @@
   "ERROR_LOADING_STICKER": "Fout bij laden sticker",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Je favorieten blijven opgeslagen, zelfs als je dit uitschakelt. [Meer informatie]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Favorieten-server tonen",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} kB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Chatinvoer",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Er komen vrienden online",
   "FRIEND_REQUESTS": "Vriendschapsverzoeken",

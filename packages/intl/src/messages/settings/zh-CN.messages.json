@@ -328,6 +328,7 @@
   "ERROR_LOADING_STICKER": "贴纸加载错误",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "即使关闭该功能，您的收藏仍会被保存。[了解更多]({helpCenterLink})。",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "显示服务器收藏",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "输入消息",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "好友上线",
   "FRIEND_REQUESTS": "好友请求",

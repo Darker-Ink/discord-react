@@ -317,6 +317,7 @@
   "ERROR_LOADING_STICKER": "Der opstod en fejl under indlæsning af sticker",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Dine favoritter forbliver gemt, selvom du slår dette fra. [Få mere at vide]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Vis Favoritter-server",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Chat-input",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Venner kommer online",
   "FRIEND_REQUESTS": "Venneanmodninger",

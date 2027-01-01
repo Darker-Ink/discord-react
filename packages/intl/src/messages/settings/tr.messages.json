@@ -325,6 +325,7 @@
   "ERROR_LOADING_STICKER": "Çıkartma yüklenirken hata oluştu",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Favorilerin, bunu kapatsan bile kaydedilir. [Daha Fazla Bilgi Edin]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Favoriler sunucusunu göster",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Sohbet Girişi",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Çevrim içi arkadaşlar",
   "FRIEND_REQUESTS": "Arkadaşlık İstekleri",

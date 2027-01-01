@@ -333,6 +333,7 @@
   "ERROR_LOADING_STICKER": "Ошибка загрузки стикера",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Избранное сохранится, даже если отключить эту опцию. [Узнать больше]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Показать сервер «Избранное»",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} КБ",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Ввод сообщений",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Друзья появились в сети",
   "FRIEND_REQUESTS": "Запросы дружбы",

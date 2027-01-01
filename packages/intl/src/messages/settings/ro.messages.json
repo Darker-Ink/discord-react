@@ -321,6 +321,7 @@
   "ERROR_LOADING_STICKER": "Eroare la încărcarea stickerului",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Favoritele tale rămân salvate chiar dacă dezactivezi această opțiune. [Află mai multe]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Afișează serverul din favorite",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Intrare pentru chat",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Prietenii intră online",
   "FRIEND_REQUESTS": "Cereri de prietenie",

@@ -325,6 +325,7 @@
   "ERROR_LOADING_STICKER": "Erreur de chargement d'autocollant",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Tes favoris restent enregistrés, même si tu désactives cette option. [En savoir plus]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Afficher les serveurs favoris",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} Ko",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Zone de saisie des messages",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Des ami(e)s se connectent en ligne",
   "FRIEND_REQUESTS": "Demandes d'amis",

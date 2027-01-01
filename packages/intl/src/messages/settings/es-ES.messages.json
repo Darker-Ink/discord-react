@@ -324,6 +324,7 @@
   "ERROR_LOADING_STICKER": "Error al cargar sticker",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Tus favoritos se quedan guardados aunque lo desactives. [Más información]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Mostrar servidor favoritos",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Entrada de chat",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Amigos en línea",
   "FRIEND_REQUESTS": "Solicitudes de amistad",

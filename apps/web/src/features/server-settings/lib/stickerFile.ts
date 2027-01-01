@@ -51,3 +51,7 @@ export const prepareSticker = async (file: File) => {
 
   return file;
 };
+
+/** The biggest file that can be a sticker, like `512KB`. */
+export const formatStickerLimit = () =>
+  intl.formatToPlainString(t.FILE_SIZE_KB_NO_SPACE, { size: ExpressionLimits.StickerFile / 1024 });

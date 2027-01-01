@@ -324,6 +324,7 @@
   "ERROR_LOADING_STICKER": "Virhe tarran latauksessa",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Suosikkisi pysyvät tallessa, vaikka poistat tämän käytöstä. [Lue lisää]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Näytä suosikit palvelimella",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} kt",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Keskustelun syötekenttä",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Kavereita tulee online-tilaan",
   "FRIEND_REQUESTS": "Kaveripyynnöt",

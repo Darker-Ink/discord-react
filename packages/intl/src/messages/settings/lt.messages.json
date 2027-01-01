@@ -322,6 +322,7 @@
   "ERROR_LOADING_STICKER": "Klaida įkeliant lipduką",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Tavo mėgstamiausi liks saugūs net jei šią parinktį išjungsi. [Sužinoti daugiau]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Rodyti mėgstamiausių serverį",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Pokalbių įvesties laukas",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Draugai prisijungia",
   "FRIEND_REQUESTS": "Prašymai draugauti",

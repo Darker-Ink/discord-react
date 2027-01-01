@@ -331,6 +331,7 @@
   "ERROR_LOADING_STICKER": "貼圖載入錯誤",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "就算關閉此功能，系統還是會儲存您的最愛項目。[瞭解更多]({helpCenterLink})。",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "顯示最愛伺服器",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "聊天輸入",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "好友上線",
   "FRIEND_REQUESTS": "好友請求",

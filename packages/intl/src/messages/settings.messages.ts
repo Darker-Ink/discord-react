@@ -389,6 +389,7 @@ export default defineMessages({
   FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE:
     'Your Favorites stay saved, even if you toggle this off. [Learn more]({helpCenterLink}).',
   FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE: 'Show Favorites server',
+  FILE_SIZE_KB_NO_SPACE: '{size, number}KB',
   FORM_LABEL_ACCESSIBILITY_CHAT_INPUT: 'Chat Input',
   FRIEND_ONLINE_NOTIFICATIONS_TITLE: 'Friends come online',
   FRIEND_REQUESTS: 'Friend Requests',

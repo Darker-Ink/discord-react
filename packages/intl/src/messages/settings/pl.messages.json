@@ -331,6 +331,7 @@
   "ERROR_LOADING_STICKER": "Błąd podczas ładowania naklejki",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE": "Twoje ulubione pozostaną zapisane, nawet po wyłączeniu tej opcji. [Dowiedz się więcej]({helpCenterLink}).",
   "FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE": "Pokaż serwer Ulubione",
+  "FILE_SIZE_KB_NO_SPACE": "{size, number} KB",
   "FORM_LABEL_ACCESSIBILITY_CHAT_INPUT": "Wejście czatu",
   "FRIEND_ONLINE_NOTIFICATIONS_TITLE": "Znajomi logują się online",
   "FRIEND_REQUESTS": "Zaproszenia do znajomych",
