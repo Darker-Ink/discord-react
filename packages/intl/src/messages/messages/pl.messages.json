@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ojej. Wygląda na to, że Cię zbanowano.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# członek} other {# członków}}",
+  "INTERACTION_FAIL_TIMEOUT": "Aplikacja {applicationName} nie odpowiedziała na czas",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Ta aplikacja nie odpowiedziała na czas",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Plik musi być w formacie {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "obraz*",
   "INTERACTION_FILE_TYPE_VIDEO": "filmik",

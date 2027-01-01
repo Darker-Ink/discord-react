@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ohó! Úgy tűnik ki lettél tiltva.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} tag",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} nem reagált időben",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Az alkalmazás nem reagált időben",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "A fájltípusnak a következőnek kell lennie: {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "kép",
   "INTERACTION_FILE_TYPE_VIDEO": "videó",

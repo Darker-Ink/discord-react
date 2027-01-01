@@ -122,6 +122,8 @@
   "INSTANT_INVITE_BANNED_INFO": "О, не. Изглежда, че ти е отказан достъп.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} на линия",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# член} other {# членове}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} не реагира навреме",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Приложението не реагира навреме",
   "INTERACTION_FILE_TYPE_AUDIO": "аудио",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Файлът трябва да бъде {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "изображение",

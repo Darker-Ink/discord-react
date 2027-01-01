@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "แย่แล้ว ดูเหมือนคุณจะถูกแบน",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} ออนไลน์",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} คน",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} ไม่ตอบสนองในเวลาที่กำหนด",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "แอปพลิเคชันไม่ตอบสนองในเวลาที่กำหนด",
   "INTERACTION_FILE_TYPE_AUDIO": "เสียง",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "ไฟล์ต้องมีขนาด {types}",
   "INTERACTION_FILE_TYPE_IMAGE": "ภาพ",

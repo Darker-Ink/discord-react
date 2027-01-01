@@ -121,6 +121,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Oh, oh. On dirait bien que tu t'es fait bannir.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} en ligne",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# membre} other {# membres}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} n'a pas répondu à temps",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "L'application n'a pas répondu à temps",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Le fichier doit être de ce type : {types}.",
   "INTERACTION_FILE_TYPE_VIDEO": "vidéo",
   "INTERACTION_FORM_SUBMISSION_APPLICATION": "Ce formulaire sera transmis à **{applicationName}**. Ne donne pas de mot de passe ni toute autre information sensible.",

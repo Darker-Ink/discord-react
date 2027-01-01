@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ωχ. Φαίνεται πως σας έχει απαγορευτεί η πρόσβαση.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} Σε σύνδεση",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# Μέλος} other {# Μέλη}}",
+  "INTERACTION_FAIL_TIMEOUT": "Η εφαρμογή {applicationName} δεν ανταποκρίθηκε έγκαιρα",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Η εφαρμογή δεν ανταποκρίθηκε έγκαιρα",
   "INTERACTION_FILE_TYPE_AUDIO": "ήχος",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Το αρχείο πρέπει να είναι {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "εικόνα",

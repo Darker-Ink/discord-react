@@ -8,6 +8,8 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "This server’s features are limited",
   "HUB_INVITE_ANOTHER_SCHOOL_LINK": "Go to a different school or uni? [Join here](onClick)",
   "INSTANT_INVITE_BANNED_INFO": "Oops. Looks like you've been banned.",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} didn’t respond in time",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "The application didn’t respond in time",
   "INTERACTION_PREMIUM_BUTTON_CTA": "{skuName} – {price}",
   "JUMP_TO_ORIGINAL_MESSAGE": "Jump to Original Message",
   "JUMP_TO_PRESENT": "Jump to Present",

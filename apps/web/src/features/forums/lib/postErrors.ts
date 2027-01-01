@@ -10,7 +10,7 @@ export const getPostErrors = (error: unknown): FormErrors => {
     return {};
   }
 
-  const blockedText = error.message || intl.string(t.FORUM_POST_AUTOMOD_ERROR);
+  const blockedText = error.serverMessage ?? intl.string(t.FORUM_POST_AUTOMOD_ERROR);
 
   switch (error.code) {
     case ErrorCode.AutomodTitleBlocked:

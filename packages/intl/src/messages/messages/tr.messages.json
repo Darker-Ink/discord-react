@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Hay aksi. Görünüşe göre yasaklanmışsın.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} Çevrim içi",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} Üye",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} zamanında yanıt vermedi",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Uygulama zamanında yanıt vermedi",
   "INTERACTION_FILE_TYPE_AUDIO": "ses",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Dosya {types} olmalıdır.",
   "INTERACTION_FILE_TYPE_IMAGE": "görsel",

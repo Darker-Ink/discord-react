@@ -120,6 +120,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Å nei. Ser ut til at du har blitt utestengt.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} pålogget",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# medlem} other {# medlemmer}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} svarte ikke i tide",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Appen svarte ikke i tide",
   "INTERACTION_FILE_TYPE_AUDIO": "lyd",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Må være en {types}-fil.",
   "INTERACTION_FILE_TYPE_IMAGE": "bilde",

@@ -120,6 +120,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Opalac. Izgleda da te je banalo.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} na mreži",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# član} few {# člana} other {# članova}}",
+  "INTERACTION_FAIL_TIMEOUT": "Aplikacija {applicationName} nije reagirala na vrijeme",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Aplikacija nije reagirala na vrijeme",
   "INTERACTION_FILE_TYPE_AUDIO": "zvuk",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Datoteka mora biti {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "sliku",

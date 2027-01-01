@@ -120,6 +120,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Åh nej. Det ser ud til, at du er blevet bortvist.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# medlem} other {# medlemmer}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} svarede ikke i tide",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Applikationen svarede ikke i tide",
   "INTERACTION_FILE_TYPE_AUDIO": "lyd",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Filen skal være {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "billede",

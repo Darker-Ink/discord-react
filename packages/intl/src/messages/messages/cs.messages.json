@@ -121,6 +121,8 @@
   "INSTANT_INVITE_BANNED_INFO": "A jéje. Zdá se, že máš ban.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# člen} few {# členové} other {# členů}}",
+  "INTERACTION_FAIL_TIMEOUT": "Aplikace {applicationName} neodpověděla včas",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Tato aplikace neodpověděla včas",
   "INTERACTION_FILE_TYPE_AUDIO": "zvuk",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Soubor musí být typu {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "obrázek",

@@ -1,4 +1,7 @@
-/** Something that failed here, without an answer from Discord. Its message is for the user. */
+/**
+ * Something that failed here, without an answer from Discord. Its message is only for developers, because the core
+ * knows no languages. The app has a text for each code.
+ */
 export class ClientError extends Error {
   override name = 'ClientError';
 

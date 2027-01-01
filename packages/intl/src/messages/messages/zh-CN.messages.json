@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "啊哦。看来您被封锁了。",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} 人在线",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} 位成员",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} 未能及时响应",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "该 APP 未能及时响应",
   "INTERACTION_FILE_TYPE_AUDIO": "音频",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "文件必须为 {types}。",
   "INTERACTION_FILE_TYPE_IMAGE": "图片",

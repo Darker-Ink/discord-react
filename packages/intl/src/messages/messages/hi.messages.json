@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "ओह-ओह, ऐसा लगता है कि आपको बैन कर दिया गया है.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} ऑनलाइन",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} मेम्बर",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} ने समय पर जवाब नहीं दिया",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "ऐप्लिकेशन ने समय पर जवाब नहीं दिया",
   "INTERACTION_FILE_TYPE_AUDIO": "ऑडियो",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "फ़ाइल {types} होनी चाहिए.",
   "INTERACTION_FILE_TYPE_IMAGE": "इमेज",

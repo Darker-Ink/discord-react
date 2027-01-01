@@ -118,6 +118,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Oh-oh. Anscheinend wurdest du gebannt.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} hat nicht rechtzeitig reagiert",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Die Anwendung hat nicht rechtzeitig reagiert",
   "INTERACTION_FILE_TYPE_AUDIO": "Audio",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Datei muss {types} sein.",
   "INTERACTION_FILE_TYPE_IMAGE": "Bild",

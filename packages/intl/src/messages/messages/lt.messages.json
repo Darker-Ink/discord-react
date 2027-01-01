@@ -123,6 +123,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ech. Rodos buvai užblokuotas.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "Prisijungusių narių: {membersOnline, number}",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# narys} few {# nariai} other {# narių}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} neatsakė laiku",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Programėlė neatsakė laiku",
   "INTERACTION_FILE_TYPE_AUDIO": "garso",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Failas turi būti {types} failas.",
   "INTERACTION_FILE_TYPE_IMAGE": "vaizdo",

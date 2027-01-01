@@ -11,10 +11,12 @@ import {
 import { memo, useMemo, useState, type MouseEvent } from 'react';
 import { useStore } from 'zustand';
 import { composerStore, MessageEditor } from '@/features/composer';
+import { UserError } from '@/features/modals';
 import { useMessageKeys } from '@/features/messages/hooks/useMessageKeys';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
+import { describeInteractionError } from '@/features/messages/lib/describeInteractionError';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
@@ -79,8 +81,12 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
     }
   };
 
-  const onInteraction: MessageProps['onInteraction'] = ({ data }) => {
-    return client.interactions.sendComponent(message, guildId ?? undefined, data);
+  const onInteraction: MessageProps['onInteraction'] = async ({ data }) => {
+    try {
+      await client.interactions.sendComponent(message, guildId ?? undefined, data);
+    } catch (error) {
+      throw new UserError(describeInteractionError(error, message.application?.name));
+    }
   };
 
   const onKeyDown = useMessageKeys(message);

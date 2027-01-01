@@ -137,6 +137,8 @@ export default defineMessages({
   INSTANT_INVITE_BANNED_INFO: "Uh-oh. Looks like you've been banned.",
   INSTANT_INVITE_GUILD_MEMBERS_ONLINE: '{membersOnline, number} Online',
   INSTANT_INVITE_GUILD_MEMBERS_TOTAL: '{count, plural, one {# Member} other {# Members}}',
+  INTERACTION_FAIL_TIMEOUT: "{applicationName} didn't respond in time",
+  INTERACTION_FAIL_TIMEOUT_GENERIC: "The application didn't respond in time",
   INTERACTION_FILE_TYPE_AUDIO: 'audio',
   INTERACTION_FILE_TYPE_ERROR_BODY: 'File must be {types}.',
   INTERACTION_FILE_TYPE_IMAGE: 'image',

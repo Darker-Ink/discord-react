@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Отакої! Здається, тебе заблоковано.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} у мережі",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# учасник} few {# учасники} other {# учасників}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} не відповідає у заданий час",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Ця програма не відповідає у заданий час",
   "INTERACTION_FILE_TYPE_AUDIO": "аудіо",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Файл має бути типу {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "зображення",

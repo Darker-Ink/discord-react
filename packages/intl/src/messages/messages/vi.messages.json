@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ồ nô. Có vẻ như bạn đã bị cấm.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} Trực tuyến",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} thành viên",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} đã không phản hồi kịp thời",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Ứng dụng đã không phản hồi kịp thời",
   "INTERACTION_FILE_TYPE_AUDIO": "âm thanh",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Tệp phải là {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "hình ảnh",

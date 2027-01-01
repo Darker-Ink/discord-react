@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "おっと。お客様はBANされているようです。",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number}人がオンライン",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number}人",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName}は時間内に応答しませんでした",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "アプリケーションは時間内に応答しませんでした",
   "INTERACTION_FILE_TYPE_AUDIO": "音声",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "ファイルは{types}でなければなりません。",
   "INTERACTION_FILE_TYPE_IMAGE": "画像を検索",

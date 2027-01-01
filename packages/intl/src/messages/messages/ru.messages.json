@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ой-ой. Похоже, вас забанили.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} в сети",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# участник} few {# участника} other {# участников}}",
+  "INTERACTION_FAIL_TIMEOUT": "Приложение {applicationName} не ответило вовремя",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Приложение не ответило вовремя",
   "INTERACTION_FILE_TYPE_AUDIO": "аудио",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Необходимый формат файла: {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "изображение",

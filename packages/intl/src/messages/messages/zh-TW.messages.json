@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "糟糕，看來您已經被停權了。",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} 位上線",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, number} 位成員",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} 未及時回應",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "該應用程式未及時回應",
   "INTERACTION_FILE_TYPE_AUDIO": "音訊",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "必須為 {types} 檔案。",
   "INTERACTION_FILE_TYPE_IMAGE": "圖片",

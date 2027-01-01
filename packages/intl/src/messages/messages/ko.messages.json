@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "이런, 차단당하신 거 같아요.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number}명 온라인",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, =1 {멤버 1명} other {멤버 #명}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} 님이 적시에 응답하지 않았어요",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "애플리케이션이 적시에 응답하지 않았어요",
   "INTERACTION_FILE_TYPE_AUDIO": "오디오",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "파일은 {types}이어야 해요.",
   "INTERACTION_FILE_TYPE_IMAGE": "이미지",

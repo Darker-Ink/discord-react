@@ -120,6 +120,8 @@
   "INSTANT_INVITE_BANNED_INFO": "O jee. Zo te zien ben je verbannen.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# lid} other {# leden}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} heeft niet op tijd gereageerd",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "De applicatie heeft niet op tijd gereageerd",
   "INTERACTION_FILE_TYPE_AUDIO": "geluid",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Bestand moet een {types}-bestand zijn.",
   "INTERACTION_FILE_TYPE_IMAGE": "afbeelding",

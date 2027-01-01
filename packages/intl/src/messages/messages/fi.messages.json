@@ -124,6 +124,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Oi voi. Näytät saaneen porttikiellon.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} paikalla",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# jäsen} other {# jäsentä}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} ei vastannut ajoissa",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Sovellus ei vastannut ajoissa",
   "INTERACTION_FILE_TYPE_AUDIO": "ääni",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Tiedoston tyypin on oltava {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "kuva",

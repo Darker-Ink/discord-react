@@ -122,6 +122,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Hopa! Se pare că ți-a fost interzis accesul.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} online",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# membru} other {# membri}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} nu a răspuns la timp",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "Aplicația nu a răspuns la timp",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Fișierul trebuie să fie {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "imagine",
   "INTERACTION_FILE_TYPE_VIDEO": "videoclip",

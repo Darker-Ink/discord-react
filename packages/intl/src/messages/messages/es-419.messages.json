@@ -121,6 +121,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ups. Parece que te han baneado.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "{membersOnline, number} en línea",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# miembro} other {# miembros}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} no respondió a tiempo",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "La aplicación no respondió a tiempo",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "El archivo debe ser {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "imagen",
   "INTERACTION_FORM_SUBMISSION_APPLICATION": "Se enviará este formulario a **{applicationName}**. No compartas contraseñas ni ninguna otra información confidencial.",

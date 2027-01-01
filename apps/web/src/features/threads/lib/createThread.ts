@@ -16,7 +16,7 @@ interface ThreadToCreate extends NewThread {
 /** What's wrong with the name, if that's why it failed. */
 const getNameError = (error: APIError) => {
   if (error.code === ErrorCode.AutomodTitleBlocked) {
-    return error.message;
+    return error.serverMessage ?? undefined;
   }
 
   return error.fields.name === undefined ? undefined : intl.string(t.FORM_THREAD_NAME_REQUIRED_ERROR);

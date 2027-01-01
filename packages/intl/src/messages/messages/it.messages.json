@@ -120,6 +120,8 @@
   "INSTANT_INVITE_BANNED_INFO": "Ops. Sembra che tu sia stato bannato.",
   "INSTANT_INVITE_GUILD_MEMBERS_ONLINE": "Online: {membersOnline, number}",
   "INSTANT_INVITE_GUILD_MEMBERS_TOTAL": "{count, plural, one {# Membro} other {# Membri}}",
+  "INTERACTION_FAIL_TIMEOUT": "{applicationName} non ha risposto in tempo",
+  "INTERACTION_FAIL_TIMEOUT_GENERIC": "L'applicazione non ha risposto in tempo",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "Deve essere un file {types}.",
   "INTERACTION_FILE_TYPE_IMAGE": "immagine",
   "INTERACTION_FORM_SUBMISSION_APPLICATION": "Questo modulo verrà inviato a **{applicationName}**. Non condividere le password o altre informazioni sensibili.",

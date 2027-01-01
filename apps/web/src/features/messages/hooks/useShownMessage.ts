@@ -1,4 +1,5 @@
 import type { Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import type { APIMessage } from 'discord-mana';
 import { useMemo } from 'react';
 import { useMessageThread } from '@/features/messages/hooks/useMessageThread';
@@ -20,9 +21,9 @@ export const useShownMessage = (message: Message, guildId: string | null): APIMe
     const shown = { ...message, guild_id: guildId ?? undefined, member: member ?? message.member, thread };
 
     if (replied && hiddenReason) {
-      const content = hiddenReason === 'blocked' ? 'Blocked message' : 'Ignored message';
+      const reason = hiddenReason === 'blocked' ? t.REPLY_QUOTE_MESSAGE_BLOCKED : t.REPLY_QUOTE_MESSAGE_IGNORED;
 
-      shown.referenced_message = { ...replied, ...HIDDEN_REPLY, content };
+      shown.referenced_message = { ...replied, ...HIDDEN_REPLY, content: intl.string(reason) };
     }
 
     // Both have Discord's types, only not the same version of them.
