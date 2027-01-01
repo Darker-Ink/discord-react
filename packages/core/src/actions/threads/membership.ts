@@ -52,7 +52,14 @@ export const createMembershipActions = ({ rest, dispatcher, stores }: ActionCont
       await join(threadId);
     }
 
-    await rest.patch(Routes.threads.ownSettings(threadId), { body: settings, failWhenRateLimited: true });
+    const member = await rest.patch<ThreadMember | null>(Routes.threads.ownSettings(threadId), {
+      body: settings,
+      failWhenRateLimited: true,
+    });
+
+    if (member) {
+      showMember(threadId, { ...getThread(threadId)?.member, ...member });
+    }
   };
 
   return {

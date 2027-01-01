@@ -65,6 +65,7 @@ export const watchMutes = ({ dispatcher, stores }: ActionContext) => {
   dispatcher.subscribe('READY', schedule);
   dispatcher.subscribe('USER_GUILD_SETTINGS_UPDATE', schedule);
   dispatcher.subscribe('THREAD_MEMBER_UPDATE', schedule);
+  dispatcher.subscribe('THREAD_MEMBERSHIP_CHANGE', schedule);
   dispatcher.subscribe('THREAD_LIST_SYNC', schedule);
   dispatcher.subscribe('LOGOUT', schedule);
 };
