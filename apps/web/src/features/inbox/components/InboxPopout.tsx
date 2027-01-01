@@ -1,8 +1,7 @@
 import { InboxTab } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Dialog } from 'discord-mana';
+import { ErrorBoundary, Dialog } from 'discord-mana';
 import { useEffect, type ComponentType } from 'react';
-import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 import { useAccountSetting } from '@/shared/hooks/useAccountSetting';
 import { client } from '@/shared/lib/client';
 import { closeInbox } from '@/shared/lib/inbox';

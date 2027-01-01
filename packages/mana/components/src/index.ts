@@ -103,6 +103,7 @@ export * from './MenuSearchControl';
 export * from './AppRoot';
 export * from './Mask';
 export * from './Avatar';
+export * from './ErrorBoundary';
 export * from './GuildIcon';
 export * from './StackedGuildIcons';
 export * from './StackedAvatars';

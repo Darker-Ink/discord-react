@@ -10,6 +10,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import { DEFAULT_MODAL_CONTEXT, ModalTransitionState, type ModalTransitionStateValue } from '../Dialog/ModalContext';
+import { ErrorBoundary } from '../ErrorBoundary';
 import { AppLayer } from '../Layer/AppLayer';
 import { VerificationLayer } from '../Layer/VerificationLayer';
 import { ComponentActions, WindowContext } from '../Popout/windowDispatch';
@@ -102,7 +103,11 @@ class ModalStackItem extends PureComponent<ModalStackItemProps, ModalStackItemSt
     });
     return (
       <LayerComponent>
-        <div className={clsx(styles.layer, !isTopModal && styles.inactive)}>{modal}</div>
+        <div className={clsx(styles.layer, !isTopModal && styles.inactive)}>
+          <ErrorBoundary fallback={null} onError={this.close}>
+            {modal}
+          </ErrorBoundary>
+        </div>
       </LayerComponent>
     );
   }

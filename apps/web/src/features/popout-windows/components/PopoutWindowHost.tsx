@@ -1,7 +1,6 @@
-import { WindowRoot } from 'discord-mana';
+import { ErrorBoundary, WindowRoot } from 'discord-mana';
 import { createPortal } from 'react-dom';
 import { usePopoutWindows } from '@/features/popout-windows/lib/popoutWindows';
-import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 
 /** What's in the windows that the app opened. It's rendered here, in the app's own window, so that it shares everything. */
 export const PopoutWindowHost = () =>

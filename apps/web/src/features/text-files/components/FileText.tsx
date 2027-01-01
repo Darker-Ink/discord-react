@@ -1,8 +1,7 @@
-import { Spinner } from 'discord-mana';
+import { ErrorBoundary, Spinner } from 'discord-mana';
 import { lazy, Suspense } from 'react';
 import { isMarkdown } from '@/features/text-files/lib/describe';
 import type { TextFileView } from '@/features/text-files/lib/types';
-import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 import { CodeView } from './CodeView';
 import styles from './FileText.module.css';
 

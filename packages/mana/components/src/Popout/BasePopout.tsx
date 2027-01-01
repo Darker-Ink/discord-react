@@ -1,5 +1,6 @@
 import { Component, createContext, createRef, Fragment, type ReactNode } from 'react';
 import type { Theme } from '@discord-mana/tokens';
+import { ErrorBoundary } from '../ErrorBoundary';
 import { HeadingLevel } from '../HeadingLevel';
 import {
   appLayerContext,
@@ -359,12 +360,16 @@ export class BasePopout extends Component<BasePopoutProps, BasePopoutState> {
 
   renderPopout = (state: ReferencePositionLayerRenderState, updatePosition: () => void) => {
     if (this.state.isLoading) return this.props.loadingComponent;
-    return this.props.renderPopout({
-      ...state,
-      updatePosition,
-      closePopout: this.close,
-      setPopoutRef: this.handleSetPopoutRef,
-    });
+    return (
+      <ErrorBoundary fallback={null} onError={this.close}>
+        {this.props.renderPopout({
+          ...state,
+          updatePosition,
+          closePopout: this.close,
+          setPopoutRef: this.handleSetPopoutRef,
+        })}
+      </ErrorBoundary>
+    );
   };
 
   toggleShow(shouldShowPopout: boolean) {

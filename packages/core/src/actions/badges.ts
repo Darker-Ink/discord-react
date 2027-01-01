@@ -9,6 +9,11 @@ import type { createUserActions } from './users';
 /** Profiles and the list of badges can differ for longer than a moment, so it isn't compared more often. */
 const COMPARE_INTERVAL = 10 * MINUTE;
 
+/** Badges without levels come without the list of them. */
+type RawBadge = Omit<Badge, 'tiers'> & Partial<Pick<Badge, 'tiers'>>;
+
+const toBadge = (badge: RawBadge): Badge => ({ ...badge, tiers: badge.tiers ?? [] });
+
 /** Discord's own badges: what there is, who has which, and the order on one's profile. */
 export const createBadgeActions = (
   context: ActionContext,
@@ -41,9 +46,9 @@ export const createBadgeActions = (
 
     request: async (userId) => {
       const askedAt = Date.now();
-      const { badges } = await rest.get<{ badges: Badge[] }>(Routes.users.badges(getPathId(userId)));
+      const { badges } = await rest.get<{ badges: RawBadge[] }>(Routes.users.badges(getPathId(userId)));
 
-      return markSeen(userId, badges, askedAt);
+      return markSeen(userId, badges.map(toBadge), askedAt);
     },
   });
 
@@ -52,13 +57,13 @@ export const createBadgeActions = (
     const askedAt = Date.now();
 
     const badge = await rest
-      .get<Badge>(Routes.users.badge(getPathId(userId), badgeId), {
+      .get<RawBadge>(Routes.users.badge(getPathId(userId), badgeId), {
         query: { with_progress: withProgress ? undefined : false },
       })
       .catch(() => null);
 
     if (badge) {
-      dispatcher.dispatch('BADGE_LOADED', { userId, badge: markSeen(userId, [badge], askedAt)[0] });
+      dispatcher.dispatch('BADGE_LOADED', { userId, badge: markSeen(userId, [toBadge(badge)], askedAt)[0] });
     }
   };
 
