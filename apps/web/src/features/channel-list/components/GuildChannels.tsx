@@ -1,4 +1,5 @@
 import { Permissions, type Guild } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { appearance } from '@discord-react/settings';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
 import { useCallback, useEffect, useRef } from 'react';
@@ -119,7 +120,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
           className={styles.scroller}
           fade
           innerTag="ul"
-          innerAriaLabel="Channels"
+          innerAriaLabel={intl.string(t.CHANNELS)}
           sections={[items.length]}
           sectionHeight={0}
           rowHeight={(_section, row) => getHeight(row ?? 0)}

@@ -29,6 +29,11 @@ const SHOWN = new Set([
   'tooltip',
 ]);
 
+/** Names like these with something in front, such as `innerAriaLabel`. */
+const SHOWN_ENDING = /(?:Description|Heading|Label|Placeholder|Subtitle|Text|Title|Tooltip)$/;
+
+const isShown = (name) => SHOWN.has(name) || SHOWN_ENDING.test(name ?? '');
+
 const hasWords = (text) => /\p{L}{2}/u.test(text);
 
 /** `variant="text"` and ids look like text, but they're in lower case without spaces. */
@@ -72,15 +77,14 @@ export const noHardcodedText = {
     return {
       JSXText: (node) => hasWords(node.value) && report(node),
 
-      JSXAttribute: ({ name, value }) => SHOWN.has(getName(name)) && check(value),
+      JSXAttribute: ({ name, value }) => isShown(getName(name)) && check(value),
 
       'JSXElement > JSXExpressionContainer': check,
       'JSXFragment > JSXExpressionContainer': check,
 
-      AssignmentPattern: ({ left, right }) =>
-        /^(text|label|title|subtitle)$|(Text|Label|Title)$/.test(getName(left) ?? '') && check(right),
+      AssignmentPattern: ({ left, right }) => isShown(getName(left)) && check(right),
 
-      Property: ({ key, value, computed }) => !computed && SHOWN.has(getName(key)) && check(value),
+      Property: ({ key, value, computed }) => !computed && isShown(getName(key)) && check(value),
     };
   },
 };

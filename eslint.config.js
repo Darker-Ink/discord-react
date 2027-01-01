@@ -6,35 +6,19 @@ import tseslint from 'typescript-eslint';
 import { noHardcodedText } from './eslint/noHardcodedText.js';
 import { spacing } from './eslint/spacing.js';
 
-/** Folders that only have translated text. The rest is being moved over, and this becomes all of `apps/web`. */
-const TRANSLATED = [
-  'app/layout/**',
-  'app/screens/**',
-  'features/account-panel/**',
-  'features/auth/**',
-  'features/channel-list/**',
-  'features/chat/**',
-  'features/composer/**',
-  'features/direct-messages/**',
-  'features/events/**',
-  'features/friends/**',
-  'features/guild-list/**',
-  'features/guilds/**',
-  'features/language/**',
-  'features/member-list/**',
-  'features/messages/**',
-  'features/forums/**',
-  'features/pins/**',
-  'features/search/**',
-  'features/server-settings/**',
-  'features/settings/**',
-  'features/stages/**',
-  'features/themes/**',
-  'features/threads/**',
-  'features/user-menu/**',
-  'features/user-profile/**',
-  'shared/**',
+/** What still has its text in the code. It's being moved over, and this goes away. */
+const UNTRANSLATED = [
+  'features/account/**',
+  'features/channels/**',
+  'features/dms/**',
+  'features/invites/**',
+  'features/message-modals/**',
+  'features/moderation/**',
+  'features/users/**',
 ];
+
+/** Made up data, and the page that shows it. */
+const SAMPLES = ['**/samples.{ts,tsx}', '**/sample*.ts', 'features/modal-gallery/**'];
 
 const CLIMBING_IMPORTS = {
   group: ['../*'],
@@ -100,8 +84,8 @@ export default tseslint.config(
   },
 
   {
-    files: TRANSLATED.map((folder) => `apps/web/src/${folder}/*.{ts,tsx}`),
-    ignores: ['**/samples.ts', '**/samples.tsx', '**/sampleEvents.ts'],
+    files: ['apps/web/src/**/*.{ts,tsx}'],
+    ignores: [...UNTRANSLATED, ...SAMPLES].map((folder) => `apps/web/src/${folder}`),
     plugins: { text: { rules: { 'no-hardcoded-text': noHardcodedText } } },
     rules: { 'text/no-hardcoded-text': 'error' },
   },
