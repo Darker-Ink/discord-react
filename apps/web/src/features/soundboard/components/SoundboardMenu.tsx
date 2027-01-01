@@ -13,7 +13,7 @@ interface SoundboardMenuProps {
   onClose: () => void;
 
   /** The soundboard would be over them. */
-  onOpenSettings: () => void;
+  onOpenSettings?: () => void;
 }
 
 /** How loud the sounds of others are for the user. */
@@ -39,7 +39,7 @@ export const SoundboardMenu = ({ guildId, onClose, onOpenSettings }: SoundboardM
             label={intl.string(t.SERVER_SETTINGS)}
             action={() => {
               openServerSettings(guildId, isPageBuilt('soundboard') ? 'soundboard' : undefined);
-              onOpenSettings();
+              onOpenSettings?.();
             }}
           />
         )}
