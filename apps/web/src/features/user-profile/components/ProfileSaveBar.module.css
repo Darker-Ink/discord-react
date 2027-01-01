@@ -1,0 +1,66 @@
+.bar {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--space-32);
+  align-items: center;
+  justify-content: space-between;
+  width: max-content;
+  min-width: 500px;
+  max-width: 100%;
+  padding: var(--space-8);
+  padding-inline-start: var(--space-12);
+  overflow: hidden;
+  background-color: var(--background-surface-highest);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-high);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.bar::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.emphasized {
+  color: var(--text-feedback-critical);
+  border-color: var(--border-feedback-critical);
+}
+
+.emphasized::before {
+  background-color: var(--background-feedback-mod-critical);
+}
+
+.text {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-strong);
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-8);
+}
+
+:global(.enable-forced-colors) .emphasized {
+  background-color: highlight;
+  border-color: highlight;
+  forced-color-adjust: none;
+}
+
+:global(.enable-forced-colors) .emphasized::before {
+  display: none;
+}
+
+:global(.enable-forced-colors) .emphasized .text {
+  color: highlighttext;
+}

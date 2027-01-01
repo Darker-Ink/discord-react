@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Freundschafts-Multiversum erkannt – Zeit für eine Crossover-Episode! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Deine Freunde kennen seine/ihre Freunde noch nicht – Zeit für ein legendäres Crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Keine gemeinsamen Freunde",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Gemeinsame Freunde",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, Profil anzeigen",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, Profil anzeigen",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# gemeinsamer Server} other {# gemeinsame Server}}",
@@ -150,6 +149,8 @@
   "USER_PROFILE_SPEED_BUMP_IGNORE_SUPPRESS": "Nicht erneut anzeigen",
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Teile des Profils können nicht geladen werden",
   "USER_PROFILE_VIEW_FULL_BIO": "Vollständige Bio anzeigen",
+  "USER_PROFILE_WISHLIST": "Wunschliste",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Es gab ein Problem mit der Aktualisierung deines Profils",
   "VIEW_ALL_GAME_TAGS": "Alle Spiel-Tags anzeigen",
   "VIEW_ALL_ROLES": "Alle Rollen anzeigen",
   "VIEW_FULL_PROFILE": "Vollständiges Profil anzeigen",
@@ -183,6 +184,10 @@
   "WIDGETS_UNKNOWN_GAME": "Unbekanntes Spiel",
   "WIDGETS_VIEW_MORE": "{numberOfItems} mehr anzeigen",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Möchte spielen",
+  "WIDGET_ADDED_TOAST": "Widget hinzugefügt",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Füge bis zu {maxGames, plural, one {# Spiel} other {# Spiele}} hinzu. Dieses Widget wird in deinem Profil erst angezeigt, wenn du mindestens 1 Spiel hinzugefügt hast.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Du hast nicht gespeicherte Änderungen",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Vergiss nicht, deine Änderungen zu speichern!",
+  "WIDGET_REMOVED_TOAST": "Widget entfernt",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Füge ein Spiel hinzu. Dieses Widget wird in deinem Profil erst angezeigt, wenn du ein Spiel hinzufügst."
 }

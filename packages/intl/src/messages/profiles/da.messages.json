@@ -123,7 +123,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Venskabsmultivers opdaget – det er tid til at krydse over! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Dine venner har endnu ikke mødt deres venner – det er tid til et legendarisk møde! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "I har ingen fælles venner",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Fælles venner",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, se profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, se profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# Gensidige server} other {# Gensidige servere}}",
@@ -148,6 +147,8 @@
   "USER_PROFILE_SPEED_BUMP_IGNORE_SUPPRESS": "Vis ikke dette igen",
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Kunne ikke indlæse dele af profil",
   "USER_PROFILE_VIEW_FULL_BIO": "Se fuld bio",
+  "USER_PROFILE_WISHLIST": "Ønskeliste",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Der opstod et problem under opdateringen af din profil",
   "VIEW_ALL_GAME_TAGS": "Se alle spil-tags",
   "VIEW_ALL_ROLES": "Se alle roller",
   "VIEW_FULL_PROFILE": "Se fuld profil",
@@ -181,6 +182,10 @@
   "WIDGETS_UNKNOWN_GAME": "Ukendt spil",
   "WIDGETS_VIEW_MORE": "Se flere {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Vil gerne spille",
+  "WIDGET_ADDED_TOAST": "Widget tilføjet",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Tilføj op til {maxGames, number} spil. Denne widget vil ikke blive vist på din profil, før du tilføjer mindst ét spil.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Du har ændringer, der ikke er gemt",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Husk at gemme dine ændringer!",
+  "WIDGET_REMOVED_TOAST": "Widget fjernet",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Tilføj et spil. Denne widget vil ikke blive vist på din profil, før du tilføjer et spil."
 }

@@ -124,7 +124,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "友情のマルチバースを検出。並行世界を融合させて、夢のクロスオーバー！🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "フレンド同士はまだ出会っていません。伝説のクロスオーバーを実現しましょう！⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "共通のフレンドがいません",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "共通のフレンド",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}、プロフィールを表示",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}、{presence}、プロフィールを表示",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} 個の共通サーバー",
@@ -150,6 +149,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "プロフィールの一部を読み込めません",
   "USER_PROFILE_VIEW_FULL_BIO": "プロフィールを全表示",
   "USER_PROFILE_WIDGETS": "ボード",
+  "USER_PROFILE_WISHLIST": "ウィッシュリスト",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "プロフィールの更新中に問題が発生しました",
   "VIEW_ALL_GAME_TAGS": "全てのゲームタグを表示",
   "VIEW_ALL_ROLES": "ロールを全て表示",
   "VIEW_FULL_PROFILE": "プロフィール全体を表示",
@@ -184,6 +185,10 @@
   "WIDGETS_UNKNOWN_GAME": "不明なゲーム",
   "WIDGETS_VIEW_MORE": "さらに{numberOfItems}件を表示",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "プレイしたい",
+  "WIDGET_ADDED_TOAST": "ウィジェットを追加しました",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "最大{maxGames, number}個のゲームを追加できます。少なくとも1個のゲームを追加するまで、このウィジェットはプロフィールに表示されません。",
+  "WIDGET_PENDING_CHANGES_ALERT": "保存していない変更があります",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "変更の保存をお忘れなく！",
+  "WIDGET_REMOVED_TOAST": "ウィジェットが削除されました",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "ゲームを1つ追加しましょう。このウィジェットはゲームを追加するまでプロフィールに表示されません。"
 }

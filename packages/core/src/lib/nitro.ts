@@ -20,6 +20,9 @@ const NITRO_FEATURES = {
   scheduledMessages: FULL_NITRO,
   colorThemes: FULL_NITRO,
 
+  /** Banners and colors on the profile, and the order of the badges. */
+  profileCustomization: FULL_NITRO,
+
   /** Games that came with Nitro, until 2019. */
   nitroGames: FULL_NITRO,
 };

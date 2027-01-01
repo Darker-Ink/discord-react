@@ -1,0 +1,71 @@
+.root {
+  --badge-modal-width: 100vw;
+  --badge-modal-height: 100vh;
+  --badge-list-width: 208px;
+
+  width: var(--badge-modal-width);
+  margin-block: calc(var(--space-24) * -1);
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: var(--badge-modal-height);
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  inset-block-start: var(--space-16);
+  inset-inline-end: var(--space-16);
+  z-index: 1;
+}
+
+.loading,
+.error {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.error {
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-32);
+  text-align: center;
+}
+
+.errorText {
+  max-width: 360px;
+}
+
+@media (min-width: 680px) {
+  .root {
+    --badge-modal-width: 680px;
+    --badge-list-width: 264px;
+  }
+}
+
+@media (min-height: 560px) {
+  .root {
+    --badge-modal-height: 560px;
+
+    margin-block: 0;
+  }
+}
+
+@media (max-height: 519px), (max-width: 680px) {
+  .root.root {
+    border: none;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 485px) {
+  .content {
+    flex-direction: column;
+  }
+}

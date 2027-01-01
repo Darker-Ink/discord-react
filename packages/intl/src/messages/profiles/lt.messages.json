@@ -124,7 +124,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Rasta draugysčių multivisata – laikas bendrai serijai! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tavo draugai dar nerado savo draugų – laikas legendiniam susibūrimui! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Bendrų draugų neturite",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Bendri draugai",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, peržiūrėti profilį",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, peržiūrėti profilį",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# bendras serveris} few {# bendri serveriai} other {# bendrų serverių}}",
@@ -150,6 +149,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Nepavyko įkelti dalies profilio",
   "USER_PROFILE_VIEW_FULL_BIO": "Peržiūrėti visą aprašą",
   "USER_PROFILE_WIDGETS": "Lenta",
+  "USER_PROFILE_WISHLIST": "Pageidavimų sąrašas",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Iškilo problema atnaujinant tavo profilį",
   "VIEW_ALL_GAME_TAGS": "Peržiūrėti visas žaidimų žymes",
   "VIEW_ALL_ROLES": "Peržiūrėti visus vaidmenis",
   "VIEW_FULL_PROFILE": "Peržiūrėti visą profilį",
@@ -184,6 +185,10 @@
   "WIDGETS_UNKNOWN_GAME": "Nežinomas žaidimas",
   "WIDGETS_VIEW_MORE": "Peržiūrėti dar {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Noriu žaisti",
+  "WIDGET_ADDED_TOAST": "Valdiklis pridėtas",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Pridėk iki {maxGames, plural, one {# žaidimo} other {# žaidimų}}. Šis valdiklis nebus matomas tavo profilyje, kol nepridėsi bent 1 žaidimo.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Turi neišsaugotų pakeitimų",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Nepamiršk išsaugoti pakeitimų!",
+  "WIDGET_REMOVED_TOAST": "Valdiklis pašalintas",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Pridėk vieną žaidimą. Valdiklis nebus matomas profilyje, kol nepridėsi žaidimo."
 }

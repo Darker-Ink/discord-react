@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "S-a detectat un multivers al prieteniei – urmează episodul în care lumile voastre se contopesc! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Prietenii voștri încă nu s-au cunoscut – e momentul să le pregătești o întâlnire legendară! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nu aveți prieteni comuni",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Prieteni comuni",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, vezi profilul",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, vezi profilul",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# server comun} other {# servere comune}}",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Nu se pot încărca anumite părți ale profilului",
   "USER_PROFILE_VIEW_FULL_BIO": "Vezi profilul complet",
   "USER_PROFILE_WIDGETS": "Tablă",
+  "USER_PROFILE_WISHLIST": "Listă de dorințe",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "A apărut o problemă la actualizarea profilului tău",
   "VIEW_ALL_GAME_TAGS": "Vezi toate tag-urile jocului",
   "VIEW_ALL_ROLES": "Vezi toate rolurile",
   "VIEW_FULL_PROFILE": "Vezi profilul complet",
@@ -184,6 +185,10 @@
   "WIDGETS_UNKNOWN_GAME": "Joc necunoscut",
   "WIDGETS_VIEW_MORE": "Vezi încă {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Vreau să joc",
+  "WIDGET_ADDED_TOAST": "Widget adăugat",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Adaugă maximum {maxGames, plural, one {# joc} other {# jocuri}}. Widget-ul nu-ți va apărea în profil decât după ce adaugi cel puțin un joc.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Ai schimbări nesalvate",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Nu uita să salvezi modificările!",
+  "WIDGET_REMOVED_TOAST": "Widget eliminat",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Adaugă un joc. Acest widget nu va apărea pe profil până nu adaugi un joc."
 }

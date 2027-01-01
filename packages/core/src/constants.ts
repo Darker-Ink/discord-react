@@ -1305,6 +1305,21 @@ export const BadgeId = {
 
 export type BadgeId = (typeof BadgeId)[keyof typeof BadgeId];
 
+export const BadgeRarity = {
+  Common: 1,
+  Rare: 2,
+  Epic: 3,
+  Mythic: 5,
+} as const;
+
+export type BadgeRarity = (typeof BadgeRarity)[keyof typeof BadgeRarity];
+
+/** What people have to allow before Discord counts what they play. */
+export const PERSONALIZATION_CONSENT = 'personalization';
+
+/** What the numbers of a badge count. Discord has more, this is the only one that gets its own text. */
+export const BADGE_STAT_BURNT_ORBS = 'burnt_orbs';
+
 /** The cards on the board of a profile. */
 export const ProfileWidgetType = {
   FavoriteGames: 'favorite_games',

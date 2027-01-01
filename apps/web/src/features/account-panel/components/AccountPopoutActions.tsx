@@ -1,6 +1,7 @@
 import type { Status, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useStatusName, IdIcon, PencilIcon, RibbonIcon, Status as StatusDot, UserCircleIcon } from 'discord-mana';
+import { openBadgeDirectory } from '@/features/badges';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import styles from './AccountPopoutActions.module.css';
@@ -13,13 +14,19 @@ const ICON = { size: 'xs', color: 'currentColor' } as const;
 interface AccountPopoutActionsProps {
   user: User;
   status: Status;
+  onClose: () => void;
 }
 
-/** Editing the profile and badges don't exist yet. */
-export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps) => {
+/** Editing the profile doesn't exist yet. */
+export const AccountPopoutActions = ({ user, status, onClose }: AccountPopoutActionsProps) => {
   const statusEnd = useStatusEnd();
   const getStatusName = useStatusName();
   const isDeveloper = useDeveloperMode();
+
+  const openBadges = () => {
+    onClose();
+    openBadgeDirectory();
+  };
 
   return (
     <div className={styles.cards}>
@@ -33,7 +40,7 @@ export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps
           renderMenu={(props) => <StatusMenu status={status} {...props} />}
         />
 
-        <AccountPopoutItem icon={<RibbonIcon {...ICON} />} label={intl.string(t.BADGES)} />
+        <AccountPopoutItem icon={<RibbonIcon {...ICON} />} label={intl.string(t.BADGES)} onClick={openBadges} />
       </ul>
 
       <ul className={styles.card}>

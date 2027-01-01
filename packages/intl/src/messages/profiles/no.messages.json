@@ -122,7 +122,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Vennskaps-multivers oppdaget – på tide med en crossover-episode! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Vennene deres har ikke møttes ennå – på tide med en legendarisk crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Dere har ingen felles venner",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Felles venner",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, vis profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, vis profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# felles server} other {# felles servere}}",
@@ -148,6 +147,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Deler av profilen kan ikke lastes inn",
   "USER_PROFILE_VIEW_FULL_BIO": "Vis full bio",
   "USER_PROFILE_WIDGETS": "Tavle",
+  "USER_PROFILE_WISHLIST": "Ønskeliste",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Det skjedde en feil under oppdatering av profilen",
   "VIEW_ALL_GAME_TAGS": "Vis alle spilltagger",
   "VIEW_ALL_ROLES": "Vis alle roller",
   "VIEW_FULL_PROFILE": "Vis full profil",
@@ -181,6 +182,10 @@
   "WIDGETS_UNKNOWN_GAME": "Ukjent spill",
   "WIDGETS_VIEW_MORE": "Vis {numberOfItems} til",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Spillønskeliste",
+  "WIDGET_ADDED_TOAST": "Modul lagt til",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Legg til opptil {maxGames, number} spill. Denne modulen vises ikke på profilen din før du har lagt til minst ett spill.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Du har ulagrede endringer",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Husk å lagre endringene!",
+  "WIDGET_REMOVED_TOAST": "Modul fjernet",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Legg til ett spill. Modulen vises ikke på profilen din før du har lagt til et spill."
 }

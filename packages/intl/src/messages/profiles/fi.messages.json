@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Kaveriverkkojen multiversumi havaittu – on crossover-jakson aika! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Kaverisi eivät ole tavanneet vielä hänen kavereitaan – on legendaarisen crossover-tarinan aika! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Teillä ei ole yhtään yhteistä kaveria",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Yhteiset kaverit",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, näytä profiili",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, näytä profiili",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# yhteinen palvelin} other {# yhteistä palvelinta}}",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Osaa profiilista ei voida ladata",
   "USER_PROFILE_VIEW_FULL_BIO": "Näytä koko biografia",
   "USER_PROFILE_WIDGETS": "Taulu",
+  "USER_PROFILE_WISHLIST": "Toivelista",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Profiilisi päivittämisessä ilmeni ongelma",
   "VIEW_ALL_GAME_TAGS": "Näytä kaikki pelitunnisteet",
   "VIEW_ALL_ROLES": "Näytä kaikki roolit",
   "VIEW_FULL_PROFILE": "Näytä koko profiili",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "Tuntematon peli",
   "WIDGETS_VIEW_MORE": "Näytä {numberOfItems} lisää",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Haluan pelata",
+  "WIDGET_ADDED_TOAST": "Pienoisohjelma lisätty",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Lisää enintään {maxGames, plural, one {# peli} other {# peliä}}. Tämä pienoisohjelma ei näy profiilissasi ennen kuin olet lisännyt vähintään yhden pelin.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Sinulla on tallentamattomia muutoksia",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Muista tallentaa tekemäsi muutokset!",
+  "WIDGET_REMOVED_TOAST": "Pienoisohjelma poistettu",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Lisää jokin peli. Tämä pienoisohjelma ei näy profiilissasi ennen kuin lisäät pelin."
 }

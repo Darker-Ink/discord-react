@@ -98,6 +98,8 @@ export interface APIProfileBadge {
   description: string;
   /** Icon hash on the CDN (`badge-icons/{icon}.png`). */
   icon: string;
+  /** Not part of the API: takes the place of `icon`. */
+  iconUrl?: string;
   link?: string;
 }
 

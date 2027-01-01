@@ -69,20 +69,34 @@ import { ProfileWidgetDataContext } from './widgets';
 
 const THEME_TYPE = UserProfileThemeTypes.MODAL_V2;
 
+export interface UserProfileNoticeProps {
+  icon: ReactNode;
+  message: string;
+  type?: 'success' | 'failure';
+}
+
+/** A short message at the top of a profile. */
+export const UserProfileNotice = ({ icon, message, type }: UserProfileNoticeProps) => (
+  <div className={noticeStyles.container}>
+    <div className={noticeStyles.content} data-type={type}>
+      <div className={noticeStyles.icon}>{icon}</div>
+      <Text variant="body-sm/semibold" color="text-strong">
+        {message}
+      </Text>
+    </div>
+  </div>
+);
+
+UserProfileNotice.displayName = 'UserProfileNotice';
+
 /** The notice a profile shows when parts of it couldn't be loaded. */
 export const UserProfileFetchErrorNotice = () => {
   const i18n = useUserProfileI18n();
   return (
-    <div className={noticeStyles.container}>
-      <div className={noticeStyles.content}>
-        <div className={noticeStyles.icon}>
-          <WarningIcon size="custom" width={18} height={18} color="var(--icon-feedback-warning)" />
-        </div>
-        <Text variant="body-sm/semibold" color="text-strong">
-          {i18n.UNABLE_TO_LOAD_PROFILE}
-        </Text>
-      </div>
-    </div>
+    <UserProfileNotice
+      icon={<WarningIcon size="custom" width={18} height={18} color="var(--icon-feedback-warning)" />}
+      message={i18n.UNABLE_TO_LOAD_PROFILE}
+    />
   );
 };
 
@@ -178,6 +192,9 @@ const ProfileColumn = ({
     size: avatarSize,
   });
   const connections = data.profile?.connected_accounts ?? [];
+  // As state, so that the editor only comes once its anchor is in the page.
+  const [badgeEditorAnchor, setBadgeEditorAnchor] = useState<HTMLDivElement | null>(null);
+  const badgeEditorRef = useMemo(() => ({ current: badgeEditorAnchor }), [badgeEditorAnchor]);
   const { isHoveringOrFocusing, handlers } = useHoverOrFocus();
   return (
     <main className={styles.profile} aria-busy={false} {...handlers}>
@@ -222,9 +239,15 @@ const ProfileColumn = ({
             displayNameSize="lg"
             pronouns={displayProfile?.pronouns}
             trailing={
-              <UserProfileBadges displayProfile={displayProfile} themeType={THEME_TYPE} isBot={user.bot === true} />
+              <UserProfileBadges
+                displayProfile={displayProfile}
+                themeType={THEME_TYPE}
+                isBot={user.bot === true}
+                editorAnchorRef={isCurrentUser && hasEntered && badgeEditorAnchor != null ? badgeEditorRef : undefined}
+              />
             }
           />
+          <div ref={setBadgeEditorAnchor} />
         </div>
 
         <ProfileOverlays data={data} />
@@ -407,6 +430,8 @@ const Tabs = ({
   data,
   isCurrentUser,
   initialTabSection,
+  tabContents = {},
+  canLeaveTab,
   onSendMessage,
   onSelectFriend,
   onSelectGuild,
@@ -414,6 +439,8 @@ const Tabs = ({
   data: UserProfileData;
   isCurrentUser: boolean;
   initialTabSection?: UserProfileModalTabSection;
+  tabContents?: UserProfileModalProps['tabContents'];
+  canLeaveTab?: UserProfileModalProps['canLeaveTab'];
   onSendMessage?: () => void;
   onSelectFriend?: (friend: UserProfileMutualFriend) => void;
   onSelectGuild?: (guild: UserProfileMutualGuild) => void;
@@ -425,8 +452,11 @@ const Tabs = ({
     count === undefined ? label : count === 0 ? none : counted(count);
   const tabs: { section: UserProfileModalTabSection; label: string }[] = [
     // Widgets get the first tab, so the profile opens on them.
-    ...(data.user.bot !== true && data.widgets.length > 0 ? [{ section: 'WIDGETS' as const, label: i18n.BOARD }] : []),
+    ...(data.user.bot !== true && (data.widgets.length > 0 || tabContents.WIDGETS !== undefined)
+      ? [{ section: 'WIDGETS' as const, label: i18n.BOARD }]
+      : []),
     { section: 'ACTIVITY', label: i18n.ACTIVITY },
+    ...(tabContents.WISHLIST !== undefined ? [{ section: 'WISHLIST' as const, label: i18n.WISHLIST }] : []),
     ...(isCurrentUser || data.user.bot === true
       ? []
       : [
@@ -482,7 +512,10 @@ const Tabs = ({
                 aria-disabled={false}
                 tabIndex={isSelected ? 0 : -1}
                 aria-label={tab.label}
-                onClick={() => setSelected(tab.section)}
+                onClick={() => {
+                  if (tab.section === current.section || (canLeaveTab?.(current.section) ?? true))
+                    setSelected(tab.section);
+                }}
               >
                 <Text variant="body-sm/semibold" color="none" className={tabBarStyles.itemText}>
                   {tab.label}
@@ -500,14 +533,16 @@ const Tabs = ({
             </HiddenVisually>
           }
         >
-          <TabPanelContent
-            section={current.section}
-            data={data}
-            isCurrentUser={isCurrentUser}
-            onSendMessage={onSendMessage}
-            onSelectFriend={onSelectFriend}
-            onSelectGuild={onSelectGuild}
-          />
+          {tabContents[current.section] ?? (
+            <TabPanelContent
+              section={current.section}
+              data={data}
+              isCurrentUser={isCurrentUser}
+              onSendMessage={onSendMessage}
+              onSelectFriend={onSelectFriend}
+              onSelectGuild={onSelectGuild}
+            />
+          )}
         </HeadingLevel>
       </div>
     </div>
@@ -540,6 +575,14 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   startsWithNote?: boolean;
   /** Shows the online status on the avatar. Defaults to `true`. */
   showStatus?: boolean;
+  /** Takes the place of what tabs usually show. The `WIDGETS` and `WISHLIST` tabs are there when they're in here. */
+  tabContents?: Partial<Record<UserProfileModalTabSection, ReactNode>>;
+  /** Keeps the viewer on a tab when it returns false, like with changes that aren't saved. */
+  canLeaveTab?: (section: UserProfileModalTabSection) => boolean;
+  /** Floats at the bottom, for saving changes to the viewer's own profile. */
+  toolbar?: ReactNode;
+  /** A short message at the top. */
+  notice?: ReactNode;
 }
 
 /**
@@ -558,6 +601,10 @@ export const UserProfileModal = ({
   showNote = true,
   startsWithNote = false,
   showStatus = true,
+  tabContents,
+  canLeaveTab,
+  toolbar,
+  notice,
   ...props
 }: UserProfileModalProps) => {
   const i18n = useUserProfileI18n();
@@ -651,6 +698,7 @@ export const UserProfileModal = ({
                   <UserProfileFetchErrorNotice />
                 </div>
               )}
+              {data.profile != null && notice != null && <div className={styles.noticeContainer}>{notice}</div>}
               <div className={styles.profileCardToastContainer} />
               <div className={scrimStyles.scrim} />
               <div className={styles.profileContentColumns}>
@@ -670,6 +718,8 @@ export const UserProfileModal = ({
                     data={data}
                     isCurrentUser={isCurrentUser}
                     initialTabSection={initialTabSection}
+                    tabContents={tabContents}
+                    canLeaveTab={canLeaveTab}
                     onSendMessage={onSendMessage}
                     onSelectFriend={onSelectFriend}
                     onSelectGuild={onSelectGuild}
@@ -679,6 +729,7 @@ export const UserProfileModal = ({
             </UserProfileThemeContainer>
           </HeadingLevel>
         </div>
+        {toolbar != null && <div className={styles.pendingChangesToolbar}>{toolbar}</div>}
       </div>
     </ModalRoot>
   );

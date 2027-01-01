@@ -4,6 +4,7 @@ import { intl, t } from '@discord/i18n';
 /** What somebody is doing: the cards in a profile and the line in lists. */
 export const createActivityText = () =>
   ({
+    WISHLIST: intl.string(t.USER_PROFILE_WISHLIST),
     ACTIVITY: intl.string(t.USER_PROFILE_ACTIVITY),
     CURRENT_ACTIVITY: intl.string(t.USER_PROFILE_CURRENT_ACTIVITY),
     NO_ACTIVITY_TITLE: (name) => intl.formatToPlainString(t.USER_PROFILE_ACTIVITY_EMPTY_HEADING, { name }),

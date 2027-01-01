@@ -1,5 +1,12 @@
-import { createContext, useContext, type ReactNode } from 'react';
-import type { APIActivity, APIProfileApplication, APIProfileUser, APIProfileWidget } from './types';
+import {
+  createContext,
+  useContext,
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+} from 'react';
+import type { APIActivity, APIProfileApplication, APIProfileBadge, APIProfileUser, APIProfileWidget } from './types';
 import type { UserPopoutMessageInputProps } from './UserPopout';
 
 /** The buttons of a Spotify activity card. */
@@ -12,6 +19,20 @@ export interface SpotifyLinkTarget {
   user: APIProfileUser;
   /** The artist clicked, in `state` ("Artist A; Artist B"). */
   artistIndex?: number;
+}
+
+export interface UserProfileBadgeTooltipProps {
+  badge: APIProfileBadge;
+  userId: string;
+  children: ReactElement;
+  shouldShow?: boolean;
+}
+
+/** What changes the viewer's own badges, in a popout under them. */
+export interface UserProfileBadgeEditor {
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+  render: (props: { onClose: () => void; returnFocusRef: RefObject<HTMLElement | null> }) => ReactNode;
 }
 
 /** What a status reaction or reply was made on: the custom status (more surfaces can come later). */
@@ -52,6 +73,11 @@ export interface UserProfileActions {
   onEditNote?: (user: APIProfileUser) => void;
   /** Saves the note edited in the full profile; without it the note is read-only. */
   onUpdateNote?: (user: APIProfileUser, note: string) => void | Promise<unknown>;
+  /** Goes around each badge instead of the usual tooltip, to show more about it. */
+  BadgeTooltip?: ComponentType<UserProfileBadgeTooltipProps>;
+  /** A click on a person's badge, or on the count of the others. Without it, a badge opens its link. */
+  onOpenBadge?: (userId: string, badge?: APIProfileBadge) => void;
+  badgeEditor?: UserProfileBadgeEditor;
   /** Edit and clear on the viewer's own custom status; it has no buttons without both. */
   onEditCustomStatus?: () => void;
   onClearCustomStatus?: () => void;

@@ -126,7 +126,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Εντοπίστηκε πολυσύμπαν φιλίας - ώρα για ένα crossover επεισόδιο! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Οι φίλοι σου δεν έχουν συναντήσει ακόμα τους φίλους του - ώρα για ένα θρυλικό crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Δεν έχετε κοινούς φίλους",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Κοινοί φίλοι",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, προβολή προφίλ",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, προβολή προφίλ",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# Κοινός Διακομιστής} other {# Κοινοί Διακομιστές}}",
@@ -152,6 +151,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Αδυναμία φόρτωσης τμημάτων του προφίλ",
   "USER_PROFILE_VIEW_FULL_BIO": "Προβολή Πλήρους Βιογραφικού",
   "USER_PROFILE_WIDGETS": "Πίνακας",
+  "USER_PROFILE_WISHLIST": "Λίστα επιθυμιών",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Προέκυψε πρόβλημα κατά την ενημέρωση του προφίλ σου",
   "VIEW_ALL_GAME_TAGS": "Προβολή όλων των tag παιχνιδιού",
   "VIEW_ALL_ROLES": "Προβολή όλων των ρόλων",
   "VIEW_FULL_PROFILE": "Προβολή πλήρους προφίλ",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "Άγνωστο παιχνίδι",
   "WIDGETS_VIEW_MORE": "Προβολή {numberOfItems} περισσότερων",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Θέλω να παίξω",
+  "WIDGET_ADDED_TOAST": "Το widget προστέθηκε",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Πρόσθεσε έως {maxGames, plural, one {# παιχνίδι} other {# παιχνίδια}}. Αυτό το widget δεν θα εμφανιστεί στο προφίλ σου μέχρι να προσθέσεις τουλάχιστον 1 παιχνίδι.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Έχεις μη αποθηκευμένες αλλαγές",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Μην ξεχάσεις να αποθηκεύσεις τις αλλαγές σου!",
+  "WIDGET_REMOVED_TOAST": "Το widget αφαιρέθηκε",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Πρόσθεσε ένα παιχνίδι. Αυτό το widget δεν θα εμφανίζεται στο προφίλ σου μέχρι να προσθέσεις ένα παιχνίδι."
 }

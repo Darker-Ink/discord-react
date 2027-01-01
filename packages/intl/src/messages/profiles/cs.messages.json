@@ -123,7 +123,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Byl zjištěn multivesmír přátelství – je čas na crossoverovou epizodu! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tvoji přátelé ještě vzájemně nepotkali – je čas na legendární crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nemáte žádné společné přátele",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Společní přátelé",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, zobrazit profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, zobrazit profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# společný server} few {# společné servery} other {# společných serverů}}",
@@ -149,6 +148,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Nepodařilo se načíst části profilu",
   "USER_PROFILE_VIEW_FULL_BIO": "Zobrazit kompletní informace O mně",
   "USER_PROFILE_WIDGETS": "Nástěnka",
+  "USER_PROFILE_WISHLIST": "Seznam přání",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Při aktualizaci tvého profilu došlo k chybě",
   "VIEW_ALL_GAME_TAGS": "Zobrazit všechny herní tagy",
   "VIEW_ALL_ROLES": "Zobrazit všechny role",
   "VIEW_FULL_PROFILE": "Zobrazit úplný profil",
@@ -182,6 +183,10 @@
   "WIDGETS_UNKNOWN_GAME": "Neznámá hra",
   "WIDGETS_VIEW_MORE": "Zobrazit o {numberOfItems} více",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Chci si zahrát",
+  "WIDGET_ADDED_TOAST": "Widget přidán",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Přidej až {maxGames, plural, one {# hru} few {# hry} other {# her}}. Tento widget se na tvém profilu nezobrazí, dokud nepřidáš alespoň 1 hru.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Máš tu neuložené změny",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Nezapomeň uložit své změny!",
+  "WIDGET_REMOVED_TOAST": "Widget byl odstraněn",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Přidej jednu hru. Tento widget se na tvém profilu neukáže, dokud nepřidáš hru."
 }

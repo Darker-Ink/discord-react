@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "ตรวจพบจักรวาลมิตรภาพ - ถึงเวลาสำหรับตอนครอสโอเวอร์แล้ว! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "เพื่อนของคุณยังไม่ได้พบกับเพื่อนของพวกเขาเลย - ถึงเวลาสำหรับครอสโอเวอร์ในตำนานแล้ว! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "คุณไม่มีเพื่อนร่วมกันเลย",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "เพื่อนร่วมกัน",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name} ดูโปรไฟล์",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence} ดูโปรไฟล์",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} เซิร์ฟเวอร์ร่วมกัน",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "ไม่สามารถโหลดส่วนต่างๆ ของโปรไฟล์ได้",
   "USER_PROFILE_VIEW_FULL_BIO": "ดูประวัติแบบเต็ม",
   "USER_PROFILE_WIDGETS": "กระดาน",
+  "USER_PROFILE_WISHLIST": "รายการที่อยากได้",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "เกิดปัญหาในการอัปเดตโปรไฟล์ของคุณ",
   "VIEW_ALL_GAME_TAGS": "ดูแท็กเกมทั้งหมด",
   "VIEW_ALL_ROLES": "ดูบทบาททั้งหมด",
   "VIEW_FULL_PROFILE": "ดูโปรไฟล์เต็ม",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "เกมที่ไม่รู้จัก",
   "WIDGETS_VIEW_MORE": "ดูอีก {numberOfItems} รายการ",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "ต้องการเล่น",
+  "WIDGET_ADDED_TOAST": "เพิ่ม Widget แล้ว",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "เพิ่มได้สูงสุด {maxGames, number} เกม Widget นี้จะไม่ปรากฏในโปรไฟล์ของคุณจนกว่าคุณจะเพิ่มอย่างน้อย 1 เกม",
+  "WIDGET_PENDING_CHANGES_ALERT": "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "อย่าลืมบันทึกการเปลี่ยนแปลงของคุณ",
+  "WIDGET_REMOVED_TOAST": "ลบ Widget แล้ว",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "เพิ่ม 1 เกม วิดเจ็ตนี้จะไม่แสดงบนโปรไฟล์ของคุณจนกว่าคุณจะเพิ่มเกม"
 }

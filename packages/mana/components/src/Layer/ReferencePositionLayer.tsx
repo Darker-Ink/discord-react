@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { FocusRingScope } from '../FocusRing';
 import { ThemeContext, ThemeProvider } from '../Theme';
 import { FLOATING_LAYER_ATTRIBUTE } from '../FloatingLayer/constants';
+import { floatingLayerParents, ParentLayerContext } from './parentLayer';
 import styles from './Layer.module.css';
 
 export type ReferencePosition = 'top' | 'bottom' | 'left' | 'right' | 'center' | 'window_center';
@@ -102,6 +103,11 @@ export const isElementWithinReferencePositionLayer = (container: Element, elemen
   if (container.contains(element)) return true;
   let layer = getParentLayer(element);
   while (layer != null) {
+    const parent = floatingLayerParents.get(layer);
+    if (parent != null) {
+      layer = parent;
+      continue;
+    }
     const target = layerTargets.get(layer);
     if (target == null) break;
     if (container.contains(target)) return true;
@@ -480,7 +486,9 @@ export class ReferencePositionLayer extends Component<ReferencePositionLayerProp
                   ref={this.elementRef}
                 >
                   <FocusRingScope containerRef={this.elementRef}>
-                    {children({ position, nudge, isPositioned }, this.updatePosition)}
+                    <ParentLayerContext.Provider value={this.elementRef}>
+                      {children({ position, nudge, isPositioned }, this.updatePosition)}
+                    </ParentLayerContext.Provider>
                   </FocusRingScope>
                 </div>
               )}

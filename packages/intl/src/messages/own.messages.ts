@@ -10,6 +10,9 @@ export default defineMessages({
   BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
   RESIZE_SIDEBAR: 'Resize Sidebar',
 
+  // Discord has it in its client, but not in the list that the others come from.
+  SORTABLE_KEYBOARD_HINT: '$[Ctrl/Cmd + D](keysHook) to reorder',
+
   // Our own settings.
   CLIENT_SETTING_ASK_BEFORE_LEAVING: 'Ask before opening links to websites I don’t trust yet',
   CLIENT_SETTING_AVATAR_DECORATIONS: 'Avatar decorations',

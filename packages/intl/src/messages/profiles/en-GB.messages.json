@@ -32,5 +32,6 @@
   "WIDGETS_CLIPS_GALLERY": "Clips Gallery",
   "WIDGETS_FAVORITE_GAME_TITLE_CASE": "Favourite Game",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Add up to {maxGames, plural, one {# game} other {# games}}. This Widget won’t show up on your profile until you add at least 1 game.",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Don’t forget to save your changes!",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Add one game. This Widget won’t show up on your profile until you add a game."
 }

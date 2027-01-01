@@ -1,0 +1,13 @@
+{
+  "BADGE_CUSTOMIZATION_POPOUT_NO_BADGES": "You don’t have any badges! Check out badges that you can earn.",
+  "BADGE_CUSTOMIZATION_POPOUT_SUBTITLE": "Drag to reorder and hide the ones that you don’t want others to see.",
+  "BADGE_CUSTOMIZATION_POPOUT_SUBTITLE_HIDE_ONLY": "Hide any badges that you don’t want others to see.",
+  "BADGE_CUSTOMIZATION_POPOUT_TITLE": "Customise your badges",
+  "BADGE_DIRECTORY_CTA_WORK_WITH_US": "Work with Us",
+  "BADGE_DIRECTORY_CUSTOMIZE_YOUR_BADGES": "Customise Your Badges",
+  "BADGE_DIRECTORY_GAME_BADGE_PERSONALIZATION_NOTICE": "Turn on activity-based personalisation to start counting progress towards this badge. [Go to settings.](onGoToSettings)",
+  "BADGE_DIRECTORY_MAX_TIER_DESCRIPTION": "You’ve maxed out this badge. Sit back, relax and enjoy the view from the top.",
+  "BADGE_DIRECTORY_NEXT_LEVEL_PROGRESS": "Next-level progress",
+  "BADGE_DIRECTORY_PROGRESS_FOR_USER": "{username}’s Progress",
+  "BADGE_DIRECTORY_THEIR_BADGES": "{username}’s Badges"
+}

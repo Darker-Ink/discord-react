@@ -124,7 +124,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Đã phát hiện đa vũ trụ bạn bè - đã đến lúc xem một tập phim đặc biệt rồi! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Bạn bè của bạn vẫn chưa gặp bạn bè của họ - đã đến lúc tạo nên một cuộc gặp gỡ huyền thoại rồi! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Các bạn không có bạn chung nào",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Bạn Chung",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, xem hồ sơ",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, xem hồ sơ",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} Máy Chủ Chung",
@@ -150,6 +149,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Không thể tải các phần của hồ sơ",
   "USER_PROFILE_VIEW_FULL_BIO": "Xem Tiểu Sử Đầy Đủ",
   "USER_PROFILE_WIDGETS": "Bảng",
+  "USER_PROFILE_WISHLIST": "Danh Sách Mong Muốn",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Đã xảy ra sự cố trong quá trình cập nhật hồ sơ của bạn",
   "VIEW_ALL_GAME_TAGS": "Xem Tất Cả Thẻ Trò Chơi",
   "VIEW_ALL_ROLES": "Xem tất cả vai trò",
   "VIEW_FULL_PROFILE": "Xem hồ sơ đầy đủ",
@@ -184,6 +185,10 @@
   "WIDGETS_UNKNOWN_GAME": "Trò chơi không xác định",
   "WIDGETS_VIEW_MORE": "Xem thêm {numberOfItems} khác",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Muốn Chơi",
+  "WIDGET_ADDED_TOAST": "Đã thêm widget",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Thêm tối đa {maxGames, number} trò chơi. Widget này sẽ không hiển thị trên hồ sơ của bạn cho đến khi bạn thêm ít nhất 1 trò chơi.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Bạn có thay đổi chưa lưu",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Đừng quên lưu thay đổi của bạn nhé!",
+  "WIDGET_REMOVED_TOAST": "Widget đã bị xóa",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Thêm một trò chơi. Widget này sẽ không hiển thị trên hồ sơ của bạn cho đến khi bạn thêm một trò chơi."
 }

@@ -167,6 +167,8 @@ export default defineMessages({
   USER_PROFILE_UNABLE_TO_LOAD_ERROR: 'Unable to load parts of profile',
   USER_PROFILE_VIEW_FULL_BIO: 'View Full Bio',
   USER_PROFILE_WIDGETS: 'Board',
+  USER_PROFILE_WISHLIST: 'Wishlist',
+  USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR: 'There was a problem updating your profile',
   VIEW_ALL_GAME_TAGS: 'View All Game Tags',
   VIEW_ALL_ROLES: 'View All Roles',
   VIEW_FULL_PROFILE: 'View Full Profile',
@@ -201,8 +203,12 @@ export default defineMessages({
   WIDGETS_UNKNOWN_GAME: 'Unknown game',
   WIDGETS_VIEW_MORE: 'View {numberOfItems} more',
   WIDGETS_WANT_TO_PLAY_TITLE_CASE: 'Want to Play',
+  WIDGET_ADDED_TOAST: 'Widget added',
   WIDGET_EMPTY_STATE_DESCRIPTION:
     "Add up to {maxGames, plural, one {# game} other {# games}}. This Widget won't show up on your profile until you add at least 1 game.",
+  WIDGET_PENDING_CHANGES_ALERT: 'You have unsaved changes',
+  WIDGET_PENDING_CHANGES_MESSAGE: "Don't forget to save your changes!",
+  WIDGET_REMOVED_TOAST: 'Widget removed',
   WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION:
     "Add one game. This Widget won't show up on your profile until you add a game.",
 });

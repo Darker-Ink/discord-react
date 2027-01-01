@@ -15,6 +15,8 @@ export const createProfileText = () =>
     PRONOUNS_LABEL: (pronouns) => intl.formatToPlainString(t.PRONOUNS_A11Y_LABEL, { pronouns }),
     SERVER_TAG_LABEL: (tag) => intl.formatToPlainString(t.GUILD_SETTINGS_TAG_PREVIEW_A11Y, { tag }),
     USER_BADGES: intl.string(t.PROFILE_USER_BADGES),
+    BADGES: intl.string(t.BADGES),
+    CUSTOMIZE_BADGES: intl.string(t.BADGE_CUSTOMIZATION_POPOUT_TITLE),
     BADGE_OVERFLOW: (count) => intl.formatToPlainString(t.PROFILE_USER_BADGES_OVERFLOW_COUNT, { count }),
 
     BADGE_OVERFLOW_LABEL: (count) =>

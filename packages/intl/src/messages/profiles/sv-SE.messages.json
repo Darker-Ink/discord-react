@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Vänskapsmultiversum upptäckt – dags för ett crossover-avsnitt! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Dina vänner har inte träffat sina vänner än – dags för en legendarisk crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Ni har inga gemensamma vänner",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Gemensamma vänner",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, visa profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, visa profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# gemensam server} other {# gemensamma servrar}}",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Kunde inte ladda delar av profilen",
   "USER_PROFILE_VIEW_FULL_BIO": "Visa komplett biografi",
   "USER_PROFILE_WIDGETS": "Anslagstavla",
+  "USER_PROFILE_WISHLIST": "Önskelista",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Det uppstod ett problem när din profil skulle uppdateras",
   "VIEW_ALL_GAME_TAGS": "Visa alla speltaggar",
   "VIEW_ALL_ROLES": "Visa alla roller",
   "VIEW_FULL_PROFILE": "Visa komplett profil",
@@ -183,6 +184,10 @@
   "WIDGETS_UNKNOWN_GAME": "Okänt spel",
   "WIDGETS_VIEW_MORE": "Visa fler {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Vill spela",
+  "WIDGET_ADDED_TOAST": "Widget tillagd",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Lägg till upp till {maxGames, number} spel. Den här widgeten visas inte på din profil förrän du lägger till minst ett spel.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Du har osparade ändringar",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Glöm inte att spara dina ändringar!",
+  "WIDGET_REMOVED_TOAST": "Widget borttagen",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Lägg till ett spel. Den här widgeten visas inte på din profil förrän du lägger till ett spel."
 }

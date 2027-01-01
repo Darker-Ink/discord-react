@@ -1,6 +1,6 @@
 import type { Loadable } from '@core/lib';
 import type { APIError } from '@core/rest';
-import type { AgeCheckOptions, ConnectedAccount, DataRequest } from '@core/types';
+import type { AgeCheckOptions, ConnectedAccount, Consents, DataRequest } from '@core/types';
 
 export interface AccountClientEvents {
   /** All of the user's accounts on other services. */
@@ -8,6 +8,8 @@ export interface AccountClientEvents {
 
   /** The last time the user asked for a copy of their data. Null when they never did. */
   DATA_REQUEST_CHANGE: { request: Loadable<DataRequest | null> };
+
+  CONSENTS_CHANGE: { consents: Consents };
 
   AGE_CHECK_OPTIONS_CHANGE: { options: Loadable<AgeCheckOptions> };
 

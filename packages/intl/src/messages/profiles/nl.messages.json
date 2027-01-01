@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Vriendschapsmultiversum gedetecteerd: tijd voor een cross-overaflevering! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Jullie vrienden hebben elkaar nog niet ontmoet. Tijd voor een legendarische cross-over! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Jullie hebben geen gemeenschappelijke vrienden",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Gemeenschappelijke vrienden",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, profiel bekijken",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, profiel bekijken",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# gemeenschappelijke server} other {# gemeenschappelijke servers}}",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Delen van het profiel kunnen niet worden geladen",
   "USER_PROFILE_VIEW_FULL_BIO": "Volledige biografie bekijken",
   "USER_PROFILE_WIDGETS": "Veld",
+  "USER_PROFILE_WISHLIST": "Verlanglijst",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Er is een probleem opgetreden tijdens het updaten van je profiel",
   "VIEW_ALL_GAME_TAGS": "Alle gametags bekijken",
   "VIEW_ALL_ROLES": "Bekijk alle rollen",
   "VIEW_FULL_PROFILE": "Volledig profiel bekijken",
@@ -182,6 +183,10 @@
   "WIDGETS_UNKNOWN_GAME": "Onbekende game",
   "WIDGETS_VIEW_MORE": "Nog {numberOfItems} bekijken",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Wil ik spelen",
+  "WIDGET_ADDED_TOAST": "Widget toegevoegd",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Voeg maximaal {maxGames, plural, one {# game} other {# games}} toe. Deze widget verschijnt pas op je profiel als je minstens 1 game hebt toegevoegd.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Er zijn niet-opgeslagen wijzigingen",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Vergeet niet om je wijzigingen op te slaan!",
+  "WIDGET_REMOVED_TOAST": "Widget verwijderd",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Voeg één game toe. Deze widget verschijnt pas op je profiel als je een game toevoegt."
 }

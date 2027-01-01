@@ -1,0 +1,64 @@
+.popout {
+  --badge-tile-size: 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: calc(var(--badge-tile-size) * 6 + var(--space-xs) * 5);
+  padding: calc(var(--space-md) - 1px);
+  background: var(--background-surface-higher);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  outline: none;
+  box-shadow: var(--elevation-low);
+}
+
+.emptyPopout {
+  width: 300px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.empty {
+  padding-block: var(--space-20);
+}
+
+.grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(6, var(--badge-tile-size));
+  gap: var(--space-xs);
+}
+
+/* Closes the gaps between the badges, so that the drop line doesn't flicker. */
+.dragging .sortable::before {
+  position: absolute;
+  inset: calc(var(--space-xs) / -2);
+  z-index: -1;
+  content: '';
+}
+
+.handle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-inline-start: var(--space-4);
+  color: var(--white);
+  pointer-events: none;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+}
+
+.handle:focus-visible {
+  pointer-events: auto;
+  background: var(--opacity-black-72);
+  opacity: 1;
+}

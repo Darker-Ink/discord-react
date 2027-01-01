@@ -11,6 +11,8 @@ export const DEFAULT_USER_PROFILE_I18N = {
   PRONOUNS: 'Pronouns',
   PRONOUNS_LABEL: (pronouns: string) => `Pronouns: ${pronouns}`,
   USER_BADGES: 'User Badges',
+  BADGES: 'Badges',
+  CUSTOMIZE_BADGES: 'Customize your badges',
   BADGE_OVERFLOW: (count: number) => `+${count}`,
   BADGE_OVERFLOW_LABEL: (count: number) => plural(count, 'more badge', 'more badges'),
   BIO: 'Bio',
@@ -98,6 +100,7 @@ export const DEFAULT_USER_PROFILE_I18N = {
 
   ACCEPT: 'Accept',
   CONNECTIONS: 'Connections',
+  WISHLIST: 'Wishlist',
   ACTIVITY: 'Activity',
   PLATFORM_LOGO: (platform: string) => `${platform} Logo`,
   OPEN_IN_BROWSER: 'Open in Browser',

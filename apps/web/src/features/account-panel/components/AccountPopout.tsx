@@ -52,7 +52,7 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
 
         <ScrollerThin fade className={styles.body}>
           <AccountPopoutName data={data} onOpenProfile={openProfile} />
-          <AccountPopoutActions user={user} status={presence.status} />
+          <AccountPopoutActions user={user} status={presence.status} onClose={onClose} />
         </ScrollerThin>
       </UserProfileThemeContainer>
     </Dialog>

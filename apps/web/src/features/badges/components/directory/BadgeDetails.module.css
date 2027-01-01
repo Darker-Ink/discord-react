@@ -1,0 +1,161 @@
+.panel {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--background-base-lower);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: var(--space-16);
+  inset-inline-end: var(--space-16);
+  z-index: 2;
+}
+
+.scroller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  align-items: center;
+  padding-block: var(--space-16) var(--space-24);
+  padding-inline: var(--space-24);
+}
+
+.header {
+  width: 100%;
+  min-height: 24px;
+}
+
+.art {
+  flex-shrink: 0;
+  max-width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+
+.nitroArt {
+  height: 150px;
+  margin: calc(var(--space-12) * -1);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.identity {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  width: 100%;
+}
+
+.title {
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.nitroTitle {
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: block;
+  width: 100%;
+  margin-block-end: var(--space-4);
+  text-align: center;
+  text-transform: none;
+}
+
+.name {
+  display: block;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 16px;
+}
+
+.fact {
+  display: inline-flex;
+  gap: var(--space-4);
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.fact:not(:first-child)::before {
+  flex-shrink: 0;
+  width: 3px;
+  height: 3px;
+  content: '';
+  background: var(--text-subtle);
+  border-radius: 50%;
+}
+
+.details,
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.details {
+  gap: var(--space-12);
+}
+
+.card {
+  box-sizing: border-box;
+  gap: var(--space-16);
+  align-items: stretch;
+  padding: var(--space-16);
+  background: var(--background-mod-muted);
+  border-radius: var(--radius-md);
+}
+
+.description {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.stacked {
+  flex-direction: column;
+  gap: var(--space-12);
+  align-items: flex-start;
+}
+
+.descriptionText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 160px;
+  text-align: start;
+}
+
+@media (max-width: 485px) {
+  .panel {
+    order: 0;
+    min-height: 0;
+  }
+
+  .scroller {
+    padding-inline: var(--space-16);
+  }
+}

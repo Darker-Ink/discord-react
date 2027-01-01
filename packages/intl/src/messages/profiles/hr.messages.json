@@ -122,7 +122,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Otkriven je multisvemir prijateljstva - vrijeme je za crossover epizodu! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tvoji prijatelji još nisu upoznali prijatelje tog drugog korisnika. Vrijeme je za legendarni crossover! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nemate zajedničkih prijatelja",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Zajednički prijatelji",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, prikaži profil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, prikaži profil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# zajednički server} few {# zajednička servera} other {# zajedničkih servera}}",
@@ -148,6 +147,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Nije moguće učitati dijelova profila",
   "USER_PROFILE_VIEW_FULL_BIO": "Prikaži cijelu biografiju",
   "USER_PROFILE_WIDGETS": "Ploča",
+  "USER_PROFILE_WISHLIST": "Popis želja",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Pojavio se neki problem kad smo ti ažurirali profil",
   "VIEW_ALL_GAME_TAGS": "Vidi sve tagove igre",
   "VIEW_ALL_ROLES": "Prikaži sve uloge",
   "VIEW_FULL_PROFILE": "Prikaži cijeli profil",
@@ -182,6 +183,10 @@
   "WIDGETS_UNKNOWN_GAME": "Nepoznata igra",
   "WIDGETS_VIEW_MORE": "Prikaži više - {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Želim igrati",
+  "WIDGET_ADDED_TOAST": "Dodan je widget",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Dodaj do {maxGames, plural, one {# igre} few {# igre} other {# igara}}. Ovaj se widget neće prikazati na tvom profilu sve dok ne dodaš barem 1 igru.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Imaš nespremljenih promjena",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Ne zaboravi spremiti promjene!",
+  "WIDGET_REMOVED_TOAST": "Widget je uklonjen",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Dodaj jednu igru. Ovaj se widget neće prikazati na tvojem profil dok ne dodaš neku igru."
 }

@@ -1,6 +1,14 @@
+import { getBadgeId } from '@discord/core';
 import { openMediaViewer, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
+import {
+  BadgeEditor,
+  BadgeTooltip,
+  openBadgeDirectory,
+  setBadgeEditorOpen,
+  useBadgeEditorOpen,
+} from '@/features/badges';
 import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
@@ -23,6 +31,7 @@ const openAvatar = (url: string) => {
 /** What the buttons on profiles do. The ones that are missing here aren't shown. */
 export const useProfileActions = (): UserProfileActions => {
   const [, navigate] = useLocation();
+  const isBadgeEditorOpen = useBadgeEditorOpen();
 
   return useMemo(
     () => ({
@@ -38,6 +47,15 @@ export const useProfileActions = (): UserProfileActions => {
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
       onEditCustomStatus: () => openCustomStatus(),
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
+      BadgeTooltip,
+      onOpenBadge: (userId, badge) => openBadgeDirectory({ userId, badgeId: badge && getBadgeId(badge.id) }),
+
+      badgeEditor: {
+        isOpen: isBadgeEditorOpen,
+        onOpenChange: setBadgeEditorOpen,
+        render: (props) => <BadgeEditor {...props} />,
+      },
+
       onSendMessage: ({ id }) => void openConversation(id),
       onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),
       onOpenAvatar: (_user, url) => openAvatar(url),
@@ -45,6 +63,6 @@ export const useProfileActions = (): UserProfileActions => {
       renderMessageInput: (props) => <DirectMessageInput {...props} />,
       onOpenMutualFriend: (user) => openFullProfile(user),
     }),
-    [navigate],
+    [navigate, isBadgeEditorOpen],
   );
 };

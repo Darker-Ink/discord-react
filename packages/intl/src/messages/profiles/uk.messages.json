@@ -126,7 +126,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Виявлено мультивсесвіт дружби — як щодо серії з кросовером? 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Ваші друзі ще не знайомі — саме час для легендарного кросовера! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "У вас немає спільних друзів",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Спільні друзі",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, переглянути профіль",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, переглянути профіль",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# спільний сервер} few {# спільні сервери} other {# спільних серверів}}",
@@ -152,6 +151,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Не вдається завантажити частини профілю",
   "USER_PROFILE_VIEW_FULL_BIO": "Переглянути повний опис профілю",
   "USER_PROFILE_WIDGETS": "Дошка",
+  "USER_PROFILE_WISHLIST": "Список бажаного",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Не вдалося оновити ваш профіль",
   "VIEW_ALL_GAME_TAGS": "Дивитися всі ігрові теги",
   "VIEW_ALL_ROLES": "Дивитися всі ролі",
   "VIEW_FULL_PROFILE": "Повний профіль",
@@ -186,6 +187,10 @@
   "WIDGETS_UNKNOWN_GAME": "Невідома гра",
   "WIDGETS_VIEW_MORE": "Показати ще {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Хотілося б зіграти",
+  "WIDGET_ADDED_TOAST": "Віджет додано",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Додайте до {maxGames, plural, one {# гри} other {# ігор}}. Цей віджет не з'явиться у вашому профілі, доки ви не додасте щонайменше 1 гру.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Є незбережені зміни",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Не забудьте зберегти зміни!",
+  "WIDGET_REMOVED_TOAST": "Віджет видалено",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Додайте одну гру. Цей віджет не з'явиться у вашому профілі, доки ви не додасте гру."
 }

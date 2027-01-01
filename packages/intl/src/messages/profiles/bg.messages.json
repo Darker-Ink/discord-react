@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Открита е мултивселена на приятелството – време за кръстосан епизод! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Твоите приятели още не са срещнали техните приятели – време е за легендарен кросоувър! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Нямате общи приятели",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Общи приятели",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, преглед на профил",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, преглед на профил",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# общ сървър} other {# общи сървъри}}",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "Неуспешно зареждане на части от профила",
   "USER_PROFILE_VIEW_FULL_BIO": "Преглед на пълна биографична информация",
   "USER_PROFILE_WIDGETS": "Табло",
+  "USER_PROFILE_WISHLIST": "Списък с желания",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Възникна проблем при актуализирането на твоя профил",
   "VIEW_ALL_GAME_TAGS": "Преглед на всички тагове за игри",
   "VIEW_ALL_ROLES": "Преглед на всички роли",
   "VIEW_FULL_PROFILE": "Преглед на целия профил",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "Неизвестна игра",
   "WIDGETS_VIEW_MORE": "Виж още {numberOfItems}",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Иска да играе",
+  "WIDGET_ADDED_TOAST": "Изпълнимият модул е добавен",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Добави до {maxGames, plural, one {# игра} other {# игри}}. Този изпълним модул няма да се показва в профила ти, докато не добавиш поне 1 игра.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Имаш незапазени промени",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Не забравяй да запазиш промените си!",
+  "WIDGET_REMOVED_TOAST": "Изпълнимият модул е премахнат",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Добави една игра. Този изпълним модул няма да се показва в профила ти, докато не добавиш игра."
 }

@@ -1,4 +1,14 @@
-import { createContext, Fragment, useLayoutEffect, useMemo, useRef, type ReactElement, type ReactNode } from 'react';
+import {
+  createContext,
+  Fragment,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import {
   autoUpdate,
   flip,
@@ -23,6 +33,7 @@ import {
   type Placement,
 } from '@floating-ui/react';
 import clsx from 'clsx';
+import { floatingLayerParents, ParentLayerContext } from '../Layer/parentLayer';
 import { FLOATING_LAYER_ATTRIBUTE } from './constants';
 import { PopoverPortal } from './PopoverPortal';
 import styles from './FloatingLayer.module.css';
@@ -182,6 +193,15 @@ const FloatingLayerInner = ({
     else if (reference != null) refs.setReference(reference);
   }, [refs, overrideTargetRect, reference]);
 
+  const parentLayer = useContext(ParentLayerContext);
+  const setFloating = useCallback(
+    (element: HTMLDivElement | null) => {
+      refs.setFloating(element);
+      if (element != null && parentLayer?.current != null) floatingLayerParents.set(element, parentLayer.current);
+    },
+    [refs, parentLayer],
+  );
+
   const dismiss = useDismiss(context, { escapeKey: dismissOnEscapeKey });
   const hover = useHover(context, {
     restMs: hoverDelay,
@@ -199,7 +219,7 @@ const FloatingLayerInner = ({
       className={clsx(className, styles.layer)}
       {...{ [FLOATING_LAYER_ATTRIBUTE]: true }}
       style={{ ...floatingStyles, visibility }}
-      ref={refs.setFloating}
+      ref={setFloating}
       {...getFloatingProps()}
     >
       <FloatingLayerContext.Provider value={contextValue}>
@@ -229,7 +249,7 @@ const FloatingLayerInner = ({
   return (
     <>
       {/* floating-ui's setters are stable callbacks, not ref values. */}
-      {/* eslint-disable-next-line react-hooks/refs */}
+      {}
       {children({ ref: refs.setReference, props: getReferenceProps() })}
       <FloatingNode id={nodeId}>
         {open &&

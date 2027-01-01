@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Barátság-multiverzum észlelve – eljött a közös epizód ideje! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "A barátaid még nem ismerkedtek meg a barátaival – ideje vegyíteni a társaságokat! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "Nincsenek közös barátaitok",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Közös barátok",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, profil megtekintése",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, profil megtekintése",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} közös szerver",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "A profil egyes részeinek betöltése sikertelen",
   "USER_PROFILE_VIEW_FULL_BIO": "Teljes bemutatkozás megtekintése",
   "USER_PROFILE_WIDGETS": "Tábla",
+  "USER_PROFILE_WISHLIST": "Kívánságlista",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Problémába ütköztünk a profil módosításakor",
   "VIEW_ALL_GAME_TAGS": "Az összes játékcímke megtekintése",
   "VIEW_ALL_ROLES": "Összes rang megtekintése",
   "VIEW_FULL_PROFILE": "Teljes profil megtekintése",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "Ismeretlen játék",
   "WIDGETS_VIEW_MORE": "További {numberOfItems} megtekintése",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Játszani szeretnék",
+  "WIDGET_ADDED_TOAST": "Widget hozzáadva",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Akár {maxGames, number} játékot adhatsz hozzá. Ez a widget nem jelenik meg a profilodon, amíg nem adsz meg legalább 1 játékot.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Nem mentett módosításokat észleltünk",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "Ne felejtsd el menteni a módosításokat!",
+  "WIDGET_REMOVED_TOAST": "Widget eltávolítva",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Adj meg egy játékot. Ez a widget nem jelenik meg a profilodon, amíg hozzá nem adsz egy játékot."
 }

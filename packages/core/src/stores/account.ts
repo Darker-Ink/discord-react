@@ -1,5 +1,5 @@
 import type { Loadable } from '@core/lib';
-import type { ConnectedAccount, DataRequest } from '@core/types';
+import type { ConnectedAccount, Consents, DataRequest } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 /** About the user's own account. Their user is in `currentUser` and their settings are in `userSettings`. */
@@ -22,6 +22,9 @@ export interface AccountState {
   /** Settings that start with what teens get, as `TeenDefault`. Ask with `hasTeenDefault`. */
   teenDefaults: number;
 
+  /** What they let Discord do with their data. */
+  consents: Consents;
+
   /** The last copy of their data they asked for, or null. Load it with `account.loadDataRequest`. */
   dataRequest: Loadable<DataRequest | null>;
 }
@@ -35,6 +38,7 @@ const EMPTY: AccountState = {
   countryCode: null,
   ageGatedFeatures: 0,
   teenDefaults: 0,
+  consents: {},
   dataRequest: NOT_LOADED,
 };
 
@@ -54,10 +58,12 @@ export const createAccountStore = createEventStore<AccountState>({
       countryCode: ready.countryCode,
       ageGatedFeatures: ready.ageGatedFeatures,
       teenDefaults: ready.teenDefaults,
+      consents: ready.consents,
       dataRequest: NOT_LOADED,
     }),
 
     USER_REQUIRED_ACTION_UPDATE: (_state, { required_action: requiredAction }) => ({ requiredAction }),
+    CONSENTS_CHANGE: (_state, { consents }) => ({ consents }),
     DATA_REQUEST_CHANGE: (_state, { request: dataRequest }) => ({ dataRequest }),
     CONNECTIONS_LOADED: (_state, { connections }) => ({ connections: withoutContacts(connections) }),
 

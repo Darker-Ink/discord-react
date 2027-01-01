@@ -79,7 +79,7 @@ export const UserProfileSection = ({
 UserProfileSection.displayName = 'UserProfileSection';
 
 export type UserProfileModalTabSection =
-  'USER_INFO' | 'WIDGETS' | 'ACTIVITY' | 'MUTUAL_GUILDS' | 'MUTUAL_FRIENDS' | 'BOT_INFO';
+  'USER_INFO' | 'WIDGETS' | 'ACTIVITY' | 'WISHLIST' | 'MUTUAL_GUILDS' | 'MUTUAL_FRIENDS' | 'BOT_INFO';
 
 export interface UserProfileMutualsProps {
   mutualFriends: APIProfileUser[] | null | undefined;

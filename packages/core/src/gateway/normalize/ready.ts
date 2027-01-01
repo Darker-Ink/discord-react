@@ -1,5 +1,6 @@
 import type { RestrictedGuild } from '@core/events';
 import type {
+  Consents,
   ActivityInstance,
   ConnectedAccount,
   GameRelationship,
@@ -56,6 +57,9 @@ export interface ReadyPayload {
 
   /** Settings that start with what teens get, as `TeenDefault`. */
   teenDefaults: number;
+
+  /** What the user lets Discord do with their data. */
+  consents: Consents;
 
   /** The kinds of two-factor authentication that are set up. */
   authenticatorTypes: number[];
@@ -129,6 +133,7 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     countryCode: raw.country_code ?? null,
     ageGatedFeatures: raw.regional_feature_config?.age_gated_features ?? 0,
     teenDefaults: raw.regional_feature_config?.teen_by_default_settings ?? 0,
+    consents: raw.consents ?? {},
     authenticatorTypes: raw.auth?.authenticator_types ?? [],
     notificationFlags: raw.notification_settings?.flags ?? 0,
     guildJoinRequests: raw.guild_join_requests ?? [],

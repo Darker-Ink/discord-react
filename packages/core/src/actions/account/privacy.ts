@@ -3,10 +3,7 @@ import { createLoader } from '@core/actions/createLoader';
 import { createSession } from '@core/actions/session';
 import { ME, Routes, type DataRequestPart } from '@core/constants';
 import { toLoaded } from '@core/lib';
-import type { DataRequest } from '@core/types';
-
-/** What the user lets Discord do with their data, by name. */
-export type Consents = Record<string, { consented: boolean }>;
+import type { Consents, DataRequest } from '@core/types';
 
 export interface EmailSettings {
   initialized: boolean;
@@ -40,6 +37,12 @@ export const createPrivacyActions = (context: ActionContext) => {
     maxAge: 0,
   });
 
+  const storeConsents = (consents: Consents) => {
+    dispatcher.dispatch('CONSENTS_CHANGE', { consents });
+
+    return consents;
+  };
+
   const leave = async (path: string, password: string) => {
     await rest.post(path, { body: { password } });
     session.end('user');
@@ -52,10 +55,11 @@ export const createPrivacyActions = (context: ActionContext) => {
     /** Logs out everywhere. Discord deletes the account after two weeks. */
     delete: (password: string) => leave(Routes.me.delete, password),
 
-    getConsents: () => rest.get<Consents>(Routes.me.consent),
+    /** Gets them into `stores.account`. READY has them too. */
+    getConsents: async () => storeConsents(await rest.get<Consents>(Routes.me.consent)),
 
-    updateConsents: (grant: string[], revoke: string[]) => {
-      return rest.post<Consents>(Routes.me.consent, { body: { grant, revoke } });
+    updateConsents: async (grant: string[], revoke: string[]) => {
+      return storeConsents(await rest.post<Consents>(Routes.me.consent, { body: { grant, revoke } }));
     },
 
     /** The last time they asked for a copy of their data, into `stores.account`. */

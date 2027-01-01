@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "Se detectó un multiverso de amistad: ¡Es hora de un episodio crossover! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "Tus amigos aún no han conocido a sus amigos: ¡es hora de un crossover legendario! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "No tienen amigos en común",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "Amigos en común",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, ver perfil",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, ver perfil",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, plural, one {# servidor en común} other {# servidores en común}}",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "No fue posible cargar ciertos elementos del perfil",
   "USER_PROFILE_VIEW_FULL_BIO": "Ver biografía completa",
   "USER_PROFILE_WIDGETS": "Tablero",
+  "USER_PROFILE_WISHLIST": "Lista de deseados",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "Ocurrió un problema al actualizar tu perfil",
   "VIEW_ALL_GAME_TAGS": "Ver todas las etiquetas de juego",
   "VIEW_ALL_ROLES": "Ver todos los roles",
   "VIEW_FULL_PROFILE": "Ver perfil completo",
@@ -183,6 +184,10 @@
   "WIDGETS_UNKNOWN_GAME": "Juego desconocido",
   "WIDGETS_VIEW_MORE": "Ver {numberOfItems} más",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "Juegos que quiero jugar",
+  "WIDGET_ADDED_TOAST": "Widget añadido",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Añade hasta {maxGames, plural, one {# juego} other {# juegos}}. Este widget se mostrará en tu perfil una vez que añadas al menos un juego.",
+  "WIDGET_PENDING_CHANGES_ALERT": "Tienes cambios sin guardar",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "¡No olvides guardar tus cambios!",
+  "WIDGET_REMOVED_TOAST": "Widget eliminado",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "Añade un juego. Este widget no aparecerá en tu perfil hasta que añadas un juego."
 }

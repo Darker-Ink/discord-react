@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "检测到好友多元宇宙——是时候来一场跨界联动了！🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "您的好友尚未结识彼此 - 是时候来一波梦幻联动啦！⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "你们没有任何共同的好友",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "共同的好友",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}，查看个人资料",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}，{presence}，查看个人资料",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} 个共同服务器",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "无法加载部分个人资料",
   "USER_PROFILE_VIEW_FULL_BIO": "查看完整简介",
   "USER_PROFILE_WIDGETS": "面板",
+  "USER_PROFILE_WISHLIST": "愿望单",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "更新您的个人资料时出现了问题",
   "VIEW_ALL_GAME_TAGS": "查看所有游戏标签",
   "VIEW_ALL_ROLES": "查看所有身份组",
   "VIEW_FULL_PROFILE": "查看完整个人资料",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "未知游戏",
   "WIDGETS_VIEW_MORE": "查看更多 {numberOfItems} 项",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "想玩",
+  "WIDGET_ADDED_TOAST": "小工具已添加",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "添加至多 {maxGames, number} 个游戏。只有添加至少 1 个游戏后，该小工具才会显示在您的个人资料上。",
+  "WIDGET_PENDING_CHANGES_ALERT": "有尚未保存的更改",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "别忘了保存您的更改！",
+  "WIDGET_REMOVED_TOAST": "小工具已移除",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "添加一款游戏。在添加前，该小工具不会显示在您的个人资料上。"
 }

@@ -5,6 +5,7 @@ import type {
   Channel,
   ChannelOverride,
   ConnectedAccount,
+  Consents,
   GameRelationship,
   GatewayReadState,
   GuildJoinRequest,
@@ -127,6 +128,8 @@ export interface RawReady {
   game_relationships?: (GameRelationship & { user?: User })[];
 
   /** What laws change where the user is. Missing when it's nothing. */
+  consents?: Consents;
+
   regional_feature_config?: { age_gated_features?: number; teen_by_default_settings?: number };
 }
 

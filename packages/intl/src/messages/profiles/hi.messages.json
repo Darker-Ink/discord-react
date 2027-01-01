@@ -125,7 +125,6 @@
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": "फ़्रेंडशिप मल्टीवर्स का पता चला - एक क्रॉसओवर एपिसोड का समय आ गया है! 🎬",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": "आपके फ़्रेंड्स अभी तक उनके फ़्रेंड्स से नहीं मिले हैं - अब एक महान क्रॉसओवर का समय है! ⚡️",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": "आपके कोई समान फ़्रेंड्स नहीं हैं",
-  "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": "म्युचुअल फ्रेंड्स",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": "{name}, प्रोफ़ाइल देखें",
   "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": "{name}, {presence}, प्रोफ़ाइल देखें",
   "USER_PROFILE_MUTUAL_GUILDS": "{count, number} म्युचुअल सर्वर",
@@ -151,6 +150,8 @@
   "USER_PROFILE_UNABLE_TO_LOAD_ERROR": "प्रोफ़ाइल के हिस्से लोड नहीं कर सके",
   "USER_PROFILE_VIEW_FULL_BIO": "पूरा बायो देखें",
   "USER_PROFILE_WIDGETS": "बोर्ड",
+  "USER_PROFILE_WISHLIST": "विशलिस्ट",
+  "USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR": "आपकी प्रोफ़ाइल को अपडेट करने में समस्या आ रही थी",
   "VIEW_ALL_GAME_TAGS": "सभी गेम टैग्स देखें",
   "VIEW_ALL_ROLES": "सब रोल्स देखें",
   "VIEW_FULL_PROFILE": "पूरा प्रोफ़ाइल देखें",
@@ -185,6 +186,10 @@
   "WIDGETS_UNKNOWN_GAME": "अनजान गेम",
   "WIDGETS_VIEW_MORE": "{numberOfItems} और देखें",
   "WIDGETS_WANT_TO_PLAY_TITLE_CASE": "खेलना चाहते हैं",
+  "WIDGET_ADDED_TOAST": "Widget ऐड किया",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "ज़्यादा से ज़्यादा {maxGames, plural, one {# गेम} other {# गेम्स}}. ये Widget आपकी प्रोफ़ाइल पर तब तक दिखाई नहीं देगा जब तक आप कम से कम 1 गेम नहीं ऐड करते.",
+  "WIDGET_PENDING_CHANGES_ALERT": "आपके पास सेव न किए गए बदलाव हैं",
+  "WIDGET_PENDING_CHANGES_MESSAGE": "अपने किए बदलावों को सहेजना न भूलें!",
+  "WIDGET_REMOVED_TOAST": "widget रिमूव किए",
   "WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION": "एक गेम ऐड करें. जब तक आप कोई गेम ऐड नहीं करते, ये widget आपकी प्रोफ़ाइल पर दिखाई नहीं देगा."
 }

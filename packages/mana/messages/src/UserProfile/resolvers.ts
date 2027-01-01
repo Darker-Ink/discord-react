@@ -137,7 +137,7 @@ export const useProfileAssets = () => {
       avatarDecorationURL: (options: AvatarDecorationURLOptions) =>
         resolvers.getAvatarDecorationURL?.(options) ?? getDefaultAvatarDecorationURL(options),
       badgeIconURL: (badge: APIProfileBadge) =>
-        resolvers.getBadgeIconURL?.(badge) ?? getDefaultBadgeIconURL(badge.icon),
+        badge.iconUrl ?? resolvers.getBadgeIconURL?.(badge) ?? getDefaultBadgeIconURL(badge.icon),
       guildTagBadgeURL: (options: GuildTagBadgeURLOptions) =>
         resolvers.getGuildTagBadgeURL?.(options) ?? getDefaultGuildTagBadgeURL(options),
       activityAssetURL: (options: ActivityAssetURLOptions) =>

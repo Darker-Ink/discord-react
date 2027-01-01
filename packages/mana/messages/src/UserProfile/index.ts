@@ -35,6 +35,8 @@ export {
   type SpotifyButton,
   type SpotifyLinkTarget,
   type UserProfileActions,
+  type UserProfileBadgeEditor,
+  type UserProfileBadgeTooltipProps,
   type UserProfileInteractionSource,
 } from './UserProfileActions';
 export { UserProfileThemeContainer, type UserProfileThemeContainerProps } from './UserProfileThemeContainer';
@@ -114,7 +116,13 @@ export {
   type UserPopoutMessageInputProps,
   type UserPopoutProps,
 } from './UserPopout';
-export { UserProfileFetchErrorNotice, UserProfileModal, type UserProfileModalProps } from './UserProfileModal';
+export {
+  UserProfileFetchErrorNotice,
+  UserProfileModal,
+  UserProfileNotice,
+  type UserProfileModalProps,
+  type UserProfileNoticeProps,
+} from './UserProfileModal';
 export {
   ProfileEffectAnimationTypes,
   ProfileEffectRestartMethods,

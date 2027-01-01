@@ -1,5 +1,6 @@
 import { getBadgeChanges, getBadgeId, hasBadgeChanges, readBadgeDraft } from '@core/badges';
 import { HOUR, ME, MINUTE, Routes, type BadgeId } from '@core/constants';
+import { hasNitroFeature } from '@core/lib';
 import type { Badge, BadgeDraft, Profile } from '@core/types';
 import type { ActionContext } from './context';
 import { createLoader } from './createLoader';
@@ -126,7 +127,13 @@ export const createBadgeActions = (
       dispatcher.dispatch('BADGE_SAVING_CHANGE', { isSaving: true });
 
       try {
-        await rest.patch(Routes.me.badgeSettings, { body: getBadgeChanges(draft, getSaved()) });
+        const { display_order: order, ...changes } = getBadgeChanges(draft, getSaved());
+        const canReorder = hasNitroFeature(stores.currentUser.getState().user, 'profileCustomization');
+
+        // Hiding one changes the order too, and without Nitro Discord only takes the hidden ones.
+        await rest.patch(Routes.me.badgeSettings, {
+          body: { ...changes, display_order: canReorder ? order : undefined },
+        });
         dispatcher.dispatch('PROFILE_OUTDATED', { userId });
         await Promise.all([loadProfile(userId), load(userId, { force: true })]);
         dispatcher.dispatch('BADGE_DRAFT_CHANGE', { draft: null });

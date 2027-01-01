@@ -12,7 +12,7 @@ import {
 import { useProfileActions, type InvitableGuild } from '@/features/users/hooks/useProfileActions';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 
-interface ProfileModalProps extends Omit<UserProfileModalProps, keyof ModalRenderProps>, ModalRenderProps {
+export interface ProfileModalProps extends Omit<UserProfileModalProps, keyof ModalRenderProps>, ModalRenderProps {
   invitableGuilds?: InvitableGuild[];
 }
 

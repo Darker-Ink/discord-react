@@ -1,10 +1,12 @@
-import type { BadgeId } from '@core/constants';
+import type { BadgeId, BadgeRarity } from '@core/constants';
 
 /** A level of a badge, like each one of the Nitro badge. */
 export interface BadgeTier {
   key: string;
   name?: string;
   description?: string;
+  owned?: boolean;
+  rarity?: BadgeRarity | null;
 
   /** What it takes, like "3 months". */
   milestone_text?: string | null;
@@ -22,6 +24,7 @@ export interface Badge {
   name: string;
   description?: string;
   owned: boolean;
+  rarity?: BadgeRarity | null;
 
   /** It's owned, but not on the profile. */
   hidden?: boolean;
@@ -40,7 +43,15 @@ export interface Badge {
   tier_obtained_at?: Record<string, string> | null;
 
   /** For the next tier. Only the user sees their own. */
-  progress?: { current: number; threshold?: number | null }[];
+  progress?: {
+    current: number;
+
+    /** What the last level took. */
+    floor?: number | null;
+
+    threshold?: number | null;
+    progress_helper_text?: string | null;
+  }[];
 
   requirements?: { threshold?: number }[];
   stats?: { unit: string | number; value: number }[];
