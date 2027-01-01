@@ -38,6 +38,7 @@ export const useContextMenu = (renderMenu: (props: ContextMenuProps) => ReactNod
       placement="right-start"
       crossAccessFlip={false}
       spacing={0}
+      blockPointerEvents
       onOpenChange={onClose}
       renderLayer={() => renderMenu({ onClose })}
     >

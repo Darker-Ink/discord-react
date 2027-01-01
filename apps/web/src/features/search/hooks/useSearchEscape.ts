@@ -1,8 +1,6 @@
 import { hasAnyModalOpen } from 'discord-mana';
 import { useEffect, useEffectEvent } from 'react';
-
-/** These use the key themselves. */
-const OVERLAYS = '[role="dialog"], [role="menu"], [role="listbox"], [role="search"]:focus-within';
+import { OVERLAYS } from '@/shared/lib/overlays';
 
 /** Closes the results with escape, wherever the focus is. */
 export const useSearchEscape = (onEscape: () => void) => {

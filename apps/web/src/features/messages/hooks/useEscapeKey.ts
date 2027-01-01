@@ -1,9 +1,7 @@
 import { hasAnyModalOpen, useRenderWindow } from 'discord-mana';
 import { useEffect } from 'react';
 import { composerStore } from '@/features/composer';
-
-/** These use the key themselves. */
-const OVERLAYS = '[role="dialog"], [role="menu"], [role="listbox"]';
+import { OVERLAYS } from '@/shared/lib/overlays';
 
 const isUsed = (document: Document, channelId: string) => {
   const { editing, replies } = composerStore.getState();
