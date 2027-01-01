@@ -1,0 +1,10 @@
+/* Where the channel list has it. */
+.list {
+  position: fixed;
+  top: 94px;
+  left: 72px;
+  width: 294px;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+}

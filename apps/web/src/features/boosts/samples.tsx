@@ -6,7 +6,7 @@ import packs from './assets/badge-packs.png';
 import { BoostsScreen } from './components/screen/BoostsScreen';
 import { openPowerup } from './lib/openPowerup';
 import { boostModals } from './modals';
-import styles from './samples.module.css';
+import styles from './boostSamples.module.css';
 
 const createListing = (
   skuId: string,
