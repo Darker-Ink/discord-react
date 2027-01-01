@@ -79,6 +79,8 @@ export const createUsersStore = createEventStore<UsersState>({
       return mergeUsers(state, webhookId ? mentions : [author, ...mentions]);
     },
 
+    REACTORS_LOADED: (state, { users }) => mergeUsers(state, users),
+
     MESSAGES_LOADED: (state, { messages }) => {
       return mergeUsers(
         state,

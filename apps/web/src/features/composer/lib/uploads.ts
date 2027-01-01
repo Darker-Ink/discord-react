@@ -29,7 +29,7 @@ const getLimit = (channelId: string) => {
   const { channels, guilds, currentUser } = client.stores;
   const guildId = channels.getState().channels[channelId]?.guild_id ?? '';
 
-  return getFileLimit(currentUser.getState().user, guilds.getState().guilds[guildId]?.premium_tier);
+  return getFileLimit(currentUser.getState().user, guilds.getState().guilds[guildId]);
 };
 
 const showProblem = (channelId: string, code: number) => {

@@ -8,7 +8,9 @@ export interface ThreadPerson extends Omit<ThreadMember, 'member'> {
 }
 
 export interface ThreadEvents {
-  THREAD_CREATE: RawChannel;
+  /** `newly_created` is false when the user was added to a thread that exists. */
+  THREAD_CREATE: RawChannel & { newly_created?: boolean };
+
   THREAD_UPDATE: RawChannel;
 
   /** `members` is how the user follows the ones they joined. */

@@ -1,4 +1,5 @@
 import type { ActionContext } from '@core/actions/context';
+import { Routes } from '@core/constants';
 import type { HistoryPosition } from '@core/events';
 import { compareSnowflakes } from '@core/lib';
 import { EMPTY_HISTORY, showLoaded } from '@core/stores';
@@ -64,7 +65,7 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
     dispatcher.dispatch('MESSAGES_LOAD_START', { channelId });
 
     try {
-      const messages = await rest.get<Message[]>(`/channels/${channelId}/messages`, {
+      const messages = await rest.get<Message[]>(Routes.messages.all(channelId), {
         query: { limit: PAGE_SIZE, ...(position !== 'latest' && { [position]: messageId }) },
       });
 
@@ -123,7 +124,7 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
 
     /** Gets one message that may not be loaded. Undefined when it was deleted. */
     fetchOne: async (channelId: string, messageId: string) => {
-      const messages = await rest.get<Message[]>(`/channels/${channelId}/messages`, {
+      const messages = await rest.get<Message[]>(Routes.messages.all(channelId), {
         query: { limit: 1, around: messageId },
       });
 

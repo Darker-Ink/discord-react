@@ -1,13 +1,9 @@
 import { ChannelType, MESSAGE_TYPES_WITH_REFERENCE, MessageFlags } from '@core/constants';
 import type { AppDispatcher } from '@core/events';
 import { omit } from '@core/lib';
-import { canViewChannel } from '@core/permissions';
+import { createPermissionReader } from '@core/permissions';
 import type { BlockedByAutomod, Message } from '@core/types';
-import type { createChannelsStore } from '@core/stores/channels';
 import { createEventStore } from '@core/stores/createEventStore';
-import type { createCurrentUserStore } from '@core/stores/currentUser';
-import type { createGuildsStore } from '@core/stores/guilds';
-import type { createMembersStore } from '@core/stores/members';
 import { applyUpdate } from './applyUpdate';
 import {
   addEphemeral,
@@ -33,12 +29,7 @@ export interface MessagesState {
   histories: Record<string, History>;
 }
 
-interface UsedStores {
-  currentUser: ReturnType<typeof createCurrentUserStore>;
-  guilds: ReturnType<typeof createGuildsStore>;
-  members: ReturnType<typeof createMembersStore>;
-  channels: ReturnType<typeof createChannelsStore>;
-}
+type UsedStores = Parameters<typeof createPermissionReader>[0];
 
 interface MessageIds {
   channel_id: string;
@@ -109,10 +100,10 @@ const setBlocked = (message: Message, blocked: BlockedByAutomod | null): Message
   flags: blocked && !blocked.isEdit ? (message.flags ?? 0) | MessageFlags.Ephemeral : message.flags,
 });
 
-export const createMessagesStore = (
-  dispatcher: AppDispatcher,
-  { currentUser, guilds, members, channels }: UsedStores,
-) => {
+export const createMessagesStore = (dispatcher: AppDispatcher, stores: UsedStores) => {
+  const { currentUser, channels } = stores;
+  const permissions = createPermissionReader(stores);
+
   const getViewerId = () => currentUser.getState().user?.id;
 
   const getReactionContext = (channelId: string) => ({
@@ -120,29 +111,15 @@ export const createMessagesStore = (
     isDirect: channels.getState().channels[channelId]?.type === ChannelType.DM,
   });
 
-  const canView = (channelId: string) => {
-    const known = channels.getState().channels;
-    const thread = known[channelId];
-    const guild = guilds.getState().guilds[thread?.guild_id ?? ''];
-    const userId = getViewerId();
-
-    if (!thread || !guild || !userId) {
-      return true;
-    }
-
-    const channel = thread.permission_overwrites ? thread : (known[thread.parent_id ?? ''] ?? thread);
-
-    return canViewChannel(guild, channel, members.getState().members[guild.id]?.[userId], userId);
-  };
-
   /** Discord doesn't send the messages of channels that the user can't see, so there's a gap when they can again. */
   const checkAccess = (state: MessagesState, guildId: string | undefined) => {
     const known = channels.getState().channels;
 
     return mapHistories(state, (history, channelId) => {
-      const isAffected = history.isLoaded && known[channelId]?.guild_id === guildId;
+      const channel = known[channelId];
+      const isAffected = history.isLoaded && channel?.guild_id === guildId;
 
-      return isAffected && !canView(channelId) ? makeStale(history) : history;
+      return isAffected && !permissions.canView(channel) ? makeStale(history) : history;
     });
   };
 

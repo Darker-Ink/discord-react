@@ -21,6 +21,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
   const stores = createStores(dispatcher);
+  const permissions = createPermissionReader(stores);
 
   const onInvalidToken = () => actions.auth.end('invalid-token');
 
@@ -40,7 +41,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
     onInvalidToken,
   });
 
-  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores, storage });
+  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores, permissions, storage });
 
   dispatcher.subscribe('LOGIN', rest.clearFingerprint);
   dispatcher.subscribe('LOGOUT', rest.forgetMfa);
@@ -57,7 +58,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
     getProperties,
     endpoints,
     stores,
-    permissions: createPermissionReader(stores),
+    permissions,
     rest,
     gateway,
   };

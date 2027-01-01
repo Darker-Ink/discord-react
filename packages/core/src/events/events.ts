@@ -1,17 +1,15 @@
 import type { ConnectionState } from '@core/gateway';
-import type { BlockedByAutomod, Message, SendError, Profile, ProfileMetadata } from '@core/types';
+import type { Profile, ProfileMetadata } from '@core/types';
+import type { MessageClientEvents } from './client/messages';
 import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
-
-/** Which part of a channel's history was loaded. */
-export type HistoryPosition = 'latest' | 'before' | 'after' | 'around';
 
 /** `invalid-token` is when Discord ended the session, like after a password change. */
 export type LogoutReason = 'user' | 'invalid-token';
 
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
-export interface ClientEvents extends SettingsClientEvents {
+export interface ClientEvents extends SettingsClientEvents, MessageClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 
@@ -45,41 +43,6 @@ export interface ClientEvents extends SettingsClientEvents {
 
   /** The user muted or deafened themselves, or turned their camera on or off. */
   VOICE_SELF_UPDATE: { selfMute?: boolean; selfDeaf?: boolean; selfVideo?: boolean };
-
-  MESSAGES_LOAD_START: { channelId: string };
-  MESSAGES_LOAD_FAILED: { channelId: string };
-
-  /** Newest message last. */
-  MESSAGES_LOADED: {
-    channelId: string;
-    messages: Message[];
-    position: HistoryPosition;
-    hasMoreBefore: boolean;
-    hasMoreAfter: boolean;
-  };
-
-  /** To show ones that were loaded before. */
-  MESSAGES_SHOW_LOADED: { channelId: string; position: HistoryPosition; messageId?: string };
-
-  /** They have to be loaded again. */
-  MESSAGES_CLEAR: { channelId: string };
-
-  MESSAGES_SCROLL: { channelId: string; isAtBottom: boolean };
-
-  /** Only this client has the message, like one from Clyde about something that failed. */
-  MESSAGE_CREATE_LOCAL: Message;
-
-  /** The message is shown before Discord has it, with a nonce as its id. */
-  MESSAGE_SEND_START: Message;
-
-  /** `progress` goes from 0 to 1. */
-  MESSAGE_UPLOAD_PROGRESS: { channelId: string; nonce: string; progress: number };
-
-  /** Without an error when it was stopped because one before it failed. */
-  MESSAGE_SEND_FAILED: { channelId: string; nonce: string; error?: SendError };
-
-  /** AutoMod didn't like it. Null takes the notice away. */
-  MESSAGE_BLOCKED: { channelId: string; messageId: string; blocked: BlockedByAutomod | null };
 }
 
 export type AppEvents = GatewayEvents & ClientEvents;

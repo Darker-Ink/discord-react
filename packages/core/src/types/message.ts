@@ -1,14 +1,83 @@
-import type { APIMessage, APIReaction } from 'discord-api-types/v10';
+import type { APIMessage, APIReaction, APIStickerItem, PollLayoutType } from 'discord-api-types/v10';
 import type { Member } from './guild';
 import type { User } from './user';
 
 export interface OutgoingFile {
   file: File;
 
+  /** Without it, it's the name of the file. */
+  filename?: string;
+
   /** Alt text. */
   description?: string | null;
 
   isSpoiler?: boolean;
+
+  /** A small version of another file in the message. */
+  isThumbnail?: boolean;
+
+  /** Of a voice message, in seconds. */
+  duration?: number;
+
+  /** Of a voice message, in base64. */
+  waveform?: string;
+
+  /** Set for files that already started uploading. */
+  uploadId?: string;
+}
+
+export interface MessagePin {
+  pinned_at: string;
+  message: Message;
+}
+
+/** What the user writes, before it's sent. */
+export interface OutgoingMessage {
+  /** It isn't sent as a message of its own when it's empty and there's nothing else. */
+  content: string;
+
+  reply?: { message: Message; mention: boolean };
+  files?: OutgoingFile[];
+  stickers?: APIStickerItem[];
+  poll?: OutgoingPoll;
+
+  /** Read out loud to everyone who has the channel open. */
+  isTts?: boolean;
+
+  /** Without a notification. `@silent` in front of the text does the same. */
+  isSilent?: boolean;
+
+  /** The only file is a recording. */
+  isVoiceMessage?: boolean;
+}
+
+export interface OutgoingPoll {
+  question: { text: string };
+  answers: { poll_media: { text?: string; emoji?: { id: string | null; name: string } } }[];
+  allow_multiselect: boolean;
+
+  /** In hours. */
+  duration: number;
+
+  layout_type: PollLayoutType;
+}
+
+/** Only one of the two is there. Neither is when it was taken back. */
+export interface SendResult {
+  message?: Message;
+  error?: SendError;
+}
+
+/** A file that uploads while the user is still writing the message. */
+export interface DraftUpload {
+  id: string;
+  file: OutgoingFile;
+  status: 'uploading' | 'done' | 'failed';
+
+  /** From 0 to 1. */
+  progress: number;
+
+  error?: SendError;
 }
 
 export type Reaction = APIReaction;

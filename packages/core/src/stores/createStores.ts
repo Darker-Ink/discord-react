@@ -14,13 +14,17 @@ import { createOwnVoiceStore } from './ownVoice';
 import { createNotesStore } from './notes';
 import { createPresencesStore } from './presences';
 import { createProfilesStore } from './profiles';
+import { createPinsStore } from './pins';
+import { createReactorsStore } from './reactors';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
 import { createSessionStore } from './session';
 import { createStageInstancesStore } from './stageInstances';
 import { createSessionsStore } from './sessions';
+import { createSlowmodeStore } from './slowmode';
 import { createTypingStore } from './typing';
+import { createUploadsStore } from './uploads';
 import { createUsersStore } from './users';
 import { createUserSettingsStore } from './userSettings';
 import { createViewedRolesStore } from './viewedRoles';
@@ -50,6 +54,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
     idle: createIdleStore(dispatcher),
     sessions: createSessionsStore(dispatcher),
     typing: createTypingStore(dispatcher),
+    slowmode: createSlowmodeStore(dispatcher),
+    uploads: createUploadsStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
     voiceChannels: createVoiceChannelsStore(dispatcher),
     voiceEffects: createVoiceEffectsStore(dispatcher),
@@ -65,6 +71,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
     readStates,
     messages: createMessagesStore(dispatcher, independent),
     ownPresence: createOwnPresenceStore(independent),
+    pins: createPinsStore(dispatcher, independent),
+    reactors: createReactorsStore(dispatcher),
 
     guildUnreads: createGuildUnreadsStore({
       currentUser: independent.currentUser,

@@ -16,6 +16,8 @@ import { createVoiceActions } from './voice';
 import { createUserActions } from './users';
 import { watchMutes } from './watchMutes';
 import { watchOwnPresence } from './watchOwnPresence';
+import { createUploadActions, createUploader } from './uploads';
+import { watchSlowmode } from './watchSlowmode';
 
 export type * from './account';
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
@@ -23,22 +25,26 @@ export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
 export type { ComponentInteraction } from './interactions';
-export type { MessagePin, OutgoingMessage } from './messages';
 export type { NewCustomStatus, SettableStatus } from './settings';
 export type { StageOptions } from './stages';
+export type { ForwardOptions, ReactionOptions } from './messages';
+export { UploadError } from './uploads';
 export type { ThreadSearch } from './threads';
 export type { OutgoingVoiceEffect } from './voice';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);
   watchOwnPresence(context);
+  watchSlowmode(context);
 
   const settings = createSettingsActions(context);
+  const uploader = createUploader(context);
 
   return {
     account: createAccountActions(context),
     auth: createAuthActions(context),
-    messages: createMessageActions(context),
+    messages: createMessageActions(context, uploader),
+    uploads: createUploadActions(context, uploader),
     channels: createChannelActions(context),
     guilds: createGuildActions(context),
     guildList: createGuildListActions(context, settings),

@@ -17,6 +17,7 @@ export {
   MessageType,
   ReactionType,
   StageInstancePrivacyLevel as StagePrivacyLevel,
+  MessageReferenceType as ReferenceType,
 } from 'discord-api-types/v10';
 
 export {
@@ -41,6 +42,10 @@ export const DISCORD_EPOCH = 1_420_070_400_000;
 
 /** `setTimeout` runs right away when it gets more. */
 export const LONGEST_TIMEOUT = 2 ** 31 - 1;
+
+// Sizes, in bytes
+
+export const MEGABYTE = 1024 * 1024;
 
 // Addresses
 
@@ -329,7 +334,11 @@ export const Routes = {
     },
 
     attachments: (channelId: string) => route`/channels/${channelId}/attachments`,
-    attachment: (uploadName: string) => route`/attachments/${uploadName}`,
+
+    /** The name has a folder in it. */
+    attachment: (uploadName: string) =>
+      `/attachments/${uploadName.split('/').map(encodeURIComponent).join('/')}` as Path,
+
     refreshUrls: '/attachments/refresh-urls',
 
     pins: (channelId: string) => route`/channels/${channelId}/messages/pins`,
@@ -669,17 +678,26 @@ export const Routes = {
 
 /** The ones that are handled in a special way. https://docs.discord.food/topics/errors#json-error-codes */
 export const ErrorCode = {
+  UnknownMessage: 10008,
+  ExplicitContent: 20009,
   AccountScheduledForDeletion: 20011,
   AccountDisabled: 20013,
   SlowmodeRateLimited: 20016,
+  AnnouncementEditedTooOften: 20022,
+  TooManyPins: 30003,
   TooManyReactions: 30010,
+  TooManyAttachments: 30015,
   TotalUploadSizeTooLarge: 30053,
   Unauthorized: 40001,
   VerificationRequired: 40002,
   OpeningDirectMessagesTooFast: 40003,
   SendMessagesTemporarilyDisabled: 40004,
+  FileTooLarge: 40005,
+  EmptyFile: 40006,
   CannotMessageUser: 50007,
   MissingPermissions: 50013,
+  InvalidFile: 50046,
+  InvalidUserSettings: 50105,
   UploadNotFound: 50146,
   CannotMessageGameFriend: 50251,
   CannotMessageOfflineAccount: 50252,
@@ -688,8 +706,11 @@ export const ErrorCode = {
   /** An important request needs another two-factor check. */
   MfaRequired: 60003,
 
-  InvalidUserSettings: 50105,
   PhoneVerificationRequired: 70007,
+
+  /** The author of the message blocked the user. */
+  ReactionBlocked: 90001,
+
   TooManyThreads: 160006,
   TooManyAnnouncementThreads: 160007,
   AutomodMessageBlocked: 200000,
@@ -749,6 +770,15 @@ export const MemberGroupId = {
 } as const;
 
 // Messages
+
+/** Where Discord has types of reactions, this is a vote in a poll. */
+export const VOTE_REACTION = 2;
+
+/** In one message. */
+export const MAX_ATTACHMENTS = 10;
+
+/** All files of a message together. */
+export const MAX_ATTACHMENTS_SIZE = 500 * MEGABYTE;
 
 /** The ones that show another message above their own. */
 export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([

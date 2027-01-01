@@ -1,6 +1,7 @@
 import type { Endpoints } from '@core/endpoints';
 import type { AppDispatcher } from '@core/events';
 import type { Gateway } from '@core/gateway';
+import type { PermissionReader } from '@core/permissions';
 import type { Rest } from '@core/rest';
 import type { Stores } from '@core/stores';
 
@@ -15,4 +16,5 @@ export interface ActionContext {
   dispatcher: AppDispatcher;
   stores: Stores;
   storage?: ClientStorage;
+  permissions: PermissionReader;
 }

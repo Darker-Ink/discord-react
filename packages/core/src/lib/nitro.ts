@@ -1,5 +1,5 @@
-import { NitroType } from '@core/constants';
-import type { User } from '@core/types';
+import { MEGABYTE, NitroType } from '@core/constants';
+import type { Guild, User } from '@core/types';
 
 const ANY_NITRO: number[] = [NitroType.Classic, NitroType.Nitro, NitroType.Basic];
 const FULL_NITRO: number[] = [NitroType.Nitro];
@@ -22,7 +22,7 @@ export const hasNitroFeature = (user: User | null, feature: NitroFeature) => {
 /** The most characters a message can have. */
 export const getMessageLimit = (user: User | null) => (hasNitroFeature(user, 'longMessages') ? 4000 : 2000);
 
-const MEGABYTE = 1024 * 1024;
+const DEFAULT_FILE_LIMIT = 20;
 
 const FILE_LIMITS: Record<number, number> = {
   [NitroType.Classic]: 50,
@@ -30,12 +30,17 @@ const FILE_LIMITS: Record<number, number> = {
   [NitroType.Nitro]: 500,
 };
 
-/** By the boost level of the server. */
-const GUILD_FILE_LIMITS = [10, 10, 50, 100];
+/** Servers get these with boosts. */
+const GUILD_FILE_LIMITS: [feature: string, megabytes: number][] = [
+  ['MAX_FILE_SIZE_50_MB', 50],
+  ['MAX_FILE_SIZE_100_MB', 100],
+];
 
-/** The most bytes a file can have. */
-export const getFileLimit = (user: User | null, premiumTier = 0) => {
-  return (
-    MEGABYTE * Math.max(FILE_LIMITS[user?.premium_type ?? NitroType.None] ?? 0, GUILD_FILE_LIMITS[premiumTier] ?? 0)
-  );
+/** The most bytes a file can have. The server is the one it's sent in. */
+export const getFileLimit = (user: User | null, guild?: Guild) => {
+  const features: string[] = guild?.features ?? [];
+  const guildLimits = GUILD_FILE_LIMITS.filter(([feature]) => features.includes(feature)).map(([, limit]) => limit);
+  const userLimit = FILE_LIMITS[user?.premium_type ?? NitroType.None] ?? 0;
+
+  return MEGABYTE * Math.max(DEFAULT_FILE_LIMIT, userLimit, ...guildLimits);
 };

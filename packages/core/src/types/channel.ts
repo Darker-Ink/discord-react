@@ -4,6 +4,9 @@ import type { Mutable } from './guildSettings';
 /** How the user follows a thread. */
 export type ThreadMember = APIThreadMember & Partial<Mutable>;
 
+/** Slow mode counts these separately. */
+export type SlowmodeKind = 'message' | 'thread';
+
 /** Every kind of channel in one flat type. */
 export interface Channel {
   id: string;
