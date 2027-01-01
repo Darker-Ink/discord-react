@@ -66,6 +66,8 @@ export type {
   RunningProgram,
   ConnectedProgram,
   DesktopLinks,
+  DesktopMenu,
+  MenuPage,
   DesktopPrograms,
   ProgramListeners,
   DesktopTaskbar,

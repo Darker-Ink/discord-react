@@ -16,6 +16,7 @@ import { startTray } from '@/app/tray/startTray';
 import { startKeepingOnTop } from './keepOnTop';
 import { startMutingNewServers } from './muteNewServers';
 import { startOpeningAppForms } from './openAppForms';
+import { startOpeningFromMenu } from './openFromMenu';
 import { startAwayReports } from './reportAway';
 import { startReloadingAfterUpdates } from './reloadAfterUpdate';
 import { startSavingBeforeClose } from './saveBeforeClose';
@@ -38,6 +39,7 @@ export const startBackground = () => {
   startSoundboard();
   startStageMusic();
   startTray();
+  startOpeningFromMenu();
   startGames();
   startPrograms();
   startSpelling();

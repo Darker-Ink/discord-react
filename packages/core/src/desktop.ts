@@ -112,6 +112,13 @@ export interface DesktopText {
   setLearnedWords: (words: string[]) => void;
 }
 
+/** What the menu of the app leads to. */
+export type MenuPage = 'settings' | 'help' | 'acknowledgements';
+
+export interface DesktopMenu {
+  onOpen: (listener: (page: MenuPage) => void) => void;
+}
+
 /** Links in other programs that open the app. */
 export interface DesktopLinks {
   /** Also for the one that started the app. Call it once the page can go somewhere. */
@@ -397,6 +404,7 @@ export interface DesktopBridge {
   shortcuts: DesktopShortcuts;
   system: DesktopSystem;
   tray: DesktopTray;
+  menu: DesktopMenu;
   taskbar: DesktopTaskbar;
   screens: DesktopScreens;
   streaming: DesktopStreaming;

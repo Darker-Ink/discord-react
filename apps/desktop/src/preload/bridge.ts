@@ -1,6 +1,7 @@
 import type {
   ConnectedProgram,
   DesktopBridge,
+  MenuPage,
   PowerState,
   SpellingResult,
   UpdateState,
@@ -10,6 +11,7 @@ import type {
 import { ipcRenderer, webFrame } from 'electron';
 import { FILE_CHANNELS } from '@desktop/files/channels';
 import { LINK_CHANNELS } from '@desktop/links/channels';
+import { MENU_CHANNELS } from '@desktop/menu/channels';
 import { PASSKEY_CHANNELS } from '@desktop/passkeys/channels';
 import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
 import { PROGRAM_CHANNELS } from '@desktop/programs/channels';
@@ -85,6 +87,12 @@ export const bridge: DesktopBridge = {
 
     send: (id, message) => ipcRenderer.send(PROGRAM_CHANNELS.send, { id, message }),
     disconnect: (id, code, reason) => ipcRenderer.send(PROGRAM_CHANNELS.disconnect, { id, code, reason }),
+  },
+
+  menu: {
+    onOpen: (listener) => {
+      ipcRenderer.on(MENU_CHANNELS.open, (_event, page: MenuPage) => listener(page));
+    },
   },
 
   links: {

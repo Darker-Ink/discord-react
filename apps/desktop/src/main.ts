@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import { APP_ID, WINDOWS_ID } from './identity';
 import { answerInstaller } from './installer';
+import { setMenu } from './menu';
 import { moveOldData } from './moveOldData';
 import { serveFiles } from './files';
 import { serveLinks, watchLinks } from './links';
@@ -47,6 +48,7 @@ const start = async () => {
   await app.whenReady();
 
   setDockIcon();
+  setMenu(checkForUpdates);
   limitPermissions();
   presentAsDiscord();
   serveTokenStore();
