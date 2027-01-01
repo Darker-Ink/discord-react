@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import { renderCreateChannelItems } from '@/features/channels';
 import { openInvite } from '@/features/invites';
@@ -16,11 +17,16 @@ export const ListMenu = ({ guildId, onClose }: ListMenuProps) => {
   const areMutedHidden = useGuildSettings(guildId)?.hide_muted_channels ?? false;
 
   return (
-    <Menu navId="channel-list-menu" aria-label="Server Actions" onClose={onClose} onSelect={onClose}>
+    <Menu
+      navId="channel-list-menu"
+      aria-label={intl.string(t.GUILD_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
       <MenuGroup>
         <MenuCheckboxItem
           id="hide-muted"
-          label="Hide Muted Channels"
+          label={intl.string(t.HIDE_MUTED_CHANNELS)}
           checked={areMutedHidden}
           action={() => void client.guilds.setMutedChannelsHidden(guildId, !areMutedHidden)}
         />
@@ -28,7 +34,7 @@ export const ListMenu = ({ guildId, onClose }: ListMenuProps) => {
 
       <MenuGroup>
         {renderCreateChannelItems(guildId, can)}
-        <MenuItem id="invite" label="Invite to Server" action={() => openInvite(guildId)} />
+        <MenuItem id="invite" label={intl.string(t.INVITE_TO_SERVER)} action={() => openInvite(guildId)} />
       </MenuGroup>
     </Menu>
   );

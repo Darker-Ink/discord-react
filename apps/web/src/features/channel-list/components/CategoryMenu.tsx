@@ -5,6 +5,7 @@ import {
   Permissions,
   type Channel,
 } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import { moveChannel, openDeleteChannel } from '@/features/channels';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
@@ -37,11 +38,16 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
   const areAllCollapsed = categoryIds.every((id) => getOverride(settings, id)?.collapsed);
 
   return (
-    <Menu navId="category-menu" aria-label="Category actions" onClose={onClose} onSelect={onClose}>
+    <Menu
+      navId="category-menu"
+      aria-label={intl.string(t.CHANNEL_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
       <MenuGroup>
         <MenuItem
           id="mark-read"
-          label="Mark As Read"
+          label={intl.string(t.MARK_AS_READ)}
           disabled={unreadIds.length === 0}
           action={() => void client.readStates.markRead(category.id)}
         />
@@ -50,16 +56,18 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
       <MenuGroup>
         <MenuCheckboxItem
           id="collapse"
-          label="Collapse Category"
+          label={intl.string(t.COLLAPSE_CATEGORY)}
           checked={isCollapsed}
           action={() => void client.guilds.setCategoryCollapsed(guildId, category.id, !isCollapsed)}
         />
 
-        <MenuItem
-          id="collapse-all"
-          label={areAllCollapsed ? 'Expand All Categories' : 'Collapse All Categories'}
-          action={() => void client.guilds.setCategoriesCollapsed(guildId, categoryIds, !areAllCollapsed)}
-        />
+        {!areAllCollapsed && (
+          <MenuItem
+            id="collapse-all"
+            label={intl.string(t.COLLAPSE_ALL_CATEGORIES)}
+            action={() => void client.guilds.setCategoriesCollapsed(guildId, categoryIds, true)}
+          />
+        )}
       </MenuGroup>
 
       <MenuGroup>
@@ -71,7 +79,7 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
 
         {renderNotificationItem({
           level: override?.message_notifications ?? NotificationLevel.Inherit,
-          inheritedLabel: 'Use Server Default',
+          inheritedLabel: intl.string(t.FORM_LABEL_DEFAULT),
           inheritedLevel: guild && getInheritedNotificationLevel(category, settings, guild),
           onChange: (level) => void client.guilds.setChannelNotificationLevel(guildId, category.id, level),
         })}
@@ -79,17 +87,17 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
 
       <MenuGroup>
         {canManage && (
-          <MenuItem id="move" label="Move to...">
+          <MenuItem id="move" label={intl.string(t.MOVE_TO_MENU)}>
             <MenuItem
               id="move-first"
-              label="First in List"
+              label={intl.string(t.MOVE_TO_LIST_FIRST)}
               disabled={categoryIds[0] === category.id}
               action={() => moveChannel(category, 'first')}
             />
 
             <MenuItem
               id="move-last"
-              label="Last in List"
+              label={intl.string(t.MOVE_TO_LIST_LAST)}
               disabled={categoryIds.at(-1) === category.id}
               action={() => moveChannel(category, 'last')}
             />
@@ -98,14 +106,19 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
       </MenuGroup>
 
       <MenuGroup>
-        {canManage && <MenuItem id="edit" label="Edit Category" />}
+        {canManage && <MenuItem id="edit" label={intl.string(t.EDIT_CATEGORY)} />}
 
         {canManage && (
-          <MenuItem id="delete" label="Delete Category" color="danger" action={() => openDeleteChannel(category)} />
+          <MenuItem
+            id="delete"
+            label={intl.string(t.DELETE_CATEGORY)}
+            color="danger"
+            action={() => openDeleteChannel(category)}
+          />
         )}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && renderCopyItem('Copy Channel ID', category.id)}</MenuGroup>
+      <MenuGroup>{isDeveloper && renderCopyItem(intl.string(t.COPY_ID_CATEGORY), category.id)}</MenuGroup>
     </Menu>
   );
 };

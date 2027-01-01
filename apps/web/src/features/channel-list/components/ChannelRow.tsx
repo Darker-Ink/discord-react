@@ -39,8 +39,10 @@ export const ChannelRow = memo(
     const { can } = usePermissions(channel.id);
     const isLocked = isVocal(channel) && !can(Permissions.Connect);
     const { Icon, label } = getChannelIcon(channel, guild, isLocked);
+
     const iconLabel =
       hasThreads && channel.type === ChannelType.GuildText ? intl.string(t.CHANNEL_TOOLTIP_TEXT_ACTIVE_THREADS) : label;
+
     const name = channel.name ?? '';
     const userLimit = !isSelected && !isLocked && getUserLimit(channel, guild, states);
 

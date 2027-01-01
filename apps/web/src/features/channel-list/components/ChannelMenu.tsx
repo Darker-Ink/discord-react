@@ -7,6 +7,7 @@ import {
   type Channel,
   type Guild,
 } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
 import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
 import { openInvite } from '@/features/invites';
@@ -34,7 +35,6 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const unreadIds = useUnreadIdsInside(guild.id, channel.id);
   const isDeveloper = useDeveloperMode();
   const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
-  const place = channel.parent_id ? 'in Category' : 'in List';
 
   const isVoice = isVocal(channel);
   const canManage = can(Permissions.ManageChannels);
@@ -47,34 +47,46 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   );
 
   return (
-    <Menu navId="channel-menu" aria-label="Channel actions" onClose={onClose} onSelect={onClose}>
+    <Menu
+      navId="channel-menu"
+      aria-label={intl.string(t.CHANNEL_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
       <MenuGroup>
         <MenuItem
           id="mark-read"
-          label="Mark As Read"
+          label={intl.string(t.MARK_AS_READ)}
           disabled={unreadIds.length === 0}
           action={() => void client.readStates.markRead(channel.id)}
         />
       </MenuGroup>
 
       <MenuGroup>
-        <MenuItem id="favorite" label="Add to Favorites" iconLeft={StarIcon} />
+        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
       </MenuGroup>
 
       <MenuGroup>
         <MenuItem
           id="invite"
-          label={isVoice ? 'Invite to Voice' : 'Invite to Channel'}
+          label={intl.string(channel.type === ChannelType.GuildVoice ? t.INVITE_TO_VOICE : t.INVITE_TO_CHANNEL)}
           action={() => openInvite(guild.id, channel.id)}
         />
 
-        <MenuItem id="pin" label="Pin Channel to Top" />
-        {renderCopyItem('Copy Link', getChannelLink(guild.id, channel.id))}
+        <MenuItem id="pin" label={intl.string(t.PIN_CHANNEL_TO_TOP)} />
+        {renderCopyItem(intl.string(t.COPY_LINK), getChannelLink(guild.id, channel.id))}
       </MenuGroup>
 
       <MenuGroup>
-        {isVoice && <MenuItem id="open-chat" label="Open Chat" />}
-        {isVoice && <MenuCheckboxItem id="hide-names" label="Hide Names" checked={false} action={notBuiltYet} />}
+        {isVoice && <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} />}
+        {isVoice && (
+          <MenuCheckboxItem
+            id="hide-names"
+            label={intl.string(t.VOICE_CHANNEL_HIDE_NAMES)}
+            checked={false}
+            action={notBuiltYet}
+          />
+        )}
       </MenuGroup>
 
       {/* Voice channels don't have messages that make a sound. */}
@@ -82,14 +94,14 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
 
       <MenuGroup>
         {canManage && (
-          <MenuItem id="move" label="Move to...">
+          <MenuItem id="move" label={intl.string(t.MOVE_TO_MENU)}>
             <MenuGroup>
               {categories.length > 0 && (
-                <MenuItem id="move-category" label="Category">
+                <MenuItem id="move-category" label={intl.string(t.MOVE_TO_CATEGORY)}>
                   <MenuGroup>
                     <MenuItem
                       id="move-uncategorized"
-                      label="Uncategorized"
+                      label={intl.string(t.UNCATEGORIZED)}
                       disabled={!channel.parent_id}
                       action={() => moveChannel(channel, 'last', null)}
                     />
@@ -114,7 +126,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
               {hasSiblings && (
                 <MenuItem
                   id="move-first"
-                  label={`First ${place}`}
+                  label={intl.string(channel.parent_id ? t.MOVE_TO_CATEGORY_FIRST : t.MOVE_TO_LIST_FIRST)}
                   disabled={isFirst}
                   action={() => moveChannel(channel, 'first')}
                 />
@@ -123,7 +135,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
               {hasSiblings && (
                 <MenuItem
                   id="move-last"
-                  label={`Last ${place}`}
+                  label={intl.string(channel.parent_id ? t.MOVE_TO_CATEGORY_LAST : t.MOVE_TO_LIST_LAST)}
                   disabled={isLast}
                   action={() => moveChannel(channel, 'last')}
                 />
@@ -134,16 +146,16 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {canManage && <MenuItem id="edit" label="Edit Channel" />}
+        {canManage && <MenuItem id="edit" label={intl.string(t.EDIT_CHANNEL)} />}
 
         {canManage && (
-          <MenuItem id="duplicate" label="Duplicate Channel" action={() => openDuplicateChannel(channel)} />
+          <MenuItem id="duplicate" label={intl.string(t.CLONE_CHANNEL)} action={() => openDuplicateChannel(channel)} />
         )}
 
         {canManage && canCreateSame && (
           <MenuItem
             id="create"
-            label={isVoice ? 'Create Voice Channel' : 'Create Text Channel'}
+            label={intl.string(isVoice ? t.CREATE_VOICE_CHANNEL : t.CREATE_TEXT_CHANNEL)}
             action={() =>
               openCreateChannel(guild.id, {
                 type: isVoice ? ChannelType.GuildVoice : ChannelType.GuildText,
@@ -154,11 +166,16 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
         )}
 
         {canManage && (
-          <MenuItem id="delete" label="Delete Channel" color="danger" action={() => openDeleteChannel(channel)} />
+          <MenuItem
+            id="delete"
+            label={intl.string(t.DELETE_CHANNEL)}
+            color="danger"
+            action={() => openDeleteChannel(channel)}
+          />
         )}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && renderCopyItem('Copy Channel ID', channel.id)}</MenuGroup>
+      <MenuGroup>{isDeveloper && renderCopyItem(intl.string(t.COPY_ID_CHANNEL), channel.id)}</MenuGroup>
     </Menu>
   );
 };

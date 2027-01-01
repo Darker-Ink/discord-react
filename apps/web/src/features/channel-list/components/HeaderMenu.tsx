@@ -1,4 +1,5 @@
 import { GuildFeature, Permissions, type Guild } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   AnalyticsIcon,
   AppsIcon,
@@ -37,16 +38,27 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
   const isCommunity = guild.features.includes(GuildFeature.Community);
 
   return (
-    <Menu navId="guild-header-menu" variant="fixed" aria-label="Server Actions" onClose={onClose} onSelect={onClose}>
+    <Menu
+      navId="guild-header-menu"
+      variant="fixed"
+      aria-label={intl.string(t.GUILD_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
       <MenuGroup>
-        <MenuItem id="invite" label="Invite to Server" icon={GroupPlusIcon} action={() => openInvite(guild.id)} />
+        <MenuItem
+          id="invite"
+          label={intl.string(t.INVITE_TO_SERVER)}
+          icon={GroupPlusIcon}
+          action={() => openInvite(guild.id)}
+        />
 
         {canAny(...GUILD_SETTINGS_PERMISSIONS) && (
-          <MenuItem id="settings" label="Server Settings" icon={SettingsIcon} />
+          <MenuItem id="settings" label={intl.string(t.SERVER_SETTINGS)} icon={SettingsIcon} />
         )}
 
         {isCommunity && can(Permissions.ViewGuildInsights) && (
-          <MenuItem id="insights" label="Server Insights" icon={AnalyticsIcon} />
+          <MenuItem id="insights" label={intl.string(t.SERVER_INSIGHTS)} icon={AnalyticsIcon} />
         )}
 
         {renderCreateChannelItems(guild.id, can, { hasIcons: true })}
@@ -54,26 +66,26 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
         {can(Permissions.CreateEvents) && (
           <MenuItem
             id="create-event"
-            label="Create Event"
+            label={intl.string(t.SCHEDULE_EVENT)}
             icon={CalendarPlusIcon}
             action={() => openCreateEvent(guild.id)}
           />
         )}
 
-        <MenuItem id="app-directory" label="App Directory" icon={AppsIcon} />
+        <MenuItem id="app-directory" label={intl.string(t.APP_DIRECTORY)} icon={AppsIcon} />
       </MenuGroup>
 
       <MenuGroup>
         <MenuItem
           id="notifications"
-          label="Notification Settings"
+          label={intl.string(t.NOTIFICATION_SETTINGS)}
           icon={BellIcon}
           action={() => openNotificationSettings(guild.id)}
         />
 
         <MenuItem
           id="privacy"
-          label="Privacy Settings"
+          label={intl.string(t.PRIVACY_SETTINGS)}
           icon={ShieldIcon}
           action={() => openPrivacySettings(guild.id)}
         />
@@ -82,14 +94,14 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
       <MenuGroup>
         <MenuItem
           id="profile"
-          label="Edit Per-server Profile"
+          label={intl.string(t.CHANGE_IDENTITY)}
           icon={PencilIcon}
           action={() => openNickname(guild.id, userId)}
         />
 
         <MenuCheckboxItem
           id="hide-muted"
-          label="Hide Muted Channels"
+          label={intl.string(t.HIDE_MUTED_CHANNELS)}
           checked={areMutedHidden}
           action={() => void client.guilds.setMutedChannelsHidden(guild.id, !areMutedHidden)}
         />
@@ -99,7 +111,7 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
         {userId !== guild.owner_id && (
           <MenuItem
             id="leave"
-            label="Leave Server"
+            label={intl.string(t.LEAVE_SERVER)}
             color="danger"
             icon={DoorExitIcon}
             action={() => openLeaveServer(guild.id)}

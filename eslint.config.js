@@ -12,6 +12,7 @@ const TRANSLATED = [
   'app/screens/**',
   'features/account-panel/**',
   'features/auth/**',
+  'features/channel-list/**',
   'features/chat/**',
   'features/composer/**',
   'features/events/**',

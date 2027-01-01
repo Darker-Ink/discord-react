@@ -38,6 +38,14 @@ const FLAGS = [
   { level: NotificationLevel.Nothing, flag: ThreadMemberFlags.Nothing },
 ];
 
+const getLockLabel = (isLocked: boolean, isPost: boolean) => {
+  if (isLocked) {
+    return isPost ? t.UNLOCK_FORUM_POST : t.UNLOCK_THREAD;
+  }
+
+  return isPost ? t.LOCK_FORUM_POST : t.LOCK_THREAD;
+};
+
 /** What the user can do with a thread. Items without an action don't do anything yet. */
 export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuProps) => {
   const { id, member, owner_id: ownerId, guild_id: guildId = '', thread_metadata: metadata } = thread;
@@ -59,13 +67,26 @@ export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuPro
   const flags = member?.flags ?? 0;
 
   return (
-    <Menu navId="thread-menu" aria-label="Thread actions" onClose={onClose} onSelect={onClose}>
-      <MenuGroup>{!member && <MenuItem id="join" label="Join Thread" action={() => void joinThread(id)} />}</MenuGroup>
+    <Menu
+      navId="thread-menu"
+      aria-label={intl.string(t.THREAD_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={onClose}
+    >
+      <MenuGroup>
+        {!member && (
+          <MenuItem
+            id="join"
+            label={intl.string(isPost ? t.JOIN_FORUM_POST : t.JOIN_THREAD)}
+            action={() => void joinThread(id)}
+          />
+        )}
+      </MenuGroup>
 
       <MenuGroup>
         <MenuItem
           id="mark-read"
-          label="Mark As Read"
+          label={intl.string(t.MARK_AS_READ)}
           disabled={unreadIds.length === 0}
           action={() => void client.readStates.markRead(id)}
         />
@@ -80,26 +101,36 @@ export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuPro
       </MenuGroup>
 
       <MenuGroup>
-        <MenuItem id="favorite" label="Add to Favorites" iconLeft={StarIcon} />
+        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
       </MenuGroup>
 
       <MenuGroup>
         {metadata?.archived
-          ? canReopen && <MenuItem id="reopen" label="Open Thread" action={() => void reopenThread(id)} />
+          ? canReopen && (
+              <MenuItem
+                id="reopen"
+                label={intl.string(isPost ? t.UNARCHIVE_FORUM_POST : t.UNARCHIVE_THREAD)}
+                action={() => void reopenThread(id)}
+              />
+            )
           : canClose && (
-              <MenuItem id="close" label="Close Thread" action={() => void client.threads.setArchived(id, true)} />
+              <MenuItem
+                id="close"
+                label={intl.string(isPost ? t.ARCHIVE_FORUM_POST : t.ARCHIVE_THREAD)}
+                action={() => void client.threads.setArchived(id, true)}
+              />
             )}
 
         {isModerator && (
           <MenuItem
             id="lock"
-            label={isLocked ? 'Unlock Thread' : 'Lock Thread'}
+            label={intl.string(getLockLabel(isLocked, isPost))}
             action={() => void client.threads.setLocked(id, !isLocked)}
           />
         )}
 
-        {canEdit && <MenuItem id="edit" label="Edit Thread" />}
-        {renderCopyItem('Copy Link', getChannelLink(guildId, id))}
+        {canEdit && <MenuItem id="edit" label={intl.string(isPost ? t.EDIT_FORUM_POST : t.EDIT_THREAD)} />}
+        {renderCopyItem(intl.string(t.COPY_LINK), getChannelLink(guildId, id))}
       </MenuGroup>
 
       {isInPanel && (
@@ -143,7 +174,7 @@ export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuPro
         {isModerator && (
           <MenuItem
             id="delete"
-            label="Delete Thread"
+            label={intl.string(isPost ? t.DELETE_FORUM_POST : t.DELETE_THREAD)}
             color="danger"
             action={() => void channelModals.deleteChannel.open({ channel: thread })}
           />
@@ -151,10 +182,16 @@ export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuPro
       </MenuGroup>
 
       <MenuGroup>
-        {member && <MenuItem id="leave" label="Leave Thread" action={() => void client.threads.leave(id)} />}
+        {member && (
+          <MenuItem
+            id="leave"
+            label={intl.string(isPost ? t.LEAVE_FORUM_POST : t.LEAVE_THREAD)}
+            action={() => void client.threads.leave(id)}
+          />
+        )}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && renderCopyItem('Copy Thread ID', id)}</MenuGroup>
+      <MenuGroup>{isDeveloper && renderCopyItem(intl.string(t.COPY_ID_THREAD), id)}</MenuGroup>
     </Menu>
   );
 };
