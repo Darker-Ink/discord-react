@@ -1,0 +1,70 @@
+.container {
+  overflow-y: clip;
+}
+
+:global(.full-motion) .container {
+  transition:
+    height 0.2s ease-out,
+    opacity 0.15s ease-out 80ms;
+}
+
+/* The line is under the middle of the page's icon. */
+.list {
+  --track-width: 2px;
+  --track-padding: calc(var(--space-xs) + 20px / 2 - var(--track-width) / 2);
+
+  display: grid;
+  grid-template-columns: var(--track-width) 1fr;
+  grid-auto-flow: row;
+  row-gap: var(--space-md);
+  column-gap: var(--track-padding);
+  padding: var(--space-xs) 0;
+  margin-inline-start: var(--track-padding);
+}
+
+.track {
+  grid-row: 1 / span var(--category-count);
+  grid-column: 1;
+  width: var(--track-width);
+  background: var(--background-mod-subtle);
+  border-radius: 1px;
+}
+
+.thumb {
+  width: 100%;
+  background-color: var(--interactive-text-active);
+  border-radius: 100vw;
+}
+
+.anchor {
+  grid-row: calc(var(--category-index) + 1);
+  grid-column: 1;
+  align-self: center;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.item {
+  display: flex;
+  grid-column: 2;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+  color: var(--interactive-text-hover);
+}
+
+.active,
+.active:hover {
+  color: var(--interactive-text-active);
+}
+
+.item > :not(:first-child) {
+  flex-shrink: 0;
+}

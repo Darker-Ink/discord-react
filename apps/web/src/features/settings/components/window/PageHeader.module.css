@@ -1,0 +1,19 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding-inline: var(--space-16) var(--space-8);
+  background: var(--background-base-low);
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.nested {
+  padding-inline-start: var(--space-8);
+}
+
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}

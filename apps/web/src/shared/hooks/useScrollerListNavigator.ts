@@ -1,11 +1,21 @@
 import { useCallback, useContext, useRef } from 'react';
-import { AccessibilityPreferencesContext, useListNavigator, useMergeRefs, type ListScrollerHandle } from 'discord-mana';
+import {
+  AccessibilityPreferencesContext,
+  useListNavigator,
+  useMergeRefs,
+  type AdvancedScrollerHandle,
+  type ListScrollerHandle,
+} from 'discord-mana';
 
 const FOCUSED_ITEM_PADDING = 80;
 
 /** Lets the arrow keys, Home and End move through a long list, which scrolls along. Give `setList` to the list as its ref. */
-export const useScrollerListNavigator = (id: string) => {
-  const listRef = useRef<ListScrollerHandle>(null);
+export const useScrollerListNavigator = <
+  Handle extends ListScrollerHandle | AdvancedScrollerHandle = ListScrollerHandle,
+>(
+  id: string,
+) => {
+  const listRef = useRef<Handle>(null);
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
 
   const setFocus = useCallback((selector: string) => {
@@ -36,7 +46,7 @@ export const useScrollerListNavigator = (id: string) => {
   const setContainer = useMergeRefs(navigator.containerProps.ref);
 
   const setList = useCallback(
-    (list: ListScrollerHandle | null) => {
+    (list: Handle | null) => {
       listRef.current = list;
       setContainer(list?.getScrollerNode() ?? null);
     },

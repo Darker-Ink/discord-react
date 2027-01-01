@@ -1,0 +1,54 @@
+.sidebar {
+  display: flex;
+  flex: 0 0 240px;
+  flex-direction: column;
+  padding-block-start: var(--space-16);
+  padding-inline-start: var(--space-12);
+  background-color: var(--background-base-lower);
+  border-inline-end: 1px solid var(--border-muted);
+}
+
+.fixed {
+  position: relative;
+  padding-inline: var(--space-4) var(--space-16);
+}
+
+/* Hides what scrolls under the search. */
+.fixed::after {
+  position: absolute;
+  top: 100%;
+  z-index: 1;
+  height: var(--space-40);
+  content: '';
+  background: linear-gradient(to bottom, var(--background-base-lower), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  inset-inline: 0 var(--space-16);
+  pointer-events: none;
+}
+
+.scrolled::after {
+  opacity: 1;
+}
+
+.navigation {
+  flex: 0 1 100%;
+  min-height: 1px;
+}
+
+.scroller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  max-height: 100%;
+  margin-inline-end: var(--space-4);
+  padding-block: var(--space-12) var(--space-16);
+  padding-inline: var(--space-4);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  outline: none;
+}

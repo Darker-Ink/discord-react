@@ -1,0 +1,47 @@
+.container {
+  scroll-margin-block: var(--space-xs);
+}
+
+.item {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.item:hover {
+  color: var(--text-strong);
+  background-color: var(--background-mod-muted);
+}
+
+.item > :not(:first-child) {
+  flex-shrink: 0;
+}
+
+.active {
+  color: var(--text-strong);
+  transition: background-color 0.3s ease;
+}
+
+.active,
+.active:hover {
+  background-color: var(--background-mod-normal);
+}
+
+.destructive:hover {
+  background-color: var(--background-feedback-mod-critical);
+}
+
+.content {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.icon {
+  flex-shrink: 0;
+}

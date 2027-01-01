@@ -1,7 +1,7 @@
 import { ChannelType, isBlocked, type Channel } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { useCanSend } from '@/shared/hooks/useCanSend';
-import { useEmphasis } from '@/features/composer/hooks/useEmphasis';
+import { useEmphasis } from '@/shared/hooks/useEmphasis';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useMember, useUser } from '@/shared/hooks/useEntities';
 import { BlockedUserNotice } from './BlockedUserNotice';

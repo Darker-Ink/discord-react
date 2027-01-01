@@ -1,0 +1,7 @@
+.window {
+  display: flex;
+  height: 100%;
+  contain: layout;
+  container-type: inline-size;
+  color: var(--text-default);
+}

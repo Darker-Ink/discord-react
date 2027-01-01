@@ -1,0 +1,11 @@
+.more {
+  position: relative;
+}
+
+.divider {
+  transition: opacity 0.15s ease;
+}
+
+.more:hover .divider {
+  opacity: 0;
+}

@@ -9,7 +9,6 @@ import {
   VerifyEmailScreen,
 } from '@/features/auth';
 import { MessageRequestsScreen } from '@/features/message-requests';
-import { SettingsScreen } from '@/features/settings';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import {
@@ -20,7 +19,6 @@ import {
   MESSAGE_REQUESTS_PATH,
   REGISTER_PATH,
   RESET_PASSWORD_PATH,
-  SETTINGS_PATH,
   VERIFY_EMAIL_PATH,
 } from '@/shared/lib/routes';
 import { useBadge } from './badge/useBadge';
@@ -39,8 +37,6 @@ const LoggedInScreens = () => {
     <>
       {isReady && (
         <Switch>
-          <Route path={SETTINGS_PATH} component={SettingsScreen} />
-
           <Route path={MESSAGE_REQUESTS_PATH}>
             <MainLayout>
               <MessageRequestsScreen />

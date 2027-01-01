@@ -1,1 +1,1 @@
-export { SettingsScreen } from './components/SettingsScreen';
+export { openSettings } from './lib/openSettings';

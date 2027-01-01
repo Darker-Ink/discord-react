@@ -1,0 +1,7 @@
+.notice {
+  margin-bottom: var(--space-xs);
+}
+
+.marker {
+  height: 1px;
+}

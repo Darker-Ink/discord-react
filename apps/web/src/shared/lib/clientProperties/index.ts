@@ -16,6 +16,12 @@ const launchedProperties = {
   system_locale: navigator.language,
 };
 
+/** The version of Discord's own client that this one says it is. */
+export const clientVersion = {
+  channel: launchedProperties.release_channel,
+  build: launchedProperties.client_build_number,
+};
+
 export const getClientProperties = (): ClientProperties => ({
   ...launchedProperties,
   client_app_state: document.hasFocus() ? 'focused' : 'unfocused',

@@ -1,0 +1,47 @@
+.navigation {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.list {
+  flex-wrap: nowrap;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.item:last-child {
+  flex-shrink: 0;
+}
+
+.content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.link .text {
+  color: var(--interactive-text-default);
+}
+
+.link:hover .text {
+  color: var(--interactive-text-hover);
+}

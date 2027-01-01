@@ -1,0 +1,7 @@
+.title {
+  padding-top: var(--space-xs);
+}
+
+.withDescription {
+  padding-bottom: var(--space-xxs);
+}

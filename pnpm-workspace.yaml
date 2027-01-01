@@ -5,6 +5,7 @@ packages:
 
 # Versions used by more than one package.
 catalog:
+  '@react-spring/web': ^10.1.2
   '@types/node': ^26.6.12
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0

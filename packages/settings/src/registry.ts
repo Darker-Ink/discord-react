@@ -27,3 +27,5 @@ export const unregisterGroup = (group: SettingsGroup) => {
 };
 
 export const useSettingsGroups = () => useStore(registry, ({ groups }) => groups);
+
+export const getSettingsGroups = () => registry.getState().groups;

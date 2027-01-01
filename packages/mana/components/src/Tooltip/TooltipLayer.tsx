@@ -9,6 +9,7 @@ import styles from './Tooltip.module.css';
 import caretStyles from './TooltipCaret.module.css';
 
 export type TooltipAlign = 'top' | 'bottom' | 'left' | 'right' | 'center';
+export type TooltipVariant = 'default' | 'positive';
 export type TooltipCaretAlign = 'start' | 'center' | 'end' | 'custom';
 
 export interface TooltipCaretConfig {
@@ -104,6 +105,7 @@ export interface TooltipLayerProps {
   caretConfig?: TooltipCaretConfig;
   // Without it, it looks like the client's little popouts.
   hasCaret?: boolean;
+  variant?: TooltipVariant;
   animationStyle?: SpringValues<{ scale: number; opacity: number }>;
   // Re-positions automatically while set (e.g. when the content can change size).
   positionKey?: string;
@@ -125,6 +127,7 @@ export const TooltipLayer = ({
   spacing = 11,
   caretConfig,
   hasCaret = true,
+  variant = 'default',
   animationStyle,
   positionKey,
 }: TooltipLayerProps) => {
@@ -166,6 +169,7 @@ export const TooltipLayer = ({
             className={clsx(styles.tooltip, {
               [styles.richTooltip]: isRichTooltip,
               [styles.withoutCaret]: !hasCaret,
+              [styles.positive]: variant === 'positive',
             })}
             role="tooltip"
             data-position={side}

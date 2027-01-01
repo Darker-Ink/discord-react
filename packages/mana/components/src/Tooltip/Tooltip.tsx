@@ -12,7 +12,7 @@ import {
 import { HiddenVisually } from '../HiddenVisually';
 import { KeyCombo } from '../KeyCombo';
 import { Text } from '../Text';
-import { TooltipLayer, type TooltipAlign, type TooltipCaretConfig } from './TooltipLayer';
+import { TooltipLayer, type TooltipAlign, type TooltipCaretConfig, type TooltipVariant } from './TooltipLayer';
 import { assignRef, stringifyTooltipContent, type TooltipPosition } from './tooltipUtils';
 import { useTooltip, type TooltipVisibilityOptions } from './useTooltip';
 import { useTooltipTransition } from './useTooltipTransition';
@@ -34,6 +34,8 @@ export interface TooltipProps extends TooltipVisibilityOptions {
   anchorRef?: RefObject<HTMLElement | null>;
   caretConfig?: TooltipCaretConfig;
   hasCaret?: boolean;
+  /** Green when something worked, like copying. */
+  variant?: TooltipVariant;
   positionKey?: string;
   ariaHidden?: boolean;
 }
@@ -49,6 +51,7 @@ export const Tooltip = ({
   align = 'center',
   spacing,
   hasCaret,
+  variant,
   targetElementRef,
   anchorRef,
   caretConfig,
@@ -126,6 +129,7 @@ export const Tooltip = ({
         spacing={spacing}
         caretConfig={caretConfig}
         hasCaret={hasCaret}
+        variant={variant}
         animationStyle={style}
         positionKey={layerPositionKey}
       />

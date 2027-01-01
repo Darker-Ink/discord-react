@@ -1,0 +1,34 @@
+.trigger {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.panel {
+  height: var(--disclosure-panel-height);
+  padding-bottom: var(--space-12);
+  margin-bottom: calc(var(--space-12) * -1);
+  overflow-y: clip;
+}
+
+:global(.full-motion) .animated {
+  transition: height 0.2s ease-in-out;
+}
+
+.icon {
+  transform: rotateX(0deg);
+}
+
+:global(.full-motion) .icon {
+  transition: transform 0.2s ease-out;
+}
+
+.closed {
+  transform: rotateX(180deg);
+}

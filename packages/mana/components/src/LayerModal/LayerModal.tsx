@@ -1,6 +1,7 @@
 import { useId, useMemo, type ReactNode, type RefObject } from 'react';
 import { animated } from '@react-spring/web';
 import clsx from 'clsx';
+import type { Theme } from '@discord-mana/tokens';
 import type { ModalTransitionStateValue } from '../Dialog/ModalContext';
 import { HeadingLevel } from '../HeadingLevel';
 import { ManaModalContext } from '../Modal/ManaModalContext';
@@ -23,6 +24,8 @@ export interface LayerModalProps {
   returnRef?: RefObject<HTMLElement | null>;
   'aria-label'?: string;
   trackingProps?: LayerModalTrackingProps;
+  // For the frame around the content, like Discord's with a dark sidebar. The current theme when left out.
+  frameTheme?: Theme;
   children?: ReactNode;
 }
 
@@ -34,6 +37,7 @@ export const LayerModal = ({
   'aria-label': ariaLabel,
   onClose,
   trackingProps,
+  frameTheme,
   children,
 }: LayerModalProps) => {
   const id = useId();
@@ -52,9 +56,7 @@ export const LayerModal = ({
       >
         <HeadingLevel forceLevel={1}>
           <div className={styles.outerContainer}>
-            {/* Discord's client gives the frame the Ash theme when the user has a dark sidebar (a client
-                setting); otherwise it follows the current theme, as here. */}
-            <ThemeProvider theme={undefined}>
+            <ThemeProvider theme={frameTheme}>
               {(frameThemeClassName) => (
                 <animated.div
                   data-mana-component="layer-modal"

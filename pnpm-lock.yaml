@@ -6,6 +6,9 @@ settings:
 
 catalogs:
   default:
+    '@react-spring/web':
+      specifier: ^10.1.2
+      version: 10.1.2
     '@types/node':
       specifier: ^26.6.12
       version: 26.6.12
@@ -95,6 +98,9 @@ importers:
       '@discord-react/settings':
         specifier: workspace:*
         version: link:../../packages/settings
+      '@react-spring/web':
+        specifier: 'catalog:'
+        version: 10.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -197,7 +203,7 @@ importers:
         specifier: 3.12.4
         version: 3.12.4
       '@react-spring/web':
-        specifier: ^10.1.2
+        specifier: 'catalog:'
         version: 10.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@rive-app/canvas':
         specifier: 2.40.0

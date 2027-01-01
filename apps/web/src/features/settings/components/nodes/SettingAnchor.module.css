@@ -1,0 +1,33 @@
+.anchor {
+  padding: var(--space-xs) var(--space-sm);
+  margin: calc(var(--space-xs) * -1) calc(var(--space-sm) * -1);
+  outline: none;
+  background: transparent;
+  border-radius: var(--radius-md);
+  scroll-margin-block: var(--space-16);
+}
+
+.flashing {
+  background: var(--message-mentioned-background-default);
+}
+
+:global(.full-motion) .flashing {
+  background: transparent;
+  animation: flash 2.25s ease;
+}
+
+@keyframes flash {
+  0%,
+  11.11% {
+    background: transparent;
+  }
+
+  33.33%,
+  77.78% {
+    background: var(--message-mentioned-background-default);
+  }
+
+  100% {
+    background: transparent;
+  }
+}

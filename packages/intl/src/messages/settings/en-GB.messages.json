@@ -1,4 +1,5 @@
 {
   "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reduce the saturation of colours within the app, for those with colour sensitivities. This does not affect the saturation of images, videos, role colours or other user content.",
+  "SETTINGS_NOTICE_MESSAGE": "Careful – you have unsaved changes!",
   "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Adjust the space between server, channel and member lists."
 }

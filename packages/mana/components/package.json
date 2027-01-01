@@ -17,7 +17,7 @@
     "@floating-ui/react": "^0.27.20",
     "@floating-ui/react-dom": "^2.1.9",
     "@internationalized/date": "3.12.4",
-    "@react-spring/web": "^10.1.2",
+    "@react-spring/web": "catalog:",
     "@rive-app/canvas": "2.40.0",
     "@rive-app/react-canvas": "4.32.0",
     "chroma-js": "2.4.2",
