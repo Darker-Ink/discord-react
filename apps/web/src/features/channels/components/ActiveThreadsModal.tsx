@@ -1,5 +1,5 @@
 import { Modal, Text, type ModalProps, type ModalRenderProps } from 'discord-mana';
-import { ThreadRow, type ActiveThread } from './ThreadRow';
+import { ActiveThreadRow, type ActiveThread } from './ActiveThreadRow';
 import styles from './ActiveThreadsModal.module.css';
 
 const ROW_HEIGHT = 80;
@@ -24,7 +24,7 @@ export const ActiveThreadsModal = ({ threads, onOpenThread, onClose, ...props }:
       const { thread } = threads[row];
 
       return (
-        <ThreadRow
+        <ActiveThreadRow
           key={thread.id}
           {...threads[row]}
           onOpen={(options) => {

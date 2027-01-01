@@ -12,7 +12,7 @@ import {
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { formatAgo } from '@/features/channels/lib/formatAgo';
-import styles from './ThreadRow.module.css';
+import styles from './ActiveThreadRow.module.css';
 
 const MAX_AVATARS = 5;
 
@@ -23,7 +23,7 @@ export interface ActiveThread {
   members: Person[];
 }
 
-interface ThreadRowProps extends ActiveThread {
+interface ActiveThreadRowProps extends ActiveThread {
   /** Holding Shift opens a thread next to its channel. */
   onOpen: (options: { isSideBySide: boolean }) => void;
 }
@@ -56,7 +56,7 @@ const Activity = ({ thread, lastMessage }: Pick<ActiveThread, 'thread' | 'lastMe
   );
 };
 
-export const ThreadRow = ({ thread, parent, lastMessage, members, onOpen }: ThreadRowProps) => (
+export const ActiveThreadRow = ({ thread, parent, lastMessage, members, onOpen }: ActiveThreadRowProps) => (
   <Clickable className={styles.row} onClick={(event) => onOpen({ isSideBySide: !event.shiftKey })}>
     <div className={styles.details}>
       <div className={styles.names}>
