@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   Avatar,
   Clickable,
@@ -20,6 +21,10 @@ export interface ActiveThread {
   thread: ChannelSummary;
   parent?: ChannelSummary;
   lastMessage?: APIMessage;
+
+  /** The color of the author's highest role that has one. */
+  authorColor?: string;
+
   members: Person[];
 }
 
@@ -28,35 +33,51 @@ interface ActiveThreadRowProps extends ActiveThread {
   onOpen: (options: { isSideBySide: boolean }) => void;
 }
 
-const Activity = ({ thread, lastMessage }: Pick<ActiveThread, 'thread' | 'lastMessage'>) => {
+const SEPARATOR = '\u00a0 • \u00a0';
+
+const Activity = ({ thread, lastMessage, authorColor }: Omit<ActiveThread, 'parent' | 'members'>) => {
   const time = formatAgo(getSnowflakeDate(lastMessage?.id ?? thread.id));
 
   if (!lastMessage) {
-    return <Text variant="body-sm/normal">No recent messages • {time}</Text>;
+    return (
+      <Text className={styles.activity} variant="body-sm/normal">
+        {intl.string(t.THREAD_BROWSER_NO_RECENT_MESSAGES)}
+        {SEPARATOR}
+        {time}
+      </Text>
+    );
   }
 
   const { author, content } = lastMessage;
 
   return (
-    <div className={styles.activity}>
+    <Text className={styles.activity} variant="body-sm/normal">
       <Avatar className={styles.avatar} src={getDefaultAvatarURL(author, 16)} size="SIZE_16" aria-hidden />
 
-      <Text className={styles.author} variant="body-sm/semibold" lineClamp={1}>
-        {getDisplayName(author)}:
-      </Text>
+      <span className={styles.author} style={{ color: authorColor }}>
+        {getDisplayName(author)}
+      </span>
 
-      <Text className={styles.message} variant="body-sm/normal" lineClamp={1}>
+      {':\u00a0'}
+
+      <span className={styles.message}>
         {content ? <Markdown content={content} preset="forumPost" /> : 'Click to see attachment'}
-      </Text>
+      </span>
 
-      <Text className={styles.time} variant="body-sm/normal">
-        • {time}
-      </Text>
-    </div>
+      {SEPARATOR}
+      {time}
+    </Text>
   );
 };
 
-export const ActiveThreadRow = ({ thread, parent, lastMessage, members, onOpen }: ActiveThreadRowProps) => (
+export const ActiveThreadRow = ({
+  thread,
+  parent,
+  lastMessage,
+  authorColor,
+  members,
+  onOpen,
+}: ActiveThreadRowProps) => (
   <Clickable className={styles.row} onClick={(event) => onOpen({ isSideBySide: !event.shiftKey })}>
     <div className={styles.details}>
       <div className={styles.names}>
@@ -71,7 +92,7 @@ export const ActiveThreadRow = ({ thread, parent, lastMessage, members, onOpen }
         )}
       </div>
 
-      <Activity thread={thread} lastMessage={lastMessage} />
+      <Activity thread={thread} lastMessage={lastMessage} authorColor={authorColor} />
     </div>
 
     {members.length > 0 && (

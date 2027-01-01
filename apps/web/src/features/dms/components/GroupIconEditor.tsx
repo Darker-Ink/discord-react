@@ -1,7 +1,11 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
-import { FocusRing, GroupIcon, PencilIcon } from 'discord-mana';
-import { ImageInput } from '@/shared/components/ImageUpload';
+import { Clickable, GroupIcon, PencilIcon } from 'discord-mana';
+import { selectImage } from '@/features/account/lib/imageModals';
 import styles from './GroupIconEditor.module.css';
+
+/** In bytes. */
+const MAX_ICON_SIZE = 8 * 1024 * 1024;
 
 interface GroupIconEditorProps {
   /** A URL or data URI. */
@@ -16,23 +20,32 @@ export const GroupIconEditor = ({ image, onChange, size = 'lg' }: GroupIconEdito
   const isSmall = size === 'sm';
   const peopleSize = isSmall ? 32 : 64;
 
+  const changeIcon = () => {
+    void selectImage.open({
+      shape: 'avatar',
+      title: intl.string(t.CHANGE_ICON),
+      maxSize: MAX_ICON_SIZE,
+      onSelect: onChange,
+    });
+  };
+
   return (
-    <FocusRing within>
-      <div className={clsx(styles.editor, isSmall && styles.small)}>
-        {image ? (
-          <img className={styles.image} src={image} alt="" />
-        ) : (
-          <div className={clsx(styles.image, styles.placeholder)}>
-            <GroupIcon size="custom" width={peopleSize} height={peopleSize} color="currentColor" />
-          </div>
-        )}
+    <Clickable
+      className={clsx(styles.editor, isSmall && styles.small)}
+      aria-label={intl.string(t.EDIT_GDM_ICON)}
+      onClick={changeIcon}
+    >
+      {image ? (
+        <img className={styles.image} src={image} alt="" />
+      ) : (
+        <div className={clsx(styles.image, styles.placeholder)}>
+          <GroupIcon size="custom" width={peopleSize} height={peopleSize} color="currentColor" />
+        </div>
+      )}
 
-        <span className={styles.pencil}>
-          <PencilIcon size={isSmall ? 'xs' : 'refresh_sm'} color="currentColor" />
-        </span>
-
-        <ImageInput aria-label="Edit Group Icon" onChange={onChange} />
+      <div className={styles.pencil}>
+        <PencilIcon size={isSmall ? 'xs' : 'refresh_sm'} color="currentColor" />
       </div>
-    </FocusRing>
+    </Clickable>
   );
 };

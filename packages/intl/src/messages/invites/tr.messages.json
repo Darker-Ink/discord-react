@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Yeni Bir Bağlantı Oluştur",
+  "INVITE_EDIT_LINK": "Davet bağlantısını düzenle.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Sonuç bulunamadı",
+  "INVITE_SEARCH_FOR_FRIENDS": "Arkadaşlarını ara",
+  "NO_INVITES_CAPTION": "Henüz davet yok!",
+  "TOO_MANY_INVITES_ERROR": "Oluşturulan maksimum sunucu daveti sayısına ulaşıldı. $[Bu sunucunun davetlerini görüntüle.](inviteListHook) Discord'da sunucu davetlerinin nasıl çalıştığı hakkında $[daha fazla bilgi](inviteHelpHook) al.",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Oluşturulan maksimum sunucu daveti sayısına ulaşıldı. Yöneticiler davetler listesini yönetebilir."
+}

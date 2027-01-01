@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Người dùng có thể Theo dõi kênh này trong máy chủ của chính họ. Bài đăng được bạn \"Phát hành\" từ kênh này sẽ xuất hiện trong những máy chủ đó. [Tìm hiểu thêm.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Không lưu được tương tác mặc định",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Không thể lưu thay đổi quyền hạn.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "đặt lại số nhận diện của emoji và tên",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Bằng cách tạo kênh thông báo, hồ sơ của máy chủ của bạn sẽ hiển thị với những người khác không phải là thành viên máy chủ của bạn. Bạn có thể kiểm soát quyền riêng tư của Hồ Sơ trong Cài Đặt Máy Chủ > Hồ sơ.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Cần có quyền **Xem Kênh** và **Kết Nối** để tạo danh mục riêng tư này.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Cần có quyền **Xem Kênh** để tạo kênh riêng tư này.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Cần có quyền **Xem Kênh** và **Kết Nối** để tạo kênh riêng tư này."
+}

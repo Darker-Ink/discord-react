@@ -8,6 +8,7 @@
   padding: var(--space-8);
   border-radius: var(--radius-md);
   background-color: var(--background-mod-subtle);
+  cursor: pointer;
   transition: background-color 0.2s ease-out;
 }
 

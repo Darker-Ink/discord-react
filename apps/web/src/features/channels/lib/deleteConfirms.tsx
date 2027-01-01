@@ -117,8 +117,8 @@ export const deleteConfirms = {
       title,
       subtitle: describePost(props),
       confirmText: title,
-      
-onConfirm: () =>
+
+      onConfirm: () =>
         canDeletePost ? client.channels.delete(post.id) : client.messages.delete({ channel_id: post.id, id: post.id }),
     };
   }),

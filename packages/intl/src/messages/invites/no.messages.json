@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Generer en ny lenke",
+  "INVITE_EDIT_LINK": "Rediger invitasjonslenke.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Fant ingen resultater",
+  "INVITE_SEARCH_FOR_FRIENDS": "Søk etter venner",
+  "NO_INVITES_CAPTION": "Ingen invitasjoner enda!",
+  "TOO_MANY_INVITES_ERROR": "Det kan ikke opprettes flere serverinvitasjoner. $[Vis invitasjoner til serveren.](inviteListHook) $[Få mer informasjon](inviteHelpHook) om hvordan serverinvitasjoner fungerer på Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Det kan ikke opprettes flere serverinvitasjoner. Administratorer kan redigere listen med invitasjoner."
+}

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef, useState } from 'react';
 import type { APIGuildForumTag } from 'discord-api-types/v10';
 import {
@@ -115,7 +116,12 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
           }}
           trailing={
             name || emoji
-              ? { icon: CircleXIcon, onClick: clear, type: 'button', 'aria-label': "Reset tag's emoji and name" }
+              ? {
+                  icon: CircleXIcon,
+                  onClick: clear,
+                  type: 'button',
+                  'aria-label': intl.string(t.FORUM_TAG_EDIT_RESET_LABEL),
+                }
               : undefined
           }
         />

@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Skapa en ny länk",
+  "INVITE_EDIT_LINK": "Ändra inbjudningslänk.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Inga resultat hittades",
+  "INVITE_SEARCH_FOR_FRIENDS": "Sök efter vänner",
+  "NO_INVITES_CAPTION": "Inga inbjudningar ännu!",
+  "TOO_MANY_INVITES_ERROR": "Maximalt antal serverinbjudningar har genererats. $[Se inbjudningar för den här servern.](inviteListHook) $[Läs mer](inviteHelpHook) om hur serverinbjudningar fungerar på Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Maximalt antal serverinbjudningar har genererats. Administratörer har behörighet att sköta inbjudningslistorna."
+}

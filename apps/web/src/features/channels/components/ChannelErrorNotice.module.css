@@ -1,0 +1,7 @@
+.error {
+  margin: var(--space-16);
+}
+
+.underList {
+  padding-inline: var(--space-8);
+}

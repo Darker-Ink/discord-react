@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "產生新的連結",
+  "INVITE_EDIT_LINK": "編輯邀請連結。",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "沒有找到結果",
+  "INVITE_SEARCH_FOR_FRIENDS": "搜尋好友",
+  "NO_INVITES_CAPTION": "目前沒有邀請！",
+  "TOO_MANY_INVITES_ERROR": "已產生伺服器邀請數量上限。$[檢視此伺服器的邀請。](inviteListHook)$[進一步瞭解](inviteHelpHook)如何使用 Discord 上的伺服器邀請！",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "已產生伺服器邀請數量上限。管理員可以管理邀請清單。"
+}

@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "สร้างลิงก์ใหม่",
+  "INVITE_EDIT_LINK": "แก้ไขลิงก์คำเชิญ",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "ไม่เจอผลลัพธ์",
+  "INVITE_SEARCH_FOR_FRIENDS": "ค้นหาเพื่อน",
+  "NO_INVITES_CAPTION": "ยังไม่มีคำเชิญ!",
+  "TOO_MANY_INVITES_ERROR": "สร้างจำนวนคำเชิญเซิร์ฟเวอร์สูงสุดแล้ว $[ดูคำเชิญสำหรับเซิร์ฟเวอร์นี้](inviteListHook) $[เรียนรู้เพิ่มเติม](inviteHelpHook) เกี่ยวกับวิธีการทำงานของคำเชิญเซิร์ฟเวอร์ใน Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "สร้างจำนวนคำเชิญเซิร์ฟเวอร์สูงสุดแล้ว ผู้ดูแลระบบสามารถจัดการรายการคำเชิญ"
+}

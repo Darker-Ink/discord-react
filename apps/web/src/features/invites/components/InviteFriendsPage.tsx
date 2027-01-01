@@ -1,5 +1,6 @@
+import { intl, t } from '@discord-react/intl';
 import { useMemo, useState, type ReactNode } from 'react';
-import { CircleErrorIcon, Modal, SearchBar, Text, type ModalProps, type ModalRenderProps } from 'discord-mana';
+import { CircleErrorIcon, Heading, Modal, SearchBar, Text, type ModalProps, type ModalRenderProps } from 'discord-mana';
 import { isVocal, type ChannelSummary } from '@/shared/lib/channels';
 import { isHub, type InvitingGuild } from '@/features/invites/lib/inviteText';
 import { getSections, getSuggestionId, type InviteSuggestion } from '@/features/invites/lib/suggestions';
@@ -72,16 +73,16 @@ export const InviteFriendsPage = ({
 
     renderRow: () => (
       <div key="message" className={styles.empty}>
-        <Text variant="body-md/normal" color="text-muted">
-          {isLoading ? 'Fetching your friends list...' : 'No results found'}
-        </Text>
+        <Heading variant="heading-lg/semibold" color="text-muted">
+          {isEmpty ? intl.string(t.INVITE_FRIEND_MODAL_NO_RESULTS) : 'Fetching your friends list...'}
+        </Heading>
       </div>
     ),
   };
 
   const list: ModalProps['listProps'] = {
     innerRole: 'list',
-    sections: sections.map((section) => (isOpen(section.title) ? section.suggestions.length : 0)),
+    sections: sections.map((section) => section.suggestions.length),
 
     sectionHeight: (index) => {
       if (sections[index].title === null) {
@@ -91,7 +92,7 @@ export const InviteFriendsPage = ({
       return index === 0 ? HEADING_HEIGHT : HEADING_HEIGHT + HEADING_GAP;
     },
 
-    rowHeight: ROW_HEIGHT,
+    rowHeight: (index) => (isOpen(sections[index].title) ? ROW_HEIGHT : 0),
 
     renderSection: ({ section }) => {
       const sectionTitle = sections[section].title;
@@ -110,6 +111,10 @@ export const InviteFriendsPage = ({
     },
 
     renderRow: ({ section, row }) => {
+      if (!isOpen(sections[section].title)) {
+        return null;
+      }
+
       const suggestion = sections[section].suggestions[row];
       const id = getSuggestionId(suggestion);
 
@@ -134,8 +139,7 @@ export const InviteFriendsPage = ({
       input={
         <>
           <SearchBar
-            autoFocus
-            placeholder="Search for friends"
+            placeholder={intl.string(t.INVITE_SEARCH_FOR_FRIENDS)}
             query={query}
             onChange={setQuery}
             onClear={() => setQuery('')}

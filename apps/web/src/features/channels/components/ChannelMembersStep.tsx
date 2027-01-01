@@ -1,11 +1,14 @@
+import { intl, t } from '@discord-react/intl';
 import { useMemo } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
-import { Modal, Stack, Text, type ModalProps } from 'discord-mana';
+import { Text, type ModalRenderProps } from 'discord-mana';
 import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';
-import { MemberRolePicker, getPickableMembersAndRoles, type PickableRole } from '@/shared/components/MemberRolePicker';
+import { AudienceModal, createAudience, type PickableRole } from '@/shared/components/AudienceModal';
 import type { Person } from '@/shared/lib/names';
 import type { NewChannelState } from '@/features/channels/hooks/useNewChannel';
-import type { GuildInfo } from '@/features/channels/lib/permissions';
+import { STAGE_MODERATOR, type GuildInfo } from '@/features/channels/lib/permissions';
+import { ChannelErrorNotice } from './ChannelErrorNotice';
+import styles from './ChannelMembersStep.module.css';
 
 export interface ChannelAudience {
   roles: PickableRole[];
@@ -15,12 +18,12 @@ export interface ChannelAudience {
   onSearchMembers?: (query: string) => void;
 }
 
-interface ChannelMembersStepProps
-  extends Pick<ModalProps, 'transitionState' | 'onClose' | 'dismissable' | 'notice'>, ChannelAudience {
+interface ChannelMembersStepProps extends ModalRenderProps, ChannelAudience {
   newChannel: NewChannelState;
   guild: GuildInfo;
   submitText: string;
   isPending: boolean;
+  error?: string;
   onBack: () => void;
 }
 
@@ -30,21 +33,43 @@ export const ChannelMembersStep = ({
   guild,
   roles,
   members,
-  onSearchMembers,
   submitText,
   isPending,
+  error,
   onBack,
   ...props
 }: ChannelMembersStepProps) => {
   const { type, name, isPrivate, audience, setAudience } = newChannel;
+  const isCategory = type === ChannelType.GuildCategory;
   const isStage = type === ChannelType.GuildStageVoice;
-  const items = useMemo(() => getPickableMembersAndRoles(guild, roles, members), [guild, roles, members]);
+
+  const pickable = useMemo(
+    () => createAudience({ guild, roles, members, permissions: isStage ? STAGE_MODERATOR : undefined }),
+    [guild, roles, members, isStage],
+  );
 
   return (
-    <Modal
+    <AudienceModal
       {...props}
       title={isStage ? 'Add Stage moderators' : 'Add members or roles'}
-      subtitle={{ text: name, leadingIcon: getChannelTypeIcon(type, { isPrivate }) }}
+      subtitle={{ text: name, leadingIcon: isCategory ? undefined : getChannelTypeIcon(type, { isPrivate }) }}
+      audience={pickable}
+      selected={audience}
+      onChange={setAudience}
+      placeholder="e.g. Moderators, @wumpus"
+      description={
+        isStage && (
+          <Text className={styles.description} variant="body-sm/normal">
+            {intl.string(t.CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION)}
+          </Text>
+        )
+      }
+      hint={
+        <Text className={styles.hint} variant="body-xs/normal">
+          {intl.string(t.PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE)}
+        </Text>
+      }
+      preview={error && <ChannelErrorNotice isUnderList>{error}</ChannelErrorNotice>}
       actions={[
         { text: 'Back', variant: 'secondary', type: 'button', onClick: onBack },
         {
@@ -52,27 +77,9 @@ export const ChannelMembersStep = ({
           variant: 'primary',
           type: 'submit',
           autoFocus: false,
-          loading: isPending,
+          disabled: isPending,
         },
       ]}
-    >
-      <Stack gap={8}>
-        {isStage && (
-          <Text variant="body-sm/normal">
-            Stage moderators are Speakers who can add and remove other Speakers. They can also start the Stage event.
-            Stage moderators don't have to be mods of the server.
-          </Text>
-        )}
-
-        <MemberRolePicker
-          items={items}
-          selected={audience}
-          onChange={setAudience}
-          onSearch={onSearchMembers}
-          placeholder="e.g. Moderators, @wumpus"
-          notice={<Text variant="body-xs/normal">Add individual members by starting with @, or type a role name</Text>}
-        />
-      </Stack>
-    </Modal>
+    />
   );
 };

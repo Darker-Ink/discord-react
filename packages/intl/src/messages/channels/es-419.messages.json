@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Los usuarios pueden seguir este canal en sus propios servidores. Las publicaciones que realices desde este canal aparecerán en dichos servidores. [Más información.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Error al guardar la reacción predeterminada",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Error al guardar el cambio de permiso.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "restablecer el emoji y nombre de la etiqueta",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Al crear un canal de anuncios, tu perfil de servidor será visible para otras personas externas a los miembros del servidor. Puedes controlar la privacidad del perfil en Ajustes del servidor > Perfil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Necesitarás los permisos **Ver canales** y **Conectar** para crear esta categoría privada.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Necesitarás el permiso **Ver canales** para crear este canal privado.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Necesitarás los permisos **Ver canales** y **Conectar** para crear este canal privado."
+}

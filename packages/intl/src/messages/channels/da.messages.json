@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Brugere kan følge denne kanal på deres egne servere. Opslag fra denne kanal vil blive vist på disse servere. [Få mere at vide.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Kunne ikke gemme standardreaktion",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Kunne ikke gemme ændring af tilladelse.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "nulstil tags emoji og navn",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Når du opretter en bekendtgørelseskanal, bliver din serverprofil synlig for andre end dine servermedlemmer. Du kan administrere din profils privatlivsindstillinger i Serverindstillinger > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "**Se kanaler** og **Tilslut** tilladelser er påkrævet for at oprette denne private kategori.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "**Se kanaler** tilladelsen er påkrævet for at oprette denne private kanal.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "**Se kanaler** og **Tilslut** tilladelser er påkrævet for at oprette denne private kanal."
+}

@@ -11,6 +11,9 @@ export interface GroupSummary {
   icon?: string | null;
   recipients: Person[];
   latestMessageId?: string;
+
+  /** An app made it and decides who's in it. */
+  managed?: boolean;
 }
 
 export const getDefaultGroupName = (people: Person[]) => getPrivateChannelName({}, people);

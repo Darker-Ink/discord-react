@@ -5,7 +5,7 @@ import {
   type APIGuild,
   type APIOverwrite,
 } from 'discord-api-types/v10';
-import type { MemberOrRole } from '@/shared/components/MemberRolePicker';
+import type { MemberOrRole } from '@/shared/components/AudienceModal';
 import { isVocal, type ChannelSummary } from '@/shared/lib/channels';
 
 export type GuildInfo = Pick<APIGuild, 'id' | 'owner_id' | 'features'>;
@@ -22,7 +22,8 @@ export interface OwnMember {
 const { Administrator, Connect, ManageChannels, MoveMembers, MuteMembers, SendMessages, ViewChannel } =
   PermissionFlagsBits;
 
-const STAGE_MODERATOR = ManageChannels | MuteMembers | MoveMembers;
+/** What makes someone a moderator of a stage. */
+export const STAGE_MODERATOR = ManageChannels | MuteMembers | MoveMembers;
 
 export const hasPermission = (guild: GuildInfo, member: OwnMember, permission: bigint) => {
   const permissions = BigInt(member.permissions);

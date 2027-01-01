@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Користувачі можуть підписуватися на цей канал на своїх серверах. Публікації з цього каналу, з'являться на серверах з підпискою. [Дізнатися більше.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Не вдалося зберегти стандартну реакцію",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Не вдалося зберегти зміну прав.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "скинути назву та емодзі тега",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Після створення каналу оголошень профіль вашого сервера зможуть побачити не тільки учасники сервера. Ви можете змінювати параметри конфіденційності профілю у розділах «Налаштування сервера» > «Профіль».",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Щоб створити приватну категорію, потрібні дозволи на **перегляд каналів** і **підключення**.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Щоб створити приватний канал, потрібен дозвіл на **перегляд каналів**.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Щоб створити приватний канал, потрібні дозволи на **перегляд каналів** і **підключення**."
+}

@@ -5,7 +5,7 @@
   width: 120px;
   height: 120px;
   margin-inline: auto;
-  border-radius: var(--radius-round);
+  cursor: pointer;
 }
 
 .small {
@@ -22,7 +22,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
+  border-radius: 50%;
   object-fit: cover;
   mask-image: radial-gradient(
     circle at calc(100% - var(--pencil-size) / 2) calc(var(--pencil-size) / 2),
@@ -33,25 +33,32 @@
 
 .placeholder {
   background-color: var(--background-mod-subtle);
-  color: var(--background-mod-strong);
+  color: var(--background-mod-normal);
 }
 
 .editor:hover .placeholder {
+  outline: 1px solid var(--border-muted);
   background-color: var(--background-mod-normal);
 }
 
+/* Its border takes the space around it out of the icon's edge. */
 .pencil {
   position: absolute;
-  top: 0;
-  inset-inline-end: 0;
+  top: -4px;
+  inset-inline-end: -4px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: var(--pencil-size);
   height: var(--pencil-size);
-  border-radius: var(--radius-round);
-  background-color: var(--background-mod-normal);
+  border: 4px solid var(--modal-background);
+  border-radius: 50%;
+  background-color: var(--background-mod-subtle);
   color: var(--interactive-text-default);
+}
+
+:global(.theme-light) .pencil {
+  background-color: var(--background-mod-normal);
 }
 
 .editor:hover .pencil {

@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Generează un link nou",
+  "INVITE_EDIT_LINK": "Editează link-ul de invitație.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Nu s-a găsit niciun rezultat",
+  "INVITE_SEARCH_FOR_FRIENDS": "Caută prieteni",
+  "NO_INVITES_CAPTION": "Încă nicio invitație!",
+  "TOO_MANY_INVITES_ERROR": "Numărul maxim de invitații pe server a fost generat. $[Vezi invitațiile pentru acest server.](inviteListHook) $[Află mai multe](inviteHelpHook) despre cum funcționează invitațiile pe server în Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Numărul maxim de invitații pe server a fost generat. Administratorii pot gestiona lista de invitații."
+}

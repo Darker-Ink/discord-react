@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Vygenerovat nový odkaz",
+  "INVITE_EDIT_LINK": "Upravit zvací odkaz.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Žádné výsledky",
+  "INVITE_SEARCH_FOR_FRIENDS": "Hledat přátele",
+  "NO_INVITES_CAPTION": "Zatím žádné pozvánky!",
+  "TOO_MANY_INVITES_ERROR": "Byl vygenerován maximální počet pozvánek na server. $[Podívej se na pozvánky na tento server.](inviteListHook) $[Zjisti více](inviteHelpHook) o tom, jak pozvánky na servery na Discordu fungují!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Byl vygenerován maximální počet pozvánek na server. Správci mohou se seznamem pozvánek pracovat."
+}

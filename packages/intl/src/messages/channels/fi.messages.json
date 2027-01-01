@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Käyttäjät voivat seurata tätä kanavaa omilla palvelimillaan. Tämän kanavan julkaisusi näkyvät näillä palvelimilla. [Lisätietoja.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Oletusreaktion tallennus ei onnistunut",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Käyttöoikeuksien muutosta ei voitu tallentaa.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "palauta tunnisteen emoji ja nimi",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Jos luot tiedotekanavan, palvelinprofiilisi näkyy myös muille kuin palvelimesi jäsenille. Voit määrittää profiilin yksityisyyden tason valitsemalla Palvelinasetukset > Profiili.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Tämän yksityisen luokan luomiseen tarvitaan **Näytä kanavat**- ja **Yhdistä**‑käyttöoikeudet.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Tämän yksityisen kanavan luomiseen tarvitaan **Näytä kanavat** ‑käyttöoikeudet.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Tämän yksityisen kanavan luomiseen tarvitaan **Näytä kanavat**- ja **Yhdistä**‑käyttöoikeudet."
+}

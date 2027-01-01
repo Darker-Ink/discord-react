@@ -1,0 +1,49 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  height: 48px;
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.active {
+  background-color: hsl(var(--primary-500-hsl) / 0.3);
+  color: var(--text-strong);
+}
+
+:global(.theme-light) .active {
+  background-color: hsl(var(--primary-200-hsl) / 0.3);
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+.disabled .avatar {
+  opacity: 0.5;
+}
+
+.disabled .name {
+  color: var(--text-muted);
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.names {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.subtext {
+  display: flex;
+  align-items: center;
+}

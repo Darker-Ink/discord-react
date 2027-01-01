@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ManagedInvite } from '@discord-react/core';
-import { errorMessage } from '@/features/modals';
 import { createInvite } from '@/features/invites/lib/actions';
 import { DEFAULT_MAX_AGE, NEVER_EXPIRES, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 import type { InviteTarget } from '@/features/invites/lib/inviteText';
@@ -23,7 +22,7 @@ interface InviteLinkOptions {
 /** Makes an invite when the modal opens, and a new one when its settings change. */
 export const useInviteLink = ({ channelId, target, invite, canCreate, defaultsToForever }: InviteLinkOptions) => {
   const [code, setCode] = useState(invite?.code);
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<unknown>();
 
   const [settings, setSettings] = useState<InviteSettings>({
     maxAge: invite?.max_age ?? (defaultsToForever ? NEVER_EXPIRES : DEFAULT_MAX_AGE),
@@ -36,7 +35,7 @@ export const useInviteLink = ({ channelId, target, invite, canCreate, defaultsTo
   const latestRequest = useRef(0);
 
   const create = useCallback(
-    async (next: InviteSettings, currentCode?: string) => {
+    async (next: InviteSettings, currentCode?: string | null) => {
       if (!canCreate || !channelId) {
         return;
       }
@@ -48,12 +47,12 @@ export const useInviteLink = ({ channelId, target, invite, canCreate, defaultsTo
         const created = await createInvite({ channelId, settings: next, target, code: currentCode });
 
         // An older answer would bring back settings that were changed since.
-        if (created && requestId === latestRequest.current) {
+        if (requestId === latestRequest.current) {
           setCode(created.code);
         }
       } catch (caught) {
         if (requestId === latestRequest.current) {
-          setError(errorMessage(caught));
+          setError(caught);
         }
       }
     },
@@ -65,7 +64,7 @@ export const useInviteLink = ({ channelId, target, invite, canCreate, defaultsTo
   useEffect(() => {
     if (!hasStarted.current) {
       hasStarted.current = true;
-      void create(settings, code);
+      void create(settings, code ?? null);
     }
   }, [create, settings, code]);
 

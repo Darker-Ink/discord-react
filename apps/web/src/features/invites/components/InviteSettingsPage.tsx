@@ -1,15 +1,17 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { APIRole } from 'discord-api-types/v10';
 import {
   DEFAULT_ROLE_COLOR_STRING,
-  RoleCircle,
+  Modal,
+  RoleDot,
   SearchableSelect,
   Stack,
   Switch,
   getRoleColorString,
+  getRoleColorStrings,
   type ModalRenderProps,
 } from 'discord-mana';
-import { FormModal } from '@/features/modals';
 import { MAX_AGE_OPTIONS, MAX_USES_OPTIONS, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 
 export type AssignableRole = Pick<APIRole, 'id' | 'name' | 'color' | 'colors'>;
@@ -38,13 +40,19 @@ export const InviteSettingsPage = ({
 
   const update = (changes: Partial<InviteSettings>) => setDraft((current) => ({ ...current, ...changes }));
 
+  const generate = () => {
+    onGenerate(draft);
+    onBack();
+  };
+
   return (
-    <FormModal
+    <Modal
       {...props}
-      onClose={onBack}
       title="Server invite link settings"
-      submitText="Generate a New Link"
-      onSubmit={() => onGenerate(draft)}
+      actions={[
+        { text: 'Cancel', variant: 'secondary', onClick: onBack },
+        { text: intl.string(t.GENERATE_A_NEW_LINK), variant: 'primary', onClick: generate },
+      ]}
     >
       <Stack gap={20}>
         <SearchableSelect
@@ -74,7 +82,15 @@ export const InviteSettingsPage = ({
               id: role.id,
               value: role.id,
               label: role.name,
-              leading: <RoleCircle color={getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING} />,
+
+              leading: (
+                <RoleDot
+                  color={getRoleColorString(role) ?? DEFAULT_ROLE_COLOR_STRING}
+                  colors={getRoleColorStrings(role)}
+                  background={false}
+                  tooltip={false}
+                />
+              ),
             }))}
             value={draft.roleIds}
             onSelectionChange={(roleIds: unknown[]) => update({ roleIds: roleIds as string[] })}
@@ -91,6 +107,6 @@ export const InviteSettingsPage = ({
           />
         )}
       </Stack>
-    </FormModal>
+    </Modal>
   );
 };

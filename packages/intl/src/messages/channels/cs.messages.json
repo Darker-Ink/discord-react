@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Uživatelé mohou sledovat tento kanál na svých vlastních serverech. Příspěvky, které „Publikuješ“ z tohoto kanálu, se zobrazí na těchto serverech. [Zjistit více.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Výchozí reakci se nepodařilo uložit",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Změnu oprávnění se nepodařilo uložit.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "obnovit smajlíka a název tagu",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Po vytvoření kanálu oznámení bude tvůj profil serveru viditelný pro ostatní mimo členy tvého serveru. Ochranu osobních údajů profilu můžeš zkontrolovat v sekci Nastavení serveru > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Pro vytvoření této soukromé kategorie potřebuješ oprávnění k **zobrazení kanálů** a **připojení**.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Pro vytvoření tohoto soukromého kanálu potřebuješ oprávnění k **zobrazení kanálů**.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Pro vytvoření tohoto soukromého kanálu potřebuješ oprávnění k **zobrazení kanálů** a **připojení**."
+}

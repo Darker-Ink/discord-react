@@ -131,7 +131,6 @@ export const NewMemberTaskModal = ({
       <Section title="What should the new member do?">
         <TextInput
           aria-label="What should the new member do?"
-          autoFocus
           placeholder="Ex: Post a photo of your pet"
           maxLength={MAX_TASK_LENGTH}
           value={title}

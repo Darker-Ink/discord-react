@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Wygeneruj nowy link",
+  "INVITE_EDIT_LINK": "Edytuj link z zaproszeniem.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Brak wyników",
+  "INVITE_SEARCH_FOR_FRIENDS": "Szukaj znajomych",
+  "NO_INVITES_CAPTION": "Brak zaproszeń!",
+  "TOO_MANY_INVITES_ERROR": "Wygenerowano maksymalną liczbę zaproszeń do serwera. $[Wyświetl zaproszenia na ten serwer.](inviteListHook) $[Dowiedz się więcej](inviteHelpHook) o tym, jak działają zaproszenia do serwera na Discordzie!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Wygenerowano maksymalną liczbę zaproszeń do serwera. Administratorowie mogą zarządzać listą zaproszeń."
+}

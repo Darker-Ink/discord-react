@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "ผู้ใช้สามารถติดตามช่องนี้ในเซิร์ฟเวอร์ของตนเองได้ โพสต์ที่คุณ \"เผยแพร่\" จากช่องนี้จะปรากฏในเซิร์ฟเวอร์เหล่านั้น [เรียนรู้เพิ่มเติม]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "ไม่สามารถบันทึกการตอบสนองเริ่มต้น",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "บันทึกการเปลี่ยนแปลงการอนุญาตไม่สำเร็จ",
+  "FORUM_TAG_EDIT_RESET_LABEL": "รีเซ็ตอีโมจิและชื่อของแท็ก",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "เมื่อสร้างช่องประกาศ ผู้อื่นที่ไม่ใช่สมาชิกเซิร์ฟเวอร์ของคุณจะมองเห็นโปรไฟล์เซิร์ฟเวอร์ของคุณ คุณสามารถควบคุมความเป็นส่วนตัวของโปรไฟล์ได้ในการตั้งค่าเซิร์ฟเวอร์ > โปรไฟล์",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "ต้องมีสิทธิ์อนุญาต **ดูช่อง** และ **เชื่อมต่อ** เพื่อสร้างหมวดหมู่ส่วนตัวนี้",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "ต้องมีสิทธิ์อนุญาต **ดูช่อง** เพื่อสร้างช่องส่วนตัวนี้",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "ต้องมีสิทธิ์อนุญาต **ดูช่อง** และ **เชื่อมต่อ** เพื่อสร้างช่องส่วนตัวนี้"
+}

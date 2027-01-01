@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "ユーザーはこのチャンネルを自分のサーバーでフォローできます。あなたがこのチャンネルから「公開」する投稿が、それらのサーバーに表示されるようになります。[詳細はこちら。]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "デフォルトのリアクションを保存できませんでした",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "権限変更の保存に失敗しました。",
+  "FORUM_TAG_EDIT_RESET_LABEL": "タグの絵文字と名前をリセット",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "アナウンスチャンネルを作成することで、サーバープロフィールがサーバーメンバー以外のユーザーに表示されます。「サーバー設定」>「プロフィール」でプロフィールのプライバシーを管理できます。",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "このプライベートカテゴリを作成するには、**チャンネルの閲覧**および**接続**権限が必要です。",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "このプライベートチャンネルを作成するには、**チャンネルの閲覧**権限が必要です。",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "このプライベートチャンネルを作成するには、**チャンネルの閲覧**および**接続**権限が必要です。"
+}

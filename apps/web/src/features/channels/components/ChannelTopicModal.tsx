@@ -41,7 +41,7 @@ export const ChannelTopicModal = ({
 
     {linkedApplication && (
       <div className={styles.link}>
-        <RefreshIcon className={styles.linkIcon} size="xs" color="currentColor" />
+        <RefreshIcon className={styles.linkIcon} size="xs" />
 
         <Text variant="body-sm/normal">
           This channel is linked to <strong>{linkedApplication.name}</strong>

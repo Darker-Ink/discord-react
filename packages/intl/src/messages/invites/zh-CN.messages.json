@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "生成新的链接",
+  "INVITE_EDIT_LINK": "编辑邀请链接。",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "未找到结果",
+  "INVITE_SEARCH_FOR_FRIENDS": "搜索好友",
+  "NO_INVITES_CAPTION": "目前还没有邀请！",
+  "TOO_MANY_INVITES_ERROR": "已生成最大服务器邀请数。$[查看此服务器的邀请。](inviteListHook)$[了解更多](inviteHelpHook)关于服务器邀请如何在 Discord 上运作的信息！",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "已生成最大服务器邀请数。管理员可以管理邀请列表。"
+}

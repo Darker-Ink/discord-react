@@ -24,7 +24,15 @@
 .activity {
   display: flex;
   align-items: center;
+}
+
+.names {
   gap: var(--space-8);
+}
+
+.activity {
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .parent {
@@ -33,19 +41,21 @@
 
 .avatar {
   flex-shrink: 0;
+  margin-inline-end: var(--space-8);
 }
 
 .author {
   flex-shrink: 0;
+  overflow: hidden;
   max-width: 150px;
+  font-weight: 600;
+  text-overflow: ellipsis;
 }
 
 .message {
+  overflow: hidden;
   min-width: 0;
-}
-
-.time {
-  flex-shrink: 0;
+  text-overflow: ellipsis;
 }
 
 .members {

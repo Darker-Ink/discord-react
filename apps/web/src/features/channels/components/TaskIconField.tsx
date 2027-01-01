@@ -100,7 +100,7 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
         renderPopout={({ closePopout }) => renderMenu(() => closePopout())}
       >
         {(trigger) => (
-          <div className={hasIcon ? styles.icon : undefined}>
+          <div className={hasIcon ? styles.icon : undefined} onClick={hasIcon ? trigger.onClick : undefined}>
             {icon && <img className={styles.image} src={icon} alt="" />}
 
             {emoji && (
@@ -117,6 +117,11 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
               <IconButton
                 {...trigger}
                 buttonRef={buttonRef}
+                // The icon around it opens the menu too.
+                onClick={(event) => {
+                  event.stopPropagation();
+                  trigger.onClick?.(event);
+                }}
                 type="button"
                 aria-label={hasIcon ? 'Edit' : 'Select'}
                 aria-describedby={titleId}

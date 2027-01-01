@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Gli utenti possono seguire questo canale nei loro server. I post che pubblichi in questo canale appariranno direttamente nei loro server. [Scopri di più.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Salvataggio della reazione predefinita non riuscito",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Salvataggio del cambio di permesso non riuscito.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "ripristina emoji e nome del tag",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Creando un canale delle notizie, il profilo del tuo server risulterà visibile ad altri utenti di Discord, e non solo ai membri. Puoi gestire la privacy del profilo andando su Impostazioni del server > Profilo.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Sono necessari i permessi **Visualizza canali** e **Collega** per creare questa categoria privata.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "È necessario il permesso **Visualizza canali** per creare questo canale privato.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Sono necessari i permessi **Visualizza canali** e **Collega** per creare questo canale privato."
+}

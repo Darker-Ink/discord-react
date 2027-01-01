@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "사용자는 자신의 서버에서 이 채널을 팔로우할 수 있어요. 이 채널에서 \"발행\"한 포스트는 해당 서버에 나타날 거예요. [자세히 알아보기.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "기본 반응 저장에 실패했어요",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "권한 변경 저장에 실패했어요.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "태그 이모지와 이름 초기화",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "공지 채널을 만들면 서버 프로필이 서버 멤버 외부의 다른 사람들에게도 보이게 돼요. 서버 설정 > 프로필에서 프로필 개인정보를 관리할 수 있어요.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "이 비공개 카테고리를 만들려면 **채널 보기** 권한과 **접속** 권한이 있어야 해요.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "이 비공개 채널을 만들려면 **채널 보기** 권한이 필요해요.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "이 비공개 채널을 만들려면 **채널 보기** 권한과 **접속** 권한이 있어야 해요."
+}

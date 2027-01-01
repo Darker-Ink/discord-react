@@ -1,0 +1,7 @@
+.description {
+  margin-bottom: var(--space-8);
+}
+
+.hint {
+  margin: var(--space-4) 0;
+}

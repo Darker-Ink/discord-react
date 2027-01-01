@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "新しいリンクを生成",
+  "INVITE_EDIT_LINK": "招待リンクを編集する",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "一致した結果はありませんでした",
+  "INVITE_SEARCH_FOR_FRIENDS": "友達を検索",
+  "NO_INVITES_CAPTION": "招待はまだありません！",
+  "TOO_MANY_INVITES_ERROR": "最大サーバー招待数が生成されました。$[このサーバーの招待を表示しましょう。](inviteListHook)Discordでのサーバー招待の動作に関して$[詳細を](inviteHelpHook)確認しましょう！",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "最大サーバー招待数が生成されました。管理者は招待のリストを管理できます。"
+}

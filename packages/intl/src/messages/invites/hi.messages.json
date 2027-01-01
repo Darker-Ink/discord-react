@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "नया लिंक जेनरेट करें",
+  "INVITE_EDIT_LINK": "इनवाइट लिंक को एडिट करें.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "कोई रिज़ल्ट नहीं मिले",
+  "INVITE_SEARCH_FOR_FRIENDS": "फ्रेंड्स के लिए सर्च करें",
+  "NO_INVITES_CAPTION": "अभी कोई इनवाइट नहीं!",
+  "TOO_MANY_INVITES_ERROR": "सर्वर इनवाइट करने की अधिकतम संख्या पूरी कर ली गई है. $[इस सर्वर के लिए इनवाइट देखें. Discord पर सर्वर इनवाइट कैसे काम करते हैं इसके बारे में](inviteListHook) $[और ज़्यादा जानें](inviteHelpHook)!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "सर्वर इनवाइट करने की अधिकतम संख्या पूरी कर ली गई है. एडमिन इनविटेशन की लिस्ट को मैनेज कर सकते हैं."
+}

@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Korisnici mogu pratiti ovaj kanal na svojim serverima. Postovi koje „objaviš” na ovom kanalu pojavit će se na tim serverima. [Doznaj više.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Spremanje zadane reakcije nije uspjelo",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Spremanje izmjene dozvole nije uspjelo.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "resetiraj emoji taga i naziv",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Izradiš li kanal za najave, profil tvojeg servera bit će vidljiv i drugima, a ne samo članovima tvojeg servera. Privatnošću profila možeš upravljati u izborniku Postavke servera > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Dopuštenja **Prikaz kategorija** i **Povezivanje** obavezna su za stvaranje ove privatne kategorije.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Dopuštenje **Prikaz kanala** obavezno je za ovaj privatni kanal.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Dopuštenja **Prikaz kanala** i **Povezivanje** obavezna su za stvaranje ovog privatnog kanala."
+}

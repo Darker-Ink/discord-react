@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Opret et nyt link",
+  "INVITE_EDIT_LINK": "Rediger invitationslink.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Ingen resultater fundet",
+  "INVITE_SEARCH_FOR_FRIENDS": "Søg efter venner",
+  "NO_INVITES_CAPTION": "Endnu ingen invitationer!",
+  "TOO_MANY_INVITES_ERROR": "Det maksimale antal serverinvitationer er blevet genereret. $[Se invitationer til denne server.](inviteListHook) $[Få mere at vide](inviteHelpHook) om, hvordan serverinvitationer virker på Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Det maksimale antal serverinvitationer er blevet genereret. Administratorer kan forvalte listen med invitationer."
+}

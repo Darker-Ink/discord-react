@@ -1,4 +1,5 @@
 import { ChannelType, GuildFeature, OverwriteType, PermissionFlagsBits } from 'discord-api-types/v10';
+import { getDefaultAvatarURL } from 'discord-mana';
 import {
   sampleChannels,
   sampleGuild,
@@ -17,12 +18,16 @@ const save = (value?: unknown) => console.info('Saved', value);
 const guild = { ...sampleGuild, features: [GuildFeature.Community, GuildFeature.News] };
 const people = Object.values(sampleUsers);
 
+const [admin, ...otherRoles] = sampleRoles;
+const roles = [{ ...admin, permissions: String(PermissionFlagsBits.Administrator) }, ...otherRoles];
+
 const createOptions = {
   guild,
   category,
   member: { id: sampleUsers.me.id, roles: [], permissions: '0' },
-  roles: sampleRoles,
+  roles,
   members: people,
+  makesProfilePublic: true,
 };
 
 const staffChannel = {
@@ -53,6 +58,8 @@ const task = {
   icon: null,
 };
 
+const topic = 'Anything goes, but **be kind**. Soup recipes: https://example.com/soup';
+
 const threads = [
   {
     thread: { ...general, id: '1588255417958400000', type: ChannelType.PublicThread, name: 'Soup recipes' },
@@ -75,9 +82,9 @@ const newMemberTask = {
 };
 
 const createPicture = async () => {
-  const response = await fetch(sampleUsers.nelly.avatar_url);
+  const response = await fetch(getDefaultAvatarURL(sampleUsers.nelly, 128));
 
-  return new File([await response.blob()], 'soup.svg', { type: 'image/svg+xml' });
+  return new File([await response.blob()], 'soup.png', { type: 'image/png' });
 };
 
 export const samples: ModalSamples = {
@@ -97,7 +104,6 @@ export const samples: ModalSamples = {
       return channelModals.createChannel.open({
         ...createOptions,
         initialType: ChannelType.GuildAnnouncement,
-        makesProfilePublic: true,
       });
     },
 
@@ -143,9 +149,11 @@ export const samples: ModalSamples = {
 
     'Cannot delete channel': () => channelModals.cannotDeleteChannel.open({ blocker: 'updates', onOpenSettings: save }),
 
-    'Channel topic': () => {
+    'Channel topic': () => channelModals.topic.open({ channel: { ...general, topic } }),
+
+    'Channel topic of a linked channel': () => {
       return channelModals.topic.open({
-        channel: { ...general, topic: 'Anything goes, but **be kind**. Soup recipes: https://example.com/soup' },
+        channel: { ...general, topic },
         linkedApplication: { name: 'Soup Simulator' },
       });
     },
@@ -190,7 +198,7 @@ export const samples: ModalSamples = {
       return channelModals.postPermissions.open({
         guildId: guild.id,
         channel: help,
-        roles: [...sampleRoles, everyoneRole],
+        roles: [...roles, everyoneRole],
       });
     },
 

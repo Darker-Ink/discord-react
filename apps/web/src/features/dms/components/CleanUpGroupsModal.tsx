@@ -1,9 +1,19 @@
-import { useMemo, useState } from 'react';
-import { Modal, TextButton, showToast, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { useId, useMemo, useState } from 'react';
+import {
+  AccessibilityAnnouncer,
+  ListNavigatorProvider,
+  Modal,
+  TextButton,
+  getListContainerProps,
+  showToast,
+  type ModalRenderProps,
+} from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { getLastActivity, type GroupSummary } from '@/features/dms/lib/groups';
+import { describeLeaveError } from '@/features/dms/lib/describeLeaveError';
+import { getGroupName, getLastActivity, type GroupSummary } from '@/features/dms/lib/groups';
 import { useSubmit } from '@/features/modals';
-import { pluralize } from '@/shared/lib/pluralize';
+import { useScrollerListNavigator } from '@/shared/hooks/useScrollerListNavigator';
 import { CleanUpGroupRow } from './CleanUpGroupRow';
 import styles from './CleanUpGroupsModal.module.css';
 import { NoGroupsToCleanUp } from './NoGroupsToCleanUp';
@@ -16,12 +26,12 @@ const LIMIT = 1000;
 
 const ROW_HEIGHT = 48;
 const LIST_HEIGHT = 480;
+const PADDING_BOTTOM = 16;
 
-const TEXTS = {
-  title: 'Clean Up Inactive Group DMs',
-  subtitle:
-    'Leave up to 1,000 Group DMs at once without notifying anyone. Only Group DMs inactive for ~6 months are shown.',
-};
+const getTexts = () => ({
+  title: intl.string(t.CLEAN_UP_INACTIVE_GDMS_TITLE),
+  subtitle: intl.string(t.CLEAN_UP_INACTIVE_GDMS_SUBTITLE),
+});
 
 const getInactiveGroups = (groups: GroupSummary[]) => {
   const cutoff = Date.now() - INACTIVE_AFTER;
@@ -50,14 +60,28 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
     [oldestFirst, sortOrder],
   );
 
-  const { submit, isPending, error } = useSubmit(async () => {
+  const { navigator, setList } = useScrollerListNavigator(useId());
+
+  const leave = async () => {
     await client.privateChannels.leaveGroups([...selectedIds]);
-    showToast({ text: `Left ${pluralize(selectedIds.size, 'Group DM')}`, variant: 'success' });
-  }, onClose);
+
+    showToast({
+      text: intl.formatToPlainString(t.CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST, { count: selectedIds.size }),
+      variant: 'success',
+    });
+  };
+
+  const { submit, isPending } = useSubmit(leave, onClose, (error) =>
+    showToast({ text: describeLeaveError(error), variant: 'critical' }),
+  );
 
   if (sorted.length === 0) {
     return (
-      <Modal {...modalProps} {...TEXTS} actions={[{ text: 'Cancel', variant: 'secondary', onClick: onClose }]}>
+      <Modal
+        {...modalProps}
+        {...getTexts()}
+        actions={[{ text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose }]}
+      >
         <NoGroupsToCleanUp />
       </Modal>
     );
@@ -66,73 +90,97 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
   const isFull = selectedIds.size >= LIMIT;
   const isEverythingSelected = selectedIds.size >= Math.min(sorted.length, LIMIT);
 
-  const toggle = (id: string) => {
+  const toggle = (group: GroupSummary) => {
     const next = new Set(selectedIds);
 
-    if (!next.delete(id) && !isFull) {
-      next.add(id);
+    if (!next.delete(group.id)) {
+      next.add(group.id);
     }
 
     setSelectedIds(next);
+
+    AccessibilityAnnouncer.announce(
+      intl.formatToPlainString(
+        next.has(group.id) ? t.CLEAN_UP_INACTIVE_GDMS_A11Y_SELECTED : t.CLEAN_UP_INACTIVE_GDMS_A11Y_UNSELECTED,
+        { name: getGroupName(group), count: next.size },
+      ),
+      'polite',
+    );
   };
 
   const toggleAll = () => {
-    setSelectedIds(new Set(isEverythingSelected ? [] : sorted.slice(0, LIMIT).map(({ id }) => id)));
+    const next = isEverythingSelected ? [] : sorted.slice(0, LIMIT).map(({ id }) => id);
+
+    setSelectedIds(new Set(next));
+
+    AccessibilityAnnouncer.announce(
+      next.length === 0
+        ? intl.string(t.CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION)
+        : intl.formatToPlainString(t.CLEAN_UP_INACTIVE_GDMS_A11Y_SELECTED_ALL, { count: next.length }),
+      'polite',
+    );
   };
 
-  const selectAllText = sorted.length > LIMIT ? `Select ${LIMIT.toLocaleString()}` : 'Select All';
+  const selectAllText =
+    sorted.length > LIMIT
+      ? intl.formatToPlainString(t.CLEAN_UP_INACTIVE_GDMS_SELECT_LIMIT, { count: LIMIT })
+      : intl.string(t.CLEAN_UP_INACTIVE_GDMS_SELECT_ALL);
 
   return (
-    <Modal
-      {...modalProps}
-      {...TEXTS}
-      notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
-      input={
-        <div className={styles.controls}>
-          <SortButton order={sortOrder} onChange={setSortOrder} />
+    <ListNavigatorProvider navigator={navigator}>
+      <Modal
+        {...modalProps}
+        {...getTexts()}
+        input={
+          <div className={styles.controls}>
+            <SortButton order={sortOrder} onChange={setSortOrder} />
 
-          <TextButton
-            variant="primary"
-            textVariant="body-sm/medium"
-            text={isEverythingSelected ? 'Unselect All' : selectAllText}
-            onClick={toggleAll}
-          />
-        </div>
-      }
-      listProps={{
-        sections: [sorted.length],
-        sectionHeight: 0,
-        rowHeight: ROW_HEIGHT,
-        style: { height: LIST_HEIGHT },
-        innerRole: 'group',
-
-        renderRow: ({ row }) => {
-          const group = sorted[row];
-          const isSelected = selectedIds.has(group.id);
-
-          return (
-            <CleanUpGroupRow
-              key={group.id}
-              group={group}
-              isSelected={isSelected}
-              isDisabled={isFull && !isSelected}
-              onToggle={() => toggle(group.id)}
+            <TextButton
+              variant="primary"
+              textVariant="body-sm/medium"
+              text={isEverythingSelected ? intl.string(t.CLEAN_UP_INACTIVE_GDMS_UNSELECT_ALL) : selectAllText}
+              onClick={toggleAll}
             />
-          );
-        },
-      }}
-      actions={[
-        {
-          text:
-            selectedIds.size === 0
-              ? 'Leave Group DMs Silently'
-              : `Leave ${pluralize(selectedIds.size, 'Group DM')} Silently`,
-          variant: 'critical-primary',
-          disabled: selectedIds.size === 0,
-          loading: isPending,
-          onClick: () => void submit(),
-        },
-      ]}
-    />
+          </div>
+        }
+        listProps={{
+          ...getListContainerProps(navigator),
+          ref: setList,
+          sections: [sorted.length],
+          sectionHeight: 0,
+          rowHeight: ROW_HEIGHT,
+          paddingBottom: PADDING_BOTTOM,
+          style: { height: LIST_HEIGHT },
+          innerRole: 'group',
+
+          renderRow: ({ row }) => {
+            const group = sorted[row];
+            const isSelected = selectedIds.has(group.id);
+
+            return (
+              <CleanUpGroupRow
+                key={group.id}
+                group={group}
+                isSelected={isSelected}
+                isDisabled={isFull && !isSelected}
+                onToggle={() => toggle(group)}
+              />
+            );
+          },
+        }}
+        actions={[
+          {
+            text:
+              selectedIds.size === 0
+                ? intl.string(t.CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY)
+                : intl.formatToPlainString(t.CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA, { count: selectedIds.size }),
+            variant: 'critical-primary',
+            disabled: selectedIds.size === 0,
+            loading: isPending,
+            onClick: () => void submit(),
+          },
+        ]}
+      />
+    </ListNavigatorProvider>
   );
 };

@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Les utilisateurs peuvent suivre ce salon sur leurs propres serveurs. Les posts que tu « publies » dans ce salon apparaîtront sur ces serveurs. [En savoir plus.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Échec de la sauvegarde de la réaction par défaut",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Échec de la sauvegarde du changement de permission.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "réinitialiser l'émoji du tag et son nom",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "En créant un salon des annonces, ton profil de serveur sera visible pour les autres personnes qui ne sont pas membres de ton serveur. Tu peux contrôler les paramètres de confidentialité du profil dans Paramètres du serveur > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Permissions de **voir les salons** et de **connexion** requises pour créer cette catégorie privée.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Permission de **voir les salons** requise pour créer ce salon privé.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Permissions de **voir les salons** et de **connexion** requises pour créer ce salon privé."
+}

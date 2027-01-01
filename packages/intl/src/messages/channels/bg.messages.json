@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Потребителите могат да следват този канал в своите сървъри. Публикациите, които публикуваш от този канал, ще се появяват в тези сървъри. [Научи повече.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Неуспешно запазване на реакция по подразбиране",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Неуспешно запазване на промяна в разрешенията.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "нулиране на емоджи на тага и името",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Създавайки канал за обяви, профилът на сървъра ти ще бъде видим за други извън неговите членове. Можеш да управляваш поверителността на профила от „Настройки на сървъра > Профил“.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "За да създадеш тази частна категория, са нужни разрешения за **преглед на канали** и за **свързване**.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "За да създадеш този частен канал, ти е нужно разрешение за **преглед на канали**.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "За да създадеш този частен канал, са нужни разрешения за **преглед на канали** и за **свързване**."
+}

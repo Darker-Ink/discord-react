@@ -1,10 +1,11 @@
 import { defineModal } from '@/features/modals';
 import { confirmNewGroup } from './lib/confirmNewGroup';
+import { editGroup } from './lib/editGroup';
 
 export const dmModals = {
   confirmNewGroup,
+  editGroup,
   addToGroup: defineModal(() => import('./components/AddToGroupModal').then((module) => module.AddToGroupModal)),
-  editGroup: defineModal(() => import('./components/EditGroupModal').then((module) => module.EditGroupModal)),
   leaveGroup: defineModal(() => import('./components/LeaveGroupModal').then((module) => module.LeaveGroupModal)),
 
   cleanUpGroups: defineModal(() =>

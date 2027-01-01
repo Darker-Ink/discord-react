@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useMemo, useState } from 'react';
 import {
   DEFAULT_ROLE_COLOR_STRING,
@@ -8,7 +9,7 @@ import {
   getRoleColorString,
   type ModalRenderProps,
 } from 'discord-mana';
-import { FormModal, UserError } from '@/features/modals';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import {
   canEveryonePost,
@@ -16,6 +17,7 @@ import {
   savePostPermissions,
   type PostingRole,
 } from '@/features/channels/lib/postPermissions';
+import { SaveErrorText } from './SaveErrorText';
 
 interface PostPermissionsModalProps extends ModalRenderProps {
   guildId: string;
@@ -33,21 +35,18 @@ export const PostPermissionsModal = ({ guildId, channel, roles, ...props }: Post
   const [roleIds, setRoleIds] = useState(() => getPostingRoleIds(channel, otherRoles, everyone));
   const [isEveryoneAllowed, setEveryoneAllowed] = useState(() => canEveryonePost(channel, everyone));
 
-  const save = async () => {
-    try {
-      await savePostPermissions({ guildId, channel, roles: otherRoles, roleIds, isEveryoneAllowed });
-    } catch {
-      throw new UserError('Failed to save permission change.');
-    }
-  };
+  const { submit, isPending, error } = useSubmit(
+    () => savePostPermissions({ guildId, channel, roles: otherRoles, roleIds, isEveryoneAllowed }),
+    props.onClose,
+  );
 
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={{ submit, isPending, error: undefined }}
       title="Who can create a post?"
       submitText="Save"
       canSubmit={roleIds.length > 0 || isEveryoneAllowed}
-      onSubmit={save}
     >
       <Stack gap={16}>
         <SearchableSelect
@@ -74,7 +73,9 @@ export const PostPermissionsModal = ({ guildId, channel, roles, ...props }: Post
           checked={isEveryoneAllowed}
           onChange={setEveryoneAllowed}
         />
+
+        {error && <SaveErrorText>{intl.string(t.FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR)}</SaveErrorText>}
       </Stack>
-    </FormModal>
+    </FormModalFrame>
   );
 };

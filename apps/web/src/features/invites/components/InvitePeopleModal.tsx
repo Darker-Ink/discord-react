@@ -38,6 +38,9 @@ interface InvitePeopleModalProps extends ModalRenderProps {
   /** The last invite made for the channel. */
   invite?: KnownInvite;
 
+  /** Opens the list of invites in the server's settings. */
+  onViewInvites?: () => void;
+
   /** Opens the settings of the link first. */
   startsWithSettings?: boolean;
 }
@@ -51,6 +54,7 @@ export const InvitePeopleModal = ({
   assignableRoles = [],
   target,
   invite,
+  onViewInvites,
   startsWithSettings = false,
   ...modalProps
 }: InvitePeopleModalProps) => {
@@ -59,6 +63,7 @@ export const InvitePeopleModal = ({
   const can = (permission: bigint) => (BigInt(member.permissions) & permission) !== 0n;
   const isOwner = member.id === guild.owner_id;
   const canCreate = isOwner || can(PermissionFlagsBits.CreateInstantInvite) || can(PermissionFlagsBits.Administrator);
+  const canManage = isOwner || can(PermissionFlagsBits.ManageGuild) || can(PermissionFlagsBits.Administrator);
   const canKick = isOwner || can(PermissionFlagsBits.KickMembers) || can(PermissionFlagsBits.Administrator);
 
   // The API types don't have MEMBER_VERIFICATION_MANUAL_APPROVAL.
@@ -97,16 +102,23 @@ export const InvitePeopleModal = ({
     );
   }
 
+  const viewInvites = () => {
+    modalProps.onClose();
+    onViewInvites?.();
+  };
+
   const pageProps = { ...modalProps, guild, channel, title: text.title };
 
   const linkField = (
     <InviteLinkField
       label={hasSuggestions ? text.linkLabel : undefined}
       url={url}
+      autoFocus={hasSuggestions}
       settings={settings}
       isVanityUrl={Boolean(vanityCode)}
       canSkipApplication={canCreate && canKick && hasApplications}
       error={error}
+      onViewInvites={canManage ? viewInvites : undefined}
       onChange={changeSettings}
       onEdit={hasSuggestions && canCreate ? () => setEditing(true) : undefined}
     />
@@ -119,7 +131,7 @@ export const InvitePeopleModal = ({
       canSend={Boolean(url)}
       sentIds={sentIds}
       onSend={send}
-      isLoading={!url && canCreate && !error}
+      isLoading={!url && canCreate && error === undefined}
       isPrivate={channel !== undefined && isPrivateChannel(channel)}
       linkField={linkField}
     />

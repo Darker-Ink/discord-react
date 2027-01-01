@@ -1,0 +1,12 @@
+.error {
+  margin-top: var(--space-8);
+}
+
+.error p {
+  margin: 0;
+}
+
+.link {
+  display: block;
+  margin: var(--space-8) 0;
+}

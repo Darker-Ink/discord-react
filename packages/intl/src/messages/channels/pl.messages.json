@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Użytkownicy mogą obserwować ten kanał na własnych serwerach. Posty, które „opublikujesz” z tego kanału, pojawią się na tych serwerach. [Dowiedz się więcej.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Nie udało się zapisać domyślnej reakcji",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Nie udało się zapisać zmiany uprawnień.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "resetuj emoji i nazwę taga",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Po stworzeniu kanału ogłoszeniowego Twój profil serwerowy będzie widoczny dla użytkowników niebędących członkami Twojego serwera. Możesz zarządzać prywatnością profilu w menu Ustawienia serwera > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Wymagane uprawnienia **Wyświetlanie kanałów** i **Łączenie**, aby utworzyć tę prywatną kategorię.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Wymagane uprawnienie **Wyświetlanie kanałów**, aby utworzyć ten kanał prywatny.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Wymagane uprawnienia **Wyświetlanie kanałów** i **Łączenie**, aby utworzyć ten kanał prywatny."
+}

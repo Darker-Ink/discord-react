@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { EmojiIntention, TextInput } from 'discord-mana';
 import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';
@@ -19,6 +19,8 @@ interface ChannelNameFieldProps {
   onChange: (name: string) => void;
   isPrivate?: boolean;
   helperText?: ReactNode;
+  error?: string;
+  autoFocus?: boolean;
 
   /** Leaves out the button that adds an emoji to the name. */
   hideEmojiButton?: boolean;
@@ -31,6 +33,8 @@ export const ChannelNameField = ({
   onChange,
   isPrivate,
   helperText,
+  error,
+  autoFocus = true,
   hideEmojiButton,
 }: ChannelNameFieldProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -43,6 +47,16 @@ export const ChannelNameField = ({
       caretRef.current = null;
     }
   }, [value]);
+
+  // Selected, so that the name of a duplicated channel is easy to replace.
+  const focusName = useEffectEvent(() => {
+    if (autoFocus) {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    }
+  });
+
+  useEffect(() => focusName(), []);
 
   /** `caret` is where the caret is in what was typed. It moves when characters before it are taken out. */
   const change = (typed: string, caret: number) => {
@@ -62,8 +76,8 @@ export const ChannelNameField = ({
     <TextInput
       label={isCategory ? 'Category Name' : 'Channel Name'}
       helperText={helperText}
+      error={error}
       placeholder={PLACEHOLDERS[type] ?? 'new-channel'}
-      autoFocus
       inputRef={inputRef}
       maxLength={MAX_CHANNEL_NAME_LENGTH}
       value={value}

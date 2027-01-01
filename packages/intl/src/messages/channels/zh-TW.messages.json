@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "使用者可以在自己的伺服器中追蹤此頻道。從此頻道「發佈」的貼文將會顯示在這些伺服器中。[瞭解更多。]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "無法儲存預設反應",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "無法儲存權限變更。",
+  "FORUM_TAG_EDIT_RESET_LABEL": "重設標籤的表情符號及名稱",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "建立公告頻道後，伺服器成員以外的人也能看見您的伺服器個人資料。您可以在「伺服器設定」>「個人資料」中控制個人資料隱私。",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "**檢視頻道** 並 **連接** 需要權限來建立此私人類別。",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "**檢視頻道** 需要權限來建立此私人頻道。",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "**檢視頻道** 並 **連接** 需要權限來建立此私人頻道。"
+}

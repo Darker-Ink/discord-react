@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Utilizatorii pot urmări acest canal pe propriile lor servere. Postările pe care le „Publici” din acest canal vor apărea pe acele servere. [Află mai multe.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Nu s-a salvat reacția implicită",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Nu s-a putut salva schimbarea permisiunii.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "resetează emojiul și numele tagului",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Când creezi un canal pentru anunțuri, profilul serverului tău devine vizibil și pentru utilizatorii care nu sunt membri ai serverului. Poți alege setările de confidențialitate pentru profil din Setările serverului > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Ai nevoie de permisiunile **Vizualizează canalele** și **Conectează-te** pentru a putea crea această categorie privată.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Ai nevoie de permisiunea **Vizualizează canalele** pentru a putea crea acest canal privat.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Ai nevoie de permisiunile **Vizualizează canalele** și **Conectează-te** pentru a putea crea acest canal privat."
+}

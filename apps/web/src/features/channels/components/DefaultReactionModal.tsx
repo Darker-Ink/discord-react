@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef, useState } from 'react';
 import type { APIGuildForumDefaultReactionEmoji } from 'discord-api-types/v10';
 import {
@@ -8,10 +9,11 @@ import {
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
-import { FormModal, UserError } from '@/features/modals';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import { client } from '@/shared/lib/client';
 import { ReactionPreview } from './ReactionPreview';
+import { SaveErrorText } from './SaveErrorText';
 import styles from './DefaultReactionModal.module.css';
 
 interface DefaultReactionModalProps extends ModalRenderProps {
@@ -31,22 +33,19 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
     setEmoji(id ? { emoji_id: id, emoji_name: null } : { emoji_id: null, emoji_name: name });
   };
 
-  const save = async () => {
-    try {
-      await client.channels.update(channel.id, { default_reaction_emoji: emoji });
-    } catch {
-      throw new UserError('Failed to save default reaction');
-    }
-  };
+  const { submit, isPending, error } = useSubmit(
+    () => client.channels.update(channel.id, { default_reaction_emoji: emoji }),
+    props.onClose,
+  );
 
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={{ submit, isPending, error: undefined }}
       title="Choose a default reaction"
       subtitle="Pick a default emoji that your members will use to react to a post from this channel."
       submitText="Save"
       canSubmit={emoji?.emoji_id !== saved?.emoji_id || emoji?.emoji_name !== saved?.emoji_name}
-      onSubmit={save}
     >
       <ReactionPreview emoji={emoji} />
 
@@ -67,6 +66,8 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
 
         {emoji && <Button type="button" variant="critical-secondary" text="Remove" onClick={() => setEmoji(null)} />}
       </ButtonGroup>
-    </FormModal>
+
+      {error && <SaveErrorText>{intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR)}</SaveErrorText>}
+    </FormModalFrame>
   );
 };

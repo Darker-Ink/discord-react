@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "A felhasználók követhetik ezt a csatornát a saját szervereikkel. Az e csatornáról közzétett bejegyzések meg fognak jelenni ezeken a szervereken. [További tájékoztatás.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Az alapértelmezett reakció mentése sikertelen",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "A jogosultságváltozás mentése sikertelen.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "a címke emotikonjának és nevének visszaállítása",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Ha bejelentési csatornát hozol létre, a szerverprofilod olyanok számára is látható lesz, akik nem a szerver tagjai. A profilod adatvédelmi beállításait a következő menüpontban szabályozhatod: Szerverbeállítások > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "**Csatornák megtekintése** és **Csatlakozás** engedély szükséges ennek a privát kategóriának a létrehozásához.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "**Csatornák megtekintése** engedély szükséges a privát csatorna létrehozásához.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "**Csatornák megtekintése** és **Csatlakozás** engedély szükséges ehhez a privát csatornához."
+}

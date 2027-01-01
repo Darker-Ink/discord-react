@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Luo uusi linkki",
+  "INVITE_EDIT_LINK": "Muokkaa kutsulinkkiä.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Tuloksia ei löytynyt",
+  "INVITE_SEARCH_FOR_FRIENDS": "Hae kavereita",
+  "NO_INVITES_CAPTION": "Ei vielä kutsuja!",
+  "TOO_MANY_INVITES_ERROR": "Palvelukutsuja on luotu enimmäismäärä. $[Näytä palvelinkutsut.](inviteListHook) $[Katso lisätietoja](inviteHelpHook) palvelinkutsujen toiminnasta Discordissa.",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Palvelukutsuja on luotu enimmäismäärä. Ylläpitäjät voivat hallita kutsuluetteloa."
+}

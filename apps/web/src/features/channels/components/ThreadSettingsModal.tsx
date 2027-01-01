@@ -1,6 +1,8 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
-import { Divider, RadioGroup, Stack, type ModalRenderProps, type RadioGroupOption } from 'discord-mana';
-import { FormModal, UserError } from '@/features/modals';
+import { Divider, Modal, RadioGroup, Stack, type ModalRenderProps, type RadioGroupOption } from 'discord-mana';
+import { useSubmit } from '@/features/modals';
+import { SaveErrorText } from './SaveErrorText';
 
 export interface FavoriteThreadSettings {
   /** Where threads go when you join them. */
@@ -51,21 +53,22 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
 
   const update = (changes: Partial<FavoriteThreadSettings>) => setDraft((current) => ({ ...current, ...changes }));
 
-  const save = async () => {
-    try {
-      await onSave(draft);
-    } catch {
-      throw new UserError('We couldn’t update your Favorites. Please try again.');
-    }
-  };
+  const { submit, isPending, error } = useSubmit(() => onSave(draft), props.onClose);
 
   return (
-    <FormModal
+    <Modal
       {...props}
       title="Thread Settings"
-      submitText="Save"
-      canSubmit={hasChanged(draft, settings)}
-      onSubmit={save}
+      actions={[
+        { text: intl.string(t.CANCEL), variant: 'secondary', disabled: isPending, onClick: props.onClose },
+        {
+          text: intl.string(t.SAVE),
+          variant: 'primary',
+          disabled: isPending || !hasChanged(draft, settings),
+          loading: isPending,
+          onClick: () => void submit(),
+        },
+      ]}
     >
       <Stack gap={16}>
         <RadioGroup
@@ -73,6 +76,7 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
           options={AUTO_ADD_OPTIONS}
           value={draft.autoAdd}
           onChange={(autoAdd) => update({ autoAdd })}
+          disabled={isPending}
         />
 
         <Divider />
@@ -83,6 +87,7 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
           options={REMOVE_OPTIONS}
           value={draft.removeAfterDays ?? NEVER}
           onChange={(days) => update({ removeAfterDays: days === NEVER ? null : days })}
+          disabled={isPending}
         />
 
         <RadioGroup
@@ -90,9 +95,11 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
           options={REMOVE_FROM_OPTIONS}
           value={draft.removeFrom}
           onChange={(removeFrom) => update({ removeFrom })}
-          disabled={draft.removeAfterDays === null}
+          disabled={isPending || draft.removeAfterDays === null}
         />
+
+        {error && <SaveErrorText>We couldn’t update your Favorites. Please try again.</SaveErrorText>}
       </Stack>
-    </FormModal>
+    </Modal>
   );
 };

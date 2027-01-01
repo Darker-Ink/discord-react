@@ -1,8 +1,8 @@
-import { ConfirmModal, Text, type ModalRenderProps } from 'discord-mana';
+import { Avatar, Clickable, ConfirmModal, Text, type ModalRenderProps } from 'discord-mana';
 import { getGroupName, getLastActivity, type GroupSummary } from '@/features/dms/lib/groups';
+import { getGroupPictureURL } from '@/shared/lib/groupIcons';
 import { timeAgo } from '@/shared/lib/timeAgo';
 import styles from './ConfirmNewGroupModal.module.css';
-import { GroupPicture } from '@/shared/components/GroupAvatar';
 
 interface ConfirmNewGroupModalProps extends ModalRenderProps {
   /** The ones with the same people. */
@@ -26,25 +26,24 @@ export const ConfirmNewGroupModal = ({ groups, onConfirm, onOpenGroup, ...modalP
       confirmText="Create Group"
       variant="primary"
       onConfirm={onConfirm}
+      input={
+        <Text className={styles.label} variant="body-md/normal">
+          Existing Groups
+        </Text>
+      }
     >
-      <Text className={styles.label} variant="body-md/normal">
-        Existing Groups
-      </Text>
-
       {groups
         .toSorted((a, b) => getLastActivity(b) - getLastActivity(a))
         .map((group) => (
-          <button key={group.id} type="button" className={styles.group} onClick={() => openGroup(group.id)}>
-            <GroupPicture group={group} people={group.recipients} />
+          <Clickable key={group.id} className={styles.group} onClick={() => openGroup(group.id)}>
+            <Avatar src={getGroupPictureURL(group, 24)} size="SIZE_24" aria-hidden />
 
             <Text variant="body-sm/medium" color="text-strong" lineClamp={1}>
               {getGroupName(group)}
             </Text>
 
-            <Text variant="body-xs/normal" color="text-muted">
-              {timeAgo(getLastActivity(group))}
-            </Text>
-          </button>
+            <span className={styles.time}>{timeAgo(getLastActivity(group))}</span>
+          </Clickable>
         ))}
     </ConfirmModal>
   );

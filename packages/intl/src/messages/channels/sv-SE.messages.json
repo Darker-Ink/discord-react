@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Användare kan följa den här kanalen på sina egna servrar. Poster du ”publicerar” från den här kanalen visas på de servrarna. [Läs mer.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "De gick inte att spara standardreaktion",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Kunde inte spara behörighet.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "återställ taggens emoji och namn",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Genom att skapa en meddelandekanal kommer din serverprofil att vara synlig för andra som inte är medlemmar i din server. Du kan kontrollera profilens integritet i Serverinställningar > Profil.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Behörighet att **visa kanaler** och **ansluta** krävs för att skapa denna privata kategori.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Behörighet att **visa kanaler** krävs för att skapa denna privata kanal.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Behörighet att **visa kanaler** och att **ansluta** krävs för att skapa denna privata kanal."
+}

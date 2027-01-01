@@ -1,6 +1,18 @@
+import { intl, t } from '@discord-react/intl';
 import type { ManagedInvite } from '@discord-react/core';
-import { IconButton, Modal, Spinner, Text, TrashIcon, type ModalRenderProps } from 'discord-mana';
-import { UserRow } from '@/shared/components/UserRow';
+import {
+  Avatar,
+  Heading,
+  IconButton,
+  Modal,
+  Spinner,
+  Stack,
+  Text,
+  TrashIcon,
+  getDefaultAvatarURL,
+  type ModalRenderProps,
+} from 'discord-mana';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { useChannelInvites } from '@/features/invites/hooks/useChannelInvites';
 import { useNow } from '@/shared/hooks/useNow';
 import { formatTimeLeft } from '@/features/invites/lib/formatTimeLeft';
@@ -13,55 +25,69 @@ interface InviteTableProps {
 
 const COLUMNS = ['Inviter', 'Invite Code', 'Expires'];
 
+const Inviter = ({ user }: { user: Person }) => (
+  <div className={styles.inviter}>
+    <Avatar src={getDefaultAvatarURL(user, 24)} size="SIZE_24" aria-hidden />
+
+    <Text variant="body-md/medium" lineClamp={1}>
+      {getDisplayName(user)}
+    </Text>
+  </div>
+);
+
 const InviteTable = ({ invites, onRevoke }: InviteTableProps) => {
   const now = useNow();
 
   const sorted = invites.toSorted((a, b) => (a.inviter?.username ?? '').localeCompare(b.inviter?.username ?? ''));
 
   return (
-    <table className={styles.table} aria-label="Invites">
-      <thead>
-        <tr>
-          {COLUMNS.map((column) => (
-            <th key={column} scope="col">
-              <Text variant="body-sm/medium">{column}</Text>
-            </th>
-          ))}
-        </tr>
-      </thead>
-
-      <tbody>
-        {sorted.map((invite) => (
-          <tr key={invite.code}>
-            <td className={styles.inviter}>{invite.inviter && <UserRow user={invite.inviter} />}</td>
-
-            <td>
-              <Text className={styles.code} variant="body-sm/normal" selectable>
-                {invite.code}
-              </Text>
-            </td>
-
-            <td>
-              <Text className={styles.expiry} tag="div" variant="body-sm/normal">
-                {invite.expires_at ? (
-                  formatTimeLeft(new Date(invite.expires_at), now)
-                ) : (
-                  <span aria-label="Never">∞</span>
-                )}
-
-                <IconButton
-                  size="sm"
-                  variant="critical-secondary"
-                  aria-label="Remove"
-                  icon={TrashIcon}
-                  onClick={() => onRevoke(invite.code)}
-                />
-              </Text>
-            </td>
+    <div className={styles.container}>
+      <table className={styles.table} aria-label="Invites">
+        <thead>
+          <tr>
+            {COLUMNS.map((column) => (
+              <th key={column} scope="col">
+                <Text variant="body-sm/medium">{column}</Text>
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+
+        <tbody>
+          {sorted.map((invite) => (
+            <tr key={invite.code}>
+              <td>{invite.inviter && <Inviter user={invite.inviter} />}</td>
+
+              <td>
+                <Text className={styles.code} variant="body-sm/normal" selectable>
+                  {invite.code}
+                </Text>
+              </td>
+
+              <td>
+                <Stack direction="horizontal" align="center" gap={8}>
+                  <Text className={styles.countdown} variant="body-sm/normal">
+                    {invite.expires_at ? (
+                      formatTimeLeft(new Date(invite.expires_at), now)
+                    ) : (
+                      <span aria-label="Never">∞</span>
+                    )}
+                  </Text>
+
+                  <IconButton
+                    size="sm"
+                    variant="critical-secondary"
+                    aria-label="Remove"
+                    icon={TrashIcon}
+                    onClick={() => onRevoke(invite.code)}
+                  />
+                </Stack>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 };
 
@@ -87,16 +113,18 @@ export const InviteListModal = ({ channelId, invites: knownInvites, onClose, ...
       actions={[{ text: 'Done', onClick: onClose }]}
     >
       {!invites && !error && (
-        <div className={styles.message}>
-          <Spinner />
+        <div className={styles.spinner}>
+          <Spinner type="spinningCircle" />
         </div>
       )}
 
       {invites?.length === 0 && (
-        <div className={styles.message}>
-          <Text variant="body-md/normal" color="text-muted">
-            No invites yet!
-          </Text>
+        <div className={styles.empty}>
+          <div className={styles.artwork} />
+
+          <Heading className={styles.emptyTitle} variant="heading-lg/semibold" color="text-muted">
+            {intl.string(t.NO_INVITES_CAPTION)}
+          </Heading>
         </div>
       )}
 

@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
-import { LockIcon, Modal, RadioGroup, Stack, Switch, type ModalProps } from 'discord-mana';
+import { LockIcon, Modal, RadioGroup, Stack, Switch, type ModalRenderProps } from 'discord-mana';
+import { getChannelLabel } from '@/shared/lib/channels';
 import type { NewChannelOptions, NewChannelState } from '@/features/channels/hooks/useNewChannel';
 import { canCreateType, createTypeOptions, type CreatableChannelType } from '@/features/channels/lib/channelTypes';
 import { AnnouncementNote } from './AnnouncementNote';
+import { ChannelErrorNotice } from './ChannelErrorNotice';
 import { ChannelNameField } from './ChannelNameField';
-import { MissingPermissionsNotice } from './MissingPermissionsNotice';
+import { MissingPermissions } from './MissingPermissions';
 
 const TYPES: CreatableChannelType[] = [
   ChannelType.GuildText,
@@ -17,13 +19,16 @@ const TYPES: CreatableChannelType[] = [
 ];
 
 interface ChannelDetailsStepProps
-  extends
-    Pick<ModalProps, 'transitionState' | 'onClose' | 'dismissable' | 'notice'>,
-    Pick<NewChannelOptions, 'guild' | 'member' | 'category' | 'duplicateOf' | 'initialType'> {
+  extends ModalRenderProps, Pick<NewChannelOptions, 'guild' | 'member' | 'category' | 'duplicateOf' | 'initialType'> {
   newChannel: NewChannelState;
   submitText: string;
   isPending: boolean;
   makesProfilePublic?: boolean;
+  error?: string;
+  nameError?: string;
+
+  /** What gets the focus first. */
+  focuses: 'name' | 'submit';
 }
 
 /** The type, the name and whether it's private. */
@@ -37,6 +42,9 @@ export const ChannelDetailsStep = ({
   submitText,
   isPending,
   makesProfilePublic,
+  error,
+  nameError,
+  focuses,
   onClose,
   ...props
 }: ChannelDetailsStepProps) => {
@@ -44,13 +52,16 @@ export const ChannelDetailsStep = ({
   const isCategory = type === ChannelType.GuildCategory;
   const kind = isCategory ? 'Category' : 'Channel';
 
+  // An answer from Discord goes first.
+  const problem = error ?? (isPrivate && !canMakePrivate && <MissingPermissions type={type} />);
+
   let helperText: ReactNode;
 
   if (duplicateOf) {
     helperText = (
       <>
         A new channel will be created with the same permissions, user limit and bitrate as{' '}
-        <strong>{duplicateOf.name}</strong>.
+        <strong>{getChannelLabel(duplicateOf)}</strong>.
       </>
     );
   } else if (initialType === ChannelType.GuildForum) {
@@ -63,16 +74,15 @@ export const ChannelDetailsStep = ({
       onClose={onClose}
       title={`${duplicateOf ? 'Duplicate' : 'Create'} ${kind}`}
       subtitle={category && `in ${category.name}`}
-      preview={isPrivate && !canMakePrivate ? <MissingPermissionsNotice type={type} /> : undefined}
+      preview={problem && <ChannelErrorNotice>{problem}</ChannelErrorNotice>}
       actions={[
         { text: 'Cancel', variant: 'secondary', type: 'button', onClick: onClose },
         {
           text: newChannel.asksForMembers ? 'Next' : submitText,
           variant: 'primary',
           type: 'submit',
-          autoFocus: false,
-          disabled: !newChannel.isValid,
-          loading: isPending,
+          autoFocus: focuses === 'submit',
+          disabled: !newChannel.isValid || isPending,
         },
       ]}
     >
@@ -89,7 +99,16 @@ export const ChannelDetailsStep = ({
           />
         )}
 
-        <ChannelNameField type={type} value={name} onChange={setName} isPrivate={isPrivate} helperText={helperText} />
+        <ChannelNameField
+          type={type}
+          value={name}
+          onChange={setName}
+          isPrivate={isPrivate}
+          helperText={helperText}
+          error={nameError}
+          autoFocus={focuses === 'name'}
+        />
+
         {type === ChannelType.GuildAnnouncement && <AnnouncementNote makesProfilePublic={makesProfilePublic} />}
 
         {canBePrivate && (

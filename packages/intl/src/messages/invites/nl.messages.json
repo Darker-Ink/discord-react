@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Een nieuwe link genereren",
+  "INVITE_EDIT_LINK": "Bewerk uitnodigingslink.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Geen resultaten gevonden",
+  "INVITE_SEARCH_FOR_FRIENDS": "Zoek vrienden",
+  "NO_INVITES_CAPTION": "Nog geen uitnodigingen!",
+  "TOO_MANY_INVITES_ERROR": "Het maximumaantal serveruitnodigingen is gegenereerd. $[Bekijk de uitnodigingen voor deze server.](inviteListHook) $[Meer informatie](inviteHelpHook) over hoe serveruitnodigingen werken op Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Het maximumaantal serveruitnodigingen is gegenereerd. Beheerders kunnen de lijst met uitnodigingen beheren."
+}

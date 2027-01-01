@@ -1,32 +1,51 @@
-import { sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import type { GroupSummary } from './lib/groups';
+import type { Recipient } from './lib/recipients';
 import { dmModals } from './modals';
 
 const { nelly, phibi, cap, graggle, locke } = sampleUsers;
-const friends = [nelly, phibi, cap, graggle, locke];
+
+const friends: Recipient[] = [
+  { ...nelly, status: 'online' },
+  { ...phibi, status: 'idle' },
+  { ...cap, status: 'dnd' },
+  graggle,
+];
+
+const people = { friends, serverMembers: [{ ...locke, mutualGuilds: [sampleGuild] }] };
 
 const group: GroupSummary = { id: '1300000000000000000', name: 'Soup Club', recipients: [nelly, phibi] };
+const cakeClub: GroupSummary = { id: '1310000000000000000', name: 'Cake Club', recipients: [cap, nelly] };
+
+const fullGroup: GroupSummary = {
+  ...group,
+  id: '1320000000000000000',
+  recipients: Array.from({ length: 9 }, (_, index) => ({ ...cap, id: `138000000000000000${index}` })),
+};
 
 const inactiveGroups: GroupSummary[] = [
   { id: '900000000000000000', recipients: [nelly, cap] },
-  { id: '910000000000000000', name: 'Trip to the sea', recipients: friends },
+  { id: '910000000000000000', name: 'Trip to the sea', recipients: [nelly, phibi, cap, graggle, locke] },
   { id: '920000000000000000', recipients: [locke, graggle] },
 ];
 
 export const samples: ModalSamples = {
   title: 'Direct messages',
   modals: {
-    'New message': () => dmModals.addToGroup.open({ friends, groups: [{ ...group, recipients: [cap, nelly] }] }),
+    'New message': () => dmModals.addToGroup.open({ ...people, groups: [cakeClub] }),
 
     'Add to DM': () =>
-      dmModals.addToGroup.open({ friends, conversation: { id: '1', recipients: [nelly], isGroup: false } }),
+      dmModals.addToGroup.open({
+        ...people,
+        groups: [cakeClub],
+        conversation: { id: '700', recipients: [nelly], isGroup: false },
+      }),
 
-    'Add to group': () => dmModals.addToGroup.open({ friends, conversation: { ...group, isGroup: true } }),
-
-    'Group is full': () => dmModals.addToGroup.open({ friends, conversation: { ...group, isGroup: true }, limit: 3 }),
+    'Add to group': () => dmModals.addToGroup.open({ ...people, conversation: { ...group, isGroup: true } }),
+    'Group is full': () => dmModals.addToGroup.open({ ...people, conversation: { ...fullGroup, isGroup: true } }),
 
     'Confirm new group': () =>
-      dmModals.confirmNewGroup.open({ groups: [group], onConfirm: () => {}, onOpenGroup: console.info }),
+      dmModals.confirmNewGroup.open({ groups: [cakeClub], onConfirm: () => {}, onOpenGroup: console.info }),
 
     'Edit group': () => dmModals.editGroup.open({ group }),
     'Leave group': () => dmModals.leaveGroup.open({ group }),

@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Generiraj novi link",
+  "INVITE_EDIT_LINK": "Uredi pozivnicu.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Nema pronađenih rezultata",
+  "INVITE_SEARCH_FOR_FRIENDS": "Traži prijatelje",
+  "NO_INVITES_CAPTION": "Za sada nema pozivnica!",
+  "TOO_MANY_INVITES_ERROR": "Generiran je maksimalan broj pozivnica na server. $[Pregledaj pozivnice za ovaj server.](inviteListHook) $[Doznaj više](inviteHelpHook) o tome kako pozivnice na server funkcioniraju na Discordu!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Generiran je maksimalan broj pozivnica na server. Administratori mogu upravljati popisom pozivnica."
+}

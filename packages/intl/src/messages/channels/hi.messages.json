@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "यूज़र अपने खुद के सर्वर में इस चैनल को फ़ॉलो कर सकते हैं. इस चैनल से आपके द्वारा \"पब्लिश\" किए गए पोस्ट उन सर्वर में दिखाई देंगे. [और जानें.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "डिफ़ॉल्ट रिएक्शन सेव नहीं कर सके",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "परमिशन के बदलावों को सेव नहीं कर सके.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "टैग के इमोजी और नाम को रीसेट करें",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "अनाउंसमेंट चैनल बनाकर, आपके सर्वर का प्रोफ़ाइल आपके सर्वर मेंबर्स के अलावा दूसरों को भी दिखाई देगा. आप सर्वर सेटिंग्स > प्रोफ़ाइल में प्रोफ़ाइल प्राइवेसी को कंट्रोल कर सकते हैं.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "इस प्राइवेट कैटेगरी को क्रिएट करने के लिए **चैनल्स देखें** और **कनेक्ट** परमिशन होनी ज़रूरी हैं.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "इस प्राइवेट चैनल को क्रिएट करने के लिए **चैनल्स देखें** परमिशन होनी ज़रूरी है.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "इस प्राइवेट चैनल को क्रिएट करने के लिए **चैनल्स देखें** और **कनेक्ट** परमिशन होनी ज़रूरी हैं."
+}

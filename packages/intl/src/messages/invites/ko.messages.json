@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "새 링크 만들기",
+  "INVITE_EDIT_LINK": "초대 링크 편집하기.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "검색 결과가 없어요",
+  "INVITE_SEARCH_FOR_FRIENDS": "친구 찾기",
+  "NO_INVITES_CAPTION": "아직 초대를 받지 않았어요!",
+  "TOO_MANY_INVITES_ERROR": "서버 초대 링크가 최대 횟수까지 생성됐어요. $[이 서버의 초대 링크 목록을 봅니다.](inviteListHook) Discord에서 서버 초대가 어떻게 진행되는지 $[자세히 알아봅니다](inviteHelpHook)!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "서버 초대 링크가 최대 횟수까지 생성됐어요. 초대 목록은 관리자가 관리할 수 있어요."
+}

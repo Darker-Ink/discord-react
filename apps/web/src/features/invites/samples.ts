@@ -7,11 +7,11 @@ const { general, voice } = sampleChannels;
 const { cap, graggle, locke, me, nelly, phibi } = sampleUsers;
 
 const suggestions: InviteSuggestion[] = [
-  { type: 'user', user: nelly, status: 'online', activity: 'Playing Soup Simulator' },
+  { type: 'user', user: cap, status: 'dnd' },
+  { type: 'group', group: { id: '710', name: 'Soup club', recipients: [cap, locke] } },
   { type: 'user', user: phibi, status: 'idle' },
-  { type: 'group', group: { id: '700', name: 'Soup club', recipients: [cap, locke] } },
-  { type: 'user', user: cap },
-  { type: 'user', user: graggle, status: 'dnd', isMember: true },
+  { type: 'user', user: nelly, status: 'online' },
+  { type: 'user', user: graggle, isMember: true },
   { type: 'user', user: locke, isMember: true },
 ];
 
@@ -82,6 +82,7 @@ export const samples: ModalSamples = {
       });
     },
 
+    'Group invites loading': () => inviteModals.inviteList.open({ channelId: '700' }),
     'No group invites': () => inviteModals.inviteList.open({ channelId: '700', invites: [] }),
     'Transfer group': () => inviteModals.transferGroup.open({ channelId: '700', owner: me, newOwner: nelly }),
   },

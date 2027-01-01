@@ -1,10 +1,12 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { getGroupIconURL } from '@/shared/lib/cdn';
 import { client } from '@/shared/lib/client';
 import { discardChanges } from '@/features/dms/lib/confirms';
 import { getDefaultGroupName, type GroupSummary } from '@/features/dms/lib/groups';
-import { FormModal } from '@/features/modals';
+import { EDIT_GROUP_KEY } from '@/features/dms/lib/editGroup';
+import { FormModal, useCloseGuard } from '@/features/modals';
 import { GroupIconEditor } from './GroupIconEditor';
 
 const ICON_SIZE = 240;
@@ -41,6 +43,8 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
     }
   };
 
+  useCloseGuard(EDIT_GROUP_KEY, handleClose);
+
   return (
     <FormModal
       transitionState={transitionState}
@@ -59,6 +63,7 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
               variant="critical"
               textVariant="body-sm/medium"
               text="Remove Icon"
+              aria-label={intl.string(t.REMOVE_ICON)}
               onClick={() => setNewIcon(null)}
             />
           )}

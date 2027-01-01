@@ -1,6 +1,7 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
-import { RadioGroup, Select, Stack, type ModalRenderProps } from 'discord-mana';
+import { RadioGroup, Select, Stack, TextButton, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { formatChannelName, type ChannelSummary } from '@/shared/lib/channels';
 import { canCreateType, createTypeOptions, type CreatableChannelType } from '@/features/channels/lib/channelTypes';
@@ -56,7 +57,8 @@ export const CreatePrivateChannelModal = ({
     <FormModal
       {...props}
       title="Create Channel"
-      cancelText="Back"
+      cancelText={null}
+      actionBarInput={<TextButton text={intl.string(t.BACK)} onClick={props.onClose} />}
       submitText="Save"
       canSubmit={name.trim() !== ''}
       onSubmit={create}

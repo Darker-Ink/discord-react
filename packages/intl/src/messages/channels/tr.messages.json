@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Kullanıcılar bu kanalı kendi sunucularında takip edebilir. Bu kanaldan \"Yayınladığın\" gönderiler, o sunucularda görünecek. [Daha fazla bilgi edin.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Varsayılan tepki kaydedilemedi",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "İzin değişiklikleri kaydedilemedi.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "etiketin emoji ve adını sıfırla",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Bir duyuru kanalı oluşturarak sunucu profilini sunucu üyelerinin dışındaki kişilere de gösterebilirsin. Profil gizliliğini Sunucu Ayarları > Profil'den kontrol edebilirsin.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Bu özel kategoriyi oluşturmak için **Kanalları Görüntüleme** ve **Bağlanma** izinleri gerekli.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Bu özel kanalı oluşturmak için **Kanalları Görüntüleme** izni gerekli.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Bu özel kanalı oluşturmak için **Kanalları Görüntüleme** ve **Bağlanma** izinleri gerekli."
+}

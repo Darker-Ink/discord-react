@@ -24,12 +24,13 @@ const getFriends = (): Person[] => {
   }));
 };
 
-const summarize = ({ id, name, icon, recipient_ids: ids = [] }: Channel): GroupSummary => ({
+const summarize = ({ id, name, icon, recipient_ids: ids = [], managed }: Channel): GroupSummary => ({
   id,
   name,
   icon,
   latestMessageId: getLatestMessageId({ id }),
   recipients: getPeople(ids),
+  managed,
 });
 
 const getGroups = () => {

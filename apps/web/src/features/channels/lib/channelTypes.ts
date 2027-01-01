@@ -44,6 +44,11 @@ const canCreateStage = (guild: GuildInfo, member: OwnMember) => {
   );
 };
 
+/** Everyone can see announcements, and stages have their own moderators instead. */
+export const canBePrivate = (type: ChannelType) => {
+  return type !== ChannelType.GuildAnnouncement && type !== ChannelType.GuildStageVoice;
+};
+
 /** Not every server can have every type. */
 export const canCreateType = (type: CreatableChannelType, guild: GuildInfo, member: OwnMember) => {
   switch (type) {
@@ -68,6 +73,6 @@ export const createTypeOptions = <Type extends CreatableChannelType>(
   return types.map((type) => ({
     ...DETAILS[type],
     value: type,
-    leadingIcon: getChannelTypeIcon(type, { isPrivate: isPrivate && type !== ChannelType.GuildAnnouncement }),
+    leadingIcon: getChannelTypeIcon(type, { isPrivate: isPrivate && canBePrivate(type) }),
   }));
 };

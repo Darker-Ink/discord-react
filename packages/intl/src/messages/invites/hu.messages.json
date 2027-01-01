@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Új link generálása",
+  "INVITE_EDIT_LINK": "Meghívó link szerkesztése.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Nincs eredmény",
+  "INVITE_SEARCH_FOR_FRIENDS": "Barátok keresése",
+  "NO_INVITES_CAPTION": "Még nincsenek meghívók!",
+  "TOO_MANY_INVITES_ERROR": "Létrejött a szervermeghívók maximális száma. $[Az ehhez a szerverhez kapcsolódó meghívók megtekintése.](inviteListHook) $[További tájékoztatás](inviteHelpHook) arról, hogyan működnek a szervermeghívók a Discordon.",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Létrejött a szervermeghívók maximális száma. A meghívók listáját az adminok kezelhetik."
+}

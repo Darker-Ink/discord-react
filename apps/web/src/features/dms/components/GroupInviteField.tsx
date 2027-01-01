@@ -1,23 +1,37 @@
-import { useState } from 'react';
-import { ButtonColors, CopyInput, Field } from 'discord-mana';
-import { client } from '@/shared/lib/client';
-
-const INVITE_URL = 'https://discord.gg/';
-
-/** In seconds. */
-const INVITE_LIFETIME = 24 * 60 * 60;
+import { intl, t } from '@discord-react/intl';
+import { useEffect, useRef, useState } from 'react';
+import { ButtonColors, CopyInput, Field, showToast } from 'discord-mana';
+import { createGroupInvite } from '@/features/dms/lib/actions';
+import { getInviteUrl } from '@/features/invites/lib/inviteText';
 
 const COPIED_DURATION = 1000;
 
-/** Makes an invite link, then copies it. */
+/** An invite link that's made right away. The button makes one when that failed. */
 export const GroupInviteField = ({ channelId }: { channelId: string }) => {
   const [code, setCode] = useState<string>();
   const [isCopied, setIsCopied] = useState(false);
 
-  const createInvite = async () => {
-    const invite = await client.invites.create(channelId, { maxAge: INVITE_LIFETIME });
+  const hasStarted = useRef(false);
 
-    setCode(invite?.code);
+  useEffect(() => {
+    if (!hasStarted.current) {
+      hasStarted.current = true;
+
+      createGroupInvite(channelId).then(
+        (invite) => setCode(invite?.code),
+        () => {},
+      );
+    }
+  }, [channelId]);
+
+  const retry = async () => {
+    try {
+      const invite = await createGroupInvite(channelId);
+
+      setCode(invite?.code);
+    } catch {
+      showToast({ text: intl.string(t.ERROR_OCCURRED_TRY_AGAIN), variant: 'critical' });
+    }
   };
 
   const copy = async (url: string) => {
@@ -29,12 +43,12 @@ export const GroupInviteField = ({ channelId }: { channelId: string }) => {
   return (
     <Field label="Or, send an invite link" helperText={code ? 'Your invite link expires in 24 hours.' : undefined}>
       <CopyInput
-        value={code ? INVITE_URL + code : ''}
-        placeholder={`${INVITE_URL}example`}
+        value={code ? getInviteUrl(code) : ''}
+        placeholder={getInviteUrl('example')}
         text={code ? (isCopied ? 'Copied' : 'Copy') : 'Create'}
         mode={isCopied ? 'success' : 'default'}
         buttonColor={ButtonColors.BRAND}
-        onCopy={(url) => void (code ? copy(url) : createInvite())}
+        onCopy={(url) => void (code ? copy(url) : retry())}
       />
     </Field>
   );

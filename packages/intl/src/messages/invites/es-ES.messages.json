@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Generar un nuevo enlace",
+  "INVITE_EDIT_LINK": "Editar enlace de invitación.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "No se ha encontrado ningún resultado",
+  "INVITE_SEARCH_FOR_FRIENDS": "Buscar amigos",
+  "NO_INVITES_CAPTION": "¡Aún no hay invitaciones!",
+  "TOO_MANY_INVITES_ERROR": "Se ha generado la cantidad máxima de invitaciones al servidor. $[Ver invitaciones de este servidor.](inviteListHook) $[¡Más información](inviteHelpHook) sobre el funcionamiento de las invitaciones en Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Se ha generado la cantidad máxima de invitaciones al servidor. Los administradores pueden gestionar la lista de invitaciones."
+}

@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Tạo Link Mới",
+  "INVITE_EDIT_LINK": "Chỉnh sửa link mời.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Không tìm thấy kết quả nào",
+  "INVITE_SEARCH_FOR_FRIENDS": "Tìm kiếm bạn bè",
+  "NO_INVITES_CAPTION": "Vẫn chưa có lời mời nào!",
+  "TOO_MANY_INVITES_ERROR": "Đã tạo số lượng lời mời máy chủ tối đa. $[Xem các lời mời cho máy chủ này.](inviteListHook) $[Tìm hiểu thêm](inviteHelpHook) về cách thức hoạt động của lời mời máy chủ trên Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Đã tạo số lượng lời mời máy chủ tối đa. Quản trị viên có thể quản lý danh sách lời mời."
+}

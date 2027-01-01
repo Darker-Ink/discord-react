@@ -1,20 +1,28 @@
 .row {
   display: flex;
-  gap: var(--space-12);
   align-items: center;
+  gap: var(--space-12);
   height: 48px;
+  margin-inline: calc(var(--space-8) * -1);
   padding-inline: var(--space-8);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
-.row:hover {
+.row:not(.disabled):hover {
   background-color: var(--interactive-background-hover);
 }
 
 .disabled {
-  opacity: 0.5;
   cursor: not-allowed;
+}
+
+.icon {
+  display: flex;
+}
+
+.disabled .icon {
+  opacity: 0.5;
 }
 
 .names {

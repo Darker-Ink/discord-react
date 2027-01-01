@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Sukurti naują nuorodą",
+  "INVITE_EDIT_LINK": "Redaguoti pakvietimo nuorodą.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Rezultatų nerasta",
+  "INVITE_SEARCH_FOR_FRIENDS": "Ieškoti draugų",
+  "NO_INVITES_CAPTION": "Kvietimų dar nėra!",
+  "TOO_MANY_INVITES_ERROR": "Sukurtas maksimalus kvietimų į serverį skaičius. $[Peržiūrėti kvietimus į šį serverį.](inviteListHook) $[Sužinoti daugiau](inviteHelpHook) apie pakvietimus į serverį Discord platformoje!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "Sukurtas maksimalus kvietimų į serverį skaičius. Kvietimų sąrašą gali tvarkyti administratoriai."
+}

@@ -1,0 +1,10 @@
+{
+  "FORM_HELP_NEWS": "Benutzer können diesem Kanal auf ihren eigenen Servern folgen. Posts, die du von diesem Kanal aus „veröffentlichst“, werden auf diesen Servern angezeigt. [Mehr erfahren.]({documentationLink})",
+  "FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR": "Standardreaktion konnte nicht gespeichert werden",
+  "FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR": "Berechtigungsänderung konnte nicht gespeichert werden.",
+  "FORUM_TAG_EDIT_RESET_LABEL": "Emoji und Name des Tags zurücksetzen",
+  "GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER": "Wenn du einen Ankündigungskanal erstellst, wird dein Serverprofil für andere Personen als deine Servermitglieder sichtbar. Du kannst die Profil-Privatsphäre in den Servereinstellungen > Profil bearbeiten.",
+  "PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT": "Du brauchst die **Kanäle ansehen**- und die **Verbinden**-Berechtigung, um diese private Kategorie zu erstellen.",
+  "PRIVATE_TEXT_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Du brauchst die **Kanäle ansehen**-Berechtigung, um diesen privaten Kanal zu erstellen.",
+  "PRIVATE_VOICE_CHANNEL_CREATION_PERMISSION_MISSING_HINT": "Du brauchst die **Kanäle ansehen**- und die **Verbinden**-Berechtigung, um diesen privaten Kanal zu erstellen."
+}

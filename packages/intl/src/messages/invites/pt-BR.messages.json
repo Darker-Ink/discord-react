@@ -1,0 +1,9 @@
+{
+  "GENERATE_A_NEW_LINK": "Gerar um novo link",
+  "INVITE_EDIT_LINK": "Editar link de convite.",
+  "INVITE_FRIEND_MODAL_NO_RESULTS": "Nenhum resultado encontrado",
+  "INVITE_SEARCH_FOR_FRIENDS": "Buscar amigos",
+  "NO_INVITES_CAPTION": "Nenhum convite!",
+  "TOO_MANY_INVITES_ERROR": "O número máximo de convites de servidor foi gerado. $[Ver convites para este servidor.](inviteListHook) $[Saiba mais](inviteHelpHook) sobre como os convites para servidores funcionam no Discord!",
+  "TOO_MANY_INVITES_ERROR_MEMBER": "O número máximo de convites de servidor foi gerado. Os administradores podem gerenciar a lista de convites."
+}

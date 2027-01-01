@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
+import artwork from '@/features/channels/assets/voice-status.svg';
 import { client } from '@/shared/lib/client';
 import styles from './VoiceStatusModal.module.css';
 
@@ -30,6 +31,7 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
     <ExpressiveModal
       {...props}
       onClose={onClose}
+      graphic={{ type: 'image', src: artwork }}
       title="What are we chatting about?"
       subtitle="Let others know what you're up to in the voice channel!"
       actions={[
