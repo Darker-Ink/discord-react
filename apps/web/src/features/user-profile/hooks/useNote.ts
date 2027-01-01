@@ -4,7 +4,7 @@ import { client } from '@/shared/lib/client';
 
 /** What the user wrote about someone. Undefined while it loads. */
 export const useNote = (userId: string) => {
-  useEffect(() => void client.users.loadNote(userId).catch(() => undefined), [userId]);
+  useEffect(() => void client.users.loadNote(userId), [userId]);
 
   return useClientStore('notes', ({ notes }) => notes[userId]);
 };

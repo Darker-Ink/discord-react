@@ -1,13 +1,12 @@
-import type { Member } from '@discord-react/core';
+import { ME, type Member } from '@discord-react/core';
 import { isNonUserBot, type APIProfileUser, type APIUserProfile, type UserProfileDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
-import { useStore } from 'zustand';
 import { useNote } from '@/features/user-profile/hooks/useNote';
-import { getProfileKey, loadProfile, profileStore } from '@/features/user-profile/lib/profileStore';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuild, useMember } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
+import { client } from '@/shared/lib/client';
 import { getVisibleMember, getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
 /** Without what's turned off in the settings. */
@@ -35,13 +34,15 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   const presence = usePresence(userId);
   const relationship = useClientStore('relationships', ({ relationships }) => relationships[userId]);
   const note = useNote(userId);
-  const profile = useStore(profileStore, (profiles) => profiles[getProfileKey(userId, guildId)]);
+  const loaded = useClientStore('profiles', ({ profiles }) => profiles[userId]?.[guildId ?? ME]);
+  const profile = loaded?.profile as APIUserProfile | null | undefined;
+  const isOld = loaded?.loadedAt === 0;
 
   useEffect(() => {
     if (!isWebhook) {
-      void loadProfile(userId, guildId);
+      void client.users.loadProfile(userId, guildId);
     }
-  }, [userId, guildId, isWebhook]);
+  }, [userId, guildId, isWebhook, isOld]);
 
   return useMemo(
     () =>
