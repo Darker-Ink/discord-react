@@ -18,6 +18,7 @@ const SHOWN = new Set([
   'helperText',
   'hint',
   'label',
+  'message',
   'note',
   'placeholder',
   'submitText',
