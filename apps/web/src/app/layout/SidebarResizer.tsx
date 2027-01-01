@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import styles from './SidebarResizer.module.css';
 import {
@@ -45,7 +46,7 @@ export const SidebarResizer = () => {
       className={styles.handle}
       role="separator"
       tabIndex={0}
-      aria-label="Width of the lists"
+      aria-label={intl.string(t.RESIZE_SIDEBAR)}
       aria-orientation="vertical"
       aria-valuemin={MIN_SIDEBAR_WIDTH}
       aria-valuemax={MAX_SIDEBAR_WIDTH}

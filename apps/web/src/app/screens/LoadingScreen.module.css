@@ -93,3 +93,9 @@
 :global(.reduce-motion) .problems {
   transition: none;
 }
+
+.keys {
+  display: inline-flex;
+  margin-inline-end: -2px;
+  transform: translateY(-1px);
+}

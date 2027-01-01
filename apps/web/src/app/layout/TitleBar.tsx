@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuild } from '@/shared/hooks/useEntities';
@@ -12,7 +13,7 @@ const PrivateTitle = ({ isChannel }: { isChannel: boolean }) => {
       <Icon size="sm" className={styles.icon} />
 
       <Text variant="body-sm/medium" lineClamp={1}>
-        {isChannel ? 'Direct Messages' : 'Friends'}
+        {intl.string(isChannel ? t.DIRECT_MESSAGES : t.FRIENDS)}
       </Text>
     </>
   );

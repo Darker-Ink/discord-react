@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   AccessibilityPreferencesContext,
   Anchor,
@@ -12,7 +13,7 @@ import darkLogoUrl from '@/app/assets/loading-dark.webm?url';
 import lightLogoUrl from '@/app/assets/loading-light.webm?url';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { STATUS_URL } from '@/shared/lib/statusPage';
-import { getLoadingTip } from './loadingTips';
+import { pickLoadingTip } from './loadingTips';
 import styles from './LoadingScreen.module.css';
 import { StatusPageIcon } from './StatusPageIcon';
 import { useLinger } from './useLinger';
@@ -39,7 +40,7 @@ const useIsSlow = () => {
 const Content = ({ isLeaving }: { isLeaving: boolean }) => {
   const { theme } = useThemeContext();
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
-  const [tip] = useState(getLoadingTip);
+  const [tip] = useState(pickLoadingTip);
   const isSlow = useIsSlow();
 
   return (
@@ -51,33 +52,33 @@ const Content = ({ isLeaving }: { isLeaving: boolean }) => {
         loop={!isLeaving}
         muted
         playsInline
-        aria-label="Loading"
+        aria-label={intl.string(t.LOADING)}
       />
 
       <div className={styles.tip}>
         <Text className={styles.title} variant="body-md/medium" color="text-subtle">
-          Did you know
+          {intl.string(t.LOADING_DID_YOU_KNOW)}
         </Text>
 
         <Text variant="body-md/normal" color="text-default">
-          {tip}
+          {tip()}
         </Text>
       </div>
 
       <footer className={clsx(styles.problems, isSlow && styles.shown)} inert={!isSlow}>
         <Text className={styles.question} variant="body-sm/normal" color="text-default">
-          Connection problems? Let us know!
+          {intl.string(t.CONNECTING_PROBLEMS_CTA)}
         </Text>
 
         <div className={styles.links}>
           <Anchor className={styles.link} href={SUPPORT_URL}>
             <XNeutralIcon size="xs" color="currentColor" />
-            Tweet Us
+            {intl.string(t.TWEET_US)}
           </Anchor>
 
           <Anchor className={styles.link} href={STATUS_URL}>
             <StatusPageIcon />
-            Server Status
+            {intl.string(t.SERVER_STATUS)}
           </Anchor>
         </div>
       </footer>
