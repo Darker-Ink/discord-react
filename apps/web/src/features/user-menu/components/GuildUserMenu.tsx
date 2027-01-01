@@ -34,6 +34,7 @@ export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: 
   const invite = useInviteItem(user, guildId);
   const voice = useVoiceItems(user, guildId, channelId);
   const spotify = useSpotifyItems(user, channelId);
+
   const apps = useCommandsItem({
     type: ApplicationCommandType.USER,
     targetId: user.id,
