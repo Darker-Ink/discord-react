@@ -7,10 +7,9 @@ import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationship
 import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
+import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useChannel, useCurrentUser, useGuildSettings, useUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
-import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
 
 interface MenuProps {
@@ -23,7 +22,6 @@ const useConversationItems = (channel: Channel) => {
   const { id, type } = channel;
   const settings = useGuildSettings(DIRECT_MESSAGES);
   const readState = useClientStore('readStates', ({ readStates }) => readStates[id]);
-  const isDeveloper = useDeveloperMode();
   const name = useChannelName(channel);
 
   return {
@@ -49,7 +47,7 @@ const useConversationItems = (channel: Channel) => {
       onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
     }),
 
-    copyId: isDeveloper && renderCopyItem('Copy Channel ID', id),
+    copyId: useCopyIdItem('Copy Channel ID', id),
   };
 };
 
@@ -58,7 +56,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
-  const isDeveloper = useDeveloperMode();
+  const copyUserId = useCopyIdItem('Copy User ID', user.id);
 
   return (
     <Menu navId="user-context" aria-label="User Settings Actions" onClose={onClose} onSelect={undefined}>
@@ -83,7 +81,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
       <MenuGroup>{mute}</MenuGroup>
 
       <MenuGroup>
-        {isDeveloper && renderCopyItem('Copy User ID', user.id)}
+        {copyUserId}
         {copyId}
       </MenuGroup>
     </Menu>

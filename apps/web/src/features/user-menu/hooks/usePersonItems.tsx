@@ -1,4 +1,4 @@
-import { isBlocked, type User } from '@discord-react/core';
+import { ChannelType, isBlocked, type User } from '@discord-react/core';
 import { MenuItem } from 'discord-mana';
 import { useNote, openFullProfile } from '@/features/user-profile';
 import { openConversation } from '@/features/dms';
@@ -19,13 +19,21 @@ export const usePersonItems = (user: User, guildId: string | null) => {
   const isUserBlocked = useClientStore('relationships', (state) => isBlocked(state, user.id));
   const note = useNote(user.id);
 
+  const hasConversation = useClientStore('channels', ({ channels }) => {
+    return Object.values(channels).some(
+      ({ type, recipient_ids: ids }) => type === ChannelType.DM && ids?.[0] === user.id,
+    );
+  });
+
   return {
     profile: <MenuItem id="user-profile" label="Profile" action={() => openFullProfile(user, guildId)} />,
 
     message: !isSelf && <MenuItem id="message-user" label="Message" action={() => void openConversation(user.id)} />,
 
-    // Calls don't exist yet.
-    call: !isSelf && !user.bot && <MenuItem id="call" label="Start a Call" disabled={isUserBlocked} />,
+    // Calls don't exist yet. Discord only offers them where there's a DM already.
+    call: !isSelf && !user.bot && hasConversation && (
+      <MenuItem id="call" label="Start a Call" disabled={isUserBlocked} />
+    ),
 
     note: !isSelf && (
       <MenuItem

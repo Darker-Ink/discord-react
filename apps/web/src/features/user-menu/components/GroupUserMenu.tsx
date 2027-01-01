@@ -8,7 +8,7 @@ import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
 import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
-import { renderCopyItem } from '@/shared/lib/renderCopyItem';
+import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 
 interface GroupUserMenuProps {
   user: User;
@@ -24,6 +24,7 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const mention = useMentionItem(user);
+  const copyId = useCopyIdItem('Copy User ID', user.id);
   const invite = useInviteItem(user, null);
   const currentUser = useCurrentUser();
 
@@ -69,7 +70,7 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
         {relationship.block}
       </MenuGroup>
 
-      <MenuGroup>{renderCopyItem('Copy User ID', user.id)}</MenuGroup>
+      <MenuGroup>{copyId}</MenuGroup>
     </Menu>
   );
 };

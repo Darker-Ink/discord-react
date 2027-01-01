@@ -6,7 +6,7 @@ import { useModerationItems } from '@/features/user-menu/hooks/useModerationItem
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
 import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
-import { renderCopyItem } from '@/shared/lib/renderCopyItem';
+import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 
 interface GuildUserMenuProps {
   user: User;
@@ -20,6 +20,7 @@ export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) =>
   const relationship = useRelationshipItems(user);
   const moderation = useModerationItems(user, guildId);
   const mention = useMentionItem(user);
+  const copyId = useCopyIdItem('Copy User ID', user.id);
   const invite = useInviteItem(user, guildId);
 
   return (
@@ -45,13 +46,14 @@ export const GuildUserMenu = ({ user, guildId, onClose }: GuildUserMenuProps) =>
       <MenuGroup>{moderation.roles}</MenuGroup>
 
       <MenuGroup>
+        {moderation.modView}
         {moderation.verify}
         {moderation.timeout}
         {moderation.kick}
         {moderation.ban}
       </MenuGroup>
 
-      <MenuGroup>{renderCopyItem('Copy User ID', user.id)}</MenuGroup>
+      <MenuGroup>{copyId}</MenuGroup>
     </Menu>
   );
 };

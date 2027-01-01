@@ -1,5 +1,5 @@
 import { Menu, MenuGroup } from 'discord-mana';
-import { renderCopyItem } from '@/shared/lib/renderCopyItem';
+import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useChannel, useUser } from '@/shared/hooks/useEntities';
 import { GroupUserMenu } from './GroupUserMenu';
 import { GuildUserMenu } from './GuildUserMenu';
@@ -20,12 +20,13 @@ interface UserMenuProps {
 export const UserMenu = ({ userId, guildId, channelId, onClose }: UserMenuProps) => {
   const user = useUser(userId);
   const channel = useChannel(channelId);
+  const copyId = useCopyIdItem('Copy User ID', userId);
 
   // Webhooks aren't anyone, so there's nothing else to do with them.
   if (!user) {
     return (
       <Menu navId="user-context" aria-label="User Settings Actions" onClose={onClose} onSelect={undefined}>
-        <MenuGroup>{renderCopyItem('Copy User ID', userId)}</MenuGroup>
+        <MenuGroup>{copyId}</MenuGroup>
       </Menu>
     );
   }

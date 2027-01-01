@@ -11,6 +11,17 @@ import { renderRolesItem } from '@/features/user-menu/lib/renderRolesItem';
 /** The server had onboarding at some point, so members can be verified by hand. */
 const HAD_ONBOARDING = 'GUILD_ONBOARDING_EVER_ENABLED';
 
+/** Any of them opens the mod view. */
+const MOD_VIEW_PERMISSIONS = [
+  Permissions.Administrator,
+  Permissions.ManageGuild,
+  Permissions.BanMembers,
+  Permissions.KickMembers,
+  Permissions.ModerateMembers,
+  Permissions.ManageRoles,
+  Permissions.ManageNicknames,
+];
+
 /** What the user can do with someone in a server. Menus read their children, so these can't be components. */
 export const useModerationItems = (user: User, guildId: string) => {
   const guild = useGuild(guildId);
@@ -18,7 +29,7 @@ export const useModerationItems = (user: User, guildId: string) => {
   const member = useMember(guildId, user.id);
 
   // What the user can do comes from these two.
-  useGuildPermissions(guildId);
+  const canOpenModView = useGuildPermissions(guildId).canAny(...MOD_VIEW_PERMISSIONS);
 
   if (!guild) {
     return {};
@@ -82,6 +93,9 @@ export const useModerationItems = (user: User, guildId: string) => {
     ),
 
     roles: member && renderRolesItem(guild, member),
+
+    // The mod view doesn't exist yet.
+    modView: canOpenModView && <MenuItem id="mod-view" label="Open in Mod View" />,
 
     verify: canVerify && (
       <MenuItem
