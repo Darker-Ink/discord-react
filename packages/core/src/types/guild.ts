@@ -23,6 +23,9 @@ export interface GuildProperties extends Omit<APIGuild, 'roles' | 'emojis' | 'st
   /** Missing or null where there is no hub. */
   guild_space_settings?: ServerHubSettings | null;
 
+  /** Missing where it wasn't sent. The tag is null while the server has none. */
+  profile?: { tag?: string | null; badge?: string | null } | null;
+
   /** The guild or clan in a game that the server belongs to. */
   linked_game_organization?: { application_id: string; game_organization_id: string } | null;
 }

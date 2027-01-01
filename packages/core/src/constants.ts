@@ -1373,6 +1373,8 @@ export const MaxLength = {
   Nickname: 32,
 
   CustomStatus: 128,
+  Pronouns: 40,
+  AboutMe: 190,
 
   /** What goes along with a friend request. */
   FriendRequestNote: 120,

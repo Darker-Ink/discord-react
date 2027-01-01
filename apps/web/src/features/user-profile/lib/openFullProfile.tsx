@@ -1,4 +1,4 @@
-import { isModalOpen, openModal, type APIProfileUser } from 'discord-mana';
+import { isModalOpen, openModal, type APIProfileUser, type UserProfileModalTabSection } from 'discord-mana';
 import { setBadgeEditorOpen } from '@/features/badges';
 import { FullProfile } from '@/features/user-profile/components/FullProfile';
 import { getFullProfileKey } from './fullProfileKey';
@@ -6,6 +6,9 @@ import { getFullProfileKey } from './fullProfileKey';
 interface FullProfileOptions {
   /** Starts editing the note right away. */
   focusesNote?: boolean;
+
+  /** The tab to start with. */
+  tab?: UserProfileModalTabSection;
 }
 
 export const isFullProfileOpen = (userId: string) => isModalOpen(getFullProfileKey(userId));

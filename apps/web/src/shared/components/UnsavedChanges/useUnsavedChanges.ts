@@ -30,8 +30,8 @@ export const useUnsavedChanges = () => {
   );
 
   const context = useMemo(
-    () => ({ hasChanges, setHasChanges, isEmphasized }),
-    [hasChanges, setHasChanges, isEmphasized],
+    () => ({ hasChanges, setHasChanges, tryToLeave, isEmphasized }),
+    [hasChanges, setHasChanges, tryToLeave, isEmphasized],
   );
 
   return { ref, tryToLeave, context };

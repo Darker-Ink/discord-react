@@ -1,0 +1,27 @@
+.container {
+  position: relative;
+  display: inline-block;
+  height: fit-content;
+  text-align: center;
+}
+
+.color {
+  position: relative;
+  box-sizing: border-box;
+  width: 69px;
+  height: 50px;
+  border: 1px solid;
+  border-radius: 4px;
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+.icon {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 4px;
+}
+
+.label {
+  margin-top: 4px;
+}

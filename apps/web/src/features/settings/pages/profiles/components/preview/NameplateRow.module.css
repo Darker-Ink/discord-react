@@ -1,0 +1,38 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  color: black;
+  border-radius: var(--radius-sm);
+}
+
+:global(.theme-dark) .row {
+  color: white;
+}
+
+:global(.density-cozy) .row {
+  height: 48px;
+}
+
+:global(.density-compact) .row {
+  height: 38px;
+}
+
+.plain {
+  background: var(--background-mod-normal);
+}
+
+.person {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  margin-inline: 8px 32px;
+}
+
+.tag {
+  margin-inline-start: calc(var(--space-4) - 12px);
+}

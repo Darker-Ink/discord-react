@@ -193,6 +193,9 @@ export interface PageInput extends GroupInput {
   /** Shows instead of the page, like a hint that streamer mode is on. */
   useReplacement?: () => ReactNode;
 
+  /** In the sidebar, in place of the icon and the title. */
+  SidebarContent?: ComponentType;
+
   /** Next to the title in the sidebar. */
   useSidebarBadge?: (isActive: boolean) => ReactNode;
 

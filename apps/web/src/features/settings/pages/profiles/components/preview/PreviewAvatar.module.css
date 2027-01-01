@@ -1,0 +1,37 @@
+.avatar {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 61px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar[role='button'] {
+  cursor: pointer;
+}
+
+.shaded::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--opacity-black-40);
+  border-radius: var(--radius-round);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  content: '';
+}
+
+.icon {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.avatar:hover .shaded::after,
+.avatar:focus-within .shaded::after,
+.avatar:hover .icon,
+.avatar:focus-within .icon {
+  opacity: 1;
+}

@@ -1,0 +1,17 @@
+.change {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--opacity-black-40);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.change:hover,
+.change:focus-visible {
+  opacity: 1;
+}

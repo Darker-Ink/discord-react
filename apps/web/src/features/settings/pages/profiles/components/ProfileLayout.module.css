@@ -1,0 +1,40 @@
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.previews {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 300px;
+}
+
+.title {
+  margin-bottom: 8px;
+}
+
+.form {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-areas: 'form preview';
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 36px;
+  }
+
+  .form {
+    grid-area: form;
+  }
+
+  .previews {
+    position: sticky;
+    top: 24px;
+    grid-area: preview;
+  }
+}

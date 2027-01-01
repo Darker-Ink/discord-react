@@ -19,7 +19,7 @@ interface SidebarItemProps {
 }
 
 export const SidebarItem = ({ page, itemProps }: SidebarItemProps) => {
-  const { key, icon: Icon, isDestructive, onSelect, useSidebarBadge = noBadge } = page;
+  const { key, icon: Icon, isDestructive, onSelect, SidebarContent, useSidebarBadge = noBadge } = page;
   const openPage = useWindowState((state) => state.page);
   const isOpen = openPage === key;
 
@@ -43,19 +43,23 @@ export const SidebarItem = ({ page, itemProps }: SidebarItemProps) => {
         className={clsx(styles.item, isActive && styles.active, isDestructive && styles.destructive)}
         onClick={onSelect ?? open}
       >
-        <div className={styles.content}>
-          {Icon && (
-            <Icon
-              color={isDestructive ? tokens.colors.ICON_FEEDBACK_CRITICAL : 'currentColor'}
-              size="refresh_sm"
-              className={styles.icon}
-            />
-          )}
+        {SidebarContent ? (
+          <SidebarContent />
+        ) : (
+          <div className={styles.content}>
+            {Icon && (
+              <Icon
+                color={isDestructive ? tokens.colors.ICON_FEEDBACK_CRITICAL : 'currentColor'}
+                size="refresh_sm"
+                className={styles.icon}
+              />
+            )}
 
-          <Text variant="body-md/medium" color={isDestructive ? 'text-feedback-critical' : 'currentColor'}>
-            {title}
-          </Text>
-        </div>
+            <Text variant="body-md/medium" color={isDestructive ? 'text-feedback-critical' : 'currentColor'}>
+              {title}
+            </Text>
+          </div>
+        )}
 
         {badge}
       </Clickable>

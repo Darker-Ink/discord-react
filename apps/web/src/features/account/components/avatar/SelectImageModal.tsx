@@ -14,8 +14,8 @@ const IMAGE_TYPES = '.jpg,.jpeg,.jfif,.png,.gif,.webp,.avif';
 export interface SelectImageModalProps extends ModalRenderProps {
   shape: CropShapeName;
 
-  /** Gets the image after it's cropped. */
-  onSelect: (dataUri: string) => unknown;
+  /** Gets the image after it's cropped, and the name of the file it was. */
+  onSelect: (dataUri: string, fileName: string) => unknown;
 
   /** Opens a GIF picker. Without it there's only uploading. */
   pickGif?: () => Promise<File | null>;
@@ -51,7 +51,7 @@ export const SelectImageModal = ({
       shape,
 
       onCrop: async (dataUri) => {
-        await onSelect(dataUri);
+        await onSelect(dataUri, file.name);
         props.onClose();
       },
     });

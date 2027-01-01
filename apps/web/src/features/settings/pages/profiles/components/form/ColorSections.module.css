@@ -1,0 +1,11 @@
+.colors {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.reset {
+  height: 32px;
+  margin-inline-start: -12px;
+  margin-top: 9px;
+}

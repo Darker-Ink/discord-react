@@ -1,0 +1,20 @@
+.field {
+  background: var(--input-background-default);
+  border: 1px solid var(--input-border-default);
+}
+
+.field:focus-within {
+  border-color: var(--text-link);
+}
+
+.text {
+  --channel-text-area-placeholder: var(--input-placeholder-text-default);
+
+  height: 136px;
+  background: var(--input-background-default);
+  border-radius: 3px;
+}
+
+.text > div {
+  height: 100%;
+}

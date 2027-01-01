@@ -1,4 +1,9 @@
-import { getLiveActivities, type APIProfileUser, type ModalRenderProps } from 'discord-mana';
+import {
+  getLiveActivities,
+  type APIProfileUser,
+  type ModalRenderProps,
+  type UserProfileModalTabSection,
+} from 'discord-mana';
 import { useRecentActivity } from '@/features/recent-activity';
 import { useOpeningTab } from '@/features/user-profile/hooks/useOpeningTab';
 import { useProfileData } from '@/features/user-profile/hooks/useProfileData';
@@ -16,12 +21,15 @@ interface FullProfileProps extends ModalRenderProps {
   guildId?: string | null;
 
   focusesNote?: boolean;
+
+  /** The tab to start with. Otherwise it's the first one with something in it. */
+  tab?: UserProfileModalTabSection;
 }
 
 const showError = () => showProfileNotice('somethingWentWrong');
 
 /** The full profile with what the client knows of someone, which stays up to date while it's open. */
-export const FullProfile = ({ user, guildId = null, focusesNote, ...modalProps }: FullProfileProps) => {
+export const FullProfile = ({ user, guildId = null, focusesNote, tab, ...modalProps }: FullProfileProps) => {
   const data = useProfileData(user, guildId);
   const currentUser = useCurrentUser();
   const isOwn = user.id === currentUser?.id;
@@ -49,7 +57,7 @@ export const FullProfile = ({ user, guildId = null, focusesNote, ...modalProps }
         currentUser={currentUser}
         startsWithNote={focusesNote}
         recentActivity={recentActivity}
-        initialTabSection={openingTab}
+        initialTabSection={tab ?? openingTab}
         tabContents={{ WISHLIST: wishlist.content }}
         newContentTabs={wishlist.isUnseen ? ['WISHLIST'] : []}
       />
