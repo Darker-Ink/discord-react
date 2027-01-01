@@ -20,6 +20,7 @@ import { suggestName } from '@/features/threads/lib/suggestName';
 import { toNameLine } from '@/features/threads/lib/toNameLine';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
+import { startTyping } from '@/shared/lib/startTyping';
 import styles from './NewThread.module.css';
 import { NewThreadHeader } from './NewThreadHeader';
 import { StarterError } from './StarterError';
@@ -60,7 +61,7 @@ export const NewThread = ({ channel, messageId }: NewThreadProps) => {
     setProblems(({ message }) => ({ message }));
 
     if (value) {
-      void client.channels.startTyping(channelId);
+      startTyping(channelId);
     } else {
       client.channels.stopTyping(channelId);
     }

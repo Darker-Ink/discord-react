@@ -13,6 +13,7 @@ import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
+import { startTyping } from '@/shared/lib/startTyping';
 import styles from './StarterInput.module.css';
 import { Uploads } from './Uploads';
 
@@ -48,7 +49,7 @@ export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterI
     if (text === '') {
       client.channels.stopTyping(id);
     } else if (text !== draft) {
-      void client.channels.startTyping(id);
+      startTyping(id);
     }
 
     setDraft(text);
