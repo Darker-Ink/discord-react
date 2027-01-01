@@ -1,0 +1,32 @@
+.card {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--background-base-lower);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+/* The chat's space around messages isn't needed in the card. */
+.card .message {
+  margin: 0 0 0 -8px;
+  background: none;
+}
+
+/* A heading in a message's text has a lot of space and is bold, but here it's only the name. */
+.card h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--font-primary) !important;
+  font-weight: 400 !important;
+}
+
+.reason {
+  margin-top: 4px;
+  padding: 4px 8px 6px;
+  border-radius: 4px;
+  background-color: var(--background-mod-normal);
+  line-height: 20px;
+}

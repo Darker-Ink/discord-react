@@ -1,3 +1,4 @@
+export { AutoModMessage, type AutoModMessageProps } from './AutoModMessage';
 export { SystemMessage, type SystemMessageProps } from './SystemMessage';
 export { SystemMessageContent, hasSystemMessageRenderer, type SystemMessageContentProps } from './SystemMessageContent';
 export { SystemMessageUsername, type SystemMessageUsernameProps } from './SystemMessageUsername';

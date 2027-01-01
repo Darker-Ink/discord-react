@@ -1,0 +1,1 @@
+export { AutomodAlert } from './AutomodAlert';

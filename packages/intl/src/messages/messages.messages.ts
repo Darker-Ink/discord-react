@@ -113,12 +113,46 @@ export default defineMessages({
   GUEST_INVITE_EMBED_TITLE_SENDER: 'You sent a guest invite to join a voice channel',
   GUEST_MEMBERSHIP_EXPLANATION:
     'Guests are automatically kicked when they leave the voice channel. They cannot see other channels in the server.',
+  GUILD_AUTOMOD_ALERT_ACTION_ICON_TOOLTIP_DELETE_MESSAGE: '{userName} deleted message {timestamp}',
+  GUILD_AUTOMOD_ALERT_ACTION_ICON_TOOLTIP_SET_COMPLETED: '{userName} marked complete {timestamp}',
+  GUILD_AUTOMOD_ALERT_ACTION_ICON_TOOLTIP_SUBMIT_FEEDBACK: '{userName} reported issues {timestamp}',
+  GUILD_AUTOMOD_ALERT_DELETE_MEMBERS_MESSAGE: "Delete User's Message",
+  GUILD_AUTOMOD_ALERT_SET_COMPLETED: 'Mark Alert Completed',
+  GUILD_AUTOMOD_ALERT_UNSET_COMPLETED: 'Mark Alert Not Completed',
   GUILD_AUTOMOD_BLOCKED_MESSAGE_EDIT_NOTICE:
     "This message can't be edited because it contains content blocked by this community. The message may also be viewed by the community owners.",
   GUILD_AUTOMOD_BLOCKED_MESSAGE_EDIT_POSTFIX: 'reverted',
   GUILD_AUTOMOD_BLOCKED_MESSAGE_LEARN_MORE: '• [Learn more]({helpUrl})',
   GUILD_AUTOMOD_BLOCKED_MESSAGE_SEND_NOTICE:
     "This message can't be posted because it contains content blocked by this community. The message may also be viewed by the community owners.",
+  GUILD_AUTOMOD_JUMP_TO_SURROUNDING: 'Jump to Surrounding',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_APP_BLOCKED_HOOK:
+    "has blocked **{applicationName}**'s message in $[**{channelName}**](channelHook), sent by $[](integrationOwnerHook)",
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_APP_FLAGGED_HOOK:
+    "has flagged **{applicationName}**'s message in $[**{channelName}**](channelHook), sent by $[](integrationOwnerHook)",
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_BLOCKED_HOOK:
+    'has blocked a message in $[**{channelName}**](channelHook)',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_BLOCKED_VOICE_CHANNEL_STATUS_HOOK:
+    'has blocked a voice channel status for $[**{channelName}**](channelHook)',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_FLAGGED_HOOK:
+    'has flagged a message in $[**{channelName}**](channelHook)',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_FLAGGED_VOICE_CHANNEL_STATUS_HOOK:
+    'has flagged a voice channel status for $[**{channelName}**](channelHook)',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_BLOCK_GUEST_ON_GUILD_JOIN: 'blocked a guest at server join',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_BLOCK_NICKNAME_RESET: 'blocked a nickname reset',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_BLOCK_NICKNAME_UPDATE: 'blocked a nickname update',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_QUARANTINE_CLAN_TAG_UPDATE: 'quarantined a member at tag adoption',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_QUARANTINE_USERNAME_UPDATE: 'quarantined a member at username update',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_QUARANTINE_USER_MESSAGE_SEND: 'quarantined a member at message send',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_QUARANTINE_USER_ON_GUILD_JOIN: 'quarantined a member at server join',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_KEYWORD: 'Keyword: {keyword}',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_REASON: 'Reason: {reason}',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_CLAN_TAG: 'Tag',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_GLOBAL_NAME: 'Display Name',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_NICKNAME: 'Nickname',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME: 'Username',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME: 'Rule: {ruleName}',
+  GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION: 'Timeout: {duration}',
   GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING: "This server's features are limited",
   GUILD_PROFILE_ROLES_GRANTED: 'Roles Granted',
   GUILD_SETTINGS_MEMBERS_REMOVE_ROLE: 'Remove role {roleName}',

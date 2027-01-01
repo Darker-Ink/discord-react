@@ -1,17 +1,7 @@
 import { Fragment, useMemo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
 import moment from 'moment';
-import {
-  Anchor,
-  Avatar,
-  AvatarSizes,
-  Badge,
-  Button,
-  Clickable,
-  Text,
-  tokens,
-  useManaContext,
-} from '@discord-mana/components';
+import { Anchor, Badge, Button, Clickable, Text, tokens, useManaContext } from '@discord-mana/components';
 import {
   BoostGemIcon,
   CheckmarkSmallIcon,
@@ -38,7 +28,7 @@ import {
   UserMinusIcon,
   VoiceNormalIcon,
 } from '@discord-mana/icons';
-import { AUTOMOD_AVATAR, LEADERBOARD_TROPHIES, SYSTEM_MESSAGE_ICONS } from '@discord-mana/icons/artwork';
+import { LEADERBOARD_TROPHIES, SYSTEM_MESSAGE_ICONS } from '@discord-mana/icons/artwork';
 import { useMessageActions } from '../MessageComponents/MessageActions';
 import {
   createResolver,
@@ -52,18 +42,17 @@ import { Emoji } from '../Emoji/Emoji';
 // Before the per-type styles, so they override the base system message styles as in the client.
 import { SystemMessage } from './SystemMessage';
 import markupStyles from '../markup/markup.module.css';
-import { BotTag, BotTagTypes } from '../Message/BotTag';
-import { MessageTimestamp } from '../Message/MessageTimestamp';
-import { getBotTagType, getMessageAuthor, getMessageTimestampId, type MessageAuthor } from '../Message/MessageHeader';
+import { BotTag } from '../Message/BotTag';
+import { getBotTagType, getMessageAuthor, type MessageAuthor } from '../Message/MessageHeader';
 import { getSnowflakeTimestamp } from '../Message/MessageContent';
 import { MessageType, UndocumentedMessageType, type APIMessage, type APIUser } from '../Message/types';
 import type { SystemMessageActions } from './SystemMessageActions';
 // Before the layout's styles: in the client the layout's rules win over these (the Stage text color, the incident
 // icon container's height).
 import stageStyles from './StageSystemMessage.module.css';
-import incidentStyles from './Incident.module.css';
 import liveStyles from './LiveIndicator.module.css';
 import lobbyStyles from './LobbyLink.module.css';
+import { AutoModMessage } from './AutoModMessage';
 import { SystemMessageUsername } from './SystemMessageUsername';
 import { useSystemMessageI18n, type Hook, type LinkHandler, type SystemMessageI18n } from './systemMessageI18n';
 import { ROLE_SUBSCRIPTION_STICKERS, WELCOME_STICKERS, WelcomeSticker } from './WelcomeSticker';
@@ -72,7 +61,6 @@ import headerStyles from '../Message/Message.module.css';
 import illustrationStyles from '../media/Image/Illustration.module.css';
 import boostStyles from './GuildBoost.module.css';
 import ctaStyles from './CTAMessage.module.css';
-import autoModAvatarStyles from './AutoModAvatar.module.css';
 import discoveryStyles from './GuildDiscovery.module.css';
 import pollStyles from './PollResult.module.css';
 import pollMarkupStyles from './PollMarkup.module.css';
@@ -1178,41 +1166,9 @@ const IncidentMessage = (props: RendererProps) => {
   }
   return (
     <div>
-      <SystemMessage
-        className={clsx(incidentStyles.mainContainer, { [incidentStyles.compact]: compact })}
-        iconNode={
-          compact ? null : (
-            <div className={autoModAvatarStyles.avatarContainer}>
-              <Avatar src={AUTOMOD_AVATAR} size={AvatarSizes.SIZE_40} aria-label={i18n.AUTOMOD} />
-            </div>
-          )
-        }
-        iconContainerClassName={incidentStyles.iconContainer}
-        compact={compact}
-      >
-        <div className={clsx(incidentStyles.content, { [incidentStyles.compact]: compact })}>
-          <h2
-            className={clsx(headerStyles.header, incidentStyles.usernameContainer, incidentStyles.spanCorrection, {
-              [incidentStyles.compact]: compact,
-            })}
-          >
-            <span>
-              <div className={incidentStyles.spanCorrection}>
-                <Text variant="body-md/normal" color="text-brand" tag="span" className={incidentStyles.username}>
-                  {i18n.AUTOMOD}
-                </Text>
-                <BotTag type={BotTagTypes.SYSTEM_DM} className={incidentStyles.systemTag} />
-              </div>
-            </span>
-            <MessageTimestamp
-              id={getMessageTimestampId(message)}
-              timestamp={message.timestamp}
-              className={incidentStyles.spanCorrection}
-            />
-          </h2>
-          <div className={clsx({ [incidentStyles.compact]: compact })}>{text}</div>
-        </div>
-      </SystemMessage>
+      <AutoModMessage message={message} compact={compact}>
+        {text}
+      </AutoModMessage>
     </div>
   );
 };

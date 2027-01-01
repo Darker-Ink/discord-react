@@ -1,0 +1,16 @@
+.title {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  white-space: pre;
+}
+
+.channel {
+  display: flex;
+}
+
+/* Quieter than a mention in the text. */
+.channel :global(.channelMention) {
+  background-color: var(--background-base-lower);
+  color: var(--text-muted);
+}

@@ -3,11 +3,8 @@ import type {
   RESTPatchAPIAutoModerationRuleJSONBody,
   RESTPostAPIAutoModerationRuleJSONBody,
 } from 'discord-api-types/v10';
-import { Routes } from '@core/constants';
+import { Routes, type AutomodAlertAction } from '@core/constants';
 import type { ActionContext } from './context';
-
-const SET_DONE = 1;
-const UNSET_DONE = 2;
 
 /** The rules that Discord checks messages and names with. */
 export const createAutoModActions = ({ rest }: ActionContext) => ({
@@ -28,10 +25,9 @@ export const createAutoModActions = ({ rest }: ActionContext) => ({
 
   deleteRule: (guildId: string, ruleId: string) => rest.delete(Routes.autoMod.rule(guildId, ruleId)),
 
-  /** A mark for the other moderators on the message about a blocked one. */
-  setAlertDone: (guildId: string, channelId: string, messageId: string, isDone: boolean) => {
+  runAlertAction: (guildId: string, channelId: string, messageId: string, action: AutomodAlertAction) => {
     return rest.post(Routes.autoMod.alertAction(guildId), {
-      body: { channel_id: channelId, message_id: messageId, alert_action_type: isDone ? SET_DONE : UNSET_DONE },
+      body: { channel_id: channelId, message_id: messageId, alert_action_type: action },
     });
   },
 });

@@ -1,0 +1,9 @@
+.icon {
+  padding-inline-start: 6px;
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.icon.completed {
+  color: var(--text-feedback-positive);
+}

@@ -149,6 +149,16 @@ export const CloseCode = {
 
 // API routes
 
+/** What moderators can do with AutoMod's message about another one. Everyone who reads it sees that it was done. */
+export const AutomodAlertAction = {
+  SetCompleted: 1,
+  UnsetCompleted: 2,
+  DeleteMessage: 3,
+  ReportIssues: 4,
+} as const;
+
+export type AutomodAlertAction = (typeof AutomodAlertAction)[keyof typeof AutomodAlertAction];
+
 /**
  * Every path of the API, without the version. Use them with `rest`. Where a user's id can go, `ME` often works too.
  */

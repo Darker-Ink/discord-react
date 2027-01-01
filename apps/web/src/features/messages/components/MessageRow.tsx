@@ -21,6 +21,7 @@ import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { describeCommandError, describeInteractionError } from '@/features/messages/lib/describeInteractionError';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
+import { isAutomodAlert } from '@/features/messages/lib/readAutomodAlert';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
 import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { ListenInvite } from '@/features/spotify';
@@ -29,6 +30,7 @@ import { useJoinCall } from '@/features/direct-calls';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { client } from '@/shared/lib/client';
 import { AddReactionButton } from './AddReactionButton';
+import { AutomodAlert } from './AutomodAlert';
 import { AutomodNotice } from './AutomodNotice';
 import { LobbyName } from './LobbyName';
 import { MessageMenu } from './MessageMenu';
@@ -68,6 +70,15 @@ const renderAccessories = (message: Message) => {
       {message.activity && <ListenInvite message={message} />}
     </>
   );
+};
+
+/** What's drawn in place of the text. */
+const renderBody = (message: Message, isEditing: boolean) => {
+  if (isEditing) {
+    return <MessageEditor message={message} />;
+  }
+
+  return isAutomodAlert(message) ? <AutomodAlert message={message} /> : undefined;
 };
 
 /** One message in the list, with everything that can be done with it. */
@@ -181,7 +192,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
               : undefined
           }
         >
-          {isEditing ? <MessageEditor message={message} /> : undefined}
+          {renderBody(message, isEditing)}
         </MessageView>
 
         {flashKey !== undefined && <span key={flashKey} className={styles.flash} aria-hidden />}

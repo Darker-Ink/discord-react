@@ -1,6 +1,7 @@
 import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup } from 'discord-mana';
+import type { ReactNode } from 'react';
 import { useModerationItems } from '@/features/user-menu/hooks/useModerationItems';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
@@ -13,10 +14,13 @@ interface ModerationMenuProps {
   user: User;
   guildId: string;
   onClose: () => void;
+
+  /** What to do with the AutoMod alert that it was opened from. */
+  alertItem?: ReactNode;
 }
 
 /** What moderators can do with someone from a list of members. */
-export const ModerationMenu = ({ user, guildId, onClose }: ModerationMenuProps) => {
+export const ModerationMenu = ({ user, guildId, onClose, alertItem }: ModerationMenuProps) => {
   const member = useMember(guildId, user.id);
   const person = usePersonItems(user, guildId);
   const relationship = useRelationshipItems(user);
@@ -56,6 +60,7 @@ export const ModerationMenu = ({ user, guildId, onClose }: ModerationMenuProps) 
         {member && voice.move}
       </MenuGroup>
 
+      {alertItem}
       <MenuGroup>{transfer}</MenuGroup>
       <MenuGroup>{copyId}</MenuGroup>
     </Menu>

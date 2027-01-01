@@ -156,6 +156,8 @@ export interface MessageProps {
   interactionError?: string;
   /** Leaves out who wrote it and when, for a channel that's shown as a page. */
   contentOnly?: boolean;
+  /** Leaves out when it was written. */
+  hideTimestamp?: boolean;
   /** Starts a group (avatar and header); set false for follow-up messages from the same author. */
   isGroupStart?: boolean;
   /** Disables buttons and selects, as in message previews. */
@@ -354,6 +356,7 @@ const MessageBody = ({
   addReactionButton,
   isGroupStart = true,
   contentOnly = false,
+  hideTimestamp = false,
   shouldDisableInteractiveComponents,
   now,
   className,
@@ -486,6 +489,7 @@ const MessageBody = ({
               author={author}
               authorBadge={authorBadge}
               compact={compact}
+              hideTimestamp={hideTimestamp}
               showTimestampOnHover={!isGroupStart && compact && !isReply}
               onClickUsername={onClickUsername}
               onClickAvatar={onClickAvatar}

@@ -1,0 +1,11 @@
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--background-mod-subtle);
+}
