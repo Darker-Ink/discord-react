@@ -286,7 +286,8 @@ const SelectPopout = <T, O extends PopoutSelectOption<T>>({
 }: SelectPopoutProps<T, O>) => {
   const [maxHeight, setMaxHeight] = useState(0);
   const measurementRef = useRef<HTMLDivElement>(null);
-  const listId = useId();
+  // The ids of items have `___` in them, and React's ids end with `_`.
+  const listId = useId().replaceAll('_', '-');
   const navigator = useListNavigator({
     id: listId,
     async scrollToEnd() {},
@@ -295,8 +296,7 @@ const SelectPopout = <T, O extends PopoutSelectOption<T>>({
     wrap: true,
   });
   const [focusedItem, setFocusedItem] = useState<string | null>(null);
-  // Before the list gets the focus below, or the first option would be missed.
-  useLayoutEffect(() => subscribeToFocusChange(listId, (itemId) => setFocusedItem(itemId)), [listId]);
+  useEffect(() => subscribeToFocusChange(listId, (itemId) => setFocusedItem(itemId)), [listId]);
   const scrollerRef = useRef<HTMLElement | null>(null);
   useFocusLock(scrollerRef, { returnRef: buttonRef });
   useLayoutEffect(() => {
