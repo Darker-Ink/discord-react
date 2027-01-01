@@ -1,0 +1,66 @@
+.badge {
+  --live-badge-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-inline-start: 8px;
+}
+
+.pill {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 16px;
+  padding: 0 6px;
+  overflow: hidden;
+  border-radius: var(--live-badge-radius);
+  color: var(--white);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.live {
+  position: relative;
+  background-color: var(--badge-notification-background);
+}
+
+/* The quality is on its left. */
+.joined {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.quality {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  background-color: var(--primary-500);
+}
+
+:global(.full-motion) .quality {
+  animation: live-quality-in 0.2s ease-out;
+}
+
+.large .pill {
+  font-size: 14px;
+  line-height: 15px;
+}
+
+.large .quality {
+  text-transform: none;
+}
+
+.nitro {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes live-quality-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}

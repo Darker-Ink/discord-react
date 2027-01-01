@@ -1,0 +1,5 @@
+{
+  "CURRENTLY_IN_VOICE_2_N": "{a}, {b} and {n, plural, one {# other} other {# others}} are currently in voice",
+  "STREAM_CAPTURE_PAUSED_DETAILS": "Switch to your application to resume.",
+  "STREAM_CAPTURE_PAUSED_DETAILS_VIEWER": "{username} has minimised their application... sit tight!"
+}

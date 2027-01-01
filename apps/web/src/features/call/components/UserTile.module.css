@@ -1,0 +1,9 @@
+.content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.faded {
+  opacity: 0.5;
+}

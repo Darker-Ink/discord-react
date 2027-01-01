@@ -1,0 +1,22 @@
+.button {
+  display: flex;
+  padding: 4px;
+  border-radius: 48px;
+  background: var(--primary-630);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.17s ease;
+}
+
+.button:hover {
+  background: var(--primary-700);
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+.people {
+  margin-inline-end: 4px;
+}

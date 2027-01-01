@@ -1,0 +1,23 @@
+.scroller {
+  align-self: stretch;
+  flex: 1;
+  min-width: 100px;
+  height: 100%;
+  padding-inline-start: 8px;
+  box-sizing: border-box;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: start;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.tile {
+  display: flex;
+  width: var(--call-tile-width);
+  aspect-ratio: 16 / 9;
+}

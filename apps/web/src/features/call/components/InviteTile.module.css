@@ -1,0 +1,28 @@
+.tile {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 8px;
+  background:
+    radial-gradient(110.79% 100% at 50% 100%, var(--background-base-lower) 60%, transparent 100%),
+    linear-gradient(
+      270deg,
+      var(--background-tile-gradient-pink-end) 0%,
+      var(--background-tile-gradient-pink-start) 80%
+    ),
+    linear-gradient(0deg, var(--background-base-lower), var(--background-base-lower)), var(--opacity-black-20);
+}
+
+.artwork {
+  flex: 1;
+  min-height: 0;
+  max-height: 210px;
+  margin-block-end: var(--space-24);
+}

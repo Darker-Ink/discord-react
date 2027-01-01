@@ -1,0 +1,53 @@
+.wrapper {
+  pointer-events: auto;
+}
+
+.idle {
+  pointer-events: none;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--control-overlay-secondary-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--control-overlay-secondary-background-default);
+  color: var(--control-overlay-secondary-icon-default);
+  cursor: pointer;
+  transition:
+    background-color 50ms ease-in,
+    border-color 50ms ease-in;
+}
+
+.button:hover {
+  border-color: var(--control-overlay-secondary-border-hover);
+  background-color: var(--control-overlay-secondary-background-hover);
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--togglebutton-border-selected);
+  background-color: var(--togglebutton-background-selected);
+}
+
+.button[aria-pressed='true']:hover {
+  background-color: var(--togglebutton-background-selected-hover);
+}
+
+.button:active {
+  border-color: var(--togglebutton-border-active);
+  background-color: var(--control-overlay-secondary-background-active);
+}
+
+[data-call-tile]:not(:hover, :focus-within) .onHover {
+  display: none;
+}

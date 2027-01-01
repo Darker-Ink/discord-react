@@ -1,0 +1,13 @@
+.status {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.warning {
+  display: flex;
+  pointer-events: auto;
+}

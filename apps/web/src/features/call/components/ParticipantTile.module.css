@@ -1,0 +1,83 @@
+.wrapper {
+  position: relative;
+  display: flex;
+}
+
+/* They didn't answer yet. */
+.ringing {
+  opacity: 0.3;
+}
+
+.ringing::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--interactive-text-active);
+  border-radius: 12px;
+  pointer-events: none;
+  animation: call-ringing 2.5s ease-out infinite;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex: 1 1 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: var(--primary-700);
+  cursor: pointer;
+}
+
+.static {
+  cursor: inherit;
+}
+
+.withoutBorder {
+  border-radius: 0;
+}
+
+.selected {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--opacity-black-60);
+  color: var(--white);
+  pointer-events: none;
+}
+
+/* Green while they talk. */
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+@keyframes call-ringing {
+  0%,
+  66%,
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  39% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+
+  39.01% {
+    transform: scale(1);
+  }
+
+  39.02% {
+    opacity: 1;
+  }
+}

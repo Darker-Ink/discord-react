@@ -27,6 +27,11 @@ const STORAGE_KEY = 'streams';
 
 const PREVIEW = { lifetime: 2 * MINUTE, maxTries: 5, retryDelay: 10 * SECOND };
 
+interface WatchOptions {
+  isFocused?: boolean;
+  isAdded?: boolean;
+}
+
 /** Timers that are known by a name, so there's one of each at most. */
 const createTimers = () => {
   const timers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -93,14 +98,15 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
 
   const getWatchedKeys = () => Object.keys(getStreams()).filter((key) => getStreams()[key].ownerId !== getOwnId());
 
-  const watch = (target: StreamTarget, { isFocused = true }: { isFocused?: boolean } = {}) => {
+  /** `isAdded` keeps the other streams that the user watches, and who's large. */
+  const watch = (target: StreamTarget, { isFocused = true, isAdded = false }: WatchOptions = {}) => {
     const streamKey = getStreamKey(target);
 
     const others = getWatchedKeys().filter((key) => {
       return key !== streamKey && getStreams()[key].channelId === target.channelId;
     });
 
-    const keepOthers = others.length >= MANY_STREAMS;
+    const keepOthers = isAdded || others.length >= MANY_STREAMS;
 
     stopped.stop(streamKey);
     dispatcher.dispatch('STREAM_WATCH', { streamKey, keepOthers });

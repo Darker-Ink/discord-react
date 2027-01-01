@@ -1,0 +1,112 @@
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--black);
+  color: var(--white);
+}
+
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 var(--space-md) var(--space-md);
+  pointer-events: none;
+}
+
+/* Steps that look smooth to the eye, which a plain gradient doesn't. */
+.shade {
+  position: absolute;
+  inset-inline: 0;
+  height: 160px;
+  background-image: linear-gradient(
+    #000 0%,
+    rgb(0 0 0 / 0.738) 19%,
+    rgb(0 0 0 / 0.541) 34%,
+    rgb(0 0 0 / 0.382) 47%,
+    rgb(0 0 0 / 0.278) 56.5%,
+    rgb(0 0 0 / 0.194) 65%,
+    rgb(0 0 0 / 0.126) 73%,
+    rgb(0 0 0 / 0.075) 80.2%,
+    rgb(0 0 0 / 0.042) 86.1%,
+    rgb(0 0 0 / 0.021) 91%,
+    rgb(0 0 0 / 0.008) 95.2%,
+    rgb(0 0 0 / 0.002) 98.2%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.upper {
+  top: 0;
+}
+
+.lower {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+
+.section {
+  flex: 0 1 auto;
+  width: 100%;
+  pointer-events: auto;
+  transform: translateZ(0);
+}
+
+:global(.full-motion) .section {
+  transition:
+    transform 0.2s ease-in-out,
+    opacity 0.2s ease-in-out;
+}
+
+.top {
+  width: auto;
+  margin-inline: calc(var(--space-md) * -1);
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  column-gap: var(--space-xl);
+  align-items: center;
+  line-height: 0;
+}
+
+.edge {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+.idle:not(:focus-within) {
+  cursor: none;
+}
+
+.idle:not(:focus-within) .shade {
+  opacity: 0;
+}
+
+.idle:not(:focus-within) .top {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+.idle:not(:focus-within) .bottom {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}

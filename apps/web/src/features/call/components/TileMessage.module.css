@@ -1,0 +1,56 @@
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.artwork {
+  width: 100%;
+  margin-block-end: 16px;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.small {
+  display: none;
+}
+
+.medium {
+  height: 88px;
+}
+
+.large {
+  height: 134px;
+}
+
+.title {
+  margin-block-end: 4px;
+  color: var(--white);
+  text-align: center;
+}
+
+.errorCode {
+  position: relative;
+  z-index: 1;
+}
+
+.description {
+  color: var(--primary-200);
+  text-align: center;
+}
+
+.description a {
+  position: relative;
+  z-index: 1;
+}
+
+.button {
+  z-index: 1;
+  margin-block-start: 16px;
+}

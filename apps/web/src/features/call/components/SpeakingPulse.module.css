@@ -1,0 +1,37 @@
+.outer,
+.inner {
+  border: 20px solid transparent;
+  border-radius: 50%;
+}
+
+:global(.app-focused) .outer {
+  animation: pulse-outer 2s cubic-bezier(0.4, 0, 1, 1) 0.2s infinite;
+}
+
+:global(.app-focused) .inner {
+  animation: pulse-inner 2s cubic-bezier(0.4, 0, 1, 1) infinite;
+}
+
+@keyframes pulse-outer {
+  0%,
+  50%,
+  to {
+    border-color: transparent;
+  }
+
+  25% {
+    border-color: hsl(0 0% 100% / 0.16);
+  }
+}
+
+@keyframes pulse-inner {
+  0%,
+  50%,
+  to {
+    border-color: transparent;
+  }
+
+  25% {
+    border-color: hsl(0 0% 100% / 0.32);
+  }
+}

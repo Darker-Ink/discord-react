@@ -1,0 +1,19 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.previews {
+  display: flex;
+  gap: 8px;
+}
+
+.preview {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  box-shadow: var(--legacy-elevation-border), var(--legacy-elevation-high);
+}

@@ -1972,6 +1972,7 @@ export const HelpArticle = {
   RestrictedUsers: '28084948873623',
   ServerPrivacy: '7924992471191',
   ServerTypes: '14078261239831',
+  StreamFailed: '360040816151',
   Timeouts: '4413305239191',
   TwoFactor: '219576828',
   Verification: '6181726888215',

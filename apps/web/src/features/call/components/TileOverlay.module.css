@@ -1,0 +1,48 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  margin: 12px;
+}
+
+.compact {
+  margin: 4px;
+}
+
+/* The video under it is used instead. */
+.passive {
+  pointer-events: none;
+}
+
+.bottom {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-4);
+  align-items: end;
+  justify-content: space-between;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.title {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-end: var(--space-8);
+}
+
+.compact .title {
+  margin-inline-end: var(--space-4);
+}
+
+.buttons {
+  display: flex;
+  align-items: end;
+  gap: var(--space-4);
+  transition: opacity 0.2s ease-in-out;
+}
+
+.idle {
+  opacity: 0;
+}

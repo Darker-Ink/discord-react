@@ -1,5 +1,6 @@
 export * from './accessibility';
 export { appearance } from './appearance';
+export { calls } from './calls';
 export { confirmations } from './confirmations';
 export { keybinds, type Keybind } from './keybinds';
 export { notifications } from './notifications';
