@@ -69,6 +69,15 @@ export const createPermissionReader = ({ currentUser, guilds, members, channels,
     return guild ? getGuildPermissions(guild, member, userId, options) : 0n;
   };
 
+  const getGuildWithRole = (guildId: string, role: Role) => {
+    const guild = guilds.getState().guilds[guildId];
+    const { member, userId, ...options } = getViewer(guildId);
+
+    return guild
+      ? getGuildPermissions({ ...guild, roles: { ...guild.roles, [role.id]: role } }, member, userId, options)
+      : 0n;
+  };
+
   const getForChannel = (channel: Channel): bigint => {
     const { guild_id: guildId, parent_id: parentId } = channel;
 
@@ -107,6 +116,9 @@ export const createPermissionReader = ({ currentUser, guilds, members, channels,
 
     /** All permissions in a server as bits, before the channels change them. */
     getGuild,
+
+    /** What `getGuild` would give if one of the roles was like this. */
+    getGuildWithRole,
 
     /** All permissions in a channel or thread as bits. Everything is allowed in direct messages. */
     getChannel,

@@ -1,0 +1,73 @@
+.styles {
+  display: flex;
+  gap: var(--space-8);
+  width: 100%;
+  padding-bottom: var(--space-8);
+}
+
+.style {
+  overflow: hidden;
+  padding: 0;
+  background-color: var(--background-base-low);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px -1px rgb(0 0 0 / 5%),
+    0 2px 4px -2px rgb(0 0 0 / 7%),
+    0 3px 8px -3px rgb(0 0 0 / 7%),
+    0 4px 12px -4px rgb(0 0 0 / 7%);
+  cursor: pointer;
+}
+
+.selected {
+  background: var(--background-mod-subtle);
+  border-color: var(--brand-500);
+}
+
+.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.sample {
+  position: relative;
+  width: 142px;
+  padding: var(--space-8) var(--space-4);
+  text-align: start;
+  background-color: var(--background-base-lowest);
+}
+
+/* Closer together than in a chat. */
+.sample {
+  --custom-message-margin-horizontal: var(--space-8);
+  --custom-message-margin-left-content-cozy: 58px;
+}
+
+/* The message goes on under it. */
+.sample::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 40px;
+  background: linear-gradient(to right, transparent, var(--background-base-lowest));
+  inset-inline-end: 0;
+}
+
+.message {
+  overflow: hidden;
+  width: 255px;
+  margin-top: -8px;
+  padding-top: var(--space-8);
+}
+
+.label {
+  margin: -2px 0;
+  padding: 6px;
+  color: var(--text-subtle);
+  background-color: var(--background-surface-higher);
+}
+
+.selected .label {
+  color: var(--interactive-text-active);
+  background-color: var(--background-mod-subtle);
+}

@@ -43,6 +43,7 @@
 
 .custom {
   position: static;
+  max-width: 740px;
 }
 
 .bar {

@@ -1,0 +1,18 @@
+.preview {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.theme {
+  background-color: var(--background-base-low);
+}
+
+.message {
+  padding-block: 16px;
+}
+
+.notice {
+  padding: 8px 16px;
+  background-color: var(--background-mod-subtle);
+}

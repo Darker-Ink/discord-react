@@ -12,7 +12,7 @@ interface DraftState<Values> {
 }
 
 const hasChanges = <Values extends object>(changes: Partial<Values>, saved: Values) => {
-  return (Object.keys(changes) as (keyof Values)[]).some((key) => !isEqual(changes[key], saved[key]));
+  return (Object.keys(changes) as (keyof Values)[]).some((key) => key in saved && !isEqual(changes[key], saved[key]));
 };
 
 /** What's changed on a page and not saved yet. It's outside of the page because the bar at the bottom needs it too. */

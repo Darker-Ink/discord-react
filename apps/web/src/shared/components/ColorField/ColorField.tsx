@@ -25,6 +25,12 @@ export interface ColorFieldProps extends FieldOwnProps {
   defaultColor: number;
 
   presets?: readonly number[];
+
+  /** Where the picker for other colors opens. */
+  pickerPosition?: 'bottom' | 'right';
+
+  /** Empty for the space around the colors that they have by themselves. */
+  pickerClassName?: string;
 }
 
 /** Two big buttons (default and custom) next to a grid of preset colors. */
@@ -33,6 +39,8 @@ export const ColorField = ({
   onChange,
   defaultColor,
   presets = PRESET_COLORS,
+  pickerPosition = 'bottom',
+  pickerClassName = styles.picker,
   disabled,
   ...fieldProps
 }: ColorFieldProps) => {
@@ -50,7 +58,7 @@ export const ColorField = ({
   const renderCustomButton = (props: CustomColorButtonProps) => (
     <Popout
       targetElementRef={customButtonRef}
-      position="bottom"
+      position={pickerPosition}
       renderPopout={() => <CustomColorPicker value={value ?? defaultColor} onChange={onChange} />}
     >
       {(triggerProps) => (
@@ -70,7 +78,7 @@ export const ColorField = ({
   return (
     <Field {...fieldProps} disabled={disabled}>
       <ColorPicker
-        className={styles.picker}
+        className={pickerClassName}
         colors={presets}
         value={value ?? defaultColor}
         defaultColor={defaultColor}

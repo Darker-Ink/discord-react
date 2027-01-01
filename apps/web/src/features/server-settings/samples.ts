@@ -94,6 +94,7 @@ export const samples: ModalSamples = {
     'Stickers page': openPage('stickers'),
     'Soundboard page': openPage('soundboard'),
     Invites: openPage('invites'),
+    'Roles page': openPage('roles'),
 
     'Delete server': () => serverSettingsModals.deleteServer.open({ guild }),
     'Delete server, without MFA': () => serverSettingsModals.deleteServerByName.open({ guild }),

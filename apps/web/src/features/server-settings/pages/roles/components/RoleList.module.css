@@ -1,0 +1,53 @@
+.description {
+  margin-bottom: 16px;
+}
+
+.search {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.help {
+  margin-top: 8px;
+}
+
+/* As wide as the rows, which have their handles in the space next to the page. */
+.header {
+  display: flex;
+  margin-block: 32px 8px;
+  margin-inline: 0 -8px;
+  padding-inline-end: 8px;
+}
+
+.name,
+.members {
+  color: var(--text-default);
+  font-weight: var(--font-weight-semibold);
+  font-size: 14px;
+}
+
+.name {
+  flex: 0 1 273px;
+}
+
+.members {
+  flex: 0 0 112px;
+  text-align: end;
+  margin-inline-start: 16px;
+}
+
+.buttons {
+  flex: 1 0 88px;
+  margin-inline-start: 16px;
+}
+
+.empty {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 61px;
+  padding-top: 1px;
+  color: var(--text-muted);
+}

@@ -1,0 +1,26 @@
+.scroller {
+  height: 100%;
+}
+
+.page {
+  box-sizing: border-box;
+  width: calc(100% - 56px);
+  min-width: 228px;
+  max-width: 508px;
+  padding-block-end: 60px;
+  padding-inline: 24px 42px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-bottom: 16px;
+  padding: 60px 8px 16px;
+  background-color: var(--background-base-low);
+  margin-inline: -8px;
+}
+
+.raised {
+  box-shadow: var(--elevation-low);
+}

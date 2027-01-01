@@ -1,0 +1,48 @@
+.title {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+/* The boost level that the server needs for it. */
+.level {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 1px 6px 1px 2px;
+  color: var(--text-strong);
+  background-color: var(--background-mod-normal);
+  border-radius: var(--radius-lg);
+  margin-inline-start: 4px;
+}
+
+.unlocked {
+  color: var(--guild-boosting-pink);
+}
+
+.description {
+  margin-bottom: 16px;
+}
+
+.icon {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  height: 80px;
+  color: var(--interactive-text-default);
+  background: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+}
+
+.image {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}

@@ -1,0 +1,11 @@
+.scroller {
+  position: absolute;
+  inset: 0;
+}
+
+.page {
+  box-sizing: border-box;
+  min-width: 460px;
+  max-width: 740px;
+  padding: 60px 40px 80px;
+}

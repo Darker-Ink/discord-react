@@ -1,0 +1,55 @@
+.item {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 34px;
+  margin-bottom: var(--space-4);
+  padding: var(--space-xs);
+  color: var(--text-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-inline-start: -6px;
+}
+
+.item:hover {
+  background-color: var(--background-mod-subtle);
+}
+
+.item:active,
+.selected,
+.selected:hover {
+  background-color: var(--background-mod-strong);
+}
+
+.linked {
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+.lock {
+  color: var(--interactive-text-default);
+  margin-inline-start: 4px;
+}
+
+/* Where the role goes when it's dropped. */
+.dropBefore::before,
+.dropAfter::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  height: 4px;
+  background-color: var(--green-360);
+  border-radius: 2px;
+  box-shadow: 0 0 3px rgb(0 0 0 / 40%);
+  inset-inline: 0;
+}
+
+.dropBefore::before {
+  top: -2px;
+}
+
+.dropAfter::after {
+  bottom: -2px;
+}

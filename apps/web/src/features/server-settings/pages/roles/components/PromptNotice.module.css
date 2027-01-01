@@ -1,0 +1,17 @@
+.notice {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background-color: var(--background-base-lower);
+  border-radius: 3px;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--text-default);
+}
+
+.powerful {
+  color: var(--icon-feedback-warning);
+}

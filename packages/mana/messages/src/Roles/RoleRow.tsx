@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type MouseEventHandler, type Ref } from 'react';
+import { useLayoutEffect, useRef, type HTMLAttributes, type MouseEventHandler, type Ref } from 'react';
 import clsx from 'clsx';
 import { Clickable, IconButton, Text, Tooltip, useMergeRefs } from '@discord-mana/components';
 import {
@@ -117,6 +117,10 @@ export interface RoleRowProps {
   onClickMembers?: MouseEventHandler<HTMLElement>;
   /** Opens the role's menu (right click, and the More button, which only shows with it). */
   onContextMenu?: MouseEventHandler<HTMLElement>;
+  /** Turns off the More button, for a role whose menu would be empty. */
+  disableMenu?: boolean;
+  /** More attributes of the row, like the handlers of the app's drag and drop. */
+  rowProps?: HTMLAttributes<HTMLElement>;
   /** The drag handle was hovered (the client only lets a role be dragged from it). */
   onDragHandleHoverChange?: (hovered: boolean) => void;
   className?: string;
@@ -138,6 +142,8 @@ export const RoleRow = ({
   onClick,
   onClickMembers,
   onContextMenu,
+  disableMenu = false,
+  rowProps,
   onDragHandleHoverChange,
   className,
   ref,
@@ -152,13 +158,22 @@ export const RoleRow = ({
     if (draggable === true) nodeRef.current?.setAttribute('draggable', 'true');
     else nodeRef.current?.removeAttribute('draggable');
   }, [draggable, isDragging]);
+  // Still a `Clickable`, so that it stays the same element: the browser ends a drag when its source is gone.
   if (isDragging)
-    return <div ref={ref as Ref<HTMLDivElement>} className={clsx(styles.roleRow, styles.roleRowDragging, className)} />;
+    return (
+      <Clickable
+        {...rowProps}
+        innerRef={rowRef}
+        tabIndex={-1}
+        className={clsx(styles.roleRow, styles.roleRowDragging, className)}
+      />
+    );
   const lockText =
     locked === 'highest-role' ? i18n.LOCKED_HIGHEST_ROLE : locked === 'higher-role' ? i18n.LOCKED_HIGHER_ROLE : null;
   const isLocked = lockText != null;
   return (
     <Clickable
+      {...rowProps}
       className={clsx(styles.roleRow, className, {
         [styles.roleRowDisableHover!]: disableHover,
         [styles.containerDragBefore!]: dropIndicator === 'before',
@@ -216,8 +231,14 @@ export const RoleRow = ({
           </Tooltip>
         )}
         {onContextMenu != null && (
-          <Tooltip text={i18n.MORE}>
-            <IconButton variant="secondary" aria-label={i18n.MORE} icon={MoreHorizontalIcon} onClick={onContextMenu} />
+          <Tooltip text={i18n.MORE} shouldShow={!disableMenu}>
+            <IconButton
+              variant="secondary"
+              aria-label={i18n.MORE}
+              icon={MoreHorizontalIcon}
+              onClick={onContextMenu}
+              disabled={disableMenu}
+            />
           </Tooltip>
         )}
       </div>
