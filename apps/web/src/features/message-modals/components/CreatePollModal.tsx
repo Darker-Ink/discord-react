@@ -1,10 +1,12 @@
 import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   Button,
   CalendarPlusIcon,
   Checkbox,
   Field,
+  InlineNotice,
   Modal,
   PlusSmallIcon,
   Select,
@@ -15,14 +17,15 @@ import { useSubmit, useCloseGuard } from '@/features/modals';
 import { usePollDraft } from '@/features/message-modals/hooks/usePollDraft';
 import { sendPoll } from '@/features/message-modals/lib/actions';
 import {
+  getDurationLabel,
   isPollEmpty,
+  MAX_ANSWERS,
   MAX_QUESTION_LENGTH,
   POLL_DURATIONS,
   toPollRequest,
   type PollDraft,
 } from '@/features/message-modals/lib/pollDraft';
 import { CREATE_POLL_KEY, pollModals } from '@/features/message-modals/lib/pollModals';
-import { formatSchedule } from '@/features/message-modals/lib/schedule';
 import { scheduleModals } from '@/features/message-modals/lib/scheduleModals';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { PollAnswerField } from './PollAnswerField';
@@ -57,9 +60,8 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
 
   const formRef = useRef<HTMLFormElement>(null);
   const questionRef = useRef<HTMLTextAreaElement>(null);
-  const addButtonRef = useRef<HTMLButtonElement>(null);
+  const postButtonRef = useRef<HTMLButtonElement>(null);
   const answerRefs = useRef(new Map<string, HTMLInputElement | null>());
-  const removeButtonRefs = useRef(new Map<string, HTMLButtonElement | null>());
 
   const { submit, isPending, error } = useSubmit(
     () => sendPoll(channel.id, toPollRequest(draft), scheduledFor),
@@ -103,17 +105,19 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
     }
   };
 
-  const remove = (index: number) => {
-    const neighbor = answers[index + 1] ?? answers[index - 1];
-
-    removeAnswer(answers[index].id);
-
-    // The last answer can't be removed.
-    if (answers.length === 2) {
-      addButtonRef.current?.focus();
+  // The button that had the focus goes away in both, and then Discord goes on at the end.
+  const addFromButton = () => {
+    if (answers.length === MAX_ANSWERS - 1) {
+      addAnswer();
+      postButtonRef.current?.focus();
     } else {
-      removeButtonRefs.current.get(neighbor.id)?.focus();
+      add();
     }
+  };
+
+  const remove = (id: string) => {
+    removeAnswer(id);
+    postButtonRef.current?.focus();
   };
 
   const postOnShortcut = (event: KeyboardEvent) => {
@@ -135,12 +139,10 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
     <form ref={formRef} onSubmit={post} onKeyDown={postOnShortcut}>
       <Modal
         {...props}
-        onClose={() => void requestClose()}
-        title="Create a Poll"
-        notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
+        title={intl.string(t.CREATE_POLL_HEADING)}
         actionBarInput={
           <Checkbox
-            label="Allow Multiple Answers"
+            label={intl.string(t.CREATE_POLL_MULTIPLE_ANSWERS)}
             checked={allowMultiselect}
             onChange={(checked) => update({ allowMultiselect: checked })}
           />
@@ -151,20 +153,31 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
             fullWidth: false,
             variant: scheduledFor ? 'active' : 'secondary',
             icon: CalendarPlusIcon,
-            'aria-label': scheduledFor ? `Scheduling for ${formatSchedule(scheduledFor)}` : 'Schedule Poll',
+            'aria-label': scheduledFor
+              ? intl.formatToPlainString(t.SCHEDULED_MESSAGES_TIMESTAMP_SHORT, { timestamp: scheduledFor })
+              : intl.string(t.SCHEDULED_MESSAGES_SCHEDULE_POLL),
             disabled: isPending,
             onClick: openSchedule,
           },
-          { type: 'submit', variant: 'primary', text: 'Post', loading: isPending, autoFocus: false },
+          {
+            type: 'submit',
+            variant: 'primary',
+            text: intl.string(t.CREATE_POLL_POST),
+            loading: isPending,
+            autoFocus: false,
+            buttonRef: postButtonRef,
+          },
         ]}
       >
         <div className={styles.fields}>
+          {error && <InlineNotice type="critical" role="alert" message={error} />}
+
           <TextArea
             autoFocus
             autosize
             showCharacterCount
-            label="Question"
-            placeholder="What question do you want to ask?"
+            label={intl.string(t.CREATE_POLL_QUESTION_INPUT_LABEL)}
+            placeholder={intl.string(t.CREATE_POLL_QUESTION_PLACEHOLDER)}
             rows={1}
             maxLength={MAX_QUESTION_LENGTH}
             inputRef={questionRef}
@@ -174,7 +187,7 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
           />
 
           <div className={styles.answers}>
-            <Field label="Answers" role="group">
+            <Field label={intl.string(t.CREATE_POLL_ANSWERS_FIELDSET_LABEL)} role="group">
               {answers.map((answer, index) => (
                 <PollAnswerField
                   key={answer.id}
@@ -186,13 +199,10 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
                   emojiPicker={emojiPicker}
                   onTextChange={(text) => setAnswerText(answer.id, text)}
                   onEmojiChange={(emoji) => updateAnswer(answer.id, { emoji })}
-                  onRemove={() => remove(index)}
+                  onRemove={() => remove(answer.id)}
                   onNext={() => goToNextAnswer(index)}
                   inputRef={(input) => {
                     answerRefs.current.set(answer.id, input);
-                  }}
-                  removeButtonRef={(button) => {
-                    removeButtonRefs.current.set(answer.id, button);
                   }}
                 />
               ))}
@@ -202,9 +212,8 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
                   <Button
                     variant="secondary"
                     icon={PlusSmallIcon}
-                    text="Add another answer"
-                    buttonRef={addButtonRef}
-                    onClick={add}
+                    text={intl.string(t.CREATE_POLL_ADD_ANSWER_BUTTON)}
+                    onClick={addFromButton}
                   />
                 </div>
               )}
@@ -213,9 +222,16 @@ export const CreatePollModal = ({ channel, initial, ...props }: CreatePollModalP
 
           <Select
             fullWidth
-            label="Duration"
+            label={intl.string(t.CREATE_POLL_DURATION_LABEL)}
+            aria-label={intl.formatToPlainString(t.CREATE_POLL_DURATION_SELECTION_ARIA_LABEL, {
+              duration: getDurationLabel(duration),
+            })}
             selectionMode="single"
-            options={POLL_DURATIONS.map((option) => ({ id: String(option.value), ...option }))}
+            options={POLL_DURATIONS.map((hours) => ({
+              id: String(hours),
+              value: hours,
+              label: getDurationLabel(hours),
+            }))}
             value={duration}
             onSelectionChange={(value) => update({ duration: value as number })}
           />

@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { ArrowAngleRightUpIcon, showToast, tokens, type APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import type { Destination } from './destinations';
+import { hasSlowmode, type Destination } from './destinations';
 import { forwardModals } from './forwardModals';
 
 /** Forwards only these, for a message with several. */
@@ -34,8 +34,15 @@ interface ForwardOptions {
   onReady: (channelIds: string[]) => void;
 }
 
-const forwardTo = async (channelId: Promise<string>, { message, selection, comment }: ForwardOptions) => {
-  const [result] = await client.messages.forward(message, [await channelId], { ...selection, comment });
+const forwardTo = async (
+  destination: Destination,
+  channelId: Promise<string>,
+  { message, selection, comment }: ForwardOptions,
+) => {
+  const [result] = await client.messages.forward(message, [await channelId], {
+    ...selection,
+    comment: hasSlowmode(destination) ? undefined : comment,
+  });
 
   if (result.status === 'rejected') {
     throw result.reason;
@@ -51,7 +58,10 @@ export const forwardMessage = async (options: ForwardOptions) => {
 
   onReady(found.flatMap((channel) => (channel.status === 'fulfilled' ? [channel.value] : [])));
 
-  const results = await Promise.allSettled(channels.map((channelId) => forwardTo(channelId, options)));
+  const results = await Promise.allSettled(
+    selected.map((destination, index) => forwardTo(destination, channels[index], options)),
+  );
+
   const failed = selected.filter((_, index) => results[index].status === 'rejected');
 
   if (failed.length > 0) {

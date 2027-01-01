@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useRef, type RefObject } from 'react';
 import clsx from 'clsx';
 import {
@@ -78,10 +79,21 @@ export const PollEmojiButton = ({
           animation={Popout.Animation.NONE}
           renderPopout={({ closePopout }) => (
             <div className={styles.menu}>
-              <Menu navId="poll-emoji" aria-label="Update emoji" onClose={closePopout} onSelect={closePopout}>
+              <Menu
+                navId="poll-emoji"
+                aria-label={intl.string(t.CREATE_POLL_UPDATE_EMOJI_MENU_ARIA)}
+                onClose={closePopout}
+                onSelect={closePopout}
+              >
                 <MenuGroup>
-                  <MenuItem id="replace" label="Replace Emoji" action={togglePicker} />
-                  <MenuItem id="remove" label="Remove Emoji" color="danger" action={onRemove} />
+                  <MenuItem id="replace" label={intl.string(t.CREATE_POLL_REPLACE_EMOJI)} action={togglePicker} />
+
+                  <MenuItem
+                    id="remove"
+                    label={intl.string(t.CREATE_POLL_REMOVE_EMOJI)}
+                    color="danger"
+                    action={onRemove}
+                  />
                 </MenuGroup>
               </Menu>
             </div>
@@ -94,8 +106,11 @@ export const PollEmojiButton = ({
               aria-expanded={isPicking || isShown}
               aria-label={
                 emoji
-                  ? `Update emoji, ${convertSurrogateToName(emoji.name, false, emoji.name)}, answer ${answerNumber}`
-                  : `Add emoji, answer ${answerNumber}`
+                  ? intl.formatToPlainString(t.CREATE_POLL_EDIT_EMOJI_ARIA, {
+                      emojiName: convertSurrogateToName(emoji.name, false, emoji.name),
+                      answerNumber,
+                    })
+                  : intl.formatToPlainString(t.CREATE_POLL_ADD_EMOJI_ARIA, { answerNumber })
               }
               onClick={emoji && !isPicking ? openMenu : togglePicker}
             >

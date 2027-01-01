@@ -447,6 +447,8 @@ export const ChannelTextArea = ({
             hasTabWrapper
             pickerIntention={EmojiIntention.CHAT}
             guildId={guildId}
+            // DMs have no server to add one to.
+            showAddEmojiButton={guildId != null}
             closePopout={() => {
               closePopout();
               // After the popout gave the focus back to the button.

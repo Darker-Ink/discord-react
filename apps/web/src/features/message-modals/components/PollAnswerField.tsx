@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { TextInput, TrashIcon } from 'discord-mana';
 import { MAX_ANSWER_LENGTH, type AnswerDraft } from '@/features/message-modals/lib/pollDraft';
@@ -22,7 +23,6 @@ interface PollAnswerFieldProps {
   onNext: () => void;
 
   inputRef: Ref<HTMLInputElement>;
-  removeButtonRef: Ref<HTMLButtonElement>;
 }
 
 export const PollAnswerField = ({
@@ -37,7 +37,6 @@ export const PollAnswerField = ({
   onRemove,
   onNext,
   inputRef,
-  removeButtonRef,
 }: PollAnswerFieldProps) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const [isPicking, setIsPicking] = useState(false);
@@ -61,8 +60,8 @@ export const PollAnswerField = ({
   return (
     <div ref={rowRef}>
       <TextInput
-        aria-label={`Answer ${number}`}
-        placeholder="Type your answer"
+        aria-label={intl.formatToPlainString(t.CREATE_POLL_ANSWER_INPUT_LABEL, { answerNumber: number })}
+        placeholder={intl.string(t.CREATE_POLL_ANSWER_PLACEHOLDER)}
         autoFocus={autoFocus}
         value={answer.text}
         maxLength={MAX_ANSWER_LENGTH}
@@ -88,9 +87,8 @@ export const PollAnswerField = ({
           canRemove
             ? {
                 icon: TrashIcon,
-                'aria-label': `Remove answer ${number}`,
+                'aria-label': intl.formatToPlainString(t.CREATE_POLL_REMOVE_ANSWER_A11Y, { answerNumber: number }),
                 onClick: onRemove,
-                buttonRef: removeButtonRef,
               }
             : undefined
         }

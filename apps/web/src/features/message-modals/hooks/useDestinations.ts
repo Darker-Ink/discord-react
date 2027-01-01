@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer } from 'discord-mana';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getDestinationId, getDestinationName, type Destination } from '@/features/message-modals/lib/destinations';
 import { getDestinations } from '@/features/message-modals/lib/getDestinations';
 import { isOfType, parseSearch, searchDestinations } from '@/features/message-modals/lib/searchDestinations';
@@ -112,9 +112,14 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
 
     if (query !== '') {
       search('', next);
-      searchRef.current?.focus();
     }
   };
+
+  useEffect(() => {
+    if (query === '') {
+      searchRef.current?.focus();
+    }
+  }, [query]);
 
   const searchProps = {
     ref: searchRef,

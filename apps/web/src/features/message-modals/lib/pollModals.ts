@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineConfirm, defineModal } from '@/features/modals';
 import type { MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
@@ -11,17 +12,17 @@ export const pollModals = {
   ),
 
   discardPoll: defineConfirm(({ onDiscard }: { onDiscard: () => void }) => ({
-    title: 'Are you sure?',
-    subtitle: 'Are you sure you want to exit? Any changes made will be lost if you exit now.',
-    confirmText: 'Exit',
-    cancelText: 'Back to editing',
+    title: intl.string(t.CREATE_POLL_MODAL_WARNING_MODAL_TITLE),
+    subtitle: intl.string(t.CREATE_POLL_MODAL_WARNING_UNSAVED_CHANGES_BODY),
+    confirmText: intl.string(t.CREATE_POLL_MODAL_WARNING_UNSAVED_CHANGES_CTA_EXIT),
+    cancelText: intl.string(t.CREATE_POLL_MODAL_WARNING_UNSAVED_CHANGES_BACK_TO_EDITING),
     onConfirm: onDiscard,
   })),
 
   endPoll: defineConfirm(({ message }: { message: MessageReference }) => ({
-    title: 'End Poll Now?',
-    subtitle: 'This will close the poll immediately and reveal the results.',
-    confirmText: 'Okay',
+    title: intl.string(t.POLL_END_EARLY_CONFIRMATION_TITLE),
+    subtitle: intl.string(t.POLL_END_EARLY_CONFIRMATION_TEXT),
+    confirmText: intl.string(t.OKAY),
     variant: 'primary',
     onConfirm: () => client.messages.endPoll(message),
   })),

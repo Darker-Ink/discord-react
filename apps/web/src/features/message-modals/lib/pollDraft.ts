@@ -1,3 +1,4 @@
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { EmojiPickerSelectedEmoji } from 'discord-mana';
 
 export const MAX_ANSWERS = 10;
@@ -7,15 +8,21 @@ export const MAX_ANSWER_LENGTH = 55;
 const DEFAULT_LAYOUT = 1;
 
 /** In hours. */
-export const POLL_DURATIONS = [
-  { value: 1, label: '1 hour' },
-  { value: 4, label: '4 hours' },
-  { value: 8, label: '8 hours' },
-  { value: 24, label: '24 hours' },
-  { value: 72, label: '3 days' },
-  { value: 168, label: '1 week' },
-  { value: 336, label: '2 weeks' },
-];
+export const POLL_DURATIONS = [1, 4, 8, 24, 72, 168, 336];
+
+const DURATION_LABELS: Record<number, PlainMessage> = {
+  72: t.CREATE_POLL_DURATION_OPTION_LABEL_3_DAYS,
+  168: t.CREATE_POLL_DURATION_OPTION_LABEL_7_DAYS,
+  336: t.CREATE_POLL_DURATION_OPTION_LABEL_14_DAYS,
+};
+
+export const getDurationLabel = (hours: number) => {
+  const label = DURATION_LABELS[hours];
+
+  return label
+    ? intl.string(label)
+    : intl.formatToPlainString(t.CREATE_POLL_DURATION_OPTION_LABEL_N_HOURS, { num: hours });
+};
 
 export interface AnswerDraft {
   id: string;
@@ -57,16 +64,16 @@ export const findPollErrors = ({ question, answers }: PollDraft): PollErrors => 
   const errors: PollErrors = { answers: {} };
 
   if (question.trim() === '') {
-    errors.question = 'Oops, you forgot something. Please add a question.';
+    errors.question = intl.string(t.CREATE_POLL_QUESTION_REQUIRED);
   }
 
   if (!answers.some(hasText)) {
-    errors.answers[answers[0].id] = 'Oops, you forgot something. Please add at least one answer.';
+    errors.answers[answers[0].id] = intl.string(t.CREATE_POLL_MINIMUM_ANSWERS_REQUIRED);
   }
 
   for (const answer of answers) {
     if (answer.emoji && !hasText(answer)) {
-      errors.answers[answer.id] = 'Don’t leave the answer field hanging! Please add some text.';
+      errors.answers[answer.id] = intl.string(t.CREATE_POLL_ANSWER_MUST_CONTAIN_TEXT);
     }
   }
 
