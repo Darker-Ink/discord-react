@@ -1,3 +1,4 @@
+import '@/dev/quietReact';
 import 'discord-mana/languages';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
