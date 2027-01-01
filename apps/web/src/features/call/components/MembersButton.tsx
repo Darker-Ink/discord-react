@@ -21,7 +21,7 @@ export const MembersButton = ({ channel }: { channel: Channel }) => {
       renderPopout={() => (
         <HeaderPeople title={intl.formatToPlainString(t.CHANNEL_CALL_MEMBERS_POPOUT_HEADER, { count: people.length })}>
           {people.map(({ state }) => (
-            <VoiceUser key={state.user_id} guildId={guildId} state={state} />
+            <VoiceUser key={state.user_id} channel={channel} guildId={guildId} state={state} />
           ))}
         </HeaderPeople>
       )}
