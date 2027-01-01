@@ -13,6 +13,11 @@ export const getDisplayNames = (users: (NamedUser | undefined)[]) => {
 };
 
 /** The unique name. Bots can still have the old one with four digits. */
+/** Only bots and old accounts still have one. */
+export const hasDiscriminator = ({ discriminator }: Pick<Person, 'discriminator'>) => {
+  return Boolean(discriminator) && discriminator !== '0';
+};
+
 export const getUserTag = ({ username, discriminator }: Pick<Person, 'username' | 'discriminator'>) => {
   return Number(discriminator) > 0 ? `${username}#${discriminator}` : username;
 };

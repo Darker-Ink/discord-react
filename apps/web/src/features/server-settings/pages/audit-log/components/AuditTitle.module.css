@@ -1,0 +1,16 @@
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-strong);
+}
+
+:global(.theme-light) .discriminator {
+  opacity: 0.6;
+}

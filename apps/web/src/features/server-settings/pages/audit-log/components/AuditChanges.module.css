@@ -1,0 +1,9 @@
+.changes {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px 10px;
+}
+
+:global(.theme-light) .changes {
+  background: hsl(var(--primary-100-hsl) / 30%);
+}

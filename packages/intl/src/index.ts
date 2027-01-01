@@ -1,5 +1,5 @@
 export { getLanguageName } from './getLanguageName';
-export { getText, type PlainMessage, type TextSource } from './getText';
+export { getText, type AnyMessage, type PlainMessage, type TextSource } from './getText';
 export { intl } from './intl';
 export { DEFAULT_LOCALE, getDeviceLocale, LOCALES, resolveLocale } from './locales';
 export { t } from './messages';

@@ -1,0 +1,9 @@
+.filters {
+  display: flex;
+  gap: 16px;
+}
+
+.discriminator {
+  line-height: 16px;
+  opacity: 0.6;
+}

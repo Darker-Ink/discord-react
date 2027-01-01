@@ -1,0 +1,9 @@
+.empty {
+  max-width: 300px;
+  margin: 40px auto 0;
+  text-align: center;
+}
+
+.note {
+  margin-top: 8px;
+}

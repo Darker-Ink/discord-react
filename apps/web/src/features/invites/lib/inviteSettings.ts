@@ -21,7 +21,7 @@ export const NEVER_EXPIRES = 0;
 export const DEFAULT_MAX_AGE = 7 * SecondsIn.Day;
 
 /** "7 days" */
-const describeAge = (maxAge: number) => {
+export const describeAge = (maxAge: number) => {
   if (maxAge === NEVER_EXPIRES) {
     return intl.string(t.MAX_AGE_NEVER);
   }

@@ -1,4 +1,5 @@
 import type { LayerPage } from '@/features/settings';
+import { AuditLogPage } from '@/features/server-settings/pages/audit-log/AuditLogPage';
 import { BansPage } from '@/features/server-settings/pages/bans/BansPage';
 import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
@@ -26,6 +27,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   soundboard: { Component: SoundboardPage },
   roles: { Component: RolesPage, layout: 'custom', unsavedChanges: rolesChanges },
   invites: { Component: InvitesPage },
+  'audit-log': { Component: AuditLogPage, layout: 'custom' },
   bans: { Component: BansPage },
 };
 

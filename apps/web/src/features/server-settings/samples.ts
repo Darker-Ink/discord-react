@@ -98,6 +98,7 @@ export const samples: ModalSamples = {
     'Stickers page': openPage('stickers'),
     'Soundboard page': openPage('soundboard'),
     Invites: openPage('invites'),
+    'Audit log page': openPage('audit-log'),
     'Bans page': openPage('bans'),
     'Roles page': openPage('roles'),
 

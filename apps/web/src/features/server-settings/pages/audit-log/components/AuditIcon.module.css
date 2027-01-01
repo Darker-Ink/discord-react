@@ -1,0 +1,16 @@
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  filter: saturate(var(--saturation-factor, 1));
+}
+
+.icon > img {
+  display: block;
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+}

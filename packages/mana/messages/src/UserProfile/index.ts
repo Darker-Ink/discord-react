@@ -163,6 +163,7 @@ export {
   UserProfileTabScroller,
 } from './UserProfileMutuals';
 export {
+  AUTOMOD_AVATAR,
   CONNECTED_ACCOUNT_ICONS,
   GUILD_TAG_BADGES,
   GUILD_TAG_BADGE_COLOR_PRESETS,

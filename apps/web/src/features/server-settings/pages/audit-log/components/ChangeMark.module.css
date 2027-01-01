@@ -1,0 +1,10 @@
+.title {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.details {
+  margin-inline-start: 40px;
+  overflow: hidden;
+}
