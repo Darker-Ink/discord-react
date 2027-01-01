@@ -1,7 +1,8 @@
 import { GuildFeature, GuildVisibility } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
-import { GuildProfilePrivate, Switch, Text } from 'discord-mana';
+import { Anchor, GuildProfilePrivate, Switch, Text } from 'discord-mana';
+import { goToPage } from '@/features/server-settings/lib/goToPage';
 import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
 import type { ProfileSectionProps } from '@/features/server-settings/pages/profile/lib/sectionProps';
 import styles from './VisibilitySection.module.css';
@@ -29,7 +30,11 @@ export const VisibilitySection = ({ profile, values, disabled }: ProfileSectionP
         {isDiscoverable && (
           <Text variant="body-xs/normal" color="text-muted">
             {intl.format(t.GUILD_PROFILE_SETTINGS_VISIBILITY_DISCOVERABLE_DESCRIPTION, {
-              accessLink: (children) => children,
+              accessLink: (children, key) => (
+                <Anchor key={key} onClick={() => goToPage('access')}>
+                  {children}
+                </Anchor>
+              ),
             })}
           </Text>
         )}

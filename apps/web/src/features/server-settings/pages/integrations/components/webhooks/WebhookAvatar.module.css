@@ -26,6 +26,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: 0;
+  box-sizing: content-box;
   width: 18px;
   height: 18px;
   padding: 5px;

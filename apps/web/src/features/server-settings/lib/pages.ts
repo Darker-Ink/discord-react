@@ -1,4 +1,7 @@
 import type { LayerPage } from '@/features/settings';
+import { accessChanges } from '@/features/server-settings/pages/access/AccessBar';
+import { AccessPage } from '@/features/server-settings/pages/access/AccessPage';
+import { accessDraft } from '@/features/server-settings/pages/access/lib/accessValues';
 import { AuditLogPage } from '@/features/server-settings/pages/audit-log/AuditLogPage';
 import { BansPage } from '@/features/server-settings/pages/bans/BansPage';
 import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
@@ -32,6 +35,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   soundboard: { Component: SoundboardPage },
   roles: { Component: RolesPage, layout: 'custom', unsavedChanges: rolesChanges },
   invites: { Component: InvitesPage },
+  access: { Component: AccessPage, unsavedChanges: accessChanges },
   integrations: { Component: IntegrationsPage, unsavedChanges: integrationsChanges },
   'audit-log': { Component: AuditLogPage, layout: 'custom' },
   bans: { Component: BansPage },
@@ -45,5 +49,6 @@ export const resetDrafts = () => {
   engagementDraft.reset();
   widgetDraft.reset();
   templateDraft.reset();
+  accessDraft.reset();
   resetIntegrations();
 };

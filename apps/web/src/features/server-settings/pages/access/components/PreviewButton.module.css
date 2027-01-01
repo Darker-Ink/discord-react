@@ -1,0 +1,12 @@
+.preview {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--text-brand);
+  text-decoration: var(--link-decoration);
+  cursor: pointer;
+}
+
+.preview:hover {
+  text-decoration: underline;
+}

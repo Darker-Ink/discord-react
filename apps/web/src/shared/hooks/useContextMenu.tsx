@@ -1,8 +1,13 @@
 import { FloatingLayer } from 'discord-mana';
-import { useCallback, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 
 export interface ContextMenuProps {
   onClose: () => void;
+}
+
+interface ContextMenuOptions {
+  /** On which side of the mouse it opens. */
+  placement?: ComponentProps<typeof FloatingLayer>['placement'];
 }
 
 /** Where the mouse is, or the middle of the element when the menu is opened with the keyboard. */
@@ -20,7 +25,10 @@ const getMenuPoint = (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement
  * Opens a menu on right click. Put `contextMenu` next to the element, not in it: React sends clicks in the menu to the
  * parents.
  */
-export const useContextMenu = (renderMenu: (props: ContextMenuProps) => ReactNode) => {
+export const useContextMenu = (
+  renderMenu: (props: ContextMenuProps) => ReactNode,
+  { placement = 'right-start' }: ContextMenuOptions = {},
+) => {
   const [point, setPoint] = useState<DOMRect | null>(null);
 
   const openContextMenu = useCallback((event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
@@ -35,7 +43,7 @@ export const useContextMenu = (renderMenu: (props: ContextMenuProps) => ReactNod
     <FloatingLayer
       open
       overrideTargetRect={point}
-      placement="right-start"
+      placement={placement}
       crossAccessFlip={false}
       spacing={0}
       blockPointerEvents

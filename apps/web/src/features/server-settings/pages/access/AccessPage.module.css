@@ -1,0 +1,5 @@
+.divider {
+  align-self: stretch;
+  height: 1px;
+  background: var(--border-subtle);
+}

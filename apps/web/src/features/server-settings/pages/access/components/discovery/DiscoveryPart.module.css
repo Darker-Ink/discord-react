@@ -1,0 +1,25 @@
+.part {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 32px;
+}
+
+.columns {
+  display: flex;
+  gap: 48px;
+}
+
+.control {
+  margin-top: 16px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.upload {
+  position: relative;
+}

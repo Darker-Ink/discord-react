@@ -1,0 +1,32 @@
+.columns {
+  display: flex;
+  gap: 32px;
+}
+
+.column {
+  display: flex;
+  flex-basis: 50%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview {
+  position: relative;
+  height: 100px;
+  overflow: hidden;
+}
+
+.preview::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, var(--background-base-low) 0, transparent 70%);
+  content: '';
+}
+
+.card {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  pointer-events: none;
+}

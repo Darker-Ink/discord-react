@@ -1,0 +1,8 @@
+.text,
+.link {
+  margin-top: 8px;
+}
+
+.link {
+  cursor: pointer;
+}

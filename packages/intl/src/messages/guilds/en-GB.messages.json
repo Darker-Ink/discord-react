@@ -6,6 +6,7 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} has temporarily lost access to some Discord features because it broke Discord’s rules for servers. Please see the [Help Centre]({helpdeskArticle}) for more information.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "This server has temporarily lost access to some Discord features because it broke Discord’s rules for servers. Please see the [Help Centre]({helpdeskArticle}) for more information.",
   "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Which behaviour best describes how this raid is currently disrupting your server? [Learn more about raids](onClick)",
+  "GUILD_SETTINGS_MEMBER_VERIFICATION_CONTINUE_EDITING": "Continue editing",
   "GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_MODAL_TITLE": "Give the user a reason for the denial (OPTIONAL)",
   "GUILD_SETTINGS_TAGS_ADOPT_ALREADY_ADOPTED": "You’ve already adopted this server’s tag",
   "GUILD_SETTINGS_TAGS_ADOPT_MODAL_DESCRIPTION": "Represent your favourite server, everywhere you go on Discord.",

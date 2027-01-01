@@ -1,0 +1,35 @@
+.box {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--card-background-default);
+  box-shadow: var(--shadow-medium);
+}
+
+.header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--background-base-lowest);
+}
+
+.title {
+  margin-bottom: 4px;
+}
+
+.critical {
+  color: var(--text-feedback-critical);
+}
+
+.warning {
+  color: var(--text-feedback-warning);
+}
+
+.item + .item::before {
+  display: block;
+  height: 1px;
+  margin: 0 16px;
+  background-color: var(--border-muted);
+  content: '';
+}

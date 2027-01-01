@@ -43,6 +43,7 @@ export default defineMessages({
   DELETE_SERVER_ENTER_NAME: 'Enter server name',
   DELETE_SERVER_INCORRECT_NAME: "You didn't enter the server name correctly",
   DELETE_SERVER_TITLE: "Delete '{name}'",
+  DESCRIPTION: 'Description',
   DISABLE_INTEGRATION_TITLE: 'Disable Sync',
   DISABLE_INTEGRATION_TWITCH_BODY:
     'Disabling sync will perform the selected expired sub behavior as if all subs have expired.',
@@ -124,6 +125,8 @@ export default defineMessages({
     'Automatically move members to this channel and mute them when they have been idle for longer than the\ninactive timeout. This does not affect browsers.',
   FORM_HELP_INSTANT_INVITE_CHANNEL:
     'If a channel is selected then an invite link will be generated with the widget,\notherwise only online members and voice channels will be provided.',
+  FORM_HELP_NSFW_SERVER:
+    'Users will need to confirm they are over the legal age to view the content in this server [Learn more.]({helpArticleLink})',
   FORM_HELP_SYSTEM_CHANNEL_GUILD_REMINDERS: 'Send helpful tips for server setup.',
   FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGES: 'Send a random welcome message when someone joins this server.',
   FORM_HELP_SYSTEM_CHANNEL_JOIN_MESSAGE_REPLIES: 'Prompt members to reply to welcome messages with a sticker.',
@@ -144,9 +147,11 @@ export default defineMessages({
   FORM_LABEL_INSTANT_INVITE_CHANNEL: 'Invite Channel',
   FORM_LABEL_JSON_API: 'JSON API',
   FORM_LABEL_MEMBERSHIP_EXPIRE_BEHAVIOR: 'Expired Membership Behavior',
+  FORM_LABEL_NSFW_SERVER: 'Age-Restricted Server',
   FORM_LABEL_ONLY_MENTIONS_PLAIN: 'Only @mentions',
   FORM_LABEL_PREMADE_WIDGET: 'Premade Widget',
   FORM_LABEL_SERVER_ID: 'Server ID',
+  FORM_LABEL_SERVER_LANGUAGE: 'Server Primary Language',
   FORM_LABEL_SUB_EXPIRE_BEHAVIOR: 'Expired Sub Behavior',
   FORM_LABEL_SYNCED_MEMBERS: 'Synced Members',
   FORM_LABEL_SYNCED_ROLE: 'Synced Role',
@@ -213,8 +218,60 @@ export default defineMessages({
     'This will determine whether members who have not explicitly set their notification settings receive a notification for every message sent in this server or not.',
   GUILD_SETTINGS_DEFAULT_NOTIFICATION_SETTINGS_TIP:
     'We highly recommend setting this to only @mentions for a Community Server.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_2FA: '2FA Requirement For Moderation Enabled',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_2FA_DESCRIPTION:
+    'Members with moderation powers (e.g. admins or mods) are required to have 2FA enabled to perform moderation actions.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_2FA_DESCRIPTION_FAILING:
+    'This setting will require all members with moderation powers to have 2FA enabled before they can perform moderation actions. This can help protect against compromised admin or mod accounts. [Enable at the bottom of the Safety Setup tab.](onClick)',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_2FA_FAILING: 'Please Enable the [2FA Requirement For Moderation] Setting',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE: 'Meets Age Requirement',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE_DESCRIPTION:
+    'Servers in Discovery have to be at least {minimumGuildAge, plural, one {# week} other {# weeks}} old.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE_DESCRIPTION_FAILING:
+    'Servers in Discovery need to be at least {minimumGuildAge, plural, one {# week} other {# weeks}} old. Please check back on {passDate}.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE_FAILING: 'Server Too Young',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_ASSET_FAILING:
+    'One or more of your server assets are not appropriate for Discovery!',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_DOES_NOT_PASS:
+    'Your server currently **$[does not](doesNotHook)** meet the requirements for Server Discovery',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_ENGAGEMENT_FAILING: 'Your server needs more members who visit and talk weekly.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY: 'Passed Server Activity Requirements',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_DESCRIPTION:
+    'Your community metrics look good! Your server has enough members that regularly visit and talk.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_DESCRIPTION_FAILING:
+    'Uh oh, your server does not currently pass our activity requirements.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_DESCRIPTION_PENDING:
+    'Servers in Discovery must meet certain activity requirements. This takes time to calculate for newer or smaller servers, $[so check back in about a week.](checkBackHook)',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_DESCRIPTION_PENDING_SIZE:
+    "We're unable to calculate your server's activity metrics until your server has at least {minMembers} members. Servers in Discovery must meet certain activity requirements.",
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_FAILING: 'Failed Server Activity Requirements',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_HEALTHY_PENDING: 'Waiting on Server Activity Metrics',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_NSFW_DESCRIPTION_V2: 'Your server assets look appropriate for Discovery!',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_NSFW_FAILING_V2: 'Bad Content Found',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_NSFW_V2: 'No Bad Content',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_RETENTION_FAILING:
+    'Your retention is too low. Try improving your new member onboarding experience.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE: 'Safe Environment',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE_DESCRIPTION:
+    'Thanks for abiding by our Community Guidelines and keeping your server safe!',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE_DESCRIPTION_FAILING_GUIDELINES:
+    'Your server was in violation of our [Terms of Service]({termsURL}) or [Community Server Guidelines]({guidelinesURL}).',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SAFE_FAILING: 'Flagged By Trust & Safety',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SIZE: '{minMembers}+ Members',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SIZE_DESCRIPTION_FAIL:
+    'Your server must have at least {minMembers} members to be eligible.',
+  GUILD_SETTINGS_DISCOVERY_CHECKLIST_SIZE_FAIL: 'Fewer Than {minMembers} Members',
   GUILD_SETTINGS_DISCOVERY_DISABLE_PUBLIC_CONFIRM_TEXT:
     'Disabling Community will also remove your server from Server Discovery.',
+  GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_DESCRIPTION:
+    'This allows info to appear when clicking on a custom emoji or sticker from your server in any chat. Users will be able to see and join your server via the information that is displayed.',
+  GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_DISABLE: 'Disable Emoji/Sticker Information',
+  GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_ENABLE: 'Enable Emoji/Sticker Information',
+  GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_TITLE: 'Show Emoji/Sticker Info When Clicked',
+  GUILD_SETTINGS_DISCOVERY_LOCALE_HELP:
+    'Discord will prioritize this server in search to users who speak the selected language.',
+  GUILD_SETTINGS_DISCOVERY_PRIMARY_CATEGORY_TITLE: 'Server Category',
+  GUILD_SETTINGS_DISCOVERY_SUBCATEGORY_TITLE: 'Subcategories',
   GUILD_SETTINGS_ENGAGEMENT_DESCRIPTION: 'Manage settings that help keep your server active.',
   GUILD_SETTINGS_ENGAGEMENT_SYSTEM_MESSAGES: 'System Messages',
   GUILD_SETTINGS_ENGAGEMENT_WIDGET_DESCRIPTION:
@@ -424,6 +481,46 @@ export default defineMessages({
   INTEGRATION_CREATED_USER_DATE: 'Created on {timestamp, date, medium} by {user}',
   INTEGRATION_MISSING_KICK_PERMISSIONS: 'You do not have permission to kick members from this server.',
   INTEGRATION_MISSING_KICK_PERMISSIONS_SHORT: 'Missing kick permissions!',
+  JOIN_RULES_APPLICATION_BODY:
+    "Add questions to your application. People don't join your server until you approve their application. You'll have the option to DM applicants before approving or denying them.",
+  JOIN_RULES_APPLICATION_EXAMPLES: 'Example questions',
+  JOIN_RULES_APPLICATION_EXAMPLE_FIND_US: 'How did you find us?',
+  JOIN_RULES_APPLICATION_EXAMPLE_GAMES: 'Do you play any of the same games as us?',
+  JOIN_RULES_APPLICATION_EXAMPLE_UNIQUE: 'What makes you unique?',
+  JOIN_RULES_APPLICATION_EXAMPLE_WHY_JOIN: 'Why do you want to join our server?',
+  JOIN_RULES_APPLICATION_QUESTION_COUNT: 'Questions ({currentCount, number}/{maxCount, number})',
+  JOIN_RULES_APPLICATION_TITLE: 'Join Application',
+  JOIN_RULES_APPLY_BODY: 'People must submit an application and be approved to join',
+  JOIN_RULES_APPLY_TITLE: 'Apply to Join',
+  JOIN_RULES_DISCOVERABLE_BANNER: 'Banner',
+  JOIN_RULES_DISCOVERABLE_BANNER_DESCRIPTION:
+    "Choose your server's banner. The recommended minimum size is 1920x1080 and recommended aspect ratio is 16:9.",
+  JOIN_RULES_DISCOVERABLE_BIO_DESCRIPTION: 'How did your server get started, and what makes your crew special?',
+  JOIN_RULES_DISCOVERABLE_BODY: 'Anyone can join your server directly through Server Discovery',
+  JOIN_RULES_DISCOVERABLE_INELIGIBLE: 'Enable Community to access Server Discovery',
+  JOIN_RULES_DISCOVERABLE_PROFILE_DESCRIPTION: 'This is how your server will look in Discovery.',
+  JOIN_RULES_DISCOVERABLE_REMOVED_BODY:
+    "Your server failed to meet the requirements below. Don't worry, you can rejoin once the server meets all the requirements again. Activity requirements are recalculated weekly.",
+  JOIN_RULES_DISCOVERABLE_REMOVED_HEADER: 'Your server has been **$[removed](removedHook)** from Discovery.',
+  JOIN_RULES_DISCOVERABLE_TITLE: 'Discoverable',
+  JOIN_RULES_DISCOVERABLE_TURN_OFF_ADMIN_ONLY: 'Only server administrators can turn off Server Discovery',
+  JOIN_RULES_DISCOVERABLE_TURN_ON_ADMIN_ONLY: 'Only server administrators can turn on Server Discovery',
+  JOIN_RULES_INVITE_ONLY_BODY: 'People can join your server directly with an invite',
+  JOIN_RULES_INVITE_ONLY_TITLE: 'Invite Only',
+  JOIN_RULES_INVITE_RULES: 'Rules',
+  JOIN_RULES_INVITE_SERVER_RULES_BODY: 'Members must agree to rules before they can chat or interact in the server.',
+  JOIN_RULES_INVITE_SERVER_RULES_TITLE: 'Server Rules',
+  JOIN_RULES_NOTICE_DISCOVERY_FILL_IN: 'Fill in the required information to list on Discovery.',
+  JOIN_RULES_NOTICE_DISCOVERY_REQUIREMENTS_NOT_MET:
+    'You cannot set your server to Discoverable because it does not meet requirements.',
+  JOIN_RULES_NOTICE_NEED_MANUAL_FIELD: 'Add a non-server rules question to enable Apply to Join.',
+  JOIN_RULES_RECRUITMENT_DESCRIPTION: 'Allow people who see your server profile to apply.',
+  JOIN_RULES_RECRUITMENT_DISABLED_DESCRIPTION:
+    "You can't enable Apply from Profile if your server has “Private Profile” enabled. You can change this setting in the $[Profile tab](profileLink).",
+  JOIN_RULES_RECRUITMENT_LABEL: 'Apply from Profile',
+  JOIN_RULES_TABBAR_BODY_WITH_HELP_LINK:
+    'Keep your server private, or open it up for more people to join. [Learn More.]({helpdeskArticle})',
+  JOIN_RULES_TABBAR_TITLE: 'How can people join your server?',
   KICK_FROM_SERVER: 'Kick',
   KICK_MEMBERS: 'Kick Members',
   LINKED_ROLES_DEPRECATION_SETTINGS_NOTICE:
@@ -436,6 +533,7 @@ export default defineMessages({
   MANAGE_MESSAGES: 'Manage Messages',
   MANAGE_ROLES: 'Manage Roles',
   MANAGE_SERVER: 'Manage Server',
+  MEMBER_VERIFICATION_ADD_QUESTION: 'Add a question',
   MEMBER_VERIFICATION_CHOICES_REQUIRED_ERROR: 'You need at least two or more choices.',
   MEMBER_VERIFICATION_FIELD_QUESTION: 'Enter your question',
   MEMBER_VERIFICATION_FIELD_QUESTION_REQUIRED_ERROR: 'You must enter a question.',
@@ -444,6 +542,7 @@ export default defineMessages({
   MEMBER_VERIFICATION_FORM_ITEM_TEXT_INPUT: 'Short Answer',
   MEMBER_VERIFICATION_MULTIPLE_CHOICE_ADD: 'Add an option',
   MEMBER_VERIFICATION_MULTIPLE_CHOICE_PLACEHOLDER: 'Option {index, number}',
+  MEMBER_VERIFICATION_RULES_QUESTION: 'Read and Agree to Server Rules',
   MINIMUM_IMAGE_SIZE: 'Minimum Size: **{size}x{size}**',
   MODERATE_MEMBERS_PERMISSION_INTERNAL: 'Moderate Members',
   MODERATION: 'Moderation',
@@ -547,6 +646,32 @@ export default defineMessages({
   SAFETY_REMOVE_RISKY_PERMS_MODAL_TITLE: 'Remove risky permissions',
   SELF_DENY_PERMISSION_TITLE: "Pretty sure you don't want to do this",
   SERVER_DESCIPTION_EMPTY: 'Tell the world a bit about this server.',
+  SERVER_DISCOVERY_CATEGORY: 'Category',
+  SERVER_DISCOVERY_CATEGORY_INPUT_SUBLABEL: 'Choose a subject area that best fits your server.',
+  SERVER_DISCOVERY_CHANNEL_NAMES_FAILING: 'You need to change $[one or more channel names](channelHook)',
+  SERVER_DISCOVERY_DESCRIPTION_FAILING: 'You need to change your $[description](descriptionHook)',
+  SERVER_DISCOVERY_NAME_FAILING: 'You need to change your $[server name](nameHook)',
+  SERVER_DISCOVERY_POPULAR_TAGS: 'Popular Tags',
+  SERVER_DISCOVERY_REACHED_MAX_TAGS: 'Cannot add anymore tags.',
+  SERVER_DISCOVERY_SEARCH_SUBHEADING: 'Help people find your server in search results',
+  SERVER_DISCOVERY_SUBCATEGORY_INPUT_SUBLABEL: 'Get more specific, if you want. You can add up to 5.',
+  SERVER_DISCOVERY_SUGGESTED_TAG_AESTHETIC: 'aesthetic',
+  SERVER_DISCOVERY_SUGGESTED_TAG_ANIME: 'anime',
+  SERVER_DISCOVERY_SUGGESTED_TAG_APPS: 'apps',
+  SERVER_DISCOVERY_SUGGESTED_TAG_ART: 'art',
+  SERVER_DISCOVERY_SUGGESTED_TAG_BOTS: 'bots',
+  SERVER_DISCOVERY_SUGGESTED_TAG_CUTE: 'cute',
+  SERVER_DISCOVERY_SUGGESTED_TAG_DISCORD_BOT: 'discord bot',
+  SERVER_DISCOVERY_SUGGESTED_TAG_FUN: 'fun',
+  SERVER_DISCOVERY_SUGGESTED_TAG_GAMING: 'gaming',
+  SERVER_DISCOVERY_SUGGESTED_TAG_GIVEAWAYS: 'giveaways',
+  SERVER_DISCOVERY_SUGGESTED_TAG_MEMES: 'memes',
+  SERVER_DISCOVERY_SUGGESTED_TAG_SUPPORT: 'support',
+  SERVER_DISCOVERY_TAGS: 'Tags',
+  SERVER_DISCOVERY_TAGS_INPUT_PLACEHOLDER: 'Tags go here.',
+  SERVER_DISCOVERY_TAGS_INPUT_SUBLABEL:
+    'In Server Discovery, you can search by name, description, and tags. You can add up to 10.',
+  SERVER_LANGUAGE_ENGLISH: 'English',
   SOUNDBOARD_ERROR_INVALID_FILE_TYPE: 'Invalid audio file type. {fileType} is not supported.',
   SOUNDBOARD_ERROR_UNPLAYABLE_FILE: 'This audio file could not be read. It may be corrupt or use an unsupported codec.',
   SOUNDBOARD_MODAL_AUDIO_STATE_UPLOADING: 'Uploading Sound...',

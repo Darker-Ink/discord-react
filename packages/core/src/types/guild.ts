@@ -17,6 +17,9 @@ export interface GuildProperties extends Omit<APIGuild, 'roles' | 'emojis' | 'st
 
   premium_features?: PremiumFeatures | null;
 
+  /** What the server's owner says about it, in `GuildNSFWLevel`. `nsfw_level` is what counts. */
+  owner_configured_content_level?: number | null;
+
   /** People need this role to write. */
   verification_role_id?: string | null;
 

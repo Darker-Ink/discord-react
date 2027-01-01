@@ -99,8 +99,11 @@ export default defineMessages({
   GUILD_SETTINGS_MEMBER_VERIFICATION_BULK_REJECT_ACTION: 'Reject All',
   GUILD_SETTINGS_MEMBER_VERIFICATION_BULK_REJECT_PENDING_JOIN_REQUESTS:
     'Turning off manual applications will automatically reject all pending applications.',
+  GUILD_SETTINGS_MEMBER_VERIFICATION_CONTINUE_EDITING: 'Continue Editing',
   GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_APPLICATION: 'Reject',
   GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_MODAL_TITLE: 'Provide a denial reason to the user (OPTIONAL)',
+  GUILD_SETTINGS_MEMBER_VERIFICATION_EDIT_WARNING_DESCRIPTIONG:
+    'You can still make changes, but keep in mind the changes will not affect the existing applications that are pending review.',
   GUILD_SETTINGS_MEMBER_VERIFICATION_EDIT_WARNING_TITLE:
     'You have {count, plural, one {# application} other {# applications}} pending review!',
   GUILD_SETTINGS_MEMBER_VERIFICATION_REVIEW_WARNING_DESCRIPTION:

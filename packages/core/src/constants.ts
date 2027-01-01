@@ -1215,6 +1215,9 @@ export const ClientGuildFeature = {
   /** Shows the "Server Guide". */
   GuildServerGuide: 'GUILD_SERVER_GUIDE',
 
+  /** People have to apply, and someone decides about them. */
+  ManualApproval: 'MEMBER_VERIFICATION_MANUAL_APPROVAL',
+
   MoreEmoji: 'MORE_EMOJI',
   NonCommunityRaidAlerts: 'NON_COMMUNITY_RAID_ALERTS',
 } as const;
@@ -1413,6 +1416,8 @@ export const MaxLength = {
 
   ServerRule: 300,
   FormQuestion: 300,
+  GuildDescription: 300,
+  DiscoveryTag: 30,
   FormChoice: 150,
   FormShortAnswer: 150,
   FormLongAnswer: 1000,
@@ -1455,6 +1460,13 @@ export const MaxCount = {
 
   RecentAvatars: 6,
   ServerRules: 16,
+
+  /** Of a server's application, with its rules. */
+  FormQuestions: 5,
+
+  /** Words to find a server with in Server Discovery. */
+  DiscoveryTags: 10,
+
   FormChoices: 8,
 
   /** Requests to join that can be accepted at a time. */
@@ -1964,6 +1976,7 @@ export const ReadStateType = {
 export const HelpArticle = {
   AgeChecks: '30326565624343',
   AgeRestrictedContent: '115000084051#h_5206f3f2-0ee4-4380-b50a-25319e45bc7c',
+  AgeRestrictedServers: '1500005292701',
   AnnouncementChannels: '360032008192',
   AutoMod: '4421269296535',
   Birthday: '360040724612',
@@ -1980,6 +1993,7 @@ export const HelpArticle = {
   LimitedAccess: '6461420677527',
   LinkedChannels: '29216887858967',
   LinkedRoles: '8063233404823',
+  MemberApplications: '29729107418519',
   MessageNotDelivered: '360060145013',
   MicrophoneInChrome: '205093487',
   MicrophoneInFirefox: '204392448',

@@ -17,7 +17,7 @@ const FollowedForm = ({ guildId, webhook, channels }: WebhookCardProps) => {
 
   return (
     <Stack gap={24}>
-      <div className={styles.row}>
+      <Stack direction="horizontal" gap={16}>
         <TextInput
           label={intl.string(t.INTEGRATIONS_FOLLOWED_CHANNEL_NAME)}
           value={values.name}
@@ -34,7 +34,7 @@ const FollowedForm = ({ guildId, webhook, channels }: WebhookCardProps) => {
           value={values.channel_id}
           onSelectionChange={(channelId) => channelId && change({ channel_id: channelId })}
         />
-      </div>
+      </Stack>
 
       <Divider />
 

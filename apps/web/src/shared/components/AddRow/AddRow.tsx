@@ -1,12 +1,13 @@
 import clsx from 'clsx';
 import { Clickable, PlusSmallIcon, Text } from 'discord-mana';
+import type { KeyboardEvent, MouseEvent } from 'react';
 import styles from './AddRow.module.css';
 
 interface AddRowProps {
   /** Like "Add a rule". */
   text: string;
 
-  onClick: () => void;
+  onClick: (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => void;
   disabled?: boolean;
   className?: string;
 }

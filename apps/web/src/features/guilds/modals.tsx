@@ -53,6 +53,10 @@ export const guildModals = {
     import('./components/PendingApplicationsModal').then((module) => module.PendingApplicationsModal),
   ),
 
+  editApplication: defineModal(() =>
+    import('./components/EditApplicationModal').then((module) => module.EditApplicationModal),
+  ),
+
   serverRules: defineModal(() => import('./components/ServerRulesModal').then((module) => module.ServerRulesModal)),
 
   verificationLevel: defineModal(() =>

@@ -62,6 +62,18 @@ export interface DiscoveryRequirements {
   minimum_age?: number | null;
   protected?: boolean;
   valid_rules_channel?: boolean;
+
+  /** What isn't fit for everyone to see, by what it's about. The channels have the words that were found. */
+  nsfw_properties?: {
+    channels?: string[];
+    channels_banned_keywords?: Record<string, string[]>;
+    name?: string;
+    description?: string;
+    icon?: string;
+    banner?: string;
+    invite_splash?: string;
+    discovery_splash?: string;
+  };
 }
 
 export interface DiscoverySearch {

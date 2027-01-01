@@ -1,0 +1,13 @@
+.item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+.icon {
+  flex: 0 0 20px;
+}
+
+.text {
+  flex: 1 1 auto;
+}

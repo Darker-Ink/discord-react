@@ -1,0 +1,10 @@
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+}

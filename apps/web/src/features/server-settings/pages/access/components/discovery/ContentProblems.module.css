@@ -1,0 +1,7 @@
+.critical {
+  color: var(--text-feedback-critical);
+}
+
+.channels {
+  margin-inline-start: 16px;
+}
