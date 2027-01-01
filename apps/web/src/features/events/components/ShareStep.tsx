@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { CalendarIcon, CloseButton, Heading, Text } from 'discord-mana';
+import { CalendarIcon, Clickable, Heading, Text, XSmallIcon } from 'discord-mana';
 import { EVENT_INVITE_DAYS } from '@/features/events/lib/actions';
 import { CopyField } from '@/shared/components/CopyField';
 import { SparklingIcon } from './SparklingIcon';
@@ -17,9 +17,9 @@ interface ShareStepProps {
 /** The last step after creating an event, with a link to copy. */
 export const ShareStep = ({ inviteUrl, expires, onClose }: ShareStepProps) => (
   <div className={styles.step}>
-    <div className={styles.close}>
-      <CloseButton onClick={onClose} />
-    </div>
+    <Clickable className={styles.close} aria-label={intl.string(t.CLOSE)} onClick={onClose}>
+      <XSmallIcon size="md" color="currentColor" />
+    </Clickable>
 
     <SparklingIcon>
       <CalendarIcon

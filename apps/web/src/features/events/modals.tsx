@@ -31,7 +31,7 @@ export const eventModals = {
   editSeries: defineConfirm(({ onConfirm }: { onConfirm: () => unknown }) => ({
     title: intl.string(t.EDIT_ALL_EVENTS),
     subtitle: intl.string(t.GUILD_EVENT_EDIT_CONFIRM_BODY_CONFIRM),
-    children: intl.format(t.GUILD_EVENT_EDIT_CONFIRM_BODY_EDIT_ALL_HINT, {}),
+    children: <Text variant="body-md/normal">{intl.format(t.GUILD_EVENT_EDIT_CONFIRM_BODY_EDIT_ALL_HINT, {})}</Text>,
     confirmText: intl.string(t.SAVE_EVENT),
     cancelText: intl.string(t.NEVERMIND),
     onConfirm,

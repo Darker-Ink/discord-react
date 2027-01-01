@@ -1,16 +1,19 @@
 .step {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   padding: var(--space-8);
   text-align: center;
 }
 
 .close {
   position: absolute;
-  top: calc(var(--space-12) * -1);
-  inset-inline-end: calc(var(--space-12) * -1);
+  top: var(--space-4);
+  inset-inline-end: var(--space-4);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--interactive-text-hover);
 }
 
 .title {

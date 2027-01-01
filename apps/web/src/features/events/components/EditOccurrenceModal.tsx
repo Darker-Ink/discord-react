@@ -7,6 +7,7 @@ import type { ScheduledEvent } from '@/features/events/lib/types';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { ScheduleFields } from './ScheduleFields';
+import styles from './EditOccurrenceModal.module.css';
 
 interface EditOccurrenceModalProps extends ModalRenderProps {
   event: ScheduledEvent;
@@ -36,6 +37,7 @@ export const EditOccurrenceModal = ({ event, occurrenceId, ...props }: EditOccur
       onSubmit={() => client.scheduledEvents.updateOccurrence(event, occurrenceId, schedule)}
     >
       <ScheduleFields
+        className={styles.schedule}
         schedule={schedule}
         onStartChange={(next) => changeSchedule(next, end)}
         onEndChange={(next) => changeSchedule(start, next)}

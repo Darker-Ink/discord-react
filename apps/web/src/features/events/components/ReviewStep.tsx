@@ -40,7 +40,7 @@ export const ReviewStep = ({ details, error, titleRef }: ReviewStepProps) => {
         </Text>
 
         {error && (
-          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical" role="alert">
+          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical">
             {error}
           </Text>
         )}
