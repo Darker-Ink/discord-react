@@ -8,10 +8,13 @@
   margin-inline-end: -4px;
 }
 
+.picture {
+  border-radius: 50%;
+}
+
 .more {
   display: flex;
   align-items: center;
-  height: 24px;
   padding: 0 8px;
   border-radius: 12px;
   background: var(--background-surface-high);

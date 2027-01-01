@@ -77,6 +77,7 @@ export const StageView = ({ channel, onOpenRequests, overlay }: StageViewProps) 
       {(themeClass) => (
         <div ref={ref} className={`${themeClass} ${styles.view}`}>
           <CallFrame
+            channelId={channel.id}
             idle={idle}
             isAlwaysShown={!isInStage}
             hasShade={isInStage && isScrolled && !start.isShown}

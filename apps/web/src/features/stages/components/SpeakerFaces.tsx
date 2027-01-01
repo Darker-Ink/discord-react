@@ -4,15 +4,17 @@ import { getAvatarURL } from '@/shared/lib/avatars';
 import styles from './SpeakerFaces.module.css';
 
 const MAX_FACES = 10;
-const SIZE = 24;
 
 interface SpeakerFacesProps {
   speakers: VoiceParticipant[];
   channel: Channel;
+
+  /** In pixels. */
+  size?: number;
 }
 
 /** Who's on stage, in one line. */
-export const SpeakerFaces = ({ speakers, channel }: SpeakerFacesProps) => {
+export const SpeakerFaces = ({ speakers, channel, size = 24 }: SpeakerFacesProps) => {
   const shown = speakers.slice(0, speakers.length > MAX_FACES ? MAX_FACES - 1 : MAX_FACES);
   const hiddenCount = speakers.length - shown.length;
 
@@ -27,13 +29,14 @@ export const SpeakerFaces = ({ speakers, channel }: SpeakerFacesProps) => {
               <Mask
                 className={styles.face}
                 mask={isLast ? Mask.Masks.AVATAR_DEFAULT : Mask.Masks.VOICE_USER_SUMMARY_ITEM}
-                width={SIZE}
-                height={SIZE}
+                width={size}
+                height={size}
               >
                 <img
-                  src={getAvatarURL(user, channel.guild_id, { size: SIZE })}
-                  width={SIZE}
-                  height={SIZE}
+                  className={styles.picture}
+                  src={getAvatarURL(user, channel.guild_id, { size })}
+                  width={size}
+                  height={size}
                   alt={name}
                 />
               </Mask>
@@ -43,7 +46,7 @@ export const SpeakerFaces = ({ speakers, channel }: SpeakerFacesProps) => {
       })}
 
       {hiddenCount > 0 && (
-        <Text className={styles.more} variant="body-xs/medium" color="text-default">
+        <Text className={styles.more} style={{ height: size }} variant="body-xs/medium" color="text-default">
           +{hiddenCount}
         </Text>
       )}

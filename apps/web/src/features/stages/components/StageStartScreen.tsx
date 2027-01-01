@@ -44,7 +44,7 @@ export const StageStartScreen = ({ channel, onContinue }: StageStartScreenProps)
 
         {waiting.length > 0 && (
           <div className={styles.waiting}>
-            <SpeakerFaces speakers={waiting} channel={channel} />
+            <SpeakerFaces speakers={waiting} channel={channel} size={16} />
 
             <Text variant="body-sm/normal" color="text-default">
               {describeWaiting(waiting.map(({ name }) => name))}
