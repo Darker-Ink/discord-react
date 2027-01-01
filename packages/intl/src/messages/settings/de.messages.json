@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "Was ist mit all den Bohnen passiert?",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Reduzierte Bewegung",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Mit Einstellung des Computers synchronisieren",
+  "ACCESSIBILITY_PREVIEW": "Vorschau",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Verringere die Sättigung der Farben innerhalb der App für Personen mit Farbempfindlichkeit. Dies wirkt sich nicht auf die Sättigung von Bildern, Videos, Rollenfarben oder sonstigen Nutzer-Inhalten aus.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Sättigung",
+  "APPEARANCE": "Erscheinungsbild",
+  "DEFAULT": "Standard",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Anzeigenamen-Stile",
+  "SETTINGS": "Einstellungen",
+  "THEME": "Farbschema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompakt",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Großflächig",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Passe den Abstand zwischen Server-, Kanal- und Mitgliederlisten an.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI-Dichte",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Schema auf meinen Geräten synchronisieren"
+}

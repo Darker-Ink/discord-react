@@ -20,7 +20,7 @@ export const GradientBar = ({ colors, selected, onSelect }: GradientBarProps) =>
         <Clickable
           key={index}
           role="button"
-          aria-label={`Color ${index + 1}, ${color}`}
+          aria-label={color}
           aria-pressed={index === selected}
           className={clsx(styles.color, index === selected && styles.selected)}
           style={{ left: `${getPosition(index, colors.length)}%`, backgroundColor: color }}

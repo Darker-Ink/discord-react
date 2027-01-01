@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "सभी बीन्स का क्या हुआ",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "मोशन घटाना",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "कंप्यूटर सेटिंग के साथ सिंक करें",
+  "ACCESSIBILITY_PREVIEW": "प्रीव्यू",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "जिन लोगों को कलर सेंसिटिविटी है, उनके लिए ऐप में कलर का सैचुरेशन कम करें. इससे इमेज, वीडियो, रोल कलर या दूसरे यूज़र कॉन्टेंट के सैचुरेशन पर कोई असर नहीं पड़ता है.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "सेचुरेशन",
+  "APPEARANCE": "अपीरंस",
+  "DEFAULT": "डिफ़ॉल्ट",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "डिस्प्ले नेम स्टाइल",
+  "SETTINGS": "सेटिंग",
+  "THEME": "थीम",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "कॉम्पैक्ट",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "बड़ा",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "सर्वर, चैनल और मेंबर की लिस्ट के बीच जगह एडजस्ट करें.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI डेन्सिटी",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "मेरे डिवाइस पर थीम सिंक करें"
+}

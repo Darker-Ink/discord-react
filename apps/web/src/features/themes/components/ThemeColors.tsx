@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import {
   Button,
@@ -53,10 +54,15 @@ export const ThemeColors = ({ colors, onChange }: ThemeColorsProps) => {
         className={styles.picker}
       />
 
-      {hasGradient && <Button {...buttonProps} icon={MinusIcon} text="Remove Color" onClick={removeColor} />}
+      {hasGradient && <Button {...buttonProps} icon={MinusIcon} text={intl.string(t.REMOVE)} onClick={removeColor} />}
 
       {colors.length < MAX_COLORS && (
-        <Button {...buttonProps} icon={PlusMediumIcon} text="Add Color" onClick={addColor} />
+        <Button
+          {...buttonProps}
+          icon={PlusMediumIcon}
+          text={intl.string(t.CUSTOM_THEME_ADD_COLOR_TITLE_CASE)}
+          onClick={addColor}
+        />
       )}
     </Stack>
   );

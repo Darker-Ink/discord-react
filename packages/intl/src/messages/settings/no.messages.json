@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "hva skjedde med alle bønnene",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Redusert bevegelse",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synkroniser med datamaskininnstilling",
+  "ACCESSIBILITY_PREVIEW": "Forhåndsvisning",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reduser fargemetningen i appen for mennesker med fargefølsomhet. Dette påvirker ikke metningen i bilder, videoer, rollefarger eller annet brukerinnhold.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Metning",
+  "APPEARANCE": "Utseende",
+  "DEFAULT": "Standard",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Visningsnavnstiler",
+  "SETTINGS": "Innstillinger",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompakt",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Romslig",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Juster mellomrommet mellom server-, kanal- og medlemslister.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI-tetthet",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Bruk samme tema på alle enheter"
+}

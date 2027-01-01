@@ -771,6 +771,9 @@ importers:
 
   packages/settings:
     dependencies:
+      '@discord-react/intl':
+        specifier: workspace:*
+        version: link:../intl
       react:
         specifier: 'catalog:'
         version: 19.3.1

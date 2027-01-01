@@ -1,0 +1,17 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "qu'est-ce qui est arrivé à tous les haricots",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Mouvement réduit",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synchroniser avec les paramètres de l'ordinateur",
+  "ACCESSIBILITY_PREVIEW": "Aperçu",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Réduit la saturation des couleurs dans l'appli pour les personnes sensibles aux couleurs. Par défaut, ceci n'affecte pas la saturation des images, des vidéos, des couleurs de rôles ou de tout autre contenu des utilisateurs.",
+  "APPEARANCE": "Apparence",
+  "DEFAULT": "Par défaut",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Styles de pseudonymes",
+  "SETTINGS": "Paramètres",
+  "THEME": "Thème",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Compacte",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Spacieuse",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Ajuste l'espacement entre les listes de serveurs, de salons et de membres.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Densité de l'interface",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Synchronise le thème avec mes autres appareils"
+}

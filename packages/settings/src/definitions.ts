@@ -1,6 +1,8 @@
+import type { TextSource } from '@discord-react/intl';
+
 interface SettingOptions<Value> {
-  label: string;
-  description?: string;
+  label: TextSource;
+  description?: TextSource;
   default: Value;
 
   /** Not on the generated settings page. Use it when the setting has its own UI. */
@@ -10,7 +12,7 @@ interface SettingOptions<Value> {
 export type ToggleOptions = SettingOptions<boolean>;
 
 export interface SelectOptions<Value extends string> extends SettingOptions<NoInfer<Value>> {
-  options: readonly { value: Value; label: string }[];
+  options: readonly { value: Value; label: TextSource }[];
 }
 
 export interface SliderOptions extends SettingOptions<number> {
@@ -20,7 +22,8 @@ export interface SliderOptions extends SettingOptions<number> {
   unit?: string;
 }
 
-export interface DataOptions<Value> extends Omit<SettingOptions<Value>, 'hidden'> {
+export interface DataOptions<Value> {
+  default: Value;
   isValid: (value: unknown) => value is Value;
 }
 

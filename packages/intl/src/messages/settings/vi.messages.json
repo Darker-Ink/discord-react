@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "chuyện gì đã xảy ra với tất cả hạt đậu",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Giảm Hiệu Ứng Động",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Đồng bộ với cài đặt máy tính",
+  "ACCESSIBILITY_PREVIEW": "Xem trước",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Giảm độ bão hòa màu sắc trong ứng dụng, dành cho những người nhạy cảm với màu sắc. Cài đặt này không ảnh hưởng đến độ bão hòa của hình ảnh, video, màu vai trò hoặc các nội dung người dùng khác.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Độ Bão Hòa",
+  "APPEARANCE": "Hiển thị",
+  "DEFAULT": "Mặc định",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Kiểu Tên Hiển Thị",
+  "SETTINGS": "Cài đặt",
+  "THEME": "Nền",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Tối giản",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Rộng Rãi",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Điều chỉnh khoảng trống giữa các danh sách máy chủ, danh sách kênh và danh sách thành viên.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Mật Độ UI",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Đồng bộ chủ đề trên các thiết bị của tôi"
+}

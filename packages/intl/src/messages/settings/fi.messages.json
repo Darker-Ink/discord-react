@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "mitä kaikille pavuille tapahtui",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Hillityt liikkeet",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synkronoi tietokoneen kanssa ‑asetus",
+  "ACCESSIBILITY_PREVIEW": "Esikatselu",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Vähennä sovelluksen värikylläisyyttä väriherkkiä käyttäjiä varten. Tämä ei oletusarvoisesti vaikuta kuvien, videoiden, roolivärien tai muun käyttäjän sisällön värikylläisyyteen.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Värikylläisyys",
+  "APPEARANCE": "Ulkoasu",
+  "DEFAULT": "Oletus",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Näyttönimen tyylit",
+  "SETTINGS": "Asetukset",
+  "THEME": "Teema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompakti",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Väljä",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Muuta palvelin-, kanava- ja jäsenluetteloiden välistystä.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Käyttöliittymän asettelutiiviys",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Synkronoi teema laitteideni välillä"
+}

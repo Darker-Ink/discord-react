@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "kur dingo visos pupelės",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Sumažintas judėjimas",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Sinchronizuoti su kompiuterio nustatymu",
+  "ACCESSIBILITY_PREVIEW": "Peržiūra",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Sumažink programėlės spalvų sodrumą – tiems, kas jautrūs spalvoms. Tai neturi įtakos vaizdų, vaizdo įrašų, vaidmenų spalvų ar kito naudotojų turinio spalvų sodrumui.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Sodrumas",
+  "APPEARANCE": "Išvaizda",
+  "DEFAULT": "Numatytasis",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Rodomo vardo stiliai",
+  "SETTINGS": "Nustatymai",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompaktiškas",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Erdvus",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Reguliuok tarpus tarp serverių, kanalų ir narių sąrašų.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Naudotojo sąsajos tankumas",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Sinchronizuoti temą visuose mano įrenginiuose"
+}

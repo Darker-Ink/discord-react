@@ -1,3 +1,4 @@
+import { t } from '@discord-react/intl';
 import {
   isClientThemeSettings,
   isSavedCustomTheme,
@@ -10,64 +11,60 @@ import { data, select, slider, toggle } from '@settings/definitions';
 // The values are the ones discord-mana's AppRoot takes, except saturation, which it wants from 0 to 1.
 export const appearance = defineSettings({
   id: 'appearance',
-  title: 'Appearance',
+  title: t.APPEARANCE,
   settings: {
     theme: select({
-      label: 'Theme',
+      label: t.THEME,
       hidden: true,
       default: 'darker',
       options: [
-        { value: 'light', label: 'Light' },
-        { value: 'dark', label: 'Ash' },
-        { value: 'darker', label: 'Dark' },
-        { value: 'midnight', label: 'Onyx' },
+        { value: 'light', label: t.THEME_LIGHT },
+        { value: 'dark', label: t.THEME_ASH },
+        { value: 'darker', label: t.THEME_DARK },
+        { value: 'midnight', label: t.THEME_ONYX },
       ],
     }),
 
     clientTheme: data<ClientThemeSettings>({
-      label: 'Color theme',
       default: {},
       isValid: isClientThemeSettings,
     }),
 
     lastCustomTheme: data<SavedCustomTheme | null>({
-      label: 'Last custom theme',
       default: null,
       isValid: isSavedCustomTheme,
     }),
 
     lastLocale: data<string>({
-      label: 'Last language',
       default: '',
       isValid: (value) => typeof value === 'string',
     }),
 
     syncTheme: toggle({
-      label: 'Sync theme',
-      description: 'Use the theme of your account, and save it there when you change it.',
+      label: t.USER_SETTINGS_DISPLAY_SYNC_THEME,
       default: true,
     }),
 
     localColorThemes: toggle({
-      label: 'Color themes without Nitro',
-      description: 'They stay on this device. With Nitro you have them everywhere, also with this off.',
+      label: t.CLIENT_SETTING_COLOR_THEMES,
+      description: t.CLIENT_SETTING_COLOR_THEMES_DESCRIPTION,
       default: false,
     }),
 
     density: select({
-      label: 'Density',
-      description: 'How much space there is between things in lists and menus.',
+      label: t.USER_SETTINGS_APPEARANCE_SPACING_TITLE,
+      description: t.USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION,
       default: 'default',
       options: [
-        { value: 'compact', label: 'Compact' },
-        { value: 'default', label: 'Default' },
-        { value: 'cozy', label: 'Spacious' },
+        { value: 'compact', label: t.USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT },
+        { value: 'default', label: t.DEFAULT },
+        { value: 'cozy', label: t.USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS },
       ],
     }),
 
     saturation: slider({
-      label: 'Saturation',
-      description: 'Turn it down for calmer colors.',
+      label: t.ACCESSIBILITY_SETTINGS_SATURATION_TITLE,
+      description: t.ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE,
       default: 100,
       min: 0,
       max: 100,
@@ -76,13 +73,12 @@ export const appearance = defineSettings({
     }),
 
     reducedMotion: select({
-      label: 'Reduced motion',
-      description: 'Show fewer and shorter animations.',
+      label: t.ACCESSIBILITY_PREFERS_REDUCED_MOTION,
       default: 'auto',
       options: [
-        { value: 'auto', label: 'Same as my computer' },
-        { value: 'reduce', label: 'On' },
-        { value: 'no-preference', label: 'Off' },
+        { value: 'auto', label: t.ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL },
+        { value: 'reduce', label: t.CONJURE_SETTINGS_SUMMARY_ON },
+        { value: 'no-preference', label: t.CONJURE_SETTINGS_SUMMARY_OFF },
       ],
     }),
   },

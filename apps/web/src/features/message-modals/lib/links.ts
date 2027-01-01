@@ -1,3 +1,4 @@
+import { t } from '@discord-react/intl';
 import { data, defineSettings, toggle } from '@discord-react/settings';
 
 const isStringList = (value: unknown): value is string[] => {
@@ -6,12 +7,12 @@ const isStringList = (value: unknown): value is string[] => {
 
 export const linkSettings = defineSettings({
   id: 'links',
-  title: 'Links',
+  title: t.CLIENT_SETTINGS_LINKS,
   settings: {
-    askBeforeLeaving: toggle({ label: 'Ask before opening links to websites I don’t trust yet', default: true }),
+    askBeforeLeaving: toggle({ label: t.CLIENT_SETTING_ASK_BEFORE_LEAVING, default: true }),
 
     /** Domains like `example.com`, and protocols like `steam:`. */
-    trusted: data<string[]>({ label: 'Trusted links', default: [], isValid: isStringList }),
+    trusted: data<string[]>({ default: [], isValid: isStringList }),
   },
 });
 

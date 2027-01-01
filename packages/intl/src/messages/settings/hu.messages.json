@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "mi történt a babokkal",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Csökkentett mozgás",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Szinkronizálás a számítógépes beállítással",
+  "ACCESSIBILITY_PREVIEW": "Előnézet",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Csökkentsd a színek telítettségét az alkalmazáson belül a színérzékenyek kedvéért. Ez nem befolyásolja a képek, videók, rangszínek vagy más felhasználói tartalmak telítettségét.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Telítettség",
+  "APPEARANCE": "Megjelenés",
+  "DEFAULT": "Alapértelmezett",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Megjelenítettnév-stílusok",
+  "SETTINGS": "Beállítások",
+  "THEME": "Téma",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompakt",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Tágas",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Módosíthatod a szerver, a csatorna és a taglisták közötti térközt.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Felhasználói felület sűrűsége",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Téma szinkronizálása az eszközeim között"
+}

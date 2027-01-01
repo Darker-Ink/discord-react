@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "τι συνέβη σε όλα τα φασόλια",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Μειωμένη κίνηση",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Συγχρονισμός με τη ρύθμιση του υπολογιστή",
+  "ACCESSIBILITY_PREVIEW": "Προεπισκόπηση",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Μείωσε τον κορεσμό των χρωμάτων εντός της εφαρμογής, για άτομα με ευαισθησία στα χρώματα. Αυτό δεν επηρεάζει τον κορεσμό εικόνων, βίντεο, χρωμάτων ρόλων ή άλλου περιεχομένου χρήστη.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Κορεσμός",
+  "APPEARANCE": "Εμφάνιση",
+  "DEFAULT": "Προεπιλογή",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Στυλ εμφανιζόμενου ονόματος",
+  "SETTINGS": "Ρυθμίσεις",
+  "THEME": "Θέμα",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Συμπαγής",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Ευρύχωρη",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Προσάρμοσε το διάστημα μεταξύ των λιστών διακομιστών, καναλιών και μελών.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Πυκνότητα διεπαφής χρήστη",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Συγχρονισμός θέματος στις συσκευές μου"
+}

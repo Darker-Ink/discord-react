@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { appearance } from '@discord-react/settings';
 import { PaintPaletteIcon, getCustomThemeGradient, isThemeLight, useThemeContext } from 'discord-mana';
 import { openThemeEditor } from '@/features/themes/lib/themeEditor';
@@ -25,7 +26,7 @@ export const CustomThemeSwatch = ({ selected, disabled }: CustomThemeSwatchProps
   return (
     <ThemeSwatch
       id="custom"
-      name="Custom Theme"
+      name={intl.string(t.CUSTOM_THEME_OPTION_TOOLTIP)}
       background={background}
       selected={selected}
       disabled={disabled}

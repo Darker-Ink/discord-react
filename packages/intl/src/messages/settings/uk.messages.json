@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "що сталося з усіма бобами",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Зменшений рух",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Синхронізація з налаштуваннями комп'ютера",
+  "ACCESSIBILITY_PREVIEW": "Попередній перегляд",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Зменшує насиченість кольорів у програмі для людей із чутливістю до кольору. Це не впливає на насиченість зображень, відео, кольорів ролей та інший контент користувача.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Насиченість",
+  "APPEARANCE": "Зовнішній вигляд",
+  "DEFAULT": "Типові",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Стилі відображуваного імені",
+  "SETTINGS": "Налаштування",
+  "THEME": "Оформлення",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Компактне",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Просторий",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Налаштування інтервалів між переліками серверів, каналів й учасників.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Щільність інтерфейсу",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Синхронізувати оформлення на моїх пристроях"
+}

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { SavedCustomTheme } from '@discord-react/settings';
 import { Button, CloseButton, DiceIcon, ScrollerThin, Stack, Text, createRandomTheme } from 'discord-mana';
 import { getEditableTheme } from '@/features/themes/lib/clientTheme';
@@ -20,26 +21,26 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
   const isChanged = JSON.stringify(draft) !== JSON.stringify(saved);
 
   return (
-    <aside aria-label="Custom theme" className={styles.panel}>
+    <aside aria-label={intl.string(t.CUSTOM_THEME_EDITOR_HEADER)} className={styles.panel}>
       <ScrollerThin className={styles.scroller}>
         <div className={styles.content}>
           <header className={styles.header}>
-            <Text variant="body-md/semibold">Customize your theme</Text>
+            <Text variant="body-md/semibold">{intl.string(t.CUSTOM_THEME_EDITOR_HEADER)}</Text>
             <CloseButton size="sm" onClick={closeThemeEditor} />
           </header>
 
-          <EditorSection title="Appearance">
+          <EditorSection title={intl.string(t.CUSTOM_THEME_APPEARANCE_SECTION)}>
             <BaseThemeToggle value={theme} onChange={(next) => editTheme({ theme: next })} />
           </EditorSection>
 
-          <EditorSection title="Colors">
+          <EditorSection title={intl.string(t.CUSTOM_THEME_COLORS_SECTION)}>
             <ThemeColors colors={colors} onChange={(next) => editTheme({ colors: next })} />
           </EditorSection>
 
-          <EditorSection title="Controls">
+          <EditorSection title={intl.string(t.CUSTOM_THEME_CONTROLS_SECTION)}>
             {colors.length > 1 && (
               <ThemeSlider
-                label="Gradient Direction"
+                label={intl.string(t.CUSTOM_THEME_EDITOR_GRADIENT_DIRECTION)}
                 unit="°"
                 value={gradientAngle}
                 max={360}
@@ -49,7 +50,7 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
             )}
 
             <ThemeSlider
-              label="Color Intensity"
+              label={intl.string(t.CUSTOM_THEME_EDITOR_COLOR_INTENSITY)}
               unit="%"
               value={baseMix}
               max={100}
@@ -62,14 +63,14 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
               variant="secondary"
               fullWidth
               icon={DiceIcon}
-              text="Surprise Me!"
+              text={intl.string(t.CUSTOM_THEME_SURPRISE_ME)}
               onClick={() => editTheme(createRandomTheme())}
             />
 
             <Button
               variant="secondary"
               fullWidth
-              text="Reset"
+              text={intl.string(t.RESET)}
               disabled={!isChanged}
               onClick={() => editTheme(getEditableTheme())}
             />
@@ -78,8 +79,8 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
       </ScrollerThin>
 
       <footer className={styles.footer}>
-        <Button variant="secondary" fullWidth text="Cancel" onClick={closeThemeEditor} />
-        <Button fullWidth text="Apply" onClick={applyDraft} />
+        <Button variant="secondary" fullWidth text={intl.string(t.BACK)} onClick={closeThemeEditor} />
+        <Button fullWidth text={intl.string(t.APPLY)} onClick={applyDraft} />
       </footer>
     </aside>
   );

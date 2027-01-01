@@ -1,3 +1,4 @@
+import { getText, intl, t } from '@discord-react/intl';
 import { appearance } from '@discord-react/settings';
 import { COLOR_THEMES, EASTER_EGG_THEME, RAW_COLORS, Stack } from 'discord-mana';
 import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
@@ -30,12 +31,12 @@ export const ThemePicker = () => {
 
   return (
     <Stack gap={24}>
-      <ThemeSwatchGroup title="Default Themes">
+      <ThemeSwatchGroup title={intl.string(t.USER_SETTINGS_APPEARANCE_DEFAULT_THEMES_TITLE)}>
         {appearance.settings.theme.options.map(({ value, label }) => (
           <ThemeSwatch
             key={value}
             id={value}
-            name={label}
+            name={getText(label)}
             background={BASE_THEME_COLORS[value]}
             selected={hasBaseTheme && theme === value}
             className={styles.baseTheme}
@@ -44,7 +45,7 @@ export const ThemePicker = () => {
         ))}
       </ThemeSwatchGroup>
 
-      <ThemeSwatchGroup title="Color Themes">
+      <ThemeSwatchGroup title={intl.string(t.USER_SETTINGS_APPEARANCE_GRADIENT_THEME_TITLE_REFRESH)}>
         <CustomThemeSwatch selected={hasCustomTheme} disabled={locked} />
 
         {COLOR_THEMES.map((colorTheme, index) => (

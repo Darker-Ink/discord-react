@@ -1,3 +1,4 @@
+import { getText } from '@discord-react/intl';
 import type { Setting, SettingsGroup } from '@discord-react/settings';
 import { Select, Slider, Switch } from 'discord-mana';
 
@@ -8,8 +9,14 @@ interface SettingControlProps {
 }
 
 export const SettingControl = ({ group, name, setting }: SettingControlProps) => {
-  const { label, description } = setting;
   const value = group.use(name);
+
+  if (setting.type === 'data') {
+    return null;
+  }
+
+  const label = getText(setting.label);
+  const description = setting.description && getText(setting.description);
 
   switch (setting.type) {
     case 'toggle':
@@ -29,7 +36,11 @@ export const SettingControl = ({ group, name, setting }: SettingControlProps) =>
           description={description}
           selectionMode="single"
           fullWidth
-          options={setting.options.map((option) => ({ id: option.value, ...option }))}
+          options={setting.options.map((option) => ({
+            id: option.value,
+            value: option.value,
+            label: getText(option.label),
+          }))}
           value={String(value)}
           onSelectionChange={(next) => {
             if (typeof next === 'string') {
@@ -52,8 +63,5 @@ export const SettingControl = ({ group, name, setting }: SettingControlProps) =>
           formatValue={(next) => `${next}${setting.unit ?? ''}`}
         />
       );
-
-    case 'data':
-      return null;
   }
 };

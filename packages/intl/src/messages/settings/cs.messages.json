@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "co se stalo se všemi fazolemi",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Redukce animací",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synchronizovat s nastavením počítače",
+  "ACCESSIBILITY_PREVIEW": "Náhled",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Umožňuje snížit sytost barev v aplikaci, což ocení uživatelé s poruchami vnímání barev. Úprava tohoto nastavení neovlivní sytost obrázků, videí, barev rolí ani ostatního uživatelského obsahu.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Sytost",
+  "APPEARANCE": "Vzhled",
+  "DEFAULT": "Výchozí",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Styly zobrazovaného jména",
+  "SETTINGS": "Nastavení",
+  "THEME": "Motiv",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompaktní",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Prostorný",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Přizpůsob si prostor mezi seznamy serverů, kanálů a členů.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Hustota UI",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Synchronizovat motiv na mých zařízeních"
+}

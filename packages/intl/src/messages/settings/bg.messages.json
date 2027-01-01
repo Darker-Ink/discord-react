@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "какво се случи с всички бобчета",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Намалено движение",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Настройка за „Синхронизиране с компютър“",
+  "ACCESSIBILITY_PREVIEW": "Визуализация",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Намали наситеността на цветовете в приложението за хора с чувствителност към цветове. Това не засяга наситеността на изображенията, видеата, цветовете за ролите или друго потребителско съдържание.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Наситеност",
+  "APPEARANCE": "Външен вид",
+  "DEFAULT": "По подразбиране",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Стилове за име на екран",
+  "SETTINGS": "Настройки",
+  "THEME": "Тема",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Компактен",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Просторно",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Коригирай разстоянието между сървър, канал и списък с членове.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI плътност",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Синхронизиране на темата на всичките ми устройства"
+}

@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "fasulyelere ne oldu?",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Azaltılmış Hareketlilik",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Bilgisayarla senkronize et",
+  "ACCESSIBILITY_PREVIEW": "Ön İzleme",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Renk duyarlılıkları olanlar için uygulamadaki renklerin doygunluğunu azaltır. Bu ayar görsellerin, videoların, rol renklerinin veya diğer kullanıcı içeriklerinin doygunluğunu etkilemez.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Doygunluk",
+  "APPEARANCE": "Görünüm",
+  "DEFAULT": "Varsayılan",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Görünen Ad Stilleri",
+  "SETTINGS": "Ayarlar",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Sıkışık",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Geniş",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Sunucu, kanal ve üye listeleri arasındaki boşluğu ayarla.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Kullanıcı Arayüzü Yoğunluğu",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Cihazlarımda temayı senkronize et"
+}

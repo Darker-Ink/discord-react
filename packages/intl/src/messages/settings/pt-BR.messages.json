@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "o que aconteceu com todos os feijões",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Movimento Reduzido",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Sincronizar com computador",
+  "ACCESSIBILITY_PREVIEW": "Prévia",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reduza a saturação de cores dentro do app para pessoas com sensibilidade a cores. Isso não afeta a saturação de imagem, vídeo, cores dos cargos ou outros conteúdos de usuário.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Saturação",
+  "APPEARANCE": "Aparência",
+  "DEFAULT": "Padrão",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Estilos de nome exibido",
+  "SETTINGS": "Configurações",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Compacto",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Espaçoso",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Ajuste o espaço entre as listas de servidores, de canais e de membros.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Densidade da interface",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Sincronizar tema em meus dispositivos"
+}

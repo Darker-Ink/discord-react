@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "cosa è successo a tutti i fagioli",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Animazione ridotta",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Sincronizza con l'impostazione del computer",
+  "ACCESSIBILITY_PREVIEW": "Anteprima",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Riduce la saturazione dei colori nell'app, per chi soffre di sensibilità cromatica. Non influisce sulla saturazione di immagini, video, colori dei ruoli e altri contenuti forniti dagli utenti.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Saturazione",
+  "APPEARANCE": "Aspetto",
+  "DEFAULT": "Predefinito",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Stili nome visualizzato",
+  "SETTINGS": "Impostazioni",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Compatto",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Spazioso",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Regola lo spazio tra le liste di server, canali e membri.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Densità UI",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Sincronizza il tema su tutti i miei dispositivi"
+}

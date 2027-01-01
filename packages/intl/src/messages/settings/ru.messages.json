@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "куда делись все бобы",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Пониженное движение",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Синхронизировать с настройкой на компьютере",
+  "ACCESSIBILITY_PREVIEW": "Предпросмотр",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Уменьшает насыщенность цветов в приложении для людей, чувствительных к ярким цветам. Не влияет на насыщенность изображений, видео, цветов ролей или другого пользовательского контента.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Насыщенность",
+  "APPEARANCE": "Внешний вид",
+  "DEFAULT": "По умолчанию",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Стили отображаемого имени",
+  "SETTINGS": "Настройки",
+  "THEME": "Тема",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Компактное",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Просторная",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Настраивает интервалы между списками серверов, каналов и участников.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Плотность интерфейса",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Синхронизировать тему на моих устройствах"
+}

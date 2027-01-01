@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "vad hände med alla bönor",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Minskad rörelse",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synka med datorinställning",
+  "ACCESSIBILITY_PREVIEW": "Förhandsgranskning",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Minska färgmättnaden i appen för de med färgkänslighet. Det här påverkar inte färgmättnaden i bilder, videor, rollfärger eller annat användarinnehåll.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Färgmättnad",
+  "APPEARANCE": "Utseende",
+  "DEFAULT": "Standard",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Visningsnamnsstilar",
+  "SETTINGS": "Inställningar",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompakt",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Luftig",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Justera utrymmet mellan server-, kanal- och medlemslistor.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI-täthet",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Synkronisera tema mellan mina enheter"
+}

@@ -1,0 +1,17 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "Wat is er met alle bonen gebeurd?",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Bewegingsvermindering",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synchroniseren met computerinstelling",
+  "ACCESSIBILITY_PREVIEW": "Voorbeeld",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Verlaag de verzadiging van kleuren in de app voor mensen die gevoelig zijn voor kleuren. Dit heeft geen invloed op de verzadiging van afbeeldingen, video's, rolkleuren of andere gebruikerscontent.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Verzadiging",
+  "APPEARANCE": "Weergave",
+  "DEFAULT": "Standaard",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Weergavenaamstijlen",
+  "SETTINGS": "Instellingen",
+  "THEME": "Thema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Ruim",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Pas de ruimte aan tussen server-, kanaal- en ledenlijsten.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI-dichtheid",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Thema synchroniseren op mijn apparaten"
+}

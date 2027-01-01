@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "co się stało z fasolkami",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Redukcja ruchu",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synchronizuj z ustawieniami komputera",
+  "ACCESSIBILITY_PREVIEW": "Podgląd",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Pozwala obniżyć nasycenie kolorów w aplikacji dla osób wrażliwych na kolory. Opcja ta nie wpływa na nasycenie obrazów, filmów, kolorów ról ani innych treści użytkowników.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Saturacja",
+  "APPEARANCE": "Wygląd",
+  "DEFAULT": "Domyślny",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Style wyświetlanej nazwy",
+  "SETTINGS": "Ustawienia",
+  "THEME": "Motyw",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompaktowy",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Przestrzenny",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Dostosuj przestrzeń pomiędzy listami serwerów, kanałów i członków.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Zagęszczenie elementów w interfejsie",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Synchronizuj motyw na wszystkich moich urządzeniach"
+}

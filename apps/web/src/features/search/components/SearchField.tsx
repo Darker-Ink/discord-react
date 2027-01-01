@@ -1,4 +1,5 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { XSmallIcon, Clickable, MagnifyingGlassIcon } from 'discord-mana';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchPlace } from '@/features/search/hooks/useSearchPlace';
@@ -8,7 +9,7 @@ import styles from './SearchField.module.css';
 const OpenSearchField = ({ channel }: { channel: Channel }) => {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const label = `Search ${useSearchPlace(channel)}`;
+  const label = intl.formatToPlainString(t.SEARCH_CONTEXT_PLACEHOLDER, { name: useSearchPlace(channel) });
 
   const clear = () => {
     setQuery('');
@@ -45,7 +46,7 @@ const OpenSearchField = ({ channel }: { channel: Channel }) => {
 
       <Clickable
         className={styles.button}
-        aria-label={query ? 'Clear' : 'Search'}
+        aria-label={intl.string(query ? t.CLEAR : t.SEARCH)}
         tabIndex={query ? 0 : -1}
         onClick={query ? clear : () => inputRef.current?.focus()}
       >

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { CloseButton, Heading, ScrollerAuto } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ThemePicker } from '@/features/themes';
@@ -13,7 +14,7 @@ export const SettingsScreen = () => {
     <ScrollerAuto className={styles.screen}>
       <main className={styles.content}>
         <header className={styles.header}>
-          <Heading variant="heading-xxl/semibold">Settings</Heading>
+          <Heading variant="heading-xxl/semibold">{intl.string(t.SETTINGS)}</Heading>
           <CloseButton onClick={() => navigate('/')} />
         </header>
 

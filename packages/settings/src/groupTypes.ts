@@ -1,3 +1,4 @@
+import type { TextSource } from '@discord-react/intl';
 import type { Setting, SettingValue } from './definitions';
 
 export type SettingDefinitions = Record<string, Setting>;
@@ -6,8 +7,8 @@ export type SettingKey<Settings extends SettingDefinitions> = keyof Settings & s
 
 export interface SettingsDeclaration<Settings extends SettingDefinitions = SettingDefinitions> {
   id: string;
-  title: string;
-  description?: string;
+  title: TextSource;
+  description?: TextSource;
   settings: Settings;
 }
 

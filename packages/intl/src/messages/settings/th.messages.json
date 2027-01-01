@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "เกิดอะไรขึ้นกับถั่วทั้งหมด",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "การลดการเคลื่อนไหว",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "ซิงค์กับการตั้งค่าคอมพิวเตอร์",
+  "ACCESSIBILITY_PREVIEW": "แสดงตัวอย่าง",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "ลดความอิ่มสีของสีภายในแอป สำหรับผู้ที่มีความไวต่อสี การตั้งค่านี้จะไม่ส่งผลต่อความอิ่มสีของรูปภาพ วิดีโอ สีบทบาท หรือเนื้อหาอื่น ๆ ของผู้ใช้",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "ความอิ่มตัว",
+  "APPEARANCE": "หน้าตา",
+  "DEFAULT": "ค่าเดิม",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "สไตล์ชื่อที่แสดง",
+  "SETTINGS": "การตั้งค่า",
+  "THEME": "ธีม",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "กะทัดรัด",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "กว้าง",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "ปรับระยะห่างระหว่างเซิร์ฟเวอร์ ช่อง และรายชื่อสมาชิก",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "ความหนาแน่นของ UI",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "ซิงค์ธีมข้ามอุปกรณ์ของฉัน"
+}

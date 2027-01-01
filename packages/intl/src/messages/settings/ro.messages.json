@@ -1,0 +1,17 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "ce s-a întâmplat cu fasolea mea?",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Mișcare redusă",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Sincronizează cu setarea computerului",
+  "ACCESSIBILITY_PREVIEW": "Previzualizează",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reduce saturația culorilor în aplicație pentru persoanele cu sensibilitate la culori. Setarea nu afectează saturația imaginilor, clipurilor video, culorilor pentru roluri sau a altui conținut al utilizatorilor.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Saturație",
+  "APPEARANCE": "Aspect",
+  "DEFAULT": "Implicit",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Stiluri pentru numele afișat",
+  "SETTINGS": "Setări",
+  "THEME": "Temă",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Spațios",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Ajustează spațiul dintre listele de servere, canale și membri.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Densitate UI",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Sincronizează tema pe toate dispozitivele mele"
+}

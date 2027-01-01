@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "qué pasó con todos los frijoles",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Movimiento reducido",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Sincronizar con la configuración de la computadora",
+  "ACCESSIBILITY_PREVIEW": "Previsualizar",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reduce la saturación de los colores en la aplicación para quienes tienen sensibilidad al color. De manera predeterminada, esto no afecta la saturación de imágenes, videos, colores de rol ni otros contenidos proporcionados por usuarios.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Saturación",
+  "APPEARANCE": "Apariencia",
+  "DEFAULT": "Predeterminado",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Estilos de nombre para mostrar",
+  "SETTINGS": "Configuración",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Compacto",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Espacioso",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Ajusta el espacio entre las listas de miembros, servidores y canales.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Densidad de la IU",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Sincronizar tema en todos mis dispositivos"
+}

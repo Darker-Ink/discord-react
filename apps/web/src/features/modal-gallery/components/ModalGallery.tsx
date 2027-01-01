@@ -1,3 +1,4 @@
+import { getText } from '@discord-react/intl';
 import { useEffect } from 'react';
 import { appearance } from '@discord-react/settings';
 import { Button, Heading, ScrollerAuto, Select, Text } from 'discord-mana';
@@ -42,7 +43,7 @@ export const ModalGallery = () => {
             <Select
               label="Theme"
               selectionMode="single"
-              options={themes.map((option) => ({ id: option.value, ...option }))}
+              options={themes.map(({ value, label }) => ({ id: value, value, label: getText(label) }))}
               value={theme}
               onSelectionChange={(next) => appearance.set('theme', next as typeof theme)}
             />

@@ -1,37 +1,38 @@
+import { t } from '@discord-react/intl';
 import { defineSettings } from '@settings/defineSettings';
 import { toggle } from '@settings/definitions';
 
 export const profiles = defineSettings({
   id: 'profiles',
-  title: 'Profiles and names',
+  title: t.CLIENT_SETTINGS_PROFILES,
   settings: {
     clanTags: toggle({
-      label: 'Server tags',
-      description: "Show the server tag next to people's names.",
+      label: t.CLIENT_SETTING_SERVER_TAGS,
+      description: t.CLIENT_SETTING_SERVER_TAGS_DESCRIPTION,
       default: true,
     }),
 
     avatarDecorations: toggle({
-      label: 'Avatar decorations',
-      description: "Show the decorations around people's avatars.",
+      label: t.CLIENT_SETTING_AVATAR_DECORATIONS,
+      description: t.CLIENT_SETTING_AVATAR_DECORATIONS_DESCRIPTION,
       default: true,
     }),
 
     profileEffects: toggle({
-      label: 'Profile effects',
-      description: "Play the animated effects on people's profiles.",
+      label: t.CLIENT_SETTING_PROFILE_EFFECTS,
+      description: t.CLIENT_SETTING_PROFILE_EFFECTS_DESCRIPTION,
       default: true,
     }),
 
     nameplates: toggle({
-      label: 'Nameplates',
-      description: 'Show the backgrounds behind names in the member list and direct messages.',
+      label: t.CLIENT_SETTING_NAMEPLATES,
+      description: t.CLIENT_SETTING_NAMEPLATES_DESCRIPTION,
       default: true,
     }),
 
     displayNameStyles: toggle({
-      label: 'Display name styles',
-      description: 'Show names in the fonts, colors and effects people picked.',
+      label: t.DISPLAY_NAME_STYLES_SETTING_TITLE,
+      description: t.CLIENT_SETTING_DISPLAY_NAME_STYLES_DESCRIPTION,
       default: true,
     }),
   },

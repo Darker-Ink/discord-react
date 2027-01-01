@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "hvad skete der med alle bønnerne",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Reduceret bevægelse",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Synkroniser med computerindstilling",
+  "ACCESSIBILITY_PREVIEW": "Forhåndsvisning",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Reducer farvemætningen i appen for dem med farvefølsomhed. Dette påvirker ikke farvemætningen af billeder, videoer, rollefarver eller andet brugerindhold.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Farvemætning",
+  "APPEARANCE": "Udseende",
+  "DEFAULT": "Standard",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Vist navn-stilarter",
+  "SETTINGS": "Indstillinger",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompakt",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Rummelig",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Juster afstanden mellem server-, kanal- og medlemslister.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "UI-tæthed",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Synkroniser tema på tværs af mine enheder"
+}

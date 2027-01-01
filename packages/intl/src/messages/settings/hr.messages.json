@@ -1,0 +1,18 @@
+{
+  "ACCESSIBILITY_EXAMPLE_MESSAGE_1": "što se dogodilo sa svim tim grahom",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION": "Smanjeni pokreti",
+  "ACCESSIBILITY_PREFERS_REDUCED_MOTION_AUTO_LABEL": "Sinkroniziraj s postavkom računala",
+  "ACCESSIBILITY_PREVIEW": "Pretpregled",
+  "ACCESSIBILITY_SETTINGS_SATURATION_SUBTITLE": "Smanji zasićenost boja unutar aplikacije za one koji su osjetljivi na boje. To ne utječe na zasićenost slika, videa, boje uloga ili drugih korisničkih sadržaja.",
+  "ACCESSIBILITY_SETTINGS_SATURATION_TITLE": "Zasićenost",
+  "APPEARANCE": "Izgled",
+  "DEFAULT": "Zadano",
+  "DISPLAY_NAME_STYLES_SETTING_TITLE": "Stilovi zaslonskog imena",
+  "SETTINGS": "Postavke",
+  "THEME": "Tema",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_COMPACT": "Kompaktan",
+  "USER_SETTINGS_APPEARANCE_CHANNEL_LIST_LAYOUT_SPACIOUS": "Prostrano",
+  "USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION": "Prilagodi razmak između popisa servera, kanala i članova.",
+  "USER_SETTINGS_APPEARANCE_SPACING_TITLE": "Gustoća UI-ja",
+  "USER_SETTINGS_DISPLAY_SYNC_THEME": "Sinkroniziraj temu na mojim uređajima"
+}

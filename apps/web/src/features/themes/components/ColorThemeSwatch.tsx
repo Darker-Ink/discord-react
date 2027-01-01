@@ -1,5 +1,6 @@
 import { getColorThemeGradient, isThemeDark, type ColorTheme } from 'discord-mana';
 import { applyColorTheme } from '@/features/themes/lib/clientTheme';
+import { getColorThemeName } from '@/features/themes/lib/colorThemeNames';
 import { ThemeSwatch } from './ThemeSwatch';
 
 interface ColorThemeSwatchProps {
@@ -17,7 +18,7 @@ export const ColorThemeSwatch = ({ colorTheme, onSelect, ...props }: ColorThemeS
     <ThemeSwatch
       {...props}
       id={String(colorTheme.id)}
-      name={colorTheme.name}
+      name={getColorThemeName(colorTheme)}
       background={`linear-gradient(${shade}, ${shade}), ${getColorThemeGradient(colorTheme)}`}
       onSelect={() => {
         applyColorTheme(colorTheme);
