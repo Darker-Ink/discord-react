@@ -154,10 +154,9 @@ export interface ListInput extends GroupInput {
   useMoreDescription?: () => ReactNode;
 }
 
-export interface AccordionInput extends Omit<GroupInput, 'title' | 'useTitle' | 'description' | 'useDescription'> {
+export interface AccordionInput extends Omit<GroupInput, 'title' | 'useTitle'> {
   title: TextSource;
   expandedTitle: TextSource;
-  description?: TextSource;
 }
 
 export interface CategoryInput extends GroupInput {

@@ -1,6 +1,6 @@
 import { t } from '@discord/i18n';
 import { defineSettings } from '@settings/defineSettings';
-import { toggle } from '@settings/definitions';
+import { choice, toggle } from '@settings/definitions';
 import { desktopPlatform } from '@settings/desktopPlatform';
 
 /** They're only for this device, like in Discord. */
@@ -28,5 +28,8 @@ export const notifications = defineSettings({
       description: t.USER_SETTINGS_NOTIFICATIONS_SHOW_BADGE_BODY,
       default: true,
     }),
+
+    /** Which messages are read out loud. */
+    spokenMessages: choice(['all', 'current-channel', 'none'], 'none'),
   },
 });

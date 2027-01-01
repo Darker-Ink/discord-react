@@ -9,6 +9,7 @@ export const sounds = defineSettings({
   settings: {
     message: toggle({ label: t.NEW_MESSAGE, default: true }),
     messageInView: toggle({ label: t.USER_SETTINGS_CURRENT_CHANNEL_NOTIFICATION_SETTING, default: false }),
+    incomingRing: toggle({ label: t.SOUND_INCOMING_RING, default: true }),
 
     isMuted: toggle({
       label: t.SOUND_DISABLE_ALL,
