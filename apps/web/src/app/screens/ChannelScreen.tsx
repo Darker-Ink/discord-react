@@ -12,6 +12,7 @@ import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
 import { addRecentChannel } from '@/shared/lib/recentChannels';
 import { getChannelPath } from '@/shared/lib/routes';
+import { useLeaveRemovedGuild } from './useLeaveRemovedGuild';
 
 /** The channel to open when the address only has the server. */
 const useFirstChannel = (guildId: string | null) => {
@@ -29,6 +30,8 @@ export const ChannelScreen = () => {
   const channel = useChannel(channelId);
   const first = useFirstChannel(guildId);
   const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId;
+
+  useLeaveRemovedGuild(guildId);
 
   useEffect(() => {
     if (isOpen && channelId) {
