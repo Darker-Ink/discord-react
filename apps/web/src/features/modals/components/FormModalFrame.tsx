@@ -1,4 +1,3 @@
-import { intl, t } from '@discord-react/intl';
 import {
   ExpressiveModal,
   InlineNotice,

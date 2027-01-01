@@ -1,8 +1,9 @@
 import { navigate } from 'wouter/use-browser-location';
 import { renderQuickSwitcherMenu } from '@/features/account/components/quick-switcher/QuickSwitcherMenu';
 import { openConversation } from '@/features/dms';
+import { openSettings } from '@/features/settings';
 import { client } from '@/shared/lib/client';
-import { getChannelPath, getOpenGuildId, SETTINGS_PATH } from '@/shared/lib/routes';
+import { getChannelPath, getOpenGuildId } from '@/shared/lib/routes';
 import { getData } from './quickSwitcher/getData';
 import { parseSearch, searchQuickSwitcher } from './quickSwitcher/searchQuickSwitcher';
 import type { QuickSwitcherResult } from './quickSwitcher/types';
@@ -39,7 +40,7 @@ const goTo = (result: QuickSwitcherResult) => {
 
     // The settings are the only one so far.
     case 'page':
-      return navigate(SETTINGS_PATH);
+      return openSettings();
 
     case 'link':
       return navigate(result.url);
