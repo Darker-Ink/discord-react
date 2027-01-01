@@ -9,6 +9,9 @@ const store = createStore<{ open: HeaderPopout | null }>(() => ({ open: null }))
 
 export const openHeaderPopout = (name: HeaderPopout) => store.setState({ open: name });
 
+/** For the channel that's about to open. */
+export const openHeaderPopoutNext = (name: HeaderPopout) => setTimeout(() => openHeaderPopout(name));
+
 const closeHeaderPopout = (name: HeaderPopout) => {
   if (store.getState().open === name) {
     store.setState({ open: null });

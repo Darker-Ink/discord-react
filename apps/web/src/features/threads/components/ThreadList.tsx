@@ -19,7 +19,7 @@ const LOAD_DISTANCE = 200;
 
 export interface ThreadListProps {
   channelId: string;
-  onOpen: (thread: Channel) => void;
+  onOpen: (thread: Channel, isInPanel: boolean) => void;
 
   /** Missing when the user can't. */
   onCreate?: () => void;

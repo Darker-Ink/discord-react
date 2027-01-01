@@ -1,7 +1,6 @@
 import { getMessageLimit, type Channel } from '@discord-react/core';
-import { ChannelTextArea, MessageUploads, type ChannelTextAreaHandle, type CommandOptionUpload } from 'discord-mana';
+import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
-import { useStore } from 'zustand';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { useContentWarning } from '@/features/composer/hooks/useContentWarning';
 import { useComposerFocus } from '@/features/composer/hooks/useComposerFocus';
@@ -9,6 +8,7 @@ import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
 import { usePendingReply } from '@/features/composer/hooks/usePendingReply';
 import { useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
+import { useUploads } from '@/features/composer/hooks/useUploads';
 import { explainTooLong, findSendProblem, type SendProblem } from '@/features/composer/lib/checkMessage';
 import { getContentWarning } from '@/features/composer/lib/contentWarnings';
 import { stopReply } from '@/features/composer/lib/composerStore';
@@ -18,16 +18,7 @@ import { MESSAGE_INPUT } from '@/features/composer/lib/inputType';
 import { registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
-import {
-  addUploads,
-  clearUploads,
-  explainUploadProblem,
-  modifyUpload,
-  removeUpload,
-  toOutgoingFile,
-  toggleSpoiler,
-  uploadStore,
-} from '@/features/composer/lib/uploads';
+import { addUploads, clearUploads, explainUploadProblem, toOutgoingFile } from '@/features/composer/lib/uploads';
 import { messageModals } from '@/features/message-modals';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
@@ -36,11 +27,10 @@ import { client } from '@/shared/lib/client';
 import { AttachMenu } from './AttachMenu';
 import styles from './MessageInput.module.css';
 import { ReplyBar } from './ReplyBar';
+import { Uploads } from './Uploads';
 
 /** Keeps the text and the focus. */
 const KEEP_TYPING = { shouldClear: false, shouldRefocus: true };
-
-const NO_UPLOADS: CommandOptionUpload[] = [];
 
 interface MessageInputProps {
   channel: Channel;
@@ -56,7 +46,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
   const editorRef = useRef<ChannelTextAreaHandle>(null);
   const [draft, setDraft] = useDraft(id);
   const reply = usePendingReply(id);
-  const uploads = useStore(uploadStore, (state) => state[id]) ?? NO_UPLOADS;
+  const uploads = useUploads(id);
   const limit = getMessageLimit(useCurrentUser());
   const canUpload = useCanUpload(channel);
   const isImmune = useIsSlowModeImmune(id);
@@ -168,15 +158,7 @@ export const MessageInput = ({ channel, isDisabled, onTooEarly }: MessageInputPr
         resolvers={resolvers}
         emojiPickerProps={emojiPicker}
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
-        attachments={
-          <MessageUploads
-            uploads={uploads}
-            onToggleSpoiler={(uploadId) => toggleSpoiler(id, uploadId)}
-            onModify={(uploadId) => modifyUpload(id, uploadId)}
-            onRemove={(uploadId) => removeUpload(id, uploadId)}
-            onClear={() => clearUploads(id)}
-          />
-        }
+        attachments={<Uploads channelId={id} />}
         renderAttachButton={(className) => (
           <AttachMenu channel={channel} isDisabled={isDisabled} className={className} />
         )}

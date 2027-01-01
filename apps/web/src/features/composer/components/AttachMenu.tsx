@@ -1,4 +1,5 @@
-import { isThread, Permissions, type Channel } from '@discord-react/core';
+import { Permissions, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   AppsIcon,
   AttachButton,
@@ -13,6 +14,8 @@ import {
   type MenuIconComponent,
 } from 'discord-mana';
 import { useRef } from 'react';
+import { useCanCreateThreads } from '@/features/threads/hooks/useThreadPrivacy';
+import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { messageModals } from '@/features/message-modals';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { getScheduleLabels } from '@/features/composer/lib/getScheduleLabels';
@@ -40,10 +43,9 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
   const inputRef = useRef<HTMLInputElement>(null);
   const { can } = usePermissions(channel.id);
   const emojiPicker = useEmojiPicker(channel);
-  const canHaveThreads = channel.guild_id !== undefined && !isThread(channel);
+  const canCreateThreads = useCanCreateThreads(channel);
   const canUpload = useCanUpload(channel);
   const canSendPolls = !isDisabled && can(Permissions.SendPolls);
-  const canCreateThreads = canHaveThreads && can(Permissions.CreatePublicThreads);
 
   const createPoll = () => void messageModals.createPoll.open({ channelId: channel.id, emojiPicker });
 
@@ -71,7 +73,10 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
         renderPopout={({ closePopout }) => (
           <Menu navId="channel-attach" aria-label="More message options" onClose={closePopout} onSelect={undefined}>
             {canUpload && renderItem('Upload a File', FileUpIcon, () => inputRef.current?.click())}
-            {canCreateThreads && renderItem('Create Thread', ThreadPlusIcon)}
+
+            {canCreateThreads &&
+              renderItem(intl.string(t.CREATE_THREAD), ThreadPlusIcon, () => openNewThread(channel.id))}
+
             {canSendPolls && renderItem('Create Poll', PollsIcon, createPoll)}
             {!isDisabled && renderItem('Use Apps', AppsIcon)}
 

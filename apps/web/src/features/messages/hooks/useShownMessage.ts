@@ -1,6 +1,7 @@
 import type { Message } from '@discord-react/core';
 import type { APIMessage } from 'discord-mana';
 import { useMemo } from 'react';
+import { useMessageThread } from '@/features/messages/hooks/useMessageThread';
 import { getHiddenReason } from '@/features/messages/lib/getHiddenReason';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useMember } from '@/shared/hooks/useEntities';
@@ -13,8 +14,10 @@ export const useShownMessage = (message: Message, guildId: string | null): APIMe
   const member = useMember(guildId, message.webhook_id ? null : author.id);
   const hiddenReason = useClientStore('relationships', (state) => (replied ? getHiddenReason(state, replied) : null));
 
+  const thread = useMessageThread(message);
+
   return useMemo(() => {
-    const shown = { ...message, guild_id: guildId ?? undefined, member: member ?? message.member };
+    const shown = { ...message, guild_id: guildId ?? undefined, member: member ?? message.member, thread };
 
     if (replied && hiddenReason) {
       const content = hiddenReason === 'blocked' ? 'Blocked message' : 'Ignored message';
@@ -24,5 +27,5 @@ export const useShownMessage = (message: Message, guildId: string | null): APIMe
 
     // Both have Discord's types, only not the same version of them.
     return shown as APIMessage;
-  }, [message, guildId, member, replied, hiddenReason]);
+  }, [message, guildId, member, replied, hiddenReason, thread]);
 };

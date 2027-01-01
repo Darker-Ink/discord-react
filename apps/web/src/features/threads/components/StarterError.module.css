@@ -1,0 +1,19 @@
+.row {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline-start: var(--space-16);
+  overflow: hidden;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.row[data-is-shown] {
+  grid-template-rows: 1fr;
+  margin-block-start: var(--space-8);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 0;
+}

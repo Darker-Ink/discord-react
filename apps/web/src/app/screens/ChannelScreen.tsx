@@ -2,6 +2,7 @@ import { isTextBased, isVocal } from '@discord-react/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { ChatView } from '@/features/chat';
+import { showThreadPanel } from '@/features/threads';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel } from '@/shared/hooks/useEntities';
@@ -22,7 +23,7 @@ const useFirstChannel = (guildId: string | null) => {
 
 /** What's next to the channel list. */
 export const ChannelScreen = () => {
-  const { guildId, channelId, messageId } = useCurrentRoute();
+  const { guildId, channelId, threadId, messageId } = useCurrentRoute();
   const channel = useChannel(channelId);
   const first = useFirstChannel(guildId);
   const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId;
@@ -38,6 +39,12 @@ export const ChannelScreen = () => {
   }, [isOpen, guildId, channelId]);
 
   useEffect(() => {
+    if (channelId && threadId) {
+      showThreadPanel(channelId, { type: 'thread', threadId });
+    }
+  }, [channelId, threadId]);
+
+  useEffect(() => {
     if (guildId) {
       client.settings.recordUse('place', guildId);
     }
@@ -50,7 +57,7 @@ export const ChannelScreen = () => {
   }, [channelId]);
 
   if (isOpen) {
-    return <ChatView key={channel.id} channelId={channel.id} messageId={messageId} />;
+    return <ChatView key={channel.id} channelId={channel.id} messageId={threadId ? null : messageId} />;
   }
 
   return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;

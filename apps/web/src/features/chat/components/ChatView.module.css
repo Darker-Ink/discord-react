@@ -15,17 +15,9 @@
   min-height: 0;
 }
 
-.conversation {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.messages {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
+/* Leaves room for the edge of the thread that's open next to it. */
+.hasPanel {
+  margin-inline-end: 8px;
+  border-inline-end: 1px solid var(--border-subtle);
+  border-start-end-radius: var(--radius-md);
 }

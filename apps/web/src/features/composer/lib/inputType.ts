@@ -19,3 +19,6 @@ export const EDIT_INPUT: ChatInputType = {
 
 /** On a profile. */
 export const DIRECT_MESSAGE_INPUT: ChatInputType = ChatInputTypes.USER_PROFILE;
+
+/** For the first message of a thread. */
+export const THREAD_INPUT: ChatInputType = { ...ChatInputTypes.THREAD_CREATION, upsellLongMessages: undefined };

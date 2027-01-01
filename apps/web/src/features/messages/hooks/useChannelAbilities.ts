@@ -1,5 +1,6 @@
 import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord-react/core';
 import { useMemo } from 'react';
+import { useThreadPrivacy } from '@/features/threads/hooks/useThreadPrivacy';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import type { ChannelAbilities } from '@/features/messages/lib/getAbilities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -15,8 +16,10 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
   const canManageMessages = !isPrivate && !isLocked && can(Permissions.ManageMessages);
   const canPin = isPrivate || (!isLocked && can(Permissions.PinMessages));
 
+  const { canBePublic: canStartThreads } = useThreadPrivacy(channel);
+
   return useMemo(
-    () => ({ canSend, canAddReactions, canManageMessages, canPin }),
-    [canSend, canAddReactions, canManageMessages, canPin],
+    () => ({ canSend, canAddReactions, canManageMessages, canPin, canStartThreads }),
+    [canSend, canAddReactions, canManageMessages, canPin, canStartThreads],
   );
 };

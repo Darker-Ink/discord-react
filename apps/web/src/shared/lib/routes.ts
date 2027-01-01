@@ -12,9 +12,20 @@ export const SETTINGS_PATH = '/settings';
 
 export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';
 
+/** A thread that's open next to its channel. */
+export const THREAD_ROUTE = '/channels/:guildId/:channelId/threads/:threadId/:messageId?';
+
+/** Both of the above. */
+export const CHANNELS_ROUTE = '/channels/:guildId/*?';
+
 /** `guildId` can be `DIRECT_MESSAGES`. */
 export const getChannelPath = (guildId: string | null | undefined, channelId?: string | null, messageId?: string) => {
   return ['/channels', guildId ?? DIRECT_MESSAGES, channelId, messageId].filter(Boolean).join('/');
+};
+
+/** The thread next to the channel that it's in. */
+export const getThreadPath = (guildId: string, channelId: string, threadId: string, messageId?: string) => {
+  return [getChannelPath(guildId, channelId), 'threads', threadId, messageId].filter(Boolean).join('/');
 };
 
 /** A link that works outside of this client too. */

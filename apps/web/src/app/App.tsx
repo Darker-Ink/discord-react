@@ -13,7 +13,7 @@ import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import {
   AUTHORIZE_LOCATION_PATH,
-  CHANNEL_ROUTE,
+  CHANNELS_ROUTE,
   getChannelPath,
   LOGIN_PATH,
   REGISTER_PATH,
@@ -38,7 +38,7 @@ const LoggedInScreens = () => {
         <Switch>
           <Route path={SETTINGS_PATH} component={SettingsScreen} />
 
-          <Route path={CHANNEL_ROUTE}>
+          <Route path={CHANNELS_ROUTE}>
             <MainLayout>
               <ChannelScreen />
             </MainLayout>

@@ -65,7 +65,12 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
   useEscapeKey(channelId, onEscape);
 
   const context = useMemo(
-    (): MessageContextValue => ({ guildId, viewer: { userId, member, ...getIgnoredMentions(settings) }, channelAbilities, jumpTo }),
+    (): MessageContextValue => ({
+      guildId,
+      viewer: { userId, member, ...getIgnoredMentions(settings) },
+      channelAbilities,
+      jumpTo,
+    }),
     [guildId, userId, member, settings, channelAbilities, jumpTo],
   );
 

@@ -14,6 +14,11 @@ const MAX_TOTAL_SIZE = 500 * 1024 * 1024;
 const { RequestEntityTooLarge: FILE_TOO_LARGE, MaximumNumberOfAttachmentsInAMessageReached: TOO_MANY_FILES } =
   RESTJSONErrorCodes;
 
+const THREAD_SUFFIX = ':thread';
+
+/** For the first message of a thread that the user is making in a channel, in place of the channel's id. */
+export const getThreadUploadsId = (channelId: string) => `${channelId}${THREAD_SUFFIX}`;
+
 /** Channel id to the files that go with the next message. They're gone after a reload, unlike the text. */
 export const uploadStore = createStore<Record<string, CommandOptionUpload[]>>()(() => ({}));
 
@@ -25,7 +30,7 @@ const setUploads = (channelId: string, uploads: CommandOptionUpload[]) => {
 
 const getLimit = (channelId: string) => {
   const { channels, guilds, currentUser } = client.stores;
-  const guildId = channels.getState().channels[channelId]?.guild_id ?? '';
+  const guildId = channels.getState().channels[channelId.replace(THREAD_SUFFIX, '')]?.guild_id ?? '';
 
   return getFileLimit(currentUser.getState().user, guilds.getState().guilds[guildId]);
 };

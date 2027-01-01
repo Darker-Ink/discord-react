@@ -3,6 +3,7 @@ import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { openEditGroup } from '@/features/dms';
 import { ProfilePopout } from '@/features/user-profile';
+import { openThread } from '@/features/threads/lib/openThread';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 import { openHeaderPopout } from './useHeaderPopout';
@@ -38,7 +39,16 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       onOpenGuild: (guildId) => navigate(getChannelPath(guildId)),
       onOpenPins: () => openHeaderPopout('pins'),
       onViewThreads: () => openHeaderPopout('threads'),
-      onOpenThread: (threadId) => void loadThread(threadId).then(() => open(threadId)),
+
+      onOpenThread: async (threadId, { shiftKey }) => {
+        await loadThread(threadId);
+
+        const thread = client.stores.channels.getState().channels[threadId];
+
+        if (thread) {
+          openThread(thread, { isFullView: shiftKey });
+        }
+      },
 
       onEditGroup: (groupId) => {
         const group = client.stores.channels.getState().channels[groupId];

@@ -4,8 +4,15 @@ import { HeaderBar, MoreHorizontalIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { ThreadMenu } from '@/features/channel-list';
 
-/** The last button in the header of a thread. */
-export const ThreadMoreButton = ({ thread }: { thread: Channel }) => {
+interface ThreadMoreButtonProps {
+  thread: Channel;
+
+  /** Next to its channel, where there's less room for buttons. */
+  isInPanel?: boolean;
+}
+
+/** What else can be done with an open thread, in its header. */
+export const ThreadMoreButton = ({ thread, isInPanel = false }: ThreadMoreButtonProps) => {
   const buttonRef = useRef<HTMLElement>(null);
 
   return (
@@ -15,7 +22,7 @@ export const ThreadMoreButton = ({ thread }: { thread: Channel }) => {
       align="right"
       animation={Popout.Animation.NONE}
       autoInvert={false}
-      renderPopout={({ closePopout }) => <ThreadMenu thread={thread} onClose={closePopout} />}
+      renderPopout={({ closePopout }) => <ThreadMenu thread={thread} isInPanel={isInPanel} onClose={closePopout} />}
     >
       {(props, { isShown }) => (
         <HeaderBar.Icon

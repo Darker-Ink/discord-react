@@ -5,10 +5,13 @@ import {
   ThreadMemberFlags,
   type Channel,
 } from '@discord-react/core';
-import { Menu, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { Menu, MenuGroup, MenuItem, StarIcon, WindowLaunchIcon } from 'discord-mana';
 import { channelModals } from '@/features/channels/modals';
+import { openThread } from '@/features/threads/lib/openThread';
 import { joinThread, reopenThread } from '@/features/threads/lib/threadActions';
 import { useCanSend } from '@/shared/hooks/useCanSend';
+import { openHeaderPopoutNext } from '@/shared/hooks/useHeaderPopout';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -21,6 +24,10 @@ import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsIn
 
 interface ThreadMenuProps {
   thread: Channel;
+
+  /** Adds what the full view has buttons for. */
+  isInPanel?: boolean;
+
   onClose: () => void;
 }
 
@@ -31,7 +38,7 @@ const FLAGS = [
 ];
 
 /** What the user can do with a thread. Items without an action don't do anything yet. */
-export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
+export const ThreadMenu = ({ thread, isInPanel = false, onClose }: ThreadMenuProps) => {
   const { id, member, owner_id: ownerId, guild_id: guildId = '', thread_metadata: metadata } = thread;
   const { can } = usePermissions(id);
   const isOwner = useCurrentUser()?.id === ownerId;
@@ -60,6 +67,14 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
           disabled={unreadIds.length === 0}
           action={() => void client.readStates.markRead(id)}
         />
+
+        {isInPanel && (
+          <MenuItem
+            id="open"
+            label={intl.string(t.OPEN_IN_FULL_VIEW)}
+            action={() => openThread(thread, { isFullView: true })}
+          />
+        )}
       </MenuGroup>
 
       <MenuGroup>
@@ -84,6 +99,20 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         {canEdit && <MenuItem id="edit" label="Edit Thread" />}
         {renderCopyItem('Copy Link', getChannelLink(guildId, id))}
       </MenuGroup>
+
+      {isInPanel && (
+        <MenuGroup>
+          <MenuItem
+            id="pins"
+            label={intl.string(t.PINS)}
+            icon={WindowLaunchIcon}
+            action={() => {
+              openThread(thread, { isFullView: true });
+              openHeaderPopoutNext('pins');
+            }}
+          />
+        </MenuGroup>
+      )}
 
       {member && (
         <MenuGroup>

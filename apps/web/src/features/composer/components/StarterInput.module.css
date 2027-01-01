@@ -1,0 +1,8 @@
+.input {
+  width: auto;
+  margin: 0 var(--space-xs) var(--space-xs);
+}
+
+.invalid {
+  border: 1px solid var(--red-400);
+}

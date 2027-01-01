@@ -1,4 +1,5 @@
-import { isThread, type Message } from '@discord-react/core';
+import type { Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,
@@ -23,6 +24,7 @@ import {
 } from 'discord-mana';
 import { startEditing } from '@/features/composer';
 import { openEndPoll, openForward, openReportMessage } from '@/features/message-modals';
+import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
@@ -31,7 +33,6 @@ import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
 import { renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
 import { speak } from '@/features/messages/lib/speak';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
-import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { getChannelLink } from '@/shared/lib/routes';
 
@@ -70,8 +71,6 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
   const { id, channel_id: channelId, content, pinned, sendState } = message;
   const quickReactions = useQuickReactions(QUICK_REACTIONS);
   const isDeveloper = useDeveloperMode();
-  const channel = useChannel(channelId);
-  const isInThread = channel && isThread(channel);
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
 
   return (
@@ -89,7 +88,9 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {abilities.canEdit && renderItem('Edit Message', PencilIcon, () => startEditing(channelId, id))}
         {abilities.canReply && renderItem('Reply', ArrowAngleLeftUpIcon, (event) => reply(message, event))}
         {abilities.canForward && renderItem('Forward', ArrowAngleRightUpIcon, () => void openForward(message))}
-        {abilities.canForward && guildId && !isInThread && renderItem('Create Thread', ThreadIcon)}
+
+        {abilities.canStartThread &&
+          renderItem(intl.string(t.CREATE_THREAD), ThreadIcon, () => openNewThread(channelId, id))}
       </MenuGroup>
 
       <MenuGroup>

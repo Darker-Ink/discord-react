@@ -1,5 +1,5 @@
 import type { Message } from '@discord-react/core';
-import type { MessageResolvers } from 'discord-mana';
+import type { APIMessage, MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
 import { createRowResolvers } from '@/shared/lib/createRowResolvers';
 import { getMentionedIds } from '@/shared/lib/getMentionedIds';
@@ -16,9 +16,14 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
   const members = useClientStore('members', (state) => ids.users.map((id) => state.members[guildId ?? '']?.[id]));
   const channelNames = useClientStore('channels', ({ channels }) => ids.channels.map((id) => channels[id]?.name));
 
+  const latest = useClientStore('messagePreviews', (state) => state.latest[message.id]);
+
   return useMemo(
-    () => createRowResolvers(guildId, parts, canSend),
+    () => ({
+      ...createRowResolvers(guildId, parts, canSend),
+      getThreadMostRecentMessage: () => latest as APIMessage | null | undefined,
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.
-    [guildId, parts, canSend, roles, users, members, channelNames],
+    [guildId, parts, canSend, roles, users, members, channelNames, latest],
   );
 };

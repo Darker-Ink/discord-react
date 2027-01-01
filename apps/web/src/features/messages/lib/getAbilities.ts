@@ -7,6 +7,7 @@ export interface ChannelAbilities {
   canAddReactions: boolean;
   canManageMessages: boolean;
   canPin: boolean;
+  canStartThreads: boolean;
 }
 
 export interface MessageAbilities {
@@ -18,6 +19,7 @@ export interface MessageAbilities {
   canForward: boolean;
   canSuppressEmbeds: boolean;
   canEndPoll: boolean;
+  canStartThread: boolean;
 }
 
 const REPLYABLE = new Set<number>([
@@ -69,6 +71,7 @@ const NOTHING: MessageAbilities = {
   canForward: false,
   canSuppressEmbeds: false,
   canEndPoll: false,
+  canStartThread: false,
 };
 
 export const getAbilities = (message: Message, channel: ChannelAbilities, viewerId: string): MessageAbilities => {
@@ -91,5 +94,6 @@ export const getAbilities = (message: Message, channel: ChannelAbilities, viewer
     canForward: !isSystemMessage(message) && !message.poll,
     canSuppressEmbeds: canModerate && embeds.length > 0,
     canEndPoll: isOwn && hasOpenPoll(message),
+    canStartThread: channel.canStartThreads && !isSystemMessage(message) && !(flags & MessageFlags.HasThread),
   };
 };

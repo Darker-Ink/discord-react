@@ -8,7 +8,9 @@ import { ThreadActivity } from './ThreadActivity';
 
 interface ThreadCardProps {
   threadId: string;
-  onOpen: (thread: Channel) => void;
+
+  /** With shift it opens next to the channel. */
+  onOpen: (thread: Channel, isInPanel: boolean) => void;
 }
 
 export const ThreadCard = ({ threadId, onOpen }: ThreadCardProps) => {
@@ -24,7 +26,11 @@ export const ThreadCard = ({ threadId, onOpen }: ThreadCardProps) => {
 
   return (
     <>
-      <Clickable className={styles.card} onClick={() => onOpen(thread)} onContextMenu={openContextMenu}>
+      <Clickable
+        className={styles.card}
+        onClick={({ shiftKey }) => onOpen(thread, shiftKey)}
+        onContextMenu={openContextMenu}
+      >
         <Heading variant="heading-sm/semibold" color="text-default" lineClamp={1}>
           {thread.name}
         </Heading>

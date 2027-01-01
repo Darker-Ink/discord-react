@@ -2,15 +2,13 @@ import { Permissions, type Channel } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { Button, Dialog, Heading, SearchBar, ThreadIcon } from 'discord-mana';
 import { useState } from 'react';
-import { useLocation } from 'wouter';
+import { useCanCreateThreads } from '@/features/threads/hooks/useThreadPrivacy';
+import { openThread } from '@/features/threads/lib/openThread';
+import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { getChannelPath } from '@/shared/lib/routes';
 import { FoundThreads } from './FoundThreads';
 import styles from './ThreadBrowser.module.css';
 import { ThreadList } from './ThreadList';
-
-/** Making threads isn't built yet. */
-const createThread = () => undefined;
 
 interface ThreadBrowserProps {
   channel: Channel;
@@ -18,14 +16,13 @@ interface ThreadBrowserProps {
 }
 
 export const ThreadBrowser = ({ channel, onClose }: ThreadBrowserProps) => {
-  const [, navigate] = useLocation();
   const [query, setQuery] = useState('');
 
   /** What was searched for. It only changes with enter. */
   const [searchedName, setSearchedName] = useState('');
 
   const { can } = usePermissions(channel.id);
-  const canCreate = can(Permissions.CreatePublicThreads) || can(Permissions.CreatePrivateThreads);
+  const canCreate = useCanCreateThreads(channel);
 
   const changeQuery = (next: string) => {
     setQuery(next);
@@ -35,12 +32,17 @@ export const ThreadBrowser = ({ channel, onClose }: ThreadBrowserProps) => {
     }
   };
 
-  const openThread = (thread: Channel) => {
+  const open = (thread: Channel, isInPanel: boolean) => {
     onClose();
-    navigate(getChannelPath(thread.guild_id, thread.id));
+    openThread(thread, { isFullView: !isInPanel });
   };
 
-  const listProps = { channelId: channel.id, onOpen: openThread, onCreate: canCreate ? createThread : undefined };
+  const createThread = () => {
+    onClose();
+    openNewThread(channel.id);
+  };
+
+  const listProps = { channelId: channel.id, onOpen: open, onCreate: canCreate ? createThread : undefined };
 
   return (
     <Dialog className={styles.browser} aria-label={intl.string(t.THREAD_BROWSER_TITLE)}>

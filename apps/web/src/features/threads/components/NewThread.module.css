@@ -1,0 +1,46 @@
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--background-gradient-lower, var(--background-base-lower));
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The fields are at the bottom, close to the input. */
+.scroller {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.scroller > div {
+  min-height: 0;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-block: var(--space-16);
+  border-radius: 50%;
+  color: var(--icon-subtle);
+  background: var(--background-mod-strong);
+}
+
+.source {
+  padding-block-end: var(--space-24);
+}
+
+.bottom {
+  flex: none;
+}
