@@ -1,0 +1,6 @@
+/* Posts that aren't in view cost nothing. */
+.card {
+  min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 134px;
+}

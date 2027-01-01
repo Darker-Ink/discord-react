@@ -3,6 +3,7 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './forums' };
 
 export default defineMessages({
+  CHAT_INPUT_BUTTON_UPLOAD_MEDIA: 'Add Media',
   EXIT_PREVIEW: 'Exit Preview',
   FORUM_CHANNEL_NO_POST_HISTORY: 'You do not have permission to view the post history of **#{channelName}**.',
   FORUM_CHANNEL_NO_SEARCH_POST_HISTORY: 'You do not have permission to search the post history of **#{channelName}**.',
@@ -27,14 +28,11 @@ export default defineMessages({
   FORUM_NO_POST_WITH_TAG_DESCRIPTION:
     'Be the first to start a conversation with {numTags, plural, one {this tag} other {these tags}}',
   FORUM_NO_POST_WITH_TAG_TITLE: 'There are no posts with {numTags, plural, one {this tag} other {these tags}} yet!',
-  FORUM_POST_ARIA_LABEL: 'Post {title}, {count, plural, one {# message} other {# messages}}',
-  FORUM_POST_BLOCKED_FIRST_MESSAGE: 'Post contains a blocked message',
-  FORUM_POST_CREATED_AT_TOOLTIP: 'Posted {timestamp}',
+  FORUM_POST_AUTOMOD_ERROR:
+    'This post cannot be sent because it contains content blocked by this community. Please revise your post and try again.',
   FORUM_POST_EMPTY_MESSAGE_ERROR: 'A message is required',
   FORUM_POST_EMPTY_TITLE_ERROR: 'A title is required',
   FORUM_POST_GUIDELINES_TITLE: 'Post Guidelines',
-  FORUM_POST_IGNORED_FIRST_MESSAGE: 'Post contains an ignored message',
-  FORUM_POST_MESSAGE_COUNT_SHORT: '{count} New',
   FORUM_POST_MESSAGE_PLACEHOLDER: 'Enter a message...',
   FORUM_POST_TAG_REQUIRED_ERROR: 'A tag is required to create a post in this channel',
   FORUM_POST_TITLE_PLACEHOLDER_FOCUSED: 'Title',
@@ -44,7 +42,6 @@ export default defineMessages({
   FORUM_SEARCH_NO_MATCHING_POSTS: 'No matching posts',
   FORUM_SECTION_ARCHIVED: 'Older Posts',
   FORUM_SORT_AND_VIEW_AY11_LABEL: 'Set sort or view',
-  FORUM_TAGS: 'Tags',
   FORUM_TAG_A11Y_ADD_TAG: 'Add tag, {tagName}',
   FORUM_TAG_ALL: 'All',
   FORUM_TAG_ALL_A11Y_LABEL: 'see all tags',

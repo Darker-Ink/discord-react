@@ -1,0 +1,7 @@
+.error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--text-feedback-critical);
+}

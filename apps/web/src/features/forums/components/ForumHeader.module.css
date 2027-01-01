@@ -1,0 +1,39 @@
+.header {
+  padding-bottom: var(--space-16);
+}
+
+.bar,
+.status {
+  border: 1px solid var(--input-border-default);
+  background-color: var(--input-background-default);
+}
+
+.bar {
+  border-radius: var(--radius-md);
+}
+
+.withStatus {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding-inline: 12px;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+
+.space {
+  flex: 1;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  padding: var(--space-16) 0 4px;
+  color: var(--text-muted);
+}

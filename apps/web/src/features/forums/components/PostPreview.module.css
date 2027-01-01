@@ -1,0 +1,10 @@
+.text {
+  min-height: 80px;
+  max-height: 50vh;
+  overflow: hidden auto;
+}
+
+.note {
+  padding-top: 4px;
+  text-align: end;
+}

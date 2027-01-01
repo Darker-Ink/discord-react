@@ -1,0 +1,22 @@
+.group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.key {
+  color: var(--text-subtle);
+}
+
+.warning {
+  margin-inline-end: 4px;
+  color: var(--interactive-text-default);
+}
+
+.clear {
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,18 @@
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  min-height: 80px;
+  border: none;
+}
+
+.inner {
+  height: 100%;
+  min-height: 80px;
+  max-height: 50vh;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}

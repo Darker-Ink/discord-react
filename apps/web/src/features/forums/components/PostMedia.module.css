@@ -1,0 +1,25 @@
+.button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 78px;
+  height: 78px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--background-mod-normal);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+  transition: background-color 0.1s ease-in-out;
+
+  &:hover {
+    background-color: var(--background-mod-strong);
+    color: var(--interactive-text-hover);
+  }
+
+  &:active {
+    color: var(--interactive-text-active);
+  }
+}

@@ -1,0 +1,25 @@
+.button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  margin-bottom: -1px;
+  padding-inline: 12px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--control-secondary-background-default);
+  color: var(--interactive-text-default);
+
+  &:hover {
+    background: var(--control-secondary-background-hover);
+  }
+
+  &:active {
+    background: var(--control-secondary-background-active);
+  }
+}
+
+.text {
+  margin-inline: var(--space-8) var(--space-4);
+}

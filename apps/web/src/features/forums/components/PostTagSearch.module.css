@@ -1,0 +1,8 @@
+.search {
+  width: 300px;
+  padding: var(--space-8);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--background-surface-higher);
+  box-shadow: var(--shadow-medium);
+}

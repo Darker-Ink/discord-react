@@ -1,0 +1,29 @@
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: var(--space-4) var(--space-12) 0 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-strong);
+  resize: none;
+  field-sizing: content;
+
+  &::placeholder {
+    color: var(--channel-text-area-placeholder);
+  }
+}
+
+/* One line that scrolls. */
+.collapsed {
+  overflow-x: scroll;
+  white-space: pre;
+  scrollbar-width: none;
+}

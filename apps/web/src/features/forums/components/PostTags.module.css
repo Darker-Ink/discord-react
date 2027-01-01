@@ -1,0 +1,33 @@
+.tags {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--interactive-text-default);
+}
+
+.row {
+  flex: 1;
+  height: 24px;
+  overflow: hidden;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.more {
+  position: absolute;
+  margin-inline-start: 32px;
+}
+
+.tags:has(.more) .row {
+  margin-inline-end: 150px;
+}

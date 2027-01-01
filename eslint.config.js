@@ -23,6 +23,7 @@ const TRANSLATED = [
   'features/language/**',
   'features/member-list/**',
   'features/messages/**',
+  'features/forums/**',
   'features/pins/**',
   'features/search/**',
   'features/server-settings/**',

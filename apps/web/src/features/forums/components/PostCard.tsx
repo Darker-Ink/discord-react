@@ -1,0 +1,124 @@
+import { type Channel, type Message } from '@discord-react/core';
+import {
+  ForumLayout,
+  ForumPost,
+  ForumPostGridCard,
+  type APIForumChannel,
+  type APIForumPostThread,
+  type APIMessage,
+} from 'discord-mana';
+import { memo, type MouseEvent, type Ref } from 'react';
+import { ThreadMenu } from '@/features/channel-list';
+import { useForumOptions } from '@/features/forums/hooks/useForumOptions';
+import { usePostReadState } from '@/features/forums/hooks/usePostReadState';
+import { openPost } from '@/features/forums/lib/openPost';
+import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
+import { getHiddenReason } from '@/features/messages/lib/getHiddenReason';
+import { toggleReaction } from '@/features/messages/lib/messageActions';
+import { ResolversProvider } from '@/shared/components/ResolversProvider';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { useChannel } from '@/shared/hooks/useEntities';
+import { useResolvers } from '@/shared/hooks/useResolvers';
+import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
+import styles from './PostCard.module.css';
+
+interface PostCardProps {
+  forum: Channel;
+  postId: string;
+
+  /** Loads the post when it comes into view. */
+  ref: Ref<HTMLLIElement>;
+
+  /** Of a column in the gallery. */
+  width?: number;
+}
+
+interface CardProps {
+  forum: Channel;
+  post: Channel;
+
+  /** Null when it was deleted, missing while it loads. */
+  message?: APIMessage | null;
+
+  hiddenReason?: 'blocked' | 'ignored' | null;
+  width?: number;
+  onReactionClick?: (emoji: { id: string | null; name: string | null; animated?: boolean }) => void;
+}
+
+const Card = ({ forum, post, message, hiddenReason, width, onReactionClick }: CardProps) => {
+  const { layout, sortOrder } = useForumOptions(forum);
+  const readState = usePostReadState(post);
+
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
+    <ThreadMenu thread={post} onClose={onClose} />
+  ));
+
+  const shared = {
+    // The library has its own copies of Discord's types.
+    thread: post as unknown as APIForumPostThread,
+    parentChannel: forum as unknown as APIForumChannel,
+    firstMessage: message,
+    readState,
+    isBlocked: hiddenReason === 'blocked',
+    isIgnored: hiddenReason === 'ignored',
+    onClick: () => openPost(forum, post.id),
+    onContextMenu: (event: MouseEvent<HTMLElement>) => openContextMenu(event),
+    onReactionClick,
+  };
+
+  return (
+    <>
+      {layout === ForumLayout.GRID ? (
+        <ForumPostGridCard {...shared} width={width} />
+      ) : (
+        <ForumPost {...shared} sortOrder={sortOrder} containerWidth={width} />
+      )}
+
+      {contextMenu}
+    </>
+  );
+};
+
+const LoadedCard = ({ message, ...props }: Omit<CardProps, 'message'> & { message: Message }) => {
+  const guildId = props.forum.guild_id ?? null;
+  const shown = useShownMessage(message, guildId);
+  const resolvers = useRowResolvers(message, guildId);
+  const hiddenReason = useClientStore('relationships', (state) => getHiddenReason(state, message));
+
+  return (
+    <ResolversProvider resolvers={resolvers}>
+      <Card
+        {...props}
+        message={shown}
+        hiddenReason={hiddenReason}
+        onReactionClick={({ id, name, animated }) => toggleReaction(message, { id, name, animated })}
+      />
+    </ResolversProvider>
+  );
+};
+
+/** A post in a forum, with the start of its first message. */
+export const PostCard = memo(({ forum, postId, width, ref }: PostCardProps) => {
+  const post = useChannel(postId);
+  const message = useClientStore('messagePreviews', ({ first }) => first[postId]);
+  const resolvers = useResolvers(forum.guild_id);
+
+  if (!post) {
+    return null;
+  }
+
+  return (
+    <li ref={ref} className={styles.card} data-post-id={postId}>
+      {message ? (
+        <LoadedCard forum={forum} post={post} message={message} width={width} />
+      ) : (
+        <ResolversProvider resolvers={resolvers}>
+          <Card forum={forum} post={post} message={message} width={width} />
+        </ResolversProvider>
+      )}
+    </li>
+  );
+});
+
+PostCard.displayName = 'PostCard';
