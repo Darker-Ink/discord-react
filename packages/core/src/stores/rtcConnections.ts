@@ -22,6 +22,7 @@ const NEW_CONNECTION: RtcConnectionInfo = {
   hostname: null,
   quality: 'unknown',
   pings: [],
+  lossRate: null,
   connectedAt: null,
   encryption: null,
   userIds: [],

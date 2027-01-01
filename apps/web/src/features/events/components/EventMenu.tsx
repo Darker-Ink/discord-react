@@ -25,11 +25,9 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
   const rsvp = useEventRsvp(details, occurrenceId);
   const can = getEventMenuState(details, occurrenceId, isInSeriesList);
 
-  const copyEventId = useCopyIdItem(intl.string(t.COPY_ID_EVENT), event.id, { isIconLast: true });
+  const copyEventId = useCopyIdItem(intl.string(t.COPY_ID_EVENT), event.id);
 
-  const copyOccurrenceId = useCopyIdItem(intl.string(t.COPY_ID_EVENT_RECURRENCE), occurrenceId ?? '', {
-    isIconLast: true,
-  });
+  const copyOccurrenceId = useCopyIdItem(intl.string(t.COPY_ID_EVENT_RECURRENCE), occurrenceId ?? '');
 
   const editOccurrence = () => occurrenceId && eventModals.editOccurrence.open({ event, occurrenceId });
   const editSeries = () => eventModals.edit.open({ ...details, event });

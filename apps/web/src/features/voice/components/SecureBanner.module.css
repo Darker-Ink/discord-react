@@ -4,7 +4,6 @@
   align-items: center;
   margin-block-start: auto;
   padding: var(--space-4) var(--space-8);
-  border: 1px solid var(--inlinenotice-border-positive);
   border-radius: var(--radius-sm);
   background: var(--background-feedback-mod-positive);
   color: var(--text-feedback-positive);

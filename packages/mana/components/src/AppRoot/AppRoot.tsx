@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ThemeTypes, type Theme } from '@discord-mana/tokens';
 import {
   AccessibilityPreferencesProvider,
+  SetKeyboardModeContext,
   type RoleStyle,
   type ReducedMotionSetting,
 } from '../AccessibilityPreferences';
@@ -126,21 +127,23 @@ export const AppRoot = ({
       minToastDurationMs={minToastDurationMs}
       roleStyle={roleStyle}
     >
-      <ManaContextProvider value={manaContext}>
-        <ThemeContextProvider theme={theme}>
-          <RootElement look={look}>
-            <FocusRingScope containerRef={bodyRef}>
-              <MaskLibrary />
-              <FocusGuard />
-              <ModalLayerRoot>
-                <RootLookContext.Provider value={look}>{children}</RootLookContext.Provider>
-              </ModalLayerRoot>
-              <AppToastContainer appContext="APP" />
-              <FocusGuard />
-            </FocusRingScope>
-          </RootElement>
-        </ThemeContextProvider>
-      </ManaContextProvider>
+      <SetKeyboardModeContext.Provider value={setKeyboardMode}>
+        <ManaContextProvider value={manaContext}>
+          <ThemeContextProvider theme={theme}>
+            <RootElement look={look}>
+              <FocusRingScope containerRef={bodyRef}>
+                <MaskLibrary />
+                <FocusGuard />
+                <ModalLayerRoot>
+                  <RootLookContext.Provider value={look}>{children}</RootLookContext.Provider>
+                </ModalLayerRoot>
+                <AppToastContainer appContext="APP" />
+                <FocusGuard />
+              </FocusRingScope>
+            </RootElement>
+          </ThemeContextProvider>
+        </ManaContextProvider>
+      </SetKeyboardModeContext.Provider>
     </AccessibilityPreferencesProvider>
   );
 };

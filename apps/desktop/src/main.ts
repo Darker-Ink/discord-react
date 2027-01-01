@@ -1,4 +1,5 @@
 import { app, BrowserWindow } from 'electron';
+import { allowArtwork } from './artwork';
 import { APP_ID } from './identity';
 import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
@@ -33,6 +34,7 @@ const start = async () => {
   await app.whenReady();
 
   limitPermissions();
+  allowArtwork();
   serveTokenStore();
   serveWindow();
   servePower();

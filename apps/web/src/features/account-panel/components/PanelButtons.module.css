@@ -1,5 +1,5 @@
 .buttons {
-  z-index: 1;
+  position: relative;
   display: flex;
   gap: var(--space-8);
 }

@@ -1,0 +1,83 @@
+.popout {
+  box-sizing: border-box;
+  width: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--background-surface-high);
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    var(--shadow-high);
+}
+
+.header {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--opacity-4);
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.name {
+  min-width: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+}
+
+.preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-strong);
+  cursor: pointer;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: 142px;
+  object-fit: contain;
+}
+
+.noPicture {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: var(--space-8);
+}
+
+.noPicture img {
+  width: calc(100% - 2 * var(--space-8));
+  border-radius: var(--radius-sm);
+}
+
+/* Over the picture, under the mouse. */
+.action {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: var(--opacity-black-60);
+  color: var(--white);
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+:global(.theme-light) .action {
+  background: hsl(var(--primary-500-hsl) / 0.6);
+}
+
+.preview:hover .action {
+  opacity: 1;
+}

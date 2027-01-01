@@ -4,10 +4,11 @@ import type { VoiceBrowser } from '@core/voice/browser';
 import type { SinkWantsPayload } from '@core/voice/gateway/payloads';
 import { createNegotiator } from './createNegotiator';
 import { createOutputs, type OutputSettings } from './createOutputs';
+import { createStatsReader } from './createStatsReader';
 import type { LocalSource, LocalStreams, MediaConnection, MediaOptions, MediaState } from './types';
 import { getCameraQuality, getScreenQuality } from './videoQuality';
 
-const PING_INTERVAL = 5 * SECOND;
+const STATS_INTERVAL = 5 * SECOND;
 
 /** After this long without a word, others get fewer pictures of the user's camera. */
 const QUIET_AFTER = 15 * SECOND;
@@ -50,20 +51,6 @@ const getState = ({ connectionState, iceConnectionState }: RTCPeerConnection): M
   return PEER_STATES[connectionState];
 };
 
-const readPing = (stats: RTCStatsReport) => {
-  let ping: number | null = null;
-
-  stats.forEach((entry: RTCStats) => {
-    const { state, currentRoundTripTime } = entry as RTCIceCandidatePairStats;
-
-    if (entry.type === 'candidate-pair' && state === 'succeeded' && currentRoundTripTime !== undefined) {
-      ping = currentRoundTripTime * SECOND;
-    }
-  });
-
-  return ping;
-};
-
 /** The sound and video of one connection, through the browser's WebRTC. */
 export const createMediaConnection = (
   {
@@ -77,7 +64,7 @@ export const createMediaConnection = (
     onVideo,
     onBlocked,
   }: MediaEnvironment,
-  { kind, userId, layers, encryption, onOffer, onStateChange, onLocalStreams, onSpeaking, onPing }: MediaOptions,
+  { kind, userId, layers, encryption, onOffer, onStateChange, onLocalStreams, onSpeaking, onStats }: MediaOptions,
 ): MediaConnection => {
   const cryptor = encryption?.createCryptor({ userId }) ?? null;
   const peer = browser.createPeer({ bundlePolicy: 'max-bundle', ...(cryptor && { encodedInsertableStreams: true }) });
@@ -109,7 +96,8 @@ export const createMediaConnection = (
 
   let isQuiet = false;
   let quietTimer: ReturnType<typeof setTimeout> | undefined;
-  let pingTimer: ReturnType<typeof setInterval> | undefined;
+  const readStats = createStatsReader();
+  let statsTimer: ReturnType<typeof setInterval> | undefined;
 
   const getQuality = () => {
     return kind === 'stream'
@@ -225,11 +213,11 @@ export const createMediaConnection = (
     },
   });
 
-  const checkPing = async () => {
-    const ping = readPing(await peer.getStats());
+  const checkStats = async () => {
+    const stats = readStats(await peer.getStats());
 
-    if (ping !== null && !isDestroyed) {
-      onPing(ping);
+    if (!isDestroyed) {
+      onStats(stats);
     }
   };
 
@@ -241,11 +229,11 @@ export const createMediaConnection = (
     }
 
     state = next;
-    clearInterval(pingTimer);
+    clearInterval(statsTimer);
 
     if (state === 'connected') {
-      pingTimer = setInterval(() => void checkPing(), PING_INTERVAL);
-      void checkPing();
+      statsTimer = setInterval(() => void checkStats(), STATS_INTERVAL);
+      void checkStats();
       applyQuality();
     }
 
@@ -322,7 +310,7 @@ export const createMediaConnection = (
     destroy: () => {
       isDestroyed = true;
       clearTimeout(quietTimer);
-      clearInterval(pingTimer);
+      clearInterval(statsTimer);
       unsubscribe();
       outputs.destroy();
       cryptor?.destroy();

@@ -13,7 +13,7 @@
   border-radius: 8px;
   background: var(--background-mod-muted);
   box-shadow: inset 0 0 0 1px var(--border-muted);
-  color: var(--text-muted);
+  color: var(--interactive-icon-default);
   cursor: pointer;
 }
 
@@ -22,14 +22,17 @@
 }
 
 .quality.fine {
+  color: var(--icon-feedback-positive);
   background: var(--background-feedback-mod-positive);
 }
 
 .quality.average {
+  color: var(--icon-feedback-warning);
   background: var(--background-feedback-mod-warning);
 }
 
 .quality.bad {
+  color: var(--icon-feedback-critical);
   background: var(--background-feedback-mod-critical);
 }
 

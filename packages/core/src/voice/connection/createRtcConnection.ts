@@ -12,8 +12,8 @@ import type {
   SpeakingPayload,
   VideoPayload,
 } from '@core/voice/gateway/payloads';
-import type { ConnectMedia, LocalStreams, MediaConnection, MediaState } from '@core/voice/media/types';
-import { addPing, getPingQuality } from './pings';
+import type { ConnectionStats, ConnectMedia, LocalStreams, MediaConnection, MediaState } from '@core/voice/media/types';
+import { addPing, getQuality } from './pings';
 import type { VideoWants, VideoWantsHandlers } from './types';
 
 /** What a video is sent as. Browsers only send it in one quality. */
@@ -110,6 +110,7 @@ export const createRtcConnection = ({
 
   let userIds = new Set([userId]);
   let pings: RtcConnectionInfo['pings'] = [];
+  let lossRate: number | null = null;
   let connectedAt: number | null = null;
 
   /** From then on, turning it off has to be said too. */
@@ -153,7 +154,8 @@ export const createRtcConnection = ({
     media = null;
     hasSentVideo = false;
     pings = [];
-    onChange({ pings, encryption: null });
+    lossRate = null;
+    onChange({ pings, lossRate, encryption: null });
   };
 
   const reconnect = () => {
@@ -191,10 +193,7 @@ export const createRtcConnection = ({
     if (next === 'connected') {
       connectedAt ??= Date.now();
 
-      setState('rtc-connected', {
-        connectedAt,
-        quality: pings.length > 0 ? getPingQuality(pings[pings.length - 1].value) : 'unknown',
-      });
+      setState('rtc-connected', { connectedAt, quality: getQuality(pings, lossRate) });
 
       wants.start();
 
@@ -215,9 +214,10 @@ export const createRtcConnection = ({
     }
   };
 
-  const handlePing = (value: number) => {
-    pings = addPing(pings, value);
-    onChange({ pings, quality: state === 'rtc-connected' ? getPingQuality(value) : 'unknown' });
+  const handleStats = ({ ping, lossRate: loss }: ConnectionStats) => {
+    pings = ping === null ? pings : addPing(pings, ping);
+    lossRate = loss ?? lossRate;
+    onChange({ pings, lossRate, quality: state === 'rtc-connected' ? getQuality(pings, lossRate) : 'unknown' });
   };
 
   const handleLocalStreams = ({ audioSsrc, videoSsrc, rtxSsrc, layers }: LocalStreams) => {
@@ -269,7 +269,7 @@ export const createRtcConnection = ({
         send(VoiceOpcode.Speaking, { speaking, delay: getSpeakingDelay(), ssrc: ownSsrc });
       },
 
-      onPing: handlePing,
+      onStats: handleStats,
     });
   };
 

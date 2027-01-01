@@ -15,7 +15,7 @@ import {
   type UIEvent,
 } from 'react';
 import clsx from 'clsx';
-import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
+import { AccessibilityPreferencesContext, SetKeyboardModeContext } from '../AccessibilityPreferences';
 import { useFocusLock } from '../Dialog';
 import { FloatingLayer, FloatingLayerContext, type FloatingLayerPlacement } from '../FloatingLayer';
 import { ListThin, type ListScrollerHandle } from '../ListScroller';
@@ -619,6 +619,12 @@ export const Menu = ({
     closeMenu: onClose,
     defaultIsUsingKeyboardNavigation: keyboardModeEnabled,
   });
+
+  const setKeyboardMode = useContext(SetKeyboardModeContext);
+  const { isUsingKeyboardNavigation } = navigator;
+
+  // The arrow keys stay in the menu, and the mouse takes the rings away again.
+  useEffect(() => setKeyboardMode(isUsingKeyboardNavigation), [isUsingKeyboardNavigation, setKeyboardMode]);
 
   const ref = useRef<HTMLDivElement>(null);
   const layer = useContext(FloatingLayerContext);

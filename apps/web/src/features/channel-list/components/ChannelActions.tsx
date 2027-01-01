@@ -16,6 +16,9 @@ interface ChannelActionsProps {
   channel: Channel;
   isSelected: boolean;
 
+  /** The user is in this voice channel. */
+  isConnected?: boolean;
+
   /** The user can't connect to it. */
   isLocked?: boolean;
 
@@ -24,9 +27,16 @@ interface ChannelActionsProps {
 }
 
 /** The buttons at the end of a channel. The one for the settings doesn't do anything yet. */
-export const ChannelActions = ({ channel, isSelected, isLocked = false, info }: ChannelActionsProps) => {
+export const ChannelActions = ({
+  channel,
+  isSelected,
+  isConnected = false,
+  isLocked = false,
+  info,
+}: ChannelActionsProps) => {
   const { can } = usePermissions(channel.id);
   const isVoice = isVocal(channel);
+  const isHighlighted = isSelected || isConnected;
 
   if (isLocked) {
     return info && <div className={styles.info}>{info}</div>;
@@ -34,10 +44,16 @@ export const ChannelActions = ({ channel, isSelected, isLocked = false, info }: 
 
   return (
     <>
-      <div className={clsx(styles.actions, isSelected && styles.selected, isSelected && !info && styles.pinned)}>
+      <div
+        className={clsx(
+          styles.actions,
+          isHighlighted && styles.selected,
+          (isVoice ? isConnected : isSelected) && !info && styles.pinned,
+        )}
+      >
         {isVoice && (
           <RowAction
-            className={clsx(styles.action, styles.onlyOnHover)}
+            className={clsx(styles.action, !isConnected && styles.onlyOnHover)}
             icon={ChatIcon}
             label={intl.string(t.OPEN_CHAT)}
             onClick={() => openVoiceChat(channel)}

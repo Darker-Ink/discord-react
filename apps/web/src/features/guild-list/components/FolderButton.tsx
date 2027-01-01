@@ -8,6 +8,8 @@ import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
 import { useDropPlace } from '@/features/guild-list/lib/dragStore';
 import { getFolderName } from '@/features/guild-list/lib/folderNames';
 import { getFolderLabel } from '@/features/guild-list/lib/labels';
+import { useVoiceBadge } from '@/features/guild-list/hooks/useVoiceBadge';
+import { getCallBadge } from '@/features/guild-list/lib/callBadge';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';
 import { setFolderOpen } from '@/features/guild-list/lib/openFolders';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -31,6 +33,7 @@ interface FolderButtonProps {
 export const FolderButton = ({ folder, isOpen, isSelected, serversId, buttonRef }: FolderButtonProps) => {
   const name = useClientStore('guilds', ({ guilds }) => getFolderName(folder, guilds));
   const { isUnread, mentionCount, isLowImportance } = useGuildsUnread(folder.guildIds);
+  const voiceBadge = useVoiceBadge(folder.guildIds);
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(folder.id);
   const isDropTarget = useDropPlace(folder.id) === 'inside';
@@ -73,7 +76,11 @@ export const FolderButton = ({ folder, isOpen, isSelected, serversId, buttonRef 
             onKeyDown={handleKeyDown}
             onContextMenu={openContextMenu}
           >
-            <BlobMask isFolder {...getMentionBadge(shownMentions, isLowImportance)}>
+            <BlobMask
+              isFolder
+              {...getCallBadge(isOpen ? null : voiceBadge)}
+              {...getMentionBadge(shownMentions, isLowImportance)}
+            >
               <FolderIcon guildIds={folder.guildIds} isOpen={isOpen} isAnimated={isHovered} />
             </BlobMask>
           </button>

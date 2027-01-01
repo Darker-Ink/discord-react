@@ -78,6 +78,9 @@ export interface RtcConnectionInfo {
   /** The newest last. */
   pings: RtcPing[];
 
+  /** How much of what the user sends gets lost, in percent. Null until it's known. */
+  lossRate: number | null;
+
   /** When it was connected first, in milliseconds. */
   connectedAt: number | null;
 

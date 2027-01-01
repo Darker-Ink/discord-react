@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { Clickable, Popout, SpeakingStates, Text, Tooltip, UserGuildTag } from 'discord-mana';
 import { useRef } from 'react';
 import { useSmallAvatar } from '@/shared/hooks/useSmallAvatar';
+import { useHoverDelay } from '@/features/channel-list/hooks/useHoverDelay';
 import { useVoiceUser } from '@/features/channel-list/hooks/useVoiceUser';
 import { endDrag, startDrag } from '@/features/channel-list/lib/draggedUser';
 import { getVoiceIcons, getVoiceUserLabel } from '@/features/channel-list/lib/voiceUserIcons';
@@ -17,6 +18,7 @@ import { useVoiceStatus } from '@/features/soundboard';
 import { useSpeaking } from '@/shared/hooks/useSpeaking';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import { getDisplayName } from '@/shared/lib/names';
+import { StreamPopout } from './StreamPopout';
 import { VoiceUserIcons } from './VoiceUserIcons';
 import styles from './VoiceUsers.module.css';
 
@@ -36,6 +38,8 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
   const voiceStatus = useVoiceStatus(user.id);
   const isHeard = isSpeaking && !local.isMutedByUser && !local.selfMute && !state.mute;
   const canDrag = usePermissions(channel.id).can(Permissions.MoveMembers);
+
+  const preview = useHoverDelay();
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
     <UserMenu {...props} userId={user.id} guildId={guildId} channelId={channel.id} />
@@ -59,6 +63,9 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
               className={clsx(styles.user, local.isOnOtherDevice && styles.onOtherDevice)}
               aria-label={getVoiceUserLabel(name, state, local)}
               focusProps={{ offset: { right: 4 } }}
+              onMouseEnter={() => preview.handleHoverChange(true)}
+              onMouseLeave={() => preview.handleHoverChange(false)}
+              onMouseDown={preview.hide}
               draggable={canDrag}
               onDragStart={(event) => {
                 event.dataTransfer.effectAllowed = 'move';
@@ -101,6 +108,28 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
           </Tooltip>
         )}
       </Popout>
+
+      {state.self_stream && preview.isShown && (
+        <Popout
+          shouldShow
+          targetElementRef={buttonRef}
+          position="right"
+          align="top"
+          spacing={17}
+          onRequestClose={preview.hide}
+          renderPopout={() => (
+            <StreamPopout
+              channel={channel}
+              guildId={guildId}
+              user={user}
+              onHoverChange={preview.handleHoverChange}
+              onClose={preview.hide}
+            />
+          )}
+        >
+          {() => null}
+        </Popout>
+      )}
 
       {contextMenu}
     </>

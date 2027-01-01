@@ -85,7 +85,10 @@ export default defineMessages({
   RTC_CONNECTION_STATE_RTC_CONNECTED_AVERAGE_PING: 'Average ping: **{averagePing} ms**',
   RTC_CONNECTION_STATE_RTC_CONNECTED_DETAILS:
     'You may notice delayed audio at {badPing} ms or higher. If the problem persists, disconnect and try again. See our [troubleshooting guide]({url}) for more assistance.',
+  RTC_CONNECTION_STATE_RTC_CONNECTED_DETAILS_WITH_LOSS:
+    'You may notice delayed audio at {badPing} ms or higher. You may sound robotic if your packet loss rate is over {badLossRate}%. If the problem persists, disconnect and try again. See our [troubleshooting guide]({url}) for more assistance.',
   RTC_CONNECTION_STATE_RTC_CONNECTED_LAST_PING: 'Last ping: **{lastPing} ms**',
+  RTC_CONNECTION_STATE_RTC_CONNECTED_LOSS_VALUE: 'Outbound packet loss rate: **{outboundLossRate}%**',
   SECURE_CONNECTION: 'Secure Connection',
   SERVER_DEAFEN: 'Server Deafen',
   SERVER_DEAFENED_DIALOG_BODY:
@@ -106,10 +109,13 @@ export default defineMessages({
   STAGE_CHANNEL_USER_SET_MYSELF_TO_SPEAKER: 'Speak on Stage',
   STOP_STREAMING: 'Stop Streaming',
   STOP_WATCHING_USER: 'Stop Watching — {username}',
+  STREAM_NO_PERMISSION_CTA: 'No permission',
+  STREAM_NO_PREVIEW: 'Stream just started. Get in here!',
   STREAM_VOLUME: 'Stream Volume',
   SUPPRESSED: 'Suppressed',
   SUPPRESSED_PERMISSION_BODY: 'You do not have permission to speak in this channel.',
   UNABLE_TO_JOIN_CHANNEL_FULL: 'This channel is full.',
+  USER_ACTIVITY_STREAMING_NOW: 'Streaming Now',
   USER_VOLUME: 'User Volume',
   VERIFY_PHONE: 'Verify Phone',
   VIDEO_SETTINGS: 'Video Settings',
@@ -140,5 +146,6 @@ export default defineMessages({
   VOICE_PANEL_USERS_A11Y_LABEL: 'Voice Users',
   VOICE_PANEL_USER_TOOLTIP: '{userName}, {status}',
   VOICE_SETTINGS: 'Voice Settings',
+  WATCH_STREAM_STREAMING: 'You’re Streaming!',
   WATCH_STREAM_WATCHING: 'Watching Stream',
 });

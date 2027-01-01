@@ -45,6 +45,7 @@ export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemPr
   ));
 
   const call = useCallState(channel.id);
+  const callKind = call.isStreaming ? 'stream' : call.mode;
   const callLabel = useCallLabel(channel.id);
   const name = getPrivateChannelName(channel, users);
   const icon = getIcon(channel, users);
@@ -61,7 +62,7 @@ export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemPr
       >
         <BlobMask
           rounded
-          {...getCallBadge(call.isActive || call.isJoined ? { ...call, hasVideo: call.mode === 'video' } : null)}
+          {...getCallBadge(call.isActive || call.isJoined ? { kind: callKind, isJoined: call.isJoined } : null)}
           {...getMentionBadge(messageCount)}
         >
           <NavItem

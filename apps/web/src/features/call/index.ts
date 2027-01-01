@@ -42,3 +42,4 @@ export { useCanInviteToVoice } from './hooks/useCanInviteToVoice';
 export { useGuestNames } from './hooks/useGuestNames';
 export { setCallChatOpen, useIsCallChatOpen } from './lib/callScreens';
 export { TILE_RATIO } from './lib/tileSize';
+export { useStreamPreview } from './hooks/useStreamPreview';

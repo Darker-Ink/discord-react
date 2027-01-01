@@ -31,4 +31,9 @@ export const AccessibilityPreferencesContext = createContext<AccessibilityPrefer
   roleStyle: 'username',
 });
 
+/** Turns keyboard mode on and off, for what keeps its keys for itself. */
+export const SetKeyboardModeContext = createContext<(enabled: boolean) => void>(() => {});
+
+SetKeyboardModeContext.displayName = 'SetKeyboardModeContext';
+
 AccessibilityPreferencesContext.displayName = 'AccessibilityPreferencesContext';

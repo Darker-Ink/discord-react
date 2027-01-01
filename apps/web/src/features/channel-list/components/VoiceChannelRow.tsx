@@ -94,7 +94,8 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
             trailing={
               <ChannelActions
                 channel={channel}
-                isSelected={isSelected || isConnected}
+                isSelected={isSelected}
+                isConnected={isConnected}
                 isLocked={isLocked}
                 info={renderVoiceInfo({ ...props, isLocked, startedAt })}
               />

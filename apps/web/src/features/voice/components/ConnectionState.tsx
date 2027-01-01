@@ -13,6 +13,9 @@ import { SecureBanner } from './SecureBanner';
 /** In milliseconds. From here on people notice it. */
 const BAD_PING = 250;
 
+/** In percent. */
+const BAD_LOSS = 10;
+
 const getStateText = (state: RtcState): ReactNode => {
   if (state === 'ice-checking' || state === 'dtls-connecting') {
     return intl.format(t.RTC_CONNECTION_STATE_CHECKING_ROUTE, { url: helpArticle(HelpArticle.VoiceConnection) });
@@ -43,7 +46,9 @@ const Pings = () => {
   const isDeveloper = useDeveloperMode();
   const pings = useClientStore('rtcConnections', ({ voice }) => voice?.pings) ?? [];
   const hostname = useClientStore('rtcConnections', ({ voice }) => voice?.hostname);
+  const lossRate = useClientStore('rtcConnections', ({ voice }) => voice?.lossRate) ?? null;
   const averagePing = getAveragePing(pings) ?? 0;
+  const url = helpArticle(HelpArticle.VoiceTroubleshooting);
   const lastPing = pings.at(-1)?.value;
 
   return (
@@ -68,13 +73,22 @@ const Pings = () => {
             {intl.format(t.RTC_CONNECTION_STATE_RTC_CONNECTED_LAST_PING, { lastPing: lastPing.toFixed(0) })}
           </Text>
         )}
+
+        {lossRate !== null && (
+          <Text variant="body-xs/normal" color="text-default" selectable>
+            {intl.format(t.RTC_CONNECTION_STATE_RTC_CONNECTED_LOSS_VALUE, { outboundLossRate: lossRate.toFixed(1) })}
+          </Text>
+        )}
       </div>
 
       <Text variant="body-xs/normal" color="text-muted">
-        {intl.format(t.RTC_CONNECTION_STATE_RTC_CONNECTED_DETAILS, {
-          badPing: BAD_PING,
-          url: helpArticle(HelpArticle.VoiceTroubleshooting),
-        })}
+        {lossRate === null
+          ? intl.format(t.RTC_CONNECTION_STATE_RTC_CONNECTED_DETAILS, { badPing: BAD_PING, url })
+          : intl.format(t.RTC_CONNECTION_STATE_RTC_CONNECTED_DETAILS_WITH_LOSS, {
+              badPing: BAD_PING,
+              badLossRate: BAD_LOSS,
+              url,
+            })}
       </Text>
     </>
   );

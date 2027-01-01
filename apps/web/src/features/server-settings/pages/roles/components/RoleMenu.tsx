@@ -11,7 +11,7 @@ interface RoleMenuProps {
 }
 
 export const RoleMenu = ({ role, actions, onClose }: RoleMenuProps) => {
-  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_ROLE), role.id, { isIconLast: true });
+  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_ROLE), role.id);
   const canChange = actions.canChange(role);
 
   return (

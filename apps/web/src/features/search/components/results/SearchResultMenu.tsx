@@ -24,8 +24,8 @@ interface SearchResultMenuProps {
 export const SearchResultMenu = ({ message, channel, target, onClose }: SearchResultMenuProps) => {
   const { id, author, pinned } = message;
   const abilities = getAbilities(message, useChannelAbilities(channel), useCurrentUser()?.id ?? '');
-  const copyMessageId = useCopyIdItem(intl.string(t.COPY_ID_MESSAGE), id, { isIconLast: true });
-  const copyAuthorId = useCopyIdItem(intl.string(t.COPY_ID_AUTHOR), author.id, { isIconLast: true });
+  const copyMessageId = useCopyIdItem(intl.string(t.COPY_ID_MESSAGE), id);
+  const copyAuthorId = useCopyIdItem(intl.string(t.COPY_ID_AUTHOR), author.id);
   const { selection, link } = target;
 
   return (

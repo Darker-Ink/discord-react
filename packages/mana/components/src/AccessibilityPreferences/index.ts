@@ -1,5 +1,6 @@
 export {
   AccessibilityPreferencesContext,
+  SetKeyboardModeContext,
   type AccessibilityPreferences,
   type ForcedColorsValue,
   type ReducedMotionSetting,

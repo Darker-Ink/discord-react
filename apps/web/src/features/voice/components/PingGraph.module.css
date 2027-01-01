@@ -8,13 +8,15 @@
   display: block;
 }
 
-.grid {
-  stroke: var(--border-subtle);
+.grid,
+.frame {
+  fill: none;
+  stroke: var(--background-mod-muted);
 }
 
 .label {
   font-size: 11px;
-  fill: var(--text-muted);
+  fill: var(--text-default);
 }
 
 .line {

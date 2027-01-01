@@ -6,7 +6,7 @@ export const renderSettingsItem = (id: string, label: string) => (
   <MenuItem
     id={id}
     label={label}
-    leadingAccessory={{ type: 'icon', icon: SettingsIcon }}
+    trailingIndicator={{ type: 'icon', icon: SettingsIcon }}
     action={() => openSettings('voice_and_video_panel')}
   />
 );

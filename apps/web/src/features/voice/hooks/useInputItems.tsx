@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuControlItem } from 'discord-mana';
 import styles from '@/features/voice/components/AudioMenu.module.css';
 import { InputLevel } from '@/features/voice/components/InputLevel';
+import { renderProfileItem } from '@/features/voice/lib/renderProfileItem';
 import { renderVolumeItem } from '@/features/voice/lib/renderVolumeItem';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
@@ -17,6 +18,7 @@ export const useInputItems = () => {
 
   return {
     devices,
+    profile: renderProfileItem(settings.inputProfile),
 
     volume: renderVolumeItem({
       id: 'input',

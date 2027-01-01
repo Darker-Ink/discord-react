@@ -1,10 +1,7 @@
 import type { CallStream } from '@discord/core';
-import { parseStreamKey } from '@discord/core';
 import clsx from 'clsx';
-import { useEffect } from 'react';
-import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useStreamPreview } from '@/features/call/hooks/useStreamPreview';
 import { getArtworkURL } from '@/shared/lib/cdn';
-import { client } from '@/shared/lib/client';
 import styles from './StreamPreview.module.css';
 
 const FALLBACK_ARTWORK = '7f91e02f291cb7fc2672f07bee633c6d72c06a898cd751e57448b3609e91fa8c';
@@ -21,17 +18,7 @@ interface StreamPreviewProps {
 
 /** A picture of someone's screen that isn't watched. */
 export const StreamPreview = ({ stream: { id }, isFaint = false, hasFallback = true }: StreamPreviewProps) => {
-  const { url = null, expiresAt } = useClientStore('streamPreviews', ({ previews }) => ({
-    url: previews[id]?.url,
-    expiresAt: previews[id]?.expiresAt ?? 0,
-  }));
-
-  useEffect(() => {
-    const load = () => void client.streams.loadPreview(parseStreamKey(id));
-    const timer = setTimeout(load, Math.max(0, expiresAt - Date.now()));
-
-    return () => clearTimeout(timer);
-  }, [id, expiresAt]);
+  const url = useStreamPreview(id);
 
   if (!url && !hasFallback) {
     return null;

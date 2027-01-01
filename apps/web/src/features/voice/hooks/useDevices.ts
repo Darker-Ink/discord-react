@@ -38,7 +38,7 @@ export interface DeviceOption {
 
 /** Browsers call it "Default - Microphone (USB)". */
 const toOption = ({ id, name }: Device): DeviceOption => {
-  return id === DEFAULT_ID
+  return id === DEFAULT_ID && name.startsWith('Default')
     ? {
         id,
         name: intl.string(DEFAULT_NAMES[window.desktop?.platform ?? 'web']),

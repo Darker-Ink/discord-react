@@ -42,6 +42,14 @@ export interface LocalStreams {
   layers: VideoLayer[];
 }
 
+export interface ConnectionStats {
+  /** In milliseconds. Null without an answer yet. */
+  ping: number | null;
+
+  /** In percent. Null when it can't be told. */
+  lossRate: number | null;
+}
+
 export interface MediaHandlers {
   /** Once, when it can start. */
   onOffer: (offer: MediaOffer) => void;
@@ -54,8 +62,8 @@ export interface MediaHandlers {
   /** The user started or stopped to speak. `flags` are from `SpeakingFlags`. */
   onSpeaking: (flags: number, ssrc: number) => void;
 
-  /** In milliseconds. */
-  onPing: (ping: number) => void;
+  /** Every few seconds. */
+  onStats: (stats: ConnectionStats) => void;
 }
 
 /** The sound and video of one connection, both ways. Its voice server is reached through another connection, see `voice/connection`. */

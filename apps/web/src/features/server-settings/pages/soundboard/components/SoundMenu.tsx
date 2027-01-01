@@ -14,7 +14,7 @@ interface SoundMenuProps {
 }
 
 export const SoundMenu = ({ sound, onEdit, onClose }: SoundMenuProps) => {
-  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_SOUND), sound.sound_id, { isIconLast: true });
+  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_SOUND), sound.sound_id);
 
   return (
     <Menu navId="sound-button-context" aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)} onClose={onClose}>

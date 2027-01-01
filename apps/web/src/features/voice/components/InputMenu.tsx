@@ -6,7 +6,7 @@ import styles from './AudioMenu.module.css';
 
 /** How others hear the user. */
 export const InputMenu = ({ onClose }: { onClose: () => void }) => {
-  const { devices, volume, level, pushToTalk } = useInputItems();
+  const { devices, profile, volume, level, pushToTalk } = useInputItems();
 
   return (
     <Menu
@@ -16,7 +16,10 @@ export const InputMenu = ({ onClose }: { onClose: () => void }) => {
       aria-label={intl.string(t.AUDIO_DEVICE_ACTIONS)}
       onClose={onClose}
     >
-      <MenuGroup>{devices}</MenuGroup>
+      <MenuGroup>
+        {devices}
+        {profile}
+      </MenuGroup>
 
       <MenuGroup>
         {volume}

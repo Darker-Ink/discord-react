@@ -37,7 +37,7 @@ export const WidgetHandle = ({ widget, title, index, sortable, widgetRef }: Widg
   const hintId = useId();
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
   const applicationId = isApplicationWidget(widget) ? widget.data.application_id : null;
-  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_APP), applicationId ?? '', { isIconLast: true });
+  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_APP), applicationId ?? '');
   const { ref: handleRef, onKeyDown, onBlur } = sortable.getHandleProps(index);
 
   const remove = (event: { shiftKey?: boolean }) => {
