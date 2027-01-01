@@ -1,6 +1,7 @@
 import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup } from 'discord-mana';
+import type { CallItems } from '@/features/user-menu/lib/types';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
 import { useModerationItems } from '@/features/user-menu/hooks/useModerationItems';
@@ -14,11 +15,15 @@ interface GuildUserMenuProps {
   user: User;
   guildId: string;
   channelId?: string | null;
+
+  /** What's about the call, when it's opened from one. */
+  callItems?: CallItems;
+
   onClose: () => void;
 }
 
 /** What the user can do with someone in a server. */
-export const GuildUserMenu = ({ user, guildId, channelId, onClose }: GuildUserMenuProps) => {
+export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: GuildUserMenuProps) => {
   const person = usePersonItems(user, guildId);
   const relationship = useRelationshipItems(user);
   const moderation = useModerationItems(user, guildId);
@@ -49,6 +54,7 @@ export const GuildUserMenu = ({ user, guildId, channelId, onClose }: GuildUserMe
 
       <MenuGroup>
         {voice.sound}
+        {callItems?.focus}
         {moderation.nickname}
         {renderAppsItem()}
         {invite}
@@ -74,6 +80,7 @@ export const GuildUserMenu = ({ user, guildId, channelId, onClose }: GuildUserMe
         {moderation.ban}
       </MenuGroup>
 
+      <MenuGroup>{callItems?.view}</MenuGroup>
       <MenuGroup>{copyId}</MenuGroup>
     </Menu>
   );

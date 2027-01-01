@@ -1,10 +1,10 @@
 import { ChannelType, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuGroup, MenuItem, SettingsIcon, UserPlusIcon } from 'discord-mana';
+import { Menu, MenuGroup, MenuItem, UserPlusIcon } from 'discord-mana';
 import { useCanInviteToVoice } from '@/features/call/hooks/useCanInviteToVoice';
 import { useViewItems } from '@/features/call/hooks/useViewItems';
+import { renderVoiceSettingsItem } from '@/features/call/lib/renderVoiceSettingsItem';
 import { openInvite } from '@/features/invites';
-import { openSettings } from '@/features/settings';
 
 interface MoreMenuProps {
   channel: Channel;
@@ -37,14 +37,7 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
         {channel.type === ChannelType.GuildVoice && view.toasts}
       </MenuGroup>
 
-      <MenuGroup>
-        <MenuItem
-          id="voice-video-settings"
-          label={intl.string(t.VOICE_AND_VIDEO_SETTINGS)}
-          leadingAccessory={{ type: 'icon', icon: SettingsIcon }}
-          action={() => openSettings('voice_and_video_panel')}
-        />
-      </MenuGroup>
+      <MenuGroup>{renderVoiceSettingsItem()}</MenuGroup>
     </Menu>
   );
 };

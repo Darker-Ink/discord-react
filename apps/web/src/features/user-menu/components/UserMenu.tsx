@@ -1,5 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup } from 'discord-mana';
+import type { CallItems } from '@/features/user-menu/lib/types';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useChannel, useUser } from '@/shared/hooks/useEntities';
 import { GroupUserMenu } from './GroupUserMenu';
@@ -14,11 +15,14 @@ interface UserMenuProps {
   /** Where the person was clicked. */
   channelId?: string | null;
 
+  /** What's about the call, when it's opened from one. */
+  callItems?: CallItems;
+
   onClose: () => void;
 }
 
 /** The menu for a right click on someone, wherever they are. */
-export const UserMenu = ({ userId, guildId, channelId, onClose }: UserMenuProps) => {
+export const UserMenu = ({ userId, guildId, channelId, callItems, onClose }: UserMenuProps) => {
   const user = useUser(userId);
   const channel = useChannel(channelId);
   const copyId = useCopyIdItem(intl.string(t.COPY_ID_USER), userId);
@@ -38,8 +42,8 @@ export const UserMenu = ({ userId, guildId, channelId, onClose }: UserMenuProps)
   }
 
   return guildId ? (
-    <GuildUserMenu user={user} guildId={guildId} channelId={channelId} onClose={onClose} />
+    <GuildUserMenu user={user} guildId={guildId} channelId={channelId} callItems={callItems} onClose={onClose} />
   ) : (
-    <GroupUserMenu user={user} channel={channel} onClose={onClose} />
+    <GroupUserMenu user={user} channel={channel} callItems={callItems} onClose={onClose} />
   );
 };

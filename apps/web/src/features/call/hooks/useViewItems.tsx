@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuItem } from 'discord-mana';
 import { setToastsMuted, setVideoOnly, useAreToastsMuted, useIsVideoOnly } from '@/features/call/lib/callScreens';
 import { callModals } from '@/features/call/modals';
+import { calls } from '@discord/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import { useCall } from './useCall';
@@ -14,6 +15,8 @@ export const useViewItems = (channelId: string) => {
   const areToastsMuted = useAreToastsMuted(channelId);
   const isCameraHidden = useClientStore('callVideos', ({ disabledUserIds }) => disabledUserIds.has(ownId));
   const isStreamHidden = useClientStore('callViews', ({ hiddenOwnStreams }) => hiddenOwnStreams.has(channelId));
+
+  const isPreviewPaused = calls.use('pauseOwnStream');
 
   const toggleCamera = () => client.voice.setVideoDisabled(ownId, !isCameraHidden);
   const toggleStream = () => client.streams.setOwnHidden(channelId, !isStreamHidden);
@@ -50,6 +53,15 @@ export const useViewItems = (channelId: string) => {
         action={() =>
           isStreamHidden ? toggleStream() : void callModals.hideOwnStream.open({ onConfirm: toggleStream })
         }
+      />
+    ),
+
+    pausedPreview: (
+      <MenuCheckboxItem
+        id="self-stream-pause-preview-when-unfocused"
+        label={intl.string(t.PAUSE_SELF_STREAM_PREVIEW_WHEN_UNFOCUSED)}
+        checked={isPreviewPaused}
+        action={() => calls.set('pauseOwnStream', !isPreviewPaused)}
       />
     ),
 

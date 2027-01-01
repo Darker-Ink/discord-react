@@ -1,0 +1,84 @@
+import { ChannelType, type CallStream, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, ScreenXIcon } from 'discord-mana';
+import { useViewItems } from '@/features/call/hooks/useViewItems';
+import { useOwnStreamItems } from '@/features/screen-share';
+import { renderVolumeItem, watchStream } from '@/features/voice';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
+import { useUserVolume } from '@/shared/hooks/useUserVolume';
+import { client } from '@/shared/lib/client';
+
+interface StreamMenuProps {
+  stream: CallStream;
+  channel: Channel;
+  onClose: () => void;
+}
+
+/** What the user can do with a screen in a call. */
+export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
+  const { id, userId, isOpen } = stream;
+  const isOwn = useCurrentUser()?.id === userId;
+  const ownItems = useOwnStreamItems();
+  const view = useViewItems(channel.id);
+  const { volume, isMuted } = useUserVolume(userId, 'stream');
+
+  /** On a stage everyone watches. */
+  const canStop = channel.type !== ChannelType.GuildStageVoice;
+
+  const renderWatchItem = () => {
+    if (!isOpen) {
+      return (
+        <MenuItem id="watch" label={intl.string(t.WATCH_STREAM)} action={() => void watchStream(channel, userId)} />
+      );
+    }
+
+    return (
+      canStop && (
+        <MenuItem
+          id="watch"
+          label={intl.string(t.STOP_WATCHING)}
+          leadingAccessory={{ type: 'icon', icon: ScreenXIcon }}
+          action={() => client.streams.stop(id)}
+        />
+      )
+    );
+  };
+
+  return (
+    <Menu
+      navId="stream-context"
+      aria-label={intl.string(t.STREAM_ACTIONS_MENU_LABEL)}
+      onClose={onClose}
+      onSelect={undefined}
+    >
+      <MenuGroup>{isOwn ? ownItems : renderWatchItem()}</MenuGroup>
+
+      {!isOwn && isOpen && (
+        <MenuGroup>
+          <MenuCheckboxItem
+            id="mute"
+            label={intl.string(t.SOUND_MUTE)}
+            checked={isMuted}
+            action={() => client.voice.setMuted(userId, !isMuted, 'stream')}
+          />
+
+          {renderVolumeItem({
+            id: 'user-volume',
+            label: intl.string(t.STREAM_VOLUME),
+            volume,
+            onChange: (next) => client.voice.setVolume(userId, next, 'stream'),
+          })}
+        </MenuGroup>
+      )}
+
+      {isOwn && (
+        <MenuGroup>
+          <MenuItem id="more-options" label={intl.string(t.MORE_OPTIONS)}>
+            {view.ownStream}
+            {view.pausedPreview}
+          </MenuItem>
+        </MenuGroup>
+      )}
+    </Menu>
+  );
+};

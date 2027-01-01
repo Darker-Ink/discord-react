@@ -1,6 +1,7 @@
 import type { Channel, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import type { CallItems } from '@/features/user-menu/lib/types';
 import { inviteModals } from '@/features/invites/modals';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
@@ -18,11 +19,14 @@ interface GroupUserMenuProps {
   /** Missing outside of a group, like for someone in the friends list. */
   channel?: Channel;
 
+  /** What's about the call, when it's opened from one. */
+  callItems?: CallItems;
+
   onClose: () => void;
 }
 
 /** What the user can do with someone in a DM or group. */
-export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) => {
+export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMenuProps) => {
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const mention = useMentionItem(user);
@@ -74,6 +78,7 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
 
       <MenuGroup>
         {voice.sound}
+        {callItems?.focus}
         {renderAppsItem()}
         {invite}
         {relationship.friend}
@@ -81,6 +86,7 @@ export const GroupUserMenu = ({ user, channel, onClose }: GroupUserMenuProps) =>
         {relationship.block}
       </MenuGroup>
 
+      <MenuGroup>{callItems?.view}</MenuGroup>
       <MenuGroup>{copyId}</MenuGroup>
     </Menu>
   );
