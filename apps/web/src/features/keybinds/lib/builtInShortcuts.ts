@@ -1,0 +1,27 @@
+import { isMac } from 'discord-mana';
+import { client } from '@/shared/lib/client';
+
+/** The ones that work everywhere, also while the user types. Every one of them has Ctrl, or Command on a Mac. */
+const SHORTCUTS: Record<string, () => void> = {
+  'shift+m': () => client.voice.toggleSelfMute(),
+  'shift+d': () => client.voice.toggleSelfDeaf(),
+};
+
+const getShortcut = ({ altKey, shiftKey, code }: KeyboardEvent) =>
+  [altKey && 'alt', shiftKey && 'shift', code.replace(/^Key/, '').toLowerCase()].filter(Boolean).join('+');
+
+const onKeyDown = (event: KeyboardEvent) => {
+  const isMod = isMac() ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
+  const action = isMod && SHORTCUTS[getShortcut(event)];
+
+  if (action && !event.defaultPrevented) {
+    event.preventDefault();
+
+    if (!event.repeat) {
+      action();
+    }
+  }
+};
+
+/** Call it once. The user's own keybinds come first. */
+export const startBuiltInShortcuts = () => window.addEventListener('keydown', onKeyDown);

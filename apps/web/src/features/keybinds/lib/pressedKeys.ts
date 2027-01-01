@@ -3,10 +3,13 @@ import { getButtonName, getKeyName, isModifier } from './keyNames';
 interface PressedKeysHandlers {
   onPress: (key: string, pressed: string[], event: Event) => void;
   onRelease?: (key: string, pressed: string[]) => void;
+
+  /** The window isn't in front anymore, so nobody says when they're let go. */
+  onClear?: () => void;
 }
 
 /** Follows which keys and mouse buttons are down, in the order they were pressed. Returns what stops it. */
-export const watchPressedKeys = ({ onPress, onRelease }: PressedKeysHandlers) => {
+export const watchPressedKeys = ({ onPress, onRelease, onClear }: PressedKeysHandlers) => {
   const controller = new AbortController();
 
   // Before anything on the page gets them.
@@ -52,6 +55,7 @@ export const watchPressedKeys = ({ onPress, onRelease }: PressedKeysHandlers) =>
     'blur',
     () => {
       pressed = [];
+      onClear?.();
     },
     options,
   );

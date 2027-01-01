@@ -1,5 +1,5 @@
 import { startCallSounds } from '@/features/call-sounds';
-import { startKeybinds } from '@/features/keybinds';
+import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { client } from '@/shared/lib/client';
 import { startLabelingTray } from './labelTray';
 import { startAwayReports } from './reportAway';
@@ -13,6 +13,8 @@ export const startBackground = () => {
   startSavingBeforeClose();
   startAwayReports();
   startKeybinds();
+  startBuiltInShortcuts();
+  startPushToTalk();
   startCallSounds();
   startLabelingTray();
 };

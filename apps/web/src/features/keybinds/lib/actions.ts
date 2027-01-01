@@ -25,6 +25,12 @@ const toggleCamera = () => {
   }
 };
 
+const toggleVoiceMode = () => {
+  const { inputMode } = client.stores.voiceSettings.getState().settings;
+
+  client.voice.setSettings({ inputMode: inputMode === 'push-to-talk' ? 'voice-activity' : 'push-to-talk' });
+};
+
 const switchVoiceChannel = ({ channelId = '' }: Keybind) => {
   const channel = client.stores.channels.getState().channels[channelId];
 
@@ -61,7 +67,12 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
     onPress: () => client.voice.toggleSelfDeaf(),
   },
 
-  { id: 'toggle-voice-mode', label: t.KEYBIND_TOGGLE_VOICE_MODE, description: t.KEYBIND_DESCRIPTION_TOGGLE_VOICE_MODE },
+  {
+    id: 'toggle-voice-mode',
+    label: t.KEYBIND_TOGGLE_VOICE_MODE,
+    description: t.KEYBIND_DESCRIPTION_TOGGLE_VOICE_MODE,
+    onPress: toggleVoiceMode,
+  },
 
   {
     id: 'toggle-streamer-mode',
