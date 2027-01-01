@@ -18,3 +18,8 @@
   color: var(--text-muted);
   padding-inline-start: 8px;
 }
+
+/* Closer to the header than in the other tabs. */
+.list {
+  margin-top: -8px;
+}

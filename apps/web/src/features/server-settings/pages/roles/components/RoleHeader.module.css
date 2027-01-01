@@ -1,7 +1,7 @@
 .title {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 24px;
+  padding-bottom: 24px;
 }
 
 .name {
@@ -20,7 +20,7 @@
 
 .tabs {
   display: flex;
-  margin-block: 46px -2px;
+  margin-block: 22px -2px;
   border-bottom: 2px solid var(--border-subtle);
 }
 
@@ -29,7 +29,7 @@
   flex-shrink: 0;
   margin-bottom: -1px;
   padding-bottom: 16px;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   font-size: 14px;
   line-height: 14px;
   color: var(--text-subtle);

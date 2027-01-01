@@ -11,7 +11,14 @@
 }
 
 .hint {
+  display: flex;
+  gap: 10px;
+  align-items: center;
   margin-top: var(--space-8);
+  padding: 8px;
+  background-color: var(--background-feedback-mod-info);
+  border: 1px solid var(--icon-feedback-info);
+  border-radius: var(--radius-xs);
 }
 
 .icon,

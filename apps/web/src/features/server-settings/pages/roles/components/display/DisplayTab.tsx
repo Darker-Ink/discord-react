@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { Divider, InlineNotice, Switch, TextInput } from 'discord-mana';
+import { CircleInformationIcon, Divider, Switch, Text, TextInput } from 'discord-mana';
 import { PromptNotice } from '@/features/server-settings/pages/roles/components/PromptNotice';
 import { RoleTabPage } from '@/features/server-settings/pages/roles/components/RoleTabPage';
 import { changeRole } from '@/features/server-settings/pages/roles/lib/rolesDraft';
@@ -31,11 +31,8 @@ export const DisplayTab = ({ guild, role, isLocked, isNameFocused, header }: Rol
 
     {getRoleStyle(guild, role) === 'holographic' ? (
       <div className={styles.hint}>
-        <InlineNotice
-          type="info"
-          role="none"
-          message={intl.string(t.POWERUP_ENHANCED_ROLE_COLORS_HOLOGRAPHIC_DESCRIPTION)}
-        />
+        <CircleInformationIcon size="md" color="var(--icon-feedback-info)" />
+        <Text variant="body-xs/medium">{intl.string(t.POWERUP_ENHANCED_ROLE_COLORS_HOLOGRAPHIC_DESCRIPTION)}</Text>
       </div>
     ) : (
       <div className={styles.color}>

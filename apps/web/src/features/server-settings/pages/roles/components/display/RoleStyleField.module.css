@@ -40,7 +40,7 @@
 /* Closer together than in a chat. */
 .sample {
   --custom-message-margin-horizontal: var(--space-8);
-  --custom-message-margin-left-content-cozy: 58px;
+  --custom-message-margin-left-content-cozy: 58.4px;
 }
 
 /* The message goes on under it. */

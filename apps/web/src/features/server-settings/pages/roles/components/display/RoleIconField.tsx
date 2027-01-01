@@ -14,7 +14,7 @@ interface RoleIconFieldProps {
 }
 
 export const RoleIconField = ({ guild, role, disabled }: RoleIconFieldProps) => {
-  const icon = useRoleIcon({ role, guild, size: 24 });
+  const icon = useRoleIcon({ role, guild, size: 32 });
   const emojiGuilds = useEmojiGuilds();
   const isUnlocked = hasGuildFeature(guild, GuildFeature.RoleIcons);
 

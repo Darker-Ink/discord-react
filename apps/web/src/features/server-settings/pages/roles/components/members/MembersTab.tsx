@@ -59,26 +59,28 @@ export const MembersTab = ({ guild, role, isLocked, header }: RoleTabProps) => {
         </>
       }
     >
-      {shown.map((member) => (
-        <RoleMemberRow key={member.user.id} guildId={guild.id} role={role} member={member} isFixed={isFixed} />
-      ))}
+      <div className={styles.list}>
+        {shown.map((member) => (
+          <RoleMemberRow key={member.user.id} guildId={guild.id} role={role} member={member} isFixed={isFixed} />
+        ))}
 
-      {shown.length === 0 && (
-        <div className={styles.empty}>
-          <GroupIcon size="md" color="currentColor" />
+        {shown.length === 0 && (
+          <div className={styles.empty}>
+            <GroupIcon size="md" color="currentColor" />
 
-          <Text variant="body-sm/semibold" color="text-muted">
-            {intl.format(t.ROLE_EDIT_MEMBERS_NO_SEARCH_RESULTS, {
-              addMembersHook: (text, key) =>
-                !isFixed && (
-                  <Anchor key={key} onClick={add}>
-                    {text}
-                  </Anchor>
-                ),
-            })}
-          </Text>
-        </div>
-      )}
+            <Text variant="body-sm/semibold" color="text-muted">
+              {intl.format(t.ROLE_EDIT_MEMBERS_NO_SEARCH_RESULTS, {
+                addMembersHook: (text, key) =>
+                  !isFixed && (
+                    <Anchor key={key} onClick={add}>
+                      {text}
+                    </Anchor>
+                  ),
+              })}
+            </Text>
+          </div>
+        )}
+      </div>
     </RoleTabPage>
   );
 };
