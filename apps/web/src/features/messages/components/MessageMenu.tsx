@@ -17,13 +17,15 @@ import {
   MenuItem,
   PencilIcon,
   PinIcon,
+  ReactionMinusIcon,
   ThreadIcon,
   TrashIcon,
+  ViewReactionIcon,
   type MenuIconComponent,
   type MenuItemProps,
 } from 'discord-mana';
 import { startEditing } from '@/features/composer';
-import { openEndPoll, openForward, openReportMessage } from '@/features/message-modals';
+import { messageModals, openEndPoll, openForward, openReactions, openReportMessage } from '@/features/message-modals';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
@@ -81,17 +83,17 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
   const quickReactions = useQuickReactions(QUICK_REACTIONS);
   const isDeveloper = useDeveloperMode();
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
+  const hasReactions = (message.reactions?.length ?? 0) > 0;
 
   return (
     <Menu navId="message" aria-label={intl.string(t.MESSAGE_ACTIONS_MENU_LABEL)} onClose={onClose} onSelect={undefined}>
       {target && renderTargetItems(target)}
 
-      {abilities.canReact && (
-        <MenuGroup>
-          {renderQuickReactions(message, quickReactions)}
-          {renderItem(t.ADD_REACTION, ChevronSmallRightIcon)}
-        </MenuGroup>
-      )}
+      <MenuGroup>
+        {abilities.canReact && renderQuickReactions(message, quickReactions)}
+        {abilities.canReact && renderItem(t.ADD_REACTION, ChevronSmallRightIcon)}
+        {hasReactions && renderItem(t.VIEW_REACTIONS, ViewReactionIcon, () => void openReactions(message))}
+      </MenuGroup>
 
       <MenuGroup>
         {abilities.canEdit && renderItem(t.EDIT_MESSAGE, PencilIcon, () => startEditing(channelId, id))}
@@ -126,6 +128,19 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
+        {hasReactions &&
+          channelAbilities.canManageMessages &&
+          renderItem(
+            t.REMOVE_ALL_REACTIONS,
+            ReactionMinusIcon,
+            ({ shiftKey }) => {
+              void (shiftKey
+                ? client.messages.removeAllReactions(message)
+                : messageModals.removeAllReactions.open({ message }));
+            },
+            true,
+          )}
+
         {(abilities.canDelete || sendState === 'failed') &&
           renderItem(t.DELETE_MESSAGE, TrashIcon, (event) => remove(message, event), true)}
 

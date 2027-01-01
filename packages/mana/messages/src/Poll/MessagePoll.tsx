@@ -25,6 +25,8 @@ export interface MessagePollProps {
   className?: string;
   /** Votes for these answers; none takes the vote back. */
   onVote?: (answerIds: number[]) => void | Promise<unknown>;
+  /** Shows who voted, starting with an answer if one was clicked. */
+  onShowVotes?: (answerId?: number) => void;
   /** Replaces the question's text (e.g. an inline editor). */
   renderQuestion?: (text: string) => ReactNode;
   /** Replaces an answer's text. */
@@ -70,6 +72,7 @@ export const MessagePoll = ({
   now,
   className,
   onVote,
+  onShowVotes,
   renderQuestion,
   renderAnswerText,
   renderAnswerStart,
@@ -162,6 +165,7 @@ export const MessagePoll = ({
               focusable={multiple || isSelected || (selected.length === 0 && index === 0)}
               result={hasResults ? getResult(id) : null}
               onSelect={onVote != null ? () => pick(id) : undefined}
+              onShowVotes={onShowVotes != null ? () => onShowVotes(id) : undefined}
             />
           );
         })}
@@ -170,7 +174,12 @@ export const MessagePoll = ({
       <div className={styles.bottomBar}>
         <div className={clsx(styles.detailsText, styles.votes)}>
           {onVote != null || isExpired ? (
-            <TextButton variant="secondary" textVariant="body-sm/medium" text={i18n.VOTES(total)} />
+            <TextButton
+              variant="secondary"
+              textVariant="body-sm/medium"
+              text={i18n.VOTES(total)}
+              onClick={() => onShowVotes?.()}
+            />
           ) : (
             <Text variant="body-sm/normal" color="text-muted" scaleFontToUserSetting>
               {i18n.NOT_INTERACTIVE}

@@ -19,6 +19,8 @@ export interface MessageActions extends SystemMessageActions, LinkEmbedActions {
   onDismissMessage?: () => void;
   /** Votes in the message's poll; no answers take the vote back. Without it, polls can only be read. */
   onPollVote?: (message: APIMessage, answerIds: number[]) => void | Promise<unknown>;
+  /** Shows who voted in the message's poll, starting with an answer if one was clicked. */
+  onShowPollVotes?: (message: APIMessage, answerId?: number) => void;
   /**
    * A clickable mention, emoji or channel link in rendered markdown was clicked (the client opens profile and
    * role popouts, emoji details or navigates there).

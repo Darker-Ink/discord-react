@@ -250,6 +250,7 @@ export default defineMessages({
     '{emojiName}{reactions, plural, one {, # reaction} other {, # reactions}}, press to remove your reaction',
   REACT_WITH_COUNT_A11Y_LABEL:
     '{emojiName}{reactions, plural, one {, # reaction} other {, # reactions}}, press to react',
+  REMOVE_ALL_REACTIONS: 'Remove All Reactions',
   REMOVE_ATTACHMENT_TOOLTIP_TEXT: 'Delete',
   REMOVE_MESSAGE_ATTACHMENT: 'Remove Message Attachment',
   REPLY_QUOTE_COMMAND: 'Click to see command',
@@ -300,6 +301,7 @@ export default defineMessages({
   UPLOAD_AREA_INVALID_FILE_TYPE_TITLE: 'Invalid file type',
   USER_SUMMARY_TWO: '{first}, {second}',
   VERIFIED_BOT_TOOLTIP: 'Verified App',
+  VIEW_REACTIONS: 'View Reactions',
   VIEW_THREAD: 'View Thread',
   WAVE_TO: 'Wave to {username}',
   WELCOME_CTA_SUBTITLE_EXISTING_SERVER: 'This is the beginning of this server.',

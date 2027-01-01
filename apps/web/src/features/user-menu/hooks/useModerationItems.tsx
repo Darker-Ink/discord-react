@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { moderationModals, updateMember } from '@/features/moderation';
 import { userModals } from '@/features/users';
+import { openNickname } from '@/features/users/lib/openNickname';
 import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
@@ -73,9 +74,12 @@ export const useModerationItems = (user: User, guildId: string) => {
     );
 
   return {
-    // Changing how the user looks in a server is in the settings, which don't have it yet.
     nickname: isSelf ? (
-      <MenuItem id="change-nickname" label={intl.string(t.CHANGE_IDENTITY)} />
+      <MenuItem
+        id="change-nickname"
+        label={intl.string(t.CHANGE_IDENTITY)}
+        action={() => openNickname(guildId, userId)}
+      />
     ) : (
       canChangeNickname && (
         <MenuItem

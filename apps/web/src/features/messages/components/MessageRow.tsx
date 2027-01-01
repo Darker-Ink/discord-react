@@ -12,6 +12,7 @@ import { memo, useMemo, useState, type MouseEvent } from 'react';
 import { useStore } from 'zustand';
 import { composerStore, MessageEditor } from '@/features/composer';
 import { UserError } from '@/features/modals';
+import { openPollVotes } from '@/features/message-modals';
 import { useMessageKeys } from '@/features/messages/hooks/useMessageKeys';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
@@ -100,6 +101,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
       onDismissMessage: () => client.messages.discard(message),
       onWave: ({ id: stickerId }) => client.messages.greet(channelId, stickerId, message),
       onPollVote: (_shown, answerIds) => client.messages.vote(message, answerIds),
+      onShowPollVotes: (shown, answerId) => void openPollVotes(shown, answerId),
     }),
     [channelId, message, onJoinCall],
   );

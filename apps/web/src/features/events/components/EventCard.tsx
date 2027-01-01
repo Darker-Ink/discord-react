@@ -69,7 +69,13 @@ export const EventCard = ({ details, occurrenceId, imageStyle = 'thumbnail', act
 
         <div className={styles.footer}>
           <EventLocation {...details} />
-          {actions && <div className={styles.actions}>{actions}</div>}
+
+          {actions && (
+            // These don't open the event.
+            <div className={styles.actions} onClick={(click) => click.stopPropagation()}>
+              {actions}
+            </div>
+          )}
         </div>
       </div>
 

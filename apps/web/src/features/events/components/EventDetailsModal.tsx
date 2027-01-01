@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRenderProps } from 'discord-mana';
 import { useEventActions } from '@/features/events/hooks/useEventActions';
+import { useLiveEvent } from '@/features/events/hooks/useLiveEvent';
 import type { EventDetails } from '@/features/events/lib/types';
 import type { Person } from '@/shared/lib/names';
 import { EventImage } from './EventImage';
@@ -26,14 +27,15 @@ interface EventDetailsModalProps extends ModalRenderProps {
 type EventTab = 'info' | 'interested';
 
 export const EventDetailsModal = ({
-  details,
+  details: givenDetails,
   occurrenceId: initialOccurrenceId,
   interestedUsers,
   initialTab = 'info',
   transitionState,
   onClose,
 }: EventDetailsModalProps) => {
-  const { event } = details;
+  const event = useLiveEvent(givenDetails.event, onClose);
+  const details = { ...givenDetails, event };
   const [tab, setTab] = useState(initialTab);
   const [occurrenceId, setOccurrenceId] = useState(initialOccurrenceId ?? getNextOccurrenceId(event));
   const actions = useEventActions(details, occurrenceId, onClose);

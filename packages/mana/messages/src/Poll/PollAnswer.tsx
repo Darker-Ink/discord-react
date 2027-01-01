@@ -70,6 +70,8 @@ export interface PollAnswerProps {
   /** Its votes, once they show. */
   result: PollAnswerResult | null;
   onSelect?: () => void;
+  /** Shows who voted for it, once its votes show. */
+  onShowVotes?: () => void;
 }
 
 /** One answer of a poll: something to pick, or how many voted for it. */
@@ -83,6 +85,7 @@ export const PollAnswer = ({
   focusable,
   result,
   onSelect,
+  onShowVotes,
 }: PollAnswerProps) => {
   const i18n = usePollI18n();
   // The bars grow when the results show after a vote, but not in polls that already had them.
@@ -128,6 +131,13 @@ export const PollAnswer = ({
     [styles.voted]: result?.voted === true && !isExpired,
     [styles.winner]: result?.isWinner === true,
   });
+  if (result != null && onShowVotes != null) {
+    return (
+      <Clickable className={clsx(className, styles.enabled)} onClick={onShowVotes}>
+        {content}
+      </Clickable>
+    );
+  }
   if (!canPick) return <div className={className}>{content}</div>;
   return (
     <Clickable

@@ -276,6 +276,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
             poll={message.poll}
             now={now}
             onVote={actions.onPollVote && ((answerIds) => actions.onPollVote?.(message, answerIds))}
+            onShowVotes={actions.onShowPollVotes && ((answerId) => actions.onShowPollVotes?.(message, answerId))}
           />
         </div>
       ) : null}

@@ -25,7 +25,7 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
   const form = useFormSubmit(
     async () => {
       if (nickname !== current) {
-        await changeNickname(guildId, user.id, nickname);
+        await changeNickname(guildId, isMe ? '@me' : user.id, nickname);
       }
     },
     props.onClose,
