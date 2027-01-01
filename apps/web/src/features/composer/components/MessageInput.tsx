@@ -85,7 +85,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   const editorResolvers = useEditorResolvers(channel, emojiPicker.guilds);
 
   const commands = useCommands(channel, { text: draft, isReplying: !!reply });
-  const shownButtons = useShownButtons();
+  const shownButtons = useShownButtons(channel);
   const placeholder = getPlaceholder(channel, useChannelName(channel));
 
   const { askAboutWarning, warningPopout } = useContentWarning(containerRef);
