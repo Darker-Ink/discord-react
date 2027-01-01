@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "ยืนยันด้วยพาสคีย์หรือคีย์ความปลอดภัย",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "เกิดข้อผิดพลาดขึ้น โปรดลองอีกครั้ง",
   "MFA_V2_WEBAUTHN_NAME": "ใช้พาสคีย์หรือคีย์ความปลอดภัย",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "การเข้าสู่ระบบบัญชีอื่นจะทำให้คุณสามารถสลับบัญชีได้อย่างง่ายดายบนอุปกรณ์นี้",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "เพิ่มบัญชี",
   "NEED_ACCOUNT": "ต้องการบัญชีผู้ใช้ใหม่?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "แตะลิงก์ในอีเมลเพื่อเข้าสู่ระบบทันทีโดยไม่ต้องใช้รหัสผ่าน",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "ตรวจสอบอีเมลเพื่อดูลิงก์เข้าสู่ระบบ",

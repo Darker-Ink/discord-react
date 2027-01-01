@@ -56,6 +56,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Autenticati con una passkey o una chiave di sicurezza",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Si è verificato un errore. Riprova.",
   "MFA_V2_WEBAUTHN_NAME": "Usa una passkey o una chiave di sicurezza",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Accedendo a un altro account, potrai facilmente passare da uno all'altro su questo dispositivo.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Aggiungi account",
   "NEED_ACCOUNT": "Ti serve un account?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tocca il link nella tua e-mail per accedere istantaneamente: non serve alcuna password!",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Controlla l'e-mail per il link di accesso",

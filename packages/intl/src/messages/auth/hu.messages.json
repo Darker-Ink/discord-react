@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Hitelesítés hozzáférési kulccsal vagy biztonsági kulccsal",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Hiba történt. Próbáld újra.",
   "MFA_V2_WEBAUTHN_NAME": "Hozzáférési kulcs vagy biztonsági kulcs használata",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Könnyedén válthatsz a fiókok között egy másik fiókba való bejelentkezéssel ezen az eszközön.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Fiók hozzáadása",
   "NEED_ACCOUNT": "Nincs még felhasználói fiókod?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Koppints a hivatkozásra az e-mailben az azonnali bejelentkezéshez – nincs szükség jelszóra.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Keresd meg a bejelentkezési hivatkozást az e-mail-fiókodban",

@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "使用通行密钥或安全密钥进行身份验证",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "发生错误，请重试。",
   "MFA_V2_WEBAUTHN_NAME": "使用通行密钥或安全密钥",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "要在此设备上切换不同账号，您只需要登录另一账号即可。",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "添加账号",
   "NEED_ACCOUNT": "需要新的账号?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "点击您邮件中的链接，即可无需密码也能登录。",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "请查看您的邮箱以获取登录链接",

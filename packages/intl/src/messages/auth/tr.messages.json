@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Geçiş anahtarı veya güvenlik anahtarı ile doğrula",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Bir hata oluştu. Lütfen tekrar dene.",
   "MFA_V2_WEBAUTHN_NAME": "Bir şifre veya güvenlik anahtarı kullan",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Başka bir hesaba giriş yaparak bu cihazda hesaplar arasında kolayca geçiş yapabilirsin.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Hesap Ekle",
   "NEED_ACCOUNT": "Bir hesaba mı ihtiyacın var?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "E-postandaki bağlantıya dokunarak şifre gerekmeden anında giriş yap.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Giriş bağlantısı için e-postanı kontrol et",

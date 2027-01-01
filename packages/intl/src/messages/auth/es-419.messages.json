@@ -56,6 +56,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Autentícate con una clave de acceso o clave de seguridad",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Ocurrió un error. Inténtalo de nuevo.",
   "MFA_V2_WEBAUTHN_NAME": "Usa una clave de acceso o clave de seguridad",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Si inicias sesión en otra cuenta, podrás cambiar fácilmente entre cuentas en este dispositivo.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Agregar cuenta",
   "NEED_ACCOUNT": "¿Necesitas una cuenta?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Toca el enlace en tu correo electrónico para iniciar sesión al instante. No tendrás que ingresar tu contraseña.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Revisa tu correo electrónico para obtener un enlace para iniciar sesión",

@@ -1,5 +1,6 @@
+import type { SavedAccount } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';
-import type { SavedAccount } from '@/features/account/lib/savedAccounts';
 import { AccountMenuButton } from './AccountMenuButton';
 import styles from './AccountCard.module.css';
 
@@ -12,33 +13,36 @@ interface AccountCardProps {
 }
 
 export const AccountCard = ({ account, isActive, onSwitch, onLogIn, onLogOut }: AccountCardProps) => {
-  const { user, isLoggedOut } = account;
-  const needsLogin = !isActive && isLoggedOut;
+  const needsLogin = !isActive && !account.isLoggedIn;
 
   return (
     <li className={styles.card}>
-      <Avatar src={getDefaultAvatarURL(user, 40)} size="SIZE_40" aria-hidden />
+      <Avatar src={getDefaultAvatarURL(account, 40)} size="SIZE_40" aria-hidden />
 
       <div className={styles.name}>
         <Text variant="body-md/semibold" color="text-strong" lineClamp={1}>
-          {user.username}
+          {account.username}
         </Text>
 
         {isActive && (
           <Text variant="body-sm/semibold" color="text-feedback-positive">
-            Active account
+            {intl.string(t.SWITCH_ACCOUNTS_ACTIVE_ACCOUNT)}
           </Text>
         )}
 
         {needsLogin && (
           <Text variant="body-sm/semibold" color="text-feedback-critical">
-            Please log in again.
+            {intl.string(t.SWITCH_ACCOUNTS_INVALID_TOKEN)}
           </Text>
         )}
       </div>
 
       {!isActive && (
-        <Button variant="secondary" text={needsLogin ? 'Log in' : 'Switch'} onClick={needsLogin ? onLogIn : onSwitch} />
+        <Button
+          variant="secondary"
+          text={intl.string(needsLogin ? t.SWITCH_ACCOUNTS_ACTION_LOG_IN : t.SWITCH_ACCOUNTS_ACTION_SWITCH)}
+          onClick={needsLogin ? onLogIn : onSwitch}
+        />
       )}
 
       <AccountMenuButton onLogOut={onLogOut} />

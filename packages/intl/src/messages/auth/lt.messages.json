@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Patvirtinti tapatybę naudojant prieigos raktą arba saugumo raktą",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Įvyko klaida. Bandyk dar kartą.",
   "MFA_V2_WEBAUTHN_NAME": "Naudoti prieigos arba saugumo raktą",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Prisijungimas prie kitos paskyros tau leis paprastai perjunginėti paskyras šiame prietaise.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Pridėti paskyrą",
   "NEED_ACCOUNT": "Reikia paskyros?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Paliesk nuorodą el. laiške, kad iškart prisijungtum – nereikės jokio slaptažodžio.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Patikrink el. paštą ir rask prisijungimo nuorodą",

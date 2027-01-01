@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Faça autenticação com uma chave de acesso ou chave de segurança",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Ocorreu um erro, tente novamente.",
   "MFA_V2_WEBAUTHN_NAME": "Use uma chave de acesso ou chave de segurança",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Entrar com outra conta tornará mais fácil alternar entre contas neste dispositivo.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Adicionar conta",
   "NEED_ACCOUNT": "Precisando de uma conta?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Toque no link no seu e-mail para entrar instantaneamente — não é necessário senha.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Veja no e-mail o link para entrar",

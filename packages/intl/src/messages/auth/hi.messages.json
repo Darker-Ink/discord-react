@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "पासकी या सुरक्षा की से ऑथेंटिकेट करें",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "एक गड़बड़ी हो गई है. कृपया फिर से कोशिश करें.",
   "MFA_V2_WEBAUTHN_NAME": "पास की या सुरक्षा की इस्तेमाल करें",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "किसी दूसरे अकाउंट पर लॉगिन करने से आप इस डिवाइस पर दोनों अकाउंट्स के बीच आसानी से स्विच कर सकते हैं.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "अकाउंट ऐड करें",
   "NEED_ACCOUNT": "आपको अकाउंट की ज़रूरत है?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "तुरंत साइन इन करने के लिए लिंक पर टैप करें - किसी पासवर्ड की ज़रूरत नहीं है.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "लॉग इन लिंक के लिए अपना ईमेल चेक करें",

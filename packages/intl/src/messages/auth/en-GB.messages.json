@@ -7,6 +7,7 @@
   "MFA_V2_BACKUP_ACK_CONFIRM": "I’m sure, use a backup code",
   "MFA_V2_BACKUP_ACK_CONTENT": "Backup codes can only be used one time each and are for emergency access to your account!\n\n\n\nIf you have access to any of your other methods, select ‘Verify with something else’ to go back.",
   "MFA_V2_SELECT_HEADER": "This extra step shows that it’s really you.",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Logging in to another account will let you switch easily between accounts on this device.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tap the link in your email to sign in instantly – no password needed.",
   "PHONE_IP_AUTHORIZATION_SUBTITLE_RESEND": "We don't recognise this location. We sent a confirmation code to the phone number connected to this account. Didn't get a code? [Resend Code](onResendClick)",
   "POMELO_EXISTING_FLOW_ERROR_INVALID": "Please only use numbers, letters, underscores _ or full stops.",

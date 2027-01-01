@@ -1,7 +1,8 @@
+import { MAX_ACCOUNTS, type SavedAccount } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { InlineNotice, Modal, type InlineNoticeProps, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
-import { MAX_ACCOUNTS, type SavedAccount } from '@/features/account/lib/savedAccounts';
 import { AccountCard } from './AccountCard';
 import styles from './AccountSwitcherModal.module.css';
 
@@ -40,34 +41,45 @@ export const AccountSwitcherModal = ({
       return;
     }
 
-    setNotice({ type: 'critical', message: `Sorry, you can only add ${MAX_ACCOUNTS} accounts.`, role: 'alert' });
+    setNotice({
+      type: 'critical',
+      message: intl.formatToPlainString(t.MULTI_ACCOUNT_MAX_ACCOUNTS_ERROR, { maxNumAccounts: MAX_ACCOUNTS }),
+      role: 'alert',
+    });
   };
 
-  const logOut = async ({ user }: SavedAccount) => {
+  const logOut = async ({ id, username }: SavedAccount) => {
     try {
-      await onLogOut(user.id);
+      await onLogOut(id);
     } catch (error) {
       setNotice({ type: 'critical', message: errorMessage(error), role: 'alert' });
 
       return;
     }
 
-    if (user.id === currentUserId) {
+    if (id === currentUserId) {
       props.onClose();
 
       return;
     }
 
-    setAccounts((current) => current.filter((account) => account.user.id !== user.id));
-    setNotice({ type: 'success', message: `${user.username} logged out`, role: 'status' });
+    setAccounts((current) => current.filter((account) => account.id !== id));
+
+    setNotice({
+      type: 'success',
+      message: intl.formatToPlainString(t.MULTI_ACCOUNT_LOGGED_OUT, { username }),
+      role: 'status',
+    });
   };
 
   return (
     <Modal
       {...props}
-      title="Manage Accounts"
-      subtitle="Switch accounts, sign in, sign out, go wild."
-      actions={[{ text: 'Add an account', variant: 'secondary', onClick: addAccount }]}
+      title={intl.string(t.SWITCH_ACCOUNTS_MANAGE_ACCOUNTS)}
+      subtitle={intl.string(t.SWITCH_ACCOUNTS_MODAL_SUBHEADER)}
+      actions={[
+        { text: intl.string(t.SWITCH_ACCOUNTS_ADD_AN_ACCOUNT_BUTTON), variant: 'secondary', onClick: addAccount },
+      ]}
     >
       {notice && (
         <div className={styles.notice}>
@@ -78,12 +90,12 @@ export const AccountSwitcherModal = ({
       <ul className={styles.list}>
         {accounts.map((account) => (
           <AccountCard
-            key={account.user.id}
+            key={account.id}
             account={account}
-            isActive={account.user.id === currentUserId}
+            isActive={account.id === currentUserId}
             onSwitch={() => {
               props.onClose();
-              onSwitch(account.user.id);
+              onSwitch(account.id);
             }}
             onLogIn={logIn}
             onLogOut={() => void logOut(account)}

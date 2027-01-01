@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Ověřuj se pomocí přístupového klíče nebo bezpečnostního klíče",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Došlo k chybě. Zkus to prosím znovu.",
   "MFA_V2_WEBAUTHN_NAME": "Použít přístupový klíč nebo bezpečnostní klíč",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Po přihlášení do dalšího účtu budeš moci na tomto zařízení mezi účty jednoduše přepínat.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Přidat účet",
   "NEED_ACCOUNT": "Potřebuješ účet?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Klepni na odkaz ve svém e-mailu a okamžitě se přihlas – není potřeba heslo.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Podívej se do svého e-mailu, zda ti přišel odkaz pro přihlášení",

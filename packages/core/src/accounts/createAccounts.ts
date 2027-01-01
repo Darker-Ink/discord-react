@@ -125,21 +125,10 @@ export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'loa
       if (userId !== saved.currentId) {
         // What the user just changed would be gone.
         await client.settings.flush();
-
-        if (client.stores.session.getState().token) {
-          client.auth.end('switch');
-        }
-
         open(token);
       }
 
       return true;
-    },
-
-    /** Leaves the open account so another one can log in. It stays in the list. */
-    addAccount: async () => {
-      await client.settings.flush();
-      client.auth.end('switch');
     },
 
     /** Forgets an account that isn't open. For the open one it's `auth.logout`. */

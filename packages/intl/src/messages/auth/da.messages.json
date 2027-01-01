@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Godkend med en adgangs- eller sikkerhedsnøgle",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Der opstod en fejl. Prøv igen.",
   "MFA_V2_WEBAUTHN_NAME": "Brug en adgangs- eller en sikkerhedsnøgle",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Hvis du logger ind på en anden konto, kan du nemt skifte mellem konti på denne enhed.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Tilføj konto",
   "NEED_ACCOUNT": "Brug for en konto?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tryk på linket i din e-mail for at logge ind med det samme – ingen adgangskode er nødvendig.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Kontroller din e-mail for et log ind-link",

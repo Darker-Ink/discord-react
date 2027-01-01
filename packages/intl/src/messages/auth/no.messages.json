@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Autentiser med en passnøkkel eller sikkerhetsnøkkel",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Det oppsto en feil. Prøv igjen.",
   "MFA_V2_WEBAUTHN_NAME": "Bruk en passnøkkel eller sikkerhetsnøkkel",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Når du logger på en annen konto, kan du enkelt bytte mellom kontoer på denne enheten.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Legg til konto",
   "NEED_ACCOUNT": "Trenger du en konto?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Trykk på lenken i e-posten for å logge på raskt – du trenger ikke passord.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Finn påloggingslenken i e-posten din",

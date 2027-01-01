@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Mit einem Passkey oder Sicherheitsschlüssel authentifizieren",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Es ist ein Fehler aufgetreten. Bitte versuch es noch einmal.",
   "MFA_V2_WEBAUTHN_NAME": "Einen Passkey oder Sicherheitsschlüssel verwenden",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Wenn du dich mit einem anderen Account anmeldest, kannst du auf diesem Gerät einfach zwischen den Accounts wechseln.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Account hinzufügen",
   "NEED_ACCOUNT": "Brauchst du einen Account?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tippe auf den Link in deiner E-Mail, um dich sofort anzumelden – kein Passwort nötig.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Nutze den Anmelde-Link in deiner E-Mail",

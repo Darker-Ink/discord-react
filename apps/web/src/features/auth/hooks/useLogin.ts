@@ -24,10 +24,10 @@ type LoginStep =
 
 const FIRST_STEP: LoginStep = { name: 'credentials' };
 
-/** The steps of a login. They end with the client logged in. */
-export const useLogin = () => {
+/** The steps of a login. They end with the client logged in. `startName` is what's in the field at first. */
+export const useLogin = (startName = getTypedEmail()) => {
   const [step, setStep] = useState<LoginStep>(FIRST_STEP);
-  const [name, setName] = useState(getTypedEmail);
+  const [name, setName] = useState(startName);
   const [password, setPassword] = useState('');
 
   const [, navigate] = useLocation();

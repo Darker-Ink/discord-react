@@ -1,3 +1,4 @@
+import type { SavedAccount } from '@discord-react/core';
 import type { SavedCustomTheme } from '@discord-react/settings';
 import { AppsIcon, SettingsIcon } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
@@ -84,15 +85,13 @@ const theme: SavedCustomTheme = {
   theme: 'darker',
 };
 
-const accounts = [
-  { user: sampleUsers.me },
-  { user: sampleUsers.nelly },
-  { user: sampleUsers.phibi, isLoggedOut: true },
-];
+const accounts = [sampleUsers.me, sampleUsers.nelly, sampleUsers.phibi, sampleUsers.cap, sampleUsers.locke].map(
+  (user, index) => ({ ...user, isLoggedIn: index !== 2 }) as SavedAccount,
+);
 
 const openAccountSwitcher = (count: number) =>
   toolModals.accountSwitcher.open({
-    accounts: [...accounts, { user: sampleUsers.cap }, { user: sampleUsers.locke }].slice(0, count),
+    accounts: accounts.slice(0, count),
     currentUserId: sampleUsers.me.id,
     onSwitch: noop,
     onLogIn: noop,

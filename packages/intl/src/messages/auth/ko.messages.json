@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "패스키 또는 보안 키로 인증합니다",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "오류가 발생했어요. 다시 시도해주세요.",
   "MFA_V2_WEBAUTHN_NAME": "패스키 또는 보안 키를 사용합니다",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "다른 계정으로 로그인하면 이 기기에 등록된 계정끼리 쉽게 전환할 수 있어요.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "계정 추가",
   "NEED_ACCOUNT": "계정이 필요한가요?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "이메일의 링크를 탭하여 즉시 로그인하세요. 비밀번호는 필요하지 않아요.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "이메일에서 로그인 링크를 확인하세요",

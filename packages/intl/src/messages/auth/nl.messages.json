@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Authenticatie met een passkey of beveiligingscode",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Er is een fout opgetreden, probeer het opnieuw.",
   "MFA_V2_WEBAUTHN_NAME": "Gebruik een passkey of beveiligingscode",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Als je inlogt op een ander account kun je eenvoudig switchen van account op dit apparaat.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Voeg een account toe",
   "NEED_ACCOUNT": "Heb je een account nodig?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tik op de link in je e-mail om direct in te loggen. Je hebt geen wachtwoord nodig.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Kijk in je e-mail voor een inloglink",

@@ -2,7 +2,6 @@ import { intl, t } from '@discord-react/intl';
 import { Button, Text } from 'discord-mana';
 import { showAnswer, useSubmit } from '@/features/modals';
 import { CodeField } from '@/shared/components/CodeField';
-import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
 import styles from './PhoneCodeForm.module.css';
 
@@ -14,7 +13,9 @@ interface PhoneCodeFormProps {
 
   onSubmit: (code: string) => Promise<void>;
   onResend: () => void;
-  onCancel: () => void;
+
+  /** Without it there's no button for it. */
+  onCancel?: () => void;
 }
 
 /** Discord sent a text message to know who it is. */
@@ -22,22 +23,20 @@ export const PhoneCodeForm = ({ title, description, onSubmit, onResend, onCancel
   const { submit, error } = useSubmit(showAnswer(onSubmit));
 
   return (
-    <AuthBox>
-      <div className={styles.form}>
-        <AuthHeader title={title} description={intl.format(description, { onResendClick: onResend })} />
+    <div className={styles.form}>
+      <AuthHeader title={title} description={intl.format(description, { onResendClick: onResend })} />
 
-        <div>
-          <CodeField aria-label={title} onComplete={(code) => void submit(code)} />
+      <div>
+        <CodeField aria-label={title} onComplete={(code) => void submit(code)} />
 
-          {error && (
-            <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
-              {error}
-            </Text>
-          )}
-        </div>
-
-        <Button variant="secondary" text={intl.string(t.CANCEL)} fullWidth onClick={onCancel} />
+        {error && (
+          <Text className={styles.error} variant="body-sm/normal" color="text-feedback-critical" role="alert">
+            {error}
+          </Text>
+        )}
       </div>
-    </AuthBox>
+
+      {onCancel && <Button variant="secondary" text={intl.string(t.CANCEL)} fullWidth onClick={onCancel} />}
+    </div>
   );
 };

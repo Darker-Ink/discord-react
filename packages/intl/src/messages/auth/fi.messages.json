@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Todenna itsesi pääsykoodilla tai suojausavaimella",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Tapahtui virhe. Yritä uudelleen.",
   "MFA_V2_WEBAUTHN_NAME": "Käytä pääsykoodia tai suojausavainta",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Kun kirjaudut toiselle tilille, voit vaihtaa helposti tilien välillä tällä laitteella.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Lisää tili",
   "NEED_ACCOUNT": "Tarvitsetko tilin?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Kirjaudu sisään välittömästi napauttamalla sähköpostissasi olevaa linkkiä – salasanaa ei tarvita.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Etsi kirjautumislinkki sähköpostistasi",

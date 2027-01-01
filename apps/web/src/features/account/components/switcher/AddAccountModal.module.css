@@ -1,0 +1,13 @@
+.columns {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-width: 0;
+}

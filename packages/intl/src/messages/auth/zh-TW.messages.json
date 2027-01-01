@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "使用密碼金鑰或安全性金鑰進行驗證",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "發生錯誤。請再試一次。",
   "MFA_V2_WEBAUTHN_NAME": "使用密碼金鑰或安全性金鑰",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "登入其他帳號即可在本裝置輕鬆切換帳號。",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "新增帳號",
   "NEED_ACCOUNT": "需要一個帳號？",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "請點選您電子郵件中的連結，以立即登入，無需密碼。",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "請檢查您的電子郵件，以取得登入連結",

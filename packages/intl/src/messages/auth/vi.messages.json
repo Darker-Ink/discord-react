@@ -56,6 +56,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Xác minh bằng mã khóa hoặc mã bảo mật",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Đã có lỗi xảy ra. Vui lòng thử lại.",
   "MFA_V2_WEBAUTHN_NAME": "Sử dụng mã khóa hoặc mã bảo mật",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Đăng nhập vào tài khoản khác sẽ giúp bạn dễ dàng chuyển đổi qua lại giữa các tài khoản trên thiết bị này.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Thêm Tài Khoản",
   "NEED_ACCOUNT": "Cần một tài khoản?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Nhấn vào link trong email của bạn để đăng nhập ngay, không cần mật khẩu.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Kiểm tra email của bạn để lấy link đăng nhập",

@@ -66,6 +66,9 @@ export default defineMessages({
   MFA_V2_WEBAUTHN_CTA: 'Authenticate with a passkey or security key',
   MFA_V2_WEBAUTHN_GENERIC_ERROR: 'An error occurred. Please try again.',
   MFA_V2_WEBAUTHN_NAME: 'Use a passkey or security key',
+  MULTI_ACCOUNT_LOGIN_SUBTITLE:
+    'Logging in to another account will let you easily switch between accounts on this device.',
+  MULTI_ACCOUNT_LOGIN_TITLE: 'Add Account',
   NEED_ACCOUNT: 'Need an account?',
   ONE_TIME_LOGIN_INSTRUCTIONS_BODY: 'Tap the link in your email to sign in instantly — no password needed.',
   ONE_TIME_LOGIN_INSTRUCTIONS_HEADER: 'Check your email for a login link',

@@ -15,7 +15,7 @@ interface AccountPopoutActionsProps {
   status: Status;
 }
 
-/** Editing the profile, badges and other accounts don't exist yet. */
+/** Editing the profile and badges don't exist yet. */
 export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps) => {
   const statusEnd = useStatusEnd();
   const getStatusName = useStatusName();
@@ -40,7 +40,7 @@ export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps
         <AccountPopoutItem
           icon={<UserCircleIcon {...ICON} />}
           label={intl.string(t.SWITCH_ACCOUNTS_MENU_ITEM_TITLE)}
-          renderMenu={(props) => <AccountsMenu user={user} {...props} />}
+          renderMenu={(props) => <AccountsMenu {...props} />}
         />
 
         {isDeveloper && (

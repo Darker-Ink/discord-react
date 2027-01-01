@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "Autentisera med en inloggningsnyckel eller säkerhetsnyckel",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "Ett fel uppstod. Försök igen.",
   "MFA_V2_WEBAUTHN_NAME": "Använd en inloggningsnyckel eller en säkerhetsnyckel",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "Genom att logga in på ett annat kontot kan du enkelt växla mellan konton på den här enheten.",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "Lägg till konto",
   "NEED_ACCOUNT": "Behöver du ett konto?",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "Tryck på länken i din e-post för att logga in direkt – inget lösenord behövs.",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "Kolla din e-post efter en inloggningslänk",

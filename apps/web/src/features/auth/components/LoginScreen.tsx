@@ -1,57 +1,14 @@
-import { intl, t } from '@discord-react/intl';
 import { useLogin } from '@/features/auth/hooks/useLogin';
 import { AuthScreen } from './AuthScreen';
 import { CredentialsForm } from './CredentialsForm';
-import { MfaForm } from './MfaForm';
-import { PhoneCodeForm } from './PhoneCodeForm';
-import { RestoreAccount } from './RestoreAccount';
+import { LoginStep } from './LoginStep';
 
-const Step = () => {
+export const LoginScreen = () => {
   const login = useLogin();
-  const { step } = login;
 
-  switch (step.name) {
-    case 'credentials':
-      return <CredentialsForm login={login} />;
-
-    case 'mfa':
-      return (
-        <MfaForm
-          challenge={step.challenge}
-          onAnswer={(answer) => login.verifyMfa(answer, step.challenge)}
-          onCancel={login.cancel}
-        />
-      );
-
-    case 'phone-verification':
-      return (
-        <PhoneCodeForm
-          title={intl.string(t.PHONE_IP_AUTHORIZATION_TITLE)}
-          description={t.PHONE_IP_AUTHORIZATION_SUBTITLE_RESEND}
-          onSubmit={login.verifyLocation}
-          onResend={login.resendPhoneCode}
-          onCancel={login.cancel}
-        />
-      );
-
-    case 'password-reset':
-      return (
-        <PhoneCodeForm
-          title={intl.string(t.PASSWORD_RECOVERY_VERIFY_PHONE_TITLE)}
-          description={t.PASSWORD_RECOVERY_VERIFY_PHONE_SUBTITLE_RESEND}
-          onSubmit={login.verifyPasswordReset}
-          onResend={login.resendPhoneCode}
-          onCancel={login.cancel}
-        />
-      );
-
-    default:
-      return <RestoreAccount issue={step.name} onRestore={login.restoreAccount} onCancel={login.startOver} />;
-  }
+  return (
+    <AuthScreen>
+      {login.step.name === 'credentials' ? <CredentialsForm login={login} /> : <LoginStep login={login} />}
+    </AuthScreen>
+  );
 };
-
-export const LoginScreen = () => (
-  <AuthScreen>
-    <Step />
-  </AuthScreen>
-);

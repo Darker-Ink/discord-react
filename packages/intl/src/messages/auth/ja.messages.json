@@ -57,6 +57,8 @@
   "MFA_V2_WEBAUTHN_CTA": "パスキーまたはセキュリティキーで認証",
   "MFA_V2_WEBAUTHN_GENERIC_ERROR": "エラーが発生しました。もう一度お試しください。",
   "MFA_V2_WEBAUTHN_NAME": "パスキーまたはセキュリティキーを使用",
+  "MULTI_ACCOUNT_LOGIN_SUBTITLE": "別のアカウントにログインすると、このデバイスで手軽にアカウントを切り替えられるようになります。",
+  "MULTI_ACCOUNT_LOGIN_TITLE": "アカウントを追加",
   "NEED_ACCOUNT": "アカウントが必要ですか？",
   "ONE_TIME_LOGIN_INSTRUCTIONS_BODY": "メール内のリンクをタップすると、パスワード不要ですぐにサインインできます。",
   "ONE_TIME_LOGIN_INSTRUCTIONS_HEADER": "ログイン用リンクをメールでご確認ください",
