@@ -33,6 +33,8 @@ export interface UserProfileSectionProps {
   headingClassName?: string;
   headingVariant?: TextVariant;
   headingColor?: TextColor;
+  /** After the heading. */
+  headingIcon?: ReactNode;
   /** Keeps the heading for screen readers only. */
   hideHeading?: boolean;
   introText?: ReactNode;
@@ -46,6 +48,7 @@ export const UserProfileSection = ({
   headingClassName,
   headingVariant = 'body-xs/semibold',
   headingColor = 'text-default',
+  headingIcon,
   hideHeading = false,
   introText,
   className,
@@ -64,6 +67,7 @@ export const UserProfileSection = ({
             <Heading variant={headingVariant} color="currentColor" className={headingClassName} id={headingId}>
               {heading}
             </Heading>
+            {headingIcon}
           </div>
           {introText != null && <Text variant="body-xs/normal">{introText}</Text>}
         </div>

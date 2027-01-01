@@ -1,0 +1,27 @@
+.hint {
+  display: flex;
+  padding: var(--space-8);
+  background: var(--background-feedback-mod-info);
+  border: 1px solid var(--icon-feedback-info);
+  border-radius: var(--radius-sm);
+}
+
+.dismiss {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-block-start: -2px;
+  margin-inline: auto -2px;
+  color: var(--icon-subtle);
+  cursor: pointer;
+  transition: color 50ms ease-in;
+}
+
+.dismiss:hover {
+  color: var(--icon-strong);
+  transition: color 0.15s ease-out;
+}

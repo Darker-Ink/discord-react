@@ -1,6 +1,6 @@
 import clsx from 'clsx';
-import { Anchor, Text, Tooltip, isThemeDark } from '@discord-mana/components';
-import { LinkExternalSmallIcon } from '@discord-mana/icons';
+import { Anchor, Clickable, Text, Tooltip, isThemeDark } from '@discord-mana/components';
+import { LinkExternalSmallIcon, PlusSmallIcon } from '@discord-mana/icons';
 import { getDefaultConnectedAccountIconURL } from '@discord-mana/icons/artwork';
 import { useMessageActions } from '../MessageComponents/MessageActions';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
@@ -124,17 +124,33 @@ ConnectedAccount.displayName = 'ConnectedAccount';
 export const UserProfileConnections = ({
   connectedAccounts,
   className,
+  onAdd,
 }: {
   connectedAccounts: APIConnectedAccount[];
   className?: string;
-}) => (
-  <div className={clsx(styles.container, className)}>
-    <ul className={styles.connectionList}>
-      {connectedAccounts.map((account) => (
-        <ConnectedAccount key={`${account.type}:${account.id}`} account={account} />
-      ))}
-    </ul>
-  </div>
-);
+  /** Adds a button under them. */
+  onAdd?: () => void;
+}) => {
+  const i18n = useUserProfileI18n();
+  return (
+    <div className={clsx(styles.container, className)}>
+      {connectedAccounts.length > 0 && (
+        <ul className={styles.connectionList}>
+          {connectedAccounts.map((account) => (
+            <ConnectedAccount key={`${account.type}:${account.id}`} account={account} />
+          ))}
+        </ul>
+      )}
+      {onAdd != null && (
+        <Clickable className={styles.addConnectionButton} onClick={onAdd}>
+          <PlusSmallIcon size="sm" color="currentColor" />
+          <Text variant="body-xs/medium" color="none">
+            {i18n.ADD_CONNECTION}
+          </Text>
+        </Clickable>
+      )}
+    </div>
+  );
+};
 
 UserProfileConnections.displayName = 'UserProfileConnections';

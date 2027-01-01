@@ -83,6 +83,8 @@ export interface UserProfileAvatarProps {
   onOpenProfile?: () => void;
   /** Opens the avatar in the media viewer (users with an uploaded avatar). */
   onOpenAvatar?: () => void;
+  /** Darkens when what it's in is pointed at. */
+  hasOverlay?: boolean;
   className?: string;
   imageAnimatingClassName?: string;
 }
@@ -101,6 +103,7 @@ export const UserProfileAvatar = ({
   avatarDecorationOverride,
   onOpenProfile,
   onOpenAvatar,
+  hasOverlay = false,
   className,
   imageAnimatingClassName,
 }: UserProfileAvatarProps) => {
@@ -158,7 +161,10 @@ export const UserProfileAvatar = ({
   if (onOpenProfile == null && openAvatar == null) {
     return (
       <div {...eventHandlers} className={avatarClassName}>
-        <Avatar {...avatarProps} imageClassName={avatarHover.shouldAnimate ? imageAnimatingClassName : undefined} />
+        <Avatar
+          {...avatarProps}
+          imageClassName={clsx(hasOverlay && styles.overlay, avatarHover.shouldAnimate && imageAnimatingClassName)}
+        />
       </div>
     );
   }

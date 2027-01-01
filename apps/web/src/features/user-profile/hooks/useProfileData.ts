@@ -13,8 +13,11 @@ import { useProfileCollectibles } from '@/shared/hooks/useProfileCollectibles';
 import { client } from '@/shared/lib/client';
 import { useStreamerMode } from '@/shared/lib/streamerMode';
 
-/** What a profile shows of someone. It loads the rest of it, and is without that until then. */
-export const useProfileData = (user: APIProfileUser, guildId: string | null) => {
+/**
+ * What a profile shows of someone. It loads the rest of it, and is without that until then. `edited` takes the place of
+ * the loaded one, with the changes that the user hasn't saved.
+ */
+export const useProfileData = (user: APIProfileUser, guildId: string | null, edited?: APIUserProfile) => {
   const { id: userId } = user;
   const isWebhook = isNonUserBot(user);
   const parts = useVisibleProfileParts(userId);
@@ -28,11 +31,11 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   const hidesPersonalInfo = useStreamerMode('hidesPersonalInfo');
   const widgetData = useWidgetData(userId);
   const loaded = useClientStore('profiles', (state) => state.profiles[userId]?.[guildId ?? ME]);
-  const profile = loaded?.profile as APIUserProfile | null | undefined;
+  const profile = loaded?.profile ? (edited ?? (loaded.profile as APIUserProfile)) : null;
 
   const visibleProfile = useMemo(
-    () => (profile ? getVisibleProfile(profile, member, parts) : null),
-    [profile, member, parts],
+    () => (profile ? getVisibleProfile(profile, edited ? undefined : member, parts) : null),
+    [profile, edited, member, parts],
   );
 
   const { profileEffect, profileFrame } = useProfileCollectibles(visibleProfile, guildId);

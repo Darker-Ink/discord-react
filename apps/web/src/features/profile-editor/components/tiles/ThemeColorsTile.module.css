@@ -1,0 +1,73 @@
+.gradient {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border-muted);
+}
+
+.swatch {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Each half of the tile opens its color. */
+.swatch::before {
+  position: absolute;
+  inset-inline: -34px;
+  content: '';
+}
+
+.swatch:first-child::before {
+  inset-block: 0 -18px;
+}
+
+.swatch:last-child::before {
+  inset-block: -18px 0;
+}
+
+.outer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+.inner {
+  width: var(--space-16);
+  height: var(--space-16);
+  padding: 2px;
+  border: 2px solid var(--white);
+  border-radius: var(--radius-sm);
+}
+
+.light {
+  box-shadow:
+    inset 0 0 0 1px var(--neutral-33),
+    0 0 0 1px var(--neutral-33),
+    var(--shadow-high);
+}
+
+:global(.full-motion) .inner {
+  transition: padding 0.1s ease;
+}
+
+:global(.full-motion) .swatch:hover .inner {
+  padding: 4px;
+}
+
+:global(.full-motion) .swatch:active .inner {
+  padding: 0;
+}
+
+:global(.enable-forced-colors) .gradient {
+  border: 1px solid buttontext;
+  box-shadow: none;
+  forced-color-adjust: none;
+}

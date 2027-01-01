@@ -10,3 +10,12 @@ export interface CollectibleProduct {
 
   [name: string]: unknown;
 }
+
+/** Something from the shop that the user has. */
+export interface CollectiblePurchase extends CollectibleProduct {
+  /** One of `CollectiblePurchaseType`. */
+  purchase_type: number;
+
+  purchased_at?: string | null;
+  expires_at?: string | null;
+}

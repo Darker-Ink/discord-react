@@ -7,13 +7,11 @@ import { useUserProfileI18n } from './userProfileI18n';
 interface EditProfileButtonProps {
   /** In a server, the viewer picks between their profile there and the main one. */
   guildId: string | null;
-  /** As wide as its text. */
-  isCompact?: boolean;
   onClose?: () => void;
 }
 
 /** What the viewer gets on their own profile in place of a message box. */
-export const EditProfileButton = ({ guildId, isCompact = false, onClose }: EditProfileButtonProps) => {
+export const EditProfileButton = ({ guildId, onClose }: EditProfileButtonProps) => {
   const i18n = useUserProfileI18n();
   const { onEditProfile } = useUserProfileActions();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -30,7 +28,7 @@ export const EditProfileButton = ({ guildId, isCompact = false, onClose }: EditP
     icon: PencilIcon,
     variant: 'primary',
     size: 'sm',
-    fullWidth: !isCompact,
+    fullWidth: true,
     autoFocus: true,
   } as const;
   if (guildId == null) {

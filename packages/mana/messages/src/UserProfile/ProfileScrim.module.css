@@ -14,3 +14,9 @@
   visibility: hidden;
   z-index: var(--custom-user-profile-scrim-z-index);
 }
+
+.isVisible {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}

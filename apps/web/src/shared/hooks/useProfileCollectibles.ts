@@ -4,7 +4,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 
 /** What the shop has under a SKU. It loads it, and is null until then. */
-const useCollectible = <Item>(skuId: string | undefined) => {
+export const useCollectibleProduct = (skuId: string | undefined) => {
   const product = useClientStore('collectibles', ({ products }) => (skuId ? products[skuId]?.value : undefined));
 
   useEffect(() => {
@@ -13,7 +13,11 @@ const useCollectible = <Item>(skuId: string | undefined) => {
     }
   }, [skuId]);
 
-  return (product?.items[0] ?? null) as Item | null;
+  return product ?? null;
+};
+
+const useCollectible = <Item>(skuId: string | undefined) => {
+  return (useCollectibleProduct(skuId)?.items[0] ?? null) as Item | null;
 };
 
 /** What the effect and the frame of a profile look like. */

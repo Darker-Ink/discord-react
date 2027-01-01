@@ -146,6 +146,9 @@ export const DEFAULT_USER_PROFILE_I18N = {
   PLATFORM_LOGO: (platform: string) => `${platform} Logo`,
   OPEN_IN_BROWSER: 'Open in Browser',
   CLOSE: 'Close',
+  RETRY: 'Retry',
+  SHOW_STYLES: 'Show Styles',
+  ADD_CONNECTION: 'Add Connection',
   MESSAGE: 'Message',
   NO_ACTIVITY_TITLE: (name: string) => `${name} doesn't have any activity to share here`,
   /** The empty Activity tab picks one of these at random. */

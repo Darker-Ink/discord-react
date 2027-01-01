@@ -3,6 +3,7 @@ import type { Loadable } from '@core/lib';
 import type { SuggestedGames } from '@core/stores';
 import type {
   CollectibleProduct,
+  CollectiblePurchase,
   ApplicationIdentity,
   ApplicationWidgetConfig,
   Badge,
@@ -18,6 +19,7 @@ import type { APIApplication } from 'discord-api-types/v10';
 /** They're without a server when the profile wasn't opened in one. */
 export interface ProfileClientEvents {
   COLLECTIBLE_PRODUCT_CHANGE: { skuId: string; product: Loadable<CollectibleProduct> };
+  COLLECTIBLE_PURCHASES_CHANGE: { purchases: Loadable<CollectiblePurchase[]> };
 
   PROFILE_LOADED: { userId: string; guildId: string | null; profile: Profile };
 

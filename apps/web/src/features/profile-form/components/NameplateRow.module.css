@@ -19,10 +19,6 @@
   height: 38px;
 }
 
-.plain {
-  background: var(--background-mod-normal);
-}
-
 .person {
   position: relative;
   display: flex;
@@ -31,6 +27,29 @@
   align-items: center;
   min-width: 0;
   margin-inline: 8px 32px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.placeholder {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.name {
+  width: 66%;
+  height: 14px;
+  background-color: #aaaab2;
+  border-radius: 8px;
+  opacity: 0.5;
+}
+
+:global(.theme-dark) .name {
+  background-color: #706f74;
 }
 
 .tag {

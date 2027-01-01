@@ -1,4 +1,4 @@
-interface ShakeOptions {
+export interface ShakeOptions {
   duration: number;
 
   /** In pixels. */

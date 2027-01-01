@@ -89,20 +89,18 @@ export const getShownProfile = (form: ProfileForm) => {
   const metadata = getShownMetadata(form);
   const profile: Profile = { premium_type: form.user.premium_type, ...form.profile, user: form.user };
 
-  const shownProfile = guildId
-    ? { ...profile, user, guild_member_profile: { ...metadata, guild_id: guildId } }
-    : { ...profile, user: { ...user, banner: metadata.banner }, user_profile: metadata };
+  const member = guildId ? getShownMember(form) : undefined;
 
-  return {
-    user,
-    member: guildId ? getShownMember(form) : undefined,
-    displayProfile: getDisplayProfile(shownProfile as unknown as APIUserProfile, guildId),
-  };
+  const shownProfile = (guildId
+    ? { ...profile, user, guild_member: member, guild_member_profile: { ...metadata, guild_id: guildId } }
+    : { ...profile, user: { ...user, banner: metadata.banner }, user_profile: metadata }) as unknown as APIUserProfile;
+
+  return { user, member, profile: shownProfile, displayProfile: getDisplayProfile(shownProfile, guildId) };
 };
 
 export type ShownProfile = ReturnType<typeof getShownProfile>;
 
-export const getShownAvatarURL = (form: ProfileForm, size: number) => {
+export const getShownAvatarURL = (form: ProfileForm, size: number, canAnimate = false) => {
   const { user, member } = getShownProfile(form);
 
   if (form.guildId && member?.avatar) {
@@ -110,12 +108,12 @@ export const getShownAvatarURL = (form: ProfileForm, size: number) => {
       userId: user.id,
       guildId: form.guildId,
       avatar: member.avatar,
-      canAnimate: false,
+      canAnimate,
       size,
     });
   }
 
   return user.avatar_url || !user.avatar
     ? getDefaultAvatarURL(user, size)
-    : getDefaultUserAvatarURL({ userId: user.id, avatar: user.avatar, canAnimate: false, size });
+    : getDefaultUserAvatarURL({ userId: user.id, avatar: user.avatar, canAnimate, size });
 };

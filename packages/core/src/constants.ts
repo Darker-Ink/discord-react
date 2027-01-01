@@ -584,6 +584,7 @@ export const Routes = {
   /** Something from the shop, with its pictures. */
   collectibles: {
     product: (skuId: string) => route`/collectibles-products/${skuId}`,
+    purchases: '/users/@me/collectibles-purchases',
   },
 
   boosts: {
@@ -2125,6 +2126,12 @@ export const CollectibleType = {
   ProfileEffect: 1,
   Nameplate: 2,
   ProfileFrame: 3,
+} as const;
+
+/** How the user got something from the shop. Only what this client uses itself. */
+export const CollectiblePurchaseType = {
+  /** Came with Nitro, and can only be used with it. */
+  Nitro: 7,
 } as const;
 
 /** What an entry of someone's recent activity is about. */

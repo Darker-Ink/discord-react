@@ -38,3 +38,7 @@
     grid-area: preview;
   }
 }
+
+.plain {
+  background: var(--background-mod-normal);
+}

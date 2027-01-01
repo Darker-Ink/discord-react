@@ -222,3 +222,4 @@ export { ProfileOverlays } from './ProfileOverlays';
 export { RestrictedCard } from './RestrictedCard';
 export { useIsRestricted } from './RestrictionParts';
 export { getApplicationInstallURL, UserProfileAddAppButton } from './AddAppButton';
+export type { EditingPanelProps, UserProfileModalEditing } from './ProfileEditing';

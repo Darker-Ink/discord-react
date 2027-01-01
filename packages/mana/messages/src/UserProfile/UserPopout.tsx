@@ -387,7 +387,7 @@ export const UserPopout = ({
           innerClassName={bot && !webhook ? botStyles.popoutInner : undefined}
         >
           <UserProfileHeaderButtons>
-            {!bot && !isCurrentUser && actions.onOpenModView != null && (
+            {!bot && actions.onOpenModView != null && (
               <BannerButton
                 icon={ModerationIcon}
                 tooltipText={i18n.OPEN_MOD_VIEW}

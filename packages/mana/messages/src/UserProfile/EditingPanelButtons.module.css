@@ -1,0 +1,35 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--modal-background);
+}
+
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 36px;
+  padding: var(--space-4);
+  padding-inline-start: 2px;
+  color: var(--icon-strong);
+  cursor: pointer;
+  background: var(--profile-gradient-modal-background-color);
+  border: 1px solid var(--border-normal);
+  border-inline-end: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.tab::before {
+  position: absolute;
+  inset: calc(var(--space-16) * -1);
+  content: '';
+}
+
+:global(.enable-forced-colors) .tab {
+  color: buttontext;
+  border-color: buttontext;
+}

@@ -1,7 +1,6 @@
 import { Button, IconButton, Tooltip } from '@discord-mana/components';
 import { ChatIcon, MoreHorizontalIcon, UserPlusIcon } from '@discord-mana/icons';
 import { isInstallable, UserProfileAddAppButton } from './AddAppButton';
-import { EditProfileButton } from './EditProfileButton';
 import {
   FRIEND_ICONS,
   FriendMenu,
@@ -50,22 +49,14 @@ interface ProfileButtonsProps {
   data: UserProfileData;
   isCurrentUser: boolean;
   guildId: string | null;
-  onClose: () => void;
   onSendMessage?: () => void;
   otherProfile?: UserProfileOtherProfile | null;
 }
 
 /** What to do about someone, under their name in the full profile. */
-export const ProfileButtons = ({
-  data,
-  isCurrentUser,
-  guildId,
-  onSendMessage,
-  onClose,
-  otherProfile,
-}: ProfileButtonsProps) => {
+export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage, otherProfile }: ProfileButtonsProps) => {
   const i18n = useUserProfileI18n();
-  const { onAddFriend, onAddApp, onEditProfile } = useUserProfileActions();
+  const { onAddFriend, onAddApp } = useUserProfileActions();
   const { user, relationshipType } = data;
 
   if (relationshipType === RelationshipTypes.BLOCKED) {
@@ -80,12 +71,8 @@ export const ProfileButtons = ({
   // Requests are answered with the buttons above these.
   const hasFriendButton = isKnown && relationshipType !== RelationshipTypes.PENDING_INCOMING;
 
-  const canEdit = isCurrentUser && onEditProfile != null;
-
   return (
     <div className={styles.profileButtons}>
-      {canEdit && <EditProfileButton isCompact guildId={guildId ?? null} onClose={onClose} />}
-
       {canAddFriend && (
         <Button
           autoFocus
@@ -105,7 +92,7 @@ export const ProfileButtons = ({
         </Tooltip>
       )}
 
-      {!canAddFriend && !canAddApp && !canEdit && (isCurrentUser || onSendMessage) && (
+      {!canAddFriend && !canAddApp && (isCurrentUser || onSendMessage) && (
         <Button
           autoFocus={!isCurrentUser}
           variant="primary"

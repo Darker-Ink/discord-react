@@ -60,6 +60,6 @@ export const getProfileChanges = (draft: ProfileDraft, saved: SavedFields): Prof
     bio: draft.bio,
     pronouns: draft.pronouns,
     accent_color: draft.accentColor,
-    theme_colors: draft.themeColors,
+    theme_colors: draft.themeColors === null ? [null, null] : draft.themeColors,
     collectibles_sku_ids: getCollectibleSkus(draft, saved),
   });

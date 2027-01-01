@@ -24,7 +24,8 @@ interface ProfilePreviewProps {
 }
 
 /** The small profile as it would be after saving. Its banner and avatar can be changed right on it. */
-export const ProfilePreview = ({ form, shown: { user, member, displayProfile } }: ProfilePreviewProps) => {
+export const ProfilePreview = ({ form, shown }: ProfilePreviewProps) => {
+  const { user, member, displayProfile } = shown;
   const hasNitro = useNitroFeature('profileCustomization');
   const avatarSrc = getShownAvatarURL(form, AVATAR_SIZE);
 
@@ -41,7 +42,7 @@ export const ProfilePreview = ({ form, shown: { user, member, displayProfile } }
         >
           <div className={styles.header}>
             <PreviewBanner form={form} displayProfile={displayProfile} avatarSrc={avatarSrc} />
-            <PreviewAvatar form={form} shown={{ user, member, displayProfile }} />
+            <PreviewAvatar form={form} shown={shown} />
             <PreviewStatus user={user} />
           </div>
 

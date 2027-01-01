@@ -25,6 +25,9 @@ export const createProfileText = () =>
     VIEW_PROFILE_PICTURE: intl.string(t.VIEW_PROFILE_PICTURE),
     UNABLE_TO_LOAD_PROFILE: intl.string(t.USER_PROFILE_UNABLE_TO_LOAD_ERROR),
     CLOSE: intl.string(t.CLOSE),
+    RETRY: intl.string(t.RETRY),
+    SHOW_STYLES: intl.string(t.USER_PROFILE_EDITING_PANEL_SHOW_STYLES_TOOLTIP),
+    ADD_CONNECTION: intl.string(t.CONNECTIONS_ADD_CONNECTIONS),
     MORE: intl.string(t.MORE),
 
     PRONOUNS: intl.string(t.USER_PROFILE_PRONOUNS),

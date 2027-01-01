@@ -1,0 +1,94 @@
+/* So that the text stays where it was while it's only looked at. */
+.container {
+  position: relative;
+  margin-block-start: calc(var(--space-8) * -1);
+  margin-inline: -7px;
+}
+
+:global(.custom-user-profile-theme) .container {
+  --text-feedback-warning: var(--text-default);
+}
+
+.preview {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  padding-block: var(--space-4);
+  padding-inline: 6px calc(var(--space-32) + 6px);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 0.1s ease,
+    background-color 0.1s ease;
+}
+
+.preview > * {
+  min-width: 0;
+}
+
+.preview:hover,
+:global(.keyboard-mode) .preview:has(:focus) {
+  background-color: var(--input-background-default);
+  border-color: var(--border-strong);
+}
+
+.invalidPreview,
+.invalidPreview:hover {
+  background-color: var(--input-background-error-default);
+  border-color: transparent;
+  outline: 2px solid var(--input-border-error-default);
+  outline-offset: -2px;
+}
+
+.warnedPreview,
+.warnedPreview:hover {
+  background-color: var(--background-feedback-mod-warning);
+  border-color: var(--border-feedback-warning);
+}
+
+.warnedPreview:hover {
+  outline: 2px solid var(--border-feedback-warning);
+  outline-offset: -2px;
+}
+
+.placeholder {
+  font-style: italic;
+}
+
+.field {
+  --channel-text-area-placeholder: var(--input-placeholder-text-default);
+
+  background: var(--input-background-default);
+  border: 1px solid var(--input-border-active);
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--input-border-active);
+  outline-offset: -2px;
+}
+
+.invalid {
+  background: var(--input-background-error-default);
+  border-color: var(--input-border-error-default);
+  outline-color: var(--input-border-error-default);
+}
+
+.text {
+  background: transparent;
+}
+
+.message {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding-block-start: var(--space-4);
+}
+
+.errorIcon {
+  color: var(--icon-feedback-critical);
+}
+
+.warningIcon {
+  color: var(--icon-feedback-warning);
+}

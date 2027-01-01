@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
+  type Ref,
 } from 'react';
 import clsx from 'clsx';
 import {
@@ -21,6 +22,7 @@ import {
   ModalTransitionState,
   ScrollerThin,
   Text,
+  TextButton,
   isThemeDark,
   getThemeClassName,
   type ModalTransitionStateValue,
@@ -33,6 +35,14 @@ import { UserProfileBadges } from './ProfileBadges';
 import { MemberSince } from './MemberSince';
 import { ProfileBackdrop } from './ProfileBackdrop';
 import { ProfileButtons } from './ProfileButtons';
+import {
+  EditingPanel,
+  ExpandPanelButton,
+  ExpandPanelTab,
+  ProfileScrim,
+  useEditingPanel,
+  type UserProfileModalEditing,
+} from './ProfileEditing';
 import type { UserProfileOtherProfile } from './ProfileMenus';
 import { ProfileOverlays } from './ProfileOverlays';
 import { useIsRestricted } from './RestrictionParts';
@@ -81,7 +91,6 @@ import {
 } from './UserProfileMutuals';
 import activityTabStyles from './ActivityTab.module.css';
 import noteStyles from './NoteField.module.css';
-import scrimStyles from './ProfileScrim.module.css';
 import emptyStyles from './EmptyActivity.module.css';
 import noticeStyles from './ProfileNotice.module.css';
 import tabBarStyles from './TabBar.module.css';
@@ -97,16 +106,38 @@ export interface UserProfileNoticeProps {
   icon: ReactNode;
   message: string;
   type?: 'success' | 'failure';
+  /** At its end, to try again. */
+  actionLabel?: string;
+  onAction?: () => void;
+  isActionDisabled?: boolean;
 }
 
 /** A short message at the top of a profile. */
-export const UserProfileNotice = ({ icon, message, type }: UserProfileNoticeProps) => (
+export const UserProfileNotice = ({
+  icon,
+  message,
+  type,
+  actionLabel,
+  onAction,
+  isActionDisabled,
+}: UserProfileNoticeProps) => (
   <div className={noticeStyles.container}>
     <div className={noticeStyles.content} data-type={type}>
       <div className={noticeStyles.icon}>{icon}</div>
       <Text variant="body-sm/semibold" color="text-strong">
         {message}
       </Text>
+      {actionLabel != null && onAction != null && (
+        <div className={noticeStyles.actionButton}>
+          <TextButton
+            autoFocus
+            textVariant="body-sm/semibold"
+            text={actionLabel}
+            disabled={isActionDisabled}
+            onClick={onAction}
+          />
+        </div>
+      )}
     </div>
   </div>
 );
@@ -114,12 +145,21 @@ export const UserProfileNotice = ({ icon, message, type }: UserProfileNoticeProp
 UserProfileNotice.displayName = 'UserProfileNotice';
 
 /** The notice a profile shows when parts of it couldn't be loaded. */
-export const UserProfileFetchErrorNotice = () => {
+export const UserProfileFetchErrorNotice = ({
+  onRetry,
+  isRetryDisabled,
+}: {
+  onRetry?: () => void;
+  isRetryDisabled?: boolean;
+}) => {
   const i18n = useUserProfileI18n();
   return (
     <UserProfileNotice
       icon={<WarningIcon size="custom" width={18} height={18} color="var(--icon-feedback-warning)" />}
       message={i18n.UNABLE_TO_LOAD_PROFILE}
+      actionLabel={i18n.RETRY}
+      onAction={onRetry}
+      isActionDisabled={isRetryDisabled}
     />
   );
 };
@@ -187,11 +227,12 @@ const ProfileColumn = ({
   showNote,
   showStatus,
   onSendMessage,
-  onClose,
   hasEntered,
   startsWithNote,
   fadeInProfileFrame,
   otherProfile,
+  editing,
+  isBusy,
 }: {
   data: UserProfileData;
   showNote: boolean;
@@ -199,11 +240,12 @@ const ProfileColumn = ({
   isCurrentUser: boolean;
   guildId: string | null;
   onSendMessage?: () => void;
-  onClose: () => void;
   hasEntered: boolean;
   startsWithNote: boolean;
   fadeInProfileFrame: boolean;
   otherProfile?: UserProfileOtherProfile | null;
+  editing?: UserProfileModalEditing | null;
+  isBusy: boolean;
 }) => {
   const i18n = useUserProfileI18n();
   const assets = useProfileAssets();
@@ -225,27 +267,40 @@ const ProfileColumn = ({
   const [badgeEditorAnchor, setBadgeEditorAnchor] = useState<HTMLDivElement | null>(null);
   const badgeEditorRef = useMemo(() => ({ current: badgeEditorAnchor }), [badgeEditorAnchor]);
   const { isHoveringOrFocusing, handlers } = useHoverOrFocus();
+  const banner = (
+    <UserBanner userId={user.id} displayProfile={displayProfile} avatarSrc={avatarSrc} themeType={THEME_TYPE} />
+  );
+  const avatar = (
+    <UserProfileAvatar
+      user={user}
+      displayProfile={displayProfile}
+      guildId={guildId}
+      member={data.member}
+      presence={data.presence}
+      showStatus={showStatus}
+      avatarDecorationOverride={data.avatarDecoration}
+      avatarSize={avatarSize}
+      hasOverlay={editing != null}
+      onOpenAvatar={
+        editing == null && actions.onOpenAvatar != null && avatarSrc != null
+          ? () => actions.onOpenAvatar?.(user, avatarSrc)
+          : undefined
+      }
+    />
+  );
+  const badges = (
+    <UserProfileBadges
+      displayProfile={displayProfile}
+      themeType={THEME_TYPE}
+      isBot={user.bot === true}
+      editorAnchorRef={isCurrentUser && hasEntered && badgeEditorAnchor != null ? badgeEditorRef : undefined}
+    />
+  );
   return (
-    <main className={styles.profile} aria-busy={false} {...handlers}>
+    <main className={styles.profile} aria-busy={isBusy} {...handlers}>
       <div className={styles.profileHeader}>
-        <div className={styles.profileHeaderBannerContainer}>
-          <UserBanner userId={user.id} displayProfile={displayProfile} avatarSrc={avatarSrc} themeType={THEME_TYPE} />
-        </div>
-        <UserProfileAvatar
-          user={user}
-          displayProfile={displayProfile}
-          guildId={guildId}
-          member={data.member}
-          presence={data.presence}
-          showStatus={showStatus}
-          avatarDecorationOverride={data.avatarDecoration}
-          avatarSize={avatarSize}
-          onOpenAvatar={
-            actions.onOpenAvatar != null && avatarSrc != null
-              ? () => actions.onOpenAvatar?.(user, avatarSrc)
-              : undefined
-          }
-        />
+        <div className={styles.profileHeaderBannerContainer}>{editing?.renderBanner(banner) ?? banner}</div>
+        {editing?.renderAvatar(avatar) ?? avatar}
         {!isNonUserBot(user) && (
           <UserProfileCustomStatus
             user={user}
@@ -261,21 +316,16 @@ const ProfileColumn = ({
       </div>
       <ScrollerThin fade className={styles.profileBody}>
         <div>
-          <UserProfileUsernameSection
-            user={user}
-            displayName={serverProfile ? data.displayName : getUserDisplayName(user)}
-            displayNameStyles={serverProfile ? (data.member?.display_name_styles ?? undefined) : undefined}
-            displayNameSize="lg"
-            pronouns={displayProfile?.pronouns}
-            trailing={
-              <UserProfileBadges
-                displayProfile={displayProfile}
-                themeType={THEME_TYPE}
-                isBot={user.bot === true}
-                editorAnchorRef={isCurrentUser && hasEntered && badgeEditorAnchor != null ? badgeEditorRef : undefined}
-              />
-            }
-          />
+          {editing?.renderNames?.(badges) ?? (
+            <UserProfileUsernameSection
+              user={user}
+              displayName={serverProfile ? data.displayName : getUserDisplayName(user)}
+              displayNameStyles={serverProfile ? (data.member?.display_name_styles ?? undefined) : undefined}
+              displayNameSize="lg"
+              pronouns={displayProfile?.pronouns}
+              trailing={badges}
+            />
+          )}
           <div ref={setBadgeEditorAnchor} />
         </div>
 
@@ -286,11 +336,12 @@ const ProfileColumn = ({
           isCurrentUser={isCurrentUser}
           guildId={guildId}
           onSendMessage={onSendMessage}
-          onClose={onClose}
           otherProfile={otherProfile}
         />
 
-        {displayProfile?.bio != null && displayProfile.bio !== '' && (
+        {editing?.bio}
+
+        {editing?.bio === undefined && displayProfile?.bio != null && displayProfile.bio !== '' && (
           <UserProfileSection heading={i18n.BIO} hideHeading className={styles.section}>
             <UserBio userBio={displayProfile.bio} />
           </UserProfileSection>
@@ -325,14 +376,18 @@ const ProfileColumn = ({
             <ProfileRoles data={data} />
           </UserProfileSection>
         )}
-        {connections.length > 0 && (
+        {(connections.length > 0 || editing?.onAddConnection != null) && (
           <UserProfileSection
             heading={i18n.CONNECTIONS}
             headingVariant="body-xs/medium"
             headingColor="text-subtle"
             className={styles.section}
           >
-            <UserProfileConnections connectedAccounts={connections} className={styles.profileAppConnections} />
+            <UserProfileConnections
+              connectedAccounts={connections}
+              className={styles.profileAppConnections}
+              onAdd={editing?.onAddConnection}
+            />
           </UserProfileSection>
         )}
         {!isNonUserBot(user) && showNote && <NoteSection data={data} startsEditing={startsWithNote && hasEntered} />}
@@ -728,6 +783,16 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   otherProfile?: UserProfileOtherProfile | null;
   /** A short message at the top. */
   notice?: ReactNode;
+  /** Makes it an editor, for the viewer's own profile. */
+  editing?: UserProfileModalEditing | null;
+  /** Another profile of theirs loads, which takes the place of this one. */
+  isSwitching?: boolean;
+  /** Loads again what couldn't be loaded. */
+  onRetry?: () => void;
+  /** Shows the theme and banner that the profile would have with Nitro. */
+  forceShowPremium?: boolean;
+  /** What shakes when it can't be closed. */
+  contentRef?: Ref<HTMLDivElement>;
 }
 
 /**
@@ -753,6 +818,11 @@ export const UserProfileModal = ({
   toolbar,
   otherProfile,
   notice,
+  editing,
+  isSwitching = false,
+  onRetry,
+  forceShowPremium = false,
+  contentRef,
   ...props
 }: UserProfileModalProps) => {
   const i18n = useUserProfileI18n();
@@ -762,6 +832,7 @@ export const UserProfileModal = ({
   const data = useUserProfileData(userProp, guildId, pickUserProfileDataProps(props));
   const { user, displayProfile } = data;
   const [isShown, setIsShown] = useState(false);
+  const panel = useEditingPanel();
 
   const isRestricted = useIsRestricted(data);
   const currentUser = currentUserProp !== undefined ? currentUserProp : (resolvers.getCurrentUser?.() ?? null);
@@ -772,7 +843,11 @@ export const UserProfileModal = ({
   const label = isCurrentUser ? ownLabel : i18n.PROFILE_LABEL(displayName);
   const headingId = useId();
   const avatarSrc = assets.profileAvatarURL({ user, canAnimate: false, size: 120 });
-  const { theme, primaryColor, secondaryColor } = useProfileThemeColors({ displayProfile, avatarSrc });
+  const { theme, primaryColor, secondaryColor } = useProfileThemeColors({
+    displayProfile,
+    avatarSrc,
+    isPreview: forceShowPremium,
+  });
   const { profileThemeStyle } = useProfileThemeStyle({ theme, themeType: null, primaryColor, secondaryColor });
   const openModal = useOpenUserProfileModal();
   const widgetData = useMemo(
@@ -802,6 +877,9 @@ export const UserProfileModal = ({
         }
       : undefined);
 
+  // Changes to a profile that couldn't be loaded would be lost.
+  const isScrimVisible = isSwitching || (editing != null && data.hasFailed);
+
   if (isRestricted && !isShown) {
     return (
       <RestrictedProfile
@@ -821,36 +899,51 @@ export const UserProfileModal = ({
       hideShadow
       aria-labelledby={headingId}
     >
-      <div>
-        <div className={clsx(styles.layoutContainer, profileFrameClassName)} style={profileFrameStyle}>
+      <div ref={contentRef}>
+        <div
+          className={clsx(
+            styles.layoutContainer,
+            profileFrameClassName,
+            editing != null && [
+              styles.editingPanelEnabled,
+              panel.isExpanded && styles.editingPanelExpanded,
+              panel.isAnimating && styles.isAnimating,
+            ],
+          )}
+          style={profileFrameStyle}
+        >
           <div className={getThemeClassName(theme)} style={profileThemeStyle}>
             <div className={rootStyles.modalHeaderButtons}>
               <Button variant="secondary" size="sm" icon={XSmallIcon} aria-label={i18n.CLOSE} onClick={onClose} />
               <HiddenVisually>
                 <H id={headingId}>{label}</H>
               </HiddenVisually>
+              {editing != null && <ExpandPanelButton panel={panel} />}
             </div>
+            {editing != null && <ExpandPanelTab panel={panel} />}
           </div>
           <HeadingLevel>
+            {editing != null && <EditingPanel panel={panel} render={editing.renderPanel} />}
             <UserProfileThemeContainer
               userId={user.id}
               displayProfile={displayProfile}
               avatarSrc={avatarSrc}
               themeType={THEME_TYPE}
               profileFrame={data.profileFrame}
+              forceShowPremium={forceShowPremium}
               className={clsx(rootStyles.outer, styles.profileContentOuter)}
               innerClassName={styles.profileContentInner}
             >
               <ProfileBackdrop data={data} />
-              {data.hasFailed && data.profile == null && (
+              {data.hasFailed && !isSwitching && (
                 <div className={styles.noticeContainer} role="alert">
-                  <UserProfileFetchErrorNotice />
+                  <UserProfileFetchErrorNotice onRetry={onRetry} />
                 </div>
               )}
-              {data.profile != null && notice != null && <div className={styles.noticeContainer}>{notice}</div>}
+              {!data.hasFailed && notice != null && <div className={styles.noticeContainer}>{notice}</div>}
               <div className={styles.profileCardToastContainer} />
-              <div className={scrimStyles.scrim} />
-              <div className={styles.profileContentColumns}>
+              <ProfileScrim isVisible={isScrimVisible} isLoading={isSwitching} />
+              <div className={styles.profileContentColumns} inert={isScrimVisible}>
                 <ProfileColumn
                   data={data}
                   isCurrentUser={isCurrentUser}
@@ -859,10 +952,11 @@ export const UserProfileModal = ({
                   startsWithNote={startsWithNote}
                   showStatus={showStatus}
                   onSendMessage={onSendMessage}
-                  onClose={onClose}
                   hasEntered={transitionState == null || transitionState === ModalTransitionState.ENTERED}
                   fadeInProfileFrame={fadeInProfileFrame}
                   otherProfile={otherProfile}
+                  editing={editing}
+                  isBusy={isSwitching}
                 />
                 <ProfileWidgetDataContext.Provider value={widgetData}>
                   <Tabs

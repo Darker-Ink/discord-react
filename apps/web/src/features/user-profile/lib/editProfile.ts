@@ -1,12 +1,12 @@
-import { openSettings } from '@/features/settings';
-import { chooseProfileServer, openProfileTab } from '@/features/profile-form/lib/profileStore';
+import type { APIProfileUser } from 'discord-mana';
+import { client } from '@/shared/lib/client';
+import { openFullProfile } from './openFullProfile';
 
-/** Opens what changes the user's main profile, or the one they have in a server. */
+/** Opens the user's own profile, where everything on it can be changed. With a server it's the one they have there. */
 export const editProfile = (guildId: string | null = null) => {
-  openSettings('profile_panel');
-  openProfileTab(guildId === null ? 'main' : 'servers');
+  const { user } = client.stores.currentUser.getState();
 
-  if (guildId !== null) {
-    chooseProfileServer(guildId);
+  if (user) {
+    openFullProfile(user as APIProfileUser, guildId);
   }
 };

@@ -1,62 +1,104 @@
-import { ME, previewProfileBadges } from '@discord/core';
-import type { APIUserProfile } from 'discord-mana';
-import { useMemo } from 'react';
+import { ME, previewProfileBadges, type User } from '@discord/core';
+import type { APIProfileUser, APIUserProfile } from 'discord-mana';
+import { useMemo, useRef } from 'react';
 import { useCloseGuard } from '@/features/modals';
+import { useEditing } from '@/features/profile-editor';
+import { useProfileForm, type ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
+import { getShownProfile } from '@/features/profile-form/lib/shownProfile';
 import { OwnBoard } from '@/features/profile-widgets';
+import { useFullProfile, type FullProfileProps } from '@/features/user-profile/hooks/useFullProfile';
 import { useProfileChanges, useWidgetChanges } from '@/features/user-profile/hooks/useProfileChanges';
+import { useProfileData } from '@/features/user-profile/hooks/useProfileData';
+import { useProfilePlace } from '@/features/user-profile/hooks/useProfilePlace';
 import { getFullProfileKey } from '@/features/user-profile/lib/fullProfileKey';
-import { ProfileModal, type ProfileModalProps } from '@/features/users/components/ProfileModal';
+import { ProfileModal } from '@/features/users/components/ProfileModal';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useEmphasis } from '@/shared/hooks/useEmphasis';
+import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
+import { useShake } from '@/shared/hooks/useShake';
+import { ProfileContexts } from './ProfileContexts';
 import { ProfileNotice } from './ProfileNotice';
 import { ProfileSaveBar } from './ProfileSaveBar';
 
-/** The user's own profile. They change their badges and widgets right on it. */
-export const OwnFullProfile = ({ profile, onClose, ...props }: ProfileModalProps) => {
-  const userId = props.user.id;
-  const changes = useProfileChanges();
-  const widgets = useWidgetChanges();
-  const [isEmphasized, emphasize] = useEmphasis();
-
-  const hasFailed = useClientStore('profiles', ({ profiles }) => Boolean(profiles[userId]?.[ME]?.errorStatus));
+/** The user's profile as it would be after saving. */
+const useEditedProfile = (form: ProfileForm) => {
   const draft = useClientStore('badges', (state) => state.draft);
-  const ownBadges = useClientStore('badges', ({ badges }) => badges[userId]?.value);
+  const ownBadges = useClientStore('badges', ({ badges }) => badges[form.user.id]?.value);
 
-  const shownProfile = useMemo((): APIUserProfile | null | undefined => {
-    return draft && profile
-      ? { ...profile, badges: previewProfileBadges(profile.badges ?? [], ownBadges ?? [], draft) }
-      : profile;
-  }, [draft, profile, ownBadges]);
+  return useMemo((): APIUserProfile => {
+    const { profile } = getShownProfile(form);
+
+    return draft ? { ...profile, badges: previewProfileBadges(profile.badges ?? [], ownBadges ?? [], draft) } : profile;
+  }, [form, draft, ownBadges]);
+};
+
+/** The user's own profile. They change everything right on it, for everyone or for one server. */
+export const OwnFullProfile = ({ currentUser, ...props }: FullProfileProps & { currentUser: User }) => {
+  const { guildId: initialGuildId = null, originGuildId = initialGuildId, onClose } = props;
+  const user = currentUser as APIProfileUser;
+  const contentRef = useRef<HTMLDivElement>(null);
+  const place = useProfilePlace(user.id, initialGuildId);
+  const { guildId } = place;
+  const form = useProfileForm(currentUser, guildId);
+  const changes = useProfileChanges(guildId);
+  const widgets = useWidgetChanges();
+  const hasNitro = useNitroFeature('profileCustomization');
+  const [isEmphasized, emphasize] = useEmphasis();
+  const shake = useShake(contentRef);
+  const data = useProfileData(user, guildId, useEditedProfile(form));
+  const modalProps = useFullProfile({ ...props, user }, data);
+
+  const hasFailed = useClientStore('profiles', ({ profiles }) => {
+    return Boolean(profiles[user.id]?.[guildId ?? ME]?.errorStatus);
+  });
+
+  /** Returns whether there's something to save first. */
+  const stopForChanges = (hasChanges: boolean) => {
+    if (hasChanges) {
+      shake();
+      emphasize();
+    }
+
+    return hasChanges;
+  };
 
   const close = async () => {
-    if (changes.hasChanges) {
-      emphasize();
-    } else {
+    if (!stopForChanges(changes.hasChanges)) {
       await onClose();
     }
   };
 
-  const canLeaveTab = (section: string) => {
-    const isStaying = section === 'WIDGETS' && widgets.hasChanges;
+  const editing = useEditing({
+    form,
+    selectedId: place.selectedId,
+    originGuildId,
+    isLoading: place.isLoading,
+    hasFailed,
+    onSelect: (id) => stopForChanges(changes.hasChanges) || place.select(id),
+  });
 
-    if (isStaying) {
-      emphasize();
-    }
-
-    return !isStaying;
-  };
-
-  useCloseGuard(getFullProfileKey(userId), () => void close());
+  useCloseGuard(getFullProfileKey(user.id), () => void close());
 
   return (
-    <ProfileModal
-      {...props}
-      profile={shownProfile}
-      onClose={close}
-      canLeaveTab={canLeaveTab}
-      tabContents={{ ...props.tabContents, WIDGETS: <OwnBoard user={props.user} hasFailed={hasFailed && !profile} /> }}
-      toolbar={<ProfileSaveBar changes={changes} isEmphasized={isEmphasized} />}
-      notice={<ProfileNotice />}
-    />
+    <ProfileContexts user={user} guildId={guildId}>
+      <ProfileModal
+        {...modalProps}
+        guildId={guildId}
+        otherProfile={null}
+        editing={editing}
+        isSwitching={place.isLoading}
+        forceShowPremium={hasNitro}
+        contentRef={contentRef}
+        onRetry={place.retry}
+        onClose={close}
+        canLeaveTab={(section) => !stopForChanges(section === 'WIDGETS' && widgets.hasChanges)}
+        tabContents={{
+          ...modalProps.tabContents,
+          WIDGETS: <OwnBoard user={user} hasFailed={hasFailed && !data.profile} />,
+        }}
+        toolbar={<ProfileSaveBar changes={changes} isEmphasized={isEmphasized} />}
+        notice={<ProfileNotice />}
+      />
+    </ProfileContexts>
   );
 };

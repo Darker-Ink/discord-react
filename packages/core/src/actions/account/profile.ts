@@ -52,7 +52,7 @@ export interface ProfileChanges {
   pronouns?: string | null;
   banner?: string | null;
   accent_color?: number | null;
-  theme_colors?: [primary: number, accent: number] | null;
+  theme_colors?: [primary: number | null, accent: number | null] | null;
   popout_animation_particle_type?: string | null;
 
   /** The profile effect and the frame. What isn't in it is taken off. */

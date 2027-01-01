@@ -55,19 +55,35 @@ const addErrors = (place: string, added: ProfileErrors) => {
 
 const isEmpty = (changes: object) => Object.keys(changes).length === 0;
 
-/** It takes up to three requests. What one of them couldn't save stays in the draft, and the others go on. */
-export const saveProfile = async (guildId: string | null) => {
+interface SaveOptions {
+  /** Who calls it says that it didn't work. */
+  isQuiet?: boolean;
+}
+
+/**
+ * It takes up to three requests. What one of them couldn't save stays in the draft, and the others go on. Gives back
+ * whether everything is saved.
+ */
+export const saveProfile = async (guildId: string | null, { isQuiet = false }: SaveOptions = {}) => {
   const place = guildId ?? ME;
   const draft = profileStore.getState().drafts[place] ?? {};
   const saved = readSavedFields(guildId);
 
   if (!saved) {
-    return;
+    return true;
   }
 
   profileStore.setState({ isSaving: true, errors: {} });
 
-  const showFailed = () => showToast({ text: getFailedText(guildId), variant: 'critical' });
+  let hasFailed = false;
+
+  const fail = (text?: string) => {
+    hasFailed = true;
+
+    if (text && !isQuiet) {
+      showToast({ text, variant: 'critical' });
+    }
+  };
 
   const identity = guildId ? getMemberChanges(draft) : getAccountChanges(draft);
   const profile = getProfileChanges(draft, saved);
@@ -81,9 +97,7 @@ export const saveProfile = async (guildId: string | null) => {
 
       addErrors(place, errors);
 
-      if (!guildId && errors.username) {
-        showToast({ text: intl.string(t.USER_SETTINGS_UPDATE_FAILURE), variant: 'critical' });
-      }
+      fail(!guildId && errors.username ? intl.string(t.USER_SETTINGS_UPDATE_FAILURE) : undefined);
     }
   }
 
@@ -93,7 +107,7 @@ export const saveProfile = async (guildId: string | null) => {
       forgetChanges(place, PROFILE_FIELDS);
     } catch (error) {
       addErrors(place, getErrors(error));
-      showFailed();
+      fail(getFailedText(guildId));
     }
   }
 
@@ -102,9 +116,11 @@ export const saveProfile = async (guildId: string | null) => {
       await client.account.setServerTag(draft.tagGuildId);
       forgetChanges(place, ['tagGuildId']);
     } catch {
-      showFailed();
+      fail(getFailedText(guildId));
     }
   }
 
   profileStore.setState({ isSaving: false });
+
+  return !hasFailed;
 };

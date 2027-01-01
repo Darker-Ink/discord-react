@@ -20,6 +20,10 @@ export interface ProfileForm {
   profile: Profile | null | undefined;
   isLoaded: boolean;
   saved: SavedFields;
+
+  /** What the main profile has. A server's profile shows it where it has nothing of its own. */
+  main: SavedFields;
+
   draft: ProfileDraft;
   errors: ProfileErrors;
   change: (changes: ProfileDraft) => void;
@@ -47,6 +51,7 @@ export const useProfileForm = (user: User, guildId: string | null): ProfileForm 
       profile,
       isLoaded: loaded !== undefined,
       saved: getSavedFields({ user, member, profile }, guildId),
+      main: getSavedFields({ user, member, profile }, null),
       draft,
       errors,
       change: (changes) => changeProfile(guildId, changes),

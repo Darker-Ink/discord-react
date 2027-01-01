@@ -1,0 +1,11 @@
+{
+  "USER_PROFILE_BIO_PROMPT_7": "What’s your villain origin story?",
+  "USER_PROFILE_BIO_PROMPT_9": "Your vibe – chaotic, calm or somewhere in between?",
+  "USER_PROFILE_EDITING_CHANGE_BANNER_COLOR_BUTTON": "Change Banner Colour",
+  "USER_PROFILE_EDITING_CHANGE_PRIMARY_THEME_COLOR_BUTTON": "Change Primary Colour",
+  "USER_PROFILE_EDITING_CHANGE_SECONDARY_THEME_COLOR_BUTTON": "Change Accent Colour",
+  "USER_PROFILE_EDITING_NO_SERVER_TAGS_AVAILABLE": "You don’t have any Server Tags to choose from.",
+  "USER_PROFILE_EDITING_PER_SERVER_NITRO_NOTICE": "You can customise styles, display name, pronouns and bio for each server.",
+  "USER_SETTINGS_PROFILE_COLOR_ACCENT_BUTTON_A11Y_LABEL": "Accent colour, selected: {colorHex}",
+  "USER_SETTINGS_PROFILE_COLOR_PRIMARY_BUTTON_A11Y_LABEL": "Primary colour, selected: {colorHex}"
+}
