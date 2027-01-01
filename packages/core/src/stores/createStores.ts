@@ -4,6 +4,7 @@ import { createCurrentUserStore } from './currentUser';
 import { createFriendsStore } from './friends';
 import { createFriendSuggestionsStore } from './friendSuggestions';
 import { createGuildListStore } from './guildList';
+import { createDraftsStore } from './drafts';
 import { createGuildsStore } from './guilds';
 import { createGuildSettingsStore } from './guildSettings';
 import { createGuildUnreadsStore } from './guildUnreads';
@@ -61,6 +62,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     typing: createTypingStore(dispatcher),
     slowmode: createSlowmodeStore(dispatcher),
     uploads: createUploadsStore(dispatcher),
+    drafts: createDraftsStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
     voiceChannels: createVoiceChannelsStore(dispatcher),
     voiceEffects: createVoiceEffectsStore(dispatcher),

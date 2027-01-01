@@ -1,10 +1,33 @@
 import type { ReactionEmoji } from '@core/events';
-import type { BlockedByAutomod, DraftUpload, Message, MessagePin, SendError, SlowmodeKind, User } from '@core/types';
+import type {
+  BlockedByAutomod,
+  DraftKind,
+  DraftUpload,
+  Message,
+  MessagePin,
+  SavedDrafts,
+  SendError,
+  SlowmodeKind,
+  ThreadDraft,
+  User,
+} from '@core/types';
 
 /** Which part of a channel's history was loaded. */
 export type HistoryPosition = 'latest' | 'before' | 'after' | 'around';
 
 export interface MessageClientEvents {
+  /** Nobody heard from them for a while. */
+  TYPING_STOP: { channelId: string; userId: string };
+
+  /** What the user has written but not sent. Without text it's removed. */
+  DRAFT_CHANGE: { channelId: string; kind: DraftKind; text: string };
+
+  /** What the user has set for a thread that isn't made yet. Null removes it. */
+  THREAD_DRAFT_CHANGE: { channelId: string; change: Partial<ThreadDraft> | null };
+
+  /** From the last time the app was open. */
+  DRAFTS_LOADED: SavedDrafts;
+
   MESSAGES_LOAD_START: { channelId: string };
   MESSAGES_LOAD_FAILED: { channelId: string };
 

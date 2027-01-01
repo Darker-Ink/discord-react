@@ -1,4 +1,5 @@
 export * from './channel';
+export * from './draft';
 export * from './guild';
 export * from './guildSettings';
 export * from './memberList';

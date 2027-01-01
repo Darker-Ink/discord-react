@@ -5,15 +5,13 @@ import type { RawChannel } from '@core/gateway/normalize';
 import { createPingCheck } from '@core/stores/readStates';
 import type { Channel, Message } from '@core/types';
 import type { ActionContext } from './context';
-
-/** Others see someone type for 10 seconds, so this keeps it going. */
-const TYPING_INTERVAL = 8000;
+import { createTypingActions } from './typing';
 
 /** One of the answers to a message request. */
 const CONSENT_ACCEPTED = 2;
 
-export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext) => {
-  const lastTyping = new Map<string, number>();
+export const createChannelActions = (context: ActionContext) => {
+  const { rest, dispatcher, stores } = context;
 
   const acknowledge = async (channelId: string, messageId: string) => {
     dispatcher.dispatch('MESSAGE_ACK', { channel_id: channelId, message_id: messageId });
@@ -77,19 +75,7 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
       });
     },
 
-    /** Call it for every change of the input. */
-    startTyping: async (channelId: string) => {
-      if (Date.now() - (lastTyping.get(channelId) ?? 0) < TYPING_INTERVAL) {
-        return;
-      }
-
-      lastTyping.set(channelId, Date.now());
-
-      await rest.post(Routes.channels.typing(channelId)).catch(() => undefined);
-    },
-
-    /** Call it when a message is sent, so typing the next one shows again. */
-    stopTyping: (channelId: string) => lastTyping.delete(channelId),
+    ...createTypingActions(context),
 
     /** Returns the id of the DM with someone, and makes it when there's none. */
     openDirectMessage: async (userId: string) => {
