@@ -3,6 +3,7 @@ import { isForum, type Channel } from '@discord/core';
 import { SpaceGateScreen, useSpaceGate } from '@/features/age-checks';
 import { DirectCall, useHasCallArea } from '@/features/direct-calls';
 import { ForumView } from '@/features/forums';
+import { useSearchPanel, useThreadsCoverSearch } from '@/features/search';
 import { useThreadPanel } from '@/features/threads';
 import { useChannelName, useFormattedChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
@@ -32,9 +33,12 @@ const Chat = ({ channel, messageId }: ChatProps) => {
   });
 
   const gate = useSpaceGate(channel);
-  const hasPanel = useThreadPanel(channel.id) !== undefined && !gate;
+  const searchPlace = useSearchPanel(channel);
+  const hasPanel = useThreadPanel(channel.id) !== undefined && !searchPlace && !gate;
 
   const hasCall = useHasCallArea(channel);
+
+  useThreadsCoverSearch(channel.id);
 
   const content = isForum(channel) ? (
     <ForumView forum={channel} />
@@ -56,11 +60,11 @@ const Chat = ({ channel, messageId }: ChatProps) => {
 
         <div className={styles.body}>
           {gate ? <SpaceGateScreen channel={channel} gate={gate} /> : content}
-          <SidePanel channel={channel} isInCall={hasCall} />
+          <SidePanel channel={channel} isInCall={hasCall} searchPlace={searchPlace} />
         </div>
       </main>
 
-      {!gate && <ChannelThreads channel={channel} />}
+      {hasPanel && <ChannelThreads channel={channel} />}
     </>
   );
 };

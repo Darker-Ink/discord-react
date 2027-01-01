@@ -32,7 +32,11 @@ export const PrivateToolbar = ({ channel, isInCall, stream }: PrivateToolbarProp
         onClick={() => void openAddPeople(channel)}
       />
 
-      {isGroup ? <MembersButton /> : <ProfilePanelButton isUnavailable={isInCall} />}
+      {isGroup ? (
+        <MembersButton channel={channel} />
+      ) : (
+        <ProfilePanelButton channel={channel} isUnavailable={isInCall} />
+      )}
     </>
   );
 };

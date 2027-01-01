@@ -1,0 +1,26 @@
+.results {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 418px;
+  border-inline-start: 1px solid var(--app-frame-border);
+  background: var(--background-gradient-lowest, var(--background-base-lowest));
+  overflow: hidden;
+}
+
+.scroller {
+  padding: var(--space-16) var(--space-16) 0;
+}
+
+.notice {
+  margin-block-end: 16px;
+}
+
+.pages {
+  flex: none;
+  z-index: 2;
+  padding: 0 var(--space-16);
+  border-block-start: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-medium);
+}

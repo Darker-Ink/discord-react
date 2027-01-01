@@ -1,15 +1,20 @@
+import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { HeaderBar, UserCircleStatusIcon } from 'discord-mana';
-import { toggleProfilePanel, useProfilePanelShown } from '@/features/user-profile';
+import { useOpenSearch } from '@/features/search';
+import { setProfilePanelShown, useProfilePanelShown } from '@/features/user-profile';
 
 interface ProfilePanelButtonProps {
+  channel: Channel;
+
   /** There's no room for the profile next to a call. */
   isUnavailable: boolean;
 }
 
-export const ProfilePanelButton = ({ isUnavailable }: ProfilePanelButtonProps) => {
+export const ProfilePanelButton = ({ channel, isUnavailable }: ProfilePanelButtonProps) => {
   const isOpen = useProfilePanelShown();
-  const isShown = isOpen && !isUnavailable;
+  const { isSearchOpen, closeSearch } = useOpenSearch(channel);
+  const isShown = isOpen && !isUnavailable && !isSearchOpen;
 
   const getLabel = () => {
     if (isUnavailable) {
@@ -19,13 +24,19 @@ export const ProfilePanelButton = ({ isUnavailable }: ProfilePanelButtonProps) =
     return isShown ? t.HIDE_USER_PROFILE : t.SHOW_USER_PROFILE;
   };
 
+  // The results of a search are in its place.
+  const toggle = () => {
+    closeSearch();
+    setProfilePanelShown(!isShown);
+  };
+
   return (
     <HeaderBar.Icon
       icon={UserCircleStatusIcon}
       selected={isShown}
       disabled={isUnavailable}
       tooltip={intl.string(getLabel())}
-      onClick={toggleProfilePanel}
+      onClick={toggle}
     />
   );
 };

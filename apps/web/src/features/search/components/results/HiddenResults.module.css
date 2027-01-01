@@ -1,0 +1,22 @@
+.hidden {
+  display: flex;
+  align-items: center;
+  padding: 6px 18px;
+  border: 1px solid var(--background-base-lowest);
+  border-radius: 3px;
+  background: var(--background-mod-normal);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hidden:hover {
+  color: var(--text-default);
+}
+
+.picture {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 20px;
+}

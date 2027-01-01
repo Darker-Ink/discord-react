@@ -16,4 +16,4 @@ const store = createStore<MemberListState>()(
 /** Whether the user wants to see the member list. It's the same for every channel. */
 export const useMemberListShown = () => useStore(store, ({ isShown }) => isShown);
 
-export const toggleMemberList = () => store.setState(({ isShown }) => ({ isShown: !isShown }));
+export const setMemberListShown = (isShown: boolean) => store.setState({ isShown });

@@ -67,15 +67,15 @@ const FILTER_NAMES = {
   authorTypes: 'authorType:',
 } as const;
 
-/** Whether everything fits in one search. `getName` gives the name of a person or channel. */
-export const isSearchTooLong = (filters: SearchFilters, getName: (id: string) => string) => {
+/** Whether everything fits in one search with `text`. `getName` gives the name of a person or channel. */
+export const isSearchTooLong = (filters: SearchFilters, text: string, getName: (id: string) => string) => {
   const keys = Object.keys(FILTER_NAMES) as (keyof typeof FILTER_NAMES)[];
   const parts = keys.flatMap((key) => filters[key].map((value) => `${FILTER_NAMES[key]} ${getName(value)}`));
 
   const dates = filters.dates.map(({ relation }) => `${relation}: `.length + DATE_LENGTH);
   const pinned = filters.pinned === null ? [] : [`pinned: ${filters.pinned}`.length];
 
-  const lengths = [...parts.map(({ length }) => length), ...dates, ...pinned];
+  const lengths = [...parts.map(({ length }) => length), ...dates, ...pinned, ...(text ? [text.length] : [])];
   const spaces = Math.max(lengths.length - 1, 0);
 
   return lengths.reduce((total, length) => total + length, spaces) > MaxLength.SearchQuery;

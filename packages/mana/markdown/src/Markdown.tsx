@@ -31,6 +31,7 @@ export const Markdown = ({
   strings,
   inline,
   allowJumboEmoji,
+  transform,
 }: MarkdownProps) => {
   const contextResolvers = useMessageResolvers();
   const contextStrings = useContext(MarkdownStringsContext);
@@ -46,8 +47,9 @@ export const Markdown = ({
         strings: activeStrings,
         inline,
         allowJumboEmoji,
+        transform,
       }),
-    [content, preset, rules, context, activeResolvers, activeStrings, inline, allowJumboEmoji],
+    [content, preset, rules, context, activeResolvers, activeStrings, inline, allowJumboEmoji, transform],
   );
 };
 

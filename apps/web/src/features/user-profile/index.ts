@@ -4,4 +4,4 @@ export { isFullProfileOpen, openFullProfile } from './lib/openFullProfile';
 export { useNote } from './hooks/useNote';
 export { useProfileData } from './hooks/useProfileData';
 export { ProfilePanel } from './components/ProfilePanel';
-export { toggleProfilePanel, useProfilePanelShown } from './lib/profilePanelStore';
+export { setProfilePanelShown, useProfilePanelShown } from './lib/profilePanelStore';

@@ -1,0 +1,32 @@
+.row {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.row:hover,
+.row:active,
+.row[aria-selected='true'] {
+  background: var(--background-mod-subtle);
+  color: var(--text-strong);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-8);
+  /* Long searches fade out at the end. */
+  mask-image: linear-gradient(to right, black 90%, transparent 100%);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+  color: var(--text-muted);
+}
+
+.icon > svg {
+  width: 20px;
+  height: 20px;
+}

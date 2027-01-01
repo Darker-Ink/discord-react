@@ -1,0 +1,17 @@
+.editor {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.editor::-webkit-scrollbar {
+  display: none;
+}
+
+.editor [data-slate-placeholder] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

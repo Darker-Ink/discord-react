@@ -16,4 +16,4 @@ const store = createStore<ProfilePanelState>()(
 /** Whether the user wants to see the profile next to a DM. It's the same for every DM. */
 export const useProfilePanelShown = () => useStore(store, ({ isShown }) => isShown);
 
-export const toggleProfilePanel = () => store.setState(({ isShown }) => ({ isShown: !isShown }));
+export const setProfilePanelShown = (isShown: boolean) => store.setState({ isShown });

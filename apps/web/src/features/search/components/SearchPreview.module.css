@@ -1,0 +1,42 @@
+.preview {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.text {
+  margin-inline-end: 8px;
+}
+
+.name,
+.answer {
+  display: flex;
+  background: var(--background-mod-strong);
+}
+
+.name {
+  padding-block: 3px;
+  padding-inline: 6px 2px;
+  border-start-start-radius: var(--radius-xs);
+  border-end-start-radius: var(--radius-xs);
+}
+
+.answer {
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: 8px;
+  padding-block: 3px;
+  padding-inline: 2px 6px;
+  border-start-end-radius: var(--radius-xs);
+  border-end-end-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.joined {
+  gap: 0;
+}
+
+.icon {
+  margin-inline-end: 2px;
+  color: var(--text-default);
+}

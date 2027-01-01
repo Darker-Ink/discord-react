@@ -325,3 +325,8 @@
   color: ButtonText;
   text-decoration: underline;
 }
+
+/* Words that were searched for, or that AutoMod found. */
+:global(.highlight) {
+  background: hsl(var(--yellow-300-hsl) / 0.3);
+}

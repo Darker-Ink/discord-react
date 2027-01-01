@@ -1,0 +1,79 @@
+.pagination {
+  --page-size: 28px;
+
+  display: flex;
+  align-items: center;
+  width: min-content;
+  margin: auto;
+  padding: 4px 0;
+  color: var(--text-strong);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--page-size);
+  margin: 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.button:not(:disabled):hover {
+  background: var(--background-mod-normal);
+  color: var(--interactive-text-hover);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page {
+  min-width: var(--page-size);
+  padding: 6px;
+  border-radius: 14px;
+}
+
+.open,
+.open:not(:disabled):hover {
+  background: var(--brand-500);
+  color: var(--white);
+}
+
+.previous,
+.next {
+  gap: 4px;
+}
+
+.previous {
+  padding-inline: 8px 12px;
+}
+
+.next {
+  padding-inline: 12px 8px;
+}
+
+.gap {
+  width: var(--page-size);
+  margin: 8px 4px;
+  color: var(--text-default);
+}
+
+.input {
+  width: 50px;
+}
+
+.input + .open {
+  margin-inline-start: 10px;
+}
+
+.open + .input {
+  margin-inline-start: 6px;
+}

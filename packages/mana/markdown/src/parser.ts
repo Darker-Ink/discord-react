@@ -350,6 +350,8 @@ export interface MarkdownOptions {
   inline?: boolean;
   /** Emoji-only messages get big emoji (message content only; default true). */
   allowJumboEmoji?: boolean;
+  /** Changes what was parsed before it's rendered, e.g. to highlight words. */
+  transform?: (ast: ASTNode[]) => ASTNode[];
 }
 
 const createState = (options: MarkdownOptions, presetState: MarkdownParseOptions): MarkdownState => ({
@@ -451,5 +453,8 @@ export const renderAST = (ast: ASTNode[], options: MarkdownOptions = {}): ReactN
 };
 
 /** Parses and renders markdown to React elements. */
-export const toReact = (text: string, options: MarkdownOptions = {}): ReactNode =>
-  renderAST(parse(text, options), options);
+export const toReact = (text: string, options: MarkdownOptions = {}): ReactNode => {
+  const ast = parse(text, options);
+
+  return renderAST(options.transform?.(ast) ?? ast, options);
+};

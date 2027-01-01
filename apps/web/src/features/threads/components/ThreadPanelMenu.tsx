@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, WindowLaunchIcon } from 'discord-mana';
 import { useThreadItems } from '@/features/channel-list';
 import { openThread } from '@/features/threads/lib/openThread';
-import { focusSearchNext } from '@/features/search/lib/focusSearch';
+import { focusSearchNext } from '@/features/search/lib/searchFocus';
 import { openHeaderPopoutNext } from '@/shared/hooks/useHeaderPopout';
 
 interface ThreadPanelMenuProps {

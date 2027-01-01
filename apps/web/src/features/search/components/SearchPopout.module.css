@@ -1,0 +1,54 @@
+.popout {
+  box-sizing: border-box;
+  width: 356px;
+  max-height: calc(
+    100vh - var(--custom-app-top-bar-height) - var(--custom-channel-textarea-text-area-height) -
+      var(--custom-channel-header-height)
+  );
+  padding: var(--space-12) var(--space-8);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--background-surface-high);
+  box-shadow: var(--shadow-high);
+  overflow: hidden;
+}
+
+.withCalendar {
+  padding: 0;
+}
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 314px;
+}
+
+.divider {
+  height: 1px;
+  margin: var(--space-8) calc(-1 * var(--space-8));
+  background: var(--border-subtle);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 29px;
+  padding: var(--space-4) var(--space-8);
+}
+
+.clearHistory {
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+
+.clearHistory:hover {
+  color: var(--text-strong);
+}

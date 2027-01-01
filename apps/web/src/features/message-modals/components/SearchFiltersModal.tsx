@@ -51,6 +51,9 @@ const MultiSelect = <Value,>({ onChange, ...props }: MultiSelectProps<Value>) =>
 interface SearchFiltersModalProps extends ModalRenderProps {
   filters?: SearchFilters;
 
+  /** The rest of the search, which has to fit with the filters. */
+  text?: string;
+
   /** Who can be picked for "From" and "Mentions". */
   people: Person[];
 
@@ -65,6 +68,7 @@ interface SearchFiltersModalProps extends ModalRenderProps {
 
 export const SearchFiltersModal = ({
   filters: applied = NO_FILTERS,
+  text = '',
   people,
   channels = [],
   isDms = false,
@@ -95,7 +99,7 @@ export const SearchFiltersModal = ({
     (value: SearchFilters[Key]) => {
       const next = { ...filters, [key]: value };
 
-      if (countFilters(next) > count && isSearchTooLong(next, getName)) {
+      if (countFilters(next) > count && isSearchTooLong(next, text, getName)) {
         void sendModals.searchTooLong.open();
       } else {
         setFilters(next);

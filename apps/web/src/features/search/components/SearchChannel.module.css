@@ -1,0 +1,23 @@
+.channel {
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 4px;
+  color: var(--text-default);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picture {
+  flex-shrink: 0;
+  margin-inline-end: 4px;
+}

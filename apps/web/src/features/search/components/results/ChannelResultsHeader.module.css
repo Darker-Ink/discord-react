@@ -1,0 +1,46 @@
+.header {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-block-end: 8px;
+  cursor: pointer;
+}
+
+.icon {
+  flex-shrink: 0;
+  padding-inline-end: 4px;
+  color: var(--text-strong);
+}
+
+.nameBox {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name:hover,
+.openable:hover .parentName {
+  text-decoration: underline;
+}
+
+.parent {
+  display: flex;
+  flex-shrink: 1;
+  align-items: center;
+  min-width: 0;
+  max-width: 240px;
+  overflow: hidden;
+}
+
+.parentIcon {
+  flex-shrink: 0;
+  margin-inline-start: 4px;
+  padding-inline-end: 4px;
+  color: var(--text-default);
+}

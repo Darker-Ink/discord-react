@@ -1,0 +1,31 @@
+.empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 20px;
+  color: var(--text-default);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  text-align: center;
+}
+
+.content {
+  margin: auto;
+  padding-block-end: 40px;
+}
+
+.picture {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  filter: saturate(var(--saturation-factor, 1));
+}
+
+.text {
+  margin: 40px auto 0;
+}

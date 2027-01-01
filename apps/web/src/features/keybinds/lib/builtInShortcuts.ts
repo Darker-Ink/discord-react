@@ -1,13 +1,22 @@
-import { isMac } from 'discord-mana';
+import { hasAnyModalOpen, isMac } from 'discord-mana';
 import { watchWindows } from '@/features/popout-windows';
 import { toggleSoundboard } from '@/features/soundboard';
+import { focusSearch } from '@/features/search';
 import { client } from '@/shared/lib/client';
+
+const startSearch = (options: { fillsChannel: boolean }) => {
+  if (!hasAnyModalOpen()) {
+    focusSearch(options);
+  }
+};
 
 /** The ones that work everywhere, also while the user types. Every one of them has Ctrl, or Command on a Mac. */
 const SHORTCUTS: Record<string, () => void> = {
   'shift+m': () => client.voice.toggleSelfMute(),
   'shift+d': () => client.voice.toggleSelfDeaf(),
   'shift+b': toggleSoundboard,
+  f: () => startSearch({ fillsChannel: true }),
+  'shift+f': () => startSearch({ fillsChannel: false }),
 };
 
 const getShortcut = ({ altKey, shiftKey, code }: KeyboardEvent) =>

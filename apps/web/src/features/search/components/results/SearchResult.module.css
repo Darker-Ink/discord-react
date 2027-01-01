@@ -1,0 +1,51 @@
+.item {
+  position: relative;
+}
+
+.card {
+  --message-background-hover: none;
+
+  box-sizing: border-box;
+  margin-block-end: 8px;
+  padding-block: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--background-base-lower);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card > :first-child {
+  margin-block: 0;
+}
+
+.jump {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  z-index: 1;
+  display: none;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 4px;
+  border-radius: 3px;
+  background: var(--background-base-lowest);
+  color: var(--text-default);
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.item:hover .jump,
+.item:focus-within .jump {
+  display: block;
+}
+
+.jump:hover {
+  color: var(--interactive-text-hover);
+}
+
+.jump:active {
+  color: var(--interactive-text-active);
+  transform: translateY(1px);
+}
