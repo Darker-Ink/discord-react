@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Şifreni Değiştir",
   "SEARCH_COUNTRY": "Bir ülke ara",
   "SIGN_IN_WITH_PASSKEY": "Ya da geçiş anahtarıyla giriş yap",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Hesap seç",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Giriş yapmak için bir hesap seç veya yeni hesap ekle.",
   "TERMS_PRIVACY_EXPERIMENT": "\"Hesap Oluştur\" butonuna tıklayarak Discord'un [Hizmet Koşullarını]({termsURL}) onayladığını ve [Gizlilik Politikamızı]({privacyURL}) okuduğunu kabul etmiş olursun.",
   "TERMS_PRIVACY_OPT_IN": "Discord'un [Hizmet Koşulları]({termsURL})'nı ve [Gizlilik Politikası]({privacyURL})'nı okudum ve kabul ediyorum.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Devam etmek için hizmet koşullarımızı kabul etmen gerekiyor",

@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Змінити свій пароль",
   "SEARCH_COUNTRY": "Шукати країну",
   "SIGN_IN_WITH_PASSKEY": "Або ввійдіть за допомогою ключа доступу",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Обрати акаунт",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Оберіть акаунт, в який хочете увійти, або створіть новий.",
   "TERMS_PRIVACY_EXPERIMENT": "Натискаючи «Створити акаунт», ви погоджуєтеся з [Умовами надання послуг]({termsURL}) Discord та підтверджуєте, що ознайомилися з [Політикою конфіденційності]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Я прочитав [Умови надання послуг]({termsURL}) і [Політику конфіденційності]({privacyURL}) Discord та погоджуюсь із ними.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Тобі потрібно погодитися з умовами надання послуг, перш ніж продовжити",

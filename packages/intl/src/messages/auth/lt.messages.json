@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Keisti slaptažodį",
   "SEARCH_COUNTRY": "Ieškoti šalies",
   "SIGN_IN_WITH_PASSKEY": "Arba prisijunk su prieigos raktu",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Pasirinkti paskyrą",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Pasirink paskyrą, su kuria norėtum prisijungti, arba sukurk naują.",
   "TERMS_PRIVACY_EXPERIMENT": "Spausdamas (-a) „Kurti paskyrą“ sutinki su Discord [Paslaugų teikimo sąlygomis]({termsURL}) ir patvirtini, kad perskaitei [Privatumo politiką]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Perskaičiau ir sutinku su Discord [Paslaugų teikimo sąlygomis]({termsURL}) ir [Privatumo Politika]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Tau reikia sutikti su mūsų Paslaugų teikimo sąlygomis, kad galėtum tęsti.",

@@ -2,7 +2,7 @@ import type { SavedAccount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { CircleCheckIcon, Menu, MenuGroup, MenuItem, Text } from 'discord-mana';
 import { useStore } from 'zustand';
-import { accountModals, openAccountSwitcher, switchAccount } from '@/features/account';
+import { accountModals, switchAccount } from '@/features/account';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { accounts } from '@/shared/lib/accounts';
 import styles from './AccountsMenu.module.css';
@@ -51,7 +51,7 @@ export const AccountsMenu = ({ onClose }: { onClose: () => void }) => {
         <MenuItem
           id="manage-accounts"
           label={intl.string(t.SWITCH_ACCOUNTS_MANAGE_ACCOUNTS)}
-          action={openAccountSwitcher}
+          action={() => void accountModals.manageAccounts.open({})}
         />
 
         <MenuItem

@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Změň své heslo",
   "SEARCH_COUNTRY": "Hledat zemi",
   "SIGN_IN_WITH_PASSKEY": "Nebo se přihlas pomocí přístupového klíče",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Vyber účet",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Vyber účet pro přihlášení nebo přidej nový.",
   "TERMS_PRIVACY_EXPERIMENT": "Kliknutím na tlačítko „Vytvořit účet“ souhlasíš s [podmínkami využívání služeb]({termsURL}) a potvrzuješ, že máš přečtené [zásady ochrany osobních údajů]({privacyURL}) Discordu",
   "TERMS_PRIVACY_OPT_IN": "Přečetl jsem [Podmínky využívání služeb]({termsURL}) a [Zásady na ochranu osobních údajů]({privacyURL}) společnosti Discord a souhlasím s nimi.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Abys mohl pokračovat, musíš odsouhlasit naše podmínky využívání služeb",

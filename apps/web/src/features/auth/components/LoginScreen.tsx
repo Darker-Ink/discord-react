@@ -1,14 +1,30 @@
+import { useState } from 'react';
+import { useStore } from 'zustand';
 import { useLogin } from '@/features/auth/hooks/useLogin';
+import { accounts } from '@/shared/lib/accounts';
 import { AuthScreen } from './AuthScreen';
+import { ChooseAccount } from './ChooseAccount';
 import { CredentialsForm } from './CredentialsForm';
 import { LoginStep } from './LoginStep';
 
-export const LoginScreen = () => {
+const Step = () => {
   const login = useLogin();
+  const hasAccounts = useStore(accounts.store, (state) => state.accounts.length > 0);
+  const [isDismissed, setIsDismissed] = useState(false);
 
-  return (
-    <AuthScreen>
-      {login.step.name === 'credentials' ? <CredentialsForm login={login} /> : <LoginStep login={login} />}
-    </AuthScreen>
+  if (login.step.name !== 'credentials') {
+    return <LoginStep login={login} />;
+  }
+
+  return hasAccounts && !isDismissed ? (
+    <ChooseAccount onDismiss={() => setIsDismissed(true)} />
+  ) : (
+    <CredentialsForm login={login} />
   );
 };
+
+export const LoginScreen = () => (
+  <AuthScreen>
+    <Step />
+  </AuthScreen>
+);

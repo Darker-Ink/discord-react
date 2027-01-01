@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Schimbă-ți parola",
   "SEARCH_COUNTRY": "Caută o țară",
   "SIGN_IN_WITH_PASSKEY": "Sau autentifică-te cu o cheie de acces",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Alege un cont",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Selectează un cont cu care să te conectezi sau adaugă unul nou.",
   "TERMS_PRIVACY_EXPERIMENT": "Dând clic pe „Creează un cont”, ești de acord cu [Condițiile Discord de prestare a serviciilor]({termsURL}) și ne comunici că ai citit [Politica de confidențialitate]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Am citit și sunt de acord cu [Condițiile de prestare a serviciilor]({termsURL}) și [Politica de confidențialitate]({privacyURL}) Discord.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Trebuie să fii de acord cu condițiile noastre de prestare a serviciilor pentru a continua",

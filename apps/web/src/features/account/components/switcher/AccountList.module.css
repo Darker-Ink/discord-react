@@ -1,0 +1,4 @@
+.list {
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+}

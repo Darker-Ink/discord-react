@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Endre passord",
   "SEARCH_COUNTRY": "Søk etter et land",
   "SIGN_IN_WITH_PASSKEY": "Eller logg på med en passnøkkel",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Velg en konto",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Velg en konto å logge på med, eller legg til en ny.",
   "TERMS_PRIVACY_EXPERIMENT": "Ved å klikke på «Opprett konto» godtar du Discords [bruksvilkår]({termsURL}) og erkjenner at du har lest [personvernerklæringen]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Jeg har lest og godtar Discords [bruksvilkår]({termsURL}) og [personvernerklæring]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Du må godta bruksvilkårene våre for å fortsette",

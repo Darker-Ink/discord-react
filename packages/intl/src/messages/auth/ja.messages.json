@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "パスワードを変更",
   "SEARCH_COUNTRY": "国から検索する",
   "SIGN_IN_WITH_PASSKEY": "またはパスキーでサインイン",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "アカウントを選択",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "ログインするアカウントを選択するか、新しいアカウントを追加してください。",
   "TERMS_PRIVACY_EXPERIMENT": "「アカウント作成」をクリックすることで、Discordの[サービス利用規約]({termsURL})に同意し、[プライバシーポリシー]({privacyURL})を読んだものとみなされます",
   "TERMS_PRIVACY_OPT_IN": "Discordの[サービス利用規約]({termsURL}) 及び [プライバシーポリシー]({privacyURL}) を読み、これに同意しました。",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "続けるには、サービス利用規約への同意が必要です",

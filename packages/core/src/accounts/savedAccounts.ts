@@ -4,6 +4,9 @@ import type { User } from '@core/types';
 export interface SavedAccount extends Pick<User, 'id' | 'username' | 'global_name' | 'avatar' | 'discriminator'> {
   /** False when Discord doesn't accept its token anymore, so the user has to log in again. */
   isLoggedIn: boolean;
+
+  /** What was open when the user switched away. */
+  lastChannelId?: string;
 }
 
 export interface SavedAccounts {
@@ -33,15 +36,15 @@ export const parseAccounts = (saved: string | null): SavedAccounts => {
   }
 };
 
-/** Changes the account, or adds it. The ones that are too many are forgotten. */
+/** Changes the account, or adds it. The oldest ones that are too many are forgotten. */
 export const putAccount = (saved: SavedAccounts, user: User, token: string): SavedAccounts => {
   const { id, username, global_name, avatar, discriminator } = user;
-  const account: SavedAccount = { id, username, global_name, avatar, discriminator, isLoggedIn: true };
-  const isKnown = saved.accounts.some((other) => other.id === id);
+  const known = saved.accounts.find((other) => other.id === id);
+  const account: SavedAccount = { ...known, id, username, global_name, avatar, discriminator, isLoggedIn: true };
 
-  const accounts = isKnown
-    ? saved.accounts.map((other) => (other.id === id ? account : other))
-    : [account, ...saved.accounts].slice(0, MAX_ACCOUNTS);
+  const accounts = known
+    ? saved.accounts.map((other) => (other === known ? account : other))
+    : [...saved.accounts, account].slice(-MAX_ACCOUNTS);
 
   const ids = new Set(accounts.map((other) => other.id));
   const tokens = Object.entries({ ...saved.tokens, [id]: token }).filter(([userId]) => ids.has(userId));

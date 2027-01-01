@@ -55,6 +55,9 @@ const toChallenge = ({
   ],
 });
 
+/** Only phones have something to send here. */
+const LOGOUT_BODY = { provider: null, voip_provider: null };
+
 export const createAuthActions = (context: ActionContext) => {
   const { endpoints, rest } = context;
   const { start, end, replaceToken } = createSession(context);
@@ -211,9 +214,16 @@ export const createAuthActions = (context: ActionContext) => {
       start(token);
     },
 
+    /** For an account that isn't open. It's gone from this device either way, so this doesn't fail. */
+    logoutToken: async (token: string) => {
+      await rest
+        .post(Routes.auth.logout, { body: LOGOUT_BODY, headers: { Authorization: token }, withoutToken: true })
+        .catch(() => undefined);
+    },
+
     logout: async () => {
       // The account is gone from this device either way.
-      await rest.post(Routes.auth.logout, { body: { provider: null, voip_provider: null } }).catch(() => undefined);
+      await rest.post(Routes.auth.logout, { body: LOGOUT_BODY }).catch(() => undefined);
 
       end('user');
     },

@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "更改您的密碼",
   "SEARCH_COUNTRY": "搜尋國家",
   "SIGN_IN_WITH_PASSKEY": "或者，使用密碼金鑰登入",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "選擇帳號",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "選擇帳號登入或新增帳號。",
   "TERMS_PRIVACY_EXPERIMENT": "按下「建立帳號」，即表示您同意 Discord 的 [服務條款]({termsURL})，並已詳閱 [隱私權政策]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "我已詳閱並同意 Discord 的 [服務條款]({termsURL}) 及 [隱私政策]({privacyURL})。",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "你需同意我們的條款才可繼續使用",

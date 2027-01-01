@@ -92,6 +92,8 @@ export default defineMessages({
   RESET_PASSWORD_TITLE: 'Change Your Password',
   SEARCH_COUNTRY: 'Search a country',
   SIGN_IN_WITH_PASSKEY: 'Or sign in with a passkey',
+  SWITCH_ACCOUNTS_CHOOSE_ACCOUNT: 'Choose an account',
+  SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER: 'Select an account to log in with or add a new one.',
   TERMS_PRIVACY_EXPERIMENT:
     "By clicking “Create Account,” you agree to Discord's [Terms of Service]({termsURL}) and have read the [Privacy Policy]({privacyURL})",
   TERMS_PRIVACY_OPT_IN:

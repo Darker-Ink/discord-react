@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Ændr din adgangskode",
   "SEARCH_COUNTRY": "Søg et land",
   "SIGN_IN_WITH_PASSKEY": "Eller log på med en adgangsnøgle",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Vælg en konto",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Vælg en konto at logge ind med, eller tilføj en ny konto.",
   "TERMS_PRIVACY_EXPERIMENT": "Ved at klikke på \"Opret konto\" accepterer du Discords [servicevilkår]({termsURL}), og at du har læst vores [fortrolighedspolitik]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Jeg har læst og accepterer Discords [Servicevilkår]({termsURL}) og [Fortrolighedspolitik]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Du skal acceptere vores servicevilkår for at fortsætte",

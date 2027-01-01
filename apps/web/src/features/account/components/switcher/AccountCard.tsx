@@ -1,23 +1,28 @@
 import type { SavedAccount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';
+import { Button, Text } from 'discord-mana';
+import { UserAvatar } from '@/shared/components/UserAvatar';
 import { AccountMenuButton } from './AccountMenuButton';
 import styles from './AccountCard.module.css';
 
 interface AccountCardProps {
   account: SavedAccount;
   isActive: boolean;
+
+  /** On the button that opens the account. */
+  actionText: string;
+
   onSwitch: () => void;
   onLogIn: () => void;
   onLogOut: () => void;
 }
 
-export const AccountCard = ({ account, isActive, onSwitch, onLogIn, onLogOut }: AccountCardProps) => {
+export const AccountCard = ({ account, isActive, actionText, onSwitch, onLogIn, onLogOut }: AccountCardProps) => {
   const needsLogin = !isActive && !account.isLoggedIn;
 
   return (
     <li className={styles.card}>
-      <Avatar src={getDefaultAvatarURL(account, 40)} size="SIZE_40" aria-hidden />
+      <UserAvatar user={account} size="SIZE_40" />
 
       <div className={styles.name}>
         <Text variant="body-md/semibold" color="text-strong" lineClamp={1}>
@@ -40,7 +45,7 @@ export const AccountCard = ({ account, isActive, onSwitch, onLogIn, onLogOut }: 
       {!isActive && (
         <Button
           variant="secondary"
-          text={intl.string(needsLogin ? t.SWITCH_ACCOUNTS_ACTION_LOG_IN : t.SWITCH_ACCOUNTS_ACTION_SWITCH)}
+          text={needsLogin ? intl.string(t.SWITCH_ACCOUNTS_ACTION_LOG_IN) : actionText}
           onClick={needsLogin ? onLogIn : onSwitch}
         />
       )}

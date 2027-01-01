@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Ändra ditt lösenord",
   "SEARCH_COUNTRY": "Sök efter ett land",
   "SIGN_IN_WITH_PASSKEY": "Eller logga in med en inloggningsnyckel",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Välj ett konto",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Välj ett konto för att logga in eller lägg till ett nytt.",
   "TERMS_PRIVACY_EXPERIMENT": "Genom att klicka på ”Skapa konto” godkänner du Discords [Användarvillkor]({termsURL}) och intygar att du har läst vår [Sekretesspolicy]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Jag har läst och godkänner Discords [användarvillkor]({termsURL}) och [sekretesspolicy]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Du måste godkänna våra användarvillkor för att kunna fortsätta",

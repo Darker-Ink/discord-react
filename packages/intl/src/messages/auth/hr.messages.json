@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Promijeni svoju lozinku",
   "SEARCH_COUNTRY": "Traži državu",
   "SIGN_IN_WITH_PASSKEY": "Ili se prijavi pomoću pristupnog ključa",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Odaberi neki račun",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Odaberi račun na koji ćeš se prijaviti ili dodaj novi.",
   "TERMS_PRIVACY_EXPERIMENT": "Klikneš li „Izradi račun”, izražavaš svoj pristanak na Discordove [Uvjete pružanja usluge]({termsURL}) i da si pročitao/la [Pravila zaštite osobnih podataka]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Pročitao/pročitala sam i prihvaćam Discordove [Uvjete pružanja usluge]({termsURL}) i [Pravila zaštite osobnih podataka]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Prije nego nastavimo, trebaš prihvatiti naše Uvjete pružanja usluge",

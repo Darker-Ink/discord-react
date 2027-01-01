@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Je wachtwoord veranderen",
   "SEARCH_COUNTRY": "Een land zoeken",
   "SIGN_IN_WITH_PASSKEY": "Of meld je aan met een passkey",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Kies een account",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Selecteer een account om mee in te loggen of voeg een nieuwe toe.",
   "TERMS_PRIVACY_EXPERIMENT": "Door op 'Account aanmaken' te klikken, ga je akkoord met de [Servicevoorwaarden]({termsURL}) van Discord en geef je aan het [Privacybeleid]({privacyURL}) te hebben gelezen",
   "TERMS_PRIVACY_OPT_IN": "Ik heb gelezen en ga akkoord met Discord's [Servicevoorwaarden]({termsURL}) en [Privacybeleid]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Je moet onze Servicevoorwaarden accepteren om verder te gaan",

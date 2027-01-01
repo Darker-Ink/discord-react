@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Измените свой пароль",
   "SEARCH_COUNTRY": "Выберите страну",
   "SIGN_IN_WITH_PASSKEY": "Или войти с помощью ключа доступа",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Выбрать учётную запись",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Выберите учётную запись для входа или добавьте новую.",
   "TERMS_PRIVACY_EXPERIMENT": "Нажимая кнопку «Создать учётную запись», вы соглашаетесь с [Условиями использования]({termsURL}) Discord и подтверждаете, что ознакомились с [Политикой конфиденциальности]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Подтверждаю ознакомление и согласие с [Условиями использования]({termsURL}) и [Политикой конфиденциальности]({privacyURL}) Discord.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Чтобы продолжить, необходимо согласиться с Условиями использования.",

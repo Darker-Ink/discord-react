@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Alterar sua senha",
   "SEARCH_COUNTRY": "Procurar um país",
   "SIGN_IN_WITH_PASSKEY": "Ou entre com uma passkey",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Escolha uma conta",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Selecione uma conta para entrar ou adicione uma nova.",
   "TERMS_PRIVACY_EXPERIMENT": "Ao clicar em “Criar conta”, você concorda com os [termos de serviço]({termsURL}) do Discord e confirma que leu a [política de privacidade]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Li e concordo com os [termos de serviço]({termsURL}) e a [política de privacidade]({privacyURL}) do Discord.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Você precisa concordar com nossos termos de serviço para continuar",

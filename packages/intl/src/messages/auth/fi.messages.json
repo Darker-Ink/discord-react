@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Vaihda salasanasi",
   "SEARCH_COUNTRY": "Hae maata",
   "SIGN_IN_WITH_PASSKEY": "Voit myös kirjautua pääsykoodilla",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Valitse tili",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Valitse tili, jolle haluat kirjautua, tai lisää uusi tili.",
   "TERMS_PRIVACY_EXPERIMENT": "Valitsemalla ”Luo tili” vahvistat, että hyväksyt Discordin [palveluehdot]({termsURL}) ja olet lukenut [tietosuojakäytännön]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Olen lukenut Discordin [palveluehdot]({termsURL}) ja [tietosuojakäytännön]({privacyURL}) ja hyväksyn ne.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Sinun on hyväksyttävä palveluehtomme, jotta voit jatkaa",

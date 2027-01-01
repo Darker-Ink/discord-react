@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Zmień swoje hasło",
   "SEARCH_COUNTRY": "Wyszukaj kraj",
   "SIGN_IN_WITH_PASSKEY": "Możesz też zalogować się kluczem dostępu",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Wybierz konto",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Wybierz konto do zalogowania się lub dodaj nowe konto.",
   "TERMS_PRIVACY_EXPERIMENT": "Klikając „Utwórz konto”, wyrażasz zgodę na [Warunki Korzystania z Usług]({termsURL}) Discorda i potwierdzasz przeczytanie [Polityki prywatności]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Przeczytałem(-łam) i akceptuję [Warunki Korzystania z Usługi]({termsURL}) oraz [Politykę Prywatności]({privacyURL}) Discorda.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Musisz zaakceptować nasze Warunki Korzystania z Usługi, aby kontynuować",

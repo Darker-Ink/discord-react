@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "Jelszó megváltoztatása",
   "SEARCH_COUNTRY": "Ország keresése",
   "SIGN_IN_WITH_PASSKEY": "Vagy jelentkezz be hozzáférési kulccsal",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Válassz fiókot",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Válassz egy fiókot a bejelentkezéshez, vagy adj hozzá egy újat.",
   "TERMS_PRIVACY_EXPERIMENT": "Ha a „Fiók létrehozása” gombra kattintasz, azzal elfogadod a Discord [Szolgáltatási feltételeit]({termsURL}), és tanúsítod, hogy elolvastad az [Adatvédelmi szabályzatot]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Elolvastam és elfogadom a Discord [Szolgáltatási feltételeket]({termsURL}) és az [Adatvédelmi Szabályzatot]({privacyURL}).",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "El kell fogadnod a Discord Szolgáltatási feltételeket a továbblépéshez",

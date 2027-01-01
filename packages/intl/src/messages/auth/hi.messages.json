@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "अपना पासवर्ड बदलें",
   "SEARCH_COUNTRY": "कोई देश खोजें",
   "SIGN_IN_WITH_PASSKEY": "या पासकी के साथ साइन इन करें",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "अकाउंट चुनें",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "लॉग इन करने के लिए एक अकाउंट सलेक्ट या एक नया ऐड करें.",
   "TERMS_PRIVACY_EXPERIMENT": "\"अकाउंट बनाएं\", पर क्लिक करके, आप Discord की [सेवा की शर्तों]({termsURL}) से सहमत होते हैं और बताते हैं कि आपने [निजता नीति]({privacyURL}) पढ़ ली है",
   "TERMS_PRIVACY_OPT_IN": "मैंने Discord की [सेवा की शर्तें]({termsURL}) और [निजता नीति]({privacyURL}) को रीड कर लिया है और मैं इससे सहमत हूं.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "आगे बढ़ने के लिए आपको हमारी सेवा की शर्तों से एग्री होना होगा",

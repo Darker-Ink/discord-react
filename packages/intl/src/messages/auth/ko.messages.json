@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "비밀번호 변경하기",
   "SEARCH_COUNTRY": "국가 검색하기",
   "SIGN_IN_WITH_PASSKEY": "또는 패스키로 로그인",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "계정 선택하기",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "로그인할 계정을 선택하거나 새 계정을 추가하세요.",
   "TERMS_PRIVACY_EXPERIMENT": "\"계정 만들기\"를 클릭하면 Discord의 [이용 약관]({termsURL})에 동의하며 [개인정보 보호 정책]({privacyURL})을 읽었음을 확인하는 것으로 간주됩니다.",
   "TERMS_PRIVACY_OPT_IN": "Discord의 [서비스 이용 약관]({termsURL})과 [개인정보 보호 정책]({privacyURL})을 읽었으며 동의합니다.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "계속하려면 서비스 이용 약관에 동의해야 합니다",

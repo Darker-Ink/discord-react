@@ -77,6 +77,8 @@
   "RESET_PASSWORD_TITLE": "Đổi Mật Khẩu Của Bạn",
   "SEARCH_COUNTRY": "Tìm quốc gia",
   "SIGN_IN_WITH_PASSKEY": "Hoặc đăng nhập bằng mã khóa",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "Hãy chọn một tài khoản",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "Hãy chọn một tài khoản để đăng nhập hoặc thêm tài khoản mới.",
   "TERMS_PRIVACY_EXPERIMENT": "Khi nhấn vào “Tạo tài khoản”, bạn đồng ý với [Điều Khoản Dịch Vụ]({termsURL}) của Discord và đã đọc kỹ [Chính Sách Bảo Mật]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "Tôi đã đọc và đồng ý với [Điều Khoản Dịch vụ]({termsURL}) cũng như [Chính Sách Bảo Mật]({privacyURL}) của Discord.",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "Bạn phải đồng ý với các điều khoản dịch vụ trước khi tiếp tục",

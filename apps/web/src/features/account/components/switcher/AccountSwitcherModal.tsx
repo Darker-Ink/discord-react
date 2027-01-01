@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { InlineNotice, Modal, type InlineNoticeProps, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
-import { AccountCard } from './AccountCard';
+import { AccountList } from './AccountList';
 import styles from './AccountSwitcherModal.module.css';
 
 export interface AccountSwitcherModalProps extends ModalRenderProps {
@@ -19,14 +19,13 @@ export interface AccountSwitcherModalProps extends ModalRenderProps {
 }
 
 export const AccountSwitcherModal = ({
-  accounts: initialAccounts,
+  accounts,
   currentUserId,
   onSwitch,
   onLogIn,
   onLogOut,
   ...props
 }: AccountSwitcherModalProps) => {
-  const [accounts, setAccounts] = useState(initialAccounts);
   const [notice, setNotice] = useState<Pick<InlineNoticeProps, 'type' | 'message' | 'role'>>();
 
   const logIn = () => {
@@ -63,8 +62,6 @@ export const AccountSwitcherModal = ({
       return;
     }
 
-    setAccounts((current) => current.filter((account) => account.id !== id));
-
     setNotice({
       type: 'success',
       message: intl.formatToPlainString(t.MULTI_ACCOUNT_LOGGED_OUT, { username }),
@@ -87,21 +84,17 @@ export const AccountSwitcherModal = ({
         </div>
       )}
 
-      <ul className={styles.list}>
-        {accounts.map((account) => (
-          <AccountCard
-            key={account.id}
-            account={account}
-            isActive={account.id === currentUserId}
-            onSwitch={() => {
-              props.onClose();
-              onSwitch(account.id);
-            }}
-            onLogIn={logIn}
-            onLogOut={() => void logOut(account)}
-          />
-        ))}
-      </ul>
+      <AccountList
+        accounts={accounts}
+        currentUserId={currentUserId}
+        actionText={intl.string(t.SWITCH_ACCOUNTS_ACTION_SWITCH)}
+        onSwitch={({ id }) => {
+          props.onClose();
+          onSwitch(id);
+        }}
+        onLogIn={logIn}
+        onLogOut={(account) => void logOut(account)}
+      />
     </Modal>
   );
 };

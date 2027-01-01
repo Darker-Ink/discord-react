@@ -47,6 +47,10 @@ export const accountSwitcher = defineModal(() =>
   import('@/features/account/components/switcher/AccountSwitcherModal').then((module) => module.AccountSwitcherModal),
 );
 
+export const manageAccounts = defineModal(() =>
+  import('@/features/account/components/switcher/ManageAccountsModal').then((module) => module.ManageAccountsModal),
+);
+
 export const addAccountModal = defineModal(() =>
   import('@/features/account/components/switcher/AddAccountModal').then((module) => module.AddAccountModal),
 );

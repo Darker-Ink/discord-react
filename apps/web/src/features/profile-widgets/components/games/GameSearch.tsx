@@ -66,6 +66,7 @@ export const GameSearch = ({ widget, onSelect }: GameSearchProps) => {
   const found = query
     ? (results ?? [])
     : startGames.flatMap((game) => (game ? [{ ...game, icon: game.media?.icon }] : []));
+
   const added = new Set(widget.data.games.map(({ game_id: id }) => id));
 
   const options = found.map(({ id, name, icon }): GameOption => ({

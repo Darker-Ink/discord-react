@@ -33,6 +33,7 @@ export const AddWidgetModal = ({ onClose, transitionState }: ModalRenderProps) =
 
   const categories: Category[] =
     options.apps.length > 0 ? ['interests', 'gameStats', 'apps'] : ['interests', 'gameStats'];
+
   const first = categories.find((category) => options[category].length > 0);
   const current = selected && categories.includes(selected) ? selected : (first ?? 'interests');
   const close = () => void onClose();

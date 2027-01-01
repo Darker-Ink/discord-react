@@ -78,6 +78,8 @@
   "RESET_PASSWORD_TITLE": "更改您的密码",
   "SEARCH_COUNTRY": "搜索国家",
   "SIGN_IN_WITH_PASSKEY": "或者使用通行密钥登录",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT": "选择一个账号",
+  "SWITCH_ACCOUNTS_CHOOSE_ACCOUNT_HELPER": "选择一个要登录的账号，或者添加一个新账号。",
   "TERMS_PRIVACY_EXPERIMENT": "点击“创建账号”即表示您同意 Discord 的[服务条款]({termsURL})，并已阅读[隐私政策]({privacyURL})",
   "TERMS_PRIVACY_OPT_IN": "我已阅读并同意 Discord 的[服务条款]({termsURL})和[隐私权政策]({privacyURL})。",
   "TERMS_PRIVACY_OPT_IN_TOOLTIP": "您需要同意我们的服务条款才能继续",

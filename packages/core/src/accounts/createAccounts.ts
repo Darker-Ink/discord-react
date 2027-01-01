@@ -114,8 +114,11 @@ export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'loa
       return token !== undefined;
     },
 
-    /** Resolves with false when the user has to log in to it again. */
-    switchTo: async (userId: string) => {
+    /**
+     * Resolves with false when the user has to log in to it again. The open channel is kept for when they come back:
+     * `lastChannelId` of the account.
+     */
+    switchTo: async (userId: string, openChannelId?: string) => {
       const token = saved.tokens[userId];
 
       if (!token) {
@@ -125,14 +128,33 @@ export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'loa
       if (userId !== saved.currentId) {
         // What the user just changed would be gone.
         await client.settings.flush();
+
+        const leave = (account: SavedAccount) =>
+          account.id === saved.currentId ? { ...account, lastChannelId: openChannelId } : account;
+
+        set({ ...saved, accounts: saved.accounts.map(leave) });
         open(token);
       }
 
       return true;
     },
 
-    /** Forgets an account that isn't open. For the open one it's `auth.logout`. */
-    remove: (userId: string) => set(forgetAccount(saved, userId)),
+    /** Logs out of an account and forgets it, also when it isn't the open one. */
+    logOut: async (userId: string) => {
+      if (userId === saved.currentId) {
+        await client.auth.logout();
+
+        return;
+      }
+
+      const token = saved.tokens[userId];
+
+      set(forgetAccount(saved, userId));
+
+      if (token) {
+        await client.auth.logoutToken(token);
+      }
+    },
 
     /** Finds out which of the others have to log in again. Call it when the list is shown. */
     check: async () => {
