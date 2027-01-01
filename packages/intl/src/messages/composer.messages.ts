@@ -99,7 +99,6 @@ export default defineMessages({
   ONE_USER_TYPING: '**{a}** is typing...',
   OPEN_MEDIA_VIEWER_A11Y_TEXT: 'Open expanded image view for {filename}',
   OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT: 'Open expanded image view for {filename} with description {alt}',
-  OPTIONS: 'Options',
   OPTIONS_MATCHING: 'Options matching **{prefix}**',
   OTHER_OPTIONS: 'Other options',
   PREMIUM_GIFT_BUTTON_LABEL: 'Send a gift',

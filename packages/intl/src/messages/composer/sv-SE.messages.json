@@ -74,7 +74,6 @@
   "ONE_USER_TYPING": "**{a}** skriver ...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "Öppna expanderad bildvisning för {filename}",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "Öppna expanderad bildvisning för {filename} med beskrivning {alt}",
-  "OPTIONS": "Alternativ",
   "OPTIONS_MATCHING": "Alternativ som matchar **{prefix}**",
   "OTHER_OPTIONS": "Andra alternativ",
   "PREMIUM_GIFT_BUTTON_LABEL": "Skicka en gåva",

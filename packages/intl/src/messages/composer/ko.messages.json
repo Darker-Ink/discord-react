@@ -79,7 +79,6 @@
   "ONE_USER_TYPING": "**{a}** 님이 입력하고 있어요...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "{filename}의 확장된 이미지 보기 열기",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "설명({alt})이 포함된 {filename}의 확장된 이미지 보기 열기",
-  "OPTIONS": "옵션",
   "OPTIONS_MATCHING": "옵션 검색 결과 **{prefix}**",
   "OTHER_OPTIONS": "기타 옵션",
   "PREMIUM_GIFT_BUTTON_LABEL": "선물 보내기",

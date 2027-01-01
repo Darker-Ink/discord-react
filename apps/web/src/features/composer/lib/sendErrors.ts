@@ -12,15 +12,18 @@ const isBotDirectMessage = ({ recipient_ids: ids = [] }: Channel) => {
   return ids.length === 1 && client.stores.users.getState().users[ids[0]]?.bot === true;
 };
 
+// These have paragraphs, which plain text doesn't keep.
 const explainNotDelivered = () => {
-  return intl.formatToPlainString(t.BOT_DM_SEND_FAILED_GENERIC, { helpUrl: NOT_DELIVERED_ARTICLE });
+  return intl.formatToMarkdownString(t.BOT_DM_SEND_FAILED_GENERIC, { helpUrl: NOT_DELIVERED_ARTICLE }).trim();
+};
+
+const explainFriendsOnly = () => {
+  return intl.formatToMarkdownString(t.BOT_DM_SEND_FAILED_FRIENDS, { helpUrl: NOT_DELIVERED_ARTICLE }).trim();
 };
 
 const EXPLANATIONS: Partial<Record<number, (channel: Channel) => string>> = {
   [ErrorCode.NoMutualGuilds]: (channel) => {
-    return isBotDirectMessage(channel)
-      ? explainNotDelivered()
-      : intl.formatToPlainString(t.BOT_DM_SEND_FAILED_FRIENDS, { helpUrl: NOT_DELIVERED_ARTICLE });
+    return isBotDirectMessage(channel) ? explainNotDelivered() : explainFriendsOnly();
   },
 
   [ErrorCode.HarmfulLinkMessageBlocked]: () => {

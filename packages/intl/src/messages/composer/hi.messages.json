@@ -78,7 +78,6 @@
   "ONE_USER_TYPING": "**{a}** टाइप कर रहा है...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "{filename} के लिए एक्सपैंड किया हुआ इमेज व्यू खोलें",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "{alt} डिस्क्रिप्शन के साथ {filename} के लिए एक्सपैंड किया हुआ इमेज व्यू खोलें",
-  "OPTIONS": "ऑप्शन",
   "OPTIONS_MATCHING": "ऑप्शन मैच करते हैं **{prefix}**",
   "OTHER_OPTIONS": "दूसरे ऑप्शन",
   "PREMIUM_GIFT_BUTTON_LABEL": "गिफ्ट भेजें",

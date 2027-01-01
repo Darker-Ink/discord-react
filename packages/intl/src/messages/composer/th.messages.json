@@ -79,7 +79,6 @@
   "ONE_USER_TYPING": "**{a}** กำลังพิมพ์...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "เปิดมุมมองภาพขยายสำหรับ {filename}",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "เปิดมุมมองภาพขยายสำหรับ {filename} พร้อมคำอธิบาย {alt}",
-  "OPTIONS": "ตัวเลือก",
   "OPTIONS_MATCHING": "ตัวเลือกที่ตรงกับ **{prefix}**",
   "OTHER_OPTIONS": "ตัวเลือกอื่น",
   "PREMIUM_GIFT_BUTTON_LABEL": "ส่งของขวัญ",

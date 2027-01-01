@@ -73,7 +73,6 @@
   "ONE_USER_TYPING": "**{a}** skriver …",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "Åpne utvidet bildevisning for {filename}",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "Åpne utvidet bildevisning for {filename} med beskrivelse {alt}",
-  "OPTIONS": "Valgmulighetene",
   "OPTIONS_MATCHING": "Valg som samsvarer med **{prefix}**",
   "OTHER_OPTIONS": "Andre valg",
   "PREMIUM_GIFT_BUTTON_LABEL": "Send en gave",

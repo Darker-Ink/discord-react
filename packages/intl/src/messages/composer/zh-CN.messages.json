@@ -79,7 +79,6 @@
   "ONE_USER_TYPING": "**{a}**正在输入...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "打开 {filename} 的图片展开视图",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "打开 {filename} 的图片展开视图，描述为 {alt}",
-  "OPTIONS": "选项",
   "OPTIONS_MATCHING": "符合 **{prefix}**的选项",
   "OTHER_OPTIONS": "其它选项",
   "PREMIUM_GIFT_BUTTON_LABEL": "发送礼物",

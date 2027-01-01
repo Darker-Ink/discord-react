@@ -79,7 +79,6 @@
   "ONE_USER_TYPING": "**{a}** пише...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "Відкрити розгорнутий перегляд зображення для {filename}",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "Відкрити розгорнутий перегляд зображення для {filename} з описом {alt}",
-  "OPTIONS": "Параметри",
   "OPTIONS_MATCHING": "Опції, назви яких містять **{prefix}**",
   "OTHER_OPTIONS": "Інші параметри",
   "PREMIUM_GIFT_BUTTON_LABEL": "Надіслати подарунок",

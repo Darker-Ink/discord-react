@@ -79,7 +79,6 @@
   "ONE_USER_TYPING": "**{a}** が入力中...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "{filename}の展開画像表示を開く",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "{filename}の展開画像表示を説明{alt}付きで開く",
-  "OPTIONS": "設定",
   "OPTIONS_MATCHING": "**{prefix}**に一致するオプション",
   "OTHER_OPTIONS": "他のオプション",
   "PREMIUM_GIFT_BUTTON_LABEL": "ギフトを贈る",

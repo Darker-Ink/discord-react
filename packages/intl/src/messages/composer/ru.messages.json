@@ -79,7 +79,6 @@
   "ONE_USER_TYPING": "**{a}** печатает...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "Открыть расширенный просмотр изображения для {filename}",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "Открыть расширенный просмотр изображения для {filename} с описанием «{alt}»",
-  "OPTIONS": "Настройки",
   "OPTIONS_MATCHING": "Настройки, названия которых содержат **{prefix}**",
   "OTHER_OPTIONS": "Другие варианты",
   "PREMIUM_GIFT_BUTTON_LABEL": "Отправить подарок",

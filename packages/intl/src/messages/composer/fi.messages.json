@@ -76,7 +76,6 @@
   "ONE_USER_TYPING": "**{a}** kirjoittaa...",
   "OPEN_MEDIA_VIEWER_A11Y_TEXT": "Avaa laajennettu kuva tiedostosta {filename}",
   "OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT": "Avaa laajennettu kuva tiedostosta {filename}, jonka kuvaus on {alt}",
-  "OPTIONS": "Asetukset",
   "OPTIONS_MATCHING": "Valinnat, joita **{prefix}** vastaa",
   "OTHER_OPTIONS": "Muut vaihtoehdot",
   "PREMIUM_GIFT_BUTTON_LABEL": "Lähetä lahja",
