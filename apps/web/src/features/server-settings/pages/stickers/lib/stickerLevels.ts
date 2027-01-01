@@ -29,6 +29,9 @@ export interface StickerLevel {
 
   /** The next sticker goes here. */
   isNext: boolean;
+
+  /** The next sticker would go to the level after this one, and the server doesn't have that. */
+  needsNextLevel: boolean;
 }
 
 /** A server's stickers in the slots of each boost level. */
@@ -39,6 +42,7 @@ export const getStickerLevels = (guild: Guild, stickers: Sticker[]): StickerLeve
     const { boosts, stickers: totalSlots } = getBoostLevelLimits(level);
     const slotsBefore = level === 0 ? 0 : getBoostLevelLimits(level - 1).stickers;
     const isLocked = level > guildLevel;
+    const isNextLocked = level + 1 > guildLevel && level < HIGHEST_LEVEL;
 
     return {
       level,
@@ -48,6 +52,9 @@ export const getStickerLevels = (guild: Guild, stickers: Sticker[]): StickerLeve
       slots: totalSlots - slotsBefore,
       stickers: stickers.slice(slotsBefore, totalSlots),
       isLocked,
+      needsNextLevel:
+        isNextLocked && stickers.length >= totalSlots && stickers.length < getBoostLevelLimits(level + 1).stickers,
+
       isNext: !isLocked && stickers.length >= slotsBefore && stickers.length < totalSlots,
     };
   });

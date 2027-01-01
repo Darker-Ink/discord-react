@@ -1,0 +1,20 @@
+.mark {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  margin-inline-start: 4px;
+  padding: 1px 2px;
+  border-radius: var(--radius-lg);
+  color: var(--text-strong);
+  background-color: var(--background-mod-normal);
+}
+
+.icon {
+  flex: none;
+  margin-inline-end: 3px;
+}
+
+.level {
+  margin-inline-end: 4px;
+  color: inherit;
+}

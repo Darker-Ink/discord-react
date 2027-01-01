@@ -1,3 +1,4 @@
+import { BADGE_PACK_SKUS } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   ChevronSmallDownIcon,
@@ -12,6 +13,7 @@ import {
   type GuildTagBadgePreset,
 } from 'discord-mana';
 import { useState } from 'react';
+import { UnlockButton } from '@/features/boosts';
 import { BADGE_NAMES } from '@/features/server-settings/pages/tag/lib/badgeNames';
 import { tagDraft } from '@/features/server-settings/pages/tag/lib/tagValues';
 import { SwatchGroup } from '@/shared/components/Swatches';
@@ -28,7 +30,7 @@ const BadgePicture = ({ badge }: { badge: GuildTagBadgePreset }) => (
 );
 
 /** Servers get them in packs. */
-const LockedBadges = ({ badges }: { badges: GuildTagBadgePreset[] }) => {
+const LockedBadges = ({ guildId, badges }: { guildId: string; badges: GuildTagBadgePreset[] }) => {
   const [isOpen, setIsOpen] = useState(false);
   const Icon = isOpen ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
@@ -43,6 +45,16 @@ const LockedBadges = ({ badges }: { badges: GuildTagBadgePreset[] }) => {
         ))}
       </div>
 
+      {isOpen && (
+        <div className={styles.unlock}>
+          <Text className={styles.unlockText} variant="body-sm/normal" color="text-default">
+            {intl.string(t.GUILD_SETTINGS_TAGS_BADGE_PACKS_UPSELL)}
+          </Text>
+
+          <UnlockButton size="sm" guildId={guildId} skuId={BADGE_PACK_SKUS[0]} />
+        </div>
+      )}
+
       <Clickable className={styles.toggle} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
         <Text variant="body-sm/semibold" color="text-subtle">
           {intl.string(isOpen ? t.GUILD_SETTINGS_TAGS_HIDE_LOCKED_BADGES : t.GUILD_SETTINGS_TAGS_SHOW_ALL_BADGES)}
@@ -55,13 +67,14 @@ const LockedBadges = ({ badges }: { badges: GuildTagBadgePreset[] }) => {
 };
 
 interface BadgeFieldProps {
+  guildId: string;
   selected: GuildTagBadgePreset;
 
   /** The server's. Some of them unlock more badges. */
   features: string[];
 }
 
-export const BadgeField = ({ selected, features }: BadgeFieldProps) => {
+export const BadgeField = ({ guildId, selected, features }: BadgeFieldProps) => {
   const packs = Object.entries(GUILD_TAG_BADGE_PACKS);
   const unlocked = packs.flatMap(([feature, badges]) => (features.includes(feature) ? badges : []));
   const locked = packs.flatMap(([feature, badges]) => (features.includes(feature) ? [] : badges));
@@ -84,7 +97,7 @@ export const BadgeField = ({ selected, features }: BadgeFieldProps) => {
           ))}
         </SwatchGroup>
 
-        {locked.length > 0 && <LockedBadges badges={locked} />}
+        {locked.length > 0 && <LockedBadges guildId={guildId} badges={locked} />}
       </div>
     </Field>
   );

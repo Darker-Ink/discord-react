@@ -3,23 +3,6 @@
   margin-bottom: 8px;
 }
 
-/* The boost level that the server needs for it. */
-.level {
-  display: flex;
-  gap: 3px;
-  align-items: center;
-  box-sizing: border-box;
-  padding: 1px 6px 1px 2px;
-  color: var(--text-strong);
-  background-color: var(--background-mod-normal);
-  border-radius: var(--radius-lg);
-  margin-inline-start: 4px;
-}
-
-.unlocked {
-  color: var(--guild-boosting-pink);
-}
-
 .description {
   margin-bottom: 16px;
 }

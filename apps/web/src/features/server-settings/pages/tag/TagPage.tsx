@@ -1,8 +1,9 @@
-import { ClientGuildFeature, GuildVisibility, type GuildProfile } from '@discord/core';
+import { ClientGuildFeature, GuildVisibility, PowerupSku, type GuildProfile } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Heading, LockIcon, Spinner, Switch, Text } from 'discord-mana';
+import { Heading, Spinner, Switch, Text } from 'discord-mana';
 import { useId, useMemo } from 'react';
+import { UnlockButton } from '@/features/boosts';
 import { TagPreview } from '@/features/guilds/components/AdoptTagModal/TagPreview';
 import { useGuildProfile } from '@/features/server-settings/hooks/useGuildProfile';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
@@ -70,11 +71,7 @@ const TagEditor = ({ profile }: { profile: GuildProfile }) => {
             </div>
           ) : (
             <div className={styles.locked}>
-              <LockIcon size="sm" color="currentColor" />
-
-              <Text variant="body-md/medium" color="text-muted">
-                {intl.string(t.PREMIUM_GUILD_UNLOCK_WTH_BOOSTING_CTA)}
-              </Text>
+              <UnlockButton guildId={profile.id} skuId={PowerupSku.ServerTag} />
             </div>
           )}
 
@@ -86,7 +83,7 @@ const TagEditor = ({ profile }: { profile: GuildProfile }) => {
               isDisabled={isOff}
             />
 
-            <BadgeField selected={values.badge} features={features} />
+            <BadgeField guildId={profile.id} selected={values.badge} features={features} />
             <ColorsField values={values} />
           </div>
         </div>

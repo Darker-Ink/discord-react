@@ -7,18 +7,19 @@ interface UnlockButtonProps extends Pick<ButtonProps, 'size' | 'variant' | 'full
 
   /** From `PowerupSku`. */
   skuId: string;
+
+  /** When it doesn't say "Unlock with Boosting". */
+  text?: string;
 }
 
 /** Shows what the server can get for boosts to use something that's locked. */
-export const UnlockButton = ({ guildId, skuId, ...props }: UnlockButtonProps) => {
+export const UnlockButton = ({
+  guildId,
+  skuId,
+  text = intl.string(t.PREMIUM_GUILD_UNLOCK_WTH_BOOSTING_CTA),
+  ...props
+}: UnlockButtonProps) => {
   const unlock = useUnlock(guildId, skuId);
 
-  return (
-    <Button
-      {...props}
-      disabled={!unlock}
-      text={intl.string(t.PREMIUM_GUILD_UNLOCK_WTH_BOOSTING_CTA)}
-      onClick={unlock}
-    />
-  );
+  return <Button {...props} disabled={!unlock} text={text} onClick={unlock} />;
 };

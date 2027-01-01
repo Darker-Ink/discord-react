@@ -5,3 +5,6 @@ export { UnlockButton } from './components/UnlockButton';
 export { VanityUrlField } from './components/VanityUrlField';
 export { useUnlock } from './hooks/useUnlock';
 export { INVITE_HOST } from './lib/inviteHost';
+export { UnlockMark } from './components/UnlockMark';
+export { useGuildBoosts } from './hooks/useGuildBoosts';
+export { useEnablePowerup } from './hooks/useTogglePowerup';

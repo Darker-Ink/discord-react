@@ -142,6 +142,7 @@ export const samples: ModalSamples = {
   modals: {
     'Server Profile': openPage('profile'),
     Engagement: openPage('engagement'),
+    'Boost Perks': openPage('boost-perks'),
     'Emoji page': openPage('emoji'),
     'Stickers page': openPage('stickers'),
     'Soundboard page': openPage('soundboard'),

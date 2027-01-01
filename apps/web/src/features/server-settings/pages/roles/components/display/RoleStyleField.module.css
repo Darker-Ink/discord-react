@@ -71,3 +71,15 @@
   color: var(--interactive-text-active);
   background-color: var(--background-mod-subtle);
 }
+
+.unlock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: var(--space-12);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-subtle);
+  box-shadow: 0 1px 4px 0 rgb(0 0 0 / 14%);
+}

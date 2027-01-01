@@ -1,7 +1,7 @@
-import { GuildFeature, hasGuildFeature, type Guild, type Role } from '@discord/core';
+import { GuildFeature, hasGuildFeature, PowerupSku, type Guild, type Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { clsx } from 'clsx';
-import { BoostGemIcon, Button, ImagePlusIcon, RoleIcon, Text, useRoleIcon } from 'discord-mana';
+import { Button, ImagePlusIcon, RoleIcon, Text, useRoleIcon } from 'discord-mana';
+import { UnlockMark, useUnlock } from '@/features/boosts';
 import { serverSettingsModals } from '@/features/server-settings/modals';
 import { changeRole } from '@/features/server-settings/pages/roles/lib/rolesDraft';
 import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
@@ -18,6 +18,8 @@ export const RoleIconField = ({ guild, role, disabled }: RoleIconFieldProps) => 
   const emojiGuilds = useEmojiGuilds();
   const isUnlocked = hasGuildFeature(guild, GuildFeature.RoleIcons);
 
+  const unlock = useUnlock(guild.id, PowerupSku.Level2);
+
   const choose = () => {
     void serverSettingsModals.roleIcon.open({
       guildId: guild.id,
@@ -33,13 +35,12 @@ export const RoleIconField = ({ guild, role, disabled }: RoleIconFieldProps) => 
           {intl.string(t.FORM_LABEL_ROLE_ICON)}
         </Text>
 
-        <div className={clsx(styles.level, isUnlocked && styles.unlocked)}>
-          <BoostGemIcon size="custom" width={14} height={14} color="currentColor" />
-
-          <Text variant="body-sm/medium" color="text-strong">
-            {intl.string(isUnlocked ? t.PREMIUM_GUILD_TIER_UNLOCKED : t.PREMIUM_GUILD_TIER_2_SHORT)}
-          </Text>
-        </div>
+        <UnlockMark
+          guildId={guild.id}
+          isUnlocked={isUnlocked}
+          skuId={PowerupSku.Level2}
+          level={t.PREMIUM_GUILD_TIER_2_SHORT}
+        />
       </div>
 
       <Text variant="body-sm/normal" color="text-default" className={styles.description}>
@@ -55,7 +56,11 @@ export const RoleIconField = ({ guild, role, disabled }: RoleIconFieldProps) => 
           )}
         </div>
 
-        <Button text={intl.string(t.ROLE_ICON_CHOOSE_IMAGE)} disabled={disabled || !isUnlocked} onClick={choose} />
+        <Button
+          text={intl.string(t.ROLE_ICON_CHOOSE_IMAGE)}
+          disabled={disabled}
+          onClick={isUnlocked ? choose : unlock}
+        />
 
         {icon && (
           <Button

@@ -1,8 +1,9 @@
-import type { Guild, Role } from '@discord/core';
+import { PowerupSku, type Guild, type Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
-import { Field, FocusRing } from 'discord-mana';
+import { Field, FocusRing, Text } from 'discord-mana';
 import { useState } from 'react';
+import { UnlockButton } from '@/features/boosts';
 import {
   getRoleStyle,
   hasRoleStyles,
@@ -56,6 +57,22 @@ export const RoleStyleField = ({ guild, role, disabled }: RoleStyleFieldProps) =
           );
         })}
       </div>
+
+      {!hasRoleStyles(guild) && (
+        <div className={styles.unlock}>
+          <div>
+            <Text variant="body-sm/semibold">
+              {intl.formatToPlainString(t.ENHANCED_ROLE_COLORS_UPSELL_TITLE, {
+                magical: intl.string(t.ENHANCED_ROLE_COLORS_UPSELL_TITLE_MAGICAL),
+              })}
+            </Text>
+
+            <Text variant="body-xs/medium">{intl.string(t.ENHANCED_ROLE_COLORS_UPSELL_DESCRIPTION)}</Text>
+          </div>
+
+          <UnlockButton guildId={guild.id} skuId={PowerupSku.RoleStyles} />
+        </div>
+      )}
     </Field>
   );
 };

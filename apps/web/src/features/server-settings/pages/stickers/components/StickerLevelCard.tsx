@@ -1,12 +1,14 @@
-import type { Guild } from '@discord/core';
+import { LEVEL_SKUS, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import { BoostGemIcon, BoostGemOutlineIcon, BoostTier3Icon, Button, Heading, LockIcon, Text } from 'discord-mana';
+import { UnlockButton } from '@/features/boosts';
 import placeholder from '@/features/server-settings/assets/sticker-placeholder.svg';
 import { useExpressionAccess } from '@/features/server-settings/hooks/useExpressionAccess';
 import { serverSettingsModals } from '@/features/server-settings/modals';
 import type { StickerLevel } from '@/features/server-settings/pages/stickers/lib/stickerLevels';
 import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
+import { LevelButton } from './LevelButton';
 import { StickerCard } from './StickerCard';
 import styles from './StickerLevelCard.module.css';
 
@@ -19,18 +21,22 @@ const Placeholder = () => (
   </div>
 );
 
-const LockedSlots = ({ level: { level, slots, totalSlots } }: { level: StickerLevel }) => (
+const LockedSlots = ({ guild, level }: { guild: Guild; level: StickerLevel }) => (
   <div className={styles.empty}>
     <img className={styles.lockedImage} src={placeholder} alt={intl.string(t.GUILD_STICKER_SETTINGS_EMPTY_ALT)} />
 
-    <Text variant="body-md/normal" color="text-default">
-      {level === 1
-        ? intl.formatToPlainString(t.GUILD_STICKER_SETTINGS_ADDITIONAL_SLOTS_WITHOUT_TOTAL, { numAdditional: slots })
+    <Text className={styles.slots} variant="body-md/normal" color="text-default">
+      {level.level === 1
+        ? intl.formatToPlainString(t.GUILD_STICKER_SETTINGS_ADDITIONAL_SLOTS_WITHOUT_TOTAL, {
+            numAdditional: level.slots,
+          })
         : intl.formatToPlainString(t.GUILD_STICKER_SETTINGS_ADDITIONAL_SLOTS, {
-            numAdditional: slots,
-            numTotal: totalSlots,
+            numAdditional: level.slots,
+            numTotal: level.totalSlots,
           })}
     </Text>
+
+    <LevelButton guild={guild} level={level} />
   </div>
 );
 
@@ -79,7 +85,16 @@ export const StickerLevelCard = ({ guild, level }: StickerLevelCardProps) => {
           />
         )}
 
-        {isLocked && (
+        {level.needsNextLevel && (
+          <UnlockButton
+            size="sm"
+            guildId={guild.id}
+            skuId={LEVEL_SKUS[level.level]}
+            text={intl.string(t.GUILD_STICKER_SETTINGS_UNLOCK_SLOTS)}
+          />
+        )}
+
+        {isLocked && !level.needsNextLevel && (
           <>
             <Text variant="body-md/normal">
               {intl.format(t.GUILD_SETTINGS_PREMIUM_GUILD_TIER_REQUIREMENT, { required: boosts, decorator: '' })}
@@ -103,7 +118,7 @@ export const StickerLevelCard = ({ guild, level }: StickerLevelCardProps) => {
           </div>
         )}
 
-        {!hasGrid && isLocked && <LockedSlots level={level} />}
+        {!hasGrid && isLocked && <LockedSlots guild={guild} level={level} />}
 
         {!hasGrid && !isLocked && (
           <div className={clsx(styles.empty, styles.unused)}>
