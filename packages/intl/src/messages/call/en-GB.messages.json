@@ -2,6 +2,8 @@
   "CHANNEL_CALL_MEMBERS_POPOUT_HEADER": "Participants – {count}",
   "CURRENTLY_IN_VOICE_2_N": "{a}, {b} and {n, plural, one {# other} other {# others}} are currently in voice",
   "GRID_VIEW": "Grid view",
+  "HIDE_SELF_STREAM_CONFIRMATION_BODY": "Unchecking ‘Show My Screen Share’ doesn’t end your stream, it just hides it from your own personal view. Others in this voice channel will still see your stream. If that’s what you wanted, confirm below.",
+  "HIDE_SELF_VIDEO_CONFIRMATION_BODY": "Unchecking ‘Show My Own Camera’ doesn’t end your video, it just hides it from your own personal view. Others in this voice channel will still see your camera. If that’s what you wanted, confirm below.",
   "SPECTATORS": "Spectators – {numViewers}",
   "STREAM_CAPTURE_PAUSED_DETAILS": "Switch to your application to resume.",
   "STREAM_CAPTURE_PAUSED_DETAILS_VIEWER": "{username} has minimised their application... sit tight!"

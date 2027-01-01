@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import type { Idle } from '@/features/call/hooks/useIdle';
-import { IdleContext } from '@/features/call/lib/idle';
+import { HoldContext, IdleContext } from '@/features/call/lib/idle';
 import styles from './CallFrame.module.css';
 
 interface CallFrameProps {
@@ -38,7 +38,8 @@ export const CallFrame = ({
   const isIdle = idle.isIdle && !isAlwaysShown;
 
   return (
-    <IdleContext.Provider value={isIdle}>
+    <HoldContext.Provider value={idle.hold}>
+<IdleContext.Provider value={isIdle}>
       <div
         className={clsx(styles.frame, isIdle && styles.idle)}
         onMouseMove={idle.wake}
@@ -66,5 +67,6 @@ export const CallFrame = ({
         {overlay}
       </div>
     </IdleContext.Provider>
+</HoldContext.Provider>
   );
 };
