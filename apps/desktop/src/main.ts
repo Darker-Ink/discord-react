@@ -2,6 +2,7 @@ import { app, BrowserWindow } from 'electron';
 import { APP_ID } from './identity';
 import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
+import { presentAsDiscord } from './network';
 import { servePlugins } from './plugins';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
@@ -35,6 +36,7 @@ const start = async () => {
   await app.whenReady();
 
   limitPermissions();
+  presentAsDiscord();
   serveTokenStore();
   serveWindow();
   servePower();
