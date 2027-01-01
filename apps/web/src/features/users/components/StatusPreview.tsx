@@ -23,7 +23,7 @@ const AVATAR_SIZE = USER_PROFILE_SPECS[THEME_TYPE]!.avatarSize;
 
 interface StatusPreviewProps extends Pick<CustomStatus, 'text' | 'emoji'> {
   user: APIProfileUser;
-  profile?: APIUserProfile;
+  profile?: APIUserProfile | null;
   onlineStatus: StatusType;
 
   /** Shown while there's no status. */

@@ -14,9 +14,9 @@ import { ClearAfterSelect } from './ClearAfterSelect';
 import { StatusField } from './StatusField';
 import { StatusPreview } from './StatusPreview';
 
-interface CustomStatusModalProps extends ModalRenderProps {
+export interface CustomStatusModalProps extends ModalRenderProps {
   user: APIProfileUser;
-  profile?: APIUserProfile;
+  profile?: APIUserProfile | null;
   onlineStatus?: StatusType;
 
   /** The status that's set now. */

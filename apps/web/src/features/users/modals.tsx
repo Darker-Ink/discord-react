@@ -14,6 +14,11 @@ export const userModals = {
     return import('./components/CustomStatusModal').then((module) => module.CustomStatusModal);
   }),
 
+  /** Open it with `openCustomStatus`. */
+  ownCustomStatus: defineModal(() => {
+    return import('./components/OwnCustomStatusModal').then((module) => module.OwnCustomStatusModal);
+  }),
+
   nickname: defineModal(() => import('./components/NicknameModal').then((module) => module.NicknameModal)),
 
   friendNickname: defineModal(() => {

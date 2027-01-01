@@ -33,7 +33,7 @@ export const openCustomStatus = (prompt?: string) => {
     return;
   }
 
-  void userModals.customStatus.open({
+  void userModals.ownCustomStatus.open({
     user: user as APIProfileUser,
     onlineStatus: client.stores.ownPresence.getState().status as StatusType,
     current: getCurrentStatus(),
