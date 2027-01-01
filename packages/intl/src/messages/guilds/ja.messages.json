@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "レイドの通報を送信しました",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "プレイ中のゲームや連携済みアプリのアクティビティ情報を共有します（いつどのように利用しているか等）。",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "アクティビティを共有",
   "ADD_CHANNEL_TO_OVERRIDE": "チャンネルを追加してデフォルトの通知設定を上書きします",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName}は、サーバーに関するDiscordのルールに抵触したため、一時的に一部のDiscord機能へのアクセスを失いました。詳しくは[ヘルプセンター]({helpdeskArticle})をご覧ください。",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "このサーバーは、サーバーに関するDiscordのルールに抵触したため、一時的に一部のDiscord機能へのアクセスを失いました。詳しくは[ヘルプセンター]({helpdeskArticle})をご覧ください。",
   "GUILD_PARTNERED": "Discordパートナー",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "DM を使ったスパム行為",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "メンションを使ったスパム行為",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "チャンネルに対するスパム行為",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "サーバー／チャンネル設定の変更",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "まだ何かがあったわけではないが、不審な新メンバーがいる",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "当該レイドがあなたのサーバーに与えている影響として、下記のうち当てはまるものを選んでください。[レイドについて詳しくはこちら](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "レイドを通報",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12時間",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1時間",

@@ -19,6 +19,7 @@ export default defineMessages({
   DISABLE: 'Disable',
   DISMISS: 'Dismiss',
   DONE: 'Done',
+  DONT_ASK_AGAIN: "Don't ask again",
   DOWNLOAD: 'Download',
   DOWNLOAD_FAILED: 'Download failed',
   EDIT: 'Edit',

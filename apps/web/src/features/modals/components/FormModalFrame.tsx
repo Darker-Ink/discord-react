@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   ExpressiveModal,
   InlineNotice,
@@ -52,7 +53,7 @@ export const FormModalFrame = ({
   disablesWhilePending = false,
   disablesCancelWhilePending = false,
   showsErrorAsText = false,
-  cancelText = 'Cancel',
+  cancelText = intl.string(t.CANCEL),
   onCancel,
   children,
   ...props

@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Zpráva o nájezdu odeslána",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Sdílet informace o aktivitě z her a připojených aplikací, které používám, včetně informací o tom, kdy a jak se zapojuji.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Sdílet moji aktivitu",
   "ADD_CHANNEL_TO_OVERRIDE": "Přidej kanál a přepiš výchozí nastavení oznámení.",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "Server {guildName} dočasně ztratil přístup k některým funkcím Discordu, protože porušil pravidla Discordu pro servery. Další informace najdeš v [centru nápovědy]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Tento server dočasně ztratil přístup k některým funkcím Discordu, protože porušil pravidla Discordu pro servery. Další informace najdeš v [centru nápovědy]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Partner Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spamování PZ",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spamování zmínek",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spamování kanálů",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Změna nastavení serveru a kanálu",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "K útoku zatím nedošlo, ale jsou zde podezřelí noví členové",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Jaké chování nejlépe popisuje povahu útoku, kterému tvůj server aktuálně čelí? [Zjistit více o útocích](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Nahlášení útoku",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 hodin",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 hodina",

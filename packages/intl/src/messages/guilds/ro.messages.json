@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Raport de raid trimis",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Partajează informații despre activitatea din jocuri și aplicații conectate pe care le folosesc, inclusiv când și cum interacționez cu ele.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Partajează-mi activitatea",
   "ADD_CHANNEL_TO_OVERRIDE": "Adaugă un canal pentru a suprascrie setările sale de notificare implicite",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} a pierdut temporar accesul la unele funcții Discord, deoarece a încălcat regulile Discord pentru servere. Vizitează [Centrul de asistență]({helpdeskArticle}) pentru mai multe detalii.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Acest server a pierdut temporar accesul la unele funcții Discord, deoarece a încălcat regulile Discord pentru servere. Vizitează [Centrul de asistență]({helpdeskArticle}) pentru mai multe detalii.",
   "GUILD_PARTNERED": "Partener Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spamează mesajele directe",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spamează menționările",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spamează canalele",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Schimbă setările serverului și canalelor",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Deocamdată în niciun fel, dar au apărut membri noi suspecți",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Ce comportament descrie cel mai bine modul în care raidul îți perturbă serverul în acest moment? [Află mai multe despre raiduri](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Raportează un raid",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 ore",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 oră",

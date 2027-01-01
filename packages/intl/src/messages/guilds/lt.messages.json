@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Pranešimas apie užpuolimą pateiktas",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Bendrinti mano naudojamų žaidimų ir prijungtų programėlių veiklos informaciją, įskaitant informaciją, kada ir kaip įsitraukiu.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Bendrinti veiklą",
   "ADD_CHANNEL_TO_OVERRIDE": "Pridėti kanalą norint perrašyti numatytuosius pranešimų nustatymus",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} laikinai neteko prieigos prie kai kurių Discord funkcijų, nes jame nebuvo laikomasi Discord serverių taisyklių. Daugiau informacijos rasi [Pagalbos skyriuje]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Šis serveris laikinai neteko prieigos prie kai kurių Discord funkcijų, nes jame nebuvo laikomasi Discord serverių taisyklių. Daugiau informacijos rasi [Pagalbos skyriuje]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Discord partneris",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Brukalo siuntimas asmeninėse žinutėse",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Brukalo siuntimas paminėjimais",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Brukalo siuntimas kanaluose",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Keičiami serverio ir kanalo nustatymai",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Kol kas nieko neįvyko, tačiau nauji nariai atrodo įtartinai",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Koks elgesys geriausiai apibūdintų, kaip šis reidas trukdo tavo serverio veiklą? [Sužinoti daugiau apie reidus](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Pranešk apie reidą",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 val.",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 val.",

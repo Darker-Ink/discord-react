@@ -4,7 +4,7 @@ import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { sayAsClyde } from '@/shared/lib/clyde';
 
-const NOT_DELIVERED_ARTICLE = helpArticle('360060145013');
+const NOT_DELIVERED_ARTICLE = '360060145013';
 const HARMFUL_LINKS_ARTICLE = 'https://dis.gd/phish';
 const MAX_TOTAL_SIZE_MB = 500;
 
@@ -14,11 +14,15 @@ const isBotDirectMessage = ({ recipient_ids: ids = [] }: Channel) => {
 
 // These have paragraphs, which plain text doesn't keep.
 const explainNotDelivered = () => {
-  return intl.formatToMarkdownString(t.BOT_DM_SEND_FAILED_GENERIC, { helpUrl: NOT_DELIVERED_ARTICLE }).trim();
+  return intl
+    .formatToMarkdownString(t.BOT_DM_SEND_FAILED_GENERIC, { helpUrl: helpArticle(NOT_DELIVERED_ARTICLE) })
+    .trim();
 };
 
 const explainFriendsOnly = () => {
-  return intl.formatToMarkdownString(t.BOT_DM_SEND_FAILED_FRIENDS, { helpUrl: NOT_DELIVERED_ARTICLE }).trim();
+  return intl
+    .formatToMarkdownString(t.BOT_DM_SEND_FAILED_FRIENDS, { helpUrl: helpArticle(NOT_DELIVERED_ARTICLE) })
+    .trim();
 };
 
 const EXPLANATIONS: Partial<Record<number, (channel: Channel) => string>> = {

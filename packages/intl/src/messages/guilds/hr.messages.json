@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Izvješće o prepadu je poslano",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Dijelim informacije o aktivnostima iz igara i povezanih aplikacija koje koristim, uključujući vrijeme i način interakcija.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Dijeljenje moje aktivnosti",
   "ADD_CHANNEL_TO_OVERRIDE": "Dodaj kanal za prekoračenje njegovih izvornih postavki obavijesti",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "Server {guildName} privremeno je izgubio pristup nekim Discordovim značajkama jer je prekršio pravila Discorda za servere. Više informacija potraži u [Centru za pomoć]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Ovaj server privremeno je izgubio pristup nekim Discordovim značajkama jer je prekršio pravila Discorda za servere. Više informacija potraži u [Centru za pomoć]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Discord partner",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spamiranje DM-ovima",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spamiranje spominjanjem",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spamiranje kanala",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Promjena postavki servera i kanala",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Za sada ništa, ali imam nove članove koji su mi sumnjivi",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Što je to što je učinjeno i ti smatraš da je to prepad (raid) i kako narušava rad tvojeg servera? [Doznaj više o prepadima](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Prijavi prepad",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 sati",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 sat",

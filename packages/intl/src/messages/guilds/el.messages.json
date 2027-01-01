@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Υποβλήθηκε αναφορά επιδρομής",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Κοινοποίηση δεδομένων δραστηριότητας από παιχνίδια και συνδεδεμένες εφαρμογές που χρησιμοποιώ, συμπεριλαμβανομένου του πότε και πώς συμμετέχω.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Κοινοποίηση της δραστηριότητάς μου",
   "ADD_CHANNEL_TO_OVERRIDE": "Πρόσθεσε ένα κανάλι για να παρακάμψεις τις προεπιλεγμένες ρυθμίσεις ειδοποιήσεων",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "Ο διακομιστής {guildName} έχασε προσωρινά την πρόσβαση σε ορισμένες λειτουργίες του Discord επειδή παραβίασε τους κανόνες του Discord που αφορούν τους διακομιστές. Πήγαινε στο [Κέντρο βοήθειας]({helpdeskArticle}) για περισσότερες πληροφορίες.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Αυτός ο διακομιστής έχασε προσωρινά την πρόσβαση σε ορισμένες λειτουργίες του Discord επειδή παραβίασε τους κανόνες του Discord που αφορούν τους διακομιστές. Πήγαινε στο [Κέντρο βοήθειας]({helpdeskArticle}) για περισσότερες πληροφορίες.",
   "GUILD_PARTNERED": "Συνεργάτης Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Ανεπιθύμητα άμεσα μηνύματα",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Ανεπιθύμητες αναφορές",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Ανεπιθύμητα κανάλια",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Αλλαγή ρυθμίσεων διακομιστή και καναλιού",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Τίποτα ακόμα, αλλά υπάρχουν ύποπτα νέα μέλη",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Τι είδους συμπεριφορά περιγράφει καλύτερα το πώς αυτή η επιδρομή (raid) διαταράσσει την ομαλή λειτουργία του διακομιστή σου; [Μάθε περισσότερα για τις επιδρομές (raid)](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Ανάφερε μια επιδρομή (raid)",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 ώρες",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 ώρα",

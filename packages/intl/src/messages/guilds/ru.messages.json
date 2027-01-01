@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Жалоба на рейд отправлена",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Публиковать информацию об активности в играх и подключённых приложениях, включая время и тип действий.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Публиковать активность",
   "ADD_CHANNEL_TO_OVERRIDE": "Добавьте канал для переопределения его настроек уведомлений по умолчанию",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "Сервер «{guildName}» временно утратил доступ к определенным функция Discord, поскольку нарушил правила Discord для серверов. Подробности в нашем [справочном центре]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Этот сервер временно утратил доступ к определенным функция Discord, поскольку нарушил правила Discord для серверов. Подробности в нашем [справочном центре]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Партнёр Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Спам в личных сообщениях",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Спам в упоминаниях",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Спам в каналах",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Изменение настроек сервера и каналов",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Пока ничего не случилось, но появились подозрительные новые участники",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Какой вариант точнее всего описывает негативное влияние этого рейда на ваш сервер? [Подробнее о рейдах](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Пожаловаться на рейд",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 часов",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 час",

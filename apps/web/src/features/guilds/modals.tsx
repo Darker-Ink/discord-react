@@ -28,6 +28,7 @@ export const guildModals = {
     import('./components/SecurityActionsModal').then((module) => module.SecurityActionsModal),
   ),
 
+  reportRaid: defineModal(() => import('./components/ReportRaidModal').then((module) => module.ReportRaidModal)),
   resolveRaid: defineModal(() => import('./components/ResolveRaidModal').then((module) => module.ResolveRaidModal)),
 
   requiredPermissions: defineModal(() =>

@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Relatório de ataque enviado",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Compartilhar informações de atividades de jogos e aplicativos conectados que uso, incluindo quando e como interajo.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Compartilhar minha atividade",
   "ADD_CHANNEL_TO_OVERRIDE": "Adicione um canal para substituir as configurações de notificação padrão",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} perdeu temporariamente acesso a algumas funcionalidades do Discord por ter infringido as regras do Discord. Consulte a [Central de ajuda]({helpdeskArticle}) para mais informações.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Esse servidor perdeu temporariamente acesso a algumas funcionalidades do Discord por ter infringido as regras do Discord. Consulte a [Central de ajuda]({helpdeskArticle}) para mais informações.",
   "GUILD_PARTNERED": "Parceiro(a) do Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spam de DM",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spam de menções",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spam de canais",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Alterando configurações do canal e servidor",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Nada ainda, mas alguns novos membros são suspeitos",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Qual comportamento descreve melhor como essa invasão está atrapalhando seu servidor? [Saiba mais sobre invasões](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Denunciar uma invasão",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 horas",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 hora",

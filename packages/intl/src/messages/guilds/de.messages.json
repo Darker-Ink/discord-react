@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Raid-Bericht eingereicht",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Teile Aktivitätsinformationen von Spielen und genutzten verbundenen Apps, einschließlich wann und wie sie genutzt wurden.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Meine Aktivität teilen",
   "ADD_CHANNEL_TO_OVERRIDE": "Füge einen Kanal hinzu, um die Standard-Benachrichtigungseinstellungen zu überschreiben",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "Der Zugang zu einigen Discord-Funktionen wurde aufgrund von Verstößen gegen die Discord-Regeln für Server vorübergehend für {guildName} gesperrt. Mehr Informationen dazu gibt es im [Hilfecenter]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Der Zugang zu einigen Discord-Funktionen wurde aufgrund von Verstößen gegen die Discord-Regeln für Server vorübergehend für diesen Server gesperrt. Mehr Informationen dazu gibt es im [Hilfecenter]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Discord-Partner",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spam in Direktnachrichten",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spam in Erwähnungen",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spam in Kanälen",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Änderungen von Server- und Kanaleinstellungen",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Noch keine Störungen, aber verdächtige neue Mitglieder",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Wie lässt sich am besten beschreiben, wie dein Server von diesem Raid gestört wird? [Erfahre mehr über Raids](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Einen Raid melden",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 Stunden",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 Stunde",

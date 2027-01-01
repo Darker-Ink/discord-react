@@ -3,6 +3,7 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './guilds' };
 
 export default defineMessages({
+  A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED: 'Raid report submitted',
   ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE:
     'Share activity information from games and connected apps I use, including when and how I engage.',
   ACTIVITY_SHARING_SHARE_MY_ACTIVITY: 'Share my activity',
@@ -76,6 +77,13 @@ export default defineMessages({
   GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK:
     "This server has temporarily lost access to some Discord features because it broke Discord's rules for servers. Please see the [Help Center]({helpdeskArticle}) for more information.",
   GUILD_PARTNERED: 'Discord Partner',
+  GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM: 'Spamming DMs',
+  GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM: 'Spamming mentions',
+  GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM: 'Spamming channels',
+  GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM: 'Changing server and channel settings',
+  GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS: 'Nothing yet, but suspicious new members',
+  GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE:
+    'Which behavior best describes how this raid is currently disrupting your server? [Learn more about raids](onClick)',
   GUILD_REPORT_RAID_MODAL_TITLE: 'Report a Raid',
   GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS: '12 hours',
   GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR: '1 hour',

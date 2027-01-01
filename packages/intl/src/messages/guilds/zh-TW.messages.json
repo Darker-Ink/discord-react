@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "已提交攻擊檢舉",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "分享我在遊戲和已連接應用程式中的活動資訊，包括參與時間和方式。",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "分享我的活動",
   "ADD_CHANNEL_TO_OVERRIDE": "新增頻道來覆寫預設的通知設定",
@@ -58,6 +59,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} 違反 Discord 的伺服器規則，因此暫時無法存取部分 Discord 功能。請參閱[說明中心]({helpdeskArticle})的說明，瞭解更多資訊。",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "此伺服器違反 Discord 的伺服器規則，因此暫時無法存取部分 Discord 功能。請參閱[說明中心]({helpdeskArticle})的說明，瞭解更多資訊。",
   "GUILD_PARTNERED": "Discord 合作夥伴",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "濫發私訊",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "濫用提及",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "濫用頻道",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "變更伺服器與頻道設定",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "還沒有，但有可疑的新成員",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "關於此次攻擊對伺服器所造成的干擾，哪種行為的描述最準確？[進一步了解攻擊內容](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "檢舉攻擊內容",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 小時",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 小時",

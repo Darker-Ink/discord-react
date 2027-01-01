@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Segnalazione del raid inviata",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Condividi informazioni sulla mia attività nelle app e nei giochi connessi che utilizzo, incluso quando e come ne usufruisco.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Condividere la mia attività",
   "ADD_CHANNEL_TO_OVERRIDE": "Aggiungi un canale per sovrascrivere le impostazioni di notifica predefinite",
@@ -58,6 +59,12 @@
   "GUILD_INVITE_DISABLE_ACTION_SHEET_DESCRIPTION": "Sospendi temporaneamente l'iscrizione di nuovi membri a questo server tramite invito o vanity URL.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} ha temporaneamente perso l'accesso ad alcune funzionalità di Discord perché ha infranto le regole di Discord per i server. Visita il [Centro assistenza]({helpdeskArticle}) per ulteriori informazioni.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Questo server ha temporaneamente perso l'accesso ad alcune funzionalità di Discord perché ha infranto le regole di Discord per i server. Visita il [Centro assistenza]({helpdeskArticle}) per ulteriori informazioni.",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spam MD",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spam menzioni",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spam canali",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Modifica impostazioni di server e canale",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Ancora niente, ma ci sono nuovi membri sospetti",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Quale comportamento meglio descrive il modo in cui questo raid sta disturbando il tuo server? [Scopri di più sui raid](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Segnala un raid",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 ore",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 ora",

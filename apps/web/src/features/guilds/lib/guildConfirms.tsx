@@ -1,11 +1,10 @@
 import { intl, t } from '@discord-react/intl';
 import type { APIGuild } from 'discord-api-types/v10';
-import { HelpLink } from '@/shared/components/ExternalLink';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { client } from '@/shared/lib/client';
 
-const LIMITED_ACCESS_URL = helpArticle('6461420677527');
+const LIMITED_ACCESS_ARTICLE = '6461420677527';
 
 type GuildName = Pick<APIGuild, 'id' | 'name'>;
 
@@ -26,32 +25,16 @@ export const guildConfirms = {
     onConfirm,
   })),
 
-  /** Only works in servers that have a channel for safety alerts. */
-  reportRaid: defineConfirm(({ guildId }: { guildId: string }) => ({
-    title: intl.string(t.GUILD_REPORT_RAID_MODAL_TITLE),
-
-    // Discord asks what the raid looks like instead, with checkboxes, so there's no message for this.
-    /* eslint-disable text/no-hardcoded-text */
-    subtitle: (
-      <>
-        Is this server being raided? Discord will alert your mods.{' '}
-        <HelpLink article="10989121220631">Learn more about raids</HelpLink>
-      </>
-    ),
-
-    /* eslint-enable text/no-hardcoded-text */
-
-    confirmText: intl.string(t.SUBMIT),
-
-    variant: 'primary',
-    onConfirm: () => client.incidents.reportRaid(guildId),
-  })),
-
   limitedFeatures: defineAlert(({ guildName }: { guildName?: string }) => ({
     title: intl.string(t.GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING),
     subtitle: guildName
-      ? intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION, { guildName, helpdeskArticle: LIMITED_ACCESS_URL })
-      : intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK, { helpdeskArticle: LIMITED_ACCESS_URL }),
+      ? intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION, {
+          guildName,
+          helpdeskArticle: helpArticle(LIMITED_ACCESS_ARTICLE),
+        })
+      : intl.format(t.GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK, {
+          helpdeskArticle: helpArticle(LIMITED_ACCESS_ARTICLE),
+        }),
   })),
 
   unavailableGuild: defineConfirm(({ guild }: { guild: GuildName }) => ({

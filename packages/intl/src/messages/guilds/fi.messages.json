@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Ilmoitus liittymishyökkäyksestä lähetetty",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Jaa tilatietonani käyttämieni pelien ja yhdistettyjen sovellusten toimintatietoja, kuten niiden käyttöaika ja ‑tapa.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Jaa oma toiminta",
   "ADD_CHANNEL_TO_OVERRIDE": "Lisää kanava, jos haluat ohittaa sen oletusilmoitusasetukset",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} on menettänyt tilapäisesti joidenkin Discordin ominaisuuksien käyttöoikeuden, koska palvelimella on rikottu Discordin palvelimia koskevia sääntöjä. Lisätietoja on [ohjekeskuksessamme]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Tämä palvelin on menettänyt tilapäisesti joidenkin Discordin ominaisuuksien käyttöoikeuden, koska palvelimella on rikottu Discordin palvelimia koskevia sääntöjä. Lisätietoja on [ohjekeskuksessamme]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Discord-kumppani",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Roskaviestien lähettäminen yksityisviestinä",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Roskaviestimainintojen lähettäminen",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Roskaviestien lähettäminen kanaville",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Palvelimen ja kanavien asetusten muuttaminen",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Ei mitään toimintaa vielä, mutta uusia epäilyttäviä jäsenrekisteröitymisiä",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Mikä seuraavista vastaa parhaiten palvelimesi toimintaa häiritsevän hyökkäyksen toteutustapaa? [Lue lisää hyökkäyksistä](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Ilmoita hyökkäyksestä",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 tuntia",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 tunti",

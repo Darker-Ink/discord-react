@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { confirmations } from '@discord-react/settings';
 import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
@@ -7,7 +8,7 @@ type ConfirmDialogProps = ConfirmContent & ModalRenderProps;
 
 export const ConfirmDialog = ({
   setting,
-  settingLabel = "Don't ask again",
+  settingLabel = intl.string(t.DONT_ASK_AGAIN),
   onConfirm,
   ...props
 }: ConfirmDialogProps) => {

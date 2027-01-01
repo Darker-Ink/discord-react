@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "ส่งรายงานการจู่โจมแล้ว",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "แชร์ข้อมูลกิจกรรมจากเกมและแอปที่เชื่อมต่อที่ฉันใช้งาน รวมถึงช่วงเวลาและวิธีที่ฉันโต้ตอบด้วย",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "แชร์กิจกรรมของฉัน",
   "ADD_CHANNEL_TO_OVERRIDE": "เพิ่มช่องที่ต้องการแทนที่การตั้งค่าการแจ้งเตือนตั้งต้น",
@@ -58,6 +59,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} ได้สูญเสียสิทธิ์เข้าถึงบางฟีเจอร์ของ Discord ชั่วคราวเนื่องจากละเมิดกฎของ Discord สำหรับเซิร์ฟเวอร์ โปรดดูข้อมูลเพิ่มเติมที่[ศูนย์ช่วยเหลือ]({helpdeskArticle})",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "เซิร์ฟเวอร์นี้ได้สูญเสียสิทธิ์เข้าถึงบางฟีเจอร์ของ Discord ชั่วคราวเนื่องจากละเมิดกฎของ Discord สำหรับเซิร์ฟเวอร์ โปรดดูข้อมูลเพิ่มเติมที่[ศูนย์ช่วยเหลือ]({helpdeskArticle})",
   "GUILD_PARTNERED": "Discord พาร์ทเนอร์",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "DM สแปม",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "สแปมการกล่าวถึง",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "ช่องสแปม",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "การเปลี่ยนการตั้งค่าเซิร์ฟเวอร์และช่อง",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "ยังไม่มีอะไรนอกจากสมาชิกที่น่าสงสัย",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "พฤติกรรมใดอธิบายได้ดีที่สุดว่าการบุกรุกครั้งนี้กำลังรบกวนเซิร์ฟเวอร์ของคุณอย่างไร [เรียนรู้เพิ่มเติมเกี่ยวกับการบุกรุก](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "รายงานการบุกรุก",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 ชั่วโมง",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 ชั่วโมง",

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Modal, openModal, type ModalProps, type ModalRenderProps, type OpenModalOptions } from 'discord-mana';
 import type { ModalOpener, OpenArgs } from './types';
 
@@ -15,7 +16,7 @@ export const defineAlert = <Props extends object = object>(
   defaultOptions?: OpenModalOptions,
 ): ModalOpener<Props> => ({
   open: async (...[props, options]: OpenArgs<Props>) => {
-    const { buttonText = 'Okay', onConfirm, ...content } = getContent((props ?? {}) as Props);
+    const { buttonText = intl.string(t.OKAY), onConfirm, ...content } = getContent((props ?? {}) as Props);
 
     return openModal(
       ({ transitionState, onClose }) => (

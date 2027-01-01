@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Rapport de raid soumis",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Partage des informations concernant les jeux et applications connectés que j'utilise, y compris la date et la façon dont je les utilise.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Partager mon activité",
   "ADD_CHANNEL_TO_OVERRIDE": "Ajoute un salon pour constituer une dérogation de ses paramètres de notifications par défaut",
@@ -58,6 +59,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} a temporairement perdu l'accès à certaines fonctionnalités de Discord après avoir enfreint les règles de Discord pour les serveurs. Consulte le [centre d'aide]({helpdeskArticle}) pour plus d'informations.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Ce serveur a temporairement perdu l'accès à certaines fonctionnalités de Discord après avoir enfreint les règles de Discord pour les serveurs. Merci de consulter le [centre d'aide]({helpdeskArticle}) pour plus d'informations.",
   "GUILD_PARTNERED": "Partenaire de Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spam de MP",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spam de mentions",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spam de salons",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Modification des paramètres du serveur et du salon",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Rien pour l'instant, mais de nouveaux membres suspects",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Comment résumerais-tu la façon dont ce raid perturbe ton serveur ? [En savoir plus sur les raids](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Signaler un raid",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 heures",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 heure",

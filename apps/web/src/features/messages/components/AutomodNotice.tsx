@@ -7,7 +7,7 @@ import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './AutomodNotice.module.css';
 
-const HELP = helpArticle('4421269296535');
+const HELP_ARTICLE = '4421269296535';
 
 const getDefaultReason = (isEdit: boolean, isInThread: boolean) => {
   if (isEdit) {
@@ -48,7 +48,7 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
         {intl.format(t.ONLY_YOU_CAN_SEE_AND_DELETE_THESE, { count: 1, countMessages: 1, handleDelete: dismiss })}
 
         <Text tag="span" variant="body-xs/normal" color="interactive-text-default" className={styles.help}>
-          {intl.format(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_LEARN_MORE, { helpUrl: HELP })}
+          {intl.format(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_LEARN_MORE, { helpUrl: helpArticle(HELP_ARTICLE) })}
         </Text>
       </div>
     </>

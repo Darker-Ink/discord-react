@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Raidről szóló jelentés beküldve",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Megosztom az általam használt játékokból és hozzákapcsolt alkalmazásokból származó tevékenységadatokat, többek között azt, hogy mikor és hogyan használom ezeket.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "A tevékenységem megosztása",
   "ADD_CHANNEL_TO_OVERRIDE": "Adj hozzá csatornát, hogy felülbíráld az alapértelmezett értesítési beállításokat",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "A(z) {guildName} ideiglenesen elvesztette a hozzáférését néhány Discord-funkcióhoz, mert megszegte a Discord szerverekre vonatkozó szabályait. További információkat a [Súgóközpontban]({helpdeskArticle}) találsz.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Ez a szerver ideiglenesen elvesztette a hozzáférését néhány Discord-funkcióhoz, mert megszegte a Discord szerverekre vonatkozó szabályait. További információkat a [Súgóközpontban]({helpdeskArticle}) találsz.",
   "GUILD_PARTNERED": "Discord partner",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Közvetlen üzenetek spammelése",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Említések spammelése",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Csatornák spammelése",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Szerver- és csatorna-beállítások megváltoztatása",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Még sehogy, de vannak gyanús új tagok",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Melyik viselkedés írja le legjobban, hogy ez a raid jelenleg hogyan zavarja meg a szerveredet? [Tudj meg többet a raidekről](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Jelents egy raidet",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 óra",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 óra",

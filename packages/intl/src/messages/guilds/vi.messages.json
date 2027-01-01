@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Đã gửi báo cáo tấn công",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Chia sẻ thông tin hoạt động từ các trò chơi và ứng dụng được kết nối mà tôi sử dụng, bao gồm thông tin về thời điểm và cách tôi tham gia.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Chia sẻ hoạt động của tôi",
   "ADD_CHANNEL_TO_OVERRIDE": "Thêm kênh để ghi đè cài đặt thông báo mặc định",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} đã tạm thời bị mất quyền truy cập vào một số tính năng Discord vì đã vi phạm quy tắc máy chủ của Discord. Vui lòng ghé thăm [Trung Tâm Trợ Giúp]({helpdeskArticle}) để biết thêm thông tin.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Máy chủ này đã tạm thời bị mất quyền truy cập vào một số tính năng Discord vì đã vi phạm quy tắc máy chủ của Discord. Vui lòng ghé thăm [Trung Tâm Trợ Giúp]({helpdeskArticle}) để biết thêm thông tin.",
   "GUILD_PARTNERED": "Đối tác Discord",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Đang spam các DM",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Đang spam các đề cập",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Đang spam các kênh",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Đang thay đổi cài đặt máy chủ và kênh",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Hiện vẫn chưa có hành động gì, nhưng có các thành viên mới đáng ngờ",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Hành vi nào mô tả chính xác nhất cách Hệ thống đĩa dự phòng Raid này đang can thiệp vào máy chủ của bạn? [Tìm hiểu thêm về các Hệ thống đĩa dự phòng Raid](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Báo cáo sự kiện tấn công",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 giờ",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 giờ",

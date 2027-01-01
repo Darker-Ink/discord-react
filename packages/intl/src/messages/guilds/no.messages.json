@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Raid-rapport sendt inn",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Del aktivitetsinformasjon fra spill og tilkoblede apper jeg bruker, deriblant når og hvordan jeg engasjerer meg.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Del aktiviteten min",
   "ADD_CHANNEL_TO_OVERRIDE": "Legg til en kanal for å overstyre standardinnstillinger for varsel",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} har midlertidig mistet tilgangen til noen av Discords funksjoner fordi det brøt Discords serverregler. Besøk [brukerstøttesenteret]({helpdeskArticle}) for mer informasjon.",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Denne serveren har midlertidig mistet tilgangen til noen av Discords funksjoner fordi den brøt Discords serverregler. Besøk [brukerstøttesenteret]({helpdeskArticle}) for mer informasjon.",
   "GUILD_PARTNERED": "Discord-partner",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spammer DM-er",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spammer omtaler",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spammer kanaler",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Endrer server- og kanalinnstillinger",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Ingenting foreløpig, men nye mistenkelige medlemmer",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Hva slags adferd beskriver best hvordan dette raidet forstyrrer serveren din nå? [Mer info om raid](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Rapporter et raid",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 timer",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 time",

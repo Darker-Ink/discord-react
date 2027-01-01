@@ -77,6 +77,9 @@ export const noHardcodedText = {
       'JSXElement > JSXExpressionContainer': check,
       'JSXFragment > JSXExpressionContainer': check,
 
+      AssignmentPattern: ({ left, right }) =>
+        /^(text|label|title|subtitle)$|(Text|Label|Title)$/.test(getName(left) ?? '') && check(right),
+
       Property: ({ key, value, computed }) => !computed && SHOWN.has(getName(key)) && check(value),
     };
   },

@@ -1,4 +1,5 @@
 {
+  "A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED": "Wysłano zgłoszenie ataku",
   "ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE": "Udostępniaj informacje o mojej aktywności z gier i połączonych aplikacji. Obejmuje to informacje o tym, kiedy i jak z nich korzystam.",
   "ACTIVITY_SHARING_SHARE_MY_ACTIVITY": "Udostępniaj moją aktywność",
   "ADD_CHANNEL_TO_OVERRIDE": "Dodaj kanał, aby nadpisać jego domyślne ustawienia powiadomień",
@@ -59,6 +60,12 @@
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} chwilowo traci dostęp do niektórych funkcji Discorda z powodu złamania zasad Discorda dotyczących serwerów. Więcej informacji można znaleźć w [Centrum pomocy]({helpdeskArticle}).",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "Ten serwer chwilowo traci dostęp do niektórych funkcji Discorda z powodu złamania zasad Discorda dotyczących serwerów. Więcej informacji można znaleźć w [Centrum pomocy]({helpdeskArticle}).",
   "GUILD_PARTNERED": "Partner Discorda",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_DM_SPAM": "Spamowanie w PW",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MENTION_SPAM": "Spamowanie we wzmiankach",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_MESSAGE_SPAM": "Spamowanie na kanałach",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SETTINGS_SPAM": "Zmienianie ustawień serwera i kanału",
+  "GUILD_REPORT_RAID_MODAL_CHOICE_SUSPICIOUS_USERS": "Na razie nic, ale nowi członkowie są podejrzani",
+  "GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE": "Które zachowanie najlepiej opisuje sposób, w jaki ten atak zakłóca działanie Twojego serwera? [Dowiedz się więcej na temat ataków](onClick)",
   "GUILD_REPORT_RAID_MODAL_TITLE": "Zgłoś atak",
   "GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS": "12 godzin",
   "GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR": "1 godzina",
