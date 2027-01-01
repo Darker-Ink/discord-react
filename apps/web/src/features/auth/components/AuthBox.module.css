@@ -19,17 +19,6 @@
   display: none;
 }
 
-.notice {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.unpadded .notice {
-  margin-top: 0;
-  padding: 16px 32px;
-}
-
 /* Only one column is left. */
 @media (max-width: 830px) {
   .wide {

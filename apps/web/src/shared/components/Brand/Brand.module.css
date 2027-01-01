@@ -2,7 +2,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #f4f5f2;
+  color: #fff;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
 }
 
 .name {
@@ -12,12 +17,11 @@
   letter-spacing: -0.03em;
 }
 
-/* Like a marker on paper. */
 .label {
-  padding: 4px 7px;
-  border-radius: 3px;
-  background: #ffd83d;
-  color: #14171c;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #23254a;
   font-weight: 700;
   font-size: 12px;
   line-height: 1;

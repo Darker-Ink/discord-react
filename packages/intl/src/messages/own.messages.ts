@@ -45,8 +45,14 @@ export default defineMessages({
 
   // What Inkcord is, see `features/unofficial`.
   UNOFFICIAL_CLIENT: 'Unofficial client',
-  UNOFFICIAL_LINE:
-    'Inkcord isn’t made by Discord. Discord can disable accounts that use unofficial clients. [See the code]({url})',
+  UNOFFICIAL_NOTICE_ACCEPT: 'I Understand',
+  UNOFFICIAL_NOTICE_AUDIENCE: "If you're not sure what that means for you, use Discord's own app instead.",
+  UNOFFICIAL_NOTICE_LEAVE: 'Open Discord',
+  UNOFFICIAL_NOTICE_RISK:
+    'Using it has a **real risk**: Discord doesn’t allow unofficial clients, and can disable your account for it.',
+  UNOFFICIAL_NOTICE_SOURCE:
+    'Inkcord isn’t made by Discord or connected to it. It’s [open source]({url}), so you can read what it does before you log in.',
+  UNOFFICIAL_NOTICE_TITLE: 'Inkcord is an unofficial client',
 
   // Our own settings.
   CLIENT_BILLING_NOTICE: 'To buy, change or cancel something, open this page on Discord.',

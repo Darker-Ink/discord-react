@@ -1,1 +1,1 @@
-export { UnofficialLine } from './components/UnofficialLine';
+export { useUnofficialNotice } from './hooks/useUnofficialNotice';

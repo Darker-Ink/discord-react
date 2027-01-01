@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import { ThemeProvider, ThemeTypes } from 'discord-mana';
 import type { ReactNode } from 'react';
-import { UnofficialLine } from '@/features/unofficial';
 import { Brand } from '@/shared/components/Brand';
 import styles from './AuthBox.module.css';
 
@@ -22,7 +21,6 @@ export const AuthBox = ({ isWide, withoutPadding, children }: AuthBoxProps) => (
       <section className={clsx(themeClassName, styles.box, isWide && styles.wide, withoutPadding && styles.unpadded)}>
         <Brand className={styles.brand} />
         {children}
-        <UnofficialLine className={styles.notice} />
       </section>
     )}
   </ThemeProvider>
