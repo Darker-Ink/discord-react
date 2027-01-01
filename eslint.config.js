@@ -3,7 +3,11 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { noHardcodedText } from './eslint/noHardcodedText.js';
 import { spacing } from './eslint/spacing.js';
+
+/** Folders that only have translated text. The rest is being moved over, and this becomes all of `apps/web`. */
+const TRANSLATED = ['features/pins/**'];
 
 const CLIMBING_IMPORTS = {
   group: ['../*'],
@@ -25,6 +29,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/release/**',
       '.cache/**',
+      'packages/intl/src/generated/**',
       'packages/mana/slate/src/slate-react/**',
       'packages/mana/components/src/focus-layers/**',
     ],
@@ -52,8 +57,26 @@ export default tseslint.config(
   {
     // discord-mana keeps the spacing and imports it came with.
     ...spacing,
-    files: ['*.js', 'eslint/**/*.js', 'apps/**/*.{ts,tsx,mjs}', 'packages/{core,settings,plugin-api}/**/*.ts'],
+    files: [
+      '*.js',
+      'eslint/**/*.js',
+      'apps/**/*.{ts,tsx,mjs}',
+      'packages/{core,intl,settings,plugin-api}/**/*.{ts,tsx}',
+    ],
     rules: { ...spacing.rules, ...restrictImports(CLIMBING_IMPORTS) },
+  },
+
+  {
+    // Runs in Node, which doesn't know the aliases.
+    files: ['packages/intl/build/**/*.ts'],
+    rules: { 'no-restricted-imports': 'off' },
+  },
+
+  {
+    files: TRANSLATED.map((folder) => `apps/web/src/${folder}/*.{ts,tsx}`),
+    ignores: ['**/samples.ts', '**/samples.tsx'],
+    plugins: { text: { rules: { 'no-hardcoded-text': noHardcodedText } } },
+    rules: { 'text/no-hardcoded-text': 'error' },
   },
 
   {
@@ -67,7 +90,7 @@ export default tseslint.config(
   },
 
   {
-    files: ['apps/desktop/**/*.{ts,mjs}', 'apps/web/build/**/*.ts', 'apps/web/*.ts'],
+    files: ['apps/desktop/**/*.{ts,mjs}', 'apps/web/build/**/*.ts', 'packages/intl/build/**/*.ts', 'apps/web/*.ts'],
     languageOptions: { globals: globals.node },
   },
 );
