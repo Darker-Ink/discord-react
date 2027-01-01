@@ -45,19 +45,17 @@ export const NewPasswordForm = ({ password, onChange, onSubmit }: NewPasswordFor
         <AuthHeader title="Change Your Password" />
         {generalError && <InlineNotice type="critical" role="alert" message={generalError} />}
 
-        <div className={styles.field}>
-          <TextInput
-            label="New Password"
-            name="password"
-            type="password"
-            value={password}
-            error={passwordError}
-            autoComplete="new-password"
-            revealable
-            required
-            onChange={onChange}
-          />
-        </div>
+        <TextInput
+          label="New Password"
+          name="password"
+          type="password"
+          value={password}
+          error={passwordError}
+          autoComplete="new-password"
+          revealable
+          required
+          onChange={onChange}
+        />
 
         <ButtonGroup direction="vertical" fullWidth>
           <Button text="Change Password" type="submit" loading={form.isPending} />
