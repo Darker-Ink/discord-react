@@ -19,6 +19,7 @@
   "ERROR_OCCURRED_TRY_AGAIN": "เกิดข้อผิดพลาดขึ้น โปรดลองอีกครั้ง",
   "GENERIC_ERROR_TITLE": "ไม่นะ! เกิดข้อผิดพลาดขึ้น",
   "GOT_IT": "รับทราบ",
+  "GROUP_DM_ALONE": "กลุ่มของ {name}",
   "JOIN": "เข้าร่วม",
   "LEARN_MORE": "เรียนรู้เพิ่มเติม",
   "LEAVE": "ออก",

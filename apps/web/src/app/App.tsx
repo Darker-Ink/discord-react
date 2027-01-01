@@ -21,24 +21,16 @@ import {
   SETTINGS_PATH,
   VERIFY_EMAIL_PATH,
 } from '@/shared/lib/routes';
+import { useBadge } from './badge/useBadge';
 import { MainLayout } from './layout/MainLayout';
 import { Providers } from './Providers';
 import { ChannelScreen } from './screens/ChannelScreen';
 import { LoadingScreen } from './screens/LoadingScreen';
 
-const Screens = () => {
-  const isLoggedIn = useClientStore('session', ({ token }) => token !== null);
+const LoggedInScreens = () => {
   const isReady = useClientStore('session', (session) => session.isReady);
 
-  if (!isLoggedIn) {
-    return (
-      <Switch>
-        <Route path={LOGIN_PATH} component={LoginScreen} />
-        <Route path={REGISTER_PATH} component={RegisterScreen} />
-        <Redirect to={LOGIN_PATH} replace />
-      </Switch>
-    );
-  }
+  useBadge();
 
   return (
     <>
@@ -58,6 +50,20 @@ const Screens = () => {
 
       <LoadingScreen />
     </>
+  );
+};
+
+const Screens = () => {
+  const isLoggedIn = useClientStore('session', ({ token }) => token !== null);
+
+  return isLoggedIn ? (
+    <LoggedInScreens />
+  ) : (
+    <Switch>
+      <Route path={LOGIN_PATH} component={LoginScreen} />
+      <Route path={REGISTER_PATH} component={RegisterScreen} />
+      <Redirect to={LOGIN_PATH} replace />
+    </Switch>
   );
 };
 

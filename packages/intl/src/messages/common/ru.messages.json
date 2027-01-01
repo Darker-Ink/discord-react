@@ -19,6 +19,7 @@
   "ERROR_OCCURRED_TRY_AGAIN": "Возникла ошибка. Попробуйте ещё раз.",
   "GENERIC_ERROR_TITLE": "О нет! Что-то пошло не так.",
   "GOT_IT": "Ясно",
+  "GROUP_DM_ALONE": "Группа {name}",
   "JOIN": "Вступить",
   "LEARN_MORE": "Узнать больше",
   "LEAVE": "Покинуть",

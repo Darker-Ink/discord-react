@@ -18,6 +18,7 @@
   "ERROR_OCCURRED_TRY_AGAIN": "Se ha producido un error, vuelve a intentarlo.",
   "GENERIC_ERROR_TITLE": "¡Ay, no! Algo ha fallado.",
   "GOT_IT": "Entendido",
+  "GROUP_DM_ALONE": "Grupo de {name}",
   "JOIN": "Unirse",
   "LEARN_MORE": "Más información",
   "LEAVE": "Abandonar",

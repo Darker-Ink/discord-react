@@ -19,6 +19,7 @@
   "ERROR_OCCURRED_TRY_AGAIN": "Une erreur s'est produite, merci d'essayer à nouveau.",
   "GENERIC_ERROR_TITLE": "Oh non ! Une erreur s'est produite.",
   "GOT_IT": "Compris",
+  "GROUP_DM_ALONE": "Groupe de {name}",
   "JOIN": "Rejoindre",
   "LEARN_MORE": "En savoir plus",
   "LEAVE": "Quitter",

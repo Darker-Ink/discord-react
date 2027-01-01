@@ -19,6 +19,7 @@
   "ERROR_OCCURRED_TRY_AGAIN": "Ein Fehler ist aufgetreten. Bitte versuch es noch einmal.",
   "GENERIC_ERROR_TITLE": "Oh nein! Etwas ist schiefgegangen.",
   "GOT_IT": "Alles klar",
+  "GROUP_DM_ALONE": "Gruppe von {name}",
   "JOIN": "Beitreten",
   "LEARN_MORE": "Mehr erfahren",
   "LEAVE": "Verlassen",

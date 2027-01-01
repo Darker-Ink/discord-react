@@ -19,6 +19,7 @@
   "ERROR_OCCURRED_TRY_AGAIN": "Възникна грешка. Моля, опитай пак.",
   "GENERIC_ERROR_TITLE": "О, не! Нещо се обърка.",
   "GOT_IT": "Разбрах",
+  "GROUP_DM_ALONE": "Групата на {name}",
   "JOIN": "Присъединяване",
   "LEARN_MORE": "Научи повече",
   "LEAVE": "Напусни",

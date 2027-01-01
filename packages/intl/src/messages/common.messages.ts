@@ -23,6 +23,7 @@ export default defineMessages({
   ERROR_OCCURRED_TRY_AGAIN: 'An error occurred, please try again.',
   GENERIC_ERROR_TITLE: 'Oh no! Something went wrong.',
   GOT_IT: 'Got It',
+  GROUP_DM_ALONE: "{name}'s Group",
   JOIN: 'Join',
   LEARN_MORE: 'Learn More',
   LEAVE: 'Leave',
