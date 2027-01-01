@@ -3,6 +3,7 @@ import { Routes } from '@core/constants';
 import { chunk } from '@core/lib';
 import type { User } from '@core/types';
 import type { ActionContext } from './context';
+import { createBatch } from './createBatch';
 
 export type Application = APIApplication & {
   /** The app of the company that it belongs to. */
@@ -105,6 +106,10 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
 
   dispatcher.subscribe('READY', () => requestedIds.clear());
 
+  const loadKnown = createBatch(MAX_APPLICATIONS, async (applicationIds) => {
+    dispatcher.dispatch('WIDGET_APPLICATIONS_LOADED', { applications: await getMany(applicationIds).catch(() => []) });
+  });
+
   return {
     get: (applicationId: string, { withGuild = false } = {}) => {
       return rest.get<APIApplication>(Routes.applications.public(applicationId), { query: { with_guild: withGuild } });
@@ -112,15 +117,16 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
 
     getMany,
 
-    /** Puts the names and icons of apps in `widgetConfigs.applications`, unless they're there already. */
+    /**
+     * Puts the names and icons of apps in `widgetConfigs.applications`, unless they're there already. Every row of a list can
+     * call it: what's asked for at the same time is one request.
+     */
     ensure: async (applicationIds: string[]) => {
       const known = stores.widgetConfigs.getState().applications;
       const unknown = [...new Set(applicationIds)].filter((id) => !known[id] && !requestedIds.has(id));
 
-      if (unknown.length > 0) {
-        unknown.forEach((id) => requestedIds.add(id));
-        dispatcher.dispatch('WIDGET_APPLICATIONS_LOADED', { applications: await getMany(unknown).catch(() => []) });
-      }
+      unknown.forEach((id) => requestedIds.add(id));
+      await Promise.all(unknown.map(loadKnown));
     },
 
     /** The teams of developers that the user is in. */

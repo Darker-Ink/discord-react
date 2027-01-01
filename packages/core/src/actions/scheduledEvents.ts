@@ -144,6 +144,11 @@ export const createScheduledEventActions = (
     }
   };
 
+  /** Events, and single ones of a series, whose counts are here or on their way. The gateway keeps them up to date. */
+  const countedKeys = new Set<string>();
+
+  dispatcher.subscribe('READY', () => countedKeys.clear());
+
   return {
     /** Gets a server's events again. The gateway keeps them up to date, so there's rarely a need for it. */
     loadAll: async (guildId: string) => {
@@ -166,21 +171,39 @@ export const createScheduledEventActions = (
       });
     },
 
-    /** Gets how many people are interested. Discord sends changes, but never the number. */
+    /** Gets how many people are interested. Discord sends changes, but never the number. Known ones are skipped. */
     loadCounts: async ({ id: eventId, guild_id: guildId }: EventReference, occurrenceIds: string[] = []) => {
-      const idGroups = occurrenceIds.length > 0 ? chunk(occurrenceIds, MAX_COUNTED_OCCURRENCES) : [[]];
+      const getKey = (occurrenceId: string) => getEventUsersKey(eventId, occurrenceId);
+      const unknownIds = occurrenceIds.filter((id) => !countedKeys.has(getKey(id)));
+
+      // Every answer has the count of the whole series too.
+      if (unknownIds.length === 0 && countedKeys.has(eventId)) {
+        return;
+      }
+
+      const idGroups = unknownIds.length > 0 ? chunk(unknownIds, MAX_COUNTED_OCCURRENCES) : [[]];
 
       await Promise.all(
         idGroups.map(async (ids) => {
-          const counts = await rest.get<CountsResponse>(Routes.guilds.eventUserCounts(guildId, eventId), {
-            query: { guild_scheduled_event_exception_ids: ids },
-          });
+          const keys = [eventId, ...ids.map(getKey)];
 
-          dispatcher.dispatch('EVENT_COUNTS_LOADED', {
-            eventId,
-            count: counts.guild_scheduled_event_count,
-            occurrenceCounts: counts.guild_scheduled_event_exception_counts ?? {},
-          });
+          keys.forEach((key) => countedKeys.add(key));
+
+          try {
+            const counts = await rest.get<CountsResponse>(Routes.guilds.eventUserCounts(guildId, eventId), {
+              query: { guild_scheduled_event_exception_ids: ids },
+            });
+
+            dispatcher.dispatch('EVENT_COUNTS_LOADED', {
+              eventId,
+              count: counts.guild_scheduled_event_count,
+              occurrenceCounts: counts.guild_scheduled_event_exception_counts ?? {},
+            });
+          } catch (error) {
+            keys.forEach((key) => countedKeys.delete(key));
+
+            throw error;
+          }
         }),
       );
     },
