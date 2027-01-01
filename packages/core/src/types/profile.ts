@@ -22,6 +22,9 @@ export interface ProfileBadge {
   description: string;
   icon: string;
   link?: string;
+
+  /** Isn't from Discord: takes the place of `icon`, for badges that aren't saved on the profile yet. */
+  iconUrl?: string;
 }
 
 /** What opening someone's profile loads. Only what this client uses itself is typed. */

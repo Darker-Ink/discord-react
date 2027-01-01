@@ -49,6 +49,7 @@ import { createProfileWidgetsStore } from './profileWidgets';
 import { createWidgetConfigsStore } from './widgetConfigs';
 import { createRecentActivityStore } from './recentActivity';
 import { createWishlistsStore } from './wishlists';
+import { createBadgesStore } from './badges';
 import { createProfilesStore } from './profiles';
 import { createPinsStore } from './pins';
 import { createReactorsStore } from './reactors';
@@ -95,6 +96,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     widgetConfigs: createWidgetConfigsStore(dispatcher),
     applicationIdentities: createApplicationIdentitiesStore(dispatcher),
     wishlists: createWishlistsStore(dispatcher),
+    badges: createBadgesStore(dispatcher),
     recentActivity: createRecentActivityStore(dispatcher),
     notes: createNotesStore(dispatcher),
     account: createAccountStore(dispatcher),

@@ -1,8 +1,11 @@
+import type { BadgeId } from '@core/constants';
 import type { Loadable } from '@core/lib';
 import type { SuggestedGames } from '@core/stores';
 import type {
   ApplicationIdentity,
   ApplicationWidgetConfig,
+  Badge,
+  BadgeDraft,
   Profile,
   ProfileMetadata,
   ProfileWidget,
@@ -42,6 +45,12 @@ export interface ProfileClientEvents {
 
   /** Apps that have a widget, for their names and icons. */
   WIDGET_APPLICATIONS_LOADED: { applications: APIApplication[] };
+
+  BADGES_CHANGE: { userId: string; badges: Loadable<Badge[]> };
+  BADGE_LOADED: { userId: string; badge: Badge };
+  BADGE_SEEN: { userId: string; badgeId: BadgeId };
+  BADGE_DRAFT_CHANGE: { draft: BadgeDraft | null };
+  BADGE_SAVING_CHANGE: { isSaving: boolean };
 
   WISHLIST_CHANGE: { wishlistId: string; wishlist: Loadable<Wishlist> };
   RECENT_ACTIVITY_CHANGE: { userId: string; entries: Loadable<RecentActivityEntry[]> };

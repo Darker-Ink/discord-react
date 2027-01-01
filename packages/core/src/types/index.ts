@@ -32,3 +32,4 @@ export * from './session';
 export * from './user';
 export * from './voice';
 export * from './wishlist';
+export * from './badge';

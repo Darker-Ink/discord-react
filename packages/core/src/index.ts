@@ -1,6 +1,7 @@
 export * from './account';
 export * from './accounts';
 export * from './actions';
+export * from './badges';
 export * from './clientProperties';
 export * from './commands';
 export * from './createClient';

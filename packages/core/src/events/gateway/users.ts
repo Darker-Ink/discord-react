@@ -1,3 +1,4 @@
+import type { BadgeId } from '@core/constants';
 import type { RawPresence } from '@core/gateway/normalize';
 import type {
   ApplicationIdentity,
@@ -24,6 +25,9 @@ export interface UserEvents {
   USER_APPLICATION_IDENTITY_UPDATE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
 
   USER_APPLICATION_IDENTITY_REMOVE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
+
+  /** The user got a badge or a level of one, or came closer to it. */
+  USER_BADGE_STATE_UPDATE: { badge_id: BadgeId };
 
   /** Someone got something from their wishlist. */
   WISHLIST_ITEM_PURCHASED: { recipient_id: string; sku_id: string };

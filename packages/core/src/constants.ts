@@ -215,6 +215,8 @@ export const Routes = {
     dataRequests: '/users/@me/harvest',
 
     widgets: '/users/@me/widgets',
+    badgeSettings: '/users/@me/badges/settings',
+    ackBadge: (badgeId: number) => route`/users/@me/badges/${String(badgeId)}/acknowledge`,
     suggestedGames: '/users/@me/widgets/suggested-games',
 
     /** What the user has seen of someone else's profile. */
@@ -280,6 +282,9 @@ export const Routes = {
   users: {
     root: (userId: string) => route`/users/${userId}`,
     profile: (userId: string) => route`/users/${userId}/profile`,
+
+    badges: (userId: string) => route`/users/${userId}/badges`,
+    badge: (userId: string, badgeId: number) => route`/users/${userId}/badges/${String(badgeId)}`,
 
     /** Their accounts in apps and games. */
     applicationIdentities: (userId: string) => route`/users/${userId}/application-identities`,
@@ -1270,6 +1275,35 @@ export const NitroType = {
 } as const;
 
 // Profiles
+
+/** Discord's own badges. Each one stands for all of its levels. */
+export const BadgeId = {
+  Nitro: 1,
+  Partner: 2,
+  CertifiedModerator: 3,
+  HypeSquad: 4,
+  HypeSquadBravery: 5,
+  HypeSquadBrilliance: 6,
+  HypeSquadBalance: 7,
+  BugHunter: 8,
+  BugHunterGold: 9,
+  VerifiedDeveloper: 10,
+  EarlySupporter: 11,
+  ServerBooster: 12,
+  LegacyUsername: 13,
+  QuestCompleted: 14,
+  AprilFools2026: 15,
+  Orbs: 16,
+  Gifting: 17,
+  AccountAge: 18,
+  Streaming: 19,
+  GameTime: 20,
+  GameVariety: 21,
+  Staff: 22,
+  OrbVoid: 23,
+} as const;
+
+export type BadgeId = (typeof BadgeId)[keyof typeof BadgeId];
 
 /** The cards on the board of a profile. */
 export const ProfileWidgetType = {

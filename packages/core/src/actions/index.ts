@@ -60,6 +60,7 @@ import { createUploadActions, createUploader } from './uploads';
 import { createUserActions } from './users';
 import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
+import { createBadgeActions } from './badges';
 import { createWishlistActions } from './wishlists';
 import { watchMutes } from './watchMutes';
 import { watchNotifications } from './watchNotifications';
@@ -192,6 +193,7 @@ export const createActions = (context: ActionContext) => {
     users,
     views: createViewActions(context),
     voice: createVoiceActions(context),
+    badges: createBadgeActions(context, users),
     wishlists: createWishlistActions(context, users),
   };
 };
