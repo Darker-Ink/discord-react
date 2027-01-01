@@ -17,9 +17,13 @@
   padding: 16px;
 }
 
+.section:not(:last-child) {
+  margin-bottom: 1px;
+}
+
 .section:not(:last-child)::after {
   position: absolute;
-  inset: auto 16px 0;
+  inset: auto 16px -1px;
   height: 1px;
   content: '';
   background-color: var(--border-subtle);

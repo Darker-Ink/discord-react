@@ -28,6 +28,12 @@
   background-color: var(--background-surface-highest);
 }
 
+.selected {
+  background:
+    linear-gradient(var(--background-mod-subtle), var(--background-mod-subtle)),
+    var(--background-mod-subtle);
+}
+
 .text {
   flex: 1;
 }
