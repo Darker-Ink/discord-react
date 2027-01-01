@@ -10,6 +10,8 @@ export interface IncidentActions {
   hours?: number;
 }
 
+export type RaidOutcome = 'LEGITIMATE_ACTIVITY' | 'DM_SPAM' | 'JOIN_RAID' | 'OTHER';
+
 const DEFAULT_HOURS = 2;
 
 /** What moderators can do against raids. The server's `incidents_data` changes with a `GUILD_UPDATE`. */
@@ -26,4 +28,15 @@ export const createIncidentActions = ({ rest }: ActionContext) => ({
       },
     });
   },
+
+  /** Puts an alert for the other moderators in the server's safety channel. */
+  reportRaid: (guildId: string) => rest.post(Routes.autoMod.reportRaid(guildId)),
+
+  /** Ends the alert about a raid, and says what it was. */
+  resolveRaid: (guildId: string, messageId: string, outcome: RaidOutcome) => {
+    return rest.post(Routes.autoMod.falseAlarm(guildId), { body: { alert_message_id: messageId, reason: outcome } });
+  },
+
+  /** Lets people mention each other again, after AutoMod stopped it because there were too many. */
+  endMentionRaid: (guildId: string) => rest.post(Routes.autoMod.clearMentionRaid(guildId)),
 });

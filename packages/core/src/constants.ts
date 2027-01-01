@@ -509,7 +509,7 @@ export const Routes = {
 
     kickBulk: (guildId: string) => route`/guilds/${guildId}/bulk/kick`,
     timeOutBulk: (guildId: string) => route`/guilds/${guildId}/bulk/timeout`,
-    addRoleBulk: (guildId: string) => route`/guilds/${guildId}/bulk/role`,
+    editRolesBulk: (guildId: string) => route`/guilds/${guildId}/bulk/role`,
     prune: (guildId: string) => route`/guilds/${guildId}/prune`,
 
     /** Requests to join a server that has to approve its members. */

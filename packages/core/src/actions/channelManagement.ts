@@ -1,0 +1,90 @@
+import type {
+  APIGuildForumTag,
+  APIOverwrite,
+  RESTPatchAPIChannelJSONBody,
+  RESTPostAPIGuildChannelJSONBody,
+} from 'discord-api-types/v10';
+import { Routes } from '@core/constants';
+import type { RawChannel } from '@core/gateway/normalize';
+import type { Channel } from '@core/types';
+import type { ActionContext } from './context';
+
+export type NewForumTag = Omit<APIGuildForumTag, 'id'>;
+
+/** Channels that stay as they are can be left out. */
+export interface ChannelMove {
+  id: string;
+  position?: number;
+  parent_id?: string | null;
+
+  /** Takes over the permissions of the new category. */
+  lock_permissions?: boolean;
+}
+
+/** Discord wants only one of them. */
+const toTagBody = ({ emoji_id: emojiId, emoji_name: emojiName, ...tag }: NewForumTag) => ({
+  ...tag,
+  emoji_id: emojiId,
+  emoji_name: emojiId ? undefined : emojiName,
+});
+
+/** Making channels in servers and changing them. The gateway tells about the changes. */
+export const createChannelManagementActions = ({ rest, dispatcher }: ActionContext) => ({
+  /** For ones the client doesn't have, like old threads. */
+  fetch: (channelId: string) => rest.get<Channel>(Routes.channels.root(channelId)),
+
+  create: async (guildId: string, channel: RESTPostAPIGuildChannelJSONBody) => {
+    const created = await rest.post<RawChannel>(Routes.guilds.channels(guildId), { body: channel });
+
+    // So that it can be opened right away.
+    dispatcher.dispatch('CHANNEL_CREATE', { ...created, guild_id: guildId });
+
+    return created;
+  },
+
+  /** Also for threads and group DMs. */
+  update: (channelId: string, changes: RESTPatchAPIChannelJSONBody, reason?: string) => {
+    return rest.patch<RawChannel>(Routes.channels.root(channelId), { body: changes, reason });
+  },
+
+  /** Also for threads. */
+  delete: (channelId: string) => rest.delete(Routes.channels.root(channelId)),
+
+  move: (guildId: string, moves: ChannelMove[]) => rest.patch(Routes.guilds.channels(guildId), { body: moves }),
+
+  /** `type` is 0 for a role and 1 for a member. */
+  setOverwrite: (channelId: string, { id, type, allow, deny }: APIOverwrite) => {
+    return rest.put(Routes.channels.overwrite(channelId, id), { body: { id, type, allow, deny } });
+  },
+
+  deleteOverwrite: (channelId: string, overwriteId: string) => {
+    return rest.delete(Routes.channels.overwrite(channelId, overwriteId));
+  },
+
+  /** The text under a voice channel. */
+  setVoiceStatus: (channelId: string, status: string) => {
+    return rest.put(Routes.channels.voiceStatus(channelId), { body: { status } });
+  },
+
+  /** Posts of the announcement channel show up in the other one. */
+  follow: (channelId: string, targetChannelId: string) => {
+    return rest.post(Routes.channels.followers(channelId), { body: { webhook_channel_id: targetChannelId } });
+  },
+
+  getFollowerStats: (channelId: string) => {
+    return rest.get<{ guilds_following: number } | undefined>(Routes.channels.followerStats(channelId));
+  },
+
+  createTag: (channelId: string, tag: NewForumTag) => {
+    return rest.post<RawChannel>(Routes.channels.tags(channelId), { body: toTagBody(tag) });
+  },
+
+  updateTag: (channelId: string, tagId: string, tag: NewForumTag) => {
+    return rest.put<RawChannel>(Routes.channels.tag(channelId, tagId), { body: toTagBody(tag) });
+  },
+
+  deleteTag: (channelId: string, tagId: string) => rest.delete(Routes.channels.tag(channelId, tagId)),
+
+  /** Ends the connection to a game's lobby. */
+  unlinkLobby: (channelId: string) => rest.delete(Routes.channels.linkedLobby(channelId)),
+});

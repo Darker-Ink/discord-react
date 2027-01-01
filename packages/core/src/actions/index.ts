@@ -1,64 +1,82 @@
 import { createAccountActions } from './account';
 import { createApplicationActions } from './applications';
+import { createAuditLogActions } from './auditLog';
 import { createAuthActions } from './auth';
-import { createConnectionActions } from './connections';
-import { createGifActions } from './gifs';
-import { createReportActions } from './reports';
+import { createAutoModActions } from './autoMod';
 import { createCallActions } from './calls';
+import { createChannelManagementActions } from './channelManagement';
+import { createCommunityActions } from './community';
+import { createConnectionActions } from './connections';
 import type { ActionContext } from './context';
-import { createGuildListActions } from './guildList';
+import { createDiscoveryActions } from './discovery';
 import { createDraftActions } from './drafts';
-import { createGuildSettingsActions } from './guildSettings';
-import { createIdleActions } from './idle';
 import { createExpressionActions } from './expressions';
+import { createGifActions } from './gifs';
+import { createGuildListActions } from './guildList';
+import { createGuildManagementActions } from './guildManagement';
+import { createGuildSettingsActions } from './guildSettings';
 import { createGuildTemplateActions } from './guildTemplates';
+import { createIdleActions } from './idle';
 import { createIncidentActions } from './incidents';
+import { createIntegrationActions } from './integrations';
+import { createInteractionActions } from './interactions';
 import { createInviteActions } from './invites';
 import { createJoiningActions } from './joining';
-import { createOnboardingActions } from './onboarding';
-import { createServerListActions } from './serverLists';
-import { createInteractionActions } from './interactions';
-import { createMemberSearchActions } from './memberSearch';
 import { createMemberActions } from './members';
+import { createMemberSearchActions } from './memberSearch';
 import { createMessageActions } from './messages';
-import { createReadStateActions } from './readStates';
+import { createModerationActions } from './moderation';
+import { createOnboardingActions } from './onboarding';
 import { createPrivateChannelActions } from './privateChannels';
+import { createReadStateActions } from './readStates';
 import { createRelationshipActions } from './relationships';
+import { createReportActions } from './reports';
+import { createRoleActions } from './roles';
+import { createServerListActions } from './serverLists';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
 import { createTypingActions } from './typing';
+import { createUploadActions, createUploader } from './uploads';
+import { createUserActions } from './users';
 import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
-import { createUserActions } from './users';
 import { watchMutes } from './watchMutes';
 import { watchOwnPresence } from './watchOwnPresence';
-import { createUploadActions, createUploader } from './uploads';
 import { watchSlowmode } from './watchSlowmode';
 
 export type * from './account';
 export type * from './applications';
-export type * from './connections';
-export type * from './gifs';
-export type * from './reports';
+export type * from './auditLog';
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
-export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
-export * from './loginIssues';
+export type * from './autoMod';
+export type * from './channelManagement';
+export type * from './community';
+export type * from './connections';
+export type { ClientStorage } from './context';
 export type { Load } from './createLoader';
+export type * from './discovery';
 export type { EmojiSource, NewEmoji, SoundDetails, SourceGuild, StickerDetails } from './expressions';
+export type * from './gifs';
+export type * from './guildManagement';
 export type { TemplateDetails } from './guildTemplates';
-export type { IncidentActions } from './incidents';
-export type { InviteOptions } from './invites';
+export type { IncidentActions, RaidOutcome } from './incidents';
+export type * from './integrations';
 export type { ComponentInteraction } from './interactions';
-export type { NewCustomStatus, SettableStatus } from './settings';
+export type { InviteOptions } from './invites';
+export * from './loginIssues';
+export type { ForwardOptions, ReactionOptions } from './messages';
+export type * from './moderation';
 export type { GroupChanges } from './privateChannels';
 export type { FriendRequestOptions, RelationshipOptions } from './relationships';
+export type * from './reports';
+export type * from './roles';
+export type { NewCustomStatus, SettableStatus } from './settings';
 export type { StageOptions } from './stages';
-export type { ForwardOptions, ReactionOptions } from './messages';
-export { UploadError } from './uploads';
 export type { ThreadSearch } from './threads';
+export { UploadError } from './uploads';
 export type { OutgoingVoiceEffect } from './voice';
 
 export const createActions = (context: ActionContext) => {
@@ -74,37 +92,44 @@ export const createActions = (context: ActionContext) => {
   return {
     account: createAccountActions(context),
     applications: createApplicationActions(context),
+    auditLog: createAuditLogActions(context),
     auth: createAuthActions(context),
+    autoMod: createAutoModActions(context),
+    calls: createCallActions(context),
+    channels: { ...createTypingActions(context), ...createChannelManagementActions(context) },
+    community: createCommunityActions(context),
+    connections: createConnectionActions(context),
+    discovery: createDiscoveryActions(context),
+    drafts: createDraftActions(context),
+    expressions: createExpressionActions(context),
+    gifs: createGifActions(context),
+    guildList: createGuildListActions(context, settings),
+    guilds: { ...createGuildSettingsActions(context), ...createGuildManagementActions(context) },
+    guildTemplates: createGuildTemplateActions(context),
+    idle: createIdleActions(context),
+    incidents: createIncidentActions(context),
+    integrations: createIntegrationActions(context),
+    interactions: createInteractionActions(context),
+    invites: createInviteActions(context),
+    joining: createJoiningActions(context),
     members: createMemberActions(context),
     memberSearch: createMemberSearchActions(context),
     messages: createMessageActions(context, uploader),
-    uploads: createUploadActions(context, uploader),
-    drafts: createDraftActions(context),
-    calls: createCallActions(context),
-    channels: createTypingActions(context),
-    connections: createConnectionActions(context),
-    gifs: createGifActions(context),
-    guildList: createGuildListActions(context, settings),
-    guilds: createGuildSettingsActions(context),
-    idle: createIdleActions(context),
-    interactions: createInteractionActions(context),
-    expressions: createExpressionActions(context),
-    guildTemplates: createGuildTemplateActions(context),
-    incidents: createIncidentActions(context),
-    invites: createInviteActions(context),
-    joining: createJoiningActions(context),
+    moderation: createModerationActions(context),
     onboarding: createOnboardingActions(context),
-    serverLists: createServerListActions(context),
-    reports: createReportActions(context),
-    readStates: createReadStateActions(context, threads.open),
     privateChannels: createPrivateChannelActions(context),
+    readStates: createReadStateActions(context, threads.open),
     relationships: createRelationshipActions(context),
+    reports: createReportActions(context),
+    roles: createRoleActions(context),
+    serverLists: createServerListActions(context),
     settings,
     stages: createStageActions(context),
     subscriptions: createSubscriptionActions(context),
     threads,
+    uploads: createUploadActions(context, uploader),
+    users: createUserActions(context),
     views: createViewActions(context),
     voice: createVoiceActions(context),
-    users: createUserActions(context),
   };
 };
