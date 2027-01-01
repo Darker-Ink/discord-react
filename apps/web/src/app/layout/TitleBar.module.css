@@ -3,9 +3,15 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   min-width: 0;
   padding-inline-end: var(--space-12);
+  -webkit-app-region: drag;
+}
+
+/* The window's buttons go up to the corner. */
+:global(:is(.platform-win, .platform-linux)) .bar {
+  padding-inline-end: 0;
 }
 
 /* In the middle of the window, whatever is next to it. */
@@ -22,8 +28,16 @@
   flex: none;
 }
 
-.buttons {
+.end {
   z-index: 1;
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  margin-inline-start: auto;
+  -webkit-app-region: no-drag;
+}
+
+.buttons {
   display: flex;
   gap: var(--space-12);
   align-items: center;

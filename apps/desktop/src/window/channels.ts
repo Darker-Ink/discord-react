@@ -1,5 +1,8 @@
 /** The messages between the page and the main process. */
 export const WINDOW_CHANNELS = {
+  minimize: 'window:minimize',
+  maximize: 'window:maximize',
+  close: 'window:close',
   focus: 'window:focus',
   flash: 'window:flash',
   setBadge: 'window:set-badge',

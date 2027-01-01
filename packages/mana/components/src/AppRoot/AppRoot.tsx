@@ -14,7 +14,7 @@ import { ModalLayerRoot } from '../ModalStack';
 import { RootElementContext } from '../RootElementContext';
 import { ThemeContextProvider } from '../Theme';
 import { AppToastContainer } from '../Toast';
-import { useRootClasses, type UIDensity } from './useRootClasses';
+import { useRootClasses, type Platform, type UIDensity } from './useRootClasses';
 
 // Keys that switch Discord into keyboard mode (focus rings on). Outside text fields only Tab does.
 const NAVIGATION_KEYS = new Set(['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'F6']);
@@ -97,12 +97,14 @@ const RootElement = ({
   clientTheme,
   saturation,
   density,
+  platform,
   children,
 }: {
   theme: Theme;
   clientTheme: ClientTheme | null;
   saturation: number;
   density: UIDensity;
+  platform: Platform;
   children: ReactNode;
 }) => {
   const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled } = useContext(AccessibilityPreferencesContext);
@@ -113,6 +115,7 @@ const RootElement = ({
     highContrastMode: highContrastModeEnabled,
     saturation,
     density,
+    platform,
     clientTheme,
   });
   const lang = typeof document !== 'undefined' ? document.documentElement.lang : '';
@@ -135,6 +138,7 @@ export interface AppRootProps {
   /** Color saturation, 0 to 1. */
   saturation?: number;
   density?: UIDensity;
+  platform?: Platform;
   /** On/off indicators in switches. */
   switchIconsEnabled?: boolean;
   /** Merged over the Mana context AppRoot provides (strings, locale, dynamic graphic components…). */
@@ -153,6 +157,7 @@ export const AppRoot = ({
   highContrastMode = false,
   saturation = 1,
   density = 'default',
+  platform = 'web',
   switchIconsEnabled = false,
   manaContext: manaContextOverrides,
   children,
@@ -180,7 +185,13 @@ export const AppRoot = ({
     >
       <ManaContextProvider value={manaContext}>
         <ThemeContextProvider theme={theme}>
-          <RootElement theme={theme} clientTheme={clientTheme} saturation={saturation} density={density}>
+          <RootElement
+            theme={theme}
+            clientTheme={clientTheme}
+            saturation={saturation}
+            density={density}
+            platform={platform}
+          >
             <FocusRingScope containerRef={bodyRef}>
               <MaskLibrary />
               <ModalLayerRoot>{children}</ModalLayerRoot>

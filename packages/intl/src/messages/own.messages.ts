@@ -4,6 +4,8 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translate: false };
 
 export default defineMessages({
+  TITLE_BAR_MAXIMIZE_WINDOW: 'Maximize',
+
   // Discord's own client has this only in English too.
   BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
   RESIZE_SIDEBAR: 'Resize Sidebar',

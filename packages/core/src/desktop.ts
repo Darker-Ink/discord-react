@@ -18,6 +18,13 @@ export interface DesktopBadge {
 }
 
 export interface DesktopWindow {
+  minimize: () => void;
+
+  /** Or back to how it was. */
+  maximize: () => void;
+
+  close: () => void;
+
   /** Brings it to the front. */
   focus: () => void;
 

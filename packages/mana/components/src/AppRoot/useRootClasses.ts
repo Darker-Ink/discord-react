@@ -4,6 +4,9 @@ import { getClientThemeClassName, getClientThemeVariables, type ClientTheme } fr
 
 export type UIDensity = 'compact' | 'default' | 'cozy';
 
+// A browser, or a desktop app that draws its own title bar.
+export type Platform = 'web' | 'win' | 'osx' | 'linux';
+
 export interface RootClassOptions {
   keyboardMode: boolean;
   mouseMode: boolean;
@@ -11,6 +14,7 @@ export interface RootClassOptions {
   highContrastMode?: boolean;
   saturation?: number;
   density?: UIDensity;
+  platform?: Platform;
   clientTheme?: ClientTheme | null;
 }
 
@@ -42,6 +46,7 @@ export const useRootClasses = (
     highContrastMode = false,
     saturation = 1,
     density = 'default',
+    platform = 'web',
     clientTheme = null,
   }: RootClassOptions,
 ) => {
@@ -62,7 +67,7 @@ export const useRootClasses = (
   const focused = useWindowFocused();
   const className = [
     themeClassName(theme),
-    'platform-web',
+    `platform-${platform}`,
     `density-${density}`,
     'font-size-16',
     'visual-refresh',

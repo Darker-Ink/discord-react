@@ -5,6 +5,7 @@ import { AppRoot, DisplayNameStylesContext, EmojiProvider, MediaContextProvider 
 import { ManaLanguage, useManaLanguage } from '@/features/language';
 import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
+import { PLATFORM } from './window/platform';
 
 interface ProvidersProps {
   children: ReactNode;
@@ -34,6 +35,7 @@ export const Providers = ({ children }: ProvidersProps) => {
               theme={theme}
               clientTheme={clientTheme}
               density={density}
+              platform={PLATFORM}
               saturation={saturation / 100}
               reducedMotion={reducedMotion}
               manaContext={manaLanguage}

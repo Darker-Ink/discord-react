@@ -28,6 +28,7 @@ import { MainLayout } from './layout/MainLayout';
 import { Providers } from './Providers';
 import { ChannelScreen } from './screens/ChannelScreen';
 import { LoadingScreen } from './screens/LoadingScreen';
+import { SystemBar } from './window/SystemBar';
 
 const LoggedInScreens = () => {
   const isReady = useClientStore('session', (session) => session.isReady);
@@ -92,5 +93,6 @@ export const App = () => (
 
     <ThemeEditor />
     <CaptchaHost />
+    {window.desktop && <SystemBar />}
   </Providers>
 );

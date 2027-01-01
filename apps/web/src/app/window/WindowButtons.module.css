@@ -1,0 +1,37 @@
+.buttons {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  color: var(--interactive-text-default);
+}
+
+.withDivider::before {
+  content: '';
+  height: calc(var(--custom-app-top-bar-height) - var(--space-12));
+  margin-inline: var(--space-4);
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--custom-app-top-bar-height);
+  height: var(--custom-app-top-bar-height);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--interactive-background-hover);
+  color: var(--interactive-text-hover);
+}
+
+.button:active {
+  background: var(--interactive-background-active);
+  color: var(--interactive-text-active);
+}
+
+.critical:is(:hover, :active) {
+  background: var(--control-critical-primary-background-default);
+  color: var(--control-critical-primary-icon-default);
+}

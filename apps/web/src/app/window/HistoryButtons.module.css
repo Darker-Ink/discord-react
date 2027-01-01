@@ -1,0 +1,41 @@
+/* Over the server list. */
+.buttons {
+  z-index: 1;
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: center;
+  width: max(var(--custom-guild-list-width), 56px);
+  -webkit-app-region: no-drag;
+}
+
+/* Next to the system's own buttons. */
+:global(.platform-osx) .buttons {
+  width: auto;
+  margin-inline-start: calc(var(--custom-guild-list-width) + 14px);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--custom-app-top-bar-item-radius, 6px);
+  color: var(--interactive-icon-default);
+}
+
+.button[aria-disabled='true'] {
+  opacity: 0.3;
+}
+
+.button:not([aria-disabled='true']):hover {
+  background: var(--interactive-background-hover);
+  color: var(--interactive-icon-hover);
+  cursor: pointer;
+}
+
+.button:not([aria-disabled='true']):active {
+  background: var(--interactive-background-active);
+  color: var(--interactive-icon-active);
+}

@@ -1,0 +1,16 @@
+.bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 999999;
+  display: flex;
+  justify-content: flex-end;
+  height: var(--custom-app-top-bar-height);
+  pointer-events: none;
+  -webkit-app-region: drag;
+}
+
+.bar > * {
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}

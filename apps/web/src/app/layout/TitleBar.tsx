@@ -2,6 +2,8 @@ import { intl, t } from '@discord-react/intl';
 import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useRoute } from 'wouter';
 import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
+import { HistoryButtons } from '@/app/window/HistoryButtons';
+import { WindowButtons } from '@/app/window/WindowButtons';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuild } from '@/shared/hooks/useEntities';
 import styles from './TitleBar.module.css';
@@ -48,7 +50,12 @@ export const TitleBar = () => {
         {!guildId && !hasNoTitle && <PrivateTitle isChannel={channelId !== null} />}
       </div>
 
-      <TitleBarButtons />
+      {window.desktop && <HistoryButtons />}
+
+      <div className={styles.end}>
+        <TitleBarButtons />
+        <WindowButtons hasDivider />
+      </div>
     </header>
   );
 };

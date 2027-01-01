@@ -8,10 +8,15 @@ export const createWindow = () => {
   const window = new BrowserWindow({
     width: 1280,
     height: 800,
-    minWidth: 940,
+    minWidth: 800,
     minHeight: 500,
     backgroundColor: '#121214',
     show: false,
+
+    // The page has its own title bar. Macs keep their buttons, which are on top of it.
+    ...(process.platform === 'darwin'
+      ? { titleBarStyle: 'hidden', trafficLightPosition: { x: 9, y: 9 } }
+      : { frame: false }),
 
     webPreferences: {
       preload: join(import.meta.dirname, 'preload.cjs'),

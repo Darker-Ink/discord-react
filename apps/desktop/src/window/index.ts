@@ -10,6 +10,19 @@ export { watchQuit } from './delayClose';
 
 /** What the page can do with its window. Call this once the app is ready. */
 export const serveWindow = () => {
+  listen(WINDOW_CHANNELS.minimize, ({ sender }) => BrowserWindow.fromWebContents(sender)?.minimize());
+  listen(WINDOW_CHANNELS.close, ({ sender }) => BrowserWindow.fromWebContents(sender)?.close());
+
+  listen(WINDOW_CHANNELS.maximize, ({ sender }) => {
+    const window = BrowserWindow.fromWebContents(sender);
+
+    if (window?.isMaximized()) {
+      window.unmaximize();
+    } else {
+      window?.maximize();
+    }
+  });
+
   listen(WINDOW_CHANNELS.focus, focusWindow);
 
   listen(WINDOW_CHANNELS.flash, ({ sender }) => {

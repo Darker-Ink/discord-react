@@ -1,6 +1,4 @@
 .layout {
-  --custom-app-top-bar-height: 32px;
-
   /* The panel over the bottom of the lists, which need to leave room for it. */
   --custom-app-panels-height: 58px;
 
@@ -11,6 +9,12 @@
   height: 100vh;
   overflow: hidden;
   background: var(--background-base-lowest);
+}
+
+/* Discord does this too, for the system's buttons. */
+:global(.platform-osx) .layout {
+  padding-top: 1px;
+  box-sizing: border-box;
 }
 
 .guilds {

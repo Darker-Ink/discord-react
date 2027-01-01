@@ -15,6 +15,9 @@ const bridge: DesktopBridge = {
   },
 
   window: {
+    minimize: () => ipcRenderer.send(WINDOW_CHANNELS.minimize),
+    maximize: () => ipcRenderer.send(WINDOW_CHANNELS.maximize),
+    close: () => ipcRenderer.send(WINDOW_CHANNELS.close),
     focus: () => ipcRenderer.send(WINDOW_CHANNELS.focus),
     flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
     setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
