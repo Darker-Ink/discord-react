@@ -7,6 +7,7 @@ import { useSubmit } from '@/features/modals';
 import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
+import { BoosterExample } from './BoosterExample';
 import styles from './BecomeBooster.module.css';
 
 /** For members who can't use the server's boosts, but can give it one. */
@@ -44,6 +45,8 @@ export const BecomeBooster = ({ guildId }: { guildId: string }) => {
             )}
           </Text>
         </div>
+
+        {!isBooster && <BoosterExample guild={guild} />}
 
         <Button
           fullWidth
