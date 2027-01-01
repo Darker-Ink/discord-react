@@ -49,7 +49,7 @@ export const PanelAction = ({
       {children}
 
       {text && (
-        <Text variant="body-sm/medium" color="none">
+        <Text variant="body-md/medium" color="none">
           {text}
         </Text>
       )}

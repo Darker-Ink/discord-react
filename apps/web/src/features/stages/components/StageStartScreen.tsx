@@ -42,15 +42,17 @@ export const StageStartScreen = ({ channel, onContinue }: StageStartScreenProps)
         {canCreateEvent && <PromptCard className={styles.card} kind="plan" onClick={() => openCreateEvent(guildId)} />}
         <PromptCard className={styles.card} kind="continue" onClick={onContinue} />
 
-        {waiting.length > 0 && (
-          <div className={styles.waiting}>
-            <SpeakerFaces speakers={waiting} channel={channel} size={16} />
+        <div className={styles.waiting}>
+          {waiting.length > 0 && (
+            <>
+              <SpeakerFaces speakers={waiting} channel={channel} size={16} />
 
-            <Text variant="body-sm/normal" color="text-default">
-              {describeWaiting(waiting.map(({ name }) => name))}
-            </Text>
-          </div>
-        )}
+              <Text variant="body-sm/normal" color="text-default">
+                {describeWaiting(waiting.map(({ name }) => name))}
+              </Text>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -41,6 +41,10 @@
   margin-inline-start: 16px;
 }
 
+.description {
+  margin-top: 1px;
+}
+
 .arrow {
   margin-inline-start: auto;
 }

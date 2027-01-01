@@ -1,4 +1,5 @@
 import type { Channel, VoiceParticipant } from '@discord/core';
+import clsx from 'clsx';
 import { Mask, Text, Tooltip } from 'discord-mana';
 import { getAvatarURL } from '@/shared/lib/avatars';
 import styles from './SpeakerFaces.module.css';
@@ -19,7 +20,7 @@ export const SpeakerFaces = ({ speakers, channel, size = 24 }: SpeakerFacesProps
   const hiddenCount = speakers.length - shown.length;
 
   return (
-    <div className={styles.faces}>
+    <div className={clsx(styles.faces, size < 24 && styles.small)}>
       {shown.map(({ state, user, name }, index) => {
         const isLast = index === shown.length - 1 && hiddenCount === 0;
 
@@ -27,7 +28,7 @@ export const SpeakerFaces = ({ speakers, channel, size = 24 }: SpeakerFacesProps
           user && (
             <Tooltip key={state.user_id} text={name} position="bottom">
               <Mask
-                className={styles.face}
+                className={clsx(!isLast && styles.overlapped)}
                 mask={isLast ? Mask.Masks.AVATAR_DEFAULT : Mask.Masks.VOICE_USER_SUMMARY_ITEM}
                 width={size}
                 height={size}

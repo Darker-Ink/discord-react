@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Тази сцена е достигнала максимален капацитет.",
   "STAGE_FULL_TITLE": "Съжаляваме, тази сцена е пълна.",
   "STAGE_MODERATOR_TOOLTIP": "Модератор на подготовка",
+  "STAGE_MUSIC_MUTE": "Заглушаване на музиката",
+  "STAGE_MUSIC_UNMUTE": "Пускане на звука за музика",
   "STAGE_SPEAK_INVITE_HEADER": "Поканиха те да говориш.",
   "STAGE_SPEAK_INVITE_MODAL": "Присъедини се към говорителите в(ъв) $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "За какво ще си говорите днес?",

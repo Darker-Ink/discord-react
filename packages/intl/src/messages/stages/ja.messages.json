@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "このステージは最大収容数に達しています。",
   "STAGE_FULL_TITLE": "申し訳ありません。このステージは満員です。",
   "STAGE_MODERATOR_TOOLTIP": "ステージ・モデレーター",
+  "STAGE_MUSIC_MUTE": "音楽をミュート",
+  "STAGE_MUSIC_UNMUTE": "音楽をミュート解除",
   "STAGE_SPEAK_INVITE_HEADER": "スピーカーとして招待されました。",
   "STAGE_SPEAK_INVITE_MODAL": "$[](stageChannelHook)の会話に参加しよう",
   "STAGE_START_PROMPT_SUBTITLE": "今日は何の話をしますか？",

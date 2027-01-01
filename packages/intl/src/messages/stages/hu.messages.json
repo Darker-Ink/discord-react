@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Ez a pódium elérte a maximális kapacitását.",
   "STAGE_FULL_TITLE": "Sajnos megtelt a pódium.",
   "STAGE_MODERATOR_TOOLTIP": "Pódiummoderátor",
+  "STAGE_MUSIC_MUTE": "Zene némítása",
+  "STAGE_MUSIC_UNMUTE": "Zene némításának visszavonása",
   "STAGE_SPEAK_INVITE_HEADER": "Felkértek, hogy felszólalj.",
   "STAGE_SPEAK_INVITE_MODAL": "Csatlakozz a beszélgetőkhöz itt: $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Miről fogtok ma beszélgetni?",

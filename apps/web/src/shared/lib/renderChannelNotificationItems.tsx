@@ -4,22 +4,29 @@ import { client } from './client';
 import { renderMuteItem } from './renderMuteItem';
 import { renderNotificationItem } from './renderNotificationItem';
 
-/** The menu items for a server's channel. Menus read their children, so this can't be a component. */
-export const renderChannelNotificationItems = (
-  { id, guild_id: guildId = '', parent_id: parentId }: Channel,
-  override: ChannelOverride | undefined,
-  inheritedLevel?: number,
-) => [
-  renderMuteItem({
-    target: 'channel',
-    settings: override,
-    onChange: (muted, duration) => void client.guilds.setChannelMuted(guildId, id, muted, duration),
-  }),
+type Options = [channel: Channel, override: ChannelOverride | undefined, inheritedLevel?: number];
 
-  renderNotificationItem({
+/** The menu item for what notifies in a server's channel. Menus read their children, so this can't be a component. */
+export const renderChannelNotificationItem = (...[channel, override, inheritedLevel]: Options) => {
+  const { id, guild_id: guildId = '', parent_id: parentId } = channel;
+
+  return renderNotificationItem({
     level: override?.message_notifications ?? NotificationLevel.Inherit,
     inheritedLabel: intl.string(parentId ? t.FORM_LABEL_DEFAULT_CATEGORY : t.FORM_LABEL_DEFAULT),
     inheritedLevel,
     onChange: (level) => void client.guilds.setChannelNotificationLevel(guildId, id, level),
+  });
+};
+
+/** The same with one to mute the channel. */
+export const renderChannelNotificationItems = (...[channel, override, inheritedLevel]: Options) => [
+  renderMuteItem({
+    target: 'channel',
+    settings: override,
+
+    onChange: (muted, duration) =>
+      void client.guilds.setChannelMuted(channel.guild_id ?? '', channel.id, muted, duration),
   }),
+
+  renderChannelNotificationItem(channel, override, inheritedLevel),
 ];

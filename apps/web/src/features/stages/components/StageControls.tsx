@@ -1,6 +1,12 @@
-import { Permissions, type Channel } from '@discord/core';
+import { Permissions, type Channel, type VoiceParticipant } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { GroupArrowDownIcon, HandRequestSpeakIcon, MicrophoneArrowRightIcon } from 'discord-mana';
+import {
+  GroupArrowDownIcon,
+  HandRequestSpeakIcon,
+  MicrophoneArrowRightIcon,
+  MusicIcon,
+  MusicSlashIcon,
+} from 'discord-mana';
 import { useState } from 'react';
 import {
   CallMoreButton,
@@ -13,6 +19,7 @@ import {
 } from '@/features/call';
 import type { Stage } from '@/features/stages/hooks/useStage';
 import { openTopic, run } from '@/features/stages/lib/stageActions';
+import { useStageMusic } from '@/features/stages/lib/stageMusic';
 import { useCanShareVideo, useVideoLimit } from '@/features/voice';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
@@ -24,9 +31,11 @@ interface StageControlsProps {
   channel: Channel;
   stage: Stage;
 
-  /** The screen to start the stage is shown, so there's only the button to leave. */
+  /** The screen to start the stage is shown, so there are only the buttons for music and to leave. */
   isStarting: boolean;
 }
+
+const isVoiceMuted = ({ state }: VoiceParticipant) => state.mute || state.self_mute;
 
 const HandButton = ({ channel, stage }: { channel: Channel; stage: Stage }) => {
   const { id, guild_id: guildId = '' } = channel;
@@ -66,6 +75,22 @@ const HandButton = ({ channel, stage }: { channel: Channel; stage: Stage }) => {
   );
 };
 
+/** Music for the time until someone speaks. */
+const MusicButton = ({ stage }: { stage: Stage }) => {
+  const isWaiting = stage.ownState !== null && !stage.isLive && stage.speakers.every(isVoiceMuted);
+  const { isPlaying, toggle } = useStageMusic(isWaiting);
+  const Icon = isPlaying ? MusicIcon : MusicSlashIcon;
+
+  return (
+    <TrayButton
+      label={intl.string(isPlaying ? t.STAGE_MUSIC_MUTE : t.STAGE_MUSIC_UNMUTE)}
+      icon={<Icon size="custom" color="currentColor" />}
+      color={isPlaying ? 'green' : undefined}
+      onClick={toggle}
+    />
+  );
+};
+
 /** The buttons under a stage. Which ones there are depends on whether the user is on it. */
 export const StageControls = ({ channel, stage, isStarting }: StageControlsProps) => {
   const { id, guild_id: guildId = '' } = channel;
@@ -79,6 +104,10 @@ export const StageControls = ({ channel, stage, isStarting }: StageControlsProps
   if (isStarting) {
     return (
       <div className={styles.controls}>
+        <TraySection>
+          <MusicButton stage={stage} />
+        </TraySection>
+
         <LeaveStageButton channel={channel} stage={stage} />
       </div>
     );
@@ -102,6 +131,7 @@ export const StageControls = ({ channel, stage, isStarting }: StageControlsProps
 
         <TraySection>
           {canBeSeen && <ShareButton channel={channel} canShare={canShare} />}
+          <MusicButton stage={stage} />
           {!isSpeaker && <HandButton channel={channel} stage={stage} />}
 
           {!isSpeaker && stage.isModerator && (

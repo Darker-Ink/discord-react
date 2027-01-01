@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Dit podium is vol.",
   "STAGE_FULL_TITLE": "Helaas, dit podium is vol.",
   "STAGE_MODERATOR_TOOLTIP": "Podiummoderator",
+  "STAGE_MUSIC_MUTE": "Muziek dempen",
+  "STAGE_MUSIC_UNMUTE": "Dempen muziek opheffen",
   "STAGE_SPEAK_INVITE_HEADER": "Je bent uitgenodigd om te spreken.",
   "STAGE_SPEAK_INVITE_MODAL": "Doe mee met de sprekers in $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Waar ga je het vandaag over hebben?",

@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: 4px;
-  border: 1px solid var(--border-muted);
+  border: 1px solid var(--tray-section-border, var(--border-muted));
   border-radius: 12px;
-  background: var(--background-surface-high);
+  background: var(--tray-section-background, var(--background-surface-high));
 }

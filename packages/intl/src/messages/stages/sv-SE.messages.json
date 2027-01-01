@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Det här podiet har nått sina maximala kapacitet.",
   "STAGE_FULL_TITLE": "Tyvärr, det här podiet är fullt.",
   "STAGE_MODERATOR_TOOLTIP": "Podiets moderator",
+  "STAGE_MUSIC_MUTE": "Tysta musik",
+  "STAGE_MUSIC_UNMUTE": "Sluta tysta musik",
   "STAGE_SPEAK_INVITE_HEADER": "Du har blivit inbjuden att tala.",
   "STAGE_SPEAK_INVITE_MODAL": "Gå med talarna i $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Vad ska du prata om i dag?",

@@ -2,6 +2,7 @@ import { ChannelType, isPrivateChannel, STAGE_MODERATOR_PERMISSIONS, type Channe
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, UserPlusIcon } from 'discord-mana';
 import { useCanInviteToVoice } from '@/features/call/hooks/useCanInviteToVoice';
+import { useChannelNotificationItem } from '@/features/call/hooks/useChannelNotificationItem';
 import { useRegionItem } from '@/features/call/hooks/useRegionItem';
 import { useViewItems } from '@/features/call/hooks/useViewItems';
 import { renderVoiceSettingsItem } from '@/features/call/lib/renderVoiceSettingsItem';
@@ -23,12 +24,13 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
   const region = useRegionItem(channel);
   const isStage = channel.type === ChannelType.GuildStageVoice;
   const canModerate = usePermissions(id).can(STAGE_MODERATOR_PERMISSIONS);
+  const notifications = useChannelNotificationItem(channel);
   const isLive = useClientStore('stageInstances', ({ stageInstances }) => id in stageInstances);
 
   return (
     <Menu navId="more-settings-context" aria-label={intl.string(t.MORE_SETTINGS)} onClose={onClose}>
       <MenuGroup>
-        {canInvite && guildId && (
+        {canInvite && guildId && !isStage && (
           <MenuItem
             id="invite-friends"
             label={intl.string(t.INVITE_TO_VOICE)}
@@ -36,7 +38,9 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
             action={() => openInvite(guildId, id)}
           />
         )}
+      </MenuGroup>
 
+      <MenuGroup>
         {isStage && canModerate && (
           <MenuItem
             id="edit-stage"
@@ -44,13 +48,12 @@ export const MoreMenu = ({ channel, onClose }: MoreMenuProps) => {
             action={() => openTopic(channel)}
           />
         )}
-      </MenuGroup>
 
-      <MenuGroup>
-        {view.grid}
+        {isStage && notifications}
+        {!isStage && view.grid}
         {view.ownCamera}
-        {view.withoutVideo}
-        {channel.type === ChannelType.GuildVoice && view.toasts}
+        {!isStage && view.withoutVideo}
+        {!isPrivateChannel(channel) && view.toasts}
       </MenuGroup>
 
       <MenuGroup>

@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "此舞台已達到位置上限。",
   "STAGE_FULL_TITLE": "抱歉，此舞台已滿。",
   "STAGE_MODERATOR_TOOLTIP": "舞台版主",
+  "STAGE_MUSIC_MUTE": "將音樂靜音",
+  "STAGE_MUSIC_UNMUTE": "將音樂解除靜音",
   "STAGE_SPEAK_INVITE_HEADER": "您已受邀發言。",
   "STAGE_SPEAK_INVITE_MODAL": "在 $[](stageChannelHook) 加入發言人的行列",
   "STAGE_START_PROMPT_SUBTITLE": "您今天想聊些什麼？",

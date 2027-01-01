@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Трибуна переповнена.",
   "STAGE_FULL_TITLE": "На жаль до цієї трибуни приєдналося занадто багато відвідувачів.",
   "STAGE_MODERATOR_TOOLTIP": "Модератор етапу",
+  "STAGE_MUSIC_MUTE": "Вимкнути музику",
+  "STAGE_MUSIC_UNMUTE": "Увімкнути музику",
   "STAGE_SPEAK_INVITE_HEADER": "Тебе запрошено говорити.",
   "STAGE_SPEAK_INVITE_MODAL": "Приєднатися до ораторів в $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Про що говоритимете сьогодні?",

@@ -39,7 +39,7 @@ export const PromptCard = ({ kind, isHighlighted = false, onClick, className }: 
           {intl.string(title)}
         </Heading>
 
-        <Text variant="body-xs/normal" color="text-strong">
+        <Text className={styles.description} variant="body-xs/normal" color="text-strong">
           {intl.string(description)}
         </Text>
       </div>

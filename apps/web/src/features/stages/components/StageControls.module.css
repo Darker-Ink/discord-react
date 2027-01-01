@@ -6,6 +6,9 @@
 }
 
 .controls {
+  --tray-section-border: hsl(var(--plum-11-hsl) / 0.06);
+  --tray-section-background: var(--plum-23);
+
   display: flex;
   gap: 12px;
   align-items: center;
@@ -13,7 +16,7 @@
 
 .prompts {
   position: absolute;
-  bottom: 80px;
+  bottom: 88px;
   display: flex;
   flex-direction: column;
   gap: 8px;

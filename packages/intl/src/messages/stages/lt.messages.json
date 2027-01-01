@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Šis scenos kanalas jau pilnas.",
   "STAGE_FULL_TITLE": "Deja, šis vaizdo scenos kanalas jau užpildytas.",
   "STAGE_MODERATOR_TOOLTIP": "Scenos kanalo moderatorius",
+  "STAGE_MUSIC_MUTE": "Nutildyti muziką",
+  "STAGE_MUSIC_UNMUTE": "Atšaukti muzikos nutildymą",
   "STAGE_SPEAK_INVITE_HEADER": "Tave kviečia kalbėti.",
   "STAGE_SPEAK_INVITE_MODAL": "Prisijunk prie $[](stageChannelHook) kalbėtojų",
   "STAGE_START_PROMPT_SUBTITLE": "Apie ką kalbėsitės šiandien?",

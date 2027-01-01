@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "该讲堂容量已达上限。",
   "STAGE_FULL_TITLE": "抱歉，该讲堂已满。",
   "STAGE_MODERATOR_TOOLTIP": "讲堂管理员",
+  "STAGE_MUSIC_MUTE": "静音音乐",
+  "STAGE_MUSIC_UNMUTE": "取消静音音乐",
   "STAGE_SPEAK_INVITE_HEADER": "您已受邀发言。",
   "STAGE_SPEAK_INVITE_MODAL": "加入$[](stageChannelHook)中的讲者",
   "STAGE_START_PROMPT_SUBTITLE": "今天，您想讲些什么？",

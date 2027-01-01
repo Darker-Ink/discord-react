@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Sân Khấu này đã đạt sức chứa tối đa.",
   "STAGE_FULL_TITLE": "Rất tiếc, Sân Khấu này đã đầy.",
   "STAGE_MODERATOR_TOOLTIP": "Điều phối viên Sân khấu",
+  "STAGE_MUSIC_MUTE": "Tắt tiếng Nhạc",
+  "STAGE_MUSIC_UNMUTE": "Bật tiếng Nhạc",
   "STAGE_SPEAK_INVITE_HEADER": "Bạn đã được mời để nói.",
   "STAGE_SPEAK_INVITE_MODAL": "Tham gia cùng với các diễn giả trong $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Bạn sẽ nói gì về ngày hôm nay?",

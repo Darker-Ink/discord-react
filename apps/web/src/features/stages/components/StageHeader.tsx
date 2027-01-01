@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { getStageState, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { GroupIcon, HandRequestSpeakListIcon, HeaderBar, MicrophoneIcon, StageIcon, Text } from 'discord-mana';
 import { useId } from 'react';
@@ -47,6 +47,7 @@ interface StageHeaderProps {
 /** What a stage is about, and how many people are in it. */
 export const StageHeader = ({ channel, stage, onOpenRequests }: StageHeaderProps) => {
   const name = useChannelName(channel);
+  const openRequests = stage.requests.filter(({ state }) => getStageState(state) === 'requested');
   const isChatOpen = useIsCallChatOpen(channel.id);
 
   return (
@@ -56,7 +57,7 @@ export const StageHeader = ({ channel, stage, onOpenRequests }: StageHeaderProps
       toolbar={
         <>
           {stage.isModerator && onOpenRequests && (
-            <RequestsButton count={stage.requests.length} onClick={onOpenRequests} />
+            <RequestsButton count={openRequests.length} onClick={onOpenRequests} />
           )}
 
           {!isChatOpen && <ChatButton channelId={channel.id} />}

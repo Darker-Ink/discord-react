@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Este escenario llegó a su capacidad máxima.",
   "STAGE_FULL_TITLE": "Lo sentimos; este escenario está lleno.",
   "STAGE_MODERATOR_TOOLTIP": "Moderador del escenario",
+  "STAGE_MUSIC_MUTE": "Silenciar música",
+  "STAGE_MUSIC_UNMUTE": "Desactivar silencio de la música",
   "STAGE_SPEAK_INVITE_HEADER": "Te invitaron a hablar.",
   "STAGE_SPEAK_INVITE_MODAL": "Unirse a los oradores en $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "¿Sobre qué vas a hablar hoy?",

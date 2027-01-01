@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Det er fullt på scenen.",
   "STAGE_FULL_TITLE": "Beklager, det er fullt på scenen.",
   "STAGE_MODERATOR_TOOLTIP": "Scenemoderator",
+  "STAGE_MUSIC_MUTE": "Demp musikk",
+  "STAGE_MUSIC_UNMUTE": "Opphev demping av musikk",
   "STAGE_SPEAK_INVITE_HEADER": "Du er invitert til å snakke.",
   "STAGE_SPEAK_INVITE_MODAL": "Bli en av talerne i $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Hva skal du snakke om i dag?",

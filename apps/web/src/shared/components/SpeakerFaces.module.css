@@ -1,11 +1,17 @@
 .faces {
+  --overlap: -4px;
+
   display: flex;
   align-items: center;
   margin-inline-end: 8px;
 }
 
-.face:not(:last-child) {
-  margin-inline-end: -4px;
+.faces.small {
+  --overlap: -3px;
+}
+
+.overlapped {
+  margin-inline-end: var(--overlap);
 }
 
 .picture {

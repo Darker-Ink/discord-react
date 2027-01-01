@@ -2,6 +2,7 @@ import { startCallSounds } from '@/features/call-sounds';
 import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { startPopoutWindows } from '@/features/popout-windows';
 import { startSoundboard } from '@/features/soundboard';
+import { startStageMusic } from '@/features/stages';
 import { startWatchingDeniedDevices } from '@/features/voice';
 import { client } from '@/shared/lib/client';
 import { startKeepingOnTop } from './keepOnTop';
@@ -24,6 +25,7 @@ export const startBackground = () => {
   startPushToTalk();
   startCallSounds();
   startSoundboard();
+  startStageMusic();
   startLabelingTray();
   startWatchingStreaming();
   startPopoutWindows();

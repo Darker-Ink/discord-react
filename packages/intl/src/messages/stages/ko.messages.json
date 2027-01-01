@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "이 스테이지 채널은 만원이에요.",
   "STAGE_FULL_TITLE": "죄송해요, 이 스테이지 채널은 만원이에요.",
   "STAGE_MODERATOR_TOOLTIP": "스테이지 채널 운영자",
+  "STAGE_MUSIC_MUTE": "음악 음소거하기",
+  "STAGE_MUSIC_UNMUTE": "음악 음소거 해제하기",
   "STAGE_SPEAK_INVITE_HEADER": "발언권이 허락됐어요.",
   "STAGE_SPEAK_INVITE_MODAL": "$[](stageChannelHook)에 연설자로 참여하세요",
   "STAGE_START_PROMPT_SUBTITLE": "오늘은 무슨 주제로 대화를 나눠볼까요?",

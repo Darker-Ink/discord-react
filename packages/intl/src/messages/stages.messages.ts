@@ -70,6 +70,8 @@ export default defineMessages({
   STAGE_FULL_MAX_BODY: 'This Stage is at maximum capacity.',
   STAGE_FULL_TITLE: 'Sorry, this Stage is full.',
   STAGE_MODERATOR_TOOLTIP: 'Stage Moderator',
+  STAGE_MUSIC_MUTE: 'Mute Music',
+  STAGE_MUSIC_UNMUTE: 'Unmute Music',
   STAGE_SPEAK_INVITE_HEADER: 'You have been invited to speak.',
   STAGE_SPEAK_INVITE_MODAL: 'Join the speakers in $[](stageChannelHook)',
   STAGE_START_PROMPT_SUBTITLE: 'What will you be talking about today?',

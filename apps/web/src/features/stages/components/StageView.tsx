@@ -79,14 +79,14 @@ export const StageView = ({ channel, onOpenRequests, overlay }: StageViewProps) 
   };
 
   return (
-    <ThemeProvider theme={ThemeTypes.ONYX}>
+    <ThemeProvider theme={ThemeTypes.DARK}>
       {(themeClass) => (
         <div ref={ref} className={`${themeClass} ${styles.view}`}>
           <CallFrame
             channelId={channel.id}
             idle={idle}
             isAlwaysShown={!isInStage}
-            hasShade={isInStage && isScrolled && !start.isShown}
+            hasShade={isInStage && (isScrolled || start.isShown)}
             header={<StageHeader channel={channel} stage={stage} onOpenRequests={onOpenRequests} />}
             bottomCenter={isInStage && <StageControls channel={channel} stage={stage} isStarting={start.isShown} />}
             bottomEnd={

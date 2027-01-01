@@ -64,6 +64,8 @@
   "STAGE_FULL_MAX_BODY": "Denne scene har nået maksimumskapacitet.",
   "STAGE_FULL_TITLE": "Beklager, dette videopodie er fuldt optaget.",
   "STAGE_MODERATOR_TOOLTIP": "Podiemoderator",
+  "STAGE_MUSIC_MUTE": "Gør musik stum",
+  "STAGE_MUSIC_UNMUTE": "Ophæv stumhed for musik",
   "STAGE_SPEAK_INVITE_HEADER": "Du er blevet inviteret til få ordet.",
   "STAGE_SPEAK_INVITE_MODAL": "Bliv en af talerne i $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "Hvad vil du tale om i dag?",

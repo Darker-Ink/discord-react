@@ -63,6 +63,8 @@
   "STAGE_FULL_MAX_BODY": "Cette conférence est au maximum de sa capacité.",
   "STAGE_FULL_TITLE": "Oups, cette conférence est complète.",
   "STAGE_MODERATOR_TOOLTIP": "Modérateur de conférence",
+  "STAGE_MUSIC_MUTE": "Couper la musique",
+  "STAGE_MUSIC_UNMUTE": "Remettre la musique",
   "STAGE_SPEAK_INVITE_HEADER": "Tu as été invité(e) à parler.",
   "STAGE_SPEAK_INVITE_MODAL": "Rejoindre les intervenants sur $[](stageChannelHook)",
   "STAGE_START_PROMPT_SUBTITLE": "De quoi vas-tu parler aujourd'hui ?",
