@@ -1,0 +1,88 @@
+/* As tall as the list of posts next to it. Whatever doesn't fit is cut off. */
+.container {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: content-box;
+  width: calc(360px + 2 * var(--space-20));
+  border-inline-start: 1px solid var(--border-normal);
+}
+
+.post {
+  position: absolute;
+  inset: var(--space-20);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: var(--background-base-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin: var(--space-16) var(--space-16) var(--space-8);
+  padding: var(--space-16);
+  background-color: var(--background-base-lower);
+  border-radius: 50%;
+  color: var(--text-strong);
+}
+
+.title {
+  margin: 0 var(--space-16);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  margin-top: var(--space-24);
+  overflow-y: hidden;
+}
+
+.message {
+  display: flex;
+  gap: var(--space-8);
+  padding: 0 var(--space-16);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.originalPoster {
+  padding: 2px var(--space-4);
+  background-color: var(--brand-200);
+  border-radius: var(--radius-sm);
+  color: var(--brand-500);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-16);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 8px solid var(--background-base-lower);
+}
+
+.reactions,
+.follow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.reactions {
+  padding: 2px 6px;
+  border: 1px solid var(--text-brand);
+  border-radius: var(--radius-sm);
+}
+
+.input {
+  margin: var(--space-12) var(--space-16) var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  background-color: var(--background-base-lowest);
+  border-radius: var(--radius-sm);
+}

@@ -26,3 +26,15 @@
   padding: 20px;
   text-align: center;
 }
+
+.searching {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+}

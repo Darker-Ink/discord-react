@@ -15,6 +15,9 @@ export interface RecipientSection {
   title: string | null;
 
   people: Recipient[];
+
+  /** More people are being looked for. */
+  isSearching?: boolean;
 }
 
 const sortByName = (people: Recipient[]) => {
@@ -31,20 +34,30 @@ const search = (people: Recipient[], query: string) => {
 
 interface SectionOptions {
   friends: Recipient[];
-  serverMembers: Recipient[];
+
+  /** Undefined when the user isn't in a server. */
+  serverMembers?: Recipient[];
+
   query: string;
+  isSearching: boolean;
 }
 
 /** Friends to pick from. People from the user's servers only turn up when they're searched for. */
-export const getRecipientSections = ({ friends, serverMembers, query }: SectionOptions): RecipientSection[] => {
+export const getRecipientSections = ({
+  friends,
+  serverMembers,
+  query,
+  isSearching,
+}: SectionOptions): RecipientSection[] => {
   const text = query.trim().toLowerCase();
+  const foundFriends = sortByName(text ? search(friends, text) : friends);
 
-  if (!text) {
-    return [{ title: null, people: sortByName(friends) }];
+  if (!text || !serverMembers) {
+    return [{ title: null, people: foundFriends }];
   }
 
   return [
-    { title: intl.string(t.FRIENDS), people: sortByName(search(friends, text)) },
-    { title: intl.string(t.GUILD_MEMBERS), people: sortByName(search(serverMembers, text)) },
-  ].filter(({ people }) => people.length > 0);
+    { title: intl.string(t.FRIENDS), people: foundFriends },
+    { title: intl.string(t.GUILD_MEMBERS), people: sortByName(search(serverMembers, text)), isSearching },
+  ].filter((section) => section.people.length > 0 || section.isSearching);
 };

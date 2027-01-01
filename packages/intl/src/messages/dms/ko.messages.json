@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "메시지를 시작하려면 친구를 추가하세요.",
   "ADD_TO_DM": "DM에 추가",
   "CHANGE_ICON": "아이콘\n변경",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "선택 사항이 지워졌습니다. 선택된 그룹 DM이 없습니다.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "무시됨",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "잠재적 스팸",
   "GDM_NAME_INPUT_LABEL": "그룹 이름(선택사항)",
+  "GROUP_DM_ADD_FRIENDS": "개인 메시지에 친구 추가하기",
   "GROUP_DM_INVITE_CONFIRM": "새 그룹 확인",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "그룹 만들기",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "이미 이 사람들로 이루어진 그룹이 있어요! 그래도 새로운 그룹을 생성할까요?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "만들기",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "예시",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "그룹 DM에는 최대 {number}명의 멤버가 참여할 수 있어요.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "그룹 메시지를 시작하려면 **{username}** 님과 친구여야 해요.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, number}명을 더 추가할 수 있어요.",
   "GROUP_DM_INVITE_SELECT_EXISTING": "기존 그룹",
   "GROUP_DM_INVITE_SEND_ERROR": "초대를 보낼 수 없어요. 다시 시도해 주세요.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "'{name}' 나가기",
   "MUTUAL_GUILDS_COUNT": "같이 있는 서버 {count, number}개",
   "NEW_MESSAGE": "새로운 메시지",
+  "RATE_LIMITED_TRY_AGAIN_IN": "{duration} 후에 다시 시도해 보세요",
   "REMOVE_ICON": "아이콘 제거하기"
 }

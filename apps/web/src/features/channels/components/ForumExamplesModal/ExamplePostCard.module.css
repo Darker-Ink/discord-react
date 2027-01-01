@@ -1,0 +1,40 @@
+.post {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background-color: var(--background-base-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.bullet {
+  color: var(--border-subtle);
+}
+
+.tag {
+  padding: var(--space-4) var(--space-8) var(--space-4) 6px;
+  background-color: var(--background-mod-normal);
+  border-radius: 20px;
+}
+
+.title {
+  margin: var(--space-4) 0 var(--space-12);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.image {
+  max-width: 80px;
+  object-fit: contain;
+}

@@ -1,11 +1,20 @@
 import { intl, t } from '@discord/i18n';
-import { ChevronSmallDownIcon, ChevronSmallRightIcon, Clickable, Heading, Text, type ModalProps } from 'discord-mana';
+import {
+  ChevronSmallDownIcon,
+  ChevronSmallRightIcon,
+  Clickable,
+  Heading,
+  Spinner,
+  Text,
+  type ModalProps,
+} from 'discord-mana';
 import type { RecipientPicker } from '@/features/dms/hooks/useRecipientPicker';
 import { RecipientRow } from './RecipientRow';
 import styles from './RecipientList.module.css';
 
 const ROW_HEIGHT = 48;
 const HEADING_HEIGHT = 32;
+const SPINNER_HEIGHT = 40;
 const PADDING_BOTTOM = 14;
 
 export const getRecipientCellId = (listId: string, userId: string) => `${listId}-${userId}`;
@@ -36,7 +45,7 @@ export const getRecipientListProps = ({
     paddingBottom: PADDING_BOTTOM,
   };
 
-  if (sections.every(({ people }) => people.length === 0)) {
+  if (sections.every(({ people, isSearching }) => people.length === 0 && !isSearching)) {
     return {
       ...shared,
       sections: [1],
@@ -62,9 +71,18 @@ export const getRecipientListProps = ({
     className: styles.list,
     innerClassName: styles.inner,
     innerAriaMultiselectable: true,
-    sections: sections.map(({ people }) => people.length),
+    sections: sections.map(({ people, isSearching }) => people.length + (isSearching ? 1 : 0)),
     sectionHeight: (index) => (sections[index].title === null ? 0 : HEADING_HEIGHT),
-    rowHeight: (section) => (sections[section].isOpen ? ROW_HEIGHT : 0),
+
+    rowHeight: (section, row) => {
+      const { isOpen, people } = sections[section];
+
+      if (!isOpen) {
+        return 0;
+      }
+
+      return row !== undefined && row >= people.length ? SPINNER_HEIGHT : ROW_HEIGHT;
+    },
 
     renderSection: ({ section }) => {
       const { title, isOpen } = sections[section];
@@ -99,7 +117,18 @@ export const getRecipientListProps = ({
         return null;
       }
 
-      const person = people[row];
+      const person = people.at(row);
+
+      if (!person) {
+        return (
+          <div key="spinner" role="row">
+            <div className={styles.searching} role="gridcell">
+              <Spinner className={styles.spinner} type="spinningCircle" />
+            </div>
+          </div>
+        );
+      }
+
       const isMember = isIncluded(person.id);
       const isChecked = isMember || picker.isSelected(person.id);
 

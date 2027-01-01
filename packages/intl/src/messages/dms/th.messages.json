@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "เพิ่มเพื่อนเพื่อเริ่มส่งข้อความ",
   "ADD_TO_DM": "เพิ่มไปยังข้อความส่วนตัว",
   "CHANGE_ICON": "เปลี่ยน\nไอคอน",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "ล้างการเลือกแล้ว ไม่ได้เลือก DM กลุ่ม",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "ลบคำขอแล้ว",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "รายการที่อาจเป็นสแปม",
   "GDM_NAME_INPUT_LABEL": "ชื่อกลุ่ม (ไม่บังคับ)",
+  "GROUP_DM_ADD_FRIENDS": "เพิ่มเพื่อนไปยังข้อความโดยตรง",
   "GROUP_DM_INVITE_CONFIRM": "ยืนยันกลุ่มใหม่",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "สร้างกลุ่ม",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "คุณมีกลุ่มกับสมาชิกเหล่านี้อยู่แล้ว! แน่ใจหรือว่าอยากสร้างกลุ่มใหม่",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "สร้าง",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "ตัวอย่าง",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "ข้อความส่วนตัวแบบกลุ่มสามารถมีสมาชิกได้สูงสุด {number} คน",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "คุณต้องเป็นเพื่อนกับ **{username}** จึงจะสามารถสร้างกลุ่มส่งข้อความส่วนตัวได้",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "คุณสามารถเพิ่มได้อีก {number, number} คน",
   "GROUP_DM_INVITE_SELECT_EXISTING": "กลุ่มที่มีอยู่",
   "GROUP_DM_INVITE_SEND_ERROR": "ไม่สามารถส่งคำเชิญได้ โปรดลองอีกครั้ง",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "ออกจาก '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, =1 {เซิร์ฟเวอร์ร่วมกัน 1 เซิร์ฟเวอร์} other {# เซิร์ฟเวอร์ร่วมกัน}}",
   "NEW_MESSAGE": "ข้อความใหม่",
+  "RATE_LIMITED_TRY_AGAIN_IN": "ลองอีกครั้งใน {duration}",
   "REMOVE_ICON": "เอาไอคอนออก"
 }

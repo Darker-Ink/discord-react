@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Voeg vrienden toe om te beginnen met het sturen van berichten.",
   "ADD_TO_DM": "Toevoegen aan pb",
   "CHANGE_ICON": "Icoon\naanpassen",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Selectie gewist. Geen groeps-pb's geselecteerd.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Genegeerd",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Potentiële spam",
   "GDM_NAME_INPUT_LABEL": "Groepsnaam (optioneel)",
+  "GROUP_DM_ADD_FRIENDS": "Voeg vrienden toe aan pb",
   "GROUP_DM_INVITE_CONFIRM": "Nieuwe groep bevestigen",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Nieuwe groep maken",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Je hebt al een groep met deze mensen! Weet je zeker dat je een nieuwe groep wilt maken?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Creëren",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "voorbeeld",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Groeps-pb's kunnen maximaal {number} leden hebben.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Je moet bevriend zijn met **{username}** om een groeps-pb te starten.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Je kunt nog 1 persoon toevoegen.} other {Je kunt nog # personen toevoegen.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Bestaande groepen",
   "GROUP_DM_INVITE_SEND_ERROR": "Uitnodigingen versturen mislukt. Probeer het nog eens.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Ga weg '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# gemeenschappelijke server} other {# gemeenschappelijke servers}}",
   "NEW_MESSAGE": "Nieuw bericht",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Probeer het opnieuw over {duration}",
   "REMOVE_ICON": "Pictogram verwijderen"
 }

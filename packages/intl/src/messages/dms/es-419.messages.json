@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Añade amigos para empezar a chatear.",
   "ADD_TO_DM": "Añadir a MD",
   "CHANGE_ICON": "Cambiar\nícono",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Se borró la selección. No hay ningún grupo de MD seleccionado.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignorado",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Posible spam",
   "GDM_NAME_INPUT_LABEL": "Nombre del grupo (opcional)",
+  "GROUP_DM_ADD_FRIENDS": "Añadir amigos a MD",
   "GROUP_DM_INVITE_CONFIRM": "Confirmar el nuevo grupo",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Crear grupo",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "¡Ya estás en un grupo con estas personas! ¿Realmente quieres crear uno nuevo?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Crear",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "ejemplo",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Los grupos de mensajes directos pueden tener hasta {number} miembros.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Necesitas ser amigo de **{username}** para iniciar un grupo de MD.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Puedes añadir 1 persona más.} other {Puedes añadir # personas más.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Grupos existentes",
   "GROUP_DM_INVITE_SEND_ERROR": "No se pudieron enviar las invitaciones. Inténtalo de nuevo.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Abandonar \"{name}\"",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# servidor en común} other {# servidores en común}}",
   "NEW_MESSAGE": "Nuevo mensaje",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Vuelve a intentarlo en {duration}",
   "REMOVE_ICON": "Eliminar ícono"
 }

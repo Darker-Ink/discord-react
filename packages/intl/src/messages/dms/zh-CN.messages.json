@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "添加好友即可开始聊天。",
   "ADD_TO_DM": "添加至私信",
   "CHANGE_ICON": "更改\n图标",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "已清空选择，未选中任何群组私信。",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "已忽略",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "潜在垃圾好友请求",
   "GDM_NAME_INPUT_LABEL": "群组名称（可选）",
+  "GROUP_DM_ADD_FRIENDS": "添加朋友到私信",
   "GROUP_DM_INVITE_CONFIRM": "确认新群组",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "创建群组",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "您已经与这些人建立了群组！您确定还要创建一个新群组吗？",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "创建",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "示例",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "群组私信最多可拥有 {number} 名成员。",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "您需要和 **{username}** 成为好友才能开始群组私信。",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "您还可以添加 {number, number} 名成员。",
   "GROUP_DM_INVITE_SELECT_EXISTING": "现有群组",
   "GROUP_DM_INVITE_SEND_ERROR": "无法发送邀请，请重试。",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "离开 '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, number} 个共同服务器中",
   "NEW_MESSAGE": "新消息",
+  "RATE_LIMITED_TRY_AGAIN_IN": "在 {duration}内重试",
   "REMOVE_ICON": "删除图标"
 }

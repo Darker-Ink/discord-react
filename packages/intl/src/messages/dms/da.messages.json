@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Tilføj venner for at begynde at sende beskeder.",
   "ADD_TO_DM": "Tilføj til DM",
   "CHANGE_ICON": "Skift\nikon",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Ryddet valg. Ingen gruppe-DM'er valgt.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignoreret",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Potentielt spam",
   "GDM_NAME_INPUT_LABEL": "Gruppenavn (valgfrit)",
+  "GROUP_DM_ADD_FRIENDS": "Tilføj venner til DM",
   "GROUP_DM_INVITE_CONFIRM": "Bekræft ny gruppe",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Opret gruppe",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Du har allerede en gruppe med disse personer! Er du sikker på, at du vil oprette en ny?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Opret",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "eksempel",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Gruppe-DM'er kan have op til {number} medlemmer.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Du skal være ven med **{username}** for at starte en gruppe DM.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Du kan tilføje én person mere.} other {Du kan tilføje # personer mere.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Eksisterende grupper",
   "GROUP_DM_INVITE_SEND_ERROR": "Kunne ikke sende invitationer, prøv igen.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Forlad '{name}'",
   "MUTUAL_GUILDS_COUNT": "i {count, plural, one {# fælles server} other {# fælles servere}}",
   "NEW_MESSAGE": "Nye besked",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Prøv igen om {duration}",
   "REMOVE_ICON": "Fjern ikon"
 }

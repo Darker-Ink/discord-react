@@ -68,7 +68,6 @@ export default defineMessages({
   FAVORITES_GUILD_THREAD_SETTINGS_ERROR: 'We couldn’t update your Favorites. Please try again.',
   FAVORITES_RENAME_CATEGORY: 'Rename Category',
   FAVORITES_SET_NICKNAME_DESCRIPTION: 'This name will only appear in your favorites.',
-  FOLLOW: 'Follow',
   FOLLOW_MODAL_BODY:
     'Select where you want these updates to go. You can remove this at any time in Server Settings > Integrations > Channels Followed.',
   FOLLOW_MODAL_FAIL: 'Failed to follow the channel, please try again.',
@@ -124,6 +123,54 @@ export default defineMessages({
   FORUM_TAG_EDIT: 'Edit Tag',
   FORUM_TAG_EDIT_RESET_LABEL: "reset tag's emoji and name",
   FORUM_TAG_REMOVE: 'Remove Tag',
+  FORUM_UPSELL_DEMO_1_ALT_TEXT:
+    'Mock-up of a Guitar Advice channel, with forum tags like Technique, Instrument Care, and Newbie.',
+  FORUM_UPSELL_DEMO_1_MESSAGE_CONTENT_1:
+    'I accidentally broke the thinnest “E” string on my acoustic guitar. How do I find the right replacement?',
+  FORUM_UPSELL_DEMO_1_MESSAGE_CONTENT_2:
+    'Quick answer: The brand of strings might be listed online if you search the specific guitar model!',
+  FORUM_UPSELL_DEMO_1_MESSAGE_CONTENT_3:
+    "don't think you can buy packs of just 1 string, but make sure to check if the rest of the strings still look good to you. if so, don't change it. the high E string is usually the first one to break!",
+  FORUM_UPSELL_DEMO_1_POST_TITLE_1: 'Any acoustic guitar recommendations for a beginner?',
+  FORUM_UPSELL_DEMO_1_POST_TITLE_2: 'My strings broke! How do I know which brand my guitar uses?',
+  FORUM_UPSELL_DEMO_1_POST_TITLE_3: 'Advice for learning where different notes are on the fretboard?',
+  FORUM_UPSELL_DEMO_1_POST_TITLE_4: 'Help with learning guitar solo, can’t get 12th fret of b to sound right',
+  FORUM_UPSELL_DEMO_1_TAG_NAME_1: '🤔 Technique',
+  FORUM_UPSELL_DEMO_1_TAG_NAME_2: '🎸 Instrument Care',
+  FORUM_UPSELL_DEMO_1_TAG_NAME_3: '👋 Newbie',
+  FORUM_UPSELL_DEMO_2_ALT_TEXT:
+    'Mock-up of a Book Club channel, with forum tags like Book Club, Recommendations, and Writers.',
+  FORUM_UPSELL_DEMO_2_MESSAGE_CONTENT_1:
+    'I’ve been itching to read more books lately, but haven’t really found the motivation to start any books. I just miss the feeling of being completely absorbed in a book.',
+  FORUM_UPSELL_DEMO_2_MESSAGE_CONTENT_2: 'Are there any particular genres you don’t like?',
+  FORUM_UPSELL_DEMO_2_MESSAGE_CONTENT_3:
+    'You can find some books in our pinned post. They are all books for the upcoming book club meetings (yes we have book club and it’s super interesting - join us!!)',
+  FORUM_UPSELL_DEMO_2_POST_TITLE_1: 'Weekly Book Club Meetings: Next Book Poll',
+  FORUM_UPSELL_DEMO_2_POST_TITLE_2: 'Looking for new Young Adult novel recs!',
+  FORUM_UPSELL_DEMO_2_POST_TITLE_3: 'Any book recommendations? Literally any genre',
+  FORUM_UPSELL_DEMO_2_POST_TITLE_4: 'Most underrated authors in the last decade?',
+  FORUM_UPSELL_DEMO_2_TAG_NAME_1: '📚 Book Club',
+  FORUM_UPSELL_DEMO_2_TAG_NAME_2: '🤔 Recommendations',
+  FORUM_UPSELL_DEMO_2_TAG_NAME_3: '✏️ Writers',
+  FORUM_UPSELL_DEMO_3_ALT_TEXT:
+    'Mock-up of a Game Discussion channel, with forum tags like Events, Recommendations, and LFG.',
+  FORUM_UPSELL_DEMO_3_MESSAGE_CONTENT_1:
+    'Hello gamers! Do you like to click circles and smash keys like me? Do you have some cool scores to post? Post some scores here!!',
+  FORUM_UPSELL_DEMO_3_MESSAGE_CONTENT_2: '👀 gonna lurk here and see how pro this group is before i share mine',
+  FORUM_UPSELL_DEMO_3_MESSAGE_CONTENT_3: "wait where's your score??",
+  FORUM_UPSELL_DEMO_3_POST_TITLE_1: 'Rhythm game score posting!',
+  FORUM_UPSELL_DEMO_3_POST_TITLE_2: 'Game recs for couples? (something easy!)',
+  FORUM_UPSELL_DEMO_3_POST_TITLE_3: 'Hosting a charity gaming tournament!',
+  FORUM_UPSELL_DEMO_3_POST_TITLE_4: 'Hidden gems of VR games',
+  FORUM_UPSELL_DEMO_3_TAG_NAME_1: '📆 Events',
+  FORUM_UPSELL_DEMO_3_TAG_NAME_2: '🤔 Recommendations',
+  FORUM_UPSELL_DEMO_3_TAG_NAME_3: '🎮 LFG',
+  FORUM_UPSELL_DEMO_TAG_NAME_1: '🎸 Guitar Advice',
+  FORUM_UPSELL_DEMO_TAG_NAME_2: '📚 Book Club',
+  FORUM_UPSELL_DEMO_TAG_NAME_3: '🎮 Game Discussion',
+  FORUM_UPSELL_MODAL_BODY:
+    'An organized way for your members to start their own topics and have conversations that don’t get buried. Forums are great for discussion, advice, LFG, buy/sell listings, Q&A, feedback, and more. Check out our examples:',
+  FORUM_UPSELL_MODAL_HEADER: 'Forum Channels: a space for organized discussion',
   GUILD_EVENT_CHANNEL_DELETE_GUILD_EVENTS:
     'There {count, plural, one {is **#** Event} other {are **#** Events}} associated with this channel. Deleting this channel will also delete the {count, plural, one {Event} other {Events}}.',
   GUILD_PROFILE_ANNOUNCEMENT_CHANNEL_DISCLAIMER:
@@ -183,6 +230,7 @@ export default defineMessages({
   LINKED_LOBBY_UNLINK_CHANNEL: 'Unlink Channel',
   LINKED_LOBBY_UNLINK_CHANNEL_BODY: 'Messages stop syncing right away, but the channel and its history stay.',
   MEDIA_CHANNEL_TYPE: 'Media',
+  MESSAGE_ATTACHMENT_WITH_NAME: 'Message Attachment, {name}',
   MUTE_APP_NOTIFICATIONS: 'Mute Notifications',
   MUTE_APP_NOTIFICIATIONS_INFO: 'This will mute all message notifications from this App until you turn them back on.',
   NEWS_CHANNEL_TYPE: 'Announcement',
@@ -203,6 +251,7 @@ export default defineMessages({
     '**View Channels** and **Connect** permissions required to create this private channel.',
   SELECT_ALL: 'Select All',
   SELECT_EMOJI: 'Select emoji',
+  SEND_A_MESSAGE: 'Send a Message',
   STAGE_VOICE_CHANNEL_TYPE: 'Stage',
   SYNC_PERMISSIONS: 'Sync Permissions',
   SYNC_PERMISSIONS_EXPLANATION: 'Would you like to sync **{channelName}** permissions with **{categoryName}**?',

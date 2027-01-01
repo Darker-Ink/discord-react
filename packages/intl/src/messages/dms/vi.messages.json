@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Thêm bạn bè để bắt đầu nhắn tin.",
   "ADD_TO_DM": "Thêm vào DM",
   "CHANGE_ICON": "Thay đổi\nBiểu tượng",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Đã bỏ chọn. Không có DM Nhóm nào được chọn.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Đã bỏ qua",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Tiềm ẩn spam",
   "GDM_NAME_INPUT_LABEL": "Tên nhóm (không bắt buộc)",
+  "GROUP_DM_ADD_FRIENDS": "Thêm bạn bè vào DM",
   "GROUP_DM_INVITE_CONFIRM": "Xác Nhận Nhóm Mới",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Tạo Nhóm",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Bạn đã có một nhóm bao gồm những người này rồi! Bạn có chắc là muốn tạo một nhóm mới không?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Tạo",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "ví dụ",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "DM nhóm có thể có tối đa {number} thành viên.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Bạn cần kết bạn với **{username}** để có thể bắt đầu nhóm DM.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "Bạn có thể thêm {number, number} người nữa.",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Các Nhóm Hiện Có",
   "GROUP_DM_INVITE_SEND_ERROR": "Không thể gửi lời mời, vui lòng thử lại.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Rời '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, number} Máy Chủ Chung",
   "NEW_MESSAGE": "Tin Nhắn Mới",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Thử lại sau {duration}",
   "REMOVE_ICON": "Xóa Icon"
 }

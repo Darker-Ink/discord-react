@@ -5,6 +5,14 @@ import { editGroup } from './lib/editGroup';
 export const dmModals = {
   confirmNewGroup,
   editGroup,
+
+  /** Open it with `openNewMessage` or `openAddPeople`. */
+  conversation: defineModal(() => import('./components/ConversationModal').then((module) => module.ConversationModal)),
+
+  addFriendsFirst: defineModal(() =>
+    import('./components/AddFriendsFirstModal').then((module) => module.AddFriendsFirstModal),
+  ),
+
   addToGroup: defineModal(() => import('./components/AddToGroupModal').then((module) => module.AddToGroupModal)),
   leaveGroup: defineModal(() => import('./components/LeaveGroupModal').then((module) => module.LeaveGroupModal)),
 

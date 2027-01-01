@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Dodaj znajomych, aby rozpocząć wysyłanie wiadomości.",
   "ADD_TO_DM": "Dodaj do PW",
   "CHANGE_ICON": "Zmień\nikonę",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Wyczyszczono zaznaczenie. Nie wybrano żadnej prywatnej rozmowy grupowej.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Zignorowano",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Potencjalny spam",
   "GDM_NAME_INPUT_LABEL": "Nazwa grupy (opcjonalna)",
+  "GROUP_DM_ADD_FRIENDS": "Dodaj znajomych do rozmowy prywatnej",
   "GROUP_DM_INVITE_CONFIRM": "Potwierdź nową grupę",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Utwórz grupę",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Masz już grupę z tymi osobami! Czy na pewno chcesz utworzyć nową?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Stwórz",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "przykład",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Prywatne rozmowy grupowe mogą mieć do {number} członków.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Musisz być znajomymi z **{username}**, aby rozpocząć prywatną rozmowę grupową.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Możesz dodać jeszcze 1 osobę.} few {Możesz dodać jeszcze # osoby} other {Możesz dodać jeszcze # osób.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Istniejące grupy",
   "GROUP_DM_INVITE_SEND_ERROR": "Nie udało się wysłać zaproszeń. Spróbuj ponownie.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Opuść '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# wspólny serwer} few {# wspólne serwery} other {# wspólnych serwerów}}",
   "NEW_MESSAGE": "Nowa wiadomość",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Spróbuj ponownie za {duration}",
   "REMOVE_ICON": "Usuń ikonę"
 }

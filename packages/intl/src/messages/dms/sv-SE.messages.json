@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Lägg till vänner för att börja skicka meddelanden.",
   "ADD_TO_DM": "Lägg till i DM",
   "CHANGE_ICON": "Byt\nikon",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Urvalet har rensats. Inga Grupp-DM har valts.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignorera",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Potentiell spam",
   "GDM_NAME_INPUT_LABEL": "Gruppnamn (valfritt)",
+  "GROUP_DM_ADD_FRIENDS": "Lägg till vänner för DM",
   "GROUP_DM_INVITE_CONFIRM": "Bekräfta ny grupp",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Skapa grupp",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Du har redan en grupp med de här personerna! Är du säker på att du vill skapa en ny?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Skapa",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "exempel",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Grupp-DM kan ha upp till {number} medlemmar.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Du måste vara vän med **{username}** för att starta en direktmeddelandegrupp.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Du kan lägga till ytterligare en person.} other {Du kan lägga till ytterligare # personer.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Existerande grupper",
   "GROUP_DM_INVITE_SEND_ERROR": "Kunde inte skicka inbjudningar, försök igen.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Lämna ”{name}”",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {en gemensam server} other {# gemensamma servrar}}",
   "NEW_MESSAGE": "Nytt meddelande",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Försök igen om {duration}",
   "REMOVE_ICON": "Ta bort ikon"
 }

@@ -8,7 +8,12 @@ const SCROLL_PADDING = 8;
 
 interface RecipientPickerOptions {
   friends: Recipient[];
-  serverMembers: Recipient[];
+  serverMembers?: Recipient[];
+
+  /** More members are being looked for. */
+  isSearching: boolean;
+
+  onSearch?: (query: string) => void;
 
   /** In the conversation already. */
   isIncluded: (userId: string) => boolean;
@@ -18,7 +23,14 @@ interface RecipientPickerOptions {
 }
 
 /** What's searched for, who's picked, and the row the arrow keys are on. */
-export const useRecipientPicker = ({ friends, serverMembers, isIncluded, limit }: RecipientPickerOptions) => {
+export const useRecipientPicker = ({
+  friends,
+  serverMembers,
+  isSearching,
+  onSearch,
+  isIncluded,
+  limit,
+}: RecipientPickerOptions) => {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Recipient[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -27,7 +39,7 @@ export const useRecipientPicker = ({ friends, serverMembers, isIncluded, limit }
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<ListScrollerHandle>(null);
 
-  const sections = getRecipientSections({ friends, serverMembers, query }).map((section) => ({
+  const sections = getRecipientSections({ friends, serverMembers, query, isSearching }).map((section) => ({
     ...section,
     isOpen: section.title === null || !closedTitles.includes(section.title),
   }));
@@ -39,6 +51,10 @@ export const useRecipientPicker = ({ friends, serverMembers, isIncluded, limit }
   const search = (nextQuery: string) => {
     setQuery(nextQuery);
     setActiveIndex(0);
+
+    if (nextQuery.trim()) {
+      onSearch?.(nextQuery);
+    }
   };
 
   const remove = (userId: string) => {

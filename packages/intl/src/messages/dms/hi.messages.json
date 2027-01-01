@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "मैसेजिंग शुरू करने के लिए दोस्तों को जोड़ें.",
   "ADD_TO_DM": "DM में जोड़ें",
   "CHANGE_ICON": "आइकन\nबदलें",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "सलेक्शन क्लियर किया गया. कोई ग्रुप DM सलेक्ट नहीं किया गया.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "इग्नोर किया गया",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "स्पैम हो सकता है",
   "GDM_NAME_INPUT_LABEL": "ग्रुप का नाम (ऑप्शन के तौर पर)",
+  "GROUP_DM_ADD_FRIENDS": "फ्रेंड्स को DM में ऐड करें",
   "GROUP_DM_INVITE_CONFIRM": "नए ग्रुप को कन्फर्म करें",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "समूह क्रिएट करें",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "इन सभी लोगों के साथ आप पहले से ही ग्रुप में हैं! क्या आप वाकई एक और नया ग्रुप क्रिएट करना चाहते हैं?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "क्रिएट करें",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "उदाहरण",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "ग्रुप DM में {number} मेंबर्स तक हो सकते हैं.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "ग्रुप DM को स्टार्ट करने के लिए आपको **{username}** के साथ फ्रेंड्स बनने की ज़रूरत होती है.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {आप 1 और व्यक्ति को जोड़ सकते हैं.} other {आप #ज़्यादा लोगों को जोड़ सकते हैं.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "मौजूदा ग्रुप",
   "GROUP_DM_INVITE_SEND_ERROR": "इनवाइट भेजे नहीं जा सके, कृपया फिर से कोशिश करें.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "'{name}' छोड़ दें",
   "MUTUAL_GUILDS_COUNT": "{count, number} म्यूचुअल सर्वर",
   "NEW_MESSAGE": "नया मैसेज",
+  "RATE_LIMITED_TRY_AGAIN_IN": "{duration} में फिर से कोशिश करें",
   "REMOVE_ICON": "आइकॉन को रिमूव करें"
 }

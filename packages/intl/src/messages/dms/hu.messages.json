@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Adj meg barátokat az üzenetküldés megkezdéséhez.",
   "ADD_TO_DM": "Hozzáadás DM-hez",
   "CHANGE_ICON": "Ikoncsere",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Kiválasztás törölve. Nincsenek csoportos közvetlen üzenetek kiválasztva.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Mellőzött",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Potenciális kéretlen tartalom",
   "GDM_NAME_INPUT_LABEL": "Csoport neve (opcionális)",
+  "GROUP_DM_ADD_FRIENDS": "Barátok hozzáadása a csoporthoz",
   "GROUP_DM_INVITE_CONFIRM": "Új csoport megerősítése",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Csoport létrehozása",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Már van egy csoportod ezekkel az emberekkel. Biztosan szeretnél egy újat létrehozni?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Létrehozás",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "példa",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "A csoportos DM-eknek legfeljebb {number} tagjuk lehet.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "**{username}** barátjának kell lenned, hogy csoportos közvetlen üzenetet hozz létre.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {1 további személyt adhatsz hozzá.} other {# további személyt adhatsz hozzá.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Meglévő csoportok",
   "GROUP_DM_INVITE_SEND_ERROR": "A meghívók elküldése sikertelen. Próbáld újra.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "'{name}' elhagyása",
   "MUTUAL_GUILDS_COUNT": "{count, number} közös szerver",
   "NEW_MESSAGE": "Új üzenet",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Próbáld újra ennyi idő múlva: {duration}",
   "REMOVE_ICON": "Ikon eltávolítása"
 }

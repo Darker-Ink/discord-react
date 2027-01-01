@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Dodaj prijatelje da počneš slati poruke.",
   "ADD_TO_DM": "Dodaj u direktne poruke",
   "CHANGE_ICON": "Promijeni ikonu",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Odabir je poništen. Nije odabrana nijedna grupna direktna poruka.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignoriran",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Mogući spam",
   "GDM_NAME_INPUT_LABEL": "Naziv grupe (nije obavezan)",
+  "GROUP_DM_ADD_FRIENDS": "Dodaj prijatelje u izravnu poruku",
   "GROUP_DM_INVITE_CONFIRM": "Potvrdi novu grupu",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Napravi grupu",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Već imaš jednu grupu u kojoj si s tim ljudima! Želiš li sigurno praviti još jednu?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Napravi",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "primjer",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Grupne direktne poruke mogu imati do {number} članova.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Morate biti prijatelji **{username}** da biste počeli grupni DM.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Možeš dodati još # osobu.} few {Možeš dodati još # osobe.} other {Možeš dodati još # osoba.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Postojeće grupe",
   "GROUP_DM_INVITE_SEND_ERROR": "Nije moguće poslati pozivnice, pokušaj ponovno.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Napusti '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# zajednički server} few {# zajednička servera} other {# zajedničkih servera}}",
   "NEW_MESSAGE": "Nova poruka",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Probaj ponovno za {duration}",
   "REMOVE_ICON": "Ukloni ikonu"
 }

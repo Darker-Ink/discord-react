@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "フレンドを追加してメッセージを開始します。",
   "ADD_TO_DM": "DMに追加",
   "CHANGE_ICON": "アイコン\nを変更",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "選択を解除しました。選択されているグループDMはありません。",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "無視設定済み",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "スパムの可能性があります",
   "GDM_NAME_INPUT_LABEL": "グループ名（オプション）",
+  "GROUP_DM_ADD_FRIENDS": "DMにフレンドを追加",
   "GROUP_DM_INVITE_CONFIRM": "新しいグループの確認",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "グループの作成",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "このメンバーのいるグループが既にあります。本当に新しいグループを作成しますか？",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "新規作成",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "例",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "グループDMには最大{number}人のメンバーが参加できます。",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "グループDMを始めるには、**{username}**と友達でいる必要があります。",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "あと{number}人追加できます。",
   "GROUP_DM_INVITE_SELECT_EXISTING": "既存のグループ",
   "GROUP_DM_INVITE_SEND_ERROR": "招待を送信できませんでした。もう一度お試しください。",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "「{name}」から脱退",
   "MUTUAL_GUILDS_COUNT": "{count, number}件の共通のサーバー",
   "NEW_MESSAGE": "新しいメッセージ",
+  "RATE_LIMITED_TRY_AGAIN_IN": "{duration}以内に再試行",
   "REMOVE_ICON": "アイコンを削除"
 }

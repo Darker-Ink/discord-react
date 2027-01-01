@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Adaugă prieteni pentru a începe să trimiți mesaje.",
   "ADD_TO_DM": "Adaugă la DM",
   "CHANGE_ICON": "Schimbă\npictograma",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Selecție ștearsă. Nu ai DM-uri de grup selectate.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignorat",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Spam potențial",
   "GDM_NAME_INPUT_LABEL": "Nume grup (opțional)",
+  "GROUP_DM_ADD_FRIENDS": "Adaugă prieteni în conversația prin mesaje directe",
   "GROUP_DM_INVITE_CONFIRM": "Confirmă noul grup",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Creează grupul",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Ai deja un grup cu aceste persoane! Sigur vrei să creezi unul nou?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Creează",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "exemplu",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "DM-urile de grup pot avea până la {number} membri.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Trebuie să fii prieten cu **{username}** pentru a începe un grup de mesaje directe.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Poți adăuga încă 1 persoană.} other {Poți adăuga încă # persoane.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Grupuri existente",
   "GROUP_DM_INVITE_SEND_ERROR": "Nu s-au putut trimite invitațiile. Încearcă din nou.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Părăsește '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# server comun} other {# servere comune}}",
   "NEW_MESSAGE": "Mesaj nou",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Încearcă din nou în {duration}",
   "REMOVE_ICON": "Elimină pictograma"
 }

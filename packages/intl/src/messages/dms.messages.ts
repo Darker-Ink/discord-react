@@ -3,6 +3,7 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './dms' };
 
 export default defineMessages({
+  ADD_FRIENDS_TO_START_MESSAGING: 'Add friends to start messaging.',
   ADD_TO_DM: 'Add to DM',
   CHANGE_ICON: 'Change\nIcon',
   CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION: 'Cleared selection. No Group DMs selected.',
@@ -45,6 +46,7 @@ export default defineMessages({
   FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED: 'Ignored',
   FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM: 'Potential spam',
   GDM_NAME_INPUT_LABEL: 'Group Name (optional)',
+  GROUP_DM_ADD_FRIENDS: 'Add Friends to DM',
   GROUP_DM_INVITE_CONFIRM: 'Confirm New Group',
   GROUP_DM_INVITE_CONFIRM_BUTTON: 'Create Group',
   GROUP_DM_INVITE_CONFIRM_DESCRIPTION:
@@ -60,6 +62,7 @@ export default defineMessages({
   GROUP_DM_INVITE_LINK_CREATE: 'Create',
   GROUP_DM_INVITE_LINK_EXAMPLE: 'example',
   GROUP_DM_INVITE_MEMBER_LIMIT: 'Group DMs can have up to {number} members.',
+  GROUP_DM_INVITE_NOT_FRIENDS: 'You need to be friends with **{username}** to start a group DM.',
   GROUP_DM_INVITE_RECIPIENT_RESULTS: 'Recipient results',
   GROUP_DM_INVITE_REMAINING_PEOPLE:
     '{number, plural, one {You can add 1 more person.} other {You can add # more people.}}',
@@ -86,5 +89,6 @@ export default defineMessages({
   LEAVE_GROUP_DM_TITLE: "Leave '{name}'",
   MUTUAL_GUILDS_COUNT: '{count, plural, one {# Mutual Server} other {# Mutual Servers}}',
   NEW_MESSAGE: 'New Message',
+  RATE_LIMITED_TRY_AGAIN_IN: 'Try again in {duration}',
   REMOVE_ICON: 'Remove Icon',
 });

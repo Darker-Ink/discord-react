@@ -1,10 +1,11 @@
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
-import { LockIcon, Modal, RadioGroup, Stack, Switch, type ModalRenderProps } from 'discord-mana';
+import { Anchor, LockIcon, Modal, RadioGroup, Stack, Switch, type ModalRenderProps } from 'discord-mana';
 import { getChannelLabel } from '@/shared/lib/channels';
 import type { NewChannelOptions, NewChannelState } from '@/features/channels/hooks/useNewChannel';
 import { canCreateType, createTypeOptions, type CreatableChannelType } from '@/features/channels/lib/channelTypes';
+import { channelModals } from '@/features/channels/modals';
 import { AnnouncementNote } from './AnnouncementNote';
 import { ChannelErrorNotice } from './ChannelErrorNotice';
 import { ChannelNameField } from './ChannelNameField';
@@ -60,7 +61,13 @@ export const ChannelDetailsStep = ({
   if (duplicateOf) {
     helperText = intl.format(t.CLONE_CHANNEL_HELP, { name: getChannelLabel(duplicateOf) });
   } else if (initialType === ChannelType.GuildForum) {
-    helperText = intl.format(t.FORUM_CHANNEL_NAME_NOTE, { forumUpsellHook: () => null });
+    helperText = intl.format(t.FORUM_CHANNEL_NAME_NOTE, {
+      forumUpsellHook: (text, key) => (
+        <Anchor key={key} onClick={() => void channelModals.forumExamples.open()}>
+          {text}
+        </Anchor>
+      ),
+    });
   }
 
   return (

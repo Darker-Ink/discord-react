@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Aggiungi degli amici per iniziare a inviare messaggi.",
   "ADD_TO_DM": "Aggiungi al MD",
   "CHANGE_ICON": "Cambia\nicona",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Selezione annullata. Nessuna chat di gruppo selezionata.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignorato",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Spam potenziale",
   "GDM_NAME_INPUT_LABEL": "Nome del gruppo (opzionale)",
+  "GROUP_DM_ADD_FRIENDS": "Aggiungi amici al messaggio diretto",
   "GROUP_DM_INVITE_CONFIRM": "Conferma nuovo gruppo",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Crea gruppo",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Hai già un gruppo con queste persone! Vuoi davvero crearne uno nuovo?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Crea",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "esempio",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Le chat di gruppo possono ospitare fino a {number} membri.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Devi essere amico di **{username}** per poter creare una chat di gruppo.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Puoi aggiungere ancora 1 persona.} other {Puoi aggiungere ancora # persone.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Gruppi esistenti",
   "GROUP_DM_INVITE_SEND_ERROR": "Impossibile inviare gli inviti. Riprova.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Esci da «{name}»",
   "MUTUAL_GUILDS_COUNT": "{count, number} server in comune",
   "NEW_MESSAGE": "Nuovo messaggio",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Riprova tra {duration}",
   "REMOVE_ICON": "Rimuovi l'icona"
 }

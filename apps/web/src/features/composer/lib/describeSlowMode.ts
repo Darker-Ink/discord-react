@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { splitDuration } from './formatDuration';
+import { splitDuration } from '@/shared/lib/formatDuration';
 
 /** How often people can write, for an interval in seconds. */
 export const describeSlowMode = (interval: number) => {

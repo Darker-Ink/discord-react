@@ -19,8 +19,13 @@ import { RecipientSearch } from './RecipientSearch';
 interface AddToGroupModalProps extends ModalRenderProps {
   friends: Recipient[];
 
-  /** People from the user's servers who aren't friends. */
+  /** People from the user's servers who aren't friends. Undefined when the user isn't in a server. */
   serverMembers?: Recipient[];
+
+  /** More of them are being looked for. */
+  isSearching?: boolean;
+
+  onSearch?: (query: string) => void;
 
   /** The conversation to add people to. Without it, a new one is made. */
   conversation?: Conversation;
@@ -43,7 +48,9 @@ const getTitle = (conversation: Conversation | undefined) => {
 /** Starts a conversation, or adds people to one. */
 export const AddToGroupModal = ({
   friends,
-  serverMembers = [],
+  serverMembers,
+  isSearching = false,
+  onSearch,
   conversation,
   groups = [],
   limit = GROUP_LIMIT,
@@ -63,7 +70,9 @@ export const AddToGroupModal = ({
 
   const picker = useRecipientPicker({
     friends: friends.filter(canPick),
-    serverMembers: serverMembers.filter(canPick),
+    serverMembers: serverMembers?.filter(canPick),
+    isSearching,
+    onSearch,
     isIncluded,
     limit: spots,
   });

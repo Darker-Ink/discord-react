@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Mesajlaşmaya başlamak için arkadaş ekle.",
   "ADD_TO_DM": "DM'ye ekle",
   "CHANGE_ICON": "Simge Değiştir",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Seçim temizlendi. Hiçbir Grup DM'si seçilmedi.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Yok Sayıldı",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Olası Spam",
   "GDM_NAME_INPUT_LABEL": "Grup Adı (isteğe bağlı)",
+  "GROUP_DM_ADD_FRIENDS": "DM'ye Arkadaş Ekle",
   "GROUP_DM_INVITE_CONFIRM": "Yeni Grubu Onayla",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Grup Oluştur",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Bu insanların bulunduğu bir sunucun var zaten! Yeni bir tane oluşturmak istediğine emin misin?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Oluştur",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "örnek",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Grup DM'lerinde en fazla {number} üye olabilir.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Bir grup DM başlatabilmek için **{username}** ile arkadaş olman gerekiyor.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {1 kişi daha ekleyebilirsin.} other {# kişi daha ekleyebilirsin.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Mevcut Gruplar",
   "GROUP_DM_INVITE_SEND_ERROR": "Davetler gönderilemedi, lütfen tekrar dene.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "'{name}' Grubundan Ayrıl",
   "MUTUAL_GUILDS_COUNT": "{count, number} Ortak Sunucu",
   "NEW_MESSAGE": "Yeni Mesaj",
+  "RATE_LIMITED_TRY_AGAIN_IN": "{duration} içinde tekrar dene",
   "REMOVE_ICON": "Simgeyi Kaldır"
 }

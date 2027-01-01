@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Добавьте друзей, чтобы отправлять сообщения.",
   "ADD_TO_DM": "Добавить в беседу",
   "CHANGE_ICON": "Сменить\nзначок",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Выбор отменён. Нет выбранных групповых чатов.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "В игноре",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Потенциальный спам",
   "GDM_NAME_INPUT_LABEL": "Название группы (необязательно)",
+  "GROUP_DM_ADD_FRIENDS": "Добавить друзей в беседу",
   "GROUP_DM_INVITE_CONFIRM": "Подтвердить новую группу",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Создать группу",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "У вас уже есть группа с этими людьми! Вы уверены, что хотите создать новую группу?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Создать",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "пример",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "В групповом чате может участвовать до {number} пользователей.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Вы должны быть в друзьях у **{username}**, чтобы начать групповой чат.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Вы можете добавить ещё # человека.} other {Вы можете добавить ещё # человек.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Существующие группы",
   "GROUP_DM_INVITE_SEND_ERROR": "Не удалось отправить приглашения. Попробуйте ещё раз.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Покинуть '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# общий сервер} few {# общих сервера} other {# общих серверов}}",
   "NEW_MESSAGE": "Новое сообщение",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Попробуйте ещё раз через {duration}",
   "REMOVE_ICON": "Удалить значок"
 }

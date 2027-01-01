@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Πρόσθεσε φίλους για να ξεκινήσεις την αποστολή μηνυμάτων.",
   "ADD_TO_DM": "Προσθήκη στο ΑΜ",
   "CHANGE_ICON": "Αλλαγή\nεικονιδίου",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Η επιλογή εκκαθαρίστηκε. Δεν επιλέχθηκαν ομαδικά ΑΜ.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Σε αγνόηση",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Πιθανά ανεπιθύμητα",
   "GDM_NAME_INPUT_LABEL": "Όνομα ομάδας (προαιρετικό)",
+  "GROUP_DM_ADD_FRIENDS": "Προσθέστε φίλους στα άμεσα μηνύματα",
   "GROUP_DM_INVITE_CONFIRM": "Επιβεβαίωση Nέας Oμάδας",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Δημιουργία Oμάδας",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Έχεις ήδη μια ομάδα με αυτά τα άτομα! Σίγουρα θέλεις να δημιουργήσεις μια νέα ομάδα;",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Δημιουργία",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "παράδειγμα",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Τα ομαδικά ΑΜ μπορούν να έχουν έως {number} μέλη.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Πρέπει να είσαι φίλος/η με τους **{username}** για να ξεκινήσετε μια ομαδική άμεση συνομιλία.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Μπορείς να προσθέσεις 1 ακόμα άτομο.} other {Μπορείς να προσθέσεις # ακόμα άτομα.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Υπάρχουσες ομάδες",
   "GROUP_DM_INVITE_SEND_ERROR": "Δεν ήταν δυνατή η αποστολή προσκλήσεων, προσπάθησε ξανά.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Αποχώρηση από το '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# κοινός διακομιστής} other {# κοινοί διακομιστές}}",
   "NEW_MESSAGE": "Νέο μήνυμα",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Προσπάθησε ξανά σε {duration}",
   "REMOVE_ICON": "Αφαίρεση του εικονιδίου"
 }

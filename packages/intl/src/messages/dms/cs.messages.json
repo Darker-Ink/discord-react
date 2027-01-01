@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Přidej přátele a začni posílat zprávy.",
   "ADD_TO_DM": "Přidat do PZ",
   "CHANGE_ICON": "Změnit ikonu",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Výběr zrušen. Nejsou vybrány žádné skupinové PZ.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignorováno",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Podezření na spam",
   "GDM_NAME_INPUT_LABEL": "Název skupiny (nepovinný)",
+  "GROUP_DM_ADD_FRIENDS": "Přidejte přátele do PZ",
   "GROUP_DM_INVITE_CONFIRM": "Potvrdit novou skupinu",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Vytvořit skupinu",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "S těmito lidmi už skupinu máš! Určitě chceš vytvořit novou?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Vytvořit",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "příklad",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Skupinové PZ mohou mít až {number} členů.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Abys mohl/a zahájit skupinovou přímou zprávu, musíte být přátelé s **{username}**.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Můžeš přidat ještě 1 člověka.} few {Můžeš přidat ještě # další lidi.} other {Můžeš přidat ještě # dalších lidí.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Existující skupiny",
   "GROUP_DM_INVITE_SEND_ERROR": "Pozvánky se nepodařilo odeslat, zkus to prosím znovu.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Opustit „{name}“",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# společný server} few {# společné servery} other {# společných serverů}}",
   "NEW_MESSAGE": "Nová zpráva",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Zkus to znovu za {duration}",
   "REMOVE_ICON": "Odebrat ikonu"
 }

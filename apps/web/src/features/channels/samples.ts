@@ -96,6 +96,8 @@ export const samples: ModalSamples = {
       return channelModals.createChannel.open({ ...createOptions, initialType: ChannelType.GuildForum });
     },
 
+    'Forum examples': () => channelModals.forumExamples.open(),
+
     'Create stage': () => {
       return channelModals.createChannel.open({ ...createOptions, initialType: ChannelType.GuildStageVoice });
     },

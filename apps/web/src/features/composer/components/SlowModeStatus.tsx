@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { Text, TimerIcon, Tooltip } from 'discord-mana';
 import { useCooldown, useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
 import { describeSlowMode } from '@/features/composer/lib/describeSlowMode';
-import { formatClock } from '@/features/composer/lib/formatDuration';
+import { formatClock } from '@/shared/lib/formatDuration';
 import styles from './SlowModeStatus.module.css';
 
 interface SlowModeStatusProps {

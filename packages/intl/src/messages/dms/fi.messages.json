@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Aloita viestintä lisäämällä kavereita.",
   "ADD_TO_DM": "Lisää yksityisviestiketjuun",
   "CHANGE_ICON": "Vaihda\nkuvake",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Valinta tyhjennettiin. Ryhmäkeskusteluja ei valittuna.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ohitettu",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Mahdollinen roskaviesti",
   "GDM_NAME_INPUT_LABEL": "Ryhmän nimi (valinnainen)",
+  "GROUP_DM_ADD_FRIENDS": "Lisää kavereita keskusteluun",
   "GROUP_DM_INVITE_CONFIRM": "Vahvista uusi ryhmä",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Luo ryhmä",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Sinulla on jo ryhmä näiden henkilöiden kanssa! Haluatko varmasti luoda uuden ryhmän?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Luo",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "esimerkki",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Ryhmäkeskusteluissa voi olla enintään {number} jäsentä.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Sinun on oltava käyttäjän **{username}** kaveri, jotta voisit aloittaa ryhmäkeskustelun.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Voit lisätä vielä 1 uuden henkilön.} other {Voit lisätä vielä # uutta henkilöä.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Olemassa olevat ryhmät",
   "GROUP_DM_INVITE_SEND_ERROR": "Kutsuja ei voitu lähettää, yritä myöhemmin uudelleen.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Hylkää {name}",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# yhteinen palvelin} other {# yhteistä palvelinta}}",
   "NEW_MESSAGE": "Uusi viesti",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Yritä uudelleen, kun {duration} on kulunut",
   "REMOVE_ICON": "Poista kuvake"
 }

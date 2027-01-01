@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "新增好友，開始傳送訊息。",
   "ADD_TO_DM": "新增至私訊",
   "CHANGE_ICON": "更改\n圖示",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "已清除所選人名。未選擇群組訊息。",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "忽略",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "潛在濫發訊息",
   "GDM_NAME_INPUT_LABEL": "群組名稱 (選填)",
+  "GROUP_DM_ADD_FRIENDS": "加入好友到私訊",
   "GROUP_DM_INVITE_CONFIRM": "確認新群組",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "建立群組",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "您已經與這群人建立群組了！您確定要建立新群組嗎？",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "建立",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "範例",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "群組訊息最多可包含 {number} 名成員。",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "您需要跟 **{username}** 成為好友，才能開始群體訊息。",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "您還可以新增 {number, number} 個人。",
   "GROUP_DM_INVITE_SELECT_EXISTING": "現有的群組",
   "GROUP_DM_INVITE_SEND_ERROR": "無法傳送邀請，請再試一次。",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "'{name}' 退出",
   "MUTUAL_GUILDS_COUNT": "{count, number} 個共同伺服器",
   "NEW_MESSAGE": "新訊息",
+  "RATE_LIMITED_TRY_AGAIN_IN": "請在 {duration} 後再試一次",
   "REMOVE_ICON": "移除圖示"
 }

@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Додайте друзів, щоб почати надсилати повідомлення.",
   "ADD_TO_DM": "Додати до ПП",
   "CHANGE_ICON": "Змінити\nпіктограму",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Вибір скасовано. Групові чати не вибрано.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ігнорується",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Потенційний спам",
   "GDM_NAME_INPUT_LABEL": "Назва групи (необов'язково)",
+  "GROUP_DM_ADD_FRIENDS": "Додати друзів до ПП",
   "GROUP_DM_INVITE_CONFIRM": "Підтвердити нову групу",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Створити групу",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "У тебе вже є група з цими людьми! Ти дійсно хочеш створити нову групу?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Створити",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "приклад",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Максимум учасників у групових приватних чатах: {number}",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Ви повинні бути друзями з **{username}**, щоб створити груповий приватний чат.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "Ви можете додати ще {number, plural, one {# людину} few {# людей} many {# людей} other {# людини}}.",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Існуючі групи",
   "GROUP_DM_INVITE_SEND_ERROR": "Не вдалося надіслати запрошення, спробуйте ще раз.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Покинути {name}",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# спільний сервер} few {# спільних сервера} other {# спільних серверів}}",
   "NEW_MESSAGE": "Нове повідомлення",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Спробуйте ще раз через {duration}",
   "REMOVE_ICON": "Видалити піктограму"
 }

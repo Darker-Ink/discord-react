@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Ajoute des ami(e)s pour commencer à envoyer des messages.",
   "ADD_TO_DM": "Ajouter au MP",
   "CHANGE_ICON": "Changer\nl'icône",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Sélection effacée. Aucun groupe privé sélectionné.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignoré",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Spam potentiel",
   "GDM_NAME_INPUT_LABEL": "Nom du groupe (facultatif)",
+  "GROUP_DM_ADD_FRIENDS": "Ajouter des amis au groupe privé",
   "GROUP_DM_INVITE_CONFIRM": "Confirmer le nouveau groupe",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Créer un groupe",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Tu as déjà un groupe avec ces personnes ! Tu es sûr(e) de vouloir en créer un nouveau ?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Créer",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "exemple",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Les groupes privés peuvent contenir jusqu'à {number} membres.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Tu dois être ami(e) avec **{username}** pour former un groupe privé.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Tu peux ajouter 1 personne supplémentaire.} other {Tu peux ajouter # personnes supplémentaires.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Groupes existants",
   "GROUP_DM_INVITE_SEND_ERROR": "Impossible d'envoyer des invitations, merci de réessayer.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Quitter '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# serveur en commun} other {# serveurs en commun}}",
   "NEW_MESSAGE": "Nouveau message",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Réessaie dans {duration}",
   "REMOVE_ICON": "Supprimer l'icône"
 }

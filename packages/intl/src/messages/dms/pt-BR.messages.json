@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Adiciona amigos para começar a conversar.",
   "ADD_TO_DM": "Adicionar às DMs",
   "CHANGE_ICON": "Mudar\nícone",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Seleção desfeita. Nenhum grupo privado selecionado.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignorados",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Spam em potencial",
   "GDM_NAME_INPUT_LABEL": "Nome do grupo (opcional)",
+  "GROUP_DM_ADD_FRIENDS": "Adicionar amigos à DM",
   "GROUP_DM_INVITE_CONFIRM": "Confirmar novo grupo",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Criar grupo",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Você já tem um grupo com essas pessoas! Deseja mesmo criar outro?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Criar",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "exemplo",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Grupos privados podem ter até {number} membros.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Você precisa ser amigo de **{username}** para criar um grupo privado.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Você pode adicionar mais uma pessoa.} other {Você pode adicionar mais # pessoas.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Grupos existentes",
   "GROUP_DM_INVITE_SEND_ERROR": "Não foi possível enviar os convites, tente novamente.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Sair de \"{name}\"",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# servidor mútuo} other {# servidores mútuos}}",
   "NEW_MESSAGE": "Nova mensagem",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Tente novamente em {duration}",
   "REMOVE_ICON": "Remover o ícone"
 }

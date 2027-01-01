@@ -1,12 +1,13 @@
 import { intl, t } from '@discord/i18n';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { getGroupIconURL } from '@/shared/lib/cdn';
 import { client } from '@/shared/lib/client';
 import { discardChanges } from '@/features/dms/lib/confirms';
 import { getDefaultGroupName, type GroupSummary } from '@/features/dms/lib/groups';
 import { EDIT_GROUP_KEY } from '@/features/dms/lib/editGroup';
-import { FormModal, useCloseGuard } from '@/features/modals';
+import { showRateLimit } from '@/features/dms/lib/rateLimitAlert';
+import { FormModalFrame, useCloseGuard } from '@/features/modals';
 import { GroupIconEditor } from './GroupIconEditor';
 
 const ICON_SIZE = 240;
@@ -17,7 +18,6 @@ interface EditGroupModalProps extends ModalRenderProps {
 
 export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupModalProps) => {
   const [name, setName] = useState(group.name ?? '');
-  const isSaved = useRef(false);
 
   // Undefined until it's changed, null when it's removed.
   const [newIcon, setNewIcon] = useState<string | null>();
@@ -26,17 +26,22 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
   const hasNewName = name !== (group.name ?? '');
   const hasChanges = hasNewName || newIcon !== undefined;
 
+  // It closes without waiting for the answer.
   const save = async () => {
-    await client.privateChannels.edit(group.id, {
-      ...(hasNewName && { name }),
-      ...(newIcon !== undefined && { icon: newIcon }),
-    });
+    onClose();
 
-    isSaved.current = true;
+    try {
+      await client.privateChannels.edit(group.id, {
+        ...(hasNewName && { name }),
+        ...(newIcon !== undefined && { icon: newIcon }),
+      });
+    } catch (error) {
+      showRateLimit(error);
+    }
   };
 
   const handleClose = () => {
-    if (hasChanges && !isSaved.current) {
+    if (hasChanges) {
       void discardChanges.open({ onDiscard: onClose });
     } else {
       onClose();
@@ -46,13 +51,13 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
   useCloseGuard(EDIT_GROUP_KEY, handleClose);
 
   return (
-    <FormModal
+    <FormModalFrame
       transitionState={transitionState}
       onClose={handleClose}
       title={intl.string(t.EDIT_GDM)}
       submitText={intl.string(t.SAVE)}
       canSubmit={hasChanges}
-      onSubmit={save}
+      form={{ submit: save, isPending: false }}
     >
       <Stack gap={24}>
         <Stack gap={12} align="center">
@@ -78,6 +83,6 @@ export const EditGroupModal = ({ group, transitionState, onClose }: EditGroupMod
           autoFocus
         />
       </Stack>
-    </FormModal>
+    </FormModalFrame>
   );
 };

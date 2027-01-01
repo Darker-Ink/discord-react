@@ -1,4 +1,5 @@
 import { sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { client } from '@/shared/lib/client';
 import type { GroupSummary } from './lib/groups';
 import type { Recipient } from './lib/recipients';
 import { dmModals } from './modals';
@@ -17,6 +18,13 @@ const people = { friends, serverMembers: [{ ...locke, mutualGuilds: [sampleGuild
 const group: GroupSummary = { id: '1300000000000000000', name: 'Soup Club', recipients: [nelly, phibi] };
 const cakeClub: GroupSummary = { id: '1310000000000000000', name: 'Cake Club', recipients: [cap, nelly] };
 
+const strangerDM = { id: '700', recipients: [nelly], isGroup: false };
+
+const friendActions = {
+  onSendRequest: (username: string) => void client.relationships.addByUsername(username, { location: 'Group DM' }),
+  onAddFriends: () => console.info('Add friends'),
+};
+
 const fullGroup: GroupSummary = {
   ...group,
   id: '1320000000000000000',
@@ -33,6 +41,18 @@ export const samples: ModalSamples = {
   title: 'Direct messages',
   modals: {
     'New message': () => dmModals.addToGroup.open({ ...people, groups: [cakeClub] }),
+
+    'Looking for server members': () => dmModals.addToGroup.open({ ...people, isSearching: true }),
+    'New message without servers': () => dmModals.addToGroup.open({ friends }),
+    'New message without friends': () => dmModals.addFriendsFirst.open(friendActions),
+
+    'Add to DM with a stranger': () => {
+      return dmModals.addFriendsFirst.open({ ...friendActions, conversation: strangerDM });
+    },
+
+    'Add to DM after a friend request': () => {
+      return dmModals.addFriendsFirst.open({ ...friendActions, conversation: strangerDM, hasSentRequest: true });
+    },
 
     'Add to DM': () =>
       dmModals.addToGroup.open({

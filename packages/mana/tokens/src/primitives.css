@@ -276,6 +276,8 @@
   --blurple-1-hsl: 230.4 calc(var(--saturation-factor, 1) * 100%) 95.098%;
   --blurple-3: hsl(var(--blurple-3-hsl)/1);
   --blurple-3-hsl: 230.625 calc(var(--saturation-factor, 1) * 100%) 93.725%;
+  --blurple-4: hsl(var(--blurple-4-hsl)/1);
+  --blurple-4-hsl: 228.333 calc(var(--saturation-factor, 1) * 100%) 92.941%;
   --blurple-8: hsl(var(--blurple-8-hsl)/1);
   --blurple-8-hsl: 228 calc(var(--saturation-factor, 1) * 100%) 90.196%;
   --blurple-10: hsl(var(--blurple-10-hsl)/1);
@@ -754,6 +756,8 @@
   --black-hsl: 0 calc(var(--saturation-factor, 1) * 0%) 0%;
   --brand-160: var(--blurple-1);
   --brand-160-hsl: var(--blurple-1-hsl);
+  --brand-200: var(--blurple-4);
+  --brand-200-hsl: var(--blurple-4-hsl);
   --brand-260: var(--blurple-10);
   --brand-260-hsl: var(--blurple-10-hsl);
   --brand-300: var(--blurple-15);

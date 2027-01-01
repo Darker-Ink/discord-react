@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Pridėk draugų, kad galėtum siųsti žinutes.",
   "ADD_TO_DM": "Pridėti į AŽ",
   "CHANGE_ICON": "Keisti\nPiktogramą",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Pasirinkimas išvalytas. Nepasirinkta jokia grupinė AŽ.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignoruojamas (-a)",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Galimas brukalas",
   "GDM_NAME_INPUT_LABEL": "Grupės pavadinimas (neprivaloma)",
+  "GROUP_DM_ADD_FRIENDS": "Pridėti Draugus į AŽ",
   "GROUP_DM_INVITE_CONFIRM": "Patvirtinti naują grupę",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Kurti grupę",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Jau turi šių žmonių grupę! Ar tikrai nori kurti naują grupę?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Sukurti",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "pavyzdys",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Grupinėje AŽ gali būti iki {number} narių.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Turi būti draugais su **{username}**, kad galėtum pradėti grupinę AŽ.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "Gali pridėti dar {number, plural, one {# žmogų} few {# žmones} other {# žmonių}}.",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Esamos grupės",
   "GROUP_DM_INVITE_SEND_ERROR": "Nepavyko išsiųsti kvietimų, pabandyk dar kartą.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Palikti '{name}'",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# bendras serveris} few {# bendri serveriai} other {# bendrų serverių}}",
   "NEW_MESSAGE": "Nauja žinutė",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Bandyk dar kartą po {duration}",
   "REMOVE_ICON": "Pašalinti Piktogramą"
 }

@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Добави приятели, за да започнеш да изпращаш съобщения.",
   "ADD_TO_DM": "Добавяне към ДС",
   "CHANGE_ICON": "Промяна\nна иконата",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Изборът е изчистен. Няма избрани директни съобщения към група.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Игнорирано",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Потенциален спам",
   "GDM_NAME_INPUT_LABEL": "Име на групата (по избор)",
+  "GROUP_DM_ADD_FRIENDS": "Добавяне на приятели в DM",
   "GROUP_DM_INVITE_CONFIRM": "Потвърди нова група",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Създай група",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Вече имаш група с тези хора! Наистина ли искаш да създадеш нова?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Създаване",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "пример",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "В директните съобщения към група може да имат до {number} членове.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Трябва да си приятел с **{username}**, за да стартираш групово DM.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Можеш да добавиш още 1 човек.} other {Можеш да добавиш още # души.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Съществуващи групи",
   "GROUP_DM_INVITE_SEND_ERROR": "Неуспешно изпращане на покани, опитай отново.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "Напускане на „{name}“",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# общ сървър} other {# общи сървъра}}",
   "NEW_MESSAGE": "Ново съобщение",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Опитай отново след {duration}",
   "REMOVE_ICON": "Премахване на икона"
 }

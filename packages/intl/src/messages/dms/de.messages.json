@@ -1,4 +1,5 @@
 {
+  "ADD_FRIENDS_TO_START_MESSAGING": "Füge Freunde hinzu, um Nachrichten zu schreiben.",
   "ADD_TO_DM": "Zur DM hinzufügen",
   "CHANGE_ICON": "Icon\nändern",
   "CLEAN_UP_INACTIVE_GDMS_A11Y_CLEARED_SELECTION": "Auswahl aufgehoben. Keine Gruppenchats ausgewählt.",
@@ -35,6 +36,7 @@
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED": "Ignoriert",
   "FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM": "Potenzieller Spam",
   "GDM_NAME_INPUT_LABEL": "Gruppenname (optional)",
+  "GROUP_DM_ADD_FRIENDS": "Freunde zu Direktnachricht hinzufügen",
   "GROUP_DM_INVITE_CONFIRM": "Neue Gruppe bestätigen",
   "GROUP_DM_INVITE_CONFIRM_BUTTON": "Gruppe erstellen",
   "GROUP_DM_INVITE_CONFIRM_DESCRIPTION": "Du bist mit diesen Leuten bereits in einer Gruppe! Bist du sicher, dass du eine neue erstellen möchtest?",
@@ -49,6 +51,7 @@
   "GROUP_DM_INVITE_LINK_CREATE": "Erstellen",
   "GROUP_DM_INVITE_LINK_EXAMPLE": "Beispiel",
   "GROUP_DM_INVITE_MEMBER_LIMIT": "Gruppenchats können bis zu {number} Mitglieder haben.",
+  "GROUP_DM_INVITE_NOT_FRIENDS": "Du musst mit **{username}** befreundet sein, um den Gruppenchat zu starten.",
   "GROUP_DM_INVITE_REMAINING_PEOPLE": "{number, plural, one {Du kannst 1 weitere Person hinzufügen.} other {Du kannst # weitere Personen hinzufügen.}}",
   "GROUP_DM_INVITE_SELECT_EXISTING": "Bestehende Gruppen",
   "GROUP_DM_INVITE_SEND_ERROR": "Einladungen konnten nicht gesendet werden. Bitte versuch es noch einmal.",
@@ -69,5 +72,6 @@
   "LEAVE_GROUP_DM_TITLE": "„{name}“ verlassen",
   "MUTUAL_GUILDS_COUNT": "{count, plural, one {# gemeinsamer Server} other {# gemeinsame Server}}",
   "NEW_MESSAGE": "Neue Nachricht",
+  "RATE_LIMITED_TRY_AGAIN_IN": "Versuche es erneut in {duration}",
   "REMOVE_ICON": "Icon entfernen"
 }
