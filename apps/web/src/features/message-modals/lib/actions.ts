@@ -10,7 +10,9 @@ export const moveScheduledMessage = (scheduledMessageId: string, date: Date) => 
 };
 
 export const createReminder = ({ channel_id, id }: MessageReference, dueAt: Date) => {
-  return request('PUT', Routes.me.savedMessage(channel_id, id), { body: { due_at: dueAt.toISOString() } });
+  return request('PUT', Routes.me.savedMessage(channel_id, id), {
+    body: { due_at: dueAt.toISOString(), source: 'context_menu' },
+  });
 };
 
 /** Sends a poll now, or schedules it. */

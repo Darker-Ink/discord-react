@@ -2,6 +2,7 @@ import { getText } from '@discord/i18n';
 import { useEffect, useLayoutEffect } from 'react';
 import { appearance } from '@discord/settings';
 import { CustomizePanels } from '@/app/layout/CustomizePanels';
+import { InboxButton } from '@/app/layout/InboxButton';
 import { Button, Heading, ScrollerAuto, Select, Text } from 'discord-mana';
 import { useFakeRequests } from '@/features/modal-gallery/hooks/useFakeRequests';
 import { useSampleGroups } from '@/features/modal-gallery/hooks/useSampleGroups';
@@ -67,6 +68,10 @@ export const ModalGallery = () => {
           ))}
         </main>
       </ScrollerAuto>
+
+      <div className={styles.inbox}>
+        <InboxButton />
+      </div>
 
       <CustomizePanels className={styles.customize} />
     </>

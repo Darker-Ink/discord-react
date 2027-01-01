@@ -51,7 +51,7 @@ export const EditAttachmentModal = ({
     >
       <Stack gap={24}>
         <Stack gap={16}>
-          <AttachmentPreview attachment={attachment} />
+          {(canRename || attachment.type === 'image') && <AttachmentPreview attachment={attachment} />}
 
           <TextInput
             label={intl.string(t.UPLOAD_AREA_FILENAME)}

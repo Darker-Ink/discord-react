@@ -38,3 +38,11 @@
   inset-block: 0;
   inset-inline-end: 0;
 }
+
+/* Only for the tip that some modals show there. At the same place as in the app. */
+.inbox {
+  inset-inline-end: 48px;
+  position: fixed;
+  top: 4px;
+  visibility: hidden;
+}

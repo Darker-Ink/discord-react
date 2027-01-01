@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { layout } from '@discord/settings';
-import { CircleQuestionIcon, InboxIcon } from 'discord-mana';
+import { CircleQuestionIcon } from 'discord-mana';
+import { InboxButton } from './InboxButton';
 import { TitleBarButton } from './TitleBarButton';
 import styles from './TitleBar.module.css';
 
@@ -10,7 +11,7 @@ export const TitleBarButtons = () => {
 
   return (
     <div className={styles.buttons}>
-      <TitleBarButton icon={InboxIcon} label={intl.string(t.INBOX)} />
+      <InboxButton />
       {hasHelpButton && <TitleBarButton icon={CircleQuestionIcon} label={intl.string(t.HELP)} />}
     </div>
   );

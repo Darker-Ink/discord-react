@@ -55,5 +55,7 @@ export const linkModals = {
       kind === 'user'
         ? intl.string(t.INACCESSIBLE_USER_LINK_SUBTITLE)
         : intl.string(t.INACCESSIBLE_CHANNEL_LINK_SUBTITLE),
+
+    isButtonFocused: false,
   })),
 };

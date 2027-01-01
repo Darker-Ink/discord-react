@@ -9,4 +9,7 @@
 
 .calendar {
   box-shadow: var(--legacy-elevation-border), var(--legacy-elevation-high);
+
+  /* Counts for whether the calendar still fits below the field. */
+  margin-bottom: 3px;
 }

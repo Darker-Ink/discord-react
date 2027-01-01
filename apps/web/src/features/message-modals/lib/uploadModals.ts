@@ -3,7 +3,10 @@ import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { describeUploadError, formatUploadLimit, type UploadErrorProps } from './uploadErrors';
 
 export const uploadModals = {
-  uploadFailed: defineAlert((props: UploadErrorProps) => describeUploadError(props)),
+  uploadFailed: defineAlert((props: UploadErrorProps) => ({
+    ...describeUploadError(props),
+    isButtonFocused: false,
+  })),
 
   /** The same before anything was sent, for files that can't be added. */
   uploadRejected: defineAlert((props: UploadErrorProps) => ({

@@ -44,10 +44,7 @@ export const WhyMediaIsHiddenModal = ({
           ? intl.string(t.OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V2)
           : intl.format(t.OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_ADULT_V3, { handleOnHelpCenterHook: learnMore })
       }
-      actions={[
-        { ...secondaryAction, variant: 'secondary' },
-        { ...primaryAction, variant: 'primary' },
-      ]}
+      actions={[{ ...secondaryAction, variant: 'secondary' }, primaryAction]}
     />
   );
 };

@@ -16,6 +16,6 @@ export const DangerousLinkModal = ({ url, ...props }: DangerousLinkModalProps) =
     subtitle={intl.format(t.BAD_LINK_WARNING_BODY_V2, {})}
     actions={[{ text: intl.string(t.GO_BACK), onClick: props.onClose }]}
   >
-    <LinkAddress url={url} />
+    <LinkAddress url={url} isRound />
   </ExpressiveModal>
 );

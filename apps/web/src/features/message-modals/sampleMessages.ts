@@ -157,8 +157,21 @@ export const sampleDestinations: Destination[] = [
   { type: 'user', user: sampleUsers.graggle, status: 'offline' },
 ];
 
+/** Discord numbers the components of a form, and their labels are found by that. */
+const withIds = (modal: APIModalInteractionResponseCallbackData): APIModalInteractionResponseCallbackData => {
+  let id = 0;
+
+  const number = <Component extends object>(component: Component): Component => ({
+    ...component,
+    id: ++id,
+    ...('component' in component && { component: number(component.component as object) }),
+  });
+
+  return { ...modal, components: modal.components.map(number) };
+};
+
 /** One of everything that a form from an app can have. */
-export const sampleAppModal = {
+export const sampleAppModal = withIds({
   custom_id: 'recipe',
   title: 'Share a recipe',
   components: [
@@ -226,4 +239,39 @@ export const sampleAppModal = {
       component: { type: ComponentType.Checkbox, custom_id: 'secret' },
     },
   ],
-} satisfies APIModalInteractionResponseCallbackData;
+});
+
+/** What a form asks for that's in the server or on the computer. */
+export const sampleAppModalWithPickers = withIds({
+  custom_id: 'dinner',
+  title: 'Plan a dinner',
+  components: [
+    {
+      type: ComponentType.Label,
+      label: 'Cook',
+      component: { type: ComponentType.UserSelect, custom_id: 'cook' },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Invited roles',
+      description: 'They get a ping',
+      component: { type: ComponentType.RoleSelect, custom_id: 'roles', max_values: 3, placeholder: 'Who may come?' },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Helpers',
+      component: { type: ComponentType.MentionableSelect, custom_id: 'helpers', max_values: 5, required: false },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Where to talk about it',
+      component: { type: ComponentType.ChannelSelect, custom_id: 'place' },
+    },
+    {
+      type: ComponentType.Label,
+      label: 'Menu',
+      description: 'A picture or a document',
+      component: { type: ComponentType.FileUpload, custom_id: 'menu', max_values: 2 },
+    },
+  ],
+});

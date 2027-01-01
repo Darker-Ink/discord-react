@@ -4,6 +4,7 @@ import { Modal, showToast, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { moveScheduledMessage } from '@/features/message-modals/lib/actions';
 import { getScheduleError } from '@/features/message-modals/lib/schedule';
+import { showInboxTip } from '@/shared/lib/inboxTip';
 import { ScheduleFields } from './ScheduleFields';
 
 interface EditScheduledMessageModalProps extends ModalRenderProps {
@@ -22,7 +23,7 @@ export const EditScheduledMessageModal = ({ scheduledMessageId, value, ...props 
     try {
       await moveScheduledMessage(scheduledMessageId, date);
 
-      showToast({ text: intl.string(t.SCHEDULED_MESSAGES_SUCCESSFULLY_EDITED), variant: 'success' });
+      showInboxTip({ text: intl.string(t.SCHEDULED_MESSAGES_SUCCESSFULLY_EDITED), icon: 'clock' });
       onClose();
     } catch (error) {
       showToast({

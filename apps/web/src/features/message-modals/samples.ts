@@ -11,6 +11,7 @@ import {
   publishedMessage,
   reactedMessage,
   sampleAppModal,
+  sampleAppModalWithPickers,
   sampleDestinations,
   sampleImages,
   samplePeople,
@@ -176,6 +177,22 @@ export const samples: ModalSamples = {
       });
     },
 
+    'Edit sent attachment': () => {
+      return messageModals.editAttachment.open({
+        attachment: { filename: picture.filename, type: 'image', url: picture.url },
+        canRename: false,
+        onSave: log('saved'),
+      });
+    },
+
+    'Edit sent video': () => {
+      return messageModals.editAttachment.open({
+        attachment: { filename: 'boat.mp4', type: 'video', description: 'A boat leaves the harbour', isSpoiler: true },
+        canRename: false,
+        onSave: log('saved'),
+      });
+    },
+
     'Edit file': () => {
       return messageModals.editAttachment.open({
         attachment: { filename: 'SPOILER_ending.txt', type: 'file' },
@@ -250,6 +267,10 @@ export const samples: ModalSamples = {
       });
     },
 
+    'Why media is hidden, nothing to mark': () => {
+      return messageModals.whyMediaIsHidden.open({ onOpenSettings: log('settings') });
+    },
+
     'Why media is hidden from teens': () => {
       return messageModals.whyMediaIsHidden.open({ isTeen: true, onOpenSettings: log('settings') });
     },
@@ -299,6 +320,14 @@ export const samples: ModalSamples = {
       return messageModals.interaction.open({
         application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
         modal: sampleAppModal,
+        onSubmit: () => new Promise((_, reject) => setTimeout(reject, 300)),
+      });
+    },
+
+    'App modal with pickers': () => {
+      return messageModals.interaction.open({
+        application: { id: '800', name: 'Soup Bot', icon_url: getDefaultAvatarURL(sampleUsers.cap, 128) },
+        modal: sampleAppModalWithPickers,
         onSubmit: () => new Promise((_, reject) => setTimeout(reject, 300)),
       });
     },

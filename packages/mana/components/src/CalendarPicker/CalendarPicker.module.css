@@ -49,13 +49,10 @@
 
 .navigation::before {
   background-color: var(--calendar-arrow);
-  clip-path: polygon(0 17%, 25% 0, 100% 50%, 25% 100%, 0 83%, 50% 50%);
   content: '';
-  height: 12px;
   inset: 0;
-  margin: auto;
+  mask: url('./arrow.svg') center / 6px 12px no-repeat;
   position: absolute;
-  width: 6px;
 }
 
 .navigation:focus-visible {
@@ -149,6 +146,10 @@
 .keyboardSelected {
   background-color: var(--brand-500);
   color: var(--white);
+}
+
+.outside:hover {
+  color: var(--calendar-text-muted);
 }
 
 .disabled,

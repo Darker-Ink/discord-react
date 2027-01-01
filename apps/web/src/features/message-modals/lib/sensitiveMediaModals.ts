@@ -15,5 +15,6 @@ export const sensitiveMediaModals = {
   tooLateToMarkAsNotSensitive: defineAlert(() => ({
     title: intl.string(t.SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_HEADER),
     subtitle: intl.string(t.SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_BODY),
+    isButtonFocused: false,
   })),
 };

@@ -1,0 +1,27 @@
+.wrapper {
+  display: inline-flex;
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+}
+
+/* Where the tip points to. */
+.anchor {
+  bottom: 4px;
+  height: 1px;
+  inset-inline: 0;
+  position: absolute;
+  transform: translateX(4px);
+}
+
+:global(.full-motion) .pulsing {
+  animation: inbox-pulse 0.6s ease-out;
+}
+
+@keyframes inbox-pulse {
+  35% {
+    transform: scale(1.35);
+  }
+}
