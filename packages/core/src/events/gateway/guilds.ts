@@ -1,6 +1,6 @@
 import type { APIRole, APIUser } from 'discord-api-types/v10';
 import type { GuildBundle } from '@core/gateway/normalize';
-import type { GameServer, GuildJoinRequest, GuildProperties, JoinRequestStatus } from '@core/types';
+import type { GameServer, GuildEntitlement, GuildJoinRequest, GuildProperties, JoinRequestStatus } from '@core/types';
 
 /** A server that isn't allowed where the user is. */
 export interface RestrictedGuild {
@@ -46,6 +46,14 @@ export interface GuildEvents {
 
   GAME_SERVER_UPDATE: { guild_id?: string | null; game_server: GameServer };
   GAME_SERVER_DELETE: { guild_id?: string | null; game_server_id: string };
+
+  /** Someone turned on or off what the server gets for its boosts. */
+  GUILD_POWERUP_ENTITLEMENTS_CREATE: { guild_id: string; entitlements: GuildEntitlement[] };
+
+  GUILD_POWERUP_ENTITLEMENTS_DELETE: { guild_id: string; entitlements: GuildEntitlement[] };
+
+  /** It has more or fewer boosts now. */
+  GUILD_APPLIED_BOOSTS_UPDATE: { guild_id: string };
 
   /** About requests of the user, and of others where the user can answer them. */
   GUILD_JOIN_REQUEST_CREATE: JoinRequestPayload;

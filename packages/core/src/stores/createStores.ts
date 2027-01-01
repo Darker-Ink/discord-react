@@ -21,7 +21,9 @@ import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
 import { createFeatureReadStatesStore } from './featureReadStates';
 import { createGameOrganizationsStore } from './gameOrganizations';
+import { createBoostsStore } from './boosts';
 import { createGameServersStore } from './gameServers';
+import { createPowerupsStore } from './powerups';
 import { createGuildsStore } from './guilds';
 import { createExpressionsStore } from './expressions';
 import { createGuildProfilesStore } from './guildProfiles';
@@ -159,6 +161,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
     topExpressions: createTopExpressionsStore(dispatcher),
     guildProfiles: createGuildProfilesStore(dispatcher),
     serverHubs: createServerHubsStore(dispatcher),
+    boosts: createBoostsStore(dispatcher),
+    powerups: createPowerupsStore(dispatcher),
     gameServers: createGameServersStore(dispatcher),
     gameOrganizations: createGameOrganizationsStore(dispatcher),
     welcomeScreens: createWelcomeScreensStore(dispatcher),

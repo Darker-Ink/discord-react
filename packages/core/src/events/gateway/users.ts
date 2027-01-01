@@ -2,6 +2,7 @@ import type { BadgeId } from '@core/constants';
 import type { RawPresence } from '@core/gateway/normalize';
 import type {
   ApplicationIdentity,
+  BoostSlot,
   FriendSuggestion,
   GameRelationship,
   LibraryEntry,
@@ -61,6 +62,9 @@ export interface UserEvents {
 
   FRIEND_SUGGESTION_CREATE: FriendSuggestion;
   FRIEND_SUGGESTION_DELETE: { suggested_user_id: string };
+
+  USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_CREATE: BoostSlot;
+  USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_UPDATE: BoostSlot;
 
   /** A game was added to the library, or its flags changed. */
   LIBRARY_APPLICATION_UPDATE: LibraryEntry;

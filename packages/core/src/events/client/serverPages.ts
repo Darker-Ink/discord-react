@@ -1,8 +1,12 @@
 import type { Loadable } from '@core/lib';
 import type {
+  AppliedBoost,
+  BoostSlot,
   CatalogWidget,
   GameServer,
+  GuildEntitlement,
   LinkedGameOrganization,
+  Powerup,
   ServerHub,
   ServerHubDraft,
   WidgetData,
@@ -22,6 +26,18 @@ export interface ServerPageClientEvents {
 
   /** Null when the user is done. */
   SERVER_HUB_DRAFT_CHANGE: { guildId: string; draft: ServerHubDraft | null };
+
+  /** The boosts that a server has. */
+  APPLIED_BOOSTS_CHANGE: { guildId: string; boosts: Loadable<AppliedBoost[]> };
+
+  /** The user's own boosts. */
+  BOOST_SLOTS_CHANGE: { slots: Loadable<BoostSlot[]> };
+
+  /** What a server can get for boosts. */
+  POWERUP_CATALOG_CHANGE: { guildId: string; powerups: Loadable<Powerup[]> };
+
+  /** What it has for them. */
+  GUILD_ENTITLEMENTS_CHANGE: { guildId: string; entitlements: Loadable<GuildEntitlement[]> };
 
   GAME_SERVERS_CHANGE: { guildId: string; servers: Loadable<GameServer[]> };
   GAME_ORGANIZATION_CHANGE: { guildId: string; organization: Loadable<LinkedGameOrganization> };

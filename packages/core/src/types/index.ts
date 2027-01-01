@@ -1,6 +1,7 @@
 export * from './account';
 export * from './activityInstance';
 export * from './ageCheck';
+export * from './boost';
 export * from './channel';
 export * from './collectible';
 export * from './command';

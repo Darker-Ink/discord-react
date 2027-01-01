@@ -3,7 +3,7 @@
  * limits. What Discord documents comes from discord-api-types, the rest is here. Numbers that only one file needs, like
  * a delay, stay in that file.
  */
-import { ChannelType, MessageType, PermissionFlagsBits } from 'discord-api-types/v10';
+import { ChannelType, GuildFeature, MessageType, PermissionFlagsBits } from 'discord-api-types/v10';
 import { route, type Path } from '@core/lib/route';
 
 export {
@@ -584,6 +584,25 @@ export const Routes = {
   /** Something from the shop, with its pictures. */
   collectibles: {
     product: (skuId: string) => route`/collectibles-products/${skuId}`,
+  },
+
+  boosts: {
+    /** Who boosts a server. */
+    ofGuild: (guildId: string) => route`/guilds/${guildId}/premium/subscriptions`,
+
+    applied: (guildId: string, boostId: string) => route`/guilds/${guildId}/premium/subscriptions/${boostId}`,
+
+    /** The user's own, used or not. */
+    slots: '/users/@me/guilds/premium/subscription-slots',
+
+    /** What a server has for its boosts. */
+    powerups: (guildId: string) => route`/guilds/${guildId}/powerups`,
+
+    /** Turns one on or off. */
+    powerup: (guildId: string, skuId: string) => route`/guilds/${guildId}/skus/${skuId}`,
+
+    /** What the store has for an app. */
+    listings: '/store/published-listings/skus',
   },
 
   /** Servers of games like Minecraft that members can play on. */
@@ -1243,6 +1262,16 @@ export const ClientGuildFeature = {
   /** People have to apply, and someone decides about them. */
   ManualApproval: 'MEMBER_VERIFICATION_MANUAL_APPROVAL',
 
+  // What servers can get for boosts one by one. Tags and colors for roles are in this too.
+  CrawlyBadges: 'GUILD_TAGS_BADGE_PACK_CREEPY_CRAWLIES',
+
+  FlexBadges: 'GUILD_TAGS_BADGE_PACK_FLEX',
+  PetBadges: 'GUILD_TAGS_BADGE_PACK_PETS',
+  PlantBadges: 'GUILD_TAGS_BADGE_PACK_PLANT',
+
+  /** It has every level without boosts. */
+  Tier3Override: 'PREMIUM_TIER_3_OVERRIDE',
+
   /** Shows the page of the members in the channel list. Servers with Community always have it. */
   MembersPage: 'ENABLED_MODERATION_EXPERIENCE_FOR_NON_COMMUNITY',
 
@@ -1372,6 +1401,39 @@ export const BOOST_LEVEL_LIMITS: readonly BoostLevelLimits[] = [
     stageVideoUsers: 300,
   },
 ];
+
+/** The app that what servers get for boosts belongs to, in the store. */
+export const POWERUPS_APPLICATION_ID = '1340102344645283891';
+
+/** What servers can get for their boosts, by its id in the store. */
+export const PowerupSku = {
+  Level1: '1341586379779604621',
+  Level2: '1341586379779604622',
+  Level3: '1341586379779604623',
+  ServerTag: '1351706802684952639',
+  RoleStyles: '1354906318279807056',
+  VanityUrl: '1387197800336330924',
+  FlexBadges: '1395150519886024775',
+  PetBadges: '1395150923734581339',
+  PlantBadges: '1466209416922667288',
+  CrawlyBadges: '1466209416931055898',
+  LargeUploads: '1479204648718958665',
+  ServerTheme: '1493634428604252161',
+} as const;
+
+/** How many boosts a perk takes, by the feature that the server gets. */
+export const PERK_COSTS: Record<string, number> = {
+  [GuildFeature.VanityURL]: 5,
+  [GuildFeature.GuildTags]: 3,
+  [GuildFeature.EnhancedRoleColors]: 3,
+  [ClientGuildFeature.PetBadges]: 3,
+  [ClientGuildFeature.FlexBadges]: 5,
+  [ClientGuildFeature.PlantBadges]: 3,
+  [ClientGuildFeature.CrawlyBadges]: 2,
+};
+
+/** After a boost was used, it can't go to another server for this long. */
+export const BOOST_COOLDOWN_DAYS = 7;
 
 /** Where a server's id goes for the sounds that everyone has. */
 export const DEFAULT_SOUNDS = '0';
@@ -2066,6 +2128,7 @@ export const HelpArticle = {
   ReducedMotion: '360040613412',
   RestrictedUsers: '28084948873623',
   SensitiveContent: '115000068672',
+  ServerBoosts: '360028038352',
   ServerPrivacy: '7924992471191',
   ServerTags: '31444248479639',
   ServerTypes: '14078261239831',
@@ -2075,6 +2138,7 @@ export const HelpArticle = {
   StreamFailed: '360040816151',
   Timeouts: '4413305239191',
   TwoFactor: '219576828',
+  VanityUrl: '115001542132',
   Verification: '6181726888215',
   VoiceConnection: '115001310031',
   VoiceTroubleshooting: '360045138471',
