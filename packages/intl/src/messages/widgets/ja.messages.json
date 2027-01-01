@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "検索に一致するゲームがありません",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "ゲームを検索",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number}本のゲーム",
+  "COPY_ID_APP": "アプリIDをコピー",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "{applicationName}ウィジェットを追加",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "ローテーション中のゲームウィジェットを追加",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "お気に入りのゲームウィジェットを追加",

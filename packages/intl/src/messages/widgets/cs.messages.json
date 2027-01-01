@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Tvému vyhledávání neodpovídají žádné hry",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Hledat hry",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, plural, one {# hra} few {# hry} other {# her}}",
+  "COPY_ID_APP": "Kopírovat ID aplikace",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Přidat widget {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Přidat widget s hrami, které rotuješ",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Přidat widget s oblíbenou hrou",

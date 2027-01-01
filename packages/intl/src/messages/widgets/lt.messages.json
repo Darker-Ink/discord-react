@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Pagal tavo paiešką nerasta jokių žaidimų",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Ieškoti žaidimų",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, plural, one {# žaidimas} few {# žaidimai} other {# žaidimų}}",
+  "COPY_ID_APP": "Kopijuoti programėlės ID",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Pridėti {applicationName} valdiklį",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Pridėti žaidžiamų žaidimų valdiklį",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Pridėti mėgstamiausio žaidimo valdiklį",

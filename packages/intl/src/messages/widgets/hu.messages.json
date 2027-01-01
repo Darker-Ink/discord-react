@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Nem található a keresésnek megfelelő játék",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Játékok keresése",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number} játék",
+  "COPY_ID_APP": "Alkalmazásazonosító másolása",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "{applicationName} widget hozzáadása",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Játékok hozzáadása a változó widgethez",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Kedvenc játék widget hozzáadása",

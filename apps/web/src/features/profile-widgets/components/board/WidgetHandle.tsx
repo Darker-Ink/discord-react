@@ -1,4 +1,4 @@
-import { getProfileWidgetKey, type ProfileWidget } from '@discord/core';
+import { getProfileWidgetKey, isApplicationWidget, type ProfileWidget } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   AccessibilityPreferencesContext,
@@ -16,6 +16,7 @@ import { useContext, useId, useRef, type Key, type ReactNode, type RefObject } f
 import { removeWidget } from '@/features/profile-widgets/lib/editWidgets';
 import { removeWidgetModal } from '@/features/profile-widgets/lib/widgetModals';
 import type { Sortable } from '@/shared/components/Sortable';
+import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import styles from './WidgetHandle.module.css';
 
 interface WidgetHandleProps {
@@ -35,6 +36,8 @@ export const WidgetHandle = ({ widget, title, index, sortable, widgetRef }: Widg
   const ref = useRef<HTMLDivElement>(null);
   const hintId = useId();
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
+  const applicationId = isApplicationWidget(widget) ? widget.data.application_id : null;
+  const copyIdItem = useCopyIdItem(intl.string(t.COPY_ID_APP), applicationId ?? '', { isIconLast: true });
   const { ref: handleRef, onKeyDown, onBlur } = sortable.getHandleProps(index);
 
   const remove = (event: { shiftKey?: boolean }) => {
@@ -60,6 +63,8 @@ export const WidgetHandle = ({ widget, title, index, sortable, widgetRef }: Widg
             onSelect={undefined}
           >
             <MenuGroup>
+              {applicationId && copyIdItem}
+
               <MenuItem
                 id="remove"
                 color="danger"

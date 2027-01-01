@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Niciun joc nu corespunde căutării",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Caută jocuri",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, plural, one {# joc} other {# jocuri}}",
+  "COPY_ID_APP": "Copiază ID-ul aplicației",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Adaugă widgetul {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Adaugă jocuri în widget-ul „Jocuri în rotație”",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Adaugă widgetul pentru jocul favorit",

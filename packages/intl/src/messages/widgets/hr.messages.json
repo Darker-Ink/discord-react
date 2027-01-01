@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Nijedna igra ne odgovara tvojoj pretrazi",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Traži igre",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, plural, one {# igra} few {# igre} other {# igara}}",
+  "COPY_ID_APP": "Kopiraj ID aplikacije",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Dodaj widget {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Dodaj widget Igre u optjecaju",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Dodaj widget omiljene igre",

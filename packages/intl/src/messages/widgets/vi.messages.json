@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Không có trò chơi khớp với tìm kiếm của bạn",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Tìm kiếm trò chơi",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number} trò chơi",
+  "COPY_ID_APP": "Sao chép ID Ứng dụng",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Thêm Widget {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Thêm Widget Trò Chơi Luân Phiên",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Thêm Widget Trò Chơi Ưa Thích",

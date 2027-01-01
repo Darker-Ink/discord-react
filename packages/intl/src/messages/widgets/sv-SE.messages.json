@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Inga spel matchar din sökning",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Sök efter spel",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number} spel",
+  "COPY_ID_APP": "Kopiera app-id",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Lägg till widget för {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Lägg till Spel i rotation-widget",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Lägg till Favoritspel-widget",

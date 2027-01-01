@@ -9,6 +9,7 @@ export default defineMessages({
   APPLICATION_WIDGETS_SEARCH_NO_RESULTS: 'No games match your search',
   APPLICATION_WIDGETS_SEARCH_PLACEHOLDER: 'Search games',
   APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT: '{count, plural, one {# game} other {# games}}',
+  COPY_ID_APP: 'Copy App ID',
   WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL: 'Add {applicationName} Widget',
   WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL: 'Add Games in Rotation Widget',
   WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL: 'Add Favorite Game Widget',

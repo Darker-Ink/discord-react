@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Κανένα παιχνίδι δεν ταιριάζει με την αναζήτησή σου",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Αναζήτηση παιχνιδιών",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, plural, one {# παιχνίδι} other {# παιχνίδια}}",
+  "COPY_ID_APP": "Αντιγραφή αναγνωριστικού εφαρμογής",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Προσθήκη widget {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Προσθήκη widget Παιχνίδια σε εναλλαγή",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Προσθήκη widget Αγαπημένο παιχνίδι",

@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Aramanla eşleşen oyun bulunamadı",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Oyun ara",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number} oyun",
+  "COPY_ID_APP": "Uygulama ID'sini Kopyala",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "{applicationName} Widget'ı Ekle",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Döndürme Widget'ına Oyunlar Ekle",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Favori Oyun Widget'ını Ekle",

@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "कोई भी गेम आपकी सर्च से मैच नहीं करता",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "गेम सर्च करें",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number} गेम",
+  "COPY_ID_APP": "ऐप ID कॉपी करें",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "{applicationName} Widget ऐड करें",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "रोटेशन widget में गेम जोड़ें",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "पसंदीदा गेम Widget ऐड करें",

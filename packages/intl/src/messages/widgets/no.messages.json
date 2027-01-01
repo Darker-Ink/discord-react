@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Ingen treff på spill",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Søk etter spill",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, number} spill",
+  "COPY_ID_APP": "Kopier app-ID",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Legg til modul for {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Legg til Spill i rotasjon-modul",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Legg til favorittspillmodul",

@@ -4,6 +4,7 @@
   "APPLICATION_WIDGETS_PLACEHOLDER_FOOTER_UNLINKED": "Koppel je account om je gamestatistieken te tonen",
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "Er zijn geen games die overeenkomen met je zoekopdracht",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Games zoeken",
+  "COPY_ID_APP": "App-ID kopiëren",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "{applicationName}-widget toevoegen",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "'Games in roulatie'-widget toevoegen",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Widget van favoriete game toevoegen",

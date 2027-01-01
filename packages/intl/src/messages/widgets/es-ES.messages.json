@@ -5,6 +5,7 @@
   "APPLICATION_WIDGETS_SEARCH_NO_RESULTS": "No hay ningún juego que coincida con tu búsqueda",
   "APPLICATION_WIDGETS_SEARCH_PLACEHOLDER": "Buscar juegos",
   "APPLICATION_WIDGETS_SEARCH_RESULTS_COUNT": "{count, plural, one {# juego} other {# juegos}}",
+  "COPY_ID_APP": "Copiar identificador de la aplicación",
   "WIDGETS_ADD_APPLICATION_WIDGET_ARIA_LABEL": "Añadir widget de {applicationName}",
   "WIDGETS_ADD_CURRENT_GAMES_WIDGET_ARIA_LABEL": "Añadir widget Juegos en rotación",
   "WIDGETS_ADD_FAVORITE_GAMES_WIDGET_ARIA_LABEL": "Añadir widget de juego favorito",
