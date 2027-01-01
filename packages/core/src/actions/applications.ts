@@ -1,5 +1,6 @@
 import type { APIApplication, ApplicationIntegrationType } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
+import { chunk } from '@core/lib';
 import type { User } from '@core/types';
 import type { ActionContext } from './context';
 
@@ -76,13 +77,9 @@ export const createApplicationActions = ({ rest }: ActionContext) => ({
 
   /** Leaves out the ones that don't exist. */
   getMany: async (applicationIds: string[]) => {
-    const pages: Promise<APIApplication[]>[] = [];
-
-    for (let start = 0; start < applicationIds.length; start += MAX_APPLICATIONS) {
-      const page = applicationIds.slice(start, start + MAX_APPLICATIONS);
-
-      pages.push(rest.get<APIApplication[]>(Routes.applications.allPublic, { query: { application_ids: page } }));
-    }
+    const pages = chunk(applicationIds, MAX_APPLICATIONS).map((page) => {
+      return rest.get<APIApplication[]>(Routes.applications.allPublic, { query: { application_ids: page } });
+    });
 
     return (await Promise.all(pages)).flat();
   },
