@@ -57,6 +57,7 @@ import {
   BOOLEAN_CHOICES,
   CommandScoreMethod,
   createPlaceholderCommands,
+  fuzzyMatch,
   getCommandOptionText,
   parseCommandQuery,
   queryApplicationCommands,
@@ -604,20 +605,22 @@ export const Autocomplete = ({
             )
           ).slice(0, MAX_RESULTS)
         : [];
-      const globals =
-        guildId != null && resolvers.canMentionEveryone?.() !== false
-          ? GLOBALS.filter(
-              (global) =>
-                (global.text === '@here' ? permissions.here : permissions.everyone) &&
-                global.text.slice(1).startsWith(text.toLowerCase()),
-            )
-          : [];
       const roles =
         guildId != null && permissions.roles
           ? (searchRoles?.(text) ?? (resolvers.getRoles?.() ?? []).filter((role) => startsWith(text, role.name))).slice(
               0,
               MAX_RESULTS - users.length,
             )
+          : [];
+      // An option takes `@everyone` from anybody. Both only fill up what the people and roles leave free.
+      const mayMentionAll = activeOption != null || resolvers.canMentionEveryone?.() !== false;
+      const globals =
+        guildId != null && permissions.roles && mayMentionAll
+          ? GLOBALS.filter(
+              (global) =>
+                (global.text === '@here' ? permissions.here : permissions.everyone) &&
+                fuzzyMatch(text.toLowerCase(), global.text.slice(1)),
+            ).slice(0, Math.max(MAX_RESULTS - users.length - roles.length, 0))
           : [];
       return {
         type: 'MENTIONS',

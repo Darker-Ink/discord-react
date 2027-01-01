@@ -322,8 +322,8 @@ export const parseCommandQuery = (query: string) => {
   return { text, parts, hasSpaceTerminator };
 };
 
-// Whether the characters of `needle` appear in order in `haystack`.
-const fuzzyMatch = (needle: string, haystack: string) => {
+/** Whether the characters of `needle` appear in order in `haystack`. */
+export const fuzzyMatch = (needle: string, haystack: string) => {
   if (needle.length > haystack.length) return false;
   if (needle.length === haystack.length) return needle === haystack;
   let from = 0;
