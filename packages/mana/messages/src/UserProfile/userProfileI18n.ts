@@ -89,6 +89,12 @@ export const DEFAULT_USER_PROFILE_I18N = {
   STAYS_IGNORED: 'They will still be ignored',
   SHOW_PROFILE_ANYWAY: 'Yes, show profile',
   DONT_SHOW_AGAIN: "Don't show this again",
+  RECENT_ACTIVITY: 'Recent activity',
+  NO_OWN_ACTIVITY_TITLE: "You don't have any activity here",
+  NO_OWN_ACTIVITY_BODY:
+    "Connect your accounts to share your in-game status and activity. You're in control of what you share.",
+  CONNECT_ACCOUNTS: 'Connect Accounts',
+  ADD_GAME: 'Add Game',
   CURRENT_ACTIVITY: 'Current activity',
   MEMBER_SINCE: 'Member Since',
   /** In place of it for an app that isn't in the server. */

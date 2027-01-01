@@ -179,7 +179,7 @@ export const createActions = (context: ActionContext) => {
     onboarding: createOnboardingActions(context),
     privateChannels,
     profileWidgets: createProfileWidgetActions(context, { applications, games }),
-    recentActivity: createRecentActivityActions(context),
+    recentActivity: createRecentActivityActions(context, applications),
     readStates: createReadStateActions(context, threads, settings),
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),

@@ -1506,6 +1506,12 @@ export const RecentActivityType = {
   LaunchedActivity: 8,
 } as const;
 
+/** What someone listened to, as `media_type`. */
+export const ListenedMediaType = {
+  Song: 1,
+  Podcast: 2,
+} as const;
+
 /** What else an entry of someone's recent activity says. */
 export const ActivityTrait = {
   FirstTime: 1,

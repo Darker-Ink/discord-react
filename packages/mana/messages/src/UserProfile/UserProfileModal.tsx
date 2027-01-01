@@ -1,4 +1,13 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import clsx from 'clsx';
 import {
   Button,
@@ -11,10 +20,12 @@ import {
   ModalTransitionState,
   ScrollerThin,
   Text,
+  isThemeDark,
   getThemeClassName,
   type ModalTransitionStateValue,
 } from '@discord-mana/components';
 import { ChatIcon, WarningIcon, XSmallIcon } from '@discord-mana/icons';
+import { getDefaultConnectedAccountIconURL } from '@discord-mana/icons/artwork';
 import { UserProfileConnections } from './ConnectedAccounts';
 import { UserProfileCustomStatus } from './CustomStatusBubble';
 import { UserProfileBadges } from './ProfileBadges';
@@ -25,8 +36,14 @@ import { UserBio, UserProfileRoleList, UserProfileSection, type UserProfileModal
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getUserDisplayName } from './profile';
 import { useProfileAssets } from './resolvers';
-import { USER_PROFILE_SPECS, UserProfileThemeTypes, useProfileThemeColors, useProfileThemeStyle } from './theme';
-import { RelationshipTypes, type APIActivity, type APIProfileFrameLayer, type APIProfileUser } from './types';
+import {
+  USER_PROFILE_SPECS,
+  UserProfileThemeTypes,
+  useProfileThemeColors,
+  useProfileThemeStyle,
+  useUserProfileThemeContext,
+} from './theme';
+import { RelationshipTypes, type APIProfileFrameLayer, type APIProfileUser } from './types';
 import { UserBanner } from './UserBanner';
 import type { UserPopoutMessageInputProps } from './UserPopout';
 import { useOpenUserProfileModal } from './openUserProfileModal';
@@ -49,6 +66,7 @@ import {
 import { getLiveActivities } from './activities';
 import { UserProfileActivityCard } from './UserProfileActivityCard';
 import {
+  LoadingRows,
   UserProfileEmptyState,
   UserProfileMutualFriendsTab,
   UserProfileMutualGuildsTab,
@@ -336,37 +354,120 @@ const EmptyActivity = ({ data, onSendMessage }: { data: UserProfileData; onSendM
 
 EmptyActivity.displayName = 'UserProfileModalEmptyActivity';
 
-/** The Activity tab's current activity: a card per activity. */
+const CONNECTIONS = [
+  'steam',
+  'playstation',
+  'xbox',
+  'twitch',
+  'battlenet',
+  'leagueoflegends',
+  'epicgames',
+  'riotgames',
+  'roblox',
+  'spotify',
+  'youtube',
+  'crunchyroll',
+  'bungie',
+];
+
+/** The viewer's own Activity tab without any: what to connect, so that there is some. */
+const EmptyOwnActivity = () => {
+  const i18n = useUserProfileI18n();
+  const { onConnectAccounts, onAddGame } = useUserProfileActions();
+  const { theme } = useUserProfileThemeContext();
+  const variant = isThemeDark(theme) ? 'dark' : 'light';
+  return (
+    <UserProfileEmptyState heading={i18n.NO_OWN_ACTIVITY_TITLE} body={i18n.NO_OWN_ACTIVITY_BODY}>
+      <div className={emptyStyles.connectionPlatforms}>
+        {CONNECTIONS.map((type) => {
+          const icon = getDefaultConnectedAccountIconURL(type, variant);
+          return icon != null && <img key={type} src={icon} alt="" className={emptyStyles.connectionIcon} />;
+        })}
+      </div>
+      <div className={emptyStyles.buttonRow}>
+        {onConnectAccounts != null && (
+          <Button variant="secondary" size="sm" text={i18n.CONNECT_ACCOUNTS} onClick={onConnectAccounts} />
+        )}
+        {onAddGame != null && <Button variant="secondary" size="sm" text={i18n.ADD_GAME} onClick={onAddGame} />}
+      </div>
+    </UserProfileEmptyState>
+  );
+};
+
+EmptyOwnActivity.displayName = 'UserProfileModalEmptyOwnActivity';
+
+/** What someone did in the last weeks, under what they do now. */
+export interface UserProfileRecentActivity {
+  /** `RecentActivityCard`s, newest first. */
+  cards: ReactElement[];
+  /** Under the heading. */
+  introText?: ReactNode;
+  isLoading: boolean;
+}
+
+/** The Activity tab: a card for each thing they do now, and for what they did before. */
 const ActivityTab = ({
   data,
-  activities,
+  recentActivity,
   isCurrentUser,
+  onSendMessage,
 }: {
   data: UserProfileData;
-  activities: APIActivity[];
+  recentActivity?: UserProfileRecentActivity;
   isCurrentUser: boolean;
+  onSendMessage?: () => void;
 }) => {
   const i18n = useUserProfileI18n();
+  const status = data.presence?.status ?? 'offline';
+  const activities = status === 'offline' || status === 'invisible' ? [] : getLiveActivities(data.presence);
+  const recentCards = recentActivity?.cards ?? [];
+  if (activities.length === 0 && recentCards.length === 0) {
+    if (recentActivity?.isLoading === true) {
+      return (
+        <div className={activityTabStyles.cards}>
+          <LoadingRows count={8} iconSize={60} className={activityTabStyles.loadingItem} />
+        </div>
+      );
+    }
+    return isCurrentUser ? <EmptyOwnActivity /> : <EmptyActivity data={data} onSendMessage={onSendMessage} />;
+  }
   return (
     <ScrollerThin
       fade
       scrollbarGutter="stable"
       className={clsx(tabStyles.tabPanelScroller, activityTabStyles.scroller)}
     >
-      <UserProfileSection
-        heading={i18n.CURRENT_ACTIVITY}
-        headingVariant="body-xs/medium"
-        headingColor="text-subtle"
-        className={styles.section}
-      >
-        <ul className={activityTabStyles.cards}>
-          {activities.map((activity, index) => (
-            <li key={`live-${index}`}>
-              <UserProfileActivityCard user={data.user} activity={activity} isCurrentUser={isCurrentUser} />
-            </li>
-          ))}
-        </ul>
-      </UserProfileSection>
+      {activities.length > 0 && (
+        <UserProfileSection
+          heading={i18n.CURRENT_ACTIVITY}
+          headingVariant="body-xs/medium"
+          headingColor="text-subtle"
+          className={styles.section}
+        >
+          <ul className={activityTabStyles.cards}>
+            {activities.map((activity, index) => (
+              <li key={`live-${index}`}>
+                <UserProfileActivityCard user={data.user} activity={activity} isCurrentUser={isCurrentUser} />
+              </li>
+            ))}
+          </ul>
+        </UserProfileSection>
+      )}
+      {recentCards.length > 0 && (
+        <UserProfileSection
+          heading={i18n.RECENT_ACTIVITY}
+          headingVariant="body-xs/medium"
+          headingColor="text-subtle"
+          introText={recentActivity?.introText}
+          className={styles.section}
+        >
+          <ul className={activityTabStyles.cards}>
+            {recentCards.map((card) => (
+              <li key={card.key}>{card}</li>
+            ))}
+          </ul>
+        </UserProfileSection>
+      )}
     </ScrollerThin>
   );
 };
@@ -376,6 +477,7 @@ ActivityTab.displayName = 'UserProfileModalActivityTab';
 const TabPanelContent = ({
   section,
   data,
+  recentActivity,
   isCurrentUser,
   onSendMessage,
   onSelectFriend,
@@ -383,6 +485,7 @@ const TabPanelContent = ({
 }: {
   section: UserProfileModalTabSection;
   data: UserProfileData;
+  recentActivity?: UserProfileRecentActivity;
   isCurrentUser: boolean;
   onSendMessage?: () => void;
   onSelectFriend?: (friend: UserProfileMutualFriend) => void;
@@ -412,15 +515,15 @@ const TabPanelContent = ({
       );
     case 'MUTUAL_GUILDS':
       return <UserProfileMutualGuildsTab guilds={data.mutualGuilds} onSelectGuild={onSelectGuild} />;
-    default: {
-      const status = data.presence?.status ?? 'offline';
-      const activities = status === 'offline' || status === 'invisible' ? [] : getLiveActivities(data.presence);
-      return activities.length > 0 ? (
-        <ActivityTab data={data} activities={activities} isCurrentUser={isCurrentUser} />
-      ) : (
-        <EmptyActivity data={data} onSendMessage={onSendMessage} />
+    default:
+      return (
+        <ActivityTab
+          data={data}
+          recentActivity={recentActivity}
+          isCurrentUser={isCurrentUser}
+          onSendMessage={onSendMessage}
+        />
       );
-    }
   }
 };
 
@@ -432,6 +535,7 @@ const Tabs = ({
   initialTabSection,
   tabContents = {},
   canLeaveTab,
+  recentActivity,
   onSendMessage,
   onSelectFriend,
   onSelectGuild,
@@ -441,6 +545,7 @@ const Tabs = ({
   initialTabSection?: UserProfileModalTabSection;
   tabContents?: UserProfileModalProps['tabContents'];
   canLeaveTab?: UserProfileModalProps['canLeaveTab'];
+  recentActivity?: UserProfileRecentActivity;
   onSendMessage?: () => void;
   onSelectFriend?: (friend: UserProfileMutualFriend) => void;
   onSelectGuild?: (guild: UserProfileMutualGuild) => void;
@@ -537,6 +642,7 @@ const Tabs = ({
             <TabPanelContent
               section={current.section}
               data={data}
+              recentActivity={recentActivity}
               isCurrentUser={isCurrentUser}
               onSendMessage={onSendMessage}
               onSelectFriend={onSelectFriend}
@@ -579,6 +685,8 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   tabContents?: Partial<Record<UserProfileModalTabSection, ReactNode>>;
   /** Keeps the viewer on a tab when it returns false, like with changes that aren't saved. */
   canLeaveTab?: (section: UserProfileModalTabSection) => boolean;
+  /** What they did in the last weeks, for the Activity tab. */
+  recentActivity?: UserProfileRecentActivity;
   /** Floats at the bottom, for saving changes to the viewer's own profile. */
   toolbar?: ReactNode;
   /** A short message at the top. */
@@ -603,6 +711,7 @@ export const UserProfileModal = ({
   showStatus = true,
   tabContents,
   canLeaveTab,
+  recentActivity,
   toolbar,
   notice,
   ...props
@@ -720,6 +829,7 @@ export const UserProfileModal = ({
                     initialTabSection={initialTabSection}
                     tabContents={tabContents}
                     canLeaveTab={canLeaveTab}
+                    recentActivity={recentActivity}
                     onSendMessage={onSendMessage}
                     onSelectFriend={onSelectFriend}
                     onSelectGuild={onSelectGuild}

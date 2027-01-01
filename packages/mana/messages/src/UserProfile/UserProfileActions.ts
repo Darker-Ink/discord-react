@@ -69,6 +69,9 @@ export interface UserProfileActions {
   onEditProfile?: (guildId: string | null) => void;
   /** Opens the avatar in the media viewer (users with an uploaded avatar). */
   onOpenAvatar?: (user: APIProfileUser, avatarURL: string) => void;
+  /** Without activity of their own: opens the connections, or the list of games. */
+  onConnectAccounts?: () => void;
+  onAddGame?: () => void;
   /** Opens the note editor; without it the note button opens the full profile at the note. */
   onEditNote?: (user: APIProfileUser) => void;
   /** Saves the note edited in the full profile; without it the note is read-only. */

@@ -1,4 +1,5 @@
 import type { APIProfileUser, ModalRenderProps } from 'discord-mana';
+import { useRecentActivity } from '@/features/recent-activity';
 import { useProfileData } from '@/features/user-profile/hooks/useProfileData';
 import { ProfileModal } from '@/features/users/components/ProfileModal';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
@@ -18,7 +19,9 @@ interface FullProfileProps extends ModalRenderProps {
 export const FullProfile = ({ user, guildId = null, focusesNote, ...modalProps }: FullProfileProps) => {
   const data = useProfileData(user, guildId);
   const currentUser = useCurrentUser();
-  const Modal = user.id === currentUser?.id ? OwnFullProfile : ProfileModal;
+  const isOwn = user.id === currentUser?.id;
+  const recentActivity = useRecentActivity(user, isOwn);
+  const Modal = isOwn ? OwnFullProfile : ProfileModal;
 
   return (
     <ProfileContexts guildId={guildId}>
@@ -29,6 +32,7 @@ export const FullProfile = ({ user, guildId = null, focusesNote, ...modalProps }
         guildId={guildId}
         currentUser={currentUser}
         startsWithNote={focusesNote}
+        recentActivity={recentActivity}
       />
     </ProfileContexts>
   );

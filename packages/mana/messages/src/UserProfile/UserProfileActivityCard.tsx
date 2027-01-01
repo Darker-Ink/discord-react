@@ -91,7 +91,7 @@ interface ActivityTextProps {
 }
 
 /** A line of an activity card: cut off with a tooltip in popouts, wrapped in the modal. */
-const ActivityText = ({ text, heading = false, variant, id, onClick }: ActivityTextProps) => {
+export const ActivityText = ({ text, heading = false, variant, id, onClick }: ActivityTextProps) => {
   const isModal = useIsModal();
   const trimmed = typeof text === 'string' ? text.trim() : text;
   if (trimmed == null || trimmed === '') return null;
@@ -170,22 +170,25 @@ const IMAGE_SIZES = {
   100: { smallSize: 32, mask: MaskIDs.CONTENT_IMAGE_100 },
 } as const;
 
-const ActivityImageView = ({
+export const ActivityImageView = ({
   image,
   smallImage,
   size,
+  isPoster = false,
   className,
   onClick,
 }: {
   image: ActivityImage | undefined;
   smallImage?: ActivityImage;
   size: 60 | 100;
+  /** Upright, like the picture of a show. */
+  isPoster?: boolean;
   className?: string;
   onClick?: (event: MouseEvent<HTMLElement>) => void;
 }) => {
   const i18n = useUserProfileI18n();
   const { smallSize, mask } = IMAGE_SIZES[size];
-  const imageClassName = clsx(imageStyles.contentImage, imageStyles.aspectRatio);
+  const imageClassName = clsx(imageStyles.contentImage, imageStyles.aspectRatio, isPoster && imageStyles.crunchyroll);
   if (image == null) return <ContentImage src={null} size={size} className={clsx(imageClassName, className)} />;
   const img = (
     <ContentImage
@@ -298,23 +301,32 @@ const ActivityHeader = ({
 
 ActivityHeader.displayName = 'ActivityHeader';
 
-const ActivityBadge = ({
+export const ActivityBadge = ({
   icon: Icon,
   iconColor = 'var(--text-subtle)',
   textColor = 'text-subtle',
   children,
   className,
+  a11yText,
 }: {
   icon: (props: IconProps<'color'>) => ReactNode;
   iconColor?: string;
   textColor?: 'text-subtle' | 'text-feedback-positive';
   children: ReactNode;
   className?: string;
+  /** Read instead of the text. */
+  a11yText?: string;
 }) => (
   <div className={badgeStyles.badgeContainer}>
     <Icon size="xxs" color={iconColor} />
+    {a11yText != null && <HiddenVisually>{a11yText}</HiddenVisually>}
     {typeof children === 'string' ? (
-      <Text variant="body-xs/normal" color={textColor} className={clsx(badgeStyles.badgeLabel, className)}>
+      <Text
+        variant="body-xs/normal"
+        color={textColor}
+        className={clsx(badgeStyles.badgeLabel, className)}
+        aria-hidden={a11yText != null || undefined}
+      >
         {children}
       </Text>
     ) : (
@@ -432,25 +444,10 @@ interface CardProps {
   onViewAllActivity?: () => void;
 }
 
-const ActivityContextMenu = ({ user, activity, onViewAllActivity }: CardProps) => {
+/** The "More" button of an activity card. `children` are the menu's items. */
+export const ActivityMenu = ({ children }: { children: ReactNode }) => {
   const i18n = useUserProfileI18n();
-  const actions = useUserProfileActions();
-  const { themeType } = useUserProfileThemeContext();
-  const ref = useRef<HTMLElement>(null);
-  const items = [
-    themeType === UserProfileThemeTypes.POPOUT && onViewAllActivity != null && (
-      <MenuItem key="view-all" id="user-profile" label={i18n.VIEW_ALL_ACTIVITY} action={onViewAllActivity} />
-    ),
-    activity.type === ActivityTypes.PLAYING && actions.onReportActivityIssue != null && (
-      <MenuItem
-        key="report-issue"
-        id="game-detection-report-issue"
-        label={i18n.REPORT_ISSUE}
-        action={() => actions.onReportActivityIssue?.(activity, user)}
-      />
-    ),
-  ].filter(Boolean);
-  if (items.length === 0 || user.bot === true) return null;
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <Popout
       targetElementRef={ref}
@@ -464,7 +461,7 @@ const ActivityContextMenu = ({ user, activity, onViewAllActivity }: CardProps) =
             onClose={closePopout}
             onSelect={undefined}
           >
-            <MenuGroup>{items}</MenuGroup>
+            <MenuGroup>{children}</MenuGroup>
           </Menu>
         </div>
       )}
@@ -494,10 +491,33 @@ const ActivityContextMenu = ({ user, activity, onViewAllActivity }: CardProps) =
   );
 };
 
+ActivityMenu.displayName = 'ActivityMenu';
+
+const ActivityContextMenu = ({ user, activity, onViewAllActivity }: CardProps) => {
+  const i18n = useUserProfileI18n();
+  const actions = useUserProfileActions();
+  const { themeType } = useUserProfileThemeContext();
+  const items = [
+    themeType === UserProfileThemeTypes.POPOUT && onViewAllActivity != null && (
+      <MenuItem key="view-all" id="user-profile" label={i18n.VIEW_ALL_ACTIVITY} action={onViewAllActivity} />
+    ),
+    activity.type === ActivityTypes.PLAYING && actions.onReportActivityIssue != null && (
+      <MenuItem
+        key="report-issue"
+        id="game-detection-report-issue"
+        label={i18n.REPORT_ISSUE}
+        action={() => actions.onReportActivityIssue?.(activity, user)}
+      />
+    ),
+  ].filter(Boolean);
+  if (items.length === 0 || user.bot === true) return null;
+  return <ActivityMenu>{items}</ActivityMenu>;
+};
+
 ActivityContextMenu.displayName = 'ActivityContextMenu';
 
 /** The card's frame: in popouts the whole card opens the Activity tab. */
-const CardFrame = ({
+export const CardFrame = ({
   className,
   labelledBy,
   onViewAllActivity,

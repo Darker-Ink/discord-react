@@ -116,12 +116,14 @@ export {
   type UserPopoutMessageInputProps,
   type UserPopoutProps,
 } from './UserPopout';
+export { RecentActivityCard, type RecentActivityCardProps, type RecentActivityFact } from './RecentActivityCard';
 export {
   UserProfileFetchErrorNotice,
   UserProfileModal,
   UserProfileNotice,
   type UserProfileModalProps,
   type UserProfileNoticeProps,
+  type UserProfileRecentActivity,
 } from './UserProfileModal';
 export {
   ProfileEffectAnimationTypes,

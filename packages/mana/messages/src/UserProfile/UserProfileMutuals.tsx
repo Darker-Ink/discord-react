@@ -88,10 +88,19 @@ const SkeletonBlob = ({ width, opacity }: { width: number; opacity: number }) =>
 
 SkeletonBlob.displayName = 'UserProfileSkeletonBlob';
 
-const LoadingRows = ({ count, className }: { count: number; className?: string }) =>
+/** The place of something that loads. */
+export const LoadingRows = ({
+  count,
+  className,
+  iconSize = 40,
+}: {
+  count: number;
+  className?: string;
+  iconSize?: number;
+}) =>
   Array.from({ length: count }, (_, index) => (
     <div key={index} className={className}>
-      <SkeletonBlob width={40} opacity={0.08} />
+      <SkeletonBlob width={iconSize} opacity={0.08} />
       <SkeletonBlob width={135} opacity={0.08} />
     </div>
   ));

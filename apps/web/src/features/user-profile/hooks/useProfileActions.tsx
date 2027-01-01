@@ -11,6 +11,7 @@ import {
 } from '@/features/badges';
 import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
+import { openActivityPrivacy, openConnections } from '@/features/recent-activity';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
 import { addFriend, declineRequest, openCustomStatus, unblockUser, unignoreUser, userModals } from '@/features/users';
 import { client } from '@/shared/lib/client';
@@ -47,6 +48,9 @@ export const useProfileActions = (): UserProfileActions => {
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
       onEditCustomStatus: () => openCustomStatus(),
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
+      onConnectAccounts: openConnections,
+      onAddGame: openActivityPrivacy,
+
       BadgeTooltip,
       onOpenBadge: (userId, badge) => openBadgeDirectory({ userId, badgeId: badge && getBadgeId(badge.id) }),
 

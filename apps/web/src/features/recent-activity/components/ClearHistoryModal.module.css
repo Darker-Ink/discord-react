@@ -1,0 +1,17 @@
+.card {
+  margin-top: 16px;
+  pointer-events: none;
+  background: var(--background-mod-muted);
+  border-radius: var(--radius-sm);
+}
+
+.error {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 8px;
+  background-color: hsl(var(--red-400-hsl) / 0.1);
+  border: 1px solid var(--red-400);
+  border-radius: 4px;
+}
