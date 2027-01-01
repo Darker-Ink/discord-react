@@ -125,11 +125,11 @@ export const InlineNotice = ({
   return (
     <EnterExit hidden={hidden}>
       <div role={role === 'alert' ? 'alert' : undefined} className={clsx(styles.container, styles[type])}>
-        <div className={styles.iconAndTextContainer}>
-          <Text variant={iconVariant} color="none" className={styles.iconContainer}>
-            <NoticeIcon type={type} />
-          </Text>
-          <div className={clsx(styles.contentsContainer, { [styles.vertical]: onDismiss != null })}>
+        <div className={clsx(styles.contentsContainer, { [styles.horizontal]: onDismiss == null })}>
+          <div className={styles.iconAndTextContainer}>
+            <Text variant={iconVariant} color="none" className={styles.iconContainer}>
+              <NoticeIcon type={type} />
+            </Text>
             <div className={styles.copyContainer}>
               <HiddenVisually id={labelId}>{iconLabel}:</HiddenVisually>
               {title == null ? null : (
@@ -141,7 +141,9 @@ export const InlineNotice = ({
                 {messageList != null ? <MessageList intro={message} items={messageList} /> : message}
               </Text>
             </div>
-            {action == null ? null : (
+          </div>
+          {action == null ? null : (
+            <div className={styles.actionContainer}>
               <Button
                 variant="secondary"
                 size="sm"
@@ -149,8 +151,8 @@ export const InlineNotice = ({
                 onClick={action.onClick}
                 loading={action.loading}
               />
-            )}
-          </div>
+            </div>
+          )}
         </div>
         {onDismiss != null ? (
           <Text variant={iconVariant} color="none" className={styles.iconContainer}>

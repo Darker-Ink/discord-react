@@ -7,6 +7,7 @@ import {
   type ReducedMotionSetting,
 } from '../AccessibilityPreferences';
 import type { ClientTheme } from '../ClientTheme';
+import { FocusGuard } from '../focus-layers/useFocusLock';
 import { FocusRingManager, FocusRingScope } from '../FocusRing';
 // Not in FocusRing's index, which bundlers leave out because it only exports things again.
 import '../FocusRing/focusRings.css';
@@ -230,8 +231,10 @@ export const AppRoot = ({
           >
             <FocusRingScope containerRef={bodyRef}>
               <MaskLibrary />
+              <FocusGuard />
               <ModalLayerRoot>{children}</ModalLayerRoot>
               <AppToastContainer appContext="APP" />
+              <FocusGuard />
             </FocusRingScope>
           </RootElement>
         </ThemeContextProvider>

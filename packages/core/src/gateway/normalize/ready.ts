@@ -1,8 +1,8 @@
 import type { RestrictedGuild } from '@core/events';
 import type {
-  Consents,
   ActivityInstance,
   ConnectedAccount,
+  Consents,
   GameRelationship,
   GatewayReadState,
   GuildJoinRequest,
@@ -17,6 +17,11 @@ import { decodeSettings, type UserSettings } from '@core/userSettings';
 import { getUsers, toChannel, toGuildSettings, toMember, toPresence } from './entities';
 import { isUnavailable, toGuildBundle, type GuildBundle } from './guild';
 import type { ArrivedChannel, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
+
+export interface AdDataLocks {
+  activity: boolean;
+  thirdParty: boolean;
+}
 
 export interface ReadyPayload {
   user: User;
@@ -58,8 +63,11 @@ export interface ReadyPayload {
   /** Settings that start with what teens get, as `TeenDefault`. */
   teenDefaults: number;
 
-  /** What the user lets Discord do with their data. */
+  /** What the user lets Discord do with their data. Only some of it. */
   consents: Consents;
+
+  /** Whether they can't change if their activity is used for ads, and what Discord gets from others. */
+  adDataLocks: AdDataLocks;
 
   /** The kinds of two-factor authentication that are set up. */
   authenticatorTypes: number[];
@@ -90,6 +98,19 @@ export interface ReadySupplementalPayload {
   /** Servers that went down since `READY`. */
   unavailableGuildIds: string[];
 }
+
+const toAdDataLocks = (raw: RawReady): AdDataLocks => {
+  const isLocked = raw.ad_personalization_toggles_disabled ?? null;
+
+  // The others don't count without it.
+  if (isLocked === null) {
+    return { activity: false, thirdParty: false };
+  }
+
+  const activity = raw.ad_personalization_first_party_locked ?? isLocked;
+
+  return { activity, thirdParty: activity || (raw.ad_personalization_third_party_locked ?? isLocked) };
+};
 
 export const normalizeReady = (raw: RawReady): ReadyPayload => {
   const gameRelationships = raw.game_relationships ?? [];
@@ -134,6 +155,7 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     ageGatedFeatures: raw.regional_feature_config?.age_gated_features ?? 0,
     teenDefaults: raw.regional_feature_config?.teen_by_default_settings ?? 0,
     consents: raw.consents ?? {},
+    adDataLocks: toAdDataLocks(raw),
     authenticatorTypes: raw.auth?.authenticator_types ?? [],
     notificationFlags: raw.notification_settings?.flags ?? 0,
     guildJoinRequests: raw.guild_join_requests ?? [],

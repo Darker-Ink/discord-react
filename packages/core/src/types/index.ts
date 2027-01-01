@@ -20,6 +20,7 @@ export * from './memberList';
 export * from './memberSearch';
 export * from './message';
 export * from './notification';
+export * from './privacy';
 export * from './profile';
 export * from './profileWidget';
 export * from './readState';

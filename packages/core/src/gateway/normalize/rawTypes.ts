@@ -127,6 +127,15 @@ export interface RawReady {
   explicit_content_scan_version?: number;
   game_relationships?: (GameRelationship & { user?: User })[];
 
+  /** Only some of them. */
+  consents?: Consents;
+
+  /** Whether the user can't change if their data is used for ads. */
+  ad_personalization_toggles_disabled?: boolean | null;
+
+  ad_personalization_first_party_locked?: boolean | null;
+  ad_personalization_third_party_locked?: boolean | null;
+
   /** What laws change where the user is. Missing when it's nothing. */
   consents?: Consents;
 

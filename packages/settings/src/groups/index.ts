@@ -6,3 +6,4 @@ export { notifications } from './notifications';
 export { profiles } from './profiles';
 export { sounds } from './sounds';
 export { themes } from './themes';
+export { voiceEncryption, type VerifiedDevices } from './voiceEncryption';

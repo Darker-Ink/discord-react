@@ -18,6 +18,7 @@ import {
   viewBackupCodes,
 } from './lib/passwordConfirms';
 import { mfaModal } from './lib/requestMfa';
+import * as privacyAlerts from './lib/privacyAlerts';
 import { removeLastSecurityKey, removeTotp } from './lib/securityConfirms';
 import * as settingsConfirms from './lib/settingsConfirms';
 import * as toolModals from './lib/toolModals';
@@ -31,6 +32,23 @@ export const accountModals = {
   ),
 
   ...toolModals,
+  ...privacyAlerts,
+
+  requestData: defineModal(() =>
+    import('./components/privacy/DataRequestModal').then((module) => module.DataRequestModal),
+  ),
+
+  turnOffUsageData: defineModal(() =>
+    import('./components/privacy/ConsentModals').then((module) => module.TurnOffUsageDataModal),
+  ),
+
+  turnOffPersonalization: defineModal(() =>
+    import('./components/privacy/ConsentModals').then((module) => module.TurnOffPersonalizationModal),
+  ),
+
+  consentsFailed: defineModal(() =>
+    import('./components/privacy/ConsentModals').then((module) => module.ConsentsFailedModal),
+  ),
 
   logOut: logOutConfirm,
   deauthorizeApp: deauthorizeAppConfirm,

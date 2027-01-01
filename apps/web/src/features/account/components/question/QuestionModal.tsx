@@ -20,27 +20,40 @@ interface QuestionModalProps extends ModalRenderProps {
 
   title: string;
   confirmText: string;
-  cancelText: string;
-  onConfirm: () => unknown;
+
+  /** There's only one button without it. */
+  cancelText?: string;
+
+  isDestructive?: boolean;
+
+  /** With the look of a confirm, it closes when this is done. */
+  onConfirm?: () => unknown;
+
   onCancel?: () => unknown;
   children: string;
 }
 
-/** The older look that a few of the settings still have. It closes right away, without waiting for what it does. */
+/** The older look that a few of the settings still have. */
 export const QuestionModal = ({
   look,
   title,
   confirmText,
   cancelText,
+  isDestructive = false,
   onConfirm,
   onCancel,
   transitionState,
   onClose,
   children,
 }: QuestionModalProps) => {
-  const confirm = () => {
-    onClose();
-    onConfirm();
+  const confirm = async () => {
+    if (look === 'confirm') {
+      await onConfirm?.();
+      onClose();
+    } else {
+      onClose();
+      onConfirm?.();
+    }
   };
 
   const cancel = () => {
@@ -55,7 +68,7 @@ export const QuestionModal = ({
       size={look === 'alert' ? ModalSize.DYNAMIC : ModalSize.SMALL}
       aria-label={title}
     >
-      <ModalForm className={styles.form} onSubmit={confirm}>
+      <ModalForm className={styles.form} onSubmit={() => void confirm()}>
         <LegacyModalHeader separator={look === 'alert'}>
           <Heading variant="heading-lg/semibold">{title}</Heading>
         </LegacyModalHeader>
@@ -67,13 +80,15 @@ export const QuestionModal = ({
         </ModalContent>
 
         <LegacyModalFooter className={styles.footer} wrap={FlexWrap.WRAP}>
-          <LegacyButton type="submit" autoFocus>
+          <LegacyButton type="submit" autoFocus color={isDestructive ? ButtonColors.RED : undefined}>
             {confirmText}
           </LegacyButton>
 
-          <LegacyButton color={ButtonColors.PRIMARY} onClick={cancel}>
-            {cancelText}
-          </LegacyButton>
+          {cancelText && (
+            <LegacyButton color={ButtonColors.PRIMARY} onClick={cancel}>
+              {cancelText}
+            </LegacyButton>
+          )}
         </LegacyModalFooter>
       </ModalForm>
     </ModalRoot>

@@ -5,6 +5,7 @@ import {
   ExplicitContentFilter,
   FriendSourceFlags,
   HourCycle,
+  InGameDms,
   ProfileVisibility,
   ReactionNotifications,
   SaveDelay,
@@ -143,8 +144,18 @@ export const settingDefinitions = {
   hideLegacyUsername: toggle('privacy', 'hideLegacyUsername', false),
   hideFriendRequestNotes: toggle('privacy', 'hideFriendRequestNotes', false),
   allowGameFriendDms: toggle('privacy', 'allowGameFriendDmsInDiscord', true),
+
+  inGameDms: plain('privacy', 'slayerSdkReceiveDmsInGame', InGameDms.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL, {
+    unset: InGameDms.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET,
+  }),
+
   allowActivityJoinFriends: toggle('privacy', 'allowActivityPartyPrivacyFriends', true),
   allowActivityJoinVoiceChannel: toggle('privacy', 'allowActivityPartyPrivacyVoiceChannel', true),
+
+  /** Keep Discord from using what the user does for ads, and what it gets from others. */
+  adActivityOptOut: toggle('privacy', 'dropsOptedOut', false),
+
+  adThirdPartyDataOptOut: toggle('privacy', 'quests3PDataOptedOut', false),
   nonSpamRetrainingOptIn: toggle('privacy', 'nonSpamRetrainingOptIn', false),
   ignoreProfileSpeedbumpDisabled: plain('safetySettings', 'ignoreProfileSpeedbumpDisabled', false),
 

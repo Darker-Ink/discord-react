@@ -30,6 +30,7 @@ export {
   PreloadedUserSettings_GuildActivityStatusRestrictionDefaultV2 as ActivityRestriction,
   PreloadedUserSettings_ProfileVisibility as ProfileVisibility,
   PreloadedUserSettings_ReactionNotificationType as ReactionNotifications,
+  PreloadedUserSettings_SlayerSDKReceiveInGameDMs as InGameDms,
   PreloadedUserSettings_TimestampHourCycle as HourCycle,
   PreloadedUserSettings_UIDensity as UIDensity,
 } from 'discord-protos/dist/discord_protos/discord_users/v1/PreloadedUserSettings';
@@ -1522,6 +1523,12 @@ export const SuspendedAgeResult = {
 
   /** Underage, but the user can ask for a person to look at it. */
   UnderageWithReview: 5,
+} as const;
+
+/** What the user can let Discord do with their data. */
+export const Consent = {
+  UsageStatistics: 'usage_statistics',
+  Personalization: 'personalization',
 } as const;
 
 /** What a copy of the user's data can have in it. */

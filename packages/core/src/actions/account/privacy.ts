@@ -3,14 +3,7 @@ import { createLoader } from '@core/actions/createLoader';
 import { createSession } from '@core/actions/session';
 import { ME, Routes, type DataRequestPart } from '@core/constants';
 import { toLoaded } from '@core/lib';
-import type { Consents, DataRequest } from '@core/types';
-
-export interface EmailSettings {
-  initialized: boolean;
-
-  /** Which kinds of mails the user wants. */
-  categories: Record<string, boolean>;
-}
+import type { Consents, DataRequest, EmailSettings } from '@core/types';
 
 export interface AccountStanding {
   account_standing: { state: number };
@@ -37,11 +30,9 @@ export const createPrivacyActions = (context: ActionContext) => {
     maxAge: 0,
   });
 
-  const storeConsents = (consents: Consents) => {
-    dispatcher.dispatch('CONSENTS_CHANGE', { consents });
+  const setConsents = (consents: Consents) => dispatcher.dispatch('CONSENTS_CHANGE', { consents });
 
-    return consents;
-  };
+  const setEmailSettings = (settings: EmailSettings) => dispatcher.dispatch('EMAIL_SETTINGS_CHANGE', { settings });
 
   const leave = async (path: string, password: string) => {
     await rest.post(path, { body: { password } });
@@ -55,11 +46,16 @@ export const createPrivacyActions = (context: ActionContext) => {
     /** Logs out everywhere. Discord deletes the account after two weeks. */
     delete: (password: string) => leave(Routes.me.delete, password),
 
-    /** Gets them into `stores.account`. READY has them too. */
-    getConsents: async () => storeConsents(await rest.get<Consents>(Routes.me.consent)),
+    /** What the user lets Discord do with their data, into `stores.account`. */
+    loadConsents: async () => {
+      if (!stores.account.getState().hasAllConsents) {
+        setConsents(await rest.get<Consents>(Routes.me.consent));
+      }
+    },
 
+    /** Both are lists of `Consent`. */
     updateConsents: async (grant: string[], revoke: string[]) => {
-      return storeConsents(await rest.post<Consents>(Routes.me.consent, { body: { grant, revoke } }));
+      setConsents(await rest.post<Consents>(Routes.me.consent, { body: { grant, revoke } }));
     },
 
     /** The last time they asked for a copy of their data, into `stores.account`. */
@@ -85,10 +81,33 @@ export const createPrivacyActions = (context: ActionContext) => {
 
     acceptAgreements: () => rest.patch(Routes.me.agreements, { body: { terms: true, privacy: true } }),
 
-    getEmailSettings: () => rest.get<EmailSettings>(Routes.me.emailSettings),
+    /** Which mails the user wants, into `stores.account`. */
+    loadEmailSettings: async () => {
+      if (!stores.account.getState().emailSettings) {
+        setEmailSettings(await rest.get<EmailSettings>(Routes.me.emailSettings));
+      }
+    },
 
-    updateEmailSettings: (categories: Record<string, boolean>) => {
-      return rest.patch<EmailSettings>(Routes.me.emailSettings, { body: { settings: { categories } } });
+    /** Shows right away, and goes back when it fails. */
+    updateEmailSettings: async (categories: Record<string, boolean>) => {
+      const previous = stores.account.getState().emailSettings;
+
+      setEmailSettings({ initialized: true, ...previous, categories: { ...previous?.categories, ...categories } });
+
+      try {
+        setEmailSettings(
+          await rest.patch<EmailSettings>(Routes.me.emailSettings, { body: { settings: { categories } } }),
+        );
+      } catch (error) {
+        const current = stores.account.getState().emailSettings;
+        const undone = Object.keys(categories).map((name) => [name, previous?.categories[name] ?? false]);
+
+        if (current) {
+          setEmailSettings({ ...current, categories: { ...current.categories, ...Object.fromEntries(undone) } });
+        }
+
+        throw error;
+      }
     },
   };
 };

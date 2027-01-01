@@ -1,5 +1,6 @@
 import type { Loadable } from '@core/lib';
-import type { ConnectedAccount, Consents, DataRequest } from '@core/types';
+import type { AdDataLocks } from '@core/gateway/normalize/ready';
+import type { ConnectedAccount, Consents, DataRequest, EmailSettings } from '@core/types';
 import { createEventStore } from './createEventStore';
 
 /** About the user's own account. Their user is in `currentUser` and their settings are in `userSettings`. */
@@ -22,12 +23,23 @@ export interface AccountState {
   /** Settings that start with what teens get, as `TeenDefault`. Ask with `hasTeenDefault`. */
   teenDefaults: number;
 
-  /** What they let Discord do with their data. */
-  consents: Consents;
-
   /** The last copy of their data they asked for, or null. Load it with `account.loadDataRequest`. */
   dataRequest: Loadable<DataRequest | null>;
+
+  /** What they let Discord do with their data, by `Consent`. */
+  consents: Consents;
+
+  /** At first only some are known. `account.loadConsents` gets the rest. */
+  hasAllConsents: boolean;
+
+  /** What they can't change about data for ads. */
+  adDataLocks: AdDataLocks;
+
+  /** Which mails they want. Load it with `account.loadEmailSettings`. */
+  emailSettings: EmailSettings | null;
 }
+
+const NO_LOCKS: AdDataLocks = { activity: false, thirdParty: false };
 
 const NOT_LOADED = { isLoading: false };
 
@@ -38,8 +50,11 @@ const EMPTY: AccountState = {
   countryCode: null,
   ageGatedFeatures: 0,
   teenDefaults: 0,
-  consents: {},
   dataRequest: NOT_LOADED,
+  consents: {},
+  hasAllConsents: false,
+  adDataLocks: NO_LOCKS,
+  emailSettings: null,
 };
 
 /** The address book of the user's phone. It's no account that can be shown. */
@@ -58,13 +73,17 @@ export const createAccountStore = createEventStore<AccountState>({
       countryCode: ready.countryCode,
       ageGatedFeatures: ready.ageGatedFeatures,
       teenDefaults: ready.teenDefaults,
-      consents: ready.consents,
       dataRequest: NOT_LOADED,
+      consents: ready.consents,
+      hasAllConsents: false,
+      adDataLocks: ready.adDataLocks,
+      emailSettings: null,
     }),
 
     USER_REQUIRED_ACTION_UPDATE: (_state, { required_action: requiredAction }) => ({ requiredAction }),
-    CONSENTS_CHANGE: (_state, { consents }) => ({ consents }),
     DATA_REQUEST_CHANGE: (_state, { request: dataRequest }) => ({ dataRequest }),
+    CONSENTS_CHANGE: (_state, { consents }) => ({ consents, hasAllConsents: true }),
+    EMAIL_SETTINGS_CHANGE: (_state, { settings: emailSettings }) => ({ emailSettings }),
     CONNECTIONS_LOADED: (_state, { connections }) => ({ connections: withoutContacts(connections) }),
 
     USER_UPDATE: (state, { authenticator_types: authenticatorTypes }) => {

@@ -55,11 +55,35 @@
   gap: var(--space-16);
   padding: var(--space-12);
 }
-.iconAndTextContainer {
+.contentsContainer {
   display: flex;
   flex: 1 0 0;
-  gap: var(--space-8);
+  flex-flow: column nowrap;
+  gap: var(--space-12);
   min-width: 0;
+}
+.iconAndTextContainer {
+  display: flex;
+  gap: var(--space-8);
+}
+/* Under the text, not under the icon. */
+.actionContainer {
+  margin-inline-start: calc(var(--icon-size-xs) + var(--space-8));
+}
+@container inline-notice (width >= 424px) {
+  .contentsContainer.horizontal {
+    align-items: center;
+    flex-flow: row nowrap;
+  }
+  .contentsContainer.horizontal .iconAndTextContainer {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+  .contentsContainer.horizontal .actionContainer {
+    align-self: flex-start;
+    flex: 0;
+    margin-inline-start: 0;
+  }
 }
 .iconContainer {
   align-items: center;
@@ -67,37 +91,6 @@
   display: flex;
   flex-shrink: 0;
   height: 1lh;
-}
-.contentsContainer {
-  align-items: flex-start;
-  display: flex;
-  flex: 1 0 0;
-  flex-flow: row nowrap;
-  gap: var(--space-12);
-  min-width: 0;
-}
-.contentsContainer .copyContainer {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.vertical {
-  flex-flow: column nowrap;
-}
-.vertical .copyContainer {
-  align-self: stretch;
-  flex: none;
-  min-width: 0;
-}
-@container inline-notice (width < 424px) {
-  .contentsContainer {
-    flex-flow: column nowrap;
-  }
-}
-@container inline-notice (width < 424px) {
-  .contentsContainer .copyContainer {
-    align-self: stretch;
-    flex: none;
-  }
 }
 .copyContainer {
   align-items: flex-start;
