@@ -4,6 +4,9 @@ import { parseSync, Visitor } from 'vite';
 /** The package itself uses a path. */
 const MODULES = ['@discord-react/intl', './messages'];
 
+/** `t` can also be something else in a file, and what that has isn't written like this. */
+const NAME = /^[A-Z\d_]+$/;
+
 interface Access {
   start: number;
   end: number;
@@ -38,15 +41,12 @@ export const findAccesses = (file: string, code: string) => {
   return importsMessages ? accesses.sort((a, b) => b.start - a.start) : [];
 };
 
-/**
- * Replaces names of messages with Discord's short ones: `t.LOGIN` becomes `t["dKhVQE"]`. Names that aren't known are
- * left alone, because `t` can also be something else there.
- */
-export const shortenNames = (file: string, code: string, names: Set<string>) => {
+/** Replaces names of messages with Discord's short ones: `t.LOGIN` becomes `t["dKhVQE"]`. */
+export const shortenNames = (file: string, code: string) => {
   let result = code;
 
   for (const { start, end, name } of findAccesses(file, code)) {
-    if (names.has(name)) {
+    if (NAME.test(name)) {
       // With spaces up to the old length, what comes after it stays in place for the debugger.
       const access = `t[${JSON.stringify(hashMessageKey(name))}]`.padEnd(end - start);
 

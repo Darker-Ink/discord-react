@@ -1,5 +1,5 @@
-import type { Plugin } from 'vite';
-import { compileLocale, getAllMessageNames, getLocales, readMessages } from './database.ts';
+import type { Plugin, ViteDevServer } from 'vite';
+import { compileLocale, getLocales, readMessages } from './database.ts';
 import { isMessageFile, MESSAGES } from './paths.ts';
 import { shortenNames } from './shortenNames.ts';
 import { writeTypes } from './writeTypes.ts';
@@ -35,71 +35,79 @@ const createImportsModule = () => {
   `;
 };
 
-/** Discord's translations, with the library Discord uses. */
-export const intl = (): Plugin => {
-  let names = new Set<string>();
+/** A pull changes hundreds of files at once, and they're all read again in one go. */
+const UPDATE_DELAY = 100;
 
-  const refresh = () => {
-    readMessages();
-    writeTypes();
-    names = getAllMessageNames();
-  };
-
-  return {
-    name: 'intl',
-
-    // Before JSX is compiled, so that the names are still as they were written.
-    enforce: 'pre',
-
-    buildStart: refresh,
-
-    // Nothing imports the message files, so Vite wouldn't know about them.
-    configureServer: ({ watcher }) => {
-      watcher.add(MESSAGES);
-    },
-
-    resolveId: (id) => (id === MODULE_ID || id.startsWith(`${MODULE_ID}/`) ? `\0${id}` : null),
-
-    load: (id) => {
-      if (id === RESOLVED_ID) {
-        return createImportsModule();
-      }
-
-      if (id.startsWith(`${RESOLVED_ID}/`)) {
-        const messages = compileLocale(id.slice(RESOLVED_ID.length + 1));
-
-        return `export default JSON.parse(${JSON.stringify(JSON.stringify(messages))});`;
-      }
-
-      return null;
-    },
-
-    transform: {
-      filter: { id: { include: /\.tsx?$/, exclude: /node_modules/ }, code: /\bt[.[]/ },
-
-      handler: (code, id) => {
-        const result = shortenNames(id, code, names);
-
-        return result === code ? null : { code: result, map: null };
-      },
-    },
-
-    hotUpdate({ file, modules }) {
-      if (!isMessageFile(file)) {
-        return modules;
-      }
-
-      try {
-        refresh();
-      } catch (error) {
-        this.environment.logger.error(String(error));
-
-        return [];
-      }
-
-      return getLocales().flatMap((locale) => {
-        return this.environment.moduleGraph.getModuleById(`\0${toLocaleId(locale)}`) ?? [];
-      });
-    },
-  };
+const refresh = () => {
+  readMessages();
+  writeTypes();
 };
+
+const watchMessages = ({ watcher, config, environments: { client } }: ViteDevServer) => {
+  let timer: NodeJS.Timeout | undefined;
+
+  const update = () => {
+    try {
+      refresh();
+    } catch (error) {
+      config.logger.error(String(error));
+
+      return;
+    }
+
+    for (const locale of getLocales()) {
+      const module = client.moduleGraph.getModuleById(`\0${toLocaleId(locale)}`);
+
+      if (module) {
+        void client.reloadModule(module);
+      }
+    }
+  };
+
+  // Nothing imports the message files, so Vite wouldn't know about them.
+  watcher.add(MESSAGES);
+
+  watcher.on('all', (_, file) => {
+    if (isMessageFile(file)) {
+      clearTimeout(timer);
+      timer = setTimeout(update, UPDATE_DELAY);
+    }
+  });
+};
+
+/** Discord's translations, with the library Discord uses. */
+export const intl = (): Plugin => ({
+  name: 'intl',
+
+  // Before JSX is compiled, so that the names are still as they were written.
+  enforce: 'pre',
+
+  buildStart: refresh,
+  configureServer: watchMessages,
+
+  resolveId: (id) => (id === MODULE_ID || id.startsWith(`${MODULE_ID}/`) ? `\0${id}` : null),
+
+  load: (id) => {
+    if (id === RESOLVED_ID) {
+      return createImportsModule();
+    }
+
+    if (id.startsWith(`${RESOLVED_ID}/`)) {
+      const messages = compileLocale(id.slice(RESOLVED_ID.length + 1));
+
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(messages))});`;
+    }
+
+    return null;
+  },
+
+  transform: {
+    filter: { id: { include: /\.tsx?$/, exclude: /node_modules/ }, code: /\bt[.[]/ },
+
+    handler: (code, id) => {
+      const result = shortenNames(id, code);
+
+      return result === code ? null : { code: result, map: null };
+    },
+  },
+});
