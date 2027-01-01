@@ -1,11 +1,13 @@
 import { getNextOccurrenceId } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRenderProps } from 'discord-mana';
 import { useEventActions } from '@/features/events/hooks/useEventActions';
+import { useInterestedCount } from '@/features/events/hooks/useInterestedCount';
 import { useLiveEvent } from '@/features/events/hooks/useLiveEvent';
 import type { EventDetails } from '@/features/events/lib/types';
-import type { Person } from '@/shared/lib/names';
+import { client } from '@/shared/lib/client';
 import { EventImage } from './EventImage';
 import { EventInfoTab } from './EventInfoTab';
 import { EventMenuButton } from './EventMenuButton';
@@ -17,11 +19,6 @@ interface EventDetailsModalProps extends ModalRenderProps {
 
   /** The event of a series to show. The next one when it's left out. */
   occurrenceId?: string | null;
-
-  /** The people already known to be interested. The rest is loaded. */
-  interestedUsers?: Person[];
-
-  initialTab?: EventTab;
 }
 
 type EventTab = 'info' | 'interested';
@@ -29,64 +26,82 @@ type EventTab = 'info' | 'interested';
 export const EventDetailsModal = ({
   details: givenDetails,
   occurrenceId: initialOccurrenceId,
-  interestedUsers,
-  initialTab = 'info',
   transitionState,
   onClose,
 }: EventDetailsModalProps) => {
   const event = useLiveEvent(givenDetails.event, onClose);
   const details = { ...givenDetails, event };
-  const [tab, setTab] = useState(initialTab);
-  const [occurrenceId, setOccurrenceId] = useState(initialOccurrenceId ?? getNextOccurrenceId(event));
+  const [tab, setTab] = useState<EventTab>('info');
+  const [pickedId, setPickedId] = useState(initialOccurrenceId ?? null);
+  const occurrenceId = pickedId ?? getNextOccurrenceId(event);
+  const shownCount = useInterestedCount(event, occurrenceId);
+  const interestedCount = useInterestedCount(event, pickedId);
+  const contentRef = useRef<HTMLDivElement>(null);
   const actions = useEventActions(details, occurrenceId, onClose);
 
+  useEffect(() => void client.scheduledEvents.loadOwnRsvps(event.guild_id).catch(() => undefined), [event.guild_id]);
+
+  /** The link to it is gone then, so the tab gets the focus. */
+  const openInterested = () => {
+    flushSync(() => setTab('interested'));
+    contentRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+  };
+
   return (
-    <BaseModal transitionState={transitionState} onClose={onClose} size="lg">
+    <BaseModal transitionState={transitionState} onClose={onClose} size="lg" aria-label={event.name}>
       <ModalHeader title={event.name} />
       <EventImage className={styles.image} event={event} size={2048} />
 
       <ModalBody>
-        <Tabs
-          aria-label={intl.string(t.OPTIONS)}
-          selectedId={tab}
-          onChange={setTab}
-          panelAnimation="fade"
-          items={[
-            {
-              id: 'info',
-              label: intl.string(t.GUILD_EVENT_DETAILS_INFO_TAB_TITLE),
+        <div ref={contentRef}>
+          <Tabs
+            aria-label={intl.string(t.OPTIONS)}
+            selectedId={tab}
+            onChange={setTab}
+            panelAnimation="fade"
+            items={[
+              {
+                id: 'info',
+                label: intl.string(t.GUILD_EVENT_DETAILS_INFO_TAB_TITLE),
 
-              panel: () => (
-                <div className={styles.panel}>
-                  <EventInfoTab
-                    details={details}
-                    occurrenceId={occurrenceId}
-                    onSelectOccurrence={setOccurrenceId}
-                    onOpenInterested={() => setTab('interested')}
-                  />
-                </div>
-              ),
-            },
-            {
-              id: 'interested',
+                panel: () => (
+                  <div className={styles.panel}>
+                    <EventInfoTab
+                      details={details}
+                      occurrenceId={occurrenceId}
+                      interestedCount={shownCount}
+                      onSelectOccurrence={setPickedId}
+                      onOpenInterested={openInterested}
+                      onClose={onClose}
+                    />
+                  </div>
+                ),
+              },
+              {
+                id: 'interested',
 
-              label: intl.formatToPlainString(t.GUILD_EVENT_DETAILS_USER_LIST_TAB_TITLE, {
-                userCount: event.user_count ?? 0,
-              }),
+                label: intl.formatToPlainString(t.GUILD_EVENT_DETAILS_USER_LIST_TAB_TITLE, {
+                  userCount: interestedCount,
+                }),
 
-              panel: () => (
-                <div className={styles.panel}>
-                  <InterestedTab event={event} knownUsers={interestedUsers} />
-                </div>
-              ),
-            },
-          ]}
-        />
+                panel: () => (
+                  <div className={styles.panel}>
+                    <InterestedTab event={event} occurrenceId={pickedId} interestedCount={interestedCount} />
+                  </div>
+                ),
+              },
+            ]}
+          />
+        </div>
       </ModalBody>
 
       <ModalActionBar
-        leading={<EventMenuButton details={details} occurrenceId={occurrenceId} />}
-        actions={actions.map((action) => ({ ...action, autoFocus: false }))}
+        leading={
+          <div className={styles.menu}>
+            <EventMenuButton details={details} occurrenceId={occurrenceId} />
+          </div>
+        }
+        actions={actions}
       />
     </BaseModal>
   );

@@ -9,6 +9,7 @@
   "GUILD_EVENT_LOCATION_OPTION_ELSEWHERE_PLACEHOLDER": "Add a location, link or something.",
   "GUILD_EVENT_LOCATION_OPTION_VOICE_HINT": "Hang out with voice, video, Screen Share and Go Live.",
   "GUILD_EVENT_PREVIEW_EXTERNAL_EVENT_BODY": "This event will auto-start when it's time.",
+  "MEMBER_VERIFICATION_VERIFICATION_ICON": "Stylised image of a sparkle for emphasis",
   "START_DATE_TO_END_DATE": "{start} – {end}",
   "START_DATE_TO_END_DATE_WITH_COLOR": "$[{start}](startHook) – Ends {end}"
 }

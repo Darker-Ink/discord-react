@@ -35,7 +35,7 @@ export const OccurrenceList = ({ details, selectedId, onSelect, scrolls }: Occur
 
   return (
     <div className={styles.occurrences}>
-      <Heading className={styles.heading} variant="heading-xs/medium" color="text-default">
+      <Heading className={styles.heading} variant="heading-xs/medium">
         {intl.string(t.GUILD_SCHEDULED_EVENT_REPEATS)}
       </Heading>
 
@@ -57,7 +57,6 @@ export const OccurrenceList = ({ details, selectedId, onSelect, scrolls }: Occur
           <div className={styles.more}>
             <TextButton
               text={intl.string(t.GUILD_SCHEDULED_EVENT_VIEW_MORE_RECURRENCES)}
-              textVariant="body-sm/medium"
               onClick={(click) => {
                 click.stopPropagation();
                 setCount(count + PAGE_SIZE);

@@ -1,5 +1,6 @@
 import { getOccurrenceId } from '@discord/core';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { client } from '@/shared/lib/client';
 import { movieNight, movieStart, picnic, standup, talk } from './lib/sampleEvents';
 import type { EventDetails } from './lib/types';
 import { eventModals } from './modals';
@@ -14,10 +15,21 @@ const shared = { creator: sampleUsers.nelly, canManage: true };
 
 const details = {
   movieNight: { ...formData, ...shared, event: movieNight, channel: sampleChannels.voice },
-  picnic: { ...formData, ...shared, event: picnic, rsvp: { series: true, occurrences: {} } },
+  picnic: { ...formData, ...shared, event: picnic },
   talk: { ...formData, ...shared, event: talk, channel: sampleChannels.stage },
   standup: { ...formData, ...shared, event: standup, channel: sampleChannels.stage, isNew: true },
 } satisfies Record<string, EventDetails>;
+
+/** Requests need to know the event's server, so the client has to know the event. */
+const openDetails = (name: keyof typeof details) => {
+  const { event } = details[name];
+
+  // It also forgets who was interested in it.
+  client.dispatch('GUILD_SCHEDULED_EVENT_DELETE', event);
+  client.dispatch('GUILD_SCHEDULED_EVENT_CREATE', event);
+
+  return eventModals.details.open({ details: details[name] });
+};
 
 export const samples: ModalSamples = {
   title: 'Events',
@@ -26,15 +38,10 @@ export const samples: ModalSamples = {
     'Events, empty': () => eventModals.list.open({ ...formData, events: [], canCreate: true, onOpenRoles: () => {} }),
     'Create event': () => eventModals.create.open(formData),
     'Edit event': () => eventModals.edit.open(details.picnic),
-    'Event details': () => eventModals.details.open({ details: details.picnic }),
-    'Event details, series': () => eventModals.details.open({ details: details.movieNight }),
-
-    'Event details, interested': () =>
-      eventModals.details.open({
-        details: details.movieNight,
-        initialTab: 'interested',
-        interestedUsers: [sampleUsers.nelly, sampleUsers.phibi, sampleUsers.cap],
-      }),
+    'Event details': () => openDetails('picnic'),
+    'Event details, series': () => openDetails('movieNight'),
+    'Event details, live': () => openDetails('talk'),
+    'Event details, soon': () => openDetails('standup'),
 
     'Start event': () => eventModals.start.open(details.standup),
 

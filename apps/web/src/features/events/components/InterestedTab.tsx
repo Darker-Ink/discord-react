@@ -1,53 +1,75 @@
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
-import { GroupIcon, Heading, Spinner, Text } from 'discord-mana';
+import { GroupIcon, Heading, ScrollerThin, Spinner, Text } from 'discord-mana';
+import sparkleBottom from '@/features/events/assets/sparkle-bottom.svg';
+import sparkleTop from '@/features/events/assets/sparkle-top.svg';
 import { useInterestedUsers } from '@/features/events/hooks/useInterestedUsers';
 import type { ScheduledEvent } from '@/features/events/lib/types';
-import { UserRow } from '@/shared/components/UserRow';
-import type { Person } from '@/shared/lib/names';
+import { InterestedUserRow } from './InterestedUserRow';
 import styles from './InterestedTab.module.css';
 
 interface InterestedTabProps {
   event: ScheduledEvent;
 
-  /** The ones already known, shown while the others load. */
-  knownUsers?: Person[];
+  /** The event of a series that was picked. */
+  occurrenceId: string | null;
+
+  interestedCount: number;
 }
+
+/** That many are loaded at most. */
+const MAX_USERS = 100;
 
 const Message = ({ children }: { children: ReactNode }) => (
   <div className={styles.message}>
-    <div className={styles.icon}>
-      <GroupIcon size="custom" width={40} height={40} color="currentColor" />
+    <div className={styles.artwork}>
+      <img
+        className={styles.sparkleBottom}
+        src={sparkleBottom}
+        alt={intl.string(t.MEMBER_VERIFICATION_VERIFICATION_ICON)}
+      />
+
+      <div className={styles.circle}>
+        <GroupIcon size="custom" width={40} height={40} color="currentColor" />
+      </div>
+
+      <img src={sparkleTop} alt={intl.string(t.MEMBER_VERIFICATION_VERIFICATION_ICON)} />
     </div>
 
     {children}
   </div>
 );
 
-export const InterestedTab = ({ event, knownUsers }: InterestedTabProps) => {
-  const { users, isLoading, hasFailed } = useInterestedUsers(event, knownUsers);
-  const hiddenCount = (event.user_count ?? 0) - users.length;
+export const InterestedTab = ({ event, occurrenceId, interestedCount }: InterestedTabProps) => {
+  const { users, isLoading, hasFailed } = useInterestedUsers(event, occurrenceId);
+  const hiddenCount = users.length >= MAX_USERS ? interestedCount - users.length : 0;
 
   if (users.length > 0) {
     return (
-      <div className={styles.list}>
-        {users.map((user) => (
-          <UserRow key={user.id} user={user} />
+      <ScrollerThin className={styles.list}>
+        {users.map((eventUser) => (
+          <InterestedUserRow key={eventUser.user_id} eventUser={eventUser} guildId={event.guild_id} />
         ))}
 
-        {!isLoading && hiddenCount > 0 && (
-          <Text variant="body-md/normal">
-            {intl.formatToPlainString(t.GUILD_EVENT_DETAILS_USER_LIST_REMAINING, { userRemainCount: hiddenCount })}
-          </Text>
+        {hiddenCount > 0 && (
+          <div className={styles.more}>
+            <div className={styles.smallCircle}>
+              <GroupIcon size="custom" width={14} height={14} color="currentColor" />
+            </div>
+
+            <Text variant="body-md/normal">
+              {intl.format(t.GUILD_EVENT_DETAILS_USER_LIST_REMAINING, { userRemainCount: hiddenCount })}
+            </Text>
+          </div>
         )}
-      </div>
+      </ScrollerThin>
     );
   }
 
   if (isLoading) {
     return (
       <div className={styles.message}>
-        <Spinner />
+        <Spinner type="spinningCircle" />
       </div>
     );
   }
@@ -55,11 +77,11 @@ export const InterestedTab = ({ event, knownUsers }: InterestedTabProps) => {
   return (
     <Message>
       {hasFailed ? (
-        <Heading variant="heading-sm/semibold" color="text-default">
+        <Heading className={styles.error} variant="heading-sm/semibold" color="text-default">
           {intl.string(t.GUILD_EVENT_DETAILS_USER_LIST_FETCH_ERROR)}
         </Heading>
       ) : (
-        <Heading variant="heading-xl/semibold" color="text-strong">
+        <Heading className={styles.title} variant="heading-xl/semibold" color="text-strong">
           {intl.string(t.GUILD_EVENT_DETAILS_USER_LIST_EMPTY_TITLE)}
         </Heading>
       )}

@@ -1,24 +1,19 @@
 import { hasOccurrenceRsvp, isInterestedInEvent, NO_RSVP } from '@discord/core';
-import { showToast } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
-import { errorMessage } from '@/features/modals';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 
 /** The user's answer for an event, or for one event of a series. */
-export const useEventRsvp = ({ event, rsvp: givenRsvp = NO_RSVP }: EventDetails, occurrenceId: string | null) => {
+export const useEventRsvp = ({ event }: EventDetails, occurrenceId: string | null) => {
   const userId = useCurrentUser()?.id ?? '';
-  const rsvp = useClientStore('eventRsvps', ({ rsvps }) => rsvps[event.id]?.[userId]) ?? givenRsvp;
+  const rsvp = useClientStore('eventRsvps', ({ rsvps }) => rsvps[event.id]?.[userId]) ?? NO_RSVP;
   const hasAnswer = hasOccurrenceRsvp(rsvp, occurrenceId);
 
+  /** When it fails the old answer comes back. */
   const toggle = async (id: string | null) => {
-    try {
-      await client.scheduledEvents.toggleRsvp(event, id);
-    } catch (error) {
-      showToast({ text: errorMessage(error), variant: 'critical' });
-    }
+    await client.scheduledEvents.toggleRsvp(event, id).catch(() => undefined);
   };
 
   const ask = () => {
@@ -28,7 +23,7 @@ export const useEventRsvp = ({ event, rsvp: givenRsvp = NO_RSVP }: EventDetails,
 
     return eventModals.rsvp.open({
       isInterested: rsvp.series,
-      onSubmit: (scope) => toggle(scope === 'series' ? null : occurrenceId),
+      onSubmit: (scope) => void toggle(scope === 'series' ? null : occurrenceId),
     });
   };
 

@@ -1,9 +1,9 @@
-import type { EventRsvp, ScheduledEvent } from '@discord/core';
+import type { ScheduledEvent } from '@discord/core';
 import type { APIGuild } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import type { Person } from '@/shared/lib/names';
 
-export type { EventRsvp, ScheduledEvent };
+export type { ScheduledEvent };
 
 export type EventGuild = Pick<APIGuild, 'id' | 'name' | 'icon'> &
   Partial<Pick<APIGuild, 'features' | 'vanity_url_code'>>;
@@ -28,18 +28,9 @@ export interface EventDetails extends EventFormData {
   channel?: ChannelSummary;
   creator?: Person;
 
-  /** The user's own answers, until the client has them itself. */
-  rsvp?: EventRsvp;
-
   /** They haven't seen it in the list before. */
   isNew?: boolean;
 
   canManage?: boolean;
   canConnect?: boolean;
-
-  /** The user is in the event's channel right now. */
-  isJoined?: boolean;
-
-  /** Joins the event's channel, or goes there when they're already in it. */
-  onJoinChannel?: () => void;
 }

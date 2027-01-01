@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { closeAllModals } from 'discord-mana';
+import { closeAllModals, Text } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { EVENT_FORM_KEY } from './lib/eventDraft';
@@ -44,7 +44,11 @@ export const eventModals = {
     return {
       title: intl.string(t.GUILD_EVENT_DELETE_CONFIRM_HEADER),
       subtitle: intl.string(t.GUILD_EVENT_DELETE_CONFIRM_BODY),
-      children: isSeries && intl.format(t.GUILD_EVENT_DELETE_CONFIRM_BODY_IS_RECURRING, {}),
+
+      children: isSeries && (
+        <Text variant="body-md/normal">{intl.format(t.GUILD_EVENT_DELETE_CONFIRM_BODY_IS_RECURRING, {})}</Text>
+      ),
+
       confirmText: intl.string(isSeries ? t.DELETE_ALL_EVENTS : t.DELETE_EVENT),
       cancelText: intl.string(t.NEVERMIND),
 

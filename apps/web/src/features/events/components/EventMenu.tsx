@@ -1,11 +1,13 @@
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { FlagIcon, Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useEventRsvp } from '@/features/events/hooks/useEventRsvp';
 import { getEventMenuState } from '@/features/events/lib/eventMenuState';
 import { downloadCalendarFile, openCalendarSite } from '@/features/events/lib/calendarLinks';
 import { copyEventUrl } from '@/features/events/lib/eventLinks';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
+import { openReport } from '@/features/users/lib/report/openReport';
+import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { client } from '@/shared/lib/client';
 
 export interface EventMenuProps {
@@ -22,6 +24,12 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
   const { event } = details;
   const rsvp = useEventRsvp(details, occurrenceId);
   const can = getEventMenuState(details, occurrenceId, isInSeriesList);
+
+  const copyEventId = useCopyIdItem(intl.string(t.COPY_ID_EVENT), event.id, { isIconLast: true });
+
+  const copyOccurrenceId = useCopyIdItem(intl.string(t.COPY_ID_EVENT_RECURRENCE), occurrenceId ?? '', {
+    isIconLast: true,
+  });
 
   const editOccurrence = () => occurrenceId && eventModals.editOccurrence.open({ event, occurrenceId });
   const editSeries = () => eventModals.edit.open({ ...details, event });
@@ -159,6 +167,23 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
             />
           </MenuItem>
         )}
+      </MenuGroup>
+
+      {!isInSeriesList && (
+        <MenuGroup>
+          <MenuItem
+            id="report"
+            label={intl.string(t.REPORT_MODAL_REPORT_EVENT_MENU_ITEM)}
+            icon={FlagIcon}
+            color="danger"
+            action={() => void openReport({ name: 'guild_scheduled_event', event, guild: details.guild })}
+          />
+        </MenuGroup>
+      )}
+
+      <MenuGroup>
+        {copyEventId}
+        {occurrenceId && copyOccurrenceId}
       </MenuGroup>
     </Menu>
   );

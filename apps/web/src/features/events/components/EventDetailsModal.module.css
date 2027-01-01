@@ -1,4 +1,5 @@
 .image {
+  flex-shrink: 0;
   height: clamp(100px, 30vh, 240px);
   margin: var(--space-8) var(--space-24) 0;
   border-radius: var(--radius-sm);
@@ -6,4 +7,9 @@
 
 .panel {
   padding-top: var(--space-16);
+}
+
+.menu {
+  display: flex;
+  justify-content: flex-end;
 }

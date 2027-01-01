@@ -6,13 +6,15 @@ import { canStart } from '@/features/events/lib/eventTime';
 import { getEventUrl } from '@/features/events/lib/eventLinks';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
+import { joinEvent } from '@/features/events/lib/joinEvent';
 import { useCopyLink } from './useCopyLink';
 import { useEventRsvp } from './useEventRsvp';
+import { useIsInEventChannel } from './useIsInEventChannel';
 import { useNow } from './useNow';
 
 const { External, Voice } = GuildScheduledEventEntityType;
 
-const getJoinText = ({ event, isJoined, canConnect = true }: EventDetails) => {
+const getJoinText = ({ event, canConnect = true }: EventDetails, isJoined: boolean) => {
   if (!canConnect) {
     return intl.string(t.CHANNEL_LOCKED_SHORT);
   }
@@ -26,11 +28,12 @@ const getJoinText = ({ event, isJoined, canConnect = true }: EventDetails) => {
 
 /** The buttons of an event: share, join, interested, start and end. */
 export const useEventActions = (details: EventDetails, occurrenceId: string | null, onActionTaken?: () => void) => {
-  const { event, canManage, canConnect = true, onJoinChannel } = details;
+  const { event, canManage, canConnect = true } = details;
   const isExternal = event.entity_type === External;
   const isCanceled = !!findEventException(event, occurrenceId)?.is_canceled;
   const rsvp = useEventRsvp(details, occurrenceId);
   const link = useCopyLink(getEventUrl(event, occurrenceId));
+  const isJoined = useIsInEventChannel(event);
   const now = useNow();
 
   const actions: ButtonProps[] = [
@@ -66,11 +69,11 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
   if (!isExternal) {
     actions.push({
       variant: 'active',
-      text: getJoinText(details),
+      text: getJoinText(details, isJoined),
       disabled: !canConnect,
 
       onClick: () => {
-        onJoinChannel?.();
+        joinEvent(event);
         onActionTaken?.();
       },
     });

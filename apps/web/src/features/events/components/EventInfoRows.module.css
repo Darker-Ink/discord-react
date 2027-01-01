@@ -1,0 +1,44 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-muted);
+}
+
+/* Nothing comes after it when there's no description. */
+.row:last-child {
+  margin-bottom: var(--space-8);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.server,
+.channel,
+.place {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.server,
+.channel,
+.link {
+  cursor: pointer;
+}
+
+.channel:hover,
+.link:hover,
+.server .serverName:hover {
+  text-decoration: underline;
+}
+
+.guildIcon {
+  background-color: var(--brand-500);
+  color: var(--white);
+}
+
+.place {
+  cursor: auto;
+  user-select: text;
+}

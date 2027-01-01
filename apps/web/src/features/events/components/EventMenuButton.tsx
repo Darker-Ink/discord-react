@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
-import { useRef } from 'react';
-import { IconButton, MoreHorizontalIcon, Popout, type IconButtonProps } from 'discord-mana';
+import { IconButton, MoreHorizontalIcon, type IconButtonProps } from 'discord-mana';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { EventMenu, type EventMenuProps } from './EventMenu';
 
 interface EventMenuButtonProps extends Omit<EventMenuProps, 'onClose'>, Pick<IconButtonProps, 'variant' | 'size'> {
@@ -13,21 +13,20 @@ export const EventMenuButton = ({
   size,
   ...props
 }: EventMenuButtonProps) => {
-  const ref = useRef<HTMLDivElement>(null);
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => <EventMenu {...props} onClose={onClose} />);
 
   return (
-    // Clicks in the menu would also reach the card, since React sends them through portals.
-    <div ref={ref} onClick={(click) => click.stopPropagation()}>
-      <Popout
-        targetElementRef={ref}
-        position="bottom"
-        align="right"
-        renderPopout={({ closePopout }) => <EventMenu {...props} onClose={closePopout} />}
-      >
-        {(triggerProps) => (
-          <IconButton {...triggerProps} icon={MoreHorizontalIcon} variant={variant} size={size} aria-label={label} />
-        )}
-      </Popout>
-    </div>
+    <>
+      <IconButton
+        icon={MoreHorizontalIcon}
+        variant={variant}
+        size={size}
+        aria-label={label}
+        onClick={openContextMenu}
+      />
+
+      {/* Clicks in the menu would also reach the card, since React sends them through portals. */}
+      <div onClick={(click) => click.stopPropagation()}>{contextMenu}</div>
+    </>
   );
 };

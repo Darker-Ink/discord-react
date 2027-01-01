@@ -25,7 +25,7 @@ interface EventStatusProps {
 const isSoon = ({ phase }: EventTime) => phase === 'soon' || phase === 'late';
 
 const LiveText = ({ children }: { children: ReactNode }) => (
-  <Text tag="span" variant="body-sm/semibold" color="text-feedback-positive">
+  <Text className={styles.liveText} variant="body-sm/semibold" color="text-feedback-positive">
     {children}
   </Text>
 );

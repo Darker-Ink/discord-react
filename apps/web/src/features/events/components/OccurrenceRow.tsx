@@ -35,7 +35,7 @@ export const OccurrenceRow = ({ details, occurrenceId, isSelected, onSelect }: O
       <EventStatus event={event} occurrenceId={occurrenceId} className={styles.time} />
 
       {isCanceled && (
-        <Text variant="body-sm/semibold" color="text-feedback-critical">
+        <Text className={styles.status} variant="body-sm/semibold" color="text-feedback-critical">
           {intl.string(t.EVENT_CANCELED)}
         </Text>
       )}

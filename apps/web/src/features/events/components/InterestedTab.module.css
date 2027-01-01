@@ -3,25 +3,55 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-24);
-  min-height: 192px;
-  text-align: center;
+  min-height: var(--space-192);
 }
 
-.icon {
+.artwork {
   display: flex;
+  align-items: flex-start;
+}
+
+.sparkleBottom {
+  align-self: flex-end;
+}
+
+.circle,
+.smallCircle {
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-round);
+  border-radius: 50%;
   background-color: var(--background-base-lowest);
   color: var(--interactive-text-active);
 }
 
+.circle {
+  width: 64px;
+  height: 64px;
+}
+
+.smallCircle {
+  width: 24px;
+  height: 24px;
+}
+
+.title {
+  padding-block: var(--space-32) var(--space-8);
+}
+
+.error {
+  padding: var(--space-32) var(--space-24);
+  text-align: center;
+}
+
 .list {
+  padding: var(--space-8) var(--space-4);
+}
+
+.more {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
+  align-items: center;
+  gap: 10px;
   padding-block: var(--space-8);
 }

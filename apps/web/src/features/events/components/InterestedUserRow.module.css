@@ -1,0 +1,30 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1px;
+  padding: var(--space-8) var(--space-8) var(--space-8) 0;
+  border-radius: var(--radius-xs);
+  color: var(--text-default);
+  cursor: pointer;
+}
+
+.selected {
+  background-color: var(--interactive-background-selected);
+  color: var(--interactive-text-active);
+}
+
+.row:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.name {
+  overflow: hidden;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

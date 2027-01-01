@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import { Checkbox, type ModalRenderProps } from 'discord-mana';
+import { joinEvent } from '@/features/events/lib/joinEvent';
 import type { EventDetails } from '@/features/events/lib/types';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -14,13 +15,13 @@ interface StartEventModalProps extends EventDetails, ModalRenderProps {
 
 /** Starts an event and joins its channel. */
 export const StartEventModal = ({ transitionState, onClose, onStarted, ...details }: StartEventModalProps) => {
-  const { event, onJoinChannel } = details;
+  const { event } = details;
   const isStage = event.entity_type === GuildScheduledEventEntityType.StageInstance;
   const [notifyEveryone, setNotifyEveryone] = useState(isStage);
 
   const start = async () => {
     await client.scheduledEvents.start(event, { notifyEveryone });
-    onJoinChannel?.();
+    joinEvent(event);
     onStarted?.();
   };
 
@@ -48,11 +49,7 @@ export const StartEventModal = ({ transitionState, onClose, onStarted, ...detail
         )
       }
     >
-      <EventCard
-        details={{ ...details, onJoinChannel: undefined }}
-        occurrenceId={getNextOccurrenceId(event)}
-        imageStyle="banner"
-      />
+      <EventCard details={details} occurrenceId={getNextOccurrenceId(event)} imageStyle="banner" />
     </FormModal>
   );
 };

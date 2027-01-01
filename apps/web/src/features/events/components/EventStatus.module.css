@@ -23,6 +23,10 @@
   color: var(--text-feedback-positive);
 }
 
+.liveText {
+  display: inline-block;
+}
+
 .canceled {
   color: var(--text-feedback-critical);
 }

@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { Avatar, ClickableContainer, GroupIcon, Heading, Text, Tooltip, getDefaultAvatarURL } from 'discord-mana';
+import { useIsInEventChannel } from '@/features/events/hooks/useIsInEventChannel';
 import { describeInterested } from '@/features/events/lib/describeInterested';
 import type { EventDetails } from '@/features/events/lib/types';
 import { getDisplayName } from '@/shared/lib/names';
@@ -44,7 +45,8 @@ const InterestedCount = ({ count }: { count: number }) => (
 );
 
 export const EventCard = ({ details, occurrenceId, imageStyle = 'thumbnail', actions, onOpen }: EventCardProps) => {
-  const { event, guild, creator, isNew, isJoined } = details;
+  const { event, guild, creator, isNew } = details;
+  const isJoined = useIsInEventChannel(event);
 
   const content = (
     <>
