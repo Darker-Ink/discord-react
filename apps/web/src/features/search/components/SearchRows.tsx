@@ -75,7 +75,7 @@ export const createSearchRow = (text: string, place: SearchPlace, onSelect: () =
 
   label: (
     <Text variant="body-sm/medium" color="text-strong" className={styles.line}>
-      {intl.format(t.SEARCH_FOR_VALUE_SIMPLE, { value: <SearchPreview text={text} place={place} /> })}
+      {intl.format(t.SEARCH_FOR_VALUE_SIMPLE, { value: <SearchPreview key="value" text={text} place={place} /> })}
     </Text>
   ),
 
@@ -89,7 +89,7 @@ export const createFindInRow = (channel: Channel, onSelect: () => void): SearchR
 
   label: (
     <Text variant="body-sm/medium" color="text-strong" className={styles.line}>
-      {intl.format(t.FIND_IN_CHANNEL, { channelName: <SearchChannel channel={channel} /> })}
+      {intl.format(t.FIND_IN_CHANNEL, { channelName: <SearchChannel key="channel" channel={channel} /> })}
     </Text>
   ),
 
