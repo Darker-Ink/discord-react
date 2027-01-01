@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useEffect, useEffectEvent } from 'react';
 import { Modal, Spinner, type ModalRenderProps } from 'discord-mana';
 import styles from './PreparingFilesModal.module.css';
@@ -21,7 +22,7 @@ export const PreparingFilesModal = ({ prepare, ...props }: PreparingFilesModalPr
   }, []);
 
   return (
-    <Modal {...props} title="Uploading..." subtitle="Your files are being prepared. Please wait.">
+    <Modal {...props} title={intl.string(t.UPLOADING_FILES_TITLE)} subtitle={intl.string(t.UPLOADING_LOADING_TEXT)}>
       <Spinner className={styles.spinner} />
     </Modal>
   );

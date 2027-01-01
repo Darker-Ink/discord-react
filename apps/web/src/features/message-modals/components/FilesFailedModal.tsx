@@ -1,3 +1,4 @@
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { FunctionComponent } from 'react';
 import {
   CircleErrorIcon,
@@ -27,13 +28,13 @@ const ResizeDeniedIcon: Icon = ({ color }) => (
 );
 
 const REASONS = {
-  tooBig: { icon: FileWarningIcon, text: 'File too large' },
-  wrongType: { icon: FileDenyIcon, text: 'Wrong file type' },
-  animated: { icon: ResizeDeniedIcon, text: 'Cannot resize animated image' },
-  rateLimited: { icon: SpeedometerIcon, text: 'Rate Limited' },
-  tooManyEmoji: { icon: CircleInformationIcon, text: 'Too many emoji' },
-  tooManyAnimatedEmoji: { icon: CircleInformationIcon, text: 'Too many animated emoji' },
-} satisfies Record<string, { icon: Icon; text: string }>;
+  tooBig: { icon: FileWarningIcon, text: t.UPLOAD_ERROR_TOO_LARGE },
+  wrongType: { icon: FileDenyIcon, text: t.UPLOAD_ERROR_WRONG_TYPE },
+  animated: { icon: ResizeDeniedIcon, text: t.UPLOAD_ERROR_RESIZE_ANIMATED },
+  rateLimited: { icon: SpeedometerIcon, text: t.UPLOAD_ERROR_RATE_LIMIT },
+  tooManyEmoji: { icon: CircleInformationIcon, text: t.UPLOAD_ERROR_TOO_MANY_EMOJI },
+  tooManyAnimatedEmoji: { icon: CircleInformationIcon, text: t.UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI },
+} satisfies Record<string, { icon: Icon; text: PlainMessage }>;
 
 export interface FailedFile {
   name: string;
@@ -54,11 +55,15 @@ const FailedFileRow = ({ name, reason }: FailedFile) => {
         </Text>
 
         <Text variant="body-sm/normal" color="text-subtle">
-          {text}
+          {intl.string(text)}
         </Text>
       </div>
 
-      <Tooltip asContainer position="right" text={canRetry ? 'Try again later' : 'Something went wrong'}>
+      <Tooltip
+        asContainer
+        position="right"
+        text={canRetry ? intl.string(t.UPLOAD_ERROR_RETRY) : intl.string(t.UPLOAD_ERROR_TITLE)}
+      >
         <CircleErrorIcon
           size="custom"
           width={20}
@@ -77,8 +82,8 @@ interface FilesFailedModalProps extends ModalRenderProps {
 export const FilesFailedModal = ({ files, ...props }: FilesFailedModalProps) => (
   <Modal
     {...props}
-    title="Failed to upload files"
-    actions={[{ text: 'Got It', variant: 'secondary', onClick: props.onClose }]}
+    title={intl.string(t.IMAGE_INPUT_ERROR_MODAL_TITLE)}
+    actions={[{ text: intl.string(t.GOT_IT), variant: 'secondary', onClick: props.onClose }]}
   >
     <Stack gap={8}>
       {files.map((file, index) => (

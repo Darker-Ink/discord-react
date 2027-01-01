@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Modal, Stack, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
 import { AttachmentPreview, type PreviewableAttachment } from './AttachmentPreview';
@@ -46,10 +47,10 @@ export const EditAttachmentModal = ({
   return (
     <Modal
       {...props}
-      title="Modify Attachment"
+      title={intl.string(t.ATTACHMENT_UTILITIES_MODIFY)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
-        { text: 'Save', variant: 'primary', onClick: save },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: props.onClose },
+        { text: intl.string(t.ATTACHMENT_MODAL_SAVE), variant: 'primary', onClick: save },
       ]}
     >
       <Stack gap={24}>
@@ -57,7 +58,7 @@ export const EditAttachmentModal = ({
           <AttachmentPreview attachment={attachment} />
 
           <TextInput
-            label="Filename"
+            label={intl.string(t.UPLOAD_AREA_FILENAME)}
             disabled={!canRename}
             value={filename}
             onChange={setFilename}
@@ -71,8 +72,8 @@ export const EditAttachmentModal = ({
 
           {isMedia && (
             <TextArea
-              label="Description (Alt Text)"
-              placeholder="Add a description"
+              label={intl.string(t.ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL)}
+              placeholder={intl.string(t.ATTACHMENT_MODAL_IMAGE_DESCRIPTION_PLACEHOLDER)}
               maxLength={MAX_DESCRIPTION_LENGTH}
               value={description}
               onChange={(value) => setDescription(value)}
@@ -82,7 +83,7 @@ export const EditAttachmentModal = ({
 
         {canBeSpoiler && (
           <Checkbox
-            label="Mark as spoiler"
+            label={intl.string(t.SPOILER_MARK_SELECTED)}
             checked={isSpoiler || hasSpoilerName}
             disabled={hasSpoilerName}
             onChange={setIsSpoiler}

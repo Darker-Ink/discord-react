@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ErrorCode } from '@discord/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { formatFileSize } from 'discord-mana';
@@ -14,36 +15,41 @@ export interface UploadErrorProps {
 }
 
 /** "10 MB" and not "10.00 MB". */
-const formatLimit = (bytes: number) => formatFileSize(bytes).replace('.00', '');
+export const formatUploadLimit = (bytes: number) => formatFileSize(bytes).replace('.00', '');
 
 /** What went wrong with an upload, for the modal about it. */
 export const describeUploadError = ({ code, maxFileSize }: UploadErrorProps) => {
+  const failed = intl.string(t.UPLOAD_AREA_UPLOAD_FAILED_TITLE);
+
   switch (code) {
     case RESTJSONErrorCodes.RequestEntityTooLarge:
-      return { title: 'Your files are too powerful', subtitle: `Max file size is ${formatLimit(maxFileSize)} please.` };
+      return {
+        title: intl.string(t.UPLOAD_AREA_TOO_LARGE_TITLE),
+        subtitle: intl.formatToPlainString(t.UPLOAD_AREA_TOO_LARGE_HELP, { maxSize: formatUploadLimit(maxFileSize) }),
+      };
 
     case RESTJSONErrorCodes.MaximumNumberOfAttachmentsInAMessageReached:
-      return { title: 'Too many uploads!', subtitle: `You can only upload ${MAX_FILES} files at a time!` };
+      return {
+        title: intl.string(t.ATTACHMENT_TOO_MANY_ERROR_TITLE),
+        subtitle: intl.formatToPlainString(t.ATTACHMENT_TOO_MANY_ERROR_MESSAGE, { limit: MAX_FILES }),
+      };
 
     case ErrorCode.EmptyFile:
-      return { title: 'Upload Failed', subtitle: 'File cannot be empty' };
+      return { title: failed, subtitle: intl.string(t.UPLOAD_AREA_INVALID_FILE_TYPE_EMPTY) };
 
     case ErrorCode.TotalUploadSizeTooLarge:
       return {
-        title: 'Upload Failed',
-        subtitle: `Your attachment(s) are too large. Maximum total size is ${MAX_TOTAL_SIZE_MB} MB.`,
+        title: failed,
+        subtitle: intl.formatToPlainString(t.ATTACHMENT_UPLOAD_ABORT_TOTAL_SIZE_BODY, { maxSizeMb: MAX_TOTAL_SIZE_MB }),
       };
 
     case ErrorCode.UploadNotFound:
-      return {
-        title: 'Upload Failed',
-        subtitle: "We couldn't find your file upload. Try removing the attachment and adding it again.",
-      };
+      return { title: failed, subtitle: intl.string(t.ATTACHMENT_UPLOAD_ABORT_CLOUD_NOT_FOUND_BODY) };
 
     case RESTJSONErrorCodes.MissingPermissions:
-      return { title: 'Upload Failed', subtitle: "You don't have permission to do that here." };
+      return { title: failed, subtitle: intl.string(t.MISSING_PERMISSION_ERROR_BODY) };
 
     default:
-      return { title: 'Upload Failed', subtitle: 'Something went wrong, try again later' };
+      return { title: failed, subtitle: intl.string(t.UPLOAD_AREA_UPLOAD_FAILED_RETRY_HELP) };
   }
 };

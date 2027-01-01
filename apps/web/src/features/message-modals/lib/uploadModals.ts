@@ -1,18 +1,21 @@
-import { formatFileSize } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
-import { describeUploadError, type UploadErrorProps } from './uploadErrors';
+import { describeUploadError, formatUploadLimit, type UploadErrorProps } from './uploadErrors';
 
 export const uploadModals = {
   uploadFailed: defineAlert((props: UploadErrorProps) => describeUploadError(props)),
 
   /** The same before anything was sent, for files that can't be added. */
-  uploadRejected: defineAlert((props: UploadErrorProps) => ({ ...describeUploadError(props), buttonText: 'Got It' })),
+  uploadRejected: defineAlert((props: UploadErrorProps) => ({
+    ...describeUploadError(props),
+    buttonText: intl.string(t.GOT_IT),
+  })),
 
   /** For files that fit on their own, but not together. */
   uploadsTooLarge: defineAlert(({ maxSize }: { maxSize: number }) => ({
-    title: 'Your files are too powerful',
-    subtitle: `Total message size must be less than ${formatFileSize(maxSize).replace('.00', '')}`,
-    buttonText: 'Got It',
+    title: intl.string(t.UPLOAD_AREA_TOO_LARGE_TITLE),
+    subtitle: intl.formatToPlainString(t.UPLOAD_AREA_REQUEST_LIMIT_HELP, { maxSize: formatUploadLimit(maxSize) }),
+    buttonText: intl.string(t.GOT_IT),
   })),
 
   /** For several files that failed for different reasons, like emoji. */
@@ -29,10 +32,10 @@ export const uploadModals = {
   ),
 
   cancelUpload: defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
-    title: 'Cancel Upload',
-    subtitle: 'Are you sure you want to cancel the upload?',
-    confirmText: 'Cancel',
-    cancelText: 'Never mind',
+    title: intl.string(t.WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE),
+    subtitle: intl.string(t.WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY),
+    confirmText: intl.string(t.CANCEL),
+    cancelText: intl.string(t.NEVER_MIND),
     onConfirm,
   })),
 
