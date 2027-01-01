@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { readModulesArgument } from '@desktop/nativeModules/argument';
 import { loadModule } from '@desktop/nativeModules/loadModule';
 import { bridge } from './bridge';
+import { createShortcuts, type InputListener } from './shortcuts/createShortcuts';
 import { createVoice } from './voice/createVoice';
 import type { ProcessFinder } from './voice/desktopSource';
 import type { VoiceModule } from './voice/module';
@@ -10,11 +11,14 @@ import type { VoiceModule } from './voice/module';
 /** Where the voice module keeps its own files. It's next to the folder of the modules, which is cleaned up. */
 const getDataFolder = () => join(dirname(readModulesArgument().discord_voice ?? ''), '..', 'voice-data');
 
+/** What finds the program behind a window, and hears keys in other apps. */
+const utils = loadModule<ProcessFinder & InputListener>('discord_utils');
+
 const createNativeVoice = () => {
   const voice = loadModule<VoiceModule>('discord_voice');
 
   try {
-    return voice && createVoice(voice, loadModule<ProcessFinder>('discord_utils'), getDataFolder());
+    return voice && createVoice(voice, utils, getDataFolder());
   } catch (error) {
     console.error("The voice module doesn't start, so calls go through the browser", error);
 
@@ -22,4 +26,8 @@ const createNativeVoice = () => {
   }
 };
 
-contextBridge.exposeInMainWorld('desktop', { ...bridge, native: { voice: createNativeVoice() } });
+contextBridge.exposeInMainWorld('desktop', {
+  ...bridge,
+  shortcuts: utils ? createShortcuts(utils) : bridge.shortcuts,
+  native: { voice: createNativeVoice() },
+});

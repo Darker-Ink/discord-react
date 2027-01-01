@@ -1,7 +1,7 @@
 import { keybinds, type Keybind } from '@discord/settings';
-import { toAccelerator } from './accelerators';
 import { runKeybind, UNASSIGNED } from './actions';
 import { isBuiltInShortcut } from './conflicts';
+import { setGlobalShortcuts } from './globalShortcuts';
 import { watchPressedKeys } from './pressedKeys';
 
 let isPaused = false;
@@ -34,15 +34,32 @@ const onPress = (key: string, pressed: string[], event: Event) => {
   }
 };
 
-/** The system listens for these while another app is in front. */
+/** In milliseconds. Keybinds with the same last key are pressed right after each other. */
+const SAME_PRESS = 10;
+
+let pressedIds: string[] = [];
+
+const runPressed = () => {
+  const matches = getActive().filter(({ id }) => pressedIds.includes(id));
+
+  pressedIds = [];
+  matches.filter((match) => !isPartOfAnother(match, matches)).forEach(runKeybind);
+};
+
+const onGlobalPress = (id: string) => {
+  if (pressedIds.length === 0) {
+    setTimeout(runPressed, SAME_PRESS);
+  }
+
+  pressedIds.push(id);
+};
+
 const updateGlobalShortcuts = () => {
-  const shortcuts = getActive().flatMap(({ id, shortcut }) => {
-    const accelerator = toAccelerator(shortcut);
-
-    return accelerator ? { id, accelerator } : [];
+  setGlobalShortcuts('keybinds', {
+    shortcuts: getActive().map(({ id, shortcut }) => ({ id, keys: shortcut })),
+    isAlways: false,
+    onChange: (id, isPressed) => isPressed && onGlobalPress(id),
   });
-
-  window.desktop?.shortcuts.set(shortcuts);
 };
 
 /** Stops them while the user changes them. Returns what turns them on again. */
@@ -58,21 +75,11 @@ export const pauseKeybinds = () => {
 
 /** Only in the desktop app, like in Discord. Call it once. */
 export const startKeybinds = () => {
-  const { desktop } = window;
-
-  if (!desktop) {
+  if (!window.desktop) {
     return;
   }
 
   watchPressedKeys({ onPress });
   updateGlobalShortcuts();
   keybinds.subscribe('list', updateGlobalShortcuts);
-
-  desktop.shortcuts.onPress((id) => {
-    const keybind = getActive().find((other) => other.id === id);
-
-    if (keybind) {
-      runKeybind(keybind);
-    }
-  });
 };

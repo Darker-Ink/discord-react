@@ -59,8 +59,12 @@ export const bridge: DesktopBridge = {
   shortcuts: {
     set: (shortcuts) => ipcRenderer.send(SHORTCUT_CHANNELS.set, shortcuts),
 
-    onPress: (listener) => {
-      ipcRenderer.on(SHORTCUT_CHANNELS.press, (_event, id: string) => listener(id));
+    // Electron doesn't say when it's let go.
+    onChange: (listener) => {
+      ipcRenderer.on(SHORTCUT_CHANNELS.press, (_event, id: string) => {
+        listener(id, true);
+        listener(id, false);
+      });
     },
   },
 

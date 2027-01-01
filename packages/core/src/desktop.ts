@@ -67,16 +67,22 @@ export interface PowerState {
 export interface GlobalShortcut {
   id: string;
 
-  /** The keys the way Electron writes them, like `Control+Shift+M`. */
-  accelerator: string;
+  /** The names that the page has for the keys, like `ctrl` and `m`, or `mouse4`. */
+  keys: string[];
+
+  /** The way Electron writes them, like `Control+Shift+M`. Null when it can't listen for them. */
+  accelerator: string | null;
+
+  /** In front too, and not only while the app is behind other windows. */
+  isAlways: boolean;
 }
 
 export interface DesktopShortcuts {
   /** In place of the ones from before. */
   set: (shortcuts: GlobalShortcut[]) => void;
 
-  /** Only while the app is behind other windows. */
-  onPress: (listener: (id: string) => void) => void;
+  /** Without Discord's module, a key is let go as soon as it's pressed. */
+  onChange: (listener: (id: string, isPressed: boolean) => void) => void;
 }
 
 /** For streamer mode. */

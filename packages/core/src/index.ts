@@ -45,6 +45,7 @@ export type {
   DesktopBadge,
   DesktopBridge,
   DesktopPasskeys,
+  DesktopShortcuts,
   DesktopUpdates,
   GlobalShortcut,
   PasskeyAnswer,

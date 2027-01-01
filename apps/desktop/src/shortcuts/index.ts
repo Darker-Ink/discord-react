@@ -3,14 +3,23 @@ import { app, BrowserWindow, globalShortcut } from 'electron';
 import { listen } from '@desktop/ipc';
 import { SHORTCUT_CHANNELS } from './channels';
 
-/** Listens for the user's keybinds behind other windows. In front, the page does it itself. */
+/**
+ * Listens for the user's keybinds behind other windows. In front, the page does it itself. That's for computers where
+ * Discord's module doesn't work, as Electron takes the keys away from other apps and doesn't say when they're let go.
+ */
 export const serveShortcuts = () => {
   let shortcuts: GlobalShortcut[] = [];
 
+  const send = (channel: string, payload: unknown) => {
+    BrowserWindow.getAllWindows().forEach(({ webContents }) => webContents.send(channel, payload));
+  };
+
   const register = ({ id, accelerator }: GlobalShortcut) => {
-    const press = () => {
-      BrowserWindow.getAllWindows().forEach(({ webContents }) => webContents.send(SHORTCUT_CHANNELS.press, id));
-    };
+    if (!accelerator) {
+      return;
+    }
+
+    const press = () => send(SHORTCUT_CHANNELS.press, id);
 
     try {
       globalShortcut.register(accelerator, press);
@@ -21,9 +30,12 @@ export const serveShortcuts = () => {
   };
 
   const update = () => {
+    const isFocused = BrowserWindow.getFocusedWindow() !== null;
+
+    send(SHORTCUT_CHANNELS.focus, isFocused);
     globalShortcut.unregisterAll();
 
-    if (!BrowserWindow.getFocusedWindow()) {
+    if (!isFocused) {
       shortcuts.forEach(register);
     }
   };

@@ -4,4 +4,7 @@ export const SHORTCUT_CHANNELS = {
 
   /** To the page. */
   press: 'shortcuts:press',
+
+  /** To the page. Whether one of the app's windows is in front. */
+  focus: 'shortcuts:focus',
 };
