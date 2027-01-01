@@ -355,6 +355,7 @@ export const ForumPostGridCard = memo(
     firstMessage: firstMessageProp,
     readState,
     width = FORUM_GRID_COLUMN.minWidth,
+    title,
     isOpen = false,
     overrideMedia,
     gridId = '0',
@@ -434,7 +435,7 @@ export const ForumPostGridCard = memo(
               color={hasUnreads ? 'text-strong' : 'text-muted'}
               style={{ width: `${width - 24}px` }}
             >
-              {thread.name}
+              {title ?? thread.name}
             </Heading>
           </HeadingLevel>
         </div>

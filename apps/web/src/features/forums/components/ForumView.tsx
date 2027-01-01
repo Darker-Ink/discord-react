@@ -74,7 +74,7 @@ export const ForumView = ({ forum }: { forum: Channel }) => {
     }
 
     if (foundIds) {
-      return <PostSection {...shared} postIds={foundIds} />;
+      return <PostSection {...shared} postIds={foundIds} query={query} />;
     }
 
     return (

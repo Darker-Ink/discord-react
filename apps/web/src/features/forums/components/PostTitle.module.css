@@ -1,0 +1,4 @@
+.match {
+  background-color: hsl(var(--yellow-300-hsl) / 0.3);
+  color: inherit;
+}

@@ -191,6 +191,7 @@ export const ForumPost = memo(
     parentChannel,
     firstMessage: firstMessageProp,
     readState,
+    title,
     isOpen = false,
     sortOrder,
     overrideMedia,
@@ -253,7 +254,7 @@ export const ForumPost = memo(
                     className={styles.postTitleText}
                   >
                     <span ref={postTitleRef}>
-                      {thread.name}
+                      {title ?? thread.name}
                       {isNew && (
                         <span className={styles.newBadgeWrapper}>
                           <span className={styles.newBadge}>

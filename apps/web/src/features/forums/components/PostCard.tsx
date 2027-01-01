@@ -24,6 +24,7 @@ import { useChannel } from '@/shared/hooks/useEntities';
 import { useResolvers } from '@/shared/hooks/useResolvers';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import styles from './PostCard.module.css';
+import { PostTitle } from './PostTitle';
 
 interface PostCardProps {
   forum: Channel;
@@ -34,6 +35,9 @@ interface PostCardProps {
 
   /** Of a column in the gallery. */
   width?: number;
+
+  /** What was searched, to mark it. */
+  query?: string;
 }
 
 interface CardProps {
@@ -45,10 +49,11 @@ interface CardProps {
 
   hiddenReason?: 'blocked' | 'ignored' | null;
   width?: number;
+  query?: string;
   onReactionClick?: (emoji: { id: string | null; name: string | null; animated?: boolean }) => void;
 }
 
-const Card = ({ forum, post, message, hiddenReason, width, onReactionClick }: CardProps) => {
+const Card = ({ forum, post, message, hiddenReason, width, query = '', onReactionClick }: CardProps) => {
   const { layout, sortOrder } = useForumOptions(forum);
   const readState = usePostReadState(post);
   const thread = useThreadDetails(post);
@@ -61,6 +66,7 @@ const Card = ({ forum, post, message, hiddenReason, width, onReactionClick }: Ca
   const shared = {
     // The library has its own copies of Discord's types.
     thread: thread as unknown as APIForumPostThread,
+    title: <PostTitle name={post.name ?? ''} query={query} />,
     parentChannel: forum as unknown as APIForumChannel,
     firstMessage: message,
     readState,
@@ -104,7 +110,7 @@ const LoadedCard = ({ message, ...props }: Omit<CardProps, 'message'> & { messag
 };
 
 /** A post in a forum, with the start of its first message. */
-export const PostCard = memo(({ forum, postId, width, ref }: PostCardProps) => {
+export const PostCard = memo(({ forum, postId, width, query, ref }: PostCardProps) => {
   const post = useChannel(postId);
   const message = useClientStore('messagePreviews', ({ first }) => first[postId]);
   const resolvers = useResolvers(forum.guild_id);
@@ -116,10 +122,10 @@ export const PostCard = memo(({ forum, postId, width, ref }: PostCardProps) => {
   return (
     <li ref={ref} className={styles.card} data-post-id={postId}>
       {message ? (
-        <LoadedCard forum={forum} post={post} message={message} width={width} />
+        <LoadedCard forum={forum} post={post} message={message} width={width} query={query} />
       ) : (
         <ResolversProvider resolvers={resolvers}>
-          <Card forum={forum} post={post} message={message} width={width} />
+          <Card forum={forum} post={post} message={message} width={width} query={query} />
         </ResolversProvider>
       )}
     </li>

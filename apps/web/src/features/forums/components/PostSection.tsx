@@ -13,10 +13,13 @@ interface PostSectionProps {
   width: number;
 
   postRef: Ref<HTMLLIElement>;
+
+  /** What was searched, to mark it. */
+  query?: string;
 }
 
 /** Posts below each other, or in the columns of the gallery. */
-export const PostSection = ({ forum, postIds, width, postRef }: PostSectionProps) => {
+export const PostSection = ({ forum, postIds, width, postRef, query }: PostSectionProps) => {
   const isGallery = useForumOptions(forum).layout === ForumLayout.GRID;
   const { columns, columnWidth } = getForumGridColumns(width);
 
@@ -30,7 +33,14 @@ export const PostSection = ({ forum, postIds, width, postRef }: PostSectionProps
       style={isGallery ? { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` } : undefined}
     >
       {postIds.map((id) => (
-        <PostCard key={id} ref={postRef} forum={forum} postId={id} width={isGallery ? columnWidth : width} />
+        <PostCard
+          key={id}
+          ref={postRef}
+          forum={forum}
+          postId={id}
+          query={query}
+          width={isGallery ? columnWidth : width}
+        />
       ))}
     </ul>
   );

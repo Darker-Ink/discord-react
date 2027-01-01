@@ -244,8 +244,9 @@
   margin: 0;
   padding: 0;
 }
-/* The client's margin-bottom: 0 here loses to the reaction's own margin, whose stylesheet loads after this one. */
-.updateReactionButton {
+/* Two classes, because the reaction's own stylesheet loads after this one. */
+.updateReactionButton.updateReactionButton {
+  margin-bottom: 0;
   margin-inline-end: 4px;
 }
 .updateReactionButton > div {

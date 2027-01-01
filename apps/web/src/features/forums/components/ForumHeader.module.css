@@ -20,7 +20,6 @@
 .status {
   display: flex;
   align-items: center;
-  box-sizing: border-box;
   height: 32px;
   padding-inline: 12px;
   border-top: none;

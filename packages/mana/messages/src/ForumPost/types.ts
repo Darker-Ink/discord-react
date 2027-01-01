@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { APIMessage, APIThreadChannel } from '../Message/types';
 
 /** The order a forum lists its posts in (`default_sort_order`). */
@@ -80,6 +81,8 @@ export interface ForumPostMedia {
 export interface ForumPostDataProps {
   /** The post. */
   thread: APIForumPostThread;
+  /** Shows this as its title, like the name with what a search found in it. */
+  title?: ReactNode;
   /** The forum or media channel; overrides `resolveForumChannel`. */
   parentChannel?: APIForumChannel | null;
   /**
