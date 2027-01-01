@@ -1,11 +1,14 @@
 import type { ClientProperties } from '@core/clientProperties';
-import { Capabilities, CloseCode, MINUTE, Opcode, SECOND } from '@core/constants';
+import { CloseCode, MINUTE, Opcode, SECOND } from '@core/constants';
 import type { Endpoints } from '@core/endpoints';
 import type { AppDispatcher } from '@core/events';
 import { createBackoff } from '@core/lib';
-import { createEventQueue } from './createEventQueue';
 import { createConnection, type Connection, type QosPayload } from './createConnection';
+import { createEventQueue } from './createEventQueue';
+import { createIdentify } from './createIdentify';
 import { normalizeEvent } from './normalize';
+import type { EarlyConnection } from './openEarlyConnection';
+import { getSocketUrl } from './openSocket';
 import type { GatewayPayload } from './types';
 
 const RETRY_DELAYS = { first: SECOND, longest: MINUTE };
@@ -22,14 +25,15 @@ const NEW_TOKEN_TIMEOUT = 3 * SECOND;
 /** The version of the web client's heartbeat. */
 const HEARTBEAT_VERSION = 32;
 
-const ALL_CAPABILITIES = Object.values(Capabilities).reduce((all, capability) => all | capability, 0);
-
 export type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'reconnecting';
 
 export interface GatewayOptions {
   endpoints: Endpoints;
   getProperties: () => ClientProperties;
   dispatcher: AppDispatcher;
+
+  /** What was opened while the app was loading. The first connection uses it when it's the right one. */
+  getEarlyConnection?: () => EarlyConnection | undefined;
 
   /** Discord doesn't accept the token anymore. */
   onInvalidToken: () => void;
@@ -40,7 +44,13 @@ interface Session {
   resumeUrl: string | null;
 }
 
-export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidToken }: GatewayOptions) => {
+export const createGateway = ({
+  endpoints,
+  getProperties,
+  dispatcher,
+  getEarlyConnection,
+  onInvalidToken,
+}: GatewayOptions) => {
   let token: string | null = null;
 
   /** What the connection was made with. It's the old one when Discord has just given out a new one. */
@@ -73,17 +83,23 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     return { ver: HEARTBEAT_VERSION, active, reasons: active ? ['foregrounded'] : [] };
   };
 
+  /** The early connection can only be taken once. */
+  let hasConnected = false;
+
   const identify = () => {
+    if (!token) {
+      return;
+    }
+
     forgetSession();
     usedToken = token;
 
+    const properties = { ...getProperties(), is_fast_connect: false, gateway_connect_reasons: 'AppSkeleton' };
+
     connection?.send(Opcode.Identify, {
-      token,
-      capabilities: ALL_CAPABILITIES,
-      properties: { ...getProperties(), is_fast_connect: false, gateway_connect_reasons: 'AppSkeleton' },
+      ...createIdentify(token, properties),
       presence: { status: 'unknown', since: 0, activities: [], afk: false },
       compress: false,
-      client_state: { guild_versions: {} },
     });
   };
 
@@ -134,11 +150,22 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
   const open = () => {
     drop(CloseCode.ConnectionLost);
 
+    const url = getSocketUrl(session?.resumeUrl?.replace(/\/$/, '') ?? endpoints.gateway);
+    const opened = hasConnected ? null : getEarlyConnection?.()?.take(url, token ?? '');
+
+    hasConnected = true;
+
+    if (opened?.isIdentified) {
+      usedToken = token;
+      lastAcknowledged = Date.now();
+    }
+
     connection = createConnection({
-      url: session?.resumeUrl?.replace(/\/$/, '') ?? endpoints.gateway,
+      url,
+      opened,
       getSequence: () => sequence,
       getQos,
-      onHello: resumeOrIdentify,
+      onOpen: resumeOrIdentify,
 
       onAcknowledge: () => {
         lastAcknowledged = Date.now();
@@ -147,6 +174,8 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
       onPayload: handlePayload,
       onClose: handleClose,
     });
+
+    connection.catchUp();
   };
 
   const handlePayload = (payload: GatewayPayload) => {

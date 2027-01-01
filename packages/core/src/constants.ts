@@ -1002,9 +1002,13 @@ export const FORUM_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([ChannelTyp
 
 /** Channels that show messages when they're opened. */
 export const TEXT_CHANNEL_TYPES: ReadonlySet<ChannelType> = new Set([
-  ...THREAD_TYPES,
-  ...PRIVATE_CHANNEL_TYPES,
-  ...VOCAL_CHANNEL_TYPES,
+  ChannelType.AnnouncementThread,
+  ChannelType.PublicThread,
+  ChannelType.PrivateThread,
+  ChannelType.DM,
+  ChannelType.GroupDM,
+  ChannelType.GuildVoice,
+  ChannelType.GuildStageVoice,
   ChannelType.GuildText,
   ChannelType.GuildAnnouncement,
 ]);
@@ -1524,16 +1528,17 @@ export const Permissions = {
 } as const;
 
 /** In servers that ask moderators for two-factor authentication, these don't work without it. */
-export const ELEVATED_PERMISSIONS =
-  Permissions.KickMembers |
-  Permissions.BanMembers |
-  Permissions.Administrator |
-  Permissions.ManageChannels |
-  Permissions.ManageGuild |
-  Permissions.ManageRoles |
-  Permissions.ManageMessages |
-  Permissions.ManageThreads |
-  Permissions.ModerateMembers;
+export const ELEVATED_PERMISSIONS = /* @__PURE__ */ [
+  Permissions.KickMembers,
+  Permissions.BanMembers,
+  Permissions.Administrator,
+  Permissions.ManageChannels,
+  Permissions.ManageGuild,
+  Permissions.ManageRoles,
+  Permissions.ManageMessages,
+  Permissions.ManageThreads,
+  Permissions.ModerateMembers,
+].reduce((all, permission) => all | permission, 0n);
 
 // Users
 

@@ -17,6 +17,7 @@ export const client = createClient({
   },
 
   openSpotify: () => window.desktop?.spotify.open(),
+  getEarlyConnection: () => window.start?.connection,
   endpoints: testEndpoints,
   storage: localStorage,
 });

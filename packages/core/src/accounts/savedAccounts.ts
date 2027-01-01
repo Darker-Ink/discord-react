@@ -68,3 +68,8 @@ export const invalidateAccount = (saved: SavedAccounts, userId: string): SavedAc
 
   return { ...saved, accounts, tokens };
 };
+
+/** Of the account that was open the last time. */
+export const getOpenToken = ({ newToken, tokens, currentId }: SavedAccounts): string | undefined => {
+  return newToken ?? tokens[currentId ?? ''];
+};

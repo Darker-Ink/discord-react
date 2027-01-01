@@ -1,4 +1,4 @@
-import { createLaunchProperties, DESKTOP_PLATFORMS, type ClientProperties } from '@discord/core';
+import { createLaunchProperties, DESKTOP_PLATFORMS, type ClientProperties } from '@discord/core/start';
 import propertiesByPlatform from 'virtual:client-properties';
 import { getBrowserProperties } from './browserProperties';
 
@@ -10,9 +10,12 @@ const getPlatformProperties = () => {
   return { ...propertiesByPlatform.web, ...getBrowserProperties(navigator.userAgent) };
 };
 
+/** The gateway got them already when it was faster than the app. */
+export const launch = window.start?.launch ?? createLaunchProperties();
+
 const launchedProperties = {
   ...getPlatformProperties(),
-  ...createLaunchProperties(),
+  ...launch,
   system_locale: navigator.language,
 };
 

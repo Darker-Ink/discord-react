@@ -1,6 +1,8 @@
-import { API_VERSION, CloseCode, Opcode, SECOND } from '@core/constants';
+import { CloseCode, Opcode, SECOND } from '@core/constants';
 import { createHeartbeat } from './createHeartbeat';
 import { createInflater } from './createInflater';
+import type { OpenedSocket } from './openEarlyConnection';
+import { openSocket } from './openSocket';
 import type { GatewayPayload } from './types';
 
 /** How long Discord has to say hello. */
@@ -14,13 +16,17 @@ export interface QosPayload {
 }
 
 interface ConnectionOptions {
+  /** From `getSocketUrl`. */
   url: string;
+
+  /** Takes this connection over, instead of opening one. */
+  opened?: OpenedSocket | null;
 
   getSequence: () => number;
   getQos: () => QosPayload;
 
-  /** Discord is ready for an identify or resume. */
-  onHello: () => void;
+  /** Discord can get an identify or resume. Not called when the connection had its identify before. */
+  onOpen: () => void;
 
   /** Discord answered a heartbeat. */
   onAcknowledge: () => void;
@@ -35,20 +41,19 @@ interface ConnectionOptions {
 /** One WebSocket with its compression and heartbeats. It doesn't know about sessions or reconnecting. */
 export const createConnection = ({
   url,
+  opened,
   getSequence,
   getQos,
-  onHello,
+  onOpen,
   onAcknowledge,
   onPayload,
   onClose,
 }: ConnectionOptions) => {
-  const socket = new WebSocket(`${url}/?encoding=json&v=${API_VERSION}&compress=zlib-stream`);
+  const socket = opened?.socket ?? openSocket(url);
   const inflate = createInflater();
 
   let heartbeat: ReturnType<typeof createHeartbeat> | undefined;
   let isClosed = false;
-
-  socket.binaryType = 'arraybuffer';
 
   const send = (op: number, data: unknown) => {
     if (socket.readyState === WebSocket.OPEN) {
@@ -80,7 +85,6 @@ export const createConnection = ({
 
         clearTimeout(helloTimer);
         heartbeat = createHeartbeat({ interval, beat, onTimeout: giveUp });
-        onHello();
 
         break;
       }
@@ -103,7 +107,7 @@ export const createConnection = ({
     heartbeat?.beatIfLate();
   };
 
-  socket.addEventListener('message', ({ data }: MessageEvent<string | ArrayBuffer>) => {
+  const handleMessage = ({ data }: MessageEvent<string | ArrayBuffer>) => {
     if (isClosed) {
       return;
     }
@@ -113,7 +117,10 @@ export const createConnection = ({
     if (text) {
       handlePayload(JSON.parse(text));
     }
-  });
+  };
+
+  socket.addEventListener('open', onOpen);
+  socket.addEventListener('message', handleMessage);
 
   socket.addEventListener('close', ({ code }) => {
     if (isClosed) {
@@ -127,6 +134,9 @@ export const createConnection = ({
   return {
     send,
     close,
+
+    /** Handles what arrived before the connection was taken over. Call it once, when everything is ready for that. */
+    catchUp: () => opened?.messages.forEach(handleMessage),
 
     /** Closes the connection unless Discord answers in time. */
     check: (timeout: number) => heartbeat?.check(timeout),

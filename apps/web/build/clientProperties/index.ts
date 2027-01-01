@@ -40,7 +40,7 @@ const loadProperties = async ({ preferCache, warn }: LoadOptions) => {
 };
 
 /** Makes the client properties of the official apps available as `virtual:client-properties`. */
-export const clientProperties = (): Plugin => {
+export const clientProperties = ({ preferCache = false }: Partial<Pick<LoadOptions, 'preferCache'>> = {}): Plugin => {
   let isDev = false;
 
   return {
@@ -58,7 +58,7 @@ export const clientProperties = (): Plugin => {
       }
 
       const properties = await loadProperties({
-        preferCache: isDev,
+        preferCache: preferCache || isDev,
         warn: (message) => this.warn(message),
       });
 

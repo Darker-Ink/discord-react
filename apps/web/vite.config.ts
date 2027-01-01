@@ -5,9 +5,10 @@ import { intl } from '../../packages/intl/build/plugin.ts';
 import { createClassNames } from './build/classNames.ts';
 import { getCommit } from './build/commit.ts';
 import { clientProperties } from './build/clientProperties/index.ts';
+import { fastConnect } from './build/fastConnect.ts';
 
 export default defineConfig({
-  plugins: [intl(), react(), clientProperties()],
+  plugins: [intl(), react(), clientProperties(), fastConnect()],
   define: { 'import.meta.env.COMMIT': JSON.stringify(getCommit()) },
   resolve: { tsconfigPaths: true },
   css: { modules: { generateScopedName: createClassNames() } },

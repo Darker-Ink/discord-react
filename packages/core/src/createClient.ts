@@ -2,14 +2,14 @@ import { createActions, type ClientStorage } from '@core/actions';
 import type { ClientProperties } from '@core/clientProperties';
 import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
-import { createGateway } from '@core/gateway';
+import { createGateway, type GatewayOptions } from '@core/gateway';
 import { createRest, getLimitedTarget, type APIError, type ChallengeHandlers } from '@core/rest';
 import { createReaders, createStores } from '@core/stores';
 import { createForumReader } from '@core/threads';
 import { createVoiceBrowser, type VoiceBrowser } from '@core/voice/browser';
 import type { EncryptionLibrary } from '@core/voice/e2ee/types';
 
-export interface ClientOptions extends ChallengeHandlers {
+export interface ClientOptions extends ChallengeHandlers, Pick<GatewayOptions, 'getEarlyConnection'> {
   getProperties: () => ClientProperties;
 
   /** The language that the client shows now. Discord answers in it. */
@@ -41,6 +41,7 @@ export const createClient = ({
   voiceBrowser = createVoiceBrowser(),
   openSpotify,
   encryption,
+  getEarlyConnection,
 }: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
@@ -74,6 +75,7 @@ export const createClient = ({
     endpoints,
     getProperties,
     dispatcher,
+    getEarlyConnection,
     onInvalidToken,
   });
 

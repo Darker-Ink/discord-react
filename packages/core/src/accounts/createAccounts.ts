@@ -7,6 +7,7 @@ import { APIError } from '@core/rest';
 import type { User } from '@core/types';
 import {
   forgetAccount,
+  getOpenToken,
   invalidateAccount,
   parseAccounts,
   putAccount,
@@ -105,7 +106,7 @@ export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'loa
       saved = parseAccounts(text);
       store.setState({ accounts: saved.accounts, currentId: saved.currentId });
 
-      const token = saved.newToken ?? saved.tokens[saved.currentId ?? ''];
+      const token = getOpenToken(saved);
 
       if (token) {
         open(token);

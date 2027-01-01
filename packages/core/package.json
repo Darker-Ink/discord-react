@@ -6,7 +6,8 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./start": "./src/start.ts"
   },
   "dependencies": {
     "discord-api-types": "^0.38.65",
