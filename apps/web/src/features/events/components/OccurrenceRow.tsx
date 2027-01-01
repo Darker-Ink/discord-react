@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { ClickableContainer, Text } from 'discord-mana';
 import { useNow } from '@/features/events/hooks/useNow';
@@ -21,7 +22,7 @@ export const OccurrenceRow = ({ details, occurrenceId, isSelected, onSelect }: O
 
   return (
     <ClickableContainer
-      aria-label={isCanceled ? `${time.text}, Canceled` : time.text}
+      aria-label={isCanceled ? `${time.startText}, ${intl.string(t.EVENT_CANCELED)}` : time.text}
       className={clsx(styles.row, { [styles.selected]: isSelected, [styles.canceled]: isCanceled })}
       onClick={(click) => {
         click.stopPropagation();
@@ -35,14 +36,14 @@ export const OccurrenceRow = ({ details, occurrenceId, isSelected, onSelect }: O
 
       {isCanceled && (
         <Text variant="body-sm/semibold" color="text-feedback-critical">
-          Canceled
+          {intl.string(t.EVENT_CANCELED)}
         </Text>
       )}
 
       <EventMenuButton
         details={details}
         occurrenceId={occurrenceId}
-        label={`More options, ${time.startText}`}
+        label={intl.formatToPlainString(t.GUILD_EVENT_RECURRENCE_MORE_OPTIONS, { eventTime: time.startText })}
         variant="icon-only"
         size="sm"
         isInSeriesList

@@ -1,9 +1,9 @@
+import { intl, t } from '@discord-react/intl';
 import type { ReactNode } from 'react';
 import { GroupIcon, Heading, Spinner, Text } from 'discord-mana';
 import { useInterestedUsers } from '@/features/events/hooks/useInterestedUsers';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { UserRow } from '@/shared/components/UserRow';
-import { pluralize } from '@/shared/lib/pluralize';
 import type { Person } from '@/shared/lib/names';
 import styles from './InterestedTab.module.css';
 
@@ -37,7 +37,7 @@ export const InterestedTab = ({ event, knownUsers }: InterestedTabProps) => {
 
         {!isLoading && hiddenCount > 0 && (
           <Text variant="body-md/normal">
-            {pluralize(hiddenCount, 'more person is', 'more people are')} interested.
+            {intl.formatToPlainString(t.GUILD_EVENT_DETAILS_USER_LIST_REMAINING, { userRemainCount: hiddenCount })}
           </Text>
         )}
       </div>
@@ -56,11 +56,11 @@ export const InterestedTab = ({ event, knownUsers }: InterestedTabProps) => {
     <Message>
       {hasFailed ? (
         <Heading variant="heading-sm/semibold" color="text-default">
-          We are having problems looking up who is interested in this event. Please try again later.
+          {intl.string(t.GUILD_EVENT_DETAILS_USER_LIST_FETCH_ERROR)}
         </Heading>
       ) : (
         <Heading variant="heading-xl/semibold" color="text-strong">
-          No one's interested in this event yet.
+          {intl.string(t.GUILD_EVENT_DETAILS_USER_LIST_EMPTY_TITLE)}
         </Heading>
       )}
     </Message>

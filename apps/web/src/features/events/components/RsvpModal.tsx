@@ -1,3 +1,4 @@
+import { intl, t, type PlainMessage } from '@discord-react/intl';
 import { useState } from 'react';
 import { RadioGroup, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -12,18 +13,28 @@ interface RsvpModalProps extends ModalRenderProps {
   onSubmit: (scope: RsvpScope) => unknown;
 }
 
-const OPTIONS: { value: RsvpScope; name: string }[] = [
-  { value: 'series', name: 'All events in this series' },
-  { value: 'occurrence', name: 'Only this event' },
+const OPTIONS: { value: RsvpScope; name: PlainMessage }[] = [
+  { value: 'series', name: t.GUILD_SCHEDULED_EVENT_RSVP_PICKER_OPTION_SERIES },
+  { value: 'occurrence', name: t.GUILD_SCHEDULED_EVENT_RSVP_PICKER_OPTION_RECURRENCE },
 ];
 
 export const RsvpModal = ({ isInterested, onSubmit, ...props }: RsvpModalProps) => {
   const [scope, setScope] = useState<RsvpScope>('series');
-  const title = isInterested ? 'I am not interested in...' : 'I am interested in...';
+
+  const title = intl.string(
+    isInterested
+      ? t.GUILD_SCHEDULED_EVENT_RSVP_PICKER_HEADER_UNINTERESTED
+      : t.GUILD_SCHEDULED_EVENT_RSVP_PICKER_HEADER_INTERESTED,
+  );
 
   return (
-    <FormModal {...props} title={title} submitText="OK" onSubmit={() => onSubmit(scope)}>
-      <RadioGroup aria-label={title} options={OPTIONS} value={scope} onChange={setScope} />
+    <FormModal {...props} title={title} submitText={intl.string(t.OK)} onSubmit={() => onSubmit(scope)}>
+      <RadioGroup
+        aria-label={title}
+        options={OPTIONS.map((option) => ({ ...option, name: intl.string(option.name) }))}
+        value={scope}
+        onChange={setScope}
+      />
     </FormModal>
   );
 };

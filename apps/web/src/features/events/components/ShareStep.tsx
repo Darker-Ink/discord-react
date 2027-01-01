@@ -1,4 +1,6 @@
+import { intl, t } from '@discord-react/intl';
 import { CalendarIcon, CloseButton, CopyInput, Heading, Text } from 'discord-mana';
+import { EVENT_INVITE_DAYS } from '@/features/events/lib/actions';
 import styles from './ShareStep.module.css';
 
 interface ShareStepProps {
@@ -18,15 +20,21 @@ export const ShareStep = ({ inviteUrl, expires, onClose }: ShareStepProps) => (
     </div>
 
     <div className={styles.icon}>
-      <CalendarIcon size="custom" width={30} height={30} color="currentColor" aria-label="Calendar icon" />
+      <CalendarIcon
+        size="custom"
+        width={30}
+        height={30}
+        color="currentColor"
+        aria-label={intl.string(t.GUILD_EVENT_CALENDAR_ICON)}
+      />
     </div>
 
     <Heading className={styles.title} variant="heading-xl/semibold" color="text-strong">
-      All set. Now share your event!
+      {intl.string(t.GUILD_EVENT_CREATED_MODAL_HEADER)}
     </Heading>
 
     <Text className={styles.text} variant="body-md/normal">
-      Copy the event link below to invite people to your event. This also acts as a server invite link.
+      {intl.string(t.GUILD_EVENT_CREATED_MODAL_BODY)}
     </Text>
 
     <div className={styles.invite}>
@@ -34,7 +42,7 @@ export const ShareStep = ({ inviteUrl, expires, onClose }: ShareStepProps) => (
 
       {expires && (
         <Text className={styles.text} variant="body-xs/normal">
-          Your invite link expires in 7 days.
+          {intl.formatToPlainString(t.INVITE_EXPIRES_DAYS_PLURAL, { numDays: EVENT_INVITE_DAYS })}
         </Text>
       )}
     </div>

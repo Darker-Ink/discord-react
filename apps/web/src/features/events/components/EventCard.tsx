@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { Avatar, ClickableContainer, GroupIcon, Heading, Text, Tooltip, getDefaultAvatarURL } from 'discord-mana';
@@ -28,7 +29,7 @@ interface EventCardProps {
 }
 
 const Creator = ({ creator }: { creator: NonNullable<EventDetails['creator']> }) => (
-  <Tooltip text={`Created by ${getDisplayName(creator)}`}>
+  <Tooltip text={intl.formatToPlainString(t.GUILD_EVENT_CREATED_BY, { username: getDisplayName(creator) })}>
     <Avatar src={getDefaultAvatarURL(creator, 20)} size="SIZE_20" aria-label={getDisplayName(creator)} />
   </Tooltip>
 );

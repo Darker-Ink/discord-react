@@ -1,4 +1,5 @@
 import { type RecurrenceRule, getEventSchedule } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { GuildScheduledEventRecurrenceRuleFrequency as Frequency } from 'discord-api-types/v10';
 import { saveFile } from '@/shared/lib/saveFile';
 import type { EventDetails } from './types';
@@ -39,8 +40,8 @@ const getCalendarEntry = ({ event, guild, channel }: EventDetails, occurrenceId:
     title: event.name,
     description: event.description ?? '',
     location: channel
-      ? `Discord: ${guild.name} server, ${channel.name}`
-      : (event.entity_metadata?.location ?? 'Discord'),
+      ? intl.formatToPlainString(t.CALENDAR_CHANNEL_LOCATION, { guildName: guild.name, channelName: channel.name })
+      : (event.entity_metadata?.location ?? intl.string(t.NOTIFICATION_TITLE_DISCORD)),
     start,
     end: end ?? start,
     recurrence: event.recurrence_rule && toRecurrenceText(event.recurrence_rule),

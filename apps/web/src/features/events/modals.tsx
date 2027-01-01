@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { closeAllModals } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -28,15 +29,11 @@ export const eventModals = {
 
   /** Before saving a change to when a series happens. */
   editSeries: defineConfirm(({ onConfirm }: { onConfirm: () => unknown }) => ({
-    title: 'Edit all Events in this Series',
-    subtitle: 'Are you sure you want to edit this event?',
-    children: (
-      <>
-        Editing this event will also <strong>update all events</strong> in this series.
-      </>
-    ),
-    confirmText: 'Save Event',
-    cancelText: 'Never Mind',
+    title: intl.string(t.EDIT_ALL_EVENTS),
+    subtitle: intl.string(t.GUILD_EVENT_EDIT_CONFIRM_BODY_CONFIRM),
+    children: intl.format(t.GUILD_EVENT_EDIT_CONFIRM_BODY_EDIT_ALL_HINT, {}),
+    confirmText: intl.string(t.SAVE_EVENT),
+    cancelText: intl.string(t.NEVERMIND),
     onConfirm,
   })),
 
@@ -45,15 +42,11 @@ export const eventModals = {
     const isSeries = !!event.recurrence_rule && !occurrenceId;
 
     return {
-      title: 'Cancel Event?',
-      subtitle: 'Are you sure you want to cancel this event?',
-      children: isSeries && (
-        <>
-          Canceling this event will also <strong>cancel all events</strong> in this series.
-        </>
-      ),
-      confirmText: isSeries ? 'Cancel all Events' : 'Cancel Event',
-      cancelText: 'Never Mind',
+      title: intl.string(t.GUILD_EVENT_DELETE_CONFIRM_HEADER),
+      subtitle: intl.string(t.GUILD_EVENT_DELETE_CONFIRM_BODY),
+      children: isSeries && intl.format(t.GUILD_EVENT_DELETE_CONFIRM_BODY_IS_RECURRING, {}),
+      confirmText: intl.string(isSeries ? t.DELETE_ALL_EVENTS : t.DELETE_EVENT),
+      cancelText: intl.string(t.NEVERMIND),
 
       onConfirm: () => {
         return occurrenceId
@@ -64,9 +57,9 @@ export const eventModals = {
   }),
 
   end: defineConfirm(({ event }: { event: ScheduledEvent }) => ({
-    title: 'End Event',
-    subtitle: 'Are you sure you want to end the event?',
-    confirmText: 'Yes, end the event',
+    title: intl.string(t.END_EVENT),
+    subtitle: intl.string(t.GUILD_EVENT_EXTERNAL_END_PROMPT_TITLE),
+    confirmText: intl.string(t.GUILD_EVENT_END_PROMPT_CONFIRM),
 
     onConfirm: async () => {
       await client.scheduledEvents.end(event);
@@ -76,10 +69,10 @@ export const eventModals = {
 
   /** Asked when the last one who can manage the event leaves its channel. */
   endOnLeave: defineConfirm(({ event, onLeave }: { event: ScheduledEvent; onLeave: () => void }) => ({
-    title: 'Do you want to also end the event?',
-    subtitle: 'If no one is in the channel, the event will automatically end once it feels lonely.',
-    confirmText: 'Yes, end the event',
-    cancelText: 'No, just disconnect',
+    title: intl.string(t.GUILD_EVENT_END_PROMPT_TITLE),
+    subtitle: intl.string(t.GUILD_EVENT_END_PROMPT_BODY),
+    confirmText: intl.string(t.GUILD_EVENT_END_PROMPT_CONFIRM),
+    cancelText: intl.string(t.GUILD_EVENT_END_PROMPT_CANCEL),
     onCancel: onLeave,
 
     onConfirm: async () => {

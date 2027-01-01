@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { Ref } from 'react';
 import { Heading, Text } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';
@@ -14,28 +15,28 @@ interface ReviewStepProps {
 export const ReviewStep = ({ details, error, titleRef }: ReviewStepProps) => {
   const { channel } = details;
 
-  const channelName = channel && (
-    <strong className={styles.channel}>
-      <ChannelIcon className={styles.icon} channel={channel} size="custom" width={20} height={20} />
-      {channel.name}
-    </strong>
-  );
-
   return (
     <div>
       <EventCard details={details} occurrenceId={null} imageStyle="banner" />
 
       <div className={styles.text}>
         <Heading ref={titleRef} variant="heading-xl/semibold" color="text-strong" tabIndex={-1}>
-          Here's a preview of your event.
+          {intl.string(t.GUILD_EVENT_PREVIEW_TITLE)}
         </Heading>
 
         <Text variant="body-md/normal" color="text-subtle">
-          {channelName ? (
-            <>When it's time, visit {channelName} to start the event!</>
-          ) : (
-            "This event will auto start when it's time."
-          )}
+          {channel
+            ? intl.format(t.GUILD_EVENT_PREVIEW_BODY, {
+                channelName: channel.name,
+
+                channelHook: (_, key) => (
+                  <strong key={key} className={styles.channel}>
+                    <ChannelIcon className={styles.icon} channel={channel} size="custom" width={20} height={20} />
+                    {channel.name}
+                  </strong>
+                ),
+              })
+            : intl.string(t.GUILD_EVENT_PREVIEW_EXTERNAL_EVENT_BODY)}
         </Text>
 
         {error && (

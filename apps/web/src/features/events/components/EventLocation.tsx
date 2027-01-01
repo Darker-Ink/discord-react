@@ -16,7 +16,12 @@ export const EventLocation = ({ event, channel, canConnect = true, onJoinChannel
   if (!channel) {
     return (
       <div className={clsx(styles.location, styles.external, className)} onClick={(click) => click.stopPropagation()}>
-        <LocationIcon {...ICON_SIZE} className={styles.icon} color="currentColor" aria-label="Event Location" />
+        <LocationIcon
+          {...ICON_SIZE}
+          className={styles.icon}
+          color="currentColor"
+          aria-label={intl.string(t.GUILD_EVENT_LOCATION_A11Y_LABEL)}
+        />
 
         <Text variant="body-sm/normal" color="none" lineClamp={1}>
           <Markdown content={event.entity_metadata?.location ?? ''} preset="guildEventLocation" inline />

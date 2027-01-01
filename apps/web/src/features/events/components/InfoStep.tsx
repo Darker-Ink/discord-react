@@ -1,4 +1,5 @@
 import { createRecurrenceRule, getRepeat } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import type { Ref } from 'react';
 import { Stack, Text, TextArea, TextInput } from 'discord-mana';
 import { changeStart, type DraftChange, type EventDraft } from '@/features/events/lib/eventDraft';
@@ -20,12 +21,12 @@ interface InfoStepProps {
 
 export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, errors, nameRef }: InfoStepProps) => (
   <Stack gap={16}>
-    <StepHeading title="What's your event about?" subtitle="Fill out the details of your event." />
+    <StepHeading title={intl.string(t.GUILD_EVENT_CREATE_HEADER)} subtitle={intl.string(t.GUILD_EVENT_CREATE_BODY)} />
 
     <TextInput
-      label="Event Topic"
+      label={intl.string(t.GUILD_EVENT_CREATE_TOPIC_LABEL)}
       required
-      placeholder="What's your event?"
+      placeholder={intl.string(t.GUILD_EVENT_CREATE_TOPIC_PLACEHOLDER)}
       maxLength={100}
       autoComplete="off"
       value={draft.name}
@@ -52,8 +53,8 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, er
     )}
 
     <TextArea
-      label="Description"
-      placeholder="Tell people a little more about your event. Markdown, new lines, and links are supported."
+      label={intl.string(t.GUILD_EVENT_DESCRIPTION)}
+      placeholder={intl.string(t.GUILD_EVENT_CREATE_DESCRIPTION_PLACEHOLDER)}
       maxLength={1000}
       autosize
       value={draft.description}

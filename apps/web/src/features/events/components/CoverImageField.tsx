@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef } from 'react';
 import { Button, Clickable, Field, PencilIcon, Stack, Text, tokens } from 'discord-mana';
 import { cropImage } from '@/features/account/lib/imageModals';
@@ -21,7 +22,7 @@ export const CoverImageField = ({ eventId = '', image, onChange }: CoverImageFie
   const chooseFile = () => inputRef.current?.click();
 
   return (
-    <Field label="Cover Image" description="We recommend an image that’s at least 800px wide and 320px tall.">
+    <Field label={intl.string(t.GUILD_EVENT_IMAGE)} description={intl.string(t.GUILD_EVENT_ADD_IMAGE_SUGGESTION)}>
       <input
         ref={inputRef}
         type="file"
@@ -44,10 +45,14 @@ export const CoverImageField = ({ eventId = '', image, onChange }: CoverImageFie
           <div className={styles.preview}>
             <EventImage className={styles.image} event={{ id: eventId, image }} size={1024} />
 
-            <Clickable className={styles.change} aria-label="Change Image" onClick={chooseFile}>
+            <Clickable
+              className={styles.change}
+              aria-label={intl.string(t.GUILD_EVENT_CHANGE_IMAGE)}
+              onClick={chooseFile}
+            >
               <div className={styles.hint}>
                 <Text variant="body-sm/semibold" color="text-overlay-light">
-                  Change Image
+                  {intl.string(t.GUILD_EVENT_CHANGE_IMAGE)}
                 </Text>
               </div>
 
@@ -58,12 +63,12 @@ export const CoverImageField = ({ eventId = '', image, onChange }: CoverImageFie
           </div>
 
           <div>
-            <Button size="sm" text="Remove Image" onClick={() => onChange(null)} />
+            <Button size="sm" text={intl.string(t.GUILD_EVENT_REMOVE_IMAGE)} onClick={() => onChange(null)} />
           </div>
         </Stack>
       ) : (
         <div>
-          <Button size="sm" text="Upload Cover Image" onClick={chooseFile} />
+          <Button size="sm" text={intl.string(t.GUILD_EVENT_ADD_IMAGE)} onClick={chooseFile} />
         </div>
       )}
     </Field>

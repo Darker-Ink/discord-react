@@ -1,4 +1,5 @@
 import { getEventSchedule, getEventStatus } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { GuildScheduledEventEntityType, GuildScheduledEventStatus } from 'discord-api-types/v10';
 import { HOUR, MINUTE, formatEventDate, formatTime, isSameDay } from './dates';
 import type { ScheduledEvent } from './types';
@@ -8,11 +9,13 @@ type EventPhase = 'planned' | 'soon' | 'late' | 'live' | 'over' | 'canceled';
 export interface EventTime {
   phase: EventPhase;
 
-  /** When it starts, or "Live Now". */
   startText: string;
 
   /** Only when it has an end. */
   endText?: string;
+
+  /** "Live Now", only while it's going on. */
+  liveText?: string;
 
   /** Everything in one line. */
   text: string;
@@ -37,10 +40,14 @@ const getPhase = (status: GuildScheduledEventStatus, start: Date, now: Date): Ev
   return start.getTime() - now.getTime() <= HOUR ? 'soon' : 'planned';
 };
 
+const joinDates = (start: string, end: string | undefined) => {
+  return end ? intl.formatToPlainString(t.START_DATE_TO_END_DATE, { start, end }) : start;
+};
+
 const describeSoon = (start: Date, now: Date) => {
   const minutes = Math.floor((start.getTime() - now.getTime()) / MINUTE);
 
-  return minutes > 0 ? `Starting in ${minutes}m` : 'Starting soon';
+  return minutes > 0 ? intl.formatToPlainString(t.STARTING_IN_MINUTES, { minutes }) : intl.string(t.STARTING_SOON);
 };
 
 export const getEventTime = (event: ScheduledEvent, occurrenceId: string | null, now: Date): EventTime => {
@@ -50,16 +57,20 @@ export const getEventTime = (event: ScheduledEvent, occurrenceId: string | null,
   const endText = end ? (isSameDay(start, end) ? formatTime(end) : formatEventDate(end, now)) : undefined;
 
   if (phase === 'live') {
-    const liveText = event.entity_type === GuildScheduledEventEntityType.External ? 'Happening Now' : 'Live Now';
+    const liveText = intl.string(
+      event.entity_type === GuildScheduledEventEntityType.External
+        ? t.STAGE_CHANNEL_HAPPENING_NOW
+        : t.STAGE_CHANNEL_LIVE_NOW,
+    );
 
-    return { phase, startText: liveText, endText, text: endText ? `${liveText} — Ends ${endText}` : liveText };
+    return { phase, startText, endText, liveText, text: joinDates(liveText, endText) };
   }
 
   if (phase === 'soon' || phase === 'late') {
     return { phase, startText, endText, text: describeSoon(start, now) };
   }
 
-  return { phase, startText, endText, text: endText ? `${startText} — ${endText}` : startText };
+  return { phase, startText, endText, text: joinDates(startText, endText) };
 };
 
 /** An event can be started from 15 minutes before its time. */

@@ -1,4 +1,5 @@
 import { findEventException, isEventActive } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import { BellIcon, CheckmarkLargeIcon, LinkIcon, type ButtonProps } from 'discord-mana';
 import { canStart } from '@/features/events/lib/eventTime';
@@ -13,14 +14,14 @@ const { External, Voice } = GuildScheduledEventEntityType;
 
 const getJoinText = ({ event, isJoined, canConnect = true }: EventDetails) => {
   if (!canConnect) {
-    return 'Channel Locked';
+    return intl.string(t.CHANNEL_LOCKED_SHORT);
   }
 
   if (isJoined) {
-    return 'Go To Channel';
+    return intl.string(t.GO_TO_CHANNEL);
   }
 
-  return event.entity_type === Voice ? 'Join' : 'Listen In';
+  return intl.string(event.entity_type === Voice ? t.GUILD_EVENT_JOIN : t.STAGE_CHANNEL_JOIN_BUTTON);
 };
 
 /** The buttons of an event: share, join, interested, start and end. */
@@ -36,7 +37,7 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
     {
       variant: 'secondary',
       icon: link.isCopied ? CheckmarkLargeIcon : LinkIcon,
-      text: link.isCopied ? 'Copied' : 'Copy Link',
+      text: intl.string(link.isCopied ? t.COPIED : t.COPY_LINK),
       disabled: link.isCopied,
       onClick: () => void link.copy(),
     },
@@ -46,7 +47,7 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
     actions.push({
       variant: rsvp.isInterested ? 'active' : 'secondary',
       icon: rsvp.isInterested ? CheckmarkLargeIcon : BellIcon,
-      text: 'Interested',
+      text: intl.string(t.INDICATE_RSVP),
       'aria-pressed': rsvp.isInterested,
       onClick: () => void rsvp.ask(),
     });
@@ -54,7 +55,7 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
     if (canManage && !isCanceled && canStart(event, now)) {
       actions.push({
         variant: 'primary',
-        text: 'Start',
+        text: intl.string(t.START),
         onClick: () => void eventModals.start.open({ ...details, onStarted: onActionTaken }),
       });
     }
@@ -76,7 +77,11 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
   }
 
   if (isExternal && canManage) {
-    actions.push({ variant: 'secondary', text: 'End Event', onClick: () => void eventModals.end.open({ event }) });
+    actions.push({
+      variant: 'secondary',
+      text: intl.string(t.END_EVENT),
+      onClick: () => void eventModals.end.open({ event }),
+    });
   }
 
   return actions;

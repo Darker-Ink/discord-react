@@ -1,10 +1,11 @@
+import { intl, t, type PlainMessage } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Clickable, Text } from 'discord-mana';
 import styles from './StepTabs.module.css';
 
 interface StepTabsProps {
   /** The names of the steps. */
-  steps: string[];
+  steps: PlainMessage[];
 
   current: number;
 
@@ -18,16 +19,17 @@ interface StepTabsProps {
 export const StepTabs = ({ steps, current, canGoOn, onSelect }: StepTabsProps) => (
   <div className={styles.tabs} role="tablist">
     {steps.map((step, index) => {
+      const name = intl.string(step);
       const isCurrent = index === current;
       const isDisabled = index > current && !canGoOn;
 
       return (
         <Clickable
-          key={step}
+          key={index}
           role="tab"
           className={clsx(styles.tab, { [styles.current]: isCurrent })}
           tabIndex={isDisabled ? -1 : 0}
-          aria-label={`Step ${index + 1} of ${steps.length}: ${step}`}
+          aria-label={`${intl.formatToPlainString(t.STEP_INDICATOR, { stepNumber: index + 1, stepCount: steps.length })}: ${name}`}
           aria-selected={isCurrent}
           aria-disabled={isDisabled}
           onClick={isDisabled ? undefined : () => onSelect(index)}
@@ -35,7 +37,7 @@ export const StepTabs = ({ steps, current, canGoOn, onSelect }: StepTabsProps) =
           <div className={styles.bar} />
 
           <Text variant="body-xs/normal" color={isCurrent ? 'text-brand' : 'text-muted'}>
-            {step}
+            {name}
           </Text>
         </Clickable>
       );

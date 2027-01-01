@@ -1,4 +1,5 @@
 import { type RecurrenceRule, createRecurrenceRule, getRepeat } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   GuildScheduledEventEntityType,
   GuildScheduledEventPrivacyLevel,
@@ -76,19 +77,19 @@ export const getScheduleError = ({ entityType, start, end }: EventDraft, isEditi
   const now = new Date();
 
   if (entityType === External && !end) {
-    return 'End date and time are required.';
+    return intl.string(t.GUILD_EVENT_END_DATE_REQUIRED);
   }
 
   if (!isEditing && start < now) {
-    return 'The start time must be in the future.';
+    return intl.string(t.GUILD_EVENT_PAST_START_DATE);
   }
 
   if (end && end < start) {
-    return 'The end time must be after the start time.';
+    return intl.string(t.GUILD_EVENT_END_DATE_BEFORE_START_DATE);
   }
 
   if (end && end < now) {
-    return 'The end time must be in the future.';
+    return intl.string(t.GUILD_EVENT_PAST_END_DATE_1);
   }
 
   return undefined;

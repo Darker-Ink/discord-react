@@ -1,4 +1,5 @@
 import { isEventActive } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useRef, useState, type FormEvent, type RefObject } from 'react';
 import {
   Button,
@@ -32,7 +33,12 @@ interface EventFormModalProps extends EventFormData, ModalRenderProps {
   creator?: Person;
 }
 
-const STEPS = ['Location', 'Event Info', 'Review'];
+const STEPS = [
+  t.GUILD_EVENT_MODAL_PROGRESS_BAR_STEP_1,
+  t.GUILD_EVENT_MODAL_PROGRESS_BAR_STEP_2,
+  t.GUILD_EVENT_MODAL_PROGRESS_BAR_STEP_3,
+];
+
 const [LOCATION, INFO, REVIEW] = STEPS.keys();
 const SHARE = STEPS.length;
 
@@ -119,7 +125,7 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
     <ModalRoot
       transitionState={transitionState}
       size={ModalSize.DYNAMIC}
-      aria-label={event ? 'Edit Event' : 'Create Event'}
+      aria-label={intl.string(event ? t.EDIT_EVENT : t.SCHEDULE_EVENT)}
     >
       <form className={styles.form} onSubmit={goNext}>
         <ModalContent className={styles.content} scrollbarGutter={false}>
@@ -145,16 +151,16 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
           <LegacyModalFooter className={styles.footer} direction={FlexDirection.HORIZONTAL}>
             {step !== LOCATION && (
               <div className={styles.back}>
-                <TextButton variant="secondary" text="Back" onClick={() => setStep(step - 1)} />
+                <TextButton variant="secondary" text={intl.string(t.BACK)} onClick={() => setStep(step - 1)} />
               </div>
             )}
 
             <div className={styles.buttons}>
-              <Button variant="secondary" text="Cancel" onClick={onClose} />
+              <Button variant="secondary" text={intl.string(t.CANCEL)} onClick={onClose} />
 
               <Button
                 type="submit"
-                text={isReview ? (event ? 'Save Event' : 'Create Event') : 'Next'}
+                text={intl.string(isReview ? (event ? t.SAVE_EVENT : t.SCHEDULE_EVENT) : t.NEXT)}
                 disabled={!isStepReady}
                 loading={isSaving}
               />

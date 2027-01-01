@@ -1,4 +1,5 @@
 import type { EventSchedule, Repeat } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Select, type ListboxOption } from 'discord-mana';
 import { addHours } from '@/features/events/lib/dates';
@@ -49,8 +50,8 @@ export const ScheduleFields = ({
   return (
     <div className={clsx(styles.fields, className)}>
       <DateTimeFields
-        dateLabel="Start Date"
-        timeLabel="Start Time"
+        dateLabel={intl.string(t.CREATE_EVENT_START_DATE_LABEL)}
+        timeLabel={intl.string(t.CREATE_EVENT_START_TIME_LABEL)}
         value={start}
         onChange={onStartChange}
         minDate={hasStarted ? undefined : new Date()}
@@ -60,8 +61,8 @@ export const ScheduleFields = ({
 
       {end && (
         <DateTimeFields
-          dateLabel="End Date"
-          timeLabel="End Time"
+          dateLabel={intl.string(t.CREATE_EVENT_END_DATE_LABEL)}
+          timeLabel={intl.string(t.CREATE_EVENT_END_TIME_LABEL)}
           value={end}
           onChange={onEndChange}
           minDate={start}
@@ -71,7 +72,7 @@ export const ScheduleFields = ({
 
       {repeat && (
         <Select<ListboxOption<Repeat>>
-          label="Event Frequency"
+          label={intl.string(t.CREATE_EVENT_RECUR_LABEL)}
           required
           fullWidth
           selectionMode="single"

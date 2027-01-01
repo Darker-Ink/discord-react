@@ -1,4 +1,5 @@
 import { getOccurrenceId, getOccurrences } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useMemo, useState } from 'react';
 import { Heading, ScrollerThin, TextButton } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';
@@ -35,7 +36,7 @@ export const OccurrenceList = ({ details, selectedId, onSelect, scrolls }: Occur
   return (
     <div className={styles.occurrences}>
       <Heading className={styles.heading} variant="heading-xs/medium" color="text-default">
-        Events in series
+        {intl.string(t.GUILD_SCHEDULED_EVENT_REPEATS)}
       </Heading>
 
       <List className={scrolls ? styles.scroller : undefined}>
@@ -55,7 +56,7 @@ export const OccurrenceList = ({ details, selectedId, onSelect, scrolls }: Occur
         {occurrences.length > count && (
           <div className={styles.more}>
             <TextButton
-              text="View future events"
+              text={intl.string(t.GUILD_SCHEDULED_EVENT_VIEW_MORE_RECURRENCES)}
               textVariant="body-sm/medium"
               onClick={(click) => {
                 click.stopPropagation();

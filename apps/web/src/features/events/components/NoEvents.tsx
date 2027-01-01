@@ -1,7 +1,6 @@
-import { Anchor, Heading, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { Heading, Text } from 'discord-mana';
 import styles from './NoEvents.module.css';
-
-const ROLES_LINK = <strong>Server Settings &gt; Roles</strong>;
 
 interface NoEventsProps {
   /** Opens the roles in the server settings. Leave it out when they can't manage roles. */
@@ -11,14 +10,14 @@ interface NoEventsProps {
 export const NoEvents = ({ onOpenRoles }: NoEventsProps) => (
   <div className={styles.empty}>
     <Heading className={styles.title} variant="heading-xl/semibold" color="text-strong">
-      There are no upcoming events.
+      {intl.string(t.GUILD_EVENT_MODAL_EMPTY_TITLE)}
     </Heading>
 
-    <Text variant="body-sm/normal">Schedule an event for any planned activity in your server.</Text>
+    <Text variant="body-sm/normal">{intl.string(t.GUILD_EVENT_MODAL_EMPTY_SUBTITLE)}</Text>
 
     {onOpenRoles && (
       <Text className={styles.tip} variant="body-sm/normal">
-        You can give other people permission to create events in <Anchor onClick={onOpenRoles}>{ROLES_LINK}</Anchor>.
+        {intl.format(t.GUILD_EVENT_ROLE_TIP, { onClick: onOpenRoles })}
       </Text>
     )}
   </div>

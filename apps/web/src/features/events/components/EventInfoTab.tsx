@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   Avatar,
   Clickable,
@@ -56,7 +57,9 @@ export const EventInfoTab = ({ details, occurrenceId, onSelectOccurrence, onOpen
             <Avatar src={getDefaultAvatarURL(creator, 20)} size="SIZE_20" aria-label={getDisplayName(creator)} />
 
             <Text variant="body-sm/normal">
-              Created by <strong>{getDisplayName(creator)}</strong>
+              {intl.format(t.GUILD_EVENT_CREATED_BY_HOOK, {
+                usernameHook: (_, key) => <strong key={key}>{getDisplayName(creator)}</strong>,
+              })}
             </Text>
           </div>
         )}

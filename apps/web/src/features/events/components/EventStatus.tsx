@@ -1,5 +1,7 @@
 import { getEventSchedule } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
+import type { ReactNode } from 'react';
 import { Badge, CalendarIcon, ClockIcon, Text, Tooltip } from 'discord-mana';
 import { useNow } from '@/features/events/hooks/useNow';
 import { getEventTime, type EventTime } from '@/features/events/lib/eventTime';
@@ -22,15 +24,25 @@ interface EventStatusProps {
 
 const isSoon = ({ phase }: EventTime) => phase === 'soon' || phase === 'late';
 
+const LiveText = ({ children }: { children: ReactNode }) => (
+  <Text tag="span" variant="body-sm/semibold" color="text-feedback-positive">
+    {children}
+  </Text>
+);
+
 const EventTimeText = ({ time }: { time: EventTime }) => {
   if (time.phase === 'live') {
     return (
       <Text variant="body-sm/semibold">
-        <Text tag="span" variant="body-sm/semibold" color="text-feedback-positive">
-          {time.startText}
-        </Text>
-
-        {time.endText && ` — Ends ${time.endText}`}
+        {time.endText ? (
+          intl.format(t.START_DATE_TO_END_DATE_WITH_COLOR, {
+            start: time.liveText,
+            startHook: (text, key) => <LiveText key={key}>{text}</LiveText>,
+            end: time.endText,
+          })
+        ) : (
+          <LiveText>{time.liveText}</LiveText>
+        )}
       </Text>
     );
   }
@@ -53,7 +65,7 @@ export const EventStatus = ({ event, occurrenceId, showRepeat, isNew, className 
       : null;
 
   return (
-    <Tooltip text={time.startText} position="right" shouldShow={isSoon(time)}>
+    <Tooltip text={isSoon(time) ? time.startText : null} position="right">
       <div className={clsx(styles.status, { [styles.repeating]: repeat }, className)}>
         {isNew && (time.phase === 'planned' || isSoon(time)) ? (
           <Badge type="new" variant="primary" />

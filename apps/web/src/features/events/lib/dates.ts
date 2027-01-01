@@ -1,13 +1,9 @@
-const LOCALE = 'en-US';
-
-const ORDINALS = { one: 'st', two: 'nd', few: 'rd', other: 'th', zero: 'th', many: 'th' };
-const ordinalRules = new Intl.PluralRules(LOCALE, { type: 'ordinal' });
+import { intl } from '@discord-react/intl';
+import { formatCalendarTime, formatDate } from 'discord-mana';
 
 export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
-
-const format = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleString(LOCALE, options);
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
@@ -18,34 +14,20 @@ export const isSameDay = (a: Date, b: Date) => dayDifference(a, b) === 0;
 export const addHours = (date: Date, hours: number) => new Date(date.getTime() + hours * HOUR);
 
 /** 6:00 PM */
-export const formatTime = (date: Date) => format(date, { timeStyle: 'short' });
+export const formatTime = (date: Date) => formatDate(date, 'LT');
 
 /** Thursday */
-export const formatWeekday = (date: Date) => format(date, { weekday: 'long' });
+export const formatWeekday = (date: Date) => intl.data.formatDate(date, { weekday: 'long' });
 
 /** Dec 31 */
-export const formatMonthDay = (date: Date) => format(date, { month: 'short', day: '2-digit' });
+export const formatMonthDay = (date: Date) => intl.data.formatDate(date, { month: 'short', day: '2-digit' });
 
 /** Thu Dec 31st · 6:00 PM, with the year when it's another one. */
 const formatLongDate = (date: Date, now: Date) => {
-  const day = date.getDate();
-  const weekday = format(date, { weekday: 'short' });
-  const month = format(date, { month: 'short' });
-  const year = date.getFullYear() === now.getFullYear() ? '' : `, ${date.getFullYear()}`;
-
-  return `${weekday} ${month} ${day}${ORDINALS[ordinalRules.select(day)]}${year} · ${formatTime(date)}`;
+  return formatDate(date, date.getFullYear() === now.getFullYear() ? 'ddd MMM Do · LT' : 'ddd MMM Do, YYYY · LT');
 };
 
 /** Like the long date, but says today or tomorrow when it is. */
 export const formatEventDate = (date: Date, now: Date) => {
-  switch (dayDifference(date, now)) {
-    case 0:
-      return `Today at ${formatTime(date)}`;
-
-    case 1:
-      return `Tomorrow at ${formatTime(date)}`;
-
-    default:
-      return formatLongDate(date, now);
-  }
+  return [0, 1].includes(dayDifference(date, now)) ? formatCalendarTime(date) : formatLongDate(date, now);
 };

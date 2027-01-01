@@ -1,4 +1,5 @@
 import { getNextOccurrenceId } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRenderProps } from 'discord-mana';
 import { useEventActions } from '@/features/events/hooks/useEventActions';
@@ -44,14 +45,14 @@ export const EventDetailsModal = ({
 
       <ModalBody>
         <Tabs
-          aria-label="Options"
+          aria-label={intl.string(t.OPTIONS)}
           selectedId={tab}
           onChange={setTab}
           panelAnimation="fade"
           items={[
             {
               id: 'info',
-              label: 'Event Info',
+              label: intl.string(t.GUILD_EVENT_DETAILS_INFO_TAB_TITLE),
 
               panel: () => (
                 <div className={styles.panel}>
@@ -66,7 +67,10 @@ export const EventDetailsModal = ({
             },
             {
               id: 'interested',
-              label: `${event.user_count ?? 0} Interested`,
+
+              label: intl.formatToPlainString(t.GUILD_EVENT_DETAILS_USER_LIST_TAB_TITLE, {
+                userCount: event.user_count ?? 0,
+              }),
 
               panel: () => (
                 <div className={styles.panel}>

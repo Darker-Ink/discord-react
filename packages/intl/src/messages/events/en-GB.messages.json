@@ -1,1 +1,14 @@
-{}
+{
+  "COPY_SERIES_LINK": "Copy Link for All Events",
+  "EVENT_CANCELED": "Cancelled",
+  "GO_TO_CHANNEL": "Go to Channel",
+  "GUILD_EVENT_CREATE_DESCRIPTION_PLACEHOLDER": "Tell people a little more about your event. Markdown, new lines and links are supported.",
+  "GUILD_EVENT_DELETE_CONFIRM_BODY_IS_RECURRING": "Cancelling this event will also **cancel all events** in this series.",
+  "GUILD_EVENT_END_PROMPT_TITLE": "Do you want to end the event, too?",
+  "GUILD_EVENT_LOCATION_OPTION_ELSEWHERE_HINT": "Text channel, external link or in-person location.",
+  "GUILD_EVENT_LOCATION_OPTION_ELSEWHERE_PLACEHOLDER": "Add a location, link or something.",
+  "GUILD_EVENT_LOCATION_OPTION_VOICE_HINT": "Hang out with voice, video, Screen Share and Go Live.",
+  "GUILD_EVENT_PREVIEW_EXTERNAL_EVENT_BODY": "This event will auto-start when it's time.",
+  "START_DATE_TO_END_DATE": "{start} – {end}",
+  "START_DATE_TO_END_DATE_WITH_COLOR": "$[{start}](startHook) – Ends {end}"
+}

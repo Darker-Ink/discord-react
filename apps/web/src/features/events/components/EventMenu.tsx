@@ -26,39 +26,59 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
   const editOccurrence = () => occurrenceId && eventModals.editOccurrence.open({ event, occurrenceId });
   const editSeries = () => eventModals.edit.open({ ...details, event });
   const cancelSeries = () => eventModals.cancel.open({ event, occurrenceId: null });
-  const rsvpText = rsvp.isInterested ? 'Mark as Not Interested' : 'Mark as Interested';
+  const rsvpText = intl.string(rsvp.isInterested ? t.EVENT_MARK_NOT_INTERESTED : t.EVENT_MARK_INTERESTED);
 
   return (
-    <Menu navId="event" aria-label="Event Actions" onClose={onClose}>
+    <Menu navId="event" aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)} onClose={onClose}>
       <MenuGroup>
         {!can.isActive && (
-          <MenuItem id="calendar" label="Add to Calendar" action={() => downloadCalendarFile(details, occurrenceId)}>
+          <MenuItem
+            id="calendar"
+            label={intl.string(t.ADD_TO_CALENDAR)}
+            action={() => downloadCalendarFile(details, occurrenceId)}
+          >
             <MenuItem
               id="google"
-              label="Add to Google Calendar"
+              label={intl.string(t.ADD_TO_GOOGLE_CALENDAR)}
               action={() => openCalendarSite('google', details, occurrenceId)}
             />
 
-            <MenuItem id="ics" label="Download ICS file" action={() => downloadCalendarFile(details, occurrenceId)} />
-            <MenuItem id="yahoo" label="Add to Yahoo" action={() => openCalendarSite('yahoo', details, occurrenceId)} />
+            <MenuItem
+              id="ics"
+              label={intl.string(t.DOWNLOAD_ICS)}
+              action={() => downloadCalendarFile(details, occurrenceId)}
+            />
+
+            <MenuItem
+              id="yahoo"
+              label={intl.string(t.ADD_TO_YAHOO)}
+              action={() => openCalendarSite('yahoo', details, occurrenceId)}
+            />
 
             <MenuItem
               id="outlook"
-              label="Add to Outlook"
+              label={intl.string(t.ADD_TO_OUTLOOK)}
               action={() => openCalendarSite('outlook', details, occurrenceId)}
             />
           </MenuItem>
         )}
 
-        {can.start && <MenuItem id="start" label="Start Event" action={() => eventModals.start.open(details)} />}
+        {can.start && (
+          <MenuItem id="start" label={intl.string(t.START_EVENT)} action={() => eventModals.start.open(details)} />
+        )}
 
         {can.edit && !can.editSeries && (
-          <MenuItem id="edit" label="Edit Event" action={isInSeriesList ? editOccurrence : editSeries} />
+          <MenuItem id="edit" label={intl.string(t.EDIT_EVENT)} action={isInSeriesList ? editOccurrence : editSeries} />
         )}
 
         {can.editSeries && (
-          <MenuItem id="edit" label="Edit Event">
-            <MenuItem id="edit-one" label="Edit this Event" disabled={!can.editOccurrence} action={editOccurrence} />
+          <MenuItem id="edit" label={intl.string(t.EDIT_EVENT)}>
+            <MenuItem
+              id="edit-one"
+              label={intl.string(t.EDIT_THIS_EVENT)}
+              disabled={!can.editOccurrence}
+              action={editOccurrence}
+            />
 
             <MenuItem
               id="edit-all"
@@ -70,56 +90,70 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
         )}
 
         {can.end && (
-          <MenuItem id="end" label="End Event" color="danger" action={() => eventModals.end.open({ event })} />
+          <MenuItem
+            id="end"
+            label={intl.string(t.END_EVENT)}
+            color="danger"
+            action={() => eventModals.end.open({ event })}
+          />
         )}
 
         {can.cancel && !occurrenceId && (
-          <MenuItem id="cancel" label="Cancel Event" color="danger" action={cancelSeries} />
+          <MenuItem id="cancel" label={intl.string(t.DELETE_EVENT)} color="danger" action={cancelSeries} />
         )}
 
         {can.cancel && occurrenceId && (
-          <MenuItem id="cancel" label="Cancel Event" color="danger">
+          <MenuItem id="cancel" label={intl.string(t.DELETE_EVENT)} color="danger">
             <MenuItem
               id="cancel-one"
-              label="Cancel this Event"
+              label={intl.string(t.DELETE_THIS_EVENT)}
               color="danger"
               disabled={can.restore}
               action={() => eventModals.cancel.open({ event, occurrenceId })}
             />
 
-            <MenuItem id="cancel-all" label="Cancel all Events in this Series" color="danger" action={cancelSeries} />
+            <MenuItem
+              id="cancel-all"
+              label={intl.string(t.DELETE_ALL_EVENTS_IN_SERIES)}
+              color="danger"
+              action={cancelSeries}
+            />
           </MenuItem>
         )}
 
         {can.restore && occurrenceId && (
           <MenuItem
             id="restore"
-            label="Restore Event"
+            label={intl.string(t.RESTORE_EVENT)}
             action={() => client.scheduledEvents.restoreOccurrence(event, occurrenceId)}
           />
         )}
 
         {occurrenceId ? (
-          <MenuItem id="copy" label="Copy Event Link">
+          <MenuItem id="copy" label={intl.string(t.COPY_EVENT_LINK)}>
             <MenuItem
               id="copy-one"
-              label="Copy Link for Only this Event"
+              label={intl.string(t.COPY_RECURRENCE_LINK)}
               action={() => copyEventUrl(event, occurrenceId)}
             />
 
-            <MenuItem id="copy-all" label="Copy Link for all Events" action={() => copyEventUrl(event, null)} />
+            <MenuItem id="copy-all" label={intl.string(t.COPY_SERIES_LINK)} action={() => copyEventUrl(event, null)} />
           </MenuItem>
         ) : (
-          <MenuItem id="copy" label="Copy Event Link" action={() => copyEventUrl(event, null)} />
+          <MenuItem id="copy" label={intl.string(t.COPY_EVENT_LINK)} action={() => copyEventUrl(event, null)} />
         )}
 
         {isInSeriesList && !can.restore && (
           <MenuItem id="rsvp" label={rsvpText}>
-            <MenuItem id="rsvp-one" label="Only this event" action={() => rsvp.toggle(occurrenceId)} />
+            <MenuItem
+              id="rsvp-one"
+              label={intl.string(t.GUILD_SCHEDULED_EVENT_RSVP_PICKER_OPTION_RECURRENCE)}
+              action={() => rsvp.toggle(occurrenceId)}
+            />
 
             <MenuItem
               id="rsvp-all"
-              label="All events in this series"
+              label={intl.string(t.GUILD_SCHEDULED_EVENT_RSVP_PICKER_OPTION_SERIES)}
               disabled={!rsvp.canChangeSeries}
               action={() => rsvp.toggle(null)}
             />

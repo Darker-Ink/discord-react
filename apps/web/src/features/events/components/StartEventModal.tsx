@@ -1,4 +1,5 @@
 import { getNextOccurrenceId } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import { Checkbox, type ModalRenderProps } from 'discord-mana';
@@ -28,19 +29,18 @@ export const StartEventModal = ({ transitionState, onClose, onStarted, ...detail
       transitionState={transitionState}
       onClose={onClose}
       title={event.name}
-      subtitle={
-        <>
-          You are about to start this <strong>Private</strong> event
-        </>
-      }
-      submitText="Start Event"
+      subtitle={intl.format(t.START_EVENT_CONFIRMATION, {
+        privacyLevel: intl.string(t.GUILD_EVENT_PRIVACY_PRIVATE),
+        privacyLevelHook: (text) => text,
+      })}
+      submitText={intl.string(t.START_EVENT)}
       submitVariant="active"
       cancelText={null}
       onSubmit={start}
       actionBarInput={
         isStage && (
           <Checkbox
-            label="Notify @everyone"
+            label={intl.string(t.GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2)}
             labelType="secondary"
             checked={notifyEveryone}
             onChange={setNotifyEveryone}

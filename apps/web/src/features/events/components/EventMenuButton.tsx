@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef } from 'react';
 import { IconButton, MoreHorizontalIcon, Popout, type IconButtonProps } from 'discord-mana';
 import { EventMenu, type EventMenuProps } from './EventMenu';
@@ -7,7 +8,7 @@ interface EventMenuButtonProps extends Omit<EventMenuProps, 'onClose'>, Pick<Ico
 }
 
 export const EventMenuButton = ({
-  label = 'More options',
+  label = intl.string(t.EDIT),
   variant = 'secondary',
   size,
   ...props

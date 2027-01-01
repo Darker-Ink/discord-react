@@ -1,4 +1,5 @@
 import { getEventSchedule } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
 import { addHours } from '@/features/events/lib/dates';
@@ -28,8 +29,8 @@ export const EditOccurrenceModal = ({ event, occurrenceId, ...props }: EditOccur
   return (
     <FormModal
       {...props}
-      title="Edit this Event"
-      submitText="Save Event"
+      title={intl.string(t.EDIT_THIS_EVENT)}
+      submitText={intl.string(t.SAVE_EVENT)}
       canSubmit={hasChanges}
       showsErrorAsText
       onSubmit={() => client.scheduledEvents.updateOccurrence(event, occurrenceId, schedule)}

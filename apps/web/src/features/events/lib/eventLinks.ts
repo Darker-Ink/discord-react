@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { showToast } from 'discord-mana';
 import type { ScheduledEvent } from './types';
 
@@ -11,5 +12,5 @@ export const getEventInviteUrl = (code: string, eventId: string) => `https://dis
 
 export const copyEventUrl = async (event: ScheduledEvent, occurrenceId: string | null) => {
   await navigator.clipboard.writeText(getEventUrl(event, occurrenceId));
-  showToast({ text: 'Link Copied!', variant: 'success' });
+  showToast({ text: intl.string(t.COPIED_LINK), variant: 'success' });
 };

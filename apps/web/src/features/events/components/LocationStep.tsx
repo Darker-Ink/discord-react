@@ -42,9 +42,15 @@ export const LocationStep = ({
   const channel = channelsOfType.find(({ id }) => id === draft.channelId);
 
   const stageOption: RadioGroupOption<GuildScheduledEventEntityType> = {
-    name: 'Stage Channel',
+    name: intl.string(t.STAGE_CHANNEL),
     value: StageInstance,
-    desc: stageChannels.length > 0 ? 'Great for larger community audio events.' : 'There are no available channels.',
+
+    desc: intl.string(
+      stageChannels.length > 0
+        ? t.GUILD_EVENT_LOCATION_OPTION_STAGE_HINT
+        : t.GUILD_EVENT_LOCATION_DISABLED_NO_AVAILABLE_CHANNEL,
+    ),
+
     leadingIcon: StageIcon,
     disabled: stageChannels.length === 0,
   };
@@ -52,21 +58,28 @@ export const LocationStep = ({
   const options: RadioGroupOption<GuildScheduledEventEntityType>[] = [
     ...(guild.features?.includes('COMMUNITY' as never) ? [stageOption] : []),
     {
-      name: 'Voice Channel',
+      name: intl.string(t.VOICE_CHANNEL),
       value: Voice,
-      desc:
+
+      desc: intl.string(
         voiceChannels.length > 0
-          ? 'Hang out with voice, video, screenshare, and Go Live.'
-          : 'There are no available channels.',
+          ? t.GUILD_EVENT_LOCATION_OPTION_VOICE_HINT
+          : t.GUILD_EVENT_LOCATION_DISABLED_NO_AVAILABLE_CHANNEL,
+      ),
+
       leadingIcon: VoiceNormalIcon,
       disabled: voiceChannels.length === 0,
     },
     {
-      name: 'Somewhere Else',
+      name: intl.string(t.GUILD_EVENT_LOCATION_EXTERNAL),
       value: External,
-      desc: canCreateExternal
-        ? 'Text channel, external link, or in-person location.'
-        : 'You do not have the required server or channel permission.',
+
+      desc: intl.string(
+        canCreateExternal
+          ? t.GUILD_EVENT_LOCATION_OPTION_ELSEWHERE_HINT
+          : t.GUILD_EVENT_LOCATION_DISABLED_NO_PERMISSION,
+      ),
+
       leadingIcon: LocationIcon,
       disabled: !canCreateExternal,
     },
@@ -80,22 +93,25 @@ export const LocationStep = ({
 
   return (
     <Stack gap={16}>
-      <StepHeading title="Where is your event?" subtitle="So no one gets lost on where to go." />
+      <StepHeading
+        title={intl.string(t.GUILD_EVENT_LOCATION_TITLE)}
+        subtitle={intl.string(t.GUILD_EVENT_LOCATION_SUBTITLE)}
+      />
 
       <RadioGroup
-        aria-label="Where is your event?"
+        aria-label={intl.string(t.GUILD_EVENT_LOCATION_TITLE)}
         value={draft.entityType ?? undefined}
         options={options}
         onChange={selectType}
         disabled={hasStarted}
-        helperText={hasStarted ? 'You cannot edit the location type of an event after it starts.' : undefined}
+        helperText={hasStarted ? intl.string(t.GUILD_EVENT_LOCATION_DISABLED_CANNOT_EDIT) : undefined}
       />
 
       {draft.entityType === External && (
         <TextInput
-          label="Enter a location"
+          label={intl.string(t.GUILD_EVENT_LOCATION_ELSEWHERE_FIELD_LABEL)}
           required
-          placeholder="Add a location, link, or something."
+          placeholder={intl.string(t.GUILD_EVENT_LOCATION_OPTION_ELSEWHERE_PLACEHOLDER)}
           maxLength={100}
           value={draft.location}
           onChange={(location) => onChange({ location })}
@@ -105,7 +121,9 @@ export const LocationStep = ({
 
       {draft.entityType && draft.entityType !== External && (
         <ChannelPicker
-          label={isStage ? 'Stage channel' : 'Select a channel'}
+          label={intl.string(
+            isStage ? t.START_STAGE_MODAL_SET_TOPIC_SELECT_LABEL : t.GUILD_EVENT_LOCATION_VOICE_FIELD_LABEL,
+          )}
           required
           placeholder={intl.string(t.SELECT_PLACEHOLDER)}
           iconSize="md"
@@ -113,11 +131,7 @@ export const LocationStep = ({
           value={draft.channelId}
           onChange={(channelId) => onChange({ channelId })}
           disabled={hasStarted}
-          helperText={
-            channel && isPrivateChannel(channel)
-              ? 'Events in private channels will only be visible to people who can access that channel.'
-              : undefined
-          }
+          helperText={channel && isPrivateChannel(channel) ? intl.string(t.GUILD_EVENT_PRIVATE_DESCRIPTION) : undefined}
         />
       )}
     </Stack>

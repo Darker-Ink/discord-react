@@ -1,6 +1,7 @@
 import { client } from '@/shared/lib/client';
 
-const SEVEN_DAYS = 7 * 24 * 60 * 60;
+export const EVENT_INVITE_DAYS = 7;
 
 /** For the link that's shown after creating an event. */
-export const createEventInvite = (channelId: string) => client.invites.create(channelId, { maxAge: SEVEN_DAYS });
+export const createEventInvite = (channelId: string) =>
+  client.invites.create(channelId, { maxAge: EVENT_INVITE_DAYS * 24 * 60 * 60 });

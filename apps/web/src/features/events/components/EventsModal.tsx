@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   Button,
   CalendarIcon,
@@ -11,7 +12,6 @@ import {
 } from 'discord-mana';
 import type { EventDetails, EventFormData } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
-import { pluralize } from '@/shared/lib/pluralize';
 import { EventListItem } from './EventListItem';
 import { NoEvents } from './NoEvents';
 import styles from './EventsModal.module.css';
@@ -40,7 +40,9 @@ export const EventsModal = ({
       <CalendarIcon className={styles.icon} size="md" color="currentColor" />
 
       <Heading variant="heading-sm/semibold" color="text-strong">
-        {events.length > 0 ? pluralize(events.length, 'Event') : 'Events'}
+        {events.length > 0
+          ? intl.formatToPlainString(t.GUILD_EVENTS_PLURAL, { number: events.length })
+          : intl.string(t.GUILD_EVENTS)}
       </Heading>
 
       {canCreate && (
@@ -49,7 +51,11 @@ export const EventsModal = ({
             |
           </span>
 
-          <Button size="sm" text="Create Event" onClick={() => void eventModals.create.open(formData)} />
+          <Button
+            size="sm"
+            text={intl.string(t.SCHEDULE_EVENT)}
+            onClick={() => void eventModals.create.open(formData)}
+          />
         </>
       )}
 
