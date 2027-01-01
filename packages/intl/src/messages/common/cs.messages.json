@@ -16,7 +16,6 @@
   "DISMISS": "Zahodit",
   "DONE": "Hotovo",
   "DONT_ASK_AGAIN": "Znovu se neptat",
-  "DOWNLOAD": "Stáhnout",
   "DOWNLOAD_FAILED": "Stahování se nezdařilo",
   "EDIT": "Upravit",
   "ENABLE": "Povolit",
@@ -31,10 +30,8 @@
   "INBOX": "Příchozí",
   "JOIN": "Přidat se",
   "LEARN_MORE": "Zjistit víc",
-  "LEAVE": "Opustit",
   "LOADING": "Načítání",
   "MORE": "Více",
-  "MORE_OPTIONS": "Další možnosti",
   "MUTED_UNTIL_TIME": "Ztlumeno do {endTime}",
   "MUTE_CATEGORY": "Ztlumit kategorii",
   "MUTE_CHANNEL_GENERIC": "Ztlumit kanál",
@@ -59,7 +56,6 @@
   "SELECT": "Vybrat",
   "SEND": "Odeslat",
   "SKIP": "Přeskočit",
-  "SOMETHING_WENT_WRONG": "Ajaj, něco se pokazilo. Zkus to znovu později.",
   "SUBMIT": "Odeslat",
   "TITLE_BAR_CLOSE_WINDOW": "Zavřít‏",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maximalizovat",
@@ -71,5 +67,6 @@
   "UNMUTE_FORUM_POST": "Zrušit ztlumení příspěvku",
   "UNMUTE_SERVER": "Zrušit ztlumení serveru",
   "UNMUTE_THREAD": "Zrušit ztlumení vlákna",
-  "UPLOAD": "Nahrát"
+  "UPLOAD": "Nahrát",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) aktivuje změnu uspořádání"
 }

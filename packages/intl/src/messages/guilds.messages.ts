@@ -166,7 +166,6 @@ export default defineMessages({
   INVITE_ACCEPT_AGE_GROUP_UNVERIFIED_DESCRIPTION: 'Confirm your age to join this server.',
   INVITE_ACCEPT_UNDER_MINIMUM_AGE_DESCRIPTION: "You can't join this server because of your age group.",
   INVITE_MODAL_ERROR_DEFAULT: 'Unable to accept invite',
-  IN_CATEGORY: 'in {categoryName}',
   JOIN_RULES_DISCOVERABLE_RULES_BODY_WITH_LINKS:
     "Before you can list your server on Discovery, you must agree to rules to help keep Server Discovery safe for everyone. See Discord's [Community Guidelines](onCommunityGuidelinesClick) and [Discovery Guidelines](onDiscoveryGuidelinesClick) for more information.",
   JOIN_RULES_NOTICE_DISCOVERY_LIST: 'List on Discovery',
@@ -175,7 +174,6 @@ export default defineMessages({
   JOIN_SERVER_TITLE: 'Join a Server',
   LARGE_GUILD_NOTIFY_ALL_MESSAGES_DESCRIPTION:
     "Due to this server's size, you won't get mobile push notifications for non-@mention messages.",
-  LEAVE_SERVER: 'Leave Server',
   LEAVE_SERVER_BODY:
     "Are you sure you want to leave **{name}**? You won't be able to rejoin this server unless you are re-invited.",
   LEAVE_SERVER_TITLE: "Leave '{name}'",
@@ -229,12 +227,6 @@ export default defineMessages({
   MEMBER_VERIFICATION_WARNING: 'Make sure you have not entered your password or any other sensitive information.',
   MEMBER_VERIFICATION_WITHDRAW_APPLICATION_CONFIRMATION:
     'Are you sure you want to withdraw your application from **{name}**?',
-  MUTE_DURATION_15_MINUTES: 'For 15 Minutes',
-  MUTE_DURATION_1_HOUR: 'For 1 Hour',
-  MUTE_DURATION_24_HOURS: 'For 24 Hours',
-  MUTE_DURATION_3_HOURS: 'For 3 Hours',
-  MUTE_DURATION_8_HOURS: 'For 8 Hours',
-  MUTE_DURATION_ALWAYS: 'Until I turn it back on',
   MUTE_UNTIL: 'Mute duration',
   NOTIFICATION_OVERRIDES: 'Notification Overrides',
   NOTIFICATION_PRESET_HYBRID: '@mentions + Unreads',
@@ -249,7 +241,6 @@ export default defineMessages({
   NUF_HAVE_AN_INVITE_ALREADY: 'Have an invite already?',
   NUF_JOIN_SERVER_BUTTON: 'Join Server',
   NUM_CHANNELS: '{num, plural, one {# channel} other {# channels}}',
-  OK: 'OK',
   PRIVACY_AND_SAFETY_SOCIAL_PERMISSIONS_DM_SETTING_TITLE: 'Direct Messages',
   PRIVACY_AND_SAFETY_SOCIAL_PERMISSIONS_MESSAGE_REQUESTS_SETTING_TITLE: 'Message requests',
   PRIVACY_SETTINGS: 'Privacy Settings',
@@ -271,8 +262,6 @@ export default defineMessages({
   SERVER_DISCOVERY_RULES_HEALTHY_ENV_HEADING: 'Foster a healthy and positive environment',
   SERVER_DISCOVERY_RULES_SEXUAL_CONTENT_DESCRIPTION: 'All server content must be appropriate for ages 13+.',
   SERVER_DISCOVERY_RULES_SEXUAL_CONTENT_HEADING: 'Do not host graphic or sexual content',
-  SERVER_FOLDER_PLACEHOLDER: 'Server Folder',
-  SERVER_FOLDER_SETTINGS: 'Folder Settings',
   SOUND_MUTE: 'Mute',
   TOO_MANY_USER_GUILDS_DESCRIPTION: 'You must leave a server first to join.',
   UNREADS_CONFIRM_MARK_ALL_READ_DESCRIPTION:

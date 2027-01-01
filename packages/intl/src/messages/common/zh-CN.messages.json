@@ -16,7 +16,6 @@
   "DISMISS": "忽略",
   "DONE": "完成",
   "DONT_ASK_AGAIN": "不再提醒",
-  "DOWNLOAD": "下载",
   "DOWNLOAD_FAILED": "下载失败",
   "EDIT": "编辑",
   "ENABLE": "开启",
@@ -31,10 +30,8 @@
   "INBOX": "收件箱",
   "JOIN": "加入",
   "LEARN_MORE": "了解更多",
-  "LEAVE": "离开",
   "LOADING": "加载中",
   "MORE": "更多",
-  "MORE_OPTIONS": "更多选项",
   "MUTED_UNTIL_TIME": "已静音至{endTime}",
   "MUTE_CATEGORY": "静音类别",
   "MUTE_CHANNEL_GENERIC": "静音频道",
@@ -60,7 +57,6 @@
   "SELECT": "选择",
   "SEND": "发送",
   "SKIP": "跳过",
-  "SOMETHING_WENT_WRONG": "糟糕，出现错误。请稍后重试。",
   "SUBMIT": "提交",
   "TITLE_BAR_CLOSE_WINDOW": "关闭",
   "TITLE_BAR_MAXIMIZE_WINDOW": "最大化",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "取消静音帖子",
   "UNMUTE_SERVER": "取消服务器静音",
   "UNMUTE_THREAD": "取消子区静音",
-  "UPLOAD": "上传"
+  "UPLOAD": "上传",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook)以重新排序"
 }

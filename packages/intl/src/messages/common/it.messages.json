@@ -16,7 +16,6 @@
   "DISMISS": "Chiudi",
   "DONE": "Fatto",
   "DONT_ASK_AGAIN": "Non chiedere più",
-  "DOWNLOAD": "Scarica",
   "DOWNLOAD_FAILED": "Download fallito",
   "EDIT": "Modifica",
   "ENABLE": "Attiva",
@@ -31,10 +30,8 @@
   "INBOX": "Messaggi ricevuti",
   "JOIN": "Unisciti",
   "LEARN_MORE": "Scopri di più",
-  "LEAVE": "Esci",
   "LOADING": "Caricamento",
   "MORE": "Di più",
-  "MORE_OPTIONS": "Opzioni aggiuntive",
   "MUTED_UNTIL_TIME": "Silenziato fino a {endTime}",
   "MUTE_CATEGORY": "Silenzia categoria",
   "MUTE_CHANNEL_GENERIC": "Silenzia canale",
@@ -60,7 +57,6 @@
   "SELECT": "Seleziona",
   "SEND": "Invia",
   "SKIP": "Salta",
-  "SOMETHING_WENT_WRONG": "Oh, no. Qualcosa è andato storto. Riprova più tardi.",
   "SUBMIT": "Invia",
   "TITLE_BAR_CLOSE_WINDOW": "Chiudi",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Espandi",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Riattiva notifiche post",
   "UNMUTE_SERVER": "Riattiva server",
   "UNMUTE_THREAD": "Riattiva thread",
-  "UPLOAD": "Carica"
+  "UPLOAD": "Carica",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) per riordinare"
 }

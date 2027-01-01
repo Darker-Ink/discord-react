@@ -2,7 +2,6 @@
   "ADD_EMOJI": "เพิ่มอีโมจิ",
   "ADMINISTRATOR": "ผู้ดูแล",
   "BAN_MEMBERS": "แบนสมาชิก",
-  "CHAT_INPUT_BUTTON_INSERT_EMOJI": "เพิ่มอีโมจิ",
   "CLIPS_CROP_END": "ตัดภาพจบ",
   "CLIPS_CROP_START": "ตัดภาพเริ่ม",
   "COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES": "เมื่อตั้งค่าเซิร์ฟเวอร์ของคุณเป็นเซิร์ฟเวอร์ชุมชน แสดงว่าคุณยอมรับว่าเซิร์ฟเวอร์ของคุณปฏิบัติตาม[แนวทางปฏิบัติของเซิร์ฟเวอร์ชุมชน]({communityGuidelines})ของเรา เรียนรู้เพิ่มเติมเกี่ยวกับ[เซิร์ฟเวอร์ชุมชน]({typesOfGuilds})",

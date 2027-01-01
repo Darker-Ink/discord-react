@@ -31,7 +31,6 @@
   "LOAD_IMAGE_ERROR": "ไม่สามารถโหลดภาพได้\nโปรดลองใหม่อีกครั้ง",
   "MEMBERS_LIST_LANDMARK_LABEL": "รายชื่อสมาชิกสำหรับ {channel} (ช่อง)",
   "PREMIUM_ALERT_ERROR_TITLE": "อ่อย เกิดข้อผิดพลาด...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "ตำแหน่ง",
   "SAFETY_SETUP": "การตั้งค่าความปลอดภัย",
   "SEARCH_ROLES": "ค้นหาบทบาท",
   "TIME": "เวลา",

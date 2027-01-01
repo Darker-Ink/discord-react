@@ -16,7 +16,6 @@
   "DISMISS": "Odbaci",
   "DONE": "Gotovo",
   "DONT_ASK_AGAIN": "Ne pitaj više",
-  "DOWNLOAD": "Preuzmi",
   "DOWNLOAD_FAILED": "Preuzimanje nije uspjelo",
   "EDIT": "Uredi",
   "ENABLE": "Omogući",
@@ -31,10 +30,8 @@
   "INBOX": "Ulazna pošta",
   "JOIN": "Pridruži se",
   "LEARN_MORE": "Saznaj više",
-  "LEAVE": "Napusti",
   "LOADING": "Učitavanje",
   "MORE": "Više",
-  "MORE_OPTIONS": "Više opcija",
   "MUTED_UNTIL_TIME": "Utišano do {endTime}",
   "MUTE_CATEGORY": "Utišaj kategoriju",
   "MUTE_CHANNEL_GENERIC": "Utišaj kanal",
@@ -60,7 +57,6 @@
   "SELECT": "Odaberi",
   "SEND": "Pošalji",
   "SKIP": "Preskoči",
-  "SOMETHING_WENT_WRONG": "Uh, nešto je pošlo po zlu. Molimo pokušaj ponovo kasnije.",
   "SUBMIT": "Pošalji",
   "TITLE_BAR_CLOSE_WINDOW": "Zatvori",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Uvećaj",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Isključi utišavanje posta",
   "UNMUTE_SERVER": "Ukini utišavanje servera",
   "UNMUTE_THREAD": "Ukini utišavanje niti",
-  "UPLOAD": "Prenesi"
+  "UPLOAD": "Prenesi",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) za promjenu redoslijeda"
 }

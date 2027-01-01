@@ -30,10 +30,8 @@
   "INBOX": "Indbakke",
   "JOIN": "Deltag",
   "LEARN_MORE": "Få mere at vide",
-  "LEAVE": "Forlad",
   "LOADING": "Indlæser",
   "MORE": "Mere",
-  "MORE_OPTIONS": "Flere valgmuligheder",
   "MUTED_UNTIL_TIME": "Gjort stum indtil {endTime}",
   "MUTE_CATEGORY": "Gør kategori stum",
   "MUTE_CHANNEL_GENERIC": "Gør kanal stum",
@@ -58,7 +56,6 @@
   "SEARCH": "Søg",
   "SELECT": "Vælg",
   "SKIP": "Spring over",
-  "SOMETHING_WENT_WRONG": "Hovsa! Noget gik galt. Prøv venligst igen senere.",
   "SUBMIT": "Indsend",
   "TITLE_BAR_CLOSE_WINDOW": "Luk",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maksimer",
@@ -69,5 +66,6 @@
   "UNMUTE_DM": "Ophæv stumhed for **{name}**",
   "UNMUTE_FORUM_POST": "Mute ikke længere opslag",
   "UNMUTE_SERVER": "Ophæv stumhed for server",
-  "UNMUTE_THREAD": "Ophæv stumhed i tråd"
+  "UNMUTE_THREAD": "Ophæv stumhed i tråd",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) for at omarrangere"
 }

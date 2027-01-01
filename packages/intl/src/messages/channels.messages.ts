@@ -18,11 +18,9 @@ export default defineMessages({
   CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION_NEW:
     'Only selected members and roles will be able to view this channel.',
   CHANNEL_TYPE: 'Channel Type',
-  CLONE_CHANNEL: 'Duplicate Channel',
   CLONE_CHANNEL_HELP: 'A new channel will be created with the same permissions, user limit and bitrate as **{name}**.',
   CONFIRM_CHANNEL_DRAG_TITLE: 'Sync permissions?',
   CREATE_CATEGORY: 'Create Category',
-  CREATE_CHANNEL: 'Create Channel',
   CREATE_CHANNEL_MODAL_CATEGORY_PLACEHOLDER: 'Select a category',
   CREATE_MEDIA_CHANNEL_DESCRIPTION: 'Share videos, photos, and files with your members.',
   CREATE_NEWS_CHANNEL_DESCRIPTION: 'Important updates for people in and out of the server',

@@ -31,7 +31,6 @@
   "LOAD_IMAGE_ERROR": "Det gick inte att läsa in bilden.\nFörsök igen.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Medlemslista för {channel} (kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Oj då, något gick snett ...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "Roll",
   "SAFETY_SETUP": "Säkerhetsinställningar",
   "SEARCH_ROLES": "Sök roller",
   "TIME": "Tidpunkt",

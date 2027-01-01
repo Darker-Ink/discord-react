@@ -16,7 +16,6 @@
   "DISMISS": "Ignoră",
   "DONE": "Gata",
   "DONT_ASK_AGAIN": "Nu mai întreba",
-  "DOWNLOAD": "Descarcă",
   "DOWNLOAD_FAILED": "Descărcarea a eșuat",
   "EDIT": "Editează",
   "ENABLE": "Activează",
@@ -30,10 +29,8 @@
   "HELP": "Ajutor",
   "JOIN": "Alătură-te",
   "LEARN_MORE": "Află mai multe",
-  "LEAVE": "Ieși",
   "LOADING": "Se încarcă",
   "MORE": "Mai multe",
-  "MORE_OPTIONS": "Mai multe opțiuni",
   "MUTED_UNTIL_TIME": "Amuțit până la {endTime}",
   "MUTE_CATEGORY": "Amuțește categoria",
   "MUTE_CHANNEL_GENERIC": "Amuțește canalul",
@@ -59,7 +56,6 @@
   "SELECT": "Selectează",
   "SEND": "Trimite",
   "SKIP": "Omite",
-  "SOMETHING_WENT_WRONG": "Of, ceva nu a mers bine. Încearcă din nou mai târziu.",
   "SUBMIT": "Trimite",
   "TITLE_BAR_CLOSE_WINDOW": "Închide",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maximizează",
@@ -71,5 +67,6 @@
   "UNMUTE_FORUM_POST": "Dezamuțește postarea",
   "UNMUTE_SERVER": "Dezamuțește serverul",
   "UNMUTE_THREAD": "Dezamuțește firul",
-  "UPLOAD": "Încarcă"
+  "UPLOAD": "Încarcă",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) pentru a reordona"
 }

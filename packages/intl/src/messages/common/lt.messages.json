@@ -16,7 +16,6 @@
   "DISMISS": "Atmesti",
   "DONE": "Atlikta",
   "DONT_ASK_AGAIN": "Daugiau neklausti",
-  "DOWNLOAD": "Atsisiųsti",
   "DOWNLOAD_FAILED": "Atsiuntimas nepavyko",
   "EDIT": "Redaguoti",
   "ENABLE": "Įgalinti",
@@ -31,10 +30,8 @@
   "INBOX": "Gautos žinutės",
   "JOIN": "Prisijungti",
   "LEARN_MORE": "Sužinok daugiau",
-  "LEAVE": "Palikti",
   "LOADING": "Įkeliama",
   "MORE": "Daugiau",
-  "MORE_OPTIONS": "Daugiau parinkčių",
   "MUTED_UNTIL_TIME": "Nutildyta iki {endTime}",
   "MUTE_CATEGORY": "Nutildyti kategoriją",
   "MUTE_CHANNEL_GENERIC": "Nutildyti kanalą",
@@ -60,7 +57,6 @@
   "SELECT": "Pasirinkti",
   "SEND": "Siųsti",
   "SKIP": "Praleisti",
-  "SOMETHING_WENT_WRONG": "O ne, kažkas nepavyko. Pabandyk dar kartą vėliau.",
   "SUBMIT": "Pateikti",
   "TITLE_BAR_CLOSE_WINDOW": "Uždaryti",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Padidinti",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Atšaukti įrašo nutildymą",
   "UNMUTE_SERVER": "Atšaukti serverio nutildymą",
   "UNMUTE_THREAD": "Atšaukti gijos nutildymą",
-  "UPLOAD": "Įkelti"
+  "UPLOAD": "Įkelti",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl / Cmd + D](emphasizeHook), kad galėtum keisti tvarką"
 }

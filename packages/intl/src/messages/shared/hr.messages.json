@@ -31,7 +31,6 @@
   "LOAD_IMAGE_ERROR": "Učitavanje slike nije uspjelo.\nMolimo pokušaj ponovno.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Popis članova za {channel} (kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ups, nešto je pošlo po zlu...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "Uloga",
   "SAFETY_SETUP": "Postavljanje sigurnosti",
   "SEARCH_ROLES": "Pretraži uloge",
   "TIME": "Vrijeme",

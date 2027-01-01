@@ -16,7 +16,6 @@
   "DISMISS": "Hủy bỏ",
   "DONE": "Xong",
   "DONT_ASK_AGAIN": "Không hỏi lại",
-  "DOWNLOAD": "Tải xuống",
   "DOWNLOAD_FAILED": "Tải xuống thất bại",
   "EDIT": "Chỉnh sửa",
   "ENABLE": "Mở",
@@ -31,10 +30,8 @@
   "INBOX": "Hộp thư đến",
   "JOIN": "Tham gia",
   "LEARN_MORE": "Tìm hiểu thêm",
-  "LEAVE": "Rời khỏi",
   "LOADING": "Đang tải",
   "MORE": "Những Mục Khác",
-  "MORE_OPTIONS": "Mở Thêm Tùy Chọn",
   "MUTED_UNTIL_TIME": "Tắt âm đến {endTime}",
   "MUTE_CATEGORY": "Tắt Âm Danh Mục",
   "MUTE_CHANNEL_GENERIC": "Tắt Âm Kênh",
@@ -60,7 +57,6 @@
   "SELECT": "Chọn",
   "SEND": "Gửi",
   "SKIP": "Bỏ qua",
-  "SOMETHING_WENT_WRONG": "Ôi không, có gì đó không ổn. Vui lòng thử lại sau.",
   "SUBMIT": "Gửi",
   "TITLE_BAR_CLOSE_WINDOW": "Tắt",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Phóng đại",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Bỏ tắt âm bài đăng",
   "UNMUTE_SERVER": "Bỏ tắt âm Máy chủ",
   "UNMUTE_THREAD": "Bật tiếng chủ đề",
-  "UPLOAD": "Tải lên"
+  "UPLOAD": "Tải lên",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) để sắp xếp lại"
 }

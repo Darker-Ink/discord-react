@@ -3,7 +3,6 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './loading' };
 
 export default defineMessages({
-  ACCESSIBILITY_LOADING_TIP_1: 'Pick light or dark theme in Appearance Settings.',
   ACCESSIBILITY_LOADING_TIP_10: 'Jump to different sections of Discord with $[](F6Hook). $[](tabHook) to get started.',
   ACCESSIBILITY_LOADING_TIP_13: 'Scale chat font size in Accessibility Settings.',
   ACCESSIBILITY_LOADING_TIP_14: 'No keyboard? Enable the Send Message button in Appearance Settings to chat.',

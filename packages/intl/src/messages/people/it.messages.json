@@ -15,8 +15,6 @@
   "GUILD_PROFILE_RESTRICTED": "Il server ha limitato chi può vedere questo profilo.",
   "GUILD_PROFILE_UNKNOWN_SERVER": "Server sconosciuto",
   "GUILD_ROLE_SUBSCRIPTION_PREMIUM_ROLE_ICON_LABEL": "Ruolo Abbonamenti ai server",
-  "GUILD_VERIFIED": "Verificato",
-  "GUILD_VERIFIED_AND_PARTNERED": "Verificato & Partner",
   "HELP_ROLE_LOCKED": "Il ruolo è bloccato perché è di livello più alto di quello a cui hai accesso.",
   "HELP_ROLE_LOCKED_MINE": "Il ruolo è bloccato perché è di livello massimo. Chiedi aiuto a un utente di livello più alto o al proprietario del server.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} ulteriori",

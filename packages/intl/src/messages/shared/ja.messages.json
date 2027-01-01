@@ -31,7 +31,6 @@
   "LOAD_IMAGE_ERROR": "画像の読み込みに失敗しました。\nもう一度やり直してください。",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel}（チャンネル）のメンバーリスト",
   "PREMIUM_ALERT_ERROR_TITLE": "おっと、問題が起きたようです…",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "ロール",
   "SAFETY_SETUP": "安全設定",
   "SEARCH_ROLES": "ロールを検索",
   "TIME": "時間",

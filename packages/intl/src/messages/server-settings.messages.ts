@@ -7,7 +7,6 @@ export default defineMessages({
   ADMINISTRATOR: 'Administrator',
   AKA: 'AKA',
   BAN_MEMBERS: 'Ban Members',
-  CHAT_INPUT_BUTTON_INSERT_EMOJI: 'Add Emoji',
   CLIPS_CROP_END: 'Crop End',
   CLIPS_CROP_START: 'Crop Start',
   COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES:

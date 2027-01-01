@@ -42,7 +42,6 @@
   "INVITE_SHARE_LINK_TO_STREAM": "分享此链接以邀请其他人来本服务器观看直播",
   "INVITE_STREAM_FOOTER_LINK_HEADER": "或者，向好友发送直播邀请链接",
   "INVITE_STREAM_HEADER": "邀请直播",
-  "INVITE_USING_VANITY_URL": "使用该服务器的自定义邀请链接。",
   "LINK_SETTINGS": "链接设置",
   "MAX_AGE_NEVER": "永不",
   "MAX_NUMBER_OF_USES": "最大使用次数",

@@ -16,7 +16,6 @@
   "DISMISS": "Απόρριψη",
   "DONE": "Έγινε",
   "DONT_ASK_AGAIN": "Να μην ερωτηθώ ξανά",
-  "DOWNLOAD": "Λήψη",
   "DOWNLOAD_FAILED": "Αποτυχία λήψης",
   "EDIT": "Επεξεργασία",
   "ENABLE": "Ενεργοποίηση",
@@ -31,10 +30,8 @@
   "INBOX": "Εισερχόμενα",
   "JOIN": "Γίνε μέλος",
   "LEARN_MORE": "Μάθετε Περισσότερα",
-  "LEAVE": "Αποχώρηση",
   "LOADING": "Φόρτωση",
   "MORE": "Περισσότερα",
-  "MORE_OPTIONS": "Περισσότερες επιλογές",
   "MUTED_UNTIL_TIME": "Σε σίγαση έως {endTime}",
   "MUTE_CATEGORY": "Σίγαση κατηγορίας",
   "MUTE_CHANNEL_GENERIC": "Σίγαση καναλιού",
@@ -60,7 +57,6 @@
   "SELECT": "Επιλογή",
   "SEND": "Αποστολή",
   "SKIP": "Παράλειψη",
-  "SOMETHING_WENT_WRONG": "Ωχ, κάτι πήγε στραβά. Δοκίμασε ξανά αργότερα.",
   "SUBMIT": "Υποβολή",
   "TITLE_BAR_CLOSE_WINDOW": "Κλείσιμο",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Μεγιστοποίηση",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Κατάργηση σίγασης δημοσίευσης",
   "UNMUTE_SERVER": "Κατάργηση σίγασης διακομιστή",
   "UNMUTE_THREAD": "Κατάργηση σίγασης νήματος",
-  "UPLOAD": "Μεταφόρτωση"
+  "UPLOAD": "Μεταφόρτωση",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) για αναδιάταξη"
 }

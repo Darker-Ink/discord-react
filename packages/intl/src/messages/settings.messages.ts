@@ -69,8 +69,6 @@ export default defineMessages({
   ACTIVITY_PRIVACY: 'Activity Privacy',
   ANIMATE_EMOJI: 'Play animated emoji',
   APPEARANCE: 'Appearance',
-  CONJURE_SETTINGS_SUMMARY_OFF: 'Off',
-  CONJURE_SETTINGS_SUMMARY_ON: 'On',
   CONNECTED_APPS: 'Connected Apps',
   COPY_SUCCESS_10: 'GODLIKE!!!',
   COPY_SUCCESS_11: 'BEYOND GODLIKE!!!!',

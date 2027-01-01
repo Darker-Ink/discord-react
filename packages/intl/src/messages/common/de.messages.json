@@ -33,10 +33,8 @@
   "INBOX": "Posteingang",
   "JOIN": "Beitreten",
   "LEARN_MORE": "Mehr erfahren",
-  "LEAVE": "Verlassen",
   "LOADING": "Lade",
   "MORE": "Mehr",
-  "MORE_OPTIONS": "Weitere Optionen",
   "MUTED_UNTIL_TIME": "Bis {endTime} stummgeschaltet",
   "MUTE_CATEGORY": "Kategorie stummschalten",
   "MUTE_CHANNEL_GENERIC": "Kanal stummschalten",
@@ -61,7 +59,6 @@
   "SELECT": "Auswählen",
   "SEND": "Senden",
   "SKIP": "Überspringen",
-  "SOMETHING_WENT_WRONG": "Huch, etwas ist schief gelaufen. Bitte versuch es später noch einmal.",
   "SUBMIT": "Absenden",
   "TITLE_BAR_CLOSE_WINDOW": "Schließen",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maximieren",
@@ -73,5 +70,6 @@
   "UNMUTE_FORUM_POST": "Stummschaltung des Posts aufheben",
   "UNMUTE_SERVER": "Server-Stummschaltung aufheben",
   "UNMUTE_THREAD": "Thread-Stummschaltung aufheben",
-  "UPLOAD": "Hochladen"
+  "UPLOAD": "Hochladen",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Strg/Cmd + D](emphasizeHook), um neu anzuordnen"
 }

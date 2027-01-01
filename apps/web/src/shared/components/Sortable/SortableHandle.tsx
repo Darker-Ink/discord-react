@@ -16,7 +16,9 @@ export const SortableHandle = ({ sortable, index, label, className }: SortableHa
   return (
     <RichTooltip
       ariaHidden
-      body={intl.format(t.SORTABLE_KEYBOARD_HINT, { keysHook: (keys, key) => <strong key={key}>{keys}</strong> })}
+      body={intl.format(t.WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE, {
+        emphasizeHook: (keys, key) => <strong key={key}>{keys}</strong>,
+      })}
     >
       <Clickable
         innerRef={ref}

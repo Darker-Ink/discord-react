@@ -32,7 +32,6 @@
   "LOAD_IMAGE_ERROR": "Не удалось загрузить изображение.\nПовторите попытку.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Список участников «{channel}» (канал)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ой, что-то пошло не так...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "Роль",
   "SAFETY_SETUP": "Настройка безопасности",
   "SEARCH_ROLES": "Поиск роли",
   "TIME": "Время",

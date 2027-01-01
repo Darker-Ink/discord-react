@@ -29,7 +29,6 @@
   "LOAD_IMAGE_ERROR": "Échec du chargement de l'image.\nRessaie, s'il te plaît.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Liste des membres pour {channel} (salon)",
   "PREMIUM_ALERT_ERROR_TITLE": "Oups, une erreur s'est produite...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "Rôle",
   "SAFETY_SETUP": "Configuration de Sécurité",
   "SEARCH_ROLES": "Rechercher des rôles",
   "TIME": "Heure",

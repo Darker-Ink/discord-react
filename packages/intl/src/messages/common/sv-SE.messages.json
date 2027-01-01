@@ -16,7 +16,6 @@
   "DISMISS": "Avvisa",
   "DONE": "Klar",
   "DONT_ASK_AGAIN": "Fråga inte igen",
-  "DOWNLOAD": "Ladda ned",
   "DOWNLOAD_FAILED": "Hämtningen misslyckades",
   "EDIT": "Ändra",
   "ENABLE": "Aktivera",
@@ -31,10 +30,8 @@
   "INBOX": "Inkorg",
   "JOIN": "Gå med",
   "LEARN_MORE": "Läs mer",
-  "LEAVE": "Lämna",
   "LOADING": "Laddar",
   "MORE": "Mer",
-  "MORE_OPTIONS": "Fler alternativ",
   "MUTED_UNTIL_TIME": "Tystad fram till {endTime}",
   "MUTE_CATEGORY": "Tysta kategori",
   "MUTE_CHANNEL_GENERIC": "Tysta kanal",
@@ -60,7 +57,6 @@
   "SELECT": "Välj",
   "SEND": "Skicka",
   "SKIP": "Hoppa över",
-  "SOMETHING_WENT_WRONG": "Aj då, något gick snett. Försök igen senare.",
   "SUBMIT": "Skicka",
   "TITLE_BAR_CLOSE_WINDOW": "Stäng",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maximera",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Sluta tysta post",
   "UNMUTE_SERVER": "Sluta tysta server",
   "UNMUTE_THREAD": "Sluta tysta tråd",
-  "UPLOAD": "Ladda upp"
+  "UPLOAD": "Ladda upp",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) för att ändra ordning"
 }

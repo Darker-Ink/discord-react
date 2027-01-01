@@ -31,7 +31,6 @@
   "LOAD_IMAGE_ERROR": "Kuvan lataus epäonnistui.\nYritä uudelleen.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Jäsenluettelo: {channel} (kanava)",
   "PREMIUM_ALERT_ERROR_TITLE": "Hups, jokin meni pieleen...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "Rooli",
   "SAFETY_SETUP": "Turvallisuusasetukset",
   "SEARCH_ROLES": "Etsi rooleja",
   "TIME": "Ajankohta",

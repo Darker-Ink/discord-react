@@ -16,7 +16,6 @@
   "DISMISS": "Sulje",
   "DONE": "Valmis",
   "DONT_ASK_AGAIN": "Älä kysy uudelleen",
-  "DOWNLOAD": "Lataa",
   "DOWNLOAD_FAILED": "Lataus epäonnistui",
   "EDIT": "Muokkaa",
   "ENABLE": "Ota käyttöön",
@@ -34,10 +33,8 @@
   "INBOX": "Saapuneet",
   "JOIN": "Liity",
   "LEARN_MORE": "Lue lisää",
-  "LEAVE": "Poistu",
   "LOADING": "Ladataan",
   "MORE": "Lisää",
-  "MORE_OPTIONS": "Lisää asetuksia",
   "MUTED_UNTIL_TIME": "Mykistetty {endTime} asti",
   "MUTE_CATEGORY": "Mykistä luokka",
   "MUTE_CHANNEL_GENERIC": "Mykistä kanava",
@@ -63,7 +60,6 @@
   "SELECT": "Valitse",
   "SEND": "Lähetä",
   "SKIP": "Ohita",
-  "SOMETHING_WENT_WRONG": "Jokin meni pieleen. Yritä uudelleen myöhemmin.",
   "SUBMIT": "Lähetä",
   "TITLE_BAR_CLOSE_WINDOW": "Sulje",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Suurenna",
@@ -75,5 +71,6 @@
   "UNMUTE_FORUM_POST": "Poista viestin mykistys",
   "UNMUTE_SERVER": "Poista palvelimen mykistys",
   "UNMUTE_THREAD": "Poista ketjun mykistys",
-  "UPLOAD": "Lataa"
+  "UPLOAD": "Lataa",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "Uudelleenjärjestä: $[Ctrl/Cmd+D](emphasizeHook)"
 }

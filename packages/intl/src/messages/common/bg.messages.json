@@ -16,7 +16,6 @@
   "DISMISS": "Затваряне",
   "DONE": "Готово",
   "DONT_ASK_AGAIN": "Не питай пак",
-  "DOWNLOAD": "Сваляне",
   "DOWNLOAD_FAILED": "Неуспешно сваляне",
   "EDIT": "Редактиране",
   "ENABLE": "Активиране",
@@ -31,10 +30,8 @@
   "INBOX": "Входяща поща",
   "JOIN": "Присъединяване",
   "LEARN_MORE": "Научи повече",
-  "LEAVE": "Напусни",
   "LOADING": "Зареждане",
   "MORE": "Още",
-  "MORE_OPTIONS": "Повече опции",
   "MUTED_UNTIL_TIME": "Заглушаване до {endTime}",
   "MUTE_CATEGORY": "Заглушаване на категория",
   "MUTE_CHANNEL_GENERIC": "Заглушаване на канал",
@@ -60,7 +57,6 @@
   "SELECT": "Избор",
   "SEND": "Изпращане",
   "SKIP": "Пропускане",
-  "SOMETHING_WENT_WRONG": "О, не, нещо се обърка. Моля те, опитай пак.",
   "SUBMIT": "Изпращане",
   "TITLE_BAR_CLOSE_WINDOW": "Затвори",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Максимизирай",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Включване на звука за публикация",
   "UNMUTE_SERVER": "Премахване на заглушаването на сървъра",
   "UNMUTE_THREAD": "Премахване на заглушаването на нишката",
-  "UPLOAD": "Качване"
+  "UPLOAD": "Качване",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook), за да преподредиш"
 }

@@ -19,7 +19,6 @@ export default defineMessages({
   GUILD_EVENT_INVITE_MODAL_TITLE: 'Invite friends to event',
   HUB_INVITE_HEADER: 'Invite friends to the Student Hub for your school',
   HUB_INVITE_SUBHEADER: 'A student email address is required to join.',
-  INSTANT_INVITE_CHANNEL_SUBTITLE: 'Recipients will land in $[{channelName}](channelNameHook)',
   INSTANT_INVITE_EXPIRES: 'Expires',
   INSTANT_INVITE_INVITER: 'Inviter',
   INSTANT_INVITE_INVITE_CODE: 'Invite Code',
@@ -28,8 +27,6 @@ export default defineMessages({
   INVITE_DESTINATION_CHANNEL: 'Recipients will land in $[{channelName}](channelNameHook)',
   INVITE_EDIT_LINK: 'Edit invite link.',
   INVITE_EXPIRES_DAYS_OR_USES:
-    'Your invite link expires in {numDays, plural, one {# day} other {# days}}, or after {numUses, plural, one {# use} other {# uses}}.',
-  INVITE_EXPIRES_DAYS_OR_USES_PLURAL:
     'Your invite link expires in {numDays, plural, one {# day} other {# days}}, or after {numUses, plural, one {# use} other {# uses}}.',
   INVITE_EXPIRES_HOURS: 'Your invite link expires in {numHours, plural, one {# hour} other {# hours}}.',
   INVITE_EXPIRES_HOURS_OR_USES:
@@ -54,8 +51,6 @@ export default defineMessages({
   INVITE_SHARE_LINK_TO_STREAM: 'Share this link with others to grant access to this server and watch the stream',
   INVITE_STREAM_FOOTER_LINK_HEADER: 'Or, send a stream invite link to a friend',
   INVITE_STREAM_HEADER: 'Invite to Stream',
-  INVITE_TO_SERVER_NAME: 'Invite friends to **{name}**',
-  INVITE_USING_VANITY_URL: "Using this server's custom invite link.",
   LINK_SETTINGS: 'Link Settings',
   MAX_AGE_NEVER: 'Never',
   MAX_NUMBER_OF_USES: 'Max Number of Uses',

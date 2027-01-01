@@ -37,7 +37,6 @@ export default defineMessages({
   LOAD_IMAGE_ERROR: 'Failed to load the image.\nPlease try again.',
   MEMBERS_LIST_LANDMARK_LABEL: 'Members list for {channel} (channel)',
   PREMIUM_ALERT_ERROR_TITLE: 'Oops, something went wrong...',
-  PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE: 'Role',
   SAFETY_SETUP: 'Safety Setup',
   SEARCH_ROLES: 'Search Roles',
   TIME: 'Time',

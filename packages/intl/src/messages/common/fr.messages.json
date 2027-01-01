@@ -16,7 +16,6 @@
   "DISMISS": "Ignorer",
   "DONE": "Terminé",
   "DONT_ASK_AGAIN": "Ne plus demander",
-  "DOWNLOAD": "Télécharger",
   "DOWNLOAD_FAILED": "Échec du téléchargement",
   "EDIT": "Modifier",
   "ENABLE": "Activer",
@@ -34,10 +33,8 @@
   "INBOX": "Boîte de réception",
   "JOIN": "Rejoindre",
   "LEARN_MORE": "En savoir plus",
-  "LEAVE": "Quitter",
   "LOADING": "Chargement",
   "MORE": "Plus",
-  "MORE_OPTIONS": "Plus d'options",
   "MUTED_UNTIL_TIME": "Muet jusqu'au {endTime}",
   "MUTE_CATEGORY": "Rendre la catégorie muette",
   "MUTE_CHANNEL_GENERIC": "Rendre le salon muet",
@@ -63,7 +60,6 @@
   "SELECT": "Sélectionner",
   "SEND": "Envoyer",
   "SKIP": "Passer",
-  "SOMETHING_WENT_WRONG": "Oh oh, une erreur s'est produite. Merci de réessayer plus tard.",
   "SUBMIT": "Envoyer",
   "TITLE_BAR_CLOSE_WINDOW": "Fermer",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maximiser",
@@ -75,5 +71,6 @@
   "UNMUTE_FORUM_POST": "Rétablir les notifications du post",
   "UNMUTE_SERVER": "Rétablir les notifications du serveur",
   "UNMUTE_THREAD": "Rétablir les notifications du fil",
-  "UPLOAD": "Uploader"
+  "UPLOAD": "Uploader",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) pour réorganiser"
 }

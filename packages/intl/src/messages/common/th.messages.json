@@ -16,7 +16,6 @@
   "DISMISS": "ปลดออก",
   "DONE": "เสร็จสิ้น",
   "DONT_ASK_AGAIN": "อย่าถามอีก",
-  "DOWNLOAD": "ดาวน์โหลด",
   "DOWNLOAD_FAILED": "ดาวน์โหลดไม่สำเร็จ",
   "EDIT": "แก้ไข",
   "ENABLE": "เปิดใช้งาน",
@@ -31,10 +30,8 @@
   "INBOX": "กล่องขาเข้า",
   "JOIN": "เข้าร่วม",
   "LEARN_MORE": "เรียนรู้เพิ่มเติม",
-  "LEAVE": "ออก",
   "LOADING": "กำลังโหลด",
   "MORE": "เพิ่มเติม",
-  "MORE_OPTIONS": "ทางเลือกอื่นๆ",
   "MUTED_UNTIL_TIME": "ปิดแจ้งเตือนจนถึง {endTime}",
   "MUTE_CATEGORY": "ปิดแจ้งเตือนหมวดหมู่",
   "MUTE_CHANNEL_GENERIC": "ปิดแจ้งเตือนช่อง",
@@ -60,7 +57,6 @@
   "SELECT": "เลือก",
   "SEND": "ส่ง",
   "SKIP": "ข้าม",
-  "SOMETHING_WENT_WRONG": "แย่แล้ว มีบางอย่างผิดปกติ โปรดลองอีกครั้งในภายหลัง",
   "SUBMIT": "ส่ง",
   "TITLE_BAR_CLOSE_WINDOW": "ปิด",
   "TITLE_BAR_MAXIMIZE_WINDOW": "ขยายใหญ่สุด",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "เปิดเสียงโพสต์",
   "UNMUTE_SERVER": "เปิดแจ้งเตือนเซิร์ฟเวอร์",
   "UNMUTE_THREAD": "เปิดแจ้งเตือนเธรด",
-  "UPLOAD": "อัพโหลด"
+  "UPLOAD": "อัพโหลด",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) เพื่อจัดเรียงใหม่"
 }

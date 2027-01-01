@@ -16,7 +16,6 @@
   "DISMISS": "हटा दें",
   "DONE": "हो गया",
   "DONT_ASK_AGAIN": "फिर से न पूछे",
-  "DOWNLOAD": "डाउनलोड करें",
   "DOWNLOAD_FAILED": "डाउनलोड नहीं हो पाया",
   "EDIT": "एडिट करें",
   "ENABLE": "ऑन करें",
@@ -31,10 +30,8 @@
   "INBOX": "इनबॉक्स",
   "JOIN": "जॉइन करें",
   "LEARN_MORE": "ज़्यादा जानें",
-  "LEAVE": "'' छोड़ दें",
   "LOADING": "लोड किया जा रहा है",
   "MORE": "ज़्यादा",
-  "MORE_OPTIONS": "ज्यादा ऑप्शन",
   "MUTED_UNTIL_TIME": "{endTime} तक के लिए म्यूट करें",
   "MUTE_CATEGORY": "कैटेगरी म्यूट करें",
   "MUTE_CHANNEL_GENERIC": "चैनल म्यूट करें",
@@ -60,7 +57,6 @@
   "SELECT": "सलेक्ट करें",
   "SEND": "भेजें",
   "SKIP": "स्किप करें",
-  "SOMETHING_WENT_WRONG": "ओह हो, कुछ गड़बड़ हुई है. कृपया कुछ देर बाद फिर से कोशिश करें.",
   "SUBMIT": "सबमिट करें",
   "TITLE_BAR_CLOSE_WINDOW": "बंद करें",
   "TITLE_BAR_MAXIMIZE_WINDOW": "मैक्सीमाइज़ करें",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "पोस्ट को अनम्यूट करें",
   "UNMUTE_SERVER": "सर्वर अनम्यूट करें",
   "UNMUTE_THREAD": "थ्रेड को अनम्यूट करें",
-  "UPLOAD": "अपलोड करें"
+  "UPLOAD": "अपलोड करें",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "रीऑर्डर करने के लिए $[Ctrl/Cmd + D](emphasizeHook) दबाएं"
 }

@@ -42,7 +42,6 @@
   "INVITE_SHARE_LINK_TO_STREAM": "이 서버에 대한 액세스 권한을 허용하고 방송을 시청하려면 이 링크를 공유하세요.",
   "INVITE_STREAM_FOOTER_LINK_HEADER": "또는 친구에게 방송 초대 링크 보내기",
   "INVITE_STREAM_HEADER": "방송으로 초대하기",
-  "INVITE_USING_VANITY_URL": "이 서버의 사용자 지정 초대 링크를 사용해요.",
   "LINK_SETTINGS": "링크 설정",
   "MAX_AGE_NEVER": "만료 기간 없음",
   "MAX_NUMBER_OF_USES": "최대 사용 횟수",

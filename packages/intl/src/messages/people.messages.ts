@@ -9,7 +9,6 @@ export default defineMessages({
   FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER: 'There’s no one in this post.',
   GROUP_OWNER: 'Group Owner',
   GUILD_OWNER: 'Server Owner',
-  GUILD_PARTNERED: 'Discord Partner',
   GUILD_PROFILE_CTA_ADOPT_TAG: 'Adopt Tag',
   GUILD_PROFILE_CTA_APPLY_TO_JOIN: 'Apply to Join',
   GUILD_PROFILE_CTA_GO_TO_APPLICATION: 'View Application Status',
@@ -20,8 +19,6 @@ export default defineMessages({
   GUILD_PROFILE_RESTRICTED: 'The server has limited who can see this profile.',
   GUILD_PROFILE_UNKNOWN_SERVER: 'Unknown Server',
   GUILD_ROLE_SUBSCRIPTION_PREMIUM_ROLE_ICON_LABEL: 'Server Subscriptions role',
-  GUILD_VERIFIED: 'Verified',
-  GUILD_VERIFIED_AND_PARTNERED: 'Verified & Partnered',
   HELP_ROLE_LOCKED: 'Role is locked because it is a higher rank than your highest role.',
   HELP_ROLE_LOCKED_MINE:
     'Role is locked because it is your highest ranked role. Please ask a higher rank or Server Owner for help.',

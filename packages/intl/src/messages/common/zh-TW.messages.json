@@ -16,7 +16,6 @@
   "DISMISS": "取消",
   "DONE": "完成",
   "DONT_ASK_AGAIN": "不要再詢問",
-  "DOWNLOAD": "下載",
   "DOWNLOAD_FAILED": "下載失敗",
   "EDIT": "編輯",
   "ENABLE": "啟用",
@@ -31,10 +30,8 @@
   "INBOX": "收件匣",
   "JOIN": "加入",
   "LEARN_MORE": "了解更多",
-  "LEAVE": "退出",
   "LOADING": "載入中",
   "MORE": "更多",
-  "MORE_OPTIONS": "更多選項",
   "MUTED_UNTIL_TIME": "持續靜音至 {endTime} 為止",
   "MUTE_CATEGORY": "將類別靜音",
   "MUTE_CHANNEL_GENERIC": "將頻道靜音",
@@ -60,7 +57,6 @@
   "SELECT": "選擇",
   "SEND": "傳送",
   "SKIP": "略過",
-  "SOMETHING_WENT_WRONG": "糟糕，出問題了。請稍後再試。",
   "SUBMIT": "提交",
   "TITLE_BAR_CLOSE_WINDOW": "關閉",
   "TITLE_BAR_MAXIMIZE_WINDOW": "最大化",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "解除靜音貼文",
   "UNMUTE_SERVER": "將伺服器解除靜音",
   "UNMUTE_THREAD": "將討論串解除靜音",
-  "UPLOAD": "上傳"
+  "UPLOAD": "上傳",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) 以重新排列"
 }

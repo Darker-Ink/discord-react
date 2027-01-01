@@ -16,7 +16,6 @@
   "DISMISS": "Odrzuć",
   "DONE": "Gotowe",
   "DONT_ASK_AGAIN": "Nie pytaj ponownie",
-  "DOWNLOAD": "Pobierz",
   "DOWNLOAD_FAILED": "Pobieranie nie powiodło się",
   "EDIT": "Edytuj",
   "ENABLE": "Włącz",
@@ -31,10 +30,8 @@
   "INBOX": "Skrzynka odbiorcza",
   "JOIN": "Dołącz",
   "LEARN_MORE": "Więcej informacji",
-  "LEAVE": "Opuść",
   "LOADING": "Ładowanie",
   "MORE": "Więcej",
-  "MORE_OPTIONS": "Więcej opcji",
   "MUTED_UNTIL_TIME": "Wyciszono do {endTime}",
   "MUTE_CATEGORY": "Wycisz kategorię",
   "MUTE_CHANNEL_GENERIC": "Wycisz kanał",
@@ -60,7 +57,6 @@
   "SELECT": "Wybierz",
   "SEND": "Wyślij",
   "SKIP": "Pomiń",
-  "SOMETHING_WENT_WRONG": "O nie, coś poszło nie tak. Spróbuj ponownie później.",
   "SUBMIT": "Wyślij",
   "TITLE_BAR_CLOSE_WINDOW": "Zamknij",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maksymalizuj",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Wyłącz wyciszenie posta",
   "UNMUTE_SERVER": "Wyłącz wyciszenie serwera",
   "UNMUTE_THREAD": "Wyłącz wyciszenie wątku",
-  "UPLOAD": "Prześlij"
+  "UPLOAD": "Prześlij",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) aby zmienić kolejność"
 }

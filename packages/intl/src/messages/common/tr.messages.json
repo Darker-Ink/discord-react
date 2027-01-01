@@ -16,7 +16,6 @@
   "DISMISS": "Kapat",
   "DONE": "Bitti",
   "DONT_ASK_AGAIN": "Bir daha sorma",
-  "DOWNLOAD": "İndir",
   "DOWNLOAD_FAILED": "İndirme başarısız",
   "EDIT": "Düzenle",
   "ENABLE": "Etkinleştir",
@@ -31,10 +30,8 @@
   "INBOX": "Gelen Kutusu",
   "JOIN": "Katıl",
   "LEARN_MORE": "Daha Fazla Bilgi Edin",
-  "LEAVE": "Ayrıl",
   "LOADING": "Yükleniyor",
   "MORE": "Daha fazla",
-  "MORE_OPTIONS": "Daha Fazla Seçenek",
   "MUTED_UNTIL_TIME": "Susturma bitişi: {endTime}",
   "MUTE_CATEGORY": "Kategoriyi Sustur",
   "MUTE_CHANNEL_GENERIC": "Kanalı Sustur",
@@ -60,7 +57,6 @@
   "SELECT": "Seç",
   "SEND": "Gönder",
   "SKIP": "Geç",
-  "SOMETHING_WENT_WRONG": "Tüh, bir şeyler ters gitti. Lütfen daha sonra tekrar dene.",
   "SUBMIT": "Gönder",
   "TITLE_BAR_CLOSE_WINDOW": "Kapat",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Ekranı Kapla",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "Gönderi Susturmasını Kaldır",
   "UNMUTE_SERVER": "Sunucudaki Susturmayı Kaldır",
   "UNMUTE_THREAD": "Alt Başlıktaki Susturmayı Kaldır",
-  "UPLOAD": "Yükle"
+  "UPLOAD": "Yükle",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "Yeniden düzenlemek için $[Ctrl/Cmd + D](emphasizeHook)'ye bas"
 }

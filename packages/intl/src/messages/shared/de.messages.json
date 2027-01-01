@@ -28,7 +28,6 @@
   "LOAD_IMAGE_ERROR": "Das Bild konnte nicht geladen werden.\nBitte versuche es erneut.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Mitgliederliste von {channel} (Kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ups, da ist etwas schiefgelaufen …",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "Rolle",
   "SAFETY_SETUP": "Sicherheitseinrichtung",
   "SEARCH_ROLES": "Rollen suchen",
   "TIME": "Zeit",

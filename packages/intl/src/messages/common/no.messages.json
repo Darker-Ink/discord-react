@@ -16,7 +16,6 @@
   "DISMISS": "Avvis",
   "DONE": "Ferdig",
   "DONT_ASK_AGAIN": "Ikke spør igjen",
-  "DOWNLOAD": "Last ned",
   "DOWNLOAD_FAILED": "Nedlastingen mislyktes",
   "EDIT": "Rediger",
   "ENABLE": "Aktiver",
@@ -31,10 +30,8 @@
   "INBOX": "Innboks",
   "JOIN": "Meld deg på",
   "LEARN_MORE": "Finn ut mer",
-  "LEAVE": "Forlat",
   "LOADING": "Laster inn",
   "MORE": "Mer",
-  "MORE_OPTIONS": "Flere alternativer",
   "MUTED_UNTIL_TIME": "Dempet til {endTime}",
   "MUTE_CATEGORY": "Demp kategori",
   "MUTE_CHANNEL_GENERIC": "Demp kanal",
@@ -59,7 +56,6 @@
   "SEARCH": "Søk",
   "SELECT": "Velg",
   "SKIP": "Hopp over",
-  "SOMETHING_WENT_WRONG": "Oi da, noe gikk galt. Prøv igjen senere.",
   "SUBMIT": "Send inn",
   "TITLE_BAR_CLOSE_WINDOW": "Lukk",
   "TITLE_BAR_MAXIMIZE_WINDOW": "Maksimer",
@@ -71,5 +67,6 @@
   "UNMUTE_FORUM_POST": "Opphev demping av innlegget",
   "UNMUTE_SERVER": "Opphev demping av server",
   "UNMUTE_THREAD": "Opphev demping av tråd",
-  "UPLOAD": "Last opp"
+  "UPLOAD": "Last opp",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook) for å endre rekkefølgen"
 }

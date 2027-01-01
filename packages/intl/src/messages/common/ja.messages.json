@@ -16,7 +16,6 @@
   "DISMISS": "却下する",
   "DONE": "完了",
   "DONT_ASK_AGAIN": "今後確認しない",
-  "DOWNLOAD": "ダウンロード",
   "DOWNLOAD_FAILED": "ダウンロード失敗",
   "EDIT": "編集",
   "ENABLE": "有効にする",
@@ -31,10 +30,8 @@
   "INBOX": "受信ボックス",
   "JOIN": "参加",
   "LEARN_MORE": "詳しくはこちら",
-  "LEAVE": "退出",
   "LOADING": "読み込み中",
   "MORE": "その他",
-  "MORE_OPTIONS": "他のオプション",
   "MUTED_UNTIL_TIME": "{endTime}まで通知オフ",
   "MUTE_CATEGORY": "カテゴリーを通知オフ",
   "MUTE_CHANNEL_GENERIC": "チャンネルを通知オフ",
@@ -60,7 +57,6 @@
   "SELECT": "選択：",
   "SEND": "送信",
   "SKIP": "スキップ",
-  "SOMETHING_WENT_WRONG": "おっと、エラーが発生したようです。しばらく待ってから再度お試しください。",
   "SUBMIT": "送信",
   "TITLE_BAR_CLOSE_WINDOW": "閉じる",
   "TITLE_BAR_MAXIMIZE_WINDOW": "最大化",
@@ -72,5 +68,6 @@
   "UNMUTE_FORUM_POST": "投稿をミュート解除",
   "UNMUTE_SERVER": "サーバーを通知オン",
   "UNMUTE_THREAD": "スレッドを通知オン",
-  "UPLOAD": "アップロード"
+  "UPLOAD": "アップロード",
+  "WIDGETS_DRAG_CLICK_TOOLTIP_KEYBOARD_MOVE": "$[Ctrl/Cmd + D](emphasizeHook)で並べ替え"
 }

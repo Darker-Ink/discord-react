@@ -3,7 +3,6 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './message-modals' };
 
 export default defineMessages({
-  A11Y_FORWARD_SEND_BUTTON: 'Send to {names}',
   APP_LAUNCHER_UNKNOWN_COMMAND_ERROR_MODAL_BODY: 'We were unable to run the command. Please try again later.',
   APP_LAUNCHER_UNKNOWN_COMMAND_ERROR_MODAL_TITLE: 'Something went wrong...',
   ARE_YOU_SURE_PROMPT: 'Are you sure?',
@@ -65,12 +64,10 @@ export default defineMessages({
   FOR_LATER_TOO_MANY_REMINDERS_BODY:
     "You've reached the limit for reminders ({max, number} total). To add more, please delete a few reminders.",
   FOR_LATER_TOO_MANY_TITLE: 'Oops! Limit reached.',
-  GO_BACK: 'Go Back',
   IMAGE_INPUT_ERROR_MODAL_TITLE: 'Failed to upload files',
   INACCESSIBLE_CHANNEL_LINK_SUBTITLE: "This link is to a server or channel you don't have access to.",
   INACCESSIBLE_CHANNEL_LINK_TITLE: "You don't have access to this link.",
   INACCESSIBLE_USER_LINK_SUBTITLE: "This link is to a user you don't have access to.",
-  ITEM_SELECTED_FROM_LIST_A11Y_LABEL: '{text}, selected',
   JUMP_REJECTED_SPAM_BODY: "You cannot jump to {name}\\'s message.",
   JUMP_REJECTED_SPAM_MODERATOR_BODY: '{name} is likely a spammer. Are you sure you want to jump to their message?',
   JUMP_REJECTED_SPAM_TITLE: 'This person is likely a spammer',
@@ -82,19 +79,6 @@ export default defineMessages({
   MASKED_LINK_ALERT_V2_TRUST_WEBSITE: 'Trust **{domain}** links from now on',
   MASKED_LINK_ALERT_V2_WARNING_PROTOCOL: 'This link is trying to open **an application on your device**',
   MASKED_LINK_ALERT_V2_WARNING_WEBSITE: 'This link is taking you to the following website',
-  MESSAGES_FORWARD_MAX_DESTINATION_COUNT: 'Maximum {count, number} places at once.',
-  MESSAGES_SEND_SEPARATELY: 'Send ({count, number})',
-  MESSAGE_ACTION_FORWARD_TO: 'Forward To',
-  MESSAGE_CHANNEL_ATTACHMENTS_DISABLED: 'Attachments are disabled in this channel.',
-  MESSAGE_CHANNEL_EMBEDS_DISABLED: 'Embeds are disabled in this channel.',
-  MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED: 'Voice messages are disabled in this channel.',
-  MESSAGE_FORWARDING_NSFW_NOT_ALLOWED: 'Messages cannot be forwarded from age-restricted to unrestricted channels.',
-  MESSAGE_FORWARD_FAILED: 'Forward Failed',
-  MESSAGE_FORWARD_FAILED_BODY:
-    'The message could not be forwarded to the following {count, plural, one {location} other {locations}}:',
-  MESSAGE_FORWARD_SLOWMODE_WARNING:
-    'The message you added will not be sent to slowmode {count, plural, one {channel} other {channels}}: {channelNames}.',
-  MESSAGE_FORWARD_SUBTITLE: 'Select where you want to share this message.',
   MESSAGE_FORWARD_SUCCESS: 'Message forwarded!',
   MESSAGE_RATE_LIMITED_BODY: "You're sending messages too quickly!",
   MESSAGE_RATE_LIMITED_BUTTON: 'Enter the chill zone',
@@ -107,11 +91,6 @@ export default defineMessages({
   MESSAGE_REQUESTS_SPAM_HAM_TOGGLE: 'Help improve our spam filter by forwarding this message to Discord',
   MODIFY_FOLLOWED_NEWS_HEADER: 'Are you sure?',
   NEVER_MIND: 'Never mind',
-  NUM_ATTACHMENTS: '{count, plural, one {# file} other {# files}}',
-  NUM_IMAGES: '{count, plural, one {# image} other {# images}}',
-  NUM_IMAGES_VIDEOS:
-    '{image_count, plural, one {# image} other {# images}}, {video_count, plural, one {# video} other {# videos}}',
-  NUM_VIDEOS: '{count, plural, one {# video} other {# videos}}',
   OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_ADULT_V3:
     'We automatically detect and filter some media that may be sensitive. You can manage this filter in your Messaging Permissions > Content Filters settings or learn more about this [here](handleOnHelpCenterHook).',
   OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V2:
@@ -281,9 +260,6 @@ export default defineMessages({
   UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI: 'Too many animated emoji',
   UPLOAD_ERROR_TOO_MANY_EMOJI: 'Too many emoji',
   UPLOAD_ERROR_WRONG_TYPE: 'Wrong file type',
-  USER_SUMMARY_ONE: '{first}',
-  USER_SUMMARY_THREE: '{first}, {second}, {third}',
-  USER_SUMMARY_THREE_AND_OTHERS: '{first}, {second}, {third}, and {count, plural, one {# other} other {# others}}',
   WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY: 'Are you sure you want to cancel the upload?',
   WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE: 'Cancel Upload',
   WUMPUS: 'Wumpus',

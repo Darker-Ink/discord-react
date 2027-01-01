@@ -31,7 +31,6 @@
   "LOAD_IMAGE_ERROR": "加载图片失败。\n请重试一遍。",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel}（频道）的成员名单",
   "PREMIUM_ALERT_ERROR_TITLE": "哎呀，哪里出错了...",
-  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE": "身份组",
   "SAFETY_SETUP": "安全设置",
   "SEARCH_ROLES": "搜索身份组",
   "TIME": "时间",
