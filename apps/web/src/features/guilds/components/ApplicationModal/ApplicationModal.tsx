@@ -13,6 +13,7 @@ import {
   type APIGuildProfile,
   type ModalRenderProps,
 } from 'discord-mana';
+import { useGuildGlow } from '@/features/guilds/hooks/useGuildGlow';
 import { confirmLosingProgress } from '@/features/guilds/lib/applicationConfirms';
 import {
   hasQuestions,
@@ -57,6 +58,7 @@ export const ApplicationModal = ({
   const [fields, setFields] = useState(form.form_fields);
 
   const headerId = useId();
+  const background = useGuildGlow(guild);
 
   const { submit, isPending, error } = useSubmit(async () => {
     try {
@@ -94,12 +96,7 @@ export const ApplicationModal = ({
 
       <AdvancedScrollerThin className={styles.columns}>
         <aside className={styles.sidebar}>
-          {guild.brand_color_primary && (
-            <div
-              className={styles.glow}
-              style={{ background: `linear-gradient(-45deg, var(--border-subtle), ${guild.brand_color_primary})` }}
-            />
-          )}
+          <div className={styles.glow} style={{ background }} />
 
           <GuildProfile
             className={styles.profile}
