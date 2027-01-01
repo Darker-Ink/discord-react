@@ -3,12 +3,16 @@ import type { FormEvent, ReactNode } from 'react';
 interface ModalFormProps {
   canSubmit?: boolean;
   onSubmit: () => unknown;
+
+  /** Leaves the browser's own checks and messages out, for forms that check their fields themselves. */
+  noValidate?: boolean;
+
   className?: string;
   children: ReactNode;
 }
 
 /** A form that Enter submits, and that's safe inside or around another modal. */
-export const ModalForm = ({ canSubmit = true, onSubmit, className, children }: ModalFormProps) => {
+export const ModalForm = ({ canSubmit = true, onSubmit, noValidate, className, children }: ModalFormProps) => {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
 
@@ -21,7 +25,7 @@ export const ModalForm = ({ canSubmit = true, onSubmit, className, children }: M
   };
 
   return (
-    <form className={className} onSubmit={handleSubmit}>
+    <form className={className} noValidate={noValidate} onSubmit={handleSubmit}>
       {children}
     </form>
   );

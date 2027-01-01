@@ -1,23 +1,23 @@
 import { ChannelType, type APIRole } from 'discord-api-types/v10';
 import type { APIMessage, APIResolvedUser } from 'discord-mana';
 
-const createUser = (id: string, username: string, name: string, picture: number) =>
+/** The default avatar follows from the id. */
+const createUser = (id: string, username: string, name: string) =>
   ({
     id,
     username,
     global_name: name,
     discriminator: '0',
     avatar: null,
-    avatar_url: `https://cdn.discordapp.com/embed/avatars/${picture}.png`,
   }) satisfies APIResolvedUser;
 
 export const sampleUsers = {
-  me: createUser('100', 'darkerink', 'DarkerInk', 0),
-  nelly: createUser('101', 'nelly', 'Nelly', 5),
-  phibi: createUser('102', 'phibi.exe', 'Phibi', 2),
-  cap: createUser('103', 'cap_', 'Cap', 3),
-  graggle: createUser('104', 'graggle', 'Graggle', 1),
-  locke: createUser('105', 'locke', 'Locke', 4),
+  me: createUser('1174109841015177216', 'darkerink', 'DarkerInk'),
+  nelly: createUser('1210348628074299392', 'nelly', 'Nelly'),
+  phibi: createUser('1246587415150198784', 'phibi.exe', 'Phibi'),
+  cap: createUser('1282826202242875392', 'cap_', 'Cap'),
+  graggle: createUser('1319064989322969088', 'graggle', 'Graggle'),
+  locke: createUser('1355303776398868480', 'locke', 'Locke'),
 };
 
 export const sampleGuild = {

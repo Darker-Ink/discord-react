@@ -1,4 +1,5 @@
-import { useLayoutEffect } from 'react';
+import { useEffectEvent, useLayoutEffect } from 'react';
+import type { SampleAnswer } from '@/features/modal-gallery/lib/samples';
 import { client } from '@/shared/lib/client';
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'] as const;
@@ -13,20 +14,29 @@ const IGNORED_EVENTS = [
   'JOIN_REQUEST_CHANGE',
 ] as const;
 
-const logRequest = async (...request: unknown[]) => {
-  console.info('Not sent:', ...request);
+/**
+ * Keeps the modals from doing anything to a real account while the gallery is open. `?requests=sent` turns it off, for
+ * when something else answers them.
+ */
+export const useFakeRequests = (answers: SampleAnswer[]) => {
+  const answer = useEffectEvent(async (method: string, path: string, body: unknown) => {
+    console.info('Not sent:', method, path, body);
 
-  return undefined as never;
-};
+    const [, , getAnswer] = answers.find((sample) => sample[0] === method && sample[1].test(path)) ?? [];
 
-/** Keeps the modals from doing anything to a real account while the gallery is open. */
-export const useFakeRequests = () => {
+    return getAnswer?.() as never;
+  });
+
   useLayoutEffect(() => {
+    if (new URLSearchParams(window.location.search).get('requests') === 'sent') {
+      return;
+    }
+
     const { rest } = client;
     const original = { ...rest };
 
     for (const method of METHODS) {
-      rest[method] = (path, options) => logRequest(method.toUpperCase(), path, options?.body);
+      rest[method] = (path, options) => answer(method.toUpperCase(), path, options?.body);
     }
 
     const allowEvents = IGNORED_EVENTS.map((name) => client.intercept(name, () => null));

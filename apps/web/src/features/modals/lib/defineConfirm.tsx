@@ -8,6 +8,9 @@ export type ConfirmationSetting = keyof typeof confirmations.settings;
 export interface ConfirmContent extends Omit<ConfirmModalProps, keyof ModalRenderProps | 'checkboxProps'> {
   /** Adds "Don't ask again", which turns this setting off. */
   setting?: ConfirmationSetting;
+
+  /** What it says instead of "Don't ask again". */
+  settingLabel?: string;
 }
 
 /**

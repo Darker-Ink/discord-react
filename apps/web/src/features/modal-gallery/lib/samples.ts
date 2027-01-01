@@ -1,5 +1,11 @@
+/** What a made up Discord says to a request. */
+export type SampleAnswer = [method: string, path: RegExp, answer: () => unknown];
+
 export interface ModalSamples {
   title: string;
+
+  /** For requests whose answer is shown. The others aren't answered with anything. */
+  answers?: SampleAnswer[];
 
   /** Opens each modal with made up data. */
   modals: Record<string, () => unknown>;

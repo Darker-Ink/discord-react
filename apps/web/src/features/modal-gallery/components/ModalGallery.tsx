@@ -1,9 +1,10 @@
 import { getText } from '@discord-react/intl';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { appearance } from '@discord-react/settings';
 import { Button, Heading, ScrollerAuto, Select, Text } from 'discord-mana';
 import { useFakeRequests } from '@/features/modal-gallery/hooks/useFakeRequests';
 import { useSampleGroups } from '@/features/modal-gallery/hooks/useSampleGroups';
+import { fillStores } from '@/features/modal-gallery/lib/fillStores';
 import styles from './ModalGallery.module.css';
 
 const { options: themes } = appearance.settings.theme;
@@ -24,8 +25,9 @@ export const ModalGallery = () => {
   const groups = useSampleGroups();
   const total = groups.reduce((count, { modals }) => count + Object.keys(modals).length, 0);
 
-  useFakeRequests();
+  useFakeRequests(groups.flatMap(({ answers = [] }) => answers));
   useEffect(applyThemeFromUrl, []);
+  useLayoutEffect(fillStores, []);
 
   return (
     <ScrollerAuto className={styles.screen}>

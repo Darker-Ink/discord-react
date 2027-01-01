@@ -15,6 +15,15 @@ export interface JoinRequestPayload {
   status: JoinRequestStatus;
 }
 
+/** How many members a prune would kick, or has kicked so far. */
+export interface PruneProgress {
+  is_preview: boolean;
+  is_finished: boolean;
+  days: number;
+  include_roles: string[];
+  prune_count: number | string;
+}
+
 export interface GuildEvents {
   GUILD_CREATE: GuildBundle;
 
@@ -26,6 +35,8 @@ export interface GuildEvents {
    * it the user isn't in the server anymore.
    */
   GUILD_DELETE: RestrictedGuild & { unavailable?: boolean; geo_restricted?: boolean };
+
+  GUILD_PRUNE_UPDATE: { guild_id: string; prune: PruneProgress };
 
   /** About requests of the user, and of others where the user can answer them. */
   GUILD_JOIN_REQUEST_CREATE: JoinRequestPayload;

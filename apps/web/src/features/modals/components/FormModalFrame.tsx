@@ -3,11 +3,13 @@ import {
   InlineNotice,
   Modal,
   Stack,
+  Text,
   type GraphicProps,
   type ModalAction,
   type ModalProps,
 } from 'discord-mana';
 import type { FormSubmit } from '@/features/modals/hooks/useFormSubmit';
+import styles from './FormModalFrame.module.css';
 import { ModalForm } from './ModalForm';
 
 export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notice'> {
@@ -19,6 +21,18 @@ export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notic
   submitText: string;
   submitVariant?: ModalAction['variant'];
   canSubmit?: boolean;
+
+  /** For forms where nothing else has to be filled in first. */
+  focusesSubmit?: boolean;
+
+  /** Turns the button off while it's busy, instead of showing that it's loading. */
+  disablesWhilePending?: boolean;
+
+  /** For when it can't be stopped anymore. */
+  disablesCancelWhilePending?: boolean;
+
+  /** Shows what went wrong as small text under the form, instead of in a notice above the buttons. */
+  showsErrorAsText?: boolean;
 
   /** Null leaves the button out. */
   cancelText?: string | null;
@@ -34,13 +48,25 @@ export const FormModalFrame = ({
   submitText,
   submitVariant = 'primary',
   canSubmit = true,
+  focusesSubmit = false,
+  disablesWhilePending = false,
+  disablesCancelWhilePending = false,
+  showsErrorAsText = false,
   cancelText = 'Cancel',
   onCancel,
   children,
   ...props
 }: FormModalFrameProps) => {
   const cancelAction: ModalAction[] = cancelText
-    ? [{ text: cancelText, variant: 'secondary', type: 'button', onClick: onCancel ?? props.onClose }]
+    ? [
+        {
+          text: cancelText,
+          variant: 'secondary',
+          type: 'button',
+          disabled: disablesCancelWhilePending && isPending,
+          onClick: onCancel ?? props.onClose,
+        },
+      ]
     : [];
 
   const actions: ModalAction[] = [
@@ -49,11 +75,11 @@ export const FormModalFrame = ({
       text: submitText,
       variant: submitVariant,
       type: 'submit',
-      disabled: !canSubmit,
-      loading: isPending,
+      disabled: !canSubmit || (disablesWhilePending && isPending),
+      loading: isPending && !disablesWhilePending,
 
       // Would take it from the input that has it.
-      autoFocus: false,
+      autoFocus: focusesSubmit,
     },
   ];
 
@@ -74,10 +100,16 @@ export const FormModalFrame = ({
     <ModalForm canSubmit={canSubmit} onSubmit={submit}>
       <Modal
         {...props}
-        notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
+        notice={error && !showsErrorAsText ? { message: error, type: 'critical', role: 'alert' } : undefined}
         actions={actions}
       >
         {children}
+
+        {error && showsErrorAsText && (
+          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical">
+            {error}
+          </Text>
+        )}
       </Modal>
     </ModalForm>
   );
