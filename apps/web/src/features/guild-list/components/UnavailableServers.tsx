@@ -3,9 +3,11 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { ListItem } from './ListItem';
 import styles from './UnavailableServers.module.css';
 
-/** Servers that are down can't be opened, so they aren't in the list. */
+/** Servers that were down from the start aren't in the list, because nothing is known of them. */
 export const UnavailableServers = () => {
-  const count = useClientStore('guilds', ({ unavailableIds }) => unavailableIds.length);
+  const count = useClientStore('guilds', ({ guilds, unavailableIds }) => {
+    return unavailableIds.filter((id) => !guilds[id]).length;
+  });
 
   if (count === 0) {
     return null;

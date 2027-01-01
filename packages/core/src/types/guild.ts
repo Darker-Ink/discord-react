@@ -9,11 +9,29 @@ import type {
 } from 'discord-api-types/v10';
 import type { DisplayNameStyles } from './user';
 
+/** What servers bought with boosts one by one, in place of what comes with a level. */
+export interface PremiumFeatures {
+  features: string[];
+  additional_emoji_slots: number;
+  additional_sticker_slots: number;
+  additional_sound_slots: number;
+}
+
 /** What the gateway calls `properties`. */
-export type GuildProperties = Omit<APIGuild, 'roles' | 'emojis' | 'stickers'>;
+export interface GuildProperties extends Omit<APIGuild, 'roles' | 'emojis' | 'stickers'> {
+  /** The picture over the server's home page. */
+  home_header?: string | null;
+
+  premium_features?: PremiumFeatures | null;
+
+  /** People need this role to write. */
+  verification_role_id?: string | null;
+}
 
 export interface Guild extends GuildProperties {
-  joined_at: string;
+  /** Null while the user only looks around in it. */
+  joined_at: string | null;
+
   member_count: number;
   roles: Record<string, APIRole>;
   emojis: APIEmoji[];
@@ -39,16 +57,4 @@ export interface ActivityInstance {
   launch_id: string;
   location: { id: string; kind: string; channel_id?: string; guild_id?: string | null };
   participants?: { user_id: string; session_id: string; nonce?: string }[];
-}
-
-/** The user's own request to join a server that asks for one. */
-export interface GuildJoinRequest {
-  guild_id: string;
-  user_id: string;
-  application_status: string;
-  created_at?: string | null;
-  last_seen?: string | null;
-  rejection_reason?: string | null;
-  join_request_id?: string;
-  id?: string;
 }

@@ -1,3 +1,4 @@
+import type { RestrictedGuild } from '@core/events';
 import type {
   ActivityInstance,
   Channel,
@@ -13,7 +14,7 @@ import type {
 } from '@core/types';
 import { decodeSettings, type UserSettings } from '@core/userSettings';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
-import { toGuildBundle, type GuildBundle } from './guild';
+import { isUnavailable, toGuildBundle, type GuildBundle } from './guild';
 import type { RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 
 export interface ReadyPayload {
@@ -23,7 +24,13 @@ export interface ReadyPayload {
   users: User[];
 
   guilds: GuildBundle[];
+
+  /** Servers that are down. */
   unavailableGuildIds: string[];
+
+  /** Servers that aren't allowed where the user is. */
+  restrictedGuilds: RestrictedGuild[];
+
   privateChannels: Channel[];
   readStates: GatewayReadState[];
   guildSettings: GuildSettings[];
@@ -75,14 +82,22 @@ export interface ReadySupplementalPayload {
 
 export const normalizeReady = (raw: RawReady): ReadyPayload => {
   const guilds = raw.guilds.flatMap((guild, index) => {
-    return guild.unavailable ? [] : [toGuildBundle(guild, raw.merged_members?.[index])];
+    return isUnavailable(guild) ? [] : [toGuildBundle(guild, raw.merged_members?.[index])];
   });
 
   return {
     user: raw.user,
     users: [raw.user, ...(raw.users ?? []), ...getUsers(raw.private_channels), ...guilds.flatMap(({ users }) => users)],
     guilds,
-    unavailableGuildIds: raw.guilds.filter(({ unavailable }) => unavailable).map(({ id }) => id),
+
+    unavailableGuildIds: raw.guilds
+      .filter((guild) => isUnavailable(guild) && !guild.geo_restricted)
+      .map(({ id }) => id),
+
+    restrictedGuilds: raw.guilds
+      .filter((guild) => guild.geo_restricted)
+      .map(({ id, name, icon }) => ({ id, name, icon })),
+
     privateChannels: raw.private_channels.map((channel) => toChannel(channel)),
     readStates: raw.read_state?.entries ?? [],
     guildSettings: raw.user_guild_settings?.entries ?? [],

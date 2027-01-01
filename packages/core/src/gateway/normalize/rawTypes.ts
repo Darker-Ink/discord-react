@@ -40,13 +40,29 @@ export type RawVoiceState = Partial<Omit<VoiceState, 'user_id' | 'channel_id'>> 
 export interface RawGuild {
   id: string;
   unavailable?: boolean;
-  joined_at: string;
+
+  /** It isn't allowed where the user is, and never becomes available. */
+  geo_restricted?: boolean;
+
+  /** These two are only here in restricted servers. */
+  name?: string;
+
+  icon?: string | null;
+
+  /** With `partial`, only what changed since the version that the client has. We ask for no versions, so it's `full`. */
+  data_mode?: 'full' | 'partial' | 'unavailable';
+
+  partial_updates?: Partial<Pick<RawGuild, 'channels' | 'roles' | 'emojis' | 'stickers'>>;
+  joined_at?: string | null;
   member_count: number;
-  properties: GuildProperties;
-  roles: APIRole[];
-  emojis: APIEmoji[];
-  stickers: APISticker[];
-  channels: RawChannel[];
+
+  /** Only missing in partial servers. */
+  properties?: GuildProperties;
+
+  roles?: APIRole[];
+  emojis?: APIEmoji[];
+  stickers?: APISticker[];
+  channels?: RawChannel[];
   threads?: RawChannel[];
   members?: RawMember[];
   presences?: RawPresence[];

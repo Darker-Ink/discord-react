@@ -1,4 +1,4 @@
-import { Opcode, SECOND } from '@core/constants';
+import { Opcode, Routes, SECOND } from '@core/constants';
 import { isEqual } from '@core/lib';
 import type { OwnVoice } from '@core/stores';
 import type { ActionContext } from './context';
@@ -86,7 +86,7 @@ export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: Action
   let effectTimes: number[] = [];
 
   const updateMember = (guildId: string, userId: string, body: object) => {
-    return rest.patch(`/guilds/${guildId}/members/${userId}`, { body });
+    return rest.patch(Routes.members.root(guildId, userId), { body });
   };
 
   return {
@@ -120,7 +120,7 @@ export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: Action
 
     /** Null or an empty text removes it. */
     setChannelStatus: (channelId: string, status: string | null) => {
-      return rest.put(`/channels/${channelId}/voice-status`, { body: { status } });
+      return rest.put(Routes.channels.voiceStatus(channelId), { body: { status } });
     },
 
     setServerMuted: (guildId: string, userId: string, mute: boolean) => updateMember(guildId, userId, { mute }),
@@ -144,7 +144,7 @@ export const createVoiceActions = ({ rest, gateway, dispatcher, stores }: Action
 
       effectTimes.push(now);
 
-      await rest.post(`/channels/${channelId}/voice-channel-effects`, {
+      await rest.post(Routes.channels.voiceEffects(channelId), {
         body: {
           emoji_id: effect.emojiId ?? null,
           emoji_name: effect.emojiName,

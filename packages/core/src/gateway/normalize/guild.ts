@@ -31,21 +31,28 @@ export interface GuildBundle {
   hasAllThreads: boolean;
 }
 
+/** A server with nothing but its id, or one that we'd need an older version of. */
+export const isUnavailable = (raw: RawGuild): raw is RawGuild & { properties: undefined } => {
+  return raw.unavailable === true || !raw.properties;
+};
+
 export const toGuildBundle = (raw: RawGuild, mergedMembers: RawMember[] = []): GuildBundle => {
   const members = [...(raw.members ?? []), ...mergedMembers];
+  const { partial_updates: updates } = raw;
+  const channels = raw.channels ?? updates?.channels ?? [];
 
   return {
     guild: {
-      ...raw.properties,
-      joined_at: raw.joined_at,
+      ...raw.properties!,
+      joined_at: raw.joined_at ?? null,
       member_count: raw.member_count,
-      premium_subscription_count: raw.premium_subscription_count ?? raw.properties.premium_subscription_count,
-      roles: keyById(raw.roles),
-      emojis: raw.emojis,
-      stickers: raw.stickers,
+      premium_subscription_count: raw.premium_subscription_count ?? raw.properties?.premium_subscription_count,
+      roles: keyById(raw.roles ?? updates?.roles ?? []),
+      emojis: raw.emojis ?? updates?.emojis ?? [],
+      stickers: raw.stickers ?? updates?.stickers ?? [],
     },
 
-    channels: [...raw.channels, ...(raw.threads ?? [])].map((channel) => toChannel(channel, raw.id)),
+    channels: [...channels, ...(raw.threads ?? [])].map((channel) => toChannel(channel, raw.id)),
     members: members.map(toMember),
     presences: (raw.presences ?? []).map((presence) => ({ ...toPresence(presence), guild_id: raw.id })),
     users: getUsers(members),

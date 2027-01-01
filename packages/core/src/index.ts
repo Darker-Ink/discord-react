@@ -7,6 +7,8 @@ export * from './endpoints';
 export * from './events';
 export * from './gateway';
 export * from './guildList';
+export * from './guilds';
+export * from './invites';
 export * from './lib';
 export * from './memberLists';
 export * from './permissions';

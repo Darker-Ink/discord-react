@@ -6,6 +6,14 @@ import { createFriendSuggestionsStore } from './friendSuggestions';
 import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
 import { createGuildsStore } from './guilds';
+import { createGuildProfilesStore } from './guildProfiles';
+import { createGuildTemplatesStore } from './guildTemplates';
+import { createInvitesStore } from './invites';
+import { createJoinRequestsStore } from './joinRequests';
+import { createMemberVerificationStore } from './memberVerification';
+import { createOnboardingStore } from './onboarding';
+import { createServerListsStore } from './serverLists';
+import { createWelcomeScreensStore } from './welcomeScreens';
 import { createGuildSettingsStore } from './guildSettings';
 import { createGuildUnreadsStore } from './guildUnreads';
 import { createIdleStore } from './idle';
@@ -68,6 +76,14 @@ export const createStores = (dispatcher: AppDispatcher) => {
     voiceEffects: createVoiceEffectsStore(dispatcher),
     ownVoice: createOwnVoiceStore(dispatcher),
     stageInstances: createStageInstancesStore(dispatcher),
+    guildProfiles: createGuildProfilesStore(dispatcher),
+    welcomeScreens: createWelcomeScreensStore(dispatcher),
+    memberVerification: createMemberVerificationStore(dispatcher),
+    joinRequests: createJoinRequestsStore(dispatcher),
+    onboarding: createOnboardingStore(dispatcher),
+    invites: createInvitesStore(dispatcher),
+    guildTemplates: createGuildTemplatesStore(dispatcher),
+    serverLists: createServerListsStore(dispatcher),
     scheduledEvents: createScheduledEventsStore(dispatcher),
   };
 

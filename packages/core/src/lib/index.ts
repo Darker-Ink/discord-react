@@ -2,6 +2,7 @@ export * from './base64';
 export * from './channelTypes';
 export * from './chunk';
 export * from './editable';
+export * from './loadable';
 export * from './names';
 export * from './limitCalls';
 export * from './nitro';

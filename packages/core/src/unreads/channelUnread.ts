@@ -15,7 +15,7 @@ export type GuildUnreadState = Omit<ChannelUnreadState, 'isMuted'>;
 
 /** Channels that were never opened count as read up to when the user joined the server. */
 export const getLastReadId = (readState: ReadState | undefined, guild: Guild) => {
-  return readState?.lastMessageId ?? createSnowflake(Date.parse(guild.joined_at));
+  return readState?.lastMessageId ?? createSnowflake(guild.joined_at ? Date.parse(guild.joined_at) : undefined);
 };
 
 /** Whether there are messages after the last read one. Mutes don't matter here. */

@@ -6,6 +6,12 @@ import { createGuildListActions } from './guildList';
 import { createDraftActions } from './drafts';
 import { createGuildActions } from './guilds';
 import { createIdleActions } from './idle';
+import { createGuildTemplateActions } from './guildTemplates';
+import { createIncidentActions } from './incidents';
+import { createInviteActions } from './invites';
+import { createJoiningActions } from './joining';
+import { createOnboardingActions } from './onboarding';
+import { createServerListActions } from './serverLists';
 import { createInteractionActions } from './interactions';
 import { createMemberActions } from './members';
 import { createMessageActions } from './messages';
@@ -26,6 +32,10 @@ export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from '
 export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
+export type { Load } from './createLoader';
+export type { TemplateDetails } from './guildTemplates';
+export type { IncidentActions } from './incidents';
+export type { InviteOptions } from './invites';
 export type { ComponentInteraction } from './interactions';
 export type { NewCustomStatus, SettableStatus } from './settings';
 export type { StageOptions } from './stages';
@@ -54,6 +64,12 @@ export const createActions = (context: ActionContext) => {
     guildList: createGuildListActions(context, settings),
     idle: createIdleActions(context),
     interactions: createInteractionActions(context),
+    guildTemplates: createGuildTemplateActions(context),
+    incidents: createIncidentActions(context),
+    invites: createInviteActions(context),
+    joining: createJoiningActions(context),
+    onboarding: createOnboardingActions(context),
+    serverLists: createServerListActions(context),
     relationships: createRelationshipActions(context),
     settings,
     stages: createStageActions(context),

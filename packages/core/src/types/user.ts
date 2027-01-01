@@ -8,6 +8,9 @@ export interface DisplayNameStyles {
 }
 
 export interface User extends APIUser {
+  /** Only of the own user. */
+  phone?: string | null;
+
   display_name_styles?: DisplayNameStyles | null;
 }
 

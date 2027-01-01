@@ -6,6 +6,7 @@ import type { RelationshipClientEvents } from './client/relationships';
 import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
+import type { GuildEntryEvents } from './guildEntry';
 
 /** `invalid-token` is when Discord ended the session, like after a password change. */
 export type LogoutReason = 'user' | 'invalid-token';
@@ -13,6 +14,8 @@ export type LogoutReason = 'user' | 'invalid-token';
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
 export interface ClientEvents
   extends MemberClientEvents, MessageClientEvents, RelationshipClientEvents, SettingsClientEvents {
+export interface ClientEvents extends MemberClientEvents, MessageClientEvents, SettingsClientEvents {
+export interface ClientEvents extends SettingsClientEvents, GuildEntryEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
 
@@ -35,6 +38,9 @@ export interface ClientEvents
 
   /** The user isn't in the thread anymore. */
   THREAD_LEAVE: { channelId: string };
+
+  /** A server went down. What's known of it stays. */
+  GUILD_UNAVAILABLE: { guildId: string };
 
   /** The voice channel or call that this device should be in. Null leaves. */
   VOICE_CHANNEL_SELECT: { guildId: string | null; channelId: string | null };

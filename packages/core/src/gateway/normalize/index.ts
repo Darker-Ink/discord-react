@@ -1,5 +1,5 @@
 import type { AppDispatcher, AppEvents } from '@core/events';
-import { toGuildBundle } from './guild';
+import { isUnavailable, toGuildBundle } from './guild';
 import type { RawGuild, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 import { normalizeReady, normalizeReadySupplemental } from './ready';
 
@@ -7,6 +7,15 @@ export { toChannel, toMember, toPresence, toVoiceState } from './entities';
 export type { GuildBundle } from './guild';
 export type { RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
 export type { ReadyPayload, ReadySupplementalPayload } from './ready';
+
+/** They're also sent for servers that are down. */
+const addGuild = (dispatcher: AppDispatcher, guild: RawGuild) => {
+  if (isUnavailable(guild)) {
+    dispatcher.dispatch('GUILD_UNAVAILABLE', { guildId: guild.id });
+  } else {
+    dispatcher.dispatch('GUILD_CREATE', toGuildBundle(guild));
+  }
+};
 
 /** Dispatches a gateway event in the shape the stores use. Most are used as they come. */
 export const normalizeEvent = (dispatcher: AppDispatcher, name: string, data: unknown) => {
@@ -21,11 +30,14 @@ export const normalizeEvent = (dispatcher: AppDispatcher, name: string, data: un
 
       break;
 
+    // The server that was open last, when it's asked for. It comes before `READY`.
+    case 'INITIAL_GUILD':
+      addGuild(dispatcher, data as RawGuild);
+
+      break;
+
     case 'GUILD_CREATE':
-      // Sent for servers that are down too.
-      if (!(data as RawGuild).unavailable) {
-        dispatcher.dispatch('GUILD_CREATE', toGuildBundle(data as RawGuild));
-      }
+      addGuild(dispatcher, data as RawGuild);
 
       break;
 

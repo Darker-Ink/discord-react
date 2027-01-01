@@ -1,4 +1,4 @@
-import { ME, StagePrivacyLevel } from '@core/constants';
+import { ME, Routes, StagePrivacyLevel } from '@core/constants';
 import type { StageInstance } from '@core/types';
 import type { ActionContext } from './context';
 
@@ -16,13 +16,13 @@ export interface StageOptions {
 export const createStageActions = ({ rest }: ActionContext) => {
   /** `userId` can be `ME`. */
   const updateVoiceState = (guildId: string, userId: string, body: object) => {
-    return rest.patch(`/guilds/${guildId}/voice-states/${userId}`, { body });
+    return rest.patch(Routes.guilds.voiceState(guildId, userId), { body });
   };
 
   return {
     /** Makes a stage live. */
     start: (channelId: string, { topic, privacyLevel, notifyEveryone, eventId }: StageOptions) => {
-      return rest.post<StageInstance>('/stage-instances', {
+      return rest.post<StageInstance>(Routes.stages.all, {
         body: {
           channel_id: channelId,
           topic,
@@ -34,12 +34,12 @@ export const createStageActions = ({ rest }: ActionContext) => {
     },
 
     update: (channelId: string, topic: string, privacyLevel: StagePrivacyLevel = StagePrivacyLevel.GuildOnly) => {
-      return rest.patch<StageInstance>(`/stage-instances/${channelId}`, {
+      return rest.patch<StageInstance>(Routes.stages.root(channelId), {
         body: { topic, privacy_level: privacyLevel },
       });
     },
 
-    end: (channelId: string) => rest.delete(`/stage-instances/${channelId}`),
+    end: (channelId: string) => rest.delete(Routes.stages.root(channelId)),
 
     setHandRaised: (guildId: string, channelId: string, isRaised: boolean) => {
       return updateVoiceState(guildId, ME, {

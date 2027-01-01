@@ -45,9 +45,7 @@ export const LONGEST_TIMEOUT = 2 ** 31 - 1;
 
 // Sizes, in bytes
 
-export const MEGABYTE = 1024 * 1024;
-
-// Addresses
+export // Addresses
 
 /** The API and gateway version the web client uses. */
 export const API_VERSION = 9;
@@ -444,6 +442,10 @@ export const Routes = {
     onboardingResponses: (guildId: string) => route`/guilds/${guildId}/onboarding-responses`,
     newMemberActions: (guildId: string) => route`/guilds/${guildId}/new-member-actions`,
 
+    completeNewMemberAction: (guildId: string, channelId: string) => {
+      return route`/guilds/${guildId}/new-member-action/${channelId}`;
+    },
+
     newMemberAction: (guildId: string, channelId: string) => {
       return route`/guilds/${guildId}/new-member-actions/${channelId}`;
     },
@@ -692,6 +694,7 @@ export const ErrorCode = {
   TooManyBlockedUsers: 30059,
   TooManyFriendRequests: 30078,
   Unauthorized: 40001,
+  UserBanned: 40007,
   VerificationRequired: 40002,
   OpeningDirectMessagesTooFast: 40003,
   SendMessagesTemporarilyDisabled: 40004,
@@ -796,6 +799,75 @@ export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([
   MessageType.ThreadStarterMessage,
   MessageType.ContextMenuCommand,
 ]);
+
+// Servers
+
+/** Features that only matter to clients, so Discord doesn't document them. The others are in `GuildFeature`. */
+export const ClientGuildFeature = {
+  GuildOnboarding: 'GUILD_ONBOARDING',
+
+  /** It may be off by now. */
+  GuildOnboardingEverEnabled: 'GUILD_ONBOARDING_EVER_ENABLED',
+
+  /** Shows the "Server Guide". */
+  GuildServerGuide: 'GUILD_SERVER_GUIDE',
+
+  MoreEmoji: 'MORE_EMOJI',
+  NonCommunityRaidAlerts: 'NON_COMMUNITY_RAID_ALERTS',
+} as const;
+
+export interface BoostLevelLimits {
+  /** How many boosts the level takes. */
+  boosts: number;
+
+  /** The number of slots. Animated emojis have as many of their own. */
+  emojis: number;
+
+  stickers: number;
+  sounds: number;
+
+  /** In bits per second. */
+  bitrate: number;
+
+  /** People in a stage while someone has their camera on. */
+  stageVideoUsers: number;
+}
+
+/** What a server gets for its boosts, by `premium_tier`. Use the helpers in `guilds/limits`: some servers get more. */
+export const BOOST_LEVEL_LIMITS: readonly BoostLevelLimits[] = [
+  {
+    boosts: 0,
+    emojis: 50,
+    stickers: 5,
+    sounds: 8,
+    bitrate: 96_000,
+    stageVideoUsers: 50,
+  },
+  {
+    boosts: 2,
+    emojis: 100,
+    stickers: 15,
+    sounds: 24,
+    bitrate: 128_000,
+    stageVideoUsers: 50,
+  },
+  {
+    boosts: 7,
+    emojis: 150,
+    stickers: 30,
+    sounds: 36,
+    bitrate: 256_000,
+    stageVideoUsers: 150,
+  },
+  {
+    boosts: 14,
+    emojis: 250,
+    stickers: 60,
+    sounds: 48,
+    bitrate: 384_000,
+    stageVideoUsers: 300,
+  },
+];
 
 // Permissions
 
