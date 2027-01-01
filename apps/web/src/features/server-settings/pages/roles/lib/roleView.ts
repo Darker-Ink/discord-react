@@ -1,4 +1,4 @@
-export type RoleTab = 'display' | 'permissions' | 'members';
+export type RoleTab = 'display' | 'permissions' | 'links' | 'members';
 
 /** What's open on the page. Without a role it's the list. */
 export interface RoleView {

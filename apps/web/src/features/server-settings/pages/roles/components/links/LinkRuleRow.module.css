@@ -1,0 +1,20 @@
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.row:last-of-type {
+  padding-bottom: 0;
+}
+
+.label {
+  flex: 1;
+}
+
+.count {
+  width: 50px;
+  margin-inline: var(--space-16);
+}

@@ -1,5 +1,6 @@
 import { getSortedRoles, type Guild, type Role } from '@discord/core';
 import { createDraft } from '@/features/server-settings/lib/draft';
+import { roleLinksDraft } from './roleLinks';
 
 /** What can be changed of a role. A new icon is a data URI, the others are hashes. */
 export type RoleValues = Pick<
@@ -16,6 +17,7 @@ export const roleOrderDraft = createDraft<{ order: string[] }>();
 export const resetRoles = () => {
   rolesDraft.reset();
   roleOrderDraft.reset();
+  roleLinksDraft.reset();
 };
 
 export const toRoleValues = (role: Role): RoleValues => ({

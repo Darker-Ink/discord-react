@@ -9,7 +9,11 @@ import { createLoader } from './createLoader';
 export const createServerListActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;
 
-  const createListLoader = <Kind extends keyof ServerLists>(kind: Kind, getPath: (guildId: string) => Path) => {
+  const createListLoader = <Kind extends keyof ServerLists>(
+    kind: Kind,
+    getPath: (guildId: string) => Path,
+    query?: Record<string, boolean>,
+  ) => {
     return createLoader<ServerLists[Kind]>(context, {
       get: (guildId) => stores.serverLists.getState()[kind][guildId],
 
@@ -17,13 +21,16 @@ export const createServerListActions = (context: ActionContext) => {
         dispatcher.dispatch('SERVER_LIST_CHANGE', { kind, guildId, list } as AppEvents['SERVER_LIST_CHANGE']);
       },
 
-      request: (guildId) => rest.get(getPath(guildId)),
+      request: (guildId) => rest.get(getPath(guildId), { query }),
       maxAge: 0,
     });
   };
 
   const actions = {
-    loadIntegrations: createListLoader('integrations', Routes.guilds.integrations),
+    loadIntegrations: createListLoader('integrations', Routes.guilds.integrations, {
+      include_applications: true,
+      include_role_connections_metadata: true,
+    }),
 
     /** Every webhook of the server. They know which channel they're in. */
     loadWebhooks: createListLoader('webhooks', Routes.guilds.webhooks),

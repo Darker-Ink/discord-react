@@ -11,6 +11,22 @@ export default defineMessages({
   CLIPS_CROP_START: 'Crop Start',
   COMMUNITY_GUIDELINES_AND_TYPES_OF_SPACES_POLICIES:
     'By setting your server as a Community Server, you agree that your server complies with our [Community Server Guidelines]({communityGuidelines}). Learn more about [Community Servers]({typesOfGuilds}).',
+  CONNECTIONS_ADD_CONNECTIONS: 'Add Connection',
+  CONNECTIONS_BLUESKY_FOLLOWERS: 'Followers',
+  CONNECTIONS_BLUESKY_STATUSES: 'Posts',
+  CONNECTIONS_EBAY_POSITIVE_FEEDBACK_PERCENTAGE: 'Percentage of Positive Ratings',
+  CONNECTIONS_EBAY_UNIQUE_NEGATIVE_FEEDBACK_COUNT: 'Negative Feedback Reviews',
+  CONNECTIONS_EBAY_UNIQUE_POSITIVE_FEEDBACK_COUNT: 'Positive Feedback Reviews',
+  CONNECTIONS_LETTERBOXD_FILMS_THIS_YEAR: 'Films Logged This Year',
+  CONNECTIONS_LETTERBOXD_FILMS_WATCHED: 'Films Watched',
+  CONNECTIONS_REDDIT_KARMA: 'Karma',
+  CONNECTIONS_STEAM_GAMES: 'Games',
+  CONNECTIONS_TIKTOK_FOLLOWERS: 'Followers',
+  CONNECTIONS_TIKTOK_FOLLOWING: 'Following',
+  CONNECTIONS_TIKTOK_LIKES: 'Likes',
+  CONNECTIONS_TWITTER_FOLLOWERS: 'Followers',
+  CONNECTIONS_TWITTER_STATUSES: 'Posts',
+  COUNT: 'Count',
   CREATE_EVENTS: 'Create Events',
   CREATE_EXPRESSIONS: 'Create Expressions',
   DELETE_SERVER: 'Delete Server',
@@ -287,11 +303,63 @@ export default defineMessages({
   OPTIONAL: 'Optional',
   PUBLIC_GUILD_POLICY_ACCEPT: 'I agree and understand',
   PUBLIC_GUILD_POLICY_TITLE: 'Follow the rules',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_ADD_CONNECTION: 'Add requirement',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_AGE_COUNT:
+    'Account must be at least {count, plural, one {**#** day} other {**#** days}} old',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_AND_DESCRIPTION: 'Must connect all',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_CLEAR_ALL: 'Clear all',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_DESCRIPTION_LEARN_MORE:
+    'Linking a connection or app requires members to connect their accounts before being added to the role. [Learn more about Linked Roles]({helpdeskArticleUrl}).',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_HEADER: 'Create Linked Role',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_HEADER_ACCOUNT_AGE: 'Account Age',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_HEADER_ITEMS: '{gameName} Items',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_HEADER_VERIFIED: 'Verified',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MEMBERS_WARNING:
+    'Adding connection or app requirements to an existing role is only possible if the role has no members. Consider creating a new role instead.',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_BE_MOD: 'Must be a verified moderator',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_BE_TOP_RATED_SELLER: 'Must be Top Rated Seller',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_BE_VERIFIED: 'Must be verified',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_ACCOUNT: 'Must connect {platformName} account',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_DOTA2_COUNT:
+    'Must have at least {count, plural, one {**#** DOTA 2 item} other {**#** DOTA 2 items}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_FILMS_THIS_YEAR_COUNT:
+    'Must have logged at least {count, plural, one {**#** film} other {**#** films}} this year',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_FILMS_WATCHED_COUNT:
+    'Must have watched at least {count, plural, one {**#** film} other {**#** films}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_FOLLOWERS_COUNT:
+    'Must have at least {count, plural, one {**#** follower} other {**#** followers}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_FOLLOWING_COUNT:
+    'Must follow at least {count, plural, one {**#** user} other {**#** users}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_GAMES_COUNT:
+    'Must have at least {count, plural, one {**#** game} other {**#** games}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_KARMA_COUNT: 'Must have at least {count, number} Karma',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_LIKES_COUNT:
+    'Must have at least {count, plural, one {**#** like} other {**#** likes}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_POSITIVE_FEEDBACK_PERCENTAGE_COUNT:
+    'Must have at least **{count, number}** percent positive ratings',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_POSTS_COUNT:
+    'Must have at least {count, plural, one {# post} other {# posts}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_TF2_COUNT:
+    'Must have at least {count, plural, one {**#** TF2 item} other {**#** TF2 items}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_TWEETS_COUNT:
+    'Must have at least {count, plural, one {**#** post} other {**#** posts}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_LEAST_UNIQUE_POSITIVE_FEEDBACK_COUNT:
+    'Must have at least {count, plural, one {**#** positive feedback review} other {**#** positive feedback reviews}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_AT_MOST_UNIQUE_NEGATIVE_FEEDBACK_COUNT:
+    'Must have at most {count, plural, one {**#** negative feedback review} other {**#** negative feedback reviews}}',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_GOLD: 'Must have Reddit Gold',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_MUST_HAVE_PAYPAL_VERIFIED_BANK_ACCOUNT: 'Must have verified bank account',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_OR_DESCRIPTION: 'Must connect at least one',
+  ROLE_EDIT_CONNECTIONS_CONTROLS_REQUIREMENTS: 'Requirements',
+  ROLE_EDIT_TAB_VERIFICATION: 'Links',
   ROLE_ICON_TAB_EMOJI: 'Emoji',
   ROLE_ICON_TAB_UPLOAD_IMAGE: 'Upload Image',
   ROLE_ICON_UPLOAD_BROWSE_FILES: 'Browse Files',
   ROLE_ICON_UPLOAD_FILES_INFO: 'Choose a PNG or JPG to upload',
   ROLE_ICON_UPLOAD_FILE_TOO_BIG: 'Oh no! File is too big. Please select a .png or .jpg 256 KB or smaller.',
+  ROLE_LINK_RULES_ENABLED: 'Enabled',
+  ROLE_LINK_RULES_SUMMARY: 'Requirement Summary',
+  ROLE_LINK_RULES_VALUE: 'Requirement Value',
   ROLE_PROMPT_ROLE_IS_POWERFUL: 'This role has potentially dangerous permissions: {permissions}.',
   SAFETY_REMOVE_RISKY_PERMS_MODAL_SUBTITLE:
     'With one easy click you can disable risky permissions for the @everyone role',

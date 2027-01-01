@@ -1,0 +1,35 @@
+.account {
+  padding: var(--space-16);
+  margin-bottom: 8px;
+  background: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.withRules {
+  margin-bottom: 16px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 4px;
+}
+
+.name {
+  flex: 1;
+}
+
+.rules,
+.rules > tbody {
+  display: block;
+  width: 100%;
+}
+
+.ofApp {
+  border-spacing: 0;
+}

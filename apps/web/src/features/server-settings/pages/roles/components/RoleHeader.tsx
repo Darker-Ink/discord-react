@@ -36,6 +36,7 @@ export const RoleHeader = ({ guild, role, tab, actions, onChangeTab }: RoleHeade
   const tabs: { id: RoleTab; label: string }[] = [
     { id: 'display', label: intl.string(t.ROLE_EDIT_TAB_DISPLAY) },
     { id: 'permissions', label: intl.string(t.ROLE_EDIT_TAB_PERMISSIONS) },
+    { id: 'links', label: intl.string(t.ROLE_EDIT_TAB_VERIFICATION) },
     {
       id: 'members',
       label: isEveryone

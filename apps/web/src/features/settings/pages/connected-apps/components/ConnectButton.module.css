@@ -21,6 +21,15 @@
   background-color: rgb(153 170 181 / 30%);
 }
 
+.plain {
+  border: none;
+  background-color: var(--background-base-lower);
+}
+
+.plain:hover {
+  background-color: var(--background-mod-normal);
+}
+
 .button:disabled {
   opacity: 0.3;
   pointer-events: none;

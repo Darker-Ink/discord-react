@@ -32,6 +32,10 @@ export const serverSettingsModals = {
   sound: defineModal(() => import('./components/sound/SoundModal').then((module) => module.SoundModal)),
   roleIcon: defineModal(() => import('./components/role-icon/RoleIconModal').then((module) => module.RoleIconModal)),
 
+  addRoleLink: defineModal(() =>
+    import('./pages/roles/components/links/AddRoleLinkModal').then((module) => module.AddRoleLinkModal),
+  ),
+
   resource: defineModal(() => import('./components/ResourceModal').then((module) => module.ResourceModal)),
 
   onboardingAnswer: defineModal(() =>

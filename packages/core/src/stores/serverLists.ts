@@ -1,11 +1,28 @@
-import type { APIGuildIntegration, APIWebhook } from 'discord-api-types/v10';
+import type { APIGuildIntegration, APIGuildIntegrationApplication, APIWebhook } from 'discord-api-types/v10';
 import { omit, updateLoaded, type Loadable } from '@core/lib';
 import type { ManagedInvite } from '@core/types';
 import { createEventStore } from './createEventStore';
 
+/** What roles can require of someone's account in an app. */
+export interface AppRoleRule {
+  key: string;
+  name: string;
+  description: string;
+
+  /** As `ApplicationRoleConnectionMetadataType`. */
+  type: number;
+}
+
+export type Integration = Omit<APIGuildIntegration, 'application'> & {
+  /** For apps that link accounts to roles. */
+  role_connections_metadata?: AppRoleRule[] | null;
+
+  application?: APIGuildIntegrationApplication & { role_connections_verification_url?: string | null };
+};
+
 /** The kinds of lists in the server settings that other people change at the same time. */
 export interface ServerLists {
-  integrations: APIGuildIntegration[];
+  integrations: Integration[];
   webhooks: APIWebhook[];
   invites: ManagedInvite[];
 }
@@ -18,7 +35,7 @@ const EMPTY: ServerListsState = { integrations: {}, webhooks: {}, invites: {} };
 /** Adds an integration to those of its server, or replaces it. */
 const setIntegration = (
   { integrations }: ServerListsState,
-  { guild_id: guildId, ...integration }: APIGuildIntegration & { guild_id: string },
+  { guild_id: guildId, ...integration }: Integration & { guild_id: string },
 ) => ({
   integrations: updateLoaded(integrations, guildId, (list) => {
     return list.some(({ id }) => id === integration.id)

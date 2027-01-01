@@ -6,9 +6,13 @@ import type { ActionContext } from './context';
 /** Something a linked account needs, like a minimum number of followers. */
 export interface RoleRequirement {
   connection_type: string;
-  connection_metadata_field: string | null;
-  operator: number | null;
-  value: string | null;
+
+  /** Without these, any account will do. */
+  connection_metadata_field?: string | null;
+
+  operator?: number | null;
+  value?: string | null;
+
   application_id?: string | null;
 }
 

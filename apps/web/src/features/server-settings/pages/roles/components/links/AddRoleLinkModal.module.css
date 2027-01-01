@@ -1,0 +1,50 @@
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 8px;
+  justify-content: center;
+  margin-block: 16px 25px;
+}
+
+.title {
+  margin-top: 16px;
+}
+
+.apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 16px;
+  margin-inline-end: -8px;
+}
+
+.app {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 184px;
+  padding: 16px;
+  cursor: pointer;
+  background: var(--background-base-lower);
+  border-radius: 8px;
+}
+
+.app:hover {
+  background: var(--background-mod-normal);
+}
+
+.appIcon {
+  flex-shrink: 0;
+}
+
+.appText {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

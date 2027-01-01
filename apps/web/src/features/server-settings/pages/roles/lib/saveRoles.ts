@@ -1,5 +1,6 @@
 import { getErrorMessage, isEqual, type Guild, type Role } from '@discord/core';
 import { client } from '@/shared/lib/client';
+import { saveRoleLinks } from './roleLinks';
 import { getMoves, resetRoles, rolesDraft, toRoleValues, type RoleValues } from './rolesDraft';
 
 /** An icon that didn't change is left out, because it's only sent as an image. */
@@ -8,6 +9,8 @@ export const toRoleBody = ({ icon, ...values }: RoleValues) => ({
   icon: icon === null || icon?.startsWith('data:') ? icon : undefined,
 });
 
+type RoleLinkChanges = Parameters<typeof saveRoleLinks>[1];
+
 const isChanged = (guild: Guild, role: Role) => {
   const saved = guild.roles[role.id];
 
@@ -15,7 +18,7 @@ const isChanged = (guild: Guild, role: Role) => {
 };
 
 /** `roles` are all of them with their changes, in their new order. */
-export const saveRoles = async (guild: Guild, roles: Role[], hasNewOrder: boolean) => {
+export const saveRoles = async (guild: Guild, roles: Role[], hasNewOrder: boolean, links: RoleLinkChanges) => {
   await rolesDraft.save(async () => {
     const moves = hasNewOrder ? getMoves(guild, roles) : [];
 
@@ -32,6 +35,7 @@ export const saveRoles = async (guild: Guild, roles: Role[], hasNewOrder: boolea
       await client.roles.update(guild.id, role.id, toRoleBody(toRoleValues(role)));
     }
 
+    await saveRoleLinks(guild.id, links);
     resetRoles();
   });
 };

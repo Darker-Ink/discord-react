@@ -1,0 +1,24 @@
+.warning {
+  margin-bottom: var(--space-16);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emptyText {
+  margin-bottom: 8px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.accounts {
+  margin-top: 16px;
+}

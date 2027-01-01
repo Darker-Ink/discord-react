@@ -1,8 +1,11 @@
 import type { Guild, Role } from '@discord/core';
+import { useEffect } from 'react';
 import { useRoleActions } from '@/features/server-settings/pages/roles/hooks/useRoleActions';
 import { useRoleLock } from '@/features/server-settings/pages/roles/hooks/useRoleLock';
+import { loadRoleLinks } from '@/features/server-settings/pages/roles/lib/roleLinks';
 import { LIST, type RoleTab, type RoleView } from '@/features/server-settings/pages/roles/lib/roleView';
 import { DisplayTab } from './display/DisplayTab';
+import { LinksTab } from './links/LinksTab';
 import { MembersTab } from './members/MembersTab';
 import { PermissionsTab } from './PermissionsTab';
 import type { RoleHeaderProps } from './RoleHeader';
@@ -21,7 +24,7 @@ interface RoleEditorProps {
   onCreate: () => void;
 }
 
-const TABS = { display: DisplayTab, permissions: PermissionsTab, members: MembersTab };
+const TABS = { display: DisplayTab, permissions: PermissionsTab, links: LinksTab, members: MembersTab };
 
 /** One role, next to the list of the other ones. */
 export const RoleEditor = ({ guild, roles, role, view, onChangeView, onCreate }: RoleEditorProps) => {
@@ -31,6 +34,8 @@ export const RoleEditor = ({ guild, roles, role, view, onChangeView, onCreate }:
   // There's nothing else to change of @everyone.
   const tab: RoleTab = role.id === guild.id ? 'permissions' : view.tab;
   const Tab = TABS[tab];
+
+  useEffect(() => void loadRoleLinks(guild.id, role.id), [guild.id, role.id]);
 
   const header: RoleHeaderProps = {
     guild,
