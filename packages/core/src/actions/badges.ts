@@ -134,6 +134,7 @@ export const createBadgeActions = (
         await rest.patch(Routes.me.badgeSettings, {
           body: { ...changes, display_order: canReorder ? order : undefined },
         });
+
         dispatcher.dispatch('PROFILE_OUTDATED', { userId });
         await Promise.all([loadProfile(userId), load(userId, { force: true })]);
         dispatcher.dispatch('BADGE_DRAFT_CHANGE', { draft: null });
