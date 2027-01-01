@@ -4,7 +4,6 @@ import { Button, Divider, Heading, Spinner, Stack, Text } from 'discord-mana';
 import { useExpressionAccess } from '@/features/server-settings/hooks/useExpressionAccess';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
 import { serverSettingsModals } from '@/features/server-settings/modals';
-import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import { SoundTable } from './components/SoundTable';
 import { useGuildSounds } from './hooks/useGuildSounds';
 import styles from './SoundboardPage.module.css';
@@ -12,7 +11,6 @@ import styles from './SoundboardPage.module.css';
 const SoundList = () => {
   const guild = useOpenGuild();
   const sounds = useGuildSounds(guild.id);
-  const emojiGuilds = useEmojiGuilds();
   const { canCreate } = useExpressionAccess(guild.id);
 
   if (!sounds) {
@@ -26,7 +24,7 @@ const SoundList = () => {
     <Button
       text={intl.string(t.GUILD_SETTINGS_SOUNDBOARD_UPLOAD_SOUND)}
       disabled={freeSlots === 0 || !canCreate}
-      onClick={() => void serverSettingsModals.sound.open({ guildId: guild.id, emojiGuilds })}
+      onClick={() => void serverSettingsModals.sound.open({ guildId: guild.id })}
     />
   );
 

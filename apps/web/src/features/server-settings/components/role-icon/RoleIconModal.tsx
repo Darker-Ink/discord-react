@@ -4,7 +4,6 @@ import {
   ModalRoot,
   Tabs,
   showToast,
-  type EmojiPickerGuild,
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
@@ -12,6 +11,7 @@ import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { errorMessage } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './RoleIconModal.module.css';
 import { RoleIconUpload } from './RoleIconUpload';
 
@@ -20,7 +20,6 @@ export type RoleIcon = { icon: string; unicode_emoji: null } | { icon: null; uni
 
 interface RoleIconModalProps extends ModalRenderProps {
   guildId: string;
-  emojiGuilds?: EmojiPickerGuild[];
   onSelect: (icon: RoleIcon) => void;
 }
 
@@ -36,7 +35,9 @@ const toRoleIcon = async ({ id, name }: EmojiPickerSelectedEmoji): Promise<RoleI
 };
 
 /** Picks the icon next to the names of a role's members: an image or an emoji. */
-export const RoleIconModal = ({ guildId, emojiGuilds, onSelect, transitionState, onClose }: RoleIconModalProps) => {
+export const RoleIconModal = ({ guildId, onSelect, transitionState, onClose }: RoleIconModalProps) => {
+  const picker = useEmojiPicker();
+
   const select = (icon: RoleIcon) => {
     onSelect(icon);
     onClose();
@@ -77,10 +78,10 @@ export const RoleIconModal = ({ guildId, emojiGuilds, onSelect, transitionState,
             panel: () => (
               <div className={styles.panel}>
                 <EmojiPicker
+                  {...picker}
                   hasTabWrapper
                   pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
                   guildId={guildId}
-                  guilds={emojiGuilds}
                   onSelectEmoji={({ emoji }) => void selectEmoji(emoji)}
                 />
               </div>

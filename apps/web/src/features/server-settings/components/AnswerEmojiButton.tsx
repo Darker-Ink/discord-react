@@ -1,29 +1,30 @@
 import { useRef } from 'react';
-import { CircleXIcon, Clickable, Emoji, EmojiButton, EmojiIntention, type EmojiPickerGuild } from 'discord-mana';
+import { CircleXIcon, Clickable, Emoji, EmojiButton, EmojiIntention } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { OnboardingAnswer } from '@/features/server-settings/lib/onboarding';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './AnswerEmojiButton.module.css';
 
 interface AnswerEmojiButtonProps {
   emoji: OnboardingAnswer['emoji'];
   onChange: (emoji: OnboardingAnswer['emoji']) => void;
   guildId: string;
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 /** A small box that opens the emoji picker. Once there's an emoji, it can be removed from the corner. */
-export const AnswerEmojiButton = ({ emoji, onChange, guildId, emojiGuilds }: AnswerEmojiButtonProps) => {
+export const AnswerEmojiButton = ({ emoji, onChange, guildId }: AnswerEmojiButtonProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
+  const picker = useEmojiPicker();
 
   return (
     <div ref={boxRef} className={styles.box}>
       <EmojiPopout
+        {...picker}
         targetRef={boxRef}
         position="bottom"
         pickerIntention={EmojiIntention.COMMUNITY_CONTENT}
         guildId={guildId}
-        guilds={emojiGuilds}
         onSelect={({ id, name, animated }) => onChange({ id, name, animated })}
       >
         {({ onClick, 'aria-controls': controls }, { isShown }) =>

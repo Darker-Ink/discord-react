@@ -9,12 +9,12 @@ import {
   InputField,
   Text,
   convertSurrogateToName,
-  type EmojiPickerGuild,
   type PopoutTriggerProps,
 } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
+import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './RelatedEmojiField.module.css';
 
 interface RelatedEmojiFieldProps {
@@ -23,7 +23,6 @@ interface RelatedEmojiFieldProps {
   isRequired?: boolean;
   errorMessage?: string;
   guildId?: string;
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 const getShortcode = ({ id, name }: RelatedEmoji) => (id ? `:${name}:` : convertSurrogateToName(name));
@@ -35,15 +34,9 @@ const openOnce = (event: MouseEvent<HTMLElement>, open: PopoutTriggerProps['onCl
 };
 
 /** The emoji that a sticker or sound is found by. */
-export const RelatedEmojiField = ({
-  value,
-  onChange,
-  isRequired,
-  errorMessage,
-  guildId,
-  emojiGuilds,
-}: RelatedEmojiFieldProps) => {
+export const RelatedEmojiField = ({ value, onChange, isRequired, errorMessage, guildId }: RelatedEmojiFieldProps) => {
   const boxRef = useRef<HTMLDivElement>(null);
+  const picker = useEmojiPicker();
 
   return (
     <Field
@@ -52,11 +45,11 @@ export const RelatedEmojiField = ({
       errorMessage={errorMessage}
     >
       <EmojiPopout
+        {...picker}
         targetRef={boxRef}
         position="top"
         pickerIntention={EmojiIntention.SOUNDBOARD}
         guildId={guildId}
-        guilds={emojiGuilds}
         onSelect={({ id, name, animated }) => onChange({ id, name, animated })}
       >
         {({ onClick, 'aria-controls': controls }, { isShown }) => (

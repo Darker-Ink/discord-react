@@ -7,7 +7,6 @@ import placeholder from '@/features/server-settings/assets/sticker-placeholder.s
 import { useExpressionAccess } from '@/features/server-settings/hooks/useExpressionAccess';
 import { serverSettingsModals } from '@/features/server-settings/modals';
 import type { StickerLevel } from '@/features/server-settings/pages/stickers/lib/stickerLevels';
-import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import { LevelButton } from './LevelButton';
 import { StickerCard } from './StickerCard';
 import styles from './StickerLevelCard.module.css';
@@ -48,7 +47,6 @@ interface StickerLevelCardProps {
 /** The stickers in the slots that come with one boost level. */
 export const StickerLevelCard = ({ guild, level }: StickerLevelCardProps) => {
   const { canCreate } = useExpressionAccess(guild.id);
-  const emojiGuilds = useEmojiGuilds();
   const { name, boosts, slots, stickers, isLocked } = level;
   const canUpload = level.isNext && canCreate;
   const hasGrid = canUpload || stickers.length > 0;
@@ -81,7 +79,7 @@ export const StickerLevelCard = ({ guild, level }: StickerLevelCardProps) => {
           <Button
             size="sm"
             text={intl.string(t.GUILD_STICKER_GRID_UPLOAD_LABEL)}
-            onClick={() => void serverSettingsModals.sticker.open({ guild, emojiGuilds })}
+            onClick={() => void serverSettingsModals.sticker.open({ guild })}
           />
         )}
 

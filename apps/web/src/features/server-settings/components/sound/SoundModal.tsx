@@ -13,6 +13,7 @@ import { intl, t } from '@discord/i18n';
 import { getSoundURL } from '@/shared/lib/cdn';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { FileDropField } from '@/shared/components/FileDropField';
+import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
 import { readDataUri } from '@/shared/lib/readDataUri';
 import { RelatedEmojiField } from '@/features/server-settings/components/RelatedEmojiField';
@@ -46,8 +47,6 @@ interface SoundModalProps extends ModalRenderProps {
 
   /** The sound to change. */
   sound?: ServerSound;
-
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 const SHOWN_FIELDS = ['sound', 'name', 'emoji', 'volume'];
@@ -65,7 +64,8 @@ const getEmoji = ({ emoji_id, emoji_name }: ServerSound, guilds: EmojiPickerGuil
 const isRightLength = ({ start, end }: SoundSelection) => end > start && end - start <= MAX_SOUND_LENGTH;
 
 /** Uploads a sound for the soundboard, or changes one. */
-export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props }: SoundModalProps) => {
+export const SoundModal = ({ guildId, servers, sound, ...props }: SoundModalProps) => {
+  const emojiGuilds = useEmojiGuilds();
   const [selectedGuildId, setSelectedGuildId] = useState(guildId ?? null);
   const [name, setName] = useState(sound?.name ?? '');
   const [chosenVolume, setChosenVolume] = useState(sound?.volume ?? 1);
@@ -194,7 +194,6 @@ export const SoundModal = ({ guildId, servers, sound, emojiGuilds = [], ...props
             onChange={setEmoji}
             errorMessage={fieldErrors.emoji}
             guildId={selectedGuildId ?? undefined}
-            emojiGuilds={emojiGuilds}
           />
         </div>
 

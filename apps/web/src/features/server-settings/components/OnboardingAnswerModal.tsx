@@ -1,7 +1,7 @@
 import { MaxLength } from '@discord/core';
 import { useState } from 'react';
 import type { APIRole } from 'discord-api-types/v10';
-import { Divider, Field, Stack, Text, TextInput, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
+import { Divider, Field, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { FormError, FormModalFrame, useFormSubmit } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
@@ -22,7 +22,6 @@ interface OnboardingAnswerModalProps extends ModalRenderProps {
   guildId: string;
   channels: ChannelSummary[];
   roles: APIRole[];
-  emojiGuilds?: EmojiPickerGuild[];
 
   /** Every question of the server, in order. */
   questions: OnboardingQuestion[];
@@ -40,7 +39,6 @@ export const OnboardingAnswerModal = ({
   guildId,
   channels,
   roles,
-  emojiGuilds,
   questions,
   question,
   answer,
@@ -161,7 +159,7 @@ export const OnboardingAnswerModal = ({
             label={intl.string(t.ONBOARDING_PROMPT_OPTION_EMOJI_HEADER)}
             description={intl.string(t.ONBOARDING_PROMPT_OPTION_EMOJI_SUBHEADER)}
           >
-            <AnswerEmojiButton emoji={emoji} onChange={setEmoji} guildId={guildId} emojiGuilds={emojiGuilds} />
+            <AnswerEmojiButton emoji={emoji} onChange={setEmoji} guildId={guildId} />
           </Field>
         </div>
       </Stack>

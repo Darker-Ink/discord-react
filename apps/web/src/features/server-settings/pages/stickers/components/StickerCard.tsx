@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import { StickerImage } from '@/shared/components/StickerImage/StickerImage';
 import { useExpressionAccess } from '@/features/server-settings/hooks/useExpressionAccess';
 import { serverSettingsModals } from '@/features/server-settings/modals';
-import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import { useMember, useUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { getDisplayName } from '@/shared/lib/names';
@@ -70,7 +69,6 @@ interface StickerCardProps {
 
 export const StickerCard = ({ guild, sticker, isLocked }: StickerCardProps) => {
   const { canManage } = useExpressionAccess(guild.id);
-  const emojiGuilds = useEmojiGuilds();
   const { isRemoving, error, remove } = useRemoving(sticker, guild.id);
 
   return (
@@ -94,7 +92,7 @@ export const StickerCard = ({ guild, sticker, isLocked }: StickerCardProps) => {
               <Clickable
                 className={styles.action}
                 aria-label={intl.string(t.EDIT)}
-                onClick={() => void serverSettingsModals.sticker.open({ guild, sticker, emojiGuilds })}
+                onClick={() => void serverSettingsModals.sticker.open({ guild, sticker })}
               >
                 <PencilIcon size="xs" color="currentColor" />
               </Clickable>

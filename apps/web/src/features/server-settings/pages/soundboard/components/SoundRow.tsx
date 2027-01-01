@@ -18,7 +18,6 @@ import { useExpressionAccess } from '@/features/server-settings/hooks/useExpress
 import { serverSettingsModals } from '@/features/server-settings/modals';
 import { openFullProfile } from '@/features/user-profile';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
-import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import { useUser } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { getUserTag } from '@/shared/lib/names';
@@ -53,11 +52,10 @@ interface SoundRowProps {
 export const SoundRow = ({ guildId, sound, onPlay }: SoundRowProps) => {
   const { name, emoji_id: emojiId, emoji_name: emojiName, user_id: userId = sound.user?.id } = sound;
   const author = useUser(userId);
-  const emojiGuilds = useEmojiGuilds();
   const { can } = useGuildPermissions(guildId);
   const { canManage } = useExpressionAccess(guildId);
 
-  const edit = () => void serverSettingsModals.sound.open({ guildId, sound, emojiGuilds });
+  const edit = () => void serverSettingsModals.sound.open({ guildId, sound });
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
     <SoundMenu {...props} sound={sound} onEdit={can(Permissions.ManageGuildExpressions) ? edit : undefined} />

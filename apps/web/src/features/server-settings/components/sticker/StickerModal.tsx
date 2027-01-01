@@ -23,6 +23,7 @@ import {
   prepareSticker,
   formatStickerLimit,
 } from '@/features/server-settings/lib/stickerFile';
+import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import { client } from '@/shared/lib/client';
 import { StickerPreview } from './StickerPreview';
 
@@ -31,8 +32,6 @@ interface StickerModalProps extends ModalRenderProps {
 
   /** The sticker to change. */
   sticker?: Pick<APISticker, 'id' | 'name' | 'description' | 'tags' | 'format_type'>;
-
-  emojiGuilds?: EmojiPickerGuild[];
 }
 
 type StickerFile = Pick<APISticker, 'id' | 'format_type'>;
@@ -62,7 +61,8 @@ const getEmoji = (tag: string, guilds: EmojiPickerGuild[]): RelatedEmoji | null 
 };
 
 /** Uploads a sticker to a server, or changes one. */
-export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: StickerModalProps) => {
+export const StickerModal = ({ guild, sticker, ...props }: StickerModalProps) => {
+  const emojiGuilds = useEmojiGuilds();
   const [file, setFile] = useState<File | null>(null);
   const [name, setName] = useState(sticker?.name ?? '');
   const [description, setDescription] = useState(sticker?.description ?? '');
@@ -143,7 +143,7 @@ export const StickerModal = ({ guild, sticker, emojiGuilds = [], ...props }: Sti
           />
         )}
 
-        <RelatedEmojiField isRequired value={emoji} onChange={setEmoji} guildId={guild.id} emojiGuilds={emojiGuilds} />
+        <RelatedEmojiField isRequired value={emoji} onChange={setEmoji} guildId={guild.id} />
 
         <TextInput
           label={intl.string(t.GUILD_STICKER_UPLOAD_NAME_TITLE)}

@@ -4,7 +4,6 @@ import { Button, ImagePlusIcon, RoleIcon, Text, useRoleIcon } from 'discord-mana
 import { UnlockMark, useUnlock } from '@/features/boosts';
 import { serverSettingsModals } from '@/features/server-settings/modals';
 import { changeRole } from '@/features/server-settings/pages/roles/lib/rolesDraft';
-import { useEmojiGuilds } from '@/shared/hooks/useEmojiGuilds';
 import styles from './RoleIconField.module.css';
 
 interface RoleIconFieldProps {
@@ -15,7 +14,6 @@ interface RoleIconFieldProps {
 
 export const RoleIconField = ({ guild, role, disabled }: RoleIconFieldProps) => {
   const icon = useRoleIcon({ role, guild, size: 32 });
-  const emojiGuilds = useEmojiGuilds();
   const isUnlocked = hasGuildFeature(guild, GuildFeature.RoleIcons);
 
   const unlock = useUnlock(guild.id, PowerupSku.Level2);
@@ -23,7 +21,6 @@ export const RoleIconField = ({ guild, role, disabled }: RoleIconFieldProps) => 
   const choose = () => {
     void serverSettingsModals.roleIcon.open({
       guildId: guild.id,
-      emojiGuilds,
       onSelect: (next) => changeRole(role, next),
     });
   };
