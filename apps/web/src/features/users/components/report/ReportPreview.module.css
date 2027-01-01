@@ -40,6 +40,7 @@
 .message {
   max-height: 100px;
   padding-block: var(--space-16);
+  padding-inline-end: var(--space-16);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }

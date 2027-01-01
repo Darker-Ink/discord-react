@@ -8,7 +8,9 @@
 
 .preview > [role='article'] {
   margin-top: 0;
+}
 
+.card > [role='article'] {
   /* Messages keep more room on this side in a chat, also with !important. */
   padding-inline-end: var(--space-16) !important;
 }

@@ -56,6 +56,11 @@ export const addFriend = async (user: Person, options: FriendRequestOptions = {}
   return request(user, isStranger === false ? { ...options, confirmStranger: true } : options);
 };
 
+/** Says to Discord that it didn't ask about strangers yet. */
+export const acceptFriend = (user: Person, options: FriendRequestOptions = {}) => {
+  return addFriend(user, { ...options, confirmStranger: false });
+};
+
 export const blockUser = async (user: Person) => {
   try {
     await actions.blockUser(user);

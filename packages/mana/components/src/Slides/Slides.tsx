@@ -1,5 +1,6 @@
 import { Children, useContext, useEffect, useEffectEvent, useState, type ReactElement, type ReactNode } from 'react';
 import { animated } from '@react-spring/web';
+import clsx from 'clsx';
 import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import { useElementSize, useSpring, useTransition } from '../hooks';
 import styles from './Slides.module.css';
@@ -19,6 +20,8 @@ Slide.displayName = 'Slide';
 export interface SlidesProps {
   activeSlide: string;
   width: number | string;
+  // Keeps the middle of a slide in place while the height changes, and not its top. On unless it's turned off.
+  centered?: boolean;
   // Called when a slide has finished moving in, e.g. to focus its first input.
   onSlideReady?: (id: string) => void;
   // One `Slide` for each.
@@ -27,7 +30,7 @@ export interface SlidesProps {
 
 // Shows one slide at a time and animates to its height. A later slide comes in from the right, an
 // earlier one from the left; reduced motion fades instead.
-export const Slides = ({ activeSlide, width, onSlideReady, children }: SlidesProps) => {
+export const Slides = ({ activeSlide, width, centered = true, onSlideReady, children }: SlidesProps) => {
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
   const slides = Children.toArray(children) as ReactElement<SlideProps>[];
   const indexOf = (id: string) => slides.findIndex((slide) => slide.props.id === id);
@@ -41,6 +44,7 @@ export const Slides = ({ activeSlide, width, onSlideReady, children }: SlidesPro
 
   const { ref: activeRef, height = 0 } = useElementSize(activeSlide);
   const motion = move.direction === 0 ? 'animate-never' : 'respect-motion-settings';
+  const offset = centered ? '-50%' : '0';
   const size = useSpring({ height, config: SPRING_CONFIG }, motion);
 
   const transitions = useTransition(
@@ -67,13 +71,13 @@ export const Slides = ({ activeSlide, width, onSlideReady, children }: SlidesPro
       {transitions(({ position }, id) => (
         <animated.div
           ref={id === activeSlide ? activeRef : null}
-          className={styles.slide}
+          className={clsx(styles.slide, { [styles.centered]: centered })}
           inert={id !== activeSlide}
           style={
             reducedMotion.enabled
-              ? { opacity: position.to((value) => 1 - Math.abs(value)), transform: 'translate3d(0, -50%, 0)' }
+              ? { opacity: position.to((value) => 1 - Math.abs(value)), transform: `translate3d(0, ${offset}, 0)` }
               : // Also at rest it's a transform, which keeps dropdowns inside of the slide.
-                { transform: position.to((value) => `translate3d(${value * 100}%, -50%, 0)`) }
+                { transform: position.to((value) => `translate3d(${value * 100}%, ${offset}, 0)`) }
           }
         >
           {slides.find((slide) => slide.props.id === id)?.props.children}

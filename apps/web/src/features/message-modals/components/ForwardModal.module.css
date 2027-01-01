@@ -1,9 +1,3 @@
 .slowmode {
   margin-top: var(--space-12);
 }
-
-.comment {
-  --custom-channel-textarea-text-area-height: 38px;
-
-  padding-inline-start: var(--space-16);
-}

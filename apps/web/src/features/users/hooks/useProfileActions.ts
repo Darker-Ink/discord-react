@@ -8,7 +8,7 @@ import {
   unblockUser,
   unignoreUser,
 } from '@/features/users/lib/actions';
-import { addFriend } from '@/features/users/lib/relationships';
+import { acceptFriend, addFriend } from '@/features/users/lib/relationships';
 import { userModals } from '@/features/users/modals';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
@@ -33,9 +33,10 @@ export const useProfileActions = (invitableGuilds = NO_GUILDS): UserProfileActio
     () => ({
       onSendMessage: ({ id }) => void openConversation(id),
       onAddFriend: (user) => addFriend(user),
-      onAcceptRequest: (user) => addFriend(user),
+      onAcceptRequest: (user) => acceptFriend(user),
       onIgnoreRequest: ({ id }) => void declineRequest(id),
       onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
+      onShareProfile: (user) => void userModals.shareProfile.open({ user }),
       onIgnore: (user) => void userModals.ignore.open({ user }),
       onUnignore: (user) => void unignoreUser(user),
       alwaysShowsIgnored,

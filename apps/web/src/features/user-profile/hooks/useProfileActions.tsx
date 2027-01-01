@@ -13,7 +13,15 @@ import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
 import { openActivityPrivacy, openConnections } from '@/features/recent-activity';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
-import { addFriend, declineRequest, openCustomStatus, unblockUser, unignoreUser, userModals } from '@/features/users';
+import {
+  acceptFriend,
+  addFriend,
+  declineRequest,
+  openCustomStatus,
+  unblockUser,
+  unignoreUser,
+  userModals,
+} from '@/features/users';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 
@@ -37,9 +45,10 @@ export const useProfileActions = (): UserProfileActions => {
   return useMemo(
     () => ({
       onAddFriend: (user) => addFriend(user),
-      onAcceptRequest: (user) => addFriend(user),
+      onAcceptRequest: (user) => acceptFriend(user),
       onIgnoreRequest: ({ id }) => void declineRequest(id),
       onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
+      onShareProfile: (user) => void userModals.shareProfile.open({ user }),
       onIgnore: (user) => void userModals.ignore.open({ user }),
       onUnignore: (user) => void unignoreUser(user),
       onBlock: (user) => void userModals.block.open({ user }),

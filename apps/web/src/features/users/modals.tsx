@@ -4,8 +4,10 @@ import type { Person } from '@/shared/lib/names';
 import { removeFriend } from './lib/actions';
 
 export const userModals = {
-  profile: defineModal(() => import('./components/ProfileModal').then((module) => module.ProfileModal), {
-    stackNextByDefault: true,
+  profile: defineModal(() => import('./components/ProfileModal').then((module) => module.ProfileModal)),
+
+  shareProfile: defineModal(() => {
+    return import('./components/ShareProfileModal').then((module) => module.ShareProfileModal);
   }),
 
   customStatus: defineModal(() => {

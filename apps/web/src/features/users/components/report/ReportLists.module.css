@@ -21,6 +21,10 @@
   background-color: var(--background-mod-normal);
 }
 
+:global(.keyboard-mode) .item:focus {
+  background-color: var(--interactive-background-selected);
+}
+
 .item:active {
   background-color: var(--background-mod-strong);
 }
