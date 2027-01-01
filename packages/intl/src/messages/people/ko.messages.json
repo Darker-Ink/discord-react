@@ -1,6 +1,7 @@
 {
   "ACCEPT": "수락",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number}명",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "이 포스트에 아무도 없어요.",
   "GUILD_OWNER": "서버 주인",
   "GUILD_PARTNERED": "Discord 파트너",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "태그 적용",
@@ -18,6 +19,7 @@
   "HELP_ROLE_LOCKED_MINE": "현재 역할이 최상위 등급이므로 역할이 잠겨 있어요. 서버 주인이나 더 상위 역할의 사람들에게 도움을 청하세요.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+{count, number}개 추가",
   "INTERNAL_EMPLOYEE_ONLY": "내부 직원(스태프)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "이 스레드는 내가 초대한 사람들과 운영자만 볼 수 있어요.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "서버 부스트 시작 날짜: {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "레벨 없음",
   "ROLE_EVERYONE_DESCRIPTION": "모든 서버 멤버에 적용",
@@ -35,6 +37,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "역할 제거하기",
   "STATUS_OFFLINE": "오프라인",
   "STATUS_ONLINE": "온라인",
+  "THREAD_BROWSER_PRIVATE": "비공개",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "스레드에 아무도 없어요.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "메시지에서 @mention으로 사람들을 초대할 수 있어요.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "이 스레드는 볼 수 없어요",
   "VIEW": "보기"
 }

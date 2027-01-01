@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Annehmen",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# Mitglied} other {# Mitglieder}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "In diesem Post ist niemand.",
   "GUILD_OWNER": "Servereigentümer",
   "GUILD_PARTNERED": "Discord-Partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Tag übernehmen",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rolle ist gesperrt, da es deine höchste Rolle ist. Bitte frag jemanden mit einem höheren Rang oder den Servereigentümer um Hilfe.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} weitere",
   "INTERNAL_EMPLOYEE_ONLY": "Interner Mitarbeiter",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Nur eingeladene Personen und Moderatoren können diesen Thread sehen.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Boostet Server seit {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Kein Level",
   "ROLE_EVERYONE_DESCRIPTION": "gelten für alle Servermitglieder",
@@ -34,6 +36,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Entdeckbarer Server",
   "SERVER_BADGE_TITLE_UNKNOWN": "Unbekannt",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Rolle entfernen",
+  "THREAD_BROWSER_PRIVATE": "Privat",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Dieser Thread ist leer.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Durch @Erwähnen kannst du Leute dazu einladen.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Dieser Thread kann nicht angezeigt werden.",
   "VIEW": "Anzeigen"
 }

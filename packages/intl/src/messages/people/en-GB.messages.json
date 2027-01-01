@@ -1,4 +1,5 @@
 {
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server Boosting since {date, date, medium}",
-  "ROLE_EVERYONE_LABEL": "Default permissions"
+  "ROLE_EVERYONE_LABEL": "Default permissions",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "There's no one in this thread."
 }

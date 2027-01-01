@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Godta",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmer}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Det er ingen i dette innlegget.",
   "GUILD_OWNER": "Servereier",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Ta i bruk tagg",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rollen er låst fordi det er din høyeste rang. Spør noen med en høyere rang eller server-eieren om hjelp.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} til",
   "INTERNAL_EMPLOYEE_ONLY": "Ansatt (personale)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Bare folk du inviterer og moderatorer kan se denne tråden.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server Boosting siden {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Ingen nivå",
   "ROLE_EVERYONE_DESCRIPTION": "gjelder alle servermedlemmer",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Fjern rollen",
   "STATUS_OFFLINE": "Frakoblet",
   "STATUS_ONLINE": "Pålogget",
+  "THREAD_BROWSER_PRIVATE": "Privat",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Det er ingen i denne tråden.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Du kan invitere folk ved å @mentioning dem i en melding.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Kan ikke vise denne tråden",
   "VIEW": "Vis"
 }

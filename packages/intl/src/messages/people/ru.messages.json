@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Принять",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# участник} few {# участника} other {# участников}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "В этой публикации никого нет.",
   "GUILD_OWNER": "Владелец сервера",
   "GUILD_PARTNERED": "Партнёр Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Использовать тег",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Роль заблокирована, потому что это ваша самая высокая роль. Пожалуйста, обратитесь за помощью к владельцу более высокого ранга или сервера.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ ещё {count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "Штатный сотрудник (персонал)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Эту ветку видят только приглашённые пользователи и модераторы.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Буст сервера с {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Нет уровня",
   "ROLE_EVERYONE_DESCRIPTION": "распространяется на всех участников сервера",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Удалить роль",
   "STATUS_OFFLINE": "Не в сети",
   "STATUS_ONLINE": "В сети",
+  "THREAD_BROWSER_PRIVATE": "Приватные",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "В этой ветке никого нет.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Вы можете @упомянуть человека в сообщении, чтобы пригласить его.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Этот участник не может просматривать данную ветку",
   "VIEW": "Просмотр"
 }

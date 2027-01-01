@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accetta",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membro} other {# membri}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Non c'è nessuno in questo post.",
   "GUILD_OWNER": "Proprietario del server",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adotta tag",
   "GUILD_PROFILE_CTA_APPLY_TO_JOIN": "Candidati per unirti",
@@ -18,6 +19,7 @@
   "HELP_ROLE_LOCKED_MINE": "Il ruolo è bloccato perché è di livello massimo. Chiedi aiuto a un utente di livello più alto o al proprietario del server.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} ulteriori",
   "INTERNAL_EMPLOYEE_ONLY": "Dipendente interno (personale)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Solo le persone che inviti e i moderatori possono visualizzare questo thread.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Potenziando il server dal {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Nessun livello",
   "ROLE_EVERYONE_DESCRIPTION": "vale per tutti i membri del server",
@@ -33,6 +35,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Server che può essere trovato",
   "SERVER_BADGE_TITLE_UNKNOWN": "Sconosciuto",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Rimuovi ruolo",
+  "THREAD_BROWSER_PRIVATE": "Privato",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Non c'è nessuno in questo thread.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Puoi invitare nuove persone @menzionandole in un messaggio.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Impossibile visualizzare questo thread",
   "VIEW": "Visualizza"
 }

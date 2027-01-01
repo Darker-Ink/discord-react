@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Acceptă",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membru} other {# membri}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Nu există nimeni în această postare.",
   "GUILD_OWNER": "Proprietarul server-ului",
   "GUILD_PARTNERED": "Partener Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adoptă tagul",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rolul este blocat pentru că este rolul tău cel mai înalt. Te rugăm să întrebi pe cineva cu rang mai înalt sau pe Proprietarul server-ului pentru ajutor.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ încă {count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "Angajat intern (personal)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Numai moderatorii și invitații pot vedea acest fir.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Stimulează serverul de pe {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Niciun nivel",
   "ROLE_EVERYONE_DESCRIPTION": "valabil pentru toți membrii serverului",
@@ -34,6 +36,8 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Server care poate fi descoperit",
   "SERVER_BADGE_TITLE_UNKNOWN": "Necunoscut",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Elimină rol",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Nu se află nimeni în acest fir.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Poți invita persoane folosind @mention într-un mesaj.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Nu poți vedea acest fir",
   "VIEW": "Vizualizează"
 }

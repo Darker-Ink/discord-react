@@ -1,0 +1,38 @@
+.empty {
+  box-sizing: border-box;
+  padding: 16px;
+  text-align: center;
+}
+
+.label {
+  text-align: start;
+}
+
+.picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 32px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--background-base-lowest);
+  color: var(--interactive-text-default);
+}
+
+.stars {
+  position: absolute;
+  top: -13px;
+  margin-inline: auto;
+}
+
+.tip {
+  margin-block-start: 8px;
+}

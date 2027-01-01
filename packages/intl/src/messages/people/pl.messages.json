@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Akceptuj",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# członek} other {# członków}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "W tym poście nikogo nie ma.",
   "GUILD_OWNER": "Właściciel serwera",
   "GUILD_PARTNERED": "Partner Discorda",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Zastosuj tag",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Ta rola jest zablokowana, gdyż jest Twoją najwyższą rolą. Poproś o pomoc kogoś z jeszcze wyższą rolą lub samego właściciela serwera.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "{count, number} więcej",
   "INTERNAL_EMPLOYEE_ONLY": "Pracownik wewnętrzny (personel)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Wątek będzie widoczny tylko dla zaproszonych przez Ciebie osób i moderatorów.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Wzmacnianie serwera od {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Brak poziomu",
   "ROLE_EVERYONE_DESCRIPTION": "mają zastosowanie do wszystkich członków serwera",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Usuń rolę",
   "STATUS_OFFLINE": "Niedostępny",
   "STATUS_ONLINE": "Dostępny",
+  "THREAD_BROWSER_PRIVATE": "Prywatny",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "W tym wątku nikogo nie ma.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Możesz zapraszać ludzi, @wzmiankując o nich w wiadomości.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Nie można wyświetlić tego wątku",
   "VIEW": "Wyświetl"
 }

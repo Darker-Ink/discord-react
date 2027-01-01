@@ -1,6 +1,7 @@
 {
   "ACCEPT": "एक्सेप्ट करें",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} मेम्बर",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "इस पोस्ट में कोई नहीं है.",
   "GUILD_OWNER": "सर्वर ओनर",
   "GUILD_PARTNERED": "Discord पार्टनर",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "टैग इस्तेमाल करें",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "रोल को लॉक कर दिया गया है क्योंकि यह आपकी सबसे बड़ी रैंक का रोल है. सहायता के लिए एक बड़ी रैंक वाले या सर्वर के ओनर से पूछें.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} और ज़्यादा",
   "INTERNAL_EMPLOYEE_ONLY": "आंतरिक कर्मचारी (स्टाफ़)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "सिर्फ वे लोग जिन्हें आप इनवाइट करते हैं और मॉडरेटर्स इस थ्रेड को देख सकते हैं.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "{date, date, medium} से सर्वर बूस्ट कर रहा है",
   "PREMIUM_GUILD_TIER_0": "कोई लेवल नहीं",
   "ROLE_EVERYONE_DESCRIPTION": "सभी सर्वर मेम्बर्स पर लागू होती हैं",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "रोल को रिमूव करें",
   "STATUS_OFFLINE": "ऑफ़लाइन",
   "STATUS_ONLINE": "ऑनलाइन",
+  "THREAD_BROWSER_PRIVATE": "प्राइवेट",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "थ्रेड में कोई नहीं है.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "अपने मैसेज में @mentioning करके आप लोगों को इनवाइट कर सकते हैं.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "इस थ्रेड को नहीं देख सकते",
   "VIEW": "देखें"
 }

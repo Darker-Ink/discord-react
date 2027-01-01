@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Prihvati",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# član} few {# člana} other {# članova}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Nema nikoga u ovom postu.",
   "GUILD_OWNER": "Vlasnik servera",
   "GUILD_PARTNERED": "Discord partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Usvoji tag",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Uloga je zaključana jer je tvoja najviše rangirana uloga. Molimo te pitaj viši rang ili Vlasnika servera za pomoć.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ još {count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "Interni zaposlenik (osoblje)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Samo ljudi koje pozoveš i moderatori mogu vidjeti ovu nit.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server boosting od {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Nema nijedne razine",
   "ROLE_EVERYONE_DESCRIPTION": "vrijedi za sve članove servera",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Ukloni ulogu",
   "STATUS_OFFLINE": "Izvan mreže",
   "STATUS_ONLINE": "Na mreži",
+  "THREAD_BROWSER_PRIVATE": "Privatno",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "U ovoj niti nema nikoga.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Možeš pozvati ljude tako što ćeš ih @spomenuti u poruci.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Nije moguće pregledati ovu nit",
   "VIEW": "Prikaži"
 }

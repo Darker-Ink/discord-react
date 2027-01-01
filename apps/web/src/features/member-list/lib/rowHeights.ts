@@ -3,7 +3,8 @@ import { ActivityTypes } from 'discord-mana';
 
 export const HEADER_HEIGHT = 42;
 
-const ROW_HEIGHT = 42;
+export const ROW_HEIGHT = 42;
+
 const ROW_WITH_STATUS_HEIGHT = 44;
 
 /** Whether there's a second line under the name. */

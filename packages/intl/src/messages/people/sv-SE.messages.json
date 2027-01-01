@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Godkänn",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmar}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Det finns ingen i den här posten.",
   "GUILD_OWNER": "Serverägare",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Använd tagg",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rollen är låst eftersom det är din högst rankade. Ta hjälp av en högre rankad medlem eller serverägaren.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} fler",
   "INTERNAL_EMPLOYEE_ONLY": "Internt anställd (personal)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Bara moderatorer och de du bjuder in kan se denna tråd.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serverboostar sedan {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Ingen nivå",
   "ROLE_EVERYONE_DESCRIPTION": "gäller för alla servermedlemmar",
@@ -34,6 +36,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Upptäckbar server",
   "SERVER_BADGE_TITLE_UNKNOWN": "Okänd",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Ta bort roll",
+  "THREAD_BROWSER_PRIVATE": "Privat",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Det finns ingen i den här tråden.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Du kan bjuda in folk genom att @nämna dem i ett meddelande.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Kan inte visa denna tråd",
   "VIEW": "Visa"
 }

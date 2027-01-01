@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Kabul et",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} üye",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Bu gönderide kimse yok.",
   "GUILD_OWNER": "Sunucu Sahibi",
   "GUILD_PARTNERED": "Discord Ortağı",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Etiketi Kullan",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rol kilitli çünkü bu senin en yüksek dereceli rolün. Lütfen daha yüksek rütbeli birinden veya sunucu sahibinden yardım iste.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} daha",
   "INTERNAL_EMPLOYEE_ONLY": "Discord Şirket Çalışanı (Personel)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Bu alt başlığı yalnızca davet ettiğin kişiler ve moderatörler görebilir.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "{date, date, medium} tarihinden beri sunucu takviyesi yapıyor",
   "PREMIUM_GUILD_TIER_0": "Seviye yok",
   "ROLE_EVERYONE_DESCRIPTION": "tüm sunucu üyeleri için geçerlidir",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Rolü Kaldır",
   "STATUS_OFFLINE": "Çevrim dışı",
   "STATUS_ONLINE": "Çevrim içi",
+  "THREAD_BROWSER_PRIVATE": "Özel",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Bu alt başlıkta kimse yok.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Kişileri davet etmek için bir mesajda onlardan @bahset.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Bu alt başlık görüntülenemiyor",
   "VIEW": "Görüntüle"
 }

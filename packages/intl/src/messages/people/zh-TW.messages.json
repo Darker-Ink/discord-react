@@ -1,6 +1,7 @@
 {
   "ACCEPT": "接受",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}，{count, number} 位成員",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "貼文中沒有人。",
   "GUILD_OWNER": "伺服器擁有者",
   "GUILD_PARTNERED": "Discord 合作夥伴",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "採用標籤",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "身分組已被鎖定，因為它您是最高階身分組。 請求助於較高階級人士或是伺服器擁有者。",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "還有其他 {count, number} 個",
   "INTERNAL_EMPLOYEE_ONLY": "內部職員 (員工)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "只有您邀請的人和版主可以看到此討論串。",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "伺服器自 {date, date, medium} 開始加成",
   "PREMIUM_GUILD_TIER_0": "沒有等級",
   "ROLE_EVERYONE_DESCRIPTION": "套用至所有伺服器成員",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "移除身分組",
   "STATUS_OFFLINE": "離線",
   "STATUS_ONLINE": "線上",
+  "THREAD_BROWSER_PRIVATE": "私人",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "討論串裡沒有人。",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "您可以在訊息中使用 @mention 邀請使用者。",
   "THREAD_MEMBER_WITHOUT_ACCESS": "無法檢視此討論串",
   "VIEW": "檢視"
 }

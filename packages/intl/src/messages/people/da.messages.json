@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accepter",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# medlem} other {# medlemmer}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Der er ikke nogen i dette opslag.",
   "GUILD_OWNER": "Ejer af server",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Brug tag",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rollen er låst, fordi det er din højest rangerende rolle. Anmod en med højere rang eller ejeren af serveren om hjælp.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} mere",
   "INTERNAL_EMPLOYEE_ONLY": "Intern medarbejder (stab)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Det er kun personer du inviterer og moderatorer, der kan se denne tråd.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serverboosting siden {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Ingen niveau",
   "ROLE_EVERYONE_DESCRIPTION": "gælder for alle servermedlemmer",
@@ -34,6 +36,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Offentligt tilgængelig server",
   "SERVER_BADGE_TITLE_UNKNOWN": "Ukendt",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Fjern rolle",
+  "THREAD_BROWSER_PRIVATE": "Privat",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Der er ikke nogen i denne tråd endnu.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Du kan invitere nye personer ved at bruge @mentioning i en besked til dem.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Kan ikke se denne tråd",
   "VIEW": "Se"
 }

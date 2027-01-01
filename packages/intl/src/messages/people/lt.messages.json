@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Priimti",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# narys} few {# nariai} other {# narių}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Šiame įraše nieko nėra.",
   "GUILD_OWNER": "Serverio Savininkas",
   "GUILD_PARTNERED": "Discord partneris",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Užsidėti žymę",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Rolė užrakinta nes ji yra tavo aukščiausio rango rolė. Paklausk aukštesnio rango arba Serverio Savininko dėl pagalbos.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "ir dar {count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "Vidaus darbuotojas (personalas)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Tik tavo pakviesti žmonės ir moderatoriai gali matyti šią giją.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serveris stiprinamas nuo {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Lygio nėra",
   "ROLE_EVERYONE_DESCRIPTION": "taikoma visiems serverio nariams",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Pašalinti vaidmenį",
   "STATUS_OFFLINE": "Neprisijungęs",
   "STATUS_ONLINE": "Prisijungęs",
+  "THREAD_BROWSER_PRIVATE": "Privatus",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Šioje gijoje nieko nėra.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Gali pakviesti žmones @paminėdamas juos žinutėse.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Negalima peržiūrėti šios gijos",
   "VIEW": "Peržiūrėti"
 }

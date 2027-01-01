@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Chấp nhận",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} thành viên",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Không có ai trong bài đăng này.",
   "GUILD_OWNER": "Người Sở Hữu Máy Chủ",
   "GUILD_PARTNERED": "Đối tác Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Sử dụng tag",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Vai trò đã bị khóa vì bạn không đủ thẩm quyền. Vui lòng hỏi người quản lý cấp cao hơn hoặc Chủ Sở Hữu Máy Chủ để được hỗ trợ.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} nữa",
   "INTERNAL_EMPLOYEE_ONLY": "Nhân Sự Nội Bộ (Nhân Viên)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Chỉ những người bạn mời và điều phối viên mới có thể xem chủ đề này.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Máy chủ được nâng cấp từ ngày {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Không Có Cấp",
   "ROLE_EVERYONE_DESCRIPTION": "áp dụng cho tất cả thành viên máy chủ",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Xóa Bỏ Vai Trò",
   "STATUS_OFFLINE": "Ngoại tuyến",
   "STATUS_ONLINE": "Trực tuyến",
+  "THREAD_BROWSER_PRIVATE": "Riêng Tư",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Không có ai trong chủ đề này.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Bạn có thể mời mọi người mới bằng cách @mention họ trong tin nhắn.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Không thể xem chủ đề này",
   "VIEW": "Lượt xem"
 }

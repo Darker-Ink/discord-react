@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Elfogadás",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} tag",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Senki sincs ebben a bejegyzésben.",
   "GUILD_OWNER": "Szervertulajdonos",
   "GUILD_PARTNERED": "Discord partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Címke elhelyezése",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "A rang zárolva van, mert ez a legmagasabb rangod. Kérj segítséget egy magasabb rangú felhasználótól, vagy a szerver tulajdonosától.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} további",
   "INTERNAL_EMPLOYEE_ONLY": "Belsős alkalmazott (stábtag)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Ezt a gondolatmenetet csak az általad meghívottak és a moderátorok láthatják.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Szervergyorsítás {date, date, medium} óta",
   "PREMIUM_GUILD_TIER_0": "Nincs szint",
   "ROLE_EVERYONE_DESCRIPTION": "a szerver minden tagjára érvényes",
@@ -34,6 +36,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Felfedezhető szerver",
   "SERVER_BADGE_TITLE_UNKNOWN": "Ismeretlen",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Rang törlése",
+  "THREAD_BROWSER_PRIVATE": "Privát",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Senki sincs ebben a gondolatmenetben.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Új személyeket hívhatsz meg a @mention segítségével megemlítve őket.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Ez a gondolatmenet nem tekinthető meg",
   "VIEW": "Nézet"
 }

@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Приемане",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# член} other {# членове}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "В тази публикация няма никой.",
   "GUILD_OWNER": "Собственик на сървъра",
   "GUILD_PARTNERED": "Партньор на Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Вземи таг",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Ролята е заключена, защото това е ролята ти с най-висок ранг. Попитай някой с по-висок ранг или собственик на сървъра за помощ.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ още {count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "Вътрешен служител (персонал)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Само хората, които си поканил(а), както и модераторите могат да виждат тази тема.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Усилване на сървър от {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Няма ниво",
   "ROLE_EVERYONE_DESCRIPTION": "важи за всички членове на сървъра",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Премахване на роля",
   "STATUS_OFFLINE": "Извън линия",
   "STATUS_ONLINE": "На линия",
+  "THREAD_BROWSER_PRIVATE": "Частен",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "В тази тема няма никого.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Можеш да каниш хора чрез @mention в съобщение.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Тази тема не може да бъде прегледана",
   "VIEW": "Виж"
 }

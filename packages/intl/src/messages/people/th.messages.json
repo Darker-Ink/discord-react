@@ -1,6 +1,7 @@
 {
   "ACCEPT": "ยืนยัน",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, สมาชิก {count, number} คน",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "ไม่มีใครในโพสต์นี้",
   "GUILD_OWNER": "เจ้าของเซิร์ฟเวอร์",
   "GUILD_PARTNERED": "Discord พาร์ทเนอร์",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "นำแท็กไปใช้",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "ตำแหน่งถูกล็อกเพราะว่าตำแหน่งนี้คือตำแหน่งที่สูงที่สุดของคุณ กรุณาขอความช่วยเหลือจากคนที่มียศสูงกว่าหรือเจ้าของเซิฟเวอร์",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} เพิ่มเติม",
   "INTERNAL_EMPLOYEE_ONLY": "ลูกจ้างภายใน (พนักงาน)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "ผู้คนที่คุณเชิญและผู้ดูแลเท่านั้นที่จะเห็นเธรดนี้",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "การบูสต์เซิร์ฟเวอร์ตั้งแต่ {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "ไม่มีระดับ",
   "ROLE_EVERYONE_DESCRIPTION": "มีผลกับสมาชิกทุกคนในเซิร์ฟเวอร์",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "ลบบทบาท",
   "STATUS_OFFLINE": "ออฟไลน์",
   "STATUS_ONLINE": "ออนไลน์",
+  "THREAD_BROWSER_PRIVATE": "ส่วนตัว",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "ไม่มีใครในเธรดนี้",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "คุณสามารถเชิญคนอื่นได้โดยการใช้ @mention พวกเขาในข้อความ",
   "THREAD_MEMBER_WITHOUT_ACCESS": "ไม่สามารถดูเธรดนี้ได้",
   "VIEW": "มุมมอง"
 }

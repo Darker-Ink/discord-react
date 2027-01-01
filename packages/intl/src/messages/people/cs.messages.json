@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Přijmout",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# člen} few {# členové} other {# členů}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "V tomto příspěvku nikdo není.",
   "GUILD_OWNER": "Majitel serveru",
   "GUILD_PARTNERED": "Partner Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Použít štítek",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Role je zamčená protože je to tvoje nejvyšší role. Požádej o pomoc někoho s vyšší hodností nebo Majitele Serveru.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} dalších",
   "INTERNAL_EMPLOYEE_ONLY": "Interní zaměstnanec (personál)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Toto vlákno uvidí pouze moderátoři a pozvaní uživatelé.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Vylepšení serveru od {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Žádná úroveň",
   "ROLE_EVERYONE_DESCRIPTION": "vztahuje se na všechny členy serveru",
@@ -34,6 +36,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Vyhledatelný server",
   "SERVER_BADGE_TITLE_UNKNOWN": "Neznámý",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Odebrat roli",
+  "THREAD_BROWSER_PRIVATE": "Soukromé",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "V tomto vláknu nikdo není.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Nové lidi můžeš pozvat tak, že o nich napíšeš @zmínku.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Toto vlákno nelze zobrazit",
   "VIEW": "Zobrazit"
 }

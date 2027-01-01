@@ -5,6 +5,7 @@ export const meta = { translationsPath: './people' };
 export default defineMessages({
   ACCEPT: 'Accept',
   CHANNEL_MEMBERS_A11Y_LABEL: '{title}, {count, plural, one {# member} other {# members}}',
+  FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER: 'There’s no one in this post.',
   GUILD_OWNER: 'Server Owner',
   GUILD_PARTNERED: 'Discord Partner',
   GUILD_PROFILE_CTA_ADOPT_TAG: 'Adopt Tag',
@@ -24,6 +25,7 @@ export default defineMessages({
     'Role is locked because it is your highest ranked role. Please ask a higher rank or Server Owner for help.',
   HORIZONTAL_OVERFLOW_LIST_MORE: '+ {count, number} more',
   INTERNAL_EMPLOYEE_ONLY: 'Internal Employee (Staff)',
+  MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS: 'Only people you invite and moderators can see this thread.',
   PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP: 'Server boosting since {date, date, medium}',
   PREMIUM_GUILD_TIER_0: 'No Level',
   ROLE_EVERYONE_DESCRIPTION: 'applies to all server members',
@@ -41,6 +43,9 @@ export default defineMessages({
   SETTINGS_PERMISSIONS_REMOVE_ROLE: 'Remove Role',
   STATUS_OFFLINE: 'Offline',
   STATUS_ONLINE: 'Online',
+  THREAD_BROWSER_PRIVATE: 'Private',
+  THREAD_MEMBER_LIST_EMPTY_STATE_HEADER: 'There’s no one in this thread.',
+  THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT: 'You can invite people by @mentioning them in a message.',
   THREAD_MEMBER_WITHOUT_ACCESS: 'Cannot view this thread',
   VIEW: 'View',
 });

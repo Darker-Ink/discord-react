@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Αποδοχή",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# μέλος} other {# μέλη}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Δεν υπάρχει κανείς σε αυτή τη δημοσίευση.",
   "GUILD_OWNER": "Ιδιοκτήτης διακομιστή",
   "GUILD_PARTNERED": "Συνεργάτης Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Χρήση tag",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Ο ρόλος είναι κλειδωμένος επειδή είναι ο δικός σου ανώτατος ρόλος. Ζήτησε βοήθεια από ένα άτομο με υψηλότερο ρόλο ή από τον ιδιοκτήτη του διακομιστή.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} ακόμη",
   "INTERNAL_EMPLOYEE_ONLY": "Εσωτερικός υπάλληλος (προσωπικό)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Μόνο άτομα που προσκαλείς και συντονιστές μπορούν να δουν αυτό το νήμα.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Ενίσχυση/Ενισχύσεις διακομιστή από {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Κανένα Επίπεδο",
   "ROLE_EVERYONE_DESCRIPTION": "ισχύει για όλα τα μέλη του διακομιστή",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Αφαίρεση ρόλου",
   "STATUS_OFFLINE": "Αποσυνδεδεμένος",
   "STATUS_ONLINE": "Συνδεδεμένος",
+  "THREAD_BROWSER_PRIVATE": "Ιδιωτικά",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Δεν υπάρχει κανείς σε αυτό το νήμα.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Μπορείς να προσκαλέσεις άτομα κάνοντας @mention σε αυτά σε ένα μήνυμα.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Αδυναμία προβολής αυτού του νήματος",
   "VIEW": "Προβολή"
 }

@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Aceptar",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# miembro} other {# miembros}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "No hay nadie en esta publicación.",
   "GUILD_OWNER": "Propietario del servidor",
   "GUILD_PARTNERED": "Socio de Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adoptar etiqueta",
@@ -18,6 +19,7 @@
   "HELP_ROLE_LOCKED_MINE": "El rol está bloqueado porque es tu rol de mayor rango. Pide ayuda a alguien de rango superior o al propietario del servidor.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+{count, number} más",
   "INTERNAL_EMPLOYEE_ONLY": "Empleado interno (personal)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Solo las personas a las que invites y los moderadores pueden ver este hilo.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Mejorando servidores desde {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Sin nivel",
   "ROLE_EVERYONE_DESCRIPTION": "se aplica a todos los miembros del servidor",
@@ -35,6 +37,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Eliminar rol",
   "STATUS_OFFLINE": "Sin conexión",
   "STATUS_ONLINE": "En línea",
+  "THREAD_BROWSER_PRIVATE": "Privado",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "No hay nadie en este hilo.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Puedes invitar a personas mencionándolas (@mentioning) en un mensaje.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "No puedes ver este hilo",
   "VIEW": "Ver"
 }

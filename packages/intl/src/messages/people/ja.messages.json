@@ -1,6 +1,7 @@
 {
   "ACCEPT": "追加する",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, number} 人のメンバー",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "この投稿には誰もいません。",
   "GUILD_OWNER": "サーバー管理人",
   "GUILD_PARTNERED": "Discordパートナー",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "タグを導入",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "あなたにとって最高ランクのロールなので、ロール設定はロックされています。より高いランクを持っている方かサーバー管理人に問い合わせてください。",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "と他{count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "社内従業員（スタッフ）",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "このスレッドを閲覧できるのは、招待された人とモデレーターのみです。",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "{date, date, medium}よりサーバーブースト",
   "PREMIUM_GUILD_TIER_0": "レベルなし",
   "ROLE_EVERYONE_DESCRIPTION": "はサーバーのすべてのメンバーに与えられます",
@@ -36,6 +38,9 @@
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "ロールの削除",
   "STATUS_OFFLINE": "オフライン",
   "STATUS_ONLINE": "オンライン",
+  "THREAD_BROWSER_PRIVATE": "プライベート",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "このスレッドには誰もいません。",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "メッセージで @mention することで人を招待できます。",
   "THREAD_MEMBER_WITHOUT_ACCESS": "このスレッドを閲覧できません",
   "VIEW": "表示"
 }

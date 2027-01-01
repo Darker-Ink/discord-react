@@ -7,6 +7,8 @@ import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUser, useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
 import { getVisibleMember } from '@/shared/lib/visibleUser';
 import type { User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
+import { useHasLostAccess } from '@/features/member-list/hooks/useHasLostAccess';
 import { UserMenu } from '@/features/user-menu';
 
 interface MemberRowProps {
@@ -31,6 +33,7 @@ const LoadedRow = ({ user, channelId, guildId, isOwner, index }: Omit<MemberRowP
   const itemProps = useListItem(String(index));
   const currentUser = useCurrentUser();
   const isTyping = useIsUserTyping(channelId, user.id);
+  const hasLostAccess = useHasLostAccess(channelId, user.id);
   const nickname = useClientStore('relationships', ({ relationships }) => relationships[user.id]?.nickname);
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
@@ -49,6 +52,7 @@ const LoadedRow = ({ user, channelId, guildId, isOwner, index }: Omit<MemberRowP
         currentUser={currentUser}
         isOwner={isOwner}
         ownerTooltipText={guildId ? undefined : 'Group Owner'}
+        lostPermissionTooltipText={hasLostAccess ? intl.string(t.THREAD_MEMBER_WITHOUT_ACCESS) : undefined}
         isTyping={isTyping}
         shouldAnimateStatus
         onContextMenu={openContextMenu}

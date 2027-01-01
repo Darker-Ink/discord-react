@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Aceitar",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# membro} other {# membros}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Não tem ninguém nessa postagem.",
   "GUILD_OWNER": "Dono(a) do servidor",
   "GUILD_PARTNERED": "Parceiro(a) do Discord",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Adotar tag",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "Este cargo está bloqueado pois é o seu maior cargo. Peça ajuda a um usuário de cargo mais alto ou ao(à) dono(a) do servidor.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number}",
   "INTERNAL_EMPLOYEE_ONLY": "Funcionários internos (equipe)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Apenas moderadores e usuários convidados podem ver este tópico.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Impulsionando o servidor desde {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Nenhum nível",
   "ROLE_EVERYONE_DESCRIPTION": "vale para todos os membros do servidor",
@@ -35,6 +37,9 @@
   "SERVER_BADGE_TITLE_UNKNOWN": "Desconhecido",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Remover Cargo",
   "STATUS_ONLINE": "Disponível",
+  "THREAD_BROWSER_PRIVATE": "Privado",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Não há ninguém neste tópico.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Convide pessoas @mencionando-as em uma mensagem.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Não é possível ver este tópico",
   "VIEW": "Ver"
 }

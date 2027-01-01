@@ -1,6 +1,7 @@
 {
   "ACCEPT": "Accepteren",
   "CHANNEL_MEMBERS_A11Y_LABEL": "{title}, {count, plural, one {# lid} other {# leden}}",
+  "FORUM_POST_MEMBER_LIST_EMPTY_STATE_HEADER": "Er bevindt zich niemand in deze post.",
   "GUILD_OWNER": "Eigenaar server",
   "GUILD_PARTNERED": "Discord-partner",
   "GUILD_PROFILE_CTA_ADOPT_TAG": "Tag gebruiken",
@@ -19,6 +20,7 @@
   "HELP_ROLE_LOCKED_MINE": "De rol is vergrendeld omdat het je hoogste rol is. Vraag een hogere rang of servereigenaar om hulp.",
   "HORIZONTAL_OVERFLOW_LIST_MORE": "+ {count, number} extra",
   "INTERNAL_EMPLOYEE_ONLY": "Interne werknemer (personeel)",
+  "MEMBER_LIST_PRIVATE_THREAD_INSTRUCTIONS": "Alleen mensen die je uitnodigt en moderators kunnen deze thread zien.",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Serverboosts sinds {date, date, medium}",
   "PREMIUM_GUILD_TIER_0": "Geen niveau",
   "ROLE_EVERYONE_DESCRIPTION": "van toepassing op alle serverleden",
@@ -34,6 +36,9 @@
   "SERVER_BADGE_TITLE_DISCOVERABLE": "Vindbare server",
   "SERVER_BADGE_TITLE_UNKNOWN": "Onbekend",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Rol verwijderen",
+  "THREAD_BROWSER_PRIVATE": "Privé",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_HEADER": "Er bevindt zich niemand in deze thread.",
+  "THREAD_MEMBER_LIST_EMPTY_STATE_SUBTEXT": "Je kunt mensen uitnodigen met @mention in een bericht.",
   "THREAD_MEMBER_WITHOUT_ACCESS": "Kan deze thread niet bekijken",
   "VIEW": "Bekijken"
 }

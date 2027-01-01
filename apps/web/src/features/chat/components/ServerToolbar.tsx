@@ -10,7 +10,7 @@ export const ServerToolbar = ({ channel }: { channel: Channel }) => (
     <ThreadsButton channelId={channel.id} />
     <NotificationsButton channel={channel} />
     <PinsButton channelId={channel.id} />
-    <MembersButton />
+    {!channel.thread_metadata?.archived && <MembersButton />}
     {isThread(channel) && <ThreadMoreButton thread={channel} />}
   </>
 );
