@@ -15,19 +15,15 @@ interface UsedStores {
   userSettings: StoreApi<UserSettingsState>;
 }
 
-/** Also the ones that are down, so they keep their place. The server that was joined last is first. */
-export const getGuildIdsByJoinTime = ({ guilds, unavailableIds }: GuildsState) => {
-  const newest = Object.values(guilds).sort(
-    (a, b) => Number(new Date(b.joined_at ?? 0)) - Number(new Date(a.joined_at ?? 0)),
-  );
-
-  return [...newest.map(({ id }) => id), ...unavailableIds.filter((id) => !(id in guilds))];
+/** For servers without a saved place: the newest is first. The ones that are down keep their place. */
+export const getNewestGuildIds = ({ guilds, unavailableIds }: GuildsState) => {
+  return [...Object.keys(guilds).reverse(), ...unavailableIds.filter((id) => !(id in guilds))];
 };
 
 export const createGuildListStore = ({ guilds, userSettings }: UsedStores): StoreApi<GuildListState> => {
   return createDerivedStore<GuildListState>([guilds, userSettings], { entries: [] }, (previous) => {
     const saved = userSettings.getState().settings?.guildFolders;
-    const entries = createEntries(saved, getGuildIdsByJoinTime(guilds.getState()));
+    const entries = createEntries(saved, getNewestGuildIds(guilds.getState()));
 
     return isEqual(previous.entries, entries) ? previous : { entries };
   });

@@ -11,7 +11,7 @@ import {
   type GuildListEntry,
   type GuildListTarget,
 } from '@core/guildList';
-import { getGuildIdsByJoinTime } from '@core/stores/guildList';
+import { getNewestGuildIds } from '@core/stores/guildList';
 import type { ActionContext } from './context';
 import type { SettingsActions } from './settings';
 
@@ -23,7 +23,7 @@ export const createGuildListActions = ({ stores }: ActionContext, settings: Sett
       'settings',
       'guildFolders',
       (section) => {
-        const entries = createEntries(section, getGuildIdsByJoinTime(stores.guilds.getState()));
+        const entries = createEntries(section, getNewestGuildIds(stores.guilds.getState()));
         const updated = update(entries);
 
         if (updated === entries) {

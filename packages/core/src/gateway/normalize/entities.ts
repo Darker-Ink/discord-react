@@ -15,6 +15,7 @@ export const toChannel = ({ recipients, ...channel }: RawChannel, guildId?: stri
 
 export const toMember = ({ user, ...member }: RawMember): Member => ({
   ...member,
+  ...(member.nick === '' && { nick: null }),
   user_id: member.user_id ?? user?.id ?? '',
 });
 
