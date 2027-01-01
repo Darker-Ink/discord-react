@@ -1,7 +1,7 @@
 import { APIError, isUnsolvedCaptcha } from '@discord-react/core';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
-import { getFieldErrors, useFormSubmit, type FieldErrors } from '@/features/modals';
+import { getFieldErrors, useFormSubmit, UserError, type FieldErrors } from '@/features/modals';
 import { rememberTooYoung } from '@/features/auth/lib/ageGate';
 import { EMPTY_DATE, formatDate, type DateOfBirth } from '@/features/auth/lib/dateOfBirth';
 import { loadLocationMetadata, locationStore } from '@/features/auth/lib/locationMetadata';
@@ -16,6 +16,9 @@ interface RegistrationValues {
   password: string;
   date_of_birth: DateOfBirth;
 }
+
+const UNREACHABLE =
+  "Oops! You've caught an ultra rare error. This is probably our fault, so please try again or check our status page.";
 
 const TEXT_FIELDS = ['email', 'username', 'password'] as const;
 
@@ -86,7 +89,11 @@ export const useRegistration = (onTooYoung: () => void) => {
         return;
       }
 
-      if (reason instanceof APIError && typeof reason.body.retry_after === 'number') {
+      if (!(reason instanceof APIError)) {
+        throw new UserError(UNREACHABLE);
+      }
+
+      if (typeof reason.body.retry_after === 'number') {
         cooldown.start(reason.body.retry_after);
       }
 

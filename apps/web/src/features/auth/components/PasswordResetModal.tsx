@@ -23,7 +23,7 @@ export const openPasswordResetModal = (method: PasswordResetMethod, email: strin
             spam folder.
           </>
         }
-        actions={[{ text: 'Okay', variant: 'primary', onClick: () => void onClose() }]}
+        actions={[{ text: 'Okay', onClick: () => void onClose() }]}
       />
     ),
   );

@@ -169,7 +169,12 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher, stores
       mfa?: { challenge: MfaChallenge; method: MfaMethod; code: string },
     ): Promise<MfaChallenge | 'login' | null> => {
       const response = await rest.post<LoginResponse | undefined>(Routes.auth.resetPassword, {
-        body: { token, password, ...(mfa && { method: mfa.method, code: mfa.code, ticket: mfa.challenge.ticket }) },
+        body: {
+          token,
+          password,
+          source: '/reset',
+          ...(mfa && { method: mfa.method, code: mfa.code, ticket: mfa.challenge.ticket }),
+        },
         ...FORM_REQUEST,
       });
 
