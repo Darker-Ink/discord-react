@@ -13,5 +13,6 @@
 .picture {
   width: 387px;
   height: 218px;
+  margin-block-end: 3px;
   transform: scaleX(-1);
 }
