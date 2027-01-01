@@ -1,0 +1,21 @@
+.collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+:global(.full-motion) .collapsible {
+  transition:
+    grid-template-rows 0.25s ease,
+    opacity 0.25s ease;
+}

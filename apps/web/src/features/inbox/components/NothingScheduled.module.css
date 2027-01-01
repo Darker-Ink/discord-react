@@ -1,0 +1,32 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+}
+
+/* It ends a bit over the plus. */
+.menu {
+  align-self: flex-start;
+  margin-block-end: calc(var(--space-8) - var(--space-12) - 1px);
+  margin-inline-start: var(--space-12);
+}
+
+.input {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--background-base-lower);
+}
+
+.plus {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--space-24);
+  height: var(--space-24);
+  border-radius: var(--radius-sm);
+  background: var(--interactive-background-selected);
+  color: var(--interactive-text-hover);
+}

@@ -1,0 +1,53 @@
+.message {
+  --message-background-hover: none;
+
+  position: relative;
+}
+
+.message > :last-child {
+  padding-inline-end: 0;
+  overflow: hidden;
+}
+
+/* They only tell who was meant here. */
+.message :global(.mention) {
+  pointer-events: none;
+}
+
+.jump {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--space-8);
+  inset-inline-end: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--background-surface-high);
+  box-shadow: var(--shadow-medium);
+  color: var(--text-default);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.jump:hover {
+  background: var(--background-surface-higher);
+  color: var(--interactive-text-hover);
+}
+
+.jump:active {
+  color: var(--interactive-text-active);
+}
+
+.message:hover .jump,
+.message:focus-visible .jump,
+.jump:focus-within {
+  opacity: 1;
+}
+
+.hiddenIcon {
+  color: var(--icon-muted);
+}
+
+.hiddenText {
+  color: var(--text-muted);
+}

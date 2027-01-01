@@ -1,17 +1,53 @@
-import { Clickable, Tooltip, type IconProps } from 'discord-mana';
-import type { ComponentType } from 'react';
+import clsx from 'clsx';
+import { Clickable, Mask, MaskIDs, Tooltip, type IconProps } from 'discord-mana';
+import type { ComponentType, ReactNode, Ref } from 'react';
 import styles from './TitleBarButton.module.css';
+
+const ICON_SIZE = 18;
 
 interface TitleBarButtonProps {
   icon: ComponentType<IconProps<'color'>>;
   label: string;
   onClick?: () => void;
+  ref?: Ref<HTMLElement>;
+
+  /** What it opens is open. */
+  isSelected?: boolean;
+
+  /** A red dot, for something the user should look at. */
+  hasBadge?: boolean;
 }
 
-export const TitleBarButton = ({ icon: Icon, label, onClick }: TitleBarButtonProps) => (
-  <Tooltip text={label} position="bottom" ariaHidden>
-    <Clickable className={styles.button} aria-label={label} onClick={onClick}>
-      <Icon size="sm" color="currentColor" />
-    </Clickable>
-  </Tooltip>
+const Badged = ({ children }: { children: ReactNode }) => (
+  <div className={styles.badged}>
+    <Mask mask={MaskIDs.HEADER_BAR_BADGE_BOTTOM} width={ICON_SIZE} height={ICON_SIZE}>
+      {children}
+    </Mask>
+
+    <span className={styles.badge} />
+  </div>
 );
+
+export const TitleBarButton = ({
+  icon: Icon,
+  label,
+  onClick,
+  ref,
+  isSelected = false,
+  hasBadge = false,
+}: TitleBarButtonProps) => {
+  const icon = <Icon size="sm" color="currentColor" />;
+
+  return (
+    <Tooltip text={label} position="bottom" ariaHidden>
+      <Clickable
+        innerRef={ref}
+        className={clsx(styles.button, isSelected && styles.selected)}
+        aria-label={label}
+        onClick={onClick}
+      >
+        {hasBadge ? <Badged>{icon}</Badged> : icon}
+      </Clickable>
+    </Tooltip>
+  );
+};

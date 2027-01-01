@@ -1,0 +1,11 @@
+.divider {
+  margin-block: 48px 32px;
+}
+
+.dividerText {
+  background: var(--background-surface-high);
+}
+
+.spinner {
+  margin-block: 32px;
+}

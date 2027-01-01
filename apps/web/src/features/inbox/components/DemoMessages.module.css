@@ -1,0 +1,7 @@
+.messages {
+  position: relative;
+  padding-block: var(--space-8);
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-md);
+  background: var(--background-base-lowest);
+}

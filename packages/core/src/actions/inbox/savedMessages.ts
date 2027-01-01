@@ -4,6 +4,13 @@ import type { Message, SavedMessage } from '@core/types';
 
 const PAGE_SIZE = 25;
 
+interface SaveOptions {
+  dueAt?: Date;
+
+  /** Where in the app. */
+  source?: string;
+}
+
 interface SavedMessages {
   reminders: SavedMessage[];
   bookmark_ids: string[];
@@ -105,9 +112,12 @@ export const createSavedMessageActions = ({ rest, dispatcher, stores }: ActionCo
     },
 
     /** Bookmarks a message, or reminds the user of it at `dueAt`. Saving it again changes that. */
-    save: async ({ channel_id: channelId, id }: Pick<Message, 'channel_id' | 'id'>, dueAt: Date | null = null) => {
+    save: async (
+      { channel_id: channelId, id }: Pick<Message, 'channel_id' | 'id'>,
+      { dueAt, source }: SaveOptions = {},
+    ) => {
       const saved = await rest.put<SavedMessage>(Routes.me.savedMessage(channelId, id), {
-        body: { due_at: dueAt?.toISOString() ?? null },
+        body: { due_at: dueAt?.toISOString() ?? null, source },
       });
 
       dispatcher.dispatch('SAVED_MESSAGE_CREATE', saved);

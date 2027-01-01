@@ -1,19 +1,7 @@
-import { Routes, type MessageReference } from '@discord/core';
+import { Routes } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { request } from '@/shared/lib/request';
 import type { PollRequest } from './pollDraft';
-
-export const moveScheduledMessage = (scheduledMessageId: string, date: Date) => {
-  return request('PATCH', Routes.me.scheduledMessage(scheduledMessageId), {
-    body: { scheduled_timestamp: date.toISOString() },
-  });
-};
-
-export const createReminder = ({ channel_id, id }: MessageReference, dueAt: Date) => {
-  return request('PUT', Routes.me.savedMessage(channel_id, id), {
-    body: { due_at: dueAt.toISOString(), source: 'context_menu' },
-  });
-};
 
 /** Sends a poll now, or schedules it. */
 export const sendPoll = async (channelId: string, poll: PollRequest, scheduledFor?: Date) => {

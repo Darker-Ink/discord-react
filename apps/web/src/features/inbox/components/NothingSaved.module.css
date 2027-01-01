@@ -1,0 +1,6 @@
+/* On the first message, where it was right-clicked. */
+.menu {
+  position: absolute;
+  inset-inline-start: 300px;
+  margin-block-start: -7px;
+}

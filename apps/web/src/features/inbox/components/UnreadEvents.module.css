@@ -1,0 +1,18 @@
+.icon {
+  flex: none;
+  margin-inline-end: var(--space-4);
+}
+
+.events > * {
+  border-width: 0;
+  border-radius: 0;
+}
+
+.events > *,
+.events > :hover {
+  background: var(--background-base-low);
+}
+
+.events > :not(:last-child) {
+  margin-block-end: 2px;
+}

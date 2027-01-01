@@ -1,0 +1,23 @@
+.tutorial {
+  display: flex;
+  gap: 16px;
+  margin-block: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--background-base-lowest);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--background-base-low);
+  color: var(--interactive-text-default);
+}
+
+.button {
+  margin-block-start: 8px;
+}

@@ -1,0 +1,15 @@
+.button {
+  display: flex;
+  flex: none;
+  padding: var(--space-4);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.collapsed {
+  transform: rotate(-90deg);
+}
+
+:global(.full-motion) .chevron {
+  transition: transform 0.2s ease;
+}

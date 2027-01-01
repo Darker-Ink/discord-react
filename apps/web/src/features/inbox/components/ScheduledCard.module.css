@@ -1,0 +1,14 @@
+.withAttachments > :first-child {
+  margin-block-end: 2px;
+}
+
+/* Below the text of the message. */
+.attachments {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin-block-end: var(--space-12);
+  margin-inline-end: var(--space-16);
+  padding-inline-start: 72px;
+  color: var(--text-muted);
+}

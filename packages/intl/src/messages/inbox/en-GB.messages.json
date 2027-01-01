@@ -1,0 +1,19 @@
+{
+  "FOR_LATER_INTRO_BOOKMARKS_TITLE": "Collect your favourite memories",
+  "FOR_LATER_INTRO_DEMO_MESSAGE_1": "Concert tickets go on sale Friday at 10 AM!",
+  "FOR_LATER_INTRO_REMINDERS_BODY_WEB": "Right-click any message and pick **{itemName}**. We’ll nudge you here when it’s due.",
+  "FOR_LATER_INTRO_REMINDERS_TITLE": "Stay organised, never forget a follow-up",
+  "INBOX_ERROR_BODY": "The Inbox hit a snag. Please close and re-open it.",
+  "MARK_GUILD_AS_READ": "Mark Server as Read",
+  "MESSAGE_REMINDERS_THIS_MORNING": "Today at 9:00 AM",
+  "RECENT_MENTIONS_EMPTY_STATE_TIP": "Whenever someone mentions you, it will be saved here for 7 days.",
+  "SCHEDULED_MESSAGES_FAILED_SEND_FORBIDDEN": "Message could not be sent. Permission was denied",
+  "SCHEDULED_MESSAGES_INTRO_BODY": "Draft your message then click the plus button and pick **Schedule Message** to choose when to send. We’ll handle the rest.",
+  "SCHEDULED_MESSAGES_SUCCESSFULLY_DELETED": "Successfully cancelled the message.",
+  "SCHEDULED_MESSAGE_CHANNEL_NOT_FOUND": "Scheduled message’s channel not found.",
+  "UNREADS_EMPTY_STATE_TIP": "Open the inbox by pressing CTRL+I and mark your top message as read with CTRL+Shift+E.",
+  "UNREADS_EMPTY_STATE_TIP_MAC": "Open the inbox by pressing CMD+I and mark your top message as read with CMD+Shift+E.",
+  "UNREADS_TAB_LABEL": "Unread",
+  "UNREADS_TUTORIAL_HEADER": "Stay up to date with the latest messages!",
+  "UNREADS_VIEW_CHANNEL": "View all unread"
+}

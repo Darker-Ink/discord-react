@@ -14,3 +14,5 @@ export {
 
 export { pinOrExplain, unpinOrExplain } from './lib/pins';
 export { messageModals } from './modals';
+export { addBookmark, addReminder } from './lib/reminders';
+export { renderReminderItems } from './lib/renderReminderItems';

@@ -8,11 +8,11 @@ import { intl, t } from '@discord/i18n';
 interface CustomReminderModalProps extends ModalRenderProps {
   message: MessageReference;
 
-  /** Opens the inbox on the reminders, for when there are too many. */
-  onManage?: () => void;
+  /** The user sees the reminder already. */
+  isQuiet?: boolean;
 }
 
-export const CustomReminderModal = ({ message, onManage, ...props }: CustomReminderModalProps) => {
+export const CustomReminderModal = ({ message, isQuiet, ...props }: CustomReminderModalProps) => {
   const [openedAt] = useState(() => new Date());
   const [date, setDate] = useState(openedAt);
 
@@ -22,7 +22,7 @@ export const CustomReminderModal = ({ message, onManage, ...props }: CustomRemin
       title={intl.string(t.MESSAGE_REMINDERS_SET_CUSTOM)}
       confirmText={intl.string(t.SAVE)}
       variant="primary"
-      onConfirm={() => void addReminder(message, date, onManage)}
+      onConfirm={() => void addReminder(message, date, { isQuiet })}
     >
       <DateTimeFields value={date} onChange={setDate} minDate={openedAt} gap={8} />
     </ConfirmModal>

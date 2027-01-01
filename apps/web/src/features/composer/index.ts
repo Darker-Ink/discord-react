@@ -2,6 +2,7 @@ import './lib/sendErrors';
 
 export { Composer } from './components/Composer';
 export { DirectMessageInput } from './components/DirectMessageInput';
+export { EditInput } from './components/EditInput';
 export { MessageEditor } from './components/MessageEditor';
 export { StarterInput, type StarterMessage } from './components/StarterInput';
 export { useFileDrop } from './hooks/useFileDrop';

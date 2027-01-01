@@ -1,0 +1,8 @@
+.message {
+  --message-background-hover: none;
+}
+
+.message > :first-child {
+  margin-block: var(--space-12);
+  overflow: hidden;
+}

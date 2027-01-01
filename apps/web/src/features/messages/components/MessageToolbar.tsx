@@ -30,7 +30,7 @@ import { openForward } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useMessageThread } from '@/features/messages/hooks/useMessageThread';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
-import { useShiftKey } from '@/features/messages/hooks/useShiftKey';
+import { useShiftKey } from '@/shared/hooks/useShiftKey';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import {
   copy,

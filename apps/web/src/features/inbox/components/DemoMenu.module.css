@@ -1,0 +1,23 @@
+.menu {
+  z-index: 1;
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--background-surface-highest);
+  box-shadow: var(--shadow-high);
+}
+
+.item {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-xs);
+  color: var(--interactive-text-default);
+  white-space: nowrap;
+}
+
+.highlighted {
+  background: var(--interactive-background-hover);
+  color: var(--interactive-text-hover);
+}

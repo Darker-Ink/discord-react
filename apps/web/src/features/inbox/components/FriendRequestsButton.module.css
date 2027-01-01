@@ -1,0 +1,21 @@
+.button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 32px;
+  padding-inline: 8px;
+  border: 1px solid var(--control-secondary-border-default);
+  border-radius: 8px;
+  background: var(--control-secondary-background-default);
+  color: var(--control-secondary-text-default);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--control-secondary-background-hover);
+  color: var(--interactive-text-active);
+}
+
+.count {
+  color: var(--text-default);
+}

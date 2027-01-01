@@ -1,18 +1,21 @@
+import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { layout } from '@discord/settings';
 import { CircleQuestionIcon } from 'discord-mana';
-import { InboxButton } from './InboxButton';
-import { TitleBarButton } from './TitleBarButton';
+import { InboxButton } from '@/features/inbox';
+import { TitleBarButton } from '@/shared/components/TitleBarButton';
 import styles from './TitleBar.module.css';
 
-/** They don't do anything yet. */
+const openHelp = () => void window.open(DiscordURL.Support, '_blank', 'noopener,noreferrer');
+
 export const TitleBarButtons = () => {
   const hasHelpButton = layout.use('helpButton');
 
   return (
     <div className={styles.buttons}>
       <InboxButton />
-      {hasHelpButton && <TitleBarButton icon={CircleQuestionIcon} label={intl.string(t.HELP)} />}
+
+      {hasHelpButton && <TitleBarButton icon={CircleQuestionIcon} label={intl.string(t.HELP)} onClick={openHelp} />}
     </div>
   );
 };

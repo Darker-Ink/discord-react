@@ -1,0 +1,8 @@
+/* The header sticks to the top of the list, so nothing around it can scroll. */
+.card {
+  margin-block-end: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--background-surface-higher);
+  overflow: clip;
+}

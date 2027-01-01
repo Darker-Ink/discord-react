@@ -2,8 +2,8 @@ import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Modal, showToast, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
-import { moveScheduledMessage } from '@/features/message-modals/lib/actions';
 import { getScheduleError } from '@/features/message-modals/lib/schedule';
+import { client } from '@/shared/lib/client';
 import { showInboxTip } from '@/shared/lib/inboxTip';
 import { ScheduleFields } from './ScheduleFields';
 
@@ -21,7 +21,7 @@ export const EditScheduledMessageModal = ({ scheduledMessageId, value, ...props 
     setIsSaving(true);
 
     try {
-      await moveScheduledMessage(scheduledMessageId, date);
+      await client.scheduledMessages.edit(scheduledMessageId, { sendAt: date.getTime() });
 
       showInboxTip({ text: intl.string(t.SCHEDULED_MESSAGES_SUCCESSFULLY_EDITED), icon: 'clock' });
       onClose();

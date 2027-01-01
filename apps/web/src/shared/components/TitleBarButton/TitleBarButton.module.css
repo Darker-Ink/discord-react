@@ -13,7 +13,29 @@
   color: var(--interactive-icon-hover);
 }
 
+.button.selected,
+.button:active {
+  color: var(--interactive-icon-active);
+}
+
 .button:active {
   background: var(--interactive-background-active);
-  color: var(--interactive-icon-active);
+}
+
+.badged {
+  position: relative;
+  display: flex;
+}
+
+.badge {
+  --badge-size: 6px;
+  --badge-offset: calc(25% - var(--badge-size) / 2);
+
+  position: absolute;
+  inset-block-end: var(--badge-offset);
+  inset-inline-end: var(--badge-offset);
+  width: var(--badge-size);
+  height: var(--badge-size);
+  border-radius: 50%;
+  background: var(--background-feedback-notification);
 }

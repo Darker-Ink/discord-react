@@ -1,0 +1,14 @@
+.status {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12);
+  border-block-end: 1px solid var(--border-subtle);
+  background: var(--background-base-low);
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--text-feedback-critical);
+}
