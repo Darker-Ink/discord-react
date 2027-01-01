@@ -30,6 +30,7 @@ export * from './rest';
 export * from './search';
 export * from './scheduledEvents';
 export * from './serverHubs';
+export * from './spotify';
 export * from './stores';
 export * from './threads';
 export * from './types';

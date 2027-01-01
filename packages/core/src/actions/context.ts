@@ -26,6 +26,9 @@ export interface ActionContext {
   /** Null where there can't be calls. */
   voiceBrowser: VoiceBrowser | null;
 
+  /** Opens the Spotify app. Missing where it isn't installed. */
+  openSpotify?: () => void;
+
   /** For end-to-end encrypted calls. */
   encryption?: EncryptionLibrary;
 }

@@ -53,6 +53,7 @@ import { createSearchActions } from './search';
 import { createScheduledEventActions } from './scheduledEvents';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
+import { createSpotifyActions } from './spotify';
 import { createStreamActions } from './streams';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
@@ -192,6 +193,7 @@ export const createActions = (context: ActionContext) => {
     settings,
     scheduledEvents: createScheduledEventActions(context, stages),
     scheduledMessages: createScheduledMessageActions(context, uploader),
+    spotify: createSpotifyActions(context),
     stages,
     subscriptions: createSubscriptionActions(context),
     threads,

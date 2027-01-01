@@ -24,6 +24,9 @@ export interface ClientOptions extends ChallengeHandlers {
   /** What calls are made with. It's the browser's own WebRTC where there is one. Without one, the user only shows up in the channel. */
   voiceBrowser?: VoiceBrowser | null;
 
+  /** Opens the Spotify app, to play something in it. Only where it's installed. */
+  openSpotify?: () => void;
+
   /** Most calls need it. They refuse clients without end-to-end encryption. */
   encryption?: EncryptionLibrary;
 }
@@ -36,6 +39,7 @@ export const createClient = ({
   storage,
   endpoints: overrides,
   voiceBrowser = createVoiceBrowser(),
+  openSpotify,
   encryption,
 }: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
@@ -81,6 +85,7 @@ export const createClient = ({
     stores,
     storage,
     voiceBrowser,
+    openSpotify,
     encryption,
     ...readers,
   });

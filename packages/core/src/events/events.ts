@@ -15,6 +15,7 @@ import type { ScheduledEventClientEvents } from './client/scheduledEvents';
 import type { ServerPageClientEvents } from './client/serverPages';
 import type { SettingsClientEvents } from './client/settings';
 import type { VoiceClientEvents } from './client/voice';
+import type { SpotifyClientEvents } from './client/spotify';
 import type { UnreadClientEvents } from './client/unreads';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
@@ -29,6 +30,7 @@ export type LogoutReason = 'user' | 'invalid-token' | 'switch';
 export interface ClientEvents
   extends
     ExpressionClientEvents,
+    SpotifyClientEvents,
     GameClientEvents,
     GuildClientEvents,
     InteractionClientEvents,

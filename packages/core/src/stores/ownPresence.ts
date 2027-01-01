@@ -2,12 +2,16 @@ import type { StoreApi } from 'zustand/vanilla';
 import { ActivityType } from '@core/constants';
 import { isEqual } from '@core/lib';
 import { getShownActivities } from '@core/presences';
+import { createSpotifyActivity } from '@core/spotify/createSpotifyActivity';
 import type { Activity, Status } from '@core/types';
 import { getCustomStatus } from '@core/userSettings';
+import type { AccountState } from './account';
 import { createDerivedStore } from './createDerivedStore';
+import type { CurrentUserState } from './currentUser';
 import type { GuildsState } from './guilds';
 import type { IdleState } from './idle';
 import { getRemoteActivities, type SessionsState } from './sessions';
+import { getSpotifyPlaying, type SpotifyState } from './spotify';
 import type { UserSettingsState } from './userSettings';
 
 /** What others see of the user. The gateway only sends the presences of other people. */
@@ -26,6 +30,9 @@ export interface OwnPresenceState {
 }
 
 interface UsedStores {
+  currentUser: StoreApi<CurrentUserState>;
+  account: StoreApi<AccountState>;
+  spotify: StoreApi<SpotifyState>;
   userSettings: StoreApi<UserSettingsState>;
   idle: StoreApi<IdleState>;
   sessions: StoreApi<SessionsState>;
@@ -36,6 +43,19 @@ const getStatus = (saved: string | undefined, isIdle: boolean) => {
   const status = !saved || saved === 'unknown' ? 'online' : (saved as Status);
 
   return status === 'online' && isIdle ? 'idle' : status;
+};
+
+/** Only while the user is there, and when they want it on their connected account. */
+const getMusic = ({ currentUser, account, spotify, idle }: UsedStores) => {
+  const playing = getSpotifyPlaying(spotify.getState());
+
+  const connection = account
+    .getState()
+    .connections.find(({ id, type }) => type === 'spotify' && id === playing?.accountId);
+
+  return playing && connection?.show_activity && idle.getState().idleSince === null
+    ? createSpotifyActivity(playing, currentUser.getState().user?.id ?? '', spotify.getState().host?.partyId)
+    : null;
 };
 
 const isHidden = (status: Status) => status === 'invisible' || status === 'unknown';
@@ -65,7 +85,8 @@ const calculate = (stores: UsedStores): OwnPresenceState => {
   };
 
   const customStatus = isHidden(status) ? null : getCustomStatus(settings, findEmoji);
-  const localActivities = customStatus ? [customStatus] : [];
+  const music = isHidden(status) ? null : getMusic(stores);
+  const localActivities = [customStatus, music].filter((activity) => activity !== null);
   const remoteActivities = getRemoteActivities(sessions).filter(({ type }) => type !== ActivityType.Custom);
 
   return {
@@ -86,9 +107,13 @@ const NOT_READY: OwnPresenceState = {
 };
 
 export const createOwnPresenceStore = (stores: UsedStores) => {
-  return createDerivedStore([stores.userSettings, stores.idle, stores.sessions], NOT_READY, (previous) => {
-    const next = calculate(stores);
+  return createDerivedStore(
+    [stores.userSettings, stores.idle, stores.sessions, stores.account, stores.spotify],
+    NOT_READY,
+    (previous) => {
+      const next = calculate(stores);
 
-    return isEqual(next, previous) ? previous : next;
-  });
+      return isEqual(next, previous) ? previous : next;
+    },
+  );
 };

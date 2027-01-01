@@ -76,6 +76,9 @@ export interface Activity extends Partial<Omit<GatewayActivity, 'type' | 'name' 
 
   name: string;
   emoji?: { id?: string | null; name: string; animated?: boolean } | null;
+
+  /** Who sends it gives it. Others have to ask for it, with `Routes.users.activityMetadata`. */
+  metadata?: Record<string, unknown>;
 }
 
 export interface Relationship {

@@ -894,6 +894,10 @@ export const ErrorCode = {
   TooManyFriendRequests: 30078,
   Unauthorized: 40001,
   UserBanned: 40007,
+
+  /** The user took the access of Discord away on the other platform's side. */
+  ConnectionRevoked: 40012,
+
   VerificationRequired: 40002,
   OpeningDirectMessagesTooFast: 40003,
   SendMessagesTemporarilyDisabled: 40004,

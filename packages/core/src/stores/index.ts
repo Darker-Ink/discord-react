@@ -48,6 +48,7 @@ export * from './scheduledEvents';
 export * from './scheduledMessages';
 export * from './search';
 export * from './session';
+export * from './spotify';
 export * from './sessions';
 export * from './slowmode';
 export * from './threadMemberLists';
