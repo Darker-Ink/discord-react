@@ -8,6 +8,8 @@ import messageInView from '@/features/notifications/assets/message-in-view.mp3';
 import message from '@/features/notifications/assets/message.mp3';
 import mute from '@/features/notifications/assets/mute.mp3';
 import outgoingRing from '@/features/notifications/assets/outgoing-ring.mp3';
+import pushToTalkStart from '@/features/notifications/assets/ptt-start.mp3';
+import pushToTalkStop from '@/features/notifications/assets/ptt-stop.mp3';
 import streamStart from '@/features/notifications/assets/stream-start.mp3';
 import streamStop from '@/features/notifications/assets/stream-stop.mp3';
 import undeafen from '@/features/notifications/assets/undeafen.mp3';
@@ -31,6 +33,8 @@ export const SOUND_FILES = {
   cameraOn,
   cameraOff,
   disconnect,
+  pushToTalkStart,
+  pushToTalkStop,
   userJoin,
   userLeave,
   userMoved,

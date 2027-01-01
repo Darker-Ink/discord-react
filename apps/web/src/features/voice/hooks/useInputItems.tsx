@@ -1,3 +1,4 @@
+import { applyInputProfile } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuControlItem } from 'discord-mana';
 import styles from '@/features/voice/components/AudioMenu.module.css';
@@ -12,7 +13,7 @@ export const useInputItems = () => {
   const settings = useClientStore('voiceSettings', (state) => state.settings);
   const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId !== null);
   const devices = useDeviceItem('input');
-  const isPushToTalk = settings.inputMode === 'push-to-talk';
+  const isPushToTalk = applyInputProfile(settings).inputMode === 'push-to-talk';
 
   return {
     devices,

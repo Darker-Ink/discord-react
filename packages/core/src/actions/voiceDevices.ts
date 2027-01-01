@@ -3,7 +3,9 @@ import { getUserVolume, changeSavedVolume, getKindOfVolume, type UserVolume } fr
 import type { RtcKind, VoiceSettings } from '@core/types';
 import type { ShownVideo } from '@core/voice/connection/types';
 import { getCameraConstraints } from '@core/voice/media/cameraConstraints';
+import { applyInputProfile } from '@core/voice/inputProfile';
 import { getMicrophoneConstraints } from '@core/voice/media/createMicrophone';
+import { DEFAULT_VOICE_SETTINGS } from '@core/stores';
 import type { VoiceSession } from '@core/voice/session';
 import type { ActionContext } from './context';
 import type { SettingsActions } from './settings';
@@ -13,6 +15,9 @@ const SAVE_DELAY = SECOND / 2;
 
 /** How often a test says how loud the microphone is, in milliseconds. */
 const LEVEL_INTERVAL = 20;
+
+/** In decibels. Nothing is quieter. */
+const SILENCE = -100;
 
 /** Discord saves a volume soon after the user let go of the slider. */
 const VOLUME_DELAY = 2 * SECOND;
@@ -117,29 +122,43 @@ export const createVoiceDeviceActions = (
      */
     watchMicrophone: (onLevel: (level: number) => void) => session?.microphone.watchLevel(onLevel) ?? (() => undefined),
 
-    /** Opens the microphone outside of a call, and plays it back. `onLevel` gets decibels from -100 to 0. */
-    testMicrophone: async (onLevel: (level: number) => void): Promise<MicrophoneTest | null> => {
+    /** Everything as it was at first, and everyone as loud as usual again. */
+    resetSettings: () => {
+      dispatcher.dispatch('VOICE_SETTINGS_CHANGE', DEFAULT_VOICE_SETTINGS);
+      dispatcher.dispatch('VOICE_SELF_UPDATE', { selfMute: false, selfDeaf: false });
+
+      settings.edit('settings', 'audioContextSettings', (section) => {
+        section.user = {};
+        section.stream = {};
+      });
+    },
+
+    /**
+     * Opens the microphone outside of a call. `onLevel` gets decibels from -100 to 0. Only one with `isHeard` plays it
+     * back. Throws when the user doesn't allow it.
+     */
+    testMicrophone: async (
+      onLevel: (level: number) => void,
+      { isHeard = true }: { isHeard?: boolean } = {},
+    ): Promise<MicrophoneTest | null> => {
       if (!session) {
         return null;
       }
 
       const { browser } = session;
-
-      const track = await browser.openMicrophone(
-        await getMicrophoneConstraints(browser, stores.voiceSettings.getState().settings),
-      );
-
+      const voice = applyInputProfile(stores.voiceSettings.getState().settings);
+      const track = await browser.openMicrophone(await getMicrophoneConstraints(browser, voice));
       const meter = browser.createMeter(track);
-      const player = browser.createPlayer(track, () => undefined);
-      const timer = setInterval(() => onLevel(meter.getPeak()), LEVEL_INTERVAL);
+      const player = isHeard ? browser.createPlayer(track, () => undefined) : null;
+      const timer = setInterval(() => onLevel(Math.max(meter.getPeak(), SILENCE)), LEVEL_INTERVAL);
 
-      player.setDevice(stores.voiceSettings.getState().settings.outputDeviceId);
+      player?.setDevice(voice.outputDeviceId);
 
       return {
         stop: () => {
           clearInterval(timer);
           meter.destroy();
-          player.destroy();
+          player?.destroy();
           track.stop();
         },
       };

@@ -117,6 +117,11 @@ export interface SliderControlProps {
   passThroughVerticalArrowKeys?: boolean;
   inputRef?: Ref<HTMLInputElement>;
   tabIndex?: number;
+  /** Colors of the bar, before and after the thumb. */
+  fillColor?: string;
+  barColor?: string;
+  /** Darkens the bar up to this percentage, like for how loud the microphone is. */
+  level?: number;
 }
 
 const SliderControl = ({
@@ -141,6 +146,9 @@ const SliderControl = ({
   passThroughVerticalArrowKeys = false,
   inputRef: inputRefProp,
   tabIndex,
+  fillColor,
+  barColor,
+  level,
 }: SliderControlProps) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const grabberRef = useRef<HTMLDivElement>(null);
@@ -246,9 +254,14 @@ const SliderControl = ({
             );
           })}
         </div>
-        <div className={styles.bar}>
-          <div className={styles.barFill} style={{ width: position }} />
+        <div className={styles.bar} style={{ background: barColor }}>
+          <div className={styles.barFill} style={{ width: position, background: fillColor }} />
         </div>
+        {level != null ? (
+          <div className={clsx(styles.bar, styles.level)}>
+            <div className={styles.levelFill} style={{ width: `${level}%` }} />
+          </div>
+        ) : null}
         <div className={styles.track} ref={trackRef}>
           <Tooltip
             text={snaps || hideTooltip ? null : valueText}

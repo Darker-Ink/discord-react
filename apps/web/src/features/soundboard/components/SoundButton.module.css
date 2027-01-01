@@ -27,6 +27,14 @@
   cursor: pointer;
 }
 
+.choosable:focus-within {
+  background: var(--background-mod-normal);
+}
+
+.choosable:hover {
+  background: var(--background-mod-strong);
+}
+
 .usable.playing {
   border-color: var(--brand-500);
 }
@@ -72,6 +80,10 @@
   transition: opacity 0.2s ease;
 }
 
+.choosable .overlay {
+  background: none;
+}
+
 .sound:hover .overlay,
 .sound:focus-within .overlay {
   opacity: 1;
@@ -99,6 +111,11 @@
 .action:hover,
 .action:focus {
   color: var(--interactive-text-hover);
+}
+
+.action.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .reason {

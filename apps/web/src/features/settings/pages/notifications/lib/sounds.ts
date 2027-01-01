@@ -1,45 +1,18 @@
-import { intl, t, type PlainMessage } from '@discord/i18n';
-import { sounds } from '@discord/settings';
-import { previewSound, stopSoundPreview, type NotificationSound } from '@/features/notifications';
+import { intl, t } from '@discord/i18n';
+import { stopSoundPreview } from '@/features/notifications';
 import { category, link, list, related, toggle } from '@/features/settings/lib/nodes/define';
-import type { ToggleInput } from '@/features/settings/lib/nodes/types';
-import { accountSetting, deviceSetting } from '@/features/settings/lib/values';
+import { isMuted, soundToggle, useIsSoundOn } from '@/features/settings/lib/soundToggle';
+import { accountSetting } from '@/features/settings/lib/values';
 
-const isMuted = deviceSetting(sounds, 'isMuted');
 const focusMode = accountSetting('quietMode');
-
-/** While everything is muted, all switches look off. */
-const useIsOn = (sound: NotificationSound) => {
-  const isOn = deviceSetting(sounds, sound).useValue();
-  const isEverythingMuted = isMuted.useValue();
-
-  return isOn && !isEverythingMuted;
-};
 
 /** Focus mode keeps messages quiet. */
 const useIsMessageOn = () => {
-  const isOn = useIsOn('message');
+  const isOn = useIsSoundOn('message');
   const isFocused = focusMode.useValue();
 
   return isOn && !isFocused;
 };
-
-interface SoundInput extends Partial<ToggleInput> {
-  key: string;
-  title: PlainMessage;
-  sound: NotificationSound;
-}
-
-const soundToggle = ({ sound, ...input }: SoundInput) =>
-  toggle({
-    useDescription: () =>
-      intl.format(t.USER_SETTINGS_NOTIFICATIONS_PREVIEW_SOUND_LINK, { onClick: () => previewSound(sound) }),
-
-    useIsDisabled: isMuted.useValue,
-    ...deviceSetting(sounds, sound),
-    useValue: () => useIsOn(sound),
-    ...input,
-  });
 
 const newMessage = soundToggle({
   key: 'sounds_list_item_message1',
@@ -64,7 +37,7 @@ const messageInView = soundToggle({
   sound: 'messageInView',
 
   useValue: () => {
-    const isOn = useIsOn('messageInView');
+    const isOn = useIsSoundOn('messageInView');
     const isMessageOn = useIsMessageOn();
 
     return isOn && isMessageOn;

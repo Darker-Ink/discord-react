@@ -89,8 +89,14 @@ export interface RtcConnectionInfo {
 
 export type VoiceInputMode = 'voice-activity' | 'push-to-talk';
 
+/** Everything for a clear voice, nothing that changes it, or what the user chose themselves. */
+export type VoiceInputProfile = 'voice-isolation' | 'studio' | 'custom';
+
 /** How this device records and plays. It isn't synced, because every device is different. */
 export interface VoiceSettings {
+  /** Goes before some of the others, see `applyInputProfile`. */
+  inputProfile: VoiceInputProfile;
+
   inputMode: VoiceInputMode;
 
   /** In decibels, from -100 to 0. What's louder is sent. */
@@ -115,7 +121,7 @@ export interface VoiceSettings {
   /** In percent, 100 at most. How loud others hear the user. */
   inputVolume: number;
 
-  /** In percent. Browsers can't play louder than 100. */
+  /** In percent. It can be more than 100, but browsers don't play it louder. */
   outputVolume: number;
 }
 

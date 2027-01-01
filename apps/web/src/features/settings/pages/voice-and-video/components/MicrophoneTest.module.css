@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.test {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-16);
+  align-items: center;
+  margin-block: var(--space-4);
+}
+
+.button {
+  display: grid;
+}
+
+.button > * {
+  grid-area: 1 / 1;
+}
+
+.sizer {
+  visibility: hidden;
+}
+
+.level {
+  min-width: 0;
+}
+
+.captionRegion {
+  display: contents;
+}
+
+.caption {
+  grid-column: 2;
+  min-height: var(--space-32);
+  margin-inline-start: 2px;
+}
+
+.help {
+  margin-inline-start: 4px;
+}

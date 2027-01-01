@@ -10,8 +10,8 @@ import { useSounds } from './useSounds';
 const MAX_TOP = 3;
 
 /** Everything in the picker, from what the user likes to the sounds of other servers. */
-export const useSoundSections = (channel: Channel) => {
-  const guildId = channel.guild_id;
+export const useSoundSections = (channel: Channel | null) => {
+  const guildId = channel?.guild_id;
   const { isLoading, guild, otherGuilds, sounds, known, favorites, frequent } = useSounds(channel);
   const topIds = useClientStore('topExpressions', (state) => (guildId ? state.sounds[guildId]?.value : undefined));
   const hasNitro = useNitroFeature('customSounds');

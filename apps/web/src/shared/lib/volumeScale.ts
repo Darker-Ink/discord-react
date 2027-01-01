@@ -3,7 +3,18 @@ const MAX = 100;
 /** Loudness isn't heard evenly, so the lower half of a slider gets more room. */
 const CURVE = 2.8;
 
-/** What a slider shows for a volume, both in percent. */
-export const toSliderValue = (volume: number) => MAX * Math.min(volume / MAX, 1) ** (1 / CURVE);
+/** Above 100 percent, twice as far on the slider is this much louder, in decibels. */
+const DECIBELS = 6;
 
-export const fromSliderValue = (value: number) => MAX * (value / MAX) ** CURVE;
+/** What a slider shows for a volume, both in percent. */
+export const toSliderValue = (volume: number) => {
+  const ratio = volume / MAX;
+
+  return MAX * (ratio < 1 ? ratio ** (1 / CURVE) : 1 + (20 * Math.log10(ratio)) / DECIBELS);
+};
+
+export const fromSliderValue = (value: number) => {
+  const ratio = value / MAX;
+
+  return MAX * (ratio < 1 ? ratio ** CURVE : 10 ** (((ratio - 1) * DECIBELS) / 20));
+};

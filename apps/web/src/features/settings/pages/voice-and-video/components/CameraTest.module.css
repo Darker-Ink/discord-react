@@ -1,0 +1,17 @@
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  background-color: var(--background-base-lower);
+  border: 1px solid var(--background-base-lowest);
+  border-radius: var(--radius-xs);
+}
+
+/* People see themselves like in a mirror. */
+.picture {
+  width: 387px;
+  height: 218px;
+  transform: scaleX(-1);
+}

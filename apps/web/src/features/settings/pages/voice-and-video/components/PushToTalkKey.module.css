@@ -1,0 +1,6 @@
+.recorder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: clamp(160px, 30vw, 300px);
+  min-width: 0;
+}

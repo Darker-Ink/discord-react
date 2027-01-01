@@ -145,6 +145,16 @@
   background-color: var(--slider-indicator-background);
   border: 1px solid hsla(0, 0%, 100%, 0.1);
 }
+.slider .level {
+  background: transparent;
+  position: absolute;
+  width: 100%;
+}
+.levelFill {
+  background-color: var(--opacity-black-24);
+  height: 100%;
+  transition: width 35ms ease;
+}
 :global(.enable-forced-colors) .barFill {
   background: Highlight;
 }

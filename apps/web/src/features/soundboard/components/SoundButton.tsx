@@ -24,7 +24,7 @@ const TOOLTIP_DELAY = 500;
 
 interface SoundButtonProps {
   sound: SoundboardSound;
-  channel: Channel;
+  channel: Channel | null;
 
   /** The user can't play anything now, like while they're deafened. */
   isDisabled: boolean;
@@ -37,6 +37,9 @@ interface SoundButtonProps {
 
   reason?: 'favorite' | 'frequent' | null;
 
+  /** Called in place of playing the sound. */
+  onSelect?: (sound: SoundboardSound) => void;
+
   onHover?: () => void;
 }
 
@@ -48,6 +51,7 @@ export const SoundButton = ({
   isLocked = false,
   isFavorite,
   reason = null,
+  onSelect,
   onHover,
 }: SoundButtonProps) => {
   const { sound_id: id, name, emoji_id: emojiId, emoji_name: emojiName } = sound;
@@ -55,6 +59,14 @@ export const SoundButton = ({
   const [isOnAction, setOnAction] = useState(false);
   const hasEmoji = Boolean(emojiId || emojiName);
   const names = { emojiName: emojiName ?? '', soundName: name };
+
+  const press = () => {
+    if (onSelect) {
+      onSelect(sound);
+    } else if (channel) {
+      playSound(channel.id, sound);
+    }
+  };
 
   const actionProps = {
     className: styles.actionArea,
@@ -66,9 +78,14 @@ export const SoundButton = ({
     <div className={styles.wrapper} onMouseEnter={onHover}>
       <Tooltip text={name} shouldShow={!isOnAction} delay={TOOLTIP_DELAY}>
         <ClickableContainer
-          className={clsx(styles.sound, !isDisabled && !isLocked && styles.usable, isPlaying && styles.playing)}
+          className={clsx(
+            styles.sound,
+            !isDisabled && !isLocked && styles.usable,
+            isPlaying && styles.playing,
+            onSelect && styles.choosable,
+          )}
           aria-label={intl.formatToPlainString(t.SOUNDBOARD_PLAY_SOUND, names)}
-          onClick={isDisabled || isLocked ? undefined : () => playSound(channel.id, sound)}
+          onClick={isDisabled || isLocked ? undefined : press}
         >
           <div className={clsx(styles.info, hasEmoji && styles.hasEmoji)} aria-hidden>
             {hasEmoji && <Emoji className={styles.emoji} emojiId={emojiId} emojiName={emojiName} />}
@@ -91,7 +108,7 @@ export const SoundButton = ({
             {isLocked ? (
               <LockIcon className={styles.icon} size="custom" color="currentColor" />
             ) : (
-              <PlayIcon className={styles.icon} size="custom" color="currentColor" />
+              !onSelect && <PlayIcon className={styles.icon} size="custom" color="currentColor" />
             )}
 
             <div {...actionProps}>

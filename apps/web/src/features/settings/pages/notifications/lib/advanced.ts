@@ -53,7 +53,7 @@ export const advancedCategory = category({
       key: 'notifications_advanced_accordion',
       title: t.SHOW_ADVANCED_NOTIFICATION_SETTINGS,
       expandedTitle: t.HIDE_ADVANCED_NOTIFICATION_SETTINGS,
-      useDescription: () => describeItems([mobileDelay, speechCommand, spokenMessages]),
+      useDescription: () => describeItems([mobileDelay, speechCommand, spokenMessages], { isSentence: true }),
       items: [mobileDelay, speechCommand, spokenMessages],
     }),
   ],

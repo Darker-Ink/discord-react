@@ -2,6 +2,7 @@ import { ChannelType } from 'discord-api-types/v10';
 import { Permissions } from '@core/constants';
 import type { PermissionReader } from '@core/permissions';
 import type { Stores } from '@core/stores';
+import { applyInputProfile } from './inputProfile';
 
 /**
  * Without the permission for voice activity, people can only speak while they hold a key. Stages have nobody who could
@@ -23,7 +24,7 @@ export const isVoiceMuted = (stores: Stores, permissions: PermissionReader) => {
     selfDeaf ||
     errors.microphone !== null ||
     (channelId !== null &&
-      settings.inputMode === 'voice-activity' &&
+      applyInputProfile(settings).inputMode === 'voice-activity' &&
       !canUseVoiceActivity(stores, permissions, channelId))
   );
 };

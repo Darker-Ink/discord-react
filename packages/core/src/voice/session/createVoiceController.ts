@@ -6,6 +6,7 @@ import type { VoiceInputMode } from '@core/types';
 import type { VoiceBrowser } from '@core/voice/browser';
 import { createRtcConnection, type RtcConnection } from '@core/voice/connection/createRtcConnection';
 import { createVoiceWants } from '@core/voice/connection/createVoiceWants';
+import { applyInputProfile } from '@core/voice/inputProfile';
 import { createMediaConnection } from '@core/voice/media/createMediaConnection';
 import { createMediaEnvironment } from './createMediaEnvironment';
 import type { LocalMedia } from './createLocalMedia';
@@ -89,7 +90,7 @@ export const createVoiceController = (
       serverId: guildId ?? channelId,
       getChannelId,
       isStage,
-      getSpeakingDelay: () => SPEAKING_DELAYS[stores.voiceSettings.getState().settings.inputMode],
+      getSpeakingDelay: () => SPEAKING_DELAYS[applyInputProfile(stores.voiceSettings.getState().settings).inputMode],
       encryption,
       connectMedia: (options) => createMediaConnection(environment, options),
       createWants: (handlers) => createVoiceWants({ ...handlers, isStage, getView: () => view.get(null) }),

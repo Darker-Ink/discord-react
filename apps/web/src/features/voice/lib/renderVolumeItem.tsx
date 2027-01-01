@@ -21,7 +21,7 @@ export const renderVolumeItem = ({ id, label, volume, onChange }: VolumeItemOpti
       <MenuSliderControl
         {...props}
         ref={ref}
-        value={toSliderValue(volume)}
+        value={Math.min(toSliderValue(volume), 100)}
         onChange={(value) => onChange(fromSliderValue(value))}
         aria-label={label}
       />

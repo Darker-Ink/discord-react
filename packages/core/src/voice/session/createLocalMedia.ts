@@ -1,6 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { isEqual } from '@core/lib';
 import type { VoiceBrowser } from '@core/voice/browser';
+import { applyInputProfile } from '@core/voice/inputProfile';
 import { getCameraConstraints } from '@core/voice/media/cameraConstraints';
 import { createCapture } from '@core/voice/media/createCapture';
 import { createMicrophone } from '@core/voice/media/createMicrophone';
@@ -11,7 +12,7 @@ import { isVoiceMuted } from '@core/voice/ownMute';
 /** The user's microphone and camera. They stay open when a connection is made again. */
 export const createLocalMedia = ({ dispatcher, stores, permissions }: ActionContext, browser: VoiceBrowser) => {
   const { source, setTracks, setSpeaking } = createSource(CAMERA_FORMAT);
-  const getSettings = () => stores.voiceSettings.getState().settings;
+  const getSettings = () => applyInputProfile(stores.voiceSettings.getState().settings);
   let isCameraActive = false;
 
   const microphone = createMicrophone({
@@ -68,12 +69,15 @@ export const createLocalMedia = ({ dispatcher, stores, permissions }: ActionCont
     updateCamera();
   });
 
-  stores.voiceSettings.subscribe(({ settings }, { settings: old }) => {
+  stores.voiceSettings.subscribe((state, previous) => {
     updateMute();
 
-    if (settings === old) {
+    if (state.settings === previous.settings) {
       return;
     }
+
+    const settings = applyInputProfile(state.settings);
+    const old = applyInputProfile(previous.settings);
 
     const getProcessing = (from: typeof settings) => [
       from.inputDeviceId,

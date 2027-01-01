@@ -11,14 +11,15 @@ const MAX_FREQUENT = 3;
 
 const NONE: SoundboardSound[] = [];
 
-/** All sounds that the picker of a channel knows, and which of them the user likes. */
-export const useSounds = ({ id, guild_id: guildId }: Channel) => {
+/** All sounds that the picker of a channel knows, or all of the user's without one, and which of them the user likes. */
+export const useSounds = (channel: Channel | null) => {
+  const guildId = channel?.guild_id;
   const sounds = useClientStore('sounds', (state) => state.sounds);
   const isLoading = useClientStore('sounds', ({ catalog }) => catalog.value === undefined && catalog.isLoading);
   const guilds = useOrderedGuilds();
   const frecency = useClientStore('userSettings', (state) => state.frecency);
   const frequentIds = useFrequentKeys('sound');
-  const { can } = usePermissions(id);
+  const { can } = usePermissions(channel?.id);
   const canUseExternal = !guildId || can(Permissions.UseExternalSounds);
 
   useEffect(() => void client.expressions.loadSounds(), []);

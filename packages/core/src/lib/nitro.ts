@@ -17,6 +17,9 @@ const NITRO_FEATURES = {
   /** Sounds of other servers. */
   customSounds: FULL_NITRO,
 
+  /** A sound that plays when the user joins a voice channel. */
+  entranceSounds: FULL_NITRO,
+
   /** Shared screens in more than 720p, or with 60 pictures in a second. */
   largeStreams: NITRO_WITHOUT_BASIC,
 

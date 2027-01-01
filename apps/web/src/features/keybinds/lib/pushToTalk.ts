@@ -1,4 +1,6 @@
+import { applyInputProfile } from '@discord/core';
 import { keybinds } from '@discord/settings';
+import { playSound } from '@/features/notifications';
 import { client } from '@/shared/lib/client';
 import { watchPressedKeys } from './pressedKeys';
 
@@ -25,6 +27,21 @@ const getMuteShortcuts = () => {
   return inputMode === 'voice-activity' ? getKeybinds('push-to-mute') : [];
 };
 
+/** Only where others hear the user while they hold the key. */
+const playKeySound = (isHeld: boolean) => {
+  const { channelId, selfMute, selfDeaf } = client.stores.ownVoice.getState();
+  const { inputMode } = applyInputProfile(client.stores.voiceSettings.getState().settings);
+
+  if (channelId !== null && inputMode === 'push-to-talk' && !selfMute && !selfDeaf) {
+    playSound(isHeld ? 'pushToTalkStart' : 'pushToTalkStop');
+  }
+};
+
+const talk = (isHeld: boolean) => {
+  client.voice.setPushToTalkActive(isHeld);
+  playKeySound(isHeld);
+};
+
 /** Calls `onChange` when the user starts or stops holding all keys of one of the shortcuts. */
 const createHold = (getShortcuts: () => string[][], onChange: (isHeld: boolean) => void) => {
   let wasHeld = false;
@@ -47,7 +64,7 @@ const createHold = (getShortcuts: () => string[][], onChange: (isHeld: boolean) 
  */
 export const startPushToTalk = () => {
   const holds = [
-    createHold(getTalkShortcuts, client.voice.setPushToTalkActive),
+    createHold(getTalkShortcuts, talk),
     createHold(getMuteShortcuts, client.voice.setPushToMuteActive),
   ];
 

@@ -1,0 +1,38 @@
+.server {
+  margin-block: 16px 24px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.nitro {
+  margin-inline-start: 4px;
+}
+
+.notice {
+  margin-top: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 8px;
+  background: var(--background-mod-normal);
+  border-radius: 8px;
+}
+
+.pillIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.pillText {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

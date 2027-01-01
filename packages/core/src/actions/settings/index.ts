@@ -11,6 +11,7 @@ import {
 import type { ActionContext } from '@core/actions/context';
 import { createSettingsEditor } from './createSettingsEditor';
 import { createUseRecorder } from './createUseRecorder';
+import { createEntranceSoundActions } from './entranceSounds';
 import { createFavoriteActions } from './favorites';
 import { createStatusActions } from './status';
 import { createSuggestedChannelActions } from './suggestedChannels';
@@ -49,6 +50,7 @@ export const createSettingsActions = (context: ActionContext) => {
     ...createStatusActions(context, editor),
     ...createFavoriteActions(context, editor),
     ...createSuggestedChannelActions(editor),
+    ...createEntranceSoundActions(editor),
     recordUse: createUseRecorder(context, editor),
     get,
     set,

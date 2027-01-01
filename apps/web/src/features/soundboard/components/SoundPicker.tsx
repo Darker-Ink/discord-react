@@ -63,14 +63,18 @@ const Inspector = ({ sound, isFavorite }: { sound: SoundboardSound; isFavorite: 
 };
 
 interface SoundPickerProps {
-  channel: Channel;
+  /** Where the sounds play. Null to choose one from everywhere. */
+  channel: Channel | null;
+
+  /** Called in place of playing the sound. */
+  onSelect?: (sound: SoundboardSound) => void;
 
   /** Opens how loud the sounds are. */
   onOpenVolume: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /** Every sound that the user knows, to play it for everyone in the call. */
-export const SoundPicker = ({ channel, onOpenVolume }: SoundPickerProps) => {
+export const SoundPicker = ({ channel, onSelect, onOpenVolume }: SoundPickerProps) => {
   const [store] = useState(createExpressionPickerStore);
   const listRef = useRef<ExpressionPickerListHandle>(null);
   const isScrollingRef = useRef(false);
@@ -111,7 +115,7 @@ export const SoundPicker = ({ channel, onOpenVolume }: SoundPickerProps) => {
   };
 
   const getIsLocked = ({ items }: SoundSection) => {
-    return items.every((item) => item.type === 'sound' && getLock(item.sound) === 'nitro');
+    return !onSelect && items.every((item) => item.type === 'sound' && getLock(item.sound) === 'nitro');
   };
 
   if (isLoading) {
@@ -178,7 +182,8 @@ export const SoundPicker = ({ channel, onOpenVolume }: SoundPickerProps) => {
                       sound={item.sound}
                       channel={channel}
                       isDisabled={false}
-                      isLocked={getLock(item.sound) !== null}
+                      isLocked={!onSelect && getLock(item.sound) !== null}
+                      onSelect={onSelect}
                       isFavorite={favoriteIds.includes(item.sound.sound_id)}
                       onHover={() => setHovered(item.sound)}
                     />

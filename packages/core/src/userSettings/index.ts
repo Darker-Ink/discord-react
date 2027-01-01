@@ -7,3 +7,4 @@ export * from './favorites';
 export * from './frecency';
 export * from './customStatus';
 export * from './theme';
+export * from './entranceSounds';

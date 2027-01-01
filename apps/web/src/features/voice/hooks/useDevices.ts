@@ -56,11 +56,16 @@ export const useDevices = (kind: DeviceKind) => {
     void client.voice.loadDevices();
   }, []);
 
-  // Without permission, browsers only tell that there are some.
   const known = devices.filter(({ name }) => name !== '').map(toOption);
 
-  const options: DeviceOption[] =
-    known.length > 0 ? known : [{ id: DEFAULT_ID, name: intl.string(NO_DEVICES[kind]), isDisabled: true }];
+  // Without permission, browsers only tell that there are some. Using one asks for it.
+  const hasUnknown = known.length === 0 && devices.length > 0;
+
+  const usual: DeviceOption = hasUnknown
+    ? { id: DEFAULT_ID, name: intl.string(t.DEFAULT) }
+    : { id: DEFAULT_ID, name: intl.string(NO_DEVICES[kind]), isDisabled: true };
+
+  const options = known.length > 0 ? known : [usual];
 
   return {
     options,

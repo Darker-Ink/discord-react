@@ -7,6 +7,11 @@ import styles from './InlineSelect.module.css';
 export interface InlineSelectOption<Value extends string | number> {
   value: Value;
   label: ReactNode;
+
+  /** When it looks different while it's the chosen one. */
+  chosenLabel?: ReactNode;
+
+  disabled?: boolean;
 }
 
 interface InlineSelectProps<Value extends string | number> {
@@ -102,7 +107,7 @@ export const InlineSelect = <Value extends string | number>({
             }}
           >
             <Text variant="body-md/medium" id={valueId} className={styles.value}>
-              {selected?.label}
+              {selected?.chosenLabel ?? selected?.label}
             </Text>
 
             <Chevron size="sm" color="currentColor" />
