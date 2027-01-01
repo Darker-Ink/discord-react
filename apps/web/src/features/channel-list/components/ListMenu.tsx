@@ -16,7 +16,7 @@ export const ListMenu = ({ guildId, onClose }: ListMenuProps) => {
   const areMutedHidden = useGuildSettings(guildId)?.hide_muted_channels ?? false;
 
   return (
-    <Menu navId="channel-list-menu" aria-label="Server Settings" onClose={onClose} onSelect={onClose}>
+    <Menu navId="channel-list-menu" aria-label="Server Actions" onClose={onClose} onSelect={onClose}>
       <MenuGroup>
         <MenuCheckboxItem
           id="hide-muted"

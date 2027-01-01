@@ -64,13 +64,9 @@
   background: var(--background-mod-subtle);
 }
 
-/* The banner goes under the edge around the lists. */
-.withBanner {
-  margin-block-start: -1px;
-}
-
+/* The edge around the lists goes over the banner. */
 .withBanner .content {
-  padding-block-start: calc(var(--space-xs) + 1px);
+  border-block-start: 1px solid var(--app-frame-border);
   border-block-end: none;
   color: var(--white);
   filter: drop-shadow(0 1px 3px var(--opacity-black-60));

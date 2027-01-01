@@ -8,6 +8,8 @@
 }
 
 .name {
+  /* Above the link's hover area, or its tooltip never shows. */
+  position: relative;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
