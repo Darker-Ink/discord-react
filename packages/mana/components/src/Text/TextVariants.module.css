@@ -4,7 +4,7 @@
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.28572;
+  line-height: 1.2857142857;
 }
 .heading-xs\/medium.fontScaling {
   font-size: 0.875rem;
@@ -13,7 +13,7 @@
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.28572;
+  line-height: 1.2857142857;
 }
 .heading-xs\/semibold.fontScaling {
   font-size: 0.875rem;
@@ -40,7 +40,7 @@
   font-family: var(--font-primary);
   font-size: 18px;
   font-weight: 500;
-  line-height: 1.22223;
+  line-height: 1.2222222222;
 }
 .heading-md\/medium.fontScaling {
   font-size: 1.125rem;
@@ -49,7 +49,7 @@
   font-family: var(--font-primary);
   font-size: 18px;
   font-weight: 600;
-  line-height: 1.22223;
+  line-height: 1.2222222222;
 }
 .heading-md\/semibold.fontScaling {
   font-size: 1.125rem;
@@ -76,7 +76,7 @@
   font-family: var(--font-primary);
   font-size: 24px;
   font-weight: 500;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .heading-xl\/medium.fontScaling {
   font-size: 1.5rem;
@@ -85,7 +85,7 @@
   font-family: var(--font-primary);
   font-size: 24px;
   font-weight: 600;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .heading-xl\/semibold.fontScaling {
   font-size: 1.5rem;
@@ -112,7 +112,7 @@
   font-family: var(--font-primary);
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .body-xs\/normal.fontScaling {
   font-size: 0.75rem;
@@ -121,7 +121,7 @@
   font-family: var(--font-primary);
   font-size: 12px;
   font-weight: 500;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .body-xs\/medium.fontScaling {
   font-size: 0.75rem;
@@ -130,7 +130,7 @@
   font-family: var(--font-primary);
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .body-xs\/semibold.fontScaling {
   font-size: 0.75rem;
@@ -139,7 +139,7 @@
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.28572;
+  line-height: 1.2857142857;
 }
 .body-sm\/normal.fontScaling {
   font-size: 0.875rem;
@@ -148,7 +148,7 @@
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.28572;
+  line-height: 1.2857142857;
 }
 .body-sm\/medium.fontScaling {
   font-size: 0.875rem;
@@ -157,7 +157,7 @@
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.28572;
+  line-height: 1.2857142857;
 }
 .body-sm\/semibold.fontScaling {
   font-size: 0.875rem;
@@ -257,7 +257,7 @@
   font-family: var(--font-nitro);
   font-size: 24px;
   font-weight: 700;
-  line-height: 1.08334;
+  line-height: 1.0833333333;
   text-transform: uppercase;
 }
 .display-sm.fontScaling {
@@ -299,7 +299,7 @@
   font-size: 24px;
   font-style: italic;
   font-weight: 700;
-  line-height: 1.08334;
+  line-height: 1.0833333333;
   text-transform: uppercase;
 }
 .nitro-sm.fontScaling {
@@ -331,7 +331,7 @@
   font-family: var(--font-code);
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .mono-md\/normal.fontScaling {
   font-size: 0.75rem;
@@ -340,7 +340,7 @@
   font-family: var(--font-code);
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.33334;
+  line-height: 1.3333333333;
 }
 .mono-md\/bold.fontScaling {
   font-size: 0.75rem;

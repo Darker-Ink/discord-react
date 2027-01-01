@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { LockIcon, Modal, RadioGroup, Stack, Switch, type ModalRenderProps } from 'discord-mana';
@@ -50,7 +51,6 @@ export const ChannelDetailsStep = ({
 }: ChannelDetailsStepProps) => {
   const { type, setType, name, setName, isPrivate, setPrivate, canBePrivate, canMakePrivate } = newChannel;
   const isCategory = type === ChannelType.GuildCategory;
-  const kind = isCategory ? 'Category' : 'Channel';
 
   // An answer from Discord goes first.
   const problem = error ?? (isPrivate && !canMakePrivate && <MissingPermissions type={type} />);
@@ -58,27 +58,22 @@ export const ChannelDetailsStep = ({
   let helperText: ReactNode;
 
   if (duplicateOf) {
-    helperText = (
-      <>
-        A new channel will be created with the same permissions, user limit and bitrate as{' '}
-        <strong>{getChannelLabel(duplicateOf)}</strong>.
-      </>
-    );
+    helperText = intl.format(t.CLONE_CHANNEL_HELP, { name: getChannelLabel(duplicateOf) });
   } else if (initialType === ChannelType.GuildForum) {
-    helperText = 'Setting a clear title and specific purpose on your forum helps your members engage more!';
+    helperText = intl.format(t.FORUM_CHANNEL_NAME_NOTE, { forumUpsellHook: () => null });
   }
 
   return (
     <Modal
       {...props}
       onClose={onClose}
-      title={`${duplicateOf ? 'Duplicate' : 'Create'} ${kind}`}
-      subtitle={category && `in ${category.name}`}
+      title={duplicateOf ? intl.string(t.CLONE_CHANNEL) : submitText}
+      subtitle={category && intl.format(t.IN_CATEGORY, { categoryName: category.name ?? '' })}
       preview={problem && <ChannelErrorNotice>{problem}</ChannelErrorNotice>}
       actions={[
-        { text: 'Cancel', variant: 'secondary', type: 'button', onClick: onClose },
+        { text: intl.string(t.CANCEL), variant: 'secondary', type: 'button', onClick: onClose },
         {
-          text: newChannel.asksForMembers ? 'Next' : submitText,
+          text: newChannel.asksForMembers ? intl.string(t.NEXT) : submitText,
           variant: 'primary',
           type: 'submit',
           autoFocus: focuses === 'submit',
@@ -89,7 +84,7 @@ export const ChannelDetailsStep = ({
       <Stack gap={20}>
         {!duplicateOf && !isCategory && (
           <RadioGroup
-            label="Channel Type"
+            label={intl.string(t.CHANNEL_TYPE)}
             options={createTypeOptions(
               TYPES.filter((option) => canCreateType(option, guild, member)),
               isPrivate,
@@ -113,12 +108,12 @@ export const ChannelDetailsStep = ({
 
         {canBePrivate && (
           <Switch
-            label={`Private ${kind}`}
-            description={
+            label={intl.string(isCategory ? t.PRIVATE_CATEGORY : t.PRIVATE_CHANNEL)}
+            description={intl.string(
               isCategory
-                ? 'By making a category private, only select members and roles will be able to view this category. Linked channels in this category will automatically match to this setting.'
-                : 'Only selected members and roles will be able to view this channel.'
-            }
+                ? t.CHANNEL_PERMISSIONS_PRIVATE_CATEGORY_DESCRIPTION
+                : t.CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION_NEW,
+            )}
             icon={LockIcon}
             checked={isPrivate}
             onChange={setPrivate}

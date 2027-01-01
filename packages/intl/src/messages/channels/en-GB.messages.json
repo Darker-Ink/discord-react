@@ -1,4 +1,9 @@
 {
+  "CREATE_MEDIA_CHANNEL_DESCRIPTION": "Share videos, photos and files with your members.",
+  "CREATE_STAGE_CHANNEL_DESCRIPTION": "Host events, panels and Q&As for an audience",
+  "CREATE_TEXT_CHANNEL_DESCRIPTION": "Send messages, images, GIFs, emoji, opinions and puns",
+  "CREATE_VOICE_CHANNEL_DESCRIPTION": "Hang out together with voice, video and screen share",
   "FORM_HELP_NEWS": "Users can Follow this channel in their own servers. Posts you ‘Publish’ from this channel will appear in those servers. [Learn more.]({documentationLink})",
+  "FORUM_CHANNEL_DESCRIPTION": "Create a space for organised discussions",
   "FORUM_TAG_EDIT_RESET_LABEL": "reset tag’s emoji and name"
 }

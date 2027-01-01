@@ -58,6 +58,7 @@ export default defineMessages({
   NEXT: 'Next',
   NONE: 'None',
   OKAY: 'Okay',
+  PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_ROW_ROLE: 'Role',
   REMOVE: 'Remove',
   RESET: 'Reset',
   RETRY: 'Retry',

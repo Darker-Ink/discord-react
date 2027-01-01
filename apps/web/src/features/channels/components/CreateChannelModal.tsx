@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import type { ModalRenderProps } from 'discord-mana';
@@ -29,6 +30,7 @@ export const CreateChannelModal = ({
 
   const pickMembers = () => {
     clearErrors();
+    newChannel.setAudience([]);
     setStep('members');
   };
 
@@ -39,7 +41,7 @@ export const CreateChannelModal = ({
     newChannel,
     isPending,
     guild: options.guild,
-    submitText: newChannel.type === ChannelType.GuildCategory ? 'Create Category' : 'Create Channel',
+    submitText: intl.string(newChannel.type === ChannelType.GuildCategory ? t.CREATE_CATEGORY : t.CREATE_CHANNEL),
   };
 
   if (step === 'members') {
@@ -47,6 +49,7 @@ export const CreateChannelModal = ({
       <ModalForm canSubmit={!isPending} onSubmit={submit}>
         <ChannelMembersStep
           {...stepProps}
+          creatorId={options.member.id}
           roles={roles}
           members={members}
           onSearchMembers={onSearchMembers}

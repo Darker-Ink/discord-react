@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { EmojiIntention, TextInput } from 'discord-mana';
@@ -8,9 +9,17 @@ import styles from './ChannelNameField.module.css';
 
 export const MAX_CHANNEL_NAME_LENGTH = 100;
 
-const PLACEHOLDERS: Partial<Record<ChannelType, string>> = {
-  [ChannelType.GuildCategory]: 'New Category',
-  [ChannelType.GuildForum]: 'forum-discussion',
+const getPlaceholder = (type: ChannelType) => {
+  switch (type) {
+    case ChannelType.GuildCategory:
+      return intl.string(t.CATEGORY_NAME_PLACEHOLDER);
+
+    case ChannelType.GuildForum:
+      return intl.string(t.FORUM_CHANNEL_NAME_PLACEHOLDER);
+
+    default:
+      return intl.string(t.CHANNEL_NAME_PLACEHOLDER);
+  }
 };
 
 interface ChannelNameFieldProps {
@@ -74,10 +83,10 @@ export const ChannelNameField = ({
 
   return (
     <TextInput
-      label={isCategory ? 'Category Name' : 'Channel Name'}
+      label={intl.string(isCategory ? t.CATEGORY_NAME : t.FORM_LABEL_CHANNEL_NAME)}
       helperText={helperText}
       error={error}
-      placeholder={PLACEHOLDERS[type] ?? 'new-channel'}
+      placeholder={getPlaceholder(type)}
       inputRef={inputRef}
       maxLength={MAX_CHANNEL_NAME_LENGTH}
       value={value}

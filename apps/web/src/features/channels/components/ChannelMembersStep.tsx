@@ -21,6 +21,10 @@ export interface ChannelAudience {
 interface ChannelMembersStepProps extends ModalRenderProps, ChannelAudience {
   newChannel: NewChannelState;
   guild: GuildInfo;
+
+  /** The one making the channel. */
+  creatorId: string;
+
   submitText: string;
   isPending: boolean;
   error?: string;
@@ -31,6 +35,7 @@ interface ChannelMembersStepProps extends ModalRenderProps, ChannelAudience {
 export const ChannelMembersStep = ({
   newChannel,
   guild,
+  creatorId,
   roles,
   members,
   submitText,
@@ -44,19 +49,19 @@ export const ChannelMembersStep = ({
   const isStage = type === ChannelType.GuildStageVoice;
 
   const pickable = useMemo(
-    () => createAudience({ guild, roles, members, permissions: isStage ? STAGE_MODERATOR : undefined }),
-    [guild, roles, members, isStage],
+    () => createAudience({ guild, creatorId, roles, members, permissions: isStage ? STAGE_MODERATOR : undefined }),
+    [guild, creatorId, roles, members, isStage],
   );
 
   return (
     <AudienceModal
       {...props}
-      title={isStage ? 'Add Stage moderators' : 'Add members or roles'}
+      title={intl.string(isStage ? t.CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE : t.CHANNEL_PERMISSIONS_ADD_MEMBERS_TITLE)}
       subtitle={{ text: name, leadingIcon: isCategory ? undefined : getChannelTypeIcon(type, { isPrivate }) }}
       audience={pickable}
       selected={audience}
       onChange={setAudience}
-      placeholder="e.g. Moderators, @wumpus"
+      placeholder={intl.string(t.PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER)}
       description={
         isStage && (
           <Text className={styles.description} variant="body-sm/normal">
@@ -71,9 +76,9 @@ export const ChannelMembersStep = ({
       }
       preview={error && <ChannelErrorNotice isUnderList>{error}</ChannelErrorNotice>}
       actions={[
-        { text: 'Back', variant: 'secondary', type: 'button', onClick: onBack },
+        { text: intl.string(t.BACK), variant: 'secondary', type: 'button', onClick: onBack },
         {
-          text: audience.length > 0 ? submitText : 'Skip',
+          text: audience.length > 0 ? submitText : intl.string(t.SKIP),
           variant: 'primary',
           type: 'submit',
           autoFocus: false,

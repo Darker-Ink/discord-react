@@ -23,6 +23,8 @@ const SECTIONS = [
   { title: t.MEMBERS, key: 'members' },
 ] as const;
 
+const NO_POSITION = { section: 0, row: -1 };
+
 export interface AudienceModalProps extends Omit<ModalProps, 'input' | 'listProps' | 'children' | 'size'> {
   /** From `createAudience`. */
   audience: Audience;
@@ -67,11 +69,13 @@ export const AudienceModal = ({
   const { navigator, listRef, setList } = useScrollerListNavigator(id);
 
   const [query, setQuery] = useState('');
-  const [activeId, setActiveId] = useState<string>();
+
+  // A place in the list and not an item, so it stays where it is when a search changes what's there.
+  const [active, setActive] = useState(NO_POSITION);
 
   const matches = useMemo(() => searchAudience(audience, query), [audience, query]);
-  const rows: MemberOrRole[] = [...matches.roles, ...matches.members];
-  const activeRow = rows.findIndex((item) => item.id === activeId);
+  const sections: MemberOrRole[][] = [matches.roles, matches.members];
+  const activeItem: MemberOrRole | undefined = sections[active.section][active.row];
   const selectedIds = new Set(selected.map((item) => item.id));
 
   const isPicked = (item: MemberOrRole) => item.isLocked || selectedIds.has(item.id);
@@ -100,44 +104,56 @@ export const AudienceModal = ({
     inputRef.current?.focus();
   };
 
-  const moveTo = (row: number) => {
-    const item = rows.at(row % rows.length);
+  const moveTo = (section: number, row: number) => {
+    setActive({ section, row });
+    listRef.current?.scrollToIndex({ section, row, padding: 8 });
+  };
 
-    if (!item) {
-      return;
+  /** Goes on in the other section at the end of one, unless nothing was found there. */
+  const moveToOtherSection = (edge: 'first' | 'last') => {
+    const other = 1 - active.section;
+    const section = sections[other].length > 0 ? other : active.section;
+
+    if (sections[section].length > 0) {
+      moveTo(section, edge === 'first' ? 0 : sections[section].length - 1);
     }
-
-    const isRole = item.type === OverwriteType.Role;
-
-    setActiveId(item.id);
-
-    listRef.current?.scrollToIndex({
-      section: isRole ? 0 : 1,
-      row: isRole ? rows.indexOf(item) : rows.indexOf(item) - matches.roles.length,
-      padding: 8,
-    });
   };
 
   const handleKeys: Record<string, () => void> = {
-    ArrowDown: () => moveTo(activeRow + 1),
-    ArrowUp: () => moveTo(Math.max(activeRow, 0) - 1),
-
-    Enter: () => {
-      const item = rows[activeRow] ?? (query ? rows[0] : undefined);
-
-      if (item) {
-        toggle(item);
+    ArrowDown: () => {
+      if (active.row + 1 < sections[active.section].length) {
+        moveTo(active.section, active.row + 1);
+      } else {
+        moveToOtherSection('first');
       }
     },
 
-    // The first press clears the search, the second leaves it and the third closes the modal.
-    Escape: () => (query ? search('') : inputRef.current?.blur()),
+    ArrowUp: () => {
+      if (active.row > 0) {
+        moveTo(active.section, active.row - 1);
+      } else {
+        moveToOtherSection('last');
+      }
+    },
+
+    Enter: () => {
+      if (activeItem) {
+        toggle(activeItem);
+      } else if (active.row === -1) {
+        search('');
+      }
+    },
+
+    Escape: () => inputRef.current?.blur(),
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Backspace' && !query && selected.length > 0) {
       event.preventDefault();
       remove(selected[selected.length - 1].id);
+    } else if (event.key === 'Escape' && query) {
+      // It closes the modal too. Without a search it only leaves the field.
+      search('');
     } else if (event.key in handleKeys) {
       event.preventDefault();
       event.stopPropagation();
@@ -164,7 +180,7 @@ export const AudienceModal = ({
               onKeyDown={handleKeyDown}
               aria-labelledby={`${id}-hint`}
               aria-controls={id}
-              aria-activedescendant={activeRow >= 0 ? getRowId(rows[activeRow]) : undefined}
+              aria-activedescendant={activeItem && getRowId(activeItem)}
             />
 
             <div id={`${id}-hint`}>{hint}</div>
@@ -197,10 +213,12 @@ export const AudienceModal = ({
                   key={item.id}
                   id={getRowId(item)}
                   item={item}
-                  isActive={item.id === activeId}
+                  index={row}
+                  count={matches[SECTIONS[section].key].length}
+                  isActive={section === active.section && row === active.row}
                   isSelected={isPicked(item)}
                   isDisabled={isDisabled(item)}
-                  onHover={() => setActiveId(item.id)}
+                  onHover={() => setActive({ section, row })}
                   onClick={() => toggle(item)}
                 />
               )

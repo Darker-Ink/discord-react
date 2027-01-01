@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ChannelType, GuildFeature, PermissionFlagsBits } from 'discord-api-types/v10';
 import type { RadioGroupOption } from 'discord-mana';
 import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';
@@ -11,18 +12,13 @@ export type CreatableChannelType =
   | ChannelType.GuildAnnouncement
   | ChannelType.GuildStageVoice;
 
-const DETAILS: Record<CreatableChannelType, { name: string; desc: string }> = {
-  [ChannelType.GuildText]: { name: 'Text', desc: 'Send messages, images, GIFs, emoji, opinions, and puns' },
-  [ChannelType.GuildVoice]: { name: 'Voice', desc: 'Hang out together with voice, video, and screen share' },
-  [ChannelType.GuildForum]: { name: 'Forum', desc: 'Create a space for organized discussions' },
-  [ChannelType.GuildMedia]: { name: 'Media', desc: 'Share videos, photos, and files with your members.' },
-
-  [ChannelType.GuildAnnouncement]: {
-    name: 'Announcement',
-    desc: 'Important updates for people in and out of the server',
-  },
-
-  [ChannelType.GuildStageVoice]: { name: 'Stage', desc: 'Host events, panels, and Q&As for an audience' },
+const DETAILS = {
+  [ChannelType.GuildText]: { name: t.TEXT_CHANNEL_TYPE, desc: t.CREATE_TEXT_CHANNEL_DESCRIPTION },
+  [ChannelType.GuildVoice]: { name: t.VOICE_CHANNEL_TYPE, desc: t.CREATE_VOICE_CHANNEL_DESCRIPTION },
+  [ChannelType.GuildForum]: { name: t.FORUM_CHANNEL_TYPE, desc: t.FORUM_CHANNEL_DESCRIPTION },
+  [ChannelType.GuildMedia]: { name: t.MEDIA_CHANNEL_TYPE, desc: t.CREATE_MEDIA_CHANNEL_DESCRIPTION },
+  [ChannelType.GuildAnnouncement]: { name: t.NEWS_CHANNEL_TYPE, desc: t.CREATE_NEWS_CHANNEL_DESCRIPTION },
+  [ChannelType.GuildStageVoice]: { name: t.STAGE_VOICE_CHANNEL_TYPE, desc: t.CREATE_STAGE_CHANNEL_DESCRIPTION },
 };
 
 const isCommunity = ({ features }: GuildInfo) => features.includes(GuildFeature.Community);
@@ -71,7 +67,8 @@ export const createTypeOptions = <Type extends CreatableChannelType>(
   isPrivate = false,
 ): RadioGroupOption<Type>[] => {
   return types.map((type) => ({
-    ...DETAILS[type],
+    name: intl.string(DETAILS[type].name),
+    desc: intl.string(DETAILS[type].desc),
     value: type,
     leadingIcon: getChannelTypeIcon(type, { isPrivate: isPrivate && canBePrivate(type) }),
   }));
