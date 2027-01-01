@@ -6,7 +6,7 @@
   justify-content: center;
   color: var(--white);
   visibility: hidden;
-  background: var(--opacity-black-80);
+  background: rgb(0 0 0 / 80%);
   inset: 0;
   opacity: 0;
 }
