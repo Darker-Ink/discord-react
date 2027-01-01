@@ -21,7 +21,6 @@ interface ReportRaidModalProps extends ModalRenderProps {
 /** Only works in servers that have a channel for safety alerts. */
 export const ReportRaidModal = ({ guildId, ...modalProps }: ReportRaidModalProps) => {
   const [selected, setSelected] = useState<string[]>([]);
-  const title = intl.string(t.GUILD_REPORT_RAID_MODAL_TITLE);
 
   const report = async () => {
     await client.incidents.reportRaid(guildId);
@@ -31,7 +30,7 @@ export const ReportRaidModal = ({ guildId, ...modalProps }: ReportRaidModalProps
   return (
     <FormModal
       {...modalProps}
-      title={title}
+      title={intl.string(t.GUILD_REPORT_RAID_MODAL_TITLE)}
       subtitle={intl.format(t.GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE, {
         onClick: () => window.open(helpArticle('10989121220631'), '_blank', 'noreferrer'),
       })}
@@ -39,7 +38,6 @@ export const ReportRaidModal = ({ guildId, ...modalProps }: ReportRaidModalProps
       onSubmit={report}
     >
       <CheckboxGroup
-        aria-label={title}
         options={CHOICES.map(({ label, value }) => ({ label: intl.string(label), value }))}
         selectedValues={selected}
         onChange={setSelected}

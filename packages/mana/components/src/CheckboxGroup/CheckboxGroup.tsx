@@ -1,6 +1,7 @@
 import { CheckboxGroup as AriaCheckboxGroup } from 'react-aria-components';
 import { Checkbox, type CheckboxLeadingIcon } from '../Checkbox';
 import { Field, type FieldProps } from '../Field';
+import styles from './CheckboxGroup.module.css';
 
 export interface CheckboxGroupOption<T extends string | number = string> {
   label: string;
@@ -34,10 +35,9 @@ export const CheckboxGroup = <T extends string | number = string>({
 }: CheckboxGroupProps<T>) => (
   <Field {...fieldProps}>
     {(field) => (
-      // Discord gives the group a class from a stylesheet that isn't part of the build we have, so
-      // it renders without one.
       <AriaCheckboxGroup
         id={field.controlId}
+        className={styles.checkboxGroup}
         value={selectedValues.map(String)}
         onChange={(values) => onChange?.(values)}
         aria-labelledby={ariaLabelledBy ?? field.labelId}
