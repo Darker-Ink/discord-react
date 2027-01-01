@@ -1,2 +1,2 @@
 export { useRecentActivity } from './hooks/useRecentActivity';
-export { openActivityPrivacy, openConnections } from './lib/settingsPages';
+export { openActivityPrivacy } from './lib/settingsPages';

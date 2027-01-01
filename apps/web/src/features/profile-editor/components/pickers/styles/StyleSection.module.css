@@ -1,4 +1,4 @@
-.section:not(:nth-child(2)) {
+.section {
   margin-top: var(--space-24);
 }
 

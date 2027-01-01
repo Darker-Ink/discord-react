@@ -44,3 +44,7 @@
   flex-direction: column;
   padding: 0 16px 12px;
 }
+
+.frame {
+  --custom-profile-frame-drop-shadow-opacity: 0;
+}

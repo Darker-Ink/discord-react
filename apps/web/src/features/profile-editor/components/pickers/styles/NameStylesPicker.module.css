@@ -4,7 +4,7 @@
   max-width: 100%;
 }
 
-.close {
+.modal .close {
   position: absolute;
   inset-block-start: var(--space-12);
   inset-inline-end: var(--space-12);
@@ -16,6 +16,7 @@
   grid-template-columns: 424px 1fr;
   padding: 0;
   overflow: hidden auto;
+  scrollbar-gutter: auto;
   background-color: var(--background-surface-high);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }

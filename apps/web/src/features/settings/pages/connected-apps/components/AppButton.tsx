@@ -7,10 +7,11 @@ import { ConnectButton } from './ConnectButton';
 
 interface AppButtonProps {
   app: Application;
+  isPlain?: boolean;
 }
 
 /** For a service that's connected on a page of its own. */
-export const AppButton = ({ app }: AppButtonProps) => {
+export const AppButton = ({ app, isPlain }: AppButtonProps) => {
   const { isLoaded } = useAuthorizations();
   const url = getConnectPage(app);
 
@@ -19,6 +20,7 @@ export const AppButton = ({ app }: AppButtonProps) => {
       name={app.name}
       icon={getAppIconURL(app, 128)}
       isRound
+      isPlain={isPlain}
       isDisabled={!isLoaded || !url}
       onClick={() => url && void messageModals.leaveDiscord.open({ url })}
     />

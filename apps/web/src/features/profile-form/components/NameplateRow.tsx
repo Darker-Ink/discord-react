@@ -74,23 +74,25 @@ export const NameplateRow = ({ shown, isHighlighted = true, isPlaceholder = fals
         <div className={styles.name} />
       </div>
 
-      <div ref={personRef} className={clsx(styles.person, !isPlaceholder && styles.visible)}>
-        <PreviewPicture shown={shown} size={AvatarSizes.SIZE_32} hasStatus={false} />
+      <div className={clsx(styles.person, !isPlaceholder && styles.visible)}>
+        <div ref={personRef} className={styles.names}>
+          <PreviewPicture shown={shown} size={AvatarSizes.SIZE_32} hasStatus={false} />
 
-        <Text variant="body-md/medium" color="currentColor" lineClamp={1}>
-          {nameStyles ? (
-            <UserNameWithEffects
-              userName={name}
-              displayNameStyles={nameStyles}
-              effectDisplayType={DisplayNameEffectDisplayTypes.ANIMATED}
-              loop
-            />
-          ) : (
-            name
-          )}
-        </Text>
+          <Text variant="body-md/medium" color="currentColor" lineClamp={1}>
+            {nameStyles ? (
+              <UserNameWithEffects
+                userName={name}
+                displayNameStyles={nameStyles}
+                effectDisplayType={DisplayNameEffectDisplayTypes.ANIMATED}
+                loop
+              />
+            ) : (
+              name
+            )}
+          </Text>
 
-        <UserGuildTag primaryGuild={user.primary_guild} className={styles.tag} disableGuildProfile />
+          <UserGuildTag primaryGuild={user.primary_guild} className={styles.tag} disableGuildProfile />
+        </div>
       </div>
     </div>
   );

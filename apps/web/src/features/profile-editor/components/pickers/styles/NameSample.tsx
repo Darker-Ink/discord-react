@@ -10,7 +10,7 @@ interface NameSampleProps {
   className?: string;
 }
 
-/** A message of the user. */
+/** A message of the user. Their name doesn't have the color of a role, to show how it is without one. */
 export const NameSample = ({ shown: { user, member }, guildId, className }: NameSampleProps) => {
   const message = useMemo(
     () =>
@@ -20,7 +20,7 @@ export const NameSample = ({ shown: { user, member }, guildId, className }: Name
         guild_id: guildId ?? undefined,
         type: 0,
         author: { ...user, primary_guild: null },
-        member,
+        member: member && { ...member, roles: [] },
         content: intl.string(t.DISPLAY_NAME_STYLES_MODAL_CHAT_PREVIEW),
         timestamp: new Date().toISOString(),
         edited_timestamp: null,

@@ -80,7 +80,7 @@ export const ProfilePreview = ({ form, shown, isStatic = false, isShort = false,
           )}
 
           {profileEffect && <ProfileEffects profileEffect={profileEffect} />}
-          {frame && <ProfileFrame frame={frame} />}
+          {frame && <ProfileFrame frame={frame} className={styles.frame} />}
         </UserProfileThemeContainer>
       </div>
     </ProfileContexts>

@@ -8,6 +8,7 @@
 }
 
 .tall {
+  box-sizing: border-box;
   width: 298px;
   max-height: none;
   margin-top: 2px;
@@ -31,4 +32,9 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-block-start: 12px;
+}
+
+/* In a tall one it's around the tile. */
+.tall [aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--brand-500);
 }

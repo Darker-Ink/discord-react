@@ -17,12 +17,12 @@
   overflow: hidden;
 }
 
-.close {
+.header .close {
   margin-inline-end: -8px;
   padding: 0;
 }
 
-.inside {
+.header .inside {
   margin-inline-end: 0;
 }
 

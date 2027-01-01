@@ -2,6 +2,7 @@ import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import {
+  getDisplayProfile,
   isThemeDark,
   Text,
   ThemeProvider,
@@ -22,16 +23,16 @@ import styles from './NameStylesPreview.module.css';
 
 const BANNER_WIDTH = 413;
 
-/** The banner, far behind. */
+/** The banner of the main profile, far behind. */
 const Backdrop = ({ form }: { form: ProfileForm }) => {
   const assets = useProfileAssets();
-  const { user, displayProfile } = getShownProfile(form);
+  const { user, profile } = getShownProfile(form);
+  const displayProfile = getDisplayProfile(profile, null);
   const { banner } = displayProfile;
 
   const src =
     form.draft.banner?.dataUri ??
-    (banner &&
-      assets.bannerURL({ userId: user.id, banner, guildId: form.guildId, canAnimate: false, size: BANNER_WIDTH }));
+    (banner && assets.bannerURL({ userId: user.id, banner, canAnimate: false, size: BANNER_WIDTH }));
 
   return (
     src && (

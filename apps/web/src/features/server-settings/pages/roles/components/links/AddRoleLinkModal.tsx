@@ -2,6 +2,7 @@ import type { Integration, RoleRequirement } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Clickable, Heading, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import { ConnectButton } from '@/features/settings/pages/connected-apps/components/ConnectButton';
+import { ConnectGrid } from '@/features/settings/pages/connected-apps/components/ConnectGrid';
 import { useShownPlatform } from '@/features/settings/pages/connected-apps/hooks/useShownPlatform';
 import { getAddablePlatforms } from '@/features/settings/pages/connected-apps/lib/platforms';
 import { UserAvatar } from '@/shared/components/UserAvatar';
@@ -55,11 +56,11 @@ export const AddRoleLinkModal = ({ usedServices, integrations, onAdd, ...props }
 
   return (
     <Modal {...props} title={intl.string(t.CONNECTIONS_ADD_CONNECTIONS)} actions={[]}>
-      <div className={styles.services}>
+      <ConnectGrid>
         {services.map(({ type }) => (
           <ServiceButton key={type} type={type} onClick={() => add({ connection_type: type })} />
         ))}
-      </div>
+      </ConnectGrid>
 
       {apps.length > 0 && (
         <>

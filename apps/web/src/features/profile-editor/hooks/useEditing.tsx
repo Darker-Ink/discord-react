@@ -5,7 +5,7 @@ import { EditableNames } from '@/features/profile-editor/components/card/Editabl
 import { PictureMenu } from '@/features/profile-editor/components/card/PictureMenu';
 import { StylesPanel } from '@/features/profile-editor/components/panel/StylesPanel';
 import type { ProfileForm } from '@/features/profile-form/hooks/useProfileForm';
-import { openConnections } from '@/features/recent-activity';
+import { openAddConnection } from '@/features/settings/pages/connected-apps/lib/addConnection';
 import { useStreamerMode } from '@/shared/lib/streamerMode';
 import { usePictureItems } from './usePictureItems';
 
@@ -49,6 +49,6 @@ export const useEditing = ({ form, ...panel }: EditingOptions): UserProfileModal
 
     renderNames: canEdit ? (badges) => <EditableNames form={form} badges={badges} /> : undefined,
     bio: canEdit ? <BioSection form={form} /> : undefined,
-    onAddConnection: canEdit ? openConnections : undefined,
+    onAddConnection: canEdit ? openAddConnection : undefined,
   };
 };
