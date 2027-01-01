@@ -25,6 +25,8 @@ export const createWidgetsText = () =>
     ADD_ONE_GAME: intl.string(t.WIDGET_SINGLE_GAME_EMPTY_STATE_DESCRIPTION),
     ADD_UP_TO_GAMES: (maxGames) => intl.formatToPlainString(t.WIDGET_EMPTY_STATE_DESCRIPTION, { maxGames }),
 
+    REMOVE_GAME_TAG: intl.string(t.WIDGET_REMOVE_TAG),
+    REMOVE_GAME_TAG_LABEL: (tag) => intl.formatToPlainString(t.WIDGET_REMOVE_TAG_LABEL, { tag }),
     GAME_TAGS: intl.string(t.WIDGETS_GAME_TAGS_ARIA_LABEL),
     VIEW_ALL_GAME_TAGS: intl.string(t.VIEW_ALL_GAME_TAGS),
     COLLAPSE_GAME_TAGS: intl.string(t.COLLAPSE_GAME_TAGS),

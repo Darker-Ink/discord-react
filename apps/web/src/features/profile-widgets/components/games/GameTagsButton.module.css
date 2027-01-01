@@ -1,0 +1,25 @@
+.button {
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+  cursor: pointer;
+  padding: 3px var(--space-8) 3px var(--space-6);
+  transition:
+    background 0.15s ease-out,
+    color 0.15s ease-out;
+}
+
+.button:hover {
+  background: var(--background-mod-normal);
+  border-style: solid;
+  color: var(--text-strong);
+}
+
+:global(.custom-user-profile-theme.theme-light) .button:hover {
+  background: var(--opacity-white-32);
+}
+
+.menu {
+  max-height: 400px;
+  overflow-y: auto;
+}

@@ -1,4 +1,4 @@
-import { useState, type DragEvent, type HTMLAttributes, type KeyboardEvent } from 'react';
+import { useState, type DragEvent, type HTMLAttributes, type KeyboardEvent, type RefObject } from 'react';
 
 interface Drag {
   from: number;
@@ -93,20 +93,29 @@ export const useSortable = ({ count, onMove }: SortableOptions) => {
       isDropAfter: drag?.to === index && index > drag.from,
     }),
 
-    getItemProps: (index: number): HTMLAttributes<HTMLElement> => ({
+    /** For what the mouse drags an item by. `picture` is what follows the mouse, when that isn't the same thing. */
+    getSourceProps: (index: number, picture?: RefObject<HTMLElement | null>): HTMLAttributes<HTMLElement> => ({
       draggable: true,
 
       onDragStart: (event) => {
         event.stopPropagation();
         event.dataTransfer.effectAllowed = 'move';
 
+        if (picture?.current) {
+          event.dataTransfer.setDragImage(picture.current, 0, 0);
+        }
+
         // The browser takes its picture of the item after this.
         setTimeout(() => setDrag({ from: index, to: null, isKeyboard: false }));
       },
 
+      onDragEnd: cancel,
+    }),
+
+    /** For where an item can be dropped. */
+    getTargetProps: (index: number): HTMLAttributes<HTMLElement> => ({
       onDragOver: dragOver(index),
       onDrop: dropOn(index),
-      onDragEnd: cancel,
     }),
 
     getHandleProps: (index: number) => ({

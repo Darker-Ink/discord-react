@@ -1,8 +1,9 @@
-import { previewProfileBadges } from '@discord/core';
+import { ME, previewProfileBadges } from '@discord/core';
 import type { APIUserProfile } from 'discord-mana';
 import { useMemo } from 'react';
 import { useCloseGuard } from '@/features/modals';
-import { useProfileChanges } from '@/features/user-profile/hooks/useProfileChanges';
+import { OwnBoard } from '@/features/profile-widgets';
+import { useProfileChanges, useWidgetChanges } from '@/features/user-profile/hooks/useProfileChanges';
 import { getFullProfileKey } from '@/features/user-profile/lib/fullProfileKey';
 import { ProfileModal, type ProfileModalProps } from '@/features/users/components/ProfileModal';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -14,8 +15,10 @@ import { ProfileSaveBar } from './ProfileSaveBar';
 export const OwnFullProfile = ({ profile, onClose, ...props }: ProfileModalProps) => {
   const userId = props.user.id;
   const changes = useProfileChanges();
+  const widgets = useWidgetChanges();
   const [isEmphasized, emphasize] = useEmphasis();
 
+  const hasFailed = useClientStore('profiles', ({ profiles }) => Boolean(profiles[userId]?.[ME]?.errorStatus));
   const draft = useClientStore('badges', (state) => state.draft);
   const ownBadges = useClientStore('badges', ({ badges }) => badges[userId]?.value);
 
@@ -33,6 +36,16 @@ export const OwnFullProfile = ({ profile, onClose, ...props }: ProfileModalProps
     }
   };
 
+  const canLeaveTab = (section: string) => {
+    const isStaying = section === 'WIDGETS' && widgets.hasChanges;
+
+    if (isStaying) {
+      emphasize();
+    }
+
+    return !isStaying;
+  };
+
   useCloseGuard(getFullProfileKey(userId), () => void close());
 
   return (
@@ -40,6 +53,8 @@ export const OwnFullProfile = ({ profile, onClose, ...props }: ProfileModalProps
       {...props}
       profile={shownProfile}
       onClose={close}
+      canLeaveTab={canLeaveTab}
+      tabContents={{ ...props.tabContents, WIDGETS: <OwnBoard user={props.user} hasFailed={hasFailed && !profile} /> }}
       toolbar={<ProfileSaveBar changes={changes} isEmphasized={isEmphasized} />}
       notice={<ProfileNotice />}
     />

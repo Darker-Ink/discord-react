@@ -8,6 +8,7 @@ import {
   RibbonIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
+  XSmallIcon,
 } from '@discord-mana/icons';
 import type { APIProfileWidgetGame, ProfileGameWidgetType } from '../types';
 import { useUserProfileActions } from '../UserProfileActions';
@@ -193,11 +194,13 @@ export interface GameTagProps {
   /** `filled` is the variant on clips. */
   variant?: 'default' | 'filled';
   className?: string;
+  /** Shows a button that takes the tag off. */
+  onRemove?: () => void;
   ref?: Ref<HTMLLIElement>;
 }
 
 /** A tag pill (a list item): the tag's icon and label. */
-export const GameTag = ({ tag, variant = 'default', className, ref }: GameTagProps) => {
+export const GameTag = ({ tag, variant = 'default', className, onRemove, ref }: GameTagProps) => {
   const i18n = useUserProfileI18n();
   const role = TAG_ICON_ROLES[tag];
   const text = i18n.GAME_TAG_NAMES[tag];
@@ -210,6 +213,17 @@ export const GameTag = ({ tag, variant = 'default', className, ref }: GameTagPro
       <Text variant="footnote/medium" color={filled ? 'text-overlay-light' : 'text-subtle'}>
         {text}
       </Text>
+      {onRemove != null && (
+        <Tooltip text={i18n.REMOVE_GAME_TAG} ariaHidden>
+          <Clickable
+            onClick={onRemove}
+            className={clsx(tagStyles.removeButton, filled && tagStyles.filledRemoveButton)}
+            aria-label={i18n.REMOVE_GAME_TAG_LABEL(text)}
+          >
+            <XSmallIcon size="xxs" color="currentColor" />
+          </Clickable>
+        </Tooltip>
+      )}
     </li>
   );
 };
@@ -289,33 +303,39 @@ export interface GameTagListProps {
   tags: readonly string[] | null | undefined;
   disableInteraction?: boolean;
   className?: string;
+  /** Lets the owner take tags off. */
+  onRemove?: (tag: string) => void;
+  /** Comes after the tags, like a button that adds some. */
+  trailing?: ReactNode;
 }
 
 /** A game's tags: two rows, then a button that shows the rest. */
-export const GameTagList = ({ tags, disableInteraction = false, className }: GameTagListProps) => {
+export const GameTagList = ({ tags, disableInteraction = false, className, onRemove, trailing }: GameTagListProps) => {
   const i18n = useUserProfileI18n();
   const key = (tags ?? []).filter(isKnownGameTag).join(',');
   const known = useMemo(() => (key === '' ? [] : key.split(',')), [key]);
-  const tagRefs = useRef(new Map<string, HTMLLIElement>());
+  // Tags that are hidden again have no width, so it's kept from when they showed.
+  const tagWidths = useRef(new Map<string, number>());
   const buttonRef = useRef<HTMLElement>(null);
+  const trailingRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
-  // Measured once the tags render (and on resize): the first row, then a second row next to the "+N" button.
+  const hasOverflow = overflow > 0;
+  // Measured once the tags render, again once the "+N" button is there, and on resize: the first row, then a second
+  // row next to the "+N" button.
   const measure = useCallback(() => {
     const buttonWidth = buttonRef.current?.getBoundingClientRect().width ?? 0;
+    const trailingWidth = trailingRef.current?.getBoundingClientRect().width ?? 0;
+    const reserved = buttonWidth + trailingWidth + (trailingWidth > 0 ? 8 : 4);
     let fitting = 0;
     let width = 0;
     for (const tag of known) {
-      const element = tagRefs.current.get(tag);
-      if (element == null) continue;
-      if ((width += element.offsetWidth + 4) > TAG_ROW_WIDTH) break;
+      if ((width += (tagWidths.current.get(tag) ?? 0) + 4) > TAG_ROW_WIDTH) break;
       fitting++;
     }
     width = 0;
     for (let index = fitting; index < known.length; index++) {
-      const element = tagRefs.current.get(known[index]!);
-      if (element == null) continue;
-      if ((width += element.offsetWidth + 4) > TAG_ROW_WIDTH - buttonWidth - 4) break;
+      if ((width += (tagWidths.current.get(known[index]!) ?? 0) + 4) > TAG_ROW_WIDTH - reserved) break;
       fitting++;
     }
     setOverflow(known.length - fitting);
@@ -325,22 +345,25 @@ export const GameTagList = ({ tags, disableInteraction = false, className }: Gam
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
-  }, [measure]);
-  if (known.length === 0) return null;
+  }, [measure, hasOverflow]);
+  if (known.length === 0 && trailing == null) return null;
   const shown = isExpanded ? known : known.slice(0, known.length - overflow);
   return (
     <div className={clsx(tagListStyles.tagListContainer, className)}>
-      <ul className={tagListStyles.tagList} aria-label={i18n.GAME_TAGS}>
-        {shown.map((tag) => (
-          <GameTag
-            key={tag}
-            tag={tag}
-            ref={(element) => {
-              if (element != null) tagRefs.current.set(tag, element);
-            }}
-          />
-        ))}
-      </ul>
+      {known.length > 0 && (
+        <ul className={tagListStyles.tagList} aria-label={i18n.GAME_TAGS}>
+          {shown.map((tag) => (
+            <GameTag
+              key={tag}
+              tag={tag}
+              onRemove={onRemove != null ? () => onRemove(tag) : undefined}
+              ref={(element) => {
+                if (element != null) tagWidths.current.set(tag, element.offsetWidth);
+              }}
+            />
+          ))}
+        </ul>
+      )}
       {overflow > 0 && (
         <ExpandTagsButton
           buttonRef={buttonRef}
@@ -351,6 +374,7 @@ export const GameTagList = ({ tags, disableInteraction = false, className }: Gam
           disableInteraction={disableInteraction}
         />
       )}
+      {trailing != null && <div ref={trailingRef}>{trailing}</div>}
     </div>
   );
 };
@@ -374,11 +398,62 @@ const GameComment = ({ text, userName }: { text: string | null | undefined; user
 
 GameComment.displayName = 'GameComment';
 
-/** The client's placeholder while a game loads: a cover and two bars. */
-export const GameDetailsCardPlaceholder = ({ className }: { className?: string }) => (
+const PlaceholderCover = ({ gameId }: { gameId: string }) => {
+  const { coverImageUrl, iconImageUrl, gameName, hasGameData } = useWidgetGame(gameId);
+  if (!hasGameData)
+    return (
+      <div className={clsx(coverStyles.loadingCover, coverStyles.gameCover, placeholderStyles.placeholderCover)} />
+    );
+  return (
+    <div className={clsx(coverStyles.coverContainer, coverStyles.gameCover, placeholderStyles.placeholderCover)}>
+      <GameCoverArt
+        coverUrl={coverImageUrl}
+        iconUrl={iconImageUrl}
+        gameName={gameName}
+        className={coverStyles.widgetArtwork}
+        foregroundClassName={coverStyles.gameCoverImage}
+      />
+    </div>
+  );
+};
+
+PlaceholderCover.displayName = 'GameWidgetPlaceholderCover';
+
+export interface GameWidgetPlaceholderProps {
+  className?: string;
+  gridClassName?: string;
+}
+
+/** What a grid of games looks like, with faint covers. */
+export const GameGridPlaceholder = ({
+  gameIds,
+  className,
+  gridClassName,
+}: GameWidgetPlaceholderProps & { gameIds: string[] }) => (
   <div className={clsx(placeholderStyles.container, className)} aria-hidden>
-    <div className={clsx(placeholderStyles.placeholderDetailsCard, gridStyles.gameWidgetGrid)}>
-      <div className={clsx(coverStyles.loadingCover, coverStyles.gameCover)} />
+    <div className={clsx(placeholderStyles.placeholderCoverGrid, gridStyles.gameWidgetGrid, gridClassName)}>
+      {gameIds.slice(0, 4).map((gameId) => (
+        <PlaceholderCover key={gameId} gameId={gameId} />
+      ))}
+    </div>
+  </div>
+);
+
+GameGridPlaceholder.displayName = 'GameGridPlaceholder';
+
+/** The client's placeholder while a game loads: a cover and two bars. With a game, the cover is a faint one. */
+export const GameDetailsCardPlaceholder = ({
+  gameId,
+  className,
+  gridClassName,
+}: GameWidgetPlaceholderProps & { gameId?: string }) => (
+  <div className={clsx(placeholderStyles.container, className)} aria-hidden>
+    <div className={clsx(placeholderStyles.placeholderDetailsCard, gridStyles.gameWidgetGrid, gridClassName)}>
+      {gameId != null ? (
+        <PlaceholderCover gameId={gameId} />
+      ) : (
+        <div className={clsx(coverStyles.loadingCover, coverStyles.gameCover)} />
+      )}
       <div className={placeholderStyles.placeholderText}>
         <div className={placeholderStyles.placeholderBar} />
         <div className={placeholderStyles.placeholderBar} />
@@ -389,34 +464,70 @@ export const GameDetailsCardPlaceholder = ({ className }: { className?: string }
 
 GameDetailsCardPlaceholder.displayName = 'GameDetailsCardPlaceholder';
 
-export interface GameDetailsCardProps {
+/** What the owner changes a game with while they edit their profile. */
+export interface GameEditingSlots {
+  /** Lies over the cover, for moving the game with the keyboard. It shows when it has the focus. */
+  renderHandle?: (className: string) => ReactNode;
+  /** Shows at the top end while the game is hovered. */
+  removeButton?: ReactNode;
+  coverRef?: Ref<HTMLElement>;
+}
+
+export interface GameDetailsCardProps extends GameEditingSlots {
   game: APIProfileWidgetGame;
   /** The widget's owner, whose name labels the comment. */
   userName: string;
   disableInteraction?: boolean;
   className?: string;
+  /** Takes the place of the comment. */
+  commentField?: ReactNode;
+  onRemoveTag?: (tag: string) => void;
+  /** Comes after the tags. */
+  tagsButton?: ReactNode;
 }
 
 /** A game with its name, the owner's comment and tags (current and favorite games). */
-export const GameDetailsCard = ({ game, userName, disableInteraction = false, className }: GameDetailsCardProps) => {
+export const GameDetailsCard = ({
+  game,
+  userName,
+  disableInteraction = false,
+  className,
+  renderHandle,
+  removeButton,
+  coverRef,
+  commentField,
+  onRemoveTag,
+  tagsButton,
+}: GameDetailsCardProps) => {
   const { onOpenGameProfile } = useUserProfileActions();
   const { coverImageUrl, iconImageUrl, gameName, isLoading } = useWidgetGame(game.game_id);
   if (isLoading) return <GameDetailsCardPlaceholder />;
+  const cover = (
+    <GameCover
+      coverRef={coverRef}
+      className={
+        (coverImageUrl == null && iconImageUrl == null) || disableInteraction
+          ? undefined
+          : coverStyles.hoverActiveEffect
+      }
+      imageSrc={coverImageUrl}
+      iconSrc={iconImageUrl}
+      gameName={gameName}
+      gameId={game.game_id}
+      disableInteraction={disableInteraction}
+      hideTooltip
+    />
+  );
   return (
     <div className={clsx(cardStyles.card, gridStyles.gameWidgetGrid, className)}>
-      <GameCover
-        className={
-          (coverImageUrl == null && iconImageUrl == null) || disableInteraction
-            ? undefined
-            : coverStyles.hoverActiveEffect
-        }
-        imageSrc={coverImageUrl}
-        iconSrc={iconImageUrl}
-        gameName={gameName}
-        gameId={game.game_id}
-        disableInteraction={disableInteraction}
-        hideTooltip
-      />
+      {renderHandle != null ? (
+        <div className={cardStyles.dragHandleContainer}>
+          {cover}
+          {renderHandle(cardStyles.dragHandle!)}
+        </div>
+      ) : (
+        cover
+      )}
       <div className={cardStyles.details}>
         <Heading variant="heading-xs/medium" color="text-default">
           {disableInteraction || onOpenGameProfile == null ? (
@@ -427,9 +538,20 @@ export const GameDetailsCard = ({ game, userName, disableInteraction = false, cl
             </Clickable>
           )}
         </Heading>
-        <GameComment text={game.comment} userName={userName} />
-        <GameTagList tags={game.tags} disableInteraction={disableInteraction} className={cardStyles.tags} />
+        {commentField != null ? (
+          <div className={cardStyles.comment}>{commentField}</div>
+        ) : (
+          <GameComment text={game.comment} userName={userName} />
+        )}
+        <GameTagList
+          tags={game.tags}
+          disableInteraction={disableInteraction}
+          className={cardStyles.tags}
+          onRemove={onRemoveTag}
+          trailing={tagsButton}
+        />
       </div>
+      {removeButton != null && <div className={cardStyles.removeGameButton}>{removeButton}</div>}
     </div>
   );
 };
@@ -449,12 +571,25 @@ const ShowMoreButton = ({ expanded, onClick }: { expanded: boolean; onClick: () 
 
 ShowMoreButton.displayName = 'GameWidgetShowMoreButton';
 
-const GameGridCover = ({ gameId, disableInteraction }: { gameId: string; disableInteraction: boolean }) => {
+export interface GameGridCoverProps extends GameEditingSlots {
+  gameId: string;
+  disableInteraction?: boolean;
+}
+
+/** A game in a grid of covers. */
+export const GameGridCover = ({
+  gameId,
+  disableInteraction = false,
+  renderHandle,
+  removeButton,
+  coverRef,
+}: GameGridCoverProps) => {
   const { coverImageUrl, iconImageUrl, gameName, isLoading } = useWidgetGame(gameId);
   if (isLoading) return <div className={clsx(coverStyles.loadingCover, coverStyles.gameCover)} />;
   return (
     <div className={containerStyles.container}>
       <GameCover
+        coverRef={coverRef}
         imageSrc={coverImageUrl}
         iconSrc={iconImageUrl}
         gameName={gameName}
@@ -466,6 +601,8 @@ const GameGridCover = ({ gameId, disableInteraction }: { gameId: string; disable
             : coverStyles.hoverActiveEffect
         }
       />
+      {renderHandle?.(containerStyles.dragHandle!)}
+      {removeButton != null && <div className={containerStyles.removeGameButton}>{removeButton}</div>}
     </div>
   );
 };
@@ -473,13 +610,14 @@ const GameGridCover = ({ gameId, disableInteraction }: { gameId: string; disable
 GameGridCover.displayName = 'GameGridCover';
 
 /** A widget without games: how many it takes. */
-const GameWidgetEmpty = ({ type }: { type: ProfileGameWidgetType }) => {
+const GameWidgetEmpty = ({ type, children }: { type: ProfileGameWidgetType; children?: ReactNode }) => {
   const i18n = useUserProfileI18n();
   const max = PROFILE_WIDGET_MAX_GAMES[type];
   return (
     <div
       className={max === 1 ? clsx(emptyStyles.singleGameContainer, gridStyles.gameWidgetGrid) : emptyStyles.container}
     >
+      {children}
       <Text variant="body-xs/normal" color="text-subtle">
         {max === 1 ? i18n.ADD_ONE_GAME : i18n.ADD_UP_TO_GAMES(max)}
       </Text>
@@ -494,29 +632,55 @@ export interface GameWidgetContentProps {
   games: APIProfileWidgetGame[];
   userName: string;
   disableInteraction?: boolean;
+  /** Draws a game in place of its usual card or cover. */
+  renderGame?: (game: APIProfileWidgetGame, index: number) => ReactNode;
+  /** Comes before the text when there are no games, for adding the first one. */
+  emptyAction?: ReactNode;
+  /** Whether all games are shown, when the widget doesn't keep that itself. */
+  isExpanded?: boolean;
+  onExpandedChange?: (isExpanded: boolean) => void;
 }
 
 /**
  * A games widget's body: the favorite game's card, cards for games in rotation (two, then Show more), or a grid of
  * covers (eight, then Show more).
  */
-export const GameWidgetContent = ({ type, games, userName, disableInteraction = false }: GameWidgetContentProps) => {
-  const [expanded, setExpanded] = useState(false);
-  if (games.length === 0) return <GameWidgetEmpty type={type} />;
-  if (type === 'favorite_games')
-    return <GameDetailsCard game={games[0]!} userName={userName} disableInteraction={disableInteraction} />;
+export const GameWidgetContent = ({
+  type,
+  games,
+  userName,
+  disableInteraction = false,
+  renderGame,
+  emptyAction,
+  isExpanded,
+  onExpandedChange,
+}: GameWidgetContentProps) => {
+  const [ownExpanded, setOwnExpanded] = useState(false);
+  const expanded = isExpanded ?? ownExpanded;
+  const renderCard = (game: APIProfileWidgetGame, index: number) =>
+    renderGame?.(game, index) ?? (
+      <GameDetailsCard game={game} userName={userName} disableInteraction={disableInteraction} />
+    );
+  if (games.length === 0) return <GameWidgetEmpty type={type}>{emptyAction}</GameWidgetEmpty>;
+  if (type === 'favorite_games') return renderCard(games[0]!, 0);
   const limit = type === 'current_games' ? 2 : 8;
   const shown = expanded ? games : games.slice(0, limit);
   const more: ReactNode =
-    games.length > limit ? <ShowMoreButton expanded={expanded} onClick={() => setExpanded((value) => !value)} /> : null;
+    games.length > limit ? (
+      <ShowMoreButton
+        expanded={expanded}
+        onClick={() => {
+          setOwnExpanded(!expanded);
+          onExpandedChange?.(!expanded);
+        }}
+      />
+    ) : null;
   if (type === 'current_games')
     return (
       <>
         <ul className={cardListStyles.cardList}>
-          {shown.map((game) => (
-            <li key={game.game_id}>
-              <GameDetailsCard game={game} userName={userName} disableInteraction={disableInteraction} />
-            </li>
+          {shown.map((game, index) => (
+            <li key={game.game_id}>{renderCard(game, index)}</li>
           ))}
         </ul>
         {more}
@@ -525,9 +689,11 @@ export const GameWidgetContent = ({ type, games, userName, disableInteraction = 
   return (
     <>
       <ul className={clsx(gridStyles.grid, gridStyles.gameWidgetGrid)}>
-        {shown.map((game) => (
+        {shown.map((game, index) => (
           <li key={game.game_id}>
-            <GameGridCover gameId={game.game_id} disableInteraction={disableInteraction} />
+            {renderGame?.(game, index) ?? (
+              <GameGridCover gameId={game.game_id} disableInteraction={disableInteraction} />
+            )}
           </li>
         ))}
       </ul>

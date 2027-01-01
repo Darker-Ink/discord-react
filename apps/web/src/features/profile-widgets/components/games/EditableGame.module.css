@@ -1,0 +1,7 @@
+.card {
+  --sortable-gap: 12px;
+}
+
+.cover {
+  --sortable-gap: 16px;
+}

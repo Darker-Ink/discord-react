@@ -1,0 +1,20 @@
+.cover {
+  align-items: center;
+  aspect-ratio: 3/4;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 12px 0 rgb(0 0 0 / 16%);
+  box-sizing: border-box;
+  color: var(--icon-muted);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  transition:
+    color 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+
+.cover:hover {
+  background-color: var(--background-mod-normal);
+  color: var(--icon-strong);
+}

@@ -1,11 +1,15 @@
 .item {
   --sortable-gap: var(--space-xs);
+  --sortable-inset: 0px;
 
   position: relative;
+}
+
+.source {
   cursor: grab;
 }
 
-.item:active {
+.source:active {
   cursor: grabbing;
 }
 
@@ -30,4 +34,19 @@
 
 .dropAfter::after {
   inset-inline-end: calc(var(--sortable-gap) / -2 - 1px);
+}
+
+.vertical::after {
+  inset-block: auto;
+  inset-inline: var(--sortable-inset) 0;
+  width: auto;
+  height: 2px;
+}
+
+.vertical.dropBefore::after {
+  inset-block-start: calc(var(--sortable-gap) / -2 - 1px);
+}
+
+.vertical.dropAfter::after {
+  inset-block-end: calc(var(--sortable-gap) / -2 - 1px);
 }

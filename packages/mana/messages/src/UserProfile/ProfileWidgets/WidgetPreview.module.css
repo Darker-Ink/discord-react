@@ -1,0 +1,95 @@
+.preview {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 3fr 2fr;
+  height: 165px;
+  width: 100%;
+}
+
+.small {
+  gap: 4px;
+  height: 99px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.small .content {
+  gap: 8px;
+}
+
+.header {
+  background: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+  height: 20px;
+  width: 50%;
+}
+
+.small .header {
+  height: 12px;
+}
+
+.divider {
+  border-top: 1px solid var(--background-mod-subtle);
+}
+
+.stats {
+  display: grid;
+  flex: 1;
+  gap: 8px 18px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.small .stats {
+  gap: 8px;
+}
+
+.stat {
+  background: var(--background-mod-subtle);
+  border-radius: var(--radius-md);
+}
+
+.hero {
+  overflow: hidden;
+  position: relative;
+}
+
+.heroImage {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: top right;
+  opacity: 0.2;
+  position: absolute;
+}
+
+.heroSkeleton {
+  background: var(--background-mod-subtle);
+  inset: var(--space-16);
+  position: absolute;
+}
+
+.contained {
+  padding: var(--space-16);
+}
+
+.containedImage,
+.containedSkeleton {
+  aspect-ratio: 1;
+  background: var(--background-mod-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  display: block;
+  object-fit: contain;
+  width: 100%;
+}
+
+.containedImage {
+  border-color: var(--border-subtle);
+  opacity: 0.2;
+}

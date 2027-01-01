@@ -1503,6 +1503,12 @@ export const SkuProductLine = {
   GameItem: 14,
 } as const;
 
+/** How an app belongs to a game. */
+export const LinkedGameType = {
+  Linked: 1,
+  Official: 2,
+} as const;
+
 /** What the shop has for profiles and names. */
 export const CollectibleType = {
   AvatarDecoration: 0,

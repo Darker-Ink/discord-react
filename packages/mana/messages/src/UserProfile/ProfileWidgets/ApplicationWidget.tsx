@@ -42,6 +42,7 @@ import textStyles from './WidgetLayoutText.module.css';
 import topContainedStyles from './WidgetTopContained.module.css';
 import topHeroStyles from './WidgetTopHero.module.css';
 import topTextStyles from './WidgetTopText.module.css';
+import previewStyles from './WidgetPreview.module.css';
 import styles from './ApplicationWidget.module.css';
 
 type ResolvedValue =
@@ -210,6 +211,7 @@ interface LayoutContextValue {
   surface: APIApplicationWidgetSurface;
   header?: ReactNode;
   onClick?: () => void;
+  isSmall: boolean;
   numberFormat: ReturnType<typeof createNumberFormat>;
   durationFormat: DurationFormatter;
   renderText?: (text: string) => ReactNode;
@@ -636,6 +638,61 @@ const MiniProfileHero = () => {
 
 MiniProfileHero.displayName = 'ApplicationWidgetMiniProfileHero';
 
+/** What a widget that can be added looks like: empty stats and the app's picture. */
+const PreviewLayout = ({ children }: { children: ReactNode }) => {
+  const { isSmall } = useLayout();
+  return (
+    <div className={clsx(previewStyles.preview, isSmall && previewStyles.small)}>
+      <div className={previewStyles.content}>
+        <div className={previewStyles.header} />
+        <div className={previewStyles.divider} />
+        <div className={previewStyles.stats}>
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className={previewStyles.stat} />
+          ))}
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+};
+
+PreviewLayout.displayName = 'ApplicationWidgetPreviewLayout';
+
+const PreviewHero = () => {
+  const image = useImageField('hero_image');
+  return (
+    <PreviewLayout>
+      <div className={previewStyles.hero}>
+        {image != null ? (
+          <HeroImage media={image} className={clsx(previewStyles.heroImage, fadeMaskStyles.imageFadeToLeftMask)} />
+        ) : (
+          <ImageSkeleton className={previewStyles.heroSkeleton} />
+        )}
+      </div>
+    </PreviewLayout>
+  );
+};
+
+PreviewHero.displayName = 'ApplicationWidgetPreviewHero';
+
+const PreviewContained = () => {
+  const image = useImageField('contained_image');
+  return (
+    <PreviewLayout>
+      <div className={previewStyles.contained}>
+        {image != null ? (
+          <img alt="" src={image.url} className={previewStyles.containedImage} />
+        ) : (
+          <ImageSkeleton className={previewStyles.containedSkeleton} />
+        )}
+      </div>
+    </PreviewLayout>
+  );
+};
+
+PreviewContained.displayName = 'ApplicationWidgetPreviewContained';
+
 const LAYOUTS: Record<string, Record<string, () => ReactNode>> = {
   widget_top: {
     widget_top_hero: () => <TopHero />,
@@ -650,9 +707,13 @@ const LAYOUTS: Record<string, Record<string, () => ReactNode>> = {
     mini_profile_hero_stat: () => <MiniProfileHero />,
     mini_profile_contained_stat: () => <MiniProfileContained />,
   },
+  add_widget_preview: {
+    add_widget_preview_hero: () => <PreviewHero />,
+    add_widget_preview_contained: () => <PreviewContained />,
+  },
 };
 
-export type ApplicationWidgetSurfaceName = 'widget_top' | 'widget_bottom' | 'mini_profile';
+export type ApplicationWidgetSurfaceName = 'widget_top' | 'widget_bottom' | 'mini_profile' | 'add_widget_preview';
 
 export interface ApplicationWidgetLayoutProps {
   surface: ApplicationWidgetSurfaceName;
@@ -662,6 +723,8 @@ export interface ApplicationWidgetLayoutProps {
   assets: APIApplicationAsset[] | null | undefined;
   header?: ReactNode;
   onClick?: () => void;
+  /** Draws the preview of a widget that can be added in less space. */
+  isSmall?: boolean;
   /** Renders the layout's texts (the client parses links in them on interactive widgets). */
   renderText?: (text: string) => ReactNode;
 }
@@ -675,6 +738,7 @@ export const ApplicationWidgetLayout = ({
   assets,
   header,
   onClick,
+  isSmall = false,
   renderText,
 }: ApplicationWidgetLayoutProps) => {
   const { locale } = useManaContext();
@@ -693,6 +757,7 @@ export const ApplicationWidgetLayout = ({
         surface: surfaceConfig,
         header,
         onClick,
+        isSmall,
         numberFormat,
         durationFormat,
         renderText,

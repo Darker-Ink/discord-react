@@ -211,6 +211,8 @@ export const DEFAULT_USER_PROFILE_I18N = {
   /** The hidden label before a favorite game's comment. */
   GAME_COMMENT_LABEL: (name: string) => `${name} says:`,
   GAME_TAGS: 'Game Tags',
+  REMOVE_GAME_TAG: 'Remove Tag',
+  REMOVE_GAME_TAG_LABEL: (tag: string) => `Remove Tag: ${tag}`,
   VIEW_ALL_GAME_TAGS: 'View All Game Tags',
   COLLAPSE_GAME_TAGS: 'Collapse Game Tags',
   MORE_GAME_TAGS: (count: number) => `+${count} more`,

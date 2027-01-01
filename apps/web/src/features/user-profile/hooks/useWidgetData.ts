@@ -2,12 +2,15 @@ import { findProfile, isApplicationWidget, isGamesWidget, readWidgets } from '@d
 import type { ProfileWidgetDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 
 /** What the cards on someone's board show: games, and what they do in apps. It loads what's missing. */
 export const useWidgetData = (userId: string): ProfileWidgetDataProps => {
+  const isOwn = useCurrentUser()?.id === userId;
   const saved = useClientStore('profiles', (state) => findProfile(state, userId)?.widgets);
-  const widgets = useMemo(() => readWidgets(saved), [saved]);
+  const draft = useClientStore('profileWidgets', (state) => (isOwn ? state.draft : null));
+  const widgets = useMemo(() => draft ?? readWidgets(saved), [draft, saved]);
 
   const gameIds = useMemo(
     () => widgets.filter(isGamesWidget).flatMap(({ data }) => data.games.map(({ game_id: id }) => id)),
@@ -25,7 +28,7 @@ export const useWidgetData = (userId: string): ProfileWidgetDataProps => {
   const identities = useClientStore('applicationIdentities', (state) => state.identities[userId]);
   const isOld = identities?.loadedAt === 0;
 
-  useEffect(() => void client.profileWidgets.loadFor(userId), [userId, widgets, isOld]);
+  useEffect(() => void client.profileWidgets.loadFor(userId, widgets), [userId, widgets, isOld]);
 
   return useMemo(() => {
     const isLoadingIdentities = !identities?.value && !identities?.error;

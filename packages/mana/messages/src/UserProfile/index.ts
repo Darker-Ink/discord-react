@@ -204,4 +204,17 @@ export {
   type UserProfileStackedWidgetPreviewsProps,
   type UserProfileWidgetsTabProps,
 } from './ProfileWidgets/UserProfileWidgets';
+export { UserProfileWidget, type UserProfileWidgetProps } from './ProfileWidgets/UserProfileWidget';
+export { ApplicationWidgetLayout, type ApplicationWidgetLayoutProps } from './ProfileWidgets/ApplicationWidget';
+export {
+  GameCoverArt,
+  GameDetailsCard,
+  GameDetailsCardPlaceholder,
+  GameGridCover,
+  GameGridPlaceholder,
+  GameWidgetContent,
+  type GameDetailsCardProps,
+  type GameEditingSlots,
+  type GameGridCoverProps,
+} from './ProfileWidgets/GameWidgets';
 export { useHoverOrFocus } from './useHoverOrFocus';

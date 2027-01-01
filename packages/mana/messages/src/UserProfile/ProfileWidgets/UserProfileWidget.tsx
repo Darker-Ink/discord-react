@@ -76,6 +76,8 @@ export interface UserProfileWidgetProps {
   headerClassName?: string;
   /** Leaves out the menu (previews). */
   disableInteraction?: boolean;
+  /** Buttons at the end of the header, in place of the menu. */
+  actions?: ReactNode;
   children?: ReactNode;
 }
 
@@ -89,11 +91,12 @@ export const UserProfileWidget = ({
   className,
   headerClassName,
   disableInteraction = false,
+  actions,
   children,
 }: UserProfileWidgetProps) => {
   const headingId = useId();
   const { onReportWidget } = useUserProfileActions();
-  const showMenu = !disableInteraction && !isCurrentUser && onReportWidget != null;
+  const showMenu = actions == null && !disableInteraction && !isCurrentUser && onReportWidget != null;
   return (
     <section aria-labelledby={headingId}>
       <div className={clsx(styles.container, className)}>
@@ -108,6 +111,7 @@ export const UserProfileWidget = ({
               </Text>
             )}
           </div>
+          {actions != null && <div className={headerStyles.actions}>{actions}</div>}
           {showMenu && (
             <div className={headerStyles.actions}>
               <WidgetMenuButton widget={widget} user={user} className={headerStyles.menuButton} />

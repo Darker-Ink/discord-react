@@ -105,9 +105,7 @@
   font-style: italic;
 }
 .comment {
-}
-.details .comment {
-  margin-inline-end: 0;
+  margin-inline-start: calc(var(--custom-comment-field-bleed) * -1);
 }
 .dropTarget {
   position: relative;

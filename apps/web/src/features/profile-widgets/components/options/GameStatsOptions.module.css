@@ -1,0 +1,10 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.empty {
+  margin: var(--space-64) auto;
+  text-align: center;
+}

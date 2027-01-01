@@ -1,0 +1,87 @@
+.option {
+  background: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: background-color 0.15s ease;
+}
+
+.option:has(.add:hover) {
+  background: var(--background-mod-normal);
+}
+
+.option:has(.add:active) {
+  background: var(--background-mod-strong);
+}
+
+:global(.custom-user-profile-theme.theme-light) .option {
+  background: var(--opacity-white-24);
+}
+
+:global(.custom-user-profile-theme.theme-light) .option:has(.add:hover) {
+  background: var(--opacity-white-40);
+}
+
+.add {
+  --option-padding: var(--space-16);
+
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+
+.small {
+  --option-padding: var(--space-12);
+}
+
+.placeholder {
+  padding: var(--option-padding);
+}
+
+.small .placeholder {
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--option-padding)), transparent 100%);
+  overflow: hidden;
+}
+
+/* The covers keep their size, and the last ones are cut off. */
+.small .placeholderGrid {
+  min-width: calc(
+    var(--custom-game-widget-grid-row-size) * 56px + (var(--custom-game-widget-grid-row-size) - 1) *
+      var(--custom-game-widget-grid-gap)
+  );
+}
+
+.overlay {
+  align-items: center;
+  color: var(--text-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+.title {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.icon {
+  border-radius: 2px;
+  height: 16px;
+  width: 16px;
+}
+
+.footer {
+  align-items: center;
+  background: var(--background-mod-subtle);
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding: 12px;
+}

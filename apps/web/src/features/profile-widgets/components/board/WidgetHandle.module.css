@@ -1,0 +1,24 @@
+.handle {
+  cursor: grab;
+  inset-inline-start: var(--space-12);
+  position: absolute;
+  top: 18px;
+}
+
+.button {
+  align-items: center;
+  display: flex;
+  height: 24px;
+  width: 16px;
+}
+
+.menu {
+  margin-top: -8px;
+}
+
+.tooltip {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

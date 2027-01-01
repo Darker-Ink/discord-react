@@ -11,7 +11,7 @@ import { PersonRow } from './PersonRow';
 import { PollAnswerTab } from './PollAnswerTab';
 import styles from './PollVotesModal.module.css';
 import { SplitBody } from './SplitBody';
-import { VerticalTabs } from './VerticalTabs';
+import { VerticalTabs } from '@/shared/components/VerticalTabs';
 
 type PollMessage = APIMessage & { poll: APIPoll };
 

@@ -1,0 +1,27 @@
+.search {
+  background-color: var(--modal-background);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  height: 336px;
+  padding: 8px;
+  width: 380px;
+}
+
+.option {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-grow: 1;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: 3px var(--space-8);
+}
+
+.icon {
+  border-radius: 2px;
+  flex-shrink: 0;
+  height: 20px;
+  object-fit: contain;
+  width: 20px;
+}

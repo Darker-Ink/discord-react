@@ -1,0 +1,26 @@
+.options {
+  display: grid;
+  gap: var(--space-12);
+  width: 100%;
+}
+
+.options > li {
+  min-width: 0;
+}
+
+.pairs {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid {
+  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid > li {
+  grid-column: span 2;
+}
+
+.grid > li:nth-child(odd):last-child {
+  grid-column: 2 / span 2;
+}

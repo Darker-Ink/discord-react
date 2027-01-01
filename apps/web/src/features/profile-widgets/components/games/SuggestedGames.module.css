@@ -1,0 +1,75 @@
+.suggestions {
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: 4px;
+  padding-top: var(--space-16);
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dismiss {
+  color: var(--icon-subtle);
+  cursor: pointer;
+  transition: color 0.15s ease-out;
+}
+
+.dismiss:hover {
+  color: var(--icon-strong);
+}
+
+.games {
+  display: grid;
+  gap: var(--space-12);
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.add {
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  position: relative;
+}
+
+.cover,
+.loading {
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 12px 0 rgb(0 0 0 / 16%);
+  width: 100%;
+}
+
+.loading {
+  background-color: var(--background-mod-muted);
+}
+
+.add::after {
+  background: rgb(0 0 0 / 60%);
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0.15s ease-out;
+}
+
+.plus {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  opacity: 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.15s ease-out;
+  z-index: 1;
+}
+
+.add:hover::after,
+.add:focus-visible::after,
+.add:hover .plus,
+.add:focus-visible .plus {
+  opacity: 1;
+}
