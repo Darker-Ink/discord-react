@@ -98,6 +98,7 @@ export const AddSecurityKeyModal = ({
                   <TextInput
                     aria-label={intl.string(t.TWO_FA_WEBAUTHN_NAME_INSTRUCTIONS)}
                     autoFocus
+                    minLength={1}
                     value={name}
                     onChange={setName}
                   />

@@ -11,7 +11,7 @@ export interface RenameSecurityKeyModalProps extends ModalRenderProps {
 
 export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurityKeyModalProps) => {
   const [name, setName] = useState('');
-  const form = useFormSubmit(() => client.account.renameSecurityKey(securityKey.id, name.trim()), props.onClose);
+  const form = useFormSubmit(() => client.account.renameSecurityKey(securityKey.id, name), props.onClose);
 
   return (
     <FormModalFrame
@@ -26,6 +26,7 @@ export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurity
           required
           autoFocus
           placeholder={securityKey.name}
+          minLength={1}
           maxLength={MaxLength.SecurityKeyName}
           value={name}
           error={form.fieldErrors.name ?? form.error}
