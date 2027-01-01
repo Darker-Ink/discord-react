@@ -10,11 +10,11 @@ import { BoostedServer } from './BoostedServer';
 import { FreeBoosts } from './FreeBoosts';
 import styles from './OwnBoosts.module.css';
 
-const ARTICLE = { helpdeskArticle: helpArticle(HelpArticle.ServerBoosts) };
-
 /** The user's boosts, by the servers that they're in. */
 export const OwnBoosts = () => {
   const { value: slots, error } = useClientStore('boosts', (state) => state.slots);
+
+  const article = { helpdeskArticle: helpArticle(HelpArticle.ServerBoosts) };
 
   useEffect(() => void client.boosts.loadSlots({ force: true }), []);
 
@@ -41,7 +41,7 @@ export const OwnBoosts = () => {
         </div>
 
         <Text variant="body-sm/normal" color="text-muted">
-          {intl.format(t.GUILD_BOOSTING_USER_SETTINGS_DESCRIPTION, ARTICLE)}
+          {intl.format(t.GUILD_BOOSTING_USER_SETTINGS_DESCRIPTION, article)}
         </Text>
       </div>
 
@@ -53,7 +53,7 @@ export const OwnBoosts = () => {
             </Heading>
 
             <Text variant="body-sm/normal" color="text-muted">
-              {intl.format(t.GUILD_BOOSTING_USER_SETTINGS_ACTIVE_BOOSTS_DESCRIPTION, ARTICLE)}
+              {intl.format(t.GUILD_BOOSTING_USER_SETTINGS_ACTIVE_BOOSTS_DESCRIPTION, article)}
             </Text>
           </div>
 

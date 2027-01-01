@@ -94,7 +94,7 @@ export const BoostedServer = ({ guildId, slots }: BoostedServerProps) => {
 
               <Text variant="body-sm/medium" color="text-feedback-info">
                 {intl.formatToPlainString(t.GUILD_BOOSTING_USER_SETTINGS_BOOST_COOLDOWN, {
-                  date: new Date(slot.cooldown_ends_at).toLocaleDateString(),
+                  date: new Date(slot.cooldown_ends_at).toLocaleDateString(intl.currentLocale),
                 })}
               </Text>
             </>
