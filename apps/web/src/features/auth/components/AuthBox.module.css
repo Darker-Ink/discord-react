@@ -35,6 +35,10 @@
     background: linear-gradient(to left bottom, #3d4046, #1e1e23);
   }
 
+  .unpadded {
+    padding: 0;
+  }
+
   .logo {
     display: block;
     margin: 0 auto 16px;
