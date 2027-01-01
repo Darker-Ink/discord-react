@@ -57,7 +57,8 @@ export const VerifyEmailModal = ({ email: initialEmail, ...props }: VerifyEmailM
         const { email: emailError, password: passwordError } = getFieldErrors(error);
 
         if (!emailError && !passwordError) {
-          showToast({ text: errorMessage(error), variant: 'critical' });
+          showToast({ text: intl.string(t.ERROR_GENERIC_TITLE), variant: 'critical' });
+          setIsChanging(!email);
         }
 
         throw error;

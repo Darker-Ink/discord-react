@@ -53,6 +53,7 @@
 .text {
   margin: var(--space-8) 0;
   color: var(--text-default);
+  line-height: 20px;
 }
 
 .text ul,
@@ -60,6 +61,11 @@
   margin: var(--space-4) 0 var(--space-4) var(--space-20);
   padding: 0;
   list-style: disc;
+}
+
+/* Lists are closer to their title than text. */
+.text :is(ul, ol):first-child {
+  margin-top: calc(-1 * var(--space-4));
 }
 
 .text li {

@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { Field, InlineNotice, Stack, Text } from 'discord-mana';
+import { ButtonColors, Field, InlineNotice, Stack, Text } from 'discord-mana';
 import { CopyField } from '@/shared/components/CopyField';
 import styles from './DomainProof.module.css';
 
@@ -13,7 +13,7 @@ interface DomainProofProps {
 
 const ProofField = ({ label, value }: { label: string; value: string }) => (
   <Field label={label}>
-    <CopyField value={value} />
+    <CopyField buttonColor={ButtonColors.PRIMARY} value={value} />
   </Field>
 );
 

@@ -72,7 +72,6 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
               <TextInput
                 label={intl.string(t.DOMAIN_VERIFICATION_LABEL)}
                 required
-                autoFocus
                 placeholder="example.com"
                 maxLength={MaxLength.Domain}
                 value={typed}

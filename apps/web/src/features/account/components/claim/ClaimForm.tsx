@@ -4,7 +4,6 @@ import {
   Button,
   FlexDirection,
   Heading,
-  InlineNotice,
   LegacyModalCloseButton,
   LegacyModalHeader,
   ModalContent,
@@ -54,8 +53,6 @@ export const ClaimForm = ({ onClaimed, onClose }: ClaimFormProps) => {
       <ModalContent>
         <ModalForm className={styles.form} canSubmit={canSubmit} onSubmit={form.submit}>
           <Stack gap={16}>
-            {form.error && <InlineNotice type="critical" role="alert" message={form.error} />}
-
             <TextInput
               label={intl.string(t.FORM_LABEL_EMAIL)}
               autoComplete="email"
