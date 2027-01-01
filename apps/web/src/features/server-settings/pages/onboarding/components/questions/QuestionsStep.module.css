@@ -1,0 +1,24 @@
+.title {
+  margin-bottom: 8px;
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}

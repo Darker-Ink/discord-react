@@ -1,0 +1,22 @@
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.task {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.icon {
+  padding: 12px;
+  color: var(--red-400);
+  background: var(--background-base-lower);
+  border-radius: 50%;
+}

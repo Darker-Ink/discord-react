@@ -1,0 +1,79 @@
+.preview {
+  width: 240px;
+}
+
+.header {
+  overflow: hidden;
+  background-color: var(--background-base-lower);
+  border-radius: 12px 12px 0 0;
+}
+
+.list {
+  padding-block: 8px 16px;
+  background-color: var(--background-base-lower);
+  border-radius: 0 0 8px 8px;
+}
+
+.divider {
+  height: 1px;
+  margin-block: 8px;
+  background-color: var(--border-subtle);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  background-color: var(--background-base-lowest);
+  border-radius: 40px;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+  padding-inline-end: 16px;
+}
+
+.caret {
+  margin-inline: 4px 2px;
+  color: var(--text-muted);
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin-top: 4px;
+  padding-inline: 18px;
+}
+
+.channelIcon {
+  flex: 0 0 16px;
+  margin-inline-end: 8px;
+  color: var(--text-muted);
+}
+
+.name {
+  flex: 1 1 auto;
+}
+
+.canChat {
+  flex: 0 0 8px;
+  height: 8px;
+  background-color: var(--text-brand);
+  border-radius: 50%;
+}

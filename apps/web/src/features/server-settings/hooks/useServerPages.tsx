@@ -4,6 +4,7 @@ import { intl, t, type PlainMessage } from '@discord/i18n';
 import { TrashIcon, WindowLaunchIcon } from 'discord-mana';
 import { hasMembersPage, openMembers } from '@/features/members/lib/membersPage';
 import { closeLayer, type LayerPage, type LayerPageGroup } from '@/features/settings';
+import { OnboardingBadge } from '@/features/server-settings/components/OnboardingBadge';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
 import { canOpenPage, getPageLabel, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
@@ -19,7 +20,7 @@ const GROUPS: { key: string; label?: PlainMessage; pages: ServerPageKey[] }[] = 
   { key: 'people', label: t.GUILD_SETTINGS_SECTION_TITLE_PEOPLE, pages: ['members', 'roles', 'invites', 'access'] },
   { key: 'apps', label: t.GUILD_SETTINGS_SECTION_TITLE_APPS, pages: ['integrations'] },
   { key: 'moderation', label: t.MODERATION, pages: ['safety', 'audit-log', 'bans', 'automod'] },
-  { key: 'community', pages: ['community'] },
+  { key: 'community', pages: ['community', 'onboarding'] },
 ];
 
 /** The pages of a server that the user can open, in their groups. Empty when they can't open any. */
@@ -60,7 +61,15 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
 
       return key === 'members' && hasMembersPage(guild)
         ? [membersLink]
-        : [{ key, label: getPageLabel(key, guild), icon, ...content }];
+        : [
+            {
+              key,
+              label: getPageLabel(key, guild),
+              icon,
+              badge: key === 'onboarding' && <OnboardingBadge guild={guild} />,
+              ...content,
+            },
+          ];
     });
   };
 

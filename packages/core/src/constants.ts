@@ -514,6 +514,8 @@ export const Routes = {
       return route`/guilds/${guildId}/new-member-action/${channelId}`;
     },
 
+    resourceChannel: (guildId: string, channelId: string) => route`/guilds/${guildId}/resource-channels/${channelId}`,
+
     newMemberAction: (guildId: string, channelId: string) => {
       return route`/guilds/${guildId}/new-member-actions/${channelId}`;
     },
@@ -1575,6 +1577,7 @@ export const MaxLength = {
   FormChoice: 150,
   FormShortAnswer: 150,
   FormLongAnswer: 1000,
+  OnboardingQuestion: 100,
   OnboardingAnswer: 50,
   OnboardingAnswerDescription: 100,
   WelcomeMessage: 300,
@@ -1621,6 +1624,21 @@ export const MaxCount = {
 
   /** Of a server's application, with its rules. */
   FormQuestions: 5,
+
+  /** Questions for new members, and how many of them are asked before joining. */
+  Questions: 15,
+
+  PreJoinQuestions: 4,
+
+  OnboardingAnswers: 50,
+
+  /** With this many, the answers of a question are in a dropdown instead of cards. */
+  OnboardingAnswerCards: 13,
+
+  /** Of the server guide. */
+  NewMemberTasks: 5,
+
+  GuideResources: 7,
 
   /** Words to find a server with in Server Discovery. */
   DiscoveryTags: 10,
@@ -2406,4 +2424,5 @@ export const DiscordURL = {
   Support: 'https://support.discord.com',
   Terms: 'https://discord.com/terms',
   TermsSummary: 'https://discord.com/safety/important-policy-updates',
+  OnboardingExamples: 'https://support.discord.com/hc/en-us/articles/10394859532823',
 } as const;

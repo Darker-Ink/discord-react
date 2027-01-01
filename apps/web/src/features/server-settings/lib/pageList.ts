@@ -8,6 +8,7 @@ import {
   EnvelopeIcon,
   FriendsIcon,
   GroupIcon,
+  ListNumberedIcon,
   ModerationIcon,
   PuzzlePieceIcon,
   ReactionIcon,
@@ -96,6 +97,13 @@ export const SERVER_PAGES = {
     needs: MANAGE,
   },
 
+  onboarding: {
+    label: t.ONBOARDING,
+    icon: ListNumberedIcon,
+    needs: [Permissions.ManageGuild | Permissions.ManageRoles],
+    isShown: isCommunity,
+  },
+
   template: { label: t.GUILD_TEMPLATES, icon: ServerGridIcon, needs: MANAGE },
 } satisfies Record<string, ServerPageInfo>;
 
@@ -134,6 +142,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'audit-log',
   'automod',
   'community',
+  'onboarding',
   'template',
 ]);
 

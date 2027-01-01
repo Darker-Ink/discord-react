@@ -1,0 +1,48 @@
+.place {
+  --sortable-gap: 8px;
+  --sortable-color: var(--brand-500);
+}
+
+.card {
+  position: relative;
+  padding: var(--space-16);
+  background-color: var(--background-surface-high);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+
+  &:is(:hover, :focus) .handle {
+    display: flex;
+  }
+
+  &:is(:hover, :focus-within) .remove {
+    visibility: visible;
+  }
+}
+
+.handle {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  color: var(--interactive-text-default);
+  cursor: move;
+}
+
+.handleIcon {
+  transform: rotate(90deg);
+}
+
+.collapse {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 12px;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.remove {
+  visibility: hidden;
+}

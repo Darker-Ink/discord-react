@@ -24,7 +24,7 @@
   inset-block: 0;
   display: block;
   width: 2px;
-  background-color: var(--icon-strong);
+  background-color: var(--sortable-color, var(--icon-strong));
   border-radius: 4px;
 }
 

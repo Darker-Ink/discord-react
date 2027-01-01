@@ -1,4 +1,5 @@
 import { GuildOnboardingMode, type APIGuild } from 'discord-api-types/v10';
+import { MaxCount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -52,15 +53,12 @@ export const disableAdvancedOnboarding = defineConfirm(({ guildId }: { guildId: 
   onConfirm: () => client.community.updateOnboarding(guildId, { mode: GuildOnboardingMode.OnboardingDefault }),
 }));
 
-/** Questions with this many answers are shown as a dropdown. */
-const DROPDOWN_ANSWERS = 13;
-
 /** Shown when adding the answer that makes a question a dropdown. */
 export const answersToDropdown = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
   title: intl.string(t.ONBOARDING_PROMPT_THRESHOLD_ALERT_TITLE),
 
   subtitle: intl.formatToPlainString(t.ONBOARDING_PROMPT_THRESHOLD_ALERT_DESCRIPTION, {
-    thresholdCount: DROPDOWN_ANSWERS,
+    thresholdCount: MaxCount.OnboardingAnswerCards,
   }),
 
   confirmText: intl.string(t.OKAY),

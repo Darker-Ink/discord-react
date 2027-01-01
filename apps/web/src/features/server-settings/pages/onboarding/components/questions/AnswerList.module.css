@@ -1,0 +1,37 @@
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.place {
+  --sortable-gap: 8px;
+
+  width: calc(50% - var(--space-4));
+}
+
+.narrow .place {
+  width: 100%;
+}
+
+.add {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: var(--space-12) var(--space-16);
+  cursor: pointer;
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s linear;
+
+  &:hover {
+    border-color: var(--border-muted);
+  }
+}
+
+.plus {
+  flex-shrink: 0;
+  width: 24px;
+  margin-inline-end: var(--space-12);
+  color: var(--interactive-text-default);
+}

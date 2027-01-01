@@ -46,6 +46,11 @@ export const createDraft = <Values extends object>() => {
       }
     },
 
+    /** For outside of components. */
+    getValues: (saved: Values): Values => ({ ...saved, ...store.getState().changes }),
+
+    hasChanges: (saved: Values) => hasChanges(store.getState().changes, saved),
+
     useState: () => useStore(store),
 
     /** What was saved before, with the changes. */

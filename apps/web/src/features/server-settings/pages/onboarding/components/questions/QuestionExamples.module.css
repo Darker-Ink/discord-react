@@ -1,0 +1,26 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.example {
+  box-sizing: border-box;
+  height: 24px;
+  margin-inline-end: 8px;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  background-color: var(--background-base-lowest);
+  border-radius: var(--radius-md);
+  transition: color 0.2s linear;
+
+  &:hover {
+    color: var(--interactive-text-active);
+  }
+}

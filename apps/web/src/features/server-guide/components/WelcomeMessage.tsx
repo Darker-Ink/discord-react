@@ -15,6 +15,13 @@ const NAME_PLACEHOLDER = '[@username]';
 
 const MANAGE = Permissions.ManageGuild | Permissions.ManageRoles;
 
+/** Only people who manage the server can be the ones who say it. */
+export const canManageGuide = (guild: Guild, userId: string) => {
+  const member = client.stores.members.getState().members[guild.id]?.[userId];
+
+  return (getGuildPermissions(guild, member, userId) & MANAGE) === MANAGE;
+};
+
 interface MessageProps {
   guild: Guild;
   author: User;
@@ -26,10 +33,9 @@ const Message = ({ guild, author, message }: MessageProps) => {
   const user = useCurrentUser();
   const member = useMember(guild.id, author.id);
   const shownAuthor = useVisibleUser(author);
-  const permissions = getGuildPermissions(guild, member, author.id);
 
   // They may not manage the server anymore.
-  if ((permissions & MANAGE) !== MANAGE || !user) {
+  if (!canManageGuide(guild, author.id) || !user) {
     return null;
   }
 
@@ -66,20 +72,29 @@ const Message = ({ guild, author, message }: MessageProps) => {
   );
 };
 
-/** What someone who manages the server says to new members. */
-export const WelcomeMessage = ({ guildId }: { guildId: string }) => {
+interface WelcomeCardProps {
+  guildId: string;
+  authorId: string;
+  message: string;
+}
+
+export const WelcomeCard = ({ guildId, authorId, message }: WelcomeCardProps) => {
   const guild = useGuild(guildId);
-  const { welcomeMessage } = useGuide(guildId);
-  const authorId = welcomeMessage?.author_ids[0];
   const author = useUser(authorId);
 
   useEffect(() => {
-    if (authorId) {
-      client.members.request(guildId, [authorId]);
-    }
+    client.members.request(guildId, [authorId]);
   }, [guildId, authorId]);
 
-  return guild && author && welcomeMessage ? (
-    <Message guild={guild} author={author} message={welcomeMessage.message} />
+  return guild && author ? <Message guild={guild} author={author} message={message} /> : null;
+};
+
+/** What someone who manages the server says to new members. */
+export const WelcomeMessage = ({ guildId }: { guildId: string }) => {
+  const { welcomeMessage } = useGuide(guildId);
+  const authorId = welcomeMessage?.author_ids[0];
+
+  return welcomeMessage && authorId ? (
+    <WelcomeCard guildId={guildId} authorId={authorId} message={welcomeMessage.message} />
   ) : null;
 };

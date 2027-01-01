@@ -172,6 +172,7 @@ export const samples: ModalSamples = {
     'Safety page': openPage('safety'),
     'AutoMod page': openPage('automod'),
     'Community page': openPage('community'),
+    'Onboarding page': openPage('onboarding'),
     'Server template page': openPage('template'),
     'Roles page': openPage('roles'),
 

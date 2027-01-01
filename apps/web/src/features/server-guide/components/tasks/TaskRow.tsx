@@ -1,12 +1,13 @@
 import { Permissions, type Channel, type NewMemberAction } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Card, CircleCheckIcon, Clickable, Text } from 'discord-mana';
+import { Clickable } from 'discord-mana';
 import { navigate } from 'wouter/use-browser-location';
 import { useFormattedChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { getGuideIconURL } from '@/shared/lib/cdn';
 import { getChannelPath } from '@/shared/lib/routes';
+import { TaskCard } from './TaskCard';
 import { TaskPicture } from './TaskPicture';
 import styles from './TaskRow.module.css';
 
@@ -25,35 +26,24 @@ const Row = ({ task, channel, isCompleted }: TaskRowProps & { channel: Channel }
 
   return (
     <Clickable aria-label={label} onClick={() => navigate(getChannelPath(channel.guild_id, channel.id))}>
-      <Card className={styles.task}>
-        {task.icon ? (
-          <img
-            className={styles.image}
-            src={getGuideIconURL('new-member-actions', channel.id, task.icon)}
-            width={32}
-            height={32}
-            alt=""
-          />
-        ) : (
-          <TaskPicture task={task} emojiClassName={styles.emoji} iconClassName={styles.icon} />
-        )}
-
-        <div className={styles.texts}>
-          <Text variant="body-md/semibold" color="text-strong">
-            {task.title}
-          </Text>
-
-          <Text variant="body-xs/normal" color="text-muted">
-            {name}
-          </Text>
-        </div>
-
-        {isCompleted ? (
-          <CircleCheckIcon className={styles.completed} size="md" color="currentColor" secondaryColor="#fff" />
-        ) : (
-          <div className={styles.circle} />
-        )}
-      </Card>
+      <TaskCard
+        picture={
+          task.icon ? (
+            <img
+              className={styles.image}
+              src={getGuideIconURL('new-member-actions', channel.id, task.icon)}
+              width={32}
+              height={32}
+              alt=""
+            />
+          ) : (
+            <TaskPicture task={task} emojiClassName={styles.emoji} iconClassName={styles.icon} />
+          )
+        }
+        title={task.title}
+        subtitle={name}
+        isCompleted={isCompleted}
+      />
     </Clickable>
   );
 };

@@ -1,0 +1,14 @@
+.button {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+
+  &:is(:hover, :focus-visible) .label {
+    text-decoration: underline;
+  }
+}
+
+.icon {
+  color: var(--text-brand);
+}

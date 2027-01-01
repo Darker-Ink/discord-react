@@ -2,14 +2,14 @@ import { useRef } from 'react';
 import { CircleXIcon, Clickable, Emoji, EmojiButton, EmojiIntention } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
-import type { OnboardingAnswer } from '@/features/server-settings/lib/onboarding';
+import type { APIPartialEmoji } from 'discord-api-types/v10';
 import { useDefaultChannel } from '@/shared/hooks/useDefaultChannel';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import styles from './AnswerEmojiButton.module.css';
 
 interface AnswerEmojiButtonProps {
-  emoji: OnboardingAnswer['emoji'];
-  onChange: (emoji: OnboardingAnswer['emoji']) => void;
+  emoji: APIPartialEmoji | null;
+  onChange: (emoji: APIPartialEmoji | null) => void;
   guildId: string;
 }
 

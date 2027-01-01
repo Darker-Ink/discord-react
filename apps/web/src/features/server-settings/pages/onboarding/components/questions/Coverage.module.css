@@ -1,0 +1,82 @@
+.coverage {
+  margin-top: 24px;
+  overflow: hidden;
+  background-color: var(--background-base-lowest);
+  border-radius: var(--radius-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.warning {
+  color: var(--status-warning);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+}
+
+.track {
+  width: 120px;
+  height: 8px;
+  overflow: hidden;
+  background-color: var(--progressbar-track-background);
+  border-radius: 4px;
+}
+
+.bar {
+  height: 100%;
+  background-color: var(--status-warning);
+  border-radius: 4px;
+  transition: translate 0.3s ease;
+
+  &[data-good] {
+    background-color: var(--status-positive);
+  }
+}
+
+.chevron {
+  margin-inline-start: 12px;
+  color: var(--interactive-text-default);
+}
+
+.details {
+  padding: 12px 16px;
+  color: var(--text-muted);
+  background-color: var(--background-base-lower);
+}
+
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block: 8px 16px;
+}
+
+.channel {
+  display: inline-block;
+  padding: 2px 4px;
+  background-color: var(--background-mod-subtle);
+  border-radius: 2px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+}
+
+.hint {
+  display: flex;
+  gap: 8px;
+}

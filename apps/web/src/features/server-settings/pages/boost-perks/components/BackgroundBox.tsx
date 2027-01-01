@@ -1,4 +1,4 @@
-import { intl, t } from '@discord/i18n';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { clsx } from 'clsx';
 import {
   Anchor,
@@ -21,10 +21,13 @@ interface BackgroundBoxProps {
   onPick?: () => void;
 
   onRemove: () => void;
+
+  /** What it says while the mouse is over it. */
+  hint?: PlainMessage;
 }
 
 /** A wide picture of the server that can be changed. */
-export const BackgroundBox = ({ url, onPick, onRemove }: BackgroundBoxProps) => {
+export const BackgroundBox = ({ url, onPick, onRemove, hint = t.CHANGE_SPLASH }: BackgroundBoxProps) => {
   const { theme } = useThemeContext();
   const Icon = url ? PencilIcon : ImagePlusIcon;
   const style = { backgroundImage: url ? `url("${url}")` : undefined };
@@ -45,16 +48,16 @@ export const BackgroundBox = ({ url, onPick, onRemove }: BackgroundBoxProps) => 
     );
   }
 
-  const hint = intl.string(t.CHANGE_SPLASH);
+  const label = intl.string(hint);
 
   return (
     <div>
       <FocusRing within>
         <div className={clsx(styles.box, styles.enabledBox)} style={style}>
-          <Clickable className={styles.button} aria-label={hint} onClick={onPick} />
+          <Clickable className={styles.button} aria-label={label} onClick={onPick} />
 
           <span className={styles.hint} aria-hidden>
-            {hint}
+            {label}
           </span>
 
           {icon}

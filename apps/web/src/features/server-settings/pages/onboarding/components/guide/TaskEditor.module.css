@@ -1,0 +1,46 @@
+.tasks {
+  width: 100%;
+  margin-block: 8px;
+}
+
+.rules {
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--background-base-lower);
+  border-radius: var(--radius-md);
+}
+
+.image {
+  flex-shrink: 0;
+  margin-top: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.circle {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  color: var(--interactive-text-default);
+  background: var(--background-base-lowest);
+  border-radius: 50%;
+}
+
+.emoji {
+  width: 24px;
+  height: 24px;
+}
+
+.channelIcon {
+  display: flex;
+}
+
+.texts {
+  flex: 1 1 auto;
+}

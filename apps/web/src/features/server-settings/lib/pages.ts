@@ -21,6 +21,9 @@ import { integrationsChanges, IntegrationsPage } from '@/features/server-setting
 import { resetIntegrations } from '@/features/server-settings/pages/integrations/lib/integrationsView';
 import { InvitesPage } from '@/features/server-settings/pages/invites/InvitesPage';
 import { MembersPage } from '@/features/server-settings/pages/members/MembersPage';
+import { resetOnboarding } from '@/features/server-settings/pages/onboarding/lib/saveStep';
+import { onboardingChanges } from '@/features/server-settings/pages/onboarding/OnboardingBar';
+import { OnboardingPage } from '@/features/server-settings/pages/onboarding/OnboardingPage';
 import { ProfilePage } from '@/features/server-settings/pages/profile/ProfilePage';
 import { profileChanges } from '@/features/server-settings/pages/profile/ProfileBar';
 import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
@@ -59,6 +62,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   bans: { Component: BansPage },
   automod: { Component: AutoModPage, unsavedChanges: autoModChanges },
   community: { Component: CommunityPage, unsavedChanges: communityChanges },
+  onboarding: { Component: OnboardingPage, unsavedChanges: onboardingChanges },
   template: { Component: TemplatePage, unsavedChanges: templateChanges },
 };
 
@@ -71,6 +75,7 @@ export const resetDrafts = () => {
   templateDraft.reset();
   accessDraft.reset();
   communityDraft.reset();
+  resetOnboarding();
   tagDraft.reset();
   boostPerksDraft.reset();
   vanityUrlDraft.reset();

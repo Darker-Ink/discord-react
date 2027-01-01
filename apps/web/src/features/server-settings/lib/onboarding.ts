@@ -7,7 +7,7 @@ export interface OnboardingAnswer {
   description: string | null;
   channel_ids: string[];
   role_ids: string[];
-  emoji: APIPartialEmoji | null;
+  emoji?: APIPartialEmoji | null;
 }
 
 export interface OnboardingQuestion {

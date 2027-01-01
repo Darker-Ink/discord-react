@@ -18,6 +18,8 @@ export default defineMessages({
   CHANGE_VANITY_URL_ERROR:
     'Custom Invite Link could not be changed because it contains invalid characters, was too short, or is already taken.\nCustom Invite Links can only contain letters, numbers, or dashes.',
   CHANNEL: 'Channel',
+  CHANNEL_POPULAR: 'Popular',
+  CHANNEL_RECOMMENDED: 'Recommended',
   CHANNEL_SELECT: 'Select a Channel',
   CLICK_TO_LEARN_MORE: 'Click to learn more',
   CLIPS_CROP_END: 'Crop End',
@@ -45,6 +47,18 @@ export default defineMessages({
   CREATE_EVENTS: 'Create Events',
   CREATE_EXPRESSIONS: 'Create Expressions',
   DECREMENT: 'Decrement',
+  DEFAULT_CHANNELS_ADVANCED_EXPLAINER:
+    'Total is calculated by the number of Default Channels + minimum possible channels assigned through Required Questions',
+  DEFAULT_CHANNELS_CHATTABLE_COUNT: '{count, number} chattable',
+  DEFAULT_CHANNELS_DISABLED_PRIVATE: '@everyone must have View permission for this channel.',
+  DEFAULT_CHANNELS_GOOD: 'Good',
+  DEFAULT_CHANNELS_PREVIEW_ADDITIONAL:
+    'Minimum {count} channels assigned through required $[Pre-join Questions](prejoinHook).',
+  DEFAULT_CHANNELS_PREVIEW_EMPTY_STATE: 'Add some channels that all users will see!',
+  DEFAULT_CHANNELS_RULES_NOT_RECOMMENDED: "We don't recommend adding the rules channel as a Default Channel",
+  DEFAULT_CHANNELS_TOTAL_COUNT: '{count, number} total',
+  DEFAULT_CHANNELS_VOICE_STAYS_AVAILABLE:
+    "Voice Channels you don't select will still be available in the Voice Channel section of the channel list.",
   DELETE_SERVER: 'Delete Server',
   DELETE_SERVER_BODY: 'Are you sure you want to delete **{name}**? This action cannot be undone.',
   DELETE_SERVER_ENTER_NAME: 'Enter server name',
@@ -276,6 +290,67 @@ export default defineMessages({
   GUILD_AUTOMOD_RULE_CONTEXT_MENU: 'Rule Context Menu',
   GUILD_AUTOMOD_RULE_SETUP_BUTTON: 'Set Up',
   GUILD_AUTOMOD_USER_PROFILE_FILTER_DESCRIPTION: "Block specific language in your member's usernames.",
+  GUILD_NO_CHANNELS_HEADER: 'No channels here',
+  GUILD_ONBOARDING_DEFAULT_CHANNELS_RECOMMENDED_DESCRIPTION: 'These are the channels your members read most.',
+  GUILD_ONBOARDING_DEFAULT_CHANNELS_RECOMMENDED_DISMISS_ALL: 'Dismiss all',
+  GUILD_ONBOARDING_OFF: 'Off',
+  GUILD_ONBOARDING_ON: 'On',
+  GUILD_ONBOARDING_OVERVIEW_SEE_EXAMPLES: 'See examples',
+  GUILD_ONBOARDING_OVERVIEW_SUBTITLE:
+    'Give your members a simple starting experience with custom channels, roles, and first steps.',
+  GUILD_ONBOARDING_OVERVIEW_SUBTITLE_DISABLED: 'Changes will not take effect until you save.',
+  GUILD_ONBOARDING_OVERVIEW_SUBTITLE_ENABLED: 'Changes will not take effect until you save.',
+  GUILD_ONBOARDING_OVERVIEW_TITLE_DISABLED: 'Onboarding is Disabled',
+  GUILD_ONBOARDING_OVERVIEW_TITLE_ENABLED: 'Onboarding is Enabled',
+  GUILD_ONBOARDING_SETUP_LANDING_CHANNELS_SUBTITLE:
+    'Create customization questions and ask members to answer them before or after joining. Hassle-free and easy to use, for both you and your members!',
+  GUILD_ONBOARDING_SETUP_LANDING_CHANNELS_TITLE: 'Help members pick additional channels and roles',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_SUBTITLE:
+    'Create a custom welcome message and instructions for getting started. You can also show members resource pages for FAQ, Rules, and more.',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_TITLE: 'Say hi to every member and help them engage',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_TODO_1_CHANNEL_NAME: 'in #introductions',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_TODO_1_TITLE: 'Introduce yourself',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_TODO_2_CHANNEL_NAME: 'in #showcase',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_TODO_2_TITLE: 'Share your favorite thing',
+  GUILD_ONBOARDING_SETUP_LANDING_GUIDE_WELCOME_MESSAGE:
+    'Hi [@username]! I made this server so that nerds like us could have a safe space to be ourselves. So excited to have you here',
+  GUILD_ONBOARDING_SETUP_LANDING_ONBOARDING_SUBTITLE:
+    "Give them a set of channels that's just the stuff they care about. Hide any unwanted Archives or bot-spam. Less overwhelming, more chatting!",
+  GUILD_ONBOARDING_SETUP_LANDING_ONBOARDING_TITLE: 'Choose which channels new members start with',
+  GUILD_ONBOARDING_SETUP_LANDING_SUBTITLE:
+    'Customize channels and roles for your new members. Give them the perfect starting experience.',
+  GUILD_ONBOARDING_SETUP_LANDING_TITLE: 'Welcome your new members with Onboarding!',
+  GUILD_ONBOARDING_SETUP_PREVIEW: 'Preview',
+  GUILD_ONBOARDING_SETUP_PREVIEW_ROLES_WARNING:
+    'Once enabled, getting a role will not bypass a member through verification and Rules. To manually verify members, you can right click a user and select Verify Member, or use the Members tab.',
+  GUILD_ONBOARDING_SETUP_REVIEW_DESCRIPTION: 'Push the big blue button to turn on your new member experience!',
+  GUILD_ONBOARDING_SETUP_REVIEW_ENABLE_ONBOARDING: 'Enable Onboarding',
+  GUILD_ONBOARDING_SETUP_REVIEW_NUM_DEFAULT_CHANNELS:
+    'You have {numDefaultChannels, plural, one {# Default Channel} other {# Default Channels}}',
+  GUILD_ONBOARDING_SETUP_REVIEW_NUM_DEFAULT_CHANNELS_ADVANCED:
+    'You have {numDefaultChannels, plural, one {# Default Channel} other {# Default Channels}} and at least {numFromQuestions, plural, one {# channel} other {# channels}} assigned by questions.',
+  GUILD_ONBOARDING_SETUP_REVIEW_SET_UP: 'Set up',
+  GUILD_ONBOARDING_SETUP_REVIEW_TITLE: "You're ready to enable",
+  GUILD_ONBOARDING_SETUP_STEP_CHANNELS: '{stepNumber, number}. Default Channels',
+  GUILD_ONBOARDING_SETUP_STEP_CHANNELS_ADVANCED: '{stepNumber, number}. Default Channels & Pre-join Questions',
+  GUILD_ONBOARDING_SETUP_STEP_COUNTER: '{count, number} of {total, number}',
+  GUILD_ONBOARDING_SETUP_STEP_HOME: '{stepNumber, number}. Server Guide',
+  GUILD_ONBOARDING_SETUP_STEP_PROMPTS: '{stepNumber, number}. Customization Questions',
+  GUILD_ONBOARDING_SETUP_STEP_PROMPTS_ADVANCED: '{stepNumber, number}. Post-join Questions',
+  GUILD_ONBOARDING_SETUP_STEP_REVIEW: '{stepNumber, number}. Review',
+  GUILD_ONBOARDING_SETUP_STEP_SAFETY: '{stepNumber, number}. Safety Check',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_1: 'Discuss cool books',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_1_EMOJI: 'Wizard Emoji',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_2: 'Join the weekly book club',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_2_EMOJI: 'Microphone Emoji',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_3: 'Keep up with book news',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_3_EMOJI: 'Eyes Emoji',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_SUBTITLE: 'You will be added to **@Books** and **#book-chat** channel',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_CHANNELS_TITLE: 'What do you want to do in this server?',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_LANDING_1: 'announcements',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_LANDING_2: 'introductions',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_LANDING_3: 'bot-spam',
+  GUILD_ONBOARDING_UPSELL_PREVIEW_LANDING_4: 'book-recs',
   GUILD_PROFILE_SETTINGS_BANNER_COLOR_A11Y_LABEL: '{name}, {color}',
   GUILD_PROFILE_SETTINGS_BANNER_COLOR_BLACK: 'Black',
   GUILD_PROFILE_SETTINGS_BANNER_COLOR_BLUE: 'Blue',
@@ -325,6 +400,7 @@ export default defineMessages({
     'Give your mods a break while keeping your server safe! Set up filters to moderate content and automate a custom response when they’re found, and AutoMod will make it happen.',
   GUILD_SETTINGS_BANNER_RECOMMEND:
     'The recommended minimum size is 960x540 and recommended aspect ratio is 16:9. [Learn more]({articleURL}).',
+  GUILD_SETTINGS_CHANGE_HOME_HEADER: 'Change Home Header',
   GUILD_SETTINGS_COMMUNITY_ADMINISTRATOR_ONLY: 'Only server administrators are allowed to do this',
   GUILD_SETTINGS_COMMUNITY_DISABLE_COMMUNITY: 'Disable Community',
   GUILD_SETTINGS_COMMUNITY_DISABLE_COMMUNITY_DESCRIPTION:
@@ -358,6 +434,10 @@ export default defineMessages({
   GUILD_SETTINGS_COMMUNITY_OVERVIEW: 'Community Overview',
   GUILD_SETTINGS_COMMUNITY_RULES_CHANNEL_HELP:
     'Please select the channel that hosts your rules. This channel will by default start from the top and will feature a special header.',
+  GUILD_SETTINGS_DEFAULT_CHANNELS: 'Default Channels',
+  GUILD_SETTINGS_DEFAULT_CHANNELS_ADVANCED: 'Default Channels & Pre-join Questions',
+  GUILD_SETTINGS_DEFAULT_CHANNELS_SUBHEADER:
+    'Set default channels every member will see in their channel list when they join. Members can add more channels using Customization Questions.',
   GUILD_SETTINGS_DEFAULT_NOTIFICATIONS_LARGE_GUILD_NOTIFY_ALL:
     "Due to this server's size, members will not get mobile push notifications for non-@mention messages.",
   GUILD_SETTINGS_DEFAULT_NOTIFICATION_SETTINGS_INTRO:
@@ -440,18 +520,65 @@ export default defineMessages({
   GUILD_SETTINGS_ENGAGEMENT_SYSTEM_MESSAGES: 'System Messages',
   GUILD_SETTINGS_ENGAGEMENT_WIDGET_DESCRIPTION:
     'Embed an HTML widget on your website to display your online members, voice channels, and invite link.',
+  GUILD_SETTINGS_HOME_HEADER_RECOMMEND: 'The recommended minimum size is 1920x480 and recommended aspect ratio is 4:1.',
   GUILD_SETTINGS_MEMBER_VERIFICATION_PARAGRAPH_DESCRIPTION:
     'A free-form response with a 1,000 character limit. Let them go wild.',
   GUILD_SETTINGS_MEMBER_VERIFICATION_TEXT_DESCRIPTION: 'A free-form response with a 150 character limit.',
+  GUILD_SETTINGS_ONBOARDING: 'Onboarding',
+  GUILD_SETTINGS_ONBOARDING_ADD_A_RESOURCE: 'Add a resource',
+  GUILD_SETTINGS_ONBOARDING_ADD_A_TASK: 'Add a task',
+  GUILD_SETTINGS_ONBOARDING_ADD_CHANNEL_AS_RESOURCE: 'Add #{channelName} as a resource',
+  GUILD_SETTINGS_ONBOARDING_EDIT_RESOURCE_FOR_CHANNEL: 'Edit resource for #{channelName}',
+  GUILD_SETTINGS_ONBOARDING_EDIT_TASK_FOR_CHANNEL: 'Edit task for #{channelName}',
+  GUILD_SETTINGS_ONBOARDING_HOME_BANNER: 'Server Guide Banner',
+  GUILD_SETTINGS_ONBOARDING_HOME_EXISTING_MEMBER_EXAMPLE: 'Member',
+  GUILD_SETTINGS_ONBOARDING_HOME_GUIDE_EXAMPLE_ALT: 'Server Guide example',
+  GUILD_SETTINGS_ONBOARDING_HOME_NEW_MEMBER_EXAMPLE: 'Joiner',
+  GUILD_SETTINGS_ONBOARDING_HOME_REVIEW_DESCRIPTION:
+    'Your Welcome Message, Banner, To Do tasks, and Resources are all set up',
+  GUILD_SETTINGS_ONBOARDING_HOME_REVIEW_INVALID_DESCRIPTION:
+    'You must have a welcome message and valid channels for any To Do tasks.',
+  GUILD_SETTINGS_ONBOARDING_HOME_REVIEW_NOT_STARTED_DESCRIPTION:
+    'Set up your Server Guide to help new members get started.',
+  GUILD_SETTINGS_ONBOARDING_HOME_REVIEW_TITLE: 'Server Guide',
+  GUILD_SETTINGS_ONBOARDING_HOME_SAVE_FAILED: 'Failed to save Server Guide',
+  GUILD_SETTINGS_ONBOARDING_HOME_SAVE_FAILED_INVALID_WITH_DETAILS:
+    'Check that the permissions on your To Do and Resource channels are set correctly.\n\nErrors: {errorMessage}',
+  GUILD_SETTINGS_ONBOARDING_HOME_SAVE_FAILED_REASON:
+    'You must have a welcome message and valid channels for any To Do tasks.',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_INVALID_ACTION_CHANNEL:
+    'Assigned channel is missing permissions for @everyone',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_INVALID_ACTION_CHANNEL_EMOJI:
+    'This emoji no longer exists. Select a new one.',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_INVALID_RESOURCE_CHANNEL: 'Assigned channel must be readonly for @everyone',
   GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_MODAL_TITLE: 'Set up welcome sign',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_RESOURCES_DESCRIPTION:
+    'Turn read-only channels into fancy resource pages in your Server Guide. They will no longer appear on the channel list unless you enable All Channels. Resources come with some perks:',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_RESOURCES_TITLE: 'Resource Pages',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_RESOURCE_BULLET_1:
+    'Members start at the top of pages instead of the bottom of a message thread',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_RESOURCE_BULLET_2: 'Chat bars and avatars are removed so it looks cleaner',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_RESOURCE_BULLET_3:
+    'All the content, embeds, media, and formatting will stay the same',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_SETUP_WELCOME: 'Set Up Welcome Sign',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_TODOS_BAD_EXAMPLE_CHANNEL: 'in #general',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_TODOS_BAD_EXAMPLE_REASON: "Don't Do This: Too General",
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_TODOS_BAD_EXAMPLE_TITLE: 'chat with the community',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_TODOS_DESCRIPTION:
+    'Optionally add up to 5 tasks for your new members to do. Get them to **talk and engage in your channels.**',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_TODOS_TITLE: "New Member To Do's",
   GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_AUTHOR_EXPLAINER:
     'Members with permissions to manage the guild and roles.',
   GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_AUTHOR_TITLE: 'Message Author',
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_DESCRIPTION:
+    "Tell new members what's special about your community and why you're excited to see them!",
   GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_DESCRIPTION_TIP:
     '**TIP:** Use [@username] to mention the member by name.',
   GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_MESSAGE_INPUT_HEADER: 'Welcome Message',
   GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_PLACEHOLDER:
     "Hi [@username]! I made this server so that nerds like us could have a safe space to be ourselves. I've made a bunch of lifelong friends and hope you can find the same thing too. I've curated some things for you to get started with below:",
+  GUILD_SETTINGS_ONBOARDING_HOME_SETTINGS_WELCOME_TITLE: 'Welcome Sign',
+  GUILD_SETTINGS_ONBOARDING_PROMPT_INVALID_EMOJI: 'This emoji no longer exists. Select a new one.',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_CHANNEL: '1. Choose a resource channel',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_CHANNEL_EXPLAINER: 'You can only select channels that are readonly for @everyone.',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_DESCRIPTION: '3. Give this resource a description',
@@ -461,10 +588,15 @@ export default defineMessages({
   GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER: '#rules might be Rules',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD: '4. Upload a custom thumbnail',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER: '72x72 minimum. 1:1 aspect ratio. PNG, JPG',
+  GUILD_SETTINGS_ONBOARDING_SUGGESTED_RESOURCES_DISMISS: 'Dismiss All',
+  GUILD_SETTINGS_ONBOARDING_SUGGESTED_RESOURCES_EXPLAINER: 'We picked a few channels that are read-only',
   GUILD_SETTINGS_PREMIUM_PROGRESS_BAR_DESCRIPTION_V2:
     'Servers with the Boost progress bar enabled get more Boosts. This progress bar will display in your channel list, attached to your server name (or server banner if you have one set).',
   GUILD_SETTINGS_PREMIUM_PROGRESS_BAR_IMG_ALT: 'Boost progress bar example',
   GUILD_SETTINGS_PREMIUM_PROGRESS_BAR_TITLE: 'Show Boost progress bar',
+  GUILD_SETTINGS_PRE_JOIN_QUESTIONS_HEADER: 'Pre-join Questions',
+  GUILD_SETTINGS_PRE_JOIN_QUESTIONS_SUBHEADER:
+    'Set questions to ask every member on join. Answers will be used to assign roles and channels.',
   GUILD_SETTINGS_PROFILE_DESCRIPTION:
     'Customize how your server appears in invite links and, if enabled, in Server Discovery and Announcement Channel messages',
   GUILD_SETTINGS_REQ_MFA_BODY:
@@ -865,6 +997,7 @@ export default defineMessages({
   MODERATE_MEMBERS_PERMISSION_INTERNAL: 'Moderate Members',
   MODERATION: 'Moderation',
   NEVERMIND: 'Never Mind',
+  NEW_MEMBER_ACTION_CHANNEL: 'in #{channelName}',
   NOT_AVAILABLE: 'N/A',
   NO_AFK_CHANNEL: 'No Inactive Channel',
   NO_BANS: 'No Bans',
@@ -874,16 +1007,41 @@ export default defineMessages({
   NUM_MEMBERS: '{subscribers, plural, =0 {**0** members} one {**1** member} other {**#** members}}',
   NUM_SUBSCRIBERS: '{subscribers, plural, =0 {**0** subscribers} one {**1** subscriber} other {**#** subscribers}}',
   N_DAYS: '{days, plural, one {# day} other {# days}}',
+  ONBOARDING: 'Onboarding',
   ONBOARDING_ADVANCED_MODE_DESCRIPTION:
     'Have an advanced server setup? Enable this mode to meet requirements via Default Channels and Questions combined.',
   ONBOARDING_ADVANCED_MODE_ENABLE: 'Enable',
   ONBOARDING_ADVANCED_MODE_HEADER: 'Advanced Server Setup',
+  ONBOARDING_ADVANCED_MODE_TOGGLE: 'Switch to Advanced Mode',
   ONBOARDING_DEFAULT_MODE_DESCRIPTION:
     'Return to the regular requirements where at least one Default Channel must be chattable.',
   ONBOARDING_DEFAULT_MODE_HEADER: 'Disable Advanced Server Setup',
+  ONBOARDING_DEFAULT_MODE_TOGGLE: 'Switch to Regular Mode',
+  ONBOARDING_PROMPTS_INCOMPLETE: 'You have incomplete questions',
+  ONBOARDING_PROMPTS_WARNING: 'Warning',
+  ONBOARDING_PROMPT_ADD_OPTION: 'Add an Answer',
+  ONBOARDING_PROMPT_ADD_PROMPT: 'Add a Question',
+  ONBOARDING_PROMPT_ALLOW_MULTIPLE_LABEL: 'Allow multiple answers',
+  ONBOARDING_PROMPT_ANSWER_REQUIRED: 'At least one answer is required',
+  ONBOARDING_PROMPT_CHANNEL_COVERAGE:
+    '{numChannels, plural, =0 {$[0 of {numTotalChannels}](channelsHook)} other {$[# of {numTotalChannels}](channelsHook)}} public channels are assignable through Questions and Default Channels.',
+  ONBOARDING_PROMPT_CHANNEL_COVERAGE_ADD_HELP:
+    'Add at least {numChannels} more channels to Questions or Default Channels, or members will have a hard time finding them.',
+  ONBOARDING_PROMPT_CHANNEL_COVERAGE_CHANNELS: 'CHANNELS NOT ASSIGNED',
+  ONBOARDING_PROMPT_CHANNEL_COVERAGE_MISSING_CHANNELS:
+    '{numChannelsMissing, plural, =0 {No} other {#}} public channels are missing from Questions and Default Channels.',
   ONBOARDING_PROMPT_DEFAULT_TITLE: 'What do you want to do in this community?',
+  ONBOARDING_PROMPT_DELETE: 'Delete this question',
+  ONBOARDING_PROMPT_DROPDOWN_OPTIONS_HEADER:
+    'Available Answers — {count, number} of {total, number} shown in a dropdown list',
+  ONBOARDING_PROMPT_EXAMPLES_1: 'What off-topic channels do you want?',
+  ONBOARDING_PROMPT_EXAMPLES_2: 'What do you want notifications for?',
+  ONBOARDING_PROMPT_EXAMPLES_3: 'What kind of events are you interested in?',
+  ONBOARDING_PROMPT_EXAMPLES_4: 'What’s your favorite book genre?',
+  ONBOARDING_PROMPT_EXAMPLES_HEADER: 'Here are some examples:',
   ONBOARDING_PROMPT_NO_PRIVATE_CHANNELS: '@everyone must have View permission for channels used in answers',
   ONBOARDING_PROMPT_NO_PRIVATE_CHANNELS_SUBTEXT: 'Members will receive all channels granted by these roles',
+  ONBOARDING_PROMPT_OPTIONS_HEADER: 'Available Answers — {count, number} of {total, number}',
   ONBOARDING_PROMPT_OPTION_DESCRIPTION_PLACEHOLDER: 'Enter a description... (optional)',
   ONBOARDING_PROMPT_OPTION_EMOJI_HEADER: '3. Pick an emoji',
   ONBOARDING_PROMPT_OPTION_EMOJI_SUBHEADER: 'Optional, but why not add some fun?',
@@ -893,11 +1051,32 @@ export default defineMessages({
   ONBOARDING_PROMPT_OPTION_ROLES_REQUIRED: 'At least one channel or role is required',
   ONBOARDING_PROMPT_OPTION_TITLE_PLACEHOLDER: 'Enter an answer...',
   ONBOARDING_PROMPT_OPTION_TITLE_REQUIRED: 'Title is required',
+  ONBOARDING_PROMPT_REQUIRED_LABEL: 'Required',
+  ONBOARDING_PROMPT_REQUIRED_LABEL_WITH_COUNT:
+    'Required {count, plural, =0 {} =1 {+ Assigns at least 1 channel} other {+ Assigns at least # channels}}',
+  ONBOARDING_PROMPT_SAVE_FAILED: 'Failed to save changes',
+  ONBOARDING_PROMPT_SAVE_TOO_MANY_PROMPTS_IN_ONBOARDING:
+    'You cannot have more than {numQuestions} questions marked as "Ask before member joins"',
+  ONBOARDING_PROMPT_SETTINGS_HEADER: 'Questions',
+  ONBOARDING_PROMPT_SETTINGS_HEADER_ADVANCED: 'Post-join Questions',
+  ONBOARDING_PROMPT_SETTINGS_SUBHEADER:
+    'Create questions to help members pick additional channels and roles. Their channel list will be customized based on their answers.',
   ONBOARDING_PROMPT_SINGLE_SELECT_UNIQUE_ROLES:
     'Roles used in single-select questions cannot be granted by other questions',
   ONBOARDING_PROMPT_THRESHOLD_ALERT_DESCRIPTION:
     'When adding {thresholdCount, number} or more answers to a question, we show them to members as dropdown options without descriptions.',
   ONBOARDING_PROMPT_THRESHOLD_ALERT_TITLE: 'Changing answers to a dropdown',
+  ONBOARDING_PROMPT_TITLE_PLACEHOLDER: 'Enter a question...',
+  ONBOARDING_PROMPT_TITLE_REQUIRED: 'Question is required',
+  ONBOARDING_QUESTIONS_CANNOT_MOVE: 'Cannot move this Question',
+  ONBOARDING_QUESTIONS_POST_JOIN_HEADER: 'Post-join Questions',
+  ONBOARDING_QUESTIONS_POST_JOIN_SUBHEADER:
+    'Members will be asked these questions after they join your server, on the Channels & Roles page. Use them to\n  assign roles that members can pick later, like vanity roles.',
+  ONBOARDING_QUESTIONS_PRE_JOIN_HEADER: 'Pre-join Questions',
+  ONBOARDING_QUESTIONS_PRE_JOIN_SUBHEADER:
+    'Members will be asked these questions before they join your server. Use them to assign channels and important roles. Pre-join Questions will also be available on the Channels & Roles page.',
+  ONBOARDING_QUESTIONS_SAVE_TOO_MANY_PROMPTS_IN_ONBOARDING:
+    'You cannot have more than {numQuestions} pre-join Questions',
   OPTIONAL: 'Optional',
   PREMIUM_GUILD_INCLUDED: 'Included in Boosting',
   PREMIUM_GUILD_TIER_1_SHORT: 'LVL 1',
@@ -905,6 +1084,7 @@ export default defineMessages({
   PREMIUM_GUILD_UNLOCK_WTH_BOOSTING_CTA: 'Unlock with Boosting',
   PUBLIC_GUILD_POLICY_ACCEPT: 'I agree and understand',
   PUBLIC_GUILD_POLICY_TITLE: 'Follow the rules',
+  RECOMMENDED: 'Recommended',
   REMOVE_SYNCED_ROLE: 'Remove Role',
   REMOVE_VANITY_URL: 'Remove Custom Invite Link',
   ROLE_EDIT_CONNECTIONS_CONTROLS_ADD_CONNECTION: 'Add requirement',
@@ -1133,6 +1313,7 @@ export default defineMessages({
   TRANSFER_OWNERSHIP_TO_USER_V2: 'This will transfer ownership of $[](GuildHook) to **{user}**. This cannot be undone!',
   TRANSFER_OWNERSHIP_TO_USER_WITH_AKA_V2:
     'This will transfer ownership of $[](GuildHook) to **{user}**, $[](AKAHook). This cannot be undone!',
+  UNLOCK: 'Unlock',
   UPDATE_COMMUNICATION_NOTIFICATIONS_CONFIRMATION: 'Yes, change the default',
   UPLOAD_BACKGROUND: 'Upload Background',
   UPLOAD_ERROR_RATE_LIMIT: 'Rate Limited',

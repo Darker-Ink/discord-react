@@ -7,6 +7,9 @@ export interface UnsavedChanges {
   useHasChanges: () => boolean;
   Bar: ComponentType;
 
+  /** When the bar shows, if that isn't only while there are changes. */
+  useIsShown?: () => boolean;
+
   /** As wide as what's on the page, and not wider. */
   isNarrow?: boolean;
 
@@ -21,8 +24,9 @@ interface UnsavedChangesAreaProps {
 
 /** Shows the bar of a page while it has changes, inside of an `UnsavedChangesContext`. */
 export const UnsavedChangesArea = ({ unsavedChanges, className }: UnsavedChangesAreaProps) => {
-  const { useHasChanges, Bar, onLeave } = unsavedChanges;
+  const { useHasChanges, useIsShown = useHasChanges, Bar, onLeave } = unsavedChanges;
   const isChanged = useHasChanges();
+  const isShown = useIsShown();
   const { setHasChanges } = use(UnsavedChangesContext);
 
   useEffect(() => {
@@ -32,7 +36,7 @@ export const UnsavedChangesArea = ({ unsavedChanges, className }: UnsavedChanges
   useEffect(() => () => setHasChanges(false), [setHasChanges]);
 
   return (
-    <SlideIn isShown={isChanged} className={className}>
+    <SlideIn isShown={isShown} className={className}>
       <Bar />
     </SlideIn>
   );

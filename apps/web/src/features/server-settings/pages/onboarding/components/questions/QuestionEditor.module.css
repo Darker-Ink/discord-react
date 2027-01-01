@@ -1,0 +1,16 @@
+.text {
+  margin-top: 8px;
+}
+
+.place {
+  --sortable-gap: 8px;
+  --sortable-color: var(--brand-500);
+
+  cursor: default;
+}
+
+.separator {
+  height: 1px;
+  margin-block: 20px;
+  background-color: var(--border-subtle);
+}

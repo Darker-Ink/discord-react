@@ -1,0 +1,22 @@
+.count {
+  padding: 16px 16px 0;
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+}
+
+.header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.note {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.icon {
+  flex-shrink: 0;
+}

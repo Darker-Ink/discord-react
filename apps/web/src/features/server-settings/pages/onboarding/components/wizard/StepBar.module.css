@@ -1,0 +1,35 @@
+.steps {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.line {
+  width: 100%;
+  height: 4px;
+  background-color: var(--background-mod-muted);
+  border-radius: var(--radius-sm);
+}
+
+.clickable {
+  cursor: pointer;
+
+  &:is(:hover, :focus-visible) .line {
+    background-color: var(--interactive-text-hover);
+  }
+
+  &:active .line {
+    background-color: var(--interactive-text-active);
+  }
+}
+
+.step .current {
+  background-color: var(--text-brand);
+}

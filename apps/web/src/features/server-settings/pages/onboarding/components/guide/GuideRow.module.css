@@ -1,0 +1,45 @@
+.place {
+  margin-top: 12px;
+}
+
+.item {
+  --sortable-gap: 8px;
+  --sortable-color: var(--brand-500);
+}
+
+.row {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--background-base-lower);
+  border-radius: var(--radius-md);
+
+  &:hover .handleIcon {
+    display: flex;
+  }
+}
+
+.invalid {
+  margin-bottom: 4px;
+  border: 2px solid var(--red-400);
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  color: var(--interactive-text-default);
+  cursor: move;
+}
+
+.handleIcon {
+  display: none;
+}

@@ -1,0 +1,64 @@
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: var(--background-mod-normal);
+  border-radius: var(--radius-sm);
+}
+
+.picked {
+  background-color: var(--background-base-lowest);
+}
+
+.withBox {
+  justify-content: space-between;
+}
+
+.answer,
+.channel {
+  display: flex;
+  align-items: center;
+}
+
+.answer {
+  gap: 12px;
+}
+
+.channel {
+  gap: 4px;
+}
+
+.box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--interactive-text-default);
+  border-radius: var(--radius-xs);
+}
+
+.ticked {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+
+.mark {
+  position: absolute;
+  inset-inline-end: -8px;
+  top: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: var(--brand-500);
+  border-radius: 20px;
+}
+
+.checkmark {
+  width: 16px;
+  height: 16px;
+  color: var(--white);
+}

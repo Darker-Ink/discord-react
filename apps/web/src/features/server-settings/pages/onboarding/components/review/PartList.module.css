@@ -1,0 +1,15 @@
+.divider {
+  margin-inline: 16px;
+}
+
+.enough {
+  color: var(--text-strong);
+}
+
+.few {
+  color: var(--status-warning);
+}
+
+.switch {
+  margin-inline-start: 16px;
+}

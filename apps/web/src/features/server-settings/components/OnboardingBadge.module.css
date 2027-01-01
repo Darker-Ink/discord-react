@@ -1,0 +1,4 @@
+.badge {
+  margin-inline-start: auto;
+  color: var(--text-muted);
+}

@@ -2,7 +2,7 @@ import { GuildFeature, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { BoostGemIcon, Button, ImagePlusIcon, isThemeDark, useThemeContext } from 'discord-mana';
-import { openServerSettings } from '@/features/server-settings';
+import { openGuideSettings } from '@/features/server-settings';
 import darkHeader from '@/features/server-guide/assets/header-dark.svg';
 import lightHeader from '@/features/server-guide/assets/header-light.svg';
 import { useCanEdit } from '@/features/server-guide/hooks/useCanEdit';
@@ -29,7 +29,7 @@ export const GuideBanner = ({ guild }: { guild: Guild }) => {
             variant={canHaveImage ? 'overlay-secondary' : 'expressive'}
             icon={canHaveImage ? ImagePlusIcon : BoostGemIcon}
             text={intl.string(canHaveImage ? t.EDIT_IMAGE : t.PREMIUM_GUILD_UNLOCK_WTH_BOOSTING_CTA)}
-            onClick={() => openServerSettings(guild.id)}
+            onClick={() => openGuideSettings(guild.id)}
           />
         </div>
       )}

@@ -1,0 +1,28 @@
+.title {
+  margin-bottom: 8px;
+}
+
+.links {
+  display: flex;
+}
+
+.dot {
+  flex-shrink: 0;
+  align-self: center;
+  width: 4px;
+  height: 4px;
+  margin-inline: 8px;
+  background-color: var(--border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.parts {
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.switch {
+  padding: 12px 16px;
+  background-color: var(--background-base-lowest);
+}

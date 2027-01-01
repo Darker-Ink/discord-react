@@ -1,0 +1,18 @@
+.category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 24px 8px;
+  padding-inline-end: 16px;
+}
+
+.none {
+  padding-block-start: 0;
+  padding-inline-end: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
