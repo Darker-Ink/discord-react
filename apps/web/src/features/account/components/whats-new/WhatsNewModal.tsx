@@ -9,8 +9,8 @@ export interface WhatsNewModalProps extends ModalRenderProps {
   changelog: Changelog;
 }
 
-/** Without a time zone, or the day before shows west of London. */
-const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+/** With a time, or the day before shows west of London. */
+const formatDate = (date: string) => intl.formatToPlainString(t.WHATS_NEW_DATE, { date: new Date(`${date}T00:00`) });
 
 export const WhatsNewModal = ({ changelog, ...props }: WhatsNewModalProps) => {
   const { date, image, video, body } = changelog;

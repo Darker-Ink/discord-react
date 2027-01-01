@@ -20,13 +20,15 @@ export const CropImageModal = ({ file, shape, onCrop, ...props }: CropImageModal
     <Modal
       {...props}
       size="md"
-      title="Edit Image"
+      title={intl.string(t.AVATAR_UPLOAD_EDIT_MEDIA)}
       notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
-      actionBarInput={<TextButton text="Reset" disabled={!crop.isEdited || isPending} onClick={crop.reset} />}
+      actionBarInput={
+        <TextButton text={intl.string(t.RESET)} disabled={!crop.isEdited || isPending} onClick={crop.reset} />
+      }
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
+        { text: intl.string(t.AVATAR_UPLOAD_CANCEL), variant: 'secondary', onClick: props.onClose },
         {
-          text: 'Apply',
+          text: intl.string(t.AVATAR_UPLOAD_APPLY),
           variant: 'primary',
           disabled: !crop.layout,
           loading: isPending,

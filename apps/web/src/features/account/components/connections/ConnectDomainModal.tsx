@@ -6,7 +6,6 @@ import { FormError, ModalForm, useFormSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { DomainProof, type ProofMethod } from './DomainProof';
 
-const TITLE = 'Connect your Domain';
 const MAX_DOMAIN_LENGTH = 253;
 
 type Step = 'domain' | 'proof';
@@ -68,12 +67,12 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
           {
             stepKey: 'domain',
             modalProps: {
-              title: TITLE,
-              subtitle: 'Verify ownership of your domain and show it off on your profile!',
+              title: intl.string(t.DOMAIN_VERIFICATION_HEADER),
+              subtitle: intl.string(t.DOMAIN_VERIFICATION_DESCRIPTION),
             },
             body: (
               <TextInput
-                label="Domain"
+                label={intl.string(t.DOMAIN_VERIFICATION_LABEL)}
                 required
                 autoFocus
                 placeholder="example.com"
@@ -85,7 +84,7 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
               />
             ),
             nextButtonProps: {
-              text: 'Next',
+              text: intl.string(t.NEXT),
               type: 'submit',
               loading: connecting.isPending,
               autoFocus: false,
@@ -95,15 +94,20 @@ export const ConnectDomainModal = ({ initialStep = 'domain', ...props }: Connect
           {
             stepKey: 'proof',
             modalProps: {
-              title: TITLE,
+              title: intl.string(t.DOMAIN_VERIFICATION_HEADER),
               notice: verifyError ? { message: verifyError, type: 'critical', role: 'alert' } : undefined,
             },
             body: <DomainProof domain={domain} proof={proof} method={method} />,
             secondaryActionButtonProps: {
-              text: method === 'dns' ? 'Verify using HTTPS' : 'Verify using DNS',
+              text: intl.string(method === 'dns' ? t.DOMAIN_VERIFICATION_USE_HTTP : t.DOMAIN_VERIFICATION_USE_DNS),
               onClick: switchMethod,
             },
-            nextButtonProps: { text: 'Verify', type: 'submit', loading: verifying.isPending, onClick: undefined },
+            nextButtonProps: {
+              text: intl.string(t.VERIFY),
+              type: 'submit',
+              loading: verifying.isPending,
+              onClick: undefined,
+            },
           },
         ]}
       />

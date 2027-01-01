@@ -101,14 +101,7 @@ export const VerifyEmailModal = ({ email: initialEmail, ...props }: VerifyEmailM
       graphic={EMAIL_ARTWORK}
       title={intl.string(t.VERIFY_BY_EMAIL)}
       subtitle={
-        isResent ? (
-          <>
-            We have sent you a new verification email to <strong>{email}</strong>, please check both your inbox and spam
-            folder.
-          </>
-        ) : (
-          'Please check your email and follow the instructions to verify your account. If you did not receive an email or if it expired, you can resend one.'
-        )
+        isResent ? intl.format(t.VERIFY_EMAIL_BODY_RESENT, { email: email ?? '' }) : intl.string(t.VERIFY_EMAIL_BODY)
       }
       actions={[
         { text: intl.string(t.RESEND_EMAIL_SHORT), variant: 'secondary', onClick: () => void resend() },

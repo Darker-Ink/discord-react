@@ -14,18 +14,18 @@ import styles from './KeyboardShortcutsModal.module.css';
 
 const Group = ({ title, description, shortcuts }: ShortcutGroup) => (
   <section className={styles.group}>
-    <Heading variant="heading-lg/semibold">{title}</Heading>
+    <Heading variant="heading-lg/semibold">{intl.string(title)}</Heading>
 
     {description && (
       <Text className={styles.description} variant="body-sm/normal">
-        {description}
+        {intl.string(description)}
       </Text>
     )}
 
     <div className={styles.shortcuts}>
       {shortcuts.map((shortcut) => (
-        <div key={shortcut.description} className={styles.shortcut}>
-          <Text variant="body-sm/normal">{shortcut.description}</Text>
+        <div key={shortcut.keys.join()} className={styles.shortcut}>
+          <Text variant="body-sm/normal">{intl.string(shortcut.description)}</Text>
 
           <div>
             {shortcut.keys.map((keys) => (
@@ -49,8 +49,8 @@ export const KeyboardShortcutsModal = ({ transitionState }: ModalRenderProps) =>
       <DanceArrows />
 
       <AdvancedScrollerAuto fade>
-        {shortcutGroups.map((group) => (
-          <Group key={group.title} {...group} />
+        {shortcutGroups.map((group, index) => (
+          <Group key={index} {...group} />
         ))}
       </AdvancedScrollerAuto>
     </div>

@@ -14,9 +14,9 @@ export const RemoveAvatarModal = ({ userId, avatar, onRemove, ...props }: Remove
   <ConfirmModal
     {...props}
     size="sm"
-    title="Remove Avatar"
-    subtitle="Are you sure you want to remove this avatar?"
-    confirmText="Remove it please!"
+    title={intl.string(t.RECENT_AVATARS_DELETE_CONFIRMATION_TITLE)}
+    subtitle={intl.string(t.RECENT_AVATARS_DELETE_CONFIRMATION_BODY)}
+    confirmText={intl.string(t.RECENT_AVATARS_DELETE_CONFIRM)}
     onConfirm={onRemove}
   >
     <img

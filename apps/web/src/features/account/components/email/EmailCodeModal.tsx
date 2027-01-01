@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
 import { Stack, TextButton, TextInput, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useResend } from '@/features/account/hooks/useResend';
@@ -21,8 +22,8 @@ export interface EmailCodeModalProps extends ModalRenderProps {
 
 /** Asks for the code that was just emailed. */
 export const EmailCodeModal = ({
-  title = 'Enter code',
-  submitText = 'Next',
+  title = intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_TITLE_DESKTOP),
+  submitText = intl.string(t.NEXT),
   onSubmit,
   onResend,
   onSuccess,
@@ -30,7 +31,7 @@ export const EmailCodeModal = ({
 }: EmailCodeModalProps) => {
   const [code, setCode] = useState('');
   const form = useFormSubmit(() => onSubmit(code.trim()), onSuccess ?? props.onClose);
-  const { resend } = useResend(onResend, 'Verification code sent.');
+  const { resend } = useResend(onResend, intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_CODE_SENT));
 
   return (
     <FormModalFrame
@@ -38,12 +39,12 @@ export const EmailCodeModal = ({
       form={{ ...form, error: undefined }}
       graphic={EMAIL_PICTURE}
       title={title}
-      subtitle="Check your email: we sent you a verification code. Enter it here to verify you’re really you."
+      subtitle={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_SUBTITLE)}
       submitText={submitText}
     >
       <Stack gap={8}>
         <TextInput
-          label="Verification Code"
+          label={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_PROMPT)}
           autoComplete="one-time-code"
           autoFocus
           value={code}
@@ -53,7 +54,7 @@ export const EmailCodeModal = ({
 
         <TextButton
           textVariant="body-sm/normal"
-          text="Didn’t receive a code or it expired? Resend it."
+          text={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_RESEND_V2)}
           onClick={() => void resend()}
         />
       </Stack>

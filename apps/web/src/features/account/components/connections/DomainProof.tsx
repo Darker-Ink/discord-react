@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Field, InlineNotice, Stack, Text } from 'discord-mana';
 import { CopyField } from '@/shared/components/CopyField';
 import styles from './DomainProof.module.css';
@@ -21,11 +22,15 @@ export const DomainProof = ({ domain, proof, method }: DomainProofProps) => {
   if (method === 'https') {
     return (
       <Stack gap={16}>
-        <Text variant="body-md/normal">Create a new file on your website:</Text>
+        <Text variant="body-md/normal">{intl.string(t.DOMAIN_VERIFICATION_INSTRUCTIONS_HTTP)}</Text>
 
         <Stack gap={12}>
-          <ProofField label="Name" value={`https://${domain}/.well-known/discord`} />
-          <ProofField label="Content" value={proof} />
+          <ProofField
+            label={intl.string(t.DOMAIN_VERIFICATION_RECORD_NAME)}
+            value={`https://${domain}/.well-known/discord`}
+          />
+
+          <ProofField label={intl.string(t.DOMAIN_VERIFICATION_RECORD_CONTENT)} value={proof} />
         </Stack>
       </Stack>
     );
@@ -35,21 +40,21 @@ export const DomainProof = ({ domain, proof, method }: DomainProofProps) => {
     <Stack gap={16}>
       <ol className={styles.steps}>
         <li>
-          <Text variant="body-md/normal">Sign in to your domain name provider</Text>
+          <Text variant="body-md/normal">{intl.string(t.DOMAIN_VERIFICATION_INSTRUCTIONS_DNS_1)}</Text>
         </li>
 
         <li>
-          <Text variant="body-md/normal">Create a new DNS record:</Text>
+          <Text variant="body-md/normal">{intl.string(t.DOMAIN_VERIFICATION_INSTRUCTIONS_DNS_2)}</Text>
 
           <div className={styles.record}>
-            <ProofField label="Name" value={`_discord.${domain}`} />
-            <ProofField label="Type" value="TXT" />
-            <ProofField label="Content" value={proof} />
+            <ProofField label={intl.string(t.DOMAIN_VERIFICATION_RECORD_NAME)} value={`_discord.${domain}`} />
+            <ProofField label={intl.string(t.DOMAIN_VERIFICATION_RECORD_TYPE)} value="TXT" />
+            <ProofField label={intl.string(t.DOMAIN_VERIFICATION_RECORD_CONTENT)} value={proof} />
           </div>
         </li>
       </ol>
 
-      <InlineNotice type="info" role="none" message="It may take a few minutes for the DNS record to propagate." />
+      <InlineNotice type="info" role="none" message={intl.string(t.DOMAIN_VERIFICATION_DNS_WARNING)} />
     </Stack>
   );
 };

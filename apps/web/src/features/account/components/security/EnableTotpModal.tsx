@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { intl, t } from '@discord/i18n';
 import { Button, Divider, Heading, Modal, Text, TextInput, type ModalRenderProps } from 'discord-mana';
-import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSubmit, ModalForm } from '@/features/modals';
 import { QrCode } from '@/shared/components/QrCode';
 import { createTotpSecret, getTotpUrl, normalizeTotpSecret } from '@/features/account/lib/totp';
@@ -36,29 +35,31 @@ export const EnableTotpModal = ({ user, onEnabled, ...props }: EnableTotpModalPr
   });
 
   return (
-    <Modal {...props} title="Enable Authenticator App" subtitle="Make your account safer in 3 easy steps:">
+    <Modal {...props} title={intl.string(t.TWO_FA_ENABLE)} subtitle={intl.string(t.TWO_FA_ENABLE_SUBHEADER)}>
       <SetupStep
         image={<img src={authenticatorApp} alt="" width={100} height={100} />}
         title={intl.string(t.TWO_FA_DOWNLOAD_APP_LABEL)}
       >
         <Text variant="body-md/normal">
-          Download and install <ExternalLink href={AUTHY_URL}>Authy</ExternalLink> or{' '}
-          <ExternalLink href={GOOGLE_AUTHENTICATOR_URL}>Google Authenticator</ExternalLink> for your phone or tablet.
+          {intl.format(t.TWO_FA_DOWNLOAD_APP_BODY, {
+            authyURL: AUTHY_URL,
+            googleAuthURL: GOOGLE_AUTHENTICATOR_URL,
+          })}
         </Text>
       </SetupStep>
 
       <Divider className={styles.divider} />
 
       <SetupStep
-        image={<QrCode value={getTotpUrl(user.email ?? user.username, secret)} aria-label="Scan the QR code" />}
-        title="Scan the QR code"
+        image={
+          <QrCode value={getTotpUrl(user.email ?? user.username, secret)} aria-label={intl.string(t.TWO_FA_QR_LABEL)} />
+        }
+        title={intl.string(t.TWO_FA_QR_LABEL)}
       >
-        <Text variant="body-md/normal">
-          Open the authentication app and scan the image to the left using your phone's camera.
-        </Text>
+        <Text variant="body-md/normal">{intl.string(t.TWO_FA_QR_BODY)}</Text>
 
         <div className={styles.manual}>
-          <Heading variant="heading-xs/semibold">2FA Key (Manual entry)</Heading>
+          <Heading variant="heading-xs/semibold">{intl.string(t.TWO_FA_KEY)}</Heading>
 
           <Text className={styles.secret} variant="body-md/normal" selectable>
             {secret}
@@ -69,11 +70,11 @@ export const EnableTotpModal = ({ user, onEnabled, ...props }: EnableTotpModalPr
       <Divider className={styles.divider} />
 
       <SetupStep image={<img src={verificationCode} alt="" />} title={intl.string(t._TWO_FA_LOGIN_LABEL)}>
-        <Text variant="body-md/normal">Enter the 6-digit verification code generated.</Text>
+        <Text variant="body-md/normal">{intl.string(t.TWO_FA_LOGIN_BODY)}</Text>
 
         <ModalForm className={styles.form} onSubmit={submit}>
           <TextInput
-            label="Enter Discord Auth Code"
+            label={intl.string(t.TWO_FA_ENTER_TOKEN_NO_BACKUP_LABEL)}
             hideLabel
             fullWidth
             autoFocus

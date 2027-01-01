@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, getFieldErrors } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';
@@ -39,15 +40,15 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
       {...props}
       form={form}
       graphic={EMAIL_PICTURE}
-      title="Enter an email address"
-      subtitle="Enter a new email address and your existing password."
-      submitText="Done"
-      cancelText={onBack ? 'Back' : 'Cancel'}
+      title={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_TITLE_DESKTOP)}
+      subtitle={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_PROMPT_DESKTOP)}
+      submitText={intl.string(t.DONE)}
+      cancelText={intl.string(onBack ? t.BACK : t.CANCEL)}
       onCancel={onBack}
     >
       <Stack gap={20}>
         <TextInput
-          label="Email"
+          label={intl.string(t.EMAIL)}
           type="email"
           autoComplete="email"
           autoFocus
@@ -57,7 +58,7 @@ export const NewEmailStep = ({ emailToken, onBack, onTokenExpired, onNext, ...pr
         />
 
         <PasswordField
-          label="Current Password"
+          label={intl.string(t.USER_SETTINGS_LABEL_CURRENT_PASSWORD)}
           value={password}
           error={form.fieldErrors.password}
           onChange={setPassword}

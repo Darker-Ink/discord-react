@@ -1,6 +1,5 @@
 import { intl, t } from '@discord/i18n';
 import { defineConfirm } from '@/features/modals';
-import styles from './settingsConfirms.module.css';
 
 /** What the setting does is up to whoever opens these. */
 interface ConfirmProps {
@@ -9,51 +8,53 @@ interface ConfirmProps {
 
 export const changeHardwareAcceleration = defineConfirm(
   ({ isEnabled, onConfirm }: ConfirmProps & { isEnabled: boolean }) => ({
-    title: 'Change Hardware Acceleration',
-    subtitle: isEnabled ? (
-      'Enabling hardware acceleration setting will improve system performance. Changing this setting will relaunch Discord.'
-    ) : (
-      <>
-        <p className={styles.paragraph}>Disabling hardware acceleration setting will degrade system performance.</p>
-        <p className={styles.paragraph}>Are you sure you want to do this?</p>
-      </>
-    ),
-    confirmText: 'Change & Restart',
+    title: intl.string(t.SWITCH_HARDWARE_ACCELERATION),
+    subtitle: isEnabled
+      ? intl.format(t.ENABLE_HARDWARE_ACCELERATION_BODY, {})
+      : intl.format(t.SWITCH_HARDWARE_ACCELERATION_BODY, {}),
+    confirmText: intl.string(t.SWITCH_HARDWARE_ACCELERATION_CONFIRM),
     onConfirm,
   }),
 );
 
 export const changeDebugLogging = defineConfirm(({ onConfirm }: ConfirmProps) => ({
-  title: 'Change Debug Logging',
+  title: intl.string(t.SET_DEBUG_LOGGING),
   subtitle: intl.string(t.SET_DEBUG_LOGGING_BODY),
-  confirmText: 'Okay',
+  confirmText: intl.string(t.OKAY),
   onConfirm,
 }));
 
 /** For any setting that only works after a restart. */
 export const restartRequired = defineConfirm(({ onConfirm }: ConfirmProps) => ({
-  title: 'Restart Required',
-  subtitle: 'A restart is required for this change to take effect. Would you like to restart Discord now?',
-  confirmText: 'Okay',
+  title: intl.string(t.USER_SETTINGS_VOICE_SYSTEM_PICKER_RESTART_REQUIRED_HEADER),
+  subtitle: intl.string(t.USER_SETTINGS_OPENH264_RESTART_REQUIRED_BODY),
+  confirmText: intl.string(t.OKAY),
   onConfirm,
 }));
 
 export const systemScreenPicker = defineConfirm(({ onConfirm }: ConfirmProps) => ({
-  title: 'Restart Required',
-  subtitle:
-    'Changing the screen capture source to use the operating system menus will quit and re-launch Discord. Are you sure you want to do this?',
-  confirmText: 'Okay',
+  title: intl.string(t.USER_SETTINGS_VOICE_SYSTEM_PICKER_RESTART_REQUIRED_HEADER),
+  subtitle: intl.string(t.USER_SETTINGS_VOICE_SYSTEM_PICKER_RESTART_REQUIRED_BODY),
+  confirmText: intl.string(t.OKAY),
   variant: 'primary',
   onConfirm,
 }));
 
 export const reconnectForPersistentCodes = defineConfirm(
   ({ isEnabled, onConfirm }: ConfirmProps & { isEnabled: boolean }) => ({
-    title: isEnabled ? 'Reconnect to enable' : 'Reconnect to disable',
-    subtitle: isEnabled
-      ? 'In order for your verification code to become persistent, you will need to briefly disconnect from your current call.'
-      : 'In order to stop using a persistent verification code, you will need to briefly disconnect from your current call.',
-    confirmText: 'Reconnect',
+    title: intl.string(
+      isEnabled
+        ? t.E2EE_ENABLE_PERSISTENT_KEYS_RECONNECT_CONFIRM_TITLE
+        : t.E2EE_DISABLE_PERSISTENT_KEYS_RECONNECT_CONFIRM_TITLE,
+    ),
+
+    subtitle: intl.string(
+      isEnabled
+        ? t.E2EE_ENABLE_PERSISTENT_KEYS_RECONNECT_CONFIRM_SUBTITLE
+        : t.E2EE_DISABLE_PERSISTENT_KEYS_RECONNECT_CONFIRM_SUBTITLE,
+    ),
+
+    confirmText: intl.string(t.E2EE_PERSISTENT_KEYS_RECONNECT_CONFIRM),
     onConfirm,
   }),
 );

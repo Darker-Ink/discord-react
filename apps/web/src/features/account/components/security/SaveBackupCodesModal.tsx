@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { intl, t } from '@discord/i18n';
 import { Button, Divider, Heading, Modal, Text, type ModalRenderProps } from 'discord-mana';
-import { ExternalLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import { downloadBackupCodes } from '@/features/account/lib/backupCodes';
 import { continueWithoutBackup } from '@/features/account/lib/securityConfirms';
 import { TWO_FACTOR_ARTICLE } from '@/features/account/lib/helpArticles';
@@ -70,37 +70,40 @@ export const SaveBackupCodesModal = ({ user, codes, method, onAddPasskey, ...pro
     <Modal
       {...props}
       title={intl.string(title)}
-      subtitle={
-        <>
-          Here is something you <strong>should do</strong>!
-        </>
-      }
+      subtitle={intl.format(t.TWO_FA_SETUP_SUCCESS_SHOULD_DO, {})}
       onClose={close}
     >
       {onAddPasskey && (
         <>
-          <Section title="Add a Passkey">
+          <Section title={intl.string(t.PASSKEY_SETUP_CTA_TITLE)}>
             <Text className={styles.text} variant="body-md/normal" color="text-muted">
               {intl.string(t.PASSKEY_SETUP_CTA_DESCRIPTION)}
             </Text>
 
             <Text className={styles.text} variant="body-md/normal" color="text-muted">
-              <ExternalLink href={TWO_FACTOR_ARTICLE}>Learn more about Passkeys</ExternalLink>
+              {intl.format(t.PASSKEY_MODAL_ONBOARDING_UPSELL_LEARN_MORE_LINK, {
+                learnMoreLink: helpArticle(TWO_FACTOR_ARTICLE),
+              })}
             </Text>
 
-            <Button variant="active" size="sm" text="Add a Passkey" onClick={onAddPasskey} />
+            <Button
+              variant="active"
+              size="sm"
+              text={intl.string(t.PASSKEY_MODAL_ONBOARDING_UPSELL_REGISTER_TEXT)}
+              onClick={onAddPasskey}
+            />
           </Section>
 
           <Divider className={styles.divider} />
         </>
       )}
 
-      <Section title="Download Backup Codes">
+      <Section title={intl.string(t.TWO_FA_DOWNLOAD_CODES)}>
         <Text className={styles.text} variant="body-md/normal" color="text-muted">
           {intl.format(risk, {})}
         </Text>
 
-        <Button variant="active" size="sm" text="Download Backup Codes" onClick={download} />
+        <Button variant="active" size="sm" text={intl.string(t.TWO_FA_DOWNLOAD_CODES)} onClick={download} />
       </Section>
     </Modal>
   );

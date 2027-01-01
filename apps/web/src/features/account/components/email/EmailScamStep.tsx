@@ -12,10 +12,10 @@ export const EmailScamStep = ({ onNext, ...props }: EmailScamStepProps) => (
   <ExpressiveModal
     {...props}
     graphic={WARNING_ARTWORK}
-    title="Potential scam alert!"
+    title={intl.string(t.EMAIL_CHANGE_REASONING_WARNING_HEADER)}
     actions={[
-      { text: 'I know the risks, continue', variant: 'secondary', onClick: onNext },
-      { text: 'Cancel', variant: 'primary', onClick: props.onClose },
+      { text: intl.string(t.EMAIL_CHANGE_REASONING_CONTINUE), variant: 'secondary', onClick: onNext },
+      { text: intl.string(t.CANCEL), variant: 'primary', onClick: props.onClose },
     ]}
   >
     <Text className={styles.text} variant="body-md/normal">

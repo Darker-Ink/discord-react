@@ -11,15 +11,15 @@ export const EmailChangedStep = ({ email, ...props }: EmailChangedStepProps) => 
   <ExpressiveModal
     {...props}
     graphic={EMAIL_PICTURE}
-    title="Confirm your new email"
-    actions={[{ text: 'Okay', variant: 'primary', onClick: props.onClose }]}
+    title={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_COMPLETE_TITLE)}
+    actions={[{ text: intl.string(t.OKAY), variant: 'primary', onClick: props.onClose }]}
   >
     <Text className={styles.text} variant="body-md/normal">
       {intl.format(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_COMPLETE_DESCRIPTION, { email: email ?? '' })}
     </Text>
 
     <Text className={styles.tip} variant="body-sm/normal">
-      Didn't get the email? Make sure to check your spam folder.
+      {intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CHECK_SPAM)}
     </Text>
   </ExpressiveModal>
 );

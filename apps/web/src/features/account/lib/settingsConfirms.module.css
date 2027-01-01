@@ -1,7 +1,0 @@
-.paragraph {
-  margin: 0;
-}
-
-.paragraph + .paragraph {
-  margin-top: 14px;
-}

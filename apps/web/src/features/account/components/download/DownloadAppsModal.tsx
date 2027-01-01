@@ -1,12 +1,10 @@
 import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { BaseModal, Heading, ModalBody, ModalFooter, ModalHeader, Text, type ModalRenderProps } from 'discord-mana';
 import { desktopPlatforms, getCurrentPlatform, mobilePlatforms, type Platform } from '@/features/account/lib/downloads';
-import { ExternalLink } from '@/shared/components/ExternalLink';
 import styles from './DownloadAppsModal.module.css';
 import { DownloadButton } from './DownloadButton';
-
-const TEST_BUILD_URL = 'https://discord.com/api/download/ptb?platform=win';
 
 export const DownloadAppsModal = (props: ModalRenderProps) => {
   const [activeId, setActiveId] = useState(getCurrentPlatform);
@@ -23,7 +21,7 @@ export const DownloadAppsModal = (props: ModalRenderProps) => {
 
           <div>
             <Heading className={styles.name} variant="heading-lg/semibold">
-              {name}
+              {intl.string(name)}
             </Heading>
 
             <DownloadButton downloads={downloads} />
@@ -34,14 +32,14 @@ export const DownloadAppsModal = (props: ModalRenderProps) => {
   );
 
   return (
-    <BaseModal {...props} size="lg" aria-label="Download App">
-      <ModalHeader title="Download App" />
+    <BaseModal {...props} size="lg" aria-label={intl.string(t.DOWNLOAD_APP)}>
+      <ModalHeader title={intl.string(t.DOWNLOAD_APP)} />
 
       <ModalBody>
         <div className={styles.content}>
           <section>
             <Heading className={styles.title} variant="heading-sm/medium" color="text-subtle">
-              Get Discord at Home
+              {intl.string(t.DOWNLOAD_DESKTOP_TITLE)}
             </Heading>
 
             {renderPlatforms(desktopPlatforms)}
@@ -49,7 +47,7 @@ export const DownloadAppsModal = (props: ModalRenderProps) => {
 
           <section>
             <Heading className={styles.title} variant="heading-sm/medium" color="text-subtle">
-              Or on the go
+              {intl.string(t.DOWNLOAD_MOBILE_TITLE)}
             </Heading>
 
             {renderPlatforms(mobilePlatforms)}
@@ -58,10 +56,7 @@ export const DownloadAppsModal = (props: ModalRenderProps) => {
       </ModalBody>
 
       <ModalFooter>
-        <Text variant="body-sm/normal">
-          Want some of that fresh off-the-vine Discord?{' '}
-          <ExternalLink href={TEST_BUILD_URL}>Get the public test build</ExternalLink>.
-        </Text>
+        <Text variant="body-sm/normal">{intl.format(t.DOWNLOAD_DESKTOP_FOOTER, {})}</Text>
       </ModalFooter>
     </BaseModal>
   );

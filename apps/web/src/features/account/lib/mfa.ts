@@ -1,5 +1,5 @@
 import type { MfaPromptType } from '@discord/core';
-import { t, type PlainMessage } from '@discord/i18n';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { UserError } from '@/features/modals';
 
 export type {
@@ -21,6 +21,6 @@ export class MfaCancelledError extends UserError {
   override name = 'MfaCancelledError';
 
   constructor() {
-    super('Multi-factor authentication cancelled');
+    super(intl.string(t.MFA_V2_CANCELED));
   }
 }

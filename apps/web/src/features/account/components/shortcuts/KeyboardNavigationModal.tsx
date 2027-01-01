@@ -9,15 +9,15 @@ import {
   Text,
   type ModalRenderProps,
 } from 'discord-mana';
-import { ExternalLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import { KEYBOARD_NAVIGATION_ARTICLE } from '@/features/account/lib/helpArticles';
 import styles from './KeyboardNavigationModal.module.css';
 
 const TITLE_ID = 'keyboard-navigation-title';
 
 const TIPS = [
-  { keys: 'mod+/', text: 'List of keyboard shortcuts' },
-  { keys: 'mod+k', text: 'Open the Quick Switcher—it’s the fastest way to move around!' },
+  { keys: 'mod+/', text: t.KEYBOARD_SHORTCUTS_EXPLAINER_LIST_SHORTCUT },
+  { keys: 'mod+k', text: t.KEYBOARD_SHORTCUTS_EXPLAINER_QUICKSWITCHER_SHORTCUT },
 ];
 
 export const KeyboardNavigationModal = ({ transitionState, onClose }: ModalRenderProps) => (
@@ -29,27 +29,26 @@ export const KeyboardNavigationModal = ({ transitionState, onClose }: ModalRende
         })}
       </Heading>
 
-      <Text variant="body-md/normal">
-        You can navigate Discord with your tab and arrow keys just fine, but there are some other helpful things we’ve
-        added.
-      </Text>
+      <Text variant="body-md/normal">{intl.string(t.KEYBOARD_SHORTCUTS_EXPLAINER_MODAL_BODY)}</Text>
 
       <ul className={styles.tips}>
         {TIPS.map(({ keys, text }) => (
           <li key={keys}>
             <KeyCombo shortcut={keys} />
-            <Text variant="body-md/normal">{text}</Text>
+            <Text variant="body-md/normal">{intl.string(text)}</Text>
           </li>
         ))}
       </ul>
 
       <Text variant="body-md/normal">
-        This <ExternalLink href={KEYBOARD_NAVIGATION_ARTICLE}>help center article</ExternalLink> has more info.
+        {intl.format(t.KEYBOARD_SHORTCUTS_EXPLAINER_HELP_CENTER_LINK, {
+          link: helpArticle(KEYBOARD_NAVIGATION_ARTICLE),
+        })}
       </Text>
     </ModalContent>
 
     <LegacyModalFooter>
-      <Button size="sm" text="Okay" autoFocus onClick={onClose} />
+      <Button size="sm" text={intl.string(t.OKAY)} autoFocus onClick={onClose} />
     </LegacyModalFooter>
   </ModalRoot>
 );

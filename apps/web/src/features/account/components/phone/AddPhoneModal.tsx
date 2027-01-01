@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
 import type { ModalRenderProps } from 'discord-mana';
 import { ConfirmPasswordModal } from '@/features/account/components/password/ConfirmPasswordModal';
 import { client } from '@/shared/lib/client';
@@ -47,7 +48,7 @@ export const AddPhoneModal = ({ onAdded, initialStep = 'number', ...props }: Add
       return (
         <ConfirmPasswordModal
           {...props}
-          title="Enter your password to confirm changes"
+          title={intl.string(t.USER_SETTINGS_EDIT_ACCOUNT_PASSWORD_LABEL)}
           onSubmit={async (password) => {
             await client.account.savePhone(token, password);
             onAdded?.();

@@ -1,33 +1,35 @@
+import { t, type PlainMessage } from '@discord/i18n';
+
 export type PlatformId = 'mac' | 'windows' | 'linux' | 'quest' | 'ios' | 'android';
 
 export interface Platform {
   id: PlatformId;
-  name: string;
+  name: PlainMessage;
 
   /** More than one opens a menu. */
-  downloads: { name: string; url: string }[];
+  downloads: { name: PlainMessage; url: string }[];
 }
 
 const getDesktopUrl = (platform: string, format?: string) => {
   return `https://discord.com/api/download?${new URLSearchParams({ platform, ...(format && { format }) })}`;
 };
 
-const single = (url: string) => [{ name: 'Download', url }];
+const single = (url: string) => [{ name: t.DOWNLOAD, url }];
 
 export const desktopPlatforms: Platform[] = [
-  { id: 'mac', name: 'MacOS', downloads: single(getDesktopUrl('osx')) },
-  { id: 'windows', name: 'Windows', downloads: single(getDesktopUrl('win')) },
+  { id: 'mac', name: t.PLATFORM_MACOS, downloads: single(getDesktopUrl('osx')) },
+  { id: 'windows', name: t.PLATFORM_WINDOWS, downloads: single(getDesktopUrl('win')) },
   {
     id: 'linux',
-    name: 'Linux',
+    name: t.PLATFORM_LINUX,
     downloads: [
-      { name: 'Deb', url: getDesktopUrl('linux', 'deb') },
-      { name: 'Tar', url: getDesktopUrl('linux', 'tar.gz') },
+      { name: t.DEB, url: getDesktopUrl('linux', 'deb') },
+      { name: t.TAR_GZ, url: getDesktopUrl('linux', 'tar.gz') },
     ],
   },
   {
     id: 'quest',
-    name: 'Meta Quest',
+    name: t.PLATFORM_META_QUEST,
     downloads: single('https://www.meta.com/experiences/discord/25956082250713643/'),
   },
 ];
@@ -35,12 +37,12 @@ export const desktopPlatforms: Platform[] = [
 export const mobilePlatforms: Platform[] = [
   {
     id: 'ios',
-    name: 'Apple iOS',
+    name: t.PLATFORM_IOS,
     downloads: single('https://itunes.apple.com/app/discord/id985746746'),
   },
   {
     id: 'android',
-    name: 'Android',
+    name: t.PLATFORM_ANDROID,
     downloads: single('https://play.google.com/store/apps/details?id=com.discord'),
   },
 ];

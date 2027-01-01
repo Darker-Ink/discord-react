@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { MobilePhoneIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import type { AccountUser } from '@/features/account/lib/types';
 import styles from './EditPhoneModal.module.css';
@@ -24,21 +25,19 @@ export const EditPhoneModal = ({ user, onEdit, onRemove, ...props }: EditPhoneMo
   return (
     <Modal
       {...props}
-      title="Edit your phone number"
+      title={intl.string(t.PHONE_VERIFICATION_EDIT_TITLE)}
       actions={[
         ...(canRemove
-          ? [{ text: 'Remove', variant: 'critical-secondary', onClick: closeThen(onRemove) } as const]
+          ? [{ text: intl.string(t.REMOVE), variant: 'critical-secondary', onClick: closeThen(onRemove) } as const]
           : []),
-        { text: 'Edit', variant: 'primary', onClick: closeThen(onEdit) },
+        { text: intl.string(t.EDIT), variant: 'primary', onClick: closeThen(onEdit) },
       ]}
     >
       <div className={styles.phone}>
         <IconTile icon={MobilePhoneIcon} />
 
-        <Text variant="body-md/normal">
-          Your current phone number is
-          <br />
-          {user.phone}
+        <Text className={styles.number} variant="body-md/normal">
+          {intl.format(t.PHONE_VERIFICATION_YOUR_CURRENT_PHONE, { phone: user.phone ?? '' })}
         </Text>
       </div>
     </Modal>

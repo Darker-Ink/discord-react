@@ -24,11 +24,11 @@ export const PhoneCodeStep = ({ onSubmit, onResend, ...props }: PhoneCodeStepPro
     <Modal
       {...props}
       size="sm"
-      title="Verify your phone number"
-      subtitle="Enter the 6 digit code we sent to your phone."
+      title={intl.string(t.PHONE_VERIFICATION_VERIFY_TITLE)}
+      subtitle={intl.string(t.VERIFICATION_PHONE_DESCRIPTION)}
       actions={[
         {
-          text: 'Resend Code',
+          text: intl.string(t.RESEND_CODE),
           variant: 'secondary',
           loading: resending.isPending || verifying.isPending,
           onClick: () => void resending.submit(),

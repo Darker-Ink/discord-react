@@ -43,7 +43,7 @@ export const RecentAvatarButton = ({
         />
       </Clickable>
 
-      <Tooltip text="Remove">
+      <Tooltip text={intl.string(t.REMOVE)}>
         <Clickable
           className={styles.remove}
           aria-label={intl.formatToPlainString(t.RECENT_AVATARS_DELETE_BUTTON_ARIA_LABEL, {

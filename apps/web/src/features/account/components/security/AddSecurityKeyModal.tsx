@@ -23,7 +23,7 @@ const register = async (challenge: string) => {
   try {
     return await createSecurityKey(challenge);
   } catch {
-    throw new UserError('An error occurred. Please try again.');
+    throw new UserError(intl.string(t.MFA_V2_WEBAUTHN_GENERIC_ERROR));
   }
 };
 
@@ -34,7 +34,7 @@ export const AddSecurityKeyModal = ({
   ...props
 }: AddSecurityKeyModalProps) => {
   const [step, setStep] = useState<string>(initialStep);
-  const [name, setName] = useState('My Key');
+  const [name, setName] = useState(() => intl.string(t.TWO_FA_WEBAUTHN_REGISTER_KEY_PLACEHOLDER_NAME));
   const [credential, setCredential] = useState('');
 
   const registering = useSubmit(async () => {
@@ -69,18 +69,18 @@ export const AddSecurityKeyModal = ({
           {
             stepKey: 'register',
             modalProps: {
-              title: isWaitingForKey ? 'Interact with your security key' : 'Register a Security Key',
+              title: intl.string(isWaitingForKey ? t.TWO_FA_WEBAUTHN_INTERACT : t.TWO_FA_WEBAUTHN_REGISTER),
               notice: error ? { message: error, type: 'critical', role: 'alert' } : undefined,
             },
             body: (
               <Text className={styles.step} variant="body-md/normal">
-                {isWaitingForKey
-                  ? 'You may need to tap your device or confirm a prompt.'
-                  : 'When you are ready to authenticate, press the button below.'}
+                {intl.string(
+                  isWaitingForKey ? t.TWO_FA_WEBAUTHN_INTERACT_INSTRUCTIONS : t.TWO_FA_WEBAUTHN_REGISTER_INSTRUCTIONS,
+                )}
               </Text>
             ),
             nextButtonProps: {
-              text: "Let's go",
+              text: intl.string(t.TWO_FA_WEBAUTHN_REGISTER_CONFIRM),
               loading: isWaitingForKey,
               onClick: () => void registering.submit(),
             },
@@ -93,7 +93,7 @@ export const AddSecurityKeyModal = ({
                 <img className={styles.picture} src={securityKeyPicture} alt="" />
 
                 <Stack gap={8}>
-                  <Text variant="body-md/normal">Choose a name for your new key</Text>
+                  <Text variant="body-md/normal">{intl.string(t.TWO_FA_WEBAUTHN_NAME_INSTRUCTIONS)}</Text>
 
                   <TextInput
                     aria-label={intl.string(t.TWO_FA_WEBAUTHN_NAME_INSTRUCTIONS)}
@@ -105,7 +105,7 @@ export const AddSecurityKeyModal = ({
               </Stack>
             ),
             nextButtonProps: {
-              text: 'Finish',
+              text: intl.string(t.TWO_FA_WEBAUTHN_REGISTER_FINISH),
               type: 'submit',
               disabled: !canSave,
               loading: saving.isPending,

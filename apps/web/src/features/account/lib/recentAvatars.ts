@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { RecentAvatar } from '@discord/core';
 import { getImageURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
@@ -25,10 +26,10 @@ export const downloadRecentAvatar = async (userId: string, avatar: RecentAvatar)
   const response = await fetch(getRecentAvatarUrl(userId, avatar, { size: 1024, isPlaying: true }));
 
   if (!response.ok) {
-    throw new UserError('Something went wrong getting your file. Please try again.');
+    throw new UserError(intl.string(t.FILE_PICKER_ERROR_DESCRIPTION));
   }
 
   const blob = await response.blob();
 
-  return new File([blob], avatar.description ?? 'Avatar', { type: blob.type });
+  return new File([blob], avatar.description ?? intl.string(t.USER_SETTINGS_AVATAR), { type: blob.type });
 };

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
 import { Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { PhoneField, createPhoneNumber, formatPhoneNumber } from './PhoneField';
@@ -16,9 +17,9 @@ export const PhoneNumberStep = ({ onSubmit, ...props }: PhoneNumberStepProps) =>
       {...props}
       form={{ ...form, error: undefined }}
       size="md"
-      title="Enter a phone number"
-      subtitle="You will receive a text message with a verification code."
-      submitText="Send"
+      title={intl.string(t.PHONE_VERIFICATION_ADD_TITLE)}
+      subtitle={intl.string(t.ENTER_PHONE_DESCRIPTION)}
+      submitText={intl.string(t.SEND)}
       canSubmit={phone.number !== ''}
       cancelText={null}
     >
@@ -30,10 +31,7 @@ export const PhoneNumberStep = ({ onSubmit, ...props }: PhoneNumberStepProps) =>
           onChange={setPhone}
         />
 
-        <Text variant="body-sm/normal">
-          Your phone number can be used to verify <strong>one Discord account</strong> at a time and is only used for
-          verification and login.
-        </Text>
+        <Text variant="body-sm/normal">{intl.format(t.ENTER_PHONE_DESCRIPTION_NOTE, {})}</Text>
       </Stack>
     </FormModalFrame>
   );

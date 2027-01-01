@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import type { SecurityKey } from '@discord/core';
@@ -16,12 +17,12 @@ export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurity
     <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
-      title="Rename your security key"
-      submitText="Done"
+      title={intl.string(t.TWO_FA_WEBAUTHN_RENAME)}
+      submitText={intl.string(t.DONE)}
       canSubmit={name !== ''}
       input={
         <TextInput
-          label="New Key Name"
+          label={intl.string(t.TWO_FA_WEBAUTHN_RENAME_FORM_NEW_KEY)}
           required
           autoFocus
           placeholder={securityKey.name}

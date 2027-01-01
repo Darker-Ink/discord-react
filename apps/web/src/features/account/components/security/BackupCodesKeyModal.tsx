@@ -36,8 +36,8 @@ export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...p
     <FormModalFrame
       {...props}
       form={{ ...form, error: undefined }}
-      title="Enter Verification Key"
-      submitText="Submit"
+      title={intl.string(t.TWO_FA_CONFIRM_VIEW_BACKUP_CODES_LABEL)}
+      submitText={intl.string(t.TWO_FA_VIEW_CODES_SUBMIT)}
       canSubmit={key !== ''}
     >
       <Stack gap={8}>
@@ -52,7 +52,7 @@ export const BackupCodesKeyModal = ({ password, nonce: firstNonce, onCodes, ...p
         )}
 
         <TextInput
-          label="Verification key"
+          label={intl.string(t.TWO_FA_CONFIRM_VIEW_BACKUP_CODES_INPUT_LABEL)}
           autoComplete="one-time-code"
           autoFocus
           maxLength={8}

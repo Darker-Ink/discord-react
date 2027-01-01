@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { intl, t } from '@discord/i18n';
 import { SearchableSelect, TextInput } from 'discord-mana';
 import { useCountries } from '@/shared/hooks/useCountries';
 import { dialCodes, getDefaultDialCode, type DialCode } from '@/shared/lib/dialCodes';
@@ -40,7 +41,7 @@ export const PhoneField = ({ value, onChange, error, disabled }: PhoneFieldProps
   return (
     <div className={styles.field}>
       <SearchableSelect
-        label="Country Code"
+        label={intl.string(t.COUNTRY_CODE)}
         selectionMode="single"
         options={options}
         value={value.dialCode.id}
@@ -49,7 +50,7 @@ export const PhoneField = ({ value, onChange, error, disabled }: PhoneFieldProps
       />
 
       <TextInput
-        label="Phone Number"
+        label={intl.string(t.PHONE_VERIFICATION_PHONE_LABEL)}
         type="tel"
         autoComplete="tel-national"
         autoFocus

@@ -11,12 +11,11 @@ export const LimitedPushToTalkModal = ({ onDownload, ...props }: LimitedPushToTa
   <QuestionModal
     {...props}
     look="alert"
-    title="Hey, just a quick heads up"
+    title={intl.string(t.PTT_LIMITED_TITLE)}
     confirmText={intl.string(t.DOWNLOAD)}
     cancelText={intl.string(t.OKAY)}
     onConfirm={onDownload}
   >
-    Push to Talk (Limited) will only work when this browser tab has focus. Download the desktop application to get
-    system-wide Push to Talk.
+    {intl.string(t.PTT_LIMITED_BODY)}
   </QuestionModal>
 );

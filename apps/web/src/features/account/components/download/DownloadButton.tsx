@@ -10,7 +10,7 @@ export const DownloadButton = ({ downloads }: Pick<Platform, 'downloads'>) => {
   const [first, ...others] = downloads;
 
   if (others.length === 0) {
-    return <Button text="Download" size="sm" fullWidth role="link" onClick={() => open(first.url)} />;
+    return <Button text={intl.string(t.DOWNLOAD)} size="sm" fullWidth role="link" onClick={() => open(first.url)} />;
   }
 
   return (
@@ -21,7 +21,12 @@ export const DownloadButton = ({ downloads }: Pick<Platform, 'downloads'>) => {
       renderPopout={({ closePopout }) => (
         <Menu navId="download-app" aria-label={intl.string(t.OPTIONS)} onClose={closePopout}>
           {downloads.map((download) => (
-            <MenuItem key={download.url} id={download.name} label={download.name} action={() => open(download.url)} />
+            <MenuItem
+              key={download.url}
+              id={download.url}
+              label={intl.string(download.name)}
+              action={() => open(download.url)}
+            />
           ))}
         </Menu>
       )}
@@ -30,7 +35,7 @@ export const DownloadButton = ({ downloads }: Pick<Platform, 'downloads'>) => {
         <Button
           {...props}
           buttonRef={ref}
-          text="Download"
+          text={intl.string(t.DOWNLOAD)}
           size="sm"
           fullWidth
           icon={isShown ? ChevronLargeUpIcon : ChevronLargeDownIcon}

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ImagePlusIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import type { CropShapeName } from '@/shared/components/ImageCropper';
 import { readImage } from '@/shared/components/ImageUpload/readImage';
@@ -37,8 +38,8 @@ export const SelectImageModal = ({
   shape,
   onSelect,
   pickGif,
-  title = 'Select an Image',
-  uploadText = 'Upload Image',
+  title = intl.string(t.SELECT_IMAGE_MODAL_TITLE),
+  uploadText = intl.string(t.UPLOAD_IMAGE),
   hint,
   maxSize,
   recentAvatars,
