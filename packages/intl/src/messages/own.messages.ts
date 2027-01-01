@@ -39,9 +39,9 @@ export default defineMessages({
   TOKEN_LOGIN_TITLE: 'Log in with a token',
 
   // Our own settings.
-  CLIENT_BILLING_NOTICE: 'Inkcord only shows them. To change, buy or cancel something, open the same page on Discord.',
+  CLIENT_BILLING_NOTICE: 'To buy, change or cancel something, open this page on Discord.',
   CLIENT_BILLING_NOTICE_ACTION: 'Open Discord',
-  CLIENT_BILLING_NOTICE_TITLE: "Payments and subscriptions can't be managed here",
+  CLIENT_BILLING_NOTICE_TITLE: "Payments and subscriptions can't be managed in Inkcord",
   CLIENT_SETTINGS: 'Inkcord',
   CLIENT_SETTINGS_CALLS: 'Calls',
   CLIENT_SETTINGS_CONFIRMATIONS: 'Confirmations',

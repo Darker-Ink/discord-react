@@ -39,7 +39,11 @@ export const PaymentSourceLabel = ({
 
       <div className={styles.content}>
         <div className={styles.name}>
-          <Text variant="body-md/semibold" color={hasDetail ? 'text-strong' : 'text-default'}>
+          <Text
+            variant="body-md/semibold"
+            color={hasDetail ? 'text-strong' : 'text-default'}
+            className={clsx(!hasDetail && styles.small)}
+          >
             {getPaymentSourceName(source)}
           </Text>
 
