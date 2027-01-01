@@ -128,6 +128,8 @@ export interface ApplicationCommandContext {
   getUseScore: CommandUseScore;
   /** How the user writes numbers. */
   locale: string;
+  /** Replies only take the client's own commands that change the text. */
+  canOnlyUseText: boolean;
 }
 
 export interface EditorContextValue {

@@ -32,6 +32,10 @@ import type { ApplicationCommandElement, ApplicationCommandOptionElement } from 
 
 const INLINE_TYPES = new Set(['applicationCommandOption']);
 const VOID_OPTION_TYPES = new Set<number>([ApplicationCommandOptionType.ATTACHMENT]);
+const TEXT_INPUT_TYPES = new Set<number>([
+  ApplicationCommandInputType.BUILT_IN_TEXT,
+  ApplicationCommandInputType.BUILT_IN_INTEGRATION,
+]);
 const COMMAND_BLOCK_TYPES = new Set(['line', 'applicationCommand']);
 
 const getCommands = (editor: Editor): ApplicationCommandContext | null => editor.context.applicationCommands ?? null;
@@ -353,7 +357,10 @@ const findTypedCommand = (editor: Editor, text: string) => {
   if (matches.length === 1 && matches[0].displayName === name) {
     const command = matches[0];
     // The client's own commands only have an icon when they're picked from the list.
-    return { command, section: descriptors.find(({ application }) => application?.id === command.applicationId) ?? null };
+    return {
+      command,
+      section: descriptors.find(({ application }) => application?.id === command.applicationId) ?? null,
+    };
   }
   return null;
 };
@@ -403,11 +410,17 @@ export const withApplicationCommands = (editor: Editor) => {
   let lastSelection: typeof editor.selection = null;
   let lastCommand: ApplicationCommand | null = null;
   let lastCommands: ApplicationCommand[] | null = null;
+  let lastOnlyText = false;
   let previousValues: CommandOptionValues | null = null;
 
   const update = (store: ApplicationCommandStore, commandChanged: boolean): CommandOptionValues | null => {
     const { command: blockCommand, commandText } = getCommandInfo(editor);
     const active = store.getActiveCommand();
+    if (active != null && getCommands(editor)?.canOnlyUseText && !TEXT_INPUT_TYPES.has(active.inputType)) {
+      if (blockCommand != null) clearApplicationCommand(editor, true);
+      else store.setActiveCommand({ command: null });
+      return null;
+    }
     if (blockCommand != null) {
       if (EditorUtils.isEditorEmpty(editor) || active == null) {
         clearApplicationCommand(editor, false);
@@ -484,7 +497,8 @@ export const withApplicationCommands = (editor: Editor) => {
         EditorUtils.richValue(editor) !== lastValue ||
         !SelectionUtils.equals(editor.selection, lastSelection) ||
         active !== lastCommand ||
-        commands.commands !== lastCommands
+        commands.commands !== lastCommands ||
+        commands.canOnlyUseText !== lastOnlyText
       ) {
         const commandChanged = active?.id !== lastCommand?.id;
         previousValues = HistoryUtils.withMergedEntry(editor, () => update(store, commandChanged));
@@ -492,6 +506,7 @@ export const withApplicationCommands = (editor: Editor) => {
         lastSelection = editor.selection;
         lastCommand = active;
         lastCommands = commands.commands;
+        lastOnlyText = commands.canOnlyUseText;
       }
     }
     onChange(options);

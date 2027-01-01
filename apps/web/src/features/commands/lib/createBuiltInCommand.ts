@@ -1,4 +1,4 @@
-import { BUILT_IN_COMMANDS, type BuiltInName, type BuiltInOption } from '@discord/core';
+import { BUILT_IN_COMMANDS, isTextCommand, type BuiltInName, type BuiltInOption } from '@discord/core';
 import { intl } from '@discord/i18n';
 import {
   ApplicationCommandInputType,
@@ -32,6 +32,14 @@ const createOption = (name: BuiltInName, option: BuiltInOption, messageLimit: nu
 /** What they find is picked from a list, they're never sent themselves. */
 const FINDERS: ReadonlySet<BuiltInName> = new Set(['gif', 'sticker']);
 
+const getInputType = (name: BuiltInName) => {
+  if (FINDERS.has(name)) {
+    return ApplicationCommandInputType.BUILT_IN_INTEGRATION;
+  }
+
+  return isTextCommand(name) ? ApplicationCommandInputType.BUILT_IN_TEXT : ApplicationCommandInputType.BUILT_IN;
+};
+
 /** One of Discord's own commands, the way the input wants it. In the language of the moment. */
 export const createBuiltInCommand = (name: BuiltInName, messageLimit: number): ApplicationCommand => {
   const { id, options } = BUILT_IN_COMMANDS[name];
@@ -45,9 +53,7 @@ export const createBuiltInCommand = (name: BuiltInName, messageLimit: number): A
     displayDescription: description,
     applicationId: BuiltInSectionId.BUILT_IN,
     type: ApplicationCommandType.CHAT,
-    inputType: FINDERS.has(name)
-      ? ApplicationCommandInputType.BUILT_IN_INTEGRATION
-      : ApplicationCommandInputType.BUILT_IN,
+    inputType: getInputType(name),
     options: options.map((option) => createOption(name, option, messageLimit)),
   };
 };

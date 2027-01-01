@@ -152,6 +152,8 @@ export interface ChannelTextAreaProps {
   builtInCommands?: ApplicationCommand[];
   /** What the user picks the most comes first. Keep the function. */
   getCommandUseScore?: CommandUseScore;
+  /** Takes away a picked command of an app, for a reply. */
+  canOnlyUseTextCommands?: boolean;
   /** Commands are still loading: the picker shows placeholder rows. */
   applicationCommandsLoading?: boolean;
   /**
@@ -254,6 +256,7 @@ export const ChannelTextArea = ({
   applications: applicationsProp,
   builtInCommands,
   getCommandUseScore = neverUsed,
+  canOnlyUseTextCommands = false,
   applicationCommandsLoading = false,
   emojiPickerProps,
   renderGifPicker,
@@ -362,6 +365,7 @@ export const ChannelTextArea = ({
             loading: applicationCommandsLoading,
             getUseScore: getCommandUseScore,
             locale: LOCALE,
+            canOnlyUseText: canOnlyUseTextCommands,
           }
         : null,
     [
@@ -370,6 +374,7 @@ export const ChannelTextArea = ({
       apiCommands,
       applicationCommandsLoading,
       builtInCommands,
+      canOnlyUseTextCommands,
       commandStore,
       commandsEnabled,
       getCommandUseScore,

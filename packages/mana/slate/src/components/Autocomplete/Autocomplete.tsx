@@ -626,7 +626,8 @@ export const Autocomplete = ({
         globals,
         roles,
         usersDenied: !permissions.users,
-        hideDescription: permissions.hideDescription,
+        hideDescription:
+          permissions.hideDescription && activeCommand?.inputType !== ApplicationCommandInputType.BUILT_IN_TEXT,
       };
     };
 

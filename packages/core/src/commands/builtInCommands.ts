@@ -73,6 +73,9 @@ const TEXTS: Partial<Record<BuiltInName, (text: string) => OutgoingMessage>> = {
   spoiler: (text) => ({ content: `||${text}||`.trim() }),
 };
 
+/** Whether it only changes the text. Only these work in a reply. */
+export const isTextCommand = (name: BuiltInName) => name in TEXTS;
+
 /** The message of a command that sends one in the same channel. */
 export const getBuiltInMessage = (name: BuiltInName, { message = '' }: BuiltInValues) => TEXTS[name]?.(String(message));
 

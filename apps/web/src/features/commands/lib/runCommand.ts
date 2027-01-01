@@ -10,7 +10,7 @@ export const runCommand = (channel: Channel, submitted: SubmitCommand): Outgoing
   const { command, options, attachments } = submitted;
   const { id, inputType } = command;
 
-  if (inputType === ApplicationCommandInputType.BUILT_IN) {
+  if (inputType !== ApplicationCommandInputType.BOT) {
     const values: BuiltInValues = Object.fromEntries(options.map(({ name, value }) => [name, value]));
 
     client.settings.recordUse('command', id);

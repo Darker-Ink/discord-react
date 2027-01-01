@@ -293,6 +293,11 @@ export const ChannelEditor = ({
     if (knownCommands?.length) editor.onChange();
   }, [editor, knownCommands]);
 
+  const canOnlyUseText = context.applicationCommands?.canOnlyUseText;
+  useEffect(() => {
+    if (canOnlyUseText) editor.onChange();
+  }, [canOnlyUseText, editor]);
+
   useEffect(() => {
     if (editor.previewMarkdown !== previewMarkdown) {
       editor.previewMarkdown = previewMarkdown;
