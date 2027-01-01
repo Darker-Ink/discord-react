@@ -5,19 +5,25 @@ import { isStartingMinimized } from '@desktop/system';
 import { canHideInTray } from '@desktop/tray';
 import { getNativePreferences } from '@desktop/nativeModules/preferences';
 import { delayClose } from './delayClose';
+import { navigateByHand } from './navigateByHand';
 import { servePopouts } from './popouts';
+import { recoverPage } from './recoverPage';
+import { getSavedWindow, MIN_HEIGHT, MIN_WIDTH } from './savedBounds';
 import { WEB_PREFERENCES, WINDOW_OPTIONS } from './windowOptions';
 
 /** The app's own, and not one that it popped out. */
 let mainWindow: BrowserWindow | null = null;
 
 export const createWindow = () => {
+  const saved = getSavedWindow();
+
   const window = new BrowserWindow({
     width: 1280,
-    height: 800,
-    minWidth: 800,
-    minHeight: 500,
+    height: 720,
+    minWidth: MIN_WIDTH,
+    minHeight: MIN_HEIGHT,
     show: false,
+    ...saved?.bounds,
     ...WINDOW_OPTIONS,
     trafficLightPosition: { x: 9, y: 9 },
     webPreferences: {
@@ -31,6 +37,10 @@ export const createWindow = () => {
 
   window.once('ready-to-show', () => {
     if (!isStartingMinimized()) {
+      if (saved?.isMaximized) {
+        window.maximize();
+      }
+
       window.show();
     } else if (!canHideInTray()) {
       window.minimize();
@@ -38,6 +48,8 @@ export const createWindow = () => {
   });
 
   delayClose(window);
+  recoverPage(window);
+  navigateByHand(window);
 
   servePopouts(window);
 

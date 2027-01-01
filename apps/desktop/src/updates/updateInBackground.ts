@@ -6,6 +6,7 @@ import { UPDATE_CHANNELS } from './channels';
 import { findUpdate } from './findUpdate';
 import { getState, serveInstalledPage, activate } from './installed';
 import { getUpdatePackages } from './packages';
+import { removeOldVersions } from './removeOldVersions';
 import { restartInto } from './restart';
 import type { Version } from './versions';
 
@@ -44,6 +45,19 @@ export const checkForUpdate = async (window: BrowserWindow) => {
   } finally {
     isChecking = false;
   }
+};
+
+/** Frees what older versions take up, unless there's an update meanwhile. Then the next start does it. */
+export const cleanUp = async () => {
+  if (isChecking || next) {
+    return;
+  }
+
+  isChecking = true;
+
+  await removeOldVersions().catch((error: unknown) => console.error("Can't clean up", error));
+
+  isChecking = false;
 };
 
 /** Opens the new version. Most of the time only the page is new. */

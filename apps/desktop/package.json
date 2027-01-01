@@ -10,7 +10,7 @@
     "build": "vite build",
     "start": "node scripts/start.mjs",
     "pin:modules": "node scripts/pinModules.mjs",
-    "package": "electron-builder --config electron-builder.config.ts",
+    "package": "node scripts/release.mjs --bundled",
     "release": "node scripts/release.mjs"
   },
   "devDependencies": {
@@ -20,6 +20,7 @@
     "@types/node": "catalog:",
     "electron": "45.8.3",
     "electron-builder": "^26.18.0",
+    "electron-winstaller": "^5.4.0",
     "vite": "catalog:"
   }
 }

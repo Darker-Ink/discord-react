@@ -1,6 +1,7 @@
 import { app, type BrowserWindow } from 'electron';
 import { canHideInTray, explainTray } from '@desktop/tray';
 import { WINDOW_CHANNELS } from './channels';
+import { saveWindow } from './savedBounds';
 
 /** The page may hang, or be offline. */
 const LONGEST_DELAY = 2000;
@@ -25,11 +26,24 @@ export const delayClose = (window: BrowserWindow) => {
   };
 
   window.on('close', (event) => {
+    saveWindow(window);
+
     if (window.webContents.isCrashed()) {
       return;
     }
 
     event.preventDefault();
+
+    // A closed window doesn't end an app there, and it's back at once.
+    if (!isQuitting && process.platform === 'darwin') {
+      if (window.isFullScreen()) {
+        window.setFullScreen(false);
+      } else {
+        app.hide();
+      }
+
+      return;
+    }
 
     if (!isQuitting && canHideInTray()) {
       window.hide();

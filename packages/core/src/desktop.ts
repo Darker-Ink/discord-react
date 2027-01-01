@@ -51,6 +51,9 @@ export interface DesktopPower {
   /** How long nobody used the computer, in milliseconds. */
   getIdleTime: () => Promise<number>;
 
+  /** Or lets it turn off by itself again. */
+  keepScreenOn: (isOn: boolean) => void;
+
   /** The computer goes to sleep or is locked, or is back. */
   onChange: (listener: (state: PowerState) => void) => void;
 }

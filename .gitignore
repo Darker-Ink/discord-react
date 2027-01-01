@@ -9,3 +9,4 @@ packages/intl/src/generated/
 *.log
 .env*
 !.env.example
+apps/desktop/pictures/

@@ -16,11 +16,9 @@ export interface Update {
   version: Version;
 }
 
-/** When something of it is missing, the same release may come again. */
+/** When something of it is missing, the same release may come again, and even one that failed is better than none. */
 const getInstalledRelease = ({ current, failedRelease }: UpdateState) => {
-  const release = current && hasWebPart(current.release) ? current.release : 0;
-
-  return Math.max(release, failedRelease);
+  return current && hasWebPart(current.release) ? Math.max(current.release, failedRelease) : 0;
 };
 
 /** The app around the web part is never replaced with an older one. */

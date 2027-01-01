@@ -1,5 +1,6 @@
-import { app, BrowserWindow } from 'electron';
-import { APP_ID } from './identity';
+import { app } from 'electron';
+import { APP_ID, WINDOWS_ID } from './identity';
+import { answerInstaller } from './installer';
 import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
 import { presentAsDiscord } from './network';
@@ -27,7 +28,7 @@ const start = async () => {
   applySystemSettings();
 
   // Windows shows notifications and groups windows under this id.
-  app.setAppUserModelId(APP_ID);
+  app.setAppUserModelId(app.isPackaged ? WINDOWS_ID : APP_ID);
 
   watchQuit();
   app.on('second-instance', focusWindow);
@@ -76,16 +77,12 @@ const start = async () => {
   serveUpdates(window);
   window.once('ready-to-show', splash.close);
 
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
-    }
-  });
+  app.on('activate', focusWindow);
 };
 
 moveOldData();
 
-if (openRightVersion() || !app.requestSingleInstanceLock()) {
+if (answerInstaller() || openRightVersion() || !app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   void start();

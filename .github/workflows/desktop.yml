@@ -62,49 +62,53 @@ jobs:
       - name: Start it
         if: runner.os != 'Linux'
         working-directory: apps/desktop
-        run: node scripts/tryOut.mjs picture.png
+        run: node scripts/tryOut.mjs pictures/start.png
 
       - name: Start it
         if: runner.os == 'Linux'
         working-directory: apps/desktop
-        run: xvfb-run -a node scripts/tryOut.mjs picture.png --no-sandbox
-
-      - name: Keep the picture
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: picture-${{ matrix.os }}
-          path: apps/desktop/picture.png
-          retention-days: 7
-          if-no-files-found: ignore
-
-      - name: Show the picture of the screen
-        if: always() && runner.os != 'Linux'
-        shell: bash
-        working-directory: apps/desktop
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SYSTEM: ${{ runner.os }}
-        run: |
-          base64 < screen.jpg | tr -d '\r\n' > screen.txt
-          wc -c screen.txt
-
-          gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent \
-            -f name="Screen on $SYSTEM" -f head_sha="$GITHUB_SHA" -f status=completed -f conclusion=neutral \
-            -f 'output[title]=The app on the screen' -f 'output[summary]=A JPEG as Base64.' -F 'output[text]=@screen.txt'
+        run: xvfb-run -a node scripts/tryOut.mjs pictures/start.png --no-sandbox
 
       - name: Make the installer
-        run: pnpm --filter @discord/desktop package
+        run: pnpm package:desktop
         env:
           # There's no certificate to sign it with.
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
-      - name: Keep the installer
+      - name: Try the installer
+        if: runner.os != 'Linux'
+        working-directory: apps/desktop
+        run: node scripts/tryInstaller.mjs
+
+      - name: Try the installer
+        if: runner.os == 'Linux'
+        working-directory: apps/desktop
+        run: xvfb-run -a node scripts/tryInstaller.mjs
+
+      - name: Show the pictures of the screen
+        if: always() && runner.os != 'Linux'
+        shell: bash
+        working-directory: apps/desktop/pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYSTEM: ${{ runner.os }}
+        run: |
+          for picture in *.jpg; do
+            base64 < "$picture" | tr -d '\r\n' > picture.txt
+            wc -c picture.txt
+
+            gh api "repos/$GITHUB_REPOSITORY/check-runs" --silent \
+              -f name="$SYSTEM: ${picture%.jpg}" -f head_sha="$GITHUB_SHA" -f status=completed -f conclusion=neutral \
+              -f 'output[title]=The screen' -f 'output[summary]=A JPEG as Base64.' -F 'output[text]=@picture.txt' ||
+              echo "$picture can't be shown"
+          done
+
+      - name: Keep the pictures and the installer
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: installer-${{ matrix.os }}
           path: |
-            apps/desktop/release/*.exe
-            apps/desktop/release/*.dmg
-            apps/desktop/release/*.AppImage
+            apps/desktop/pictures
+            apps/desktop/release/*/Inkcord-*
           retention-days: 7

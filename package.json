@@ -15,7 +15,7 @@
     "build": "pnpm --filter @discord/web build",
     "build:site": "pnpm --filter @discord/web build:site",
     "build:desktop": "pnpm build && pnpm --filter @discord/desktop build",
-    "package:desktop": "pnpm build:desktop && pnpm --filter @discord/desktop package",
+    "package:desktop": "pnpm --filter @discord/desktop package",
     "messages": "node --experimental-strip-types --disable-warning=ExperimentalWarning packages/intl/build/cli.ts",
     "prepare": "pnpm --silent messages types",
     "check:styles": "node --experimental-strip-types --disable-warning=ExperimentalWarning apps/web/build/checkStyles.ts",

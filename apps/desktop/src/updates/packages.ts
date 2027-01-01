@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { brotliDecompress } from 'node:zlib';
 import { BUILD } from './build';
-import { getDownloadsFolder, getFilesFolder, getHostFolder, hasHost } from './folders';
+import { getDownloadsFolder, getFilesFolder, getHostFolder, getUnfinishedHostFolder, hasHost } from './folders';
 import type { Version } from './versions';
 import { getMissingFiles, getStoredFile, saveWebList } from './webPart';
 
@@ -77,7 +77,7 @@ const createHostPackage = ({ host }: Manifest): Package => {
   const download = join(getDownloadsFolder(), host.sha256);
   const archive = `${download}.tar`;
   const folder = getHostFolder(host.version);
-  const unfinished = `${folder}.part`;
+  const unfinished = getUnfinishedHostFolder(host.version);
 
   return {
     size: host.download.size,

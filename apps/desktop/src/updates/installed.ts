@@ -64,13 +64,16 @@ export const openRightVersion = () => {
   }
 
   const isBack = getState().starts >= MOST_STARTS && goBack();
-  const { current, isProven, starts } = getState();
+  const { current, isProven, starts, failedHost } = getState();
   const isOther = current && current.host !== BUILD.version && hasHost(current.host);
 
   // A Mac's app is always the right one, as it's replaced where it is.
   const isNewerElsewhere = isOther && process.platform !== 'darwin' && isNewer(current.host, BUILD.version);
 
-  if (isOther && (isBack || isNewerElsewhere)) {
+  // Windows opens the newest one that's there.
+  const isFailed = BUILD.version === failedHost;
+
+  if (isOther && (isBack || isNewerElsewhere || isFailed)) {
     restartInto(current.host, isProven);
 
     return true;

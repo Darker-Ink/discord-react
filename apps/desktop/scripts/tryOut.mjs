@@ -4,7 +4,7 @@
  */
 import electron from 'electron';
 import { spawn } from 'node:child_process';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -115,8 +115,9 @@ try {
   if (picture) {
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
 
+    await mkdir(dirname(picture), { recursive: true });
     await writeFile(picture, Buffer.from(data, 'base64'));
-    takePicture(join(root, 'screen.jpg'));
+    takePicture(picture.replace(/png$/, 'jpg'));
   }
 
   if (!result.value) {

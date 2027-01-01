@@ -33,6 +33,11 @@ const findInTime = async () => {
 /** Returns whether the app has to close, because another version opens. */
 const installUpdate = async (splash: Splash) => {
   const update = await findInTime();
+
+  if (!update && !canStart()) {
+    throw new Error('Nothing is released for this computer yet');
+  }
+
   const packages = update ? await getUpdatePackages(update.manifest, update.version) : [];
   const isOtherHost = update !== null && update.version.host !== BUILD!.version;
 

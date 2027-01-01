@@ -3,6 +3,9 @@ import { accessSync, constants, existsSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { BUILD } from './build';
 
+/** The variable for the versions that another one started. */
+export const INSTALLED_PROGRAM = 'INKCORD_INSTALLED_PROGRAM';
+
 const getFolder = () => join(app.getPath('userData'), 'updates');
 
 export const getStateFile = () => join(getFolder(), 'state.json');
@@ -25,6 +28,18 @@ const getHostName = (version: string) => `app-${version}`;
 export const PROGRAM =
   process.platform === 'darwin' ? join(process.execPath, '..', '..', '..') : dirname(process.execPath);
 
+/**
+ * Where the app can always be opened, whichever version is the newest. The installer for Windows puts a small program
+ * there that starts it. On Linux it's what the user installed, which opens the newer ones.
+ */
+export const getInstalledProgram = () => {
+  if (process.platform === 'win32' && basename(PROGRAM).startsWith('app-')) {
+    return join(dirname(PROGRAM), basename(process.execPath));
+  }
+
+  return process.env[INSTALLED_PROGRAM] ?? process.execPath;
+};
+
 /** Windows has all versions next to each other. Elsewhere the app may not write to where it's installed. */
 export const getHostsFolder = () => {
   return BUILD && basename(PROGRAM) === getHostName(BUILD.version) ? dirname(PROGRAM) : join(getFolder(), 'hosts');
@@ -38,6 +53,9 @@ export const getHostProgram = (version: string) => {
 
   return process.platform === 'darwin' ? join(folder, basename(PROGRAM)) : join(folder, basename(process.execPath));
 };
+
+/** While it's unpacked. The program of the installer for Windows starts what begins with `app-`. */
+export const getUnfinishedHostFolder = (version: string) => join(getHostsFolder(), `new-${version}`);
 
 export const hasHost = (version: string) => existsSync(getHostProgram(version));
 

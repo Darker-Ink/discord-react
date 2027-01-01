@@ -1,0 +1,63 @@
+# Makes a new version of the desktop app on every system and puts it online, for new users and for apps that are installed.
+#
+# "Run workflow" in the Actions tab starts it. A release's number is the number of its run here, so don't rename this file.
+name: Release desktop
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+          # The version comes from how often the app was changed.
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Get Electron
+        run: node apps/desktop/node_modules/electron/install.js
+
+      - name: Build
+        id: build
+        shell: bash
+        run: |
+          pnpm --filter @discord/desktop release
+          echo "system=$(node -p '`${process.platform}-${process.arch}`')" >> "$GITHUB_OUTPUT"
+        env:
+          # There's no certificate to sign it with.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Pass it on
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.build.outputs.system }}
+          path: apps/desktop/release/${{ steps.build.outputs.system }}
+          retention-days: 1
+
+  release:
+    needs: build
+    uses: ./.github/workflows/release.yml
+    secrets: inherit

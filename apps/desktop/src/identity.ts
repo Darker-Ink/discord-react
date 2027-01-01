@@ -3,3 +3,6 @@ export const APP_HOST = 'client.discord-mana.dev';
 
 /** `dev.discord-mana.client` */
 export const APP_ID = APP_HOST.split('.').reverse().join('.');
+
+/** What the installer for Windows writes into the app's shortcuts. Notifications need the same one. */
+export const WINDOWS_ID = 'com.squirrel.Inkcord.Inkcord';

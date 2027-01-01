@@ -4,9 +4,8 @@ import { getMainWindow } from '@desktop/window';
 import { BUILD } from './build';
 import { UPDATE_CHANNELS } from './channels';
 import { getState, goBack, markProven, serveInstalledPage } from './installed';
-import { removeOldVersions } from './removeOldVersions';
 import { restartInto } from './restart';
-import { checkForUpdate, installUpdate } from './updateInBackground';
+import { checkForUpdate, cleanUp, installUpdate } from './updateInBackground';
 
 export { BUILD } from './build';
 export { openRightVersion, serveInstalledPage } from './installed';
@@ -81,5 +80,5 @@ export const serveUpdates = (window: BrowserWindow) => {
 
   watchPage(window);
   setInterval(check, CHECK_INTERVAL);
-  setTimeout(() => void removeOldVersions(), CLEANUP_DELAY);
+  setTimeout(() => void cleanUp(), CLEANUP_DELAY);
 };

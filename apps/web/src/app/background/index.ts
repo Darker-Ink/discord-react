@@ -7,6 +7,7 @@ import { startStageMusic } from '@/features/stages';
 import { startUpdates } from '@/features/updates';
 import { startSuggestingDevices, startWatchingDeniedDevices, startWatchingFullStreams } from '@/features/voice';
 import { client } from '@/shared/lib/client';
+import { startKeepingScreenOn } from './keepScreenOn';
 import { startTray } from '@/app/tray/startTray';
 import { startKeepingOnTop } from './keepOnTop';
 import { startMutingNewServers } from './muteNewServers';
@@ -36,6 +37,7 @@ export const startBackground = () => {
   startWatchingStreaming();
   startPopoutWindows();
   startKeepingOnTop();
+  startKeepingScreenOn();
   startMutingNewServers();
   startWatchingDeniedDevices();
   startWatchingFullStreams();

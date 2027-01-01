@@ -12,7 +12,7 @@ import { moveBack, readState, writeState } from './state';
 const INTERVAL = 500;
 const LONGEST_CLOSE = 30_000;
 
-const { stateFile, closing, program, fallback, replace } = JSON.parse(process.argv[2] ?? '{}') as HelperOptions;
+const { stateFile, closing, program, fallback, folder, replace } = JSON.parse(process.argv[2] ?? '{}') as HelperOptions;
 
 const isRunning = (id: number) => {
   try {
@@ -94,6 +94,10 @@ const takeBack = () => {
   if (replace) {
     move(replace.place, replace.next);
     renameSync(replace.old, replace.place);
+  }
+
+  if (folder) {
+    rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: INTERVAL });
   }
 };
 

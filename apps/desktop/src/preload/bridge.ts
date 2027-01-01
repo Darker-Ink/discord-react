@@ -49,6 +49,7 @@ export const bridge: DesktopBridge = {
 
   power: {
     getIdleTime: () => ipcRenderer.invoke(POWER_CHANNELS.getIdleTime),
+    keepScreenOn: (isOn) => ipcRenderer.send(POWER_CHANNELS.keepScreenOn, isOn),
 
     onChange: (listener) => {
       ipcRenderer.on(POWER_CHANNELS.change, (_event, state: PowerState) => listener(state));

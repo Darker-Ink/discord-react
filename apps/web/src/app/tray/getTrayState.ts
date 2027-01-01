@@ -1,4 +1,4 @@
-import { isSpeaking, type TrayIcon, type TrayState } from '@discord/core';
+import { isSpeaking, ME, type TrayIcon, type TrayState } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { notifications } from '@discord/settings';
 import { client } from '@/shared/lib/client';
@@ -27,7 +27,7 @@ const getCall = (): TrayState['call'] => {
     return null;
   }
 
-  const state = voiceStates.getState().voiceStates[guildId ?? '']?.[userId ?? ''];
+  const state = voiceStates.getState().voiceStates[guildId ?? ME]?.[userId ?? ''];
   const isMutedByOthers = Boolean(state?.suppress || state?.mute);
 
   return {

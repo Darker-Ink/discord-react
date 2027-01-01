@@ -18,9 +18,19 @@ export interface UpdateState {
 
   /** The release that didn't work. It and older ones aren't installed again. */
   failedRelease: number;
+
+  /** The version of the app around the page that didn't work. */
+  failedHost: string | null;
 }
 
-const FIRST: UpdateState = { current: null, previous: null, isProven: true, starts: 0, failedRelease: 0 };
+const FIRST: UpdateState = {
+  current: null,
+  previous: null,
+  isProven: true,
+  starts: 0,
+  failedRelease: 0,
+  failedHost: null,
+};
 
 export const readState = (path: string): UpdateState => {
   try {
@@ -55,4 +65,5 @@ export const moveBack = ({ current, previous }: UpdateState): UpdateState => ({
   isProven: true,
   starts: 0,
   failedRelease: current?.release ?? 0,
+  failedHost: current && current.host !== previous?.host ? current.host : null,
 });

@@ -9,13 +9,13 @@ import { keepWebParts } from './webPart';
 // Electron's own functions for files take an `app.asar` for a folder.
 const { readdir, rm } = promises;
 
-const HOST = /^app-[\d.]+(?:\.part)?$/;
+const HOST = /^(?:app|new)-[\d.]+$/;
 
-/** Once a version has worked, the ones before it only take up space. */
+/** Once a version has worked, the ones before it only take up space. Nothing may be downloading meanwhile. */
 export const removeOldVersions = async () => {
-  const { current } = getState();
+  const { current, isProven } = getState();
 
-  if (!BUILD || !current) {
+  if (!BUILD || !current || !isProven) {
     return;
   }
 
