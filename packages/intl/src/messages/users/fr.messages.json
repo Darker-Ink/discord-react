@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Une carte de profil avec ton avatar, ton nom d'utilisateur et une bulle de réflexion affichant ton statut : {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Exemple montrant une carte de profil avec ton Avatar, ton nom d'utilisateur et une bulle de statut affichant : {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Définir ton statut",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "À quoi tu penses, en ce moment ?",
   "DM_SETTINGS_UPSELL_BODY": "Tu as décliné des demandes de messages de **{guild_name}**. Si tu désactives les messages privés, tu ne recevras pas de MP des gens sur ce serveur, à moins que vous ne soyez amis.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Non, je veux les garder",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Ce changement impactera :",

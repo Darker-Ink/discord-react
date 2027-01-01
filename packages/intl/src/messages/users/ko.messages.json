@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "아바타, 사용자명, 상태를 표시하는 말풍선이 있는 프로필 카드: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "아바타, 사용자명 및 다음이 표시된 상태 말풍선이 포함된 프로필 카드의 예시: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "상태 설정하기",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "무슨 생각 중이세요?",
   "DM_SETTINGS_UPSELL_BODY": "**{guild_name}**에서 보낸 메시지 요청을 여러 번 거절하셨군요. 끄기로 설정하면 이 서버에서 친구가 아닌 사용자가 보낸 다이렉트 메시지를 수신하지 않게 돼요.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "아니요, 그대로 두세요",
   "DM_SETTINGS_UPSELL_SUBTITLE": "이 변화가 적용되는 대상",

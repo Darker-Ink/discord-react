@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Una scheda del profilo con il tuo avatar, il tuo nome utente e un fumetto che mostra il tuo stato: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Esempio di una scheda del profilo con i tuoi avatar e nome utente, insieme a una nuvoletta che mostra lo stato: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Imposta il tuo stato",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "A cosa stai pensando?",
   "DM_SETTINGS_UPSELL_BODY": "Hai rifiutato un paio di richieste di messaggio provenienti da **{guild_name}**. Se li disattivi, non riceverai MD dalle persone in questo server a meno che non siano tuoi amici.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "No, tieni attivi",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Questa modifica influisce su",

@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Um cartão de perfil com seu avatar, nome de usuário e um balão de fala exibindo seu status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Exemplo mostrando um cartão de perfil com seu avatar, nome de usuário e uma bolha de status exibindo: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Definir seu status",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "No que você está pensando?",
   "DM_SETTINGS_UPSELL_BODY": "Você recusou alguns pedidos de mensagem de **{guild_name}**. Se você desativar isso, não receberá mensagens diretas de pessoas neste servidor, a menos que sejam suas amigas.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Não, mantenham-nos ligados",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Esta alteração afeta",

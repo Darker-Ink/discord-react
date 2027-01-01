@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "个人资料卡片，展示您的头像、用户名与状态气泡：{emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "显示带有您的头像、用户名和状态气泡的个人资料卡片示例：{placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "设置您的状态",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "您在想什么？",
   "DM_SETTINGS_UPSELL_BODY": "您已拒收来自 **{guild_name}** 的数条消息请求。如果您关闭私信功能，除了您的好友，该服务器的任何用户都无法向您发送私信。",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "不，保持开启",
   "DM_SETTINGS_UPSELL_SUBTITLE": "这项变更会影响",

@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Ett profilkort med din avatar, användarnamn och en tankebubbla som visar din status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Exempel som visar ett profilkort med din avatar, ditt användarnamn och en statusbubbla som visar: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Ange din status",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Vad tänker du på?",
   "DM_SETTINGS_UPSELL_BODY": "Du avvisade några meddelandeförfrågningar från **{guild_name}**. Om du stänger av dessa, kommer du inte att få direktmeddelanden från någon på den här servern om ni inte är vänner.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nej, låt dem vara på",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Ändringen påverkar",

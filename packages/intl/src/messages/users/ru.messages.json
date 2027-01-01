@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Карточка профиля с вашим аватаром, именем пользователя и облачком с мыслями, в котором отображается статус: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Пример карточки профиля с аватаром, именем пользователя и статусом «{placeholder}»",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Настроить статус",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "О чём думаете?",
   "DM_SETTINGS_UPSELL_BODY": "Вы отклонили несколько запросов на общение с сервера **{guild_name}**. Вы можете отключить получение личных сообщений от участников этого сервера, не являющихся вашими друзьями.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Нет, не отключать",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Это изменение затронет",

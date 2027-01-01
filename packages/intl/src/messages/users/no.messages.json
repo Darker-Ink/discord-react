@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Et profilkort med avatar, brukernavn og en tankeboble som viser statusen din: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Eksempel som viser et profilkort med avataren din, brukernavnet ditt og en statusboble med: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Angi status",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Hva tenker du på?",
   "DM_SETTINGS_UPSELL_BODY": "Du har avslått noen meldingsforespørsler fra **{guild_name}**. Hvis du slår av disse, kommer du ikke til å motta DM-er fra noen i denne serveren med mindre dere er venner.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nei, ha dem på",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Denne endringen påvirker",

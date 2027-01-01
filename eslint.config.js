@@ -6,18 +6,8 @@ import tseslint from 'typescript-eslint';
 import { noHardcodedText } from './eslint/noHardcodedText.js';
 import { spacing } from './eslint/spacing.js';
 
-/** What still has its text in the code. It's being moved over, and this goes away. */
-const UNTRANSLATED = [
-  'features/account/**',
-  'features/channels/**',
-  'features/dms/**',
-  'features/invites/**',
-  'features/message-modals/**',
-  'features/users/**',
-];
-
 /** Made up data, and the page that shows it. */
-const SAMPLES = ['**/samples.{ts,tsx}', '**/sample*.ts', 'features/modal-gallery/**'];
+const SAMPLES = ['**/samples.{ts,tsx}', '**/sample*.ts', '**/*Samples.ts', 'features/modal-gallery/**'];
 
 const CLIMBING_IMPORTS = {
   group: ['../*'],
@@ -84,7 +74,7 @@ export default tseslint.config(
 
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],
-    ignores: [...UNTRANSLATED, ...SAMPLES].map((folder) => `apps/web/src/${folder}`),
+    ignores: SAMPLES.map((folder) => `apps/web/src/${folder}`),
     plugins: { text: { rules: { 'no-hardcoded-text': noHardcodedText } } },
     rules: { 'text/no-hardcoded-text': 'error' },
   },

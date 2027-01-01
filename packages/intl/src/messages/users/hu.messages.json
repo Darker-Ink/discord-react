@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Profilkártya a profilképeddel, felhasználóneveddel és egy gondolatbuborékkal, amely megjeleníti az állapotodat: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Példa, amelyen megjelenik egy profilkártya a profilképeddel, a felhasználóneveddel és egy állapotbuborékkal, amelyben a következő jelenik meg: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Saját állapot beállítása",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Mi jár a fejedben?",
   "DM_SETTINGS_UPSELL_BODY": "Elutasítottál néhány **{guild_name}** szervertől érkező üzenetkérelmet. Ha kikapcsolod ezeket, csak akkor kapsz közvetlen üzeneteket a szerver tagjaitól, ha a barátaid közé tartoznak.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nem, maradjon bekapcsolva",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Ez a módosítás a következőt érinti:",

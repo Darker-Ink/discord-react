@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Profiilikortti, jossa on avatarisi ja käyttäjänimesi sekä tilasi näyttävä ajatuskupla: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Esimerkki profiilikorttista. Siinä näkyy avatarisi, käyttäjänimesi ja tilakupla, jossa näkyy seuraava: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Aseta oma tilasi",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Mitä sinulla on mielessä?",
   "DM_SETTINGS_UPSELL_BODY": "Olet hylännyt viestipyyntöjä, joiden alkuperä on **{guild_name}**. Jos poistat tältä palvelimelta peräisin olevat yksityisviestit käytöstä, et saa enää yksityisviestejä tällä palvelimelta olevilta henkilöiltä elleivät he ole jo kavereitasi.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Ei, pidetään ne käytössä",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Tämän muutoksen vaikutukset",

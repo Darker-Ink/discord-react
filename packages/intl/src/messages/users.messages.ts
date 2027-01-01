@@ -37,7 +37,6 @@ export default defineMessages({
   CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL:
     'Example showing a profile card with your avatar, username, and a status bubble displaying: {placeholder}',
   CUSTOM_STATUS_SET_YOUR_STATUS: 'Set your status',
-  CUSTOM_STATUS_WHATS_ON_YOUR_MIND: "What's on your mind?",
   DM_SETTINGS_UPSELL_BODY:
     "You've turned down a couple message requests from **{guild_name}**. If you turn these off, you won't receive DMs from people in this server unless you're friends.",
   DM_SETTINGS_UPSELL_NO_BUTTON: 'No, keep them on',

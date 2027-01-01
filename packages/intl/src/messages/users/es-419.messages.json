@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Una tarjeta de perfil con tu avatar, nombre de usuario y una burbuja de pensamiento que muestra tu estado: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Ejemplo que muestra una tarjeta de perfil con tu avatar, nombre de usuario y una burbuja de estado que muestra: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Establecer tu estado",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "¿En qué estás pensando?",
   "DM_SETTINGS_UPSELL_BODY": "Has rechazado algunas solicitudes de mensajes de **{guild_name}**. Si las desactivas, no recibirás mensajes directos de personas en este servidor a menos que sean tus amigos.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "No, quiero que sigan activados",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Este cambio afecta a",

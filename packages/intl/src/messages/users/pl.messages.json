@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Karta profilu z Twoim awatarem, nazwą użytkownika i dymkiem myśli wyświetlającym Twój status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Przykład pokazujący kartę profilu z Twoim awatarem, nazwą użytkownika i bąbelkiem statusu wyświetlającym: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Ustaw status",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Co Ci chodzi po głowie?",
   "DM_SETTINGS_UPSELL_BODY": "Odrzuciłeś(-aś) kilka żądań dotyczących wiadomości z serwera **{guild_name}**. Jeśli wyłączysz prywatne wiadomości, nie będziesz otrzymywać PW od ludzi na tym serwerze, chyba że należą do Twoich znajomych.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nie, zostaw włączone",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Ta zmiana dotyczy:",

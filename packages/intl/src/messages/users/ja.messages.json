@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "アバター、ユーザー名、ステータス表示用吹き出しのあるプロフィールカード：{emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "アバター、ユーザー名、ステータスバブルを含むプロフィールカードの表示例：{placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "ステータスを設定",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "今考えてることは？",
   "DM_SETTINGS_UPSELL_BODY": "**{guild_name}**からのメッセージ・リクエストを2回却下しました。これらをオフにすると、フレンドでない限りこのサーバーのメンバーからのダイレクトメッセージを受け取らなくなります。",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "いいえ、そのままにします",
   "DM_SETTINGS_UPSELL_SUBTITLE": "この変更は以下のサーバーに影響します：",

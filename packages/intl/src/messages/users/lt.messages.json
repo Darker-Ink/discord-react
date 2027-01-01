@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Profilio kortelė su tavo pseudoportretu, naudotojo vardu ir minties debesėliu, rodančiu tavo būseną: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Pavyzdyje rodoma profilio kortelė su tavo pseudoportretu, naudotojo vardu ir būsenos debesėliu, kuriame matoma: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Nustatyk savo būseną",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Apie ką galvoji?",
   "DM_SETTINGS_UPSELL_BODY": "Atmetei kelias žinučių užklausas iš **{guild_name}**. Jei jas išjungsi, negausi AŽ iš tų žmonių šiame serveryje, kurie nėra tavo draugai.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Ne, neišjungti",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Šis pokytis paveiks",

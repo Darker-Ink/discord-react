@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Một thẻ hồ sơ có ảnh đại diện, tên người dùng và bong bóng suy nghĩ hiển thị trạng thái của bạn: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Ví dụ hiển thị thẻ hồ sơ với ảnh đại diện, tên đăng nhập của bạn và bong bóng trạng thái hiển thị: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Thiết lập trạng thái của bạn",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Bạn đang nghĩ gì?",
   "DM_SETTINGS_UPSELL_BODY": "Bạn đã từ chối một vài yêu cầu tin nhắn từ **{guild_name}**. Nếu tắt, bạn sẽ không nhận được DM từ người trong máy chủ này trừ khi họ là bạn bè của bạn.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Không, tiếp tục bật",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Thay đổi này ảnh hưởng tới",

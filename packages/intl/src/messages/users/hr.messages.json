@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Kartica profila s tvojim avatarom, korisničkim imenom i oblačićem za misli koji prikazuje tvoj status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Primjer koji prikazuje karticu profila s tvojim avatarom, korisničkim imenom i oblačićem statusa koji prikazuje: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Postavi svoj status",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Što ti se mota po glavi?",
   "DM_SETTINGS_UPSELL_BODY": "Odbio/la si nekoliko zahtjeva za porukom sa servera **{guild_name}**. Ako ih isključiš, nećeš primati direktne poruke od osoba na ovom serveru osim ako ste prijatelji.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Ne, ostavi ih uključene",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Ova promjena zahvaća",

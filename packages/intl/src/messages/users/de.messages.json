@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Eine Profilkarte mit deinem Avatar, Benutzernamen und einer Gedankenblase, die deinen Status anzeigt: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Beispiel einer Profilkarte mit deinem Avatar, deinem Benutzernamen und einer Status-Blase, die Folgendes anzeigt: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Status festlegen",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Was geht dir durch den Kopf?",
   "DM_SETTINGS_UPSELL_BODY": "Du hast einige Nachrichtenanfragen von **{guild_name}** abgelehnt. Wenn du diese Funktion ausschaltest, erhältst du keine Direktnachrichten von Personen auf diesem Server, es sei denn, ihr seid befreundet.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nein, anlassen",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Diese Änderung beeinflusst",

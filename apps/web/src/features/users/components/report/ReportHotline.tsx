@@ -31,6 +31,7 @@ export const ReportHotline = ({ element: { data } }: { element: HotlineElement }
 
       <div className={clsx(styles.number, { [styles.copied]: isCopied })}>
         <Text variant="body-md/normal">{data.sms}</Text>
+
         <Button
           size="sm"
           variant="secondary"

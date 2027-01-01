@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Profil kartı avatarın, kullanıcı adın ve durumunu gösteren bir düşünce balonu içerir: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Avatar'ın, kullanıcı adın ve durum balonunun yer aldığı örnek bir Profil kartı gösterilir: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Durumunu ayarla",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Aklında ne var?",
   "DM_SETTINGS_UPSELL_BODY": "**{guild_name}** tarafından gönderilen birkaç mesaj isteğini reddettin. İstekleri kapatırsan bu sunucudaki arkadaşın olmayan kişilerin gönderdiği DM'ler sana iletilmez.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Hayır, açık kalsın",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Bu değişikliğin etkileyeceği sunucular",

@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Profilová karta s tvým avatarem, uživatelským jménem a myšlenkovou bublinou, ve které se zobrazuje tvůj status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Příklad znázorňující kartu profilu s tvým avatarem, uživatelským jménem a stavovou bublinou zobrazující: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Nastav svůj stav",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Co se ti honí hlavou?",
   "DM_SETTINGS_UPSELL_BODY": "Všimli jsme si, že několik žádostí o zprávu ze serveru **{guild_name}** bylo odmítnuto. Pokud žádosti o zprávy vypneš, budeš z tohoto serveru dostávat PZ pouze od lidí, se kterými jste přáteli.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Ne, nechat zapnuté",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Tato změna ovlivní",

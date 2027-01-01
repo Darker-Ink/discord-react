@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Een profielkaart met je avatar, gebruikersnaam en een gedachtenwolk die je status weergeeft: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Voorbeeld van een profielkaart met je avatar, gebruikersnaam en een statusbubbel met daarin: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Je status instellen",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Waar denk je aan?",
   "DM_SETTINGS_UPSELL_BODY": "Je hebt een aantal berichtverzoeken van **{guild_name}** afgewezen. Als je dit uitschakelt, ontvang je geen privéberichten van mensen in deze server, tenzij het vrienden zijn.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nee, laat maar aanstaan",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Deze wijziging heeft invloed op",

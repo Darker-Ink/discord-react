@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "การ์ดโปรไฟล์ที่มีสัญลักษณ์ประจำตัว ชื่อผู้ใช้ และกล่องข้อความแสดงสถานะของคุณ: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "ตัวอย่างที่แสดงการ์ดโปรไฟล์พร้อมสัญลักษณ์ประจำตัว ชื่อผู้ใช้ และฟองสถานะที่แสดง: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "ตั้งสถานะของคุณ",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "คุณคิดอะไรอยู่",
   "DM_SETTINGS_UPSELL_BODY": "คุณได้ปฏิเสธคำขอทางข้อความบางรายการจาก **{guild_name}** หากคุณปิดใช้งานคำขอเหล่านี้ คุณจะไม่ได้รับข้อความส่วนตัวจากคนที่อยู่ในเซิร์ฟเวอร์นี้ ยกเว้นว่าเป็นเพื่อนกันแล้ว",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "ไม่ เปิดใช้งาน",
   "DM_SETTINGS_UPSELL_SUBTITLE": "การเปลี่ยนแปลงนี้ส่งผลต่อ",

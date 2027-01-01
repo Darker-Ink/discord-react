@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "顯示頭像、使用者名稱以及狀態思想泡泡的個人資料卡片：{emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "顯示個人資料卡範例，內含頭像、使用者名稱及狀態框：{placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "設定您的狀態",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "想說點什麼嗎？",
   "DM_SETTINGS_UPSELL_BODY": "您已經拒絕了來自「**{guild_name}**」的數個訊息請求。如果您關閉接收功能，除非對方是您的好友，否則不會再收到來自此伺服器成員的私訊。",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "不用，維持現狀就好",
   "DM_SETTINGS_UPSELL_SUBTITLE": "這項變更會影響",

@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Картка профілю з вашим аватаром, іменем користувача та бульбашкою думки зі статусом: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Приклад картки профілю з вашим аватаром, ім'ям користувача та бульбашкою статусу: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Налаштувати статус",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Про що думаєте?",
   "DM_SETTINGS_UPSELL_BODY": "Ви відхилили декілька запитів на спілкування з сервера **{guild_name}**. Ви можете вимкнути отримання приватних повідомлень від всіх учасників цього сервера, які не є вашими друзями.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Ні, залишити",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Ця зміна вплине на",

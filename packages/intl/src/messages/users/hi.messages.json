@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "एक प्रोफ़ाइल कार्ड जिसमें आपका अवतार, यूज़रनेम और आपका स्टेटस दिखाने वाला एक थॉट बबल है: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "एक उदाहरण जिसमें आपका प्रोफ़ाइल कार्ड दिखाया गया है, जिसमें आपका अवतार, यूज़रनेम और एक स्टेटस बबल शामिल है: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "अपना स्टेटस सेट करें",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "क्या सोच रहे हैं?",
   "DM_SETTINGS_UPSELL_BODY": "आपने **{guild_name}** के कुछ मैसेज रिक्वेस्ट को अस्वीकार कर दिया है. अगर आप इन्हें बंद कर देते हैं, तो आपको इस सर्वर के लोग तब तक DM नहीं भेज सकेंगे जब तक कि आप फ़्रेंड्स न हों.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "नहीं, इन्हें चालू रहने दें",
   "DM_SETTINGS_UPSELL_SUBTITLE": "इस बदलाव का असर होता है",

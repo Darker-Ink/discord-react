@@ -30,7 +30,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Профилна карта с аватара ти, потребителското ти име и поле за текст, където е изписан статуса ти: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Пример за карта на профил с твоя аватар, потребителско име и балонче за статус, които се показват: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Задай своя статус",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "За какво си мислиш?",
   "DM_SETTINGS_UPSELL_BODY": "Ти отхвърли няколко заявки за изпращане на съобщение от **{guild_name}**. Ако изключиш тази опция, няма да получаваш директни съобщения от хора в този сървър, освен ако не са ти приятели.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Не, нека останат включени",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Тази промяна влияе на",

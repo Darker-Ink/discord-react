@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Un card de profil care afișează avatarul tău, numele de utilizator și un balon de dialog cu statusul tău: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Exemplu care arată un card de profil cu avatarul tău, numele de utilizator și o bulă de status care afișează: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Setează-ți statusul",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "La ce te gândești?",
   "DM_SETTINGS_UPSELL_BODY": "Ai respins mai multe solicitări de mesaje de la **{guild_name}**. Dacă le dezactivezi, nu vei mai primi mesaje directe de la persoanele de pe acest server, cu excepția prietenilor.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nu, lasă-le active",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Această schimbare are efect asupra",

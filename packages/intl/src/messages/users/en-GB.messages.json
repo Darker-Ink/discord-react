@@ -3,7 +3,6 @@
   "BLOCKING_CONTEXT_SHARED_SPACES_DESCRIPTION": "If you join a voice channel that they’re active in, we’ll let you know",
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "A profile card with your avatar, username and a thought bubble displaying your status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Example showing a profile card with your avatar, username and a status bubble displaying: {placeholder}",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "What’s on your mind?",
   "DM_SETTINGS_UPSELL_BODY": "You’ve turned down a couple message requests from **{guild_name}**. If you turn these off, you won’t receive DMs from people in this server unless you’re friends.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "This may be someone you don’t know. You don’t share any mutual friends or small mutual servers with them.",
   "IAR_UPSELLS_DELETE_MESSAGE_DESCRIPTION": "Stop seeing their message notifications",

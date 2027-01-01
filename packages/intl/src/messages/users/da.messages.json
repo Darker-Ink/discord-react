@@ -29,7 +29,6 @@
   "CUSTOM_STATUS_PREVIEW_A11Y_LABEL": "Et profilkort med din avatar, dit brugernavn og en tankeboble, der viser din status: {emoji} {text}",
   "CUSTOM_STATUS_PREVIEW_EXAMPLE_A11Y_LABEL": "Eksempel der viser et profilkort med din avatar, dit brugernavn og en statusboble, der viser: {placeholder}",
   "CUSTOM_STATUS_SET_YOUR_STATUS": "Sæt din status",
-  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "Hvad har du på hjertet?",
   "DM_SETTINGS_UPSELL_BODY": "Du har afvist et par beskedanmodninger fra **{guild_name}**. Hvis du slår disse fra, vil du ikke modtage flere direkte beskeder fra personer på denne server, medmindre du er venner med dem.",
   "DM_SETTINGS_UPSELL_NO_BUTTON": "Nej, behold dem",
   "DM_SETTINGS_UPSELL_SUBTITLE": "Denne ændring påvirker",
