@@ -1,7 +1,7 @@
 import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { Checkbox, TextInput, type ModalRenderProps } from 'discord-mana';
+import { ModalActionBarCheckbox, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import { startStage } from '@/features/stages/lib/stageActions';
 import { STAGE_ARTWORK } from '@/shared/lib/artwork';
@@ -35,10 +35,7 @@ export const StageTopicModal = ({
   const [isNotifying, setIsNotifying] = useState(memberCount <= BIG_SERVER);
 
   const form = useSubmit(
-    () =>
-      isNew
-        ? startStage(channelId, topic, canNotify && isNotifying)
-        : client.stages.update(channelId, topic),
+    () => (isNew ? startStage(channelId, topic, canNotify && isNotifying) : client.stages.update(channelId, topic)),
     props.onClose,
   );
 
@@ -63,15 +60,13 @@ export const StageTopicModal = ({
       form={{ ...form, error: undefined }}
       canSubmit={topic !== ''}
       actionBarInput={
-        isNew &&
-        canNotify && (
-          <Checkbox
+        isNew && canNotify ? (
+          <ModalActionBarCheckbox
             label={intl.string(t.GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2)}
-            labelType="secondary"
             checked={isNotifying}
             onChange={setIsNotifying}
           />
-        )
+        ) : undefined
       }
     >
       <TextInput
