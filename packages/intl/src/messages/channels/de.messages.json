@@ -5,6 +5,8 @@
   "CATEGORY": "Kategorie",
   "CATEGORY_NAME": "Kategoriename",
   "CATEGORY_NAME_PLACEHOLDER": "Neue Kategorie",
+  "CHANNELS_UNAVAILABLE_BODY": "Du bist an einem seltsamen Ort: Entweder hast du keinen Zugriff auf Textkanäle oder es gibt keine auf diesem Server.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Keine Textkanäle",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Dieser Kanal ist mit **{applicationName}** verknüpft $[•](separatorHook) [Mehr erfahren]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "neuer-kanal",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Podiumsmoderatoren hinzufügen",

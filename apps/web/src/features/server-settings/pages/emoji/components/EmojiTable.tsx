@@ -32,7 +32,7 @@ export const EmojiTable = ({ guildId, title, emojis, freeSlots, newIds }: EmojiT
         <div role="table" aria-label={intl.string(t.EMOJI)} className={styles.table}>
           <div role="rowgroup" className={styles.header}>
             {COLUMNS.map(({ label, className }) => (
-              <div key={label.toString()} role="columnheader" className={className}>
+              <div key={intl.string(label)} role="columnheader" className={className}>
                 <Text variant="body-sm/semibold">{intl.string(label)}</Text>
               </div>
             ))}

@@ -1,4 +1,4 @@
-import { ChannelType, isTextBased, isVocal, NewMemberActionType } from '@discord/core';
+import { ChannelType, isTextBased, isVocal, NewMemberActionType, Permissions } from '@discord/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { BOOSTS_PAGE, BoostsScreen } from '@/features/boosts';
@@ -14,10 +14,12 @@ import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
+import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
 import { addRecentChannel } from '@/shared/lib/recentChannels';
 import { getChannelPath } from '@/shared/lib/routes';
+import { NoChannelsScreen } from './NoChannelsScreen';
 import { useLeaveRemovedGuild } from './useLeaveRemovedGuild';
 
 /** The channel to open when the address only has the server. */
@@ -36,7 +38,8 @@ export const ChannelScreen = () => {
   const channel = useChannel(channelId);
   const guild = useGuild(guildId);
   const first = useFirstChannel(guildId);
-  const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId;
+  const canView = usePermissions(channelId).can(Permissions.ViewChannel);
+  const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId && canView;
 
   const canSeeMembers = useGuildPermissions(guildId ?? '').canAny(...MEMBERS_PERMISSIONS);
 
@@ -112,5 +115,5 @@ export const ChannelScreen = () => {
     return <ChannelsAndRolesScreen key={guildId} guild={guild} page={channelId} />;
   }
 
-  return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;
+  return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : guild && <NoChannelsScreen />;
 };

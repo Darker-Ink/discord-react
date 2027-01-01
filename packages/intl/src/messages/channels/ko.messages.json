@@ -5,6 +5,8 @@
   "CATEGORY": "카테고리",
   "CATEGORY_NAME": "카테고리 이름",
   "CATEGORY_NAME_PLACEHOLDER": "새로운 카테고리",
+  "CHANNELS_UNAVAILABLE_BODY": "난처한 상황에 처하셨군요. 채팅 채널 사용 권한이 없거나 서버에 채팅 채널이 없네요.",
+  "CHANNELS_UNAVAILABLE_TITLE": "채팅 채널 없음",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "이 채널은 **{applicationName}**에 연결되었어요 $[•](separatorHook) [자세히 알아보기]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "새로운 채널",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "스테이지 채널 운영자 추가하기",

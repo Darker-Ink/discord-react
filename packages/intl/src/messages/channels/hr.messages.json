@@ -5,6 +5,8 @@
   "CATEGORY": "Kategorija",
   "CATEGORY_NAME": "Naziv kategorije",
   "CATEGORY_NAME_PLACEHOLDER": "Nova kategorija",
+  "CHANNELS_UNAVAILABLE_BODY": "Nalaziš se na čudnome mjestu. Nemaš pristup nijednom tekstualnom kanalu ili ih nema u ovom serveru.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Nema tekstualnih kanala",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Ovaj je kanal povezan s aplikacijom **{applicationName}** $[•](separatorHook) [Doznaj više]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "novi kanal",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Dodaj moderatore pozornice",

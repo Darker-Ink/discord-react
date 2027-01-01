@@ -5,6 +5,8 @@
   "CATEGORY": "类别",
   "CATEGORY_NAME": "类别名称",
   "CATEGORY_NAME_PLACEHOLDER": "新类别",
+  "CHANNELS_UNAVAILABLE_BODY": "您发现您身处一个奇怪的地方。您没有权限访问任何文字频道，或者此服务器上没有文字频道。",
+  "CHANNELS_UNAVAILABLE_TITLE": "无文字频道",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "此频道已链接到 **{applicationName}** $[•](separatorHook) [了解更多]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "新-频道",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "添加讲堂管理员",

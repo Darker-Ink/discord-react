@@ -5,6 +5,8 @@
   "CATEGORY": "Kategória",
   "CATEGORY_NAME": "Kategória neve",
   "CATEGORY_NAME_PLACEHOLDER": "Új kategória",
+  "CHANNELS_UNAVAILABLE_BODY": "Furcsa helyen találod magad. Egyik szöveges csatornához sincs hozzáférésed, vagy egy sincs ezen a szerveren.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Nincsenek szöveges csatornák",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Ez a csatorna hozzá van kapcsolva a következőhöz: **{applicationName}** $[•](separatorHook) [További tájékoztatás]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "új-csatorna",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Pódiummoderátorok hozzáadása",

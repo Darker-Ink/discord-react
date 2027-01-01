@@ -5,6 +5,8 @@
   "CATEGORY": "Κατηγορία",
   "CATEGORY_NAME": "Όνομα κατηγορίας",
   "CATEGORY_NAME_PLACEHOLDER": "Νέα κατηγορία",
+  "CHANNELS_UNAVAILABLE_BODY": "Η κατάστασή σου είναι λίγο περίεργη. Δεν έχεις πρόσβαση σε κανένα κανάλι κειμένου, ή δεν υπάρχει κανένα σε αυτόν το διακομιστή.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Κανένα κανάλι κειμένου",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Αυτό το κανάλι συνδέεται με το **{applicationName}** $[•](separatorHook) [Μάθε περισσότερα]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "νέο-κανάλι",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Προσθήκη συντονιστών Σκηνής",

@@ -5,6 +5,8 @@
   "CATEGORY": "Categorie",
   "CATEGORY_NAME": "Categorienaam",
   "CATEGORY_NAME_PLACEHOLDER": "Nieuwe categorie",
+  "CHANNELS_UNAVAILABLE_BODY": "Je bevindt je op een vreemde plek. Je hebt geen toegang tot tekstkanalen of er zijn er geen op deze server.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Geen tekstkanalen",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Dit kanaal is gekoppeld aan **{applicationName}** $[•](separatorHook) [Meer informatie]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "nieuw-kanaal",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Podiummoderators toevoegen",

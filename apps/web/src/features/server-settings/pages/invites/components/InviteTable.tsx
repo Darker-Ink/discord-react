@@ -31,7 +31,7 @@ export const InviteTable = ({ guild, invites, hidesChannels = false }: InviteTab
     <div role="table" aria-label={intl.string(t.INVITES)}>
       <div role="row" className={styles.header}>
         {COLUMNS.map(({ label, className }) => (
-          <div key={label.toString()} role="columnheader" className={className}>
+          <div key={intl.string(label)} role="columnheader" className={className}>
             <Text variant="body-md/medium">{intl.string(label)}</Text>
           </div>
         ))}

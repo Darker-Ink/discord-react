@@ -5,6 +5,8 @@
   "CATEGORY": "Categoría",
   "CATEGORY_NAME": "Nombre de categoría",
   "CATEGORY_NAME_PLACEHOLDER": "Nueva categoría",
+  "CHANNELS_UNAVAILABLE_BODY": "Te encuentras en un lugar extraño. No tienes acceso a ningún canal de texto o no hay ninguno en este servidor.",
+  "CHANNELS_UNAVAILABLE_TITLE": "No hay canales de texto",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Este canal está vinculado a **{applicationName}** $[•](separatorHook) [Más información]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "nuevo-canal",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Añade moderadores del escenario",

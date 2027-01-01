@@ -5,6 +5,8 @@
   "CATEGORY": "Luokka",
   "CATEGORY_NAME": "Luokan nimi",
   "CATEGORY_NAME_PLACEHOLDER": "Uusi luokka",
+  "CHANNELS_UNAVAILABLE_BODY": "Olet aivan vieraassa paikassa. Sinulla ei ole pääsyä millekään tekstikanavalle tai tällä palvelimella ei ole sellaisia.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Ei tekstikanavia",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Tämä kanava on linkitetty kohteeseen **{applicationName}** $[•](separatorHook) [Lisätietoja]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "uusi_kanava",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Lisää esityksen valvojia",

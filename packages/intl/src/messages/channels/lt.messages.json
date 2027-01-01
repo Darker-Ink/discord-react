@@ -5,6 +5,8 @@
   "CATEGORY": "Kategorija",
   "CATEGORY_NAME": "Kategorijos Pavadinimas",
   "CATEGORY_NAME_PLACEHOLDER": "Nauja kategorija",
+  "CHANNELS_UNAVAILABLE_BODY": "Tu randi save keistoje vietoje. Tu neturi prieigos prie jokių teksto kanalų, arba jų tiesiog nėra šiame serveryje.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Teksto Kanalų Nėra",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Šis kanalas susietas su **{applicationName}** $[•](separatorHook) [Sužinoti daugiau]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "naujas-kanalas",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Pridėti scenos kanalo moderatorių",

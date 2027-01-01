@@ -41,6 +41,10 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
   const [isAtEnd, setIsAtEnd] = useState(false);
 
   const isPositioned = useRef(false);
+
+  /** What failed the last time is tried again when the channel is opened. */
+  const isJustOpened = useRef(true);
+
   const handledJump = useRef(0);
   const requestedJump = useRef(0);
 
@@ -241,9 +245,11 @@ export const useMessageScroll = ({ channelId, history, loader, jump, hasUnread }
   const { isLoaded, isLoading, hasFailed } = history;
 
   useEffect(() => {
-    if (!isLoaded && !isLoading && !hasFailed) {
+    if (!isLoaded && !isLoading && (!hasFailed || isJustOpened.current)) {
       loadStart();
     }
+
+    isJustOpened.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a jump to something that isn't loaded is loaded above.
   }, [isLoaded, isLoading, hasFailed]);
 

@@ -5,6 +5,8 @@
   "CATEGORY": "Kategori",
   "CATEGORY_NAME": "Kategorinavn",
   "CATEGORY_NAME_PLACEHOLDER": "Ny kategori",
+  "CHANNELS_UNAVAILABLE_BODY": "Du befinder dig på et mærkeligt sted. Du har ikke adgang til nogle tekstkanaler, eller også er der ingen på denne server.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Ingen tekstkanaler",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Denne kanal er forbundet til **{applicationName}** $[•](separatorHook) [Få mere at vide]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "ny-kanal",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Tilføj podiemoderatorer",

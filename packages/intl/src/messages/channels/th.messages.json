@@ -5,6 +5,8 @@
   "CATEGORY": "หมวดหมู่",
   "CATEGORY_NAME": "ชื่อหมวดหมู่",
   "CATEGORY_NAME_PLACEHOLDER": "หมวดหมู่ใหม่",
+  "CHANNELS_UNAVAILABLE_BODY": "คุณไม่สามารถเข้าถึงช่องข้อความได้ หรือเนื่องจากบนเซิร์ฟเวอร์นี้ไม่มีช่องข้อความ",
+  "CHANNELS_UNAVAILABLE_TITLE": "ไม่มีช่องข้อความ",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "ช่องนี้เชื่อมโยงกับ **{applicationName}** แล้ว $[•](separatorHook) [เรียนรู้เพิ่มเติม]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "ช่องใหม่",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "เพิ่มผู้ดูแลเวที",

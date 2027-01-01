@@ -91,7 +91,7 @@ export const AudienceList = ({ roles, members, lockReason, getHint, onRemove }: 
       role="list"
     >
       {sections.map(({ title, entries }) => (
-        <div key={title.toString()} className={styles.section}>
+        <div key={intl.string(title)} className={styles.section}>
           <Divider className={styles.divider} />
 
           <Heading variant="heading-xs/semibold" className={styles.title}>

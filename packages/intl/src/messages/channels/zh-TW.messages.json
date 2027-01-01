@@ -5,6 +5,8 @@
   "CATEGORY": "類別",
   "CATEGORY_NAME": "類別名稱",
   "CATEGORY_NAME_PLACEHOLDER": "新類別",
+  "CHANNELS_UNAVAILABLE_BODY": "您發現您自己在一個陌生的地方。您沒有任何文字頻道的權限或伺服器內根本就沒有文字頻道。",
+  "CHANNELS_UNAVAILABLE_TITLE": "無文字頻道",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "此頻道已連結至 **{applicationName}** $[•](separatorHook) [瞭解更多]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "新-頻道",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "新增舞台版主",

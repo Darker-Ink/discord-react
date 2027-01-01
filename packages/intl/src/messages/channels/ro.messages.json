@@ -5,6 +5,8 @@
   "CATEGORY": "Categorie",
   "CATEGORY_NAME": "Nume categorie",
   "CATEGORY_NAME_PLACEHOLDER": "Categorie nouă",
+  "CHANNELS_UNAVAILABLE_BODY": "Te afli într-un loc straniu. Nu ai acces la niciun canal de text sau nu e niciunul pe acest server.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Niciun canal de text",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Acest canal este asociat cu **{applicationName}** $[•](separatorHook) [Află mai multe]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "canal-nou",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Adaugă moderatori de podium",

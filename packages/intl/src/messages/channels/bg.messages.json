@@ -5,6 +5,8 @@
   "CATEGORY": "Категория",
   "CATEGORY_NAME": "Име на категория",
   "CATEGORY_NAME_PLACEHOLDER": "Нова категория",
+  "CHANNELS_UNAVAILABLE_BODY": "Озовавате се на непознато място. Нямате достъп до текстови канали или няма такива на този сървър.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Няма текстови канали",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Този канал е свързан с **{applicationName}** $[•](separatorHook) [Научи повече]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "новканал",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Добавяне на модератори на подготовката",

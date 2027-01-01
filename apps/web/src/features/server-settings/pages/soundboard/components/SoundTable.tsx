@@ -49,7 +49,12 @@ export const SoundTable = ({ guild, sounds, slots, freeSlots }: SoundTableProps)
       <div className={styles.table}>
         <div className={styles.header}>
           {COLUMNS.map((label) => (
-            <Heading key={label.toString()} variant="heading-xs/semibold" color="text-default" className={styles.label}>
+            <Heading
+              key={intl.string(label)}
+              variant="heading-xs/semibold"
+              color="text-default"
+              className={styles.label}
+            >
               {intl.string(label)}
             </Heading>
           ))}

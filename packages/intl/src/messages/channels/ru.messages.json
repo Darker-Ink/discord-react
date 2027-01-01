@@ -5,6 +5,8 @@
   "CATEGORY": "Категория",
   "CATEGORY_NAME": "Название категории",
   "CATEGORY_NAME_PLACEHOLDER": "Новая категория",
+  "CHANNELS_UNAVAILABLE_BODY": "Вы оказались в странном месте. У вас нет доступа к текстовым каналам, или на этом сервере их нет.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Нет текстовых каналов",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Этот канал подключён к приложению **{applicationName}** $[•](separatorHook) [Подробнее]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "новый-канал",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Добавить модераторов трибуны",

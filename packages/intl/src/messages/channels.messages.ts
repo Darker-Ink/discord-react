@@ -9,6 +9,9 @@ export default defineMessages({
   CATEGORY: 'Category',
   CATEGORY_NAME: 'Category Name',
   CATEGORY_NAME_PLACEHOLDER: 'New Category',
+  CHANNELS_UNAVAILABLE_BODY:
+    "You find yourself in a strange place. You don't have access to any text channels, or there are none in this server.",
+  CHANNELS_UNAVAILABLE_TITLE: 'No Text Channels',
   CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE:
     'This channel is linked to **{applicationName}** $[•](separatorHook) [Learn more]({helpdeskArticle})',
   CHANNEL_NAME_PLACEHOLDER: 'new-channel',

@@ -5,6 +5,8 @@
   "CATEGORY": "Kategorie",
   "CATEGORY_NAME": "Název kategorie",
   "CATEGORY_NAME_PLACEHOLDER": "Nová kategorie",
+  "CHANNELS_UNAVAILABLE_BODY": "Ocitl/a ses ve zvláštní situaci. Buď nemáš přístup k žádným textovým kanálům nebo na tomto serveru žádné nejsou.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Žádné textové kanály",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Tento kanál je propojen s aplikací **{applicationName}** $[•](separatorHook) [Zjistit více]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "nový-kanál",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Přidat moderátory pódia",

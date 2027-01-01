@@ -5,6 +5,8 @@
   "CATEGORY": "Danh Mục",
   "CATEGORY_NAME": "Tên Danh Mục",
   "CATEGORY_NAME_PLACEHOLDER": "Danh Mục Mới",
+  "CHANNELS_UNAVAILABLE_BODY": "Bạn cảm thấy mình bị lạc đường. Bạn không có quyền truy cập vào bất cứ kênh văn bản, hoặc không có kênh nào trên máy chủ này cả.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Không Có Kênh Văn Bản",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Kênh này được liên kết với **{applicationName}** $[•](separatorHook) [Tìm hiểu thêm]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "kênh-mới",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Thêm Điều phối viên sân khấu",

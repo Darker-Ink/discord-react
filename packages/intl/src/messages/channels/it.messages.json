@@ -5,6 +5,8 @@
   "CATEGORY": "Categoria",
   "CATEGORY_NAME": "Nome della categoria",
   "CATEGORY_NAME_PLACEHOLDER": "Nuova categoria",
+  "CHANNELS_UNAVAILABLE_BODY": "Sei in un vicolo cieco. Non hai accesso a nessun canale testuale, oppure non ce ne sono in questo server.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Nessun canale testuale",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Questo canale è collegato a **{applicationName}** $[•](separatorHook) [Scopri di più]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "nuovo-canale",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Aggiungi moderatori del palco",

@@ -5,6 +5,8 @@
   "CATEGORY": "Категорія",
   "CATEGORY_NAME": "Назва категорії",
   "CATEGORY_NAME_PLACEHOLDER": "Нова категорія",
+  "CHANNELS_UNAVAILABLE_BODY": "Ти опинився в дивній ситуації. Ти не маєш доступу до текстових каналів, або вони взагалі відсутні на цьому сервері.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Текстові канали відсутні",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Цей канал підключений до **{applicationName}** $[•](separatorHook) [Дізнатися більше]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "новий-канал",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Додати модераторів етапу",

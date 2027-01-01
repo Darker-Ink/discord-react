@@ -1,4 +1,5 @@
 {
+  "CHANNELS_UNAVAILABLE_BODY": "You find yourself in a strange place. You don't have access to any text channels or there are none in this server.",
   "CREATE_MEDIA_CHANNEL_DESCRIPTION": "Share videos, photos and files with your members.",
   "CREATE_STAGE_CHANNEL_DESCRIPTION": "Host events, panels and Q&As for an audience",
   "CREATE_TEXT_CHANNEL_DESCRIPTION": "Send messages, images, GIFs, emoji, opinions and puns",

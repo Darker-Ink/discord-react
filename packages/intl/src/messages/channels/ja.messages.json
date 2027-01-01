@@ -5,6 +5,8 @@
   "CATEGORY": "カテゴリー",
   "CATEGORY_NAME": "カテゴリー名",
   "CATEGORY_NAME_PLACEHOLDER": "新カテゴリー",
+  "CHANNELS_UNAVAILABLE_BODY": "どうやら場違いなところに来てしまったようですね。テキストチャンネルに入るための権限がない、あるいはチャンネルそのものがこのサーバーに存在しないかのどちらかでしょう。",
+  "CHANNELS_UNAVAILABLE_TITLE": "テキストチャンネルがありません",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "このチャンネルは**{applicationName}**にリンクされています$[•](separatorHook) [詳細はこちら]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "新チャンネル",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "ステージ・モデレーターを追加",

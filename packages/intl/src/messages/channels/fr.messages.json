@@ -4,6 +4,8 @@
   "CATEGORY": "Catégorie",
   "CATEGORY_NAME": "Nom de la catégorie",
   "CATEGORY_NAME_PLACEHOLDER": "Nouvelle catégorie",
+  "CHANNELS_UNAVAILABLE_BODY": "Te voilà dans un bien étrange lieu. Tu n'as accès à aucun salon textuel, ou alors il n'y en a aucun sur ce serveur.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Aucun salon textuel",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Ce salon est lié à **{applicationName}** $[•](separatorHook) [En savoir plus]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "nouveau-salon",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Ajouter des modérateurs",

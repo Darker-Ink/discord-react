@@ -5,6 +5,8 @@
   "CATEGORY": "Kategoria",
   "CATEGORY_NAME": "Nazwa kategorii",
   "CATEGORY_NAME_PLACEHOLDER": "Nowa kategoria",
+  "CHANNELS_UNAVAILABLE_BODY": "Znajdujesz się w dziwnym miejscu. Nie masz dostępu do żadnych kanałów tekstowych, lub nie istnieją żadne na tym serwerze.",
+  "CHANNELS_UNAVAILABLE_TITLE": "Brak kanałów tekstowych",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "Ten kanał jest połączony z aplikacją **{applicationName}** $[•](separatorHook) [Dowiedz się więcej]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "nowy-kanał",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "Dodaj moderatorów Podium",

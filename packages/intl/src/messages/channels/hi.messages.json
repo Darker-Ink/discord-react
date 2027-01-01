@@ -5,6 +5,8 @@
   "CATEGORY": "कैटेगरी",
   "CATEGORY_NAME": "कैटेगरी नाम",
   "CATEGORY_NAME_PLACEHOLDER": "नई कैटेगरी",
+  "CHANNELS_UNAVAILABLE_BODY": "यहां कुछ अजीब लग रहा है ना. यहां सर्वर पर आपको किसी टेक्स्ट चैनल का एक्सेस नहीं है या फिर यहां कोई ऐसा चैनल ही नहीं है.",
+  "CHANNELS_UNAVAILABLE_TITLE": "कोई टैक्स्ट चैनल नहीं",
   "CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE": "ये चैनल **{applicationName}** $[ से लिंक किया गया है•](separatorHook) [और जानें]({helpdeskArticle})",
   "CHANNEL_NAME_PLACEHOLDER": "नया-चैनल",
   "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": "स्टेज मॉडरेटर ऐड करें",
