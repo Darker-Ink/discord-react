@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "멘션 레이드 제한 제거하기",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "정말 \"{ruleName}\" AutoMod 규칙을 제거하시겠어요?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "규칙 제거하기",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "커뮤니티 서버에서 멘션 스팸 AutoMod 규칙을 삭제할 수 없어요. 대신 규칙을 비활성화해주세요.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "규칙 삭제 불가",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "\"{ruleName}\" AutoMod 규칙에 저장되지 않은 변경 사항이 있어요. 정말로 저장하지 않고 수정 중지를 원하시나요?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "저장되지 않은 변경사항",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "지속 시간",

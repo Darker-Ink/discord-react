@@ -1,0 +1,32 @@
+.title {
+  margin-bottom: 20px;
+}
+
+.sections {
+  margin-top: 32px;
+  background-color: var(--card-background-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.section:not(:last-child)::after {
+  position: absolute;
+  inset: auto 16px 0;
+  height: 1px;
+  content: '';
+  background-color: var(--border-subtle);
+}
+
+.about {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}

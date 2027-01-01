@@ -1,0 +1,9 @@
+.warning {
+  display: block;
+  color: var(--status-warning);
+}
+
+.done {
+  display: block;
+  color: var(--status-positive);
+}

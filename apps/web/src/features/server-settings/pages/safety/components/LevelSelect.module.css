@@ -1,0 +1,21 @@
+.select {
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.radio {
+  display: block;
+  margin: -4px 0;
+  color: var(--interactive-text-default);
+}
+
+.selected {
+  color: var(--interactive-text-active);
+}

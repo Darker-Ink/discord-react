@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Ta bort restriktioner för omnämnanderäder",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Är du säker på att du vill ta bort AutoMod-regeln {ruleName}?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Ta bort regel",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "AutoMod-regeln för omnämningsspam kan inte tas bort från communityservrar. Inaktivera regeln istället.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Det går inte att ta bort regeln",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Du har ändringar som inte har sparats i AutoMod-regeln {ruleName}. Är du säker att du vill sluta redigera utan att spara?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Ändringar som inte sparats",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Varaktighet",

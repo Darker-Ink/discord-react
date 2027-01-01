@@ -3,6 +3,9 @@ import { accessChanges } from '@/features/server-settings/pages/access/AccessBar
 import { AccessPage } from '@/features/server-settings/pages/access/AccessPage';
 import { accessDraft } from '@/features/server-settings/pages/access/lib/accessValues';
 import { AuditLogPage } from '@/features/server-settings/pages/audit-log/AuditLogPage';
+import { autoModChanges, autoModInSafetyChanges } from '@/features/server-settings/pages/automod/AutoModBar';
+import { AutoModPage } from '@/features/server-settings/pages/automod/AutoModPage';
+import { closeRule } from '@/features/server-settings/pages/automod/lib/ruleEditor';
 import { BansPage } from '@/features/server-settings/pages/bans/BansPage';
 import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
@@ -17,6 +20,8 @@ import { profileDraft } from '@/features/server-settings/pages/profile/lib/profi
 import { resetRoles } from '@/features/server-settings/pages/roles/lib/rolesDraft';
 import { rolesChanges } from '@/features/server-settings/pages/roles/RolesBar';
 import { RolesPage } from '@/features/server-settings/pages/roles/RolesPage';
+import { openSafetySection } from '@/features/server-settings/pages/safety/lib/safetyView';
+import { SafetyPage } from '@/features/server-settings/pages/safety/SafetyPage';
 import { SoundboardPage } from '@/features/server-settings/pages/soundboard/SoundboardPage';
 import { StickersPage } from '@/features/server-settings/pages/stickers/StickersPage';
 import { tagDraft } from '@/features/server-settings/pages/tag/lib/tagValues';
@@ -41,8 +46,10 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   invites: { Component: InvitesPage },
   access: { Component: AccessPage, unsavedChanges: accessChanges },
   integrations: { Component: IntegrationsPage, unsavedChanges: integrationsChanges },
+  safety: { Component: SafetyPage, unsavedChanges: autoModInSafetyChanges },
   'audit-log': { Component: AuditLogPage, layout: 'custom' },
   bans: { Component: BansPage },
+  automod: { Component: AutoModPage, unsavedChanges: autoModChanges },
   template: { Component: TemplatePage, unsavedChanges: templateChanges },
 };
 
@@ -56,4 +63,6 @@ export const resetDrafts = () => {
   accessDraft.reset();
   tagDraft.reset();
   resetIntegrations();
+  closeRule();
+  openSafetySection('overview');
 };

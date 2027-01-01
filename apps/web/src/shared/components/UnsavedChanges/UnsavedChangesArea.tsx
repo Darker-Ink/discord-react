@@ -6,6 +6,9 @@ import { UnsavedChangesContext } from './unsavedChangesContext';
 export interface UnsavedChanges {
   useHasChanges: () => boolean;
   Bar: ComponentType;
+
+  /** For a page that can be left with changes. Runs it in place of saying no, maybe after a question. */
+  onLeave?: (leave: () => void) => void;
 }
 
 interface UnsavedChangesAreaProps {
@@ -14,13 +17,14 @@ interface UnsavedChangesAreaProps {
 }
 
 /** Shows the bar of a page while it has changes, inside of an `UnsavedChangesContext`. */
-export const UnsavedChangesArea = ({ unsavedChanges: { useHasChanges, Bar }, className }: UnsavedChangesAreaProps) => {
+export const UnsavedChangesArea = ({ unsavedChanges, className }: UnsavedChangesAreaProps) => {
+  const { useHasChanges, Bar, onLeave } = unsavedChanges;
   const isChanged = useHasChanges();
   const { setHasChanges } = use(UnsavedChangesContext);
 
   useEffect(() => {
-    setHasChanges(isChanged);
-  }, [isChanged, setHasChanges]);
+    setHasChanges(isChanged && !onLeave);
+  }, [isChanged, onLeave, setHasChanges]);
 
   useEffect(() => () => setHasChanges(false), [setHasChanges]);
 

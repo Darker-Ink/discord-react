@@ -1,0 +1,10 @@
+/* Its left edge is in the middle. */
+.arrow {
+  width: 0;
+  margin: 0 auto;
+}
+
+.icon {
+  display: block;
+  color: var(--border-subtle);
+}

@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Gỡ bỏ hạn chế tấn công lượt đề cập",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Bạn có chắc chắn muốn xóa quy tắc AutoMod \"{ruleName}\" không?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Bỏ quy tắc",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Quy tắc Spam đề cập AutoMod không thể bị xóa khỏi máy chủ cộng đồng. Vui lòng tắt quy tắc này.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Không thể xóa quy tắc",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Bạn chưa lưu các thay đổi đối với quy tắc AutoMod \"{ruleName}\". Bạn có chắc chắn muốn dừng chỉnh sửa mà không lưu không?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Các thay đổi chưa được lưu",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Khoảng thời gian",

@@ -1,0 +1,38 @@
+.step {
+  display: flex;
+}
+
+.number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 8px;
+  margin-top: 6px;
+  background-color: var(--background-mod-normal);
+  border-radius: 50%;
+}
+
+.number,
+.title {
+  font-size: 16px;
+  color: var(--text-strong);
+}
+
+.box {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.title {
+  line-height: 20px;
+}
+
+.content {
+  padding-top: 8px;
+}

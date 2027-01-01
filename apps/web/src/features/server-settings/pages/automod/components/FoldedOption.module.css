@@ -1,0 +1,21 @@
+.option {
+  padding: 8px 12px;
+  margin-top: 16px;
+  background-color: var(--background-base-low);
+  border-radius: var(--radius-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.arrow {
+  color: var(--interactive-text-default);
+}
+
+.content {
+  padding-top: 8px;
+}

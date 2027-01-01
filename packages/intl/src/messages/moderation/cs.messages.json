@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Odebrat omezení ochrany před útoky prostřednictvím zmínek",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Určitě chceš odebrat pravidlo AutoMod „{ruleName}“?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Odebrat pravidlo",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Toto pravidlo AutoMod týkající se spamování v rámci zmínek nelze z komunitních serverů odstranit. Místo toho toto pravidlo zakaž.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Pravidlo nelze odstranit",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "V pravidlu AutoMod „{ruleName}“ máš neuložené změny. Opravdu chceš úpravy zrušit bez uložení změn?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Neuložené změny",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Trvání",

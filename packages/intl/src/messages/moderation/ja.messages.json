@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "メンションレイド制限を解除",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "本当にAutoMod ルール「{ruleName}」を削除してもよろしいですか？",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "ルールを削除",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "メンション付きのスパムのAutoModルールを、コミュニティサーバーから削除することはできません。代わりに、そのルールを無効にしてください。",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "ルールを削除できません",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "「{ruleName}」AutoMod ルールに保存していない変更があります。保存せずに編集を終了してよろしいですか？",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "保存していない変更",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "期間",

@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Bahsetme İstilası Kısıtlamalarını Kaldır",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "\"{ruleName}\" adlı AutoMod kuralını kaldırmak istediğine emin misin?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Kuralı Kaldır",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Bahsetme Spam'i AutoMod kuralı Topluluk Sunucularından silinemez. Bunun yerine lütfen kuralı devre dışı bırak.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Kural silinemiyor",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "\"{ruleName}\" adlı AutoMod kuralında kaydedilmemiş değişikliklerin var. Düzenlemeyi kaydetmeden bitirmek istediğine emin misin?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Kaydedilmeyen Değişiklikler",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Süre",

@@ -1222,6 +1222,9 @@ export const ClientGuildFeature = {
   /** People have to apply, and someone decides about them. */
   ManualApproval: 'MEMBER_VERIFICATION_MANUAL_APPROVAL',
 
+  /** Shows the page of the members in the channel list. Servers with Community always have it. */
+  MembersPage: 'ENABLED_MODERATION_EXPERIENCE_FOR_NON_COMMUNITY',
+
   MoreEmoji: 'MORE_EMOJI',
   NonCommunityRaidAlerts: 'NON_COMMUNITY_RAID_ALERTS',
 } as const;
@@ -1988,6 +1991,7 @@ export const HelpArticle = {
   AgeRestrictedServers: '1500005292701',
   AnnouncementChannels: '360032008192',
   AutoMod: '4421269296535',
+  AutoModPatterns: '10069840290711',
   Birthday: '360040724612',
   CommunityGuidelines: '360035969312',
   DiscoveryGuidelines: '4409308485271',
@@ -2012,6 +2016,7 @@ export const HelpArticle = {
   RecentActivity: '7931156448919',
   ReducedMotion: '360040613412',
   RestrictedUsers: '28084948873623',
+  SensitiveContent: '115000068672',
   ServerPrivacy: '7924992471191',
   ServerTags: '31444248479639',
   ServerTypes: '14078261239831',

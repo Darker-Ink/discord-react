@@ -44,6 +44,8 @@ const RISKY_PERMISSIONS: RiskyPermission[] = [
 
 const ALL_RISKY = RISKY_PERMISSIONS.reduce((all, { bit }) => all | bit, 0n);
 
+export const hasAllRiskyPermissions = (permissions: bigint) => (permissions & ALL_RISKY) === ALL_RISKY;
+
 const hasBit = (permissions: string, bit: bigint) => (BigInt(permissions) & bit) !== 0n;
 
 export const hasRiskyPermissions = (permissions: string) => hasBit(permissions, ALL_RISKY);

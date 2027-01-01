@@ -1,0 +1,13 @@
+.back {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--space-32);
+  color: var(--interactive-text-default);
+}
+
+.back:hover {
+  text-decoration: underline;
+}

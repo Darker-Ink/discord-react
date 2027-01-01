@@ -58,6 +58,10 @@ export default defineMessages({
   GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE: 'Remove Mention Raid Restrictions',
   GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION: 'Are you sure you want to remove the "{ruleName}" AutoMod rule?',
   GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE: 'Remove Rule',
+  GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY:
+    'The Mention Spam AutoMod rule cannot be deleted from community servers. Please disable the rule instead.',
+  GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER: 'Cannot delete rule',
+  GUILD_AUTOMOD_RULE_DELETE_ERROR_DEFAULT_RULE: 'This default AutoMod rule can’t be deleted. Disable it instead.',
   GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION:
     'You have unsaved changes to the "{ruleName}" AutoMod rule. Are you sure you want to stop editing without saving?',
   GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE: 'Unsaved Changes',

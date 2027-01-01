@@ -1,0 +1,11 @@
+.card {
+  padding: 16px;
+  margin-bottom: 8px;
+  background-color: var(--card-background-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.disabled {
+  cursor: not-allowed;
+}

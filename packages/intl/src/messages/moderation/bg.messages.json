@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Премахване на ограничения при споменаване на рейд",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Наистина ли искаш да премахнеш правилото „{ruleName}“ от AutoMod?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Премахване на правило",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "AutoMod правилото за спам чрез споменавания не може да се изтрие от сървърите на общността. Моля, вместо това деактивирай правилото.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Правилото не може да се изтрие",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Имаш незапазени промени в правилото „{ruleName}“ за AutoMod. Наистина ли искаш да спреш редактирането, без да запазиш промените?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Незапазени промени",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Продължителност",

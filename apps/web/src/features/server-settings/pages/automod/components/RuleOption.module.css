@@ -1,0 +1,30 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  background-color: var(--background-mod-subtle);
+  border-radius: 8px;
+}
+
+.row:not(:last-child) {
+  margin-bottom: 4px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 12px;
+  color: var(--text-muted);
+}
+
+.text {
+  flex: 1;
+}
+
+.spacedOut {
+  margin-top: 2px;
+}

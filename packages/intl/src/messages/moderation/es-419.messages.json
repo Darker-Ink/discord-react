@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Eliminar restricciones de ataque de menciones",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "¿Realmente quieres eliminar la regla \"{ruleName}\" de AutoMod?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Eliminar regla",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "La regla de AutoMod de Spam de menciones no se puede eliminar de los servidores de comunidad. En su lugar, desactiva la regla.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "No se puede eliminar la regla",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Tienes cambios sin guardar en la regla \"{ruleName}\" de AutoMod. ¿Realmente quieres dejar de editar sin guardar?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Cambios no guardados",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Duración",

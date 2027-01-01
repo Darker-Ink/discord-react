@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Fjern begrensninger på omtaleraid",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Er du sikker på at du vil fjerne regelen «{ruleName}»?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Fjern regel",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "AutoMod-regelen Omtalespamming kan ikke slettes fra fellesskapsservere. Du må i stedet slå av regelen.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Regelen kan ikke slettes",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Du har ulagrede endringer i AutoMod-regelen «{ruleName}». Er du sikker på at du vil avslutte redigeringen uten å lagre?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Ulagrede endringer",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Varighet",

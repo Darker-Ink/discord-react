@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { defineConfirm, defineModal } from '@/features/modals';
+import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 
 interface RuleProps {
   ruleName: string;
@@ -31,6 +31,16 @@ export const automodModals = {
     subtitle: intl.formatToPlainString(t.GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION, { ruleName }),
     confirmText: intl.string(t.CONFIRM),
     onConfirm,
+  })),
+
+  cannotRemoveAutomodRule: defineAlert(({ reason }: { reason: 'community' | 'default' }) => ({
+    title: intl.string(t.GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER),
+
+    subtitle: intl.string(
+      reason === 'community'
+        ? t.GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY
+        : t.GUILD_AUTOMOD_RULE_DELETE_ERROR_DEFAULT_RULE,
+    ),
   })),
 
   removeMentionRaidRestrictions: defineConfirm(({ onConfirm }: Pick<RuleProps, 'onConfirm'>) => ({

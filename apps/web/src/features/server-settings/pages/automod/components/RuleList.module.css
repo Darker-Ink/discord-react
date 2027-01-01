@@ -1,0 +1,19 @@
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  margin-bottom: 16px;
+  border: 2px dashed var(--border-subtle);
+  border-radius: 5px;
+}
+
+.plus {
+  margin-inline-end: 4px;
+  color: var(--blue-345);
+}
+
+.new {
+  margin-bottom: 16px;
+}

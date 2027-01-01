@@ -42,6 +42,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Beschränkungen der Erwähnungs-Raids entfernen",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Bist du sicher, dass du die AutoMod-Regel „{ruleName}“ entfernen möchtest?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Regel entfernen",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Die AutoMod-Regel gegen Erwähnungs-Spam kann nicht von Community-Servern entfernt werden. Bitte deaktiviere die Regel stattdessen.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Regel kann nicht gelöscht werden",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Du hast die Änderungen an der AutoMod-Regel „{ruleName}“ noch nicht gespeichert. Bist du sicher, dass du die Bearbeitung beenden möchtest, ohne zu speichern?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Nicht gespeicherte Änderungen",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Dauer",

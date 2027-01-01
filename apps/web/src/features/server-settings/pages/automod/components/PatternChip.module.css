@@ -1,0 +1,81 @@
+@keyframes pattern-added {
+  from {
+    background-color: var(--interactive-background-selected);
+  }
+
+  to {
+    background-color: var(--background-mod-subtle);
+  }
+}
+
+.chip {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: fit-content;
+  max-width: min(520px, 100%);
+  cursor: pointer;
+  background-color: var(--background-mod-subtle);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+}
+
+:global(.full-motion) .chip:not(.editing) {
+  animation: pattern-added 0.2s ease-in-out;
+}
+
+.editing {
+  background-color: transparent;
+}
+
+.wrong {
+  background-color: var(--background-surface-high);
+  border-color: var(--background-feedback-mod-critical);
+}
+
+.selected {
+  background-color: var(--interactive-background-selected);
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.text,
+.input {
+  font-family: var(--font-code);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-default);
+  white-space: pre;
+}
+
+.selected .text,
+.wrong .text {
+  color: var(--interactive-text-active);
+}
+
+.input {
+  width: 100%;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  field-sizing: content;
+}
+
+.part {
+  flex-shrink: 0;
+  background-color: var(--background-feedback-mod-critical);
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+}

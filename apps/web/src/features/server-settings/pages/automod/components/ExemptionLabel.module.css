@@ -1,0 +1,19 @@
+.label {
+  display: flex;
+  width: fit-content;
+  padding: 4px;
+  color: var(--text-default);
+}
+
+.role {
+  align-items: center;
+}
+
+.icon {
+  margin-inline-end: 4px;
+}
+
+.channelIcon {
+  margin-inline-end: 4px;
+  color: var(--text-muted);
+}

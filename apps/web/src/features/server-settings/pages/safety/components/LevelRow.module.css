@@ -1,0 +1,62 @@
+.row {
+  width: 100%;
+  cursor: pointer;
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+}
+
+.content {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  background-color: var(--background-surface-high);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease-in-out;
+}
+
+.row:not(.disabled) .content:hover {
+  background-color: var(--background-surface-higher);
+}
+
+.row:not(.disabled) .content:active,
+.selected .content,
+.selected:not(.disabled) .content:hover {
+  background-color: var(--background-surface-highest);
+}
+
+.text {
+  flex: 1;
+}
+
+.accent .content {
+  border-inline-start-color: var(--border-muted);
+}
+
+.green .content {
+  border-inline-start-color: var(--status-positive);
+}
+
+.yellow .content {
+  border-inline-start-color: var(--status-warning);
+}
+
+.orange .content {
+  border-inline-start-color: var(--orange-360);
+}
+
+.red .content {
+  border-inline-start-color: var(--border-feedback-critical);
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+.disabled .content {
+  border-inline-start-color: var(--background-surface-high);
+  opacity: 0.5;
+}

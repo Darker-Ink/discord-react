@@ -1,0 +1,9 @@
+.pill {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 8px;
+  margin-top: 4px;
+  background-color: var(--background-mod-normal);
+  border-radius: var(--radius-lg);
+}

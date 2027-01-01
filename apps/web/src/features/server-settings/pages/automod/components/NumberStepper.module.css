@@ -1,0 +1,11 @@
+.stepper {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.value {
+  width: 48px;
+}

@@ -1,0 +1,4 @@
+.caret {
+  display: block;
+  color: var(--interactive-text-default);
+}

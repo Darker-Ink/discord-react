@@ -1,37 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { GuildVerificationLevel, type APIGuild } from 'discord-api-types/v10';
+import type { APIGuild } from 'discord-api-types/v10';
 import { RadioGroup, type ModalRenderProps } from 'discord-mana';
+import { getVerificationLevels } from '@/features/guilds/lib/verificationLevels';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-
-const createLevels = () => [
-  {
-    name: intl.string(t.VERIFICATION_LEVEL_NONE),
-    value: String(GuildVerificationLevel.None),
-    desc: intl.string(t.VERIFICATION_LEVEL_NONE_CRITERIA),
-  },
-  {
-    name: intl.string(t.VERIFICATION_LEVEL_LOW),
-    value: String(GuildVerificationLevel.Low),
-    desc: intl.string(t.VERIFICATION_LEVEL_LOW_CRITERIA),
-  },
-  {
-    name: intl.string(t.VERIFICATION_LEVEL_MEDIUM),
-    value: String(GuildVerificationLevel.Medium),
-    desc: intl.formatToPlainString(t.VERIFICATION_LEVEL_MEDIUM_CRITERIA, { min: 5 }),
-  },
-  {
-    name: intl.string(t.VERIFICATION_LEVEL_HIGH),
-    value: String(GuildVerificationLevel.High),
-    desc: intl.formatToPlainString(t.VERIFICATION_LEVEL_HIGH_CRITERIA, { min: 10 }),
-  },
-  {
-    name: intl.string(t.VERIFICATION_LEVEL_VERY_HIGH),
-    value: String(GuildVerificationLevel.VeryHigh),
-    desc: intl.string(t.VERIFICATION_LEVEL_VERY_HIGH_CRITERIA),
-  },
-];
 
 interface VerificationLevelModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'verification_level'>;
@@ -42,7 +15,7 @@ interface VerificationLevelModalProps extends ModalRenderProps {
 
 export const VerificationLevelModal = ({ guild, isCommunity, ...modalProps }: VerificationLevelModalProps) => {
   const [level, setLevel] = useState(String(guild.verification_level));
-  const levels = createLevels();
+  const levels = getVerificationLevels().map((option) => ({ ...option, value: String(option.value) }));
 
   return (
     <FormModal

@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Beperkingen voor vermeldingsraid opheffen",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Weet je zeker dat je de AutoMod-regel '{ruleName}' wilt verwijderen?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Regel verwijderen",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Je kunt de AutoMod-regel Vermeldingsspam niet verwijderen van communityservers. Schakel de regel daarom uit.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Regel kan niet worden verwijderd",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Er zijn niet-opgeslagen wijzigingen aangebracht aan de AutoMod-regel '{ruleName}'. Weet je zeker dat je wilt stoppen met bewerken zonder op te slaan?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Niet-opgeslagen wijzigingen",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Duur",

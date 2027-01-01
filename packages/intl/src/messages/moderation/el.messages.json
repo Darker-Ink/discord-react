@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Κατάργηση περιορισμών επιδρομής αναφοράς",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Σίγουρα θέλεις να καταργήσεις τον κανόνα AutoMod «{ruleName}»;",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Κατάργηση ρόλου",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Ο κανόνας Ανεπιθύμητων αναφορών του AutoMod δεν μπορεί να διαγραφεί από διακομιστές κοινότητας. Αντί αυτού, απενεργοποίησε τον κανόνα.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Αδυναμία διαγραφής κανόνα",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Υπάρχουν μη αποθηκευμένες αλλαγές στον κανόνα του AutoMod «{ruleName}». Σίγουρα θέλεις να διακόψεις την επεξεργασία χωρίς να τις αποθηκεύσεις;",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Μη αποθηκευμένες αλλαγές",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Διάρκεια",

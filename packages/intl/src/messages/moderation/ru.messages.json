@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Снять ограничения для рейдов через упоминания",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Вы уверены, что хотите удалить правило Автомода «{ruleName}»?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Удалить правило",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Правило Автомода «Спам упоминаний» невозможно удалить с серверов сообщества, но вы можете отключить его.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Невозможно удалить правило",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Вы не сохранили изменения в правиле Автомода «{ruleName}». Вы уверены, что хотите завершить редактирование без сохранения?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Несохранённые изменения",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Срок",

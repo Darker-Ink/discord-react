@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Elimină restricțiile privind raidurile de menționări",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Sigur vrei să elimini regula „{ruleName}” pentru AutoMod?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Elimină regula",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Regula Spam mențiuni din AutoMod nu poate fi ștearsă din serverele comunitare. O poți însă dezactiva.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Nu se poate șterge regula",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Ai modificări nesalvate la regula „{ruleName}” pentru AutoMod. Sigur vrei să nu mai editezi și să nu salvezi?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Modificări nesalvate",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Durată",

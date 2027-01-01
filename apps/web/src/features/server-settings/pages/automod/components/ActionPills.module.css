@@ -1,0 +1,35 @@
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4px;
+  padding-inline: 6px 8px;
+  background-color: var(--background-mod-normal);
+  border-radius: 80px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 4px;
+  color: var(--text-muted);
+}
+
+.name {
+  text-transform: lowercase;
+}
+
+.detail {
+  margin-inline-start: 4px;
+}

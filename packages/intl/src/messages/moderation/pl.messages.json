@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Usuń ograniczenia z powodu ataku przez wzmianki",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Czy na pewno chcesz usunąć zasadę systemu AutoMod „{ruleName}”?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Usuń zasadę",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Zasady Spam w postaci wzmianek systemu AutoMod nie można usunąć z serwerów społeczności. Zamiast tego wyłącz tę zasadę.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Nie można usunąć zasady",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Masz niezapisane zmiany w zasadzie systemu AutoMod „{ruleName}”. Czy na pewno chcesz przestać edytować bez zapisywania?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Niezapisane zmiany",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Czas trwania",

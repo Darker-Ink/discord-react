@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Retirer les restrictions de raids de mentions",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Veux-tu vraiment supprimer la règle d'AutoMod « {ruleName} » ?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Supprimer la règle",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "La règle d'AutoMod concernant le spam de mentions ne peut pas être supprimée des serveurs de communauté. Merci de désactiver la règle plutôt.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Impossible de supprimer la règle",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Il reste des modifications non enregistrées pour la règle d'AutoMod « {ruleName} ». Veux-tu vraiment quitter sans enregistrer les modifications ?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Modifications non enregistrées",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Durée",

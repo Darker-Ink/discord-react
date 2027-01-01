@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Зняти обмеження для рейдів, що здійснюються з допомогою згадувань",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Ви впевнені, що хочете видалити правило Автомода «{ruleName}»?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Видалити правило",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "Правило AutoMod «Спам згадувань» не може бути видалено з серверів спільноти, але ви можете відключити його.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Неможливо видалити правило",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Ви не зберегли зміни у правилі Автомода«{ruleName}». Ви впевнені, що хочете завершити редагування без збереження?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Зміни, що не були збережені",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Тривалість",

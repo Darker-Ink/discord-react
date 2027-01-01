@@ -1,0 +1,5 @@
+.edit {
+  padding-inline-start: 4px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-link);
+}

@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "ลบข้อจำกัดการบุกรุกด้านการกล่าวถึง",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "คุณแน่ใจหรือว่าต้องการลบกฎ AutoMod\"{ruleName}\"",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "ลบกฎ",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "กฎ AutoMod สแปมที่เป็นการกล่าวถึงไม่สามารถลบออกจากเซิร์ฟเวอร์ชุมชนได้ โปรดปิดใช้งานกฎดังกล่าวแทน",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "ไม่สามารถลบกฎ",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "คุณมีการเปลี่ยนแปลงที่ไม่ได้บันทึกในกฎ AutoMod\"{ruleName}\" คุณแน่ใจหรือไม่ว่าต้องการหยุดแก้ไขโดยไม่บันทึก",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "การเปลี่ยนแปลงที่ไม่ได้บันทึก",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "ระยะเวลา",

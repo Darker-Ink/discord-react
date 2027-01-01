@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Fjern begrænsninger ved omtale-raids",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Er du sikker på, at du vil fjerne \"{ruleName}\" AutoMod-reglen?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Fjern regel",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "AutoMod-reglen for omtale-spam kan ikke slettes fra community-servere. Deaktiver reglen i stedet.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "Kan ikke slette regel",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Du har ændringer til \"{ruleName}\" AutoMod-reglen, der ikke er gemt. Er du sikker på, at du vil stoppe med at redigere uden at gemme?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Ikke gemte ændringer",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Varighed",

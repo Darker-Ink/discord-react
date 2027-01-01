@@ -1,0 +1,34 @@
+@keyframes collapse-clip {
+  from,
+  to {
+    overflow: hidden;
+  }
+}
+
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.expanded {
+  grid-template-rows: 1fr;
+}
+
+.content {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Lists that open inside can be higher than the content. They're only cut off while it moves. */
+.expanded > .content {
+  overflow: visible;
+}
+
+:global(.full-motion) .collapse {
+  transition: grid-template-rows 0.25s ease-out;
+}
+
+:global(.full-motion) .expanded > .content {
+  animation: collapse-clip 0.25s;
+}

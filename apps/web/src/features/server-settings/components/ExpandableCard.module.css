@@ -1,0 +1,14 @@
+.card {
+  position: relative;
+  background-color: var(--background-surface-high);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.card:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+.header {
+  cursor: pointer;
+}

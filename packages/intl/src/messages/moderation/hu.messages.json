@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "Említési raidekkel kapcsolatos korlátozások eltávolítása",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "Biztos vagy benne, hogy eltávolítod a következő AutoMod-szabályt: „{ruleName}”?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "Szabály eltávolítása",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "A Kéretlen említések AutoMod-szabály nem törölhető a közösségi szervereknél. Helyette tiltsd le a szabályt.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "A szabály nem törölhető",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "Nem mentett változásaid vannak a következő AutoMod szabályban: „{ruleName}”. Biztosan befejezed a szerkesztést mentés nélkül?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "Nem mentett változások",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "Időtartam",

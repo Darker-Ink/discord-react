@@ -108,8 +108,10 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'invites',
   'access',
   'integrations',
+  'safety',
   'bans',
   'audit-log',
+  'automod',
   'template',
 ]);
 

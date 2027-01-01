@@ -27,6 +27,12 @@ export const SettingsLayer = ({ title, groups, page: pageKey, onPageChange, onCl
   const pages = groups.flatMap((group) => group.pages).filter(({ Component }) => Component);
   const page = pages.find(({ key }) => key === pageKey) ?? pages[0];
 
+  const changePage = (key: string) => {
+    const leave = page?.unsavedChanges?.onLeave ?? tryToLeave;
+
+    leave(() => onPageChange(key));
+  };
+
   const close = useCallback(() => tryToLeave(onClose), [tryToLeave, onClose]);
 
   useEffect(() => setCloseRequest(close), [close]);
@@ -41,7 +47,7 @@ export const SettingsLayer = ({ title, groups, page: pageKey, onPageChange, onCl
               title={title}
               groups={groups}
               page={page?.key}
-              onPageChange={(key) => tryToLeave(() => onPageChange(key))}
+              onPageChange={changePage}
             />
           )}
         </ThemeProvider>

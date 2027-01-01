@@ -110,6 +110,8 @@ export const samples: ModalSamples = {
     'Integrations page': openPage('integrations'),
     'Audit log page': openPage('audit-log'),
     'Bans page': openPage('bans'),
+    'Safety page': openPage('safety'),
+    'AutoMod page': openPage('automod'),
     'Server template page': openPage('template'),
     'Roles page': openPage('roles'),
 

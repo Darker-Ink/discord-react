@@ -44,6 +44,8 @@
   "GUILD_AUTOMOD_REMOVE_MENTION_RAID_MODAL_TITLE": "मेंशन रेड पर रोक हटाएं",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_DESCRIPTION": "क्या आप वाकई \"{ruleName}\" AutoMod नियम को रिमूव करना चाहते हैं?",
   "GUILD_AUTOMOD_REMOVE_RULE_CONFIRM_TITLE": "नियम रिमूव करें",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_BODY": "मेंशन स्पैम AutoMod नियम को कम्युनिटी सर्वर से डिलीट नहीं किया जा सकता. इसके बजाय कृपया नियम को डिसेबल करें.",
+  "GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER": "नियम डिलीट नहीं कर सकते",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_DESCRIPTION": "आपके \"{ruleName}\" AutoMod नियम के कुछ बदलाव सेव नहीं किए गए हैं. क्या आप वाकई सेव किए बिना ही एडिट करना बंद करना चाहते हैं?",
   "GUILD_AUTOMOD_WARNING_UNSAVED_CHANGES_TITLE": "सेव नहीं किए गए बदलाव",
   "GUILD_COMMUNICATION_DISABLED_DURATION": "अवधि",

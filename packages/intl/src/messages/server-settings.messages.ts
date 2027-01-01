@@ -12,6 +12,7 @@ export default defineMessages({
   BANS_NO_USERS_BANNED: "You haven't banned anybody...\nbut if and when you must, do not hesitate!",
   BANS_SEARCH_PLACEHOLDER_NEW: 'Search Bans by User Id or Username',
   BAN_MEMBERS: 'Ban Members',
+  CHANGE: 'Change',
   CHANGE_AVATAR: 'Change\nAvatar',
   CHANNEL: 'Channel',
   CHANNEL_SELECT: 'Select a Channel',
@@ -34,10 +35,12 @@ export default defineMessages({
   CONNECTIONS_TIKTOK_LIKES: 'Likes',
   CONNECTIONS_TWITTER_FOLLOWERS: 'Followers',
   CONNECTIONS_TWITTER_STATUSES: 'Posts',
+  COPY_ID_AUTOMOD_RULE: 'Copy AutoMod Rule ID',
   COPY_ID_COMMAND: 'Copy Command ID',
   COUNT: 'Count',
   CREATE_EVENTS: 'Create Events',
   CREATE_EXPRESSIONS: 'Create Expressions',
+  DECREMENT: 'Decrement',
   DELETE_SERVER: 'Delete Server',
   DELETE_SERVER_BODY: 'Are you sure you want to delete **{name}**? This action cannot be undone.',
   DELETE_SERVER_ENTER_NAME: 'Enter server name',
@@ -118,11 +121,20 @@ export default defineMessages({
     'Optionally select a channel for your server rules or guidelines, or choose None.',
   ENABLE_PUBLIC_MODAL_RULES_CHANNEL_TITLE: 'Rules or Guidelines Channel',
   ENABLE_TWITCH_EMOJI_SYNC: 'Allow synced subscribers to use your Twitch Custom Emoticons in Discord.',
+  EXPLICIT_CONTENT_FILTER_DISABLED_DESCRIPTION_V3: 'Messages will not be filtered for sensitive image-based media.',
+  EXPLICIT_CONTENT_FILTER_DISABLED_V2: 'Do not filter',
+  EXPLICIT_CONTENT_FILTER_HIGH_DESCRIPTION_V3: 'All messages will be filtered for sensitive image-based media.',
+  EXPLICIT_CONTENT_FILTER_HIGH_V2: 'Filter messages from all members',
+  EXPLICIT_CONTENT_FILTER_MEDIUM_DESCRIPTION_V3:
+    'Messages from server members without a role will be filtered for sensitive image-based media.',
+  EXPLICIT_CONTENT_FILTER_MEDIUM_V2: 'Filter messages from server members without roles',
   EXPRESSION_PICKER: 'Expression Picker',
   FORM_ACTIVITY_FEED_TOGGLE: 'Display Activity Feed in this server',
   FORM_HELP_ACTIVITY_FEED: 'Shows a feed of activity from games and connected apps in this server.',
   FORM_HELP_AFK_CHANNEL:
     'Automatically move members to this channel and mute them when they have been idle for longer than the\ninactive timeout. This does not affect browsers.',
+  FORM_HELP_EXPLICIT_CONTENT_FILTER_V3:
+    'Choose if server members can share image-based media detected by Discord’s sensitive content filters. This setting will apply to channels that are not age-restricted. [Learn more]({helpdeskArticle})',
   FORM_HELP_INSTANT_INVITE_CHANNEL:
     'If a channel is selected then an invite link will be generated with the widget,\notherwise only online members and voice channels will be provided.',
   FORM_HELP_NSFW_SERVER:
@@ -144,6 +156,8 @@ export default defineMessages({
   FORM_LABEL_DEFAULT_NOTIFICATION_SETTINGS: 'Default Notification Settings',
   FORM_LABEL_EXPIRE_GRACE_PERIOD: 'Grace Period',
   FORM_LABEL_EXPLICIT_CONTENT_FILTER: 'Explicit Media Content Filter',
+  FORM_LABEL_EXPLICIT_CONTENT_FILTER_CHANGE: 'Change Explicit Content Filter Level',
+  FORM_LABEL_EXPLICIT_CONTENT_FILTER_V3: 'Sensitive content filters',
   FORM_LABEL_INSTANT_INVITE_CHANNEL: 'Invite Channel',
   FORM_LABEL_JSON_API: 'JSON API',
   FORM_LABEL_MEMBERSHIP_EXPIRE_BEHAVIOR: 'Expired Membership Behavior',
@@ -157,13 +171,96 @@ export default defineMessages({
   FORM_LABEL_SYNCED_ROLE: 'Synced Role',
   FORM_LABEL_SYNCED_SUBS: 'Synced Subs',
   FORM_LABEL_SYSTEM_CHANNEL: 'System Messages Channel',
+  FORM_LABEL_VERIFICATION_LEVEL_CHANGE: 'Change Verification Level',
   GAME_PROFILE_PLATFORM_CONSOLE: 'Console',
   GAME_PROFILE_PLATFORM_DESKTOP: 'Desktop',
   GAME_PROFILE_PLATFORM_MOBILE: 'Mobile',
   GAME_PROFILE_PLATFORM_ROBLOX: 'Roblox',
   GET_STARTED: 'Get Started',
+  GUILD_ANTIRAID_SAFETY_CHANNEL_TITLE: 'Safety Notifications Channel',
+  GUILD_ANTIRAID_SAFETY_SETUP_ERROR: 'Something went wrong when enabling alerts. Please try again later.',
+  GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_CUSTOM_MESSAGE_CTA: 'Edit Custom Message',
+  GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_CUSTOM_MESSAGE_HELPER: 'A custom error message can be shown to members.',
+  GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_DESCRIPTION: 'Block messages containing these words from being posted.',
+  GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_DESCRIPTION_MENTION_SPAM:
+    'Block messages with an excessive # of unique mentions.',
+  GUILD_AUTOMOD_ACTIONS_BLOCK_MESSAGE_DESCRIPTION_ML_SPAM: 'Block messages with spam-like content from being posted.',
+  GUILD_AUTOMOD_ACTIONS_DISABLE_GUILD_COMMUNICATION_FOR_USER_DESCRIPTION:
+    "Temporarily disables a member's ability to send messages or join voice channels.",
+  GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_DESCRIPTION:
+    'Sends an alert containing the flagged message to a chosen channel.',
+  GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_DISPLAY_HELPER: '**(#{channelName})**',
+  GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_EDIT_HELPER: 'Alert message will be sent to **(#{channelName})**.',
+  GUILD_AUTOMOD_ACTIONS_HEADER: 'Choose a response',
+  GUILD_AUTOMOD_ACTIONS_QUARANTINE_USER_DESCRIPTION: 'Prevents a member from using text, voice, or other interactions.',
+  GUILD_AUTOMOD_ACTIONS_TIMEOUT_EDIT_HELPER:
+    'Members who use blocked words will be timed out for: **{friendlyDurationString}**',
+  GUILD_AUTOMOD_ACTIONS_TIMEOUT_EDIT_HELPER_MENTION_SPAM:
+    'Members who exceed your set mention limit will be timed out for: **{friendlyDurationString}**',
+  GUILD_AUTOMOD_ACTIONS_TIMEOUT_UPDATE_DURATION: 'Edit Duration',
+  GUILD_AUTOMOD_ACTIONS_USER_DISABLE_COMMUNICATION_DISPLAY_HELPER: '**({duration})**',
+  GUILD_AUTOMOD_ADD_ADDITIONAL_RULE: 'Create {ruleName}',
+  GUILD_AUTOMOD_ALLOW_LIST_SUBTITLE:
+    'Add words or phrases members are allowed to use, separated by a comma (cat, happy puppy, *cookie*)',
+  GUILD_AUTOMOD_ALLOW_LIST_TITLE: 'Allow words and phrases (optional)',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_DESCRIPTION_TEXT:
+    'Flag messages that contain profanity and more. (Support for English only)',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_PROFANITY_HEADER: 'Severe Profanity',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_PROFANITY_SUBTITLE: 'Extreme forms of swearing or cursing',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_SEXUAL_CONTENT_HEADER: 'Sexual Content',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_SEXUAL_CONTENT_SUBTITLE:
+    'Terms that refer to sexually explicit behavior or activity',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_SLURS_HEADER: 'Insults & Slurs',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_SLURS_SUBTITLE:
+    'Personally insulting terms and terms that may be considered hate speech',
+  GUILD_AUTOMOD_DEFAULT_KEYWORD_LIST_TRIGGER_DESCRIPTION: 'Select the type of language',
+  GUILD_AUTOMOD_DELETE_RULE: 'Delete Rule',
+  GUILD_AUTOMOD_EDIT_NO_CHANGES: 'Currently Editing "{ruleName}" Rule',
+  GUILD_AUTOMOD_EDIT_RULE: 'Edit Rule',
+  GUILD_AUTOMOD_ERROR_NO_ACTIONS: 'Please add at least one action to this rule.',
+  GUILD_AUTOMOD_EXEMPTION_HEADER: 'Allow certain roles or channels (optional)',
+  GUILD_AUTOMOD_EXEMPTION_HINT:
+    'Pssst — members with Admin and Manage Server permissions are always excluded from filter rules.',
   GUILD_AUTOMOD_EXEMPTION_SEARCH_CHANNEL_PLACEHOLDER: 'Enter channels...',
+  GUILD_AUTOMOD_EXEMPTION_SEARCH_PLACEHOLDER: 'Search channels or roles',
   GUILD_AUTOMOD_EXEMPTION_SEARCH_ROLE_PLACEHOLDER: 'Enter roles...',
+  GUILD_AUTOMOD_INPUT_FILTER_NAME: 'Rule Name',
+  GUILD_AUTOMOD_INPUT_FILTER_NAME_PLACEHOLDER: 'Enter a rule name',
+  GUILD_AUTOMOD_KEYWORDS_PLACEHOLDER: 'Enter 1 or more words or phrases',
+  GUILD_AUTOMOD_KEYWORD_ENTRY_HINT:
+    'Separate words or phrases with a comma (dog, cat, tiger) or new line. For each word, use * at the beginning, end, or both for partial matching.',
+  GUILD_AUTOMOD_KEYWORD_ERROR_INVALID_KEYWORD_LENGTH:
+    '{keyword} has an invalid length. Keywords must be between {min} and {max} characters.',
+  GUILD_AUTOMOD_KEYWORD_ERROR_NO_KEYWORDS_OR_REGEX: 'Please enter at least one keyword or one regex pattern.',
+  GUILD_AUTOMOD_KEYWORD_ERROR_TOO_MANY_KEYWORDS: 'Please enter no more than {limit} keywords.',
+  GUILD_AUTOMOD_KEYWORD_ERROR_TOO_MANY_REGEX: 'Please enter no more than {limit} regex patterns.',
+  GUILD_AUTOMOD_KEYWORD_FILTER_DESCRIPTION: 'Create your own filter to block specific language from your server.',
+  GUILD_AUTOMOD_KEYWORD_FILTER_HEADER_WORD_AND_REGEX_COUNT:
+    '({keywordCount, plural, one {# word} other {# words}}, {regexPatternCount, plural, one {# regex} other {# regexes}})',
+  GUILD_AUTOMOD_KEYWORD_FILTER_HEADER_WORD_COUNT: '({keywordCount, plural, one {# word} other {# words}})',
+  GUILD_AUTOMOD_KEYWORD_FILTER_TRIGGER_HEADER: 'Choose your words',
+  GUILD_AUTOMOD_KEYWORD_GENERIC_SAVE_ERROR: 'Please change any keywords that have errors and try again.',
+  GUILD_AUTOMOD_LEARN_MORE_LINK: '[Learn More]({helpUrl})',
+  GUILD_AUTOMOD_MENTION_SPAM_FILTER_DESCRIPTION: 'Block messages with an excessive # of role and user mentions',
+  GUILD_AUTOMOD_MENTION_SPAM_FILTER_RAID_DESCRIPTION: 'Enable mention raid detection',
+  GUILD_AUTOMOD_MENTION_SPAM_FILTER_RAID_DESCRIPTION_HINT: 'Allow automatic detection of mention raids in the server.',
+  GUILD_AUTOMOD_MENTION_SPAM_FILTER_TRIGGER_DESCRIPTION: 'Unique mentions (role + user) per message',
+  GUILD_AUTOMOD_MENTION_SPAM_FILTER_TRIGGER_DESCRIPTION_HINT: 'Limit the number of unique mentions in each message.',
+  GUILD_AUTOMOD_MENTION_SPAM_FILTER_TRIGGER_HEADER: 'Configure limits',
+  GUILD_AUTOMOD_MISSING_TIMEOUT_PERMISSIONS: '**Timeout Members** permission is required to configure this action.',
+  GUILD_AUTOMOD_ML_SPAM_FILTER_DESCRIPTION:
+    'Monitor messages, Forum posts, and threads for potentially spammy content or activity. (Support for English only)',
+  GUILD_AUTOMOD_ML_SPAM_FILTER_TRIGGER_HEADER: 'If message is suspected of being spam...',
+  GUILD_AUTOMOD_REGEX_ERROR_HELP:
+    'There are issues with your regex input. Please correct the highlighted errors above. [Need Help?]({helpArticle})',
+  GUILD_AUTOMOD_REGEX_GENERIC_SAVE_ERROR: 'Please change any regexes that have errors and try again.',
+  GUILD_AUTOMOD_REGEX_SUBTEXT:
+    'Use a new line for each regex pattern. Case-insensitive and global flags are applied by default (and other flags are not supported). Visit our [Help Center]({helpArticle}) for more info.',
+  GUILD_AUTOMOD_REGEX_TEXTAREA_TITLE: 'Use regex patterns for advanced matching (optional)',
+  GUILD_AUTOMOD_ROLES_EXEMPTION_HEADER: 'Allow certain roles (optional)',
+  GUILD_AUTOMOD_RULE_CONTEXT_MENU: 'Rule Context Menu',
+  GUILD_AUTOMOD_RULE_SETUP_BUTTON: 'Set Up',
+  GUILD_AUTOMOD_USER_PROFILE_FILTER_DESCRIPTION: "Block specific language in your member's usernames.",
   GUILD_PROFILE_SETTINGS_BANNER_COLOR_A11Y_LABEL: '{name}, {color}',
   GUILD_PROFILE_SETTINGS_BANNER_COLOR_BLACK: 'Black',
   GUILD_PROFILE_SETTINGS_BANNER_COLOR_BLUE: 'Blue',
@@ -206,6 +303,10 @@ export default defineMessages({
     'After saving this change, only admins and server subscribers can view channels and send messages on your server.',
   GUILD_ROLE_SUBSCRIPTION_FORMAT_ALL_CHANNELS_DIALOG_TITLE: 'Make entire server exclusive',
   GUILD_ROLE_SUBSCRIPTION_SETUP_FLAIR_PREVIEW_MESSAGE_TEXT: 'wow this looks so cool',
+  GUILD_SETTINGS_AUTOMOD_CONTENT_CATEGORY_TITLE: 'Content',
+  GUILD_SETTINGS_AUTOMOD_MEMBER_CATEGORY_TITLE: 'Members',
+  GUILD_SETTINGS_AUTOMOD_MESSAGE_FILTER_DESCRIPTION:
+    'Give your mods a break while keeping your server safe! Set up filters to moderate content and automate a custom response when they’re found, and AutoMod will make it happen.',
   GUILD_SETTINGS_COMMUNITY_DISABLE_PUBLIC_CONFIRM_DEFAULT_TITLE: 'Are you sure?',
   GUILD_SETTINGS_COMMUNITY_ENABLE_COMMUNITY: 'Enable Community',
   GUILD_SETTINGS_COMMUNITY_MOD_CHANNEL_HELP:
@@ -318,6 +419,54 @@ export default defineMessages({
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER: '72x72 minimum. 1:1 aspect ratio. PNG, JPG',
   GUILD_SETTINGS_PROFILE_DESCRIPTION:
     'Customize how your server appears in invite links and, if enabled, in Server Discovery and Announcement Channel messages',
+  GUILD_SETTINGS_REQ_MFA_BODY:
+    'Moderators must have two-factor authentication enabled to ban, kick, or timeout members and delete messages. Only the server owner can change this setting if they have 2FA enabled.',
+  GUILD_SETTINGS_REQ_MFA_LABEL: 'Require 2FA for moderator actions',
+  GUILD_SETTINGS_REQ_MFA_TOOLTIP:
+    'In order to change this setting, you must have 2FA enabled on your account. [Enable it here.](onClick)',
+  GUILD_SETTINGS_SAFETY_ACTIVITY_ALERTS_CHANNEL_REQUIRED: 'Select a channel to turn on Activity Alerts.',
+  GUILD_SETTINGS_SAFETY_CAPTCHA_RAID_PROTECTION: 'Raid Protection and CAPTCHA',
+  GUILD_SETTINGS_SAFETY_DM_SPAM_PROTECTION: 'DM and Spam Protection',
+  GUILD_SETTINGS_SAFETY_ENABLE_MODERATION_EXPERIENCE: 'Show Members In Channel List',
+  GUILD_SETTINGS_SAFETY_ENABLE_MODERATION_EXPERIENCE_DESCRIPTION:
+    "Enabling this will show the members page in the channel list, allowing you to quickly see who's recently joined your server, and find any users flagged for unusual activity.",
+  GUILD_SETTINGS_SAFETY_EVERYONE_RISKY_PERMISSIONS: 'Remove risky permissions from @everyone',
+  GUILD_SETTINGS_SAFETY_EVERYONE_RISKY_PERMISSIONS_DETAILS:
+    '@everyone currently has {numPerms, number} risky permissions enabled',
+  GUILD_SETTINGS_SAFETY_MFA_BODY:
+    'Moderators must have two-factor authentication enabled to ban, kick, or timeout members and delete messages.',
+  GUILD_SETTINGS_SAFETY_MFA_DISCOVERABLE_DISABLED_TOOLTIP: '2FA is required while this server is in Server Discovery',
+  GUILD_SETTINGS_SAFETY_MFA_NON_OWNER_DETAIL: 'Only the server owner can change this setting if they have 2FA enabled.',
+  GUILD_SETTINGS_SAFETY_MFA_NON_OWNER_TOOLTIP:
+    'This setting can only be changed by a server owner with 2FA enabled on their account.',
+  GUILD_SETTINGS_SAFETY_MFA_OWNER_DETAIL:
+    'To change this setting, first enable 2FA on your account [here](settingsHook).',
+  GUILD_SETTINGS_SAFETY_MFA_OWNER_TOOLTIP: 'To change this setting, first enable 2FA on your account.',
+  GUILD_SETTINGS_SAFETY_MODERATION_EXPERIENCE_IN_COMMUNITY:
+    'Becoming a community will automatically enable this experience for you.',
+  GUILD_SETTINGS_SAFETY_NOTIFICATIONS_CHANNEL_DESCRIPTION:
+    'Anyone with access to this text channel will be able to see the notifications.',
+  GUILD_SETTINGS_SAFETY_ON_BY_DEFAULT: 'This feature is on by default',
+  GUILD_SETTINGS_SAFETY_OVERVIEW_NUM_ENABLED: '{enabled, number} of {total, number} enabled',
+  GUILD_SETTINGS_SAFETY_PRUNE_ADMIN_DESCRIPTION:
+    'Only administrators and the server owner can prune inactive members when this setting is enabled.',
+  GUILD_SETTINGS_SAFETY_PRUNE_ADMIN_TITLE: 'Restrict member prune to admins',
+  GUILD_SETTINGS_SAFETY_RAID_ALERTS_DESCRIPTION:
+    'Receive notifications for DM or join activity that exceeds usual numbers for your server. Each notification will contain information about the activity, including time period and approximate number of joins or DMs.',
+  GUILD_SETTINGS_SAFETY_RAID_ALERTS_TITLE: 'Activity Alerts',
+  GUILD_SETTINGS_SAFETY_RAID_CAPTCHA: 'CAPTCHA suspicious accounts before they are able to join',
+  GUILD_SETTINGS_SAFETY_RAID_CAPTCH_RAID: 'CAPTCHA all accounts before they can join during a suspected raid',
+  GUILD_SETTINGS_SAFETY_SETUP_HEADER: 'Safety Setup',
+  GUILD_SETTINGS_SAFETY_SPAM_DM_NON_FRIENDS: 'Filter DMs from unknown users',
+  GUILD_SETTINGS_SAFETY_SPAM_DM_NON_FRIENDS_DESCRIPTION:
+    'Filter DMs from unknown users to Message Requests Inbox. Members must approve the request before they are able to respond.',
+  GUILD_SETTINGS_SAFETY_SPAM_DM_SUSPCIOUS_MESSAGES: 'Hide all messages from and delete suspected spammers',
+  GUILD_SETTINGS_SAFETY_SPAM_SUSPICIOUS_DMS: 'Hide DMs from suspicious users',
+  GUILD_SETTINGS_SAFETY_SPAM_SUSPICIOUS_DMS_DESCRIPTION:
+    'Send suspicious DMs to a separate Spam Inbox. Members can send a scam report or move it back to Inbox.',
+  GUILD_SETTINGS_SAFETY_SPAM_SUSPICIOUS_LINKS: 'Warn members before they visit outbound links',
+  GUILD_SETTINGS_SAFETY_VERIFICATION_DESCRIPTION:
+    'Members of the server must meet the following criteria before they can send messages. If a member has an assigned role and server onboarding is not enabled, this does not apply.',
   GUILD_SETTINGS_SECTION_TITLE_APPS: 'Apps',
   GUILD_SETTINGS_SECTION_TITLE_EXPRESSION: 'Expression',
   GUILD_SETTINGS_SECTION_TITLE_PEOPLE: 'People',
@@ -471,6 +620,7 @@ export default defineMessages({
   IMAGE_CROP_CONTROLS_GROUP_LABEL: 'Image editor, {filename}',
   IMAGE_UPLOAD_SCALE_VALUE_A11Y_LABEL: '{percent} percent',
   IMG_ALT_EMOJI: '{name} Emoji',
+  INCREMENT: 'Increment',
   INTEGRATIONS_ACCOUNT_DESCRIPTION: 'Enable {serviceName} integration for [{accountUrlText}]({accountUrl})',
   INTEGRATIONS_APPLICATION_ALL_CHANNELS: 'All Channels',
   INTEGRATIONS_APPLICATION_APPLICATION_WEBHOOK_PERMISSIONS:
@@ -752,9 +902,12 @@ export default defineMessages({
   ROLE_LINK_RULES_SUMMARY: 'Requirement Summary',
   ROLE_LINK_RULES_VALUE: 'Requirement Value',
   ROLE_PROMPT_ROLE_IS_POWERFUL: 'This role has potentially dangerous permissions: {permissions}.',
+  SAFETY_REMOVE_RISKY_PERMS_ARIA_LABEL: 'Item incomplete',
+  SAFETY_REMOVE_RISKY_PERMS_ARIA_LABEL_COMPLETE: 'Item completed',
   SAFETY_REMOVE_RISKY_PERMS_MODAL_SUBTITLE:
     'With one easy click you can disable risky permissions for the @everyone role',
   SAFETY_REMOVE_RISKY_PERMS_MODAL_TITLE: 'Remove risky permissions',
+  SAFETY_REMOVE_RISKY_PERMS_WARNING: 'Cannot disable risky permissions because this would revoke your own permissions.',
   SELF_DENY_PERMISSION_TITLE: "Pretty sure you don't want to do this",
   SERVER_DESCIPTION_EMPTY: 'Tell the world a bit about this server.',
   SERVER_DISCOVERY_CATEGORY: 'Category',
@@ -898,6 +1051,7 @@ export default defineMessages({
   STOP: 'Stop',
   SYNC: 'Sync',
   SYNC_REVOKED: 'Sync connection revoked! {user} must reconnect to {platformName} in their user settings.',
+  TOOLTIP_COMMUNITY_FEATURE_DISABLED: 'This option is not available for Community Servers.',
   TRANSFER_OWNERSHIP: 'Transfer Ownership',
   TRANSFER_OWNERSHIP_ACKNOWLEDGE:
     'I acknowledge that by transferring ownership of this server to **{username}**, it officially belongs to them.',
