@@ -2,6 +2,7 @@ import { getBadgeId } from '@discord/core';
 import { openMediaViewer, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
+import { addApp } from '@/features/apps';
 import {
   BadgeEditor,
   BadgeTooltip,
@@ -73,6 +74,7 @@ export const useProfileActions = (): UserProfileActions => {
       },
 
       onSendMessage: ({ id }) => void openConversation(id),
+      onAddApp: addApp,
       onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),
       onOpenAvatar: (_user, url) => openAvatar(url),
       onOpenMutualGuild: (guildId) => navigate(getChannelPath(guildId)),

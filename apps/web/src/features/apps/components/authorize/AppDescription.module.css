@@ -1,0 +1,12 @@
+.description {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-12);
+  gap: var(--space-4);
+}
+
+.toggle {
+  display: flex;
+  gap: var(--space-4);
+  cursor: pointer;
+}

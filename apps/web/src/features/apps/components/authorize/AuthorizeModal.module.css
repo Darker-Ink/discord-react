@@ -1,0 +1,12 @@
+.loading {
+  min-height: 270px;
+}
+
+.spinner {
+  position: fixed;
+  top: 50%;
+  inset-inline-start: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+}

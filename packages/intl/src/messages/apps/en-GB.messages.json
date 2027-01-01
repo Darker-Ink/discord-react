@@ -1,10 +1,16 @@
 {
+  "APPLICATION_REPORT_BEHAVIOR_TITLE": "The app’s behaviour",
+  "APPLICATION_REPORT_PROFILE_DESCRIPTION": "Avatar, banner image, username or display name, text descriptors or server tag",
+  "APPLICATION_REPORT_PROFILE_TITLE": "The app’s profile",
   "AUTHORIZE": "Authorise",
   "AUTHORIZED_APP": "**{installedApplicationName}** has been authorised and added to your apps!",
   "AUTHORIZED_APP_TO_SERVER": "**{installedApplicationName}** has been authorised and added to **{guildName}**.",
   "AUTHORIZED_GENERIC": "This application has been authorised and added to the server.",
   "AUTHORIZE_EDUCATION_SOCIAL_LAYER_FRIENDS": "Add your Discord friends in the game (you can have up to {maxFriends} friends)",
+  "AUTHORIZE_EDUCATION_SOCIAL_LAYER_FRIENDS_PUBLISHER": "Add your Discord friends in the games (you can have up to {maxFriends} friends)",
+  "AUTHORIZE_EDUCATION_SOCIAL_LAYER_HEADING_PUBLISHER": "This connection applies to all games played with your {applicationName} account. {applicationName}’s social experiences provide features powered by Discord. [Learn more]({learnMoreURL})",
   "AUTHORIZE_EDUCATION_SOCIAL_LAYER_PROMOTIONS": "Receive personalised content and promotions if your Discord settings allow it",
+  "AUTHORIZE_EDUCATION_SOCIAL_LAYER_PROMOTIONS_PUBLISHER": "Receive personalised content and promotions if your Discord settings allow it",
   "OAUTH2_CAN_READ_NOTICE": "This application **can** read your messages but **cannot** send messages as you.",
   "OAUTH2_DETAILS_PRIVACY_POLICY": "The Privacy Policy and Terms of Service of {application}'s developer apply to this application.",
   "OAUTH2_DETAILS_PRIVACY_POLICY_PUBLISHER": "{application}’s privacy policy and terms of service apply to all games.",
@@ -22,5 +28,6 @@
   "OAUTH2_SCOPE_GUILDS_MEMBERS_READ_WITH_VOICE": "Read member info (nickname, avatar, roles etc.) for servers you belong to",
   "OAUTH2_SCOPE_IDENTIFY": "Access your username, avatar and banner",
   "OAUTH2_SCOPE_RELATIONSHIPS_READ": "See your friends, pending friend requests and blocked users",
-  "OAUTH2_TITLE": "Authorise access to your account"
+  "OAUTH2_TITLE": "Authorise access to your account",
+  "OBSCURED_SURFACE_AGE_RESTRICTED_DESCRIPTION": "This content is age-restricted and can’t be viewed."
 }

@@ -2059,6 +2059,7 @@ export const HelpArticle = {
   ServerPrivacy: '7924992471191',
   ServerTags: '31444248479639',
   ServerTypes: '14078261239831',
+  SocialLayerConnections: '27893392334359',
   SpotifyAutoPause: '115002872212',
   SpotifyConnection: '360000167212',
   StreamFailed: '360040816151',

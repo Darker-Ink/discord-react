@@ -1,0 +1,27 @@
+.container {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+}
+
+.content {
+  pointer-events: none;
+  user-select: none;
+  filter: blur(60px);
+}
+
+.warning {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--space-12);
+  gap: var(--space-8);
+  text-align: center;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}

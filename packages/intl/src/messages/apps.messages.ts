@@ -3,6 +3,14 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './apps' };
 
 export default defineMessages({
+  APPLICATION_REPORT_BEHAVIOR_DESCRIPTION:
+    'Violations of the Developer Policy such as spam, targeted advertising, impersonation, etc.',
+  APPLICATION_REPORT_BEHAVIOR_TITLE: "The app's behavior",
+  APPLICATION_REPORT_PROFILE_DESCRIPTION:
+    'Avatar, banner image, username or display name, text descriptors, or server tag',
+  APPLICATION_REPORT_PROFILE_TITLE: "The app's profile",
+  APPLICATION_REPORT_TITLE: 'What do you want to report?',
+  APP_DIRECTORY_PARTNER: 'Partner',
   APP_LAUNCHER_SHOW_LESS: 'Show Less',
   APP_LAUNCHER_SHOW_MORE: 'Show More',
   AUTHORIZE: 'Authorize',
@@ -11,12 +19,20 @@ export default defineMessages({
   AUTHORIZED_GENERIC: 'This application has been authorized and added to the server.',
   AUTHORIZED_SUCCESS: 'Success!',
   AUTHORIZE_EDUCATION_SOCIAL_LAYER_ACTIVITY: 'Share your game activity with Discord',
+  AUTHORIZE_EDUCATION_SOCIAL_LAYER_ACTIVITY_PUBLISHER: 'Share your game activity with Discord',
   AUTHORIZE_EDUCATION_SOCIAL_LAYER_FRIENDS:
     'Add your Discord friends in the game (You can have up to {maxFriends} friends)',
+  AUTHORIZE_EDUCATION_SOCIAL_LAYER_FRIENDS_PUBLISHER:
+    'Add your Discord friends in the games (You can have up to {maxFriends} friends)',
   AUTHORIZE_EDUCATION_SOCIAL_LAYER_HEADING:
     'This game’s social experience is powered by Discord. [Learn more]({learnMoreURL})',
+  AUTHORIZE_EDUCATION_SOCIAL_LAYER_HEADING_PUBLISHER:
+    "This connection applies to all games played with your {applicationName} account. {applicationName}'s social experiences provide features powered by Discord. [Learn more]({learnMoreURL})",
   AUTHORIZE_EDUCATION_SOCIAL_LAYER_MESSAGING: 'Message Discord users from the game',
+  AUTHORIZE_EDUCATION_SOCIAL_LAYER_MESSAGING_PUBLISHER: 'Message Discord users from the games',
   AUTHORIZE_EDUCATION_SOCIAL_LAYER_PROMOTIONS:
+    'Receive personalized content and promotions if your Discord settings allow it',
+  AUTHORIZE_EDUCATION_SOCIAL_LAYER_PROMOTIONS_PUBLISHER:
     'Receive personalized content and promotions if your Discord settings allow it',
   OAUTH2_ADD_TO_GUILD: 'Add to server:',
   OAUTH2_ADD_TO_GUILD_DESCRIPTION: 'This requires you to have **Manage Server** permission in the server.',
@@ -136,6 +152,8 @@ export default defineMessages({
   OAUTH2_SCOPE_VOICE: 'Connect to voice on your behalf and see others who are in any voice channel or call',
   OAUTH2_TITLE: 'Authorize access to your account',
   OAUTH2_UNKNOWN_ERROR: 'Oops, something went wrong...',
+  OBSCURED_SURFACE_AGE_RESTRICTED_DESCRIPTION: "This content is age-restricted and can't be viewed.",
+  OBSCURED_SURFACE_AGE_RESTRICTED_HEADING: 'Age-Restricted Content',
   SCOPE_WEBHOOK_INCOMING_CHANNEL_PLACEHOLDER: 'Select a channel',
   SCOPE_WEBHOOK_INCOMING_DESCRIPTION: 'This allows the app to send messages to a channel on Discord.',
 });

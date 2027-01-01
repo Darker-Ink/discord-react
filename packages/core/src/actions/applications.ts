@@ -1,17 +1,18 @@
 import type { APIApplication, APITeam, ApplicationIntegrationType } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import { chunk } from '@core/lib';
-import type { User } from '@core/types';
+import type { Channel, Game, User } from '@core/types';
 import type { ActionContext } from './context';
 import { createBatch } from './createBatch';
 
-export type Application = APIApplication & {
-  /** The app of the company that it belongs to. */
-  parent_id?: string | null;
+export type Application = APIApplication &
+  Pick<Game, 'content_classification'> & {
+    /** The app of the company that it belongs to. */
+    parent_id?: string | null;
 
-  /** Where a game or its company connects its accounts with Discord. */
-  connection_entrypoint_url?: string | null;
-};
+    /** Where a game or its company connects its accounts with Discord. */
+    connection_entrypoint_url?: string | null;
+  };
 
 /** Access that the user gave an app. */
 export interface AppAuthorization {
@@ -43,7 +44,7 @@ export interface AuthorizeRequest {
 }
 
 export interface AuthorizeInfo {
-  application: APIApplication;
+  application: Application;
   user: User;
 
   /** The user gave it the same access before. */
@@ -51,7 +52,7 @@ export interface AuthorizeInfo {
 
   integration_type?: ApplicationIntegrationType;
   redirect_uri?: string | null;
-  bot?: User;
+  bot?: User & { approximate_guild_count?: number };
 
   /** Where the app can be added. */
   guilds?: { id: string; name: string; icon: string | null; mfa_level: number; permissions: string }[];
@@ -67,7 +68,23 @@ export interface AuthorizeAnswer {
   channelId?: string;
 
   permissions?: string;
+
+  /** The channel that's open. */
+  openChannel?: Pick<Channel, 'id' | 'type' | 'guild_id'>;
 }
+
+/** What an app has to tell people about itself, like `AppAuthorization.disclosures`. */
+export interface AppDisclosures {
+  disclosures: number[];
+
+  /** The user has seen these. */
+  acked_disclosures: number[];
+
+  all_acked: boolean;
+}
+
+/** What Discord gets instead of a channel when none is open. */
+const NO_LOCATION = { guild_id: '10000', channel_id: '10000', channel_type: 10000 };
 
 /** How many apps one request can have. */
 const MAX_APPLICATIONS = 50;
@@ -147,7 +164,9 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
     },
 
     /** Resolves with the address to go to next. */
-    authorize: async (request: AuthorizeRequest, { isAllowed, guildId, channelId, permissions }: AuthorizeAnswer) => {
+    authorize: async (request: AuthorizeRequest, answer: AuthorizeAnswer) => {
+      const { isAllowed, guildId, channelId, permissions, openChannel } = answer;
+
       const { location } = await rest.post<{ location: string }>(Routes.oauth2.authorize, {
         query: toAuthorizeQuery(request),
         body: {
@@ -156,10 +175,25 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
           ...(channelId && { [guildId ? 'webhook_channel_id' : 'channel_id']: channelId }),
           permissions,
           integration_type: request.integrationType,
+
+          location_context: {
+            ...NO_LOCATION,
+            ...(openChannel && { channel_id: openChannel.id, channel_type: openChannel.type }),
+            ...(openChannel?.guild_id && { guild_id: openChannel.guild_id }),
+          },
         },
       });
 
       return location;
+    },
+
+    getDisclosures: (applicationId: string) => {
+      return rest.get<AppDisclosures>(Routes.applications.disclosures(applicationId));
+    },
+
+    /** Remembers that the user has seen them. */
+    acceptDisclosures: (applicationId: string, disclosures: number[]) => {
+      return rest.post(Routes.applications.disclosures(applicationId), { body: { disclosures } });
     },
 
     /** Where an app can make a webhook. */

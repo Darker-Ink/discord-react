@@ -3,65 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { DiscordPermissionFlags, type DiscordPermissionName } from 'discord-mana';
 import { getPermissionName } from '@/features/server-settings/pages/audit-log/lib/permissionNames';
 import { usePermissionSections } from '@/features/server-settings/pages/roles/hooks/usePermissionSections';
-
-type PermissionKey = keyof typeof Permissions;
-
-/** In the order that Discord lists them for apps. */
-const PERMISSIONS: PermissionKey[] = [
-  'Administrator',
-  'ManageGuild',
-  'ManageRoles',
-  'ManageChannels',
-  'KickMembers',
-  'BanMembers',
-  'CreateInstantInvite',
-  'ManageNicknames',
-  'ChangeNickname',
-  'ManageGuildExpressions',
-  'CreateGuildExpressions',
-  'ManageWebhooks',
-  'ViewAuditLog',
-  'ViewChannel',
-  'ManageEvents',
-  'CreateEvents',
-  'ModerateMembers',
-  'ViewGuildInsights',
-  'ViewCreatorMonetizationAnalytics',
-  'UseExternalApps',
-  'SendMessages',
-  'SendMessagesInThreads',
-  'CreatePublicThreads',
-  'CreatePrivateThreads',
-  'SendTTSMessages',
-  'ManageMessages',
-  'ManageThreads',
-  'EmbedLinks',
-  'AttachFiles',
-  'ReadMessageHistory',
-  'MentionEveryone',
-  'AddReactions',
-  'UseExternalEmojis',
-  'UseExternalStickers',
-  'UseApplicationCommands',
-  'SendVoiceMessages',
-  'SendPolls',
-  'PinMessages',
-  'BypassSlowmode',
-  'ManageOfficialMessages',
-  'Connect',
-  'Speak',
-  'MuteMembers',
-  'DeafenMembers',
-  'MoveMembers',
-  'UseVAD',
-  'PrioritySpeaker',
-  'RequestToSpeak',
-  'Stream',
-  'UseEmbeddedActivities',
-  'UseSoundboard',
-  'UseExternalSounds',
-  'SetVoiceChannelStatus',
-];
+import { PERMISSION_KEYS } from '@/shared/lib/permissionNames';
 
 /** Names the permissions, split by whether they're in `permissions`. They're called like on the page of the roles. */
 export const usePermissionNames = (guild: Guild, permissions: bigint) => {
@@ -78,7 +20,7 @@ export const usePermissionNames = (guild: Guild, permissions: bigint) => {
   const granted: string[] = [];
   const denied: string[] = [];
 
-  for (const key of PERMISSIONS) {
+  for (const key of PERMISSION_KEYS) {
     const bit = Permissions[key];
     const list = (permissions & bit) === bit ? granted : denied;
 

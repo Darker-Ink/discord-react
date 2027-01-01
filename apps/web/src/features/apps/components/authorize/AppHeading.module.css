@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-16);
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border-subtle);
+}
+
+.dots {
+  display: flex;
+  margin: 0 var(--space-24);
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background-color: var(--channel-icon);
+  opacity: 0.1;
+}
+
+.header .tag {
+  margin-top: 4px;
+  margin-inline-start: var(--space-8);
+}

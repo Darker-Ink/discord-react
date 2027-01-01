@@ -1,0 +1,23 @@
+.features {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-24);
+  gap: var(--space-16);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+
+.text {
+  flex: 1;
+}
