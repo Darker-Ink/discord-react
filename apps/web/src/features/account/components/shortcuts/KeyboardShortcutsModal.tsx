@@ -8,9 +8,13 @@ import {
   Text,
   type ModalRenderProps,
 } from 'discord-mana';
-import { shortcutGroups, type ShortcutGroup } from '@/features/account/lib/keyboardShortcuts';
+import { SHORTCUT_GROUPS, SHORTCUTS_LIST_KEYS, type ShortcutGroup } from '@/shared/lib/keyboardShortcuts';
 import { DanceArrows } from './DanceArrows';
 import styles from './KeyboardShortcutsModal.module.css';
+
+const { messages, navigation, voiceAndVideo, chat, miscellaneous } = SHORTCUT_GROUPS;
+
+const GROUPS: ShortcutGroup[] = [messages, navigation, voiceAndVideo, chat, miscellaneous];
 
 const Group = ({ title, description, shortcuts }: ShortcutGroup) => (
   <section className={styles.group}>
@@ -42,14 +46,14 @@ export const KeyboardShortcutsModal = ({ transitionState }: ModalRenderProps) =>
   <ModalRoot transitionState={transitionState} size={ModalSize.DYNAMIC} aria-label={intl.string(t.KEYBINDS)}>
     <div className={styles.modal}>
       <Heading className={styles.title} variant="heading-xxl/medium" color="text-strong">
-        {intl.string(t.KEYBIND_DESCRIPTION_MODAL_TITLE)} <KeyCombo shortcut="mod+/" />
+        {intl.string(t.KEYBIND_DESCRIPTION_MODAL_TITLE)} <KeyCombo shortcut={SHORTCUTS_LIST_KEYS} />
       </Heading>
 
       <div className={styles.subtitle}>{intl.string(t.KEYBIND_DESCRIPTION_MODAL_SUBTITLE)}</div>
       <DanceArrows />
 
       <AdvancedScrollerAuto fade>
-        {shortcutGroups.map((group, index) => (
+        {GROUPS.map((group, index) => (
           <Group key={index} {...group} />
         ))}
       </AdvancedScrollerAuto>

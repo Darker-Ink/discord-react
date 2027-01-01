@@ -51,6 +51,49 @@ export interface PowerState {
   isLocked: boolean;
 }
 
+/** Keys that work while another app is in front. */
+export interface GlobalShortcut {
+  id: string;
+
+  /** The keys the way Electron writes them, like `Control+Shift+M`. */
+  accelerator: string;
+}
+
+export interface DesktopShortcuts {
+  /** In place of the ones from before. */
+  set: (shortcuts: GlobalShortcut[]) => void;
+
+  /** Only while the app is behind other windows. */
+  onPress: (listener: (id: string) => void) => void;
+}
+
+export interface SystemSettings {
+  opensOnStartup: boolean;
+
+  /** When the system opens it. */
+  startsMinimized: boolean;
+
+  /** Closing the window keeps the app running. */
+  minimizesToTray: boolean;
+
+  usesHardwareAcceleration: boolean;
+}
+
+export interface TrayLabels {
+  open: string;
+  quit: string;
+}
+
+export interface DesktopSystem {
+  getSettings: () => Promise<SystemSettings>;
+
+  /** Changing the hardware acceleration starts the app again. */
+  changeSettings: (changes: Partial<SystemSettings>) => Promise<void>;
+
+  /** The menu of the icon in the tray. */
+  setTrayLabels: (labels: TrayLabels) => void;
+}
+
 /** `window.desktop` in the Electron app. */
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
@@ -58,4 +101,6 @@ export interface DesktopBridge {
   tokenStore: TokenStore;
   window: DesktopWindow;
   power: DesktopPower;
+  shortcuts: DesktopShortcuts;
+  system: DesktopSystem;
 }

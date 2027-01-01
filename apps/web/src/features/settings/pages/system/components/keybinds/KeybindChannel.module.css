@@ -1,0 +1,25 @@
+.channel {
+  grid-column: 1 / -1;
+  margin-top: var(--space-12);
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+}
+
+.selected {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin-inline-end: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  pointer-events: none;
+}
+
+.empty {
+  padding-inline: 16px;
+}

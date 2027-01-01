@@ -83,3 +83,9 @@
   line-height: 18px;
   opacity: 0.6;
 }
+
+.small {
+  font-size: 12px;
+  line-height: 34px;
+  opacity: 1;
+}

@@ -1,0 +1,28 @@
+.keybind {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.action {
+  grid-column: 1;
+}
+
+.shortcut {
+  grid-column: 2;
+}
+
+.controls {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-inline-start: var(--space-24);
+  padding-top: var(--space-24);
+}
+
+.description {
+  grid-column: 1;
+  margin-top: 2px;
+}

@@ -2,6 +2,7 @@ import { BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { isAppUrl, START_URL } from '@desktop/appUrl';
 import { openExternalLink } from '@desktop/externalLinks';
+import { canHideInTray, isStartingMinimized } from '@desktop/system';
 import { delayClose } from './delayClose';
 
 export const createWindow = () => {
@@ -29,7 +30,14 @@ export const createWindow = () => {
     },
   });
 
-  window.once('ready-to-show', () => window.show());
+  window.once('ready-to-show', () => {
+    if (!isStartingMinimized()) {
+      window.show();
+    } else if (!canHideInTray()) {
+      window.minimize();
+    }
+  });
+
   delayClose(window);
 
   window.webContents.setWindowOpenHandler(({ url }) => {

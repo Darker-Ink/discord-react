@@ -1,3 +1,4 @@
+import { closeModal, isModalOpen } from 'discord-mana';
 import { navigate } from 'wouter/use-browser-location';
 import { renderQuickSwitcherMenu } from '@/features/account/components/quick-switcher/QuickSwitcherMenu';
 import { openConversation } from '@/features/dms';
@@ -8,7 +9,7 @@ import { getChannelPath, getOpenGuildId } from '@/shared/lib/routes';
 import { getData } from './quickSwitcher/getData';
 import { parseSearch, searchQuickSwitcher } from './quickSwitcher/searchQuickSwitcher';
 import type { QuickSwitcherResult } from './quickSwitcher/types';
-import { quickSwitcher } from './toolModals';
+import { QUICK_SWITCHER_KEY, quickSwitcher } from './toolModals';
 
 const MAX_MEMBERS = 100;
 
@@ -59,4 +60,12 @@ export const openQuickSwitcher = () => {
     onSelect: (result) => void goTo(result),
     renderMenu: renderQuickSwitcherMenu,
   });
+};
+
+export const toggleQuickSwitcher = () => {
+  if (isModalOpen(QUICK_SWITCHER_KEY)) {
+    closeModal(QUICK_SWITCHER_KEY);
+  } else {
+    void openQuickSwitcher();
+  }
 };

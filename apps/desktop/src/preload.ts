@@ -1,6 +1,8 @@
 import type { DesktopBridge, PowerState } from '@discord/core';
 import { contextBridge, ipcRenderer } from 'electron';
 import { POWER_CHANNELS } from './power/channels';
+import { SHORTCUT_CHANNELS } from './shortcuts/channels';
+import { SYSTEM_CHANNELS } from './system/channels';
 import { TOKEN_CHANNELS } from './tokenStore/channels';
 import { WINDOW_CHANNELS } from './window/channels';
 
@@ -35,6 +37,20 @@ const bridge: DesktopBridge = {
     onChange: (listener) => {
       ipcRenderer.on(POWER_CHANNELS.change, (_event, state: PowerState) => listener(state));
     },
+  },
+
+  shortcuts: {
+    set: (shortcuts) => ipcRenderer.send(SHORTCUT_CHANNELS.set, shortcuts),
+
+    onPress: (listener) => {
+      ipcRenderer.on(SHORTCUT_CHANNELS.press, (_event, id: string) => listener(id));
+    },
+  },
+
+  system: {
+    getSettings: () => ipcRenderer.invoke(SYSTEM_CHANNELS.getSettings),
+    changeSettings: (changes) => ipcRenderer.invoke(SYSTEM_CHANNELS.changeSettings, changes),
+    setTrayLabels: (labels) => ipcRenderer.send(SYSTEM_CHANNELS.setTrayLabels, labels),
   },
 };
 

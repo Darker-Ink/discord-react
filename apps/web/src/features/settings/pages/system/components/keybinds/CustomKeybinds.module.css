@@ -1,0 +1,9 @@
+.keybinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  column-gap: var(--space-16);
+}
+
+.divider {
+  grid-column: 1 / -1;
+}

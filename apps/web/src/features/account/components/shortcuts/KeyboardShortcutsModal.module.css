@@ -13,6 +13,7 @@
 
 .title {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--space-20);
   margin: 0 0 5px;
@@ -23,6 +24,7 @@
 }
 
 .subtitle {
+  flex: none;
   padding: 0 var(--space-40) var(--space-20);
   border-bottom: 1px solid var(--opacity-black-8);
   color: var(--text-default);

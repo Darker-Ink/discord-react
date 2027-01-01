@@ -1,4 +1,5 @@
 import { app, type BrowserWindow } from 'electron';
+import { canHideInTray } from '@desktop/system';
 import { WINDOW_CHANNELS } from './channels';
 
 /** The page may hang, or be offline. */
@@ -29,6 +30,12 @@ export const delayClose = (window: BrowserWindow) => {
     }
 
     event.preventDefault();
+
+    if (!isQuitting && canHideInTray()) {
+      window.hide();
+
+      return;
+    }
 
     if (isClosing) {
       return;

@@ -19,6 +19,8 @@ export interface RowContentProps {
   /** At the end of the row. */
   trailing?: string;
 
+  hasSmallTrailing?: boolean;
+
   mentions?: number;
   isLowImportance?: boolean;
   isUnread?: boolean;
@@ -34,6 +36,7 @@ export const RowContent = ({
   note,
   username,
   trailing,
+  hasSmallTrailing = false,
   mentions = 0,
   isLowImportance = false,
   isUnread = false,
@@ -56,6 +59,6 @@ export const RowContent = ({
       {note && <span className={styles.note}>{note}</span>}
     </div>
 
-    {trailing && <div className={styles.trailing}>{trailing}</div>}
+    {trailing && <div className={clsx(styles.trailing, { [styles.small]: hasSmallTrailing })}>{trailing}</div>}
   </div>
 );

@@ -1,4 +1,6 @@
+import { startKeybinds } from '@/features/keybinds';
 import { client } from '@/shared/lib/client';
+import { startLabelingTray } from './labelTray';
 import { startAwayReports } from './reportAway';
 import { startSavingBeforeClose } from './saveBeforeClose';
 
@@ -9,4 +11,6 @@ export const startBackground = () => {
 
   startSavingBeforeClose();
   startAwayReports();
+  startKeybinds();
+  startLabelingTray();
 };

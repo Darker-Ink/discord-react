@@ -1,12 +1,14 @@
 import { defineModal } from '@/features/modals';
 
+export const QUICK_SWITCHER_KEY = 'quick-switcher';
+
 /** `search` is usually `searchQuickSwitcher`. */
 export const quickSwitcher = defineModal(
   () =>
     import('@/features/account/components/quick-switcher/QuickSwitcherModal').then(
       (module) => module.QuickSwitcherModal,
     ),
-  { modalKey: 'quick-switcher', instant: true },
+  { modalKey: QUICK_SWITCHER_KEY, instant: true },
 );
 
 export const keyboardShortcuts = defineModal(

@@ -1,0 +1,72 @@
+.recorder {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 44px;
+  border: 1px solid var(--input-border-default);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-background-default);
+  cursor: pointer;
+  transition: border 0.15s ease;
+}
+
+.recorder:not(.disabled, .recording):is(:hover, :focus-within) {
+  border-color: var(--border-strong);
+}
+
+.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.recording {
+  border-color: hsl(var(--red-400-hsl) / 0.6);
+  color: var(--text-feedback-critical);
+  animation: keybind-recorder-glow 1s ease-in infinite;
+}
+
+.keys {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding-block: 10px;
+  padding-inline: 10px 0;
+  border: none;
+  background: none;
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.keys::placeholder {
+  color: var(--input-placeholder-text-default);
+}
+
+.recording .keys {
+  color: var(--text-feedback-critical);
+}
+
+.recording .keys::placeholder {
+  color: transparent;
+}
+
+.button {
+  max-width: 128px;
+  padding: 4px;
+}
+
+@keyframes keybind-recorder-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 6px hsl(var(--red-400-hsl) / 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 10px hsl(var(--red-400-hsl) / 0.6);
+  }
+}

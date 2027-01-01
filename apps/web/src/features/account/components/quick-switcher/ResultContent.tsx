@@ -21,7 +21,7 @@ const LINK_ICONS = { invite: MagicDoorIcon, message: ChatArrowRightIcon, noAcces
 
 interface ChannelContentProps extends Pick<
   RowContentProps,
-  'note' | 'mentions' | 'isLowImportance' | 'isUnread' | 'children'
+  'note' | 'mentions' | 'isLowImportance' | 'isUnread' | 'hasSmallTrailing' | 'children'
 > {
   result: ChannelEntry;
 }
@@ -38,10 +38,13 @@ const ChannelContent = ({ result: { channel, guildName }, ...props }: ChannelCon
 
 interface ResultContentProps {
   result: QuickSwitcherResult;
+
+  /** For a channel's server. */
+  hasSmallServerName?: boolean;
 }
 
 /** How each kind of result looks. */
-export const ResultContent = ({ result }: ResultContentProps) => {
+export const ResultContent = ({ result, hasSmallServerName }: ResultContentProps) => {
   switch (result.type) {
     case 'user':
       return (
@@ -104,6 +107,7 @@ export const ResultContent = ({ result }: ResultContentProps) => {
           mentions={result.mentions}
           isLowImportance={result.isLowImportance}
           isUnread={result.isUnread}
+          hasSmallTrailing={hasSmallServerName}
         />
       );
   }

@@ -8,12 +8,21 @@ interface QuickSwitcherRowProps {
   id: string;
   row: Row;
   isSelected: boolean;
+  hasSmallServerName?: boolean;
   onHover: () => void;
   onClick: () => void;
   onContextMenu: (event: MouseEvent<HTMLElement>) => void;
 }
 
-export const QuickSwitcherRow = ({ id, row, isSelected, onHover, onClick, onContextMenu }: QuickSwitcherRowProps) => {
+export const QuickSwitcherRow = ({
+  id,
+  row,
+  isSelected,
+  hasSmallServerName,
+  onHover,
+  onClick,
+  onContextMenu,
+}: QuickSwitcherRowProps) => {
   if (row.type === 'header') {
     return (
       <div className={styles.header}>
@@ -33,7 +42,7 @@ export const QuickSwitcherRow = ({ id, row, isSelected, onHover, onClick, onCont
       onClick={onClick}
       onContextMenu={onContextMenu}
     >
-      <ResultContent result={row} />
+      <ResultContent result={row} hasSmallServerName={hasSmallServerName} />
     </div>
   );
 };

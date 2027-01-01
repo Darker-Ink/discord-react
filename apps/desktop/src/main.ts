@@ -4,6 +4,8 @@ import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
+import { serveShortcuts } from './shortcuts';
+import { applySystemSettings, serveSystem } from './system';
 import { serveTokenStore } from './tokenStore';
 import { setUserAgent } from './userAgent';
 import { createWindow, focusWindow, serveWindow, watchQuit } from './window';
@@ -11,6 +13,7 @@ import { createWindow, focusWindow, serveWindow, watchQuit } from './window';
 const start = async () => {
   registerAppScheme();
   setUserAgent();
+  applySystemSettings();
 
   // Windows shows notifications and groups windows under this id.
   app.setAppUserModelId(APP_ID);
@@ -30,6 +33,8 @@ const start = async () => {
   serveTokenStore();
   serveWindow();
   servePower();
+  serveShortcuts();
+  serveSystem(focusWindow);
   serveApp();
   createWindow();
 
