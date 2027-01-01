@@ -137,8 +137,10 @@ export interface MessageProps {
   onReactionClick?: ReactionsProps['onReactionClick'];
   /** Clicking the reply bar (the client jumps to the replied message). */
   onClickReply?: MouseEventHandler<HTMLElement>;
-  /** Content for the tooltip of a reaction, e.g. who reacted. */
-  renderReactionTooltip?: ReactionsProps['renderTooltip'];
+  /** Puts something around a reaction, e.g. a popout with who reacted. */
+  renderReaction?: ReactionsProps['renderReaction'];
+  /** The reactions can only be looked at. */
+  areReactionsReadOnly?: boolean;
   /** After the reactions: the button that adds another one. */
   addReactionButton?: ReactNode;
   /** After the author's name and role icon. */
@@ -209,7 +211,8 @@ type AccessoriesProps = Pick<
   | 'onSuppressEmbeds'
   | 'shouldDisableInteractiveComponents'
   | 'onReactionClick'
-  | 'renderReactionTooltip'
+  | 'renderReaction'
+  | 'areReactionsReadOnly'
   | 'addReactionButton'
   | 'accessories'
   | 'now'
@@ -225,7 +228,8 @@ const MessageAccessories = (props: AccessoriesProps) => {
     onSuppressEmbeds,
     shouldDisableInteractiveComponents,
     onReactionClick,
-    renderReactionTooltip,
+    renderReaction,
+    areReactionsReadOnly,
     addReactionButton,
     accessories,
     now,
@@ -304,7 +308,8 @@ const MessageAccessories = (props: AccessoriesProps) => {
         <Reactions
           message={message}
           onReactionClick={onReactionClick}
-          renderTooltip={renderReactionTooltip}
+          renderReaction={renderReaction}
+          readOnly={areReactionsReadOnly}
           addButton={addReactionButton}
         />
       ) : null}
@@ -340,7 +345,8 @@ const MessageBody = ({
   onClickReply,
   authorBadge,
   onReactionClick,
-  renderReactionTooltip,
+  renderReaction,
+  areReactionsReadOnly,
   addReactionButton,
   isGroupStart = true,
   shouldDisableInteractiveComponents,
@@ -523,7 +529,8 @@ const MessageBody = ({
           onSuppressEmbeds={onSuppressEmbeds}
           shouldDisableInteractiveComponents={shouldDisableInteractiveComponents}
           onReactionClick={onReactionClick}
-          renderReactionTooltip={renderReactionTooltip}
+          renderReaction={renderReaction}
+          areReactionsReadOnly={areReactionsReadOnly}
           addReactionButton={addReactionButton}
           accessories={accessories}
           isBlocked={automodNotice != null}

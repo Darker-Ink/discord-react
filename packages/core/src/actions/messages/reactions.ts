@@ -1,6 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { ME, ReactionType, Routes } from '@core/constants';
 import type { ReactionEmoji } from '@core/events';
+import { getReactorsKey } from '@core/stores';
 import type { MessageReference, User } from '@core/types';
 import { createUnarchiver } from './unarchive';
 
@@ -19,6 +20,9 @@ export interface ReactionOptions {
   /** The colors of the emoji, for the effect until Discord sends its own. */
   colors?: string[];
 }
+
+/** As many people as the popout of a reaction names. */
+const FIRST_REACTORS = 3;
 
 /** How routes name an emoji. */
 const toName = ({ id, name }: ReactionEmoji) => (id ? `${name}:${id}` : (name ?? ''));
@@ -59,6 +63,25 @@ export const createReactionActions = (context: ActionContext) => {
 
       throw error;
     }
+  };
+
+  /** Some of the people who reacted with an emoji. `after` is the id of the last one of the page before. */
+  const getReactors = async (
+    message: MessageReference,
+    emoji: ReactionEmoji,
+    limit: number,
+    isBurst = false,
+    after?: string,
+  ) => {
+    const type = getType({ isBurst });
+
+    const users = await rest.get<User[]>(Routes.messages.reaction(message.channel_id, message.id, toName(emoji)), {
+      query: { limit, after, type },
+    });
+
+    dispatcher.dispatch('REACTORS_LOADED', { messageId: message.id, emoji, type, users });
+
+    return users;
   };
 
   return {
@@ -103,23 +126,22 @@ export const createReactionActions = (context: ActionContext) => {
       await rest.delete(Routes.messages.reaction(message.channel_id, message.id, toName(emoji)));
     },
 
-    /** Some of the people who reacted with an emoji. `after` is the id of the last one of the page before. */
-    getReactors: async (
-      message: MessageReference,
-      emoji: ReactionEmoji,
-      limit: number,
-      isBurst = false,
-      after?: string,
-    ) => {
+    getReactors,
+
+    /**
+     * Loads the first people who reacted into the `reactors` store. Only once until the next connection, also when it
+     * fails, because events keep the list right.
+     */
+    loadReactors: async (message: MessageReference, emoji: ReactionEmoji, isBurst = false) => {
       const type = getType({ isBurst });
 
-      const users = await rest.get<User[]>(Routes.messages.reaction(message.channel_id, message.id, toName(emoji)), {
-        query: { limit, after, type },
-      });
+      if (getReactorsKey(message.id, emoji, type) in stores.reactors.getState().reactors) {
+        return;
+      }
 
-      dispatcher.dispatch('REACTORS_LOADED', { messageId: message.id, emoji, type, users });
+      dispatcher.dispatch('REACTORS_LOADED', { messageId: message.id, emoji, type, users: [] });
 
-      return users;
+      await getReactors(message, emoji, FIRST_REACTORS, isBurst).catch(() => undefined);
     },
   };
 };

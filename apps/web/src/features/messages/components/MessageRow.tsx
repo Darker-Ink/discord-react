@@ -34,7 +34,7 @@ import { MessageMenu } from './MessageMenu';
 import styles from './MessageRow.module.css';
 import { MessageToolbar, UnsentToolbar } from './MessageToolbar';
 import { NewMemberBadge } from './NewMemberBadge';
-import { ReactorsTooltip } from './ReactorsTooltip';
+import { ReactionPill } from './ReactionPill';
 import { UploadProgress } from './UploadProgress';
 
 interface MessageRowProps {
@@ -153,7 +153,12 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           onReactionClick={(emoji, { burst }) => {
             toggleReaction(message, emoji, { isBurst: burst, location: ReactionLocation.Inline });
           }}
-          renderReactionTooltip={(reaction) => <ReactorsTooltip message={message} reaction={reaction} />}
+          areReactionsReadOnly={!channelAbilities.canUseReactions}
+          renderReaction={(reaction, pill) => (
+            <ReactionPill message={message} reaction={reaction}>
+              {pill}
+            </ReactionPill>
+          )}
           addReactionButton={abilities.canReact ? <AddReactionButton message={message} /> : undefined}
           onSuppressEmbeds={abilities.canSuppressEmbeds ? (event) => suppressEmbeds(message, event) : undefined}
           onClickReply={

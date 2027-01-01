@@ -10,7 +10,7 @@ import { getChannelPath } from '@/shared/lib/routes';
 import { getChannelIcon } from '@/shared/lib/channelIcon';
 import type { ChannelItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
-import { useHoverDelay } from '@/features/channel-list/hooks/useHoverDelay';
+import { useHoverDelay } from '@/shared/hooks/useHoverDelay';
 import { usePostCounts } from '@/features/channel-list/hooks/usePostCounts';
 import { ChannelActions } from './ChannelActions';
 import { ChannelMenu } from './ChannelMenu';

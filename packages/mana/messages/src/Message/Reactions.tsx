@@ -1,13 +1,6 @@
 import { memo, type MouseEvent, type ReactNode } from 'react';
 import clsx from 'clsx';
-import {
-  Clickable,
-  isThemeDark,
-  RichTooltipProvider,
-  Tooltip,
-  useDecorations,
-  useThemeContext,
-} from '@discord-mana/components';
+import { Clickable, isThemeDark, useDecorations, useThemeContext } from '@discord-mana/components';
 import { Emoji, type EmojiSize } from '../Emoji/Emoji';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getMessageReactionsId } from './MessageHeader';
@@ -63,8 +56,8 @@ export interface ReactionsProps {
   onReactionClick?: (emoji: APIReactionEmoji, options: { me: boolean; burst: boolean }) => void;
   /** Makes the pills read-only (the client does without permission to react). */
   readOnly?: boolean;
-  /** Content for a reaction's tooltip, e.g. who reacted. */
-  renderTooltip?: (reaction: MessageReaction) => ReactNode;
+  /** Puts something around a pill, e.g. a popout with who reacted. */
+  renderReaction?: (reaction: MessageReaction, pill: ReactNode) => ReactNode;
   /** After the pills: the button that adds another reaction. */
   addButton?: ReactNode;
 }
@@ -73,7 +66,7 @@ export interface ReactionProps {
   reaction: MessageReaction;
   readOnly?: boolean;
   onReactionClick?: ReactionsProps['onReactionClick'];
-  renderTooltip?: ReactionsProps['renderTooltip'];
+  renderReaction?: ReactionsProps['renderReaction'];
   /** Hides the count (the forum's default reaction, which nobody used yet). */
   hideCount?: boolean;
   /** Sizes the pill with the chat's font scale (rem), like the message list; `false` uses pixels. */
@@ -89,7 +82,7 @@ export const Reaction = memo(
     reaction,
     readOnly = false,
     onReactionClick,
-    renderTooltip,
+    renderReaction,
     hideCount = false,
     useChatFontScaling = true,
     emojiSize = 'reaction',
@@ -155,29 +148,20 @@ export const Reaction = memo(
         </Clickable>
       </div>
     );
-    if (renderTooltip == null) return <div>{pill}</div>;
-    return (
-      // The content is only for sight, so it isn't rendered (and loaded) before it shows.
-      <RichTooltipProvider isRichTooltip>
-        <Tooltip
-          asContainer
-          ariaHidden
-          __unsupportedReactNodeAsText={renderTooltip(reaction)}
-          delay={500}
-          spacing={8}
-          hasCaret={false}
-        >
-          {pill}
-        </Tooltip>
-      </RichTooltipProvider>
-    );
+    return renderReaction?.(reaction, pill) ?? <div>{pill}</div>;
   },
 );
 
 Reaction.displayName = 'Reaction';
 
 /** The reaction pills under a message (chat font scaling, like the message list). */
-export const Reactions = ({ message, onReactionClick, readOnly = false, renderTooltip, addButton }: ReactionsProps) => {
+export const Reactions = ({
+  message,
+  onReactionClick,
+  readOnly = false,
+  renderReaction,
+  addButton,
+}: ReactionsProps) => {
   const reactions = getMessageReactions(message.reactions ?? []);
   if (reactions.length === 0) return null;
   return (
@@ -189,7 +173,7 @@ export const Reactions = ({ message, onReactionClick, readOnly = false, renderTo
           reaction={reaction}
           readOnly={readOnly}
           onReactionClick={onReactionClick}
-          renderTooltip={renderTooltip}
+          renderReaction={renderReaction}
         />
       ))}
       {addButton}

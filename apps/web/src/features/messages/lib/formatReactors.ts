@@ -2,15 +2,15 @@ import { intl, t } from '@discord/i18n';
 
 /** By the number of names. `more` is for when other people reacted too. */
 const TEXTS = [
-  { all: t.REACTION_TOOLTIP_1, more: t.REACTION_TOOLTIP_1_N },
-  { all: t.REACTION_TOOLTIP_2, more: t.REACTION_TOOLTIP_2_N },
-  { all: t.REACTION_TOOLTIP_3, more: t.REACTION_TOOLTIP_3_N },
+  { all: t.REACTION_TOOLTIP_1, more: t.REACTION_TOOLTIP_1_N_INTERACTIVE },
+  { all: t.REACTION_TOOLTIP_2, more: t.REACTION_TOOLTIP_2_N_INTERACTIVE },
+  { all: t.REACTION_TOOLTIP_3, more: t.REACTION_TOOLTIP_3_N_INTERACTIVE },
 ];
 
 const BURST_TEXTS = [
-  { all: t.BURST_REACTION_TOOLTIP_1, more: t.BURST_REACTION_TOOLTIP_1_N },
-  { all: t.BURST_REACTION_TOOLTIP_2, more: t.BURST_REACTION_TOOLTIP_2_N },
-  { all: t.BURST_REACTION_TOOLTIP_3, more: t.BURST_REACTION_TOOLTIP_3_N },
+  { all: t.BURST_REACTION_TOOLTIP_1, more: t.BURST_REACTION_TOOLTIP_1_N_INTERACTIVE },
+  { all: t.BURST_REACTION_TOOLTIP_2, more: t.BURST_REACTION_TOOLTIP_2_N_INTERACTIVE },
+  { all: t.BURST_REACTION_TOOLTIP_3, more: t.BURST_REACTION_TOOLTIP_3_N_INTERACTIVE },
 ];
 
 interface ReactorsOptions {
@@ -21,12 +21,12 @@ interface ReactorsOptions {
   isBurst: boolean;
 }
 
-/** ":leaves: reacted by Otto, June, Kit, and 4 others". There has to be a name. */
+/** ":leaves: reacted by Otto, June, Kit, and 4 others". There has to be a name. The others look like a link. */
 export const formatReactors = (names: string[], { count, emojiName, isBurst }: ReactorsOptions) => {
-  const shown = names.slice(0, TEXTS.length);
-  const [a, b = '', c = ''] = shown;
-  const { all, more } = (isBurst ? BURST_TEXTS : TEXTS)[shown.length - 1];
-  const others = Math.max(0, count - shown.length);
+  const [a, b = '', c = ''] = names;
+  const { all, more } = (isBurst ? BURST_TEXTS : TEXTS)[names.length - 1];
+  const others = Math.max(0, count - names.length);
 
-  return intl.formatToPlainString(others > 0 ? more : all, { emojiName, a, b, c, n: others });
+  // The click is for everything around the text.
+  return intl.format(others > 0 ? more : all, { emojiName, a, b, c, n: others, onClick: () => undefined });
 };

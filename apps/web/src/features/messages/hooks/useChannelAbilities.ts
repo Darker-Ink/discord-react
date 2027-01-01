@@ -1,8 +1,10 @@
-import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
+import { isLurking, isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
 import { useMemo } from 'react';
+import { useTimeoutEnd } from '@/features/composer/hooks/useTimeoutEnd';
 import { useThreadPrivacy } from '@/features/threads/hooks/useThreadPrivacy';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import type { ChannelAbilities } from '@/features/messages/lib/getAbilities';
+import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 
 /** What the user can do with messages in the channel. Everyone can do most things in direct messages. */
@@ -12,14 +14,18 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
   const canSend = useCanSend(channel);
   const isLocked = isThread(channel) && channel.thread_metadata?.locked === true && !can(Permissions.ManageThreads);
 
+  const isTimedOut = useTimeoutEnd(channel) !== null;
+  const isVisitor = isLurking(useGuild(channel.guild_id), useMember(channel.guild_id, useCurrentUser()?.id));
+
   const canAddReactions = !isLocked && can(Permissions.AddReactions | Permissions.ReadMessageHistory);
+  const canUseReactions = !(isLocked && channel.thread_metadata?.archived) && !isTimedOut && !isVisitor;
   const canManageMessages = !isPrivate && !isLocked && can(Permissions.ManageMessages);
   const canPin = isPrivate || (!isLocked && can(Permissions.PinMessages));
 
   const { canBePublic: canStartThreads } = useThreadPrivacy(channel);
 
   return useMemo(
-    () => ({ canSend, canAddReactions, canManageMessages, canPin, canStartThreads }),
-    [canSend, canAddReactions, canManageMessages, canPin, canStartThreads],
+    () => ({ canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads }),
+    [canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads],
   );
 };

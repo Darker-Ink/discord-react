@@ -5,6 +5,10 @@ import { isSystemMessage, MessageFlags, MessageType, UndocumentedMessageType } f
 export interface ChannelAbilities {
   canSend: boolean;
   canAddReactions: boolean;
+
+  /** Joining in with reactions that are already there doesn't need a permission. */
+  canUseReactions: boolean;
+
   canManageMessages: boolean;
   canPin: boolean;
   canStartThreads: boolean;

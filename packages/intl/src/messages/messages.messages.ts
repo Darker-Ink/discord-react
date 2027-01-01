@@ -48,11 +48,17 @@ export default defineMessages({
   BUILD_OVERRIDE_LINK_COPY: 'Copy Link',
   BURST_REACTION_TOOLTIP_1: '{emojiName} Super reacted by {a}',
   BURST_REACTION_TOOLTIP_1_N: '{emojiName} Super reacted by {a} and {n, plural, one {# other} other {# others}}',
+  BURST_REACTION_TOOLTIP_1_N_INTERACTIVE:
+    '{emojiName} Super reacted by {a} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   BURST_REACTION_TOOLTIP_2: '{emojiName} Super reacted by {a} and {b}',
   BURST_REACTION_TOOLTIP_2_N: '{emojiName} Super reacted by {a}, {b}, and {n, plural, one {# other} other {# others}}',
+  BURST_REACTION_TOOLTIP_2_N_INTERACTIVE:
+    '{emojiName} Super reacted by {a}, {b}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   BURST_REACTION_TOOLTIP_3: '{emojiName} Super reacted by {a}, {b}, and {c}',
   BURST_REACTION_TOOLTIP_3_N:
     '{emojiName} Super reacted by {a}, {b}, {c}, and {n, plural, one {# other} other {# others}}',
+  BURST_REACTION_TOOLTIP_3_N_INTERACTIVE:
+    '{emojiName} Super reacted by {a}, {b}, {c}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   BUTTON_LINK_ACTIONS: 'Button Link Actions',
   CHANNEL_MESSAGES_A11Y_LABEL: 'Messages in {channelName}',
   CHANNEL_MESSAGE_REPLY_A11Y_LABEL: '{author} replying to {repliedAuthor}',
@@ -149,6 +155,7 @@ export default defineMessages({
   INTERACTION_PREMIUM_BUTTON_CTA: '{skuName} - {price}',
   INTERACTION_PREMIUM_BUTTON_UNAVAILABLE: 'Product Unavailable',
   INTERACTION_RATE_LIMITED: "Slow down! You're clicking too fast.",
+  INVENTORY_EMOJI_DETAILS_V2: 'See emoji details',
   INVITE_ACCEPT_AGE_GROUP_UNVERIFIED_TITLE: 'Confirm your age to join',
   INVITE_ACCEPT_UNDER_MINIMUM_AGE_TITLE: 'Unable to join server',
   INVITE_BUTTON_ADD_FRIEND: 'Add Friend',
@@ -242,10 +249,16 @@ export default defineMessages({
   REACTIONS: 'Reactions',
   REACTION_TOOLTIP_1: '{emojiName} reacted by {a}',
   REACTION_TOOLTIP_1_N: '{emojiName} reacted by {a} and {n, plural, one {# other} other {# others}}',
+  REACTION_TOOLTIP_1_N_INTERACTIVE:
+    '{emojiName} reacted by {a} and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   REACTION_TOOLTIP_2: '{emojiName} reacted by {a} and {b}',
   REACTION_TOOLTIP_2_N: '{emojiName} reacted by {a}, {b}, and {n, plural, one {# other} other {# others}}',
+  REACTION_TOOLTIP_2_N_INTERACTIVE:
+    '{emojiName} reacted by {a}, {b}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   REACTION_TOOLTIP_3: '{emojiName} reacted by {a}, {b}, and {c}',
   REACTION_TOOLTIP_3_N: '{emojiName} reacted by {a}, {b}, {c}, and {n, plural, one {# other} other {# others}}',
+  REACTION_TOOLTIP_3_N_INTERACTIVE:
+    '{emojiName} reacted by {a}, {b}, {c}, and {n, plural, one {[1 other](onClick)} other {[# others](onClick)}}',
   REACT_REMOVE_WITH_COUNT_A11Y_LABEL:
     '{emojiName}{reactions, plural, one {, # reaction} other {, # reactions}}, press to remove your reaction',
   REACT_WITH_COUNT_A11Y_LABEL:
@@ -274,6 +287,8 @@ export default defineMessages({
   STAFF_BADGE_TOOLTIP: 'Discord Staff',
   STAGE_CHANNEL_JOIN: 'Join Stage',
   STICKER_A11Y_LABEL: 'Sticker, {stickerName}',
+  SUPER_REACTION_TOOLTIP_CTA: 'Add Super Reaction',
+  SUPER_REACTION_TOOLTIP_CTA_REACTED: "You've sent this Super Reaction",
   SUPER_REACT_REMOVE_WITH_COUNT_A11Y_LABEL:
     '{emojiName}{reactions, plural, one {, # super reaction} other {, # super reactions}}, press to remove your super reaction',
   SUPER_REACT_WITH_COUNT_A11Y_LABEL:

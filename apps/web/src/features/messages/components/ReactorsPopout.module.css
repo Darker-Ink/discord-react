@@ -1,0 +1,37 @@
+.popout {
+  box-sizing: content-box;
+  max-width: 288px;
+  padding: 16px;
+  overflow: hidden;
+  color: var(--text-default);
+  background: var(--background-surface-high);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+}
+
+.reactors {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.reactors:hover a {
+  text-decoration: underline;
+}
+
+.readOnly {
+  cursor: default;
+}
+
+.text {
+  margin-inline-start: 12px;
+}
+
+.burst {
+  display: flex;
+  align-items: center;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
