@@ -38,6 +38,10 @@ interface Session {
 
 export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidToken }: GatewayOptions) => {
   let token: string | null = null;
+
+  /** What the connection was made with. It's the old one when Discord has just given out a new one. */
+  let usedToken: string | null = null;
+
   let connection: Connection | null = null;
   let session: Session | null = null;
   let sequence = 0;
@@ -66,6 +70,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
 
   const identify = () => {
     forgetSession();
+    usedToken = token;
 
     connection?.send(Opcode.Identify, {
       token,
@@ -79,6 +84,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
 
   const resumeOrIdentify = () => {
     if (session && Date.now() - lastAcknowledged <= SESSION_LIFETIME) {
+      usedToken = token;
       connection?.send(Opcode.Resume, { token, session_id: session.id, seq: sequence });
     } else {
       identify();
@@ -167,9 +173,13 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     drop();
 
     if (code === CloseCode.AuthenticationFailed) {
-      onInvalidToken();
+      if (usedToken === token) {
+        onInvalidToken();
 
-      return;
+        return;
+      }
+
+      forgetSession();
     }
 
     // The server that kept the session may be what's down.
