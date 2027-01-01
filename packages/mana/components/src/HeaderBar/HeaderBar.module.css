@@ -132,7 +132,8 @@
 .clickable:hover .icon {
   color: var(--icon-subtle);
 }
-.selected .icon {
+.selected .icon,
+.selected:hover .icon {
   color: var(--icon-strong);
 }
 .iconDisabled {
