@@ -1,8 +1,7 @@
 import { useContext, useId, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { FocusRing, textVariantClassNames, useManaContext } from '@discord-mana/components';
+import { FocusRing, textVariantClassNames } from '@discord-mana/components';
 import { ChatCheckIcon } from '@discord-mana/icons';
-import { formatDate } from '../formatTimestamp';
 import { MediaInteractionContext } from '../media/MediaInteractionContext';
 import { useMessageI18n, type MessageI18n } from '../Message/messageI18n';
 import styles from './MessageListBars.module.css';
@@ -18,7 +17,6 @@ const isSameDay = (a: Date, b: Date) => Math.abs(a.getTime() - b.getTime()) <= D
  */
 export const getNewMessagesBarText = (
   i18n: MessageI18n,
-  locale: string,
   {
     count,
     since,
@@ -30,13 +28,9 @@ export const getNewMessagesBarText = (
   },
 ) => {
   const date = new Date(since);
-  const time = formatDate(date, 'LT', locale);
   if (isSameDay(now, date))
-    return estimated ? i18n.NEW_MESSAGES_ESTIMATED_SINCE(count, time) : i18n.NEW_MESSAGES_SINCE(count, time);
-  const day = formatDate(date, 'LL', locale);
-  return estimated
-    ? i18n.NEW_MESSAGES_ESTIMATED_SINCE_ON(count, time, day)
-    : i18n.NEW_MESSAGES_SINCE_ON(count, time, day);
+    return estimated ? i18n.NEW_MESSAGES_ESTIMATED_SINCE(count, date) : i18n.NEW_MESSAGES_SINCE(count, date);
+  return estimated ? i18n.NEW_MESSAGES_ESTIMATED_SINCE_ON(count, date) : i18n.NEW_MESSAGES_SINCE_ON(count, date);
 };
 
 export interface NewMessagesBarProps {
@@ -70,13 +64,11 @@ export const NewMessagesBar = ({
   onMarkAsRead,
 }: NewMessagesBarProps) => {
   const i18n = useMessageI18n();
-  const { locale } = useManaContext();
   const descriptionId = `NewMessagesBarJumpToNewMessages_${useId()}`;
   const { disableInteractions } = useContext(MediaInteractionContext);
   if (disableInteractions) return null;
   const text =
-    content ??
-    (count != null && since != null ? getNewMessagesBarText(i18n, locale, { count, since, estimated, now }) : null);
+    content ?? (count != null && since != null ? getNewMessagesBarText(i18n, { count, since, estimated, now }) : null);
   const mainClassName = clsx(styles.barButtonMain, styles.barButtonBase, textVariantClassNames['body-sm/medium']);
   return (
     <div className={clsx(styles.newMessagesBar, styles.barBase)}>

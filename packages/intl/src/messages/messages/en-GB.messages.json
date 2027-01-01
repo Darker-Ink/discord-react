@@ -1,0 +1,10 @@
+{
+  "INTERACTION_PREMIUM_BUTTON_CTA": "{skuName} – {price}",
+  "JUMP_TO_ORIGINAL_MESSAGE": "Jump to Original Message",
+  "JUMP_TO_PRESENT": "Jump to Present",
+  "JUMP_TO_REPLY": "Jump to Reply",
+  "MARK_AS_READ": "Mark as Read",
+  "MESSAGES_FAILED_TO_LOAD": "Messages Failed to Load",
+  "OPEN_ORIGIANL_IMAGE_BUTTON_A11Y_DESCRIPTION": "click to open image dialogue",
+  "YOURE_VIEWING_OLDER_MESSAGES": "You’re Viewing Older Messages"
+}

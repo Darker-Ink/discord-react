@@ -1,4 +1,8 @@
 import { createContext, createElement, Fragment, useContext, type ReactNode } from 'react';
+import { Anchor } from '@discord-mana/components';
+import { formatDate } from '../formatTimestamp';
+
+const formatSince = (since: Date) => formatDate(since, 'LT', 'en-US');
 
 // Strings messages, message components and interaction modals render, in the client's en-US wording.
 // Apps can provide translations through MessageI18nContext.
@@ -23,8 +27,14 @@ export const DEFAULT_MESSAGE_I18N = {
   ADD_REACTION: 'Add Reaction',
   OFFICIAL_MESSAGE_LABEL: 'Official message',
   OPEN_IMAGE_DIALOG: 'click to open image dialog',
-  ONLY_YOU_CAN_SEE_THIS: 'Only you can see this',
-  DISMISS_MESSAGE: 'Dismiss message',
+  /** Under an ephemeral message, with a link that dismisses it. */
+  ONLY_YOU_CAN_SEE_THIS: (onDismiss: () => void): ReactNode =>
+    createElement(
+      Fragment,
+      null,
+      'Only you can see this • ',
+      createElement(Anchor, { onClick: onDismiss }, 'Dismiss message'),
+    ),
   SENDING_COMMAND: 'Sending command...',
   APP_IS_THINKING: (applicationName: string) => `${applicationName} is thinking...`,
   APP_DID_NOT_RESPOND: 'The application did not respond',
@@ -58,8 +68,8 @@ export const DEFAULT_MESSAGE_I18N = {
   TIME_AGO_DAYS: (count: number) => `${count}d ago`,
   TIME_AGO_MONTHS: '>30d ago',
   TIME_AGO_DATE: (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-  /** Between the user and the command of "<user> used <command>". */
-  USED_COMMAND: 'used',
+  USED_COMMAND: (user: ReactNode, command: ReactNode): ReactNode =>
+    createElement(Fragment, null, user, ' used ', command),
   CLICK_TO_SEE_STICKER: 'Click to see sticker',
   CLICK_TO_SEE_COMMAND: 'Click to see command',
   CLICK_TO_SEE_VOICE_MESSAGE: 'Click to see voice message',
@@ -85,10 +95,13 @@ export const DEFAULT_MESSAGE_I18N = {
   UNKNOWN: 'unknown',
   FILE_UPLOAD_MIN: (minValues: number) => `You need to upload at least ${minValues} files.`,
   FILE_UPLOAD_MAX: (maxValues: number) => `You can upload up to ${maxValues === 1 ? '1 file' : `${maxValues} files`}.`,
-  FILE_UPLOAD_DROP: (maxValues: number) => ({
-    before: `Drop ${maxValues === 1 ? 'file' : 'files'} here or `,
-    link: 'browse',
-  }),
+  FILE_UPLOAD_DROP: (maxValues: number, onBrowse: () => void): ReactNode =>
+    createElement(
+      Fragment,
+      null,
+      `Drop ${maxValues === 1 ? 'file' : 'files'} here or `,
+      createElement(Anchor, { onClick: onBrowse }, 'browse'),
+    ),
   FILE_UPLOAD_DROP_HERE: 'Drop here to upload',
   FILE_UPLOAD_LIMIT_REACHED: 'File upload limit reached',
   FILE_UPLOAD_REMOVE_SOME: 'Remove some files to upload new ones.',
@@ -162,16 +175,17 @@ export const DEFAULT_MESSAGE_I18N = {
   ADD_MEMBERS_OR_ROLES: 'Add members or roles',
   THREAD_STARTED_BY: (username: ReactNode): ReactNode => createElement(Fragment, null, 'Started by ', username),
   PRIVATE_THREAD_HINT: '@mention users to add them to this private thread.',
-  /** The new messages bar; `time` and `date` are the oldest unread message's time ("3:45 PM") and day. */
-  NEW_MESSAGES_SINCE: (count: number, time: string) =>
-    `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${time}`,
-  NEW_MESSAGES_SINCE_ON: (count: number, time: string, date: string) =>
-    `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${time}\non ${date}`,
+  /** The new messages bar; `since` is when the oldest unread message was sent. */
+  NEW_MESSAGES_SINCE: (count: number, since: Date) =>
+    `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${formatSince(since)}`,
+  /** With the day, for when that isn't today. */
+  NEW_MESSAGES_SINCE_ON: (count: number, since: Date) =>
+    `${count.toLocaleString('en-US')} new ${count === 1 ? 'message' : 'messages'} since ${formatSince(since)}\non ${formatDate(since, 'LL', 'en-US')}`,
   /** The count is a lower bound: the client hasn't loaded every unread message. */
-  NEW_MESSAGES_ESTIMATED_SINCE: (count: number, time: string) =>
-    `${count.toLocaleString('en-US')}+ new messages since ${time}`,
-  NEW_MESSAGES_ESTIMATED_SINCE_ON: (count: number, time: string, date: string) =>
-    `${count.toLocaleString('en-US')}+ new messages since ${time} on ${date}`,
+  NEW_MESSAGES_ESTIMATED_SINCE: (count: number, since: Date) =>
+    `${count.toLocaleString('en-US')}+ new messages since ${formatSince(since)}`,
+  NEW_MESSAGES_ESTIMATED_SINCE_ON: (count: number, since: Date) =>
+    `${count.toLocaleString('en-US')}+ new messages since ${formatSince(since)} on ${formatDate(since, 'LL', 'en-US')}`,
   JUMP_TO_LAST_UNREAD_MESSAGE: 'Jump to last unread message',
   MARK_AS_READ: 'Mark As Read',
   VIEWING_OLDER_MESSAGES: "You're Viewing Older Messages",

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import clsx from 'clsx';
-import { Anchor, Clickable, Text, Tooltip, tokens, useManaContext } from '@discord-mana/components';
+import { Clickable, Text, Tooltip, tokens, useManaContext } from '@discord-mana/components';
 import { CircleCheckIcon, FileUpIcon, TrashIcon } from '@discord-mana/icons';
 import { AttachmentFileIcon } from '../attachments/FileAttachment';
 import { useMessageI18n } from '../Message/messageI18n';
@@ -54,14 +54,12 @@ const DropArea = ({
   maxSize: string;
 }) => {
   const i18n = useMessageI18n();
-  const drop = i18n.FILE_UPLOAD_DROP(maxValues);
   return (
     <div className={styles.mainWrapper}>
       <div className={clsx(styles.mainBody, { [styles.hidden]: dropping })}>
         <FileUpIcon color={tokens.colors.ICON_STRONG} size="refresh_sm" />
         <Text variant="body-md/normal" color="text-muted">
-          {drop.before}
-          <Anchor onClick={onBrowse}>{drop.link}</Anchor>
+          {i18n.FILE_UPLOAD_DROP(maxValues, onBrowse)}
         </Text>
         <Text variant="body-xs/normal" color="text-muted">
           {i18n.FILE_UPLOAD_HINT(minValues, maxValues, types, maxSize)}

@@ -1,6 +1,5 @@
 import { memo, type ReactNode } from 'react';
 import clsx from 'clsx';
-import { Anchor } from '@discord-mana/components';
 import { EyeIcon } from '@discord-mana/icons';
 import { createEmbeds, isInlineMediaEmbed } from '../Embed/createEmbed';
 import { EmbedType } from '../Embed/types';
@@ -130,7 +129,7 @@ export const EphemeralMessageFooter = ({ onDismiss }: { onDismiss?: () => void }
   return (
     <div className={ephemeralStyles.ephemeralMessage} onClick={(event) => event.stopPropagation()}>
       <EyeIcon size="xs" color="currentColor" className={ephemeralStyles.icon} />
-      {i18n.ONLY_YOU_CAN_SEE_THIS} • <Anchor onClick={() => onDismiss?.()}>{i18n.DISMISS_MESSAGE}</Anchor>
+      {i18n.ONLY_YOU_CAN_SEE_THIS(() => onDismiss?.())}
     </div>
   );
 };

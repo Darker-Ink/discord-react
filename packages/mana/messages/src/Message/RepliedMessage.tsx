@@ -274,24 +274,24 @@ export const ExecutedCommand = ({
         <img alt="" src={resolver.avatarURL(user, 16) ?? undefined} className={styles.executedCommandAvatar} />
       )}
       {/* The client opens profile and command popouts from these. */}
-      <Clickable
-        tag="span"
-        aria-expanded={false}
-        className={clsx(styles.username, styles.clickable)}
-        onClick={onClickUser}
-        style={author.colorString != null ? { color: author.colorString } : undefined}
-        data-text={author.nick}
-      >
-        {author.nick}
-      </Clickable>
-      {/* One text node: the line is a flex container, which drops whitespace-only nodes. */}
-      {` ${i18n.USED_COMMAND} `}
-      <Clickable tag="span" className="" aria-expanded={false} onClick={onClickCommand}>
-        <div className={clsx(styles.appLauncherOnboardingCommandName, styles.clickable)}>
-          <AppsIcon size="custom" color="currentColor" height={10} width={10} className={styles.appsIcon} />
-          {interaction.name}
-        </div>
-      </Clickable>
+      {i18n.USED_COMMAND(
+        <Clickable
+          tag="span"
+          aria-expanded={false}
+          className={clsx(styles.username, styles.clickable)}
+          onClick={onClickUser}
+          style={author.colorString != null ? { color: author.colorString } : undefined}
+          data-text={author.nick}
+        >
+          {author.nick}
+        </Clickable>,
+        <Clickable tag="span" className="" aria-expanded={false} onClick={onClickCommand}>
+          <div className={clsx(styles.appLauncherOnboardingCommandName, styles.clickable)}>
+            <AppsIcon size="custom" color="currentColor" height={10} width={10} className={styles.appsIcon} />
+            {interaction.name}
+          </div>
+        </Clickable>,
+      )}
     </div>
   );
 };
