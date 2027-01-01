@@ -26,26 +26,31 @@ export const GroupSortButton = ({ order, onChange }: GroupSortButtonProps) => {
       position="bottom"
       align="left"
       renderPopout={({ closePopout }) => (
-        <Menu
-          navId="group-sort"
-          aria-label={intl.string(t.CLEAN_UP_INACTIVE_GDMS_SORT_A11Y_LABEL)}
-          hideScroller
-          onClose={closePopout}
-          onSelect={closePopout}
-        >
-          <MenuGroup>
-            {ORDERS.map((option) => (
-              <MenuRadioItem
-                key={option}
-                id={option}
-                group="group-sort"
-                label={intl.string(LABELS[option])}
-                checked={option === order}
-                action={() => onChange(option)}
-              />
-            ))}
-          </MenuGroup>
-        </Menu>
+        <div className={styles.menu}>
+          <Menu
+            navId="group-sort"
+            aria-label={intl.string(t.CLEAN_UP_INACTIVE_GDMS_SORT_A11Y_LABEL)}
+            hideScroller
+            onClose={closePopout}
+            onSelect={closePopout}
+          >
+            <MenuGroup>
+              {ORDERS.map((option) => (
+                <MenuRadioItem
+                  key={option}
+                  id={option}
+                  group="group-sort"
+                  label={intl.string(LABELS[option])}
+                  checked={option === order}
+                  action={() => {
+                    onChange(option);
+                    closePopout();
+                  }}
+                />
+              ))}
+            </MenuGroup>
+          </Menu>
+        </div>
       )}
     >
       {({ onClick }, { isShown }) => (

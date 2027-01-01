@@ -9,3 +9,9 @@
 .button:hover {
   color: var(--text-strong);
 }
+
+.menu {
+  border-radius: var(--radius-sm);
+  background: var(--background-base-low);
+  box-shadow: var(--elevation-medium);
+}

@@ -5,7 +5,7 @@
 }
 
 .count.count {
-  flex: 1;
+  margin-inline-end: auto;
   font-size: 14px;
   line-height: calc(4 / 3);
 }
@@ -52,9 +52,10 @@
 }
 
 .name {
-  flex: 1;
+  margin-inline-end: auto;
 }
 
 .note {
+  width: fit-content;
   margin-bottom: var(--space-24);
 }

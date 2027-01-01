@@ -12,10 +12,7 @@ import {
   MenuItem,
   PencilIcon,
   Popout,
-  ReactionIcon,
   Text,
-  TrashIcon,
-  UploadIcon,
 } from 'discord-mana';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
@@ -66,14 +63,12 @@ export const TaskIconField = ({ value, onChange, guildId, channelId }: TaskIconF
       <MenuItem
         id="emoji"
         label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_EMOJI)}
-        leadingAccessory={{ type: 'icon', icon: ReactionIcon }}
         action={() => setPickingEmoji(true)}
       />
 
       <MenuItem
         id="upload"
         label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_UPLOAD)}
-        leadingAccessory={{ type: 'icon', icon: UploadIcon }}
         action={() => fileRef.current?.click()}
       />
 
@@ -82,7 +77,6 @@ export const TaskIconField = ({ value, onChange, guildId, channelId }: TaskIconF
           id="clear"
           color="danger"
           label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_REMOVE)}
-          leadingAccessory={{ type: 'icon', icon: TrashIcon }}
           action={clear}
         />
       )}
