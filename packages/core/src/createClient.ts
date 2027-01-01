@@ -7,7 +7,7 @@ import { createRest, getLimitedTarget, type APIError, type ChallengeHandlers } f
 import { createReaders, createStores } from '@core/stores';
 import { createForumReader } from '@core/threads';
 import { createVoiceBrowser, type VoiceBrowser } from '@core/voice/browser';
-import type { EncryptionLibrary } from '@core/voice/e2ee/types';
+import type { LoadEncryption } from '@core/voice/e2ee/types';
 
 export interface ClientOptions extends ChallengeHandlers, Pick<GatewayOptions, 'getEarlyConnection'> {
   getProperties: () => ClientProperties;
@@ -28,7 +28,7 @@ export interface ClientOptions extends ChallengeHandlers, Pick<GatewayOptions, '
   openSpotify?: () => void;
 
   /** Most calls need it. They refuse clients without end-to-end encryption. */
-  encryption?: EncryptionLibrary;
+  loadEncryption?: LoadEncryption;
 }
 
 export const createClient = ({
@@ -40,7 +40,7 @@ export const createClient = ({
   endpoints: overrides,
   voiceBrowser = createVoiceBrowser(),
   openSpotify,
-  encryption,
+  loadEncryption,
   getEarlyConnection,
 }: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
@@ -88,7 +88,7 @@ export const createClient = ({
     storage,
     voiceBrowser,
     openSpotify,
-    encryption,
+    loadEncryption,
     ...readers,
   });
 

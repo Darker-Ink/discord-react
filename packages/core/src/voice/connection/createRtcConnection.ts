@@ -2,7 +2,7 @@ import { SECOND, VoiceCloseCode, VoiceOpcode } from '@core/constants';
 import type { RtcConnectionInfo, RtcKind, RtcState, VideoLayer, VideoQualityInfo } from '@core/types';
 import { createBackoff } from '@core/lib';
 import { createEncryption, type Encryption } from '@core/voice/e2ee/createEncryption';
-import type { EncryptionLibrary } from '@core/voice/e2ee/types';
+import type { EncryptionLibrary, LoadEncryption } from '@core/voice/e2ee/types';
 import { createVoiceSocket, type VoiceSocket } from '@core/voice/gateway/createVoiceSocket';
 import type { VoiceMessage } from '@core/voice/gateway/message';
 import type {
@@ -75,8 +75,7 @@ export interface RtcConnectionOptions extends RtcConnectionHandlers {
   connectMedia: ConnectMedia;
   createWants: (handlers: VideoWantsHandlers) => VideoWants;
 
-  /** See `EncryptionLibrary`. */
-  encryption?: EncryptionLibrary;
+  loadEncryption?: LoadEncryption;
 }
 
 /** A connection to a voice server, over a socket for what's said about the sound and another connection for the sound itself. */
@@ -90,7 +89,7 @@ export const createRtcConnection = ({
   getSpeakingDelay,
   connectMedia,
   createWants,
-  encryption: library,
+  loadEncryption,
   onChange,
   onLost,
   onVideoQuality,
@@ -98,7 +97,15 @@ export const createRtcConnection = ({
 }: RtcConnectionOptions) => {
   const backoff = createBackoff(RETRY_DELAYS);
   const encryptionBackoff = createBackoff(RETRY_DELAYS);
-  const maxVersion = library?.isSupported() ? library.maxVersion : 0;
+
+  let library: EncryptionLibrary | null = null;
+
+  /** Most calls refuse a client without it, but the others work. */
+  const loading = loadEncryption?.()
+    .then((loaded) => {
+      library = loaded;
+    })
+    .catch(() => undefined);
 
   let state: RtcState = 'awaiting-endpoint';
   let token: string | null = null;
@@ -169,7 +176,7 @@ export const createRtcConnection = ({
     endSession();
 
     // Another try can't help, because this client will never have what the call needs.
-    const willReconnect = code !== VoiceCloseCode.EncryptionRequired || maxVersion > 0;
+    const willReconnect = code !== VoiceCloseCode.EncryptionRequired || library !== null;
 
     if (willReconnect) {
       const [used, other] = ENCRYPTION_CODES.has(code) ? [encryptionBackoff, backoff] : [backoff, encryptionBackoff];
@@ -248,7 +255,7 @@ export const createRtcConnection = ({
       kind,
       userId,
       layers,
-      encryption: maxVersion > 0 ? library : undefined,
+      encryption: library ?? undefined,
 
       onOffer: ({ sdp, codecs }) => {
         send(VoiceOpcode.SelectProtocol, {
@@ -280,7 +287,7 @@ export const createRtcConnection = ({
       media?.setServerSdp(description.sdp);
     }
 
-    if (library && maxVersion > 0) {
+    if (library) {
       encryption?.destroy();
 
       encryption = createEncryption({
@@ -417,7 +424,7 @@ export const createRtcConnection = ({
       user_id: userId,
       session_id: sessionId,
       token: token ?? '',
-      max_dave_protocol_version: maxVersion,
+      max_dave_protocol_version: library?.maxVersion ?? 0,
       video: true,
       streams: [LAYERS[kind]],
     });
@@ -440,15 +447,22 @@ export const createRtcConnection = ({
         return;
       }
 
-      socket = createVoiceSocket({
+      const next = createVoiceSocket({
         url: getSocketUrl(endpoint),
         onConnect: identify,
         onMessage: handleMessage,
         onLost: handleLost,
       });
 
+      socket = next;
       setState('connecting');
-      socket.connect();
+
+      // The voice server has to know first what this client can do.
+      void Promise.resolve(loading).then(() => {
+        if (socket === next) {
+          next.connect();
+        }
+      });
     },
 
     /** Call it when volumes, devices, the quality or what's shown changed. */

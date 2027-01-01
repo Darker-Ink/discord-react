@@ -42,7 +42,7 @@ export const createVoiceController = (
   localMedia: LocalMedia,
   view: VideoViewReader,
 ) => {
-  const { dispatcher, gateway, stores, encryption } = context;
+  const { dispatcher, gateway, stores, loadEncryption } = context;
 
   let current: Current | null = null;
   let lastConnectedAt: number | null = null;
@@ -91,7 +91,7 @@ export const createVoiceController = (
       getChannelId,
       isStage,
       getSpeakingDelay: () => SPEAKING_DELAYS[applyInputProfile(stores.voiceSettings.getState().settings).inputMode],
-      encryption,
+      loadEncryption,
       connectMedia: (options) => createMediaConnection(environment, options),
       createWants: (handlers) => createVoiceWants({ ...handlers, isStage, getView: () => view.get(null) }),
 

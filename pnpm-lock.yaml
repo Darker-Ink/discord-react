@@ -92,6 +92,9 @@ importers:
       '@discord/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@discord/dave':
+        specifier: workspace:*
+        version: link:../../packages/dave
       '@discord/i18n':
         specifier: workspace:*
         version: link:../../packages/intl
@@ -159,6 +162,12 @@ importers:
       zustand:
         specifier: 'catalog:'
         version: 5.1.1(@types/react@19.3.4)(immer@9.0.21)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+
+  packages/dave:
+    dependencies:
+      '@discord/core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/intl:
     dependencies:

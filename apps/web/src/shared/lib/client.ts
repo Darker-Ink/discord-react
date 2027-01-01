@@ -1,4 +1,5 @@
 import { createClient } from '@discord/core';
+import { loadEncryption } from '@discord/dave';
 import { intl } from '@discord/i18n';
 import { requestCaptcha } from './captcha';
 import { getClientProperties } from './clientProperties';
@@ -16,6 +17,7 @@ export const client = createClient({
     return requestMfa(prompt);
   },
 
+  loadEncryption,
   openSpotify: () => window.desktop?.spotify.open(),
   getEarlyConnection: () => window.start?.connection,
   endpoints: testEndpoints,

@@ -66,7 +66,7 @@ export const createMediaConnection = (
   }: MediaEnvironment,
   { kind, userId, layers, encryption, onOffer, onStateChange, onLocalStreams, onSpeaking, onStats }: MediaOptions,
 ): MediaConnection => {
-  const cryptor = encryption?.createCryptor({ userId }) ?? null;
+  const cryptor = encryption?.createCryptor() ?? null;
   const peer = browser.createPeer({ bundlePolicy: 'max-bundle', ...(cryptor && { encodedInsertableStreams: true }) });
 
   const outputs = createOutputs({
@@ -280,11 +280,7 @@ export const createMediaConnection = (
     setServerSdp: negotiator.setServerSdp,
 
     setUser: (id, audioSsrc, videoSsrc) => {
-      cryptor?.setSsrcs(
-        id,
-        [audioSsrc, videoSsrc ?? 0].filter((ssrc) => ssrc > 0),
-      );
-
+      cryptor?.setSsrcs(id, audioSsrc, videoSsrc);
       negotiator.setUser(id, audioSsrc, videoSsrc);
     },
 

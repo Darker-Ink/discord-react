@@ -25,7 +25,7 @@ const getStreamChannelId = (serverId: string, channelId: string | undefined) => 
 
 /** The connections for shared screens, the user's own and the ones they watch. Each has one of its own. */
 export const createStreamController = (context: ActionContext, browser: VoiceBrowser, view: VideoViewReader) => {
-  const { dispatcher, gateway, stores, encryption } = context;
+  const { dispatcher, gateway, stores, loadEncryption } = context;
   const connections = new Map<string, RtcConnection>();
   const ownStreams = new Map<string, OwnStream>();
 
@@ -86,7 +86,7 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
         getChannelId: () => getStreamChannelId(serverId, rtc_channel_id),
         isStage: () => false,
         getSpeakingDelay: () => 0,
-        encryption,
+        loadEncryption,
         connectMedia: (options) => createMediaConnection(environment, options),
         createWants: (handlers) => createStreamWants({ ...handlers, getView: () => view.get(streamKey) }),
         onChange: (change) => dispatcher.dispatch('RTC_CONNECTION_CHANGE', { streamKey, change }),

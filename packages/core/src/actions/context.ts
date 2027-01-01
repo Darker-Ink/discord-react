@@ -6,7 +6,7 @@ import type { Rest } from '@core/rest';
 import type { Stores } from '@core/stores';
 import type { MentionRules, UnreadReader } from '@core/unreads';
 import type { VoiceBrowser } from '@core/voice/browser';
-import type { EncryptionLibrary } from '@core/voice/e2ee/types';
+import type { LoadEncryption } from '@core/voice/e2ee/types';
 
 /** Like `localStorage`. Nothing secret goes in it. */
 export type ClientStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -30,5 +30,5 @@ export interface ActionContext {
   openSpotify?: () => void;
 
   /** For end-to-end encrypted calls. */
-  encryption?: EncryptionLibrary;
+  loadEncryption?: LoadEncryption;
 }

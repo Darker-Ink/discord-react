@@ -1,7 +1,10 @@
-/** The keys of one person, for one epoch of the group. Only the library knows what's in it. */
+/**
+ * The keys of one person, for one epoch of the group. Only the library knows what's in it, which can be that there are
+ * none for someone who isn't in the group.
+ */
 export type FrameKeys = unknown;
 
-/** Encrypts and decrypts what goes through a connection. Without keys, frames go through as they are. */
+/** Encrypts and decrypts what goes through a connection. Before it has the keys for a frame, the frame is left out. */
 export interface FrameCryptor {
   /** Call these before anything is sent or received. */
   addSender: (sender: RTCRtpSender) => void;
@@ -11,12 +14,13 @@ export interface FrameCryptor {
   /** What's sent needs to know how much of a frame has to stay readable, which depends on the codec. */
   setCodecs: (audio: string, video: string) => void;
 
-  /** Whose sound and video it is that comes with an ssrc. */
-  setSsrcs: (userId: string, ssrcs: number[]) => void;
+  /** Whose sound and video it is that comes with an ssrc. A video of null keeps the one that was there. */
+  setSsrcs: (userId: string, audioSsrc: number, videoSsrc: number | null) => void;
 
+  /** Null for a call without encryption, where frames go through as they are. */
   setSenderKeys: (keys: FrameKeys | null) => void;
 
-  /** The ones before still work for a moment, because some frames are late. */
+  /** Null as for the sender. The ones before still work for a moment, because some frames are late. */
   setReceiverKeys: (userId: string, keys: FrameKeys | null) => void;
 
   removeUser: (userId: string) => void;
@@ -52,18 +56,15 @@ export interface EncryptionSession {
   destroy: () => void;
 }
 
-/**
- * What Discord calls DAVE. Discord has a library for it, which isn't part of this repo. Give one to `createClient` that
- * does this. Without one, calls that need it refuse the connection.
- */
+/** What Discord calls DAVE. The `@discord/dave` package has it, with Discord's own library. */
 export interface EncryptionLibrary {
   /** The newest version of the protocol that it knows. */
   maxVersion: number;
 
-  /** Whether this browser can do it. */
-  isSupported: () => boolean;
-
   createSession: (options: { version: number; groupId: string; userId: string }) => EncryptionSession;
 
-  createCryptor: (options: { userId: string }) => FrameCryptor;
+  createCryptor: () => FrameCryptor;
 }
+
+/** Loads the library for a call. Null where the browser can't do it. Calls that need it refuse the connection then. */
+export type LoadEncryption = () => Promise<EncryptionLibrary | null>;
