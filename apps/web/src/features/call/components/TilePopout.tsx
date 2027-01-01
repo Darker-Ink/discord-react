@@ -83,6 +83,7 @@ const OpenTile = ({ channel, participant, windowKey }: OpenTileProps) => {
                   width={width}
                   isFocused
                   hasNoBorder
+                  className={styles.tile}
                   onMenu={openTileMenu}
                   onClick={isClosed ? () => client.streams.watch(parseStreamKey(id), { isAdded: true }) : undefined}
                   buttons={<PopoutTileButtons windowKey={windowKey} />}

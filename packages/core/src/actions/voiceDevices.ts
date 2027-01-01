@@ -109,6 +109,9 @@ export const createVoiceDeviceActions = (
     /** While the user holds or lets go of their key. */
     setPushToTalkActive: (isActive: boolean) => session?.microphone.setKeyHeld(isActive),
 
+    /** The other way around: others don't hear the user while this is on. */
+    setPushToMuteActive: (isActive: boolean) => session?.microphone.setMuteKeyHeld(isActive),
+
     /**
      * Says how loud the user's microphone is in a call, in decibels from -100 to 0. Returns a function that stops it.
      */

@@ -32,6 +32,7 @@ export { useCallShown } from './hooks/useCallShown';
 export { useIsElsewhere } from './hooks/useIsElsewhere';
 export { isCallPoppedOut, useIsCallPoppedOut } from './lib/callWindows';
 export { openCallPopout } from './lib/openPopouts';
+export { toggleCallChat } from './lib/toggleCallChat';
 export { LargeButton } from './components/LargeButton';
 export { MicrophoneButton } from './components/MicrophoneButton';
 export { ShareButton } from './components/ShareButton';

@@ -2,6 +2,9 @@
   flex: 1;
   min-width: 0;
   height: 100%;
+
+  /* The messages can be over it, with its buttons. */
+  isolation: isolate;
   overflow: hidden;
   background: var(--black);
 }

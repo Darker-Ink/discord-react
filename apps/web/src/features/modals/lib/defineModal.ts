@@ -1,5 +1,5 @@
 import { createElement, type ComponentType } from 'react';
-import { openModalLazy, type ModalRenderProps, type OpenModalOptions } from 'discord-mana';
+import { openModalLazy, type ModalContextKey, type ModalRenderProps, type OpenModalOptions } from 'discord-mana';
 import type { ModalOpener, PropsToOpen } from './types';
 
 /**
@@ -9,7 +9,7 @@ import type { ModalOpener, PropsToOpen } from './types';
  */
 export const defineModal = <Props extends ModalRenderProps>(
   load: () => Promise<ComponentType<Props>>,
-  defaultOptions?: OpenModalOptions,
+  defaultOptions?: OpenModalOptions & { contextKey?: ModalContextKey },
 ): ModalOpener<PropsToOpen<Props>> => ({
   open: (...[props, options]) =>
     openModalLazy(

@@ -1,19 +1,23 @@
 import { getUserSetting, Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { openServerSettings } from '@/features/server-settings';
+import { isPageBuilt } from '@/features/server-settings/lib/pageList';
 import { renderVolumeItem } from '@/features/voice/lib/renderVolumeItem';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 
 interface SoundboardMenuProps {
   guildId: string | undefined;
   onClose: () => void;
+
+  /** The soundboard would be over them. */
+  onOpenSettings: () => void;
 }
 
 /** How loud the sounds of others are for the user. */
-export const SoundboardMenu = ({ guildId, onClose }: SoundboardMenuProps) => {
+export const SoundboardMenu = ({ guildId, onClose, onOpenSettings }: SoundboardMenuProps) => {
   const { can } = useGuildPermissions(guildId ?? '');
   const canManage = can(Permissions.CreateGuildExpressions) && can(Permissions.ManageGuildExpressions);
 
@@ -30,7 +34,14 @@ export const SoundboardMenu = ({ guildId, onClose }: SoundboardMenuProps) => {
         })}
 
         {guildId && canManage && (
-          <MenuItem id="server-settings" label={intl.string(t.SERVER_SETTINGS)} action={notBuiltYet} />
+          <MenuItem
+            id="server-settings"
+            label={intl.string(t.SERVER_SETTINGS)}
+            action={() => {
+              openServerSettings(guildId, isPageBuilt('soundboard') ? 'soundboard' : undefined);
+              onOpenSettings();
+            }}
+          />
         )}
       </MenuGroup>
     </Menu>

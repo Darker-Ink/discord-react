@@ -4,6 +4,9 @@
   flex-direction: column;
   width: 531px;
   height: 520px;
+
+  /* A call in its own window is less high. This leaves its buttons free. */
+  max-height: calc(100vh - 96px);
   overflow: hidden;
   border-radius: var(--radius-sm);
   background: var(--background-base-low);

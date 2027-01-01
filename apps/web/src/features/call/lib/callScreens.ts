@@ -30,6 +30,8 @@ const store = createStore<CallScreensState>()(
 const createFlag = (flag: Flag) => ({
   use: (channelId: string) => useStore(store, (state) => state[flag][channelId] ?? false),
 
+  get: (channelId: string) => store.getState()[flag][channelId] ?? false,
+
   set: (channelId: string, isOn: boolean) => {
     store.setState((state) => ({ [flag]: { ...state[flag], [channelId]: isOn } }));
   },
@@ -37,5 +39,5 @@ const createFlag = (flag: Flag) => ({
 
 export const { use: useIsVideoOnly, set: setVideoOnly } = createFlag('videoOnly');
 export const { use: useIsRowHidden, set: setRowHidden } = createFlag('hiddenRows');
-export const { use: useIsCallChatOpen, set: setCallChatOpen } = createFlag('openChats');
+export const { use: useIsCallChatOpen, get: isCallChatOpen, set: setCallChatOpen } = createFlag('openChats');
 export const { use: useAreToastsMuted, set: setToastsMuted } = createFlag('mutedToasts');

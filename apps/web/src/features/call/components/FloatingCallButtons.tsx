@@ -1,7 +1,8 @@
 import { type CallStream, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Popout, SettingsIcon } from 'discord-mana';
+import { Popout, SettingsIcon, WindowLaunchIcon } from 'discord-mana';
 import { useRef } from 'react';
+import { openCallPopout } from '@/features/call/lib/openPopouts';
 import type { TileParticipant } from '@/features/call/lib/types';
 import { ManageStreamsMenu, stopSharing } from '@/features/screen-share';
 import { useHoverIcon, useToggleIcon } from '@/shared/hooks/useAnimatedIcon';
@@ -75,7 +76,17 @@ export const FloatingCallButtons = ({ channel, participant }: FloatingCallButton
       {participant?.kind === 'stream' ? (
         <>
           <ViewerCount stream={participant} channel={channel} />
-          {isOwn && <StreamSettingsButton channelId={channel.id} />}
+
+          {isOwn ? (
+            <StreamSettingsButton channelId={channel.id} />
+          ) : (
+            <CallButton
+              label={intl.string(t.POPOUT_PLAYER)}
+              Icon={WindowLaunchIcon}
+              onClick={() => openCallPopout(channel)}
+            />
+          )}
+
           <StopButton stream={participant} isOwn={isOwn} />
         </>
       ) : (

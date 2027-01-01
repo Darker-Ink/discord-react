@@ -46,11 +46,12 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
   let isMuted = false;
   let isHeard = false;
   let isKeyHeld = false;
+  let isMuteKeyHeld = false;
   let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 
   const update = () => {
     const isVoiceActivity = getSettings().inputMode === 'voice-activity';
-    const isOpen = track !== null && !isMuted;
+    const isOpen = track !== null && !isMuted && !isMuteKeyHeld;
 
     if (track) {
       track.enabled = isOpen && (isVoiceActivity || isKeyHeld);
@@ -164,6 +165,12 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
 
     setMuted: (next: boolean) => {
       isMuted = next;
+      update();
+    },
+
+    /** For push to mute. Others don't see it. */
+    setMuteKeyHeld: (next: boolean) => {
+      isMuteKeyHeld = next;
       update();
     },
 

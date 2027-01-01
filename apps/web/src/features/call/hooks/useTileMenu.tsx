@@ -14,7 +14,7 @@ export const useTileMenu = (channel: Channel, hold: Idle['hold']) => {
   const [target, setTarget] = useState<Target | null>(null);
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => {
-    return target && <TileMenu {...props} {...target} channel={channel} hold={hold} onHide={target.onClose} />;
+    return target && <TileMenu {...target} {...props} channel={channel} hold={hold} onHide={target.onClose} />;
   });
 
   const openTileMenu: OpenTileMenu = (participant, event, options) => {

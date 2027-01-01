@@ -1,14 +1,7 @@
 import { notifications } from '@discord/settings';
+import { focusApp } from '@/shared/lib/focusApp';
 import { roundImage } from './roundImage';
 import type { NotificationContent } from './types';
-
-const focusWindow = () => {
-  if (window.desktop) {
-    window.desktop.window.focus();
-  } else {
-    window.focus();
-  }
-};
 
 /** Shows it outside of the window. Null when the system or the browser doesn't allow that. */
 export const showNotification = async ({ title, body, icon, isAvatar, tag, onClick }: NotificationContent) => {
@@ -27,7 +20,7 @@ export const showNotification = async ({ title, body, icon, isAvatar, tag, onCli
     const notification = new Notification(title, { body, icon: roundIcon, tag, silent: true });
 
     notification.addEventListener('click', () => {
-      focusWindow();
+      focusApp();
       notification.close();
       onClick();
     });

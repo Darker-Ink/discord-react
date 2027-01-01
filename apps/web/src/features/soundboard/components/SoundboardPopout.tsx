@@ -54,15 +54,15 @@ export const SoundboardPopout = ({
   const isDisabled = Boolean(state?.mute || state?.suppress || state?.deaf || isSelfDeaf);
   const isOpen = view !== null && !isDisabled;
 
-  const { openContextMenu, contextMenu } = useContextMenu((props) => (
-    <SoundboardMenu {...props} guildId={channel.guild_id} />
-  ));
-
   const open = (next: 'quick' | 'full' | null, isStaying: boolean) => {
     clearTimeout(timerRef.current);
     setView(next);
     setPinned(isStaying);
   };
+
+  const { openContextMenu, contextMenu } = useContextMenu((props) => (
+    <SoundboardMenu {...props} guildId={channel.guild_id} onOpenSettings={() => open(null, false)} />
+  ));
 
   const wait = (action: () => void, delay: number) => {
     clearTimeout(timerRef.current);

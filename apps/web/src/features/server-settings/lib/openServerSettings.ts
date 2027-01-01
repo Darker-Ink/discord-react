@@ -1,4 +1,5 @@
 import { hasLayer, openLayer } from '@/features/settings';
+import { focusApp } from '@/shared/lib/focusApp';
 import type { ServerPageKey } from './pageList';
 import { serverSettingsStore } from './serverSettingsStore';
 
@@ -7,6 +8,7 @@ export const openServerSettings = (guildId: string, page: ServerPageKey = 'profi
   const isOpen = hasLayer() && serverSettingsStore.getState().guildId === guildId;
 
   serverSettingsStore.setState({ guildId, page });
+  focusApp();
 
   if (!isOpen) {
     void openLayer(() => {
