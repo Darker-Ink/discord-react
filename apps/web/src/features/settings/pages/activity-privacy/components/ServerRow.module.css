@@ -1,0 +1,22 @@
+.icon {
+  flex-shrink: 0;
+}
+
+.mask {
+  display: block;
+}
+
+.mask > foreignObject {
+  background: linear-gradient(var(--background-mod-strong) 0 0), var(--background-surface-high);
+}
+
+.switch {
+  flex: 1;
+  min-width: 0;
+}
+
+.switch label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

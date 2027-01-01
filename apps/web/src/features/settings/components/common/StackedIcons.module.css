@@ -45,3 +45,17 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
+
+.squircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: var(--background-surface-high);
+}
+
+.border {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}

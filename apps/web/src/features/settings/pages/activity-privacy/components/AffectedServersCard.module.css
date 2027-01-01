@@ -1,0 +1,31 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background-color: var(--background-mod-subtle);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.state {
+  flex-shrink: 0;
+}
+
+.names {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
