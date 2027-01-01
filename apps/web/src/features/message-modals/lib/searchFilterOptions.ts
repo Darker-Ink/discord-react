@@ -1,3 +1,4 @@
+import { createTextHook, intl, t, type PlainMessage } from '@discord/i18n';
 import {
   ArrowAngleRightUpIcon,
   EmbedIcon,
@@ -17,42 +18,54 @@ import {
 import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 import type { AuthorType, DateRelation, MediaKind } from './searchFilters';
 
-const createOptions = <Value extends string>(icons: Record<Value, ListboxOptionAccessory>) =>
-  Object.entries<ListboxOptionAccessory>(icons).map(([value, leading]) => ({
-    id: value,
-    value: value as Value,
-    label: value,
-    leading,
-  }));
+interface OptionContent {
+  icon: ListboxOptionAccessory;
+  label: PlainMessage;
+}
 
-export const MEDIA_OPTIONS = createOptions<MediaKind>({
-  link: LinkIcon,
-  embed: EmbedIcon,
-  poll: PollsIcon,
-  file: FileIcon,
-  video: VideoIcon,
-  image: ImageIcon,
-  sound: SoundboardIcon,
-  sticker: StickerIcon,
-  forward: ArrowAngleRightUpIcon,
+const createOptionsHook = <Value extends string>(options: Record<Value, OptionContent>) =>
+  createTextHook(() =>
+    Object.entries<OptionContent>(options).map(([value, { icon, label }]) => ({
+      id: value,
+      value: value as Value,
+      label: intl.string(label),
+      leading: icon,
+    })),
+  );
+
+export const useMediaOptions = createOptionsHook<MediaKind>({
+  link: { icon: LinkIcon, label: t.SEARCH_ANSWER_HAS_LINK },
+  embed: { icon: EmbedIcon, label: t.SEARCH_ANSWER_HAS_EMBED },
+  poll: { icon: PollsIcon, label: t.SEARCH_ANSWER_HAS_POLL },
+  file: { icon: FileIcon, label: t.SEARCH_ANSWER_HAS_ATTACHMENT },
+  video: { icon: VideoIcon, label: t.SEARCH_ANSWER_HAS_VIDEO },
+  image: { icon: ImageIcon, label: t.SEARCH_ANSWER_HAS_IMAGE },
+  sound: { icon: SoundboardIcon, label: t.SEARCH_ANSWER_HAS_SOUND },
+  sticker: { icon: StickerIcon, label: t.SEARCH_ANSWER_HAS_STICKER },
+  forward: { icon: ArrowAngleRightUpIcon, label: t.SEARCH_ANSWER_HAS_SNAPSHOT },
 });
 
-export const AUTHOR_TYPE_OPTIONS = createOptions<AuthorType>({
-  user: UserIcon,
-  bot: RobotIcon,
-  webhook: WebhookIcon,
+export const useAuthorTypeOptions = createOptionsHook<AuthorType>({
+  user: { icon: UserIcon, label: t.SEARCH_ANSWER_AUTHOR_TYPE_USER },
+  bot: { icon: RobotIcon, label: t.SEARCH_ANSWER_AUTHOR_TYPE_BOT },
+  webhook: { icon: WebhookIcon, label: t.SEARCH_ANSWER_AUTHOR_TYPE_WEBHOOK },
 });
 
+/** Discord has these in English in every language. */
 export const PINNED_OPTIONS = [
   { id: 'true', value: true, label: 'true' },
   { id: 'false', value: false, label: 'false' },
 ];
 
-export const DATE_RELATION_OPTIONS: { id: DateRelation; value: DateRelation; label: string }[] = [
-  { id: 'before', value: 'before', label: 'Before' },
-  { id: 'after', value: 'after', label: 'After' },
-  { id: 'during', value: 'during', label: 'During' },
-];
+const DATE_RELATIONS: Record<DateRelation, PlainMessage> = {
+  before: t.SEARCH_FILTERS_MODAL_DATE_FILTER_BEFORE_OPTION,
+  after: t.SEARCH_FILTERS_MODAL_DATE_FILTER_AFTER_OPTION,
+  during: t.SEARCH_FILTERS_MODAL_DATE_FILTER_DURING_OPTION,
+};
+
+export const useDateRelationOptions = createTextHook(() =>
+  Object.entries(DATE_RELATIONS).map(([value, label]) => ({ id: value, value, label: intl.string(label) })),
+);
 
 export const createPersonOption = (user: Person) => ({
   id: user.id,

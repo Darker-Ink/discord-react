@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import {
@@ -10,10 +11,10 @@ import {
   type SearchableSelectProps,
 } from 'discord-mana';
 import {
-  AUTHOR_TYPE_OPTIONS,
   createPersonOption,
-  MEDIA_OPTIONS,
   PINNED_OPTIONS,
+  useAuthorTypeOptions,
+  useMediaOptions,
 } from '@/features/message-modals/lib/searchFilterOptions';
 import {
   areFiltersEqual,
@@ -75,7 +76,9 @@ export const SearchFiltersModal = ({
   const currentUser = useCurrentUser();
 
   const peopleOptions = useMemo(() => people.map(createPersonOption), [people]);
-  const personExample = `ex. ${currentUser?.username ?? 'Wumpus'}`;
+  const username = currentUser?.username ?? intl.string(t.WUMPUS);
+  const mediaOptions = useMediaOptions();
+  const authorTypeOptions = useAuthorTypeOptions();
 
   // Without the category, which says nothing about where to search.
   const searchableChannels = useMemo(
@@ -107,14 +110,23 @@ export const SearchFiltersModal = ({
   return (
     <Modal
       {...props}
-      title="Filters"
+      title={intl.string(t.SEARCH_FILTERS_MODAL_TITLE)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
-        { text: 'Apply Filters', variant: 'primary', disabled: areFiltersEqual(filters, applied), onClick: apply },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: props.onClose },
+        {
+          text: intl.string(t.SEARCH_FILTERS_MODAL_APPLY_FILTERS),
+          variant: 'primary',
+          disabled: areFiltersEqual(filters, applied),
+          onClick: apply,
+        },
       ]}
       actionBarInput={
         <TextButton
-          text={count > 0 ? `Clear Filters (${count})` : 'Clear Filters'}
+          text={
+            count > 0
+              ? `${intl.string(t.SEARCH_FILTERS_MODAL_CLEAR_FILTERS)} (${count})`
+              : intl.string(t.SEARCH_FILTERS_MODAL_CLEAR_FILTERS)
+          }
           disabled={count === 0}
           onClick={() => setFilters(NO_FILTERS)}
         />
@@ -122,9 +134,9 @@ export const SearchFiltersModal = ({
     >
       <div className={styles.filters}>
         <MultiSelect
-          label="From"
-          description="Sent by any of the selected users"
-          placeholder={personExample}
+          label={intl.string(t.SEARCH_FILTERS_MODAL_FROM_FILTER_LABEL)}
+          description={intl.string(t.SEARCH_FILTERS_MODAL_FROM_FILTER_SUBLABEL)}
+          placeholder={intl.formatToPlainString(t.SEARCH_FILTERS_MODAL_FROM_PLACEHOLDER, { username })}
           options={peopleOptions}
           value={filters.from}
           onChange={change('from')}
@@ -135,9 +147,15 @@ export const SearchFiltersModal = ({
             multiple
             wrapTags
             closeOnSelect={false}
-            label="In"
-            description={`Sent in any of the selected ${isDms ? 'DMs' : 'channels'}`}
-            placeholder={`ex. ${searchableChannels[0]?.name ?? 'general'}`}
+            label={intl.string(t.SEARCH_FILTERS_MODAL_IN_FILTER_LABEL)}
+            description={
+              isDms
+                ? intl.string(t.SEARCH_FILTERS_MODAL_IN_FILTER_DMS_SUBLABEL)
+                : intl.string(t.SEARCH_FILTERS_MODAL_IN_FILTER_SUBLABEL)
+            }
+            placeholder={intl.formatToPlainString(t.SEARCH_FILTERS_MODAL_IN_PLACEHOLDER, {
+              channelName: searchableChannels[0]?.name ?? 'general',
+            })}
             channels={searchableChannels}
             value={filters.in}
             onChange={change('in')}
@@ -145,18 +163,18 @@ export const SearchFiltersModal = ({
         )}
 
         <MultiSelect
-          label="Has"
-          description="Includes any of the selected types of data"
-          placeholder="Any content"
-          options={MEDIA_OPTIONS}
+          label={intl.string(t.SEARCH_FILTERS_MODAL_HAS_FILTER_LABEL)}
+          description={intl.string(t.SEARCH_FILTERS_MODAL_HAS_FILTER_SUBLABEL)}
+          placeholder={intl.string(t.SEARCH_FILTERS_MODAL_HAS_PLACEHOLDER)}
+          options={mediaOptions}
           value={filters.has}
           onChange={change('has')}
         />
 
         <MultiSelect
-          label="Mentions"
-          description="Mentions any of the selected users"
-          placeholder={personExample}
+          label={intl.string(t.SEARCH_FILTERS_MODAL_MENTIONS_FILTER_LABEL)}
+          description={intl.string(t.SEARCH_FILTERS_MODAL_MENTIONS_FILTER_SUBLABEL)}
+          placeholder={intl.formatToPlainString(t.SEARCH_FILTERS_MODAL_MENTIONS_PLACEHOLDER, { username })}
           options={peopleOptions}
           value={filters.mentions}
           onChange={change('mentions')}
@@ -169,19 +187,19 @@ export const SearchFiltersModal = ({
         />
 
         <MultiSelect
-          label="Author Type"
-          description="Sent by any of the selected types of author"
-          placeholder="ex. Bot"
-          options={AUTHOR_TYPE_OPTIONS}
+          label={intl.string(t.SEARCH_FILTERS_MODAL_AUTHOR_TYPE_FILTER_LABEL)}
+          description={intl.string(t.SEARCH_FILTERS_MODAL_AUTHOR_TYPE_FILTER_SUBLABEL)}
+          placeholder={intl.string(t.SEARCH_FILTERS_MODAL_AUTHOR_TYPE_PLACEHOLDER)}
+          options={authorTypeOptions}
           value={filters.authorTypes}
           onChange={change('authorTypes')}
         />
 
         <Select
           fullWidth
-          label="Pinned"
-          description="If the message is pinned or not"
-          placeholder="ex. True"
+          label={intl.string(t.SEARCH_FILTERS_MODAL_PINNED_FILTER_LABEL)}
+          description={intl.string(t.SEARCH_FILTERS_MODAL_PINNED_FILTER_SUBLABEL)}
+          placeholder={intl.string(t.SEARCH_FILTERS_MODAL_PINNED_PLACEHOLDER)}
           selectionMode="single"
           clearable={filters.pinned !== null}
           options={PINNED_OPTIONS}
