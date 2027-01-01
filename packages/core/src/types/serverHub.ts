@@ -29,7 +29,7 @@ export interface PlainWidgetConfig {
 export type WidgetConfig = ImageTextConfig | PlainWidgetConfig;
 
 export interface ServerHubWidget {
-  /** See `isNewWidget` for ones that aren't saved yet. */
+  /** See `isNewHubWidget` for ones that aren't saved yet. */
   id: string;
 
   type: ServerHubWidgetType;

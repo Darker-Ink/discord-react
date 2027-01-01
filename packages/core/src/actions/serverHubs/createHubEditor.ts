@@ -2,12 +2,12 @@ import type { ActionContext } from '@core/actions/context';
 import type { Load } from '@core/actions/createLoader';
 import { Routes } from '@core/constants';
 import {
-  arrangeWidgets,
+  arrangeHubWidgets,
   createStarterWidgets,
-  createWidget,
-  insertWidget,
-  moveWidget,
-  removeWidget,
+  createHubWidget,
+  insertHubWidget,
+  moveHubWidget,
+  removeHubWidget,
   toHubBody,
 } from '@core/serverHubs';
 import type { WidgetTarget } from '@core/serverHubs';
@@ -38,8 +38,8 @@ export const createHubEditor = ({ rest, dispatcher, stores }: ActionContext, loa
         return;
       }
 
-      const initial = { widgets: arrangeWidgets(hub.widgets) };
-      const current = { widgets: arrangeWidgets([...hub.widgets, ...starters]) };
+      const initial = { widgets: arrangeHubWidgets(hub.widgets) };
+      const current = { widgets: arrangeHubWidgets([...hub.widgets, ...starters]) };
 
       dispatcher.dispatch('SERVER_HUB_DRAFT_CHANGE', { guildId, draft: { initial, current, isSaving: false } });
     },
@@ -51,15 +51,15 @@ export const createHubEditor = ({ rest, dispatcher, stores }: ActionContext, loa
     setBanner: (guildId: string, banner: string | null) => edit(guildId, () => ({ banner })),
 
     addWidget: (guildId: string, kind: CatalogWidget, target?: WidgetTarget) => {
-      edit(guildId, ({ widgets }) => ({ widgets: insertWidget(widgets, createWidget(kind), target) }));
+      edit(guildId, ({ widgets }) => ({ widgets: insertHubWidget(widgets, createHubWidget(kind), target) }));
     },
 
     moveWidget: (guildId: string, widgetId: string, target: WidgetTarget) => {
-      edit(guildId, ({ widgets }) => ({ widgets: moveWidget(widgets, widgetId, target) }));
+      edit(guildId, ({ widgets }) => ({ widgets: moveHubWidget(widgets, widgetId, target) }));
     },
 
     removeWidget: (guildId: string, widgetId: string) => {
-      edit(guildId, ({ widgets }) => ({ widgets: removeWidget(widgets, widgetId) }));
+      edit(guildId, ({ widgets }) => ({ widgets: removeHubWidget(widgets, widgetId) }));
     },
 
     updateWidget: (guildId: string, widgetId: string, config: WidgetConfig) => {

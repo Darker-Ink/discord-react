@@ -42,9 +42,9 @@ const joinColumns = (columns: ServerHubWidget[][]) => {
 };
 
 /** Numbers them without gaps. */
-export const arrangeWidgets = (widgets: ServerHubWidget[]) => joinColumns(getHubColumns(widgets));
+export const arrangeHubWidgets = (widgets: ServerHubWidget[]) => joinColumns(getHubColumns(widgets));
 
-export const insertWidget = (
+export const insertHubWidget = (
   widgets: ServerHubWidget[],
   widget: ServerHubWidget,
   { column, index = Infinity }: WidgetTarget = { column: 0 },
@@ -57,23 +57,23 @@ export const insertWidget = (
 };
 
 /** `index` counts without the widget itself. */
-export const moveWidget = (widgets: ServerHubWidget[], widgetId: string, target: WidgetTarget) => {
+export const moveHubWidget = (widgets: ServerHubWidget[], widgetId: string, target: WidgetTarget) => {
   const widget = widgets.find(({ id }) => id === widgetId);
 
-  return widget ? insertWidget(removeWidget(widgets, widgetId), widget, target) : widgets;
+  return widget ? insertHubWidget(removeHubWidget(widgets, widgetId), widget, target) : widgets;
 };
 
-export const removeWidget = (widgets: ServerHubWidget[], widgetId: string) => {
-  return arrangeWidgets(widgets.filter(({ id }) => id !== widgetId));
+export const removeHubWidget = (widgets: ServerHubWidget[], widgetId: string) => {
+  return arrangeHubWidgets(widgets.filter(({ id }) => id !== widgetId));
 };
 
-export const isNewWidget = ({ id }: Pick<ServerHubWidget, 'id'>) => id.startsWith(NEW_WIDGET_PREFIX);
+export const isNewHubWidget = ({ id }: Pick<ServerHubWidget, 'id'>) => id.startsWith(NEW_WIDGET_PREFIX);
 
 const createConfig = (type: ServerHubWidgetType): WidgetConfig => {
   return type === ServerHubWidgetType.ImageText ? { type, title: null, text: null, image_hash: null } : { type };
 };
 
-export const createWidget = ({ type, name, locked }: CatalogWidget): ServerHubWidget => ({
+export const createHubWidget = ({ type, name, locked }: CatalogWidget): ServerHubWidget => ({
   id: `${NEW_WIDGET_PREFIX}${crypto.randomUUID()}`,
   type,
   position: { column: 0, order: 0 },
@@ -87,7 +87,7 @@ export const createStarterWidgets = (catalog: CatalogWidget[]) => {
   return STARTER_WIDGETS.flatMap((types, column) => {
     return types
       .flatMap((type) => catalog.find((widget) => widget.type === type) ?? [])
-      .map((widget, order) => ({ ...createWidget(widget), position: { column, order } }));
+      .map((widget, order) => ({ ...createHubWidget(widget), position: { column, order } }));
   });
 };
 

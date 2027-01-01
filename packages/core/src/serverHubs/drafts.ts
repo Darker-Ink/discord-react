@@ -2,7 +2,7 @@ import { ServerHubWidgetType } from '@core/constants';
 import { isEqual } from '@core/lib';
 import { APIError } from '@core/rest';
 import type { ServerHubContent, ServerHubDraft, ServerHubWidget, WidgetConfig } from '@core/types';
-import { isNewWidget } from './widgets';
+import { isNewHubWidget } from './widgets';
 
 export const hasHubChanges = ({ initial, current }: ServerHubDraft) => !isEqual(initial, current);
 
@@ -21,7 +21,7 @@ export const toHubBody = ({ banner, widgets }: ServerHubContent) => ({
   header: { custom_banner: banner },
 
   widgets: widgets.map((widget) => ({
-    id: isNewWidget(widget) ? undefined : widget.id,
+    id: isNewHubWidget(widget) ? undefined : widget.id,
     type: widget.type,
     position: widget.position,
     config: toConfigBody(widget.config),
