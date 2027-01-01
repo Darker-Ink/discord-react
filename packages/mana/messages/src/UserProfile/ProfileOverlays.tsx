@@ -9,18 +9,27 @@ import themeStyles from './UserProfileThemeContainer.module.css';
 
 interface ProfileOverlayProps {
   data: UserProfileData;
+
+  /** Popouts have a little less room, and nothing above it that's more important than the answer. */
+  isPopout?: boolean;
 }
 
-const FriendRequest = ({ data: { user, displayName } }: ProfileOverlayProps) => {
+const FriendRequest = ({ data: { user, displayName }, isPopout = false }: ProfileOverlayProps) => {
   const i18n = useUserProfileI18n();
   const { onAcceptRequest, onIgnoreRequest } = useUserProfileActions();
 
   return (
-    <div className={clsx(themeStyles.overlay, styles.request)}>
+    <div className={clsx(themeStyles.overlay, styles.request, isPopout && styles.smallRequest)}>
       <Text variant="body-sm/normal">{i18n.SENT_FRIEND_REQUEST(displayName)}</Text>
 
       <div className={styles.buttons}>
-        <Button variant="secondary" size="sm" text={i18n.ACCEPT} onClick={() => void onAcceptRequest?.(user)} />
+        <Button
+          variant={isPopout ? 'primary' : 'secondary'}
+          size="sm"
+          text={i18n.ACCEPT}
+          onClick={() => void onAcceptRequest?.(user)}
+        />
+
         <Button variant="secondary" size="sm" text={i18n.IGNORE} onClick={() => onIgnoreRequest?.(user)} />
       </div>
     </div>
@@ -30,12 +39,12 @@ const FriendRequest = ({ data: { user, displayName } }: ProfileOverlayProps) => 
 FriendRequest.displayName = 'ProfileFriendRequest';
 
 /** That they were blocked or ignored. */
-const Restriction = ({ data: { user, relationshipType, isIgnored } }: ProfileOverlayProps) => {
+const Restriction = ({ data: { user, relationshipType, isIgnored }, isPopout = false }: ProfileOverlayProps) => {
   const i18n = useUserProfileI18n();
   const { onUnignore } = useUserProfileActions();
 
   return (
-    <div className={clsx(themeStyles.overlay, styles.restriction)}>
+    <div className={clsx(themeStyles.overlay, styles.restriction, isPopout && styles.popoutRestriction)}>
       {relationshipType === RelationshipTypes.BLOCKED && (
         <Text variant="body-sm/semibold" color="text-default">
           {i18n.BLOCKED}
@@ -64,12 +73,14 @@ const Restriction = ({ data: { user, relationshipType, isIgnored } }: ProfileOve
 Restriction.displayName = 'ProfileRestriction';
 
 /** What to know about someone before the rest of their profile. */
-export const ProfileOverlays = ({ data }: ProfileOverlayProps) => {
+export const ProfileOverlays = ({ data, isPopout }: ProfileOverlayProps) => {
   if (data.relationshipType === RelationshipTypes.PENDING_INCOMING) {
-    return <FriendRequest data={data} />;
+    return <FriendRequest data={data} isPopout={isPopout} />;
   }
 
-  return data.relationshipType === RelationshipTypes.BLOCKED || data.isIgnored ? <Restriction data={data} /> : null;
+  return data.relationshipType === RelationshipTypes.BLOCKED || data.isIgnored ? (
+    <Restriction data={data} isPopout={isPopout} />
+  ) : null;
 };
 
 ProfileOverlays.displayName = 'ProfileOverlays';

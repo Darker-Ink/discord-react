@@ -1,10 +1,11 @@
-import { Fragment, useMemo, useRef, type ReactNode } from 'react';
+import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Button,
   Dialog,
   H,
   HeadingLevel,
   HiddenVisually,
+  InlineNotice,
   Menu,
   MenuGroup,
   MenuItem,
@@ -15,6 +16,9 @@ import { LinkExternalSmallIcon, ModerationIcon, PlusSmallIcon } from '@discord-m
 import { UserProfileBadges } from './ProfileBadges';
 import { ProfileEffects } from './ProfileEffects';
 import { ProfileFrame, useProfileFrameFadeIn } from './ProfileFrame';
+import { ProfileOverlays } from './ProfileOverlays';
+import { RestrictedCard } from './RestrictedCard';
+import { useIsRestricted } from './RestrictionParts';
 import {
   UserBio,
   UserProfileBioSection,
@@ -169,9 +173,12 @@ PopoutActivities.displayName = 'UserPopoutActivities';
 
 const UserBody = (props: PopoutBodyProps) => {
   const { data, isCurrentUser, onOpenProfile } = props;
+  const i18n = useUserProfileI18n();
   return (
     <ScrollerThin fade className={styles.body}>
+      {data.hasFailed && <InlineNotice type="warning" message={i18n.UNABLE_TO_LOAD_PROFILE} />}
       <NameBlock {...props} />
+      <ProfileOverlays data={data} isPopout />
       {!isCurrentUser && (
         <UserProfileMutuals
           mutualFriends={data.mutualFriends}
@@ -440,9 +447,25 @@ export const UserPopout = ({
     [data.widgetGames, data.widgetApplications],
   );
   const frameFadeIn = useProfileFrameFadeIn(displayProfile?.profileFrameSkuId, data.profileFrame);
+  const isRestricted = useIsRestricted(data);
+  const [isShown, setIsShown] = useState(false);
   const Container = disableAutoFocus ? 'div' : Dialog;
   // The webhook popout doesn't nest its headings.
   const Headings = webhook ? Fragment : HeadingLevel;
+  if (isRestricted && !isShown) {
+    return (
+      <Container aria-label={i18n.PROFILE_LABEL(data.displayName)} onClick={onClickContainer}>
+        <UserProfileThemeContainer
+          userId={user.id}
+          displayProfile={displayProfile}
+          avatarSrc={avatarSrc}
+          themeType={THEME_TYPE}
+        >
+          <RestrictedCard data={data} layout="popout" onShow={() => setIsShown(true)} />
+        </UserProfileThemeContainer>
+      </Container>
+    );
+  }
   return (
     <Container aria-labelledby={headingId} onClick={onClickContainer} {...handlers}>
       <HiddenVisually>

@@ -1,20 +1,10 @@
 import clsx from 'clsx';
-import {
-  Avatar,
-  Button,
-  Heading,
-  IconButton,
-  ModalRoot,
-  Stack,
-  Text,
-  TextButton,
-  type ModalTransitionStateValue,
-} from '@discord-mana/components';
-import { CircleCheckIcon, DenyIcon, EyeSlashIcon, XSmallIcon } from '@discord-mana/icons';
+import { Heading, IconButton, ModalRoot, Text, type ModalTransitionStateValue } from '@discord-mana/components';
+import { CircleCheckIcon, XSmallIcon } from '@discord-mana/icons';
 import { useProfileAssets } from './resolvers';
+import { RestrictedAvatar, RestrictedButtons } from './RestrictionParts';
 import { UserProfileThemeTypes } from './theme';
 import { RelationshipTypes } from './types';
-import { useUserProfileActions } from './UserProfileActions';
 import type { UserProfileData } from './useUserProfileData';
 import { UserProfileThemeContainer } from './UserProfileThemeContainer';
 import { useUserProfileI18n } from './userProfileI18n';
@@ -34,16 +24,9 @@ interface RestrictedProfileProps {
 export const RestrictedProfile = ({ data, transitionState, onClose, onShow }: RestrictedProfileProps) => {
   const i18n = useUserProfileI18n();
   const assets = useProfileAssets();
-  const { onAlwaysShowIgnored } = useUserProfileActions();
-  const { user, displayProfile, displayName, isIgnored } = data;
+  const { user, displayProfile, displayName } = data;
   const isBlocked = data.relationshipType === RelationshipTypes.BLOCKED;
-  const RestrictionIcon = isBlocked ? DenyIcon : EyeSlashIcon;
   const avatarSrc = assets.avatarURL(user, AVATAR_SIZE);
-
-  const showAlways = () => {
-    onAlwaysShowIgnored?.();
-    onShow();
-  };
 
   return (
     <ModalRoot
@@ -66,13 +49,7 @@ export const RestrictedProfile = ({ data, transitionState, onClose, onShow }: Re
         <div className={styles.background} />
 
         <div className={styles.content}>
-          <div className={styles.avatar}>
-            <Avatar size="SIZE_56" src={avatarSrc} aria-label={user.username} />
-
-            <div className={styles.icon}>
-              <RestrictionIcon />
-            </div>
-          </div>
+          <RestrictedAvatar data={data} />
 
           <div className={styles.question}>
             <Heading variant="heading-xl/semibold" color="text-default">
@@ -96,18 +73,7 @@ export const RestrictedProfile = ({ data, transitionState, onClose, onShow }: Re
             ))}
           </div>
 
-          <Stack align="center">
-            <Button size="md" variant="primary" text={i18n.SHOW_PROFILE_ANYWAY} onClick={onShow} />
-
-            {isIgnored && (
-              <TextButton
-                variant="primary"
-                textVariant="body-sm/medium"
-                text={i18n.DONT_SHOW_AGAIN}
-                onClick={showAlways}
-              />
-            )}
-          </Stack>
+          <RestrictedButtons data={data} size="md" onShow={onShow} />
         </div>
       </UserProfileThemeContainer>
     </ModalRoot>

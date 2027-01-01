@@ -187,11 +187,15 @@ export default defineMessages({
   USER_PROFILE_ACTIVITY_EMPTY_HEADING: "{name} doesn't have any activity to share here",
   USER_PROFILE_BIO: 'Bio',
   USER_PROFILE_BLOCKED_NOTICE_WITHOUT_USERNAME: 'You blocked them',
+  USER_PROFILE_BLOCKED_PANEL_BODY_CONFIRMATION_V3:
+    "You blocked **{username}**, so just making sure. They won't be notified, and will still be blocked",
   USER_PROFILE_BLOCKED_SPEED_BUMP_ACTION_SHEET_STILL_BLOCKED: 'They will still be blocked',
   USER_PROFILE_CONNECT_ACCOUNTS: 'Connect Accounts',
   USER_PROFILE_CURRENT_ACTIVITY: 'Current activity',
   USER_PROFILE_FRIENDS_SINCE: 'Friends Since',
   USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME: 'You ignored them',
+  USER_PROFILE_IGNORED_PANEL_BODY_CONFIRMATION_V2:
+    "You ignored **{username}**, so just making sure. They won't be notified, and will still be ignored",
   USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED: 'They will still be ignored',
   USER_PROFILE_LOADING: 'Loading profile',
   USER_PROFILE_MEMBER_SINCE: 'Member Since',

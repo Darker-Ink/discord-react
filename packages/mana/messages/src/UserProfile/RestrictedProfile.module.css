@@ -47,23 +47,6 @@
   width: 100%;
 }
 
-.avatar {
-  position: relative;
-}
-
-.icon {
-  align-items: center;
-  background-color: var(--background-mod-normal);
-  border-radius: var(--radius-round);
-  bottom: -8px;
-  display: flex;
-  inset-inline-end: -8px;
-  justify-content: center;
-  overflow: hidden;
-  padding: var(--space-4);
-  position: absolute;
-}
-
 .question {
   align-items: center;
   display: flex;

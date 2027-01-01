@@ -223,3 +223,7 @@ export {
 } from './ProfileWidgets/GameWidgets';
 export { useHoverOrFocus } from './useHoverOrFocus';
 export { OverflowTooltipText } from './OverflowTooltipText';
+
+export { ProfileOverlays } from './ProfileOverlays';
+export { RestrictedCard } from './RestrictedCard';
+export { useIsRestricted } from './RestrictionParts';

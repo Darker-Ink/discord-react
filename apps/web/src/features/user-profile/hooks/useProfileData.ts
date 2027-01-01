@@ -37,6 +37,7 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
 
   const { profileEffect, profileFrame } = useProfileCollectibles(visibleProfile, guildId);
   const isOld = loaded?.loadedAt === 0;
+  const hasFailed = loaded?.errorStatus !== undefined;
 
   useEffect(() => {
     if (!isWebhook) {
@@ -58,11 +59,23 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
         presence: presence ?? { status: 'offline' },
         relationshipType: relationship?.type ?? null,
         isIgnored: relationship?.user_ignored ?? false,
+        hasFailed,
         friendsSince:
           relationship?.type === RelationshipType.Friend && relationship.since ? new Date(relationship.since) : null,
         note: hidesPersonalInfo ? null : (note ?? null),
         guild: guild ? { ...guild, roles: Object.values(guild.roles) } : null,
       }) as UserProfileDataProps,
-    [visibleProfile, profileEffect, profileFrame, presence, relationship, note, guild, widgetData, hidesPersonalInfo],
+    [
+      visibleProfile,
+      hasFailed,
+      profileEffect,
+      profileFrame,
+      presence,
+      relationship,
+      note,
+      guild,
+      widgetData,
+      hidesPersonalInfo,
+    ],
   );
 };

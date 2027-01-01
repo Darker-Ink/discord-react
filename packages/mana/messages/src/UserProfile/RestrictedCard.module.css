@@ -1,0 +1,29 @@
+.card {
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.picture {
+  display: block;
+  opacity: 0.3;
+  object-fit: contain;
+}
+
+.content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  inset-inline: 10%;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.question {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}

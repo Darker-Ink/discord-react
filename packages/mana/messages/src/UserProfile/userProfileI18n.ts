@@ -99,6 +99,24 @@ export const DEFAULT_USER_PROFILE_I18N = {
   YOU_IGNORED: (username: string): ReactNode =>
     createElement(Fragment, null, 'You ignored ', createElement('strong', null, username), ', so just making sure.'),
 
+  YOU_BLOCKED_SUMMARY: (username: string): ReactNode =>
+    createElement(
+      Fragment,
+      null,
+      'You blocked ',
+      createElement('strong', null, username),
+      ", so just making sure. They won't be notified, and will still be blocked",
+    ),
+
+  YOU_IGNORED_SUMMARY: (username: string): ReactNode =>
+    createElement(
+      Fragment,
+      null,
+      'You ignored ',
+      createElement('strong', null, username),
+      ", so just making sure. They won't be notified, and will still be ignored",
+    ),
+
   NOT_NOTIFIED: "They won't be notified",
   STAYS_BLOCKED: 'They will still be blocked',
   STAYS_IGNORED: 'They will still be ignored',

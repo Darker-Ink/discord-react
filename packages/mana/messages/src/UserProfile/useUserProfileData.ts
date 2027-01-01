@@ -44,6 +44,8 @@ export interface UserProfileDataProps extends ProfileWidgetDataProps {
   relationshipType?: RelationshipType | null;
   /** The viewer ignores them. */
   isIgnored?: boolean;
+  /** The profile couldn't be loaded. */
+  hasFailed?: boolean;
   /** When they became friends. It's left out when they aren't. */
   friendsSince?: Date | null;
   /** The viewer's note; overrides `getUserNote`. */
@@ -83,6 +85,7 @@ const DATA_PROP_KEYS = [
   'activities',
   'relationshipType',
   'isIgnored',
+  'hasFailed',
   'friendsSince',
   'note',
   'guild',
@@ -148,7 +151,7 @@ export const useUserProfileData = (
   const { activities, roles: rolesProp, mutualGuilds: mutualGuildsProp, mutualFriends: mutualFriendsProp } = props;
   const { memberSince, profileEffect: profileEffectProp, avatarDecoration } = props;
   const { profileFrame: profileFrameProp, widgets: widgetsProp, widgetGames, widgetApplications } = props;
-  const { isIgnored = false, friendsSince = null } = props;
+  const { isIgnored = false, hasFailed = false, friendsSince = null } = props;
   const presence = useMemo(
     () =>
       normalizePresence(
@@ -198,6 +201,7 @@ export const useUserProfileData = (
       customStatus,
       relationshipType,
       isIgnored,
+      hasFailed,
       friendsSince,
       note,
       guild,
@@ -222,6 +226,7 @@ export const useUserProfileData = (
     presence,
     relationshipType,
     isIgnored,
+    hasFailed,
     friendsSince,
     note,
     guild,

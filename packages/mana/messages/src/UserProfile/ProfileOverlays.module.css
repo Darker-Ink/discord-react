@@ -15,3 +15,11 @@
   gap: var(--space-8);
   padding: var(--space-12);
 }
+
+.request.smallRequest {
+  padding-block: 10px;
+}
+
+.restriction.popoutRestriction {
+  padding: var(--space-16);
+}

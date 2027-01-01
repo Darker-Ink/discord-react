@@ -20,6 +20,8 @@
   "USER_PROFILE_ACTIVITY_EMPTY_BODY_8": "They must be touching grass...ask them what that’s like",
   "USER_PROFILE_ACTIVITY_EMPTY_BODY_9": "They’re shy 👉 👈...say hey to break the ice",
   "USER_PROFILE_ACTIVITY_EMPTY_HEADING": "{name} doesn’t have any activity to share here",
+  "USER_PROFILE_BLOCKED_PANEL_BODY_CONFIRMATION_V3": "You blocked **{username}**, so just making sure. They won’t be notified and will still be blocked",
+  "USER_PROFILE_IGNORED_PANEL_BODY_CONFIRMATION_V2": "You ignored **{username}**, so just making sure. They won’t be notified and will still be ignored",
   "USER_PROFILE_MODAL_ARIA_LABEL": "{name}’s profile",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_1": "No mutual friends yet – perfect time to make a new connection",
   "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_3": "Your friend networks are like separate galaxies – time for them to collide!",

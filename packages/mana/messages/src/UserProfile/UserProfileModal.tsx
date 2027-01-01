@@ -35,6 +35,7 @@ import { ProfileBackdrop } from './ProfileBackdrop';
 import { ProfileButtons } from './ProfileButtons';
 import type { UserProfileOtherProfile } from './ProfileMenus';
 import { ProfileOverlays } from './ProfileOverlays';
+import { useIsRestricted } from './RestrictionParts';
 import { ProfileRoles, useHasRoles } from './ProfileRoles';
 import { RestrictedProfile } from './RestrictedProfile';
 import { UserBio, UserProfileSection, type UserProfileModalTabSection } from './ProfileSections';
@@ -48,7 +49,7 @@ import {
   useProfileThemeStyle,
   useUserProfileThemeContext,
 } from './theme';
-import { RelationshipTypes, type APIProfileFrameLayer, type APIProfileUser } from './types';
+import { type APIProfileFrameLayer, type APIProfileUser } from './types';
 import { UserBanner } from './UserBanner';
 import type { UserPopoutMessageInputProps } from './UserPopout';
 import { useOpenUserProfileModal } from './openUserProfileModal';
@@ -567,8 +568,9 @@ const Tabs = ({
   onSelectGuild?: (guild: UserProfileMutualGuild) => void;
 }) => {
   const i18n = useUserProfileI18n();
-  const friendCount = data.mutualFriendsCount;
-  const guildCount = data.mutualGuilds?.length;
+  // A profile that couldn't be loaded says that there are none.
+  const friendCount = data.mutualFriendsCount ?? (data.hasFailed ? 0 : undefined);
+  const guildCount = data.mutualGuilds?.length ?? (data.hasFailed ? 0 : undefined);
   const countLabel = (count: number | undefined, none: string, label: string, counted: (count: number) => string) =>
     count === undefined ? label : count === 0 ? none : counted(count);
   const tabs: { section: UserProfileModalTabSection; label: string }[] = [
@@ -754,9 +756,7 @@ export const UserProfileModal = ({
   const { user, displayProfile } = data;
   const [isShown, setIsShown] = useState(false);
 
-  const isRestricted =
-    data.relationshipType === RelationshipTypes.BLOCKED || (data.isIgnored && !actions.alwaysShowsIgnored);
-
+  const isRestricted = useIsRestricted(data);
   const currentUser = currentUserProp !== undefined ? currentUserProp : (resolvers.getCurrentUser?.() ?? null);
   const isCurrentUser = currentUser != null && user.id === currentUser.id;
   // Like the name in the profile, the heading has the server nickname only on a server profile.
@@ -835,7 +835,7 @@ export const UserProfileModal = ({
               innerClassName={styles.profileContentInner}
             >
               <ProfileBackdrop data={data} />
-              {data.profile == null && (
+              {data.hasFailed && data.profile == null && (
                 <div className={styles.noticeContainer} role="alert">
                   <UserProfileFetchErrorNotice />
                 </div>
