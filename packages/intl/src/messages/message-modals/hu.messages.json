@@ -245,7 +245,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Túl sok animált emotikon",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Túl sok emotikon",
   "UPLOAD_ERROR_WRONG_TYPE": "Helytelen fájltípus",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} és {count, number} további személy",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Biztosan megszakítod a feltöltést?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Feltöltés megszakítása"
 }

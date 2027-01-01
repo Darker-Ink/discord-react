@@ -245,7 +245,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Πάρα πολλά κινούμενα emoji",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Πάρα πολλά emoji",
   "UPLOAD_ERROR_WRONG_TYPE": "Λάθος τύπος αρχείου",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} και {count, number} ακόμη",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Σίγουρα θέλεις να ακυρώσεις τη μεταφόρτωση;",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Ακύρωση μεταφόρτωσης"
 }

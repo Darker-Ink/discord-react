@@ -248,7 +248,6 @@
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "表情符号过多",
   "UPLOAD_ERROR_WRONG_TYPE": "文件类型错误",
   "USER_SUMMARY_THREE": "{first}、{second}、{third}",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}、{second} 、{third}和其他 {count, number} 位用户",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "确定要取消上传吗？",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "取消上传"
 }

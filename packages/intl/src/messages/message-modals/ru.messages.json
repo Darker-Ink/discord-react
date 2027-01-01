@@ -248,7 +248,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Слишком много анимированных эмодзи",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Слишком много эмодзи",
   "UPLOAD_ERROR_WRONG_TYPE": "Некорректный тип файла",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} и ещё {count, plural, few {# человека} other {# человек}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Вы уверены, что хотите отменить загрузку?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Отменить загрузку",
   "WUMPUS": "Вампус"

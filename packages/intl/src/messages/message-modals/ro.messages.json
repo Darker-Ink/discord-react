@@ -243,7 +243,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Prea multe emojiuri animate",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Prea multe emojiuri",
   "UPLOAD_ERROR_WRONG_TYPE": "Fișier de tip necorespunzător",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} și {count, plural, one {încă 1} other {încă #}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Sigur vrei să anulezi încărcarea?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Anulează încărcare"
 }

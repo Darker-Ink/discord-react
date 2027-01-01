@@ -242,7 +242,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Có quá nhiều emoji động",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Có quá nhiều emoji",
   "UPLOAD_ERROR_WRONG_TYPE": "Sai loại tệp tin",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} và {count, number} người khác",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Bạn có chắc chắn muốn hủy tải lên không?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Hủy tải lên"
 }

@@ -245,7 +245,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Demasiados emojis animados",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Demasiados emojis",
   "UPLOAD_ERROR_WRONG_TYPE": "Tipo de archivo incorrecto",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} y {count, number} más",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "¿Seguro que quieres cancelar la subida?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Cancelar subida"
 }

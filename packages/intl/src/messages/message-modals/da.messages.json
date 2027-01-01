@@ -240,7 +240,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "For mange animerede emojier",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "For mange emojier",
   "UPLOAD_ERROR_WRONG_TYPE": "Forkert filtype",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} og {count, plural, one {# anden} other {# andre}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Er du sikker på, at du ønsker at annullere din upload?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Annuller upload"
 }

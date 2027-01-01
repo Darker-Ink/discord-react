@@ -240,7 +240,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Émojis animés trop nombreux",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Émojis trop nombreux",
   "UPLOAD_ERROR_WRONG_TYPE": "Mauvais format de fichier",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} et {count, plural, one {# autre} other {# autres}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Veux-tu vraiment annuler l'upload ?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Annuler l'upload"
 }

@@ -247,7 +247,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "과도한 움직이는 이모지",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "과도한 이모지",
   "UPLOAD_ERROR_WRONG_TYPE": "잘못된 파일 형식",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} 외 {count, number}명",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "업로드를 취소하시겠어요?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "업로드 취소"
 }

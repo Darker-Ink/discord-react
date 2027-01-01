@@ -246,7 +246,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Per daug animacinių jaustukų",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Per daug jaustukų",
   "UPLOAD_ERROR_WRONG_TYPE": "Netinkamo tipo failas",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} ir {count, plural, one {# kitas} few {# kiti} other {# kitų}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Ar tikrai nori atšaukti įkėlimą?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Įkėlimo atšaukimas"
 }

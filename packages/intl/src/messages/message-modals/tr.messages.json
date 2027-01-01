@@ -244,7 +244,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Çok fazla hareketli emoji",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Çok fazla emoji",
   "UPLOAD_ERROR_WRONG_TYPE": "Yanlış dosya türü",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} ve {count, number} kişi daha",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Yüklemeyi iptal etmek istediğine emin misin?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Yüklemeyi İptal Et"
 }

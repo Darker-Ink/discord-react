@@ -247,7 +247,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "อีโมจิเคลื่อนไหวมากเกินไป",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "อีโมจิมากเกินไป",
   "UPLOAD_ERROR_WRONG_TYPE": "ประเภทไฟล์ไม่ถูกต้อง",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} และอีก {count, number} คน",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "คุณแน่ใจหรือว่าต้องการยกเลิกการอัปโหลด",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "ยกเลิกการอัปโหลด"
 }

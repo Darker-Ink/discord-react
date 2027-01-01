@@ -248,7 +248,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Забагато анімованих емодзі",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Забагато емодзі",
   "UPLOAD_ERROR_WRONG_TYPE": "Некоректний тип файлу",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third}, та ще {count, plural, one {# учасник} few {# учасника} other {# учасників}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Точно хочете скасувати завантаження?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Скасувати завантаження",
   "WUMPUS": "Вампус"

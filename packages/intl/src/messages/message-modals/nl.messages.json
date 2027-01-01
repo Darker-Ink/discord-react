@@ -237,7 +237,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Te veel geanimeerde emoji",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Te veel emoji",
   "UPLOAD_ERROR_WRONG_TYPE": "Verkeerde bestandstype",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} en {count, plural, one {# andere persoon} other {# anderen}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Weet je zeker dat je het uploaden wilt annuleren?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Upload annuleren"
 }

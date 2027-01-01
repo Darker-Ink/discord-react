@@ -243,7 +243,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Za dużo animowanych emoji",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Za dużo emoji",
   "UPLOAD_ERROR_WRONG_TYPE": "Nieprawidłowy typ pliku",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} i {count, plural, one {# inna osoba} few {# inne osoby} other {# innych osób}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Czy na pewno chcesz anulować przesyłanie?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Anuluj przesyłanie"
 }

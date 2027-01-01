@@ -243,7 +243,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Previše animiranih emojija",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Previše emojija",
   "UPLOAD_ERROR_WRONG_TYPE": "Vrsta datoteke nije ispravna",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} i {count, plural, one {# druga osoba} few {# druge osobe} other {# drugih osoba}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Jesi li siguran/na da želiš otkazati prijenos?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Otkaži prijenos"
 }

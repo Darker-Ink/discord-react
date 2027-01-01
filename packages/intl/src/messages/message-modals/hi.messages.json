@@ -247,7 +247,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "बहुत ज़्यादा एनिमेटेड इमोजी हैं",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "बहुत ज़्यादा इमोजी हैं",
   "UPLOAD_ERROR_WRONG_TYPE": "फ़ाइल टाइप गलत है",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third}, और {count, number} और",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "क्या आप वाकई में अपलोड कैंसल करना चाहते हैं?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "अपलोड कैंसल करें"
 }

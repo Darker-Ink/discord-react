@@ -245,7 +245,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Liian monta animoitua emojia",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Liian monta emojia",
   "UPLOAD_ERROR_WRONG_TYPE": "Väärä tiedostotyyppi",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} ja {count, plural, one {# muu} other {# muuta}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Haluatko varmasti peruuttaa latauksen palvelimelle?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Peruuta lataus palvelimelle"
 }

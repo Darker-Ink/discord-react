@@ -242,7 +242,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "För många animerade emojier",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "För många emojier",
   "UPLOAD_ERROR_WRONG_TYPE": "Fel filtyp",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} och {count, plural, one {en till} other {# andra}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Är du säker på att du vill avbryta uppladdningen?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Avbryt uppladdning"
 }

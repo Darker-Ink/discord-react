@@ -242,7 +242,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Emojis animados demais",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Emojis demais",
   "UPLOAD_ERROR_WRONG_TYPE": "Tipo errado de arquivo",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} e {count, plural, one {# outro} other {# outros}}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Deseja mesmo cancelar o envio?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Cancelar envio"
 }

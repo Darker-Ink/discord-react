@@ -33,6 +33,5 @@
   "UNIGNORE_TO_JUMP_BODY": "You’ll need to unignore {name} before you can jump to their message.",
   "UPLOAD_AREA_UPLOAD_FAILED_RETRY_HELP": "Something went wrong. Try again later",
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Too many animated emojis",
-  "UPLOAD_ERROR_TOO_MANY_EMOJI": "Too many emojis",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} and {count, plural, one {# other} other {# others}}"
+  "UPLOAD_ERROR_TOO_MANY_EMOJI": "Too many emojis"
 }

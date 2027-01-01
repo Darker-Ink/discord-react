@@ -247,7 +247,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "Твърде много анимирани емоджита",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "Твърде много емоджита",
   "UPLOAD_ERROR_WRONG_TYPE": "Грешен тип файл",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} и още {count, number}",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "Наистина ли искаш да отмениш абонамента?",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "Отказ от качване"
 }

@@ -245,7 +245,6 @@
   "UPLOAD_ERROR_TOO_MANY_ANIMATED_EMOJI": "アニメ絵文字の数が多すぎます",
   "UPLOAD_ERROR_TOO_MANY_EMOJI": "絵文字の数が多すぎます",
   "UPLOAD_ERROR_WRONG_TYPE": "ファイルタイプに誤りがあります",
-  "USER_SUMMARY_THREE_AND_OTHERS": "{first}、{second}、{third}と他{count, number}人",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_BODY": "本当にアップロードをキャンセルしますか？",
   "WIDGETS_CLIPS_GALLERY_CANCEL_UPLOAD_TITLE": "アップロードをキャンセル",
   "WUMPUS": "ワンパス"
