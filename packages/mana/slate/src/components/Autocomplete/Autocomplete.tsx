@@ -551,7 +551,7 @@ export const Autocomplete = ({
       const optionText = getCommandOptionText(
         { [activeOption.name]: editor.getCurrentCommandOptionValue() },
         activeOption.name,
-      ).toLocaleLowerCase();
+      );
       if (activeOption.autocomplete) {
         const key = `${activeCommand.id}\0${activeOption.name}\0${optionText}`;
         if (askedKeyRef.current !== key) {
