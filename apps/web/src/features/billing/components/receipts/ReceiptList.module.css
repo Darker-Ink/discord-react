@@ -1,0 +1,45 @@
+.list {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  background: var(--background-surface-high);
+}
+
+.header {
+  display: flex;
+  padding: 20px;
+  margin-inline-end: 44px;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.date {
+  flex-shrink: 0;
+  width: 20%;
+}
+
+.description {
+  display: flex;
+  flex: 1 1 50%;
+  margin-inline-start: 8px;
+}
+
+.receipts {
+  border-block: 1px solid var(--border-subtle);
+}
+
+.pages {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}

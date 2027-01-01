@@ -1,0 +1,42 @@
+.label {
+  display: flex;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: 14px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+}
+
+.detail {
+  margin-top: 4px;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  height: 14px;
+  padding: 0 4px;
+  margin-inline-start: 8px;
+  border-radius: 3px;
+  color: var(--white);
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.default {
+  background: var(--primary-500);
+}
+
+.subscription {
+  background: var(--brand-500);
+}
+
+.invalid {
+  background: var(--red-400);
+}

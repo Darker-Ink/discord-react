@@ -40,6 +40,9 @@ export interface User extends APIUser {
   /** Only the user's own. Everyone else's comes while they type. */
   typing_indicator_style?: TypingStyle | null;
 
+  /** Only the user's own. Where they live, which decides the prices. */
+  store_country?: { country: string } | null;
+
   /** For the user's own account. Null when they never said how old they are. */
   nsfw_allowed?: boolean | null;
 

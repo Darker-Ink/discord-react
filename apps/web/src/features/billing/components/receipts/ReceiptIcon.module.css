@@ -1,0 +1,33 @@
+.nitro,
+.basic {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 10px;
+  overflow: clip;
+  border-radius: 4.5px;
+}
+
+.nitro {
+  background: linear-gradient(
+    90deg,
+    var(--premium-tier-2-purple-for-gradients),
+    var(--premium-tier-2-pink-for-gradients)
+  );
+}
+
+.basic {
+  background: var(--background-mod-normal);
+}
+
+.shop,
+.app {
+  flex-shrink: 0;
+  margin-inline-end: 10px;
+}
+
+.app {
+  border-radius: 4.5px;
+}

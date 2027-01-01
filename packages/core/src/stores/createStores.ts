@@ -1,4 +1,5 @@
 import type { AppDispatcher } from '@core/events';
+import { createBillingStore } from './billing';
 import { createAccountStore } from './account';
 import { createAgeChecksStore } from './ageChecks';
 import { createCallsStore } from './calls';
@@ -117,6 +118,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     account: createAccountStore(dispatcher),
     ageChecks: createAgeChecksStore(dispatcher),
     library: createLibraryStore(dispatcher),
+    billing: createBillingStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),
     gameRelationships: createGameRelationshipsStore(dispatcher),
     gameAnnouncements: createGameAnnouncementsStore(dispatcher),

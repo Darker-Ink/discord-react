@@ -1,0 +1,98 @@
+.receipt {
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.receipt:hover,
+.open {
+  background: var(--background-mod-muted);
+}
+
+.receipt + .receipt {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  padding: var(--space-16);
+  color: var(--text-strong);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.open .summary {
+  background: var(--background-mod-muted);
+}
+
+.receipt .summary:hover {
+  background: var(--background-mod-subtle);
+}
+
+.date {
+  flex-shrink: 0;
+  width: 20%;
+}
+
+.description {
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  margin-inline-end: 8px;
+}
+
+.gift {
+  display: flex;
+  margin-inline-start: 10px;
+  color: var(--text-default);
+}
+
+.amount {
+  display: flex;
+  align-content: center;
+  justify-content: flex-end;
+}
+
+.tag {
+  display: block;
+  max-width: 180px;
+  height: 14px;
+  padding: 0 4px;
+  margin-inline-end: 20px;
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.4px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.green {
+  background: var(--green-360);
+}
+
+.red {
+  color: var(--text-feedback-critical);
+  background: var(--background-feedback-mod-critical);
+}
+
+.grey {
+  background: var(--primary-400);
+}
+
+.yellow {
+  background: var(--yellow-360);
+}
+
+.price {
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  margin-inline-start: 20px;
+}

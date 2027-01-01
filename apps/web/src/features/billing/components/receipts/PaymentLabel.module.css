@@ -1,0 +1,31 @@
+.payment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag {
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-xs);
+  color: var(--text-feedback-positive);
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--background-feedback-mod-positive);
+}
+
+.critical {
+  color: var(--text-feedback-critical);
+  background: var(--background-feedback-mod-critical);
+}

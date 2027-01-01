@@ -12,6 +12,7 @@ import type { RelationshipClientEvents } from './client/relationships';
 import type { ScheduledMessageClientEvents } from './client/scheduledMessages';
 import type { SearchClientEvents } from './client/search';
 import type { ScheduledEventClientEvents } from './client/scheduledEvents';
+import type { BillingClientEvents } from './client/billing';
 import type { ServerPageClientEvents } from './client/serverPages';
 import type { SettingsClientEvents } from './client/settings';
 import type { VoiceClientEvents } from './client/voice';
@@ -37,6 +38,7 @@ export interface ClientEvents
     MemberClientEvents,
     MessageClientEvents,
     AccountClientEvents,
+    BillingClientEvents,
     PrivateChannelClientEvents,
     RelationshipClientEvents,
     ScheduledMessageClientEvents,

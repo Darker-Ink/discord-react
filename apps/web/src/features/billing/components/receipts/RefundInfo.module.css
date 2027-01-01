@@ -1,0 +1,17 @@
+.actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 20px 0 8px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+}
+
+.date {
+  display: flex;
+  gap: 8px;
+}

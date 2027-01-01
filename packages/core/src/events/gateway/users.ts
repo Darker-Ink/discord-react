@@ -66,6 +66,11 @@ export interface UserEvents {
   USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_CREATE: BoostSlot;
   USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_UPDATE: BoostSlot;
 
+  /** Something about the payments changed, here or on another device. It has to be loaded again. */
+  USER_PAYMENT_SOURCES_UPDATE: object;
+
+  USER_SUBSCRIPTIONS_UPDATE: object;
+
   /** A game was added to the library, or its flags changed. */
   LIBRARY_APPLICATION_UPDATE: LibraryEntry;
 

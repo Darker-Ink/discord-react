@@ -1,0 +1,13 @@
+{
+  "BILLING_APPLICATION_REFUND_POLICY_TEXT_UNABLE": "We’re sorry, this purchase is not eligible for refund. A refund can be requested if this purchase was made in the last {dateLimit, number} days.",
+  "BILLING_DOWNLOAD_INVOICE_UNAVAILABLE_APPLE": "Invoices aren’t available for App Store purchases. You can find your receipt in your App Store purchase history.",
+  "BILLING_DOWNLOAD_INVOICE_UNAVAILABLE_GOOGLE": "Invoices aren’t available for Google Play purchases. You can find your receipt in your Google Play order history.",
+  "BILLING_GIFT_REFUND_TEXT_UNABLE": "We're sorry, this purchase is not eligible for refund. A refund can be requested if this purchase was made in the last {dateLimit, number} days and the gift has not been redeemed.",
+  "BILLING_NO_PAYMENT_METHOD_DESCRIPTION": "Check out faster by saving a payment method",
+  "BILLING_PREMIUM_REFUND_TEXT_UNABLE": "We're sorry, this purchase is not eligible for refund. A refund can be requested if this purchase was made in the last {dateLimit, number} days.",
+  "BILLING_PRICE_PER_MONTH": "{price}/Month",
+  "BILLING_PRICE_PER_YEAR": "{price}/Year",
+  "BILLING_REFUND_DESCRIPTION": "{applicationName} was unable to fulfil this purchase. A refund has been issued.",
+  "BILLING_STORE_COUNTRY_MODAL_BODY": "Your Country/Region determines your pricing, available payment methods and which gift cards you can redeem. You can change it once every 90 days.",
+  "BILLING_TAG_CANCELED": "Cancelled"
+}

@@ -605,6 +605,21 @@ export const Routes = {
     listings: '/store/published-listings/skus',
   },
 
+  /** Only to show what's there. Everything that changes it is done on Discord's own pages. */
+  billing: {
+    paymentSources: '/users/@me/billing/payment-sources',
+    subscriptions: '/users/@me/billing/subscriptions',
+
+    /** The next payment. */
+    preview: (subscriptionId: string) => route`/users/@me/billing/subscriptions/${subscriptionId}/preview`,
+
+    history: '/users/@me/billing/history',
+    invoiceLinks: '/users/@me/billing/invoice/breakdown',
+
+    /** What the user has of an app, like months of Nitro that weren't used yet. */
+    entitlements: (applicationId: string) => route`/users/@me/applications/${applicationId}/entitlements`,
+  },
+
   /** Servers of games like Minecraft that members can play on. */
   gameServers: {
     all: (guildId: string) => route`/guilds/${guildId}/game-servers`,
@@ -1787,6 +1802,154 @@ export const NitroType = {
   Basic: 3,
 } as const;
 
+// Billing
+
+export const PaymentSourceType = {
+  Unknown: 0,
+  Card: 1,
+  PayPal: 2,
+  Giropay: 3,
+  Sofort: 4,
+  Przelewy24: 5,
+  SepaDebit: 6,
+  PaysafeCard: 7,
+  GCash: 8,
+  GrabPay: 9,
+  MoMo: 10,
+  Venmo: 11,
+  GoPay: 12,
+  KakaoPay: 13,
+  Bancontact: 14,
+  Eps: 15,
+  Ideal: 16,
+  CashApp: 17,
+  Apple: 18,
+
+  /** The balance of gift cards. */
+  Wallet: 19,
+
+  Pix: 20,
+  PixAutomatico: 21,
+} as const;
+
+/** Who takes the money. */
+export const PaymentGateway = {
+  Stripe: 1,
+  Braintree: 2,
+  Apple: 3,
+  Google: 4,
+  Adyen: 5,
+  ApplePartner: 6,
+
+  /** Orbs, which aren't money. */
+  VirtualCurrency: 8,
+
+  AppleAdvancedCommerce: 9,
+  GiftCards: 10,
+} as const;
+
+export const PaymentStatus = {
+  Pending: 0,
+  Completed: 1,
+  Failed: 2,
+  Reversed: 3,
+  Refunded: 4,
+  Canceled: 5,
+} as const;
+
+export const SubscriptionType = {
+  Nitro: 1,
+  Guild: 2,
+  Application: 3,
+  GameServer: 4,
+  Gift: 5,
+} as const;
+
+export const SubscriptionStatus = {
+  Unpaid: 0,
+  Active: 1,
+  PastDue: 2,
+  Canceled: 3,
+  Ended: 4,
+  AccountHold: 6,
+  BillingRetry: 7,
+  Paused: 8,
+  PausePending: 9,
+} as const;
+
+export const PlanInterval = {
+  Month: 1,
+  Year: 2,
+  Day: 3,
+} as const;
+
+export const ReceiptStatus = {
+  Pending: 1,
+  Paid: 2,
+  Failed: 3,
+  Canceled: 4,
+  PartiallyRefunded: 5,
+  Refunded: 6,
+  Reversed: 7,
+} as const;
+
+export const ReceiptIcon = {
+  Nitro: 1,
+  NitroBasic: 2,
+  Shop: 3,
+  Application: 4,
+  Product: 5,
+} as const;
+
+export const PaymentTag = {
+  PartiallyRefunded: 1,
+  Refunded: 2,
+  Reversed: 3,
+} as const;
+
+export const RefundPolicy = {
+  Nitro: 1,
+  Gift: 2,
+  Application: 3,
+  Collectible: 4,
+  GameItem: 5,
+} as const;
+
+export const GameItemStatus = {
+  Claimed: 1,
+  Unclaimed: 2,
+  Redeemed: 3,
+  Failed: 4,
+  Unredeemed: 5,
+  Refunded: 6,
+} as const;
+
+/** The plans that Discord sells itself, for each length of time. Plans of `None` are for boosts without Nitro. */
+export const SubscriptionPlanId = {
+  BasicMonth: '978380692553465866',
+  BasicYear: '1024422698568122368',
+  ClassicMonth: '511651871736201216',
+  ClassicYear: '511651876987469824',
+  NitroMonth: '511651880837840896',
+  Nitro3Months: '642251038925127690',
+  Nitro6Months: '944037208325619722',
+  NitroYear: '511651885459963904',
+  LegacyMonth: '511651856145973248',
+  LegacyYear: '511651860671627264',
+  GroupMonth: '1432523012455792640',
+  BoostMonth: '590665532894740483',
+  Boost3Months: '944037355453415424',
+  Boost6Months: '944037391444738048',
+  BoostYear: '590665538238152709',
+  NoneMonth: '628379151761408000',
+  None3Months: '944265614527037440',
+  None6Months: '944265636643602432',
+  NoneYear: '628381571568631808',
+} as const;
+
+/** The app that Nitro belongs to. */
+export const NITRO_APPLICATION_ID = '521842831262875670';
+
 // Profiles
 
 /** Discord's own badges. Each one stands for all of its levels. */
@@ -2149,6 +2312,7 @@ export const HelpArticle = {
   VoiceConnection: '115001310031',
   VoiceTroubleshooting: '360045138471',
   Wishlists: '4403147417623#h_01K6DY1CJBBQHBFPETCDTJH',
+  StoreCountry: '39799791912087',
 } as const;
 
 /** Pages that open in the browser. */
@@ -2157,16 +2321,21 @@ export const DiscordURL = {
   Acknowledgements: 'https://discord.com/acknowledgements',
   ApiDocs: 'https://discord.com/developers/docs/intro',
   Careers: 'https://discord.com/careers',
+  Billing: 'https://discord.com/settings/billing',
+  Boosts: 'https://discord.com/settings/guild-boosting',
   CommunityTeam: 'https://support.discord.com/hc/en-us/requests/new?ticket_form_id=360000168511',
   DeveloperTeams: 'https://discord.com/developers/teams',
+  GiftInventory: 'https://discord.com/settings/inventory',
   Guidelines: 'https://discord.com/guidelines',
   HarmfulLinks: 'https://dis.gd/phish',
   MonetizationTransfer: 'https://creator-support.discord.com/hc/en-us/articles/12653663868823',
+  Nitro: 'https://discord.com/nitro',
   PaidTerms: 'https://discord.com/terms/paid-services-terms',
   Policies: 'https://discord.com/safety/360043709612-our-policies',
   Privacy: 'https://discord.com/privacy',
   Scams: 'https://discord.com/safety/understanding-and-avoiding-common-scams',
   Status: 'https://discordstatus.com',
+  Subscriptions: 'https://discord.com/settings/subscriptions',
   Support: 'https://support.discord.com',
   Terms: 'https://discord.com/terms',
   TermsSummary: 'https://discord.com/safety/important-policy-updates',

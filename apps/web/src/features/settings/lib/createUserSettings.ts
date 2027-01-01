@@ -1,6 +1,7 @@
 import { t } from '@discord/i18n';
 import { root, section } from '@/features/settings/lib/nodes/define';
 import { accessibilityPage } from '@/features/settings/pages/accessibility/accessibilityPage';
+import { billingPage } from '@/features/settings/pages/billing/billingPage';
 import { appearancePage } from '@/features/settings/pages/appearance/appearancePage';
 import { createExtrasPage } from '@/features/settings/pages/client/createExtrasPage';
 import { pluginsPage } from '@/features/settings/pages/client/pluginsPage';
@@ -40,7 +41,7 @@ export const createUserSettings = () =>
     section({
       key: 'billing_section',
       title: t.BILLING,
-      items: [serverBoostPage],
+      items: [serverBoostPage, billingPage],
     }),
 
     section({

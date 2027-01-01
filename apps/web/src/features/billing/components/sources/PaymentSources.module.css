@@ -1,0 +1,25 @@
+.loading {
+  display: flex;
+  justify-content: center;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-16) 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.empty {
+  flex: 1;
+}
+
+.hint {
+  margin-top: 4px;
+}

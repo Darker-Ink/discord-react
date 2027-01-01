@@ -4,6 +4,7 @@ import { createApplicationActions } from './applications';
 import { createAuditLogActions } from './auditLog';
 import { createAuthActions } from './auth';
 import { createAutoModActions } from './autoMod';
+import { createBillingActions } from './billing';
 import { createBoostActions } from './boosts';
 import { createCallActions } from './calls';
 import { createChannelManagementActions } from './channelManagement';
@@ -143,6 +144,7 @@ export const createActions = (context: ActionContext) => {
     auditLog: createAuditLogActions(context),
     auth: createAuthActions(context),
     autoMod: createAutoModActions(context),
+    billing: createBillingActions(context),
     boosts: createBoostActions(context),
     calls: createCallActions(context),
     channels: { ...createTypingActions(context), ...createChannelManagementActions(context) },

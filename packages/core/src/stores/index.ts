@@ -2,6 +2,7 @@ export * from './activityInstances';
 export type { AccountState } from './account';
 export type { ApplicationIdentitiesState } from './applicationIdentities';
 export type { AgeChecksState } from './ageChecks';
+export type { BillingState } from './billing';
 export type { Call, CallsState } from './calls';
 export type { IncomingCallsState } from './incomingCalls';
 export * from './archivedThreads';
