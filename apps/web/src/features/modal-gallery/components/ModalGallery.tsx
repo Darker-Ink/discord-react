@@ -1,6 +1,7 @@
 import { getText } from '@discord/i18n';
 import { useEffect, useLayoutEffect } from 'react';
 import { appearance } from '@discord/settings';
+import { CustomizePanels } from '@/app/layout/CustomizePanels';
 import { Button, Heading, ScrollerAuto, Select, Text } from 'discord-mana';
 import { useFakeRequests } from '@/features/modal-gallery/hooks/useFakeRequests';
 import { useSampleGroups } from '@/features/modal-gallery/hooks/useSampleGroups';
@@ -30,40 +31,44 @@ export const ModalGallery = () => {
   useLayoutEffect(fillStores, []);
 
   return (
-    <ScrollerAuto className={styles.screen}>
-      <main className={styles.content}>
-        <header className={styles.header}>
-          <div>
-            <Heading variant="heading-xxl/semibold">Modals</Heading>
+    <>
+      <ScrollerAuto className={styles.screen}>
+        <main className={styles.content}>
+          <header className={styles.header}>
+            <div>
+              <Heading variant="heading-xxl/semibold">Modals</Heading>
 
-            <Text variant="body-md/normal" color="text-muted">
-              {total} modals with made up data.
-            </Text>
-          </div>
-
-          <div className={styles.theme}>
-            <Select
-              label="Theme"
-              selectionMode="single"
-              options={themes.map(({ value, label }) => ({ id: value, value, label: getText(label) }))}
-              value={theme}
-              onSelectionChange={(next) => appearance.set('theme', next as typeof theme)}
-            />
-          </div>
-        </header>
-
-        {groups.map(({ id, title, modals }) => (
-          <section key={id} className={styles.group}>
-            <Heading variant="heading-md/semibold">{title}</Heading>
-
-            <div className={styles.modals}>
-              {Object.entries(modals).map(([name, open]) => (
-                <Button key={name} size="sm" variant="secondary" text={name} onClick={() => void open()} />
-              ))}
+              <Text variant="body-md/normal" color="text-muted">
+                {total} modals with made up data.
+              </Text>
             </div>
-          </section>
-        ))}
-      </main>
-    </ScrollerAuto>
+
+            <div className={styles.theme}>
+              <Select
+                label="Theme"
+                selectionMode="single"
+                options={themes.map(({ value, label }) => ({ id: value, value, label: getText(label) }))}
+                value={theme}
+                onSelectionChange={(next) => appearance.set('theme', next as typeof theme)}
+              />
+            </div>
+          </header>
+
+          {groups.map(({ id, title, modals }) => (
+            <section key={id} className={styles.group}>
+              <Heading variant="heading-md/semibold">{title}</Heading>
+
+              <div className={styles.modals}>
+                {Object.entries(modals).map(([name, open]) => (
+                  <Button key={name} size="sm" variant="secondary" text={name} onClick={() => void open()} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </main>
+      </ScrollerAuto>
+
+      <CustomizePanels className={styles.customize} />
+    </>
   );
 };

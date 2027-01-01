@@ -1,9 +1,11 @@
 import { intl, t } from '@discord/i18n';
 import type { SavedCustomTheme } from '@discord/settings';
 import { Button, CloseButton, DiceIcon, ScrollerThin, Stack, Text, createRandomTheme } from 'discord-mana';
+import { useStore } from 'zustand';
 import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { getEditableTheme } from '@/features/themes/lib/clientTheme';
 import { applyDraft, closeThemePanel, editTheme, leaveThemeEditor } from '@/features/themes/lib/themePreview';
+import { customizePanelStore } from '@/shared/lib/customizePanel';
 import { BaseThemeToggle } from './BaseThemeToggle';
 import { EditorSection } from './EditorSection';
 import { ThemeColors } from './ThemeColors';
@@ -18,6 +20,7 @@ const STRAIGHT_ANGLES = [90, 180, 270];
 
 export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
   const { theme, colors, gradientAngle, baseMix } = draft;
+  const { openedFrom } = useStore(customizePanelStore);
   const isLocked = !useCanUseColorThemes();
   const saved = getEditableTheme();
   const isChanged = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -81,7 +84,13 @@ export const ThemeEditorPanel = ({ draft }: ThemeEditorPanelProps) => {
       </ScrollerThin>
 
       <footer className={styles.footer}>
-        <Button variant="secondary" fullWidth text={intl.string(t.BACK)} onClick={leaveThemeEditor} />
+        <Button
+          variant="secondary"
+          fullWidth
+          text={intl.string(openedFrom ? t.BACK : t.CLIENT_THEMES_EDITOR_RETURN_TO_SETTINGS)}
+          onClick={leaveThemeEditor}
+        />
+
         {!isLocked && <Button fullWidth text={intl.string(t.APPLY)} onClick={applyDraft} />}
       </footer>
     </aside>

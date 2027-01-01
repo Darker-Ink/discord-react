@@ -1,10 +1,10 @@
 import { useStore } from 'zustand';
 import { AppIconPanel } from '@/features/app-icons';
 import { ColorThemesPanel, ThemeEditor } from '@/features/themes';
-import { customizePanelStore, type CustomizePanel } from '@/shared/lib/customizePanel';
+import { customizePanelStore, type CustomizePanel as PanelName } from '@/shared/lib/customizePanel';
 import type { ComponentType } from 'react';
 
-const PANELS: Record<CustomizePanel, ComponentType> = {
+const PANELS: Record<PanelName, ComponentType> = {
   'color-themes': ColorThemesPanel,
   'custom-theme': ThemeEditor,
   'app-icon': AppIconPanel,
