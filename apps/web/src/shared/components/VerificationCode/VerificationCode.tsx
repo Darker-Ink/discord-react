@@ -1,7 +1,10 @@
 import { intl, t } from '@discord/i18n';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Badge, CircleCheckIcon, Clickable, CopyIcon, Heading, Spinner, Text, Tooltip } from 'discord-mana';
 import styles from './VerificationCode.module.css';
+
+/** As in the styles. */
+const COLUMNS = 3;
 
 interface VerificationCodeProps {
   title: string;
@@ -57,9 +60,13 @@ export const VerificationCode = ({ title, code, isVerified }: VerificationCodePr
       {code ? (
         <div className={styles.code}>
           {code.map((part, index) => (
-            <Text key={index} className={styles.part} variant="mono-md/bold" color="text-default">
-              {part}
-            </Text>
+            <Fragment key={index}>
+              {index > 0 && index % COLUMNS === 0 && <hr className={styles.divider} />}
+
+              <Text className={styles.part} variant="mono-md/bold" color="text-default">
+                {part}
+              </Text>
+            </Fragment>
           ))}
         </div>
       ) : (

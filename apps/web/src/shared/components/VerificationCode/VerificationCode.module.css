@@ -21,6 +21,8 @@
 .code {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16) var(--space-8);
+  padding: var(--space-12);
   overflow: hidden;
   border: 1px solid var(--border-muted);
   border-top: none;
@@ -30,12 +32,16 @@
 }
 
 .part {
-  padding: var(--space-12) var(--space-8);
+  font-weight: var(--font-weight-medium);
   text-align: center;
   user-select: text;
 }
 
-.part:not(:nth-child(-n + 3)) {
+.divider {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  border: none;
   border-top: 1px solid var(--border-subtle);
 }
 

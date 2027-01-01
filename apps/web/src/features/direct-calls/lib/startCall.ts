@@ -19,6 +19,7 @@ const notFriends = defineConfirm(({ user }: { user: Person }) => ({
   title: intl.string(t.START_CALL),
   subtitle: intl.format(t.CALL_INVITE_NOT_FRIENDS, { username: user.username }),
   confirmText: intl.string(t.ADD_FRIEND_BUTTON),
+  variant: 'primary',
   cancelText: intl.string(t.OKAY),
   onConfirm: () => void addFriend(user),
 }));
@@ -27,6 +28,7 @@ export const callConfirm = defineConfirm(({ onConfirm }: { onConfirm: () => void
   title: intl.string(t.CALL_USER_PROMPT_HEADER),
   subtitle: intl.string(t.CALL_USER_BODY),
   confirmText: intl.string(t.CALL_USER_CONFIRM),
+  variant: 'active',
   cancelText: intl.string(t.CANCEL),
   setting: 'startCall',
   onConfirm,
