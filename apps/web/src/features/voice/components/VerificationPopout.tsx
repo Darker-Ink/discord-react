@@ -3,15 +3,11 @@ import { Button, Heading, Text, TextButton } from 'discord-mana';
 import { useId, type ReactNode } from 'react';
 import { accountModals, editPhone, resendVerificationEmail } from '@/features/account';
 import picture from '@/features/voice/assets/verification.svg';
-import { useVerificationGate } from '@/features/voice/hooks/useVerificationGate';
+import { useVerificationGate } from '@/shared/hooks/useVerificationGate';
 import { useCurrentUser, useGuild } from '@/shared/hooks/useEntities';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { MIN_ACCOUNT_AGE, MIN_MEMBER_AGE } from '@/shared/lib/verificationAges';
 import styles from './VerificationPopout.module.css';
-
-/** In minutes, like in core. */
-const MIN_ACCOUNT_AGE = 5;
-
-const MIN_MEMBER_AGE = 10;
 
 interface VerificationStep {
   text: ReactNode;

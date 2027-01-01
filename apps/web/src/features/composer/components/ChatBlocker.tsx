@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import styles from './ChatBlocker.module.css';
 
 interface ChatBlockerProps {
-  message: string;
+  message: ReactNode;
   subtitle?: string;
 
   /** What the user can do about it. */

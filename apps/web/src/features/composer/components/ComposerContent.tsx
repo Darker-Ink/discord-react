@@ -4,10 +4,12 @@ import { useCanSend } from '@/shared/hooks/useCanSend';
 import { useEmphasis } from '@/shared/hooks/useEmphasis';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useMember, useUser } from '@/shared/hooks/useEntities';
+import { useVerificationGate } from '@/shared/hooks/useVerificationGate';
 import { BlockedUserNotice } from './BlockedUserNotice';
 import { ChatBlocker } from './ChatBlocker';
 import { MessageInput } from './MessageInput';
 import { TypingRow } from './TypingRow';
+import { VerificationBlocker } from './VerificationBlocker';
 
 interface ComposerContentProps {
   channel: Channel;
@@ -17,7 +19,9 @@ interface ComposerContentProps {
 export const ComposerContent = ({ channel, isInPanel }: ComposerContentProps) => {
   const canSend = useCanSend(channel);
   const [isSlowModeEmphasized, emphasizeSlowMode] = useEmphasis();
-  const member = useMember(channel.guild_id, useCurrentUser()?.id);
+  const user = useCurrentUser();
+  const member = useMember(channel.guild_id, user?.id);
+  const gate = useVerificationGate(channel.guild_id);
 
   const recipientId = channel.type === ChannelType.DM ? (channel.recipient_ids?.[0] ?? '') : '';
   const recipient = useUser(recipientId);
@@ -36,8 +40,16 @@ export const ComposerContent = ({ channel, isInPanel }: ComposerContentProps) =>
     return <BlockedUserNotice userId={recipientId} />;
   }
 
+  if (gate?.needsEmail && !user?.email) {
+    return <VerificationBlocker guildId={channel.guild_id ?? ''} gate={gate} />;
+  }
+
   if (member?.pending) {
     return <ChatBlocker message={intl.string(t.MEMBER_VERIFICATION_CHAT_BLOCKER_TEXT)} />;
+  }
+
+  if (gate) {
+    return <VerificationBlocker guildId={channel.guild_id ?? ''} gate={gate} />;
   }
 
   return (

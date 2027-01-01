@@ -82,6 +82,17 @@ export default defineMessages({
     'You can not chat, reply, react, or join voice channels during timeout. [Learn more]({link})',
   GUILD_COMMUNICATION_DISABLED_NOTICE_HEADER: 'Timed Out',
   GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED: 'Server is too busy, please try again later.',
+  GUILD_VERIFICATION_TEXT_ACCOUNT_AGE:
+    'Your account must be at least {min} minutes old to send messages in this server.',
+  GUILD_VERIFICATION_TEXT_MEMBER_AGE:
+    'You must be a member for at least {min} minutes to send messages in this server.',
+  GUILD_VERIFICATION_TEXT_MISSING_ROLE:
+    'You must have the **{roleName}** role before you can send messages in this server.',
+  GUILD_VERIFICATION_TEXT_NOT_CLAIMED:
+    'You must claim and verify your account before you can send messages in this server.',
+  GUILD_VERIFICATION_TEXT_NOT_PHONE_VERIFIED:
+    'You must verify your identity by phone before you can send messages in this server.',
+  GUILD_VERIFICATION_TEXT_NOT_VERIFIED: 'You must verify your account before you can send messages in this server.',
   HARMFUL_LINK_MESSAGE_BLOCKED_ERROR:
     'Your message could not be delivered because this message contains a link blocked by Discord. You can learn more here: {helpUrl}.',
   HARMFUL_URL_BLOCKED_ERROR:
