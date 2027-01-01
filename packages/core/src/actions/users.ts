@@ -70,6 +70,7 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
 
     getMutualFriends: (userId: string) => rest.get<User[]>(Routes.relationships.of(userId)),
 
+    /** Never rejects. Without a connection, the note just isn't there. */
     loadNote: async (userId: string) => {
       if (userId in stores.notes.getState().notes) {
         return;
@@ -83,8 +84,6 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
         // This is how Discord says that there's no note.
         if (error instanceof APIError && error.status === 404) {
           setNote(userId, '');
-        } else {
-          throw error;
         }
       }
     },

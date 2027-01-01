@@ -1,5 +1,9 @@
 import { createAccountActions } from './account';
+import { createApplicationActions } from './applications';
 import { createAuthActions } from './auth';
+import { createConnectionActions } from './connections';
+import { createGifActions } from './gifs';
+import { createReportActions } from './reports';
 import { createChannelActions } from './channels';
 import type { ActionContext } from './context';
 import { createGuildListActions } from './guildList';
@@ -28,6 +32,10 @@ import { createUploadActions, createUploader } from './uploads';
 import { watchSlowmode } from './watchSlowmode';
 
 export type * from './account';
+export type * from './applications';
+export type * from './connections';
+export type * from './gifs';
+export type * from './reports';
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
 export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
@@ -54,12 +62,15 @@ export const createActions = (context: ActionContext) => {
 
   return {
     account: createAccountActions(context),
+    applications: createApplicationActions(context),
     auth: createAuthActions(context),
     members: createMemberActions(context),
     messages: createMessageActions(context, uploader),
     uploads: createUploadActions(context, uploader),
     drafts: createDraftActions(context),
     channels: createChannelActions(context),
+    connections: createConnectionActions(context),
+    gifs: createGifActions(context),
     guilds: createGuildActions(context),
     guildList: createGuildListActions(context, settings),
     idle: createIdleActions(context),
@@ -70,6 +81,7 @@ export const createActions = (context: ActionContext) => {
     joining: createJoiningActions(context),
     onboarding: createOnboardingActions(context),
     serverLists: createServerListActions(context),
+    reports: createReportActions(context),
     relationships: createRelationshipActions(context),
     settings,
     stages: createStageActions(context),

@@ -109,7 +109,7 @@ export const createAuthActions = (context: ActionContext) => {
     },
 
     /** Resolves with the phone number it was sent to, partly hidden. */
-    sendMfaSms: async ({ ticket }: MfaChallenge) => {
+    sendMfaSms: async (ticket: string) => {
       const { phone } = await rest.post<{ phone: string }>(Routes.auth.sendMfaSms, {
         body: { ticket },
         ...FORM_REQUEST,

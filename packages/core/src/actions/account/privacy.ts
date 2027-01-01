@@ -21,6 +21,17 @@ export interface EmailSettings {
   categories: Record<string, boolean>;
 }
 
+export interface AccountStanding {
+  account_standing: { state: number };
+
+  /** Each time the user broke the rules. */
+  classifications: { id: string; description: string; max_expiration_time: string; [name: string]: unknown }[];
+
+  guild_classifications?: unknown[];
+  is_appeal_eligible?: boolean;
+  username?: string;
+}
+
 export const createPrivacyActions = (context: ActionContext) => {
   const { rest } = context;
   const session = createSession(context);
@@ -48,6 +59,14 @@ export const createPrivacyActions = (context: ActionContext) => {
 
     /** `parts` is which data to get, like `messages`. Everything without it. */
     requestData: (parts?: string[]) => rest.post<DataRequest>(Routes.me.dataRequests, { body: { backends: parts } }),
+
+    /** What Discord did about the account, and about its servers. */
+    getStanding: () => rest.get<AccountStanding>(Routes.safetyHub),
+
+    /** Asks Discord to look at a decision again. */
+    requestReview: (classificationId: string, reason: number, text: string) => {
+      return rest.put(Routes.requestReview(classificationId), { body: { signal: reason, user_input: text } });
+    },
 
     acceptAgreements: () => rest.patch(Routes.me.agreements, { body: { terms: true, privacy: true } }),
 

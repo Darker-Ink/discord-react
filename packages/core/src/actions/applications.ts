@@ -1,0 +1,122 @@
+import type { APIApplication, ApplicationIntegrationType } from 'discord-api-types/v10';
+import { Routes } from '@core/constants';
+import type { User } from '@core/types';
+import type { ActionContext } from './context';
+
+/** Access that the user gave an app. */
+export interface AppAuthorization {
+  id: string;
+  scopes: string[];
+  application: APIApplication;
+}
+
+/** What the link of an app asks for. */
+export interface AuthorizeRequest {
+  clientId: string;
+
+  /** Without them it's what the app is set up to ask for. */
+  scopes?: string[];
+
+  responseType?: string;
+  redirectUri?: string;
+  state?: string;
+  nonce?: string;
+  codeChallenge?: string;
+  codeChallengeMethod?: string;
+
+  /** To a server or to the user. */
+  integrationType?: ApplicationIntegrationType;
+}
+
+export interface AuthorizeInfo {
+  application: APIApplication;
+  user: User;
+
+  /** The user gave it the same access before. */
+  authorized: boolean;
+
+  integration_type?: ApplicationIntegrationType;
+  redirect_uri?: string | null;
+  bot?: User;
+
+  /** Where the app can be added. */
+  guilds?: { id: string; name: string; icon: string | null; mfa_level: number; permissions: string }[];
+}
+
+export interface AuthorizeAnswer {
+  /** False sends the user back to the app with an error. */
+  isAllowed: boolean;
+
+  guildId?: string;
+
+  /** For a webhook in this channel, or to add the app to a group DM. */
+  channelId?: string;
+
+  permissions?: string;
+}
+
+/** How many apps one request can have. */
+const MAX_APPLICATIONS = 50;
+
+const toAuthorizeQuery = (request: AuthorizeRequest) => ({
+  client_id: request.clientId,
+  scope: request.scopes?.join(' '),
+  response_type: request.responseType,
+  redirect_uri: request.redirectUri,
+  state: request.state,
+  nonce: request.nonce,
+  code_challenge: request.codeChallenge,
+  code_challenge_method: request.codeChallengeMethod,
+});
+
+export const createApplicationActions = ({ rest }: ActionContext) => ({
+  get: (applicationId: string, { withGuild = false } = {}) => {
+    return rest.get<APIApplication>(Routes.applications.public(applicationId), { query: { with_guild: withGuild } });
+  },
+
+  /** Leaves out the ones that don't exist. */
+  getMany: async (applicationIds: string[]) => {
+    const pages: Promise<APIApplication[]>[] = [];
+
+    for (let start = 0; start < applicationIds.length; start += MAX_APPLICATIONS) {
+      const page = applicationIds.slice(start, start + MAX_APPLICATIONS);
+
+      pages.push(rest.get<APIApplication[]>(Routes.applications.allPublic, { query: { application_ids: page } }));
+    }
+
+    return (await Promise.all(pages)).flat();
+  },
+
+  /** The apps the user gave access. */
+  getAuthorizations: () => rest.get<AppAuthorization[]>(Routes.oauth2.tokens),
+
+  /** Takes the access away. */
+  deauthorize: (authorizationId: string) => rest.delete(Routes.oauth2.token(authorizationId)),
+
+  getAuthorizeInfo: (request: AuthorizeRequest) => {
+    return rest.get<AuthorizeInfo>(Routes.oauth2.authorize, {
+      query: { ...toAuthorizeQuery(request), integration_type: request.integrationType },
+    });
+  },
+
+  /** Resolves with the address to go to next. */
+  authorize: async (request: AuthorizeRequest, { isAllowed, guildId, channelId, permissions }: AuthorizeAnswer) => {
+    const { location } = await rest.post<{ location: string }>(Routes.oauth2.authorize, {
+      query: toAuthorizeQuery(request),
+      body: {
+        authorize: isAllowed,
+        guild_id: guildId,
+        ...(channelId && { [guildId ? 'webhook_channel_id' : 'channel_id']: channelId }),
+        permissions,
+        integration_type: request.integrationType,
+      },
+    });
+
+    return location;
+  },
+
+  /** Where an app can make a webhook. */
+  getWebhookChannels: (guildId: string) => {
+    return rest.get<{ id: string; name: string }[]>(Routes.oauth2.webhookChannels, { query: { guild_id: guildId } });
+  },
+});
