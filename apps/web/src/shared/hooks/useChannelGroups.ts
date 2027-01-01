@@ -1,10 +1,15 @@
-import { groupChannels, isCategory, type Channel, type ChannelGroup } from '@discord/core';
+import { groupChannels, isCategory, Permissions, type Channel, type ChannelGroup } from '@discord/core';
 import { useMemo } from 'react';
 import { client } from '@/shared/lib/client';
 import { useAccess } from './useAccess';
 import { useClientStore } from './useClientStore';
 
-const isShown = ({ category, channels }: ChannelGroup) => category === null || channels.length > 0;
+/** An empty category is only useful to someone who can fill it. */
+const isShown = ({ category, channels }: ChannelGroup) => {
+  return (
+    category === null || channels.length > 0 || client.permissions.canInChannel(category.id, Permissions.ManageChannels)
+  );
+};
 
 /** The channels of a server that the user can see, in order. Threads aren't in it. */
 export const useChannelGroups = (guildId: string | null): ChannelGroup[] => {
@@ -16,7 +21,6 @@ export const useChannelGroups = (guildId: string | null): ChannelGroup[] => {
       return [];
     }
 
-    // An empty category is only useful to someone who can fill it.
     const visible = Object.values(channels).filter(
       (channel) => isCategory(channel) || client.permissions.canView(channel),
     );
