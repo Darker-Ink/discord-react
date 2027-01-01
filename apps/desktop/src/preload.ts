@@ -1,5 +1,5 @@
 import type { DesktopBridge, PowerState } from '@discord/core';
-import { contextBridge, ipcRenderer } from 'electron';
+import { contextBridge, ipcRenderer, webFrame } from 'electron';
 import { PLUGIN_CHANNELS } from './plugins/channels';
 import { POWER_CHANNELS } from './power/channels';
 import { SHORTCUT_CHANNELS } from './shortcuts/channels';
@@ -32,7 +32,7 @@ const bridge: DesktopBridge = {
     setOnTop: (isOnTop, name) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, { name, isOnTop }),
     flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
     setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
-
+    setZoom: (percent) => webFrame.setZoomFactor(percent / 100),
 
     onClose: (listener) => {
       ipcRenderer.on(WINDOW_CHANNELS.closing, () => {

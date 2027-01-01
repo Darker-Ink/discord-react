@@ -9,6 +9,7 @@ import { startMutingNewServers } from './muteNewServers';
 import { startAwayReports } from './reportAway';
 import { startSavingBeforeClose } from './saveBeforeClose';
 import { startWatchingStreaming } from './watchStreaming';
+import { startZoom } from './zoom';
 
 /** What goes on without anything on the screen. Call it once, before the login. */
 export const startBackground = () => {
@@ -27,4 +28,5 @@ export const startBackground = () => {
   startPopoutWindows();
   startKeepingOnTop();
   startMutingNewServers();
+  startZoom();
 };

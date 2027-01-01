@@ -40,6 +40,9 @@ export interface DesktopWindow {
 
   setBadge: (badge: DesktopBadge) => void;
 
+  /** How large everything in it is, in percent. */
+  setZoom: (percent: number) => void;
+
   /** The window stays open until the listener is done, or a moment at most. */
   onClose: (listener: () => Promise<void>) => void;
 }
