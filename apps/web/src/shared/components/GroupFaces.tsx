@@ -16,6 +16,22 @@ import styles from './GroupFaces.module.css';
 const { Masks } = Mask;
 
 const SIZES = {
+  16: {
+    specs: getAvatarSpecs(AvatarSizes.SIZE_16),
+    back: Masks.DIAGONAL_FACEPILE_BACK_16,
+    both: Masks.DIAGONAL_FACEPILE_16,
+    withStatus: Masks.DIAGONAL_FACEPILE_STATUS_16,
+    withTyping: Masks.DIAGONAL_FACEPILE_TYPING_16,
+  },
+
+  20: {
+    specs: getAvatarSpecs(AvatarSizes.SIZE_20),
+    back: Masks.DIAGONAL_FACEPILE_BACK_20,
+    both: Masks.DIAGONAL_FACEPILE_20,
+    withStatus: Masks.DIAGONAL_FACEPILE_STATUS_20,
+    withTyping: Masks.DIAGONAL_FACEPILE_TYPING_20,
+  },
+
   24: {
     specs: getAvatarSpecs(AvatarSizes.SIZE_24),
     back: Masks.DIAGONAL_FACEPILE_BACK_24,

@@ -47,7 +47,7 @@ export const readSearch = (text: string, place: SearchPlace, words: SearchWords 
 const joinParts = (parts: SearchPart[]) => parts.map(({ text }) => text).join('');
 
 /** Filters that have no answer say nothing. */
-export const isUnfinished = (parts: SearchPart[], index: number) => {
+const isUnfinished = (parts: SearchPart[], index: number) => {
   return parts[index]?.kind === 'name' && parts[index + 1]?.kind !== 'value';
 };
 

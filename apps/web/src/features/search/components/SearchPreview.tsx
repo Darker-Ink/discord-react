@@ -1,7 +1,7 @@
 import type { SearchPart, SearchPlace } from '@discord/core';
 import { AvatarSizes, Text } from 'discord-mana';
 import clsx from 'clsx';
-import { isUnfinished, readSearch } from '@/features/search/lib/readSearch';
+import { readSearch } from '@/features/search/lib/readSearch';
 import { useChannel, useUser } from '@/shared/hooks/useEntities';
 import { SearchChannelIcon } from './SearchChannel';
 import { SearchAvatar } from './SearchPerson';
@@ -51,14 +51,13 @@ const ChannelAnswer = ({ text, channelId }: { text: string; channelId: string | 
 interface PreviewPartProps {
   part: SearchPart;
   previous: SearchPart | undefined;
-  isPlain: boolean;
   place: SearchPlace;
 }
 
-const PreviewPart = ({ part, previous, isPlain, place }: PreviewPartProps) => {
+const PreviewPart = ({ part, previous, place }: PreviewPartProps) => {
   const { kind, word, text } = part;
 
-  if (kind === 'text' || isPlain) {
+  if (kind === 'text') {
     return (
       <span className={styles.text}>
         <AnswerText>{text}</AnswerText>
@@ -99,13 +98,7 @@ export const SearchPreview = ({ text, place }: { text: string; place: SearchPlac
     <span className={styles.preview}>
       {parts.map((part, index) =>
         part.text.trim() === '' ? null : (
-          <PreviewPart
-            key={part.start}
-            part={part}
-            previous={parts[index - 1]}
-            isPlain={isUnfinished(parts, index)}
-            place={place}
-          />
+          <PreviewPart key={part.start} part={part} previous={parts[index - 1]} place={place} />
         ),
       )}
     </span>

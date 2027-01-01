@@ -20,12 +20,7 @@ export const SortResultsButton = ({ searchKey, sort }: { searchKey: string; sort
       align="right"
       animation={Popout.Animation.NONE}
       renderPopout={({ closePopout }) => (
-        <Menu
-          navId="search-sort"
-          aria-label={intl.string(t.SEARCH_SORT_BY_MENU_A11Y_LABEL)}
-          onClose={closePopout}
-          onSelect={closePopout}
-        >
+        <Menu navId="search-sort" aria-label={intl.string(t.SEARCH_SORT_BY_MENU_A11Y_LABEL)} onClose={closePopout}>
           <MenuGroup>
             {SORTS.map(([value, label]) => (
               <MenuRadioItem
@@ -34,7 +29,10 @@ export const SortResultsButton = ({ searchKey, sort }: { searchKey: string; sort
                 group="sort"
                 label={intl.string(label)}
                 checked={value === sort}
-                action={() => sortResults(searchKey, value)}
+                action={() => {
+                  closePopout();
+                  sortResults(searchKey, value);
+                }}
               />
             ))}
           </MenuGroup>

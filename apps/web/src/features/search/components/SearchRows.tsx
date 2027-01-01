@@ -1,4 +1,4 @@
-import type { Channel, SearchPlace, SearchWord } from '@discord/core';
+import { isPrivateChannel, type Channel, type SearchPlace, type SearchWord } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import { AvatarSizes, FiltersHorizontalIcon, MagnifyingGlassIcon, Text } from 'discord-mana';
 import type { ReactNode } from 'react';
@@ -134,10 +134,23 @@ export const createAnswerRow = (
   }
 
   if (channel) {
+    const icon = <SearchChannelIcon channel={channel} size="sm" avatarSize={20} />;
+    const label = <SearchChannelName channel={channel} />;
+
     return {
       id: channel.id,
-      icon: <SearchChannelIcon channel={channel} size="sm" avatarSize={20} />,
-      label: <SearchChannelName channel={channel} />,
+      icon: !isPrivateChannel(channel) && icon,
+
+      // Pictures are closer to the name than icons.
+      label: isPrivateChannel(channel) ? (
+        <>
+          {icon}
+          {label}
+        </>
+      ) : (
+        label
+      ),
+
       onSelect,
     };
   }

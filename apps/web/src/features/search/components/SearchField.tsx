@@ -20,6 +20,7 @@ import { getChannelAnswer } from '@/features/search/lib/searchableChannels';
 import { registerSearchField } from '@/features/search/lib/searchFocus';
 import { getSearchText, updateSearchEntry, useSearchEntry } from '@/features/search/lib/searchStore';
 import { getFilterName } from '@/features/search/lib/searchWords';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { SearchCalendar } from './SearchCalendar';
 import styles from './SearchField.module.css';
@@ -32,6 +33,8 @@ const OpenSearchField = ({ channel }: { channel: Channel }) => {
   const { place, name } = useSearchPlace(channel);
   const key = getSearchKey(place);
   const { text } = useSearchEntry(key);
+  const hasFound = useClientStore('search', ({ searches }) => (searches[key]?.total ?? 0) > 0);
+  const canClear = text !== '' || hasFound;
 
   // All DMs share one search, but each has its own history.
   const historyId = place.type === 'guild' ? place.id : channel.id;
@@ -118,7 +121,7 @@ const OpenSearchField = ({ channel }: { channel: Channel }) => {
     const isFocused = editorRef.current?.isFocused();
 
     if (text) {
-      replace('');
+      editorRef.current?.replace('');
       closeSearch(key);
     }
 
@@ -241,14 +244,18 @@ const OpenSearchField = ({ channel }: { channel: Channel }) => {
       </Popout>
 
       <Clickable
-        className={clsx(styles.button, text && styles.clearButton)}
-        aria-label={intl.string(text ? t.CLEAR : t.SEARCH)}
-        aria-hidden={!text}
-        tabIndex={text ? 0 : -1}
+        className={clsx(styles.button, canClear && styles.clearButton)}
+        aria-label={intl.string(canClear ? t.CLEAR : t.SEARCH)}
+        aria-hidden={!canClear}
+        tabIndex={canClear ? 0 : -1}
         onMouseDown={(event) => event.preventDefault()}
         onClick={clear}
       >
-        {text ? <XSmallIcon size="xs" color="currentColor" /> : <MagnifyingGlassIcon size="xs" color="currentColor" />}
+        {canClear ? (
+          <XSmallIcon size="xs" color="currentColor" />
+        ) : (
+          <MagnifyingGlassIcon size="xs" color="currentColor" />
+        )}
       </Clickable>
     </div>
   );

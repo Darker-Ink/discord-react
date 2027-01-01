@@ -1,9 +1,9 @@
 import { ChannelType, type Channel } from '@discord/core';
 import { Avatar, AvatarSizes, Text, type IconSize } from 'discord-mana';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
+import { GroupAvatar } from '@/shared/components/GroupAvatar';
 import { useUser } from '@/shared/hooks/useEntities';
 import { getAvatarURL } from '@/shared/lib/avatars';
-import { getGroupPictureURL } from '@/shared/lib/groupIcons';
 import { getSearchName } from '@/features/search/lib/searchableChannels';
 import styles from './SearchChannel.module.css';
 
@@ -17,7 +17,6 @@ interface SearchChannelIconProps {
 /** The icon of a channel, or the picture of who the DM is with. */
 export const SearchChannelIcon = ({ channel, size, avatarSize = 16, className }: SearchChannelIconProps) => {
   const recipient = useUser(channel.recipient_ids?.[0]);
-  const pictureSize = avatarSize === 16 ? AvatarSizes.SIZE_16 : AvatarSizes.SIZE_20;
 
   if (channel.type === ChannelType.DM) {
     return (
@@ -25,7 +24,7 @@ export const SearchChannelIcon = ({ channel, size, avatarSize = 16, className }:
         <Avatar
           className={styles.picture}
           src={getAvatarURL(recipient, null, { size: avatarSize })}
-          size={pictureSize}
+          size={avatarSize === 16 ? AvatarSizes.SIZE_16 : AvatarSizes.SIZE_20}
           aria-hidden
         />
       )
@@ -34,7 +33,9 @@ export const SearchChannelIcon = ({ channel, size, avatarSize = 16, className }:
 
   if (channel.type === ChannelType.GroupDM) {
     return (
-      <Avatar className={styles.picture} src={getGroupPictureURL(channel, avatarSize)} size={pictureSize} aria-hidden />
+      <span className={styles.picture}>
+        <GroupAvatar channel={channel} size={avatarSize} />
+      </span>
     );
   }
 

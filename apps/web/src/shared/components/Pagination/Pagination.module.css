@@ -50,6 +50,8 @@
 .previous,
 .next {
   gap: 4px;
+  height: 40px;
+  border-radius: var(--radius-sm);
 }
 
 .previous {

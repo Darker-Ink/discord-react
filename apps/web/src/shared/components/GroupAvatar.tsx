@@ -4,7 +4,13 @@ import { useRecipients } from '@/shared/hooks/useRecipients';
 import { getGroupPictureURL } from '@/shared/lib/groupIcons';
 import { GroupFaces } from './GroupFaces';
 
-const SIZES = { 24: AvatarSizes.SIZE_24, 32: AvatarSizes.SIZE_32, 80: AvatarSizes.SIZE_80 };
+const SIZES = {
+  16: AvatarSizes.SIZE_16,
+  20: AvatarSizes.SIZE_20,
+  24: AvatarSizes.SIZE_24,
+  32: AvatarSizes.SIZE_32,
+  80: AvatarSizes.SIZE_80,
+};
 
 interface PictureOptions {
   size?: keyof typeof SIZES;

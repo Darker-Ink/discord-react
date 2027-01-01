@@ -1,6 +1,7 @@
 import type { SearchPlace } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import { isThemeLight, useThemeContext } from 'discord-mana';
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import bananaDark from '@/features/search/assets/no-results-banana-dark.svg';
 import bananaLight from '@/features/search/assets/no-results-banana-light.svg';
@@ -17,14 +18,17 @@ interface EmptyResultsProps {
 
   /** How wide the text gets, in pixels. */
   textWidth: number;
+
+  /** There's no space between them. */
+  isClose?: boolean;
 }
 
-const EmptyResults = ({ picture, text, textWidth }: EmptyResultsProps) => (
+const EmptyResults = ({ picture, text, textWidth, isClose = false }: EmptyResultsProps) => (
   <div className={styles.empty}>
     <div className={styles.content}>
       {picture}
 
-      <div className={styles.text} style={{ width: textWidth }}>
+      <div className={clsx(!isClose && styles.text)} style={{ width: textWidth }}>
         {intl.string(text)}
       </div>
     </div>
@@ -69,5 +73,5 @@ const INDEXING_TEXTS: Record<SearchPlace['type'], PlainMessage> = {
 
 /** Discord goes through old messages before the first search. The results come by themselves after that. */
 export const StillIndexing = ({ place }: { place: SearchPlace }) => (
-  <EmptyResults picture={<IndexingPicture />} text={INDEXING_TEXTS[place.type]} textWidth={300} />
+  <EmptyResults picture={<IndexingPicture />} text={INDEXING_TEXTS[place.type]} textWidth={300} isClose />
 );

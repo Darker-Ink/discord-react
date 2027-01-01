@@ -25,19 +25,17 @@ export const SearchPlaceButton = ({ channel, place }: { channel: Channel; place:
       align="right"
       animation={Popout.Animation.NONE}
       renderPopout={({ closePopout }) => (
-        <Menu
-          navId="search-place"
-          aria-label={intl.string(t.SEARCH_SETTINGS_MENU_A11Y_LABEL)}
-          onClose={closePopout}
-          onSelect={closePopout}
-        >
+        <Menu navId="search-place" aria-label={intl.string(t.SEARCH_SETTINGS_MENU_A11Y_LABEL)} onClose={closePopout}>
           <MenuGroup label={intl.string(t.SEARCH_ALL_DMS_BY_DEFAULT_ELLIPSIS)}>
             <MenuRadioItem
               id="this"
               group="place"
               label={intl.string(t.SEARCH_THIS_DM)}
               checked={!isCrossDm}
-              action={() => pick(false)}
+              action={() => {
+                closePopout();
+                pick(false);
+              }}
             />
 
             <MenuRadioItem
@@ -45,7 +43,10 @@ export const SearchPlaceButton = ({ channel, place }: { channel: Channel; place:
               group="place"
               label={intl.string(t.SEARCH_ALL_DMS)}
               checked={isCrossDm}
-              action={() => pick(true)}
+              action={() => {
+                closePopout();
+                pick(true);
+              }}
             />
           </MenuGroup>
         </Menu>
