@@ -119,6 +119,7 @@ export default defineMessages({
   ADD_KEYBIND: 'Add a Keybind',
   ADD_NEW_CONNECTION: 'Add New Connection',
   ALLOW_FRIEND_REQUESTS_FROM_FIELDSET_TITLE: 'Allow Friend Requests from...',
+  ANIMATED_EMOJI: 'Animated Emoji',
   ANIMATE_EMOJI: 'Play animated emoji',
   APPEAL_INGESTION_AGE_VERIFICATION_LINK_TITLE: 'Submit age verification',
   APPEAL_INGESTION_FREE_TEXT_REASON_ACTION_SHEET_FOOTER:
@@ -322,6 +323,7 @@ export default defineMessages({
   DEFAULT: 'Default',
   DEFAULT_INPUT_PLACEHOLDER: 'Loading...',
   DELETE_ACCOUNT_ERROR: 'Error Deleting Your Account',
+  DELETE_EMOJI: 'Delete Emoji',
   DEVELOPER_MODE: 'Developer Mode',
   DEVELOPER_MODE_HELP_TEXT:
     'Developer Mode exposes context menu items helpful for people writing apps using the [Discord API]({apiDocsUrl}).',
@@ -378,6 +380,9 @@ export default defineMessages({
     "These are the devices that you have verified. Whenever you're in a call with users on these devices, they will have the verified symbol next to their name. You can clear verification for one or all of a user's devices at any time. [Learn more]({helpArticle})",
   EDIT_PROFILES: 'Edit Profiles',
   EDIT_PROFILE_CATEGORY_GUILD_IDENTITY: 'Per-server Profiles',
+  EMOJI_DISABLED_PREMIUM_TIER_LOST: 'Requires higher Server Boost Level',
+  EMOJI_SLOTS_AVAILABLE: '{count, plural, =0 {no slots} one {# slot} other {# slots}} available',
+  EMOJI_UPLOAD_SUCCESS: 'Emoji uploaded',
   FAVORITES_GUILD_SETTINGS_TOGGLE_SUBTITLE:
     'Your Favorites stay saved, even if you toggle this off. [Learn more]({helpCenterLink}).',
   FAVORITES_GUILD_SETTINGS_TOGGLE_TITLE: 'Show Favorites server',
@@ -394,6 +399,13 @@ export default defineMessages({
   GUILD_AUTOMOD_PROFILE_ERROR_QUARANTINE_USERNAME: 'Your nickname contains words flagged by this community.',
   GUILD_AUTOMOD_PROFILE_ERROR_QUARANTINE_USERNAME_IN_GUILD: 'Your username contains words flagged in {guildName}.',
   GUILD_SETTINGS_EDIT_PROFILE_GENERIC_ERROR: 'There was a problem updating your per-server profile...',
+  GUILD_SETTINGS_EMOJI_ALIAS_PLACEHOLDER: 'Enter Alias',
+  GUILD_SETTINGS_EMOJI_DRAG_AND_DROP_NOTE:
+    'If you want to upload multiple emojis or skip the editor, drag and drop the file(s) onto this page. The emojis will be named using the file name.',
+  GUILD_SETTINGS_EMOJI_IMAGE: 'Image',
+  GUILD_SETTINGS_EMOJI_NAME: 'Name',
+  GUILD_SETTINGS_EMOJI_UPLOAD_TO_SERVER_DESCRIPTION:
+    'Add up to {count} custom emoji that anyone can use in this server. Animated GIF emoji may be used by members with Discord Nitro.',
   HARDWARE_ACCELERATION_CHANGE_CONFIRM: 'Change & Restart',
   HARDWARE_ACCELERATION_CHANGE_TITLE: 'Change Hardware Acceleration',
   HARDWARE_ACCELERATION_DESCRIPTION:
@@ -497,6 +509,9 @@ export default defineMessages({
   NOTIFY_SERVER_MEMBERS_WHEN_I_START_STREAMING_TITLE: 'Share when I start streaming',
   NO_AUTHORIZED_APPS: 'No Authorized Apps',
   NO_AUTHORIZED_APPS_NOTE: 'Enhance your Discord experience by authorizing and integrating third-party services',
+  NO_EMOJI: 'Get the party started by uploading an emoji',
+  NO_EMOJI_BODY: 'None',
+  NO_EMOJI_TITLE: 'No Emoji',
   NO_GAMES_CONNECTED: 'No games Connected',
   NSFW_DM_COMMANDS_SUBTITLE:
     'Allows people 18+ to access commands marked as age-restricted in DMs. Applies to all apps.',
@@ -758,6 +773,10 @@ export default defineMessages({
   UNCLAIMED_ACCOUNT_TITLE: 'Unclaimed Account',
   UNSUBSCRIBE: 'Unsubscribe',
   UNVERIFIED_EMAIL_TITLE: 'Unverified Email',
+  UPLOADED_BY: 'Uploaded By',
+  UPLOAD_AREA_INVALID_FILE_TYPE_HELP: 'That file type is not supported.',
+  UPLOAD_EMOJI: 'Upload Emoji',
+  UPLOAD_EMOJI_INSTRUCTIONS: 'Drop emoji to upload them.',
   USAGE_STATISTICS_DISABLE_MODAL_BODY:
     "If you turn this off, we’ll stop processing new data for analytics. You will lose access to new experimental features and usage-based improvements to features like voice chat. If you'd like to further assert your right to object to our processing of your data, email privacy@discord.com.",
   USAGE_STATISTICS_DISABLE_MODAL_CANCEL: 'No, take me back!',

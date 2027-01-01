@@ -1,6 +1,6 @@
 import { Permissions } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Field, Select } from 'discord-mana';
+import { ButtonColors, Field, Select } from 'discord-mana';
 import widgetExample from '@/features/server-settings/assets/widget-example.svg';
 import { widgetDraft } from '@/features/server-settings/pages/engagement/lib/engagementValues';
 import { CopyField } from '@/shared/components/CopyField';
@@ -58,13 +58,13 @@ export const WidgetDetails = ({ guildId, channelId }: WidgetDetailsProps) => (
     <div className={styles.columns}>
       <div className={styles.column}>
         <Field label={intl.string(t.FORM_LABEL_SERVER_ID)}>
-          <CopyField value={guildId} />
+          <CopyField buttonColor={ButtonColors.PRIMARY} value={guildId} />
         </Field>
       </div>
 
       <div className={styles.column}>
         <Field label={intl.string(t.FORM_LABEL_JSON_API)}>
-          <CopyField value={getApiUrl(guildId)} />
+          <CopyField buttonColor={ButtonColors.PRIMARY} value={getApiUrl(guildId)} />
         </Field>
       </div>
     </div>
@@ -77,7 +77,7 @@ export const WidgetDetails = ({ guildId, channelId }: WidgetDetailsProps) => (
           label={intl.string(t.FORM_LABEL_PREMADE_WIDGET)}
           description={intl.string(t.GUILD_SETTINGS_WIDGET_EMBED_HELP)}
         >
-          <CopyField value={getEmbedCode(guildId)} />
+          <CopyField buttonColor={ButtonColors.PRIMARY} value={getEmbedCode(guildId)} />
         </Field>
       </div>
 

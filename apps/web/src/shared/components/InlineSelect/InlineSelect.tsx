@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, InputField, Popout, Text } from 'discord-mana';
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { InlineSelectList } from './InlineSelectList';
 import styles from './InlineSelect.module.css';
 
@@ -33,6 +33,8 @@ export const InlineSelect = <Value extends string | number>({
   'aria-label': ariaLabel,
 }: InlineSelectProps<Value>) => {
   const ref = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const valueId = useId();
   const [isOpen, setOpen] = useState(false);
   const selected = options.find((option) => option.value === value);
 
@@ -79,7 +81,9 @@ export const InlineSelect = <Value extends string | number>({
             {...{ innerRef: ref }}
             role="button"
             aria-haspopup="listbox"
+            id={id}
             aria-label={ariaLabel}
+            aria-labelledby={`${id} ${valueId}`}
             aria-disabled={disabled}
             disabled={disabled}
             containerClassName={className}
@@ -97,7 +101,7 @@ export const InlineSelect = <Value extends string | number>({
               onKeyDown(event);
             }}
           >
-            <Text variant="body-md/medium" className={styles.value}>
+            <Text variant="body-md/medium" id={valueId} className={styles.value}>
               {selected?.label}
             </Text>
 

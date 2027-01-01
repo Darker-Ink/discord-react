@@ -18,7 +18,7 @@ export interface EmojiSource {
 }
 
 /** Only letters, digits and underscores are allowed. Names that are too short get underscores. */
-const fixEmojiName = (name: string) => {
+export const fixEmojiName = (name: string) => {
   return name.replaceAll(/\W/g, '').slice(0, ExpressionLimits.EmojiName).padEnd(MinLength.EmojiName, '_');
 };
 
@@ -82,7 +82,8 @@ export const loadEmojiSource = async (image: File | ServerEmoji): Promise<EmojiS
   return { file, isAnimated: await isAnimated(file) };
 };
 
-const shrink = async (blob: Blob) => {
+/** A still picture in the size of an emoji, as a data URI. */
+export const shrinkEmoji = async (blob: Blob) => {
   const image = await createImageBitmap(blob);
   const canvas = document.createElement('canvas');
 
@@ -103,7 +104,7 @@ export const createEmojiImage = async (dataUri: string, isMoving: boolean) => {
   const blob = await (await fetch(dataUri)).blob();
 
   if (!isMoving) {
-    return shrink(blob);
+    return shrinkEmoji(blob);
   }
 
   if (blob.size > ExpressionLimits.EmojiFile) {

@@ -1,0 +1,317 @@
+.area {
+  position: absolute;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  visibility: hidden;
+  background: var(--opacity-black-80);
+  inset: 0;
+  opacity: 0;
+}
+
+.dragging {
+  visibility: visible;
+}
+
+.over {
+  opacity: 1;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  width: 310px;
+  height: 170px;
+  pointer-events: none;
+}
+
+.background {
+  position: absolute;
+  z-index: -1;
+  background: var(--brand-500);
+  border-radius: 10px;
+  inset: 0;
+  animation: upload-bounce 0.8s ease forwards;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--opacity-white-40);
+  border-radius: 6px;
+}
+
+.title,
+.description {
+  padding: 0 8px;
+  text-align: center;
+  white-space: pre-wrap;
+  opacity: 0;
+  animation: upload-text-in 1s ease 0.175s forwards;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  animation-duration: 1.25s;
+  animation-delay: 0.185s;
+}
+
+.pictures {
+  position: relative;
+  width: 100px;
+  height: 60px;
+}
+
+.place {
+  transform: translateY(-70px);
+}
+
+.place:last-child {
+  transform: translateY(-80px);
+}
+
+.picture {
+  position: absolute;
+  width: 100px;
+  height: 130px;
+  background: url('./assets/upload-image.svg') 50% no-repeat;
+}
+
+.left {
+  transform: translate(-44px, -6px) rotate(-30deg);
+  animation: upload-left-in 0.8s ease;
+}
+
+.middle {
+  filter: drop-shadow(0 0 48px rgb(88 101 242 / 50%));
+  transform: translateY(-6px);
+  animation: upload-middle-in 0.8s ease;
+}
+
+.right {
+  transform: translate(44px, -6px) rotate(30deg);
+  animation: upload-right-in 0.8s ease;
+}
+
+:global(.reduce-motion) :is(.background, .left, .middle, .right) {
+  animation: none;
+}
+
+/* Each is a strip of pictures that plays once. */
+.spark {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+.sparkle {
+  width: 43px;
+  height: 43px;
+  background: url('./assets/sparkle.png') -731px 0 / 774px 43px;
+  animation: upload-sparkle 1.5s steps(17, start) backwards;
+}
+
+.pop {
+  width: 24px;
+  height: 24px;
+  background: url('./assets/pop.png') -816px 0 / 840px 24px;
+  animation: upload-pop 2.917s steps(34, start) backwards;
+}
+
+.light {
+  width: 20px;
+  height: 20px;
+  background: url('./assets/light.png') -600px 0 / 620px 20px;
+  animation: upload-light 2.583s steps(30, start) backwards;
+}
+
+.cross {
+  width: 25px;
+  height: 25px;
+  background: url('./assets/cross.png') -600px 0 / 625px 25px;
+  animation: upload-light 2.083s steps(23, start) backwards;
+}
+
+.firstSparkle {
+  bottom: -40px;
+  inset-inline-end: -15px;
+}
+
+.secondSparkle {
+  top: -67px;
+  inset-inline-end: 12px;
+  animation-delay: 1.2s;
+}
+
+.firstLight {
+  top: 24px;
+  inset-inline-end: -35px;
+  animation-delay: 0.4s;
+}
+
+.secondLight {
+  top: -32px;
+  inset-inline-start: -10px;
+  animation-delay: 0.61s;
+}
+
+.firstCross {
+  bottom: -35px;
+  inset-inline-end: 100px;
+  animation-delay: 0.56s;
+}
+
+.secondCross {
+  bottom: 50px;
+  inset-inline-start: -70px;
+  animation-delay: 0.8s;
+}
+
+.onlyPop {
+  bottom: -40px;
+  inset-inline-start: 50px;
+  animation-delay: 0.7s;
+}
+
+@keyframes upload-bounce {
+  0% {
+    transform: scale(0.99);
+  }
+
+  15% {
+    inset: -10px;
+  }
+
+  33% {
+    transform: scale(1.005);
+  }
+
+  54% {
+    transform: scale(0.995);
+  }
+
+  70% {
+    transform: none;
+  }
+
+  100% {
+    inset: -10px;
+  }
+}
+
+@keyframes upload-text-in {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  46%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes upload-left-in {
+  0% {
+    opacity: 0.6;
+    transform: none;
+  }
+
+  31% {
+    opacity: 1;
+    transform: translate(-48px, -10px) rotate(-36deg);
+  }
+
+  58% {
+    transform: translate(-41px, -3px) rotate(-28deg);
+  }
+
+  75% {
+    transform: translate(-45px, -8px) rotate(-32deg);
+  }
+}
+
+@keyframes upload-middle-in {
+  0% {
+    transform: none;
+  }
+
+  31% {
+    transform: translateY(-10px);
+  }
+
+  58% {
+    transform: translateY(-3px);
+  }
+
+  75% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes upload-right-in {
+  0% {
+    opacity: 0.6;
+    transform: none;
+  }
+
+  31% {
+    opacity: 1;
+    transform: translate(48px, -10px) rotate(36deg);
+  }
+
+  58% {
+    transform: translate(41px, -3px) rotate(28deg);
+  }
+
+  75% {
+    transform: translate(45px, -8px) rotate(32deg);
+  }
+}
+
+@keyframes upload-sparkle {
+  0% {
+    background-position: 0 0;
+  }
+
+  40%,
+  100% {
+    background-position: -731px 0;
+  }
+}
+
+@keyframes upload-pop {
+  0% {
+    background-position: 0 0;
+  }
+
+  40%,
+  100% {
+    background-position: -816px 0;
+  }
+}
+
+@keyframes upload-light {
+  0% {
+    background-position: 0 0;
+  }
+
+  40%,
+  100% {
+    background-position: -600px 0;
+  }
+}

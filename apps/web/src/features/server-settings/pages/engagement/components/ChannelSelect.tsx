@@ -9,15 +9,15 @@ import styles from './ChannelSelect.module.css';
 
 const NONE = 'none';
 
-const ChannelOption = ({ channel }: { channel: Channel }) => {
-  const category = getChannel(channel.parent_id);
+const ChannelOption = ({ name, channel }: { name: string; channel?: Channel }) => {
+  const category = getChannel(channel?.parent_id);
 
   return (
     <div className={styles.option}>
-      <ChannelIcon channel={channel} size="xs" className={styles.icon} />
+      {channel && <ChannelIcon channel={channel} size="xs" className={styles.icon} />}
 
       <Text variant="body-md/normal" color="none" className={styles.name}>
-        {channel.name}
+        {name}
       </Text>
 
       {category && (
@@ -57,14 +57,19 @@ export const ChannelSelect = ({
   const channels = getGuildChannels(guildId).filter((channel) => channel.type === type);
 
   const options = [
-    { value: NONE, label: intl.string(noneLabel) },
-    ...channels.map((channel) => ({ value: channel.id, label: <ChannelOption channel={channel} /> })),
+    { value: NONE, label: <ChannelOption name={intl.string(noneLabel)} /> },
+
+    ...channels.map((channel) => ({
+      value: channel.id,
+      label: <ChannelOption name={channel.name ?? ''} channel={channel} />,
+    })),
   ];
 
   return (
     <Field label={label} description={description} layout={layout}>
       <InlineSelect
         isFilled
+        className={styles.select}
         aria-label={label}
         options={options}
         value={value ?? NONE}

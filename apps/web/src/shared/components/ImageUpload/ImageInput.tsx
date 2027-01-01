@@ -2,7 +2,7 @@ import type { ChangeEvent } from 'react';
 import { readImage } from './readImage';
 import styles from './ImageInput.module.css';
 
-const IMAGE_TYPES = '.jpg,.jpeg,.png,.gif,.webp,.avif';
+export const IMAGE_TYPES = '.jpg,.jpeg,.jfif,.png,.gif,.webp,.avif';
 
 export interface ImageInputProps {
   onChange: (dataUri: string, file: File) => void;

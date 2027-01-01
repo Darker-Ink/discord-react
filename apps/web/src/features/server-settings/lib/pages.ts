@@ -1,4 +1,5 @@
 import type { LayerPage } from '@/features/settings';
+import { EmojiPage } from '@/features/server-settings/pages/emoji/EmojiPage';
 import { EngagementPage } from '@/features/server-settings/pages/engagement/EngagementPage';
 import { engagementChanges } from '@/features/server-settings/pages/engagement/EngagementBar';
 import { engagementDraft, widgetDraft } from '@/features/server-settings/pages/engagement/lib/engagementValues';
@@ -13,6 +14,7 @@ type PageContent = Pick<LayerPage, 'Component' | 'layout' | 'unsavedChanges'>;
 export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   profile: { Component: ProfilePage, layout: 'full', unsavedChanges: profileChanges },
   engagement: { Component: EngagementPage, unsavedChanges: engagementChanges },
+  emoji: { Component: EmojiPage },
 };
 
 /** Changes that weren't saved are gone when the settings are opened again. */

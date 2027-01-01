@@ -1,0 +1,90 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+/* Wider than the row, so that what's in it stays in line with the header. */
+.row::before {
+  position: absolute;
+  content: '';
+  background: var(--interactive-background-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  inset: 0 -20px -1px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.imageColumn {
+  flex-basis: 60px;
+}
+
+.column {
+  position: relative;
+  flex-basis: 50%;
+}
+
+.image {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: contain;
+}
+
+.unavailable {
+  opacity: 0.4;
+}
+
+.name {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+}
+
+.name::before,
+.name::after {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--control-input-height-md);
+  color: var(--text-muted);
+  pointer-events: none;
+  content: ':';
+}
+
+.name::before {
+  inset-inline-start: 2px;
+}
+
+.name::after {
+  inset-inline-end: 2px;
+}
+
+.name:has([aria-invalid='true'])::before,
+.name:has([aria-invalid='true'])::after {
+  visibility: hidden;
+}
+
+.tools {
+  display: flex;
+  gap: var(--space-xs);
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+}
+
+.row:is(:hover, :focus-within)::before,
+.row:is(:hover, :focus-within) .tools {
+  opacity: 1;
+}

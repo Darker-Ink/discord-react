@@ -1,0 +1,11 @@
+.uploadArea {
+  position: fixed;
+}
+
+.spinner {
+  margin-top: 40px;
+}
+
+.empty {
+  margin-top: 20px;
+}

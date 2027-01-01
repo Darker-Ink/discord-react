@@ -2,7 +2,7 @@ import { CloseButton, Heading, ModalRoot, Text, showToast, type ModalRenderProps
 import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { useEmojiSource } from '@/features/server-settings/hooks/useEmojiSource';
-import { replaceEmoji } from '@/features/server-settings/lib/replaceEmoji';
+import { deleteEmoji } from '@/features/server-settings/lib/deleteEmoji';
 import type { ServerEmoji } from '@/features/server-settings/lib/emojiImage';
 import { client } from '@/shared/lib/client';
 import { EmojiEditor, type EmojiServer, type NewEmoji } from './EmojiEditor';
@@ -30,7 +30,7 @@ export const EmojiModal = ({ image, guildId, servers, transitionState, onClose }
 
     // An emoji's image can't be changed, so a new one takes its place.
     if (emoji && uploaded?.id) {
-      await replaceEmoji(changed.guildId, emoji.id, uploaded.id);
+      await deleteEmoji(changed.guildId, emoji.id, uploaded.id);
     }
 
     const server = servers.find(({ id }) => id === changed.guildId);

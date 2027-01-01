@@ -8,8 +8,8 @@ const rateLimited = defineAlert(() => ({
   subtitle: intl.string(t.RATE_LIMITED),
 }));
 
-/** Removes an emoji that has a new version. When Discord is too busy for that, both are kept. */
-export const replaceEmoji = async (guildId: string, emojiId: string, replacementId: string) => {
+/** Removes an emoji. When it has a new version and Discord is too busy for that, both are kept. */
+export const deleteEmoji = async (guildId: string, emojiId: string, replacementId?: string) => {
   try {
     await client.expressions.deleteEmoji(guildId, emojiId, replacementId);
   } catch (error) {

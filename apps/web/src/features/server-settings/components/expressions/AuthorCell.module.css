@@ -1,0 +1,31 @@
+.author {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  height: 42px;
+}
+
+:global(.density-compact) .author {
+  height: 38px;
+}
+
+:global(.density-cozy) .author {
+  height: 48px;
+}
+
+.names {
+  flex: 1;
+  min-width: 0;
+}
+
+.name,
+.tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  margin-top: -2px;
+}
