@@ -1,4 +1,5 @@
 import type { VoiceState } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import {
   Badge,
@@ -24,19 +25,19 @@ const getIcons = ({ mute, deaf, self_mute: isMuted, self_deaf: isDeafened, self_
   const icons: VoiceIcon[] = [];
 
   if (mute) {
-    icons.push({ label: 'Server Muted', Icon: MicrophoneDenyIcon, isByServer: true });
+    icons.push({ label: intl.string(t.SERVER_MUTED), Icon: MicrophoneDenyIcon, isByServer: true });
   } else if (isMuted) {
-    icons.push({ label: 'Muted', Icon: MicrophoneSlashIcon });
+    icons.push({ label: intl.string(t.VOICE_CHANNEL_MUTED), Icon: MicrophoneSlashIcon });
   }
 
   if (deaf) {
-    icons.push({ label: 'Server Deafened', Icon: HeadphonesDenyIcon, isByServer: true });
+    icons.push({ label: intl.string(t.SERVER_DEAFENED), Icon: HeadphonesDenyIcon, isByServer: true });
   } else if (isDeafened) {
-    icons.push({ label: 'Deafened', Icon: HeadphonesSlashIcon });
+    icons.push({ label: intl.string(t.VOICE_CHANNEL_DEAFENED), Icon: HeadphonesSlashIcon });
   }
 
   if (hasVideo) {
-    icons.push({ label: 'Video', Icon: VideoIcon });
+    icons.push({ label: intl.string(t.VIDEO), Icon: VideoIcon });
   }
 
   return icons;
@@ -56,6 +57,6 @@ export const VoiceUserIcons = ({ state }: { state: VoiceState }) => (
       </Tooltip>
     ))}
 
-    {state.self_stream && <Badge type={{ text: 'Live' }} variant="notification" />}
+    {state.self_stream && <Badge type={{ text: intl.string(t.LIVE) }} variant="notification" />}
   </div>
 );

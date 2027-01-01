@@ -7,6 +7,7 @@ import {
   type Guild,
   type GuildSettings,
 } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { openEvents } from '@/features/events';
 import {
   CalendarIcon,
@@ -64,23 +65,26 @@ export const getShortcuts = ({ guild, settings, channels, eventCount, can }: Sho
   const shortcuts: Shortcut[] = [];
 
   if (isCommunity && hasResources(guild, channels)) {
-    shortcuts.push({ id: 'guide', label: 'Server Guide', Icon: SignPostIcon });
+    shortcuts.push({ id: 'guide', label: intl.string(t.SERVER_GUIDE), Icon: SignPostIcon });
   }
 
   if (eventCount > 0 || can(Permissions.CreateEvents)) {
-    const label = eventCount === 0 ? 'Events' : `${eventCount} ${eventCount === 1 ? 'Event' : 'Events'}`;
+    const label =
+      eventCount > 0
+        ? intl.formatToPlainString(t.GUILD_EVENTS_PLURAL, { number: eventCount })
+        : intl.string(t.GUILD_EVENTS);
 
     shortcuts.push({ id: 'events', label, Icon: CalendarIcon, onClick: () => openEvents(guild.id) });
   }
 
   if (isCommunity && (hasOnboarding || isOptInEnabled(settings))) {
-    const label = hasOnboarding ? 'Channels & Roles' : 'Browse Channels';
+    const label = intl.string(hasOnboarding ? t.CHANNELS_AND_ROLES : t.CHANNEL_BROWSER_TITLE);
 
     shortcuts.push({ id: 'channels', label, Icon: ChannelListMagnifyingGlassIcon });
   }
 
   if (isCommunity && MODERATION.some(can)) {
-    shortcuts.push({ id: 'members', label: 'Members', Icon: GroupIcon });
+    shortcuts.push({ id: 'members', label: intl.string(t.MEMBER_SAFETY_CHANNEL_TITLE), Icon: GroupIcon });
   }
 
   return shortcuts;

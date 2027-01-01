@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { HeadphonesIcon, Text } from 'discord-mana';
 import type { VoiceUsersItem } from '@/features/channel-list/lib/listItems';
 import { VoiceUser } from './VoiceUser';
@@ -22,7 +23,7 @@ export const VoiceUsers = ({ guildId, states, audienceCount, height }: VoiceUser
         </div>
 
         <Text variant="body-sm/medium" color="text-muted">
-          {audienceCount} in audience
+          {intl.formatToPlainString(t.LISTENING_COUNT, { count: audienceCount })}
         </Text>
       </div>
     )}

@@ -1,4 +1,5 @@
 import type { Guild } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import {
   ChevronSmallDownIcon,
@@ -69,7 +70,11 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
             const Arrow = isShown ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
             return (
-              <Clickable {...popoutProps} className={styles.button} aria-label={`${guild.name}, server actions`}>
+              <Clickable
+                {...popoutProps}
+                className={styles.button}
+                aria-label={intl.formatToPlainString(t.GUILD_SIDEBAR_ACTIONS_BUTTON, { guildName: guild.name })}
+              >
                 <div className={styles.name}>
                   {badge}
 
@@ -84,8 +89,12 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
           }}
         </Popout>
 
-        <Tooltip text="Invite to Server" position="bottom" ariaHidden>
-          <Clickable className={styles.invite} aria-label="Invite to Server" onClick={() => openInvite(guild.id)}>
+        <Tooltip text={intl.string(t.INVITE_TO_SERVER)} position="bottom" ariaHidden>
+          <Clickable
+            className={styles.invite}
+            aria-label={intl.string(t.INVITE_TO_SERVER)}
+            onClick={() => openInvite(guild.id)}
+          >
             <GroupPlusIcon size="refresh_sm" color="currentColor" />
           </Clickable>
         </Tooltip>

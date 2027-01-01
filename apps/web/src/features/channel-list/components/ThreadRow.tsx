@@ -45,7 +45,7 @@ export const ThreadRow = memo(
             isMuted && !isSelected && styles.muted,
           )}
           href={getChannelPath(channel.guild_id, channel.id)}
-          label={getRowLabel({ name, kind: 'thread', isUnread, mentionCount })}
+          label={getRowLabel({ channel, isUnread, mentionCount })}
           height={height}
           isSelected={isSelected}
           isUnread={isUnread}

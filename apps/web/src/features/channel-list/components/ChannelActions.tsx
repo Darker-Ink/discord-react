@@ -1,4 +1,5 @@
-import { isVocal, Permissions, type Channel } from '@discord-react/core';
+import { ChannelType, isVocal, Permissions, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
 import type { ReactNode } from 'react';
@@ -40,7 +41,7 @@ export const ChannelActions = ({ channel, isSelected, isLocked, info }: ChannelA
           <RowAction
             className={clsx(styles.action, styles.onlyOnHover)}
             icon={ChatIcon}
-            label="Open Chat"
+            label={intl.string(t.OPEN_CHAT)}
             onClick={() => navigate(getChannelPath(channel.guild_id, channel.id))}
           />
         )}
@@ -49,12 +50,14 @@ export const ChannelActions = ({ channel, isSelected, isLocked, info }: ChannelA
           <RowAction
             className={styles.action}
             icon={UserPlusIcon}
-            label={isVoice ? 'Invite to Voice' : 'Invite to Channel'}
+            label={intl.string(channel.type === ChannelType.GuildVoice ? t.INVITE_TO_VOICE : t.INVITE_TO_CHANNEL)}
             onClick={() => openInvite(channel.guild_id ?? '', channel.id)}
           />
         )}
 
-        {EDITING.some(can) && <RowAction className={styles.action} icon={SettingsIcon} label="Edit Channel" />}
+        {EDITING.some(can) && (
+          <RowAction className={styles.action} icon={SettingsIcon} label={intl.string(t.EDIT_CHANNEL)} />
+        )}
       </div>
 
       {info && <div className={styles.info}>{info}</div>}

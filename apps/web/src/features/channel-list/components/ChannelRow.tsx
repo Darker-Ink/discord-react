@@ -1,4 +1,5 @@
 import { ChannelType, Permissions, isVocal, type Guild } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { NumberBadge, Tooltip } from 'discord-mana';
 import { memo } from 'react';
@@ -38,7 +39,8 @@ export const ChannelRow = memo(
     const { can } = usePermissions(channel.id);
     const isLocked = isVocal(channel) && !can(Permissions.Connect);
     const { Icon, label } = getChannelIcon(channel, guild, isLocked);
-    const iconLabel = hasThreads && channel.type === ChannelType.GuildText ? 'Text (Active Threads)' : label;
+    const iconLabel =
+      hasThreads && channel.type === ChannelType.GuildText ? intl.string(t.CHANNEL_TOOLTIP_TEXT_ACTIVE_THREADS) : label;
     const name = channel.name ?? '';
     const userLimit = !isSelected && !isLocked && getUserLimit(channel, guild, states);
 
@@ -62,7 +64,7 @@ export const ChannelRow = memo(
             isMuted && !isSelected && styles.muted,
           )}
           href={isLocked ? null : getChannelPath(guild.id, channel.id)}
-          label={getRowLabel({ name, kind: `${label} channel`, isUnread, mentionCount })}
+          label={getRowLabel({ channel, isUnread, mentionCount })}
           height={height}
           isSelected={isSelected}
           isUnread={isUnread}

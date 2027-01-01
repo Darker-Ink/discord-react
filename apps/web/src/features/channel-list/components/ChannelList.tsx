@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { BANNER_HEIGHT, useBannerScroll } from '@/features/channel-list/hooks/useBannerScroll';
 import styles from './ChannelList.module.css';
@@ -13,7 +14,10 @@ const GuildSidebar = ({ guildId }: { guildId: string }) => {
   }
 
   return (
-    <nav className={styles.sidebar} aria-label={`${guild.name} (server)`}>
+    <nav
+      className={styles.sidebar}
+      aria-label={intl.formatToPlainString(t.GUILD_SIDEBAR_A11Y_LABEL, { guildName: guild.name })}
+    >
       <GuildHeader ref={headerRef} guild={guild} isBannerShown={!isScrolledAway} />
       <GuildChannels guild={guild} bannerHeight={guild.banner ? BANNER_HEIGHT : 0} onScroll={onScroll} />
     </nav>

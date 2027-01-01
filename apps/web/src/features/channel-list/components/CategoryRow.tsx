@@ -1,4 +1,5 @@
 import { Permissions } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, PlusMediumIcon, Text, Tooltip } from 'discord-mana';
 import { memo } from 'react';
@@ -35,7 +36,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
           className={styles.button}
           onClick={toggle}
           aria-expanded={!isCollapsed}
-          aria-label={`${channel.name} (category)`}
+          aria-label={intl.formatToPlainString(t.CATEGORY_A11Y_LABEL, { categoryName: channel.name ?? '' })}
         >
           <Tooltip text={channel.name} delay={500} overflowOnly ariaHidden>
             <Text tag="span" className={styles.name} variant="body-sm/medium" color="none">
@@ -50,7 +51,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
           <RowAction
             className={styles.add}
             icon={PlusMediumIcon}
-            label="Create Channel"
+            label={intl.string(t.CREATE_CHANNEL)}
             onClick={() => openCreateChannel(guildId, { categoryId: channel.id })}
           />
         )}
