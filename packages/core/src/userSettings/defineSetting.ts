@@ -66,6 +66,22 @@ export const toggle = <Of extends Name, Field extends WrappedFields<Of>>(
   fallback: boolean,
 ) => defineWrapped(section, field, fallback);
 
+/** For when it matters whether the user picked something. */
+export const optionalToggle = <Of extends Name, Field extends WrappedFields<Of>>(
+  section: Of,
+  field: Unwrapped<Of, Field> extends boolean ? Field : never,
+) => defineWrapped<boolean | undefined>(section, field, undefined);
+
+/** A setting that Discord moved. The old one counts until the new one is set. */
+export const renamed = <Value>(
+  current: SettingDefinition<Value>,
+  old: SettingDefinition<Value>,
+  isSet: (settings: UserSettings | null) => boolean,
+): SettingDefinition<Value> => ({
+  ...current,
+  get: (settings) => (isSet(settings) ? current : old).get(settings),
+});
+
 /** `unset` is what Discord has for an enum that was never set. */
 export const plain = <Of extends Name, Field extends keyof Fields<Of>>(
   section: Of,

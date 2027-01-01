@@ -1,0 +1,23 @@
+.select.select {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: var(--control-input-height-md);
+  padding-block: 8px;
+  padding-inline: 12px 8px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-default);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.value {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

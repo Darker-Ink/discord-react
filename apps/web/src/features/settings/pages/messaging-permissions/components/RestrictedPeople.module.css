@@ -1,0 +1,50 @@
+.card {
+  overflow: hidden;
+  background-color: var(--background-base-lower);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-low);
+}
+
+.header {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  height: 72px;
+  padding: var(--space-16);
+  background-color: var(--background-mod-normal);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  padding: var(--space-8);
+  background-color: var(--interactive-background-active);
+  border-radius: var(--radius-round);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.people {
+  padding-inline: var(--space-16);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-16);
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40%;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  background-color: var(--background-mod-muted);
+  border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+}

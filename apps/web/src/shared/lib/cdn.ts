@@ -1,5 +1,6 @@
 import type { Channel, Guild } from '@discord/core';
 import { setCDNEndpoints } from 'discord-mana';
+import defaultAppIcon from '@/shared/assets/app-icon.png';
 import { client } from './client';
 
 const { cdn, mediaProxy } = client.endpoints;
@@ -38,6 +39,11 @@ export const getEmojiFileURL = (id: string, extension: 'png' | 'gif', size: numb
 
 export const getGroupIconURL = ({ id, icon }: Pick<Channel, 'id' | 'icon'>, size: number) => {
   return icon ? getImageURL(`channel-icons/${id}`, icon, { size }) : null;
+};
+
+/** Apps without an icon all look the same. */
+export const getAppIconURL = ({ id, icon }: { id: string; icon: string | null }, size: number) => {
+  return icon ? getImageURL(`app-icons/${id}`, icon, { size }) : defaultAppIcon;
 };
 
 export const getGuildBannerURL = ({ id, banner }: Guild, size: number, isAnimated = false) => {

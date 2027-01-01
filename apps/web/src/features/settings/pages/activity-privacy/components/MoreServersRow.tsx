@@ -37,7 +37,7 @@ export const MoreServersRow = ({ servers, isExpanded, onToggle }: MoreServersRow
     <Stack as="li" direction="horizontal" align="center" gap={16}>
       {!isExpanded && (
         <StackedIcons
-          isSquircle
+          shape="squircle"
           front={<ServerPicture server={first} size={ICON_SIZE} />}
           back={second && <ServerPicture server={second} size={ICON_SIZE} />}
         />

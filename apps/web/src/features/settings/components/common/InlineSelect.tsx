@@ -1,0 +1,104 @@
+import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, InputField, Popout, Text } from 'discord-mana';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { InlineSelectList } from './InlineSelectList';
+import styles from './InlineSelect.module.css';
+
+export interface InlineSelectOption<Value extends string | number> {
+  value: Value;
+  label: ReactNode;
+}
+
+interface InlineSelectProps<Value extends string | number> {
+  options: InlineSelectOption<Value>[];
+  value: Value;
+  onChange: (value: Value) => void;
+  disabled?: boolean;
+  className?: string;
+  'aria-label': string;
+}
+
+/** A select without a box around it, for in a list of other things. */
+export const InlineSelect = <Value extends string | number>({
+  options,
+  value,
+  onChange,
+  disabled = false,
+  className,
+  'aria-label': ariaLabel,
+}: InlineSelectProps<Value>) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isOpen, setOpen] = useState(false);
+  const selected = options.find((option) => option.value === value);
+
+  const select = (next: Value) => {
+    onChange(next);
+    setOpen(false);
+    ref.current?.focus();
+  };
+
+  const openWithKey = (event: KeyboardEvent) => {
+    if (event.key === 'ArrowDown') {
+      setOpen(true);
+    }
+  };
+
+  return (
+    <Popout
+      targetElementRef={ref}
+      position="bottom"
+      spacing={0}
+      animation={Popout.Animation.NONE}
+      shouldShow={isOpen && !disabled}
+      onRequestOpen={() => setOpen(true)}
+      onRequestClose={() => setOpen(false)}
+      renderPopout={({ position }) => (
+        <InlineSelectList
+          options={options}
+          value={value}
+          onSelect={select}
+          onClose={() => setOpen(false)}
+          triggerRef={ref}
+          isAbove={position === 'top'}
+          aria-label={ariaLabel}
+        />
+      )}
+    >
+      {({ onClick, onKeyDown, ...props }, { isShown }) => {
+        const Chevron = isShown ? ChevronSmallUpIcon : ChevronSmallDownIcon;
+
+        return (
+          <InputField
+            {...props}
+            as={Clickable}
+            {...{ innerRef: ref }}
+            role="button"
+            aria-haspopup="listbox"
+            aria-label={ariaLabel}
+            aria-disabled={disabled}
+            disabled={disabled}
+            containerClassName={className}
+            className={styles.select}
+            onClick={
+              disabled
+                ? undefined
+                : (event) => {
+                    onClick(event);
+                    setOpen(!isOpen);
+                  }
+            }
+            onKeyDown={(event) => {
+              openWithKey(event);
+              onKeyDown(event);
+            }}
+          >
+            <Text variant="body-md/medium" className={styles.value}>
+              {selected?.label}
+            </Text>
+
+            <Chevron size="sm" color="currentColor" />
+          </InputField>
+        );
+      }}
+    </Popout>
+  );
+};

@@ -1,0 +1,42 @@
+.list {
+  box-sizing: border-box;
+  overflow: hidden auto;
+  margin-top: 8px;
+  background-color: var(--background-surface-higher);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.list.above {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.option {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+
+.option:focus,
+.option:hover {
+  color: var(--interactive-text-hover);
+  background-color: var(--interactive-background-hover);
+}
+
+.option[aria-selected='true'] {
+  font-weight: var(--font-weight-medium);
+  color: var(--interactive-text-active);
+  background-color: var(--interactive-background-selected);
+}
+
+.check {
+  color: var(--brand-500);
+}

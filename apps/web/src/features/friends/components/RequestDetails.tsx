@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import type { APIApplication } from 'discord-api-types/v10';
 import { Text, UnknownGameIcon } from 'discord-mana';
 import { isIncoming, type Person } from '@/features/friends/lib/people';
+import { useHidesRequestNotes } from '@/shared/hooks/useHidesRequestNotes';
 import { getImageURL } from '@/shared/lib/cdn';
 import { getUserTag, isProvisional } from '@/shared/lib/names';
 import styles from './RequestDetails.module.css';
@@ -33,7 +34,7 @@ interface RequestDetailsProps {
 /** Who a request is from, what they wrote with it and the game it was sent from. */
 export const RequestDetails = ({ person, application }: RequestDetailsProps) => {
   const { user, relationship, game } = person;
-  const note = relationship?.note;
+  const note = useHidesRequestNotes() ? undefined : relationship?.note;
 
   // All that's known of them is the game.
   const isOnlyGame = isProvisional(user);

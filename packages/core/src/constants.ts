@@ -1488,6 +1488,10 @@ export const AgeGatedFeature = {
   MessageRequestSettings: 1 << 3,
   LargeGuilds: 1 << 4,
   NsfwCommands: 1 << 5,
+
+  /** An age check is offered where something is only for adults, also without one of the others. */
+  ReactiveCheck: 1 << 6,
+
   StageSpeaking: 1 << 7,
 
   /** Shows a notice that an age check is needed for some things. */
@@ -1523,6 +1527,12 @@ export const SuspendedAgeResult = {
 
   /** Underage, but the user can ask for a person to look at it. */
   UnderageWithReview: 5,
+} as const;
+
+/** Some of the flags of an application. */
+export const ApplicationFlags = {
+  SocialLayerLimited: 1 << 10,
+  SocialLayer: 1 << 27,
 } as const;
 
 /** What the user can let Discord do with their data. */

@@ -13,7 +13,7 @@ import {
   StickerAnimation,
   UIDensity,
 } from '@core/constants';
-import { idList, plain, toggle, wrapped } from './defineSetting';
+import { idList, optionalToggle, plain, renamed, toggle, wrapped } from './defineSetting';
 import type { UserSettings } from './messages';
 
 const NO_SECTIONS: string[] = [];
@@ -114,8 +114,12 @@ export const settingDefinitions = {
   /** Servers whose members can't send the user a DM. */
   restrictedGuildIds: idList('privacy', 'restrictedGuildIds'),
 
-  defaultGuildsRestricted: plain('privacy', 'defaultGuildsRestricted', false),
-  defaultGuildsRestrictedV2: toggle('privacy', 'defaultGuildsRestrictedV2', false),
+  /** The same for servers the user joins later. */
+  defaultGuildsRestricted: renamed(
+    toggle('privacy', 'defaultGuildsRestrictedV2', false),
+    plain('privacy', 'defaultGuildsRestricted', false),
+    (settings) => settings?.privacy?.defaultGuildsRestrictedV2 !== undefined,
+  ),
 
   /** Servers where DMs from strangers don't become message requests. */
   messageRequestRestrictedGuildIds: idList('privacy', 'messageRequestRestrictedGuildIds'),
@@ -142,7 +146,10 @@ export const settingDefinitions = {
   }),
 
   hideLegacyUsername: toggle('privacy', 'hideLegacyUsername', false),
-  hideFriendRequestNotes: toggle('privacy', 'hideFriendRequestNotes', false),
+
+  /** Undefined until the user picks something. Then it's hidden for teens. */
+  hideFriendRequestNotes: optionalToggle('privacy', 'hideFriendRequestNotes'),
+
   allowGameFriendDms: toggle('privacy', 'allowGameFriendDmsInDiscord', true),
 
   inGameDms: plain('privacy', 'slayerSdkReceiveDmsInGame', InGameDms.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL, {

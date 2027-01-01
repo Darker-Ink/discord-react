@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+  min-width: 0;
+}
+
+.select {
+  min-width: 140px;
+}
+
+.option {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  margin-inline-end: var(--space-4);
+}
