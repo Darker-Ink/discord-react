@@ -66,7 +66,7 @@ export const UseTemplateModal = ({ template, transitionState, onClose }: UseTemp
               {intl.string(t.GUILD_TEMPLATE_SETUP_DISCORD)}
             </Heading>
 
-            <Stack gap={16}>
+            <Stack gap={24}>
               <div className={styles.icon}>
                 <ImageUpload
                   image={icon}

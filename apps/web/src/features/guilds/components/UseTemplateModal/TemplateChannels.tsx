@@ -21,7 +21,7 @@ export const TemplateChannels = ({ channels }: { channels: TemplateChannel[] }) 
 
         return (
           <div key={id} className={clsx(styles.channel, isCategory && styles.category)}>
-            <Icon color="currentColor" className={styles.icon} />
+            <Icon color={isCategory ? 'currentColor' : undefined} className={styles.icon} />
 
             <Text variant="body-sm/normal" className={styles.name}>
               {name}

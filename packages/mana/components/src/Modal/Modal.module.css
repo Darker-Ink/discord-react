@@ -69,7 +69,7 @@
 }
 @container (min-width: 1080px) {
   .size-xxl {
-    width: calc(80vw - var(--devtools-sidebar-width, 0));
+    width: calc(80vw - var(--devtools-sidebar-width, 0px));
   }
 }
 @media (max-height: 550px) and (pointer: coarse), (max-width: 485px) {

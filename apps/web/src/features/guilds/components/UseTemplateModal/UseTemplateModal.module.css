@@ -40,3 +40,7 @@
   margin-bottom: 16px;
   color: var(--text-default);
 }
+
+.icon > div {
+  color: inherit;
+}
