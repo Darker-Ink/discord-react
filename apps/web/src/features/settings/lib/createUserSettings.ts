@@ -13,6 +13,7 @@ import { messagingPermissionsPage } from '@/features/settings/pages/messaging-pe
 import { notificationsPage } from '@/features/settings/pages/notifications/notificationsPage';
 import { voiceAndVideoPage } from '@/features/settings/pages/voice-and-video/voiceAndVideoPage';
 import { serverBoostPage } from '@/features/settings/pages/server-boost/serverBoostPage';
+import { subscriptionsPage } from '@/features/settings/pages/subscriptions/subscriptionsPage';
 import { systemPage } from '@/features/settings/pages/system/systemPage';
 import { languageAndTimePage } from '@/features/settings/pages/language-and-time/languageAndTimePage';
 import { activityPrivacyPage } from '@/features/settings/pages/activity-privacy/activityPrivacyPage';
@@ -41,7 +42,7 @@ export const createUserSettings = () =>
     section({
       key: 'billing_section',
       title: t.BILLING,
-      items: [serverBoostPage, billingPage],
+      items: [serverBoostPage, subscriptionsPage, billingPage],
     }),
 
     section({

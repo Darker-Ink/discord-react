@@ -86,3 +86,18 @@ export const getPaymentSourceDetail = (source: PaymentSource) => {
 
   return type === PaymentSourceType.CashApp ? username : EMAIL_TYPES.has(type) ? email : undefined;
 };
+
+/** What it's called in a list to pick from: what tells it from the user's others of the same kind. */
+export const getPaymentSourceOptionName = (source: PaymentSource) => {
+  const { type, last4, isBankAccount } = source;
+
+  if (type === PaymentSourceType.Card && !isBankAccount) {
+    return intl.formatToPlainString(t.PAYMENT_SOURCE_CARD_ENDING_IN, { last4 });
+  }
+
+  const isAccount = EMAIL_TYPES.has(type) || type === PaymentSourceType.Venmo || type === PaymentSourceType.CashApp;
+
+  return (
+    (isAccount ? getPaymentSourceDetail(source) : undefined) ?? intl.string(NAMES[type] ?? t.PAYMENT_SOURCE_UNKNOWN)
+  );
+};

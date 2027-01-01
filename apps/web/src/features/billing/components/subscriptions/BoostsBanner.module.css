@@ -1,0 +1,83 @@
+.banner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-16);
+  margin-top: var(--space-16);
+  border-radius: 4px;
+  color: var(--white);
+  font-size: 16px;
+  line-height: 20px;
+  background: linear-gradient(
+    90deg,
+    hsl(234.909 calc(var(--saturation-factor, 1) * 68.465%) 52.745%),
+    hsl(269.162 calc(var(--saturation-factor, 1) * 91.795%) 61.765%)
+  );
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: url('../../assets/subscriptions/boosts-background.svg') no-repeat bottom;
+}
+
+.picture {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  height: 54px;
+  margin-inline-end: 8px;
+  background-image: url('../../assets/subscriptions/boosts.svg');
+}
+
+.details {
+  position: relative;
+  flex-grow: 1;
+}
+
+.wordmark {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.paused {
+  background: var(--primary-500);
+}
+
+.paused .background {
+  background-image: url('../../assets/subscriptions/boosts-background-paused.svg');
+}
+
+.failed {
+  background: linear-gradient(90deg, #f25a5d, #f14e76 77%, #f04a7f);
+}
+
+.failed .background {
+  background-image: url('../../assets/subscriptions/boosts-background-failed.svg');
+}
+
+.failed .picture {
+  background-image: url('../../assets/subscriptions/boosts-failed.svg');
+}
+
+.canceled {
+  color: var(--black);
+  background: linear-gradient(90deg, #f18623, #f6a12a 56%, #fab930);
+}
+
+.canceled .background {
+  background-image: url('../../assets/subscriptions/boosts-background-canceled.svg');
+}
+
+.paused .picture,
+.canceled .picture {
+  background-image: url('../../assets/subscriptions/boosts-off.svg');
+}

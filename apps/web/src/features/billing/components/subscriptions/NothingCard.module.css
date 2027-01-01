@@ -1,0 +1,19 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 19px;
+  margin-top: 16px;
+  border-radius: 5px;
+  color: var(--interactive-text-active);
+  background: var(--background-base-lower);
+}
+
+.icon {
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+}
+
+:global(.theme-dark) .icon {
+  background: #4f545c;
+}

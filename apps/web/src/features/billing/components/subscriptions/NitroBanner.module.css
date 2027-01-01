@@ -1,0 +1,152 @@
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 4px;
+  color: var(--white);
+}
+
+.background {
+  position: absolute;
+  inset: 6px 0 0;
+  background: url('../../assets/subscriptions/nitro-background.svg') no-repeat;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+}
+
+.picture {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  height: 68px;
+  margin-inline-end: 8px;
+  background-size: 100% 100%;
+}
+
+.details {
+  position: relative;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nitroName {
+  display: block;
+  height: 32px;
+}
+
+.text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.actions {
+  position: absolute;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 31px;
+  inset-inline-end: 20px;
+}
+
+.basic {
+  background: linear-gradient(
+    to right,
+    hsl(234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%),
+    hsl(201.649 calc(var(--saturation-factor, 1) * 100%) 38.039%)
+  );
+}
+
+.classic {
+  background: linear-gradient(
+    to right,
+    hsl(234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%),
+    hsl(234.909 calc(var(--saturation-factor, 1) * 68.465%) 52.745%)
+  );
+}
+
+.nitro {
+  background: linear-gradient(
+    to right,
+    var(--premium-tier-2-purple-for-gradients),
+    var(--premium-tier-2-pink-for-gradients)
+  );
+}
+
+.basic .picture {
+  background-image: url('../../assets/subscriptions/basic.svg');
+}
+
+.classic .picture {
+  background-image: url('../../assets/subscriptions/classic.svg');
+}
+
+.nitro .picture {
+  background-image: url('../../assets/subscriptions/nitro.svg');
+}
+
+.canceled .picture,
+.failed .picture,
+.paused .picture {
+  background-image: url('../../assets/subscriptions/basic-off.svg');
+}
+
+.nitro.canceled .picture,
+.nitro.failed .picture,
+.nitro.paused .picture {
+  background-image: url('../../assets/subscriptions/nitro-off.svg');
+}
+
+.canceled {
+  background: linear-gradient(90deg, #f18623, #f6a12a 56%, #fab930);
+}
+
+.canceled .text {
+  color: var(--black);
+}
+
+.canceled .nitroName {
+  filter: brightness(0);
+}
+
+.failed {
+  background: linear-gradient(270deg, #e82427, #c81031);
+}
+
+.paused {
+  background: var(--primary-500);
+}
+
+.paused .content {
+  align-items: flex-start;
+}
+
+.paused .picture {
+  width: 88px;
+  margin-inline-end: 16px;
+}
+
+.paused .nitroName {
+  height: 28px;
+}
+
+.paused .text {
+  margin: 10px 0 16px;
+}
+
+.paused .actions {
+  position: relative;
+  padding-top: 6px;
+  top: 0;
+  justify-content: flex-end;
+  inset-inline-end: 0;
+}

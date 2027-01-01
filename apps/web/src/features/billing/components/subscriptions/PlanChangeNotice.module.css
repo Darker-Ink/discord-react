@@ -1,0 +1,26 @@
+.notice {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  color: var(--interactive-text-default);
+  font-size: 14px;
+  line-height: 18px;
+  background: var(--background-base-lower);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-inline-end: 6px;
+}
+
+.text {
+  flex-grow: 1;
+}
+
+.cancel {
+  color: var(--blue-345);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}

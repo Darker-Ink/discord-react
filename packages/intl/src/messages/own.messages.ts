@@ -6,6 +6,7 @@ export const meta = { translate: false };
 export default defineMessages({
   // Discord's own client has this only in English too.
   BUILD_OVERRIDE_INVALID_BUTTON: 'Invalid',
+  DUPLICATE_SUBSCRIPTIONS: 'Duplicate Subscriptions',
   OAUTH2_ERROR_INVALID_PERMISSIONS: 'Invalid permission(s) provided.',
   OAUTH2_ERROR_INVALID_SCOPE: 'Invalid scope: {scope}',
   OAUTH2_ERROR_NO_SCOPES: 'No scopes were provided.',

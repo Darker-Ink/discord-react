@@ -1,0 +1,49 @@
+.blocks {
+  display: flex;
+  gap: 16px;
+}
+
+.block {
+  flex: 1 1 50%;
+  min-width: 200px;
+  padding: var(--space-16);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-muted);
+}
+
+.next {
+  color: var(--text-default);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.title {
+  margin-bottom: 8px;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 58px;
+  padding: 0 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--background-mod-subtle);
+}
+
+.source:hover {
+  background: var(--background-mod-normal);
+}
+
+.icon img {
+  width: 24px;
+  height: auto;
+}
+
+.name {
+  flex: 1;
+}

@@ -7,6 +7,12 @@ export interface Entitlement extends APIEntitlement {
 
   /** Who gave it. */
   gifter_user_id?: string | null;
+
+  /** What it came with. Months of Nitro have one. */
+  parent_id?: string | null;
+
+  /** The Nitro that it's for. */
+  subscription_plan?: { id: string; name: string; interval: number; interval_count: number } | null;
 }
 
 /** A game in the user's library. Each version of a game is its own entry. */

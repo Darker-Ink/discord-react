@@ -1,0 +1,69 @@
+.credits {
+  margin-top: 16px;
+  border-radius: 5px;
+  background: var(--background-base-lower);
+}
+
+.credit {
+  display: flex;
+  padding: 16px;
+}
+
+.credit + .credit {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--white);
+}
+
+.basic {
+  background: linear-gradient(
+    90deg,
+    hsl(234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%),
+    hsl(201.649 calc(var(--saturation-factor, 1) * 100%) 38.039%)
+  );
+}
+
+.classic {
+  background: linear-gradient(
+    90deg,
+    hsl(234.909 calc(var(--saturation-factor, 1) * 68.465%) 52.745%),
+    hsl(234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%)
+  );
+}
+
+.nitro {
+  background: linear-gradient(
+    90deg,
+    var(--premium-tier-2-purple-for-gradients),
+    var(--premium-tier-2-pink-for-gradients)
+  );
+}
+
+.boost {
+  background: linear-gradient(0deg, var(--guild-boosting-pink), var(--guild-boosting-purple));
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 8px;
+}
+
+.note {
+  font-weight: var(--font-weight-normal);
+}
+
+.count {
+  align-self: center;
+  color: var(--interactive-text-default);
+}
