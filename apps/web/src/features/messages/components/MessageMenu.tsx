@@ -28,7 +28,7 @@ import { openNewThread } from '@/features/threads/lib/threadPanels';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
-import { copy, remove, reply, retry, togglePin } from '@/features/messages/lib/messageActions';
+import { copy, copyLink, remove, reply, retry, togglePin } from '@/features/messages/lib/messageActions';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
 import { renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
 import { speak } from '@/shared/lib/speak';
@@ -71,7 +71,7 @@ const renderItem = (
 const renderTargetItems = ({ selection, link }: MenuTarget) => (
   <MenuGroup>
     {selection && renderItem(t.COPY, CopyIcon, () => copy(selection))}
-    {link && renderItem(t.COPY_LINK, LinkIcon, () => copy(link))}
+    {link && renderItem(t.COPY_LINK, LinkIcon, () => void copyLink(link))}
   </MenuGroup>
 );
 

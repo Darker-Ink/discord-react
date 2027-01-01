@@ -1,3 +1,4 @@
+export * from './attachmentUrls';
 export * from './base64';
 export * from './channelTypes';
 export * from './chunk';

@@ -15,7 +15,7 @@ export const getMenuTarget = (target: Element): MenuTarget => {
 
   return {
     selection: isOnSelection ? (selection?.toString().trim() ?? '') : '',
-    link: target.closest<HTMLAnchorElement>('a[href]')?.href ?? null,
+    link: target.closest('[href]')?.getAttribute('href') ?? null,
     userId: target.closest<HTMLElement>('[data-user-id]')?.dataset.userId ?? null,
   };
 };

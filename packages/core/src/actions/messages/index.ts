@@ -2,6 +2,7 @@ import type { APIEmbed } from 'discord-api-types/v10';
 import type { ActionContext } from '@core/actions/context';
 import type { Uploader } from '@core/actions/uploads';
 import { MessageFlags, Routes } from '@core/constants';
+import { needsNewUrl } from '@core/lib';
 import type { Message, MessageReference } from '@core/types';
 import type { SendQueue } from './createSendQueue';
 import { createLoadingActions } from './loading';
@@ -84,8 +85,12 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
       return embeds;
     },
 
-    /** Addresses of attachments only work for a day. Gives one that works again. */
+    /** Addresses of attachments only work for a day. Gives one that works, or the same when nothing has to change. */
     refreshAttachmentUrl: async (url: string) => {
+      if (!needsNewUrl(url)) {
+        return url;
+      }
+
       const { refreshed_urls: urls } = await rest.post<{ refreshed_urls: { refreshed: string }[] }>(
         Routes.messages.refreshUrls,
         { body: { attachment_urls: [url] }, waitsForRateLimits: true },

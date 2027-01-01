@@ -15,6 +15,13 @@ const loadThread = async (threadId: string) => {
   }
 };
 
+const openLink = (url: string) => void window.open(url, '_blank', 'noopener,noreferrer');
+
+/** The file of a link that someone pasted. Its address has ended after a day. */
+const openAttachment = async (url: string) => {
+  openLink(await client.messages.refreshAttachmentUrl(url).catch(() => url));
+};
+
 /** Goes to the channels, messages and threads that are clicked in messages. */
 export const useNavigation = (channelId: string, jumpTo: (messageId: string) => void): MessageActions => {
   const [, navigate] = useLocation();
@@ -34,7 +41,7 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
 
   return useMemo(
     () => ({
-      openLink: (url) => window.open(url, '_blank', 'noopener,noreferrer'),
+      openLink,
       onJumpToMessage: (reference) => open(reference.channel_id, reference.message_id),
       onOpenGuild: (guildId) => navigate(getChannelPath(guildId)),
       onOpenPins: () => openHeaderPopout('pins'),
@@ -63,6 +70,8 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       onMarkdownInteraction: (interaction) => {
         if (interaction.type === 'channel') {
           open(interaction.channelId, interaction.messageId);
+        } else if (interaction.type === 'link' && !(interaction.event.currentTarget instanceof HTMLAnchorElement)) {
+          void openAttachment(interaction.href);
         }
       },
     }),

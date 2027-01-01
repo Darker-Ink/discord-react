@@ -1,7 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { Routes } from '@core/constants';
 import type { HistoryPosition } from '@core/events';
-import { compareSnowflakes } from '@core/lib';
+import { compareSnowflakes, hasExpiredMedia } from '@core/lib';
 import { EMPTY_HISTORY, showLoaded } from '@core/stores';
 import type { Message } from '@core/types';
 
@@ -56,6 +56,24 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
   // What's loading was asked for before the gap, so the store waits for a new request.
   dispatcher.subscribe('READY', () => requests.clear());
   dispatcher.subscribe('LOGOUT', () => requests.clear());
+
+  /** Without this, pictures and files of a channel that was loaded a day ago don't work. */
+  const dropExpired = (channelId: string) => {
+    const { messages, older, newer } = getHistory(channelId);
+
+    if ([...older, ...messages, ...newer].some(hasExpiredMedia)) {
+      requests.delete(channelId);
+      dispatcher.dispatch('MESSAGES_CLEAR', { channelId });
+    }
+  };
+
+  dispatcher.subscribe('CHANNEL_OPEN', ({ channelId }) => dropExpired(channelId));
+
+  dispatcher.subscribe('WINDOW_FOCUS_CHANGE', ({ isFocused }) => {
+    if (isFocused) {
+      stores.views.getState().openIds.forEach(dropExpired);
+    }
+  });
 
   const request = async (channelId: string, position: HistoryPosition, messageId?: string) => {
     const id = Symbol(channelId);

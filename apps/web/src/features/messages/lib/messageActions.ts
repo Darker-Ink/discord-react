@@ -99,3 +99,8 @@ export const toggleReaction = (message: Message, emoji: ReactionEmoji) => {
 };
 
 export const copy = (text: string) => void navigator.clipboard.writeText(text);
+
+/** Links to files get an address that works again. */
+export const copyLink = async (url: string) => {
+  copy(await client.messages.refreshAttachmentUrl(url).catch(() => url));
+};
