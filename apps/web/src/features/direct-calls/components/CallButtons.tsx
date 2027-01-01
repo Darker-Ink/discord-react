@@ -1,7 +1,7 @@
 import { ChannelType, isBlocked, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { HeaderBar, PhoneCallIcon, VideoIcon } from 'discord-mana';
-import type { MouseEvent } from 'react';
+import { useCallShortcut } from '@/features/direct-calls/hooks/useCallShortcut';
 import { useCallState } from '@/features/direct-calls/hooks/useCallState';
 import { joinCall, startCall } from '@/features/direct-calls/lib/startCall';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -16,10 +16,6 @@ export const CallButtons = ({ channel }: { channel: Channel }) => {
   const isUserBlocked = useClientStore('relationships', (state) => userId !== undefined && isBlocked(state, userId));
   const { isActive, isUnavailable, isJoined, mode } = useCallState(id);
 
-  if (isJoined || user?.bot) {
-    return null;
-  }
-
   const getProblem = () => {
     if (user && isProvisional(user)) {
       return t.CALL_UNAVAILABLE_PROVISIONAL_USER_2;
@@ -30,13 +26,24 @@ export const CallButtons = ({ channel }: { channel: Channel }) => {
 
   const problem = getProblem();
 
-  const press = ({ shiftKey }: MouseEvent, video: boolean) => {
+  const press = ({ shiftKey }: { shiftKey: boolean }, video: boolean) => {
     if (isActive) {
       joinCall(id, { video });
     } else {
       void startCall(channel, { video, isQuiet: shiftKey });
     }
   };
+
+  // With Shift nobody is called, like with the buttons.
+  useCallShortcut('start', (event) => {
+    if (problem === null && !isUnavailable && !isJoined && !user?.bot) {
+      press(event, false);
+    }
+  });
+
+  if (isJoined || user?.bot) {
+    return null;
+  }
 
   return (
     <>

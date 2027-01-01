@@ -1,11 +1,5 @@
 import { sounds } from '@discord/settings';
-import messageInViewSound from '@/features/notifications/assets/message-in-view.mp3';
-import messageSound from '@/features/notifications/assets/message.mp3';
-import ringSound from '@/features/notifications/assets/ring.mp3';
-
-const SOUNDS = { message: messageSound, messageInView: messageInViewSound, incomingRing: ringSound };
-
-export type NotificationSound = keyof typeof SOUNDS;
+import { SOUND_FILES, type NotificationSound } from './soundFiles';
 
 const VOLUME = 0.4;
 
@@ -15,8 +9,10 @@ const MESSAGE_INTERVAL = 1000;
 let lastMessageAt = -Infinity;
 let preview: HTMLAudioElement | undefined;
 
+const isOn = (name: NotificationSound) => !sounds.get('isMuted') && sounds.get(name);
+
 const play = (name: NotificationSound, volume = VOLUME) => {
-  const audio = new Audio(SOUNDS[name]);
+  const audio = new Audio(SOUND_FILES[name]);
 
   audio.volume = volume;
 
@@ -29,7 +25,7 @@ const play = (name: NotificationSound, volume = VOLUME) => {
 export const playMessageSound = () => {
   const now = performance.now();
 
-  if (!sounds.get('isMuted') && sounds.get('message') && now - lastMessageAt >= MESSAGE_INTERVAL) {
+  if (isOn('message') && now - lastMessageAt >= MESSAGE_INTERVAL) {
     lastMessageAt = now;
     play('message');
   }
@@ -37,9 +33,42 @@ export const playMessageSound = () => {
 
 /** For a message in the channel that the user is looking at. Only some want to hear those too. */
 export const playInViewSound = () => {
-  if (!sounds.get('isMuted') && sounds.get('message') && sounds.get('messageInView')) {
+  if (isOn('message') && isOn('messageInView')) {
     play('messageInView');
   }
+};
+
+/** Plays it once, unless the user turned it off. */
+export const playSound = (name: NotificationSound) => {
+  if (isOn(name)) {
+    play(name);
+  }
+};
+
+/** A sound that goes on and on while it's wanted, like the ring of a call. It follows the settings. */
+export const createSoundLoop = (name: NotificationSound) => {
+  let isWanted = false;
+  let audio: HTMLAudioElement | null = null;
+
+  const update = () => {
+    const shouldPlay = isWanted && isOn(name);
+
+    if (shouldPlay && !audio) {
+      audio = play(name, 1);
+      audio.loop = true;
+    } else if (!shouldPlay && audio) {
+      audio.pause();
+      audio = null;
+    }
+  };
+
+  sounds.subscribe(name, update);
+  sounds.subscribe('isMuted', update);
+
+  return (next: boolean) => {
+    isWanted = next;
+    update();
+  };
 };
 
 export const stopSoundPreview = () => {

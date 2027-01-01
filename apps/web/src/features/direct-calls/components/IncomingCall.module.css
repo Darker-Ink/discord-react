@@ -1,0 +1,90 @@
+.window {
+  position: fixed;
+  z-index: 1001;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: min-content;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--background-surface-high);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+}
+
+.caller {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  text-align: center;
+}
+
+.picture {
+  margin: var(--space-md) 0;
+}
+
+.titles {
+  max-width: 100%;
+}
+
+.title {
+  margin-bottom: 2px;
+  overflow-wrap: break-word;
+}
+
+.subtitle {
+  margin-bottom: var(--space-lg);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.previewButton {
+  align-self: stretch;
+  margin-top: var(--space-md);
+}
+
+.previewing {
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.previewing .caller {
+  position: absolute;
+  inset-block-start: var(--space-md);
+  inset-inline-start: 0;
+  z-index: 1;
+  flex-direction: row;
+  box-sizing: border-box;
+  padding-inline-start: var(--space-md);
+  text-align: start;
+}
+
+.previewing .picture {
+  margin: 0;
+  margin-inline-end: var(--space-md);
+}
+
+.previewing .titles {
+  min-width: 0;
+}
+
+.previewing .title,
+.previewing .subtitle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.previewing .buttons {
+  z-index: 1;
+}

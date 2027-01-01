@@ -44,7 +44,6 @@
   "E2EE_CLEAR_USER_VERIFICATION_CONFIRM_TITLE": "Clear verification for {username}’s devices",
   "E2EE_VERIFIED_DEVICES_DESCRIPTION_V2": "These are the devices that you have verified. Whenever you’re in a call with users on these devices, they will have the verified symbol next to their name. You can clear verification for one or all of a user’s devices at any time. [Learn more]({helpArticle})",
   "GAME_FRIEND_DM_SETTING_SUBTITLE": "Let friends from connected games send DMs and invite me to play games, even when the game we play isn’t open.",
-  "HARDWARE_ACCELERATION_DESCRIPTION": "Uses your GPU to make Discord run more smoothly. Turn this off if you’re experiencing visual glitches like frame drops in games or performance problems.",
   "IN_GAME_DMS_SETTING_NONE": "Don’t show any DMs",
   "KEYBIND_DESCRIPTION_PUSH_TO_MUTE": "Hold to temporarily disable your microphone while in voice activity mode.",
   "KEYBIND_DESCRIPTION_PUSH_TO_TALK": "Hold to temporarily enable your microphone while in Push-to-talk mode.",

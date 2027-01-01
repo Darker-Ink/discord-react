@@ -9,6 +9,7 @@ import {
   VerifyEmailScreen,
 } from '@/features/auth';
 import { RequiredActionHost } from '@/features/account';
+import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { ThemeEditor } from '@/features/themes';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -55,6 +56,7 @@ const LoggedInScreens = () => {
       )}
 
       {isReady && <RequiredActionHost />}
+      {isReady && <IncomingCalls />}
       <LoadingScreen />
     </>
   );

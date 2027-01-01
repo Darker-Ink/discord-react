@@ -19,6 +19,7 @@ export default defineMessages({
   JOIN_VIDEO_CALL: 'Join Video Call',
   JOIN_VOICE_CALL: 'Join Voice Call',
   LOCAL_MUTED: 'Muted by you',
+  MORE_CAMERA_OPTIONS: 'More Camera Options',
   ONGOING_CALL: 'Ongoing Call',
   REGION: 'Region',
   RING_TO_CALL: 'Ring to Call',

@@ -1,0 +1,61 @@
+.avatar {
+  position: relative;
+}
+
+.avatar::after {
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--interactive-text-active);
+  border-radius: 50%;
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+}
+
+:global(.app-focused) .incoming::after {
+  animation: incoming-ring 1.352s ease-out infinite;
+}
+
+.outgoing::after {
+  animation: outgoing-ring 2.5s ease-out infinite;
+}
+
+@keyframes incoming-ring {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/* Two waves and a pause, like the sound. */
+@keyframes outgoing-ring {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  11.5% {
+    opacity: 1;
+  }
+
+  39% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+
+  39.05% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  66.5%,
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}

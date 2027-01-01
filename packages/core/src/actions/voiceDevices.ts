@@ -2,6 +2,7 @@ import { SaveDelay, SECOND } from '@core/constants';
 import { getUserVolume, changeSavedVolume, getKindOfVolume, type UserVolume } from '@core/voice/volumes';
 import type { RtcKind, VoiceSettings } from '@core/types';
 import type { ShownVideo } from '@core/voice/connection/types';
+import { getCameraConstraints } from '@core/voice/media/cameraConstraints';
 import { getMicrophoneConstraints } from '@core/voice/media/createMicrophone';
 import type { VoiceSession } from '@core/voice/session';
 import type { ActionContext } from './context';
@@ -23,6 +24,11 @@ interface SavedVoice {
 }
 
 export interface MicrophoneTest {
+  stop: () => void;
+}
+
+export interface CameraPreview {
+  stream: MediaStream;
   stop: () => void;
 }
 
@@ -134,6 +140,18 @@ export const createVoiceDeviceActions = (
           track.stop();
         },
       };
+    },
+
+    /** Opens the chosen camera for the user alone, like before they answer a call. Throws when they don't allow it. */
+    previewCamera: async (): Promise<CameraPreview | null> => {
+      if (!session) {
+        return null;
+      }
+
+      const { browser } = session;
+      const track = await browser.openCamera(getCameraConstraints(stores.voiceSettings.getState().settings));
+
+      return { stream: browser.createStream(track), stop: () => track.stop() };
     },
 
     /** Call it in a click while `isSoundBlocked` is true. */

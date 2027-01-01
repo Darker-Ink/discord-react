@@ -1,3 +1,4 @@
+import { startCallSounds } from '@/features/call-sounds';
 import { startKeybinds } from '@/features/keybinds';
 import { client } from '@/shared/lib/client';
 import { startLabelingTray } from './labelTray';
@@ -12,5 +13,6 @@ export const startBackground = () => {
   startSavingBeforeClose();
   startAwayReports();
   startKeybinds();
+  startCallSounds();
   startLabelingTray();
 };

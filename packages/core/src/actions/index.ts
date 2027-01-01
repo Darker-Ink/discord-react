@@ -108,7 +108,7 @@ export type { StageOptions } from './stages';
 export type { ThreadSearch } from './threads';
 export { UploadError } from './uploads';
 export type { OutgoingVoiceEffect } from './voice';
-export type { MicrophoneTest } from './voiceDevices';
+export type { CameraPreview, MicrophoneTest } from './voiceDevices';
 
 export const createActions = (context: ActionContext) => {
   watchMutes(context);

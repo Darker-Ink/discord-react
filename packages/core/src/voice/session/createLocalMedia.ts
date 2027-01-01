@@ -1,6 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { isEqual } from '@core/lib';
 import type { VoiceBrowser } from '@core/voice/browser';
+import { getCameraConstraints } from '@core/voice/media/cameraConstraints';
 import { createCapture } from '@core/voice/media/createCapture';
 import { createMicrophone } from '@core/voice/media/createMicrophone';
 import { createSource } from '@core/voice/media/createSource';
@@ -22,14 +23,7 @@ export const createLocalMedia = ({ dispatcher, stores, permissions }: ActionCont
   });
 
   const camera = createCapture({
-    open: () => {
-      const { cameraDeviceId } = getSettings();
-
-      return browser.openCamera({
-        width: CAMERA_FORMAT.width,
-        ...(cameraDeviceId !== null && { deviceId: cameraDeviceId }),
-      });
-    },
+    open: () => browser.openCamera(getCameraConstraints(getSettings())),
 
     onTrack: (video) => {
       const { userId } = stores.ownVoice.getState();

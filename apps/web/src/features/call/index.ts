@@ -1,4 +1,5 @@
 export { CallFrame } from './components/CallFrame';
+export { CallActionButton } from './components/CallActionButton';
 export { CallGrid } from './components/CallGrid';
 export { CallScreen } from './components/CallScreen';
 export { CallView } from './components/CallView';
