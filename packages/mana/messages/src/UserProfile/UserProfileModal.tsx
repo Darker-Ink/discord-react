@@ -187,6 +187,7 @@ const ProfileColumn = ({
   showNote,
   showStatus,
   onSendMessage,
+  onClose,
   hasEntered,
   startsWithNote,
   fadeInProfileFrame,
@@ -198,6 +199,7 @@ const ProfileColumn = ({
   isCurrentUser: boolean;
   guildId: string | null;
   onSendMessage?: () => void;
+  onClose: () => void;
   hasEntered: boolean;
   startsWithNote: boolean;
   fadeInProfileFrame: boolean;
@@ -284,6 +286,7 @@ const ProfileColumn = ({
           isCurrentUser={isCurrentUser}
           guildId={guildId}
           onSendMessage={onSendMessage}
+          onClose={onClose}
           otherProfile={otherProfile}
         />
 
@@ -856,6 +859,7 @@ export const UserProfileModal = ({
                   startsWithNote={startsWithNote}
                   showStatus={showStatus}
                   onSendMessage={onSendMessage}
+                  onClose={onClose}
                   hasEntered={transitionState == null || transitionState === ModalTransitionState.ENTERED}
                   fadeInProfileFrame={fadeInProfileFrame}
                   otherProfile={otherProfile}

@@ -19,7 +19,7 @@ import {
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { useProfileAssets } from './resolvers';
 import { UserProfileThemeTypes, USER_PROFILE_SPECS } from './theme';
-import { RelationshipTypes, type type APIProfileUser } from './types';
+import { RelationshipTypes, type APIProfileUser } from './types';
 import { UserBanner } from './UserBanner';
 import { UserProfileCustomStatus } from './CustomStatusBubble';
 import {
