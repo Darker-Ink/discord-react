@@ -8,12 +8,18 @@ import styles from './DateOfBirthField.module.css';
 const LABELS = { year: t.AGE_GATE_DOB_YEAR, month: t.AGE_GATE_DOB_MONTH, day: t.AGE_GATE_DOB_DAY };
 
 interface DateOfBirthFieldProps {
+  label?: string;
   value: DateOfBirth;
   error?: string;
   onChange: (value: DateOfBirth) => void;
 }
 
-export const DateOfBirthField = ({ value, error, onChange }: DateOfBirthFieldProps) => {
+export const DateOfBirthField = ({
+  label = intl.string(t.AGE_GATE_DATE_OF_BIRTH),
+  value,
+  error,
+  onChange,
+}: DateOfBirthFieldProps) => {
   const { order, options } = useDateParts();
 
   // Moves on to the next part after every choice.
@@ -23,7 +29,7 @@ export const DateOfBirthField = ({ value, error, onChange }: DateOfBirthFieldPro
 
   return (
     <Field
-      label={intl.string(t.AGE_GATE_DATE_OF_BIRTH)}
+      label={label}
       role="group"
       errorMessage={isInvalid ? intl.string(t.AGE_GATE_INVALID_BIRTHDAY) : error}
       required

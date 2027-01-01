@@ -1,0 +1,16 @@
+.screen {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  min-width: 0;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.title {
+  max-width: 640px;
+}
+
+.description {
+  max-width: 440px;
+}

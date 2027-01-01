@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { isForum, type Channel } from '@discord/core';
+import { SpaceGateScreen, useSpaceGate } from '@/features/age-checks';
 import { ForumView } from '@/features/forums';
 import { useThreadPanel } from '@/features/threads';
 import { useChannelName, useFormattedChannelName } from '@/shared/hooks/useChannelName';
@@ -29,7 +30,14 @@ const Chat = ({ channel, messageId }: ChatProps) => {
     subsection: useFormattedChannelName(channel),
   });
 
-  const hasPanel = useThreadPanel(channel.id) !== undefined;
+  const gate = useSpaceGate(channel);
+  const hasPanel = useThreadPanel(channel.id) !== undefined && !gate;
+
+  const content = isForum(channel) ? (
+    <ForumView forum={channel} />
+  ) : (
+    <Conversation channel={channel} messageId={messageId} />
+  );
 
   return (
     <>
@@ -37,12 +45,12 @@ const Chat = ({ channel, messageId }: ChatProps) => {
         <ChannelHeader channel={channel} />
 
         <div className={styles.body}>
-          {isForum(channel) ? <ForumView forum={channel} /> : <Conversation channel={channel} messageId={messageId} />}
+          {gate ? <SpaceGateScreen channel={channel} gate={gate} /> : content}
           <SidePanel channel={channel} />
         </div>
       </main>
 
-      <ChannelThreads channel={channel} />
+      {!gate && <ChannelThreads channel={channel} />}
     </>
   );
 };

@@ -1,0 +1,6 @@
+{
+  "AGE_GATE_UNDERAGE_EXISTING_BODY_V2": "{underageMessage} You have **{days, plural, one {# day} other {# days}}** to verify your age before your account is deleted.",
+  "NO_THANKS": "No, thanks",
+  "TIGGER_PAWTECT_GUILD_CONFIRMATION_DESCRIPTION_VERIFIED_SERVER_V2": "This server contains sensitive content marked as age-restricted. We’ve determined that you’re in the **teen** age group. If we’ve made a mistake, you can reconfirm.",
+  "TIGGER_PAWTECT_GUILD_CONFIRMATION_DESCRIPTION_VERIFIED_V2": "This channel contains adult content marked as age-restricted. We’ve determined that you’re in the **teen** age group. If we’ve made a mistake, you can reconfirm."
+}

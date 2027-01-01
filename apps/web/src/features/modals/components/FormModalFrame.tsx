@@ -4,6 +4,7 @@ import {
   Modal,
   Stack,
   Text,
+  type ExpressiveModalProps,
   type GraphicProps,
   type ModalAction,
   type ModalProps,
@@ -19,6 +20,9 @@ export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notic
 
   /** An illustration above the title. It also centers the title. */
   graphic?: GraphicProps;
+
+  /** Behind the illustration. */
+  gradientColor?: ExpressiveModalProps['gradientColor'];
 
   submitText: string;
   submitVariant?: ModalAction['variant'];
@@ -47,6 +51,7 @@ export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notic
 export const FormModalFrame = ({
   form: { submit, isPending, error },
   graphic,
+  gradientColor,
   submitText,
   submitVariant = 'primary',
   canSubmit = true,
@@ -88,7 +93,7 @@ export const FormModalFrame = ({
   if (graphic) {
     return (
       <ModalForm canSubmit={canSubmit} onSubmit={submit}>
-        <ExpressiveModal {...props} graphic={graphic} actions={actions}>
+        <ExpressiveModal {...props} gradientColor={gradientColor} graphic={graphic} actions={actions}>
           <Stack gap={16}>
             {error && <InlineNotice type="critical" role="alert" message={error} />}
             {children}

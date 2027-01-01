@@ -7,7 +7,8 @@ const NSFW_NAME = /^nsfw(-|$)/;
 
 const TYPES_WITH_NAMES = new Set([ChannelType.GuildText, ChannelType.GuildAnnouncement, ChannelType.GuildForum]);
 
-const isNsfwGuild = (guild: Guild | undefined) => {
+/** Whether only adults can open the whole server. */
+export const isNsfwGuild = (guild: Guild | undefined) => {
   return guild?.nsfw_level === GuildNSFWLevel.Explicit || guild?.nsfw_level === GuildNSFWLevel.AgeRestricted;
 };
 

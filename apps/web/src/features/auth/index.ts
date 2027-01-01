@@ -1,6 +1,7 @@
 export { AuthorizeLocationScreen } from './components/AuthorizeLocationScreen';
 export { CaptchaHost } from './components/CaptchaHost';
 export { CredentialsFields } from './components/CredentialsFields';
+export { DateOfBirthField } from './components/DateOfBirthField';
 export { LoginScreen } from './components/LoginScreen';
 export { PhoneCodeStep } from './components/PhoneCodeStep';
 export { QrLogin } from './components/QrLogin';
@@ -9,5 +10,6 @@ export { ResetPasswordScreen } from './components/ResetPasswordScreen';
 export { VerifyEmailScreen } from './components/VerifyEmailScreen';
 export { useLogin, type Login } from './hooks/useLogin';
 export { usePasskeyLogin } from './hooks/usePasskeyLogin';
+export { EMPTY_DATE, formatDate } from './lib/dateOfBirth';
 export { RESTORABLE_TEXTS } from './lib/restorableIssues';
 export { startSession } from './lib/startSession';

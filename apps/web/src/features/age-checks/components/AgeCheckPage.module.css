@@ -1,0 +1,19 @@
+.modal {
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.page {
+  flex: 0 1 700px;
+  width: 700px;
+  max-width: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-16);
+}

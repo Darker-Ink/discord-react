@@ -1,4 +1,4 @@
-import { AgeStatus } from '@core/constants';
+import { AgeGatedFeature, AgeStatus } from '@core/constants';
 import type { AccountState } from '@core/stores/account';
 import type { User } from '@core/types';
 
@@ -23,3 +23,21 @@ export const isBlockedByAge = (account: AccountState, user: User | null, feature
 
 /** Whether a setting the user never changed is what teens get. `setting` is one of `TeenDefault`. */
 export const hasTeenDefault = ({ teenDefaults }: AccountState, setting: number) => (teenDefaults & setting) !== 0;
+
+/**
+ * What's in front of an age-restricted channel: a question whether the user wants to go on, an age check, or nothing
+ * they can do because they're too young. Null when they can see it. `hasAgreed` is for the server.
+ */
+export type SpaceGate = 'question' | 'ageCheck' | 'underage' | null;
+
+export const getSpaceGate = (account: AccountState, user: User | null, hasAgreed: boolean): SpaceGate => {
+  if (isBlockedByAge(account, user, AgeGatedFeature.NsfwSpaces)) {
+    return 'ageCheck';
+  }
+
+  if (user?.nsfw_allowed === false) {
+    return 'underage';
+  }
+
+  return hasAgreed ? null : 'question';
+};
