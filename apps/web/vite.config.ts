@@ -35,6 +35,10 @@ export default defineConfig(({ mode }) => ({
   ],
   define: { 'import.meta.env.COMMIT': JSON.stringify(commit) },
   resolve: { tsconfigPaths: true },
+
+  // Workers can load parts of themselves later, like the languages for code.
+  worker: { format: 'es', plugins: () => [] },
+
   css: { modules: { generateScopedName: createClassNames() } },
 
   build: {

@@ -261,9 +261,9 @@ export const isHighlightable = (code: string) => {
   return true;
 };
 
-/** A loaded grammar: turns code into HTML with Arborium's custom elements (`<a-k>`, `<a-s>`…). */
+/** A loaded grammar: turns code into HTML with Arborium's custom elements (`<a-k>`, `<a-s>`…), or null if it can't. */
 export interface CodeGrammar {
-  highlightToHtml: (code: string) => string | Promise<string>;
+  highlightToHtml: (code: string) => string | null | Promise<string | null>;
 }
 
 export interface CodeHighlighter {

@@ -7,12 +7,15 @@
   "type": "module",
   "sideEffects": [
     "**/*.css",
-    "./src/languages/*.ts"
+    "./src/languages/*.ts",
+    "./src/useHighlightWorker.ts",
+    "./src/highlight.worker.ts"
   ],
   "exports": {
     ".": "./src/index.ts",
     "./internal": "./src/internal.ts",
-    "./languages/*": "./src/languages/*.ts"
+    "./languages/*": "./src/languages/*.ts",
+    "./worker": "./src/useHighlightWorker.ts"
   },
   "dependencies": {
     "@arborium/ada": "2.18.2",
