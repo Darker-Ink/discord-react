@@ -3,4 +3,4 @@ export { intl } from './intl';
 export { DEFAULT_LOCALE, getDeviceLocale, LOCALES, resolveLocale } from './locales';
 export { t } from './messages';
 export { setLocale } from './setLocale';
-export { useIntlRevision, useLocale } from './useLocale';
+export { createTextHook, useIntlRevision, useLocale } from './useLocale';

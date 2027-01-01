@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import { useIntlRevision } from '@discord-react/intl';
 import { appearance, profiles } from '@discord-react/settings';
 import { AppRoot, DisplayNameStylesContext, EmojiProvider } from 'discord-mana';
+import { ManaLanguage, useManaLanguage } from '@/features/language';
 import { useClientTheme } from '@/features/themes';
 
 interface ProvidersProps {
@@ -16,25 +17,29 @@ export const Providers = ({ children }: ProvidersProps) => {
   const saturation = appearance.use('saturation');
   const reducedMotion = appearance.use('reducedMotion');
   const intlRevision = useIntlRevision();
+  const manaLanguage = useManaLanguage();
 
   const displayNameStyles = profiles.use('displayNameStyles');
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
 
   return (
     // Outside of AppRoot, which renders the modals.
-    <EmojiProvider>
-      <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
-        <AppRoot
-          key={intlRevision}
-          theme={theme}
-          clientTheme={clientTheme}
-          density={density}
-          saturation={saturation / 100}
-          reducedMotion={reducedMotion}
-        >
-          {children}
-        </AppRoot>
-      </DisplayNameStylesContext.Provider>
-    </EmojiProvider>
+    <ManaLanguage>
+      <EmojiProvider>
+        <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
+          <AppRoot
+            key={intlRevision}
+            theme={theme}
+            clientTheme={clientTheme}
+            density={density}
+            saturation={saturation / 100}
+            reducedMotion={reducedMotion}
+            manaContext={manaLanguage}
+          >
+            {children}
+          </AppRoot>
+        </DisplayNameStylesContext.Provider>
+      </EmojiProvider>
+    </ManaLanguage>
   );
 };
