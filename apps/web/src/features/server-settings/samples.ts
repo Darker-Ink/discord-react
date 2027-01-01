@@ -8,7 +8,7 @@ import {
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { createElement } from 'react';
 import { ViewedRolesBar } from './components/viewed-roles/ViewedRolesBar';
-import { closeLayer, openLayer } from '@/features/settings';
+import { closeLayer, hasLayer, openLayer } from '@/features/settings';
 import { openServerSettings } from './lib/openServerSettings';
 import type { ServerPageKey } from './lib/pageList';
 import type { OnboardingQuestion } from './lib/onboarding';
@@ -83,10 +83,16 @@ const openTransfer = (needsEmailCode: boolean) =>
     needsEmailCode,
   });
 
+const closeLayers = () => {
+  while (hasLayer()) {
+    closeLayer();
+  }
+};
+
 /** One that's still open goes first, so that it starts afresh. */
 const openPage = (page: ServerPageKey) => () => {
   stopViewing(guild.id);
-  closeLayer();
+  closeLayers();
   openServerSettings(guild.id, page);
 };
 
@@ -106,7 +112,7 @@ export const samples: ModalSamples = {
 
     // The settings aren't open then, so "Back" has to open them.
     'Viewing as a role': () => {
-      closeLayer();
+      closeLayers();
       serverSettingsStore.setState({ guildId: '' });
       changeViewedRoles(guild.id, ['302']);
       void openLayer(() => Promise.resolve(() => createElement(ViewedRolesBar, { guildId: guild.id })));
