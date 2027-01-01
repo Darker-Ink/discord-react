@@ -1,4 +1,5 @@
 import { intl, t } from '@discord/i18n';
+import clsx from 'clsx';
 import { ArrowSmallLeftIcon, Clickable, createExpressionPickerStore, Heading, SearchBar } from 'discord-mana';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useFavoriteGifs } from '@/features/gifs/hooks/useFavoriteGifs';
@@ -14,14 +15,19 @@ import { NoFavoriteGifs } from './NoFavoriteGifs';
 type View = 'categories' | 'favorites' | 'trending' | 'search';
 
 interface GifPickerProps {
+  className?: string;
+
   /** In pixels. */
   width: number;
+
+  /** Without them it also starts without the last search. */
+  hasFavorites?: boolean;
 
   onSelect: (gif: ShownGif, options: GifSelectOptions) => void;
 }
 
-export const GifPicker = ({ width, onSelect }: GifPickerProps) => {
-  const [store] = useState(() => createExpressionPickerStore(true));
+export const GifPicker = ({ className, width, hasFavorites = true, onSelect }: GifPickerProps) => {
+  const [store] = useState(() => createExpressionPickerStore(hasFavorites));
   const { searchQuery: query } = useSyncExternalStore(store.subscribeAll, store.getState);
   const [view, setView] = useState<View>(query === '' ? 'categories' : 'search');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -129,7 +135,7 @@ export const GifPicker = ({ width, onSelect }: GifPickerProps) => {
   const renderGifs = () => {
     switch (view) {
       case 'categories':
-        return <GifCategories width={width} onSelect={open} />;
+        return <GifCategories width={width} hasFavorites={hasFavorites} onSelect={open} />;
 
       case 'favorites': {
         const shown = filterFavorites(favorites, query);
@@ -170,7 +176,7 @@ export const GifPicker = ({ width, onSelect }: GifPickerProps) => {
   return (
     <div
       role="tabpanel"
-      className={styles.picker}
+      className={clsx(styles.picker, className)}
       onKeyDown={(event) => {
         // Everywhere else it closes the picker.
         if (event.key === 'Escape' && view !== 'categories') {

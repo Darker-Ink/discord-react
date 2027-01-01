@@ -2,7 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { ImagePlusIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import type { CropShapeName } from '@/shared/components/ImageCropper';
 import { readImage } from '@/shared/components/ImageUpload/readImage';
-import { cropImage, fileTooBig } from '@/features/account/lib/imageModals';
+import { chooseGif, cropImage, fileTooBig } from '@/features/account/lib/imageModals';
 import { GifTile } from './GifTile';
 import { ImageSourceTile } from './ImageSourceTile';
 import { RecentAvatars } from './RecentAvatars';
@@ -15,9 +15,6 @@ export interface SelectImageModalProps extends ModalRenderProps {
 
   /** Gets the image after it's cropped, and the name of the file it was. */
   onSelect: (dataUri: string, fileName: string) => unknown;
-
-  /** Opens a GIF picker. Without it there's only uploading. */
-  pickGif?: () => Promise<File | null>;
 
   title?: string;
   uploadText?: string;
@@ -36,7 +33,6 @@ export interface SelectImageModalProps extends ModalRenderProps {
 export const SelectImageModal = ({
   shape,
   onSelect,
-  pickGif,
   title = intl.string(t.SELECT_IMAGE_MODAL_TITLE),
   uploadText = intl.string(t.UPLOAD_IMAGE),
   hint,
@@ -64,14 +60,6 @@ export const SelectImageModal = ({
     }
   };
 
-  const chooseGif = async () => {
-    const gif = await pickGif?.();
-
-    if (gif) {
-      crop(gif);
-    }
-  };
-
   /** Without it Discord only shows the first image of a GIF. */
   const needsNitro = shape === 'avatar' || shape === 'banner';
 
@@ -90,11 +78,9 @@ export const SelectImageModal = ({
               />
             </li>
 
-            {pickGif && (
-              <li>
-                <GifTile needsNitro={needsNitro} onClick={() => void chooseGif()} />
-              </li>
-            )}
+            <li>
+              <GifTile needsNitro={needsNitro} onClick={() => void chooseGif.open({ onChoose: crop })} />
+            </li>
           </ul>
 
           {hint && (

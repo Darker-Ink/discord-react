@@ -31,11 +31,12 @@ interface GifCategoriesProps {
   /** Of the picker, in pixels. */
   width: number;
 
+  hasFavorites: boolean;
   onSelect: (source: GifSource) => void;
 }
 
 /** What the picker starts with. */
-export const GifCategories = ({ width, onSelect }: GifCategoriesProps) => {
+export const GifCategories = ({ width, hasFavorites, onSelect }: GifCategoriesProps) => {
   const { categories, trendingSrc } = useGifCategories();
   const favorites = useFavoriteGifs();
   const [favorite] = useState(() => favorites.at(Math.floor(Math.random() * favorites.length)));
@@ -51,12 +52,16 @@ export const GifCategories = ({ width, onSelect }: GifCategoriesProps) => {
   }
 
   const tiles: Category[] = [
-    {
-      source: { type: 'favorites' },
-      name: intl.string(t.CATEGORY_FAVORITE),
-      src: favorite?.src ?? NO_FAVORITES_GIF,
-      isVideo: favorite?.isVideo ?? false,
-    },
+    ...(hasFavorites
+      ? [
+          {
+            source: { type: 'favorites' as const },
+            name: intl.string(t.CATEGORY_FAVORITE),
+            src: favorite?.src ?? NO_FAVORITES_GIF,
+            isVideo: favorite?.isVideo ?? false,
+          },
+        ]
+      : []),
     ...(trendingSrc
       ? [
           {

@@ -1,0 +1,29 @@
+.content {
+  position: relative;
+  height: 100vh;
+  min-height: 0;
+}
+
+.picker {
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: 16px;
+  background-color: transparent;
+}
+
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
+}
+
+:global(.full-motion) .loading {
+  transition: opacity 0.2s ease;
+}
+
+.spinner {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  margin: 0 auto;
+}

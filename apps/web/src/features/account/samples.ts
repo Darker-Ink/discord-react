@@ -50,7 +50,7 @@ const recentAvatars = ['1', '2', '3'].map((id) => ({ id, storage_hash: id, descr
 const openSelectAvatar = (loadedAt: number) => {
   recentAvatarsStore.setState({ avatars: loadedAt ? recentAvatars : [], loadedAt, error: undefined, isLoading: false });
 
-  return accountModals.selectImage.open({ shape: 'avatar', onSelect: noop, pickGif: async () => null });
+  return accountModals.selectImage.open({ shape: 'avatar', onSelect: noop });
 };
 
 export const samples: ModalSamples = {
@@ -123,7 +123,6 @@ export const samples: ModalSamples = {
     'Select server icon': () =>
       accountModals.selectImage.open({
         shape: 'guildIcon',
-        pickGif: async () => null,
         maxSize: 50_000,
         hint: 'We recommend an image of at least 512x512.',
         onSelect: noop,

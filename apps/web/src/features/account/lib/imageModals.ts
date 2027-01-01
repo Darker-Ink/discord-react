@@ -7,6 +7,10 @@ export const selectImage = defineModal(() =>
   import('@/features/account/components/avatar/SelectImageModal').then((module) => module.SelectImageModal),
 );
 
+export const chooseGif = defineModal(() =>
+  import('@/features/account/components/avatar/ChooseGifModal').then((module) => module.ChooseGifModal),
+);
+
 export const cropImage = defineModal(() =>
   import('@/features/account/components/avatar/CropImageModal').then((module) => module.CropImageModal),
 );

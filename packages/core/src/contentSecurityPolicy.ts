@@ -48,6 +48,9 @@ const DIRECTIVES: Record<string, string[]> = {
     'https://discord-attachments-uploads-prd.storage.googleapis.com',
     ...SPOTIFY,
     ...DISCORD_MEDIA,
+
+    // One that's picked for an avatar is downloaded first.
+    ...GIFS,
     ...HCAPTCHA,
   ],
 
