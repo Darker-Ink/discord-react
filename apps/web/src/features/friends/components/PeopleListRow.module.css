@@ -27,6 +27,14 @@
   background-color: var(--background-mod-subtle);
 }
 
+.inModal {
+  margin-inline: 0;
+}
+
+.divider.inModal:first-child {
+  background-color: transparent;
+}
+
 .active,
 .active:hover {
   background-color: var(--background-mod-normal);

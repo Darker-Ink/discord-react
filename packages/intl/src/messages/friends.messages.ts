@@ -6,6 +6,9 @@ export default defineMessages({
   A11Y_ANNOUNCEMENT_FRIENDS_TAB_ADDED: '{tabName} tab added',
   A11Y_ANNOUNCEMENT_FRIEND_ACCEPT_REQUEST: 'friend request accepted',
   A11Y_ANNOUNCEMENT_FRIEND_CANCEL_REQUEST: 'friend request dismissed',
+  A11Y_ANNOUNCEMENT_GAME_FRIEND_ACCEPT_REQUEST: 'game friend request accepted',
+  A11Y_ANNOUNCEMENT_GAME_FRIEND_CANCEL_REQUEST: 'game friend request dismissed',
+  A11Y_ANNOUNCEMENT_GAME_FRIEND_REMOVED: 'game friend removed',
   A11Y_ANNOUNCEMENT_GENERIC_FAIL: 'update failed',
   ACTIVITY_FEED_NONE_PLAYING_BODY:
     'When a friend starts an activity—like playing a game or hanging out on voice—we’ll show it here!',
@@ -39,8 +42,12 @@ export default defineMessages({
   FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_PENDING_OUTGOING: 'View pending friend request to {name}',
   FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_SUGGESTION: 'View friend suggestion for {name}',
   FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_INCOMING_REQUEST: '{action} friend request from {name}',
+  FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_INCOMING_REQUEST_WITH_APPLICATION:
+    '{action} friend request from {name} in {application}',
   FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_MORE_OPTIONS: '{action} options for {name}',
   FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_OUTGOING_REQUEST: '{action} friend request to {name}',
+  FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_OUTGOING_REQUEST_WITH_APPLICATION:
+    '{action} friend request to {name} in {application}',
   FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_SEND_MESSAGE: '{action} {name}',
   FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_SUGGESTION_FOR_NAME: '{action} friend suggestion for {name}',
   FRIENDS_SEARCH_RESULTS_COUNT: '{count, plural, =0 {No results found} one {# result found} other {# results found}}',
@@ -67,6 +74,8 @@ export default defineMessages({
   FRIEND_REQUEST_REQUIRES_EMAIL_VALIDATION_BUTTON: 'Enter the verification zone.',
   FRIEND_REQUEST_REQUIRES_EMAIL_VALIDATION_HEADER: 'HOLD UP JUST A SEC.',
   GAME_FEED_CURRENT_HEADER_TITLE: 'Active Now',
+  GAME_FRIEND: 'Game Friend',
+  GAME_FRIEND_REQUEST_FAILED_HEADER: 'Game Friend request failed',
   IGNORED: 'Ignored',
   INTERNAL_SERVER_ERROR: 'An internal server error has occurred, please try again.',
   LIMITED_ACCESS_INFO_MODAL_HEADING: 'Your account has limited access',
@@ -79,5 +88,6 @@ export default defineMessages({
   REDESIGN_CLEAR_INCOMING_REQUESTS_BODY:
     "This will clear {incomingRequestCount, plural, one {# incoming friend request} other {# incoming friend requests}}. The {incomingRequestCount, plural, one {user} other {# users}} who sent them won't be informed.",
   REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE: 'Are you sure?',
+  REMOVE_GAME_FRIEND: 'Remove Game Friend',
   VIEW_FRIEND_REQUEST_NOTE: 'View Request',
 });

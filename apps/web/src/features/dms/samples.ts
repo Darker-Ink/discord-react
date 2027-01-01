@@ -71,13 +71,5 @@ export const samples: ModalSamples = {
     'Leave group': () => dmModals.leaveGroup.open({ group }),
     'Clean up groups': () => dmModals.cleanUpGroups.open({ groups: inactiveGroups }),
     'Clean up groups, nothing to do': () => dmModals.cleanUpGroups.open({ groups: [] }),
-
-    'Other requests': () =>
-      dmModals.otherRequests.open({
-        requests: [
-          { user: locke, isIgnored: false },
-          { user: cap, isIgnored: true },
-        ],
-      }),
   },
 };

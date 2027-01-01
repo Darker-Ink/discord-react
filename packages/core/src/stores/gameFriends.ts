@@ -77,7 +77,7 @@ const calculate = (stores: UsedStores, previous: GameFriendsState): GameFriendsS
     friends,
     online: friends.filter(({ id }) => (presences[id]?.status ?? 'offline') !== 'offline'),
     incoming: getList('incoming').sort(compareRequests),
-    outgoing: getList('outgoing').sort(compareRequests),
+    outgoing: getList('outgoing'),
     spam: getList('spam').sort(compareRequests),
     ignoredRequests: getList('ignoredRequests').sort(compareRequests),
   });

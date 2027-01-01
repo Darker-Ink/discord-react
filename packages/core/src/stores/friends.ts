@@ -7,7 +7,7 @@ import type { PresencesState } from './presences';
 import type { RelationshipsState } from './relationships';
 import type { UsersState } from './users';
 
-/** User ids for the lists of the friends page. People are sorted by name, requests by time with the newest first. */
+/** User ids for the lists of the friends page. People are sorted by name, requests from others by time with the newest first. */
 export interface FriendsState {
   friends: string[];
 
@@ -118,7 +118,7 @@ const calculate = ({ relationships, users, presences }: UsedStores, previous: Fr
     friends,
     online: friends.filter((id) => (shown[id]?.status ?? 'offline') !== 'offline'),
     incoming: getRequests('incoming'),
-    outgoing: getRequests('outgoing'),
+    outgoing: getIds('outgoing'),
     spam: getRequests('spam'),
     ignoredRequests: getRequests('ignoredRequests'),
     blocked: getIds('blocked'),

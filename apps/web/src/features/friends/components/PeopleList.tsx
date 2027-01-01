@@ -10,10 +10,10 @@ import {
   type ListScrollerHandle,
 } from 'discord-mana';
 import { useRef, useState } from 'react';
-import { openOtherRequests } from '@/features/dms';
+import { useHasPeople } from '@/features/friends/hooks/useHasPeople';
 import { usePeople, type PeopleTab } from '@/features/friends/hooks/usePeople';
+import { friendModals } from '@/features/friends/modals';
 import { getSections } from '@/features/friends/lib/sections';
-import { useClientStore } from '@/shared/hooks/useClientStore';
 import { NoPeople } from './NoPeople';
 import { FriendRow } from './FriendRow';
 import styles from './PeopleList.module.css';
@@ -36,9 +36,7 @@ export const PeopleList = ({ tab }: { tab: PeopleTab }) => {
   const sections = getSections(tab, people);
   const Row = ROWS[tab];
 
-  const hasOtherRequests = useClientStore('friends', ({ spam, ignoredRequests }) => {
-    return spam.length > 0 || ignoredRequests.length > 0;
-  });
+  const hasOtherRequests = useHasPeople(['spam', 'ignoredRequests']);
 
   const scrollTo = (method: 'scrollToTop' | 'scrollToBottom') => {
     return new Promise<void>((resolve) => {
@@ -94,7 +92,7 @@ export const PeopleList = ({ tab }: { tab: PeopleTab }) => {
                 renderRow={({ section, row }) => {
                   const person = sections[section]?.people[row];
 
-                  return person && <Row key={person.user.id} {...person} />;
+                  return person && <Row key={person.id} person={person} />;
                 }}
               />
             )}
@@ -108,7 +106,7 @@ export const PeopleList = ({ tab }: { tab: PeopleTab }) => {
             variant="secondary"
             textVariant="body-xs/medium"
             text={intl.string(t.FRIEND_REQUESTS_VIEW_OTHER_REQUESTS)}
-            onClick={() => void openOtherRequests()}
+            onClick={() => void friendModals.otherRequests.open()}
           />
         </div>
       )}

@@ -8,27 +8,15 @@ import { createLoader } from './createLoader';
 /** Games, shows and music from the last weeks that people have on their profile. */
 export const createRecentActivityActions = (
   context: ActionContext,
-  applications: Pick<ReturnType<typeof createApplicationActions>, 'getMany'>,
+  applications: Pick<ReturnType<typeof createApplicationActions>, 'ensure'>,
 ) => {
   const { rest, dispatcher, stores } = context;
 
   /** For their icons. Without this, the entries only have a name. */
-  const loadApplications = async (entries: RecentActivityEntry[]) => {
-    const known = stores.widgetConfigs.getState().applications;
-
-    const unknown = new Set(
-      entries.flatMap(({ extra }) => {
-        return 'application_id' in extra && extra.application_id && !known[extra.application_id]
-          ? extra.application_id
-          : [];
-      }),
+  const loadApplications = (entries: RecentActivityEntry[]) => {
+    return applications.ensure(
+      entries.flatMap(({ extra }) => ('application_id' in extra && extra.application_id ? extra.application_id : [])),
     );
-
-    if (unknown.size > 0) {
-      const added = await applications.getMany([...unknown]).catch(() => []);
-
-      dispatcher.dispatch('WIDGET_APPLICATIONS_LOADED', { applications: added });
-    }
   };
 
   return {

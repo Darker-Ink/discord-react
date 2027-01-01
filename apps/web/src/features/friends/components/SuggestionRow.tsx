@@ -13,7 +13,8 @@ import { PeopleListRow } from './PeopleListRow';
 import styles from './SuggestionRow.module.css';
 
 /** Someone the user may know from their contacts or connected accounts. */
-export const SuggestionRow = ({ user }: Person) => {
+export const SuggestionRow = ({ person }: { person: Person }) => {
+  const { user } = person;
   const { status } = getPresenceStatus(usePresence(user.id));
   const name = getDisplayName(user);
   const reason = useClientStore('friendSuggestions', ({ suggestions }) => suggestions[user.id]?.reasons[0]?.name);
@@ -30,7 +31,7 @@ export const SuggestionRow = ({ user }: Person) => {
 
   return (
     <PeopleListRow
-      user={user}
+      person={person}
       label={intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_SUGGESTION, { name })}
       onClick={() => openFullProfile(user)}
     >

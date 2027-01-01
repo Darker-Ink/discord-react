@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { ChatIcon, getPresenceStatus, MoreVerticalIcon } from 'discord-mana';
 import { openConversation } from '@/features/dms';
-import type { Person } from '@/features/friends/lib/people';
+import { isProvisional, type Person } from '@/features/friends/lib/people';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { getDisplayName } from '@/shared/lib/names';
@@ -13,7 +13,8 @@ import { PeopleListRow } from './PeopleListRow';
 import { PersonStatus } from './PersonStatus';
 
 /** A friend, with what they're doing. */
-export const FriendRow = ({ user, relationship }: Person) => {
+export const FriendRow = ({ person }: { person: Person }) => {
+  const { user, relationship, game } = person;
   const presence = usePresence(user.id);
   const { status, isMobileOnline } = getPresenceStatus(presence);
   const name = relationship?.nickname ?? getDisplayName(user);
@@ -23,20 +24,26 @@ export const FriendRow = ({ user, relationship }: Person) => {
   const openDM = () => void openConversation(user.id);
 
   const { openContextMenu: openMenu, contextMenu: menu } = useContextMenu((props) => (
-    <FriendMenu {...props} user={user} />
+    <FriendMenu {...props} person={person} />
   ));
 
   return (
     <>
       <PeopleListRow
-        user={user}
+        person={person}
         label={intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_OPEN_DM, { name })}
         isActive={menu !== null}
         onClick={openDM}
       >
         {(isHighlighted) => (
           <>
-            <PersonInfo user={user} status={status} isMobile={isMobileOnline} isHighlighted={isHighlighted}>
+            <PersonInfo
+              user={user}
+              status={status}
+              isMobile={isMobileOnline}
+              isHighlighted={isHighlighted}
+              hasUsername={!game && !isProvisional(user)}
+            >
               {relationship?.user_ignored ? (
                 <div className={styles.ignored}>{intl.string(t.IGNORED)}</div>
               ) : (

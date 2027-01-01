@@ -1,24 +1,29 @@
-import type { User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuItem } from 'discord-mana';
+import { removeGameFriend } from '@/features/friends/lib/gameFriends';
+import { isProvisional, type Person } from '@/features/friends/lib/people';
 import { userModals } from '@/features/users';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 
 interface FriendMenuProps {
-  user: User;
+  person: Person;
   onClose: () => void;
 }
 
-export const FriendMenu = ({ user, onClose }: FriendMenuProps) => (
+export const FriendMenu = ({ person: { user, game }, onClose }: FriendMenuProps) => (
   <Menu navId="friend-row" aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)} onClose={onClose} onSelect={undefined}>
-    <MenuItem id="start-video-call" label={intl.string(t.START_VIDEO_CALL)} action={notBuiltYet} />
-    <MenuItem id="start-voice-call" label={intl.string(t.START_VOICE_CALL)} action={notBuiltYet} />
+    {!isProvisional(user) && (
+      <>
+        <MenuItem id="start-video-call" label={intl.string(t.START_VIDEO_CALL)} action={notBuiltYet} />
+        <MenuItem id="start-voice-call" label={intl.string(t.START_VOICE_CALL)} action={notBuiltYet} />
+      </>
+    )}
 
     <MenuItem
       id="remove-friend"
-      label={intl.string(t.REMOVE_FRIEND)}
+      label={intl.string(game ? t.REMOVE_GAME_FRIEND : t.REMOVE_FRIEND)}
       color="danger"
-      action={() => void userModals.removeFriend.open({ user })}
+      action={() => void (game ? removeGameFriend.open({ user, game }) : userModals.removeFriend.open({ user }))}
     />
   </Menu>
 );

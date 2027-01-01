@@ -70,13 +70,9 @@ const toAuthorizeQuery = (request: AuthorizeRequest) => ({
   code_challenge_method: request.codeChallengeMethod,
 });
 
-export const createApplicationActions = ({ rest, dispatcher }: ActionContext) => ({
-  get: (applicationId: string, { withGuild = false } = {}) => {
-    return rest.get<APIApplication>(Routes.applications.public(applicationId), { query: { with_guild: withGuild } });
-  },
-
+export const createApplicationActions = ({ rest, dispatcher, stores }: ActionContext) => {
   /** Leaves out the ones that don't exist. */
-  getMany: async (applicationIds: string[]) => {
+  const getMany = async (applicationIds: string[]) => {
     const pages = chunk(applicationIds, MAX_APPLICATIONS).map((page) => {
       return rest.get<APIApplication[]>(Routes.applications.allPublic, { query: { application_ids: page } });
     });
@@ -90,38 +86,62 @@ export const createApplicationActions = ({ rest, dispatcher }: ActionContext) =>
     }
 
     return applications;
-  },
+  };
 
-  /** The apps the user gave access. */
-  getAuthorizations: () => rest.get<AppAuthorization[]>(Routes.oauth2.tokens),
+  /** What's loading or was asked for before, so that an app that fails isn't asked for again and again. */
+  const requestedIds = new Set<string>();
 
-  /** Takes the access away. */
-  deauthorize: (authorizationId: string) => rest.delete(Routes.oauth2.token(authorizationId)),
+  dispatcher.subscribe('READY', () => requestedIds.clear());
 
-  getAuthorizeInfo: (request: AuthorizeRequest) => {
-    return rest.get<AuthorizeInfo>(Routes.oauth2.authorize, {
-      query: { ...toAuthorizeQuery(request), integration_type: request.integrationType },
-    });
-  },
+  return {
+    get: (applicationId: string, { withGuild = false } = {}) => {
+      return rest.get<APIApplication>(Routes.applications.public(applicationId), { query: { with_guild: withGuild } });
+    },
 
-  /** Resolves with the address to go to next. */
-  authorize: async (request: AuthorizeRequest, { isAllowed, guildId, channelId, permissions }: AuthorizeAnswer) => {
-    const { location } = await rest.post<{ location: string }>(Routes.oauth2.authorize, {
-      query: toAuthorizeQuery(request),
-      body: {
-        authorize: isAllowed,
-        guild_id: guildId,
-        ...(channelId && { [guildId ? 'webhook_channel_id' : 'channel_id']: channelId }),
-        permissions,
-        integration_type: request.integrationType,
-      },
-    });
+    getMany,
 
-    return location;
-  },
+    /** Puts the names and icons of apps in `widgetConfigs.applications`, unless they're there already. */
+    ensure: async (applicationIds: string[]) => {
+      const known = stores.widgetConfigs.getState().applications;
+      const unknown = [...new Set(applicationIds)].filter((id) => !known[id] && !requestedIds.has(id));
 
-  /** Where an app can make a webhook. */
-  getWebhookChannels: (guildId: string) => {
-    return rest.get<{ id: string; name: string }[]>(Routes.oauth2.webhookChannels, { query: { guild_id: guildId } });
-  },
-});
+      if (unknown.length > 0) {
+        unknown.forEach((id) => requestedIds.add(id));
+        dispatcher.dispatch('WIDGET_APPLICATIONS_LOADED', { applications: await getMany(unknown).catch(() => []) });
+      }
+    },
+
+    /** The apps the user gave access. */
+    getAuthorizations: () => rest.get<AppAuthorization[]>(Routes.oauth2.tokens),
+
+    /** Takes the access away. */
+    deauthorize: (authorizationId: string) => rest.delete(Routes.oauth2.token(authorizationId)),
+
+    getAuthorizeInfo: (request: AuthorizeRequest) => {
+      return rest.get<AuthorizeInfo>(Routes.oauth2.authorize, {
+        query: { ...toAuthorizeQuery(request), integration_type: request.integrationType },
+      });
+    },
+
+    /** Resolves with the address to go to next. */
+    authorize: async (request: AuthorizeRequest, { isAllowed, guildId, channelId, permissions }: AuthorizeAnswer) => {
+      const { location } = await rest.post<{ location: string }>(Routes.oauth2.authorize, {
+        query: toAuthorizeQuery(request),
+        body: {
+          authorize: isAllowed,
+          guild_id: guildId,
+          ...(channelId && { [guildId ? 'webhook_channel_id' : 'channel_id']: channelId }),
+          permissions,
+          integration_type: request.integrationType,
+        },
+      });
+
+      return location;
+    },
+
+    /** Where an app can make a webhook. */
+    getWebhookChannels: (guildId: string) => {
+      return rest.get<{ id: string; name: string }[]>(Routes.oauth2.webhookChannels, { query: { guild_id: guildId } });
+    },
+  };
+};

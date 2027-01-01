@@ -1,5 +1,8 @@
 {
   "A11Y_ANNOUNCEMENT_FRIEND_ACCEPT_REQUEST": "Friend request accepted",
+  "A11Y_ANNOUNCEMENT_GAME_FRIEND_ACCEPT_REQUEST": "Game Friend request accepted",
+  "A11Y_ANNOUNCEMENT_GAME_FRIEND_CANCEL_REQUEST": "Game Friend request dismissed",
+  "A11Y_ANNOUNCEMENT_GAME_FRIEND_REMOVED": "Game Friend removed",
   "ACTIVITY_FEED_NONE_PLAYING_BODY": "When a friend starts an activity – like playing a game or hanging out on voice – we'll show it here!",
   "ADD_FRIEND_ERROR_INVALID_DISCORD_TAG": "**{discordTag}** is not accepting friend requests. They'll have to add you to become friends.",
   "ADD_FRIEND_ERROR_TOO_MANY_PENDING_OUTGOING": "You’ve maxed out your pending outgoing friend requests.",

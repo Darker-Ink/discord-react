@@ -1,6 +1,7 @@
 import { notifications } from '@discord/settings';
 import { useEffect } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useFriendRequestCount } from '@/shared/hooks/useFriendRequestCount';
 import { setTitleBadge } from '@/shared/lib/pageTitle';
 import { showDesktopBadge } from './desktopBadge';
 import { drawFaviconBadge } from './faviconBadge';
@@ -9,7 +10,7 @@ import { drawFaviconBadge } from './faviconBadge';
 const useBadgeCount = () => {
   const showsUnread = notifications.use('unreadBadge');
   const messages = useClientStore('privateChannels', ({ mentionCount }) => mentionCount);
-  const requests = useClientStore('friends', ({ incoming }) => incoming.length);
+  const requests = useFriendRequestCount();
 
   const isUnread = useClientStore('guildUnreads', ({ unreads }) =>
     Object.values(unreads).some((guild) => guild.isUnread),

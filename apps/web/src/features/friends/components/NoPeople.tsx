@@ -1,9 +1,9 @@
 import { intl, t } from '@discord/i18n';
 import { Button, Text } from 'discord-mana';
-import { openOtherRequests } from '@/features/dms';
+import { useHasPeople } from '@/features/friends/hooks/useHasPeople';
 import type { PeopleTab } from '@/features/friends/hooks/usePeople';
 import { setFriendsTab } from '@/features/friends/lib/friendsTab';
-import { useClientStore } from '@/shared/hooks/useClientStore';
+import { friendModals } from '@/features/friends/modals';
 import styles from './NoPeople.module.css';
 
 const MESSAGES = {
@@ -16,9 +16,7 @@ const MESSAGES = {
 
 /** What's in a tab without anyone, or when the search finds nobody. */
 export const NoPeople = ({ reason }: { reason: PeopleTab | 'search' }) => {
-  const hasOtherRequests = useClientStore('friends', ({ spam, ignoredRequests }) => {
-    return spam.length > 0 || ignoredRequests.length > 0;
-  });
+  const hasOtherRequests = useHasPeople(['spam', 'ignoredRequests']);
 
   return (
     <div className={styles.container}>
@@ -34,7 +32,7 @@ export const NoPeople = ({ reason }: { reason: PeopleTab | 'search' }) => {
             variant="secondary"
             size="sm"
             text={intl.string(t.FRIEND_REQUESTS_VIEW_SPAM_REQUESTS)}
-            onClick={() => void openOtherRequests()}
+            onClick={() => void friendModals.otherRequests.open()}
           />
         )}
       </div>

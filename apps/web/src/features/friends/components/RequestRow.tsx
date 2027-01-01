@@ -1,46 +1,40 @@
 import { intl, t } from '@discord/i18n';
-import { CheckmarkLargeIcon, getPresenceStatus, StatusTypes, Text, XSmallIcon } from 'discord-mana';
-import { useState } from 'react';
-import { isIncoming, type Person } from '@/features/friends/lib/people';
-import { acceptRequest, removeRequest } from '@/features/friends/lib/requests';
+import { getPresenceStatus, StatusTypes } from 'discord-mana';
+import type { ReactNode } from 'react';
+import { getApplicationId, isIncoming, type Person } from '@/features/friends/lib/people';
 import { openFullProfile } from '@/features/user-profile';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { usePresence } from '@/shared/hooks/usePresence';
-import { getDisplayName, getUserTag } from '@/shared/lib/names';
-import { PersonAction } from './PersonAction';
+import { getDisplayName } from '@/shared/lib/names';
 import { PersonInfo } from './PersonInfo';
-import { PeopleListRow } from './PeopleListRow';
-import { RequestNote } from './RequestNote';
-import styles from './RequestRow.module.css';
+import { PeopleListRow, type PeopleListRowProps } from './PeopleListRow';
+import { FriendRequestActions } from './FriendRequestActions';
+import { RequestDetails } from './RequestDetails';
+
+interface RequestRowProps extends Pick<PeopleListRowProps, 'isInModal'> {
+  person: Person;
+
+  /** In place of who it's from and what they wrote. */
+  details?: ReactNode;
+}
 
 /** A friend request, from someone else or from the user. */
-export const RequestRow = (person: Person) => {
+export const RequestRow = ({ person, details, isInModal }: RequestRowProps) => {
   const { user, relationship } = person;
-  const [isAccepting, setIsAccepting] = useState(false);
+  const applicationId = getApplicationId(person);
   const { status } = getPresenceStatus(usePresence(user.id));
+  const application = useClientStore('widgetConfigs', ({ applications }) => applications[applicationId ?? '']);
   const name = relationship?.nickname ?? getDisplayName(user);
-  const note = relationship?.note;
-  const isReceived = isIncoming(person);
 
-  const accept = intl.string(t.FRIEND_REQUEST_ACCEPT);
-  const ignore = intl.string(t.FRIEND_REQUEST_IGNORE);
-  const cancel = intl.string(t.FRIEND_REQUEST_CANCEL);
-
-  const acceptPerson = async () => {
-    setIsAccepting(true);
-    await acceptRequest(user);
-    setIsAccepting(false);
-  };
-
-  const rowLabel = isReceived
-    ? intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_PENDING, { name })
-    : intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_PENDING_OUTGOING, { name });
-
-  const getReceivedLabel = (action: string) => {
-    return intl.formatToPlainString(t.FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_INCOMING_REQUEST, { action, name });
-  };
+  const label = intl.formatToPlainString(
+    isIncoming(person)
+      ? t.FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_PENDING
+      : t.FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_PENDING_OUTGOING,
+    { name },
+  );
 
   return (
-    <PeopleListRow user={user} label={rowLabel} onClick={() => openFullProfile(user)}>
+    <PeopleListRow person={person} label={label} isInModal={isInModal} onClick={() => openFullProfile(user)}>
       {(isHighlighted) => (
         <>
           <PersonInfo
@@ -50,51 +44,15 @@ export const RequestRow = (person: Person) => {
             isHighlighted={isHighlighted}
             hasUsername={false}
           >
-            {note ? (
-              <RequestNote note={note} isHidden={isReceived} />
-            ) : (
-              <Text variant="body-sm/medium" color="text-subtle">
-                {getUserTag(user)}
-              </Text>
-            )}
+            {details ?? <RequestDetails person={person} application={application} />}
           </PersonInfo>
 
-          <div className={styles.actions}>
-            {isReceived ? (
-              <>
-                <PersonAction
-                  icon={CheckmarkLargeIcon}
-                  variant="accept"
-                  tooltip={accept}
-                  label={getReceivedLabel(accept)}
-                  isHighlighted={isHighlighted}
-                  isLoading={isAccepting}
-                  onClick={() => void acceptPerson()}
-                />
-
-                <PersonAction
-                  icon={XSmallIcon}
-                  variant="deny"
-                  tooltip={ignore}
-                  label={getReceivedLabel(ignore)}
-                  isHighlighted={isHighlighted}
-                  onClick={() => void removeRequest(user.id)}
-                />
-              </>
-            ) : (
-              <PersonAction
-                icon={XSmallIcon}
-                variant="deny"
-                tooltip={cancel}
-                label={intl.formatToPlainString(t.FRIENDS_ROW_ACTION_BUTTON_ACCESSIBILITY_LABEL_OUTGOING_REQUEST, {
-                  action: cancel,
-                  name,
-                })}
-                isHighlighted={isHighlighted}
-                onClick={() => void removeRequest(user.id)}
-              />
-            )}
-          </div>
+          <FriendRequestActions
+            person={person}
+            name={name}
+            applicationName={application?.name}
+            isHighlighted={isHighlighted}
+          />
         </>
       )}
     </PeopleListRow>

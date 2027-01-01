@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import type { FriendsTab } from '@/features/friends/lib/friendsTab';
 import type { PillTab } from '@/shared/components/PillTabs';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useFriendRequestCount } from '@/shared/hooks/useFriendRequestCount';
+import { useHasPeople } from './useHasPeople';
 
 type TabItem = PillTab<FriendsTab>;
 
@@ -30,14 +32,11 @@ const useTabAnnouncements = (tabs: TabItem[]) => {
 
 /** The tabs that have someone in them, and the one to add a friend. */
 export const useFriendsTabs = (): TabItem[] => {
-  const hasOnline = useClientStore('friends', ({ online }) => online.length > 0);
-  const hasFriends = useClientStore('friends', ({ friends }) => friends.length > 0);
-  const incomingCount = useClientStore('friends', ({ incoming }) => incoming.length);
+  const hasOnline = useHasPeople(['online']);
+  const hasFriends = useHasPeople(['friends']);
+  const hasRequests = useHasPeople(['incoming', 'outgoing', 'spam', 'ignoredRequests']);
+  const incomingCount = useFriendRequestCount();
   const suggestionCount = useClientStore('friendSuggestions', ({ count }) => count);
-
-  const hasRequests = useClientStore('friends', ({ incoming, outgoing, spam, ignoredRequests }) => {
-    return [incoming, outgoing, spam, ignoredRequests].some(({ length }) => length > 0);
-  });
 
   const tabs: TabItem[] = [
     ...(hasOnline ? [{ id: 'online' as const, label: intl.string(t.FRIENDS_SECTION_ONLINE) }] : []),

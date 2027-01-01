@@ -19,8 +19,4 @@ export const dmModals = {
   cleanUpGroups: defineModal(() =>
     import('./components/CleanUpGroupsModal').then((module) => module.CleanUpGroupsModal),
   ),
-
-  otherRequests: defineModal(() =>
-    import('./components/OtherRequestsModal').then((module) => module.OtherRequestsModal),
-  ),
 };

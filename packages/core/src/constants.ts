@@ -912,6 +912,9 @@ export const THREAD_TYPES: ReadonlySet<ChannelType> = new Set([
   ChannelType.PrivateThread,
 ]);
 
+/** The user flag of someone who only plays a game with Discord in it, and has no account of their own. */
+export const PROVISIONAL_ACCOUNT_FLAG = 1 << 23;
+
 /** The flag of a private channel that's not in the list, like the ones of games. */
 export const UNLISTED_CHANNEL_FLAG = 1 << 26;
 

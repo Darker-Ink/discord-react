@@ -1,13 +1,13 @@
-import type { User } from '@discord/core';
 import clsx from 'clsx';
 import { Clickable, useListItem } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
+import type { Person } from '@/features/friends/lib/people';
 import { UserMenu } from '@/features/user-menu';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import styles from './PeopleListRow.module.css';
 
-interface PeopleListRowProps {
-  user: User;
+export interface PeopleListRowProps {
+  person: Pick<Person, 'id' | 'user'>;
 
   /** What screen readers say a click does. */
   label: string;
@@ -17,15 +17,26 @@ interface PeopleListRowProps {
   /** Something in the row has a menu open. */
   isActive?: boolean;
 
+  /** Without the space around it. */
+  isInModal?: boolean;
+
   children: (isHighlighted: boolean) => ReactNode;
 }
 
 const FOCUS_OFFSET = { left: -8, right: -8 };
 
 /** What all the rows of the friends page have in common. */
-export const PeopleListRow = ({ user, label, onClick, isActive = false, children }: PeopleListRowProps) => {
+export const PeopleListRow = ({
+  person,
+  label,
+  onClick,
+  isActive = false,
+  isInModal = false,
+  children,
+}: PeopleListRowProps) => {
   const [isHovered, setIsHovered] = useState(false);
-  const itemProps = useListItem(user.id);
+  const { id, user } = person;
+  const itemProps = useListItem(id);
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
     <UserMenu {...props} userId={user.id} guildId={null} />
@@ -35,10 +46,12 @@ export const PeopleListRow = ({ user, label, onClick, isActive = false, children
 
   return (
     <>
-      <div className={clsx(styles.divider, (isOpen || isHovered) && styles.hiddenDivider)} />
+      <div
+        className={clsx(styles.divider, isInModal && styles.inModal, (isOpen || isHovered) && styles.hiddenDivider)}
+      />
 
       <div
-        className={clsx(styles.row, isOpen && styles.active)}
+        className={clsx(styles.row, isInModal && styles.inModal, isOpen && styles.active)}
         role={itemProps.role}
         onContextMenu={openContextMenu}
         onMouseEnter={() => setIsHovered(true)}

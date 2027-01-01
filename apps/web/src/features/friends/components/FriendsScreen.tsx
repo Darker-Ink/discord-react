@@ -1,5 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { useEffect, useId } from 'react';
+import { useHasPeople } from '@/features/friends/hooks/useHasPeople';
 import { setFriendsTab, useFriendsTab } from '@/features/friends/lib/friendsTab';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -15,9 +16,9 @@ export const FriendsScreen = () => {
   const panelId = useId();
   const tab = useFriendsTab();
 
-  const isAlone = useClientStore('friends', ({ friends, incoming, outgoing, spam, ignoredRequests, blocked }) => {
-    return [friends, incoming, outgoing, spam, ignoredRequests, blocked].every(({ length }) => length === 0);
-  });
+  const hasPeople = useHasPeople(['friends', 'incoming', 'outgoing', 'spam', 'ignoredRequests']);
+  const hasBlocked = useClientStore('friends', ({ blocked }) => blocked.length > 0);
+  const isAlone = !hasPeople && !hasBlocked;
 
   usePageTitle({ location: intl.string(t.FRIENDS) });
 

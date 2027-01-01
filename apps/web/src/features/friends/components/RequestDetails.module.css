@@ -1,0 +1,19 @@
+.details {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.dot {
+  width: 2px;
+  height: 2px;
+  border-radius: var(--radius-round);
+  background: currentColor;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-xs);
+  color: var(--text-strong);
+}

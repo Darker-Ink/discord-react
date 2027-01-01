@@ -10,7 +10,7 @@ export interface WidgetConfigsState {
   /** The apps whose widgets everyone can add. */
   featured: Loadable<string[]>;
 
-  /** Apps with a widget, by id. */
+  /** The names and icons of apps, by id. Load them with `applications.ensure`. */
   applications: Record<string, APIApplication>;
 }
 
