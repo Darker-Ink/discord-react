@@ -23,6 +23,7 @@ export const GroupIconEditor = ({ image, onChange, size = 'lg' }: GroupIconEdito
       shape: 'avatar',
       title: intl.string(t.CHANGE_ICON),
       maxSize: MAX_GROUP_ICON_SIZE,
+      hasRecentAvatars: false,
       onSelect: onChange,
     });
   };

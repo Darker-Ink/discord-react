@@ -27,6 +27,9 @@ export interface SelectImageModalProps extends ModalRenderProps {
 
   /** In bytes. */
   maxSize?: number;
+
+  /** Offers the user's old avatars, when it's for an avatar. */
+  hasRecentAvatars?: boolean;
 }
 
 /** Upload an image, pick a GIF or go back to an old avatar. Then it can be cropped. */
@@ -38,6 +41,7 @@ export const SelectImageModal = ({
   uploadText = intl.string(t.UPLOAD_IMAGE),
   hint,
   maxSize,
+  hasRecentAvatars = shape === 'avatar',
   ...props
 }: SelectImageModalProps) => {
   const crop = (file: File) => {
@@ -100,7 +104,7 @@ export const SelectImageModal = ({
           )}
         </div>
 
-        {shape === 'avatar' && <RecentAvatars onSelect={crop} />}
+        {hasRecentAvatars && <RecentAvatars onSelect={crop} />}
       </div>
     </Modal>
   );
