@@ -17,6 +17,7 @@ export const samples: ModalSamples = {
     System: () => openSettings('system_panel'),
     'Server Boost': () => openSettings('premium_guild_subscriptions_panel'),
     Subscriptions: () => openSettings('subscriptions_panel'),
+    'Gift Inventory': () => openSettings('gift_panel'),
     Billing: () => openSettings('billing_panel'),
     'Language & Time': () => openSettings('language_and_time_panel'),
     'Activity Privacy': () => openSettings('activity_privacy_panel'),

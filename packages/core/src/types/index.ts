@@ -13,6 +13,7 @@ export * from './forum';
 export * from './game';
 export * from './gameOrganization';
 export * from './gameServer';
+export * from './gift';
 export * from './guild';
 export * from './guildEntry';
 export * from './guildSettings';

@@ -26,6 +26,11 @@ export const getImageURL = (path: string, hash: string, options: ImageOptions) =
   return `${cdn}/${path}/${hash}.webp?size=${size}${animated}${ratio}`;
 };
 
+/** What the store shows for something of an app. */
+export const getStoreImageURL = (applicationId: string, id: string, size: number) => {
+  return `${cdn}/app-assets/${applicationId}/store/${id}.png?size=${size}`;
+};
+
 export const getSoundURL = (id: string) => `${cdn}/soundboard-sounds/${id}`;
 
 export const getEmojiURL = ({ id, animated }: { id: string | null; animated: boolean }) => {

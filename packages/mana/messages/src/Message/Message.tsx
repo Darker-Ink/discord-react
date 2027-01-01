@@ -273,6 +273,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
           currentUserId={currentUserId}
         />
       ) : null}
+      {renderCodedLinks ? resolvers.renderGifts?.() : null}
       {attachments.length > 0 && message.poll == null && !isComponentsV2 ? (
         <MessageAttachments attachments={attachments} message={message} />
       ) : null}

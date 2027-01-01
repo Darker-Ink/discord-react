@@ -620,6 +620,19 @@ export const Routes = {
     entitlements: (applicationId: string) => route`/users/@me/applications/${applicationId}/entitlements`,
   },
 
+  gifts: {
+    /** What the user bought to give away. */
+    all: '/users/@me/entitlements/gifts',
+
+    /** The links that the user made for them. */
+    links: '/users/@me/entitlements/gift-codes',
+
+    link: (code: string) => route`/users/@me/entitlements/gift-codes/${code}`,
+
+    root: (code: string) => route`/entitlements/gift-codes/${code}`,
+    accept: (code: string) => route`/entitlements/gift-codes/${code}/redeem`,
+  },
+
   /** Servers of games like Minecraft that members can play on. */
   gameServers: {
     all: (guildId: string) => route`/guilds/${guildId}/game-servers`,
@@ -905,6 +918,7 @@ export const ErrorCode = {
   UnknownChannel: 10003,
   UnknownIntegration: 10005,
   UnknownMessage: 10008,
+  UnknownGift: 10038,
   ExplicitContent: 20009,
   AccountScheduledForDeletion: 20011,
   AccountDisabled: 20013,
@@ -963,9 +977,13 @@ export const ErrorCode = {
   InvalidFormBody: 50035,
   UploadTooLarge: 50045,
   InvalidFile: 50046,
+  GiftAlreadyClaimed: 50050,
+  GiftAlreadyOwned: 50051,
+  GiftForSomeoneElse: 50054,
   ThreadArchived: 50083,
   UnavailableInCountry: 50095,
   CannotFriendSelf: 50096,
+  GiftRejected: 50097,
   InvalidUserSettings: 50105,
   CannotResizeImage: 50138,
   UploadNotFound: 50146,
@@ -981,6 +999,18 @@ export const ErrorCode = {
 
   /** The author of the message blocked the user. */
   ReactionBlocked: 90001,
+
+  /** The user's Nitro is from the app store of a phone. */
+  GiftForManagedSubscription: 100021,
+
+  /** The user has another kind of Nitro. */
+  GiftForOtherSubscription: 100023,
+
+  /** The last payment of the user's Nitro isn't done. */
+  GiftWithOpenInvoice: 100024,
+
+  GiftWithUnusablePaymentSource: 100060,
+  GiftSubscriptionForSomeoneElse: 100168,
 
   FriendRequestsDisabled: 80000,
   AlreadyFriends: 80007,
@@ -1950,6 +1980,24 @@ export const SubscriptionPlanId = {
   None3Months: '944265614527037440',
   None6Months: '944265636643602432',
   NoneYear: '628381571568631808',
+} as const;
+
+/** What Nitro is in the store. */
+export const NitroSkuId = {
+  Basic: '978380684370378762',
+  Classic: '521846918637420545',
+  Nitro: '521847234246082599',
+} as const;
+
+export const GiftCodeFlags = {
+  /** It can only be accepted with a way to pay. */
+  PaymentSourceRequired: 1 << 0,
+
+  /** Not for people who have Nitro. */
+  NoExistingSubscription: 1 << 1,
+
+  /** The one who bought it can't use it. */
+  NotForSelf: 1 << 2,
 } as const;
 
 /** The app that Nitro belongs to. */

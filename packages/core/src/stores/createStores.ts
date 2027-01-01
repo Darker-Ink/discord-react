@@ -31,6 +31,7 @@ import { createGuildProfilesStore } from './guildProfiles';
 import { createGuildTemplatesStore } from './guildTemplates';
 import { createIncomingCallsStore } from './incomingCalls';
 import { createInteractionsStore } from './interactions';
+import { createGiftsStore } from './gifts';
 import { createInvitesStore } from './invites';
 import { createJoinRequestsStore } from './joinRequests';
 import { createLibraryStore } from './library';
@@ -171,6 +172,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     memberVerification: createMemberVerificationStore(dispatcher),
     joinRequests: createJoinRequestsStore(dispatcher),
     onboarding: createOnboardingStore(dispatcher),
+    gifts: createGiftsStore(dispatcher),
     invites: createInvitesStore(dispatcher),
     guildTemplates: createGuildTemplatesStore(dispatcher),
     serverLists: createServerListsStore(dispatcher),

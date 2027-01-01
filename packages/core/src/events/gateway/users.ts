@@ -3,6 +3,7 @@ import type { RawPresence } from '@core/gateway/normalize';
 import type {
   ApplicationIdentity,
   BoostSlot,
+  Entitlement,
   FriendSuggestion,
   GameRelationship,
   LibraryEntry,
@@ -70,6 +71,15 @@ export interface UserEvents {
   USER_PAYMENT_SOURCES_UPDATE: object;
 
   USER_SUBSCRIPTIONS_UPDATE: object;
+
+  /** The user got something, or what they have changed. It may be a gift that they bought. */
+  ENTITLEMENT_CREATE: Entitlement;
+
+  ENTITLEMENT_UPDATE: Entitlement;
+  ENTITLEMENT_DELETE: Entitlement;
+
+  /** Someone accepted a gift. */
+  GIFT_CODE_UPDATE: { code: string; uses: number };
 
   /** A game was added to the library, or its flags changed. */
   LIBRARY_APPLICATION_UPDATE: LibraryEntry;

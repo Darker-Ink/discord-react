@@ -1,0 +1,10 @@
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}

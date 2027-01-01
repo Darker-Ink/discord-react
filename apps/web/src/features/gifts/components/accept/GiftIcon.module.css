@@ -1,0 +1,14 @@
+.medium,
+.large {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--text-strong);
+  border-radius: var(--radius-md);
+}
+
+.large {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+}

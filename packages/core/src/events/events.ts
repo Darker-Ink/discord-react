@@ -1,6 +1,7 @@
 import type { ConnectionState } from '@core/gateway';
 import type { ExpressionClientEvents } from './client/expressions';
 import type { GameClientEvents } from './client/games';
+import type { GiftClientEvents } from './client/gifts';
 import type { GuildClientEvents } from './client/guilds';
 import type { InteractionClientEvents } from './client/interactions';
 import type { MemberClientEvents } from './client/members';
@@ -33,6 +34,7 @@ export interface ClientEvents
     ExpressionClientEvents,
     SpotifyClientEvents,
     GameClientEvents,
+    GiftClientEvents,
     GuildClientEvents,
     InteractionClientEvents,
     MemberClientEvents,

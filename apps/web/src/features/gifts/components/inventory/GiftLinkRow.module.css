@@ -1,0 +1,16 @@
+.row {
+  margin: 0 20px;
+  padding: 20px 0 19px;
+  border-bottom: 1px solid var(--border-subtle);
+
+  &:last-child {
+    border-bottom-color: transparent;
+  }
+}
+
+.info {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}

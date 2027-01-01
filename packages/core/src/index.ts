@@ -13,6 +13,7 @@ export * from './events';
 export * from './expressions';
 export * from './games';
 export * from './gateway';
+export * from './gifts';
 export * from './guildList';
 export * from './guilds';
 export * from './invites';

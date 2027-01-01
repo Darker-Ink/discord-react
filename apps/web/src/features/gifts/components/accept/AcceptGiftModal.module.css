@@ -1,0 +1,74 @@
+.modal {
+  z-index: 0;
+  max-height: 100%;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/gift-splash.png');
+  background-position: bottom;
+  background-size: cover;
+  filter: grayscale(100%);
+  opacity: 0.15;
+  mask: radial-gradient(circle at 50% 0, #000, transparent);
+}
+
+.close {
+  position: absolute;
+  top: var(--modal-vertical-padding);
+  inset-inline-end: var(--modal-horizontal-padding);
+  z-index: 1;
+}
+
+.content,
+.wrapped {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.wrapped {
+  padding: 30px 20px;
+}
+
+.header {
+  margin-top: 20px;
+  font-size: 20px;
+  color: var(--text-strong);
+}
+
+.wrappedHeader {
+  width: 75%;
+  margin-top: 10px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.headerText {
+  margin-bottom: 15px;
+}
+
+.text {
+  margin-top: 8px;
+  margin-bottom: 20px;
+  color: var(--text-default);
+  text-align: center;
+}
+
+.box {
+  width: 220px;
+  margin-bottom: 40px;
+}
+
+.message {
+  box-sizing: border-box;
+  max-width: 450px;
+  margin-bottom: 35px;
+  padding-inline: 40px;
+  font-size: calc(10px + 1.4vw);
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: break-word;
+}

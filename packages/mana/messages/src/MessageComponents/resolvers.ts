@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { CDN_URL, type StatusType } from '@discord-mana/components';
 import { DEFAULT_AVATARS, PROVISIONAL_AVATARS } from '@discord-mana/icons/artwork';
 import type { UserProfileResolvers } from '../UserProfile/resolvers';
@@ -127,6 +127,8 @@ export interface MessageResolvers
     ForumPostResolvers,
     RoleResolvers,
     NameplateResolvers {
+  /** The cards under a message for its gift links, or null when it has none. */
+  renderGifts?: () => ReactNode;
   resolveUser?: (id: string) => APIResolvedUser | null | undefined;
   /** The author's guild member (nickname, roles for the name color). */
   resolveMember?: (userId: string) => APIResolvedMember | null | undefined;

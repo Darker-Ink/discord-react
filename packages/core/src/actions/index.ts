@@ -32,6 +32,7 @@ import { createInsightActions } from './insights';
 import { createIntegrationActions } from './integrations';
 import { createInteractionActions, createInteractionSender } from './interactions';
 import { createInboxActions } from './inbox';
+import { createGiftActions } from './gifts';
 import { createInviteActions } from './invites';
 import { createJoiningActions } from './joining';
 import { createLibraryActions } from './library';
@@ -180,6 +181,7 @@ export const createActions = (context: ActionContext) => {
     integrations: createIntegrationActions(context),
     interactions: createInteractionActions(context, sender, uploader),
     inbox: createInboxActions(context, { settings, readStates }),
+    gifts: createGiftActions(context),
     invites: createInviteActions(context),
     joining: createJoiningActions(context),
     library: createLibraryActions(context),
