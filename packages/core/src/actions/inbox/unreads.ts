@@ -47,8 +47,15 @@ export const createUnreadActions = (context: ActionContext, { settings, readStat
     return isAllThere ? messages.filter((message) => !message.sendState && isInside(entry, message)) : undefined;
   };
 
+  /** From when the list was open before, if nothing is new since. */
+  const findKept = ({ id, lastReadId, latestId }: UnreadEntry) => {
+    return getState().kept.find((entry) => {
+      return entry.id === id && entry.lastReadId === lastReadId && entry.latestId === latestId;
+    })?.messages;
+  };
+
   const show = (entry: UnreadEntry): UnreadEntry => {
-    const messages = entry.type === 'messages' ? findLoaded(entry) : [];
+    const messages = entry.type === 'messages' ? (findLoaded(entry) ?? findKept(entry)) : [];
 
     return messages ? { ...entry, messages, isShown: true, isLoaded: true } : entry;
   };
@@ -144,7 +151,12 @@ export const createUnreadActions = (context: ActionContext, { settings, readStat
       return () => {
         session += 1;
         unsubscribe.forEach((stop) => stop());
-        dispatcher.dispatch('UNREAD_INBOX_CHANGE', { entries: [], status: 'done' });
+
+        dispatcher.dispatch('UNREAD_INBOX_CHANGE', {
+          entries: [],
+          kept: getState().entries.filter(({ messages }) => messages.length > 0),
+          status: 'done',
+        });
       };
     },
 

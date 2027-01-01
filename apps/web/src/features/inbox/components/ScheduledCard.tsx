@@ -73,7 +73,11 @@ export const ScheduledCard = ({ scheduled }: { scheduled: ScheduledMessage }) =>
   );
 
   if (!channel) {
-    return <MissingCard button={cancelButton}>{intl.string(t.SCHEDULED_MESSAGE_CHANNEL_NOT_FOUND)}</MissingCard>;
+    return (
+      <MissingCard className={styles.missing} button={cancelButton}>
+        {intl.string(t.SCHEDULED_MESSAGE_CHANNEL_NOT_FOUND)}
+      </MissingCard>
+    );
   }
 
   const save = async (content: string) => {
@@ -129,14 +133,14 @@ export const ScheduledCard = ({ scheduled }: { scheduled: ScheduledMessage }) =>
             message={{ ...preview, timestamp: sendAt }}
             className={attachments.length > 0 ? styles.withAttachments : undefined}
           >
-            {isEditing && (
+            {isEditing ? (
               <EditInput
                 channel={channel}
                 initialText={getTypedText(scheduled)}
                 onCancel={() => setIsEditing(false)}
                 onSave={save}
               />
-            )}
+            ) : undefined}
           </CardMessage>
 
           {attachments.length > 0 && <AttachmentCount count={attachments.length} />}

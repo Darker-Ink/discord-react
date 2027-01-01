@@ -3,6 +3,16 @@
 }
 
 .posts > li > * {
+  border: 0;
   border-radius: 0;
   background: var(--background-base-low);
+}
+
+.posts > li > *:hover {
+  box-shadow: none;
+}
+
+.posts > li:last-child > * {
+  border-end-start-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
 }

@@ -7,28 +7,31 @@ import { createMessageHandlers, type MessageHandlerStores, type MessageIds } fro
 export interface UnreadInboxState {
   entries: UnreadEntry[];
 
+  /** What was loaded when it was last open, so that opening it again shows that at once. */
+  kept: UnreadEntry[];
+
   /** `more` when there are entries that weren't loaded yet. */
   status: 'more' | 'loading' | 'done';
 }
 
-const NOTHING: UnreadInboxState = { entries: [], status: 'done' };
+const NOTHING: UnreadInboxState = { entries: [], kept: [], status: 'done' };
 
 const changeMessages = (
   state: UnreadInboxState,
   channelId: string,
   update: (messages: Message[]) => Message[],
 ): UnreadInboxState => {
-  const isKnown = state.entries.some(({ id, messages }) => id === channelId && messages.length > 0);
+  const isKnown = ({ id, messages }: UnreadEntry) => id === channelId && messages.length > 0;
 
-  return isKnown
-    ? {
-        ...state,
-        
-entries: state.entries.map((entry) => {
-          return entry.id === channelId ? { ...entry, messages: update(entry.messages) } : entry;
-        }),
-      }
-    : state;
+  const change = (entries: UnreadEntry[]) => {
+    return entries.some(isKnown)
+      ? entries.map((entry) => (isKnown(entry) ? { ...entry, messages: update(entry.messages) } : entry))
+      : entries;
+  };
+
+  const [entries, kept] = [change(state.entries), change(state.kept)];
+
+  return entries === state.entries && kept === state.kept ? state : { ...state, entries, kept };
 };
 
 const changeMessage = (
@@ -55,6 +58,9 @@ export const createUnreadInboxStore = (dispatcher: AppDispatcher, stores: Messag
 
       MESSAGE_DELETE: (state, { id, channel_id: channelId }) => removeMessages(state, channelId, [id]),
       MESSAGE_DELETE_BULK: (state, { ids, channel_id: channelId }) => removeMessages(state, channelId, ids),
+
+      // Anything could have changed since.
+      READY: () => ({ kept: [] }),
 
       LOGOUT: () => NOTHING,
     },

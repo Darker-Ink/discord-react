@@ -8,6 +8,9 @@
   background: var(--background-surface-high);
   box-shadow: var(--shadow-border), var(--shadow-high);
   overflow: hidden;
+
+  /* Its sticky headers stay below a modal. */
+  isolation: isolate;
 }
 
 /* Small windows have less space around it. */

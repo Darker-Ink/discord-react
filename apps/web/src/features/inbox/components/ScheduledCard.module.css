@@ -12,3 +12,7 @@
   padding-inline-start: 72px;
   color: var(--text-muted);
 }
+
+.missing {
+  gap: var(--space-8);
+}

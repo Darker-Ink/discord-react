@@ -6,3 +6,7 @@
   margin-block: var(--space-12);
   overflow: hidden;
 }
+
+.message > :last-child {
+  padding-inline-end: var(--space-16) !important;
+}
