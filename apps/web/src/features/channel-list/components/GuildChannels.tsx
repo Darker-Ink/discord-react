@@ -1,4 +1,4 @@
-import { Permissions, type Guild } from '@discord/core';
+import { isVocal, Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
@@ -22,6 +22,7 @@ import { ShortcutRow } from './ShortcutRow';
 import { ThreadRow } from './ThreadRow';
 import { TitleRow } from './TitleRow';
 import { VoiceBar } from './VoiceBar';
+import { VoiceChannelRow } from './VoiceChannelRow';
 import { VoiceSummary } from './VoiceSummary';
 import { VoiceToggle } from './VoiceToggle';
 import { VoiceUsers } from './VoiceUsers';
@@ -110,6 +111,19 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
         return <CategoryRow key={id} {...item} height={height} guildId={guild.id} />;
 
       case 'channel':
+        if (isVocal(item.channel)) {
+          return (
+            <VoiceChannelRow
+              key={id}
+              {...item}
+              height={height}
+              guild={guild}
+              isSelected={id === channelId}
+              openChannelId={channelId}
+            />
+          );
+        }
+
         return <ChannelRow key={id} {...item} height={height} guild={guild} isSelected={id === channelId} />;
 
       case 'thread':

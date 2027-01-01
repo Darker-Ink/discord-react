@@ -7,8 +7,10 @@ import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { useShortcuts } from '@/features/channel-list/hooks/useShortcuts';
 import { useVoiceStates } from '@/features/channel-list/hooks/useVoiceStates';
+import { useVoiceSubtitles } from '@/features/channel-list/hooks/useVoiceSubtitles';
 import { createListItems } from '@/features/channel-list/lib/createListItems';
 import { useIsVoiceExpanded } from '@/features/channel-list/lib/expandedVoice';
+import { useHiddenNames } from '@/features/channel-list/lib/hiddenNames';
 import type { RowUnread } from '@/features/channel-list/lib/listItems';
 
 /** The open thread comes first when the user isn't in it, then the ones that were joined last. */
@@ -67,6 +69,9 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   const unreads = useUnreads(guildId, channels);
   const isOptInOn = isOptInActive(useGuild(guildId), settings);
   const isVoiceExpanded = useIsVoiceExpanded(guildId);
+  const connectedId = useClientStore('ownVoice', ({ channelId }) => channelId);
+  const subtitles = useVoiceSubtitles(guildId, channels);
+  const hiddenNames = useHiddenNames();
 
   return useMemo(() => {
     const byParent = Map.groupBy(threads.toSorted(compareJoins), ({ parent_id: parentId }) => parentId);
@@ -80,8 +85,25 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
       unreads,
       settings,
       selectedId,
+      connectedId,
+      subtitles,
+      hiddenNames,
       isOptInActive: isOptInOn,
       isVoiceExpanded,
     });
-  }, [shortcuts, groups, threads, parentIds, voiceStates, unreads, settings, selectedId, isOptInOn, isVoiceExpanded]);
+  }, [
+    shortcuts,
+    groups,
+    threads,
+    parentIds,
+    voiceStates,
+    unreads,
+    settings,
+    selectedId,
+    connectedId,
+    subtitles,
+    hiddenNames,
+    isOptInOn,
+    isVoiceExpanded,
+  ]);
 };

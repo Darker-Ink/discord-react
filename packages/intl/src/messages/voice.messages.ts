@@ -46,6 +46,14 @@ export default defineMessages({
   FORM_LABEL_OUTPUT_VOLUME: 'Output Volume',
   FORM_LABEL_VIDEO_DEVICE: 'Camera',
   GENERIC_ACTIONS_MENU_LABEL: 'Actions',
+  GUILD_VERIFICATION_GET_ROLE: 'Get Role',
+  GUILD_VERIFICATION_VOICE_ACCOUNT_AGE: 'Your account must be at least {min} minutes old to speak in this server.',
+  GUILD_VERIFICATION_VOICE_HEADER: "You can't join voice channels yet!",
+  GUILD_VERIFICATION_VOICE_MEMBER_AGE: 'You must be a member for at least {min} minutes to speak in this server.',
+  GUILD_VERIFICATION_VOICE_MISSING_ROLE: 'You must have the **{roleName}** role before you can speak in this server.',
+  GUILD_VERIFICATION_VOICE_NOT_PHONE_VERIFIED:
+    'You must verify your identity by phone before you can speak in this server.',
+  GUILD_VERIFICATION_VOICE_NOT_VERIFIED: 'You must verify your account before you can speak in this server.',
   INPUT_DEVICE: 'Input Device',
   INPUT_MODE_PTT: 'Push to Talk',
   LOCAL_MUTED: 'Muted by you',
@@ -56,6 +64,11 @@ export default defineMessages({
   NO_OUTPUT_DEVICES: 'No Output Devices',
   NO_VIDEO_DEVICES: 'No Video Devices',
   OUTPUT_DEVICE: 'Output Device',
+  RESTRICTED_MANY_USERS_JOIN_WARNING:
+    '$[](usernameHook1) and $[](usernameHook2) and {numberOfOtherUsers} other people are here',
+  RESTRICTED_THREE_USERS_JOIN_WARNING: '$[](usernameHook1) and $[](usernameHook2) and 1 other person is here',
+  RESTRICTED_TWO_USERS_JOIN_WARNING: '$[](usernameHook1) and $[](usernameHook2) are here',
+  RESTRICTED_USER_JOIN_WARNING: '$[](usernameHook) is here',
   RTC_CONNECTION_STATE_AUTHENTICATING:
     'Discord has connected to your real-time communication server and is securing the connection.',
   RTC_CONNECTION_STATE_AWAITING_ENDPOINT:
@@ -91,15 +104,25 @@ export default defineMessages({
   SUPPRESSED_PERMISSION_BODY: 'You do not have permission to speak in this channel.',
   UNABLE_TO_JOIN_CHANNEL_FULL: 'This channel is full.',
   USER_VOLUME: 'User Volume',
+  VERIFY_PHONE: 'Verify Phone',
   VIDEO_SETTINGS: 'Video Settings',
   VIEW_AS_ROLES_HIDDEN_VC_WARNING:
     'This voice channel is not visible to the role(s) you are viewing as. You will no longer see this channel once you disconnect.',
   VIEW_AS_ROLES_VOICE_WARNING:
     "View as Role does not reflect a role's voice restrictions, including priority speaker and suppression.",
+  VOICE_CHANNEL_BLOCKED_AND_IGNORED_USER_JOIN_WARNING_V2:
+    'People you blocked or ignored are here. If you join, they will still be blocked or ignored.',
+  VOICE_CHANNEL_BLOCKED_USER_JOIN_WARNING_V2:
+    '{n, plural, one {Someone you blocked is} other {People you blocked are}} here. If you join, they will still be blocked.',
+  VOICE_CHANNEL_BLOCKED_USER_WARNING_DONT_JOIN_V2: "Don't join",
+  VOICE_CHANNEL_BLOCKED_USER_WARNING_JOIN_MODAL: 'Join voice?',
+  VOICE_CHANNEL_BLOCKED_USER_WILL_BEAUDIBLE: 'You will be able to hear each other',
   VOICE_CHANNEL_CHANGE_CONFIRMATION_BODY:
     "Looks like you're in another voice channel. Are you sure you want to switch to **{channel}**?",
   VOICE_CHANNEL_CHANGE_CONFIRMATION_HEADER: 'You sure?',
   VOICE_CHANNEL_CLEAR_STATUS: 'Clear Channel Status',
+  VOICE_CHANNEL_IGNORED_USER_JOIN_WARNING_V2:
+    '{n, plural, one {Someone you ignored is} other {People you ignored are}} here. If you join, they will still be ignored.',
   VOICE_CHANNEL_LOCAL_MUTED: 'Muted for me',
   VOICE_CHANNEL_SET_STATUS: 'Set a channel status',
   VOICE_CHANNEL_SET_STATUS_MENU_ITEM: 'Set Channel Status',

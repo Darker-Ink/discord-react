@@ -1,29 +1,42 @@
-import type { User, VoiceState } from '@discord/core';
-import { Clickable, Popout, Text, UserGuildTag } from 'discord-mana';
+import { Permissions, type Channel, type User, type VoiceState } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import clsx from 'clsx';
+import { Clickable, Popout, Text, Tooltip, UserGuildTag } from 'discord-mana';
 import { useRef } from 'react';
+import { useSmallAvatar } from '@/features/channel-list/hooks/useSmallAvatar';
+import { useVoiceUser } from '@/features/channel-list/hooks/useVoiceUser';
+import { endDrag, startDrag } from '@/features/channel-list/lib/draggedUser';
+import { getVoiceIcons, getVoiceUserLabel } from '@/features/channel-list/lib/voiceUserIcons';
 import { UserMenu } from '@/features/user-menu';
 import { ProfilePopout } from '@/features/user-profile';
+import { watchStream } from '@/features/voice';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useMember, useUser } from '@/shared/hooks/useEntities';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { useSpeaking } from '@/shared/hooks/useSpeaking';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
 import { getDisplayName } from '@/shared/lib/names';
-import { useSmallAvatar } from '@/features/channel-list/hooks/useSmallAvatar';
 import { VoiceUserIcons } from './VoiceUserIcons';
 import styles from './VoiceUsers.module.css';
 
 interface VoiceUserProps {
+  channel: Channel;
   guildId: string;
   state: VoiceState;
 }
 
-const KnownVoiceUser = ({ guildId, state, user }: VoiceUserProps & { user: User }) => {
+const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { user: User }) => {
   const buttonRef = useRef<HTMLElement>(null);
   const avatar = useSmallAvatar(user);
   const visibleUser = useVisibleUser(user);
   const name = getDisplayName(user, useMember(guildId, user.id));
+  const local = useVoiceUser(state, guildId);
+  const isSpeaking = useSpeaking(user.id);
+  const isHeard = isSpeaking && !local.isMutedByUser && !local.selfMute && !state.mute;
+  const canDrag = usePermissions(channel.id).can(Permissions.MoveMembers);
 
   const { openContextMenu, contextMenu } = useContextMenu((props) => (
-    <UserMenu {...props} userId={user.id} guildId={guildId} channelId={state.channel_id} />
+    <UserMenu {...props} userId={user.id} guildId={guildId} channelId={channel.id} />
   ));
 
   return (
@@ -33,23 +46,53 @@ const KnownVoiceUser = ({ guildId, state, user }: VoiceUserProps & { user: User 
         position="right"
         spacing={17}
         renderPopout={({ closePopout }) => (
-          <ProfilePopout user={user} guildId={guildId} channelId={state.channel_id} closePopout={closePopout} />
+          <ProfilePopout user={user} guildId={guildId} channelId={channel.id} closePopout={closePopout} />
         )}
       >
         {(popoutProps) => (
-          <Clickable {...popoutProps} innerRef={buttonRef} className={styles.user} onContextMenu={openContextMenu}>
-            <div className={styles.avatar} style={{ backgroundImage: `url(${avatar})` }} />
+          <Tooltip text={local.isOnOtherDevice ? intl.string(t.CONNECTED_ON_ANOTHER_CLIENT) : null}>
+            <Clickable
+              {...popoutProps}
+              innerRef={buttonRef}
+              className={clsx(styles.user, local.isOnOtherDevice && styles.onOtherDevice)}
+              aria-label={getVoiceUserLabel(name, state, local)}
+              focusProps={{ offset: { right: 4 } }}
+              draggable={canDrag}
+              onDragStart={(event) => {
+                event.dataTransfer.effectAllowed = 'move';
+                startDrag({ userId: user.id, guildId, fromChannelId: channel.id });
+              }}
+              onDragEnd={endDrag}
+              onDoubleClick={() => {
+                if (state.self_stream) {
+                  void watchStream(channel, user.id);
+                }
+              }}
+              onContextMenu={openContextMenu}
+            >
+              <div
+                className={clsx(styles.avatar, isSpeaking && styles.speaking)}
+                style={{ backgroundImage: `url(${avatar})` }}
+              />
 
-            <div className={styles.nameLine}>
-              <Text className={styles.name} variant="body-sm/medium" color="none" lineClamp={1}>
-                {name}
-              </Text>
+              <div className={styles.nameLine}>
+                <Text
+                  className={clsx(styles.name, isHeard && styles.heard)}
+                  variant="body-sm/medium"
+                  color="none"
+                  lineClamp={1}
+                >
+                  {name}
+                </Text>
 
-              <UserGuildTag className={styles.tag} primaryGuild={visibleUser.primary_guild} disableGuildProfile />
-            </div>
+                <UserGuildTag className={styles.tag} primaryGuild={visibleUser.primary_guild} disableGuildProfile />
+              </div>
 
-            <VoiceUserIcons state={state} />
-          </Clickable>
+              {!local.isOnOtherDevice && (
+                <VoiceUserIcons icons={getVoiceIcons(state, local)} isLive={state.self_stream ?? false} />
+              )}
+            </Clickable>
+          </Tooltip>
         )}
       </Popout>
 
@@ -58,7 +101,7 @@ const KnownVoiceUser = ({ guildId, state, user }: VoiceUserProps & { user: User 
   );
 };
 
-/** Someone in a voice channel. Clicking them opens their profile. */
+/** Someone in a voice channel. Clicking them opens their profile, and a double click their shared screen. */
 export const VoiceUser = (props: VoiceUserProps) => {
   const user = useUser(props.state.user_id);
 

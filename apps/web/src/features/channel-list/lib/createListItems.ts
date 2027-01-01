@@ -43,6 +43,9 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     unreads,
     settings,
     selectedId,
+    connectedId,
+    subtitles,
+    hiddenNames,
     isOptInActive,
     isVoiceExpanded,
   } = options;
@@ -55,7 +58,9 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
   const isPicked = (channel: Channel) => !isOptInActive || isOptedIn(channel, settings);
 
   /** These are never hidden. */
-  const isImportant = (channel: Channel) => channel.id === selectedId || getUnread(channel).mentionCount > 0;
+  const isImportant = ({ id }: Channel) => {
+    return id === selectedId || id === connectedId || (unreads.get(id)?.mentionCount ?? 0) > 0;
+  };
 
   const isShown = (channel: Channel) => {
     // Threads that are unread stay when only their channel is muted.
@@ -82,9 +87,10 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
           {
             type: 'voiceUsers',
             id: `${channel.id}-voice`,
+            channel,
             states: speakers,
             audienceCount: states.length - speakers.length,
-            isCompact,
+            isCompact: isCompact || (hiddenNames[channel.id] ?? false),
           },
         ];
   };
@@ -100,12 +106,14 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     }));
   };
 
-  const createChannelItem = (channel: Channel): ChannelItem => ({
+  const createChannelItem = (channel: Channel, isInClosedCategory = false): ChannelItem => ({
     type: 'channel',
     id: channel.id,
     channel,
     hasThreads: parentIds.has(channel.id),
     states: getStates(channel),
+    isInClosedCategory,
+    subtitle: subtitles.get(channel.id),
     ...getUnread(channel),
   });
 
@@ -122,11 +130,17 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
 
     return shownThreads.length === 0 && !isKept
       ? []
-      : [createChannelItem(channel), ...createThreadItems(shownThreads), ...createVoiceItems(channel, isCollapsed)];
+      : [
+          createChannelItem(channel, isCollapsed),
+          ...createThreadItems(shownThreads),
+          ...createVoiceItems(channel, isCollapsed),
+        ];
   };
 
   const createSummaryItems = (category: Channel, channels: Channel[]): ListItem[] => {
-    const states = channels.filter((channel) => isShown(channel) && channel.id !== selectedId).flatMap(getStates);
+    const states = channels
+      .filter((channel) => isShown(channel) && channel.id !== selectedId && channel.id !== connectedId)
+      .flatMap(getStates);
 
     return states.length === 0 ? [] : [{ type: 'voiceSummary', id: `${category.id}-voice`, states }];
   };

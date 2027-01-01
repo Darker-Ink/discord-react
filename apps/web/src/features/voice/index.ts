@@ -10,3 +10,6 @@ export { useOwnAudio } from './hooks/useOwnAudio';
 export { canUseSoundboard } from './lib/canUseSoundboard';
 export { toggleDeafen, toggleMute } from './lib/ownAudio';
 export { voiceModals } from './modals';
+export { VerificationPopout } from './components/VerificationPopout';
+export { useVerificationGate } from './hooks/useVerificationGate';
+export { clickVoiceChannel, joinVoice, watchStream } from './lib/joinVoice';

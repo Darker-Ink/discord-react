@@ -25,6 +25,7 @@
   border-radius: inherit;
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 /* Reaches over the gap to the next row, so there's always one under the mouse. */
@@ -33,6 +34,23 @@
   position: absolute;
   inset-block: -1px;
   inset-inline: 0;
+}
+
+.twoLines {
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+.twoLines .link,
+.twoLines .trailing {
+  height: 24px;
+}
+
+.subtitle {
+  flex-basis: 100%;
+  min-width: 0;
+  height: 16px;
+  padding-inline: calc(20px + 2 * var(--space-xs)) var(--space-xs);
 }
 
 .trailing {

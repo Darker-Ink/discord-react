@@ -9,6 +9,7 @@ const SIZES = {
   cozy: { row: 38, category: 40, gap: 12, divider: 16, voiceUsersEnd: 10, voiceSummary: 42 },
 };
 
+const SUBTITLE_HEIGHT = 16;
 const VOICE_USER_HEIGHT = 32;
 const VOICE_TOGGLE_HEIGHT = 44;
 
@@ -19,6 +20,10 @@ export const getItemHeight = (item: ListItem, density: Density) => {
     const rowCount = item.isCompact ? 1 : item.states.length + (item.audienceCount > 0 ? 1 : 0);
 
     return VOICE_USER_HEIGHT * rowCount + sizes.voiceUsersEnd;
+  }
+
+  if (item.type === 'channel' && item.subtitle) {
+    return sizes.row + SUBTITLE_HEIGHT;
   }
 
   if (item.type === 'channel' || item.type === 'thread' || item.type === 'shortcut') {

@@ -18,14 +18,14 @@ interface ChannelActionsProps {
   isSelected: boolean;
 
   /** The user can't connect to it. */
-  isLocked: boolean;
+  isLocked?: boolean;
 
   /** Shown when the buttons aren't. */
   info: ReactNode;
 }
 
 /** The buttons at the end of a channel. The one for the settings doesn't do anything yet. */
-export const ChannelActions = ({ channel, isSelected, isLocked, info }: ChannelActionsProps) => {
+export const ChannelActions = ({ channel, isSelected, isLocked = false, info }: ChannelActionsProps) => {
   const { can } = usePermissions(channel.id);
   const [, navigate] = useLocation();
   const isVoice = isVocal(channel);

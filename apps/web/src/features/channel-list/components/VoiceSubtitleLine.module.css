@@ -1,0 +1,28 @@
+.text {
+  overflow: hidden;
+  color: var(--channels-default);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Over the row's own click area. */
+.button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.pencil {
+  flex: none;
+  margin-inline-start: 4px;
+  color: var(--channels-default);
+}
+
+.button:hover :is(.text, .pencil) {
+  color: var(--interactive-text-hover);
+}

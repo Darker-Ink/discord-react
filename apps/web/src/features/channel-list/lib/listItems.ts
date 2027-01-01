@@ -1,5 +1,6 @@
 import type { Channel, ChannelGroup, GuildSettings, VoiceState } from '@discord/core';
 import type { Shortcut } from './shortcuts';
+import type { VoiceSubtitle } from './voiceSubtitle';
 
 export interface ShortcutItem extends Shortcut {
   type: 'shortcut';
@@ -44,6 +45,12 @@ export interface ChannelItem extends RowUnread {
 
   /** It's with the voice channels that the user didn't pick, at the end of the list. */
   isUnpickedVoice?: boolean;
+
+  /** It's still shown while its category is closed. */
+  isInClosedCategory: boolean;
+
+  /** The line under the name of a voice channel. */
+  subtitle?: VoiceSubtitle;
 }
 
 export interface ThreadItem extends RowUnread {
@@ -71,6 +78,7 @@ export interface TitleItem {
 export interface VoiceUsersItem {
   type: 'voiceUsers';
   id: string;
+  channel: Channel;
   states: VoiceState[];
 
   /** Only their avatars, in one line. */
@@ -121,6 +129,14 @@ export interface ListItemsOptions {
   unreads: Map<string, RowUnread>;
   settings: GuildSettings | undefined;
   selectedId: string | null;
+
+  /** The voice channel that the user is in on this device. */
+  connectedId: string | null;
+
+  subtitles: Map<string, VoiceSubtitle>;
+
+  /** The voice channels where the user hid the names of who's in them. */
+  hiddenNames: Record<string, boolean>;
 
   /** The user only sees the channels they picked, and what's suggested to them. */
   isOptInActive: boolean;

@@ -1,6 +1,6 @@
 import clsx from 'clsx';
-import { FocusRing } from 'discord-mana';
-import type { MouseEventHandler, ReactNode } from 'react';
+import { Clickable, FocusRing, Tooltip } from 'discord-mana';
+import type { HTMLAttributes, MouseEventHandler, ReactNode, Ref } from 'react';
 import { Link } from 'wouter';
 import styles from './ListRow.module.css';
 import { UnreadPill } from './UnreadPill';
@@ -8,8 +8,19 @@ import { UnreadPill } from './UnreadPill';
 const FOCUS_OFFSET = { top: 2, bottom: 2, right: 4 };
 
 export interface ListRowProps {
-  /** Null when it can't be opened. */
+  /** Null when it can't be opened, or does something else. */
   href: string | null;
+
+  /** For rows that don't only open something. */
+  onClick?: () => void;
+
+  /** Only for rows with `onClick`. */
+  tooltip?: string | null;
+
+  rowRef?: Ref<HTMLLIElement>;
+
+  /** For things that are dragged here. */
+  dropProps?: Pick<HTMLAttributes<HTMLElement>, 'onDragOver' | 'onDragLeave' | 'onDrop'>;
 
   /** What screen readers say. */
   label: string;
@@ -36,6 +47,9 @@ export interface ListRowProps {
 
   children: ReactNode;
 
+  /** A second line under the others. */
+  subtitle?: ReactNode;
+
   /** Next to the link, so it can have its own buttons. */
   trailing?: ReactNode;
 }
@@ -43,6 +57,10 @@ export interface ListRowProps {
 /** A row of the channel list or the DM list. */
 export const ListRow = ({
   href,
+  onClick,
+  tooltip = null,
+  rowRef,
+  dropProps,
   label,
   height,
   isSelected = false,
@@ -55,50 +73,72 @@ export const ListRow = ({
   background,
   leading,
   children,
+  subtitle,
   trailing,
 }: ListRowProps) => {
   const isHighlighted = isUnread && !isMuted && !isSelected;
 
+  const renderLink = () => {
+    if (href !== null) {
+      return (
+        <FocusRing offset={FOCUS_OFFSET}>
+          <Link
+            className={styles.link}
+            href={href}
+            draggable={false}
+            aria-label={label}
+            aria-current={isSelected ? 'page' : undefined}
+          >
+            {children}
+          </Link>
+        </FocusRing>
+      );
+    }
+
+    return onClick ? (
+      <Tooltip text={tooltip}>
+        <Clickable
+          className={styles.link}
+          focusProps={{ offset: FOCUS_OFFSET }}
+          aria-label={label}
+          aria-current={isSelected ? 'page' : undefined}
+          onClick={onClick}
+        >
+          {children}
+        </Clickable>
+      </Tooltip>
+    ) : (
+      <div className={styles.link} role="link" aria-disabled aria-label={label}>
+        {children}
+      </div>
+    );
+  };
+
   return (
     <li
+      ref={rowRef}
       className={clsx(
         styles.row,
         isSelected && styles.selected,
         isHighlighted && styles.unread,
         isMuted && !isSelected && styles.muted,
-        href === null && styles.disabled,
+        href === null && !onClick && styles.disabled,
         className,
       )}
       style={{ height }}
       onContextMenu={onContextMenu}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
+      {...dropProps}
     >
       <UnreadPill size="small" isUnread={isHighlighted || hasQuietUnread} isDimmed={isMuted} isQuiet={hasQuietUnread} />
       {leading}
 
-      <div className={styles.content}>
+      <div className={clsx(styles.content, subtitle && styles.twoLines)}>
         {background}
-
-        {href === null ? (
-          <div className={styles.link} role="link" aria-disabled aria-label={label}>
-            {children}
-          </div>
-        ) : (
-          <FocusRing offset={FOCUS_OFFSET}>
-            <Link
-              className={styles.link}
-              href={href}
-              draggable={false}
-              aria-label={label}
-              aria-current={isSelected ? 'page' : undefined}
-            >
-              {children}
-            </Link>
-          </FocusRing>
-        )}
-
+        {renderLink()}
         <div className={styles.trailing}>{trailing}</div>
+        {subtitle && <div className={styles.subtitle}>{subtitle}</div>}
       </div>
     </li>
   );

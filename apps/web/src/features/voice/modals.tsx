@@ -1,6 +1,6 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { defineAlert, defineConfirm } from '@/features/modals';
+import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 
 interface SwitchChannelProps {
   channel: Channel;
@@ -16,6 +16,10 @@ export const voiceModals = {
     setting: 'switchVoiceChannel',
     onConfirm,
   })),
+
+  blockedPeople: defineModal(() =>
+    import('./components/BlockedPeopleModal').then((module) => module.BlockedPeopleModal),
+  ),
 
   cameraUnavailable: defineAlert(() => ({
     title: intl.string(t.CAMERA_UNAVAILABLE),

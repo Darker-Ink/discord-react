@@ -20,7 +20,12 @@
   font-weight: var(--font-weight-semibold-1x-light-theme, 500);
 }
 
-.selected .icon {
+.connected .name {
+  color: var(--text-strong);
+  font-weight: var(--font-weight-semibold-1x-light-theme, 500);
+}
+
+:is(.selected, .connected) .icon {
   color: var(--icon-strong);
 }
 
@@ -34,4 +39,8 @@
 
 .muted :is(.icon, .name) {
   opacity: 0.5;
+}
+
+.icon.live {
+  color: var(--text-feedback-positive);
 }

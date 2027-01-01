@@ -57,8 +57,8 @@ interface AudienceRowProps {
 
   /** Where it is in its section, for screen readers. */
   index: number;
-  
-count: number;
+
+  count: number;
 
   isActive: boolean;
   isSelected: boolean;

@@ -18,6 +18,8 @@ export default defineMessages({
   CONNECTION_STATUS_NO_ROUTE_FOUND: 'No Route',
   DEFAULT_DEVICE_SYSTEM: 'System Default',
   DEFAULT_DEVICE_WINDOWS: 'Windows Default',
+  GUILD_VERIFICATION_VOICE_NOT_CLAIMED:
+    'You must claim and verify your account before you can speak in this server.',
   PUSH_TO_TALK_ACTIVE: 'Push-to-Talk ({keybind}) Active',
   RTC_CONNECTION_STATE_CHECKING_ROUTE:
     'Shields Up! Discord has established a secure connection to your real-time communication server and is attempting to send data.\nIf your browser connection is stuck in this step, check out [this swanky article]({url}) to help resolve the problem.',
