@@ -840,7 +840,9 @@ export const Autocomplete = ({
         }
         case 'COMMANDS': {
           const entry = query.entries[index];
-          if (entry == null || entry.command.inputType === ApplicationCommandInputType.PLACEHOLDER) return false;
+          if (entry == null) return false;
+          // Nothing is sent while it loads.
+          if (entry.command.inputType === ApplicationCommandInputType.PLACEHOLDER) return true;
           store?.setActiveCommand({ command: entry.command, section: entry.section ?? null });
           break;
         }
