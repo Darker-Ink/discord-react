@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Không thể tham gia chủ đề",
+  "CANNOT_UNARCHIVE_THREAD": "Không thể mở lại chủ đề",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Chủ đề này đã được lưu trữ.",
+  "CREATE_THREAD": "Tạo Chủ Đề",
+  "RATE_LIMITED": "Bạn đang bị giới hạn tốc độ thao tác.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Nhấn để xem tệp đính kèm",
+  "SEARCH_THREAD_NAMES": "Tìm kiếm Tên Chủ Đề",
+  "THREADS": "Chủ Đề",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "chủ đề cũ hơn",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Không có chủ đề.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Tập trung vào cuộc trò chuyện với một chủ đề - một kênh văn bản tạm thời.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} chủ đề đã tham gia",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Hoạt động lần cuối {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Không có tin nhắn nào gần đây",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} chủ đề đang hoạt động khác",
+  "THREAD_BROWSER_STARTED_BY": "Đã bắt đầu bởi $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Chủ Đề",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Máy chủ này đã đạt số lượng chủ đề thông báo đang hoạt động tối đa. Giải phóng dung lượng bằng cách lưu trữ một chủ đề.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Chủ đề này đã đạt số lượng thành viên tối đa có thể.",
+  "TOO_MANY_THREADS_MESSAGE": "Máy chủ này đã đạt số lượng chủ đề đang hoạt động tối đa. Giải phóng dung lượng bằng cách lưu trữ một chủ đề."
+}

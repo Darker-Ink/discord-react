@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "スレッドに参加できません",
+  "CANNOT_UNARCHIVE_THREAD": "スレッドを再表示できません",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "このスレッドはアーカイブされています。",
+  "CREATE_THREAD": "スレッドを作成",
+  "RATE_LIMITED": "連続リクエスト制限を受けています。",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "クリックして添付ファイルを表示",
+  "SEARCH_THREAD_NAMES": "スレッドの名前で検索",
+  "THREADS": "スレッド",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "古いスレッド",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "スレッドはありません。",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "一時的に使えるテキストチャンネル「スレッド」を使えば話の内容を見失う心配はありません。",
+  "THREAD_BROWSER_JOINED_HEADER": "参加したスレッド：{count}",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "最終アクティブ日時：{time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "最近のメッセージはありません",
+  "THREAD_BROWSER_OTHER_HEADER": "他 {count} 件のアクティブ状態のスレッド",
+  "THREAD_BROWSER_STARTED_BY": "作成者：$[](authorHook)",
+  "THREAD_BROWSER_TITLE": "スレッド",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "このサーバー内のアクティブなアナウンス スレッド数が上限に達しました。スレッドをアーカイブしてスペースを空けましょう。",
+  "TOO_MANY_MEMBERS_MESSAGE": "このスレッドのメンバー数が上限に達しました。",
+  "TOO_MANY_THREADS_MESSAGE": "このサーバー内のアクティブなスレッド数が上限に達しました。スレッドをアーカイブしてスペースを空けましょう。"
+}

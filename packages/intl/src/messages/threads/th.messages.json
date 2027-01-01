@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "ไม่สามารถเข้าร่วมเธรดได้",
+  "CANNOT_UNARCHIVE_THREAD": "เปิดเธรดอีกครั้งไม่ได้",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "เธรดนี้ถูกเก็บถาวรแล้ว",
+  "CREATE_THREAD": "สร้างเธรด",
+  "RATE_LIMITED": "คุณกำลังถูกจำกัดอัตรา",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "คลิกเพื่อดูไฟล์แนบ",
+  "SEARCH_THREAD_NAMES": "ค้นหาชื่อเธรด",
+  "THREADS": "เธรด",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "เธรดเก่า",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "ไม่มีเธรด",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "ไม่พลาดทุกการสนทนาด้วยเธรด ซึ่งเป็นช่องข้อความชั่วคราว",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} เธรดที่เข้าร่วม",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "ใช้งานล่าสุด {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "ไม่มีข้อความล่าสุด",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} เธรดอื่นๆ ที่ใช้งานอยู่",
+  "THREAD_BROWSER_STARTED_BY": "เริ่มต้นโดย $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "เธรด",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "เซิร์ฟเวอร์นี้มีจำนวนเธรดประกาศที่ใช้งานอยู่ครบตามจำนวนสูงสุดแล้ว โปรดเพิ่มพื้นที่โดยเก็บเธรดถาวร",
+  "TOO_MANY_MEMBERS_MESSAGE": "เธรดนี้มีจำนวนสมาชิกครบตามจำนวนสูงสุดที่เพิ่มได้แล้ว",
+  "TOO_MANY_THREADS_MESSAGE": "เซิร์ฟเวอร์นี้มีจำนวนเธรดที่ใช้งานอยู่ครบตามจำนวนสูงสุดแล้ว โปรดเพิ่มพื้นที่โดยเก็บเธรดถาวร"
+}

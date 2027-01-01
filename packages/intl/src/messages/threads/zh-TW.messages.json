@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "無法加入討論串",
+  "CANNOT_UNARCHIVE_THREAD": "無法重新公開討論串",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "此討論串已存檔。",
+  "CREATE_THREAD": "建立討論串",
+  "RATE_LIMITED": "您已受到速率限制。",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "按一下以查看附件",
+  "SEARCH_THREAD_NAMES": "搜尋討論串名稱",
+  "THREADS": "討論串",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "較舊的討論串",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "沒有討論串。",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "掌握討論串中的對話進度，這是個暫時性的文字頻道。",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} 個已加入的討論串",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "上次活躍於 {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "沒有最近的訊息",
+  "THREAD_BROWSER_OTHER_HEADER": "其他 {count} 個進行中的討論串",
+  "THREAD_BROWSER_STARTED_BY": "開啟者 $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "討論串",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "此伺服器進行中的公告討論串已達到數量上限。請存檔討論串以釋放空間。",
+  "TOO_MANY_MEMBERS_MESSAGE": "此討論串的成員數已達到上限。",
+  "TOO_MANY_THREADS_MESSAGE": "此伺服器進行中的討論串已達到數量上限。請存檔討論串以釋放空間。"
+}

@@ -1,4 +1,5 @@
 import type { Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { renderMessageMarkdown } from 'discord-mana';
 import styles from './LastMessage.module.css';
 import { Person } from './Person';
@@ -15,7 +16,7 @@ export const LastMessage = ({ message, guildId }: { message: Message; guildId: s
       <span className={styles.content}>
         {content
           ? renderMessageMarkdown(content, { kind: 'reply-preview', messageId: id, channelId })
-          : 'Click to see attachment'}
+          : intl.string(t.REPLY_QUOTE_NO_TEXT_CONTENT)}
       </span>
     </>
   );

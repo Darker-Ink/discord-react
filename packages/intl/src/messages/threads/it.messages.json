@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Impossibile partecipare al thread",
+  "CANNOT_UNARCHIVE_THREAD": "Impossibile riaprire il thread",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Questo thread è archiviato.",
+  "CREATE_THREAD": "Crea thread",
+  "RATE_LIMITED": "Le tue azioni sono limitate.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Clicca per vedere l'allegato",
+  "SEARCH_THREAD_NAMES": "Cerca nome thread",
+  "THREADS": "Thread",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "thread più vecchi",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Non ci sono thread.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Concentrati su una conversazione sola con i thread, canali testuali temporanei.",
+  "THREAD_BROWSER_JOINED_HEADER": "Fai parte di {count} thread",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Ultima attività: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Nessun messaggio recente",
+  "THREAD_BROWSER_OTHER_HEADER": "Altri {count} thread attivi",
+  "THREAD_BROWSER_STARTED_BY": "Avviato da $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Thread",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Questo server ha raggiunto il numero massimo di thread di annuncio attivi. Libera spazio archiviandone uno.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Questo thread ha raggiunto il numero massimo di membri.",
+  "TOO_MANY_THREADS_MESSAGE": "Questo server ha raggiunto il numero massimo di thread attivi. Libera spazio archiviandone uno."
+}

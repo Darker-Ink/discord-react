@@ -1,10 +1,9 @@
+import { intl, t } from '@discord-react/intl';
 import { HeaderBar, Popout, ThreadIcon } from 'discord-mana';
 import { useRef } from 'react';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { useHeaderPopout } from '@/shared/hooks/useHeaderPopout';
 import { ThreadBrowser } from './ThreadBrowser';
-
-const LABEL = 'Threads';
 
 /** The button in the channel header that shows the channel's threads. */
 export const ThreadsButton = ({ channelId }: { channelId: string }) => {
@@ -28,8 +27,8 @@ export const ThreadsButton = ({ channelId }: { channelId: string }) => {
           ref={buttonRef}
           icon={ThreadIcon}
           selected={isShown}
-          tooltip={isShown ? null : LABEL}
-          aria-label={LABEL}
+          tooltip={isShown ? null : intl.string(t.THREADS)}
+          aria-label={intl.string(t.THREADS)}
           aria-haspopup="dialog"
           aria-expanded={isShown}
         />

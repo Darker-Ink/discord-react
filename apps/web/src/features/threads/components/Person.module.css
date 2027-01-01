@@ -3,8 +3,10 @@
   margin-inline-end: 8px;
 }
 
-.label {
-  margin-inline-end: 4px;
+/* Keeps the spaces around the name. */
+.text {
+  display: flex;
+  white-space: pre;
 }
 
 .name {

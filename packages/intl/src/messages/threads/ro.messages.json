@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Nu te poți alătura firului",
+  "CANNOT_UNARCHIVE_THREAD": "Firul nu poate fi redeschis",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Acest fir este arhivat.",
+  "CREATE_THREAD": "Creează fir",
+  "RATE_LIMITED": "Ești limitat la rata de acțiuni.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Dă clic pentru a vedea atașamentul",
+  "SEARCH_THREAD_NAMES": "Caută după numele firului",
+  "THREADS": "Fire",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "fire mai vechi",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Nu există fire.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Concentrează-te pe o singură conversație cu ajutorul firelor, care sunt canale de text temporare.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} fir(e) la care te-ai alăturat",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Ultima accesare: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Nu există mesaje recente",
+  "THREAD_BROWSER_OTHER_HEADER": "Încă {count} fire active",
+  "THREAD_BROWSER_STARTED_BY": "Început de $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Fire",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Acest server a atins numărul maxim de fire active pentru anunțuri. Eliberează spațiu arhivând un fir.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Acest fir a atins numărul maxim posibil de membri.",
+  "TOO_MANY_THREADS_MESSAGE": "Acest server a atins numărul maxim de fire active. Eliberează spațiu arhivând un fir."
+}

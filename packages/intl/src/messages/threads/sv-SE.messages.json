@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Kan inte gå med i tråd",
+  "CANNOT_UNARCHIVE_THREAD": "Kan inte återöppna tråd",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Den här tråden är arkiverad.",
+  "CREATE_THREAD": "Skapa tråd",
+  "RATE_LIMITED": "Du har nått hastighetsbegränsningen.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Klicka för att visa bifogad fil",
+  "SEARCH_THREAD_NAMES": "Sök efter trådnamn",
+  "THREADS": "Trådar",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "äldre trådar",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Det finns inga trådar.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Håll fokus på en konversation med en tråd, en temporär textkanal.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} anslutna trådar",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Senast aktiv {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Inga nya meddelanden",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} andra aktiva trådar",
+  "THREAD_BROWSER_STARTED_BY": "Startades av $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Trådar",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Denna server har maximalt antal aktiva meddelandetrådar. Frigör utrymme genom att arkivera trådar.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Denna tråd har maximalt antal medlemmar.",
+  "TOO_MANY_THREADS_MESSAGE": "Denna server har maximalt antal aktiva trådar. Frigör utrymme genom att arkivera trådar."
+}

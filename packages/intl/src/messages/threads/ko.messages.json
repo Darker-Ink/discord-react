@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "스레드에 참여할 수 없어요",
+  "CANNOT_UNARCHIVE_THREAD": "스레드를 다시 열 수 없어요",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "이 스레드는 보관된 상태예요.",
+  "CREATE_THREAD": "스레드 만들기",
+  "RATE_LIMITED": "입력 속도를 제한 중이에요.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "첨부 파일을 보려면 클릭하세요",
+  "SEARCH_THREAD_NAMES": "스레드 이름 검색하기",
+  "THREADS": "스레드",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "기타 스레드",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "스레드가 없어요.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "임시 채팅 채널인 스레드로 대화에 집중해보세요.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count}개의 스레드에 참여함",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "마지막 활동 시간 {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "새 메시지 없음",
+  "THREAD_BROWSER_OTHER_HEADER": "활성화된 다른 스레드 {count}개",
+  "THREAD_BROWSER_STARTED_BY": "시작한 사람: $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "스레드",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "서버가 최대 활성 공지 스레드 수에 도달했어요. 스레드를 보관하면 여유 공간을 확보할 수 있어요.",
+  "TOO_MANY_MEMBERS_MESSAGE": "스레드가 최대 멤버 수에 도달했어요.",
+  "TOO_MANY_THREADS_MESSAGE": "서버가 최대 활성 스레드 수에 도달했어요. 스레드를 보관하면 여유 공간을 확보할 수 있어요."
+}

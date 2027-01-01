@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Impossible de rejoindre le fil",
+  "CANNOT_UNARCHIVE_THREAD": "Impossible de rouvrir le fil",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Ce fil est archivé.",
+  "CREATE_THREAD": "Créer un fil",
+  "RATE_LIMITED": "Ton nombre d'actions est limité.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Clique pour voir les pièces jointes",
+  "SEARCH_THREAD_NAMES": "Rechercher un nom de fil",
+  "THREADS": "Fils",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "anciens fils",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Il n’y a aucun fil.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Concentre toute ton attention sur une conversation dans un salon textuel temporaire, autrement appelé « fil ».",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} fils rejoints",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Dernière activité : {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Pas de messages récents",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} autres fils actifs",
+  "THREAD_BROWSER_STARTED_BY": "Commencé par $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Fils",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Ce serveur a atteint le nombre maximum de fils d'annonces actifs. Fais de la place en archivant un fil.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Ce fil a atteint le nombre maximal de membres possibles.",
+  "TOO_MANY_THREADS_MESSAGE": "Ce serveur a atteint le nombre maximum de fils actifs. Fais de la place en archivant un fil."
+}

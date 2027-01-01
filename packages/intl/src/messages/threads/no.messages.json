@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Kan ikke bli med i tråd",
+  "CANNOT_UNARCHIVE_THREAD": "Kan ikke åpne tråden på nytt",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Tråden er arkivert.",
+  "CREATE_THREAD": "Opprett tråd",
+  "RATE_LIMITED": "Du får begrenset hastighet.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Klikk for å se vedlegget",
+  "SEARCH_THREAD_NAMES": "Søk etter trådnavn",
+  "THREADS": "Tråder",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "eldre tråder",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Det finnes ingen tråder.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Bruk en tråd, en midlertidig tekstkanal, hvis det er noe bestemt du vil snakke om.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} ble med i tråder",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Sist aktiv for {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Ingen nylige meldinger",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} andre aktive tråder",
+  "THREAD_BROWSER_STARTED_BY": "Startet av $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Tråder",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Denne serveren har nådd grensen for maksimalt antall aktive kunngjøringstråder. Frigjør plass ved å arkivere en tråd.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Denne tråden har nådd grensen for maksimalt antall medlemmer.",
+  "TOO_MANY_THREADS_MESSAGE": "Denne serveren har nådd grensen for maksimalt antall aktive tråder. Frigjør plass ved å arkivere en tråd."
+}

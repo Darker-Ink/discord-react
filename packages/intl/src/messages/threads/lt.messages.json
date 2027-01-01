@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Negalima prisijungti prie gijos",
+  "CANNOT_UNARCHIVE_THREAD": "Negalima iš naujo atidaryti gijos",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Ši gija suarchyvuota.",
+  "CREATE_THREAD": "Sukurti giją",
+  "RATE_LIMITED": "Tu esi ribojamas.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Jeigu nori peržiūrėti priedą, spustelėk",
+  "SEARCH_THREAD_NAMES": "Ieškoti gijos pavadinimo",
+  "THREADS": "Gijos",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "senesnės gijos",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Gijų nėra.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Išlik susikoncentravęs (-usi) į pokalbį gijose – laikinuose tekstinių pokalbių kanaluose.",
+  "THREAD_BROWSER_JOINED_HEADER": "Gijos, prie kurių prisijungei: {count}",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Paskutinį kartą aktyvi {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Nėra nesenų žinučių",
+  "THREAD_BROWSER_OTHER_HEADER": "Kitų aktyvių gijų: {count}",
+  "THREAD_BROWSER_STARTED_BY": "Pradėjo $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Gijos",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Šis serveris pasiekė maksimalų aktyvių skelbimų gijų skaičių. Atlaisvink vietos, suarchyvuodamas giją.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Ši gija pasiekė maksimalų galimų naudotojų skaičių.",
+  "TOO_MANY_THREADS_MESSAGE": "Šis serveris pasiekė maksimalų galimų gijų skaičių. Atlaisvink vietos, suarchyvuodamas giją."
+}

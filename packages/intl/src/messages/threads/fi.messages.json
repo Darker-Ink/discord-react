@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Ketjuun ei voi liittyä",
+  "CANNOT_UNARCHIVE_THREAD": "Ketjua ei voi avata uudelleen",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Tämä ketju on arkistoitu.",
+  "CREATE_THREAD": "Luo ketju",
+  "RATE_LIMITED": "Toimintatiheyttäsi on tällä hetkellä rajoitettu.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Katso liite napsauttamalla",
+  "SEARCH_THREAD_NAMES": "Etsi ketjun nimeä",
+  "THREADS": "Ketjut",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "vanhemmat ketjut",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Ketjuja ei ole.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Pidä keskustelu keskiössä ketjun, tilapäisen tekstikanavan, avulla.",
+  "THREAD_BROWSER_JOINED_HEADER": "Mukana {count} ketjussa",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Viimeksi aktiivisena: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Ei viimeaikaisia viestejä",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} muuta aktiivista ketjua",
+  "THREAD_BROWSER_STARTED_BY": "Aloittanut $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Ketjut",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Tällä palvelimella on suurin mahdollinen määrä aktiivisia ilmoitusketjuja. Vapauta tilaa arkistoimalla ketju.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Tämän ketjun jäsenten enimmäismäärä on täynnä.",
+  "TOO_MANY_THREADS_MESSAGE": "Tällä palvelimella on suurin mahdollinen määrä aktiivisia ketjuja. Vapauta tilaa arkistoimalla ketju."
+}

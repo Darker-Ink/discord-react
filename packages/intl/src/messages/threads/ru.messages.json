@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Невозможно присоединиться к ветке",
+  "CANNOT_UNARCHIVE_THREAD": "Вы не можете повторно открыть эту ветку",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Эта ветка заархивирована.",
+  "CREATE_THREAD": "Создать ветку",
+  "RATE_LIMITED": "Вы превысили допустимый лимит.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Нажмите, чтобы посмотреть вложение",
+  "SEARCH_THREAD_NAMES": "Поиск по названию ветки",
+  "THREADS": "Ветки",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "старые ветки",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Нет веток.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Не отвлекайтесь от беседы с помощью веток — временных текстовых каналов.",
+  "THREAD_BROWSER_JOINED_HEADER": "Участие в ветках: {count}",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Последняя активность: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Нет недавних сообщений",
+  "THREAD_BROWSER_OTHER_HEADER": "Другие активные ветки: {count}",
+  "THREAD_BROWSER_STARTED_BY": "Начато: $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Ветки",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "На сервере достигнуто максимальное количество веток с объявлениями. Заархивируйте часть из них.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Достигнуто максимальное количество участников ветки.",
+  "TOO_MANY_THREADS_MESSAGE": "На сервере достигнуто максимальное количество активных веток. Заархивируйте часть из них."
+}

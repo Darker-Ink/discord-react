@@ -1,4 +1,5 @@
 import { Permissions, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Button, Dialog, Heading, SearchBar, ThreadIcon } from 'discord-mana';
 import { useState } from 'react';
 import { useLocation } from 'wouter';
@@ -42,12 +43,12 @@ export const ThreadBrowser = ({ channel, onClose }: ThreadBrowserProps) => {
   const listProps = { channelId: channel.id, onOpen: openThread, onCreate: canCreate ? createThread : undefined };
 
   return (
-    <Dialog className={styles.browser} aria-label="Threads">
+    <Dialog className={styles.browser} aria-label={intl.string(t.THREAD_BROWSER_TITLE)}>
       <header className={styles.header}>
         <ThreadIcon color="currentColor" className={styles.icon} />
 
         <Heading variant="heading-sm/semibold" className={styles.title}>
-          Threads
+          {intl.string(t.THREAD_BROWSER_TITLE)}
         </Heading>
 
         {can(Permissions.ReadMessageHistory) && (
@@ -57,8 +58,8 @@ export const ThreadBrowser = ({ channel, onClose }: ThreadBrowserProps) => {
                 size="sm"
                 autoFocus
                 query={query}
-                placeholder="Search for Thread Name"
-                aria-label="Search for Thread Name"
+                placeholder={intl.string(t.SEARCH_THREAD_NAMES)}
+                aria-label={intl.string(t.SEARCH_THREAD_NAMES)}
                 onChange={changeQuery}
                 onClear={() => changeQuery('')}
                 onKeyDown={({ key }) => key === 'Enter' && setSearchedName(query.trim())}
@@ -69,7 +70,7 @@ export const ThreadBrowser = ({ channel, onClose }: ThreadBrowserProps) => {
 
         {canCreate && (
           <div className={styles.create}>
-            <Button size="sm" text="Create" onClick={createThread} />
+            <Button size="sm" text={intl.string(t.CREATE)} onClick={createThread} />
           </div>
         )}
       </header>

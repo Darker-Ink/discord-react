@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Не можеш да се присъединиш към тема",
+  "CANNOT_UNARCHIVE_THREAD": "Темата не може да се отвори отново",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Тази тема е архивирана.",
+  "CREATE_THREAD": "Създаване на тема",
+  "RATE_LIMITED": "Скоростта ти се ограничава.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Кликни, за да видиш прикачения файл",
+  "SEARCH_THREAD_NAMES": "Търсене на име на тема",
+  "THREADS": "Теми",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "по-стари теми",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Няма теми.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Запази концентрация върху разговора в тази тема – временен текстови канал.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} теми, към които се присъедини",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Последно активирано в {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Няма скорошни съобщения",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} други активни теми",
+  "THREAD_BROWSER_STARTED_BY": "Стартирана от $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Теми",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Този сървър достигна максималния възможен брой активни теми за известия. Освободи място, като архивираш някоя тема.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Тази тема достигна максималния възможен брой членове.",
+  "TOO_MANY_THREADS_MESSAGE": "Този сървър достигна максималния възможен брой активни теми. Освободи място, като архивираш някоя тема."
+}

@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "थ्रेड जॉइन नहीं कर सकते",
+  "CANNOT_UNARCHIVE_THREAD": "थ्रेड को फ़िर से नहीं खोल सकते",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "ये थ्रेड आर्काइव किया गया है.",
+  "CREATE_THREAD": "थ्रेड क्रिएट करें",
+  "RATE_LIMITED": "आपको कुछ समय के लिए कोशिश करने से रोका गया है.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "अटैचमेंट देखने के लिए क्लिक करें",
+  "SEARCH_THREAD_NAMES": "थ्रेड के नाम को सर्च करें",
+  "THREADS": "थ्रेड्स",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "पुरानी थ्रेड्स",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "यहां कोई थ्रेड्स नहीं हैं.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "थ्रेड यानी अस्थायी टेक्स्ट चैनल की मदद से किसी बातचीत पर पूरा ध्यान दें.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} जॉइन्ड थ्रेड्स",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "पिछली बार एक्टिव थे {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "हाल में कोई मैसेज नहीं आए हैं",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} अन्य एक्टिव थ्रेड्स",
+  "THREAD_BROWSER_STARTED_BY": "$[](authorHook) ने स्टार्ट किया",
+  "THREAD_BROWSER_TITLE": "थ्रेड्स",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "यह सर्वर एक्टिव अनाउंसमेंट थ्रेड्स की अधिकतम संख्या तक पहुंच गया है. थ्रेड को आर्काइव करके स्पेस खाली करें.",
+  "TOO_MANY_MEMBERS_MESSAGE": "यह थ्रेड मेम्बर्स की अधिकतम संभव संख्या तक पहुंच गया है.",
+  "TOO_MANY_THREADS_MESSAGE": "यह सर्वर एक्टिव थ्रेड्स की अधिकतम संख्या तक पहुंच गया है. थ्रेड को आर्काइव करके स्पेस खाली करें."
+}

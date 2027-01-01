@@ -1,4 +1,5 @@
 import { getSnowflakeTime, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { formatTimeAgo, Text, ThreadIcon, useMessageI18n } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useUser } from '@/shared/hooks/useEntities';
@@ -17,7 +18,12 @@ export const ThreadActivity = ({ thread }: { thread: Channel }) => {
   if (!thread.thread_metadata?.archived) {
     return (
       <Text variant="body-sm/normal" className={styles.line}>
-        {lastMessage ? <LastMessage message={lastMessage} guildId={guildId} /> : 'No recent messages'}
+        {lastMessage ? (
+          <LastMessage message={lastMessage} guildId={guildId} />
+        ) : (
+          intl.string(t.THREAD_BROWSER_NO_RECENT_MESSAGES)
+        )}
+
         &nbsp; • &nbsp;{time}
       </Text>
     );
@@ -27,7 +33,7 @@ export const ThreadActivity = ({ thread }: { thread: Channel }) => {
     <Text variant="body-sm/normal" className={styles.line}>
       {owner ? (
         <>
-          <Person user={owner} guildId={guildId} label="Started by" />
+          <Person user={owner} guildId={guildId} text={t.THREAD_BROWSER_STARTED_BY} />
           <span className={styles.bullet}>•</span>
         </>
       ) : (
@@ -36,7 +42,7 @@ export const ThreadActivity = ({ thread }: { thread: Channel }) => {
         </span>
       )}
 
-      <span>Last active {time}</span>
+      <span>{intl.format(t.THREAD_BROWSER_LAST_ACTIVE_TIME, { time })}</span>
     </Text>
   );
 };

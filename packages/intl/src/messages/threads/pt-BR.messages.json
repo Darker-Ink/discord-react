@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Não foi possível entrar no tópico",
+  "CANNOT_UNARCHIVE_THREAD": "Não é possível reabrir o tópico",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Este tópico foi arquivado.",
+  "CREATE_THREAD": "Criar tópico",
+  "RATE_LIMITED": "Suas ações estão sendo limitadas.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Clique para ver anexo",
+  "SEARCH_THREAD_NAMES": "Procurar nome do tópico",
+  "THREADS": "Tópicos",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "tópicos antigos",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Não há tópicos.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Mantenha o foco em uma conversa com um tópico - um canal de texto temporário.",
+  "THREAD_BROWSER_JOINED_HEADER": "Entrou em {count} tópicos",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Ativo pela ultima vez em {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Sem mensagens recentes",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} outros tópicos ativos",
+  "THREAD_BROWSER_STARTED_BY": "Iniciada por $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Tópicos",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Este servidor atingiu o máximo de tópicos de anúncio ativos. Arquive alguns para liberar espaço.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Este tópico atingiu o número máximo de membros.",
+  "TOO_MANY_THREADS_MESSAGE": "Este servidor atingiu o máximo de tópicos ativos. Arquive alguns para liberar espaço."
+}

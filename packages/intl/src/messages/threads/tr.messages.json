@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Alt başlığa katılamadın",
+  "CANNOT_UNARCHIVE_THREAD": "Alt başlık tekrar açılamıyor",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Bu alt başlık arşivlendi.",
+  "CREATE_THREAD": "Alt Başlık Oluştur",
+  "RATE_LIMITED": "Hızın sınırlandı.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Eki görmek için tıkla",
+  "SEARCH_THREAD_NAMES": "Alt Başlık Adı Ara",
+  "THREADS": "Alt Başlıklar",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "eski alt başlıklar",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Alt başlık yok.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Geçici metin kanalları olan alt başlıklarla konuya odaklan.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} alt başlığa katıldın",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Son aktivite: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Yeni mesaj yok",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} tane daha aktif alt başlık",
+  "THREAD_BROWSER_STARTED_BY": "$[](authorHook) tarafından başlatıldı",
+  "THREAD_BROWSER_TITLE": "Alt Başlıklar",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Bu sunucu maksimum aktif duyuru alt başlığı sayısına ulaştı. Bir alt başlığı arşivleyerek yer aç.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Bu alt başlık, mümkün olan maksimum üye sayısına ulaştı.",
+  "TOO_MANY_THREADS_MESSAGE": "Bu sunucu maksimum aktif alt başlık sayısına ulaştı. Bir alt başlığı arşivleyerek yer aç."
+}

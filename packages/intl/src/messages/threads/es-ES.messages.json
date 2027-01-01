@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "No puedes unirte al hilo",
+  "CANNOT_UNARCHIVE_THREAD": "No puedes reabrir un hilo",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Este hilo está archivado.",
+  "CREATE_THREAD": "Crear hilo",
+  "RATE_LIMITED": "Hemos limitado tu velocidad.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Haz clic para ver el archivo adjunto",
+  "SEARCH_THREAD_NAMES": "Buscar nombre del hilo",
+  "THREADS": "Hilos",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "hilos antiguos",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "No hay hilos.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Sigue atento a una conversación con un hilo, un canal de texto temporal.",
+  "THREAD_BROWSER_JOINED_HEADER": "unido a {count} hilos",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Activo por última vez {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "No hay mensajes recientes",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} hilos activos más",
+  "THREAD_BROWSER_STARTED_BY": "Empezado por $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Hilos",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Este servidor ha alcanzado el número máximo de hilos de anuncios activos. Libera algo de espacio archivando un hilo.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Este hilo ha alcanzado el número máximo de miembros posible.",
+  "TOO_MANY_THREADS_MESSAGE": "Este servidor ha alcanzado el número máximo de hilos activos. Libera algo de espacio archivando un hilo."
+}

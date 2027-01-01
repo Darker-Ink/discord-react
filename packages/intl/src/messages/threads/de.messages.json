@@ -1,0 +1,20 @@
+{
+  "CANNOT_JOIN_THREAD": "Du kannst dem Thread nicht beitreten.",
+  "CANNOT_UNARCHIVE_THREAD": "Du kannst den Thread nicht wieder öffnen.",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Dieser Thread ist archiviert.",
+  "CREATE_THREAD": "Thread erstellen",
+  "RATE_LIMITED": "Deine Aktionsrate wird begrenzt.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Klicken, um Anhang anzuzeigen",
+  "SEARCH_THREAD_NAMES": "Suche nach Threadname",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "ältere Threads",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Hier gibt es keine Threads.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Konzentriere dich mithilfe eines Threads – eines temporären Textkanals – auf ein Gespräch.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} Thread(s) beigetreten",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Zuletzt aktiv: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Keine aktuellen Nachrichten",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} weitere aktive Threads",
+  "THREAD_BROWSER_STARTED_BY": "Begonnen von $[](authorHook)",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Dieser Server hat die maximale Anzahl an aktiven Ankündigungs-Threads erreicht. Schaffe Platz, indem du einen Thread archivierst.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Dieser Thread hat die maximale Anzahl an Mitgliedern erreicht.",
+  "TOO_MANY_THREADS_MESSAGE": "Dieser Server hat die maximale Anzahl an aktiven Threads erreicht. Schaffe Platz, indem du einen Thread archivierst."
+}

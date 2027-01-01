@@ -1,42 +1,39 @@
 import { APIError } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert } from '@/features/modals';
 
 /** discord-api-types doesn't have this one. */
 const TOO_MANY_MEMBERS = 30_033;
 
-const FAILED = { title: 'Error', subtitle: 'An error occurred, please try again.' };
-
-const describeLimit = (kind: string) => {
-  return `This server has reached the maximum number of ${kind}. Free up space by archiving a thread.`;
-};
+const getFailure = () => ({ title: intl.string(t.ERROR), subtitle: intl.string(t.ERROR_OCCURRED_TRY_AGAIN) });
 
 const getReopenError = ({ code, status }: APIError) => {
   if (code === RESTJSONErrorCodes.MaximumActiveThreads) {
-    return describeLimit('active threads');
+    return t.TOO_MANY_THREADS_MESSAGE;
   }
 
   if (code === RESTJSONErrorCodes.MaximumActiveAnnouncementThreads) {
-    return describeLimit('active announcement threads');
+    return t.TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE;
   }
 
   if (status === 429) {
-    return 'You are being rate limited.';
+    return t.RATE_LIMITED;
   }
 
-  return status === 403 ? 'This thread is archived.' : undefined;
+  return status === 403 ? t.CANNOT_UNARCHIVE_THREAD_NO_PERMISSION : undefined;
 };
 
 export const threadAlerts = {
   reopenFailed: defineAlert(({ error }: { error: unknown }) => {
-    const subtitle = error instanceof APIError ? getReopenError(error) : undefined;
+    const message = error instanceof APIError ? getReopenError(error) : undefined;
 
-    return subtitle ? { title: 'Cannot reopen thread', subtitle } : FAILED;
+    return message ? { title: intl.string(t.CANNOT_UNARCHIVE_THREAD), subtitle: intl.string(message) } : getFailure();
   }),
 
   joinFailed: defineAlert(({ error }: { error: unknown }) => {
     return error instanceof APIError && error.code === TOO_MANY_MEMBERS
-      ? { title: 'Cannot join thread', subtitle: 'This thread has reached the maximum possible number of members.' }
-      : FAILED;
+      ? { title: intl.string(t.CANNOT_JOIN_THREAD), subtitle: intl.string(t.TOO_MANY_MEMBERS_MESSAGE) }
+      : getFailure();
   }),
 };

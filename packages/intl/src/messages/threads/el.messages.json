@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Αδυναμία συμμετοχής στο νήμα",
+  "CANNOT_UNARCHIVE_THREAD": "Δεν είναι δυνατό να ανοίξει ξανά το νήμα",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Αυτό το νήμα έχει αρχειοθετηθεί.",
+  "CREATE_THREAD": "Δημιουργία νήματος",
+  "RATE_LIMITED": "Έχει περιοριστεί η κίνησή σου.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Κάνε κλικ για να δεις το συνημμένο",
+  "SEARCH_THREAD_NAMES": "Αναζήτηση για όνομα νήματος",
+  "THREADS": "Νήματα",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "παλαιότερα νήματα",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Δεν υπάρχουν νήματα.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Εστίασε σε μια συζήτηση με ένα νήμα - ένα προσωρινό κανάλι κειμένου.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} νήματα όπου συμμετέχεις",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Τελευταία δραστηριότητα στις {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Δεν υπάρχουν πρόσφατα μηνύματα",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} άλλα ενεργά νήματα",
+  "THREAD_BROWSER_STARTED_BY": "Ξεκίνησε από τον χρήστη $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Νήματα",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Αυτός ο διακομιστής έφτασε τον μέγιστο αριθμό ενεργών νημάτων ανακοινώσεων. Ελευθέρωσε χώρο αρχειοθετώντας ένα νήμα.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Αυτό το νήμα έχει φτάσει τον μέγιστο δυνατό αριθμό μελών.",
+  "TOO_MANY_THREADS_MESSAGE": "Αυτός ο διακομιστής έφτασε τον μέγιστο αριθμό ενεργών νημάτων. Ελευθέρωσε χώρο αρχειοθετώντας ένα νήμα."
+}

@@ -1,4 +1,5 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { ListThin, Spinner, type ListScrollerHandle } from 'discord-mana';
 import { useRef } from 'react';
 import { useActiveThreads } from '@/features/threads/hooks/useActiveThreads';
@@ -24,8 +25,6 @@ export interface ThreadListProps {
   onCreate?: () => void;
 }
 
-const formatCount = (count: number, name: string) => `${count} ${name}${count === 1 ? '' : 's'}`;
-
 /** The active threads of a channel, then the older ones. */
 export const ThreadList = ({ channelId, onOpen, onCreate }: ThreadListProps) => {
   const listRef = useRef<ListScrollerHandle>(null);
@@ -33,9 +32,15 @@ export const ThreadList = ({ channelId, onOpen, onCreate }: ThreadListProps) => 
   const { threadIds, status, loadMore } = useThreadSearch(channelId, { isArchived: true });
 
   const sections = [
-    { title: formatCount(joined.length, 'joined thread'), ids: joined.map(({ id }) => id) },
-    { title: formatCount(others.length, 'other active thread'), ids: others.map(({ id }) => id) },
-    { title: 'older threads', ids: threadIds },
+    {
+      title: intl.formatToPlainString(t.THREAD_BROWSER_JOINED_HEADER, { count: joined.length }),
+      ids: joined.map(({ id }) => id),
+    },
+    {
+      title: intl.formatToPlainString(t.THREAD_BROWSER_OTHER_HEADER, { count: others.length }),
+      ids: others.map(({ id }) => id),
+    },
+    { title: intl.string(t.THREAD_BROWSER_ARCHIVED_HEADER), ids: threadIds },
   ].filter(({ ids }) => ids.length > 0);
 
   if (sections.length === 0) {

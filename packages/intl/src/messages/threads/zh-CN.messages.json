@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "无法加入子区",
+  "CANNOT_UNARCHIVE_THREAD": "无法重新开启子区",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "该子区已归档。",
+  "CREATE_THREAD": "创建子区",
+  "RATE_LIMITED": "您已受到速率限制。",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "点击查看附件",
+  "SEARCH_THREAD_NAMES": "搜索子区名",
+  "THREADS": "子区",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "更早的子区",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "这里没有子区。",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "在子区，一个临时的文字频道中，专注于一段对话。",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} 个加入的子区",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "最后活跃时间 {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "无最近消息",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} 个其它活跃子区",
+  "THREAD_BROWSER_STARTED_BY": "开始于 $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "子区",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "该服务器已达到最大活跃公告子区数。归档一个子区以释放空间。",
+  "TOO_MANY_MEMBERS_MESSAGE": "该子区已达到最大成员数。",
+  "TOO_MANY_THREADS_MESSAGE": "该服务器已达到最大活跃子区数。归档一个子区以释放空间。"
+}

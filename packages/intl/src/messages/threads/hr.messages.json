@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Nije moguće pridružiti se u ovu nit",
+  "CANNOT_UNARCHIVE_THREAD": "Nije moguće ponovo otvoriti nit",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Ova je nit arhivirana.",
+  "CREATE_THREAD": "Stvori nit",
+  "RATE_LIMITED": "Ograničena ti je brzina djelovanja.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Klikni kako bi se prilog prikazao",
+  "SEARCH_THREAD_NAMES": "Traži naziv niti",
+  "THREADS": "Niti",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "starije niti",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Nema niti.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Kada imate niti, ostajete koncentrirani na ono o čemu je riječ – to je kao privremeni tekstualni kanal.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} spojenih niti",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Posljednja aktivnost {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Nema nedavnih poruka",
+  "THREAD_BROWSER_OTHER_HEADER": "Ostale aktivne niti: {count}",
+  "THREAD_BROWSER_STARTED_BY": "Započeo $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Niti",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Ovaj je server dosegao maksimalan broj aktivnih niti za najave. Oslobodi prostor arhiviranjem niti.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Ova je nit dosegla najveći mogući broj članova.",
+  "TOO_MANY_THREADS_MESSAGE": "Ovaj je server dosegao maksimalan broj aktivnih niti. Oslobodi prostor arhiviranjem niti."
+}

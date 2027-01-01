@@ -1,0 +1,20 @@
+{
+  "CANNOT_JOIN_THREAD": "Kan niet aan thread meedoen",
+  "CANNOT_UNARCHIVE_THREAD": "Kan thread niet opnieuw openen",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Deze thread is gearchiveerd.",
+  "CREATE_THREAD": "Thread creëren",
+  "RATE_LIMITED": "Je wordt rate-beperkt.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Klik om de bijlage te zien",
+  "SEARCH_THREAD_NAMES": "Zoek naar threadnaam",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "oudere threads",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Er zijn geen threads.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Blijf gefocust op een gesprek met een thread - een tijdelijk tekstkanaal.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} threads waaraan je deelneemt",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Laatst actief: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Geen recente berichten",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} andere actieve threads",
+  "THREAD_BROWSER_STARTED_BY": "Begonnen door $[](authorHook)",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "Deze server heeft het maximale aantal actieve aankondigingsthreads bereikt. Maak ruimte vrij door een thread te archiveren.",
+  "TOO_MANY_MEMBERS_MESSAGE": "Deze thread heeft het maximale aantal leden bereikt.",
+  "TOO_MANY_THREADS_MESSAGE": "Deze server heeft het maximale aantal actieve threads bereikt. Maak ruimte vrij door een thread te archiveren."
+}

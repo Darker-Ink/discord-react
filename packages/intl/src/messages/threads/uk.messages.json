@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Не можна приєднатися до гілки",
+  "CANNOT_UNARCHIVE_THREAD": "Ви не можете повторно відкрити цю гілку",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Цю гілку заархівовано.",
+  "CREATE_THREAD": "Створити гілку",
+  "RATE_LIMITED": "Ти перевищив дозволений ліміт.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Натисни, щоби побачити вкладення",
+  "SEARCH_THREAD_NAMES": "Пошук по назві гілки",
+  "THREADS": "Гілки",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "старі гілки",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Немає гілок.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "Зосередьтеся на спілкуванні в гілці — тимчасовому текстовому каналі.",
+  "THREAD_BROWSER_JOINED_HEADER": "Гілок, до яких ти приєднався: {count}",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Остання активність: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Немає нещодавніх повідомлень",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} інших активних гілок",
+  "THREAD_BROWSER_STARTED_BY": "Розпочато користувачем$[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Гілки",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "На цьому сервері максимальна кількість активних гілок з оголошеннями. Заархівуй гілку, щоби звільнити місце.",
+  "TOO_MANY_MEMBERS_MESSAGE": "У цій гілці максимальна кількість учасників.",
+  "TOO_MANY_THREADS_MESSAGE": "На цьому сервері максимальна кількість активних гілок. Заархівуй гілку, щоби звільнити місце."
+}

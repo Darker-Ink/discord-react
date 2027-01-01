@@ -1,0 +1,22 @@
+{
+  "CANNOT_JOIN_THREAD": "Nem lehet csatlakozni a gondolatmenethez",
+  "CANNOT_UNARCHIVE_THREAD": "A gondolatmenet nem nyitható meg újra",
+  "CANNOT_UNARCHIVE_THREAD_NO_PERMISSION": "Ezt a gondolatmenetet archiválták.",
+  "CREATE_THREAD": "Gondolatmenet létrehozása",
+  "RATE_LIMITED": "Jelenleg sebességkorlátozás alatt vagy.",
+  "REPLY_QUOTE_NO_TEXT_CONTENT": "Kattints a csatolmány megtekintéséhez",
+  "SEARCH_THREAD_NAMES": "Gondolatmenet nevének keresése",
+  "THREADS": "Gondolatmenetek",
+  "THREAD_BROWSER_ARCHIVED_HEADER": "régebbi gondolatmenetek",
+  "THREAD_BROWSER_EMPTY_STATE_HEADER": "Itt nincsenek gondolatmenetek.",
+  "THREAD_BROWSER_EMPTY_STATE_SUBTEXT_REDESIGN": "A gondolatmenetekkel – azaz ideiglenes szöveges csatornákkal – témánál maradhatsz.",
+  "THREAD_BROWSER_JOINED_HEADER": "{count} gondolatmenetbe léptél be",
+  "THREAD_BROWSER_LAST_ACTIVE_TIME": "Legutóbb aktív: {time}",
+  "THREAD_BROWSER_NO_RECENT_MESSAGES": "Nincsenek friss üzenetek",
+  "THREAD_BROWSER_OTHER_HEADER": "{count} további aktív gondolatmenet",
+  "THREAD_BROWSER_STARTED_BY": "Elindító: $[](authorHook)",
+  "THREAD_BROWSER_TITLE": "Gondolatmenetek",
+  "TOO_MANY_ANNOUNCEMENT_THREADS_MESSAGE": "A szerver elérte a lehetséges aktív közlemény gondolatmenetek számának maximumát. Szabadíts fel helyet gondolatmenetek archiválásával.",
+  "TOO_MANY_MEMBERS_MESSAGE": "A gondolatmenet elérte a lehetséges felhasználók számának maximumát.",
+  "TOO_MANY_THREADS_MESSAGE": "A szerver elérte a lehetséges aktív gondolatmenetek számának maximumát. Szabadíts fel helyet gondolatmenetek archiválásával."
+}
