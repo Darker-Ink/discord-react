@@ -43,6 +43,8 @@ export const DEFAULT_MEDIA_I18N = {
   DESCRIPTION_ALT_TEXT: 'Description (Alt Text)',
   MEDIA_DETAILS_SIZE: (width: number | null | undefined, height: number | null | undefined, fileSize: string) =>
     `${width}x${height} (${fileSize})`,
+  FILE_SIZE_MB: (size: number) => `${size} MB`,
+  FILE_SIZE_GB: (size: number) => `${size} GB`,
   COPY_ATTACHMENT_ID: 'Copy Attachment ID',
   COPIED_TO_CLIPBOARD: 'Copied to clipboard.',
   LINK_COPIED: 'Link Copied!',

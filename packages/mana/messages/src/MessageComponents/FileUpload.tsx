@@ -3,6 +3,8 @@ import clsx from 'clsx';
 import { Clickable, Text, Tooltip, tokens, useManaContext } from '@discord-mana/components';
 import { CircleCheckIcon, FileUpIcon, TrashIcon } from '@discord-mana/icons';
 import { AttachmentFileIcon } from '../attachments/FileAttachment';
+import { useMediaContext } from '../media/MediaContext';
+import { formatRoundedFileSize } from '../media/utils/roundedFileSize';
 import { useMessageI18n } from '../Message/messageI18n';
 import { useComponentContext, useComponentState } from './ComponentState';
 import { ComponentType, type FileUploadComponent } from './types';
@@ -34,9 +36,6 @@ const formatTypes = (fileTypes: string[] | undefined, i18n: ReturnType<typeof us
   parts.push(...fileTypes.filter((type) => type.startsWith('.')).sort());
   return parts.length === 0 ? null : new Intl.ListFormat(locale, { type: 'disjunction' }).format(parts);
 };
-
-/** "20 MB" (binary megabytes, like the client's upload limits). */
-const formatUploadSize = (bytes: number) => `${+(bytes / 1024 / 1024).toFixed(2)} MB`;
 
 const DropArea = ({
   dropping,
@@ -142,7 +141,9 @@ const matchesTypes = (file: File, extensions: string[]) =>
 export const FileUpload = (component: FileUploadComponent) => {
   const { minValues = 1, maxValues = 1, fileTypes } = component;
   const i18n = useMessageI18n();
+  const { i18n: mediaI18n } = useMediaContext();
   const context = useComponentContext();
+  const maxUploadSize = Math.max(DEFAULT_MAX_UPLOAD_SIZE, context.maxUploadSize ?? 0);
   if (context?.modal == null) throw new Error('FileUploadActionComponent requires modalCustomId from context');
   const { state, executeStateUpdate, error } = useComponentState(component);
   const { locale } = useManaContext();
@@ -216,7 +217,7 @@ export const FileUpload = (component: FileUploadComponent) => {
           minValues={minValues}
           maxValues={maxValues}
           types={types}
-          maxSize={formatUploadSize(Math.max(DEFAULT_MAX_UPLOAD_SIZE, context.maxUploadSize ?? 0))}
+          maxSize={formatRoundedFileSize(maxUploadSize / 1024, mediaI18n, 1024)}
         />
       )}
       {files.length > 0 && (

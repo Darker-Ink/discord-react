@@ -11,6 +11,7 @@ const TRANSLATED = [
   'app/layout/**',
   'app/screens/**',
   'features/auth/**',
+  'features/language/**',
   'features/pins/**',
   'features/search/**',
   'features/server-settings/**',

@@ -44,6 +44,8 @@ export const createMediaText = (): MediaI18n => ({
   SIZE: intl.string(t.UNKNOWN_1eb6a265bbfdd7dc),
   DESCRIPTION_ALT_TEXT: intl.string(t.ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL),
   MEDIA_DETAILS_SIZE: DEFAULT_MEDIA_I18N.MEDIA_DETAILS_SIZE,
+  FILE_SIZE_MB: (size) => intl.formatToPlainString(t.FILE_SIZE_MB, { size }),
+  FILE_SIZE_GB: (size) => intl.formatToPlainString(t.FILE_SIZE_GB, { size }),
   COPY_ATTACHMENT_ID: intl.string(t.COPY_ID_ATTACHMENT),
   COPIED_TO_CLIPBOARD: intl.string(t.COPIED_TEXT),
   LINK_COPIED: intl.string(t.COPIED_LINK),

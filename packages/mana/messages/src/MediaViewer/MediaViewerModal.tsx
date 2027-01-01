@@ -59,6 +59,7 @@ import { getAttachmentSrc, isImageLoaded, loadImage } from '../media/mediaUrl';
 import { getMediaViewerMaxSize, preloadZoomedImage } from '../media/preload';
 import { hasDimensions } from '../media/sizing';
 import { getAttachmentFileName } from '../media/utils/filesize';
+import { formatRoundedFileSize } from '../media/utils/roundedFileSize';
 import type { MediaViewerItem } from '../media/mediaViewerTypes';
 import { MediaViewerChrome, MediaViewerChromeMode } from './MediaViewerChrome';
 import {
@@ -499,13 +500,6 @@ const copyText = async (text: string, onSuccess?: () => void, onError?: () => vo
   }
 };
 
-// The client's file size format for details (`1 MB`, `1.5 GB`), from kilobytes.
-const formatDetailsSize = (kilobytes: number) => {
-  const megabytes = Math.ceil(kilobytes / 1000);
-  if (megabytes < 1000) return `${megabytes} MB`;
-  return `${Math.round((10 * megabytes) / 1000) / 10} GB`;
-};
-
 export interface MediaViewerMoreMenuOptions {
   /** Discord's developer mode: adds "Copy Attachment ID" (and shows the More button even without other items). */
   developerMode?: boolean;
@@ -564,7 +558,7 @@ const MoreMenu = ({
         {detailItem(
           i18n.SIZE,
           'size',
-          i18n.MEDIA_DETAILS_SIZE(item.width, item.height, formatDetailsSize((attachment.size ?? 0) / 1000)),
+          i18n.MEDIA_DETAILS_SIZE(item.width, item.height, formatRoundedFileSize((attachment.size ?? 0) / 1000, i18n)),
         )}
         {detailItem(i18n.DESCRIPTION_ALT_TEXT, 'alt', item.alt, 2)}
       </MenuItem>
