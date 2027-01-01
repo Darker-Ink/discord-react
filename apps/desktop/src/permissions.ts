@@ -1,8 +1,14 @@
 import { session } from 'electron';
 import { isAppUrl } from './appUrl';
 
-/** The microphone, camera and screen come with voice. */
-const ALLOWED = new Set(['notifications', 'clipboard-sanitized-write']);
+/** `media` is the microphone and camera. What a shared screen shows is up to `screens`. */
+const ALLOWED = new Set([
+  'notifications',
+  'clipboard-sanitized-write',
+  'media',
+  'display-capture',
+  'speaker-selection',
+]);
 
 /** Videos in embeds and the app itself. */
 const ALLOWED_EVERYWHERE = new Set(['fullscreen']);

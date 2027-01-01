@@ -3,6 +3,8 @@ import { contextBridge, ipcRenderer } from 'electron';
 import { POWER_CHANNELS } from './power/channels';
 import { SHORTCUT_CHANNELS } from './shortcuts/channels';
 import { SYSTEM_CHANNELS } from './system/channels';
+import { SCREEN_CHANNELS } from './screens/channels';
+import { hasSystemPicker } from './screens/hasSystemPicker';
 import { TOKEN_CHANNELS } from './tokenStore/channels';
 import { WINDOW_CHANNELS } from './window/channels';
 
@@ -51,6 +53,14 @@ const bridge: DesktopBridge = {
     getSettings: () => ipcRenderer.invoke(SYSTEM_CHANNELS.getSettings),
     changeSettings: (changes) => ipcRenderer.invoke(SYSTEM_CHANNELS.changeSettings, changes),
     setTrayLabels: (labels) => ipcRenderer.send(SYSTEM_CHANNELS.setTrayLabels, labels),
+  },
+
+  screens: {
+    hasSystemPicker: hasSystemPicker(),
+    list: () => ipcRenderer.invoke(SCREEN_CHANNELS.list),
+    choose: (choice) => ipcRenderer.invoke(SCREEN_CHANNELS.choose, choice),
+    hasAccess: () => ipcRenderer.invoke(SCREEN_CHANNELS.hasAccess),
+    openSettings: () => ipcRenderer.send(SCREEN_CHANNELS.openSettings),
   },
 };
 

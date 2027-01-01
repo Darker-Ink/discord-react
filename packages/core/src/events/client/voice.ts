@@ -2,6 +2,7 @@ import type {
   CaptureError,
   RtcConnectionInfo,
   RtcKind,
+  StreamSettings,
   VideoQualityInfo,
   VoiceDevice,
   VoiceSettings,
@@ -46,6 +47,8 @@ export interface VoiceClientEvents {
 
   /** The user shares their own screen. */
   STREAM_START: { streamKey: string };
+
+  STREAM_SETTINGS_CHANGE: Partial<StreamSettings>;
 
   /** The stream is over for the user, or they don't want to see it anymore. */
   STREAM_CLOSE: { streamKey: string };

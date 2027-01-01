@@ -11,7 +11,7 @@ export const startPreviewUploads = (
   { rest, stores }: ActionContext,
   browser: VoiceBrowser,
   streamKey: string,
-  track: MediaStreamTrack,
+  getTrack: () => MediaStreamTrack,
 ) => {
   let timer: ReturnType<typeof setTimeout>;
   let isStopped = false;
@@ -19,7 +19,7 @@ export const startPreviewUploads = (
   const isDisabled = () => getUserSetting(stores.userSettings.getState().settings, 'disableStreamPreviews');
 
   const upload = async () => {
-    const thumbnail = isDisabled() ? null : await browser.captureFrame(track, MAX_SIZE.width, MAX_SIZE.height);
+    const thumbnail = isDisabled() ? null : await browser.captureFrame(getTrack(), MAX_SIZE.width, MAX_SIZE.height);
 
     if (!thumbnail || isStopped) {
       return;

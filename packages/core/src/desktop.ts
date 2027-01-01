@@ -94,6 +94,41 @@ export interface DesktopSystem {
   setTrayLabels: (labels: TrayLabels) => void;
 }
 
+export type ScreenSourceKind = 'screen' | 'window';
+
+/** A screen or window that can be shared. */
+export interface ScreenSource {
+  id: string;
+  kind: ScreenSourceKind;
+  name: string;
+
+  /** What it looks like, as a data URL. */
+  preview: string;
+
+  /** The icon of its app, as a data URL. */
+  icon: string | null;
+}
+
+/** What the next request for a screen gets: one from the list, or what the user picks in the system's own window. */
+export type ScreenChoice = { id: string } | { picks: ScreenSourceKind };
+
+export interface DesktopScreens {
+  /** There's no list, because the system shows its own. */
+  hasSystemPicker: boolean;
+
+  /** Screens first. Windows of other apps before the app's own. */
+  list: () => Promise<ScreenSource[]>;
+
+  /** Call it before the page asks for a screen. Without it, that's refused. */
+  choose: (choice: ScreenChoice) => Promise<void>;
+
+  /** Whether the system lets the app see screens. Only Macs ask for it. */
+  hasAccess: () => Promise<boolean>;
+
+  /** Opens the settings of the system where the user allows it. */
+  openSettings: () => void;
+}
+
 /** `window.desktop` in the Electron app. */
 export interface DesktopBridge {
   platform: 'darwin' | 'win32' | 'linux';
@@ -103,4 +138,5 @@ export interface DesktopBridge {
   power: DesktopPower;
   shortcuts: DesktopShortcuts;
   system: DesktopSystem;
+  screens: DesktopScreens;
 }

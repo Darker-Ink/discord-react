@@ -1,8 +1,10 @@
 import type { LocalSource, VideoFormat } from './types';
 
 /** The tracks that a connection sends, and everyone who wants to know about them. */
-export const createSource = (format: VideoFormat) => {
+export const createSource = (initialFormat: VideoFormat) => {
   const listeners = new Set<() => void>();
+  const notify = () => listeners.forEach((listener) => listener());
+  let format = initialFormat;
   let tracks: Record<'audio' | 'video', MediaStreamTrack | null> = { audio: null, video: null };
   let isSpeaking = false;
 
@@ -23,14 +25,19 @@ export const createSource = (format: VideoFormat) => {
 
     setTracks: (change: Partial<typeof tracks>) => {
       tracks = { ...tracks, ...change };
-      listeners.forEach((listener) => listener());
+      notify();
     },
 
     setSpeaking: (next: boolean) => {
       if (next !== isSpeaking) {
         isSpeaking = next;
-        listeners.forEach((listener) => listener());
+        notify();
       }
+    },
+
+    setFormat: (next: VideoFormat) => {
+      format = next;
+      notify();
     },
   };
 };

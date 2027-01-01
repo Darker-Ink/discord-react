@@ -26,6 +26,11 @@ const config: Configuration = {
   mac: {
     target: 'dmg',
     category: 'public.app-category.social-networking',
+
+    extendInfo: {
+      NSMicrophoneUsageDescription: 'So others hear you in calls and voice channels.',
+      NSCameraUsageDescription: 'So others see you in calls and voice channels.',
+    },
   },
 
   win: { target: 'nsis' },

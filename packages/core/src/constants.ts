@@ -1136,6 +1136,20 @@ export const StreamDeleteReason = {
   RateLimited: 'safety_guild_rate_limited',
 } as const;
 
+/** What a shared screen is for. With `Custom` the user chooses the size and the frame rate. */
+export const StreamPreset = {
+  Video: 1,
+  Documents: 2,
+  Custom: 3,
+} as const;
+
+/** The lines of a screen that's shared in its own size. */
+export const SOURCE_HEIGHT = 0;
+
+/** What a screen can be shared in, when the user chooses. */
+export const STREAM_HEIGHTS = [480, 720, 1080, 1440, SOURCE_HEIGHT] as const;
+export const STREAM_FRAME_RATES = [15, 30, 60] as const;
+
 /** `video_quality_mode` of a voice channel. */
 export const VideoQuality = {
   Auto: 1,

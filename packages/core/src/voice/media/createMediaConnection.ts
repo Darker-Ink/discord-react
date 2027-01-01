@@ -258,7 +258,18 @@ export const createMediaConnection = (
     void negotiator.setTrack('video', source.getTrack('video'));
   };
 
+  let format = source.getFormat();
+
   const unsubscribe = source.subscribe(() => {
+    if (source.getFormat() !== format) {
+      format = source.getFormat();
+      applyQuality();
+
+      if (local.videoSsrc > 0) {
+        onLocalStreams({ ...local, layers: getLayers() });
+      }
+    }
+
     syncTracks();
     reportSpeaking();
   });

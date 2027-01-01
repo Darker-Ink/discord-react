@@ -1,12 +1,18 @@
 import { captureFrame } from './captureFrame';
 import { canChooseOutput, createSound } from './createSound';
-import type { VoiceBrowser, VoiceDevice, VoiceDeviceKind } from './types';
+import type { ScreenOptions, VoiceBrowser, VoiceDevice, VoiceDeviceKind } from './types';
 
 const DEVICE_KINDS: Record<MediaDeviceKind, VoiceDeviceKind> = {
   audioinput: 'input',
   audiooutput: 'output',
   videoinput: 'camera',
 };
+
+const getScreenConstraints = ({ width, height, frameRate }: Omit<ScreenOptions, 'hasSound'>) => ({
+  width: { max: width },
+  height: { max: height },
+  frameRate: { max: frameRate },
+});
 
 /** Null where there are no calls, like in Node or on a page without HTTPS. */
 export const createVoiceBrowser = (): VoiceBrowser | null => {
@@ -34,16 +40,18 @@ export const createVoiceBrowser = (): VoiceBrowser | null => {
     openMicrophone: async (audio) => (await mediaDevices.getUserMedia({ audio })).getAudioTracks()[0],
     openCamera: async (video) => (await mediaDevices.getUserMedia({ video })).getVideoTracks()[0],
 
-    openScreen: async ({ width, height, frameRate }) => {
+    openScreen: async ({ hasSound, ...size }) => {
       const stream = await mediaDevices.getDisplayMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-        video: { width: { max: width }, height: { max: height }, frameRate: { max: frameRate } },
+        audio: hasSound && { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        video: getScreenConstraints(size),
       });
 
       const [audio = null] = stream.getAudioTracks();
 
       return { video: stream.getVideoTracks()[0], audio };
     },
+
+    resizeScreen: (track, size) => track.applyConstraints(getScreenConstraints(size)),
 
     ...sound,
 

@@ -62,6 +62,7 @@ import { createReaders } from './createReaders';
 import { createRtcConnectionsStore } from './rtcConnections';
 import { createSpeakingStore } from './speaking';
 import { createStreamPreviewsStore } from './streamPreviews';
+import { createStreamSettingsStore } from './streamSettings';
 import { createStreamsStore } from './streams';
 import { createVoiceSettingsStore } from './voiceSettings';
 import { createReadStatesStore } from './readStates';
@@ -146,6 +147,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     callVideos: createCallVideosStore(dispatcher),
     callViews: createCallViewsStore(dispatcher),
     streams: createStreamsStore(dispatcher),
+    streamSettings: createStreamSettingsStore(dispatcher),
     streamPreviews: createStreamPreviewsStore(dispatcher),
     stageInstances: createStageInstancesStore(dispatcher),
     stickerPacks: createStickerPacksStore(dispatcher),

@@ -119,6 +119,23 @@ export type CaptureError = 'denied' | 'not-found' | 'failed';
 /** A microphone, speaker or camera. */
 export type { VoiceDevice } from '@core/voice/browser';
 
+/** What a shared screen is sent in. */
+export interface StreamQuality {
+  /** In lines. `SOURCE_HEIGHT` is the size of the screen. */
+  height: number;
+
+  /** In pictures a second. */
+  frameRate: number;
+}
+
+/** How this device shares its screen. The quality is only for `StreamPreset.Custom`. */
+export interface StreamSettings extends StreamQuality {
+  /** One of `StreamPreset`. */
+  preset: number;
+
+  hasSound: boolean;
+}
+
 export interface VideoSize {
   width: number;
   height: number;

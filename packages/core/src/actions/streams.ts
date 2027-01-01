@@ -1,12 +1,12 @@
 import { ChannelType } from 'discord-api-types/v10';
 import { ME, MINUTE, Opcode, Routes, SECOND, StreamDeleteReason } from '@core/constants';
 import type { APIError } from '@core/rest';
-import type { CaptureError } from '@core/types';
+import type { CaptureError, StreamSettings } from '@core/types';
 import { getUserSetting } from '@core/userSettings';
 import { getCaptureError } from '@core/voice/media/captureError';
 import { openScreen } from '@core/voice/session/createScreen';
 import type { VoiceSession } from '@core/voice/session';
-import { getStreamFormat, isAutoWatched } from '@core/voice/streamFormat';
+import { getBrowserStreamQuality, getStreamQuality, isAutoWatched, toVideoFormat } from '@core/voice/streamFormat';
 import { getStreamKey, parseStreamKey, type StreamTarget } from '@core/voice/streamKey';
 import type { ActionContext } from './context';
 
@@ -22,6 +22,8 @@ const MANY_STREAMS = 2;
 /** Discord tells the members of servers of this size that the user is live. In smaller ones it does that by itself. */
 const NOTIFIED_MEMBERS = { min: 31, max: 50 };
 const NOTIFY_DELAY = SECOND;
+
+const STORAGE_KEY = 'streams';
 
 const PREVIEW = { lifetime: 2 * MINUTE, maxTries: 5, retryDelay: 10 * SECOND };
 
@@ -46,9 +48,14 @@ const createTimers = () => {
   };
 };
 
+export interface ShareOptions {
+  /** Shares in what `stores.streamSettings` says, where the user can choose it. Otherwise it's what browsers get. */
+  usesSettings?: boolean;
+}
+
 /** Shared screens. */
 export const createStreamActions = (context: ActionContext, session: VoiceSession) => {
-  const { rest, gateway, dispatcher, stores } = context;
+  const { rest, gateway, dispatcher, stores, storage } = context;
   const answers = createTimers();
   const stopped = createTimers();
   const notices = createTimers();
@@ -224,6 +231,47 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
     }
   });
 
+  /** The user's own stream goes by the settings, and follows them. */
+  let usesSettings = false;
+
+  const getScreenSettings = () => {
+    const { settings } = stores.streamSettings.getState();
+
+    const streamer = {
+      user: stores.currentUser.getState().user,
+      guild: stores.guilds.getState().guilds[stores.ownVoice.getState().guildId ?? ''],
+    };
+
+    return usesSettings
+      ? { format: toVideoFormat(getStreamQuality(settings, streamer)), hasSound: settings.hasSound }
+      : { format: toVideoFormat(getBrowserStreamQuality(streamer)), hasSound: true };
+  };
+
+  const loadSettings = () => {
+    try {
+      const saved = JSON.parse(storage?.getItem(STORAGE_KEY) ?? 'null') as Partial<StreamSettings> | null;
+
+      if (saved) {
+        dispatcher.dispatch('STREAM_SETTINGS_CHANGE', saved);
+      }
+    } catch {
+      // Something else wrote it. The usual settings are fine.
+    }
+  };
+
+  loadSettings();
+
+  dispatcher.subscribe('STREAM_SETTINGS_CHANGE', () => {
+    const streamKey = getOwnStreamKey();
+    const screen = streamKey === undefined ? null : session?.getScreen(streamKey);
+
+    storage?.setItem(STORAGE_KEY, JSON.stringify(stores.streamSettings.getState().settings));
+
+    if (usesSettings) {
+      void screen?.setFormat(getScreenSettings().format);
+    }
+  });
+
   const reset = () => {
     autoWatchedKey = null;
     answers.stopAll();
@@ -244,8 +292,10 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
      * Asks the user what to share, and shares it in the channel or call that they're in. Call it in a click. Returns why it
      * didn't work, `denied` when the user changed their mind, or null.
      */
-    start: async (): Promise<CaptureError | null> => {
+    start: async (options: ShareOptions = {}): Promise<CaptureError | null> => {
       const { guildId, channelId, userId } = stores.ownVoice.getState();
+
+      usesSettings = options.usesSettings ?? false;
 
       if (!session || channelId === null || !userId) {
         return 'failed';
@@ -253,13 +303,8 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
 
       const streamKey = getStreamKey({ guildId, channelId, ownerId: userId });
 
-      const format = getStreamFormat(
-        stores.currentUser.getState().user,
-        stores.guilds.getState().guilds[guildId ?? ''],
-      );
-
       try {
-        const screen = await openScreen(session.browser, format, () => stop(streamKey));
+        const screen = await openScreen(session.browser, getScreenSettings(), () => stop(streamKey));
 
         // They left while they chose.
         if (stores.ownVoice.getState().channelId !== channelId) {
@@ -288,6 +333,28 @@ export const createStreamActions = (context: ActionContext, session: VoiceSessio
 
       return null;
     },
+
+    /** Asks the user for something else to share. Call it in a click. Returns what `start` does. */
+    change: async (): Promise<CaptureError | null> => {
+      const streamKey = getOwnStreamKey();
+      const screen = streamKey === undefined ? null : session?.getScreen(streamKey);
+
+      if (!session || !screen || streamKey === undefined) {
+        return 'failed';
+      }
+
+      try {
+        await screen.change(getScreenSettings());
+        session.refreshScreen(streamKey);
+
+        return null;
+      } catch (error) {
+        return getCaptureError(error);
+      }
+    },
+
+    /** For this device. A stream that's going on changes too, apart from its sound. */
+    setSettings: (change: Partial<StreamSettings>) => dispatcher.dispatch('STREAM_SETTINGS_CHANGE', change),
 
     /** Stops the user's own, if there's one. */
     stopOwn: () => {

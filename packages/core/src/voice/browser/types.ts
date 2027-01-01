@@ -35,10 +35,12 @@ export interface VoiceDevice {
   name: string;
 }
 
-export interface CaptureSize {
+/** The most that a screen is shared in. */
+export interface ScreenOptions {
   width: number;
   height: number;
   frameRate: number;
+  hasSound: boolean;
 }
 
 /**
@@ -64,7 +66,10 @@ export interface VoiceBrowser {
   openCamera: (constraints: MediaTrackConstraints) => Promise<MediaStreamTrack>;
 
   /** Lets the user choose what to share. The sound is missing when they didn't, or the browser can't. */
-  openScreen: (size: CaptureSize) => Promise<{ video: MediaStreamTrack; audio: MediaStreamTrack | null }>;
+  openScreen: (options: ScreenOptions) => Promise<{ video: MediaStreamTrack; audio: MediaStreamTrack | null }>;
+
+  /** Another size or frame rate for a screen that's shared already. */
+  resizeScreen: (track: MediaStreamTrack, options: Omit<ScreenOptions, 'hasSound'>) => Promise<void>;
 
   /** `onBlocked` is for browsers that only play sound after the user clicked somewhere. */
   createPlayer: (track: MediaStreamTrack, onBlocked: () => void) => SoundPlayer;

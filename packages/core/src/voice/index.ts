@@ -7,6 +7,6 @@ export * from './joining';
 export { canUseVoiceActivity } from './ownMute';
 export * from './participants';
 export * from './stage';
-export { getStreamFormat } from './streamFormat';
+export { canStreamIn, getStreamQuality, type Streamer } from './streamFormat';
 export * from './streamKey';
 export { getUserVolume, type UserVolume } from './volumes';

@@ -6,6 +6,7 @@ import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
 import { serveShortcuts } from './shortcuts';
 import { applySystemSettings, serveSystem } from './system';
+import { serveScreens } from './screens';
 import { serveTokenStore } from './tokenStore';
 import { setUserAgent } from './userAgent';
 import { createWindow, focusWindow, serveWindow, watchQuit } from './window';
@@ -35,6 +36,7 @@ const start = async () => {
   servePower();
   serveShortcuts();
   serveSystem(focusWindow);
+  serveScreens();
   serveApp();
   createWindow();
 

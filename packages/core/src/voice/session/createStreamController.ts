@@ -51,11 +51,11 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
     }
   };
 
-  const showOwn = (streamKey: string, { video }: Screen) => {
+  const showOwn = (streamKey: string, { getVideo }: Screen) => {
     dispatcher.dispatch('RTC_VIDEO', {
       streamKey,
       userId: parseStreamKey(streamKey).ownerId,
-      video: browser.createStream(video),
+      video: browser.createStream(getVideo()),
     });
   };
 
@@ -102,7 +102,7 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
     });
 
     if (own) {
-      own.stopPreviews ??= startPreviewUploads(context, browser, streamKey, own.screen.video);
+      own.stopPreviews ??= startPreviewUploads(context, browser, streamKey, own.screen.getVideo);
       showOwn(streamKey, own.screen);
     }
   };
@@ -144,6 +144,22 @@ export const createStreamController = (context: ActionContext, browser: VoiceBro
       stopOwn(streamKey);
       ownStreams.set(streamKey, { screen, stopPreviews: null });
       showOwn(streamKey, screen);
+    },
+
+    getScreen: (streamKey: string) => ownStreams.get(streamKey)?.screen ?? null,
+
+    /** Call it after the screen shows something else. */
+    refreshScreen: (streamKey: string) => {
+      const own = ownStreams.get(streamKey);
+
+      if (own) {
+        showOwn(streamKey, own.screen);
+
+        if (own.stopPreviews) {
+          own.stopPreviews();
+          own.stopPreviews = startPreviewUploads(context, browser, streamKey, own.screen.getVideo);
+        }
+      }
     },
 
     update: () => forEach((connection) => connection.update()),

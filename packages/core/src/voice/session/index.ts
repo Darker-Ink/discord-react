@@ -80,6 +80,8 @@ export const createVoiceSession = (context: ActionContext) => {
     browser,
     microphone: localMedia.microphone,
     setScreen: streams.setScreen,
+    getScreen: streams.getScreen,
+    refreshScreen: streams.refreshScreen,
     setShown: view.setShown,
 
     /** Call it in a click, for browsers that don't play sound before one. */
