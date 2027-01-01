@@ -1,5 +1,5 @@
 import type { Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord-react/intl';
 import {
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,
@@ -48,21 +48,30 @@ interface MessageMenuProps {
 }
 
 /** Menus read their children, so this can't be a component. Without an action it's something we don't have yet. */
-const renderItem = (label: string, icon: MenuIconComponent, action?: MenuItemProps['action'], isDangerous = false) => (
-  <MenuItem
-    key={label}
-    id={label}
-    label={label}
-    color={isDangerous ? 'danger' : 'default'}
-    icon={icon}
-    action={action}
-  />
-);
+const renderItem = (
+  message: PlainMessage,
+  icon: MenuIconComponent,
+  action?: MenuItemProps['action'],
+  isDangerous = false,
+) => {
+  const label = intl.string(message);
+
+  return (
+    <MenuItem
+      key={label}
+      id={label}
+      label={label}
+      color={isDangerous ? 'danger' : 'default'}
+      icon={icon}
+      action={action}
+    />
+  );
+};
 
 const renderTargetItems = ({ selection, link }: MenuTarget) => (
   <MenuGroup>
-    {selection && renderItem('Copy', CopyIcon, () => copy(selection))}
-    {link && renderItem('Copy Link', LinkIcon, () => copy(link))}
+    {selection && renderItem(t.COPY, CopyIcon, () => copy(selection))}
+    {link && renderItem(t.COPY_LINK, LinkIcon, () => copy(link))}
   </MenuGroup>
 );
 
@@ -74,55 +83,58 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
 
   return (
-    <Menu navId="message" aria-label="Message Actions" onClose={onClose} onSelect={undefined}>
+    <Menu navId="message" aria-label={intl.string(t.MESSAGE_ACTIONS_MENU_LABEL)} onClose={onClose} onSelect={undefined}>
       {target && renderTargetItems(target)}
 
       {abilities.canReact && (
         <MenuGroup>
           {renderQuickReactions(message, quickReactions)}
-          {renderItem('Add Reaction', ChevronSmallRightIcon)}
+          {renderItem(t.ADD_REACTION, ChevronSmallRightIcon)}
         </MenuGroup>
       )}
 
       <MenuGroup>
-        {abilities.canEdit && renderItem('Edit Message', PencilIcon, () => startEditing(channelId, id))}
-        {abilities.canReply && renderItem('Reply', ArrowAngleLeftUpIcon, (event) => reply(message, event))}
-        {abilities.canForward && renderItem('Forward', ArrowAngleRightUpIcon, () => void openForward(message))}
+        {abilities.canEdit && renderItem(t.EDIT_MESSAGE, PencilIcon, () => startEditing(channelId, id))}
 
-        {abilities.canStartThread &&
-          renderItem(intl.string(t.CREATE_THREAD), ThreadIcon, () => openNewThread(channelId, id))}
+        {abilities.canReply &&
+          renderItem(t.MESSAGE_ACTION_REPLY, ArrowAngleLeftUpIcon, (event) => reply(message, event))}
+
+        {abilities.canForward &&
+          renderItem(t.MESSAGE_ACTION_FORWARD, ArrowAngleRightUpIcon, () => void openForward(message))}
+
+        {abilities.canStartThread && renderItem(t.CREATE_THREAD, ThreadIcon, () => openNewThread(channelId, id))}
       </MenuGroup>
 
       <MenuGroup>
-        {content && renderItem('Copy Text', CopyIcon, () => copy(content))}
+        {content && renderItem(t.COPY_TEXT, CopyIcon, () => copy(content))}
 
         {abilities.canPin &&
-          renderItem(pinned ? 'Unpin Message' : 'Pin Message', PinIcon, (event) => togglePin(message, event))}
+          renderItem(pinned ? t.UNPIN_MESSAGE : t.PIN_MESSAGE, PinIcon, (event) => togglePin(message, event))}
 
-        {abilities.canForward && renderItem('Bookmark Message', BookmarkOutlineIcon)}
-        {abilities.canForward && renderItem('Create Reminder', ChevronSmallRightIcon)}
-        {abilities.canForward && renderItem('Apps', ChevronSmallRightIcon)}
+        {abilities.canForward && renderItem(t.FOR_LATER_SAVE, BookmarkOutlineIcon)}
+        {abilities.canForward && renderItem(t.MESSAGE_REMINDERS_CREATE, ChevronSmallRightIcon)}
+        {abilities.canForward && renderItem(t.APPS, ChevronSmallRightIcon)}
 
         {sendState === 'failed' && (
-          <MenuItem id="resend" label="Resend message" action={() => client.messages.retry(message)} />
+          <MenuItem id="resend" label={intl.string(t.RESEND_MESSAGE)} action={() => client.messages.retry(message)} />
         )}
 
-        {!sendState && renderItem('Mark Unread', ChatMarkUnreadIcon, () => void client.readStates.markUnread(message))}
-        {!sendState && renderItem('Copy Message Link', LinkIcon, () => copy(getChannelLink(guildId, channelId, id)))}
-        {content && renderItem('Speak Message', ChatSpeakIcon, () => speak(content))}
-        {abilities.canEndPoll && renderItem('End Poll Now', ClockXIcon, () => void openEndPoll(message))}
+        {!sendState && renderItem(t.MARK_UNREAD, ChatMarkUnreadIcon, () => void client.readStates.markUnread(message))}
+        {!sendState && renderItem(t.COPY_MESSAGE_LINK, LinkIcon, () => copy(getChannelLink(guildId, channelId, id)))}
+        {content && renderItem(t.SPEAK_MESSAGE, ChatSpeakIcon, () => speak(content))}
+        {abilities.canEndPoll && renderItem(t.POLL_END_EARLY, ClockXIcon, () => void openEndPoll(message))}
       </MenuGroup>
 
       <MenuGroup>
         {(abilities.canDelete || sendState === 'failed') &&
-          renderItem('Delete Message', TrashIcon, (event) => remove(message, event), true)}
+          renderItem(t.DELETE_MESSAGE, TrashIcon, (event) => remove(message, event), true)}
 
         {abilities.canForward &&
           message.author.id !== viewer.userId &&
-          renderItem('Report Message', FlagIcon, () => void openReportMessage(message), true)}
+          renderItem(t.REPORT_MESSAGE_MENU_OPTION, FlagIcon, () => void openReportMessage(message), true)}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && !sendState && renderItem('Copy Message ID', IdIcon, () => copy(id))}</MenuGroup>
+      <MenuGroup>{isDeveloper && !sendState && renderItem(t.COPY_ID_MESSAGE, IdIcon, () => copy(id))}</MenuGroup>
     </Menu>
   );
 };

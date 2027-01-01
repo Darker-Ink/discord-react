@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Konto jest zablokowane",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Konto jest ignorowane",
+  "CHANNEL_MUTED_A11Y_HINT": "Wyciszono",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Więcej",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (prywatna wiadomość)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "nie przeczytano, {channelName} (prywatna wiadomość)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Znajdź lub rozpocznij rozmowę](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (wiadomość grupowa)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "nie przeczytano, {channelName} (wiadomość grupowa)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Brak członków} one {# członek} other {# członków}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Kanały prywatne",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Oficjalna wiadomość Discorda"
+}

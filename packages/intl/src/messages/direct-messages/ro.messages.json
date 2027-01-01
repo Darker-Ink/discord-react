@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Contul este blocat",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Contul este ignorat",
+  "CHANNEL_MUTED_A11Y_HINT": "Amuțit",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Mai multe",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (mesaj direct)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "necitit, {channelName} (mesaj direct)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Găsește sau începe o conversație](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (mesaj de grup)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "necitit, {channelName} (mesaj de grup)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Niciun membru} one {# membru} other {# membri}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Canale private",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Mesaj oficial Discord"
+}

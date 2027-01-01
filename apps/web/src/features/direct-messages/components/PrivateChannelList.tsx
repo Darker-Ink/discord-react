@@ -1,6 +1,7 @@
+import { intl, t } from '@discord-react/intl';
 import { appearance } from '@discord-react/settings';
 import { Button, ListThin, type ListScrollerHandle } from 'discord-mana';
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { openQuickSwitcher } from '@/features/account';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { usePrivateChannels } from '@/features/direct-messages/hooks/usePrivateChannels';
@@ -77,13 +78,15 @@ export const PrivateChannelList = () => {
   };
 
   return (
-    <nav className={styles.sidebar} aria-label="Direct Messages">
+    <nav className={styles.sidebar} aria-label={intl.string(t.PRIVATE_CHANNELS_A11Y_LABEL)}>
       <div className={styles.search}>
         <Button
           variant="secondary"
           size="sm"
           fullWidth
-          text="Find or start a conversation"
+          text={intl.format(t.DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP, {
+            tooltipHook: (text, key) => <Fragment key={key}>{text}</Fragment>,
+          })}
           onClick={() => void openQuickSwitcher()}
         />
       </div>
@@ -93,7 +96,7 @@ export const PrivateChannelList = () => {
         className={styles.scroller}
         fade
         innerTag="ul"
-        innerAriaLabel="Direct Messages"
+        innerAriaLabel={intl.string(t.DIRECT_MESSAGES)}
         sections={[TOP_HEIGHTS.length, Math.max(1, channels.length)]}
         sectionHeight={(section) => (section === CHANNELS_SECTION ? TITLE_HEIGHT : 0)}
         rowHeight={getRowHeight}

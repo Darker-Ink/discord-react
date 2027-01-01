@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Kontot är blockerat",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Kontot är ignorerat",
+  "CHANNEL_MUTED_A11Y_HINT": "Tystad",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Mer",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (direktmeddelande)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "olästa, {channelName} (direktmeddelande)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Hitta eller starta en konversation](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (gruppmeddelande)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "olästa, {channelName} (gruppmeddelande)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Inga medlemmar} one {# medlem} other {# medlemmar}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Privata kanaler",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Officiellt meddelande från Discord"
+}

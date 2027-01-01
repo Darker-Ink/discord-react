@@ -1,6 +1,7 @@
 import type { Message } from '@discord-react/core';
 import { isThread } from '@discord-react/core';
-import { Anchor, EyeIcon, ShieldIcon, Text } from 'discord-mana';
+import { intl, t } from '@discord-react/intl';
+import { EyeIcon, ShieldIcon, Text } from 'discord-mana';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
@@ -10,12 +11,10 @@ const HELP = helpArticle('4421269296535');
 
 const getDefaultReason = (isEdit: boolean, isInThread: boolean) => {
   if (isEdit) {
-    return "This message can't be edited because it contains content blocked by this community. The message may also be viewed by the community owners.";
+    return intl.string(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_EDIT_NOTICE);
   }
 
-  return isInThread
-    ? 'This thread cannot be sent because it contains content blocked by this community. Please revise your post and try again.'
-    : "This message can't be posted because it contains content blocked by this community. The message may also be viewed by the community owners.";
+  return intl.string(isInThread ? t.THREAD_AUTOMOD_ERROR : t.GUILD_AUTOMOD_BLOCKED_MESSAGE_SEND_NOTICE);
 };
 
 /** Under a message or an edit that AutoMod didn't let through. */
@@ -32,7 +31,9 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
 
   return (
     <>
-      {isEdit && <span className={styles.reverted}> (reverted)</span>}
+      {isEdit && (
+        <span className={styles.reverted}> ({intl.string(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_EDIT_POSTFIX)})</span>
+      )}
 
       <div className={styles.reason}>
         <ShieldIcon size="xs" color="currentColor" className={styles.shield} />
@@ -44,10 +45,10 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
 
       <div className={styles.details}>
         <EyeIcon size="xs" color="currentColor" className={styles.eye} />
-        Only you can see this • <Anchor onClick={dismiss}>Dismiss message</Anchor>
+        {intl.format(t.ONLY_YOU_CAN_SEE_AND_DELETE_THESE, { count: 1, countMessages: 1, handleDelete: dismiss })}
 
         <Text tag="span" variant="body-xs/normal" color="interactive-text-default" className={styles.help}>
-          • <Anchor href={HELP}>Learn more</Anchor>
+          {intl.format(t.GUILD_AUTOMOD_BLOCKED_MESSAGE_LEARN_MORE, { helpUrl: HELP })}
         </Text>
       </div>
     </>

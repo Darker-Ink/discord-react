@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Konto er blokeret",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Konto er ignoreret",
+  "CHANNEL_MUTED_A11Y_HINT": "Gjort stum",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Mere",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (direkte besked)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "ulæste, {channelName} (direkte besked)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Find eller start en samtale](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (gruppebesked)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "ulæste, {channelName} (gruppebesked)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Ingen medlemmer} one {# medlem} other {# medlemmer}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Private kanaler",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Officiel Discord-meddelelse"
+}

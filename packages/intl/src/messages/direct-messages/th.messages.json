@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "บัญชีถูกบล็อก",
+  "CHANNEL_IGNORED_A11Y_LABEL": "บัญชีถูกละเว้น",
+  "CHANNEL_MUTED_A11Y_HINT": "ปิดเสียงไมค์แล้ว",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "เพิ่มเติม",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (ข้อความส่วนตัว)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "ยังไม่อ่าน {channelName} (ข้อความส่วนตัว)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[ค้นหา หรือเริ่มการสนทนา](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (ข้อความกลุ่ม)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "ยังไม่อ่าน {channelName} (ข้อความกลุ่ม)",
+  "MEMBERS_HEADER": "{members, plural, =0 {ไม่มีสมาชิก} =1 {สมาชิก 1 คน} other {สมาชิก # คน}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "ช่องส่วนตัว",
+  "SYSTEM_DM_ACTIVITY_TEXT": "ข้อความทางการ Discord"
+}

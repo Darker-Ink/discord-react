@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Tài khoản bị chặn",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Tài khoản bị bỏ qua",
+  "CHANNEL_MUTED_A11Y_HINT": "Đã tắt âm",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Những Mục Khác",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (tin nhắn trực tiếp)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "chưa đọc, {channelName} (tin nhắn trực tiếp)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Tìm hoặc bắt đầu cuộc trò chuyện](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (tin nhắn trực tiếp)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "chưa đọc, {channelName} (tin nhắn nhóm)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Không có thành viên} other {# Thành viên}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Kênh cá nhân",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Tin Nhắn Chính Thức Từ Discord"
+}

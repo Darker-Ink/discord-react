@@ -1,4 +1,5 @@
 import { isBlocked, isBlockedOrIgnored, type Channel, type User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   ActivityStatus,
   BotTag,
@@ -18,6 +19,7 @@ import {
   type APIPresence,
 } from 'discord-mana';
 import { useRef, useState } from 'react';
+import { getDirectMessageLabel } from '@/features/direct-messages/lib/rowLabels';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -53,7 +55,7 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
 
   const subText = user.system ? (
     <Text variant="body-xs/medium" color="none" lineClamp={1}>
-      Official Discord Message
+      {intl.string(t.SYSTEM_DM_ACTIVITY_TEXT)}
     </Text>
   ) : (
     status !== StatusTypes.OFFLINE && (
@@ -66,7 +68,12 @@ export const DirectMessageRow = ({ channel, user, isSelected, height }: DirectMe
       channel={channel}
       isSelected={isSelected}
       height={height}
-      label={user.system ? `${name}, official message` : `${name}, direct message, ${getStatusName(status)}`}
+      getLabel={(state) =>
+        getDirectMessageLabel(
+          { name, statusName: getStatusName(status), isBlocked: isUserBlocked, isIgnored: isDimmed },
+          state,
+        )
+      }
       isDimmed={isDimmed}
       icon={isDimmed && <DimmedIcon size="xs" color="currentColor" />}
       contentRef={contentRef}

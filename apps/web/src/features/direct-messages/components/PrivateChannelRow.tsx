@@ -1,8 +1,10 @@
 import { ChannelType, DIRECT_MESSAGES, isChannelMuted, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Clickable, textVariantClassNames, XSmallIcon } from 'discord-mana';
 import type { ReactNode, Ref } from 'react';
 import { ListRow } from '@/shared/components/ListRow';
+import type { RowState } from '@/features/direct-messages/lib/rowLabels';
 import { leaveConversation } from '@/features/dms';
 import { PrivateChannelMenu } from '@/features/user-menu';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -16,8 +18,8 @@ interface PrivateChannelRowProps {
   isSelected: boolean;
   height: number;
 
-  /** What screen readers say, without whether it's unread. */
-  label: string;
+  /** What screen readers say. */
+  getLabel: (state: RowState) => string;
 
   /** Looks muted, whatever the settings say. */
   isDimmed?: boolean;
@@ -45,7 +47,7 @@ export const PrivateChannelRow = ({
   channel,
   isSelected,
   height,
-  label,
+  getLabel,
   isDimmed = false,
   icon,
   avatar,
@@ -62,7 +64,8 @@ export const PrivateChannelRow = ({
     ({ readStates }) => (readStates.get(channel.id)?.mentionCount ?? 0) > 0,
   );
 
-  const isMuted = isChannelMuted(channel, useGuildSettings(DIRECT_MESSAGES)) || isDimmed;
+  const isChannelItselfMuted = isChannelMuted(channel, useGuildSettings(DIRECT_MESSAGES));
+  const isMuted = isChannelItselfMuted || isDimmed;
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <PrivateChannelMenu channelId={channel.id} onClose={onClose} />
@@ -75,7 +78,7 @@ export const PrivateChannelRow = ({
       <ListRow
         className={clsx(styles.row, isUnread && !isMuted && styles.unread, isMuted && !isActive && styles.muted)}
         href={getChannelPath(null, channel.id)}
-        label={isUnread ? `unread, ${label}` : label}
+        label={getLabel({ isUnread, isMuted: isChannelItselfMuted })}
         height={height}
         isSelected={isActive}
         isUnread={isUnread}
@@ -90,7 +93,7 @@ export const PrivateChannelRow = ({
 
             <Clickable
               className={styles.close}
-              aria-label={channel.type === ChannelType.GroupDM ? 'Leave Group' : 'Close DM'}
+              aria-label={intl.string(channel.type === ChannelType.GroupDM ? t.LEAVE_GROUP_DM : t.CLOSE_DM)}
               onClick={() => void leaveConversation(channel)}
             >
               <XSmallIcon size="xs" color="currentColor" />

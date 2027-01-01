@@ -1,4 +1,5 @@
 import { RelationshipType } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { FriendsIcon, NumberBadge, Text } from 'discord-mana';
 import { ListRow } from '@/shared/components/ListRow';
@@ -20,7 +21,9 @@ export const FriendsRow = ({ isSelected, height }: FriendsRowProps) => {
     <ListRow
       className={clsx(styles.row, isSelected && styles.selected)}
       href={getChannelPath(null)}
-      label={requestCount > 0 ? `Friends, ${requestCount} requests` : 'Friends'}
+      label={[intl.string(t.FRIENDS), requestCount > 0 && intl.data.formatNumber(requestCount)]
+        .filter(Boolean)
+        .join(' ')}
       height={height}
       isSelected={isSelected}
       trailing={requestCount > 0 && <NumberBadge className={styles.badge} count={requestCount} aria-hidden />}
@@ -28,7 +31,7 @@ export const FriendsRow = ({ isSelected, height }: FriendsRowProps) => {
       <FriendsIcon className={styles.icon} size="custom" color="currentColor" />
 
       <Text variant="body-md/medium" color="none">
-        Friends
+        {intl.string(t.FRIENDS)}
       </Text>
     </ListRow>
   );

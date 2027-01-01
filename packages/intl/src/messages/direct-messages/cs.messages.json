@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Účet je zablokován",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Účet je ignorován",
+  "CHANNEL_MUTED_A11Y_HINT": "Ztlumeno",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Více",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (přímá zpráva)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "nepřečteno, {channelName} (přímá zpráva)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Najít nebo začít konverzaci](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (skupinová zpráva)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "nepřečteno, {channelName} (skupinová zpráva)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Žádní uživatelé} one {# uživatel} other {# uživatelů}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Soukromé kanály",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Oficiální zpráva od Discordu"
+}

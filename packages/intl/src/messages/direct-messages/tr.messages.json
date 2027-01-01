@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "Hesap engellendi",
+  "CHANNEL_IGNORED_A11Y_LABEL": "Hesap yoksayıldı",
+  "CHANNEL_MUTED_A11Y_HINT": "Susturuldu",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Daha fazla",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (direkt mesaj)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "okunmamış, {channelName} (direkt mesaj)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Sohbet bul ya da başlat](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (grup mesajı)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "okunmamış, {channelName} (grup mesajı)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Üye Yok} other {# Üye}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Özel kanallar",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Resmî Discord Mesajı"
+}

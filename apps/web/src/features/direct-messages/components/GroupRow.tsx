@@ -1,5 +1,7 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Text } from 'discord-mana';
+import { getGroupLabel } from '@/features/direct-messages/lib/rowLabels';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -15,8 +17,7 @@ interface GroupRowProps {
 export const GroupRow = ({ channel, isSelected, height }: GroupRowProps) => {
   const name = useChannelName(channel);
   const recipientIds = channel.recipient_ids ?? [];
-  const memberCount = recipientIds.length + 1;
-  const members = memberCount === 1 ? '1 Member' : `${memberCount} Members`;
+  const members = intl.formatToPlainString(t.MEMBERS_HEADER, { members: recipientIds.length + 1 });
 
   const isOnline = useClientStore('presences', ({ presences }) => {
     return recipientIds.some((id) => presences[id]?.status === 'online');
@@ -27,7 +28,7 @@ export const GroupRow = ({ channel, isSelected, height }: GroupRowProps) => {
       channel={channel}
       isSelected={isSelected}
       height={height}
-      label={`${name}, group message, ${members}`}
+      getLabel={(state) => getGroupLabel({ name, members }, state)}
       avatar={<GroupAvatar channel={channel} isOnline={isOnline} isTyping={useIsTyping(channel.id)} />}
       name={name}
       subText={

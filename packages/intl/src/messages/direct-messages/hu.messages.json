@@ -1,0 +1,14 @@
+{
+  "CHANNEL_BLOCKED_A11Y_LABEL": "A fiók le van tiltva",
+  "CHANNEL_IGNORED_A11Y_LABEL": "A fiók mellőzve van",
+  "CHANNEL_MUTED_A11Y_HINT": "Némítva",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP": "Több",
+  "DIRECT_MESSAGE_A11Y_LABEL": "{channelName} (közvetlen üzenet)",
+  "DIRECT_MESSAGE_A11Y_LABEL_WITH_UNREADS": "olvasatlan, {channelName} (közvetlen üzenet)",
+  "DM_SEARCH_PLACEHOLDER_OVERFLOW_TOOLTIP": "$[Beszélgetés keresése vagy indítása](tooltipHook)",
+  "GROUP_MESSAGE_A11Y_LABEL": "{channelName} (csoportos üzenet)",
+  "GROUP_MESSAGE_A11Y_LABEL_WITH_UNREADS": "olvasatlan, {channelName} (csoportos üzenet)",
+  "MEMBERS_HEADER": "{members, plural, =0 {Nincsenek tagok} other {# tag}}",
+  "PRIVATE_CHANNELS_A11Y_LABEL": "Privát csatornák",
+  "SYSTEM_DM_ACTIVITY_TEXT": "Hivatalos Discord üzenet"
+}

@@ -1,4 +1,5 @@
 import { getIgnoredMentions, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { MediaViewerProvider, MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';
@@ -101,7 +102,7 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
             <MessageScroller
               channel={channel}
               history={history}
-              label={`Messages in ${name}`}
+              label={intl.formatToPlainString(t.CHANNEL_MESSAGES_A11Y_LABEL, { channelName: name })}
               isAtEnd={isAtEnd}
               attach={attach}
               onScroll={onScroll}
