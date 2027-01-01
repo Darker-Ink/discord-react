@@ -434,6 +434,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "No hay registros todavía",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Dañamos algo. Vuelve más tarde.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Esto es incómodo",
+  "JUMP_TO_CHANNEL": "Ir al canal",
   "LOAD_MORE": "Cargar más",
   "SEARCH_ACTIONS": "Acciones de búsqueda",
   "SEND_TTS_MESSAGES": "Enviar mensajes de texto a voz (TTS)",

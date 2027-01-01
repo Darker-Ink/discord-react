@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Brak dzienników",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Coś zepsuliśmy. Wróć później.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Niezręczna sytuacja",
+  "JUMP_TO_CHANNEL": "Skocz do kanału",
   "LOAD_MORE": "Załaduj więcej",
   "SEARCH_ACTIONS": "Wyszukaj działania",
   "SEND_TTS_MESSAGES": "Wysyłanie wiadomości TTS",

@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Zatím žádné záznamy",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Něco jsme rozbili. Vrať se sem později.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Tohle je trapas",
+  "JUMP_TO_CHANNEL": "Naskočit do kanálu",
   "LOAD_MORE": "Zobrazit více",
   "SEARCH_ACTIONS": "Hledat akce",
   "SEND_TTS_MESSAGES": "Odesílat zprávy TTS",

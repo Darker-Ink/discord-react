@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Noch keine Protokolle vorhanden",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Wir haben etwas kaputt gemacht. Komm später wieder.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Wie unangenehm!",
+  "JUMP_TO_CHANNEL": "Zu Kanal springen",
   "LOAD_MORE": "Mehr laden",
   "SEARCH_ACTIONS": "Aktionen suchen",
   "SEND_TTS_MESSAGES": "TTS-Nachrichten senden",

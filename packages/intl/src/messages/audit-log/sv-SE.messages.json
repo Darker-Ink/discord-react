@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Inga loggar ännu",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Någonting gick galet. Kom tillbaka senare.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Det här är pinsamt",
+  "JUMP_TO_CHANNEL": "Hoppa till kanal",
   "LOAD_MORE": "Läs in mer",
   "SEARCH_ACTIONS": "Sök åtgärder",
   "SEND_TTS_MESSAGES": "Skicka text-till-tal-meddelanden",

@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Записи наразі відсутні",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Ми щось зламали. Приходь пізніше.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Отакої!",
+  "JUMP_TO_CHANNEL": "Перейти до каналу",
   "LOAD_MORE": "Завантажити ще",
   "SEARCH_ACTIONS": "Пошук за діями",
   "SEND_TTS_MESSAGES": "Відправляти повідомлення «текст-мова»",

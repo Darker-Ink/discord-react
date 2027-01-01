@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Henüz Kayıt Yok",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Bir şeyi bozduk. Sonra yine gel.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Çok Garip",
+  "JUMP_TO_CHANNEL": "Kanala git",
   "LOAD_MORE": "Daha Fazlasını Yükle",
   "SEARCH_ACTIONS": "Eylemleri Ara",
   "SEND_TTS_MESSAGES": "Metin Okuma Mesajı Gönder",

@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Записей пока нет",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Мы тут что-то сломали. Зайдите попозже.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Неловко вышло...",
+  "JUMP_TO_CHANNEL": "Перейти к каналу",
   "LOAD_MORE": "Загрузить ещё",
   "SEARCH_ACTIONS": "Поиск по действиям",
   "SEND_TTS_MESSAGES": "Отправлять TTS сообщения",

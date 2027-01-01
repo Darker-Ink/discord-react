@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Nessuna attività registrata",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Abbiamo rotto qualcosa. Torna più tardi.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Tutto questo è imbarazzante",
+  "JUMP_TO_CHANNEL": "Vai al canale",
   "LOAD_MORE": "Carica altro",
   "SEARCH_ACTIONS": "Cerca tra le azioni",
   "SEND_TTS_MESSAGES": "Usare la sintesi vocale",

@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Nog geen logboeken",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "We hebben iets stuk gemaakt. Kom later terug.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Dit is een beetje gênant",
+  "JUMP_TO_CHANNEL": "Spring naar kanaal",
   "LOAD_MORE": "Meer laden",
   "SEARCH_ACTIONS": "Acties zoeken",
   "SEND_TTS_MESSAGES": "TTS-berichten verzenden",

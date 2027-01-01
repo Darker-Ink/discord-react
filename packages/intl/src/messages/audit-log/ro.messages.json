@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Nicio intrare încă",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Am stricat ceva. Revino mai târziu.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "E cam jenant",
+  "JUMP_TO_CHANNEL": "Sari la canal",
   "LOAD_MORE": "Încarcă mai mult",
   "SEARCH_ACTIONS": "Caută acțiuni",
   "SEND_TTS_MESSAGES": "Trimite mesaje TTS",

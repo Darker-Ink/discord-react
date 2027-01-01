@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Endnu ingen logfiler",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Vi ødelagde noget. Kom tilbage senere.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Dette er akavet",
+  "JUMP_TO_CHANNEL": "Hop til kanal",
   "LOAD_MORE": "Indlæs mere",
   "SEARCH_ACTIONS": "Søg efter handlinger",
   "SEND_TTS_MESSAGES": "Send TTS-beskeder",

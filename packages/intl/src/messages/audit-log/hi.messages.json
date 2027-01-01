@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "अभी तक कोई लॉग नहीं",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "हमसे कुछ गड़बड़ी हो गई है. बाद में आएं.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "यह अजीब है",
+  "JUMP_TO_CHANNEL": "चैनल पर जंप करें",
   "LOAD_MORE": "ज़्यादा लोड करें",
   "SEARCH_ACTIONS": "एक्शन सर्च करें",
   "SEND_TTS_MESSAGES": "TTS मैसेज भेजें",

@@ -535,6 +535,7 @@ export default defineMessages({
   GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE: 'No Logs Yet',
   GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY: 'We broke something. Come back later.',
   GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE: 'This is Awkward',
+  JUMP_TO_CHANNEL: 'Jump to Channel',
   LOAD_MORE: 'Load More',
   SEARCH_ACTIONS: 'Search Actions',
   SEND_TTS_MESSAGES: 'Send TTS Messages',

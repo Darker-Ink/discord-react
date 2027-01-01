@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "로그 없음",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "뭔가 잘못됐네요. 나중에 다시 확인해 주세요.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "이거 좀 민망하네요",
+  "JUMP_TO_CHANNEL": "채널로 가기",
   "LOAD_MORE": "더 불러오기",
   "SEARCH_ACTIONS": "활동 검색",
   "SEND_TTS_MESSAGES": "TTS 메시지 보내기",

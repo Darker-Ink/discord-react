@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "ログはまだありません。",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "おや、何かが壊れてしまったみたい。後でもう一度試してみて下さい。",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "厄介なことになりましたね",
+  "JUMP_TO_CHANNEL": "チャンネルへジャンプ",
   "LOAD_MORE": "もっと見る",
   "SEARCH_ACTIONS": "検索操作",
   "SEND_TTS_MESSAGES": "TTSメッセージを送信",

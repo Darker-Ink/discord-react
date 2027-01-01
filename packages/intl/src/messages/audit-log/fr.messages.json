@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Aucun log pour le moment",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Nous avons cassé quelque chose. Reviens plus tard.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "C'est gênant",
+  "JUMP_TO_CHANNEL": "Aller au salon",
   "LOAD_MORE": "Charger plus",
   "SEARCH_ACTIONS": "Rechercher des actions",
   "SEND_TTS_MESSAGES": "Envoyer des messages TTS",

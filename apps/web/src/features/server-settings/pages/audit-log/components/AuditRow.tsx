@@ -3,7 +3,7 @@ import {
   Clickable,
   ChevronSmallDownIcon,
   ChevronSmallRightIcon,
-  formatCalendarTime,
+  formatWeekdayTime,
   ListNavigatorItem,
   Text,
 } from 'discord-mana';
@@ -18,7 +18,7 @@ import { AuditTitle } from './AuditTitle';
 import styles from './AuditRow.module.css';
 
 const formatTime = ({ start, end }: AuditEntry) => {
-  const [first, last] = [formatCalendarTime(new Date(start)), formatCalendarTime(new Date(end))];
+  const [first, last] = [formatWeekdayTime(new Date(start)), formatWeekdayTime(new Date(end))];
 
   return first === last ? first : `${first}\u2014${last}`;
 };

@@ -2,16 +2,16 @@ import type { APIUser } from 'discord-api-types/v10';
 import { intl, t } from '@discord/i18n';
 import { CONNECTED_ACCOUNT_PLATFORMS, Text } from 'discord-mana';
 import type { MouseEventHandler, ReactNode } from 'react';
-import { ChannelMenu } from '@/features/channel-list';
 import { AUDIT_ACTIONS } from '@/features/server-settings/pages/audit-log/lib/auditActions';
 import { findChannel, findUser, type AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
 import { getSubtarget } from '@/features/server-settings/pages/audit-log/lib/getSubtarget';
 import { getTargetName } from '@/features/server-settings/pages/audit-log/lib/getTargetName';
 import type { AuditEntry } from '@/features/server-settings/pages/audit-log/lib/types';
-import { UserMenu } from '@/features/user-menu';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { getChannelLabel } from '@/shared/lib/channels';
 import { hasDiscriminator } from '@/shared/lib/names';
+import { AuditChannelMenu } from './AuditChannelMenu';
+import { AuditUserMenu } from './AuditUserMenu';
 import { CopyIdMenu } from './CopyIdMenu';
 import styles from './AuditTitle.module.css';
 
@@ -40,21 +40,23 @@ export const AuditTitle = ({ entry, data }: { entry: AuditEntry; data: AuditData
   const isAboutChannel = target === 'channel' || target === 'channelOverwrite';
   const service = options.integration_type;
 
-  const userMenu = useContextMenu((props) => <UserMenu {...props} userId={userId ?? ''} guildId={data.guild.id} />);
+  const userMenu = useContextMenu((props) => {
+    return user ? <AuditUserMenu {...props} user={user} guildId={data.guild.id} /> : null;
+  });
 
   const channelMenu = useContextMenu((props) => {
-    return channel ? <ChannelMenu {...props} channel={channel} guild={data.guild} /> : null;
+    return channel ? <AuditChannelMenu {...props} channel={channel} guild={data.guild} /> : null;
   });
 
   const targetMenu = useContextMenu((props) => {
     if (targetUser) {
-      return <UserMenu {...props} userId={targetUser.id} guildId={data.guild.id} />;
+      return <AuditUserMenu {...props} user={targetUser} guildId={data.guild.id} />;
     }
 
     const targetChannel = findChannel(targetId);
 
     return targetChannel ? (
-      <ChannelMenu {...props} channel={targetChannel} guild={data.guild} />
+      <AuditChannelMenu {...props} channel={targetChannel} guild={data.guild} />
     ) : (
       <CopyIdMenu {...props} id={targetId ?? ''} />
     );

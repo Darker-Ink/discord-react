@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Ei vielä lokeja",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Rikoimme jotain. Palaa myöhemmin.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Tämäpä kiusallista",
+  "JUMP_TO_CHANNEL": "Siirry kanavalle",
   "LOAD_MORE": "Lataa lisää",
   "SEARCH_ACTIONS": "Hae toimenpiteitä",
   "SEND_TTS_MESSAGES": "Lähetä tekstistä puheeksi -viestejä",

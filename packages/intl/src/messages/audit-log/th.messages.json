@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "ยังไม่มีการบันทึก",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "เกิดข้อผิดพลาดบางประการ โปรดลองอีกครั้ง ในภายหลัง",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "เกิดความล่าช้า",
+  "JUMP_TO_CHANNEL": "ไปที่ช่อง",
   "LOAD_MORE": "โหลดเพิ่มเติม",
   "SEARCH_ACTIONS": "ค้นหาการกระทำ",
   "SEND_TTS_MESSAGES": "ส่งข้อความ TTS",

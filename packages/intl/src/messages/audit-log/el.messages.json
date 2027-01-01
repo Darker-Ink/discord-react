@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Καμία καταγραφή ακόμα",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Κάποια πατάτα κάναμε. Πέρνα πάλι αργότερα.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Αυτή είναι μια στιγμή αμηχανίας",
+  "JUMP_TO_CHANNEL": "Μετάβαση στο κανάλι",
   "LOAD_MORE": "Φόρτωση περισσότερων",
   "SEARCH_ACTIONS": "Αναζήτηση ενεργειών",
   "SEND_TTS_MESSAGES": "Αποστολή Μηνυμάτων TTS",

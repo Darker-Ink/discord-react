@@ -436,6 +436,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Ainda não há registros",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Quebramos alguma coisa aqui. Volte mais tarde.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Que constrangedor",
+  "JUMP_TO_CHANNEL": "Ir para o canal",
   "LOAD_MORE": "Carregar mais",
   "SEARCH_ACTIONS": "Buscar ações",
   "SEND_TTS_MESSAGES": "Enviar mensagens em TTS",

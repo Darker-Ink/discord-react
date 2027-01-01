@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Žurnalų Kol Kas Nėra",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Mes kažką sulaužėme. Grįžk atgal vėliau.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Atsitiko Nepatogi Situacija",
+  "JUMP_TO_CHANNEL": "Įšokti į Kanalą",
   "LOAD_MORE": "Užkrauti Daugiau",
   "SEARCH_ACTIONS": "Ieškoti Veiksmų",
   "SEND_TTS_MESSAGES": "Siųsti TTS Pranešimus",

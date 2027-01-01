@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Még nem található tevékenységnapló",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Valamit elrontottunk. Térj vissza később.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Ez kínos",
+  "JUMP_TO_CHANNEL": "Ugrás a csatornára",
   "LOAD_MORE": "Több betöltése",
   "SEARCH_ACTIONS": "Keresési műveletek",
   "SEND_TTS_MESSAGES": "TTS-üzenetek küldése",

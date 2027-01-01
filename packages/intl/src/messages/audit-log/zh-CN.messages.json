@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "暂时没有日志",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "我们好像搞砸了些什么，晚点再来可好？",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "这太尴尬了吧～",
+  "JUMP_TO_CHANNEL": "跳转至频道",
   "LOAD_MORE": "加载更多",
   "SEARCH_ACTIONS": "搜索操作",
   "SEND_TTS_MESSAGES": "发送文字转语音消息",

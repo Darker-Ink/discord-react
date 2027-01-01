@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Ingen logger enda",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Vi har ødelagt noe. Kom tilbake senere.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Dette er pinlig",
+  "JUMP_TO_CHANNEL": "Gå til kanalen",
   "LOAD_MORE": "Last inn mer",
   "SEARCH_ACTIONS": "Søk etter handlinger",
   "SEND_TTS_MESSAGES": "Send TTS-meldinger",

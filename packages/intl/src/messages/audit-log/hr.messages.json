@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Još nema aktivnosti",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Nešto smo pokvarili. Vrati se kasnije.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Ovo je nezgodno",
+  "JUMP_TO_CHANNEL": "Skoči na kanal",
   "LOAD_MORE": "Učitaj više",
   "SEARCH_ACTIONS": "Pretraživanje radnji",
   "SEND_TTS_MESSAGES": "Slanje TTS poruka",

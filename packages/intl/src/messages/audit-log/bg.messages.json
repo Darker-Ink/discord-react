@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Все още няма записи",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Счупихме нещо. Върни се по-късно.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Това е неприятно",
+  "JUMP_TO_CHANNEL": "Прескачане към канал",
   "LOAD_MORE": "Зареждане на още",
   "SEARCH_ACTIONS": "Действия за търсене",
   "SEND_TTS_MESSAGES": "Изпращане на TTS съобщения",

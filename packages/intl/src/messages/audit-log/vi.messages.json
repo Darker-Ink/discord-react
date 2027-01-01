@@ -440,6 +440,7 @@
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_EMPTY_TITLE": "Chưa Có Nhật Ký",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_BODY": "Hình như chúng ta vừa làm hỏng thứ gì đó rồi. Quay lại sau nhé.",
   "GUILD_SETTINGS_LABEL_AUDIT_LOG_ERROR_TITLE": "Ngại Quá",
+  "JUMP_TO_CHANNEL": "Chuyển đến Kênh",
   "LOAD_MORE": "Tải Thêm",
   "SEARCH_ACTIONS": "Tìm Hành Động",
   "SEND_TTS_MESSAGES": "Gửi tin nhắn TTS",
