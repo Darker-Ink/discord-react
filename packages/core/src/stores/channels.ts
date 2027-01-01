@@ -3,7 +3,7 @@ import { DIRECT_MESSAGES } from '@core/constants';
 import type { AppDispatcher } from '@core/events';
 import type { ThreadPerson } from '@core/events/gateway/threads';
 import { toChannel, type ArrivedChannel, type GuildBundle, type RawChannel } from '@core/gateway/normalize';
-import { isActiveThread, isThread, omit, sortRecipients } from '@core/lib';
+import { isThread, omit, sortRecipients } from '@core/lib';
 import type { Channel, ThreadMember } from '@core/types';
 import { createEventStore } from './createEventStore';
 import type { CurrentUserState } from './currentUser';
@@ -115,10 +115,15 @@ const addGuilds = (state: ChannelsState, bundles: GuildBundle[]): ChannelsState 
   };
 };
 
+/** Threads that come without a member keep the one that's known: lists don't always have everything the user joined. */
 const addMember = (threads: RawChannel[], members: ThreadMember[] = []) => {
   const byThread = new Map(members.map((member) => [member.id, member]));
 
-  return threads.map((thread) => ({ ...thread, member: thread.member ?? byThread.get(thread.id) }));
+  return threads.map((thread) => {
+    const member = thread.member ?? byThread.get(thread.id);
+
+    return member ? { ...thread, member } : thread;
+  });
 };
 
 export const createChannelsStore = (
@@ -127,10 +132,10 @@ export const createChannelsStore = (
 ) => {
   const isViewer = (userId: string | undefined) => userId !== undefined && userId === currentUser.getState().user?.id;
 
-  const getThreadIds = ({ byGuild }: ChannelsState, guildId: string, parentIds?: string[]) => {
-    const threads = Object.values(byGuild[guildId] ?? {}).filter(isThread);
-
-    return threads.filter(({ parent_id: id }) => !parentIds || parentIds.includes(id ?? ''));
+  const getThreads = ({ byGuild }: ChannelsState, guildId: string, parentId: string) => {
+    return Object.values(byGuild[guildId] ?? {}).filter((channel) => {
+      return isThread(channel) && channel.parent_id === parentId;
+    });
   };
 
   return createEventStore<ChannelsState>({
@@ -150,7 +155,7 @@ export const createChannelsStore = (
       CHANNEL_UPDATE: (state, channel) => merge(state, [channel]),
 
       CHANNEL_DELETE: (state, { id, guild_id: guildId }) => {
-        const threads = guildId ? getThreadIds(state, guildId, [id]) : [];
+        const threads = guildId ? getThreads(state, guildId, id) : [];
 
         return remove(state, [id, ...threads.map((thread) => thread.id)]);
       },
@@ -162,21 +167,8 @@ export const createChannelsStore = (
       THREAD_DELETE: (state, { id }) => remove(state, [id]),
 
       THREAD_LIST_SYNC: (state, { guild_id: guildId, channel_ids: parentIds, threads, members }) => {
-        const listedIds = new Set(threads.map(({ id }) => id));
-
-        // It has every active thread of these channels, so the others were archived, deleted or hidden.
-        const missing = getThreadIds(state, guildId, parentIds).filter((thread) => {
-          return isActiveThread(thread) && !listedIds.has(thread.id);
-        });
-
-        const synced = merge(
-          remove(
-            state,
-            missing.map(({ id }) => id),
-          ),
-          addMember(threads, members),
-          guildId,
-        );
+        // Ones that aren't listed stay. Discord tells when they close, and its list can leave out some that are open.
+        const synced = merge(state, addMember(threads, members), guildId);
 
         return parentIds
           ? synced

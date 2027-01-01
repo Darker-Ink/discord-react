@@ -1,11 +1,12 @@
 import { GuildMFALevel } from 'discord-api-types/v10';
 import { ELEVATED_PERMISSIONS, MemberFlags, Permissions } from '@core/constants';
+import { isLurking } from '@core/guilds/lurking';
 import type { Guild, Member } from '@core/types';
 
 /** Newer permissions than this client knows are in it too. */
 export const ALL_PERMISSIONS = (1n << 64n) - 1n;
 
-/** What's left while someone is timed out, and before they passed the server's membership screening. */
+/** What's left while someone is timed out, only looks around, or didn't pass the server's membership screening yet. */
 const READ_ONLY = Permissions.ViewChannel | Permissions.ReadMessageHistory;
 
 /** What's left when AutoMod doesn't like someone's name, bio or tag. */
@@ -96,7 +97,9 @@ export const limitPermissions = (
   const isAdministrator = Boolean(permissions & Permissions.Administrator);
   const limited = isLimited ? permissions & getMemberLimit(member, isAdministrator) : permissions;
 
-  return options.lacksMfa && guild.mfa_level === GuildMFALevel.Elevated ? limited & ~ELEVATED_PERMISSIONS : limited;
+  const allowed = isLurking(guild, member) ? limited & READ_ONLY : limited;
+
+  return options.lacksMfa && guild.mfa_level === GuildMFALevel.Elevated ? allowed & ~ELEVATED_PERMISSIONS : allowed;
 };
 
 /** The permissions someone has in a server, before channel overwrites. */
