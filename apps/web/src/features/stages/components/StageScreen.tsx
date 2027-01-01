@@ -1,6 +1,7 @@
 import type { Channel } from '@discord/core';
 import { useState } from 'react';
 import { CallShell, setCallChatOpen } from '@/features/call';
+import { useStageWelcome } from '@/features/stages/hooks/useStageWelcome';
 import { RequestsPanel } from './RequestsPanel';
 import { StageView } from './StageView';
 
@@ -14,6 +15,8 @@ interface StageScreenProps {
 /** A stage channel: who speaks, who listens, and its messages next to them. */
 export const StageScreen = ({ channel, messageId }: StageScreenProps) => {
   const [hasRequests, setRequestsOpen] = useState(false);
+
+  useStageWelcome();
 
   const openRequests = () => {
     setCallChatOpen(channel.id, false);
