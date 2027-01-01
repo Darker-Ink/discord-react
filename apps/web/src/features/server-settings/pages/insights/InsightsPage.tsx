@@ -15,6 +15,9 @@ export const InsightsPage = () => {
   const error = insights?.error;
   const isTooSmall = !isBigEnough || (error instanceof APIError && error.code === ErrorCode.TooFewMembers);
 
+  const hasNumbers =
+    insights && [insights.visitors, insights.newMembers, insights.retention].some(({ value }) => value !== null);
+
   return (
     <div>
       <Heading variant="heading-lg/semibold">{intl.string(t.SERVER_INSIGHTS)}</Heading>
@@ -41,7 +44,7 @@ export const InsightsPage = () => {
         </div>
       )}
 
-      {insights && !isHidden && (
+      {hasNumbers && !isHidden && (
         <div className={styles.cards}>
           <InsightCard title={t.WEEKLY_VISITORS} hint={t.VISITORS_INFO} insight={insights.visitors} />
           <InsightCard title={t.WEEKLY_COMMUNICATORS} hint={t.COMMUNICATORS_INFO} insight={insights.communicators} />

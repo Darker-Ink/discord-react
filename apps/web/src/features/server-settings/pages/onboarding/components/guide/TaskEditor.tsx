@@ -1,5 +1,6 @@
 import { MaxCount, type Guild, type NewMemberAction } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { BookCheckIcon, Text } from 'discord-mana';
 import { canHaveTask } from '@/features/channels/lib/newMemberTasks';
 import { TaskPicture } from '@/features/server-guide';
@@ -94,7 +95,7 @@ export const TaskEditor = ({ guild }: { guild: Guild }) => {
       ))}
 
       <div className={styles.rules}>
-        <div className={styles.circle}>
+        <div className={clsx(styles.circle, styles.rulesIcon)}>
           <BookCheckIcon size="custom" width={22} height={20} color="currentColor" />
         </div>
 

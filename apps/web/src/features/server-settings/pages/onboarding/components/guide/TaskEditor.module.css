@@ -23,13 +23,17 @@
 .circle {
   box-sizing: border-box;
   display: flex;
-  flex: 0 0 46px;
+  flex: 0 0 48px;
   align-items: center;
   justify-content: center;
   height: 48px;
   color: var(--interactive-text-default);
   background: var(--background-base-lowest);
   border-radius: 50%;
+}
+
+.rulesIcon {
+  flex-basis: 46px;
 }
 
 .emoji {
