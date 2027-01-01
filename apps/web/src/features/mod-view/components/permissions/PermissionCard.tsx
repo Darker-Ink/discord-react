@@ -2,7 +2,7 @@ import { Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, ShieldLockIcon, Text, Tooltip } from 'discord-mana';
-import { RoleChip } from '@/features/mod-view/components/RoleChip';
+import { RoleChip } from '@/shared/components/RoleColor';
 import type { GrantedPermission } from '@/features/mod-view/hooks/useGrantedPermissions';
 import { openServerSettings } from '@/features/server-settings';
 import { openRole } from '@/features/server-settings/pages/roles/lib/openRole';

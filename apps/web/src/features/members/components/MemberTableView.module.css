@@ -1,0 +1,50 @@
+.view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  background: var(--background-base-low);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.scroller {
+  flex: 1;
+}
+
+.progress {
+  position: relative;
+  width: 100%;
+}
+
+.progressBar {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 3px;
+  background: var(--brand-500);
+  border-radius: var(--radius-round);
+  animation: members-loading 2s linear infinite;
+}
+
+@keyframes members-loading {
+  0% {
+    inset-inline: 0 100%;
+    width: 0;
+  }
+
+  10% {
+    inset-inline: 0 75%;
+    width: 25%;
+  }
+
+  90% {
+    inset-inline: 75% 0;
+    width: 25%;
+  }
+
+  100% {
+    inset-inline: 100% 0;
+    width: 0;
+  }
+}

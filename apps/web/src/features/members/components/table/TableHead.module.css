@@ -1,0 +1,20 @@
+.row {
+  position: relative;
+}
+
+/* The line under the names, a bit wider than the table. */
+.row::after {
+  content: '';
+  position: absolute;
+  inset-inline: -8px;
+  bottom: 8px;
+  width: calc(100% + 16px);
+  height: 1px;
+  box-shadow: var(--elevation-low);
+}
+
+.all {
+  padding: var(--space-8) var(--space-8) var(--space-16);
+  text-align: start;
+  vertical-align: middle;
+}

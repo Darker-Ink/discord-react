@@ -6,7 +6,7 @@ import { client } from '@/shared/lib/client';
 import { getRoleDot } from '@/shared/lib/getRoleDot';
 
 /** Someone's roles, to change them when the user can. Menus read their children, so it's a function. */
-export const renderRoleItems = (guild: Guild, member: Member) => {
+export const renderRoleItems = (guild: Guild, member: Member, { isViewOnly = false } = {}) => {
   // The @everyone role has the server's id.
   const roles = getSortedRoles(guild).filter(({ id }) => id !== guild.id);
 
@@ -19,7 +19,7 @@ export const renderRoleItems = (guild: Guild, member: Member) => {
     void updateMember(guild.id, member.user_id, { roles: next });
   };
 
-  return client.permissions.canInGuild(guild.id, Permissions.ManageRoles)
+  return !isViewOnly && client.permissions.canInGuild(guild.id, Permissions.ManageRoles)
     ? roles
         .filter((role) => hasRole(role) || canGive(role))
         .map((role) => (

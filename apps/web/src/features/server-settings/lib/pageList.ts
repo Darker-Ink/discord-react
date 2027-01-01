@@ -108,6 +108,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'emoji',
   'stickers',
   'soundboard',
+  'members',
   'roles',
   'invites',
   'access',

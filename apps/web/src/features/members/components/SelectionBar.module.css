@@ -1,0 +1,25 @@
+.area {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 20px;
+  z-index: 100;
+  width: 660px;
+  transform: translateX(-50%);
+}
+
+.area:empty {
+  display: none;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: 432px;
+}
+
+.ban {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}

@@ -1,7 +1,7 @@
 import type { Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Heading } from 'discord-mana';
-import { ModViewIcon } from '@/features/mod-view/components/ModViewIcon';
+import { ModViewIcon } from '@/shared/components/ModViewIcon';
 import { PageBody } from '@/features/mod-view/components/PageBody';
 import { PageHeader } from '@/features/mod-view/components/ModPageHeader';
 import { useMemberLog } from '@/features/mod-view/hooks/useMemberLog';

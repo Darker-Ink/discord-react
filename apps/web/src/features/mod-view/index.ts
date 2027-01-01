@@ -1,3 +1,3 @@
 export { ModViewPanel } from './components/ModViewPanel';
 export { useCanOpenModView } from './hooks/useCanOpenModView';
-export { openModView, useModView } from './lib/modViews';
+export { closeModView, openModView, useModView } from './lib/modViews';

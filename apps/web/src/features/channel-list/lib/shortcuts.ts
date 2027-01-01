@@ -10,6 +10,7 @@ import {
 import { intl, t } from '@discord/i18n';
 import { BOOSTS_PAGE, openBoosts } from '@/features/boosts';
 import { openEvents } from '@/features/events';
+import { hasMembersPage, MEMBERS_PAGE, MEMBERS_PERMISSIONS, openMembers } from '@/features/members';
 import {
   BoostGemIcon,
   CalendarIcon,
@@ -38,17 +39,6 @@ export interface Shortcut {
   /** Something in it needs to be looked at. */
   hasWarning?: boolean;
 }
-
-/** Any of these lets someone look through the members. */
-const MODERATION = [
-  Permissions.Administrator,
-  Permissions.ManageGuild,
-  Permissions.ManageRoles,
-  Permissions.ManageNicknames,
-  Permissions.BanMembers,
-  Permissions.KickMembers,
-  Permissions.ModerateMembers,
-];
 
 interface ShortcutsOptions {
   guild: Guild;
@@ -101,8 +91,14 @@ export const getShortcuts = ({
     shortcuts.push({ id: 'channels', label, Icon: ChannelListMagnifyingGlassIcon });
   }
 
-  if (isCommunity && MODERATION.some(can)) {
-    shortcuts.push({ id: 'members', label: intl.string(t.MEMBER_SAFETY_CHANNEL_TITLE), Icon: GroupIcon });
+  if (hasMembersPage(guild) && MEMBERS_PERMISSIONS.some(can)) {
+    shortcuts.push({
+      id: 'members',
+      label: intl.string(t.MEMBER_SAFETY_CHANNEL_TITLE),
+      Icon: GroupIcon,
+      page: MEMBERS_PAGE,
+      onClick: () => openMembers(guild.id),
+    });
   }
 
   shortcuts.push({

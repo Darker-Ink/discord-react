@@ -1,3 +1,22 @@
+export type MemberDateOption =
+  | 'all'
+  | 'hour'
+  | 'day'
+  | 'week'
+  | 'twoWeeks'
+  | 'fourWeeks'
+  | 'threeMonths'
+
+  /** Two days that were picked. */
+  | 'custom';
+
+/** When something has to have happened. The option is only there to show it, the times are what counts. */
+export interface MemberDateRange {
+  option: MemberDateOption;
+  after: number | null;
+  before: number | null;
+}
+
 /** Everything that's set has to fit, except for the flags: one of them is enough. Times are in milliseconds. */
 export interface MemberFilters {
   /** Parts of names, or ids, with commas in between. */
@@ -6,13 +25,10 @@ export interface MemberFilters {
   /** People who have all of them. */
   roleIds: string[];
 
-  joinedAfter: number | null;
-  joinedBefore: number | null;
+  joined: MemberDateRange;
 
   /** When they made their account. */
-  registeredAfter: number | null;
-
-  registeredBefore: number | null;
+  registered: MemberDateRange;
 
   /** One of `JoinSource`. */
   joinSource: number | null;
@@ -33,8 +49,8 @@ export type MemberSearchStatus = 'loading' | 'indexing' | 'ready' | 'failed';
 export interface MemberSearch {
   filters: MemberFilters;
 
-  /** One of `MemberSort`. */
-  sort: number;
+  /** One of `MemberSort`. Null until the user picks one, which is the newest in the server. */
+  sort: number | null;
 
   /** Starts at 1. */
   page: number;
@@ -48,8 +64,11 @@ export interface MemberSearch {
   /** How many results there are. */
   total: number;
 
-  /** People who joined since, newest first. They aren't in the results yet. */
+  /** People who joined since `newSince`, newest first. They aren't in the results yet. */
   newUserIds: string[];
+
+  /** In milliseconds. */
+  newSince: number;
 }
 
 /** How someone came to a server. Only people who manage it can see that. */

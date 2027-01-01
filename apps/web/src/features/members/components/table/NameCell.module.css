@@ -1,0 +1,33 @@
+.person {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-8);
+  cursor: pointer;
+}
+
+.avatar {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.text {
+  display: block;
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tag {
+  flex-shrink: 0;
+}

@@ -18,7 +18,7 @@ interface UnsavedChangesBarProps {
   errorMessage?: ReactNode;
   isSaving?: boolean;
   isSaveDisabled?: boolean;
-  saveLabel?: string;
+  saveLabel?: ReactNode;
   saveColor?: ButtonColor;
   saveTooltip?: string;
   resetLabel?: string;

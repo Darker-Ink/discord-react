@@ -1,6 +1,8 @@
+import type { IconProps } from 'discord-mana';
+
 /** A pen on paper. */
-export const ManualVerificationIcon = () => (
-  <svg width={12} height={12} viewBox="0 0 24 24" aria-hidden>
+export const ManualVerificationIcon = ({ width = 24, height = 24, className }: IconProps) => (
+  <svg width={width} height={height} viewBox="0 0 24 24" className={className} aria-hidden>
     <path
       fill="currentColor"
       d="M20.414 2.58599C21.195 3.36699 21.195 4.63299 20.414 5.41399L14.051 11.779L11.222 8.94999L17.586 2.58599C18.367 1.80499 19.633 1.80499 20.414 2.58599Z"

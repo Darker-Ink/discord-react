@@ -1,0 +1,17 @@
+/* How wide the columns are, for the header and the rows. */
+
+.checkbox {
+  width: 2%;
+}
+
+.narrow {
+  width: 11%;
+}
+
+.medium {
+  width: 22%;
+}
+
+.actions {
+  width: 100%;
+}

@@ -17,6 +17,9 @@ export interface PaginationProps {
 
   onChange: (page: number) => void;
 
+  /** Leaves out the link to the last page, when it isn't next to the open one. */
+  hidesLast?: boolean;
+
   /** Puts something around the link of a page. */
   wrapPage?: (page: number, link: ReactNode) => ReactNode;
 
@@ -29,6 +32,7 @@ export const Pagination = ({
   count,
   limit = 9,
   onChange,
+  hidesLast = false,
   wrapPage = (_, link) => link,
   className,
 }: PaginationProps) => {
@@ -60,7 +64,7 @@ export const Pagination = ({
         {intl.string(t.PAGINATION_PREVIOUS)}
       </button>
 
-      {getPages(page, count, limit).map((target) => (
+      {getPages(page, count, limit, hidesLast).map((target) => (
         <Fragment key={target}>
           {typeof target === 'number' ? (
             wrapPage(target, renderPage(target))

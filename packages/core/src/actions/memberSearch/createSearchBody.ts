@@ -1,6 +1,6 @@
 import { DAY } from '@core/constants';
 import { getSnowflakeAt } from '@core/lib';
-import type { MemberFilters, MemberSearch } from '@core/types';
+import type { MemberDateRange, MemberFilters, MemberSearch } from '@core/types';
 
 /** Discord's own page shows people for this long after they sent unusual messages. */
 const UNUSUAL_MESSAGES_AGE = 2 * DAY;
@@ -22,6 +22,11 @@ const toRange = (after: string | number | null, before: string | number | null) 
     : { range: { ...(after !== null && { gte: after }), ...(before !== null && { lte: before }) } };
 };
 
+/** Ids have the time in them. */
+const toIdRange = ({ after, before }: MemberDateRange) => {
+  return toRange(after === null ? null : getSnowflakeAt(after), before === null ? null : getSnowflakeAt(before));
+};
+
 const anyOf = (values: (string | number)[]) => (values.length > 0 ? { or_query: values } : undefined);
 
 const splitQuery = (query: string) => {
@@ -37,20 +42,16 @@ const splitQuery = (query: string) => {
 };
 
 const createConditions = (filters: MemberFilters) => {
-  const { query, roleIds, joinedAfter, joinedBefore, registeredAfter, registeredBefore, joinSource } = filters;
+  const { query, roleIds, joined, joinSource } = filters;
   const { ids, names } = splitQuery(query.trim().length >= MIN_QUERY_LENGTH ? query : '');
 
-  // Ids have the time in them.
-  const registered = toRange(
-    registeredAfter === null ? null : getSnowflakeAt(registeredAfter),
-    registeredBefore === null ? null : getSnowflakeAt(registeredBefore),
-  );
+  const registered = toIdRange(filters.registered);
 
   return {
     usernames: anyOf(names),
     user_id: ids.length > 0 || registered ? { ...anyOf(ids), ...registered } : undefined,
     role_ids: roleIds.length > 0 ? { and_query: roleIds } : undefined,
-    guild_joined_at: toRange(joinedAfter, joinedBefore),
+    guild_joined_at: toRange(joined.after, joined.before),
     join_source_type: anyOf(joinSource === null ? [] : [joinSource]),
     source_invite_code: anyOf(filters.inviteCode === null ? [] : [filters.inviteCode]),
   };
@@ -76,7 +77,7 @@ const createSafetyConditions = (filters: MemberFilters) => {
 export const createSearchBody = ({ filters, sort }: MemberSearch, limit: number, after: MemberCursor | null) => ({
   and_query: createConditions(filters),
   or_query: createSafetyConditions(filters),
-  sort,
+  ...(sort !== null && { sort }),
   limit,
   ...(after && { after }),
 });

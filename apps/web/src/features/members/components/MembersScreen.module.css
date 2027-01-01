@@ -1,0 +1,25 @@
+.screen {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-block-start: 1px solid var(--app-frame-border);
+  background: var(--background-base-lower);
+}
+
+/* Someone is open next to it. */
+.hasPanel {
+  border-inline-end: 1px solid var(--border-subtle);
+  border-start-end-radius: var(--radius-md);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: var(--space-16);
+  padding-inline: var(--space-16) var(--space-8);
+}

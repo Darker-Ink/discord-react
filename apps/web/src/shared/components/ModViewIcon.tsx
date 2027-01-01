@@ -1,6 +1,6 @@
 /** A person with a shield. */
-export const ModViewIcon = () => (
-  <svg width={16} height={16} viewBox="0 0 16 16" aria-hidden>
+export const ModViewIcon = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden>
     <path
       fill="currentColor"
       d="M8 6.66659C9.47275 6.66659 10.6667 5.47268 10.6667 3.99992C10.6667 2.52716 9.47275 1.33325 8 1.33325C6.52724 1.33325 5.33333 2.52716 5.33333 3.99992C5.33333 5.47268 6.52724 6.66659 8 6.66659Z"

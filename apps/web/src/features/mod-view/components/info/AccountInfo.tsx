@@ -12,8 +12,9 @@ import {
   XLargeBoldIcon,
 } from 'discord-mana';
 import { InfoCard, InfoRow } from '@/features/mod-view/components/InfoRow';
+import { openModView } from '@/features/mod-view/lib/modViews';
 import { InfoSection } from './InfoSection';
-import { JoinMethod } from './JoinMethod';
+import { JoinMethod } from '@/shared/components/JoinMethod';
 import styles from './AccountInfo.module.css';
 
 const ICON = { size: 'custom', width: 16, height: 16 } as const;
@@ -82,7 +83,7 @@ export const AccountInfo = ({ guild, userId, member }: AccountInfoProps) => {
           <InfoRow
             icon={<GroupPlusIcon {...ICON} />}
             name={intl.string(t.GUILD_MEMBER_MOD_VIEW_INVITE_LINK_LABEL)}
-            value={<JoinMethod guild={guild} userId={userId} />}
+            value={<JoinMethod guild={guild} userId={userId} onInviterClick={(id) => openModView(guild.id, id)} />}
           />
         )}
       </InfoCard>

@@ -3,7 +3,8 @@
 }
 
 .method,
-.inviter {
+.inviter,
+.person {
   display: flex;
   gap: var(--space-4);
   align-items: center;
@@ -28,13 +29,10 @@
   align-items: flex-end;
 }
 
-.inviter {
+.footer:not(:empty) {
   margin-block-start: var(--space-4);
 }
 
-.person {
-  display: flex;
-  gap: var(--space-4);
-  align-items: center;
+.clickable {
   cursor: pointer;
 }

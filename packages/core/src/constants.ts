@@ -1296,6 +1296,9 @@ export const ClientGuildFeature = {
 
   MoreEmoji: 'MORE_EMOJI',
   NonCommunityRaidAlerts: 'NON_COMMUNITY_RAID_ALERTS',
+
+  /** Kicking everyone who hasn't been there for a while isn't for other moderators. */
+  PruneRequiresAdmin: 'PRUNE_REQUIRES_ADMIN',
 } as const;
 
 /** Who can see a server's profile. */

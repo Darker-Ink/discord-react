@@ -1,8 +1,9 @@
 import { GuildMFALevel } from 'discord-api-types/v10';
 import type { Guild } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
-import { TrashIcon } from 'discord-mana';
-import type { LayerPage, LayerPageGroup } from '@/features/settings';
+import { TrashIcon, WindowLaunchIcon } from 'discord-mana';
+import { hasMembersPage, openMembers } from '@/features/members';
+import { closeLayer, type LayerPage, type LayerPageGroup } from '@/features/settings';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
 import { canOpenPage, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
@@ -35,12 +36,31 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
     return [];
   }
 
+  /** Communities have this page in their channel list. */
+  const membersLink: LayerPage = {
+    key: 'members',
+    label: intl.string(SERVER_PAGES.members.label),
+    icon: SERVER_PAGES.members.icon,
+    badge: <WindowLaunchIcon className={styles.link} size="xs" color="var(--interactive-text-default)" />,
+
+    onClick: () => {
+      closeLayer();
+      openMembers(guild.id);
+    },
+  };
+
   const toPages = (keys: ServerPageKey[]): LayerPage[] => {
     return keys.flatMap((key) => {
       const content = PAGE_CONTENTS[key];
       const { label, icon } = SERVER_PAGES[key];
 
-      return content && canOpenPage(key, guild, canAny) ? [{ key, label: intl.string(label), icon, ...content }] : [];
+      if (!content || !canOpenPage(key, guild, canAny)) {
+        return [];
+      }
+
+      return key === 'members' && hasMembersPage(guild)
+        ? [membersLink]
+        : [{ key, label: intl.string(label), icon, ...content }];
     });
   };
 

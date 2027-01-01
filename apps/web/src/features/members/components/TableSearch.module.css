@@ -1,0 +1,15 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+}
+
+.title {
+  flex: 1;
+  min-width: 250px;
+}
+
+.search {
+  min-width: 250px;
+}

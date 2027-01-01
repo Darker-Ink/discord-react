@@ -1,0 +1,23 @@
+.bar {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-16);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.size {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) 0;
+}
+
+.select {
+  flex-shrink: 0;
+  min-width: 96px;
+}
+
+.pages {
+  margin: -1.5px 0;
+  margin-inline-start: auto;
+}

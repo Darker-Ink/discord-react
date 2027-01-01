@@ -1,7 +1,7 @@
 import { getHighestRole, getSortedRoles, Permissions, type Guild, type Member } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { CirclePlusIcon, Clickable, Menu, Text, Tooltip } from 'discord-mana';
-import { RoleChip } from '@/features/mod-view/components/RoleChip';
+import { RoleChip } from '@/shared/components/RoleColor';
 import { renderRoleItems } from '@/features/user-menu';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';

@@ -1,0 +1,46 @@
+.back {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 2px 0;
+  padding-block: 6px;
+  padding-inline: 7px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: var(--brand-560);
+  color: var(--white);
+}
+
+.calendarMenu {
+  max-width: 500px;
+}
+
+.calendar {
+  margin-block: 2px -2px;
+}
+
+.custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin: 2px 0;
+  padding: 6px 8px;
+  border-radius: 2px;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.custom.focused {
+  background: var(--brand-600);
+  color: var(--white);
+}
+
+.customText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

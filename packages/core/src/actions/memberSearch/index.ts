@@ -1,42 +1,15 @@
 import type { ActionContext } from '@core/actions/context';
 import { searchIndexed } from '@core/actions/searchIndexed';
-import { MemberSort, Routes } from '@core/constants';
+import { Routes } from '@core/constants';
 import type { RawMember } from '@core/gateway/normalize';
+import { createMemberSearch, NO_MEMBER_FILTERS, simplifyMemberFilters } from '@core/members';
 import type { MemberFilters, MemberOrigin, MemberSearch } from '@core/types';
 import { createSearchBody, type MemberCursor } from './createSearchBody';
-
-const DEFAULT_PAGE_SIZE = 12;
 
 /** One request gets enough for a few pages. */
 const PAGES_PER_REQUEST = 5;
 
 const MIN_RESULTS = 250;
-
-const NO_FILTERS: MemberFilters = {
-  query: '',
-  roleIds: [],
-  joinedAfter: null,
-  joinedBefore: null,
-  registeredAfter: null,
-  registeredBefore: null,
-  joinSource: null,
-  inviteCode: null,
-  hasUnusualMessages: false,
-  isTimedOut: false,
-  isSuspectedSpammer: false,
-  isQuarantined: false,
-};
-
-const NEW_SEARCH: MemberSearch = {
-  filters: NO_FILTERS,
-  sort: MemberSort.NewestInGuild,
-  page: 1,
-  pageSize: DEFAULT_PAGE_SIZE,
-  status: 'loading',
-  userIds: [],
-  total: 0,
-  newUserIds: [],
-};
 
 interface SearchAnswer {
   /** Missing while Discord is still indexing. */
@@ -78,7 +51,7 @@ export const createMemberSearchActions = ({ rest, dispatcher, stores }: ActionCo
       guildId,
       cursor
         ? { total, userIds: [...new Set([...(getSearch(guildId)?.userIds ?? []), ...userIds])] }
-        : { total, userIds, newUserIds: [] },
+        : { total, userIds },
     );
 
     return last ? { user_id: userIds.at(-1)!, guild_joined_at: Date.parse(last.joined_at ?? '') } : null;
@@ -155,17 +128,24 @@ export const createMemberSearchActions = ({ rest, dispatcher, stores }: ActionCo
     /** Call it when the page is opened. Filters from before stay. Needs the permission to manage the server. */
     open: (guildId: string) => {
       if (!getSearch(guildId)) {
-        dispatcher.dispatch('MEMBER_SEARCH_START', { guildId, search: NEW_SEARCH });
+        dispatcher.dispatch('MEMBER_SEARCH_START', { guildId, search: createMemberSearch() });
       }
 
       return restart(guildId);
     },
 
     setFilters: (guildId: string, filters: Partial<MemberFilters>) => {
-      return restart(guildId, { filters: { ...(getSearch(guildId)?.filters ?? NO_FILTERS), ...filters } });
+      return restart(guildId, {
+        filters: simplifyMemberFilters({ ...(getSearch(guildId)?.filters ?? NO_MEMBER_FILTERS), ...filters }),
+      });
     },
 
-    clearFilters: (guildId: string) => restart(guildId, { filters: NO_FILTERS }),
+    clearFilters: (guildId: string) => restart(guildId, { filters: NO_MEMBER_FILTERS, sort: null }),
+
+    /** Puts people who joined since the page was opened in the results, and everything back to how it was. */
+    showNewMembers: (guildId: string) => {
+      return restart(guildId, { filters: NO_MEMBER_FILTERS, sort: null, newUserIds: [], newSince: Date.now() });
+    },
 
     /** `sort` is one of `MemberSort`. */
     setSort: (guildId: string, sort: number) => restart(guildId, { sort }),

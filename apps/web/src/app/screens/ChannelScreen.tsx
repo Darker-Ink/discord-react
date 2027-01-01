@@ -7,9 +7,11 @@ import { ChatView } from '@/features/chat';
 import { StageScreen } from '@/features/stages';
 import { showThreadPanel } from '@/features/threads';
 import { FriendsScreen } from '@/features/friends';
+import { MEMBERS_PAGE, MEMBERS_PERMISSIONS, MembersScreen } from '@/features/members';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useChannel } from '@/shared/hooks/useEntities';
+import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
 import { addRecentChannel } from '@/shared/lib/recentChannels';
@@ -32,6 +34,8 @@ export const ChannelScreen = () => {
   const channel = useChannel(channelId);
   const first = useFirstChannel(guildId);
   const isOpen = channel !== undefined && (channel.guild_id ?? null) === guildId;
+
+  const canSeeMembers = useGuildPermissions(guildId ?? '').canAny(...MEMBERS_PERMISSIONS);
 
   useLeaveRemovedGuild(guildId);
 
@@ -81,6 +85,10 @@ export const ChannelScreen = () => {
 
   if (channelId === BOOSTS_PAGE) {
     return <BoostsScreen key={guildId} guildId={guildId} />;
+  }
+
+  if (channelId === MEMBERS_PAGE && canSeeMembers) {
+    return <MembersScreen key={guildId} guildId={guildId} />;
   }
 
   return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;

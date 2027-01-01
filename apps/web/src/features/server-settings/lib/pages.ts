@@ -17,6 +17,7 @@ import { engagementDraft, widgetDraft } from '@/features/server-settings/pages/e
 import { integrationsChanges, IntegrationsPage } from '@/features/server-settings/pages/integrations/IntegrationsPage';
 import { resetIntegrations } from '@/features/server-settings/pages/integrations/lib/integrationsView';
 import { InvitesPage } from '@/features/server-settings/pages/invites/InvitesPage';
+import { MembersPage } from '@/features/server-settings/pages/members/MembersPage';
 import { ProfilePage } from '@/features/server-settings/pages/profile/ProfilePage';
 import { profileChanges } from '@/features/server-settings/pages/profile/ProfileBar';
 import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
@@ -45,6 +46,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   emoji: { Component: EmojiPage },
   stickers: { Component: StickersPage },
   soundboard: { Component: SoundboardPage },
+  members: { Component: MembersPage, layout: 'custom' },
   roles: { Component: RolesPage, layout: 'custom', unsavedChanges: rolesChanges },
   invites: { Component: InvitesPage },
   access: { Component: AccessPage, unsavedChanges: accessChanges },

@@ -5,3 +5,7 @@
   background: var(--brand-500);
   border-radius: var(--radius-md);
 }
+
+.link {
+  margin-inline-start: auto;
+}

@@ -1,12 +1,11 @@
 import { PowerupSku, type BoostSlot, type PowerupListing } from '@discord/core';
 import { openModal } from 'discord-mana';
-import { sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { sampleGuild, SampleScreen, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { client } from '@/shared/lib/client';
 import packs from './assets/badge-packs.png';
 import { BoostsScreen } from './components/screen/BoostsScreen';
 import { openPowerup } from './lib/openPowerup';
 import { boostModals } from './modals';
-import styles from './boostSamples.module.css';
 
 const createListing = (
   skuId: string,
@@ -127,9 +126,9 @@ export const samples: ModalSamples = {
   modals: {
     'Server Boosts page': () =>
       openModal(() => (
-        <div className={styles.screen}>
+        <SampleScreen>
           <BoostsScreen guildId={guildId} />
-        </div>
+        </SampleScreen>
       )),
 
     'Boost level 1': show(PowerupSku.Level1),

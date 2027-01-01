@@ -1,0 +1,32 @@
+.roles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.highest {
+  height: 24px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--background-base-lower);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+/* Only there while the mouse or the focus is on the row. */
+.add {
+  opacity: 0;
+}
+
+tr:hover .add,
+tr:focus-within .add {
+  opacity: 1;
+}

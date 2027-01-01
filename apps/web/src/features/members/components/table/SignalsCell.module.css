@@ -1,0 +1,11 @@
+.signals {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.timeout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
