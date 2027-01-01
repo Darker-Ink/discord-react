@@ -1,0 +1,7 @@
+.title {
+  margin-block-end: var(--space-8);
+}
+
+.body {
+  white-space: pre-wrap;
+}

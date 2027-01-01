@@ -72,10 +72,19 @@ const nodes = [
     header: 'Tell us more',
     elements: [
       {
-        type: 'free_text',
-        name: 'details',
+        type: 'country_select',
+        name: 'country',
         should_submit_data: true,
-        data: { title: 'What happened?', placeholder: 'A few sentences are enough', rows: 4, character_limit: 500 },
+        data: {
+          title: 'Where do you live?',
+          options: [
+            { value: 'DE', label: 'Germany' },
+            { value: 'AT', label: 'Austria' },
+            { value: 'FR', label: 'France' },
+            { value: 'NL', label: 'Netherlands' },
+            { value: 'BE', label: 'Belgium' },
+          ],
+        },
       },
     ],
     button: { type: 'next', target: 5 },
@@ -85,6 +94,7 @@ const nodes = [
     subheader: 'Check your report before you send it.',
     elements: [
       { type: 'message_preview', name: 'message_preview' },
+      { type: 'user_preview', name: 'user_preview' },
       { type: 'breadcrumbs', name: 'breadcrumbs' },
     ],
     button: { type: 'submit', target: null },

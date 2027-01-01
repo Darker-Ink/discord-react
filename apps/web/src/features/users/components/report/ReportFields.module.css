@@ -1,0 +1,12 @@
+.label {
+  margin-block-end: var(--space-8);
+}
+
+.required {
+  padding-inline-start: 4px;
+  color: var(--text-feedback-critical);
+}
+
+.country {
+  margin-block-end: var(--space-8);
+}

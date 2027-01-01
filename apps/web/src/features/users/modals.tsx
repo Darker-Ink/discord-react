@@ -25,23 +25,13 @@ export const userModals = {
     onConfirm: () => void removeFriend(user.id),
   })),
 
-  messageStranger: defineConfirm(({ onConfirm }: { onConfirm: () => unknown }) => ({
-    role: 'dialog',
-    title: intl.string(t.MESSAGE_REQUEST_ACCEPT_CONFIRMATION_TITLE),
-    subtitle: intl.string(t.MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY),
-    confirmText: intl.string(t.CONFIRM),
-    variant: 'primary',
-    onConfirm,
-  })),
+  messageStranger: defineModal(() => {
+    return import('./components/StrangerModal').then((module) => module.MessageStrangerModal);
+  }),
 
-  acceptStranger: defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
-    role: 'dialog',
-    title: intl.string(t.FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER),
-    subtitle: intl.string(t.FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY),
-    confirmText: intl.string(t.ACCEPT),
-    variant: 'primary',
-    onConfirm,
-  })),
+  acceptStranger: defineModal(() => {
+    return import('./components/StrangerModal').then((module) => module.AcceptStrangerModal);
+  }),
 
   relationshipFailed: defineAlert((content: AlertContent) => content),
 

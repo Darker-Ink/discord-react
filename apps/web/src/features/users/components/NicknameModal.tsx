@@ -43,7 +43,9 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
     <FormModalFrame
       {...props}
       disablesWhilePending
-      form={form}
+      focusesSubmit
+      // Only says what's wrong with the nickname itself.
+      form={{ ...form, error: undefined }}
       title={intl.string(t.CHANGE_NICKNAME)}
       submitText={intl.string(t.SAVE)}
     >
@@ -54,7 +56,6 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
       )}
 
       <TextInput
-        autoFocus
         label={intl.string(canChange ? t.NICKNAME : t.CHANGE_NICKNAME_LABEL_DISABLED)}
         disabled={!canChange}
         inputRef={inputRef}

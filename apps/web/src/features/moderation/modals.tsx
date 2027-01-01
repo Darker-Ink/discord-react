@@ -66,7 +66,8 @@ export const moderationModals = {
         await client.roles.setRequirements(guildId, role.id, []);
       }
 
-      await client.roles.delete(guildId, role.id);
+      // The question closes without waiting, and nothing says when it didn't work.
+      void client.roles.delete(guildId, role.id).catch(() => undefined);
     },
   })),
 

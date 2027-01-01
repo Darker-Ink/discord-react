@@ -1,8 +1,9 @@
-import { intl, t } from '@discord/i18n';
-import { Checkbox, RadioGroup, SearchableSelect, Select, Stack, TextArea, TextInput } from 'discord-mana';
-import { isValidText } from '@/features/users/lib/report/reportAnswers';
-import type { CheckboxElement, ChoiceElement, FreeTextElement } from '@/features/users/lib/report/reportMenu';
-import { ReportMarkdown } from './ReportMarkdown';
+import { intl, type PlainMessage } from '@discord/i18n';
+import { useId, type ReactNode } from 'react';
+import { Checkbox, RadioGroup, SearchableSelect, Stack, Text } from 'discord-mana';
+import type { CheckboxElement, ChoiceElement } from '@/features/users/lib/report/reportMenu';
+import { COUNTRY_NAMES } from '@/shared/lib/countryNames';
+import styles from './ReportFields.module.css';
 
 interface ReportCheckboxesProps {
   element: CheckboxElement;
@@ -38,53 +39,61 @@ interface ValueProps<Element> {
   onChange: (value: string) => void;
 }
 
-export const ReportChoice = ({ element, value = '', onChange }: ValueProps<ChoiceElement>) => {
-  const { title, options } = element.data;
-  const isRequired = element.should_submit_data;
+interface RequiredLabelProps {
+  id: string;
+  isRequired?: boolean;
+  children: ReactNode;
+}
 
-  if (element.type === 'radio_group') {
-    return (
+const RequiredLabel = ({ id, isRequired, children }: RequiredLabelProps) => (
+  <Text id={id} variant="body-md/medium" color="text-strong" className={styles.label}>
+    {children}
+    {isRequired && <span className={styles.required}>*</span>}
+  </Text>
+);
+
+export const ReportOptions = ({ element, value, onChange }: ValueProps<ChoiceElement>) => {
+  const labelId = useId();
+  const { title, options } = element.data;
+
+  return (
+    <div>
+      <RequiredLabel id={labelId} isRequired={element.should_submit_data}>
+        {title}
+      </RequiredLabel>
+
       <RadioGroup
-        label={title}
-        required={isRequired}
+        aria-labelledby={labelId}
         options={options.map((option) => ({ name: option.label, value: option.value }))}
         value={value}
         onChange={onChange}
       />
-    );
-  }
-
-  const isCountry = element.type === 'country_select';
-  const Picker = isCountry ? SearchableSelect : Select;
-  const sorted = isCountry ? options.toSorted((a, b) => a.label.localeCompare(b.label)) : options;
-
-  return (
-    <Picker
-      fullWidth
-      label={title}
-      required={isRequired}
-      selectionMode="single"
-      options={sorted.map((option) => ({ ...option, id: option.id ?? option.value }))}
-      value={value}
-      onSelectionChange={(next?: string | null) => next && onChange(next)}
-    />
+    </div>
   );
 };
 
-export const ReportFreeText = ({ element, value = '', onChange }: ValueProps<FreeTextElement>) => {
-  const { title, subtitle, description, placeholder, rows, character_limit } = element.data;
+const getCountryName = (code: string) => {
+  const name = COUNTRY_NAMES[code as keyof typeof COUNTRY_NAMES] as PlainMessage | undefined;
 
-  const props = {
-    label: title ?? undefined,
-    description: description ?? undefined,
-    helperText: subtitle ? <ReportMarkdown text={subtitle} /> : undefined,
-    required: element.should_submit_data,
-    maxLength: character_limit,
-    placeholder,
-    value,
-    error: value && !isValidText(element, value) ? intl.string(t.IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR) : undefined,
-    onChange: (next: string) => onChange(next),
-  };
+  return name && intl.string(name);
+};
 
-  return rows === 1 ? <TextInput fullWidth {...props} /> : <TextArea rows={rows} {...props} />;
+export const ReportCountry = ({ element, value, onChange }: ValueProps<ChoiceElement>) => {
+  const { title, options } = element.data;
+
+  return (
+    <div className={styles.country}>
+      <SearchableSelect
+        label={title}
+        required={element.should_submit_data}
+        selectionMode="single"
+        maxOptionsVisible={4}
+        options={options
+          .map(({ id, value: code, label }) => ({ id: id ?? code, value: code, label: getCountryName(code) ?? label }))
+          .toSorted((first, second) => first.label.localeCompare(second.label))}
+        value={value}
+        onSelectionChange={(next?: string | null) => next && onChange(next)}
+      />
+    </div>
+  );
 };

@@ -1,11 +1,4 @@
-import {
-  findElement,
-  isChoiceElement,
-  type FreeTextElement,
-  type NoticeElement,
-  type ReportElement,
-  type ReportNode,
-} from './reportMenu';
+import { findElement, isChoiceElement, type NoticeElement, type ReportElement, type ReportNode } from './reportMenu';
 
 export interface ReportAnswers {
   /** The labels of the checked boxes by their values. */
@@ -32,10 +25,6 @@ export const getInitialAnswers = (node: ReportNode): ReportAnswers => {
   return { checked: Object.fromEntries(checked), values: {} };
 };
 
-export const isValidText = ({ data: { pattern } }: FreeTextElement, text: string) => {
-  return !pattern || new RegExp(pattern).test(text);
-};
-
 const isFilledIn = (element: ReportElement, { checked, values }: ReportAnswers) => {
   const isOptional = !element.should_submit_data;
 
@@ -45,13 +34,7 @@ const isFilledIn = (element: ReportElement, { checked, values }: ReportAnswers) 
     return hasAll && (isOptional || Object.keys(checked).length > 0);
   }
 
-  const value = values[element.name] ?? '';
-
-  if (element.type === 'free_text') {
-    return value === '' ? isOptional : isValidText(element, value);
-  }
-
-  return !isChoiceElement(element) || isOptional || value !== '';
+  return !isChoiceElement(element) || isOptional || Boolean(values[element.name]);
 };
 
 /** Whether everything that has to be filled in is. */

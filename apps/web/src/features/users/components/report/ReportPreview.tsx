@@ -1,99 +1,139 @@
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { ReactNode } from 'react';
-import { GuildIcon, Heading, ScrollerThin, Stack, Text } from 'discord-mana';
+import { Avatar, GuildIcon, ScrollerThin, Text, VoiceNormalIcon, getDefaultAvatarURL } from 'discord-mana';
+import type { ReportElement } from '@/features/users/lib/report/reportMenu';
 import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
 import { MessagePreview } from '@/shared/components/MessagePreview';
-import { UserRow } from '@/shared/components/UserRow';
+import { getUserTag, type Person } from '@/shared/lib/names';
 import styles from './ReportPreview.module.css';
+import { ReportSection } from './ReportSection';
 
-type GuildSubject = Extract<ReportSubject, { guild: unknown }>;
+type GuildSummary = Extract<ReportSubject, { guild: unknown }>['guild'];
 
-interface SelectedProps {
-  title: PlainMessage;
-  children: ReactNode;
+interface InGuildProps {
+  guild: GuildSummary;
+  name: string;
 }
 
-const Selected = ({ title, children }: SelectedProps) => (
-  <Stack gap={8}>
-    <Heading variant="heading-xs/medium" color="text-default">
-      {intl.string(title)}
-    </Heading>
-
-    {children}
-  </Stack>
-);
-
-const InGuild = ({ guild, name }: { guild: GuildSubject['guild']; name?: string }) => (
+const InGuild = ({ guild, name }: InGuildProps) => (
   <div className={styles.box}>
-    <div className={styles.guild}>
-      <GuildIcon guild={guild} size={name ? GuildIcon.Sizes.MINI : GuildIcon.Sizes.LARGE} />
-
-      <Text variant={name ? 'body-sm/normal' : 'body-md/semibold'} color={name ? 'text-default' : 'text-strong'}>
-        {guild.name}
-      </Text>
+    <div className={styles.guildAbove}>
+      <GuildIcon guild={guild} size={GuildIcon.Sizes.MINI} />
+      <Text variant="body-sm/normal">{guild.name}</Text>
     </div>
 
-    {name && (
-      <Text variant="body-md/semibold" color="text-strong">
-        {name}
-      </Text>
-    )}
+    <Text variant="body-md/semibold" color="text-strong">
+      {name}
+    </Text>
   </div>
 );
 
-const getPlace = (subject: GuildSubject) => {
-  if ('event' in subject) {
-    return { title: t.MOBILE_REPORTS_EVENT_PREVIEW_TITLE, name: subject.event.name };
-  }
+const GuildCard = ({ guild }: { guild: GuildSummary }) => (
+  <div className={styles.card}>
+    <GuildIcon guild={guild} size={GuildIcon.Sizes.LARGE} />
 
-  if ('stage' in subject) {
-    return { title: t.MOBILE_REPORTS_STAGE_CHANNEL_PREVIEW_TITLE, name: subject.stage.name };
-  }
+    <Text variant="body-md/semibold" color="text-strong">
+      {guild.name}
+    </Text>
+  </div>
+);
 
-  if ('channel' in subject) {
-    return { title: t.MOBILE_REPORTS_VOICE_CHANNEL_PREVIEW_TITLE, name: subject.channel.name };
-  }
+const UserCard = ({ user }: { user: Person }) => (
+  <div className={styles.card}>
+    <Avatar size="SIZE_40" src={getDefaultAvatarURL(user, 40)} aria-label={user.username} />
 
-  const isFromDiscovery = subject.name === 'guild_discovery';
+    <div>
+      {user.global_name && (
+        <Text variant="body-md/semibold" color="text-strong">
+          {user.global_name}
+        </Text>
+      )}
 
-  return { title: isFromDiscovery ? t.REPORT_MODAL_SERVER_PREVIEW_HEADER : t.REPORTS_GUILD_PREVIEW_TITLE };
-};
+      <Text variant="body-sm/normal">{getUserTag(user)}</Text>
+    </div>
+  </div>
+);
+
+const CallCard = ({ guild, name }: InGuildProps) => (
+  <div className={styles.card}>
+    <GuildIcon guild={guild} size={GuildIcon.Sizes.MEDIUM} />
+
+    <div className={styles.call}>
+      <div className={styles.channel}>
+        <VoiceNormalIcon size="xs" color="currentColor" className={styles.icon} />
+
+        <Text variant="body-sm/semibold" color="text-strong" lineClamp={1}>
+          {name}
+        </Text>
+      </div>
+
+      <Text variant="body-xs/medium" color="text-muted" lineClamp={1}>
+        {guild.name}
+      </Text>
+    </div>
+  </div>
+);
+
+interface ReportPreviewProps {
+  /** What the menu wants to show. Nothing comes up when something else is reported. */
+  type: ReportElement['type'];
+
+  subject: ReportSubject;
+}
 
 /** What's being reported, to check that it's the right one. */
-export const ReportPreview = ({ subject }: { subject: ReportSubject }) => {
-  if ('message' in subject) {
-    return (
-      <Selected title={t.MOBILE_REPORTS_MESSAGE_PREVIEW_TITLE}>
-        <ScrollerThin className={styles.message}>
-          <MessagePreview message={subject.message} />
-        </ScrollerThin>
-      </Selected>
-    );
-  }
-
-  if ('user' in subject) {
-    return (
-      <Selected title={t.REPORTS_USER_PREVIEW_TITLE}>
-        <UserRow className={styles.box} user={subject.user} size="md" />
-      </Selected>
-    );
-  }
-
-  if ('application' in subject) {
-    return (
-      <Selected title={t.REPORT_MODAL_APPLICATION_PREVIEW_HEADER}>
-        <Text className={styles.box} variant="body-md/medium" color="text-strong">
-          {subject.application.name}
-        </Text>
-      </Selected>
-    );
-  }
-
-  const { title, name } = getPlace(subject);
-
-  return (
-    <Selected title={title}>
-      <InGuild guild={subject.guild} name={name} />
-    </Selected>
+export const ReportPreview = ({ type, subject }: ReportPreviewProps) => {
+  const render = (title: PlainMessage, preview: ReactNode) => (
+    <ReportSection title={intl.string(title)}>{preview}</ReportSection>
   );
+
+  if (type === 'message_preview' && 'message' in subject) {
+    return render(
+      t.MOBILE_REPORTS_MESSAGE_PREVIEW_TITLE,
+      <ScrollerThin className={styles.message}>
+        <MessagePreview isPlain message={subject.message} />
+      </ScrollerThin>,
+    );
+  }
+
+  if (type === 'user_preview' && 'user' in subject) {
+    return render(t.REPORTS_USER_PREVIEW_TITLE, <UserCard user={subject.user} />);
+  }
+
+  if (type === 'guild_preview' && subject.name === 'guild') {
+    return render(t.REPORTS_GUILD_PREVIEW_TITLE, <GuildCard guild={subject.guild} />);
+  }
+
+  if (type === 'guild_discovery_preview' && subject.name === 'guild_discovery') {
+    return render(t.REPORT_MODAL_SERVER_PREVIEW_HEADER, <GuildCard guild={subject.guild} />);
+  }
+
+  if (type === 'channel_preview' && 'channel' in subject) {
+    return render(
+      t.MOBILE_REPORTS_VOICE_CHANNEL_PREVIEW_TITLE,
+      <CallCard guild={subject.guild} name={subject.channel.name} />,
+    );
+  }
+
+  if (type === 'channel_preview' && 'stage' in subject) {
+    return render(
+      t.MOBILE_REPORTS_STAGE_CHANNEL_PREVIEW_TITLE,
+      <InGuild guild={subject.guild} name={subject.stage.name} />,
+    );
+  }
+
+  if (type === 'guild_scheduled_event_preview' && 'event' in subject) {
+    return render(t.MOBILE_REPORTS_EVENT_PREVIEW_TITLE, <InGuild guild={subject.guild} name={subject.event.name} />);
+  }
+
+  if (type === 'app_preview' && 'application' in subject) {
+    return render(
+      t.REPORT_MODAL_APPLICATION_PREVIEW_HEADER,
+      <Text className={styles.box} variant="body-md/medium" color="text-strong">
+        {subject.application.name}
+      </Text>,
+    );
+  }
+
+  return null;
 };

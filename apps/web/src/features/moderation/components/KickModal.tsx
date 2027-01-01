@@ -34,7 +34,10 @@ export const KickModal = ({ guildId, users, ...props }: KickModalProps) => {
 
   const kick = () => {
     if (!isBulk) {
-      return client.moderation.kick(guildId, users[0].id, reason);
+      // The modal closes without waiting, and nothing says when it didn't work.
+      void client.moderation.kick(guildId, users[0].id, reason).catch(() => undefined);
+
+      return;
     }
 
     const userIds = users.map((user) => user.id);
@@ -56,7 +59,8 @@ export const KickModal = ({ guildId, users, ...props }: KickModalProps) => {
       submitText={intl.string(t.KICK)}
       submitVariant="critical-primary"
       onSubmit={kick}
-      input={isBulk && reasonField}
+      role={isBulk ? undefined : 'alertdialog'}
+      input={isBulk ? reasonField : undefined}
     >
       {!isBulk && <div className={styles.single}>{reasonField}</div>}
     </FormModal>

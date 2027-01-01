@@ -26,10 +26,6 @@
   border-end-end-radius: var(--radius-sm);
 }
 
-.option:hover {
-  background-color: var(--interactive-background-hover);
-}
-
 .option[aria-pressed='true'] {
   background-color: var(--brand-500);
 }

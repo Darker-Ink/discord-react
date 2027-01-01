@@ -1,42 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useStore } from 'zustand';
+import { getEstimateKey, isFresh, pruneEstimatesStore, saveEstimate } from '@/features/moderation/lib/pruneEstimates';
 import { client } from '@/shared/lib/client';
-
-interface PruneEstimate {
-  key: string;
-  count: number;
-  isFinished: boolean;
-}
-
-const getKey = (guildId: string, days: number, roleIds: string[]) =>
-  `${guildId}:${days}:${roleIds.toSorted().join(',')}`;
 
 /** How many members a prune would kick. The gateway sends it in parts, and nothing until it has counted some. */
 export const usePruneEstimate = (guildId: string, days: number, roleIds: string[]) => {
-  const key = getKey(guildId, days, roleIds);
-  const [estimates, setEstimates] = useState<Record<string, PruneEstimate>>({});
-  const estimate = estimates[key] as PruneEstimate | undefined;
+  const key = getEstimateKey({ guildId, days, roleIds });
+  const saved = useStore(pruneEstimatesStore, (estimates) => estimates[key]);
+  const estimate = saved && isFresh(saved) ? saved : undefined;
   const isKnown = estimate !== undefined;
 
   useEffect(() => {
     return client.subscribe('GUILD_PRUNE_UPDATE', ({ guild_id: updatedId, prune }) => {
-      if (!prune.is_preview) {
-        return;
+      if (prune.is_preview) {
+        const target = { guildId: updatedId, days: prune.days, roleIds: prune.include_roles };
+
+        saveEstimate(target, Number(prune.prune_count), prune.is_finished);
       }
-
-      const updated = {
-        key: getKey(updatedId, prune.days, prune.include_roles),
-        count: Number(prune.prune_count),
-        isFinished: prune.is_finished,
-      };
-
-      setEstimates((current) => ({ ...current, [updated.key]: updated }));
     });
   }, []);
 
   useEffect(() => {
     if (!isKnown) {
       // Without an answer it stays at "calculating".
-      client.moderation.startPruneCount(guildId, { days, roleIds }).catch(() => {});
+      client.moderation.startPruneCount(guildId, { days, roleIds }).catch(() => undefined);
     }
 
     // `key` stands for the other three.

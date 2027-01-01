@@ -17,6 +17,9 @@ export const TurnOffDmsModal = ({ guild, onTurnOff, ...props }: TurnOffDmsModalP
     showToast({ text: intl.string(t.DM_SETTINGS_UPSELL_SUCCESS_TOAST), variant: 'success' });
   };
 
+  // The modal closes without waiting, and nothing says when it didn't work.
+  const submit = () => void turnOff().catch(() => undefined);
+
   return (
     <FormModal
       {...props}
@@ -24,7 +27,7 @@ export const TurnOffDmsModal = ({ guild, onTurnOff, ...props }: TurnOffDmsModalP
       subtitle={intl.format(t.DM_SETTINGS_UPSELL_BODY, { guild_name: guild.name })}
       cancelText={intl.string(t.DM_SETTINGS_UPSELL_NO_BUTTON)}
       submitText={intl.string(t.DM_SETTINGS_UPSELL_YES_BUTTON)}
-      onSubmit={turnOff}
+      onSubmit={submit}
     >
       <Stack gap={8}>
         <Text variant="body-md/medium" color="text-muted">

@@ -3,12 +3,13 @@ import { useEffect, useRef, type FormEvent } from 'react';
 import {
   Button,
   ButtonGroup,
-  CircleCheckIcon,
   CloseButton,
+  FlexDirection,
   Heading,
   InlineNotice,
-  ScrollerThin,
-  Text,
+  LegacyModalFooter,
+  LegacyModalHeader,
+  ModalContent,
   type ButtonProps,
 } from 'discord-mana';
 import type { ReportFlow } from '@/features/users/hooks/useReportFlow';
@@ -16,8 +17,7 @@ import { isComplete } from '@/features/users/lib/report/reportAnswers';
 import { findElement, type ReportButton, type ReportNode } from '@/features/users/lib/report/reportMenu';
 import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
 import { ReportContent } from './ReportContent';
-import { ReportDisclaimer } from './ReportDisclaimer';
-import { ReportMarkdown } from './ReportMarkdown';
+import { ReportIntro } from './ReportIntro';
 import styles from './ReportStepView.module.css';
 
 interface MainButton extends Pick<ButtonProps, 'variant'> {
@@ -30,28 +30,54 @@ const BUTTONS: Record<Exclude<ReportButton['type'], 'cancel'>, MainButton> = {
   done: { text: t.DONE, variant: 'primary' },
 };
 
+/** The error is the last thing in the step. It gets its place a moment after it's there. */
+const ERROR_SCROLL_DELAY = 50;
+
 interface ReportStepViewProps {
   node: ReportNode;
   subject: ReportSubject;
   flow: ReportFlow;
+
+  /** The slide doesn't move anymore. */
+  isReady: boolean;
+
   onClose: () => void;
 }
 
-export const ReportStepView = ({ node, subject, flow, onClose }: ReportStepViewProps) => {
+export const ReportStepView = ({ node, subject, flow, isReady, onClose }: ReportStepViewProps) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const { button, header, subheader, info } = node;
+  const errorRef = useRef<HTMLDivElement>(null);
+  const { button, header } = node;
+  const { error } = flow;
 
   const isSuccess = findElement(node, 'success') !== undefined;
   const canGoBack = flow.history.length > 0 && button?.type !== 'done';
   const mainButton = button && button.type !== 'cancel' ? BUTTONS[button.type] : null;
+  const canContinue = isComplete(node, flow.getAnswers(node.id));
 
-  // The button that was pressed is gone, so the focus would be lost.
-  useEffect(() => titleRef.current?.focus(), []);
+  // The button that was pressed is gone or turned off, so the focus would be lost.
+  useEffect(() => {
+    if (isReady) {
+      (error ? errorRef : titleRef).current?.focus();
+    }
+  }, [isReady, error]);
+
+  useEffect(() => {
+    if (!error) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      errorRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }, ERROR_SCROLL_DELAY);
+
+    return () => clearTimeout(timer);
+  }, [error]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
 
-    if (!isComplete(node, flow.getAnswers(node.id))) {
+    if (!canContinue || flow.isSubmitting) {
       return;
     }
 
@@ -66,48 +92,48 @@ export const ReportStepView = ({ node, subject, flow, onClose }: ReportStepViewP
 
   return (
     <form className={styles.step} onSubmit={handleSubmit}>
+      <div className={styles.titleRow}>
+        {header && (
+          <Heading
+            ref={titleRef}
+            tabIndex={-1}
+            className={styles.title}
+            variant="heading-lg/semibold"
+            color="text-strong"
+          >
+            {header}
+          </Heading>
+        )}
+      </div>
+
       <div className={styles.close}>
         <CloseButton onClick={onClose} />
       </div>
 
-      <ScrollerThin>
-        <header className={styles.header}>
-          {header && (
-            <Heading
-              ref={titleRef}
-              tabIndex={-1}
-              className={styles.title}
-              variant="heading-lg/semibold"
-              color="text-strong"
-            >
-              {header}
-            </Heading>
-          )}
+      {!isSuccess && (
+        <LegacyModalHeader separator={false} direction={FlexDirection.VERTICAL} className={styles.intro}>
+          <ReportIntro node={node} subject={subject} />
+        </LegacyModalHeader>
+      )}
 
-          {isSuccess && (
-            <div className={styles.success}>
-              <CircleCheckIcon size="custom" width={80} height={80} color="var(--text-feedback-positive)" />
-            </div>
-          )}
+      <ModalContent className={styles.body}>
+        {isSuccess && (
+          <div className={styles.success}>
+            <ReportIntro node={node} subject={subject} />
+          </div>
+        )}
 
-          {subheader && (
-            <Text className={styles.subtitle} variant="body-md/normal" color="text-subtle">
-              <ReportMarkdown text={subheader} />
-            </Text>
-          )}
+        <ReportContent node={node} subject={subject} flow={flow} />
 
-          {button?.type === 'submit' && <ReportDisclaimer />}
-        </header>
-
-        <div className={styles.body}>
-          {info && <InlineNotice type="info" role="none" message={<ReportMarkdown text={info} />} />}
-          <ReportContent node={node} subject={subject} flow={flow} />
-          {flow.error && <InlineNotice type="critical" role="alert" message={flow.error} />}
-        </div>
-      </ScrollerThin>
+        {error && (
+          <div ref={errorRef} tabIndex={-1}>
+            <InlineNotice type="critical" role="alert" message={error} />
+          </div>
+        )}
+      </ModalContent>
 
       {(canGoBack || mainButton) && (
-        <footer className={styles.footer}>
+        <LegacyModalFooter direction={FlexDirection.HORIZONTAL} className={styles.footer}>
           <ButtonGroup fullWidth>
             {canGoBack && (
               <Button
@@ -124,12 +150,11 @@ export const ReportStepView = ({ node, subject, flow, onClose }: ReportStepViewP
                 variant={mainButton.variant}
                 text={intl.string(mainButton.text)}
                 type="submit"
-                loading={flow.isSubmitting}
-                disabled={!isComplete(node, flow.getAnswers(node.id))}
+                disabled={!canContinue || flow.isSubmitting}
               />
             )}
           </ButtonGroup>
-        </footer>
+        </LegacyModalFooter>
       )}
     </form>
   );

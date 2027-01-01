@@ -101,7 +101,7 @@ export const samples: ModalSamples = {
     'Report a message': () => openSampleReport(1),
     'Report, checkboxes': () => openSampleReport(2),
     'Report, radio buttons': () => openSampleReport(3),
-    'Report, text': () => openSampleReport(4),
+    'Report, country': () => openSampleReport(4),
     'Report, summary': () => openSampleReport(5),
     'Report, sent': () => openSampleReport(6),
 

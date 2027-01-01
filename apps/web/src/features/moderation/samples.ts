@@ -57,7 +57,11 @@ export const samples: ModalSamples = {
     'Edit roles of one member': () => openSampleRoles(1),
 
     'Add members to role': () => {
-      return moderationModals.addRoleMembers.open({ guildId, role: sampleRoles[1], members: manyUsers });
+      return moderationModals.addRoleMembers.open({
+        guildId,
+        role: sampleRoles[2],
+        members: [sampleUsers.me, ...manyUsers],
+      });
     },
 
     'Delete role': () => moderationModals.deleteRole.open({ guildId, role: sampleRoles[2] }),
@@ -72,7 +76,13 @@ export const samples: ModalSamples = {
 
     'AutoMod alert channel': () => {
       return moderationModals.editAutomodAlert.open({
-        channels: [sampleChannels.category, sampleChannels.general, sampleChannels.artwork],
+        channels: [
+          sampleChannels.category,
+          sampleChannels.general,
+          sampleChannels.artwork,
+          sampleChannels.announcements,
+        ],
+
         onSave: logEdit,
       });
     },

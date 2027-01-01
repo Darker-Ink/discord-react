@@ -65,6 +65,9 @@ export const getSubjectIds = (subject: ReportSubject) => {
   return { guild_id: subject.guild.id };
 };
 
+/** They lay out their steps in another way. */
+export const isCallReport = ({ name }: ReportSubject) => name === 'voice_call';
+
 /** Who is behind it, when that's a person. */
 export const getReportedUser = (subject: ReportSubject): Person | undefined => {
   if ('message' in subject) {

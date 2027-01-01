@@ -56,22 +56,8 @@ export interface CheckboxElement extends ElementBase {
 }
 
 export interface ChoiceElement extends ElementBase {
-  type: 'radio_group' | 'dropdown' | 'country_select';
+  type: 'radio_group' | 'country_select';
   data: { title?: string; options: Choice[] };
-}
-
-export interface FreeTextElement extends ElementBase {
-  type: 'free_text';
-
-  data: {
-    title?: string | null;
-    subtitle?: string | null;
-    description?: string | null;
-    placeholder?: string;
-    rows?: number;
-    character_limit?: number;
-    pattern?: string;
-  };
 }
 
 export interface NoticeElement extends ElementBase {
@@ -123,6 +109,7 @@ export interface PlainElement extends ElementBase {
     | 'guild_preview'
     | 'channel_preview'
     | 'guild_scheduled_event_preview'
+    | 'guild_discovery_preview'
     | 'app_preview'
     | 'ignore_users'
     | 'block_users'
@@ -137,7 +124,6 @@ export type ReportElement =
   | TextElement
   | CheckboxElement
   | ChoiceElement
-  | FreeTextElement
   | NoticeElement
   | InfoRowsElement
   | HotlineElement
@@ -149,7 +135,7 @@ export const findElement = <Type extends ReportElement['type']>(node: ReportNode
 };
 
 export const isChoiceElement = (element: ReportElement): element is ChoiceElement => {
-  return ['radio_group', 'dropdown', 'country_select'].includes(element.type);
+  return ['radio_group', 'country_select'].includes(element.type);
 };
 
 /** In the order they come up, so that the slides move the right way. */

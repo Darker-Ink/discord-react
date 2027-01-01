@@ -3,6 +3,23 @@
   display: flex;
   flex-direction: column;
   min-height: 240px;
+  max-height: 70vh;
+}
+
+@media (max-height: 550px), (max-width: 485px) {
+  .step {
+    max-height: none;
+  }
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  padding: var(--space-24) var(--space-24) 0;
+}
+
+.title:focus {
+  outline: none;
 }
 
 .close {
@@ -12,43 +29,33 @@
   z-index: 1;
 }
 
-.header {
-  flex-shrink: 0;
-  padding: var(--space-24) var(--space-24) 0;
+.step .intro {
+  align-items: flex-start;
+  padding: 0 var(--space-24);
 }
 
-.title {
-  padding-inline-end: var(--space-24);
+.step .body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-block: var(--space-24) 0;
 }
 
-.title:focus {
-  outline: none;
+.step .body:last-child {
+  padding-block-end: var(--space-24);
 }
 
-.subtitle {
-  margin-block-start: var(--space-8);
+.step .body:has(> .success) {
+  padding-block-start: 0;
 }
 
 .success {
   display: flex;
-  justify-content: center;
-  padding-block: var(--space-24) var(--space-16);
-}
-
-.body {
-  display: flex;
   flex-direction: column;
-  gap: var(--space-16);
-  padding: var(--space-24);
+  align-items: flex-start;
+  margin-block-end: var(--space-8);
 }
 
-.footer {
-  flex-shrink: 0;
-  padding: 0 var(--space-24) var(--space-24);
-}
-
-/* The scrollbar keeps 8px for itself. */
-:global(.has-webkit-scrollbar) .header,
-:global(.has-webkit-scrollbar) .body {
-  padding-inline-end: var(--space-16);
+.step .footer {
+  padding-block: var(--space-24);
 }

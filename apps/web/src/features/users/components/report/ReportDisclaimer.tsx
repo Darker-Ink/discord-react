@@ -1,9 +1,9 @@
 import { intl, t } from '@discord/i18n';
-import { Text } from 'discord-mana';
-import styles from './ReportDisclaimer.module.css';
+import { Text, type TextProps } from 'discord-mana';
 
-export const ReportDisclaimer = () => (
-  <Text className={styles.disclaimer} variant="body-sm/normal">
+/** What you agree to by sending the report. */
+export const ReportDisclaimer = ({ color }: Pick<TextProps, 'color'>) => (
+  <Text variant="body-sm/normal" color={color}>
     {intl.format(t.MOBILE_REPORTS_SUBMIT_INFO_TEXT, {})}
   </Text>
 );

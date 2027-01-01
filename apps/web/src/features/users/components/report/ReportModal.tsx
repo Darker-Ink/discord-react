@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ModalRoot, Slide, Slides, type ModalRenderProps } from 'discord-mana';
 import { useReportFlow, type ReportFlow } from '@/features/users/hooks/useReportFlow';
 import { submitReport } from '@/features/users/lib/report/reportActions';
@@ -30,15 +30,23 @@ const useAutoSubmit = (menu: ReportMenu, subject: ReportSubject, { nodeId, histo
 export const ReportModal = ({ menu, subject, onSubmit, transitionState, onClose }: ReportModalProps) => {
   const flow = useReportFlow(menu, subject, onSubmit);
 
+  const [readyId, setReadyId] = useState<string>();
+
   useAutoSubmit(menu, subject, flow);
 
   return (
     <ModalRoot transitionState={transitionState} aria-label={menu.nodes[flow.nodeId].header ?? undefined}>
-      <Slides activeSlide={String(flow.nodeId)} width={440}>
+      <Slides activeSlide={String(flow.nodeId)} width={440} onSlideReady={setReadyId}>
         {getOrderedNodes(menu).map((node) => (
           <Slide key={node.id} id={String(node.id)}>
             <div className={styles.slide}>
-              <ReportStepView node={node} subject={subject} flow={flow} onClose={onClose} />
+              <ReportStepView
+                node={node}
+                subject={subject}
+                flow={flow}
+                isReady={flow.nodeId === node.id && readyId === String(node.id)}
+                onClose={onClose}
+              />
             </div>
           </Slide>
         ))}

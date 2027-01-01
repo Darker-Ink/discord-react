@@ -4,6 +4,7 @@ import type { APIGuild, APIRole } from 'discord-api-types/v10';
 import { RadioGroup, ScrollerThin, SearchableSelect, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { usePruneEstimate } from '@/features/moderation/hooks/usePruneEstimate';
+import { clearEstimates } from '@/features/moderation/lib/pruneEstimates';
 import { client } from '@/shared/lib/client';
 import styles from './PruneModal.module.css';
 
@@ -29,12 +30,18 @@ export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
   const [roleIds, setRoleIds] = useState<string[]>([]);
   const { count, isCounting } = usePruneEstimate(guild.id, days, roleIds);
 
+  // The modal closes without waiting, and nothing says when it didn't work.
+  const prune = () => {
+    void client.moderation.prune(guild.id, { days, roleIds }).catch(() => undefined);
+    clearEstimates();
+  };
+
   return (
     <FormModal
       {...props}
       title={`${intl.string(t.PRUNE_MEMBERS)}\u2014${guild.name}`}
       submitText={intl.string(t.PRUNE)}
-      onSubmit={() => client.moderation.prune(guild.id, { days, roleIds })}
+      onSubmit={prune}
     >
       <Stack gap={16}>
         <RadioGroup

@@ -14,7 +14,7 @@ const describeError = (error: unknown) => {
   return intl.string(t.MOBILE_REPORTS_SUBMIT_FAILED);
 };
 
-/** Walks through the steps of a report and keeps the answers, also when going back. */
+/** Walks through the steps of a report and keeps the answers for when they're gone back to. */
 export const useReportFlow = (menu: ReportMenu, subject: ReportSubject, onSubmit?: () => void) => {
   const [nodeId, setNodeId] = useState(menu.root_node_id);
   const [history, setHistory] = useState<ReportStep[]>([]);
@@ -42,6 +42,9 @@ export const useReportFlow = (menu: ReportMenu, subject: ReportSubject, onSubmit
     setError(undefined);
     setHistory([...history, getStep(choice)]);
     setNodeId(id);
+
+    // Only going back brings them up again.
+    setAnswers(({ [id]: _, ...others }) => others);
   };
 
   const goBack = () => {
@@ -59,7 +62,6 @@ export const useReportFlow = (menu: ReportMenu, subject: ReportSubject, onSubmit
       return;
     }
 
-    setError(undefined);
     setIsSubmitting(true);
 
     try {

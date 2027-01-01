@@ -1,6 +1,5 @@
 import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { useState } from 'react';
 import {
   Avatar,
   ButtonColors,
@@ -10,7 +9,9 @@ import {
   ModalContent,
   ModalRoot,
   Text,
+  closeAllModals,
   getDefaultAvatarURL,
+  openModal,
   type ModalRenderProps,
 } from 'discord-mana';
 import { ignoreUser } from '@/features/users/lib/actions';
@@ -33,11 +34,10 @@ export interface RestrictUserModalProps extends ModalRenderProps {
 const RestrictUserModal = ({
   user,
   isIgnored,
-  initialRestriction,
+  restriction,
   transitionState,
   onClose,
-}: RestrictUserModalProps & { initialRestriction: Restriction }) => {
-  const [restriction, setRestriction] = useState(initialRestriction);
+}: RestrictUserModalProps & { restriction: Restriction }) => {
   const { icon: Icon, summary, buttonColor, alternative, ...texts } = RESTRICTIONS[restriction];
   const title = intl.formatToPlainString(texts.title, { username: getDisplayName(user) });
 
@@ -45,6 +45,11 @@ const RestrictUserModal = ({
   const confirm = () => {
     void (restriction === 'block' ? blockUser(user) : ignoreUser(user));
     void onClose();
+  };
+
+  const switchToAlternative = () => {
+    closeAllModals();
+    openModal((props) => <RestrictUserModal {...props} user={user} restriction={alternative.restriction} />);
   };
 
   return (
@@ -84,7 +89,7 @@ const RestrictUserModal = ({
                 titleVariant="body-md/medium"
                 description={intl.string(alternative.description)}
                 buttonText={intl.string(alternative.buttonText)}
-                onClick={() => setRestriction(alternative.restriction)}
+                onClick={switchToAlternative}
               />
             </div>
 
@@ -108,10 +113,6 @@ const RestrictUserModal = ({
   );
 };
 
-export const BlockModal = (props: RestrictUserModalProps) => (
-  <RestrictUserModal {...props} initialRestriction="block" />
-);
+export const BlockModal = (props: RestrictUserModalProps) => <RestrictUserModal {...props} restriction="block" />;
 
-export const IgnoreModal = (props: RestrictUserModalProps) => (
-  <RestrictUserModal {...props} initialRestriction="ignore" />
-);
+export const IgnoreModal = (props: RestrictUserModalProps) => <RestrictUserModal {...props} restriction="ignore" />;

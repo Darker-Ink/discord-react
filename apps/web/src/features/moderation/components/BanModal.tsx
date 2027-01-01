@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import clsx from 'clsx';
 import { InlineNotice, RadioGroup, Select, Stack, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';
@@ -25,10 +25,9 @@ interface BanModalProps extends ModalRenderProps {
 
 export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
   const [reason, setReason] = useState('');
-  const [otherReason, setOtherReason] = useState('');
+  const [otherReason, setOtherReason] = useState<string>();
   const [isReasonMissing, setIsReasonMissing] = useState(false);
   const [deleteMessageSeconds, setDeleteMessageSeconds] = useState(DEFAULT_DELETE_MESSAGES);
-  const otherReasonRef = useRef<HTMLTextAreaElement>(null);
 
   const reasons = REASONS.map((message) => intl.string(message));
   const isBulk = users.length > 1;
@@ -36,24 +35,22 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
 
   const changeReason = (next: string) => {
     setReason(next);
+    setOtherReason(undefined);
     setIsReasonMissing(false);
-
-    if (next === OTHER) {
-      // It can't get the focus while it's hidden.
-      requestAnimationFrame(() => otherReasonRef.current?.focus());
-    }
   };
 
-  const ban = async () => {
-    const options = { deleteMessageSeconds, reason: (isOther && otherReason.trim()) || reason };
+  // It goes on in the background, so the modal closes without waiting.
+  const ban = () => {
+    const options = { deleteMessageSeconds, reason: otherReason ?? reason };
 
     if (!isBulk) {
-      return client.moderation.ban(guildId, users[0].id, options);
+      void client.moderation.ban(guildId, users[0].id, options).catch(() => undefined);
+
+      return;
     }
 
     const userIds = users.map((user) => user.id);
 
-    // It goes on in the background, so the modal closes without waiting.
     void client.moderation.banMany(guildId, userIds, options).catch(() => {
       showToast({ text: intl.string(t.BAN_MULTIPLE_FAILED_TOAST), variant: 'critical' });
     });
@@ -98,11 +95,10 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
 
           <div className={clsx(styles.otherReason, { [styles.visible]: isOther })}>
             <ReasonField
-              inputRef={otherReasonRef}
               label={undefined}
               aria-label={intl.string(t.FORM_LABEL_REASON_BAN)}
               rows={5}
-              value={otherReason}
+              value={otherReason ?? ''}
               onChange={setOtherReason}
             />
           </div>

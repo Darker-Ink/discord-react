@@ -6,6 +6,9 @@ import { FormModal } from '@/features/modals';
 import { changeFriendNickname } from '@/features/users/lib/actions';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 
+/** Nothing says when it didn't work. The modal only stays open. */
+const ignoreError = () => undefined;
+
 interface FriendNicknameModalProps extends ModalRenderProps {
   /** With the nickname you gave them, if there is one. */
   user: Person;
@@ -26,12 +29,13 @@ export const FriendNicknameModal = ({ user, ...props }: FriendNicknameModalProps
       title={intl.string(user.nick ? t.CHANGE_FRIEND_NICKNAME : t.ADD_FRIEND_NICKNAME)}
       subtitle={intl.string(t.FRIEND_NICKNAME_DESCRIPTION)}
       submitText={intl.string(t.SAVE)}
+      focusesSubmit
       disablesWhilePending
       onSubmit={() => changeFriendNickname(user.id, nickname)}
+      onError={ignoreError}
     >
       <Stack gap={8}>
         <TextInput
-          autoFocus
           label={intl.string(t.FRIEND_NICKNAME)}
           inputRef={inputRef}
           maxLength={MaxLength.Nickname}

@@ -1,23 +1,20 @@
-.list {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-}
-
 .item {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
-  min-height: 64px;
-  padding: var(--space-8) var(--space-16);
-  box-sizing: border-box;
   border-bottom: 1px solid var(--border-muted);
   background-color: var(--background-mod-subtle);
-  color: var(--interactive-text-default);
   cursor: pointer;
 }
 
-.item:last-child {
+.lists > :first-child > .item:first-child {
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+}
+
+.lists > :last-child > .item:last-child {
   border-bottom: none;
+  border-end-start-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
 }
 
 .item:hover {
@@ -28,10 +25,31 @@
   background-color: var(--background-mod-strong);
 }
 
+.choice,
 .text {
   flex: 1;
+  margin-inline-start: var(--space-16);
+}
+
+.choice {
+  margin-block: 20px;
+}
+
+.link {
+  box-sizing: border-box;
+  min-height: 64px;
+}
+
+.text {
+  margin-block: var(--space-8);
 }
 
 .icon {
   flex-shrink: 0;
+  margin-inline: var(--space-8) var(--space-16);
+  color: var(--interactive-text-default);
+}
+
+.title {
+  margin-block-end: var(--space-8);
 }

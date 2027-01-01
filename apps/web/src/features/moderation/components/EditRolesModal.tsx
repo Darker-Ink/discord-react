@@ -112,6 +112,27 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
       accessibleCountHook: (count, key) => <HiddenVisually key={key}>{count}</HiddenVisually>,
     });
 
+  const renderRoles = () => {
+    if (available.length === 0) {
+      return null;
+    }
+
+    if (matches.length === 0) {
+      return intl.string(t.NO_RESULTS_FOUND);
+    }
+
+    return (
+      <RoleCheckboxes
+        label={intl.string(text.list)}
+        roles={matches}
+        selectedIds={selectedIds}
+        isFull={isFull}
+        renderLabel={action === 'remove' ? renderLabelWithCount : undefined}
+        onToggle={toggle}
+      />
+    );
+  };
+
   return (
     <Modal
       transitionState={transitionState}
@@ -154,18 +175,7 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
         },
       ]}
     >
-      {available.length > 0 && matches.length === 0 && intl.string(t.NO_RESULTS_FOUND)}
-
-      {matches.length > 0 && (
-        <RoleCheckboxes
-          label={intl.string(text.list)}
-          roles={matches}
-          selectedIds={selectedIds}
-          isFull={isFull}
-          renderLabel={action === 'remove' ? renderLabelWithCount : undefined}
-          onToggle={toggle}
-        />
-      )}
+      {renderRoles()}
     </Modal>
   );
 };

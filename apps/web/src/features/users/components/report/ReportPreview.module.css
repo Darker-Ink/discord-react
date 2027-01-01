@@ -1,18 +1,45 @@
-.box {
+.box,
+.card {
   padding: var(--space-16);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
 
-.message {
-  max-height: 100px;
-  padding-block-end: var(--space-16);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-}
-
-.guild {
+.card {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+}
+
+.guildAbove {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-block-end: var(--space-8);
+}
+
+.call {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--icon-default);
+}
+
+.message {
+  max-height: 100px;
+  padding-block: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
 }
