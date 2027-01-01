@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Omiljeni",
+  "COPY_EMOJI": "Kopiraj emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Kopiraj link slike emojija",
+  "COPY_ID_EMOJI": "Kopiraj ID emojija",
   "EMOJI_CATEGORY_ACTIVITY": "Aktivnosti",
   "EMOJI_CATEGORY_FLAGS": "Zastave",
   "EMOJI_CATEGORY_FOOD": "Hrana",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Putovanja",
   "EMOJI_FROM_GUILD": "iz **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} sa servera {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} nalazi se u favoritima",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Tamna boja kože",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Svijetlija boja kože",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Srednje tamna boja kože",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Srednja boja kože",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Odaberi nijansu kože emojija, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Ništa",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, u favoritima",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Listaj do Unicode emojija",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Radnje pickera izraza",
+  "FAVORITE_EMOJI": "Dodaj emoji u omiljene",
   "NO_EMOJI_SEARCH_RESULTS": "Niti jedan emoji ne odgovara tvojoj pretrazi",
   "SEARCH_EMOJIS": "Traži emoji",
   "SEARCH_FOR_EMOJI": "Pronađi savršen emoji",
   "SEARCH_FOR_REACTION": "Pronađi savršenu reakciju",
-  "SEARCH_RESULTS_UPDATED": "Rezultati su ažurirani."
+  "SEARCH_RESULTS_UPDATED": "Rezultati su ažurirani.",
+  "UNFAVORITE_EMOJI": "Ukloni emoji iz omiljenih"
 }

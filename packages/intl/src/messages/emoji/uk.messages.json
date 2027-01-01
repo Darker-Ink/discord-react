@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Обране",
+  "COPY_EMOJI": "Копіювати емодзі",
+  "COPY_EMOJI_IMAGE_LINK": "Копіювати посилання на зображення емодзі",
+  "COPY_ID_EMOJI": "Копіювати ID емодзі",
   "EMOJI_CATEGORY_ACTIVITY": "Дії",
   "EMOJI_CATEGORY_FLAGS": "Прапори",
   "EMOJI_CATEGORY_FOOD": "Їжа",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Подорожі",
   "EMOJI_FROM_GUILD": "від **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} з {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} в обраному",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Темний скін",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Світлий скін",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Помірно темний скін",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Середній скін",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Обрати колір шкіри емодзі, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Пусто",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names} додано до обраного",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Переглянути емодзі з Юнікоду",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Дії з вибору виразу",
+  "FAVORITE_EMOJI": "Додати емодзі до обраного",
   "NO_EMOJI_SEARCH_RESULTS": "Немає емодзі, які б відповідали пошуковому запиту",
   "SEARCH_EMOJIS": "Пошук емодзі",
   "SEARCH_FOR_EMOJI": "Знайди ідеальний емодзі",
   "SEARCH_FOR_REACTION": "Знайди ідеальну реакцію",
-  "SEARCH_RESULTS_UPDATED": "Результати оновлено."
+  "SEARCH_RESULTS_UPDATED": "Результати оновлено.",
+  "UNFAVORITE_EMOJI": "Видалити емодзі з обраного"
 }

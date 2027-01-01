@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Избранное",
+  "COPY_EMOJI": "Копировать эмодзи",
+  "COPY_EMOJI_IMAGE_LINK": "Копировать ссылку на изображение эмодзи",
+  "COPY_ID_EMOJI": "Копировать ID эмодзи",
   "EMOJI_CATEGORY_ACTIVITY": "Виды деятельности",
   "EMOJI_CATEGORY_FLAGS": "Флаги",
   "EMOJI_CATEGORY_FOOD": "Еда и напитки",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Путешествия",
   "EMOJI_FROM_GUILD": "от **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} с {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} в избранном",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Тёмный цвет кожи",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Бледный цвет кожи",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Очень смуглый цвет кожи",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Смуглый цвет кожи",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Выбрать цвет кожи эмодзи ({skinTone})",
   "EMOJI_MODIFIER_NONE": "Пусто",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, избранное",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Посмотреть эмодзи из Юникода",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Действия по выбору реакции",
+  "FAVORITE_EMOJI": "Добавить эмодзи в избранное",
   "NO_EMOJI_SEARCH_RESULTS": "Эмодзи по вашему запросу не найдены",
   "SEARCH_EMOJIS": "Искать эмодзи",
   "SEARCH_FOR_EMOJI": "Найдите идеальный эмодзи",
   "SEARCH_FOR_REACTION": "Найдите идеальную реакцию",
-  "SEARCH_RESULTS_UPDATED": "Результаты обновлены."
+  "SEARCH_RESULTS_UPDATED": "Результаты обновлены.",
+  "UNFAVORITE_EMOJI": "Убрать эмодзи из избранного"
 }

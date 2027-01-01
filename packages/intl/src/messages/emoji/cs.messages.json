@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Oblíbené",
+  "COPY_EMOJI": "Kopírovat smajlík",
+  "COPY_EMOJI_IMAGE_LINK": "Kopírovat odkaz na obrázek smajlíka",
+  "COPY_ID_EMOJI": "Kopírovat ID smajlíku",
   "EMOJI_CATEGORY_ACTIVITY": "Aktivity",
   "EMOJI_CATEGORY_FLAGS": "Vlajky",
   "EMOJI_CATEGORY_FOOD": "Jídlo",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Cestování",
   "EMOJI_FROM_GUILD": "od **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} ze serveru {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} je v oblíbených",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Tmavá pleť",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Světlá pleť",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Snědá až tmavá pleť",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Snědá pleť",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Vyber odstín pleti smajlíků, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Žádný",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names} přidáno do oblíbených",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Přejít na smajlíky ve formátu Unicode",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Akce výběru výrazů",
+  "FAVORITE_EMOJI": "Přidat smajlíka do oblíbených",
   "NO_EMOJI_SEARCH_RESULTS": "Hledání neodpovídají žádné smajlíky",
   "SEARCH_EMOJIS": "Hledat smajlíky",
   "SEARCH_FOR_EMOJI": "Najít perfektní smajlík",
   "SEARCH_FOR_REACTION": "Najít perfektní reakci",
-  "SEARCH_RESULTS_UPDATED": "Výsledky byly aktualizovány."
+  "SEARCH_RESULTS_UPDATED": "Výsledky byly aktualizovány.",
+  "UNFAVORITE_EMOJI": "Odebrat smajlíka z oblíbených"
 }

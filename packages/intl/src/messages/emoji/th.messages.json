@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "สิ่งที่ชอบ",
+  "COPY_EMOJI": "คัดลอกอีโมจิ",
+  "COPY_EMOJI_IMAGE_LINK": "คัดลอกลิงก์รูปภาพอีโมจิ",
+  "COPY_ID_EMOJI": "คัดลอก ID อีโมจิ",
   "EMOJI_CATEGORY_ACTIVITY": "กิจกรรม",
   "EMOJI_CATEGORY_FLAGS": "ธงชาติ",
   "EMOJI_CATEGORY_FOOD": "อาหาร",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "การท่องเที่ยว",
   "EMOJI_FROM_GUILD": "จาก **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} จาก {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} อยู่ในสิ่งที่ชอบ",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "สกินโทนคล้ำ",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "สกินโทนสว่าง",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "สกินโทนปานกลางค่อนไปทางคล้ำ",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "สกินโทนปานกลาง",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "เลือกสกินโทนของอีโมจิ {skinTone}",
   "EMOJI_MODIFIER_NONE": "ไม่มี",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names} ที่ชอบ",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "เลื่อนไปที่ยูนิโค้ดอีโมจิ",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "การเลือกการแสดงความรู้สึก",
+  "FAVORITE_EMOJI": "ตั้งเป็นอีโมจิรายการโปรด",
   "NO_EMOJI_SEARCH_RESULTS": "ไม่พบอิโมจิที่ตรงกับคำค้นหา",
   "SEARCH_EMOJIS": "ค้นหาอีโมจิ",
   "SEARCH_FOR_EMOJI": "ค้นหาอีโมจิที่เหมาะกับคุณ",
   "SEARCH_FOR_REACTION": "ค้นหารีแอ็กชันที่สมบูรณ์แบบ",
-  "SEARCH_RESULTS_UPDATED": "อัปเดตผลลัพธ์แล้ว"
+  "SEARCH_RESULTS_UPDATED": "อัปเดตผลลัพธ์แล้ว",
+  "UNFAVORITE_EMOJI": "นำออกจากอีโมจิรายการโปรด"
 }

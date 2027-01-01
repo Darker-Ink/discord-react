@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Favoriler",
+  "COPY_EMOJI": "Emojiyi Kopyala",
+  "COPY_EMOJI_IMAGE_LINK": "Emoji Görsel Bağlantısını Kopyala",
+  "COPY_ID_EMOJI": "Emoji ID'sini Kopyala",
   "EMOJI_CATEGORY_ACTIVITY": "Aktiviteler",
   "EMOJI_CATEGORY_FLAGS": "Bayraklar",
   "EMOJI_CATEGORY_FOOD": "Yemek",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Seyahat",
   "EMOJI_FROM_GUILD": "**{guildName}** klanından",
   "EMOJI_FROM_GUILD_LABEL": "{guildName} sunucusundan {names}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} favorilerde",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Koyu ten rengi",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Açık ten rengi",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Orta-koyu ten rengi",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Orta ten rengi",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Emoji ten rengi seç, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Yok",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, favorilere eklendi",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Unicode emojilerinde kaydır",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "İfade Seçici Eylemleri",
+  "FAVORITE_EMOJI": "Emojiyi Favorilere Ekle",
   "NO_EMOJI_SEARCH_RESULTS": "Aramanızla eşleşen emoji bulunamadı",
   "SEARCH_EMOJIS": "Emoji ara",
   "SEARCH_FOR_EMOJI": "Mükemmel emojiyi bul",
   "SEARCH_FOR_REACTION": "Mükemmel tepkiyi bul",
-  "SEARCH_RESULTS_UPDATED": "Sonuçlar güncellendi."
+  "SEARCH_RESULTS_UPDATED": "Sonuçlar güncellendi.",
+  "UNFAVORITE_EMOJI": "Emojiyi Favorilerden Kaldır"
 }

@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "收藏",
+  "COPY_EMOJI": "复制表情符号",
+  "COPY_EMOJI_IMAGE_LINK": "复制表情符号图片链接",
+  "COPY_ID_EMOJI": "复制表情符号 ID",
   "EMOJI_CATEGORY_ACTIVITY": "动态",
   "EMOJI_CATEGORY_FLAGS": "旗帜",
   "EMOJI_CATEGORY_FOOD": "食物",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "旅行",
   "EMOJI_FROM_GUILD": "来自**{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "来自 {guildName} 的 {names}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names}位于收藏中",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "暗色皮肤",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "浅色皮肤",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "偏暗肤色",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "中等肤色",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "选择表情符号的肤色，{skinTone}",
   "EMOJI_MODIFIER_NONE": "暂无",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}，已收藏",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "滚动至 Unicode 表情符号",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "表情包选取器操作",
+  "FAVORITE_EMOJI": "收藏表情符号",
   "NO_EMOJI_SEARCH_RESULTS": "搜索不到符合的表情符号",
   "SEARCH_EMOJIS": "搜索表情符号",
   "SEARCH_FOR_EMOJI": "探索最适用的表情符号",
   "SEARCH_FOR_REACTION": "找到最完美的反应",
-  "SEARCH_RESULTS_UPDATED": "结果已更新。"
+  "SEARCH_RESULTS_UPDATED": "结果已更新。",
+  "UNFAVORITE_EMOJI": "取消收藏表情符号"
 }

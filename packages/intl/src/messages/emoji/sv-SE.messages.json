@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Favoriter",
+  "COPY_EMOJI": "Kopiera emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Kopiera emoji-bildlänk",
+  "COPY_ID_EMOJI": "Kopiera emoji-ID",
   "EMOJI_CATEGORY_ACTIVITY": "Aktiviteter",
   "EMOJI_CATEGORY_FLAGS": "Flaggor",
   "EMOJI_CATEGORY_FOOD": "Mat",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Resor",
   "EMOJI_FROM_GUILD": "från **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} från {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} finns i favoriter",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Mörk hudfärg",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Ljus hudfärg",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Mellanmörk hudfärg",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Mellanljus/mörk hudfärg",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Välj emojins hudfärg: {skinTone}",
   "EMOJI_MODIFIER_NONE": "Ingen",
+  "EMOJI_NAMES_WITH_FAVORITED": "Du har favoritmarkerat {names}",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Skrolla till unicode-emojier",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Väljaråtgärder för uttryck",
+  "FAVORITE_EMOJI": "Favoritmarkera emoji",
   "NO_EMOJI_SEARCH_RESULTS": "Ingen emoji matchar din sökning",
   "SEARCH_EMOJIS": "Sök emoji",
   "SEARCH_FOR_EMOJI": "Hitta den perfekta emojin",
   "SEARCH_FOR_REACTION": "Hitta den perfekta reaktionen",
-  "SEARCH_RESULTS_UPDATED": "Resultat uppdaterade."
+  "SEARCH_RESULTS_UPDATED": "Resultat uppdaterade.",
+  "UNFAVORITE_EMOJI": "Ta bort favoritmarkering för emoji"
 }

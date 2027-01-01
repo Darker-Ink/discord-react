@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "最愛項目",
+  "COPY_EMOJI": "複製表情符號",
+  "COPY_EMOJI_IMAGE_LINK": "複製表情符號圖片連結",
+  "COPY_ID_EMOJI": "複製表情符號 ID",
   "EMOJI_CATEGORY_ACTIVITY": "活動",
   "EMOJI_CATEGORY_FLAGS": "旗幟",
   "EMOJI_CATEGORY_FOOD": "食物",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "旅遊",
   "EMOJI_FROM_GUILD": "來自 **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "來自 {guildName} 的 {names}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} 已加入最愛項目",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "暗外觀色調",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "亮外觀色調",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "中暗外觀色調",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "中外觀色調",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "選擇表情符號外觀色調，{skinTone}",
   "EMOJI_MODIFIER_NONE": "無",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names} 已加入最愛項目",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "滑動至 Unicode 表情符號",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "表情選取器動作",
+  "FAVORITE_EMOJI": "加入最愛表情符號",
   "NO_EMOJI_SEARCH_RESULTS": "沒有表情符號符合您的搜尋",
   "SEARCH_EMOJIS": "搜尋表情符號",
   "SEARCH_FOR_EMOJI": "尋找完美的表情符號",
   "SEARCH_FOR_REACTION": "尋找完美的反應",
-  "SEARCH_RESULTS_UPDATED": "結果已更新。"
+  "SEARCH_RESULTS_UPDATED": "結果已更新。",
+  "UNFAVORITE_EMOJI": "移除最愛表情符號"
 }

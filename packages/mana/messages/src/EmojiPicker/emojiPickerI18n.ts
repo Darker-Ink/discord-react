@@ -31,6 +31,8 @@ export const DEFAULT_EMOJI_PICKER_I18N = {
   SELECT_SKIN_TONE: (skinTone: string) => `Select emoji skin tone, ${skinTone}`,
   NO_SEARCH_RESULTS: 'No emoji match your search',
   RESULTS_UPDATED: 'Results updated.',
+  EMOJI_FAVORITED: (names: string) => `${names}, favorited`,
+  EMOJI_IN_FAVORITES: (names: string) => `${names} is in favorites`,
   EMOJI_FROM_GUILD: (names: string, guildName: string) => `${names} from ${guildName}`,
   /** The inspector's line under a custom emoji; the server's name is bold. */
   FROM_GUILD: (guildName: string): ReactNode =>

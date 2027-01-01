@@ -9,11 +9,12 @@ import {
   type ElementType,
   type FocusEvent,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
   type UIEvent,
 } from 'react';
 import clsx from 'clsx';
-import { Button, PopoutDialog, Text } from '@discord-mana/components';
+import { Button, FloatingLayer, PopoutDialog, Text } from '@discord-mana/components';
 import { EMOJI_SPRITE_SRC } from '../Emoji/Emoji';
 import { getEmojiWithSkinTone } from '../Emoji/unicodeEmoji';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
@@ -93,6 +94,15 @@ export interface EmojiPickerProps {
   guilds?: EmojiPickerGuild[];
   /** The app's frequently used emoji, most used first. */
   frequentlyUsedEmojis?: EmojiPickerEmojiReference[];
+  /** The user's favorites, in their order. They get the first section. */
+  favoriteEmojis?: EmojiPickerEmojiReference[];
+  /** The user held Alt while picking an emoji, which adds it to the favorites or takes it out. */
+  onToggleFavorite?: (emoji: EmojiPickerSelectedEmoji, isFavorite: boolean) => void;
+  /** The menu that a right click on an emoji opens. */
+  renderEmojiMenu?: (emoji: EmojiPickerSelectedEmoji, menu: { isFavorite: boolean; onClose: () => void }) => ReactNode;
+  /** The ids of the folded sections. Controlled when given. */
+  collapsedSections?: string[];
+  onCollapsedSectionsChange?: (sectionIds: string[]) => void;
   /** The skin tone modifier (`🏻`…`🏿`, or `''` for none). Controlled when given. */
   diversitySurrogate?: string;
   defaultDiversitySurrogate?: string;
@@ -133,6 +143,11 @@ const toSelectedEmoji = (emoji: EmojiPickerEmoji, surrogate: string): EmojiPicke
   return { id: emoji.id, name: emoji.originalName ?? emoji.name, animated: emoji.animated, guildId: emoji.guildId };
 };
 
+interface OpenEmojiMenu {
+  emoji: EmojiPickerEmoji;
+  point: DOMRect;
+}
+
 // Measures the grid's width (the client's `useEmojiGridWidth`).
 const useGridWidth = (
   gridWrapperRef: { current: HTMLElement | null },
@@ -169,11 +184,13 @@ const EmojiPickerInspector = memo(
     emojiGrid,
     diversitySurrogate,
     guilds,
+    favorites,
   }: {
     className?: string;
     emojiGrid: EmojiGridItem[][];
     diversitySurrogate: string;
     guilds: EmojiPickerGuild[];
+    favorites: EmojiPickerEmoji[];
   }) => {
     const resolvers = useMessageResolvers();
     const inspected = useExpressionPickerState((state) => state.inspectedExpressionPosition);
@@ -218,6 +235,7 @@ const EmojiPickerInspector = memo(
         graphicPrimary={graphic}
         graphicSecondary={guild != null ? <ExpressionGuildIcon guild={guild} /> : null}
         titlePrimary={names}
+        favoriteLabel={favorites.includes(emoji) ? i18n.EMOJI_IN_FAVORITES(names) : undefined}
         titleSecondary={guild != null ? i18n.FROM_GUILD(guild.name) : null}
       />
     );
@@ -299,6 +317,11 @@ const EmojiPickerContent = ({
   guildId = null,
   guilds = EMPTY_GUILDS,
   frequentlyUsedEmojis = EMPTY_REFERENCES,
+  favoriteEmojis = EMPTY_REFERENCES,
+  onToggleFavorite,
+  renderEmojiMenu,
+  collapsedSections: collapsedSectionsProp,
+  onCollapsedSectionsChange,
   diversitySurrogate: diversitySurrogateProp,
   defaultDiversitySurrogate = '',
   onDiversitySurrogateChange,
@@ -340,11 +363,21 @@ const EmojiPickerContent = ({
     () => resolveEmojiReferences(frequentlyUsedEmojis, custom),
     [frequentlyUsedEmojis, custom],
   );
+  const favorites = useMemo(() => resolveEmojiReferences(favoriteEmojis, custom), [favoriteEmojis, custom]);
   const searchResults = useMemo(() => {
     const query = searchQuery.replace(/^:/, '').replace(/:$/, '');
     return query === '' ? null : searchEmojis({ query, custom, intention: pickerIntention, guildId, showOnlyUnicode });
   }, [searchQuery, custom, pickerIntention, guildId, showOnlyUnicode]);
-  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(() => new Set());
+  const [uncontrolledCollapsedSections, setUncontrolledCollapsedSections] = useState<string[]>([]);
+  const collapsedSectionIds = collapsedSectionsProp ?? uncontrolledCollapsedSections;
+  const collapsedSections = useMemo(() => new Set(collapsedSectionIds), [collapsedSectionIds]);
+  const setCollapsedSections = useCallback(
+    (sections: Set<string>) => {
+      setUncontrolledCollapsedSections([...sections]);
+      onCollapsedSectionsChange?.([...sections]);
+    },
+    [onCollapsedSectionsChange],
+  );
   const gridWidth = useGridWidth(gridWrapperRef, containerWidth, EMOJI_LIST_PADDING_LEFT, LIST_SCROLLBAR_WIDTH);
   const { rowCountBySection, sectionDescriptors, emojiGrid, columnCounts } = useEmojiGrid({
     gridWidth,
@@ -352,6 +385,7 @@ const EmojiPickerContent = ({
     guildId,
     guilds,
     custom,
+    favorites,
     frequentlyUsed,
     searchResults,
     collapsedSections,
@@ -364,8 +398,10 @@ const EmojiPickerContent = ({
     guildId,
     guilds,
     custom,
+    favorites,
     frequentlyUsed,
     showOnlyUnicode,
+    favoritesName: i18n.FAVORITES,
     recentName: i18n.FREQUENTLY_USED,
   });
   const selectEmoji = useCallback(
@@ -375,14 +411,27 @@ const EmojiPickerContent = ({
     },
     [onSelectEmoji, closePopout, diversitySurrogate],
   );
+  const toggleFavoriteEmoji = useCallback(
+    (emoji: EmojiPickerEmoji) => onToggleFavorite?.(toSelectedEmoji(emoji, ''), !favorites.includes(emoji)),
+    [onToggleFavorite, favorites],
+  );
+  const [openMenu, setOpenMenu] = useState<OpenEmojiMenu | null>(null);
+  const closeMenu = () => setOpenMenu(null);
+  const handleContextMenu = useCallback((event: MouseEvent<HTMLElement>, emoji: EmojiPickerEmoji) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setOpenMenu({ emoji, point: new DOMRect(event.clientX, event.clientY) });
+  }, []);
   const handleEmojiSelect = useCallback(
     (descriptor: EmojiGridItem, { isFinalSelection, toggleFavorite }: EmojiSelectOptions) => {
-      // Favorites live in the user's settings, which the picker doesn't have.
-      if (toggleFavorite) return;
+      if (toggleFavorite) {
+        toggleFavoriteEmoji(descriptor.emoji);
+        return;
+      }
       if (descriptor.isDisabled) return;
       selectEmoji(descriptor.emoji, isFinalSelection);
     },
-    [selectEmoji],
+    [selectEmoji, toggleFavoriteEmoji],
   );
 
   // Keyboard navigation over the grid (the client's `useEmojiGridNavigation`).
@@ -417,10 +466,13 @@ const EmojiPickerContent = ({
     (x: number, y: number, event: KeyboardEvent) => {
       const item = getGridItem(x, y);
       if (item == null) return;
-      if (event.altKey) return;
+      if (event.altKey) {
+        toggleFavoriteEmoji(item.emoji);
+        return;
+      }
       selectEmoji(item.emoji, !event.shiftKey);
     },
-    [getGridItem, selectEmoji],
+    [getGridItem, selectEmoji, toggleFavoriteEmoji],
   );
   const {
     dispatch: gridDispatch,
@@ -519,6 +571,8 @@ const EmojiPickerContent = ({
                 setCollapsedSections={setCollapsedSections}
                 listHeaderClassName={listHeaderClassName}
                 guilds={guilds}
+                favorites={favorites}
+                onContextMenu={renderEmojiMenu && handleContextMenu}
               />
             ) : null}
           </div>
@@ -529,7 +583,26 @@ const EmojiPickerContent = ({
         className={styles.inspector}
         diversitySurrogate={diversitySurrogate}
         guilds={guilds}
+        favorites={favorites}
       />
+      {openMenu != null && renderEmojiMenu != null ? (
+        <FloatingLayer
+          open
+          overrideTargetRect={openMenu.point}
+          placement="right-start"
+          crossAccessFlip={false}
+          spacing={0}
+          onOpenChange={closeMenu}
+          renderLayer={() =>
+            renderEmojiMenu(toSelectedEmoji(openMenu.emoji, ''), {
+              isFavorite: favorites.includes(openMenu.emoji),
+              onClose: closeMenu,
+            })
+          }
+        >
+          {() => null}
+        </FloatingLayer>
+      ) : null}
     </>
   );
   const Wrapper = wrapper ?? (hasTabWrapper ? 'div' : PopoutDialog);

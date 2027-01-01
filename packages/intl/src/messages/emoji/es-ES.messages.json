@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Favoritos",
+  "COPY_EMOJI": "Copiar emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Copiar enlace de la imagen del emoji",
+  "COPY_ID_EMOJI": "Copiar ID del emoji",
   "EMOJI_CATEGORY_ACTIVITY": "Actividades",
   "EMOJI_CATEGORY_FLAGS": "Banderas",
   "EMOJI_CATEGORY_FOOD": "Comida",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Viajes",
   "EMOJI_FROM_GUILD": "de **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} de {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} está en favoritos",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Tono de piel oscuro",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Tono de piel claro",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Tono de piel oscuro medio",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Tono de piel medio",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Seleccionar tono de piel de emoji, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Ninguno",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, marcado como favorito",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Desplazarse a los emojis de Unicode",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Acciones del selector de expresiones",
+  "FAVORITE_EMOJI": "Marcar emoji como favorito",
   "NO_EMOJI_SEARCH_RESULTS": "No hay ningún emoji que coincida con tu búsqueda",
   "SEARCH_EMOJIS": "Buscar emoji",
   "SEARCH_FOR_EMOJI": "Encuentra el emoji perfecto",
   "SEARCH_FOR_REACTION": "Encuentra la reacción perfecta",
-  "SEARCH_RESULTS_UPDATED": "Resultados actualizados."
+  "SEARCH_RESULTS_UPDATED": "Resultados actualizados.",
+  "UNFAVORITE_EMOJI": "Desmarcar emoji como favorito"
 }

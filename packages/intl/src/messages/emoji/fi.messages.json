@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Suosikit",
+  "COPY_EMOJI": "Kopioi emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Kopioi emojin kuvalinkki",
+  "COPY_ID_EMOJI": "Kopioi emojin tunniste",
   "EMOJI_CATEGORY_ACTIVITY": "Toiminnot",
   "EMOJI_CATEGORY_FLAGS": "Liput",
   "EMOJI_CATEGORY_FOOD": "Ruoka",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Matkailu",
   "EMOJI_FROM_GUILD": "palvelimelta **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} palvelimelta {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} on suosikeissa",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Tumma ihonsävy",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Vaalea ihonsävy",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Keskitumma ihonsävy",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Keskiverto ihonsävy",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Valitse emojin ihonsävy, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Ei mitään",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, lisätty suosikkeihin",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Siirry unicode-emojeihin",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Ilmeenvalitsimen toiminnot",
+  "FAVORITE_EMOJI": "Lisää emoji suosikkeihin",
   "NO_EMOJI_SEARCH_RESULTS": "Hakemaasi emojia ei löytynyt",
   "SEARCH_EMOJIS": "Etsi emojeja",
   "SEARCH_FOR_EMOJI": "Löydä täydellinen emoji",
   "SEARCH_FOR_REACTION": "Löydä täydellinen reaktio",
-  "SEARCH_RESULTS_UPDATED": "Tulokset päivitetty."
+  "SEARCH_RESULTS_UPDATED": "Tulokset päivitetty.",
+  "UNFAVORITE_EMOJI": "Poista emoji suosikeista"
 }

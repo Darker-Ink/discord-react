@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Favoritter",
+  "COPY_EMOJI": "Kopiér emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Kopier emoji-billedelink",
+  "COPY_ID_EMOJI": "Kopiér Emoji-ID",
   "EMOJI_CATEGORY_ACTIVITY": "Aktiviteter",
   "EMOJI_CATEGORY_FLAGS": "Flag",
   "EMOJI_CATEGORY_FOOD": "Mad",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Rejse",
   "EMOJI_FROM_GUILD": "fra **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} fra {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} er nu i favoritter",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Mørk hudfarve",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Lys hudfarve",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Medium mørk hudfarve",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Medium hudfarve",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Vælg hudfarve for emoji: {skinTone}",
   "EMOJI_MODIFIER_NONE": "Ingen",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, føjet til favoritter",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Rul til Unicode-emoji",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Handlinger for valg af udtryk",
+  "FAVORITE_EMOJI": "Gør emoji til favorit",
   "NO_EMOJI_SEARCH_RESULTS": "Ingen emoji passer til din søgning",
   "SEARCH_EMOJIS": "Søg efter emoji",
   "SEARCH_FOR_EMOJI": "Find den perfekte emoji",
   "SEARCH_FOR_REACTION": "Find den perfekte reaktion",
-  "SEARCH_RESULTS_UPDATED": "Resultater opdateret."
+  "SEARCH_RESULTS_UPDATED": "Resultater opdateret.",
+  "UNFAVORITE_EMOJI": "Fjern emoji som favorit"
 }

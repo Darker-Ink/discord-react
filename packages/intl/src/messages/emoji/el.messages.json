@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Αγαπημένα",
+  "COPY_EMOJI": "Αντιγραφή emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Αντιγραφή συνδέσμου εικόνας emoji",
+  "COPY_ID_EMOJI": "Αντιγραφή αναγνωριστικού emoji",
   "EMOJI_CATEGORY_ACTIVITY": "Δραστηριότητες",
   "EMOJI_CATEGORY_FLAGS": "Σημαίες",
   "EMOJI_CATEGORY_FOOD": "Τρόφιμα",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Ταξίδια",
   "EMOJI_FROM_GUILD": "από **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} από {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} είναι στα αγαπημένα",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Σκούρος τόνος εμφάνισης",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Φωτεινός τόνος εμφάνισης",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Μέτρια σκούρος τόνος εμφάνισης",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Μέτριος τόνος εμφάνισης",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Επιλογή τόνου εμφάνισης emoji, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Κανένα",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, έγινε προσθήκη στα αγαπημένα",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Κύλιση σε Unicode emoji",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Ενέργειες επιλογής εκφράσεων",
+  "FAVORITE_EMOJI": "Προσθήκη emoji στα αγαπημένα",
   "NO_EMOJI_SEARCH_RESULTS": "Δεν υπάρχει emoji που να ταιριάζει με την αναζήτησή σου",
   "SEARCH_EMOJIS": "Αναζήτηση emoji",
   "SEARCH_FOR_EMOJI": "Βρες το τέλειο emoji",
   "SEARCH_FOR_REACTION": "Βρες την τέλεια αντίδραση",
-  "SEARCH_RESULTS_UPDATED": "Τα αποτελέσματα ενημερώθηκαν."
+  "SEARCH_RESULTS_UPDATED": "Τα αποτελέσματα ενημερώθηκαν.",
+  "UNFAVORITE_EMOJI": "Κατάργηση emoji από τα αγαπημένα"
 }

@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Ưa thích",
+  "COPY_EMOJI": "Sao chép Emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Sao Chép Link Hình Ảnh Emoji",
+  "COPY_ID_EMOJI": "Sao chép ID Emoji",
   "EMOJI_CATEGORY_ACTIVITY": "Hoạt động",
   "EMOJI_CATEGORY_FLAGS": "Đánh dấu",
   "EMOJI_CATEGORY_FOOD": "Đồ ăn",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Du lịch",
   "EMOJI_FROM_GUILD": "từ **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} từ {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} có trong mục yêu thích",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Da đen",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Da trắng",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Da ngăm đen",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Da ngăm",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Chọn màu da cho emoji, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Không",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, đã thêm vào mục yêu thích",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Cuộn tới emoji dạng Unicode",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Hành Động Bộ Chọn Biểu Cảm",
+  "FAVORITE_EMOJI": "Ưa thích Emoji",
   "NO_EMOJI_SEARCH_RESULTS": "Không có emoji nào hợp với tìm kiếm của bạn",
   "SEARCH_EMOJIS": "Tìm kiếm emoji",
   "SEARCH_FOR_EMOJI": "Tìm emoji hợp lý nhất",
   "SEARCH_FOR_REACTION": "Tìm biểu cảm phù hợp nhất",
-  "SEARCH_RESULTS_UPDATED": "Kết quả đã cập nhật."
+  "SEARCH_RESULTS_UPDATED": "Kết quả đã cập nhật.",
+  "UNFAVORITE_EMOJI": "Bỏ ưa thích Emoji"
 }

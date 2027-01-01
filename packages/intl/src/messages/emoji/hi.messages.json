@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "पसंदीदा",
+  "COPY_EMOJI": "इमोजी कॉपी करें",
+  "COPY_EMOJI_IMAGE_LINK": "इमोजी इमेज लिंक कॉपी करें",
+  "COPY_ID_EMOJI": "इमोजी ID कॉपी करें",
   "EMOJI_CATEGORY_ACTIVITY": "एक्टिविटी",
   "EMOJI_CATEGORY_FLAGS": "फ्लैग",
   "EMOJI_CATEGORY_FOOD": "फूड",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "ट्रेवल",
   "EMOJI_FROM_GUILD": "**{guildName}** से",
   "EMOJI_FROM_GUILD_LABEL": "{guildName} से {names}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} पसंदीदा में है",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "डार्क स्किन टोन",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "लाइट स्किन टोन",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "मीडियम डार्क स्किन टोन",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "मीडियम स्किन टोन",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "इमोजी स्किन टोन सलेक्ट करें, {skinTone}",
   "EMOJI_MODIFIER_NONE": "कोई नहीं",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}, पसंदीदा बनाया गया",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "यूनिकोड इमोजी के लिए स्क्रॉल करें",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "एक्सप्रेशन पिकर एक्शन",
+  "FAVORITE_EMOJI": "पसंदीदा इमोजी",
   "NO_EMOJI_SEARCH_RESULTS": "कोई भी इमोजी आपके सर्च से मैच नहीं करती",
   "SEARCH_EMOJIS": "इमोजी सर्च करें",
   "SEARCH_FOR_EMOJI": "परफेक्ट इमोजी ढूंढें",
   "SEARCH_FOR_REACTION": "परफ़ेक्ट रिएक्शन ढूंढें",
-  "SEARCH_RESULTS_UPDATED": "रिज़ल्ट अपडेट किए गए."
+  "SEARCH_RESULTS_UPDATED": "रिज़ल्ट अपडेट किए गए.",
+  "UNFAVORITE_EMOJI": "नापसंद इमोजी"
 }

@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "お気に入り",
+  "COPY_EMOJI": "絵文字をコピー",
+  "COPY_EMOJI_IMAGE_LINK": "絵文字画像リンクをコピー",
+  "COPY_ID_EMOJI": "絵文字IDをコピー",
   "EMOJI_CATEGORY_ACTIVITY": "アクティビティ",
   "EMOJI_CATEGORY_FLAGS": "国旗",
   "EMOJI_CATEGORY_FOOD": "食べ物",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "旅行",
   "EMOJI_FROM_GUILD": "**{guildName}**より",
   "EMOJI_FROM_GUILD_LABEL": "{guildName}の{names}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} はお気に入りに登録されています",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "褐色の肌色",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "明るい肌色",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "やや褐色の肌色",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "中間的な肌色",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "絵文字の肌の色を選択、{skinTone}",
   "EMOJI_MODIFIER_NONE": "設定しない",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names}がお気に入りにしました",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Unicode絵文字へスクロール",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "絵文字・GIF・スタンプピッカー操作",
+  "FAVORITE_EMOJI": "絵文字をお気に入りに追加",
   "NO_EMOJI_SEARCH_RESULTS": "検索に一致する絵文字がありません",
   "SEARCH_EMOJIS": "絵文字を検索",
   "SEARCH_FOR_EMOJI": "絵文字を検索する",
   "SEARCH_FOR_REACTION": "完璧なリアクションを見つけよう",
-  "SEARCH_RESULTS_UPDATED": "結果を更新しました。"
+  "SEARCH_RESULTS_UPDATED": "結果を更新しました。",
+  "UNFAVORITE_EMOJI": "絵文字をお気に入りから削除"
 }

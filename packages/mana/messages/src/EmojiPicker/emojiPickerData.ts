@@ -124,6 +124,7 @@ export interface EmojiPickerEmojiReference {
 /** A category in the side rail. */
 export type EmojiPickerCategory =
   | { type: 'RECENT'; id: 'recent'; name: string }
+  | { type: 'FAVORITES'; id: 'favorites'; name: string }
   | { type: 'GUILD'; guild: EmojiPickerGuild }
   | { type: 'UNICODE'; id: UnicodeEmojiCategory; name: UnicodeEmojiCategory };
 
@@ -203,22 +204,28 @@ export const useEmojiCategories = ({
   guildId,
   guilds,
   custom,
+  favorites,
   frequentlyUsed,
   showOnlyUnicode,
+  favoritesName,
   recentName,
 }: {
   intention: EmojiIntention;
   guildId: string | null;
   guilds: EmojiPickerGuild[];
   custom: CustomEmojiIndex;
+  favorites: EmojiPickerEmoji[];
   frequentlyUsed: EmojiPickerEmoji[];
   showOnlyUnicode: boolean;
+  favoritesName: string;
   recentName: string;
 }) =>
   useMemo((): EmojiPickerCategory[] => {
     const unicode = UNICODE_EMOJI_CATEGORIES.map((id) => ({ type: 'UNICODE' as const, id, name: id }));
     if (showOnlyUnicode) return unicode;
     const categories: EmojiPickerCategory[] = [];
+    if (favorites.some((emoji) => isUsable(emoji, intention, guildId)))
+      categories.push({ type: 'FAVORITES', id: 'favorites', name: favoritesName });
     if (frequentlyUsed.some((emoji) => isUsable(emoji, intention, guildId)))
       categories.push({ type: 'RECENT', id: 'recent', name: recentName });
     const guildCategories: EmojiPickerCategory[] = [];
@@ -230,7 +237,7 @@ export const useEmojiCategories = ({
     }
     categories.push(...guildCategories, ...unicode);
     return categories;
-  }, [intention, guildId, guilds, custom, frequentlyUsed, showOnlyUnicode, recentName]);
+  }, [intention, guildId, guilds, custom, favorites, frequentlyUsed, showOnlyUnicode, favoritesName, recentName]);
 
 export interface EmojiSearchResults {
   unlocked: EmojiPickerEmoji[];
@@ -286,6 +293,7 @@ export const useEmojiGrid = ({
   guildId,
   guilds,
   custom,
+  favorites,
   frequentlyUsed,
   searchResults,
   collapsedSections,
@@ -298,6 +306,7 @@ export const useEmojiGrid = ({
   guildId: string | null;
   guilds: EmojiPickerGuild[];
   custom: CustomEmojiIndex;
+  favorites: EmojiPickerEmoji[];
   frequentlyUsed: EmojiPickerEmoji[];
   searchResults: EmojiSearchResults | null;
   collapsedSections: Set<string>;
@@ -352,6 +361,7 @@ export const useEmojiGrid = ({
         const categories: string[] = showOnlyUnicode
           ? [...UNICODE_EMOJI_CATEGORIES]
           : [
+              EmojiCategories.FAVORITES,
               EmojiCategories.RECENT,
               ...(custom.all.length > 0 ? [EmojiCategories.CUSTOM] : []),
               ...UNICODE_EMOJI_CATEGORIES,
@@ -374,6 +384,15 @@ export const useEmojiGrid = ({
             const current = guilds.find((guild) => guild.id === guildId);
             if (current != null) addGuild(current);
             if (canUseExternalEmoji(intention)) for (const guild of guilds) if (guild !== current) addGuild(guild);
+          } else if (category === EmojiCategories.FAVORITES) {
+            const emojis = favorites.filter((emoji) => isUsable(emoji, intention, guildId));
+            if (emojis.length > 0)
+              addSection(emojis, {
+                categoryId: category,
+                type: 'FAVORITES',
+                sectionId: 'FAVORITES',
+                isNitroLocked: false,
+              });
           } else if (category === EmojiCategories.RECENT) {
             const emojis = frequentlyUsed.filter((emoji) => isUsable(emoji, intention, guildId));
             if (emojis.length > 0)
@@ -396,6 +415,7 @@ export const useEmojiGrid = ({
     guildId,
     guilds,
     custom,
+    favorites,
     frequentlyUsed,
     searchResults,
     collapsedSections,

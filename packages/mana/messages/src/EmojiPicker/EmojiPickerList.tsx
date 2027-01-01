@@ -168,9 +168,15 @@ const unicodeEmojiName = (emoji: UnicodeEmoji, surrogate: string) =>
     ? `${emoji.uniqueName}::${convertSurrogateToName(surrogate, false)}`
     : emoji.uniqueName;
 
-const emojiAriaLabel = (emoji: EmojiPickerEmoji, guildName: string | undefined, i18n: EmojiPickerI18n) => {
+const emojiAriaLabel = (
+  emoji: EmojiPickerEmoji,
+  guildName: string | undefined,
+  isFavorite: boolean,
+  i18n: EmojiPickerI18n,
+) => {
   const names = getEmojiNames(emoji);
-  return guildName != null ? i18n.EMOJI_FROM_GUILD(names, guildName) : names;
+  const label = guildName != null ? i18n.EMOJI_FROM_GUILD(names, guildName) : names;
+  return isFavorite ? i18n.EMOJI_FAVORITED(label) : label;
 };
 
 interface EmojiPickerListItemProps {
@@ -187,6 +193,8 @@ interface EmojiPickerListItemProps {
   isMediumSize: boolean;
   isLargeSize: boolean;
   guildName?: string;
+  isFavorite: boolean;
+  onContextMenu?: (event: MouseEvent<HTMLElement>, emoji: EmojiPickerEmoji) => void;
 }
 
 const EmojiPickerListItem = ({
@@ -203,7 +211,10 @@ const EmojiPickerListItem = ({
   isMediumSize,
   isLargeSize,
   guildName,
+  isFavorite,
+  onContextMenu,
 }: EmojiPickerListItemProps) => {
+  const [isPulsing, setIsPulsing] = useState(false);
   const i18n = useEmojiPickerI18n();
   const { emoji, size, columnIndex } = descriptor;
   const inspect = () => {
@@ -213,6 +224,7 @@ const EmojiPickerListItem = ({
   const handleClick = (event: MouseEvent) => {
     event.stopPropagation();
     if (isScrolling.current || isUsingKeyboardNavigation.current) return;
+    if (event.altKey && !isFavorite) setIsPulsing(true);
     onSelect(descriptor, { isFinalSelection: !event.shiftKey, toggleFavorite: event.altKey });
   };
   return (
@@ -224,6 +236,7 @@ const EmojiPickerListItem = ({
             [rowStyles.emojiItemLarge]: isLargeSize,
             [rowStyles.emojiItemMedium]: isMediumSize,
             [rowStyles.emojiItemSelected]: isInspected,
+            [rowStyles.showPulse]: isPulsing,
           })}
           data-type="emoji"
           data-id={isUnicodeEmoji(emoji) ? undefined : emoji.id}
@@ -234,9 +247,11 @@ const EmojiPickerListItem = ({
           onFocus={onFocus ?? inspect}
           onMouseMove={inspect}
           onClick={handleClick}
+          onContextMenu={onContextMenu && ((event) => onContextMenu(event, emoji))}
+          onAnimationEnd={() => setIsPulsing(false)}
         >
           <EmojiPickerEmojiImage
-            aria-label={emojiAriaLabel(emoji, guildName, i18n)}
+            aria-label={emojiAriaLabel(emoji, guildName, isFavorite, i18n)}
             emoji={emoji}
             size={size}
             surrogate={surrogate}
@@ -261,6 +276,8 @@ interface EmojiPickerListRowProps {
   isUsingKeyboardNavigation: RefObject<boolean>;
   rowIndex: number;
   guildNames: Map<string, string>;
+  favorites: EmojiPickerEmoji[];
+  onContextMenu?: EmojiPickerListItemProps['onContextMenu'];
 }
 
 const EmojiPickerListRow = ({
@@ -275,6 +292,8 @@ const EmojiPickerListRow = ({
   isUsingKeyboardNavigation,
   rowIndex,
   guildNames,
+  favorites,
+  onContextMenu,
 }: EmojiPickerListRowProps) => {
   const inspected = useExpressionPickerState((state) => state.inspectedExpressionPosition);
   const isLargeSize = emojiSize === 48;
@@ -307,6 +326,8 @@ const EmojiPickerListRow = ({
             isMediumSize={isMediumSize}
             isLargeSize={isLargeSize}
             guildName={isUnicodeEmoji(descriptor.emoji) ? undefined : guildNames.get(descriptor.emoji.guildId)}
+            isFavorite={favorites.includes(descriptor.emoji)}
+            onContextMenu={onContextMenu}
           />
         );
       })}
@@ -395,6 +416,8 @@ export interface EmojiPickerListProps {
   listHeaderClassName?: string;
   /** The servers of the custom emoji, which their labels name. */
   guilds: EmojiPickerGuild[];
+  favorites: EmojiPickerEmoji[];
+  onContextMenu?: EmojiPickerListItemProps['onContextMenu'];
 }
 
 /** The picker's grid: a section per category with a sticky heading, or the search results. */
@@ -415,6 +438,8 @@ export const EmojiPickerList = memo(
     isUsingKeyboardNavigation,
     listHeaderClassName,
     guilds,
+    favorites,
+    onContextMenu,
   }: EmojiPickerListProps) => {
     const i18n = useEmojiPickerI18n();
     const store = useExpressionPickerStore();
@@ -467,6 +492,8 @@ export const EmojiPickerList = memo(
               isUsingKeyboardNavigation={isUsingKeyboardNavigation}
               rowIndex={row}
               guildNames={guildNames}
+              favorites={favorites}
+              onContextMenu={onContextMenu}
             />
           );
           cache.set(row, element);
@@ -483,6 +510,8 @@ export const EmojiPickerList = memo(
       getEmojiRowProps,
       isUsingKeyboardNavigation,
       guildNames,
+      favorites,
+      onContextMenu,
     ]);
     const renderSectionHeader = useMemo(() => {
       const cache = new Map<number, ReactNode>();

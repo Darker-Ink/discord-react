@@ -30,6 +30,8 @@ export const createEmojiPickerText = (): EmojiPickerI18n => ({
   SELECT_SKIN_TONE: (skinTone) => intl.formatToPlainString(t.EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE, { skinTone }),
   NO_SEARCH_RESULTS: intl.string(t.NO_EMOJI_SEARCH_RESULTS),
   RESULTS_UPDATED: intl.string(t.SEARCH_RESULTS_UPDATED),
+  EMOJI_FAVORITED: (names) => intl.formatToPlainString(t.EMOJI_NAMES_WITH_FAVORITED, { names }),
+  EMOJI_IN_FAVORITES: (names) => intl.formatToPlainString(t.EMOJI_IS_FAVORITE_ARIA_LABEL, { names }),
   EMOJI_FROM_GUILD: (names, guildName) => intl.formatToPlainString(t.EMOJI_FROM_GUILD_LABEL, { names, guildName }),
   FROM_GUILD: (guildName) => intl.format(t.EMOJI_FROM_GUILD, { guildName }),
 });

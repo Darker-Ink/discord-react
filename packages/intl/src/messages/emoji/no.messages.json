@@ -1,5 +1,8 @@
 {
   "CATEGORY_FAVORITE": "Favoritter",
+  "COPY_EMOJI": "Kopier emoji",
+  "COPY_EMOJI_IMAGE_LINK": "Kopier lenke til emoji-bilde",
+  "COPY_ID_EMOJI": "Kopier emoji-ID",
   "EMOJI_CATEGORY_ACTIVITY": "Aktiviteter",
   "EMOJI_CATEGORY_FLAGS": "Flagg",
   "EMOJI_CATEGORY_FOOD": "Mat",
@@ -11,6 +14,7 @@
   "EMOJI_CATEGORY_TRAVEL": "Reise",
   "EMOJI_FROM_GUILD": "fra **{guildName}**",
   "EMOJI_FROM_GUILD_LABEL": "{names} fra {guildName}",
+  "EMOJI_IS_FAVORITE_ARIA_LABEL": "{names} er lagt til som favoritt",
   "EMOJI_MODIFIER_DARK_SKIN_TONE": "Mørk hudtone",
   "EMOJI_MODIFIER_LIGHT_SKIN_TONE": "Lys hudtone",
   "EMOJI_MODIFIER_MEDIUM_DARK_SKIN_TONE": "Middels mørk hudtone",
@@ -18,10 +22,14 @@
   "EMOJI_MODIFIER_MEDIUM_SKIN_TONE": "Middels hudtone",
   "EMOJI_MODIFIER_MENU_BUTTON_WITH_VALUE": "Velg hudtone på emoji, {skinTone}",
   "EMOJI_MODIFIER_NONE": "Ingen",
+  "EMOJI_NAMES_WITH_FAVORITED": "{names} er lagt til som favoritt",
   "EMOJI_PICKER_SCROLL_TO_UNICODE_A11Y_LABEL": "Skroll til unicode-emojier",
+  "EXPRESSION_PICKER_ACTIONS_MENU_LABEL": "Handlinger for å velge uttrykk",
+  "FAVORITE_EMOJI": "Sett emoji som favoritt",
   "NO_EMOJI_SEARCH_RESULTS": "Ingen emojier samsvarer søket ditt",
   "SEARCH_EMOJIS": "Søk etter emoji",
   "SEARCH_FOR_EMOJI": "Finn den perfekte emojien",
   "SEARCH_FOR_REACTION": "Finn den perfekte reaksjonen",
-  "SEARCH_RESULTS_UPDATED": "Resultatene ble oppdatert."
+  "SEARCH_RESULTS_UPDATED": "Resultatene ble oppdatert.",
+  "UNFAVORITE_EMOJI": "Fjern emoji som favoritt"
 }
