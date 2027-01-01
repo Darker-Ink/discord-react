@@ -10,7 +10,7 @@ export const createHeader = (text: string): QuickSwitcherHeader => ({ type: 'hea
 
 /** For an empty search: where you just were, and where something is waiting. */
 export const getSuggestions = (results: QuickSwitcherResult[], data: QuickSwitcherData): QuickSwitcherRow[] => {
-  const { recentIds = [], draftIds = [], currentGuild, currentChannelId } = data;
+  const { recentIds = [], draftIds = [], mentionIds = [], currentGuild, currentChannelId } = data;
 
   const find = (ids: string[]) => {
     return ids
@@ -30,7 +30,7 @@ export const getSuggestions = (results: QuickSwitcherResult[], data: QuickSwitch
   };
 
   const drafts = take(find(draftIds));
-  const mentions = take(results.filter((result) => 'mentions' in result && (result.mentions ?? 0) > 0));
+  const mentions = take(find(mentionIds));
 
   const unread = take(
     results.filter((result) => {

@@ -1,17 +1,21 @@
-import { getText, intl, t, type PlainMessage, type TextSource } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord-react/intl';
 import { ChannelType } from 'discord-api-types/v10';
 import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import type { LinkEntry, QuickSwitcherResult } from './types';
 
-/** Three of these have no text in the translations that we have. */
-const LINK_LABELS: Record<LinkEntry['kind'], TextSource> = {
+const LINK_LABELS: Record<LinkEntry['kind'], PlainMessage> = {
   invite: t.QUICKSWITCHER_LINK_INVITE,
-  message: 'Go to message',
-  noAccess: "You don't have access to this link",
-  other: 'Go to link',
+  message: t.QUICKSWITCHER_LINK_MESSAGE,
+  noAccess: t.QUICKSWITCHER_LINK_NO_ACCESS,
+  other: t.QUICKSWITCHER_LINK_UNKNOWN,
 };
 
-export const getLinkLabel = ({ kind }: LinkEntry) => getText(LINK_LABELS[kind]);
+export const getLinkLabel = ({ kind }: LinkEntry) => intl.string(LINK_LABELS[kind]);
+
+type UserResult = Extract<QuickSwitcherResult, { type: 'user' }>;
+
+/** The name that was found, or the one they're always shown with when that's their username. */
+export const getUserName = ({ user, matchedName }: UserResult) => matchedName ?? getDisplayName(user);
 
 const CHANNEL_TYPES: Partial<Record<ChannelType, PlainMessage>> = {
   [ChannelType.GuildAnnouncement]: t.FORM_LABEL_NEWS_CHANNEL,
@@ -26,30 +30,31 @@ const CHANNEL_TYPES: Partial<Record<ChannelType, PlainMessage>> = {
 
 export const getChannelTypeLabel = (type: ChannelType) => intl.string(CHANNEL_TYPES[type] ?? t.TEXT_CHANNEL);
 
-/** What a screen reader says for a row. */
+/** What a screen reader says for a row. Parts of the app and links only have their text. */
 export const getRowLabel = (result: QuickSwitcherResult) => {
-  switch (result.type) {
-    case 'user':
-      return intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_USER_UNREAD_LABEL, {
-        name: getDisplayName(result.user),
-        id: getUserTag(result.user),
-        mentions: result.mentions ?? 0,
-      });
+  if (result.type === 'page' || result.type === 'link') {
+    return undefined;
+  }
 
-    case 'group':
-      return intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_GROUP_DM_UNREAD_LABEL, {
-        name: result.group.name,
-        mentions: result.mentions ?? 0,
-      });
+  switch (result.type) {
+    case 'user': {
+      const values = { name: getUserName(result), id: getUserTag(result.user) };
+
+      return result.mentions
+        ? intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_USER_UNREAD_LABEL, { ...values, mentions: result.mentions })
+        : intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_USER_LABEL, values);
+    }
+
+    case 'group': {
+      const { group, mentions } = result;
+
+      return mentions
+        ? intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_GROUP_DM_UNREAD_LABEL, { name: group.name, mentions })
+        : intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_GROUP_DM_LABEL, { name: group.name });
+    }
 
     case 'guild':
       return intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_GUILD_LABEL, { name: result.guild.name });
-
-    case 'page':
-      return result.page.name;
-
-    case 'link':
-      return getLinkLabel(result);
 
     default:
       return intl.formatToPlainString(t.QUICK_SWITCHER_RESULTS_CHANNEL_LABEL, {

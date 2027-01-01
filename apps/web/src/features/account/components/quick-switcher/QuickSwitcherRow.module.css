@@ -9,9 +9,13 @@
 }
 
 .header {
-  box-sizing: border-box;
+  display: flex;
   height: 34px;
-  padding: var(--space-4) 10px 0;
+  padding: 0 10px;
+}
+
+.headerText {
+  margin-top: var(--space-4);
   color: var(--interactive-text-default);
   font-size: 14px;
   font-weight: var(--font-weight-medium);

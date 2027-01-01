@@ -14,11 +14,17 @@ const guildName = sampleGuild.name;
 
 const quickSwitcherData: QuickSwitcherData = {
   users: [
-    { user: sampleUsers.nelly, status: 'online', isFriend: true, hasDirectMessage: true, guildIds: [sampleGuild.id] },
-    { user: sampleUsers.phibi, status: 'idle', isFriend: true, hasDirectMessage: true, mentions: 3 },
-    { user: sampleUsers.cap, status: 'dnd', hasDirectMessage: true, guildIds: [sampleGuild.id] },
+    {
+      user: sampleUsers.nelly,
+      status: 'online',
+      isFriend: true,
+      directMessageId: '700',
+      guildNicks: { [sampleGuild.id]: null },
+    },
+    { user: sampleUsers.phibi, status: 'idle', isFriend: true, directMessageId: '701', mentions: 3 },
+    { user: sampleUsers.cap, status: 'dnd', directMessageId: '703', guildNicks: { [sampleGuild.id]: null } },
     { user: sampleUsers.graggle, status: 'offline', isFriend: true },
-    { user: sampleUsers.locke, guildIds: [sampleGuild.id] },
+    { user: sampleUsers.locke, guildNicks: { [sampleGuild.id]: null } },
   ],
   groups: [{ group: { id: '702', name: 'Movie night' }, recipients: [sampleUsers.phibi, sampleUsers.cap] }],
   channels: [
@@ -41,6 +47,7 @@ const quickSwitcherData: QuickSwitcherData = {
   ],
   currentGuild: sampleGuild,
   currentChannelId: sampleChannels.general.id,
+  mentionIds: [sampleUsers.phibi.id, sampleChannels.artwork.id],
   recentIds: [sampleUsers.nelly.id, sampleChannels.artwork.id, '702'],
 };
 

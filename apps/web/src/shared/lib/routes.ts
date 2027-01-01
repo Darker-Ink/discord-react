@@ -33,6 +33,13 @@ export const getChannelLink = (guildId: string | null | undefined, channelId: st
   return `https://discord.com${getChannelPath(guildId, channelId, messageId)}`;
 };
 
+/** The server in the address, for outside of React. */
+export const getOpenGuildId = () => {
+  const [, page, guildId] = window.location.pathname.split('/');
+
+  return page === 'channels' && guildId !== DIRECT_MESSAGES ? guildId : undefined;
+};
+
 /** The channel in the address, for outside of React. `useCurrentRoute` follows the changes. */
 export const getOpenChannelId = () => {
   const [, page, , channelId] = window.location.pathname.split('/');

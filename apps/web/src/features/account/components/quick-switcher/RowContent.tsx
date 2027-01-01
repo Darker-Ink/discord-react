@@ -8,7 +8,8 @@ export interface RowContentProps {
   /** What the icon means, when it says more than the name does. */
   iconLabel?: string;
 
-  name: string;
+  /** It's cut off when it's too long. */
+  name?: string;
 
   /** Small text after the name. */
   note?: string;
@@ -19,9 +20,10 @@ export interface RowContentProps {
   trailing?: string;
 
   mentions?: number;
+  isLowImportance?: boolean;
   isUnread?: boolean;
 
-  /** Between the name and the note. */
+  /** After the name, and before the note. */
   children?: ReactNode;
 }
 
@@ -33,6 +35,7 @@ export const RowContent = ({
   username,
   trailing,
   mentions = 0,
+  isLowImportance = false,
   isUnread = false,
   children,
 }: RowContentProps) => (
@@ -42,8 +45,12 @@ export const RowContent = ({
     </div>
 
     <div className={styles.names}>
-      <span className={styles.name}>{name}</span>
-      {mentions > 0 && <div className={styles.badge}>{mentions}</div>}
+      {name !== undefined && <span className={styles.name}>{name}</span>}
+
+      {mentions > 0 && (
+        <div className={clsx(styles.badge, { [styles.lowImportance]: isLowImportance })}>{mentions}</div>
+      )}
+
       {children}
       {username && <span className={styles.username}>{username}</span>}
       {note && <span className={styles.note}>{note}</span>}

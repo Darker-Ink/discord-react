@@ -13,7 +13,8 @@ export const useSelectedRow = (rows: QuickSwitcherRow[], query: string) => {
     setSelected({ query, index: rows.findIndex(canSelect) });
   }
 
-  const { index } = selected;
+  // There can be fewer rows than before for the same search.
+  const index = canSelect(rows[selected.index]) ? selected.index : rows.findIndex(canSelect);
 
   // Scrolling moves other rows under the mouse, which shouldn't select them until it really moves.
   const isMouseIgnored = useRef(true);
@@ -29,8 +30,6 @@ export const useSelectedRow = (rows: QuickSwitcherRow[], query: string) => {
   }, [index]);
 
   const move = (step: 1 | -1) => {
-    isMouseIgnored.current = true;
-
     for (let distance = 1; distance <= rows.length; distance++) {
       const next = (index + step * distance + rows.length * 2) % rows.length;
 
@@ -51,6 +50,11 @@ export const useSelectedRow = (rows: QuickSwitcherRow[], query: string) => {
       if (!isMouseIgnored.current) {
         setSelected({ query, index: hoveredIndex });
       }
+    },
+
+    /** Any key does this. */
+    ignoreMouse: () => {
+      isMouseIgnored.current = true;
     },
 
     handleMouseMove: () => {

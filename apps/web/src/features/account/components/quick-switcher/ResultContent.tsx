@@ -10,8 +10,8 @@ import {
 } from 'discord-mana';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import { getGroupPictureURL } from '@/shared/lib/groupIcons';
-import { getDisplayName, getUserTag } from '@/shared/lib/names';
-import { getChannelTypeLabel, getLinkLabel } from '@/features/account/lib/quickSwitcher/rowLabels';
+import { getUserTag } from '@/shared/lib/names';
+import { getChannelTypeLabel, getLinkLabel, getUserName } from '@/features/account/lib/quickSwitcher/rowLabels';
 import type { ChannelEntry, QuickSwitcherResult } from '@/features/account/lib/quickSwitcher/types';
 import styles from './ResultContent.module.css';
 import { RowContent, type RowContentProps } from './RowContent';
@@ -19,7 +19,10 @@ import { QuickSwitcherVoiceUsers } from './QuickSwitcherVoiceUsers';
 
 const LINK_ICONS = { invite: MagicDoorIcon, message: ChatArrowRightIcon, noAccess: LockIcon, other: LinkIcon };
 
-interface ChannelContentProps extends Pick<RowContentProps, 'note' | 'mentions' | 'isUnread' | 'children'> {
+interface ChannelContentProps extends Pick<
+  RowContentProps,
+  'note' | 'mentions' | 'isLowImportance' | 'isUnread' | 'children'
+> {
   result: ChannelEntry;
 }
 
@@ -52,7 +55,7 @@ export const ResultContent = ({ result }: ResultContentProps) => {
               aria-hidden
             />
           }
-          name={getDisplayName(result.user)}
+          name={getUserName(result)}
           username={getUserTag(result.user)}
           mentions={result.mentions}
         />
@@ -78,12 +81,12 @@ export const ResultContent = ({ result }: ResultContentProps) => {
       );
 
     case 'page':
-      return <RowContent icon={<result.Icon size="xs" color="currentColor" />} name={result.page.name} />;
+      return <RowContent icon={<result.Icon size="xs" color="currentColor" />}>{result.page.name}</RowContent>;
 
     case 'link': {
       const Icon = LINK_ICONS[result.kind];
 
-      return <RowContent icon={<Icon size="xs" color="currentColor" />} name={getLinkLabel(result)} />;
+      return <RowContent icon={<Icon size="xs" color="currentColor" />}>{getLinkLabel(result)}</RowContent>;
     }
 
     case 'voiceChannel':
@@ -99,6 +102,7 @@ export const ResultContent = ({ result }: ResultContentProps) => {
           result={result}
           note={result.categoryName}
           mentions={result.mentions}
+          isLowImportance={result.isLowImportance}
           isUnread={result.isUnread}
         />
       );

@@ -1,14 +1,15 @@
 const SCORES = { exact: 10, start: 7, middle: 5, everyWord: 3, scattered: 1 };
 const LEVELS = Object.values(SCORES);
 
-const removeAccents = (text: string) =>
+/** In lowercase too. */
+export const removeAccents = (text: string) =>
   text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
 /** All letters in the right order, with others in between, like "gnrl" in "general". */
-const isScattered = (text: string, query: string) => {
+export const isScattered = (text: string, query: string) => {
   let position = -1;
 
   return [...query].every((letter) => {

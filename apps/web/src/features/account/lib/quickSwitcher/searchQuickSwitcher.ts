@@ -1,10 +1,10 @@
 import { intl, t } from '@discord-react/intl';
 import { isVocal } from '@/shared/lib/channels';
 import { createHeader, getSuggestions } from './getSuggestions';
-import { scoreResult } from './scoreResult';
-import type { QuickSwitcherData, QuickSwitcherResult, QuickSwitcherRow } from './types';
+import { scoreChannel, scoreResult } from './scoreResult';
+import type { QuickSwitcherData, QuickSwitcherMode, QuickSwitcherResult, QuickSwitcherRow } from './types';
 
-interface Mode {
+interface ModeOptions {
   prefix: string;
   getTitle: (data: QuickSwitcherData) => string;
 
@@ -15,27 +15,33 @@ interface Mode {
   suggest: (matching: QuickSwitcherResult[], data: QuickSwitcherData) => QuickSwitcherResult[];
 }
 
-const suggestRecentAuthors: Mode['suggest'] = (matching, { recentAuthorIds = [] }) => {
+const suggestRecentAuthors: ModeOptions['suggest'] = (matching, { recentAuthorIds = [] }) => {
   return recentAuthorIds.flatMap((authorId) => matching.find(({ id }) => id === authorId) ?? []);
 };
 
-const suggestFromCurrentGuild =
-  (type: 'textChannel' | 'voiceChannel'): Mode['suggest'] =>
-  (matching, { currentGuild }) => {
-    return matching.filter((result) => {
-      return result.type === type && (!currentGuild || result.channel.guild_id === currentGuild.id);
-    });
+/** The ones in the open server, or in all of them in direct messages. */
+const suggestChannels =
+  (mode: 'textChannels' | 'voiceChannels'): ModeOptions['suggest'] =>
+  (matching, { currentGuild, uses }) => {
+    const ownType = mode === 'voiceChannels' ? 'voiceChannel' : 'textChannel';
+
+    return matching
+      .flatMap((result) => ('channel' in result ? result : []))
+      .filter(({ type, channel }) => !currentGuild || (type === ownType && channel.guild_id === currentGuild.id))
+      .map((result) => ({ result, score: scoreChannel(result, '', { uses, mode }) }))
+      .toSorted((a, b) => b.score - a.score)
+      .map(({ result }) => result);
   };
 
-/** What a search can start with to find only one kind of thing. "@@" has to be tried before "@". */
-const MODES: Mode[] = [
-  {
+const MODES: Record<QuickSwitcherMode, ModeOptions> = {
+  // Before "@", which it starts with too.
+  allUsers: {
     prefix: '@@',
     getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_USERS),
     matches: ({ type }) => type === 'user',
     suggest: suggestRecentAuthors,
   },
-  {
+  users: {
     prefix: '@',
     suggest: suggestRecentAuthors,
 
@@ -47,34 +53,43 @@ const MODES: Mode[] = [
     matches: (result, { currentGuild }) => {
       return (
         result.type === 'user' &&
-        (!currentGuild || result.isFriend === true || result.guildIds?.includes(currentGuild.id) === true)
+        (!currentGuild || result.isFriend === true || currentGuild.id in (result.guildNicks ?? {}))
       );
     },
   },
-  {
+  textChannels: {
     prefix: '#',
     getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_TEXT_CHANNELS),
 
     // Voice channels have a chat too.
     matches: (result) => 'channel' in result,
-    suggest: suggestFromCurrentGuild('textChannel'),
+    suggest: suggestChannels('textChannels'),
   },
-  {
+  voiceChannels: {
     prefix: '!',
     getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_VOICE_CHANNELS),
     matches: ({ type }) => type === 'voiceChannel',
-    suggest: suggestFromCurrentGuild('voiceChannel'),
+    suggest: suggestChannels('voiceChannels'),
   },
-  {
+  guilds: {
     prefix: '*',
     getTitle: () => intl.string(t.QUICKSWITCHER_QUERYMODE_GUILDS),
     matches: ({ type }) => type === 'guild',
     suggest: (matching) => matching,
   },
-];
+};
 
-const MAX_PER_TYPE = 5;
-const MAX_OF_ONE_TYPE = 100;
+const MODE_NAMES = Object.keys(MODES) as QuickSwitcherMode[];
+
+/** Splits what's typed in the prefix, if there is one, and the rest. */
+export const parseSearch = (typed: string) => {
+  const mode = MODE_NAMES.find((name) => typed.startsWith(MODES[name].prefix));
+
+  return { mode, query: typed.slice(mode ? MODES[mode].prefix.length : 0).trim() };
+};
+
+const MAX_PER_KIND = 5;
+const MAX_OF_ONE_KIND = 100;
 
 const getResults = ({ users, groups, channels, guilds, pages = [] }: QuickSwitcherData): QuickSwitcherResult[] => [
   ...users.map((entry) => ({ type: 'user' as const, id: entry.user.id, ...entry })),
@@ -88,35 +103,63 @@ const getResults = ({ users, groups, channels, guilds, pages = [] }: QuickSwitch
   ...pages.map((entry) => ({ type: 'page' as const, id: entry.page.id, ...entry })),
 ];
 
-/** The best ones first. What fits as well stays in the order it had. */
-const rank = (results: QuickSwitcherResult[], query: string, { boosts = {}, currentGuild }: QuickSwitcherData) => {
+/** What people who fit equally well are sorted by. Anything else stays in the order it had. */
+const getSortName = (result: QuickSwitcherResult) => {
+  return result.type === 'user' ? (result.matchedName ?? result.user.username).toLowerCase() : '';
+};
+
+const compareNames = (a: QuickSwitcherResult, b: QuickSwitcherResult) => {
+  const [first, second] = [getSortName(a), getSortName(b)];
+
+  if (!first || !second || first === second) {
+    return 0;
+  }
+
+  return first < second ? -1 : 1;
+};
+
+/** The best ones first. */
+const rank = (
+  results: QuickSwitcherResult[],
+  query: string,
+  { uses, currentGuild }: QuickSwitcherData,
+  mode?: QuickSwitcherMode,
+) => {
   return results
     .filter(({ id }) => id !== currentGuild?.id)
-    .map((result) => ({ result, score: scoreResult(result, query) * (boosts[result.id] ?? 1) }))
+    .map((result) => {
+      const { score, matchedName } = scoreResult(result, query, { uses, mode });
+
+      return { score, result: result.type === 'user' ? { ...result, matchedName } : result };
+    })
     .filter(({ score }) => score > 0)
-    .toSorted((a, b) => b.score - a.score)
+    .toSorted((a, b) => b.score - a.score || compareNames(a.result, b.result))
     .map(({ result }) => result);
 };
 
-const limitEachType = (results: QuickSwitcherResult[]) => {
-  const byType = Object.values(Object.groupBy(results, ({ type }) => type));
-  const max = byType.length > 1 ? MAX_PER_TYPE : MAX_OF_ONE_TYPE;
-  const shown = new Set(byType.flatMap((sameType) => sameType.slice(0, max)));
+/** Text and voice channels share their places. */
+const getKind = (result: QuickSwitcherResult) => ('channel' in result ? 'channel' : result.type);
+
+/** When there's only one kind of thing, there's space for more of it. */
+const limitEachKind = (results: QuickSwitcherResult[]) => {
+  const byKind = Object.values(Object.groupBy(results, getKind));
+  const max = byKind.length > 1 ? MAX_PER_KIND : MAX_OF_ONE_KIND;
+  const shown = new Set(byKind.flatMap((sameKind) => sameKind.slice(0, max)));
 
   return results.filter((result) => shown.has(result));
 };
 
 /** Gives the rows for what's typed, the best ones first. */
 export const searchQuickSwitcher = (typed: string, data: QuickSwitcherData): QuickSwitcherRow[] => {
-  const mode = MODES.find(({ prefix }) => typed.startsWith(prefix));
-  const query = typed.slice(mode?.prefix.length ?? 0).trim();
+  const { mode, query } = parseSearch(typed);
   const results = getResults(data);
 
   if (mode) {
-    const matching = results.filter((result) => mode.matches(result, data));
-    const found = query ? rank(matching, query, data) : mode.suggest(matching, data);
+    const { matches, suggest, getTitle } = MODES[mode];
+    const matching = results.filter((result) => matches(result, data));
+    const found = query ? rank(matching, query, data, mode) : suggest(matching, data);
 
-    return [createHeader(mode.getTitle(data)), ...found.slice(0, MAX_OF_ONE_TYPE)];
+    return [createHeader(getTitle(data)), ...found.slice(0, MAX_OF_ONE_KIND)];
   }
 
   if (query === '') {
@@ -126,5 +169,5 @@ export const searchQuickSwitcher = (typed: string, data: QuickSwitcherData): Qui
   const link = data.readLink?.(query);
   const linkResults: QuickSwitcherResult[] = link ? [{ type: 'link', id: link.url, ...link }] : [];
 
-  return limitEachType(rank([...linkResults, ...results], query, data));
+  return limitEachKind(rank([...linkResults, ...results], query, data));
 };

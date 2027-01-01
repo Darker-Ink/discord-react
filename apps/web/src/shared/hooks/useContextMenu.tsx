@@ -1,17 +1,17 @@
 import { FloatingLayer } from 'discord-mana';
-import { useCallback, useState, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 
 export interface ContextMenuProps {
   onClose: () => void;
 }
 
 /** Where the mouse is, or the middle of the element when the menu is opened with the keyboard. */
-const getMenuPoint = ({ clientX, clientY, currentTarget }: MouseEvent<HTMLElement>) => {
-  if (clientX > 0 || clientY > 0) {
-    return new DOMRect(clientX, clientY);
+const getMenuPoint = (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
+  if ('clientX' in event && (event.clientX > 0 || event.clientY > 0)) {
+    return new DOMRect(event.clientX, event.clientY);
   }
 
-  const { x, y, width, height } = currentTarget.getBoundingClientRect();
+  const { x, y, width, height } = event.currentTarget.getBoundingClientRect();
 
   return new DOMRect(x + width / 2, y + height / 2);
 };
@@ -23,7 +23,7 @@ const getMenuPoint = ({ clientX, clientY, currentTarget }: MouseEvent<HTMLElemen
 export const useContextMenu = (renderMenu: (props: ContextMenuProps) => ReactNode) => {
   const [point, setPoint] = useState<DOMRect | null>(null);
 
-  const openContextMenu = useCallback((event: MouseEvent<HTMLElement>) => {
+  const openContextMenu = useCallback((event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
     setPoint(getMenuPoint(event));

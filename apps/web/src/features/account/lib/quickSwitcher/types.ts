@@ -6,6 +6,9 @@ import type { Person } from '@/shared/lib/names';
 interface Unread {
   isUnread?: boolean;
   mentions?: number;
+
+  /** None of the messages mention the user themselves. */
+  isLowImportance?: boolean;
 }
 
 export interface UserEntry {
@@ -14,10 +17,12 @@ export interface UserEntry {
   isMobile?: boolean;
   mentions?: number;
   isFriend?: boolean;
-  hasDirectMessage?: boolean;
 
-  /** The servers you're both in. */
-  guildIds?: string[];
+  /** The channel of the DM with them. */
+  directMessageId?: string;
+
+  /** Their nickname in each server that you're both in, or null where they have none. */
+  guildNicks?: Record<string, string | null | undefined>;
 }
 
 export interface GroupEntry {
@@ -52,6 +57,9 @@ export interface LinkEntry {
   url: string;
 }
 
+/** What a prefix limits the search to. */
+export type QuickSwitcherMode = 'allUsers' | 'users' | 'textChannels' | 'voiceChannels' | 'guilds';
+
 /** Everything the quick switcher can go to. */
 export interface QuickSwitcherData {
   users: UserEntry[];
@@ -66,7 +74,7 @@ export interface QuickSwitcherData {
   /** The one that's open. Searching people with @ stays in it. */
   currentGuild?: { id: string; name: string } | null;
 
-  /** What's open now isn't suggested. */
+  /** What's open now isn't suggested. For a DM it's the id of the person, like in the lists below. */
   currentChannelId?: string;
 
   /** Channels and DMs (by the id of the person), the last one that was opened first. */
@@ -75,18 +83,21 @@ export interface QuickSwitcherData {
   /** Channels and DMs with a message that wasn't sent yet, the newest one first. */
   draftIds?: string[];
 
+  /** Channels and DMs with mentions, the newest one first. */
+  mentionIds?: string[];
+
   /** Who wrote in the open channel, the last one first. */
   recentAuthorIds?: string[];
 
-  /** How often something is opened, by id. 1 changes nothing, 2 doubles its chances. */
-  boosts?: Record<string, number>;
+  /** How much servers, channels and DMs were used, by their id. What's used more comes first. */
+  uses?: Record<string, number>;
 
   /** Tells what a link leads to, or nothing when it isn't one to Discord. */
   readLink?: (text: string) => LinkEntry | undefined;
 }
 
 export type QuickSwitcherResult =
-  | ({ type: 'user'; id: string } & UserEntry)
+  | ({ type: 'user'; id: string; matchedName?: string } & UserEntry)
   | ({ type: 'group'; id: string } & GroupEntry)
   | ({ type: 'textChannel' | 'voiceChannel'; id: string } & ChannelEntry)
   | ({ type: 'guild'; id: string } & GuildEntry)

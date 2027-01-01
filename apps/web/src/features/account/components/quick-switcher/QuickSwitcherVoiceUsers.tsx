@@ -1,5 +1,5 @@
 import { Avatar, getDefaultAvatarURL } from 'discord-mana';
-import { getDisplayName, type Person } from '@/shared/lib/names';
+import type { Person } from '@/shared/lib/names';
 import styles from './QuickSwitcherVoiceUsers.module.css';
 
 const MAX_SHOWN = 4;
@@ -22,7 +22,7 @@ export const QuickSwitcherVoiceUsers = ({ users }: VoiceUsersProps) => {
           className={styles.user}
           src={getDefaultAvatarURL(user, 24)}
           size="SIZE_24"
-          aria-label={getDisplayName(user)}
+          aria-label={user.username}
         />
       ))}
 

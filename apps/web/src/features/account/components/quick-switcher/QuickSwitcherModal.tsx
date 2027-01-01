@@ -1,6 +1,7 @@
-import { useId, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { intl, t } from '@discord-react/intl';
 import { BaseModal, FocusRing, ListAuto, type ModalRenderProps } from 'discord-mana';
+import { useContextMenu, type ContextMenuProps } from '@/shared/hooks/useContextMenu';
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSelectedRow } from '@/features/account/hooks/useSelectedRow';
 import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';
@@ -18,15 +19,47 @@ export interface QuickSwitcherModalProps extends ModalRenderProps {
   /** Called after the modal has closed. A search for text channels opens the chat of a voice channel. */
   onSelect: (result: QuickSwitcherResult, options: { opensChat: boolean }) => void;
 
+  /** Calls back when a search can have other results than before, like after more people were loaded. */
+  watch?: (onChange: () => void) => () => void;
+
+  /** What opens with a right click, or with Alt and Enter for the selected row. */
+  renderMenu?: (result: QuickSwitcherResult, props: ContextMenuProps) => ReactNode;
+
   initialQuery?: string;
 }
 
-export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...props }: QuickSwitcherModalProps) => {
+const watchNothing = () => () => {};
+
+export const QuickSwitcherModal = ({
+  search,
+  onSelect,
+  watch = watchNothing,
+  renderMenu,
+  initialQuery = '',
+  ...props
+}: QuickSwitcherModalProps) => {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialQuery);
-  const rows = useMemo(() => search(query), [search, query]);
-  const { listRef, selectedIndex, move, hover, handleMouseMove } = useSelectedRow(rows, query);
+  const [rows, setRows] = useState(() => search(initialQuery));
+  const { listRef, selectedIndex, move, hover, ignoreMouse, handleMouseMove } = useSelectedRow(rows, query);
+  const selectedRow = rows[selectedIndex];
+
+  const changeQuery = (next: string) => {
+    setQuery(next);
+    setRows(search(next));
+  };
+
+  useEffect(() => watch(() => setRows(search(query))), [watch, search, query]);
+
+  const { openContextMenu, contextMenu } = useContextMenu((menuProps) => {
+    const closeAll = () => {
+      menuProps.onClose();
+      props.onClose();
+    };
+
+    return selectedRow && selectedRow.type !== 'header' && renderMenu?.(selectedRow, { onClose: closeAll });
+  });
 
   const getRowId = (index: number) => `${id}-${index}`;
 
@@ -37,7 +70,9 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
     }
   };
 
-  const handleKeyDown = (event: KeyboardEvent) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    ignoreMouse();
+
     const hasModifier = event.ctrlKey || event.metaKey;
 
     const actions: Record<string, (() => void) | false> = {
@@ -47,10 +82,10 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
       p: event.ctrlKey && (() => move(-1)),
       k: hasModifier && props.onClose,
       t: hasModifier && props.onClose,
-      Enter: () => pick(rows[selectedIndex]),
+      Enter: () => (event.altKey ? openContextMenu(event) : pick(selectedRow)),
 
       // The first time it only empties the search.
-      Escape: query !== '' && (() => setQuery('')),
+      Escape: query !== '' && (() => changeQuery('')),
     };
 
     const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
@@ -66,31 +101,33 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
   const handlePaste = (event: ClipboardEvent) => {
     if (event.target !== inputRef.current) {
       event.preventDefault();
-      setQuery(query + event.clipboardData.getData('text'));
+      changeQuery(query + event.clipboardData.getData('text'));
       inputRef.current?.focus();
     }
   };
 
+  // Suggestions aren't announced.
+  const isExpanded = query !== '' && rows.length > 0;
   const hasNoResults = query !== '' && rows.length === 0;
 
   return (
-    <BaseModal {...props} size="lg" aria-label="Quick Switcher">
+    <BaseModal {...props} size="lg" aria-label={intl.string(t.QUICK_SWITCHER)}>
       <div className={styles.switcher} onMouseMove={handleMouseMove} onPaste={handlePaste}>
         <FocusRing>
           <input
             ref={inputRef}
             className={styles.search}
             role="combobox"
-            aria-label="Quick Switcher"
+            aria-label={intl.string(t.QUICK_SWITCHER)}
             aria-controls={id}
-            aria-expanded={rows.length > 0}
-            aria-activedescendant={selectedIndex >= 0 ? getRowId(selectedIndex) : undefined}
+            aria-expanded={isExpanded}
+            aria-activedescendant={isExpanded && selectedRow ? getRowId(selectedIndex) : undefined}
             aria-autocomplete="list"
-            placeholder="Where would you like to go?"
+            placeholder={intl.string(t.QUICKSWITCHER_PLACEHOLDER)}
             spellCheck={false}
             autoFocus
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => changeQuery(event.target.value)}
             onKeyDown={handleKeyDown}
           />
         </FocusRing>
@@ -125,6 +162,7 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
                   isSelected={index === selectedIndex}
                   onHover={() => hover(index)}
                   onClick={() => pick(rows[index])}
+                  onContextMenu={openContextMenu}
                 />
               )}
             />
@@ -133,6 +171,8 @@ export const QuickSwitcherModal = ({ search, onSelect, initialQuery = '', ...pro
 
         <QuickSwitcherTip hasBorder={query !== ''} />
       </div>
+
+      {contextMenu}
     </BaseModal>
   );
 };
