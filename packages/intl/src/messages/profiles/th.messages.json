@@ -145,6 +145,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "เป็นเพื่อนกันตั้งแต่",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "คุณลบคำขอของบุคคลนี้",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "พวกเขาจะยังคงถูกลบคำขอ",
+  "USER_PROFILE_LOADING": "กำลังโหลดโปรไฟล์",
   "USER_PROFILE_MEMBER_SINCE": "เป็นสมาชิกตั้งแต่",
   "USER_PROFILE_MODAL_ARIA_LABEL": "โปรไฟล์ของ {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "เพื่อให้แน่ใจ คุณได้บล็อก **{username}** แล้ว",

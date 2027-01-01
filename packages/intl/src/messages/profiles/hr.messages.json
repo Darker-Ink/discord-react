@@ -142,6 +142,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Prijatelji od",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Ignorirao/la si tog korisnika",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Ta će osoba i dalje biti ignorirana",
+  "USER_PROFILE_LOADING": "Učitavanje profila",
   "USER_PROFILE_MEMBER_SINCE": "Član od",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profil korisnika {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Blokirao/la si korisnika **{username}**, čisto da znaš.",

@@ -146,6 +146,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Друзі з",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Ви проігнорували користувача",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Вони все одно будуть проігноровані",
+  "USER_PROFILE_LOADING": "Завантаження профілю",
   "USER_PROFILE_MEMBER_SINCE": "У числі учасників з",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Профіль користувача {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Ви заблокували **{username}**. Підтвердити?",

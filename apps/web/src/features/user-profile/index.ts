@@ -1,7 +1,10 @@
 export { ProfileContexts } from './components/ProfileContexts';
 export { ProfilePopout } from './components/ProfilePopout';
+export { ProfilePopoutContainer } from './components/ProfilePopoutContainer';
 export { isFullProfileOpen, openFullProfile } from './lib/openFullProfile';
 export { useNote } from './hooks/useNote';
 export { useProfileData } from './hooks/useProfileData';
 export { ProfilePanel } from './components/ProfilePanel';
+export { preloadProfile } from './lib/preloadProfile';
+export { PROFILE_POPOUT } from './lib/profilePopout';
 export { setProfilePanelShown, useProfilePanelShown } from './lib/profilePanelStore';

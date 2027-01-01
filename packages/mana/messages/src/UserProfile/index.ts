@@ -143,6 +143,7 @@ export {
   isSpotifyActivity,
 } from './activities';
 export { UserPopoutContainer, type UserPopoutContainerProps } from './UserPopoutContainer';
+export { UserPopoutLoading } from './UserPopoutLoading';
 export {
   openUserProfileModal,
   useOpenUserProfileModal,

@@ -38,6 +38,8 @@ export interface MessageActions extends SystemMessageActions, LinkEmbedActions {
    * `getUserProfile`. `renderMarkdownPopout` wins for mentions.
    */
   renderUserPopout?: (target: UserPopoutTarget) => ReactNode;
+  /** Loads what that popout needs. It opens once this is done, and shows `UserPopoutLoading` when it takes a while. */
+  preloadUserPopout?: (target: Omit<UserPopoutTarget, 'closePopout'>) => Promise<unknown>;
 }
 
 /** The user an author or a mention opens a popout for. */

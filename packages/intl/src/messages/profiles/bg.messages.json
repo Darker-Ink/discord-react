@@ -145,6 +145,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Приятели от",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Ти извърши игнориране",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Ще остане(ат) игнориран(и)",
+  "USER_PROFILE_LOADING": "Зареждане на профил",
   "USER_PROFILE_MEMBER_SINCE": "Член от",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Профилът на {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Ти блокира **{username}** – казваме ти за всеки случай.",

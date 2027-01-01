@@ -34,6 +34,7 @@ import {
   useMessageActions,
   useMessageResolvers,
   UserPopout,
+  UserPopoutLoading,
   type APIResolvedGuild,
   type APIResolvedRole,
 } from '@discord-mana/messages';
@@ -387,6 +388,12 @@ export const UserMention = ({
       targetElementRef={ref}
       position="right"
       clickTrap
+      preload={
+        renderPopout == null && actions.preloadUserPopout != null
+          ? () => actions.preloadUserPopout?.({ user, guildId, channelId: channelId ?? null }) ?? Promise.resolve()
+          : undefined
+      }
+      loadingComponent={<UserPopoutLoading />}
       renderPopout={
         renderPopout != null
           ? () => renderPopout({ type: 'user', userId: user.id, guildId, channelId: channelId ?? null })

@@ -159,6 +159,7 @@ export default defineMessages({
   USER_PROFILE_FRIENDS_SINCE: 'Friends Since',
   USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME: 'You ignored them',
   USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED: 'They will still be ignored',
+  USER_PROFILE_LOADING: 'Loading profile',
   USER_PROFILE_MEMBER_SINCE: 'Member Since',
   USER_PROFILE_MODAL_ARIA_LABEL: "{name}'s profile",
   USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION: 'You blocked **{username}**, so just making sure.',

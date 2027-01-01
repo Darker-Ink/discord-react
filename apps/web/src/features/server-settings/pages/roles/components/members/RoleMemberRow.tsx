@@ -2,12 +2,12 @@ import type { Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { UserFlags } from 'discord-api-types/v10';
 import { clsx } from 'clsx';
-import { Avatar, BotTag, CircleXIcon, Clickable, getDefaultAvatarURL, Popout, Text, Tooltip } from 'discord-mana';
+import { Avatar, BotTag, CircleXIcon, Clickable, getDefaultAvatarURL, Text, Tooltip } from 'discord-mana';
 import { useRef, type MouseEvent } from 'react';
 import { removeFromRole } from '@/features/server-settings/pages/roles/lib/removeFromRole';
 import type { RoleMember } from '@/features/server-settings/pages/roles/hooks/useRoleMembers';
 import { UserMenu } from '@/features/user-menu';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useUser } from '@/shared/hooks/useEntities';
 import { useStreamerMode } from '@/shared/lib/streamerMode';
@@ -44,13 +44,7 @@ export const RoleMemberRow = ({ guildId, role, member, isFixed }: RoleMemberRowP
   return (
     user && (
       <>
-        <Popout
-          targetElementRef={rowRef}
-          position="left"
-          renderPopout={({ closePopout }) => (
-            <ProfilePopout user={user} guildId={guildId} channelId={null} closePopout={closePopout} />
-          )}
-        >
+        <ProfilePopoutContainer user={user} guildId={guildId} targetElementRef={rowRef} position="left">
           {(popoutProps) => (
             <Clickable {...popoutProps} innerRef={rowRef} className={styles.row} onContextMenu={openContextMenu}>
               <Avatar size="SIZE_24" src={getDefaultAvatarURL(user, 24)} aria-label={name} className={styles.avatar} />
@@ -80,7 +74,7 @@ export const RoleMemberRow = ({ guildId, role, member, isFixed }: RoleMemberRowP
               </Tooltip>
             </Clickable>
           )}
-        </Popout>
+        </ProfilePopoutContainer>
 
         {contextMenu}
       </>

@@ -504,11 +504,6 @@ export const UserPopout = ({
               avatarDecorationOverride={data.avatarDecoration}
               avatarSize={avatarSize}
               onOpenProfile={onOpenProfile != null ? () => onOpenProfile() : undefined}
-              onOpenAvatar={
-                actions.onOpenAvatar != null && avatarSrc != null
-                  ? () => actions.onOpenAvatar?.(user, avatarSrc)
-                  : undefined
-              }
             />
             {!webhook && (
               <UserProfileCustomStatus

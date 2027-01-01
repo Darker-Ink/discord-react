@@ -7,14 +7,13 @@ import {
   getAvatarSize,
   getDefaultConnectedAccountIconURL,
   isThemeDark,
-  Popout,
   useProfileAssets,
   useThemeContext,
 } from 'discord-mana';
 import { useRef } from 'react';
 import { findUser, type AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
 import type { AuditEntry } from '@/features/server-settings/pages/audit-log/lib/types';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { getDisplayName } from '@/shared/lib/names';
 import styles from './AuditAvatar.module.css';
 
@@ -45,13 +44,7 @@ export const AuditAvatar = ({ entry, data }: { entry: AuditEntry; data: AuditDat
   }
 
   return (
-    <Popout
-      targetElementRef={ref}
-      position="right"
-      renderPopout={({ closePopout }) => (
-        <ProfilePopout user={user} guildId={data.guild.id} channelId={null} closePopout={closePopout} />
-      )}
-    >
+    <ProfilePopoutContainer user={user} guildId={data.guild.id} targetElementRef={ref} position="right">
       {({ onClick, ...props }) => (
         <Avatar
           {...props}
@@ -70,6 +63,6 @@ export const AuditAvatar = ({ entry, data }: { entry: AuditEntry; data: AuditDat
           }}
         />
       )}
-    </Popout>
+    </ProfilePopoutContainer>
   );
 };

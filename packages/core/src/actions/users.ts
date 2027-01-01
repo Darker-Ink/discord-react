@@ -22,12 +22,17 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
     return loaded.errorStatus !== undefined && !LASTING_ERRORS.has(loaded.errorStatus);
   };
 
-  const fetchProfile = async (userId: string, guildId: string | null) => {
+  const fetchProfile = async (userId: string, guildId: string | null, type?: 'popout') => {
+    const isOwn = stores.currentUser.getState().user?.id === userId;
+    const isBot = stores.users.getState().users[userId]?.bot ?? false;
+
     try {
       const profile = await rest.get<Profile>(Routes.users.profile(userId), {
         query: {
-          with_mutual_guilds: true,
-          with_mutual_friends: true,
+          type,
+          with_mutual_guilds: !isOwn,
+          with_mutual_friends: !isOwn && !isBot,
+          with_mutual_friends_count: false,
           guild_id: guildId,
         },
       });
@@ -47,7 +52,7 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
 
   return {
     /** Loads someone's profile into the store, if it isn't there or something changed. It never rejects. */
-    loadProfile: (userId: string, guildId: string | null = null) => {
+    loadProfile: (userId: string, guildId: string | null = null, type?: 'popout') => {
       const key = `${userId}:${guildId}`;
       const current = loading.get(key);
 
@@ -59,7 +64,7 @@ export const createUserActions = ({ rest, dispatcher, stores }: ActionContext) =
         return Promise.resolve();
       }
 
-      const request = fetchProfile(userId, guildId).finally(() => loading.delete(key));
+      const request = fetchProfile(userId, guildId, type).finally(() => loading.delete(key));
 
       loading.set(key, request);
 

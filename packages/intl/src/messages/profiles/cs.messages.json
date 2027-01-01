@@ -143,6 +143,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Přátelé od",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Tohoto uživatele ignoruješ",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Bude nadále ignorován/a",
+  "USER_PROFILE_LOADING": "Načítání profilu",
   "USER_PROFILE_MEMBER_SINCE": "Členem od",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profil uživatele {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Uživatele **{username}** jsi zablokoval/a, tak se jen ujišťujeme.",

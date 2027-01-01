@@ -6,9 +6,10 @@ import {
   StackedAvatarsWithList,
   Text,
   getDefaultAvatarURL,
+  UserPopoutLoading,
   type StackedAvatarsHandle,
 } from 'discord-mana';
-import { ProfilePopout } from '@/features/user-profile';
+import { preloadProfile, ProfilePopout } from '@/features/user-profile';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './SelectedMembers.module.css';
 
@@ -60,6 +61,15 @@ export const SelectedMembers = ({ guildId, users }: SelectedMembersProps) => {
         maxUsers={MAX_AVATARS}
         size="SIZE_20"
         aria-label={intl.string(t.MEMBER_SAFETY_BULK_ROLE_SELECTED_LIST_LABEL)}
+        getUserPopoutProps={({ id }) => ({
+          preload: () =>
+            preloadProfile(
+              users.find((user) => user.id === id)!,
+              guildId,
+            ),
+
+          loadingComponent: <UserPopoutLoading />,
+        })}
         renderUserPopout={({ id }, closePopout) => (
           <ProfilePopout
             user={users.find((user) => user.id === id)!}

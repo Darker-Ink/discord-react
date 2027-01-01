@@ -146,6 +146,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Φίλοι από",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Αγνόησες τον χρήστη",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Θα συνεχίσουν να είναι αγνοημένοι",
+  "USER_PROFILE_LOADING": "Φόρτωση προφίλ",
   "USER_PROFILE_MEMBER_SINCE": "Μέλος από",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Το προφίλ του χρήστη {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Απέκλεισες τον χρήστη **{username}**, απλά το λέμε για επιβεβαίωση.",

@@ -144,6 +144,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Draugai nuo",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Ignoruoji",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Šie žmonės toliau bus ignoruojami",
+  "USER_PROFILE_LOADING": "Įkeliamas profilis",
   "USER_PROFILE_MEMBER_SINCE": "Narys (-ė) nuo",
   "USER_PROFILE_MODAL_ARIA_LABEL": "{name} profilis",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Užblokavai **{username}**, kad neliktų abejonių.",

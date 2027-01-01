@@ -145,6 +145,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Amici dal",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Hai ignorato l'utente",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Ignora resterà attivo",
+  "USER_PROFILE_LOADING": "Caricamento del profilo",
   "USER_PROFILE_MEMBER_SINCE": "Membro da",
   "USER_PROFILE_MODAL_ARIA_LABEL": "profilo di {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Hai bloccato **{username}** (è solo un promemoria).",

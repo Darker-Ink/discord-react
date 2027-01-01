@@ -1,10 +1,10 @@
 import { getStageState, type Channel, type VoiceParticipant } from '@discord/core';
 import clsx from 'clsx';
-import { BoostGemIcon, Clickable, DenyIcon, EyeSlashIcon, HandRequestSpeakIcon, Popout, Text } from 'discord-mana';
+import { BoostGemIcon, Clickable, DenyIcon, EyeSlashIcon, HandRequestSpeakIcon, Text } from 'discord-mana';
 import { useRef } from 'react';
 import { useIsUnwanted } from '@/shared/hooks/useIsUnwanted';
 import { UserMenu } from '@/features/user-menu';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { getAvatarURL } from '@/shared/lib/avatars';
 import styles from './AudienceTile.module.css';
@@ -31,11 +31,7 @@ export const AudienceTile = ({ person, channel }: AudienceTileProps) => {
   return (
     user && (
       <>
-        <Popout
-          targetElementRef={ref}
-          position="right"
-          renderPopout={({ closePopout }) => <ProfilePopout {...place} user={user} closePopout={closePopout} />}
-        >
+        <ProfilePopoutContainer {...place} user={user} targetElementRef={ref} position="right">
           {(popoutProps) => (
             <Clickable {...popoutProps} innerRef={ref} className={styles.tile} onContextMenu={openContextMenu}>
               <div className={styles.face}>
@@ -81,7 +77,7 @@ export const AudienceTile = ({ person, channel }: AudienceTileProps) => {
               </div>
             </Clickable>
           )}
-        </Popout>
+        </ProfilePopoutContainer>
 
         {contextMenu}
       </>

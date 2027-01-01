@@ -5,7 +5,7 @@ import { useLocation } from 'wouter';
 import { openEditGroup } from '@/features/dms';
 import { goToInvite, joinFromMessage, openInviteLink } from '@/features/invites';
 import { getInviteKey } from '@/features/invites/lib/inviteText';
-import { ProfilePopout } from '@/features/user-profile';
+import { PROFILE_POPOUT } from '@/features/user-profile';
 import { openThread } from '@/features/threads/lib/openThread';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -70,7 +70,7 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
         }
       },
 
-      renderUserPopout: (target) => <ProfilePopout {...target} />,
+      ...PROFILE_POPOUT,
 
       onMarkdownInteraction: (interaction) => {
         if (interaction.type === 'channel') {

@@ -146,6 +146,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Друзья с",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Пользователь в игноре",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Вы по-прежнему будете его игнорировать",
+  "USER_PROFILE_LOADING": "Загрузка профиля",
   "USER_PROFILE_MEMBER_SINCE": "В числе участников с",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Профиль пользователя {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Просто на всякий случай: вы заблокировали пользователя **{username}**.",

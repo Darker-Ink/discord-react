@@ -1,7 +1,7 @@
 import type { User } from '@discord/core';
-import { createResolver, getMessageAuthor, NameWithRole, UserPopoutContainer } from 'discord-mana';
+import { createResolver, getMessageAuthor, NameWithRole } from 'discord-mana';
 import { useRef } from 'react';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { useResolvers } from '@/shared/hooks/useResolvers';
 import styles from './ThreadOwner.module.css';
 
@@ -16,19 +16,12 @@ export const ThreadOwner = ({ user, guildId = undefined }: ThreadOwnerProps) => 
   const { nick, colorString } = getMessageAuthor(user, createResolver(useResolvers(guildId), null));
 
   return (
-    <UserPopoutContainer
-      user={user}
-      targetElementRef={buttonRef}
-      position="right"
-      renderPopout={({ closePopout }) => (
-        <ProfilePopout user={user} guildId={guildId ?? null} channelId={null} closePopout={closePopout} />
-      )}
-    >
+    <ProfilePopoutContainer user={user} guildId={guildId ?? null} targetElementRef={buttonRef} position="right">
       {(props) => (
         <button {...props} ref={buttonRef} type="button" className={styles.owner}>
           <NameWithRole name={nick} colorString={colorString} />
         </button>
       )}
-    </UserPopoutContainer>
+    </ProfilePopoutContainer>
   );
 };

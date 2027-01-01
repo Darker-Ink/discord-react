@@ -146,6 +146,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Znajomi od",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Zignorowano użytkownika",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Użytkownik nadal będzie ignorowany",
+  "USER_PROFILE_LOADING": "Wczytywanie profilu",
   "USER_PROFILE_MEMBER_SINCE": "Członek od",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profil użytkownika {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Na wszelki wypadek informujemy, że zablokowałeś(-aś) użytkownika **{username}**.",

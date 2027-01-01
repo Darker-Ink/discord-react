@@ -144,6 +144,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Vrienden sinds",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Je negeert deze gebruiker",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Je negeert de gebruiker(s) nog steeds",
+  "USER_PROFILE_LOADING": "Profiel laden",
   "USER_PROFILE_MEMBER_SINCE": "Lid sinds",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profiel van {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Je blokkeert **{username}**, dus ik check even of het klopt.",

@@ -4,7 +4,7 @@ import { Avatar } from '../Avatar';
 import { Clickable } from '../Clickable';
 import { Dialog } from '../Dialog';
 import { useManaContext } from '../ManaContext';
-import { Popout } from '../Popout';
+import { Popout, type PopoutProps } from '../Popout';
 import { ScrollerThin } from '../Scroller';
 import { Text } from '../Text';
 import {
@@ -28,9 +28,10 @@ interface UserListItemProps {
   user: StackedAvatarsUser;
   guildId?: string | null;
   renderUserPopout?: (user: StackedAvatarsUser, close: () => void) => ReactNode;
+  getUserPopoutProps?: (user: StackedAvatarsUser) => Pick<PopoutProps, 'preload' | 'loadingComponent'>;
 }
 
-const UserListItem = ({ user, guildId, renderUserPopout }: UserListItemProps) => {
+const UserListItem = ({ user, guildId, renderUserPopout, getUserPopoutProps }: UserListItemProps) => {
   const rowRef = useRef<HTMLDivElement>(null);
 
   const content = (
@@ -54,6 +55,7 @@ const UserListItem = ({ user, guildId, renderUserPopout }: UserListItemProps) =>
 
   return (
     <Popout
+      {...getUserPopoutProps?.(user)}
       targetElementRef={rowRef}
       position="left"
       renderPopout={({ closePopout }) => renderUserPopout(user, closePopout)}
@@ -74,6 +76,9 @@ export interface StackedAvatarsWithListProps extends Omit<StackedAvatarsProps, '
 
   /** Opens when someone in the list is clicked. */
   renderUserPopout?: UserListItemProps['renderUserPopout'];
+
+  /** For popouts that have to load something first. */
+  getUserPopoutProps?: UserListItemProps['getUserPopoutProps'];
 }
 
 /** `StackedAvatars` whose "+N" shows everyone. */
@@ -88,6 +93,7 @@ export const StackedAvatarsWithList = ({
   overflowCountClassName,
   overflowCountColor = 'currentColor',
   renderUserPopout,
+  getUserPopoutProps,
   ...labels
 }: StackedAvatarsWithListProps) => {
   const { i18n } = useManaContext();
@@ -149,7 +155,13 @@ export const StackedAvatarsWithList = ({
             <Dialog className={styles.popoutWrapper} {...labels}>
               <ScrollerThin className={styles.scroller}>
                 {users.map((user) => (
-                  <UserListItem key={user.id} user={user} guildId={guildId} renderUserPopout={renderUserPopout} />
+                  <UserListItem
+                    key={user.id}
+                    user={user}
+                    guildId={guildId}
+                    renderUserPopout={renderUserPopout}
+                    getUserPopoutProps={getUserPopoutProps}
+                  />
                 ))}
               </ScrollerThin>
             </Dialog>

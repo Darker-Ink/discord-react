@@ -1,7 +1,7 @@
 import { ChannelType, isThread, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MessageActionsContext, type MessageActions } from 'discord-mana';
-import { ProfilePopout } from '@/features/user-profile';
+import { PROFILE_POPOUT } from '@/features/user-profile';
 import { ResolversProvider } from '@/shared/components/ResolversProvider';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
@@ -13,7 +13,7 @@ import { ThreadMembers } from './ThreadMembers';
 
 const ACTIONS: MessageActions = {
   openLink: (url) => window.open(url, '_blank', 'noopener,noreferrer'),
-  renderUserPopout: (target) => <ProfilePopout {...target} />,
+  ...PROFILE_POPOUT,
 };
 
 const Members = ({ channel }: { channel: Channel }) => {

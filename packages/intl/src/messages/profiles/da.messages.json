@@ -143,6 +143,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Venner siden",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Du ignorerede dem",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "De vil stadig blive ignoreret",
+  "USER_PROFILE_LOADING": "Indlæser profil",
   "USER_PROFILE_MEMBER_SINCE": "Medlem siden",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profil tilhørende {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Du blokerede **{username}**, så ville bare være sikker.",

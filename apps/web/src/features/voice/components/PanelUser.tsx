@@ -1,10 +1,10 @@
 import type { Channel, User, VoiceState } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Clickable, Popout, Tooltip, useProfileAssets } from 'discord-mana';
+import { Clickable, Tooltip, useProfileAssets } from 'discord-mana';
 import { useRef } from 'react';
 import { UserMenu } from '@/features/user-menu';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { getSoundStatus } from '@/features/voice/lib/soundStatus';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useMember, useUser } from '@/shared/hooks/useEntities';
@@ -34,12 +34,12 @@ const KnownPanelUser = ({ channel, state, user }: PanelUserProps & { user: User 
 
   return (
     <>
-      <Popout
+      <ProfilePopoutContainer
+        user={user}
+        guildId={guildId}
+        channelId={channel.id}
         targetElementRef={buttonRef}
         position="top"
-        renderPopout={({ closePopout }) => (
-          <ProfilePopout user={user} guildId={guildId} channelId={channel.id} closePopout={closePopout} />
-        )}
       >
         {(popoutProps) => (
           <Tooltip
@@ -68,7 +68,7 @@ const KnownPanelUser = ({ channel, state, user }: PanelUserProps & { user: User 
             </Clickable>
           </Tooltip>
         )}
-      </Popout>
+      </ProfilePopoutContainer>
 
       {contextMenu}
     </>

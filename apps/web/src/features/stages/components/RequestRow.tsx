@@ -8,7 +8,6 @@ import {
   IconButton,
   MicrophoneArrowRightIcon,
   NameWithRole,
-  Popout,
   Text,
   Tooltip,
   XSmallIcon,
@@ -17,7 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import { describeMember } from '@/features/stages/lib/describeMember';
 import { run } from '@/features/stages/lib/stageActions';
 import { UserMenu } from '@/features/user-menu';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useGuild } from '@/shared/hooks/useEntities';
@@ -89,12 +88,7 @@ const KnownRow = ({ person, channel, user }: RequestRowProps & { user: User }) =
 
   return (
     <div className={styles.row}>
-      <Popout
-        targetElementRef={ref}
-        position="left"
-        spacing={16}
-        renderPopout={({ closePopout }) => <ProfilePopout {...place} user={user} closePopout={closePopout} />}
-      >
+      <ProfilePopoutContainer {...place} user={user} targetElementRef={ref} position="left" spacing={16}>
         {(popoutProps) => (
           <Clickable {...popoutProps} innerRef={ref} className={styles.person} onContextMenu={openContextMenu}>
             <UserAvatar
@@ -115,7 +109,7 @@ const KnownRow = ({ person, channel, user }: RequestRowProps & { user: User }) =
             </div>
           </Clickable>
         )}
-      </Popout>
+      </ProfilePopoutContainer>
 
       <Answers person={person} channel={channel} />
       {contextMenu}

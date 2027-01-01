@@ -6,6 +6,7 @@ const plural = (count: number, one: string, other: string) => `${count} ${count 
 // translations through UserProfileI18nContext.
 export const DEFAULT_USER_PROFILE_I18N = {
   PROFILE_LABEL: (name: string) => `${name}'s profile`,
+  PROFILE_LOADING: 'Loading profile',
   VIEW_FULL_PROFILE: 'View Full Profile',
   VIEW_PROFILE_PICTURE: 'View Profile Picture',
   TAB_NEW_CONTENT: (tab: string) => `${tab}, new content`,

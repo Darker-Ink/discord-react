@@ -144,6 +144,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "से फ़्रेंड्स",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "आपने उन्हें इग्नोर किया है",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "वो अभी भी इग्नोर रहेंगे",
+  "USER_PROFILE_LOADING": "प्रोफ़ाइल लोड की जा रही है",
   "USER_PROFILE_MEMBER_SINCE": "से मेम्बर हैं",
   "USER_PROFILE_MODAL_ARIA_LABEL": "{name}की प्रोफ़ाइल",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "आपने **{username}** को ब्लॉक कर दिया है, इसलिए हम बस पक्का कर रहे हैं.",

@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { Popout, type PopoutProps, type PopoutRenderProps } from '@discord-mana/components';
+import { useMessageActions } from '../MessageComponents/MessageActions';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import type { APIProfileUser } from './types';
 import { UserPopout } from './UserPopout';
+import { UserPopoutLoading } from './UserPopoutLoading';
 import { omitUserProfileDataProps, pickUserProfileDataProps, type UserProfileDataProps } from './useUserProfileData';
 
 const NOOP = () => {};
@@ -47,6 +49,7 @@ export const UserPopoutContainer = ({
   ...rest
 }: UserPopoutContainerProps) => {
   const resolvers = useMessageResolvers();
+  const { preloadUserPopout } = useMessageActions();
   const dataProps = pickUserProfileDataProps(rest);
   const props = omitUserProfileDataProps(rest);
   if (renderPopout == null && resolvers.getUserProfile == null && dataProps.profile === undefined)
@@ -54,6 +57,8 @@ export const UserPopoutContainer = ({
   return (
     <Popout
       ignoreModalClicks
+      preload={preloadUserPopout && (() => preloadUserPopout({ user, guildId, channelId }))}
+      loadingComponent={<UserPopoutLoading />}
       {...props}
       renderPopout={
         renderPopout ??

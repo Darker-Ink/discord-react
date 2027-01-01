@@ -1,10 +1,10 @@
 import type { Channel, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Popout, StageModeratorIcon, Tooltip } from 'discord-mana';
+import { StageModeratorIcon, Tooltip } from 'discord-mana';
 import { useRef } from 'react';
 import { ParticipantTile, type ClickTile, type OpenTileMenu, type TileParticipant } from '@/features/call';
 import { useIsModerator } from '@/features/stages/hooks/useIsModerator';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { useUser } from '@/shared/hooks/useEntities';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import styles from './SpeakerTile.module.css';
@@ -40,8 +40,8 @@ export const SpeakerTile = ({ tile, channel, width, onClick, onMenu }: SpeakerTi
   const isReduced = useReducedMotion();
   const hasVideo = tile.kind === 'stream' || tile.hasVideo;
 
-  const renderTile = (handleClick: ClickTile) => (
-    <div ref={ref} className={styles.space} style={{ width }}>
+  const renderTile = (handleClick: ClickTile, onMouseDown?: () => void) => (
+    <div ref={ref} className={styles.space} style={{ width }} onMouseDown={onMouseDown}>
       <div className={styles.sizer}>
         <ParticipantTile
           className={styles.tile}
@@ -62,19 +62,14 @@ export const SpeakerTile = ({ tile, channel, width, onClick, onMenu }: SpeakerTi
   return hasVideo ? (
     renderTile(onClick)
   ) : (
-    <Popout
+    <ProfilePopoutContainer
+      user={user as User}
+      guildId={channel.guild_id ?? null}
+      channelId={channel.id}
       targetElementRef={ref}
       position="right"
-      renderPopout={({ closePopout }) => (
-        <ProfilePopout
-          user={user as User}
-          guildId={channel.guild_id ?? null}
-          channelId={channel.id}
-          closePopout={closePopout}
-        />
-      )}
     >
-      {(popoutProps) => renderTile((_tile, event) => popoutProps.onClick(event))}
-    </Popout>
+      {(popoutProps) => renderTile((_tile, event) => popoutProps.onClick(event), popoutProps.onMouseDown)}
+    </ProfilePopoutContainer>
   );
 };

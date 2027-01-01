@@ -9,7 +9,7 @@ import { useVoiceUser } from '@/features/channel-list/hooks/useVoiceUser';
 import { endDrag, startDrag } from '@/features/channel-list/lib/draggedUser';
 import { getVoiceIcons, getVoiceUserLabel } from '@/features/channel-list/lib/voiceUserIcons';
 import { UserMenu } from '@/features/user-menu';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { watchStream } from '@/features/voice';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useMember, useUser } from '@/shared/hooks/useEntities';
@@ -47,13 +47,13 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
 
   return (
     <>
-      <Popout
+      <ProfilePopoutContainer
+        user={user}
+        guildId={guildId}
+        channelId={channel.id}
         targetElementRef={buttonRef}
         position="right"
         spacing={17}
-        renderPopout={({ closePopout }) => (
-          <ProfilePopout user={user} guildId={guildId} channelId={channel.id} closePopout={closePopout} />
-        )}
       >
         {(popoutProps) => (
           <Tooltip text={local.isOnOtherDevice ? intl.string(t.CONNECTED_ON_ANOTHER_CLIENT) : null}>
@@ -65,7 +65,10 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
               focusProps={{ offset: { right: 4 } }}
               onMouseEnter={() => preview.handleHoverChange(true)}
               onMouseLeave={() => preview.handleHoverChange(false)}
-              onMouseDown={preview.hide}
+              onMouseDown={() => {
+                popoutProps.onMouseDown();
+                preview.hide();
+              }}
               draggable={canDrag}
               onDragStart={(event) => {
                 event.dataTransfer.effectAllowed = 'move';
@@ -107,7 +110,7 @@ const KnownVoiceUser = ({ channel, guildId, state, user }: VoiceUserProps & { us
             </Clickable>
           </Tooltip>
         )}
-      </Popout>
+      </ProfilePopoutContainer>
 
       {state.self_stream && preview.isShown && (
         <Popout

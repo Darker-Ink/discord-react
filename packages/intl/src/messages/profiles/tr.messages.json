@@ -144,6 +144,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Şu tarihten Beri Arkadaş",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Onu yok saydın",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Onlar yok sayılmaya devam edecek",
+  "USER_PROFILE_LOADING": "Profil yükleniyor",
   "USER_PROFILE_MEMBER_SINCE": "Şu Tarihten Beri Üye:",
   "USER_PROFILE_MODAL_ARIA_LABEL": "{name} profili",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "**{username}** Adlı kullanıcıyı engellediğini haber vermek istedim.",

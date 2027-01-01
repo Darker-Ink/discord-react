@@ -145,6 +145,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Prieteni de pe",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Ai ignorat utilizatorul",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Utilizatorul va rămâne în continuare ignorat",
+  "USER_PROFILE_LOADING": "Se încarcă profilul",
   "USER_PROFILE_MEMBER_SINCE": "Membru începând cu",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profilul lui {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Ai blocat pe **{username}**, deci ne-asigurăm că asta vrei.",

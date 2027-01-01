@@ -145,6 +145,7 @@
   "USER_PROFILE_FRIENDS_SINCE": "Kavereita alkaen",
   "USER_PROFILE_IGNORED_NOTICE_WITHOUT_USERNAME": "Ohitit käyttäjän",
   "USER_PROFILE_IGNORED_SPEED_BUMP_ACTION_SHEET_STILL_IGNORED": "Hän pysyy edelleen ohitettuna",
+  "USER_PROFILE_LOADING": "Ladataan profiilia",
   "USER_PROFILE_MEMBER_SINCE": "Jäsen alkaen",
   "USER_PROFILE_MODAL_ARIA_LABEL": "Profiili: {name}",
   "USER_PROFILE_MODAL_BLOCKED_PANEL_BODY_CONFIRMATION": "Haluamme vain varmistaa tämän, koska **{username}** on estämäsi käyttäjä.",

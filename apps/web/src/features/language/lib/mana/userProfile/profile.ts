@@ -5,6 +5,7 @@ import { intl, t } from '@discord/i18n';
 export const createProfileText = () =>
   ({
     PROFILE_LABEL: (name) => intl.formatToPlainString(t.USER_PROFILE_MODAL_ARIA_LABEL, { name }),
+    PROFILE_LOADING: intl.string(t.USER_PROFILE_LOADING),
     VIEW_FULL_PROFILE: intl.string(t.VIEW_FULL_PROFILE),
     VIEW_PROFILE_PICTURE: intl.string(t.VIEW_PROFILE_PICTURE),
     UNABLE_TO_LOAD_PROFILE: intl.string(t.USER_PROFILE_UNABLE_TO_LOAD_ERROR),

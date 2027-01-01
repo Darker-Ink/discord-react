@@ -1,9 +1,9 @@
 import type { EventUser } from '@discord/core';
 import clsx from 'clsx';
 import { useRef } from 'react';
-import { Avatar, Clickable, getDefaultAvatarURL, Text, UserPopoutContainer } from 'discord-mana';
+import { Avatar, Clickable, getDefaultAvatarURL, Text } from 'discord-mana';
 import { UserMenu } from '@/features/user-menu';
-import { ProfilePopout } from '@/features/user-profile';
+import { ProfilePopoutContainer } from '@/features/user-profile';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useUser } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
@@ -27,15 +27,7 @@ const LoadedRow = ({ user: givenUser, guildId }: { user: Person; guildId: string
 
   return (
     <>
-      <UserPopoutContainer
-        user={user}
-        targetElementRef={rowRef}
-        position="left"
-        spacing={16}
-        renderPopout={({ closePopout }) => (
-          <ProfilePopout user={user} guildId={guildId} channelId={null} closePopout={closePopout} />
-        )}
-      >
+      <ProfilePopoutContainer user={user} guildId={guildId} targetElementRef={rowRef} position="left" spacing={16}>
         {(props, { isShown }) => (
           <Clickable
             {...props}
@@ -56,7 +48,7 @@ const LoadedRow = ({ user: givenUser, guildId }: { user: Person; guildId: string
             </Text>
           </Clickable>
         )}
-      </UserPopoutContainer>
+      </ProfilePopoutContainer>
 
       {contextMenu}
     </>
