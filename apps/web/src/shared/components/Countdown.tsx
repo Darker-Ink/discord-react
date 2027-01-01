@@ -1,18 +1,22 @@
 import { Fragment } from 'react';
-import { formatCountdown } from '@/shared/lib/formatDuration';
+import { getCountdownParts } from '@/shared/lib/formatDuration';
 import { useNow } from '@/shared/hooks/useNow';
 
 /** The time left until `end`, like `00h 01m 05s`. */
 export const Countdown = ({ end }: { end: number }) => {
   const now = useNow(end);
-  const parts = formatCountdown(Math.max(0, Math.ceil((end - now) / 1000))).split(' ');
+  const parts = getCountdownParts(Math.max(0, Math.ceil((end - now) / 1000)));
 
   return (
     <span>
-      {parts.map((part, index) => (
-        <Fragment key={parts.length - index}>
+      {parts.map(({ value, unit }) => (
+        <Fragment key={unit}>
           {' '}
-          <span>{part}</span>
+
+          <span>
+            {value}
+            {unit}
+          </span>
         </Fragment>
       ))}
     </span>

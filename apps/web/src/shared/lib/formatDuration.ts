@@ -16,8 +16,8 @@ export const formatClock = (total: number) => {
   return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${minutes}:${pad(seconds)}`;
 };
 
-/** 65 → `00h 01m 05s`. Days are only there when it takes that long. */
-export const formatCountdown = (total: number) => {
+/** 65 → `00`, `01` and `05` with their units. Days are only there when it takes that long. */
+export const getCountdownParts = (total: number) => {
   const { hours, minutes, seconds } = splitDuration(total % SecondsIn.Day);
   const days = Math.floor(total / SecondsIn.Day);
 
@@ -31,5 +31,5 @@ export const formatCountdown = (total: number) => {
     parts.unshift({ value: days, unit: t.COUNTDOWN_UNITS_DAYS });
   }
 
-  return parts.map(({ value, unit }) => `${pad(value)}${intl.string(unit)}`).join(' ');
+  return parts.map(({ value, unit }) => ({ value: pad(value), unit: intl.string(unit) }));
 };

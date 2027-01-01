@@ -25,6 +25,7 @@ export const NewGroupFields = ({ people, details, onChange }: NewGroupFieldsProp
     </Text>
 
     <TextInput
+      name="create-gdm-channel-name"
       aria-label={intl.string(t.GDM_NAME_INPUT_LABEL)}
       placeholder={getDefaultGroupName(people)}
       maxLength={MaxLength.ChannelName}
