@@ -65,11 +65,11 @@ export const Emoji = memo(
   }: EmojiProps) => {
     const resolvers = useMessageResolvers();
     const resolver = createResolver(resolvers, null);
-    const { gifAutoPlay, isWindowFocused } = useMediaContext();
+    const { animateEmoji, isWindowFocused } = useMediaContext();
     const windowFocused = useWindowFocused();
     const focused = isWindowFocused ?? windowFocused;
     const [hovered, setHovered] = useState(false);
-    const canAnimate = autoplay ?? gifAutoPlay;
+    const canAnimate = autoplay ?? animateEmoji;
     const url = useMemo(() => {
       if (src != null) return src;
       if (emojiId != null) {

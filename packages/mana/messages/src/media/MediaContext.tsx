@@ -78,6 +78,8 @@ export interface MediaContextValue {
   inlineAttachmentMedia: boolean;
   /** "Show images and videos posted as links in chat". */
   inlineEmbedMedia: boolean;
+  /** "Play animated emoji". Otherwise they only play under the pointer. */
+  animateEmoji: boolean;
   /** Whether the window has focus; animated media only plays while it does. Tracks the real window when unset. */
   isWindowFocused?: boolean;
   /**
@@ -95,6 +97,7 @@ export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
   gifAutoPlay: true,
   inlineAttachmentMedia: true,
   inlineEmbedMedia: true,
+  animateEmoji: true,
   isWindowFocused: undefined,
   openMediaViewer: undefined,
   renderTextFile: undefined,
@@ -119,6 +122,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
     gifAutoPlay,
     inlineAttachmentMedia,
     inlineEmbedMedia,
+    animateEmoji,
     isWindowFocused,
     openMediaViewer,
     renderTextFile,
@@ -131,6 +135,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       gifAutoPlay: gifAutoPlay ?? parent.gifAutoPlay,
       inlineAttachmentMedia: inlineAttachmentMedia ?? parent.inlineAttachmentMedia,
       inlineEmbedMedia: inlineEmbedMedia ?? parent.inlineEmbedMedia,
+      animateEmoji: animateEmoji ?? parent.animateEmoji,
       isWindowFocused: isWindowFocused ?? parent.isWindowFocused,
       openMediaViewer: overridesViewer ? openMediaViewer : parent.openMediaViewer,
       renderTextFile: renderTextFile ?? parent.renderTextFile,
@@ -142,6 +147,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       gifAutoPlay,
       inlineAttachmentMedia,
       inlineEmbedMedia,
+      animateEmoji,
       isWindowFocused,
       openMediaViewer,
       overridesViewer,

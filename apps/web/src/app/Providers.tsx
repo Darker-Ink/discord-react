@@ -11,6 +11,7 @@ import { getEmojiImage } from '@/shared/lib/emojiImages';
 import { getEmojiSprite } from '@/shared/lib/emojiSheets';
 import { LOGIN_PATH, REGISTER_PATH } from '@/shared/lib/routes';
 import { useAccessibilityProps } from './useAccessibilityProps';
+import { useMediaSettings } from './useMediaSettings';
 import { PLATFORM } from './window/platform';
 
 /** People come here to fill in a form. */
@@ -27,6 +28,7 @@ export const Providers = ({ children }: ProvidersProps) => {
   const clientTheme = useClientTheme();
   const density = useDensity();
   const accessibilityProps = useAccessibilityProps();
+  const mediaSettings = useMediaSettings();
   const intlRevision = useIntlRevision();
   const manaLanguage = useManaLanguage();
 
@@ -36,7 +38,7 @@ export const Providers = ({ children }: ProvidersProps) => {
   return (
     // Outside of AppRoot, which renders the modals.
     <ManaLanguage>
-      <MediaContextProvider renderTextFile={renderTextFile}>
+      <MediaContextProvider renderTextFile={renderTextFile} {...mediaSettings}>
         <EmojiProvider getImage={getEmojiImage} getSprite={getEmojiSprite}>
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
             <AppRoot
