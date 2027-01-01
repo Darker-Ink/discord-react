@@ -1,5 +1,6 @@
 import { RelationshipType, type User } from '@discord/core';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { sampleDestinations } from '@/features/message-modals/sampleMessages';
 import { sampleReportMenu, startSampleAt } from './lib/report/sampleReportMenu';
 import { acceptStranger } from './lib/relationships';
 import type { CustomStatus } from './lib/customStatus';
@@ -70,6 +71,8 @@ export const samples: ModalSamples = {
     'Profile you blocked': () => openSampleProfile({ relationshipType: 2, friendsSince: null }),
     'Profile you ignore': () => openSampleProfile({ isIgnored: true }),
     'Profile without a bio': () => openSampleProfile({ profile: { user: nelly }, mutualFriends: [], mutualGuilds: [] }),
+
+    'Share profile': () => userModals.shareProfile.open({ user: nelly, destinations: sampleDestinations }),
 
     'Set status': () => userModals.customStatus.open({ user: me, onSave: log }),
     'Edit status': () => openSampleStatus({ text: 'Making soup', emoji: soup, expiresAt: null }),

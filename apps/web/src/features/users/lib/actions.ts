@@ -13,7 +13,6 @@ const showFailure = () => {
   showToast({ text: intl.string(t.SELF_REMEDIATION_ERROR_GENERIC_TOAST), variant: 'critical' });
 };
 
-/** The user's own is `@me`, which doesn't need the permission to change others. */
 export const changeNickname = (guildId: string, userId: string, nick: string) => {
   return client.moderation.updateMember(guildId, userId, { nick });
 };

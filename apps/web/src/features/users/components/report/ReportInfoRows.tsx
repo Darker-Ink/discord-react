@@ -24,7 +24,7 @@ export const ReportInfoRows = ({ element: { data } }: { element: InfoRowsElement
             <li key={title} className={styles.row}>
               {Icon && <Icon size="sm" color="currentColor" className={styles.icon} />}
 
-              <div>
+              <div className={styles.text}>
                 <Text variant="body-sm/medium" color="text-strong">
                   {title}
                 </Text>
@@ -38,7 +38,7 @@ export const ReportInfoRows = ({ element: { data } }: { element: InfoRowsElement
         })}
       </ul>
 
-      <Text variant="body-xs/normal" color="text-muted">
+      <Text className={styles.footer} variant="body-xs/normal" color="text-muted">
         <ReportMarkdown text={data.footer} />
       </Text>
     </Stack>

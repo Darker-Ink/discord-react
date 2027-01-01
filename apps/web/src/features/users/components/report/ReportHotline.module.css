@@ -1,13 +1,17 @@
+.body {
+  margin-block-end: var(--space-16);
+}
+
 .number {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--space-8);
-  border: 1px solid var(--border-normal);
+  border: 1px solid var(--background-base-lowest);
   border-radius: var(--radius-xs);
   user-select: text;
 }
 
 .copied {
-  border-color: var(--text-feedback-positive);
+  border-color: var(--status-positive-background);
 }

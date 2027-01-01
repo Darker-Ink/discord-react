@@ -1,10 +1,11 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import clsx from 'clsx';
-import { Button, Heading, Stack, Text } from 'discord-mana';
+import { Button, Text } from 'discord-mana';
 import type { HotlineElement } from '@/features/users/lib/report/reportMenu';
 import styles from './ReportHotline.module.css';
 import { ReportMarkdown } from './ReportMarkdown';
+import { ReportSection } from './ReportSection';
 
 /** A number to text for help. */
 export const ReportHotline = ({ element: { data } }: { element: HotlineElement }) => {
@@ -20,12 +21,8 @@ export const ReportHotline = ({ element: { data } }: { element: HotlineElement }
   }
 
   return (
-    <Stack gap={8}>
-      <Heading variant="heading-xs/semibold" color="text-default">
-        {data.title}
-      </Heading>
-
-      <Text variant="body-sm/normal">
+    <ReportSection title={data.title} titleVariant="heading-xs/semibold">
+      <Text className={styles.body} variant="body-sm/normal">
         <ReportMarkdown text={data.body} />
       </Text>
 
@@ -39,6 +36,6 @@ export const ReportHotline = ({ element: { data } }: { element: HotlineElement }
           onClick={() => void copy()}
         />
       </div>
-    </Stack>
+    </ReportSection>
   );
 };

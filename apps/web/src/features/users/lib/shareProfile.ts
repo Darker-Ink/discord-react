@@ -38,7 +38,11 @@ export const sendProfile = async (
     const content = comment ? `${getProfileLink(userId)}\n\n${comment}` : getProfileLink(userId);
 
     for (const channelId of found) {
-      await client.messages.send(channelId, { content });
+      const { error } = await client.messages.send(channelId, { content });
+
+      if (error) {
+        throw error;
+      }
     }
 
     showToast({ text: intl.string(t.MESSAGE_FORWARD_SUCCESS), variant: 'success' });
