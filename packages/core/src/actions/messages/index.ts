@@ -93,3 +93,5 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
     },
   };
 };
+
+export type MessageActions = ReturnType<typeof createMessageActions>;

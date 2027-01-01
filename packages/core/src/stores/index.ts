@@ -37,6 +37,7 @@ export * from './recentMentions';
 export * from './relationships';
 export * from './savedMessages';
 export * from './scheduledEvents';
+export * from './scheduledMessages';
 export * from './search';
 export * from './session';
 export * from './sessions';

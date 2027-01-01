@@ -37,6 +37,7 @@ import { createRelationshipActions } from './relationships';
 import { createReportActions } from './reports';
 import { createRoleActions } from './roles';
 import { createServerListActions } from './serverLists';
+import { createScheduledMessageActions } from './scheduledMessages';
 import { createSearchActions } from './search';
 import { createScheduledEventActions } from './scheduledEvents';
 import { createSettingsActions } from './settings';
@@ -82,6 +83,7 @@ export type { GroupChanges } from './privateChannels';
 export type { FriendRequestOptions, RelationshipOptions } from './relationships';
 export type * from './reports';
 export type * from './roles';
+export type { ScheduledMessageChanges } from './scheduledMessages';
 export { getSearchPageCount, RESULTS_PER_PAGE, type SearchOptions } from './search';
 export type { NewCustomStatus, SettableStatus } from './settings';
 export type { ScheduledEventDetails } from './scheduledEvents';
@@ -103,6 +105,9 @@ export const createActions = (context: ActionContext) => {
   const members = createMemberActions(context);
   const threads = createThreadActions(context, uploader);
   const stages = createStageActions(context);
+  const messages = createMessageActions(context, uploader, queue);
+  const moderation = createModerationActions(context);
+  const privateChannels = createPrivateChannelActions(context);
 
   return {
     account: createAccountActions(context),
@@ -119,6 +124,7 @@ export const createActions = (context: ActionContext) => {
       queue,
       recordUse: settings.recordUse,
       requestMembers: members.request,
+      builtInTools: { messages, moderation, privateChannels, threads },
     }),
 
     community: createCommunityActions(context),
@@ -139,10 +145,10 @@ export const createActions = (context: ActionContext) => {
     joining: createJoiningActions(context),
     members,
     memberSearch: createMemberSearchActions(context),
-    messages: createMessageActions(context, uploader, queue),
-    moderation: createModerationActions(context),
+    messages,
+    moderation,
     onboarding: createOnboardingActions(context),
-    privateChannels: createPrivateChannelActions(context),
+    privateChannels,
     readStates: createReadStateActions(context, threads),
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),
@@ -152,6 +158,7 @@ export const createActions = (context: ActionContext) => {
     search: createSearchActions(context),
     settings,
     scheduledEvents: createScheduledEventActions(context, stages),
+    scheduledMessages: createScheduledMessageActions(context, uploader),
     stages,
     subscriptions: createSubscriptionActions(context),
     threads,

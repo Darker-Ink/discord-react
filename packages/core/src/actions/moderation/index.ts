@@ -11,3 +11,5 @@ export const createModerationActions = (context: ActionContext) => ({
   ...createMemberEditActions(context),
   ...createPruneActions(context),
 });
+
+export type ModerationActions = ReturnType<typeof createModerationActions>;

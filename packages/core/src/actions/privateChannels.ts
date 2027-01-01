@@ -190,3 +190,5 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
     },
   };
 };
+
+export type PrivateChannelActions = ReturnType<typeof createPrivateChannelActions>;

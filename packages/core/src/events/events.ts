@@ -8,6 +8,7 @@ import type { AccountClientEvents } from './client/account';
 import type { PrivateChannelClientEvents } from './client/privateChannels';
 import type { ProfileClientEvents } from './client/profiles';
 import type { RelationshipClientEvents } from './client/relationships';
+import type { ScheduledMessageClientEvents } from './client/scheduledMessages';
 import type { SearchClientEvents } from './client/search';
 import type { ScheduledEventClientEvents } from './client/scheduledEvents';
 import type { SettingsClientEvents } from './client/settings';
@@ -33,6 +34,7 @@ export interface ClientEvents
     AccountClientEvents,
     PrivateChannelClientEvents,
     RelationshipClientEvents,
+    ScheduledMessageClientEvents,
     SearchClientEvents,
     ScheduledEventClientEvents,
     SettingsClientEvents,

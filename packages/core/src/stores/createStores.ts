@@ -47,6 +47,7 @@ import { createActivityInstancesStore } from './activityInstances';
 import { createEventRsvpsStore } from './eventRsvps';
 import { createSavedMessagesStore } from './savedMessages';
 import { createScheduledEventsStore } from './scheduledEvents';
+import { createScheduledMessagesStore } from './scheduledMessages';
 import { createSearchStore } from './search';
 import { createSessionStore } from './session';
 import { createSoundsStore } from './sounds';
@@ -99,6 +100,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     uploads: createUploadsStore(dispatcher),
     drafts: createDraftsStore(dispatcher),
     interactions: createInteractionsStore(dispatcher),
+    scheduledMessages: createScheduledMessagesStore(dispatcher),
     voiceStates: createVoiceStatesStore(dispatcher),
     voiceChannels: createVoiceChannelsStore(dispatcher),
     voiceEffects: createVoiceEffectsStore(dispatcher),

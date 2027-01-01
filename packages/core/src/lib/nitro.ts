@@ -17,6 +17,7 @@ const NITRO_FEATURES = {
   customSounds: FULL_NITRO,
 
   longMessages: FULL_NITRO,
+  scheduledMessages: FULL_NITRO,
   colorThemes: FULL_NITRO,
 };
 
@@ -51,3 +52,6 @@ export const getFileLimit = (user: User | null, guild?: Guild) => {
 
   return MEGABYTE * Math.max(DEFAULT_FILE_LIMIT, userLimit, ...guildLimits);
 };
+
+/** How many messages can wait to be sent later. */
+export const getScheduledMessageLimit = (user: User | null) => (hasNitroFeature(user, 'scheduledMessages') ? 25 : 1);

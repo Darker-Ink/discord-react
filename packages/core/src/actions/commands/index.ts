@@ -4,9 +4,10 @@ import type { InteractionSender } from '@core/actions/interactions';
 import type { SendQueue } from '@core/actions/messages/createSendQueue';
 import type { SettingsActions } from '@core/actions/settings';
 import type { Uploader } from '@core/actions/uploads';
-import { createCommandReader, getChannelSource } from '@core/commands';
+import { createCommandReader, getBuiltInCommands, getChannelSource } from '@core/commands';
 import { Routes } from '@core/constants';
 import { createAutocompleter } from './createAutocompleter';
+import { createBuiltInRunner, type BuiltInTools } from './createBuiltInRunner';
 import { createCommandExecutor } from './createCommandExecutor';
 import { createCommandLoader } from './createCommandLoader';
 
@@ -24,10 +25,14 @@ interface CommandTools {
   queue: SendQueue;
   recordUse: SettingsActions['recordUse'];
   requestMembers: (guildId: string, userIds: string[]) => void;
+  builtInTools: BuiltInTools;
 }
 
 /** The commands of apps. */
-export const createCommandActions = (context: ActionContext, { requestMembers, ...tools }: CommandTools) => {
+export const createCommandActions = (
+  context: ActionContext,
+  { requestMembers, builtInTools, ...tools }: CommandTools,
+) => {
   const { rest, stores, permissions } = context;
   const load = createCommandLoader(context, requestMembers);
 
@@ -46,6 +51,11 @@ export const createCommandActions = (context: ActionContext, { requestMembers, .
     },
 
     ...createCommandReader(stores, permissions),
+
+    /** The names of Discord's own commands that can be used in a channel. What they take is in `BUILT_IN_COMMANDS`. */
+    getBuiltIns: (channelId: string) => getBuiltInCommands(channelId, stores, permissions),
+
+    runBuiltIn: createBuiltInRunner(context, builtInTools),
 
     autocomplete: createAutocompleter(context, tools.sender),
 
