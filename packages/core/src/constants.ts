@@ -28,6 +28,7 @@ export {
   PreloadedUserSettings_DmSpamFilterV2 as DmSpamFilter,
   PreloadedUserSettings_ExplicitContentRedaction as ContentRedaction,
   PreloadedUserSettings_GuildActivityStatusRestrictionDefaultV2 as ActivityRestriction,
+  PreloadedUserSettings_InboxTab as InboxTab,
   PreloadedUserSettings_ProfileVisibility as ProfileVisibility,
   PreloadedUserSettings_ReactionNotificationType as ReactionNotifications,
   PreloadedUserSettings_SlayerSDKReceiveInGameDMs as InGameDms,
@@ -1445,10 +1446,14 @@ export const MinLength = {
   NewMemberTask: 7,
 } as const;
 
+/** In front of a message, it makes no sound. */
+export const SILENT_PREFIX = '@silent';
+
 /** The most that Discord takes of something. */
 export const MaxCount = {
   Pins: 250,
   Reminders: 50,
+  Bookmarks: 500,
 
   /** Where one message can be forwarded to at a time. */
   ForwardDestinations: 5,

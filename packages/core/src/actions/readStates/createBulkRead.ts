@@ -10,7 +10,7 @@ const MAX_READ_STATES = 100;
 const REQUEST_INTERVAL = SECOND;
 
 /** What's read for the whole server when the server is marked as read. */
-const GUILD_FEATURES = [ReadStateType.GuildEvent, ReadStateType.GuildOnboardingQuestion];
+const GUILD_FEATURES: number[] = [ReadStateType.GuildEvent, ReadStateType.GuildOnboardingQuestion];
 
 interface BulkEntry {
   /** The id of the server for its features. */
@@ -55,10 +55,10 @@ export const createBulkRead = ({ rest, dispatcher, stores, unreads }: ActionCont
     return entries;
   };
 
-  const readFeatures = (guildIds: string[]): BulkEntry[] => {
+  const readFeatures = (guildIds: string[], types = GUILD_FEATURES): BulkEntry[] => {
     const { features } = stores.featureReadStates.getState();
 
-    return GUILD_FEATURES.flatMap((type) =>
+    return types.flatMap((type) =>
       guildIds.flatMap((guildId) => {
         const { latestId, lastReadId } = features[type]?.[guildId] ?? {};
 
@@ -89,11 +89,12 @@ export const createBulkRead = ({ rest, dispatcher, stores, unreads }: ActionCont
       return send([...readChannels(channels), ...readFeatures(guildIds)]);
     },
 
-    /** Only what's unread in them. */
-    readChannels: (channelIds: string[]) => {
+    /** Only what's unread in them. `eventGuildIds` are for servers whose events are read too. */
+    readChannels: (channelIds: string[], eventGuildIds: string[] = []) => {
       const { channels } = stores.channels.getState();
+      const events = readFeatures(eventGuildIds, [ReadStateType.GuildEvent]);
 
-      return send(readChannels(channelIds.flatMap((id) => channels[id] ?? [])));
+      return send([...readChannels(channelIds.flatMap((id) => channels[id] ?? [])), ...events]);
     },
 
     /** What's in a category or channel: its channels, and the threads that the user joined. */

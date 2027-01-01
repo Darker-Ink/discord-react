@@ -1,2 +1,2 @@
 export * from './sortSavedMessages';
-export * from './unreadChannels';
+export * from './unreadEntries';

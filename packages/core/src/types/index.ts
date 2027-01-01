@@ -31,6 +31,7 @@ export * from './scheduledEvent';
 export * from './savedMessage';
 export * from './serverHub';
 export * from './session';
+export * from './unreadEntry';
 export * from './user';
 export * from './voice';
 export * from './wishlist';

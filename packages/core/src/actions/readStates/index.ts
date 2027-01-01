@@ -39,7 +39,13 @@ export const createReadStateActions = (
       }
     },
 
-    markUnread: createMarkUnread(context, acknowledger, threads),
+    /** What's newer stays unread. */
+    markReadUntil: async (channelId: string, messageId: string) => {
+      acknowledger.read(channelId, { messageId, isExplicit: true, isForced: true });
+    },
+
+    markChannelsRead: readChannels,
+    ...createMarkUnread(context, acknowledger, threads),
 
     /** Takes channels that the user didn't pick out of the channel list again, until something new is in them. */
     clearSuggested: async (guildId: string, channelIds: string[]) => {
@@ -60,18 +66,21 @@ export const createReadStateActions = (
       }
     },
 
-    /** Call it when the user looks at the events of a server. */
-    markEventsRead: async (guildId: string) => {
+    /** Call it when the user looks at the events of a server. An older `eventId` makes the ones after it new again. */
+    markEventsRead: async (guildId: string, eventId?: string) => {
       const type = ReadStateType.GuildEvent;
       const { latestId, lastReadId } = stores.featureReadStates.getState().features[type]?.[guildId] ?? {};
+      const readId = eventId ?? latestId;
 
-      if (latestId && latestId !== lastReadId) {
-        dispatcher.dispatch('GUILD_FEATURE_ACK', { resource_id: guildId, ack_type: type, entity_id: latestId });
+      if (readId && readId !== lastReadId) {
+        dispatcher.dispatch('GUILD_FEATURE_ACK', { resource_id: guildId, ack_type: type, entity_id: readId });
 
         await rest
-          .post(Routes.readStates.guildFeature(guildId, type, latestId), { waitsForRateLimits: true })
+          .post(Routes.readStates.guildFeature(guildId, type, readId), { waitsForRateLimits: true })
           .catch(() => undefined);
       }
     },
   };
 };
+
+export type ReadStateActions = ReturnType<typeof createReadStateActions>;

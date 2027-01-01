@@ -5,6 +5,7 @@ import {
   ExplicitContentFilter,
   FriendSourceFlags,
   HourCycle,
+  InboxTab,
   InGameDms,
   ProfileVisibility,
   ReactionNotifications,
@@ -68,6 +69,11 @@ export const settingDefinitions = {
     'explicitContentFilter',
     ExplicitContentFilter.NonFriends as ExplicitContentFilter,
   ),
+
+  /** The one that the inbox opens with. */
+  inboxTab: plain('inbox', 'currentTab', InboxTab.UNREADS, { delay: SaveDelay.Often }),
+
+  isInboxTutorialRead: plain('inbox', 'viewedTutorial', false),
 
   /** `DEFAULT_UNSET` is what Discord thinks fits the account. */
   dmSpamFilter: plain('textAndImages', 'dmSpamFilterV2', DmSpamFilter.DEFAULT_UNSET),

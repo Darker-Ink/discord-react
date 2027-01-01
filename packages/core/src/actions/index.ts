@@ -129,6 +129,7 @@ export const createActions = (context: ActionContext) => {
   const applications = createApplicationActions(context);
   const games = createGameActions(context);
   const users = createUserActions(context);
+  const readStates = createReadStateActions(context, threads, settings);
   const voiceSession = createVoiceSession(context);
 
   return {
@@ -168,7 +169,7 @@ export const createActions = (context: ActionContext) => {
     insights: createInsightActions(context),
     integrations: createIntegrationActions(context),
     interactions: createInteractionActions(context, sender, uploader),
-    inbox: createInboxActions(context, settings),
+    inbox: createInboxActions(context, { settings, readStates }),
     invites: createInviteActions(context),
     joining: createJoiningActions(context),
     library: createLibraryActions(context),
@@ -180,7 +181,7 @@ export const createActions = (context: ActionContext) => {
     privateChannels,
     profileWidgets: createProfileWidgetActions(context, { applications, games }),
     recentActivity: createRecentActivityActions(context, applications),
-    readStates: createReadStateActions(context, threads, settings),
+    readStates,
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),
     reports: createReportActions(context),

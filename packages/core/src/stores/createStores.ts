@@ -86,6 +86,7 @@ import { createTopExpressionsStore } from './topExpressions';
 import { createTypingStore } from './typing';
 import { createUploadsStore } from './uploads';
 import { createUsersStore } from './users';
+import { createUnreadInboxStore } from './unreadInbox';
 import { createUserSettingsStore } from './userSettings';
 import { createViewedRolesStore } from './viewedRoles';
 import { createVoiceChannelsStore } from './voiceChannels';
@@ -188,6 +189,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     messagePreviews,
     savedMessages,
     recentMentions,
+    unreadInbox: createUnreadInboxStore(dispatcher, independent),
     readStates,
     ownPresence,
     threadMemberLists: createThreadMemberListsStore({ ...independent, ownPresence }),

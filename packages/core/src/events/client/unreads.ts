@@ -1,6 +1,7 @@
 import type { RawChannel } from '@core/gateway/normalize';
 import type { ArchivedThreadList } from '@core/stores/archivedThreads';
 import type { RecentMentionsState } from '@core/stores/recentMentions';
+import type { UnreadInboxState } from '@core/stores/unreadInbox';
 import type { BookmarkPage } from '@core/stores/savedMessages';
 import type { AppNotification, Message, SavedMessage, ThreadMember } from '@core/types';
 
@@ -42,6 +43,9 @@ export interface UnreadClientEvents {
 
   /** With `replaces`, the ones from before are gone. */
   MENTIONS_CHANGE: { change: Partial<Omit<RecentMentionsState, 'messages'>>; messages?: Message[]; replaces?: boolean };
+
+  /** What's new in the inbox. Without entries it isn't open. */
+  UNREAD_INBOX_CHANGE: Partial<UnreadInboxState>;
 
   /** The user looks at the app. Report it, or everything counts as unseen. */
   WINDOW_FOCUS_CHANGE: { isFocused: boolean };

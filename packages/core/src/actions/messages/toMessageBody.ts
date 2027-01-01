@@ -1,10 +1,9 @@
 import { AllowedMentionsTypes } from 'discord-api-types/v10';
 import type { OutgoingAttachment } from '@core/actions/uploads';
-import { HOUR, MessageFlags, MessageType, ReferenceType } from '@core/constants';
+import { HOUR, MessageFlags, MessageType, ReferenceType, SILENT_PREFIX } from '@core/constants';
 import { createSnowflake } from '@core/lib';
 import type { Message, OutgoingMessage, OutgoingPoll, User } from '@core/types';
 
-const SILENT_PREFIX = '@silent';
 const SILENT = /^@silent(\s|$)/;
 
 /** Everyone, except the one who wrote the message that the reply is for. */
