@@ -1,7 +1,7 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { CircleErrorIcon, Tooltip } from 'discord-mana';
-import { useHasTrouble } from '@/features/call/hooks/useHasTrouble';
+import { useHasTrouble } from '@/shared/hooks/useHasTrouble';
 import type { TileParticipant } from '@/features/call/lib/types';
 import { useIsIdle } from '@/features/call/lib/idle';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';

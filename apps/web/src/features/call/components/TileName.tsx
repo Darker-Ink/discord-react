@@ -2,7 +2,7 @@ import type { CallStream, CallUser, Channel } from '@discord/core';
 import { MemberFlags } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { DenyIcon, EyeSlashIcon, ScreenIcon, Text } from 'discord-mana';
-import { useUserVolume } from '@/features/call/hooks/useUserVolume';
+import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { useIsIdle } from '@/features/call/lib/idle';
 import { getSoundProblem } from '@/features/call/lib/soundIcon';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';

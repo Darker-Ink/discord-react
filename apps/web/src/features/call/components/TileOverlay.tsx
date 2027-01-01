@@ -2,7 +2,7 @@ import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { MoreHorizontalIcon, VoiceNormalIcon, VoiceXIcon } from 'discord-mana';
 import { useState, type MouseEvent } from 'react';
-import { useUserVolume } from '@/features/call/hooks/useUserVolume';
+import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { useIsIdle } from '@/features/call/lib/idle';
 import { TILE_WIDTHS } from '@/features/call/lib/tileSize';
 import type { OpenTileMenu } from '@/features/call/lib/types';

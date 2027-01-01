@@ -11,7 +11,7 @@ import {
   VideoIcon,
 } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
-import { useSpeaking } from '@/features/call/hooks/useSpeaking';
+import { useSpeaking } from '@/shared/hooks/useSpeaking';
 import type { ClickTile, OpenTileMenu, TileParticipant } from '@/features/call/lib/types';
 import { client } from '@/shared/lib/client';
 import { parseStreamKey } from '@discord/core';

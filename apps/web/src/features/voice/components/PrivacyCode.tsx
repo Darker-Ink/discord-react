@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { getPrivacyCode } from '@/features/voice/lib/privacyCode';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import styles from './ConnectionDetails.module.css';
+import styles from './VoiceDetails.module.css';
 import { SecureBanner } from './SecureBanner';
 
 const COPIED_DURATION = 2000;

@@ -6,7 +6,7 @@ import { useIsEncrypted } from '@/features/voice/hooks/useIsEncrypted';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import styles from './ConnectionDetails.module.css';
+import styles from './VoiceDetails.module.css';
 import { PingGraph } from './PingGraph';
 import { SecureBanner } from './SecureBanner';
 

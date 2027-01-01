@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { useIsEncrypted } from '@/features/voice/hooks/useIsEncrypted';
 import { UnderlineTabs } from '@/shared/components/UnderlineTabs';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import styles from './ConnectionDetails.module.css';
+import styles from './VoiceDetails.module.css';
 import { ConnectionState } from './ConnectionState';
 import { PrivacyCode } from './PrivacyCode';
 
