@@ -6,6 +6,7 @@ import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useUser } from '@/shared/hooks/useEntities';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import { DirectMessageStatus } from './DirectMessageStatus';
 import styles from './DirectMessageTitle.module.css';
 
 const RecipientAvatar = ({ user }: { user: User }) => {
@@ -36,6 +37,8 @@ export const DirectMessageTitle = ({ channel }: { channel: Channel }) => {
           <span>{name}</span>
         </Tooltip>
       </HeaderBar.Title>
+
+      {user && <DirectMessageStatus user={user} />}
     </>
   );
 };

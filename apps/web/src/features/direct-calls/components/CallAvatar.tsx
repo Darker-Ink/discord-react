@@ -1,6 +1,5 @@
 import type { CallUser, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import clsx from 'clsx';
 import {
   AvatarSizes,
   Clickable,
@@ -91,7 +90,7 @@ const KnownCallAvatar = ({ participant, isSmall, onMenu, user }: CallAvatarProps
     >
       <RingPulse direction={isRinging ? 'outgoing' : null}>
         <Mask mask={masks[status ? 1 : 0]} width={size} height={size}>
-          <img className={clsx(styles.image, isRinging && styles.ringing)} src={src} alt="" draggable={false} />
+          <img className={styles.image} src={src} alt="" draggable={false} />
         </Mask>
 
         {!status && <div className={styles.ring} style={ring} />}

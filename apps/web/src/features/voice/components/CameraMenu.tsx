@@ -1,8 +1,8 @@
 import { intl, t } from '@discord/i18n';
-import { EyeIcon, Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { Menu, MenuGroup } from 'discord-mana';
 import { useDeviceItem } from '@/features/voice/hooks/useDeviceItem';
+import { renderCameraPreviewItem } from '@/features/voice/lib/renderCameraPreviewItem';
 import { renderSettingsItem } from '@/features/voice/lib/renderSettingsItem';
-import { voiceModals } from '@/features/voice/modals';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 
 export const CameraMenu = ({ onClose }: { onClose: () => void }) => {
@@ -19,15 +19,7 @@ export const CameraMenu = ({ onClose }: { onClose: () => void }) => {
       <MenuGroup>{devices}</MenuGroup>
 
       <MenuGroup>
-        {!isOn && (
-          <MenuItem
-            id="camera-preview"
-            label={intl.string(t.CAMERA_PREVIEW_MENU_ITEM)}
-            icon={EyeIcon}
-            action={() => void voiceModals.cameraPreview.open()}
-          />
-        )}
-
+        {renderCameraPreviewItem(isOn)}
         {renderSettingsItem('video-settings', intl.string(t.VIDEO_SETTINGS))}
       </MenuGroup>
     </Menu>

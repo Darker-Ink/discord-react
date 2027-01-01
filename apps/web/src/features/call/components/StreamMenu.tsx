@@ -7,6 +7,7 @@ import { renderVolumeItem, watchStream } from '@/features/voice';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { client } from '@/shared/lib/client';
+import styles from './TileMenu.module.css';
 
 interface StreamMenuProps {
   stream: CallStream;
@@ -47,6 +48,7 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
   return (
     <Menu
       navId="stream-context"
+      className={styles.menu}
       aria-label={intl.string(t.STREAM_ACTIONS_MENU_LABEL)}
       onClose={onClose}
       onSelect={undefined}

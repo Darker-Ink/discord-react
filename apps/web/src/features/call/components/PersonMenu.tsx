@@ -8,6 +8,7 @@ import { useModerationItems, useRelationshipItems, useVoiceItems } from '@/featu
 import { openFullProfile } from '@/features/user-profile';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
+import styles from './TileMenu.module.css';
 
 interface PersonMenuProps {
   user: User;
@@ -28,6 +29,7 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
   return (
     <Menu
       navId="user-context"
+      className={styles.menu}
       aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)}
       onClose={onClose}
       onSelect={undefined}
@@ -59,6 +61,7 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
         {voice.volume}
         {voice.sound}
         {isSelf && view.ownCamera}
+        {isSelf && view.cameraPreview}
         {isSelf && renderVoiceSettingsItem()}
       </MenuGroup>
 

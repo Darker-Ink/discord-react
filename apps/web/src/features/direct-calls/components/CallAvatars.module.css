@@ -1,5 +1,6 @@
-/* The buttons are under them. */
+/* The buttons are under them, and the space for them goes over the edge. */
 .people {
+  align-self: flex-start;
   display: flex;
   align-items: center;
   justify-content: center;

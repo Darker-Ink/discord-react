@@ -1,5 +1,6 @@
 .avatar {
   position: relative;
+  display: grid;
 }
 
 .avatar::after {

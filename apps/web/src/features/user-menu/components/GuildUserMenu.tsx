@@ -68,6 +68,8 @@ export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: 
         {voice.move}
       </MenuGroup>
 
+      <MenuGroup>{callItems?.view}</MenuGroup>
+
       <MenuGroup>
         {moderation.modView}
         {voice.audience}
@@ -80,7 +82,6 @@ export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: 
         {moderation.ban}
       </MenuGroup>
 
-      <MenuGroup>{callItems?.view}</MenuGroup>
       <MenuGroup>{copyId}</MenuGroup>
     </Menu>
   );

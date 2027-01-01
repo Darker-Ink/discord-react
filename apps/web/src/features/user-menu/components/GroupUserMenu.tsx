@@ -74,6 +74,7 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
         </MenuGroup>
       )}
 
+      <MenuGroup>{callItems?.view}</MenuGroup>
       <MenuGroup>{voice.volume}</MenuGroup>
 
       <MenuGroup>
@@ -86,7 +87,6 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
         {relationship.block}
       </MenuGroup>
 
-      <MenuGroup>{callItems?.view}</MenuGroup>
       <MenuGroup>{copyId}</MenuGroup>
     </Menu>
   );

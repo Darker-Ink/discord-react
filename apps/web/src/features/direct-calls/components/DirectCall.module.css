@@ -35,13 +35,8 @@
   overflow: hidden;
 }
 
-/* As dark as the lists, and not black. */
-.voice.content > * {
-  background: none;
-}
-
 .joinButtons {
   display: flex;
-  gap: var(--space-md);
+  gap: 12px;
   align-items: center;
 }
