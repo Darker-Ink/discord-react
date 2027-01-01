@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { APIOverwrite } from 'discord-api-types/v10';
 import { defineConfirm } from '@/features/modals';
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
@@ -16,15 +17,15 @@ interface SyncedChannel {
 
 export const permissionConfirms = {
   syncPermissions: defineConfirm(({ channel, category, onSync, onKeep }: SyncedChannel) => ({
-    title: 'Sync permissions?',
-    subtitle: (
-      <>
-        Would you like to sync <strong>{getChannelLabel(channel)}</strong> permissions with{' '}
-        <strong>{category.name}</strong>?
-      </>
-    ),
-    confirmText: 'Sync Permissions',
-    cancelText: 'Keep Current Permissions',
+    title: intl.string(t.CONFIRM_CHANNEL_DRAG_TITLE),
+
+    subtitle: intl.format(t.SYNC_PERMISSIONS_EXPLANATION, {
+      channelName: getChannelLabel(channel),
+      categoryName: category.name ?? '',
+    }),
+
+    confirmText: intl.string(t.SYNC_PERMISSIONS),
+    cancelText: intl.string(t.KEEP_PERMISSIONS),
     onConfirm:
       onSync ??
       (() => client.channels.update(channel.id, { permission_overwrites: category.permission_overwrites ?? [] })),

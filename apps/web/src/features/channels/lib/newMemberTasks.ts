@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ChannelType, PermissionFlagsBits } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { getEveryonePermissions } from './permissions';
@@ -60,12 +61,12 @@ export const canHaveTask = (channel: ChannelSummary, guildId: string, permission
 export const describeChatting = (channel?: ChannelSummary) => {
   switch (channel?.type) {
     case ChannelType.GuildMedia:
-      return 'Member posts or responds in the media channel';
+      return intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TALK_IN_MEDIA_CHANNEL);
 
     case ChannelType.GuildForum:
-      return 'Member posts or responds in the forum';
+      return intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TALK_IN_FORUM);
 
     default:
-      return 'Member sends a message in the channel';
+      return intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TALK);
   }
 };

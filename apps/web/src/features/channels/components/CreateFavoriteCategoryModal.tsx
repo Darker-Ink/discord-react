@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import type { ModalRenderProps } from 'discord-mana';
@@ -15,8 +16,8 @@ export const CreateFavoriteCategoryModal = ({ onCreate, ...props }: CreateFavori
   return (
     <FormModal
       {...props}
-      title="Create Category"
-      submitText="Create Category"
+      title={intl.string(t.CREATE_CATEGORY)}
+      submitText={intl.string(t.CREATE_CATEGORY)}
       canSubmit={name.trim() !== ''}
       onSubmit={() => onCreate(name)}
     >

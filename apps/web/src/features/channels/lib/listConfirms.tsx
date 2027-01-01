@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ChannelType } from 'discord-api-types/v10';
 import { Text } from 'discord-mana';
 import { defineConfirm } from '@/features/modals';
@@ -9,56 +10,46 @@ interface RemovedChannel {
 }
 
 const getFavoriteText = (channel: ChannelSummary) => {
-  const name = <strong>{getChannelLabel(channel)}</strong>;
+  const channelName = getChannelLabel(channel);
 
-  if (channel.type === ChannelType.GuildCategory) {
-    return {
-      subtitle: (
-        <>
-          Are you sure you want to delete {name} from Favorites? Conversations under this category will be
-          uncategorized.
-        </>
-      ),
-      confirmText: 'Remove Category',
-    };
-  }
-
-  return {
-    subtitle: (
-      <>
-        Are you sure you want to remove {name} from Favorites? You can add {name} back into Favorites at any time.
-      </>
-    ),
-    confirmText: 'Remove Channel',
-  };
+  return channel.type === ChannelType.GuildCategory
+    ? {
+        subtitle: intl.format(t.DELETE_FAVORITES_CATEGORY_BODY, { channelName }),
+        confirmText: intl.string(t.DELETE_FAVORITES_CATEGORY_CONFIRM),
+      }
+    : {
+        subtitle: intl.format(t.DELETE_FAVORITES_CHANNEL_BODY, { channelName }),
+        confirmText: intl.string(t.DELETE_FAVORITES_CHANNEL_CONFIRM),
+      };
 };
 
 /** Changes to lists of channels that are saved by whoever opens these. */
 export const listConfirms = {
   removeFavorite: defineConfirm(({ channel, onRemove }: RemovedChannel) => ({
-    title: 'Remove from Favorites',
+    title: intl.string(t.DELETE_FAVORITES_CHANNEL_TITLE),
     ...getFavoriteText(channel),
     onConfirm: onRemove,
   })),
 
   removeRecommendedChannel: defineConfirm(
     ({ channel, onRemove }: Omit<RemovedChannel, 'channel'> & { channel?: ChannelSummary }) => ({
-      title: 'Remove Recommended Channel',
+      title: intl.string(t.WELCOME_CHANNEL_DELETE_CONFIRM_TITLE),
       children: (
         <Text variant="body-sm/normal">
-          Are you sure you want to remove {channel ? <strong>{getChannelLabel(channel)}</strong> : 'this channel'} from
-          recommended channels?
+          {channel
+            ? intl.format(t.WELCOME_CHANNEL_DELETE_CONFIRM_BODY, { channelName: getChannelLabel(channel) })
+            : intl.string(t.WELCOME_CHANNEL_DELETE_CONFIRM_BODY_GENERIC)}
         </Text>
       ),
-      confirmText: 'Remove',
+      confirmText: intl.string(t.REMOVE),
       onConfirm: onRemove,
     }),
   ),
 
   unpinToReorder: defineConfirm(({ onUnpin }: { onUnpin: () => unknown }) => ({
-    title: 'Trying to reorder a pinned channel?',
-    subtitle: 'Unpin this channel before reordering. Pinning is only for you, but channel order applies to everyone.',
-    confirmText: 'Unpin Channel',
+    title: intl.string(t.GUILD_SIDEBAR_PINNED_REORDER_DIALOG_TITLE),
+    subtitle: intl.string(t.GUILD_SIDEBAR_PINNED_REORDER_DESCRIPTION),
+    confirmText: intl.string(t.GUILD_SIDEBAR_PINNED_REORDER_CONFIRM),
     variant: 'primary',
     onConfirm: onUnpin,
   })),

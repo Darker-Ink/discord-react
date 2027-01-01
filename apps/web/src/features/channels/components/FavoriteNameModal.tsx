@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { Text, TextInput, type ModalRenderProps } from 'discord-mana';
@@ -20,12 +21,12 @@ interface FavoriteNameModalProps extends ModalRenderProps {
 export const FavoriteNameModal = ({ channel, nickname = '', onSave, ...props }: FavoriteNameModalProps) => {
   const [name, setName] = useState(nickname);
   const isCategory = channel.type === ChannelType.GuildCategory;
-  const title = isCategory ? 'Rename Category' : 'Change Nickname';
+  const title = isCategory ? intl.string(t.FAVORITES_RENAME_CATEGORY) : intl.string(t.CHANGE_NICKNAME);
 
   return (
     <FormModal {...props} title={title} submitText={title} onSubmit={() => onSave(name)}>
       <TextInput
-        label={isCategory ? 'Category Name' : 'Nickname'}
+        label={isCategory ? intl.string(t.CATEGORY_NAME) : intl.string(t.NICKNAME)}
         placeholder={channel.name ?? undefined}
         maxLength={MAX_CHANNEL_NAME_LENGTH}
         autoFocus
@@ -34,7 +35,7 @@ export const FavoriteNameModal = ({ channel, nickname = '', onSave, ...props }: 
       />
 
       <Text className={styles.note} variant="body-sm/normal">
-        This name will only appear in your favorites.
+        {intl.string(t.FAVORITES_SET_NICKNAME_DESCRIPTION)}
       </Text>
     </FormModal>
   );

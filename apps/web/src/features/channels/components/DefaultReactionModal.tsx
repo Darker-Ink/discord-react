@@ -42,9 +42,9 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
     <FormModalFrame
       {...props}
       form={{ submit, isPending, error: undefined }}
-      title="Choose a default reaction"
-      subtitle="Pick a default emoji that your members will use to react to a post from this channel."
-      submitText="Save"
+      title={intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_TITLE)}
+      subtitle={intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_DESCRIPTION)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={emoji?.emoji_id !== saved?.emoji_id || emoji?.emoji_name !== saved?.emoji_name}
     >
       <ReactionPreview emoji={emoji} />
@@ -60,11 +60,24 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
           onSelect={select}
         >
           {(trigger) => (
-            <Button {...trigger} buttonRef={buttonRef} type="button" variant="primary" text="Select emoji" />
+            <Button
+              {...trigger}
+              buttonRef={buttonRef}
+              type="button"
+              variant="primary"
+              text={intl.string(t.SELECT_EMOJI)}
+            />
           )}
         </EmojiPopout>
 
-        {emoji && <Button type="button" variant="critical-secondary" text="Remove" onClick={() => setEmoji(null)} />}
+        {emoji && (
+          <Button
+            type="button"
+            variant="critical-secondary"
+            text={intl.string(t.REMOVE)}
+            onClick={() => setEmoji(null)}
+          />
+        )}
       </ButtonGroup>
 
       {error && <SaveErrorText>{intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR)}</SaveErrorText>}

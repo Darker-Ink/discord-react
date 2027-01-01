@@ -1,8 +1,9 @@
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { Markdown, Modal, RefreshIcon, Text, markupStyles, type ModalRenderProps } from 'discord-mana';
 import { getChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { HelpLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './ChannelTopicModal.module.css';
 
 const LINKED_CHANNELS_ARTICLE = '29216887858967';
@@ -28,7 +29,7 @@ export const ChannelTopicModal = ({
 }: ChannelTopicModalProps) => (
   <Modal
     {...props}
-    title="Channel Topic"
+    title={intl.string(t.FORM_LABEL_CHANNEL_TOPIC)}
     subtitle={{ text: channel.name, leadingIcon: getChannelIcon(channel, rulesChannelId) }}
   >
     <Text className={markupStyles.markup} variant="body-md/normal" selectable>
@@ -44,9 +45,16 @@ export const ChannelTopicModal = ({
         <RefreshIcon className={styles.linkIcon} size="xs" />
 
         <Text variant="body-sm/normal">
-          This channel is linked to <strong>{linkedApplication.name}</strong>
-          <span className={styles.separator}>•</span>
-          <HelpLink article={LINKED_CHANNELS_ARTICLE}>Learn more</HelpLink>
+          {intl.format(t.CHANNEL_LINKED_LOBBY_CHANNEL_TOPIC_NOTICE, {
+            applicationName: linkedApplication.name,
+            helpdeskArticle: helpArticle(LINKED_CHANNELS_ARTICLE),
+
+            separatorHook: (text, key) => (
+              <span key={key} className={styles.separator}>
+                {text}
+              </span>
+            ),
+          })}
         </Text>
       </div>
     )}

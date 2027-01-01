@@ -1,39 +1,18 @@
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { Emoji, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import styles from './DefaultChannelsIntro.module.css';
 
-const Highlight = ({ children }: { children: ReactNode }) => (
-  <Text tag="span" variant="body-md/medium" color="text-strong">
-    {children}
+const highlight = (text: ReactNode, key: string) => (
+  <Text key={key} tag="span" variant="body-md/medium" color="text-strong">
+    {text}
   </Text>
 );
 
 const POINTS = [
-  {
-    emoji: '👀',
-    text: (
-      <>
-        Default Channels need <Highlight>View Channel permission for @everyone.</Highlight> Members can't be opted into
-        channels they don't have access to.
-      </>
-    ),
-  },
-  {
-    emoji: '🤩',
-    text: (
-      <>
-        Letting your members view top channels will <Highlight>help them understand your community.</Highlight>
-      </>
-    ),
-  },
-  {
-    emoji: '📚',
-    text: (
-      <>
-        Don't worry, new members still need to <Highlight>agree to the rules</Highlight> before chatting in your server.
-      </>
-    ),
-  },
+  { emoji: '👀', text: t.GUILD_SETTINGS_DEPRIVATE_EXPLAINER_1 },
+  { emoji: '🤩', text: t.GUILD_SETTINGS_DEPRIVATE_EXPLAINER_2 },
+  { emoji: '📚', text: t.GUILD_SETTINGS_DEPRIVATE_EXPLAINER_3 },
 ];
 
 interface DefaultChannelsIntroProps extends ModalRenderProps {
@@ -44,10 +23,10 @@ export const DefaultChannelsIntro = ({ onContinue, onClose, ...props }: DefaultC
   <Modal
     {...props}
     onClose={onClose}
-    title="Allow @everyone"
+    title={intl.string(t.GUILD_SETTINGS_DEPRIVATE_MODAL_HEADER)}
     actions={[
-      { text: 'Cancel', variant: 'secondary', onClick: onClose },
-      { text: 'Review Permissions', variant: 'primary', onClick: onContinue },
+      { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose },
+      { text: intl.string(t.GUILD_SETTINGS_REVIEW_PERMISSIONS), variant: 'primary', onClick: onContinue },
     ]}
   >
     <ul className={styles.list}>
@@ -58,7 +37,7 @@ export const DefaultChannelsIntro = ({ onContinue, onClose, ...props }: DefaultC
           </div>
 
           <Text variant="body-md/normal" color="text-muted">
-            {text}
+            {intl.format(text, { emphasisHook: highlight })}
           </Text>
         </li>
       ))}

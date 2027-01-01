@@ -21,22 +21,34 @@ interface ThreadSettingsModalProps extends ModalRenderProps {
 
 const NEVER = -1;
 
-const AUTO_ADD_OPTIONS: RadioGroupOption<FavoriteThreadSettings['autoAdd']>[] = [
-  { name: 'To per-server category', desc: 'Each server gets a category with its name', value: 'per-guild' },
-  { name: 'To their own category', desc: 'All go to Auto-Added Threads', value: 'own-category' },
-  { name: 'Never', value: 'never' },
+const getAutoAddOptions = (): RadioGroupOption<FavoriteThreadSettings['autoAdd']>[] => [
+  {
+    name: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_PER_SERVER_CATEGORY),
+    desc: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_PER_SERVER_CATEGORY_DESCRIPTION),
+    value: 'per-guild',
+  },
+  {
+    name: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_OWN_CATEGORY),
+    desc: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_OWN_CATEGORY_DESCRIPTION),
+    value: 'own-category',
+  },
+  { name: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_NEVER), value: 'never' },
 ];
 
-const REMOVE_OPTIONS = [
-  { name: 'When archived', value: 0 },
-  { name: 'When archived or after 7 days without activity', value: 7 },
-  { name: 'When archived or after 14 days without activity', value: 14 },
-  { name: 'Never', value: NEVER },
+const getRemoveOptions = () => [
+  { name: intl.string(t.FAVORITES_GUILD_PRUNE_WHEN_ARCHIVED), value: 0 },
+
+  ...[7, 14].map((days) => ({
+    name: intl.formatToPlainString(t.FAVORITES_GUILD_PRUNE_ARCHIVED_OR_DAYS_OPTION, { days }),
+    value: days,
+  })),
+
+  { name: intl.string(t.FAVORITES_GUILD_PRUNE_NEVER), value: NEVER },
 ];
 
-const REMOVE_FROM_OPTIONS: RadioGroupOption<FavoriteThreadSettings['removeFrom']>[] = [
-  { name: 'Categories used for auto-add', value: 'auto-added' },
-  { name: 'All favorited threads', value: 'all' },
+const getRemoveFromOptions = (): RadioGroupOption<FavoriteThreadSettings['removeFrom']>[] => [
+  { name: intl.string(t.FAVORITES_GUILD_CLEANUP_AUTO_ADDED), value: 'auto-added' },
+  { name: intl.string(t.FAVORITES_GUILD_CLEANUP_ALL), value: 'all' },
 ];
 
 const hasChanged = (current: FavoriteThreadSettings, saved: FavoriteThreadSettings) => {
@@ -58,7 +70,7 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
   return (
     <Modal
       {...props}
-      title="Thread Settings"
+      title={intl.string(t.FAVORITES_GUILD_THREAD_SETTINGS)}
       actions={[
         { text: intl.string(t.CANCEL), variant: 'secondary', disabled: isPending, onClick: props.onClose },
         {
@@ -72,8 +84,8 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
     >
       <Stack gap={16}>
         <RadioGroup
-          label="Auto-add joined threads"
-          options={AUTO_ADD_OPTIONS}
+          label={intl.string(t.FAVORITES_GUILD_AUTO_ADD_JOINED_THREADS)}
+          options={getAutoAddOptions()}
           value={draft.autoAdd}
           onChange={(autoAdd) => update({ autoAdd })}
           disabled={isPending}
@@ -82,23 +94,23 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
         <Divider />
 
         <RadioGroup
-          label="Remove read threads"
-          description="Threads with unread messages are never removed."
-          options={REMOVE_OPTIONS}
+          label={intl.string(t.FAVORITES_GUILD_PRUNE_TIMING)}
+          description={intl.string(t.FAVORITES_GUILD_PRUNE_TIMING_DESCRIPTION)}
+          options={getRemoveOptions()}
           value={draft.removeAfterDays ?? NEVER}
           onChange={(days) => update({ removeAfterDays: days === NEVER ? null : days })}
           disabled={isPending}
         />
 
         <RadioGroup
-          label="Remove from"
-          options={REMOVE_FROM_OPTIONS}
+          label={intl.string(t.FAVORITES_GUILD_PRUNE_SCOPE)}
+          options={getRemoveFromOptions()}
           value={draft.removeFrom}
           onChange={(removeFrom) => update({ removeFrom })}
           disabled={isPending || draft.removeAfterDays === null}
         />
 
-        {error && <SaveErrorText>We couldn’t update your Favorites. Please try again.</SaveErrorText>}
+        {error && <SaveErrorText>{intl.string(t.FAVORITES_GUILD_THREAD_SETTINGS_ERROR)}</SaveErrorText>}
       </Stack>
     </Modal>
   );

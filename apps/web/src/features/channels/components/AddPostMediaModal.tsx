@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import {
   ForumPost,
   MessageMarkdownRendererContext,
@@ -56,13 +57,25 @@ export const AddPostMediaModal = ({
     <Modal
       {...props}
       onClose={onClose}
-      title="Add media to the original post?"
-      subtitle="This will add a thumbnail to your post in the list view."
+      title={intl.string(t.FORUM_ADD_MEDIA_TO_ORIGINAL_POST_TITLE_V2)}
+      subtitle={intl.string(t.FORUM_ADD_MEDIA_TO_ORIGINAL_POST_DESCRIPTION_V2)}
       notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
-      actionBarInput={<TextButton variant="secondary" text="Cancel" disabled={isPending} onClick={onClose} />}
+      actionBarInput={
+        <TextButton variant="secondary" text={intl.string(t.CANCEL)} disabled={isPending} onClick={onClose} />
+      }
       actions={[
-        { text: "Don't Add", variant: 'secondary', disabled: isPending, onClick: skip },
-        { text: 'Add to Post', variant: 'primary', loading: isPending, onClick: () => void submit() },
+        {
+          text: intl.string(t.FORUM_ADD_MEDIA_TO_ORIGINAL_POST_DONT_ADD),
+          variant: 'secondary',
+          disabled: isPending,
+          onClick: skip,
+        },
+        {
+          text: intl.string(t.FORUM_ADD_MEDIA_TO_ORIGINAL_POST_ADD),
+          variant: 'primary',
+          loading: isPending,
+          onClick: () => void submit(),
+        },
       ]}
     >
       <div inert className={styles.preview}>

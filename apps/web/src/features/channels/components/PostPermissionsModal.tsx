@@ -44,14 +44,14 @@ export const PostPermissionsModal = ({ guildId, channel, roles, ...props }: Post
     <FormModalFrame
       {...props}
       form={{ submit, isPending, error: undefined }}
-      title="Who can create a post?"
-      submitText="Save"
+      title={intl.string(t.FORUM_CHANNEL_ONBOARDING_PERMISSION_MODAL_TITLE)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={roleIds.length > 0 || isEveryoneAllowed}
     >
       <Stack gap={16}>
         <SearchableSelect
           selectionMode="multiple"
-          placeholder="Enter @role..."
+          placeholder={intl.string(t.FORUM_CHANNEL_ONBOARDING_PERMISSION_MODAL_ROLE_INPUT_PLACEHOLDER)}
           value={roleIds}
           onSelectionChange={(ids: unknown[]) => setRoleIds(ids as string[])}
           options={otherRoles.map((role) => ({
@@ -63,13 +63,8 @@ export const PostPermissionsModal = ({ guildId, channel, roles, ...props }: Post
         />
 
         <Switch
-          label="Let @everyone post"
-          description={
-            <>
-              Forums that <strong>let all members post</strong> have more success keeping their servers active and
-              engaging members.
-            </>
-          }
+          label={intl.string(t.FORUM_CHANNEL_ONBOARDING_PERMISSION_MODAL_LET_EVERYONE_POST)}
+          description={intl.format(t.FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_DESCRIPTION_2, {})}
           checked={isEveryoneAllowed}
           onChange={setEveryoneAllowed}
         />

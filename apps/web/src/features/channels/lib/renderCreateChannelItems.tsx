@@ -1,4 +1,5 @@
 import { ChannelType, Permissions } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { CirclePlusIcon, FolderPlusIcon, MenuItem } from 'discord-mana';
 import { openCreateChannel } from './openCreateChannel';
 
@@ -20,7 +21,7 @@ export const renderCreateChannelItems = (
     <MenuItem
       key="create-channel"
       id="create-channel"
-      label="Create Channel"
+      label={intl.string(t.CREATE_CHANNEL)}
       icon={hasIcons ? CirclePlusIcon : undefined}
       action={() => openCreateChannel(guildId)}
     />,
@@ -28,7 +29,7 @@ export const renderCreateChannelItems = (
     <MenuItem
       key="create-category"
       id="create-category"
-      label="Create Category"
+      label={intl.string(t.CREATE_CATEGORY)}
       icon={hasIcons ? FolderPlusIcon : undefined}
       action={() => openCreateChannel(guildId, { type: ChannelType.GuildCategory })}
     />,

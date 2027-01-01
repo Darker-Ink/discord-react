@@ -1,6 +1,6 @@
-import { Modal, Text, type ModalProps, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { Modal, type ModalProps, type ModalRenderProps } from 'discord-mana';
 import { ActiveThreadRow, type ActiveThread } from './ActiveThreadRow';
-import styles from './ActiveThreadsModal.module.css';
 
 const ROW_HEIGHT = 80;
 
@@ -40,15 +40,9 @@ export const ActiveThreadsModal = ({ threads, onOpenThread, onClose, ...props }:
     <Modal
       {...props}
       onClose={onClose}
-      title="All Active Threads"
-      actions={[{ text: 'Close', variant: 'primary', onClick: onClose }]}
-      listProps={threads.length > 0 ? listProps : undefined}
-    >
-      {threads.length === 0 && (
-        <Text className={styles.empty} variant="body-md/normal" color="text-muted">
-          There are no active threads.
-        </Text>
-      )}
-    </Modal>
+      title={intl.string(t.ALL_ACTIVE_THREADS)}
+      actions={[{ text: intl.string(t.CLOSE), variant: 'primary', onClick: onClose }]}
+      listProps={listProps}
+    />
   );
 };

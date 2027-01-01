@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { intl, t } from '@discord/i18n';
+import { useState, type ReactNode } from 'react';
 import { Checkbox, Clickable, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { pluralize } from '@/shared/lib/pluralize';
 import { makeChannelPublic } from '@/features/channels/lib/makeChannelPublic';
 import styles from './MakePublicStep.module.css';
 
@@ -12,15 +12,15 @@ interface MakePublicStepProps extends ModalRenderProps {
   channelId?: string;
 }
 
-const Everyone = () => (
-  <Text tag="span" variant="body-xs/medium" color="interactive-text-active">
-    @everyone
+const renderEveryone = (text: ReactNode, key: string) => (
+  <Text key={key} tag="span" variant="body-xs/medium" color="interactive-text-active">
+    {text}
   </Text>
 );
 
-const Permission = ({ children }: { children: string }) => (
-  <Text tag="span" variant="body-xs/normal" color="text-brand">
-    {children}
+const renderPermission = (text: ReactNode, key: string) => (
+  <Text key={key} tag="span" variant="body-xs/normal" color="text-brand">
+    {text}
   </Text>
 );
 
@@ -68,20 +68,20 @@ export const MakePublicStep = ({ channels, channelId, ...props }: MakePublicStep
   return (
     <FormModal
       {...props}
-      title="Update Channel Permissions"
-      subtitle="Select channels to allow everyone to either view this channel and/or connect to voice"
-      submitText="Update Permissions"
+      title={intl.string(t.GUILD_SETTINGS_DEPRIVATE_TITLE)}
+      subtitle={intl.string(t.GUILD_SETTINGS_DEPRIVATE_SUBTITLE)}
+      submitText={intl.string(t.GUILD_SETTINGS_UPDATE_PERMISSIONS)}
       canSubmit={selectedIds.length > 0}
       onSubmit={save}
       input={
         <div className={styles.header}>
           <Text className={styles.count} variant="body-sm/medium" color="text-muted">
-            {pluralize(channels.length, 'Private Channel')}
+            {intl.format(t.GUILD_SETTINGS_DEPRIVATE_CHANNEL_COUNT, { count: channels.length })}
           </Text>
 
           <div className={styles.selectAll}>
             <Checkbox
-              label="Select All"
+              label={intl.string(t.SELECT_ALL)}
               labelType="secondary"
               checked={hasAll}
               onChange={() => setSelectedIds(hasAll ? [] : channels.map(({ id }) => id))}
@@ -102,8 +102,10 @@ export const MakePublicStep = ({ channels, channelId, ...props }: MakePublicStep
       </div>
 
       <Text className={styles.note} variant="body-xs/normal" color="text-muted">
-        <Everyone /> role will be granted <Permission>View Channel</Permission> and <Permission>Connect</Permission>{' '}
-        permissions.
+        {intl.format(t.GUILD_SETTINGS_DEPRIVATE_EXPLAINER_4, {
+          emphasisHook: renderEveryone,
+          brandHook: renderPermission,
+        })}
       </Text>
     </FormModal>
   );

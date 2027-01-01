@@ -73,16 +73,16 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
   return (
     <FormModal
       {...props}
-      title={tag ? 'Edit Tag' : 'Create Tag'}
-      subtitle="Create a tag to help people organize their posts into subcategories. Maximum 20 characters."
-      submitText="Save"
+      title={tag ? intl.string(t.FORUM_TAG_EDIT) : intl.string(t.FORUM_TAG_CREATE)}
+      subtitle={intl.string(t.FORUM_TAG_CREATE_DESCRIPTION)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={name.trim() !== '' && hasChanged}
       onSubmit={save}
       actionBarInput={
         tag && (
           <Button
             variant="critical-secondary"
-            text="Remove Tag"
+            text={intl.string(t.FORUM_TAG_REMOVE)}
             type="button"
             loading={removal.isPending}
             onClick={() => void removal.submit()}
@@ -92,11 +92,10 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
     >
       <Stack gap={16}>
         <TextInput
-          aria-label="Tag Name"
           autoFocus
           inputRef={inputRef}
           maxLength={MAX_LENGTH}
-          placeholder="Relationships, Advice, Art, Gear, Health, Recipes"
+          placeholder={intl.string(t.FORUM_TAG_CREATE_PLACEHOLDER)}
           value={name}
           onChange={setName}
           error={removal.error}
@@ -127,7 +126,7 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
         />
 
         <Checkbox
-          label="Only allow moderators to apply tag"
+          label={intl.string(t.FORUM_MODERATED_TAG_CHECKBOX)}
           labelType="secondary"
           checked={isModerated}
           onChange={setModerated}

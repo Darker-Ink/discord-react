@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelTextArea, ExpressiveModal, Field, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
@@ -32,12 +33,12 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
       {...props}
       onClose={onClose}
       graphic={{ type: 'image', src: artwork }}
-      title="What are we chatting about?"
-      subtitle="Let others know what you're up to in the voice channel!"
+      title={intl.string(t.VOICE_CHANNEL_STATUS_MODAL_TITLE)}
+      subtitle={intl.string(t.VOICE_CHANNEL_STATUS_MODAL_SUBTITLE)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: onClose },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose },
         {
-          text: 'Set Status',
+          text: intl.string(t.VOICE_CHANNEL_STATUS_MODAL_SET_STATUS),
           variant: 'primary',
           autoFocus: false,
           loading: isPending,
@@ -46,7 +47,7 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
         },
       ]}
     >
-      <Field label="Status" errorMessage={error}>
+      <Field label={intl.string(t.VOICE_CHANNEL_STATUS)} errorMessage={error}>
         <ChannelTextArea
           type="VOICE_CHANNEL_STATUS"
           innerClassName={styles.input}
@@ -54,7 +55,9 @@ export const VoiceStatusModal = ({ channel, status = '', emojiGuilds, onClose, .
           guildId={channel.guild_id}
           channelId={channel.id}
           emojiPickerProps={{ guilds: emojiGuilds }}
-          placeholder={`Status for ${channel.name}`}
+          placeholder={intl.formatToPlainString(t.VOICE_CHANNEL_STATUS_MODAL_PREFILL_CHANNEL, {
+            channelName: channel.name ?? '',
+          })}
           allowNewLines={false}
           maxCharacterCount={MAX_LENGTH}
           showRemainingCharsAfterCount={SHOW_COUNT_AFTER}

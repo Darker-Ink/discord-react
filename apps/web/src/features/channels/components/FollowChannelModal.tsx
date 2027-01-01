@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState, type FormEvent } from 'react';
 import { ChannelType, RESTJSONErrorCodes, type APIGuild } from 'discord-api-types/v10';
 import {
@@ -55,9 +56,7 @@ const toFollowError = (error: unknown) => {
     error instanceof Object && 'code' in error && error.code === RESTJSONErrorCodes.MaximumNumberOfWebhooksReached;
 
   return new UserError(
-    hasTooManyWebhooks
-      ? 'The selected channel has too many webhooks. Please remove a webhook or select another channel.'
-      : 'Failed to follow the channel, please try again.',
+    hasTooManyWebhooks ? intl.string(t.FOLLOW_MODAL_TOO_MANY_WEBHOOKS) : intl.string(t.FOLLOW_MODAL_FAIL),
   );
 };
 
@@ -125,24 +124,23 @@ export const FollowChannelModal = ({
         <ModalContent className={styles.content}>
           <Stack className={styles.intro} gap={8}>
             <Heading id={LABEL_ID} variant="heading-lg/semibold">
-              Add this channel's updates to your server!
+              {intl.string(t.FOLLOW_MODAL_TITLE)}
             </Heading>
 
             <Text variant="body-sm/normal" color="text-muted">
-              Select where you want these updates to go. You can remove this at any time in Server Settings &gt;
-              Integrations &gt; Channels Followed.
+              {intl.string(t.FOLLOW_MODAL_BODY)}
             </Text>
 
             {channel.nsfw && (
               <Text variant="body-sm/normal" color="text-feedback-critical">
-                Note: This is an age-restricted channel.
+                {intl.string(t.FOLLOW_MODAL_WARNING)}
               </Text>
             )}
           </Stack>
 
           <Stack gap={16}>
             <SearchableSelect
-              label="Send to"
+              label={intl.string(t.FORM_LABEL_SEND_TO)}
               selectionMode="single"
               disabled={!canFollow}
               value={guildId}
@@ -156,7 +154,7 @@ export const FollowChannelModal = ({
             />
 
             <ChannelPicker
-              label="Select channel"
+              label={intl.string(t.FORM_LABEL_SELECT_CHANNEL)}
               disabled={!destination}
               channels={destination?.channels ?? []}
               value={channelId}
@@ -169,10 +167,7 @@ export const FollowChannelModal = ({
               color={error || !canFollow ? 'text-feedback-critical' : 'text-muted'}
               role={error ? 'alert' : undefined}
             >
-              {error ??
-                (canFollow
-                  ? 'Only servers and channels you have webhook permissions in are shown.'
-                  : "Uh oh, you don't have webhook permissions in any server you're in. Ask your server admin to give you the permission or ask them to come follow themselves!")}
+              {error ?? (canFollow ? intl.string(t.FOLLOW_MODAL_HINT) : intl.string(t.FOLLOW_MODAL_HINT_NO_PERMS))}
             </Text>
           </Stack>
         </ModalContent>
@@ -182,12 +177,12 @@ export const FollowChannelModal = ({
             <Button
               type="submit"
               variant="primary"
-              text="Follow"
+              text={intl.string(t.FOLLOW)}
               loading={isPending}
               disabled={!destination || !channelId}
             />
 
-            <Button type="button" variant="secondary" text="Cancel" onClick={onClose} />
+            <Button type="button" variant="secondary" text={intl.string(t.CANCEL)} onClick={onClose} />
           </ButtonGroup>
         </LegacyModalFooter>
       </form>

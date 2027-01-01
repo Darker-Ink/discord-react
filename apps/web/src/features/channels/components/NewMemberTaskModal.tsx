@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState, type ReactNode } from 'react';
 import {
   Divider,
@@ -59,7 +60,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
         *
       </Text>
 
-      <HiddenVisually>Required</HiddenVisually>
+      <HiddenVisually>{intl.string(t.REQUIRED)}</HiddenVisually>
     </Heading>
 
     {children}
@@ -67,8 +68,8 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 );
 
 const PERMISSION_ERRORS = {
-  [TaskAction.View]: 'The selected channel does not have view channel permissions for @everyone.',
-  [TaskAction.Chat]: 'The selected channel does not have send message permissions for @everyone.',
+  [TaskAction.View]: t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_VIEW_INVALID_FOR_CHANNEL,
+  [TaskAction.Chat]: t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_CHAT_INVALID_FOR_CHANNEL,
 };
 
 /** Something for new members to do first, shown in the server guide. */
@@ -110,15 +111,15 @@ export const NewMemberTaskModal = ({
   return (
     <FormModal
       {...props}
-      title="Edit task"
-      submitText="Save"
+      title={intl.string(t.GUILD_SETTINGS_ONBOARDING_EDIT_TASK)}
+      submitText={intl.string(t.SAVE)}
       canSubmit={title !== '' && !isTooShort && channelId !== null && isActionAllowed}
       onSubmit={save}
       actionBarInput={
         task &&
         onDelete && (
           <TextButton
-            text="Remove"
+            text={intl.string(t.REMOVE)}
             variant="critical"
             onClick={() => {
               onDelete();
@@ -128,24 +129,30 @@ export const NewMemberTaskModal = ({
         )
       }
     >
-      <Section title="What should the new member do?">
+      <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE)}>
         <TextInput
-          aria-label="What should the new member do?"
-          placeholder="Ex: Post a photo of your pet"
+          aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE)}
+          placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE_PLACEHOLDER)}
           maxLength={MAX_TASK_LENGTH}
           value={title}
           onChange={setTitle}
-          error={isTooShort ? `Actions must be at least ${MIN_TASK_LENGTH} characters.` : undefined}
+          error={
+            isTooShort
+              ? intl.formatToPlainString(t.NEW_MEMBER_ACTION_VALIDATION_ERROR_TITLE_REQUIRED, {
+                  minLength: MIN_TASK_LENGTH,
+                })
+              : undefined
+          }
         />
       </Section>
 
       <Divider className={styles.separator} />
 
-      <Section title="Where should they do it?">
+      <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_CHANNEL)}>
         <ChannelPicker channels={availableChannels} value={channelId} onChange={setChannelId} />
 
         <Text variant="body-xs/medium" color="text-muted">
-          Channels must be viewable by @everyone
+          {intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_CHANNEL_EXPLAINER)}
         </Text>
       </Section>
 
@@ -153,19 +160,23 @@ export const NewMemberTaskModal = ({
       <TaskIconField value={picture} onChange={setPicture} guildId={guildId} emojiGuilds={emojiGuilds} />
       <Divider className={styles.separator} />
 
-      <Section title="This task is complete when:">
+      <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TYPE)}>
         <RadioGroup
           value={action}
           onChange={setAction}
           options={[
-            { value: TaskAction.View, name: 'Member visits the channel', disabled: !isAllowed(TaskAction.View) },
+            {
+              value: TaskAction.View,
+              name: intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_VIEW),
+              disabled: !isAllowed(TaskAction.View),
+            },
             { value: TaskAction.Chat, name: describeChatting(channel), disabled: !isAllowed(TaskAction.Chat) },
           ]}
         />
 
         {action !== undefined && !isActionAllowed && (
           <Text variant="body-xs/normal" color="text-feedback-critical" role="alert">
-            {PERMISSION_ERRORS[action]}
+            {intl.string(PERMISSION_ERRORS[action])}
           </Text>
         )}
       </Section>

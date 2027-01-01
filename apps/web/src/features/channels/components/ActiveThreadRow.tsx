@@ -61,7 +61,7 @@ const Activity = ({ thread, lastMessage, authorColor }: Omit<ActiveThread, 'pare
       {':\u00a0'}
 
       <span className={styles.message}>
-        {content ? <Markdown content={content} preset="forumPost" /> : 'Click to see attachment'}
+        {content ? <Markdown content={content} preset="forumPost" /> : intl.string(t.REPLY_QUOTE_NO_TEXT_CONTENT)}
       </span>
 
       {SEPARATOR}

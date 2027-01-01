@@ -1,9 +1,8 @@
-import type { ReactNode } from 'react';
+import { intl, t } from '@discord/i18n';
 import { ChannelType } from 'discord-api-types/v10';
-import { Anchor, Text } from 'discord-mana';
+import { Text } from 'discord-mana';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { getChannelLabel, isThread, type ChannelSummary } from '@/shared/lib/channels';
-import { pluralize } from '@/shared/lib/pluralize';
 import { client } from '@/shared/lib/client';
 
 interface DeletedChannel {
@@ -18,25 +17,22 @@ interface DeletedChannel {
 
 const getTitle = (type: ChannelType) => {
   if (type === ChannelType.GuildCategory) {
-    return 'Delete Category';
+    return intl.string(t.DELETE_CATEGORY);
   }
 
-  return isThread(type) ? 'Delete Thread' : 'Delete Channel';
+  return isThread(type) ? intl.string(t.DELETE_THREAD) : intl.string(t.DELETE_CHANNEL);
 };
 
-const EventNote = ({ count }: { count: number }) => (
-  <Text variant="body-md/normal">
-    There {count === 1 ? 'is ' : 'are '}
-    <strong>{count}</strong> {count === 1 ? 'Event' : 'Events'} associated with this channel. Deleting this channel will
-    also delete the {count === 1 ? 'Event' : 'Events'}.
-  </Text>
-);
+const describeChannel = (channel: ChannelSummary, subscriberCount: number) => {
+  const channelName = getChannelLabel(channel);
 
-const SubscriberNote = ({ count }: { count: number }) => (
-  <>
-    You have <strong>{pluralize(count, 'subscriber')}</strong> that will lose access to this channel.{' '}
-  </>
-);
+  return subscriberCount > 0
+    ? intl.format(t.GUILD_ROLE_SUBSCRIPTIONS_DELETE_CHANNEL_BODY, {
+        channelName,
+        numGuildRoleSubscriptionMembers: subscriberCount,
+      })
+    : intl.format(t.DELETE_CHANNEL_BODY, { channelName });
+};
 
 interface DeletedPost {
   post: Pick<ChannelSummary, 'id' | 'name'>;
@@ -49,38 +45,16 @@ interface DeletedPost {
 
 const describePost = ({ post, canDeletePost, hasReplies }: DeletedPost) => {
   if (!canDeletePost) {
-    return 'Are you sure you want to delete your message? Since other members have replied to your post, only your original message will be deleted. This cannot be undone.';
+    return intl.string(t.DELETE_FORUM_POST_OP_WITH_REPLIES_CONFIRM_BODY);
   }
 
-  return (
-    <>
-      Are you sure you want to delete <strong>{post.name}</strong>?{' '}
-      {hasReplies && 'All message replies will also be deleted. '}This cannot be undone.
-    </>
-  );
+  return intl.format(hasReplies ? t.DELETE_FORUM_POST_CONFIRM_BODY : t.DELETE_FORUM_POST_OP_CONFIRM_BODY, {
+    postName: post.name ?? '',
+  });
 };
 
 /** What still needs the channel. */
 export type DeletionBlocker = 'onboarding' | 'todo' | 'resource' | 'updates';
-
-const BLOCKERS: Record<DeletionBlocker, (linkTo: (page: string) => ReactNode) => ReactNode> = {
-  onboarding: () => 'Deleting this channel will make your server incompatible with Community Onboarding.',
-
-  todo: (linkTo) => (
-    <>You must remove or replace the To Do in {linkTo('Onboarding')} before this channel can be deleted.</>
-  ),
-
-  resource: (linkTo) => (
-    <>You must remove or replace the Resource in {linkTo('Onboarding')} before this channel can be deleted.</>
-  ),
-
-  updates: (linkTo) => (
-    <>
-      Community Servers are required to have a Community Updates channel where Discord can send important community
-      server updates. You must designate another inside {linkTo('Overview')} before this channel can be deleted.
-    </>
-  ),
-};
 
 interface BlockedDeletion {
   blocker: DeletionBlocker;
@@ -89,6 +63,25 @@ interface BlockedDeletion {
   onOpenSettings: () => void;
 }
 
+const describeBlocker = ({ blocker, onOpenSettings: onClick }: BlockedDeletion) => {
+  switch (blocker) {
+    case 'onboarding':
+      return intl.string(t.DELETE_DEFAULT_CHANNEL_BODY);
+
+    case 'todo':
+      return intl.format(t.DESIGNATE_OTHER_CHANNEL_GUIDE_TODO, { onClick });
+
+    case 'resource':
+      return intl.format(t.DESIGNATE_OTHER_CHANNEL_GUIDE_RESOURCE, { onClick });
+
+    case 'updates':
+      return intl.format(t.DESIGNATE_OTHER_CHANNEL_WITH_REASON, {
+        reason: intl.string(t.DELETE_UPDATES_CHANNEL_BODY),
+        onClick,
+      });
+  }
+};
+
 export const deleteConfirms = {
   deleteChannel: defineConfirm(({ channel, eventCount = 0, subscriberCount = 0 }: DeletedChannel) => {
     const title = getTitle(channel.type);
@@ -96,14 +89,14 @@ export const deleteConfirms = {
     return {
       size: 'sm',
       title,
-      subtitle: (
-        <>
-          Are you sure you want to delete <strong>{getChannelLabel(channel)}</strong>?{' '}
-          {subscriberCount > 0 && <SubscriberNote count={subscriberCount} />}
-          This cannot be undone.
-        </>
+      subtitle: describeChannel(channel, subscriberCount),
+
+      children: eventCount > 0 && (
+        <Text variant="body-md/normal">
+          {intl.format(t.GUILD_EVENT_CHANNEL_DELETE_GUILD_EVENTS, { count: eventCount })}
+        </Text>
       ),
-      children: eventCount > 0 && <EventNote count={eventCount} />,
+
       confirmText: title,
       onConfirm: () => client.channels.delete(channel.id),
     };
@@ -111,7 +104,7 @@ export const deleteConfirms = {
 
   deletePost: defineConfirm((props: DeletedPost) => {
     const { post, canDeletePost } = props;
-    const title = canDeletePost ? 'Delete Post' : 'Delete Message';
+    const title = canDeletePost ? intl.string(t.DELETE_FORUM_POST) : intl.string(t.DELETE_MESSAGE);
 
     return {
       title,
@@ -123,11 +116,8 @@ export const deleteConfirms = {
     };
   }),
 
-  cannotDeleteChannel: defineAlert(({ blocker, onOpenSettings }: BlockedDeletion) => ({
-    title: 'Cannot Delete Channel',
-
-    subtitle: BLOCKERS[blocker]((page) => (
-      <Anchor onClick={onOpenSettings}>Server Settings &gt; Community &gt; {page}</Anchor>
-    )),
+  cannotDeleteChannel: defineAlert((props: BlockedDeletion) => ({
+    title: intl.string(t.CANNOT_DELETE_CHANNEL),
+    subtitle: describeBlocker(props),
   })),
 };

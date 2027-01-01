@@ -56,17 +56,17 @@ export const CreatePrivateChannelModal = ({
   return (
     <FormModal
       {...props}
-      title="Create Channel"
+      title={intl.string(t.CREATE_CHANNEL)}
       cancelText={null}
       actionBarInput={<TextButton text={intl.string(t.BACK)} onClick={props.onClose} />}
-      submitText="Save"
+      submitText={intl.string(t.SAVE)}
       canSubmit={name.trim() !== ''}
       onSubmit={create}
     >
       <Stack gap={16}>
         <Select
-          label="Category"
-          placeholder="Select a category"
+          label={intl.string(t.CATEGORY)}
+          placeholder={intl.string(t.CREATE_CHANNEL_MODAL_CATEGORY_PLACEHOLDER)}
           selectionMode="single"
           fullWidth
           clearable
@@ -80,7 +80,7 @@ export const CreatePrivateChannelModal = ({
         />
 
         <RadioGroup
-          label="Channel Type"
+          label={intl.string(t.CHANNEL_TYPE)}
           options={createTypeOptions(TYPES.filter((option) => canCreateType(option, guild, member)))}
           value={type}
           onChange={changeType}

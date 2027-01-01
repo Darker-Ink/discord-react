@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
 
@@ -15,14 +16,9 @@ export const ShowAllChannelsModal = ({ onShowAll, onDontShowAgain, ...props }: S
   return (
     <ConfirmModal
       {...props}
-      title="Trying to reorder channels?"
-      subtitle={
-        <>
-          Turn on <strong>Show All Channels</strong> in your server menu. You can reorder channels when this view is
-          enabled.
-        </>
-      }
-      confirmText="Take Me There"
+      title={intl.string(t.GUILD_SIDEBAR_REORDER_DIALOG_TITLE)}
+      subtitle={intl.format(t.GUILD_SIDEBAR_REORDER_DESCRIPTION, {})}
+      confirmText={intl.string(t.GUILD_SIDEBAR_REORDER_CONFIRM)}
       variant="primary"
       checkboxProps={{ checked: dontShowAgain, onChange: setDontShowAgain }}
       onConfirm={onShowAll}

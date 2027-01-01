@@ -1,6 +1,8 @@
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { deleteConfirms } from './lib/deleteConfirms';
+import { getFollowedTitle } from './lib/getFollowedTitle';
 import { listConfirms } from './lib/listConfirms';
 import { permissionConfirms } from './lib/permissionConfirms';
 
@@ -33,9 +35,9 @@ export const channelModals = {
   ),
 
   followed: defineAlert(() => ({
-    title: "What a nice addition to your server. Lookin' real spiffy in here.",
-    subtitle: 'The most important updates from this channel will now show up directly in your server. Enjoy!',
-    buttonText: 'Got it!',
+    title: getFollowedTitle(),
+    subtitle: intl.string(t.FOLLOW_SUCCESS_MODAL_BODY),
+    buttonText: intl.string(t.TUTORIAL_CLOSE),
   })),
 
   forumTag: defineModal(() => import('./components/ForumTagModal').then((module) => module.ForumTagModal)),
@@ -79,8 +81,8 @@ export const channelModals = {
   ),
 
   voiceChannelFull: defineAlert(() => ({
-    title: 'Channel is full',
-    subtitle: 'Sorry, this channel has the max number of people!',
+    title: intl.string(t.UNABLE_TO_JOIN_CHANNEL_FULL_MODAL_HEADER),
+    subtitle: intl.string(t.UNABLE_TO_JOIN_CHANNEL_FULL_MODAL_BODY),
   })),
 
   unlinkChannel: defineModal(() =>
@@ -89,21 +91,16 @@ export const channelModals = {
 
   removeChannelLink: defineConfirm(
     ({ channel, application }: { channel: { id: string }; application: { name: string } }) => ({
-      title: 'Remove Channel Link',
-      subtitle: (
-        <>
-          Are you sure you want to stop syncing messages with <strong>{application.name}</strong>? You can set up a
-          channel link again later.
-        </>
-      ),
-      confirmText: 'Confirm',
+      title: intl.string(t.LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE),
+      subtitle: intl.format(t.LINKED_LOBBY_STOP_SYNCING_ALERT_BODY, { applicationName: application.name }),
+      confirmText: intl.string(t.CONFIRM),
       variant: 'primary',
 
       onConfirm: async (setError) => {
         try {
           await client.channels.unlinkLobby(channel.id);
         } catch (error) {
-          setError('Oops! Something went wrong while trying to unlink this channel. Please try again later.');
+          setError(intl.string(t.LINKED_LOBBY_STOP_SYNCING_ERROR));
 
           throw error;
         }

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { GameControllerIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
@@ -25,21 +26,17 @@ interface UnlinkChannelModalProps extends ModalRenderProps {
   onContinue: () => void;
 }
 
-const Name = ({ children }: { children: ReactNode }) => (
-  <Text tag="span" variant="body-md/semibold" color="text-subtle">
-    {children}
+const renderName = (text: ReactNode, key: string) => (
+  <Text key={key} tag="span" variant="body-md/semibold" color="text-subtle">
+    {text}
   </Text>
 );
 
-const LinkDate = ({
-  linkedAt,
-  linkedBy,
-}: Required<Pick<UnlinkChannelModalProps, 'linkedAt'>> & { linkedBy?: string }) => (
-  <Text variant="body-sm/normal" color="text-subtle">
-    Added {linkedBy && 'by '}
-    <strong>{linkedBy}</strong> on {linkedAt.toLocaleDateString(undefined, { dateStyle: 'medium' })}
-  </Text>
-);
+const describeLink = (linkedAtDate: Date, username?: string) => {
+  return username
+    ? intl.format(t.LINKED_LOBBY_LINKED_BY, { username, linkedAtDate })
+    : intl.formatToPlainString(t.LINKED_LOBBY_LINKED_ON, { linkedAtDate });
+};
 
 /** Shows which game a channel is linked to, before the link is removed. */
 export const UnlinkChannelModal = ({
@@ -55,11 +52,11 @@ export const UnlinkChannelModal = ({
   <Modal
     {...props}
     onClose={onClose}
-    title="Unlink Channel"
+    title={intl.string(t.LINKED_LOBBY_UNLINK_CHANNEL)}
     actions={[
-      { text: 'Cancel', variant: 'secondary', onClick: onClose },
+      { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose },
       {
-        text: 'Unlink Channel',
+        text: intl.string(t.LINKED_LOBBY_UNLINK_CHANNEL),
         variant: 'critical-primary',
 
         onClick: () => {
@@ -85,18 +82,30 @@ export const UnlinkChannelModal = ({
 
         <div className={styles.details}>
           <Text variant="body-md/normal" color="text-subtle">
-            Linked to <Name>{chatName}</Name>
-            {chatName && ' in '}
-            <Name>{application.name}</Name>
+            {chatName
+              ? intl.format(t.LINKED_LOBBY_LINKED_TO_CHAT_IN_APPLICATION, {
+                  chatName,
+                  applicationName: application.name,
+                  chatHook: renderName,
+                  applicationHook: renderName,
+                })
+              : intl.format(t.LINKED_LOBBY_LINKED_TO_APPLICATION, {
+                  applicationName: application.name,
+                  applicationHook: renderName,
+                })}
           </Text>
 
-          {linkedAt && <LinkDate linkedAt={linkedAt} linkedBy={linkedBy} />}
+          {linkedAt && (
+            <Text variant="body-sm/normal" color="text-subtle">
+              {describeLink(linkedAt, linkedBy)}
+            </Text>
+          )}
         </div>
       </div>
     </div>
 
     <Text className={styles.note} variant="body-md/medium" color="text-subtle">
-      Messages stop syncing right away, but the channel and its history stay.
+      {intl.string(t.LINKED_LOBBY_UNLINK_CHANNEL_BODY)}
     </Text>
   </Modal>
 );

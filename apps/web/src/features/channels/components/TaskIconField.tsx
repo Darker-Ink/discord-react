@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useId, useRef, useState, type ChangeEvent } from 'react';
 import {
   Emoji,
@@ -55,17 +56,17 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
   };
 
   const renderMenu = (closePopout: () => void) => (
-    <Menu navId="task-icon" aria-label="Actions" onClose={closePopout}>
+    <Menu navId="task-icon" aria-label={intl.string(t.ACTIONS)} onClose={closePopout}>
       <MenuItem
         id="emoji"
-        label="Choose Emoji"
+        label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_EMOJI)}
         leadingAccessory={{ type: 'icon', icon: ReactionIcon }}
         action={() => setPickingEmoji(true)}
       />
 
       <MenuItem
         id="upload"
-        label="Upload Icon"
+        label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_UPLOAD)}
         leadingAccessory={{ type: 'icon', icon: UploadIcon }}
         action={() => fileRef.current?.click()}
       />
@@ -74,7 +75,7 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
         <MenuItem
           id="clear"
           color="danger"
-          label="Remove Image"
+          label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_REMOVE)}
           leadingAccessory={{ type: 'icon', icon: TrashIcon }}
           action={clear}
         />
@@ -86,11 +87,11 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
     <div className={styles.field}>
       <div>
         <Heading id={titleId} variant="heading-sm/semibold" color="text-strong">
-          Upload a custom thumbnail
+          {intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON)}
         </Heading>
 
         <Text variant="body-xs/medium" color="text-muted">
-          72x72 minimum. 1:1 aspect ratio. PNG, JPG
+          {intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_ICON_EXPLAINER)}
         </Text>
       </div>
 
@@ -123,7 +124,7 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
                   trigger.onClick?.(event);
                 }}
                 type="button"
-                aria-label={hasIcon ? 'Edit' : 'Select'}
+                aria-label={hasIcon ? intl.string(t.EDIT) : intl.string(t.SELECT)}
                 aria-describedby={titleId}
                 aria-haspopup="menu"
                 variant={hasIcon ? 'overlay-secondary' : 'secondary'}
