@@ -1,6 +1,6 @@
 import type { APIRole } from 'discord-api-types/v10';
 import type { GuildBundle } from '@core/gateway/normalize';
-import type { GuildJoinRequest, GuildProperties, JoinRequestStatus } from '@core/types';
+import type { GameServer, GuildJoinRequest, GuildProperties, JoinRequestStatus } from '@core/types';
 
 /** A server that isn't allowed where the user is. */
 export interface RestrictedGuild {
@@ -37,6 +37,12 @@ export interface GuildEvents {
   GUILD_DELETE: RestrictedGuild & { unavailable?: boolean; geo_restricted?: boolean };
 
   GUILD_PRUNE_UPDATE: { guild_id: string; prune: PruneProgress };
+
+  /** Without a server it's one that the user pays for, with a plan of their own. */
+  GAME_SERVER_CREATE: { guild_id?: string | null; game_server: GameServer };
+
+  GAME_SERVER_UPDATE: { guild_id?: string | null; game_server: GameServer };
+  GAME_SERVER_DELETE: { guild_id?: string | null; game_server_id: string };
 
   /** About requests of the user, and of others where the user can answer them. */
   GUILD_JOIN_REQUEST_CREATE: JoinRequestPayload;

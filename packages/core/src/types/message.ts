@@ -1,5 +1,6 @@
 import type { APIMessage, APIReaction, APIStickerItem, PollLayoutType } from 'discord-api-types/v10';
 import type { Member } from './guild';
+import type { ServerHubNews } from './serverHub';
 import type { User } from './user';
 
 export interface OutgoingFile {
@@ -109,6 +110,9 @@ export interface Message extends Omit<APIMessage, 'author' | 'nonce' | 'referenc
 
   /** The message a reply is for. Null when it was deleted, undefined when Discord didn't send it. */
   referenced_message?: Message | null;
+
+  /** Only on messages from the server's hub. */
+  guild_space_data?: ServerHubNews | null;
 
   /** Only on messages this client is sending or failed to send. */
   sendState?: 'sending' | 'failed';

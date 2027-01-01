@@ -12,6 +12,8 @@ import { createGamesStore } from './games';
 import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
 import { createFeatureReadStatesStore } from './featureReadStates';
+import { createGameOrganizationsStore } from './gameOrganizations';
+import { createGameServersStore } from './gameServers';
 import { createGuildsStore } from './guilds';
 import { createExpressionsStore } from './expressions';
 import { createGuildProfilesStore } from './guildProfiles';
@@ -21,6 +23,7 @@ import { createInvitesStore } from './invites';
 import { createJoinRequestsStore } from './joinRequests';
 import { createMemberVerificationStore } from './memberVerification';
 import { createOnboardingStore } from './onboarding';
+import { createServerHubsStore } from './serverHubs';
 import { createServerListsStore } from './serverLists';
 import { createWelcomeScreensStore } from './welcomeScreens';
 import { createGuildSettingsStore } from './guildSettings';
@@ -118,6 +121,9 @@ export const createStores = (dispatcher: AppDispatcher) => {
     sounds: createSoundsStore(dispatcher),
     topExpressions: createTopExpressionsStore(dispatcher),
     guildProfiles: createGuildProfilesStore(dispatcher),
+    serverHubs: createServerHubsStore(dispatcher),
+    gameServers: createGameServersStore(dispatcher),
+    gameOrganizations: createGameOrganizationsStore(dispatcher),
     welcomeScreens: createWelcomeScreensStore(dispatcher),
     memberVerification: createMemberVerificationStore(dispatcher),
     joinRequests: createJoinRequestsStore(dispatcher),

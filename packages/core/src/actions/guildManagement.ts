@@ -7,7 +7,8 @@ import type {
   RESTPostAPIGuildsJSONBody,
 } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
-import type { GuildProfile } from '@core/types';
+import { toLoaded } from '@core/lib';
+import type { GameActivity, GuildProfile, GuildProfileChanges } from '@core/types';
 import type { ActionContext } from './context';
 
 /** The ids only have to be unique within the request, Discord replaces them. */
@@ -47,7 +48,7 @@ export interface GuildWidget {
 }
 
 /** Making servers, changing them as a whole, and getting rid of them. The changes arrive with a `GUILD_UPDATE`. */
-export const createGuildManagementActions = ({ rest }: ActionContext) => ({
+export const createGuildManagementActions = ({ rest, dispatcher }: ActionContext) => ({
   /** It arrives with a `GUILD_CREATE` event. */
   create: (guild: NewGuild) => rest.post<APIGuild>(Routes.guilds.all, { body: guild }),
 
@@ -74,9 +75,23 @@ export const createGuildManagementActions = ({ rest }: ActionContext) => ({
   /** What people who aren't in it see. */
   getPreview: (guildId: string) => rest.get<APIGuildPreview>(Routes.guilds.preview(guildId)),
 
-  updateProfile: (guildId: string, changes: Partial<GuildProfile>) => {
-    return rest.patch<GuildProfile>(Routes.guilds.profile(guildId), { body: changes });
+  updateProfile: async (guildId: string, changes: GuildProfileChanges) => {
+    const profile = await rest.patch<GuildProfile>(Routes.guilds.profile(guildId), { body: changes });
+
+    dispatcher.dispatch('GUILD_PROFILE_CHANGE', { guildId, profile: toLoaded(profile) });
   },
+
+  /** The games that members play the most, to pick from for the profile. */
+  getTopGames: async (guildId: string) => {
+    const { top_games: games } = await rest.get<{ top_games: (GameActivity & { game_application_id: string })[] }>(
+      Routes.guilds.topGames(guildId),
+    );
+
+    return games;
+  },
+
+  /** The ids of the channels that are read the most, for picking the ones that new members start with. */
+  getTopReadChannels: (guildId: string) => rest.get<string[]>(Routes.guilds.topReadChannels(guildId)),
 
   getWidget: (guildId: string) => rest.get<GuildWidget>(Routes.guilds.widget(guildId)),
 

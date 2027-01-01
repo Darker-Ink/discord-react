@@ -1,7 +1,7 @@
 import type { ActionContext } from '@core/actions/context';
 import { MINUTE, Opcode, SECOND } from '@core/constants';
 import { chunk } from '@core/lib';
-import type { Message } from '@core/types';
+import type { Message, ServerHubNews } from '@core/types';
 
 /** In one request. */
 const MAX_USERS = 100;
@@ -30,15 +30,23 @@ const createRequests = (): GuildRequests => ({
   refreshedAt: new Map(),
 });
 
+const getNewsUserIds = ({ leaderboard, music, whiteboard_busy: whiteboard }: ServerHubNews) => {
+  const ids = [leaderboard?.user_id, leaderboard?.secondary_user_id, music?.user_id];
+
+  return [...ids.flatMap((id) => id ?? []), ...(whiteboard?.sampled_user_ids ?? [])];
+};
+
 const getUserIds = ({
   author,
   mentions = [],
   webhook_id: webhookId,
   referenced_message: replied,
+  guild_space_data: news,
 }: Message): string[] => [
   ...(webhookId ? [] : [author.id]),
   ...mentions.map(({ id }) => id),
   ...(replied ? getUserIds(replied) : []),
+  ...(news ? getNewsUserIds(news) : []),
 ];
 
 /** Asks the gateway for members by id. What's asked for at the same time goes out together. */

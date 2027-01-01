@@ -1,4 +1,5 @@
 import type { APIEmoji, APIGuild, APIGuildMember, APIRole, APIStageInstance, APISticker } from 'discord-api-types/v10';
+import type { ServerHubSettings } from './serverHub';
 import type { DisplayNameStyles } from './user';
 
 /** What servers bought with boosts one by one, in place of what comes with a level. */
@@ -18,6 +19,12 @@ export interface GuildProperties extends Omit<APIGuild, 'roles' | 'emojis' | 'st
 
   /** People need this role to write. */
   verification_role_id?: string | null;
+
+  /** Missing or null where there is no hub. */
+  guild_space_settings?: ServerHubSettings | null;
+
+  /** The guild or clan in a game that the server belongs to. */
+  linked_game_organization?: { application_id: string; game_organization_id: string } | null;
 }
 
 export interface Guild extends GuildProperties {

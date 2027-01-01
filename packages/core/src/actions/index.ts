@@ -13,6 +13,8 @@ import { createDiscoveryActions } from './discovery';
 import { createDraftActions } from './drafts';
 import { createExpressionActions } from './expressions';
 import { createGameActions } from './games';
+import { createGameOrganizationActions } from './gameOrganizations';
+import { createGameServerActions } from './gameServers';
 import { createGifActions } from './gifs';
 import { createGuildListActions } from './guildList';
 import { createGuildManagementActions } from './guildManagement';
@@ -20,6 +22,7 @@ import { createGuildSettingsActions } from './guildSettings';
 import { createGuildTemplateActions } from './guildTemplates';
 import { createIdleActions } from './idle';
 import { createIncidentActions } from './incidents';
+import { createInsightActions } from './insights';
 import { createIntegrationActions } from './integrations';
 import { createInteractionActions, createInteractionSender } from './interactions';
 import { createInboxActions } from './inbox';
@@ -38,6 +41,7 @@ import { createPresenceActions } from './presences';
 import { createRelationshipActions } from './relationships';
 import { createReportActions } from './reports';
 import { createRoleActions } from './roles';
+import { createServerHubActions } from './serverHubs';
 import { createServerListActions } from './serverLists';
 import { createScheduledMessageActions } from './scheduledMessages';
 import { createSearchActions } from './search';
@@ -73,6 +77,7 @@ export type * from './gifs';
 export type * from './guildManagement';
 export type { TemplateDetails } from './guildTemplates';
 export type { IncidentActions, RaidOutcome } from './incidents';
+export { hasInsights } from './insights';
 export type * from './integrations';
 export type { GuildCommandPermissions } from './commands';
 export { InteractionError, type ComponentInteraction, type UsedCommand } from './interactions';
@@ -137,12 +142,15 @@ export const createActions = (context: ActionContext) => {
     drafts: createDraftActions(context),
     expressions: createExpressionActions(context),
     games,
+    gameOrganizations: createGameOrganizationActions(context),
+    gameServers: createGameServerActions(context),
     gifs: createGifActions(context),
     guildList: createGuildListActions(context, settings),
     guilds: { ...createGuildSettingsActions(context), ...createGuildManagementActions(context) },
     guildTemplates: createGuildTemplateActions(context),
     idle: createIdleActions(context),
     incidents: createIncidentActions(context),
+    insights: createInsightActions(context),
     integrations: createIntegrationActions(context),
     interactions: createInteractionActions(context, sender, uploader),
     inbox: createInboxActions(context, settings),
@@ -160,6 +168,7 @@ export const createActions = (context: ActionContext) => {
     relationships: createRelationshipActions(context),
     reports: createReportActions(context),
     roles: createRoleActions(context),
+    serverHubs: createServerHubActions(context),
     serverLists: createServerListActions(context),
     search: createSearchActions(context),
     settings,

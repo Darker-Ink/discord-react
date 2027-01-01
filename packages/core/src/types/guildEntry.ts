@@ -1,4 +1,5 @@
 import type { APIPartialEmoji, GuildOnboardingMode, GuildOnboardingPromptType } from 'discord-api-types/v10';
+import type { GuildVisibility } from '@core/constants';
 import type { PartialUser } from './user';
 
 /** What's known of a server that the user isn't in. */
@@ -61,6 +62,21 @@ export interface GuildJoinRequest {
   interview_channel_id?: string | null;
 }
 
+/** What a server is about, in a word or two. There are up to 5, in the order of `position`. */
+export interface GuildTrait {
+  label: string;
+  position: number;
+  emoji_id?: string | null;
+  emoji_name?: string | null;
+  emoji_animated?: boolean;
+}
+
+/** How much the members play a game. */
+export interface GameActivity {
+  activity_level: number;
+  activity_score: number;
+}
+
 /** What's shown of a server to people who may not be in it. */
 export interface GuildProfile {
   id: string;
@@ -71,18 +87,13 @@ export interface GuildProfile {
   online_count: number;
   member_count: number;
   brand_color_primary?: string | null;
-  visibility: number;
-
-  traits: {
-    label: string;
-    position: number;
-    emoji_id?: string | null;
-    emoji_name?: string | null;
-    emoji_animated?: boolean;
-  }[];
-
+  visibility: GuildVisibility;
+  traits: GuildTrait[];
   game_application_ids?: string[];
-  game_activity?: Record<string, { activity_level: number; activity_score: number }>;
+
+  /** By the ids in `game_application_ids`. */
+  game_activity?: Record<string, GameActivity>;
+
   features?: string[];
 
   /** The server tag, like `MANA`. Null without one. */
@@ -94,6 +105,26 @@ export interface GuildProfile {
   badge_color_secondary?: string | null;
   premium_subscription_count: number;
   premium_tier: number;
+}
+
+/** Images are data URIs, and null removes them. */
+export interface GuildProfileChanges extends Partial<
+  Pick<
+    GuildProfile,
+    | 'name'
+    | 'description'
+    | 'visibility'
+    | 'brand_color_primary'
+    | 'traits'
+    | 'game_application_ids'
+    | 'tag'
+    | 'badge'
+    | 'badge_color_primary'
+    | 'badge_color_secondary'
+  >
+> {
+  icon?: string | null;
+  custom_banner?: string | null;
 }
 
 export interface OnboardingOption {

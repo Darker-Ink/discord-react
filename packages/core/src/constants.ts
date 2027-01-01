@@ -439,7 +439,11 @@ export const Routes = {
     /** What people who aren't in it see. */
     profile: (guildId: string) => route`/guilds/${guildId}/profile`,
 
-    profileVisibility: (guildId: string) => route`/guilds/${guildId}/profile/visibility`,
+    /** The games that its members play the most. */
+    topGames: (guildId: string) => route`/guilds/${guildId}/top-games`,
+
+    topReadChannels: (guildId: string) => route`/guilds/${guildId}/top-read-channels`,
+    gameOrganization: (guildId: string) => route`/guilds/${guildId}/game-organizations`,
 
     /** The code that confirms a new owner. */
     ownershipCode: (guildId: string) => route`/guilds/${guildId}/pincode`,
@@ -508,6 +512,31 @@ export const Routes = {
     },
 
     voiceState: (guildId: string, userId: string) => route`/guilds/${guildId}/voice-states/${userId}`,
+  },
+
+  /** How a server is doing, for those who run it. */
+  insights: {
+    engagement: (guildId: string) => route`/guilds/${guildId}/analytics/engagement/overview`,
+    growth: (guildId: string) => route`/guilds/${guildId}/analytics/growth-activation/overview`,
+    retention: (guildId: string) => route`/guilds/${guildId}/analytics/growth-activation/retention`,
+  },
+
+  /** The "Server Hub", a page with widgets. The API calls it a space. */
+  serverHubs: {
+    root: (guildId: string) => route`/guilds/${guildId}/space`,
+    settings: (guildId: string) => route`/guilds/${guildId}/space/settings`,
+
+    /** The widgets that can be added. */
+    catalog: (guildId: string) => route`/guilds/${guildId}/space/widgets/catalog`,
+
+    /** What the widgets show. */
+    widgets: (guildId: string) => route`/guilds/${guildId}/space/widgets/hydrate`,
+  },
+
+  /** Servers of games like Minecraft that members can play on. */
+  gameServers: {
+    all: (guildId: string) => route`/guilds/${guildId}/game-servers`,
+    wake: (guildId: string, serverId: string) => route`/guilds/${guildId}/game-servers/${serverId}/wake`,
   },
 
   members: {
@@ -738,6 +767,10 @@ export const ErrorCode = {
   TooManyFriends: 30002,
   TooManyReactions: 30010,
   TooManyAttachments: 30015,
+
+  /** The server is too small for insights. */
+  TooFewMembers: 30029,
+
   TotalUploadSizeTooLarge: 30053,
   TooManyBlockedUsers: 30059,
   TooManyFriendRequests: 30078,
@@ -891,6 +924,9 @@ export const MAX_ATTACHMENTS = 10;
 /** All files of a message together. */
 export const MAX_ATTACHMENTS_SIZE = 500 * MEGABYTE;
 
+/** Missing in discord-api-types: news from a server's hub, like a new leader of the leaderboard. */
+export const SERVER_HUB_MESSAGE_TYPE = 69;
+
 /** The ones that show another message above their own. */
 export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([
   MessageType.Reply,
@@ -902,6 +938,9 @@ export const MESSAGE_TYPES_WITH_REFERENCE: ReadonlySet<MessageType> = new Set([
 
 /** Features that only matter to clients, so Discord doesn't document them. The others are in `GuildFeature`. */
 export const ClientGuildFeature = {
+  /** It has at least one, see `gameServers`. */
+  GameServers: 'GAME_SERVERS',
+
   GuildOnboarding: 'GUILD_ONBOARDING',
 
   /** It may be off by now. */
@@ -913,6 +952,60 @@ export const ClientGuildFeature = {
   MoreEmoji: 'MORE_EMOJI',
   NonCommunityRaidAlerts: 'NON_COMMUNITY_RAID_ALERTS',
 } as const;
+
+/** Who can see a server's profile. */
+export const GuildVisibility = {
+  NotSpecified: 0,
+  Public: 1,
+  Restricted: 2,
+  PublicWithRecruitment: 3,
+} as const;
+
+export type GuildVisibility = (typeof GuildVisibility)[keyof typeof GuildVisibility];
+
+/** Whether everyone in a server can see its hub, or only those who manage it. */
+export const ServerHubStatus = {
+  Draft: 0,
+  Published: 1,
+} as const;
+
+export type ServerHubStatus = (typeof ServerHubStatus)[keyof typeof ServerHubStatus];
+
+export const ServerHubWidgetType = {
+  /** Who plays the most. */
+  Leaderboard: 'leaderboard',
+
+  Whiteboard: 'whiteboard',
+  PopularMusic: 'popular_music',
+  ImageText: 'image_text',
+  PopularGames: 'popular_games',
+} as const;
+
+export type ServerHubWidgetType = (typeof ServerHubWidgetType)[keyof typeof ServerHubWidgetType];
+
+/** What a week of the leaderboard is about. The value of `HoursPlayed` is in milliseconds. */
+export const LeaderboardStat = {
+  HoursPlayed: 1,
+  DaysPlayed: 2,
+  UniqueGamesPlayed: 3,
+} as const;
+
+/** Missing in discord-api-types: a hidden channel where the whiteboard of a server's hub runs. */
+export const SERVER_HUB_CHANNEL_TYPE = 20;
+
+export const GameServerStatus = {
+  Starting: 'starting',
+  StartupFailed: 'startup_failed',
+  MissingStock: 'missing_stock',
+  Sleeping: 'sleeping',
+  Offline: 'offline',
+  Suspended: 'suspended',
+  Online: 'online',
+  Deleted: 'deleted',
+  ProviderErrored: 'provider_errored',
+} as const;
+
+export type GameServerStatus = (typeof GameServerStatus)[keyof typeof GameServerStatus];
 
 export interface BoostLevelLimits {
   /** How many boosts the level takes. */
