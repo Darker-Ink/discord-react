@@ -1,4 +1,4 @@
-import { GuildSettingsFlags, NotificationLevel, Opcode } from '@core/constants';
+import { GuildSettingsFlags, NotificationLevel, Opcode, Routes } from '@core/constants';
 import { getOverride } from '@core/unreads';
 import type { ChannelOverride, GuildSettings } from '@core/types';
 import type { ActionContext } from './context';
@@ -77,7 +77,7 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
     });
 
     try {
-      await rest.patch(`/users/@me/guilds/${guildId}/settings`, {
+      await rest.patch(Routes.me.guildSettings(guildId), {
         body: { ...update, ...(overrides.length > 0 && { channel_overrides: keyByChannel(overrides) }) },
       });
     } catch {
@@ -187,7 +187,7 @@ export const createGuildActions = ({ rest, gateway, dispatcher, stores }: Action
         const chunk = readStates.slice(start, start + MAX_READ_STATES);
 
         // If it fails, the next one that works covers it.
-        await rest.post('/read-states/ack-bulk', { body: { read_states: chunk } }).catch(() => undefined);
+        await rest.post(Routes.readStates.bulk, { body: { read_states: chunk } }).catch(() => undefined);
       }
     },
   };

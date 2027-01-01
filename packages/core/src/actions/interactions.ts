@@ -1,3 +1,4 @@
+import { Routes } from '@core/constants';
 import { InteractionType } from 'discord-api-types/v10';
 import type { InteractionResult } from '@core/events';
 import { createSnowflake } from '@core/lib';
@@ -48,7 +49,7 @@ export const createInteractionActions = ({ rest, dispatcher }: ActionContext) =>
       const nonce = createSnowflake();
       const result = waitForResult(nonce);
 
-      const request = rest.post('/interactions', {
+      const request = rest.post(Routes.messages.interactions, {
         body: {
           type: InteractionType.MessageComponent,
           nonce,

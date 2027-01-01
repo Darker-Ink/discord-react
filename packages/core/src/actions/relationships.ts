@@ -1,9 +1,9 @@
-import { RelationshipType } from '@core/constants';
+import { RelationshipType, Routes } from '@core/constants';
 import type { ActionContext } from './context';
 
 export const createRelationshipActions = ({ rest }: ActionContext) => {
   // The gateway updates the store after each of these.
-  const getPath = (userId: string) => `/users/@me/relationships/${userId}`;
+  const getPath = (userId: string) => Routes.relationships.root(userId);
 
   return {
     /** Sends a friend request, or accepts theirs. */

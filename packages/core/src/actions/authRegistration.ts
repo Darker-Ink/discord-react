@@ -1,3 +1,4 @@
+import { Routes } from '@core/constants';
 import type { Rest } from '@core/rest';
 
 export interface Registration {
@@ -37,11 +38,11 @@ export interface LocationMetadata {
 }
 
 export const createRegistrationActions = (rest: Rest, start: (token: string) => void) => ({
-  getLocationMetadata: () => rest.get<LocationMetadata>('/auth/location-metadata', { withoutToken: true, retries: 2 }),
+  getLocationMetadata: () => rest.get<LocationMetadata>(Routes.auth.locationMetadata, { withoutToken: true, retries: 2 }),
 
   /** Makes an account and logs in with it. */
   register: async ({ globalName, dateOfBirth, wantsEmails, invite, ...registration }: Registration) => {
-    const { token } = await rest.post<{ token: string }>('/auth/register', {
+    const { token } = await rest.post<{ token: string }>(Routes.auth.register, {
       body: {
         ...registration,
         fingerprint: await rest.getFingerprint(),
@@ -59,7 +60,7 @@ export const createRegistrationActions = (rest: Rest, start: (token: string) => 
   },
 
   isUsernameTaken: async (username: string) => {
-    const { taken } = await rest.post<{ taken: boolean | null }>('/unique-username/username-attempt-unauthed', {
+    const { taken } = await rest.post<{ taken: boolean | null }>(Routes.auth.isUsernameTaken, {
       body: { username },
       withoutToken: true,
     });
@@ -68,7 +69,7 @@ export const createRegistrationActions = (rest: Rest, start: (token: string) => 
   },
 
   suggestUsername: async (globalName: string) => {
-    const { username } = await rest.get<{ username: string }>('/unique-username/username-suggestions-unauthed', {
+    const { username } = await rest.get<{ username: string }>(Routes.auth.suggestUsername, {
       query: { global_name: globalName },
       withoutToken: true,
     });

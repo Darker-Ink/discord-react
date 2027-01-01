@@ -1,3 +1,4 @@
+import { ME, Routes } from '@core/constants';
 import type { RawChannel } from '@core/gateway/normalize';
 import { wait } from '@core/lib';
 import type { ThreadMember } from '@core/types';
@@ -38,7 +39,7 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
   const search = async (channelId: string, options: ThreadSearch, attempt = 1): Promise<ThreadPage> => {
     const { isArchived, name, offset = 0 } = options;
 
-    const page = await rest.get<ThreadPage>(`/channels/${channelId}/threads/search`, {
+    const page = await rest.get<ThreadPage>(Routes.threads.search(channelId), {
       query: { archived: isArchived, name, offset, limit: THREADS_PER_PAGE, sort_by: 'last_message_time' },
     });
 
@@ -57,7 +58,7 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
 
   /** The answer is applied right away, the event can take a while. */
   const update = async (channelId: string, changes: { archived?: boolean; locked?: boolean }) => {
-    const thread = await rest.patch<RawChannel>(`/channels/${channelId}`, { body: changes });
+    const thread = await rest.patch<RawChannel>(Routes.channels.root(channelId), { body: changes });
 
     dispatcher.dispatch('THREAD_UPDATE', thread);
   };
@@ -74,12 +75,12 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
     },
 
     setMuted: (channelId: string, muted: boolean, duration: number | null = null) => {
-      return rest.patch(`/channels/${channelId}/thread-members/@me/settings`, { body: createMute(muted, duration) });
+      return rest.patch(Routes.threads.ownSettings(channelId), { body: createMute(muted, duration) });
     },
 
     /** `flag` is one of `ThreadMemberFlags`. */
     setNotificationFlag: (channelId: string, flag: number) => {
-      return rest.patch(`/channels/${channelId}/thread-members/@me/settings`, { body: { flags: flag } });
+      return rest.patch(Routes.threads.ownSettings(channelId), { body: { flags: flag } });
     },
 
     /** Closes a thread or opens it again. */
@@ -96,7 +97,7 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
       await update(channelId, { locked, archived: isArchived });
     },
 
-    join: (channelId: string) => rest.post(`/channels/${channelId}/thread-members/@me`),
-    leave: (channelId: string) => rest.delete(`/channels/${channelId}/thread-members/@me`),
+    join: (channelId: string) => rest.post(Routes.threads.member(channelId, ME)),
+    leave: (channelId: string) => rest.delete(Routes.threads.member(channelId, ME)),
   };
 };

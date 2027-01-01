@@ -1,3 +1,4 @@
+import { Routes } from '@core/constants';
 import type { LogoutReason } from '@core/events';
 import { createRemoteAuth, type RemoteAuthState } from '@core/remoteAuth';
 import { createRegistrationActions } from './authRegistration';
@@ -73,7 +74,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
         exchangeTicket: async (ticket) => {
           const { encrypted_token: token } = await rest.post<{ encrypted_token: string }>(
-            '/users/@me/remote-auth/login',
+            Routes.auth.remoteAuthLogin,
             { body: { ticket }, ...FORM_REQUEST },
           );
 
@@ -87,7 +88,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
     /** Resolves with a challenge when the account has two-factor authentication. See `getLoginIssue` for the errors. */
     login: async (credentials: Credentials): Promise<MfaChallenge | null> => {
-      const response = await rest.post<LoginResponse>('/auth/login', {
+      const response = await rest.post<LoginResponse>(Routes.auth.login, {
         body: { undelete: false, ...credentials, login_source: null, gift_code_sku_id: null },
         ...FORM_REQUEST,
         retries: 2,
@@ -103,7 +104,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
     },
 
     verifyMfa: async (method: MfaMethod, code: string, { ticket, loginInstanceId }: MfaChallenge) => {
-      const { token } = await rest.post<{ token: string }>(`/auth/mfa/${method}`, {
+      const { token } = await rest.post<{ token: string }>(Routes.auth.verifyMfa(method), {
         body: { code, ticket, login_instance_id: loginInstanceId, login_source: null, gift_code_sku_id: null },
         ...FORM_REQUEST,
         retries: 2,
@@ -114,7 +115,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
     /** Resolves with the phone number it was sent to, partly hidden. */
     sendMfaSms: async ({ ticket }: MfaChallenge) => {
-      const { phone } = await rest.post<{ phone: string }>('/auth/mfa/sms/send', {
+      const { phone } = await rest.post<{ phone: string }>(Routes.auth.sendMfaSms, {
         body: { ticket },
         ...FORM_REQUEST,
       });
@@ -124,7 +125,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
     /** Resolves with a token that stands for the phone number, for `authorizeLocation` or `resetPassword`. */
     verifyPhone: async (phone: string, code: string) => {
-      const { token } = await rest.post<{ token: string }>('/phone-verifications/verify', {
+      const { token } = await rest.post<{ token: string }>(Routes.auth.verifyPhone, {
         body: { phone, code },
         ...FORM_REQUEST,
       });
@@ -134,16 +135,16 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
     /** Lets the account log in from here. The token is from the email or a phone code. */
     authorizeLocation: (token: string) => {
-      return rest.post('/auth/authorize-ip', { body: { token }, ...FORM_REQUEST });
+      return rest.post(Routes.auth.authorizeLocation, { body: { token }, ...FORM_REQUEST });
     },
 
     resendPhoneCode: (phone: string) => {
-      return rest.post('/phone-verifications/resend', { body: { phone }, ...FORM_REQUEST });
+      return rest.post(Routes.auth.resendPhoneCode, { body: { phone }, ...FORM_REQUEST });
     },
 
     /** Discord sends an email. */
     forgotPassword: async (email: string) => {
-      const { method } = await rest.post<{ method: PasswordResetMethod }>('/auth/forgot', {
+      const { method } = await rest.post<{ method: PasswordResetMethod }>(Routes.auth.forgotPassword, {
         body: { login: email },
         ...FORM_REQUEST,
       });
@@ -160,7 +161,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
       password: string,
       mfa?: { challenge: MfaChallenge; method: MfaMethod; code: string },
     ): Promise<MfaChallenge | 'login' | null> => {
-      const response = await rest.post<LoginResponse | undefined>('/auth/reset', {
+      const response = await rest.post<LoginResponse | undefined>(Routes.auth.resetPassword, {
         body: { token, password, ...(mfa && { method: mfa.method, code: mfa.code, ticket: mfa.challenge.ticket }) },
         ...FORM_REQUEST,
       });
@@ -180,7 +181,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
     /** The token is from the email. Logs in too. */
     verifyEmail: async (emailToken: string) => {
-      const { token } = await rest.post<{ token: string }>('/auth/verify', {
+      const { token } = await rest.post<{ token: string }>(Routes.auth.verifyEmail, {
         body: { token: emailToken },
         ...FORM_REQUEST,
       });
@@ -190,7 +191,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher }: Acti
 
     logout: async () => {
       // The account is gone from this device either way.
-      await rest.post('/auth/logout', { body: { provider: null, voip_provider: null } }).catch(() => undefined);
+      await rest.post(Routes.auth.logout, { body: { provider: null, voip_provider: null } }).catch(() => undefined);
 
       end('user');
     },

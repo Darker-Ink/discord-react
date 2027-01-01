@@ -1,3 +1,4 @@
+import { Routes } from '@core/constants';
 import type { createRest } from '@core/rest';
 import type { OutgoingFile } from '@core/types';
 
@@ -49,7 +50,7 @@ export const uploadFiles = async (
   const total = files.reduce((sum, { file: { size } }) => sum + size, 0);
   const sent = files.map(() => 0);
 
-  const { attachments } = await rest.post<{ attachments: UploadTarget[] }>(`/channels/${channelId}/attachments`, {
+  const { attachments } = await rest.post<{ attachments: UploadTarget[] }>(Routes.messages.attachments(channelId), {
     body: {
       files: files.map(({ file: { name, size } }, index) => ({ id: String(index), filename: name, file_size: size })),
     },

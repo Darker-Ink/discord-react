@@ -1,4 +1,4 @@
-import { ChannelType } from '@core/constants';
+import { ChannelType, ME, Routes } from '@core/constants';
 import { needsRead } from '@core/unreads';
 import { getDaysSinceEpoch, isNewer } from '@core/lib';
 import type { RawChannel } from '@core/gateway/normalize';
@@ -20,7 +20,7 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
 
     // If it fails, the next one that works covers it.
     await rest
-      .post(`/channels/${channelId}/messages/${messageId}/ack`, {
+      .post(Routes.readStates.message(channelId, messageId), {
         body: { token: null, last_viewed: getDaysSinceEpoch() },
       })
       .catch(() => undefined);
@@ -51,7 +51,7 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
 
       if (timestamp) {
         dispatcher.dispatch('CHANNEL_PINS_ACK', { channel_id: channelId, timestamp });
-        await rest.post(`/channels/${channelId}/pins/ack`).catch(() => undefined);
+        await rest.post(Routes.readStates.pins(channelId)).catch(() => undefined);
       }
     },
 
@@ -72,7 +72,7 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
         mention_count: mentionCount,
       });
 
-      await rest.post(`/channels/${channelId}/messages/${lastReadId}/ack`, {
+      await rest.post(Routes.readStates.message(channelId, lastReadId), {
         body: { token: null, manual: true, mention_count: mentionCount },
       });
     },
@@ -85,7 +85,7 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
 
       lastTyping.set(channelId, Date.now());
 
-      await rest.post(`/channels/${channelId}/typing`).catch(() => undefined);
+      await rest.post(Routes.channels.typing(channelId)).catch(() => undefined);
     },
 
     /** Call it when a message is sent, so typing the next one shows again. */
@@ -101,7 +101,7 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
         return known.id;
       }
 
-      const channel = await rest.post<RawChannel>('/users/@me/channels', { body: { recipients: [userId] } });
+      const channel = await rest.post<RawChannel>(Routes.privateChannels.all, { body: { recipients: [userId] } });
 
       dispatcher.dispatch('CHANNEL_CREATE', channel);
 
@@ -110,14 +110,14 @@ export const createChannelActions = ({ rest, dispatcher, stores }: ActionContext
 
     /** Moves a message request to the DMs. */
     acceptMessageRequest: (channelId: string) => {
-      return rest.put(`/channels/${channelId}/recipients/@me`, { body: { consent_status: CONSENT_ACCEPTED } });
+      return rest.put(Routes.privateChannels.recipient(channelId, ME), { body: { consent_status: CONSENT_ACCEPTED } });
     },
 
-    rejectMessageRequest: (channelId: string) => rest.delete(`/channels/${channelId}/recipients/@me`),
+    rejectMessageRequest: (channelId: string) => rest.delete(Routes.privateChannels.recipient(channelId, ME)),
 
     /** Leaves a group DM or hides a DM. The others in a group aren't told when it's silent. */
     close: (channelId: string, { isSilent = false } = {}) => {
-      return rest.delete(`/channels/${channelId}`, { query: { silent: isSilent } });
+      return rest.delete(Routes.channels.root(channelId), { query: { silent: isSilent } });
     },
   };
 };
