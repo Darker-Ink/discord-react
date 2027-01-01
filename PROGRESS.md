@@ -19,6 +19,6 @@ Tick something once it works like it does in Discord. There are 20 items, so eac
 - [ ] User settings
 - [ ] Server settings and moderation
 - [ ] Themes
-- [ ] Plugins
+- [x] Plugins
 - [ ] Voice
 - [ ] Video and screen sharing

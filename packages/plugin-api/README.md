@@ -18,7 +18,12 @@ The `tsconfig.json` extends the one of this repo, which has the paths that its t
 ```json
 {
   "extends": "../discord-react/tsconfig.base.json",
-  "include": ["src", "../discord-react/packages/intl/types", "../discord-react/packages/mana/types"]
+  "include": [
+    "src",
+    "../discord-react/packages/intl/types",
+    "../discord-react/packages/mana/types",
+    "../discord-react/packages/mana/*/src/**/*.d.ts"
+  ]
 }
 ```
 
