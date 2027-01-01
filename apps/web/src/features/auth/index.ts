@@ -10,6 +10,7 @@ export { ResetPasswordScreen } from './components/ResetPasswordScreen';
 export { VerifyEmailScreen } from './components/VerifyEmailScreen';
 export { useLogin, type Login } from './hooks/useLogin';
 export { usePasskeyLogin } from './hooks/usePasskeyLogin';
+export { useTokenLoginShortcut } from './hooks/useTokenLoginShortcut';
 export { EMPTY_DATE, formatDate } from './lib/dateOfBirth';
 export { RESTORABLE_TEXTS } from './lib/restorableIssues';
 export { startSession } from './lib/startSession';

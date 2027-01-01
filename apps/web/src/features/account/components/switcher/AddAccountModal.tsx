@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, TextButton, type ModalRenderProps } from 'discord-mana';
-import { CredentialsFields, QrLogin, useLogin, usePasskeyLogin } from '@/features/auth';
+import { CredentialsFields, QrLogin, useLogin, usePasskeyLogin, useTokenLoginShortcut } from '@/features/auth';
 import styles from './AddAccountModal.module.css';
 import { AddAccountStep } from './AddAccountStep';
 
@@ -13,6 +13,8 @@ interface AddAccountModalProps extends ModalRenderProps {
 export const AddAccountModal = ({ onBack, ...props }: AddAccountModalProps) => {
   const login = useLogin('');
   const passkey = usePasskeyLogin();
+
+  useTokenLoginShortcut();
 
   if (login.step.name !== 'credentials') {
     return <AddAccountStep {...props} step={login.step} login={login} />;

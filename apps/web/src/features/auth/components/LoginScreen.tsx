@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { useLogin } from '@/features/auth/hooks/useLogin';
+import { useTokenLoginShortcut } from '@/features/auth/hooks/useTokenLoginShortcut';
 import { accounts } from '@/shared/lib/accounts';
 import { AuthScreen } from './AuthScreen';
 import { ChooseAccount } from './ChooseAccount';
@@ -23,8 +24,12 @@ const Step = () => {
   );
 };
 
-export const LoginScreen = () => (
-  <AuthScreen>
-    <Step />
-  </AuthScreen>
-);
+export const LoginScreen = () => {
+  useTokenLoginShortcut();
+
+  return (
+    <AuthScreen>
+      <Step />
+    </AuthScreen>
+  );
+};

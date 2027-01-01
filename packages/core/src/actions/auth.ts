@@ -1,6 +1,7 @@
 import { Routes } from '@core/constants';
 import { createRemoteAuth, type RemoteAuthState } from '@core/remoteAuth';
-import type { MfaPrompt } from '@core/rest';
+import { APIError, type MfaPrompt } from '@core/rest';
+import type { User } from '@core/types';
 import type { MfaAnswer } from './account/mfa';
 import { createRegistrationActions } from './authRegistration';
 import type { ActionContext } from './context';
@@ -55,6 +56,9 @@ const toChallenge = ({
   ],
 });
 
+/** What a token can be made of. Anything else can't be sent, or would only fail. */
+const TOKEN = /^[\w.-]+$/;
+
 /** Only phones have something to send here. */
 const LOGOUT_BODY = { provider: null, voip_provider: null };
 
@@ -65,6 +69,25 @@ export const createAuthActions = (context: ActionContext) => {
   return {
     /** Connects with a saved token. */
     start,
+
+    /** Whether Discord knows the token. Throws when it couldn't be asked. Call `start` after it to log in. */
+    checkToken: async (token: string) => {
+      if (!TOKEN.test(token)) {
+        return false;
+      }
+
+      try {
+        await rest.get<User>(Routes.me.root, { headers: { Authorization: token }, withoutToken: true });
+
+        return true;
+      } catch (error) {
+        if (error instanceof APIError && error.status === 401) {
+          return false;
+        }
+
+        throw error;
+      }
+    },
 
     ...createRegistrationActions(rest, start),
 

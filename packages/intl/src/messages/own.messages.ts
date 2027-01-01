@@ -29,6 +29,12 @@ export default defineMessages({
   RTC_CONNECTION_STATE_SENDING:
     'Locked and loaded! Discord has established a secure connection to your real-time communication server and is\nattempting to send data.',
 
+  // Our own login, see `TokenLoginModal`.
+  TOKEN_LOGIN_FIELD: 'Token',
+  TOKEN_LOGIN_INVALID: "This token doesn't work. Check that you copied all of it.",
+  TOKEN_LOGIN_SUBTITLE: 'Whoever has your token has your account, so only use your own and never share it.',
+  TOKEN_LOGIN_TITLE: 'Log in with a token',
+
   // Our own settings.
   CLIENT_SETTINGS: 'Inkcord',
   CLIENT_SETTINGS_CONFIRMATIONS: 'Confirmations',
