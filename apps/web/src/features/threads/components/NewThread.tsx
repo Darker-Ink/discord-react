@@ -68,15 +68,13 @@ export const NewThread = ({ channel, messageId }: NewThreadProps) => {
   };
 
   const create = async (message: StarterMessage) => {
+    const isEmpty = !message.content && !message.files?.length && !message.stickers?.length;
     const trimmedName = name.trim();
 
     const found: Problems = {
       name: !source && !trimmedName ? intl.string(t.FORM_THREAD_NAME_REQUIRED_ERROR) : undefined,
 
-      message:
-        !message.content && message.files.length === 0
-          ? intl.string(t.FORM_THREAD_STARTER_MESSAGE_REQUIRED_ERROR)
-          : undefined,
+      message: isEmpty ? intl.string(t.FORM_THREAD_STARTER_MESSAGE_REQUIRED_ERROR) : undefined,
     };
 
     setProblems(found);
