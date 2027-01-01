@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Anchor, Field, Stack, Switch, Text } from 'discord-mana';
 import { CopyField } from '@/shared/components/CopyField';
+import { useStreamerMode } from '@/shared/lib/streamerMode';
 import { describeExpiry, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 import { InviteError } from './InviteError';
 
@@ -36,27 +37,35 @@ export const InviteLinkField = ({
   onViewInvites,
   onChange,
   onEdit,
-}: InviteLinkFieldProps) => (
-  <Field label={label}>
-    <Stack gap={16}>
-      <CopyField value={url} autoFocus={autoFocus} />
+}: InviteLinkFieldProps) => {
+  const hidesLink = useStreamerMode('hidesInvites');
 
-      {settings && canSkipApplication && (
-        <Switch
-          label={intl.string(t.BYPASS_JOIN_APPLICATIONS)}
-          description={intl.string(t.BYPASS_JOIN_APPLICATIONS_EXPLAINER)}
-          checked={settings.skipsApplication}
-          onChange={(skipsApplication) => onChange({ ...settings, skipsApplication })}
+  return (
+    <Field label={label}>
+      <Stack gap={16}>
+        <CopyField
+          value={url}
+          autoFocus={autoFocus}
+          hideMessage={hidesLink ? intl.string(t.INSTANT_INVITE_HIDDEN) : undefined}
         />
-      )}
 
-      {settings && (
-        <Text variant="body-xs/normal" color="text-muted">
-          {describeExpiry(settings)} {onEdit && <Anchor onClick={onEdit}>{intl.string(t.INVITE_EDIT_LINK)}</Anchor>}
-        </Text>
-      )}
+        {settings && canSkipApplication && (
+          <Switch
+            label={intl.string(t.BYPASS_JOIN_APPLICATIONS)}
+            description={intl.string(t.BYPASS_JOIN_APPLICATIONS_EXPLAINER)}
+            checked={settings.skipsApplication}
+            onChange={(skipsApplication) => onChange({ ...settings, skipsApplication })}
+          />
+        )}
 
-      {error !== undefined && <InviteError error={error} onViewInvites={onViewInvites} />}
-    </Stack>
-  </Field>
-);
+        {settings && (
+          <Text variant="body-xs/normal" color="text-muted">
+            {describeExpiry(settings)} {onEdit && <Anchor onClick={onEdit}>{intl.string(t.INVITE_EDIT_LINK)}</Anchor>}
+          </Text>
+        )}
+
+        {error !== undefined && <InviteError error={error} onViewInvites={onViewInvites} />}
+      </Stack>
+    </Field>
+  );
+};

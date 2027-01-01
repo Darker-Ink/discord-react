@@ -4,7 +4,7 @@ import { ButtonColors, CopyInput, type CopyInputProps } from 'discord-mana';
 
 const COPIED_DURATION = 1000;
 
-export type CopyFieldProps = Pick<CopyInputProps, 'value' | 'placeholder' | 'disabled' | 'autoFocus'>;
+export type CopyFieldProps = Pick<CopyInputProps, 'value' | 'placeholder' | 'disabled' | 'autoFocus' | 'hideMessage'>;
 
 /** Text with a button that copies it, and says so for a second. */
 export const CopyField = (props: CopyFieldProps) => {

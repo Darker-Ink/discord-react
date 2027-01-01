@@ -1,6 +1,6 @@
 import { getText, intl, t } from '@discord/i18n';
 import { appearance } from '@discord/settings';
-import { COLOR_THEMES, Heading, isThemeLight, Stack } from 'discord-mana';
+import { COLOR_THEMES, Heading, HeadingLevel, isThemeLight, Stack } from 'discord-mana';
 import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { setDeviceTheme, type DeviceMode } from '@/features/themes/lib/deviceTheme';
 import { SwatchGroup } from '@/shared/components/Swatches';
@@ -57,8 +57,10 @@ const Mode = ({ mode, title }: ModeProps) => {
 
 /** One theme for when the device is light, and one for when it's dark. */
 export const DeviceThemePicker = () => (
-  <div className={styles.modes}>
-    <Mode mode="light" title={intl.string(t.MOBILE_LIGHT_MODE_THEME)} />
-    <Mode mode="dark" title={intl.string(t.MOBILE_DARK_MODE_THEME)} />
-  </div>
+  <HeadingLevel>
+    <div className={styles.modes}>
+      <Mode mode="light" title={intl.string(t.MOBILE_LIGHT_MODE_THEME)} />
+      <Mode mode="dark" title={intl.string(t.MOBILE_DARK_MODE_THEME)} />
+    </div>
+  </HeadingLevel>
 );

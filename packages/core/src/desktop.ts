@@ -67,6 +67,17 @@ export interface DesktopShortcuts {
   onPress: (listener: (id: string) => void) => void;
 }
 
+/** For streamer mode. */
+export interface DesktopStreaming {
+  /** Recordings don't show it. Does nothing on Linux. */
+  hideWindow: (isHidden: boolean) => void;
+
+  /** Starts or stops looking for OBS and the like. */
+  watch: (isWatching: boolean) => void;
+
+  onChange: (listener: (isStreaming: boolean) => void) => void;
+}
+
 export interface SystemSettings {
   opensOnStartup: boolean;
 
@@ -139,4 +150,5 @@ export interface DesktopBridge {
   shortcuts: DesktopShortcuts;
   system: DesktopSystem;
   screens: DesktopScreens;
+  streaming: DesktopStreaming;
 }

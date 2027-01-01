@@ -5,6 +5,7 @@ import { limitPermissions } from './permissions';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
 import { serveShortcuts } from './shortcuts';
+import { serveStreaming } from './streaming';
 import { applySystemSettings, serveSystem } from './system';
 import { serveScreens } from './screens';
 import { serveTokenStore } from './tokenStore';
@@ -35,6 +36,7 @@ const start = async () => {
   serveWindow();
   servePower();
   serveShortcuts();
+  serveStreaming();
   serveSystem(focusWindow);
   serveScreens();
   serveApp();

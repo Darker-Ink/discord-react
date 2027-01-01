@@ -8,6 +8,7 @@ import { useGuild, useMember } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
 import { client } from '@/shared/lib/client';
+import { useStreamerMode } from '@/shared/lib/streamerMode';
 import { getVisibleMember, getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 
 /** Without what's turned off in the settings. */
@@ -15,11 +16,13 @@ const getVisibleProfile = (
   { user, guild_member: profileMember, ...profile }: APIUserProfile,
   knownMember: Member | undefined,
   parts: VisibleUserParts,
+  hidesPersonalInfo: boolean,
 ): APIUserProfile => {
   const member = profileMember ?? (knownMember as APIUserProfile['guild_member']);
 
   return {
     ...profile,
+    connected_accounts: hidesPersonalInfo ? [] : profile.connected_accounts,
     user: getVisibleUser(user, parts),
     guild_member: member && getVisibleMember(member, parts),
   };
@@ -35,6 +38,7 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   const presence = usePresence(userId);
   const relationship = useClientStore('relationships', ({ relationships }) => relationships[userId]);
   const note = useNote(userId);
+  const hidesPersonalInfo = useStreamerMode('hidesPersonalInfo');
   const widgetData = useWidgetData(userId);
   const loaded = useClientStore('profiles', ({ profiles }) => profiles[userId]?.[guildId ?? ME]);
   const profile = loaded?.profile as APIUserProfile | null | undefined;
@@ -50,12 +54,12 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
     () =>
       ({
         ...widgetData,
-        profile: profile ? getVisibleProfile(profile, member, parts) : null,
+        profile: profile ? getVisibleProfile(profile, member, parts, hidesPersonalInfo) : null,
         presence: presence ?? { status: 'offline' },
         relationshipType: relationship?.type ?? null,
-        note: note ?? null,
+        note: hidesPersonalInfo ? null : (note ?? null),
         guild: guild ? { ...guild, roles: Object.values(guild.roles) } : null,
       }) as UserProfileDataProps,
-    [profile, member, parts, presence, relationship, note, guild, widgetData],
+    [profile, member, parts, presence, relationship, note, guild, widgetData, hidesPersonalInfo],
   );
 };

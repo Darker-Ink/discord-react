@@ -1,4 +1,5 @@
-import { sounds } from '@discord/settings';
+import { sounds, streamerMode } from '@discord/settings';
+import { isStreamerModeHiding } from '@/shared/lib/streamerMode';
 import { SOUND_FILES, type NotificationSound } from './soundFiles';
 
 const VOLUME = 0.4;
@@ -9,7 +10,8 @@ const MESSAGE_INTERVAL = 1000;
 let lastMessageAt = -Infinity;
 let preview: HTMLAudioElement | undefined;
 
-const isOn = (name: NotificationSound) => !sounds.get('isMuted') && sounds.get(name);
+const isOn = (name: NotificationSound) =>
+  !sounds.get('isMuted') && !isStreamerModeHiding('mutesSounds') && sounds.get(name);
 
 const play = (name: NotificationSound, volume = VOLUME) => {
   const audio = new Audio(SOUND_FILES[name]);
@@ -64,6 +66,8 @@ export const createSoundLoop = (name: NotificationSound) => {
 
   sounds.subscribe(name, update);
   sounds.subscribe('isMuted', update);
+  streamerMode.subscribe('isOn', update);
+  streamerMode.subscribe('mutesSounds', update);
 
   return (next: boolean) => {
     isWanted = next;
@@ -79,5 +83,8 @@ export const stopSoundPreview = () => {
 /** Plays it at full volume, also when it's off. The one before stops. */
 export const previewSound = (name: NotificationSound) => {
   stopSoundPreview();
-  preview = play(name, 1);
+
+  if (!isStreamerModeHiding('mutesSounds')) {
+    preview = play(name, 1);
+  }
 };

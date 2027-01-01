@@ -7,6 +7,7 @@ import { openConversation } from '@/features/dms';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { isProvisional } from '@/shared/lib/names';
+import { useStreamerMode } from '@/shared/lib/streamerMode';
 
 const getNoteLabel = (note: string | undefined) => {
   if (note === undefined) {
@@ -21,6 +22,7 @@ export const usePersonItems = (user: User, guildId: string | null) => {
   const isSelf = useCurrentUser()?.id === user.id;
   const isUserBlocked = useClientStore('relationships', (state) => isBlocked(state, user.id));
   const note = useNote(user.id);
+  const hidesNotes = useStreamerMode('hidesPersonalInfo');
 
   const conversationId = useClientStore('channels', ({ channels }) => {
     return Object.values(channels).find(
@@ -52,7 +54,7 @@ export const usePersonItems = (user: User, guildId: string | null) => {
       />
     ),
 
-    note: !isSelf && (
+    note: !isSelf && !hidesNotes && (
       <MenuItem
         id="note"
         label={intl.string(getNoteLabel(note))}

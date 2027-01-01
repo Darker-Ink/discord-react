@@ -1961,6 +1961,7 @@ export const HelpArticle = {
   CommunityGuidelines: '360035969312',
   DiscoveryGuidelines: '4409308485271',
   Encryption: '25968222946071',
+  FavoritesServer: '38810584460439',
   ForcedColors: '1500010454681',
   HiddenMedia: '18210995019671',
   Highlights: '5304469213079',

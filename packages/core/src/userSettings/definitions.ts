@@ -42,6 +42,10 @@ export const settingDefinitions = {
   animateStickers: wrapped('textAndImages', 'animateStickers', StickerAnimation.Always as StickerAnimation),
   viewImageDescriptions: toggle('textAndImages', 'viewImageDescriptions', false),
   useThreadSidebar: toggle('textAndImages', 'useThreadSidebar', true),
+
+  /** Emoji, mentions and markdown look right while they're typed. */
+  previewMarkdown: toggle('textAndImages', 'useRichChatInput', true),
+
   useLegacyChatInput: toggle('textAndImages', 'useLegacyChatInput', false),
   showCommandSuggestions: toggle('textAndImages', 'showCommandSuggestions', true),
   includeStickersInAutocomplete: toggle('textAndImages', 'includeStickersInAutocomplete', false),
@@ -193,6 +197,14 @@ export const settingDefinitions = {
 
   /** Like `getTimezoneOffset`. The client keeps it right by itself. */
   timezoneOffset: wrapped('localization', 'timezoneOffset', 0 as number),
+
+  /** On for everyone who has favorites, until they turn it off. */
+  showFavoritesServer: {
+    ...toggle('favorites', 'guildVisible', false),
+
+    get: (settings: UserSettings | null) =>
+      settings?.favorites?.guildVisible?.value ?? Object.keys(settings?.favorites?.favoriteChannels ?? {}).length > 0,
+  },
 
   installShortcutDesktop: toggle('gameLibrary', 'installShortcutDesktop', false),
   installShortcutStartMenu: toggle('gameLibrary', 'installShortcutStartMenu', true),

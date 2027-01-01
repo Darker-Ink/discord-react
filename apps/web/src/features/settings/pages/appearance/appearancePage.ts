@@ -2,11 +2,15 @@ import { t } from '@discord/i18n';
 import { PaintPaletteIcon } from 'discord-mana';
 import { page } from '@/features/settings/lib/nodes/define';
 import { appIconCategory } from './lib/appIcon';
+import { chatBoxCategory } from './lib/chatBox';
+import { messagesCategory } from './lib/messages';
+import { searchCategory } from './lib/search';
+import { streamerModeCategory } from './lib/streamerMode';
 import { themeCategory } from './lib/theme';
 
 export const appearancePage = page({
   key: 'appearance_panel',
   title: t.APPEARANCE,
   icon: PaintPaletteIcon,
-  items: [themeCategory, appIconCategory],
+  items: [themeCategory, appIconCategory, messagesCategory, chatBoxCategory, searchCategory, streamerModeCategory],
 });

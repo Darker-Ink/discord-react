@@ -1,6 +1,6 @@
-import { getUserSetting, type UserSettingName, type UserSettingValue } from '@discord/core';
+import type { UserSettingName, UserSettingValue } from '@discord/core';
 import type { SettingsGroup } from '@discord/settings';
-import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useAccountSetting } from '@/shared/hooks/useAccountSetting';
 import { client } from '@/shared/lib/client';
 
 /** Where a setting's value is kept. Spread it into the setting. */
@@ -11,7 +11,7 @@ export interface ValueSource<Value> {
 
 /** A setting of the account, which is the same on every device. */
 export const accountSetting = <Name extends UserSettingName>(name: Name): ValueSource<UserSettingValue<Name>> => ({
-  useValue: () => useClientStore('userSettings', ({ settings }) => getUserSetting(settings, name)),
+  useValue: () => useAccountSetting(name),
   setValue: (value) => client.settings.set(name, value),
 });
 

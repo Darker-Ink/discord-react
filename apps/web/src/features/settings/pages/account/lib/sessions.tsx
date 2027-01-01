@@ -1,3 +1,4 @@
+import { useStreamerModeNotice } from '@/features/settings/hooks/useStreamerModeNotice';
 import { intl, t } from '@discord/i18n';
 import { TrailingText } from '@/features/settings/components/common/TrailingText';
 import { CurrentSession, LogOutSessions, OtherSessions } from '@/features/settings/pages/account/components/Sessions';
@@ -63,5 +64,11 @@ export const sessionsPage = nestedPage({
   key: 'account_sessions_nested_panel',
   onShow: loadSessions,
   useTrailing: () => <SessionCount />,
-  page: page({ key: 'sessions_panel', title: t.USER_SETTINGS_SESSIONS_TITLE, items: [sessions] }),
+
+  page: page({
+    key: 'sessions_panel',
+    title: t.USER_SETTINGS_SESSIONS_TITLE,
+    useReplacement: useStreamerModeNotice,
+    items: [sessions],
+  }),
 });

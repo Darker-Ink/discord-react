@@ -4,6 +4,7 @@ import { client } from '@/shared/lib/client';
 import { startLabelingTray } from './labelTray';
 import { startAwayReports } from './reportAway';
 import { startSavingBeforeClose } from './saveBeforeClose';
+import { startWatchingStreaming } from './watchStreaming';
 
 /** What goes on without anything on the screen. Call it once, before the login. */
 export const startBackground = () => {
@@ -17,4 +18,5 @@ export const startBackground = () => {
   startPushToTalk();
   startCallSounds();
   startLabelingTray();
+  startWatchingStreaming();
 };
