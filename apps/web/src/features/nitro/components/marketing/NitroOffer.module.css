@@ -19,3 +19,7 @@
   bottom: 0;
   filter: saturate(var(--saturation-factor, 1));
 }
+
+.hero {
+  width: 100%;
+}

@@ -1,0 +1,58 @@
+.offer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.shown {
+  opacity: 1;
+  transform: translateY(-100%);
+}
+
+.buttons {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--background-surface-higher);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+
+  .shown > & {
+    pointer-events: all;
+  }
+
+  :global(.theme-light) & {
+    background-color: var(--background-base-lower);
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    border: 2px solid var(--guild-boosting-purple);
+    border-radius: inherit;
+  }
+
+  &::after {
+    border-color: var(--guild-boosting-blue);
+    mask: linear-gradient(0deg, #000, transparent);
+  }
+}
+
+.button {
+  min-width: 160px;
+}

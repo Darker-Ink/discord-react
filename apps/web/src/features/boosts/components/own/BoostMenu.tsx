@@ -18,6 +18,7 @@ export const BoostMenu = ({ slot }: { slot: BoostSlot }) => {
       renderPopout={({ closePopout }) => (
         <Menu
           navId="subscription-context"
+          variant="fixed"
           aria-label={intl.string(t.GENERIC_ACTIONS_MENU_LABEL)}
           onSelect={closePopout}
           onClose={closePopout}

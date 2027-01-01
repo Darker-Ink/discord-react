@@ -19,7 +19,7 @@ export const GetNitroButton = ({ isBasic = false, hasIcon = false, className }: 
     innerClassName={clsx(styles.content, !isBasic && styles.inverted)}
     onClick={openNitro}
   >
-    {hasIcon && <NitroWheelIcon size="custom" width={16} height={16} color="currentColor" className={styles.icon} />}
-    {intl.string(isBasic ? t.APPLICATION_STORE_GET_PREMIUM : t.GET_NITRO)}
+    {hasIcon && <NitroWheelIcon size="custom" width={24} height={20} color="currentColor" className={styles.icon} />}
+    {intl.string(t.APPLICATION_STORE_GET_PREMIUM)}
   </LegacyButton>
 );

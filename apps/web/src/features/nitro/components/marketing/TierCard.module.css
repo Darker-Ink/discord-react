@@ -40,12 +40,13 @@
   display: block;
   width: 106px;
   height: 40px;
-  margin-bottom: 8px;
+  margin-bottom: 11px;
 }
 
 .nitroTitle {
   width: 96px;
   height: 24px;
+  margin-bottom: 8px;
 }
 
 .button {
