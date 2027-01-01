@@ -25,7 +25,7 @@ export const MicrophoneButton = () => {
       icon={isLocked ? <MicrophoneDenyIcon size="custom" color="currentColor" /> : icon}
       color={isMuted ? 'red' : undefined}
       onClick={toggleMute}
-      menu={{ label: intl.string(t.MORE_MICROPHONE_OPTIONS), render: (props) => <AudioMenu {...props} /> }}
+      menu={{ label: intl.string(t.MORE_MICROPHONE_OPTIONS), spacing: 8, render: (props) => <AudioMenu {...props} /> }}
       {...hoverProps}
     />
   );

@@ -1,0 +1,107 @@
+.single,
+.group {
+  border: 1px solid var(--border-muted);
+  border-radius: 12px;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.red {
+  --large-background: var(--control-critical-primary-background-default);
+  --large-hover: var(--control-critical-primary-background-hover);
+  --large-pressed: var(--control-critical-primary-background-active);
+
+  color: var(--control-critical-primary-text-default);
+}
+
+.green {
+  --large-background: var(--green-360);
+  --large-hover: var(--green-360);
+  --large-pressed: var(--green-360);
+
+  color: var(--white);
+}
+
+.single,
+.group,
+.button,
+.arrow {
+  background: var(--large-background);
+}
+
+.single,
+.button,
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease-in-out;
+}
+
+.single:hover,
+.button:hover,
+.arrow:hover,
+.open .arrow {
+  background: var(--large-hover);
+}
+
+.single:active,
+.button:active,
+.arrow:active {
+  background: var(--large-pressed);
+}
+
+.single {
+  padding: 14px 22px;
+}
+
+.button {
+  padding: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+  padding: 10px 2px;
+  border-radius: var(--radius-sm);
+}
+
+.icon {
+  display: flex;
+  width: 20px;
+  height: 20px;
+}
+
+.icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.flipped {
+  transform: rotateX(180deg);
+}
+
+@media (width <= 456px) {
+  .single {
+    padding: 12px 20px;
+  }
+
+  .button {
+    padding: 8px;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

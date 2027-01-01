@@ -12,6 +12,7 @@ import { leaveFullScreen } from '@/features/call/lib/fullScreen';
 import type { ClickTile, TileParticipant } from '@/features/call/lib/types';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
+import { CallControls } from './CallControls';
 import { CallFrame } from './CallFrame';
 import { CallGrid } from './CallGrid';
 import { CallInviteButton } from './CallInviteButton';
@@ -49,7 +50,7 @@ export const CallView = ({ channel, renderHeader, startButtons, canShowRow, plac
   const ownUserId = useCurrentUser()?.id;
   const idle = useIdle();
   const { openTileMenu, tileMenu } = useTileMenu(channel, idle.hold);
-  const { hasInvite } = getCallRoom(width);
+  const { hasInvite, hasMoreButtons } = getCallRoom(width);
 
   const people = call.participants.filter((participant) => participant.kind !== 'activity');
   const shown = isVideoOnly ? people.filter(({ hasVideo }) => hasVideo) : people;
@@ -108,6 +109,7 @@ export const CallView = ({ channel, renderHeader, startButtons, canShowRow, plac
                 </>
               )
             }
+            bottomCenter={isInCall && <CallControls channel={channel} isSmall={!hasMoreButtons} />}
             bottomEnd={
               isInCall && (
                 <>

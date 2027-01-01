@@ -42,9 +42,7 @@ export const ShareButton = ({ channel, canShare }: ShareButtonProps) => {
       color={isSharing ? 'green' : undefined}
       isDisabled={!canShare}
       onClick={handleClick}
-      menu={
-        isSharing ? { render: (props) => <ManageStreamsMenu {...props} channelId={channel.id} /> } : undefined
-      }
+      menu={isSharing ? { render: (props) => <ManageStreamsMenu {...props} channelId={channel.id} /> } : undefined}
       {...hoverProps}
     />
   );

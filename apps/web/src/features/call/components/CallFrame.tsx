@@ -39,34 +39,34 @@ export const CallFrame = ({
 
   return (
     <HoldContext.Provider value={idle.hold}>
-<IdleContext.Provider value={isIdle}>
-      <div
-        className={clsx(styles.frame, isIdle && styles.idle)}
-        onMouseMove={idle.wake}
-        onMouseDown={idle.wake}
-        onMouseLeave={idle.rest}
-      >
-        <div className={styles.controls}>
-          {hasShade && (
-            <>
-              <div className={clsx(styles.shade, styles.upper)} />
-              <div className={clsx(styles.shade, styles.lower)} />
-            </>
-          )}
+      <IdleContext.Provider value={isIdle}>
+        <div
+          className={clsx(styles.frame, isIdle && styles.idle)}
+          onMouseMove={idle.wake}
+          onMouseDown={idle.wake}
+          onMouseLeave={idle.rest}
+        >
+          <div className={styles.controls}>
+            {hasShade && (
+              <>
+                <div className={clsx(styles.shade, styles.upper)} />
+                <div className={clsx(styles.shade, styles.lower)} />
+              </>
+            )}
 
-          <div className={clsx(styles.section, styles.top)}>{header}</div>
+            <div className={clsx(styles.section, styles.top)}>{header}</div>
 
-          <div className={clsx(styles.section, styles.bottom)}>
-            <div className={styles.edge}>{bottomStart}</div>
-            <div className={styles.center}>{bottomCenter}</div>
-            <div className={clsx(styles.edge, styles.end)}>{bottomEnd}</div>
+            <div className={clsx(styles.section, styles.bottom)}>
+              <div className={styles.edge}>{bottomStart}</div>
+              <div className={styles.center}>{bottomCenter}</div>
+              <div className={clsx(styles.edge, styles.end)}>{bottomEnd}</div>
+            </div>
           </div>
-        </div>
 
-        {children}
-        {overlay}
-      </div>
-    </IdleContext.Provider>
-</HoldContext.Provider>
+          {children}
+          {overlay}
+        </div>
+      </IdleContext.Provider>
+    </HoldContext.Provider>
   );
 };

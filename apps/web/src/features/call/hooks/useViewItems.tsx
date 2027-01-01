@@ -36,7 +36,9 @@ export const useViewItems = (channelId: string) => {
         id="self-video-hide"
         label={intl.string(t.SHOW_SELF_VIDEO)}
         checked={!isCameraHidden}
-        action={() => (isCameraHidden ? toggleCamera() : void callModals.hideOwnCamera.open({ onConfirm: toggleCamera }))}
+        action={() =>
+          isCameraHidden ? toggleCamera() : void callModals.hideOwnCamera.open({ onConfirm: toggleCamera })
+        }
       />
     ),
 
@@ -45,7 +47,9 @@ export const useViewItems = (channelId: string) => {
         id="self-stream-hide"
         label={intl.string(t.SHOW_SELF_STREAM)}
         checked={!isStreamHidden}
-        action={() => (isStreamHidden ? toggleStream() : void callModals.hideOwnStream.open({ onConfirm: toggleStream }))}
+        action={() =>
+          isStreamHidden ? toggleStream() : void callModals.hideOwnStream.open({ onConfirm: toggleStream })
+        }
       />
     ),
 
@@ -69,7 +73,9 @@ export const useViewItems = (channelId: string) => {
 
     /** Only for someone with a camera. */
     getFocusItem: (userId: string) => {
-      const hasVideo = participants.some(({ id, ...person }) => id === userId && person.kind === 'user' && person.hasVideo);
+      const hasVideo = participants.some(
+        ({ id, ...person }) => id === userId && person.kind === 'user' && person.hasVideo,
+      );
 
       return (
         hasVideo && (

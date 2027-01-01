@@ -11,6 +11,9 @@ export interface TrayMenu {
   /** Which side of the button it lines up with. */
   align?: 'center' | 'right';
 
+  /** Between it and the button, in pixels. */
+  spacing?: number;
+
   render: (props: { onClose: () => void }) => ReactNode;
 }
 
@@ -58,7 +61,7 @@ export const TrayButton = ({
       targetElementRef={ref}
       position="top"
       align={menu?.align ?? 'center'}
-      spacing={16}
+      spacing={menu?.spacing ?? 16}
       animation={Popout.Animation.FADE}
       renderPopout={({ closePopout }) => <HeldPopout>{menu?.render({ onClose: closePopout })}</HeldPopout>}
     >

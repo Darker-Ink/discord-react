@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { Button, Heading, Text } from 'discord-mana';
 import { useGuestNames } from '@/features/call/hooks/useGuestNames';
 import { describePeople } from '@/features/call/lib/describePeople';
-import { joinVoice } from '@/features/call/lib/joinVoice';
+import { joinVoice } from '@/features/voice';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { CallLights } from './CallLights';
@@ -60,7 +60,7 @@ export const EmptyCall = ({ channel, people }: EmptyCallProps) => {
           variant="overlay-primary"
           text={intl.string(canConnect ? t.JOIN_VOICE : t.CHANNEL_LOCKED_SHORT)}
           disabled={!canConnect}
-          onClick={() => joinVoice(channel)}
+          onClick={() => void joinVoice(channel)}
         />
       </div>
     </div>
