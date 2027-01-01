@@ -1,3 +1,4 @@
+export * from './activityInstances';
 export type { AccountState } from './account';
 export type { Call, CallsState } from './calls';
 export * from './archivedThreads';

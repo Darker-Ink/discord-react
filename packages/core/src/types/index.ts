@@ -1,3 +1,4 @@
+export * from './activityInstance';
 export * from './channel';
 export * from './draft';
 export * from './expressions';

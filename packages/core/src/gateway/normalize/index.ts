@@ -6,7 +6,16 @@ import { normalizeReady, normalizeReadySupplemental } from './ready';
 
 export { toChannel, toMember, toPresence, toVoiceState } from './entities';
 export type { GuildBundle } from './guild';
-export type { ArrivedChannel, RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
+
+export type {
+  ArrivedChannel,
+  RawActivityInstance,
+  RawChannel,
+  RawMember,
+  RawPresence,
+  RawVoiceState,
+} from './rawTypes';
+
 export type { ReadyPayload, ReadySupplementalPayload } from './ready';
 
 /** They're also sent for servers that are down. */

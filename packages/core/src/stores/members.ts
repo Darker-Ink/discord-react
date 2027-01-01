@@ -130,6 +130,14 @@ export const createMembersStore = createEventStore<MembersState>({
       }, state);
     },
 
+    EMBEDDED_ACTIVITY_UPDATE_V2: (state, { location, participants }) => {
+      return add(
+        state,
+        location.guild_id ?? undefined,
+        participants.flatMap(({ member }) => member ?? []),
+      );
+    },
+
     PASSIVE_UPDATE_V2: (state, { guild_id: guildId, updated_members: members = [] }) => add(state, guildId, members),
 
     LOGOUT: () => ({ members: {} }),

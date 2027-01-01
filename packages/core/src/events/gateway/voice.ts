@@ -1,5 +1,5 @@
 import type { APIEmoji } from 'discord-api-types/v10';
-import type { RawVoiceState } from '@core/gateway/normalize';
+import type { RawActivityInstance, RawVoiceState } from '@core/gateway/normalize';
 
 export interface CallPayload {
   channel_id: string;
@@ -36,6 +36,9 @@ export interface VoiceChannelMetadata {
 }
 
 export interface VoiceEvents {
+  /** Someone started, joined or left an app in a channel. */
+  EMBEDDED_ACTIVITY_UPDATE_V2: RawActivityInstance;
+
   /** One change or a few that came close together. `VOICE_STATE_UPDATE` comes as this too. */
   VOICE_STATE_UPDATE_BATCH: { voice_states: RawVoiceState[] };
 

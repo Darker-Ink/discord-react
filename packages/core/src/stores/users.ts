@@ -110,6 +110,13 @@ export const createUsersStore = createEventStore<UsersState>({
       );
     },
 
+    EMBEDDED_ACTIVITY_UPDATE_V2: (state, { participants }) => {
+      return mergeUsers(
+        state,
+        participants.map(({ member }) => member?.user),
+      );
+    },
+
     PASSIVE_UPDATE_V2: (state, { updated_members: members = [] }) => mergeUsers(state, getMemberUsers(members)),
 
     LOGOUT: () => ({ users: {} }),

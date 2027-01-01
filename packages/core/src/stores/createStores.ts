@@ -40,6 +40,7 @@ import { createPrivateChannelsStore } from './privateChannels';
 import { createReaders } from './createReaders';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
+import { createActivityInstancesStore } from './activityInstances';
 import { createEventRsvpsStore } from './eventRsvps';
 import { createScheduledEventsStore } from './scheduledEvents';
 import { createSearchStore } from './search';
@@ -112,6 +113,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     scheduledEvents: createScheduledEventsStore(dispatcher),
     eventRsvps: createEventRsvpsStore(dispatcher),
     archivedThreads: createArchivedThreadsStore(dispatcher),
+    activityInstances: createActivityInstancesStore(dispatcher),
     views: createViewsStore(dispatcher),
   };
 

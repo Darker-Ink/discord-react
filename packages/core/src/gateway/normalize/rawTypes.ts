@@ -1,6 +1,7 @@
 import type { APIEmoji, APIRole, APISticker } from 'discord-api-types/v10';
 import type {
   ActivityInstance,
+  ActivityParticipant,
   Channel,
   ChannelOverride,
   ConnectedAccount,
@@ -54,6 +55,10 @@ export type RawVoiceState = Partial<Omit<VoiceState, 'user_id' | 'channel_id'>> 
   channel_id: string | null;
   member?: RawMember;
 };
+
+export interface RawActivityInstance extends ActivityInstance {
+  participants: (ActivityParticipant & { member?: RawMember })[];
+}
 
 export interface RawGuild {
   id: string;

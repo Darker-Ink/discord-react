@@ -42,12 +42,3 @@ export interface Member extends Omit<APIGuildMember, 'user' | 'deaf' | 'mute' | 
 export type Role = APIRole;
 
 export type StageInstance = APIStageInstance;
-
-/** An app that people use together in a voice channel. */
-export interface ActivityInstance {
-  application_id: string;
-  instance_id: string;
-  launch_id: string;
-  location: { id: string; kind: string; channel_id?: string; guild_id?: string | null };
-  participants?: { user_id: string; session_id: string; nonce?: string }[];
-}
