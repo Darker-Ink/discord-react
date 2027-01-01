@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { DEFAULT_LOCALE } from './paths.ts';
 
 /** A message in the file with all of Discord's text. */
 interface SourceMessage {
@@ -11,7 +12,20 @@ interface SourceMessage {
 
 export type Source = Record<string, SourceMessage>;
 
-export const readSource = (file: string): Source => JSON.parse(readFileSync(file, 'utf8'));
+/** English that's wrong in the file. This is what the client has. */
+const CORRECTIONS: Record<string, string> = {
+  POLL_SELECT_ONE_ANSWER: 'Select one answer',
+};
+
+export const readSource = (file: string) => {
+  const source: Source = JSON.parse(readFileSync(file, 'utf8'));
+
+  for (const [name, english] of Object.entries(CORRECTIONS)) {
+    source[name]!.strings[DEFAULT_LOCALE] = english;
+  }
+
+  return source;
+};
 
 /** The name canary has in its code, like `dyU5c5`. */
 export const getShortName = ({ hash }: SourceMessage) => {

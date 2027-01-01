@@ -9,12 +9,14 @@ import {
   MemberListI18nContext,
   MessageI18nContext,
   PermissionsI18nContext,
+  PollI18nContext,
   RolesI18nContext,
   SystemMessageI18nContext,
   UserProfileI18nContext,
   MediaContextProvider,
 } from 'discord-mana';
 import { createMessageText } from '@/features/language/lib/mana/message';
+import { createPollText } from '@/features/language/lib/mana/poll';
 import { createEmbedText } from '@/features/language/lib/mana/embed';
 import { createLinkEmbedText } from '@/features/language/lib/mana/linkEmbed';
 import { createPermissionsText } from '@/features/language/lib/mana/permissions';
@@ -46,6 +48,7 @@ const useMediaText = createTextHook(createMediaText);
 
 const PROVIDERS: ComponentType<ManaLanguageProps>[] = [
   provideText(MessageI18nContext, createMessageText),
+  provideText(PollI18nContext, createPollText),
   provideText(EmbedI18nContext, createEmbedText),
   provideText(LinkEmbedI18nContext, createLinkEmbedText),
   provideText(RolesI18nContext, createRolesText),

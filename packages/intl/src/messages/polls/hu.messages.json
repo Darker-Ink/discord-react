@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Erre a válaszra szavaztál",
+  "POLL_EXPIRED": "Szavazás lezárva",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number}n van hátra",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number}ó van hátra",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1 perc} other {# perc}} van hátra",
+  "POLL_HIDE_VOTES": "Vissza a szavazáshoz",
+  "POLL_NOT_INTERACTIVE": "Ha valamilyen interakciót szeretnél folytatni, tekintsd meg az eredeti üzenetet",
+  "POLL_REMOVE_VOTE": "Szavazat eltávolítása",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Adj meg egy vagy több választ",
+  "POLL_SELECT_ONE_ANSWER": "Adj meg egy választ",
+  "POLL_SHOW_VOTES": "Eredmények megjelenítése",
+  "POLL_SUBMIT_VOTE": "Szavazás",
+  "POLL_VOTES_COUNT": "{count, number} szavazat"
+}

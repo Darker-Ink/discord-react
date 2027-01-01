@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Ai votat acest răspuns",
+  "POLL_EXPIRED": "Sondaj închis",
+  "POLL_EXPIRY_DAYS_REMAINING": "Timp rămas: {days, number}",
+  "POLL_EXPIRY_HOURS_REMAINING": "Timp rămas: {hours, number} ore",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1m rămas} other {#m rămase}}",
+  "POLL_HIDE_VOTES": "Mergi înapoi la vot",
+  "POLL_NOT_INTERACTIVE": "Vezi mesajul original pentru a interacționa",
+  "POLL_REMOVE_VOTE": "Elimină votul",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Selectează unul sau mai multe răspunsuri",
+  "POLL_SELECT_ONE_ANSWER": "Selectează un răspuns",
+  "POLL_SHOW_VOTES": "Arată rezultatele",
+  "POLL_SUBMIT_VOTE": "Votează",
+  "POLL_VOTES_COUNT": "{count, plural, one {# vot} other {# voturi}}"
+}

@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Bu yanıt için oy verdin.",
+  "POLL_EXPIRED": "Anket kapandı.",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number}g kaldı",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number}sa kaldı",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1 dk.} other {#dk.}} kaldı",
+  "POLL_HIDE_VOTES": "Oy vermeye geri dön",
+  "POLL_NOT_INTERACTIVE": "Etkileşime girmek için asıl mesajı görüntüle",
+  "POLL_REMOVE_VOTE": "Oyu Kaldır",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Bir veya birden fazla yanıt seç",
+  "POLL_SELECT_ONE_ANSWER": "Bir yanıt seç",
+  "POLL_SHOW_VOTES": "Sonuçları göster",
+  "POLL_SUBMIT_VOTE": "Oyla",
+  "POLL_VOTES_COUNT": "{count, number} oy"
+}

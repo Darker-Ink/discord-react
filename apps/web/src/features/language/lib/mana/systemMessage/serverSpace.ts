@@ -7,26 +7,26 @@ export const createServerSpaceText = () =>
     UNKNOWN_USER: intl.string(t.UNKNOWN_USER_MENTION_PLACEHOLDER),
     LEADERBOARD_GAME_TIME: (values) => intl.formatToPlainString(t.LEADERBOARD_WIDGET_DURATION, values),
     LEADERBOARD_GAME_TIME_MINUTES: (values) => intl.formatToPlainString(t.LEADERBOARD_WIDGET_DURATION_MINUTES, values),
-    
-// Lithuanian has the name as a link by mistake, so it has to fit that too.
+
+    // Lithuanian has the name as a link by mistake, so it has to fit that too.
     LEADERBOARD_ENDED_HOURS: ({ usernameHook, ...values }) =>
       intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_ENDED_GAME_TIME, { ...values, usernameHook: usernameHook as never }),
-    
-LEADERBOARD_ENDED_DAYS: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_ENDED_GAME_DAYS, values),
+
+    LEADERBOARD_ENDED_DAYS: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_ENDED_GAME_DAYS, values),
     LEADERBOARD_ENDED_GAMES: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_ENDED_UNIQUE_GAMES, values),
     LEADERBOARD_STARTED_HOURS: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_STARTED_GAME_TIME, values),
     LEADERBOARD_STARTED_DAYS: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_STARTED_GAME_DAYS, values),
     LEADERBOARD_STARTED_GAMES: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_STARTED_UNIQUE_GAMES, values),
-    
-LEADERBOARD_LEADER_CHANGED_HOURS: (values) =>
+
+    LEADERBOARD_LEADER_CHANGED_HOURS: (values) =>
       intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_NEW_LEADER_GAME_TIME, values),
-    
-LEADERBOARD_LEADER_CHANGED_DAYS: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_NEW_LEADER_GAME_DAYS, values),
-    
-LEADERBOARD_LEADER_CHANGED_GAMES: (values) =>
+
+    LEADERBOARD_LEADER_CHANGED_DAYS: (values) => intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_NEW_LEADER_GAME_DAYS, values),
+
+    LEADERBOARD_LEADER_CHANGED_GAMES: (values) =>
       intl.format(t.LEADERBOARD_SYSTEM_MESSAGE_NEW_LEADER_UNIQUE_GAMES, values),
-    
-SEE_THE_LEADERBOARD: intl.string(t.LEADERBOARD_SYSTEM_MESSAGE_CTA),
+
+    SEE_THE_LEADERBOARD: intl.string(t.LEADERBOARD_SYSTEM_MESSAGE_CTA),
 
     MUSIC_TOP_SONG: (values) => intl.formatToPlainString(t.GUILD_SPACE_MESSAGE_MUSIC_TOP_SONG, values),
     MUSIC_NEW_TOP_SONG: intl.string(t.GUILD_SPACE_MESSAGE_MUSIC_TOP_SONG_GENERIC),

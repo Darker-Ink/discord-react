@@ -4,6 +4,7 @@ import { Clickable, HiddenVisually, Text } from '@discord-mana/components';
 import { CheckmarkLargeIcon, CircleCheckIcon } from '@discord-mana/icons';
 import { Emoji } from '../Emoji/Emoji';
 import type { APIPollMedia } from '../Message/types';
+import { usePollI18n } from './pollI18n';
 import styles from './PollAnswer.module.css';
 
 /** An answer's emoji, at the client's size. */
@@ -83,6 +84,7 @@ export const PollAnswer = ({
   result,
   onSelect,
 }: PollAnswerProps) => {
+  const i18n = usePollI18n();
   // The bars grow when the results show after a vote, but not in polls that already had them.
   const [hadResult] = useState(result != null);
   const canPick = onSelect != null && result == null;
@@ -99,11 +101,11 @@ export const PollAnswer = ({
       <Text variant="body-sm/semibold" color="none" className={styles.label} scaleFontToUserSetting>
         {text}
       </Text>
-      {result?.voted && <HiddenVisually>You voted for this answer</HiddenVisually>}
+      {result?.voted && <HiddenVisually>{i18n.VOTED_FOR_ANSWER}</HiddenVisually>}
       {result != null && (
         <div className={styles.votesData}>
           <Text variant="body-xs/semibold" color="none" scaleFontToUserSetting>
-            {result.count === 1 ? '1 vote' : `${result.count} votes`}
+            {i18n.VOTES(result.count)}
           </Text>
           <Text variant="body-md/semibold" color="none" scaleFontToUserSetting>
             {`${result.percentage}%`}

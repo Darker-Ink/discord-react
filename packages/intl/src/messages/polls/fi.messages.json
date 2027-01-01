@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Äänestit tätä vastausta",
+  "POLL_EXPIRED": "Kysely suljettu",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number} p jäljellä",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number} t jäljellä",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1 min} other {#min}} jäljellä",
+  "POLL_HIDE_VOTES": "Palaa äänestykseen",
+  "POLL_NOT_INTERACTIVE": "Käsittelemällä katsomalla alkuperäinen viesti",
+  "POLL_REMOVE_VOTE": "Poista ääni",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Valitse yksi tai useampi vastaus",
+  "POLL_SELECT_ONE_ANSWER": "Valitse yksi vastaus",
+  "POLL_SHOW_VOTES": "Näytä tulokset",
+  "POLL_SUBMIT_VOTE": "Äänestä",
+  "POLL_VOTES_COUNT": "{count, plural, one {# ääni} other {# ääntä}}"
+}

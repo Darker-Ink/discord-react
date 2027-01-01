@@ -2,6 +2,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import clsx from 'clsx';
 import type { ButtonStickerIconProps } from '@discord-mana/components';
 import { STICKER_FRAMES } from '@discord-mana/icons/artwork';
+import { useMessageI18n } from '../Message/messageI18n';
+import { getStickerLabel } from '../Message/stickerLabel';
 import type { APIStickerItem } from '../Message/types';
 import styles from './Sticker.module.css';
 
@@ -78,9 +80,6 @@ export const ROLE_SUBSCRIPTION_STICKERS: WelcomeStickerItem[] = [
   chocoSticker('813951723822645278', 'Nice', 'Cheerful Choco gives thumbs up'),
 ];
 
-const getLabel = (sticker: APIStickerItem) =>
-  `Sticker, ${sticker.name}${sticker.description != null ? `, ${sticker.description}` : ''}`;
-
 const LottieFrame = ({ sticker, size }: { sticker: WelcomeStickerItem; size: number }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ratio = Math.min(2, typeof window !== 'undefined' ? (window.devicePixelRatio ?? 1) : 1);
@@ -119,6 +118,7 @@ LottieFrame.displayName = 'LottieFrame';
 
 /** A welcome sticker as a button icon (the client's sticker renderer, shown at its first frame). */
 export const WelcomeSticker = ({ sticker, size = 24 }: ButtonStickerIconProps<WelcomeStickerItem>) => {
+  const label = getStickerLabel(sticker, useMessageI18n());
   const wrapper = (child: ReactNode) => (
     <div className={styles.assetWrapper} style={{ height: size, width: size }}>
       {child}
@@ -126,7 +126,7 @@ export const WelcomeSticker = ({ sticker, size = 24 }: ButtonStickerIconProps<We
   );
   if (sticker.format_type === StickerFormat.LOTTIE)
     return (
-      <div role="img" aria-label={getLabel(sticker)}>
+      <div role="img" aria-label={label}>
         {wrapper(<LottieFrame sticker={sticker} size={size} />)}
       </div>
     );
@@ -135,7 +135,7 @@ export const WelcomeSticker = ({ sticker, size = 24 }: ButtonStickerIconProps<We
       {wrapper(
         <img
           className={clsx(styles.pngImage, styles.stickerAsset)}
-          alt={getLabel(sticker)}
+          alt={label}
           draggable={false}
           data-type="sticker"
           data-id={sticker.id}

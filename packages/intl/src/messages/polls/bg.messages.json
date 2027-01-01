@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Ти гласува за този отговор",
+  "POLL_EXPIRED": "Анкетата е закрита",
+  "POLL_EXPIRY_DAYS_REMAINING": "Остава(т) {days, number} д",
+  "POLL_EXPIRY_HOURS_REMAINING": "Остава(т) {hours, number} ч",
+  "POLL_EXPIRY_MINUTES_REMAINING": "остават {minutes, plural, =0 {< 1 мин} other {# мин}}",
+  "POLL_HIDE_VOTES": "Връщане към гласуването",
+  "POLL_NOT_INTERACTIVE": "Прегледай оригиналното съобщение за интерактивни опции",
+  "POLL_REMOVE_VOTE": "Премахване на глас",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Избери един или повече отговори",
+  "POLL_SELECT_ONE_ANSWER": "Избери един отговор",
+  "POLL_SHOW_VOTES": "Показване на резултати",
+  "POLL_SUBMIT_VOTE": "Гласуване",
+  "POLL_VOTES_COUNT": "{count, plural, one {# глас} other {# гласа}}"
+}

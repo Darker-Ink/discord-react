@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Du har röstat för det här svaret",
+  "POLL_EXPIRED": "Undersökning stängd",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number}d kvar",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number} h kvar",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1m} other {#m}} kvar",
+  "POLL_HIDE_VOTES": "Gå tillbaka till röstning",
+  "POLL_NOT_INTERACTIVE": "Visa originalmeddelande för att interagera",
+  "POLL_REMOVE_VOTE": "Ta bort röst",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Välj ett eller fler svar",
+  "POLL_SELECT_ONE_ANSWER": "Välj ett svar",
+  "POLL_SHOW_VOTES": "Visa resultat",
+  "POLL_SUBMIT_VOTE": "Rösta",
+  "POLL_VOTES_COUNT": "{count, plural, one {# röst} other {# röster}}"
+}

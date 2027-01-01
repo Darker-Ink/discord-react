@@ -1,6 +1,6 @@
 import { memo, type MouseEventHandler } from 'react';
 import clsx from 'clsx';
-import { Heading, HiddenVisually } from '@discord-mana/components';
+import { Heading, HiddenVisually, useManaContext } from '@discord-mana/components';
 import { RoleIcon, useRoleIcon } from '../Roles/RoleIcon';
 import type { APIRole } from '../Roles/types';
 import { useMemberListI18n } from './memberListI18n';
@@ -32,6 +32,7 @@ export interface MembersGroupProps {
 export const MembersGroup = memo(
   ({ id, title, count, role, guildId, onRoleIconContextMenu, className = styles.membersGroup }: MembersGroupProps) => {
     const i18n = useMemberListI18n();
+    const { locale } = useManaContext();
     const icon = useRoleIcon({ role, guildId, size: 16 });
     if (id === MembersGroupIds.UNKNOWN)
       return (
@@ -49,7 +50,7 @@ export const MembersGroup = memo(
             </span>
           ) : null}
           <span className={styles.membersGroupName}>{title}</span>
-          {count == null ? null : <span>{`${SEPARATOR}${count.toLocaleString('en-US')}`}</span>}
+          {count == null ? null : <span>{`${SEPARATOR}${count.toLocaleString(locale)}`}</span>}
         </div>
       </Heading>
     );

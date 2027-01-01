@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Je hebt op dit antwoord gestemd",
+  "POLL_EXPIRED": "Peiling gesloten",
+  "POLL_EXPIRY_DAYS_REMAINING": "Nog {days, number}d",
+  "POLL_EXPIRY_HOURS_REMAINING": "Nog {hours, number}u",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1 min.} other {# min.}} over",
+  "POLL_HIDE_VOTES": "Terug naar stemmen",
+  "POLL_NOT_INTERACTIVE": "Bekijk het oorspronkelijke bericht voor interactie",
+  "POLL_REMOVE_VOTE": "Stem verwijderen",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Kies een of meerdere antwoorden",
+  "POLL_SELECT_ONE_ANSWER": "Kies één antwoord",
+  "POLL_SHOW_VOTES": "Uitslag tonen",
+  "POLL_SUBMIT_VOTE": "Stemmen",
+  "POLL_VOTES_COUNT": "{count, plural, one {# stem} other {# stemmen}}"
+}

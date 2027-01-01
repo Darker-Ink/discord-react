@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Bạn đã bỏ phiếu cho câu trả lời này",
+  "POLL_EXPIRED": "Bảng thăm dò ý kiến đã đóng",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number}ngày còn lại",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number}giờ còn lại",
+  "POLL_EXPIRY_MINUTES_REMAINING": "còn lại {minutes, plural, =0 {< 1 phút} other {# phút}}",
+  "POLL_HIDE_VOTES": "Quay lại mục bỏ phiếu",
+  "POLL_NOT_INTERACTIVE": "Xem tin nhắn gốc để tương tác",
+  "POLL_REMOVE_VOTE": "Xóa phiếu bầu",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Chọn một hoặc nhiều câu trả lời",
+  "POLL_SELECT_ONE_ANSWER": "Chọn một câu trả lời",
+  "POLL_SHOW_VOTES": "Hiện kết quả",
+  "POLL_SUBMIT_VOTE": "Bỏ phiếu",
+  "POLL_VOTES_COUNT": "{count, number} phiếu"
+}

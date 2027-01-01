@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Has votado por esta respuesta",
+  "POLL_EXPIRED": "Encuesta cerrada",
+  "POLL_EXPIRY_DAYS_REMAINING": "Tiempo restante: {days, number} d",
+  "POLL_EXPIRY_HOURS_REMAINING": "Tiempo restante: {hours, number} h",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {Queda < 1 min} other {Queda(n) # min}}",
+  "POLL_HIDE_VOTES": "Volver al voto",
+  "POLL_NOT_INTERACTIVE": "Ver el mensaje original para interactuar",
+  "POLL_REMOVE_VOTE": "Eliminar voto",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Seleccionar una o más respuestas",
+  "POLL_SELECT_ONE_ANSWER": "Seleccionar una respuesta",
+  "POLL_SHOW_VOTES": "Mostrar resultados",
+  "POLL_SUBMIT_VOTE": "Votar",
+  "POLL_VOTES_COUNT": "{count, plural, one {# voto} other {# votos}}"
+}

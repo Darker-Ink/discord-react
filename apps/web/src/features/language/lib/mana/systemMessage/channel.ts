@@ -30,8 +30,8 @@ export const createChannelText = () =>
     LIVE: intl.string(t.LIVE),
 
     VOICE_SESSION_STARTED: (values) => intl.format(t.VOICE_SESSION_STARTED_SYSTEM_MESSAGE, values),
-    
-VOICE_SESSION_ENDED: ({ others, ...values }) =>
+
+    VOICE_SESSION_ENDED: ({ others, ...values }) =>
       intl.format(t.VOICE_SESSION_ENDED_SYSTEM_MESSAGE, {
         ...values,
         userCount: others.length + 1,

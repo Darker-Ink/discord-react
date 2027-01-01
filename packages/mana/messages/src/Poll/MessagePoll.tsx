@@ -3,22 +3,19 @@ import clsx from 'clsx';
 import { Button, Text, TextButton } from '@discord-mana/components';
 import type { APIPoll } from '../Message/types';
 import { PollAnswer, PollAnswerEmoji, type PollAnswerResult } from './PollAnswer';
+import { usePollI18n, type PollI18n } from './pollI18n';
 import styles from './MessagePoll.module.css';
 
 type Answer = APIPoll['answers'][number];
 
-const POLL_CLOSED = 'Poll closed';
-
-/** How the client counts a poll down: "3d left", "23h left", "5m left", or "Poll closed". */
-export const formatPollTimeLeft = (expiry: string | null, now: Date) => {
-  if (expiry == null) return null;
-  const left = Date.parse(expiry) - now.getTime();
-  if (Number.isNaN(left)) return null;
-  if (left <= 0) return POLL_CLOSED;
-  const hours = left / 3_600_000;
-  if (hours >= 24) return `${Math.floor(hours / 24)}d left`;
-  if (hours >= 1) return `${Math.floor(hours)}h left`;
-  return `${Math.max(1, Math.floor(left / 60_000))}m left`;
+/** How the client counts a poll down: "3d left", "23h left", "5m left" or "< 1m left". */
+const formatTimeLeft = (milliseconds: number, i18n: PollI18n) => {
+  const days = Math.floor(milliseconds / 86_400_000);
+  const hours = Math.floor(milliseconds / 3_600_000);
+  // The last day counts in hours and the last hour in minutes, up to twice as long.
+  if (days > 1) return i18n.DAYS_LEFT(days);
+  if (hours > 1) return i18n.HOURS_LEFT(hours);
+  return i18n.MINUTES_LEFT(Math.floor(milliseconds / 60_000));
 };
 
 export interface MessagePollProps {
@@ -81,15 +78,16 @@ export const MessagePoll = ({
   children,
   containerProps,
 }: MessagePollProps) => {
+  const i18n = usePollI18n();
   const [selected, setSelected] = useState<number[]>([]);
   const [showsResults, setShowsResults] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const multiple = poll.allow_multiselect;
-  const timeLeft = formatPollTimeLeft(poll.expiry, now ?? new Date());
-  const isExpired = timeLeft === POLL_CLOSED || poll.results?.is_finalized === true;
+  const left = poll.expiry == null ? NaN : Date.parse(poll.expiry) - (now ?? new Date()).getTime();
+  const isExpired = left <= 0 || poll.results?.is_finalized === true;
+  const timeLeft = isExpired ? i18n.CLOSED : Number.isNaN(left) ? null : formatTimeLeft(left, i18n);
   const { total, hasVoted, getResult } = getResults(poll, isExpired);
   const hasResults = isExpired || hasVoted || showsResults;
-  const votes = total === 1 ? '1 vote' : `${total} votes`;
   const question = poll.question.text ?? '';
   const pick = (id: number) => {
     if (!multiple) setSelected([id]);
@@ -106,21 +104,27 @@ export const MessagePoll = ({
   };
   const action =
     onVote == null || isExpired ? null : hasVoted ? (
-      <Button variant="secondary" size="sm" text="Remove Vote" disabled={submitting} onClick={() => void vote([])} />
+      <Button
+        variant="secondary"
+        size="sm"
+        text={i18n.REMOVE_VOTE}
+        disabled={submitting}
+        onClick={() => void vote([])}
+      />
     ) : showsResults ? (
-      <Button variant="secondary" size="sm" text="Go back to vote" onClick={() => setShowsResults(false)} />
+      <Button variant="secondary" size="sm" text={i18n.HIDE_RESULTS} onClick={() => setShowsResults(false)} />
     ) : (
       <>
         <TextButton
           variant="secondary"
           textVariant="body-sm/medium"
-          text="Show results"
+          text={i18n.SHOW_RESULTS}
           onClick={() => setShowsResults(true)}
         />
         <Button
           variant="primary"
           size="sm"
-          text="Vote"
+          text={i18n.VOTE}
           disabled={selected.length === 0 || submitting}
           onClick={() => void vote(selected)}
         />
@@ -134,7 +138,7 @@ export const MessagePoll = ({
         </Text>
         {onVote != null && !isExpired && (
           <Text variant="body-sm/normal" color="text-muted" className={styles.prompt} scaleFontToUserSetting>
-            {multiple ? 'Select one or more answers' : 'Select one answer'}
+            {multiple ? i18n.SELECT_MULTIPLE_ANSWERS : i18n.SELECT_ONE_ANSWER}
           </Text>
         )}
       </div>
@@ -166,10 +170,10 @@ export const MessagePoll = ({
       <div className={styles.bottomBar}>
         <div className={clsx(styles.detailsText, styles.votes)}>
           {onVote != null || isExpired ? (
-            <TextButton variant="secondary" textVariant="body-sm/medium" text={votes} />
+            <TextButton variant="secondary" textVariant="body-sm/medium" text={i18n.VOTES(total)} />
           ) : (
             <Text variant="body-sm/normal" color="text-muted" scaleFontToUserSetting>
-              View original message to interact
+              {i18n.NOT_INTERACTIVE}
             </Text>
           )}
           {timeLeft != null && (onVote != null || isExpired) && (

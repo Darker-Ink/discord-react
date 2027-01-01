@@ -1,4 +1,6 @@
 import { CDN_URL } from '@discord-mana/components';
+import { useMessageI18n } from './messageI18n';
+import { getStickerLabel } from './stickerLabel';
 import { StickerFormatType, type APIStickerItem } from './types';
 import styles from './MessageStickers.module.css';
 
@@ -23,32 +25,32 @@ export const getStickerURL = ({ id, format_type: format }: APIStickerItem, size:
   }
 };
 
-const getStickerLabel = ({ name, description }: APIStickerItem) =>
-  ['Sticker', name, description].filter((part) => part != null && part !== '').join(', ');
-
 /** A message's stickers, at the client's size. Lottie ones show their name. */
-export const MessageStickers = ({ stickers }: { stickers: readonly APIStickerItem[] }) => (
-  <div className={styles.stickers}>
-    {stickers.map((sticker) => {
-      const url = getStickerURL(sticker);
-      return url != null ? (
-        <img
-          key={sticker.id}
-          className={styles.sticker}
-          src={url}
-          alt={getStickerLabel(sticker)}
-          title={sticker.name}
-          draggable={false}
-          width={SIZE}
-          height={SIZE}
-        />
-      ) : (
-        <div key={sticker.id} className={styles.stickerName} role="img" aria-label={getStickerLabel(sticker)}>
-          {sticker.name}
-        </div>
-      );
-    })}
-  </div>
-);
+export const MessageStickers = ({ stickers }: { stickers: readonly APIStickerItem[] }) => {
+  const i18n = useMessageI18n();
+  return (
+    <div className={styles.stickers}>
+      {stickers.map((sticker) => {
+        const url = getStickerURL(sticker);
+        return url != null ? (
+          <img
+            key={sticker.id}
+            className={styles.sticker}
+            src={url}
+            alt={getStickerLabel(sticker, i18n)}
+            title={sticker.name}
+            draggable={false}
+            width={SIZE}
+            height={SIZE}
+          />
+        ) : (
+          <div key={sticker.id} className={styles.stickerName} role="img" aria-label={getStickerLabel(sticker, i18n)}>
+            {sticker.name}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 MessageStickers.displayName = 'MessageStickers';

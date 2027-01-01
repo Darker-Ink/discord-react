@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "คุณโหวตคำตอบนี้",
+  "POLL_EXPIRED": "โพลล์ปิดแล้ว",
+  "POLL_EXPIRY_DAYS_REMAINING": "เหลืออีก {days, number} วัน",
+  "POLL_EXPIRY_HOURS_REMAINING": "เหลืออีก {hours, number} ชั่วโมง",
+  "POLL_EXPIRY_MINUTES_REMAINING": "เหลืออีก {minutes, plural, =0 {< 1 นาที} other {#นาที}}",
+  "POLL_HIDE_VOTES": "กลับไปที่การโหวต",
+  "POLL_NOT_INTERACTIVE": "ดูข้อความต้นฉบับเพื่อดำเนินการต่อ",
+  "POLL_REMOVE_VOTE": "ลบโหวต",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "เลือกอย่างน้อยหนึ่งคำตอบ",
+  "POLL_SELECT_ONE_ANSWER": "เลือกหนึ่งคำตอบ",
+  "POLL_SHOW_VOTES": "แสดงผลลัพธ์",
+  "POLL_SUBMIT_VOTE": "โหวต",
+  "POLL_VOTES_COUNT": "{count, number} โหวต"
+}

@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Tato odpověď už má tvůj hlas",
+  "POLL_EXPIRED": "Průzkum uzavřen",
+  "POLL_EXPIRY_DAYS_REMAINING": "zbývá {days, number} d",
+  "POLL_EXPIRY_HOURS_REMAINING": "zbývá {hours, number} h",
+  "POLL_EXPIRY_MINUTES_REMAINING": "Zbývá {minutes, plural, =0 {< 1 min} other {# min}}",
+  "POLL_HIDE_VOTES": "Zpět k hlasování",
+  "POLL_NOT_INTERACTIVE": "Jestli chceš interagovat, zobraz původní zprávu",
+  "POLL_REMOVE_VOTE": "Odebrat hlas",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Vyber nejméně jednu odpověď",
+  "POLL_SELECT_ONE_ANSWER": "Vyber jednu odpověď",
+  "POLL_SHOW_VOTES": "Zobrazit výsledky",
+  "POLL_SUBMIT_VOTE": "Hlasovat",
+  "POLL_VOTES_COUNT": "{count, plural, one {# hlas} few {# hlasy} other {# hlasů}}"
+}

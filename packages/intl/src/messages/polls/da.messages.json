@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Du stemte på dette svar",
+  "POLL_EXPIRED": "Afstemning lukket",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number}d tilbage",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number}t tilbage",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1 m} other {# m}} tilbage",
+  "POLL_HIDE_VOTES": "Gå tilbage for at stemme",
+  "POLL_NOT_INTERACTIVE": "Se den originale besked for at interagere",
+  "POLL_REMOVE_VOTE": "Fjern stemme",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Vælg et eller flere svar",
+  "POLL_SELECT_ONE_ANSWER": "Vælg ét svar",
+  "POLL_SHOW_VOTES": "Vis resultater",
+  "POLL_SUBMIT_VOTE": "Stem",
+  "POLL_VOTES_COUNT": "{count, plural, one {# stemme} other {# stemmer}}"
+}

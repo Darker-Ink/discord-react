@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "आपने इस जवाब के लिए वोट किया है",
+  "POLL_EXPIRED": "पोल बंद हुआ",
+  "POLL_EXPIRY_DAYS_REMAINING": "{days, number}दि बाकी",
+  "POLL_EXPIRY_HOURS_REMAINING": "{hours, number}घं बाकी",
+  "POLL_EXPIRY_MINUTES_REMAINING": "{minutes, plural, =0 {< 1मिनट} other {#मिनट}} बचे है",
+  "POLL_HIDE_VOTES": "वोट करने के लिए वापस जाएं",
+  "POLL_NOT_INTERACTIVE": "बातचीत करने के लिए ओरिजिनल मैसेज देखें",
+  "POLL_REMOVE_VOTE": "वोट हटाएं",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "एक या ज़्यादा जवाब चुनें",
+  "POLL_SELECT_ONE_ANSWER": "एक जवाब चुनें",
+  "POLL_SHOW_VOTES": "नतीजे दिखाएं",
+  "POLL_SUBMIT_VOTE": "वोट",
+  "POLL_VOTES_COUNT": "{count, number} वोट"
+}

@@ -16,6 +16,8 @@ export default defineMessages({
   BEGINNING_CHANNEL_WELCOME: 'Welcome to {channelName}!',
   BEGINNING_ROLE_REQUIRED_CHANNEL_DESCRIPTION:
     'This is the start of the {channelName} **private** channel. $[](topicHook)',
+  BOT_TAG_FORUM_ORIGINAL_POSTER: 'OP',
+  BOT_TAG_FORUM_ORIGINAL_POSTER_TOOLTIP: 'Original Poster',
   BOT_TAG_SERVER: 'SERVER',
   BOT_TAG_SERVER_ACCESSIBILITY_LABEL: 'Server',
   CHANNEL_MESSAGE_REPLY_A11Y_LABEL: '{author} replying to {repliedAuthor}',
@@ -83,6 +85,7 @@ export default defineMessages({
   NEW_MESSAGES_ESTIMATED_WITH_DATE: '{count}+ new messages since {timestamp, time, short} on {timestamp, date, long}',
   NEW_MESSAGES_WITH_DATE:
     '{count, plural, one {# new message} other {# new messages}} since {timestamp, time, short}\non {timestamp, date, long}',
+  NOT_STAFF_WARNING: 'Not Staff',
   NO_RECENT_THREAD_MESSAGES: 'There are no recent messages in this thread.',
   NO_RESULTS_FOUND: 'No results found',
   NO_THREAD_MESSAGES: 'There are no messages in this thread yet.',
@@ -106,6 +109,8 @@ export default defineMessages({
   REPLY_QUOTE_STICKER: 'Click to see sticker',
   REPLY_QUOTE_VOICE_MESSAGE: 'Click to see voice message',
   SEE_THREAD: 'See Thread ›',
+  STAFF_BADGE_TOOLTIP: 'Discord Staff',
+  STICKER_A11Y_LABEL: 'Sticker, {stickerName}',
   SUPER_REACT_REMOVE_WITH_COUNT_A11Y_LABEL:
     '{emojiName}{reactions, plural, one {, # super reaction} other {, # super reactions}}, press to remove your super reaction',
   SUPER_REACT_WITH_COUNT_A11Y_LABEL:

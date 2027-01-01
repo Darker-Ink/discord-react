@@ -1,0 +1,15 @@
+{
+  "POLL_ANSWER_VOTED_ARIA": "Balsavai už šį atsakymą",
+  "POLL_EXPIRED": "Apklausa uždaryta",
+  "POLL_EXPIRY_DAYS_REMAINING": "Liko {days, number} d.",
+  "POLL_EXPIRY_HOURS_REMAINING": "Liko {hours, number} val.",
+  "POLL_EXPIRY_MINUTES_REMAINING": "Liko {minutes, plural, =0 {<1 min.} other {# min.}}",
+  "POLL_HIDE_VOTES": "Grįžti į balsavimą",
+  "POLL_NOT_INTERACTIVE": "Norėdamas (-a) sąveikauti, peržiūrėk pradinę žinutę",
+  "POLL_REMOVE_VOTE": "Pašalinti balsą",
+  "POLL_SELECT_MULTIPLE_ANSWERS": "Pasirink vieną ar daugiau atsakymus",
+  "POLL_SELECT_ONE_ANSWER": "Pasirink vieną atsakymą",
+  "POLL_SHOW_VOTES": "Rodyti rezultatus",
+  "POLL_SUBMIT_VOTE": "Balsuoti",
+  "POLL_VOTES_COUNT": "{count, plural, one {# balsas} few {# balsai} other {# balsų}}"
+}

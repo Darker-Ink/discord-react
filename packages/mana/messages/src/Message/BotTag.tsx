@@ -55,13 +55,13 @@ export const BotTag = ({
       text = i18n.SERVER_TAG;
       break;
     case BotTagTypes.ORIGINAL_POSTER:
-      text = 'OP';
+      text = i18n.ORIGINAL_POSTER_TAG;
       break;
     case BotTagTypes.STAFF_ONLY_DM:
-      text = 'STAFF ONLY';
+      text = i18n.STAFF_TAG;
       break;
     case BotTagTypes.NOT_STAFF_WARNING:
-      text = 'NOT STAFF';
+      text = i18n.NOT_STAFF_TAG;
       colorClass = clsx(styles.botTagNotStaffWarning, styles.botTag);
       break;
     default:
@@ -95,7 +95,7 @@ export const BotTag = ({
     </span>
   );
   return isOP ? (
-    <Tooltip text="Original Poster" position="top" asContainer>
+    <Tooltip text={i18n.ORIGINAL_POSTER} position="top" asContainer>
       {tag}
     </Tooltip>
   ) : (

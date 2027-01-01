@@ -17,6 +17,11 @@ export const DEFAULT_MESSAGE_I18N = {
   OFFICIAL_MESSAGE: 'Official Discord Message',
   SERVER_TAG: 'SERVER',
   SERVER_TAG_LABEL: 'Server',
+  ORIGINAL_POSTER_TAG: 'OP',
+  ORIGINAL_POSTER: 'Original Poster',
+  STAFF_TAG: 'Discord Staff',
+  NOT_STAFF_TAG: 'Not Staff',
+  STICKER_LABEL: (stickerName: string) => `Sticker, ${stickerName}`,
   SILENT_MESSAGE: 'This is a @silent message.',
   REACTIONS: 'Reactions',
   REACTION_LABEL: (emojiName: string, count: number, me: boolean, burst: boolean) => {
