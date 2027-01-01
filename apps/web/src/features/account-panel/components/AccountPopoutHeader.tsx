@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   AddCustomStatusBubble,
   UserBanner,
@@ -43,7 +44,11 @@ export const AccountPopoutHeader = ({ data, avatarSrc, onOpenProfile, onEditStat
           themeType="POPOUT"
         />
       ) : (
-        <AddCustomStatusBubble prompt={prompt} label="Add custom status" onClick={onEditStatus} />
+        <AddCustomStatusBubble
+          prompt={intl.string(prompt)}
+          label={intl.string(t.CUSTOM_STATUS_ADD_CUSTOM_STATUS_A11Y_LABEL)}
+          onClick={onEditStatus}
+        />
       )}
     </div>
   );

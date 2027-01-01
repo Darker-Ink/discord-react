@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { toggleDeafen, toggleMute, useIsDeafened, useIsMuted } from '@/features/account-panel/lib/audioState';
 import { HEADPHONES, MICROPHONE } from '@/features/account-panel/lib/audioAnimations';
 import { AudioControl } from './AudioControl';
@@ -13,16 +14,16 @@ export const PanelButtons = () => {
       <AudioControl
         animation={MICROPHONE}
         isOff={isMuted}
-        label={isMuted ? 'Unmute' : 'Mute'}
-        optionsLabel="Input Options"
+        label={intl.string(isMuted ? t.UNMUTE : t.MUTE)}
+        optionsLabel={intl.string(t.ACCOUNT_INPUT_OPTIONS)}
         onToggle={toggleMute}
       />
 
       <AudioControl
         animation={HEADPHONES}
         isOff={isDeafened}
-        label={isDeafened ? 'Undeafen' : 'Deafen'}
-        optionsLabel="Output Options"
+        label={intl.string(isDeafened ? t.UNDEAFEN : t.DEAFEN)}
+        optionsLabel={intl.string(t.ACCOUNT_OUTPUT_OPTIONS)}
         onToggle={toggleDeafen}
       />
 

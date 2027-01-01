@@ -1,4 +1,5 @@
 import type { User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   ActivityStatus,
   Clickable,
@@ -32,7 +33,7 @@ const Account = ({ user }: { user: User }) => {
   return (
     <section
       className={styles.panel}
-      aria-label="Your account"
+      aria-label={intl.string(t.USER_ACCOUNT_REGION_A11Y_LABEL)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -56,7 +57,7 @@ const Account = ({ user }: { user: User }) => {
             {...popoutProps}
             innerRef={buttonRef}
             className={styles.account}
-            aria-label={`${name}, ${getStatusName(status)}, set your status`}
+            aria-label={intl.string(t.USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL)}
           >
             <UserAvatar user={visibleUser} status={status} isAnimated={isHovered} />
 

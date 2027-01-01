@@ -1,4 +1,5 @@
 import type { User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { CircleCheckIcon, Menu, MenuGroup, MenuItem, Text } from 'discord-mana';
 import { accountModals } from '@/features/account';
 import { UserAvatar } from '@/shared/components/UserAvatar';
@@ -27,7 +28,7 @@ export const AccountsMenu = ({ user, onClose }: AccountsMenuProps) => (
     navId="accounts-menu"
     variant="fixed"
     hideScroller
-    aria-label="Account Actions"
+    aria-label={intl.string(t.MULTI_ACCOUNT_MENU_LABEL)}
     onClose={onClose}
     onSelect={undefined}
   >
@@ -36,8 +37,13 @@ export const AccountsMenu = ({ user, onClose }: AccountsMenuProps) => (
     </MenuGroup>
 
     <MenuGroup>
-      <MenuItem id="manage-accounts" label="Manage Accounts" />
-      <MenuItem id="log-out" label="Log Out" color="danger" action={() => void accountModals.logOut.open()} />
+      <MenuItem id="manage-accounts" label={intl.string(t.SWITCH_ACCOUNTS_MANAGE_ACCOUNTS)} />
+      <MenuItem
+        id="log-out"
+        label={intl.string(t.LOGOUT)}
+        color="danger"
+        action={() => void accountModals.logOut.open()}
+      />
     </MenuGroup>
   </Menu>
 );

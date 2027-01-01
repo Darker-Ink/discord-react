@@ -1,4 +1,5 @@
 import type { Status, User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useStatusName, IdIcon, PencilIcon, RibbonIcon, Status as StatusDot, UserCircleIcon } from 'discord-mana';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
@@ -23,7 +24,7 @@ export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps
   return (
     <div className={styles.cards}>
       <ul className={styles.card}>
-        <AccountPopoutItem icon={<PencilIcon {...ICON} />} label="Edit Profile" />
+        <AccountPopoutItem icon={<PencilIcon {...ICON} />} label={intl.string(t.EDIT_PROFILE)} />
 
         <AccountPopoutItem
           icon={<StatusDot status={status} size={12} />}
@@ -32,20 +33,20 @@ export const AccountPopoutActions = ({ user, status }: AccountPopoutActionsProps
           renderMenu={(props) => <StatusMenu status={status} {...props} />}
         />
 
-        <AccountPopoutItem icon={<RibbonIcon {...ICON} />} label="Badges" />
+        <AccountPopoutItem icon={<RibbonIcon {...ICON} />} label={intl.string(t.BADGES)} />
       </ul>
 
       <ul className={styles.card}>
         <AccountPopoutItem
           icon={<UserCircleIcon {...ICON} />}
-          label="Switch Accounts"
+          label={intl.string(t.SWITCH_ACCOUNTS_MENU_ITEM_TITLE)}
           renderMenu={(props) => <AccountsMenu user={user} {...props} />}
         />
 
         {isDeveloper && (
           <AccountPopoutItem
             icon={<IdIcon {...ICON} />}
-            label="Copy User ID"
+            label={intl.string(t.COPY_ID_USER)}
             onClick={() => void navigator.clipboard.writeText(user.id)}
           />
         )}

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Clickable, CopyIcon, Tooltip } from 'discord-mana';
 import { useState } from 'react';
 import styles from './CopyUsernameButton.module.css';
@@ -11,10 +12,10 @@ export const CopyUsernameButton = ({ username }: { username: string }) => {
   };
 
   return (
-    <Tooltip text={isCopied ? 'Copied!' : 'Copy Username'} ariaHidden hideOnClick={false}>
+    <Tooltip text={intl.string(isCopied ? t.COPY_SUCCESS_1 : t.COPY_USERNAME)} ariaHidden hideOnClick={false}>
       <Clickable
         className={styles.button}
-        aria-label="Copy Username"
+        aria-label={intl.string(t.COPY_USERNAME)}
         onClick={copy}
         onMouseLeave={() => setCopied(false)}
       >

@@ -1,4 +1,5 @@
 import type { User } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   Dialog,
   ScrollerThin,
@@ -39,7 +40,7 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
   };
 
   return (
-    <Dialog aria-label="Manage profile and status" className={styles.popout}>
+    <Dialog aria-label={intl.string(t.USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL)} className={styles.popout}>
       <UserProfileThemeContainer
         userId={user.id}
         displayProfile={data.displayProfile}

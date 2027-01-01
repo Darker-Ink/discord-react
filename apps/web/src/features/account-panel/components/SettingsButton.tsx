@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { loadSettingsAnimation, LottieIcon, type LottieIconHandle } from 'discord-mana';
 import { useRef } from 'react';
 import { useLocation } from 'wouter';
@@ -12,7 +13,7 @@ export const SettingsButton = () => {
 
   return (
     <PanelButton
-      label="User Settings"
+      label={intl.string(t.USER_SETTINGS)}
       onClick={() => navigate(SETTINGS_PATH)}
       onMouseEnter={() => iconRef.current?.play('hover')}
       onMouseLeave={() => iconRef.current?.stopIfPlaying('hover')}

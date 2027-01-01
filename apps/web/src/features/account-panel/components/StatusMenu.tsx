@@ -1,4 +1,5 @@
 import type { Status } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useStatusName, Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { STATUS_DURATIONS, TIMED_STATUSES } from '@/features/account-panel/lib/statusOptions';
@@ -19,7 +20,7 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
       navId="status-menu"
       variant="fixed"
       hideScroller
-      aria-label="Status Actions"
+      aria-label={intl.string(t.STATUS_MENU_LABEL)}
       className={styles.menu}
       onClose={onClose}
       onSelect={undefined}
@@ -40,16 +41,16 @@ export const StatusMenu = ({ status: currentStatus, onClose }: StatusMenuProps) 
             key={status}
             id={status}
             label={getStatusName(status)}
-            subtext={(status === currentStatus && end) || description}
+            subtext={(status === currentStatus && end) || (description && intl.string(description))}
             leadingAccessory={{ type: 'status', status }}
             dontCloseOnAction
             action={() => client.settings.setStatus(status)}
           >
             {STATUS_DURATIONS.map(({ label, duration }) => (
               <MenuItem
-                key={label}
+                key={duration ?? 'forever'}
                 id={`${status}-${duration ?? 'forever'}`}
-                label={label}
+                label={intl.string(label)}
                 dontCloseOnAction
                 action={() => client.settings.setStatus(status, duration)}
               />

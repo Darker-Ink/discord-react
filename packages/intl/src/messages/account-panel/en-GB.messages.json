@@ -1,0 +1,13 @@
+{
+  "CUSTOM_STATUS_PROMPT_BEST_FOOD": "Best thing you’ve eaten this week?",
+  "CUSTOM_STATUS_PROMPT_FAVORITE_ANIME": "Favourite anime lately?",
+  "CUSTOM_STATUS_PROMPT_FAVORITE_COLLECTIBLE": "Favourite collectible?",
+  "CUSTOM_STATUS_PROMPT_FICTIONAL_WORLD": "Which fictional world would you live in?",
+  "CUSTOM_STATUS_PROMPT_MOST_USED_EMOJI": "Most-used emoji lately?",
+  "CUSTOM_STATUS_PROMPT_NPC_COMPANION": "Favourite NPC companion?",
+  "CUSTOM_STATUS_PROMPT_TODAY_I_LEARNED": "Today I’ve learned...",
+  "CUSTOM_STATUS_PROMPT_USELESS_TALENT": "What’s your most useless talent?",
+  "CUSTOM_STATUS_PROMPT_USERNAME_ORIGIN": "What’s your username origin story?",
+  "CUSTOM_STATUS_WHATS_ON_YOUR_MIND": "What’s on your mind?",
+  "STATUS_UNTIL_NEW": "Until {timeString} on {dateString}"
+}
