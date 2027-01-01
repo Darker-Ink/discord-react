@@ -1,4 +1,4 @@
-import type { GuildCommand, Integration } from '@discord/core';
+import type { GuildCommand, Integration, Role } from '@discord/core';
 import {
   GuildDefaultMessageNotifications,
   GuildExplicitContentFilter,
@@ -26,7 +26,20 @@ import { serverSettingsModals } from './modals';
 const { KickMembers, ManageMessages, MentionEveryone } = PermissionFlagsBits;
 
 const channels = Object.values(sampleChannels);
-const everyoneRole = { id: sampleGuild.id, permissions: String(ManageMessages | MentionEveryone) };
+
+const everyoneRole: Role = {
+  id: sampleGuild.id,
+  name: '@everyone',
+  color: 0,
+  colors: { primary_color: 0, secondary_color: null, tertiary_color: null },
+  position: 0,
+  permissions: String(ManageMessages | MentionEveryone),
+  hoist: false,
+  managed: false,
+  mentionable: false,
+  flags: 0,
+};
+
 const sound = { sound_id: '701', name: 'airhorn', volume: 0.8, emoji_id: null, emoji_name: '📯' };
 
 const guild = {

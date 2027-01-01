@@ -1,6 +1,7 @@
 import { HelpArticle } from '@discord/core';
 import { useState } from 'react';
 import { Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
+import type { Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { COMMUNITY_ARTWORK } from '@/shared/lib/artwork';
 import { helpArticle } from '@/shared/lib/helpArticle';
@@ -9,7 +10,6 @@ import {
   enableCommunity,
   getMissingSettings,
   type CommunityGuild,
-  type EveryoneRole,
 } from '@/features/server-settings/lib/communitySetup';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { CommunityChannelsStep } from './CommunityChannelsStep';
@@ -18,7 +18,7 @@ import { CommunitySafetyStep } from './CommunitySafetyStep';
 
 interface EnableCommunityModalProps extends ModalRenderProps {
   guild: CommunityGuild;
-  everyoneRole: EveryoneRole;
+  everyoneRole: Role;
 
   /** In the order they're listed. */
   channels: ChannelSummary[];

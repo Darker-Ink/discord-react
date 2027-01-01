@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import {
   EmojiIntention,
   EmojiPicker,
@@ -76,7 +77,7 @@ export const RoleIconModal = ({ guildId, onSelect, transitionState, onClose }: R
             label: intl.string(t.ROLE_ICON_TAB_EMOJI),
 
             panel: () => (
-              <div className={styles.panel}>
+              <div className={clsx(styles.panel, styles.emoji)}>
                 <EmojiPicker
                   {...picker}
                   hasTabWrapper

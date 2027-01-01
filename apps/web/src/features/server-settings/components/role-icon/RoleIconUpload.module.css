@@ -23,6 +23,7 @@
 
 .hint {
   padding: var(--space-24) 0 10px;
+  line-height: 1;
 }
 
 .error {

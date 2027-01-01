@@ -1,10 +1,11 @@
 import { MaxLength } from '@discord/core';
 import { useState } from 'react';
 import type { APIRole } from 'discord-api-types/v10';
-import { Divider, Field, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
+import { Divider, Field, Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { FormError, FormModalFrame, useFormSubmit } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
+import { FieldError } from '@/shared/components/FieldError';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import {
   getAnswerError,
@@ -89,12 +90,13 @@ export const OnboardingAnswerModal = ({
     <FormModalFrame
       {...props}
       form={form}
+      noValidate
       title={intl.formatToPlainString(t.ONBOARDING_PROMPT_OPTION_QUESTION_NUMBER, {
         index: questions.findIndex(({ id }) => id === question.id) + 1,
       })}
       subtitle={question.title || intl.string(t.ONBOARDING_PROMPT_DEFAULT_TITLE)}
       submitText={intl.string(t.SAVE)}
-      actionBarInput={onRemove && <RemoveButton onRemove={onRemove} onClose={props.onClose} />}
+      actionBarInput={<RemoveButton onRemove={() => onRemove?.()} onClose={props.onClose} />}
     >
       <Stack gap={16}>
         <Stack gap={8}>
@@ -143,12 +145,7 @@ export const OnboardingAnswerModal = ({
             />
           </Stack>
 
-          {form.fieldErrors.roles && (
-            <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
-              {form.fieldErrors.roles}
-            </Text>
-          )}
-
+          <FieldError error={form.fieldErrors.roles ?? null} />
           {elevatedPermissions && <RiskyRoleNotice permissions={elevatedPermissions} />}
         </Field>
 

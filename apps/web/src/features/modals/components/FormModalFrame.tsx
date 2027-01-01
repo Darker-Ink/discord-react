@@ -24,6 +24,9 @@ export interface FormModalFrameProps extends Omit<ModalProps, 'actions' | 'notic
   /** Behind the illustration. */
   gradientColor?: ExpressiveModalProps['gradientColor'];
 
+  /** Leaves the checks to the modal, instead of the browser's own bubbles for required fields. */
+  noValidate?: boolean;
+
   submitText: string;
   submitVariant?: ModalAction['variant'];
   canSubmit?: boolean;
@@ -52,6 +55,7 @@ export const FormModalFrame = ({
   form: { submit, isPending, error },
   graphic,
   gradientColor,
+  noValidate,
   submitText,
   submitVariant = 'primary',
   canSubmit = true,
@@ -92,7 +96,7 @@ export const FormModalFrame = ({
 
   if (graphic) {
     return (
-      <ModalForm canSubmit={canSubmit} onSubmit={submit}>
+      <ModalForm noValidate={noValidate} canSubmit={canSubmit} onSubmit={submit}>
         <ExpressiveModal {...props} gradientColor={gradientColor} graphic={graphic} actions={actions}>
           <Stack gap={16}>
             {error && <InlineNotice type="critical" role="alert" message={error} />}
@@ -104,7 +108,7 @@ export const FormModalFrame = ({
   }
 
   return (
-    <ModalForm canSubmit={canSubmit} onSubmit={submit}>
+    <ModalForm noValidate={noValidate} canSubmit={canSubmit} onSubmit={submit}>
       <Modal
         {...props}
         notice={error && !showsErrorAsText ? { message: error, type: 'critical', role: 'alert' } : undefined}

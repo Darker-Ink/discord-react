@@ -1,4 +1,4 @@
-import type { APIGuild, APIRole } from 'discord-api-types/v10';
+import type { APIGuild } from 'discord-api-types/v10';
 import {
   Avatar,
   Button,
@@ -12,6 +12,7 @@ import {
   Text,
   type ModalRenderProps,
 } from 'discord-mana';
+import type { Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useSubmit } from '@/features/modals';
 import { disableRiskyPermissions } from '@/features/server-settings/lib/communitySetup';
@@ -21,7 +22,7 @@ import styles from './RiskyPermissionsModal.module.css';
 
 interface RiskyPermissionsModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name' | 'icon'>;
-  everyoneRole: Pick<APIRole, 'id' | 'permissions'>;
+  everyoneRole: Role;
 }
 
 const PICTURE_SIZE = 120;

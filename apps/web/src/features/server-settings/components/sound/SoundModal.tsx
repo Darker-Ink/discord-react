@@ -77,7 +77,10 @@ export const SoundModal = ({ guildId, servers, sound, ...props }: SoundModalProp
 
   const fileUrl = useObjectUrl(file ?? undefined);
   const url = sound ? getSoundURL(sound.sound_id) : fileUrl;
-  const { audio, error: audioError } = useAudioBuffer(url);
+  const { audio, error: loadError } = useAudioBuffer(url);
+
+  // A sound that Discord has already is fine, it only couldn't be downloaded. Like Discord, its preview keeps loading.
+  const audioError = sound ? undefined : loadError;
 
   const maxVolume = useMemo(() => (audio ? getMaxVolume(audio) : 1), [audio]);
   const volume = Math.min(chosenVolume, maxVolume);
@@ -108,7 +111,7 @@ export const SoundModal = ({ guildId, servers, sound, ...props }: SoundModalProp
   };
 
   const { error: submitError, fieldErrors, clearErrors, ...form } = useFormSubmit(save, props.onClose, SHOWN_FIELDS);
-  const error = fileError ?? audioError ?? submitError;
+  const shownError = fileError ?? audioError ?? submitError;
 
   const selectFile = (next: File) => {
     setFile(next);
@@ -134,7 +137,7 @@ export const SoundModal = ({ guildId, servers, sound, ...props }: SoundModalProp
       canSubmit={!!selectedGuildId && name.length >= MinLength.SoundName && hasSound}
     >
       <Stack gap={24}>
-        {error && <InlineNotice type="critical" role="alert" message={error} />}
+        {shownError && <InlineNotice type="critical" role="alert" message={shownError} />}
 
         {servers && (
           <ServerSelect

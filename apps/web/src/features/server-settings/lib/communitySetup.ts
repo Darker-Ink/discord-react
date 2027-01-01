@@ -3,9 +3,11 @@ import {
   GuildExplicitContentFilter,
   GuildVerificationLevel,
   type APIGuild,
-  type APIRole,
 } from 'discord-api-types/v10';
+import type { Role } from '@discord/core';
 import { client } from '@/shared/lib/client';
+import { toRoleValues } from '@/features/server-settings/pages/roles/lib/rolesDraft';
+import { toRoleBody } from '@/features/server-settings/pages/roles/lib/saveRoles';
 import { hasRiskyPermissions, removeRiskyPermissions } from './riskyPermissions';
 
 export type CommunityGuild = Pick<
@@ -19,8 +21,6 @@ export type CommunityGuild = Pick<
   | 'safety_alerts_channel_id'
 >;
 
-export type EveryoneRole = Pick<APIRole, 'id' | 'permissions'>;
-
 /** The id for a channel that Discord creates. */
 export const CREATE_CHANNEL = '1';
 
@@ -30,7 +30,7 @@ export interface CommunityChannels {
 }
 
 /** What Discord requires of a community server and this one doesn't have yet. */
-export const getMissingSettings = (guild: CommunityGuild, everyoneRole: EveryoneRole) => ({
+export const getMissingSettings = (guild: CommunityGuild, everyoneRole: Role) => ({
   verification: guild.verification_level === GuildVerificationLevel.None,
   contentFilter: guild.explicit_content_filter !== GuildExplicitContentFilter.AllMembers,
   notifications: guild.default_message_notifications !== GuildDefaultMessageNotifications.OnlyMentions,
@@ -40,13 +40,19 @@ export const getMissingSettings = (guild: CommunityGuild, everyoneRole: Everyone
 export type MissingSettings = ReturnType<typeof getMissingSettings>;
 
 /** The @everyone role has the id of its server. */
-export const disableRiskyPermissions = ({ id, permissions }: EveryoneRole) => {
-  return client.roles.update(id, id, { permissions: removeRiskyPermissions(permissions) });
+export const disableRiskyPermissions = (everyoneRole: Role) => {
+  const permissions = removeRiskyPermissions(everyoneRole.permissions);
+
+  return client.roles.update(
+    everyoneRole.id,
+    everyoneRole.id,
+    toRoleBody({ ...toRoleValues(everyoneRole), permissions }),
+  );
 };
 
 export const enableCommunity = async (
   guild: CommunityGuild,
-  everyoneRole: EveryoneRole,
+  everyoneRole: Role,
   missing: MissingSettings,
   { rulesChannelId, updatesChannelId }: CommunityChannels,
 ) => {
