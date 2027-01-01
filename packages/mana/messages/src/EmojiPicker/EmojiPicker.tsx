@@ -130,7 +130,7 @@ export interface EmojiPickerProps {
   categoryListClassName?: string;
   showOnlyUnicode?: boolean;
   /** Shows the client's "Add Emoji" button in the header, which calls this. */
-  onAddEmoji?: () => void;
+  onAddEmoji?: (closePicker: () => void) => void;
   showAddEmojiButton?: boolean;
 }
 
@@ -601,7 +601,7 @@ const EmojiPickerContent = ({
       onDiversitySurrogateChange={setDiversitySurrogate}
       renderHeader={renderHeader}
       showAddEmojiButton={showAddEmojiButton}
-      onAddEmoji={onAddEmoji}
+      onAddEmoji={onAddEmoji && (() => onAddEmoji(() => closePopout?.()))}
     />
   );
   const body = (

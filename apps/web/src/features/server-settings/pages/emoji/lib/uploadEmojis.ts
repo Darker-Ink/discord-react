@@ -62,7 +62,7 @@ const uploadEmoji = async (guildId: string, file: File, dataUri: string): Promis
   }
 };
 
-const openEditor = async (guildId: string, file: File) => {
+const openEditor = async (guildId: string | null, file: File) => {
   await serverSettingsModals.emoji.open({ image: file, guildId, servers: getEmojiServers() });
 
   return undefined;
@@ -86,7 +86,7 @@ const handleFiles = async (files: File[], handle: (file: File, dataUri: string) 
 };
 
 /** Opens the editor for images that were picked. */
-export const editEmojiFiles = (guildId: string, files: File[]) => {
+export const editEmojiFiles = (guildId: string | null, files: File[]) => {
   void messageModals.preparingFiles.open({
     prepare: () => handleFiles(files, (file) => openEditor(guildId, file)),
   });

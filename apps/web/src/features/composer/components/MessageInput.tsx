@@ -165,9 +165,14 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && reply) {
+    if (event.key === 'Escape' && (reply || sticker)) {
       event.preventDefault();
-      stopReply(id);
+
+      if (reply) {
+        stopReply(id);
+      } else {
+        removeSticker(id);
+      }
     }
 
     if (event.key === 'ArrowUp' && draft === '' && editLastMessage(id)) {

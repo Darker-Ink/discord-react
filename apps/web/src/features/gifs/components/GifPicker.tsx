@@ -134,20 +134,18 @@ export const GifPicker = ({ width, onSelect }: GifPickerProps) => {
       case 'favorites': {
         const shown = filterFavorites(favorites, query);
 
-        if (shown.length > 0) {
-          return <GifResults key={query} gifs={shown} onSelect={onSelect} />;
+        if (shown.length === 0 && query === '') {
+          return <NoFavoriteGifs />;
         }
 
-        return query === '' ? (
-          <NoFavoriteGifs />
-        ) : (
+        return shown.length === 0 ? (
           <NoPickerResults text={intl.string(t.NO_GIF_FAVORITES_SEARCH_RESULTS)} />
+        ) : (
+          <GifResults key={query} gifs={shown} onSelect={onSelect} />
         );
       }
 
-      case 'trending':
-
-      case 'search':
+      default:
         if (results.gifs.length > 0) {
           return (
             <GifResults

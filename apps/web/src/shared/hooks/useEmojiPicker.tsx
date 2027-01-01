@@ -1,10 +1,10 @@
 import { getUserSetting, type Channel } from '@discord/core';
 import type { EmojiPickerProps } from 'discord-mana';
 import { useMemo } from 'react';
+import { addEmoji } from '@/features/server-settings';
 import { EmojiMenu } from '@/shared/components/EmojiButton/EmojiMenu';
 import { client } from '@/shared/lib/client';
 import { DEFAULT_CHAT_EMOJIS, DEFAULT_REACTIONS, toEmojiReference, toggleFavoriteEmoji } from '@/shared/lib/emojiUsage';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { useClientStore } from './useClientStore';
 import { useFavoriteKeys } from './useFavoriteKeys';
 import { useFrequentKeys } from './useFrequentKeys';
@@ -45,7 +45,7 @@ export const useEmojiPicker = (channel?: Channel, kind: 'emoji' | 'reaction' = '
     favoriteEmojis,
     collapsedSections,
     diversitySurrogate: skinTone,
-    onAddEmoji: notBuiltYet,
+    onAddEmoji: (closePicker: () => void) => addEmoji({ guildId: channel?.guild_id, onChoose: closePicker }),
     onToggleFavorite: toggleFavoriteEmoji,
     renderEmojiMenu,
     onCollapsedSectionsChange: (ids: string[]) => client.settings.set('emojiPickerCollapsedSections', ids),

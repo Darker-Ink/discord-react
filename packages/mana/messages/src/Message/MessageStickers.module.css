@@ -1,7 +1,8 @@
 .stickers {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
   user-select: none;
 }
 

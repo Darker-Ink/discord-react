@@ -5,7 +5,7 @@ import { getAnimatedSrc } from '@/features/gifs/lib/gifs';
 import styles from './PickerGif.module.css';
 
 /** One of them shows until the GIF is there. */
-const COLORS = ['var(--premium-tier-1-purple)', 'var(--premium-tier-1-blue)', '#929afa'];
+const COLORS = ['#b3aeff', '#738ef5', '#929afa'];
 
 interface PickerGifProps {
   src: string;
