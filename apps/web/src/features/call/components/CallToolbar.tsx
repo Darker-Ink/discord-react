@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { isPrivateChannel, type Channel } from '@discord/core';
 import { useIsElsewhere } from '@/features/call/hooks/useIsElsewhere';
 import { useIsCallChatOpen, useIsVideoOnly } from '@/features/call/lib/callScreens';
 import type { TileParticipant } from '@/features/call/lib/types';
@@ -27,7 +27,7 @@ export const CallToolbar = ({ channel, focused }: CallToolbarProps) => {
       {isVideoOnly && <CurrentSpeakers channel={channel} />}
       {focused?.kind === 'stream' && <LiveBadge stream={focused} size="large" hasQuality />}
       {isVideoOnly && <MembersButton channel={channel} />}
-      {!isChatOpen && <ChatButton channelId={channel.id} />}
+      {!isChatOpen && !isPrivateChannel(channel) && <ChatButton channelId={channel.id} />}
     </>
   );
 };

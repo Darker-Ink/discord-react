@@ -14,6 +14,11 @@
   height: 50%;
 }
 
+/* It only says where the call is. */
+.area.poppedOut {
+  height: 154px;
+}
+
 .area.covering {
   height: 100%;
 }

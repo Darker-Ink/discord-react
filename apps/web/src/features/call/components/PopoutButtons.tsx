@@ -6,6 +6,7 @@ import { CALL_WINDOW, closeCallPopout, useIsCallPoppedOut, useIsInPopout } from 
 import { openCallPopout } from '@/features/call/lib/openPopouts';
 import { setPopoutWindowOnTop, usePopoutWindow } from '@/features/popout-windows';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
+import { useFullScreen } from '@/shared/hooks/useFullScreen';
 import { getRecentChannels } from '@/shared/lib/recentChannels';
 import { getChannelPath } from '@/shared/lib/routes';
 import { CallButton } from './CallButton';
@@ -38,6 +39,12 @@ export const PopoutButtons = ({ channel }: { channel: Channel }) => {
   const isInPopout = useIsInPopout();
   const getTextChannelId = useTextChannelId(guildId);
   const [, navigate] = useLocation();
+  const { isFullScreen } = useFullScreen();
+
+  // A window that's full screen can't be left for another one.
+  if (isFullScreen && (isInPopout || !isPoppedOut)) {
+    return null;
+  }
 
   const popOut = () => {
     const textChannelId = guildId && getTextChannelId();

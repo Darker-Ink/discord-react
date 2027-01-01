@@ -1,7 +1,7 @@
 import type { CallStream, CallUser, Channel } from '@discord/core';
 import clsx from 'clsx';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { CallView, useCall, useIsInCall } from '@/features/call';
+import { CallView, useCall, useIsElsewhere, useIsInCall } from '@/features/call';
 import { useCallState } from '@/features/direct-calls/hooks/useCallState';
 import {
   getMaxCallHeight,
@@ -38,6 +38,7 @@ export const DirectCall = ({ channel, renderHeader }: DirectCallProps) => {
   const { participants } = useCall(id);
   const people = participants.filter((participant): participant is CallUser => participant.kind === 'user');
   const isVideo = participants.some((participant) => participant.kind !== 'activity' && participant.hasVideo);
+  const isPoppedOut = useIsElsewhere(id);
   const isCovering = isVideo && (isFullScreen || isChatHidden);
 
   useEffect(() => {
@@ -58,6 +59,7 @@ export const DirectCall = ({ channel, renderHeader }: DirectCallProps) => {
       className={clsx(
         styles.area,
         isVideo ? styles.video : styles.voice,
+        isPoppedOut && styles.poppedOut,
         isCovering && styles.covering,
         isVideo && isFullScreen && styles.fullScreen,
       )}
@@ -67,7 +69,7 @@ export const DirectCall = ({ channel, renderHeader }: DirectCallProps) => {
           : { minHeight: MIN_CALL_HEIGHT, maxHeight: getMaxCallHeight(windowHeight), height }
       }
     >
-      {isVideo ? (
+      {isVideo || isPoppedOut ? (
         <CallView
           channel={channel}
           renderHeader={(focused) => renderHeader(focused?.kind === 'stream' ? focused : null)}

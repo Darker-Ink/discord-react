@@ -1,6 +1,6 @@
-import type { CallStream, Channel } from '@discord/core';
+import { ChannelType, isPrivateChannel, type CallStream, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { HeaderBar, type HeaderBarIconProps } from 'discord-mana';
+import { AtIcon, HeaderBar, type HeaderBarIconProps } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useGuild } from '@/shared/hooks/useEntities';
@@ -38,6 +38,13 @@ export const CallHeader = ({ channel, isInCall, stream, toolbar }: CallHeaderPro
           <HeaderBar.ChannelIcon
             icon={getChannelIcon(channel, guild, false).Icon as HeaderBarIconProps['icon']}
             aria-label={intl.string(t.VOICE_CHANNEL)}
+          />
+        )}
+
+        {isPrivateChannel(channel) && (
+          <HeaderBar.ChannelIcon
+            icon={AtIcon as HeaderBarIconProps['icon']}
+            aria-label={intl.string(channel.type === ChannelType.DM ? t.DIRECT_MESSAGE : t.GROUP_DM)}
           />
         )}
 
