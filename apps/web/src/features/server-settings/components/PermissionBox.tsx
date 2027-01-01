@@ -8,10 +8,13 @@ interface PermissionBoxProps {
 
   /** Yellow dots, for permissions that are on. */
   isWarning?: boolean;
+
+  /** Has a border, and columns that are only as wide as their text. */
+  isFitted?: boolean;
 }
 
-export const PermissionBox = ({ title, permissions, isWarning = false }: PermissionBoxProps) => (
-  <div className={clsx(styles.box, { [styles.warning]: isWarning })}>
+export const PermissionBox = ({ title, permissions, isWarning = false, isFitted }: PermissionBoxProps) => (
+  <div className={clsx(styles.box, isWarning && styles.warning, isFitted && styles.fitted)}>
     <Text className={styles.title} variant="body-xs/semibold" color="text-muted">
       {title}
     </Text>

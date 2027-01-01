@@ -1,8 +1,10 @@
 import type { APIGuild, APIRole } from 'discord-api-types/v10';
 import {
+  Avatar,
   Button,
   ButtonGroup,
-  GuildIcon,
+  getGuildAcronym,
+  getGuildIconURL,
   Heading,
   LegacyModalFooter,
   ModalContent,
@@ -22,6 +24,22 @@ interface RiskyPermissionsModalProps extends ModalRenderProps {
   everyoneRole: Pick<APIRole, 'id' | 'permissions'>;
 }
 
+const PICTURE_SIZE = 120;
+
+const GuildPicture = ({ guild }: Pick<RiskyPermissionsModalProps, 'guild'>) => (
+  <div className={styles.picture}>
+    {guild.icon ? (
+      <Avatar
+        src={getGuildIconURL({ id: guild.id, icon: guild.icon, size: PICTURE_SIZE })!}
+        size="SIZE_120"
+        aria-label={guild.name}
+      />
+    ) : (
+      <div className={styles.initials}>{getGuildAcronym(guild.name)}</div>
+    )}
+  </div>
+);
+
 /** Takes the risky permissions away from @everyone. */
 export const RiskyPermissionsModal = ({
   guild,
@@ -35,7 +53,7 @@ export const RiskyPermissionsModal = ({
   return (
     <ModalRoot transitionState={transitionState} aria-label={intl.string(t.SAFETY_REMOVE_RISKY_PERMS_MODAL_TITLE)}>
       <header className={styles.header}>
-        <GuildIcon className={styles.icon} guild={guild} iconSize={120} active />
+        <GuildPicture guild={guild} />
 
         <Heading variant="heading-lg/semibold" color="text-strong">
           {intl.string(t.SAFETY_REMOVE_RISKY_PERMS_MODAL_TITLE)}
@@ -58,6 +76,7 @@ export const RiskyPermissionsModal = ({
             <PermissionBox
               title={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_ENABLED_PERMISSIONS)}
               permissions={enabled}
+              isFitted
               isWarning
             />
           )}
@@ -66,6 +85,7 @@ export const RiskyPermissionsModal = ({
             <PermissionBox
               title={intl.string(t.DISABLE_UNSAFE_DEFAULT_PERMISSIONS_DISABLED_PERMISSIONS)}
               permissions={disabled}
+              isFitted
             />
           )}
         </div>

@@ -7,6 +7,9 @@ export interface UnsavedChanges {
   useHasChanges: () => boolean;
   Bar: ComponentType;
 
+  /** As wide as what's on the page, and not wider. */
+  isNarrow?: boolean;
+
   /** For a page that can be left with changes. Runs it in place of saying no, maybe after a question. */
   onLeave?: (leave: () => void) => void;
 }

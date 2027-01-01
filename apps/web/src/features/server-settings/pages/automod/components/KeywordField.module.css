@@ -4,7 +4,6 @@
 
 .input {
   box-sizing: border-box;
-  display: block;
   width: 100%;
   min-height: 40px;
   padding: 12px 12px 24px;
@@ -16,10 +15,6 @@
   background-color: var(--input-background-default);
   border: 1px solid var(--input-border-default);
   border-radius: 4px;
-}
-
-.input::placeholder {
-  color: var(--input-placeholder-text-default);
 }
 
 .count {

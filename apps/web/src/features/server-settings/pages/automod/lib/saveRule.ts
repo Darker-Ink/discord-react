@@ -35,11 +35,11 @@ const withoutOldRoles = (rule: AutoModRule): AutoModRule => {
 };
 
 const send = (rule: AutoModRule) => {
-  const { id, guild_id: guildId, ...body } = rule;
+  const { id, ...newRule } = rule;
 
   return isNewRule(rule) || isDefaultRule(rule)
-    ? client.autoMod.createRule(guildId, body)
-    : client.autoMod.updateRule(guildId, id, body);
+    ? client.autoMod.createRule(rule.guild_id, newRule)
+    : client.autoMod.updateRule(rule.guild_id, id, rule);
 };
 
 /** Checks the rule first, and throws what's wrong with it. */

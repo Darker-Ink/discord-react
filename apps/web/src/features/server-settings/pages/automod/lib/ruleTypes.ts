@@ -14,7 +14,10 @@ import { createAction } from './actions';
 
 const { BlockMessage, SendAlertMessage, Timeout, BlockMemberInteraction } = AutoModerationActionType;
 
-export type AutoModRule = APIAutoModerationRule;
+export interface AutoModRule extends APIAutoModerationRule {
+  /** Discord sends it along, but nothing uses it. */
+  position?: number;
+}
 
 export type RuleType = AutoModerationRuleTriggerType;
 
@@ -154,6 +157,7 @@ export const createRule = (guild: Guild, type: RuleType, userId: string, count: 
     trigger_metadata: createMetadata(guild),
     actions: [createAction(firstAction)],
     enabled: true,
+    position: 0,
     exempt_roles: [],
     exempt_channels: [],
   };

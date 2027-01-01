@@ -36,6 +36,7 @@ const Bar = () => {
 export const autoModChanges: UnsavedChanges = {
   useHasChanges: useHasOpenRule,
   Bar,
+  isNarrow: true,
   onLeave: leaveEditor,
 };
 

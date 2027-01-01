@@ -52,3 +52,7 @@
   margin-inline-start: 8px;
   color: var(--interactive-text-default);
 }
+
+.description {
+  line-height: 20px;
+}

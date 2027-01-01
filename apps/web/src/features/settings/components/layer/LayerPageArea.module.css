@@ -55,6 +55,10 @@
   inset-inline: 0 71px;
 }
 
+.narrow {
+  padding-inline: 40px;
+}
+
 @media (width <= 780px) {
   .area {
     flex: 1 1 70%;

@@ -109,7 +109,7 @@ export const SetUpHeader = ({ rule, onSetUp }: { rule: AutoModRule; onSetUp: () 
           {intl.string(name)}
         </Heading>
 
-        <Text variant="body-sm/normal" color="text-default">
+        <Text className={styles.description} variant="body-sm/normal" color="text-default">
           {intl.string(description)}
         </Text>
 

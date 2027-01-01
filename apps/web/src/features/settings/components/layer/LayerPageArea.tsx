@@ -45,7 +45,12 @@ export const LayerPageArea = ({ page, onClose }: LayerPageAreaProps) => {
         </AdvancedScrollerAuto>
       )}
 
-      {unsavedChanges && <UnsavedChangesArea unsavedChanges={unsavedChanges} className={styles.bar} />}
+      {unsavedChanges && (
+        <UnsavedChangesArea
+          unsavedChanges={unsavedChanges}
+          className={clsx(styles.bar, unsavedChanges.isNarrow && styles.narrow)}
+        />
+      )}
     </div>
   );
 };
