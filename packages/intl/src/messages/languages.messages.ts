@@ -1,0 +1,37 @@
+import { defineMessages } from '@discord/intl';
+
+export const meta = { translationsPath: './languages' };
+
+export default defineMessages({
+  bg: 'Bulgarian',
+  cs: 'Czech',
+  da: 'Danish',
+  de: 'German',
+  el: 'Greek',
+  'en-GB': 'English, UK',
+  'en-US': 'English, US',
+  'es-419': 'Spanish, LATAM',
+  'es-ES': 'Spanish',
+  fi: 'Finnish',
+  fr: 'French',
+  hi: 'Hindi',
+  hr: 'Croatian',
+  hu: 'Hungarian',
+  it: 'Italian',
+  ja: 'Japanese',
+  ko: 'Korean',
+  lt: 'Lithuanian',
+  nl: 'Dutch',
+  no: 'Norwegian',
+  pl: 'Polish',
+  'pt-BR': 'Portuguese, Brazilian',
+  ro: 'Romanian, Romania',
+  ru: 'Russian',
+  'sv-SE': 'Swedish',
+  th: 'Thai',
+  tr: 'Turkish',
+  uk: 'Ukrainian',
+  vi: 'Vietnamese',
+  'zh-CN': 'Chinese, China',
+  'zh-TW': 'Chinese, Taiwan',
+});

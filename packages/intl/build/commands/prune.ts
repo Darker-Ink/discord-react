@@ -10,8 +10,9 @@ import { writeTypes } from '../writeTypes.ts';
 
 const FILES = ['apps/*/src/**/*.{ts,tsx}', 'packages/{intl,settings,plugin-api}/src/**/*.{ts,tsx}'];
 
-const findUsedNames = async () => {
-  const used = new Set<string>();
+const findUsedNames = async (locales: string[]) => {
+  // The names of the languages are only asked for by their codes, in getLanguageName.
+  const used = new Set<string>(locales);
 
   for await (const file of glob(FILES, { cwd: REPO })) {
     const code = readFileSync(path.join(REPO, file), 'utf8');
@@ -24,7 +25,7 @@ const findUsedNames = async () => {
 
 /** Removes messages that no code uses, and ones that another area has too. */
 export const prune = async (source: Source, locales: string[], only: string[]) => {
-  const used = await findUsedNames();
+  const used = await findUsedNames(locales);
 
   readMessages();
 
