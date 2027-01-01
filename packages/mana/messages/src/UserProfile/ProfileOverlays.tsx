@@ -17,10 +17,7 @@ const FriendRequest = ({ data: { user, displayName } }: ProfileOverlayProps) => 
 
   return (
     <div className={clsx(themeStyles.overlay, styles.request)}>
-      <Text variant="body-sm/normal">
-        <strong>{displayName}</strong>
-        {` ${i18n.SENT_FRIEND_REQUEST}`}
-      </Text>
+      <Text variant="body-sm/normal">{i18n.SENT_FRIEND_REQUEST(displayName)}</Text>
 
       <div className={styles.buttons}>
         <Button variant="secondary" size="sm" text={i18n.ACCEPT} onClick={() => void onAcceptRequest?.(user)} />

@@ -80,9 +80,7 @@ export const RestrictedProfile = ({ data, transitionState, onClose, onShow }: Re
             </Heading>
 
             <Text variant="body-md/medium" color="text-default">
-              {`${isBlocked ? i18n.YOU_BLOCKED : i18n.YOU_IGNORED} `}
-              <strong>{displayName}</strong>
-              {`, ${i18n.JUST_MAKING_SURE}`}
+              {isBlocked ? i18n.YOU_BLOCKED(displayName) : i18n.YOU_IGNORED(displayName)}
             </Text>
           </div>
 

@@ -1,7 +1,6 @@
 import type { Message } from '@discord-react/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { ComponentType, getDefaultAvatarURL, ReactionType, type APIMessage } from 'discord-mana';
-import { setDraft } from '@/features/composer/lib/drafts';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { client } from '@/shared/lib/client';
 import { messageModals } from './modals';
@@ -37,7 +36,7 @@ const loadMessage = (message: APIMessage) => {
 };
 
 const openForward = (message: APIMessage) => {
-  setDraft(`forward:${message.channel_id}`, '');
+  client.drafts.save(message.channel_id, '', 'forward');
 
   return messageModals.forward.open({ message, destinations: sampleDestinations });
 };

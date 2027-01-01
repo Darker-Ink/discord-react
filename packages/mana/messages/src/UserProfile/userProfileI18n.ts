@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, createElement, Fragment, useContext, type ReactNode } from 'react';
 
 const plural = (count: number, one: string, other: string) => `${count} ${count === 1 ? one : other}`;
 
@@ -75,10 +75,13 @@ export const DEFAULT_USER_PROFILE_I18N = {
   BLOCKED: 'You blocked them',
   IGNORED: 'You ignored them',
   SHOW_RESTRICTED_PROFILE: 'Show Profile?',
-  /** Before and after their name: "You blocked Nelly, so just making sure." */
-  YOU_BLOCKED: 'You blocked',
-  YOU_IGNORED: 'You ignored',
-  JUST_MAKING_SURE: 'so just making sure.',
+
+  YOU_BLOCKED: (username: string): ReactNode =>
+    createElement(Fragment, null, 'You blocked ', createElement('strong', null, username), ', so just making sure.'),
+
+  YOU_IGNORED: (username: string): ReactNode =>
+    createElement(Fragment, null, 'You ignored ', createElement('strong', null, username), ', so just making sure.'),
+
   NOT_NOTIFIED: "They won't be notified",
   STAYS_BLOCKED: 'They will still be blocked',
   STAYS_IGNORED: 'They will still be ignored',
@@ -89,8 +92,10 @@ export const DEFAULT_USER_PROFILE_I18N = {
   /** In place of it for an app that isn't in the server. */
   CREATED_ON: 'Created On',
   FRIENDS_SINCE: 'Friends Since',
-  /** After their name. */
-  SENT_FRIEND_REQUEST: 'sent you a friend request.',
+
+  SENT_FRIEND_REQUEST: (username: string): ReactNode =>
+    createElement(Fragment, null, createElement('strong', null, username), ' sent you a friend request.'),
+
   ACCEPT: 'Accept',
   CONNECTIONS: 'Connections',
   ACTIVITY: 'Activity',

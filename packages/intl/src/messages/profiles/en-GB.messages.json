@@ -27,6 +27,8 @@
   "USER_PROFILE_MUTUAL_GUILDS_EMPTY_BODY_2": "No shared server = no shared emoji options...time to create a server for all your favourite memes together",
   "USER_PROFILE_MUTUAL_GUILDS_EMPTY_BODY_4": "Ask them to invite you to their favourite server so you can bond",
   "USER_PROFILE_MUTUAL_GUILDS_EMPTY_HEADING": "You don’t have any servers in common",
+  "USER_PROFILE_SPEED_BUMP_ACTION_SHEET_NOTIFIED": "They won’t be notified",
+  "USER_PROFILE_SPEED_BUMP_IGNORE_SUPPRESS": "Don’t show this again",
   "WIDGETS_CLIPS_GALLERY": "Clips Gallery",
   "WIDGETS_FAVORITE_GAME_TITLE_CASE": "Favourite Game",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Add up to {maxGames, plural, one {# game} other {# games}}. This Widget won’t show up on your profile until you add at least 1 game.",

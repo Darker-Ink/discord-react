@@ -45,6 +45,7 @@ export const AutomodNotice = ({ message }: { message: Message }) => {
       <div className={styles.details}>
         <EyeIcon size="xs" color="currentColor" className={styles.eye} />
         Only you can see this • <Anchor onClick={dismiss}>Dismiss message</Anchor>
+
         <Text tag="span" variant="body-xs/normal" color="interactive-text-default" className={styles.help}>
           • <Anchor href={HELP}>Learn more</Anchor>
         </Text>

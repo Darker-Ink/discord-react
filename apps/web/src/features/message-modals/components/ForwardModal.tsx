@@ -55,7 +55,7 @@ export const ForwardModal = ({
   const namesId = useId();
   const origin = useChannel(message.channel_id);
   const maxLength = getMessageLimit(useCurrentUser());
-  const [comment, setComment] = useDraft(`forward:${message.channel_id}`);
+  const [comment, setComment] = useDraft(message.channel_id, 'forward');
   const [isSending, setIsSending] = useState(false);
 
   const { searchProps, matches, selected, isSelected, isFull, toggle } = useDestinations({

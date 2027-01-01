@@ -23,6 +23,7 @@ export const ThreadActivity = ({ thread }: { thread: Channel }) => {
         ) : (
           intl.string(t.THREAD_BROWSER_NO_RECENT_MESSAGES)
         )}
+
         &nbsp; • &nbsp;{time}
       </Text>
     );
