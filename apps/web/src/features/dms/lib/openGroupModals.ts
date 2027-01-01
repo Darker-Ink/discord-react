@@ -2,6 +2,7 @@ import { ChannelType, isListedPrivateChannel, RelationshipType, type Channel, ty
 import { navigate } from 'wouter/use-browser-location';
 import { inviteModals } from '@/features/invites/modals';
 import { client } from '@/shared/lib/client';
+import { getLatestMessageId } from '@/shared/lib/getLatestMessageId';
 import type { Person } from '@/shared/lib/names';
 import { getChannelPath } from '@/shared/lib/routes';
 import { dmModals } from '@/features/dms/modals';
@@ -23,11 +24,11 @@ const getFriends = (): Person[] => {
   }));
 };
 
-const summarize = ({ id, name, icon, last_message_id, recipient_ids: ids = [] }: Channel): GroupSummary => ({
+const summarize = ({ id, name, icon, recipient_ids: ids = [] }: Channel): GroupSummary => ({
   id,
   name,
   icon,
-  last_message_id,
+  latestMessageId: getLatestMessageId({ id }),
   recipients: getPeople(ids),
 });
 

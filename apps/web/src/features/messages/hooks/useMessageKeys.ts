@@ -43,7 +43,7 @@ const handleKey = (event: KeyboardEvent, message: Message, abilities: MessageAbi
       return isPlain && message.content !== '' && (speak(message.content), true);
 
     case 'enter':
-      return isAlt && !message.sendState && (void client.channels.markUnread(message), true);
+      return isAlt && !message.sendState && (void client.readStates.markUnread(message), true);
 
     default:
       return false;

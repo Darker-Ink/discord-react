@@ -1,5 +1,14 @@
 import type { RawChannel, RawMember, RawPresence } from '@core/gateway/normalize';
-import type { ThreadMember } from '@core/types';
+import type { Message, ThreadMember } from '@core/types';
+
+export interface ForumUnread {
+  thread_id: string;
+
+  /** It was deleted, or it isn't in this forum. */
+  missing?: boolean;
+
+  count?: number;
+}
 
 /** Someone in a thread. */
 export interface ThreadPerson extends Omit<ThreadMember, 'member'> {
@@ -8,21 +17,31 @@ export interface ThreadPerson extends Omit<ThreadMember, 'member'> {
 }
 
 export interface ThreadEvents {
-  /** `newly_created` is false when the user was added to a thread that exists. */
+  /** Also when the user is added to one that existed before, which isn't `newly_created` then. */
   THREAD_CREATE: RawChannel & { newly_created?: boolean };
 
   THREAD_UPDATE: RawChannel;
+  THREAD_DELETE: { id: string; guild_id: string; parent_id: string; type: number };
 
-  /** `members` is how the user follows the ones they joined. */
-  THREAD_LIST_SYNC: { guild_id: string; threads: RawChannel[]; members?: ThreadMember[] };
+  /** All active threads of the server, or of some channels in it. */
+  THREAD_LIST_SYNC: {
+    guild_id: string;
+    channel_ids?: string[];
+    threads: RawChannel[];
+
+    /** The user's own, for the threads that they're in. */
+    members?: ThreadMember[];
+
+    most_recent_messages?: (Message | null)[];
+  };
 
   THREAD_MEMBER_UPDATE: ThreadMember & { guild_id: string };
 
-  /** `member_count` stops at 50. */
   THREAD_MEMBERS_UPDATE: {
     id: string;
     guild_id: string;
     member_count: number;
+    member_ids_preview?: string[];
     added_members?: ThreadPerson[];
     removed_member_ids?: string[];
   };
@@ -34,4 +53,7 @@ export interface ThreadEvents {
     members: ThreadPerson[];
     presences?: RawPresence[];
   };
+
+  /** Without threads when the user can't read the forum. */
+  FORUM_UNREADS: { guild_id: string; channel_id: string; threads?: ForumUnread[]; permission_denied?: boolean };
 }

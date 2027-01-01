@@ -37,7 +37,7 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
 
   useEffect(() => {
     if (hasUnread) {
-      void client.channels.markPinsRead(channelId);
+      void client.readStates.markPinsRead(channelId);
     }
   }, [hasUnread, channelId]);
 

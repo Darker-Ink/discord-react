@@ -57,7 +57,11 @@ export const PrivateChannelRow = ({
   onHoverChange,
 }: PrivateChannelRowProps) => {
   // Every message in a DM counts as a mention.
-  const isUnread = useClientStore('readStates', ({ readStates }) => (readStates[channel.id]?.mentionCount ?? 0) > 0);
+  const isUnread = useClientStore(
+    'readStates',
+    ({ readStates }) => (readStates.get(channel.id)?.mentionCount ?? 0) > 0,
+  );
+
   const isMuted = isChannelMuted(channel, useGuildSettings(DIRECT_MESSAGES)) || isDimmed;
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (

@@ -11,10 +11,10 @@ import { useMessageScroll } from '@/features/messages/hooks/useMessageScroll';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { useReading } from '@/features/messages/hooks/useReading';
 import { useStream } from '@/features/messages/hooks/useStream';
-import { useUnreadCount } from '@/features/messages/hooks/useUnreadCount';
-import { useUnreadMarker } from '@/features/messages/hooks/useUnreadMarker';
+import { useUnread } from '@/features/messages/hooks/useUnread';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel, useCurrentUser, useGuildSettings, useMember } from '@/shared/hooks/useEntities';
+import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 import { HistoryBar } from './HistoryBar';
 import { MessageScroller } from './MessageScroller';
@@ -40,11 +40,11 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
   const { history, loader } = useHistory(channelId);
   const { jump, jumpTo } = useJump(messageId);
   const { isAtEnd, goToEnd, onScroll, attach } = useMessageScroll({ channelId, history, loader, jump });
-  const { isReading, markRead } = useReading({ channelId, lastMessageId: channel.last_message_id, isAtEnd });
-  const { markerId, clearMarker } = useUnreadMarker(channelId, isReading);
-  const unread = useUnreadCount(channel, history, userId);
-  const items = useStream({ history, viewerId: userId, markerId });
+  const { markerId, firstUnreadId, bar } = useUnread(channel, history, userId);
+  const items = useStream({ history, viewerId: userId, firstUnreadId });
   const actions = useNavigation(channelId, jumpTo);
+
+  useReading(channelId);
 
   /** The address can have a message in it, which isn't what the user is looking at anymore. */
   const goToPresent = useCallback(() => {
@@ -55,10 +55,7 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
     goToEnd(true);
   }, [messageId, navigate, guildId, channelId, goToEnd]);
 
-  const readEverything = useCallback(() => {
-    markRead();
-    clearMarker();
-  }, [markRead, clearMarker]);
+  const readEverything = useCallback(() => void client.readStates.markRead(channelId), [channelId]);
 
   const onEscape = useCallback(() => {
     readEverything();
@@ -78,12 +75,9 @@ const ChannelMessages = ({ channel, messageId }: { channel: Channel; messageId: 
         <MediaViewerProvider>
           <MessagesWrapper
             newMessagesBar={
-              unread &&
-              !isReading && (
+              bar && (
                 <NewMessagesBar
-                  count={unread.count}
-                  since={unread.since}
-                  estimated={unread.isEstimated}
+                  {...bar}
                   onJumpToUnread={markerId ? () => jumpTo(markerId, { kind: 'after' }) : undefined}
                   onMarkAsRead={readEverything}
                 />

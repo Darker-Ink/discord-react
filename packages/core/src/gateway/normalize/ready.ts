@@ -1,7 +1,6 @@
 import type { RestrictedGuild } from '@core/events';
 import type {
   ActivityInstance,
-  Channel,
   ConnectedAccount,
   GatewayReadState,
   GuildJoinRequest,
@@ -13,9 +12,9 @@ import type {
   User,
 } from '@core/types';
 import { decodeSettings, type UserSettings } from '@core/userSettings';
-import { getUsers, toChannel, toMember, toPresence } from './entities';
+import { getUsers, toChannel, toGuildSettings, toMember, toPresence } from './entities';
 import { isUnavailable, toGuildBundle, type GuildBundle } from './guild';
-import type { RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
+import type { ArrivedChannel, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 
 export interface ReadyPayload {
   user: User;
@@ -31,7 +30,7 @@ export interface ReadyPayload {
   /** Servers that aren't allowed where the user is. */
   restrictedGuilds: RestrictedGuild[];
 
-  privateChannels: Channel[];
+  privateChannels: ArrivedChannel[];
   readStates: GatewayReadState[];
   guildSettings: GuildSettings[];
   userSettings: UserSettings;
@@ -67,7 +66,7 @@ export interface ReadyPayload {
 export interface ReadySupplementalPayload {
   members: Record<string, Member[]>;
   presences: Presence[];
-  privateChannels: Channel[];
+  privateChannels: ArrivedChannel[];
   users: User[];
 
   /** By server id. */
@@ -100,7 +99,7 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
 
     privateChannels: raw.private_channels.map((channel) => toChannel(channel)),
     readStates: raw.read_state?.entries ?? [],
-    guildSettings: raw.user_guild_settings?.entries ?? [],
+    guildSettings: (raw.user_guild_settings?.entries ?? []).map(toGuildSettings),
     userSettings: decodeSettings('settings', raw.user_settings_proto ?? ''),
     relationships: raw.relationships,
     sessionId: raw.session_id,

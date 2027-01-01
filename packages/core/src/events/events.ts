@@ -6,6 +6,7 @@ import type { MessageClientEvents } from './client/messages';
 import type { RelationshipClientEvents } from './client/relationships';
 import type { SettingsClientEvents } from './client/settings';
 import type { VoiceClientEvents } from './client/voice';
+import type { UnreadClientEvents } from './client/unreads';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
 
@@ -20,6 +21,7 @@ export interface ClientEvents
     MessageClientEvents,
     RelationshipClientEvents,
     SettingsClientEvents,
+    UnreadClientEvents,
     VoiceClientEvents {
   /** The token is new or was read from storage. */
   LOGIN: { token: string };
@@ -40,9 +42,6 @@ export interface ClientEvents
 
   /** The user changed their own profile, or how it is in one server. */
   PROFILE_UPDATED: { userId: string; guildId: string | null; metadata: ProfileMetadata };
-
-  /** The user isn't in the thread anymore. */
-  THREAD_LEAVE: { channelId: string };
 }
 
 export type AppEvents = GatewayEvents & ClientEvents;

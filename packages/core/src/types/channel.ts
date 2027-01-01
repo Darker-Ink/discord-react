@@ -1,5 +1,13 @@
-import type { APIOverwrite, APIThreadMember, APIThreadMetadata, ChannelType } from 'discord-api-types/v10';
+import type {
+  APIGuildForumTag,
+  APIOverwrite,
+  APIThreadMember,
+  APIThreadMetadata,
+  ChannelType,
+} from 'discord-api-types/v10';
 import type { Mutable } from './guildSettings';
+
+export type ForumTag = APIGuildForumTag;
 
 /** How the user follows a thread. */
 export type ThreadMember = APIThreadMember & Partial<Mutable>;
@@ -26,8 +34,6 @@ export interface Channel {
 
   nsfw?: boolean;
   flags?: number;
-  last_message_id?: string | null;
-  last_pin_timestamp?: string | null;
   rate_limit_per_user?: number;
   user_limit?: number;
   bitrate?: number;
@@ -42,16 +48,41 @@ export interface Channel {
   nicks?: Record<string, string>;
 
   is_message_request?: boolean;
+  is_message_request_timestamp?: string | null;
   is_spam?: boolean;
 
   /** Threads only. */
   thread_metadata?: APIThreadMetadata;
 
-  /** How many people are in a thread. */
-  member_count?: number;
-
   /** Missing when the user didn't join it. */
   member?: ThreadMember;
 
-  message_count?: number;
+  /** About how many people are in a thread. Discord stops counting at 50. */
+  member_count?: number;
+
+  /** A few of the people in a thread. */
+  member_ids_preview?: string[];
+
+  /** Ids of the tags on a post. */
+  applied_tags?: string[];
+
+  /** Forums only. */
+  available_tags?: ForumTag[];
+
+  default_reaction_emoji?: { emoji_id: string | null; emoji_name: string | null } | null;
+
+  /** One of `ForumSortOrder`. */
+  default_sort_order?: number | null;
+
+  /** One of `ForumLayout`. */
+  default_forum_layout?: number;
+
+  /** One of `ForumTagMatch`. */
+  default_tag_setting?: string;
+
+  /** In minutes. For new threads. */
+  default_auto_archive_duration?: number;
+
+  /** In seconds. For new threads. */
+  default_thread_rate_limit_per_user?: number;
 }

@@ -1,0 +1,44 @@
+import type { ActionContext } from '@core/actions/context';
+import { Routes } from '@core/constants';
+import { getPreviousSnowflake, isLocalMessage, isNewer, isThread } from '@core/lib';
+import type { Message } from '@core/types';
+import type { Acknowledger } from './createAcknowledger';
+
+/** Makes this message and everything after it unread. It's only kept for threads that are open and joined. */
+export const createMarkUnread = (
+  { rest, dispatcher, stores, mentions }: ActionContext,
+  { cancel }: Acknowledger,
+  openThread: (threadId: string) => Promise<void>,
+) => {
+  return async ({ channel_id: channelId, id }: Message) => {
+    const channel = stores.channels.getState().channels[channelId];
+    const viewerId = stores.currentUser.getState().user?.id;
+    const messages = stores.messages.getState().histories[channelId]?.messages ?? [];
+
+    const unread = messages.filter(
+      (message) => !isNewer(id, message.id) && !isLocalMessage(message) && message.author.id !== viewerId,
+    );
+
+    const previous = messages.findLast((message) => !isLocalMessage(message) && isNewer(id, message.id));
+
+    const messageId = previous?.id ?? getPreviousSnowflake(id);
+    const mentionCount = unread.filter((message) => mentions.getMentionKind(message) !== null).length;
+
+    if (channel && isThread(channel)) {
+      await openThread(channelId);
+    }
+
+    cancel(channelId);
+
+    dispatcher.dispatch('MESSAGE_ACK', {
+      channel_id: channelId,
+      message_id: messageId,
+      manual: true,
+      mention_count: mentionCount,
+    });
+
+    await rest.post(Routes.readStates.message(channelId, messageId), {
+      body: { manual: true, mention_count: mentionCount },
+    });
+  };
+};

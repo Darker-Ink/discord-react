@@ -32,6 +32,9 @@ export interface Guild extends GuildProperties {
   /** Null while the user only looks around in it. */
   joined_at: string | null;
 
+  /** The newest question of "Channels & Roles". */
+  latest_onboarding_question_id?: string | null;
+
   member_count: number;
   roles: Record<string, APIRole>;
   emojis: APIEmoji[];

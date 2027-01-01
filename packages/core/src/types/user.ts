@@ -12,6 +12,9 @@ export interface User extends APIUser {
   phone?: string | null;
 
   display_name_styles?: DisplayNameStyles | null;
+
+  /** For the user's own account. Null when they never said how old they are. */
+  nsfw_allowed?: boolean | null;
 }
 
 export type PartialUser = Pick<User, 'id'> & Partial<User>;

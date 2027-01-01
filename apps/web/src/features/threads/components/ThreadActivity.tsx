@@ -6,14 +6,13 @@ import { LastMessage } from './LastMessage';
 import { Person } from './Person';
 import styles from './ThreadActivity.module.css';
 
-const getLastActivity = ({ id, last_message_id: lastMessageId }: Channel) => getSnowflakeTime(lastMessageId ?? id);
-
 /** The last message of an active thread, or who started an archived one, and how long ago it was used. */
 export const ThreadActivity = ({ thread }: { thread: Channel }) => {
   const { id, owner_id: ownerId, guild_id: guildId = '' } = thread;
   const owner = useUser(ownerId);
   const lastMessage = useClientStore('messages', ({ histories }) => histories[id]?.messages.at(-1));
-  const time = formatTimeAgo(getLastActivity(thread), undefined, useMessageI18n());
+  const latestId = useClientStore('readStates', ({ readStates }) => readStates.get(id)?.latestId ?? id);
+  const time = formatTimeAgo(getSnowflakeTime(latestId), undefined, useMessageI18n());
 
   if (!thread.thread_metadata?.archived) {
     return (

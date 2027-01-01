@@ -1,22 +1,28 @@
-import { compareSnowflakes, isThread, type Channel } from '@discord-react/core';
+import { compareSnowflakes, isActiveThread } from '@discord-react/core';
+import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-
-const byActivity = (a: Channel, b: Channel) => {
-  return compareSnowflakes(b.last_message_id ?? b.id, a.last_message_id ?? a.id);
-};
+import { useChannel } from '@/shared/hooks/useEntities';
 
 /** The threads of a channel that aren't archived, the latest first. */
 export const useActiveThreads = (channelId: string) => {
-  const threads = useClientStore('channels', ({ channels }) => {
-    return Object.values(channels)
-      .filter((channel) => {
-        return channel.parent_id === channelId && isThread(channel) && !channel.thread_metadata?.archived;
-      })
-      .sort(byActivity);
+  const guildId = useChannel(channelId)?.guild_id ?? '';
+
+  const threads = useClientStore('channels', ({ byGuild }) => {
+    return Object.values(byGuild[guildId] ?? {}).filter((channel) => {
+      return channel.parent_id === channelId && isActiveThread(channel);
+    });
   });
 
-  return {
-    joined: threads.filter(({ member }) => member),
-    others: threads.filter(({ member }) => !member),
-  };
+  const latestIds = useClientStore('readStates', ({ readStates }) => {
+    return threads.map(({ id }) => readStates.get(id)?.latestId ?? id);
+  });
+
+  return useMemo(() => {
+    const sorted = threads
+      .map((thread, index) => ({ thread, latestId: latestIds[index] }))
+      .sort((a, b) => compareSnowflakes(b.latestId, a.latestId))
+      .map(({ thread }) => thread);
+
+    return { joined: sorted.filter(({ member }) => member), others: sorted.filter(({ member }) => !member) };
+  }, [threads, latestIds]);
 };

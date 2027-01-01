@@ -1,4 +1,3 @@
-import { isThread } from '@core/lib';
 import type { Channel, GuildSettings, Mutable } from '@core/types';
 
 /** Timed mutes stay marked as muted after they end. */
@@ -13,14 +12,10 @@ export const isMuted = (settings: Partial<Mutable> | undefined) => {
 };
 
 export const getOverride = (settings: GuildSettings | undefined, channelId: string | null | undefined) => {
-  return settings?.channel_overrides.find((override) => override.channel_id === channelId);
+  return settings?.channel_overrides[channelId ?? ''];
 };
 
 /** The channel itself or what it's in, but not the whole server. */
-export const isChannelMuted = (channel: Channel, settings: GuildSettings | undefined) => {
-  if (isThread(channel) && isMuted(channel.member)) {
-    return true;
-  }
-
-  return isMuted(getOverride(settings, channel.id)) || isMuted(getOverride(settings, channel.parent_id));
+export const isChannelMuted = ({ id, parent_id: parentId, member }: Channel, settings: GuildSettings | undefined) => {
+  return isMuted(member) || isMuted(getOverride(settings, id)) || isMuted(getOverride(settings, parentId));
 };

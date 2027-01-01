@@ -106,7 +106,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
           <MenuItem id="resend" label="Resend message" action={() => client.messages.retry(message)} />
         )}
 
-        {!sendState && renderItem('Mark Unread', ChatMarkUnreadIcon, () => void client.channels.markUnread(message))}
+        {!sendState && renderItem('Mark Unread', ChatMarkUnreadIcon, () => void client.readStates.markUnread(message))}
         {!sendState && renderItem('Copy Message Link', LinkIcon, () => copy(getChannelLink(guildId, channelId, id)))}
         {content && renderItem('Speak Message', ChatSpeakIcon, () => speak(content))}
         {abilities.canEndPoll && renderItem('End Poll Now', ClockXIcon, () => void openEndPoll(message))}

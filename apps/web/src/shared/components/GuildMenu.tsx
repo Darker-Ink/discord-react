@@ -8,7 +8,7 @@ import { openNickname } from '@/features/users/lib/openNickname';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
-import { useUnreadChannelIds } from '@/shared/hooks/useUnreadChannelIds';
+import { useHasUnreads } from '@/shared/hooks/useHasUnreads';
 import { client } from '@/shared/lib/client';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
@@ -28,7 +28,7 @@ interface GuildMenuProps {
 export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
   const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
-  const unreadIds = useUnreadChannelIds(guildId);
+  const hasUnreads = useHasUnreads([guildId]);
   const { can, canAny } = useGuildPermissions(guildId);
   const userId = useCurrentUser()?.id;
   const isDeveloper = useDeveloperMode();
@@ -47,8 +47,8 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         <MenuItem
           id="mark-read"
           label="Mark As Read"
-          disabled={unreadIds.length === 0}
-          action={() => void client.guilds.markRead(unreadIds)}
+          disabled={!hasUnreads}
+          action={() => void client.readStates.markGuildsRead([guildId])}
         />
       </MenuGroup>
 

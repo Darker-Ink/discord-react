@@ -68,7 +68,7 @@ const ExtraButtons = ({ message }: { message: Message }) => {
       <HoverBarButton
         label="Mark Unread"
         icon={ChatMarkUnreadIcon}
-        onClick={() => void client.channels.markUnread(message)}
+        onClick={() => void client.readStates.markUnread(message)}
       />
 
       {canPin && (

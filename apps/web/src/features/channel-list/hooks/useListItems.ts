@@ -1,18 +1,9 @@
-import {
-  getChannelUnread,
-  getOverride,
-  hasNewMessages,
-  isMuted,
-  isThread,
-  isVocal,
-  type Channel,
-  type Guild,
-  type ReadState,
-} from '@discord-react/core';
+import { getOverride, isMuted, isThread, type Channel } from '@discord-react/core';
 import { useMemo } from 'react';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
+import { useGuildSettings } from '@/shared/hooks/useEntities';
+import { client } from '@/shared/lib/client';
 import { useShortcuts } from '@/features/channel-list/hooks/useShortcuts';
 import { useVoiceStates } from '@/features/channel-list/hooks/useVoiceStates';
 import { createListItems, type RowUnread } from '@/features/channel-list/lib/listItems';
@@ -28,46 +19,37 @@ const compareJoins = (a: Channel, b: Channel) => {
 
 /** Active threads that the user joined and the one that's open. */
 const useThreads = (guildId: string, selectedId: string | null) => {
-  return useClientStore('channels', ({ channels }) => {
-    return Object.values(channels).filter((channel) => {
+  return useClientStore('channels', ({ byGuild }) => {
+    return Object.values(byGuild[guildId] ?? {}).filter((channel) => {
       const isFollowed = channel.member && !channel.thread_metadata?.archived;
 
-      return channel.guild_id === guildId && isThread(channel) && (isFollowed || channel.id === selectedId);
+      return isThread(channel) && (isFollowed || channel.id === selectedId);
     });
   });
 };
 
-const hasUnseenText = (channel: Channel, readState: ReadState | undefined, guild: Guild) => {
-  return !isVocal(channel) && hasNewMessages(channel, readState, guild);
-};
-
 const useUnreads = (guildId: string, channels: Channel[]) => {
-  const guild = useGuild(guildId);
   const settings = useGuildSettings(guildId);
-
-  const readStates = useClientStore('readStates', (state) => channels.map(({ id }) => state.readStates[id]));
+  const unreads = useClientStore('guildUnreads', (state) => state.unreads[guildId]?.channels);
 
   return useMemo(() => {
-    if (!guild) {
-      return new Map();
-    }
-
     return new Map(
-      channels.map((channel, index) => {
-        const unread = getChannelUnread(channel, readStates[index], settings, guild);
+      channels.map((channel) => {
+        const { isUnread = false, mentionCount = 0, hasNewMessages = false } = unreads?.[channel.id] ?? {};
 
         const row: RowUnread = {
-          ...unread,
+          isUnread,
+          mentionCount,
 
           // Channels of a muted category and threads of a muted channel don't look muted.
           isMuted: isMuted(isThread(channel) ? channel.member : getOverride(settings, channel.id)),
-          hasQuietUnread: !unread.isUnread && !unread.isMuted && hasUnseenText(channel, readStates[index], guild),
+          hasQuietUnread: hasNewMessages && !isUnread && !client.unreads.isMutedAnywhere(channel),
         };
 
         return [channel.id, row];
       }),
     );
-  }, [guild, settings, channels, readStates]);
+  }, [settings, channels, unreads]);
 };
 
 export const useListItems = (guildId: string, selectedId: string | null) => {

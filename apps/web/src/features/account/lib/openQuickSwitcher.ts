@@ -1,7 +1,5 @@
 import {
   ChannelType,
-  getChannelUnread,
-  getGuildUnread,
   isCategory,
   isListedPrivateChannel,
   isThread,
@@ -28,7 +26,7 @@ const getGuildIdFromAddress = () => {
   return location.pathname.startsWith(CHANNEL_ROUTE.split(':')[0]) ? guildId : undefined;
 };
 
-const getMentions = ({ id }: Channel) => stores.readStates.getState().readStates[id]?.mentionCount ?? 0;
+const getMentions = ({ id }: Channel) => stores.readStates.getState().readStates.get(id)?.mentionCount ?? 0;
 
 const getConversations = () => {
   return Object.values(stores.channels.getState().channels).filter(isListedPrivateChannel);
@@ -73,34 +71,23 @@ const getGroups = (conversations: Channel[]): QuickSwitcherData['groups'] => {
 /** Every server with the channels that the user can see in it. */
 const getServers = () => {
   const { guilds } = stores.guilds.getState();
-  const { channels } = stores.channels.getState();
-  const { readStates } = stores.readStates.getState();
-  const { settings } = stores.guildSettings.getState();
-  const byGuild = Map.groupBy(Object.values(channels), ({ guild_id: guildId }) => guildId);
+  const { channels, byGuild } = stores.channels.getState();
+  const { unreads } = stores.guildUnreads.getState();
 
   return Object.values(guilds).map((guild) => {
-    const visible = (byGuild.get(guild.id) ?? []).filter((channel) => {
+    const visible = Object.values(byGuild[guild.id] ?? {}).filter((channel) => {
       return !isCategory(channel) && !isThread(channel) && client.permissions.canView(channel);
     });
 
-    const entries = visible.map((channel): ChannelEntry => {
-      const { isUnread, isMuted, mentionCount } = getChannelUnread(
-        channel,
-        readStates[channel.id],
-        settings[guild.id],
-        guild,
-      );
+    const { isUnread = false, mentionCount = 0, channels: unreadChannels = {} } = unreads[guild.id] ?? {};
 
-      return {
-        channel,
-        categoryName: channels[channel.parent_id ?? '']?.name ?? undefined,
-        guildName: guild.name,
-        isUnread: isUnread && !isMuted,
-        mentions: mentionCount,
-      };
-    });
-
-    const { isUnread, mentionCount } = getGuildUnread(visible, readStates, settings[guild.id], guild);
+    const entries = visible.map((channel): ChannelEntry => ({
+      channel,
+      categoryName: channels[channel.parent_id ?? '']?.name ?? undefined,
+      guildName: guild.name,
+      isUnread: (unreadChannels[channel.id]?.isUnread ?? false) && !client.unreads.isMutedAnywhere(channel),
+      mentions: unreadChannels[channel.id]?.mentionCount ?? 0,
+    }));
 
     return { guild, isUnread, mentions: mentionCount, entries };
   });

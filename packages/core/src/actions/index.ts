@@ -8,7 +8,7 @@ import { createChannelActions } from './channels';
 import type { ActionContext } from './context';
 import { createGuildListActions } from './guildList';
 import { createDraftActions } from './drafts';
-import { createGuildActions } from './guilds';
+import { createGuildSettingsActions } from './guildSettings';
 import { createIdleActions } from './idle';
 import { createGuildTemplateActions } from './guildTemplates';
 import { createIncidentActions } from './incidents';
@@ -20,11 +20,13 @@ import { createInteractionActions } from './interactions';
 import { createMemberSearchActions } from './memberSearch';
 import { createMemberActions } from './members';
 import { createMessageActions } from './messages';
+import { createReadStateActions } from './readStates';
 import { createRelationshipActions } from './relationships';
 import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
+import { createViewActions } from './views';
 import { createVoiceActions } from './voice';
 import { createUserActions } from './users';
 import { watchMutes } from './watchMutes';
@@ -61,6 +63,8 @@ export const createActions = (context: ActionContext) => {
   const settings = createSettingsActions(context);
   const uploader = createUploader(context);
 
+  const threads = createThreadActions(context);
+
   return {
     account: createAccountActions(context),
     applications: createApplicationActions(context),
@@ -73,8 +77,8 @@ export const createActions = (context: ActionContext) => {
     channels: createChannelActions(context),
     connections: createConnectionActions(context),
     gifs: createGifActions(context),
-    guilds: createGuildActions(context),
     guildList: createGuildListActions(context, settings),
+    guilds: createGuildSettingsActions(context),
     idle: createIdleActions(context),
     interactions: createInteractionActions(context),
     guildTemplates: createGuildTemplateActions(context),
@@ -84,11 +88,13 @@ export const createActions = (context: ActionContext) => {
     onboarding: createOnboardingActions(context),
     serverLists: createServerListActions(context),
     reports: createReportActions(context),
+    readStates: createReadStateActions(context, threads.open),
     relationships: createRelationshipActions(context),
     settings,
     stages: createStageActions(context),
     subscriptions: createSubscriptionActions(context),
-    threads: createThreadActions(context),
+    threads,
+    views: createViewActions(context),
     voice: createVoiceActions(context),
     users: createUserActions(context),
   };

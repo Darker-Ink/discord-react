@@ -2,12 +2,14 @@ import type { APIEmoji, APIRole, APISticker } from 'discord-api-types/v10';
 import type {
   ActivityInstance,
   Channel,
+  ChannelOverride,
   ConnectedAccount,
   GatewayReadState,
   GuildJoinRequest,
   GuildProperties,
   GuildSettings,
   Member,
+  Message,
   Presence,
   Relationship,
   ScheduledEvent,
@@ -26,7 +28,23 @@ export interface Versioned<Entry> {
 
 export type RawPresence = Omit<Presence, 'user'> & { user?: Presence['user']; user_id?: string };
 
-export type RawChannel = Channel & { recipients?: User[] };
+/** A channel with the parts that change with its messages. They go to stores of their own. */
+export interface ArrivedChannel extends Channel {
+  last_message_id?: string | null;
+  last_pin_timestamp?: string | null;
+
+  /** Threads only, without the message it was made from. */
+  message_count?: number;
+
+  most_recent_message?: Message | null;
+}
+
+export type RawChannel = ArrivedChannel & { recipients?: User[] };
+
+/** The API takes the overrides by channel id, but gives them as a list. */
+export type RawGuildSettings = Omit<GuildSettings, 'channel_overrides'> & {
+  channel_overrides?: ChannelOverride[] | Record<string, ChannelOverride>;
+};
 
 export type RawMember = Omit<Member, 'user_id'> & { user?: User; user_id?: string };
 
@@ -83,7 +101,7 @@ export interface RawReady {
   merged_members?: RawMember[][];
   private_channels: RawChannel[];
   read_state?: Versioned<GatewayReadState>;
-  user_guild_settings?: Versioned<GuildSettings>;
+  user_guild_settings?: Versioned<RawGuildSettings>;
   user_settings_proto?: string;
   relationships: Relationship[];
   session_id: string;

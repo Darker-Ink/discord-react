@@ -52,7 +52,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
           id="mark-read"
           label="Mark As Read"
           disabled={unreadIds.length === 0}
-          action={() => void client.guilds.markRead(unreadIds)}
+          action={() => void client.readStates.markRead(channel.id)}
         />
       </MenuGroup>
 

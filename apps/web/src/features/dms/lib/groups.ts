@@ -10,7 +10,7 @@ export interface GroupSummary {
   name?: string | null;
   icon?: string | null;
   recipients: Person[];
-  last_message_id?: string | null;
+  latestMessageId?: string;
 }
 
 export const getDefaultGroupName = (people: Person[]) => getPrivateChannelName({}, people);
@@ -20,8 +20,8 @@ export const getGroupName = (group: Pick<GroupSummary, 'name' | 'recipients'>) =
 };
 
 /** When the last message was sent, or the group was made when it has none. */
-export const getLastActivity = ({ id, last_message_id }: Pick<GroupSummary, 'id' | 'last_message_id'>) => {
-  return getSnowflakeTime(last_message_id ?? id);
+export const getLastActivity = ({ id, latestMessageId = id }: Pick<GroupSummary, 'id' | 'latestMessageId'>) => {
+  return getSnowflakeTime(latestMessageId);
 };
 
 /** The groups with exactly these people in them. */

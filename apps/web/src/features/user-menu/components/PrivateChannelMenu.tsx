@@ -1,4 +1,4 @@
-import { ChannelType, DIRECT_MESSAGES, getOverride, needsRead, type Channel, type User } from '@discord-react/core';
+import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord-react/core';
 import { Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
@@ -21,7 +21,11 @@ interface MenuProps {
 const useConversationItems = (channel: Channel) => {
   const { id, type } = channel;
   const settings = useGuildSettings(DIRECT_MESSAGES);
-  const readState = useClientStore('readStates', ({ readStates }) => readStates[id]);
+
+  const isUnread = useClientStore('readStates', ({ readStates }) => {
+    return client.unreads.needsRead(channel, readStates.get(id));
+  });
+
   const name = useChannelName(channel);
 
   return {
@@ -30,8 +34,8 @@ const useConversationItems = (channel: Channel) => {
         <MenuItem
           id="mark-read"
           label="Mark As Read"
-          disabled={!needsRead(channel, readState, undefined)}
-          action={() => void client.channels.markRead(id)}
+          disabled={!isUnread}
+          action={() => void client.readStates.markRead(id)}
         />
       </MenuGroup>,
 

@@ -1,6 +1,12 @@
-import { ChannelOverrideFlags, GuildSettingsFlags, NotificationLevel } from '@core/constants';
+import {
+  ChannelOverrideFlags,
+  GuildSettingsFlags,
+  NotificationFlags,
+  NotificationLevel,
+  ThreadMemberFlags,
+} from '@core/constants';
 import { isPrivateChannel, isThread } from '@core/lib';
-import type { Channel, ChannelOverride, Guild, GuildSettings } from '@core/types';
+import type { Channel, Guild, GuildSettings } from '@core/types';
 import { getOverride } from './muted';
 
 const isSet = (level: number | undefined) => level !== undefined && level !== NotificationLevel.Inherit;
@@ -9,49 +15,74 @@ const isSet = (level: number | undefined) => level !== undefined && level !== No
 export const getInheritedNotificationLevel = (
   { parent_id: parentId }: Channel,
   settings: GuildSettings | undefined,
-  guild: Guild,
+  guild: Guild | undefined,
 ) => {
   const levels = [getOverride(settings, parentId)?.message_notifications, settings?.message_notifications];
 
-  return levels.find(isSet) ?? guild.default_message_notifications;
+  return levels.find(isSet) ?? guild?.default_message_notifications ?? NotificationLevel.AllMessages;
 };
 
-export const getNotificationLevel = (channel: Channel, settings: GuildSettings | undefined, guild: Guild) => {
+export const getNotificationLevel = (
+  channel: Channel,
+  settings: GuildSettings | undefined,
+  guild: Guild | undefined,
+) => {
   const own = getOverride(settings, channel.id)?.message_notifications;
 
   return own !== undefined && isSet(own) ? own : getInheritedNotificationLevel(channel, settings, guild);
 };
 
-const readOverrideFlags = (override: ChannelOverride | undefined) => {
-  const flags = override?.flags ?? 0;
+/** What the user picked for a thread. Undefined when it does what its channel does. */
+export const getThreadNotificationLevel = ({ member }: Channel): number | undefined => {
+  const flags = member?.flags ?? 0;
 
-  if (flags & ChannelOverrideFlags.UnreadsAllMessages) {
+  if (!member || flags & ThreadMemberFlags.Nothing) {
+    return NotificationLevel.Nothing;
+  }
+
+  if (flags & ThreadMemberFlags.AllMessages) {
+    return NotificationLevel.AllMessages;
+  }
+
+  return flags & ThreadMemberFlags.OnlyMentions ? NotificationLevel.OnlyMentions : undefined;
+};
+
+/** Undefined when neither is chosen. */
+const readFlags = (flags: number | undefined, { on, off }: { on: number; off: number }) => {
+  if ((flags ?? 0) & on) {
     return true;
   }
 
-  return flags & ChannelOverrideFlags.UnreadsOnlyMentions ? false : undefined;
+  return (flags ?? 0) & off ? false : undefined;
 };
 
-const readGuildFlags = (settings: GuildSettings | undefined) => {
-  const flags = settings?.flags ?? 0;
+const OVERRIDE_UNREADS = { on: ChannelOverrideFlags.UnreadsAllMessages, off: ChannelOverrideFlags.UnreadsOnlyMentions };
+const GUILD_UNREADS = { on: GuildSettingsFlags.UnreadsAllMessages, off: GuildSettingsFlags.UnreadsOnlyMentions };
+const NEW_POSTS = { on: ChannelOverrideFlags.NewPostsOn, off: ChannelOverrideFlags.NewPostsOff };
 
-  if (flags & GuildSettingsFlags.UnreadsAllMessages) {
-    return true;
-  }
-
-  return flags & GuildSettingsFlags.UnreadsOnlyMentions ? false : undefined;
-};
-
-/** Whether every message makes the channel unread, or only mentions do. */
-export const isUnreadOnEveryMessage = (channel: Channel, settings: GuildSettings | undefined, guild: Guild) => {
-  if (isPrivateChannel(channel) || isThread(channel)) {
+/** Whether every message makes the channel unread, or only mentions do. `accountFlags` are `NotificationFlags`. */
+export const isUnreadOnEveryMessage = (
+  channel: Channel,
+  settings: GuildSettings | undefined,
+  guild: Guild | undefined,
+  accountFlags: number,
+) => {
+  if (!(accountFlags & NotificationFlags.UseNewNotifications) || isPrivateChannel(channel) || isThread(channel)) {
     return true;
   }
 
   return (
-    readOverrideFlags(getOverride(settings, channel.id)) ??
-    readOverrideFlags(getOverride(settings, channel.parent_id)) ??
-    readGuildFlags(settings) ??
+    readFlags(getOverride(settings, channel.id)?.flags, OVERRIDE_UNREADS) ??
+    readFlags(getOverride(settings, channel.parent_id)?.flags, OVERRIDE_UNREADS) ??
+    readFlags(settings?.flags, GUILD_UNREADS) ??
     getNotificationLevel(channel, settings, guild) === NotificationLevel.AllMessages
+  );
+};
+
+/** Whether new posts in a forum notify. */
+export const isNotifiedOfPosts = (forum: Channel, settings: GuildSettings | undefined, guild: Guild | undefined) => {
+  return (
+    readFlags(getOverride(settings, forum.id)?.flags, NEW_POSTS) ??
+    getNotificationLevel(forum, settings, guild) === NotificationLevel.AllMessages
   );
 };

@@ -1,6 +1,5 @@
 import {
   ChannelType,
-  compareLastMessages,
   getChannelPermissions,
   isListedPrivateChannel,
   isThread,
@@ -10,6 +9,7 @@ import {
   type User,
 } from '@discord-react/core';
 import { client } from '@/shared/lib/client';
+import { compareLatestMessages } from '@/shared/lib/getLatestMessageId';
 import type { Destination } from './destinations';
 
 const WRITABLE_TYPES = new Set<ChannelType>([
@@ -81,7 +81,7 @@ const toDestination = (channel: Channel) => {
 
 /** Everywhere the user can write: channels and DMs with the newest message first, then friends without a DM. */
 export const getDestinations = (): Destination[] => {
-  const known = Object.values(channels.getState().channels).toSorted(compareLastMessages);
+  const known = Object.values(channels.getState().channels).toSorted(compareLatestMessages);
   const destinations = known.flatMap((channel) => toDestination(channel) ?? []);
   const withDirectMessage = new Set(destinations.map((entry) => (entry.type === 'user' ? entry.user.id : undefined)));
 

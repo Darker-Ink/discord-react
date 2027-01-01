@@ -3,7 +3,7 @@ import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { closeAllFolders, useHasOpenFolders } from '@/features/guild-list/lib/openFolders';
 import { renderMoveItem } from '@/features/guild-list/lib/renderMoveItem';
 import { guildModals } from '@/features/guilds';
-import { useUnreadChannelIds } from '@/shared/hooks/useUnreadChannelIds';
+import { useHasUnreads } from '@/shared/hooks/useHasUnreads';
 import { client } from '@/shared/lib/client';
 
 interface FolderMenuProps {
@@ -12,7 +12,7 @@ interface FolderMenuProps {
 }
 
 export const FolderMenu = ({ folder, onClose }: FolderMenuProps) => {
-  const unreadIds = useUnreadChannelIds(...folder.guildIds);
+  const hasUnreads = useHasUnreads(folder.guildIds);
   const hasOpenFolders = useHasOpenFolders();
 
   return (
@@ -21,8 +21,8 @@ export const FolderMenu = ({ folder, onClose }: FolderMenuProps) => {
         <MenuItem
           id="mark-read"
           label="Mark Folder As Read"
-          disabled={unreadIds.length === 0}
-          action={() => void client.guilds.markRead(unreadIds)}
+          disabled={!hasUnreads}
+          action={() => void client.readStates.markGuildsRead(folder.guildIds)}
         />
       </MenuGroup>
 

@@ -1,11 +1,16 @@
-import { ChannelOverrideFlags, GuildSettingsFlags } from '@core/constants';
+import { ChannelOverrideFlags, GuildFeature, GuildSettingsFlags } from '@core/constants';
 import { isThread } from '@core/lib';
-import type { Channel, GuildSettings } from '@core/types';
+import type { Channel, Guild, GuildSettings } from '@core/types';
 import { getOverride } from './muted';
 
-/** Whether the user only sees the channels they picked. Communities can have it. */
+/** Whether the user only sees the channels they picked. */
 export const isOptInEnabled = (settings: GuildSettings | undefined) => {
   return Boolean((settings?.flags ?? 0) & GuildSettingsFlags.OptInChannelsOn);
+};
+
+/** The setting stays when a server stops being a community, but it does nothing there. */
+export const isOptInActive = (guild: Guild | undefined, settings: GuildSettings | undefined) => {
+  return isOptInEnabled(settings) && Boolean(guild?.features.includes(GuildFeature.Community));
 };
 
 /** Whether the user picked a channel or its category. Joining a thread is enough to pick it. */
@@ -17,4 +22,8 @@ export const isOptedIn = (channel: Channel, settings: GuildSettings | undefined)
   return [channel.id, channel.parent_id].some((id) => {
     return Boolean((getOverride(settings, id)?.flags ?? 0) & ChannelOverrideFlags.OptInEnabled);
   });
+};
+
+export const isFavorited = (channelId: string, settings: GuildSettings | undefined) => {
+  return Boolean((getOverride(settings, channelId)?.flags ?? 0) & ChannelOverrideFlags.Favorited);
 };

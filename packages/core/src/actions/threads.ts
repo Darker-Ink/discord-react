@@ -24,12 +24,6 @@ interface ThreadPage {
 }
 
 export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext) => {
-  dispatcher.subscribe('THREAD_MEMBERS_UPDATE', ({ id, removed_member_ids: removedIds = [] }) => {
-    if (removedIds.includes(stores.currentUser.getState().user?.id ?? '')) {
-      dispatcher.dispatch('THREAD_LEAVE', { channelId: id });
-    }
-  });
-
   const search = (channelId: string, { isArchived, name, offset = 0 }: ThreadSearch) => {
     return searchIndexed<ThreadPage>({
       hasResults: ({ threads }) => threads !== undefined,
@@ -49,13 +43,28 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
     dispatcher.dispatch('THREAD_UPDATE', thread);
   };
 
+  const join = (channelId: string) => rest.post(Routes.threads.member(channelId, ME));
+
   return {
+    /** Opens a closed thread again and joins it, which is needed before some things can be saved for it. */
+    open: async (channelId: string) => {
+      const thread = stores.channels.getState().channels[channelId];
+
+      if (thread?.thread_metadata?.archived) {
+        await update(channelId, { archived: false });
+      }
+
+      if (thread && !thread.member) {
+        await join(channelId);
+      }
+    },
+
     /** Finds threads of a channel and puts them in the store. */
     search: async (channelId: string, options: ThreadSearch) => {
       const { threads = [], members, has_more: hasMore } = await search(channelId, options);
       const guildId = stores.channels.getState().channels[channelId]?.guild_id ?? '';
 
-      dispatcher.dispatch('THREAD_LIST_SYNC', { guild_id: guildId, threads, members });
+      dispatcher.dispatch('THREADS_LOADED', { guildId, threads, members });
 
       return { threadIds: threads.map(({ id }) => id), hasMore: hasMore ?? false };
     },
@@ -83,7 +92,7 @@ export const createThreadActions = ({ rest, dispatcher, stores }: ActionContext)
       await update(channelId, { locked, archived: isArchived });
     },
 
-    join: (channelId: string) => rest.post(Routes.threads.member(channelId, ME)),
+    join,
     leave: (channelId: string) => rest.delete(Routes.threads.member(channelId, ME)),
   };
 };

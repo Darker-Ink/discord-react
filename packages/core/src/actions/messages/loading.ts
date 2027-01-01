@@ -78,7 +78,7 @@ export const createLoadingActions = ({ rest, dispatcher, stores }: ActionContext
         dispatcher.dispatch('MESSAGES_SHOW_LOADED', { channelId, position, messageId: getEdge(channelId, position) });
       } else {
         const more = hasMore(messages, position, messageId);
-        const isNewest = messages.at(0)?.id === stores.channels.getState().channels[channelId]?.last_message_id;
+        const isNewest = messages.at(0)?.id === stores.readStates.getState().readStates.get(channelId)?.latestId;
 
         dispatcher.dispatch('MESSAGES_LOADED', {
           channelId,

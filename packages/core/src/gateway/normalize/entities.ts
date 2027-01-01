@@ -1,9 +1,9 @@
 import { sortRecipients } from '@core/lib';
-import type { Channel, Member, Presence, User, VoiceState } from '@core/types';
-import type { RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
+import type { GuildSettings, Member, Presence, User, VoiceState } from '@core/types';
+import type { ArrivedChannel, RawChannel, RawGuildSettings, RawMember, RawPresence, RawVoiceState } from './rawTypes';
 
 /** The people of a DM are kept as ids, their users go to the users store. */
-export const toChannel = ({ recipients, ...channel }: RawChannel, guildId?: string): Channel => {
+export const toChannel = ({ recipients, ...channel }: RawChannel, guildId?: string): ArrivedChannel => {
   const recipientIds = recipients?.map(({ id }) => id) ?? channel.recipient_ids;
 
   return {
@@ -48,3 +48,13 @@ export const toVoiceState = (raw: RawVoiceState, guildId: string | null): VoiceS
         request_to_speak_timestamp: state.request_to_speak_timestamp ?? null,
       };
 };
+
+export const toGuildSettings = ({
+  channel_overrides: overrides = [],
+  ...settings
+}: RawGuildSettings): GuildSettings => ({
+  ...settings,
+  channel_overrides: Array.isArray(overrides)
+    ? Object.fromEntries(overrides.map((override) => [override.channel_id, override]))
+    : overrides,
+});

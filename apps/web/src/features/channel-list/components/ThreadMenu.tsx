@@ -58,7 +58,7 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
           id="mark-read"
           label="Mark As Read"
           disabled={unreadIds.length === 0}
-          action={() => void client.guilds.markRead(unreadIds)}
+          action={() => void client.readStates.markRead(id)}
         />
       </MenuGroup>
 

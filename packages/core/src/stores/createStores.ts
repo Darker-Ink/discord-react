@@ -5,6 +5,7 @@ import { createFriendsStore } from './friends';
 import { createFriendSuggestionsStore } from './friendSuggestions';
 import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
+import { createFeatureReadStatesStore } from './featureReadStates';
 import { createGuildsStore } from './guilds';
 import { createGuildProfilesStore } from './guildProfiles';
 import { createGuildTemplatesStore } from './guildTemplates';
@@ -29,6 +30,8 @@ import { createPresencesStore } from './presences';
 import { createProfilesStore } from './profiles';
 import { createPinsStore } from './pins';
 import { createReactorsStore } from './reactors';
+import { createPrivateChannelsStore } from './privateChannels';
+import { createReaders } from './createReaders';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
@@ -46,6 +49,7 @@ import { createViewedRolesStore } from './viewedRoles';
 import { createVoiceChannelsStore } from './voiceChannels';
 import { createVoiceEffectsStore } from './voiceEffects';
 import { createVoiceParticipantsStore } from './voiceParticipants';
+import { createViewsStore } from './views';
 import { createVoiceStatesStore } from './voiceStates';
 
 /** The order matters: stores that read others come after them, so they see an event's changes. */
@@ -66,7 +70,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     threadMembers: createThreadMembersStore(dispatcher),
     memberCounts: createMemberCountsStore(dispatcher),
     memberSearches: createMemberSearchesStore(dispatcher),
-    channels: createChannelsStore(dispatcher),
+    channels: createChannelsStore(dispatcher, { currentUser }),
     guildSettings: createGuildSettingsStore(dispatcher),
     viewedRoles: createViewedRolesStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
@@ -90,31 +94,29 @@ export const createStores = (dispatcher: AppDispatcher) => {
     guildTemplates: createGuildTemplatesStore(dispatcher),
     serverLists: createServerListsStore(dispatcher),
     scheduledEvents: createScheduledEventsStore(dispatcher),
+    views: createViewsStore(dispatcher),
   };
 
-  const readStates = createReadStatesStore(dispatcher, independent);
   const ownPresence = createOwnPresenceStore(independent);
+  const readers = createReaders(independent);
+  const messages = createMessagesStore(dispatcher, independent);
+  const readStates = createReadStatesStore(dispatcher, { ...independent, messages }, readers);
+  const featureReadStates = createFeatureReadStatesStore(dispatcher, independent);
 
   return {
     ...independent,
+    messages,
     readStates,
-    messages: createMessagesStore(dispatcher, independent),
     ownPresence,
     threadMemberLists: createThreadMemberListsStore({ ...independent, ownPresence }),
     pins: createPinsStore(dispatcher, independent),
     reactors: createReactorsStore(dispatcher),
 
-    guildUnreads: createGuildUnreadsStore({
-      currentUser: independent.currentUser,
-      guilds: independent.guilds,
-      members: independent.members,
-      channels: independent.channels,
-      guildSettings: independent.guildSettings,
-      readStates,
-    }),
-
     friends: createFriendsStore(independent),
+    featureReadStates,
+    privateChannels: createPrivateChannelsStore({ ...independent, readStates }),
     guildList: createGuildListStore(independent),
+    guildUnreads: createGuildUnreadsStore({ ...independent, readStates, featureReadStates }, readers),
     voiceParticipants: createVoiceParticipantsStore(independent),
 
     // Last, so everything is there when it says the client is ready.

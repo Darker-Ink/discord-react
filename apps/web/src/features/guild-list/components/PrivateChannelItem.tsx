@@ -34,7 +34,7 @@ interface PrivateChannelItemProps {
 /** A DM with unread messages. */
 export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemProps) => {
   const users = useRecipients(channel);
-  const messageCount = useClientStore('readStates', ({ readStates }) => readStates[channel.id]?.mentionCount ?? 0);
+  const messageCount = useClientStore('readStates', ({ readStates }) => readStates.get(channel.id)?.mentionCount ?? 0);
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(channel.id);
 

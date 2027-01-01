@@ -1,11 +1,12 @@
 import type { AppDispatcher, AppEvents } from '@core/events';
+import { toGuildSettings } from './entities';
 import { isUnavailable, toGuildBundle } from './guild';
-import type { RawGuild, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
+import type { RawGuild, RawGuildSettings, RawReady, RawReadySupplemental, RawVoiceState } from './rawTypes';
 import { normalizeReady, normalizeReadySupplemental } from './ready';
 
 export { toChannel, toMember, toPresence, toVoiceState } from './entities';
 export type { GuildBundle } from './guild';
-export type { RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
+export type { ArrivedChannel, RawChannel, RawMember, RawPresence, RawVoiceState } from './rawTypes';
 export type { ReadyPayload, ReadySupplementalPayload } from './ready';
 
 /** They're also sent for servers that are down. */
@@ -43,6 +44,11 @@ export const normalizeEvent = (dispatcher: AppDispatcher, name: string, data: un
 
     case 'VOICE_STATE_UPDATE':
       dispatcher.dispatch('VOICE_STATE_UPDATE_BATCH', { voice_states: [data as RawVoiceState] });
+
+      break;
+
+    case 'USER_GUILD_SETTINGS_UPDATE':
+      dispatcher.dispatch('USER_GUILD_SETTINGS_UPDATE', toGuildSettings(data as RawGuildSettings));
 
       break;
 

@@ -1,23 +1,14 @@
-import type {
-  ActivityInstance,
-  Channel,
-  Guild,
-  Member,
-  Presence,
-  ScheduledEvent,
-  StageInstance,
-  User,
-} from '@core/types';
+import type { ActivityInstance, Guild, Member, Presence, ScheduledEvent, StageInstance, User } from '@core/types';
 import { keyById } from '@core/lib';
 import { getUsers, toChannel, toMember, toPresence } from './entities';
-import type { RawGuild, RawMember, RawVoiceState } from './rawTypes';
+import type { ArrivedChannel, RawGuild, RawMember, RawVoiceState } from './rawTypes';
 
 /** A server with everything that came with it. The stores each take their part. */
 export interface GuildBundle {
   guild: Guild;
 
   /** Threads are in here too. */
-  channels: Channel[];
+  channels: ArrivedChannel[];
 
   members: Member[];
   presences: Presence[];

@@ -14,7 +14,7 @@ export interface UserEvents {
   RELATIONSHIP_ADD: Relationship & { user?: User; should_notify?: boolean };
 
   RELATIONSHIP_UPDATE: Partial<Relationship> & Pick<Relationship, 'id'>;
-  RELATIONSHIP_REMOVE: Pick<Relationship, 'id' | 'user_ignored'>;
+  RELATIONSHIP_REMOVE: Partial<Relationship> & Pick<Relationship, 'id'>;
   FRIEND_SUGGESTION_CREATE: FriendSuggestion;
   FRIEND_SUGGESTION_DELETE: { suggested_user_id: string };
   USER_NOTE_UPDATE: { id: string; note: string };

@@ -1,6 +1,6 @@
-import type { ChannelUnreadState } from '@discord-react/core';
+import type { ChannelUnread } from '@discord-react/core';
 
-interface RowLabelOptions extends Omit<ChannelUnreadState, 'isMuted'> {
+interface RowLabelOptions extends Pick<ChannelUnread, 'isUnread' | 'mentionCount'> {
   name: string;
 
   /** What it is, like "Text channel". */

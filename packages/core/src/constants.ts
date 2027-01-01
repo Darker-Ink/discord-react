@@ -10,6 +10,7 @@ export {
   ActivityType,
   ChannelFlags,
   ChannelType,
+  ForumLayoutType as ForumLayout,
   GuildFeature,
   GuildMemberFlags as MemberFlags,
   GuildScheduledEventStatus as ScheduledEventStatus,
@@ -18,6 +19,7 @@ export {
   ReactionType,
   StageInstancePrivacyLevel as StagePrivacyLevel,
   MessageReferenceType as ReferenceType,
+  SortOrderType as ForumSortOrder,
 } from 'discord-api-types/v10';
 
 export {
@@ -771,6 +773,12 @@ export const VoiceEffectAnimation = {
   Basic: 1,
 } as const;
 
+/** How many of the picked tags a post needs. */
+export const ForumTagMatch = {
+  Some: 'match_some',
+  All: 'match_all',
+} as const;
+
 /** What makes a sound in a thread. Without one of these it's what its channel does. */
 export const ThreadMemberFlags = {
   AllMessages: 1 << 1,
@@ -995,6 +1003,12 @@ export const FriendSourceFlags = {
 
 // Notifications and unreads
 
+export const HighlightLevel = {
+  Default: 0,
+  Off: 1,
+  On: 2,
+} as const;
+
 export const NotificationLevel = {
   AllMessages: 0,
   OnlyMentions: 1,
@@ -1005,7 +1019,16 @@ export const NotificationLevel = {
 export const ChannelOverrideFlags = {
   UnreadsOnlyMentions: 1 << 9,
   UnreadsAllMessages: 1 << 10,
+
+  /** Pinned to the top of the channel list or the DMs. */
+  Favorited: 1 << 11,
+
   OptInEnabled: 1 << 12,
+
+  /** Whether a new post in a forum notifies. Without one of these it's when every message does. */
+  NewPostsOff: 1 << 13,
+
+  NewPostsOn: 1 << 14,
 } as const;
 
 export const GuildSettingsFlags = {
@@ -1013,6 +1036,23 @@ export const GuildSettingsFlags = {
   UnreadsOnlyMentions: 1 << 12,
   OptInChannelsOff: 1 << 13,
   OptInChannelsOn: 1 << 14,
+} as const;
+
+/** Notification settings that are the same in every server. */
+export const NotificationFlags = {
+  /** Unreads have their own setting. Without it, every message makes a channel unread. */
+  UseNewNotifications: 1 << 4,
+
+  /** Messages that notify add to the number of their channel, also when they don't mention the user. */
+  MentionOnAllMessages: 1 << 5,
+} as const;
+
+export const ReadStateFlags = {
+  IsGuildChannel: 1 << 0,
+  IsThread: 1 << 1,
+
+  /** None of the counted messages mention the user, see `MentionOnAllMessages`. */
+  IsMentionLowImportance: 1 << 2,
 } as const;
 
 export const ReadStateType = {

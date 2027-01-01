@@ -3,9 +3,8 @@ import type { ClientProperties } from '@core/clientProperties';
 import { DISCORD_ENDPOINTS, type Endpoints } from '@core/endpoints';
 import { createDispatcher, type AppEvents } from '@core/events';
 import { createGateway } from '@core/gateway';
-import { createPermissionReader } from '@core/permissions';
 import { createRest, type ChallengeHandlers } from '@core/rest';
-import { createStores } from '@core/stores';
+import { createReaders, createStores } from '@core/stores';
 
 export interface ClientOptions extends ChallengeHandlers {
   getProperties: () => ClientProperties;
@@ -21,7 +20,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
   const stores = createStores(dispatcher);
-  const permissions = createPermissionReader(stores);
+  const readers = createReaders(stores);
 
   const onInvalidToken = () => actions.auth.end('invalid-token');
 
@@ -41,7 +40,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
     onInvalidToken,
   });
 
-  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores, permissions, storage });
+  const actions = createActions({ endpoints, rest, gateway, dispatcher, stores, storage, ...readers });
 
   dispatcher.subscribe('LOGIN', rest.clearFingerprint);
   dispatcher.subscribe('LOGOUT', rest.forgetMfa);
@@ -58,7 +57,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
     getProperties,
     endpoints,
     stores,
-    permissions,
+    ...readers,
     rest,
     gateway,
   };

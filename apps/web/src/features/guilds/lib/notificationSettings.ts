@@ -49,7 +49,7 @@ export const toNotificationSettings = (
   settings: GuildSettings | undefined,
   guild: Pick<Guild, 'default_message_notifications'>,
 ): GuildNotificationSettings => {
-  const { channel_overrides: overrides = [], ...own }: Partial<GuildSettings> = settings ?? {};
+  const { channel_overrides: overrides = {}, ...own }: Partial<GuildSettings> = settings ?? {};
   const level = own.message_notifications ?? MessageNotifications.Inherit;
 
   return {
@@ -63,8 +63,8 @@ export const toNotificationSettings = (
     message_notifications: level === MessageNotifications.Inherit ? guild.default_message_notifications : level,
 
     channel_overrides: Object.fromEntries(
-      overrides.map(({ mute_config: mute, ...override }) => [
-        override.channel_id,
+      Object.entries(overrides).map(([channelId, { mute_config: mute, ...override }]) => [
+        channelId,
         { ...override, mute_config: toMuteConfig(mute) },
       ]),
     ),

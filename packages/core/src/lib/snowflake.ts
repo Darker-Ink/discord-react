@@ -22,8 +22,11 @@ export const isNewer = (id: string | null | undefined, than: string | null | und
 
 export const getSnowflakeTime = (id: string) => Number(BigInt(id) >> 22n) + DISCORD_EPOCH;
 
-/** The first id of a moment, for filters. */
+/** The first id that something made at this time could have. */
 export const getSnowflakeAt = (time: number) => String(BigInt(Math.max(time - DISCORD_EPOCH, 0)) << 22n);
+
+/** For marking a message as unread. Some clients only compare the time of ids. */
+export const getPreviousSnowflake = (id: string) => getSnowflakeAt(getSnowflakeTime(id) - 1);
 
 /** For nonces. Discord's client makes them the same way. */
 export const createSnowflake = (time = Date.now()) => {
@@ -32,4 +35,5 @@ export const createSnowflake = (time = Date.now()) => {
   return String((BigInt(time - DISCORD_EPOCH) << 22n) | increment);
 };
 
-export const getDaysSinceEpoch = (time = Date.now()) => Math.floor((time - DISCORD_EPOCH) / DAY);
+/** The day of the last visit in a read state. */
+export const getDaysSinceEpoch = (time = Date.now()) => Math.ceil((time - DISCORD_EPOCH) / DAY);

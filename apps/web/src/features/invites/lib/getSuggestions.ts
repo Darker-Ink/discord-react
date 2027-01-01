@@ -1,11 +1,6 @@
-import {
-  ChannelType,
-  compareLastMessages,
-  isListedPrivateChannel,
-  RelationshipType,
-  type Channel,
-} from '@discord-react/core';
+import { ChannelType, isListedPrivateChannel, RelationshipType, type Channel } from '@discord-react/core';
 import { client } from '@/shared/lib/client';
+import { compareLatestMessages } from '@/shared/lib/getLatestMessageId';
 import { getPerson } from '@/shared/lib/guildData';
 import type { InviteSuggestion, UserSuggestion } from './suggestions';
 
@@ -42,7 +37,7 @@ const toSuggestion = (channel: Channel, guildId: string): InviteSuggestion[] => 
 export const getSuggestions = (guildId: string): InviteSuggestion[] => {
   const conversations = Object.values(channels.getState().channels)
     .filter(isListedPrivateChannel)
-    .toSorted(compareLastMessages)
+    .toSorted(compareLatestMessages)
     .flatMap((channel) => toSuggestion(channel, guildId));
 
   const knownIds = new Set(conversations.map((suggestion) => suggestion.type === 'user' && suggestion.user.id));

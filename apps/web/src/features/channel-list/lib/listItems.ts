@@ -4,7 +4,6 @@ import {
   isOptedIn,
   type Channel,
   type ChannelGroup,
-  type ChannelUnreadState,
   type GuildSettings,
   type VoiceState,
 } from '@discord-react/core';
@@ -21,7 +20,11 @@ export interface GapItem {
   id: string;
 }
 
-export interface RowUnread extends ChannelUnreadState {
+export interface RowUnread {
+  isUnread: boolean;
+  mentionCount: number;
+  isMuted: boolean;
+
   /** There are new messages, but only mentions count as unread in this channel. */
   hasQuietUnread: boolean;
 }

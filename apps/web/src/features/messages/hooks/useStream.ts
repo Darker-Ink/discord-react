@@ -1,4 +1,4 @@
-import { isNewer, type History } from '@discord-react/core';
+import type { History } from '@discord-react/core';
 import { formatDate, useManaContext } from 'discord-mana';
 import { useMemo } from 'react';
 import { buildStream } from '@/features/messages/lib/buildStream';
@@ -9,12 +9,12 @@ interface StreamHookOptions {
   history: History;
   viewerId: string;
 
-  /** The last message that was read when the channel was opened. */
-  markerId: string | null;
+  /** The line for new messages goes above this one. */
+  firstUnreadId: string | null;
 }
 
 /** Groups the messages and adds the lines between them. */
-export const useStream = ({ history, viewerId, markerId }: StreamHookOptions) => {
+export const useStream = ({ history, viewerId, firstUnreadId }: StreamHookOptions) => {
   const { locale } = useManaContext();
   const relationships = useClientStore('relationships', (state) => state);
   const { messages, hasMoreAfter } = history;
@@ -23,16 +23,11 @@ export const useStream = ({ history, viewerId, markerId }: StreamHookOptions) =>
     // Ones that are being sent go under the newest message, so they wait until that's loaded.
     const shown = hasMoreAfter ? messages.filter(({ sendState }) => !sendState) : messages;
 
-    // What the user wrote themselves isn't new to them.
-    const firstUnread = markerId
-      ? shown.find(({ id, author, sendState }) => !sendState && author.id !== viewerId && isNewer(id, markerId))
-      : undefined;
-
     return buildStream(shown, {
       viewerId,
-      firstUnreadId: firstUnread?.id ?? null,
+      firstUnreadId,
       formatDay: (timestamp) => formatDate(new Date(timestamp), 'LL', locale),
       getHiddenReason: (message) => getHiddenReason(relationships, message),
     });
-  }, [messages, hasMoreAfter, viewerId, markerId, relationships, locale]);
+  }, [messages, hasMoreAfter, viewerId, firstUnreadId, relationships, locale]);
 };
