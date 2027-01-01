@@ -16,7 +16,7 @@ Tick something once it works like it does in Discord. There are 20 items, so eac
 - [x] Unreads and notifications
 - [ ] Search
 - [ ] Bots and slash commands
-- [ ] User settings
+- [x] User settings
 - [ ] Server settings and moderation
 - [ ] Themes
 - [x] Plugins
