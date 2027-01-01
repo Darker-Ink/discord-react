@@ -29,5 +29,29 @@ export const profiles = defineSettings({
       description: t.CLIENT_SETTING_NAMEPLATES_DESCRIPTION,
       default: true,
     }),
+
+    profileFrames: toggle({
+      label: t.CLIENT_SETTING_PROFILE_FRAMES,
+      description: t.CLIENT_SETTING_PROFILE_FRAMES_DESCRIPTION,
+      default: true,
+    }),
+
+    profileColors: toggle({
+      label: t.CLIENT_SETTING_PROFILE_COLORS,
+      description: t.CLIENT_SETTING_PROFILE_COLORS_DESCRIPTION,
+      default: true,
+    }),
+
+    badges: toggle({
+      label: t.CLIENT_SETTING_BADGES,
+      description: t.CLIENT_SETTING_BADGES_DESCRIPTION,
+      default: true,
+    }),
+
+    activities: toggle({
+      label: t.CLIENT_SETTING_ACTIVITIES,
+      description: t.CLIENT_SETTING_ACTIVITIES_DESCRIPTION,
+      default: true,
+    }),
   },
 });

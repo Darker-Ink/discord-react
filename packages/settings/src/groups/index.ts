@@ -2,11 +2,19 @@ export * from './accessibility';
 export { appearance } from './appearance';
 export { calls } from './calls';
 export { chatBox } from './chatBox';
-export { confirmations } from './confirmations';
 export { keybinds, type Keybind } from './keybinds';
 export { notifications } from './notifications';
-export { profiles } from './profiles';
 export { sounds } from './sounds';
 export { streamerMode } from './streamerMode';
-export { themes } from './themes';
 export { voiceEncryption, type VerifiedDevices } from './voiceEncryption';
+
+// The rest is on the page with what only this client has, in this order.
+export { themes } from './themes';
+export { layout } from './layout';
+export { messages } from './messages';
+export { chatButtons } from './chatButtons';
+export { profiles } from './profiles';
+export { privacy } from './privacy';
+export { newServers } from './newServers';
+export { desktopWindow } from './desktopWindow';
+export { confirmations } from './confirmations';
