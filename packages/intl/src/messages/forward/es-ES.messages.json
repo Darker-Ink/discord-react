@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "Se ha añadido a {name}. {count, plural, =0 {Ningún destinatario seleccionado} one {# destinatario seleccionado} other {# destinatarios seleccionados}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "Se ha eliminado a {name}. {count, plural, =0 {Ningún destinatario seleccionado} one {# destinatario seleccionado} other {# destinatarios seleccionados}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Enviar a {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, seleccionado",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Máximo de {count, number} lugares a la vez.",
+  "MESSAGES_SEND_SEPARATELY": "Enviar ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Reenviar a",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Los archivos adjuntos están deshabilitados en este canal.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Las incrustaciones están deshabilitadas en este canal.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Los stickers externos están deshabilitados en este canal.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Los mensajes de voz están desactivados en este canal.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Los mensajes no se pueden reenviar desde los canales con restricción por edad a los canales sin restricción.",
+  "MESSAGE_FORWARD_FAILED": "Error al reenviar",
+  "MESSAGE_FORWARD_FAILED_BODY": "No se ha podido reenviar el mensaje a {count, plural, one {la siguiente ubicación} other {las siguientes ubicaciones}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "El mensaje que has añadido no se enviará a {count, plural, one {el canal} other {los canales}} en modo pausado: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Selecciona dónde quieres compartir este mensaje.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# archivo} other {# archivos}}",
+  "NUM_IMAGES": "{count, plural, one {# imagen} other {# imágenes}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# imagen} other {# imágenes}}, {video_count, plural, one {# vídeo} other {# vídeos}}",
+  "NUM_VIDEOS": "{count, plural, one {# vídeo} other {# vídeos}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} y {count, number} más"
+}

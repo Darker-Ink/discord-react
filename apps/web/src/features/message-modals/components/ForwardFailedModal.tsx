@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ConfirmModal, Text, type APIMessage, type ModalRenderProps } from 'discord-mana';
 import { getDestinationId, getDestinationName, type Destination } from '@/features/message-modals/lib/destinations';
 import type { ForwardSelection } from '@/features/message-modals/lib/forward';
@@ -9,27 +10,30 @@ export interface ForwardFailedModalProps extends ModalRenderProps {
   message: APIMessage;
 
   /** The ones that didn't work. */
-  destinations: Destination[];
+  failed: Destination[];
 
   selection?: ForwardSelection;
+
+  /** What could be picked, for trying again. */
+  destinations?: Destination[];
 }
 
-export const ForwardFailedModal = ({ message, destinations, selection, ...props }: ForwardFailedModalProps) => {
+export const ForwardFailedModal = ({ message, failed, selection, destinations, ...props }: ForwardFailedModalProps) => {
   const retry = () => {
-    void forwardModals.forward.open({ message, destinations, initialSelected: destinations, selection });
+    void forwardModals.forward.open({ message, destinations, initialSelected: failed, selection });
   };
 
   return (
     <ConfirmModal
       {...props}
-      title="Forward Failed"
-      subtitle={`The message could not be forwarded to the following ${destinations.length === 1 ? 'location' : 'locations'}:`}
-      confirmText="Retry"
+      title={intl.string(t.MESSAGE_FORWARD_FAILED)}
+      subtitle={intl.format(t.MESSAGE_FORWARD_FAILED_BODY, { count: failed.length })}
+      confirmText={intl.string(t.RETRY)}
       variant="primary"
       onConfirm={retry}
     >
       <div className={styles.destinations}>
-        {destinations.map((destination) => (
+        {failed.map((destination) => (
           <div key={getDestinationId(destination)} className={styles.destination}>
             <DestinationIcon destination={destination} />
 

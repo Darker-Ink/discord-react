@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "เพิ่ม {name} แล้ว ไม่ได้เลือกผู้รับ ผู้รับที่เลือก {count, number} คน",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "นำ {name} ออกแล้วแล้ว ไม่ได้เลือกผู้รับ ผู้รับที่เลือก {count, number} คน",
+  "A11Y_FORWARD_SEND_BUTTON": "ส่งถึง {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "เลือก {text} แล้ว",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "สูงสุด {count, number} รายการต่อครั้ง",
+  "MESSAGES_SEND_SEPARATELY": "ส่ง ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "ส่งต่อให้กับ",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "ปิดใช้งานไฟล์แนบในช่องนี้อยู่",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "ปิดใช้งานเนื้อหาแบบฝังในช่องนี้อยู่",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "ปิดใช้งานสติกเกอร์จากภายนอกในช่องนี้อยู่",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "ปิดใช้งานข้อความเสียงในช่องนี้อยู่",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "ไม่สามารถส่งต่อข้อความจากช่องที่มีการกำหนดอายุไปยังช่องที่ไม่มีการกำหนดอายุได้",
+  "MESSAGE_FORWARD_FAILED": "การส่งต่อล้มเหลว",
+  "MESSAGE_FORWARD_FAILED_BODY": "ไม่สามารถส่งต่อข้อความไปยัง ตำแหน่งต่อไปนี้ได้:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "ข้อความที่คุณเพิ่มไว้จะไม่ถูกส่งไปยัง ช่อง: {channelNames} ที่อยู่ในโหมดช้า",
+  "MESSAGE_FORWARD_SUBTITLE": "เลือกว่าคุณต้องการแชร์ข้อความนี้ไปที่ใด",
+  "NUM_ATTACHMENTS": "{count, number} ไฟล์",
+  "NUM_IMAGES": "{count, number} ภาพ",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, =1 {# ภาพ} other {#ภาพ}}, {video_count, number} วิดีโอ",
+  "NUM_VIDEOS": "{count, number} วิดีโอ",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} และอีก {count, number} คน"
+}

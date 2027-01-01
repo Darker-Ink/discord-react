@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "{name} toegevoegd. {count, plural, =0 {Geen ontvangers geselecteerd} one {# ontvanger geselecteerd} other {# ontvangers geselecteerd}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "{name} verwijderd. {count, plural, =0 {Geen ontvangers geselecteerd} one {# ontvanger geselecteerd} other {# ontvangers geselecteerd}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Sturen naar {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, geselecteerd",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Maximaal {count, number} plekken tegelijkertijd.",
+  "MESSAGES_SEND_SEPARATELY": "({count, number}) versturen",
+  "MESSAGE_ACTION_FORWARD_TO": "Doorsturen naar",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Bijlagen zijn uitgeschakeld in dit kanaal.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Insluitingen zijn uitgeschakeld in dit kanaal.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Externe stickers zijn uitgeschakeld in dit kanaal.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Spraakberichten zijn uitgeschakeld in dit kanaal.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Je kunt geen berichten doorsturen van kanalen met een leeftijdsbeperking naar kanalen zonder een dergelijke beperking.",
+  "MESSAGE_FORWARD_FAILED": "Doorsturen mislukt",
+  "MESSAGE_FORWARD_FAILED_BODY": "Het bericht kon niet worden doorgestuurd naar de volgende {count, plural, one {locatie} other {locaties}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Het toegevoegde bericht wordt niet gestuurd naar slow-modus-{count, plural, one {kanaal} other {kanalen}}: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Bepaal waar je dit bericht wilt delen.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# bestand} other {# bestanden}}",
+  "NUM_IMAGES": "{count, plural, one {# afbeelding} other {# afbeeldingen}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# afbeelding} other {# afbeeldingen}}, {video_count, plural, one {# video} other {# video's}}",
+  "NUM_VIDEOS": "{count, plural, one {# video} other {# video's}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} en {count, plural, one {# andere persoon} other {# anderen}}"
+}

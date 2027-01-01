@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "Đã thêm {name}. {count, plural, =0 {Không có người nhận nào được chọn} other {# người nhận được chọn}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "Đã xóa {name}. {count, plural, =0 {Không có người nhận nào được chọn} other {# người nhận được chọn}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Gửi đến {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, đã chọn",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Tối đa {count, number} chỗ một lúc.",
+  "MESSAGES_SEND_SEPARATELY": "Gửi ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Chuyển tiếp tới",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Đính kèm bị vô hiệu trong kênh này.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Nội dung nhúng bị vô hiệu trong kênh này.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Sticker bên ngoài bị vô hiệu trong kênh này.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Tin Nhắn Thoại bị vô hiệu hóa trong kênh này.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Không thể chuyển tiếp tin nhắn từ các kênh giới hạn độ tuổi sang các kênh không giới hạn.",
+  "MESSAGE_FORWARD_FAILED": "Chuyển tiếp thất bại",
+  "MESSAGE_FORWARD_FAILED_BODY": "Không thể chuyển tiếp tin nhắn tới {count, plural, =1 {nơi} other {các nơi}} sau:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Tin nhắn bạn đã thêm sẽ không được gửi tới kênh chế độ chậm: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Chọn nơi bạn muốn chia sẻ tin nhắn này.",
+  "NUM_ATTACHMENTS": "{count, number} tệp tin",
+  "NUM_IMAGES": "{count, number} hình ảnh",
+  "NUM_IMAGES_VIDEOS": "{image_count, number} hình ảnh, {video_count, number} video",
+  "NUM_VIDEOS": "{count, number} video",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} và {count, number} người khác"
+}

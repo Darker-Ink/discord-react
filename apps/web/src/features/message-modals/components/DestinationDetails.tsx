@@ -7,6 +7,7 @@ import {
   type ChannelDestination,
   type Destination,
 } from '@/features/message-modals/lib/destinations';
+import type { DestinationProblem } from '@/features/message-modals/lib/forwardProblem';
 import { formatShortDate } from '@/shared/lib/formatShortDate';
 import styles from './DestinationDetails.module.css';
 
@@ -46,12 +47,12 @@ interface DestinationDetailsProps {
   isDisabled?: boolean;
 
   /** Shown instead of where it is. */
-  problem?: string;
+  problem?: DestinationProblem;
 }
 
 /** A destination's name with where it is under it. */
 export const DestinationDetails = ({ destination, isDisabled = false, problem }: DestinationDetailsProps) => {
-  const place = problem ?? getDestinationPlace(destination);
+  const place = problem?.text ?? getDestinationPlace(destination);
   const content = !problem && isInThread(destination) ? <ThreadPlace {...destination} /> : place;
 
   return (
@@ -61,7 +62,7 @@ export const DestinationDetails = ({ destination, isDisabled = false, problem }:
       </Text>
 
       {content && (
-        <Text variant="body-xs/normal" color="text-muted" lineClamp={problem ? 2 : 1}>
+        <Text variant="body-xs/normal" color="text-muted" lineClamp={problem?.lines ?? 1}>
           {content}
         </Text>
       )}

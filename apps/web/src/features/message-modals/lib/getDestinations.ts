@@ -4,7 +4,6 @@ import {
   isListedPrivateChannel,
   isThread,
   Permissions,
-  RelationshipType,
   type Channel,
   type User,
 } from '@discord/core';
@@ -86,15 +85,23 @@ const toDestination = (channel: Channel) => {
   return isListedPrivateChannel(channel) ? toPrivateDestination(channel) : null;
 };
 
-/** Everywhere the user can write: channels and DMs with the newest message first, then friends without a DM. */
+/** People who deleted their account keep a name like this. */
+const DELETED_USERNAME = /^deleted_user_[0-9a-f]{12}$/;
+
+/** Everywhere the user can write: channels and DMs with the newest message first, then everyone else they know of. */
 export const getDestinations = (): Destination[] => {
   const known = Object.values(channels.getState().channels).toSorted(compareLatestMessages);
   const destinations = known.flatMap((channel) => toDestination(channel) ?? []);
   const withDirectMessage = new Set(destinations.map((entry) => (entry.type === 'user' ? entry.user.id : undefined)));
 
-  const friendIds = Object.values(relationships.getState().relationships)
-    .filter(({ id, type }) => type === RelationshipType.Friend && !withDirectMessage.has(id))
-    .map(({ id }) => id);
+  const others = Object.values(users.getState().users).filter(({ id, system, username }) => {
+    return (
+      id !== currentUser.getState().user?.id &&
+      !system &&
+      !withDirectMessage.has(id) &&
+      !DELETED_USERNAME.test(username)
+    );
+  });
 
-  return [...destinations, ...getUsers(friendIds).map((user) => toUserDestination(user))];
+  return [...destinations, ...others.map((user) => toUserDestination(user))];
 };

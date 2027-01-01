@@ -1,12 +1,17 @@
+import { intl, t } from '@discord/i18n';
+import { AccessibilityAnnouncer } from 'discord-mana';
 import { useMemo, useRef, useState } from 'react';
-import { getDestinationId, searchDestinations, type Destination } from '@/features/message-modals/lib/destinations';
+import { getDestinationId, getDestinationName, type Destination } from '@/features/message-modals/lib/destinations';
 import { getDestinations } from '@/features/message-modals/lib/getDestinations';
+import { isOfType, parseSearch, searchDestinations } from '@/features/message-modals/lib/searchDestinations';
+import { useFrequentKeys } from '@/shared/hooks/useFrequentKeys';
+import { getRecentChannels } from '@/shared/lib/recentChannels';
 
 /** How many are listed before they search. */
 const MAX_SUGGESTIONS = 15;
 
 interface UseDestinationsOptions {
-  /** In the order to show them. Everywhere they can send a message when it's left out. */
+  /** In the order to show them. Without it it's everywhere they can write, and where they were lately is suggested. */
   destinations?: Destination[];
 
   initial?: Destination[];
@@ -18,10 +23,31 @@ interface UseDestinationsOptions {
   limit: number;
 }
 
+type PickedMessage = typeof t.A11Y_FORWARD_RECIPIENT_ADDED | typeof t.A11Y_FORWARD_RECIPIENT_REMOVED;
+
+const announce = (message: PickedMessage, destination: Destination, count: number) => {
+  AccessibilityAnnouncer.announce(
+    intl.formatToPlainString(message, { name: getDestinationName(destination), count }),
+    'polite',
+  );
+};
+
+const isIn = (destination: Destination, channelId: string) => {
+  return (destination.type === 'user' ? destination.channelId : destination.channel.id) === channelId;
+};
+
 /** Searching and picking destinations. What was picked comes first once the search is empty again. */
 export const useDestinations = ({ destinations, initial = [], originId, limit }: UseDestinationsOptions) => {
   const searchRef = useRef<HTMLInputElement>(null);
   const [known] = useState(() => destinations ?? getDestinations());
+  const frequentPlaces = useFrequentKeys('place');
+
+  const suggested = useMemo(() => {
+    const ids = [...new Set([...getRecentChannels(), ...frequentPlaces])];
+
+    return destinations ? known : ids.flatMap((id) => known.find((destination) => isIn(destination, id)) ?? []);
+  }, [destinations, known, frequentPlaces]);
+
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(initial);
 
@@ -29,13 +55,15 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
   const [pinned, setPinned] = useState(initial);
 
   const matches = useMemo(() => {
-    if (query !== '') {
-      return searchDestinations(known, query);
+    const search = parseSearch(query);
+
+    if (search.text !== '') {
+      return searchDestinations(known, search);
     }
 
     const pinnedIds = new Set(pinned.map(getDestinationId));
 
-    const suggestions = known.filter((destination) => {
+    const suggestions = suggested.filter((destination) => {
       const id = getDestinationId(destination);
 
       // People they never talked to can only be searched for.
@@ -44,8 +72,11 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
       return !isNew && id !== originId && !pinnedIds.has(id);
     });
 
-    return [...pinned, ...suggestions].slice(0, MAX_SUGGESTIONS);
-  }, [known, pinned, query, originId]);
+    const { only } = search;
+    const listed = [...pinned, ...suggestions];
+
+    return only ? listed.filter((destination) => isOfType(destination, only)) : listed.slice(0, MAX_SUGGESTIONS);
+  }, [known, suggested, pinned, query, originId]);
 
   const selectedIds = useMemo(() => new Set(selected.map(getDestinationId)), [selected]);
 
@@ -65,6 +96,7 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
 
     if (selectedIds.has(id)) {
       setSelected(selected.filter((other) => getDestinationId(other) !== id));
+      announce(t.A11Y_FORWARD_RECIPIENT_REMOVED, destination, selected.length - 1);
 
       return;
     }
@@ -76,6 +108,7 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
     const next = [destination, ...selected];
 
     setSelected(next);
+    announce(t.A11Y_FORWARD_RECIPIENT_ADDED, destination, next.length);
 
     if (query !== '') {
       search('', next);
@@ -86,8 +119,8 @@ export const useDestinations = ({ destinations, initial = [], originId, limit }:
   const searchProps = {
     ref: searchRef,
     autoFocus: true,
-    placeholder: 'Search',
-    'aria-label': 'Search',
+    placeholder: intl.string(t.SEARCH),
+    'aria-label': intl.string(t.SEARCH),
     query,
     onChange: (next: string) => search(next),
     onClear: () => search(''),

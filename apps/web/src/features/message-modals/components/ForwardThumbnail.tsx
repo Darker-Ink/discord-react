@@ -1,8 +1,13 @@
 import clsx from 'clsx';
-import { CirclePlayIcon, Mask, MaskIDs, Text } from 'discord-mana';
+import { CirclePlayIcon, getFormatQuality, getSrcWithWidthAndHeight, Mask, MaskIDs, Text } from 'discord-mana';
 import styles from './ForwardThumbnail.module.css';
 
 const SIZE = 56;
+
+/** The media proxy makes a still of a video too. */
+const getThumbnailUrl = (src: string) => {
+  return getSrcWithWidthAndHeight({ src, width: SIZE, height: SIZE, ...getFormatQuality({ src }) });
+};
 
 interface ForwardThumbnailProps {
   url: string;
@@ -15,7 +20,7 @@ interface ForwardThumbnailProps {
 export const ForwardThumbnail = ({ url, isVideo, others }: ForwardThumbnailProps) => {
   const picture = (
     <div className={clsx(styles.picture, { [styles.video]: isVideo })}>
-      {isVideo ? <video src={url} muted preload="metadata" /> : <img src={url} alt="" />}
+      <img src={getThumbnailUrl(url)} alt="" />
       {isVideo && <CirclePlayIcon className={styles.play} size="md" color="white" />}
     </div>
   );

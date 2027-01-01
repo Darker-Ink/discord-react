@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "{name} eklendi. {count, plural, =0 {Alıcı seçilmedi} other {{count, number} alıcı seçildi}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "{name} çıkarıldı. {count, plural, =0 {Alıcı seçilmedi} other {{count, number} alıcı seçildi}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "{names} alıcılarına gönder",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, seçildi",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Aynı anda en fazla {count, number} adet.",
+  "MESSAGES_SEND_SEPARATELY": "Gönder ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Şu Kişiye İlet",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Ekler, bu kanalda devre dışı.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Eklemeler, bu kanalda devre dışı.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Bu kanalda harici çıkartmalar devre dışı.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Sesli mesajlar bu kanalda devre dışı.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Yaş sınırı olan kanallardan sınırsız olan kanallara mesaj iletilemez.",
+  "MESSAGE_FORWARD_FAILED": "İleti Gönderilemedi",
+  "MESSAGE_FORWARD_FAILED_BODY": "Mesaj, şu {count, plural, one {konuma} other {konumlara}} iletilmedi:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Eklediğin mesaj yavaş moddaki {count, plural, one {kanala} other {kanallara}} gönderilmeyecek: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Bu mesajı paylaşmak istediğin yeri seç.",
+  "NUM_ATTACHMENTS": "{count, number} dosya",
+  "NUM_IMAGES": "{count, number} görsel",
+  "NUM_IMAGES_VIDEOS": "{image_count, number} resim, {video_count, number} video",
+  "NUM_VIDEOS": "{count, number} video",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} ve {count, number} kişi daha"
+}

@@ -1,67 +1,82 @@
-import type { APIAttachment, APIEmbed, APIMessage } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { getAttachmentMosaicType, type APIAttachment, type APIEmbed, type APIMessage } from 'discord-mana';
 import type { ForwardSelection } from './forward';
-import { pluralize } from '@/shared/lib/pluralize';
+import { canGoWithoutEmbeds } from './forwardProblem';
 
 export type PreviewIcon = 'image' | 'images' | 'video' | 'file';
 
-const hasContentType = ({ content_type: type }: APIAttachment, prefix: string) => type?.startsWith(prefix) ?? false;
+const countType = (attachments: APIAttachment[], type: 'IMAGE' | 'VIDEO') => {
+  return attachments.filter((attachment) => getAttachmentMosaicType(attachment, true) === type).length;
+};
 
 const describeAttachments = (attachments: APIAttachment[]): { icon: PreviewIcon; text: string } | null => {
   if (attachments.length === 0) {
     return null;
   }
 
-  const images = attachments.filter((attachment) => hasContentType(attachment, 'image/')).length;
-  const videos = attachments.filter((attachment) => hasContentType(attachment, 'video/')).length;
-
-  const imageText = pluralize(images, 'image');
-  const videoText = pluralize(videos, 'video');
+  const images = countType(attachments, 'IMAGE');
+  const videos = countType(attachments, 'VIDEO');
 
   if (images > 0 && videos > 0) {
-    return { icon: 'images', text: `${imageText}, ${videoText}` };
+    return {
+      icon: 'images',
+      text: intl.formatToPlainString(t.NUM_IMAGES_VIDEOS, { image_count: images, video_count: videos }),
+    };
   }
 
   if (videos > 0) {
-    return { icon: 'video', text: videoText };
+    return { icon: 'video', text: intl.formatToPlainString(t.NUM_VIDEOS, { count: videos }) };
   }
 
   if (images > 0) {
-    return { icon: images === 1 ? 'image' : 'images', text: imageText };
+    return { icon: images === 1 ? 'image' : 'images', text: intl.formatToPlainString(t.NUM_IMAGES, { count: images }) };
   }
 
-  return { icon: 'file', text: pluralize(attachments.length, 'file') };
+  return { icon: 'file', text: intl.formatToPlainString(t.NUM_ATTACHMENTS, { count: attachments.length }) };
 };
 
-const getSelected = (attachments: APIAttachment[], embeds: APIEmbed[], selection: ForwardSelection) => ({
-  attachments: attachments.filter(({ id }) => selection.attachmentIds?.includes(id)),
-  embeds: embeds.filter((_, index) => selection.embedIndices?.includes(index)),
-});
+const getText = (content: string, all: APIEmbed[], shown: APIEmbed[], { embedIndices }: ForwardSelection) => {
+  const links = shown.flatMap(({ url }) => url ?? []).join('\n');
+  const text = embedIndices || (content === '' && shown.length > 0) ? links : content;
+
+  return text || (all[0]?.description ?? '');
+};
+
+/** Discord shows the pictures of these large under the text, so they don't count as a thumbnail. */
+const TYPES_WITH_LARGE_PICTURE = new Set(['article', 'image']);
+
+const getEmbedThumbnail = ({ type, thumbnail }: APIEmbed) => {
+  return type && TYPES_WITH_LARGE_PICTURE.has(type) ? undefined : thumbnail?.proxy_url;
+};
 
 /** The little that a forward's preview shows of the message. A forwarded message shows what's in it. */
-export const getPreviewContent = (message: APIMessage, selection?: ForwardSelection) => {
+export const getPreviewContent = (
+  message: APIMessage,
+  selection: ForwardSelection = {},
+  { canEmbed }: { canEmbed: boolean },
+) => {
+  const { attachmentIds, embedIndices } = selection;
   const { content, attachments = [], embeds = [] } = message.message_snapshots?.[0]?.message ?? message;
-  const shown = selection ? getSelected(attachments, embeds, selection) : { attachments, embeds };
 
-  const embedText =
-    shown.embeds
-      .map(({ url }) => url)
-      .filter(Boolean)
-      .join('\n') || shown.embeds[0]?.description;
+  const shownAttachments = attachments.filter(({ id }) => (attachmentIds ? attachmentIds.includes(id) : !embedIndices));
 
-  const text = selection ? embedText : content || embedText;
+  const shownEmbeds = embeds.filter((_, index) => {
+    return (canEmbed || !canGoWithoutEmbeds(message)) && (embedIndices ? embedIndices.includes(index) : !attachmentIds);
+  });
 
-  const [firstAttachment] = shown.attachments;
-
-  const isMedia =
-    firstAttachment && (hasContentType(firstAttachment, 'image/') || hasContentType(firstAttachment, 'video/'));
-
-  const thumbnail = shown.embeds[0]?.thumbnail;
+  const [firstAttachment] = shownAttachments;
+  const [firstEmbed] = shownEmbeds;
+  const count = shownAttachments.length;
 
   return {
-    text: text ?? '',
-    summary: describeAttachments(shown.attachments),
-    attachmentCount: shown.attachments.length,
-    imageUrl: isMedia ? (firstAttachment.proxy_url ?? firstAttachment.url) : (thumbnail?.proxy_url ?? thumbnail?.url),
-    isVideo: isMedia && hasContentType(firstAttachment, 'video/'),
+    text: attachmentIds ? '' : getText(content, embeds, shownEmbeds, selection),
+    summary: describeAttachments(shownAttachments),
+    attachmentCount: count,
+
+    imageUrl: firstAttachment
+      ? (firstAttachment.proxy_url ?? firstAttachment.url)
+      : firstEmbed && getEmbedThumbnail(firstEmbed),
+
+    isVideo: count > 0 && countType(shownAttachments, 'VIDEO') === count,
   };
 };

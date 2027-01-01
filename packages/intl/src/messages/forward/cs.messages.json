@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "Přidaný příjemce: {name}. {count, plural, =0 {Není vybrán žádný příjemce} one {# vybraný příjemce} few {# vybraní příjemci} other {# vybraných příjemců}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "Odebraný příjemce: {name}. {count, plural, =0 {Není vybrán žádný příjemce} one {# vybraný příjemce} few {# vybraní příjemci} other {# vybraných příjemců}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Odeslat uživateli {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, vybráno",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Max. počet míst najednou je {count, number}.",
+  "MESSAGES_SEND_SEPARATELY": "Odeslat ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Přeposlat uživateli",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Přílohy jsou v tomto kanálu zakázané.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Vložený obsah je v tomto kanálu zakázaný.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Samolepky zexterních zdrojů jsou v tomto kanálu zakázané.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Hlasové zprávy jsou v tomto kanálu zakázané.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Zprávy z kanálů s věkovým omezením nelze přeposílat do neomezených kanálů.",
+  "MESSAGE_FORWARD_FAILED": "Přeposlání se nezdařilo",
+  "MESSAGE_FORWARD_FAILED_BODY": "Zprávu se nepodařilo přeposlat do {count, plural, one {následujícího umístění} other {následujících umístění}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Přidaná zpráva se nepošle do {count, plural, one {tohoto kanálu} other {těchto kanálů}} s pomalým režimem: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Vyber, kde chceš sdílet tuto zprávu.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# soubor} few {# soubory} other {# souborů}}",
+  "NUM_IMAGES": "{count, plural, one {# obrázek} few {# obrázky} other {# obrázků}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# obrázek} other {# obrázky}}, {video_count, plural, one {# video} other {# videa}}",
+  "NUM_VIDEOS": "{count, plural, one {# video} few {# videa} other {# videí}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} a {count, plural, one {# další} few {# další} other {# dalších}}"
+}

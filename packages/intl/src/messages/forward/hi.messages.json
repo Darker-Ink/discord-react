@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "{name} को ऐड किया गया. {count, plural, =0 {कोई प्राप्तकर्ता सलेक्ट नहीं है} other {# प्राप्तकर्ता सलेक्ट किए गए}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "{name} को रिमूव किया गया. {count, plural, =0 {कोई प्राप्तकर्ता सलेक्ट नहीं है} other {# प्राप्तकर्ता सलेक्ट किए गए}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "{names} को भेजें",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, सलेक्ट किया गया",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "एक बार में ज़्यादा से ज़्यादा {count, number} जगह.",
+  "MESSAGES_SEND_SEPARATELY": "({count, number}) को भेजें",
+  "MESSAGE_ACTION_FORWARD_TO": "के लिए फ़ॉरवर्ड करें",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "इस चैनल में अटैचमेंट डिसेबल हैं.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "इस चैनल में एम्बेड डिसेबल हैं.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "इस चैनल में एक्सटर्नल स्टिकर डिसेबल हैं.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "इस चैनल में वॉयस मैसेज डिसेबल हैं.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "मैसेज को उम्र-प्रतिबंधित चैनलों से अप्रतिबंधित चैनलों पर फ़ॉरवर्ड नहीं किया जा सकता.",
+  "MESSAGE_FORWARD_FAILED": "फ़ॉरवर्ड नहीं हो सका",
+  "MESSAGE_FORWARD_FAILED_BODY": "मैसेज नीचे बताए गए {count, plural, one {चैनल} other {चैनल्स}}पर फ़ॉरवर्ड नहीं हो सका:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "आपका ऐड किया हुआ मैसेज स्लोमोड चैनल: {channelNames} पर नहीं भेजा जाएगा.",
+  "MESSAGE_FORWARD_SUBTITLE": "आप इस मैसेज को जहां शेयर करना चाहते हैं, उसे सलेक्ट करें.",
+  "NUM_ATTACHMENTS": "{count, number} फ़ाइल",
+  "NUM_IMAGES": "{count, number} इमेज",
+  "NUM_IMAGES_VIDEOS": "{image_count, number} इमेज, {video_count, number} वीडियो",
+  "NUM_VIDEOS": "{count, number} वीडियो",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third}, और {count, number} और"
+}

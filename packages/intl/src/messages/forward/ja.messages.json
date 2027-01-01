@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "{name}を追加しました。{count, plural, =0 {受信者が選択されていません} other {{count, number}人の受信者が選択されました}}。",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "{name}を削除しました。{count, plural, =0 {受信者が選択されていません} other {{count, number}人の受信者が選択されました}}。",
+  "A11Y_FORWARD_SEND_BUTTON": "{names}に送信",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}、選択済み",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "一度に最大{count, number}ヵ所まで。",
+  "MESSAGES_SEND_SEPARATELY": "送信（{count, number}件）",
+  "MESSAGE_ACTION_FORWARD_TO": "転送先",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "このチャンネルでは添付ファイルが無効になっています。",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "このチャンネルでは埋め込みが無効になっています。",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "このチャンネルでは外部スタンプが無効になっています。",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "このチャンネルではボイスメッセージは無効です。",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "年齢制限のあるチャンネルから年齢制限のないチャンネルへメッセージを転送することはできません。",
+  "MESSAGE_FORWARD_FAILED": "転送に失敗しました",
+  "MESSAGE_FORWARD_FAILED_BODY": "このメッセージは、次のヵ所に転送できませんでした：",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "追加したメッセージは、低速モードチャンネル:{channelNames}には送信されません。",
+  "MESSAGE_FORWARD_SUBTITLE": "このメッセージを共有する場所を選択してください。",
+  "NUM_ATTACHMENTS": "ファイル{count, number}件",
+  "NUM_IMAGES": "画像{count, number}枚",
+  "NUM_IMAGES_VIDEOS": "{image_count, number}件の画像、{video_count, number}件の動画",
+  "NUM_VIDEOS": "動画{count, plural, =1 {#本} other {動画#本}}",
+  "USER_SUMMARY_MANY": "{first}、{second}、{third}と他{count, number}人"
+}

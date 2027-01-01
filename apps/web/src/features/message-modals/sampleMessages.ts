@@ -10,14 +10,14 @@ import {
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers } from '@/features/modal-gallery';
 import type { Destination } from './lib/destinations';
 
-const createPicture = (from: string, to: string) => {
+export const createPicture = (from: string, to: string, height = 360) => {
   const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">
+    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="${height}">
       <linearGradient id="sky" x2="1" y2="1">
         <stop stop-color="${from}" />
         <stop offset="1" stop-color="${to}" />
       </linearGradient>
-      <rect width="640" height="360" fill="url(#sky)" />
+      <rect width="640" height="${height}" fill="url(#sky)" />
       <circle cx="480" cy="110" r="46" fill="#fff" fill-opacity="0.85" />
       <path d="M0 360 190 170 330 300 450 210 640 360Z" fill="#000" fill-opacity="0.35" />
     </svg>

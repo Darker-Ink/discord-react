@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "Пользователь {name} добавлен. {count, plural, =0 {Получатели не выбраны} one {Выбран # получатель} few {Выбрано # получателя} many {Выбрано # получателей} other {Выбрано # получателей}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "Пользователь {name} удалён. {count, plural, =0 {Получатели не выбраны} one {Выбран # получатель} few {Выбрано # получателя} many {Выбрано # получателей} other {Выбрано # получателей}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Отправить пользователям {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, выбрано",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "До {count, number} адресатов за раз.",
+  "MESSAGES_SEND_SEPARATELY": "Отправить ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Переслать",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "На этом канале отключены прикреплённые файлы.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "На этом канале отключены вложения.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "На этом канале отключены внешние стикеры.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "На этом канале отключены голосовые сообщения.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Из каналов с возрастными ограничениями невозможно пересылать сообщения на каналы для всех.",
+  "MESSAGE_FORWARD_FAILED": "Не удалось переслать",
+  "MESSAGE_FORWARD_FAILED_BODY": "Не удалось переслать сообщение по {count, plural, one {адресу} other {адресам}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Добавленное вами сообщение не будет отправлено в {count, plural, one {канал} other {каналы}} с включённым медленным режимом: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Выберите, где вы хотите поделиться этим сообщением.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# файл} few {# файла} other {# файлов}}",
+  "NUM_IMAGES": "{count, plural, one {# изображение} few {# изображения} other {# изображений}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# изображение} few {# изображения} other {# изображений}}, {video_count, number} видео",
+  "NUM_VIDEOS": "{count, number} видео",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} и ещё {count, plural, few {# человека} other {# человек}}"
+}

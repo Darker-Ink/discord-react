@@ -4,8 +4,8 @@ import {
   CirclePlayIcon,
   ImageIcon,
   ImagesIcon,
+  Markdown,
   markupStyles,
-  renderMessageMarkdown,
   Text,
   tokens,
   type APIMessage,
@@ -20,18 +20,25 @@ const ICONS = { image: ImageIcon, images: ImagesIcon, video: CirclePlayIcon, fil
 interface ForwardPreviewProps {
   message: APIMessage;
   selection?: ForwardSelection;
+
+  /** False when embeds aren't allowed where it goes. */
+  canEmbed: boolean;
 }
 
-export const ForwardPreview = ({ message, selection }: ForwardPreviewProps) => {
-  const { text, summary, attachmentCount, imageUrl, isVideo } = getPreviewContent(message, selection);
+export const ForwardPreview = ({ message, selection, canEmbed }: ForwardPreviewProps) => {
+  const { text, summary, attachmentCount, imageUrl, isVideo } = getPreviewContent(message, selection, { canEmbed });
   const SummaryIcon = summary && ICONS[summary.icon];
 
   return (
-    <div className={styles.preview} inert>
+    <div className={styles.preview}>
       <div className={styles.content}>
         {text && (
           <div className={clsx(markupStyles.markup, styles.text, { [styles.withAttachments]: attachmentCount > 0 })}>
-            {renderMessageMarkdown(text, { kind: 'content', messageId: message.id, channelId: message.channel_id })}
+            <Markdown
+              content={text}
+              preset="forwardPreview"
+              context={{ messageId: message.id, channelId: message.channel_id }}
+            />
           </div>
         )}
 

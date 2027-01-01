@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "{name} hinzugefügt. {count, plural, =0 {Keine Empfänger ausgewählt} other {# Empfänger ausgewählt}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "{name} entfernt. {count, plural, =0 {Keine Empfänger ausgewählt} other {# Empfänger ausgewählt}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "An {names} senden",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, ausgewählt",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Maximal {count, number} Orte gleichzeitig",
+  "MESSAGES_SEND_SEPARATELY": "Senden ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Weiterleiten an",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Anhänge sind in diesem Kanal deaktiviert.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Einbettungen sind in diesem Kanal deaktiviert.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Externe Sticker sind in diesem Kanal deaktiviert.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Sprachnachrichten sind in diesem Kanal deaktiviert.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Nachrichten können nicht von Kanälen mit Altersbegrenzung zu uneingeschränkten Kanälen weitergeleitet werden.",
+  "MESSAGE_FORWARD_FAILED": "Weiterleitung fehlgeschlagen",
+  "MESSAGE_FORWARD_FAILED_BODY": "Die Nachricht konnte nicht an {count, plural, one {den folgenden Ort} other {die folgenden Orte}} weitergeleitet werden:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Die hinzugefügte Nachricht wird nicht an Slow-Modus-{count, plural, one {Kanal} other {Kanäle}}: {channelNames} gesendet.",
+  "MESSAGE_FORWARD_SUBTITLE": "Wähle aus, wo du diese Nachricht teilen möchtest.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# Datei} other {# Dateien}}",
+  "NUM_IMAGES": "{count, plural, one {# Bild} other {# Bilder}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# Bild} other {# Bilder}}, {video_count, plural, one {# Video} other {# Videos}}",
+  "NUM_VIDEOS": "{count, plural, one {# Video} other {# Videos}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} und {count, plural, one {# weiterer} other {# weitere}}"
+}

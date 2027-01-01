@@ -16,6 +16,7 @@ import {
   sampleImages,
   samplePeople,
 } from './sampleMessages';
+import { forwardPreviews, limitedDestinations, squareImageMessage } from './forwardSamples';
 
 const HOUR = 3_600_000;
 
@@ -35,10 +36,10 @@ const loadMessage = (message: APIMessage) => {
   });
 };
 
-const openForward = (message: APIMessage) => {
+const openForward = (message: APIMessage, destinations = sampleDestinations) => {
   client.drafts.save(message.channel_id, '', 'forward');
 
-  return messageModals.forward.open({ message, destinations: sampleDestinations });
+  return messageModals.forward.open({ message, destinations });
 };
 
 /** Stands in for the report modal. */
@@ -105,10 +106,17 @@ export const samples: ModalSamples = {
     'Already reacted': () => messageModals.alreadyReacted.open(),
 
     Forward: () => openForward(sampleMessage),
-    'Forward pictures': () => openForward(imageMessage),
+    'Forward pictures': () => openForward(squareImageMessage),
+    'Forward to limited places': () => openForward(sampleMessage, limitedDestinations),
+    'Forward pictures to limited places': () => openForward(squareImageMessage, limitedDestinations),
+    'Forward embed to limited places': () => openForward(forwardPreviews.embed, limitedDestinations),
+
+    ...Object.fromEntries(
+      Object.entries(forwardPreviews).map(([name, message]) => [`Forward: ${name}`, () => openForward(message)]),
+    ),
 
     'Forward failed': () => {
-      return messageModals.forwardFailed.open({ message: sampleMessage, destinations: sampleDestinations.slice(0, 3) });
+      return messageModals.forwardFailed.open({ message: sampleMessage, failed: sampleDestinations.slice(0, 3) });
     },
 
     'Upload too large': () => messageModals.uploadFailed.open({ code: 40005, maxFileSize: 10 * 1024 * 1024 }),

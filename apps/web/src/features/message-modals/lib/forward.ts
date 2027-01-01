@@ -1,7 +1,7 @@
+import { intl, t } from '@discord/i18n';
 import { ArrowAngleRightUpIcon, showToast, tokens, type APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { intl, t } from '@discord/i18n';
-import { hasSlowmode, type Destination } from './destinations';
+import type { Destination } from './destinations';
 import { forwardModals } from './forwardModals';
 
 /** Forwards only these, for a message with several. */
@@ -21,25 +21,21 @@ export const getDestinationChannelId = async (destination: Destination) => {
 
 interface ForwardOptions {
   message: APIMessage;
-  destinations: Destination[];
+  selected: Destination[];
   selection?: ForwardSelection;
 
-  /** Sent as its own message after the forwarded one. */
+  /** Sent as its own message after the forwarded one, where slowmode doesn't stop it. */
   comment: string;
+
+  /** What could be picked, to offer the same again when it failed. */
+  destinations?: Destination[];
 
   /** Called when there's a channel for every destination, before anything is sent. */
   onReady: (channelIds: string[]) => void;
 }
 
-const forwardTo = async (
-  channelId: Promise<string>,
-  destination: Destination,
-  { message, selection, comment }: ForwardOptions,
-) => {
-  const [result] = await client.messages.forward(message, [await channelId], {
-    ...selection,
-    comment: hasSlowmode(destination) ? undefined : comment,
-  });
+const forwardTo = async (channelId: Promise<string>, { message, selection, comment }: ForwardOptions) => {
+  const [result] = await client.messages.forward(message, [await channelId], { ...selection, comment });
 
   if (result.status === 'rejected') {
     throw result.reason;
@@ -48,21 +44,18 @@ const forwardTo = async (
 
 /** Forwards to every destination, and offers to try the ones that failed again. */
 export const forwardMessage = async (options: ForwardOptions) => {
-  const { message, destinations, selection, onReady } = options;
+  const { message, selected, selection, destinations, onReady } = options;
 
-  const channels = destinations.map(getDestinationChannelId);
+  const channels = selected.map(getDestinationChannelId);
   const found = await Promise.allSettled(channels);
 
   onReady(found.flatMap((channel) => (channel.status === 'fulfilled' ? [channel.value] : [])));
 
-  const results = await Promise.allSettled(
-    destinations.map((destination, index) => forwardTo(channels[index], destination, options)),
-  );
-
-  const failed = destinations.filter((_, index) => results[index].status === 'rejected');
+  const results = await Promise.allSettled(channels.map((channelId) => forwardTo(channelId, options)));
+  const failed = selected.filter((_, index) => results[index].status === 'rejected');
 
   if (failed.length > 0) {
-    await forwardModals.forwardFailed.open({ message, destinations: failed, selection });
+    await forwardModals.forwardFailed.open({ message, failed, selection, destinations });
 
     return;
   }

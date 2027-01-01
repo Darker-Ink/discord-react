@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "{name} lisätty. {count, plural, =0 {Ei vastaanottajia valittuna} one {# vastaanottaja valittu} other {# vastaanottajaa valittu}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "{name} poistettu. {count, plural, =0 {Ei vastaanottajia valittuna} one {# vastaanottaja valittu} other {# vastaanottajaa valittu}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Lähetä näille: {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, valittu",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Samanaikaisten paikkojen enimmäismäärä on {count, number}.",
+  "MESSAGES_SEND_SEPARATELY": "Lähetä ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Välitä kohteeseen",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Liitteet on poistettu käytöstä tällä kanavalla.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Upotukset on poistettu käytöstä tällä kanavalla.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Ulkoiset tarrat on poistettu käytöstä tällä kanavalla.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Ääniviestit on poistettu käytöstä tällä kanavalla.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Ikärajoitettujen kanavien viestejä ei voi välittää ikärajoittamattomille kanaville.",
+  "MESSAGE_FORWARD_FAILED": "Välitys epäonnistui",
+  "MESSAGE_FORWARD_FAILED_BODY": "Viestiä ei voitu välittää {count, plural, one {seuraavaan sijaintiin} other {seuraaviin sijainteihin}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Lisäämääsi viestiä ei lähetetä hidastettua tilaa käyttävälle kanavalle: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Valitse, mihin haluat jakaa tämän viestin.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# tiedosto} other {# tiedostoa}}",
+  "NUM_IMAGES": "{count, plural, one {# kuva} other {# kuvaa}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# kuva} other {# kuvaa}}, {video_count, plural, one {# video} other {# videota}}",
+  "NUM_VIDEOS": "{count, plural, one {# video} other {# videota}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} ja {count, plural, one {# muu} other {# muuta}}"
+}

@@ -13,7 +13,7 @@ interface DestinationListOptions {
   /** Shown when there are none. */
   emptyText: string;
 
-  renderDestination: (destination: Destination) => ReactElement;
+  renderDestination: (destination: Destination, position: { index: number; count: number }) => ReactElement;
 }
 
 /** The `listProps` for a modal with destinations to pick from. Put the `navigator` around the modal. */
@@ -32,7 +32,7 @@ export const useDestinationList = ({ destinations, emptyText, renderDestination 
       return isEmpty ? (
         <NoDestinations key="empty">{emptyText}</NoDestinations>
       ) : (
-        destinations[row] && renderDestination(destinations[row])
+        destinations[row] && renderDestination(destinations[row], { index: row, count: destinations.length })
       );
     },
   };

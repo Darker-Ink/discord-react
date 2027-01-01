@@ -1,7 +1,8 @@
-import { PermissionFlagsBits, type APIGuild } from 'discord-api-types/v10';
-import { MessageFlags, type APIMessage, type APIMessageSnapshot, type StatusType } from 'discord-mana';
+import { Permissions } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import type { APIGuild } from 'discord-api-types/v10';
+import type { StatusType } from 'discord-mana';
 import { getChannelLabel, isThread, type ChannelSummary } from '@/shared/lib/channels';
-import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, getDisplayNames, getUserTag, type Person } from '@/shared/lib/names';
 
 export interface UserDestination {
@@ -46,14 +47,27 @@ export const getDestinationLabel = (destination: Destination) => {
     : getDestinationName(destination);
 };
 
-const MAX_PEOPLE = 3;
-
 /** "Nelly, Phibi, Cap, and 2 others" */
 const describePeople = (people: Person[]) => {
-  const names = getDisplayNames(people.slice(0, MAX_PEOPLE));
-  const others = people.length - MAX_PEOPLE;
+  const [first, second, third, ...others] = people.map((user) => getDisplayName(user));
 
-  return others > 0 ? `${names}, and ${pluralize(others, 'other')}` : names;
+  if (!first) {
+    return;
+  }
+
+  if (!second) {
+    return first;
+  }
+
+  if (!third) {
+    return intl.formatToPlainString(t.USER_SUMMARY_TWO, { first, second });
+  }
+
+  if (others.length === 0) {
+    return intl.formatToPlainString(t.USER_SUMMARY_THREE, { first, second, third });
+  }
+
+  return intl.formatToPlainString(t.USER_SUMMARY_MANY, { first, second, third, count: others.length });
 };
 
 export const getDestinationName = (destination: Destination) => {
@@ -83,85 +97,11 @@ export const getDestinationPlace = (destination: Destination) => {
   }
 };
 
-/** What the search looks through. */
-const getSearchText = (destination: Destination) => {
-  const name = getDestinationName(destination);
-
-  switch (destination.type) {
-    case 'user':
-      return `${name} ${getUserTag(destination.user)}`;
-
-    case 'group':
-      return `${name} ${getDisplayNames(destination.recipients)}`;
-
-    case 'channel':
-      return `${name} ${destination.guild?.name ?? ''} ${destination.parent?.name ?? ''}`;
-  }
-};
-
-export const searchDestinations = (destinations: Destination[], query: string) => {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-
-  return destinations.filter((destination) => {
-    const text = getSearchText(destination).toLowerCase();
-
-    return words.every((word) => text.includes(word));
-  });
-};
-
 /** A second message right after the first one isn't possible in slowmode, unless they can skip it. */
 export const hasSlowmode = (destination: Destination) => {
   if (destination.type !== 'channel' || !destination.channel.rate_limit_per_user) {
     return false;
   }
 
-  const { permissions = 0n } = destination;
-
-  return (permissions & (PermissionFlagsBits.ManageMessages | PermissionFlagsBits.ManageChannels)) === 0n;
-};
-
-const NEEDED_PERMISSIONS: {
-  permission: bigint;
-  isNeeded: (message: APIMessage | APIMessageSnapshot['message']) => boolean;
-  problem: string;
-}[] = [
-  {
-    permission: PermissionFlagsBits.AttachFiles,
-    isNeeded: ({ attachments = [] }) => attachments.length > 0,
-    problem: 'Attachments are disabled in this channel.',
-  },
-  {
-    permission: PermissionFlagsBits.EmbedLinks,
-    isNeeded: ({ embeds = [] }) => embeds.length > 0,
-    problem: 'Embeds are disabled in this channel.',
-  },
-  {
-    permission: PermissionFlagsBits.SendVoiceMessages,
-    isNeeded: ({ flags = 0 }) => (flags & MessageFlags.IsVoiceMessage) !== 0,
-    problem: 'Voice messages are disabled in this channel.',
-  },
-];
-
-/** Why the message can't be forwarded there, or undefined when it can. */
-export const getForwardProblem = (
-  message: APIMessage,
-  origin: Pick<ChannelSummary, 'nsfw'> | undefined,
-  destination: Destination,
-) => {
-  if (origin?.nsfw && !(destination.type === 'channel' && destination.channel.nsfw)) {
-    return 'Messages cannot be forwarded from age-restricted to unrestricted channels.';
-  }
-
-  if (destination.type !== 'channel' || destination.permissions === undefined) {
-    return;
-  }
-
-  const { permissions } = destination;
-  const contents = [message, ...(message.message_snapshots ?? []).map((snapshot) => snapshot.message)];
-
-  const missing = NEEDED_PERMISSIONS.find(
-    ({ permission, isNeeded }) => (permissions & permission) === 0n && contents.some(isNeeded),
-  );
-
-  return missing?.problem;
+  return ((destination.permissions ?? 0n) & Permissions.BypassSlowmode) === 0n;
 };

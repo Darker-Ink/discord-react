@@ -97,6 +97,12 @@ export const MARKDOWN_PRESETS = {
     post: 'message',
     state: { ...MESSAGE_CONTENT_CONTEXT, formatInline: true, previewLinkTarget: false },
   },
+  /** What a message says before it's forwarded, without line breaks. */
+  forwardPreview: {
+    rules: messageRules,
+    post: 'message',
+    state: { ...MESSAGE_CONTENT_CONTEXT, formatInline: true, previewLinkTarget: false },
+  },
   /** Components v2 Text Displays. */
   textDisplay: {
     rules: messageRules,

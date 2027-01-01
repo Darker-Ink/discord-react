@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "Aggiunto: {name}. {count, plural, =0 {Nessun destinatario selezionato} one {# destinatario selezionato} other {# destinatari selezionati}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "Rimosso: {name}. {count, plural, =0 {Nessun destinatario selezionato} one {# destinatario selezionato} other {# destinatari selezionati}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Invia a {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, selezionato",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Massimo {count, number} destinazioni alla volta.",
+  "MESSAGES_SEND_SEPARATELY": "Invia ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Inoltra a",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Gli allegati sono disabilitati in questo canale.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Gli embed sono disabilitati in questo canale.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Gli adesivi esterni sono disabilitati in questo canale.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "I messaggi vocali sono disattivati in questo canale.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "I messaggi non possono essere inoltrati dai canali soggetti a limiti di età a quelli senza restrizioni.",
+  "MESSAGE_FORWARD_FAILED": "Inoltro non riuscito",
+  "MESSAGE_FORWARD_FAILED_BODY": "Non è stato possibile inoltrare il messaggio {count, plural, one {alla seguente destinazione} other {alle seguenti destinazioni}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Il messaggio che hai aggiunto non sarà inviato {count, plural, one {al canale} other {ai canali}}: {channelNames} in modalità lenta.",
+  "MESSAGE_FORWARD_SUBTITLE": "Seleziona dove vuoi condividere questo messaggio.",
+  "NUM_ATTACHMENTS": "{count, number} file",
+  "NUM_IMAGES": "{count, plural, one {# immagine} other {# immagini}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# immagine} other {# immagini}}, {video_count, number} video",
+  "NUM_VIDEOS": "{count, number} video",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} e {count, plural, one {# altro} other {# altri}}"
+}

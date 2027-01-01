@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "L-ai adăugat pe {name}. {count, plural, =0 {Nu ai selectat niciun destinatar} one {# destinatar selectat} other {# destinatari selectați}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "L-ai eliminat pe {name}. {count, plural, =0 {Nu ai selectat niciun destinatar} one {# destinatar selectat} other {# destinatari selectați}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Trimite către {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, s-a selectat",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Maximum {count, number} locuri în același timp.",
+  "MESSAGES_SEND_SEPARATELY": "Trimite ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Redirecționează către",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Atașamentele sunt dezactivate în acest canal.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Încorporările sunt dezactivate în acest canal.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "Stickerele externe sunt dezactivate în acest canal.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "Mesajele vocale sunt dezactivate în acest canal.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Mesajele nu pot fi redirecționate din canale restricționate în funcție de vârstă către canale nerestricționate.",
+  "MESSAGE_FORWARD_FAILED": "Redirecționarea a eșuat",
+  "MESSAGE_FORWARD_FAILED_BODY": "Mesajul nu s-a putut redirecționa către {count, plural, one {următorul loc} other {următoarele locuri}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "Mesajul pe care l-ai adăugat nu va fi trimis în {count, plural, one {următorul canal} other {următoarele canale}} în regim lent: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Selectează unde vrei să partajezi acest mesaj.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# fișier} other {# fișiere}}",
+  "NUM_IMAGES": "{count, plural, one {# imagine} other {# imagini}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# imagine} other {# imagini}}, {video_count, plural, one {# videoclip} other {# videoclipuri}}",
+  "NUM_VIDEOS": "{count, plural, one {# clip video} other {# clipuri video}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} și {count, plural, one {încă 1} other {încă #}}"
+}

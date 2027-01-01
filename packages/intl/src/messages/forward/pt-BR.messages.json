@@ -1,0 +1,23 @@
+{
+  "A11Y_FORWARD_RECIPIENT_ADDED": "Destinatário {name} adicionado. {count, plural, =0 {Nenhum destinatário selecionado} one {# destinatário selecionado} other {# destinatários selecionados}}.",
+  "A11Y_FORWARD_RECIPIENT_REMOVED": "Destinatário {name} removido. {count, plural, =0 {Nenhum destinatário selecionado} one {# destinatário selecionado} other {# destinatários selecionados}}.",
+  "A11Y_FORWARD_SEND_BUTTON": "Enviar para {names}",
+  "ITEM_SELECTED_FROM_LIST_A11Y_LABEL": "{text}, selecionado",
+  "MESSAGES_FORWARD_MAX_DESTINATION_COUNT": "Máximo de {count, number} lugares simultaneamente.",
+  "MESSAGES_SEND_SEPARATELY": "Enviar ({count, number})",
+  "MESSAGE_ACTION_FORWARD_TO": "Encaminhar para",
+  "MESSAGE_CHANNEL_ATTACHMENTS_DISABLED": "Anexos estão desativados neste canal.",
+  "MESSAGE_CHANNEL_EMBEDS_DISABLED": "Arquivos incorporados estão desativados neste canal.",
+  "MESSAGE_CHANNEL_EXTERNAL_STICKERS_DISABLED": "As figurinhas externas estão desativadas neste canal.",
+  "MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED": "As mensagens de voz estão desativadas nestes canais.",
+  "MESSAGE_FORWARDING_NSFW_NOT_ALLOWED": "Mensagens não podem ser encaminhadas de canais com restrição de idade para canais sem restrições.",
+  "MESSAGE_FORWARD_FAILED": "Falha ao Encaminhar",
+  "MESSAGE_FORWARD_FAILED_BODY": "A mensagem não pôde ser encaminhada para o seguinte {count, plural, one {local} other {locais}}:",
+  "MESSAGE_FORWARD_SLOWMODE_WARNING": "A mensagem que você adicionou não será enviada para o modo lento dos canais: {channelNames}.",
+  "MESSAGE_FORWARD_SUBTITLE": "Selecione onde você quer compartilhar esta mensagem.",
+  "NUM_ATTACHMENTS": "{count, plural, one {# arquivo} other {# arquivos}}",
+  "NUM_IMAGES": "{count, plural, one {# imagem} other {# imagens}}",
+  "NUM_IMAGES_VIDEOS": "{image_count, plural, one {# imagem} other {# imagens}}, {video_count, plural, one {# vídeo} other {# vídeos}}",
+  "NUM_VIDEOS": "{count, plural, one {# vídeo} other {# vídeos}}",
+  "USER_SUMMARY_MANY": "{first}, {second}, {third} e {count, plural, one {# outro} other {# outros}}"
+}
