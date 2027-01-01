@@ -30,7 +30,9 @@ export const CallEffects = ({ channelId }: { channelId: string }) => {
           lastKey += 1;
           const path = PATHS[Math.floor(Math.random() * PATHS.length)];
 
-          setEmojis((others) => [...others, { ...emoji, key: lastKey, path }]);
+          const flying = { ...emoji, key: lastKey, path };
+
+          setEmojis((others) => [...others, flying]);
         }
       }),
     [channelId, page],
