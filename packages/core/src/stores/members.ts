@@ -1,5 +1,5 @@
 import { toMember, type RawMember } from '@core/gateway/normalize';
-import { isEqual, omit, updateKey } from '@core/lib';
+import { copyToChange, isEqual, omit, updateKey } from '@core/lib';
 import type { Member } from '@core/types';
 import { createEventStore } from './createEventStore';
 import { getListMembers, type ListMember } from './listMembers';
@@ -18,6 +18,7 @@ export interface MembersState {
  */
 const mergeMembers = (known: MembersByUser = {}, incoming: RawMember[]) => {
   let merged = known;
+  let hasChanged = false;
 
   for (const raw of incoming) {
     const member = toMember(raw);
@@ -28,11 +29,9 @@ const mergeMembers = (known: MembersByUser = {}, incoming: RawMember[]) => {
       continue;
     }
 
-    if (merged === known) {
-      merged = { ...known };
-    }
-
+    merged = hasChanged ? merged : copyToChange(merged);
     merged[member.user_id] = next;
+    hasChanged = true;
   }
 
   return merged;

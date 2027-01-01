@@ -1,7 +1,7 @@
 import { ME } from '@core/constants';
 import type { AppDispatcher } from '@core/events';
 import { toPresence, type RawPresence } from '@core/gateway/normalize';
-import { isEqual, omit } from '@core/lib';
+import { copyToChange, isEqual, omit } from '@core/lib';
 import { getShownActivities } from '@core/presences';
 import { getNewestPresence, isVisible } from '@core/presences/newestPresence';
 import type { Presence } from '@core/types';
@@ -68,6 +68,7 @@ const findPresences = (guilds: PresencesByUser[], userId: string) => {
 const updateNewest = (presences: PresencesByUser, byGuild: PresencesState['byGuild'], userIds: Iterable<string>) => {
   const guilds = Object.values(byGuild);
   let next = presences;
+  let hasChanged = false;
 
   for (const userId of userIds) {
     const newest = getNewestPresence(findPresences(guilds, userId));
@@ -76,9 +77,8 @@ const updateNewest = (presences: PresencesByUser, byGuild: PresencesState['byGui
       continue;
     }
 
-    if (next === presences) {
-      next = { ...presences };
-    }
+    next = hasChanged ? next : copyToChange(next);
+    hasChanged = true;
 
     if (newest) {
       next[userId] = newest;
@@ -95,11 +95,11 @@ export const createPresencesStore = (dispatcher: AppDispatcher, { currentUser }:
   const isOther = ({ user }: Presence) => user.id !== currentUser.getState().user?.id;
 
   const addPresences = (state: PresencesState, added: Presence[]): PresencesState => {
-    const byGuild = { ...state.byGuild };
+    const byGuild = copyToChange(state.byGuild);
     const changedIds = new Set<string>();
 
     for (const [guildId, presences] of Map.groupBy(added.filter(isOther), ({ guild_id: id }) => id ?? ME)) {
-      const guild = { ...byGuild[guildId] };
+      const guild = copyToChange(byGuild[guildId] ?? {});
 
       for (const presence of presences) {
         const { id } = presence.user;

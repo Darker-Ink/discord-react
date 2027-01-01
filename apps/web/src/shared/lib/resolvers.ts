@@ -1,6 +1,7 @@
 import { canViewChannel, getPresence, isThread, type Channel } from '@discord/core';
 import type { APIResolvedChannel, MessageResolvers } from 'discord-mana';
 import { client } from './client';
+import { lookUp } from './missingNames';
 import { filterUsers, getMentionableUsers, searchChannels, searchRoles } from './searchMentions';
 
 const { channels, currentUser, guilds, members, ownPresence, presences, users } = client.stores;
@@ -57,13 +58,13 @@ const createSearch = (guildId: string): Pick<MessageResolvers, 'searchUsers' | '
 export const createResolvers = (guildId: string | null): MessageResolvers => ({
   ...(guildId && createSearch(guildId)),
 
-  resolveUser: (id) => users.getState().users[id],
-  resolveMember: (id) => members.getState().members[guildId ?? '']?.[id],
+  resolveUser: (id) => lookUp('users', id),
+  resolveMember: (id) => lookUp('members', id, guildId),
   resolveRole: (id) => guilds.getState().guilds[guildId ?? '']?.roles[id],
   resolveGuild: (id) => guilds.getState().guilds[id],
 
   resolveChannel: (id) => {
-    const channel = getChannel(id);
+    const channel = lookUp('channels', id);
 
     return channel && toResolvedChannel(channel);
   },

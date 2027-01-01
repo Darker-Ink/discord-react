@@ -1,5 +1,6 @@
 import type { ActionContext } from '@core/actions/context';
 import { LONGEST_TIMEOUT } from '@core/constants';
+import { followStore } from '@core/lib';
 import type { Member } from '@core/types';
 
 interface Timeout {
@@ -54,7 +55,7 @@ export const watchTimeouts = ({ dispatcher, stores }: ActionContext) => {
   };
 
   /** Only looks at members who changed, there can be thousands. */
-  stores.members.subscribe(({ members }, { members: previous }) => {
+  followStore(stores.members, ({ members }, { members: previous }) => {
     let hasChanged = false;
 
     for (const [guildId, guildMembers] of Object.entries(members)) {

@@ -3,6 +3,7 @@ import { Capabilities, CloseCode, MINUTE, Opcode, SECOND } from '@core/constants
 import type { Endpoints } from '@core/endpoints';
 import type { AppDispatcher } from '@core/events';
 import { createBackoff } from '@core/lib';
+import { createEventQueue } from './createEventQueue';
 import { createConnection, type Connection, type QosPayload } from './createConnection';
 import { normalizeEvent } from './normalize';
 import type { GatewayPayload } from './types';
@@ -53,6 +54,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
   /** Discord took the identify or resume, so other things can be sent. */
   let isEstablished = false;
 
+  const queue = createEventQueue();
   const backoff = createBackoff(RETRY_DELAYS);
   let refusedTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -113,7 +115,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     }
 
     if (name) {
-      normalizeEvent(dispatcher, name, data);
+      queue.add(name, () => normalizeEvent(dispatcher, name, data));
     }
 
     if (name === 'READY' || name === 'RESUMED') {
@@ -238,6 +240,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     connect: (nextToken: string) => {
       token = nextToken;
       backoff.reset();
+      queue.clear();
       forgetSession();
       setState('connecting');
       open();
@@ -246,6 +249,7 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     disconnect: () => {
       token = null;
       drop();
+      queue.clear();
       forgetSession();
       setState('disconnected');
     },

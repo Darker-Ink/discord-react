@@ -1,4 +1,4 @@
-import { isEqual } from '@core/lib';
+import { copyToChange, isEqual } from '@core/lib';
 import type { PartialUser, SavedMessage, User } from '@core/types';
 import { createEventStore } from './createEventStore';
 import { getListMembers } from './listMembers';
@@ -18,6 +18,7 @@ const isUser = (user: PartialUser): user is User => user.username !== undefined;
  */
 const mergeUsers = (state: UsersState, incoming: Iterable<PartialUser | undefined>): UsersState => {
   let merged = state.users;
+  let hasChanged = false;
 
   for (const user of incoming) {
     if (!user) {
@@ -36,14 +37,12 @@ const mergeUsers = (state: UsersState, incoming: Iterable<PartialUser | undefine
       continue;
     }
 
-    if (merged === state.users) {
-      merged = { ...merged };
-    }
-
+    merged = hasChanged ? merged : copyToChange(merged);
     merged[user.id] = next;
+    hasChanged = true;
   }
 
-  return merged === state.users ? state : { users: merged };
+  return hasChanged ? { users: merged } : state;
 };
 
 /** Everyone the client has seen. */
