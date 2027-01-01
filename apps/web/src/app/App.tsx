@@ -9,6 +9,7 @@ import {
   VerifyEmailScreen,
 } from '@/features/auth';
 import { RequiredActionHost } from '@/features/account';
+import { FloatingCall, SoundGate } from '@/features/call';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { LayerHost } from '@/features/settings';
@@ -56,6 +57,8 @@ const LoggedInScreens = () => {
       )}
 
       {isReady && <RequiredActionHost />}
+      {isReady && <FloatingCall />}
+      {isReady && <SoundGate />}
       {isReady && <IncomingCalls />}
       <LoadingScreen />
     </>

@@ -1,0 +1,90 @@
+.view {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--primary-800);
+  box-shadow: var(--shadow-high);
+}
+
+.controls {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  background: linear-gradient(var(--black) 0, transparent 30%, transparent 60%, var(--black) 100%);
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.idle .controls {
+  opacity: 0;
+}
+
+.top,
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  pointer-events: all;
+  transition: transform 0.2s ease-in-out;
+}
+
+.bottom {
+  align-items: center;
+  color: var(--white);
+}
+
+.idle .top {
+  transform: translateY(-8px);
+}
+
+.idle .bottom {
+  transform: translateY(8px);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid transparent;
+  color: var(--white);
+}
+
+.title:hover {
+  border-color: var(--white);
+}
+
+.back {
+  flex-shrink: 0;
+  margin-inline-end: 2px;
+  color: var(--primary-300);
+}
+
+.title:hover .back {
+  color: var(--white);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.person {
+  flex: 0 1 50%;
+  min-width: 0;
+  padding-inline-start: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top,
+  .bottom {
+    transition: none;
+  }
+}

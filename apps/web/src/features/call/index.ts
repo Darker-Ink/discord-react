@@ -5,6 +5,8 @@ export { CallControls } from './components/CallControls';
 export { CallGrid } from './components/CallGrid';
 export { CallScreen } from './components/CallScreen';
 export { CallView } from './components/CallView';
+export { FloatingCall } from './components/FloatingCall';
+export { SoundGate } from './components/SoundGate';
 export { FocusedCall } from './components/FocusedCall';
 export { ParticipantTile, type ParticipantTileProps } from './components/ParticipantTile';
 export { useCall } from './hooks/useCall';

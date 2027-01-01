@@ -5,6 +5,8 @@ export const meta = { translationsPath: './call' };
 export default defineMessages({
   ACTIVITY_INVITE_MODAL_INVITE: 'Invite',
   AV_ERROR_CODE: 'Error: {errorCode}',
+  CALL_PARTICIPANTS_MULTIPLE:
+    '{users, plural,\n    =1 {{user1}}\n    =2 {{user1} and {user2}}\n    other {{commaSeparatedUsers}, and {lastUser}}}',
   CALL_TILE_A11Y_LABEL_STREAM: 'Call tile, stream, {streamerName}',
   CALL_TILE_A11Y_LABEL_USER: 'Call tile, {username}',
   CHANNEL_CALL_CURRENT_SPEAKER: 'Currently Speaking: {username}',
@@ -29,6 +31,7 @@ export default defineMessages({
   MORE_MICROPHONE_OPTIONS: 'More Microphone Options',
   MORE_SETTINGS: 'More Settings',
   NOTICE_USER_DISCONNECTED: 'User may be having trouble connecting to the call.',
+  OPEN_IN_THEATER: 'Open in Theater',
   PAUSE_SELF_STREAM_PREVIEW_WHEN_UNFOCUSED: 'Pause Preview When Discord Isn’t Focused',
   SCREENSHARE_FPS_ABBREVIATED: '{fps}FPS',
   SCREENSHARE_QUALITY_TOOLTIP_NORMAL: 'Streaming quality',
@@ -40,6 +43,7 @@ export default defineMessages({
   SHOW_SELF_VIDEO: 'Show My Own Camera',
   SPECTATORS: 'Spectators - {numViewers}',
   STOP_WATCHING: 'Stop Watching',
+  STREAMER_SETTINGS_TITLE: 'Stream Settings',
   STREAM_ACTIONS_MENU_LABEL: 'Stream Actions',
   STREAM_CAPTURE_PAUSED: 'Stream Paused',
   STREAM_CAPTURE_PAUSED_DETAILS: 'Swap to your application to resume.',
@@ -56,6 +60,7 @@ export default defineMessages({
   STREAM_SHOW_ALL_PARTICIPANTS: 'Show All Participants',
   STREAM_SHOW_NON_VIDEO: 'Show Non-Video Participants',
   STREAM_WATCH_MULTIPLE_TOOLTIP: 'Start watching multiple streams',
+  SWITCH_PIP_TO_USER_STREAM: "Switch to {username}'s Stream",
   UNFOCUS_PARTICIPANT: 'Unfocus This Person',
   VIDEO_CALL_HIDE_MEMBERS: 'Hide Members',
   VIDEO_CALL_SHOW_CHAT: 'Show Chat',

@@ -16,6 +16,8 @@ interface CallButtonProps {
   isActive?: boolean;
 
   onClick: (event: MouseEvent<HTMLElement>) => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
   ref?: Ref<HTMLElement>;
 
   /** Something else than an icon. */
@@ -30,6 +32,8 @@ export const CallButton = ({
   tooltipPosition = 'top',
   isActive = false,
   onClick,
+  onMouseEnter,
+  onMouseLeave,
   ref,
   children,
 }: CallButtonProps) => (
@@ -39,6 +43,8 @@ export const CallButton = ({
       className={clsx(styles.button, isActive && styles.active)}
       aria-label={ariaLabel}
       onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
     >
       {Icon ? <Icon size="md" color="currentColor" /> : children}
     </Clickable>

@@ -2,7 +2,7 @@ import type { CallStream, Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Popout } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
-import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useStreamViewers } from '@/features/call/hooks/useStreamViewers';
 import { getAvatarURL } from '@/shared/lib/avatars';
 import { HeaderPeople } from './HeaderPeople';
 import styles from './StreamViewers.module.css';
@@ -24,9 +24,7 @@ export const StreamViewers = ({ stream, channel }: StreamViewersProps) => {
   const facesRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [isOpen, setOpen] = useState(false);
-  const viewerIds = useClientStore('streams', ({ streams }) => streams[stream.id]?.viewerIds) ?? [];
-  const users = useClientStore('users', (state) => state.users);
-  const viewers = viewerIds.flatMap((id) => users[id] ?? []);
+  const viewers = useStreamViewers(stream.id);
   const hasMore = viewers.length > MAX_AVATARS;
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
