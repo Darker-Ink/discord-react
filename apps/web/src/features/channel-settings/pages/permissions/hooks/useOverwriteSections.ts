@@ -4,6 +4,7 @@ import { getDiscordPermissionSections, usePermissionsI18n, type DiscordChannelTy
 import { useOpenChannel } from '@/features/channel-settings/hooks/useOpenChannel';
 import { openServerSettings } from '@/features/server-settings';
 import { closeLayer } from '@/features/settings';
+import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 
 const CHANNEL_TYPES: Partial<Record<ChannelType, DiscordChannelType>> = {
   [ChannelType.GuildText]: 'GUILD_TEXT',
@@ -19,6 +20,7 @@ const CHANNEL_TYPES: Partial<Record<ChannelType, DiscordChannelType>> = {
 export const useOverwriteSections = ({ id, deny }: APIOverwrite) => {
   const { channel, guild } = useOpenChannel();
   const text = usePermissionsI18n();
+  const { can } = useGuildPermissions(guild.id);
   const isDenied = (permission: bigint) => (BigInt(deny) & permission) !== 0n;
 
   const openAutoMod = () => {
@@ -35,7 +37,7 @@ export const useOverwriteSections = ({ id, deny }: APIOverwrite) => {
       createPostsDisabled: isDenied(Permissions.SendMessages),
       sendMessagesDisabled: isDenied(Permissions.SendMessages),
       readMessageHistoryDisabled: isDenied(Permissions.ReadMessageHistory),
-      onSetUpAutomod: openAutoMod,
+      onSetUpAutomod: can(Permissions.ManageGuild) ? openAutoMod : undefined,
     },
     text,
   );
