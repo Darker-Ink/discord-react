@@ -7,6 +7,7 @@ import { ManaLanguage, useManaLanguage } from '@/features/language';
 import { renderTextFile } from '@/features/text-files';
 import { useClientTheme } from '@/features/themes';
 import { useDensity } from '@/shared/hooks/useDensity';
+import { getEmojiImage } from '@/shared/lib/emojiImages';
 import { LOGIN_PATH, REGISTER_PATH } from '@/shared/lib/routes';
 import { useAccessibilityProps } from './useAccessibilityProps';
 import { PLATFORM } from './window/platform';
@@ -35,7 +36,7 @@ export const Providers = ({ children }: ProvidersProps) => {
     // Outside of AppRoot, which renders the modals.
     <ManaLanguage>
       <MediaContextProvider renderTextFile={renderTextFile}>
-        <EmojiProvider>
+        <EmojiProvider getImage={getEmojiImage}>
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
             <AppRoot
               key={intlRevision}

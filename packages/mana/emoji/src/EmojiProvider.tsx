@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { MessageResolversContext, useMessageResolvers, type MessageResolvers } from '@discord-mana/messages';
+import {
+  getDefaultEmojiURL,
+  MessageResolversContext,
+  useMessageResolvers,
+  type EmojiURLOptions,
+  type MessageResolvers,
+} from '@discord-mana/messages';
 
 /** The emoji artwork sets of emoji-sprites. */
 export const EMOJI_SETS = ['twemoji', 'noto', 'fluent'] as const;
@@ -55,17 +61,42 @@ export const useEmojiResolvers = (set: EmojiSet = 'twemoji') => {
 export interface EmojiProviderProps {
   /** The artwork unicode emoji are drawn with. */
   set?: EmojiSet;
+
+  /**
+   * An image file for a unicode emoji. Like in the client, everything but the picker's grid uses these, because the
+   * tiles of a sprite sheet get blurry at other sizes.
+   */
+  getImage?: (surrogates: string) => string | null;
+
   children?: ReactNode;
 }
+
+const addImages = (resolvers: EmojiResolvers, getImage: (surrogates: string) => string | null) => ({
+  ...resolvers,
+
+  getEmojiURL: (emoji: EmojiURLOptions) => {
+    if (emoji.id != null) return getDefaultEmojiURL(emoji);
+
+    const isKnown = emoji.name != null && resolvers.getEmojiSprite({ name: emoji.name }) != null;
+
+    return isKnown ? getImage(emoji.name!) : null;
+  },
+});
 
 /**
  * Draws every unicode emoji inside it (messages, markdown, reactions, the chat input, profiles, the emoji picker)
  * with a set's artwork instead of the system's emoji font. Emoji show as text until the set has loaded.
  */
-export const EmojiProvider = ({ set = 'twemoji', children }: EmojiProviderProps) => {
+export const EmojiProvider = ({ set = 'twemoji', getImage, children }: EmojiProviderProps) => {
   const parent = useMessageResolvers();
   const resolvers = useEmojiResolvers(set);
-  const value = useMemo(() => (resolvers != null ? { ...parent, ...resolvers } : parent), [parent, resolvers]);
+
+  const value = useMemo(() => {
+    if (resolvers == null) return parent;
+
+    return { ...parent, ...(getImage ? addImages(resolvers, getImage) : resolvers) };
+  }, [parent, resolvers, getImage]);
+
   return <MessageResolversContext.Provider value={value}>{children}</MessageResolversContext.Provider>;
 };
 
