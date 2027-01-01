@@ -1,5 +1,5 @@
 import { MenuControlItem, MenuSliderControl } from 'discord-mana';
-import { fromSliderValue, toSliderValue } from './volumeScale';
+import { fromSliderValue, toSliderValue } from '@/shared/lib/volumeScale';
 
 interface VolumeItemOptions {
   id: string;
