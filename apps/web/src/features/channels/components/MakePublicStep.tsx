@@ -33,7 +33,6 @@ interface ChannelRowProps {
 const ChannelRow = ({ channel, isSelected, onToggle }: ChannelRowProps) => (
   <Clickable
     className={styles.channel}
-    role="checkbox"
     aria-checked={isSelected}
     aria-label={channel.name ?? undefined}
     onClick={onToggle}
@@ -61,8 +60,11 @@ export const MakePublicStep = ({ channels, channelId, ...props }: MakePublicStep
     );
   };
 
+  /** Nobody waits for it, and Discord doesn't say when it fails. */
   const save = () => {
-    return Promise.all(channels.filter(({ id }) => selectedIds.includes(id)).map(makeChannelPublic));
+    channels
+      .filter(({ id }) => selectedIds.includes(id))
+      .forEach((channel) => void makeChannelPublic(channel).catch(() => undefined));
   };
 
   return (
@@ -72,6 +74,7 @@ export const MakePublicStep = ({ channels, channelId, ...props }: MakePublicStep
       subtitle={intl.string(t.GUILD_SETTINGS_DEPRIVATE_SUBTITLE)}
       submitText={intl.string(t.GUILD_SETTINGS_UPDATE_PERMISSIONS)}
       canSubmit={selectedIds.length > 0}
+      focusesSubmit
       onSubmit={save}
       input={
         <div className={styles.header}>

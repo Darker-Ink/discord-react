@@ -74,6 +74,8 @@ const threads = [
   },
 ];
 
+const followDestinations = [{ guild, channels: [general, artwork, announcements] }];
+
 const newMemberTask = {
   guildId: guild.id,
   everyonePermissions: everyoneRole.permissions,
@@ -161,16 +163,22 @@ export const samples: ModalSamples = {
     },
 
     'Voice channel status': () => channelModals.voiceStatus.open({ channel: voice, status: 'Making soup' }),
-    'All active threads': () => channelModals.activeThreads.open({ threads, onOpenThread: save }),
-    'No active threads': () => channelModals.activeThreads.open({ threads: [], onOpenThread: save }),
 
     'Follow channel': () => {
       return channelModals.followChannel.open({
         channel: announcements,
         guild,
-        destinations: [{ guild: { ...guild, id: '201', name: 'Soup Lovers' }, channels: [category, general, artwork] }],
-        lastDestination: { guildId: '201', channelId: general.id },
+        destinations: followDestinations,
         onFollowed: () => void channelModals.followed.open(),
+      });
+    },
+
+    'Follow channel again': () => {
+      return channelModals.followChannel.open({
+        channel: announcements,
+        guild,
+        destinations: followDestinations,
+        lastDestination: { guildId: guild.id, channelId: artwork.id },
       });
     },
 
@@ -227,7 +235,7 @@ export const samples: ModalSamples = {
 
     'Favorites thread settings': () => {
       return channelModals.favoriteThreads.open({
-        settings: { autoAdd: 'per-guild', removeAfterDays: 7, removeFrom: 'auto-added' },
+        settings: { autoAdd: 'never', removeAfterDays: null, removeFrom: 'auto-added' },
         onSave: save,
       });
     },

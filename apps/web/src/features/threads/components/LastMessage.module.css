@@ -1,5 +1,14 @@
 .content {
+  flex-shrink: 1;
+  display: -webkit-inline-box;
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--text-default);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.icon {
+  flex: none;
+  margin-inline-start: 4px;
 }

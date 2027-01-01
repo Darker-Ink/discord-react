@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, Popout, SpeakingStates, Text, Tooltip, UserGuildTag } from 'discord-mana';
 import { useRef } from 'react';
-import { useSmallAvatar } from '@/features/channel-list/hooks/useSmallAvatar';
+import { useSmallAvatar } from '@/shared/hooks/useSmallAvatar';
 import { useVoiceUser } from '@/features/channel-list/hooks/useVoiceUser';
 import { endDrag, startDrag } from '@/features/channel-list/lib/draggedUser';
 import { getVoiceIcons, getVoiceUserLabel } from '@/features/channel-list/lib/voiceUserIcons';

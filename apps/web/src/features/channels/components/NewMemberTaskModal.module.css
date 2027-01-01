@@ -5,7 +5,9 @@
 }
 
 .separator {
-  margin: var(--space-24) 0;
+  height: 1px;
+  margin-block: var(--space-24);
+  background: var(--border-subtle);
 }
 
 .required {

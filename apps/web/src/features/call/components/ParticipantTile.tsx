@@ -12,7 +12,7 @@ import {
 import { useState, type ReactNode } from 'react';
 import { useVoiceStatus } from '@/features/soundboard';
 import { useSpeaking } from '@/shared/hooks/useSpeaking';
-import { useIsUnwanted } from '@/features/call/hooks/useIsUnwanted';
+import { useIsUnwanted } from '@/shared/hooks/useIsUnwanted';
 import type { ClickTile, OpenTileMenu, TileParticipant } from '@/features/call/lib/types';
 import { client } from '@/shared/lib/client';
 import { parseStreamKey } from '@discord/core';

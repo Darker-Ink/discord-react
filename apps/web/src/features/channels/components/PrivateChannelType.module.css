@@ -1,0 +1,11 @@
+.option {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 8px;
+  color: var(--interactive-text-default);
+}

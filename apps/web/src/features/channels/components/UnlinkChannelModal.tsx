@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
-import { GameControllerIcon, Modal, Text, type ModalRenderProps } from 'discord-mana';
+import { Modal, Text, UnknownGameIcon, type ModalRenderProps } from 'discord-mana';
 import { getChannelLabel, type ChannelSummary } from '@/shared/lib/channels';
 import styles from './UnlinkChannelModal.module.css';
 
@@ -75,9 +75,7 @@ export const UnlinkChannelModal = ({
         {application.iconUrl ? (
           <img className={styles.icon} src={application.iconUrl} alt="" />
         ) : (
-          <div className={styles.icon}>
-            <GameControllerIcon size="lg" color="currentColor" />
-          </div>
+          <UnknownGameIcon className={styles.icon} size="custom" color="currentColor" />
         )}
 
         <div className={styles.details}>

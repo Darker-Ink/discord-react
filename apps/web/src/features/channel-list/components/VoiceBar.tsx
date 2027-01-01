@@ -1,8 +1,8 @@
 import type { VoiceState } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text, VoiceNormalIcon } from 'discord-mana';
+import { AvatarPile } from '@/shared/components/AvatarPile';
 import { ListBar } from '@/shared/components/ListBar';
-import { VoiceAvatars } from './VoiceAvatars';
 import styles from './VoiceBar.module.css';
 
 const MAX_AVATARS = 4;
@@ -26,6 +26,6 @@ export const VoiceBar = ({ isShown, states, onClick }: VoiceBarProps) => (
       {intl.formatToPlainString(t.VOICE_CHANNEL_BAR_ACTIVE, { count: states.length })}
     </Text>
 
-    <VoiceAvatars states={states.slice(0, MAX_AVATARS)} size={AVATAR_SIZE} />
+    <AvatarPile userIds={states.slice(0, MAX_AVATARS).map(({ user_id: id }) => id)} size={AVATAR_SIZE} />
   </ListBar>
 );

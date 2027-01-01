@@ -1,10 +1,10 @@
 import { HeadphonesIcon, Text } from 'discord-mana';
-import { SMALL_AVATAR_SIZE } from '@/features/channel-list/hooks/useSmallAvatar';
+import { AvatarPile } from '@/shared/components/AvatarPile';
+import { SMALL_AVATAR_SIZE } from '@/shared/hooks/useSmallAvatar';
 import { useUserDrop } from '@/features/channel-list/hooks/useUserDrop';
 import type { VoiceUsersItem } from '@/features/channel-list/lib/listItems';
 import styles from './CompactVoiceUsers.module.css';
 import { DropHighlight } from './DropHighlight';
-import { VoiceAvatars } from './VoiceAvatars';
 
 const MAX_AVATARS = 6;
 
@@ -24,7 +24,12 @@ export const CompactVoiceUsers = ({ channel, states, audienceCount, height }: Co
   return (
     <li className={styles.row} style={{ height }} {...dropProps}>
       {isOver && <DropHighlight part="people" />}
-      <VoiceAvatars states={shown} size={SMALL_AVATAR_SIZE} hasMore={hasAudience || hiddenCount > 0} />
+
+      <AvatarPile
+        userIds={shown.map(({ user_id: id }) => id)}
+        size={SMALL_AVATAR_SIZE}
+        hasMore={hasAudience || hiddenCount > 0}
+      />
 
       {hasAudience && (
         <div className={styles.more}>

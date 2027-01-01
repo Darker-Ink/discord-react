@@ -1,0 +1,22 @@
+.members {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-inline-start: 16px;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 8px;
+  border-radius: 12px;
+  background: var(--background-base-lowest);
+  color: var(--text-default);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}

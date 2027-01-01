@@ -1,4 +1,8 @@
-.guidelines {
+/* Smaller than messages, which it gets its other looks from. */
+.guidelines.guidelines {
   padding-bottom: var(--space-16);
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: var(--font-weight-normal);
   white-space: pre-wrap;
 }

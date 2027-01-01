@@ -1,6 +1,5 @@
 .card {
   display: flex;
-  flex-direction: column;
   box-sizing: border-box;
   height: 72px;
   margin-block-end: 8px;
@@ -14,4 +13,28 @@
 .card:hover {
   border-color: var(--border-normal);
   background: var(--background-surface-highest);
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel {
+  flex: none;
+  margin-inline-start: 8px;
 }

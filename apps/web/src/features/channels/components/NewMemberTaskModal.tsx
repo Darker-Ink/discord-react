@@ -2,7 +2,6 @@ import { MaxLength, MinLength, NewMemberActionType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState, type ReactNode } from 'react';
 import {
-  Divider,
   Heading,
   HiddenVisually,
   RadioGroup,
@@ -98,12 +97,12 @@ export const NewMemberTaskModal = ({
       (option.id === task?.channel_id || !usedChannelIds.includes(option.id)),
   );
 
-  const isTooShort = title.length > 0 && title.trim().length < MinLength.NewMemberTask;
+  const isTooShort = title.length > 0 && title.length < MinLength.NewMemberTask;
   const isActionAllowed = action !== undefined && isAllowed(action);
 
   const save = () => {
     if (channelId && action !== undefined) {
-      return onSave({ channel_id: channelId, action_type: action, title: title.trim(), description: '', ...picture });
+      return onSave({ channel_id: channelId, action_type: action, title, description: '', ...picture });
     }
   };
 
@@ -113,6 +112,7 @@ export const NewMemberTaskModal = ({
       title={intl.string(t.GUILD_SETTINGS_ONBOARDING_EDIT_TASK)}
       submitText={intl.string(t.SAVE)}
       canSubmit={title !== '' && !isTooShort && channelId !== null && isActionAllowed}
+      focusesSubmit
       onSubmit={save}
       actionBarInput={
         task &&
@@ -130,7 +130,6 @@ export const NewMemberTaskModal = ({
     >
       <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE)}>
         <TextInput
-          aria-label={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE)}
           placeholder={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TITLE_PLACEHOLDER)}
           maxLength={MaxLength.NewMemberTask}
           value={title}
@@ -145,7 +144,7 @@ export const NewMemberTaskModal = ({
         />
       </Section>
 
-      <Divider className={styles.separator} />
+      <div className={styles.separator} />
 
       <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_CHANNEL)}>
         <ChannelPicker channels={availableChannels} value={channelId} onChange={setChannelId} />
@@ -155,9 +154,9 @@ export const NewMemberTaskModal = ({
         </Text>
       </Section>
 
-      <Divider className={styles.separator} />
+      <div className={styles.separator} />
       <TaskIconField value={picture} onChange={setPicture} guildId={guildId} emojiGuilds={emojiGuilds} />
-      <Divider className={styles.separator} />
+      <div className={styles.separator} />
 
       <Section title={intl.string(t.GUILD_SETTINGS_ONBOARDING_ACTION_TYPE)}>
         <RadioGroup

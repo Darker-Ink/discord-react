@@ -1,15 +1,12 @@
 import { compareSnowflakes, isActiveThread } from '@discord/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useChannel } from '@/shared/hooks/useEntities';
 
-/** The threads of a channel that aren't archived, the latest first. */
-export const useActiveThreads = (channelId: string) => {
-  const guildId = useChannel(channelId)?.guild_id ?? '';
-
+/** The threads of a server that aren't archived, the latest first. With a channel, only the ones in it. */
+export const useActiveThreads = ({ guildId, channelId }: { guildId: string; channelId?: string }) => {
   const threads = useClientStore('channels', ({ byGuild }) => {
     return Object.values(byGuild[guildId] ?? {}).filter((channel) => {
-      return channel.parent_id === channelId && isActiveThread(channel);
+      return isActiveThread(channel) && (!channelId || channel.parent_id === channelId);
     });
   });
 

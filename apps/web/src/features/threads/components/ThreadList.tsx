@@ -4,6 +4,7 @@ import { ListThin, Spinner, type ListScrollerHandle } from 'discord-mana';
 import { useRef } from 'react';
 import { useActiveThreads } from '@/features/threads/hooks/useActiveThreads';
 import { useThreadSearch } from '@/features/threads/hooks/useThreadSearch';
+import { useChannel } from '@/shared/hooks/useEntities';
 import { NoThreads } from './NoThreads';
 import styles from './ThreadList.module.css';
 import { ThreadCard } from './ThreadCard';
@@ -28,7 +29,8 @@ export interface ThreadListProps {
 /** The active threads of a channel, then the older ones. */
 export const ThreadList = ({ channelId, onOpen, onCreate }: ThreadListProps) => {
   const listRef = useRef<ListScrollerHandle>(null);
-  const { joined, others } = useActiveThreads(channelId);
+  const guildId = useChannel(channelId)?.guild_id ?? '';
+  const { joined, others } = useActiveThreads({ guildId, channelId });
   const { threadIds, status, loadMore } = useThreadSearch(channelId, { isArchived: true });
 
   const sections = [

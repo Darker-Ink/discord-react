@@ -31,9 +31,10 @@ const fullGroup: GroupSummary = {
   recipients: Array.from({ length: 9 }, (_, index) => ({ ...cap, id: `138000000000000000${index}` })),
 };
 
+/** In the order that Discord puts them in, which goes by the ids. */
 const inactiveGroups: GroupSummary[] = [
-  { id: '900000000000000000', recipients: [nelly, cap] },
-  { id: '910000000000000000', name: 'Trip to the sea', recipients: [nelly, phibi, cap, graggle, locke] },
+  { id: '900000000000000000', recipients: [cap, nelly] },
+  { id: '910000000000000000', name: 'Trip to the sea', recipients: [phibi, nelly, cap, graggle, locke] },
   { id: '920000000000000000', recipients: [locke, graggle] },
 ];
 

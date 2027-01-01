@@ -1,31 +1,6 @@
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  height: 48px;
-  margin-inline: calc(var(--space-8) * -1);
-  padding-inline: var(--space-8);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.row:not(.disabled):hover {
-  background-color: var(--interactive-background-hover);
-}
-
-.disabled {
-  cursor: not-allowed;
-}
-
-.icon {
-  display: flex;
-}
-
-.disabled .icon {
-  opacity: 0.5;
-}
-
 .names {
-  flex: 1;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-block: 4px;
+  overflow: hidden;
 }

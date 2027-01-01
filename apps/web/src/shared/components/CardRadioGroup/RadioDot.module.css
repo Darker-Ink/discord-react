@@ -1,0 +1,19 @@
+.radio {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.ring {
+  fill: transparent;
+  stroke: var(--checkbox-border-default);
+}
+
+.checked .ring {
+  fill: var(--background-brand);
+}
+
+.dot {
+  fill: var(--white);
+}

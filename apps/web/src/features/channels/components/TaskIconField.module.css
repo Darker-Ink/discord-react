@@ -3,6 +3,10 @@
   justify-content: space-between;
 }
 
+.picture {
+  margin-inline-end: 8px;
+}
+
 .icon {
   position: relative;
   padding: var(--space-8);

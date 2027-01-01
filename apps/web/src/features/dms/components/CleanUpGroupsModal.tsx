@@ -149,7 +149,6 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
           rowHeight: ROW_HEIGHT,
           paddingBottom: PADDING_BOTTOM,
           style: { height: LIST_HEIGHT },
-          innerRole: 'group',
 
           renderRow: ({ row }) => {
             const group = sorted[row];
@@ -161,6 +160,7 @@ export const CleanUpGroupsModal = ({ groups, ...modalProps }: CleanUpGroupsModal
                 group={group}
                 isSelected={isSelected}
                 isDisabled={isFull && !isSelected}
+                position={{ index: row, count: sorted.length }}
                 onToggle={() => toggle(group)}
               />
             );

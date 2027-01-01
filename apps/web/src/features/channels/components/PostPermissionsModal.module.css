@@ -1,0 +1,8 @@
+.roles {
+  border: 1px solid var(--background-base-lowest);
+  background: var(--background-base-lower);
+}
+
+.row {
+  margin-block: var(--space-16);
+}

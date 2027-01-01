@@ -1,9 +1,11 @@
 import { intl, t } from '@discord/i18n';
+import clsx from 'clsx';
 import { useId, useRef, useState, type ChangeEvent } from 'react';
 import {
   Emoji,
   EmojiIntention,
   Heading,
+  HiddenVisually,
   IconButton,
   ImagePlusIcon,
   Menu,
@@ -101,17 +103,31 @@ export const TaskIconField = ({ value, onChange, guildId, emojiGuilds }: TaskIco
         renderPopout={({ closePopout }) => renderMenu(() => closePopout())}
       >
         {(trigger) => (
-          <div className={hasIcon ? styles.icon : undefined} onClick={hasIcon ? trigger.onClick : undefined}>
-            {icon && <img className={styles.image} src={icon} alt="" />}
+          <div className={clsx(styles.picture, hasIcon && styles.icon)} onClick={hasIcon ? trigger.onClick : undefined}>
+            {icon && (
+              <>
+                <HiddenVisually>
+                  {intl.formatToPlainString(t.NEW_MEMBER_TASK_IMAGE_SELECTED, { name: icon })}
+                </HiddenVisually>
+
+                <img className={styles.image} src={icon} alt="" />
+              </>
+            )}
 
             {emoji && (
-              <Emoji
-                className={styles.emoji}
-                emojiId={emoji.id}
-                emojiName={emoji.name}
-                animated={emoji.animated}
-                size="jumbo"
-              />
+              <>
+                <HiddenVisually>
+                  {intl.formatToPlainString(t.NEW_MEMBER_TASK_EMOJI_SELECTED, { name: emoji.name })}
+                </HiddenVisually>
+
+                <Emoji
+                  className={styles.emoji}
+                  emojiId={emoji.id}
+                  emojiName={emoji.name}
+                  animated={emoji.animated}
+                  size="jumbo"
+                />
+              </>
             )}
 
             <div className={hasIcon ? styles.editButton : undefined}>

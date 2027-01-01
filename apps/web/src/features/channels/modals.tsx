@@ -2,7 +2,6 @@ import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { deleteConfirms } from './lib/deleteConfirms';
-import { getFollowedTitle } from './lib/getFollowedTitle';
 import { listConfirms } from './lib/listConfirms';
 import { permissionConfirms } from './lib/permissionConfirms';
 
@@ -30,19 +29,11 @@ export const channelModals = {
 
   voiceStatus: defineModal(() => import('./components/VoiceStatusModal').then((module) => module.VoiceStatusModal)),
 
-  activeThreads: defineModal(() =>
-    import('./components/ActiveThreadsModal').then((module) => module.ActiveThreadsModal),
-  ),
-
   followChannel: defineModal(() =>
     import('./components/FollowChannelModal').then((module) => module.FollowChannelModal),
   ),
 
-  followed: defineAlert(() => ({
-    title: getFollowedTitle(),
-    subtitle: intl.string(t.FOLLOW_SUCCESS_MODAL_BODY),
-    buttonText: intl.string(t.TUTORIAL_CLOSE),
-  })),
+  followed: defineModal(() => import('./components/FollowedModal').then((module) => module.FollowedModal)),
 
   forumTag: defineModal(() => import('./components/ForumTagModal').then((module) => module.ForumTagModal)),
 

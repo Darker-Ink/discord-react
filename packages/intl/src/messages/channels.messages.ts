@@ -117,13 +117,17 @@ export default defineMessages({
   FORUM_CHANNEL_ONBOARDING_PERMISSION_MODEL_ERROR: 'Failed to save permission change.',
   FORUM_CHANNEL_TYPE: 'Forum',
   FORUM_MODERATED_TAG_CHECKBOX: 'Only allow moderators to apply tag',
+  FORUM_POST_NON_MODERATED_TAG_REQUIRED: 'There are no tags available that can be set by non-moderators',
+  FORUM_POST_TAG_UPDATE_EMOJI_FAILED: 'Please select a different emoji and try again',
   FORUM_TAG_CREATE: 'Create Tag',
   FORUM_TAG_CREATE_DESCRIPTION:
     'Create a tag to help people organize their posts into subcategories. Maximum 20 characters.',
   FORUM_TAG_CREATE_PLACEHOLDER: 'Relationships, Advice, Art, Gear, Health, Recipes',
   FORUM_TAG_EDIT: 'Edit Tag',
+  FORUM_TAG_EDIT_ERROR: 'Failed to save tag edit',
   FORUM_TAG_EDIT_RESET_LABEL: "reset tag's emoji and name",
   FORUM_TAG_REMOVE: 'Remove Tag',
+  FORUM_TAG_REMOVE_ERROR: 'Failed to remove tag',
   FORUM_UPSELL_DEMO_1_ALT_TEXT:
     'Mock-up of a Guitar Advice channel, with forum tags like Technique, Instrument Care, and Newbie.',
   FORUM_UPSELL_DEMO_1_MESSAGE_CONTENT_1:
@@ -240,6 +244,8 @@ export default defineMessages({
     'The selected channel does not have send message permissions for @everyone.',
   NEW_MEMBER_ACTION_VALIDATION_ERROR_TYPE_VIEW_INVALID_FOR_CHANNEL:
     'The selected channel does not have view channel permissions for @everyone.',
+  NEW_MEMBER_TASK_EMOJI_SELECTED: 'Emoji Selected: {name}',
+  NEW_MEMBER_TASK_IMAGE_SELECTED: 'Image Selected: {name}',
   NICKNAME: 'Nickname',
   PRIVATE_CATEGORY: 'Private Category',
   PRIVATE_CATEGORY_CREATION_PERMISSION_MISSING_HINT:

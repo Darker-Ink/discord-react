@@ -1,3 +1,7 @@
 .emojiButton {
   margin-inline-start: var(--space-4);
 }
+
+.chosenEmoji {
+  margin-inline-start: 6px;
+}

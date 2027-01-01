@@ -1,6 +1,6 @@
 import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { APIGuildForumTag } from 'discord-api-types/v10';
 import {
   Button,
@@ -12,9 +12,9 @@ import {
   type EmojiPickerGuild,
   type ModalRenderProps,
 } from 'discord-mana';
-import { FormModal, useSubmit } from '@/features/modals';
+import { createTag, deleteTag, updateTag } from '@/features/channels/lib/tagActions';
+import { FormModal } from '@/features/modals';
 import { EmojiButton } from '@/shared/components/EmojiButton';
-import { client } from '@/shared/lib/client';
 import styles from './ForumTagModal.module.css';
 
 interface ForumTagModalProps extends ModalRenderProps {
@@ -39,12 +39,9 @@ const getTagEmoji = (tag?: APIGuildForumTag): TagEmoji | null => {
 
 /** Makes or changes a tag that sorts the posts of a forum. */
 export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagModalProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(tag?.name ?? '');
   const [emoji, setEmoji] = useState(() => getTagEmoji(tag));
   const [isModerated, setModerated] = useState(tag?.moderated ?? false);
-
-  const removal = useSubmit(() => tag && client.channels.deleteTag(channel.id, tag.id), props.onClose);
 
   const hasChanged =
     name !== tag?.name ||
@@ -53,20 +50,18 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
     isModerated !== tag.moderated;
 
   const save = () => {
-    const draft = {
-      name: name.trim(),
-      emoji_id: emoji?.id ?? null,
-      emoji_name: emoji?.id ? null : (emoji?.name ?? null),
-      moderated: isModerated,
-    };
+    const draft = { name, emoji_id: emoji?.id ?? null, emoji_name: emoji?.name ?? null, moderated: isModerated };
 
-    return tag ? client.channels.updateTag(channel.id, tag.id, draft) : client.channels.createTag(channel.id, draft);
+    if (tag) {
+      updateTag(channel.id, tag.id, draft);
+    } else {
+      createTag(channel.id, draft);
+    }
   };
 
   const clear = () => {
     setName('');
     setEmoji(null);
-    inputRef.current?.focus();
   };
 
   return (
@@ -75,7 +70,8 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
       title={tag ? intl.string(t.FORUM_TAG_EDIT) : intl.string(t.FORUM_TAG_CREATE)}
       subtitle={intl.string(t.FORUM_TAG_CREATE_DESCRIPTION)}
       submitText={intl.string(t.SAVE)}
-      canSubmit={name.trim() !== '' && hasChanged}
+      canSubmit={name !== '' && hasChanged}
+      focusesSubmit
       onSubmit={save}
       actionBarInput={
         tag && (
@@ -83,8 +79,10 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
             variant="critical-secondary"
             text={intl.string(t.FORUM_TAG_REMOVE)}
             type="button"
-            loading={removal.isPending}
-            onClick={() => void removal.submit()}
+            onClick={() => {
+              deleteTag(channel.id, tag.id);
+              void props.onClose();
+            }}
           />
         )
       }
@@ -92,16 +90,14 @@ export const ForumTagModal = ({ channel, tag, emojiGuilds, ...props }: ForumTagM
       <Stack gap={16}>
         <TextInput
           autoFocus
-          inputRef={inputRef}
           maxLength={MaxLength.ForumTag}
           placeholder={intl.string(t.FORUM_TAG_CREATE_PLACEHOLDER)}
           value={name}
           onChange={setName}
-          error={removal.error}
           leading={{
             button: (
               <EmojiButton
-                className={styles.emojiButton}
+                className={emoji ? styles.chosenEmoji : styles.emojiButton}
                 emoji={emoji ? { ...emoji, name: emoji.name ?? '' } : undefined}
                 position="left"
                 align="bottom"

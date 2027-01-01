@@ -66,18 +66,19 @@ export const ConfirmModal = ({
           text: confirmText,
           variant: variant === 'critical' ? 'critical-primary' : variant,
           onClick: async () => {
+            if (pending) return;
             setError(undefined);
             setPending(true);
             try {
               await onConfirm?.(reportError);
               props.onClose();
-            } catch (caught) {
+            } catch {
               setPending(false);
               setError((current) => current ?? genericError);
-              throw caught;
             }
           },
-          disabled: pending,
+          // Keeps the focus on the button, which `disabled` would take away.
+          'aria-disabled': pending,
           loading: pending,
         },
       ]}

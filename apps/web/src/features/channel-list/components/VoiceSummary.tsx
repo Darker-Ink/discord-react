@@ -1,7 +1,7 @@
 import { Text, VoiceNormalIcon } from 'discord-mana';
-import { SMALL_AVATAR_SIZE } from '@/features/channel-list/hooks/useSmallAvatar';
+import { AvatarPile } from '@/shared/components/AvatarPile';
+import { SMALL_AVATAR_SIZE } from '@/shared/hooks/useSmallAvatar';
 import type { VoiceSummaryItem } from '@/features/channel-list/lib/listItems';
-import { VoiceAvatars } from './VoiceAvatars';
 import styles from './VoiceSummary.module.css';
 
 /** The last one is a number when there are more. */
@@ -19,7 +19,7 @@ export const VoiceSummary = ({ states, height }: VoiceSummaryProps) => {
   return (
     <li className={styles.row} style={{ height }}>
       <VoiceNormalIcon className={styles.icon} size="refresh_sm" color="currentColor" />
-      <VoiceAvatars states={shown} size={SMALL_AVATAR_SIZE} hasMore={hiddenCount > 0} />
+      <AvatarPile userIds={shown.map(({ user_id: id }) => id)} size={SMALL_AVATAR_SIZE} hasMore={hiddenCount > 0} />
 
       {hiddenCount > 0 && (
         <Text className={styles.more} variant="body-xs/semibold" color="none">

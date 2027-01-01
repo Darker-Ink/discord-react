@@ -1,38 +1,49 @@
-.header {
-  display: flex;
-  align-items: center;
+.modal .header {
   justify-content: center;
-  gap: var(--space-16);
-  box-sizing: border-box;
-  padding: var(--space-24);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background-color: var(--background-base-lowest);
+  border-radius: 4px 4px 0 0;
+  background: var(--background-base-lowest) url('../assets/follow/header-dark.svg') center / cover;
+}
+
+:global(.theme-light) .modal .header {
+  background-image: url('../assets/follow/header-light.svg');
 }
 
 .channel {
+  max-width: 320px;
+  margin-inline-start: var(--space-16);
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--background-base-lower);
+}
+
+.channelName {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
-  min-width: 0;
-  max-width: 320px;
   padding: var(--space-8);
-  border-radius: var(--radius-xs);
-  background-color: var(--interactive-background-selected);
+  background: var(--interactive-background-selected);
 }
 
 .channelIcon {
-  flex-shrink: 0;
-  margin-inline-start: 2px;
+  flex: none;
+  margin-inline: 2px var(--space-8);
   color: var(--text-muted);
 }
 
-.content {
+/* The lists of the fields reach out of it, and the scroller sets its own overflow. */
+.modal .content {
+  overflow: visible !important;
+  z-index: 2;
   padding-top: var(--space-32);
+  font-weight: var(--font-weight-medium);
 }
 
 .intro {
   margin-bottom: var(--space-24);
   text-align: center;
+}
+
+.optionIcon {
+  display: block;
 }
 
 .note {

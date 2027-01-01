@@ -1,8 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { Divider, Modal, RadioGroup, Stack, type ModalRenderProps, type RadioGroupOption } from 'discord-mana';
+import { Divider, Modal, RadioGroup, Stack, Text, type ModalRenderProps, type RadioGroupOption } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
-import { SaveErrorText } from './SaveErrorText';
 
 export interface FavoriteThreadSettings {
   /** Where threads go when you join them. */
@@ -110,7 +109,11 @@ export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettin
           disabled={isPending || draft.removeAfterDays === null}
         />
 
-        {error && <SaveErrorText>{intl.string(t.FAVORITES_GUILD_THREAD_SETTINGS_ERROR)}</SaveErrorText>}
+        {error && (
+          <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
+            {intl.string(t.FAVORITES_GUILD_THREAD_SETTINGS_ERROR)}
+          </Text>
+        )}
       </Stack>
     </Modal>
   );

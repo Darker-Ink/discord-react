@@ -38,7 +38,10 @@ interface PostPermissions {
   isEveryoneAllowed: boolean;
 }
 
-/** One role after the other, because the last one to be saved would win otherwise. */
+/**
+ * One role after the other, because the last one to be saved would win otherwise. Discord goes on with the next one
+ * when one can't be saved, and doesn't tell.
+ */
 export const savePostPermissions = async ({ guildId, channel, roles, roleIds, isEveryoneAllowed }: PostPermissions) => {
   const setPosting = (roleId: string, canPost: boolean) => {
     const { allow = '0', deny = '0' } = findOverwrite(channel, roleId) ?? {};
@@ -51,13 +54,24 @@ export const savePostPermissions = async ({ guildId, channel, roles, roleIds, is
     });
   };
 
-  await setPosting(guildId, isEveryoneAllowed);
+  const posting = roles.filter(({ id }) => roleIds.includes(id));
+  const removed = roles.filter(({ id }) => !roleIds.includes(id) && findOverwrite(channel, id));
 
-  for (const { id } of roles) {
-    if (roleIds.includes(id)) {
-      await setPosting(id, true);
-    } else if (findOverwrite(channel, id)) {
-      await client.channels.deleteOverwrite(channel.id, id);
-    }
+  const changes = [
+    () => setPosting(guildId, isEveryoneAllowed),
+    ...posting.map(
+      ({ id }) =>
+        () =>
+          setPosting(id, true),
+    ),
+    ...removed.map(
+      ({ id }) =>
+        () =>
+          client.channels.deleteOverwrite(channel.id, id),
+    ),
+  ];
+
+  for (const change of changes) {
+    await change().catch(() => undefined);
   }
 };

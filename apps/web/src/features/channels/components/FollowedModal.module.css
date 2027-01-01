@@ -1,0 +1,31 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Stands out above the modal. */
+.image {
+  width: 280px;
+  margin-top: -96px;
+}
+
+.content.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 400px;
+  padding: var(--space-32);
+  overflow: visible !important;
+  text-align: center;
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  margin: var(--space-16) 0 var(--space-32);
+}

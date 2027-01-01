@@ -14,14 +14,11 @@
 }
 
 .icon {
-  display: flex;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
   width: 60px;
   height: 60px;
   border-radius: var(--radius-lg);
-  background-color: var(--background-mod-normal);
+  color: var(--text-strong);
 }
 
 .details {

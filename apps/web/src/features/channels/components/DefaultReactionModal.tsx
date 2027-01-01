@@ -9,11 +9,10 @@ import {
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
-import { FormModalFrame, useSubmit } from '@/features/modals';
+import { FormModal } from '@/features/modals';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import { client } from '@/shared/lib/client';
 import { ReactionPreview } from './ReactionPreview';
-import { SaveErrorText } from './SaveErrorText';
 import styles from './DefaultReactionModal.module.css';
 
 interface DefaultReactionModalProps extends ModalRenderProps {
@@ -33,18 +32,17 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
     setEmoji(id ? { emoji_id: id, emoji_name: null } : { emoji_id: null, emoji_name: name });
   };
 
-  const { submit, isPending, error } = useSubmit(
-    () => client.channels.update(channel.id, { default_reaction_emoji: emoji }),
-    props.onClose,
-  );
+  /** Discord closes the modal either way and says nothing when it fails. */
+  const save = () => client.channels.update(channel.id, { default_reaction_emoji: emoji }).catch(() => undefined);
 
   return (
-    <FormModalFrame
+    <FormModal
       {...props}
-      form={{ submit, isPending, error: undefined }}
       title={intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_TITLE)}
       subtitle={intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_DESCRIPTION)}
       submitText={intl.string(t.SAVE)}
+      focusesSubmit
+      onSubmit={save}
       canSubmit={emoji?.emoji_id !== saved?.emoji_id || emoji?.emoji_name !== saved?.emoji_name}
     >
       <ReactionPreview emoji={emoji} />
@@ -79,8 +77,6 @@ export const DefaultReactionModal = ({ channel, emojiGuilds, ...props }: Default
           />
         )}
       </ButtonGroup>
-
-      {error && <SaveErrorText>{intl.string(t.FORUM_CHANNEL_ONBOARDING_DEFAULT_REACTION_MODAL_ERROR)}</SaveErrorText>}
-    </FormModalFrame>
+    </FormModal>
   );
 };
