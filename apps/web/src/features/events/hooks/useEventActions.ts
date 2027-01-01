@@ -1,12 +1,14 @@
 import { findEventException, isEventActive } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
-import { BellIcon, CheckmarkLargeIcon, LinkIcon, type ButtonProps } from 'discord-mana';
+import { BellIcon, CheckmarkLargeIcon, LinkIcon, ShareIcon, type ButtonProps } from 'discord-mana';
+import { canShareInvite } from '@/features/events/lib/canShareInvite';
 import { canStart } from '@/features/events/lib/eventTime';
 import { getEventUrl } from '@/features/events/lib/eventLinks';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';
 import { joinEvent } from '@/features/events/lib/joinEvent';
+import { openInvite } from '@/features/invites';
 import { useCopyLink } from './useCopyLink';
 import { useEventRsvp } from './useEventRsvp';
 import { useIsInEventChannel } from './useIsInEventChannel';
@@ -26,8 +28,20 @@ const getJoinText = ({ event, canConnect = true }: EventDetails, isJoined: boole
   return intl.string(event.entity_type === Voice ? t.GUILD_EVENT_JOIN : t.STAGE_CHANNEL_JOIN_BUTTON);
 };
 
+interface EventActionsOptions {
+  /** Invites people to the event where that's possible, instead of copying its link. */
+  sharesInvite?: boolean;
+
+  /** After joining or starting it. */
+  onActionTaken?: () => void;
+}
+
 /** The buttons of an event: share, join, interested, start and end. */
-export const useEventActions = (details: EventDetails, occurrenceId: string | null, onActionTaken?: () => void) => {
+export const useEventActions = (
+  details: EventDetails,
+  occurrenceId: string | null,
+  { sharesInvite = false, onActionTaken }: EventActionsOptions,
+) => {
   const { event, canManage, canConnect = true } = details;
   const isExternal = event.entity_type === External;
   const isCanceled = !!findEventException(event, occurrenceId)?.is_canceled;
@@ -36,15 +50,23 @@ export const useEventActions = (details: EventDetails, occurrenceId: string | nu
   const isJoined = useIsInEventChannel(event);
   const now = useNow();
 
-  const actions: ButtonProps[] = [
-    {
-      variant: 'secondary',
-      icon: link.isCopied ? CheckmarkLargeIcon : LinkIcon,
-      text: intl.string(link.isCopied ? t.COPIED : t.COPY_LINK),
-      disabled: link.isCopied,
-      onClick: () => void link.copy(),
-    },
-  ];
+  const shareAction: ButtonProps = {
+    variant: 'secondary',
+    icon: ShareIcon,
+    text: intl.string(t.SHARE),
+    'aria-label': intl.string(t.SHARE_LINK),
+    onClick: () => openInvite(event.guild_id, event.channel_id ?? undefined, { type: 'event', eventId: event.id }),
+  };
+
+  const copyAction: ButtonProps = {
+    variant: 'secondary',
+    icon: link.isCopied ? CheckmarkLargeIcon : LinkIcon,
+    text: intl.string(link.isCopied ? t.COPIED : t.COPY_LINK),
+    disabled: link.isCopied,
+    onClick: () => void link.copy(),
+  };
+
+  const actions = [sharesInvite && canShareInvite(event) ? shareAction : copyAction];
 
   if (!isEventActive(event)) {
     actions.push({

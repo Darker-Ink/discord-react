@@ -27,7 +27,7 @@ export const EventInfoTab = ({
 
   return (
     <div className={styles.info}>
-      <EventStatus event={event} occurrenceId={occurrenceId} />
+      <EventStatus event={event} occurrenceId={occurrenceId} showsEnd />
 
       <Heading className={styles.title} variant="heading-lg/semibold" color="text-strong">
         {event.name}

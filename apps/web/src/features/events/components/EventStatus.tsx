@@ -13,6 +13,8 @@ interface EventStatusProps {
   event: ScheduledEvent;
   occurrenceId: string | null;
 
+  showsEnd?: boolean;
+
   /** Adds how often it repeats. */
   showRepeat?: boolean;
 
@@ -55,8 +57,8 @@ const EventTimeText = ({ time }: { time: EventTime }) => {
 };
 
 /** When it is, or how it's going. */
-export const EventStatus = ({ event, occurrenceId, showRepeat, isNew, className }: EventStatusProps) => {
-  const time = getEventTime(event, occurrenceId, useNow());
+export const EventStatus = ({ event, occurrenceId, showsEnd, showRepeat, isNew, className }: EventStatusProps) => {
+  const time = getEventTime(event, occurrenceId, useNow(), { withEnd: showsEnd });
   const Icon = time.phase === 'over' ? ClockIcon : CalendarIcon;
 
   const repeat =
@@ -65,25 +67,29 @@ export const EventStatus = ({ event, occurrenceId, showRepeat, isNew, className 
       : null;
 
   return (
-    <Tooltip text={isSoon(time) ? time.startText : null} position="right">
-      <div className={clsx(styles.status, { [styles.repeating]: repeat }, className)}>
-        {isNew && (time.phase === 'planned' || isSoon(time)) ? (
-          <Badge type="new" variant="primary" />
-        ) : (
-          <Icon
-            className={clsx(styles.icon, styles[time.phase])}
-            size="custom"
-            width={20}
-            height={20}
-            color="currentColor"
-          />
-        )}
+    <div className={clsx(styles.status, { [styles.repeating]: repeat }, className)}>
+      <Tooltip text={isSoon(time) ? time.startText : null} position="right">
+        <div className={clsx(styles.status, { [styles.repeating]: repeat }, className)}>
+          {isNew && (time.phase === 'planned' || isSoon(time)) ? (
+            <div className={styles.new}>
+              <Badge type="new" variant="primary" />
+            </div>
+          ) : (
+            <Icon
+              className={clsx(styles.icon, styles[time.phase])}
+              size="custom"
+              width={20}
+              height={20}
+              color="currentColor"
+            />
+          )}
 
-        <div>
-          <EventTimeText time={time} />
-          {repeat && <Text variant="body-xs/normal">{repeat}</Text>}
+          <div>
+            <EventTimeText time={time} />
+            {repeat && <Text variant="body-xs/normal">{repeat}</Text>}
+          </div>
         </div>
-      </div>
-    </Tooltip>
+      </Tooltip>
+    </div>
   );
 };

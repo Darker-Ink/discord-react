@@ -1,0 +1,10 @@
+.notify {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  cursor: pointer;
+}
+
+.error {
+  margin-top: var(--space-8);
+}

@@ -3,6 +3,7 @@ import { inviteModals } from '@/features/invites/modals';
 import { canInGuild, describeOwnMember, getChannel, getGuild, getGuildChannels } from '@/shared/lib/guildData';
 import { getOpenChannelId } from '@/shared/lib/routes';
 import { getSuggestions } from './getSuggestions';
+import type { InviteTarget } from './inviteText';
 
 /** The open channel, or the first one that people can be invited to. */
 const getDefaultChannel = (guild: Guild) => {
@@ -18,8 +19,8 @@ const getDefaultChannel = (guild: Guild) => {
   );
 };
 
-/** Invites people to a server, or right to one of its channels. */
-export const openInvite = (guildId: string, channelId?: string) => {
+/** Invites people to a server, or right to one of its channels or to something in it. */
+export const openInvite = (guildId: string, channelId?: string, inviteTarget?: InviteTarget) => {
   const guild = getGuild(guildId);
 
   if (!guild) {
@@ -41,5 +42,6 @@ export const openInvite = (guildId: string, channelId?: string) => {
     channel,
     member: describeOwnMember(guild, channel),
     suggestions: getSuggestions(guildId),
+    target: inviteTarget,
   });
 };

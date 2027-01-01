@@ -51,11 +51,9 @@ const LoadedRow = ({ user: givenUser, guildId }: { user: Person; guildId: string
               aria-label={user.username}
             />
 
-            <div className={styles.name}>
-              <Text tag="span" variant="body-md/medium" color="none">
-                {getDisplayName(user)}
-              </Text>
-            </div>
+            <Text tag="span" className={styles.name} variant="body-md/medium" color="none">
+              {getDisplayName(user)}
+            </Text>
           </Clickable>
         )}
       </UserPopoutContainer>

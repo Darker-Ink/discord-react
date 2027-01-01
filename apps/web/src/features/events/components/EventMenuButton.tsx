@@ -26,7 +26,7 @@ export const EventMenuButton = ({
       />
 
       {/* Clicks in the menu would also reach the card, since React sends them through portals. */}
-      <div onClick={(click) => click.stopPropagation()}>{contextMenu}</div>
+      {contextMenu && <div onClick={(click) => click.stopPropagation()}>{contextMenu}</div>}
     </>
   );
 };

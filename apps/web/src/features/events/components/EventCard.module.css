@@ -1,16 +1,14 @@
 .card {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  background-color: var(--background-mod-subtle);
-}
-
-.clickable {
   background-color: var(--background-surface-higher);
   cursor: pointer;
-  transition: background-color 0.1s;
+  transition:
+    border-color 0.1s,
+    background-color 0.1s;
 }
 
-.clickable:hover {
+.card:hover {
   background-color: var(--background-surface-highest);
 }
 
@@ -22,30 +20,38 @@
   padding: var(--space-16);
 }
 
+.series {
+  padding-bottom: 0;
+}
+
 .image {
-  margin: calc(var(--space-16) * -1) calc(var(--space-16) * -1) var(--space-16);
-  border-radius: calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 .thumbnail {
   height: 120px;
+  margin: calc(var(--space-16) * -1) calc(var(--space-16) * -1) var(--space-16);
 }
 
+/* It also covers the border. */
 .banner {
   height: 164px;
   margin: -17px -17px var(--space-16);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 .status {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-8);
+  flex-wrap: wrap;
+  gap: var(--space-4);
   margin-bottom: var(--space-12);
 }
 
-.time {
-  flex: 1;
+.spacer {
+  margin-inline-start: auto;
+}
+
+.creator {
+  margin-inline-end: var(--space-8);
 }
 
 .interested {
@@ -54,19 +60,21 @@
   align-items: center;
   gap: var(--space-4);
   height: 20px;
+  margin-bottom: auto;
   padding-inline: var(--space-8);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background-color: var(--background-base-lowest);
   color: var(--text-default);
 }
 
 .name {
   overflow: hidden;
+  max-width: 534px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.clickable .name:hover {
+.name:hover {
   text-decoration: underline;
 }
 
@@ -85,13 +93,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-8);
+  overflow: hidden;
 }
 
 .actions {
   flex-shrink: 0;
-}
-
-.series {
-  border-top: 1px solid var(--border-subtle);
 }

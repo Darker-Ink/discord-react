@@ -1,19 +1,30 @@
 import { intl, t } from '@discord/i18n';
-import type { ReactNode } from 'react';
 import clsx from 'clsx';
-import { Avatar, ClickableContainer, GroupIcon, Heading, Text, Tooltip, getDefaultAvatarURL } from 'discord-mana';
+import type { ReactNode } from 'react';
+import {
+  Avatar,
+  ClickableContainer,
+  getDefaultAvatarURL,
+  GroupIcon,
+  Heading,
+  Text,
+  Tooltip,
+  type ClickableContainerProps,
+} from 'discord-mana';
+import { useInterestedCount } from '@/features/events/hooks/useInterestedCount';
 import { useIsInEventChannel } from '@/features/events/hooks/useIsInEventChannel';
 import { describeInterested } from '@/features/events/lib/describeInterested';
 import type { EventDetails } from '@/features/events/lib/types';
-import { getDisplayName } from '@/shared/lib/names';
+import { getDisplayName, type Person } from '@/shared/lib/names';
 import { EventDescription } from './EventDescription';
 import { EventImage } from './EventImage';
 import { EventLocation } from './EventLocation';
+import { EventSpeakers } from './EventSpeakers';
 import { EventStatus } from './EventStatus';
 import { OccurrenceList } from './OccurrenceList';
 import styles from './EventCard.module.css';
 
-interface EventCardProps {
+interface EventCardProps extends Pick<ClickableContainerProps, 'onContextMenu'> {
   details: EventDetails;
 
   /** The event of a series to show the time of. */
@@ -25,13 +36,20 @@ interface EventCardProps {
   /** Buttons next to the channel. */
   actions?: ReactNode;
 
+  onJoin?: () => void;
+
   /** Gets the event of the series that was clicked. Leaving it out makes the card a preview. */
   onOpen?: (occurrenceId: string | null) => void;
 }
 
-const Creator = ({ creator }: { creator: NonNullable<EventDetails['creator']> }) => (
+const Creator = ({ creator }: { creator: Person }) => (
   <Tooltip text={intl.formatToPlainString(t.GUILD_EVENT_CREATED_BY, { username: getDisplayName(creator) })}>
-    <Avatar src={getDefaultAvatarURL(creator, 20)} size="SIZE_20" aria-label={getDisplayName(creator)} />
+    <Avatar
+      className={styles.creator}
+      src={getDefaultAvatarURL(creator, 20)}
+      size="SIZE_20"
+      aria-label={creator.nick ?? creator.username}
+    />
   </Tooltip>
 );
 
@@ -44,22 +62,38 @@ const InterestedCount = ({ count }: { count: number }) => (
   </Tooltip>
 );
 
-export const EventCard = ({ details, occurrenceId, imageStyle = 'thumbnail', actions, onOpen }: EventCardProps) => {
-  const { event, guild, creator, isNew } = details;
+export const EventCard = ({
+  details,
+  occurrenceId,
+  imageStyle = 'thumbnail',
+  actions,
+  onJoin,
+  onOpen,
+  onContextMenu,
+}: EventCardProps) => {
+  const { event, guild, channel, creator, isNew } = details;
+  const interestedCount = useInterestedCount(event, occurrenceId);
   const isJoined = useIsInEventChannel(event);
+  const isSeries = onOpen !== undefined && !!event.recurrence_rule;
 
-  const content = (
-    <>
-      <div className={styles.content}>
-        <EventImage event={event} size={1024} className={clsx(styles.image, styles[imageStyle])} />
+  return (
+    <ClickableContainer
+      aria-label={event.name}
+      className={clsx(styles.card, { [styles.joined]: onOpen && isJoined })}
+      onClick={() => onOpen?.(occurrenceId)}
+      onContextMenu={onContextMenu}
+    >
+      <div className={clsx(styles.content, { [styles.series]: isSeries })}>
+        <EventImage event={event} size={2048} className={clsx(styles.image, styles[imageStyle])} />
 
         <div className={styles.status}>
-          <EventStatus event={event} occurrenceId={occurrenceId} className={styles.time} isNew={isNew} showRepeat />
+          <EventStatus event={event} occurrenceId={occurrenceId} isNew={isNew} showRepeat />
+          <div className={styles.spacer} />
           {creator && <Creator creator={creator} />}
-          <InterestedCount count={event.user_count ?? 0} />
+          <InterestedCount count={interestedCount} />
         </div>
 
-        <Heading className={styles.name} variant="heading-lg/medium" color="text-strong">
+        <Heading className={styles.name} variant="heading-lg/medium" color="text-strong" selectable>
           {event.name}
         </Heading>
 
@@ -67,39 +101,18 @@ export const EventCard = ({ details, occurrenceId, imageStyle = 'thumbnail', act
           <EventDescription className={styles.description} text={event.description} guildId={guild.id} truncate />
         )}
 
+        {onOpen && channel && <EventSpeakers event={event} channelId={channel.id} />}
         <hr className={styles.divider} />
 
         <div className={styles.footer}>
-          <EventLocation {...details} />
-
-          {actions && (
-            // These don't open the event.
-            <div className={styles.actions} onClick={(click) => click.stopPropagation()}>
-              {actions}
-            </div>
-          )}
+          <EventLocation {...details} onJoin={onJoin} />
+          <div className={styles.actions}>{actions}</div>
         </div>
+
+        {isSeries && <hr className={styles.divider} />}
       </div>
 
-      {onOpen && event.recurrence_rule && (
-        <div className={styles.series}>
-          <OccurrenceList details={details} onSelect={onOpen} scrolls />
-        </div>
-      )}
-    </>
-  );
-
-  if (!onOpen) {
-    return <div className={styles.card}>{content}</div>;
-  }
-
-  return (
-    <ClickableContainer
-      aria-label={event.name}
-      className={clsx(styles.card, styles.clickable, { [styles.joined]: isJoined })}
-      onClick={() => onOpen(occurrenceId)}
-    >
-      {content}
+      {isSeries && <OccurrenceList details={details} onSelect={onOpen} scrolls />}
     </ClickableContainer>
   );
 };

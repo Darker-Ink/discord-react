@@ -1,0 +1,30 @@
+.speakers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.speaker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.name {
+  overflow: hidden;
+  max-width: 124px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.microphone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--background-base-lowest);
+  color: var(--text-default);
+}

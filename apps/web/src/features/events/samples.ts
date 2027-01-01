@@ -17,24 +17,41 @@ const details = {
   movieNight: { ...formData, ...shared, event: movieNight, channel: sampleChannels.voice },
   picnic: { ...formData, ...shared, event: picnic },
   talk: { ...formData, ...shared, event: talk, channel: sampleChannels.stage },
-  standup: { ...formData, ...shared, event: standup, channel: sampleChannels.stage, isNew: true },
+  standup: { ...formData, ...shared, event: standup, channel: sampleChannels.stage },
 } satisfies Record<string, EventDetails>;
 
-/** Requests need to know the event's server, so the client has to know the event. */
-const openDetails = (name: keyof typeof details) => {
-  const { event } = details[name];
+/** Requests need to know the event's server, so the client has to know the event. It also forgets who was interested. */
+const addToClient = (...names: (keyof typeof details)[]) => {
+  for (const name of names) {
+    client.dispatch('GUILD_SCHEDULED_EVENT_DELETE', details[name].event);
+    client.dispatch('GUILD_SCHEDULED_EVENT_CREATE', details[name].event);
+  }
+};
 
-  // It also forgets who was interested in it.
-  client.dispatch('GUILD_SCHEDULED_EVENT_DELETE', event);
-  client.dispatch('GUILD_SCHEDULED_EVENT_CREATE', event);
+const openDetails = (name: keyof typeof details) => {
+  addToClient(name);
 
   return eventModals.details.open({ details: details[name] });
+};
+
+const openList = () => {
+  const names = ['talk', 'standup', 'movieNight', 'picnic'] as const;
+
+  addToClient(...names);
+
+  return eventModals.list.open({ ...formData, events: names.map((name) => details[name]), canCreate: true });
+};
+
+const openStart = () => {
+  addToClient('standup');
+
+  return eventModals.start.open(details.standup);
 };
 
 export const samples: ModalSamples = {
   title: 'Events',
   modals: {
-    Events: () => eventModals.list.open({ ...formData, events: Object.values(details).toReversed(), canCreate: true }),
+    Events: openList,
     'Events, empty': () => eventModals.list.open({ ...formData, events: [], canCreate: true, onOpenRoles: () => {} }),
     'Create event': () => eventModals.create.open(formData),
     'Edit event': () => eventModals.edit.open(details.picnic),
@@ -43,7 +60,7 @@ export const samples: ModalSamples = {
     'Event details, live': () => openDetails('talk'),
     'Event details, soon': () => openDetails('standup'),
 
-    'Start event': () => eventModals.start.open(details.standup),
+    'Start event': openStart,
 
     'Edit one event of a series': () =>
       eventModals.editOccurrence.open({ event: movieNight, occurrenceId: getOccurrenceId(movieStart) }),

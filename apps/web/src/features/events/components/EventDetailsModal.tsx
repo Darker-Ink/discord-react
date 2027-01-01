@@ -37,7 +37,7 @@ export const EventDetailsModal = ({
   const shownCount = useInterestedCount(event, occurrenceId);
   const interestedCount = useInterestedCount(event, pickedId);
   const contentRef = useRef<HTMLDivElement>(null);
-  const actions = useEventActions(details, occurrenceId, onClose);
+  const actions = useEventActions(details, occurrenceId, { onActionTaken: onClose });
 
   useEffect(() => void client.scheduledEvents.loadOwnRsvps(event.guild_id).catch(() => undefined), [event.guild_id]);
 

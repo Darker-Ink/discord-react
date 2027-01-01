@@ -30,3 +30,10 @@
 .canceled {
   color: var(--text-feedback-critical);
 }
+
+.new {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 20px;
+}

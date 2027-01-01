@@ -24,7 +24,6 @@
 
 .name {
   overflow: hidden;
-  line-height: 20px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

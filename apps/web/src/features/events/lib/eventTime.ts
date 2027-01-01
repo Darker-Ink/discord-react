@@ -50,8 +50,14 @@ const describeSoon = (start: Date, now: Date) => {
   return minutes > 0 ? intl.formatToPlainString(t.STARTING_IN_MINUTES, { minutes }) : intl.string(t.STARTING_SOON);
 };
 
-export const getEventTime = (event: ScheduledEvent, occurrenceId: string | null, now: Date): EventTime => {
-  const { start, end } = getEventSchedule(event, occurrenceId);
+export const getEventTime = (
+  event: ScheduledEvent,
+  occurrenceId: string | null,
+  now: Date,
+  { withEnd = false }: { withEnd?: boolean } = {},
+): EventTime => {
+  const { start, end: knownEnd } = getEventSchedule(event, occurrenceId);
+  const end = withEnd ? knownEnd : null;
   const phase = getPhase(getEventStatus(event, occurrenceId), start, now);
   const startText = formatEventDate(start, now);
   const endText = end ? (isSameDay(start, end) ? formatTime(end) : formatEventDate(end, now)) : undefined;

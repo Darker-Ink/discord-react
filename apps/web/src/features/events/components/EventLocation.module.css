@@ -1,26 +1,31 @@
-.location {
+.place,
+.channel {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  min-width: 0;
+  overflow: hidden;
   color: var(--text-default);
 }
 
-.icon {
-  flex-shrink: 0;
-}
-
-.external {
+.place {
   cursor: auto;
   user-select: text;
 }
 
-.clickable {
+.icon {
+  flex-shrink: 0;
+  margin-inline-end: var(--space-4);
+}
+
+.joinable:hover {
+  color: var(--interactive-text-active);
+  text-decoration: underline;
+}
+
+.name {
   cursor: pointer;
 }
 
-.clickable:hover {
-  color: var(--interactive-text-active);
+.name:hover {
   text-decoration: underline;
 }
 
