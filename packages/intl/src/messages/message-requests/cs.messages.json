@@ -1,0 +1,21 @@
+{
+  "MESSAGE_REQUESTS": "Žádosti o zprávy",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Zpráva je od zablokovaného uživatele.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Tohle není spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Byla tato zpráva spam? Dej nám vědět a pomoz zlepšit antispamový filtr Discordu.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Poslední zpráva byla odstraněna.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Nemáš žádné nevyřízené žádosti o zprávy. Prozatím je tu Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Chyba při načítání náhledu zprávy.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Zprávu poslal ignorovaný uživatel.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Nevyřízené žádosti – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Žádosti",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Přijmout PZ",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Nemáš žádné nepřijaté nevyžádané zprávy. Prozatím je tu Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Hopla! Při aktualizaci této nevyžádané zprávy se něco pokazilo. Chvíli počkej a zkus to znovu.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUEST_ACCEPT": "Přijmout PZ",
+  "MESSAGE_REQUEST_IGNORE": "Ignorovat",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Hopla! Při aktualizaci této žádosti o zprávu se něco pokazilo. Chvíli prosím počkej a zkus to znovu.",
+  "NO_MUTUAL_GUILDS": "Žádné společné servery",
+  "REPORT_SPAM": "Nahlásit spam"
+}

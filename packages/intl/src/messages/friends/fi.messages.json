@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Syötä käyttäjänimi",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Tämä tyhjentää {incomingRequestCount, plural, one {# saapuneen kaveripyynnön} other {# saapunutta kaveripyyntöä}}. {incomingRequestCount, plural, one {Pyynnön lähettänyt käyttäjä ei} other {# pyynnöt lähettäneet käyttäjät eivät}} saa tästä ilmoitusta.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Oletko varma?",
-  "USER_ACTIONS_MENU_LABEL": "Käyttäjäasetustoiminnot",
   "VIEW_FRIEND_REQUEST_NOTE": "Näytä pyyntö"
 }

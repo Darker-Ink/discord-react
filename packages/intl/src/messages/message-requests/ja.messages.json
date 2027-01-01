@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "メッセージ・リクエスト",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "ブロックしたユーザーからのメッセージです",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "「スパムではない」にする",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "このメッセージはスパムでしたか？　Discordのスパムフィルター改善のため、お知らせください。",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "最後のメッセージは削除されました。",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "メッセージ・リクエストは届いていません。代わりにワンパスくんがいますよ。",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "メッセージのプレビューの読み込みに失敗しました。",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "メッセージは無視設定したユーザーからのものです。",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "保留中の申請 — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "リクエスト",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "DMを許可",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "スパムリクエストは届いていません。代わりにワンパスくんがいますよ。",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "おっと！　このスパムメッセージのアップデート中に問題が発生しました。しばらくしてからもう一度お試しください。",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "スパム - {count}件",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "スパム",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "スパム（{count}件）",
+  "MESSAGE_REQUEST_ACCEPT": "DMを許可",
+  "MESSAGE_REQUEST_IGNORE": "無視",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "おっと！　このメッセージリクエストのアップデート中に問題が発生しました。しばらくしてからもう一度お試しください。",
+  "NO_MUTUAL_GUILDS": "共通のサーバーはありません",
+  "REPORT_SPAM": "スパムとして通報"
+}

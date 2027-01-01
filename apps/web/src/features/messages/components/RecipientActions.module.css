@@ -27,8 +27,15 @@
   color: var(--interactive-text-active);
 }
 
+.noServers {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
 /* The dot between it and the buttons. */
-.servers::after {
+.servers::after,
+.noServers::after {
   content: '';
   width: 4px;
   height: 4px;

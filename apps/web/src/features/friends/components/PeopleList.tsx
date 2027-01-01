@@ -68,7 +68,9 @@ export const PeopleList = ({ tab }: { tab: PeopleTab }) => {
       </HiddenVisually>
 
       {people.length === 0 ? (
-        <NoPeople reason="search" />
+        <div className={styles.noResults}>
+          <NoPeople reason="search" />
+        </div>
       ) : (
         <ListNavigatorProvider navigator={navigator}>
           <ListNavigatorContainer>
@@ -83,7 +85,7 @@ export const PeopleList = ({ tab }: { tab: PeopleTab }) => {
                 sections={sections.map((section) => section.people.length)}
                 sectionHeight={(section) => (sections[section]?.people.length ? TITLE_HEIGHT : 0)}
                 rowHeight={ROW_HEIGHT}
-                paddingBottom={8}
+                paddingBottom={hasOtherRequests && tab === 'pending' ? 0 : 8}
                 renderSection={({ section }) => {
                   const shown = sections[section];
 

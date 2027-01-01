@@ -1,0 +1,7 @@
+.actions {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 16px;
+  margin-inline-start: auto;
+}

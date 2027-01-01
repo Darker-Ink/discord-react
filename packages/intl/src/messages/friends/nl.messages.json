@@ -65,6 +65,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Voer een gebruikersnaam in",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Hiermee verwijder je {incomingRequestCount, plural, one {# binnenkomend vriendschapsverzoek} other {# binnenkomende vriendschapsverzoeken}}. Hierover wordt geen bericht gestuurd naar de betreffende {incomingRequestCount, plural, one {gebruiker} other {# gebruikers}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Weet je het zeker?",
-  "USER_ACTIONS_MENU_LABEL": "Gebruikersinstellingen-acties",
   "VIEW_FRIEND_REQUEST_NOTE": "Verzoek bekijken"
 }

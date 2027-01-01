@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Įvesk slapyvardį",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Pašalinsi {incomingRequestCount, plural, one {# gautą prašymą draugauti} few {# gautus prašymus draugauti} other {# gautų prašymų draugauti}}. Juos {incomingRequestCount, plural, one {atsiuntusiam naudotojui} few {atsiuntusiems # naudotojams} other {atsiuntusiems # naudotojų}} nebus apie tai pranešta.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Esi tikras (-a)?",
-  "USER_ACTIONS_MENU_LABEL": "Veiksmai su naudotojo nustatymais",
   "VIEW_FRIEND_REQUEST_NOTE": "Peržiūrėti prašymą"
 }

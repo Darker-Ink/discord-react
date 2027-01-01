@@ -1,10 +1,18 @@
 import { ME, Routes } from '@core/constants';
+import { chunk } from '@core/lib';
 import type { RawChannel } from '@core/gateway/normalize';
-import type { Channel } from '@core/types';
+import type { Channel, Message } from '@core/types';
 import type { ActionContext } from './context';
+import { createBatch } from './createBatch';
 
 /** Creating a conversation twice gives the same one for DMs, so it can be sent again when the connection fails. */
 const CREATE_RETRIES = 3;
+
+/** How many messages of message requests can be loaded at once. */
+const MAX_PREVIEWS = 25;
+
+/** The same for turning them down. */
+const MAX_REJECTED = 50;
 
 /** What the user thinks of a message request. */
 const Consent = {
@@ -49,6 +57,19 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
       throw error;
     }
   };
+
+  const loadPreview = createBatch(MAX_PREVIEWS, async (channelIds) => {
+    const loaded = await rest.get<{ channel_id: string; message_preview: Message | null }[]>(
+      Routes.privateChannels.requestData,
+      { query: { channel_ids: channelIds } },
+    );
+
+    const messages = Object.fromEntries(loaded.map((preview) => [preview.channel_id, preview.message_preview]));
+
+    dispatcher.dispatch('MESSAGE_PREVIEWS_LOADED', {
+      latest: Object.fromEntries(channelIds.map((id) => [id, messages[id] ?? null])),
+    });
+  });
 
   const create = async (userIds: string[], { location }: CreateOptions) => {
     const channel = await rest.post<RawChannel>(Routes.privateChannels.all, {
@@ -161,6 +182,13 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
       return rest.post(Routes.privateChannels.leaveBulk, { body: { channel_ids: channelIds } });
     },
 
+    /** Gets the message of a message request, for `messagePreviews`. A known one isn't loaded again. */
+    loadRequestPreview: async (channelId: string) => {
+      if (!(channelId in stores.messagePreviews.getState().latest)) {
+        await loadPreview(channelId);
+      }
+    },
+
     /** Moves a message request to the DMs, or a request out of the spam. */
     acceptRequest: (channelId: string) => {
       return changeOptimistically(channelId, { is_message_request: false, is_spam: false }, () => {
@@ -177,8 +205,10 @@ export const createPrivateChannelActions = ({ rest, dispatcher, stores }: Action
 
     rejectRequest: (channelId: string) => rest.delete(Routes.privateChannels.recipient(channelId, ME)),
 
-    rejectRequests: (channelIds: string[]) => {
-      return rest.put(Routes.privateChannels.rejectRequests, { body: { channel_ids: channelIds } });
+    rejectRequests: async (channelIds: string[]) => {
+      for (const ids of chunk(channelIds, MAX_REJECTED)) {
+        await rest.put(Routes.privateChannels.rejectRequests, { body: { channel_ids: ids } });
+      }
     },
 
     /** Hides the warnings that Discord shows in a DM with someone suspicious. */

@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "यूज़रनेम एंटर करें",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "ये {incomingRequestCount, plural, one {# आने वाली फ़्रेंड रिक्वेस्ट} other {# आने वाले फ़्रेंड रिक्वेस्ट}} को क्लियर करेगा. इसके बारे में रिक्वेस्ट भेजने वाले {incomingRequestCount, plural, one {यूज़र} other {# यूज़र्स}} को बताया नहीं जाएगा.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "पक्का?",
-  "USER_ACTIONS_MENU_LABEL": "यूज़र सेटिंग एक्शन",
   "VIEW_FRIEND_REQUEST_NOTE": "रिक्वेस्ट देखें"
 }

@@ -4,9 +4,9 @@ import { Clickable, useListItem } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
 import { UserMenu } from '@/features/user-menu';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
-import styles from './FriendsListRow.module.css';
+import styles from './PeopleListRow.module.css';
 
-interface PersonRowProps {
+interface PeopleListRowProps {
   user: User;
 
   /** What screen readers say a click does. */
@@ -23,7 +23,7 @@ interface PersonRowProps {
 const FOCUS_OFFSET = { left: -8, right: -8 };
 
 /** What all the rows of the friends page have in common. */
-export const PersonRow = ({ user, label, onClick, isActive = false, children }: PersonRowProps) => {
+export const PeopleListRow = ({ user, label, onClick, isActive = false, children }: PeopleListRowProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const itemProps = useListItem(user.id);
 

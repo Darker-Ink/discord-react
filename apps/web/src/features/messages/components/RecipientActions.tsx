@@ -1,6 +1,8 @@
-import { isBlocked, RelationshipType, type User } from '@discord-react/core';
+import { type Channel, isBlocked, RelationshipType, type User } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { Button, Clickable, GuildIconSizes, StackedGuildIcons, Text, useUserProfileData } from 'discord-mana';
+import { ReportSpamButton } from '@/features/message-requests/components/ReportSpamButton';
+import { RequestStartActions } from '@/features/message-requests/components/RequestStartActions';
 import { openFullProfile, ProfileContexts, useProfileData } from '@/features/user-profile';
 import { addFriend, unblockUser, userModals } from '@/features/users';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -10,7 +12,11 @@ const MutualServers = ({ user }: { user: User }) => {
   const { mutualGuilds } = useUserProfileData(user, null, useProfileData(user, null));
 
   if (!mutualGuilds?.length) {
-    return null;
+    return (
+      <Text variant="body-sm/normal" className={styles.noServers}>
+        {intl.string(t.NO_MUTUAL_GUILDS)}
+      </Text>
+    );
   }
 
   return (
@@ -30,19 +36,17 @@ const MutualServers = ({ user }: { user: User }) => {
   );
 };
 
-/** What the user can do with the other person, at the start of a DM. */
-export const RecipientActions = ({ user }: { user: User }) => {
+const StartActions = ({ channel, user }: { channel: Channel; user: User }) => {
   const { id } = user;
   const relationship = useClientStore('relationships', ({ relationships }) => relationships[id]?.type);
   const isRecipientBlocked = useClientStore('relationships', (state) => isBlocked(state, id));
   const isFriend = relationship === RelationshipType.Friend;
 
-  return (
-    <div className={styles.actions}>
-      <ProfileContexts guildId={null}>
-        <MutualServers user={user} />
-      </ProfileContexts>
+  const canReport =
+    !user.bot && (!relationship || isRecipientBlocked || relationship === RelationshipType.IncomingRequest);
 
+  return (
+    <>
       {isFriend && (
         <Button
           size="sm"
@@ -66,6 +70,23 @@ export const RecipientActions = ({ user }: { user: User }) => {
           onClick={() => void userModals.block.open({ user })}
         />
       )}
-    </div>
+
+      {canReport && <ReportSpamButton channel={channel} user={user} />}
+    </>
   );
 };
+
+/** What the user can do with the other person, at the start of a DM. */
+export const RecipientActions = ({ channel, user }: { channel: Channel; user: User }) => (
+  <div className={styles.actions}>
+    <ProfileContexts guildId={null}>
+      <MutualServers user={user} />
+    </ProfileContexts>
+
+    {channel.is_message_request ? (
+      <RequestStartActions channel={channel} user={user} />
+    ) : (
+      <StartActions channel={channel} user={user} />
+    )}
+  </div>
+);

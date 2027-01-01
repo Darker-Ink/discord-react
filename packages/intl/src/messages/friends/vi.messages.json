@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Nhập tên người dùng",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Thao tác này sẽ xóa {incomingRequestCount, number} yêu cầu kết bạn nhận được. {incomingRequestCount, plural, =1 {Người dùng} other {# người dùng}} đã gửi yêu cầu sẽ không được thông báo.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Bạn chắc chứ?",
-  "USER_ACTIONS_MENU_LABEL": "Tác Vụ Thiết Lập Người Dùng",
   "VIEW_FRIEND_REQUEST_NOTE": "Xem Yêu Cầu"
 }

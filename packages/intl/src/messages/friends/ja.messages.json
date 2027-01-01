@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "ユーザー名を入力",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "これにより、受信した{incomingRequestCount, number}件のフレンド申請が削除されます。申請を送信した{incomingRequestCount, plural, =1 {人のユーザー} other {#人のユーザー}}には通知されません。",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "実行してもよろしいですか？",
-  "USER_ACTIONS_MENU_LABEL": "ユーザー設定操作",
   "VIEW_FRIEND_REQUEST_NOTE": "申請を表示"
 }

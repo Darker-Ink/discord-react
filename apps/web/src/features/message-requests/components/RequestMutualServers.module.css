@@ -1,0 +1,6 @@
+.servers {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding-top: var(--space-4);
+}

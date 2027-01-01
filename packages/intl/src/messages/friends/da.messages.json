@@ -65,6 +65,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Indtast et brugernavn",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Dette vil rydde {incomingRequestCount, plural, one {# indkommende venneanmodning} other {# indkommende venneanmodninger}}. {incomingRequestCount, plural, one {Brugeren} other {# Brugerne}}, der sendte dem, vil ikke blive informeret.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Er du sikker?",
-  "USER_ACTIONS_MENU_LABEL": "Handlinger for brugerindstillinger",
   "VIEW_FRIEND_REQUEST_NOTE": "Se anmodning"
 }

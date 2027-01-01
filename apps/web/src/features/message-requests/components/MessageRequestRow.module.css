@@ -1,0 +1,38 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 16px 10px;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.first,
+.row:is(:hover, .active, .open) + .row {
+  border-color: transparent;
+}
+
+.row:hover,
+.active {
+  border-color: transparent;
+  border-radius: 8px;
+  background: var(--interactive-background-hover);
+}
+
+.first {
+  border-top: none;
+}
+
+.button {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.open {
+  border-color: transparent;
+  border-radius: 8px;
+  background: var(--interactive-background-selected);
+}

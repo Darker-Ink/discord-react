@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "輸入使用者名稱",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "此動作將清除 {incomingRequestCount, number} 則已收到的好友請求。傳送請求的 {incomingRequestCount, plural, =1 { 名使用者} other {# 名使用者}}不會收到通知。",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "您確定嗎？",
-  "USER_ACTIONS_MENU_LABEL": "使用者設定操作",
   "VIEW_FRIEND_REQUEST_NOTE": "檢視請求"
 }

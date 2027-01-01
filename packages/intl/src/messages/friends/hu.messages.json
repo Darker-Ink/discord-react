@@ -66,6 +66,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Adj meg egy felhasználónevet",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Ebben az esetben {incomingRequestCount, number} bejövő barátkérelem fog törlődni. A kérelmeket küldő {incomingRequestCount, plural, one {felhasználó} other {# felhasználó}} nem kap erről értesítést.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Biztos vagy benne?",
-  "USER_ACTIONS_MENU_LABEL": "Felhasználói beállítások műveletei",
   "VIEW_FRIEND_REQUEST_NOTE": "Kérés megtekintése"
 }

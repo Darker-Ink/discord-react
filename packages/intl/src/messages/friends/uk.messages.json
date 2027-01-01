@@ -68,6 +68,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Введіть ім'я користувача",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "{incomingRequestCount, plural, one {# Буде видалено 1 вхідній запит на дружбу } few {Будуть видалені  вхідних запита на дружбу} other {#Будуть видалені  вхідних запитів на дружбу}}. {incomingRequestCount, plural, one {Користувач, що надіслав запит, не дізнається про це} few {# користувачів, що надіслали їх, не дізнаються про це} other {## користувачів, що надіслали їх, не дізнаються про це}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Ви впевнені?",
-  "USER_ACTIONS_MENU_LABEL": "Дії з користувацькими налаштуваннями",
   "VIEW_FRIEND_REQUEST_NOTE": "Дивитися запит"
 }

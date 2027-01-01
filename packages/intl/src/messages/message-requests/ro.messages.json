@@ -1,0 +1,21 @@
+{
+  "MESSAGE_REQUESTS": "Solicitări de mesaje",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Mesajul este de la un utilizator blocat.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Marchează ca nefiind spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Mesajul a fost spam? Spune-ne ce crezi și ajută-ne să îmbunătățim sistemul Discord de filtrare a spamului.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Ultimul mesaj a fost șters.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Nu ai nicio solicitare de mesaje în așteptare. Dar uite, măcar îl ai pe Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Eroare la încărcarea previzualizării mesajului.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Mesajul este de la un utilizator ignorat.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Cereri în așteptare — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Cereri",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Acceptă DM",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Nu există nicio cerere spam. Dar uite, măcar îl ai pe Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "O, nu! Ceva nu a mers bine în timpul actualizării acestui mesaj spam. Te rugăm să aștepți puțin și să încerci din nou.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUEST_ACCEPT": "Acceptă DM",
+  "MESSAGE_REQUEST_IGNORE": "Ignoră",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "O, nu! Ceva nu a mers bine în timpul actualizării acestei solicitări de mesaje. Te rugăm să aștepți puțin și să încerci din nou.",
+  "NO_MUTUAL_GUILDS": "Niciun server în comun",
+  "REPORT_SPAM": "Raportează spam"
+}

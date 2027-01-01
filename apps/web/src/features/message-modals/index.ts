@@ -7,6 +7,7 @@ export {
   openPollVotes,
   openReactions,
   openRemoveEmbeds,
+  openReportFirstMessage,
   openReportMessage,
   openUnpinMessage,
 } from './lib/openMessageModals';

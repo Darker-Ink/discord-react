@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "输入用户名",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "该操作将清除收到的 {incomingRequestCount, number} 个好友请求。发送请求的{incomingRequestCount, plural, =1 {用户} other { # 名用户}}不会收到通知。",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "您确定吗？",
-  "USER_ACTIONS_MENU_LABEL": "用户设置操作",
   "VIEW_FRIEND_REQUEST_NOTE": "查看请求"
 }

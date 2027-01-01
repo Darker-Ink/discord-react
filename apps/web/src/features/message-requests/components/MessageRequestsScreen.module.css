@@ -1,0 +1,23 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--app-frame-border);
+  background: var(--background-gradient-chat, var(--background-base-lower));
+}
+
+.hasPanel {
+  margin-inline-end: 8px;
+  border-inline-end: 1px solid var(--border-subtle);
+  border-start-end-radius: var(--radius-md);
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}

@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Wprowadź nazwę użytkownika",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Ta czynność spowoduje usunięcie {incomingRequestCount, plural, one {# przychodzącego zaproszenia do znajomych} other {# przychodzących zaproszeń do znajomych}}. {incomingRequestCount, plural, one {użytkownik, który je wysłał, nie zostanie powiadomiony} few {# użytkownicy, którzy je wysłali, nie zostaną powiadomieni} other {# użytkowników, którzy je wysłali, nie zostanie powiadomionych}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Na pewno?",
-  "USER_ACTIONS_MENU_LABEL": "Działania dotyczące Ustawień użytkownika",
   "VIEW_FRIEND_REQUEST_NOTE": "Zobacz prośbę"
 }

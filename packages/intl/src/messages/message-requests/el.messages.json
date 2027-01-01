@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Αιτήματα μηνυμάτων",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Το μήνυμα είναι από έναν αποκλεισμένο χρήστη.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Επισήμανση ως μη ανεπιθύμητο",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Αυτό το μήνυμα ήταν ανεπιθύμητο; Ενημέρωσέ μας και βοήθησέ μας να βελτιώσουμε το φίλτρο ανεπιθύμητης αλληλογραφίας του Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Το τελευταίο μήνυμα διαγράφηκε.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Δεν υπάρχουν αιτήματα μηνυμάτων σε εκκρεμότητα. Για την ώρα, κάνε παρέα με τον Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Σφάλμα φόρτωσης προεπισκόπησης μηνύματος.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Το μήνυμα είναι από κάποιον αγνοημένο χρήστη.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Εκκρεμούν αιτήματα — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Αιτήματα",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Αποδοχή ΑΜ",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Δεν υπάρχουν ανεπιθύμητα αιτήματα. Για την ώρα, κάνε παρέα με τον Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Ωχ! Κάτι πήγε στραβά κατά την ενημέρωση αυτού του ανεπιθύμητου μηνύματος. Περίμενε λίγο και προσπάθησε ξανά.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Ανεπιθύμητα - {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Ανεπιθύμητα",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Ανεπιθύμητα ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Αποδοχή ΑΜ",
+  "MESSAGE_REQUEST_IGNORE": "Αγνόηση",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Ωχ! Κάτι πήγε στραβά κατά την ενημέρωση αυτού του αιτήματος μηνύματος. Περίμενε λίγο και προσπάθησε ξανά.",
+  "NO_MUTUAL_GUILDS": "Καθόλου κοινοί διακομιστές",
+  "REPORT_SPAM": "Αναφορά ανεπιθύμητου μηνύματος"
+}

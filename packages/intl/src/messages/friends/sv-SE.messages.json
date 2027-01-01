@@ -66,6 +66,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Skriv in ett användarnamn",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Detta rensar {incomingRequestCount, plural, one {# inkommande vänförfrågan} other {# inkommande vänförfrågningar}}. {incomingRequestCount, plural, one {Användaren} other {# Användarna}} som skickade detta kommer inte att informeras.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Är du säker?",
-  "USER_ACTIONS_MENU_LABEL": "Användarinställningsåtgärder",
   "VIEW_FRIEND_REQUEST_NOTE": "Visa förfrågan"
 }

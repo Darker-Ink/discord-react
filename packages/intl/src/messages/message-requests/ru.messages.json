@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Запросы общения",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Сообщение от заблокированного пользователя.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Отметить как не спам",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Это сообщение было спамом? Расскажите нам об этом, чтобы мы доработали фильтр спама в Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Последнее сообщение удалено.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Пока здесь нет запросов общения, ожидающих подтверждения. Зато здесь сидит Вампус.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Не удалось загрузить предпросмотр сообщения.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Сообщение от игнорируемого пользователя.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Запросов, ожидающих подтверждения, — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Запросы",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Принять ЛС",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Пока здесь нет запросов со спамом. Зато здесь сидит Вампус.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Ой! При обновлении этого сообщения со спамом что-то пошло не так. Подождите немного и попробуйте ещё раз.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Спам — {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Спам",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Спам ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Принять ЛС",
+  "MESSAGE_REQUEST_IGNORE": "Игнорировать",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Ой! При обновлении этого запроса общения что-то пошло не так. Подождите немного и попробуйте ещё раз.",
+  "NO_MUTUAL_GUILDS": "Нет общих серверов",
+  "REPORT_SPAM": "Пожаловаться на спам"
+}

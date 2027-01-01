@@ -7,12 +7,12 @@ import { ActiveNow } from './ActiveNow';
 import { AddFriend } from './AddFriend';
 import { FriendsHeader } from './FriendsHeader';
 import styles from './FriendsScreen.module.css';
-import { FRIENDS_PANEL_ID } from './FriendsTabs';
 import { PeopleList } from './PeopleList';
 
 /** What's at /channels/@me: everyone the user knows, and what they're doing. */
 export const FriendsScreen = () => {
   const titleId = useId();
+  const panelId = useId();
   const tab = useFriendsTab();
 
   const isAlone = useClientStore('friends', ({ friends, incoming, outgoing, spam, ignoredRequests, blocked }) => {
@@ -29,10 +29,10 @@ export const FriendsScreen = () => {
 
   return (
     <main className={styles.screen} aria-label={intl.string(t.FRIENDS)}>
-      <FriendsHeader titleId={titleId} />
+      <FriendsHeader titleId={titleId} panelId={panelId} />
 
       <div className={styles.body}>
-        <div id={FRIENDS_PANEL_ID} className={styles.people} role="tabpanel" tabIndex={-1}>
+        <div id={panelId} className={styles.people} role="tabpanel" tabIndex={-1}>
           {tab === 'add' ? <AddFriend /> : <PeopleList key={tab} tab={tab} />}
         </div>
 

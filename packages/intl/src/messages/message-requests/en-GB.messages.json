@@ -1,0 +1,8 @@
+{
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "There are no pending message requests. Here’s Wumpus for now.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Pending requests – {count}",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "There are no spam requests. Here’s Wumpus for now.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Uh-oh! Something went wrong while updating this spam message. Please wait a moment and try again.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Uh-oh! Something went wrong while updating this message request. Please wait a moment and try again."
+}

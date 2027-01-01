@@ -9,6 +9,7 @@ export const RESET_PASSWORD_PATH = '/reset';
 export const VERIFY_EMAIL_PATH = '/verify';
 export const AUTHORIZE_LOCATION_PATH = '/authorize-ip';
 export const SETTINGS_PATH = '/settings';
+export const MESSAGE_REQUESTS_PATH = '/message-requests';
 
 export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';
 

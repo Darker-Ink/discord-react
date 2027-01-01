@@ -2,17 +2,10 @@ import { intl, t } from '@discord-react/intl';
 import { AccessibilityAnnouncer } from 'discord-mana';
 import { useEffect, useRef } from 'react';
 import type { FriendsTab } from '@/features/friends/lib/friendsTab';
+import type { PillTab } from '@/shared/components/PillTabs';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 
-export interface TabItem {
-  id: FriendsTab;
-  label: string;
-
-  /** What screen readers say when it's more than the label. */
-  description?: string;
-
-  count?: number;
-}
+type TabItem = PillTab<FriendsTab>;
 
 /** Tells screen readers about tabs that appear while the page is open. */
 const useTabAnnouncements = (tabs: TabItem[]) => {
@@ -72,7 +65,7 @@ export const useFriendsTabs = (): TabItem[] => {
         ]
       : []),
 
-    { id: 'add', label: intl.string(t.FRIENDS_SECTION_ADD_FRIEND) },
+    { id: 'add', label: intl.string(t.FRIENDS_SECTION_ADD_FRIEND), isAction: true },
   ];
 
   useTabAnnouncements(tabs);

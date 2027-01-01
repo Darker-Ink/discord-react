@@ -41,22 +41,22 @@
   margin-inline-start: 8px;
 }
 
-.add {
+.action {
   background-color: var(--control-primary-background-default);
   color: var(--white);
 }
 
-.add:hover {
+.action:hover {
   background-color: var(--control-primary-background-hover);
   color: var(--status-positive-text);
 }
 
-.add.selected {
+.action.selected {
   background-color: var(--opacity-blurple-16);
   color: var(--text-brand);
 }
 
-.add:active {
+.action:active {
   background-color: var(--control-primary-background-active);
 }
 

@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Mesaj İstekleri",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Bu mesaj engellediğin bir kullanıcıdan.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Spam Değil olarak işaretle",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Bu mesaj spam miydi? Geri bildirim vererek Discord'un spam filtresini geliştirmemize yardımcı ol.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Son mesaj silindi.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Bekleyen mesaj isteği yok. Şimdilik Wumpus'la takılabilirsin.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Mesaj önizlemesi yüklenirken hata oluştu.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Mesaj, yok sayılan bir kullanıcıdan geliyor.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Bekleyen İstekler — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "İstekler",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "DM Kabul Et",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Spam istek yok. Şimdilik Wumpus var.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Hay aksi! Spam mesajını güncellerken bir hata oluştu. Lütfen biraz bekle ve tekrar dene.",
+  "MESSAGE_REQUEST_ACCEPT": "DM Kabul Et",
+  "MESSAGE_REQUEST_IGNORE": "Yoksay",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Hay aksi! Mesaj isteğini güncellerken bir hata oluştu. Lütfen biraz bekle ve tekrar dene.",
+  "NO_MUTUAL_GUILDS": "Hiçbir ortak sunucu yok",
+  "REPORT_SPAM": "Spam Bildir"
+}

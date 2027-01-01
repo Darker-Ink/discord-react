@@ -1,0 +1,21 @@
+{
+  "MESSAGE_REQUESTS": "Meddelandeförfrågningar",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Meddelandet är från en blockerad användare.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Markera att det inte är spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Var det här meddelandet spam? Berätta för oss och hjälp oss att förbättra Discords spamfiltrering.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Det senaste meddelandet raderades.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Det finns inga meddelandeförfrågningar just nu. Här är Wumpus så länge.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Fel när förhandsgranskning av meddelande laddades.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Meddelandet är från en ignorerad användare.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Väntande förfrågningar – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Förfrågningar",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Godkänn DM",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Det finns inga spamförfrågningar. Här är Wumpus så länge.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Hoppsan! Något gick fel när spammeddelandet skulle uppdateras. Vänta en stund och försök igen.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUEST_ACCEPT": "Godkänn DM",
+  "MESSAGE_REQUEST_IGNORE": "Ignorera",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Hoppsan! Något gick fel när meddelandet skulle uppdateras. Vänta en stund och försök igen.",
+  "NO_MUTUAL_GUILDS": "Inga gemensamma servrar",
+  "REPORT_SPAM": "Anmäl spam"
+}

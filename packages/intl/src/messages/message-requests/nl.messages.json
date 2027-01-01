@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Berichtverzoeken",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Het bericht is van een geblokkeerde gebruiker.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Markeren als geen spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Was dit bericht spam? Laat het ons weten en help het spamfilter van Discord te verbeteren.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Het vorige bericht is verwijderd.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Er zijn geen berichtverzoeken in afwachting. Hier is Wumpus voor nu.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Het berichtvoorbeeld kon niet worden geladen.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Het bericht is van iemand die je negeert.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Verzoeken in afwachting — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Verzoeken",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Pb accepteren",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Er zijn geen spamverzoeken. Maar Wumpus is er wel.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "O jee! Er is iets fout gegaan bij het updaten van dit spambericht. Wacht even en probeer het dan nog een keer.",
+  "MESSAGE_REQUEST_ACCEPT": "Pb accepteren",
+  "MESSAGE_REQUEST_IGNORE": "Negeren",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "O jee! Er is iets fout gegaan bij het bijwerken van dit berichtverzoek. Wacht even en probeer het dan opnieuw.",
+  "NO_MUTUAL_GUILDS": "Geen gemeenschappelijke servers",
+  "REPORT_SPAM": "Spam rapporteren"
+}

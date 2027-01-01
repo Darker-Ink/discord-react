@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Richieste di messaggio",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Il messaggio è da parte di un utente bloccato.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Segna come non spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Questo messaggio era spam? Faccelo sapere e aiutaci a migliorare il filtro antispam di Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "L'ultimo messaggio è stato eliminato.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Non hai richieste di messaggio in attesa. Eccoti Wumpus, per adesso.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Errore nel caricare l'anteprima del messaggio.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Il messaggio proviene da un utente ignorato.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Richiesta in sospeso — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Richieste",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Accetta MD",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Non hai richieste spam. Eccoti Wumpus, per adesso.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Oh-oh! Qualcosa è andato storto durante l'aggiornamento di questo messaggio spam. Attendi qualche istante e riprova.",
+  "MESSAGE_REQUEST_ACCEPT": "Accetta MD",
+  "MESSAGE_REQUEST_IGNORE": "Ignora",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Oh oh! Qualcosa è andato storto durante l'aggiornamento di questa richiesta di messaggio. Attendi qualche istante e riprova.",
+  "NO_MUTUAL_GUILDS": "Nessun server in comune",
+  "REPORT_SPAM": "Segnala spam"
+}

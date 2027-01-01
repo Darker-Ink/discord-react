@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Angi et brukernavn",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Dette fjerner {incomingRequestCount, plural, one {# innkommende venneforespørsel} other {# innkommende venneforespørsler}}. {incomingRequestCount, plural, one {Brukeren} other {De # brukerne}} som sendte dem, varsles ikke.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Er du sikker?",
-  "USER_ACTIONS_MENU_LABEL": "Brukerinnstillingshandlinger",
   "VIEW_FRIEND_REQUEST_NOTE": "Vis forespørsel"
 }

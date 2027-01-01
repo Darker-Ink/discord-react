@@ -66,6 +66,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Insira um nome de usuário",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Isso vai limpar {incomingRequestCount, plural, one {# pedido de amizade recebidos} other {# pedidos de pedidos de amizade recebidos}}. {incomingRequestCount, plural, one {O usuário que enviou o pedido não será informado} other {# Os usuários que enviaram os pedidos não serão informados}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Você tem certeza?",
-  "USER_ACTIONS_MENU_LABEL": "Ações de Configurações de usuário",
   "VIEW_FRIEND_REQUEST_NOTE": "Ver solicitação"
 }

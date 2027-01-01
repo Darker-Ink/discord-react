@@ -614,6 +614,8 @@
   --opacity-blurple-8-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;
   --opacity-blurple-12: hsl(var(--opacity-blurple-12-hsl)/0.12156862745098039);
   --opacity-blurple-12-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;
+  --opacity-blurple-16: hsl(var(--opacity-blurple-16-hsl)/0.1607843137254902);
+  --opacity-blurple-16-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;
   --opacity-blurple-16-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;
   --opacity-blurple-20-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;
   --opacity-blurple-24-hsl: 234.935 calc(var(--saturation-factor, 1) * 85.556%) 64.706%;

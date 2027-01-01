@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Въведи потребителско име",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Това ще изчисти {incomingRequestCount, plural, one {# входящата покана за приятелство} other {# входящите покани за приятелство}}. {incomingRequestCount, plural, one {Потребителят} other {# Потребителите}}, изпратил(и) поканата(ите), няма да бъдат информирани.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Сигурен(на) ли си?",
-  "USER_ACTIONS_MENU_LABEL": "Действия с потребителски настройки",
   "VIEW_FRIEND_REQUEST_NOTE": "Виж заявка"
 }

@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "ป้อนชื่อผู้ใช้",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "การดำเนินการนี้จะล้างคำขอเป็นเพื่อนที่เข้ามา {incomingRequestCount, number} รายการ {incomingRequestCount, plural, =1 {ผู้ใช้} other {#ผู้ใช้}}ที่เป็นผู้ส่งจะไม่ได้รับการแจ้งเตือน",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "คุณแน่ใจหรือไม่",
-  "USER_ACTIONS_MENU_LABEL": "การดำเนินการสำหรับการตั้งค่าผู้ใช้",
   "VIEW_FRIEND_REQUEST_NOTE": "ดูคำขอ"
 }

@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Beskedanmodninger",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Beskeden er fra en blokeret bruger.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Markér som ikke spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Var meddelelsen spam? Fortæl os det, og hjælp os med at forbedre Discords spamfilter.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Den sidste meddelelse blev slettet.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Der er ikke nogen afventende beskedanmodninger. Her er Wumpus til trøst.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Fejl ved indlæsning af forhåndsvisning af besked.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Beskeden er fra en ignoreret bruger.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Afventende anmodninger — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Anmodninger",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Acceptér direkte besked",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Der er ikke nogen spamanmodninger. Her er Wumpus til trøst.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Åh nej! Der gik noget galt under opdateringen af denne spambesked. Vent lidt, og prøv igen.",
+  "MESSAGE_REQUEST_ACCEPT": "Acceptér direkte besked",
+  "MESSAGE_REQUEST_IGNORE": "Ignorer",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Åh nej! Der gik noget galt under opdateringen af denne beskedanmodning. Vent lidt, og prøv igen.",
+  "NO_MUTUAL_GUILDS": "Ingen server tilfælles",
+  "REPORT_SPAM": "Anmeld spam"
+}

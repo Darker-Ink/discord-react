@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Yêu cầu tin nhắn",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Tin nhắn từ một người dùng bị chặn.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Đánh dấu không phải spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Đây có phải tin nhắn spam không? Vui lòng cho biết và giúp cải thiện bộ lọc spam của Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Tin nhắn cuối cùng đã bị xóa.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Không có yêu cầu tin nhắn nào đang chờ cả. Hiện tại chỉ có Wumpus thôi.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Lỗi không tải được bản xem trước tin nhắn.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Tin nhắn đến từ một người dùng bị bỏ qua.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Yêu Cầu Đang Chờ Xử Lý — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Yêu cầu",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Chấp nhận Tin Nhắn Trực Tiếp",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Không có yêu cầu spam nào cả. Hiện tại chỉ có Wumpus thôi.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Ôi không! Đã xảy ra lỗi khi cập nhật tin nhắn spam này. Vui lòng chờ trong giây lát và thử lại sau.",
+  "MESSAGE_REQUEST_ACCEPT": "Chấp nhận Tin Nhắn Trực Tiếp",
+  "MESSAGE_REQUEST_IGNORE": "Bỏ qua",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Ôi không! Đã xảy ra lỗi trong khi cập nhật yêu cầu tin nhắn này. Vui lòng chờ trong giây lát và thử lại sau.",
+  "NO_MUTUAL_GUILDS": "Không có máy chủ chung",
+  "REPORT_SPAM": "Báo Cáo Spam"
+}

@@ -9,7 +9,7 @@ import { client } from '@/shared/lib/client';
 import { getDisplayName } from '@/shared/lib/names';
 import { PersonAction } from './PersonAction';
 import { PersonInfo } from './PersonInfo';
-import { PersonRow } from './PersonRow';
+import { PeopleListRow } from './PeopleListRow';
 import styles from './SuggestionRow.module.css';
 
 /** Someone the user may know from their contacts or connected accounts. */
@@ -29,7 +29,7 @@ export const SuggestionRow = ({ user }: Person) => {
   const ignore = intl.string(t.FRIEND_REQUEST_IGNORE);
 
   return (
-    <PersonRow
+    <PeopleListRow
       user={user}
       label={intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_VIEW_SUGGESTION, { name })}
       onClick={() => openFullProfile(user)}
@@ -66,6 +66,6 @@ export const SuggestionRow = ({ user }: Person) => {
           </div>
         </>
       )}
-    </PersonRow>
+    </PeopleListRow>
   );
 };

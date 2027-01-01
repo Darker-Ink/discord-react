@@ -1,0 +1,22 @@
+{
+  "MESSAGE_REQUESTS": "Meldingsforespørsler",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Meldingen er fra en blokkert bruker.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Merk som ikke spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Var denne meldingen spam? Gi oss beskjed, sånn at vi kan forbedre Discords spamfiltre.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Den forrige meldingen ble slettet.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Du har ingen ventende meldingsforespørsler. Her er en Wumpus inntil videre.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Feil ved innlasting av forhåndsvisning av melding.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Meldingen er fra en ignorert bruker.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Ventende forespørsler – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Forespørsler",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Godta DM",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Du har ingen spamforespørsler. Her er en Wumpus inntil videre.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Å nei! Noe gikk galt da spammeldingen skulle oppdateres. Vent et øyeblikk, og prøv igjen.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Spamming",
+  "MESSAGE_REQUEST_ACCEPT": "Godta DM",
+  "MESSAGE_REQUEST_IGNORE": "Ignorer",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Å nei! Noe gikk galt da meldingsforespørselen skulle oppdateres. Vent et øyeblikk, og prøv igjen.",
+  "NO_MUTUAL_GUILDS": "Ingen felles servere",
+  "REPORT_SPAM": "Rapporter spam"
+}

@@ -7,13 +7,16 @@ export const MIN_PANEL_WIDTH = 450;
 
 const DEFAULT_WIDTH = 480;
 
-const store = createStore<{ width: number }>()(
-  persist(() => ({ width: DEFAULT_WIDTH }), {
-    name: 'discord-react:thread-panel-width',
+/** What can be next to a page. Each kind keeps its own width. */
+export type PanelKind = 'thread' | 'messageRequest';
+
+const store = createStore<Record<PanelKind, number>>()(
+  persist(() => ({ thread: DEFAULT_WIDTH, messageRequest: MIN_PANEL_WIDTH }), {
+    name: 'discord-react:panel-widths',
     storage: createJSONStorage(() => localStorage),
   }),
 );
 
-export const usePanelWidth = () => useStore(store, ({ width }) => width);
+export const usePanelWidth = (kind: PanelKind) => useStore(store, (widths) => widths[kind]);
 
-export const setPanelWidth = (width: number) => store.setState({ width });
+export const setPanelWidth = (kind: PanelKind, width: number) => store.setState({ [kind]: width });

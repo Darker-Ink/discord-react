@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Заявки за съобщения",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Съобщението е от блокиран потребител.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Отбелязване, че не е спам",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Това съобщение спам ли беше? Уведоми ни и помогни да подобрим филтрирането на спам на Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Последното съобщение бе изтрито.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Няма чакащи заявки за съобщения. Ето ти един Wumpus за сега.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Грешка при зареждането на визуализация на съобщението.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Съобщението е от игнориран потребител.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Чакащи заявки — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Заявки",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Приемане на директните съобщения",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Няма спам заявки. Ето ти един Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "О, не! Нещо се обърка при актуализиране на това спам съобщение. Изчакай малко и опитай отново.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Спам – {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Спам",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Спам ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Приемане на директните съобщения",
+  "MESSAGE_REQUEST_IGNORE": "Игнориране",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "О, не! Нещо се обърка при актуализирането на тази заявка за съобщение. Моля, изчакай малко и опитай отново.",
+  "NO_MUTUAL_GUILDS": "Нямате общи сървъри",
+  "REPORT_SPAM": "Докладвай спам"
+}

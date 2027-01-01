@@ -43,7 +43,7 @@ export const PrivateChannelStart = ({ channel }: { channel: Channel }) => {
         {recipient?.system ? intl.string(t.SYSTEM_DM_EMPTY_MESSAGE) : intl.format(t.BEGINNING_DM, { username: name })}
       </ChannelWelcomeDescription>
 
-      {recipient && !recipient.system && <RecipientActions user={recipient} />}
+      {recipient && !recipient.system && <RecipientActions channel={channel} user={recipient} />}
     </ChannelWelcomeContainer>
   );
 };

@@ -16,7 +16,7 @@ const describeError = (error: unknown) => {
 };
 
 /** Walks through the steps of a report and keeps the answers, also when going back. */
-export const useReportFlow = (menu: ReportMenu, subject: ReportSubject) => {
+export const useReportFlow = (menu: ReportMenu, subject: ReportSubject, onSubmit?: () => void) => {
   const [nodeId, setNodeId] = useState(menu.root_node_id);
   const [history, setHistory] = useState<ReportStep[]>([]);
   const [answers, setAnswers] = useState<Record<number, ReportAnswers>>({});
@@ -65,6 +65,7 @@ export const useReportFlow = (menu: ReportMenu, subject: ReportSubject) => {
 
     try {
       await submitReport(menu, subject, [...history, getStep()]);
+      onSubmit?.();
       goTo(menu.success_node_id);
     } catch (caught) {
       setError(describeError(caught));

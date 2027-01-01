@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Bir kullanıcı adı gir",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Bu, gelen {incomingRequestCount, number} arkadaşlık isteğini temizleyecek. İsteği gönderen {incomingRequestCount, plural, one {kullanıcı} other {# kullanıcı}} bilgilendirilmeyecek.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Emin misin?",
-  "USER_ACTIONS_MENU_LABEL": "Kullanıcı Ayarları Eylemleri",
   "VIEW_FRIEND_REQUEST_NOTE": "İsteği Görüntüle"
 }

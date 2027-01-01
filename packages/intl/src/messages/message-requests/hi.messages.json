@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "मैसेज रिक्वेस्ट्स",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "यह मैसेज किसी ब्लॉक किए गए यूज़र से आया है.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "\"स्पैम नहीं\" मार्क करें",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "क्या ये मैसेज स्पैम था? आइए पता लगाएं और Discord के स्पैम फ़िल्टर को बेहतर बनाने में सहायता करें.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "पिछला मैसेज डिलीट कर दिया गया था.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "अब कोई पेंडिंग मैसेज रिक्वेस्ट नहीं हैं. तो फ़िलहाल Wumpus का मज़ा लें.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "मैसेज प्रीव्यू लोड करने में एरर.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "मैसेज इग्नोर किए गए यूज़र ने भेजा है.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "पेंडिंग फ्रेंड रिक्वेस्ट- {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "रिक्वेस्ट",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "DM को एक्सेप्ट करें",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "कोई स्पैम रिक्वेस्ट नहीं हैं. तो फ़िलहाल Wumpus का मज़ा लें.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "ओह! इस स्पैम मैसेज को अपडेट करते समय कुछ गड़बड़ हुई है. प्लीज़ कुछ देर इंतज़ार करने के बाद फिर से कोशिश करें.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "स्पैम - {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "स्पैम",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "स्पैम ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "DM को एक्सेप्ट करें",
+  "MESSAGE_REQUEST_IGNORE": "इग्नोर करें",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "अरे यार! इस मैसेज रिक्वेस्ट को अपडेट करते समय कुछ गड़बड़ हुई है. प्लीज़ कुछ देर इंतज़ार करने के बाद फिर से कोशिश करें.",
+  "NO_MUTUAL_GUILDS": "कोई कॉमन सर्वर नहीं",
+  "REPORT_SPAM": "स्पैम रिपोर्ट करें"
+}

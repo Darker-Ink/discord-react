@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Запити спілкування",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Повідомлення від заблокованого користувача.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Відмітити як не спам",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Це повідомлення було спамом? Розкажіть нам про це, щоб ми допрацювали фільтр спама в Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Останнє повідомлення видалено.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Поки відсутні запити спілкування, що очікують розгляду. Зате поки тут сидить Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Помилка завантаження попереднього перегляду повідомлення.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Повідомлення від проігнорованого користувача.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Запити на розгляді — {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Запити",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Прийняти ПП",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Поки тут немає запитів зі спамом. Зате тут сидить Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Ой! При оновленні цього повідомлення зі спамом щось пішло не так. Почекайте трохи та спробуйте ще раз.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Спам — {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Спам",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Спам ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Прийняти ПП",
+  "MESSAGE_REQUEST_IGNORE": "Iгнорувати",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Ой! При оновленні цього запиту спілкування щось пішло не так. Почекайте трохи та спробуйте ще раз.",
+  "NO_MUTUAL_GUILDS": "Немає спільних серверів",
+  "REPORT_SPAM": "Поскаржитися на спам"
+}

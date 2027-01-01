@@ -66,6 +66,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Entre un nom d'utilisateur",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Ceci effacera {incomingRequestCount, plural, one {# demande d'ami entrante} other {# demandes d'ami entrantes}}. {incomingRequestCount, plural, =1 {L'utilisateur qui l'a envoyée ne sera pas informé} other {les # utilisateurs qui les ont envoyées ne seront pas informés}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Confirmer ?",
-  "USER_ACTIONS_MENU_LABEL": "Actions des paramètres utilisateur",
   "VIEW_FRIEND_REQUEST_NOTE": "Voir la demande"
 }

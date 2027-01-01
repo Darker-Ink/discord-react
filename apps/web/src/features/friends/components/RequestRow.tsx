@@ -8,7 +8,7 @@ import { usePresence } from '@/shared/hooks/usePresence';
 import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import { PersonAction } from './PersonAction';
 import { PersonInfo } from './PersonInfo';
-import { PersonRow } from './PersonRow';
+import { PeopleListRow } from './PeopleListRow';
 import { RequestNote } from './RequestNote';
 import styles from './RequestRow.module.css';
 
@@ -40,7 +40,7 @@ export const RequestRow = (person: Person) => {
   };
 
   return (
-    <PersonRow user={user} label={rowLabel} onClick={() => openFullProfile(user)}>
+    <PeopleListRow user={user} label={rowLabel} onClick={() => openFullProfile(user)}>
       {(isHighlighted) => (
         <>
           <PersonInfo
@@ -97,6 +97,6 @@ export const RequestRow = (person: Person) => {
           </div>
         </>
       )}
-    </PersonRow>
+    </PeopleListRow>
   );
 };

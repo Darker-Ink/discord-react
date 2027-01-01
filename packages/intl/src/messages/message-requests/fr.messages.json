@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Demandes de message",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Message en provenance d'un utilisateur bloqué.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Indiquer qu'il ne s'agit pas de spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Ce message était-il un spam ? Aide Discord à mieux filtrer les spams en nous le faisant savoir.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Dernier message supprimé.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Il n'y a aucune demande de message en attente. Tiens, voilà Wumpus en attendant.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Erreur de chargement de l'aperçu du message.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Le message vient d'un utilisateur ignoré.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Demandes en attente - {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Demandes",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Accepter le MP",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Il n'y a aucune demande de spam. Tiens, voilà Wumpus en attendant.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Oh oh, une erreur s'est produite lors de la mise à jour de ce message de spam. Réessaie un peu plus tard.",
+  "MESSAGE_REQUEST_ACCEPT": "Accepter le MP",
+  "MESSAGE_REQUEST_IGNORE": "Ignorer",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Oh oh, une erreur s'est produite lors de la mise à jour de cette demande de message. Essaie à nouveau un peu plus tard.",
+  "NO_MUTUAL_GUILDS": "Aucun serveur en commun",
+  "REPORT_SPAM": "Signaler un spam"
+}

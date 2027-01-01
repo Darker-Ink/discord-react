@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Introduce un nombre de usuario",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Esto borrará {incomingRequestCount, plural, one {# solicitud de amistad entrante} other {# solicitudes de amistad entrantes}}. No se informará de ello {incomingRequestCount, plural, one {al usuario que la envió} other {a los # usuarios que las enviaron}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "¿Seguro?",
-  "USER_ACTIONS_MENU_LABEL": "Acciones de Ajustes de usuario",
   "VIEW_FRIEND_REQUEST_NOTE": "Ver solicitud"
 }

@@ -1,0 +1,21 @@
+{
+  "MESSAGE_REQUESTS": "Żądania dotyczące wiadomości",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Wiadomość pochodzi od zablokowanego użytkownika.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "To nie jest spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Czy ta wiadomość była spamem? Daj nam znać i pomóż w doskonaleniu filtra spamu Discorda.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Ostatnia wiadomość została usunięta.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Jak na razie nie masz żadnych żądań dotyczących wiadomości. Masz Wumpusa na pocieszenie.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Błąd podczas ładowania podglądu wiadomości.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Wiadomość pochodzi od zignorowanego użytkownika.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Oczekujące zaproszenia – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Żądania",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Akceptuj prywatną wiadomość",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Brak żądań oznaczonych jako spam. Masz Wumpusa na pocieszenie.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Ups! Coś poszło nie tak podczas aktualizacji tego żądania dotyczącego wiadomości oznaczonej jako spam. Zaczekaj chwilę i spróbuj ponownie.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUEST_ACCEPT": "Akceptuj prywatną wiadomość",
+  "MESSAGE_REQUEST_IGNORE": "Ignoruj",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Ups! Coś poszło nie tak podczas aktualizacji tego żądania dotyczącego wiadomości. Zaczekaj chwilę i spróbuj ponownie.",
+  "NO_MUTUAL_GUILDS": "Brak wspólnych serwerów",
+  "REPORT_SPAM": "Zgłoś spam"
+}

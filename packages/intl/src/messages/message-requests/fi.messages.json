@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Viestipyynnöt",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Viesti on estetyltä käyttäjältä.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Merkitse ei-roskapostiksi",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Oliko tämä viesti roskapostia? Kerro meille ja auta parantamaan Discordin roskapostisuodatusta.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Edellinen viesti on poistettu.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Ei odottavia viestipyyntöjä. Tässä on Wumpus toistaiseksi.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Virhe viestin esikatselun latauksessa.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Viesti on ohitetulta käyttäjältä.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Odottavia pyyntöjä – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Pyynnöt",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Hyväksy yksityisviesti",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Ei odottavia roskaviestipyyntöjä. Tässä on Wumpus toistaiseksi.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Jokin meni vikaan tämän roskapostiviestin päivityksessä. Odota hetki ja yritä sitten uudelleen.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Roskaviestit – {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Roskapostitus",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Roskaviestit ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Hyväksy yksityisviesti",
+  "MESSAGE_REQUEST_IGNORE": "Hylkää",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Jokin meni vikaan tämän viestipyynnön päivityksessä. Odota hetki ja yritä sitten uudelleen.",
+  "NO_MUTUAL_GUILDS": "Ei yhteisiä palvelimia",
+  "REPORT_SPAM": "Ilmoita roskapostiviesteistä"
+}

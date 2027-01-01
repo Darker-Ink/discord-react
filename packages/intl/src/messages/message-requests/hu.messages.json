@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Üzenetkérelmek",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Az üzenet letiltott felhasználótól érkezett.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Megjelölés nem levélszemétként",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Ez egy kéretlen üzenet volt? Add a tudtunkra, és segíts nekünk a Discord kéretlenlevél-szűrőjének fejlesztésében.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Az utolsó üzenet törölve.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Nincsenek függőben lévő üzenetkérelmeid. Egyelőre Wumpusszal kell megelégedned.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Hiba az üzenet előnézetének betöltésekor.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Az üzenet mellőzött felhasználótól származik.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Függőben lévő kérelmek – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Kérelmek",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Közvetlen üzenet fogadása",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Nincsenek levélszemét-kérelmek. Egyelőre Wumpusszal kell beérned.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Hajaj! A levélszemét üzenet frissítése során hiba történt. Kérjük, várj egy kicsit, majd próbáld meg újra.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Levélszemét – {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Levélszemét",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Levélszemét ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Közvetlen üzenet fogadása",
+  "MESSAGE_REQUEST_IGNORE": "Mellőzés",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Hajaj! Az üzenetkérelem frissítése során hiba történt. Kérjük, várj egy kicsit, majd próbáld meg újra.",
+  "NO_MUTUAL_GUILDS": "Nincs közös szerver",
+  "REPORT_SPAM": "Spam jelentése"
+}

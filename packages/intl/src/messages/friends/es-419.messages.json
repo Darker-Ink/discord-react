@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Ingresa un nombre de usuario",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Esto eliminará {incomingRequestCount, plural, one {# solicitud de amistad entrante} other {# solicitudes de amistad entrantes}}. {incomingRequestCount, plural, one {El usuario que la envió no será notificado} other {# Los usuarios que las enviaron no serán notificados}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "¿Realmente quieres desactivarlos?",
-  "USER_ACTIONS_MENU_LABEL": "Acciones de los ajustes de usuario",
   "VIEW_FRIEND_REQUEST_NOTE": "Ver solicitud"
 }

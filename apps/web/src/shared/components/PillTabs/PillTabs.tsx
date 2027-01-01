@@ -1,12 +1,31 @@
 import clsx from 'clsx';
 import { Clickable, NumberBadge, Text } from 'discord-mana';
 import { useRef, type KeyboardEvent } from 'react';
-import { intl, t } from '@discord-react/intl';
-import { useFriendsTabs } from '@/features/friends/hooks/useFriendsTabs';
-import { setFriendsTab, useFriendsTab } from '@/features/friends/lib/friendsTab';
-import styles from './FriendsTabs.module.css';
+import styles from './PillTabs.module.css';
 
-export const FRIENDS_PANEL_ID = 'friends-panel';
+export interface PillTab<Id extends string = string> {
+  id: Id;
+  label: string;
+
+  /** What screen readers say when it's more than the label. */
+  description?: string;
+
+  /** In a red badge. */
+  count?: number;
+
+  /** Looks like a button until it's open. */
+  isAction?: boolean;
+}
+
+interface PillTabsProps<Id extends string> {
+  /** Of the element with what's in the open tab. */
+  panelId: string;
+
+  label: string;
+  tabs: PillTab<Id>[];
+  selectedId: Id;
+  onSelect: (id: Id) => void;
+}
 
 /** Where a key moves the focus to, from the tab at `index`. */
 const getNextIndex = (key: string, index: number, count: number) => {
@@ -28,10 +47,9 @@ const getNextIndex = (key: string, index: number, count: number) => {
   }
 };
 
-export const FriendsTabs = () => {
+/** The tabs in the bar at the top of a page. */
+export const PillTabs = <Id extends string>({ panelId, label, tabs, selectedId, onSelect }: PillTabsProps<Id>) => {
   const listRef = useRef<HTMLDivElement>(null);
-  const tabs = useFriendsTabs();
-  const selected = useFriendsTab();
 
   const moveFocus = (event: KeyboardEvent) => {
     const items = [...(listRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])];
@@ -50,25 +68,25 @@ export const FriendsTabs = () => {
       className={styles.tabs}
       role="tablist"
       aria-orientation="horizontal"
-      aria-label={intl.string(t.FRIENDS)}
+      aria-label={label}
       onKeyDown={moveFocus}
     >
-      {tabs.map(({ id, label, description, count = 0 }) => {
-        const isSelected = id === selected;
+      {tabs.map(({ id, label: text, description, count = 0, isAction }) => {
+        const isSelected = id === selectedId;
 
         return (
           <Clickable
             key={id}
-            className={clsx(styles.tab, isSelected && styles.selected, id === 'add' && styles.add)}
+            className={clsx(styles.tab, isSelected && styles.selected, isAction && styles.action)}
             role="tab"
             tabIndex={isSelected ? 0 : -1}
-            aria-label={description ?? (id === 'add' ? label : undefined)}
+            aria-label={description}
             aria-selected={isSelected}
-            aria-controls={isSelected ? FRIENDS_PANEL_ID : undefined}
-            onClick={() => setFriendsTab(id)}
+            aria-controls={isSelected ? panelId : undefined}
+            onClick={() => onSelect(id)}
           >
             <Text className={styles.label} variant="body-md/medium" color="none">
-              {label}
+              {text}
               {count > 0 && <NumberBadge className={styles.badge} count={count} />}
             </Text>
           </Clickable>

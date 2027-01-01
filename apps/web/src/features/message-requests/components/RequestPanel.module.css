@@ -1,0 +1,18 @@
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: var(--background-mod-normal);
+}
+
+.button {
+  flex-shrink: 0;
+  margin-inline-start: 12px;
+}

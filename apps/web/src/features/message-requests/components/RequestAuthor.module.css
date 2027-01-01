@@ -1,0 +1,90 @@
+.author {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.avatar {
+  flex-shrink: 0;
+  margin-inline-end: 12px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 25%;
+  margin-inline-end: var(--space-16);
+  overflow: hidden;
+}
+
+.line {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.names {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.username {
+  margin-inline-start: 5px;
+  color: var(--text-muted);
+}
+
+.time {
+  white-space: nowrap;
+}
+
+/* One of the two is pushed out by the other. */
+.roll {
+  position: relative;
+  contain: paint;
+}
+
+.message,
+.servers {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.message,
+.highlighted .servers {
+  opacity: 0;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  transform: translateY(107%);
+}
+
+.highlighted .message {
+  opacity: 1;
+  transform: none;
+}
+
+.highlighted .servers {
+  transform: translateY(-107%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message,
+  .servers {
+    transition: none;
+  }
+}

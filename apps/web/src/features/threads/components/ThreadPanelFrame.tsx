@@ -1,23 +1,28 @@
 import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { MIN_PANEL_WIDTH, setPanelWidth, usePanelWidth } from '@/features/threads/lib/panelWidth';
+import { MIN_PANEL_WIDTH, setPanelWidth, usePanelWidth, type PanelKind } from '@/features/threads/lib/panelWidth';
 import { useWindowWidth } from '@/shared/hooks/useWindowWidth';
 import styles from './ThreadPanelFrame.module.css';
 
-/** What the lists and the channel keep, in pixels. */
-const RESERVED_WIDTH = 690;
+/** What the lists and the page keep, in pixels. */
+const RESERVED_WIDTHS: Record<PanelKind, number> = { thread: 690, messageRequest: 1025 };
 
 const KEYBOARD_STEP = 10;
 
+interface ThreadPanelFrameProps {
+  kind?: PanelKind;
+  children: ReactNode;
+}
+
 /** Next to the channel, or over it when there isn't enough room for both. Its edge can be dragged. */
-export const ThreadPanelFrame = ({ children }: { children: ReactNode }) => {
+export const ThreadPanelFrame = ({ kind = 'thread', children }: ThreadPanelFrameProps) => {
   const frameRef = useRef<HTMLDivElement>(null);
-  const maxWidth = useWindowWidth() - RESERVED_WIDTH;
+  const maxWidth = useWindowWidth() - RESERVED_WIDTHS[kind];
   const isFloating = maxWidth <= MIN_PANEL_WIDTH;
 
   const clamp = (width: number) => Math.max(Math.min(width, maxWidth), MIN_PANEL_WIDTH);
-  const width = clamp(usePanelWidth());
+  const width = clamp(usePanelWidth(kind));
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.button === 0) {
@@ -28,7 +33,7 @@ export const ThreadPanelFrame = ({ children }: { children: ReactNode }) => {
 
   const handlePointerMove = ({ currentTarget, pointerId, clientX }: PointerEvent<HTMLElement>) => {
     if (currentTarget.hasPointerCapture(pointerId)) {
-      setPanelWidth(clamp((frameRef.current?.getBoundingClientRect().right ?? 0) - clientX));
+      setPanelWidth(kind, clamp((frameRef.current?.getBoundingClientRect().right ?? 0) - clientX));
     }
   };
 
@@ -37,7 +42,7 @@ export const ThreadPanelFrame = ({ children }: { children: ReactNode }) => {
 
     if (change) {
       event.preventDefault();
-      setPanelWidth(clamp(width + change));
+      setPanelWidth(kind, clamp(width + change));
     }
   };
 

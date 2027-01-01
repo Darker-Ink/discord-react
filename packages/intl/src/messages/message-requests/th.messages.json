@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "คำขอข้อความ",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "ข้อความมาจากผู้ใช้ที่ถูกบล็อก",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "ทำเครื่องหมายว่าไม่ใช่สแปม",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "ข้อความนี้เป็นสแปมหรือไม่ แจ้งให้เราทราบและช่วยปรับปรุงตัวกรองสแปมของ Discord",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "ข้อความสุดท้ายถูกลบแล้ว",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "ไม่มีคำขอข้อความที่รอดำเนินการ เอาเจ้า Wumpus ไปก่อนนะ",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "เกิดข้อผิดพลาดในการโหลดตัวอย่างข้อความ",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "ข้อความมาจากผู้ใช้ที่ถูกลบคำขอ",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "คำขอที่รอดำเนินการ - {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "คำขอ",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "ยอมรับ DM",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "ไม่มีคำขอสแปม เอาเจ้า Wumpus ไปก่อนนะ",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "โอ๊ะโอ! เกิดข้อผิดพลาดขณะอัปเดตสแปมข้อความนี้ โปรดรอสักครู่และลองอีกครั้ง",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "สแปม - {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "สแปม",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "สแปม ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "ยอมรับ DM",
+  "MESSAGE_REQUEST_IGNORE": "ลบคำขอ",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "โอ๊ะโอ! เกิดข้อผิดพลาดขณะอัปเดตคำขอข้อความนี้ โปรดรอสักครู่และลองอีกครั้ง",
+  "NO_MUTUAL_GUILDS": "ไม่มีเซิร์ฟเวอร์ร่วมกัน",
+  "REPORT_SPAM": "รายงานสแปม"
+}

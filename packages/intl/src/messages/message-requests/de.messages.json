@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Nachrichtenanfragen",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Die Nachricht ist von einem blockierten Nutzer.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Als „Kein Spam“ markieren",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "War diese Nachricht Spam? Gib uns Bescheid und hilf dabei, Discords Spamfilter zu verbessern.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Die letzte Nachricht wurde gelöscht.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Es gibt momentan keine ausstehenden Nachrichtenanfragen. Deshalb ist hier erstmal Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Fehler beim Laden der Nachrichtenvorschau.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Nachricht stammt von einem ignorierten Benutzer.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Ausstehende Anfragen – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Anfragen",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Direktnachricht annehmen",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Es gibt keine Spamanfragen. Deshalb ist hier erst mal Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Oh-oh! Beim Aktualisieren dieser Spam-Nachricht ist etwas schiefgegangen. Bitte warte einen Moment und versuch es erneut.",
+  "MESSAGE_REQUEST_ACCEPT": "DM akzeptieren",
+  "MESSAGE_REQUEST_IGNORE": "Ignorieren",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Oh-oh! Beim Aktualisieren dieser Nachrichtenanfrage ist etwas schiefgegangen. Bitte warte einen Moment und versuch es erneut.",
+  "NO_MUTUAL_GUILDS": "Keine gemeinsamen Server",
+  "REPORT_SPAM": "Spam melden"
+}

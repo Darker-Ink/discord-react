@@ -1,5 +1,7 @@
 import { intl, t } from '@discord-react/intl';
 import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
+import { useRoute } from 'wouter';
+import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuild } from '@/shared/hooks/useEntities';
 import styles from './TitleBar.module.css';
@@ -37,11 +39,13 @@ const GuildTitle = ({ guildId }: { guildId: string }) => {
 
 export const TitleBar = () => {
   const { guildId, channelId } = useCurrentRoute();
+  const [hasNoTitle] = useRoute(MESSAGE_REQUESTS_PATH);
 
   return (
     <header className={styles.bar}>
       <div className={styles.title}>
-        {guildId ? <GuildTitle guildId={guildId} /> : <PrivateTitle isChannel={channelId !== null} />}
+        {guildId && <GuildTitle guildId={guildId} />}
+        {!guildId && !hasNoTitle && <PrivateTitle isChannel={channelId !== null} />}
       </div>
 
       <TitleBarButtons />

@@ -79,6 +79,5 @@ export default defineMessages({
   REDESIGN_CLEAR_INCOMING_REQUESTS_BODY:
     "This will clear {incomingRequestCount, plural, one {# incoming friend request} other {# incoming friend requests}}. The {incomingRequestCount, plural, one {user} other {# users}} who sent them won't be informed.",
   REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE: 'Are you sure?',
-  USER_ACTIONS_MENU_LABEL: 'User Settings Actions',
   VIEW_FRIEND_REQUEST_NOTE: 'View Request',
 });

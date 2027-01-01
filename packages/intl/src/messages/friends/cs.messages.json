@@ -66,6 +66,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Zadej uživatelské jméno",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Tím se vymažou všechny příchozí žádosti o přátelství (celkem {incomingRequestCount, number}). {incomingRequestCount, plural, one {Uživatel, který žádost odeslal, nebude informován.} other {Uživatelé (celkem #), kteří žádost odeslali, nebudou informováni.}}",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Určitě to chceš udělat?",
-  "USER_ACTIONS_MENU_LABEL": "Akce uživatelských nastavení",
   "VIEW_FRIEND_REQUEST_NOTE": "Zobrazit žádost"
 }

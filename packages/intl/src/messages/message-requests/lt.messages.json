@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "Žinučių užklausos",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Ši žinutė – iš užblokuoto naudotojo.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Pažymėti, kad tai ne brukalas",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Ar ši žinutė yra brukalas? Pranešk mums ir padėk patobulinti Discord brukalo filtravimą.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Paskutinė žinutė buvo pašalinta.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Nėra žinučių užklausų, laukiančių patvirtinimo. Bet štai Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Klaida įkeliant žinutės peržiūrą.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Ši žinutė – iš ignoruojamo naudotojo.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Laukiantys prašymai – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Užklausos",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Priimti AŽ",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Nėra brukalo užklausų. Bet štai Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "O ne, atnaujinant šią brukalo žinutę iškilo problema. Šiek tiek palauk ir bandyk dar kartą.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Brukalas – {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "Brukalas",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "Brukalas ({count})",
+  "MESSAGE_REQUEST_ACCEPT": "Priimti AŽ",
+  "MESSAGE_REQUEST_IGNORE": "Ignoruoti",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "O ne, atnaujinant šią žinučių užklausą iškilo problema. Šiek tiek palauk ir bandyk dar kartą.",
+  "NO_MUTUAL_GUILDS": "Nėra bendrų serverių",
+  "REPORT_SPAM": "Pranešti apie brukalą"
+}

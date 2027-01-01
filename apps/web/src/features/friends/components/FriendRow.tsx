@@ -9,7 +9,7 @@ import { FriendMenu } from './FriendMenu';
 import styles from './FriendRow.module.css';
 import { PersonAction } from './PersonAction';
 import { PersonInfo } from './PersonInfo';
-import { PersonRow } from './PersonRow';
+import { PeopleListRow } from './PeopleListRow';
 import { PersonStatus } from './PersonStatus';
 
 /** A friend, with what they're doing. */
@@ -28,7 +28,7 @@ export const FriendRow = ({ user, relationship }: Person) => {
 
   return (
     <>
-      <PersonRow
+      <PeopleListRow
         user={user}
         label={intl.formatToPlainString(t.FRIENDS_ROW_ACCESSIBILITY_LABEL_OPEN_DM, { name })}
         isActive={menu !== null}
@@ -69,7 +69,7 @@ export const FriendRow = ({ user, relationship }: Person) => {
             </div>
           </>
         )}
-      </PersonRow>
+      </PeopleListRow>
 
       {menu}
     </>

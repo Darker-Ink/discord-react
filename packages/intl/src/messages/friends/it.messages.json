@@ -65,6 +65,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Inserisci un nome utente",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Confermando eliminerai {incomingRequestCount, plural, one {# richiesta di amicizia in arrivo} other {# richieste di amicizia in arrivo}}. Non informeremo {incomingRequestCount, plural, one {il mittente} other {i # mittenti}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Confermi?",
-  "USER_ACTIONS_MENU_LABEL": "Azioni Impostazioni utente",
   "VIEW_FRIEND_REQUEST_NOTE": "Visualizza richiesta"
 }

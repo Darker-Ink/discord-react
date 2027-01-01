@@ -1,0 +1,21 @@
+{
+  "MESSAGE_REQUESTS": "Zahtjevi za poruke",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "Poruka od blokiranog korisnika.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Označi kao Nije spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Je li ta poruka spam? Obavijesti nas i pomozi u poboljšanju Discordova filtriranja spama.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "Posljednja poruka je izbrisana.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Nema zahtjeva za poruke na čekanju. U međuvremenu, evo ti Wumpus.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Greška pri učitavanju pretpregleda poruke.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "Poruka dolazi od ignoriranog korisnika.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Zahtjeva na čekanju – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Zahtjevi",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Prihvati direktnu poruku",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Nema zahtjeva za spam. U međuvremenu, evo ti Wumpus.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Jao nama! Tijekom ažuriranja ove spam poruke nešto je pošlo krivo. Pričekaj trenutak i kreni ponovo.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "Spam – {count}",
+  "MESSAGE_REQUEST_ACCEPT": "Prihvati direktnu poruku",
+  "MESSAGE_REQUEST_IGNORE": "Ignoriraj",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Jao nama! Tijekom rješavanja ovog zahtjeva za porukom nešto je pošlo krivo. Pričekaj trenutak i kreni ponovo.",
+  "NO_MUTUAL_GUILDS": "Nemate zajedničkih servera",
+  "REPORT_SPAM": "Prijavi spam"
+}

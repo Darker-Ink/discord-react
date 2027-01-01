@@ -67,6 +67,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Unesi korisničko ime",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Time ćeš obrisati {incomingRequestCount, plural, one {# dolazni zahtjev za prijateljstvo} few { dolazna zahtjeva za prijateljstvo} other {# dolaznih zahtjeva za prijateljstvo}}. {incomingRequestCount, plural, one {Korisnik koji ga je poslao neće biti obaviješten o tome} other {## korisnika koji su ga poslali neće dobiti obavijest o tome}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Sigurno to želiš?",
-  "USER_ACTIONS_MENU_LABEL": "Radnje vezane uz korisničke postavke",
   "VIEW_FRIEND_REQUEST_NOTE": "Prikaži zahtjev"
 }

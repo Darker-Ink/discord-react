@@ -65,6 +65,5 @@
   "POMELO_ADD_FRIEND_PLACEHOLDER": "Introdu un nume de utilizator",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_BODY": "Această acțiune va elimina {incomingRequestCount, plural, one {# cerere de prietenie primită} other {# cereri de prietenie primite}}. {incomingRequestCount, plural, one {Utilizatorul care a trimis-o nu va fi informat} other {Cei # utilizatori care le-au trimis nu vor fi informați}}.",
   "REDESIGN_CLEAR_INCOMING_REQUESTS_TITLE": "Sigur?",
-  "USER_ACTIONS_MENU_LABEL": "Acțiuni pentru setări utilizator",
   "VIEW_FRIEND_REQUEST_NOTE": "Vezi cererea"
 }

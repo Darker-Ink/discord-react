@@ -30,11 +30,12 @@
 }
 
 .tag {
+  flex-shrink: 0;
   margin-inline-start: 4px;
 }
 
 .username {
-  margin-inline-start: 4px;
+  margin-inline-start: 5px;
   color: var(--text-default);
   font-size: 14px;
   line-height: 16px;

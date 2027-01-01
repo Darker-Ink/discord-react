@@ -1,0 +1,23 @@
+{
+  "MESSAGE_REQUESTS": "메시지 요청",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "차단된 사용자가 보낸 메시지예요.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "스팸 아님으로 표시하기",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "이 메시지는 스팸인가요? Discord 스팸 필터링을 개선할 수 있도록 알려주세요.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "마지막 메시지가 삭제되었어요.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "대기 중인 메시지 요청이 없네요. 그래도 옆에 Wumpus는 있네요.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "메시지 미리 보기 불러오기 오류.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "무시한 사용자가 보낸 메시지예요.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "수락 대기 중 — {count}명",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "요청",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "다이렉트 메시지 수락",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "스팸 요청이 없네요. 그래도 옆에 Wumpus는 있네요.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "이런! 스팸 메시지를 업데이트하는 중 무언가가 잘못됐어요. 잠시 후 다시 시도하세요.",
+  "MESSAGE_REQUESTS_SPAM_HEADER": "스팸 - {count}",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE": "스팸",
+  "MESSAGE_REQUESTS_SPAM_TAB_TITLE_WITH_COUNT": "스팸({count})",
+  "MESSAGE_REQUEST_ACCEPT": "다이렉트 메시지 수락",
+  "MESSAGE_REQUEST_IGNORE": "거절",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "이런! 메시지 요청을 업데이트하는 중 무언가가 잘못됐어요. 잠시 후 다시 시도하세요.",
+  "NO_MUTUAL_GUILDS": "같이 있는 서버가 없음.",
+  "REPORT_SPAM": "스팸 신고"
+}

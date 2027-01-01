@@ -23,6 +23,11 @@ export const openReportMessage = (message: Message, onDone?: () => void) => {
   });
 };
 
+/** For the message of someone who wrote for the first time. */
+export const openReportFirstMessage = (message: Message, onSubmit: () => void) => {
+  return openReport({ name: 'first_dm', message: toModalMessage(message) }, { onSubmit });
+};
+
 interface DeleteOptions {
   /** Says that holding shift skips the question, so not when it came from the keyboard. */
   showShiftTip?: boolean;

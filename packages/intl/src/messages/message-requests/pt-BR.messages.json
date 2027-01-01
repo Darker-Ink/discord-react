@@ -1,0 +1,20 @@
+{
+  "MESSAGE_REQUESTS": "Solicitações de mensagens",
+  "MESSAGE_REQUESTS_BLOCKED_MESSAGE": "A mensagem é de um usuário bloqueado.",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_BUTTON": "Não é spam",
+  "MESSAGE_REQUESTS_CHANNEL_SIDEBAR_HAM_HEADER": "Essa mensagem era um spam? Conte para nós e ajude a melhorar a filtragem de spam do Discord.",
+  "MESSAGE_REQUESTS_DELETED_MESSAGE": "A última mensagem foi excluída.",
+  "MESSAGE_REQUESTS_EMPTY_STATE_BODY": "Não há pedidos de mensagem pendentes. Fique com o Wumpus enquanto isso.",
+  "MESSAGE_REQUESTS_ERROR_LOADING_PREVIEW": "Erro ao carregar prévia da mensagem.",
+  "MESSAGE_REQUESTS_IGNORED_MESSAGE": "A mensagem é de um usuário ignorado.",
+  "MESSAGE_REQUESTS_PAGE_TITLE_WITH_COUNT": "Pedidos pendentes – {count}",
+  "MESSAGE_REQUESTS_REQUESTS_TAB_TITLE": "Pedidos",
+  "MESSAGE_REQUESTS_SPAM_ACCEPT": "Aceitar DM",
+  "MESSAGE_REQUESTS_SPAM_EMPTY_STATE_BODY": "Não há spam não aceito. Fique com o Wumpus enquanto isso.",
+  "MESSAGE_REQUESTS_SPAM_ERROR_ALERT_TITLE": "Ah, não! Deu algo errado enquanto atualizávamos esta mensagem de spam. Espere um momento e tente novamente.",
+  "MESSAGE_REQUEST_ACCEPT": "Aceitar DM",
+  "MESSAGE_REQUEST_IGNORE": "Ignorar",
+  "MESSAGE_REQUEST_REQUEST_ERROR_ALERT_TITLE": "Ah, não! Deu algo errado enquanto atualizávamos sua solicitação de mensagem. Espere um momento e tente novamente.",
+  "NO_MUTUAL_GUILDS": "Nenhum servidor em comum",
+  "REPORT_SPAM": "Denunciar Spam"
+}

@@ -10,6 +10,9 @@ import { ReportStepView } from './ReportStepView';
 interface ReportModalProps extends ModalRenderProps {
   menu: ReportMenu;
   subject: ReportSubject;
+
+  /** After it was sent. */
+  onSubmit?: () => void;
 }
 
 /** Some steps report on their own once they're shown. */
@@ -24,8 +27,8 @@ const useAutoSubmit = (menu: ReportMenu, subject: ReportSubject, { nodeId, histo
   });
 };
 
-export const ReportModal = ({ menu, subject, transitionState, onClose }: ReportModalProps) => {
-  const flow = useReportFlow(menu, subject);
+export const ReportModal = ({ menu, subject, onSubmit, transitionState, onClose }: ReportModalProps) => {
+  const flow = useReportFlow(menu, subject, onSubmit);
 
   useAutoSubmit(menu, subject, flow);
 
