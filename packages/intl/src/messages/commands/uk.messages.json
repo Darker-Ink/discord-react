@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Введіть не менше {minimum} символів.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Введіть від {minimum} до {maximum} символів.",
   "COMMAND_VALIDATION_USER_ERROR": "Недійсний користувач.",
-  "FREQUENTLY_USED": "Часто вживані"
+  "FREQUENTLY_USED": "Часто вживані",
+  "FREQUENTLY_USED_COMMANDS": "Часто вживані команди",
+  "MANAGE_SERVER_INTEGRATION": "Керування інтеграцією сервера",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Керувати програмою",
+  "SEARCH_COMMANDS": "Пошук команд"
 }

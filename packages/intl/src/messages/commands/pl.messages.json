@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Liczba znaków musi wynosić przynajmniej {minimum}.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Wprowadź od {minimum} do {maximum} znaków.",
   "COMMAND_VALIDATION_USER_ERROR": "Nieprawidłowy użytkownik.",
-  "FREQUENTLY_USED": "Często używane"
+  "FREQUENTLY_USED": "Często używane",
+  "FREQUENTLY_USED_COMMANDS": "Często używane polecenia",
+  "MANAGE_SERVER_INTEGRATION": "Zarządzaj integracją serwera",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Zarządzaj aplikacją",
+  "SEARCH_COMMANDS": "Szukaj poleceń"
 }

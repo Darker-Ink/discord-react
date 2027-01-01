@@ -87,9 +87,12 @@ export {
   ApplicationCommandSectionType,
   ApplicationCommandType,
   BuiltInSectionId,
+  CommandScoreMethod,
   buildApplicationCommands,
   buildApplicationCommandSection,
   getCommandOptionText,
+  getFrequentCommands,
+  getSectionName,
   queryApplicationCommands,
   toInteractionOptions,
   validateCommandOption,
@@ -102,10 +105,13 @@ export {
   type ApplicationCommandOption,
   type ApplicationCommandOptionChoice,
   type ApplicationCommandSection,
+  type ApplicationCommandSectionResult,
   type CommandOptionError,
   type CommandOptionValidationResult,
   type CommandOptionValuePart,
   type CommandOptionValues,
+  type CommandUseScore,
+  type ScoredApplicationCommand,
 } from './core/applicationCommands';
 export type { ApplicationCommandAutocompleteRequest } from './core/context';
 export { MessageUploads, type MessageUploadsProps } from './components/ChannelTextArea/MessageUploads';

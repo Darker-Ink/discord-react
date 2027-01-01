@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Inserisci {minimum} o più caratteri.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Inserisci un numero di caratteri compreso tra {minimum} e {maximum}.",
   "COMMAND_VALIDATION_USER_ERROR": "Utente non valido.",
-  "FREQUENTLY_USED": "Utilizzate di frequente"
+  "FREQUENTLY_USED": "Utilizzate di frequente",
+  "FREQUENTLY_USED_COMMANDS": "Comandi usati frequentemente",
+  "MANAGE_SERVER_INTEGRATION": "Gestisci l'integrazione del server",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Gestisci app",
+  "SEARCH_COMMANDS": "Cerca comandi"
 }

@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Συμπλήρωσε {minimum} ή περισσότερους χαρακτήρες.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Συμπλήρωσε από {minimum} έως και {maximum} χαρακτήρες.",
   "COMMAND_VALIDATION_USER_ERROR": "Μη έγκυρος χρήστης.",
-  "FREQUENTLY_USED": "Χρησιμοποιούνται συχνά"
+  "FREQUENTLY_USED": "Χρησιμοποιούνται συχνά",
+  "FREQUENTLY_USED_COMMANDS": "Συχνά χρησιμοποιούμενες Εντολές",
+  "MANAGE_SERVER_INTEGRATION": "Διαχείριση ενσωμάτωσης διακομιστή",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Διαχείριση εφαρμογής",
+  "SEARCH_COMMANDS": "Αναζήτηση εντολών"
 }

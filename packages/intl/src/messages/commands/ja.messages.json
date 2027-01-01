@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "{minimum}文字以上である必要があります。",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "{minimum}～{maximum}文字である必要があります。",
   "COMMAND_VALIDATION_USER_ERROR": "有効なユーザーではありません。",
-  "FREQUENTLY_USED": "よく使うスラッシュコマンド"
+  "FREQUENTLY_USED": "よく使うスラッシュコマンド",
+  "FREQUENTLY_USED_COMMANDS": "よく使われるコマンド",
+  "MANAGE_SERVER_INTEGRATION": "サーバー連携を管理",
+  "MANAGE_YOUR_AUTHORIZED_APP": "アプリを管理",
+  "SEARCH_COMMANDS": "コマンドを検索"
 }

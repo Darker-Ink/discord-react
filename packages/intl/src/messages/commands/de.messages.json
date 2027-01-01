@@ -22,5 +22,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Gib {minimum} oder mehr Zeichen ein.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Gib zwischen {minimum} und {maximum} Zeichen ein.",
   "COMMAND_VALIDATION_USER_ERROR": "Kein gültiger Nutzer.",
-  "FREQUENTLY_USED": "Häufig verwendet"
+  "FREQUENTLY_USED": "Häufig verwendet",
+  "FREQUENTLY_USED_COMMANDS": "Häufig verwendete Befehle",
+  "MANAGE_SERVER_INTEGRATION": "Server-Integration verwalten",
+  "MANAGE_YOUR_AUTHORIZED_APP": "App verwalten",
+  "SEARCH_COMMANDS": "Befehle durchsuchen"
 }

@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "A megadott karakterek számának legalább ennyinek kell lennie: {minimum}.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "A megadott karakterek számának {minimum} és {maximum} közé kell esnie.",
   "COMMAND_VALIDATION_USER_ERROR": "Érvénytelen felhasználó.",
-  "FREQUENTLY_USED": "Gyakran használt"
+  "FREQUENTLY_USED": "Gyakran használt",
+  "FREQUENTLY_USED_COMMANDS": "Gyakran használt parancsok",
+  "MANAGE_SERVER_INTEGRATION": "Szerverintegráció kezelése",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Alkalmazás kezelése",
+  "SEARCH_COMMANDS": "Parancsok keresése"
 }

@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Въведи {minimum} или повече знаци.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Въведи между {minimum} и {maximum} знака.",
   "COMMAND_VALIDATION_USER_ERROR": "Това не е валиден потребител.",
-  "FREQUENTLY_USED": "Често използвани"
+  "FREQUENTLY_USED": "Често използвани",
+  "FREQUENTLY_USED_COMMANDS": "Често използвани команди",
+  "MANAGE_SERVER_INTEGRATION": "Управление на интегрирането на сървър",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Управление на приложението",
+  "SEARCH_COMMANDS": "Команди за търсене"
 }

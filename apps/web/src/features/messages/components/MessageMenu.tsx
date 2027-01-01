@@ -1,6 +1,7 @@
 import type { Message } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import {
+  ApplicationCommandType,
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,
   BookmarkOutlineIcon,
@@ -24,6 +25,7 @@ import {
   type MenuIconComponent,
   type MenuItemProps,
 } from 'discord-mana';
+import { useCommandsItem } from '@/features/commands';
 import { startEditing } from '@/features/composer';
 import { messageModals, openEndPoll, openForward, openReactions, openReportMessage } from '@/features/message-modals';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
@@ -86,7 +88,9 @@ const renderTargetItems = ({ selection, link }: MenuTarget) => (
 export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
   const { guildId, viewer, channelAbilities } = useMessageContext();
   const { id, channel_id: channelId, content, pinned, sendState } = message;
-  const reactions = useMenuReactions(useChannel(channelId));
+  const channel = useChannel(channelId);
+  const reactions = useMenuReactions(channel);
+  const apps = useCommandsItem({ type: ApplicationCommandType.MESSAGE, targetId: id, channel });
   const quickReactions = reactions.filter(({ name }) => !NOT_QUICK.includes(name)).slice(0, QUICK_REACTIONS);
   const isDeveloper = useDeveloperMode();
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
@@ -128,7 +132,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
 
         {abilities.canForward && renderItem(t.FOR_LATER_SAVE, BookmarkOutlineIcon)}
         {abilities.canForward && renderItem(t.MESSAGE_REMINDERS_CREATE, ChevronSmallRightIcon)}
-        {abilities.canForward && renderItem(t.APPS, ChevronSmallRightIcon)}
+        {apps}
 
         {sendState === 'failed' && (
           <MenuItem id="resend" label={intl.string(t.RESEND_MESSAGE)} action={() => retry(message)} />

@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Bruk {minimum} eller flere tegn.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Bruk mellom {minimum} og {maximum} tegn.",
   "COMMAND_VALIDATION_USER_ERROR": "Ikke en gyldig bruker.",
-  "FREQUENTLY_USED": "Ofte brukt"
+  "FREQUENTLY_USED": "Ofte brukt",
+  "FREQUENTLY_USED_COMMANDS": "Vanlige kommandoer",
+  "MANAGE_SERVER_INTEGRATION": "Administrer serverintegrasjon",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Administrer app",
+  "SEARCH_COMMANDS": "Søk etter kommandoer"
 }

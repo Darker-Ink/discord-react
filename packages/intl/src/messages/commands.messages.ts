@@ -28,4 +28,8 @@ export default defineMessages({
   COMMAND_VALIDATION_STRING_RANGE_ERROR: 'Enter between {minimum} and {maximum} characters.',
   COMMAND_VALIDATION_USER_ERROR: 'Not a valid user.',
   FREQUENTLY_USED: 'Frequently Used',
+  FREQUENTLY_USED_COMMANDS: 'Frequently Used Commands',
+  MANAGE_SERVER_INTEGRATION: 'Manage Server Integration',
+  MANAGE_YOUR_AUTHORIZED_APP: 'Manage App',
+  SEARCH_COMMANDS: 'Search commands',
 });

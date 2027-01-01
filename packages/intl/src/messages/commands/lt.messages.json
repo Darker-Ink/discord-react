@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Įvesk {minimum} simbolių arba daugiau.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Įvesk tarp {minimum} ir {maximum} simbolių.",
   "COMMAND_VALIDATION_USER_ERROR": "Netinkamas naudotojas.",
-  "FREQUENTLY_USED": "Dažniausiai naudojamas"
+  "FREQUENTLY_USED": "Dažniausiai naudojamas",
+  "FREQUENTLY_USED_COMMANDS": "Dažnai naudojamos komandos",
+  "MANAGE_SERVER_INTEGRATION": "Tvarkyti serverio integraciją",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Tvarkyti programėlę",
+  "SEARCH_COMMANDS": "Ieškok komandų"
 }

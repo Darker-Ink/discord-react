@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Introdu {minimum} sau mai multe caractere.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Introdu între {minimum} și {maximum} caractere.",
   "COMMAND_VALIDATION_USER_ERROR": "Utilizatorul nu este valid.",
-  "FREQUENTLY_USED": "Folosite frecvent"
+  "FREQUENTLY_USED": "Folosite frecvent",
+  "FREQUENTLY_USED_COMMANDS": "Comenzi utilizate frecvent",
+  "MANAGE_SERVER_INTEGRATION": "Gestionează integrarea serverului",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Gestionează aplicația",
+  "SEARCH_COMMANDS": "Caută comenzi"
 }

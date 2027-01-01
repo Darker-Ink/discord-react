@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "{minimum} veya daha fazla karakter gir.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "{minimum}-{maximum} karakter gir.",
   "COMMAND_VALIDATION_USER_ERROR": "Geçersiz kullanıcı.",
-  "FREQUENTLY_USED": "Sık Kullanılan"
+  "FREQUENTLY_USED": "Sık Kullanılan",
+  "FREQUENTLY_USED_COMMANDS": "Sık Kullanılan Komutlar",
+  "MANAGE_SERVER_INTEGRATION": "Sunucu Entegrasyonunu Yönet",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Uygulamayı Yönet",
+  "SEARCH_COMMANDS": "Komutları ara"
 }

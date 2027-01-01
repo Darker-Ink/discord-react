@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Unesi {minimum} ili više znakova.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Unesi između {minimum} i {maximum} znakova.",
   "COMMAND_VALIDATION_USER_ERROR": "Ovo nije valjani korisnik.",
-  "FREQUENTLY_USED": "Često korišteno"
+  "FREQUENTLY_USED": "Često korišteno",
+  "FREQUENTLY_USED_COMMANDS": "Često korištene naredbe",
+  "MANAGE_SERVER_INTEGRATION": "Upravljanje integracijom servera",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Upravljanje aplikacijom",
+  "SEARCH_COMMANDS": "Traži naredbe"
 }

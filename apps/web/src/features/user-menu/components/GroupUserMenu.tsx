@@ -1,15 +1,15 @@
 import type { Channel, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { ApplicationCommandType, Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useSpotifyItems } from '@/features/spotify';
 import type { CallItems } from '@/features/user-menu/lib/types';
 import { inviteModals } from '@/features/invites/modals';
+import { useCommandsItem } from '@/features/commands';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
 import { useVoiceItems } from '@/features/user-menu/hooks/useVoiceItems';
-import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { client } from '@/shared/lib/client';
@@ -36,6 +36,7 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
   const currentUser = useCurrentUser();
   const voice = useVoiceItems(user, null, channel?.id);
   const spotify = useSpotifyItems(user, channel?.id);
+  const apps = useCommandsItem({ type: ApplicationCommandType.USER, targetId: user.id, channel });
 
   const isManaging =
     channel && currentUser?.id === channel.owner_id && channel.recipient_ids?.includes(user.id) === true;
@@ -84,7 +85,7 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
       <MenuGroup>
         {voice.sound}
         {callItems?.focus}
-        {renderAppsItem()}
+        {apps}
         {invite}
         {relationship.friend}
         {relationship.ignore}

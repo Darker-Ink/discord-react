@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { SearchBar, Spinner } from 'discord-mana';
-import { useState } from 'react';
-import { useAuthorizations } from '@/features/settings/lib/authorizations';
+import { useEffect } from 'react';
+import { searchAuthorizations, useAuthorizations } from '@/features/settings/lib/authorizations';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { AuthorizedApp } from './AuthorizedApp';
 import { NothingConnected } from './NothingConnected';
@@ -9,8 +9,9 @@ import styles from './AuthorizedApps.module.css';
 
 /** The apps that can use the account, newest first. */
 export const AuthorizedApps = () => {
-  const { authorizations, isLoaded } = useAuthorizations();
-  const [query, setQuery] = useState('');
+  const { authorizations, isLoaded, query } = useAuthorizations();
+
+  useEffect(() => () => searchAuthorizations(''), []);
 
   if (!isLoaded) {
     return <Spinner className={styles.loading} />;
@@ -36,8 +37,8 @@ export const AuthorizedApps = () => {
           query={query}
           placeholder={intl.string(t.INTEGRATIONS_SEARCH)}
           aria-label={intl.string(t.INTEGRATIONS_SEARCH)}
-          onChange={setQuery}
-          onClear={() => setQuery('')}
+          onChange={searchAuthorizations}
+          onClear={() => searchAuthorizations('')}
         />
       </div>
 

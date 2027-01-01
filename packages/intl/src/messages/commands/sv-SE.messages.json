@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Ange {minimum} eller fler tecken.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Ange mellan {minimum} och {maximum} tecken.",
   "COMMAND_VALIDATION_USER_ERROR": "Ogiltig användare.",
-  "FREQUENTLY_USED": "Ofta använda"
+  "FREQUENTLY_USED": "Ofta använda",
+  "FREQUENTLY_USED_COMMANDS": "Vanligt använda kommandon",
+  "MANAGE_SERVER_INTEGRATION": "Hantera serverintegration",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Hantera app",
+  "SEARCH_COMMANDS": "Sök kommandon"
 }

@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Indtast {minimum} eller flere tegn.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Indtast mellem {minimum} og {maximum} tegn.",
   "COMMAND_VALIDATION_USER_ERROR": "Ikke en gyldig bruger.",
-  "FREQUENTLY_USED": "Ofte brugt"
+  "FREQUENTLY_USED": "Ofte brugt",
+  "FREQUENTLY_USED_COMMANDS": "Ofte brugte kommandoer",
+  "MANAGE_SERVER_INTEGRATION": "Administrer serverintegration",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Administrer app",
+  "SEARCH_COMMANDS": "Søg efter kommandoer"
 }

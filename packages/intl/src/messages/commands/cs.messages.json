@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Zadej alespoň {minimum} znaků.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Zadej {minimum} až {maximum} znaků.",
   "COMMAND_VALIDATION_USER_ERROR": "Neplatný uživatel.",
-  "FREQUENTLY_USED": "Často používané"
+  "FREQUENTLY_USED": "Často používané",
+  "FREQUENTLY_USED_COMMANDS": "Často používané příkazy",
+  "MANAGE_SERVER_INTEGRATION": "Spravovat integraci serveru",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Spravovat aplikaci",
+  "SEARCH_COMMANDS": "Hledat příkazy"
 }

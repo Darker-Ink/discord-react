@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Saisis un minimum de {minimum} caractères.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Saisis entre {minimum} et {maximum} caractères.",
   "COMMAND_VALIDATION_USER_ERROR": "Utilisateur invalide.",
-  "FREQUENTLY_USED": "Fréquemment utilisés"
+  "FREQUENTLY_USED": "Fréquemment utilisés",
+  "FREQUENTLY_USED_COMMANDS": "Commandes souvent utilisées",
+  "MANAGE_SERVER_INTEGRATION": "Gérer l'intégration du serveur",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Gérer l'application",
+  "SEARCH_COMMANDS": "Rechercher des commandes"
 }

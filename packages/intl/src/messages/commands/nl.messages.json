@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Voer {minimum} of meer tekens in.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Voer tussen {minimum} en {maximum} tekens in.",
   "COMMAND_VALIDATION_USER_ERROR": "Geen geldige gebruiker.",
-  "FREQUENTLY_USED": "Vaak gebruikt"
+  "FREQUENTLY_USED": "Vaak gebruikt",
+  "FREQUENTLY_USED_COMMANDS": "Veelgebruikte opdrachten",
+  "MANAGE_SERVER_INTEGRATION": "Serverintegratie beheren",
+  "MANAGE_YOUR_AUTHORIZED_APP": "App beheren",
+  "SEARCH_COMMANDS": "Zoeken naar opdrachten"
 }

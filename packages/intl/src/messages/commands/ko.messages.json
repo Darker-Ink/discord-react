@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "{minimum}자 이상으로 입력해주세요.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "{minimum}자에서 {maximum}자 사이로 입력해주세요.",
   "COMMAND_VALIDATION_USER_ERROR": "올바른 사용자가 아닙니다.",
-  "FREQUENTLY_USED": "자주 사용"
+  "FREQUENTLY_USED": "자주 사용",
+  "FREQUENTLY_USED_COMMANDS": "자주 사용되는 명령어",
+  "MANAGE_SERVER_INTEGRATION": "서버 연동 관리",
+  "MANAGE_YOUR_AUTHORIZED_APP": "앱 관리하기",
+  "SEARCH_COMMANDS": "명령어 검색하기"
 }

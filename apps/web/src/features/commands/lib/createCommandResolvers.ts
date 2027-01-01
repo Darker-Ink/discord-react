@@ -1,8 +1,7 @@
 import type { Channel, Command, CommandValue } from '@discord/core';
 import type { APIApplicationCommandOptionChoice, EditorResolvers } from 'discord-mana';
-import { getAvatarURL } from '@/shared/lib/avatars';
-import { getAppIconURL } from '@/shared/lib/cdn';
 import { client } from '@/shared/lib/client';
+import { getCommandIconURL } from './getCommandIconURL';
 
 type CommandResolvers = Pick<EditorResolvers, 'getApplicationCommandAutocomplete' | 'getApplicationCommandIconURL'>;
 
@@ -17,9 +16,5 @@ export const createCommandResolvers = ({ id, guild_id: guildId }: Channel): Comm
     return choices as APIApplicationCommandOptionChoice[];
   },
 
-  getApplicationCommandIconURL: (application, size) => {
-    return application.bot
-      ? getAvatarURL(application.bot as Parameters<typeof getAvatarURL>[0], guildId, { size })
-      : getAppIconURL(application, size);
-  },
+  getApplicationCommandIconURL: (application, size) => getCommandIconURL(application, guildId, size),
 });

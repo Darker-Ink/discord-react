@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Nhập {minimum} ký tự trở lên.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Nhập từ {minimum} đến {maximum} ký tự.",
   "COMMAND_VALIDATION_USER_ERROR": "Không phải là người dùng hợp lệ.",
-  "FREQUENTLY_USED": "Thường được sử dụng"
+  "FREQUENTLY_USED": "Thường được sử dụng",
+  "FREQUENTLY_USED_COMMANDS": "Lệnh Thường Dùng",
+  "MANAGE_SERVER_INTEGRATION": "Tích Hợp Quản Lý Máy Chủ",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Quản Lý Ứng Dụng",
+  "SEARCH_COMMANDS": "Tìm kiếm câu lệnh"
 }

@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "Syötä vähintään {minimum} merkkiä.",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "Syötä {minimum}–{maximum} merkkiä.",
   "COMMAND_VALIDATION_USER_ERROR": "Ei kelvollinen käyttäjä.",
-  "FREQUENTLY_USED": "Usein käytetyt"
+  "FREQUENTLY_USED": "Usein käytetyt",
+  "FREQUENTLY_USED_COMMANDS": "Usein käytetyt komennot",
+  "MANAGE_SERVER_INTEGRATION": "Palvelinintegroinnin hallinta",
+  "MANAGE_YOUR_AUTHORIZED_APP": "Sovelluksen hallinta",
+  "SEARCH_COMMANDS": "Etsi komentoja"
 }

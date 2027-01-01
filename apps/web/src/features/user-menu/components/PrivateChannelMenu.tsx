@@ -1,12 +1,12 @@
 import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
+import { ApplicationCommandType, Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
 import { useSpotifyItems } from '@/features/spotify';
+import { useCommandsItem } from '@/features/commands';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
-import { renderAppsItem } from '@/features/user-menu/lib/renderAppsItem';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
@@ -63,6 +63,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
   const spotify = useSpotifyItems(user, channel.id);
+  const apps = useCommandsItem({ type: ApplicationCommandType.USER, targetId: user.id, channel });
   const copyUserId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
 
   return (
@@ -86,7 +87,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
       <MenuGroup>{spotify.music}</MenuGroup>
 
       <MenuGroup>
-        {renderAppsItem()}
+        {apps}
         {invite}
         {relationship.friend}
         {relationship.ignore}

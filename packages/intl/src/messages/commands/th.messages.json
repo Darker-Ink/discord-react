@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "ป้อนตัวอักษร {minimum} หรือมากกว่า",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "ป้อนตัวอักษรระหว่าง {minimum} ถึง {maximum}",
   "COMMAND_VALIDATION_USER_ERROR": "ผู้ใช้ไม่ถูกต้อง",
-  "FREQUENTLY_USED": "ใช้บ่อย"
+  "FREQUENTLY_USED": "ใช้บ่อย",
+  "FREQUENTLY_USED_COMMANDS": "คำสั่งที่ใช้บ่อย",
+  "MANAGE_SERVER_INTEGRATION": "จัดการการผสานการทำงานของเซิร์ฟเวอร์",
+  "MANAGE_YOUR_AUTHORIZED_APP": "จัดการแอป",
+  "SEARCH_COMMANDS": "ค้นหาคำสั่ง"
 }

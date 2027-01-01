@@ -23,5 +23,9 @@
   "COMMAND_VALIDATION_STRING_MINIMUM_ERROR": "輸入 {minimum} 個以上的字元。",
   "COMMAND_VALIDATION_STRING_RANGE_ERROR": "輸入 {minimum} 到 {maximum} 個字元。",
   "COMMAND_VALIDATION_USER_ERROR": "使用者無效。",
-  "FREQUENTLY_USED": "經常使用"
+  "FREQUENTLY_USED": "經常使用",
+  "FREQUENTLY_USED_COMMANDS": "常用指令",
+  "MANAGE_SERVER_INTEGRATION": "管理伺服器整合",
+  "MANAGE_YOUR_AUTHORIZED_APP": "管理應用程式",
+  "SEARCH_COMMANDS": "搜尋指令"
 }

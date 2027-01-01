@@ -1,15 +1,10 @@
-import { getCommandUseKey, getMessageLimit, rankUses, type Channel, type Command } from '@discord/core';
-import type {
-  APIApplicationCommand,
-  APIApplicationCommandApplication,
-  ApplicationCommand,
-  ChannelTextAreaProps,
-} from 'discord-mana';
+import { getMessageLimit, type Channel } from '@discord/core';
+import type { APIApplicationCommand, APIApplicationCommandApplication, ChannelTextAreaProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
+import { useCommandUseScore } from '@/features/commands/hooks/useCommandUseScore';
+import { useUsableCommands } from '@/features/commands/hooks/useUsableCommands';
 import { createBuiltInCommand } from '@/features/commands/lib/createBuiltInCommand';
-import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
-import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 
 type CommandProps = Pick<
@@ -23,10 +18,7 @@ const NONE: CommandProps = {};
 export const useCommands = (channel: Channel, text: string): CommandProps => {
   const { id } = channel;
   const isOpen = text.startsWith('/');
-  const commands = useClientStore('commands', (state) => state.commands);
-  const settings = useClientStore('userSettings', (state) => state.settings);
-  const frecency = useClientStore('userSettings', (state) => state.frecency);
-  const permissions = usePermissions(id);
+  const usable = useUsableCommands(channel, undefined, isOpen);
   const messageLimit = getMessageLimit(useCurrentUser());
 
   // It only asks when they aren't there yet or changed, and not right after it failed.
@@ -37,20 +29,12 @@ export const useCommands = (channel: Channel, text: string): CommandProps => {
     }
   }, [id, isOpen, text]);
 
-  const getCommandUseScore = useMemo(() => {
-    const scores = new Map(rankUses(frecency, 'command').map(({ key, score }) => [key, score]));
-
-    return ({ id: commandId, guildId }: ApplicationCommand) => {
-      return scores.get(getCommandUseKey({ id: commandId, guild_id: guildId } as Command)) ?? 0;
-    };
-  }, [frecency]);
+  const getCommandUseScore = useCommandUseScore();
 
   return useMemo(() => {
     if (!isOpen) {
       return NONE;
     }
-
-    const usable = client.commands.getUsable(id);
 
     return {
       applicationCommands: usable.commands as unknown as APIApplicationCommand[],
@@ -59,8 +43,5 @@ export const useCommands = (channel: Channel, text: string): CommandProps => {
       builtInCommands: client.commands.getBuiltIns(id).map((name) => createBuiltInCommand(name, messageLimit)),
       getCommandUseScore,
     };
-
-    // The stores are what the answers are made from.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, id, channel, commands, settings, permissions, messageLimit, getCommandUseScore]);
+  }, [isOpen, id, usable, messageLimit, getCommandUseScore]);
 };
