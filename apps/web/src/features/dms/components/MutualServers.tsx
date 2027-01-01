@@ -11,7 +11,7 @@ export const MutualServers = ({ guilds }: { guilds: GuildIconGuild[] }) => {
 
   return (
     <span className={styles.servers}>
-      <svg className={styles.dot} width={2} height={2} viewBox="0 0 4 4" aria-hidden>
+      <svg className={styles.dot} width={2} height={2} viewBox="0 0 4 4" role="img" aria-hidden>
         <circle cx={2} cy={2} r={2} fill="currentColor" />
       </svg>
 

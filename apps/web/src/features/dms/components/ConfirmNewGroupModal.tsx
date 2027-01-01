@@ -37,9 +37,9 @@ export const ConfirmNewGroupModal = ({ groups, onConfirm, onOpenGroup, ...modalP
         .toSorted((a, b) => getLastActivity(b) - getLastActivity(a))
         .map((group) => (
           <Clickable key={group.id} className={styles.group} onClick={() => openGroup(group.id)}>
-            <Avatar src={getGroupPictureURL(group, 24)} size="SIZE_24" aria-hidden />
+            <Avatar src={getGroupPictureURL(group, 24)} size="SIZE_24" aria-label={getGroupName(group)} />
 
-            <Text variant="body-sm/medium" color="text-strong" lineClamp={1}>
+            <Text tag="span" variant="body-sm/medium" color="text-strong">
               {getGroupName(group)}
             </Text>
 

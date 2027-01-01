@@ -19,7 +19,8 @@ export const LeaveGroupModal = ({ group, ...modalProps }: LeaveGroupModalProps) 
         name,
       })}
       confirmText={intl.string(t.LEAVE_GROUP_DM)}
-      onConfirm={() => closeConversation(group.id, { isSilent })}
+      // It closes right away, and nothing says so when leaving fails.
+      onConfirm={() => void closeConversation(group.id, { isSilent }).catch(() => {})}
     >
       <Stack gap={16}>
         <Text variant="body-md/normal">

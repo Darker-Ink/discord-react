@@ -68,6 +68,9 @@ export interface EmojiProviderProps {
    */
   getImage?: (surrogates: string) => string | null;
 
+  /** Where the picker's grid finds a unicode emoji, in place of the set's own sprite sheets. */
+  getSprite?: EmojiResolvers['getEmojiSprite'];
+
   children?: ReactNode;
 }
 
@@ -87,15 +90,19 @@ const addImages = (resolvers: EmojiResolvers, getImage: (surrogates: string) => 
  * Draws every unicode emoji inside it (messages, markdown, reactions, the chat input, profiles, the emoji picker)
  * with a set's artwork instead of the system's emoji font. Emoji show as text until the set has loaded.
  */
-export const EmojiProvider = ({ set = 'twemoji', getImage, children }: EmojiProviderProps) => {
+export const EmojiProvider = ({ set = 'twemoji', getImage, getSprite, children }: EmojiProviderProps) => {
   const parent = useMessageResolvers();
   const resolvers = useEmojiResolvers(set);
 
   const value = useMemo(() => {
     if (resolvers == null) return parent;
 
-    return { ...parent, ...(getImage ? addImages(resolvers, getImage) : resolvers) };
-  }, [parent, resolvers, getImage]);
+    return {
+      ...parent,
+      ...(getImage ? addImages(resolvers, getImage) : resolvers),
+      ...(getSprite && { getEmojiSprite: getSprite }),
+    };
+  }, [parent, resolvers, getImage, getSprite]);
 
   return <MessageResolversContext.Provider value={value}>{children}</MessageResolversContext.Provider>;
 };

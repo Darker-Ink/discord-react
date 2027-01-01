@@ -26,7 +26,7 @@ export const getUnicodeEmojiImage = (
   preferSprite = false,
 ): UnicodeEmojiImage => {
   const sprite = (): UnicodeEmojiImage => {
-    const tile = resolvers.getEmojiSprite?.({ name: surrogates });
+    const tile = resolvers.getEmojiSprite?.({ name: surrogates, size });
     return tile != null ? { type: 'sprite', sprite: tile, style: getEmojiSpriteStyle(tile) } : null;
   };
   const url = (): UnicodeEmojiImage => {

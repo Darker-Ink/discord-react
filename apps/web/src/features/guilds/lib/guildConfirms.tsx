@@ -13,7 +13,9 @@ export const guildConfirms = {
     title: intl.formatToPlainString(t.LEAVE_SERVER_TITLE, { name: guild.name }),
     subtitle: intl.format(t.LEAVE_SERVER_BODY, { name: guild.name }),
     confirmText: intl.string(t.LEAVE_SERVER),
-    onConfirm: () => client.guilds.leave(guild.id),
+
+    // Discord closes it right away and says nothing when leaving fails.
+    onConfirm: () => void client.guilds.leave(guild.id).catch(() => {}),
   })),
 
   /** What's read depends on the unread channels, so the caller does it. */

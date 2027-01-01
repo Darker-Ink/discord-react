@@ -23,7 +23,7 @@ export const RecipientRow = ({ id, person, isActive, isChecked, isDisabled, onTo
   <div role="row">
     <div id={id} role="gridcell" aria-selected={isChecked}>
       <Clickable
-        className={clsx(styles.row, { [styles.active]: isActive, [styles.disabled]: isDisabled })}
+        className={clsx(styles.target, isDisabled && styles.disabled)}
         role="checkbox"
         // The arrow keys of the search field go through the rows.
         tabIndex={-1}
@@ -32,26 +32,28 @@ export const RecipientRow = ({ id, person, isActive, isChecked, isDisabled, onTo
         onClick={onToggle}
         onMouseEnter={onHover}
       >
-        <Avatar
-          className={styles.avatar}
-          src={getDefaultAvatarURL(person, 32)}
-          size="SIZE_32"
-          status={person.status ?? 'offline'}
-          aria-label={person.username}
-        />
+        <div className={clsx(styles.row, isActive && styles.active)}>
+          <Avatar
+            className={styles.avatar}
+            src={getDefaultAvatarURL(person, 32)}
+            size="SIZE_32"
+            status={person.status ?? 'offline'}
+            aria-label={person.username}
+          />
 
-        <div className={styles.names}>
-          <Text className={styles.name} variant="body-md/medium" aria-hidden>
-            {getDisplayName(person)}
-          </Text>
+          <div className={styles.names}>
+            <Text tag="strong" className={styles.name} variant="body-md/medium" aria-hidden>
+              {person.matchedName ?? getDisplayName(person)}
+            </Text>
 
-          <Text className={styles.subtext} variant="body-xs/normal" color="text-muted">
-            {getUserTag(person)}
-            {person.mutualGuilds && person.mutualGuilds.length > 0 && <MutualServers guilds={person.mutualGuilds} />}
-          </Text>
+            <Text className={styles.subtext} variant="body-xs/normal" color="text-muted">
+              <span>{getUserTag(person)}</span>
+              {person.mutualGuilds && person.mutualGuilds.length > 0 && <MutualServers guilds={person.mutualGuilds} />}
+            </Text>
+          </div>
+
+          <Checkbox checked={isChecked} disabled={isDisabled} displayOnly usageVariant="indicator" />
         </div>
-
-        <Checkbox checked={isChecked} disabled={isDisabled} displayOnly usageVariant="indicator" />
       </Clickable>
     </div>
   </div>

@@ -1,5 +1,4 @@
 import { intl, t } from '@discord/i18n';
-import { useId } from 'react';
 import { Text, TextInput } from 'discord-mana';
 import { getDefaultGroupName } from '@/features/dms/lib/groups';
 import type { NewGroupDetails } from '@/features/dms/lib/startConversation';
@@ -16,26 +15,22 @@ interface NewGroupFieldsProps {
 }
 
 /** An icon and a name for a group before it's made. */
-export const NewGroupFields = ({ people, details, onChange }: NewGroupFieldsProps) => {
-  const labelId = useId();
-
-  return (
-    <div className={styles.fields}>
-      <div className={styles.icon}>
-        <GroupIconEditor size="sm" image={details.icon} onChange={(icon) => onChange({ ...details, icon })} />
-      </div>
-
-      <Text id={labelId} className={styles.label} variant="body-sm/medium" color="text-muted">
-        {intl.string(t.GDM_NAME_INPUT_LABEL)}
-      </Text>
-
-      <TextInput
-        aria-labelledby={labelId}
-        placeholder={getDefaultGroupName(people)}
-        maxLength={MAX_NAME_LENGTH}
-        value={details.name}
-        onChange={(name) => onChange({ ...details, name })}
-      />
+export const NewGroupFields = ({ people, details, onChange }: NewGroupFieldsProps) => (
+  <div className={styles.fields}>
+    <div className={styles.icon}>
+      <GroupIconEditor size="sm" image={details.icon} onChange={(icon) => onChange({ ...details, icon })} />
     </div>
-  );
-};
+
+    <Text className={styles.label} variant="body-sm/medium" color="text-muted">
+      {intl.string(t.GDM_NAME_INPUT_LABEL)}
+    </Text>
+
+    <TextInput
+      aria-label={intl.string(t.GDM_NAME_INPUT_LABEL)}
+      placeholder={getDefaultGroupName(people)}
+      maxLength={MAX_NAME_LENGTH}
+      value={details.name}
+      onChange={(name) => onChange({ ...details, name })}
+    />
+  </div>
+);

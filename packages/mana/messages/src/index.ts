@@ -37,6 +37,7 @@ export {
   type EmojiSize,
 } from './Emoji/Emoji';
 export * from './Emoji/unicodeEmoji';
+export * from './Emoji/spriteTile';
 export { setEmojiKeywords } from './Emoji/emojiKeywords';
 export { findUnicodeEmojis } from './Emoji/findUnicodeEmojis';
 export * from './EmojiPicker';

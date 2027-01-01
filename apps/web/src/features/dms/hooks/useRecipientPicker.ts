@@ -45,6 +45,10 @@ export const useRecipientPicker = ({
   }));
 
   const visible = sections.flatMap(({ isOpen, people }) => (isOpen ? people : []));
+
+  // Closing a section can leave fewer rows.
+  const activeRow = Math.min(activeIndex, Math.max(0, visible.length - 1));
+
   const isFull = selected.length >= limit;
   const isSelected = (userId: string) => selected.some(({ id }) => id === userId);
 
@@ -99,8 +103,6 @@ export const useRecipientPicker = ({
   };
 
   const toggleSection = (title: string) => {
-    setActiveIndex(0);
-
     setClosedTitles((current) =>
       current.includes(title) ? current.filter((closed) => closed !== title) : [...current, title],
     );
@@ -125,9 +127,9 @@ export const useRecipientPicker = ({
 
   const handleKeyDown = (event: KeyboardEvent) => {
     const actions: Record<string, () => void> = {
-      ArrowDown: () => visible.length > 0 && moveTo(activeIndex + 1),
-      ArrowUp: () => visible.length > 0 && moveTo(activeIndex - 1),
-      Enter: () => visible[activeIndex] && toggle(visible[activeIndex]),
+      ArrowDown: () => visible.length > 0 && moveTo(activeRow + 1),
+      ArrowUp: () => visible.length > 0 && moveTo(activeRow - 1),
+      Enter: () => visible[activeRow] && toggle(visible[activeRow]),
     };
 
     if (!query && selected.length > 0) {
@@ -151,7 +153,7 @@ export const useRecipientPicker = ({
     toggle,
     remove,
     toggleSection,
-    activeId: visible[activeIndex]?.id,
+    activeId: visible[activeRow]?.id,
     setActive: (person: Recipient) => setActiveIndex(visible.indexOf(person)),
     handleKeyDown,
     inputRef,

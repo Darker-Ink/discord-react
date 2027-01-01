@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRenderProps } from 'discord-mana';
+import { BaseModal, ModalActionBar, ModalBody, ModalHeader, type ModalRenderProps } from 'discord-mana';
 import { FORUM_EXAMPLES } from '@/features/channels/lib/forumExamples';
+import { UnderlineTabs } from '@/shared/components/UnderlineTabs';
 import { ForumExamplePreview } from './ForumExamplePreview';
 
 /** What forums look like, for people who never made one. */
@@ -18,7 +19,7 @@ export const ForumExamplesModal = ({ transitionState, onClose }: ModalRenderProp
       <ModalHeader title={title} subtitle={intl.string(t.FORUM_UPSELL_MODAL_BODY)} />
 
       <ModalBody>
-        <Tabs items={tabs} />
+        <UnderlineTabs tabs={tabs} />
       </ModalBody>
 
       <ModalActionBar actions={[{ text: intl.string(t.GOT_IT), variant: 'primary', onClick: onClose }]} />

@@ -155,9 +155,9 @@ export interface MessageResolvers
   getEmojiURL?: (emoji: EmojiURLOptions) => string | null | undefined;
   /**
    * Artwork for a unicode emoji (`name` is the emoji itself) as a sprite sheet tile, used when `getEmojiURL` has no
-   * image for it. `@discord-mana/emoji` provides it.
+   * image for it. `@discord-mana/emoji` provides it. The picker says at which size it's drawn.
    */
-  getEmojiSprite?: (emoji: { name: string }) => EmojiSprite | null | undefined;
+  getEmojiSprite?: (emoji: { name: string; size?: number }) => EmojiSprite | null | undefined;
   /**
    * An emoji's name for labels: the client names unicode emojis by their shortcode ("thumbsup"). Defaults to
    * the custom emoji's name or the unicode emoji itself.
