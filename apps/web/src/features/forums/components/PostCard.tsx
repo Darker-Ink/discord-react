@@ -1,4 +1,4 @@
-import { type Channel, type Message } from '@discord-react/core';
+import type { Channel, Message } from '@discord-react/core';
 import {
   ForumLayout,
   ForumPost,
@@ -9,8 +9,10 @@ import {
 } from 'discord-mana';
 import { memo, type MouseEvent, type Ref } from 'react';
 import { ThreadMenu } from '@/features/channel-list';
+import { useThreadPanel } from '@/features/threads';
 import { useForumOptions } from '@/features/forums/hooks/useForumOptions';
 import { usePostReadState } from '@/features/forums/hooks/usePostReadState';
+import { useThreadDetails } from '@/features/forums/hooks/useThreadDetails';
 import { openPost } from '@/features/forums/lib/openPost';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { getHiddenReason } from '@/features/messages/lib/getHiddenReason';
@@ -49,6 +51,8 @@ interface CardProps {
 const Card = ({ forum, post, message, hiddenReason, width, onReactionClick }: CardProps) => {
   const { layout, sortOrder } = useForumOptions(forum);
   const readState = usePostReadState(post);
+  const thread = useThreadDetails(post);
+  const panel = useThreadPanel(forum.id);
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <ThreadMenu thread={post} onClose={onClose} />
@@ -56,13 +60,14 @@ const Card = ({ forum, post, message, hiddenReason, width, onReactionClick }: Ca
 
   const shared = {
     // The library has its own copies of Discord's types.
-    thread: post as unknown as APIForumPostThread,
+    thread: thread as unknown as APIForumPostThread,
     parentChannel: forum as unknown as APIForumChannel,
     firstMessage: message,
     readState,
     isBlocked: hiddenReason === 'blocked',
     isIgnored: hiddenReason === 'ignored',
-    onClick: () => openPost(forum, post.id),
+    isOpen: panel?.type === 'thread' && panel.threadId === post.id,
+    onClick: (event: MouseEvent<HTMLElement>) => openPost(post, event),
     onContextMenu: (event: MouseEvent<HTMLElement>) => openContextMenu(event),
     onReactionClick,
   };

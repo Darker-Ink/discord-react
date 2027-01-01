@@ -1,4 +1,4 @@
-import { isThread, type Channel } from '@discord-react/core';
+import { isForum, isThread, type Channel } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import { HeaderBar } from 'discord-mana';
 import { ChannelTitle } from './ChannelTitle';
@@ -13,6 +13,9 @@ export const ChannelHeader = ({ channel }: { channel: Channel }) => (
     toolbar={<ChannelToolbar channel={channel} />}
   >
     <ChannelTitle channel={channel} />
-    {channel.topic && !isThread(channel) && <ChannelTopic channel={channel} topic={channel.topic} />}
+
+    {channel.topic && !isThread(channel) && !isForum(channel) && (
+      <ChannelTopic channel={channel} topic={channel.topic} />
+    )}
   </HeaderBar>
 );

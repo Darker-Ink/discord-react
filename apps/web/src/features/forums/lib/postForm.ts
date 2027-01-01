@@ -5,6 +5,9 @@ export interface PostForm {
   /** Closed, the name searches the posts. */
   isOpen: boolean;
 
+  /** It was open before. What's in it waits to be finished, and the name doesn't search anymore. */
+  isStarted: boolean;
+
   name: string;
   tagIds: string[];
   nameError: string | null;
@@ -16,6 +19,7 @@ export interface PostForm {
 
 export const EMPTY_POST_FORM: PostForm = {
   isOpen: false,
+  isStarted: false,
   name: '',
   tagIds: [],
   nameError: null,

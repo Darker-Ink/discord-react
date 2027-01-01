@@ -42,6 +42,11 @@ export const PostTitleField = ({ forum, onFocusText }: PostTitleFieldProps) => {
     return isOpen || draft !== '' ? t.FORUM_POST_TITLE_PLACEHOLDER_FOCUSED : t.FORUM_POST_TITLE_PLACEHOLDER_SEARCH;
   };
 
+  // Without anything left in it, the form searches again once it's closed.
+  const onChange = (value: string) => {
+    changePostForm(id, { name: value, ...(value.trim() === '' && draft.trim() === '' && { isStarted: false }) });
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Enter') {
       event.preventDefault();
@@ -92,7 +97,7 @@ export const PostTitleField = ({ forum, onFocusText }: PostTitleFieldProps) => {
           value={name}
           placeholder={intl.string(getPlaceholder())}
           autoCorrect="off"
-          onChange={({ target }) => changePostForm(id, { name: target.value.replace(/\r\n|[\r\n]/g, ' ') })}
+          onChange={({ target }) => onChange(target.value.replace(/\r\n|[\r\n]/g, ' '))}
           onBlur={() => changePostForm(id, { name: name.trim() })}
           onKeyDown={onKeyDown}
           onPaste={onPaste}

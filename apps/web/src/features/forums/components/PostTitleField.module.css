@@ -18,6 +18,7 @@
 
   &::placeholder {
     color: var(--channel-text-area-placeholder);
+    font: inherit;
   }
 }
 

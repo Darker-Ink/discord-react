@@ -6,7 +6,7 @@ import { clearUploads, explainUploadProblem, toOutgoingFile, uploadStore } from 
 import { changePostForm, EMPTY_POST_FORM, getPostForm, postFormStore } from '@/features/forums/lib/postForm';
 import { getPostErrors } from '@/features/forums/lib/postErrors';
 import { needsTag } from '@/features/forums/lib/needsTag';
-import { openPost } from '@/features/forums/lib/openPost';
+import { openCreatedPost } from '@/features/forums/lib/openPost';
 import { openPostForm } from '@/features/forums/lib/openPostForm';
 import { rememberGuidelines } from '@/features/forums/lib/seenGuidelines';
 import { client } from '@/shared/lib/client';
@@ -74,7 +74,7 @@ export const useSubmitPost = (forum: Channel, askAboutWarning: AskAboutWarning) 
       rememberGuidelines(id);
       postFormStore.setState({ [id]: EMPTY_POST_FORM });
       client.threads.refresh(id);
-      openPost(forum, postId);
+      openCreatedPost(postId);
     } catch (error) {
       changePostForm(id, { isSubmitting: false, ...getPostErrors(error) });
     }

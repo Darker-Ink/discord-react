@@ -1,7 +1,15 @@
 import { Permissions, type Channel } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
-import { AdvancedScrollerAuto, Clickable, ForumLayout, Text } from 'discord-mana';
+import {
+  AdvancedScrollerAuto,
+  AdvancedScrollerThin,
+  Clickable,
+  ForumLayout,
+  MessageMarkdownRendererContext,
+  renderMessageMarkdown,
+  Text,
+} from 'discord-mana';
 import { useState, type UIEvent } from 'react';
 import { useFileDrop } from '@/features/composer';
 import { useForumOptions } from '@/features/forums/hooks/useForumOptions';
@@ -33,12 +41,13 @@ export const ForumView = ({ forum }: { forum: Channel }) => {
   const canReadHistory = usePermissions(id).can(Permissions.ReadMessageHistory);
   const { activeIds, archivedIds, newCount, isLoading, loadMore } = useForumPosts(forum, options);
 
-  const query = form.isOpen ? '' : form.name.trim();
+  const query = form.isOpen || form.isStarted ? '' : form.name.trim();
   const search = usePostSearch(forum, options, canReadHistory ? query : '');
 
   const isGallery = options.layout === ForumLayout.GRID;
   const foundIds = search?.postIds;
   const isEmpty = activeIds.length === 0 && !isLoading && !foundIds;
+  const Scroller = isGallery ? AdvancedScrollerThin : AdvancedScrollerAuto;
   const shared = { forum, width, postRef };
 
   useReading(id);
@@ -91,7 +100,7 @@ export const ForumView = ({ forum }: { forum: Channel }) => {
 
   return (
     <div className={styles.forum} {...useFileDrop(forum)}>
-      <AdvancedScrollerAuto className={clsx(styles.scroller, isGallery && styles.gallery)} onScroll={onScroll}>
+      <Scroller className={clsx(styles.scroller, isGallery && styles.gallery)} onScroll={onScroll}>
         <div ref={widthRef}>
           <ForumHeader
             forum={forum}
@@ -101,10 +110,14 @@ export const ForumView = ({ forum }: { forum: Channel }) => {
           />
 
           {isEmpty && <EmptyForum forum={forum} />}
-          {renderPosts()}
+
+          <MessageMarkdownRendererContext.Provider value={renderMessageMarkdown}>
+            {renderPosts()}
+          </MessageMarkdownRendererContext.Provider>
+
           {isLoading && !isGallery && PLACEHOLDERS.map((index) => <div key={index} className={styles.placeholder} />)}
         </div>
-      </AdvancedScrollerAuto>
+      </Scroller>
 
       {newCount > 0 && (
         <Clickable className={styles.newPosts} onClick={() => client.threads.refresh(id)}>

@@ -279,12 +279,14 @@
 .textContentRead {
   color: var(--text-muted);
 }
-/* The client's border-radius: 0 and padding: 0 here (and on .mediaPostThumbnail) lose to the media post thumbnail's
-   own, whose stylesheet loads after this one. */
-.mediaPostContainer {
+/* Two classes, because the thumbnail's own stylesheet loads after this one. */
+.bodyMediaFrame .mediaPostContainer {
   height: 100%;
+  padding: 0;
+  border-radius: 0;
 }
-.mediaPostThumbnail {
+.bodyMediaFrame .mediaPostThumbnail {
+  border-radius: 0;
 }
 /* The client's background-color here (var(--background-surface-high)) loses to the tag pill's own, whose stylesheet
    loads after this one. */

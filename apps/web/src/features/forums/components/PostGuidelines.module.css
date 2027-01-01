@@ -44,7 +44,8 @@
   background: var(--background-mod-subtle);
 }
 
-.text {
+.box .text {
+  font-size: 14px;
   max-height: 220px;
   overflow: hidden;
   line-height: 18px;

@@ -43,6 +43,7 @@ export const PostForm = ({ forum, isSearching }: PostFormProps) => {
   const shouldFocusText = useRef(false);
 
   const hasText = draft.trim() !== '';
+  const hasDraft = form.isStarted && (form.name.trim() !== '' || hasText || hasFiles);
   const isTagMissing = form.isOpen && needsTag(forum, form, hasText || hasFiles);
 
   // The text isn't there yet when the form only opens now.
@@ -66,7 +67,7 @@ export const PostForm = ({ forum, isSearching }: PostFormProps) => {
 
   // What was written before is there again after a click anywhere.
   const onClick = () => {
-    if (!form.isOpen && (hasText || hasFiles)) {
+    if (!form.isOpen && (hasDraft || hasText || hasFiles)) {
       openPostForm(forum);
     }
   };
@@ -89,7 +90,7 @@ export const PostForm = ({ forum, isSearching }: PostFormProps) => {
           <FormIcon
             isOpen={form.isOpen}
             isLoading={isSearching || form.isSubmitting}
-            hasDraft={hasText || hasFiles}
+            hasDraft={hasDraft}
             onClear={clear}
           />
         </div>
