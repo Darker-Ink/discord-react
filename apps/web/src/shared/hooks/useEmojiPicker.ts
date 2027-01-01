@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import { type Channel, getUserSetting } from '@discord-react/core';
 import { useMemo } from 'react';
 import { client } from '@/shared/lib/client';
 import { DEFAULT_CHAT_EMOJIS, DEFAULT_REACTIONS, toEmojiReference } from '@/shared/lib/emojiUsage';
@@ -12,7 +12,7 @@ const MAX_FREQUENT = 42;
 /** Give it to an `EmojiPicker`, or to a `ChannelTextArea` as `emojiPickerProps`. */
 export const useEmojiPicker = (channel: Channel, kind: 'emoji' | 'reaction' = 'emoji') => {
   const guilds = useUsableEmojis(channel);
-  const skinTone = useClientStore('userSettings', ({ settings }) => settings?.textAndImages?.diversitySurrogate?.value);
+  const skinTone = useClientStore('userSettings', ({ settings }) => getUserSetting(settings, 'skinTone'));
 
   const frequentKeys = useFrequentKeys(kind);
 
@@ -27,7 +27,7 @@ export const useEmojiPicker = (channel: Channel, kind: 'emoji' | 'reaction' = 'e
   return {
     guilds,
     frequentlyUsedEmojis,
-    diversitySurrogate: skinTone ?? '',
+    diversitySurrogate: skinTone,
     onAddEmoji: notBuiltYet,
     onDiversitySurrogateChange: (modifier: string) => client.settings.set('skinTone', modifier),
   };

@@ -1,4 +1,5 @@
 import { MINUTE, SECOND } from '@core/constants';
+import { getUserSetting } from '@core/userSettings';
 import type { ActionContext } from './context';
 
 const IDLE_AFTER = 10 * MINUTE;
@@ -6,9 +7,6 @@ const CHECK_INTERVAL = 30 * SECOND;
 
 /** Moving the wheel gives many events. */
 const REPORT_INTERVAL = SECOND / 2;
-
-/** In seconds, when the user didn't choose. */
-const DEFAULT_AFK_TIMEOUT = 60;
 
 const ACTIVITY_EVENTS = ['mouseup', 'wheel', 'keypress', 'focus'];
 
@@ -25,9 +23,7 @@ export const createIdleActions = ({ dispatcher, stores }: ActionContext) => {
   let timer: ReturnType<typeof setInterval> | undefined;
 
   const getAfkDelay = () => {
-    const seconds = stores.userSettings.getState().settings?.voiceAndVideo?.afkTimeout?.value ?? DEFAULT_AFK_TIMEOUT;
-
-    return Math.min(seconds * SECOND, IDLE_AFTER);
+    return Math.min(getUserSetting(stores.userSettings.getState().settings, 'afkTimeout') * SECOND, IDLE_AFTER);
   };
 
   const check = () => {
