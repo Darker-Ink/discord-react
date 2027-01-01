@@ -82,6 +82,11 @@ export const createMembersStore = createEventStore<MembersState>({
     GUILD_MEMBER_ADD: (state, { guild_id: guildId, ...member }) => add(state, guildId, [member as RawMember]),
     GUILD_MEMBER_UPDATE: (state, { guild_id: guildId, ...member }) => add(state, guildId, [member as RawMember]),
     GUILD_MEMBER_REMOVE: (state, { guild_id: guildId, user }) => remove(state, guildId, [user.id]),
+
+    PROFILE_LOADED: (state, { guildId, profile }) => {
+      return profile.guild_member ? add(state, guildId ?? undefined, [profile.guild_member as RawMember]) : state;
+    },
+
     MEMBERS_LOADED: (state, { guildId, members }) => add(state, guildId, members),
 
     // The people who weren't found left while nobody told us.

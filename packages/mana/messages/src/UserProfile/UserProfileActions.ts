@@ -6,7 +6,15 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import type { APIActivity, APIProfileApplication, APIProfileBadge, APIProfileUser, APIProfileWidget } from './types';
+import type { APIResolvedRole } from '../MessageComponents/resolvers';
+import type {
+  APIActivity,
+  APIProfileApplication,
+  APIProfileBadge,
+  APIProfileGuild,
+  APIProfileUser,
+  APIProfileWidget,
+} from './types';
 import type { UserPopoutMessageInputProps } from './UserPopout';
 
 /** The buttons of a Spotify activity card. */
@@ -33,6 +41,15 @@ export interface UserProfileBadgeEditor {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   render: (props: { onClose: () => void; returnFocusRef: RefObject<HTMLElement | null> }) => ReactNode;
+}
+
+export interface UserProfileRolesProps {
+  user: APIProfileUser;
+  guild: APIProfileGuild;
+  /** In the order they're shown. */
+  roles: APIResolvedRole[];
+  /** Whether to show only the first lines of them at first. */
+  isCollapsible: boolean;
 }
 
 /** What a status reaction or reply was made on: the custom status (more surfaces can come later). */
@@ -65,7 +82,7 @@ export interface UserProfileActions {
   onShareProfile?: (user: APIProfileUser) => void;
   /** Copies the user's id or a link from the Copy User Info menu (the client has it in developer mode). */
   onCopyUserInfo?: (text: string) => void;
-  /** The viewer's own profile: Edit Profile in the footer. */
+  /** The viewer's own profile: Edit Profile in the popout. In a server they pick which of their profiles it is. */
   onEditProfile?: (guildId: string | null) => void;
   /** Opens the avatar in the media viewer (users with an uploaded avatar). */
   onOpenAvatar?: (user: APIProfileUser, avatarURL: string) => void;
@@ -81,6 +98,8 @@ export interface UserProfileActions {
   /** A click on a person's badge, or on the count of the others. Without it, a badge opens its link. */
   onOpenBadge?: (userId: string, badge?: APIProfileBadge) => void;
   badgeEditor?: UserProfileBadgeEditor;
+  /** What the viewer sees on their own profile while they have no custom status. `onClose` closes a popout. */
+  EmptyStatus?: ComponentType<{ onClose?: () => void }>;
   /** Edit and clear on the viewer's own custom status; it has no buttons without both. */
   onEditCustomStatus?: () => void;
   onClearCustomStatus?: () => void;
@@ -89,6 +108,12 @@ export interface UserProfileActions {
   onReplyToStatus?: (user: APIProfileUser, source: UserProfileInteractionSource) => void;
   /** An app's Add App (or Open App, once it's installed) button. */
   onAddApp?: (application: APIProfileApplication, user: APIProfileUser) => void;
+  /** Opens what moderators see of a member. Leave it out when the viewer isn't one. */
+  onOpenModView?: (user: APIProfileUser) => void;
+  /** Whether the viewer can give roles to this member, so that someone without any still has the button for it. */
+  canGiveRoles?: boolean;
+  /** Shows a member's roles in place of `UserProfileRoleList`, also when they have none, to change them. */
+  Roles?: ComponentType<UserProfileRolesProps>;
   /** Opens a DM with the user (apps' Send Message button). */
   onSendMessage?: (user: APIProfileUser) => void;
   /** Opens the server profile behind a server tag. */

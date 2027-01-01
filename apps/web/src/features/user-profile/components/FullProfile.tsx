@@ -6,7 +6,9 @@ import {
 } from 'discord-mana';
 import { useRecentActivity } from '@/features/recent-activity';
 import { useOpeningTab } from '@/features/user-profile/hooks/useOpeningTab';
+import { useOtherProfile } from '@/features/user-profile/hooks/useOtherProfile';
 import { useProfileData } from '@/features/user-profile/hooks/useProfileData';
+import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
 import { showProfileNotice } from '@/features/user-profile/lib/profileNotice';
 import { ProfileModal } from '@/features/users/components/ProfileModal';
 import { useWishlistTab } from '@/features/wishlist';
@@ -20,6 +22,9 @@ interface FullProfileProps extends ModalRenderProps {
   /** Adds what the server has of them, like their roles. */
   guildId?: string | null;
 
+  /** The server it was opened in, when it's their main profile that is shown. */
+  originGuildId?: string | null;
+
   focusesNote?: boolean;
 
   /** The tab to start with. Otherwise it's the first one with something in it. */
@@ -29,7 +34,14 @@ interface FullProfileProps extends ModalRenderProps {
 const showError = () => showProfileNotice('somethingWentWrong');
 
 /** The full profile with what the client knows of someone, which stays up to date while it's open. */
-export const FullProfile = ({ user, guildId = null, focusesNote, tab, ...modalProps }: FullProfileProps) => {
+export const FullProfile = ({
+  user,
+  guildId = null,
+  originGuildId = guildId,
+  focusesNote,
+  tab,
+  ...modalProps
+}: FullProfileProps) => {
   const data = useProfileData(user, guildId);
   const currentUser = useCurrentUser();
   const isOwn = user.id === currentUser?.id;
@@ -45,16 +57,28 @@ export const FullProfile = ({ user, guildId = null, focusesNote, tab, ...modalPr
     hasWishlist: wishlist.content !== undefined,
   });
 
+  const otherProfile = useOtherProfile({
+    user,
+    guildId,
+    originGuildId,
+
+    onOpen: async (id) => {
+      await modalProps.onClose();
+      openFullProfile(user, id, { originGuildId });
+    },
+  });
+
   const Modal = isOwn ? OwnFullProfile : ProfileModal;
 
   return (
-    <ProfileContexts guildId={guildId}>
+    <ProfileContexts user={user} guildId={guildId}>
       <Modal
         {...modalProps}
         {...data}
         user={user}
         guildId={guildId}
         currentUser={currentUser}
+        otherProfile={isOwn ? null : otherProfile}
         startsWithNote={focusesNote}
         recentActivity={recentActivity}
         initialTabSection={tab ?? openingTab}

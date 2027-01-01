@@ -33,7 +33,6 @@
   "USER_PROFILE_SPEED_BUMP_ACTION_SHEET_NOTIFIED": "They won’t be notified",
   "USER_PROFILE_SPEED_BUMP_IGNORE_SUPPRESS": "Don’t show this again",
   "USER_RECENT_ACTIVITY_LEARN_MORE": "You’ll see your activity from the last 30 days here. $[Learn more](learnMoreHook)",
-  "WIDGETS_CLIPS_GALLERY": "Clips Gallery",
   "WIDGETS_FAVORITE_GAME_TITLE_CASE": "Favourite Game",
   "WIDGET_EMPTY_STATE_DESCRIPTION": "Add up to {maxGames, plural, one {# game} other {# games}}. This Widget won’t show up on your profile until you add at least 1 game.",
   "WIDGET_PENDING_CHANGES_MESSAGE": "Don’t forget to save your changes!",

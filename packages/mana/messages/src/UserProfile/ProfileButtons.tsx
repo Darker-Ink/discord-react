@@ -7,6 +7,7 @@ import {
   ProfileOverflowMenu,
   useFriendLabel,
   type FriendRelationshipType,
+  type UserProfileOtherProfile,
 } from './ProfileMenus';
 import { RelationshipTypes, type APIProfileUser } from './types';
 import { useUserProfileActions } from './UserProfileActions';
@@ -48,10 +49,11 @@ interface ProfileButtonsProps {
   isCurrentUser: boolean;
   guildId: string | null;
   onSendMessage?: () => void;
+  otherProfile?: UserProfileOtherProfile | null;
 }
 
 /** What to do about someone, under their name in the full profile. */
-export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage }: ProfileButtonsProps) => {
+export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage, otherProfile }: ProfileButtonsProps) => {
   const i18n = useUserProfileI18n();
   const { onAddFriend } = useUserProfileActions();
   const { user, relationshipType } = data;
@@ -106,6 +108,7 @@ export const ProfileButtons = ({ data, isCurrentUser, guildId, onSendMessage }: 
         relationshipType={relationshipType}
         isIgnored={data.isIgnored}
         displayProfile={data.displayProfile}
+        otherProfile={relationshipType !== RelationshipTypes.PENDING_INCOMING ? otherProfile : null}
       >
         {(menuProps) => (
           <Tooltip asContainer ariaHidden text={i18n.MORE}>

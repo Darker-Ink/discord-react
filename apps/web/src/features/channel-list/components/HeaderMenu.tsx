@@ -20,7 +20,7 @@ import { openCreateEvent } from '@/features/events';
 import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
 import { openServerSettings } from '@/features/server-settings';
-import { openNickname } from '@/features/users/lib/openNickname';
+import { editProfile } from '@/features/user-profile';
 import { useCurrentUser, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
@@ -102,7 +102,7 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
           id="profile"
           label={intl.string(t.CHANGE_IDENTITY)}
           icon={PencilIcon}
-          action={() => openNickname(guild.id, userId)}
+          action={() => editProfile(guild.id)}
         />
 
         <MenuCheckboxItem

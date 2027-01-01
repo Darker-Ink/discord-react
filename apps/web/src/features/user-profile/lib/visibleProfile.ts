@@ -29,7 +29,8 @@ export const getVisibleProfile = (
   parts: VisibleProfileParts,
 ): APIUserProfile => {
   const { user_profile: metadata, guild_member_profile: memberMetadata } = profile;
-  const member = profile.guild_member ?? (knownMember as APIUserProfile['guild_member']);
+  // What's known changes as soon as the gateway says it, unlike the loaded profile.
+  const member = { ...profile.guild_member, ...knownMember } as NonNullable<APIUserProfile['guild_member']>;
 
   return {
     ...profile,
@@ -38,7 +39,7 @@ export const getVisibleProfile = (
     connected_accounts: parts.connections ? profile.connected_accounts : [],
     user: getVisibleUser(profile.user, parts),
     user_profile: metadata && getVisibleMetadata(metadata, parts),
-    guild_member: member && getVisibleMember(member, parts),
+    guild_member: profile.guild_member || knownMember ? getVisibleMember(member, parts) : undefined,
 
     guild_member_profile: memberMetadata && {
       ...getVisibleMetadata(memberMetadata, parts),

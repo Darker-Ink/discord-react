@@ -11,7 +11,7 @@ import {
   Popout,
   ScrollerThin,
 } from '@discord-mana/components';
-import { LinkExternalSmallIcon, PencilIcon, PlusSmallIcon } from '@discord-mana/icons';
+import { LinkExternalSmallIcon, ModerationIcon, PlusSmallIcon } from '@discord-mana/icons';
 import { UserProfileBadges } from './ProfileBadges';
 import { ProfileEffects } from './ProfileEffects';
 import { ProfileFrame, useProfileFrameFadeIn } from './ProfileFrame';
@@ -20,7 +20,6 @@ import {
   UserProfileBioSection,
   UserProfileMutuals,
   UserProfileNoteButton,
-  UserProfileRoleList,
   UserProfileSection,
   type UserProfileModalTabSection,
 } from './ProfileSections';
@@ -31,6 +30,7 @@ import { RelationshipTypes, type APIProfileApplication, type APIProfileUser } fr
 import { UserBanner } from './UserBanner';
 import { UserProfileCustomStatus } from './CustomStatusBubble';
 import {
+  BannerButton,
   UserProfileHeaderButtons,
   UserProfileOverflowMenuButton,
   UserProfileRelationshipButton,
@@ -39,6 +39,7 @@ import { UserProfileAvatar } from './UserProfileAvatar';
 import { useUserProfileActions } from './UserProfileActions';
 import { useHoverOrFocus } from './useHoverOrFocus';
 import { useUserProfileI18n } from './userProfileI18n';
+import { EditProfileButton } from './EditProfileButton';
 import { useOpenUserProfileModal } from './openUserProfileModal';
 import { UserProfileActivities } from './UserProfileActivitySection';
 import { UserProfileThemeContainer } from './UserProfileThemeContainer';
@@ -53,6 +54,7 @@ import {
   type UserProfileDataProps,
 } from './useUserProfileData';
 import botStyles from './BotPopout.module.css';
+import { ProfileRoles, useHasRoles } from './ProfileRoles';
 import styles from './UserPopout.module.css';
 import inputStyles from './UserPopoutMessageInput.module.css';
 
@@ -186,9 +188,7 @@ const UserBody = (props: PopoutBodyProps) => {
         />
       )}
       <PopoutActivities {...props} />
-      {data.guild != null && (data.member != null || data.roles.length > 0) && (
-        <UserProfileRoleList guild={data.guild} roles={data.roles} />
-      )}
+      <ProfileRoles data={data} isCollapsible />
     </ScrollerThin>
   );
 };
@@ -282,6 +282,7 @@ UserProfileAddAppButton.displayName = 'UserProfileAddAppButton';
 const BotBody = (props: PopoutBodyProps) => {
   const i18n = useUserProfileI18n();
   const { data, onOpenProfile, onClose } = props;
+  const hasRoles = useHasRoles(data);
   return (
     <ScrollerThin fade className={styles.body}>
       <NameBlock {...props} />
@@ -295,9 +296,9 @@ const BotBody = (props: PopoutBodyProps) => {
       </div>
       <UserProfileBioSection userBio={data.displayProfile?.bio} onOpenProfile={onOpenProfile} />
       <PopoutActivities {...props} />
-      {data.guild != null && (data.member != null || data.roles.length > 0) && (
+      {hasRoles && (
         <UserProfileSection heading={i18n.ROLES}>
-          <UserProfileRoleList guild={data.guild} roles={data.roles} />
+          <ProfileRoles data={data} isCollapsible />
         </UserProfileSection>
       )}
     </ScrollerThin>
@@ -343,8 +344,6 @@ const Footer = ({
   onClose?: () => void;
   renderMessageInput?: UserPopoutProps['renderMessageInput'];
 }) => {
-  const i18n = useUserProfileI18n();
-  const { onEditProfile } = useUserProfileActions();
   // The client offers a DM only to friends and members of a shared server.
   const canMessage =
     !isCurrentUser &&
@@ -361,20 +360,7 @@ const Footer = ({
           className: inputStyles.container,
           editorClassName: inputStyles.editor,
         })}
-      {isCurrentUser && onEditProfile != null && (
-        <Button
-          text={i18n.EDIT_PROFILE}
-          icon={PencilIcon}
-          variant="primary"
-          size="sm"
-          fullWidth
-          autoFocus
-          onClick={() => {
-            onClose?.();
-            onEditProfile(guildId);
-          }}
-        />
-      )}
+      {isCurrentUser && <EditProfileButton guildId={guildId} onClose={onClose} />}
     </div>
   );
 };
@@ -473,6 +459,16 @@ export const UserPopout = ({
           innerClassName={bot && !webhook ? botStyles.popoutInner : undefined}
         >
           <UserProfileHeaderButtons>
+            {!bot && !isCurrentUser && actions.onOpenModView != null && (
+              <BannerButton
+                icon={ModerationIcon}
+                tooltipText={i18n.OPEN_MOD_VIEW}
+                onClick={() => {
+                  closePopout?.();
+                  actions.onOpenModView?.(user);
+                }}
+              />
+            )}
             {!bot && (
               <UserProfileRelationshipButton
                 user={user}
@@ -480,7 +476,7 @@ export const UserPopout = ({
                 relationshipType={data.relationshipType}
               />
             )}
-            {!isCurrentUser && !webhook && (
+            {!webhook && (
               <UserProfileOverflowMenuButton
                 user={user}
                 guildId={guildId}
@@ -514,6 +510,7 @@ export const UserPopout = ({
                 isCurrentUser={isCurrentUser}
                 themeType={THEME_TYPE}
                 disableToolbar={bot}
+                onClose={closePopout}
               />
             )}
           </div>

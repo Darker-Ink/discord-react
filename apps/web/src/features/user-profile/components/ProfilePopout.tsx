@@ -9,7 +9,7 @@ export const ProfilePopout = ({ user, guildId, channelId, closePopout }: UserPop
   const currentUser = useCurrentUser();
 
   return (
-    <ProfileContexts guildId={guildId}>
+    <ProfileContexts user={user} guildId={guildId}>
       <UserPopout
         {...data}
         user={user}

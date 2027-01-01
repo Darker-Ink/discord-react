@@ -6,7 +6,7 @@ import { renderCreateChannelItems } from '@/features/channels';
 import { openCreateEvent } from '@/features/events';
 import { openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
-import { openNickname } from '@/features/users/lib/openNickname';
+import { editProfile } from '@/features/user-profile';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
@@ -94,12 +94,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
       <MenuGroup>
         {canAny(...GUILD_SETTINGS_PERMISSIONS) && renderGuildSettingsItem(guild, canAny)}
         <MenuItem id="privacy" label={intl.string(t.PRIVACY_SETTINGS)} action={() => openPrivacySettings(guildId)} />
-
-        <MenuItem
-          id="profile"
-          label={intl.string(t.CHANGE_IDENTITY)}
-          action={() => openNickname(guildId, userId ?? '')}
-        />
+        <MenuItem id="profile" label={intl.string(t.CHANGE_IDENTITY)} action={() => editProfile(guildId)} />
       </MenuGroup>
 
       <MenuGroup>

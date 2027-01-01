@@ -29,7 +29,7 @@ export const ProfilePreview = ({ form, shown: { user, member, displayProfile } }
   const avatarSrc = getShownAvatarURL(form, AVATAR_SIZE);
 
   return (
-    <ProfileContexts guildId={form.guildId}>
+    <ProfileContexts user={user} guildId={form.guildId}>
       <div className={styles.preview}>
         <UserProfileThemeContainer
           userId={user.id}

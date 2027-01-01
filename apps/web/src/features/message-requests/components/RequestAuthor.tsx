@@ -62,7 +62,7 @@ export const RequestAuthor = ({ channel, user, isHighlighted }: RequestAuthorPro
           </div>
 
           <div className={styles.servers} aria-hidden={isHighlighted}>
-            <ProfileContexts guildId={null}>
+            <ProfileContexts user={user} guildId={null}>
               <RequestMutualServers user={user} />
             </ProfileContexts>
           </div>

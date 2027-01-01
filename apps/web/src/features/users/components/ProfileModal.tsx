@@ -22,7 +22,7 @@ export const ProfileModal = ({ user, invitableGuilds, ...props }: ProfileModalPr
   const profileEffects = profiles.use('profileEffects');
   const inherited = useUserProfileActions();
   const own = useProfileActions(invitableGuilds);
-  const actions = useMemo(() => ({ ...inherited, ...own }), [inherited, own]);
+  const actions = useMemo(() => ({ ...own, ...inherited }), [inherited, own]);
 
   return (
     <MessageMarkdownRendererContext value={renderMessageMarkdown}>

@@ -11,6 +11,7 @@ import {
 import { acceptFriend, addFriend } from '@/features/users/lib/relationships';
 import { userModals } from '@/features/users/modals';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { client } from '@/shared/lib/client';
 
 export interface InvitableGuild {
@@ -29,6 +30,8 @@ export const useProfileActions = (invitableGuilds = NO_GUILDS): UserProfileActio
     return settings?.safetySettings?.ignoreProfileSpeedbumpDisabled ?? false;
   });
 
+  const isDeveloper = useDeveloperMode();
+
   return useMemo(
     () => ({
       onSendMessage: ({ id }) => void openConversation(id),
@@ -44,7 +47,7 @@ export const useProfileActions = (invitableGuilds = NO_GUILDS): UserProfileActio
       onBlock: (user) => void userModals.block.open({ user }),
       onUnblock: (user) => void unblockUser(user),
       onUpdateNote: ({ id }, note) => client.users.setNote(id, note),
-      onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),
+      onCopyUserInfo: isDeveloper ? (text) => void navigator.clipboard.writeText(text) : undefined,
       invitableGuilds,
 
       onInviteToServer: ({ id }, guildId) => {
@@ -53,6 +56,6 @@ export const useProfileActions = (invitableGuilds = NO_GUILDS): UserProfileActio
         return guild && inviteToServer(id, guild.channelId);
       },
     }),
-    [invitableGuilds, alwaysShowsIgnored],
+    [invitableGuilds, alwaysShowsIgnored, isDeveloper],
   );
 };

@@ -30,10 +30,14 @@ import { getDefaultConnectedAccountIconURL } from '@discord-mana/icons/artwork';
 import { UserProfileConnections } from './ConnectedAccounts';
 import { UserProfileCustomStatus } from './CustomStatusBubble';
 import { UserProfileBadges } from './ProfileBadges';
+import { MemberSince } from './MemberSince';
+import { ProfileBackdrop } from './ProfileBackdrop';
 import { ProfileButtons } from './ProfileButtons';
+import type { UserProfileOtherProfile } from './ProfileMenus';
 import { ProfileOverlays } from './ProfileOverlays';
+import { ProfileRoles, useHasRoles } from './ProfileRoles';
 import { RestrictedProfile } from './RestrictedProfile';
-import { UserBio, UserProfileRoleList, UserProfileSection, type UserProfileModalTabSection } from './ProfileSections';
+import { UserBio, UserProfileSection, type UserProfileModalTabSection } from './ProfileSections';
 import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { getUserDisplayName } from './profile';
 import { useProfileAssets } from './resolvers';
@@ -185,6 +189,7 @@ const ProfileColumn = ({
   hasEntered,
   startsWithNote,
   fadeInProfileFrame,
+  otherProfile,
 }: {
   data: UserProfileData;
   showNote: boolean;
@@ -195,6 +200,7 @@ const ProfileColumn = ({
   hasEntered: boolean;
   startsWithNote: boolean;
   fadeInProfileFrame: boolean;
+  otherProfile?: UserProfileOtherProfile | null;
 }) => {
   const i18n = useUserProfileI18n();
   const assets = useProfileAssets();
@@ -210,6 +216,7 @@ const ProfileColumn = ({
     canAnimate: false,
     size: avatarSize,
   });
+  const hasRoles = useHasRoles(data);
   const connections = data.profile?.connected_accounts ?? [];
   // As state, so that the editor only comes once its anchor is in the page.
   const [badgeEditorAnchor, setBadgeEditorAnchor] = useState<HTMLDivElement | null>(null);
@@ -271,7 +278,13 @@ const ProfileColumn = ({
 
         <ProfileOverlays data={data} />
 
-        <ProfileButtons data={data} isCurrentUser={isCurrentUser} guildId={guildId} onSendMessage={onSendMessage} />
+        <ProfileButtons
+          data={data}
+          isCurrentUser={isCurrentUser}
+          guildId={guildId}
+          onSendMessage={onSendMessage}
+          otherProfile={otherProfile}
+        />
 
         {displayProfile?.bio != null && displayProfile.bio !== '' && (
           <UserProfileSection heading={i18n.BIO} hideHeading className={styles.section}>
@@ -284,7 +297,7 @@ const ProfileColumn = ({
           headingColor="text-subtle"
           className={styles.section}
         >
-          <Text variant="body-sm/normal">{i18n.DATE_FORMAT(data.memberSince)}</Text>
+          <MemberSince data={data} />
         </UserProfileSection>
 
         {data.friendsSince != null && (
@@ -298,14 +311,14 @@ const ProfileColumn = ({
           </UserProfileSection>
         )}
 
-        {serverProfile && data.guild != null && data.roles.length > 0 && (
+        {serverProfile && hasRoles && (
           <UserProfileSection
             heading={i18n.ROLES}
             headingVariant="body-xs/medium"
             headingColor="text-subtle"
             className={clsx(styles.section, styles.profileRolesSection)}
           >
-            <UserProfileRoleList guild={data.guild} roles={data.roles} />
+            <ProfileRoles data={data} />
           </UserProfileSection>
         )}
         {connections.length > 0 && (
@@ -318,7 +331,7 @@ const ProfileColumn = ({
             <UserProfileConnections connectedAccounts={connections} className={styles.profileAppConnections} />
           </UserProfileSection>
         )}
-        {!isCurrentUser && showNote && <NoteSection data={data} startsEditing={startsWithNote && hasEntered} />}
+        {!isNonUserBot(user) && showNote && <NoteSection data={data} startsEditing={startsWithNote && hasEntered} />}
       </ScrollerThin>
       {data.profileEffect != null && (
         <ProfileEffects profileEffect={data.profileEffect} isHovering={isHoveringOrFocusing} />
@@ -702,6 +715,8 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   recentActivity?: UserProfileRecentActivity;
   /** Floats at the bottom, for saving changes to the viewer's own profile. */
   toolbar?: ReactNode;
+  /** In the menu: their main profile, or the one in a server. */
+  otherProfile?: UserProfileOtherProfile | null;
   /** A short message at the top. */
   notice?: ReactNode;
 }
@@ -727,6 +742,7 @@ export const UserProfileModal = ({
   newContentTabs,
   recentActivity,
   toolbar,
+  otherProfile,
   notice,
   ...props
 }: UserProfileModalProps) => {
@@ -745,6 +761,8 @@ export const UserProfileModal = ({
   const isCurrentUser = currentUser != null && user.id === currentUser.id;
   // Like the name in the profile, the heading has the server nickname only on a server profile.
   const displayName = displayProfile?.guildId != null ? data.displayName : getUserDisplayName(user);
+  const ownLabel = data.guild != null ? i18n.OWN_SERVER_PROFILE_LABEL(data.guild.name) : i18n.OWN_PROFILE_LABEL;
+  const label = isCurrentUser ? ownLabel : i18n.PROFILE_LABEL(displayName);
   const headingId = useId();
   const avatarSrc = assets.profileAvatarURL({ user, canAnimate: false, size: 120 });
   const { theme, primaryColor, secondaryColor } = useProfileThemeColors({ displayProfile, avatarSrc });
@@ -802,7 +820,7 @@ export const UserProfileModal = ({
             <div className={rootStyles.modalHeaderButtons}>
               <Button variant="secondary" size="sm" icon={XSmallIcon} aria-label={i18n.CLOSE} onClick={onClose} />
               <HiddenVisually>
-                <H id={headingId}>{i18n.PROFILE_LABEL(displayName)}</H>
+                <H id={headingId}>{label}</H>
               </HiddenVisually>
             </div>
           </div>
@@ -816,6 +834,7 @@ export const UserProfileModal = ({
               className={clsx(rootStyles.outer, styles.profileContentOuter)}
               innerClassName={styles.profileContentInner}
             >
+              <ProfileBackdrop data={data} />
               {data.profile == null && (
                 <div className={styles.noticeContainer} role="alert">
                   <UserProfileFetchErrorNotice />
@@ -835,6 +854,7 @@ export const UserProfileModal = ({
                   onSendMessage={onSendMessage}
                   hasEntered={transitionState == null || transitionState === ModalTransitionState.ENTERED}
                   fadeInProfileFrame={fadeInProfileFrame}
+                  otherProfile={otherProfile}
                 />
                 <ProfileWidgetDataContext.Provider value={widgetData}>
                   <Tabs

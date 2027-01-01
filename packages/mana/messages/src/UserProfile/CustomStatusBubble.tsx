@@ -308,7 +308,15 @@ export const CustomStatusToolbar = ({
 CustomStatusToolbar.displayName = 'CustomStatusToolbar';
 
 /** Edit and Clear buttons that float over the viewer's own status while it's hovered. */
-export const OwnStatusToolbar = ({ isVisible, isExpandable }: { isVisible: boolean; isExpandable: boolean }) => {
+export const OwnStatusToolbar = ({
+  isVisible,
+  isExpandable,
+  onClose,
+}: {
+  isVisible: boolean;
+  isExpandable: boolean;
+  onClose?: () => void;
+}) => {
   const i18n = useUserProfileI18n();
   const { onEditCustomStatus, onClearCustomStatus } = useUserProfileActions();
   const button = (label: string, tooltip: string, icon: ReactNode, onClick?: () => void, hasPopup = false) => (
@@ -334,7 +342,10 @@ export const OwnStatusToolbar = ({ isVisible, isExpandable }: { isVisible: boole
         i18n.EDIT_CUSTOM_STATUS,
         i18n.EDIT,
         <PencilIcon size="xs" className={toolbarStyles.icon} />,
-        onEditCustomStatus,
+        () => {
+          onClose?.();
+          onEditCustomStatus?.();
+        },
         true,
       )}
       {button(
@@ -354,13 +365,22 @@ export interface AddCustomStatusBubbleProps {
   prompt: string;
   /** What the bubble does ("Add custom status"). */
   label: string;
+  /** Says for screen readers that the prompt is only an example. */
+  description?: string;
   /** The prompt only says what the bubble does, so it isn't slanted. */
   isPlain?: boolean;
   onClick?: () => void;
 }
 
 /** The bubble on the viewer's own profile while they have no custom status. */
-export const AddCustomStatusBubble = ({ prompt, label, isPlain = false, onClick }: AddCustomStatusBubbleProps) => {
+export const AddCustomStatusBubble = ({
+  prompt,
+  label,
+  description,
+  isPlain = false,
+  onClick,
+}: AddCustomStatusBubbleProps) => {
+  const descriptionId = useId();
   const content = (
     <>
       <CirclePlusIcon size="xs" className={styles.addStatusIcon} />
@@ -379,8 +399,16 @@ export const AddCustomStatusBubble = ({ prompt, label, isPlain = false, onClick 
         </div>
       </div>
       <div className={clsx(styles.container, styles.editable)}>
-        <Clickable className={styles.outer} aria-label={label} onClick={onClick}>
-          <span className={clsx(styles.inner, styles.clickable)}>{content}</span>
+        <Clickable
+          className={styles.outer}
+          aria-label={label}
+          aria-describedby={description != null ? descriptionId : undefined}
+          onClick={onClick}
+        >
+          <span className={clsx(styles.inner, styles.clickable)}>
+            {description != null && <HiddenVisually id={descriptionId}>{description}</HiddenVisually>}
+            {content}
+          </span>
         </Clickable>
       </div>
     </>
@@ -403,6 +431,8 @@ export interface UserProfileCustomStatusProps {
   referenceClassName?: string;
   /** Whether the profile has finished opening (the modal's enter transition); the bubble measures only then. */
   hasEntered?: boolean;
+  /** Closes the popout that it's in, once the viewer changes their status. */
+  onClose?: () => void;
 }
 
 /** A user's custom status bubble; other people's get the React and Reply toolbar on hover. */
@@ -418,12 +448,16 @@ export const UserProfileCustomStatus = ({
   className,
   referenceClassName,
   hasEntered,
+  onClose,
 }: UserProfileCustomStatusProps) => {
   const i18n = useUserProfileI18n();
   const actions = useUserProfileActions();
   const [showToolbar, setShowToolbar] = useState(false);
   const text = state != null && state !== '' ? state : null;
-  if (emoji == null && text == null) return null;
+  if (emoji == null && text == null) {
+    const { EmptyStatus } = actions;
+    return isCurrentUser && EmptyStatus != null ? <EmptyStatus onClose={onClose} /> : null;
+  }
   const statusLabel = isCurrentUser ? i18n.YOUR_CUSTOM_STATUS : i18n.CUSTOM_STATUS_LABEL(displayName);
   const isEditable = isCurrentUser && actions.onEditCustomStatus != null && actions.onClearCustomStatus != null;
   const withToolbar = isEditable || (!isCurrentUser && user.bot !== true && !disableToolbar);
@@ -442,7 +476,7 @@ export const UserProfileCustomStatus = ({
         withToolbar
           ? (isExpandable) =>
               isEditable ? (
-                <OwnStatusToolbar isVisible={showToolbar} isExpandable={isExpandable} />
+                <OwnStatusToolbar isVisible={showToolbar} isExpandable={isExpandable} onClose={onClose} />
               ) : (
                 <CustomStatusToolbar user={user} isVisible={showToolbar} isExpandable={isExpandable} />
               )

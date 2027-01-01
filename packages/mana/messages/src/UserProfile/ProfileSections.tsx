@@ -17,19 +17,16 @@ import {
   type TextColor,
   type TextVariant,
 } from '@discord-mana/components';
-import { ChevronSmallLeftIcon, PaperIcon, PaperPlusIcon } from '@discord-mana/icons';
+import { PaperIcon, PaperPlusIcon } from '@discord-mana/icons';
 import { useRenderMarkdown } from '../Message/markdown';
-import type { APIResolvedRole } from '../MessageComponents/resolvers';
 import markupStyles from '../markup/markup.module.css';
-import { RolePill } from '../Roles/RolePill';
 import { useProfileAssets } from './resolvers';
-import type { APIProfileGuild, APIProfileUser } from './types';
+import type { APIProfileUser } from './types';
 import { useUserProfileI18n } from './userProfileI18n';
 import bioStyles from './BioSection.module.css';
 import mutualsStyles from './MutualsSection.module.css';
 import noteStyles from './NoteButton.module.css';
 import sectionStyles from './ProfileSection.module.css';
-import roleStyles from '../Roles/RoleList.module.css';
 
 export interface UserProfileSectionProps {
   heading: string;
@@ -225,106 +222,6 @@ export const UserProfileBioSection = ({
 };
 
 UserProfileBioSection.displayName = 'UserProfileBioSection';
-
-// Roles past what fits on the first lines are counted on a "+N" button.
-const ROLE_ROW_WIDTH = 268;
-const ROLE_GAP = 4;
-
-const measure = (element: HTMLElement | null) => {
-  if (element == null) return 0;
-  const { width } = element.getBoundingClientRect();
-  return width > 0 ? width + ROLE_GAP : 0;
-};
-
-export interface UserProfileRoleListProps {
-  guild: APIProfileGuild;
-  /** The member's roles, highest first. */
-  roles: APIResolvedRole[];
-  className?: string;
-}
-
-/** A member's roles as pills: two lines of them, then a "+N" button that shows the rest. */
-export const UserProfileRoleList = ({ guild, roles, className }: UserProfileRoleListProps) => {
-  const i18n = useUserProfileI18n();
-  const items = useRef<Record<string, HTMLDivElement>>({});
-  const [visible, setVisible] = useState(roles);
-  const [lastWidth, setLastWidth] = useState(ROLE_ROW_WIDTH);
-  const [expanded, setExpanded] = useState(false);
-  const overflowRef = useRef<HTMLElement>(null);
-  const passes = useRef(0);
-  useLayoutEffect(() => {
-    passes.current = 0;
-  }, [roles]);
-  useLayoutEffect(() => {
-    if (expanded) return;
-    const secondLineWidth = ROLE_ROW_WIDTH - measure(overflowRef.current);
-    const fitting: APIResolvedRole[] = [];
-    for (let line = 0; line < 2; line++) {
-      const lineWidth = line === 1 ? secondLineWidth : ROLE_ROW_WIDTH;
-      let used = 0;
-      for (let index = fitting.length; index < roles.length; index++) {
-        const role = roles[index]!;
-        const element = items.current[role.id];
-        if (element == null) {
-          if (passes.current === 0) fitting.push(role);
-          continue;
-        }
-        const width = Math.min(element.getBoundingClientRect().width, lineWidth);
-        if (used + width > lineWidth) break;
-        used += width + ROLE_GAP;
-        fitting.push(role);
-      }
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setVisible((current) =>
-      fitting.length !== current.length || fitting.some((role, index) => role.id !== current[index]?.id)
-        ? fitting
-        : current,
-    );
-    setLastWidth(secondLineWidth);
-    passes.current++;
-  }, [roles, visible, expanded]);
-  if (roles.length === 0) return null;
-  const shown = expanded ? roles : visible;
-  const overflowCount = roles.length - visible.length;
-  return (
-    <div className={clsx(roleStyles.roleListContainer, className)}>
-      <ul className={roleStyles.listContentsStatic} aria-label={i18n.ROLES}>
-        {shown.map((role, index) => (
-          <li key={role.id}>
-            <RolePill
-              role={role}
-              guild={guild}
-              itemRef={(element) => {
-                if (element != null) items.current[role.id] = element;
-                else delete items.current[role.id];
-              }}
-              style={{ maxWidth: expanded || index !== visible.length - 1 ? ROLE_ROW_WIDTH : lastWidth }}
-            />
-          </li>
-        ))}
-      </ul>
-      {overflowCount > 0 && (
-        <Tooltip text={expanded ? i18n.COLLAPSE_ROLES : i18n.VIEW_ALL_ROLES} ariaHidden>
-          <Clickable
-            innerRef={overflowRef}
-            aria-label={expanded ? i18n.COLLAPSE_ROLES : i18n.VIEW_MORE(overflowCount)}
-            onClick={() => setExpanded(!expanded)}
-            className={clsx(roleStyles.pillButton, !expanded && roleStyles.expandButton)}
-          >
-            {expanded ? (
-              <ChevronSmallLeftIcon size="xs" color="currentColor" />
-            ) : (
-              <Text variant="body-xs/normal" color="none">{`+${overflowCount}`}</Text>
-            )}
-          </Clickable>
-        </Tooltip>
-      )}
-    </div>
-  );
-};
-
-UserProfileRoleList.displayName = 'UserProfileRoleList';
 
 export interface UserProfileNoteButtonProps {
   note: string | null | undefined;

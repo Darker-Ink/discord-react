@@ -10,6 +10,8 @@ export {
   type DisplayProfile,
 } from './profile';
 export * from './assets';
+export type { UserProfileOtherProfile } from './ProfileMenus';
+export { UserProfileRoleList, type UserProfileRoleEditing, type UserProfileRoleListProps } from './UserProfileRoleList';
 export { darkenForWhiteText, getImagePalette, rgbToHex } from './colors';
 export { useProfileAssets, type ProfileAssets, type UserProfileResolvers } from './resolvers';
 export {
@@ -38,6 +40,7 @@ export {
   type UserProfileActions,
   type UserProfileBadgeEditor,
   type UserProfileBadgeTooltipProps,
+  type UserProfileRolesProps,
   type UserProfileInteractionSource,
 } from './UserProfileActions';
 export { UserProfileThemeContainer, type UserProfileThemeContainerProps } from './UserProfileThemeContainer';
@@ -82,13 +85,11 @@ export {
   UserProfileBioSection,
   UserProfileMutuals,
   UserProfileNoteButton,
-  UserProfileRoleList,
   UserProfileSection,
   type UserProfileBioSectionProps,
   type UserProfileModalTabSection,
   type UserProfileMutualsProps,
   type UserProfileNoteButtonProps,
-  type UserProfileRoleListProps,
   type UserProfileSectionProps,
 } from './ProfileSections';
 export {

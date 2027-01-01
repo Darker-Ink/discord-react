@@ -47,7 +47,7 @@ export const ProfilePanel = ({ userId }: { userId: string }) => {
 
   return (
     user && (
-      <ProfileContexts guildId={null}>
+      <ProfileContexts user={user} guildId={null}>
         <OpenProfilePanel key={userId} user={user} />
       </ProfileContexts>
     )

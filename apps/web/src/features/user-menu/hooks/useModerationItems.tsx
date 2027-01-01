@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { moderationModals, updateMember } from '@/features/moderation';
 import { userModals } from '@/features/users';
-import { openNickname } from '@/features/users/lib/openNickname';
+import { editProfile } from '@/features/user-profile';
 import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
@@ -75,11 +75,7 @@ export const useModerationItems = (user: User, guildId: string) => {
 
   return {
     nickname: isSelf ? (
-      <MenuItem
-        id="change-nickname"
-        label={intl.string(t.CHANGE_IDENTITY)}
-        action={() => openNickname(guildId, userId)}
-      />
+      <MenuItem id="change-nickname" label={intl.string(t.CHANGE_IDENTITY)} action={() => editProfile(guildId)} />
     ) : (
       canChangeNickname && (
         <MenuItem

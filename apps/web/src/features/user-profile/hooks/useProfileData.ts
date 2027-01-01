@@ -1,4 +1,4 @@
-import { ME } from '@discord/core';
+import { ME, RelationshipType } from '@discord/core';
 import { profiles } from '@discord/settings';
 import { isNonUserBot, type APIProfileUser, type APIUserProfile, type UserProfileDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
@@ -47,6 +47,9 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
         profile: profile ? getVisibleProfile(profile, member, parts) : null,
         presence: presence ?? { status: 'offline' },
         relationshipType: relationship?.type ?? null,
+        isIgnored: relationship?.user_ignored ?? false,
+        friendsSince:
+          relationship?.type === RelationshipType.Friend && relationship.since ? new Date(relationship.since) : null,
         note: hidesPersonalInfo ? null : (note ?? null),
         guild: guild ? { ...guild, roles: Object.values(guild.roles) } : null,
       }) as UserProfileDataProps,

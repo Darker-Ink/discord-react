@@ -10,7 +10,6 @@ import {
 } from 'discord-mana';
 import { useOwnPresence } from '@/features/account-panel/hooks/useOwnPresence';
 import { ProfileContexts, openFullProfile, useProfileData } from '@/features/user-profile';
-import { openCustomStatus } from '@/features/users';
 import styles from './AccountPopout.module.css';
 import { AccountPopoutActions } from './AccountPopoutActions';
 import { AccountPopoutHeader } from './AccountPopoutHeader';
@@ -34,11 +33,6 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
     openFullProfile(user);
   };
 
-  const editStatus = (prompt?: string) => {
-    onClose();
-    openCustomStatus(prompt);
-  };
-
   return (
     <Dialog aria-label={intl.string(t.USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL)} className={styles.popout}>
       <UserProfileThemeContainer
@@ -48,7 +42,7 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
         themeType="POPOUT"
         profileFrame={data.profileFrame}
       >
-        <AccountPopoutHeader data={data} avatarSrc={avatarSrc} onOpenProfile={openProfile} onEditStatus={editStatus} />
+        <AccountPopoutHeader data={data} avatarSrc={avatarSrc} onOpenProfile={openProfile} onClose={onClose} />
 
         <ScrollerThin fade className={styles.body}>
           <AccountPopoutName data={data} onOpenProfile={openProfile} />
@@ -61,7 +55,7 @@ const Profile = ({ user, onClose }: AccountPopoutProps) => {
 
 /** Opens from the user's name in the panel. */
 export const AccountPopout = (props: AccountPopoutProps) => (
-  <ProfileContexts guildId={null}>
+  <ProfileContexts user={props.user} guildId={null}>
     <Profile {...props} />
   </ProfileContexts>
 );

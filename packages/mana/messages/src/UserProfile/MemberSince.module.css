@@ -1,0 +1,26 @@
+.dates,
+.date {
+  display: flex;
+  align-items: center;
+}
+.dates {
+  gap: var(--space-8);
+}
+.date {
+  gap: var(--space-4);
+}
+.discord {
+  color: var(--text-subtle);
+}
+.guild {
+  border-radius: var(--radius-xs);
+}
+.dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--text-subtle);
+  border-radius: 50%;
+}
+:global(.enable-forced-colors) .dot {
+  background-color: CanvasText;
+}

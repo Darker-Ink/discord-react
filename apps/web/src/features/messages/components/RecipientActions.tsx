@@ -79,7 +79,7 @@ const StartActions = ({ channel, user }: { channel: Channel; user: User }) => {
 /** What the user can do with the other person, at the start of a DM. */
 export const RecipientActions = ({ channel, user }: { channel: Channel; user: User }) => (
   <div className={styles.start}>
-    <ProfileContexts guildId={null}>
+    <ProfileContexts user={user} guildId={null}>
       <MutualServers user={user} />
     </ProfileContexts>
 

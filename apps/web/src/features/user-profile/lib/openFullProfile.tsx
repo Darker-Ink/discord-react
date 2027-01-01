@@ -7,6 +7,9 @@ interface FullProfileOptions {
   /** Starts editing the note right away. */
   focusesNote?: boolean;
 
+  /** The server it's opened in, when it shows their main profile. */
+  originGuildId?: string | null;
+
   /** The tab to start with. */
   tab?: UserProfileModalTabSection;
 }

@@ -1,5 +1,5 @@
-import { getBadgeId } from '@discord/core';
-import { openMediaViewer, type UserProfileActions } from 'discord-mana';
+import { getBadgeId, Permissions } from '@discord/core';
+import { openMediaViewer, type APIProfileUser, type UserProfileActions } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { addApp, openReportProfile } from '@/features/apps';
@@ -12,8 +12,13 @@ import {
 } from '@/features/badges';
 import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
+import { useInvitableGuilds } from '@/features/invites/hooks/useInvitableGuilds';
+import { inviteUserToGuild } from '@/features/invites/lib/inviteUserToGuild';
 import { openActivityPrivacy, openConnections } from '@/features/recent-activity';
 import { useSpotifyProfileActions } from '@/features/spotify';
+import { EmptyStatus } from '@/features/user-profile/components/EmptyStatus';
+import { ProfileRoles } from '@/features/user-profile/components/roles/ProfileRoles';
+import { editProfile } from '@/features/user-profile/lib/editProfile';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
 import {
   acceptFriend,
@@ -24,6 +29,8 @@ import {
   unignoreUser,
   userModals,
 } from '@/features/users';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
+import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 
@@ -40,10 +47,13 @@ const openAvatar = (url: string) => {
 };
 
 /** What the buttons on profiles do. The ones that are missing here aren't shown. */
-export const useProfileActions = (): UserProfileActions => {
+export const useProfileActions = (profileUser: APIProfileUser, guildId: string | null): UserProfileActions => {
   const [, navigate] = useLocation();
   const isBadgeEditorOpen = useBadgeEditorOpen();
   const spotify = useSpotifyProfileActions();
+  const isDeveloper = useDeveloperMode();
+  const canGiveRoles = useGuildPermissions(guildId ?? '').can(Permissions.ManageRoles);
+  const invitableGuilds = useInvitableGuilds(profileUser, guildId);
 
   return useMemo(
     () => ({
@@ -59,6 +69,8 @@ export const useProfileActions = (): UserProfileActions => {
       onReport: (user, guildId) => void openReportProfile(user, guildId ?? undefined),
       onUpdateNote: ({ id }, note) => client.users.setNote(id, note).catch(() => undefined),
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
+      onEditProfile: editProfile,
+      EmptyStatus,
       onEditCustomStatus: () => openCustomStatus(),
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
       onConnectAccounts: openConnections,
@@ -76,12 +88,22 @@ export const useProfileActions = (): UserProfileActions => {
 
       onSendMessage: ({ id }) => void openConversation(id),
       onAddApp: addApp,
-      onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),
+      onCopyUserInfo: isDeveloper ? (text) => void navigator.clipboard.writeText(text) : undefined,
+      invitableGuilds,
+
+      onInviteToServer: ({ id }, invitedTo) => {
+        const guild = invitableGuilds.find((invitable) => invitable.id === invitedTo);
+
+        return guild && inviteUserToGuild(guild, id);
+      },
+
+      canGiveRoles,
+      Roles: ProfileRoles,
       onOpenAvatar: (_user, url) => openAvatar(url),
       onOpenMutualGuild: (guildId) => navigate(getChannelPath(guildId)),
       renderMessageInput: (props) => <DirectMessageInput {...props} />,
       onOpenMutualFriend: (user) => openFullProfile(user),
     }),
-    [navigate, isBadgeEditorOpen, spotify],
+    [navigate, isBadgeEditorOpen, spotify, isDeveloper, canGiveRoles, invitableGuilds],
   );
 };

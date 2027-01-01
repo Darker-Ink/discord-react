@@ -1,0 +1,11 @@
+.picker {
+  width: 250px;
+  padding: var(--space-8);
+  background-color: var(--modal-background);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.color {
+  margin-inline-end: var(--space-8);
+}

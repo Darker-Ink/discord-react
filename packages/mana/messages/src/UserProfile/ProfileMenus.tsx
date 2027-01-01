@@ -184,6 +184,14 @@ const useCopyItem = (user: APIProfileUser, displayProfile: DisplayProfile | null
   );
 };
 
+/** Someone's main profile while their server profile is open, or the other way around. */
+export interface UserProfileOtherProfile {
+  isMain: boolean;
+  /** What they're called on it. */
+  name: string;
+  onOpen: () => void;
+}
+
 export interface ProfileOverflowMenuProps {
   user: APIProfileUser;
   guildId?: string | null;
@@ -194,6 +202,8 @@ export interface ProfileOverflowMenuProps {
 
   /** Adds View Full Profile. */
   onViewProfile?: () => void;
+  /** Adds going to their other profile: the main one, or the one in a server. */
+  otherProfile?: UserProfileOtherProfile | null;
 
   children: RenderMenuButton;
 }
@@ -207,6 +217,7 @@ export const ProfileOverflowMenu = ({
   isIgnored = false,
   displayProfile,
   onViewProfile,
+  otherProfile,
   children,
 }: ProfileOverflowMenuProps) => {
   const i18n = useUserProfileI18n();
@@ -228,6 +239,15 @@ export const ProfileOverflowMenu = ({
         <MenuItem key="view-profile" id="view-profile" label={i18n.VIEW_FULL_PROFILE} action={onViewProfile} />
       ),
 
+      otherProfile && (
+        <MenuItem
+          key="other-profile"
+          id={otherProfile.isMain ? 'view-main-profile' : 'view-server-profile'}
+          label={otherProfile.isMain ? i18n.VIEW_MAIN_PROFILE : i18n.VIEW_SERVER_PROFILE}
+          subtext={i18n.AKA(otherProfile.name)}
+          action={otherProfile.onOpen}
+        />
+      ),
       onShareProfile && !isApp && (
         <MenuItem key="share" id="share-profile" label={i18n.SHARE_PROFILE} action={() => onShareProfile(user)} />
       ),
