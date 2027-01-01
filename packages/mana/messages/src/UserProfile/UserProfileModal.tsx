@@ -16,6 +16,7 @@ import {
   H,
   HeadingLevel,
   HiddenVisually,
+  IndicatorDot,
   ModalRoot,
   ModalTransitionState,
   ScrollerThin,
@@ -535,6 +536,7 @@ const Tabs = ({
   initialTabSection,
   tabContents = {},
   canLeaveTab,
+  newContentTabs = [],
   recentActivity,
   onSendMessage,
   onSelectFriend,
@@ -545,6 +547,7 @@ const Tabs = ({
   initialTabSection?: UserProfileModalTabSection;
   tabContents?: UserProfileModalProps['tabContents'];
   canLeaveTab?: UserProfileModalProps['canLeaveTab'];
+  newContentTabs?: UserProfileModalTabSection[];
   recentActivity?: UserProfileRecentActivity;
   onSendMessage?: () => void;
   onSelectFriend?: (friend: UserProfileMutualFriend) => void;
@@ -596,10 +599,11 @@ const Tabs = ({
     }
   };
 
-  const [selected, setSelected] = useState<UserProfileModalTabSection>(
-    tabs.some((tab) => tab.section === initialTabSection) ? initialTabSection! : tabs[0]!.section,
-  );
-  const current = tabs.find((tab) => tab.section === selected) ?? tabs[0]!;
+  const [selected, setSelected] = useState<UserProfileModalTabSection | null>(null);
+  const getTab = (section: UserProfileModalTabSection | null | undefined) =>
+    tabs.find((tab) => tab.section === section);
+  const current = getTab(selected) ?? getTab(initialTabSection) ?? tabs[0]!;
+  const { primaryColor } = useUserProfileThemeContext();
   const panelId = `${current.section.toLowerCase()}-tab`;
   return (
     <div className={tabStyles.container}>
@@ -607,6 +611,7 @@ const Tabs = ({
         <div className={tabBarStyles.top} role="tablist" aria-orientation="horizontal" onKeyDown={focusTab}>
           {tabs.map((tab) => {
             const isSelected = tab.section === current.section;
+            const hasNewContent = !isSelected && newContentTabs.includes(tab.section);
             return (
               <Clickable
                 key={tab.section}
@@ -616,7 +621,7 @@ const Tabs = ({
                 aria-controls={isSelected ? panelId : undefined}
                 aria-disabled={false}
                 tabIndex={isSelected ? 0 : -1}
-                aria-label={tab.label}
+                aria-label={hasNewContent ? i18n.TAB_NEW_CONTENT(tab.label) : tab.label}
                 onClick={() => {
                   if (tab.section === current.section || (canLeaveTab?.(current.section) ?? true))
                     setSelected(tab.section);
@@ -624,6 +629,12 @@ const Tabs = ({
               >
                 <Text variant="body-sm/semibold" color="none" className={tabBarStyles.itemText}>
                   {tab.label}
+                  {hasNewContent && (
+                    <IndicatorDot
+                      variant={primaryColor != null ? 'neutral' : 'primary'}
+                      className={tabStyles.newContentDot}
+                    />
+                  )}
                 </Text>
               </Clickable>
             );
@@ -668,7 +679,7 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   currentUser?: APIProfileUser | null;
   guildId?: string | null;
   channelId?: string | null;
-  /** The tab it opens on: `ACTIVITY` (default), `MUTUAL_FRIENDS` or `MUTUAL_GUILDS`. */
+  /** The tab it opens on instead of the first. It can still change until the viewer picks another one. */
   initialTabSection?: UserProfileModalTabSection;
   transitionState: ModalTransitionStateValue | null | undefined;
   onClose: () => void;
@@ -685,6 +696,8 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   tabContents?: Partial<Record<UserProfileModalTabSection, ReactNode>>;
   /** Keeps the viewer on a tab when it returns false, like with changes that aren't saved. */
   canLeaveTab?: (section: UserProfileModalTabSection) => boolean;
+  /** Tabs with a dot, because something in them is new to the viewer. */
+  newContentTabs?: UserProfileModalTabSection[];
   /** What they did in the last weeks, for the Activity tab. */
   recentActivity?: UserProfileRecentActivity;
   /** Floats at the bottom, for saving changes to the viewer's own profile. */
@@ -711,6 +724,7 @@ export const UserProfileModal = ({
   showStatus = true,
   tabContents,
   canLeaveTab,
+  newContentTabs,
   recentActivity,
   toolbar,
   notice,
@@ -829,6 +843,7 @@ export const UserProfileModal = ({
                     initialTabSection={initialTabSection}
                     tabContents={tabContents}
                     canLeaveTab={canLeaveTab}
+                    newContentTabs={newContentTabs}
                     recentActivity={recentActivity}
                     onSendMessage={onSendMessage}
                     onSelectFriend={onSelectFriend}

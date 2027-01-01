@@ -5,6 +5,7 @@ import { intl, t } from '@discord/i18n';
 export const createActivityText = () =>
   ({
     WISHLIST: intl.string(t.USER_PROFILE_WISHLIST),
+    TAB_NEW_CONTENT: (tabName) => intl.formatToPlainString(t.USER_PROFILE_TAB_NEW_CONTENT_A11Y, { tabName }),
     ACTIVITY: intl.string(t.USER_PROFILE_ACTIVITY),
     RECENT_ACTIVITY: intl.string(t.USER_PROFILE_RECENT_ACTIVITY),
     NO_OWN_ACTIVITY_TITLE: intl.string(t.USER_PROFILE_ACTIVITY_CURRENT_USER_EMPTY_HEADING),

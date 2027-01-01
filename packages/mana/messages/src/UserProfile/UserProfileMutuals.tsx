@@ -74,10 +74,17 @@ UserProfileEmptyState.displayName = 'UserProfileEmptyState';
 const useRandom = <T,>(options: readonly T[]) =>
   useState(() => options[Math.floor(Math.random() * options.length)] ?? options[0]!)[0];
 
-const TabScroller = ({ children }: { children: ReactNode }) => (
-  <ScrollerThin fade className={clsx(tabStyles.tabPanelScroller, styles.scroller)}>
+/** What the tabs of the full profile scroll in. */
+export const UserProfileTabScroller = ({ className, children }: { className?: string; children: ReactNode }) => (
+  <ScrollerThin fade className={clsx(tabStyles.tabPanelScroller, className)}>
     {children}
   </ScrollerThin>
+);
+
+UserProfileTabScroller.displayName = 'UserProfileTabScroller';
+
+const TabScroller = ({ children }: { children: ReactNode }) => (
+  <UserProfileTabScroller className={styles.scroller}>{children}</UserProfileTabScroller>
 );
 
 TabScroller.displayName = 'UserProfileMutualsTabScroller';

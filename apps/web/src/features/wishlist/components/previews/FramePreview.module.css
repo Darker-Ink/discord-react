@@ -1,0 +1,47 @@
+.space {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 16px 24px;
+  width: 100%;
+}
+
+.frame {
+  --custom-profile-frame-layer-scale: calc(100% / var(--custom-profile-frame-container-width));
+
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--custom-profile-frame-scaled-overflow-top) var(--custom-profile-frame-scaled-overflow-horizontal)
+    var(--custom-profile-frame-scaled-overflow-bottom);
+  position: relative;
+  width: 100%;
+  z-index: 0;
+}
+
+.profile {
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.sample {
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-xs);
+  box-sizing: border-box;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+
+.behind {
+  box-sizing: border-box;
+  inset: 0;
+  mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000);
+  mask-composite: exclude;
+  padding: inherit;
+  pointer-events: none;
+  position: absolute;
+}

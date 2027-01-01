@@ -1,0 +1,24 @@
+.icon {
+  border-radius: 6px;
+  box-shadow: var(--shadow-high);
+  height: 24px;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  position: absolute;
+  width: 24px;
+  z-index: 1;
+}
+
+.icon img {
+  border-radius: inherit;
+  height: inherit;
+  width: inherit;
+}
+
+.icon::after {
+  border: 1px solid var(--border-normal);
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  position: absolute;
+}

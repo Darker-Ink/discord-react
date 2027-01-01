@@ -1,0 +1,23 @@
+{
+  "COLLECTIBLES_AVATAR_DECORATION_PREVIEW_A11Y": "Xem Trước Trang Trí Ảnh Đại Diện: {a11y_text}",
+  "COLLECTIBLES_AVATAR_DECORATION_PRODUCT_A11Y": "{product}: Trang Trí Ảnh Đại Diện",
+  "COLLECTIBLES_NAMEPLATE_PREVIEW_A11Y": "Xem Trước Bảng Tên: {a11y_text}",
+  "COLLECTIBLES_NAMEPLATE_PRODUCT_A11Y": "{product}: Bảng Tên",
+  "COLLECTIBLES_PROFILE_EFFECT_PRODUCT_A11Y": "{product}: Hiệu Ứng Hồ Sơ",
+  "COLLECTIBLES_WISHLIST_ACTION_ACCESSIBILITY_LABEL": "Danh Sách Mong Muốn, {productName}",
+  "COLLECTIBLES_WISHLIST_REMOVED_FROM_YOUR_WISHLIST": "Đã xóa khỏi Danh Sách Mong Muốn của bạn",
+  "SOMETHING_WENT_WRONG": "Ôi không, có gì đó không ổn. Vui lòng thử lại sau.",
+  "USER_PROFILE_TAB_NEW_CONTENT_A11Y": "{tabName}, nội dung mới",
+  "USER_PROFILE_WISHLIST_ITEM_NEW_A11Y": "Vật phẩm mới: {label}",
+  "WISHLIST_ACTIONS_MENU_LABEL": "Hành Động Danh Sách Mong Muốn",
+  "WISHLIST_EMPTY_STATE_TITLE": "Chưa có trái tim nào 💔",
+  "WISHLIST_IN_GAME_ITEM": "Vật Phẩm Trong Trò Chơi",
+  "WISHLIST_ITEM_DROP_TARGET_A11Y_LABEL": "Danh sách mong muốn mục {positionNumber}",
+  "WISHLIST_ITEM_LABEL": "{count, number} Vật Phẩm",
+  "WISHLIST_OWNED": "Đã sở hữu",
+  "WISHLIST_PRIVATE_WISHLIST": "Danh Sách Mong Muốn của bạn là nội dung riêng tư - chỉ có bạn mới có thể thấy.",
+  "WISHLIST_PUBLIC_WISHLIST": "Danh Sách Mong Muốn Công Khai",
+  "WISHLIST_PUBLIC_WISHLIST_DESCRIPTION": "Những người dùng Discord khác có thể thấy và tặng bạn các vật phẩm từ Danh Sách Mong Muốn của bạn.",
+  "WISHLIST_REMOVE_FROM_YOUR_WISHLIST": "Xóa khỏi Danh Sách Mong Muốn của bạn",
+  "WISHLIST_UK_TEEN_DISCLAIMER": "Chỉ bạn bè của bạn mới có thể xem nội dung trong thẻ này"
+}

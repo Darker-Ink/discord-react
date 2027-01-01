@@ -16,12 +16,15 @@ const MESSAGES = {
   widgetAdded: t.WIDGET_ADDED_TOAST,
   widgetRemoved: t.WIDGET_REMOVED_TOAST,
   saveFailed: t.USER_SETTINGS_EDIT_PROFILE_GENERIC_ERROR,
+  somethingWentWrong: t.SOMETHING_WENT_WRONG,
 } satisfies Record<ProfileNoticeKind, unknown>;
+
+const FAILURES: ProfileNoticeKind[] = ['saveFailed', 'somethingWentWrong'];
 
 const renderNotice = (kind: ProfileNoticeKind) => {
   const message = intl.string(MESSAGES[kind]);
 
-  return kind === 'saveFailed' ? (
+  return FAILURES.includes(kind) ? (
     <UserProfileNotice
       type="failure"
       message={message}

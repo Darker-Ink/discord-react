@@ -6,12 +6,25 @@ export interface WishlistSku {
   name: string;
   application_id: string;
   product_line: number;
+
+  /** For bundles that have a picture of their own. */
+  preview_asset_paths?: { fg_static?: string | null; fg_animated?: string | null } | null;
+
+  /** The pictures of things in games. */
+  thumbnail_asset_id?: string | null;
+
+  tenant_metadata?: {
+    social_layer?: { card_image_asset_id?: string | null; card_background_image_asset_id?: string | null } | null;
+  } | null;
+
   [name: string]: unknown;
 }
 
 /** A decoration, an effect, a nameplate or a frame. Its other fields depend on `type`. */
 export interface WishlistCollectible {
+  /** One of `CollectibleType`. */
   type: number;
+
   sku_id: string;
   asset?: string;
   label?: string;

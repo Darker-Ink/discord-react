@@ -21,7 +21,9 @@ export const getImageURL = (path: string, hash: string, { size, isAnimated = fal
 };
 
 /** One of Discord's own illustrations. */
-export const getArtworkURL = (hash: string) => `${cdn}/assets/content/${hash}.svg`;
+export const getArtworkURL = (hash: string, extension: 'svg' | 'png' = 'svg') => {
+  return `${cdn}/assets/content/${hash}.${extension}`;
+};
 
 export const getSoundURL = (id: string) => `${cdn}/soundboard-sounds/${id}`;
 

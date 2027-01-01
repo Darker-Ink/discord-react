@@ -2,7 +2,7 @@ import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 
 /** What the user is told at the top of their profile. */
-export type ProfileNoticeKind = 'widgetAdded' | 'widgetRemoved' | 'saveFailed';
+export type ProfileNoticeKind = 'widgetAdded' | 'widgetRemoved' | 'saveFailed' | 'somethingWentWrong';
 
 interface ProfileNoticeState {
   notice: { kind: ProfileNoticeKind } | null;

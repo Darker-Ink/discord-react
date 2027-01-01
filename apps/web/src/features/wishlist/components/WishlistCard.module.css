@@ -1,0 +1,120 @@
+.card {
+  background-color: var(--background-surface-highest);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 16px 0 rgb(0 0 0 / 8%);
+  box-sizing: border-box;
+  color: var(--white);
+  height: 133px;
+  overflow: hidden;
+  position: relative;
+  width: 133px;
+}
+
+.card::after {
+  border: 1px solid var(--border-muted);
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: scale(1.025);
+}
+
+:global(.full-motion) .card {
+  transition: transform 0.2s ease;
+}
+
+:global(.custom-user-profile-theme.theme-light) .card {
+  background-color: var(--opacity-white-24);
+}
+
+:global(.custom-user-profile-theme.theme-dark) .card {
+  background-color: var(--background-mod-normal);
+}
+
+.preview {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.owned {
+  opacity: 0.5;
+}
+
+.newDot {
+  inset-block-start: var(--space-8);
+  inset-inline-end: var(--space-8);
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.check {
+  align-items: center;
+  display: flex;
+  filter: drop-shadow(0 0 4px rgb(0 0 0 / 30%));
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+:global(.full-motion) .check {
+  transition: opacity 0.3s ease;
+}
+
+.checkHidden {
+  opacity: 0;
+}
+
+.heart {
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: var(--control-overlay-secondary-background-default);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  color: #ec1060;
+  cursor: pointer;
+  display: flex;
+  height: 40px;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  justify-content: center;
+  opacity: 0;
+  position: absolute;
+  transition:
+    background-color 0.15s ease-out,
+    opacity 0.15s ease;
+  width: 40px;
+  z-index: 10;
+}
+
+.heart:hover {
+  background: var(--control-overlay-secondary-background-hover);
+}
+
+.heart:active {
+  background: var(--control-overlay-secondary-background-active);
+}
+
+:global(.theme-light) .heart {
+  background: hsl(var(--primary-100-hsl) / 66%);
+  border-color: var(--border-subtle);
+}
+
+:global(.theme-light) .heart:hover {
+  background: hsl(var(--primary-100-hsl) / 100%);
+}
+
+.heartShown {
+  opacity: 1;
+}

@@ -1,0 +1,43 @@
+/* The list is bigger than the card and then made smaller, like one that's further away. */
+.space {
+  align-items: center;
+  display: flex;
+  inset: -12.5%;
+  justify-content: center;
+  margin: var(--space-4);
+  position: absolute;
+  transform: scale(0.8);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: center;
+  mask-image: linear-gradient(rgb(0 0 0 / 20%), #000 30%, #000 70%, rgb(0 0 0 / 20%));
+  max-width: 252px;
+  width: 100%;
+}
+
+.nameplate {
+  flex-shrink: 0;
+}
+
+.sample {
+  align-items: center;
+  display: flex;
+  height: 28px;
+  padding: 0 8px;
+}
+
+.avatar,
+.name {
+  background-color: var(--background-mod-subtle);
+}
+
+.name {
+  border-radius: var(--radius-sm);
+  flex-grow: 1;
+  height: 10px;
+  margin-inline-start: 12px;
+}

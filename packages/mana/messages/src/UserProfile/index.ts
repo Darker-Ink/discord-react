@@ -159,6 +159,7 @@ export {
   UserProfileMutualGuildsTab,
   type UserProfileMutualFriend,
   type UserProfileMutualGuild,
+  UserProfileTabScroller,
 } from './UserProfileMutuals';
 export {
   CONNECTED_ACCOUNT_ICONS,

@@ -1503,6 +1503,14 @@ export const SkuProductLine = {
   GameItem: 14,
 } as const;
 
+/** What the shop has for profiles and names. */
+export const CollectibleType = {
+  AvatarDecoration: 0,
+  ProfileEffect: 1,
+  Nameplate: 2,
+  ProfileFrame: 3,
+} as const;
+
 /** What an entry of someone's recent activity is about. */
 export const RecentActivityType = {
   PlayedGame: 1,

@@ -1,0 +1,12 @@
+/* Room for cards that grow. */
+.scroller {
+  margin-inline-start: -8px;
+  padding-inline-start: 8px;
+}
+
+.empty {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+}

@@ -1,0 +1,31 @@
+.grid {
+  display: grid;
+  gap: var(--space-16);
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(auto-fill, 133px);
+  justify-content: start;
+  padding: var(--space-12) 0;
+  width: 100%;
+}
+
+.sortable {
+  --sortable-gap: var(--space-16);
+}
+
+.handle {
+  align-items: center;
+  background: var(--opacity-black-72);
+  color: var(--white);
+  display: flex;
+  inset: 0;
+  opacity: 0;
+  padding-inline-start: 2px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
+
+.handle:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
