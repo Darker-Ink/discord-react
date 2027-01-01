@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Badge, CircleCheckIcon, Clickable, CopyIcon, Heading, Spinner, Text, Tooltip } from 'discord-mana';
 import styles from './VerificationCode.module.css';
@@ -21,12 +22,16 @@ export const VerificationCode = ({ code, isVerified }: VerificationCodeProps) =>
     <div>
       <div className={styles.header}>
         <Heading variant="body-sm/semibold" color="text-strong">
-          Verification Code
+          {intl.string(t.E2EE_VERIFICATION_CODE)}
         </Heading>
 
         {code && (
-          <Tooltip text={isCopied ? 'Copied' : 'Copy'}>
-            <Clickable className={styles.copy} aria-label="Copy" onClick={() => void copy(code.join(' '))}>
+          <Tooltip text={intl.string(isCopied ? t.COPIED : t.COPY)}>
+            <Clickable
+              className={styles.copy}
+              aria-label={intl.string(t.COPY)}
+              onClick={() => void copy(code.join(' '))}
+            >
               {isCopied ? (
                 <CircleCheckIcon size="xxs" color="var(--text-feedback-positive)" />
               ) : (
@@ -38,7 +43,10 @@ export const VerificationCode = ({ code, isVerified }: VerificationCodeProps) =>
 
         <div className={styles.state}>
           {code && (
-            <Badge type={{ text: isVerified ? 'Verified' : 'new' }} variant={isVerified ? 'primary' : 'critical'} />
+            <Badge
+              type={{ text: intl.string(isVerified ? t.E2EE_VERIFIED : t.NEW) }}
+              variant={isVerified ? 'primary' : 'critical'}
+            />
           )}
         </div>
       </div>

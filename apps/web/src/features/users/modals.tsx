@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineConfirm, defineModal, type AlertContent } from '@/features/modals';
 import type { Person } from '@/shared/lib/names';
 import { removeFriend } from './lib/actions';
@@ -18,32 +19,26 @@ export const userModals = {
   }),
 
   removeFriend: defineConfirm(({ user }: { user: Person }) => ({
-    title: `Remove '${user.username}'`,
-    subtitle: (
-      <>
-        Are you sure you want to remove <strong>{user.username}</strong> from your friends?
-      </>
-    ),
-    confirmText: 'Remove Friend',
+    title: intl.formatToPlainString(t.REMOVE_FRIEND_TITLE, { name: user.username }),
+    subtitle: intl.format(t.REMOVE_FRIEND_CONFIRMATION, { name: user.username }),
+    confirmText: intl.string(t.REMOVE_FRIEND),
     onConfirm: () => void removeFriend(user.id),
   })),
 
   messageStranger: defineConfirm(({ onConfirm }: { onConfirm: () => unknown }) => ({
     role: 'dialog',
-    title: 'Are you sure you know this person?',
-    subtitle:
-      "They're not on your friends list. Click 'Confirm' below if you're sure you want to speak to them in a DM.",
-    confirmText: 'Confirm',
+    title: intl.string(t.MESSAGE_REQUEST_ACCEPT_CONFIRMATION_TITLE),
+    subtitle: intl.string(t.MESSAGE_REQUEST_ACCEPT_CONFIRMATION_BODY),
+    confirmText: intl.string(t.CONFIRM),
     variant: 'primary',
     onConfirm,
   })),
 
   acceptStranger: defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
     role: 'dialog',
-    title: 'Accept friend request?',
-    subtitle:
-      "This may be someone you don't know. You don't share any mutual friends or small mutual servers with them.",
-    confirmText: 'Accept',
+    title: intl.string(t.FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER),
+    subtitle: intl.string(t.FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY),
+    confirmText: intl.string(t.ACCEPT),
     variant: 'primary',
     onConfirm,
   })),

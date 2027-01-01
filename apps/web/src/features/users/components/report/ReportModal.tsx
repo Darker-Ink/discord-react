@@ -33,7 +33,7 @@ export const ReportModal = ({ menu, subject, onSubmit, transitionState, onClose 
   useAutoSubmit(menu, subject, flow);
 
   return (
-    <ModalRoot transitionState={transitionState} aria-label={menu.nodes[flow.nodeId].header ?? 'Report'}>
+    <ModalRoot transitionState={transitionState} aria-label={menu.nodes[flow.nodeId].header ?? undefined}>
       <Slides activeSlide={String(flow.nodeId)} width={440}>
         {getOrderedNodes(menu).map((node) => (
           <Slide key={node.id} id={String(node.id)}>

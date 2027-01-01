@@ -1,3 +1,4 @@
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { GuildIcon, Heading, ScrollerThin, Stack, Text } from 'discord-mana';
 import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
@@ -7,10 +8,15 @@ import styles from './ReportPreview.module.css';
 
 type GuildSubject = Extract<ReportSubject, { guild: unknown }>;
 
-const Selected = ({ what, children }: { what: string; children: ReactNode }) => (
+interface SelectedProps {
+  title: PlainMessage;
+  children: ReactNode;
+}
+
+const Selected = ({ title, children }: SelectedProps) => (
   <Stack gap={8}>
     <Heading variant="heading-xs/medium" color="text-default">
-      Selected {what}
+      {intl.string(title)}
     </Heading>
 
     {children}
@@ -37,21 +43,27 @@ const InGuild = ({ guild, name }: { guild: GuildSubject['guild']; name?: string 
 
 const getPlace = (subject: GuildSubject) => {
   if ('event' in subject) {
-    return { what: 'Event', name: subject.event.name };
+    return { title: t.MOBILE_REPORTS_EVENT_PREVIEW_TITLE, name: subject.event.name };
   }
 
   if ('stage' in subject) {
-    return { what: 'Stage', name: subject.stage.name };
+    return { title: t.MOBILE_REPORTS_STAGE_CHANNEL_PREVIEW_TITLE, name: subject.stage.name };
   }
 
-  return 'channel' in subject ? { what: 'Voice Channel', name: subject.channel.name } : { what: 'Server' };
+  if ('channel' in subject) {
+    return { title: t.MOBILE_REPORTS_VOICE_CHANNEL_PREVIEW_TITLE, name: subject.channel.name };
+  }
+
+  const isFromDiscovery = subject.name === 'guild_discovery';
+
+  return { title: isFromDiscovery ? t.REPORT_MODAL_SERVER_PREVIEW_HEADER : t.REPORTS_GUILD_PREVIEW_TITLE };
 };
 
 /** What's being reported, to check that it's the right one. */
 export const ReportPreview = ({ subject }: { subject: ReportSubject }) => {
   if ('message' in subject) {
     return (
-      <Selected what="Message">
+      <Selected title={t.MOBILE_REPORTS_MESSAGE_PREVIEW_TITLE}>
         <ScrollerThin className={styles.message}>
           <MessagePreview message={subject.message} />
         </ScrollerThin>
@@ -61,7 +73,7 @@ export const ReportPreview = ({ subject }: { subject: ReportSubject }) => {
 
   if ('user' in subject) {
     return (
-      <Selected what="User">
+      <Selected title={t.REPORTS_USER_PREVIEW_TITLE}>
         <UserRow className={styles.box} user={subject.user} size="md" />
       </Selected>
     );
@@ -69,7 +81,7 @@ export const ReportPreview = ({ subject }: { subject: ReportSubject }) => {
 
   if ('application' in subject) {
     return (
-      <Selected what="App">
+      <Selected title={t.REPORT_MODAL_APPLICATION_PREVIEW_HEADER}>
         <Text className={styles.box} variant="body-md/medium" color="text-strong">
           {subject.application.name}
         </Text>
@@ -77,10 +89,10 @@ export const ReportPreview = ({ subject }: { subject: ReportSubject }) => {
     );
   }
 
-  const { what, name } = getPlace(subject);
+  const { title, name } = getPlace(subject);
 
   return (
-    <Selected what={what}>
+    <Selected title={title}>
       <InGuild guild={subject.guild} name={name} />
     </Selected>
   );

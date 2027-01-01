@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import { Card, CardTypes, Text, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
@@ -40,19 +41,22 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
   };
 
   return (
-    <FormModalFrame {...props} disablesWhilePending form={form} title="Change Nickname" submitText="Save">
+    <FormModalFrame
+      {...props}
+      disablesWhilePending
+      form={form}
+      title={intl.string(t.CHANGE_NICKNAME)}
+      submitText={intl.string(t.SAVE)}
+    >
       {canChange && !isMe && (
         <Card type={CardTypes.WARNING} className={styles.warning}>
-          <Text variant="body-md/normal">
-            Nicknames are visible to everyone on this server. Do not change them unless you are enforcing a naming
-            system or clearing a bad nickname.
-          </Text>
+          <Text variant="body-md/normal">{intl.string(t.CHANGE_NICKNAME_WARNING)}</Text>
         </Card>
       )}
 
       <TextInput
         autoFocus
-        label={canChange ? 'Nickname' : 'Nickname (Disabled)'}
+        label={intl.string(canChange ? t.NICKNAME : t.CHANGE_NICKNAME_LABEL_DISABLED)}
         disabled={!canChange}
         inputRef={inputRef}
         maxLength={MAX_LENGTH}
@@ -70,7 +74,7 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
 
       {canChange && user.nick && (
         <div className={styles.below}>
-          <TextButton text="Reset Nickname" textVariant="body-sm/normal" onClick={reset} />
+          <TextButton text={intl.string(t.RESET_NICKNAME)} textVariant="body-sm/normal" onClick={reset} />
         </div>
       )}
     </FormModalFrame>

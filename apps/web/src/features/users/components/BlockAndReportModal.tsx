@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Modal, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { blockUser } from '@/features/users/lib/relationships';
@@ -25,17 +26,22 @@ export const BlockAndReportModal = ({ user, onReport, ...props }: BlockAndReport
   return (
     <Modal
       {...props}
-      title={`Block ${getDisplayName(user)}?`}
-      subtitle="They won't be able to message you. If you feel their actions could harm someone, please submit a report to Discord."
+      title={intl.formatToPlainString(t.CONFIRM_USER_BLOCK_TITLE, { name: getDisplayName(user) })}
+      subtitle={intl.string(t.INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_DESCRIPTION)}
       notice={message ? { message, type: 'critical', role: 'alert' } : undefined}
       actions={[
         {
-          text: 'Block and report',
+          text: intl.string(t.INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_AND_REPORT_BUTTON),
           variant: 'secondary',
           loading: blockAndReport.isPending,
           onClick: () => void blockAndReport.submit(),
         },
-        { text: 'Block', variant: 'primary', loading: isPending, onClick: () => void submit() },
+        {
+          text: intl.string(t.INAPPROPRIATE_CONVERSATION_BLOCK_MODAL_BLOCK_BUTTON),
+          variant: 'primary',
+          loading: isPending,
+          onClick: () => void submit(),
+        },
       ]}
     />
   );

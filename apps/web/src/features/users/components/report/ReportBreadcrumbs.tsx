@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Heading, Stack, Text } from 'discord-mana';
 import type { ReportStep } from '@/features/users/lib/report/reportAnswers';
 import styles from './ReportBreadcrumbs.module.css';
@@ -15,7 +16,7 @@ export const ReportBreadcrumbs = ({ history }: { history: ReportStep[] }) => {
   return (
     <Stack gap={8}>
       <Heading variant="heading-xs/semibold" color="text-default">
-        Report Category
+        {intl.string(t.MOBILE_REPORTS_BREADCRUMBS_TITLE)}
       </Heading>
 
       <ol className={styles.list}>

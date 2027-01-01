@@ -1,6 +1,6 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import {
-  Anchor,
   Avatar,
   ButtonColors,
   Heading,
@@ -39,15 +39,14 @@ const RestrictUserModal = ({
   onClose,
 }: RestrictUserModalProps & { initialRestriction: Restriction }) => {
   const [restriction, setRestriction] = useState(initialRestriction);
-  const { icon: Icon, name, summary, buttonColor, alternative } = RESTRICTIONS[restriction];
+  const { icon: Icon, summary, buttonColor, alternative, ...texts } = RESTRICTIONS[restriction];
+  const title = intl.formatToPlainString(texts.title, { username: getDisplayName(user) });
 
   /** Closes right away, and only says something when it didn't work. */
   const confirm = () => {
     void (restriction === 'block' ? blockUser(user) : ignoreUser(user));
     void onClose();
   };
-
-  const title = `${name} ${getDisplayName(user)}?`;
 
   return (
     <ModalRoot role="alertdialog" transitionState={transitionState} aria-label={title}>
@@ -67,7 +66,7 @@ const RestrictUserModal = ({
             </Heading>
 
             <Text variant="body-md/medium" color="text-default">
-              {summary}
+              {intl.string(summary)}
             </Text>
           </div>
         </header>
@@ -77,21 +76,21 @@ const RestrictUserModal = ({
         {!(restriction === 'block' && isIgnored) && (
           <div className={styles.alternative}>
             <Text variant="body-sm/semibold" color="text-default">
-              {alternative.heading}
+              {intl.string(alternative.heading)}
             </Text>
 
             <div className={styles.alternativeRow}>
               <ActionRow
-                title={alternative.title}
+                title={intl.string(alternative.title)}
                 titleVariant="body-md/medium"
-                description={alternative.description}
-                buttonText="View details"
+                description={intl.string(alternative.description)}
+                buttonText={intl.string(alternative.buttonText)}
                 onClick={() => setRestriction(alternative.restriction)}
               />
             </div>
 
             <Text variant="body-sm/medium" className={styles.guide}>
-              <Anchor href={helpArticle(GUIDE_ARTICLE)}>Explore feature guide</Anchor>
+              {intl.format(alternative.guide, { articleLink: helpArticle(GUIDE_ARTICLE) })}
             </Text>
           </div>
         )}
@@ -99,11 +98,11 @@ const RestrictUserModal = ({
 
       <LegacyModalFooter>
         <LegacyButton autoFocus color={buttonColor} onClick={confirm}>
-          {name}
+          {intl.string(texts.name)}
         </LegacyButton>
 
         <LegacyButton color={ButtonColors.PRIMARY} className={styles.cancel} onClick={onClose}>
-          Cancel
+          {intl.string(t.CANCEL)}
         </LegacyButton>
       </LegacyModalFooter>
     </ModalRoot>

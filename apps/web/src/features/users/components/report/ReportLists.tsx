@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ChevronSmallRightIcon, Clickable, Heading, LinkExternalSmallIcon, Stack, Text } from 'discord-mana';
 import type { LinkElement, ReportNode } from '@/features/users/lib/report/reportMenu';
 import styles from './ReportLists.module.css';
@@ -34,7 +35,7 @@ export const ReportLinks = ({ node }: { node: ReportNode }) => {
     <Stack gap={8}>
       {!links.some((link) => link.data.is_header_hidden) && (
         <Heading variant="heading-xs/medium" color="text-default">
-          Learn More
+          {intl.string(t.LEARN_MORE)}
         </Heading>
       )}
 

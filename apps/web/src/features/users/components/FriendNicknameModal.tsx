@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -23,16 +24,16 @@ export const FriendNicknameModal = ({ user, ...props }: FriendNicknameModalProps
   return (
     <FormModal
       {...props}
-      title={user.nick ? 'Change Friend Nickname' : 'Add Friend Nickname'}
-      subtitle="Find a friend faster with a personal nickname. It will only be visible to you in your direct messages."
-      submitText="Save"
+      title={intl.string(user.nick ? t.CHANGE_FRIEND_NICKNAME : t.ADD_FRIEND_NICKNAME)}
+      subtitle={intl.string(t.FRIEND_NICKNAME_DESCRIPTION)}
+      submitText={intl.string(t.SAVE)}
       disablesWhilePending
       onSubmit={() => changeFriendNickname(user.id, nickname)}
     >
       <Stack gap={8}>
         <TextInput
           autoFocus
-          label="Friend Nickname"
+          label={intl.string(t.FRIEND_NICKNAME)}
           inputRef={inputRef}
           maxLength={MAX_LENGTH}
           placeholder={getDisplayName({ ...user, nick: null })}
@@ -40,7 +41,7 @@ export const FriendNicknameModal = ({ user, ...props }: FriendNicknameModalProps
           onChange={setNickname}
         />
 
-        <TextButton text="Reset Friend Nickname" textVariant="body-sm/medium" onClick={reset} />
+        <TextButton text={intl.string(t.RESET_FRIEND_NICKNAME)} textVariant="body-sm/medium" onClick={reset} />
       </Stack>
     </FormModal>
   );

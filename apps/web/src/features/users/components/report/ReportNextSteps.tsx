@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { Heading, Stack } from 'discord-mana';
 import { guildModals } from '@/features/guilds/modals';
@@ -25,20 +26,20 @@ export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
     user && has('ignore_users') && (
       <OneTimeAction
         key="ignore"
-        title={`Ignore ${getDisplayName(user)}`}
-        description="Get space without letting them know"
-        buttonText="Ignore"
-        doneText="Ignored"
+        title={intl.formatToPlainString(t.IAR_UPSELLS_IGNORE_TITLE, { username: getDisplayName(user) })}
+        description={intl.string(t.IAR_UPSELLS_IGNORE_DESCRIPTION)}
+        buttonText={intl.string(t.IAR_UPSELLS_IGNORE_BUTTON)}
+        doneText={intl.string(t.IAR_UPSELLS_IGNORED_BUTTON)}
         onRun={() => ignoreUser(user)}
       />
     ),
     user && has('block_users') && (
       <OneTimeAction
         key="block"
-        title={`Block ${getDisplayName(user)}`}
-        description="Stop seeing their messages"
-        buttonText="Block"
-        doneText="Blocked"
+        title={intl.formatToPlainString(t.IAR_UPSELLS_BLOCK_TITLE, { username: getDisplayName(user) })}
+        description={intl.string(t.IAR_UPSELLS_BLOCK_DESCRIPTION)}
+        buttonText={intl.string(t.IAR_UPSELLS_BLOCK_BUTTON)}
+        doneText={intl.string(t.IAR_UPSELLS_BLOCKED_BUTTON)}
         variant="critical-primary"
         onRun={() => blockUser(user)}
       />
@@ -46,10 +47,10 @@ export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
     subject.name === 'message' && subject.canDelete && has('delete_message') && (
       <OneTimeAction
         key="delete"
-        title="Delete message"
-        description="Prevents others from seeing this message"
-        buttonText="Delete"
-        doneText="Deleted"
+        title={intl.string(t.IAR_UPSELLS_DELETE_MESSAGE_TITLE)}
+        description={intl.string(t.IAR_UPSELLS_DELETE_MESSAGE_DESCRIPTION)}
+        buttonText={intl.string(t.IAR_UPSELLS_DELETE_MESSAGE_BUTTON)}
+        doneText={intl.string(t.IAR_UPSELLS_DELETED_MESSAGE_BUTTON)}
         variant="critical-primary"
         onRun={() => client.messages.delete(subject.message)}
       />
@@ -57,9 +58,11 @@ export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
     (subject.name === 'guild' || subject.name === 'voice_call') && has('leave_guild') && (
       <ActionRow
         key="leave"
-        title="Leave the server"
-        description={`Leaves ${subject.guild.name}`}
-        buttonText="Leave"
+        title={intl.string(t.IAR_UPSELLS_LEAVE_SERVER_TITLE)}
+        description={intl.formatToPlainString(t.IAR_UPSELLS_LEAVE_SERVER_DESCRIPTION, {
+          guildName: subject.guild.name,
+        })}
+        buttonText={intl.string(t.IAR_UPSELLS_LEAVE_SERVER_BUTTON)}
         variant="critical-primary"
         onClick={() => void guildModals.leaveGuild.open({ guild: subject.guild })}
       />
@@ -73,7 +76,7 @@ export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
   return (
     <Stack gap={8}>
       <Heading variant="body-sm/semibold" color="text-default">
-        More you can do
+        {intl.string(t.MOBILE_REPORTS_BLOCK_ELEMENT_HEADER)}
       </Heading>
 
       <div className={styles.actions}>{actions}</div>

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { APIError } from '@discord/core';
 import { submitReport } from '@/features/users/lib/report/reportActions';
@@ -9,10 +10,10 @@ const INVALID_FORM_BODY = 50035;
 
 const describeError = (error: unknown) => {
   if (error instanceof APIError && error.code === INVALID_FORM_BODY) {
-    return "We couldn't locate the content you are trying to report. Please review the details of your submission and re-submit.";
+    return intl.string(t.IN_APP_REPORTING_SUBMIT_VALIDATION_ERROR);
   }
 
-  return 'There was an error trying to submit this report. Please try again!';
+  return intl.string(t.MOBILE_REPORTS_SUBMIT_FAILED);
 };
 
 /** Walks through the steps of a report and keeps the answers, also when going back. */

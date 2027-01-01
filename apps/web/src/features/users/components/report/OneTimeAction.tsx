@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { showToast, type ButtonProps } from 'discord-mana';
+import type { ButtonProps } from 'discord-mana';
 import { ActionRow } from '@/features/users/components/ActionRow';
 
 interface OneTimeActionProps extends Pick<ButtonProps, 'variant'> {
@@ -21,7 +21,6 @@ export const OneTimeAction = ({ buttonText, doneText, onRun, ...props }: OneTime
       await onRun();
     } catch {
       setIsDone(false);
-      showToast({ text: 'Something went wrong. Please try again.', variant: 'critical' });
     }
   };
 

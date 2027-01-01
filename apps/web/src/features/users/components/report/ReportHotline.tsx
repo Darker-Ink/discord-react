@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import clsx from 'clsx';
 import { Button, Heading, Stack, Text } from 'discord-mana';
@@ -30,7 +31,12 @@ export const ReportHotline = ({ element: { data } }: { element: HotlineElement }
 
       <div className={clsx(styles.number, { [styles.copied]: isCopied })}>
         <Text variant="body-md/normal">{data.sms}</Text>
-        <Button size="sm" variant="secondary" text={isCopied ? 'Copied' : 'Copy'} onClick={() => void copy()} />
+        <Button
+          size="sm"
+          variant="secondary"
+          text={intl.string(isCopied ? t.COPIED : t.COPY)}
+          onClick={() => void copy()}
+        />
       </div>
     </Stack>
   );

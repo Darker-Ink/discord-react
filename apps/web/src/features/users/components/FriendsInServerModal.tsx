@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import {
   MemberListItem,
@@ -7,7 +8,7 @@ import {
   type MemberListItemProps,
   type ModalRenderProps,
 } from 'discord-mana';
-import { pluralize } from '@/shared/lib/pluralize';
+
 import styles from './FriendsInServerModal.module.css';
 
 interface Friend extends Pick<MemberListItemProps, 'member' | 'presence'> {
@@ -23,18 +24,17 @@ interface FriendsInServerModalProps extends ModalRenderProps {
   isLoading?: boolean;
 }
 
-const getCountText = (count: number, isLoading: boolean) => {
-  if (!isLoading) {
-    return pluralize(count, 'Friend');
-  }
-
-  return count === 0 ? 'Friends' : `${count}+ ${count === 1 ? 'Friend' : 'Friends'}`;
-};
-
 const getName = ({ user, member }: Friend) => member?.nick || getUserDisplayName(user);
 
 export const FriendsInServerModal = ({ guild, friends, isLoading = false, ...props }: FriendsInServerModalProps) => (
-  <Modal {...props} title="Friends in Server" subtitle={`${getCountText(friends.length, isLoading)} in ${guild.name}`}>
+  <Modal
+    {...props}
+    title={intl.string(t.GUILD_FRIENDS)}
+    subtitle={intl.formatToPlainString(
+      isLoading ? t.GUILD_FRIENDS_MODAL_HEADER_LOADING : t.GUILD_FRIENDS_MODAL_HEADER,
+      { guildName: guild.name, numFriends: friends.length },
+    )}
+  >
     {isLoading && <Spinner />}
 
     {friends

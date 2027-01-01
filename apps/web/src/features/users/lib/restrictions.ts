@@ -1,3 +1,4 @@
+import { t } from '@discord/i18n';
 import {
   CircleCheckIcon,
   CircleInformationIcon,
@@ -13,65 +14,71 @@ export type Restriction = 'block' | 'ignore';
 export const RESTRICTIONS = {
   block: {
     icon: DenyIcon,
-    name: 'Block',
-    summary: 'Stop direct contact and limit what they view',
+    title: t.BLOCK_USER_CONFIRM_TITLE,
+    name: t.BLOCK,
+    summary: t.BLOCK_USER_CONFIRM_SUBTITLE,
     buttonColor: ButtonColors.RED,
 
     effects: [
       {
         icon: CircleCheckIcon,
-        title: 'Stop direct messages',
-        description: 'You can unhide past messages if you want',
+        title: t.BLOCKING_CONTEXT_STOP_DMS,
+        description: t.BLOCKING_CONTEXT_STOP_DMS_DESCRIPTION,
       },
       {
         icon: CircleCheckIcon,
-        title: 'Limit access to your profile and activity',
-        description: "They won't see your mutual friends, bio, or status",
+        title: t.BLOCKING_CONTEXT_LIMIT_PROFILE_ACCESS,
+        description: t.BLOCKING_CONTEXT_LIMIT_PROFILE_ACCESS_DESCRIPTION,
       },
       {
         icon: WarningIcon,
-        title: 'They can interact with you in GDMs and servers',
-        description: "If you join a voice channel they're active in, we'll let you know",
+        title: t.BLOCKING_CONTEXT_SHARED_SPACES,
+        description: t.BLOCKING_CONTEXT_SHARED_SPACES_DESCRIPTION,
       },
     ],
 
     alternative: {
       restriction: 'ignore',
-      heading: 'Too much?',
-      title: 'Ignore instead',
-      description: 'Get space from them without letting them know',
+      heading: t.BLOCK_USER_CONFIRM_OTHER_OPTION_SECTION_TITLE,
+      title: t.BLOCK_USER_CONFIRM_OTHER_OPTION_TITLE,
+      description: t.BLOCK_USER_CONFIRM_OTHER_OPTION_SUBTITLE,
+      buttonText: t.BLOCK_USER_CONFIRM_OTHER_OPTION_CTA_TEXT,
+      guide: t.BLOCK_USER_CONFIRM_CTA_DESKTOP_FOOTER,
     },
   },
 
   ignore: {
     icon: EyeSlashIcon,
-    name: 'Ignore',
-    summary: 'Get space without letting them know',
+    title: t.IGNORE_USER_CONFIRM_TITLE,
+    name: t.IGNORE,
+    summary: t.IGNORE_USER_CONFIRM_SUBTITLE,
     buttonColor: ButtonColors.BRAND,
 
     effects: [
       {
         icon: CircleCheckIcon,
-        title: 'Hide their profile and messages',
-        description: 'You can unhide them at any time',
+        title: t.IGNORE_USER_CONFIRM_EXPLAIN_LINE_1_TITLE,
+        description: t.IGNORE_USER_CONFIRM_EXPLAIN_LINE_1_SUBTITLE,
       },
       {
         icon: CircleCheckIcon,
-        title: 'Mute their notifications and activity',
-        description: "You'll see less of them on Discord",
+        title: t.IGNORE_USER_CONFIRM_EXPLAIN_LINE_2_TITLE,
+        description: t.IGNORE_USER_CONFIRM_EXPLAIN_LINE_2_SUBTITLE,
       },
       {
         icon: CircleInformationIcon,
-        title: 'They can still message you and see your activity',
-        description: "They won't know you ignored them",
+        title: t.IGNORE_USER_CONFIRM_EXPLAIN_LINE_3_TITLE,
+        description: t.IGNORE_USER_CONFIRM_EXPLAIN_LINE_3_SUBTITLE,
       },
     ],
 
     alternative: {
       restriction: 'block',
-      heading: 'Not enough?',
-      title: 'Block instead',
-      description: 'Stop direct contact and limit what they view',
+      heading: t.IGNORE_USER_CONFIRM_OTHER_OPTION_SECTION_TITLE,
+      title: t.IGNORE_USER_CONFIRM_OTHER_OPTION_TITLE,
+      description: t.IGNORE_USER_CONFIRM_OTHER_OPTION_SUBTITLE,
+      buttonText: t.IGNORE_USER_CONFIRM_OTHER_OPTION_CTA_TEXT,
+      guide: t.IGNORE_USER_CONFIRM_CTA_DESKTOP_FOOTER,
     },
   },
 } as const;

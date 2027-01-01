@@ -1,4 +1,5 @@
-import { Anchor, InlineNotice, Stack, Text, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { InlineNotice, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { getDisplayName, type Person } from '@/shared/lib/names';
@@ -27,27 +28,25 @@ interface VerifyDeviceModalProps extends ModalRenderProps {
   onClear: () => unknown;
 }
 
+/** When a new code is made, with a link to more about it. */
 const getExplanation = ({
   user,
   isMyKeyPersistent,
   isTheirKeyPersistent,
 }: Pick<VerifyDeviceModalProps, 'user' | 'isMyKeyPersistent' | 'isTheirKeyPersistent'>) => {
+  const helpLink = { helpArticle: helpArticle(ENCRYPTION_ARTICLE) };
+
   if (isMyKeyPersistent && isTheirKeyPersistent) {
-    return 'This code should match any time these devices are on a call together.';
+    return intl.format(t.E2EE_PERSISTENT_VERIFICATION_DESC, helpLink);
   }
 
   if (isMyKeyPersistent) {
-    return (
-      <>
-        A new code is generated when <strong>{getDisplayName(user)}</strong> joins a call or either of you change
-        devices.
-      </>
-    );
+    return intl.format(t.E2EE_OTHER_USER_TRANSIENT_VERIFICATION_DESC, { ...helpLink, username: getDisplayName(user) });
   }
 
   return isTheirKeyPersistent
-    ? 'A new code is generated when you join a call or either of you change devices.'
-    : 'A new code is generated when either of you join a call or change devices.';
+    ? intl.format(t.E2EE_CURRENT_USER_TRANSIENT_VERIFICATION_DESC, helpLink)
+    : intl.format(t.E2EE_TRANSIENT_VERIFICATION_DESC, helpLink);
 };
 
 /** Compares the encryption keys of a call by reading a code to each other. */
@@ -64,13 +63,9 @@ export const VerifyDeviceModal = ({
 }: VerifyDeviceModalProps) => (
   <FormModal
     {...props}
-    title="Verification Code"
-    subtitle={
-      <>
-        Compare the numbers below with <strong>{getDisplayName(user)}</strong>. If they match, mark them as verified.
-      </>
-    }
-    submitText={isVerified ? 'Clear Verification' : 'Mark as Verified'}
+    title={intl.string(t.E2EE_VERIFICATION_CODE)}
+    subtitle={intl.format(t.E2EE_USER_VERIFICATION_SUBTITLE, { username: getDisplayName(user) })}
+    submitText={intl.string(isVerified ? t.E2EE_CLEAR_VERIFICATION : t.E2EE_MARK_AS_VERIFIED)}
     canSubmit={code !== null}
     onSubmit={isVerified ? onClear : onVerify}
   >
@@ -79,15 +74,16 @@ export const VerifyDeviceModal = ({
         <InlineNotice
           type="info"
           role="none"
-          message={`${verifiedDeviceCount} ${verifiedDeviceCount === 1 ? 'device' : 'devices'} previously verified`}
+          message={intl.formatToPlainString(t.E2EE_USER_EXISTING_PERSISTENT_VERIFICATIONS, {
+            count: verifiedDeviceCount,
+          })}
         />
       )}
 
       <VerificationCode code={code} isVerified={isVerified} />
 
       <Text variant="body-sm/normal" color="text-muted" className={styles.explanation}>
-        {getExplanation({ user, isMyKeyPersistent, isTheirKeyPersistent })}{' '}
-        <Anchor href={helpArticle(ENCRYPTION_ARTICLE)}>Learn more about end-to-end encryption.</Anchor>
+        {getExplanation({ user, isMyKeyPersistent, isTheirKeyPersistent })}
       </Text>
     </Stack>
   </FormModal>

@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { ExternalLink } from '@/shared/components/ExternalLink';
+
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
@@ -14,27 +14,21 @@ export const logOutConfirm = defineConfirm(() => ({
 
 /** An account without a password. Others go through `client.account.delete`, which asks for it. */
 export const deleteUnclaimedAccount = defineConfirm(() => ({
-  title: 'Delete account',
-  subtitle:
-    'Are you sure that you want to delete your account? This will immediately log you out of your account and you will not be able to log in again.',
-  confirmText: 'Delete Account',
+  title: intl.string(t.DELETE_ACCOUNT_TITLE),
+  subtitle: intl.string(t.DELETE_ACCOUNT_BODY),
+  confirmText: intl.string(t.DELETE_ACCOUNT),
   onConfirm: () => client.account.delete(''),
 }));
 
 /** An account that owns something can't be disabled or deleted. */
 export const ownsServers = defineAlert(() => ({
-  title: 'You own servers!',
-  subtitle: 'In order to delete or disable your account you must first transfer ownership of all servers that you own.',
+  title: intl.string(t.DELETE_ACCOUNT_TRANSFER_OWNERSHIP_TITLE),
+  subtitle: intl.string(t.DELETE_ACCOUNT_TRANSFER_OWNERSHIP_BODY),
 }));
 
 export const ownsTeams = defineAlert(() => ({
-  title: 'You own teams!',
-  subtitle: (
-    <>
-      In order to delete or disable your account you must first transfer ownership of all developer teams that you own.
-      Manage your teams in the <ExternalLink href={TEAMS_URL}>Developer Portal</ExternalLink>.
-    </>
-  ),
+  title: intl.string(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_TITLE),
+  subtitle: intl.format(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_BODY, { devPortalLink: TEAMS_URL }),
 }));
 
 interface DeauthorizeProps {
@@ -45,8 +39,8 @@ interface DeauthorizeProps {
 }
 
 export const deauthorizeAppConfirm = defineConfirm(({ tokenId, applicationName }: DeauthorizeProps) => ({
-  title: 'Deauthorize Application',
-  subtitle: `This action will remove the link between your Discord account and ${applicationName}`,
-  confirmText: 'Deauthorize',
+  title: intl.string(t.DEAUTHORIZE_APP),
+  subtitle: intl.formatToPlainString(t.DELETE_APP_CONFIRM_MSG_V2, { applicationName }),
+  confirmText: intl.string(t.DEAUTHORIZE),
   onConfirm: () => client.applications.deauthorize(tokenId),
 }));

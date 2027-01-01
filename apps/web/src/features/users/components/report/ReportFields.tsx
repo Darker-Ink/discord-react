@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Checkbox, RadioGroup, SearchableSelect, Select, Stack, TextArea, TextInput } from 'discord-mana';
 import { isValidText } from '@/features/users/lib/report/reportAnswers';
 import type { CheckboxElement, ChoiceElement, FreeTextElement } from '@/features/users/lib/report/reportMenu';
@@ -81,7 +82,7 @@ export const ReportFreeText = ({ element, value = '', onChange }: ValueProps<Fre
     maxLength: character_limit,
     placeholder,
     value,
-    error: value && !isValidText(element, value) ? 'Invalid Input' : undefined,
+    error: value && !isValidText(element, value) ? intl.string(t.IN_APP_REPORTING_FREE_TEXT_INPUT_ERROR) : undefined,
     onChange: (next: string) => onChange(next),
   };
 

@@ -1,3 +1,4 @@
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { useEffect, useRef, type FormEvent } from 'react';
 import {
   Button,
@@ -19,10 +20,14 @@ import { ReportDisclaimer } from './ReportDisclaimer';
 import { ReportMarkdown } from './ReportMarkdown';
 import styles from './ReportStepView.module.css';
 
-const BUTTONS: Record<Exclude<ReportButton['type'], 'cancel'>, Pick<ButtonProps, 'text' | 'variant'>> = {
-  next: { text: 'Next', variant: 'primary' },
-  submit: { text: 'Submit Report', variant: 'critical-primary' },
-  done: { text: 'Done', variant: 'primary' },
+interface MainButton extends Pick<ButtonProps, 'variant'> {
+  text: PlainMessage;
+}
+
+const BUTTONS: Record<Exclude<ReportButton['type'], 'cancel'>, MainButton> = {
+  next: { text: t.NEXT, variant: 'primary' },
+  submit: { text: t.MOBILE_REPORTS_SUBMIT_REPORT, variant: 'critical-primary' },
+  done: { text: t.DONE, variant: 'primary' },
 };
 
 interface ReportStepViewProps {
@@ -108,7 +113,7 @@ export const ReportStepView = ({ node, subject, flow, onClose }: ReportStepViewP
               <Button
                 type="button"
                 variant="secondary"
-                text="Back"
+                text={intl.string(t.BACK)}
                 disabled={flow.isSubmitting}
                 onClick={flow.goBack}
               />
@@ -116,7 +121,8 @@ export const ReportStepView = ({ node, subject, flow, onClose }: ReportStepViewP
 
             {mainButton && (
               <Button
-                {...mainButton}
+                variant={mainButton.variant}
+                text={intl.string(mainButton.text)}
                 type="submit"
                 loading={flow.isSubmitting}
                 disabled={!isComplete(node, flow.getAnswers(node.id))}

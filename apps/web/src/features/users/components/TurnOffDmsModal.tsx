@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import { GuildIcon, Stack, Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -13,26 +14,21 @@ interface TurnOffDmsModalProps extends ModalRenderProps {
 export const TurnOffDmsModal = ({ guild, onTurnOff, ...props }: TurnOffDmsModalProps) => {
   const turnOff = async () => {
     await onTurnOff();
-    showToast({ text: 'Settings changed', variant: 'success' });
+    showToast({ text: intl.string(t.DM_SETTINGS_UPSELL_SUCCESS_TOAST), variant: 'success' });
   };
 
   return (
     <FormModal
       {...props}
-      title="Turn off direct messages from this server?"
-      subtitle={
-        <>
-          You've turned down a couple message requests from <strong>{guild.name}</strong>. If you turn these off, you
-          won't receive DMs from people in this server unless you're friends.
-        </>
-      }
-      cancelText="No, keep them on"
-      submitText="Yes, turn them off"
+      title={intl.string(t.DM_SETTINGS_UPSELL_TITLE)}
+      subtitle={intl.format(t.DM_SETTINGS_UPSELL_BODY, { guild_name: guild.name })}
+      cancelText={intl.string(t.DM_SETTINGS_UPSELL_NO_BUTTON)}
+      submitText={intl.string(t.DM_SETTINGS_UPSELL_YES_BUTTON)}
       onSubmit={turnOff}
     >
       <Stack gap={8}>
         <Text variant="body-md/medium" color="text-muted">
-          This change affects
+          {intl.string(t.DM_SETTINGS_UPSELL_SUBTITLE)}
         </Text>
 
         <div className={styles.guild}>
