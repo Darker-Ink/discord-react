@@ -1,4 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
+import { useIntlRevision } from '@discord-react/intl';
 import { appearance, profiles } from '@discord-react/settings';
 import { AppRoot, DisplayNameStylesContext, EmojiProvider } from 'discord-mana';
 import { useClientTheme } from '@/features/themes';
@@ -14,6 +15,7 @@ export const Providers = ({ children }: ProvidersProps) => {
   const density = appearance.use('density');
   const saturation = appearance.use('saturation');
   const reducedMotion = appearance.use('reducedMotion');
+  const intlRevision = useIntlRevision();
 
   const displayNameStyles = profiles.use('displayNameStyles');
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
@@ -23,6 +25,7 @@ export const Providers = ({ children }: ProvidersProps) => {
     <EmojiProvider>
       <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
         <AppRoot
+          key={intlRevision}
           theme={theme}
           clientTheme={clientTheme}
           density={density}

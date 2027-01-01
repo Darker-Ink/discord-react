@@ -17,6 +17,7 @@ const RETRY_DELAYS = { first: SECOND / 2, longest: 5 * SECOND };
 export interface RestOptions extends ChallengeHandlers {
   endpoints: Endpoints;
   getProperties: () => ClientProperties;
+  getLocale: () => string;
   getToken: () => string | null;
 
   /** Discord doesn't accept the token anymore. */
@@ -29,6 +30,7 @@ export interface RestOptions extends ChallengeHandlers {
 export const createRest = ({
   endpoints,
   getProperties,
+  getLocale,
   getToken,
   onInvalidToken,
   onError,
@@ -91,7 +93,7 @@ export const createRest = ({
           ...(token && { Authorization: token }),
           ...(print && { 'X-Fingerprint': print }),
           ...(failures > 0 && { 'X-Failed-Requests': String(failures) }),
-          ...createHeaders(getProperties(), options),
+          ...createHeaders(getProperties(), getLocale(), options),
           ...challenge.getHeaders(),
         },
       });

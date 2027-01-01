@@ -36,6 +36,12 @@ export const appearance = defineSettings({
       isValid: isSavedCustomTheme,
     }),
 
+    lastLocale: data<string>({
+      label: 'Last language',
+      default: '',
+      isValid: (value) => typeof value === 'string',
+    }),
+
     syncTheme: toggle({
       label: 'Sync theme',
       description: 'Use the theme of your account, and save it there when you change it.',

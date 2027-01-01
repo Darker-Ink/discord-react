@@ -9,6 +9,9 @@ import { createReaders, createStores } from '@core/stores';
 export interface ClientOptions extends ChallengeHandlers {
   getProperties: () => ClientProperties;
 
+  /** The language that the client shows now. Discord answers in it. */
+  getLocale: () => string;
+
   /** Overrides for a test server. */
   endpoints?: Partial<Endpoints>;
 
@@ -16,7 +19,14 @@ export interface ClientOptions extends ChallengeHandlers {
   storage?: ClientStorage;
 }
 
-export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoints: overrides }: ClientOptions) => {
+export const createClient = ({
+  getProperties,
+  getLocale,
+  onCaptcha,
+  onMfa,
+  storage,
+  endpoints: overrides,
+}: ClientOptions) => {
   const endpoints = { ...DISCORD_ENDPOINTS, ...overrides };
   const dispatcher = createDispatcher<AppEvents>();
   const stores = createStores(dispatcher);
@@ -27,6 +37,7 @@ export const createClient = ({ getProperties, onCaptcha, onMfa, storage, endpoin
   const rest = createRest({
     endpoints,
     getProperties,
+    getLocale,
     getToken: () => stores.session.getState().token,
     onCaptcha,
     onMfa,

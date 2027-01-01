@@ -57,9 +57,13 @@ export const encodeBody = (body: unknown) => {
   return body === undefined || isForm(body) ? (body as FormData | undefined) : JSON.stringify(body);
 };
 
-export const createHeaders = (properties: ClientProperties, { body, reason, context, headers }: RequestOptions) => ({
+export const createHeaders = (
+  properties: ClientProperties,
+  locale: string,
+  { body, reason, context, headers }: RequestOptions,
+) => ({
   'X-Super-Properties': encodeProperties(properties),
-  'X-Discord-Locale': properties.system_locale,
+  'X-Discord-Locale': locale,
   'X-Discord-Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone,
 
   // The web client always sends this one.
