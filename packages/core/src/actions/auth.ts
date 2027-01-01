@@ -40,7 +40,7 @@ interface LoginResponse {
 const MFA_METHODS: MfaMethod[] = ['totp', 'backup', 'sms'];
 
 /** Someone waits for the answer, and there's no account yet. */
-const FORM_REQUEST = { withoutToken: true, failWhenRateLimited: true };
+const FORM_REQUEST = { withoutToken: true, throwsRateLimits: true };
 
 const toChallenge = (response: LoginResponse): MfaChallenge => ({
   ticket: response.ticket ?? '',
@@ -122,7 +122,7 @@ export const createAuthActions = (context: ActionContext) => {
     verifyPhone: async (phone: string, code: string) => {
       const { token } = await rest.post<{ token: string }>(Routes.auth.verifyPhone, {
         body: { phone, code },
-        failWhenRateLimited: true,
+        throwsRateLimits: true,
       });
 
       return token;
@@ -134,7 +134,7 @@ export const createAuthActions = (context: ActionContext) => {
     },
 
     resendPhoneCode: (phone: string) => {
-      return rest.post(Routes.auth.resendPhoneCode, { body: { phone }, failWhenRateLimited: true });
+      return rest.post(Routes.auth.resendPhoneCode, { body: { phone }, throwsRateLimits: true });
     },
 
     /** Discord sends an email. */

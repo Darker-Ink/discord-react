@@ -82,7 +82,7 @@ export const createProfileActions = (context: ActionContext) => {
     isUsernameTaken: async (username: string) => {
       const { taken } = await rest.post<{ taken: boolean }>(Routes.me.isUsernameTaken, {
         body: { username },
-        failWhenRateLimited: true,
+        throwsRateLimits: true,
       });
 
       return taken;

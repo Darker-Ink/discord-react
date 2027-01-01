@@ -27,8 +27,8 @@ interface Limit {
 }
 
 export interface LaneOptions {
-  /** Fails while there's a limit. */
-  isImpatient: boolean;
+  /** Fails when it runs into a limit itself, but waits for one that's already there. */
+  throwsLimits: boolean;
 
   /** Sends the request again when Discord can't handle it. */
   canRetry: boolean;
@@ -70,13 +70,13 @@ export const createRateLimits = () => {
      * A request's place among the others for its route. When a limit ends they go one by one and in order, or most would
      * run into it again. Always call `leave` in the end.
      */
-    enter: (method: string, path: string, { isImpatient, canRetry, signal }: LaneOptions) => {
+    enter: (method: string, path: string, { throwsLimits, canRetry, signal }: LaneOptions) => {
       const route = getRoute(method, path);
       let release: (() => void) | undefined;
       let hits = 0;
 
       const checkPatience = (limit: Limit | null) => {
-        if (limit && (isImpatient || limit.until - Date.now() > LONGEST_WAIT)) {
+        if (limit && !throwsLimits && limit.until - Date.now() > LONGEST_WAIT) {
           throw limit.error;
         }
       };
@@ -135,7 +135,7 @@ export const createRateLimits = () => {
           hits += 1;
 
           // Without a time it's a ban from the proxy. More requests make that longer.
-          return !isImpatient && hits < MAX_HITS && (isRateLimit ? duration !== undefined : canRetry);
+          return !throwsLimits && hits < MAX_HITS && (isRateLimit ? duration !== undefined : canRetry);
         },
 
         leave: () => release?.(),

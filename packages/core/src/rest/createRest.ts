@@ -44,7 +44,7 @@ export const createRest = ({
       query: { with_guild_experiments: true },
       withoutToken: true,
       retries: 0,
-      failWhenRateLimited: true,
+      throwsRateLimits: true,
     });
   });
 
@@ -67,8 +67,8 @@ export const createRest = ({
   };
 
   const send = async <Result>(method: Method, path: string, options: RequestOptions): Promise<Result> => {
-    const { retries = method === 'GET' ? READ_RETRIES : 0, failWhenRateLimited = false, signal } = options;
-    const lane = rateLimits.enter(method, path, { isImpatient: failWhenRateLimited, canRetry: retries > 0, signal });
+    const { retries = method === 'GET' ? READ_RETRIES : 0, throwsRateLimits = false, signal } = options;
+    const lane = rateLimits.enter(method, path, { throwsLimits: throwsRateLimits, canRetry: retries > 0, signal });
 
     const challenge = challenges.start();
 

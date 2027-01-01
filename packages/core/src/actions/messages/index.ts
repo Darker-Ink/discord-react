@@ -61,13 +61,13 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
     /** Sends a message of an announcement channel to the servers that follow it. */
     publish: ({ channel_id: channelId, id }: MessageReference) => {
-      return rest.post(Routes.messages.crosspost(channelId, id), { failWhenRateLimited: true });
+      return rest.post(Routes.messages.crosspost(channelId, id), { throwsRateLimits: true });
     },
 
     /** Waves at someone with one of Discord's stickers, as a reply when there's a message. */
     greet: (channelId: string, stickerId: string, message?: Message) => {
       return rest.post(Routes.messages.greet(channelId), {
-        failWhenRateLimited: true,
+        throwsRateLimits: true,
         body: {
           sticker_ids: [stickerId],
           ...(message && { message_reference: { channel_id: channelId, message_id: message.id } }),

@@ -54,7 +54,7 @@ export const createMembershipActions = ({ rest, dispatcher, stores }: ActionCont
 
     const member = await rest.patch<ThreadMember | null>(Routes.threads.ownSettings(threadId), {
       body: settings,
-      failWhenRateLimited: true,
+      throwsRateLimits: true,
     });
 
     if (member) {

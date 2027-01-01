@@ -31,8 +31,11 @@ export interface RequestOptions {
    */
   retries?: number;
 
-  /** Fails when there's a rate limit. Normally it's sent again when that ends, if that's soon. */
-  failWhenRateLimited?: boolean;
+  /**
+   * Fails when it runs into a rate limit, for forms. Trying again waits for the end of the limit. Normally a request
+   * waits and is sent again by itself, if the limit ends soon.
+   */
+  throwsRateLimits?: boolean;
 
   signal?: AbortSignal;
 }
