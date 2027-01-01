@@ -1,0 +1,21 @@
+.warning {
+  margin-top: 8px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.end {
+  display: flex;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+
+.synced {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-default);
+}

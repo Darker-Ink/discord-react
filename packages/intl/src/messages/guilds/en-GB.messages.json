@@ -11,6 +11,8 @@
   "GUILD_SETTINGS_TAGS_ADOPT_MODAL_DESCRIPTION": "Represent your favourite server, everywhere you go on Discord.",
   "GUILD_SETTINGS_TAGS_ADOPT_MODAL_HEADER": "Adopt this server’s tag",
   "GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_4": "whoa how did you get that",
+  "GUILD_TEMPLATE_MODAL_CHANNELS_TIP": "You can always edit the channels, roles and permissions after creation.",
+  "GUILD_TEMPLATE_SETUP_DISCORD": "Set up Your Server",
   "HIGHLIGHTS_NOTE_SUBTEXT": "Highlights provide occasional updates when your friends are chatting in busy servers and more.",
   "INVITE_ACCEPT_UNDER_MINIMUM_AGE_DESCRIPTION": "You can’t join this server because of your age group.",
   "JOIN_RULES_DISCOVERABLE_RULES_BODY_WITH_LINKS": "Before you can list your server on Discovery, you must agree to the rules to help keep Server Discovery safe for everyone. See Discord’s [Community Guidelines](onCommunityGuidelinesClick) and [Discovery Guidelines](onDiscoveryGuidelinesClick) for more information.",

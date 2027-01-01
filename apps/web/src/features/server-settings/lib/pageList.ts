@@ -107,6 +107,7 @@ const BUILT: ReadonlySet<ServerPageKey> = new Set([
   'invites',
   'bans',
   'audit-log',
+  'template',
 ]);
 
 export const isPageBuilt = (key: ServerPageKey) => BUILT.has(key);

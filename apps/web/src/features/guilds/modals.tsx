@@ -8,6 +8,8 @@ export const guildModals = {
 
   createServer: defineModal(() => import('./components/CreateServerModal').then((module) => module.CreateServerModal)),
 
+  useTemplate: defineModal(() => import('./components/UseTemplateModal').then((module) => module.UseTemplateModal)),
+
   folderSettings: defineModal(() =>
     import('./components/FolderSettingsModal').then((module) => module.FolderSettingsModal),
   ),

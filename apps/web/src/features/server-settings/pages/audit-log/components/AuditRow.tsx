@@ -7,6 +7,7 @@ import {
   ListNavigatorItem,
   Text,
 } from 'discord-mana';
+import { useRef } from 'react';
 import type { AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
 import { hasChanges } from '@/features/server-settings/pages/audit-log/lib/getChanges';
 import type { AuditEntry } from '@/features/server-settings/pages/audit-log/lib/types';
@@ -26,22 +27,23 @@ interface AuditRowProps {
   entry: AuditEntry;
   data: AuditData;
   isOpen: boolean;
-  onToggle: () => void;
+  onToggle: (row: HTMLElement) => void;
 }
 
 export const AuditRow = ({ entry, data, isOpen, onToggle }: AuditRowProps) => {
+  const rowRef = useRef<HTMLDivElement>(null);
   const canOpen = hasChanges(entry);
   const Chevron = isOpen ? ChevronSmallDownIcon : ChevronSmallRightIcon;
 
   return (
     <ListNavigatorItem id={entry.id}>
       {(props) => (
-        <div className={styles.row} data-open={isOpen || undefined}>
+        <div ref={rowRef} className={styles.row} data-open={isOpen || undefined}>
           <Clickable
             {...props}
             className={clsx(styles.header, canOpen && styles.openable, isOpen && styles.open)}
             aria-expanded={isOpen}
-            onClick={canOpen ? onToggle : () => {}}
+            onClick={() => canOpen && rowRef.current && onToggle(rowRef.current)}
           >
             <AuditIcon action={entry.action} kind={entry.kind} target={entry.target} />
             <AuditAvatar entry={entry} data={data} />

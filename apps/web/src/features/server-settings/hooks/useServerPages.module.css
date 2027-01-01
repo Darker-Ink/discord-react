@@ -1,0 +1,7 @@
+/* The template isn't like the server anymore. */
+.dot {
+  width: 12px;
+  height: 12px;
+  background: var(--brand-500);
+  border-radius: var(--radius-md);
+}

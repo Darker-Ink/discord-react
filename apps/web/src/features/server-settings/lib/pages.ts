@@ -14,6 +14,9 @@ import { rolesChanges } from '@/features/server-settings/pages/roles/RolesBar';
 import { RolesPage } from '@/features/server-settings/pages/roles/RolesPage';
 import { SoundboardPage } from '@/features/server-settings/pages/soundboard/SoundboardPage';
 import { StickersPage } from '@/features/server-settings/pages/stickers/StickersPage';
+import { templateDraft } from '@/features/server-settings/pages/template/lib/templateDraft';
+import { templateChanges } from '@/features/server-settings/pages/template/TemplateBar';
+import { TemplatePage } from '@/features/server-settings/pages/template/TemplatePage';
 import type { ServerPageKey } from './pageList';
 
 type PageContent = Pick<LayerPage, 'Component' | 'layout' | 'unsavedChanges'>;
@@ -29,6 +32,7 @@ export const PAGE_CONTENTS: Partial<Record<ServerPageKey, PageContent>> = {
   invites: { Component: InvitesPage },
   'audit-log': { Component: AuditLogPage, layout: 'custom' },
   bans: { Component: BansPage },
+  template: { Component: TemplatePage, unsavedChanges: templateChanges },
 };
 
 /** Changes that weren't saved are gone when the settings are opened again. */
@@ -37,4 +41,5 @@ export const resetDrafts = () => {
   profileDraft.reset();
   engagementDraft.reset();
   widgetDraft.reset();
+  templateDraft.reset();
 };

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import type { AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
 import type { AuditTag } from '@/features/server-settings/pages/audit-log/lib/expandChange';
 import { formatValue, toHex } from '@/features/server-settings/pages/audit-log/lib/formatValue';
+import { getSubtarget } from '@/features/server-settings/pages/audit-log/lib/getSubtarget';
 import type { ShownChange } from '@/features/server-settings/pages/audit-log/lib/getChanges';
 import type { AuditEntry } from '@/features/server-settings/pages/audit-log/lib/types';
 import { getEmojiURL } from '@/shared/lib/cdn';
@@ -62,7 +63,7 @@ export const AuditChangeLine = ({ entry, change, number, data }: AuditChangeLine
     oldValue: formatValue(entry, key, oldValue, data),
     newValue: formatValue(entry, key, newValue, data),
     count: Array.isArray(newValue) ? newValue.length : 0,
-    subtarget: subtarget ?? entry.options.role_name ?? '',
+    subtarget: subtarget ?? getSubtarget(entry, data) ?? '',
     newColorHook: (_: ReactNode, hookKey: string) => <ColorDot key={hookKey} color={newValue} />,
     oldColorHook: (_: ReactNode, hookKey: string) => <ColorDot key={hookKey} color={oldValue} />,
     newColorsHook: (_: ReactNode, hookKey: string) => <RoleColors key={hookKey} colors={newValue as Role['colors']} />,

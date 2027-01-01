@@ -8,7 +8,7 @@ const getLocalDay = (date: Date) => Math.floor((date.getTime() - date.getTimezon
 
 const getDaysFromNow = (date: Date) => getLocalDay(date) - getLocalDay(new Date());
 
-type CalendarDay = 'lastDay' | 'sameDay' | 'nextDay' | 'sameElse';
+type CalendarDay = 'lastDay' | 'sameDay' | 'nextDay' | 'nextWeek' | 'lastWeek' | 'sameElse';
 
 const formatDay = (date: Date, day: CalendarDay, hasSeconds = false) => {
   const format = moment.localeData().calendar(day, moment(date), moment());
@@ -59,4 +59,9 @@ export const formatRecentDate = (date: Date) => {
   }
 
   return formatDate(date, days > -7 ? 'dddd' : 'L');
+};
+
+/** Like `formatCalendarTime`, but with the weekday for a week before and after today: "Saturday at 4:20 PM". */
+export const formatWeekdayTime = (date: Date) => {
+  return formatDay(date, moment.calendarFormat(moment(date), moment().startOf('day')) as CalendarDay);
 };

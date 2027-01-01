@@ -5,8 +5,8 @@ import {
   ChannelType,
   VideoQualityMode,
 } from 'discord-api-types/v10';
-import { getLanguageName, intl, t, type PlainMessage } from '@discord/i18n';
-import { formatCalendarTime, formatDate } from 'discord-mana';
+import { intl, LOCALES, t, type PlainMessage } from '@discord/i18n';
+import { formatDate, formatWeekdayTime } from 'discord-mana';
 import { describeAge } from '@/features/invites';
 import { getUserTag } from '@/shared/lib/names';
 import { findChannelName, findRoleName, findUser, type AuditData } from './auditData';
@@ -73,7 +73,7 @@ const FORMATS: Formats = {
   color: toHex,
   theme_colors: (colors) => (colors as number[]).map(toHex).join(', '),
   max_age: (seconds) => describeAge(Number(seconds)),
-  preferred_locale: (code) => getLanguageName(String(code)),
+  preferred_locale: (code) => LOCALES[String(code)],
 
   video_quality_mode: (mode) => {
     return intl.string(mode === VideoQualityMode.Full ? t.VIDEO_QUALITY_MODE_FULL : t.VIDEO_QUALITY_MODE_AUTO);
@@ -81,7 +81,7 @@ const FORMATS: Formats = {
 
   scheduled_start_time: time,
   scheduled_end_time: time,
-  communication_disabled_until: (value) => formatCalendarTime(new Date(String(value))),
+  communication_disabled_until: (value) => formatWeekdayTime(new Date(String(value))),
 };
 
 const actionType = named(

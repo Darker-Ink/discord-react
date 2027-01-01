@@ -1,6 +1,16 @@
 import { AuditLogEvent } from 'discord-api-types/v10';
 import { intl, t } from '@discord/i18n';
-import { AUTOMOD_AVATAR, Avatar, AvatarSizes, getAvatarSize, Popout, useProfileAssets } from 'discord-mana';
+import {
+  AUTOMOD_AVATAR,
+  Avatar,
+  AvatarSizes,
+  getAvatarSize,
+  getDefaultConnectedAccountIconURL,
+  isThemeDark,
+  Popout,
+  useProfileAssets,
+  useThemeContext,
+} from 'discord-mana';
 import { useRef } from 'react';
 import { findUser, type AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
 import type { AuditEntry } from '@/features/server-settings/pages/audit-log/lib/types';
@@ -18,14 +28,20 @@ const BY_AUTOMOD: ReadonlySet<number> = new Set([
   AuditLogEvent.AutoModerationQuarantineUser,
 ]);
 
-/** Who did it. Opens their profile. */
+/** Who did it, which opens their profile, or the service that did. */
 export const AuditAvatar = ({ entry, data }: { entry: AuditEntry; data: AuditData }) => {
   const ref = useRef<SVGSVGElement>(null);
   const assets = useProfileAssets();
+  const { theme } = useThemeContext();
   const user = entry.userId ? findUser(data, entry.userId) : undefined;
 
   if (!user) {
-    return null;
+    const icon = getDefaultConnectedAccountIconURL(
+      entry.options.integration_type ?? '',
+      isThemeDark(theme) ? 'dark' : 'light',
+    );
+
+    return icon && <Avatar size={SIZE} className={styles.avatar} src={icon} aria-hidden />;
   }
 
   return (

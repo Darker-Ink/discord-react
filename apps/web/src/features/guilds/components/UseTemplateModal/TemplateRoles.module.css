@@ -1,0 +1,8 @@
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  background: var(--background-base-lower);
+  border-radius: 8px;
+}

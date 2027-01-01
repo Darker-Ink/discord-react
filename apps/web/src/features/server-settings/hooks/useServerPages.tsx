@@ -6,10 +6,12 @@ import type { LayerPage, LayerPageGroup } from '@/features/settings';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
 import { canOpenPage, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
+import { useGuildTemplate } from '@/features/server-settings/pages/template/hooks/useGuildTemplate';
 import { profileDraft } from '@/features/server-settings/pages/profile/lib/profileValues';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
+import styles from './useServerPages.module.css';
 
 const GROUPS: { key: string; label?: PlainMessage; pages: ServerPageKey[] }[] = [
   { key: 'expressions', label: t.GUILD_SETTINGS_SECTION_TITLE_EXPRESSION, pages: ['emoji', 'stickers', 'soundboard'] },
@@ -26,6 +28,8 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
 
   // With a new name already before it's saved.
   const name = profileDraft.useState().changes.name ?? guild.name;
+
+  const isTemplateOld = useGuildTemplate(guild.id)?.is_dirty;
 
   if (!canAny(...GUILD_SETTINGS_PERMISSIONS)) {
     return [];
@@ -64,7 +68,14 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
       pages: toPages(pages),
     })),
 
-    { key: 'end', pages: [...toPages(['template']), ...(isOwner && !needsMfa ? [deleteItem] : [])] },
+    {
+      key: 'end',
+
+      pages: [
+        ...toPages(['template']).map((page) => ({ ...page, badge: isTemplateOld && <span className={styles.dot} /> })),
+        ...(isOwner && !needsMfa ? [deleteItem] : []),
+      ],
+    },
   ];
 
   return groups.filter(({ pages }) => pages.length > 0);

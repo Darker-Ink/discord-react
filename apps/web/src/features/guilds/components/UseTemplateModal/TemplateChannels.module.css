@@ -1,0 +1,35 @@
+.channels {
+  padding: 16px;
+  background: var(--background-base-lower);
+  border-radius: 8px;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: var(--channels-default);
+  white-space: nowrap;
+}
+
+.category {
+  margin-inline-start: -13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  margin-inline-end: 8px;
+}
+
+.category .icon {
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 1px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

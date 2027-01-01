@@ -1,11 +1,11 @@
 import type { APIUser } from 'discord-api-types/v10';
-import { getSnowflakeTime } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { CONNECTED_ACCOUNT_PLATFORMS, formatDate, Text } from 'discord-mana';
+import { CONNECTED_ACCOUNT_PLATFORMS, Text } from 'discord-mana';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { ChannelMenu } from '@/features/channel-list';
 import { AUDIT_ACTIONS } from '@/features/server-settings/pages/audit-log/lib/auditActions';
 import { findChannel, findUser, type AuditData } from '@/features/server-settings/pages/audit-log/lib/auditData';
+import { getSubtarget } from '@/features/server-settings/pages/audit-log/lib/getSubtarget';
 import { getTargetName } from '@/features/server-settings/pages/audit-log/lib/getTargetName';
 import type { AuditEntry } from '@/features/server-settings/pages/audit-log/lib/types';
 import { UserMenu } from '@/features/user-menu';
@@ -26,20 +26,6 @@ const UserName = ({ user, onContextMenu }: { user: APIUser; onContextMenu: Mouse
     )}
   </span>
 );
-
-const getSubtarget = ({ options }: AuditEntry, data: AuditData) => {
-  if (options.event_exception_id) {
-    return formatDate(new Date(getSnowflakeTime(options.event_exception_id)), 'LL');
-  }
-
-  if (options.type === '1') {
-    const user = findUser(data, options.id);
-
-    return user?.username ?? options.id;
-  }
-
-  return options.role_name;
-};
 
 /** Says who did what, and to whom. */
 export const AuditTitle = ({ entry, data }: { entry: AuditEntry; data: AuditData }) => {

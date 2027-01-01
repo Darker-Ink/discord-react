@@ -11,7 +11,7 @@ import {
   SpinnerTypes,
   type AdvancedScrollerHandle,
 } from 'discord-mana';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
 import { StreamerModeNotice } from '@/features/settings';
 import { useScrollerListNavigator } from '@/shared/hooks/useScrollerListNavigator';
@@ -35,6 +35,7 @@ export const AuditLogPage = () => {
   const [openId, setOpenId] = useState<string | null>(null);
   const [shortPages, setShortPages] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
+  const rowTop = useRef<number>(undefined);
 
   const { navigator, listRef: scrollerRef, setList } = useScrollerListNavigator<AdvancedScrollerHandle>('audit-log');
   const hasButton = shortPages > MAX_SHORT_PAGES;
@@ -52,6 +53,18 @@ export const AuditLogPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only new entries are a reason to look.
   }, [entries.length]);
 
+  // The one that closes may be above the one that opens, which would move away from the mouse.
+  useLayoutEffect(() => {
+    const row = listRef.current?.querySelector('[data-open]');
+    const scroller = scrollerRef.current?.getScrollerNode();
+
+    if (row && scroller && rowTop.current !== undefined) {
+      scroller.scrollTop += row.getBoundingClientRect().top - rowTop.current;
+    }
+
+    rowTop.current = undefined;
+  }, [openId, scrollerRef]);
+
   useEffect(() => {
     if (!openId) {
       return;
@@ -59,7 +72,8 @@ export const AuditLogPage = () => {
 
     const close = (event: MouseEvent) => {
       if (!listRef.current?.querySelector('[data-open]')?.contains(event.target as Node)) {
-        setOpenId(null);
+        // Another one may have been opened by the same press.
+        setOpenId((current) => (current === openId ? null : current));
       }
     };
 
@@ -98,7 +112,10 @@ export const AuditLogPage = () => {
                   entry={entry}
                   data={data}
                   isOpen={entry.id === openId}
-                  onToggle={() => setOpenId(entry.id === openId ? null : entry.id)}
+                  onToggle={(row) => {
+                    rowTop.current = row.getBoundingClientRect().top;
+                    setOpenId(entry.id === openId ? null : entry.id);
+                  }}
                 />
               ))}
             </div>

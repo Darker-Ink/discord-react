@@ -100,6 +100,7 @@ export const samples: ModalSamples = {
     Invites: openPage('invites'),
     'Audit log page': openPage('audit-log'),
     'Bans page': openPage('bans'),
+    'Server template page': openPage('template'),
     'Roles page': openPage('roles'),
 
     'Viewing as a role': () => {
