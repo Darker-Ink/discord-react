@@ -1,9 +1,10 @@
 import { DiscordURL, getSnowflakeTime, type Application, type AuthorizeInfo } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { ClockIcon, EmbedIcon, GlobeEarthIcon, LinkIcon, LockIcon, RobotIcon, ShieldIcon, Text } from 'discord-mana';
+import { ClockIcon, LinkIcon, LockIcon, RobotIcon, ShieldIcon, Text } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { describeMessageAccess, Scope } from '@/features/apps/lib/scopes';
 import { isParentApp } from '@/shared/lib/applications';
+import { DISCLOSURES } from '@/shared/lib/disclosures';
 import styles from './AppFacts.module.css';
 
 interface AppFactsProps {
@@ -16,12 +17,6 @@ interface FactProps {
   icon: typeof LinkIcon;
   children: ReactNode;
 }
-
-/** What apps have to tell people about themselves. */
-const DISCLOSURES = new Map([
-  [1, { icon: GlobeEarthIcon, message: t.OAUTH2_IP_LOCATION_DISCLOSURE }],
-  [2, { icon: EmbedIcon, message: t.OAUTH2_ADVERTISEMENTS_DISCLOSURE }],
-]);
 
 const Fact = ({ icon: Icon, children }: FactProps) => (
   <div className={styles.fact}>

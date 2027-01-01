@@ -127,6 +127,7 @@ export const useAuthorize = ({ request, onAnswer, onClose }: AuthorizeOptions) =
   };
 
   const scopes = fullRequest?.scopes ?? [];
+  const permissions = BigInt(fullRequest?.permissions ?? 0);
   const needsWebhook = isForGuild && scopes.includes(Scope.Webhook);
   const needsGuild = needsWebhook || (isForGuild && (scopes.includes(Scope.Bot) || scopes.includes(Scope.Commands)));
 
@@ -137,7 +138,11 @@ export const useAuthorize = ({ request, onAnswer, onClose }: AuthorizeOptions) =
     error: detailsError ?? requestError ?? infoError ?? answerError,
     scopes,
     scopeErrors,
-    permissions: BigInt(fullRequest?.permissions ?? 0),
+    permissions,
+
+    /** The user says what the bot may do after the scopes. */
+    hasPermissionsStep: scopes.includes(Scope.Bot) && permissions !== 0n,
+
     integrationType: fullRequest?.integrationType,
 
     /** The app can be added in more than one way, and the user hasn't said how. */

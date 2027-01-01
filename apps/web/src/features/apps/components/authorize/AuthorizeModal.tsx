@@ -12,7 +12,6 @@ import {
 import { useAuthorize, type Authorize } from '@/features/apps/hooks/useAuthorize';
 import { useReadToEnd } from '@/features/apps/hooks/useReadToEnd';
 import { getInstallTypes } from '@/features/apps/lib/installTypes';
-import { Scope } from '@/features/apps/lib/scopes';
 import type { AppRequest, AuthorizeResult } from '@/features/apps/lib/types';
 import { AccessStep } from './AccessStep';
 import styles from './AuthorizeModal.module.css';
@@ -34,7 +33,7 @@ const getLabel = ({ error, info, application }: Authorize) => {
 };
 
 const getActions = (authorize: Authorize, hasReadAll: boolean, onClose: () => void): ModalAction[] => {
-  const { error, info, step, scopes, permissions, isPending, isBlocked } = authorize;
+  const { error, info, step, isPending, isBlocked } = authorize;
 
   if (error) {
     return [{ text: intl.string(t.CLOSE), onClick: onClose }];
@@ -44,7 +43,7 @@ const getActions = (authorize: Authorize, hasReadAll: boolean, onClose: () => vo
     return [];
   }
 
-  const hasPermissionsStep = step === 'scopes' && scopes.includes(Scope.Bot) && permissions !== 0n;
+  const isPermissionsNext = step === 'scopes' && authorize.hasPermissionsStep;
 
   const isMissingFields =
     step === 'scopes' &&
@@ -68,7 +67,7 @@ const getActions = (authorize: Authorize, hasReadAll: boolean, onClose: () => vo
     ];
   }
 
-  const nextText = intl.string(hasPermissionsStep ? t.CONTINUE : t.AUTHORIZE);
+  const nextText = intl.string(isPermissionsNext ? t.CONTINUE : t.AUTHORIZE);
 
   return [
     backAction,
@@ -76,7 +75,7 @@ const getActions = (authorize: Authorize, hasReadAll: boolean, onClose: () => vo
       text: isMissingFields ? intl.string(t.OAUTH2_MISSED_FIELDS) : nextText,
       loading: isPending,
       disabled: isMissingFields || isBlocked,
-      onClick: () => (hasPermissionsStep ? authorize.setStep('permissions') : void authorize.answer(true)),
+      onClick: () => (isPermissionsNext ? authorize.setStep('permissions') : void authorize.answer(true)),
     },
   ];
 };

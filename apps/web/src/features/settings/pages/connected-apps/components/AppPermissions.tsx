@@ -1,7 +1,8 @@
 import type { AppAuthorization } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { EmbedIcon, GlobeEarthIcon, Text, tokens } from 'discord-mana';
+import { Text } from 'discord-mana';
 import allowedIcon from '@/features/settings/pages/connected-apps/assets/allowed.svg';
+import { DISCLOSURES } from '@/shared/lib/disclosures';
 import { describeScopes } from '@/shared/lib/scopes';
 import { AppSection } from './AppSection';
 import styles from './AppPermissions.module.css';
@@ -9,12 +10,6 @@ import styles from './AppPermissions.module.css';
 interface AppPermissionsProps {
   authorization: AppAuthorization;
 }
-
-/** What apps have to tell people about themselves. */
-const DISCLOSURES = new Map([
-  [1, { icon: GlobeEarthIcon, color: 'currentColor', message: t.OAUTH2_IP_LOCATION_DISCLOSURE }],
-  [2, { icon: EmbedIcon, color: tokens.colors.INTERACTIVE_ICON_DEFAULT, message: t.OAUTH2_ADVERTISEMENTS_DISCLOSURE }],
-]);
 
 export const AppPermissions = ({ authorization: { scopes, disclosures = [] } }: AppPermissionsProps) => {
   const permissions = describeScopes(scopes);

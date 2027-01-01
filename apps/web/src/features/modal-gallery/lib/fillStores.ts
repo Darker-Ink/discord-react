@@ -22,6 +22,7 @@ const everyone = {
   id: sampleGuild.id,
   name: '@everyone',
   color: 0,
+  colors: { primary_color: 0, secondary_color: null, tertiary_color: null },
   position: 0,
   permissions: '1071698660929',
 };

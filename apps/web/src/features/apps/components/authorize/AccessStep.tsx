@@ -24,7 +24,6 @@ interface AccessStepProps {
 export const AccessStep = ({ authorize, info, endRef }: AccessStepProps) => {
   const { step, scopes, scopeErrors, permissions, guildId, guild } = authorize;
   const { application } = info;
-  const hasPermissionsStep = scopes.includes(Scope.Bot) && permissions !== 0n;
 
   return (
     <AgeRestricted isRestricted={authorize.isBlocked}>
@@ -73,7 +72,7 @@ export const AccessStep = ({ authorize, info, endRef }: AccessStepProps) => {
             </>
           )}
 
-          {(step === 'permissions' || !hasPermissionsStep) && (
+          {(step === 'permissions' || !authorize.hasPermissionsStep) && (
             <AppFacts info={info} scopes={scopes} disclosures={authorize.disclosures} />
           )}
 

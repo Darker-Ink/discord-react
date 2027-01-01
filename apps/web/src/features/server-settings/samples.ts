@@ -1,14 +1,21 @@
+import type { GuildCommand, Integration } from '@discord/core';
 import {
   GuildDefaultMessageNotifications,
   GuildExplicitContentFilter,
   GuildVerificationLevel,
   PermissionFlagsBits,
   StickerFormatType,
+  type APIWebhook,
 } from 'discord-api-types/v10';
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { createElement } from 'react';
 import { ViewedRolesBar } from './components/viewed-roles/ViewedRolesBar';
 import { closeLayer, hasLayer, openLayer } from '@/features/settings';
+import { client } from '@/shared/lib/client';
+import { loadCommandPermissions } from './pages/integrations/lib/commandPermissions';
+import type { IntegrationApp } from './pages/integrations/lib/groupIntegrations';
+import { removeApp } from './pages/integrations/lib/removeApp';
+import { deleteWebhook, unfollowChannel } from './pages/integrations/lib/webhookActions';
 import { openServerSettings } from './lib/openServerSettings';
 import type { ServerPageKey } from './lib/pageList';
 import type { OnboardingQuestion } from './lib/onboarding';
@@ -83,6 +90,40 @@ const openTransfer = (needsEmailCode: boolean) =>
     needsEmailCode,
   });
 
+const sampleWebhook = {
+  id: '1100000000000000001',
+  type: 1,
+  name: 'Captain Hook',
+  avatar: null,
+  channel_id: '401',
+} as unknown as APIWebhook;
+
+const sampleAppId = '1029384756102938475';
+
+const sampleIntegration = {
+  id: '1100000000000000003',
+  type: 'discord',
+  application: { id: sampleAppId, name: 'Soup Bot', icon: null },
+} as Integration;
+
+const sampleCommand = {
+  id: '1200000000000000001',
+  type: 1,
+  application_id: sampleAppId,
+  name: 'soup',
+  description: 'Finds a soup',
+} as GuildCommand;
+
+const openCommandPermissions = async () => {
+  loadCommandPermissions(guild.id, sampleAppId);
+
+  await serverSettingsModals.commandPermissions.open({
+    guild: client.stores.guilds.getState().guilds[guild.id]!,
+    app: sampleIntegration.application as IntegrationApp,
+    command: sampleCommand,
+  });
+};
+
 const closeLayers = () => {
   while (hasLayer()) {
     closeLayer();
@@ -108,6 +149,10 @@ export const samples: ModalSamples = {
     'Server tag page': openPage('tag'),
     'Access page': openPage('access'),
     'Integrations page': openPage('integrations'),
+    'Delete webhook': () => deleteWebhook.open({ guildId: guild.id, webhook: sampleWebhook }),
+    'Unfollow channel': () => unfollowChannel.open({ guildId: guild.id, webhook: sampleWebhook }),
+    'Remove app': () => removeApp.open({ guildId: guild.id, integration: sampleIntegration }),
+    'Command permissions': openCommandPermissions,
     'Audit log page': openPage('audit-log'),
     'Bans page': openPage('bans'),
     'Safety page': openPage('safety'),
