@@ -5,6 +5,7 @@ import type {
   InvoiceLinks,
   PaymentSource,
   ReceiptPage,
+  StorePlan,
   Subscription,
   SubscriptionInvoice,
 } from '@core/types';
@@ -45,6 +46,17 @@ export const createBillingActions = (context: ActionContext) => {
     },
   });
 
+  const loadPlans = createLoader<StorePlan[]>(context, {
+    get: (skuId) => stores.billing.getState().plans[skuId],
+    set: (skuId, plans) => dispatcher.dispatch('STORE_PLANS_CHANGE', { skuId, plans }),
+
+    request: (skuId) => {
+      return rest.get(Routes.billing.plans(skuId), {
+        query: { country_code: stores.account.getState().countryCode },
+      });
+    },
+  });
+
   // Someone who just changed something on Discord's page sees it here.
   dispatcher.subscribe('USER_PAYMENT_SOURCES_UPDATE', () => {
     if (stores.billing.getState().paymentSources.value) {
@@ -69,6 +81,9 @@ export const createBillingActions = (context: ActionContext) => {
 
     /** The next payment of a subscription. */
     loadPreview,
+
+    /** What something costs, to show it. */
+    loadPlans,
 
     /** Months of Nitro that are used before the user pays again. */
     loadCredits: (options?: { force?: boolean }) => loadCredits(ME, options),

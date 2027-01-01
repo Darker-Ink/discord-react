@@ -1,0 +1,53 @@
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  color: var(--white);
+  border-radius: 16px;
+}
+
+.basic {
+  background-image: linear-gradient(
+    to right,
+    var(--premium-tier-0-purple-for-gradients),
+    var(--premium-tier-0-blue-for-gradients)
+  );
+}
+
+.nitro {
+  background-image: linear-gradient(
+    to right,
+    var(--premium-tier-2-purple-for-gradients),
+    var(--premium-tier-2-pink-for-gradients)
+  );
+}
+
+.picture {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 40%;
+  filter: saturate(var(--saturation-factor, 1));
+  border-start-end-radius: 16px;
+  user-select: none;
+}
+
+.title {
+  display: block;
+  width: 106px;
+  height: 40px;
+  margin-bottom: 8px;
+}
+
+.nitroTitle {
+  width: 96px;
+  height: 24px;
+}
+
+.button {
+  margin-top: 60px;
+}

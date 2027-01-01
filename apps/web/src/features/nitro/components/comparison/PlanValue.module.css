@@ -1,0 +1,7 @@
+.included {
+  color: var(--interactive-text-active);
+}
+
+.missing {
+  color: var(--icon-muted);
+}

@@ -1,0 +1,73 @@
+.perks {
+  position: relative;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+.title {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  justify-items: center;
+  margin-bottom: 32px;
+}
+
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 32px 24px;
+  background-color: var(--card-background-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+
+  & img {
+    filter: saturate(var(--saturation-factor, 1));
+  }
+}
+
+.name {
+  margin-block: 16px 8px;
+  text-align: center;
+}
+
+.text {
+  min-height: 36px;
+  text-align: center;
+}
+
+.emoji {
+  width: 210px;
+}
+
+.streaming {
+  width: 175px;
+}
+
+.uploads {
+  width: 220px;
+}
+
+.app-icons {
+  width: 230px;
+  height: 115px;
+}
+
+.video-background,
+.stickers {
+  width: 222px;
+}
+
+.soundboard,
+.super-reactions {
+  height: 132px;
+}

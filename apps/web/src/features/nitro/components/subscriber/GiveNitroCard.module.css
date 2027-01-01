@@ -1,0 +1,42 @@
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--card-background-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.picture {
+  height: 146px;
+}
+
+.details {
+  max-width: 50%;
+}
+
+.title {
+  margin-bottom: 16px;
+}
+
+.text {
+  margin-bottom: var(--space-12);
+}
+
+.button {
+  width: 100%;
+  height: 40px;
+  margin-top: 16px;
+  color: #fff;
+  border-color: #fff;
+
+  :global(.theme-light) & {
+    color: var(--premium-tier-2-pink-for-gradients-2);
+    border-color: var(--premium-tier-2-pink-for-gradients-2);
+  }
+}

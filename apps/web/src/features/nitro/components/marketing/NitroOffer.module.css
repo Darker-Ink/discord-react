@@ -1,0 +1,21 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -90px;
+  padding-bottom: 188px;
+}
+
+.tiers {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+.end {
+  position: absolute;
+  bottom: 0;
+  filter: saturate(var(--saturation-factor, 1));
+}

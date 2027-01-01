@@ -1,0 +1,9 @@
+.price {
+  min-height: 18px;
+  margin-bottom: 18px;
+  font-weight: 200;
+}
+
+.amount {
+  font-weight: var(--font-weight-bold);
+}

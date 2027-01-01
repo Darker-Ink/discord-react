@@ -69,6 +69,22 @@ export interface Subscription {
 }
 
 /** What a payment of a subscription is made of. */
+/** One length of time that something is sold for. */
+export interface StorePlan {
+  id: string;
+
+  /** See `PlanInterval`. */
+  interval: number;
+
+  interval_count: number;
+
+  price?: number;
+  currency?: string;
+
+  /** By what it's bought for. 0 is for an ordinary subscription. */
+  prices?: Record<string, { country_prices: { prices: { amount: number; currency: string }[] } }>;
+}
+
 export interface SubscriptionInvoice {
   id: string;
   status?: number;

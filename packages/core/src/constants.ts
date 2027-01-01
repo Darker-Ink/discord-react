@@ -616,6 +616,9 @@ export const Routes = {
     history: '/users/@me/billing/history',
     invoiceLinks: '/users/@me/billing/invoice/breakdown',
 
+    /** What something costs, for each length of time. */
+    plans: (skuId: string) => route`/store/published-listings/skus/${skuId}/subscription-plans`,
+
     /** What the user has of an app, like months of Nitro that weren't used yet. */
     entitlements: (applicationId: string) => route`/users/@me/applications/${applicationId}/entitlements`,
   },

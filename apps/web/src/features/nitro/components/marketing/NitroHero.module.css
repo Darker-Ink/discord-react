@@ -1,0 +1,70 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 330px;
+  margin-bottom: 24px;
+  text-align: center;
+  background: linear-gradient(
+    192.85deg,
+    var(--premium-tier-0-header-gradient-1) 42.31%,
+    var(--premium-tier-0-header-gradient-2) 72.74%,
+    var(--premium-tier-0-header-gradient-3) 86.45%,
+    var(--premium-tier-0-header-gradient-4) 98.78%,
+    var(--premium-tier-0-header-gradient-5) 123.01%
+  );
+  border-radius: 16px;
+}
+
+.details {
+  max-width: 500px;
+}
+
+.text {
+  margin-block: 24px 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.button {
+  min-width: 160px;
+  height: 40px;
+}
+
+.first,
+.second,
+.third,
+.fourth {
+  position: absolute;
+  top: 42px;
+  inset-inline-start: 76px;
+  width: 18px;
+  height: 36px;
+}
+
+.second {
+  top: 80px;
+  inset-inline-start: 31px;
+  width: 12px;
+  height: 24px;
+}
+
+.third {
+  inset: auto 94px 78px auto;
+  width: 16px;
+  height: 32px;
+}
+
+.fourth {
+  inset: auto 54px 38px auto;
+  width: 12px;
+  height: 24px;
+}

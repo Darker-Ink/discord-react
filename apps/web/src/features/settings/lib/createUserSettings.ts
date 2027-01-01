@@ -5,6 +5,7 @@ import { billingPage } from '@/features/settings/pages/billing/billingPage';
 import { appearancePage } from '@/features/settings/pages/appearance/appearancePage';
 import { createExtrasPage } from '@/features/settings/pages/client/createExtrasPage';
 import { giftsPage } from '@/features/settings/pages/gifts/giftsPage';
+import { nitroPage } from '@/features/settings/pages/nitro/nitroPage';
 import { pluginsPage } from '@/features/settings/pages/client/pluginsPage';
 import { developerPage } from '@/features/settings/pages/developer/developerPage';
 import { logOut } from '@/features/settings/pages/logOut';
@@ -43,7 +44,7 @@ export const createUserSettings = () =>
     section({
       key: 'billing_section',
       title: t.BILLING,
-      items: [serverBoostPage, subscriptionsPage, giftsPage, billingPage],
+      items: [nitroPage, serverBoostPage, subscriptionsPage, giftsPage, billingPage],
     }),
 
     section({

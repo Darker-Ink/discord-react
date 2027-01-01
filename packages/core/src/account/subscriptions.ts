@@ -7,7 +7,7 @@ import {
   SubscriptionStatus,
   SubscriptionType,
 } from '@core/constants';
-import type { Subscription, SubscriptionItem } from '@core/types';
+import type { StorePlan, Subscription, SubscriptionItem } from '@core/types';
 
 const { Month, Year } = PlanInterval;
 
@@ -45,6 +45,17 @@ const KNOWN_PLANS: Record<string, KnownPlan> = {
   [SubscriptionPlanId.None3Months]: plan(Month, 3),
   [SubscriptionPlanId.None6Months]: plan(Month, 6),
   [SubscriptionPlanId.NoneYear]: plan(Year),
+};
+
+/** What an ordinary subscription costs, in the smallest unit of its currency. */
+export const getPlanPrice = ({ price, currency, prices }: StorePlan) => {
+  const [local] = prices?.[0]?.country_prices.prices ?? [];
+
+  if (local) {
+    return local;
+  }
+
+  return price !== undefined && currency ? { amount: price, currency } : undefined;
 };
 
 const BOOST_PLANS = new Set<string>([
