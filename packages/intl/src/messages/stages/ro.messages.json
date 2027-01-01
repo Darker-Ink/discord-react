@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Moderatorii de podium sunt vorbitori care pot adăuga și elimina alți vorbitori. Tot ei pot și să deschidă evenimentul de pe podium. Nu este nevoie ca moderatorii de podium să fie și moderatori pe server.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Notifică @everyone",
+  "NOT_NOW": "Nu acum",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "de ex. moderatori, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Adăugă membri individuali tastând @ sau scrie un nume de rol"
+}

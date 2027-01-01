@@ -7,6 +7,10 @@
   text-align: center;
 }
 
+.error {
+  padding-top: var(--space-16);
+}
+
 .channel {
   color: var(--text-strong);
 }

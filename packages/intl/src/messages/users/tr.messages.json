@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} engellenen",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} yok sayıldı",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Bir şeyler ters gitti! Lütfen daha sonra tekrar dene.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} adlı kullanıcının engelli kaldırıldı",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} adlı kullanıcının yok sayılmasını geri aldın"
+}

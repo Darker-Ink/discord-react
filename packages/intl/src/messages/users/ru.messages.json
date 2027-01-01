@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "Пользователь {username} заблокирован",
+  "IGNORED_USER_SUCCESS_TOAST": "Вы игнорируете пользователя {username}",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Что-то пошло не так! Повторите попытку позже.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "Пользователь {username} разблокирован",
+  "UNIGNORED_USER_SUCCESS_TOAST": "Вы больше не игнорируете пользователя {username}"
+}

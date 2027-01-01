@@ -6,7 +6,6 @@ import {
   WarningIcon,
   ButtonColors,
 } from 'discord-mana';
-import { blockUser, ignoreUser } from './actions';
 
 export type Restriction = 'block' | 'ignore';
 
@@ -17,7 +16,6 @@ export const RESTRICTIONS = {
     name: 'Block',
     summary: 'Stop direct contact and limit what they view',
     buttonColor: ButtonColors.RED,
-    apply: blockUser,
 
     effects: [
       {
@@ -50,7 +48,6 @@ export const RESTRICTIONS = {
     name: 'Ignore',
     summary: 'Get space without letting them know',
     buttonColor: ButtonColors.BRAND,
-    apply: ignoreUser,
 
     effects: [
       {

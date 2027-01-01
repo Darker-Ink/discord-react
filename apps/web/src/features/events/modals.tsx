@@ -1,9 +1,13 @@
 import { closeAllModals } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
+import { EVENT_FORM_KEY } from './lib/eventDraft';
 import type { ScheduledEvent } from './lib/types';
 
-const eventForm = defineModal(() => import('./components/EventFormModal').then((module) => module.EventFormModal));
+const eventForm = defineModal(() => import('./components/EventFormModal').then((module) => module.EventFormModal), {
+  modalKey: EVENT_FORM_KEY,
+  stackNextByDefault: true,
+});
 
 export const eventModals = {
   list: defineModal(() => import('./components/EventsModal').then((module) => module.EventsModal)),

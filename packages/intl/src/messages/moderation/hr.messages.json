@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Nešto je pošlo po zlu. Pokušaj ponovo kasnije ili kontaktiraj našu podršku.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Masovno banovanje nije uspjelo",
+  "BAN_REASON_REQUIRED_ERROR": "Obavezno je navesti razlog bana",
+  "COUNT_REMAINING": "+{count} dodatno",
+  "FORM_HELP_LAST_SEEN_1": "Pročišćavanje će izbaciti **{members, plural, =-1 {[calculating...] članova} one {# člana} few {} other\n{# članova}}** koji nisu viđeni na Discordu **{days, plural, one {# dan} other {# dana}}**\ni nije im dodijeljena nijedna uloga. Mogu se ponovno pridružiti serveru koristeći novu pozivnicu.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Pročišćavanje će izbaciti **{members, plural, =-1 {[calculating...] člana koji nije viđen} one {[calculating...] # člana koja nisu viđena} other\n{[calculating...] # članova koji nisu viđeni}}** na Discordu tijekom **{days, plural, one {jednog dana} other {# dana}}**\ni nemaju dodijeljenu nijednu ulogu. Ti se članovi mogu ponovno pridružiti serveru putem nove pozivnice.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Pročišćavanje će izbaciti **{members, plural, =-1 {[calculating...] članova} one {# člana} other\n{# članova}}** koji nisu viđeni na Discordu **{days, plural, one {# dan} other {# dana}}**\ni dodijeljene su im samo uloge koje si odabrao/la. Članovi kojima nije dodijeljena nijedna uloga su još uključeni. Mogu se ponovno pridružiti koristeći novu pozivnicu.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Pročišćavanje će izbaciti **{members, plural, =-1 {[calculating...] člana koji nije viđen} one {[calculating...] # člana koja nisu viđena} other\n{[calculating...] # članova koji nisu viđeni}}** na Discordu tijekom **{days, plural, one {jednog dana} other {# dana}}**\ni dodijeljeni su samo ulogama koje si odabrao/la. Članovi koji nisu dodijeljeni nijednoj ulozi i dalje su uključeni. Ti se članovi mogu ponovno pridružiti serveru putem nove pozivnice.",
+  "FORM_LABEL_REASON_KICK": "Razlog izbacivanja",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Svi koji imaju pristup ovom tekstualnom kanalu vidjet će upozorenje.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Odaberi tekstualni kanal",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Odaberi kanal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Unesi koji je razlog. Bit će vidljiv samo u Dnevniku aktivnosti i neće se prikazati članu.",
+  "PRUNE_WITH_ROLES": "Također uključi članove s ovim ulogama",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Odaberi do {numMembers} članova koje želiš dodati ulozi **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Pretraži članove",
+  "ROLE_ADD_MEMBERS_TITLE": "Dodaj članove"
+}

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { ExpressiveModal, InlineNotice, StageIcon, type ModalRenderProps } from 'discord-mana';
 import { useCloseGuard, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
@@ -10,7 +11,7 @@ interface SpeakInviteModalProps extends ModalRenderProps {
   channel: ChannelSummary;
 }
 
-/** Shown when a moderator invites them to speak. Closing it any way says no. */
+/** Shown when a moderator invites them to speak. "Not Now" leaves the invite open, closing it says no. */
 export const SpeakInviteModal = ({ channel, onClose, ...props }: SpeakInviteModalProps) => {
   const { guild_id: guildId = '' } = channel;
   const accept = useSubmit(() => client.stages.speak(guildId, channel.id), onClose);
@@ -37,7 +38,7 @@ export const SpeakInviteModal = ({ channel, onClose, ...props }: SpeakInviteModa
       title="You have been invited to speak."
       subtitle={<>Join the speakers in {channelName}</>}
       actions={[
-        { text: 'Not Now', variant: 'secondary', onClick: decline },
+        { text: intl.string(t.NOT_NOW), variant: 'secondary', onClick: onClose },
         { text: 'Accept', variant: 'active', loading: accept.isPending, onClick: () => void accept.submit() },
       ]}
     >

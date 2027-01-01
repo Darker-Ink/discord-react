@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Модераторы трибуны — это ораторы, которые могут добавлять и удалять других ораторов. Они также могут открывать трибуны. Модераторы трибуны не обязательно должны быть модераторами сервера.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Уведомлять @everyone",
+  "NOT_NOW": "Не сейчас",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "например, модераторы, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Добавляйте отдельных участников с помощью @ или введите название роли"
+}

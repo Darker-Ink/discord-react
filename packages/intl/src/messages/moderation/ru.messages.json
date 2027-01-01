@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Что-то пошло не так. Повторите попытку через некоторое время или обратитесь в нашу службу поддержки.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Не удалось выполнить массовую блокировку",
+  "BAN_REASON_REQUIRED_ERROR": "Нужно добавить причину для бана",
+  "COUNT_REMAINING": "+ ещё {count}",
+  "FORM_HELP_LAST_SEEN_1": "Чистка выгонит **{members, plural, =-1 {[расчёт...] чел., которые не появлялись} =0 {# человек, которые не появлялись} one {# человека, который не появлялся} other\n{# чел., которые не появлялись}}** на сервере **{days, plural, one {# день} few { дня} other {# дней}}**\n.Чистка коснётся только участников, не имеющих ролей. Выгнанные участники смогут вновь зайти на сервер с помощью нового приглашения.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Чистка исключит **{members, plural, =-1 {[calculating...] members} one {[calculating...] # участника} other\n{[calculating...] # участников}}** без назначенных ролей при отсутствии в Discord в течение **{days, plural, one {# дня} other {# дней}}**.\nПосле исключения к серверу можно присоединиться снова с помощью нового приглашения.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Чистка выгонит **{members, plural, =-1 {[расчёт...] чел., которые не появлялись} =0 {# человек, которые не появлялись} one {# человека, который не появлялся} other\n{# чел., которые не появлялись}}** на сервере **{days, plural, one {# день} few { дня} other {# дней}}**\n.Чистка коснётся только участников, имеющих указанные роли, а также участников без ролей. Выгнанные участники смогут вновь зайти на сервер с помощью нового приглашения.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Чистка исключит **{members, plural, =-1 {[calculating...] members} one {[calculating...] # участника} other\n{[calculating...] # участников}}** с выбранными ролями при отсутствии в Discord в течение **{days, plural, one {# дня} other {# дней}}**\n. Участники без назначенных ролей не будут исключены. После исключения к серверу можно присоединиться снова с помощью нового приглашения.",
+  "FORM_LABEL_REASON_KICK": "Причина удаления",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Оповещение увидят все пользователи, имеющие доступ к этому текстовому каналу.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Выберите текстовый канал",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Выберите канал.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Укажите причину. Участник не увидит это сообщение — оно будет доступно только в журнале аудита.",
+  "PRUNE_WITH_ROLES": "Включить также участников со следующими ролями",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Выберите до {numMembers} участников для роли **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Поиск по участникам",
+  "ROLE_ADD_MEMBERS_TITLE": "Добавить участников"
+}

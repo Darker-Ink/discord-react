@@ -19,22 +19,26 @@ export const EditOccurrenceModal = ({ event, occurrenceId, ...props }: EditOccur
   const { start, end } = schedule;
 
   const hasChanges = start.getTime() !== initial.start.getTime() || end?.getTime() !== initial.end?.getTime();
-  const error = end && end < start ? 'The end time must be after the start time.' : undefined;
+
+  // An end before the start moves along instead of being an error.
+  const changeSchedule = (nextStart: Date, nextEnd: Date | null) => {
+    setSchedule({ start: nextStart, end: nextEnd && nextEnd < nextStart ? addHours(nextStart, 1) : nextEnd });
+  };
 
   return (
     <FormModal
       {...props}
       title="Edit this Event"
       submitText="Save Event"
-      canSubmit={hasChanges && !error}
+      canSubmit={hasChanges}
+      showsErrorAsText
       onSubmit={() => client.scheduledEvents.updateOccurrence(event, occurrenceId, schedule)}
     >
       <ScheduleFields
         schedule={schedule}
-        onStartChange={(next) => setSchedule({ start: next, end: end && end < next ? addHours(next, 1) : end })}
-        onEndChange={(next) => setSchedule({ start, end: next })}
+        onStartChange={(next) => changeSchedule(next, end)}
+        onEndChange={(next) => changeSchedule(start, next)}
         isSeries
-        error={error}
       />
     </FormModal>
   );

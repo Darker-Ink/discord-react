@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Algo deu errado. Tente de novo mais tarde, ou fale com o suporte.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Falha no banimento em massa",
+  "BAN_REASON_REQUIRED_ERROR": "Deve ser fornecida uma justificativa para o banimento",
+  "COUNT_REMAINING": "+{count}",
+  "FORM_HELP_LAST_SEEN_1": "A remoção expulsará **{members, plural, =-1 {[calculating...] membros} one {# membro} other\n{# membros}}** que não são vistos há **{days, plural, one {# dia} other {# dias}}**\ne não possuem nenhum cargo. Os usuários expulsos podem voltar ao servidor usando um novo convite.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "A remoção expulsará **{members, plural, =-1 {[calculando...] membros} one {[calculando...] # membro que não foi visto} other\n{[calculando...] # membros que não foram vistos}}** no Discord há **{days, plural, one {# dia} other {# dias}}**\ne sem nenhum cargo. Os usuários expulsos podem retornar ao servidor usando um novo convite.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "A remoção expulsará **{members, plural, =-1 {[calculating...] membros} one {# membro} other\n{# membros}}** que não são vistos há **{days, plural, one {# dia} other {# dias}}**\ne que possuem os cargos selecionados. Membros sem cargos também são inclusos. Os usuários expulsos podem voltar ao servidor usando um novo convite.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "A remoção expulsará **{members, plural, =-1 {[calculando...] membros} one {[calculando...] # membro que não foi visto} other\n{[calculando...] # membros que não foram vistos}}** no Discord há **{days, plural, one {# dia} other {# dias}}**\ne com os cargos selecionados. Membros sem cargos também são inclusos. Os usuários expulsos podem voltar ao servidor usando um novo convite.",
+  "FORM_LABEL_REASON_KICK": "Motivo da expulsão",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Qualquer pessoa com acesso a este canal de texto verá o alerta.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Selecione um canal de texto",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Selecione um canal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Informe um motivo. Isso só fica visível no registro de auditoria e não é mostrado para o membro.",
+  "PRUNE_WITH_ROLES": "Incluir membros com os seguintes cargos",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Selecione até {numMembers} membros para Adicionar ao cargo de **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Buscar membros",
+  "ROLE_ADD_MEMBERS_TITLE": "Adicionar membros"
+}

@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "ผู้ดูแลเวทีคือผู้พูดที่สามารถเพิ่มและลบผู้พูดคนอื่นได้ รวมถึงสามารถเริ่มกิจกรรมเวทีได้อีกด้วย ผู้ดูแลเวทีไม่จำเป็นต้องเป็นผู้ดูแลของเซิร์ฟเวอร์",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "แจ้งเตือน @everyone",
+  "NOT_NOW": "ไม่ใช่ตอนนี้",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "เช่น ผู้ดูแล @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "เพิ่มสมาชิกแบบรายคนโดยเริ่มด้วย @ หรือพิมพ์ตำแหน่งของเขา"
+}

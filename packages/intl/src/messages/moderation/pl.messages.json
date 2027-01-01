@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Coś poszło nie tak. Spróbuj ponownie lub skontaktuj się z pomocą techniczną.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Masowe banowanie nie powiodło się",
+  "BAN_REASON_REQUIRED_ERROR": "Należy podać powód zbanowania",
+  "COUNT_REMAINING": "+ dodatkowo {count}",
+  "FORM_HELP_LAST_SEEN_1": "Czyszczenie wyrzuci **{members, plural, =-1 {[calculating...] członków} one {# członka} other\n{# członków}}**, których nie widziano na Discordzie od **{days, plural, one {# dnia} other {# dni}}**\ni nie przypisano do żadnej roli. Członkowie mogą z powrotem dołączyć do serwera, używając nowego zaproszenia.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Czyszczenie wyrzuci **{members, plural, =-1 {[obliczanie...] członków} one {[obliczanie...] # członka} other\n{[obliczanie...] # członków}}**, których nie widziano na Discordzie od **{days, plural, one {# dnia} other {# dni}}**\ni nie przypisano do żadnej roli. Członkowie mogą z powrotem dołączyć do serwera, używając nowego zaproszenia.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Czyszczenie wyrzuci **{members, plural, =-1 {[calculating...] członków} one {# członka} other\n{# członków}}**, których nie widziano na Discordzie od **{days, plural, one {# dnia} other {# dni}}**\ni których przypisano do wybranych przed chwilą ról. Członkowie nieprzypisani do żadnych ról nadal są uwzględniani. Członkowie mogą z powrotem dołączyć do serwera, używając nowego zaproszenia.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Czyszczenie wyrzuci **{members, plural, =-1 {[obliczanie...] członków} one {[obliczanie...] # członka} other\n{[obliczanie...] # członków}}**, których nie widziano na Discordzie od **{days, plural, one {# dnia} other {# dni}}**\ni których przypisano tylko do wybranych przez Ciebie ról. Członkowie nieprzypisani do żadnych ról nadal są uwzględniani. Członkowie mogą z powrotem dołączyć do serwera, używając nowego zaproszenia.",
+  "FORM_LABEL_REASON_KICK": "Powód wyrzucenia",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Każdy z dostępem do tego kanału tekstowego będzie widzieć powiadomienie.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Wybierz kanał tekstowy",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Wybierz kanał.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Wprowadź przyczynę. Będzie ona widoczna tylko w dzienniku zdarzeń i nie zostanie pokazana członkowi.",
+  "PRUNE_WITH_ROLES": "Uwzględnij też członków z tymi rolami",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Wybierz do {numMembers} członków, aby dodać ich do roli **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Szukaj członków",
+  "ROLE_ADD_MEMBERS_TITLE": "Dodaj członków"
+}

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useEventRsvp } from '@/features/events/hooks/useEventRsvp';
 import { getEventMenuState } from '@/features/events/lib/eventMenuState';
@@ -58,7 +59,13 @@ export const EventMenu = ({ details, occurrenceId, isInSeriesList = false, onClo
         {can.editSeries && (
           <MenuItem id="edit" label="Edit Event">
             <MenuItem id="edit-one" label="Edit this Event" disabled={!can.editOccurrence} action={editOccurrence} />
-            <MenuItem id="edit-all" label="Edit all Events in this Series" action={editSeries} />
+
+            <MenuItem
+              id="edit-all"
+              label={intl.string(t.EDIT_ALL_EVENTS)}
+              disabled={!can.editAll}
+              action={editSeries}
+            />
           </MenuItem>
         )}
 

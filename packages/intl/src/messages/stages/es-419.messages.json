@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Los moderadores de escenario son oradores que pueden añadir y eliminar a otros oradores. También pueden iniciar el evento de escenario. Los moderadores de escenario no necesitan ser moderadores del servidor.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Notificar a @everyone",
+  "NOT_NOW": "En otro momento",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "Por ejemplo, moderadores, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Usa @ para agregar miembros individuales, o escribe un nombre de rol"
+}

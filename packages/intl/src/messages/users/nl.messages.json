@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} geblokkeerd",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} genegeerd",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Er is iets fout gegaan. Probeer het later nog eens.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} gedeblokkeerd",
+  "UNIGNORED_USER_SUCCESS_TOAST": "Negeren van {username} ongedaan gemaakt"
+}

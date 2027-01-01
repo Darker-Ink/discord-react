@@ -28,14 +28,19 @@ export const BanDetailsModal = ({ guildId, user, reason, canRevoke, ...props }: 
     <Modal
       {...props}
       title={getUserTag(user)}
-      notice={error ? { message: error, type: 'critical', role: 'alert' } : undefined}
-      actions={[...(canRevoke ? [revokeAction] : []), { text: 'Done', variant: 'primary', onClick: onClose }]}
+      actions={[...(canRevoke ? [revokeAction] : []), { text: 'Done', autoFocus: false, onClick: onClose }]}
     >
       <Text variant="body-md/medium">Ban Reason</Text>
 
       <Text className={styles.reason} variant="body-xs/medium" color="text-subtle">
         {reason || 'No reason provided'}
       </Text>
+
+      {error && (
+        <Text variant="body-sm/normal" color="text-feedback-critical" aria-live="assertive">
+          {error}
+        </Text>
+      )}
     </Modal>
   );
 };

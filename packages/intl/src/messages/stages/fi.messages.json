@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Esityksen valvojat ovat puhujia, jotka voivat lisätä ja poistaa muita puhujia. He voivat myös aloittaa esitystapahtuman. Esityksen valvojien ei tarvitse olla palvelimen valvojia.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Ilmoita kaikille (@everyone)",
+  "NOT_NOW": "Ei nyt",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "esim. valvojat, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Voit lisätä yksittäisiä jäseniä kirjoittamalla nimen alkuun @ tai roolin kirjoittamalla sen nimen"
+}

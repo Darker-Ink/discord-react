@@ -1,3 +1,5 @@
+import { intl, t } from '@discord-react/intl';
+import type { Ref } from 'react';
 import { ChannelType, GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import {
   LocationIcon,
@@ -20,6 +22,7 @@ interface LocationStepProps extends EventFormData {
   draft: EventDraft;
   onChange: (change: DraftChange) => void;
   hasStarted: boolean;
+  locationRef: Ref<HTMLInputElement>;
 }
 
 /** Whether it's in a stage channel, a voice channel or somewhere else, and where. */
@@ -30,6 +33,7 @@ export const LocationStep = ({
   draft,
   onChange,
   hasStarted,
+  locationRef,
 }: LocationStepProps) => {
   const stageChannels = channels.filter(({ type }) => type === ChannelType.GuildStageVoice);
   const voiceChannels = channels.filter(({ type }) => type === ChannelType.GuildVoice);
@@ -95,6 +99,7 @@ export const LocationStep = ({
           maxLength={100}
           value={draft.location}
           onChange={(location) => onChange({ location })}
+          inputRef={locationRef}
         />
       )}
 
@@ -102,6 +107,8 @@ export const LocationStep = ({
         <ChannelPicker
           label={isStage ? 'Stage channel' : 'Select a channel'}
           required
+          placeholder={intl.string(t.SELECT_PLACEHOLDER)}
+          iconSize="md"
           channels={channelsOfType}
           value={draft.channelId}
           onChange={(channelId) => onChange({ channelId })}

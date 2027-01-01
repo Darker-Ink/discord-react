@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Οι συντονιστές Σκηνής είναι Ομιλητές που μπορούν να προσθέσουν ή να αφαιρέσουν άλλους Ομιλητές. Μπορούν, επίσης, να ξεκινήσουν την εκδήλωση της Σκηνής. Οι συντονιστές Σκηνής δεν χρειάζεται να είναι συντονιστές του διακομιστή.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Ειδοποίησε @everyone",
+  "NOT_NOW": "Όχι τώρα",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "π.χ. συντονιστές, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Πρόσθεσε μεμονωμένα μέλη ξεκινώντας με ένα @ ή γράφοντας το όνομα του ρόλου"
+}

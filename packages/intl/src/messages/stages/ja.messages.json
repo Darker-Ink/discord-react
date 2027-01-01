@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "ステージ・モデレーターはスピーカーのうち、他のスピーカーを追加・削除できる権限を持つ人です。ステージイベントを開始することもできます。サーバーのモデレーターでなくてもステージ・モデレーターになれます。",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "@everyoneに通知",
+  "NOT_NOW": "後で",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "例：モデレーター、@wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "@を頭につけたメンバー名を入力して個々人を招待するか、ロール名を入力してください"
+}

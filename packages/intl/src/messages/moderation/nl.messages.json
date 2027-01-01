@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Er ging iets fout. Gelieve het later opnieuw te proberen of support te contacteren.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Massaverbanning mislukt",
+  "BAN_REASON_REQUIRED_ERROR": "Je moet een banreden opgeven",
+  "COUNT_REMAINING": "+{count} extra",
+  "FORM_HELP_LAST_SEEN_1": "Snoeien zal **{members, plural, =-1 {[calculating...] leden} one {# lid} other\n{# leden}}** verwijderen die al **{days, plural, one {# dag} other {# dagen}}**\nniet aanwezig zijn geweest op Discord en geen rol toegewezen hebben gekregen. Ze kunnen met een nieuwe uitnodiging opnieuw lid worden van de server.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Door te snoeien verwijder je **{members, plural, =-1 {[calculating...] leden} one {[calculating...] # lid} other\n{[calculating...] # leden}}** die al **{days, plural, one {# dag} other {# dagen}}**\nniet op Discord is/zijn gezien en geen rollen heeft/hebben. Je kunt oud-leden altijd uitnodigen om opnieuw lid te worden van de server.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Snoeien zal **{members, plural, =-1 {[calculating...] leden} one {# lid} other\n{# leden}}** verwijderen die al **{days, plural, one {# dag} other {# dagen}}**\nniet aanwezig zijn geweest op Discord en die alleen zijn toegewezen aan de rollen die jij hebt geselecteerd. Leden die geen rol toegewezen hebben gekregen, blijven. Ze kunnen met een nieuwe uitnodiging opnieuw lid worden van de server.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Door te snoeien verwijder je **{members, plural, =-1 {[calculating...] leden} one {[calculating...] # lid} other\n{[calculating...] # leden}}** die al **{days, plural, one {# dag} other {# dagen}}**\nniet op Discord is/zijn gezien en alleen rollen heeft/hebben die jij hebt gekozen. Leden zonder rollen worden niet verwijderd. Je kunt ze altijd uitnodigen om opnieuw lid te worden van de server.",
+  "FORM_LABEL_REASON_KICK": "Reden voor kick",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Iedereen die toegang heeft tot dit tekstkanaal kan de waarschuwing zien.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Kies een tekstkanaal",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Selecteer een kanaal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Voer een reden in. Dit is alleen zichtbaar in het audit-logboek en wordt niet getoond aan het lid.",
+  "PRUNE_WITH_ROLES": "Dit geldt ook voor leden met deze rollen",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Selecteer maximaal {numMembers} leden om toe te voegen aan de rol van **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Leden zoeken",
+  "ROLE_ADD_MEMBERS_TITLE": "Leden toevoegen"
+}

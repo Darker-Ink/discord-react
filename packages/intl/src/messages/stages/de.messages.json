@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Stage-Moderatoren sind Sprecher, die andere Sprecher hinzufügen und entfernen können. Außerdem können sie das Stage-Event starten. Stage-Moderatoren müssen keine Servermoderatoren sein.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "@everyone benachrichtigen",
+  "NOT_NOW": "Nicht jetzt",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "z. B. Moderatoren, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Füge einzelne Mitglieder hinzu, indem du mit @ beginnst oder einen Rollennamen eingibst"
+}

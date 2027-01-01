@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Card, CardTypes, Stack, Text, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { Card, CardTypes, Text, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
+import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { changeNickname } from '@/features/users/lib/actions';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import styles from './NicknameModal.module.css';
@@ -19,13 +19,20 @@ interface NicknameModalProps extends ModalRenderProps {
 
 export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: NicknameModalProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [nickname, setNickname] = useState(user.nick ?? '');
+  const current = user.nick ?? '';
+  const [nickname, setNickname] = useState(current);
 
-  const save = () => {
-    if (nickname !== (user.nick ?? '')) {
-      return changeNickname(guildId, user.id, nickname);
-    }
-  };
+  const form = useFormSubmit(
+    async () => {
+      if (nickname !== current) {
+        await changeNickname(guildId, user.id, nickname);
+      }
+    },
+    props.onClose,
+    ['nick', 'username'],
+  );
+
+  const error = form.fieldErrors.nick ?? form.fieldErrors.username;
 
   const reset = () => {
     setNickname('');
@@ -33,34 +40,39 @@ export const NicknameModal = ({ guildId, user, isMe, canChange, ...props }: Nick
   };
 
   return (
-    <FormModal {...props} title="Change Nickname" submitText="Save" canSubmit={canChange} onSubmit={save}>
-      <Stack gap={16}>
-        {canChange && !isMe && (
-          <Card type={CardTypes.WARNING} className={styles.warning}>
-            <Text variant="body-md/normal">
-              Nicknames are visible to everyone on this server. Do not change them unless you are enforcing a naming
-              system or clearing a bad nickname.
-            </Text>
-          </Card>
-        )}
+    <FormModalFrame {...props} disablesWhilePending form={form} title="Change Nickname" submitText="Save">
+      {canChange && !isMe && (
+        <Card type={CardTypes.WARNING} className={styles.warning}>
+          <Text variant="body-md/normal">
+            Nicknames are visible to everyone on this server. Do not change them unless you are enforcing a naming
+            system or clearing a bad nickname.
+          </Text>
+        </Card>
+      )}
 
-        <Stack gap={8}>
-          <TextInput
-            autoFocus
-            fullWidth
-            label={canChange ? 'Nickname' : 'Nickname (Disabled)'}
-            disabled={!canChange}
-            inputRef={inputRef}
-            maxLength={MAX_LENGTH}
-            spellCheck={false}
-            placeholder={getDisplayName({ ...user, nick: null })}
-            value={nickname}
-            onChange={setNickname}
-          />
+      <TextInput
+        autoFocus
+        label={canChange ? 'Nickname' : 'Nickname (Disabled)'}
+        disabled={!canChange}
+        inputRef={inputRef}
+        maxLength={MAX_LENGTH}
+        spellCheck={false}
+        placeholder={getDisplayName({ ...user, nick: null })}
+        value={nickname}
+        onChange={setNickname}
+      />
 
-          {canChange && user.nick && <TextButton text="Reset Nickname" textVariant="body-sm/normal" onClick={reset} />}
-        </Stack>
-      </Stack>
-    </FormModal>
+      {error && (
+        <Text variant="body-xs/normal" color="text-feedback-critical" aria-live="assertive" className={styles.below}>
+          {error}
+        </Text>
+      )}
+
+      {canChange && user.nick && (
+        <div className={styles.below}>
+          <TextButton text="Reset Nickname" textVariant="body-sm/normal" onClick={reset} />
+        </div>
+      )}
+    </FormModalFrame>
   );
 };

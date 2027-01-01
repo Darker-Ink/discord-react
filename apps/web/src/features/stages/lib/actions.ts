@@ -1,6 +1,6 @@
 import type { APIOverwrite } from 'discord-api-types/v10';
 import { createStageModeratorOverwrites, findOverwrite } from '@/features/channels/lib/permissions';
-import type { MemberOrRole } from '@/shared/components/MemberRolePicker';
+import type { MemberOrRole } from '@/shared/components/AudienceModal';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import { client } from '@/shared/lib/client';
 

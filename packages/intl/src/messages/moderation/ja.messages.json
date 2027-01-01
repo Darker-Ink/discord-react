@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "何か問題があるようです。再度お試しいただくか、サポートまでご連絡ください。",
+  "BAN_MULTIPLE_FAILED_TOAST": "一括BANに失敗しました",
+  "BAN_REASON_REQUIRED_ERROR": "BANの理由を提供する必要があります",
+  "COUNT_REMAINING": "他{count}",
+  "FORM_HELP_LAST_SEEN_1": "この操作によって**{members, plural, =-1 {[calculating...]人} other\n{#人}}**のメンバーがキックされます。**{days, plural, =1 {#日} other {# 日間}}**\nオンラインになっておらず、かつロールを割り当てられていないメンバーが対象です。改めて招待を受けることで再びサーバーに参加できます。",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "この操作によって**{members, number}[calculating...]人のメンバー**がキックされます。**{days, number}日間**\nDiscordに参加しておらず、ロールを割り当てられていないメンバーが対象です。改めて招待を受けることで再びサーバーに参加できます。",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "この操作によって**{members, plural, =-1 {[calculating...]人} other\n{#人}}** のメンバーがキックされます。**{days, plural, =1 {#日} other {# 日間}}**\nオンラインになっておらず、かつあなたの選択したロールのみ割り当てられているメンバーが対象です。また、ロールを割り当てられていないメンバーも引き続き対象となります。改めて招待を受けることで再びサーバーに参加できます。",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "この操作によって**{members, number}[calculating...]人のメンバー**がキックされます。**{days, number}日間**\nDiscordに参加しておらず、選択したロールのみに割り当てられているメンバーが対象です。ロールを割り当てられていないメンバーも含まれます。改めて招待を受けることで再びサーバーに参加できます。",
+  "FORM_LABEL_REASON_KICK": "キックの理由",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "このテキストチャンネルにアクセスできる人は誰でもアラートを閲覧できます。",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "テキストチャンネルを選択",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "チャンネルを選択してください。",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "理由を入力してください。これは監査ログでのみ閲覧でき、他のメンバーには見えません。",
+  "PRUNE_WITH_ROLES": "以下のロールを割り当てられているメンバーも含む",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "最大{numMembers}人のメンバーを選択してロール「**{roleName}**」に追加します",
+  "ROLE_ADD_MEMBERS_SEARCH": "メンバーを検索",
+  "ROLE_ADD_MEMBERS_TITLE": "メンバーを追加"
+}

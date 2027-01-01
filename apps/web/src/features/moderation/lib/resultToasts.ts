@@ -1,4 +1,5 @@
 import type { BulkResult } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { showToast } from 'discord-mana';
 import { pluralize } from '@/shared/lib/pluralize';
 
@@ -9,19 +10,24 @@ interface BulkTexts {
   failed: string;
 }
 
+export const showFailure = () => {
+  showToast({
+    text: intl.string(t.APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR),
+    variant: 'critical',
+  });
+};
+
 /** Waits for a change to many members and tells how many of them it worked for. */
-export const showBulkResult = async (memberCount: number, pending: Promise<BulkResult>, texts: BulkTexts) => {
+export const showBulkResult = async (pending: Promise<BulkResult>, texts: BulkTexts) => {
   const result = await pending.catch(() => null);
 
-  if (result === null) {
-    showToast({ text: texts.failed, variant: 'critical' });
-
+  // The stand-in for requests answers with nothing.
+  if (result === undefined) {
     return;
   }
 
-  // The stand-in for requests answers with nothing.
+  const succeeded = result ? result.applied_user_ids.length + result.unchanged_user_ids.length : 0;
   const failed = result?.failed.length ?? 0;
-  const succeeded = memberCount - failed;
 
   if (succeeded === 0) {
     showToast({ text: texts.failed, variant: 'critical' });

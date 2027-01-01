@@ -4,7 +4,7 @@ import { useLocation } from 'wouter';
 import { DirectMessageInput } from '@/features/composer';
 import { openConversation } from '@/features/dms';
 import { openFullProfile } from '@/features/user-profile/lib/openFullProfile';
-import { addFriend, openCustomStatus, userModals } from '@/features/users';
+import { addFriend, declineRequest, openCustomStatus, unblockUser, unignoreUser, userModals } from '@/features/users';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 
@@ -27,15 +27,19 @@ export const useProfileActions = (): UserProfileActions => {
   return useMemo(
     () => ({
       onAddFriend: addFriend,
+      onAcceptRequest: addFriend,
+      onIgnoreRequest: ({ id }) => void declineRequest(id),
       onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
       onIgnore: (user) => void userModals.ignore.open({ user }),
+      onUnignore: (user) => void unignoreUser(user),
       onBlock: (user) => void userModals.block.open({ user }),
+      onUnblock: (user) => void unblockUser(user),
       onUpdateNote: ({ id }, note) => client.users.setNote(id, note).catch(() => undefined),
       onEditNote: (user) => openFullProfile(user, null, { focusesNote: true }),
       onEditCustomStatus: openCustomStatus,
       onClearCustomStatus: () => void client.settings.setCustomStatus(null),
       onSendMessage: ({ id }) => void openConversation(id),
-      onCopyUserId: ({ id }) => void navigator.clipboard.writeText(id),
+      onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),
       onOpenAvatar: (_user, url) => openAvatar(url),
       onOpenMutualGuild: (guildId) => navigate(getChannelPath(guildId)),
       renderMessageInput: (props) => <DirectMessageInput {...props} />,

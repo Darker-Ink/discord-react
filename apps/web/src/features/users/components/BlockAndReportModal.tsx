@@ -1,6 +1,6 @@
 import { Modal, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
-import { blockUser } from '@/features/users/lib/actions';
+import { blockUser } from '@/features/users/lib/relationships';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 
 interface BlockAndReportModalProps extends ModalRenderProps {

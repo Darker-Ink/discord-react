@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Noe gikk galt. Prøv igjen senere, eller kontakt brukerstøtte.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Masseutestengelse mislyktes",
+  "BAN_REASON_REQUIRED_ERROR": "Det må oppgis en årsak for utestengelse",
+  "COUNT_REMAINING": "+{count} mer",
+  "FORM_HELP_LAST_SEEN_1": "Beskjæring vil sparke **{members, plural, =-1 {[calculating...] medlemmer} one {# medlem} other\n{# medlemmer}}** som ikke er sett på **{days, plural, one {# dag} other {# dager}}**\nog ikke er tilordnet noen roller. De kan bli med i serveren igjen etter å ha blitt invitert på nytt.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Beskjæring fjerner **{members, plural, =-1 {[beregner …] medlemmer} one {[beregner …] # medlem} other\n{[beregner …] # medlemmer}}** som ikke har vært på Discord på **{days, plural, one {# dag} other {# dager}}**\nog ikke er tilordnet noen roller. De kan bli med i serveren igjen etter å ha blitt invitert på nytt.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Beskjæring vil sparke **{members, plural, =-1 {[calculating...] medlemmer} one {# medlem} other\n{# medlemmer}}** som ikke er sett på **{days, plural, one {# dag} other {# dager}}**\nog kun er tilordnet rollene du valgte. Medlemmer som ikke er tilordnet noen roller, inkluderes også. De kan bli med på serveren igjen etter å ha blitt invitert på nytt.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Beskjæring fjerner **{members, plural, =-1 {[beregner …] medlemmer} one {[beregner …] # medlem} other\n{[beregner …] # medlemmer}}** som ikke har vært på Discord på **{days, plural, one {# dag} other {# dager}}**\n og er tilordnet bare rollene du har valgt. Medlemmer som ikke er tilordnet noen roller, tas fortsatt med. De kan bli med i serveren igjen etter å ha blitt invitert på nytt.",
+  "FORM_LABEL_REASON_KICK": "Årsak for å sparke ut",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Alle med tilgang til denne tekstkanalen kan se varselet.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Velg en tekstkanal",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Velg en kanal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Skriv en årsak. Dette er kun synlig i revisjonsloggen og vises ikke til medlemmet.",
+  "PRUNE_WITH_ROLES": "Ta også med medlemmer med disse rollene",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Velg opptil {numMembers} medlemmer som skal legges til rollen **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Søk etter medlemmer",
+  "ROLE_ADD_MEMBERS_TITLE": "Legg til medlemmer"
+}

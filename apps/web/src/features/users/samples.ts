@@ -1,5 +1,6 @@
-import { sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { sampleReportMenu, startSampleAt } from './lib/report/sampleReportMenu';
+import { acceptStranger } from './lib/relationships';
 import { userModals } from './modals';
 
 const { me, nelly, phibi, cap, graggle } = sampleUsers;
@@ -15,22 +16,37 @@ const openSampleReport = (nodeId: number) => {
   });
 };
 
+const openSampleProfile = (props: Partial<Parameters<typeof userModals.profile.open>[0]> = {}) => {
+  return userModals.profile.open({
+    user: nelly,
+    currentUser: me,
+    relationshipType: 1,
+    profile: {
+      user: nelly,
+      user_profile: { bio: 'Soup enjoyer.\nAsk me about the **recipe**.', pronouns: 'they/them' },
+    },
+    presence: { status: 'online' },
+    friendsSince: new Date('2024-01-05T12:00:00.000Z'),
+    mutualFriends: [
+      { ...phibi, presence: { status: 'idle' } },
+      { ...cap, presence: { status: 'dnd' } },
+    ],
+    mutualGuilds: [sampleGuild],
+    invitableGuilds: [{ ...sampleGuild, channelId: sampleChannels.general.id }],
+    ...props,
+  });
+};
+
 export const samples: ModalSamples = {
   title: 'People',
   modals: {
-    'Full profile': () => {
-      return userModals.profile.open({
-        user: nelly,
-        currentUser: me,
-        relationshipType: 1,
-        profile: {
-          user: nelly,
-          user_profile: { bio: 'Soup enjoyer.\nAsk me about the **recipe**.', pronouns: 'they/them' },
-        },
-        mutualFriends: [phibi, cap],
-        mutualGuilds: [sampleGuild],
-      });
-    },
+    'Full profile': () => openSampleProfile(),
+    'Profile of a stranger': () => openSampleProfile({ relationshipType: 0, friendsSince: null }),
+    'Profile with a request': () => openSampleProfile({ relationshipType: 3, friendsSince: null }),
+    'Profile you sent a request': () => openSampleProfile({ relationshipType: 4, friendsSince: null }),
+    'Profile you blocked': () => openSampleProfile({ relationshipType: 2, friendsSince: null }),
+    'Profile you ignore': () => openSampleProfile({ isIgnored: true }),
+    'Profile without a bio': () => openSampleProfile({ profile: { user: nelly }, mutualFriends: [], mutualGuilds: [] }),
 
     'Set status': () => userModals.customStatus.open({ user: me, onSave: log }),
 
@@ -62,11 +78,19 @@ export const samples: ModalSamples = {
 
     'Friend nickname': () => userModals.friendNickname.open({ user: nelly }),
 
+    'Change friend nickname': () => {
+      return userModals.friendNickname.open({ user: { ...nelly, nick: 'Soup person' } });
+    },
+
     'Remove friend': () => userModals.removeFriend.open({ user: nelly }),
     'Message a stranger': () => userModals.messageStranger.open({ onConfirm: log }),
-    'Accept a stranger': () => userModals.acceptStranger.open({ user: graggle }),
+
+    'Accept a stranger': () => {
+      return userModals.acceptStranger.open({ onConfirm: () => void acceptStranger(graggle) });
+    },
 
     Block: () => userModals.block.open({ user: nelly }),
+    'Block someone ignored': () => userModals.block.open({ user: nelly, isIgnored: true }),
     Ignore: () => userModals.ignore.open({ user: nelly }),
     'Block and report': () => userModals.blockAndReport.open({ user: nelly, onReport: log }),
 

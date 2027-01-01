@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Κάτι πήγε στραβά. Δοκίμασε ξανά αργότερα ή επικοινώνησε με την υποστήριξη.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Ο μαζικός αποκλεισμός απέτυχε",
+  "BAN_REASON_REQUIRED_ERROR": "Πρέπει να συμπληρωθεί ο λόγος αποκλεισμού",
+  "COUNT_REMAINING": "+{count} περισσότερα",
+  "FORM_HELP_LAST_SEEN_1": "Η εκκαθάριση θα εκδιώξει **{members, plural, =-1 {[calculating...] μέλη} one {# μέλος} other\n{# μέλη}}** που δεν έχουν εμφανιστεί στο Discord εδώ και **{days, plural, one {# ημέρα} other {# ημέρες}}**\nκαι στα οποία δεν έχει ανατεθεί κάποιος ρόλος. Μπορούν να επανασυνδεθούν στον διακομιστή με μια νέα πρόσκληση.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Η εκκαθάριση θα εκδιώξει **{members, plural, =-1 {[calculating...] μέλη} one {[calculating...] # μέλος} other\n{[calculating...] # μέλη}}** που δεν έχουν εμφανιστεί στο Discord για **{days, plural, one {# ημέρα} other {# ημέρες}}**\nκαι στα οποία δεν έχει ανατεθεί κάποιος ρόλος. Μπορούν να επανασυνδεθούν στον διακομιστή με μια νέα πρόσκληση.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Η εκκαθάριση θα εκδιώξει **{members, plural, =-1 {[γίνεται υπολογισμός...] μέλη} one {# μέλος} other\n{# μέλη}}** που δεν έχουν εμφανιστεί στο Discord εδώ και **{days, plural, one {# ημέρα} other {# ημέρες}}**\nκαι στα οποία έχουν ανατεθεί μόνο οι ρόλοι που επέλεξες. Περιλαμβάνονται και τα μέλη στα οποία δεν έχει ανατεθεί κάποιος ρόλος. Μπορούν να επανασυνδεθούν στον διακομιστή με μια νέα πρόσκληση.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Η εκκαθάριση θα εκδιώξει **{members, plural, =-1 {[calculating...] μέλη} one {[calculating...] # μέλος} other\n{[calculating...] # μέλη}}** που δεν έχουν εμφανιστεί στο Discord για **{days, plural, one {# ημέρα} other {# ημέρες}}**\nκαι στα οποία έχουν ανατεθεί μόνο οι ρόλοι που έχεις επιλέξει. Τα μέλη στα οποία δεν έχει ανατεθεί κανένας ρόλος εξακολουθούν να περιλαμβάνονται. Μπορούν να επανασυνδεθούν στον διακομιστή με μια νέα πρόσκληση.",
+  "FORM_LABEL_REASON_KICK": "Αιτία εκδίωξης",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Όσοι χρήστες διαθέτουν πρόσβαση σε αυτό το κανάλι κειμένου θα δουν την ειδοποίηση.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Επίλεξε ένα κανάλι κειμένου",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Διάλεξε ένα κανάλι.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Καταχώρισε έναν λόγο. Θα είναι ορατός μόνο στα Αρχεία καταγραφής ελέγχου και δεν θα εμφανίζεται στο μέλος.",
+  "PRUNE_WITH_ROLES": "Να συμπεριληφθούν μέλη με αυτούς τους ρόλους",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Επίλεξε έως {numMembers} μέλη για να προσθέσεις στον ρόλο **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Αναζήτηση μελών",
+  "ROLE_ADD_MEMBERS_TITLE": "Προσθήκη μελών"
+}

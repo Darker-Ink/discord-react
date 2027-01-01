@@ -1,11 +1,12 @@
 import { createRecurrenceRule, getRepeat } from '@discord-react/core';
 import type { Ref } from 'react';
-import { Stack, TextArea, TextInput } from 'discord-mana';
+import { Stack, Text, TextArea, TextInput } from 'discord-mana';
 import { changeStart, type DraftChange, type EventDraft } from '@/features/events/lib/eventDraft';
 import type { ScheduledEvent } from '@/features/events/lib/types';
 import { CoverImageField } from './CoverImageField';
 import { ScheduleFields } from './ScheduleFields';
 import { StepHeading } from './StepHeading';
+import styles from './InfoStep.module.css';
 
 interface InfoStepProps {
   event?: ScheduledEvent;
@@ -13,10 +14,11 @@ interface InfoStepProps {
   onChange: (change: DraftChange) => void;
   hasStarted: boolean;
   scheduleError?: string;
+  errors: { name?: string; description?: string };
   nameRef: Ref<HTMLInputElement>;
 }
 
-export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, nameRef }: InfoStepProps) => (
+export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, errors, nameRef }: InfoStepProps) => (
   <Stack gap={16}>
     <StepHeading title="What's your event about?" subtitle="Fill out the details of your event." />
 
@@ -29,9 +31,11 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, na
       value={draft.name}
       onChange={(name) => onChange({ name })}
       inputRef={nameRef}
+      error={errors.name}
     />
 
     <ScheduleFields
+      className={styles.schedule}
       schedule={draft}
       onStartChange={(start) => onChange(changeStart(draft, start))}
       onEndChange={(end) => onChange({ end })}
@@ -39,8 +43,13 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, na
       isSeries={!!draft.recurrenceRule}
       repeat={getRepeat(draft.recurrenceRule, draft.start)}
       onRepeatChange={(repeat) => onChange({ recurrenceRule: createRecurrenceRule(repeat, draft.start) })}
-      error={scheduleError}
     />
+
+    {scheduleError && (
+      <Text className={styles.scheduleError} variant="body-xs/normal" color="text-feedback-critical">
+        {scheduleError}
+      </Text>
+    )}
 
     <TextArea
       label="Description"
@@ -49,6 +58,7 @@ export const InfoStep = ({ event, draft, onChange, hasStarted, scheduleError, na
       autosize
       value={draft.description}
       onChange={(description) => onChange({ description })}
+      error={errors.description}
     />
 
     <CoverImageField eventId={event?.id} image={draft.image} onChange={(image) => onChange({ image })} />

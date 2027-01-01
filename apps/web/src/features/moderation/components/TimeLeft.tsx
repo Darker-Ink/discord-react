@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import styles from './TimeLeft.module.css';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-/** "1d 02h 03m 04s" */
-const formatTimeLeft = (milliseconds: number) => {
+/** "1d", "02h", "03m" and "04s" */
+const splitTimeLeft = (milliseconds: number) => {
   const days = Math.floor(milliseconds / DAY);
   const hours = Math.floor((milliseconds % DAY) / HOUR);
   const minutes = Math.floor((milliseconds % HOUR) / MINUTE);
@@ -14,7 +15,7 @@ const formatTimeLeft = (milliseconds: number) => {
 
   const pad = (value: number, unit: string) => `${String(value).padStart(2, '0')}${unit}`;
 
-  return [...(days > 0 ? [pad(days, 'd')] : []), pad(hours, 'h'), pad(minutes, 'm'), pad(seconds, 's')].join(' ');
+  return [...(days > 0 ? [pad(days, 'd')] : []), pad(hours, 'h'), pad(minutes, 'm'), pad(seconds, 's')];
 };
 
 interface TimeLeftProps {
@@ -41,5 +42,10 @@ export const TimeLeft = ({ until, onEnd }: TimeLeftProps) => {
     }
   }, [isOver, onEnd]);
 
-  return <strong>{formatTimeLeft(timeLeft)}</strong>;
+  return splitTimeLeft(timeLeft).map((part, index) => (
+    <Fragment key={part.at(-1)}>
+      {index > 0 && ' '}
+      <strong className={styles.part}>{part}</strong>
+    </Fragment>
+  ));
 };

@@ -1,5 +1,5 @@
 import { isEventActive } from '@discord-react/core';
-import { useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent, type RefObject } from 'react';
 import {
   Button,
   FlexDirection,
@@ -13,8 +13,10 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { useEventForm } from '@/features/events/hooks/useEventForm';
-import { getScheduleError, isLocationReady, toPreviewEvent } from '@/features/events/lib/eventDraft';
+import { EVENT_FORM_KEY, getScheduleError, isLocationReady, toPreviewEvent } from '@/features/events/lib/eventDraft';
 import type { EventFormData, ScheduledEvent } from '@/features/events/lib/types';
+import { useCloseGuard } from '@/features/modals';
+import { useCurrentUser } from '@/shared/hooks/useEntities';
 import type { Person } from '@/shared/lib/names';
 import { InfoStep } from './InfoStep';
 import { LocationStep } from './LocationStep';
@@ -32,19 +34,32 @@ interface EventFormModalProps extends EventFormData, ModalRenderProps {
 
 const STEPS = ['Location', 'Event Info', 'Review'];
 const [LOCATION, INFO, REVIEW] = STEPS.keys();
-const SHARE = 'share';
+const SHARE = STEPS.length;
 
 export const EventFormModal = ({ event, creator, transitionState, onClose, ...data }: EventFormModalProps) => {
-  const { draft, change, hasChanges, save, isSaving, error, inviteUrl } = useEventForm({ ...data, event, onClose });
+  const { draft, change, hasChanges, save, isSaving, errors, isCreated, inviteUrl } = useEventForm({
+    ...data,
+    event,
+    onClose,
+  });
+
   const hasStarted = !!event && isEventActive(event);
   const [step, setStep] = useState(hasStarted ? INFO : LOCATION);
+
+  const locationRef = useRef<HTMLInputElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  const reviewRef = useRef<HTMLHeadingElement>(null);
+  const currentUser = useCurrentUser();
+
+  // Only once they can share it there's nothing to lose anymore.
+  useCloseGuard(EVENT_FORM_KEY, () => isCreated && onClose());
 
   const scheduleError = getScheduleError(draft, !!event);
   const isInfoReady = !!draft.name.trim() && !scheduleError && (!event || hasChanges);
   const lastStep = [isLocationReady(draft), isInfoReady].findIndex((isReady) => !isReady);
   const lastOpenStep = lastStep === -1 ? REVIEW : lastStep;
   const isReview = step === REVIEW;
+  const isStepReady = isReview || step < lastOpenStep;
 
   const goNext = (submit: FormEvent) => {
     submit.preventDefault();
@@ -52,26 +67,29 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
 
     if (isReview) {
       save();
-    } else if (step < lastOpenStep) {
+    } else if (isStepReady) {
       setStep(step + 1);
     }
   };
 
+  const focusTargets: (RefObject<HTMLElement | null> | undefined)[] = [locationRef, nameRef, reviewRef];
+
   const slides = [
     <Slide key={LOCATION} id={String(LOCATION)}>
       <div className={styles.step}>
-        <LocationStep {...data} draft={draft} onChange={change} hasStarted={hasStarted} />
+        <LocationStep {...data} draft={draft} onChange={change} hasStarted={hasStarted} locationRef={locationRef} />
       </div>
     </Slide>,
 
     <Slide key={INFO} id={String(INFO)}>
-      <div className={styles.step}>
+      <div className={styles.info}>
         <InfoStep
           event={event}
           draft={draft}
           onChange={change}
           hasStarted={hasStarted}
           scheduleError={scheduleError}
+          errors={errors}
           nameRef={nameRef}
         />
       </div>
@@ -84,15 +102,16 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
             ...data,
             event: toPreviewEvent(draft, data.guild.id, event),
             channel: data.channels?.find(({ id }) => id === draft.channelId),
-            creator,
+            creator: creator ?? currentUser ?? undefined,
           }}
-          error={error}
+          error={errors.any}
+          titleRef={reviewRef}
         />
       </div>
     </Slide>,
 
-    <Slide key={SHARE} id={SHARE}>
-      <ShareStep inviteUrl={inviteUrl ?? ''} expires={!data.guild.vanity_url_code} onClose={onClose} />
+    <Slide key={SHARE} id={String(SHARE)}>
+      <ShareStep inviteUrl={inviteUrl} expires={!data.guild.vanity_url_code} onClose={onClose} />
     </Slide>,
   ];
 
@@ -104,20 +123,31 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
     >
       <form className={styles.form} onSubmit={goNext}>
         <ModalContent className={styles.content} scrollbarGutter={false}>
-          {!inviteUrl && <StepTabs steps={STEPS} current={step} last={lastOpenStep} onSelect={setStep} />}
+          {!isCreated && (
+            <StepTabs
+              steps={STEPS}
+              current={step}
+              canGoOn={isStepReady}
+              onSelect={(index) => setStep(Math.min(index, lastOpenStep))}
+            />
+          )}
 
           <Slides
             width={440}
-            activeSlide={inviteUrl ? SHARE : String(step)}
-            onSlideReady={(id) => id === String(INFO) && nameRef.current?.focus()}
+            activeSlide={String(isCreated ? SHARE : step)}
+            onSlideReady={(id) => focusTargets[Number(id)]?.current?.focus()}
           >
             {slides}
           </Slides>
         </ModalContent>
 
-        {!inviteUrl && (
+        {!isCreated && (
           <LegacyModalFooter className={styles.footer} direction={FlexDirection.HORIZONTAL}>
-            {step !== LOCATION && <TextButton variant="secondary" text="Back" onClick={() => setStep(step - 1)} />}
+            {step !== LOCATION && (
+              <div className={styles.back}>
+                <TextButton variant="secondary" text="Back" onClick={() => setStep(step - 1)} />
+              </div>
+            )}
 
             <div className={styles.buttons}>
               <Button variant="secondary" text="Cancel" onClick={onClose} />
@@ -125,7 +155,7 @@ export const EventFormModal = ({ event, creator, transitionState, onClose, ...da
               <Button
                 type="submit"
                 text={isReview ? (event ? 'Save Event' : 'Create Event') : 'Next'}
-                disabled={!isReview && step >= lastOpenStep}
+                disabled={!isStepReady}
                 loading={isSaving}
               />
             </div>

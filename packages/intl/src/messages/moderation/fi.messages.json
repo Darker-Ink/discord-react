@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Jokin meni pieleen. Yritä uudelleen tai ota yhteys tukipalveluun.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Joukkoporttikiellon antaminen epäonnistui",
+  "BAN_REASON_REQUIRED_ERROR": "Porttikiellon syy on ilmoitettava",
+  "COUNT_REMAINING": "+{count} muuta",
+  "FORM_HELP_LAST_SEEN_1": "Karsiminen erottaa **{members, plural, =-1 {[lasketaan...] jäsentä, jotka} one {# jäsenen, joka} other\n{# jäsentä, jotka}}** on nähty Discordissa viimeksi yli**{days, plural, one {# päivä} other {# päivää}}**\n sitten ja joille ei ole määritetty mitään rooleja. He voivat liittyä palvelimelle uudelleen uutta kutsua käyttämällä.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Karsiminen erottaa **{members, plural, =-1 {[lasketaan...] jäsentä, jotka} one {[lasketaan...] # jäsenen, joka} other\n{[lasketaan...] # jäsentä, jotka}}** on nähty Discordissa viimeksi yli **{days, plural, one {# päivä} other {# päivää}}** sitten\nja joille ei ole määritetty mitään rooleja. He voivat liittyä palvelimelle uudelleen uutta kutsua käyttämällä.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Karsiminen erottaa **{members, plural, =-1 {[lasketaan...] jäsentä, jotka} one {# jäsenen, joka} other\n{# jäsentä, jotka}}** on nähty Discordissa viimeksi yli**{days, plural, one {# päivä} other {# päivää}} sitten.**\nTämä koskee käyttäjiä, joilla on vain valitsemasi roolit tai joilla ei ole mitään rooleja. He voivat liittyä palvelimelle uudelleen uutta kutsua käyttämällä.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Karsiminen erottaa **{members, plural, =-1 {[lasketaan...] jäsentä, jotka} one {[lasketaan...] # jäsenen, joka} other\n{[lasketaan...] # jäsentä, jotka}}** on nähty Discordissa viimeksi yli **{days, plural, one {# päivä} other {# päivää}}** sitten.\nTämä koskee käyttäjiä, joilla on vain valitsemasi roolit tai joilla ei ole mitään rooleja. He voivat liittyä palvelimelle uudelleen uutta kutsua käyttämällä.",
+  "FORM_LABEL_REASON_KICK": "Erottamisen syy",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Ilmoituksen näkevät kaikki, joilla on pääsy tälle tekstikanavalle.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Valitse tekstikanava",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Valitse kanava.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Ilmoita syy. Se näkyy vain valvontalokissa eikä jäsen näe sitä.",
+  "PRUNE_WITH_ROLES": "Sisällytä myös seuraavien roolien jäsenet",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Valitse enintään {numMembers} jäsentä, joille lisätään rooli **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Etsi jäseniä",
+  "ROLE_ADD_MEMBERS_TITLE": "Lisää jäseniä"
+}

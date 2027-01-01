@@ -8,18 +8,18 @@ interface StepTabsProps {
 
   current: number;
 
-  /** The last step that can be opened. */
-  last: number;
+  /** Whether the current step is filled in. */
+  canGoOn: boolean;
 
   onSelect: (index: number) => void;
 }
 
 /** A bar for each step of a form, to jump between them. */
-export const StepTabs = ({ steps, current, last, onSelect }: StepTabsProps) => (
+export const StepTabs = ({ steps, current, canGoOn, onSelect }: StepTabsProps) => (
   <div className={styles.tabs} role="tablist">
     {steps.map((step, index) => {
       const isCurrent = index === current;
-      const isDisabled = index > last;
+      const isDisabled = index > current && !canGoOn;
 
       return (
         <Clickable

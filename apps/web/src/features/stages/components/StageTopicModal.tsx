@@ -1,17 +1,11 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
-import { Checkbox, Text, TextInput, type ModalRenderProps } from 'discord-mana';
+import { Checkbox, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import { STAGE_ARTWORK } from '@/shared/lib/artwork';
-import { ChannelPicker } from '@/shared/components/ChannelPicker';
-import type { ChannelSummary } from '@/shared/lib/channels';
 import { client } from '@/shared/lib/client';
-import styles from './StageTopicModal.module.css';
 
 interface StageTopicModalProps extends ModalRenderProps {
-  /** The stage channels to choose from. With one there's no choice. */
-  channels: ChannelSummary[];
-
-  /** The one that's selected at first. */
   channelId: string;
 
   /** The topic of a stage that's live. Without it, a new stage starts. */
@@ -29,8 +23,7 @@ const BIG_SERVER = 50_000;
 
 /** Starts a stage, or changes what it's about. */
 export const StageTopicModal = ({
-  channels,
-  channelId: initialChannelId,
+  channelId,
   topic: savedTopic,
   canNotify = false,
   memberCount = 0,
@@ -38,14 +31,13 @@ export const StageTopicModal = ({
 }: StageTopicModalProps) => {
   const isNew = savedTopic === undefined;
   const [topic, setTopic] = useState(savedTopic ?? '');
-  const [channelId, setChannelId] = useState(initialChannelId);
   const [isNotifying, setIsNotifying] = useState(memberCount <= BIG_SERVER);
 
   const form = useSubmit(
     () =>
       isNew
-        ? client.stages.start(channelId, { topic: topic.trim(), notifyEveryone: canNotify && isNotifying })
-        : client.stages.update(channelId, topic.trim()),
+        ? client.stages.start(channelId, { topic, notifyEveryone: canNotify && isNotifying })
+        : client.stages.update(channelId, topic),
     props.onClose,
   );
 
@@ -62,10 +54,19 @@ export const StageTopicModal = ({
     <FormModalFrame
       {...props}
       {...texts}
-      form={form}
-      canSubmit={topic.trim() !== ''}
+      // What went wrong goes under the topic.
+      form={{ ...form, error: undefined }}
+      canSubmit={topic !== ''}
       actionBarInput={
-        isNew && canNotify && <Checkbox label="Notify @everyone" checked={isNotifying} onChange={setIsNotifying} />
+        isNew &&
+        canNotify && (
+          <Checkbox
+            label={intl.string(t.GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2)}
+            labelType="secondary"
+            checked={isNotifying}
+            onChange={setIsNotifying}
+          />
+        )
       }
     >
       <TextInput
@@ -77,17 +78,8 @@ export const StageTopicModal = ({
         maxLength={MAX_TOPIC_LENGTH}
         value={topic}
         onChange={setTopic}
+        error={form.error}
       />
-
-      {isNew && channels.length > 1 && (
-        <ChannelPicker label="Stage channel" required channels={channels} value={channelId} onChange={setChannelId} />
-      )}
-
-      {isNew && channels.length === 1 && (
-        <Text className={styles.channel} variant="body-xs/normal">
-          Your Stage will be hosted in <strong>{channels[0].name}</strong>.
-        </Text>
-      )}
     </FormModalFrame>
   );
 };

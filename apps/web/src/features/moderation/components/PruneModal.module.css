@@ -1,0 +1,6 @@
+/* The room around it is for its focus ring. */
+.roles {
+  max-height: 30vh;
+  margin: calc(var(--space-4) * -1);
+  padding: var(--space-4);
+}

@@ -5,8 +5,8 @@
   padding-block: var(--space-16);
 }
 
-.effect + .effect {
-  border-top: 1px solid var(--border-muted);
+.effect:not(:last-child) {
+  border-bottom: 1px solid var(--border-muted);
 }
 
 .icon {

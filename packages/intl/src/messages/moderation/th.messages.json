@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "มีบางอย่างผิดพลาด โปรดลองใหม่อีกครั้งหรือติดต่อฝ่ายช่วยเหลือ",
+  "BAN_MULTIPLE_FAILED_TOAST": "การแบนแบบกลุ่มไม่สำเร็จ",
+  "BAN_REASON_REQUIRED_ERROR": "ต้องระบุเหตุผลที่แบน",
+  "COUNT_REMAINING": "+{count} เพิ่มเติม",
+  "FORM_HELP_LAST_SEEN_1": "การจัดการสมาชิกจะเตะสมาชิก **{members, plural, =-1 {[กำลังคำนวณ...] คน} other\n{# คน}}**ที่ไม่ได้ใช้งาน Discord มานาน **{days, number} วัน**\nและไม่ได้รับมอบหมายบทบาทใดๆ พวกเขาจะสามารถเข้าร่วมเซิร์ฟเวอร์อีกครั้งได้โดยใช้คำเชิญใหม่",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "การล้างสมาชิกจะเตะสมาชิก **{members, number} คน** ที่ไม่ได้ออนไลน์บน Discord มาแล้วเป็นเวลา **{days, number} วัน**\nและไม่ได้รับมอบหมายบทบาทใดๆ ออก สมาชิกเหล่านั้นสามารถกลับเข้าร่วมเซิร์ฟเวอร์ได้อีกครั้งโดยใช้คำเชิญใหม่",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "การจัดการสมาชิกจะเตะสมาชิก **{members, plural, =-1 {[กำลังคำนวณ...] คน} other\n{# คน}}**ที่ไม่ได้ใช้งาน Discord มานาน **{days, number} วัน**\nและได้รับมอบหมายเฉพาะบทบาทที่คุณเลือกเท่านั้น สมาชิกที่ไม่ได้รับมอบหมายบทบาทใดๆ จะรวมอยู่ด้วย พวกเขาสามารถเข้าร่วมเซิร์ฟเวอร์อีกครั้งได้โดยใช้คำเชิญใหม่",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "การล้างสมาชิกจะเตะ **[กำลังคำนวณ...] {members, number} คน** ที่ไม่ได้ใช้งานบน Discord ในช่วง **{days, number} วัน**\n และมีเฉพาะบทบาทที่คุณเลือก สมาชิกที่ไม่ได้รับมอบหมายบทบาทใดๆ จะยังคงถูกรวมอยู่ด้วย พวกเขาสามารถเข้าร่วมเซิร์ฟเวอร์ใหม่ได้ผ่านคำเชิญใหม่",
+  "FORM_LABEL_REASON_KICK": "เหตุผลที่เตะ",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "ทุกคนที่มีสิทธิ์เข้าใช้งานช่องข้อความนี้จะเห็นการแจ้งเตือน",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "เลือกช่องข้อความ",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "โปรดเลือกช่อง",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "ป้อนเหตุผล ซึ่งจะมองเห็นได้เฉพาะในบันทึกการตรวจสอบและจะไม่แสดงให้สมาชิกเห็น",
+  "PRUNE_WITH_ROLES": "ยังรวมถึงสมาชิกที่มีตำแหน่งเหล่านี้ด้วย",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "เลือกสมาชิกได้สูงสุด {numMembers} คนเพื่อเพิ่มไปยังบทบาท **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "ค้นหาสมาชิก",
+  "ROLE_ADD_MEMBERS_TITLE": "เพิ่มสมาชิก"
+}

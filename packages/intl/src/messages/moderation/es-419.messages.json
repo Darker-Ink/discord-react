@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Algo salió mal. Inténtalo de nuevo más tarde o ponte en contacto con el equipo de soporte.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Error en el baneo masivo",
+  "BAN_REASON_REQUIRED_ERROR": "Debes proporcionar la razón del baneo",
+  "COUNT_REMAINING": "+{count} más",
+  "FORM_HELP_LAST_SEEN_1": "La eliminación expulsará a **{members, plural, =-1 {[calculando...] miembros} one {# miembro} other\n{# miembros}}** que no han usado Discord en **{days, plural, one {# día} other {# días}}**\ny no tienen asignado ningún rol. Pueden volver a unirse al servidor con una nueva invitación.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "La eliminación expulsará a **{members, plural, =-1 {[calculando...] miembros} one {[calculando...] # miembro} other {[calculando...] # miembros}}** que no han usado Discord en **{days, plural, one {# día} other {# días}}**\ny no tienen ningún rol asignado. Pueden volver a unirse al servidor con una nueva invitación.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "La eliminación expulsará a **{members, plural, =-1 {[calculando...] miembros} one {# miembro} other\n{# miembros}}** que no han usado Discord en **{days, plural, one {# día} other {# días}}**\ny solo tienen asignados los roles que has seleccionado. Los miembros que no tienen asignado ningún rol también están incluidos. Pueden volver a unirse al servidor con una nueva invitación.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "La eliminación expulsará a **{members, plural, =-1 {[calculando...] miembros} one {[calculando...] # miembro} other {[calculando...] # miembros}}** que no han usado Discord en **{days, plural, one {# día} other {# días}}**\ny tienen asignados solo los roles que elegiste. También se incluye a quienes no tienen ningún rol asignado. Es posible volver a unirse con una nueva invitación.",
+  "FORM_LABEL_REASON_KICK": "Motivo de la expulsión",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Cualquiera con acceso a este canal de texto verá la alerta.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Selecciona un canal de texto",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Selecciona un canal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Ingresa un motivo. Solo será visible en el registro de auditoría. El miembro no podrá verlo.",
+  "PRUNE_WITH_ROLES": "Incluir también a miembros con estos roles",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Selecciona hasta {numMembers} miembros para otorgarles el rol **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Buscar miembros",
+  "ROLE_ADD_MEMBERS_TITLE": "Añadir miembros"
+}

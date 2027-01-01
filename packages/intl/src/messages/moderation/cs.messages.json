@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Něco se nepovedlo. Zkus to znovu později nebo kontaktuj podporu.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Hromadný ban se nezdařil",
+  "BAN_REASON_REQUIRED_ERROR": "Musíš zadat důvod zabanování",
+  "COUNT_REMAINING": "+{count} k tomu",
+  "FORM_HELP_LAST_SEEN_1": "Vyčištění vyhodí **{members, plural, =-1 {[přepočítávám…] členy} =0 {# členů} one {# člena} few{# členy} other\n{# členů}}**, kteří se na Discordu neukázali **{days, plural, one {# den} few {# dny} other {# dnů}}**\na nejsou přiřazeni k žádným rolím. Vyhození se budou moci vrátit přes novou pozvánku.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Vyčištění vyhodí **{members, plural, =-1 {[přepočítávám…] členy, kteří nebyli} one {[přepočítávám…] # člena, který nebyl} few {[přepočítávám…] # členy, kteří nebyli} other\n{[přepočítávám…] # členů, kteří nebyli}}** na Discordu po dobu **{days, plural, one {# dne} other {# dnů}}**\na nejsou přiřazeni k žádným rolím. Vyhození se budou moci vrátit přes novou pozvánku.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Vyčištění vyhodí **{members, plural, =-1 {[přepočítávám…] členy} one {# člena} few{# členy} other\n{# členů}}**, kteří se neukázali **{days, plural, one {# den} few {# dny} other {# dnů}}**\na jsou přiřazeni pouze k vybraným rolím. Zahrnuti jsou i členové nepřiřazení k žádným rolím. Vyhození se budou moci vrátit přes novou pozvánku.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Vyčištění vyhodí **{members, plural, =-1 {[přepočítávám…] členy, kteří nebyli} one {[přepočítávám…] # člena, který nebyl} few {přepočítávám…] # členy, kteří nebyli} other\n{[přepočítávám… # členů, kteří nebyli}}** na Discordu po dobu **{days, plural, one {# dne} other {# dnů}}**\na jsou přiřazeni pouze k tebou vybraným rolím. Členové, kteří nejsou přiřazeni k žádným rolím, jsou stále zahrnuti. Vyhození se budou moci vrátit přes novou pozvánku.",
+  "FORM_LABEL_REASON_KICK": "Důvod vyhození",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Tuto výstrahu uvidí všichni uživatelé s přístupem k tomuto kanálu.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Vyber textový kanál",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Vyber kanál.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Napiš důvod. Zobrazí se jen v protokolu auditu a daný člen ho neuvidí.",
+  "PRUNE_WITH_ROLES": "Včetně členů s těmito rolemi",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Vyber až {numMembers} uživatelů, kterým chceš přidat roli **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Hledat členy",
+  "ROLE_ADD_MEMBERS_TITLE": "Přidat členy"
+}

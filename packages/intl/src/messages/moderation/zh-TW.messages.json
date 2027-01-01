@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "出現錯誤。請稍後再試或者聯絡客服。",
+  "BAN_MULTIPLE_FAILED_TOAST": "批次封鎖失敗",
+  "BAN_REASON_REQUIRED_ERROR": "必須提供封鎖原因",
+  "COUNT_REMAINING": "還有其他 {count} 個",
+  "FORM_HELP_LAST_SEEN_1": "執行精簡將會踢出 **{members, plural, =-1 {[1 天} other {{days} 天}}**後沒有上線且沒有被分配到任何身分組的 **{days, plural, =1 {calculating...] 成員} =0 {# 位成員} =1 {# 位成員} other\n{{members} 位成員}}**\n。他們仍可以透過新的邀請重新加入伺服器。",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "精簡成員將會踢出 **{days, number}**沒有上線\n且未分配到任何身分組的 **{members, number}[計算中...]位成員。\n他們只要收到邀請，就可重新加入伺服器。",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "執行精簡將會踢出 **{members, plural, =-1 {[1 天} other {{days} 天}}**後沒有上線且不屬於您所選擇的身分組的 **{days, plural, =1 {calculating...] 成員} =0 {# 位成員} =1 {# 位成員} other\n{{members} 位成員}}**\n，沒有被分配到任何身分組的成員也包含在此。他們可以透過新的邀請重新加入伺服器。",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "精簡成員將會踢出 **{days, number}**沒有上線\n且未分配到任何身分組的 **{members, number}[計算中...]位成員。\n未分配到身分組的成員也包含在內。他們只要收到邀請，就可重新加入伺服器。",
+  "FORM_LABEL_REASON_KICK": "踢出原因",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "任何能存取這個文字頻道的人會看到警告。",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "選擇一個文字頻道",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "請選擇一個頻道。",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "輸入原因。這只會在審核日誌上顯示，其他成員不會看到。",
+  "PRUNE_WITH_ROLES": "同時也包含具有這些身分組的成員",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "最多可選擇 {numMembers} 位成員新增為此身分：**{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "搜尋成員",
+  "ROLE_ADD_MEMBERS_TITLE": "新增成員"
+}

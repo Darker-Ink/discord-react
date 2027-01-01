@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Algo ha fallado. Vuelve a intentarlo o ponte en contacto con soporte técnico.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Error en el baneo masivo",
+  "BAN_REASON_REQUIRED_ERROR": "Debes proporcionar un motivo para el baneo",
+  "COUNT_REMAINING": "+{count} más",
+  "FORM_HELP_LAST_SEEN_1": "Purgar expulsará a **{members, plural, =-1 {[calculating...] miembros} one {# miembro} other\n{# miembros}}** que no se haya(n) conectado a Discord en **{days, plural, one {# día} other {# días}}**\ny no disponga(n) de ningún rol. Los usuarios expulsados podrán volver a unirse al servidor usando una nueva invitación.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Purgar expulsará a **{members, plural, =-1 {[calculating...] miembros} one {[calculating...] # miembro} other\n{[calculating...] # miembros}}** que no se haya(n) conectado a Discord en **{days, plural, one {# día} other {# días}}**\ny no disponga(n) de ningún rol. Los usuarios expulsados podrán volver a unirse al servidor usando una nueva invitación.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Purgar expulsará a **{members, plural, =-1 {[calculating...] miembros} one {# miembro} other\n{# miembros}}** que no se haya(n) conectado a Discord en **{days, plural, one {# día} other {# días}}**\ny que disponga(n) solo de los roles que has seleccionado. También se incluyen los miembros que no dispongan de ningún rol. Los usuarios expulsados podrán volver a unirse al servidor usando una nueva invitación.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Purgar expulsará a **{members, plural, =-1 {[calculating...] miembros} one {[calculating...] # miembro} other\n{[calculating...] # miembros}}** que no se haya(n) conectado a Discord en **{days, plural, one {# día} other {# días}}**\ny que disponga(n) solo de los roles que has seleccionado. También se incluyen los miembros que no dispongan de ningún rol. Los usuarios expulsados podrán volver a unirse al servidor usando una nueva invitación.",
+  "FORM_LABEL_REASON_KICK": "Razón de expulsión",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Todos los usuarios con acceso a este canal de texto podrán ver la alerta.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Selecciona un canal de texto",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Selecciona un canal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Introduce una razón. Solo resultará visible en el registro de auditoría y ningún miembro podrá verla.",
+  "PRUNE_WITH_ROLES": "Se incluyen también los miembros con estos roles",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Selecciona hasta {numMembers} miembros para añadirlos al rol **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Buscar miembros",
+  "ROLE_ADD_MEMBERS_TITLE": "Añadir miembros"
+}

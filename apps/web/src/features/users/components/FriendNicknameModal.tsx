@@ -13,10 +13,10 @@ interface FriendNicknameModalProps extends ModalRenderProps {
 
 export const FriendNicknameModal = ({ user, ...props }: FriendNicknameModalProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [nickname, setNickname] = useState(user.nick ?? '');
+  const [nickname, setNickname] = useState(user.nick ?? null);
 
   const reset = () => {
-    setNickname('');
+    setNickname(null);
     inputRef.current?.focus();
   };
 
@@ -26,17 +26,17 @@ export const FriendNicknameModal = ({ user, ...props }: FriendNicknameModalProps
       title={user.nick ? 'Change Friend Nickname' : 'Add Friend Nickname'}
       subtitle="Find a friend faster with a personal nickname. It will only be visible to you in your direct messages."
       submitText="Save"
-      onSubmit={() => changeFriendNickname(user.id, nickname || null)}
+      disablesWhilePending
+      onSubmit={() => changeFriendNickname(user.id, nickname)}
     >
       <Stack gap={8}>
         <TextInput
           autoFocus
-          fullWidth
           label="Friend Nickname"
           inputRef={inputRef}
           maxLength={MAX_LENGTH}
           placeholder={getDisplayName({ ...user, nick: null })}
-          value={nickname}
+          value={nickname ?? ''}
           onChange={setNickname}
         />
 

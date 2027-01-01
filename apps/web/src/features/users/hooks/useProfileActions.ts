@@ -1,0 +1,57 @@
+import { useMemo } from 'react';
+import type { UserProfileActions } from 'discord-mana';
+import { openConversation } from '@/features/dms';
+import {
+  alwaysShowIgnoredProfiles,
+  declineRequest,
+  inviteToServer,
+  unblockUser,
+  unignoreUser,
+} from '@/features/users/lib/actions';
+import { acceptFriendRequest, sendFriendRequest } from '@/features/users/lib/relationships';
+import { userModals } from '@/features/users/modals';
+import { useClientStore } from '@/shared/hooks/useClientStore';
+import { client } from '@/shared/lib/client';
+
+export interface InvitableGuild {
+  id: string;
+  name: string;
+
+  /** Where the invite leads to. */
+  channelId: string;
+}
+
+const NO_GUILDS: InvitableGuild[] = [];
+
+/** What the buttons and menus of profiles do. */
+export const useProfileActions = (invitableGuilds = NO_GUILDS): UserProfileActions => {
+  const alwaysShowsIgnored = useClientStore('userSettings', ({ settings }) => {
+    return settings?.safetySettings?.ignoreProfileSpeedbumpDisabled ?? false;
+  });
+
+  return useMemo(
+    () => ({
+      onSendMessage: ({ id }) => void openConversation(id),
+      onAddFriend: sendFriendRequest,
+      onAcceptRequest: acceptFriendRequest,
+      onIgnoreRequest: ({ id }) => void declineRequest(id),
+      onRemoveFriend: (user) => void userModals.removeFriend.open({ user }),
+      onIgnore: (user) => void userModals.ignore.open({ user }),
+      onUnignore: (user) => void unignoreUser(user),
+      alwaysShowsIgnored,
+      onAlwaysShowIgnored: () => void alwaysShowIgnoredProfiles(),
+      onBlock: (user) => void userModals.block.open({ user }),
+      onUnblock: (user) => void unblockUser(user),
+      onUpdateNote: ({ id }, note) => client.users.setNote(id, note),
+      onCopyUserInfo: (text) => void navigator.clipboard.writeText(text),
+      invitableGuilds,
+
+      onInviteToServer: ({ id }, guildId) => {
+        const guild = invitableGuilds.find((invitable) => invitable.id === guildId);
+
+        return guild && inviteToServer(id, guild.channelId);
+      },
+    }),
+    [invitableGuilds, alwaysShowsIgnored],
+  );
+};

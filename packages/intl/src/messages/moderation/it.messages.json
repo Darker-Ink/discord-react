@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Qualcosa è andato storto. Riprova più tardi o contatta l'assistenza.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Ban multiplo non riuscito",
+  "BAN_REASON_REQUIRED_ERROR": "Deve essere fornito un motivo per il ban",
+  "COUNT_REMAINING": "+{count} in più",
+  "FORM_HELP_LAST_SEEN_1": "Il processo espellerà **{members, plural, =-1 {[calculating...] membri} one {# membro} other\n{# membri}}** con tempo di inattività su Discord pari a **{days, plural, one {# giorno} other {# giorni}}**\ne a cui non è stato assegnato un ruolo. Gli utenti espulsi potranno riunirsi al server solo tramite un nuovo invito.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Il processo espellerà **{members, plural, =-1 {[calcolo in corso...] membri} one {[calcolo in corso...] # membro} other\n{[calcolo in corso...] # membri}}** con tempo di inattività su Discord pari a **{days, plural, one {# giorno} other {# giorni}}**\ne a cui non è stato assegnato un ruolo. Gli utenti espulsi potranno riunirsi al server solo tramite un nuovo invito.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Il processo espellerà **{members, plural, =-1 {[calculating...] membri} one {# membro} other\n{# membri}}** con tempo di inattività su Discord pari a **{days, plural, one {# giorno} other {# giorni}}**\ne assegnati solamente ai ruoli che hai selezionato. I membri a cui non è stato assegnato un ruolo saranno comunque inclusi. Gli utenti espulsi potranno riunirsi al server solo tramite un nuovo invito.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Il processo espellerà **{members, plural, =-1 {[calcolo in corso...] membri} one {[calcolo in corso...] # membro} other\n{[calcolo in corso...] # membri}}** con tempo di inattività su Discord pari a **{days, plural, one {# giorno} other {# giorni}}**\ne assegnati solamente ai ruoli che hai selezionato. I membri a cui non è stato assegnato un ruolo saranno comunque inclusi. Gli utenti espulsi potranno riunirsi al server solo tramite un nuovo invito.",
+  "FORM_LABEL_REASON_KICK": "Motivo dell'espulsione",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "La notifica sarà visibile a chiunque abbia accesso a questo canale testuale.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Seleziona un canale testuale",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Seleziona un canale.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Inserisci un motivo. Sarà visibile solo nel registro attività e non sarà mostrato al membro.",
+  "PRUNE_WITH_ROLES": "Include anche i membri con i seguenti ruoli",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Seleziona fino a {numMembers} membri da aggiungere al ruolo di **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Cerca membri",
+  "ROLE_ADD_MEMBERS_TITLE": "Aggiungi membri"
+}

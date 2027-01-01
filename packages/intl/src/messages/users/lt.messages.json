@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "Užblokuota: {username}",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} ignoruojamas (-a)",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Kažkas nepavyko! Pabandyk dar kartą vėliau.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} užblokavimas panaikintas",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} nebeignoruojamas (-a)"
+}

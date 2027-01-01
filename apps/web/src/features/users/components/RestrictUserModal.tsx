@@ -4,7 +4,6 @@ import {
   Avatar,
   ButtonColors,
   Heading,
-  InlineNotice,
   LegacyButton,
   LegacyModalFooter,
   ModalContent,
@@ -13,7 +12,8 @@ import {
   getDefaultAvatarURL,
   type ModalRenderProps,
 } from 'discord-mana';
-import { useSubmit } from '@/features/modals';
+import { ignoreUser } from '@/features/users/lib/actions';
+import { blockUser } from '@/features/users/lib/relationships';
 import { RESTRICTIONS, type Restriction } from '@/features/users/lib/restrictions';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { getDisplayName, type Person } from '@/shared/lib/names';
@@ -39,8 +39,13 @@ const RestrictUserModal = ({
   onClose,
 }: RestrictUserModalProps & { initialRestriction: Restriction }) => {
   const [restriction, setRestriction] = useState(initialRestriction);
-  const { icon: Icon, name, summary, buttonColor, apply, alternative } = RESTRICTIONS[restriction];
-  const { submit, isPending, error } = useSubmit(() => apply(user), onClose);
+  const { icon: Icon, name, summary, buttonColor, alternative } = RESTRICTIONS[restriction];
+
+  /** Closes right away, and only says something when it didn't work. */
+  const confirm = () => {
+    void (restriction === 'block' ? blockUser(user) : ignoreUser(user));
+    void onClose();
+  };
 
   const title = `${name} ${getDisplayName(user)}?`;
 
@@ -90,12 +95,10 @@ const RestrictUserModal = ({
             </Text>
           </div>
         )}
-
-        {error && <InlineNotice type="critical" role="alert" message={error} />}
       </ModalContent>
 
       <LegacyModalFooter>
-        <LegacyButton autoFocus color={buttonColor} submitting={isPending} onClick={() => void submit()}>
+        <LegacyButton autoFocus color={buttonColor} onClick={confirm}>
           {name}
         </LegacyButton>
 

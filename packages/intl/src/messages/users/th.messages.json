@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} คนที่ถูกบล็อก",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} ลบคำขอแล้ว",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "เกิดข้อผิดพลาดขึ้น! โปรดลองอีกครั้งในภายหลัง",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "ยกเลิกการบล็อก {username} แล้ว",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} ถูกลบคำขอแล้ว"
+}

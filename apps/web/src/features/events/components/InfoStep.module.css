@@ -1,0 +1,7 @@
+.schedule {
+  margin-top: var(--space-24);
+}
+
+.scheduleError {
+  margin-bottom: var(--space-8);
+}

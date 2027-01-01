@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Có gì đó không ổn. Vui lòng thử lại sau hoặc liên hệ đội ngũ hỗ trợ.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Cấm hàng loạt không thành công",
+  "BAN_REASON_REQUIRED_ERROR": "Cần phải cung cấp lý do cấm",
+  "COUNT_REMAINING": "thêm +{count}",
+  "FORM_HELP_LAST_SEEN_1": "Việc thanh lọc sẽ loại **{members, plural, =-1 {[calculating…] thành viên} other\n{# thành viên}}** không hoạt động trên Discord trong vòng **{days, number} ngày**\nđồng thời không được giao vai trò nào. Họ có thể vào lại máy chủ nếu được mời lại.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Việc thanh lọc sẽ loại **{members, plural, =-1 {[đang tính toán...] thành viên} other {[đang tính toán...] {members, number} thành viên}}** không hoạt động trên Discord trong vòng **{days, number} ngày** đồng thời không được giao vai trò nào. Họ có thể vào lại máy chủ nếu được mời lại.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Việc thanh lọc sẽ loại **{members, plural, =-1 {[calculating…] thành viên} other\n{# thành viên}}** không hoạt động trên Discord trong vòng **{days, number} ngày**\nđồng thời có nắm giữ những vai trò mà bạn đã chọn. Các thành viên không được giao vai trò nào cũng được tính. Họ có thể vào lại máy chủ nếu được mời lại.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Việc thanh lọc sẽ loại **{members, plural, =-1 {[đang tính toán...] thành viên} other {[đang tính toán...] {members, number} thành viên}}** không hoạt động trên Discord trong vòng **{days, number} ngày** đồng thời có nắm giữ những vai trò mà bạn đã chọn. Các thành viên không được giao vai trò nào cũng được tính. Họ có thể vào lại máy chủ nếu được mời lại.",
+  "FORM_LABEL_REASON_KICK": "Lý Do Loại",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Bất kỳ ai có quyền truy cập vào kênh văn bản này sẽ thấy cảnh báo.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Chọn một kênh văn bản",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Vui lòng chọn một kênh.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Nhập một lý do. Nội dung này sẽ chỉ hiển thị trong Nhật Ký Chỉnh Sửa và không hiển thị cho thành viên.",
+  "PRUNE_WITH_ROLES": "Đồng thời bao gồm thành viên giữ các vai trò này",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Chọn tối đa {numMembers} thành viên để thêm vào vai trò **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Tìm kiếm thành viên",
+  "ROLE_ADD_MEMBERS_TITLE": "Thêm thành viên"
+}

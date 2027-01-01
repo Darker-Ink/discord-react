@@ -32,6 +32,7 @@ export const endStageForEveryone = defineConfirm(({ channelId }: { channelId: st
   onConfirm: () => client.stages.end(channelId),
 }));
 
+/** Discord shows its boost artwork here, which only makes sense next to an offer to boost. */
 export const stageFull = defineAlert(() => ({
   title: 'Sorry, this Stage is full.',
   subtitle: 'This Stage is at maximum capacity.',

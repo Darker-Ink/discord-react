@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Podiummoderators zijn sprekers die andere sprekers kunnen toevoegen of verwijderen. Ze kunnen ook het podiumevenement starten. Podiummoderators hoeven geen moderators van de server te zijn.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Stuur @everyone een melding",
+  "NOT_NOW": "Nu niet",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "bijv. moderators, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Voeg afzonderlijke leden toe door te beginnen met @ of een rolnaam te typen"
+}

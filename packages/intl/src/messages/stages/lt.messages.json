@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Scenos kanalo moderatoriai yra kalbėtojai, kurie gali pridėti ir pašalinti kitus kalbėtojus. Jie taip pat gali pradėti scenos kanalo renginį. Scenos kanalo moderatoriai neprivalo būti serverio moderatoriai.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Pranešti @everyone",
+  "NOT_NOW": "Ne dabar",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "pvz., moderatoriai, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Įtrauk atskirų narių, prieš jų vardą įvedęs @, arba įvesk vaidmens pavadinimą"
+}

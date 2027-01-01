@@ -1,31 +1,48 @@
 import { useEffect, useState } from 'react';
+import { startPruneEstimate } from '@/features/moderation/lib/actions';
 import { client } from '@/shared/lib/client';
 
-/** How many members a prune would kick. Undefined while it's being counted. */
+interface PruneEstimate {
+  key: string;
+  count: number;
+  isFinished: boolean;
+}
+
+const getKey = (guildId: string, days: number, roleIds: string[]) =>
+  `${guildId}:${days}:${roleIds.toSorted().join(',')}`;
+
+/** How many members a prune would kick. The gateway sends it in parts, and nothing until it has counted some. */
 export const usePruneEstimate = (guildId: string, days: number, roleIds: string[]) => {
-  const roles = roleIds.toSorted().join(',');
-  const key = `${days}:${roles}`;
-  const [estimate, setEstimate] = useState<{ key: string; count?: number }>();
+  const key = getKey(guildId, days, roleIds);
+  const [estimates, setEstimates] = useState<Record<string, PruneEstimate>>({});
+  const estimate = estimates[key] as PruneEstimate | undefined;
+  const isKnown = estimate !== undefined;
 
   useEffect(() => {
-    let isCurrent = true;
-
-    const load = async () => {
-      const count = await client.moderation
-        .countPrunable(guildId, { days, roleIds: roles ? roles.split(',') : [] })
-        .catch(() => null);
-
-      if (isCurrent) {
-        setEstimate({ key, count: count ?? undefined });
+    return client.subscribe('GUILD_PRUNE_UPDATE', ({ guild_id: updatedId, prune }) => {
+      if (!prune.is_preview) {
+        return;
       }
-    };
 
-    void load();
+      const updated = {
+        key: getKey(updatedId, prune.days, prune.include_roles),
+        count: Number(prune.prune_count),
+        isFinished: prune.is_finished,
+      };
 
-    return () => {
-      isCurrent = false;
-    };
-  }, [guildId, days, roles, key]);
+      setEstimates((current) => ({ ...current, [updated.key]: updated }));
+    });
+  }, []);
 
-  return estimate?.key === key ? estimate.count : undefined;
+  useEffect(() => {
+    if (!isKnown) {
+      // Without an answer it stays at "calculating".
+      startPruneEstimate(guildId, days, roleIds).catch(() => {});
+    }
+
+    // `key` stands for the other three.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, isKnown]);
+
+  return { count: estimate?.count, isCounting: !estimate?.isFinished };
 };

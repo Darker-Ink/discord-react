@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Щось пішло не так. Спробуй пізніше або звернись до нашої служби підтримки.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Не вдалося виконати масове блокування",
+  "BAN_REASON_REQUIRED_ERROR": "Необхідно вказати причину блокування",
+  "COUNT_REMAINING": "+ ще {count}",
+  "FORM_HELP_LAST_SEEN_1": "Очищення видалить **{members, plural, =-1 {[calculating...] учасників} one {# учасника} other\n{# учасників}}**, які не з'являлися на сервері **{days, plural, one {# день} few {#дні} other {# днів,}}**\n і яким не призначено жодної ролі. Вони зможуть знову зайти на сервер за допомогою нового запрошення.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Очищення видалить **{members, plural, =-1 {[calculating...] учасників} one {[calculating...] # учасника} few {[calculating...] # учасників} other {[calculating...] # учасників}}** які не з'являлися на сервері **{days, plural, one {# день} few {# дні} other {# днів}}** і яким не призначено жодної ролі. Вони зможуть знову зайти на сервер за допомогою нового запрошення.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Очищення видалить **{members, plural, =-1 {[calculating...] учасників} one {# учасника} other\n{# учасників}}**, які не з'являлися на сервері **{days, plural, one {# день} few {#дні} other {# днів,}}**\n і яким було призначено лише обрані вами ролі. Учасники без ролей все одно входять до цього списку. Вони зможуть знову зайти на сервер за допомогою нового запрошення.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Очищення видалить **{members, plural, =-1 {[calculating...] учасників} one {[calculating...] # учасника} few {[calculating...] # учасників} other {[calculating...] # учасників}}** які не з'являлися на сервері **{days, plural, one {# день} few {# дні} other {# днів}}** і яким призначено лише вибрані вами ролі. Учасники, яким не призначено жодної ролі, також включені. Вони можуть знову приєднатися до сервера за допомогою нового запрошення.",
+  "FORM_LABEL_REASON_KICK": "Причина вигнання",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Сповіщення побачать всі користувачі, що мають доступ до цього текстового каналу.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Оберіть текстовий канал",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Оберіть канал.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Зазначте причину. Учасник не побачить це повідомлення — воно буде доступне лише в журналі аудиту.",
+  "PRUNE_WITH_ROLES": "Також включити учасників з такими ролями",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Виберіть до {numMembers} учасн., щоб додати до ролі **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Пошук учасників",
+  "ROLE_ADD_MEMBERS_TITLE": "Додати учасників"
+}

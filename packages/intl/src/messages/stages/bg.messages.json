@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Модераторите на сцената са говорители, които могат да добавят и премахват други говорители. Те също така могат да стартират събитието на сцената. Модераторите на сцената няма нужда да са модератори на сървъра.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Извести @everyone",
+  "NOT_NOW": "Не сега",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "напр. модератор, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Добави отделни членове, като започнеш с @, или въведи име на роля."
+}

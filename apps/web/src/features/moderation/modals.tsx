@@ -4,7 +4,7 @@ import { defineConfirm, defineModal } from '@/features/modals';
 import { pluralize } from '@/shared/lib/pluralize';
 import { client } from '@/shared/lib/client';
 import { automodModals } from './lib/automodModals';
-import { showBulkResult } from './lib/bulkToast';
+import { showBulkResult } from './lib/resultToasts';
 
 interface DeleteRoleProps {
   guildId: string;
@@ -38,7 +38,7 @@ export const moderationModals = {
     confirmText: 'Remove Timeout',
 
     onConfirm: () => {
-      return showBulkResult(userIds.length, client.moderation.timeOutMany(guildId, userIds, null), {
+      return showBulkResult(client.moderation.timeOutMany(guildId, userIds, null), {
         success: 'Removed timeout for',
         failed: 'Couldn’t remove timeouts',
       });
@@ -47,6 +47,7 @@ export const moderationModals = {
 
   deleteRole: defineConfirm(({ guildId, role, isVerificationRole }: DeleteRoleProps) => ({
     size: 'sm',
+    variant: isVerificationRole ? 'primary' : 'critical',
     title: 'Delete Role',
     subtitle: (
       <>

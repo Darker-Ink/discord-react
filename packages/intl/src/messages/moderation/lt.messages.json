@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Kažkas ne taip. Pamėgink vėliau dar kartą arba susisiek su pagalbos komanda.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Masinis užblokavimas nepavyko",
+  "BAN_REASON_REQUIRED_ERROR": "Būtina nurodyti užblokavimo priežastį",
+  "COUNT_REMAINING": "+ dar {count}",
+  "FORM_HELP_LAST_SEEN_1": "Šalinimo funkcija išmes **{members, plural, =-1 {[calculating...] narių} one {# narį} few {narius} other\n{# narių}}**, kuris (-ie) paskutinį kartą buvo matyti daugiau kaip prieš **{days, plural, one {# dieną} few {dienas} other {# dienų}}**\nir neturi jokių vaidmenų. Jis (jie) gali pakartotinai prisijungti prie serverio, naudodamas (-i) naują kvietimą.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Šalinimo funkcija išmes **{members, plural, =-1 {[skaičiuojama...] narių, kurie} one {[skaičiuojama...] # narį, kuris} few {[skaičiuojama...] # narius, kurie} other\n{[skaičiuojama...] # narių, kurie}}** nesilankė Discord jau **{days, plural, one {# dieną} few {dienas} other {# dienų}}**\nir neturi jokių vaidmenų. Jis (jie) gali pakartotinai prisijungti prie serverio, naudodamas (-i) naują kvietimą.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Šalinimo funkcija išmes **{members, plural, =-1 {[calculating...] narių} one {# narį} few {narius} other\n{# narių}}**, kuris (-ie) paskutinį kartą buvo matyti daugiau kaip prieš **{days, plural, one {# dieną} few {dienas} other {# dienų}}**\nir turi tik tavo parinktus vaidmenis. Nariai, neturintys jokio vaidmens, vis tiek bus įtraukti. Jis (jie) gali pakartotinai prisijungti prie serverio, naudodamas (-i) naują kvietimą.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Šalinimo funkcija išmes **{members, plural, =-1 {[skaičiuojama...] narių, kurie} one {[skaičiuojama...] # narį, kuris} few {skaičiuojama...] # narius, kurie} other\n{[skaičiuojama... # narių, kurie}}** nesilankė Discord jau **{days, plural, one {# dieną} few {dienas} other {# dienų}}**\nir turi tik tavo pasirinktus vaidmenis. Nariai, kurie neturi jokių vaidmenų, taip pat įtraukiami. Jis (jie) gali pakartotinai prisijungti prie serverio, naudodamas (-i) naują kvietimą.",
+  "FORM_LABEL_REASON_KICK": "Išspyrimo priežastis",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Įspėjimą matys visi turintys prieigą prie šio tekstinių pokalbių kanalo.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Pasirink tekstinių pokalbių kanalą",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Pasirink kanalą.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Įvesk priežastį. Ji bus matomas tik veiksmų žurnale, o pats narys jos nematys.",
+  "PRUNE_WITH_ROLES": "Taip pat įtraukti narių su šiais vaidmenimis",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Pasirink narius (iki {numMembers}), kuriuos nori pridėti prie vaidmens **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Ieškoti narių",
+  "ROLE_ADD_MEMBERS_TITLE": "Pridėti narių"
+}

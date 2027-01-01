@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Ceva nu a mers bine. Încearcă din nou mai târziu sau contactează echipa de asistenţă.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Interzicerea în masă a accesului a eșuat",
+  "BAN_REASON_REQUIRED_ERROR": "Trebuie indicat motivul interzicerii accesului",
+  "COUNT_REMAINING": "+ încă {count}",
+  "FORM_HELP_LAST_SEEN_1": "Prin eliminare, vom exclude **{members, plural, =-1 {[calculating...] membri} one {# membru} other\n{# membri}}** fără activitate de cel puțin **{days, plural, one {# zi} other {# zile}}**\nși fără vreun rol. Membrii excluși pot reveni pe server printr-o invitație nouă.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Prin eliminare, vom exclude **{members, plural, =-1 {[se calculează...] membri} one {[se calculează...] # membru} other\n{[se calculează...] # membri}}** fără activitate pe Discord de cel puțin **{days, plural, one {# zi} other {# zile}}**\nși fără vreun rol. Membrii eliminați pot reveni pe server printr-o invitație nouă.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Prin eliminare, vom exclude **{members, plural, =-1 {[calculating...] membri} one {# membru} other\n{# membri}}** fără activitate de cel puțin **{days, plural, one {# zi} other {# zile}}**\nși cu rolurile selectate de tine. Sunt incluși și membrii care nu au niciun rol. Membrii excluși pot reveni pe server printr-o invitație nouă.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Prin eliminare, vom exclude **{members, plural, =-1 {[se calculează...] membri} one {[se calculează...] # membru} other\n{[se calculează...] # membri}}** fără activitate pe Discord de cel puțin **{days, plural, one {# zi} other {# zile}}**\n și care au doar rolurile pe care le-ai selectat. Membrii care nu au niciun rol sunt incluși și ei. Membrii eliminați pot reveni pe server printr-o invitație nouă.",
+  "FORM_LABEL_REASON_KICK": "Motivul pentru excludere",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Oricine are acces la acest canal de text va vedea alerta.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Selectează un canal de text",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Te rugăm să alegi un canal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Introdu un motiv. Acesta va fi vizibil numai în jurnalul serverului și nu va fi afișat membrului.",
+  "PRUNE_WITH_ROLES": "Include și membrii cu aceste roluri",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Selectează până la {numMembers} membri pe care să-i adaugi la rolul **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Caută membri",
+  "ROLE_ADD_MEMBERS_TITLE": "Adaugă membri"
+}

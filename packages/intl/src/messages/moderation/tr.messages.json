@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Bir şeyler ters gitti. Lütfen daha sonra tekrar dene veya destek ekibiyle görüş.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Toplu engelleme başarısız oldu",
+  "BAN_REASON_REQUIRED_ERROR": "Yasaklama sebebi verilmeli",
+  "COUNT_REMAINING": "+{count} daha",
+  "FORM_HELP_LAST_SEEN_1": "Temizleme sayesinde **{members, plural, =-1 {[1 gündür} other {{days} gündür}}**Discord'da görülmeyen ve herhangi bir role atanmamış **{days, plural, one {hesaplanıyor...] üye} =0 {# üye} one {# üye} other\n{{members} üye}}**\natılacak. Bu üyeler yeni bir davet ile sunucuya tekrar katılabilirler.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Temizleme sayesinde son {days, plural, one {# gün} other {# gün**}}**\n boyunca Discord'da görülmeyen ve hiçbir role atanmamış **{members, plural, =-1 {[hesaplanıyor...] üye} one {[hesaplanıyor...] # üye} other\n{[hesaplanıyor...] # üye}}** atılacak. Bu üyeler yeni bir davet ile sunucuya tekrar katılabilirler.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Temizleme sayesinde **{members, plural, =-1 {[1 gündür} other {{days} gündür}}** Discord'da görülmeyen ve seçtiğin rollere atanmış **{days, plural, one {hesaplanıyor...] üye} =0 {# üye} one {# üye} other\n{{members} üye}}**\natılacak. Buna herhangi bir role atanmış üyeler de dâhil edilecek. Bu üyeler yeni bir davet ile sunucuya tekrar katılabilirler.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Temizleme sayesinde {days, plural, one {# gün} other {# gün**}}**\n boyunca Discord'da görülmeyen ve yalnızca seçtiğin rollere atanmış **{members, plural, =-1 {[hesaplanıyor...] üye} one {[hesaplanıyor...] # üye} other\n{[hesaplanıyor...] # üye}}** atılacak. Buna herhangi bir role atanmamış üyeler de dâhil edilecek. Bu üyeler yeni bir davet ile sunucuya yeniden katılabilirler.",
+  "FORM_LABEL_REASON_KICK": "Atılma Sebebi",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Bu metin kanalına erişimi olan herkes uyarıyı görebilecek.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Bir metin kanalı seç",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Lütfen bir kanal seç.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Bir neden gir. Bu yalnızca Denetim Kaydı'nda görünecek ve bu üyeye gösterilmeyecek.",
+  "PRUNE_WITH_ROLES": "Şu rollerdeki üyeleri de dahil et",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "**{roleName}** rolüne eklemek için en fazla {numMembers} üye seç",
+  "ROLE_ADD_MEMBERS_SEARCH": "Üye ara",
+  "ROLE_ADD_MEMBERS_TITLE": "Üye ekle"
+}

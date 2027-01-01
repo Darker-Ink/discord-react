@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Podiemoderatorer er talere, der kan tilføje og fjerne andre talere. De kan også åbne podiekanalen. Podiemoderatorer behøver ikke at være mods på serveren.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Underret @everyone",
+  "NOT_NOW": "Ikke nu",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "f.eks. moderatorer, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Tilføj ekstra medlemmer ved at starte med @, eller indtaste et rollenavn"
+}

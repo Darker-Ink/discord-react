@@ -21,6 +21,7 @@ export const getEventMenuState = (
     editSeries: canManage && !!occurrenceId && !isInSeriesList,
 
     editOccurrence: canManage && !isCanceled && isInFuture,
+    editAll: canManage && new Date(event.scheduled_start_time) > new Date(),
 
     /** Events outside of Discord have a button for it. */
     end: canManage && isRunning && !isInSeriesList && event.entity_type !== GuildScheduledEventEntityType.External,

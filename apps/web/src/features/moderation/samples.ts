@@ -9,6 +9,17 @@ const logEdit = (value?: unknown) => console.info('Saved', value);
 
 const inTwoHours = () => new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
 
+const openSampleRoles = (memberCount: number) => {
+  return moderationModals.editRoles.open({
+    guildId,
+    roles: sampleRoles,
+
+    members: manyUsers
+      .map((user, index) => ({ user, roles: sampleRoles.slice(index + 1).map(({ id }) => id) }))
+      .slice(0, memberCount),
+  });
+};
+
 export const samples: ModalSamples = {
   title: 'Moderation',
   modals: {
@@ -41,13 +52,9 @@ export const samples: ModalSamples = {
 
     'Prune members': () => moderationModals.prune.open({ guild: sampleGuild, roles: sampleRoles }),
 
-    'Edit roles': () => {
-      return moderationModals.editRoles.open({
-        guildId,
-        roles: sampleRoles,
-        members: manyUsers.map((user, index) => ({ user, roles: sampleRoles.slice(index + 1).map(({ id }) => id) })),
-      });
-    },
+    'Edit roles': () => openSampleRoles(manyUsers.length),
+    'Edit roles of three members': () => openSampleRoles(3),
+    'Edit roles of one member': () => openSampleRoles(1),
 
     'Add members to role': () => {
       return moderationModals.addRoleMembers.open({ guildId, role: sampleRoles[1], members: manyUsers });

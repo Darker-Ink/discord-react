@@ -1,15 +1,13 @@
+import { intl, t } from '@discord-react/intl';
 import { useMemo, useState } from 'react';
-import { StageIcon, Stack, Text, type ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { StageIcon, Text, type ModalRenderProps } from 'discord-mana';
+import { STAGE_MODERATOR } from '@/features/channels/lib/permissions';
+import { ModalForm, useSubmit } from '@/features/modals';
 import { addStageModerators } from '@/features/stages/lib/actions';
-import {
-  MemberRolePicker,
-  getPickableMembersAndRoles,
-  type MemberOrRole,
-  type PickableRole,
-} from '@/shared/components/MemberRolePicker';
+import { AudienceModal, createAudience, type MemberOrRole, type PickableRole } from '@/shared/components/AudienceModal';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import type { Person } from '@/shared/lib/names';
+import styles from './StageModeratorsModal.module.css';
 
 interface StageModeratorsModalProps extends ModalRenderProps {
   guild: { id: string; owner_id: string };
@@ -31,32 +29,54 @@ export const StageModeratorsModal = ({
   ...props
 }: StageModeratorsModalProps) => {
   const [selected, setSelected] = useState<MemberOrRole[]>([]);
-  const items = useMemo(() => getPickableMembersAndRoles(guild, roles, members), [guild, roles, members]);
+
+  const audience = useMemo(
+    () => createAudience({ guild, roles, members, permissions: STAGE_MODERATOR }),
+    [guild, roles, members],
+  );
+
+  const { submit, isPending, error } = useSubmit(() => addStageModerators(channel, selected), props.onClose);
 
   return (
-    <FormModal
-      {...props}
-      title="Add members or roles"
-      subtitle={{ text: channel.name ?? '', leadingIcon: StageIcon }}
-      submitText="Add"
-      canSubmit={selected.length > 0}
-      onSubmit={() => addStageModerators(channel, selected)}
-    >
-      <Stack gap={12}>
-        <Text variant="body-sm/normal">
-          Stage moderators are Speakers who can add and remove other Speakers. They can also start the Stage event.
-          Stage moderators don't have to be mods of the server.
-        </Text>
+    <ModalForm onSubmit={submit}>
+      <AudienceModal
+        {...props}
+        title={intl.string(t.CHANNEL_PERMISSIONS_ADD_MEMBERS_TITLE)}
+        audience={audience}
+        selected={selected}
+        onChange={setSelected}
+        onSearchMembers={onSearchMembers}
+        placeholder={intl.string(t.PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER)}
+        description={
+          <>
+            <Text className={styles.channel} variant="body-lg/normal">
+              <StageIcon className={styles.icon} size="sm" color="currentColor" />
+              {channel.name}
+            </Text>
 
-        <MemberRolePicker
-          items={items}
-          selected={selected}
-          onChange={setSelected}
-          onSearch={onSearchMembers}
-          placeholder="e.g. Moderators, @wumpus"
-          notice={<Text variant="body-xs/normal">Add individual members by starting with @, or type a role name</Text>}
-        />
-      </Stack>
-    </FormModal>
+            <Text className={styles.description} variant="body-sm/normal">
+              {intl.string(t.CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION)}
+            </Text>
+          </>
+        }
+        hint={
+          <>
+            <Text className={styles.hint} variant="body-xs/normal">
+              {intl.string(t.PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE)}
+            </Text>
+
+            {error && (
+              <Text className={styles.hint} variant="body-xs/normal" color="text-feedback-critical" role="alert">
+                {error}
+              </Text>
+            )}
+          </>
+        }
+        actions={[
+          { text: 'Cancel', variant: 'secondary', type: 'button', onClick: props.onClose },
+          { text: 'Add', variant: 'primary', type: 'submit', autoFocus: false, loading: isPending },
+        ]}
+      />
+    </ModalForm>
   );
 };

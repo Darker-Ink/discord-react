@@ -1,0 +1,17 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Etwas ist schief gelaufen, bitte versuche es später noch einmal oder wende dich an unseren Support.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Massenbann fehlgeschlagen",
+  "BAN_REASON_REQUIRED_ERROR": "Ein Grund für den Ban muss angegeben werden",
+  "COUNT_REMAINING": "+{count} weitere",
+  "FORM_HELP_LAST_SEEN_1": "Diese Aktion wird **{members, plural, =-1 {[calculating...] Mitglieder} one {# Mitglied} other\n{# Mitglieder}}** entfernen. Betroffen sind Mitglieder, welche seit **{days, plural, one {gestern} other {# Tagen}}**\nnicht mehr auf Discord waren und denen keine Rolle zugewiesen ist. Sie können dem Server über eine Einladung erneut beitreten.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Diese Aktion wird **{members, plural, =-1 {[calculating...] Mitglieder} one {# Mitglied} other\n{# Mitglieder}}** entfernen. Betroffen sind Mitglieder, welche **{days, plural, one {seit gestern} other {seit # Tagen}}**\nnicht mehr auf Discord waren und die den Rollen, die du ausgewählt hast, zugewiesen sind. Sie können dem Server über eine Einladung erneut beitreten.",
+  "FORM_LABEL_REASON_KICK": "Begründung für Kick",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Alle, die Zugriff auf diesen Textkanal haben, können die Warnung sehen.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Textkanal auswählen",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Wähle bitte einen Kanal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Gib einen Grund ein. Dieser ist nur im Audit-Log sichtbar und wird nicht dem Mitglied angezeigt.",
+  "PRUNE_WITH_ROLES": "Auch Mitglieder mit diesen Rollen einbeziehen",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Wähle bis zu {numMembers} Mitglieder aus, um sie zur Rolle **{roleName}** hinzuzufügen",
+  "ROLE_ADD_MEMBERS_SEARCH": "Mitglieder suchen",
+  "ROLE_ADD_MEMBERS_TITLE": "Mitglieder hinzufügen"
+}

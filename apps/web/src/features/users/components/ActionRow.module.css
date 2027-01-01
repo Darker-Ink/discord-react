@@ -7,8 +7,8 @@
   padding-block: var(--space-16);
 }
 
-.row + .row {
-  border-top: 1px solid var(--border-muted);
+.row:not(:last-child) {
+  border-bottom: 1px solid var(--border-muted);
 }
 
 .text {

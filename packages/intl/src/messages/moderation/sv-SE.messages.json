@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Något gick snett, försök igen senare eller kontakta support.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Massbannlysning misslyckades",
+  "BAN_REASON_REQUIRED_ERROR": "Du måste ange en anledning till bannlysningen",
+  "COUNT_REMAINING": "+{count} mer",
+  "FORM_HELP_LAST_SEEN_1": "Rensningen sparkar **{members, plural, =-1 {[beräknar ...] medlemmar} one {# medlem} other\n{# medlemmar}}** som inte har synts till på Discord på **{days, plural, one {# dag} other {# dagar}}**\noch inte har tilldelats någon roll. De kan ansluta till servern igen med en ny inbjudan.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Rensningen sparkar **{members, plural, =-1 {[beräknar ...] medlemmar} one {[beräknar ...] # medlem} other\n{[beräknar ...] # medlemmar}}** som inte har synts på Discord på **{days, plural, one {# dag} other {# dagar}}**\noch som inte har tilldelats några roller. De kan gå med i servern igen med en ny inbjudan.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Rensningen sparkar **{members, plural, =-1 {[beräknar ...] medlemmar} one {# medlem} other\n{# medlemmar}}** som inte har synts till på Discord på **{days, plural, one {# dag} other {# dagar}}**\noch som tilldelats enbart de roller du har valt. Medlemmar som inte har tilldelats någon roll är fortfarande inkluderade. De kan ansluta till servern igen med en ny inbjudan.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Rensningen sparkar **{members, plural, =-1 {[beräknar ...] medlemmar} one {[beräknar ...] # medlem} other\n{[beräknar ...] # medlemmar}}** som inte har synts på Discord på **{days, plural, one {# dag} other {# dagar}}**\noch som bara har tilldelats de roller du har valt. Medlemmar som inte har tilldelats någon roll är fortfarande inkluderade. De kan gå med i servern igen med en ny inbjudan.",
+  "FORM_LABEL_REASON_KICK": "Orsak till sparkning",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Alla som har behörighet till den här textkanalen kommer att se varningen.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Välj en textkanal",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Välj en kanal.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Ange en anledning. Det här kommer endast att synas i granskningsloggen och inte visas för medlemmen.",
+  "PRUNE_WITH_ROLES": "Inkludera även medlemmar med dessa roller",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Välj upp till {numMembers} medlemmar att lägga till i rollen **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Sök medlemmar",
+  "ROLE_ADD_MEMBERS_TITLE": "Lägg till medlemmar"
+}

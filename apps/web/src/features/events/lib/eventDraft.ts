@@ -7,6 +7,8 @@ import {
 import { addHours } from './dates';
 import type { ScheduledEvent } from './types';
 
+export const EVENT_FORM_KEY = 'event-form';
+
 /** What's filled in while creating or editing an event. */
 export interface EventDraft {
   entityType: GuildScheduledEventEntityType | null;

@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "A pódiummoderátorok olyan beszélők, akik hozzáadhatnak vagy eltávolíthatnak más beszélőket, emellett el is indíthatják a pódiumeseményt. A pódiummoderátorok nem feltétlenül a szerver moderátorai közül kerülnek ki.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "@everyone értesítése",
+  "NOT_NOW": "Most nem",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "pl. moderátorok, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Adj hozzá tagokat a @ segítségével, vagy írd be egy rang nevét"
+}

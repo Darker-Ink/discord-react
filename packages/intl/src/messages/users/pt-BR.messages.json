@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} bloqueado(s)",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} ignorado(a)",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Algo deu errado aqui! Tente novamente mais tarde.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} desbloqueado(a)",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} designorado(a)"
+}

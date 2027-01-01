@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} blocați",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} este ignorat(ă)",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Ceva nu a mers bine! Încearcă din nou mai târziu.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} deblocat(ă)",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} nu mai este ignorat(ă)"
+}

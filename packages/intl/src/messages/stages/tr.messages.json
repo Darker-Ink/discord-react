@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Sahne moderatörleri diğer Konuşmacıları ekleyip çıkarabilen Konuşmacılardır. Ayrıca Sahne etkinliğini başlatabilirler. Sahne moderatörlerinin sunucu moderatörü olmaları gerekmez.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "@everyone'e bildir",
+  "NOT_NOW": "Şimdi Değil",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "ör. Moderatörler, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "@ ile başlayarak üye ekle veya bir rol adı gir."
+}

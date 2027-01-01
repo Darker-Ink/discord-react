@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Moderatorzy podium to mówcy, którzy mogą dodawać i usuwać innych mówców. Mogą też zainicjować wydarzenie podium. Moderatorzy podium nie muszą być moderatorami serwera.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Powiadom @everyone",
+  "NOT_NOW": "Nie teraz",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "np. moderatorzy, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Dodaj poszczególnych członków, rozpoczynając od symbolu @, albo wpisz nazwę roli"
+}

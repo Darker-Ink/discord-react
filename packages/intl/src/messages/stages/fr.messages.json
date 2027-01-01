@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Les modérateurs de conférence sont des intervenants qui peuvent ajouter ou retirer d'autres intervenants. Ils peuvent aussi commencer l'événement de conférence. Il n'est pas nécessaire que les modérateurs de conférence soient aussi modérateurs du serveur.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Notifier @everyone",
+  "NOT_NOW": "Pas pour le moment",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "par ex. modérateurs, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Ajoute des membres individuels en commençant avec @, ou saisis un nom de rôle"
+}

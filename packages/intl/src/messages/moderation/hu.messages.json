@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Valami elromlott. Próbáld meg később, vagy lépj kapcsolatba a támogatással.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Sikertelen tömeges kitiltás",
+  "BAN_REASON_REQUIRED_ERROR": "Meg kell adni a tiltás okát",
+  "COUNT_REMAINING": "+{count} további",
+  "FORM_HELP_LAST_SEEN_1": "A vágás kirúg **{members, plural, =-1 {[számolás…] tagot} other\n{# tagot}}**, akit nem láttunk **{days, number} napja**\na Discordon, és nincs hozzárendelve egy ranghoz sem. Ők újra csatlakozhatnak a szerverhez egy új meghívóval.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Az inaktívak törlése kirúg **{members, plural, =-1 {[várj, számolunk…] tagot} other {[várj, számolunk…] # tagot}}**, akit nem láttunk a Discordon **{days, number} napja** és semmilyen ranghoz nincs hozzárendelve. Ők új meghívóval csatlakozhatnak ismét a szerverhez.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "A vágás kirúg **{members, plural, =-1 {[számolás…] tagot} other\n{# tagot}}**, akit nem láttunk **{days, number} napja**\na Discordon, és az általad kijelölt ranghoz van hozzárendelve. Ebbe beleértendők azok a tagok is, akiknek nincs hozzárendelt rangjuk. A kirúgott tagok újra csatlakozhatnak a szerverhez egy új meghívóval.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Az inaktívak törlése kirúg **{members, plural, =-1 {[várj, számolunk…] tagot} other {[várj, számolunk…] # tagot}}**, akit nem láttunk a Discordon **{days, number} napja** és kizárólag az általad kiválasztott rangokhoz van hozzárendelve. A semmilyen ranggal nem rendelkezők továbbra is beletartoznak ebbe. Ők új meghívóval csatlakozhatnak ismét a szerverhez.",
+  "FORM_LABEL_REASON_KICK": "Kirúgás indoka",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Bárki, akinek hozzáférése van ehhez a szöveges csatornához, látni fogja az üzenetet.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Válassz szöveges csatornát",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Kérjük, válassz csatornát.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Nevezd meg az okot. Ez kizárólag az Ellenőrzési naplóban lesz látható, és a tagoknak nem jelenik meg.",
+  "PRUNE_WITH_ROLES": "A következő rangokhoz rendelt tagokat is beleértve",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Válassz legfeljebb {numMembers} tagot, akit hozzá szeretnél adni a következő ranghoz: **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Tagok keresése",
+  "ROLE_ADD_MEMBERS_TITLE": "Tagok hozzáadása"
+}

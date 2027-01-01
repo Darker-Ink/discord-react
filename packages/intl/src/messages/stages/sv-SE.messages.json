@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Podiemoderatorerna är talare som kan lägga till och ta bort andra talare. De kan även starta podieevent. Podiemoderatorerna behöver inte vara moderatorer på servern.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Meddela @everyone",
+  "NOT_NOW": "Inte nu",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "exempelvis moderatorer, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Lägg till individuella medlemmar genom att börja skriva med @, eller skriv ett rollnamn"
+}

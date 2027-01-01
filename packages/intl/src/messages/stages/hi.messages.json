@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "स्टेज मॉडरेटर वे स्पीकर होते हैं जो अन्य स्पीकर्स को ऐड और रिमूव कर सकते हैं. वे भी स्टेज इवेंट स्टार्ट कर सकते हैं. स्टेज मॉडरेटर्स को सर्वर का मॉड नहीं होना चाहिए.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "@everyone नोटिफ़ाई करें",
+  "NOT_NOW": "अभी नहीं",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "जैसे मॉडरेटर, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "में @ लिखकर, या रोल का नाम टाइप करके इंडिविजुअल"
+}

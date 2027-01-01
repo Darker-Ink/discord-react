@@ -1,9 +1,15 @@
+import type { APIInvite } from 'discord-api-types/v10';
 import { showToast } from 'discord-mana';
+import { sendInviteToUser } from '@/features/invites/lib/actions';
 import { client } from '@/shared/lib/client';
 import { getDisplayName, type Person } from '@/shared/lib/names';
+import { request } from '@/shared/lib/request';
+import { intl, t } from '@discord-react/intl';
+
+const showSuccess = (text: string) => showToast({ text, variant: 'success' });
 
 const showFailure = () => {
-  showToast({ text: 'Something went wrong! Please try again later.', variant: 'critical' });
+  showToast({ text: intl.string(t.SELF_REMEDIATION_ERROR_GENERIC_TOAST), variant: 'critical' });
 };
 
 export const changeNickname = (guildId: string, userId: string, nick: string) => {
@@ -14,27 +20,30 @@ export const changeFriendNickname = (userId: string, nickname: string | null) =>
   return client.relationships.setNickname(userId, nickname);
 };
 
-export const removeFriend = (userId: string) => client.relationships.remove(userId);
+/** Nobody waits for it, so what goes wrong is told in a toast. */
+export const removeFriend = (userId: string) => client.relationships.remove(userId).catch(showFailure);
 
-/** Accepts a request from someone who has nothing in common with you, which Discord wants confirmed. */
-export const acceptStranger = (userId: string) => {
-  return client.relationships.add(userId, { confirmStranger: true });
-};
+export const declineRequest = removeFriend;
 
+/** Throws when it doesn't work, so that the caller can explain why. */
 export const blockUser = async (user: Person) => {
   await client.relationships.block(user.id);
-  showToast({ text: `${getDisplayName(user)} blocked`, variant: 'success' });
-};
-
-export const ignoreUser = async (user: Person) => {
-  await client.relationships.ignore(user.id);
-  showToast({ text: `${getDisplayName(user)} ignored`, variant: 'success' });
+  showSuccess(intl.formatToPlainString(t.BLOCKED_USER_SUCCESS_TOAST, { username: getDisplayName(user) }));
 };
 
 export const unblockUser = async (user: Person) => {
   try {
     await client.relationships.remove(user.id);
-    showToast({ text: `${getDisplayName(user)} unblocked`, variant: 'success' });
+    showSuccess(intl.formatToPlainString(t.UNBLOCKED_USER_SUCCESS_TOAST, { username: getDisplayName(user) }));
+  } catch {
+    showFailure();
+  }
+};
+
+export const ignoreUser = async (user: Person) => {
+  try {
+    await client.relationships.ignore(user.id);
+    showSuccess(intl.formatToPlainString(t.IGNORED_USER_SUCCESS_TOAST, { username: getDisplayName(user) }));
   } catch {
     showFailure();
   }
@@ -43,8 +52,20 @@ export const unblockUser = async (user: Person) => {
 export const unignoreUser = async (user: Person) => {
   try {
     await client.relationships.unignore(user.id);
-    showToast({ text: `${getDisplayName(user)} unignored`, variant: 'success' });
+    showSuccess(intl.formatToPlainString(t.UNIGNORED_USER_SUCCESS_TOAST, { username: getDisplayName(user) }));
   } catch {
     showFailure();
   }
+};
+
+/** Doesn't ask first anymore. */
+export const alwaysShowIgnoredProfiles = () => client.settings.set('ignoreProfileSpeedbumpDisabled', true);
+
+/** Sends them an invite that works once. */
+export const inviteToServer = async (userId: string, channelId: string) => {
+  const invite = await request<APIInvite>('POST', `/channels/${channelId}/invites`, {
+    body: { max_uses: 1, unique: true },
+  });
+
+  await sendInviteToUser(userId, `https://discord.gg/${invite.code}`);
 };

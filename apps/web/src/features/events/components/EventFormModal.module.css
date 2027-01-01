@@ -12,9 +12,18 @@
   padding-top: var(--space-24);
 }
 
+.info {
+  padding-top: var(--space-16);
+}
+
 .footer {
   align-items: center;
   justify-content: space-between;
+}
+
+.back {
+  display: flex;
+  padding-inline: 11px;
 }
 
 .buttons {

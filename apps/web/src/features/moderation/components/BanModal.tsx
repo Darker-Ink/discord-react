@@ -1,7 +1,8 @@
+import { intl, t } from '@discord-react/intl';
 import { useRef, useState } from 'react';
 import clsx from 'clsx';
-import { RadioGroup, Select, Stack, type ModalRenderProps } from 'discord-mana';
-import { FormModal, UserError } from '@/features/modals';
+import { InlineNotice, RadioGroup, Select, Stack, showToast, type ModalRenderProps } from 'discord-mana';
+import { FormModalFrame, useSubmit } from '@/features/modals';
 import { DEFAULT_DELETE_MESSAGES, DELETE_MESSAGE_OPTIONS } from '@/features/moderation/lib/deleteMessageOptions';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { pluralize } from '@/shared/lib/pluralize';
@@ -21,6 +22,7 @@ interface BanModalProps extends ModalRenderProps {
 export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
   const [reason, setReason] = useState('');
   const [otherReason, setOtherReason] = useState('');
+  const [isReasonMissing, setIsReasonMissing] = useState(false);
   const [deleteMessageSeconds, setDeleteMessageSeconds] = useState(DEFAULT_DELETE_MESSAGES);
   const otherReasonRef = useRef<HTMLTextAreaElement>(null);
 
@@ -29,6 +31,7 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
 
   const changeReason = (next: string) => {
     setReason(next);
+    setIsReasonMissing(false);
 
     if (next === OTHER) {
       // It can't get the focus while it's hidden.
@@ -36,38 +39,51 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
     }
   };
 
-  const ban = () => {
-    if (isBulk && !reason) {
-      throw new UserError('Ban reason must be provided');
+  const ban = async () => {
+    const options = { deleteMessageSeconds, reason: (isOther && otherReason.trim()) || reason };
+
+    if (!isBulk) {
+      return client.moderation.ban(guildId, users[0].id, options);
     }
 
-    const fullReason = (isOther && otherReason.trim()) || reason || '';
-    const options = { deleteMessageSeconds, reason: fullReason };
+    const userIds = users.map((user) => user.id);
 
-    return isBulk
-      ? client.moderation.banMany(
-          guildId,
-          users.map((user) => user.id),
-          options,
-        )
-      : client.moderation.ban(guildId, users[0].id, options);
+    // It goes on in the background, so the modal closes without waiting.
+    void client.moderation.banMany(guildId, userIds, options).catch(() => {
+      showToast({ text: intl.string(t.BAN_MULTIPLE_FAILED_TOAST), variant: 'critical' });
+    });
+  };
+
+  const form = useSubmit(ban, props.onClose);
+
+  const submit = async () => {
+    if (isBulk && !reason) {
+      setIsReasonMissing(true);
+    } else {
+      await form.submit();
+    }
   };
 
   return (
-    <FormModal
+    <FormModalFrame
       {...props}
+      form={{ ...form, submit }}
       title={isBulk ? `Ban ${pluralize(users.length, 'member')}?` : `Ban @${getDisplayName(users[0])}?`}
+      focusesSubmit
       submitText="Ban"
       submitVariant="critical-primary"
-      onSubmit={ban}
     >
       <Stack gap={24}>
         <Stack gap={8}>
+          {isReasonMissing && (
+            <InlineNotice type="critical" role="alert" message={intl.string(t.BAN_REASON_REQUIRED_ERROR)} />
+          )}
+
           <RadioGroup
             required
             label="Reason for Ban"
             options={REASONS.map((name) => ({ name, value: name }))}
-            value={reason}
+            value={reason || undefined}
             onChange={changeReason}
           />
 
@@ -92,6 +108,6 @@ export const BanModal = ({ guildId, users, ...props }: BanModalProps) => {
           onSelectionChange={(seconds) => setDeleteMessageSeconds(seconds as number)}
         />
       </Stack>
-    </FormModal>
+    </FormModalFrame>
   );
 };

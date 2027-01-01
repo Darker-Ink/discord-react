@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Moderátoři pódia jsou řečníci, kteří mohou přidávat a odebírat další řečníky. Také mohou otevírat události v rámci pódia. Moderátoři pódia nemusí být moderátory serveru.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Upozornit @everyone",
+  "NOT_NOW": "Teď ne",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "např. Moderátoři, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Jednotlivé členy přidáš, když začneš znakem @ nebo napíšeš název role"
+}

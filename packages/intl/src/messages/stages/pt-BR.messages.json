@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Moderadores do palco são oradores que podem adicionar e remover outros oradores. Eles também podem começar o evento do palco. Moderadores do palco não precisam ser mods do servidor.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Notificar @everyone",
+  "NOT_NOW": "Agora não",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "por exemplo Moderadores, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Adicione membros começando com @, ou digitando o nome do cargo"
+}

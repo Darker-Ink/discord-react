@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Scenemoderatorer er talere som kan legge til eller fjerne andre talere. De kan også starte scene-arrangementet. Scenemoderatorer trenger ikke å være moderatorer for serveren.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Varsle @everyone",
+  "NOT_NOW": "Ikke nå",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "f.eks. moderatorer, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Legg til individuelle medlemmer ved å begynne med @, eller ved å skrive inn et rollenavn"
+}

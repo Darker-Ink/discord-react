@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "舞台版主同樣是發言者，但有權新增及移除其他發言者，而且可以開啟舞台活動。舞台版主不必身兼伺服器管理員。",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "通知 @everyone",
+  "NOT_NOW": "不是現在",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "例：版主，@wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "在前面打上 @，或是輸入身分組名稱來新增個別成員"
+}

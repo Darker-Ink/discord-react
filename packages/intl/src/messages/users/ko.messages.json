@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username}명 차단됨",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} 님 무시함",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "오류가 발생했습니다! 나중에 다시 시도해주세요.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} 님 차단을 해제했어요",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} 님 무시 해제함"
+}

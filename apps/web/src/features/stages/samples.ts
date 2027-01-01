@@ -2,16 +2,13 @@ import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSample
 import { stageModals } from './modals';
 
 const { stage } = sampleChannels;
-const otherStage = { ...stage, id: '407', name: 'Open Mic' };
 
 export const samples: ModalSamples = {
   title: 'Stages',
   modals: {
-    'Start stage': () => stageModals.topic.open({ channels: [stage], channelId: stage.id, canNotify: true }),
-    'Start stage, choose channel': () => stageModals.topic.open({ channels: [stage, otherStage], channelId: stage.id }),
+    'Start stage': () => stageModals.topic.open({ channelId: stage.id, canNotify: true }),
 
-    'Edit stage': () =>
-      stageModals.topic.open({ channels: [stage], channelId: stage.id, topic: 'Ask the team anything' }),
+    'Edit stage': () => stageModals.topic.open({ channelId: stage.id, topic: 'Ask the team anything' }),
 
     'End stage when leaving': () => stageModals.endStageOnLeave.open({ channelId: stage.id, onLeave: () => {} }),
     'End stage without speakers': () => stageModals.endStageWithoutSpeakers.open({ channelId: stage.id }),

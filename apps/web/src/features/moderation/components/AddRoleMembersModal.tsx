@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import type { APIRole } from 'discord-api-types/v10';
-import type { ModalRenderProps } from 'discord-mana';
-import { FormModal } from '@/features/modals';
+import { intl, t } from '@discord-react/intl';
+import { useMemo, useState } from 'react';
+import { OverwriteType, type APIRole } from 'discord-api-types/v10';
+import { Text, type ModalRenderProps } from 'discord-mana';
+import { ModalForm, useSubmit } from '@/features/modals';
 import { MAX_NEW_MEMBERS } from '@/features/moderation/lib/roles';
-import { UserPicker } from '@/shared/components/UserPicker';
+import { AudienceModal, type MemberOrRole } from '@/shared/components/AudienceModal';
 import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
+import styles from './AddRoleMembersModal.module.css';
 
 interface AddRoleMembersModalProps extends ModalRenderProps {
   guildId: string;
@@ -19,36 +21,55 @@ interface AddRoleMembersModalProps extends ModalRenderProps {
 }
 
 export const AddRoleMembersModal = ({ guildId, role, members, onSearch, ...props }: AddRoleMembersModalProps) => {
-  const [selected, setSelected] = useState<Person[]>([]);
+  const [selected, setSelected] = useState<MemberOrRole[]>([]);
+
+  const audience = useMemo(
+    () => ({ roles: [], members: members.map((user) => ({ id: user.id, type: OverwriteType.Member as const, user })) }),
+    [members],
+  );
 
   const add = () => {
-    const userIds = selected.map((user) => user.id);
+    const userIds = selected.map(({ id }) => id);
 
     return client.moderation.addToRole(guildId, role.id, userIds);
   };
 
+  const { submit, isPending, error } = useSubmit(add, props.onClose);
+
   return (
-    <FormModal
-      {...props}
-      title="Add members"
-      subtitle={
-        <>
-          Select up to {MAX_NEW_MEMBERS} members to add to role <strong>{role.name}</strong>
-        </>
-      }
-      submitText="Add"
-      canSubmit={selected.length > 0}
-      onSubmit={add}
-    >
-      <UserPicker
-        people={members}
-        label="Members"
-        placeholder="Search members"
-        limit={MAX_NEW_MEMBERS}
+    <ModalForm onSubmit={submit}>
+      <AudienceModal
+        {...props}
+        title={intl.string(t.ROLE_ADD_MEMBERS_TITLE)}
+        subtitle={intl.format(t.ROLE_ADD_MEMBERS_ROLE_DESCRIPTION, {
+          numMembers: MAX_NEW_MEMBERS,
+          roleName: role.name,
+        })}
+        audience={audience}
         selected={selected}
         onChange={setSelected}
-        onSearch={onSearch}
+        limit={MAX_NEW_MEMBERS}
+        onSearchMembers={onSearch}
+        placeholder={intl.string(t.ROLE_ADD_MEMBERS_SEARCH)}
+        hint={
+          error && (
+            <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical" role="alert">
+              {error}
+            </Text>
+          )
+        }
+        actions={[
+          { text: 'Cancel', variant: 'secondary', type: 'button', onClick: props.onClose },
+          {
+            text: 'Add',
+            variant: 'primary',
+            type: 'submit',
+            autoFocus: false,
+            loading: isPending,
+            disabled: selected.length === 0,
+          },
+        ]}
       />
-    </FormModal>
+    </ModalForm>
   );
 };

@@ -1,10 +1,11 @@
 .card {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  background-color: var(--background-surface-higher);
+  background-color: var(--background-mod-subtle);
 }
 
 .clickable {
+  background-color: var(--background-surface-higher);
   cursor: pointer;
   transition: background-color 0.1s;
 }
@@ -32,6 +33,8 @@
 
 .banner {
   height: 164px;
+  margin: -17px -17px var(--space-16);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 .status {
@@ -71,14 +74,18 @@
   margin-top: var(--space-8);
 }
 
+.divider {
+  height: 1px;
+  margin: var(--space-16) calc(var(--space-16) * -1) var(--space-12);
+  border: none;
+  background-color: var(--border-subtle);
+}
+
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
-  margin: var(--space-16) calc(var(--space-16) * -1) 0;
-  padding: var(--space-12) var(--space-16) 0;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .actions {

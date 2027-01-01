@@ -1,4 +1,5 @@
 import type { EventSchedule, Repeat } from '@discord-react/core';
+import clsx from 'clsx';
 import { Select, type ListboxOption } from 'discord-mana';
 import { addHours } from '@/features/events/lib/dates';
 import { getRepeatOptions } from '@/features/events/lib/recurrence';
@@ -21,7 +22,7 @@ interface ScheduleFieldsProps {
   /** Events of a series can be planned further ahead. */
   isSeries: boolean;
 
-  error?: string;
+  className?: string;
 }
 
 const getLastDay = (isSeries: boolean) => {
@@ -41,12 +42,12 @@ export const ScheduleFields = ({
   repeat,
   onRepeatChange,
   isSeries,
-  error,
+  className,
 }: ScheduleFieldsProps) => {
   const lastDay = getLastDay(isSeries);
 
   return (
-    <div className={styles.fields}>
+    <div className={clsx(styles.fields, className)}>
       <DateTimeFields
         dateLabel="Start Date"
         timeLabel="Start Time"
@@ -55,7 +56,6 @@ export const ScheduleFields = ({
         minDate={hasStarted ? undefined : new Date()}
         maxDate={lastDay}
         disabled={hasStarted}
-        error={end ? undefined : error}
       />
 
       {end && (
@@ -66,7 +66,6 @@ export const ScheduleFields = ({
           onChange={onEndChange}
           minDate={start}
           maxDate={addHours(lastDay, 24)}
-          error={error}
         />
       )}
 

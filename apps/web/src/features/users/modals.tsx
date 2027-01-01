@@ -1,6 +1,6 @@
-import { defineConfirm, defineModal } from '@/features/modals';
+import { defineAlert, defineConfirm, defineModal, type AlertContent } from '@/features/modals';
 import type { Person } from '@/shared/lib/names';
-import { acceptStranger, removeFriend } from './lib/actions';
+import { removeFriend } from './lib/actions';
 
 export const userModals = {
   profile: defineModal(() => import('./components/ProfileModal').then((module) => module.ProfileModal), {
@@ -25,10 +25,11 @@ export const userModals = {
       </>
     ),
     confirmText: 'Remove Friend',
-    onConfirm: () => removeFriend(user.id),
+    onConfirm: () => void removeFriend(user.id),
   })),
 
   messageStranger: defineConfirm(({ onConfirm }: { onConfirm: () => unknown }) => ({
+    role: 'dialog',
     title: 'Are you sure you know this person?',
     subtitle:
       "They're not on your friends list. Click 'Confirm' below if you're sure you want to speak to them in a DM.",
@@ -37,14 +38,17 @@ export const userModals = {
     onConfirm,
   })),
 
-  acceptStranger: defineConfirm(({ user }: { user: Person }) => ({
+  acceptStranger: defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
+    role: 'dialog',
     title: 'Accept friend request?',
     subtitle:
       "This may be someone you don't know. You don't share any mutual friends or small mutual servers with them.",
     confirmText: 'Accept',
     variant: 'primary',
-    onConfirm: () => acceptStranger(user.id),
+    onConfirm,
   })),
+
+  relationshipFailed: defineAlert((content: AlertContent) => content),
 
   block: defineModal(() => import('./components/RestrictUserModal').then((module) => module.BlockModal)),
   ignore: defineModal(() => import('./components/RestrictUserModal').then((module) => module.IgnoreModal)),

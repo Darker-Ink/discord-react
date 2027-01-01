@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "Une erreur s'est produite. Merci d'essayer ultérieurement ou de contacter l'équipe de support.",
+  "BAN_MULTIPLE_FAILED_TOAST": "Échec du bannissement de masse",
+  "BAN_REASON_REQUIRED_ERROR": "Un motif de bannissement doit être fourni",
+  "COUNT_REMAINING": "+ {count} en plus",
+  "FORM_HELP_LAST_SEEN_1": "Congédier expulsera **{members, plural, =-1 {[calculating...] membres} =0 {# membre ne s'étant pas connecté} one {# membre ne s'étant pas connecté} other\n{# membres ne s'étant pas connectés}}** depuis **{days, plural, one {# jour} other {# jours}}**\net n'ayant aucun rôle assigné. Une nouvelle invitation suffira pour réintégrer le serveur.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "Congédier expulsera **{members, plural, =-1 {[calcul en cours...] les membres ne s'étant pas connectés} one {[calcul en cours...] # membre ne s'étant pas connecté} other\n{[calculating...] # membres ne s'étant pas connectés}}** sur Discord depuis **{days, plural, one {# jour} other {# jours}}**\net n'ayant aucun rôle assigné. Une nouvelle invitation suffira pour réintégrer le serveur.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "Congédier expulsera **{members, plural, =-1 {[calculating...] membres} =0 {# membre ne s'étant pas connecté} one {# membre ne s'étant pas connecté} other\n{# membres ne s'étant pas connectés}}** depuis **{days, plural, one {# jour} other {# jours}}**\net étant assigné aux rôles que tu as sélectionnés. Les membres n'ayant aucun rôle assigné sont toujours inclus. Une nouvelle invitation suffira pour réintégrer le serveur.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "Congédier expulsera **{members, plural, =-1 {[calcul en cours...] les membres ne s'étant pas connectés} one {[calcul en cours...] # membre ne s'étant pas connecté} other\n{[calculating...] # membres ne s'étant pas connectés}}** sur Discord depuis **{days, plural, one {# jour} other {# jours}}**\net étant assigné aux rôles que tu as sélectionnés. Les membres n'ayant aucun rôle assigné sont toujours inclus. Une nouvelle invitation suffira pour réintégrer le serveur.",
+  "FORM_LABEL_REASON_KICK": "Raison de l'expulsion",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "Tous les utilisateurs ayant accès à ce salon textuel verront cette alerte.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "Sélectionner un salon textuel",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "Sélectionne un salon, s'il te plaît.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "Saisis une raison. Elle ne sera visible que dans les logs du serveur et ce membre ne pourra pas la voir.",
+  "PRUNE_WITH_ROLES": "Inclure également les membres avec ces rôles",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Sélectionne jusqu'à {numMembers} membres à ajouter au rôle **{roleName}**",
+  "ROLE_ADD_MEMBERS_SEARCH": "Rechercher des membres",
+  "ROLE_ADD_MEMBERS_TITLE": "Ajouter des membres"
+}

@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import { Heading, Text } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
@@ -7,9 +8,10 @@ import styles from './ReviewStep.module.css';
 interface ReviewStepProps {
   details: EventDetails;
   error?: string;
+  titleRef: Ref<HTMLHeadingElement>;
 }
 
-export const ReviewStep = ({ details, error }: ReviewStepProps) => {
+export const ReviewStep = ({ details, error, titleRef }: ReviewStepProps) => {
   const { channel } = details;
 
   const channelName = channel && (
@@ -24,7 +26,7 @@ export const ReviewStep = ({ details, error }: ReviewStepProps) => {
       <EventCard details={details} occurrenceId={null} imageStyle="banner" />
 
       <div className={styles.text}>
-        <Heading variant="heading-xl/semibold" color="text-strong">
+        <Heading ref={titleRef} variant="heading-xl/semibold" color="text-strong" tabIndex={-1}>
           Here's a preview of your event.
         </Heading>
 
@@ -37,7 +39,7 @@ export const ReviewStep = ({ details, error }: ReviewStepProps) => {
         </Text>
 
         {error && (
-          <Text variant="body-sm/normal" color="text-feedback-critical" role="alert">
+          <Text className={styles.error} variant="body-xs/normal" color="text-feedback-critical" role="alert">
             {error}
           </Text>
         )}

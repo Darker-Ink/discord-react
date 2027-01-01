@@ -1,3 +1,8 @@
 .warning {
+  margin-bottom: 20px;
   padding: 10px;
+}
+
+.below {
+  margin-top: var(--space-8);
 }

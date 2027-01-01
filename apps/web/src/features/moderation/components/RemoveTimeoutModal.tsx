@@ -1,5 +1,6 @@
 import { Anchor, Text, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
+import { showFailure } from '@/features/moderation/lib/resultToasts';
 import { TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import type { Person } from '@/shared/lib/names';
@@ -29,8 +30,10 @@ export const RemoveTimeoutModal = ({ guildId, user, until, ...props }: RemoveTim
           {user.username} has <TimeLeft until={until} onEnd={props.onClose} /> remaining in timeout.
         </>
       }
+      focusesSubmit
       submitText="Remove Timeout"
       submitVariant="critical-primary"
+      onError={showFailure}
       onSubmit={remove}
     >
       <Text variant="body-md/normal" color="interactive-text-default">

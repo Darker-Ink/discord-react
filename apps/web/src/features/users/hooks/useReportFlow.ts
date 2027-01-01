@@ -1,10 +1,19 @@
 import { useState } from 'react';
+import { APIError } from '@discord-react/core';
 import { submitReport } from '@/features/users/lib/report/reportActions';
 import { getInitialAnswers, type ReportAnswers, type ReportStep } from '@/features/users/lib/report/reportAnswers';
 import { findElement, type ReportMenu } from '@/features/users/lib/report/reportMenu';
 import type { ReportSubject } from '@/features/users/lib/report/reportSubject';
 
-const SUBMIT_ERROR = 'There was an error trying to submit this report. Please try again!';
+const INVALID_FORM_BODY = 50035;
+
+const describeError = (error: unknown) => {
+  if (error instanceof APIError && error.code === INVALID_FORM_BODY) {
+    return "We couldn't locate the content you are trying to report. Please review the details of your submission and re-submit.";
+  }
+
+  return 'There was an error trying to submit this report. Please try again!';
+};
 
 /** Walks through the steps of a report and keeps the answers, also when going back. */
 export const useReportFlow = (menu: ReportMenu, subject: ReportSubject) => {
@@ -57,8 +66,8 @@ export const useReportFlow = (menu: ReportMenu, subject: ReportSubject) => {
     try {
       await submitReport(menu, subject, [...history, getStep()]);
       goTo(menu.success_node_id);
-    } catch {
-      setError(SUBMIT_ERROR);
+    } catch (caught) {
+      setError(describeError(caught));
     } finally {
       setIsSubmitting(false);
     }

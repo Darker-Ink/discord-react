@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "스테이지 채널 운영자란 다른 연설자를 추가하거나 제거할 수 있는 연설자입니다. 스테이지 이벤트를 시작할 수도 있어요. 서버 운영자만 스테이지 채널 운영자가 될 수 있는 건 아니에요.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "@everyone에게 알림 보내기",
+  "NOT_NOW": "나중에",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "예. 운영자, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "개별 멤버를 @ 뒤에 추가하거나 역할 이름을 입력하세요"
+}

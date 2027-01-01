@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "讲堂管理员是可以添加和移除其他发言者的发言者。他们还能开启讲堂活动。讲堂管理员不必是服务器的版主。",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "通知 @everyone",
+  "NOT_NOW": "以后再说",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "例：管理员，@wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "通过以 @ 作为开头键入内容或者输入身份组名称来添加个体成员"
+}

@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "ブロック中：{username}",
+  "IGNORED_USER_SUCCESS_TOAST": "{username}が無視設定されました",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "何か問題があるようです！しばらくしてからもう一度お試しください。",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username}のブロックを解除しました",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username}の無視設定を解除しました"
+}

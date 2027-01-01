@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} blokeret",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} ignoreret",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "Noget gik galt. Prøv igen senere.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "Fjernede blokering af {username}",
+  "UNIGNORED_USER_SUCCESS_TOAST": "Fjernede ignorering af {username}"
+}

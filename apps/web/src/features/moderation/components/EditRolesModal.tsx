@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { HiddenVisually, Modal, SearchBar, Stack, Tabs, Text, showToast, type ModalRenderProps } from 'discord-mana';
-import { showBulkResult } from '@/features/moderation/lib/bulkToast';
+import { showBulkResult } from '@/features/moderation/lib/resultToasts';
 import { MAX_ROLES, type RoleAction, type RoleSummary } from '@/features/moderation/lib/roles';
+import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { pluralize } from '@/shared/lib/pluralize';
 import type { Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
@@ -35,6 +36,7 @@ interface EditRolesModalProps extends ModalRenderProps {
 export const EditRolesModal = ({ guildId, members, roles, transitionState, onClose }: EditRolesModalProps) => {
   const [action, setAction] = useState<RoleAction>('add');
   const [query, setQuery] = useState('');
+  const [hasSwitched, setHasSwitched] = useState(false);
   const [selected, setSelected] = useState(NOTHING_SELECTED);
 
   const text = TEXTS[action];
@@ -44,7 +46,7 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
   const countHolders = (role: RoleSummary) => members.filter((member) => member.roles.includes(role.id)).length;
 
   const available = action === 'add' ? roles : roles.filter((role) => countHolders(role) > 0);
-  const matches = available.filter((role) => role.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const matches = available.filter((role) => isFuzzyMatch(query, role.name));
 
   const toggle = (roleId: string) => {
     const next = new Set(selectedIds);
@@ -56,12 +58,17 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
     setSelected({ ...selected, [action]: next });
   };
 
+  const switchTo = (next: RoleAction) => {
+    setAction(next);
+    setHasSwitched(true);
+  };
+
   const save = () => {
     const userIds = members.map((member) => member.user.id);
 
     showToast({ text: 'Updating roles…' });
 
-    void showBulkResult(members.length, client.moderation.editRoles(guildId, userIds, [...selectedIds], action), {
+    void showBulkResult(client.moderation.editRoles(guildId, userIds, [...selectedIds], action), {
       success: 'Roles updated for',
       failed: 'Role update failed',
     });
@@ -73,6 +80,7 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
     <Stack padding={{ top: 'md' }}>
       {available.length > 0 ? (
         <SearchBar
+          autoFocus={!hasSwitched}
           query={query}
           placeholder="Search Roles"
           aria-label="Search Roles"
@@ -93,12 +101,10 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
     return (
       <>
         <Text tag="span" variant="body-md/normal" color="text-subtle" aria-hidden>
-          {count}/{members.length}
+          {`(${count}/${members.length})`}
         </Text>
 
-        <HiddenVisually>
-          , {count} of {members.length} have it
-        </HiddenVisually>
+        <HiddenVisually>{`, ${count} of ${members.length} have it`}</HiddenVisually>
       </>
     );
   };
@@ -115,12 +121,12 @@ export const EditRolesModal = ({ guildId, members, roles, transitionState, onClo
       }
       input={
         <Stack gap={16}>
-          <SelectedMembers users={members.map((member) => member.user)} />
+          <SelectedMembers guildId={guildId} users={members.map((member) => member.user)} />
 
           <Tabs
             aria-label="Role action"
             selectedId={action}
-            onChange={setAction}
+            onChange={switchTo}
             items={[
               { id: 'add', label: 'Add', panel: renderSearch },
               { id: 'remove', label: 'Remove', panel: renderSearch },

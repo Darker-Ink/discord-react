@@ -34,7 +34,7 @@ const Creator = ({ creator }: { creator: NonNullable<EventDetails['creator']> })
 );
 
 const InterestedCount = ({ count }: { count: number }) => (
-  <Tooltip text={describeInterested(count)}>
+  <Tooltip text={describeInterested(count)} ariaHidden>
     <div className={styles.interested} role="group" aria-label={describeInterested(count)}>
       <GroupIcon size="xxs" color="currentColor" />
       <Text variant="body-sm/normal">{count}</Text>
@@ -60,9 +60,11 @@ export const EventCard = ({ details, occurrenceId, imageStyle = 'thumbnail', act
           {event.name}
         </Heading>
 
-        {event.description && (
+        {event.description != null && (
           <EventDescription className={styles.description} text={event.description} guildId={guild.id} truncate />
         )}
+
+        <hr className={styles.divider} />
 
         <div className={styles.footer}>
           <EventLocation {...details} />

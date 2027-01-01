@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Модератори трибуни — спікери, які можуть додавати та видаляти інших спікерів. Вони також можуть почати подію трибуни. Модераторам трибуни не обов'язково бути модераторами сервера.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Сповістити @everyone",
+  "NOT_NOW": "Не зараз",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "Наприклад, модератори, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Додай окремих учасників, розпочавши з @, або введи назву ролі"
+}

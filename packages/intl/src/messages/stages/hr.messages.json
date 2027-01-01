@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Moderatori pozornice su govornici koji mogu dodavati i uklanjati druge govornike. Oni također mogu započeti događaj Pozornica. Moderatori pozornice ne moraju biti modovi servera.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Obavijesti @everyone",
+  "NOT_NOW": "Ne sada",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "npr. moderator, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Pojedinačno dodaj članove tako da prvo upišeš @, ili unesi ime uloge"
+}

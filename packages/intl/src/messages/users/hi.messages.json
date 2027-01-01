@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} ब्लॉक किए गए",
+  "IGNORED_USER_SUCCESS_TOAST": "{username} को इग्नोर किया गया",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "कुछ गड़बड़ी हुई है. कृपया कुछ देर बाद फिर से कोशिश करें.",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "{username} को अनब्लॉक किया गया",
+  "UNIGNORED_USER_SUCCESS_TOAST": "{username} को अनइग्नोर किया गया"
+}

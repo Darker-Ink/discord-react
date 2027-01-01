@@ -1,0 +1,19 @@
+{
+  "APPLICATION_STORE_LISTING_PURCHASE_GENERIC_ERROR": "무언가가 잘못됐어요. 나중에 다시 시도하거나 지원팀에 문의해 주세요.",
+  "BAN_MULTIPLE_FAILED_TOAST": "일괄 차단 실패",
+  "BAN_REASON_REQUIRED_ERROR": "차단 사유를 입력해야 해요",
+  "COUNT_REMAINING": "+{count} 더 보기",
+  "FORM_HELP_LAST_SEEN_1": "**{members, plural, =-1 {[1일} other {{days}일}}** 이상 접속하지 않은 멤버 중역할이 없는 **{days, plural, =1 {calculating...]} =0 {#명} =1 {#명} other\n{{members}명}}**을 추방해요. 추방당한 멤버도 초대를 받으면 다시 서버에 참가할 수 있어요.",
+  "FORM_HELP_LAST_SEEN_1_PROGRESS": "정리 기능을 사용하면 최근 **{days, number} 일** 동안 Discord에서 활동하지 않은 멤버 중 아무 역할도 배정되지 않은 멤버를 **{members, plural, =-1 {[(계산 중)]명} other {[(계산 중)] #명}}** 추방해요. 추방당한 멤버도 초대를 받으면 다시 서버에 참가할 수 있어요.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1": "**{members, plural, =-1 {[1일} other {{days}일}}** 이상 접속하지 않은 멤버 중내가 배정해준 역할만 있는 **{days, plural, =1 {calculating...] } =0 {#명} =1 {#명} other\n{{members}명}}**\n을 추방해요. 역할이 없는 멤버도 포함돼요. 추방당한 멤버도 초대를 받으면 다시 서버에 참가할 수 있어요.",
+  "FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS": "정리 기능을 사용하면 최근 **{days, number} 일** 동안 Discord에서 활동하지 않은 멤버 중 내가 배정해 준 역할만 있는 멤버를 **{members, plural, =-1 {[(계산 중)]명} other {[(계산 중)] #명}}** 추방해요. 역할이 없는 멤버도 포함돼요. 추방당한 멤버도 초대를 받으면 다시 서버에 참가할 수 있어요.",
+  "FORM_LABEL_REASON_KICK": "추방된 사유",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_HELPER": "채팅 채널에 접속할 수 있는 누구나 경고를 볼 수 있어요.",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_CHANNEL_PLACEHOLDER": "채팅 채널 선택하기",
+  "GUILD_AUTOMOD_ACTIONS_FLAG_TO_CHANNEL_MODAL_ERROR_NO_CHANNEL": "채널을 선택하세요.",
+  "GUILD_COMMUNICATION_DISABLED_REASON_PLACEHOLDER": "이유를 입력하세요. 이 내용은 감사 로그에서만 보이며, 다른 멤버에게는 보이지 않아요.",
+  "PRUNE_WITH_ROLES": "이 역할을 가진 멤버도 포함",
+  "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "**{roleName}** 역할에 추가할 멤버를 최대 {numMembers}명까지 선택하세요",
+  "ROLE_ADD_MEMBERS_SEARCH": "멤버 검색",
+  "ROLE_ADD_MEMBERS_TITLE": "멤버 추가"
+}

@@ -1,17 +1,21 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { APIGuild, APIRole } from 'discord-api-types/v10';
-import { RadioGroup, SearchableSelect, Stack, Text, type ModalRenderProps } from 'discord-mana';
+import { RadioGroup, ScrollerThin, SearchableSelect, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { usePruneEstimate } from '@/features/moderation/hooks/usePruneEstimate';
-import { pluralize } from '@/shared/lib/pluralize';
 import { client } from '@/shared/lib/client';
+import styles from './PruneModal.module.css';
 
 const DAY_OPTIONS = [7, 30].map((days) => ({ name: `more than ${days} days ago`, value: days }));
 
-const WITH_ROLES =
-  "assigned to just the roles you've selected. Members who are not assigned to any roles are still included.";
+const getDescription = (hasRoles: boolean, isCounting: boolean) => {
+  if (hasRoles) {
+    return isCounting ? t.FORM_HELP_LAST_SEEN_WITH_ROLES_1_PROGRESS : t.FORM_HELP_LAST_SEEN_WITH_ROLES_1;
+  }
 
-const WITHOUT_ROLES = 'not assigned to any roles.';
+  return isCounting ? t.FORM_HELP_LAST_SEEN_1_PROGRESS : t.FORM_HELP_LAST_SEEN_1;
+};
 
 interface PruneModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name'>;
@@ -23,8 +27,7 @@ interface PruneModalProps extends ModalRenderProps {
 export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
   const [days, setDays] = useState(DAY_OPTIONS[0].value);
   const [roleIds, setRoleIds] = useState<string[]>([]);
-  const memberCount = usePruneEstimate(guild.id, days, roleIds);
-  const members = memberCount === undefined ? '[calculating...] members' : pluralize(memberCount, 'member');
+  const { count, isCounting } = usePruneEstimate(guild.id, days, roleIds);
 
   return (
     <FormModal
@@ -36,20 +39,21 @@ export const PruneModal = ({ guild, roles, ...props }: PruneModalProps) => {
       <Stack gap={16}>
         <RadioGroup label="Last Seen" options={DAY_OPTIONS} value={days} onChange={setDays} />
 
-        <SearchableSelect
-          wrapTags
-          label="Also include members with these roles"
-          selectionMode="multiple"
-          maxOptionsVisible={10}
-          options={roles.map(({ id, name }) => ({ id, value: id, label: name }))}
-          value={roleIds}
-          onSelectionChange={setRoleIds}
-        />
+        <ScrollerThin className={styles.roles}>
+          <SearchableSelect
+            wrapTags
+            label={intl.string(t.PRUNE_WITH_ROLES)}
+            selectionMode="multiple"
+            maxOptionsVisible={10}
+            options={roles.map(({ id, name }) => ({ id, value: id, label: name }))}
+            value={roleIds}
+            onSelectionChange={setRoleIds}
+          />
+        </ScrollerThin>
 
         <Text variant="body-sm/normal">
-          Pruning will kick <strong>{members}</strong> who have not been seen on Discord in{' '}
-          <strong>{pluralize(days, 'day')}</strong> and are {roleIds.length > 0 ? WITH_ROLES : WITHOUT_ROLES} They can
-          rejoin the server using a new invite.
+          {/* -1 is for when nothing is counted yet. */}
+          {intl.format(getDescription(roleIds.length > 0, isCounting), { members: count ?? -1, days })}
         </Text>
       </Stack>
     </FormModal>

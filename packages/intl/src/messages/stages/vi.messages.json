@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "Điều phối viên Sân Khấu là những Người Nói có thể thêm và xóa những Người Nói khác. Họ cũng có thể bắt đầu sự kiện cho Sân Khấu. Điều phối viên Sân Khấu không nhất thiết phải là quản trị viên của máy chủ.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Thông báo @everyone",
+  "NOT_NOW": "Không phải bây giờ",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "Ví dụ: Điều Phối Viên, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Thêm thành viên bằng cách nhập @, hoặc nhập tên vai trò"
+}

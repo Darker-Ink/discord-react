@@ -15,7 +15,7 @@ export const TimeoutDurationPicker = ({ value, onChange }: TimeoutDurationPicker
 
   return (
     <Stack gap={8}>
-      <Heading id={labelId} variant="body-md/medium" color="text-strong">
+      <Heading id={labelId} variant="heading-xs/semibold">
         Duration
       </Heading>
 

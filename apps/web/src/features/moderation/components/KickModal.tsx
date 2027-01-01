@@ -1,11 +1,13 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import { showBulkResult } from '@/features/moderation/lib/bulkToast';
+import { showBulkResult } from '@/features/moderation/lib/resultToasts';
 import { ReasonField } from '@/shared/components/ReasonField';
 import { pluralize } from '@/shared/lib/pluralize';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';
+import styles from './KickModal.module.css';
 
 interface KickModalProps extends ModalRenderProps {
   guildId: string;
@@ -30,22 +32,34 @@ const getText = (users: Person[]) => {
 export const KickModal = ({ guildId, users, ...props }: KickModalProps) => {
   const [reason, setReason] = useState('');
 
+  const isBulk = users.length > 1;
+
   const kick = () => {
-    if (users.length === 1) {
+    if (!isBulk) {
       return client.moderation.kick(guildId, users[0].id, reason);
     }
 
     const userIds = users.map((user) => user.id);
 
-    return showBulkResult(users.length, client.moderation.kickMany(guildId, userIds, reason), {
+    return showBulkResult(client.moderation.kickMany(guildId, userIds, reason), {
       success: 'Kicked',
       failed: 'Kick failed',
     });
   };
 
+  const reasonField = <ReasonField label={intl.string(t.FORM_LABEL_REASON_KICK)} value={reason} onChange={setReason} />;
+
   return (
-    <FormModal {...props} {...getText(users)} submitText="Kick" submitVariant="critical-primary" onSubmit={kick}>
-      <ReasonField autoFocus label="Reason for Kick" value={reason} onChange={setReason} />
+    <FormModal
+      {...props}
+      {...getText(users)}
+      focusesSubmit
+      submitText="Kick"
+      submitVariant="critical-primary"
+      onSubmit={kick}
+      input={isBulk && reasonField}
+    >
+      {!isBulk && <div className={styles.single}>{reasonField}</div>}
     </FormModal>
   );
 };

@@ -1,0 +1,7 @@
+{
+  "CHANNEL_PERMISSIONS_MODERATOR_DESCRIPTION": "I moderatori del palco sono relatori che possono aggiungere e rimuovere altri relatori. Possono anche avviare l'evento del palco. I moderatori del palco non devono essere mod del server.",
+  "GUILD_NOTIFY_MEMBERS_ENABLED_NEW_V2": "Notifica @everyone",
+  "NOT_NOW": "Non ora",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_PLACEHOLDER": "es. moderatori, @wumpus",
+  "PRIVATE_CHANNEL_ADD_MEMBERS_MODAL_SUBTITLE": "Aggiungi dei membri individualmente iniziando a scrivere con @, oppure scrivi il nome del ruolo"
+}

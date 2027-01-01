@@ -1,0 +1,7 @@
+{
+  "BLOCKED_USER_SUCCESS_TOAST": "{username} 个已屏蔽",
+  "IGNORED_USER_SUCCESS_TOAST": "已忽略 {username}",
+  "SELF_REMEDIATION_ERROR_GENERIC_TOAST": "哪里出错了！请稍后重试。",
+  "UNBLOCKED_USER_SUCCESS_TOAST": "已取消屏蔽 {username}",
+  "UNIGNORED_USER_SUCCESS_TOAST": "已取消忽略 {username}"
+}

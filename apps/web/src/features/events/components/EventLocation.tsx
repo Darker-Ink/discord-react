@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Clickable, LocationIcon, Markdown, Text, Tooltip } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';
@@ -27,7 +28,7 @@ export const EventLocation = ({ event, channel, canConnect = true, onJoinChannel
   const isLocked = !!onJoinChannel && !canConnect;
 
   return (
-    <Tooltip text="Missing permission to connect." shouldShow={isLocked}>
+    <Tooltip text={intl.string(t.GUILD_EVENT_CANNOT_CONNECT)} shouldShow={isLocked} ariaHidden={!isLocked}>
       <Clickable
         className={clsx(
           styles.location,
