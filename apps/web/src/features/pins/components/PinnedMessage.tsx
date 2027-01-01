@@ -1,4 +1,5 @@
 import { Permissions, type Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Button, IconButton, XSmallIcon } from 'discord-mana';
 import { StaticMessage, togglePin } from '@/features/messages';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -18,7 +19,7 @@ export const PinnedMessage = ({ message, onJump }: PinnedMessageProps) => {
 
       <div className={styles.buttons}>
         <div className={styles.button}>
-          <Button variant="secondary" size="sm" text="Jump" onClick={onJump} />
+          <Button variant="secondary" size="sm" text={intl.string(t.JUMP)} onClick={onJump} />
         </div>
 
         {canUnpin && (
@@ -27,7 +28,7 @@ export const PinnedMessage = ({ message, onJump }: PinnedMessageProps) => {
               variant="secondary"
               size="sm"
               icon={XSmallIcon}
-              aria-label="Unpin Message"
+              aria-label={intl.string(t.UNPIN_MESSAGE)}
               onClick={(event) => togglePin({ ...message, pinned: true }, event)}
             />
           </div>

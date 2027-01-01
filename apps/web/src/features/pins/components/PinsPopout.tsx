@@ -1,4 +1,5 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { AdvancedScrollerThin, Button, Dialog, MessageActionsContext, PinIcon, Spinner, Text } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
@@ -25,6 +26,7 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
   const { pins, status, hasMore, loadMore } = usePins(channelId);
   const messages = useMemo(() => pins.map(({ message }) => message), [pins]);
   const hasUnread = useHasUnreadPins(channelId);
+  const title = intl.string(t.PINNED_MESSAGES);
 
   const jumpTo = (messageId: string) => {
     onClose();
@@ -42,16 +44,16 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
   }, [hasUnread, channelId]);
 
   return (
-    <Dialog className={styles.popout} aria-label="Pinned Messages">
+    <Dialog className={styles.popout} aria-label={title}>
       <header className={styles.header}>
         <PinIcon className={styles.icon} color="currentColor" />
 
         <Text variant="body-lg/semibold" color="interactive-text-active">
-          Pinned Messages
+          {title}
         </Text>
       </header>
 
-      <AdvancedScrollerThin className={styles.messages} role="list" aria-label="Pinned Messages">
+      <AdvancedScrollerThin className={styles.messages} role="list" aria-label={title}>
         <MessageActionsContext.Provider value={actions}>
           {messages.map((message) => (
             <PinnedMessage key={message.id} message={message} onJump={() => jumpTo(message.id)} />
@@ -66,13 +68,19 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
 
         {status === 'loaded' && hasMore && (
           <div className={styles.more}>
-            <Button variant="secondary" size="sm" fullWidth text="Load More" onClick={loadMore} />
+            <Button
+              variant="secondary"
+              size="sm"
+              fullWidth
+              text={intl.string(t.LOAD_MORE_MESSAGES)}
+              onClick={loadMore}
+            />
           </div>
         )}
 
         {status === 'failed' && (
           <Text variant="body-md/medium" className={styles.failed}>
-            The pinned messages could not be loaded.
+            {intl.string(t.PINS_NOT_LOADED)}
           </Text>
         )}
 

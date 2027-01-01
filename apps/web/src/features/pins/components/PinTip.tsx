@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Text } from 'discord-mana';
 import styles from './PinTip.module.css';
 
@@ -5,13 +6,11 @@ import styles from './PinTip.module.css';
 export const PinTip = ({ isPrivate }: { isPrivate: boolean }) => (
   <footer className={styles.tip}>
     <Text variant="body-sm/semibold" color="text-feedback-positive">
-      Protip:
+      {intl.string(t.FORM_LABEL_ROLES_PRO_TIP)}:
     </Text>
 
     <Text variant="body-sm/normal" color="text-subtle" className={styles.text}>
-      {isPrivate
-        ? 'You can pin a message from its context menu.'
-        : "Users with the 'Pin Messages' permission can pin a message from its context menu."}
+      {intl.string(isPrivate ? t.PINNED_MESSAGES_PRO_TIP_BODY_DMS : t.PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL)}
     </Text>
   </footer>
 );
