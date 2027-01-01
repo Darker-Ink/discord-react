@@ -1,0 +1,8 @@
+.actions {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.configure {
+  flex-grow: 1;
+}

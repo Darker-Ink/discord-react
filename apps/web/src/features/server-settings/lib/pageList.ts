@@ -2,6 +2,7 @@ import { GuildFeature, Permissions, type Guild } from '@discord/core';
 import { t, type PlainMessage } from '@discord/i18n';
 import {
   BadgeIcon,
+  BoostGemIcon,
   ClipboardListIcon,
   DenyIcon,
   EnvelopeIcon,
@@ -42,6 +43,8 @@ export const SERVER_PAGES = {
   profile: { label: t.GUILD_SETTINGS_PROFILE, icon: UserIcon },
   tag: { label: t.GUILD_SETTINGS_TAG, icon: TagIcon, needs: MANAGE },
   engagement: { label: t.GUILD_SETTINGS_ENGAGEMENT, icon: FriendsIcon },
+
+  'boost-perks': { label: t.GUILD_SETTINGS_BOOST_PERKS, icon: BoostGemIcon },
 
   emoji: { label: t.EMOJI, icon: ReactionIcon, needs: EXPRESSIONS },
   stickers: { label: t.GUILD_SETTINGS_STICKERS, icon: StickerIcon, needs: EXPRESSIONS },

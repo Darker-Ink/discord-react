@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 220px;
+  padding: var(--space-8);
+  cursor: default;
+}
+
+.card:hover:not(.disabled) {
+  border-radius: calc(var(--radius-sm) + var(--space-8));
+  background: var(--interactive-background-hover);
+}
+
+.card:not(.active, .disabled) {
+  cursor: pointer;
+}
+
+.disabled {
+  cursor: not-allowed;
+}
+
+.picture {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 204px;
+  height: 140px;
+  margin-bottom: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.on {
+  border-color: hsl(var(--green-360-hsl) / 0.35);
+  background: var(--background-mod-subtle);
+}
+
+:global(.theme-light) .on {
+  border-color: hsl(var(--green-400-hsl) / 0.35);
+}
+
+.card:hover:not(.disabled) .picture:not(.on) {
+  border-color: var(--border-normal);
+  background: var(--interactive-background-hover);
+}
+
+.disabled .picture img {
+  opacity: 0.3;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.cost {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card:is(:hover, :focus-within) .toggle {
+  opacity: 1;
+  pointer-events: auto;
+}

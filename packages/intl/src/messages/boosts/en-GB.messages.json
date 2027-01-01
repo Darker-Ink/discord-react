@@ -1,0 +1,16 @@
+{
+  "BOOSTING_MARKETING_REDESIGN_EXPERIMENT_PERK_ANIMATED_GUILD_BANNER": "Animated server banner",
+  "BOOSTING_MARKETING_REDESIGN_EXPERIMENT_PERK_GUILD_BANNER_ANIMATED": "Animated server banner",
+  "POWERUP_COOLDOWN_WARNING": "This perk can’t be disabled within {cooldownDays, plural, one {# day} other {# days}} of enabling.",
+  "POWERUP_WARNING_VANITY_URL_DISABLED": "Your Custom Invite Link will stop working immediately, but the URL will be reserved for you for 30 more days before it’s released.",
+  "PREMIUM_GUILD_BOOST_TRANSFERRED_DESCRIPTION": "You’ve just Boosted {guildName}.",
+  "PREMIUM_GUILD_SUBSCRIBE_CONFIRM_TRANSFER_TO_GUILD": "Move {slotCount, plural, one {Boost} other {Boosts}} to",
+  "PREMIUM_GUILD_SUBSCRIPTION_APPLY_GUILD_NOT_FOUND": "Couldn’t find any guilds by that name.",
+  "SKILL_TREES_OVERVIEW_LEVELS_DESCRIPTION": "Your server will ‘level up’ automatically once it has enough available Boosts.",
+  "SKILL_TREES_SKILL_ACTIVATED_DESCRIPTION": "In your server, go to Server Settings to start customising {perkName}",
+  "SKILL_TREES_SKILL_ACTIVATE_DISABLED_REASON": "You need to activate {perk} first.",
+  "SKILL_TREES_SKILL_CANNOT_DEACTIVATE_PERK": "Can’t Disable",
+  "SKILL_TREES_SKILL_DEACTIVATE_DISABLED_REASON": "You need to deactivate {perk} first.",
+  "SKILL_TREES_SKILL_WARNING_DESCIRPTION_LEVEL_VANITY": "You will lose your custom invite URL immediately.",
+  "SYSTEM_MESSAGE_GUILD_MEMBER_BOOST_EXPIRING": "boost expiring {date, date, dd.MM}."
+}

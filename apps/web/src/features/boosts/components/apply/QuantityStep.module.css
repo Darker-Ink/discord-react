@@ -1,0 +1,18 @@
+.body {
+  margin-top: 20px;
+}
+
+.description {
+  margin-bottom: 16px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  margin: 32px auto;
+}
+
+.label {
+  margin-inline-start: 16px;
+  line-height: 20px;
+}

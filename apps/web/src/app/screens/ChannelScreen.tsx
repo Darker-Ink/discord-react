@@ -1,6 +1,7 @@
 import { ChannelType, isTextBased, isVocal } from '@discord/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
+import { BOOSTS_PAGE, BoostsScreen } from '@/features/boosts';
 import { CallScreen } from '@/features/call';
 import { ChatView } from '@/features/chat';
 import { StageScreen } from '@/features/stages';
@@ -76,6 +77,10 @@ export const ChannelScreen = () => {
 
   if (!guildId) {
     return <FriendsScreen />;
+  }
+
+  if (channelId === BOOSTS_PAGE) {
+    return <BoostsScreen key={guildId} guildId={guildId} />;
   }
 
   return first ? <Redirect to={getChannelPath(guildId, first.id)} replace /> : null;

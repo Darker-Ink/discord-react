@@ -1,0 +1,140 @@
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 381px;
+}
+
+.card {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: var(--space-12);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--background-mod-muted);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 20px;
+  background: var(--border-muted);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.header {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.name,
+.time,
+.embed,
+.embed div:not(.embedContent, .embedLines) {
+  border-radius: 8px;
+  background: var(--background-mod-subtle);
+}
+
+.header .name {
+  width: 71px;
+  height: 12px;
+  background: var(--background-mod-normal);
+}
+
+.time {
+  width: 40px;
+  height: 12px;
+}
+
+.link {
+  display: flex;
+}
+
+.base {
+  opacity: 0.5;
+}
+
+.code {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.embed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 292px;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+.embedTitle {
+  align-self: stretch;
+  height: 15px;
+}
+
+.embedContent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.embedIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.embedLines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  width: 190px;
+}
+
+.longLine {
+  align-self: stretch;
+  height: 6px;
+}
+
+.shortLine {
+  width: 94px;
+  height: 5px;
+}
+
+.embedButton {
+  width: 59px;
+  height: 24px;
+}
+
+.disclaimer {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  font-style: italic;
+  text-align: center;
+  inset-inline-start: 0;
+}

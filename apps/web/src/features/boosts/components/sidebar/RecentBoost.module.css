@@ -1,0 +1,28 @@
+.boost {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  gap: var(--space-4);
+  align-items: center;
+  min-width: 0;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.action {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.time {
+  flex-shrink: 0;
+  opacity: 0.5;
+}

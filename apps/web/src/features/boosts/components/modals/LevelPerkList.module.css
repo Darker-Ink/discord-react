@@ -1,0 +1,29 @@
+.perks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+
+.boxed {
+  padding: var(--space-16);
+  border-radius: var(--radius-sm);
+  background: var(--background-base-lowest);
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+}
+
+.boxed .perk {
+  align-items: stretch;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.text {
+  margin-inline-start: var(--space-4);
+}

@@ -1,0 +1,21 @@
+.button {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 44px;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-mod-muted);
+  box-shadow: var(--shadow-low);
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--background-mod-strong);
+}
+
+.pending {
+  pointer-events: none;
+}

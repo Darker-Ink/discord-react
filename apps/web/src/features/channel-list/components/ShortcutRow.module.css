@@ -26,6 +26,16 @@
   background: var(--interactive-background-active);
 }
 
+.selected,
+.selected:hover {
+  background: var(--interactive-background-selected);
+  color: var(--interactive-text-active);
+}
+
+.selected .icon {
+  color: var(--interactive-text-active);
+}
+
 .icon {
   flex: none;
   width: 20px;

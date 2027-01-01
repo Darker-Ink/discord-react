@@ -1,0 +1,24 @@
+.server {
+  margin: 16px 0;
+}
+
+.cooldown {
+  margin-top: 4px;
+}
+
+.heading {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.from {
+  margin-top: 8px;
+}
+
+.to {
+  margin-top: 8px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--guild-boosting-pink-refresh);
+}

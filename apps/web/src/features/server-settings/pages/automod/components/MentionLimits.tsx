@@ -4,7 +4,7 @@ import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
 import { changeTrigger } from '@/features/server-settings/pages/automod/lib/ruleEditor';
 import { isCommunity, type AutoModRule } from '@/features/server-settings/pages/automod/lib/ruleTypes';
 import { MAX_MENTIONS } from '@/features/server-settings/pages/automod/lib/validateRule';
-import { NumberStepper } from './NumberStepper';
+import { NumberStepper } from '@/shared/components/NumberStepper';
 import { CheckboxRow, RuleOption } from './RuleOption';
 
 export const MentionLimits = ({ rule: { trigger_metadata: metadata } }: { rule: AutoModRule }) => {

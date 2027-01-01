@@ -8,8 +8,10 @@ import {
   type GuildSettings,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { BOOSTS_PAGE, openBoosts } from '@/features/boosts';
 import { openEvents } from '@/features/events';
 import {
+  BoostGemIcon,
   CalendarIcon,
   ChannelListMagnifyingGlassIcon,
   GroupIcon,
@@ -29,6 +31,12 @@ export interface Shortcut {
 
   /** Without it, what it opens doesn't exist yet. */
   onClick?: () => void;
+
+  /** What takes the place of the channel in the address while it's open. */
+  page?: string;
+
+  /** Something in it needs to be looked at. */
+  hasWarning?: boolean;
 }
 
 /** Any of these lets someone look through the members. */
@@ -48,6 +56,9 @@ interface ShortcutsOptions {
   channels: Channel[];
   eventCount: number;
 
+  /** The server is about to lose something that it got for boosts. */
+  isLosingPerks: boolean;
+
   /** What the user can do in the whole server. */
   can: (permission: bigint) => boolean;
 }
@@ -59,7 +70,14 @@ const hasResources = (guild: Guild, channels: Channel[]) => {
   );
 };
 
-export const getShortcuts = ({ guild, settings, channels, eventCount, can }: ShortcutsOptions): Shortcut[] => {
+export const getShortcuts = ({
+  guild,
+  settings,
+  channels,
+  eventCount,
+  isLosingPerks,
+  can,
+}: ShortcutsOptions): Shortcut[] => {
   const isCommunity = guild.features.includes(GuildFeature.Community);
   const hasOnboarding = guild.features.includes(ONBOARDING_PROMPTS);
   const shortcuts: Shortcut[] = [];
@@ -86,6 +104,15 @@ export const getShortcuts = ({ guild, settings, channels, eventCount, can }: Sho
   if (isCommunity && MODERATION.some(can)) {
     shortcuts.push({ id: 'members', label: intl.string(t.MEMBER_SAFETY_CHANNEL_TITLE), Icon: GroupIcon });
   }
+
+  shortcuts.push({
+    id: 'boosts',
+    label: intl.string(t.SKILL_TREES_CHANNEL_SIDBAR_HEADER),
+    Icon: BoostGemIcon,
+    page: BOOSTS_PAGE,
+    hasWarning: isLosingPerks,
+    onClick: () => openBoosts(guild.id),
+  });
 
   return shortcuts;
 };

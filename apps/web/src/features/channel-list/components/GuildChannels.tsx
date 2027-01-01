@@ -130,7 +130,14 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
         return <ThreadRow key={id} {...item} height={height} isSelected={id === channelId} />;
 
       case 'shortcut':
-        return <ShortcutRow key={id} {...item} height={height} />;
+        return (
+          <ShortcutRow
+            key={id}
+            {...item}
+            height={height}
+            isSelected={item.page !== undefined && item.page === channelId}
+          />
+        );
 
       case 'voiceUsers':
         return <VoiceUsers key={id} {...item} height={height} guildId={guild.id} />;

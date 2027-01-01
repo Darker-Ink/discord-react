@@ -1,5 +1,6 @@
 import { getGuildPermissions, type ChannelGroup } from '@discord/core';
 import { useMemo } from 'react';
+import { useIsLosingPerks } from '@/features/boosts';
 import { getShortcuts } from '@/features/channel-list/lib/shortcuts';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useGuild, useGuildSettings, useMember } from '@/shared/hooks/useEntities';
@@ -15,6 +16,8 @@ export const useShortcuts = (guildId: string, groups: ChannelGroup[]) => {
     return Object.values(scheduledEvents).filter((event) => event.guild_id === guildId).length;
   });
 
+  const isLosingPerks = useIsLosingPerks(guildId);
+
   return useMemo(() => {
     if (!guild) {
       return [];
@@ -27,7 +30,8 @@ export const useShortcuts = (guildId: string, groups: ChannelGroup[]) => {
       settings,
       channels: groups.flatMap((group) => group.channels),
       eventCount,
+      isLosingPerks,
       can: (permission) => Boolean(permissions & permission),
     });
-  }, [guild, settings, userId, member, groups, eventCount]);
+  }, [guild, settings, userId, member, groups, eventCount, isLosingPerks]);
 };

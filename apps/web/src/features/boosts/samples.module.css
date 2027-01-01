@@ -1,0 +1,6 @@
+/* Where the page is in the app. */
+.screen {
+  position: fixed;
+  inset: 32px 0 0 375px;
+  display: flex;
+}

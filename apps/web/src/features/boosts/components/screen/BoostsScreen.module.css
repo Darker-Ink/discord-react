@@ -1,0 +1,32 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--app-frame-border);
+  background: var(--background-gradient-lowest, var(--background-base-lower));
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-24) 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 375px;
+  overflow: hidden;
+  border-inline-start: 1px solid var(--border-subtle);
+  background: var(--background-gradient-lower, var(--background-base-lower));
+}

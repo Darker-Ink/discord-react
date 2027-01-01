@@ -1,0 +1,47 @@
+.nothing {
+  padding: 8px 16px;
+  text-align: center;
+}
+
+.guild {
+  display: flex;
+  align-items: center;
+  padding: 8px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.guild:hover {
+  background-color: var(--background-mod-normal);
+}
+
+.icon {
+  flex: none;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  overflow: hidden;
+}
+
+.name {
+  margin-inline-start: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.level {
+  flex: none;
+  margin-inline-start: 6px;
+}
+
+.action {
+  flex: none;
+  margin-inline-start: 6px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  background: var(--brand-500);
+}

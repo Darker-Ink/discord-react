@@ -1,0 +1,120 @@
+.frame {
+  display: flex;
+  flex: 1;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--background-gradient-lower, var(--background-base-lower));
+  cursor: pointer;
+}
+
+:global(.full-motion) .card {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease-in-out,
+    background-color 0.2s ease;
+}
+
+.on,
+.ending {
+  background: var(--background-surface-high);
+}
+
+:global(.theme-dark) .on {
+  border-color: hsl(var(--green-360-hsl) / 0.35);
+}
+
+:global(.theme-dark) .ending {
+  border-color: hsl(var(--yellow-300-hsl) / 0.35);
+}
+
+:global(.theme-light) .on {
+  border-color: hsl(var(--green-400-hsl) / 0.35);
+}
+
+:global(.theme-light) .ending {
+  border-color: hsl(var(--yellow-400-hsl) / 0.35);
+}
+
+.frame:is(:hover, :focus-within) .card {
+  background: var(--background-gradient-low, var(--background-base-low));
+  box-shadow: var(--shadow-high);
+  transform: translateY(-4px);
+}
+
+.frame:is(:hover, :focus-within) :is(.on, .ending) {
+  background: var(--background-surface-high);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-16);
+}
+
+.title {
+  margin-bottom: 6px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.onlyStatus {
+  justify-content: flex-end;
+}
+
+.line {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.cost {
+  font-size: 14px;
+}
+
+.actions {
+  position: absolute;
+  bottom: 0;
+  inset-inline: var(--space-16);
+  opacity: 0;
+}
+
+:global(.full-motion) .footer {
+  transition: opacity 0.2s ease;
+}
+
+:global(.full-motion) .actions {
+  transition:
+    bottom 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.frame:is(:hover, :focus-within):has(.actions) .footer {
+  opacity: 0;
+}
+
+.frame:is(:hover, :focus-within) .actions {
+  bottom: var(--space-16);
+  opacity: 1;
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-12);
+  display: flex;
+  inset-inline-end: var(--space-12);
+}

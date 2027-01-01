@@ -1,0 +1,45 @@
+.frame {
+  --custom-levels-fade-before: 0%;
+  --custom-levels-fade-after: 0%;
+
+  position: relative;
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+.before {
+  --custom-levels-fade-before: var(--space-80);
+}
+
+.after {
+  --custom-levels-fade-after: var(--space-48);
+}
+
+/* Cards rise when the mouse is over them, so there's room for that and for their shadow. */
+.levels {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-16);
+  margin: calc(var(--space-32) * -1) calc(var(--space-24) * -1) calc(var(--space-40) * -1);
+  padding: var(--space-32) var(--space-24) var(--space-48);
+  outline: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--custom-levels-fade-before),
+    black calc(100% - var(--custom-levels-fade-after)),
+    transparent
+  );
+}
+
+.level {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--custom-boost-card-width);
+  min-width: var(--custom-boost-card-min-width);
+}
+
+.level:is(:hover, :focus-within) {
+  z-index: 1;
+}
