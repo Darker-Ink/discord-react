@@ -11,8 +11,8 @@ export interface MemberChanges {
 
   /** In voice channels. */
   mute?: boolean;
-  
-deaf?: boolean;
+
+  deaf?: boolean;
 
   /** Moves them there. Null disconnects them. */
   channel_id?: string | null;

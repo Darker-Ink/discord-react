@@ -29,6 +29,7 @@ import { createModerationActions } from './moderation';
 import { createOnboardingActions } from './onboarding';
 import { createPrivateChannelActions } from './privateChannels';
 import { createReadStateActions } from './readStates';
+import { createPresenceActions } from './presences';
 import { createRelationshipActions } from './relationships';
 import { createReportActions } from './reports';
 import { createRoleActions } from './roles';
@@ -69,6 +70,7 @@ export type { InviteOptions } from './invites';
 export * from './loginIssues';
 export type { ForwardOptions, ReactionOptions } from './messages';
 export type * from './moderation';
+export type { PartyInvite } from './presences';
 export type { GroupChanges } from './privateChannels';
 export type { FriendRequestOptions, RelationshipOptions } from './relationships';
 export type * from './reports';
@@ -119,6 +121,7 @@ export const createActions = (context: ActionContext) => {
     onboarding: createOnboardingActions(context),
     privateChannels: createPrivateChannelActions(context),
     readStates: createReadStateActions(context, threads.open),
+    presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),
     reports: createReportActions(context),
     roles: createRoleActions(context),

@@ -119,8 +119,8 @@ export const createDiscoveryActions = ({ rest }: ActionContext) => ({
 
   /** A server has one main category, which is in its metadata, and a few of these. */
   addCategory: (guildId: string, categoryId: number) => rest.put(Routes.discovery.category(guildId, categoryId)),
-  
-removeCategory: (guildId: string, categoryId: number) => rest.delete(Routes.discovery.category(guildId, categoryId)),
+
+  removeCategory: (guildId: string, categoryId: number) => rest.delete(Routes.discovery.category(guildId, categoryId)),
 
   getRequirements: (guildId: string) => {
     return rest.get<DiscoveryRequirements>(Routes.discovery.requirements(guildId));

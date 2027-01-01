@@ -265,6 +265,8 @@ export const Routes = {
     root: (userId: string) => route`/users/${userId}`,
     profile: (userId: string) => route`/users/${userId}/profile`,
 
+    subscribeToActivities: '/users/@me/activities/subscribe',
+
     activityMetadata: (userId: string, sessionId: string, activityId: string) => {
       return route`/users/${userId}/sessions/${sessionId}/activities/${activityId}/metadata`;
     },

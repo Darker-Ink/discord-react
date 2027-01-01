@@ -1,5 +1,5 @@
 import type { ActionContext } from '@core/actions/context';
-import { MINUTE, Opcode } from '@core/constants';
+import { MINUTE, Opcode, SECOND } from '@core/constants';
 import { chunk } from '@core/lib';
 import type { Message } from '@core/types';
 
@@ -114,6 +114,12 @@ export const createMemberLoader = ({ gateway, dispatcher, stores }: ActionContex
   };
 
   dispatcher.subscribe('RESUMED', askAgain);
+
+  dispatcher.subscribe('RATE_LIMITED', ({ opcode, retry_after: seconds }) => {
+    if (opcode === Opcode.RequestGuildMembers) {
+      setTimeout(askAgain, seconds * SECOND);
+    }
+  });
 
   // The members from before are gone, so they can be asked for again.
   dispatcher.subscribe('READY', () => {
