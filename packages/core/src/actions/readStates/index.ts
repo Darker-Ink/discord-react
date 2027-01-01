@@ -2,7 +2,7 @@ import type { ActionContext } from '@core/actions/context';
 import type { SettingsActions } from '@core/actions/settings';
 import type { ThreadActions } from '@core/actions/threads';
 import { ReadStateType, Routes } from '@core/constants';
-import { isForum, getSnowflakeAt } from '@core/lib';
+import { getSnowflakeAt, isCategory, isForum } from '@core/lib';
 import { cleanUpReadStates } from './cleanUpReadStates';
 import { createAcknowledger } from './createAcknowledger';
 import { createBulkRead } from './createBulkRead';
@@ -21,7 +21,7 @@ export const createReadStateActions = (
   cleanUpReadStates(context);
 
   return {
-    /** Also everything in it: the channels of a category, and the threads that the user joined. */
+    /** For a category it's the channels in it, and the threads that the user joined. */
     markRead: async (channelId: string) => {
       const channel = stores.channels.getState().channels[channelId];
 
@@ -29,11 +29,14 @@ export const createReadStateActions = (
         return;
       }
 
-      // Posts can arrive late, so for forums it's everything until now.
-      const messageId = isForum(channel) ? getSnowflakeAt(Date.now()) : undefined;
-
-      acknowledger.read(channelId, { messageId, isExplicit: true });
-      await readInside(channel);
+      if (isCategory(channel)) {
+        await readInside(channel);
+      } else if (isForum(channel)) {
+        // It's for the messages in its posts too, so it's everything until now.
+        acknowledger.read(channelId, { messageId: getSnowflakeAt(Date.now()), isExplicit: true, isForced: true });
+      } else {
+        acknowledger.read(channelId, { isExplicit: true });
+      }
     },
 
     markUnread: createMarkUnread(context, acknowledger, threads),

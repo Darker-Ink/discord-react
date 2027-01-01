@@ -1,0 +1,6 @@
+/* As big as the row. */
+.target {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

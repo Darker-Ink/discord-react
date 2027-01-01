@@ -30,7 +30,7 @@ interface FolderButtonProps {
 
 export const FolderButton = ({ folder, isOpen, isSelected, serversId, buttonRef }: FolderButtonProps) => {
   const name = useClientStore('guilds', ({ guilds }) => getFolderName(folder, guilds));
-  const { isUnread, mentionCount } = useGuildsUnread(folder.guildIds);
+  const { isUnread, mentionCount, isLowImportance } = useGuildsUnread(folder.guildIds);
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(folder.id);
   const isDropTarget = useDropPlace(folder.id) === 'inside';
@@ -73,7 +73,7 @@ export const FolderButton = ({ folder, isOpen, isSelected, serversId, buttonRef 
             onKeyDown={handleKeyDown}
             onContextMenu={openContextMenu}
           >
-            <BlobMask isFolder {...getMentionBadge(shownMentions)}>
+            <BlobMask isFolder {...getMentionBadge(shownMentions, isLowImportance)}>
               <FolderIcon guildIds={folder.guildIds} isOpen={isOpen} isAnimated={isHovered} />
             </BlobMask>
           </button>

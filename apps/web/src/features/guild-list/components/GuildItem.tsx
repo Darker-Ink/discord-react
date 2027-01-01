@@ -64,7 +64,7 @@ export const GuildItem = memo(({ guildId, isSelected, onLeave }: GuildItemProps)
         mentionCount={unread.mentionCount}
         tooltip={<GuildTooltip guild={guild} />}
       >
-        <BlobMask {...getMentionBadge(unread.mentionCount)}>
+        <BlobMask {...getMentionBadge(unread.mentionCount, unread.isLowImportance)}>
           {isDropTarget && <FolderPreview guildIds={[guildId]} isSmall />}
 
           <NavItem

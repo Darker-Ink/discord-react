@@ -3,10 +3,12 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 
 const sumUp = ({ unreads }: GuildUnreadsState, guildIds: string[]) => {
   const states = guildIds.flatMap((id) => unreads[id] ?? []);
+  const mentioned = states.filter(({ mentionCount }) => mentionCount > 0);
 
   return {
     isUnread: states.some(({ isUnread }) => isUnread),
-    mentionCount: states.reduce((sum, { mentionCount }) => sum + mentionCount, 0),
+    mentionCount: mentioned.reduce((sum, { mentionCount }) => sum + mentionCount, 0),
+    isLowImportance: mentioned.length > 0 && mentioned.every(({ isLowImportance }) => isLowImportance),
   };
 };
 

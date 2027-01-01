@@ -1,6 +1,6 @@
 import clsx from 'clsx';
-import { NumberBadge } from 'discord-mana';
 import { memo } from 'react';
+import { MentionBadge } from '@/shared/components/MentionBadge';
 import { ListRow } from '@/shared/components/ListRow';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -27,6 +27,7 @@ export const ThreadRow = memo(
     isMuted,
     hasQuietUnread,
     mentionCount,
+    isLowImportance,
     height,
   }: ThreadRowProps) => {
     const name = channel.name ?? '';
@@ -53,7 +54,16 @@ export const ThreadRow = memo(
           hasQuietUnread={hasQuietUnread && !isSelected}
           onContextMenu={openContextMenu}
           leading={<ThreadSpine isFirst={isFirst} isLast={isLast} />}
-          trailing={mentionCount > 0 && <NumberBadge className={rowStyles.badge} count={mentionCount} aria-hidden />}
+          trailing={
+            mentionCount > 0 && (
+              <MentionBadge
+                className={rowStyles.badge}
+                count={mentionCount}
+                isLowImportance={isLowImportance}
+                aria-hidden
+              />
+            )
+          }
         >
           <ChannelName name={name} isThread />
         </ListRow>

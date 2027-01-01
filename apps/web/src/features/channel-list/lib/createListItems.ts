@@ -3,6 +3,7 @@ import {
   isChannelMuted,
   isFavorited,
   isOptedIn,
+  isThread,
   isVocal,
   sortChannels,
   type Channel,
@@ -13,7 +14,13 @@ import type { ChannelItem, ListItem, ListItemsOptions, RowUnread, ShortcutItem, 
 import type { Shortcut } from './shortcuts';
 import { isInAudience } from './voiceUsers';
 
-const NO_UNREAD: RowUnread = { isUnread: false, hasQuietUnread: false, mentionCount: 0, isMuted: false };
+const NO_UNREAD: RowUnread = {
+  isUnread: false,
+  hasQuietUnread: false,
+  mentionCount: 0,
+  isLowImportance: false,
+  isMuted: false,
+};
 
 const createShortcutItems = (shortcuts: Shortcut[]): ListItem[] => {
   return shortcuts.length === 0
@@ -27,8 +34,18 @@ const createShortcutItems = (shortcuts: Shortcut[]): ListItem[] => {
 
 /** The rows of the channel list from top to bottom, without the ones that are hidden. */
 export const createListItems = (options: ListItemsOptions): ListItem[] => {
-  const { shortcuts, groups, threads, voiceStates, unreads, settings, selectedId, isOptInActive, isVoiceExpanded } =
-    options;
+  const {
+    shortcuts,
+    groups,
+    threads,
+    parentIds,
+    voiceStates,
+    unreads,
+    settings,
+    selectedId,
+    isOptInActive,
+    isVoiceExpanded,
+  } = options;
 
   const getUnread = (channel: Channel) => unreads.get(channel.id) ?? NO_UNREAD;
   const getThreads = (channel: Channel) => threads.get(channel.id) ?? [];
@@ -41,15 +58,18 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
   const isImportant = (channel: Channel) => channel.id === selectedId || getUnread(channel).mentionCount > 0;
 
   const isShown = (channel: Channel) => {
-    const isHiddenByMute = settings?.hide_muted_channels && isChannelMuted(channel, settings);
+    // Threads that are unread stay when only their channel is muted.
+    const isQuiet = isThread(channel) ? getUnread(channel).isMuted : isChannelMuted(channel, settings);
 
-    return isImportant(channel) || !isHiddenByMute;
+    return isImportant(channel) || !(settings?.hide_muted_channels && isQuiet);
   };
 
   const staysWhenCollapsed = (channel: Channel) => {
     const { isUnread, isMuted } = getUnread(channel);
 
-    return isImportant(channel) || (isUnread && !isMuted);
+    const isCategoryMuted = !isThread(channel) && isChannelMuted(channel, settings);
+
+    return isImportant(channel) || (isUnread && !isMuted && !isCategoryMuted);
   };
 
   const createVoiceItems = (channel: Channel, isCompact: boolean): ListItem[] => {
@@ -84,7 +104,7 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     type: 'channel',
     id: channel.id,
     channel,
-    hasThreads: threads.has(channel.id),
+    hasThreads: parentIds.has(channel.id),
     states: getStates(channel),
     ...getUnread(channel),
   });
@@ -94,7 +114,10 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     const isOpen = [channel, ...allThreads].some(({ id }) => id === selectedId);
     const isQuiet = !isOpen && (isCollapsed || getUnread(channel).isMuted);
 
-    const shownThreads = allThreads.filter((thread) => isShown(thread) && (!isQuiet || staysWhenCollapsed(thread)));
+    const shownThreads = allThreads.filter((thread) => {
+      return isOpen || (isShown(thread) && (!isQuiet || staysWhenCollapsed(thread)));
+    });
+
     const isKept = isShown(channel) && (!isCollapsed || staysWhenCollapsed(channel));
 
     return shownThreads.length === 0 && !isKept

@@ -23,6 +23,10 @@ export const useActiveThreads = (channelId: string) => {
       .sort((a, b) => compareSnowflakes(b.latestId, a.latestId))
       .map(({ thread }) => thread);
 
-    return { joined: sorted.filter(({ member }) => member), others: sorted.filter(({ member }) => !member) };
+    return {
+      all: sorted,
+      joined: sorted.filter(({ member }) => member),
+      others: sorted.filter(({ member }) => !member),
+    };
   }, [threads, latestIds]);
 };

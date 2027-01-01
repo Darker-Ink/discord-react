@@ -12,7 +12,7 @@ import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';
+import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
 import { client } from '@/shared/lib/client';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
@@ -31,7 +31,7 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
   const isDeveloper = useDeveloperMode();
   const canManage = usePermissions(category.id).can(Permissions.ManageChannels);
   const override = getOverride(settings, category.id);
-  const unreadIds = useUnreadIdsInside(guildId, category.id);
+  const isUnread = useIsUnread(category);
 
   const categoryIds = useChannelGroups(guildId).flatMap((group) => group.category?.id ?? []);
   const isCollapsed = override?.collapsed ?? false;
@@ -48,7 +48,7 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
         <MenuItem
           id="mark-read"
           label={intl.string(t.MARK_AS_READ)}
-          disabled={unreadIds.length === 0}
+          disabled={!isUnread}
           action={() => void client.readStates.markRead(category.id)}
         />
       </MenuGroup>

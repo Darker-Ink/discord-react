@@ -1,8 +1,9 @@
 import { ChannelType, Permissions, isVocal, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { NumberBadge, Tooltip } from 'discord-mana';
+import { Tooltip } from 'discord-mana';
 import { memo } from 'react';
+import { MentionBadge } from '@/shared/components/MentionBadge';
 import { ListRow } from '@/shared/components/ListRow';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { usePermissions } from '@/shared/hooks/usePermissions';
@@ -11,10 +12,14 @@ import { getChannelIcon } from '@/shared/lib/channelIcon';
 import type { ChannelItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
 import { getUserLimit } from '@/features/channel-list/lib/userLimit';
+import { useHoverDelay } from '@/features/channel-list/hooks/useHoverDelay';
+import { usePostCounts } from '@/features/channel-list/hooks/usePostCounts';
 import { ChannelActions } from './ChannelActions';
 import { ChannelMenu } from './ChannelMenu';
 import { ChannelName } from './ChannelName';
 import styles from './ChannelRow.module.css';
+import { MoreThreads } from './MoreThreads';
+import { PostCount } from './PostCount';
 import { UserLimit } from './UserLimit';
 
 interface ChannelRowProps extends ChannelItem {
@@ -34,6 +39,7 @@ export const ChannelRow = memo(
     isMuted,
     hasQuietUnread,
     mentionCount,
+    isLowImportance,
     height,
   }: ChannelRowProps) => {
     const { can } = usePermissions(channel.id);
@@ -50,9 +56,14 @@ export const ChannelRow = memo(
       <ChannelMenu channel={channel} guild={guild} onClose={onClose} />
     ));
 
+    const postCounts = usePostCounts(channel);
+    const moreThreads = useHoverDelay();
+
     const info =
       mentionCount > 0 ? (
-        <NumberBadge count={mentionCount} aria-hidden />
+        <MentionBadge count={mentionCount} isLowImportance={isLowImportance} aria-hidden />
+      ) : !isMuted && (postCounts.newCount > 0 || postCounts.unreadCount > 0) ? (
+        <PostCount {...postCounts} />
       ) : (
         userLimit && <UserLimit count={states.length} {...userLimit} />
       );
@@ -73,6 +84,8 @@ export const ChannelRow = memo(
           isMuted={isMuted}
           hasQuietUnread={hasQuietUnread && !isSelected}
           onContextMenu={openContextMenu}
+          onHoverChange={hasThreads ? moreThreads.handleHoverChange : undefined}
+          leading={moreThreads.isShown && <MoreThreads channel={channel} onClose={moreThreads.hide} />}
           trailing={<ChannelActions channel={channel} isSelected={isSelected} isLocked={isLocked} info={info} />}
         >
           <Tooltip text={iconLabel} delay={500} ariaHidden>

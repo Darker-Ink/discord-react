@@ -1,12 +1,13 @@
 import type { StoreApi } from 'zustand/vanilla';
 import { ForumSortOrder, ForumTagMatch } from '@core/constants';
-import { compareSnowflakes, getAutoArchiveTime, isActiveThread, isPinnedPost, isThread } from '@core/lib';
+import { compareSnowflakes, getAutoArchiveTime, isActiveThread, isNewer, isPinnedPost, isThread } from '@core/lib';
 import type { ArchivedThreadsState } from '@core/stores/archivedThreads';
 import type { ChannelsState } from '@core/stores/channels';
 import type { ForumPostsState } from '@core/stores/forumPosts';
 import type { ReadStatesState } from '@core/stores/readStates';
+import type { ViewsState } from '@core/stores/views';
 import type { Channel, ForumFilter } from '@core/types';
-import type { UnreadReader } from '@core/unreads';
+import { isMuted, type UnreadReader } from '@core/unreads';
 import { getArchivedListKey } from './getArchivedListKey';
 import { matchesTags, sortPosts } from './sortPosts';
 
@@ -15,11 +16,12 @@ interface UsedStores {
   readStates: StoreApi<ReadStatesState>;
   forumPosts: StoreApi<ForumPostsState>;
   archivedThreads: StoreApi<ArchivedThreadsState>;
+  views: StoreApi<ViewsState>;
 }
 
 /** Puts the posts of a forum and the archived threads of a channel in order. */
 export const createForumReader = (
-  { channels, readStates, forumPosts, archivedThreads }: UsedStores,
+  { channels, readStates, forumPosts, archivedThreads, views }: UsedStores,
   unreads: UnreadReader,
 ) => {
   const getChannel = (id: string | null | undefined) => channels.getState().channels[id ?? ''];
@@ -83,18 +85,41 @@ export const createForumReader = (
         isActiveThread(thread) &&
         (isPinnedPost(thread) ||
           (readState?.mentionCount ?? 0) > 0 ||
-          unreads.hasNewMessages(thread, readState) ||
+          (unreads.hasNewMessages(thread, readState) && !isMuted(thread.member)) ||
           getAutoArchiveTime(thread, readState?.latestId) > Date.now())
       );
     },
 
     /** How many posts of a forum the user didn't open yet, for the channel list. */
     countNewPosts: (forumId: string) => {
-      const seenId = getReadState(forumId)?.lastReadId;
+      const { lastReadId, lastReadIdOnOpen } = getReadState(forumId) ?? {};
+
+      // Looking at the forum reads it, but not its posts. Those stay new until the user leaves.
+      const seenId = views.getState().openIds.includes(forumId) ? lastReadIdOnOpen : lastReadId;
 
       return getThreads(forumId).filter(
         (post) => !post.member && unreads.isNewPost(post, getReadState(post.id), seenId),
       ).length;
+    },
+
+    /** How many posts got messages since the user last read the forum, for the channel list. */
+    countUnreadPosts: (forumId: string) => {
+      const seenId = getReadState(forumId)?.lastReadId;
+
+      if (!seenId) {
+        return 0;
+      }
+
+      return getThreads(forumId).filter((post) => {
+        const readState = getReadState(post.id);
+        const isMentioned = (readState?.mentionCount ?? 0) > 0;
+
+        return (
+          isActiveThread(post) &&
+          isNewer(readState?.latestId, seenId) &&
+          (isMentioned || (unreads.hasNewMessages(post, readState) && !isMuted(post.member)))
+        );
+      }).length;
     },
 
     /** Whether a post was made since the user last looked at the forum, and they didn't open it yet. */

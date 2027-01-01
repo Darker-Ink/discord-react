@@ -2,7 +2,7 @@ import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
 import { useThreadItems } from '@/features/channel-list/hooks/useThreadItems';
-import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';
+import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
 import { client } from '@/shared/lib/client';
 
 interface ThreadMenuProps {
@@ -13,7 +13,7 @@ interface ThreadMenuProps {
 /** What the user can do with a thread. Items without an action don't do anything yet. */
 export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
   const items = useThreadItems(thread);
-  const unreadIds = useUnreadIdsInside(thread.guild_id ?? '', thread.id);
+  const isUnread = useIsUnread(thread);
 
   return (
     <Menu
@@ -28,7 +28,7 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         <MenuItem
           id="mark-read"
           label={intl.string(t.MARK_AS_READ)}
-          disabled={unreadIds.length === 0}
+          disabled={!isUnread}
           action={() => void client.readStates.markRead(thread.id)}
         />
       </MenuGroup>

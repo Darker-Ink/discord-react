@@ -20,7 +20,7 @@ import { renderChannelNotificationItems } from '@/shared/lib/renderChannelNotifi
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { getChannelLink } from '@/shared/lib/routes';
 import { useChannelSiblings } from '@/features/channel-list/hooks/useChannelSiblings';
-import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';
+import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
 
 interface ChannelMenuProps {
   channel: Channel;
@@ -32,7 +32,7 @@ interface ChannelMenuProps {
 export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const { can } = usePermissions(channel.id);
   const settings = useGuildSettings(guild.id);
-  const unreadIds = useUnreadIdsInside(guild.id, channel.id);
+  const isUnread = useIsUnread(channel);
   const isDeveloper = useDeveloperMode();
   const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
 
@@ -57,7 +57,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
         <MenuItem
           id="mark-read"
           label={intl.string(t.MARK_AS_READ)}
-          disabled={unreadIds.length === 0}
+          disabled={!isUnread}
           action={() => void client.readStates.markRead(channel.id)}
         />
       </MenuGroup>

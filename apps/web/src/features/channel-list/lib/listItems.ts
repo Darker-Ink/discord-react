@@ -14,6 +14,10 @@ export interface GapItem {
 export interface RowUnread {
   isUnread: boolean;
   mentionCount: number;
+
+  /** None of the counted messages mention the user. */
+  isLowImportance: boolean;
+
   isMuted: boolean;
 
   /** There are new messages, but only mentions count as unread in this channel. */
@@ -32,7 +36,10 @@ export interface ChannelItem extends RowUnread {
   type: 'channel';
   id: string;
   channel: Channel;
+
+  /** Some of its threads are open, also if the user isn't in them. */
   hasThreads: boolean;
+
   states: VoiceState[];
 
   /** It's with the voice channels that the user didn't pick, at the end of the list. */
@@ -104,6 +111,9 @@ export interface ListItemsOptions {
 
   /** Channel id to the threads under it. */
   threads: Map<string | null | undefined, Channel[]>;
+
+  /** The channels with open threads. */
+  parentIds: Set<string | null | undefined>;
 
   /** Channel id to who is in it, in order. */
   voiceStates: Map<string, VoiceState[]>;

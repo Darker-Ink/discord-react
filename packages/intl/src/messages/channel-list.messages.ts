@@ -3,12 +3,16 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './channel-list' };
 
 export default defineMessages({
+  ACTIVE_THREADS_POPOUT_HEADER: 'More Active Threads',
+  ACTIVE_THREADS_POPOUT_HEADER_FORUM: 'More Active Posts',
+  ACTIVE_THREADS_POPOUT_LINK: 'See All',
   APP_DIRECTORY: 'App Directory',
   ARCHIVE_FORUM_POST: 'Close Post',
   ARCHIVE_THREAD: 'Close Thread',
   CATEGORY_A11Y_LABEL: '{categoryName} (category)',
   CHANNELS_AND_ROLES: 'Channels & Roles',
   CHANNEL_BROWSER_TITLE: 'Browse Channels',
+  CHANNEL_NEW_POSTS_LABEL: '{count} New',
   CHANNEL_TOOLTIP_ANNOUNCEMENTS: 'Announcements',
   CHANNEL_TOOLTIP_ANNOUNCEMENTS_LIMITED: 'Announcements (Limited)',
   CHANNEL_TOOLTIP_ANNOUNCEMENTS_NSFW: 'Announcements (Age-Restricted)',

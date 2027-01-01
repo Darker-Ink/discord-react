@@ -1,6 +1,7 @@
 import { getOverride, isMuted, isOptInActive, isThread, type Channel } from '@discord/core';
 import { useMemo } from 'react';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
+import { useListedThreads } from '@/features/channel-list/hooks/useListedThreads';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
@@ -19,17 +20,6 @@ const compareJoins = (a: Channel, b: Channel) => {
   return first === second ? 0 : first - second;
 };
 
-/** Active threads that the user joined and the one that's open. */
-const useThreads = (guildId: string, selectedId: string | null) => {
-  return useClientStore('channels', ({ byGuild }) => {
-    return Object.values(byGuild[guildId] ?? {}).filter((channel) => {
-      const isFollowed = channel.member && !channel.thread_metadata?.archived;
-
-      return isThread(channel) && (isFollowed || channel.id === selectedId);
-    });
-  });
-};
-
 const useUnreads = (guildId: string, channels: Channel[]) => {
   const settings = useGuildSettings(guildId);
   const unreads = useClientStore('guildUnreads', (state) => state.unreads[guildId]?.channels);
@@ -37,11 +27,17 @@ const useUnreads = (guildId: string, channels: Channel[]) => {
   return useMemo(() => {
     return new Map(
       channels.map((channel) => {
-        const { isUnread = false, mentionCount = 0, hasNewMessages = false } = unreads?.[channel.id] ?? {};
+        const {
+          isUnread = false,
+          mentionCount = 0,
+          isLowImportance = false,
+          hasNewMessages = false,
+        } = unreads?.[channel.id] ?? {};
 
         const row: RowUnread = {
           isUnread,
           mentionCount,
+          isLowImportance,
 
           // Channels of a muted category and threads of a muted channel don't look muted.
           isMuted: isMuted(isThread(channel) ? channel.member : getOverride(settings, channel.id)),
@@ -56,7 +52,7 @@ const useUnreads = (guildId: string, channels: Channel[]) => {
 
 export const useListItems = (guildId: string, selectedId: string | null) => {
   const groups = useChannelGroups(guildId);
-  const threads = useThreads(guildId, selectedId);
+  const { threads, parentIds } = useListedThreads(guildId, selectedId);
   const settings = useGuildSettings(guildId);
   const shortcuts = useShortcuts(guildId, groups);
   const voiceStates = useVoiceStates(guildId);
@@ -79,6 +75,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
       shortcuts,
       groups,
       threads: byParent,
+      parentIds,
       voiceStates,
       unreads,
       settings,
@@ -86,5 +83,5 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
       isOptInActive: isOptInOn,
       isVoiceExpanded,
     });
-  }, [shortcuts, groups, threads, voiceStates, unreads, settings, selectedId, isOptInOn, isVoiceExpanded]);
+  }, [shortcuts, groups, threads, parentIds, voiceStates, unreads, settings, selectedId, isOptInOn, isVoiceExpanded]);
 };
