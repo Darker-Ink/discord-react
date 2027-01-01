@@ -49,12 +49,7 @@ export const createSoundsStore = createEventStore<SoundsState>({
     SOUND_CATALOG_CHANGE: ({ sounds }, { catalog }) => ({
       catalog,
 
-      sounds: catalog.value
-        ? {
-            ...sounds,
-            [DEFAULT_SOUNDS]: catalog.value.default_sounds.map((sound) => ({ ...sound, guild_id: DEFAULT_SOUNDS })),
-          }
-        : sounds,
+      sounds: catalog.value ? { ...sounds, [DEFAULT_SOUNDS]: catalog.value.default_sounds } : sounds,
     }),
 
     SOUNDBOARD_SOUNDS: setGuildSounds,

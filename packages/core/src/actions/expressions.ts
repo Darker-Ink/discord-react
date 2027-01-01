@@ -56,6 +56,11 @@ const toSoundBody = ({ name, volume, emojiId, emojiName }: Partial<SoundDetails>
   emoji_name: emojiId ? null : emojiName,
 });
 
+/** They come without the id that stands for no server. */
+const toGlobalSounds = (sounds: SoundboardSound[]) => {
+  return sounds.map((sound) => ({ ...sound, guild_id: DEFAULT_SOUNDS }));
+};
+
 /** A single key, for what there's only one of. */
 const ALL = 'all';
 
@@ -93,7 +98,15 @@ export const createExpressionActions = (context: ActionContext) => {
   const loadCatalog = createLoader<SoundCatalog>(context, {
     get: () => stores.sounds.getState().catalog,
     set: (_key, catalog) => dispatcher.dispatch('SOUND_CATALOG_CHANGE', { catalog }),
-    request: () => rest.get(Routes.expressions.soundCatalog),
+
+    request: async () => {
+      const catalog = await rest.get<SoundCatalog>(Routes.expressions.soundCatalog);
+
+      return {
+        default_sounds: toGlobalSounds(catalog.default_sounds),
+        premium_sounds: toGlobalSounds(catalog.premium_sounds),
+      };
+    },
   });
 
   /** Servers that were asked about in this session. */
