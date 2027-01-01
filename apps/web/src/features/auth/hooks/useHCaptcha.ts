@@ -1,10 +1,9 @@
 import type { CaptchaChallenge } from '@discord-react/core';
 import { useEffect, useRef, useState } from 'react';
-import { loadHCaptcha, type HCaptcha, type HCaptchaOptions } from '@/features/auth/lib/hCaptcha';
+import { loadHCaptcha, type HCaptcha } from '@/features/auth/lib/hCaptcha';
 
 export interface HCaptchaHookOptions {
   challenge: CaptchaChallenge;
-  theme: HCaptchaOptions['theme'];
   onSolve: (solution: string) => void;
 
   /** The user closed the puzzle of an invisible captcha, so nothing is left to click on. */
@@ -12,7 +11,7 @@ export interface HCaptchaHookOptions {
 }
 
 /** Put the ref on an empty element. */
-export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHookOptions) => {
+export const useHCaptcha = ({ challenge, onSolve, onCancel }: HCaptchaHookOptions) => {
   const [isPuzzleOpen, setIsPuzzleOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -41,7 +40,6 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
 
       const id = hCaptcha.render(element, {
         sitekey: siteKey ?? '',
-        theme,
         size: invisible ? 'invisible' : 'normal',
         callback: (solution) => callbacks.current.onSolve(solution),
         'open-callback': () => setIsPuzzleOpen(true),
@@ -56,7 +54,10 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
           }
         },
 
-        'error-callback': prepare,
+        'error-callback': () => {
+          hCaptcha.reset(id);
+          prepare();
+        },
       });
 
       remove = () => hCaptcha.remove(id);
@@ -75,7 +76,7 @@ export const useHCaptcha = ({ challenge, theme, onSolve, onCancel }: HCaptchaHoo
       isGone = true;
       remove?.();
     };
-  }, [challenge, theme]);
+  }, [challenge]);
 
   return { containerRef, isPuzzleOpen };
 };

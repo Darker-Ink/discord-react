@@ -1,6 +1,5 @@
 export interface HCaptchaOptions {
   sitekey: string;
-  theme: 'dark' | 'light';
   size?: 'normal' | 'invisible';
   callback: (solution: string) => void;
   'open-callback': () => void;
@@ -13,6 +12,7 @@ export interface HCaptcha {
   render: (container: HTMLElement, options: HCaptchaOptions) => string;
   setData: (id: string, data: { rqdata: string }) => void;
   execute: (id: string) => void;
+  reset: (id: string) => void;
   remove: (id: string) => void;
 }
 

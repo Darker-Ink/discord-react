@@ -1,4 +1,4 @@
-import { ErrorCode, type Channel } from '@discord-react/core';
+import { ErrorCode, isUnsolvedCaptcha, type Channel } from '@discord-react/core';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { sayAsClyde } from '@/shared/lib/clyde';
@@ -74,7 +74,7 @@ const explain = (channel: Channel, code: number) => {
 client.subscribe('MESSAGE_SEND_FAILED', ({ channelId, error }) => {
   const channel = client.stores.channels.getState().channels[channelId];
 
-  if (!channel || !error?.status || error.status >= FIRST_SERVER_ERROR) {
+  if (!channel || !error?.status || error.status >= FIRST_SERVER_ERROR || isUnsolvedCaptcha(error)) {
     return;
   }
 
