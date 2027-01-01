@@ -1,5 +1,5 @@
 import type { ConnectionState } from '@core/gateway';
-import type { BlockedByAutomod, Message, SendError } from '@core/types';
+import type { BlockedByAutomod, Message, SendError, Profile, ProfileMetadata } from '@core/types';
 import type { SettingsClientEvents } from './client/settings';
 import type { Dispatcher } from './dispatcher';
 import type { GatewayEvents } from './gatewayEvents';
@@ -27,6 +27,15 @@ export interface ClientEvents extends SettingsClientEvents {
   IDLE_CHANGE: { idleSince: number | null };
 
   AFK_CHANGE: { isAfk: boolean };
+
+  /** Without a server when it wasn't opened in one. */
+  PROFILE_LOADED: { userId: string; guildId: string | null; profile: Profile };
+
+  /** `status` is 0 when Discord couldn't be reached. */
+  PROFILE_LOAD_FAILED: { userId: string; guildId: string | null; status: number };
+
+  /** The user changed their own profile, or how it is in one server. */
+  PROFILE_UPDATED: { userId: string; guildId: string | null; metadata: ProfileMetadata };
 
   /** The user isn't in the thread anymore. */
   THREAD_LEAVE: { channelId: string };

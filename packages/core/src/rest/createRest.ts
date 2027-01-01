@@ -81,7 +81,7 @@ export const createRest = ({
 
     const request = async () => {
       const token = options.withoutToken ? null : getToken();
-      const print = options.withoutToken && path !== Routes.experiments ? await fingerprint.get() : undefined;
+      const print = token === null && path !== Routes.experiments ? await fingerprint.get() : undefined;
 
       const response = await fetch(`${endpoints.api}/v${API_VERSION}${path}${toSearch(options.query)}`, {
         method,

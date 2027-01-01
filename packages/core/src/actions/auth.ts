@@ -1,8 +1,8 @@
 import { Routes } from '@core/constants';
-import type { LogoutReason } from '@core/events';
 import { createRemoteAuth, type RemoteAuthState } from '@core/remoteAuth';
 import { createRegistrationActions } from './authRegistration';
 import type { ActionContext } from './context';
+import { createSession } from './session';
 
 export type MfaMethod = 'totp' | 'sms' | 'backup';
 
@@ -48,16 +48,9 @@ const toChallenge = (response: LoginResponse): MfaChallenge => ({
   methods: MFA_METHODS.filter((method) => response[method]),
 });
 
-export const createAuthActions = ({ endpoints, rest, gateway, dispatcher, stores }: ActionContext) => {
-  const start = (token: string) => {
-    dispatcher.dispatch('LOGIN', { token });
-    gateway.connect(token);
-  };
-
-  const end = (reason: LogoutReason) => {
-    gateway.disconnect();
-    dispatcher.dispatch('LOGOUT', { reason });
-  };
+export const createAuthActions = (context: ActionContext) => {
+  const { endpoints, rest } = context;
+  const { start, end, replaceToken } = createSession(context);
 
   return {
     /** Connects with a saved token. */
@@ -83,12 +76,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher, stores
       });
     },
 
-    /** For answers that come with a new token. The old one can stop working. */
-    replaceToken: (token: string) => {
-      if (stores.session.getState().token !== null) {
-        dispatcher.dispatch('LOGIN', { token });
-      }
-    },
+    replaceToken,
 
     /** Forgets the account, without telling Discord. */
     end,
@@ -134,7 +122,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher, stores
     verifyPhone: async (phone: string, code: string) => {
       const { token } = await rest.post<{ token: string }>(Routes.auth.verifyPhone, {
         body: { phone, code },
-        ...FORM_REQUEST,
+        failWhenRateLimited: true,
       });
 
       return token;
@@ -146,7 +134,7 @@ export const createAuthActions = ({ endpoints, rest, gateway, dispatcher, stores
     },
 
     resendPhoneCode: (phone: string) => {
-      return rest.post(Routes.auth.resendPhoneCode, { body: { phone }, ...FORM_REQUEST });
+      return rest.post(Routes.auth.resendPhoneCode, { body: { phone }, failWhenRateLimited: true });
     },
 
     /** Discord sends an email. */

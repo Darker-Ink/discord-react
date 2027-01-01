@@ -1,3 +1,4 @@
+import { createAccountActions } from './account';
 import { createAuthActions } from './auth';
 import { createChannelActions } from './channels';
 import type { ActionContext } from './context';
@@ -12,9 +13,11 @@ import { createStageActions } from './stages';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
 import { createVoiceActions } from './voice';
+import { createUserActions } from './users';
 import { watchMutes } from './watchMutes';
 import { watchOwnPresence } from './watchOwnPresence';
 
+export type * from './account';
 export type { Credentials, MfaChallenge, MfaMethod, PasswordResetMethod } from './auth';
 export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
@@ -33,6 +36,7 @@ export const createActions = (context: ActionContext) => {
   const settings = createSettingsActions(context);
 
   return {
+    account: createAccountActions(context),
     auth: createAuthActions(context),
     messages: createMessageActions(context),
     channels: createChannelActions(context),
@@ -46,5 +50,6 @@ export const createActions = (context: ActionContext) => {
     subscriptions: createSubscriptionActions(context),
     threads: createThreadActions(context),
     voice: createVoiceActions(context),
+    users: createUserActions(context),
   };
 };

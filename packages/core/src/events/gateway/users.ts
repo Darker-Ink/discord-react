@@ -12,5 +12,6 @@ export interface UserEvents {
   RELATIONSHIP_ADD: Relationship & { user?: User };
   RELATIONSHIP_UPDATE: Partial<Relationship> & Pick<Relationship, 'id'>;
   RELATIONSHIP_REMOVE: Pick<Relationship, 'id'>;
+  USER_NOTE_UPDATE: { id: string; note: string };
   USER_SETTINGS_PROTO_UPDATE: { settings: { type: number; proto: string }; partial?: boolean };
 }

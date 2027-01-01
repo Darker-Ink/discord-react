@@ -1,0 +1,41 @@
+import type { User } from './user';
+
+export interface ProfileMetadata {
+  /** Only on the one for a server. */
+  guild_id?: string;
+
+  bio?: string | null;
+  pronouns?: string | null;
+  accent_color?: number | null;
+  banner?: string | null;
+  theme_colors?: [primary: number, accent: number] | null;
+  popout_animation_particle_type?: string | null;
+
+  /** A profile effect or a frame. */
+  collectibles?: { sku_id: string; type: number; expires_at?: string | null }[] | null;
+}
+
+export interface ProfileBadge {
+  id: string;
+  description: string;
+  icon: string;
+  link?: string;
+}
+
+/** What opening someone's profile loads. Only what this client uses itself is typed. */
+export interface Profile {
+  user: User;
+  user_profile?: ProfileMetadata | null;
+  badges?: ProfileBadge[];
+
+  mutual_guilds?: { id: string; nick: string | null }[];
+  mutual_friends?: User[];
+  mutual_friends_count?: number;
+
+  /** For the server that was asked for. */
+  guild_member_profile?: ProfileMetadata | null;
+
+  guild_badges?: ProfileBadge[];
+
+  [name: string]: unknown;
+}

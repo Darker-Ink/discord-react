@@ -10,8 +10,10 @@ import { createMemberListsStore } from './memberLists';
 import { createMembersStore } from './members';
 import { createMessagesStore } from './messages';
 import { createOwnPresenceStore } from './ownPresence';
-import { createPresencesStore } from './presences';
 import { createOwnVoiceStore } from './ownVoice';
+import { createNotesStore } from './notes';
+import { createPresencesStore } from './presences';
+import { createProfilesStore } from './profiles';
 import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
@@ -34,6 +36,8 @@ export const createStores = (dispatcher: AppDispatcher) => {
   const independent = {
     currentUser,
     users: createUsersStore(dispatcher),
+    profiles: createProfilesStore(dispatcher),
+    notes: createNotesStore(dispatcher),
     relationships: createRelationshipsStore(dispatcher),
     presences: createPresencesStore(dispatcher, { currentUser }),
     guilds: createGuildsStore(dispatcher),
