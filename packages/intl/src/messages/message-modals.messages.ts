@@ -101,6 +101,10 @@ export default defineMessages({
   MESSAGE_RATE_LIMITED_HEADER: 'WOAH THERE. WAY TOO SPICY',
   MESSAGE_REMINDERS_CREATE_SUCCESS: 'Reminder added.',
   MESSAGE_REMINDERS_SET_CUSTOM: 'Set Custom Reminder',
+  MESSAGE_REQUESTS_SPAM_HAM_MODAL_HEADER: "Confirm this isn't spam",
+  MESSAGE_REQUESTS_SPAM_HAM_MODAL_SUBHEADER: "Are you sure this message isn't spam?",
+  MESSAGE_REQUESTS_SPAM_HAM_OPT_OUT: "Don't show this again",
+  MESSAGE_REQUESTS_SPAM_HAM_TOGGLE: 'Help improve our spam filter by forwarding this message to Discord',
   MODIFY_FOLLOWED_NEWS_HEADER: 'Are you sure?',
   NEVER_MIND: 'Never mind',
   NUM_ATTACHMENTS: '{count, plural, one {# file} other {# files}}',
@@ -108,6 +112,19 @@ export default defineMessages({
   NUM_IMAGES_VIDEOS:
     '{image_count, plural, one {# image} other {# images}}, {video_count, plural, one {# video} other {# videos}}',
   NUM_VIDEOS: '{count, plural, one {# video} other {# videos}}',
+  OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_ADULT_V3:
+    'We automatically detect and filter some media that may be sensitive. You can manage this filter in your Messaging Permissions > Content Filters settings or learn more about this [here](handleOnHelpCenterHook).',
+  OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V2:
+    'We automatically detect and filter media that may be sensitive to help protect people on Discord who are under 18. If we put you in the wrong age group, you can update your age or contact us.',
+  OBSCURED_CONTENT_LEARN_MORE_DISMISS: 'Dismiss',
+  OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE: 'Did we make a mistake? [Let us know](handleFalsePositiveHook)',
+  OBSCURED_CONTENT_LEARN_MORE_HEADER: 'Why we hide some media',
+  OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA: 'Mark as Not Sensitive',
+  OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2:
+    'Help improve our sensitive content filters by forwarding this media to Discord.',
+  OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER: 'Mark as not sensitive',
+  OBSCURED_CONTENT_MARK_FALSE_POSITIVE_SUCCESS: 'Thanks for letting us know!',
+  OBSCURED_CONTENT_UPDATE_SETTINGS_CTA: 'Go to Settings',
   OVERLAY_LINK_ALERT_BODY: "You're about to open this link in an external browser. Do you want to continue?",
   OVERLAY_LINK_ALERT_SECONDARY: "Open and don't bother me again.",
   OVERLAY_LINK_ALERT_TITLE: 'Hold Up!',
@@ -173,6 +190,12 @@ export default defineMessages({
   SEARCH_FILTERS_MODAL_FILTER_TOO_LONG_ALERT_BODY: 'You have reached the maximum length for a search query.',
   SEARCH_FILTERS_MODAL_FILTER_TOO_LONG_ALERT_CONFIRM_TEXT: 'Back to editing',
   SEARCH_FILTERS_MODAL_FILTER_TOO_LONG_ALERT_TITLE: 'Unable to add filter',
+  SENDER_BLOCKED_MEDIA_BOT_GUILD_MESSAGE_V2:
+    'Your message could not be sent. Discord detected that it may contain sensitive content, which is not allowed in this server.',
+  SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_BODY:
+    "We don't store blocked media permanently. Since this media was uploaded a while ago, the option to mark it as not sensitive has expired.",
+  SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_HEADER: 'Unable to Mark as Not Sensitive',
+  SENDER_BLOCKED_MEDIA_FALSE_POSITIVE_SELECT_LABEL: 'Select media that was flagged incorrectly',
   SPOILER_MARK_SELECTED: 'Mark as spoiler',
   SUPPRESS_EMBED_BODY: 'This will remove all embeds on this message for everyone.',
   SUPPRESS_EMBED_CONFIRM: 'Remove All Embeds',

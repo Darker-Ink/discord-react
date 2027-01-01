@@ -1,8 +1,7 @@
-import { Modal, TextButton, type ModalAction, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { Modal, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { openLink } from '@/features/message-modals/lib/links';
 import { helpArticle } from '@/shared/lib/helpArticle';
-
-const HELP_ARTICLE = helpArticle('18210995019671');
 
 interface WhyMediaIsHiddenModalProps extends ModalRenderProps {
   /** Teens can't change the filter. */
@@ -20,7 +19,7 @@ export const WhyMediaIsHiddenModal = ({
   onMarkAsNotSensitive,
   ...props
 }: WhyMediaIsHiddenModalProps) => {
-  const learnMore = () => openLink(HELP_ARTICLE);
+  const learnMore = () => openLink(helpArticle('18210995019671'));
 
   const closeAnd = (action: () => void) => () => {
     void props.onClose();
@@ -28,27 +27,21 @@ export const WhyMediaIsHiddenModal = ({
   };
 
   const secondaryAction: ModalAction = onMarkAsNotSensitive
-    ? { text: 'Mark as Not Sensitive', onClick: closeAnd(onMarkAsNotSensitive) }
-    : { text: 'Dismiss', onClick: props.onClose };
+    ? { text: intl.string(t.OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA), onClick: closeAnd(onMarkAsNotSensitive) }
+    : { text: intl.string(t.OBSCURED_CONTENT_LEARN_MORE_DISMISS), onClick: props.onClose };
 
   const primaryAction: ModalAction = isTeen
-    ? { text: 'Learn More', onClick: learnMore }
-    : { text: 'Go to Settings', onClick: closeAnd(onOpenSettings) };
+    ? { text: intl.string(t.LEARN_MORE), onClick: learnMore }
+    : { text: intl.string(t.OBSCURED_CONTENT_UPDATE_SETTINGS_CTA), onClick: closeAnd(onOpenSettings) };
 
   return (
     <Modal
       {...props}
-      title="Why we hide some media"
+      title={intl.string(t.OBSCURED_CONTENT_LEARN_MORE_HEADER)}
       subtitle={
-        isTeen ? (
-          'We automatically detect and filter media that may be sensitive to help protect people on Discord who are under 18. If we put you in the wrong age group, you can update your age or contact us.'
-        ) : (
-          <>
-            We automatically detect and filter some media that may be sensitive. You can manage this filter in your
-            Messaging Permissions &gt; Content Filters settings or learn more about this{' '}
-            <TextButton text="here" textVariant="body-md/normal" onClick={learnMore} />.
-          </>
-        )
+        isTeen
+          ? intl.string(t.OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V2)
+          : intl.format(t.OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_ADULT_V3, { handleOnHelpCenterHook: learnMore })
       }
       actions={[
         { ...secondaryAction, variant: 'secondary' },

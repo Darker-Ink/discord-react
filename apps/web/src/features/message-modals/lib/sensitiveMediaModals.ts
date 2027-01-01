@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { defineAlert, defineModal } from '@/features/modals';
 
 export const sensitiveMediaModals = {
@@ -12,8 +13,7 @@ export const sensitiveMediaModals = {
   ),
 
   tooLateToMarkAsNotSensitive: defineAlert(() => ({
-    title: 'Unable to Mark as Not Sensitive',
-    subtitle:
-      "We don't store blocked media permanently. Since this media was uploaded a while ago, the option to mark it as not sensitive has expired.",
+    title: intl.string(t.SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_HEADER),
+    subtitle: intl.string(t.SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_BODY),
   })),
 };

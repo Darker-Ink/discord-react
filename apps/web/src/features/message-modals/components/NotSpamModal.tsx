@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { confirmations } from '@discord/settings';
 import { Checkbox, Modal, Switch, type ModalRenderProps } from 'discord-mana';
@@ -23,23 +24,23 @@ export const NotSpamModal = ({ onConfirm, ...props }: NotSpamModalProps) => {
   return (
     <Modal
       {...props}
-      title="Confirm this isn't spam"
-      subtitle="Are you sure this message isn't spam?"
+      title={intl.string(t.MESSAGE_REQUESTS_SPAM_HAM_MODAL_HEADER)}
+      subtitle={intl.string(t.MESSAGE_REQUESTS_SPAM_HAM_MODAL_SUBHEADER)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
-        { text: 'Confirm', onClick: confirm },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: props.onClose },
+        { text: intl.string(t.CONFIRM), onClick: confirm },
       ]}
       actionBarInput={
         <Checkbox
           labelType="secondary"
-          label="Don't show this again"
+          label={intl.string(t.MESSAGE_REQUESTS_SPAM_HAM_OPT_OUT)}
           checked={dontShowAgain}
           onChange={setDontShowAgain}
         />
       }
     >
       <Switch
-        label="Help improve our spam filter by forwarding this message to Discord"
+        label={intl.string(t.MESSAGE_REQUESTS_SPAM_HAM_TOGGLE)}
         checked={shouldForward}
         onChange={setShouldForward}
       />

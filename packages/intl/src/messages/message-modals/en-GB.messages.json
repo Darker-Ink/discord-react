@@ -20,6 +20,7 @@
   "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "This message will be sent to **{numGuildsFollowing, plural, one {# server} other {# servers}}** following this channel. You can edit or delete this message later and it will update correspondingly in each following server.",
   "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Uh-oh, a pop-up box.",
   "SCHEDULED_MESSAGES_TOO_MANY_BODY": "You’ve reached the limit of {max, number} scheduled messages. Cancel one to schedule another.",
+  "SENDER_BLOCKED_MEDIA_EXPIRED_ERROR_BODY": "We don’t store blocked media permanently. Since this media was uploaded a while ago, the option to mark it as not sensitive has expired.",
   "SUSPICIOUS_DOWNLOAD_WARNING_BODY": "Whoa there! While programs downloaded from the internet may be beneficial, this type of file can damage your device or steal your personal data. Make sure to only run executables from developers that you trust!",
   "SUSPICIOUS_DOWNLOAD_WARNING_TITLE": "Potentially Dangerous Download",
   "TOO_MANY_REACTIONS_ALERT_HEADER": "We appreciate the enthusiasm but...",

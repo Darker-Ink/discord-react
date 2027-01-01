@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { CheckboxGroup, Modal, showToast, type APIAttachment, type ModalRenderProps } from 'discord-mana';
 import { client } from '@/shared/lib/client';
@@ -49,10 +50,10 @@ export const MarkAsNotSensitiveModal = ({
         ? client.reports.reportOwnNotSensitive(message, reported)
         : client.reports.reportNotSensitive(message, reported));
 
-      showToast({ text: 'Thanks for letting us know!', variant: 'success' });
+      showToast({ text: intl.string(t.OBSCURED_CONTENT_MARK_FALSE_POSITIVE_SUCCESS), variant: 'success' });
       props.onClose();
     } catch {
-      showToast({ text: 'Oops, something went wrong...', variant: 'critical' });
+      showToast({ text: intl.string(t.ERROR_GENERIC_TITLE), variant: 'critical' });
     } finally {
       setIsReporting(false);
     }
@@ -61,11 +62,16 @@ export const MarkAsNotSensitiveModal = ({
   return (
     <Modal
       {...props}
-      title="Mark as not sensitive"
-      subtitle="Help improve our sensitive content filters by forwarding this media to Discord."
+      title={intl.string(t.OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER)}
+      subtitle={intl.string(t.OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', disabled: isReporting, onClick: props.onClose },
-        { text: 'Confirm', loading: isReporting, disabled: isReporting || reported.length === 0, onClick: report },
+        { text: intl.string(t.CANCEL), variant: 'secondary', disabled: isReporting, onClick: props.onClose },
+        {
+          text: intl.string(t.CONFIRM),
+          loading: isReporting,
+          disabled: isReporting || reported.length === 0,
+          onClick: report,
+        },
       ]}
     >
       {/* There's nothing to show of an upload that was stopped. */}
@@ -73,7 +79,7 @@ export const MarkAsNotSensitiveModal = ({
 
       {needsSelection && (
         <CheckboxGroup
-          label="Select media that was flagged incorrectly"
+          label={intl.string(t.SENDER_BLOCKED_MEDIA_FALSE_POSITIVE_SELECT_LABEL)}
           options={attachments.map(({ id, filename }) => ({ value: id, label: filename }))}
           selectedValues={selectedIds}
           disabled={isReporting}

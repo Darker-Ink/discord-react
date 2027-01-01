@@ -1,4 +1,5 @@
-import { Modal, Text, TextButton, type ModalRenderProps } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { Modal, Text, type ModalRenderProps } from 'discord-mana';
 
 interface UploadBlockedModalProps extends ModalRenderProps {
   /** Opens "Mark as not sensitive". */
@@ -15,12 +16,12 @@ export const UploadBlockedModal = ({ onReportMistake, ...props }: UploadBlockedM
   return (
     <Modal
       {...props}
-      title="Upload Failed"
-      subtitle="Your message could not be sent. Discord detected that it may contain sensitive content, which is not allowed in this server."
-      actions={[{ text: 'Dismiss', onClick: props.onClose }]}
+      title={intl.string(t.UPLOAD_AREA_UPLOAD_FAILED_TITLE)}
+      subtitle={intl.string(t.SENDER_BLOCKED_MEDIA_BOT_GUILD_MESSAGE_V2)}
+      actions={[{ text: intl.string(t.DISMISS), onClick: props.onClose }]}
     >
       <Text variant="body-md/normal">
-        Did we make a mistake? <TextButton text="Let us know" textVariant="body-md/normal" onClick={reportMistake} />
+        {intl.format(t.OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE, { handleFalsePositiveHook: reportMistake })}
       </Text>
     </Modal>
   );
