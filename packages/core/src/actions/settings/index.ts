@@ -13,6 +13,7 @@ import { createSettingsEditor } from './createSettingsEditor';
 import { createUseRecorder } from './createUseRecorder';
 import { createFavoriteActions } from './favorites';
 import { createStatusActions } from './status';
+import { createSuggestedChannelActions } from './suggestedChannels';
 
 export type { NewCustomStatus, SettableStatus } from './status';
 
@@ -47,6 +48,7 @@ export const createSettingsActions = (context: ActionContext) => {
     ...editor,
     ...createStatusActions(context, editor),
     ...createFavoriteActions(context, editor),
+    ...createSuggestedChannelActions(editor),
     recordUse: createUseRecorder(context, editor),
     get,
     set,

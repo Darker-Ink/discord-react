@@ -4,10 +4,10 @@ import { findHiddenUnread, type HiddenUnread } from '@/features/channel-list/lib
 import type { ListItem } from '@/features/channel-list/lib/listItems';
 
 const isSame = (a: HiddenUnread | null, b: HiddenUnread | null) => {
-  return a?.row === b?.row && a?.position === b?.position && a?.mentionCount === b?.mentionCount;
+  return a?.type === b?.type && a?.row === b?.row && a?.position === b?.position && a?.mentionCount === b?.mentionCount;
 };
 
-/** The unread row to show a bar for. Call `update` when the list scrolls or changes its size. */
+/** The unread row, or the voice channel with people in it, to show a bar for. Call `update` when the list scrolls or changes its size. */
 export const useHiddenUnread = (
   listRef: RefObject<ListScrollerHandle | null>,
   items: ListItem[],

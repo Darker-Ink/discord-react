@@ -1,7 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, Text } from 'discord-mana';
+import { ChevronSmallDownIcon, ChevronSmallUpIcon, Text } from 'discord-mana';
 import { useState } from 'react';
+import { ListBar } from './ListBar';
 import styles from './UnreadBar.module.css';
 
 const ICON_SIZE = { size: 'custom', width: 14, height: 14, color: 'currentColor' } as const;
@@ -34,21 +35,20 @@ export const UnreadBar = ({ position, isShown, mentionCount, text, onClick, clas
   const Icon = position === 'top' ? ChevronSmallUpIcon : ChevronSmallDownIcon;
 
   return (
-    <div className={clsx(styles.container, styles[position])}>
-      <Clickable
-        className={clsx(styles.bar, shownCount > 0 && styles.mentions, !isShown && styles.hidden, className)}
-        aria-hidden={!isShown}
-        onClick={onClick}
-      >
-        {shownCount === 0 && <Icon {...ICON_SIZE} />}
+    <ListBar
+      position={position}
+      isShown={isShown}
+      onClick={onClick}
+      className={clsx(shownCount > 0 && styles.mentions, className)}
+    >
+      {shownCount === 0 && <Icon {...ICON_SIZE} />}
 
-        <Text variant="body-xs/semibold" color="none" lineClamp={1}>
-          {text ??
-            (shownCount === 0
-              ? intl.string(t.NEW_UNREADS)
-              : intl.formatToPlainString(t.NEW_MENTIONS_COUNT, { count: shownCount }))}
-        </Text>
-      </Clickable>
-    </div>
+      <Text variant="body-xs/semibold" color="none" lineClamp={1}>
+        {text ??
+          (shownCount === 0
+            ? intl.string(t.NEW_UNREADS)
+            : intl.formatToPlainString(t.NEW_MENTIONS_COUNT, { count: shownCount }))}
+      </Text>
+    </ListBar>
   );
 };

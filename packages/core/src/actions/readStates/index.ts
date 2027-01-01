@@ -1,4 +1,5 @@
 import type { ActionContext } from '@core/actions/context';
+import type { SettingsActions } from '@core/actions/settings';
 import type { ThreadActions } from '@core/actions/threads';
 import { ReadStateType, Routes } from '@core/constants';
 import { isForum, getSnowflakeAt } from '@core/lib';
@@ -8,10 +9,14 @@ import { createBulkRead } from './createBulkRead';
 import { createMarkUnread } from './markUnread';
 
 /** What the user is looking at is read by itself, see `views`. These are for everything they do on purpose. */
-export const createReadStateActions = (context: ActionContext, threads: ThreadActions) => {
+export const createReadStateActions = (
+  context: ActionContext,
+  threads: ThreadActions,
+  { dismissSuggested }: SettingsActions,
+) => {
   const { rest, dispatcher, stores } = context;
   const acknowledger = createAcknowledger(context);
-  const { readGuilds, readInside } = createBulkRead(context, acknowledger);
+  const { readGuilds, readChannels, readInside } = createBulkRead(context, acknowledger);
 
   cleanUpReadStates(context);
 
@@ -32,6 +37,12 @@ export const createReadStateActions = (context: ActionContext, threads: ThreadAc
     },
 
     markUnread: createMarkUnread(context, acknowledger, threads),
+
+    /** Takes channels that the user didn't pick out of the channel list again, until something new is in them. */
+    clearSuggested: async (guildId: string, channelIds: string[]) => {
+      dismissSuggested(guildId);
+      await readChannels(channelIds);
+    },
 
     /** All channels, joined threads and events of these servers. */
     markGuildsRead: (guildIds: string[]) => readGuilds(guildIds),

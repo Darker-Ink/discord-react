@@ -1,12 +1,15 @@
 import { Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useLocation } from 'wouter';
 import { useDensity } from '@/shared/hooks/useDensity';
 import { UnreadBar } from '@/shared/components/UnreadBar';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
+import { client } from '@/shared/lib/client';
+import { getChannelPath } from '@/shared/lib/routes';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
 import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/rowHeights';
@@ -17,7 +20,10 @@ import { ListMenu } from './ListMenu';
 import styles from './GuildChannels.module.css';
 import { ShortcutRow } from './ShortcutRow';
 import { ThreadRow } from './ThreadRow';
+import { TitleRow } from './TitleRow';
+import { VoiceBar } from './VoiceBar';
 import { VoiceSummary } from './VoiceSummary';
+import { VoiceToggle } from './VoiceToggle';
 import { VoiceUsers } from './VoiceUsers';
 
 /** Keeps the next row in view too when the list scrolls to one. */
@@ -34,6 +40,7 @@ interface GuildChannelsProps {
 
 export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsProps) => {
   const { channelId } = useCurrentRoute();
+  const [, navigate] = useLocation();
   const items = useListItems(guild.id, channelId);
   const density = useDensity();
   const { can } = useGuildPermissions(guild.id);
@@ -50,6 +57,10 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
   const { hiddenUnread, update } = useHiddenUnread(listRef, items, getHeight, bannerHeight);
 
+  const unpickedVoice = useMemo(() => {
+    return items.flatMap((item) => (item.type === 'channel' && item.isUnpickedVoice ? item.states : []));
+  }, [items]);
+
   const scrollToRow = (row: number, animate: boolean) => {
     listRef.current?.scrollToIndex({ section: 0, row, animate, padding: SCROLL_PADDING });
   };
@@ -57,6 +68,19 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   const showUnread = () => {
     if (hiddenUnread) {
       scrollToRow(hiddenUnread.row, true);
+    }
+  };
+
+  const clearSuggested = (channelIds: string[]) => {
+    void client.readStates.clearSuggested(guild.id, channelIds);
+
+    // The open channel leaves the list too.
+    if (channelId && channelIds.includes(channelId)) {
+      const next = items.find((item) => item.type === 'channel' && !channelIds.includes(item.id));
+
+      if (next) {
+        navigate(getChannelPath(guild.id, next.id));
+      }
     }
   };
 
@@ -100,6 +124,12 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
       case 'voiceSummary':
         return <VoiceSummary key={id} {...item} height={height} />;
 
+      case 'voiceToggle':
+        return <VoiceToggle key={id} {...item} height={height} guildId={guild.id} />;
+
+      case 'title':
+        return <TitleRow key={id} {...item} height={height} onClear={clearSuggested} />;
+
       default:
         return <Gap key={id} hasLine={item.type === 'divider'} height={height} />;
     }
@@ -136,10 +166,12 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
         <UnreadBar
           position="bottom"
-          isShown={hiddenUnread?.position === 'bottom'}
+          isShown={hiddenUnread?.type === 'unread' && hiddenUnread.position === 'bottom'}
           mentionCount={hiddenUnread?.mentionCount ?? 0}
           onClick={showUnread}
         />
+
+        <VoiceBar isShown={hiddenUnread?.type === 'voice'} states={unpickedVoice} onClick={showUnread} />
       </div>
 
       {contextMenu}

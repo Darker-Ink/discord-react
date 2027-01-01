@@ -89,6 +89,13 @@ export const createBulkRead = ({ rest, dispatcher, stores, unreads }: ActionCont
       return send([...readChannels(channels), ...readFeatures(guildIds)]);
     },
 
+    /** Only what's unread in them. */
+    readChannels: (channelIds: string[]) => {
+      const { channels } = stores.channels.getState();
+
+      return send(readChannels(channelIds.flatMap((id) => channels[id] ?? [])));
+    },
+
     /** What's in a category or channel: its channels, and the threads that the user joined. */
     readInside: ({ id, guild_id: guildId = DIRECT_MESSAGES }: Channel) => {
       const channels = Object.values(stores.channels.getState().byGuild[guildId] ?? {});

@@ -10,18 +10,27 @@ const SIZES = {
 };
 
 const VOICE_USER_HEIGHT = 32;
+const VOICE_TOGGLE_HEIGHT = 44;
 
 export const getItemHeight = (item: ListItem, density: Density) => {
   const sizes = SIZES[density];
 
   if (item.type === 'voiceUsers') {
-    const rowCount = item.states.length + (item.audienceCount > 0 ? 1 : 0);
+    const rowCount = item.isCompact ? 1 : item.states.length + (item.audienceCount > 0 ? 1 : 0);
 
     return VOICE_USER_HEIGHT * rowCount + sizes.voiceUsersEnd;
   }
 
   if (item.type === 'channel' || item.type === 'thread' || item.type === 'shortcut') {
     return sizes.row;
+  }
+
+  if (item.type === 'title') {
+    return sizes.category;
+  }
+
+  if (item.type === 'voiceToggle') {
+    return VOICE_TOGGLE_HEIGHT;
   }
 
   return sizes[item.type];

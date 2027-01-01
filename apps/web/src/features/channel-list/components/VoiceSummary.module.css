@@ -11,20 +11,6 @@
   color: var(--text-muted);
 }
 
-.avatar {
-  display: block;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-round);
-  object-fit: cover;
-}
-
-/* The next one covers a part of it. */
-.cutAvatar {
-  margin-inline-end: -6px;
-}
-
 .more {
   display: grid;
   place-content: center;

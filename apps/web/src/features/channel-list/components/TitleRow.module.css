@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-inline: var(--space-md) calc(var(--space-md) - var(--space-xs));
+  color: var(--channels-default);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 24px;
+}
+
+.clear {
+  display: grid;
+  place-content: center;
+  height: 24px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.clear:hover {
+  opacity: 1;
+}

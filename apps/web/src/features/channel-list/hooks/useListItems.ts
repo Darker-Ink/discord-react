@@ -1,12 +1,14 @@
-import { getOverride, isMuted, isThread, type Channel } from '@discord/core';
+import { getOverride, isMuted, isOptInActive, isThread, type Channel } from '@discord/core';
 import { useMemo } from 'react';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useGuildSettings } from '@/shared/hooks/useEntities';
+import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { useShortcuts } from '@/features/channel-list/hooks/useShortcuts';
 import { useVoiceStates } from '@/features/channel-list/hooks/useVoiceStates';
-import { createListItems, type RowUnread } from '@/features/channel-list/lib/listItems';
+import { createListItems } from '@/features/channel-list/lib/createListItems';
+import { useIsVoiceExpanded } from '@/features/channel-list/lib/expandedVoice';
+import type { RowUnread } from '@/features/channel-list/lib/listItems';
 
 /** The open thread comes first when the user isn't in it, then the ones that were joined last. */
 const getJoinTime = ({ member }: Channel) => (member ? Date.parse(member.join_timestamp) : Infinity);
@@ -67,10 +69,22 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   }, [groups, threads]);
 
   const unreads = useUnreads(guildId, channels);
+  const isOptInOn = isOptInActive(useGuild(guildId), settings);
+  const isVoiceExpanded = useIsVoiceExpanded(guildId);
 
   return useMemo(() => {
     const byParent = Map.groupBy(threads.toSorted(compareJoins), ({ parent_id: parentId }) => parentId);
 
-    return createListItems({ shortcuts, groups, threads: byParent, voiceStates, unreads, settings, selectedId });
-  }, [shortcuts, groups, threads, voiceStates, unreads, settings, selectedId]);
+    return createListItems({
+      shortcuts,
+      groups,
+      threads: byParent,
+      voiceStates,
+      unreads,
+      settings,
+      selectedId,
+      isOptInActive: isOptInOn,
+      isVoiceExpanded,
+    });
+  }, [shortcuts, groups, threads, voiceStates, unreads, settings, selectedId, isOptInOn, isVoiceExpanded]);
 };

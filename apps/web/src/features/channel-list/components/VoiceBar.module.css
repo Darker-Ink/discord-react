@@ -1,0 +1,4 @@
+.bar {
+  background: var(--notice-background-positive);
+  color: var(--notice-text-positive);
+}

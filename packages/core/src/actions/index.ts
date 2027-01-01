@@ -175,7 +175,7 @@ export const createActions = (context: ActionContext) => {
     privateChannels,
     profileWidgets: createProfileWidgetActions(context, { applications, games }),
     recentActivity: createRecentActivityActions(context),
-    readStates: createReadStateActions(context, threads),
+    readStates: createReadStateActions(context, threads, settings),
     presences: createPresenceActions(context),
     relationships: createRelationshipActions(context),
     reports: createReportActions(context),

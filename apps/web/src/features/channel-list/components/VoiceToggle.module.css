@@ -1,0 +1,4 @@
+.row {
+  box-sizing: border-box;
+  padding: var(--space-xxs) var(--space-8) var(--space-xxs) var(--space-md);
+}

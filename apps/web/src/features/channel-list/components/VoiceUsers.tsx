@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { HeadphonesIcon, Text } from 'discord-mana';
 import type { VoiceUsersItem } from '@/features/channel-list/lib/listItems';
+import { CompactVoiceUsers } from './CompactVoiceUsers';
 import { VoiceUser } from './VoiceUser';
 import styles from './VoiceUsers.module.css';
 
@@ -9,8 +10,8 @@ interface VoiceUsersProps extends VoiceUsersItem {
   height: number;
 }
 
-/** Who is in a voice channel. In a stage, people who only listen are counted. */
-export const VoiceUsers = ({ guildId, states, audienceCount, height }: VoiceUsersProps) => (
+/** In a stage, people who only listen are counted. */
+const VoiceUserList = ({ guildId, states, audienceCount, height }: VoiceUsersProps) => (
   <li className={styles.list} style={{ height }}>
     {states.map((state) => (
       <VoiceUser key={state.user_id} guildId={guildId} state={state} />
@@ -29,3 +30,7 @@ export const VoiceUsers = ({ guildId, states, audienceCount, height }: VoiceUser
     )}
   </li>
 );
+
+/** Who is in a voice channel. */
+export const VoiceUsers = (props: VoiceUsersProps) =>
+  props.isCompact ? <CompactVoiceUsers {...props} /> : <VoiceUserList {...props} />;
