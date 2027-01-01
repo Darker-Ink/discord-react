@@ -1,3 +1,4 @@
+import type { APIUser } from 'discord-api-types/v10';
 import type { RestrictedGuild } from '@core/events';
 import { isEqual, keyById, omit, updateKey } from '@core/lib';
 import type { Guild, Role } from '@core/types';
@@ -42,6 +43,17 @@ const setRole = (state: GuildsState, { guild_id: guildId, role }: { guild_id: st
 /** Roles that didn't change stay the same objects. */
 const mergeRoles = (known: Record<string, Role>, roles: Role[]) => {
   return keyById(roles.map((role) => (isEqual(known[role.id], role) ? known[role.id] : role)));
+};
+
+/** Who made something only comes when it's asked for. */
+const keepAuthors = <Item extends { id: string | null; user?: APIUser }>(known: Item[], items: Item[]) => {
+  const authors = new Map(known.map(({ id, user }) => [id, user]));
+
+  return items.map((item) => {
+    const user = item.user ?? authors.get(item.id);
+
+    return user ? { ...item, user } : item;
+  });
 };
 
 export const createGuildsStore = createEventStore<GuildsState>({
@@ -116,11 +128,11 @@ export const createGuildsStore = createEventStore<GuildsState>({
     },
 
     GUILD_EMOJIS_UPDATE: (state, { guild_id: guildId, emojis }) => {
-      return updateGuild(state, guildId, (guild) => ({ ...guild, emojis }));
+      return updateGuild(state, guildId, (guild) => ({ ...guild, emojis: keepAuthors(guild.emojis, emojis) }));
     },
 
     GUILD_STICKERS_UPDATE: (state, { guild_id: guildId, stickers }) => {
-      return updateGuild(state, guildId, (guild) => ({ ...guild, stickers }));
+      return updateGuild(state, guildId, (guild) => ({ ...guild, stickers: keepAuthors(guild.stickers, stickers) }));
     },
 
     LOGOUT: () => EMPTY,

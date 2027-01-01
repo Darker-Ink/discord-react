@@ -1,6 +1,7 @@
 export * from './categorySync';
 export * from './channelPermissions';
 export * from './emojiPermissions';
+export * from './expressionPermissions';
 export * from './guildPermissions';
 export * from './memberListId';
 export * from './permissionReader';

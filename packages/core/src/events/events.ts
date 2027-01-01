@@ -1,5 +1,6 @@
 import type { ConnectionState } from '@core/gateway';
 import type { Profile, ProfileMetadata } from '@core/types';
+import type { ExpressionClientEvents } from './client/expressions';
 import type { GuildClientEvents } from './client/guilds';
 import type { MemberClientEvents } from './client/members';
 import type { MessageClientEvents } from './client/messages';
@@ -17,6 +18,7 @@ export type LogoutReason = 'user' | 'invalid-token';
 /** Events that don't come from the gateway. Plugins can add their own with declaration merging. */
 export interface ClientEvents
   extends
+    ExpressionClientEvents,
     GuildClientEvents,
     MemberClientEvents,
     MessageClientEvents,

@@ -3,6 +3,7 @@ export * from './channelTypes';
 export * from './chunk';
 export * from './createScheduler';
 export * from './editable';
+export * from './escapeRegExp';
 export * from './loadable';
 export * from './names';
 export * from './limitCalls';

@@ -5,6 +5,7 @@ export * from './constants';
 export * from './endpoints';
 // Keep this as `export *`, or declaration merging into ClientEvents stops working.
 export * from './events';
+export * from './expressions';
 export * from './gateway';
 export * from './guildList';
 export * from './guilds';

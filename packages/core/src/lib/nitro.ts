@@ -3,11 +3,18 @@ import type { Guild, User } from '@core/types';
 
 const ANY_NITRO: number[] = [NitroType.Classic, NitroType.Nitro, NitroType.Basic];
 const FULL_NITRO: number[] = [NitroType.Nitro];
+const NITRO_WITHOUT_CLASSIC: number[] = [NitroType.Nitro, NitroType.Basic];
 
 /** Which kinds of Nitro have each feature. */
 const NITRO_FEATURES = {
   /** Animated emojis, and emojis of other servers. */
   customEmojis: ANY_NITRO,
+
+  /** Stickers of other servers. Classic came before there were any. */
+  customStickers: NITRO_WITHOUT_CLASSIC,
+
+  /** Sounds of other servers. */
+  customSounds: FULL_NITRO,
 
   longMessages: FULL_NITRO,
   colorThemes: FULL_NITRO,

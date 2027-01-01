@@ -8,6 +8,7 @@ import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
 import { createFeatureReadStatesStore } from './featureReadStates';
 import { createGuildsStore } from './guilds';
+import { createExpressionsStore } from './expressions';
 import { createGuildProfilesStore } from './guildProfiles';
 import { createGuildTemplatesStore } from './guildTemplates';
 import { createInvitesStore } from './invites';
@@ -37,11 +38,14 @@ import { createReadStatesStore } from './readStates';
 import { createRelationshipsStore } from './relationships';
 import { createScheduledEventsStore } from './scheduledEvents';
 import { createSessionStore } from './session';
+import { createSoundsStore } from './sounds';
 import { createStageInstancesStore } from './stageInstances';
 import { createSessionsStore } from './sessions';
 import { createSlowmodeStore } from './slowmode';
 import { createThreadMemberListsStore } from './threadMemberLists';
 import { createThreadMembersStore } from './threadMembers';
+import { createStickerPacksStore } from './stickerPacks';
+import { createTopExpressionsStore } from './topExpressions';
 import { createTypingStore } from './typing';
 import { createUploadsStore } from './uploads';
 import { createUsersStore } from './users';
@@ -87,6 +91,9 @@ export const createStores = (dispatcher: AppDispatcher) => {
     voiceEffects: createVoiceEffectsStore(dispatcher),
     ownVoice: createOwnVoiceStore(dispatcher),
     stageInstances: createStageInstancesStore(dispatcher),
+    stickerPacks: createStickerPacksStore(dispatcher),
+    sounds: createSoundsStore(dispatcher),
+    topExpressions: createTopExpressionsStore(dispatcher),
     guildProfiles: createGuildProfilesStore(dispatcher),
     welcomeScreens: createWelcomeScreensStore(dispatcher),
     memberVerification: createMemberVerificationStore(dispatcher),
@@ -120,6 +127,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     guildList: createGuildListStore(independent),
     guildUnreads: createGuildUnreadsStore({ ...independent, readStates, featureReadStates }, readers),
     voiceParticipants: createVoiceParticipantsStore(independent),
+    expressions: createExpressionsStore(independent),
 
     // Last, so everything is there when it says the client is ready.
     session: createSessionStore(dispatcher),

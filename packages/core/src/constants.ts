@@ -591,6 +591,9 @@ export const Routes = {
     topSounds: (guildId: string) => route`/guilds/${guildId}/top-soundboard-sounds`,
     defaultSounds: '/soundboard-default-sounds',
 
+    /** The default ones, and those for people with Nitro. */
+    soundCatalog: '/soundboard-sounds/catalog',
+
     soundGuild: (soundId: string, channelId: string) => route`/soundboard-sounds/${soundId}/guild/${channelId}`,
   },
 
@@ -902,6 +905,23 @@ export const BOOST_LEVEL_LIMITS: readonly BoostLevelLimits[] = [
     stageVideoUsers: 300,
   },
 ];
+
+/** Where a server's id goes for the sounds that everyone has. */
+export const DEFAULT_SOUNDS = '0';
+
+/** Sizes are in bytes, lengths in characters. */
+export const ExpressionLimits = {
+  EmojiFile: 256 * 1024,
+  EmojiName: 32,
+  StickerFile: 512 * 1024,
+  StickerName: 30,
+  StickerDescription: 100,
+  SoundFile: 512 * 1024,
+  SoundName: 32,
+
+  /** In seconds. */
+  SoundDuration: 5.2,
+} as const;
 
 // Permissions
 

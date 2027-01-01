@@ -10,6 +10,7 @@ import { createGuildListActions } from './guildList';
 import { createDraftActions } from './drafts';
 import { createGuildSettingsActions } from './guildSettings';
 import { createIdleActions } from './idle';
+import { createExpressionActions } from './expressions';
 import { createGuildTemplateActions } from './guildTemplates';
 import { createIncidentActions } from './incidents';
 import { createInviteActions } from './invites';
@@ -46,6 +47,7 @@ export type { ClientStorage } from './context';
 export type { LocationMetadata, Registration } from './authRegistration';
 export * from './loginIssues';
 export type { Load } from './createLoader';
+export type { EmojiSource, NewEmoji, SoundDetails, SourceGuild, StickerDetails } from './expressions';
 export type { TemplateDetails } from './guildTemplates';
 export type { IncidentActions } from './incidents';
 export type { InviteOptions } from './invites';
@@ -86,6 +88,7 @@ export const createActions = (context: ActionContext) => {
     guilds: createGuildSettingsActions(context),
     idle: createIdleActions(context),
     interactions: createInteractionActions(context),
+    expressions: createExpressionActions(context),
     guildTemplates: createGuildTemplateActions(context),
     incidents: createIncidentActions(context),
     invites: createInviteActions(context),
