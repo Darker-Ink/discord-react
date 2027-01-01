@@ -1,6 +1,6 @@
+import { RelationshipType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useEffect, useId } from 'react';
-import { useHasPeople } from '@/features/friends/hooks/useHasPeople';
 import { setFriendsTab, useFriendsTab } from '@/features/friends/lib/friendsTab';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -10,23 +10,28 @@ import { FriendsHeader } from './FriendsHeader';
 import styles from './FriendsScreen.module.css';
 import { PeopleList } from './PeopleList';
 
+const GAME_LISTS = ['friends', 'incoming', 'outgoing', 'spam', 'ignoredRequests'] as const;
+
 /** What's at /channels/@me: everyone the user knows, and what they're doing. */
 export const FriendsScreen = () => {
   const titleId = useId();
   const panelId = useId();
   const tab = useFriendsTab();
 
-  const hasPeople = useHasPeople(['friends', 'incoming', 'outgoing', 'spam', 'ignoredRequests']);
-  const hasBlocked = useClientStore('friends', ({ blocked }) => blocked.length > 0);
-  const isAlone = !hasPeople && !hasBlocked;
+  const hasGamePeople = useClientStore('gameFriends', (state) => GAME_LISTS.some((list) => state[list].length > 0));
+
+  // Not from the friends store, which is filled a moment after the page first shows.
+  const isAlone = useClientStore('relationships', ({ relationships }) => {
+    return !Object.values(relationships).some(({ type }) => type !== RelationshipType.None);
+  });
 
   usePageTitle({ location: intl.string(t.FRIENDS) });
 
   useEffect(() => {
-    if (isAlone) {
+    if (isAlone && !hasGamePeople) {
       setFriendsTab('add');
     }
-  }, [isAlone]);
+  }, [isAlone, hasGamePeople]);
 
   return (
     <main className={styles.screen} aria-label={intl.string(t.FRIENDS)}>
