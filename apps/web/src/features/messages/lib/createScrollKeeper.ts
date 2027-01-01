@@ -287,6 +287,13 @@ export const createScrollKeeper = ({ elements, isMessage, onEndChange, onArrive 
 
     isAnimating: () => getDestination !== null,
 
+    /** Ends an animation where it is, like when the user scrolls. */
+    stop: () => {
+      if (getDestination) {
+        elements.scroller?.spring.cancel();
+      }
+    },
+
     /** The messages in view, from top to bottom, and how far the first one is from the top of the view. */
     getView: () => {
       const anchor = anchors.find(({ top }) => top >= last.scrollTop) ?? anchors.at(0);

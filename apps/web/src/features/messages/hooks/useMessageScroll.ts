@@ -10,7 +10,7 @@ import { getSavedPosition, savePosition, type SavedPosition } from '@/features/m
 import { client } from '@/shared/lib/client';
 import type { HistoryLoader } from './useHistory';
 import type { Jump } from './useJump';
-import { useScrollbarDrag } from './useScrollbarDrag';
+import { useScrollGestures } from './useScrollGestures';
 
 /** With more messages than this, the ones that are far from the view are taken out. */
 const MAX_SHOWN = 150;
@@ -75,7 +75,7 @@ export const useMessageScroll = ({ channelId, history, loader, jump }: MessageSc
     });
   });
 
-  useScrollbarDrag(elements, pages.setDragging);
+  useScrollGestures({ elements, onStart: keeper.stop, onDragChange: pages.setDragging });
 
   const loadIfNeeded = useCallback(() => {
     if (isPositioned.current && !keeper.isAnimating()) {
