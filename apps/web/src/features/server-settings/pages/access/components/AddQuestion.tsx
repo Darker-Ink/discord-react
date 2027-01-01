@@ -25,7 +25,7 @@ export const AddQuestion = ({ hasRules, onAdd }: AddQuestionProps) => {
               key={type}
               id={type}
               label={intl.string(QUESTION_TYPES[type].label)}
-              leadingAccessory={{ type: 'icon', icon: QUESTION_TYPES[type].icon }}
+              icon={QUESTION_TYPES[type].icon}
               action={() => openNewQuestion(type, onAdd)}
             />
           ))}

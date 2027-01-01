@@ -2,9 +2,9 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 200px;
-  min-width: 254px;
-  min-height: 266px;
+  align-self: flex-start;
+  width: 254px;
+  height: 266px;
   overflow: hidden;
   border-radius: var(--radius-sm);
   background-color: var(--background-surface-high);

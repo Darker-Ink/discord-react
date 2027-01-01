@@ -23,3 +23,7 @@
 .upload {
   position: relative;
 }
+
+.narrow {
+  padding-inline-end: 48px;
+}

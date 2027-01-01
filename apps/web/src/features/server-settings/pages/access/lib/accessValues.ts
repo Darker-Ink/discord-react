@@ -101,8 +101,8 @@ const hasProfileButton = (profile: GuildProfile | undefined) => {
 };
 
 const toDiscoveryValues = ({ guild, metadata }: Pick<SavedAccess, 'guild' | 'metadata'>): DiscoveryValues => ({
-  splash: guild.discovery_splash,
-  description: guild.description,
+  splash: guild.discovery_splash ?? null,
+  description: guild.description ?? null,
   language: guild.preferred_locale,
   categoryId: metadata?.primary_category_id ?? 0,
   tags: metadata?.keywords ?? [],

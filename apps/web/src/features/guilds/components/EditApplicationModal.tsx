@@ -1,6 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import { Clickable, Modal, Text, type ModalRenderProps } from 'discord-mana';
+import { Modal, Text, type ModalRenderProps } from 'discord-mana';
 import styles from './EditApplicationModal.module.css';
+import { ReviewApplicationsLink } from './ReviewApplicationsLink';
 
 interface EditApplicationModalProps extends ModalRenderProps {
   /** How many wait for an answer. */
@@ -36,11 +37,7 @@ export const EditApplicationModal = ({ count, onConfirm, onReview, ...modalProps
         {intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_EDIT_WARNING_DESCRIPTIONG)}
       </Text>
 
-      <Clickable className={styles.link} onClick={closeAnd(onReview)}>
-        <Text variant="body-sm/normal" color="text-link">
-          {intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_APPLICATIONS_TITLE)}
-        </Text>
-      </Clickable>
+      <ReviewApplicationsLink textVariant="body-sm/normal" onClick={closeAnd(onReview)} />
     </Modal>
   );
 };

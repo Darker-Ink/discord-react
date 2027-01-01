@@ -85,6 +85,8 @@
   "SAFETY_REMOVE_RISKY_PERMS_MODAL_SUBTITLE": "With one easy click, you can disable risky permissions for the @everyone role",
   "SERVER_DISCOVERY_REACHED_MAX_TAGS": "Cannot add any more tags.",
   "SERVER_DISCOVERY_SUBCATEGORY_INPUT_SUBLABEL": "Get more specific if you want. You can add up to 5.",
+  "SERVER_DISCOVERY_SUGGESTED_TAG_FOOTBALL": "american-football",
+  "SERVER_DISCOVERY_SUGGESTED_TAG_SOCCER": "football",
   "SERVER_DISCOVERY_TAGS_INPUT_SUBLABEL": "In Server Discovery, you can search by name, description and tags. You can add up to 10.",
   "TRANSFER_OWNERSHIP_PROTECTED_GUILD_LINK_PAUSED": "Partnered or Verified servers must reach out to the [Community team]({ticketUrl}) for ownership transfer requests. However, our Partner and Verified Server Programmes are currently paused and not able to handle any requests.",
   "TRANSFER_OWNERSHIP_SERVER_SUBSCRIPTION_GUILD": "You are transferring a server with Server Monetisation enabled. Please also read our [Support Article]({server_subscription_owner_transfer_article}).",

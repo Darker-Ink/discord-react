@@ -12,7 +12,7 @@ export const ExpressionPart = () => {
   } = useDiscoveryValues();
 
   return (
-    <div>
+    <div className={styles.narrow}>
       <PartTitle
         title={intl.string(t.GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_TITLE)}
         description={intl.string(t.GUILD_SETTINGS_DISCOVERY_EMOJI_DISCOVERABILITY_DESCRIPTION)}

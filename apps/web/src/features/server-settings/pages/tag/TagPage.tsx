@@ -95,7 +95,12 @@ const TagEditor = ({ profile }: { profile: GuildProfile }) => {
           <div className={styles.preview}>
             <TagPreview
               guildId={profile.id}
-              tag={{ guildTag: values.tag || SAMPLE_TAG, guildBadge: toBadgeValue(values), badgeSize: 12 }}
+              tag={{
+                guildTag: values.tag || SAMPLE_TAG,
+                guildBadge: toBadgeValue(values),
+                badgeSize: 12,
+                badgeClassName: styles.badge,
+              }}
             />
           </div>
 

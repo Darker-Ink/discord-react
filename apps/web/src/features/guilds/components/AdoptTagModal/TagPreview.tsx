@@ -56,7 +56,7 @@ export const TagPreviewMessage = ({ avatar, name, color, decoration, content, cl
 
 interface TagPreviewProps {
   guildId: string;
-  tag: Pick<GuildTagChipProps, 'guildTag' | 'guildBadge' | 'badgeSize'>;
+  tag: Pick<GuildTagChipProps, 'guildTag' | 'guildBadge' | 'badgeSize' | 'badgeClassName'>;
 }
 
 /** A conversation where someone shows off the tag. */
