@@ -85,6 +85,9 @@ export const InvitePeopleModal = ({
   const linkCode = vanityCode ?? code;
   const url = getInviteUrl(linkCode ?? '', target);
 
+  // Discord leaves out everything about the link when there can't be one.
+  const linkSettings = canCreate && (code || error === undefined) ? settings : undefined;
+
   const { sentIds, send } = useSentInvites(url);
   const text = getInviteText({ guild, channel, target, isOwner });
   const hasSuggestions = suggestions.length > 0;
@@ -113,15 +116,13 @@ export const InvitePeopleModal = ({
     <InviteLinkField
       label={hasSuggestions ? text.linkLabel : undefined}
       url={url}
-      hasCode={Boolean(linkCode)}
       autoFocus={hasSuggestions}
-      settings={settings}
-      isVanityUrl={Boolean(vanityCode)}
-      canSkipApplication={canCreate && canKick && hasApplications}
+      settings={linkSettings}
+      canSkipApplication={canKick && hasApplications}
       error={error}
       onViewInvites={canManage ? viewInvites : undefined}
       onChange={changeSettings}
-      onEdit={hasSuggestions && canCreate ? () => setEditing(true) : undefined}
+      onEdit={hasSuggestions ? () => setEditing(true) : undefined}
     />
   );
 
@@ -140,7 +141,7 @@ export const InvitePeopleModal = ({
       {...pageProps}
       text={text.shareText}
       linkField={linkField}
-      settings={canCreate && (linkCode || error === undefined) ? settings : undefined}
+      settings={linkSettings}
       onChange={changeSettings}
       onEdit={() => setEditing(true)}
     />

@@ -44,7 +44,6 @@ export default defineMessages({
   INVITE_SHARE_LINK_TO_STREAM: 'Share this link with others to grant access to this server and watch the stream',
   INVITE_STREAM_FOOTER_LINK_HEADER: 'Or, send a stream invite link to a friend',
   INVITE_STREAM_HEADER: 'Invite to Stream',
-  INVITE_VANITY_URL_USED: "Using this server's custom invite link.",
   LINK_SETTINGS: 'Link Settings',
   MAX_AGE_NEVER: 'Never',
   MAX_NUMBER_OF_USES: 'Max Number of Uses',

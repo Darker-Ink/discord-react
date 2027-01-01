@@ -7,15 +7,10 @@ import { InviteError } from './InviteError';
 interface InviteLinkFieldProps {
   label?: string;
   url: string;
-
-  /** Without one there's only the address of Discord's invites. */
-  hasCode: boolean;
-
   autoFocus?: boolean;
-  settings: InviteSettings;
 
-  /** The server's own link. It has no settings. */
-  isVanityUrl: boolean;
+  /** Left out when the user can't make a link, or Discord wouldn't. */
+  settings?: InviteSettings;
 
   /** Shows "Bypass Join Applications". */
   canSkipApplication: boolean;
@@ -34,10 +29,8 @@ interface InviteLinkFieldProps {
 export const InviteLinkField = ({
   label,
   url,
-  hasCode,
   autoFocus,
   settings,
-  isVanityUrl,
   canSkipApplication,
   error,
   onViewInvites,
@@ -48,7 +41,7 @@ export const InviteLinkField = ({
     <Stack gap={16}>
       <CopyField value={url} autoFocus={autoFocus} />
 
-      {canSkipApplication && (
+      {settings && canSkipApplication && (
         <Switch
           label={intl.string(t.BYPASS_JOIN_APPLICATIONS)}
           description={intl.string(t.BYPASS_JOIN_APPLICATIONS_EXPLAINER)}
@@ -57,10 +50,9 @@ export const InviteLinkField = ({
         />
       )}
 
-      {(hasCode || error === undefined) && (
+      {settings && (
         <Text variant="body-xs/normal" color="text-muted">
-          {isVanityUrl ? intl.string(t.INVITE_VANITY_URL_USED) : describeExpiry(settings)}{' '}
-          {onEdit && !isVanityUrl && <Anchor onClick={onEdit}>{intl.string(t.INVITE_EDIT_LINK)}</Anchor>}
+          {describeExpiry(settings)} {onEdit && <Anchor onClick={onEdit}>{intl.string(t.INVITE_EDIT_LINK)}</Anchor>}
         </Text>
       )}
 
