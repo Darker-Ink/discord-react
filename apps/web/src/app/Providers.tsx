@@ -1,7 +1,13 @@
 import { useMemo, type ReactNode } from 'react';
 import { useIntlRevision } from '@discord/i18n';
 import { accessibility, appearance } from '@discord/settings';
-import { AppRoot, DisplayNameStylesContext, EmojiProvider, MediaContextProvider } from 'discord-mana';
+import {
+  AppRoot,
+  DisplayNameStylesContext,
+  EmojiProvider,
+  MediaContextProvider,
+  MessageTimestampContext,
+} from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ManaLanguage, useManaLanguage } from '@/features/language';
 import { renderTextFile } from '@/features/text-files';
@@ -12,6 +18,7 @@ import { getEmojiSprite } from '@/shared/lib/emojiSheets';
 import { LOGIN_PATH, REGISTER_PATH } from '@/shared/lib/routes';
 import { useAccessibilityProps } from './useAccessibilityProps';
 import { useMediaSettings } from './useMediaSettings';
+import { useTimestampDisplay } from './useTimestampDisplay';
 import { PLATFORM } from './window/platform';
 
 /** People come here to fill in a form. */
@@ -32,6 +39,8 @@ export const Providers = ({ children }: ProvidersProps) => {
   const intlRevision = useIntlRevision();
   const manaLanguage = useManaLanguage();
 
+  const timestampDisplay = useTimestampDisplay();
+
   const displayNameStyles = accessibility.use('displayNameStyles');
   const displayNameStylesContext = useMemo(() => ({ enabled: displayNameStyles }), [displayNameStyles]);
 
@@ -41,18 +50,20 @@ export const Providers = ({ children }: ProvidersProps) => {
       <MediaContextProvider renderTextFile={renderTextFile} {...mediaSettings}>
         <EmojiProvider getImage={getEmojiImage} getSprite={getEmojiSprite}>
           <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
-            <AppRoot
-              key={intlRevision}
-              theme={theme}
-              clientTheme={clientTheme}
-              density={density}
-              platform={PLATFORM}
-              isFirstTabMoving={FORM_PATHS.has(path)}
-              {...accessibilityProps}
-              manaContext={manaLanguage}
-            >
-              {children}
-            </AppRoot>
+            <MessageTimestampContext value={timestampDisplay}>
+              <AppRoot
+                key={intlRevision}
+                theme={theme}
+                clientTheme={clientTheme}
+                density={density}
+                platform={PLATFORM}
+                isFirstTabMoving={FORM_PATHS.has(path)}
+                {...accessibilityProps}
+                manaContext={manaLanguage}
+              >
+                {children}
+              </AppRoot>
+            </MessageTimestampContext>
           </DisplayNameStylesContext.Provider>
         </EmojiProvider>
       </MediaContextProvider>

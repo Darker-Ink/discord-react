@@ -10,26 +10,40 @@ const getDaysFromNow = (date: Date) => getLocalDay(date) - getLocalDay(new Date(
 
 type CalendarDay = 'lastDay' | 'sameDay' | 'nextDay' | 'sameElse';
 
-const formatDay = (date: Date, day: CalendarDay) =>
-  formatDate(date, moment.localeData().calendar(day, moment(date), moment()));
+const formatDay = (date: Date, day: CalendarDay, hasSeconds = false) => {
+  const format = moment.localeData().calendar(day, moment(date), moment());
+
+  return formatDate(date, hasSeconds ? format.replace('LT', 'LTS') : format);
+};
+
+interface CalendarTimeOptions {
+  /** Leaves out "Today at". */
+  timeOnlyToday?: boolean;
+
+  hasSeconds?: boolean;
+}
 
 /** "Today at 4:20 PM", "Yesterday at …", "Tomorrow at …", otherwise the short date (and the time when it's past). */
-export const formatCalendarTime = (date: Date, { timeOnlyToday = false } = {}) => {
+export const formatCalendarTime = (
+  date: Date,
+  { timeOnlyToday = false, hasSeconds = false }: CalendarTimeOptions = {},
+) => {
   const days = getDaysFromNow(date);
+  const time = hasSeconds ? 'LTS' : 'LT';
 
   if (days < -1) {
-    return formatDate(date, 'L LT');
+    return formatDate(date, `L ${time}`);
   }
 
   if (days === -1) {
-    return formatDay(date, 'lastDay');
+    return formatDay(date, 'lastDay', hasSeconds);
   }
 
   if (days === 0) {
-    return timeOnlyToday ? formatDate(date, 'LT') : formatDay(date, 'sameDay');
+    return timeOnlyToday ? formatDate(date, time) : formatDay(date, 'sameDay', hasSeconds);
   }
 
-  return formatDay(date, days === 1 ? 'nextDay' : 'sameElse');
+  return formatDay(date, days === 1 ? 'nextDay' : 'sameElse', hasSeconds);
 };
 
 /** The time today, "Yesterday at …", the weekday in the last week, otherwise the short date. */

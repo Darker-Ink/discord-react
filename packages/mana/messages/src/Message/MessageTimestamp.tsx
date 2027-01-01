@@ -1,22 +1,36 @@
 import { memo, useMemo, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { formatCalendarTime, formatDate, Tooltip } from '@discord-mana/components';
+import { useMessageTimestampDisplay } from './timestampDisplay';
 import styles from './Message.module.css';
 
 // Compact timestamps get a width class so they line up: "4:20 PM" vs "12:00 PM" vs 24h and Asian locales.
-const getCompactWidthClass = (formatted: string) =>
-  /(AM|PM)$/.test(formatted)
-    ? styles.latin24CompactTimeStamp
-    : formatted.length <= 5
-      ? styles.latin12CompactTimeStamp
-      : styles.asianCompactTimeStamp;
+const getCompactWidthClass = (formatted: string, hasSeconds: boolean) => {
+  if (hasSeconds) {
+    return /^[\d:.]+$/.test(formatted) ? styles.latin24CompactTimeStamp : styles.asianCompactTimeStamp;
+  }
+
+  if (/(AM|PM)$/.test(formatted)) {
+    return styles.latin24CompactTimeStamp;
+  }
+
+  return formatted.length <= 5 ? styles.latin12CompactTimeStamp : styles.asianCompactTimeStamp;
+};
+
+const getTimeFormat = (hasSeconds: boolean) => (hasSeconds ? 'LTS' : 'LT');
 
 /**
  * The width class compact lines without their own timestamp (reply bars, "used /command") take, so their content
  * lines up with the messages' timestamps: the current time's width in the viewer's format.
  */
-export const useCompactTimestampWidthClass = (compact: boolean) =>
-  useMemo(() => (compact ? getCompactWidthClass(formatDate(new Date(), 'LT')) : null), [compact]);
+export const useCompactTimestampWidthClass = (compact: boolean) => {
+  const { hasSeconds } = useMessageTimestampDisplay();
+
+  return useMemo(
+    () => (compact ? getCompactWidthClass(formatDate(new Date(), getTimeFormat(hasSeconds)), hasSeconds) : null),
+    [compact, hasSeconds],
+  );
+};
 
 export interface MessageTimestampProps {
   /** ISO 8601 timestamp or Date. */
@@ -46,18 +60,25 @@ export const MessageTimestamp = memo(
     isEdited: _isEdited = false,
     tooltipPosition,
   }: MessageTimestampProps) => {
+    const { hasSeconds, isAlwaysShown } = useMessageTimestampDisplay();
     const date = useMemo(() => new Date(timestamp), [timestamp]);
     const long = useMemo(() => formatDate(date, 'LLLL'), [date]);
     const formatted = useMemo(
-      () => (compact ? formatDate(date, 'LT') : formatCalendarTime(date, { timeOnlyToday: true })),
-      [date, compact],
+      () =>
+        compact
+          ? formatDate(date, getTimeFormat(hasSeconds))
+          : formatCalendarTime(date, { timeOnlyToday: true, hasSeconds }),
+      [date, compact, hasSeconds],
     );
-    const widthClass = useMemo(() => (compact ? getCompactWidthClass(formatted) : null), [compact, formatted]);
+    const widthClass = useMemo(
+      () => (compact ? getCompactWidthClass(formatted, hasSeconds) : null),
+      [compact, formatted, hasSeconds],
+    );
     return (
       <span
         className={clsx(className, widthClass, {
           [styles.timestamp]: true,
-          [styles.timestampVisibleOnHover]: isVisibleOnlyOnHover,
+          [styles.timestampVisibleOnHover]: isVisibleOnlyOnHover && !isAlwaysShown,
           [styles.timestampInline]: isInline,
           [styles.alt]: cozyAlt,
         })}
