@@ -6,6 +6,7 @@ import { Emoji, getDefaultAvatarURL, type APIResolvedChannel, type APIResolvedUs
 import { useEditorContext } from '../../core/context';
 import { getUserTag } from '../../core/serialize';
 import type { CustomEmojiElement, EmojiElement, TimestampElement } from '../../core/types';
+import { useChatInputI18n } from '../../i18n/chatInputI18n';
 import inlineStyles from './inlineElements.module.css';
 import tooltipStyles from './userTooltip.module.css';
 
@@ -124,9 +125,10 @@ const ENHANCED_ROLE_COLORS = 'ENHANCED_ROLE_COLORS';
 const hex = (color: number | null | undefined) => (color == null ? null : `#${color.toString(16).padStart(6, '0')}`);
 
 export const RoleMentionPill = ({ id }: { id: string }) => {
+  const text = useChatInputI18n();
   const { resolvers, guildId, channelId } = useEditorContext();
   const role = guildId != null ? resolvers.resolveRole?.(id) : null;
-  if (role == null) return <span>@unknown-role</span>;
+  if (role == null) return <span>@{text.UNKNOWN_ROLE_PLACEHOLDER}</span>;
   const hasColor = role.color != null && role.color !== 0;
   const guild = guildId != null ? resolvers.resolveGuild?.(guildId) : null;
   const gradient: RoleColorStrings | null =
@@ -206,14 +208,15 @@ const channelIconType = (channel: APIResolvedChannel) => {
 };
 
 export const ChannelMentionPill = ({ id }: { id: string }) => {
+  const text = useChatInputI18n();
   const { resolvers } = useEditorContext();
   const channel = resolvers.resolveChannel?.(id);
-  let name = 'unknown';
+  let name = text.UNKNOWN_CHANNEL;
   let iconType = 'text';
   let mentionable = true;
   if (channel != null) {
     const canView = channel.can_view !== false;
-    name = canView ? (channel.name ?? '') : 'No Access';
+    name = canView ? (channel.name ?? '') : text.NO_ACCESS;
     iconType = canView ? channelIconType(channel) : 'locked';
     mentionable = MENTIONABLE.has(channel.type);
   }

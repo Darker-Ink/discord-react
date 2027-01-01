@@ -2,6 +2,19 @@ export * from './chatInputTypes';
 export * from './core/types';
 export { EditorResolversContext, useEditorContext } from './core/context';
 export type { EditorContextValue, EditorCustomEmoji, EditorResolvers, EditorUnicodeEmoji } from './core/context';
+export {
+  AutocompleteI18nContext,
+  DEFAULT_AUTOCOMPLETE_I18N,
+  useAutocompleteI18n,
+  type AutocompleteI18n,
+} from './i18n/autocompleteI18n';
+export {
+  ChatInputI18nContext,
+  DEFAULT_CHAT_INPUT_I18N,
+  useChatInputI18n,
+  type ChatInputI18n,
+} from './i18n/chatInputI18n';
+export { CommandsI18nContext, DEFAULT_COMMANDS_I18N, useCommandsI18n, type CommandsI18n } from './i18n/commandsI18n';
 export { createEditor, type CreateEditorOptions } from './core/createEditor';
 export {
   formatChannelMention,
@@ -85,6 +98,7 @@ export {
   type ApplicationCommandOption,
   type ApplicationCommandOptionChoice,
   type ApplicationCommandSection,
+  type CommandOptionError,
   type CommandOptionValidationResult,
   type CommandOptionValuePart,
   type CommandOptionValues,

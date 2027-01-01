@@ -14,6 +14,7 @@ import { getCommandOptionNames } from '../../core/applicationCommandEditor';
 import { EditorUtils, NodeUtils, PathUtils, TextUtils } from '../../core/slateUtils';
 import { SlateTransforms } from '../../core/transforms';
 import type { ApplicationCommandOptionElement, DiscordEditor, RichElement } from '../../core/types';
+import { useCommandsI18n, type CommandsI18n } from '../../i18n/commandsI18n';
 import inlineStyles from '../RichEditor/inlineElements.module.css';
 
 // How the chat input draws a picked command: the command's line with a "+N options" hint after it, its option
@@ -21,8 +22,8 @@ import inlineStyles from '../RichEditor/inlineElements.module.css';
 
 const useStoreVersion = (store: ApplicationCommandStore) => useSyncExternalStore(store.subscribe, store.getVersion);
 
-const optionsHint = (unset: number, set: number) =>
-  set > 0 ? `+${unset} more` : `+${unset} ${unset === 1 ? 'option' : 'options'}`;
+const optionsHint = (unset: number, set: number, text: CommandsI18n) =>
+  set > 0 ? text.COMMANDS_OPTIONAL_COUNT_REMAINING(unset) : text.COMMANDS_OPTION_COUNT(unset);
 
 export interface ApplicationCommandOptionPillProps {
   attributes: RenderElementProps['attributes'];
@@ -38,6 +39,7 @@ export const ApplicationCommandOptionPill = ({
   store,
   children,
 }: ApplicationCommandOptionPillProps) => {
+  const text = useCommandsI18n();
   useStoreVersion(store);
   const focused = useFocused();
   const selected = useSelected();
@@ -57,7 +59,7 @@ export const ApplicationCommandOptionPill = ({
         </span>
       ) : (
         <span className={clsx(inlineStyles.optionPillValue, inlineStyles.readonlyPillValue)} contentEditable={false}>
-          Please attach a file
+          {text.APPLICATION_COMMAND_FILE_ATTACHMENT}
           {children}
         </span>
       )
@@ -89,6 +91,7 @@ export const renderApplicationCommandElement = (
   editor: DiscordEditor,
   store: ApplicationCommandStore | null | undefined,
   { attributes, children, element: node }: RenderElementProps,
+  text: CommandsI18n,
 ) => {
   if (store == null) return null;
   const element = node as RichElement;
@@ -107,7 +110,7 @@ export const renderApplicationCommandElement = (
         <div
           className={inlineStyles.applicationCommand}
           {...attributes}
-          {...(unset > 0 ? { 'data-trailing-placeholder': optionsHint(unset, set) } : {})}
+          {...(unset > 0 ? { 'data-trailing-placeholder': optionsHint(unset, set, text) } : {})}
         >
           {children}
         </div>

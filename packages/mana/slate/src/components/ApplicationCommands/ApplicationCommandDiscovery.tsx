@@ -29,12 +29,14 @@ import {
   BUILT_IN_SECTION,
   BuiltInSectionId,
   createPlaceholderCommands,
+  getSectionName,
   queryApplicationCommands,
   type ApplicationCommand,
   type ApplicationCommandSection,
   type ApplicationCommandSectionResult,
 } from '../../core/applicationCommands';
 import type { ApplicationCommandContext } from '../../core/context';
+import { useCommandsI18n } from '../../i18n/commandsI18n';
 import { AutocompleteRow, rowId } from '../Autocomplete/Autocomplete';
 import { ApplicationCommandItem, ApplicationCommandItemPlaceholder } from './ApplicationCommandItem';
 import { ApplicationCommandSectionIcon } from './ApplicationCommandSectionIcon';
@@ -75,6 +77,7 @@ const ApplicationCommandDiscoverySectionList = ({
   onSectionClick,
   applicationCommandListRef,
 }: SectionListProps) => {
+  const text = useCommandsI18n();
   const categoryListRef = useRef<ExpressionPickerListHandle>(null);
   const categoryHeight = useCallback(
     (_section: ApplicationCommandSection, index: number) => {
@@ -94,6 +97,7 @@ const ApplicationCommandDiscoverySectionList = ({
   const renderCategoryListItem = useCallback(
     (section: ApplicationCommandSection, index: number) => {
       if (section == null) return null;
+      const name = getSectionName(section, text);
       const padding = 4 * Number(section.type === ApplicationCommandSectionType.BUILT_IN);
       const size = 32 - 2 * padding;
       const separator =
@@ -102,8 +106,8 @@ const ApplicationCommandDiscoverySectionList = ({
         sections[index + 1].type === ApplicationCommandSectionType.BUILT_IN;
       return (
         <div key={section.id} className={sectionStyles.section}>
-          <Tooltip text={section.name} position="right" asContainer>
-            <Clickable aria-label={section.name} onClick={() => onSectionClick(section)}>
+          <Tooltip text={name} position="right" asContainer>
+            <Clickable aria-label={name} onClick={() => onSectionClick(section)}>
               <ApplicationCommandSectionIcon
                 section={section}
                 isSelected={
@@ -120,7 +124,7 @@ const ApplicationCommandDiscoverySectionList = ({
         </div>
       );
     },
-    [activeCategoryIndex, filteredSectionId, onSectionClick, sections],
+    [activeCategoryIndex, filteredSectionId, onSectionClick, sections, text],
   );
   if (sections.length === 0) return null;
   return (
@@ -156,6 +160,7 @@ export const ApplicationCommandDiscovery = ({
   commands: context,
   onPopupChange,
 }: ApplicationCommandDiscoveryProps) => {
+  const text = useCommandsI18n();
   const isScrolling = useRef(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(0);
   const listRef = useRef<ExpressionPickerListHandle>(null);
@@ -298,21 +303,22 @@ export const ApplicationCommandDiscovery = ({
           className={styles.categoryHeader}
           icon={<ApplicationCommandSectionIcon section={section} width={16} height={16} padding={0} />}
         >
-          {section.name}
+          {getSectionName(section, text)}
         </ExpressionPickerListSectionHeading>
       );
     },
-    [activeSections],
+    [activeSections, text],
   );
   const renderSection = useCallback(
     (index: number, children: ReactNode[]) => {
       const section = activeSections[index];
       const { data } = commandsByActiveSection[index];
+      const name = getSectionName(section, text);
       return (
         <ul
           key={index}
           role="group"
-          aria-label={section.name}
+          aria-label={name}
           className={clsx(styles.categorySection, {
             [styles.categorySectionLast]: index === activeSections.length - 1,
           })}
@@ -321,14 +327,14 @@ export const ApplicationCommandDiscovery = ({
           {data.length === 0 ? (
             <div className={styles.noSearchResults}>
               <div className={emptyStyles.wrapper}>
-                <div>{`You don't have permission to use any commands from ${section.name}`}</div>
+                <div>{text.COMMANDS_NO_PERMISSION(name)}</div>
               </div>
             </div>
           ) : null}
         </ul>
       );
     },
-    [activeSections, commandsByActiveSection],
+    [activeSections, commandsByActiveSection, text],
   );
   const renderRow = useCallback(
     (row: number, { sectionIndex, sectionRowIndex }: ExpressionPickerListRowPosition) => {

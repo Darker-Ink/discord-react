@@ -1,6 +1,8 @@
 // A file picked for a command's attachment option, as the client's upload record keeps it: its name, what kind of
 // file it is (for the preview) and whether it's a spoiler.
 
+import type { CommandsI18n } from '../i18n/commandsI18n';
+
 export type FileClassification =
   | 'photoshop'
   | 'webcode'
@@ -90,14 +92,14 @@ export const getAllowedExtensions = (fileTypes: string[] | undefined) => {
 };
 
 /** The file types as a phrase: "image or video", "image, .pdf, or .txt". */
-export const formatFileTypes = (fileTypes: string[] | undefined, locale = 'en-US') => {
+export const formatFileTypes = (fileTypes: string[] | undefined, text: CommandsI18n) => {
   if (fileTypes == null || fileTypes.length === 0) return null;
   const parts: string[] = [];
-  if (fileTypes.includes('image')) parts.push('image');
-  if (fileTypes.includes('video')) parts.push('video');
-  if (fileTypes.includes('audio')) parts.push('audio');
+  if (fileTypes.includes('image')) parts.push(text.INTERACTION_FILE_TYPE_IMAGE);
+  if (fileTypes.includes('video')) parts.push(text.INTERACTION_FILE_TYPE_VIDEO);
+  if (fileTypes.includes('audio')) parts.push(text.INTERACTION_FILE_TYPE_AUDIO);
   parts.push(...fileTypes.filter((type) => type.startsWith('.')).sort());
-  return parts.length === 0 ? null : new Intl.ListFormat(locale, { type: 'disjunction' }).format(parts);
+  return parts.length === 0 ? null : text.FILE_TYPE_LIST(parts);
 };
 
 /** Whether every name ends in one of the extensions (always, when there are none). */

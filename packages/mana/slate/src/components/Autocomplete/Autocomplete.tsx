@@ -73,6 +73,7 @@ import {
   type EditorUnicodeEmoji,
 } from '../../core/context';
 import { formatChannelMention, getUserTag } from '../../core/serialize';
+import { useAutocompleteI18n } from '../../i18n/autocompleteI18n';
 import {
   ApplicationCommandItem,
   ApplicationCommandItemPlaceholder,
@@ -114,7 +115,7 @@ type Emoji = (EditorCustomEmoji & { kind: 'custom' }) | (EditorUnicodeEmoji & { 
 
 interface MentionGlobal {
   text: string;
-  description: string;
+  description: 'MENTION_EVERYONE_AUTOCOMPLETE_DESCRIPTION' | 'MENTION_HERE_AUTOCOMPLETE_DESCRIPTION';
 }
 
 interface CommandEntry {
@@ -152,8 +153,8 @@ const MAX_COMMAND_RESULTS = 20;
 const LOADING_CHOICES = 5;
 
 const GLOBALS: MentionGlobal[] = [
-  { text: '@everyone', description: 'Notify everyone who has permission to view this channel.' },
-  { text: '@here', description: 'Notify everyone online who has permission to view this channel.' },
+  { text: '@everyone', description: 'MENTION_EVERYONE_AUTOCOMPLETE_DESCRIPTION' },
+  { text: '@here', description: 'MENTION_HERE_AUTOCOMPLETE_DESCRIPTION' },
 ];
 
 const resultCount = (query: Query) => {
@@ -337,8 +338,8 @@ const EmptyResults = ({ message, className }: { message: string; className?: str
 );
 EmptyResults.displayName = 'AutocompleteEmptyResults';
 
-const title = (query: string, prefix: string, withQuery: string, withoutQuery: string) =>
-  query.length > 0 ? `${withQuery} ${prefix}${query}` : withoutQuery;
+const title = (query: string, prefix: string, withQuery: (query: string) => string, withoutQuery: string) =>
+  query.length > 0 ? withQuery(prefix + query) : withoutQuery;
 
 const CHANNEL_ICONS: Record<number, typeof TextIcon> = {
   0: TextIcon,
@@ -809,6 +810,7 @@ export const Autocomplete = ({
     onPopupChange?.(visible ? { id, activeDescendant: rowId(selectedIndex) } : { id: null, activeDescendant: null });
   }, [id, onPopupChange, selectedIndex, visible]);
 
+  const i18n = useAutocompleteI18n();
   const rows = useMemo(() => {
     if (query == null) return null;
     const rowProps = (index: number) => ({
@@ -821,10 +823,10 @@ export const Autocomplete = ({
       case 'MENTIONS': {
         const { users, globals, roles, text, usersDenied, hideDescription } = query;
         if (users.length + globals.length + roles.length === 0) return null;
-        let heading = title(text, '@', 'Members matching', 'Members');
-        if (users.length === 0 && globals.length > 0) heading = title(text, '@', 'Options matching', 'Options');
+        let heading = title(text, '@', i18n.MEMBERS_MATCHING, i18n.MEMBERS);
+        if (users.length === 0 && globals.length > 0) heading = title(text, '@', i18n.OPTIONS_MATCHING, i18n.OPTIONS);
         else if (usersDenied || (users.length === 0 && roles.length > 0))
-          heading = title(text, '@', 'Roles matching', 'Roles');
+          heading = title(text, '@', i18n.ROLES_MATCHING, i18n.ROLES);
         return (
           <Fragment key="mentions">
             <Title title={heading} />
@@ -851,7 +853,7 @@ export const Autocomplete = ({
             {globals.length > 0 && users.length > 0 ? <Divider /> : null}
             {globals.map((global, i) => (
               <Row key={global.text} {...rowProps(users.length + i)}>
-                <GenericRowContent text={global.text} description={hideDescription ? null : global.description} />
+                <GenericRowContent text={global.text} description={hideDescription ? null : i18n[global.description]} />
               </Row>
             ))}
             {roles.length > 0 && (users.length > 0 || globals.length > 0) ? <Divider /> : null}
@@ -865,9 +867,7 @@ export const Autocomplete = ({
                       </span>
                     </RowHeading>
                   </RowPrimary>
-                  {hideDescription ? null : (
-                    <RowSecondary>Notify users with this role who have permission to view this channel.</RowSecondary>
-                  )}
+                  {hideDescription ? null : <RowSecondary>{i18n.MENTION_USERS_WITH_ROLE}</RowSecondary>}
                 </RowContent>
               </Row>
             ))}
@@ -881,8 +881,8 @@ export const Autocomplete = ({
             <Title
               title={
                 query.forCommandOption
-                  ? title(query.text, '#', 'Channels matching', 'Channels')
-                  : title(query.text, '#', 'Text channels matching', 'Text Channels')
+                  ? title(query.text, '#', i18n.CHANNELS_MATCHING, i18n.CHANNELS)
+                  : title(query.text, '#', i18n.TEXT_CHANNELS_MATCHING, i18n.TEXT_CHANNELS)
               }
             />
             {query.channels.map((channel, i) => {
@@ -908,7 +908,7 @@ export const Autocomplete = ({
         if (query.emojis.length === 0) return null;
         return (
           <Fragment key="emoji">
-            <Title title={title(query.text, ':', 'Emoji matching', 'Emoji')} />
+            <Title title={title(query.text, ':', i18n.EMOJI_MATCHING, i18n.EMOJI)} />
             {query.emojis.map((emoji, i) => {
               const url =
                 emoji.kind === 'custom'
@@ -950,7 +950,7 @@ export const Autocomplete = ({
         const { text } = parseCommandQuery(query.text);
         return (
           <Fragment key="commands">
-            <Title title={title(text, '/', 'Commands matching', 'Commands')} />
+            <Title title={title(text, '/', i18n.COMMANDS_MATCHING, i18n.COMMANDS)} />
             {query.entries.map(({ command, section }, i) => {
               const placeholder = command.inputType === ApplicationCommandInputType.PLACEHOLDER;
               return (
@@ -979,7 +979,7 @@ export const Autocomplete = ({
           <>
             {required.length > 0 ? (
               <Fragment key="required-options">
-                <Title title={title(text, '', 'Required options matching', 'Required options')} />
+                <Title title={title(text, '', i18n.REQUIRED_OPTIONS_MATCHING, i18n.REQUIRED_OPTIONS)} />
                 {required.map((option, i) => (
                   <Row key={i} {...rowProps(i)}>
                     <GenericRowContent text={option.displayName} description={option.displayDescription} />
@@ -989,7 +989,14 @@ export const Autocomplete = ({
             ) : null}
             {optional.length > 0 ? (
               <Fragment key="optional-options">
-                <Title title={title(text, '', 'Options matching', required.length > 0 ? 'Other options' : 'Options')} />
+                <Title
+                  title={title(
+                    text,
+                    '',
+                    i18n.OPTIONS_MATCHING,
+                    required.length > 0 ? i18n.OTHER_OPTIONS : i18n.OPTIONS,
+                  )}
+                />
                 {optional.map((option, i) => (
                   <Row key={i} {...rowProps(required.length + i)}>
                     <GenericRowContent text={option.displayName} description={option.displayDescription} />
@@ -1003,14 +1010,22 @@ export const Autocomplete = ({
       case 'CHOICES': {
         const { choices, isLoading: loading, isError, text } = query;
         if (isError)
-          return <EmptyResults message="Loading options failed" className={noResultsStyles.noAutocompleteResults} />;
+          return (
+            <EmptyResults
+              message={i18n.APPLICATION_COMMAND_AUTOCOMPLETE_FAILED}
+              className={noResultsStyles.noAutocompleteResults}
+            />
+          );
         if (choices.length === 0 && !loading)
           return (
-            <EmptyResults message="No options match your search" className={noResultsStyles.noAutocompleteResults} />
+            <EmptyResults
+              message={i18n.APPLICATION_COMMAND_AUTOCOMPLETE_NO_OPTIONS}
+              className={noResultsStyles.noAutocompleteResults}
+            />
           );
         return (
           <Fragment key="choice">
-            <Title title={title(text, '', 'Options matching', 'Options')} />
+            <Title title={title(text, '', i18n.OPTIONS_MATCHING, i18n.OPTIONS)} />
             {loading
               ? Array.from({ length: LOADING_CHOICES }, (_, i) => <LoadingRow key={i} />)
               : choices.map((choice, i) => (
@@ -1022,7 +1037,7 @@ export const Autocomplete = ({
         );
       }
     }
-  }, [handleHover, query, resolvers, select, selectedIndex]);
+  }, [handleHover, i18n, query, resolvers, select, selectedIndex]);
 
   if (!visible || !positioned || query == null || rows == null) return null;
   // Attached to the input, the list takes what's left of the window above it (at most 490px).

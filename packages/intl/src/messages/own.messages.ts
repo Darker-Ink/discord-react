@@ -6,6 +6,8 @@ export const meta = { translate: false };
 export default defineMessages({
   // Discord has these, but they're missing in its list of messages.
   GUILD_PRODUCT_PURCHASE_THANK_YOU_CARD_TEXT: 'Thank you,\n$[{username}](usernameHook)',
+  COMMANDS_NO_PERMISSION: "You don't have permission to use any commands from **{applicationName}**",
+  EMOJI_MATCHING: 'Emoji matching **{prefix}**',
   GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY:
     'Are you sure you want to delete **{soundName}**? This action cannot be undone.',
   GUILD_STICKER_INVALID_FILE: 'Invalid sticker file',

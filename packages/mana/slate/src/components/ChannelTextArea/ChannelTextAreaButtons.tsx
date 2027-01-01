@@ -19,6 +19,7 @@ import { PlusLargeIcon, SendMessageIcon } from '@discord-mana/icons';
 import type { ChatInputType } from '../../chatInputTypes';
 import { ApplicationCommandOptionType } from '../../core/applicationCommands';
 import { useEditorContext } from '../../core/context';
+import { useChatInputI18n } from '../../i18n/chatInputI18n';
 import { ExpressionPicker } from './ExpressionPicker';
 import attachStyles from './AttachButton.module.css';
 import buttonStyles from './ChannelTextAreaButton.module.css';
@@ -280,7 +281,7 @@ export const EmojiButton = ({
   active,
   onClick,
   onMouseDown,
-  'aria-label': ariaLabel = 'Add Emoji',
+  'aria-label': ariaLabel,
   'aria-controls': ariaControls,
 }: {
   ref?: Ref<HTMLElement>;
@@ -291,6 +292,7 @@ export const EmojiButton = ({
   'aria-label'?: string;
   'aria-controls'?: string;
 }) => {
+  const text = useChatInputI18n();
   const [hovered, setHovered] = useState(false);
   const [sprite, setSprite] = useState(50);
   const reducedMotion = useContext(AccessibilityPreferencesContext).reducedMotion.enabled;
@@ -316,7 +318,7 @@ export const EmojiButton = ({
       onMouseLeave={() => setHovered(false)}
       onClick={onClick}
       onMouseDown={onMouseDown}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? text.CHAT_INPUT_BUTTON_INSERT_EMOJI}
       aria-controls={ariaControls}
       tabIndex={0}
       focusProps={{ offset: { top: 4, bottom: 4, left: -4, right: -4 } }}
@@ -355,7 +357,7 @@ export const AttachButton = ({
   onClick,
   disabled,
   ref,
-  'aria-label': ariaLabel = 'More message options',
+  'aria-label': ariaLabel,
   'aria-expanded': ariaExpanded = false,
 }: {
   className?: string;
@@ -364,25 +366,28 @@ export const AttachButton = ({
   ref?: Ref<HTMLElement>;
   'aria-label'?: string;
   'aria-expanded'?: boolean;
-}) => (
-  <>
-    <div className={attachStyles.attachWrapper}>
-      <ChannelTextAreaButton
-        className={clsx(attachStyles.attachButton, className)}
-        childClassName={attachStyles.attachButtonInner}
-        ref={ref}
-        isActive={false}
-        disabled={disabled}
-        aria-label={ariaLabel}
-        aria-expanded={ariaExpanded}
-        aria-haspopup="menu"
-        onClick={onClick}
-      >
-        <PlusLargeIcon size="refresh_sm" color="currentColor" colorClass={attachStyles.attachButtonPlus} />
-      </ChannelTextAreaButton>
-    </div>
-  </>
-);
+}) => {
+  const text = useChatInputI18n();
+  return (
+    <>
+      <div className={attachStyles.attachWrapper}>
+        <ChannelTextAreaButton
+          className={clsx(attachStyles.attachButton, className)}
+          childClassName={attachStyles.attachButtonInner}
+          ref={ref}
+          isActive={false}
+          disabled={disabled}
+          aria-label={ariaLabel ?? text.CHAT_ATTACH_PLUS_BUTTON_A11Y_LABEL}
+          aria-expanded={ariaExpanded}
+          aria-haspopup="menu"
+          onClick={onClick}
+        >
+          <PlusLargeIcon size="refresh_sm" color="currentColor" colorClass={attachStyles.attachButtonPlus} />
+        </ChannelTextAreaButton>
+      </div>
+    </>
+  );
+};
 
 AttachButton.displayName = 'AttachButton';
 
@@ -434,6 +439,7 @@ LottieButton.displayName = 'LottieButton';
 
 /** The Nitro gift button (the generic gift icon; seasonal gift promotions aren't modeled). */
 const GiftButton = ({ onClick }: { onClick?: () => void }) => {
+  const text = useChatInputI18n();
   const [hovered, setHovered] = useState(false);
   const { Component, events, play } = useLottieButton(giftAnimation);
   return (
@@ -442,11 +448,11 @@ const GiftButton = ({ onClick }: { onClick?: () => void }) => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <Tooltip text="Upgrade your friends! Gift them awesome chat perks with Nitro.">
+      <Tooltip text={text.PREMIUM_GIFT_BUTTON_TOOLTIP}>
         <ChannelTextAreaButton
           className={styles.button}
           isActive={false}
-          aria-label="Send a gift"
+          aria-label={text.PREMIUM_GIFT_BUTTON_LABEL}
           aria-haspopup="dialog"
           onClick={() => {
             onClick?.();
@@ -490,6 +496,7 @@ export interface ChannelTextAreaButtonsProps {
 
 /** The Apps button: opens the app launcher. */
 export const AppLauncherButton = ({ onClick }: { onClick?: () => void }) => {
+  const text = useChatInputI18n();
   const { Component, events, play } = useLottieButton(appsAnimation, APP_LAUNCHER_MARKERS);
   return (
     <div className={clsx(appLauncherStyles.buttonContainer, 'app-launcher-entrypoint')}>
@@ -500,7 +507,7 @@ export const AppLauncherButton = ({ onClick }: { onClick?: () => void }) => {
           onClick?.();
           play();
         }}
-        aria-label="Apps"
+        aria-label={text.APPS}
         aria-expanded={false}
         aria-haspopup="dialog"
         focusProps={{ offset: { top: 4, bottom: 4, left: -4, right: -4 } }}
@@ -533,6 +540,7 @@ export const ChannelTextAreaButtons = memo(
     showAppLauncher = true,
     onAppLauncherClick,
   }: ChannelTextAreaButtonsProps) => {
+    const text = useChatInputI18n();
     const emojiPickerId = usePickerId();
     const emojiButtonRef = useRef<HTMLElement>(null);
     // While a command is picked only the emoji button stays, and only while an option that takes text is active.
@@ -550,8 +558,8 @@ export const ChannelTextAreaButtons = memo(
         <LottieButton
           key="gif"
           animationData={gifAnimation}
-          label="Open GIF picker"
-          tooltip="Send GIF"
+          label={text.GIF_BUTTON_LABEL}
+          tooltip={text.CHAT_INPUT_BUTTON_INSERT_GIF}
           onClick={onGifClick}
         />,
       );
@@ -560,7 +568,7 @@ export const ChannelTextAreaButtons = memo(
         <LottieButton
           key="sticker"
           animationData={stickerAnimation}
-          label="Open sticker picker"
+          label={text.STICKER_BUTTON_LABEL}
           className={styles.stickerButton}
           onClick={onStickerClick}
         />,
@@ -613,28 +621,31 @@ export const ChannelTextAreaButtons = memo(
 
 ChannelTextAreaButtons.displayName = 'ChannelTextAreaButtons';
 
-const SendButton = memo(({ onClick, disabled = false }: { onClick?: () => void; disabled?: boolean }) => (
-  <>
-    <div className={sendStyles.separator} />
-    <div className={sendStyles.container}>
-      <div className={sendStyles.buttonContainer}>
-        <ChannelTextAreaButton
-          className={sendStyles.button}
-          childClassName={clsx(sendStyles.buttonChild, {
-            [sendStyles.disabled]: disabled,
-            [sendStyles.activeButtonChild]: !disabled,
-          })}
-          onClick={onClick}
-          disabled={disabled}
-          isActive={false}
-          noHover={disabled}
-          aria-label="Send Message"
-        >
-          <SendMessageIcon size="xs" color="currentColor" className={sendStyles.sendIcon} />
-        </ChannelTextAreaButton>
+const SendButton = memo(({ onClick, disabled = false }: { onClick?: () => void; disabled?: boolean }) => {
+  const text = useChatInputI18n();
+  return (
+    <>
+      <div className={sendStyles.separator} />
+      <div className={sendStyles.container}>
+        <div className={sendStyles.buttonContainer}>
+          <ChannelTextAreaButton
+            className={sendStyles.button}
+            childClassName={clsx(sendStyles.buttonChild, {
+              [sendStyles.disabled]: disabled,
+              [sendStyles.activeButtonChild]: !disabled,
+            })}
+            onClick={onClick}
+            disabled={disabled}
+            isActive={false}
+            noHover={disabled}
+            aria-label={text.SEND_MESSAGE}
+          >
+            <SendMessageIcon size="xs" color="currentColor" className={sendStyles.sendIcon} />
+          </ChannelTextAreaButton>
+        </div>
       </div>
-    </div>
-  </>
-));
+    </>
+  );
+});
 
 SendButton.displayName = 'SendButton';

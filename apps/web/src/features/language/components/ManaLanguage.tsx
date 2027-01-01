@@ -1,6 +1,9 @@
 import type { ComponentType, Context, ReactNode } from 'react';
 import { createTextHook } from '@discord-react/intl';
 import {
+  AutocompleteI18nContext,
+  ChatInputI18nContext,
+  CommandsI18nContext,
   EmbedI18nContext,
   EmojiPickerI18nContext,
   ForumPostI18nContext,
@@ -15,6 +18,9 @@ import {
   UserProfileI18nContext,
   MediaContextProvider,
 } from 'discord-mana';
+import { createAutocompleteText } from '@/features/language/lib/mana/autocomplete';
+import { createChatInputText } from '@/features/language/lib/mana/chatInput';
+import { createCommandsText } from '@/features/language/lib/mana/commands';
 import { createMessageText } from '@/features/language/lib/mana/message';
 import { createPollText } from '@/features/language/lib/mana/poll';
 import { createEmbedText } from '@/features/language/lib/mana/embed';
@@ -59,6 +65,9 @@ const PROVIDERS: ComponentType<ManaLanguageProps>[] = [
   provideText(SystemMessageI18nContext, createSystemMessageText),
   provideText(MemberListI18nContext, createMemberListText),
   provideText(EmojiPickerI18nContext, createEmojiPickerText),
+  provideText(ChatInputI18nContext, createChatInputText),
+  provideText(AutocompleteI18nContext, createAutocompleteText),
+  provideText(CommandsI18nContext, createCommandsText),
 ];
 
 /** Gives discord-mana its text in the language of the client. */

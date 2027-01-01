@@ -39,6 +39,7 @@ import { toTextValue } from '../../core/serialize';
 import { EditorUtils, NodeUtils, PathUtils, RangeUtils, SelectionUtils, TextUtils } from '../../core/slateUtils';
 import { SlateTransforms } from '../../core/transforms';
 import type { DiscordEditor, RichValue } from '../../core/types';
+import { useCommandsI18n } from '../../i18n/commandsI18n';
 import { RichEditor } from '../RichEditor/RichEditor';
 import {
   decorateApplicationCommand,
@@ -661,9 +662,10 @@ export const ChannelEditor = ({
     ],
     [editor],
   );
+  const commandsText = useCommandsI18n();
   const renderExtraElement = useCallback(
-    (props: RenderElementProps) => renderApplicationCommandElement(editor, commandStore, props),
-    [commandStore, editor],
+    (props: RenderElementProps) => renderApplicationCommandElement(editor, commandStore, props, commandsText),
+    [commandStore, commandsText, editor],
   );
 
   return (

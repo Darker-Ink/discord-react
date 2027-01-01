@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
 import { Clickable, Heading, Text, Tooltip } from '@discord-mana/components';
-import type {
-  ApplicationCommand,
-  ApplicationCommandOption,
-  ApplicationCommandSection,
+import {
+  getSectionName,
+  type ApplicationCommand,
+  type ApplicationCommandOption,
+  type ApplicationCommandSection,
 } from '../../core/applicationCommands';
 import type { ApplicationCommandOptionState } from '../../core/applicationCommandStore';
 import { useEditorContext } from '../../core/context';
+import { useCommandsI18n } from '../../i18n/commandsI18n';
 import { ApplicationCommandSectionIcon } from './ApplicationCommandSectionIcon';
 // The row's own classes come after the autocomplete row's, which they override.
 import rowStyles from '../Autocomplete/AutocompleteRow.module.css';
@@ -79,6 +81,7 @@ const renderOption = (
 
 /** The required options' names, then the optional ones that are set and a count of the rest. */
 const ApplicationCommandOptions = ({ command, optionStates, onOptionClick }: ApplicationCommandOptionsProps) => {
+  const text = useCommandsI18n();
   const { requiredOptions, setOptionalOptions, unsetOptionalOptions } = useMemo(() => {
     const required = command.options?.filter((option) => option.required) ?? [];
     const optional = command.options?.filter((option) => !option.required) ?? [];
@@ -101,7 +104,7 @@ const ApplicationCommandOptions = ({ command, optionStates, onOptionClick }: App
     setOptionalOptions.length > 0 ? (
       <>
         <Heading className={styles.optionalHeader} variant="body-xs/semibold">
-          Optional
+          {text.OPTIONAL}
         </Heading>
         {setOptionalOptions.map((option) => renderOption(option, optionStates?.[option.name], onOptionClick))}
       </>
@@ -111,8 +114,8 @@ const ApplicationCommandOptions = ({ command, optionStates, onOptionClick }: App
       <Tooltip __unsupportedReactNodeAsText={optionalNames} delay={200}>
         <Text className={styles.optionalCount} color="text-muted" variant="body-sm/normal">
           {setOptionalOptions.length === 0
-            ? `+${unsetOptionalOptions.length} optional`
-            : `+${unsetOptionalOptions.length} more`}
+            ? text.COMMANDS_OPTIONAL_COUNT(unsetOptionalOptions.length)
+            : text.COMMANDS_OPTIONAL_COUNT_REMAINING(unsetOptionalOptions.length)}
         </Text>
       </Tooltip>
     ) : null;
@@ -153,6 +156,7 @@ export const ApplicationCommandItem = ({
   section,
   isSelectable = true,
 }: ApplicationCommandItemProps) => {
+  const text = useCommandsI18n();
   const { resolvers } = useEditorContext();
   const activeOption = useMemo(
     () => command.options?.find((option) => option.name === activeOptionName),
@@ -161,7 +165,7 @@ export const ApplicationCommandItem = ({
   const activeState = activeOptionName != null ? optionStates?.[activeOptionName] : null;
   const error =
     activeState != null && activeState.lastValidationResult?.success === false
-      ? (activeState.lastValidationResult.error ?? '')
+      ? (activeState.lastValidationResult.error?.(text) ?? '')
       : null;
   const botNick = section?.botId != null ? resolvers.resolveMember?.(section.botId)?.nick : undefined;
   return (
@@ -198,7 +202,7 @@ export const ApplicationCommandItem = ({
         color="interactive-text-default"
         variant="body-xs/normal"
       >
-        {botNick ?? section?.name}
+        {botNick ?? (section != null ? getSectionName(section, text) : null)}
       </Text>
     </div>
   );

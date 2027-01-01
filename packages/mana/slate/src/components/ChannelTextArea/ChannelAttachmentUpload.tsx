@@ -33,6 +33,7 @@ import {
   openMediaViewer,
 } from '@discord-mana/messages';
 import type { CommandOptionUpload } from '../../core/uploads';
+import { useChatInputI18n } from '../../i18n/chatInputI18n';
 import styles from './ChannelAttachmentUpload.module.css';
 import itemStyles from './UploadItem.module.css';
 import actionBarStyles from './UploadActionBar.module.css';
@@ -77,6 +78,7 @@ export const UploadItem = ({
   size = UploadItemSizes.MEDIUM,
   ref,
 }: UploadItemProps) => {
+  const text = useChatInputI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
   const { onFocus, ...listItemProps } = useListItem(id);
@@ -130,7 +132,7 @@ export const UploadItem = ({
               <div
                 className={clsx(itemStyles.actionBar, { [itemStyles.smallActionBar]: small })}
                 onContextMenu={stopPropagation}
-                aria-label="Upload Attachment Utilities"
+                aria-label={text.ATTACHMENT_UTILITIES}
               >
                 <div className={clsx({ [itemStyles.miniPopover]: small }, actionBarStyles.wrapper)}>{actions}</div>
               </div>
@@ -213,6 +215,7 @@ const SpoilerWrapper = ({
   size: UploadItemSize;
   renderContent: (hidden: boolean) => ReactNode;
 }) => {
+  const text = useChatInputI18n();
   const [revealed, setRevealed] = useState(false);
   return (
     <ObscuredContentRevealContext.Provider value={!spoiler}>
@@ -225,8 +228,8 @@ const SpoilerWrapper = ({
           <div className={styles.spoilerWrapper}>
             {renderContent(hidden)}
             <div className={styles.tags}>
-              {alt != null && alt !== '' ? <span className={styles.altTag}>Alt</span> : null}
-              {revealed && spoiler ? <span className={styles.altTag}>Spoiler</span> : null}
+              {alt != null && alt !== '' ? <span className={styles.altTag}>{text.IMAGE_ALT}</span> : null}
+              {revealed && spoiler ? <span className={styles.altTag}>{text.SPOILER}</span> : null}
             </div>
           </div>
         )}
@@ -264,9 +267,9 @@ const ImagePreview = ({
   spoiler: boolean;
   size: UploadItemSize;
 }) => {
+  const text = useChatInputI18n();
   const url = useObjectURL(file, PREVIEW_IMAGE_TYPES.includes(file.type));
   const small = size === UploadItemSizes.SMALL;
-  const filename = file.name != null ? file.name : 'uploaded image';
   return (
     <div className={clsx(styles.mediaContainer, { [styles.imageSmall]: small })}>
       <Clickable
@@ -276,8 +279,8 @@ const ImagePreview = ({
         className={styles.clickableMedia}
         aria-label={
           alt != null && alt !== ''
-            ? `Open expanded image view for ${filename} with description ${alt}`
-            : `Open expanded image view for ${filename}`
+            ? text.OPEN_MEDIA_VIEWER_WITH_ALT_A11Y_TEXT(file.name, alt)
+            : text.OPEN_MEDIA_VIEWER_A11Y_TEXT(file.name)
         }
         tabIndex={-1}
       >
@@ -353,6 +356,7 @@ export const UploadPreview = ({
   upload: CommandOptionUpload;
   size?: UploadItemSize;
 }) => {
+  const text = useChatInputI18n();
   const [videoFailed, setVideoFailed] = useState(false);
   if (upload.isImage)
     return <ImagePreview file={upload.file} alt={upload.description} spoiler={upload.spoiler} size={size} />;
@@ -378,7 +382,7 @@ export const UploadPreview = ({
         } as CSSProperties
       }
     >
-      <div className={styles.tags}>{upload.spoiler ? <span className={styles.altTag}>Spoiler</span> : null}</div>
+      <div className={styles.tags}>{upload.spoiler ? <span className={styles.altTag}>{text.SPOILER}</span> : null}</div>
     </div>
   );
 };
@@ -410,6 +414,7 @@ export const ChannelAttachmentUpload = ({
   onRemove,
   onClearAll,
 }: ChannelAttachmentUploadProps) => {
+  const text = useChatInputI18n();
   const small = size === UploadItemSizes.SMALL;
   const SpoilerIcon = upload.spoiler ? EyeSlashIcon : EyeIcon;
   const actionClassName = clsx({ [styles.action]: small });
@@ -419,16 +424,29 @@ export const ChannelAttachmentUpload = ({
       actions={
         <>
           {onToggleSpoiler != null ? (
-            <UploadActionButton className={actionClassName} tooltip="Spoiler Attachment" onClick={onToggleSpoiler}>
+            <UploadActionButton
+              className={actionClassName}
+              tooltip={text.ATTACHMENT_UTILITIES_SPOILER}
+              onClick={onToggleSpoiler}
+            >
               <SpoilerIcon size="md" color="currentColor" className={iconClassName} />
             </UploadActionButton>
           ) : null}
           {onModify != null ? (
-            <UploadActionButton className={actionClassName} tooltip="Modify Attachment" onClick={onModify}>
+            <UploadActionButton
+              className={actionClassName}
+              tooltip={text.ATTACHMENT_UTILITIES_MODIFY}
+              onClick={onModify}
+            >
               <PencilIcon size="md" color="currentColor" className={iconClassName} />
             </UploadActionButton>
           ) : null}
-          <UploadActionButton className={actionClassName} tooltip="Remove Attachment" onClick={onRemove} dangerous>
+          <UploadActionButton
+            className={actionClassName}
+            tooltip={text.ATTACHMENT_UTILITIES_REMOVE}
+            onClick={onRemove}
+            dangerous
+          >
             <TrashIcon size="md" color="currentColor" className={iconClassName} />
           </UploadActionButton>
         </>

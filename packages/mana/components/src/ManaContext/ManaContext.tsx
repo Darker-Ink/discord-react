@@ -55,6 +55,8 @@ export const DEFAULT_MANA_I18N = {
   FEEDBACK_INFO_ICON_A11Y_LABEL: 'Info',
   FEEDBACK_POSITIVE_ICON_A11Y_LABEL: 'Success',
   STEP_INDICATOR: (stepNumber: number, stepCount: number) => `Step ${stepNumber} of ${stepCount}`,
+  COPY: 'Copy',
+  COPIED: 'Copied',
   SELECT_PLACEHOLDER: 'Select...',
   CLEAR_SELECTION: 'Clear',
   SELECTED_TAGS_HEADING: 'Selected',

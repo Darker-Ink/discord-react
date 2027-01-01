@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
-import { Anchor, Clickable, HiddenVisually, Text, Tooltip } from '@discord-mana/components';
+import { Clickable, HiddenVisually, Text, Tooltip } from '@discord-mana/components';
 import { NitroWheelIcon } from '@discord-mana/icons';
 import type { ChatInputType } from '../../chatInputTypes';
+import { useChatInputI18n } from '../../i18n/chatInputI18n';
 import styles from './CharacterCount.module.css';
 import upsellStyles from './PremiumUpsell.module.css';
 
@@ -41,15 +42,16 @@ PremiumGradient.displayName = 'PremiumGradient';
 const LongerMessagesUpsell = ({
   className,
   iconOnly,
-  onLearnMore,
+  onLearnMore = noop,
 }: {
   className?: string;
   iconOnly: boolean;
   onLearnMore?: () => void;
-}) =>
-  iconOnly ? (
-    <Clickable className={upsellStyles.iconOnly} onClick={onLearnMore ?? noop}>
-      <Tooltip text="Send longer messages with Discord Nitro!" position="top">
+}) => {
+  const text = useChatInputI18n();
+  return iconOnly ? (
+    <Clickable className={upsellStyles.iconOnly} onClick={onLearnMore}>
+      <Tooltip text={text.PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP_WITHOUT_LINK} position="top">
         <NitroWheelIcon size="md" color="currentColor" className={upsellStyles.premium} />
       </Tooltip>
     </Clickable>
@@ -58,10 +60,11 @@ const LongerMessagesUpsell = ({
       <PremiumGradient />
       <NitroWheelIcon size="md" className={upsellStyles.premium} color={`url(#${premiumGradientId ?? ''})`} />
       <Text className={upsellStyles.text} variant="body-sm/normal">
-        Send longer messages with <Anchor onClick={onLearnMore ?? noop}>Discord Nitro!</Anchor>
+        {text.PREMIUM_MESSAGE_LENGTH_UPSELL_TOOLTIP(onLearnMore)}
       </Text>
     </div>
   );
+};
 
 LongerMessagesUpsell.displayName = 'LongerMessagesUpsell';
 
@@ -101,6 +104,7 @@ export interface CharacterCountProps extends CharacterCountVisibilityOptions {
 
 /** The remaining characters in the corner of the chat bar, shown near the limit. */
 export const CharacterCount = ({ className, onPremiumUpsellClick, ...options }: CharacterCountProps) => {
+  const text = useChatInputI18n();
   const {
     type,
     textValue,
@@ -116,10 +120,10 @@ export const CharacterCount = ({ className, onPremiumUpsellClick, ...options }: 
   const hidden = remaining > threshold;
   const label =
     remaining === 0
-      ? 'Message is at max length'
+      ? text.CHARACTER_COUNT_AT_LIMIT
       : remaining > 0
-        ? `${remaining} characters remaining`
-        : 'Message is too long';
+        ? text.CHARACTER_COUNT_CLOSE_TO_LIMIT(remaining)
+        : text.CHARACTER_COUNT_OVER_LIMIT;
   const { isVisible } = getCharacterCountVisibility(options);
   if (!isVisible) return null;
   const withinLimit = remaining >= 0;
@@ -127,7 +131,7 @@ export const CharacterCount = ({ className, onPremiumUpsellClick, ...options }: 
     <div className={clsx(className, styles.characterCount)}>
       <div className={styles.flairContainer}>
         {premiumFlair && withinLimit ? (
-          <Tooltip text={`Nitro is powering you with ${maxCharacterCount} characters per message!`} position="top">
+          <Tooltip text={text.PREMIUM_MESSAGE_LENGTH_CHATBOX_FLAIR(maxCharacterCount)} position="top">
             <NitroWheelIcon size="md" color="currentColor" className={styles.premiumFlair} />
           </Tooltip>
         ) : null}
@@ -144,7 +148,7 @@ export const CharacterCount = ({ className, onPremiumUpsellClick, ...options }: 
           </Tooltip>
         )}
       </div>
-      <HiddenVisually aria-live="polite">{`${remaining} characters remaining`}</HiddenVisually>
+      <HiddenVisually aria-live="polite">{text.CHARACTER_COUNT_CLOSE_TO_LIMIT(remaining)}</HiddenVisually>
       {type.upsellLongMessages != null && !canUseIncreasedMessageLength && !hidden ? (
         <LongerMessagesUpsell
           className={styles.upsell}

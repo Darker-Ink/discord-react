@@ -46,6 +46,7 @@ import { toRichValue, toTextValue } from '../../core/serialize';
 import type { CodeHighlightSpan, RichValue } from '../../core/types';
 import { Autocomplete, type AutocompleteHandle } from '../Autocomplete/Autocomplete';
 import { ChannelEditor, type ChannelEditorHandle } from './ChannelEditor';
+import { useChatInputI18n } from '../../i18n/chatInputI18n';
 import { AttachButton, ChannelTextAreaButtons } from './ChannelTextAreaButtons';
 import { ChannelAttachmentArea } from './ChannelAttachmentArea';
 import { CharacterCount, getCharacterCountVisibility, NON_PREMIUM_MAX_MESSAGE_LENGTH } from './CharacterCount';
@@ -172,8 +173,6 @@ export interface ChannelTextAreaProps {
   'aria-labelledby'?: string;
 }
 
-const DISABLED_PLACEHOLDER = 'You do not have permission to send messages in this channel.';
-
 const resolveType = (type: ChatInputType | ChatInputTypeName | undefined): ChatInputType =>
   type == null ? ChatInputTypes.NORMAL : typeof type === 'string' ? ChatInputTypes[type] : type;
 
@@ -230,6 +229,7 @@ export const ChannelTextArea = ({
   'aria-describedby': ariaDescribedBy,
   'aria-labelledby': ariaLabelledBy,
 }: ChannelTextAreaProps) => {
+  const text = useChatInputI18n();
   const type = resolveType(typeProp);
   const editorRef = useRef<ChannelEditorHandle>(null);
   const autocompleteRef = useRef<AutocompleteHandle>(null);
@@ -451,7 +451,11 @@ export const ChannelTextArea = ({
         )}
       />
     );
-  const placeholderText = disabled ? (showValueWhenDisabled ? '' : DISABLED_PLACEHOLDER) : placeholder;
+  const placeholderText = disabled
+    ? showValueWhenDisabled
+      ? ''
+      : text.NO_SEND_MESSAGES_PERMISSION_PLACEHOLDER
+    : placeholder;
 
   return (
     <EditorResolversContext.Provider value={context}>

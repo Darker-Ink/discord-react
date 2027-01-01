@@ -2,12 +2,14 @@ import { memo } from 'react';
 import clsx from 'clsx';
 import { Clickable, Text, Tooltip } from '@discord-mana/components';
 import { CircleXIcon } from '@discord-mana/icons';
-import type {
-  ApplicationCommand,
-  ApplicationCommandOption,
-  ApplicationCommandSection,
+import {
+  getSectionName,
+  type ApplicationCommand,
+  type ApplicationCommandOption,
+  type ApplicationCommandSection,
 } from '../../core/applicationCommands';
 import type { ApplicationCommandOptionState } from '../../core/applicationCommandStore';
+import { useCommandsI18n } from '../../i18n/commandsI18n';
 import { ApplicationCommandSectionIcon } from './ApplicationCommandSectionIcon';
 import styles from './ApplicationCommandBar.module.css';
 import closeStyles from './ChannelTextAreaBarCloseButton.module.css';
@@ -49,6 +51,7 @@ export const ApplicationCommandBar = ({
   optionStates,
   onClose,
 }: ApplicationCommandBarProps) => {
+  const text = useCommandsI18n();
   if (activeCommand == null) return null;
   let name: string;
   let description: string;
@@ -57,7 +60,7 @@ export const ApplicationCommandBar = ({
     const result = optionStates[activeOption.name]?.lastValidationResult;
     name = activeOption.displayName;
     description = activeOption.displayDescription;
-    error = result?.success ? null : result?.error;
+    error = result?.success ? null : result?.error?.(text);
   } else {
     name = `/${activeCommand.displayName}`;
     description = activeCommand.displayDescription;
@@ -76,7 +79,7 @@ export const ApplicationCommandBar = ({
         )}
       </div>
       <div className={styles.actions}>
-        <ChannelTextAreaBarCloseButton onClick={onClose} aria-label="Close" />
+        <ChannelTextAreaBarCloseButton onClick={onClose} aria-label={text.CLOSE} />
       </div>
     </div>
   );
@@ -92,11 +95,12 @@ export interface ApplicationCommandIconProps {
 
 /** The picked command's application icon, in place of the attach button. */
 export const ApplicationCommandIcon = memo(({ className, section }: ApplicationCommandIconProps) => {
+  const text = useCommandsI18n();
   return (
     <div className={clsx(className, iconStyles.wrapper)}>
       <div className={iconStyles.icon}>
         {section != null ? (
-          <Tooltip __unsupportedReactNodeAsText={section.name} position="top">
+          <Tooltip __unsupportedReactNodeAsText={getSectionName(section, text)} position="top">
             <ApplicationCommandSectionIcon section={section} width={24} height={24} />
           </Tooltip>
         ) : null}

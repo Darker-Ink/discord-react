@@ -56,6 +56,8 @@ export const createManaText = (): ManaI18n => ({
   FEEDBACK_INFO_ICON_A11Y_LABEL: intl.string(t.FEEDBACK_INFO_ICON_A11Y_LABEL),
   FEEDBACK_POSITIVE_ICON_A11Y_LABEL: intl.string(t.FEEDBACK_POSITIVE_ICON_A11Y_LABEL),
   STEP_INDICATOR: (stepNumber, stepCount) => intl.formatToPlainString(t.STEP_INDICATOR, { stepNumber, stepCount }),
+  COPY: intl.string(t.COPY),
+  COPIED: intl.string(t.COPIED),
   SELECT_PLACEHOLDER: intl.string(t.SELECT_PLACEHOLDER),
   CLEAR_SELECTION: intl.string(t.CLEAR_SELECTION),
   SELECTED_TAGS_HEADING: intl.string(t.SELECTED_TAGS_HEADING),

@@ -12,6 +12,7 @@ import {
   type ButtonColor,
   type ButtonLook,
 } from '../LegacyButton';
+import { useManaContext } from '../ManaContext';
 import styles from './CopyInput.module.css';
 
 export const CopyInputModes = {
@@ -21,10 +22,6 @@ export const CopyInputModes = {
 } as const;
 
 export type CopyInputMode = (typeof CopyInputModes)[keyof typeof CopyInputModes];
-
-// The client's English strings.
-const COPY_LABEL = 'Copy';
-const COPIED_ANNOUNCEMENT = 'Copied';
 
 const MODE_SUFFIX: Record<CopyInputMode, 'Default' | 'Success' | 'Error'> = {
   default: 'Default',
@@ -58,7 +55,7 @@ export const CopyInput = ({
   value,
   onCopy,
   mode = CopyInputModes.DEFAULT,
-  text = COPY_LABEL,
+  text,
   hideMessage,
   className,
   inputClassName,
@@ -71,6 +68,7 @@ export const CopyInput = ({
   placeholder,
   ref,
 }: CopyInputProps) => {
+  const { i18n } = useManaContext();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { titleId } = useFormContext();
@@ -80,10 +78,10 @@ export const CopyInput = ({
 
   useEffect(() => {
     if (previousMode.current !== mode && mode === CopyInputModes.SUCCESS) {
-      AccessibilityAnnouncer.announce(COPIED_ANNOUNCEMENT);
+      AccessibilityAnnouncer.announce(i18n.COPIED);
     }
     previousMode.current = mode;
-  }, [mode]);
+  }, [i18n.COPIED, mode]);
 
   const hidden = hideMessage != null;
   const suffix = MODE_SUFFIX[mode];
@@ -129,7 +127,7 @@ export const CopyInput = ({
                 look={buttonLook}
                 disabled={disabled}
               >
-                {text}
+                {text ?? i18n.COPY}
               </LegacyButton>
             </Flex>
           ) : null}

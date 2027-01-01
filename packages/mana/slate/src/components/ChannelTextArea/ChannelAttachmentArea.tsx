@@ -26,6 +26,7 @@ import { CHAT_INPUT_UPLOAD_FILE } from '@discord-mana/icons/artwork';
 import { ApplicationCommandOptionType, type ApplicationCommandOption } from '../../core/applicationCommands';
 import type { ApplicationCommandStore } from '../../core/applicationCommandStore';
 import { formatFileTypes, getAllowedExtensions, matchesExtensions } from '../../core/uploads';
+import { useCommandsI18n, type CommandsI18n } from '../../i18n/commandsI18n';
 import { ChannelAttachmentUpload, UploadItem } from './ChannelAttachmentUpload';
 import styles from './ChannelAttachmentArea.module.css';
 import optionStyles from './CommandOptionUpload.module.css';
@@ -36,15 +37,15 @@ import optionStyles from './CommandOptionUpload.module.css';
 const NO_OPTIONS: ApplicationCommandOption[] = [];
 const resolved = () => Promise.resolve();
 
-const showInvalidFileTypeAlert = (types: string | null) =>
+const showInvalidFileTypeAlert = (types: string, text: CommandsI18n) =>
   openModal(({ onClose, transitionState }) => (
     <Modal
       transitionState={transitionState}
       onClose={onClose}
       size="sm"
-      title="Invalid file type"
-      subtitle={`File must be ${types}.`}
-      actions={[{ text: 'Okay', variant: 'primary', onClick: () => void onClose() }]}
+      title={text.UPLOAD_AREA_INVALID_FILE_TYPE_TITLE}
+      subtitle={text.INTERACTION_FILE_TYPE_ERROR_BODY(types)}
+      actions={[{ text: text.OKAY, variant: 'primary', onClick: () => void onClose() }]}
     />
   ));
 
@@ -95,22 +96,23 @@ const CommandOptionUpload = ({
   store: ApplicationCommandStore;
   option: ApplicationCommandOption;
 }) => {
+  const text = useCommandsI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRef = useRef<HTMLLIElement>(null);
   const [dragging, setDragging] = useState(false);
   const upload = store.getUpload(option.name);
   const fileTypes = option.type === ApplicationCommandOptionType.ATTACHMENT ? option.fileTypes : undefined;
   const extensions = useMemo(() => getAllowedExtensions(fileTypes), [fileTypes]);
-  const typesText = useMemo(() => formatFileTypes(fileTypes), [fileTypes]);
+  const typesText = useMemo(() => formatFileTypes(fileTypes, text), [fileTypes, text]);
   const setFile = useCallback(
     (file: File) => {
       if (extensions.length > 0 && !matchesExtensions(extensions, [file.name])) {
-        showInvalidFileTypeAlert(typesText);
+        showInvalidFileTypeAlert(typesText ?? '', text);
         return;
       }
       store.setUpload(option.name, file);
     },
-    [extensions, option.name, store, typesText],
+    [extensions, option.name, store, text, typesText],
   );
 
   useEffect(() => {
@@ -173,8 +175,8 @@ const CommandOptionUpload = ({
           <img src={CHAT_INPUT_UPLOAD_FILE} className={optionStyles.optionIcon} alt="" />
           <Text className={optionStyles.optionHelp} variant="body-sm/normal">
             {typesText != null
-              ? `Drag and drop or click to upload ${typesText} file`
-              : 'Drag and drop or click to upload file'}
+              ? text.APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT_WITH_TYPES(typesText)
+              : text.APPLICATION_COMMAND_FILE_ATTACHMENT_UPLOAD_PROMPT}
           </Text>
           <FileInput
             inputRef={inputRef}

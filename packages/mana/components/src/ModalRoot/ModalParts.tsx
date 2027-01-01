@@ -16,6 +16,7 @@ import {
 } from '../Flex';
 import { HeadingLevel } from '../HeadingLevel';
 import { ButtonLooks, ButtonSizes, LegacyButton } from '../LegacyButton';
+import { useManaContext } from '../ManaContext';
 import styles from './ModalRoot.module.css';
 
 interface ModalSectionProps {
@@ -93,7 +94,7 @@ export interface LegacyModalCloseButtonProps {
   hideOnFullscreen?: boolean;
 }
 
-// The close (X) button of a ModalRoot modal. Its label is the client's English "Close" string.
+// The close (X) button of a ModalRoot modal.
 export const LegacyModalCloseButton = ({
   onClick,
   focusProps,
@@ -101,19 +102,25 @@ export const LegacyModalCloseButton = ({
   innerClassName,
   withCircleBackground,
   hideOnFullscreen,
-}: LegacyModalCloseButtonProps) => (
-  <LegacyButton
-    data-migration-pending
-    focusProps={focusProps}
-    aria-label="Close"
-    look={ButtonLooks.BLANK}
-    size={ButtonSizes.NONE}
-    onClick={onClick}
-    innerClassName={clsx(innerClassName, { [styles.closeWithCircleBackground]: withCircleBackground })}
-    className={clsx(className, { [styles.hideOnFullscreen]: hideOnFullscreen, [styles.close]: !withCircleBackground })}
-  >
-    <XSmallIcon size="md" color="currentColor" className={clsx(innerClassName, styles.closeIcon)} />
-  </LegacyButton>
-);
+}: LegacyModalCloseButtonProps) => {
+  const { i18n } = useManaContext();
+  return (
+    <LegacyButton
+      data-migration-pending
+      focusProps={focusProps}
+      aria-label={i18n.CLOSE_BUTTON_LABEL}
+      look={ButtonLooks.BLANK}
+      size={ButtonSizes.NONE}
+      onClick={onClick}
+      innerClassName={clsx(innerClassName, { [styles.closeWithCircleBackground]: withCircleBackground })}
+      className={clsx(className, {
+        [styles.hideOnFullscreen]: hideOnFullscreen,
+        [styles.close]: !withCircleBackground,
+      })}
+    >
+      <XSmallIcon size="md" color="currentColor" className={clsx(innerClassName, styles.closeIcon)} />
+    </LegacyButton>
+  );
+};
 
 LegacyModalCloseButton.displayName = 'LegacyModalCloseButton';

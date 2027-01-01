@@ -1,6 +1,8 @@
 // Discord's application commands in the chat input: the API shapes they come in, the client's command records
 // (subcommands flattened into `/name sub` commands), search, option validation and option values.
 
+import type { CommandsI18n } from '../i18n/commandsI18n';
+
 export const ApplicationCommandType = {
   CHAT: 1,
   USER: 2,
@@ -260,7 +262,20 @@ export const buildApplicationCommandSection = (
 export const BUILT_IN_SECTION: ApplicationCommandSection = {
   id: BuiltInSectionId.BUILT_IN,
   type: ApplicationCommandSectionType.BUILT_IN,
-  name: 'Built-In',
+  // Shown in the app's language, see getSectionName.
+  name: '',
+};
+
+/** The client's own sections have a name in every language. */
+export const getSectionName = ({ id, name }: ApplicationCommandSection, text: CommandsI18n) => {
+  switch (id) {
+    case BuiltInSectionId.BUILT_IN:
+      return text.COMMAND_SECTION_BUILT_IN_NAME;
+    case BuiltInSectionId.FRECENCY:
+      return text.FREQUENTLY_USED;
+    default:
+      return name;
+  }
 };
 
 /** The text after `/`: up to the first option (`name:`) and at most three words. */
@@ -489,32 +504,35 @@ export const BOOLEAN_CHOICES: ApplicationCommandOptionChoice[] = [
   { name: 'False', displayName: 'False', value: 'false' },
 ];
 
+/** Why a value isn't valid, to show in the language of the moment. */
+export type CommandOptionError = (text: CommandsI18n) => string;
+
 /** The error an option shows when its value doesn't fit its type. */
-export const getOptionTypeError = (option: ApplicationCommandOption) => {
-  if (option.choices != null) return 'Not a valid choice.';
+export const getOptionTypeError = (option: ApplicationCommandOption): CommandOptionError => {
+  if (option.choices != null) return (text) => text.COMMAND_VALIDATION_CHOICE_ERROR;
   switch (option.type) {
     case ApplicationCommandOptionType.BOOLEAN:
-      return 'Pick either true or false.';
+      return (text) => text.COMMAND_VALIDATION_BOOLEAN_ERROR;
     case ApplicationCommandOptionType.CHANNEL:
-      return 'Not a valid channel.';
+      return (text) => text.COMMAND_VALIDATION_CHANNEL_ERROR;
     case ApplicationCommandOptionType.INTEGER:
-      return 'Input a valid integer.';
+      return (text) => text.COMMAND_VALIDATION_INTEGER_ERROR;
     case ApplicationCommandOptionType.NUMBER:
-      return 'Input a valid number.';
+      return (text) => text.COMMAND_VALIDATION_NUMBER_ERROR;
     case ApplicationCommandOptionType.ROLE:
-      return 'Not a valid role.';
+      return (text) => text.COMMAND_VALIDATION_ROLE_ERROR;
     case ApplicationCommandOptionType.USER:
-      return 'Not a valid user.';
+      return (text) => text.COMMAND_VALIDATION_USER_ERROR;
     case ApplicationCommandOptionType.MENTIONABLE:
-      return 'Not a valid user or role.';
+      return (text) => text.COMMAND_VALIDATION_MENTIONABLE_ERROR;
     default:
-      return 'Not a valid value.';
+      return (text) => text.COMMAND_VALIDATION_GENERAL_ERROR;
   }
 };
 
 export interface CommandOptionValidationResult {
   success: boolean;
-  error?: string;
+  error?: CommandOptionError;
 }
 
 export interface CommandOptionValidationContext {
@@ -535,12 +553,12 @@ const checkRange = (value: number, option: ApplicationCommandOption): CommandOpt
     if (maxValue != null && minValue != null)
       return {
         success: false,
-        error: `Enter a number between ${formatNumber(minValue)} and ${formatNumber(maxValue)}.`,
+        error: (text) => text.COMMAND_VALIDATION_NUMBER_RANGE_ERROR(formatNumber(minValue), formatNumber(maxValue)),
       };
     if (minValue != null)
-      return { success: false, error: `Enter a number greater than or equal to ${formatNumber(minValue)}.` };
+      return { success: false, error: (text) => text.COMMAND_VALIDATION_NUMBER_MINIMUM_ERROR(formatNumber(minValue)) };
     if (maxValue != null)
-      return { success: false, error: `Enter a number less than or equal to ${formatNumber(maxValue)}.` };
+      return { success: false, error: (text) => text.COMMAND_VALIDATION_NUMBER_MAXIMUM_ERROR(formatNumber(maxValue)) };
   }
   return { success: true };
 };
@@ -580,16 +598,26 @@ const VALIDATORS: Record<
     const { minLength, maxLength } = option;
     if ((minLength !== undefined && text.length < minLength) || (maxLength !== undefined && text.length > maxLength)) {
       if (maxLength !== undefined && minLength !== undefined && minLength === maxLength)
-        return { success: false, error: `Enter ${formatNumber(minLength)} characters.` };
+        return {
+          success: false,
+          error: ({ COMMAND_VALIDATION_STRING_EXACT_RANGE_ERROR: getError }) => getError(formatNumber(minLength)),
+        };
       if (maxLength !== undefined && minLength !== undefined)
         return {
           success: false,
-          error: `Enter between ${formatNumber(minLength)} and ${formatNumber(maxLength)} characters.`,
+          error: ({ COMMAND_VALIDATION_STRING_RANGE_ERROR: getError }) =>
+            getError(formatNumber(minLength), formatNumber(maxLength)),
         };
       if (minLength !== undefined)
-        return { success: false, error: `Enter ${formatNumber(minLength)} or more characters.` };
+        return {
+          success: false,
+          error: ({ COMMAND_VALIDATION_STRING_MINIMUM_ERROR: getError }) => getError(formatNumber(minLength)),
+        };
       if (maxLength !== undefined)
-        return { success: false, error: `Enter ${formatNumber(maxLength)} or fewer characters.` };
+        return {
+          success: false,
+          error: ({ COMMAND_VALIDATION_STRING_MAXIMUM_ERROR: getError }) => getError(formatNumber(maxLength)),
+        };
     }
     return { success: true };
   },
@@ -643,6 +671,11 @@ const VALIDATORS: Record<
   },
 };
 
+const REQUIRED: CommandOptionValidationResult = {
+  success: false,
+  error: (text) => text.COMMAND_VALIDATION_REQUIRED_ERROR,
+};
+
 /** Checks an option's value like the client before the option bar and the send show it as valid. */
 export const validateCommandOption = ({
   option,
@@ -656,13 +689,12 @@ export const validateCommandOption = ({
   context?: CommandOptionValidationContext;
 }): CommandOptionValidationResult => {
   const text = content != null ? getCommandOptionText({ content }, 'content').trim() : '';
-  if (content == null)
-    return option.required ? { success: false, error: 'This option is required. Specify a value.' } : { success: true };
+  if (content == null) return option.required ? REQUIRED : { success: true };
   if (text === '')
     return allowEmptyValues
       ? { success: true }
       : option.required
-        ? { success: false, error: 'This option is required. Specify a value.' }
+        ? REQUIRED
         : { success: false, error: getOptionTypeError(option) };
   const part: CommandOptionValuePart = content.length > 1 ? { type: 'text', text } : content[0];
   const result = VALIDATORS[option.type](part, option, context);
