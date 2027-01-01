@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Modal, Stack, type APIMessage, type ModalRenderProps } from 'discord-mana';
 import { isPublished } from '@/features/message-modals/lib/messages';
@@ -35,33 +36,21 @@ export const DeleteMessageModal = ({ message, showShiftTip = false, onReport, ..
   return (
     <Modal
       {...props}
-      title={wasPublished ? 'Are you sure?' : 'Delete Message'}
-      subtitle={
-        wasPublished
-          ? 'This message will be deleted in all servers following this channel. It may take some time before it’s removed from all servers.'
-          : 'Are you sure you want to delete this message?'
-      }
+      title={wasPublished ? intl.string(t.MODIFY_FOLLOWED_NEWS_HEADER) : intl.string(t.DELETE_MESSAGE_TITLE)}
+      subtitle={wasPublished ? intl.string(t.DELETE_FOLLOWED_NEWS_BODY) : intl.string(t.DELETE_MESSAGE_BODY)}
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: props.onClose },
-        { text: 'Delete', variant: 'critical-primary', onClick: confirm },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: props.onClose },
+        { text: intl.string(t.DELETE), variant: 'critical-primary', onClick: confirm },
       ]}
     >
       <Stack gap={20}>
         <MessagePreview message={message} />
 
         {onReport && (
-          <Checkbox
-            label="Report to Discord's Trust & Safety team."
-            checked={shouldReport}
-            onChange={setShouldReport}
-          />
+          <Checkbox label={intl.string(t.DELETE_MESSAGE_REPORT)} checked={shouldReport} onChange={setShouldReport} />
         )}
 
-        {showShiftTip && (
-          <ProTip>
-            You can hold down shift when clicking <strong>delete message</strong> to bypass this confirmation entirely.
-          </ProTip>
-        )}
+        {showShiftTip && <ProTip>{intl.format(t.DELETE_MESSAGE_CONTEXT_MENU_HINT, {})}</ProTip>}
       </Stack>
     </Modal>
   );

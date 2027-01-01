@@ -80,7 +80,7 @@ export const PublishMessageModal = ({ message, onOpenInsights, ...props }: Publi
   return (
     <ConfirmModal
       {...props}
-      title="Are you sure?"
+      title={intl.string(t.MODIFY_FOLLOWED_NEWS_HEADER)}
       confirmText={intl.string(t.CONFIRM)}
       variant="primary"
       onConfirm={publish}

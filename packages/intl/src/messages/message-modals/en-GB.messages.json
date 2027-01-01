@@ -1,9 +1,13 @@
 {
+  "DELETE_FOLLOWED_NEWS_BODY": "This message will be deleted in all servers following this channel. It may take some time before it's removed from all servers.",
+  "DELETE_MESSAGE_REPORT": "Report to Discord’s Trust and Safety Team.",
   "EMOJI_PICKER_DOUBLE_REACTION_SUPER_ERROR_BODY": "You can’t react and super react with the same emoji. There’s a lot of emojis to choose from, so maybe try another one.",
   "FAVORITES_GUILD_ADD_MODAL_ADD": "Add to Favourites",
   "FAVORITES_GUILD_ADD_MODAL_ADD_SEPARATELY": "Add to Favourites ({count, number})",
   "FAVORITES_GUILD_ADD_MODAL_NO_RESULTS": "We searched far and wide. Unfortunately, no results were found. Join a server or start a DM to add your first Favourite.",
   "FAVORITES_GUILD_ADD_MODAL_TITLE": "Add to Favourites",
+  "PIN_MESSAGE_BODY": "Hey, just double-checking that you want to pin this message to #{channelName} for posterity and greatness?",
+  "PIN_MESSAGE_BODY_PRIVATE_CHANNEL": "Hey, just double-checking that you want to pin this message to the current channel for posterity and greatness?",
   "PUBLISH_FOLLOWED_NEWS_BODY": "This message will be sent to all servers following this channel. You can edit or delete this message later and it will update correspondingly in each following server.",
   "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "This message will be sent to **{numGuildsFollowing, plural, one {# server} other {# servers}}** following this channel. You can edit or delete this message later and it will update correspondingly in each following server.",
   "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Uh-oh, a pop-up box.",

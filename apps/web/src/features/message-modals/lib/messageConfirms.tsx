@@ -33,41 +33,38 @@ export const messageConfirms = {
     import('@/features/message-modals/components/DeleteMessageModal').then((module) => module.DeleteMessageModal),
   ),
 
-  pinMessage: defineConfirm(({ message, channel }: ChannelMessageProps) => {
-    const place = isDirectMessage(channel.type) ? 'the current channel' : `#${channel.name}`;
+  pinMessage: defineConfirm(({ message, channel }: ChannelMessageProps) => ({
+    title: intl.string(t.PIN_MESSAGE_TITLE),
 
-    return {
-      title: 'Pin It. Pin It Good.',
-      subtitle: `Hey, just double checking that you want to pin this message to ${place} for posterity and greatness?`,
-      children: <MessagePreview message={message} />,
-      confirmText: 'Oh yeah. Pin it',
-      variant: 'primary',
-      onConfirm: () => void pinOrExplain(message, channel),
-    };
-  }),
+    subtitle: isDirectMessage(channel.type)
+      ? intl.string(t.PIN_MESSAGE_BODY_PRIVATE_CHANNEL)
+      : intl.formatToPlainString(t.PIN_MESSAGE_BODY, { channelName: channel.name ?? '' }),
+
+    children: <MessagePreview message={message} />,
+    confirmText: intl.string(t.PIN_CONFIRM),
+    variant: 'primary',
+    onConfirm: () => void pinOrExplain(message, channel),
+  })),
 
   unpinMessage: defineConfirm(({ message }: MessageProps) => ({
-    title: 'Unpin Message',
-    subtitle: 'You sure you want to remove this pinned message?',
+    title: intl.string(t.UNPIN_MESSAGE_TITLE),
+    subtitle: intl.string(t.UNPIN_MESSAGE_BODY),
     children: (
       <Stack gap={20}>
         <MessagePreview message={message} />
 
-        <ProTip>
-          You can hold down shift when clicking <strong>unpin message</strong> to bypass this confirmation entirely.
-        </ProTip>
+        <ProTip>{intl.format(t.UNPIN_MESSAGE_CONTEXT_MENU_HINT, {})}</ProTip>
       </Stack>
     ),
-    confirmText: 'Remove it please!',
+    confirmText: intl.string(t.UNPIN_CONFIRM),
     onConfirm: () => void unpinOrExplain(message),
   })),
 
   /** For messages that were published, before saving an edit. */
   editPublishedMessage: defineConfirm(({ message, content }: MessageProps & { content: string }) => ({
-    title: 'Are you sure?',
-    subtitle:
-      'This message will also be updated in all servers following this channel. It may take some time before all servers are updated.',
-    confirmText: 'Confirm',
+    title: intl.string(t.MODIFY_FOLLOWED_NEWS_HEADER),
+    subtitle: intl.string(t.EDIT_FOLLOWED_NEWS_BODY),
+    confirmText: intl.string(t.CONFIRM),
     variant: 'primary',
     onConfirm: () => runInBackground(() => client.messages.edit(message, content)),
   })),
@@ -83,18 +80,18 @@ export const messageConfirms = {
   })),
 
   removeEmbeds: defineConfirm(({ message }: MessageProps) => ({
-    title: 'Are you sure?',
-    subtitle: 'This will remove all embeds on this message for everyone.',
-    children: 'Hold shift when clearing embeds to skip this modal.',
+    title: intl.string(t.SUPPRESS_EMBED_TITLE),
+    subtitle: intl.string(t.SUPPRESS_EMBED_BODY),
+    children: intl.string(t.SUPPRESS_EMBED_TIP),
     size: 'sm',
-    confirmText: 'Remove All Embeds',
+    confirmText: intl.string(t.SUPPRESS_EMBED_CONFIRM),
     onConfirm: () => runInBackground(() => client.messages.suppressEmbeds(message)),
   })),
 
   removeAttachment: defineConfirm(({ message, attachment }: MessageProps & { attachment: APIAttachment }) => ({
-    title: 'Are you sure?',
-    subtitle: 'This will remove this attachment from this message permanently.',
-    confirmText: 'Remove Attachment',
+    title: intl.string(t.REMOVE_ATTACHMENT_TITLE),
+    subtitle: intl.string(t.REMOVE_ATTACHMENT_BODY),
+    confirmText: intl.string(t.REMOVE_ATTACHMENT_CONFIRM),
 
     onConfirm: () => {
       const remaining = (message.attachments ?? []).map(({ id }) => id).filter((id) => id !== attachment.id);

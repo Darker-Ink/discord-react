@@ -1,4 +1,4 @@
-import { intl, t } from '@discord/i18n';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -6,30 +6,30 @@ import { isDirectMessage } from './messages';
 
 const MAX_PINS = 250;
 
-const ERRORS: Partial<Record<number, { title: string; subtitle: string }>> = {
+const ERRORS: Partial<Record<number, { title: PlainMessage; subtitle: PlainMessage }>> = {
   [RESTJSONErrorCodes.MissingAccess]: {
-    title: 'No Access',
-    subtitle: 'You do not have permission to pin messages in this channel.',
+    title: t.PIN_MESSAGE_INVALID_ACCESS_TITLE,
+    subtitle: t.PIN_MESSAGE_INVALID_ACCESS_BODY,
   },
 
   [RESTJSONErrorCodes.MessageCanOnlyBePinnedInTheChannelItWasSentIn]: {
-    title: 'Invalid Channel Type',
-    subtitle: 'This message cannot be pinned in this channel.',
+    title: t.PIN_MESSAGE_INVALID_PIN_MESSAGE_CHANNEL_TITLE,
+    subtitle: t.PIN_MESSAGE_INVALID_PIN_MESSAGE_CHANNEL_BODY,
   },
 
   [RESTJSONErrorCodes.InvalidActionOnArchivedThread]: {
-    title: 'Invalid Thread Archive State',
-    subtitle: 'This message cannot be pinned in an archived thread.',
+    title: t.PIN_MESSAGE_INVALID_THREAD_ARCHIVE_STATE_TITLE,
+    subtitle: t.PIN_MESSAGE_INVALID_THREAD_ARCHIVE_STATE_BODY,
   },
 
   [RESTJSONErrorCodes.CannotExecuteActionOnSystemMessage]: {
-    title: 'Invalid Message Type',
-    subtitle: 'This message is a system message and cannot be pinned.',
+    title: t.PIN_MESSAGE_INVALID_ACTION_SYSTEM_MESSAGE_TITLE,
+    subtitle: t.PIN_MESSAGE_INVALID_ACTION_SYSTEM_MESSAGE_BODY,
   },
 
   [RESTJSONErrorCodes.UnknownMessage]: {
-    title: 'Unknown Message',
-    subtitle: 'The message you are trying to pin does not exist.',
+    title: t.PIN_MESSAGE_UNKNOWN_MESSAGE_TITLE,
+    subtitle: t.PIN_MESSAGE_UNKNOWN_MESSAGE_BODY,
   },
 };
 
@@ -53,7 +53,11 @@ const describePinError = ({ channel, code, message }: PinFailedProps) => {
   const title = intl.string(t.PIN_MESSAGE_TOO_MANY_TITLE);
 
   if (code !== RESTJSONErrorCodes.MaximumNumberOfPinsReachedForTheChannel) {
-    return ERRORS[code] ?? { title, subtitle: message ?? genericError };
+    const error = ERRORS[code];
+
+    return error
+      ? { title: intl.string(error.title), subtitle: intl.string(error.subtitle) }
+      : { title, subtitle: message ?? genericError };
   }
 
   return {
