@@ -1,0 +1,7 @@
+.button {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}

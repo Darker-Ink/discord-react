@@ -6,31 +6,56 @@
   display: flex;
   align-items: center;
   height: 24px;
-  padding-inline: var(--space-24) var(--space-16);
+  padding-inline-start: var(--space-16);
   color: var(--text-subtle);
   font-size: 12px;
   font-weight: var(--font-weight-medium);
   line-height: 16px;
 }
 
+.who {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  padding-inline-start: var(--space-8);
+  overflow: hidden;
+}
+
+/* They're a bit wider than the avatars, which they're in the middle of. */
+.who.withEmojis {
+  padding-inline-start: 0;
+  overflow: visible;
+}
+
 .dots {
   flex: none;
 }
 
+.emojis {
+  justify-content: center;
+  width: var(--custom-message-avatar-size);
+}
+
+/* In line with the text of the messages above it. */
 .text {
-  flex: 1;
   min-width: 0;
+  margin-inline-start: var(--space-24);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* In line with the text of the messages above it. */
-.dots + .text {
-  margin-inline-start: var(--space-24);
+.emojis + .text {
+  margin-inline-start: var(--custom-message-margin-horizontal);
 }
 
 .text strong {
   color: var(--text-default);
   font-weight: var(--font-weight-semibold);
+}
+
+.measured {
+  position: absolute;
+  visibility: hidden;
 }

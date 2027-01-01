@@ -31,6 +31,8 @@ const CategoryItem = ({ category, isActive }: CategoryItemProps) => {
             <Text variant="body-md/normal" color="none">
               {category.sidebarTitle ? getText(category.sidebarTitle) : title}
             </Text>
+
+            {category.useBadge?.()}
           </Clickable>
         </div>
       )}

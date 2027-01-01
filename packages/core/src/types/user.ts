@@ -7,6 +7,27 @@ export interface DisplayNameStyles {
   colors: number[];
 }
 
+/** One of the three emoji of a typing indicator: a custom one or a Unicode one. */
+export interface TypingEmoji {
+  custom_emoji_id?: string;
+  unicode_emoji?: string;
+
+  /** Only Discord says it. It isn't saved. */
+  animated?: boolean;
+}
+
+/** What others see in place of the dots and "is typing..." while someone types. */
+export interface TypingStyle {
+  /** All three or none. */
+  emojis?: TypingEmoji[];
+
+  /** One of `TypingAnimation`. */
+  animation?: number;
+
+  /** One of `TypingSuggestion`. */
+  typing_suggestion?: number;
+}
+
 export interface User extends APIUser {
   /** Only the user's own. The kinds of two-factor authentication that are set up, as `AuthenticatorType`. */
   authenticator_types?: number[];
@@ -15,6 +36,9 @@ export interface User extends APIUser {
   phone?: string | null;
 
   display_name_styles?: DisplayNameStyles | null;
+
+  /** Only the user's own. Everyone else's comes while they type. */
+  typing_indicator_style?: TypingStyle | null;
 
   /** For the user's own account. Null when they never said how old they are. */
   nsfw_allowed?: boolean | null;

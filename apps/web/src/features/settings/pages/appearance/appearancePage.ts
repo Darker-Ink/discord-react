@@ -7,10 +7,19 @@ import { messagesCategory } from './lib/messages';
 import { searchCategory } from './lib/search';
 import { streamerModeCategory } from './lib/streamerMode';
 import { themeCategory } from './lib/theme';
+import { typingIndicatorCategory } from './lib/typingIndicator';
 
 export const appearancePage = page({
   key: 'appearance_panel',
   title: t.APPEARANCE,
   icon: PaintPaletteIcon,
-  items: [themeCategory, appIconCategory, messagesCategory, chatBoxCategory, searchCategory, streamerModeCategory],
+  items: [
+    themeCategory,
+    appIconCategory,
+    messagesCategory,
+    chatBoxCategory,
+    typingIndicatorCategory,
+    searchCategory,
+    streamerModeCategory,
+  ],
 });

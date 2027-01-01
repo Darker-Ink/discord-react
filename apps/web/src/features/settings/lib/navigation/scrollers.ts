@@ -34,6 +34,11 @@ export const followPage = () => {
   isFollowing = true;
 };
 
+/** For while a page opens at one of its settings. What's on screen first isn't what the user asked for. */
+export const holdSidebar = () => {
+  isFollowing = false;
+};
+
 /** Stops the sidebar from following until the user scrolls again. */
 const pauseFollowing = async (scroll: () => Promise<void>) => {
   stopWaiting?.();

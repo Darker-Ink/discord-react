@@ -3,7 +3,7 @@ import { createSession } from '@core/actions/session';
 import { ME, Routes } from '@core/constants';
 import type { AppEvents } from '@core/events';
 import type { RawMember } from '@core/gateway/normalize';
-import type { ProfileMetadata, User } from '@core/types';
+import type { ProfileMetadata, TypingStyle, User } from '@core/types';
 
 /** Images are data URIs. What's null is removed. */
 interface AvatarChanges {
@@ -32,6 +32,7 @@ export interface AccountChanges extends AvatarChanges {
 
   new_password?: string;
   nameplate_sku_id?: string | null;
+  typing_indicator_style?: TypingStyle | null;
   primary_guild_id?: string | null;
 
   /** Like `2000-12-31`. Can only be set once. */

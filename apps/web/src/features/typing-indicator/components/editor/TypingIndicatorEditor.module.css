@@ -1,0 +1,12 @@
+.editor,
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}

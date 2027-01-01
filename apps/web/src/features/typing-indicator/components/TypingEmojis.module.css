@@ -1,0 +1,78 @@
+.emojis {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.emojis .emoji {
+  flex: none;
+  width: var(--typing-emoji-size, 12px);
+  height: var(--typing-emoji-size, 12px);
+  margin: 0;
+}
+
+.emoji {
+  animation-duration: 1.28s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.emoji:nth-child(2) {
+  animation-delay: 0.32s;
+}
+
+.emoji:nth-child(3) {
+  animation-delay: 0.64s;
+}
+
+.ring {
+  animation-duration: 1.6s;
+  animation-timing-function: linear;
+}
+
+:global(.full-motion) .pulse {
+  animation-name: pulse;
+}
+
+:global(.full-motion) .ring {
+  animation-name: ring;
+}
+
+:global(.full-motion) .wave {
+  animation-name: wave;
+}
+
+@keyframes pulse {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: translateY(-6.25%) rotate(0deg) translateY(6.25%) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(-6.25%) rotate(1turn) translateY(6.25%) rotate(-1turn);
+  }
+}
+
+@keyframes wave {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-12%);
+  }
+}

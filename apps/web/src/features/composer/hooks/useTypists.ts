@@ -6,8 +6,13 @@ import { getDisplayName } from '@/shared/lib/names';
 
 const NOBODY: Record<string, number> = {};
 
-/** The names of everyone else who is typing. */
-export const useTypingNames = ({ id, guild_id: guildId }: Channel) => {
+export interface Typist {
+  userId: string;
+  name: string;
+}
+
+/** Everyone else who is typing. Without anyone here, the line about them doesn't show. */
+export const useTypists = ({ id, guild_id: guildId }: Channel): Typist[] => {
   const starts = useClientStore('typing', ({ typing }) => typing[id] ?? NOBODY);
   const currentUserId = useCurrentUser()?.id;
   const now = useNow(Math.max(0, ...Object.values(starts)) + TYPING_DURATION);
@@ -23,5 +28,5 @@ export const useTypingNames = ({ id, guild_id: guildId }: Channel) => {
   const members = useClientStore('members', (state) => userIds.map((userId) => state.members[guildId ?? '']?.[userId]));
   const users = useClientStore('users', (state) => userIds.map((userId) => state.users[userId]));
 
-  return users.flatMap((user, index) => (user ? getDisplayName(user, members[index]) : []));
+  return users.flatMap((user, index) => (user ? { userId: user.id, name: getDisplayName(user, members[index]) } : []));
 };

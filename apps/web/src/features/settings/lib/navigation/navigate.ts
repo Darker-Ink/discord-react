@@ -1,7 +1,14 @@
 import { isInSidebar } from '@/features/settings/lib/nodes/children';
 import type { Directory, Place } from '@/features/settings/lib/nodes/directory';
 import { findFirstSetting, findSetting, findSidebarPage } from './attributes';
-import { followPage, getPageNode, scrollPageIntoView, scrollPageTo, scrollSidebarIntoView } from './scrollers';
+import {
+  followPage,
+  getPageNode,
+  holdSidebar,
+  scrollPageIntoView,
+  scrollPageTo,
+  scrollSidebarIntoView,
+} from './scrollers';
 import { forgetPosition, savePosition, windowStore } from './windowStore';
 
 export interface NavigateOptions {
@@ -72,6 +79,11 @@ const showSetting = async (key: string, { mainPage, accordion }: Place, options:
   }
 
   const setting = findSetting(key);
+
+  if (!setting) {
+    followPage();
+  }
+
   const sidebarPage = mainPage && findSidebarPage(mainPage.key);
 
   await Promise.all([
@@ -109,6 +121,8 @@ export const navigate = (key: string, options: NavigateOptions = {}) => {
 
     if (isOpeningPage) {
       followPage();
+    } else {
+      holdSidebar();
     }
 
     windowStore.setState({

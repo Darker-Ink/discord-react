@@ -131,6 +131,22 @@ export const createPermissionReader = ({ currentUser, guilds, members, channels,
 
     canInChannel: (channelId: string, permission: bigint) => includes(getChannel(channelId), permission),
 
+    /** What someone else may do. Their member has to be loaded, or it's what everyone may do. */
+    canOtherInChannel: (userId: string, channel: Channel, permission: bigint) => {
+      const { guild_id: guildId = '', parent_id: parentId } = channel;
+      const place = isThread(channel) ? channels.getState().channels[parentId ?? ''] : channel;
+      const guild = guilds.getState().guilds[guildId];
+
+      return (
+        !guild ||
+        (place !== undefined &&
+          includes(
+            getChannelPermissions(guild, place, members.getState().members[guildId]?.[userId], userId),
+            permission,
+          ))
+      );
+    },
+
     canView: (channel: Channel) => includes(getForChannel(channel), Permissions.ViewChannel),
 
     /** Whether someone's highest role is under the user's. Their roles count as none while the member isn't loaded. */

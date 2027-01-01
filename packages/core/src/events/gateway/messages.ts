@@ -1,5 +1,5 @@
-import type { APIEmoji } from 'discord-api-types/v10';
-import type { Message } from '@core/types';
+import type { APIEmoji, GatewayTypingStartDispatchData } from 'discord-api-types/v10';
+import type { Message, TypingStyle } from '@core/types';
 
 export type ReactionEmoji = Pick<APIEmoji, 'id' | 'name' | 'animated'>;
 
@@ -29,6 +29,8 @@ export interface PollVotePayload {
 }
 
 export interface MessageEvents {
+  TYPING_START: GatewayTypingStartDispatchData & { typing_indicator_style?: TypingStyle | null };
+
   MESSAGE_CREATE: Message;
 
   /** Embeds arrive as an update with little more than the ids. */

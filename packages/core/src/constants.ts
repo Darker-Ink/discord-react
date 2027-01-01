@@ -1884,6 +1884,26 @@ export const SaveDelay = {
   Daily: DAY,
 } as const;
 
+/** How the emoji of a typing indicator move. */
+export const TypingAnimation = { None: 0, Pulse: 1, Ring: 2, Wave: 3 } as const;
+
+/** The text of a typing indicator, in place of "is typing...". */
+export const TypingSuggestion = {
+  Typing: 0,
+  Yapping: 1,
+  Venting: 2,
+  Oversharing: 3,
+  Barking: 4,
+  Babbling: 5,
+  Daydreaming: 6,
+  Meowing: 7,
+  Purring: 8,
+  Chirping: 9,
+  Keysmashing: 10,
+  Thinking: 11,
+  Squeaking: 12,
+} as const;
+
 export const SpoilerRendering = {
   OnClick: 'ON_CLICK',
 
@@ -1995,6 +2015,7 @@ export const HelpArticle = {
   Birthday: '360040724612',
   CommunityGuidelines: '360035969312',
   DiscoveryGuidelines: '4409308485271',
+  CustomTypingIndicator: '42962943077271',
   Encryption: '25968222946071',
   FavoritesServer: '38810584460439',
   ForcedColors: '1500010454681',

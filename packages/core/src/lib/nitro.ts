@@ -33,6 +33,9 @@ const NITRO_FEATURES = {
   colorThemes: FULL_NITRO,
   appIcons: FULL_NITRO,
 
+  /** Emoji, an animation and a text of their own while the user types. */
+  typingIndicator: FULL_NITRO,
+
   /** Banners and colors on the profile, and the order of the badges. */
   profileCustomization: FULL_NITRO,
 
